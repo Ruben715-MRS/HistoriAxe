@@ -365,9 +365,10 @@ L'écran des modes d'un thème tenait 18 cartes sur 3 500 px : « Classique », 
 mode principal, démarrait sous le pli (894 px pour un écran de 727). Il s'ouvre
 maintenant sur un grand bouton **Jouer** (partie classique, un tap), puis
 **La frise** (Entraînement, Classique, Chrono, Expert), puis trois groupes
-repliables — **Défis express** (Quiz, Blitz, Curseur, Intrus, Remise en ordre,
-Avant/Après, Périodes), **Explorer** (Découverte, Pendant ce temps, Qui est-ce ?,
-Fil du temps, Trouve l'écart), **Outils** (Sélection, Ajouter, Multijoueurs).
+repliables — **Explorer** (Découverte, Pendant ce temps, Qui est-ce ?),
+**Défis** (Quiz, Blitz, Curseur, Intrus, Remise en ordre, Avant/Après, Périodes,
+Fil du temps, Trouve l'écart, puis Expédition en dernier), **Outils** (Sélection,
+Ajouter, Multijoueurs).
 Le bouton **Jouer** lance le **mode favori** du joueur — Réglages › « Mode du bouton
 Jouer », `appSettings.playMode`, retenu jusqu'à ce qu'il le change ; Classique par
 défaut (`js/app/play-mode.js: PLAY_MODES`). Un mode favori indisponible sur le thème
@@ -387,7 +388,7 @@ laissé : choix des axes s'il en a, sinon écran des modes. L'écran d'accueil
 ## L'Expédition : huit épreuves, trois vies pour tout le parcours
 
 Au lieu de choisir un mode parmi vingt, le joueur enchaîne **huit épreuves** sur le thème
-affiché (carte « Expédition » en tête des Défis express, ou comme mode favori du bouton
+affiché (carte « Expédition » en dernier des Défis, ou comme mode favori du bouton
 Jouer) : deux faciles (Quiz, Avant/Après), trois moyennes (frise Classique, Périodes,
 Intrus), trois difficiles tirées parmi Curseur, Remise en ordre, Trouve l'écart et Fil du
 temps — jamais deux fois le même mode (`planExpeditionStages`). **Trois vies pour tout le

@@ -345,12 +345,12 @@ test('la frise annonce la carte à placer, puis le résultat de chaque placement
     await expect(zone).toContainText(/Il vous reste (2 vies|une vie)/);
 });
 
-test('écran des modes : Explorer après la frise, Défis express, puis Parcours (Expédition seule)', async ({ page }) => {
+test('écran des modes : Explorer après la frise, puis Défis, avec l\'Expédition en dernier', async ({ page }) => {
     await expect(page.locator('#screen-modes')).toBeVisible();
     const titres = await page.locator('.modes-group:visible .modes-group-title').allInnerTexts();
-    expect(titres.slice(0, 4)).toEqual(['LA FRISE', 'EXPLORER', 'DÉFIS EXPRESS', 'PARCOURS']); // titres affichés en majuscules
-    await expect(page.locator('#modes-group-parcours .mode-card')).toHaveCount(1);
-    await expect(page.locator('#modes-group-parcours #mode-card-expedition')).toBeVisible();
+    expect(titres.slice(0, 3)).toEqual(['LA FRISE', 'EXPLORER', 'DÉFIS']); // titres affichés en majuscules
+    await expect(page.locator('#modes-group-parcours')).toHaveCount(0);
+    await expect(page.locator('#modes-group-express .mode-card').last()).toHaveAttribute('id', 'mode-card-expedition');
     await expect(page.locator('#modes-group-explore .ecart-card')).toHaveCount(0);
     await expect(page.locator('#modes-group-express .fil-card')).toHaveCount(1);
     await expect(page.locator('#modes-group-express .ecart-card')).toHaveCount(1);
