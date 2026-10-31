@@ -943,43 +943,43 @@ body {
 }
 
 .mode-card.quiz-card {
-    background: linear-gradient(135deg, #1F8A70, #4FC3A1);
+    background: linear-gradient(135deg, #9A3412, #B9461B);
 }
 
 .mode-card.avap-card {
-    background: linear-gradient(135deg, #1A5276, #5DADE2);
+    background: linear-gradient(135deg, #7E2E0E, #A34A1E);
 }
 
 .mode-card.fil-card {
-    background: linear-gradient(135deg, #7A4B2E, #C98A4B);
+    background: linear-gradient(135deg, #6B3D1C, #8F5A30);
 }
 
 .mode-card.periodes-card {
-    background: linear-gradient(135deg, #6C3483, #B03A2E);
+    background: linear-gradient(135deg, #7A2E4D, #9E3D5E);
 }
 
 .mode-card.ecart-card {
-    background: linear-gradient(135deg, #9A7D0A, #F4D03F);
+    background: linear-gradient(135deg, #7A5C00, #937000);
 }
 
 .mode-card.simul-card {
-    background: linear-gradient(135deg, #1B4F72, #148F77);
+    background: linear-gradient(135deg, #1B4F72, #117A65);
 }
 
 .mode-card.ordre-mode-card {
-    background: linear-gradient(135deg, #4A235A, #7D3C98);
+    background: linear-gradient(135deg, #5C3A21, #7D4E2D);
 }
 
 .mode-card.blitz-card {
-    background: linear-gradient(135deg, #922B21, #E74C3C);
+    background: linear-gradient(135deg, #922B21, #B03A2E);
 }
 
 .mode-card.curseur-card {
-    background: linear-gradient(135deg, #0E6251, #16A085);
+    background: linear-gradient(135deg, #7A5200, #946200);
 }
 
 .mode-card.intrus-card {
-    background: linear-gradient(135deg, #784212, #CA6F1E);
+    background: linear-gradient(135deg, #784212, #A0520F);
 }
 
 /* --- Grille carrée 2x2 pour Entraînement / Classique / Chrono / Expert --- */

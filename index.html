@@ -457,16 +457,47 @@
             </div>
         </section>
 
+        <section class="modes-group" id="modes-group-explore" data-group="explore">
+            <button type="button" class="modes-group-head" aria-expanded="true" aria-controls="modes-group-explore-body">
+                <span class="modes-group-title" data-i18n="modes.group_explore">Explorer</span>
+                <span class="modes-group-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="modes-group-body grid-modes" id="modes-group-explore-body">
+                <div class="discovery-block">
+                    <div role="button" tabindex="0" class="mode-card" id="mode-card-discovery" style="background-color: #2c3e50;"
+                        onclick="openDiscoveryMode()">
+                        <h3 data-i18n="modes.discovery.title">Découverte</h3>
+                        <p data-i18n="modes.discovery.desc">Consultez la frise chronologique sans jouer.</p>
+                    </div>
+                    <div class="mode-picker hidden" id="discovery-picker">
+                        <button type="button" class="mode-picker-btn" onclick="startActualGame('discovery')">
+                            <span class="mode-picker-icon">📜</span>
+                            <span data-i18n="mindmap.picker_frise">Frise</span>
+                        </button>
+                        <button type="button" class="mode-picker-btn" onclick="openMindMap()">
+                            <span class="mode-picker-icon">🗂️</span>
+                            <span data-i18n="mindmap.picker_summary">Sommaire</span>
+                        </button>
+                    </div>
+                </div>
+                <div role="button" tabindex="0" class="mode-card simul-card" id="mode-card-simultaneity" onclick="startSimultaneityGame()">
+                    <h3 data-i18n="simultaneity.title">Pendant ce temps, ailleurs…</h3>
+                    <p data-i18n="simultaneity.desc">3 vies. Un événement du thème, et le monde autour : retrouvez ce qui
+                        se passait ailleurs au même moment.</p>
+                </div>
+                <div role="button" tabindex="0" class="mode-card whois-card hidden" id="mode-card-whois" onclick="startWhoisGame()">
+                    <h3 data-i18n="whois.title">Qui est-ce ?</h3>
+                    <p data-i18n="whois.desc">3 vies. Un portrait, quatre noms : retrouvez qui se cache derrière ce visage.</p>
+                </div>
+            </div>
+        </section>
+
         <section class="modes-group" id="modes-group-express" data-group="express">
             <button type="button" class="modes-group-head" aria-expanded="true" aria-controls="modes-group-express-body">
                 <span class="modes-group-title" data-i18n="modes.group_express">Défis express</span>
                 <span class="modes-group-chevron" aria-hidden="true">▾</span>
             </button>
             <div class="modes-group-body grid-modes" id="modes-group-express-body">
-                <div role="button" tabindex="0" class="mode-card expedition-card" id="mode-card-expedition" onclick="startExpedition()">
-                    <h3 data-i18n="expedition.title">Expédition</h3>
-                    <p data-i18n="expedition.desc">8 épreuves enchaînées, 3 vies pour tout le parcours, et des jokers gagnés en route.</p>
-                </div>
                 <div role="button" tabindex="0" class="mode-card quiz-card" onclick="startQuizGame()">
                     <h3 data-i18n="modes.quiz.title">Quiz</h3>
                     <p data-i18n="modes.quiz.desc">Questions à choix multiples (QCM).</p>
@@ -501,41 +532,6 @@
                     <p data-i18n="modes.periodes.desc">3 vies. Situez chaque événement dans son siècle, son époque ou ses
                         contemporains.</p>
                 </div>
-            </div>
-        </section>
-
-        <section class="modes-group" id="modes-group-explore" data-group="explore">
-            <button type="button" class="modes-group-head" aria-expanded="true" aria-controls="modes-group-explore-body">
-                <span class="modes-group-title" data-i18n="modes.group_explore">Explorer</span>
-                <span class="modes-group-chevron" aria-hidden="true">▾</span>
-            </button>
-            <div class="modes-group-body grid-modes" id="modes-group-explore-body">
-                <div class="discovery-block">
-                    <div role="button" tabindex="0" class="mode-card" id="mode-card-discovery" style="background-color: #2c3e50;"
-                        onclick="openDiscoveryMode()">
-                        <h3 data-i18n="modes.discovery.title">Découverte</h3>
-                        <p data-i18n="modes.discovery.desc">Consultez la frise chronologique sans jouer.</p>
-                    </div>
-                    <div class="mode-picker hidden" id="discovery-picker">
-                        <button type="button" class="mode-picker-btn" onclick="startActualGame('discovery')">
-                            <span class="mode-picker-icon">📜</span>
-                            <span data-i18n="mindmap.picker_frise">Frise</span>
-                        </button>
-                        <button type="button" class="mode-picker-btn" onclick="openMindMap()">
-                            <span class="mode-picker-icon">🗂️</span>
-                            <span data-i18n="mindmap.picker_summary">Sommaire</span>
-                        </button>
-                    </div>
-                </div>
-                <div role="button" tabindex="0" class="mode-card simul-card" id="mode-card-simultaneity" onclick="startSimultaneityGame()">
-                    <h3 data-i18n="simultaneity.title">Pendant ce temps, ailleurs…</h3>
-                    <p data-i18n="simultaneity.desc">3 vies. Un événement du thème, et le monde autour : retrouvez ce qui
-                        se passait ailleurs au même moment.</p>
-                </div>
-                <div role="button" tabindex="0" class="mode-card whois-card hidden" id="mode-card-whois" onclick="startWhoisGame()">
-                    <h3 data-i18n="whois.title">Qui est-ce ?</h3>
-                    <p data-i18n="whois.desc">3 vies. Un portrait, quatre noms : retrouvez qui se cache derrière ce visage.</p>
-                </div>
                 <div role="button" tabindex="0" class="mode-card fil-card" onclick="startFilGame()">
                     <h3 data-i18n="modes.fil.title">Le fil du temps</h3>
                     <p data-i18n="modes.fil.desc">Du tout premier événement du thème jusqu'au dernier, dans l'ordre
@@ -545,6 +541,19 @@
                     <h3 data-i18n="modes.ecart.title">Trouve l'écart</h3>
                     <p data-i18n="modes.ecart.desc">3 vies. Devinez le nombre d'années entre deux événements : 5 essais, le
                         jeu vous dit si c'est plus ou moins.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="modes-group" id="modes-group-parcours" data-group="parcours">
+            <button type="button" class="modes-group-head" aria-expanded="true" aria-controls="modes-group-parcours-body">
+                <span class="modes-group-title" data-i18n="modes.group_parcours">Parcours</span>
+                <span class="modes-group-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="modes-group-body grid-modes" id="modes-group-parcours-body">
+                <div role="button" tabindex="0" class="mode-card expedition-card" id="mode-card-expedition" onclick="startExpedition()">
+                    <h3 data-i18n="expedition.title">Expédition</h3>
+                    <p data-i18n="expedition.desc">8 épreuves enchaînées, 3 vies pour tout le parcours, et des jokers gagnés en route.</p>
                 </div>
             </div>
         </section>
