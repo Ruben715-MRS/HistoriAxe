@@ -102,7 +102,14 @@ def main(cand_path, gloss_path):
         root = auto_root if len(g) < 3 or g[2] == '' else (None if g[2] == '-' else g[2])
         pos = g[3] if len(g) > 3 and g[3] else POS.get(code, 'mot')
         note = g[4] if len(g) > 4 and g[4] else None
-        rows.append((occ, [he, TR_OVERRIDE.get(n) or translit(he), pos, fr, root or None, ref, note, strong, occ]))
+        # Le signe « ? » à la place de la remarque (ou en 6e colonne) marque une traduction dont l'auteur n'est pas sûr : « à vérifier ».
+        doubt = note == '?' or (len(g) > 5 and g[5] == '?')
+        if note == '?':
+            note = None
+        entry = [he, TR_OVERRIDE.get(n) or translit(he), pos, fr, root or None, ref, note, strong, occ]
+        if doubt:
+            entry.append(True)
+        rows.append((occ, entry))
     rows.sort(key=lambda r: -r[0])
     out = []
     for _, e in rows:

@@ -7,7 +7,7 @@ régénère le fichier.
 
 1. Éditer `glosses-fr.tsv` (une ligne par mot, séparée par des **tabulations**) :
    `numéro de Strong` · `traductions` (séparées par « ; », la première est la principale) · `racine` (trois lettres ; `-` = aucune ; vide = celle
-   que déduit `extract.py`) · `catégorie` (facultatif) · `remarque` (facultatif).
+   que déduit `extract.py`) · `catégorie` (facultatif) · `remarque` (facultatif ; un « ? » seul, à la place de la remarque, marque une **traduction à vérifier** : l'écran l'affiche).
 2. Régénérer (voir ci-dessous). Le fichier de traductions **définit** l'ensemble des mots : un mot absent n'est pas dans le dictionnaire, et un
    mot ajouté doit figurer dans les candidats (tous les lemmes de la Bible hébraïque, hors araméen).
 
@@ -43,8 +43,9 @@ Penser à augmenter `CACHE_VERSION` dans `sw.js` (les données sont dans la coqu
 
 ## Choix
 
-- **Mille mots** : les 940 mots communs les plus fréquents, plus les 60 noms propres les plus fréquents, plus quelques mots moins fréquents qui
-  complètent une famille de racine. Les mots araméens sont exclus.
+- **1 500 mots** : les 1 400 mots communs les plus fréquents (jusqu'à 17 occurrences), plus les 100 noms propres les plus fréquents (jusqu'à 42
+  occurrences), plus quelques mots moins fréquents qui complètent une famille de racine ou une lettre (le vav). Ils couvrent environ 90 % des mots
+  du texte. Les mots araméens sont exclus.
 - **Fréquences** : elles suivent la lemmatisation de l'OSHB et la numérotation de Strong. Un même verbe peut y être compté sous deux numéros
   (l'inaccompli de « aller » est rangé sous יָלַךְ, l'accompli sous הָלַךְ).
 - **Racines** : déduites de l'étymologie de Strong (un verbe « racine primitive » de trois lettres), puis corrigées à la main dans `glosses-fr.tsv`.

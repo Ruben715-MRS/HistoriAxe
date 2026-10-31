@@ -35,7 +35,7 @@
 
     var ENTRIES = Data.ENTRIES.map(function (e, i) {
         return {
-            id: i, he: e[0], tr: e[1], pos: e[2], fr: e[3], root: e[4], ref: e[5], note: e[6] || null, strong: e[7], occ: e[8],
+            id: i, he: e[0], tr: e[1], pos: e[2], fr: e[3], root: e[4], ref: e[5], note: e[6] || null, strong: e[7], occ: e[8], doubt: e[9] === true,
             key: normalizeHebrew(e[0]), rootKey: e[4] ? normalizeHebrew(e[4]) : null,
             frKeys: e[3].map(normalizeFrench)
         };

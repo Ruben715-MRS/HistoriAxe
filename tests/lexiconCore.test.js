@@ -10,8 +10,8 @@ const G = require('../js/gematriaCore.js');
 const strongs = (r) => r.results.map(e => e.strong);
 const first = (q) => L.search(q).results[0] && L.search(q).results[0].strong;
 
-test('les données : un millier de mots, chacun complet', () => {
-    assert.ok(L.ENTRIES.length >= 1000 && L.ENTRIES.length <= 1010, 'effectif : ' + L.ENTRIES.length);
+test('les données : quinze cents mots, chacun complet', () => {
+    assert.ok(L.ENTRIES.length >= 1490 && L.ENTRIES.length <= 1520, 'effectif : ' + L.ENTRIES.length);
     L.ENTRIES.forEach(e => {
         assert.ok(e.key.length >= 1, e.he + ' : mot sans lettre hébraïque');
         assert.ok(e.he !== e.key, e.strong + ' : le mot doit être vocalisé');
@@ -45,27 +45,34 @@ test('les données : les mots les plus connus y sont, avec la bonne traduction p
     assert.equal(L.ENTRIES.find(x => x.strong === 'H430').occ > 2500, true);
 });
 
-test('les noms propres : une soixantaine, pas davantage', () => {
+test('les noms propres : une centaine, sans submerger les mots communs', () => {
     const names = L.ENTRIES.filter(e => /^nom propre|^nom \(peuple\)/.test(e.pos));
-    assert.ok(names.length >= 40 && names.length <= 80, 'noms propres : ' + names.length);
+    assert.ok(names.length >= 90 && names.length <= 200, 'noms propres : ' + names.length);
 });
 
-test('les racines : trois lettres, et le mot en contient au moins deux, dans l\'ordre (les lettres faibles ו י ה peuvent tomber)', () => {
+test('les racines : trois lettres, sans voyelles, et beaucoup de mots en ont une', () => {
     let nbRoots = 0;
     L.ENTRIES.filter(e => e.root).forEach(e => {
         nbRoots++;
         assert.equal(e.rootKey.length, 3, e.strong + ' : racine ' + e.root);
         assert.equal(e.root, e.root.replace(/[^\u05D0-\u05EA]/g, ''), e.strong + ' : la racine est sans voyelles');
     });
-    assert.ok(nbRoots >= 500, 'beaucoup de mots ont une racine : ' + nbRoots);
+    assert.ok(nbRoots >= 900, 'beaucoup de mots ont une racine : ' + nbRoots);
+});
+
+test('les traductions à vérifier : peu nombreuses, et toujours un mot rare', () => {
+    const doubtful = L.ENTRIES.filter(e => e.doubt);
+    assert.ok(doubtful.length >= 5 && doubtful.length <= 40, 'à vérifier : ' + doubtful.length);
+    doubtful.forEach(e => assert.ok(e.occ <= 40, e.strong + ' : un mot fréquent ne devrait pas être douteux'));
+    assert.equal(L.ENTRIES.find(e => e.strong === 'H430').doubt, false);
 });
 
 test('les familles : plusieurs centaines de racines, dont de grandes familles', () => {
     const roots = {};
     L.ENTRIES.filter(e => e.root).forEach(e => { roots[e.root] = (roots[e.root] || 0) + 1; });
-    assert.ok(Object.keys(roots).length >= 300);
-    assert.ok(Object.keys(roots).filter(r => roots[r] >= 3).length >= 30, 'au moins trente racines de trois mots ou plus');
-    assert.deepEqual(L.family('מלך').map(e => e.strong).sort(), ['H4427', 'H4428', 'H4436', 'H4438', 'H4467']);
+    assert.ok(Object.keys(roots).length >= 550);
+    assert.ok(Object.keys(roots).filter(r => roots[r] >= 3).length >= 60, 'au moins soixante racines de trois mots ou plus');
+    assert.deepEqual(L.family('מלך').map(e => e.strong).sort(), ['H4410', 'H4427', 'H4428', 'H4436', 'H4438', 'H4467']);
     assert.equal(L.family('מֶלֶךְ').length, L.family('מלך').length, 'avec voyelles et lettre finale, c\'est la même racine');
     assert.equal(L.family('xyz').length, 0);
 });
@@ -147,7 +154,7 @@ test('l\'index des lettres : l\'ordre est alphabétique, et les mots commencent 
     assert.ok(shin.length > 20);
     shin.forEach(g => { assert.equal(g.root.charAt(0), 'ש'); assert.ok(g.entries.length >= 1); assert.ok(g.entries.every(e => e.root === g.root)); });
     for (let i = 1; i < shin.length; i++) assert.ok(shin[i - 1].root < shin[i].root, 'racines classées');
-    assert.deepEqual(L.rootsOf('מ').find(g => g.root === 'מלך').entries.map(e => e.strong).sort(), ['H4427', 'H4428', 'H4436', 'H4438', 'H4467']);
+    assert.deepEqual(L.rootsOf('מ').find(g => g.root === 'מלך').entries.map(e => e.strong).sort(), ['H4410', 'H4427', 'H4428', 'H4436', 'H4438', 'H4467']);
 });
 
 test('chaque mot a une valeur en guématria (le mot est bien en lettres hébraïques)', () => {
@@ -159,6 +166,6 @@ test('les textes du dictionnaire sont dans ui/fr.json', () => {
     const fr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ui', 'fr.json'), 'utf8')).tools;
     ['lexicon_title', 'lexicon_desc', 'lexicon_intro', 'lexicon_label', 'lexicon_placeholder', 'lexicon_all', 'lexicon_count', 'lexicon_count_one',
         'lexicon_none', 'lexicon_family', 'lexicon_ref', 'lexicon_root', 'lexicon_root_aria', 'lexicon_gematria', 'lexicon_caveat', 'lexicon_occ',
-        'lexicon_occ_one', 'lexicon_more', 'lexicon_index_aria', 'lexicon_view_aria', 'lexicon_view_words', 'lexicon_view_roots', 'lexicon_n_words',
+        'lexicon_occ_one', 'lexicon_more', 'lexicon_doubt', 'lexicon_index_aria', 'lexicon_view_aria', 'lexicon_view_words', 'lexicon_view_roots', 'lexicon_n_words',
         'lexicon_n_words_one', 'lexicon_n_roots', 'lexicon_n_roots_one', 'lexicon_letter_words', 'lexicon_letter_roots', 'lexicon_letter_roots_none'].forEach(k => assert.ok(fr[k], k));
 });
