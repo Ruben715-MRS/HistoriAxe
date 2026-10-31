@@ -210,12 +210,12 @@ test('Space Invaders : une période, des cartes qui descendent, un tir sur un an
     await expect(page.locator('#invaders-over')).toBeVisible();
 });
 
-test('la salle de jeux : quatre sections, dix-huit jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
+test('la salle de jeux : quatre sections, dix-neuf jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     await expect(page.locator('#screen-arcade h2')).toHaveText('Salle de jeux');
     await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Jeux géographiques', 'Mini-jeux', "Jeux d'arcade", 'Jeux de réflexion']);
     // Seize jeux d'origine, le quiz des pays et la carte « Villes du monde » (la section des jeux géographiques, en tête).
-    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(18);
+    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(19);
     // Les cartes du menu disent où l'on en est.
     await expect(page.locator('#arcade-best-wheel')).toContainText('Pas encore joué');
     await page.evaluate(() => {
@@ -233,6 +233,55 @@ test('la salle de jeux : quatre sections, dix-huit jeux, des mini-jeux qui revie
     expect(await visibleScreen(page)).toBe('screen-eras');
     await page.locator('#screen-eras .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-arcade');
+});
+
+test('Mots essentiels : quatre choix, la fiche du mot sans transcription, dix questions, le meilleur score au menu', async ({ page }) => {
+    await page.locator('#btn-arcade').click();
+    await expect(page.locator('#arcade-best-lexicon')).toContainText('Pas encore joué');
+    await page.locator('.arcade-card', { hasText: 'Mots essentiels' }).click();
+    expect(await visibleScreen(page)).toBe('screen-lexgame');
+    await expect(page.locator('#lexgame-word')).toHaveAttribute('lang', 'he');
+    await expect(page.locator('#lexgame-options .lexgame-option')).toHaveCount(4);
+    // Une mauvaise réponse d'abord : la bonne passe au vert, la fiche s'affiche (le mot et ses traductions, jamais sa transcription).
+    const wrong = await page.evaluate(() => (LexiconGameCore.question(lexgame).answer + 1) % 4);
+    await page.locator('#lexgame-options .lexgame-option').nth(wrong).click();
+    await expect(page.locator('#lexgame-options .correct')).toHaveCount(1);
+    await expect(page.locator('#lexgame-options .wrong')).toHaveCount(1);
+    await expect(page.locator('#lexgame-feedback')).toBeVisible();
+    await expect(page.locator('#lexgame-feedback-title')).toHaveText('Pas tout à fait');
+    // La fiche donne les traductions françaises ; le mot hébreu y est seul, sans lettres latines de transcription après lui.
+    await expect(page.locator('#lexgame-feedback-text')).toContainText(':');
+    await page.locator('#lexgame-next').click();
+    // Les neuf autres, toutes justes : 900 points.
+    for (let i = 0; i < 9; i++) {
+        const right = await page.evaluate(() => LexiconGameCore.question(lexgame).answer);
+        await page.locator('#lexgame-options .lexgame-option').nth(right).click();
+        await page.locator('#lexgame-next').click();
+    }
+    await expect(page.locator('#lexgame-over')).toBeVisible();
+    await expect(page.locator('#lexgame-over-text')).toContainText('9 bonnes réponses sur 10 : 900 points');
+    await page.locator('#screen-lexgame .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-arcade');
+    await expect(page.locator('#arcade-best-lexicon')).toContainText('900');
+});
+
+test('Mots essentiels : on rejoint le jeu depuis le dictionnaire, et on y revient', async ({ page }) => {
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Dictionnaire français – hébreu' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+    await page.locator('#screen-tool-lexicon .lex-train-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-lexgame');
+    // Après une réponse, « Voir dans le dictionnaire » ouvre le mot ; le retour ramène à la partie en cours.
+    await page.locator('#lexgame-options .lexgame-option').first().click();
+    await page.locator('#lexgame-feedback .lexgame-dict-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+    await expect(page.locator('#tool-lexicon-list .lex-card').first()).toBeVisible();
+    await page.locator('#screen-tool-lexicon .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-lexgame');
+    await expect(page.locator('#lexgame-feedback')).toBeVisible();
+    // La partie rend la main au dictionnaire.
+    await page.locator('#screen-lexgame .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
 });
 
 test('Memory : douze cartes, une erreur recachée, toutes les paires, un meilleur score au menu', async ({ page }) => {

@@ -15062,3 +15062,11 @@ body[data-view-profile="concours"] .league-btn {
 .lex-index-btn { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; }
 .lex-chevron { display: inline-block; }
 .lex-index-btn[aria-expanded="true"] .lex-chevron { transform: rotate(180deg); }
+
+/* « Mots essentiels » (js/app/lexicon-game.js) : le mot hébreu à deviner, en grand */
+.lexgame-word { margin: 0 0 16px; text-align: center; font-size: 48px; line-height: 1.3; color: var(--text-dark); }
+#lexgame-play .wheel-feedback { margin-top: 12px; }
+#lexgame-feedback strong { display: block; margin-bottom: 4px; }
+#lexgame-feedback p { margin: 0 0 8px; }
+.lexgame-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lex-train-btn { align-self: flex-start; }

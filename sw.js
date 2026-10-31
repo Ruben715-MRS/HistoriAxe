@@ -12,9 +12,9 @@
 // 'install' recharge tout depuis le réseau. Un pack de langue ou un texte
 // d'UI modifié qui ne s'affiche pas malgré un déploiement réussi est
 // généralement le signe que l'un de ces deux numéros n'a pas été incrémenté.
-const CACHE_VERSION = '1.4.360';
+const CACHE_VERSION = '1.4.361';
 const APP_SHELL_CACHE = `historiaxe-shell-v${CACHE_VERSION}`;
-const DATA_CACHE = 'historiaxe-data-v1.0.182';
+const DATA_CACHE = 'historiaxe-data-v1.0.183';
 
 // Portraits des personnages (assets/portraits/*.jpg, champ `image` des
 // événements). Un cache À PART, et c'est tout l'objet : 'activate' purge tout
@@ -171,6 +171,8 @@ const APP_SHELL_FILES = [
     './js/lexiconData.js',
     './js/lexiconCore.js',
     './js/app/lexicon.js',
+    './js/lexiconGameCore.js',
+    './js/app/lexicon-game.js',
     './js/app/rewards.js',
     './js/app/clio.js',
     './js/app/streak-card.js',

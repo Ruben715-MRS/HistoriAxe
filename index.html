@@ -919,6 +919,14 @@
                     <small class="arcade-best" id="arcade-best-hangman"></small>
                 </span>
             </button>
+            <button type="button" class="arcade-card" onclick="openLexiconGame('screen-arcade')">
+                <span class="arcade-card-icon" aria-hidden="true">🧠</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="lexgame.title"></strong>
+                    <small data-i18n="lexgame.desc"></small>
+                    <small class="arcade-best" id="arcade-best-lexicon"></small>
+                </span>
+            </button>
             </div>
         </section>
     </div>
@@ -1258,6 +1266,32 @@
             <h4 class="race-recap-title" id="race-recap-title"></h4>
             <ul class="arcade-mistakes race-recap" id="race-over-list"></ul>
             <button type="button" class="btn" onclick="raceSetup()" data-i18n="arcade.replay">Rejouer</button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN : MOTS ESSENTIELS, jeu de vocabulaire hébreu (js/app/lexicon-game.js, js/lexiconGameCore.js) -->
+    <div id="screen-lexgame" class="list-screen hidden">
+        <button class="back-btn" onclick="lexgameBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="lexgame.title">Mots essentiels</h2>
+        <p class="modes-header-subtitle" id="lexgame-status" role="status"></p>
+        <div id="lexgame-play">
+            <p class="cause-question" id="lexgame-question"></p>
+            <p class="lexgame-word" id="lexgame-word" lang="he" dir="rtl"></p>
+            <div class="cause-cards" id="lexgame-options"></div>
+            <div class="wheel-feedback hidden" id="lexgame-feedback" role="status">
+                <strong id="lexgame-feedback-title"></strong>
+                <p id="lexgame-feedback-text"></p>
+                <p class="tool-small hidden" id="lexgame-feedback-note"></p>
+                <div class="lexgame-actions">
+                    <button type="button" class="btn" id="lexgame-next" onclick="lexgameContinue()"></button>
+                    <button type="button" class="btn lexgame-dict-btn" onclick="lexgameOpenDictionary()" data-i18n="lexgame.dictionary">Voir dans le dictionnaire</button>
+                </div>
+            </div>
+        </div>
+        <div class="arcade-over hidden" id="lexgame-over">
+            <h3 data-i18n="arcade.over">Partie terminée</h3>
+            <p id="lexgame-over-text"></p>
+            <button type="button" class="btn" onclick="lexgameStart()" data-i18n="arcade.replay">Rejouer</button>
         </div>
     </div>
 
@@ -2061,6 +2095,7 @@
                 <label for="tool-lexicon-input" data-i18n="tools.lexicon_label">Un mot français ou hébreu</label>
                 <input type="text" id="tool-lexicon-input" class="tool-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="roi, מלך…" data-i18n-attr="placeholder:tools.lexicon_placeholder" oninput="toolLexiconUpdate()">
             </div>
+            <button type="button" class="btn lex-train-btn" onclick="openLexiconGame('screen-tool-lexicon')" data-i18n="tools.lexicon_train">S'entraîner : Mots essentiels</button>
             <div class="lex-levels">
                 <div class="lex-levels-head">
                     <span class="tool-small" id="tool-lexicon-levels-label" data-i18n="tools.lexicon_level_label">Fréquence dans la Torah</span>
@@ -3871,6 +3906,8 @@
     <script src="js/lexiconData.js"></script>
     <script src="js/lexiconCore.js"></script>
     <script src="js/app/lexicon.js"></script>
+    <script src="js/lexiconGameCore.js"></script>
+    <script src="js/app/lexicon-game.js"></script>
     <script src="js/app/rewards.js"></script>
     <script src="js/app/clio.js"></script>
     <script src="js/app/streak-card.js"></script>

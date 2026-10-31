@@ -1960,6 +1960,19 @@
     "geo_title": "Jeux géographiques",
     "geo_desc": "Les pays et les grandes villes du monde : capitales, drapeaux, cartes et chiffres."
   },
+  "lexgame": {
+    "title": "Mots essentiels",
+    "desc": "Apprenez les mots les plus fréquents de la Torah, en hébreu vocalisé.",
+    "status": "Question {n} sur {total} · {score} points",
+    "ask_he_fr": "Que veut dire ce mot ?",
+    "option_aria": "Réponse {n} : {label}",
+    "right": "Bonne réponse",
+    "wrong": "Pas tout à fait",
+    "next": "Question suivante",
+    "finish": "Voir le score",
+    "found": "{found} bonnes réponses sur {total} : {score} points.",
+    "dictionary": "Voir dans le dictionnaire"
+  },
   "memory": {
     "title": "Memory chronologique",
     "desc": "Retrouvez les paires événement–date.",
@@ -2711,6 +2724,7 @@
     "lexicon_badge_1": "Rare dans la Torah",
     "lexicon_in_torah": "dont {n} dans la Torah",
     "lexicon_not_in_torah": "absent de la Torah",
+    "lexicon_train": "S'entraîner : Mots essentiels",
     "lexicon_gematria": "Guématria : {n}",
     "lexicon_caveat": "Mots, fréquences et références : Open Scriptures Hebrew Bible (licence CC BY 4.0) et lexique de Strong. La transcription est simplifiée, et les racines suivent les lexiques classiques, dont le rattachement est parfois discuté.",
     "commandments_title": "Textes de référence",
