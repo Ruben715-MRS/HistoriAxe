@@ -15020,3 +15020,15 @@ body[data-view-profile="concours"] .league-btn {
 .gem-chip strong { font-size: 24px; line-height: 1.2; }
 .gem-chip .gem-via { font-size: 13px; direction: ltr; unicode-bidi: isolate; }
 .gem-chip .gem-value { font-size: 13px; font-weight: 700; color: var(--text-dark); direction: ltr; }
+
+/* === Dictionnaire français – hébreu (js/app/lexicon.js) : une carte par mot ; l'hébreu se lit de droite à gauche === */
+.lex-list { display: flex; flex-direction: column; gap: 10px; }
+.lex-card { gap: 6px; }
+.lex-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.lex-he { font-size: 28px; line-height: 1.3; color: var(--text-dark); }
+.lex-tr { font-size: 15px; font-style: italic; color: var(--text-dark); }
+.lex-pos { flex-basis: 100%; }
+.lex-fr { margin: 0; font-size: 16px; font-weight: 700; color: var(--text-dark); }
+.lex-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lex-foot > .tool-small { flex-basis: 100%; }
+.lex-chip { min-height: 44px; padding: 6px 12px; font-size: 13px; }

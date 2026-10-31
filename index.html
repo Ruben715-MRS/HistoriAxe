@@ -1434,6 +1434,10 @@
                 <span class="arcade-card-icon" aria-hidden="true" lang="he">א</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.gematria_title"></strong><small data-i18n="tools.gematria_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('lexicon', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">📖</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.lexicon_title"></strong><small data-i18n="tools.lexicon_desc"></small></span>
+            </button>
             </div>
         </section>
         <section class="tools-group" aria-labelledby="tools-group-play">
@@ -2043,6 +2047,21 @@
                 <p class="tool-small" id="tool-gematria-sum"></p>
                 <p class="tool-small" id="tool-gematria-reduced"></p>
             </div>
+        </div>
+    </div>
+
+    <div id="screen-tool-lexicon" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('lexicon')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.lexicon_title">Dictionnaire français – hébreu</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.lexicon_intro"></p>
+        <div class="tool-panel">
+            <div class="tool-field">
+                <label for="tool-lexicon-input" data-i18n="tools.lexicon_label">Un mot français ou hébreu</label>
+                <input type="text" id="tool-lexicon-input" class="tool-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="roi, מלך…" data-i18n-attr="placeholder:tools.lexicon_placeholder" oninput="toolLexiconUpdate()">
+            </div>
+            <p class="tool-msg" id="tool-lexicon-msg" role="status"></p>
+            <div class="lex-list" id="tool-lexicon-list"></div>
+            <p class="tool-small" data-i18n="tools.lexicon_caveat"></p>
         </div>
     </div>
 
@@ -3832,6 +3851,9 @@
     <script src="js/app/commandments.js"></script>
     <script src="js/gematriaCore.js"></script>
     <script src="js/app/gematria.js"></script>
+    <script src="js/lexiconData.js"></script>
+    <script src="js/lexiconCore.js"></script>
+    <script src="js/app/lexicon.js"></script>
     <script src="js/app/rewards.js"></script>
     <script src="js/app/clio.js"></script>
     <script src="js/app/streak-card.js"></script>

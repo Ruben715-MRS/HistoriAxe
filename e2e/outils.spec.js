@@ -18,15 +18,15 @@ async function ouvrir(page, texte) {
     await page.locator('#screen-tools .arcade-card', { hasText: texte }).click();
 }
 
-test('l\'Atelier s\'ouvre depuis les catégories, range ses dix-neuf entrées en six groupes et revient', async ({ page }) => {
+test('l\'Atelier s\'ouvre depuis les catégories, range ses vingt entrées en six groupes et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card')).toHaveCount(19);
+    await expect(page.locator('#screen-tools .arcade-card')).toHaveCount(20);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group')).toHaveCount(6);
     await expect(page.locator('#screen-tools .tools-group .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition', 'Jeux et exploration']);
     await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(5);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(6);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
@@ -664,6 +664,38 @@ test('généalogie biblique, à l\'horizontale : déplier une branche fait défi
         return r.left >= view.left - 1 && r.right <= view.right + 1;
     });
     expect(visible).toBe(true);
+});
+
+test('dictionnaire français – hébreu : recherche dans les deux sens, famille d\'une racine, lien vers la guématria', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Dictionnaire français – hébreu' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+    expect(await page.locator('#screen-tool-lexicon').innerText()).not.toContain('tools.');
+
+    // Sans saisie : tout le dictionnaire.
+    expect(await page.locator('#tool-lexicon-list .lex-card').count()).toBeGreaterThanOrEqual(50);
+
+    // Français : « roi » → מֶלֶךְ en premier.
+    await page.locator('#tool-lexicon-input').fill('roi');
+    await expect(page.locator('#tool-lexicon-list .lex-card').first().locator('.lex-he')).toHaveText('מֶלֶךְ');
+
+    // Hébreu sans voyelles, avec préfixe : « le roi ».
+    await page.locator('#tool-lexicon-input').fill('המלך');
+    await expect(page.locator('#tool-lexicon-list .lex-card').first().locator('.lex-he')).toHaveText('מֶלֶךְ');
+
+    // Un clic sur la racine : toute la famille (4 mots).
+    await page.locator('#tool-lexicon-list .lex-card').first().getByRole('button', { name: /Voir tous les mots de la racine/ }).click();
+    await expect(page.locator('#tool-lexicon-input')).toHaveValue('מלך');
+    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(4);
+    await expect(page.locator('#tool-lexicon-msg')).toContainText('4 mots');
+
+    // Le bouton « Guématria » ouvre l'outil avec le mot : מלך = 40 + 30 + 20 = 90.
+    await page.locator('#tool-lexicon-list .lex-card').first().getByRole('button', { name: /Guématria/ }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-gematria');
+    await expect(page.locator('#tool-gematria-big')).toHaveText('90');
+    await page.locator('#screen-tool-gematria .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
 });
 
 test('guématria : les quatre modes, la valeur sous chaque lettre et la réduction', async ({ page }) => {

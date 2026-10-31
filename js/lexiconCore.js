@@ -1,0 +1,119 @@
+// =========================================================================
+// === HISTORIAXE — DICTIONNAIRE FRANÇAIS – HÉBREU BIBLIQUE (recherche, sans DOM) ===
+// =========================================================================
+// La recherche dans les deux sens, sur les entrées de js/lexiconData.js (voir js/app/lexicon.js pour l'écran).
+//  - En français : sans tenir compte des accents ni des majuscules ; un mot exact passe avant un début de mot, qui passe avant un mot dans une phrase.
+//  - En hébreu : sans voyelles ni signes de cantillation, les lettres finales comptant comme les lettres ordinaires. Les préfixes courants
+//    (ו « et », ה « le », ב « dans », ל « pour », כ « comme », מ « de », ש « que ») sont retirés si le mot tel quel ne donne rien : הַמֶּלֶךְ trouve מֶלֶךְ.
+//  - Une racine de trois lettres que le dictionnaire connaît donne toute sa famille de mots.
+
+(function (root, factory) {
+    if (typeof module === 'object' && typeof module.exports === 'object') module.exports = factory(require('./lexiconData.js'));
+    else root.LexiconCore = factory(root.LexiconData);
+})(typeof self !== 'undefined' ? self : this, function (Data) {
+    'use strict';
+
+    var FINALS = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+    var PREFIXES = 'ובהלכמש';
+    var MAX_RESULTS = 40;
+
+    // « הַמֶּלֶךְ » → « המלכ » : les lettres hébraïques seules, sans voyelles, finales ramenées à la forme ordinaire.
+    function normalizeHebrew(text) {
+        return String(text == null ? '' : text).split('').map(function (ch) { return FINALS[ch] || ch; })
+            .filter(function (ch) { return ch >= 'א' && ch <= 'ת'; }).join('');
+    }
+
+    // « Père » → « pere » : minuscules, sans accents, sans ponctuation (les apostrophes et traits d'union deviennent des espaces).
+    function normalizeFrench(text) {
+        return String(text == null ? '' : text).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+            .replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+
+    function hasHebrew(text) { return /[א-ת]/.test(String(text == null ? '' : text)); }
+
+    var ENTRIES = Data.ENTRIES.map(function (e, i) {
+        return {
+            id: i, he: e[0], tr: e[1], pos: e[2], fr: e[3], root: e[4], ref: e[5], note: e[6] || null,
+            key: normalizeHebrew(e[0]), rootKey: e[4] ? normalizeHebrew(e[4]) : null,
+            frKeys: e[3].map(normalizeFrench)
+        };
+    });
+
+    function entryById(id) { return ENTRIES[id] || null; }
+
+    // Tous les mots d'une racine (écrite avec ou sans voyelles), dans l'ordre du dictionnaire.
+    function family(rootText) {
+        var key = normalizeHebrew(rootText);
+        if (!key) return [];
+        return ENTRIES.filter(function (e) { return e.rootKey === key; });
+    }
+
+    // Les écritures possibles d'un mot sans ses préfixes : lui-même, puis privé d'une ou de deux lettres de préfixe (il reste au moins deux lettres).
+    function prefixVariants(key) {
+        var out = [key];
+        if (key.length >= 3 && PREFIXES.indexOf(key.charAt(0)) >= 0) out.push(key.slice(1));
+        if (key.length >= 4 && PREFIXES.indexOf(key.charAt(0)) >= 0 && PREFIXES.indexOf(key.charAt(1)) >= 0) out.push(key.slice(2));
+        return out;
+    }
+
+    function searchHebrew(text) {
+        var key = normalizeHebrew(text);
+        if (!key) return { kind: 'empty', results: [] };
+        // Une racine connue : toute la famille.
+        var fam = key.length === 3 ? family(key) : [];
+        var rootHit = fam.length > 0;
+        var variants = prefixVariants(key);
+        var scored = [];
+        ENTRIES.forEach(function (e) {
+            var score = 0;
+            variants.forEach(function (v, i) {
+                if (e.key === v) score = Math.max(score, i === 0 ? 100 : 80);
+                else if (v.length >= 2 && e.key.indexOf(v) === 0) score = Math.max(score, i === 0 ? 50 : 40);
+                else if (v.length >= 3 && e.key.indexOf(v) > 0) score = Math.max(score, 20);
+            });
+            if (score) scored.push({ entry: e, score: score });
+        });
+        scored.sort(function (a, b) { return b.score - a.score || a.entry.id - b.entry.id; });
+        var results = scored.slice(0, MAX_RESULTS).map(function (s) { return s.entry; });
+        if (rootHit) {
+            // La famille d'abord, puis les autres résultats éventuels.
+            var seen = {};
+            fam.forEach(function (e) { seen[e.id] = true; });
+            return { kind: 'root', root: fam[0].root, family: fam, results: fam.concat(results.filter(function (e) { return !seen[e.id]; })) };
+        }
+        return { kind: 'hebrew', results: results };
+    }
+
+    function searchFrench(text) {
+        var q = normalizeFrench(text);
+        if (!q) return { kind: 'empty', results: [] };
+        var scored = [];
+        ENTRIES.forEach(function (e) {
+            var score = 0;
+            e.frKeys.forEach(function (g, i) {
+                var s = 0;
+                var words = g.split(' ');
+                if (g === q) s = i === 0 ? 100 : 90;
+                else if (words.indexOf(q) >= 0) s = 70;                  // le mot dans une expression : « être roi »
+                else if (g.indexOf(q) === 0) s = 60;                     // un début de traduction : « rég » → « régner »
+                else if (q.length >= 3 && words.some(function (w) { return w.indexOf(q) === 0; })) s = 40;
+                score = Math.max(score, s);
+            });
+            if (score) scored.push({ entry: e, score: score });
+        });
+        scored.sort(function (a, b) { return b.score - a.score || a.entry.id - b.entry.id; });
+        return { kind: 'french', results: scored.slice(0, MAX_RESULTS).map(function (s) { return s.entry; }) };
+    }
+
+    // La recherche : de l'hébreu si le texte contient une lettre hébraïque, du français sinon. Un texte vide donne tout le dictionnaire.
+    function search(text) {
+        var s = String(text == null ? '' : text).trim();
+        if (!s) return { kind: 'all', results: ENTRIES.slice() };
+        return hasHebrew(s) ? searchHebrew(s) : searchFrench(s);
+    }
+
+    return {
+        ENTRIES: ENTRIES, normalizeHebrew: normalizeHebrew, normalizeFrench: normalizeFrench, hasHebrew: hasHebrew,
+        entryById: entryById, family: family, search: search
+    };
+});
