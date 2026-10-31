@@ -21,7 +21,7 @@ async function ouvrir(page, texte) {
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(19);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(20);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
@@ -1252,4 +1252,20 @@ test('superficies : le beit seah vaut 576 m² avec Rav Naé, et l\'onglet propos
     await page.locator('.measures-converter .tool-history-chips button', { hasText: 'Hazon' }).click();
     await expect(page.locator('#tool-measures-rows .tool-row', { hasText: 'Mètre carré' }).locator('.tool-row-value')).toHaveText('≈ 829,4');
     await expect(page.locator('.measures-lesson .measures-table')).toBeVisible();
+});
+
+test('« Ce jour-là dans l\'histoire » : dans le groupe Calendriers, un jour se choisit et affiche ses faits, phare en tête', async ({ page }) => {
+    await ouvrir(page, 'Ce jour-là');
+    expect(await visibleScreen(page)).toBe('screen-tool-onthisday');
+    await page.selectOption('#otd-month', '7');
+    await page.selectOption('#otd-day', '14');
+    await expect(page.locator('#otd-title')).toHaveText('14 juillet');
+    await expect(page.locator('#otd-list .onthisday-entry-title').first()).toHaveText('Prise de la Bastille');
+    await expect(page.locator('#otd-list .onthisday-entry.is-phare')).toHaveCount(1);
+    await page.selectOption('#otd-month', '2');
+    await expect(page.locator('#otd-day option')).toHaveCount(29);
+    await page.selectOption('#otd-day', '29');
+    await expect(page.locator('#otd-list .onthisday-julian')).toHaveCount(1);
+    await page.locator('#screen-tool-onthisday .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
 });

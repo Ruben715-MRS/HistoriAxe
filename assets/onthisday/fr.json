@@ -1,0 +1,68 @@
+{
+  "_meta": {
+    "titre": "Ce jour-là dans l'histoire",
+    "etat": "exemple : 3 jours sur 366, format à valider",
+    "relecture": "À relire par un enseignant avant publication",
+    "regles": "Une entrée par fait, date exacte (jour, mois, année). Avant le 15 octobre 1582, style « julien ». Au plus une entrée « phare » par jour. Les dates incertaines ne sont pas publiées."
+  },
+  "days": {
+    "01-01": [
+      {
+        "annee": 1801,
+        "style": "gregorien",
+        "titre": "Découverte de Cérès à Palerme",
+        "explication": "Le 1er janvier 1801, l'astronome italien Giuseppe Piazzi observe depuis Palerme un petit astre en mouvement entre Mars et Jupiter. Il le baptise Cérès. Ce corps, aujourd'hui classé planète naine, est le premier astéroïde découvert.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/C%C3%A9r%C3%A8s_(plan%C3%A8te_naine)"
+      },
+      {
+        "annee": 1804,
+        "style": "gregorien",
+        "titre": "Indépendance d'Haïti",
+        "explication": "Le 1er janvier 1804, à Gonaïves, Jean-Jacques Dessalines proclame l'indépendance de Saint-Domingue, première république noire née d'une révolte d'esclaves. Il la nomme Haïti, nom taïno de l'île. C'est la seule indépendance de l'histoire obtenue à la suite d'une révolte d'esclaves réussie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Ind%C3%A9pendance_d%27Ha%C3%AFti",
+        "phare": true
+      },
+      {
+        "annee": 1863,
+        "style": "gregorien",
+        "titre": "Proclamation d'émancipation aux États-Unis",
+        "explication": "Le 1er janvier 1863, le président Abraham Lincoln signe la proclamation d'émancipation. Elle déclare libres les esclaves des États confédérés en rébellion. Ce texte ne met pas fin à l'esclavage partout, mais il transforme la guerre de Sécession en combat contre l'esclavage.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Proclamation_d%27%C3%A9mancipation"
+      }
+    ],
+    "02-29": [
+      {
+        "annee": 1504,
+        "style": "julien",
+        "titre": "Christophe Colomb prédit une éclipse de Lune",
+        "explication": "Bloqué sur la côte de la Jamaïque, Christophe Colomb annonce aux habitants qu'il fera disparaître la Lune. Il s'appuie sur ses tables astronomiques, qui prévoient une éclipse le 29 février 1504 (date julienne). L'éclipse se produit, et les autochtones lui apportent des vivres.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Christophe_Colomb",
+        "phare": true
+      },
+      {
+        "annee": 1960,
+        "style": "gregorien",
+        "titre": "Séisme meurtrier à Agadir",
+        "explication": "Le 29 février 1960, peu avant minuit, un violent séisme frappe la ville d'Agadir, au Maroc. La ville est largement détruite et le bilan humain est très lourd, avec plusieurs milliers de morts. Le drame conduit à reconstruire la ville selon des normes antisismiques.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/S%C3%A9isme_d%27Agadir_de_1960"
+      }
+    ],
+    "07-14": [
+      {
+        "annee": 1789,
+        "style": "gregorien",
+        "titre": "Prise de la Bastille",
+        "explication": "Le 14 juillet 1789, des insurgés parisiens prennent la forteresse de la Bastille, symbole de l'arbitraire royal. Le gouverneur est tué. L'événement devient le symbole de la Révolution française et de la fin de l'Ancien Régime.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Prise_de_la_Bastille",
+        "phare": true
+      },
+      {
+        "annee": 1790,
+        "style": "gregorien",
+        "titre": "Fête de la Fédération",
+        "explication": "Le 14 juillet 1790, un an après la prise de la Bastille, des milliers de fédérés et de Parisiens se réunissent au Champ-de-Mars pour célébrer l'unité de la nation. La fête marque l'union des provinces et la fidélité à la Constitution en préparation.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/F%C3%AAte_de_la_F%C3%A9d%C3%A9ration"
+      }
+    ]
+  }
+}

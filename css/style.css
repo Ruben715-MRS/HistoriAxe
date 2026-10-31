@@ -15137,3 +15137,26 @@ body[data-view-profile="concours"] .league-btn {
 .kor-counters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .kor-he-small { font-size: 20px; }
 @media (max-width: 380px) { .kor-counters { grid-template-columns: 1fr; } }
+
+/* Ce jour-là dans l'histoire (js/app/onthisday.js) */
+.onthisday-pick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    max-width: 720px;
+    margin: 0 auto 10px;
+}
+.onthisday-pick label { font-weight: 600; color: var(--text-dark); }
+.onthisday-pick select { min-width: 120px; }
+.onthisday-title { max-width: 720px; margin: 12px auto 6px; font-size: 1.15rem; font-weight: 700; }
+.onthisday-list { list-style: none; margin: 0 auto; padding: 0; max-width: 720px; display: grid; gap: 12px; }
+.onthisday-entry { padding: 12px 14px; border-radius: 10px; background: var(--surface, rgba(0, 0, 0, 0.04)); }
+.onthisday-entry.is-phare { border: 2px solid var(--accent, #b8860b); }
+.onthisday-badge { display: inline-block; margin-bottom: 4px; font-size: 0.8rem; font-weight: 700; color: var(--accent, #b8860b); }
+.onthisday-year { margin: 0; font-size: 0.85rem; opacity: 0.75; }
+.onthisday-entry-title { margin: 2px 0 6px; font-size: 1.05rem; font-weight: 700; }
+.onthisday-text { margin: 0 0 6px; line-height: 1.5; }
+.onthisday-julian { margin: 0 0 6px; }
+.onthisday-link { font-size: 0.9rem; }
+@media (max-width: 380px) { .onthisday-pick select { min-width: 0; flex: 1 1 100%; } }
