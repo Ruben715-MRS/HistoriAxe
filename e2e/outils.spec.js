@@ -713,6 +713,20 @@ test('dictionnaire français – hébreu : recherche dans les deux sens, famille
     await page.locator('#tool-lexicon-input').fill('מלך');
     await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(5);
 
+    // Le filtre par fréquence dans la Torah : très fréquents (143 mots, pastille à trois points), absents (171 mots, sans pastille).
+    await page.locator('#tool-lexicon-input').fill('');
+    await page.locator('#tool-lexicon-level-3').click();
+    await expect(page.locator('#tool-lexicon-level-3')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-lexicon-msg')).toContainText('143 mots');
+    await expect(page.locator('#tool-lexicon-list .lex-card').first().locator('.lex-level-3')).toContainText('Très fréquent dans la Torah');
+    await page.locator('#tool-lexicon-level-0').click();
+    await expect(page.locator('#tool-lexicon-msg')).toContainText('171 mots');
+    await expect(page.locator('#tool-lexicon-list .lex-level')).toHaveCount(0);
+    await expect(page.locator('#tool-lexicon-list .lex-card').first()).toContainText('absent de la Torah');
+    // Le filtre agit aussi sur l'index : un second clic le retire.
+    await page.locator('#tool-lexicon-level-0').click();
+    await expect(page.locator('#tool-lexicon-level-all')).toHaveAttribute('aria-pressed', 'true');
+
     // Le bouton « Guématria » ouvre l'outil avec le mot : מלך = 40 + 30 + 20 = 90.
     await page.locator('#tool-lexicon-list .lex-card').first().getByRole('button', { name: /Guématria/ }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-gematria');

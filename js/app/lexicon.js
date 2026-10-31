@@ -4,7 +4,9 @@
 // On tape un mot français ou hébreu : les entrées correspondantes s'affichent (mot vocalisé, transcription, catégorie, traductions, verset,
 // fréquence, racine, valeur en guématria). Un clic sur la racine donne toute sa famille de mots ; un clic sur la valeur ouvre l'outil Guématria
 // avec le mot. Sans saisie, tout le dictionnaire s'affiche, du mot le plus fréquent au moins fréquent, par pages de 40 cartes (un millier de
-// cartes d'un coup serait lourd). Au-dessus : l'index des 22 lettres, pour feuilleter les mots ou les racines par initiale.
+// cartes d'un coup serait lourd). Au-dessus : l'index des 22 lettres, pour feuilleter les mots ou les racines par initiale, et un filtre par
+// niveau de fréquence dans la Torah (de 1 à 3 comme la renommée des figures : très fréquent, courant, rare ; seuils dans js/lexiconCore.js). Le
+// filtre agit sur la liste complète, les lettres et les recherches ; la famille d'une racine, elle, s'affiche toujours en entier.
 // La recherche est dans js/lexiconCore.js, les mots dans js/lexiconData.js, les textes sous `tools.lexicon_*` de ui/fr.json.
 // Tout ce qui vient de la saisie passe par textContent, jamais par du HTML.
 
@@ -15,13 +17,27 @@ let lexiconLast = null;
 // L'index des lettres : la lettre choisie ('' = aucune) et ce qu'on feuillette, les mots ou les racines.
 let lexiconLetter = '';
 let lexiconView = 'words';
-let lexiconStats = null;
+// Le filtre : 'all', ou le niveau 0 (absent de la Torah), 1 (rare), 2 (courant) ou 3 (très fréquent).
+let lexiconLevel = 'all';
 
 function toolLexiconInit() {
     toolEl('tool-lexicon-input').value = '';
     lexiconLetter = '';
     lexiconView = 'words';
+    lexiconLevel = 'all';
     toolLexiconUpdate();
+}
+
+// Le niveau demandé au cœur de recherche (undefined = tous).
+function lexiconWantedLevel() { return lexiconLevel === 'all' ? undefined : lexiconLevel; }
+
+// Ce qu'il faut afficher : les mots de la lettre ouverte, ou le résultat de la recherche (la famille d'une racine n'est jamais filtrée).
+function lexiconCompute() {
+    const level = lexiconWantedLevel();
+    if (lexiconLetter) return { kind: 'letter', letter: lexiconLetter, results: LexiconCore.byInitial(lexiconLetter, level) };
+    const found = LexiconCore.search(toolEl('tool-lexicon-input').value);
+    if (level !== undefined && found.kind !== 'root') found.results = LexiconCore.filterByLevel(found.results, level);
+    return found;
 }
 
 function lexiconNWords(n) { return t(n === 1 ? 'tools.lexicon_n_words_one' : 'tools.lexicon_n_words', { n: n }); }
@@ -34,10 +50,9 @@ function lexiconLetterName(letter) {
 
 // Les 22 boutons, de droite à gauche (l'alef à droite) : la lettre, et dessous combien de mots (ou de racines) elle ouvre.
 function toolLexiconIndexRender() {
-    if (!lexiconStats) lexiconStats = LexiconCore.initialStats();
     const holder = toolEl('tool-lexicon-index');
     toolClear(holder);
-    lexiconStats.forEach(stat => {
+    LexiconCore.initialStats(lexiconWantedLevel()).forEach(stat => {
         const n = lexiconView === 'roots' ? stat.roots : stat.words;
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -63,10 +78,33 @@ function toolLexiconLetter(letter) {
     lexiconLetter = letter === lexiconLetter ? '' : letter;
     toolEl('tool-lexicon-input').value = '';
     lexiconShown = LEXICON_PAGE;
-    lexiconLast = lexiconLetter ? { kind: 'letter', letter: lexiconLetter, results: LexiconCore.byInitial(lexiconLetter) } : LexiconCore.search('');
+    lexiconLast = lexiconCompute();
     toolLexiconRender();
     const screen = toolEl('screen-tool-lexicon');
     if (screen) screen.scrollTop = 0;
+}
+
+// Les cinq boutons du filtre : toutes, très fréquents, courants, rares, absents de la Torah.
+function toolLexiconLevelsRender() {
+    const holder = toolEl('tool-lexicon-levels');
+    toolClear(holder);
+    ['all', 3, 2, 1, 0].forEach(level => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-history-chip';
+        btn.id = 'tool-lexicon-level-' + level;
+        btn.setAttribute('aria-pressed', level === lexiconLevel ? 'true' : 'false');
+        btn.textContent = t('tools.lexicon_level_' + level);
+        btn.onclick = () => toolLexiconLevel(level);
+        holder.appendChild(btn);
+    });
+}
+
+function toolLexiconLevel(level) {
+    lexiconLevel = level === lexiconLevel ? 'all' : level;
+    lexiconShown = LEXICON_PAGE;
+    lexiconLast = lexiconCompute();
+    toolLexiconRender();
 }
 
 function toolLexiconView(view) {
@@ -88,6 +126,19 @@ function lexiconHebrew(tag, text, className) {
     return el;
 }
 
+// La pastille du niveau de fréquence dans la Torah : trois points (1, 2 ou 3 pleins), toujours avec un libellé écrit. Rien pour un mot absent de la Torah.
+function lexiconLevelBadge(level) {
+    const badge = document.createElement('span');
+    badge.className = 'lex-level lex-level-' + level;
+    const pips = document.createElement('span');
+    pips.className = 'lex-pips';
+    pips.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 3; i++) pips.appendChild(document.createElement('i'));
+    badge.appendChild(pips);
+    badge.appendChild(document.createTextNode(t('tools.lexicon_badge_' + level)));
+    return badge;
+}
+
 function lexiconCard(entry) {
     const card = document.createElement('article');
     card.className = 'tool-result lex-card';
@@ -105,6 +156,7 @@ function lexiconCard(entry) {
     pos.className = 'tool-small lex-pos';
     pos.textContent = entry.pos;
     head.appendChild(pos);
+    if (entry.level > 0) head.appendChild(lexiconLevelBadge(entry.level));
     card.appendChild(head);
 
     const fr = document.createElement('p');
@@ -123,7 +175,8 @@ function lexiconCard(entry) {
     foot.className = 'lex-foot';
     const ref = document.createElement('span');
     ref.className = 'tool-small';
-    ref.textContent = t('tools.lexicon_ref') + ' ' + entry.ref + ' · ' + t(entry.occ === 1 ? 'tools.lexicon_occ_one' : 'tools.lexicon_occ', { n: entry.occ.toLocaleString('fr-FR') });
+    ref.textContent = t('tools.lexicon_ref') + ' ' + entry.ref + ' · ' + t(entry.occ === 1 ? 'tools.lexicon_occ_one' : 'tools.lexicon_occ', { n: entry.occ.toLocaleString('fr-FR') })
+        + ' (' + (entry.torah > 0 ? t('tools.lexicon_in_torah', { n: entry.torah.toLocaleString('fr-FR') }) : t('tools.lexicon_not_in_torah')) + ')';
     foot.appendChild(ref);
 
     if (entry.root) {
@@ -168,7 +221,7 @@ function toolLexiconToGematria(entry) {
 function toolLexiconUpdate() {
     lexiconShown = LEXICON_PAGE;
     lexiconLetter = '';
-    lexiconLast = LexiconCore.search(toolEl('tool-lexicon-input').value);
+    lexiconLast = lexiconCompute();
     toolLexiconRender();
 }
 
@@ -179,10 +232,11 @@ function toolLexiconRender() {
     const list = toolEl('tool-lexicon-list');
     const more = toolEl('tool-lexicon-more');
     toolClear(list);
+    toolLexiconLevelsRender();
     toolLexiconIndexRender();
     if (found.kind === 'letter' && lexiconView === 'roots') {
         // Les racines de la lettre : une puce par racine, qui mène à sa famille.
-        const groups = LexiconCore.rootsOf(found.letter);
+        const groups = LexiconCore.rootsOf(found.letter, lexiconWantedLevel());
         msg.textContent = t(groups.length ? 'tools.lexicon_letter_roots' : 'tools.lexicon_letter_roots_none', { letter: '\u2068' + found.letter + '\u2069', name: lexiconLetterName(found.letter), n: groups.length });
         const chips = document.createElement('div');
         chips.className = 'tool-history-chips lex-roots';
@@ -206,7 +260,7 @@ function toolLexiconRender() {
         msg.textContent = t('tools.lexicon_letter_words', { letter: '\u2068' + found.letter + '\u2069', name: lexiconLetterName(found.letter), n: found.results.length });
     } else if (found.kind === 'root') {
         msg.textContent = t('tools.lexicon_family', { root: '\u2068' + found.root + '\u2069', n: found.family.length });
-    } else if (found.kind === 'all') {
+    } else if (found.kind === 'all' && lexiconLevel === 'all') {
         msg.textContent = t('tools.lexicon_all', { n: found.results.length });
     } else if (!found.results.length) {
         msg.textContent = t('tools.lexicon_none');

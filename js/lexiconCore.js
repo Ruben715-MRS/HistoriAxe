@@ -6,6 +6,9 @@
 //  - En hébreu : sans voyelles ni signes de cantillation, les lettres finales comptant comme les lettres ordinaires. Les préfixes courants
 //    (ו « et », ה « le », ב « dans », ל « pour », כ « comme », מ « de », ש « que ») sont retirés si le mot tel quel ne donne rien : הַמֶּלֶךְ trouve מֶלֶךְ.
 //  - Une racine de trois lettres que le dictionnaire connaît donne toute sa famille de mots.
+//  - Les niveaux de fréquence dans la Torah (Genèse à Deutéronome), de 1 à 3, comme les niveaux de renommée des figures : 3 · très fréquent
+//    (100 occurrences ou plus), 2 · courant (20 à 99), 1 · rare (1 à 19) ; 0 pour un mot absent de la Torah (aucune marque). Les seuils sont ici,
+//    et un seul endroit : ils donnent 143 mots au niveau 3 (64 % du texte de la Torah), 378 au niveau 2 et 810 au niveau 1 ; 171 mots sont absents.
 //  - L'index des 22 lettres : les mots (ou les racines) qui commencent par une lettre, dans l'ordre alphabétique.
 // Les entrées sont rangées de la plus fréquente à la moins fréquente (js/lexiconData.js) : à score égal, le mot le plus courant passe en premier.
 
@@ -18,6 +21,16 @@
     var FINALS = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
     var PREFIXES = 'ובהלכמש';
     var MAX_RESULTS = 200;
+
+    // Les seuils des niveaux de fréquence dans la Torah (nombre d'occurrences dans les cinq livres).
+    var LEVEL_HIGH = 100;
+    var LEVEL_MID = 20;
+    function levelOf(torahCount) {
+        var n = Number(torahCount) || 0;
+        return n >= LEVEL_HIGH ? 3 : n >= LEVEL_MID ? 2 : n >= 1 ? 1 : 0;
+    }
+    // Un niveau demandé : 'all' (ou rien) = tous ; sinon 0, 1, 2 ou 3.
+    function wantsLevel(e, level) { return level === undefined || level === null || level === 'all' || e.level === level; }
 
     // « הַמֶּלֶךְ » → « המלכ » : les lettres hébraïques seules, sans voyelles, finales ramenées à la forme ordinaire.
     function normalizeHebrew(text) {
@@ -35,7 +48,7 @@
 
     var ENTRIES = Data.ENTRIES.map(function (e, i) {
         return {
-            id: i, he: e[0], tr: e[1], pos: e[2], fr: e[3], root: e[4], ref: e[5], note: e[6] || null, strong: e[7], occ: e[8], doubt: e[9] === true,
+            id: i, he: e[0], tr: e[1], pos: e[2], fr: e[3], root: e[4], ref: e[5], note: e[6] || null, strong: e[7], occ: e[8], torah: e[9] || 0, level: levelOf(e[9]), doubt: e[10] === true,
             key: normalizeHebrew(e[0]), rootKey: e[4] ? normalizeHebrew(e[4]) : null,
             frKeys: e[3].map(normalizeFrench)
         };
@@ -113,9 +126,10 @@
     var ALPHABET = 'אבגדהוזחטיכלמנסעפצקרשת'.split('');
 
     // Pour chaque lettre : combien de mots et combien de racines commencent par elle. [{ letter, words, roots }]
-    function initialStats() {
+    function initialStats(level) {
         var words = {}, roots = {}, seenRoot = {};
         ENTRIES.forEach(function (e) {
+            if (!wantsLevel(e, level)) return;
             var c = e.key.charAt(0);
             words[c] = (words[c] || 0) + 1;
             if (e.rootKey && !seenRoot[e.rootKey]) {
@@ -127,21 +141,24 @@
     }
 
     // Les mots qui commencent par une lettre, dans l'ordre alphabétique (à lettres égales, le plus fréquent d'abord).
-    function byInitial(letter) {
+    function byInitial(letter, level) {
         var l = normalizeHebrew(letter).charAt(0);
-        return ENTRIES.filter(function (e) { return l && e.key.charAt(0) === l; })
+        return ENTRIES.filter(function (e) { return l && e.key.charAt(0) === l && wantsLevel(e, level); })
             .sort(function (a, b) { return a.key < b.key ? -1 : a.key > b.key ? 1 : a.id - b.id; });
     }
 
     // Les racines qui commencent par une lettre, dans l'ordre alphabétique, avec leurs mots : [{ root, entries }].
-    function rootsOf(letter) {
+    function rootsOf(letter, level) {
         var l = normalizeHebrew(letter).charAt(0);
         var groups = {};
         ENTRIES.forEach(function (e) {
-            if (e.rootKey && l && e.rootKey.charAt(0) === l) (groups[e.rootKey] = groups[e.rootKey] || { root: e.root, entries: [] }).entries.push(e);
+            if (wantsLevel(e, level) && e.rootKey && l && e.rootKey.charAt(0) === l) (groups[e.rootKey] = groups[e.rootKey] || { root: e.root, entries: [] }).entries.push(e);
         });
         return Object.keys(groups).sort().map(function (k) { return groups[k]; });
     }
+
+    // Garde, parmi des résultats de recherche, les mots d'un niveau (voir levelOf).
+    function filterByLevel(list, level) { return list.filter(function (e) { return wantsLevel(e, level); }); }
 
     // La recherche : de l'hébreu si le texte contient une lettre hébraïque, du français sinon. Un texte vide donne tout le dictionnaire.
     function search(text) {
@@ -152,6 +169,7 @@
 
     return {
         ENTRIES: ENTRIES, normalizeHebrew: normalizeHebrew, normalizeFrench: normalizeFrench, hasHebrew: hasHebrew,
+        LEVEL_HIGH: LEVEL_HIGH, LEVEL_MID: LEVEL_MID, levelOf: levelOf, filterByLevel: filterByLevel,
         ALPHABET: ALPHABET, initialStats: initialStats, byInitial: byInitial, rootsOf: rootsOf,
         entryById: entryById, family: family, search: search
     };

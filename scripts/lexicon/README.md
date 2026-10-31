@@ -36,13 +36,17 @@ Penser à augmenter `CACHE_VERSION` dans `sw.js` (les données sont dans la coqu
 
 | Donnée | Source |
 |---|---|
-| Fréquence (nombre d'occurrences), première référence | Open Scriptures Hebrew Bible, texte hébreu lemmatisé (morphhb), licence **CC BY 4.0** |
+| Fréquence (nombre d'occurrences), nombre d'occurrences dans la Torah, première référence | Open Scriptures Hebrew Bible, texte hébreu lemmatisé (morphhb), licence **CC BY 4.0** |
 | Mot vocalisé, catégorie, étymologie (d'où la racine) | Lexique de Strong, via Open Scriptures Hebrew Lexicon (Strong 1890, domaine public) |
 | Traductions françaises, remarques | Écrites à la main (`glosses-fr.tsv`) : **à relire par une personne compétente en hébreu biblique** |
 | Transcription | Automatique et simplifiée (`build.py`, fonction `translit`) : ni consonnes doublées, ni distinction de toutes les voyelles |
 
 ## Choix
 
+- **Niveaux de fréquence dans la Torah** : `extract.py` compte chaque mot dans les cinq premiers livres (dernière colonne des candidats) ; `build.py` l'écrit
+  dans les données (9ᵉ champ de chaque entrée) ; le niveau se déduit du compte dans `js/lexiconCore.js` (`LEVEL_HIGH` = 100 : très fréquent ; `LEVEL_MID` = 20 :
+  courant ; en dessous, rare ; 0 : absent de la Torah). Pour changer un seuil, ne modifier que ces deux constantes. Un même verbe compté sous deux numéros de
+  Strong est additionné pour la Torah dans `build.py` (`TORAH_MERGE` : הָלַךְ + יָלַךְ).
 - **1 500 mots** : les 1 400 mots communs les plus fréquents (jusqu'à 17 occurrences), plus les 100 noms propres les plus fréquents (jusqu'à 42
   occurrences), plus quelques mots moins fréquents qui complètent une famille de racine ou une lettre (le vav). Ils couvrent environ 90 % des mots
   du texte. Les mots araméens sont exclus.

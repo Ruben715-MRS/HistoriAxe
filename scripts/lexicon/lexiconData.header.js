@@ -8,6 +8,7 @@
 // moins fréquents qui complètent une famille de racine ou une lettre (le vav n'ouvre que dix mots de la Bible), rangés du plus fréquent au moins fréquent. Chaque entrée :
 //   [mot vocalisé, transcription, catégorie, traductions (la première est la principale), racine à trois lettres (sans voyelles) ou null,
 //    première référence du mot dans la Bible, remarque ou null, numéro de Strong, nombre d'occurrences dans la Bible hébraïque,
+//    nombre d'occurrences dans la Torah (Genèse à Deutéronome) : le niveau de fréquence s'en déduit (seuils dans js/lexiconCore.js),
 //    et `true` en dernière position si la traduction est à vérifier (repérage interne pour la relecture, jamais affiché)]
 // La forme donnée est celle du dictionnaire : le nom au singulier, le verbe à l'accompli, 3e personne du masculin singulier (« il a fait »).
 // Le nombre d'occurrences compte toutes les formes du mot dans le texte hébreu (Open Scriptures Hebrew Bible), hors araméen. Le même verbe

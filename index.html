@@ -2061,6 +2061,11 @@
                 <label for="tool-lexicon-input" data-i18n="tools.lexicon_label">Un mot français ou hébreu</label>
                 <input type="text" id="tool-lexicon-input" class="tool-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="roi, מלך…" data-i18n-attr="placeholder:tools.lexicon_placeholder" oninput="toolLexiconUpdate()">
             </div>
+            <div class="lex-levels">
+                <span class="tool-small" id="tool-lexicon-levels-label" data-i18n="tools.lexicon_level_label">Fréquence dans la Torah</span>
+                <div class="tool-history-chips" id="tool-lexicon-levels" role="group" aria-labelledby="tool-lexicon-levels-label"></div>
+                <p class="tool-small" data-i18n="tools.lexicon_level_help"></p>
+            </div>
             <div class="lex-index" id="tool-lexicon-index" role="group" aria-label="Index des lettres : choisir une initiale" data-i18n-attr="aria-label:tools.lexicon_index_aria" dir="rtl"></div>
             <div class="tool-history-chips hidden" id="tool-lexicon-view" role="group" aria-label="Feuilleter les mots ou les racines" data-i18n-attr="aria-label:tools.lexicon_view_aria">
                 <button type="button" class="tool-history-chip" id="tool-lexicon-view-words" aria-pressed="true" onclick="toolLexiconView('words')" data-i18n="tools.lexicon_view_words">Mots</button>

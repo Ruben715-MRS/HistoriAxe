@@ -21,6 +21,9 @@ POS = {
 # Le Tétragramme ne se transcrit pas : on donne la lecture traditionnelle (celle des voyelles notées).
 TR_OVERRIDE = {'H3068': 'adonaï', 'H3069': 'elohim', 'H3389': 'yerouchalaïm'}
 
+# Un même verbe compté sous deux numéros de Strong : pour la Torah, on additionne (sinon הָלַךְ, 85, paraîtrait moins courant que יָלַךְ, 229).
+TORAH_MERGE = [('H1980', 'H3212')]
+
 MARKS_DROP = re.compile('[֑-ֽֿ֯׀׃-׆]')
 CONS = {'ב': 'v', 'ג': 'g', 'ד': 'd', 'ה': 'h', 'ו': 'v', 'ז': 'z', 'ח': 'ḥ', 'ט': 't', 'י': 'y', 'כ': 'kh', 'ך': 'kh', 'ל': 'l', 'מ': 'm', 'ם': 'm',
         'נ': 'n', 'ן': 'n', 'ס': 's', 'ע': 'ʿ', 'פ': 'f', 'ף': 'f', 'צ': 'ts', 'ץ': 'ts', 'ק': 'q', 'ר': 'r', 'ש': 'ch', 'ת': 't', 'א': ''}
@@ -93,6 +96,9 @@ def main(cand_path, gloss_path):
         f = l.rstrip('\n').split('\t')
         gl[f[0]] = f
         order.append(f[0])
+    torah = {n: int(c[8]) for n, c in cands.items() if len(c) > 8}
+    for a, b in TORAH_MERGE:
+        torah[a] = torah[b] = torah.get(a, 0) + torah.get(b, 0)
     rows = []
     for n in order:
         c = cands[n]
@@ -106,7 +112,7 @@ def main(cand_path, gloss_path):
         doubt = note == '?' or (len(g) > 5 and g[5] == '?')
         if note == '?':
             note = None
-        entry = [he, TR_OVERRIDE.get(n) or translit(he), pos, fr, root or None, ref, note, strong, occ]
+        entry = [he, TR_OVERRIDE.get(n) or translit(he), pos, fr, root or None, ref, note, strong, occ, torah.get(n, 0)]
         if doubt:
             entry.append(True)
         rows.append((occ, entry))

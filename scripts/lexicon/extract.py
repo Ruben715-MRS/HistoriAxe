@@ -5,7 +5,8 @@ Entrée : un dossier contenant
   wlc/*.xml          — les 39 livres de l'Open Scriptures Hebrew Bible (morphhb, CC BY 4.0), lemmatisés par numéro de Strong
   HebrewStrong.xml   — le lexique de Strong (Open Scriptures Hebrew Lexicon ; Strong 1890, domaine public)
 Sortie (sur la sortie standard, une ligne par mot, séparée par des tabulations) :
-  strong, fréquence, première référence, catégorie Strong, mot vocalisé, racine déduite, définition anglaise, étymologie Strong
+  strong, fréquence, première référence, catégorie Strong, mot vocalisé, racine déduite, définition anglaise, étymologie Strong, fréquence dans la Torah
+(la Torah : la Genèse, l'Exode, le Lévitique, les Nombres et le Deutéronome ; la dernière colonne a été ajoutée à la fin pour ne rien décaler)
 Les mots araméens sont exclus. Les noms propres sont conservés (catégorie « n-pr… ») : le choix se fait à l'étape suivante.
 Usage : python3 extract.py DOSSIER > candidats.tsv
 """
@@ -25,8 +26,10 @@ def consonants(s):
     s = re.sub(r'[֑-ׇ]', '', s)
     return ''.join(c for c in s if 'א' <= c <= 'ת')
 
+TORAH = ['Gen', 'Exod', 'Lev', 'Num', 'Deut']
+
 def main(folder):
-    count, first = Counter(), {}
+    count, first, torah = Counter(), {}, Counter()
     for book in ORDER:
         path = os.path.join(folder, 'wlc', book + '.xml')
         verse = None
@@ -41,6 +44,8 @@ def main(folder):
                     if m2:
                         n = 'H' + m2.group(1)
                         count[n] += 1
+                        if book in TORAH:
+                            torah[n] += 1
                         first.setdefault(n, verse)
     xml = open(os.path.join(folder, 'HebrewStrong.xml'), encoding='utf-8').read()
     entries = {}
@@ -78,7 +83,7 @@ def main(folder):
         e = entries.get(n)
         if not e or e['lang'] not in ('heb', 'x-pn'):
             continue
-        print('\t'.join([n, str(k), first[n], e['pos'], e['he'], root_of(n), clean(e['mean']), clean(e['src'])]))
+        print('\t'.join([n, str(k), first[n], e['pos'], e['he'], root_of(n), clean(e['mean']), clean(e['src']), str(torah[n])]))
 
 if __name__ == '__main__':
     main(sys.argv[1])

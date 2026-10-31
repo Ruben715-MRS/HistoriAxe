@@ -73,6 +73,67 @@ test('les traductions à vérifier (repérage interne, jamais affiché) : peu no
     assert.ok(!/à vérifier/i.test(fr.slice(fr.indexOf('"lexicon_title"'), fr.indexOf('"lexicon_title"') + 4000)), 'aucun texte « à vérifier » dans l\'écran du dictionnaire');
 });
 
+test('les niveaux de fréquence dans la Torah : seuils 100 et 20, comme les trois niveaux de renommée', () => {
+    assert.equal(L.LEVEL_HIGH, 100);
+    assert.equal(L.LEVEL_MID, 20);
+    [[0, 0], [1, 1], [19, 1], [20, 2], [99, 2], [100, 3], [4153, 3], [undefined, 0], [null, 0]].forEach(([n, level]) => assert.equal(L.levelOf(n), level, String(n)));
+    // La répartition mesurée sur les mots du dictionnaire (voir scripts/lexicon/README.md).
+    const count = [0, 0, 0, 0];
+    L.ENTRIES.forEach(e => count[e.level]++);
+    assert.ok(count[3] >= 130 && count[3] <= 160, 'très fréquents : ' + count[3]);
+    assert.ok(count[2] >= 350 && count[2] <= 410, 'courants : ' + count[2]);
+    assert.ok(count[1] >= 780 && count[1] <= 840, 'rares : ' + count[1]);
+    assert.ok(count[0] >= 150 && count[0] <= 190, 'absents de la Torah : ' + count[0]);
+    assert.equal(count.reduce((a, b) => a + b, 0), L.ENTRIES.length);
+});
+
+test('les niveaux : les comptes de la Torah sont cohérents avec ceux de la Bible', () => {
+    L.ENTRIES.forEach(e => {
+        assert.ok(Number.isInteger(e.torah) && e.torah >= 0, e.strong);
+        assert.equal(e.level, L.levelOf(e.torah), e.strong);
+        // Un mot ne peut pas être plus fréquent dans la Torah que dans toute la Bible (sauf le verbe « aller », dont les deux numéros sont additionnés).
+        if (e.strong !== 'H1980' && e.strong !== 'H3212') assert.ok(e.torah <= e.occ, e.strong + ' : ' + e.torah + ' > ' + e.occ);
+    });
+    const by = n => L.ENTRIES.find(e => e.strong === n);
+    assert.equal(by('H853').level, 3);
+    assert.equal(by('H430').level, 3, 'Elohim');
+    assert.equal(by('H3068').level, 3, 'le Tétragramme');
+    assert.equal(by('H8451').level, 2, 'Torah (56 occurrences dans la Torah)');
+    assert.equal(by('H4428').torah > 100, true, 'roi');
+    // « Aller » : deux numéros de Strong pour un verbe, additionnés (85 + 229 = 314) : même niveau pour les deux.
+    assert.equal(by('H1980').torah, by('H3212').torah);
+    assert.equal(by('H1980').level, 3);
+    // Un nom propre du Livre de Josué est absent de la Torah, un nom de la Genèse non.
+    assert.equal(by('H3091').level >= 1, true, 'Josué est nommé dans la Torah');
+    assert.equal(by('H1109').level >= 1, true, 'Balaam (Nombres)');
+});
+
+test('le filtre par niveau : la liste, l\'index des lettres et les racines', () => {
+    const all = L.search('').results;
+    [0, 1, 2, 3].forEach(lv => {
+        const part = L.filterByLevel(all, lv);
+        assert.ok(part.length > 0 && part.every(e => e.level === lv), 'niveau ' + lv);
+        assert.equal(L.initialStats(lv).reduce((a, s) => a + s.words, 0), part.length, 'index du niveau ' + lv);
+        L.ALPHABET.forEach(l => assert.ok(L.byInitial(l, lv).every(e => e.level === lv)));
+        L.rootsOf('מ', lv).forEach(g => assert.ok(g.entries.every(e => e.level === lv && e.root === g.root)));
+    });
+    // Sans niveau (ou « all »), rien n'est filtré ; les quatre niveaux se partagent tout le dictionnaire.
+    assert.equal(L.filterByLevel(all, 'all').length, all.length);
+    assert.equal(L.filterByLevel(all, undefined).length, all.length);
+    assert.equal([0, 1, 2, 3].reduce((a, lv) => a + L.filterByLevel(all, lv).length, 0), all.length);
+    assert.equal(L.initialStats().reduce((a, s) => a + s.words, 0), L.ENTRIES.length);
+    // Filtrer une recherche : « roi » en niveau 3 garde מֶלֶךְ, en niveau 0 ne garde rien.
+    assert.equal(L.filterByLevel(L.search('roi').results, 3)[0].strong, 'H4428');
+    assert.equal(L.filterByLevel(L.search('roi').results, 0).length, 0);
+});
+
+test('les niveaux : couverture de la Torah par les mots très fréquents et courants', () => {
+    const total = L.ENTRIES.reduce((a, e) => a + (e.strong === 'H3212' ? 0 : e.torah), 0);
+    const covered = lv => L.ENTRIES.filter(e => e.level >= lv && e.strong !== 'H3212').reduce((a, e) => a + e.torah, 0) / total;
+    assert.ok(covered(3) > 0.6, 'les mots très fréquents couvrent plus de 60 % : ' + covered(3).toFixed(2));
+    assert.ok(covered(2) > 0.8, 'avec les courants, plus de 80 % : ' + covered(2).toFixed(2));
+});
+
 test('les 13 mots rares vérifiés : leurs sens principaux et leurs remarques', () => {
     const by = n => L.ENTRIES.find(e => e.strong === n);
     // Le sens le plus fréquent d'abord : « midi » avant « fenêtre » (celle-ci n'est qu'en Genèse 6:16).
@@ -190,6 +251,7 @@ test('les textes du dictionnaire sont dans ui/fr.json', () => {
     const fr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ui', 'fr.json'), 'utf8')).tools;
     ['lexicon_title', 'lexicon_desc', 'lexicon_intro', 'lexicon_label', 'lexicon_placeholder', 'lexicon_all', 'lexicon_count', 'lexicon_count_one',
         'lexicon_none', 'lexicon_family', 'lexicon_ref', 'lexicon_root', 'lexicon_root_aria', 'lexicon_gematria', 'lexicon_caveat', 'lexicon_occ',
-        'lexicon_occ_one', 'lexicon_more', 'lexicon_index_aria', 'lexicon_view_aria', 'lexicon_view_words', 'lexicon_view_roots', 'lexicon_n_words',
+        'lexicon_occ_one', 'lexicon_more', 'lexicon_level_label', 'lexicon_level_all', 'lexicon_level_3', 'lexicon_level_2', 'lexicon_level_1', 'lexicon_level_0', 'lexicon_level_help',
+        'lexicon_badge_3', 'lexicon_badge_2', 'lexicon_badge_1', 'lexicon_in_torah', 'lexicon_not_in_torah', 'lexicon_index_aria', 'lexicon_view_aria', 'lexicon_view_words', 'lexicon_view_roots', 'lexicon_n_words',
         'lexicon_n_words_one', 'lexicon_n_roots', 'lexicon_n_roots_one', 'lexicon_letter_words', 'lexicon_letter_roots', 'lexicon_letter_roots_none'].forEach(k => assert.ok(fr[k], k));
 });
