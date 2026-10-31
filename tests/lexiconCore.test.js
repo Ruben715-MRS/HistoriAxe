@@ -126,6 +126,14 @@ test('l\'index des lettres : 22 lettres, chaque mot et chaque racine y figure un
     });
 });
 
+test('l\'index des lettres : aucune lettre n\'est vide (le vav a son mot, וָו), mais le vav n\'ouvre aucune racine', () => {
+    L.initialStats().forEach(s => assert.ok(s.words >= 1, s.letter + ' : aucun mot'));
+    const vav = L.byInitial('ו');
+    assert.equal(vav.length, 1);
+    assert.equal(vav[0].strong, 'H2053');
+    assert.equal(L.rootsOf('ו').length, 0);
+});
+
 test('l\'index des lettres : l\'ordre est alphabétique, et les mots commencent bien par la lettre', () => {
     const alef = L.byInitial('א');
     assert.ok(alef.length > 50);
@@ -152,5 +160,5 @@ test('les textes du dictionnaire sont dans ui/fr.json', () => {
     ['lexicon_title', 'lexicon_desc', 'lexicon_intro', 'lexicon_label', 'lexicon_placeholder', 'lexicon_all', 'lexicon_count', 'lexicon_count_one',
         'lexicon_none', 'lexicon_family', 'lexicon_ref', 'lexicon_root', 'lexicon_root_aria', 'lexicon_gematria', 'lexicon_caveat', 'lexicon_occ',
         'lexicon_occ_one', 'lexicon_more', 'lexicon_index_aria', 'lexicon_view_aria', 'lexicon_view_words', 'lexicon_view_roots', 'lexicon_n_words',
-        'lexicon_n_words_one', 'lexicon_n_roots', 'lexicon_n_roots_one', 'lexicon_letter_words', 'lexicon_letter_roots'].forEach(k => assert.ok(fr[k], k));
+        'lexicon_n_words_one', 'lexicon_n_roots', 'lexicon_n_roots_one', 'lexicon_letter_words', 'lexicon_letter_roots', 'lexicon_letter_roots_none'].forEach(k => assert.ok(fr[k], k));
 });

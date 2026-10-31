@@ -4,8 +4,8 @@
 // FICHIER GÉNÉRÉ par scripts/lexicon/build.py : ne pas le modifier à la main. Les traductions se corrigent dans scripts/lexicon/glosses-fr.tsv,
 // puis on relance l'assemblage (voir scripts/lexicon/README.md).
 //
-// Mille mots de la Bible hébraïque : les plus fréquents (hors noms propres) et les soixante noms propres les plus fréquents, rangés du plus
-// fréquent au moins fréquent. Chaque entrée :
+// Mille mots de la Bible hébraïque : les plus fréquents (hors noms propres) et les soixante noms propres les plus fréquents, plus quelques mots
+// moins fréquents qui complètent une famille de racine ou une lettre (le vav n'ouvre que dix mots de la Bible), rangés du plus fréquent au moins fréquent. Chaque entrée :
 //   [mot vocalisé, transcription, catégorie, traductions (la première est la principale), racine à trois lettres (sans voyelles) ou null,
 //    première référence du mot dans la Bible, remarque ou null, numéro de Strong, nombre d'occurrences dans la Bible hébraïque]
 // La forme donnée est celle du dictionnaire : le nom au singulier, le verbe à l'accompli, 3e personne du masculin singulier (« il a fait »).
@@ -1028,6 +1028,7 @@
         ["שָׁלֵם", "chalém", "adjectif", ["complet", "entier", "intègre"], "שלם", "Genèse 15:16", null, "H8003", 28],
         ["בֶּרֶךְ", "berekh", "nom f.", ["genou"], "ברך", "Genèse 30:3", "On rattache souvent « bénir » au geste de s'agenouiller ; le lien reste débattu.", "H1290", 26],
         ["זִכְרוֹן", "zikhron", "nom m.", ["souvenir", "mémorial"], "זכר", "Exode 12:14", null, "H2146", 24],
+        ["וָו", "vav", "nom m.", ["crochet", "vav (nom de la lettre ו)"], null, "Exode 26:32", "Les « vav » sont les crochets qui retenaient les tentures du Tabernacle (Exode 26–27). C'est aussi le nom de la sixième lettre de l'alphabet, ו, dont la forme rappelle un crochet. Presque aucun autre mot hébreu ne commence par vav : le ו initial est le plus souvent la conjonction « et ».", "H2053", 13],
         ["אָדֹם", "adom", "adjectif", ["rouge", "roux"], "אדם", "Genèse 25:30", "La couleur de la terre rougeâtre ; aussi le nom d'Édom, « le Roux ».", "H122", 9]
     ];
 

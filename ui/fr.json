@@ -2694,6 +2694,7 @@
     "lexicon_n_roots": "{n} racines",
     "lexicon_n_roots_one": "1 racine",
     "lexicon_letter_words": "Mots commençant par {letter} ({name}) : {n}.",
+    "lexicon_letter_roots_none": "Aucune racine du dictionnaire ne commence par {letter} ({name}) : les verbes qui semblent commencer par vav s'écrivent en réalité avec un yod (יָלַד, יָשַׁב…).",
     "lexicon_letter_roots": "Racines commençant par {letter} ({name}) : {n}. Choisissez-en une pour voir sa famille de mots.",
     "lexicon_gematria": "Guématria : {n}",
     "lexicon_caveat": "Les mots, leurs fréquences et leurs références viennent de l'Open Scriptures Hebrew Bible (licence CC BY 4.0) et du lexique de Strong. Les traductions françaises, les remarques et la transcription (automatique) sont à faire relire par une personne compétente en hébreu biblique. Les racines suivent les lexiques classiques et leur rattachement est parfois discuté.",

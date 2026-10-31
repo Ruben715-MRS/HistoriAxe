@@ -183,7 +183,7 @@ function toolLexiconRender() {
     if (found.kind === 'letter' && lexiconView === 'roots') {
         // Les racines de la lettre : une puce par racine, qui mène à sa famille.
         const groups = LexiconCore.rootsOf(found.letter);
-        msg.textContent = t('tools.lexicon_letter_roots', { letter: '\u2068' + found.letter + '\u2069', name: lexiconLetterName(found.letter), n: groups.length });
+        msg.textContent = t(groups.length ? 'tools.lexicon_letter_roots' : 'tools.lexicon_letter_roots_none', { letter: '\u2068' + found.letter + '\u2069', name: lexiconLetterName(found.letter), n: groups.length });
         const chips = document.createElement('div');
         chips.className = 'tool-history-chips lex-roots';
         groups.forEach(group => {
