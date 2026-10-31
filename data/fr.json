@@ -4829,6 +4829,46 @@
                   "titre": "Google dévoile la puce quantique Willow",
                   "description": "Google présente Willow, un processeur quantique de cent cinq qubits capable de réduire exponentiellement le taux d'erreur à mesure que le nombre de qubits augmente. La puce Willow réalise en moins de cinq minutes un calcul qui prendrait un temps incalculable à un superordinateur. Elle est considérée comme une avancée vers un ordinateur quantique fiable.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Willow_(processeur)"
+                },
+                {
+                  "id": "inv401",
+                  "axe": "Transports",
+                  "date": 2026,
+                  "titre": "Dévoilement du Tesla Roadster de deuxième génération",
+                  "description": "En octobre 2026, Tesla dévoile au Texas le Roadster de deuxième génération, équipé de propulseurs à gaz froid conçus avec SpaceX. Trois versions sont présentées : Performance, Thrust et Rocket. Tesla annonce une accélération de 0 à 97 km/h en moins d'une seconde pour les versions les plus performantes, avec une production prévue en 2028. Ces performances sont des affirmations de l'entreprise, non vérifiées de façon indépendante.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Tesla_Roadster"
+                },
+                {
+                  "id": "inv402",
+                  "axe": "Informatique et électronique",
+                  "date": 2026,
+                  "titre": "Début de la production des robots Optimus à Fremont",
+                  "description": "Tesla annonce avoir commencé la production de robots humanoïdes Optimus de « qualité production » sur une ligne à haut volume, à Fremont, en Californie. Elon Musk vise à terme une cadence d'environ 20 000 robots par semaine, un objectif que l'entreprise n'a pas encore atteint. Tesla ne publie pas de chiffre de production actuel. Ces informations proviennent des communications de Tesla d'octobre 2026.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Tesla,_Inc."
+                },
+                {
+                  "id": "inv403",
+                  "axe": "Industrie et matériaux",
+                  "date": 2026,
+                  "titre": "Annonce du projet de fabrique de puces Terafab",
+                  "description": "En mars 2026, Elon Musk présente à Austin Terafab, une coentreprise de Tesla, SpaceX et xAI visant à fabriquer des semi-conducteurs avancés, notamment en technologie 2 nanomètres. Le projet doit s'implanter au Texas. Les coûts annoncés varient fortement selon les phases et les sources, et le projet reste au stade des plans.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Elon_Musk"
+                },
+                {
+                  "id": "inv404",
+                  "axe": "Médecine et sciences du vivant",
+                  "date": 2026,
+                  "titre": "Blindsight : Musk annonce que le projet est prêt côté ingénierie",
+                  "description": "Le 30 octobre 2026, Elon Musk déclare que Blindsight, le projet de Neuralink destiné à restaurer une forme de vision en stimulant le cortex visuel, est prêt d'un point de vue technique. Le projet attend désormais l'approbation réglementaire. Aucun premier patient implanté n'est confirmé à cette date.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Neuralink"
+                },
+                {
+                  "id": "inv405",
+                  "axe": "Transports",
+                  "date": 2026,
+                  "titre": "Tesla annonce près de deux millions de miles non supervisés",
+                  "description": "Dans sa mise à jour du troisième trimestre 2026, publiée le 21 octobre, Tesla indique avoir atteint près de deux millions de miles cumulés sans supervision humaine, soit une multiplication par huit au cours du trimestre. Ces trajets concernent sa flotte de robotaxis, dont le Cybercab. Ces données sont publiées par Tesla et n'ont pas été vérifiées par un organisme indépendant.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Tesla,_Inc."
                 }
               ],
               "axeOrder": [
