@@ -1434,6 +1434,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🗓️</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.calendar_title"></strong><small data-i18n="tools.calendar_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('onthisday', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">📜</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.onthisday_title"></strong><small data-i18n="tools.onthisday_desc"></small></span>
+            </button>
             </div>
         </section>
         <section class="tools-group" aria-labelledby="tools-group-landmarks">
@@ -2009,6 +2013,23 @@
         <nav class="cal-months" id="cal-months" aria-label="Aller à un mois" data-i18n-attr="aria-label:tools.calendar_months_aria"></nav>
         <p class="tool-msg" id="cal-status" role="status"></p>
         <div class="cal-year" id="cal-year"></div>
+    </div>
+
+    <div id="screen-tool-onthisday" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('onthisday')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.onthisday_title">Ce jour-là dans l'histoire</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.onthisday_intro">Choisissez une date : les grands faits de ce jour, de l'Antiquité à nos jours.</p>
+        <div class="tool-panel">
+            <div class="onthisday-pick">
+                <label for="otd-month" data-i18n="tools.onthisday_month">Mois</label>
+                <select id="otd-month" class="tool-input" onchange="onThisDayMonthChanged()"></select>
+                <label for="otd-day" data-i18n="tools.onthisday_day">Jour</label>
+                <select id="otd-day" class="tool-input" onchange="onThisDayRender()"></select>
+            </div>
+            <p class="tool-msg" id="otd-status" role="status"></p>
+            <h3 class="onthisday-title" id="otd-title"></h3>
+            <ol class="onthisday-list" id="otd-list"></ol>
+        </div>
     </div>
 
     <div id="screen-tool-genealogy" class="list-screen gen-screen hidden">
@@ -3923,6 +3944,8 @@
     <script src="js/modes/geoquiz.js"></script>
     <script src="js/modes/cities.js"></script>
     <script src="js/app/calendar.js"></script>
+    <script src="js/onThisDayCore.js"></script>
+    <script src="js/app/onthisday.js"></script>
     <script src="js/genealogyCore.js"></script>
     <script src="js/app/genealogy.js"></script>
     <script src="js/stateLeadersData.js"></script>
