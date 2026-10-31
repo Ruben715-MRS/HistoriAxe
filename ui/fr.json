@@ -1961,6 +1961,18 @@
     "geo_desc": "Les pays et les grandes villes du monde : capitales, drapeaux, cartes et chiffres."
   },
   "lexgame": {
+    "ask_scroll": "Que veut dire ce mot, écrit comme dans un rouleau de la Torah (sans voyelles) ?",
+    "ask_fr_he": "Comment dit-on cela en hébreu ?",
+    "ask_root": "Quelle est la racine de ce mot ?",
+    "ask_value": "Quelle est la valeur de ce mot en guématria ?",
+    "family": "Famille de la racine {root} : {words}.",
+    "value_sum": "{sum} = {total}",
+    "level_aria": "Niveau de fréquence des mots",
+    "level_3": "Très fréquents",
+    "level_2": "Courants",
+    "level_locked": "Le niveau « courants » se débloque quand 80 % des mots très fréquents sont maîtrisés ({have} sur {need}).",
+    "scroll": "Tout en lettres de rouleau (sans voyelles)",
+    "how_types": "Les questions se corsent à mesure qu'un mot est su : le mot sans voyelles, « comment dit-on… ? », la racine, la valeur en guématria.",
     "progress": "{mastered} mots sur {total} maîtrisés",
     "progress_one": "{mastered} mot sur {total} maîtrisé",
     "today": "À réviser aujourd'hui : {due} · Mots nouveaux dans la prochaine partie : {fresh}",

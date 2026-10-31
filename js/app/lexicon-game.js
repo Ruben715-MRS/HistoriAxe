@@ -9,6 +9,10 @@
 // La mémoire (étape 2) : chaque réponse est enregistrée aussitôt (js/storage.js, `lexiconRecord`, clé synchronisée avec le compte) dans les
 // boîtes de révision espacée ; à l'ouverture, un bilan (« 47 mots sur 107 maîtrisés », les mots à réviser aujourd'hui) ; une partie mêle les mots
 // à réviser et des mots nouveaux (LexiconGameCore.chooseSession). Le même bilan s'affiche sur le bouton « S'entraîner » du dictionnaire.
+//
+// Les extensions (étape 3) : cinq sortes de questions (« que veut dire ce mot ? », le même mot sans voyelles, « comment dit-on… ? », la racine, la
+// valeur en guématria), choisies mot par mot selon sa maîtrise ; un réglage « rouleau » (tout sans voyelles) ; le niveau « courants », verrouillé
+// jusqu'à 80 % de maîtrise des mots très fréquents. Les réglages (niveau, rouleau) sont propres à l'appareil.
 
 let lexgame = null;
 let lexgameReturn = 'screen-arcade';
@@ -16,6 +20,7 @@ let lexgameReturn = 'screen-arcade';
 function openLexiconGame(fromScreen) {
     lexgameReturn = fromScreen || 'screen-arcade';
     showScreen('screen-lexgame', 'forward');
+    lexgameLoadPrefs();
     lexgameSetup();
 }
 
@@ -23,12 +28,39 @@ function lexgameBack() {
     gamesBackTo(lexgameReturn);
 }
 
-// Le niveau de fréquence joué : 3 (très fréquents) ; le niveau 2 (courants) viendra avec l'étape 3.
+// Les réglages de l'appareil : le niveau de fréquence joué (3 : très fréquents ; 2 : courants, une fois débloqué) et le mode « rouleau ».
+const LEXGAME_PREFS_KEY = 'historiaxe_lexgame_prefs_v1';
 let lexgameLevel = 3;
+let lexgameScroll = false;
+
+function lexgameLoadPrefs() {
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(LEXGAME_PREFS_KEY)); } catch (e) { raw = null; }
+    lexgameLevel = raw && raw.level === 2 ? 2 : 3;
+    lexgameScroll = !!(raw && raw.scroll);
+    // Un niveau verrouillé (progression réinitialisée depuis) n'est pas rejoué.
+    if (!LexiconGameCore.unlockInfo(lexiconLoad(), lexgameLevel, Date.now()).unlocked) lexgameLevel = 3;
+}
+
+function lexgameSavePrefs() {
+    try { localStorage.setItem(LEXGAME_PREFS_KEY, JSON.stringify({ level: lexgameLevel, scroll: lexgameScroll })); } catch (e) { /* stockage indisponible */ }
+}
+
+function lexgameSetLevel(level) {
+    if (level === 2 && !LexiconGameCore.unlockInfo(lexiconLoad(), 2, Date.now()).unlocked) return;
+    lexgameLevel = level === 2 ? 2 : 3;
+    lexgameSavePrefs();
+    lexgameSetup();
+}
+
+function lexgameToggleScroll() {
+    lexgameScroll = document.getElementById('lexgame-scroll').checked;
+    lexgameSavePrefs();
+}
 
 // Le bilan : combien de mots maîtrisés, combien à réviser aujourd'hui, combien de nouveaux.
-function lexgameSummary() {
-    return LexiconGameCore.summary(lexiconLoad(), lexgameLevel, Date.now());
+function lexgameSummary(level) {
+    return LexiconGameCore.summary(lexiconLoad(), level || lexgameLevel, Date.now());
 }
 
 // Le texte court de progression (« 47 mots sur 107 maîtrisés », « 1 mot sur 107 maîtrisé »), repris par le dictionnaire.
@@ -37,7 +69,7 @@ function lexgameProgressLabel(mastered, total) {
 }
 
 function lexgameProgressText() {
-    const s = lexgameSummary();
+    const s = lexgameSummary(3);
     return lexgameProgressLabel(s.mastered, s.total);
 }
 
@@ -61,6 +93,17 @@ function lexgameSetup() {
     document.getElementById('lexgame-bar-fill').style.width = (s.total ? Math.round(100 * s.mastered / s.total) : 0) + '%';
     // Ce que la prochaine partie contiendra vraiment (les mots nouveaux dépendent de la place laissée par les mots à réviser).
     const fresh = LexiconGameCore.chooseSession({ progress: lexiconLoad(), level: lexgameLevel, now: Date.now() }).fresh;
+    // Le choix du niveau : « courants » reste verrouillé tant que 80 % des mots très fréquents ne sont pas maîtrisés.
+    const unlock = LexiconGameCore.unlockInfo(lexiconLoad(), 2, Date.now());
+    [3, 2].forEach(level => {
+        const btn = document.getElementById('lexgame-level-' + level);
+        const locked = level === 2 && !unlock.unlocked;
+        btn.setAttribute('aria-pressed', level === lexgameLevel ? 'true' : 'false');
+        btn.disabled = locked;
+        btn.textContent = (locked ? '🔒 ' : '') + t('lexgame.level_' + level);
+    });
+    document.getElementById('lexgame-level-note').textContent = unlock.unlocked ? '' : t('lexgame.level_locked', { have: unlock.have, need: unlock.need });
+    document.getElementById('lexgame-scroll').checked = lexgameScroll;
     document.getElementById('lexgame-today').textContent = s.due > 0
         ? t('lexgame.today', { due: s.due, fresh: fresh })
         : t(s.unseen > 0 ? 'lexgame.today_none' : 'lexgame.today_done', { fresh: fresh });
@@ -69,7 +112,7 @@ function lexgameSetup() {
 // Une partie : les mots à réviser aujourd'hui, des mots nouveaux, puis des mots à renforcer (LexiconGameCore.chooseSession).
 function lexgameStart() {
     const session = LexiconGameCore.chooseSession({ progress: lexiconLoad(), level: lexgameLevel, now: Date.now() });
-    lexgame = LexiconGameCore.createGame({ level: lexgameLevel, wordIds: session.wordIds });
+    lexgame = LexiconGameCore.createGame({ level: lexgameLevel, wordIds: session.wordIds, types: session.types, scroll: lexgameScroll });
     lexgameMasteredBefore = lexgameSummary().mastered;
     document.getElementById('lexgame-setup').classList.add('hidden');
     document.getElementById('lexgame-over').classList.add('hidden');
@@ -83,13 +126,27 @@ function lexgameStatus() {
     document.getElementById('lexgame-status').textContent = t('lexgame.status', { n: g.index + 1, total: g.questions.length, score: g.score });
 }
 
+// Le texte de la question, selon sa sorte.
+function lexgameAsk(q) {
+    if (q.type === 'fr-he') return t('lexgame.ask_fr_he');
+    if (q.type === 'scroll') return t('lexgame.ask_scroll');
+    if (q.type === 'root') return t('lexgame.ask_root');
+    if (q.type === 'value') return t('lexgame.ask_value');
+    return t('lexgame.ask_he_fr');
+}
+
 function lexgameRender() {
     const g = lexgame;
     const q = LexiconGameCore.question(g);
     lexgameStatus();
-    document.getElementById('lexgame-question').textContent = t('lexgame.ask_he_fr');
+    document.getElementById('lexgame-question').textContent = lexgameAsk(q);
+    // Le mot hébreu en grand ; pour « comment dit-on… ? », c'est la traduction qui est en grand.
     const word = document.getElementById('lexgame-word');
-    word.textContent = q.word.he;
+    const french = q.type === 'fr-he';
+    word.textContent = french ? q.prompt : q.shown;
+    word.lang = french ? 'fr' : 'he';
+    word.dir = french ? 'ltr' : 'rtl';
+    word.classList.toggle('is-french', french);
     document.getElementById('lexgame-feedback').classList.add('hidden');
     const box = document.getElementById('lexgame-options');
     box.innerHTML = '';
@@ -97,12 +154,27 @@ function lexgameRender() {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'quiz-option cause-card lexgame-option';
+        if (option.lang === 'he') { btn.lang = 'he'; btn.dir = 'rtl'; btn.classList.add('lexgame-option-he'); }
+        if (option.lang === 'num') btn.classList.add('lexgame-option-num');
         btn.dataset.choice = String(i);
         btn.textContent = option.label;
         btn.setAttribute('aria-label', t('lexgame.option_aria', { n: i + 1, label: option.label }));
         btn.onclick = () => lexgameAnswer(i);
         box.appendChild(btn);
     });
+}
+
+// Ce que la fiche ajoute à la traduction, selon la question : la famille de la racine, ou le détail du calcul en guématria.
+function lexgameExtra(q) {
+    if (q.type === 'root') {
+        const words = LexiconCore.family(q.word.root).map(e => e.he + ' (' + e.fr[0] + ')').join(', ');
+        return t('lexgame.family', { root: '\u2068' + q.word.root + '\u2069', words: words });
+    }
+    if (q.type === 'value') {
+        const calc = GematriaCore.compute(q.word.he, 'standard');
+        return t('lexgame.value_sum', { sum: calc.letters.map(l => l.value).join(' + '), total: calc.total });
+    }
+    return '';
 }
 
 function lexgameAnswer(choice) {
@@ -127,6 +199,9 @@ function lexgameAnswer(choice) {
     feedback.classList.toggle('is-wrong', !right);
     document.getElementById('lexgame-feedback-title').textContent = t(right ? 'lexgame.right' : 'lexgame.wrong');
     document.getElementById('lexgame-feedback-text').textContent = q.word.he + ' : ' + q.word.fr.join(' ; ');
+    const extra = document.getElementById('lexgame-feedback-extra');
+    extra.textContent = lexgameExtra(q);
+    extra.classList.toggle('hidden', !extra.textContent);
     const note = document.getElementById('lexgame-feedback-note');
     note.textContent = q.word.note || '';
     note.classList.toggle('hidden', !q.word.note);

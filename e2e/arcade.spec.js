@@ -7,7 +7,7 @@ const { test, expect, visibleScreen } = require('./fixtures');
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
         markRecapShownThisWeek();
-        ['historiaxe_arcade_v1', 'historiaxe_lexicon_v1', 'historiaxe_arcade_difficulty_v1', 'historiaxe_eras_v1', 'historiaxe_wheel_v1', 'historiaxe_advent_v1'].forEach(k => localStorage.removeItem(k));
+        ['historiaxe_arcade_v1', 'historiaxe_lexicon_v1', 'historiaxe_lexgame_prefs_v1', 'historiaxe_arcade_difficulty_v1', 'historiaxe_eras_v1', 'historiaxe_wheel_v1', 'historiaxe_advent_v1'].forEach(k => localStorage.removeItem(k));
         localStorage.setItem('historiaxe_path_v1', JSON.stringify({ levels: {}, skipped: [] }));
         showScreen('screen-categories');
         initCategories();
@@ -274,6 +274,54 @@ test('Mots essentiels : quatre choix, la fiche du mot sans transcription, dix qu
     await page.locator('#screen-lexgame .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-arcade');
     await expect(page.locator('#arcade-best-lexicon')).toContainText('900');
+});
+
+test('Mots essentiels : le niveau « courants » se débloque à 80 %, le mode rouleau retire les voyelles, les questions se corsent', async ({ page }) => {
+    await page.locator('#btn-arcade').click();
+    await page.locator('.arcade-card', { hasText: 'Mots essentiels' }).click();
+    // Le niveau « courants » est verrouillé, avec son explication.
+    await expect(page.locator('#lexgame-level-2')).toBeDisabled();
+    await expect(page.locator('#lexgame-level-note')).toContainText('80 %');
+    // 85 mots maîtrisés : encore verrouillé ; 86 : débloqué.
+    const seed = (n) => page.evaluate((count) => {
+        const words = {};
+        LexiconGameCore.poolOf(3).slice(0, count).forEach(e => { words[e.strong] = { box: 4, lastReviewed: Date.now() - 20 * 86400000, failCount: 0, successCount: 3 }; });
+        localStorage.setItem('historiaxe_lexicon_v1', JSON.stringify({ v: 1, words }));
+        lexgameSetup();
+    }, n);
+    await seed(85);
+    await expect(page.locator('#lexgame-level-2')).toBeDisabled();
+    await seed(86);
+    await expect(page.locator('#lexgame-level-2')).toBeEnabled();
+    await page.locator('#lexgame-level-2').click();
+    await expect(page.locator('#lexgame-level-2')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#lexgame-progress-text')).toContainText('sur 335');
+    // Le mode rouleau : tous les mots hébreux sans voyelles, réglage gardé sur l'appareil.
+    await page.locator('#lexgame-level-3').click();
+    await page.locator('#lexgame-scroll').check();
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('historiaxe_lexgame_prefs_v1')).scroll)).toBe(true);
+    await page.locator('#lexgame-setup .btn').click();
+    for (let i = 0; i < 10; i++) {
+        const info = await page.evaluate(() => { const q = LexiconGameCore.question(lexgame); return { type: q.type, answer: q.answer }; });
+        const shown = await page.locator('#lexgame-word').innerText();
+        expect(shown).not.toMatch(/[\u0591-\u05C7]/);
+        await page.locator('#lexgame-options .lexgame-option').nth(info.answer).click();
+        await page.locator('#lexgame-next').click();
+    }
+    await expect(page.locator('#lexgame-over')).toBeVisible();
+    // Sans le réglage, les mots sont vocalisés ; avec une progression avancée, d'autres sortes de questions apparaissent.
+    await page.locator('#screen-lexgame .back-btn').click();
+    await page.locator('.arcade-card', { hasText: 'Mots essentiels' }).click();
+    await page.locator('#lexgame-scroll').uncheck();
+    await page.locator('#lexgame-setup .btn').click();
+    const types = new Set();
+    for (let i = 0; i < 10; i++) {
+        const info = await page.evaluate(() => { const q = LexiconGameCore.question(lexgame); return { type: q.type, answer: q.answer }; });
+        types.add(info.type);
+        await page.locator('#lexgame-options .lexgame-option').nth(info.answer).click();
+        await page.locator('#lexgame-next').click();
+    }
+    expect(types.size).toBeGreaterThan(1);
 });
 
 test('Mots essentiels : on rejoint le jeu depuis le dictionnaire, et on y revient', async ({ page }) => {

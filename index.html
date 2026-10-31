@@ -1277,9 +1277,16 @@
         <div id="lexgame-setup" class="lexgame-setup">
             <p class="lexgame-progress-text" id="lexgame-progress-text"></p>
             <div class="lexgame-bar" id="lexgame-bar" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-labelledby="lexgame-progress-text"><i id="lexgame-bar-fill"></i></div>
+            <div class="lexgame-levels" role="group" aria-label="Niveau de fréquence des mots" data-i18n-attr="aria-label:lexgame.level_aria">
+                <button type="button" class="tool-history-chip" id="lexgame-level-3" aria-pressed="true" onclick="lexgameSetLevel(3)"></button>
+                <button type="button" class="tool-history-chip" id="lexgame-level-2" aria-pressed="false" onclick="lexgameSetLevel(2)"></button>
+            </div>
+            <p class="tool-small" id="lexgame-level-note"></p>
+            <label class="gem-reduce"><input type="checkbox" id="lexgame-scroll" onchange="lexgameToggleScroll()"> <span data-i18n="lexgame.scroll">Tout en lettres de rouleau (sans voyelles)</span></label>
             <p class="tool-small" id="lexgame-today"></p>
             <button type="button" class="btn" onclick="lexgameStart()" data-i18n="arcade.play">Jouer</button>
             <p class="tool-small" data-i18n="lexgame.how"></p>
+            <p class="tool-small" data-i18n="lexgame.how_types"></p>
         </div>
         <div id="lexgame-play" class="hidden">
             <p class="cause-question" id="lexgame-question"></p>
@@ -1288,6 +1295,7 @@
             <div class="wheel-feedback hidden" id="lexgame-feedback" role="status">
                 <strong id="lexgame-feedback-title"></strong>
                 <p id="lexgame-feedback-text"></p>
+                <p class="tool-small hidden" id="lexgame-feedback-extra"></p>
                 <p class="tool-small hidden" id="lexgame-feedback-note"></p>
                 <div class="lexgame-actions">
                     <button type="button" class="btn" id="lexgame-next" onclick="lexgameContinue()"></button>

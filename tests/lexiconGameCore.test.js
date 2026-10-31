@@ -287,3 +287,173 @@ test('les textes de la mémoire sont dans ui/fr.json', () => {
     ['progress', 'progress_one', 'today', 'today_none', 'today_done', 'how', 'gain'].forEach(k => assert.ok(fr.lexgame[k], 'lexgame.' + k));
     assert.ok(fr.tools.lexicon_mastered);
 });
+
+// --- Les extensions (étape 3) : sortes de questions, rouleau, niveau « courants » -------------------------------------------
+const Gem = require('../js/gematriaCore.js');
+const niqqud = /[֑-ׇ]/;
+const eligibleRoot = (pool) => pool.filter(e => G.typesFor(e).includes('root'));
+const eligibleValue = (pool) => pool.filter(e => G.typesFor(e).includes('value'));
+const one = (word, type, extra) => G.createGame(Object.assign({ rng: seeded(7), wordIds: [word.strong], types: { [word.strong]: type } }, extra || {})).questions[0];
+
+test('cinq sortes de questions existent', () => {
+    assert.deepEqual(G.TYPES, ['he-fr', 'scroll', 'fr-he', 'root', 'value']);
+    assert.equal(G.UNLOCK_RATIO, 0.8);
+});
+
+test('« scroll » : le même mot, sans voyelles ni signes', () => {
+    G.poolOf(3).forEach(w => {
+        const q = one(w, 'scroll');
+        assert.equal(q.type, 'scroll');
+        assert.ok(!niqqud.test(q.shown), w.strong);
+        assert.equal(q.shown, G.scrollForm(w.he));
+        assert.equal(q.options[q.answer].label, G.labelOf(w));
+    });
+    assert.equal(G.scrollForm('מֶלֶךְ'), 'מלך');
+    assert.equal(G.scrollForm('שָׁלוֹם'), 'שלום');
+});
+
+test('« fr-he » : une traduction, quatre mots hébreux, une seule juste', () => {
+    for (let s = 1; s <= 60; s++) {
+        G.poolOf(3).slice(0, 30).forEach(w => {
+            const q = G.createGame({ rng: seeded(s), wordIds: [w.strong], types: { [w.strong]: 'fr-he' } }).questions[0];
+            assert.equal(q.type, 'fr-he');
+            assert.equal(q.shown, null);
+            assert.equal(q.prompt, G.labelOf(w));
+            assert.equal(q.options.length, 4);
+            assert.equal(new Set(q.options.map(o => o.label)).size, 4, 'écritures distinctes : ' + w.strong);
+            assert.equal(q.options[q.answer].strong, w.strong);
+            assert.equal(q.options[q.answer].label, w.he);
+            q.options.forEach((o, i) => { if (i !== q.answer) assert.equal(G.overlaps(w, byStrong(o.strong)), false); });
+        });
+    }
+});
+
+test('« fr-he » en mode rouleau : les quatre écritures, sans voyelles, restent distinctes', () => {
+    for (let s = 1; s <= 80; s++) {
+        const words = G.poolOf(3).slice(0, 40).map(e => e.strong);
+        const g = G.createGame({ rng: seeded(s), wordIds: words, types: Object.fromEntries(words.map(w => [w, 'fr-he'])), scroll: true, rounds: 40 });
+        assert.equal(g.scroll, true);
+        g.questions.forEach(q => {
+            q.options.forEach(o => assert.ok(!niqqud.test(o.label), 'sans voyelles : ' + q.strong));
+            assert.equal(new Set(q.options.map(o => o.label)).size, 4, 'distinctes : ' + q.strong);
+        });
+    }
+});
+
+test('le mode rouleau : tout mot hébreu affiché est sans voyelles', () => {
+    const g = G.createGame({ rng: seeded(3), scroll: true, rounds: 50 });
+    g.questions.forEach(q => assert.ok(!niqqud.test(q.shown), q.strong));
+    assert.equal(G.createGame({ rng: seeded(3) }).scroll, false);
+    assert.ok(G.createGame({ rng: seeded(3) }).questions.some(q => niqqud.test(q.shown)), 'sans le réglage, les voyelles sont là');
+});
+
+test('« root » : la racine d\'un mot dérivé, parmi quatre racines de trois lettres', () => {
+    const eligible = eligibleRoot(G.poolOf(3)).concat(eligibleRoot(G.poolOf(2)));
+    assert.ok(eligibleRoot(G.poolOf(3)).length >= 8, 'niveau 3 : ' + eligibleRoot(G.poolOf(3)).length);
+    assert.ok(eligibleRoot(G.poolOf(2)).length >= 40, 'niveau 2 : ' + eligibleRoot(G.poolOf(2)).length);
+    for (let s = 1; s <= 30; s++) {
+        eligible.forEach(w => {
+            const q = G.createGame({ rng: seeded(s), level: 2, wordIds: [w.strong], types: { [w.strong]: 'root' } }).questions[0];
+            assert.equal(q.type, 'root', w.strong);
+            assert.equal(q.options.length, 4);
+            assert.equal(new Set(q.options.map(o => o.label)).size, 4);
+            assert.equal(q.options[q.answer].label, w.root);
+            q.options.forEach(o => assert.equal(o.label.length, 3, 'racine de trois lettres : ' + o.label));
+        });
+    }
+});
+
+test('« root » : jamais pour un mot dont la racine est discutée ou qui s\'écrit comme sa racine', () => {
+    G.poolOf(3).concat(G.poolOf(2)).forEach(w => {
+        if (!G.rootEligible(w)) {
+            assert.equal(G.typesFor(w).includes('root'), false, w.strong);
+            assert.equal(one(w, 'root').type, 'he-fr', 'sans racine admissible, on retombe sur « que veut dire ce mot ? »');
+        } else {
+            assert.notEqual(w.key, w.rootKey, w.strong + ' s\'écrit comme sa racine');
+            assert.ok(!/discut|lexiques y voient|origine/i.test(w.note || ''), w.strong + ' : rattachement discuté');
+            assert.ok(L.family(w.root).length >= 2);
+        }
+    });
+    // Mots dont le rattachement est signalé comme discuté : « désert » (midbar), « Torah » (jamais : sa racine est celle d'« enseigner »).
+    assert.equal(G.rootEligible(byStrong('H4057')), false, 'midbar : rattachement discuté');
+});
+
+test('« value » : la valeur du mot en guématria, parmi quatre nombres', () => {
+    const eligible = eligibleValue(G.poolOf(3));
+    assert.ok(eligible.length >= 95, 'mots de quatre lettres au plus : ' + eligible.length);
+    for (let s = 1; s <= 30; s++) {
+        eligible.forEach(w => {
+            const q = G.createGame({ rng: seeded(s), wordIds: [w.strong], types: { [w.strong]: 'value' } }).questions[0];
+            assert.equal(q.type, 'value');
+            assert.equal(q.options.length, 4);
+            const values = q.options.map(o => o.value);
+            assert.equal(new Set(values).size, 4, 'nombres distincts : ' + w.strong);
+            values.forEach(v => assert.ok(Number.isInteger(v) && v > 0, 'nombre positif : ' + v));
+            assert.equal(values[q.answer], Gem.compute(w.he, 'standard').total, w.strong);
+            assert.equal(q.options[q.answer].label, String(values[q.answer]));
+        });
+    }
+    assert.equal(G.valueOf(byStrong('H4428')), 90, 'מלך = 40 + 30 + 20');
+    // Un mot de plus de quatre lettres n'a pas de question de valeur.
+    const long = L.ENTRIES.find(e => G.isPlayable(e) && e.key.length > 4);
+    assert.equal(G.typesFor(long).includes('value'), false);
+});
+
+test('un type impossible retombe sur « que veut dire ce mot ? »', () => {
+    assert.equal(one(byStrong('H1'), 'root').type, 'he-fr');
+    assert.equal(one(byStrong('H1'), 'inconnu').type, 'he-fr');
+    assert.equal(one(byStrong('H1')).type, 'he-fr');
+});
+
+test('le choix adaptatif : un mot fragile reste simple, un mot su se corse', () => {
+    // Un mot de quatre lettres au plus, dérivé d'une racine qui a une famille : il admet les cinq sortes (par exemple מָקוֹם, de קום).
+    const w = G.poolOf(3).concat(G.poolOf(2)).find(e => G.typesFor(e).length === 5);
+    assert.ok(w, 'au moins un mot admet les cinq sortes');
+    assert.deepEqual(G.typesFor(w).sort(), ['fr-he', 'he-fr', 'root', 'scroll', 'value']);
+    // Un mot de plus de quatre lettres (מַמְלָכָה) n'a pas de question de valeur.
+    assert.deepEqual(G.typesFor(byStrong('H4467')).sort(), ['fr-he', 'he-fr', 'root', 'scroll']);
+    const draw = (entry, n) => { const rng = seeded(11); const seen = {}; for (let i = 0; i < n; i++) { const t = G.pickType(w, entry, rng); seen[t] = (seen[t] || 0) + 1; } return seen; };
+    assert.deepEqual(Object.keys(draw(undefined, 200)), ['he-fr'], 'un mot jamais vu');
+    assert.deepEqual(Object.keys(draw({ box: 1 }, 200)), ['he-fr']);
+    assert.deepEqual(Object.keys(draw({ box: 2 }, 400)).sort(), ['fr-he', 'he-fr']);
+    assert.deepEqual(Object.keys(draw({ box: 3 }, 600)).sort(), ['fr-he', 'he-fr', 'root', 'scroll']);
+    assert.deepEqual(Object.keys(draw({ box: 4 }, 800)).sort(), ['fr-he', 'root', 'scroll', 'value']);
+    assert.deepEqual(Object.keys(draw({ box: 5 }, 800)).sort(), ['fr-he', 'root', 'scroll', 'value']);
+    // Un mot sans racine admissible ne reçoit jamais de question de racine.
+    const noRoot = byStrong('H1');
+    const rng = seeded(2);
+    for (let i = 0; i < 300; i++) assert.notEqual(G.pickType(noRoot, { box: 4 }, rng), 'root');
+});
+
+test('une partie choisit les sortes de questions d\'après la progression', () => {
+    const pool = G.poolOf(3);
+    const p = { v: 1, words: {} };
+    pool.slice(0, 40).forEach(e => { p.words[e.strong] = { box: 4, lastReviewed: NOW - 20 * DAY, failCount: 0, successCount: 3 }; });
+    const s = G.chooseSession({ progress: p, now: NOW, rng: seeded(8) });
+    assert.deepEqual(Object.keys(s.types).sort(), s.wordIds.slice().sort(), 'une sorte par mot');
+    s.wordIds.forEach(id => { if (!p.words[id]) assert.equal(s.types[id], 'he-fr', 'un mot nouveau reste simple'); });
+    assert.ok(s.wordIds.some(id => p.words[id] && s.types[id] !== 'he-fr'), 'un mot su reçoit une question plus corsée');
+    const g = G.createGame({ rng: seeded(8), wordIds: s.wordIds, types: s.types });
+    assert.deepEqual(g.questions.map(q => q.type), s.wordIds.map(id => G.typesFor(byStrong(id)).includes(s.types[id]) ? s.types[id] : 'he-fr'));
+});
+
+test('le niveau « courants » se débloque à 80 % de maîtrise des mots très fréquents', () => {
+    const pool = G.poolOf(3);
+    const need = Math.ceil(0.8 * pool.length);
+    assert.equal(need, 86);
+    assert.deepEqual(G.unlockInfo(null, 3, NOW), { unlocked: true, need: 0, have: 0 });
+    assert.deepEqual(G.unlockInfo(null, 2, NOW), { unlocked: false, need, have: 0 });
+    const mastered = (n) => { const p = { v: 1, words: {} }; pool.slice(0, n).forEach(e => { p.words[e.strong] = { box: 4, lastReviewed: NOW, failCount: 0, successCount: 3 }; }); return p; };
+    assert.equal(G.unlockInfo(mastered(need - 1), 2, NOW).unlocked, false, '85 mots : encore verrouillé');
+    assert.equal(G.unlockInfo(mastered(need), 2, NOW).unlocked, true, '86 mots : débloqué');
+    assert.deepEqual(G.unlockInfo(mastered(need), 2, NOW), { unlocked: true, need, have: need });
+    // Des mots en boîte 3 ne comptent pas : il faut les avoir maîtrisés.
+    const almost = mastered(need);
+    almost.words[pool[0].strong].box = 3;
+    assert.equal(G.unlockInfo(almost, 2, NOW).unlocked, false);
+});
+
+test('les textes des extensions sont dans ui/fr.json', () => {
+    const fr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ui', 'fr.json'), 'utf8'));
+    ['ask_scroll', 'ask_fr_he', 'ask_root', 'ask_value', 'family', 'value_sum', 'level_aria', 'level_3', 'level_2', 'level_locked', 'scroll', 'how_types'].forEach(k => assert.ok(fr.lexgame[k], 'lexgame.' + k));
+});

@@ -18,14 +18,24 @@
 // à réviser aujourd'hui, au moins deux mots nouveaux (jusqu'à cinq, les plus fréquents d'abord) tant qu'il en reste, puis des mots déjà vus
 // pour renforcer. La progression se range par numéro de Strong et se synchronise avec le compte (js/storage.js, `LEXICON_KEY`).
 //
+// Les extensions (étape 3) : cinq sortes de questions, choisies mot par mot selon sa maîtrise (une boîte basse reste en « que veut dire ce
+// mot ? » ; plus le mot est su, plus la question se corse).
+//  - he-fr   : « que veut dire ce mot ? » (le mot vocalisé, quatre traductions) ;
+//  - scroll  : la même, mais le mot s'écrit sans voyelles, comme dans un rouleau de la Torah ;
+//  - fr-he   : « comment dit-on … en hébreu ? » (une traduction, quatre mots hébreux) ;
+//  - root    : « quelle est la racine de ce mot ? » (quatre racines de trois lettres), pour les mots dérivés dont la racine a une famille ;
+//  - value   : « quelle est la valeur de ce mot en guématria ? » (quatre nombres), pour les mots de quatre lettres au plus.
+// Un réglage « rouleau » met toutes les questions en lettres sans voyelles. Le niveau « courants » (378 mots) se débloque quand 80 % des
+// mots très fréquents sont maîtrisés.
+//
 // Pas d'ambiguïté : deux mots qui partagent une traduction (« homme » pour אִישׁ et אָדָם, « avec », « moi ») ne sont jamais
 // proposés ensemble, et leur libellé reçoit une seconde traduction (« homme, mari » / « homme, être humain ») pour qu'une seule
 // réponse soit juste.
 
 (function (root, factory) {
-    if (typeof module === 'object' && module.exports) module.exports = factory(require('./lexiconCore.js'), require('./arcadeCore.js'), require('./srs.js'));
-    else root.LexiconGameCore = factory(root.LexiconCore, root.ArcadeCore, root.SRS);
-}(typeof self !== 'undefined' ? self : this, function (Lexicon, Arcade, SRS) {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./lexiconCore.js'), require('./arcadeCore.js'), require('./srs.js'), require('./gematriaCore.js'));
+    else root.LexiconGameCore = factory(root.LexiconCore, root.ArcadeCore, root.SRS, root.GematriaCore);
+}(typeof self !== 'undefined' ? self : this, function (Lexicon, Arcade, SRS, Gematria) {
     'use strict';
 
     var ROUNDS = 10;          // questions par partie
@@ -34,6 +44,8 @@
     var MASTERED_BOX = 4;     // boîte à partir de laquelle un mot est « maîtrisé » (intervalle de 14 jours atteint)
     var NEW_PER_SESSION = 5;  // mots nouveaux au plus par partie…
     var MIN_NEW = 2;          // …et au moins deux tant qu'il en reste, même quand beaucoup de mots sont à réviser
+    var UNLOCK_RATIO = 0.8;   // part des mots très fréquents à maîtriser pour débloquer le niveau « courants »
+    var TYPES = ['he-fr', 'scroll', 'fr-he', 'root', 'value'];
 
     // --- Quels mots jouer -----------------------------------------------------------------------------------------------
     function isName(e) { return /^(nom propre|nom divin|nom \(peuple\)|titre)/.test(e.pos); }
@@ -100,6 +112,91 @@
         return out;
     }
 
+    // --- Les autres sortes de questions --------------------------------------------------------------------------------------
+    // Le mot sans voyelles ni signes de cantillation, comme dans un rouleau de la Torah (les lettres finales restent telles quelles).
+    function scrollForm(he) { return he.replace(/[\u0591-\u05C7]/g, ''); }
+    function formOf(e, scroll) { return scroll ? scrollForm(e.he) : e.he; }
+
+    // Des mots hébreux de même genre, sans traduction commune avec `word`, et dont l'écriture affichée diffère de toutes les autres.
+    function hebrewDistractors(word, pool, rng, count, scroll) {
+        var taken = {};
+        taken[formOf(word, scroll)] = true;
+        var out = [];
+        var candidates = Arcade.shuffle(pool.filter(function (e) { return e.strong !== word.strong && !overlaps(word, e); }), rng);
+        var same = candidates.filter(function (e) { return kindOf(e) === kindOf(word); });
+        var other = candidates.filter(function (e) { return kindOf(e) !== kindOf(word); });
+        same.concat(other).forEach(function (e) {
+            var form = formOf(e, scroll);
+            if (out.length >= count || taken[form]) return;
+            taken[form] = true;
+            out.push(e);
+        });
+        return out;
+    }
+
+    // La question de racine : un mot dérivé (son écriture n'est pas celle de sa racine), dont la racine a une famille d'au moins deux mots dans le
+    // dictionnaire, et dont le rattachement n'est pas discuté (les remarques le disent).
+    function rootEligible(e) {
+        return !!(e.rootKey && e.key !== e.rootKey && Lexicon.family(e.root).length >= 2 && !/discut|lexiques y voient|origine/i.test(e.note || ''));
+    }
+
+    // Trois autres racines du dictionnaire, de préférence qui ont une lettre en commun avec la bonne (des fausses pistes plausibles).
+    function rootDistractors(word, rng, count) {
+        var seen = {};
+        seen[word.root] = true;
+        var roots = [];
+        Lexicon.ENTRIES.forEach(function (e) { if (e.root && !seen[e.root]) { seen[e.root] = true; roots.push(e.root); } });
+        var share = function (r) { return r.split('').some(function (c) { return word.root.indexOf(c) >= 0; }); };
+        var shuffled = Arcade.shuffle(roots, rng);
+        return shuffled.filter(share).concat(shuffled.filter(function (r) { return !share(r); })).slice(0, count);
+    }
+
+    // La valeur d'un mot en guématria (standard, lettres finales ordinaires) ; les mots de quatre lettres au plus.
+    function valueOf(e) { return Gematria.compute(e.he, 'standard').total; }
+    function valueEligible(e) { return !!Gematria && e.key.length >= 2 && e.key.length <= 4; }
+
+    // Trois autres nombres plausibles : un écart de dizaine, d'unité ou de centaine, jamais zéro ni la bonne valeur.
+    function valueDistractors(value, rng, count) {
+        var deltas = Arcade.shuffle([-100, -50, -30, -20, -10, -9, -7, -6, -5, -3, -2, -1, 1, 2, 3, 5, 6, 7, 9, 10, 20, 30, 50, 100], rng);
+        var out = [];
+        deltas.forEach(function (d) {
+            var v = value + d;
+            if (out.length < count && v > 0 && out.indexOf(v) < 0) out.push(v);
+        });
+        return out;
+    }
+
+    // Quelles questions un mot admet.
+    function typesFor(e) {
+        var types = ['he-fr', 'scroll', 'fr-he'];
+        if (rootEligible(e)) types.push('root');
+        if (valueEligible(e)) types.push('value');
+        return types;
+    }
+
+    // Le poids de chaque sorte de question selon la boîte du mot : un mot fragile reste en « que veut dire ce mot ? », un mot su se corse.
+    function typeWeights(box) {
+        if (box <= 1) return { 'he-fr': 1 };
+        if (box === 2) return { 'he-fr': 6, 'fr-he': 4 };
+        if (box === 3) return { 'scroll': 3.5, 'fr-he': 3.5, 'he-fr': 1.5, 'root': 1.5 };
+        return { 'scroll': 3, 'fr-he': 2.5, 'root': 2, 'value': 2.5 };
+    }
+
+    // La sorte de question d'un mot, d'après son état dans la progression (`entry`, ou rien pour un mot jamais vu).
+    function pickType(word, entry, rng) {
+        var allowed = typesFor(word);
+        var weights = typeWeights(entry && entry.box ? entry.box : 1);
+        var choices = Object.keys(weights).filter(function (t) { return allowed.indexOf(t) >= 0; });
+        if (!choices.length) return 'he-fr';
+        var total = choices.reduce(function (a, t) { return a + weights[t]; }, 0);
+        var r = (rng || Math.random)() * total;
+        for (var i = 0; i < choices.length; i++) {
+            r -= weights[choices[i]];
+            if (r < 0) return choices[i];
+        }
+        return choices[choices.length - 1];
+    }
+
     // --- La progression ------------------------------------------------------------------------------------------------------
     // { v: 1, words: { <numéro de Strong>: { box, lastReviewed, failCount, successCount } } } : tout ce qui est abîmé est écarté.
     function normalizeProgress(raw) {
@@ -142,7 +239,15 @@
         return out;
     }
 
-    // Les mots d'une partie : `{ progress, level, now, rng, rounds }` → { wordIds, due, fresh, extra }.
+    // Le niveau « courants » (2) se débloque quand 80 % des mots très fréquents sont maîtrisés : { unlocked, need, have }.
+    function unlockInfo(progress, level, now) {
+        if (level !== 2) return { unlocked: true, need: 0, have: 0 };
+        var s = summary(progress, 3, now);
+        var need = Math.ceil(UNLOCK_RATIO * s.total);
+        return { unlocked: s.mastered >= need, need: need, have: s.mastered };
+    }
+
+    // Les mots d'une partie : `{ progress, level, now, rng, rounds }` → { wordIds, types, due, fresh, extra }.
     //  1. les mots à réviser aujourd'hui, les plus fragiles d'abord (boîte basse, puis plus long retard) ;
     //  2. des mots nouveaux (au moins deux tant qu'il en reste, au plus cinq), les plus fréquents d'abord ;
     //  3. des mots déjà vus et pas encore dus, pour renforcer ;
@@ -171,27 +276,53 @@
             fresh = fresh.concat(more);
             picks = picks.concat(more);
         }
+        var ordered = Arcade.shuffle(picks, random);
+        var types = {};
+        ordered.forEach(function (e) { types[e.strong] = pickType(e, p.words[e.strong], random); });
         return {
-            wordIds: Arcade.shuffle(picks, random).map(function (e) { return e.strong; }),
+            wordIds: ordered.map(function (e) { return e.strong; }), types: types,
             due: Math.min(due.length, rounds - reserved), fresh: fresh.length, extra: extra.length
         };
     }
 
     // --- La partie ---------------------------------------------------------------------------------------------------------
-    // Une question « que veut dire ce mot ? » : le mot hébreu vocalisé, quatre traductions (une seule juste).
-    function makeQuestion(word, pool, rng) {
-        var wrong = distractors(word, pool, rng, CHOICES - 1);
-        var options = Arcade.shuffle([word].concat(wrong), rng).map(function (e) { return { strong: e.strong, label: labelOf(e) }; });
-        return {
-            type: 'he-fr',
-            strong: word.strong,
-            word: word,
-            options: options,
-            answer: options.findIndex(function (o) { return o.strong === word.strong; })
-        };
+    // Une question. `type` : voir l'en-tête ; `scroll` : tout en lettres sans voyelles. Une question : { type, strong, word, shown, prompt, options, answer } ;
+    // `shown` : le mot hébreu affiché (ou, pour « fr-he », rien) ; `prompt` : la traduction demandée (« fr-he ») ; chaque proposition : { label, lang }
+    // (`lang` : 'fr', 'he' ou 'num'), plus son numéro de Strong quand c'est un mot.
+    function makeQuestion(word, pool, rng, type, scroll) {
+        var kind = type && typesFor(word).indexOf(type) >= 0 ? type : 'he-fr';
+        var useScroll = !!scroll || kind === 'scroll';
+        var q = { type: kind, strong: word.strong, word: word, shown: formOf(word, useScroll), prompt: null };
+        var options, answerIndex;
+        if (kind === 'fr-he') {
+            var wrongHe = hebrewDistractors(word, pool, rng, CHOICES - 1, !!scroll);
+            var allHe = Arcade.shuffle([word].concat(wrongHe), rng);
+            options = allHe.map(function (e) { return { strong: e.strong, label: formOf(e, !!scroll), lang: 'he' }; });
+            answerIndex = allHe.indexOf(word);
+            q.shown = null;
+            q.prompt = labelOf(word);
+        } else if (kind === 'root') {
+            var roots = Arcade.shuffle([word.root].concat(rootDistractors(word, rng, CHOICES - 1)), rng);
+            options = roots.map(function (r) { return { label: r, lang: 'he' }; });
+            answerIndex = roots.indexOf(word.root);
+        } else if (kind === 'value') {
+            var value = valueOf(word);
+            var values = Arcade.shuffle([value].concat(valueDistractors(value, rng, CHOICES - 1)), rng);
+            options = values.map(function (v) { return { label: String(v), lang: 'num', value: v }; });
+            answerIndex = values.indexOf(value);
+        } else {
+            var wrong = distractors(word, pool, rng, CHOICES - 1);
+            var all = Arcade.shuffle([word].concat(wrong), rng);
+            options = all.map(function (e) { return { strong: e.strong, label: labelOf(e), lang: 'fr' }; });
+            answerIndex = all.indexOf(word);
+        }
+        q.options = options;
+        q.answer = answerIndex;
+        return q;
     }
 
-    // `options` : { level: 3, rng, rounds, wordIds } ; `wordIds` (numéros de Strong), s'il est donné, fixe les mots et leur ordre.
+    // `options` : { level: 3, rng, rounds, wordIds, types, scroll } ; `wordIds` (numéros de Strong), s'il est donné, fixe les mots et leur ordre ;
+    // `types` : { <numéro de Strong>: sorte de question } (par défaut « he-fr ») ; `scroll` : tout en lettres sans voyelles.
     // Les distractors viennent du niveau choisi, complété par les mots jouables des autres niveaux si le niveau est trop petit.
     function createGame(options) {
         options = options || {};
@@ -207,9 +338,9 @@
             : Arcade.shuffle(pool, random);
         words = words.slice(0, rounds);
         var distractPool = pool.length >= 12 ? pool : everyone;
-        var questions = words.map(function (w) { return makeQuestion(w, distractPool, random); });
+        var questions = words.map(function (w) { return makeQuestion(w, distractPool, random, options.types && options.types[w.strong], options.scroll); });
         return {
-            level: level, questions: questions, index: 0, score: 0, found: 0, results: [], resolved: null, picked: null,
+            level: level, scroll: !!options.scroll, questions: questions, index: 0, score: 0, found: 0, results: [], resolved: null, picked: null,
             over: !questions.length, empty: !questions.length
         };
     }
@@ -241,6 +372,8 @@
     return {
         ROUNDS: ROUNDS, CHOICES: CHOICES, POINTS: POINTS, MASTERED_BOX: MASTERED_BOX, NEW_PER_SESSION: NEW_PER_SESSION, MIN_NEW: MIN_NEW,
         normalizeProgress: normalizeProgress, isMastered: isMastered, recordResult: recordResult, summary: summary, chooseSession: chooseSession,
+        UNLOCK_RATIO: UNLOCK_RATIO, TYPES: TYPES, unlockInfo: unlockInfo, scrollForm: scrollForm, valueOf: valueOf, typesFor: typesFor, pickType: pickType,
+        rootEligible: rootEligible, hebrewDistractors: hebrewDistractors,
         isName: isName, isFunctionWord: isFunctionWord, isPlayable: isPlayable, kindOf: kindOf, poolOf: poolOf,
         labelOf: labelOf, overlaps: overlaps, distractors: distractors,
         createGame: createGame, question: question, answer: answer, next: next

@@ -15079,3 +15079,10 @@ body[data-view-profile="concours"] .league-btn {
 .lex-train-btn { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
 .lex-train-btn small { font-size: 12px; font-weight: 400; opacity: .85; }
 .lex-mastered { flex-basis: 100%; font-size: 12px; font-weight: 700; color: var(--progress-green); }
+
+/* « Mots essentiels », étape 3 : le choix du niveau, les questions en français ou en nombres */
+.lexgame-levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.lexgame-word.is-french { font-size: 30px; font-weight: 700; }
+.lexgame-option-he { font-size: 28px; }
+.lexgame-option-num { font-size: 22px; font-variant-numeric: tabular-nums; }
+#lexgame-feedback-extra { color: var(--text-dark); }
