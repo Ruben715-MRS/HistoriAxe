@@ -15060,6 +15060,5 @@ body[data-view-profile="concours"] .league-btn {
 
 /* Dictionnaire : le bouton qui plie et déplie l'index des lettres */
 .lex-index-btn { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; }
-.lex-chevron { display: inline-block; transition: transform .15s; }
+.lex-chevron { display: inline-block; }
 .lex-index-btn[aria-expanded="true"] .lex-chevron { transform: rotate(180deg); }
-@media (prefers-reduced-motion: reduce) { .lex-chevron { transition: none; } }
