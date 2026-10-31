@@ -44,6 +44,10 @@ function initCategories() {
     const profile = currentViewProfile();
     const layout = ViewProfile.layout(profile);
     document.body.dataset.viewProfile = profile;
+    // L'Atelier : les groupes déjà présents sur l'accueil du profil sont masqués (voir atelierHidden dans js/viewProfileCore.js).
+    document.querySelectorAll('[data-tools-group]').forEach((g) => {
+        g.classList.toggle('hidden', layout.atelierHidden.indexOf(g.dataset.toolsGroup) !== -1);
+    });
     const container = document.getElementById('categories-container');
     if (!container) return;
     container.innerHTML = '';

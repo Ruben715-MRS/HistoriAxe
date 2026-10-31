@@ -48,3 +48,15 @@ test('profil « Culture générale » (par défaut) : l\'accueil complet est inc
     await page.locator('.profile-btn').click();
     await expect(page.locator('#profile-shortcuts')).toBeHidden();
 });
+
+test('profils « Culture générale » et « Scolaire » : « Jeux et exploration » n\'apparaît pas dans l\'Atelier (déjà sur l\'accueil)', async ({ page }) => {
+    for (const profil of ['culture', 'scolaire']) {
+        await choisirProfil(page, profil);
+        await page.locator('#btn-tools').click();
+        await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title', { hasText: 'Jeux et exploration' })).toHaveCount(0);
+        await page.locator('#screen-tools .back-btn').click();
+    }
+    await choisirProfil(page, 'concours');
+    await page.locator('#btn-tools').click();
+    await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title', { hasText: 'Jeux et exploration' })).toBeVisible();
+});

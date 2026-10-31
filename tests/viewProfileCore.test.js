@@ -53,3 +53,14 @@ test('ordre des catégories : « scolaire » met seulement les programmes en tê
         ['Programmes scolaires', 'Culture générale', 'Personnages illustres', 'Histoires nationales', 'CAPES & Agrégation']);
     assert.deepEqual(ViewProfile.categoryOrder('culture', pack), [0, 1, 2, 3, 4]);
 });
+
+test('atelier : « culture » et « scolaire » masquent « Jeux et exploration » (déjà sur l\'accueil) ; « concours » le garde', () => {
+    assert.deepEqual(ViewProfile.layout('culture').atelierHidden, ['play']);
+    assert.deepEqual(ViewProfile.layout('scolaire').atelierHidden, ['play']);
+    assert.deepEqual(ViewProfile.layout('concours').atelierHidden, []);
+    // Les jeux et l'Atlas sont bien sur l'accueil de ces deux profils.
+    for (const p of ['culture', 'scolaire']) {
+        assert.ok(ViewProfile.layout(p).row2.indexOf('arcade') !== -1);
+        assert.ok(ViewProfile.layout(p).row2.indexOf('atlas') !== -1);
+    }
+});

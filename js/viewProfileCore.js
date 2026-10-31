@@ -32,7 +32,9 @@
             pathCard: true,
             league: true,
             greeting: true,
-            moreInProfile: []
+            moreInProfile: [],
+            // Salle de jeux et Atlas sont déjà sur l'accueil : le groupe ne se répète pas dans l'Atelier.
+            atelierHidden: ['play']
         },
         // Préparer un concours : quatre boutons, un accueil sans jeu. Défis et Hasard se retrouvent avec le profil
         // « Culture générale » ; la Salle de jeux et l'Atlas sont dans l'Atelier ; le Chemin, les pièces et le reste
@@ -44,7 +46,9 @@
             pathCard: false,
             league: false,
             greeting: false,
-            moreInProfile: ['path', 'shop', 'album', 'friends', 'team', 'league']
+            moreInProfile: ['path', 'shop', 'album', 'friends', 'team', 'league'],
+            // Ici, la Salle de jeux et l'Atlas ne sont pas sur l'accueil : ils restent dans l'Atelier.
+            atelierHidden: []
         },
         // Programmes scolaires : même accueil que « Culture générale », avec les programmes en tête des catégories.
         scolaire: {
@@ -54,7 +58,8 @@
             pathCard: true,
             league: true,
             greeting: true,
-            moreInProfile: []
+            moreInProfile: [],
+            atelierHidden: ['play']
         }
     };
 
