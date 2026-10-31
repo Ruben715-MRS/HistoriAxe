@@ -21,14 +21,14 @@ async function ouvrir(page, texte) {
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(18);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(19);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
     await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(6);
-    // L'ordre : les personnes, les lieux, les mesures, les textes, puis les outils de langue (le dictionnaire avant la guématria, vers laquelle il renvoie).
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Cartes bibliques', 'Poids et mesures bibliques', 'Textes de référence', 'Dictionnaire français – hébreu', 'Guématria']);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(7);
+    // L'ordre : les personnes, les lieux, les mesures, les textes, les offrandes, puis les outils de langue (le dictionnaire avant la guématria, vers laquelle il renvoie).
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Cartes bibliques', 'Poids et mesures bibliques', 'Textes de référence', 'Offrandes et sacrifices', 'Dictionnaire français – hébreu', 'Guématria']);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
@@ -749,6 +749,85 @@ test('dictionnaire français – hébreu : recherche dans les deux sens, famille
     await expect(page.locator('#tool-gematria-big')).toHaveText('90');
     await page.locator('#screen-tool-gematria .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+});
+
+test('offrandes et sacrifices : six onglets à filtrer, additionner et parcourir', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Offrandes et sacrifices');
+    expect(await visibleScreen(page)).toBe('screen-tool-korbanot');
+    expect(await page.locator('#screen-tool-korbanot').innerText()).not.toContain('tools.');
+    await expect(page.locator('#tool-korbanot-tabs button')).toHaveText(['Les offrandes', 'Moussaf', 'Animaux', 'Les princes', 'Dons au cohen', 'Prémices']);
+
+    // 1. Le tableau : 31 lignes, filtrées par type, par collectif ou individuel, par sexe et par recherche.
+    await expect(page.locator('#kor-msg')).toHaveText('31 offrandes sur 31.');
+    await page.locator('#kor-f-type').selectOption('ola');
+    await page.locator('#kor-f-scope').selectOption('collectif');
+    await expect(page.locator('#kor-msg')).toHaveText('5 offrandes sur 31.');
+    await expect(page.locator('#kor-rows .kor-card')).toHaveCount(5);
+    await page.locator('#kor-reset').click();
+    await page.locator('#kor-f-sex').selectOption('F');
+    await expect(page.locator('#kor-msg')).toHaveText('7 offrandes sur 31.');
+    await page.locator('#kor-reset').click();
+    await page.locator('#kor-f-query').fill('kippour');
+    await expect(page.locator('#kor-rows .kor-card')).toHaveCount(4);
+    await page.locator('#kor-f-query').fill('zzzz');
+    await expect(page.locator('#kor-msg')).toHaveText('Aucune offrande ne correspond à ces filtres.');
+
+    // 2. Le moussaf : Souccot compte 70 taureaux, 14 béliers, 98 agneaux et 7 boucs ; le tamid ajoute deux agneaux par jour.
+    await page.locator('#tool-korbanot-tab-moussaf').click();
+    await expect(page.locator('#kor-totals')).toContainText('Cochez au moins un jour');
+    await page.locator('#kor-preset-souccot').click();
+    await expect(page.locator('#kor-totals')).toContainText('189 animaux · 7 jours');
+    await expect(page.locator('#kor-totals')).toContainText('70 taureaux · 14 béliers · 98 agneaux');
+    await page.locator('#kor-tamid').check();
+    await expect(page.locator('#kor-totals')).toContainText('112 agneaux');
+    await page.locator('#kor-preset-none').click();
+    await page.locator('#kor-days input[data-day="chabbat"]').check();
+    await expect(page.locator('#kor-totals')).toContainText('4 agneaux');
+
+    // 3. Les animaux : neuf entrées, filtrables par famille.
+    await page.locator('#tool-korbanot-tab-animaux').click();
+    await expect(page.locator('#screen-tool-korbanot .kor-animal')).toHaveCount(9);
+    await page.locator('#tool-korbanot-body .kor-chips button', { hasText: 'Oiseaux' }).click();
+    await expect(page.locator('#screen-tool-korbanot .kor-animal')).toHaveCount(2);
+
+    // 4. Les princes : douze jours cochés au départ, soit 252 animaux et 2 400 chekels d'argent ; on décoche.
+    await page.locator('#tool-korbanot-tab-princes').click();
+    await expect(page.locator('#kor-princes-totals')).toContainText('12 princes · 252 animaux');
+    await expect(page.locator('#kor-princes-totals')).toContainText('2 400 chekels');
+    await page.locator('#kor-princes-none').click();
+    await page.locator('#kor-princes input[data-prince="1"]').check();
+    await expect(page.locator('#kor-princes-totals')).toContainText('1 prince · 21 animaux');
+
+    // 5. Les dons au cohen : 24, filtrables ; le calcul des dîmes ; le rachat des premiers-nés.
+    await page.locator('#tool-korbanot-tab-dons').click();
+    await expect(page.locator('#screen-tool-korbanot .kor-gift')).toHaveCount(24);
+    await page.locator('#tool-korbanot-body .kor-chips button', { hasText: 'À Jérusalem' }).click();
+    await expect(page.locator('#screen-tool-korbanot .kor-gift')).toHaveCount(4);
+    await page.locator('#tool-korbanot-body .kor-chips button', { hasText: 'Tous' }).click();
+    await expect(page.locator('#kor-tithe-out')).toContainText('Pour le propriétaire : 79,38');
+    await page.locator('#kor-tithe-total').fill('1000');
+    await page.locator('#kor-tithe-kind').selectOption('ani');
+    await expect(page.locator('#kor-tithe-out')).toContainText('remis aux pauvres');
+    await expect(page.locator('#kor-tithe-out')).toContainText('Pour le propriétaire : 793,8');
+    await expect(page.locator('.kor-levites')).toContainText('273 × 5 chekels = 1 365 chekels');
+
+    // 6. Les prémices : sept espèces et dix étapes, une à une, ou toutes ensemble ; un mot hébreu mène au dictionnaire et en revient.
+    await page.locator('#tool-korbanot-tab-premices').click();
+    await expect(page.locator('#screen-tool-korbanot .kor-species-card')).toHaveCount(7);
+    await expect(page.locator('#kor-step-card')).toContainText('Étape 1 sur 10');
+    await expect(page.locator('#kor-step-prev')).toBeDisabled();
+    await page.locator('#kor-step-next').click();
+    await expect(page.locator('#kor-step-card')).toContainText('Étape 2 sur 10');
+    await page.locator('#kor-all-steps').check();
+    await expect(page.locator('#screen-tool-korbanot .kor-steps .kor-step')).toHaveCount(10);
+    await page.locator('#kor-all-steps').uncheck();
+    await page.locator('#screen-tool-korbanot .kor-species-card .kor-dict').first().click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+    await expect(page.locator('#tool-lexicon-list .lex-card').first()).toBeVisible();
+    await page.locator('#screen-tool-lexicon .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-korbanot');
+    await expect(page.locator('#kor-step-card')).toBeVisible();
 });
 
 test('guématria : les quatre modes, la valeur sous chaque lettre et la réduction', async ({ page }) => {

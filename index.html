@@ -1480,6 +1480,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🕎</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.commandments_title"></strong><small data-i18n="tools.commandments_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('korbanot', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">🐑</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.korbanot_title"></strong><small data-i18n="tools.korbanot_desc"></small></span>
+            </button>
             <button type="button" class="arcade-card" onclick="openTool('lexicon', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">📖</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.lexicon_title"></strong><small data-i18n="tools.lexicon_desc"></small></span>
@@ -2130,6 +2134,16 @@
             <div class="lex-list" id="tool-lexicon-list"></div>
             <button type="button" class="btn hidden" id="tool-lexicon-more" onclick="toolLexiconMore()"></button>
             <p class="tool-small" data-i18n="tools.lexicon_caveat"></p>
+        </div>
+    </div>
+
+    <div id="screen-tool-korbanot" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('korbanot')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.korbanot_title">Offrandes et sacrifices</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.korbanot_intro"></p>
+        <div class="tool-panel kor-panel">
+            <div class="tool-history-chips" id="tool-korbanot-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.korbanot_tabs_aria"></div>
+            <div id="tool-korbanot-body" class="kor-body"></div>
         </div>
     </div>
 
@@ -3917,6 +3931,9 @@
     <script src="js/commandments613Data.js"></script>
     <script src="js/commandmentsCore.js"></script>
     <script src="js/app/commandments.js"></script>
+    <script src="js/korbanotData.js"></script>
+    <script src="js/korbanotCore.js"></script>
+    <script src="js/app/korbanot.js"></script>
     <script src="js/gematriaCore.js"></script>
     <script src="js/app/gematria.js"></script>
     <script src="js/lexiconData.js"></script>
