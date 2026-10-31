@@ -60,11 +60,16 @@ test('les racines : trois lettres, sans voyelles, et beaucoup de mots en ont une
     assert.ok(nbRoots >= 900, 'beaucoup de mots ont une racine : ' + nbRoots);
 });
 
-test('les traductions à vérifier : peu nombreuses, et toujours un mot rare', () => {
+test('les traductions à vérifier (repérage interne, jamais affiché) : peu nombreuses, et toujours un mot rare', () => {
     const doubtful = L.ENTRIES.filter(e => e.doubt);
     assert.ok(doubtful.length >= 5 && doubtful.length <= 40, 'à vérifier : ' + doubtful.length);
     doubtful.forEach(e => assert.ok(e.occ <= 40, e.strong + ' : un mot fréquent ne devrait pas être douteux'));
     assert.equal(L.ENTRIES.find(e => e.strong === 'H430').doubt, false);
+    // Le repérage sert à la relecture : l'application n'affiche aucune mention « à vérifier ».
+    const ui = fs.readFileSync(path.join(__dirname, '..', 'js', 'app', 'lexicon.js'), 'utf8');
+    assert.ok(!/doubt/.test(ui), 'l\'écran ne doit pas afficher le repérage interne');
+    const fr = fs.readFileSync(path.join(__dirname, '..', 'ui', 'fr.json'), 'utf8');
+    assert.ok(!/à vérifier/i.test(fr.slice(fr.indexOf('"lexicon_title"'), fr.indexOf('"lexicon_title"') + 4000)), 'aucun texte « à vérifier » dans l\'écran du dictionnaire');
 });
 
 test('les familles : plusieurs centaines de racines, dont de grandes familles', () => {
@@ -166,6 +171,6 @@ test('les textes du dictionnaire sont dans ui/fr.json', () => {
     const fr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ui', 'fr.json'), 'utf8')).tools;
     ['lexicon_title', 'lexicon_desc', 'lexicon_intro', 'lexicon_label', 'lexicon_placeholder', 'lexicon_all', 'lexicon_count', 'lexicon_count_one',
         'lexicon_none', 'lexicon_family', 'lexicon_ref', 'lexicon_root', 'lexicon_root_aria', 'lexicon_gematria', 'lexicon_caveat', 'lexicon_occ',
-        'lexicon_occ_one', 'lexicon_more', 'lexicon_doubt', 'lexicon_index_aria', 'lexicon_view_aria', 'lexicon_view_words', 'lexicon_view_roots', 'lexicon_n_words',
+        'lexicon_occ_one', 'lexicon_more', 'lexicon_index_aria', 'lexicon_view_aria', 'lexicon_view_words', 'lexicon_view_roots', 'lexicon_n_words',
         'lexicon_n_words_one', 'lexicon_n_roots', 'lexicon_n_roots_one', 'lexicon_letter_words', 'lexicon_letter_roots', 'lexicon_letter_roots_none'].forEach(k => assert.ok(fr[k], k));
 });

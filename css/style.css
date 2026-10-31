@@ -15043,5 +15043,3 @@ body[data-view-profile="concours"] .league-btn {
 .lex-root-chip { display: inline-flex; flex-direction: column; align-items: center; min-width: 76px; border-radius: 12px; padding: 6px 12px; }
 .lex-root-chip strong { font-size: 20px; }
 .lex-root-chip small { font-size: 11px; color: var(--muted-text); }
-
-.lex-doubt { font-style: italic; }

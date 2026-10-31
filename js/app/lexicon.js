@@ -111,12 +111,6 @@ function lexiconCard(entry) {
     fr.className = 'lex-fr';
     fr.textContent = entry.fr.join(', ');
     card.appendChild(fr);
-    if (entry.doubt) {
-        const doubt = document.createElement('p');
-        doubt.className = 'tool-small lex-doubt';
-        doubt.textContent = t('tools.lexicon_doubt');
-        card.appendChild(doubt);
-    }
 
     if (entry.note) {
         const note = document.createElement('p');

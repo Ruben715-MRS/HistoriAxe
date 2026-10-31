@@ -7,7 +7,7 @@ régénère le fichier.
 
 1. Éditer `glosses-fr.tsv` (une ligne par mot, séparée par des **tabulations**) :
    `numéro de Strong` · `traductions` (séparées par « ; », la première est la principale) · `racine` (trois lettres ; `-` = aucune ; vide = celle
-   que déduit `extract.py`) · `catégorie` (facultatif) · `remarque` (facultatif ; un « ? » seul, à la place de la remarque, marque une **traduction à vérifier** : l'écran l'affiche).
+   que déduit `extract.py`) · `catégorie` (facultatif) · `remarque` (facultatif ; un « ? » seul, à la place de la remarque, marque une **traduction à vérifier** : repérage interne pour la relecture, jamais affiché dans l'application).
 2. Régénérer (voir ci-dessous). Le fichier de traductions **définit** l'ensemble des mots : un mot absent n'est pas dans le dictionnaire, et un
    mot ajouté doit figurer dans les candidats (tous les lemmes de la Bible hébraïque, hors araméen).
 
