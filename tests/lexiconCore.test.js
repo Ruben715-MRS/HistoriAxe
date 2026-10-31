@@ -10,8 +10,8 @@ const G = require('../js/gematriaCore.js');
 const strongs = (r) => r.results.map(e => e.strong);
 const first = (q) => L.search(q).results[0] && L.search(q).results[0].strong;
 
-test('les données : quinze cents mots, chacun complet', () => {
-    assert.ok(L.ENTRIES.length >= 1490 && L.ENTRIES.length <= 1520, 'effectif : ' + L.ENTRIES.length);
+test('les données : deux mille mots, chacun complet', () => {
+    assert.ok(L.ENTRIES.length >= 1990 && L.ENTRIES.length <= 2010, 'effectif : ' + L.ENTRIES.length);
     L.ENTRIES.forEach(e => {
         assert.ok(e.key.length >= 1, e.he + ' : mot sans lettre hébraïque');
         assert.ok(e.he !== e.key, e.strong + ' : le mot doit être vocalisé');
@@ -82,7 +82,7 @@ test('les niveaux de fréquence dans la Torah : seuils 100 et 20, comme les troi
     L.ENTRIES.forEach(e => count[e.level]++);
     assert.ok(count[3] >= 130 && count[3] <= 160, 'très fréquents : ' + count[3]);
     assert.ok(count[2] >= 350 && count[2] <= 410, 'courants : ' + count[2]);
-    assert.ok(count[1] >= 780 && count[1] <= 840, 'rares : ' + count[1]);
+    assert.ok(count[1] >= 1280 && count[1] <= 1340, 'rares : ' + count[1]);
     assert.ok(count[0] >= 150 && count[0] <= 190, 'absents de la Torah : ' + count[0]);
     assert.equal(count.reduce((a, b) => a + b, 0), L.ENTRIES.length);
 });
@@ -193,7 +193,7 @@ test('une racine donne toute sa famille', () => {
     const r = L.search('שבת');
     assert.equal(r.kind, 'root');
     assert.equal(r.root, 'שבת');
-    assert.deepEqual(r.family.map(e => e.strong).sort(), ['H7673', 'H7676']);
+    assert.deepEqual(r.family.map(e => e.strong).sort(), ['H7673', 'H7676', 'H7677']);
     assert.ok(L.search('דבר').family.length >= 3);
     assert.deepEqual(strongs(L.search('דבר')).slice(0, 2), ['H1697', 'H1696']);
 });

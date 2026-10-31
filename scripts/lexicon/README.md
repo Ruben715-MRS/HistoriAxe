@@ -47,8 +47,8 @@ Penser à augmenter `CACHE_VERSION` dans `sw.js` (les données sont dans la coqu
   dans les données (9ᵉ champ de chaque entrée) ; le niveau se déduit du compte dans `js/lexiconCore.js` (`LEVEL_HIGH` = 100 : très fréquent ; `LEVEL_MID` = 20 :
   courant ; en dessous, rare ; 0 : absent de la Torah). Pour changer un seuil, ne modifier que ces deux constantes. Un même verbe compté sous deux numéros de
   Strong est additionné pour la Torah dans `build.py` (`TORAH_MERGE` : הָלַךְ + יָלַךְ).
-- **1 500 mots** : les 1 400 mots communs les plus fréquents (jusqu'à 17 occurrences), plus les 100 noms propres les plus fréquents (jusqu'à 42
-  occurrences), plus quelques mots moins fréquents qui complètent une famille de racine ou une lettre (le vav). Ils couvrent environ 90 % des mots
+- **2 000 mots** : environ 1 900 mots communs (noms, adjectifs, verbes, mots outils) — les 1 400 plus fréquents de la Bible, puis 498 mots choisis par leur fréquence **dans la Torah** (au moins 2 occurrences ; vocabulaire du culte, du Tabernacle, de la loi et de la vie quotidienne), **sans nom propre ni nom de peuple** —, plus les 96 noms propres les plus fréquents (jusqu'à 42
+  occurrences), plus quelques mots moins fréquents qui complètent une famille de racine ou une lettre (le vav). Ils couvrent environ 92 % des mots
   du texte. Les mots araméens sont exclus.
 - **Fréquences** : elles suivent la lemmatisation de l'OSHB et la numérotation de Strong. Un même verbe peut y être compté sous deux numéros
   (l'inaccompli de « aller » est rangé sous יָלַךְ, l'accompli sous הָלַךְ).
