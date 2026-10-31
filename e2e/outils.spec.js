@@ -673,22 +673,26 @@ test('dictionnaire français – hébreu : recherche dans les deux sens, famille
     expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
     expect(await page.locator('#screen-tool-lexicon').innerText()).not.toContain('tools.');
 
-    // Sans saisie : tout le dictionnaire.
-    expect(await page.locator('#tool-lexicon-list .lex-card').count()).toBeGreaterThanOrEqual(50);
+    // Sans saisie : le dictionnaire du plus fréquent au moins fréquent, par pages de 40.
+    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(40);
+    await expect(page.locator('#tool-lexicon-more')).toBeVisible();
+    await page.locator('#tool-lexicon-more').click();
+    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(80);
 
     // Français : « roi » → מֶלֶךְ en premier.
     await page.locator('#tool-lexicon-input').fill('roi');
-    await expect(page.locator('#tool-lexicon-list .lex-card').first().locator('.lex-he')).toHaveText('מֶלֶךְ');
+    await expect(page.locator('#tool-lexicon-list .lex-card').first()).toHaveAttribute('data-strong', 'H4428');
+    await expect(page.locator('#tool-lexicon-more')).toBeHidden();
 
     // Hébreu sans voyelles, avec préfixe : « le roi ».
     await page.locator('#tool-lexicon-input').fill('המלך');
-    await expect(page.locator('#tool-lexicon-list .lex-card').first().locator('.lex-he')).toHaveText('מֶלֶךְ');
+    await expect(page.locator('#tool-lexicon-list .lex-card').first()).toHaveAttribute('data-strong', 'H4428');
 
-    // Un clic sur la racine : toute la famille (4 mots).
+    // Un clic sur la racine : toute la famille (5 mots).
     await page.locator('#tool-lexicon-list .lex-card').first().getByRole('button', { name: /Voir tous les mots de la racine/ }).click();
     await expect(page.locator('#tool-lexicon-input')).toHaveValue('מלך');
-    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(4);
-    await expect(page.locator('#tool-lexicon-msg')).toContainText('4 mots');
+    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(5);
+    await expect(page.locator('#tool-lexicon-msg')).toContainText('5 mots');
 
     // Le bouton « Guématria » ouvre l'outil avec le mot : מלך = 40 + 30 + 20 = 90.
     await page.locator('#tool-lexicon-list .lex-card').first().getByRole('button', { name: /Guématria/ }).click();

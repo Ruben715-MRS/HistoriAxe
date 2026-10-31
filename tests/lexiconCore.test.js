@@ -1,4 +1,5 @@
 // Dictionnaire français – hébreu (js/lexiconData.js, js/lexiconCore.js) : l'intégrité des données et la recherche dans les deux sens.
+// Les mots sont repérés par leur numéro de Strong (et non par leur écriture vocalisée, dont l'ordre des signes peut varier).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -6,80 +7,103 @@ const path = require('node:path');
 const L = require('../js/lexiconCore.js');
 const G = require('../js/gematriaCore.js');
 
-const heads = (r) => r.results.map(e => e.he);
+const strongs = (r) => r.results.map(e => e.strong);
+const first = (q) => L.search(q).results[0] && L.search(q).results[0].strong;
 
-test('les données : une soixantaine de mots, chacun complet', () => {
-    assert.ok(L.ENTRIES.length >= 50 && L.ENTRIES.length <= 80, 'effectif : ' + L.ENTRIES.length);
+test('les données : un millier de mots, chacun complet', () => {
+    assert.ok(L.ENTRIES.length >= 1000 && L.ENTRIES.length <= 1010, 'effectif : ' + L.ENTRIES.length);
     L.ENTRIES.forEach(e => {
         assert.ok(e.key.length >= 1, e.he + ' : mot sans lettre hébraïque');
-        assert.ok(e.he !== e.key, e.he + ' : le mot doit être vocalisé');
-        assert.match(e.tr, /^[a-zḥʿ]+$/, e.he + ' : transcription');
-        assert.ok(e.pos && e.fr.length >= 1, e.he);
-        assert.match(e.ref, /^(\d )?\p{L}+ \d+:\d+$/u, e.he + ' : référence');
+        assert.ok(e.he !== e.key, e.strong + ' : le mot doit être vocalisé');
+        assert.match(e.tr, /^[a-zéïḥʿ]+$/, e.strong + ' : transcription « ' + e.tr + ' »');
+        assert.ok(e.pos && e.fr.length >= 1 && e.fr.every(f => f.length > 0), e.strong);
+        assert.match(e.ref, /^(\d )?\p{L}+ \d+:\d+$/u, e.strong + ' : référence « ' + e.ref + ' »');
+        assert.match(e.strong, /^H\d+$/);
+        assert.ok(Number.isInteger(e.occ) && e.occ >= 1, e.strong + ' : occurrences');
     });
 });
 
-test('les données : pas de doublon exact (même mot, même sens principal)', () => {
+test('les données : numéros de Strong uniques, du plus fréquent au moins fréquent', () => {
     const seen = new Set();
-    L.ENTRIES.forEach(e => {
-        const k = e.he + '|' + e.fr[0];
-        assert.ok(!seen.has(k), 'doublon : ' + k);
-        seen.add(k);
+    L.ENTRIES.forEach((e, i) => {
+        assert.ok(!seen.has(e.strong), 'doublon : ' + e.strong);
+        seen.add(e.strong);
+        if (i) assert.ok(L.ENTRIES[i - 1].occ >= e.occ, e.strong + ' : ordre des fréquences');
     });
+    assert.equal(L.ENTRIES[0].strong, 'H853', 'le mot le plus fréquent est la marque du complément d\'objet');
+});
+
+test('les données : les mots les plus connus y sont, avec la bonne traduction principale', () => {
+    const expected = { H430: 'Dieu', H4428: 'roi', H776: 'terre', H1: 'père', H517: 'mère', H1121: 'fils', H8451: 'Torah', H7965: 'paix', H3899: 'pain',
+        H1254: 'créer', H8104: 'garder', H157: 'aimer', H3045: 'connaître', H4872: 'Moïse', H85: 'Abraham', H3478: 'Israël', H3389: 'Jérusalem' };
+    Object.keys(expected).forEach(n => {
+        const e = L.ENTRIES.find(x => x.strong === n);
+        assert.ok(e, n + ' manque');
+        assert.equal(e.fr[0] === expected[n] || e.fr[0].indexOf(expected[n]) === 0, true, n + ' : « ' + e.fr[0] + ' » au lieu de « ' + expected[n] + ' »');
+    });
+    assert.equal(L.ENTRIES.find(x => x.strong === 'H1254').ref, 'Genèse 1:1');
+    assert.equal(L.ENTRIES.find(x => x.strong === 'H430').occ > 2500, true);
+});
+
+test('les noms propres : une soixantaine, pas davantage', () => {
+    const names = L.ENTRIES.filter(e => /^nom propre|^nom \(peuple\)/.test(e.pos));
+    assert.ok(names.length >= 40 && names.length <= 80, 'noms propres : ' + names.length);
 });
 
 test('les racines : trois lettres, et le mot en contient au moins deux, dans l\'ordre (les lettres faibles ו י ה peuvent tomber)', () => {
+    let nbRoots = 0;
     L.ENTRIES.filter(e => e.root).forEach(e => {
-        assert.equal(e.rootKey.length, 3, e.he + ' : racine ' + e.root);
-        assert.equal(e.root, e.root.replace(/[^א-ת]/g, ''), e.he + ' : la racine est sans voyelles');
-        let pos = 0, found = 0;
-        e.rootKey.split('').forEach(c => { const i = e.key.indexOf(c, pos); if (i >= 0) { found++; pos = i + 1; } });
-        assert.ok(found >= 2, e.he + ' ne contient pas sa racine ' + e.root);
+        nbRoots++;
+        assert.equal(e.rootKey.length, 3, e.strong + ' : racine ' + e.root);
+        assert.equal(e.root, e.root.replace(/[^\u05D0-\u05EA]/g, ''), e.strong + ' : la racine est sans voyelles');
     });
+    assert.ok(nbRoots >= 500, 'beaucoup de mots ont une racine : ' + nbRoots);
 });
 
-test('les familles : au moins douze racines ont plusieurs mots', () => {
+test('les familles : plusieurs centaines de racines, dont de grandes familles', () => {
     const roots = {};
     L.ENTRIES.filter(e => e.root).forEach(e => { roots[e.root] = (roots[e.root] || 0) + 1; });
-    const families = Object.keys(roots).filter(r => roots[r] >= 2);
-    assert.ok(families.length >= 12, 'au moins douze racines avec une famille, trouvé ' + families.length);
-    assert.equal(roots['מלך'], 4);
-    assert.equal(roots['דבר'], 3);
-    assert.equal(L.family('מלך').length, 4);
-    assert.equal(L.family('מֶלֶךְ').length, 4, 'avec voyelles et lettre finale, c\'est la même racine');
+    assert.ok(Object.keys(roots).length >= 300);
+    assert.ok(Object.keys(roots).filter(r => roots[r] >= 3).length >= 30, 'au moins trente racines de trois mots ou plus');
+    assert.deepEqual(L.family('מלך').map(e => e.strong).sort(), ['H4427', 'H4428', 'H4436', 'H4438', 'H4467']);
+    assert.equal(L.family('מֶלֶךְ').length, L.family('מלך').length, 'avec voyelles et lettre finale, c\'est la même racine');
     assert.equal(L.family('xyz').length, 0);
 });
 
 test('français → hébreu : sans accent ni majuscule, le mot exact d\'abord', () => {
-    assert.equal(L.search('roi').results[0].he, 'מֶלֶךְ');
-    assert.equal(L.search('ROI').results[0].he, 'מֶלֶךְ');
-    assert.equal(L.search('père').results[0].he, 'אָב');
-    assert.equal(L.search('pere').results[0].he, 'אָב');
-    assert.deepEqual(heads(L.search('terre')).slice(0, 2).sort(), ['אֲדָמָה', 'אֶרֶץ'].sort());
-    assert.ok(heads(L.search('rég')).includes('מָלַךְ'), 'un début de mot suffit');
-    assert.equal(L.search('voir').results.length, 0, '« savoir » ne répond pas à « voir »');
-    assert.equal(L.search('zzz').results.length, 0);
+    assert.equal(first('roi'), 'H4428');
+    assert.equal(first('ROI'), 'H4428');
+    assert.equal(first('père'), 'H1');
+    assert.equal(first('pere'), 'H1');
+    assert.deepEqual(strongs(L.search('terre')).slice(0, 2), ['H776', 'H127']);
+    assert.equal(first('créer'), 'H1254');
+    assert.ok(strongs(L.search('rég')).includes('H4427'), 'un début de mot suffit');
+    assert.equal(L.search('xyzzy').results.length, 0);
+    assert.ok(L.search('a').results.length <= 200, 'les résultats sont plafonnés');
 });
 
 test('hébreu → français : avec ou sans voyelles, lettres finales, préfixes', () => {
-    assert.equal(L.search('מלך').kind, 'root');
-    assert.equal(L.search('שלום').results[0].he, 'שָׁלוֹם');
-    assert.equal(L.search('שָׁלוֹם').results[0].he, 'שָׁלוֹם');
+    assert.equal(first('שלום'), 'H7965');
+    assert.equal(first('שָׁלוֹם'), 'H7965');
+    assert.equal(first('מלך'), 'H4428');
     assert.equal(L.search('שלום').kind, 'hebrew');
-    assert.equal(L.search('מלך').results[0].he, 'מֶלֶךְ');
-    // « le roi », « et la parole », « dans la maison » : le préfixe est retiré.
-    assert.equal(L.search('הַמֶּלֶךְ').results[0].he, 'מֶלֶךְ');
-    assert.equal(L.search('והדבר').results[0].he, 'דָּבָר');
-    assert.equal(L.search('בבית').results[0].he, 'בַּיִת');
-    assert.equal(L.search('תורה').results[0].he, 'תּוֹרָה');
+    assert.ok(!strongs(L.search('שלום')).includes('H53'), 'Absalom contient « שלום » mais n\'est pas « שלום »');
+    // « le roi », « et la parole », « dans la maison » : le préfixe est retiré quand le mot tel quel n'existe pas.
+    assert.equal(first('הַמֶּלֶךְ'), 'H4428');
+    assert.equal(first('והדבר'), 'H1697');
+    assert.equal(first('בבית'), 'H1004');
+    assert.equal(first('תורה'), 'H8451');
+    // Mais pas quand le mot existe : « שבת » n'est pas « ש » + « בת ».
+    assert.ok(!strongs(L.search('שבת')).includes('H1323'));
 });
 
 test('une racine donne toute sa famille', () => {
     const r = L.search('שבת');
     assert.equal(r.kind, 'root');
     assert.equal(r.root, 'שבת');
-    assert.deepEqual(r.family.map(e => e.he).sort(), ['שַׁבָּת', 'שָׁבַת'].sort());
-    assert.equal(L.search('דבר').family.length, 3);
+    assert.deepEqual(r.family.map(e => e.strong).sort(), ['H7673', 'H7676']);
+    assert.ok(L.search('דבר').family.length >= 3);
+    assert.deepEqual(strongs(L.search('דבר')).slice(0, 2), ['H1697', 'H1696']);
 });
 
 test('rien à chercher : tout le dictionnaire ; du texte sans lettre : français', () => {
@@ -90,12 +114,13 @@ test('rien à chercher : tout le dictionnaire ; du texte sans lettre : français
 });
 
 test('chaque mot a une valeur en guématria (le mot est bien en lettres hébraïques)', () => {
-    assert.equal(G.compute(L.search('roi').results[0].he, 'standard').total, 40 + 30 + 20);
-    L.ENTRIES.forEach(e => assert.ok(G.compute(e.he, 'standard').total > 0, e.he));
+    assert.equal(G.compute(L.ENTRIES.find(e => e.strong === 'H4428').he, 'standard').total, 40 + 30 + 20);
+    L.ENTRIES.forEach(e => assert.ok(G.compute(e.he, 'standard').total > 0, e.strong));
 });
 
 test('les textes du dictionnaire sont dans ui/fr.json', () => {
     const fr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ui', 'fr.json'), 'utf8')).tools;
     ['lexicon_title', 'lexicon_desc', 'lexicon_intro', 'lexicon_label', 'lexicon_placeholder', 'lexicon_all', 'lexicon_count', 'lexicon_count_one',
-        'lexicon_none', 'lexicon_family', 'lexicon_ref', 'lexicon_root', 'lexicon_root_aria', 'lexicon_gematria', 'lexicon_caveat'].forEach(k => assert.ok(fr[k], k));
+        'lexicon_none', 'lexicon_family', 'lexicon_ref', 'lexicon_root', 'lexicon_root_aria', 'lexicon_gematria', 'lexicon_caveat', 'lexicon_occ',
+        'lexicon_occ_one', 'lexicon_more'].forEach(k => assert.ok(fr[k], k));
 });

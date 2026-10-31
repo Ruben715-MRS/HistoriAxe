@@ -3,10 +3,15 @@
 // =========================================================================
 // On tape un mot français ou hébreu : les entrées correspondantes s'affichent (mot vocalisé, transcription, catégorie, traductions, verset, racine,
 // valeur en guématria). Un clic sur la racine donne toute sa famille de mots ; un clic sur la valeur ouvre l'outil Guématria avec le mot. Sans
-// saisie, tout le dictionnaire s'affiche. La recherche est dans js/lexiconCore.js, les mots dans js/lexiconData.js, les textes sous
+// saisie, tout le dictionnaire s'affiche, du mot le plus fréquent au moins fréquent, par pages de 40 cartes (un millier de cartes d'un coup serait lourd). La recherche est dans js/lexiconCore.js, les mots dans js/lexiconData.js, les textes sous
 // `tools.lexicon_*` de ui/fr.json. Tout ce qui vient de la saisie passe par textContent, jamais par du HTML.
 
+const LEXICON_PAGE = 40;
+let lexiconShown = LEXICON_PAGE;
+let lexiconLast = null;
+
 function toolLexiconInit() {
+    toolEl('tool-lexicon-input').value = '';
     toolLexiconUpdate();
 }
 
@@ -27,6 +32,7 @@ function lexiconCard(entry) {
     const card = document.createElement('article');
     card.className = 'tool-result lex-card';
     card.id = 'lex-entry-' + entry.id;
+    card.dataset.strong = entry.strong;
 
     const head = document.createElement('div');
     head.className = 'lex-head';
@@ -57,7 +63,7 @@ function lexiconCard(entry) {
     foot.className = 'lex-foot';
     const ref = document.createElement('span');
     ref.className = 'tool-small';
-    ref.textContent = t('tools.lexicon_ref') + ' ' + entry.ref;
+    ref.textContent = t('tools.lexicon_ref') + ' ' + entry.ref + ' · ' + t(entry.occ === 1 ? 'tools.lexicon_occ_one' : 'tools.lexicon_occ', { n: entry.occ.toLocaleString('fr-FR') });
     foot.appendChild(ref);
 
     if (entry.root) {
@@ -100,10 +106,17 @@ function toolLexiconToGematria(entry) {
 }
 
 function toolLexiconUpdate() {
-    const query = toolEl('tool-lexicon-input').value;
-    const found = LexiconCore.search(query);
+    lexiconShown = LEXICON_PAGE;
+    lexiconLast = LexiconCore.search(toolEl('tool-lexicon-input').value);
+    toolLexiconRender();
+}
+
+// Les cartes déjà affichées, le message, et le bouton « Afficher la suite » s'il en reste.
+function toolLexiconRender() {
+    const found = lexiconLast;
     const msg = toolEl('tool-lexicon-msg');
     const list = toolEl('tool-lexicon-list');
+    const more = toolEl('tool-lexicon-more');
     toolClear(list);
     if (found.kind === 'root') {
         msg.textContent = t('tools.lexicon_family', { root: '\u2068' + found.root + '\u2069', n: found.family.length });
@@ -114,5 +127,13 @@ function toolLexiconUpdate() {
     } else {
         msg.textContent = lexiconCount(found.results.length);
     }
-    found.results.forEach(entry => list.appendChild(lexiconCard(entry)));
+    found.results.slice(0, lexiconShown).forEach(entry => list.appendChild(lexiconCard(entry)));
+    const left = found.results.length - lexiconShown;
+    more.classList.toggle('hidden', left <= 0);
+    more.textContent = t('tools.lexicon_more', { n: Math.min(LEXICON_PAGE, Math.max(left, 0)), left: Math.max(left, 0) });
+}
+
+function toolLexiconMore() {
+    lexiconShown += LEXICON_PAGE;
+    toolLexiconRender();
 }

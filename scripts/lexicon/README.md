@@ -1,0 +1,52 @@
+# Dictionnaire français – hébreu biblique : fabrication des données
+
+`js/lexiconData.js` est **généré** : on ne le modifie pas à la main. Les traductions françaises se corrigent dans `glosses-fr.tsv`, puis on
+régénère le fichier.
+
+## Corriger ou ajouter un mot
+
+1. Éditer `glosses-fr.tsv` (une ligne par mot, séparée par des **tabulations**) :
+   `numéro de Strong` · `traductions` (séparées par « ; », la première est la principale) · `racine` (trois lettres ; `-` = aucune ; vide = celle
+   que déduit `extract.py`) · `catégorie` (facultatif) · `remarque` (facultatif).
+2. Régénérer (voir ci-dessous). Le fichier de traductions **définit** l'ensemble des mots : un mot absent n'est pas dans le dictionnaire, et un
+   mot ajouté doit figurer dans les candidats (tous les lemmes de la Bible hébraïque, hors araméen).
+
+## Régénérer
+
+Les sources ne sont pas dans le dépôt (elles sont libres, mais volumineuses). Les télécharger dans un dossier à part :
+
+```
+mkdir -p /chemin/src/wlc && cd /chemin/src
+for b in Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal; do
+  curl -sS -o wlc/$b.xml https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/$b.xml; done
+curl -sS -o HebrewStrong.xml https://raw.githubusercontent.com/openscriptures/HebrewLexicon/master/HebrewStrong.xml
+```
+
+Puis, depuis la racine du dépôt :
+
+```
+python3 -I scripts/lexicon/extract.py /chemin/src > /chemin/candidats.tsv
+python3 -I scripts/lexicon/build.py /chemin/candidats.tsv scripts/lexicon/glosses-fr.tsv > js/lexiconData.js
+npm test
+```
+
+Penser à augmenter `CACHE_VERSION` dans `sw.js` (les données sont dans la coque de l'application).
+
+## Ce qui vient d'où
+
+| Donnée | Source |
+|---|---|
+| Fréquence (nombre d'occurrences), première référence | Open Scriptures Hebrew Bible, texte hébreu lemmatisé (morphhb), licence **CC BY 4.0** |
+| Mot vocalisé, catégorie, étymologie (d'où la racine) | Lexique de Strong, via Open Scriptures Hebrew Lexicon (Strong 1890, domaine public) |
+| Traductions françaises, remarques | Écrites à la main (`glosses-fr.tsv`) : **à relire par une personne compétente en hébreu biblique** |
+| Transcription | Automatique et simplifiée (`build.py`, fonction `translit`) : ni consonnes doublées, ni distinction de toutes les voyelles |
+
+## Choix
+
+- **Mille mots** : les 940 mots communs les plus fréquents, plus les 60 noms propres les plus fréquents, plus quelques mots moins fréquents qui
+  complètent une famille de racine. Les mots araméens sont exclus.
+- **Fréquences** : elles suivent la lemmatisation de l'OSHB et la numérotation de Strong. Un même verbe peut y être compté sous deux numéros
+  (l'inaccompli de « aller » est rangé sous יָלַךְ, l'accompli sous הָלַךְ).
+- **Racines** : déduites de l'étymologie de Strong (un verbe « racine primitive » de trois lettres), puis corrigées à la main dans `glosses-fr.tsv`.
+  Les rattachements discutés sont signalés par une remarque (et par un `-` quand le lien est trop incertain).
+- **Le Tétragramme** (H3068, H3069) ne se transcrit pas : on donne la lecture traditionnelle (« adonaï », « elohim »).

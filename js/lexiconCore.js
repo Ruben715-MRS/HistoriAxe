@@ -6,6 +6,7 @@
 //  - En hébreu : sans voyelles ni signes de cantillation, les lettres finales comptant comme les lettres ordinaires. Les préfixes courants
 //    (ו « et », ה « le », ב « dans », ל « pour », כ « comme », מ « de », ש « que ») sont retirés si le mot tel quel ne donne rien : הַמֶּלֶךְ trouve מֶלֶךְ.
 //  - Une racine de trois lettres que le dictionnaire connaît donne toute sa famille de mots.
+// Les entrées sont rangées de la plus fréquente à la moins fréquente (js/lexiconData.js) : à score égal, le mot le plus courant passe en premier.
 
 (function (root, factory) {
     if (typeof module === 'object' && typeof module.exports === 'object') module.exports = factory(require('./lexiconData.js'));
@@ -15,7 +16,7 @@
 
     var FINALS = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
     var PREFIXES = 'ובהלכמש';
-    var MAX_RESULTS = 40;
+    var MAX_RESULTS = 200;
 
     // « הַמֶּלֶךְ » → « המלכ » : les lettres hébraïques seules, sans voyelles, finales ramenées à la forme ordinaire.
     function normalizeHebrew(text) {
@@ -33,7 +34,7 @@
 
     var ENTRIES = Data.ENTRIES.map(function (e, i) {
         return {
-            id: i, he: e[0], tr: e[1], pos: e[2], fr: e[3], root: e[4], ref: e[5], note: e[6] || null,
+            id: i, he: e[0], tr: e[1], pos: e[2], fr: e[3], root: e[4], ref: e[5], note: e[6] || null, strong: e[7], occ: e[8],
             key: normalizeHebrew(e[0]), rootKey: e[4] ? normalizeHebrew(e[4]) : null,
             frKeys: e[3].map(normalizeFrench)
         };
@@ -62,17 +63,18 @@
         // Une racine connue : toute la famille.
         var fam = key.length === 3 ? family(key) : [];
         var rootHit = fam.length > 0;
-        var variants = prefixVariants(key);
+        // Le mot tel quel d'abord : s'il existe (ou s'il commence un mot connu), on n'essaie pas de lui retirer un préfixe (« שבת » n'est pas « ש » + « בת »).
         var scored = [];
         ENTRIES.forEach(function (e) {
-            var score = 0;
-            variants.forEach(function (v, i) {
-                if (e.key === v) score = Math.max(score, i === 0 ? 100 : 80);
-                else if (v.length >= 2 && e.key.indexOf(v) === 0) score = Math.max(score, i === 0 ? 50 : 40);
-                else if (v.length >= 3 && e.key.indexOf(v) > 0) score = Math.max(score, 20);
-            });
-            if (score) scored.push({ entry: e, score: score });
+            if (e.key === key) scored.push({ entry: e, score: 100 });
+            else if (key.length >= 2 && e.key.indexOf(key) === 0) scored.push({ entry: e, score: 50 });
         });
+        if (!scored.some(function (s) { return s.score === 100; }) && !rootHit) {
+            // Sinon, sans les préfixes (« le roi », « et la parole », « dans la maison ») : seulement un mot entier.
+            prefixVariants(key).slice(1).forEach(function (v, i) {
+                ENTRIES.forEach(function (e) { if (e.key === v) scored.push({ entry: e, score: 80 - i }); });
+            });
+        }
         scored.sort(function (a, b) { return b.score - a.score || a.entry.id - b.entry.id; });
         var results = scored.slice(0, MAX_RESULTS).map(function (s) { return s.entry; });
         if (rootHit) {
