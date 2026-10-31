@@ -45,6 +45,10 @@ const TEAM_KEY = 'historiaxe_team_v1';
 // (zone, difficulté, longueur, chrono) sont propres à l'appareil, hors de SYNC_KEYS.
 const GEOQUIZ_KEY = 'historiaxe_geoquiz_v1';
 const GEOQUIZ_PREFS_KEY = 'historiaxe_geoquiz_prefs_v1';
+// Le vocabulaire hébreu du jeu « Mots essentiels » (js/lexiconGameCore.js) : { v: 1, words: { <numéro de Strong>: { box, lastReviewed,
+// failCount, successCount } } }, les mêmes boîtes à échéances que la révision des événements (js/srs.js). Synchronisé avec le compte :
+// la fusion entre appareils est la fusion générale (mergeValues), qui garde, mot par mot, la révision la plus récente.
+const LEXICON_KEY = 'historiaxe_lexicon_v1';
 const GEOQUIZ_HISTORY_MAX = 50;
 // Ce que Clio sait du joueur ({ greetedDate, introSeen, last: { <événement>: <dernière phrase> } }) : propre à l'appareil,
 // hors de SYNC_KEYS — une salutation par jour et par appareil, pas par compte.
@@ -53,7 +57,7 @@ const CLIO_KEY = 'historiaxe_clio_v1';
 // Clés dont le contenu est envoyé/reçu par la synchronisation cloud
 // (api/sync.js) — progression de jeu uniquement, jamais les préférences
 // d'affichage (SETTINGS_KEY), qui restent propres à chaque appareil.
-const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY];
+const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, LEXICON_KEY];
 
 const DEFAULT_SETTINGS = {
     orientation: 'auto',
@@ -224,6 +228,27 @@ function srsRecord(eventId, isSuccess) {
     // Boîtes à échéances (js/srs.js) : une réussite avant l'échéance ne change rien.
     data[eventId] = SRS.applyResult(data[eventId], isSuccess, Date.now());
     srsSave(data);
+}
+
+// --- VOCABULAIRE HÉBREU (jeu « Mots essentiels ») ---
+function lexiconLoad() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(LEXICON_KEY));
+        if (raw && typeof raw === 'object' && raw.words && typeof raw.words === 'object') return raw;
+    } catch (e) { /* stockage absent ou illisible : aucune progression */ }
+    return { v: 1, words: {} };
+}
+
+function lexiconSave(data) {
+    try { localStorage.setItem(LEXICON_KEY, JSON.stringify(data)); } catch (e) {}
+}
+
+// Enregistre une réponse sur un mot (numéro de Strong) : mêmes boîtes que srsRecord, une réussite avant l'échéance ne change rien.
+function lexiconRecord(strong, isSuccess) {
+    if (!strong) return;
+    const data = lexiconLoad();
+    data.words[strong] = SRS.applyResult(data.words[strong], isSuccess, Date.now());
+    lexiconSave(data);
 }
 
 // Note : getWeakEvents() (liste des événements « points faibles » du SRS,
@@ -926,6 +951,7 @@ function resetAllGameData() {
     try { localStorage.removeItem(CLIO_KEY); } catch (e) {}
     try { localStorage.removeItem(GEOQUIZ_KEY); } catch (e) {}
     try { localStorage.removeItem(GEOQUIZ_PREFS_KEY); } catch (e) {}
+    try { localStorage.removeItem(LEXICON_KEY); } catch (e) {}
     try { localStorage.removeItem(GAMIFICATION_KEY); } catch (e) {}
     try { localStorage.removeItem(LAST_THEME_KEY); } catch (e) {}
 }
@@ -939,7 +965,7 @@ if (typeof module === 'object' && typeof module.exports === 'object') {
         getIsoWeekString, getLocalDateString, getDaysDifference, getTodayStringUTC, getStreakDayString, streakRecordToday, streakLoad, getStreakCount,
         DEFAULT_SETTINGS, ROUND_LENGTH_CHOICES, resolveRoundLength, roundLengthChoicesFor,
         activeRoundLengthChoice, mergeSyncableStates, mergeValues, mergeStreaks,
-        STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY, GEOQUIZ_KEY, mergeGeoQuiz,
+        STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY, GEOQUIZ_KEY, mergeGeoQuiz, LEXICON_KEY,
         historyOutboxWith, historyOutboxWithout, HISTORY_OUTBOX_MAX
     };
 }

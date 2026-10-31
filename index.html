@@ -1274,7 +1274,14 @@
         <button class="back-btn" onclick="lexgameBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="lexgame.title">Mots essentiels</h2>
         <p class="modes-header-subtitle" id="lexgame-status" role="status"></p>
-        <div id="lexgame-play">
+        <div id="lexgame-setup" class="lexgame-setup">
+            <p class="lexgame-progress-text" id="lexgame-progress-text"></p>
+            <div class="lexgame-bar" id="lexgame-bar" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-labelledby="lexgame-progress-text"><i id="lexgame-bar-fill"></i></div>
+            <p class="tool-small" id="lexgame-today"></p>
+            <button type="button" class="btn" onclick="lexgameStart()" data-i18n="arcade.play">Jouer</button>
+            <p class="tool-small" data-i18n="lexgame.how"></p>
+        </div>
+        <div id="lexgame-play" class="hidden">
             <p class="cause-question" id="lexgame-question"></p>
             <p class="lexgame-word" id="lexgame-word" lang="he" dir="rtl"></p>
             <div class="cause-cards" id="lexgame-options"></div>
@@ -1291,6 +1298,7 @@
         <div class="arcade-over hidden" id="lexgame-over">
             <h3 data-i18n="arcade.over">Partie terminée</h3>
             <p id="lexgame-over-text"></p>
+            <p id="lexgame-over-progress"></p>
             <button type="button" class="btn" onclick="lexgameStart()" data-i18n="arcade.replay">Rejouer</button>
         </div>
     </div>
@@ -2095,7 +2103,7 @@
                 <label for="tool-lexicon-input" data-i18n="tools.lexicon_label">Un mot français ou hébreu</label>
                 <input type="text" id="tool-lexicon-input" class="tool-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="roi, מלך…" data-i18n-attr="placeholder:tools.lexicon_placeholder" oninput="toolLexiconUpdate()">
             </div>
-            <button type="button" class="btn lex-train-btn" onclick="openLexiconGame('screen-tool-lexicon')" data-i18n="tools.lexicon_train">S'entraîner : Mots essentiels</button>
+            <button type="button" class="btn lex-train-btn" onclick="openLexiconGame('screen-tool-lexicon')"><span data-i18n="tools.lexicon_train">S'entraîner : Mots essentiels</span><small id="tool-lexicon-train-progress"></small></button>
             <div class="lex-levels">
                 <div class="lex-levels-head">
                     <span class="tool-small" id="tool-lexicon-levels-label" data-i18n="tools.lexicon_level_label">Fréquence dans la Torah</span>

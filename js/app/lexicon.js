@@ -164,6 +164,9 @@ function lexiconLevelBadge(level) {
     return badge;
 }
 
+// Les mots maîtrisés au jeu « Mots essentiels » (un ensemble de numéros de Strong), relevé une fois par affichage.
+let lexiconMastered = null;
+
 function lexiconCard(entry) {
     const card = document.createElement('article');
     card.className = 'tool-result lex-card';
@@ -182,6 +185,12 @@ function lexiconCard(entry) {
     pos.textContent = entry.pos;
     head.appendChild(pos);
     if (entry.level > 0) head.appendChild(lexiconLevelBadge(entry.level));
+    if (lexiconMastered && lexiconMastered.has(entry.strong)) {
+        const done = document.createElement('span');
+        done.className = 'lex-mastered';
+        done.textContent = '✓ ' + t('tools.lexicon_mastered');
+        head.appendChild(done);
+    }
     card.appendChild(head);
 
     const fr = document.createElement('p');
@@ -257,6 +266,9 @@ function toolLexiconRender() {
     const list = toolEl('tool-lexicon-list');
     const more = toolEl('tool-lexicon-more');
     toolClear(list);
+    // Le bouton « S'entraîner » dit où l'on en est ; les cartes des mots maîtrisés au jeu portent une marque.
+    lexiconMastered = typeof lexgameMasteredSet === 'function' ? lexgameMasteredSet() : null;
+    if (typeof lexgameProgressText === 'function') toolEl('tool-lexicon-train-progress').textContent = lexgameProgressText();
     toolLexiconLevelsRender();
     toolLexiconIndexRender();
     if (found.kind === 'letter' && lexiconView === 'roots') {

@@ -7,7 +7,7 @@ const { test, expect, visibleScreen } = require('./fixtures');
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
         markRecapShownThisWeek();
-        ['historiaxe_arcade_v1', 'historiaxe_arcade_difficulty_v1', 'historiaxe_eras_v1', 'historiaxe_wheel_v1', 'historiaxe_advent_v1'].forEach(k => localStorage.removeItem(k));
+        ['historiaxe_arcade_v1', 'historiaxe_lexicon_v1', 'historiaxe_arcade_difficulty_v1', 'historiaxe_eras_v1', 'historiaxe_wheel_v1', 'historiaxe_advent_v1'].forEach(k => localStorage.removeItem(k));
         localStorage.setItem('historiaxe_path_v1', JSON.stringify({ levels: {}, skipped: [] }));
         showScreen('screen-categories');
         initCategories();
@@ -240,6 +240,10 @@ test('Mots essentiels : quatre choix, la fiche du mot sans transcription, dix qu
     await expect(page.locator('#arcade-best-lexicon')).toContainText('Pas encore joué');
     await page.locator('.arcade-card', { hasText: 'Mots essentiels' }).click();
     expect(await visibleScreen(page)).toBe('screen-lexgame');
+    // Le bilan d'abord : aucun mot maîtrisé, dix mots nouveaux au départ.
+    await expect(page.locator('#lexgame-progress-text')).toHaveText('0 mot sur 107 maîtrisé');
+    await expect(page.locator('#lexgame-bar')).toHaveAttribute('aria-valuenow', '0');
+    await page.locator('#lexgame-setup .btn').click();
     await expect(page.locator('#lexgame-word')).toHaveAttribute('lang', 'he');
     await expect(page.locator('#lexgame-options .lexgame-option')).toHaveCount(4);
     // Une mauvaise réponse d'abord : la bonne passe au vert, la fiche s'affiche (le mot et ses traductions, jamais sa transcription).
@@ -260,6 +264,13 @@ test('Mots essentiels : quatre choix, la fiche du mot sans transcription, dix qu
     }
     await expect(page.locator('#lexgame-over')).toBeVisible();
     await expect(page.locator('#lexgame-over-text')).toContainText('9 bonnes réponses sur 10 : 900 points');
+    // Chaque réponse est enregistrée aussitôt, mot par mot, dans les boîtes de révision (la clé qui part vers le compte) :
+    // neuf mots réussis (boîte 2), un mot raté (boîte 1).
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('historiaxe_lexicon_v1')));
+    expect(Object.keys(stored.words)).toHaveLength(10);
+    expect(Object.values(stored.words).filter(w => w.box === 2)).toHaveLength(9);
+    expect(Object.values(stored.words).filter(w => w.box === 1)).toHaveLength(1);
+    await expect(page.locator('#lexgame-over-progress')).toContainText('0 mot sur 107 maîtrisé');
     await page.locator('#screen-lexgame .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-arcade');
     await expect(page.locator('#arcade-best-lexicon')).toContainText('900');
@@ -269,8 +280,18 @@ test('Mots essentiels : on rejoint le jeu depuis le dictionnaire, et on y revien
     await page.locator('#btn-tools').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Dictionnaire français – hébreu' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+    // Le bouton dit où l'on en est ; une carte porte la marque « Maîtrisé » quand le mot l'est.
+    await expect(page.locator('#tool-lexicon-train-progress')).toHaveText('0 mot sur 107 maîtrisé');
+    await page.evaluate(() => {
+        const old = Date.now() - 20 * 24 * 3600 * 1000;
+        localStorage.setItem('historiaxe_lexicon_v1', JSON.stringify({ v: 1, words: { H4428: { box: 4, lastReviewed: old, failCount: 0, successCount: 3 } } }));
+        toolLexiconUpdate();
+    });
+    await expect(page.locator('#tool-lexicon-train-progress')).toHaveText('1 mot sur 107 maîtrisé');
+    await expect(page.locator('#tool-lexicon-list .lex-card[data-strong="H4428"] .lex-mastered')).toHaveText('✓ Maîtrisé');
     await page.locator('#screen-tool-lexicon .lex-train-btn').click();
     expect(await visibleScreen(page)).toBe('screen-lexgame');
+    await page.locator('#lexgame-setup .btn').click();
     // Après une réponse, « Voir dans le dictionnaire » ouvre le mot ; le retour ramène à la partie en cours.
     await page.locator('#lexgame-options .lexgame-option').first().click();
     await page.locator('#lexgame-feedback .lexgame-dict-btn').click();

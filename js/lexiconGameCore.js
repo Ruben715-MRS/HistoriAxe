@@ -12,19 +12,28 @@
 // divins (Moïse, Israël, le Tétragramme… : on les lit, on ne les apprend pas comme du vocabulaire) et les mots outils (« sur »,
 // « vers », « que », la marque du complément d'objet… : « marque du complément d'objet » est une mauvaise question de traduction).
 //
+// La mémoire (étape 2) : la même répétition espacée que pour les événements (js/srs.js, boîtes de Leitner à échéances). Un mot raté
+// retombe en boîte 1 et revient le lendemain ; un mot réussi à l'échéance monte d'une boîte (1, 3, 7, 14, puis 30 jours). Un mot est
+// « maîtrisé » à partir de la boîte 4 : trois révisions réussies, espacées. Chaque partie mêle, dans cet ordre de priorité, les mots
+// à réviser aujourd'hui, au moins deux mots nouveaux (jusqu'à cinq, les plus fréquents d'abord) tant qu'il en reste, puis des mots déjà vus
+// pour renforcer. La progression se range par numéro de Strong et se synchronise avec le compte (js/storage.js, `LEXICON_KEY`).
+//
 // Pas d'ambiguïté : deux mots qui partagent une traduction (« homme » pour אִישׁ et אָדָם, « avec », « moi ») ne sont jamais
 // proposés ensemble, et leur libellé reçoit une seconde traduction (« homme, mari » / « homme, être humain ») pour qu'une seule
 // réponse soit juste.
 
 (function (root, factory) {
-    if (typeof module === 'object' && module.exports) module.exports = factory(require('./lexiconCore.js'), require('./arcadeCore.js'));
-    else root.LexiconGameCore = factory(root.LexiconCore, root.ArcadeCore);
-}(typeof self !== 'undefined' ? self : this, function (Lexicon, Arcade) {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./lexiconCore.js'), require('./arcadeCore.js'), require('./srs.js'));
+    else root.LexiconGameCore = factory(root.LexiconCore, root.ArcadeCore, root.SRS);
+}(typeof self !== 'undefined' ? self : this, function (Lexicon, Arcade, SRS) {
     'use strict';
 
     var ROUNDS = 10;          // questions par partie
     var CHOICES = 4;          // réponses proposées
     var POINTS = 100;         // par bonne réponse
+    var MASTERED_BOX = 4;     // boîte à partir de laquelle un mot est « maîtrisé » (intervalle de 14 jours atteint)
+    var NEW_PER_SESSION = 5;  // mots nouveaux au plus par partie…
+    var MIN_NEW = 2;          // …et au moins deux tant qu'il en reste, même quand beaucoup de mots sont à réviser
 
     // --- Quels mots jouer -----------------------------------------------------------------------------------------------
     function isName(e) { return /^(nom propre|nom divin|nom \(peuple\)|titre)/.test(e.pos); }
@@ -91,6 +100,83 @@
         return out;
     }
 
+    // --- La progression ------------------------------------------------------------------------------------------------------
+    // { v: 1, words: { <numéro de Strong>: { box, lastReviewed, failCount, successCount } } } : tout ce qui est abîmé est écarté.
+    function normalizeProgress(raw) {
+        var out = { v: 1, words: {} };
+        var words = raw && typeof raw === 'object' && raw.words && typeof raw.words === 'object' ? raw.words : {};
+        Object.keys(words).forEach(function (id) {
+            var e = words[id];
+            if (!/^H\d+$/.test(id) || !e || typeof e !== 'object') return;
+            out.words[id] = {
+                box: Math.min(SRS.MAX_BOX, Math.max(1, Math.round(e.box) || 1)),
+                lastReviewed: e.lastReviewed > 0 ? e.lastReviewed : 0,
+                failCount: e.failCount > 0 ? Math.floor(e.failCount) : 0,
+                successCount: e.successCount > 0 ? Math.floor(e.successCount) : 0
+            };
+        });
+        return out;
+    }
+
+    function isMastered(entry) { return !!entry && entry.box >= MASTERED_BOX; }
+
+    // Une réponse sur un mot : la progression suivante (rien n'est écrit : voir `lexiconRecord` dans js/storage.js pour la version stockée).
+    function recordResult(progress, strong, right, now) {
+        var next = normalizeProgress(progress);
+        next.words[strong] = SRS.applyResult(next.words[strong], !!right, now);
+        return next;
+    }
+
+    // Le bilan d'un niveau : { total, mastered, learning (vus, pas encore maîtrisés), unseen, due (vus et à réviser aujourd'hui) }.
+    function summary(progress, level, now) {
+        var p = normalizeProgress(progress);
+        var t = now || Date.now();
+        var out = { total: 0, mastered: 0, learning: 0, unseen: 0, due: 0 };
+        poolOf(level === 2 ? 2 : 3).forEach(function (e) {
+            var entry = p.words[e.strong];
+            out.total += 1;
+            if (!entry) { out.unseen += 1; return; }
+            if (isMastered(entry)) out.mastered += 1; else out.learning += 1;
+            if (SRS.isDue(entry, t)) out.due += 1;
+        });
+        return out;
+    }
+
+    // Les mots d'une partie : `{ progress, level, now, rng, rounds }` → { wordIds, due, fresh, extra }.
+    //  1. les mots à réviser aujourd'hui, les plus fragiles d'abord (boîte basse, puis plus long retard) ;
+    //  2. des mots nouveaux (au moins deux tant qu'il en reste, au plus cinq), les plus fréquents d'abord ;
+    //  3. des mots déjà vus et pas encore dus, pour renforcer ;
+    //  4. enfin, si la partie n'est pas pleine, d'autres mots nouveaux.
+    // L'ordre final est mélangé : les mots nouveaux ne s'amassent pas au début.
+    function chooseSession(options) {
+        var random = options.rng || Math.random;
+        var now = options.now || Date.now();
+        var rounds = options.rounds || ROUNDS;
+        var level = options.level === 2 ? 2 : 3;
+        var p = normalizeProgress(options.progress);
+        var seen = [], unseen = [];
+        poolOf(level).forEach(function (e) { (p.words[e.strong] ? seen : unseen).push(e); });
+        var due = seen.filter(function (e) { return SRS.isDue(p.words[e.strong], now); }).sort(function (a, b) {
+            return SRS.compareUrgency({ entry: p.words[a.strong] }, { entry: p.words[b.strong] });
+        });
+        var notDue = seen.filter(function (e) { return due.indexOf(e) < 0; });
+        var reserved = Math.min(MIN_NEW, unseen.length);
+        var picks = due.slice(0, rounds - reserved);
+        var fresh = unseen.slice(0, Math.min(unseen.length, rounds - picks.length, NEW_PER_SESSION));
+        picks = picks.concat(fresh);
+        var extra = Arcade.shuffle(notDue, random).slice(0, rounds - picks.length);
+        picks = picks.concat(extra);
+        if (picks.length < rounds) {
+            var more = unseen.slice(fresh.length, fresh.length + rounds - picks.length);
+            fresh = fresh.concat(more);
+            picks = picks.concat(more);
+        }
+        return {
+            wordIds: Arcade.shuffle(picks, random).map(function (e) { return e.strong; }),
+            due: Math.min(due.length, rounds - reserved), fresh: fresh.length, extra: extra.length
+        };
+    }
+
     // --- La partie ---------------------------------------------------------------------------------------------------------
     // Une question « que veut dire ce mot ? » : le mot hébreu vocalisé, quatre traductions (une seule juste).
     function makeQuestion(word, pool, rng) {
@@ -153,7 +239,8 @@
     }
 
     return {
-        ROUNDS: ROUNDS, CHOICES: CHOICES, POINTS: POINTS,
+        ROUNDS: ROUNDS, CHOICES: CHOICES, POINTS: POINTS, MASTERED_BOX: MASTERED_BOX, NEW_PER_SESSION: NEW_PER_SESSION, MIN_NEW: MIN_NEW,
+        normalizeProgress: normalizeProgress, isMastered: isMastered, recordResult: recordResult, summary: summary, chooseSession: chooseSession,
         isName: isName, isFunctionWord: isFunctionWord, isPlayable: isPlayable, kindOf: kindOf, poolOf: poolOf,
         labelOf: labelOf, overlaps: overlaps, distractors: distractors,
         createGame: createGame, question: question, answer: answer, next: next

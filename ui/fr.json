@@ -1961,6 +1961,13 @@
     "geo_desc": "Les pays et les grandes villes du monde : capitales, drapeaux, cartes et chiffres."
   },
   "lexgame": {
+    "progress": "{mastered} mots sur {total} maîtrisés",
+    "progress_one": "{mastered} mot sur {total} maîtrisé",
+    "today": "À réviser aujourd'hui : {due} · Mots nouveaux dans la prochaine partie : {fresh}",
+    "today_none": "Rien à réviser aujourd'hui. Mots nouveaux dans la prochaine partie : {fresh}.",
+    "today_done": "Vous avez vu tous les mots de ce niveau : revenez à mesure qu'ils arrivent à échéance.",
+    "how": "Un mot raté revient le lendemain ; un mot réussi revient 3, 7, 14, puis 30 jours plus tard. Il est « maîtrisé » après trois révisions réussies, espacées. Votre progression est enregistrée avec votre compte.",
+    "gain": "(+{n} cette fois)",
     "title": "Mots essentiels",
     "desc": "Apprenez les mots les plus fréquents de la Torah, en hébreu vocalisé.",
     "status": "Question {n} sur {total} · {score} points",
@@ -2724,6 +2731,7 @@
     "lexicon_badge_1": "Rare dans la Torah",
     "lexicon_in_torah": "dont {n} dans la Torah",
     "lexicon_not_in_torah": "absent de la Torah",
+    "lexicon_mastered": "Maîtrisé",
     "lexicon_train": "S'entraîner : Mots essentiels",
     "lexicon_gematria": "Guématria : {n}",
     "lexicon_caveat": "Mots, fréquences et références : Open Scriptures Hebrew Bible (licence CC BY 4.0) et lexique de Strong. La transcription est simplifiée, et les racines suivent les lexiques classiques, dont le rattachement est parfois discuté.",

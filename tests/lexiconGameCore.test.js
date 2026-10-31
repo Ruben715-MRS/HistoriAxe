@@ -138,3 +138,152 @@ test('les textes du jeu sont dans ui/fr.json', () => {
     ['title', 'desc', 'status', 'ask_he_fr', 'option_aria', 'right', 'wrong', 'next', 'finish', 'found', 'dictionary'].forEach(k => assert.ok(fr.lexgame[k], 'lexgame.' + k));
     assert.ok(fr.tools.lexicon_train);
 });
+
+// --- La mémoire (étape 2) : boîtes de révision espacée, choix des mots, synchronisation avec le compte -------------------
+const SRS = require('../js/srs.js');
+const { mergeSyncableStates, LEXICON_KEY } = require('../js/storage.js');
+const DAY = 24 * 3600 * 1000;
+const NOW = new Date(2026, 10, 5, 10, 0, 0).getTime();
+
+test('la progression : seules les entrées saines sont gardées', () => {
+    const p = G.normalizeProgress({ v: 1, words: {
+        H430: { box: 3, lastReviewed: 5, failCount: 1, successCount: 4 },
+        H4428: { box: 99, lastReviewed: -4 },
+        mauvais: { box: 2 },
+        H1: 'abîmé',
+        H2: null
+    } });
+    assert.deepEqual(Object.keys(p.words).sort(), ['H430', 'H4428']);
+    assert.equal(p.words.H430.box, 3);
+    assert.equal(p.words.H4428.box, SRS.MAX_BOX, 'une boîte trop grande est ramenée au maximum');
+    assert.equal(p.words.H4428.lastReviewed, 0);
+    assert.deepEqual(G.normalizeProgress(null), { v: 1, words: {} });
+    assert.deepEqual(G.normalizeProgress('x'), { v: 1, words: {} });
+    assert.deepEqual(G.normalizeProgress({ words: 5 }), { v: 1, words: {} });
+});
+
+test('un mot est maîtrisé à partir de la boîte 4', () => {
+    assert.equal(G.MASTERED_BOX, 4);
+    assert.equal(G.isMastered({ box: 3 }), false);
+    assert.equal(G.isMastered({ box: 4 }), true);
+    assert.equal(G.isMastered({ box: 5 }), true);
+    assert.equal(G.isMastered(undefined), false);
+});
+
+test('un mot raté revient le lendemain, un mot réussi à l\'échéance monte d\'une boîte', () => {
+    let p = G.recordResult(null, 'H430', true, NOW);
+    assert.equal(p.words.H430.box, 2, 'première réussite : boîte 2');
+    // Réussir à nouveau tout de suite ne change rien (le temps entre deux révisions fait la mémoire).
+    assert.equal(G.recordResult(p, 'H430', true, NOW + 3600000).words.H430.box, 2);
+    // À l'échéance (3 jours plus tard), la boîte monte.
+    p = G.recordResult(p, 'H430', true, NOW + 3 * DAY);
+    assert.equal(p.words.H430.box, 3);
+    // Un échec retombe en boîte 1.
+    p = G.recordResult(p, 'H430', false, NOW + 10 * DAY);
+    assert.equal(p.words.H430.box, 1);
+    assert.equal(p.words.H430.failCount, 1);
+});
+
+test('le bilan : maîtrisés, en cours, jamais vus, à réviser aujourd\'hui', () => {
+    const pool = G.poolOf(3);
+    assert.deepEqual(G.summary(null, 3, NOW), { total: pool.length, mastered: 0, learning: 0, unseen: pool.length, due: 0 });
+    const p = { v: 1, words: {} };
+    p.words[pool[0].strong] = { box: 4, lastReviewed: NOW - DAY, failCount: 0, successCount: 3 };      // maîtrisé, pas dû (14 jours)
+    p.words[pool[1].strong] = { box: 2, lastReviewed: NOW - 4 * DAY, failCount: 0, successCount: 1 };  // en cours, dû
+    p.words[pool[2].strong] = { box: 3, lastReviewed: NOW - DAY, failCount: 0, successCount: 2 };      // en cours, pas dû
+    p.words[G.poolOf(2)[0].strong] = { box: 5, lastReviewed: NOW, failCount: 0, successCount: 9 };      // d'un autre niveau : ignoré ici
+    assert.deepEqual(G.summary(p, 3, NOW), { total: pool.length, mastered: 1, learning: 2, unseen: pool.length - 3, due: 1 });
+    assert.equal(G.summary(p, 2, NOW).mastered, 1);
+});
+
+test('la première partie : dix mots nouveaux, les plus fréquents d\'abord', () => {
+    const s = G.chooseSession({ progress: null, now: NOW, rng: seeded(1) });
+    assert.equal(s.wordIds.length, 10);
+    assert.equal(s.fresh, 10);
+    assert.equal(s.due, 0);
+    assert.equal(new Set(s.wordIds).size, 10);
+    const firstTen = G.poolOf(3).slice(0, 10).map(e => e.strong).sort();
+    assert.deepEqual(s.wordIds.slice().sort(), firstTen);
+});
+
+test('une partie mêle mots à réviser, mots nouveaux et renforcement', () => {
+    const pool = G.poolOf(3);
+    let p = null;
+    pool.slice(0, 10).forEach(e => { p = G.recordResult(p, e.strong, true, NOW); });
+    // Quatre jours plus tard, les dix mots sont dus : huit sont revus, deux nouveaux sont réservés.
+    const later = G.chooseSession({ progress: p, now: NOW + 4 * DAY, rng: seeded(2) });
+    assert.equal(later.wordIds.length, 10);
+    assert.equal(later.due, 8);
+    assert.equal(later.fresh, G.MIN_NEW);
+    assert.equal(later.wordIds.filter(id => !p.words[id]).length, 2);
+    // Juste après, rien n'est dû : cinq nouveaux, cinq mots vus pour renforcer.
+    const now2 = G.chooseSession({ progress: p, now: NOW + 60000, rng: seeded(3) });
+    assert.equal(now2.due, 0);
+    assert.equal(now2.fresh, G.NEW_PER_SESSION);
+    assert.equal(now2.extra, 5);
+    assert.equal(now2.wordIds.filter(id => !p.words[id]).length, 5);
+    assert.equal(new Set(now2.wordIds).size, 10);
+});
+
+test('les mots les plus fragiles passent en premier quand tout est dû', () => {
+    const pool = G.poolOf(3);
+    const p = { v: 1, words: {} };
+    pool.slice(0, 20).forEach((e, i) => { p.words[e.strong] = { box: i < 12 ? 1 : 3, lastReviewed: NOW - 40 * DAY - i * DAY, failCount: 1, successCount: 1 }; });
+    const s = G.chooseSession({ progress: p, now: NOW, rng: seeded(4) });
+    // 8 places pour les mots dus (10 - 2 nouveaux réservés) : des mots de boîte 1, jamais de boîte 3.
+    const chosen = s.wordIds.filter(id => p.words[id]);
+    assert.equal(chosen.length, 8);
+    chosen.forEach(id => assert.equal(p.words[id].box, 1, id));
+});
+
+test('quand tout le niveau est vu, la partie ne contient que des mots déjà vus', () => {
+    const pool = G.poolOf(3);
+    const p = { v: 1, words: {} };
+    pool.forEach(e => { p.words[e.strong] = { box: 4, lastReviewed: NOW - 20 * DAY, failCount: 0, successCount: 3 }; });
+    const s = G.chooseSession({ progress: p, now: NOW, rng: seeded(5) });
+    assert.equal(s.fresh, 0);
+    assert.equal(s.wordIds.length, 10);
+    s.wordIds.forEach(id => assert.ok(p.words[id]));
+    assert.equal(G.summary(p, 3, NOW).mastered, pool.length);
+});
+
+test('une partie construite sur ces mots les pose dans l\'ordre choisi', () => {
+    const s = G.chooseSession({ progress: null, now: NOW, rng: seeded(6) });
+    const g = G.createGame({ rng: seeded(6), wordIds: s.wordIds });
+    assert.deepEqual(g.questions.map(q => q.strong), s.wordIds);
+});
+
+test('la synchronisation avec le compte : la révision la plus récente de chaque mot gagne', () => {
+    assert.equal(LEXICON_KEY, 'historiaxe_lexicon_v1');
+    const phone = { v: 1, words: {
+        H430: { box: 3, lastReviewed: 2000, failCount: 0, successCount: 3 },
+        H4428: { box: 1, lastReviewed: 9000, failCount: 2, successCount: 1 }
+    } };
+    const laptop = { v: 1, words: {
+        H430: { box: 2, lastReviewed: 1000, failCount: 0, successCount: 2 },
+        H4428: { box: 4, lastReviewed: 5000, failCount: 0, successCount: 5 },
+        H1: { box: 2, lastReviewed: 1500, failCount: 0, successCount: 1 }
+    } };
+    const merged = mergeSyncableStates({ [LEXICON_KEY]: phone }, { [LEXICON_KEY]: laptop })[LEXICON_KEY];
+    assert.equal(merged.words.H430.box, 3, 'le téléphone a révisé plus récemment');
+    assert.equal(merged.words.H4428.box, 1, 'le téléphone a raté plus récemment : le mot repasse en boîte 1');
+    assert.equal(merged.words.H1.box, 2, 'un mot connu d\'un seul appareil est conservé');
+    // La fusion est la même dans les deux sens, et rien ne se perd.
+    const reverse = mergeSyncableStates({ [LEXICON_KEY]: laptop }, { [LEXICON_KEY]: phone })[LEXICON_KEY];
+    assert.deepEqual(reverse, merged);
+    assert.deepEqual(mergeSyncableStates({ [LEXICON_KEY]: phone }, {})[LEXICON_KEY], phone);
+    assert.deepEqual(mergeSyncableStates({}, { [LEXICON_KEY]: laptop })[LEXICON_KEY], laptop);
+});
+
+test('la progression des mots est bien dans les clés synchronisées, et effacée à la réinitialisation', () => {
+    const storage = fs.readFileSync(path.join(__dirname, '..', 'js', 'storage.js'), 'utf8');
+    assert.match(storage, /const SYNC_KEYS = \[[^\]]*LEXICON_KEY/);
+    assert.match(storage, /localStorage\.removeItem\(LEXICON_KEY\)/);
+    assert.match(storage, /function lexiconRecord\(/);
+});
+
+test('les textes de la mémoire sont dans ui/fr.json', () => {
+    const fr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ui', 'fr.json'), 'utf8'));
+    ['progress', 'progress_one', 'today', 'today_none', 'today_done', 'how', 'gain'].forEach(k => assert.ok(fr.lexgame[k], 'lexgame.' + k));
+    assert.ok(fr.tools.lexicon_mastered);
+});
