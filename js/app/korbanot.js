@@ -1,17 +1,20 @@
 // =========================================================================
 // === LES KORBANOT : OFFRANDES ET SACRIFICES (écran de l'Atelier, groupe « Bible et tradition ») ===
 // =========================================================================
-// Six onglets, comme « Textes de référence » : (1) le tableau des offrandes, à filtrer ; (2) le moussaf, où l'on coche des jours pour obtenir les
-// totaux ; (3) les animaux, espèces et âges ; (4) les princes de l'inauguration de l'autel ; (5) les vingt-quatre dons au cohen, avec le calcul des
-// prélèvements et dîmes et celui du rachat des premiers-nés ; (6) les prémices, avec la procession pas à pas. Les données sont dans
+// Sept onglets, comme « Textes de référence » : (1) le tableau des offrandes, à filtrer ; (2) le moussaf, où l'on coche des jours pour obtenir les
+// totaux ; (3) les mena'hot et les libations : ce qui accompagne chaque animal (farine, huile, vin), à additionner, et les quatorze offrandes de farine,
+// à filtrer ; (4) les animaux, espèces et âges ; (5) les princes de l'inauguration de l'autel ; (6) les vingt-quatre dons au cohen, avec le calcul des
+// prélèvements et dîmes et celui du rachat des premiers-nés ; (7) les prémices, avec la procession pas à pas. Les données sont dans
 // js/korbanotData.js, les calculs dans js/korbanotCore.js (testés), les textes de l'écran sous `tools.korbanot_*` de ui/fr.json. Les mots hébreux
 // qui ont une fiche dans le dictionnaire (js/app/lexicon.js) y renvoient ; le retour ramène ici. Tout passe par textContent, jamais par du HTML.
 
-const KOR_TABS = ['offrandes', 'moussaf', 'animaux', 'princes', 'dons', 'premices'];
+const KOR_TABS = ['offrandes', 'moussaf', 'menahot', 'animaux', 'princes', 'dons', 'premices'];
 let korTab = 'offrandes';
 const korState = {
     filters: { type: 'all', scope: 'all', species: 'all', sex: 'all', duty: 'all', holiness: 'all', query: '' },
     moussaf: [], tamid: false,
+    acc: { bull: 1, ram: 1, lamb: 1, kid: 0, 'metsora-hatat': 0, 'metsora-acham': 0 },
+    menahot: { flour: 'all', incense: 'all', burned: 'all', scope: 'all', query: '' },
     animals: 'all',
     princes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     gifts: 'all',
@@ -92,7 +95,7 @@ function korRender() {
     const body = toolEl('tool-korbanot-body');
     toolClear(body);
     body.appendChild(korNode('p', 'tool-small', t('tools.korbanot_lead_' + korTab)));
-    ({ offrandes: korRenderOfferings, moussaf: korRenderMoussaf, animaux: korRenderAnimals, princes: korRenderPrinces, dons: korRenderGifts, premices: korRenderFirstFruits })[korTab](body);
+    ({ offrandes: korRenderOfferings, moussaf: korRenderMoussaf, menahot: korRenderMenahot, animaux: korRenderAnimals, princes: korRenderPrinces, dons: korRenderGifts, premices: korRenderFirstFruits })[korTab](body);
 }
 
 // =====================================================================================================================================
@@ -301,7 +304,129 @@ function korRenderMoussafTotals() {
 }
 
 // =====================================================================================================================================
-// === 3. LES ANIMAUX ===
+// === 3. LES MENA'HOT ET LES LIBATIONS ===
+// =====================================================================================================================================
+function korRenderMenahot(body) {
+    const D = KorbanotData;
+    // Ce qui accompagne chaque animal : des compteurs, un total.
+    const acc = korNode('section', 'kor-section');
+    acc.appendChild(korNode('h3', 'tool-h', t('tools.korbanot_acc_title')));
+    acc.appendChild(korNode('p', 'tool-small', t('tools.korbanot_acc_lead')));
+    const grid = korNode('div', 'kor-counters');
+    D.ACCOMPANIMENTS.forEach(a => {
+        const wrap = korNode('label', 'kor-filter');
+        wrap.appendChild(korNode('span', 'tool-small', a.fr));
+        const input = korNode('input', 'tool-input');
+        input.type = 'number';
+        input.inputMode = 'numeric';
+        input.min = '0';
+        input.max = '999';
+        input.step = '1';
+        input.dataset.acc = a.id;
+        input.value = String(korState.acc[a.id] || 0);
+        input.oninput = () => { korState.acc[a.id] = Math.max(0, Math.floor(Number(input.value) || 0)); korRenderAccTotals(); };
+        wrap.appendChild(input);
+        wrap.appendChild(korNode('small', 'tool-small kor-ref', t('tools.korbanot_acc_each', { flour: a.flour, oil: a.oil, wine: a.wine })));
+        grid.appendChild(wrap);
+    });
+    acc.appendChild(grid);
+    const bar = korNode('div', 'tool-history-chips kor-presets');
+    const fromMoussaf = korNode('button', 'tool-history-chip', t('tools.korbanot_acc_from_moussaf'));
+    fromMoussaf.type = 'button';
+    fromMoussaf.id = 'kor-acc-moussaf';
+    fromMoussaf.onclick = () => {
+        const m = KorbanotCore.moussafTotals(korState.moussaf, { tamid: korState.tamid });
+        Object.keys(korState.acc).forEach(k => { korState.acc[k] = 0; });
+        Object.assign(korState.acc, { bull: m.bulls, ram: m.rams, lamb: m.lambs });
+        korSyncAcc();
+    };
+    const zero = korNode('button', 'tool-history-chip', t('tools.korbanot_acc_zero'));
+    zero.type = 'button';
+    zero.id = 'kor-acc-zero';
+    zero.onclick = () => { Object.keys(korState.acc).forEach(k => { korState.acc[k] = 0; }); korSyncAcc(); };
+    bar.append(fromMoussaf, zero);
+    acc.appendChild(bar);
+    const totals = korNode('div', 'tool-result kor-totals');
+    totals.id = 'kor-acc-totals';
+    totals.setAttribute('role', 'status');
+    totals.setAttribute('aria-live', 'polite');
+    acc.appendChild(totals);
+    body.appendChild(acc);
+    korRenderAccTotals();
+
+    // Les quatorze offrandes de farine.
+    const sec = korNode('section', 'kor-section');
+    sec.appendChild(korNode('h3', 'tool-h', t('tools.korbanot_menahot_title')));
+    const f = korState.menahot;
+    const filters = korNode('div', 'kor-filters');
+    const set = key => value => { f[key] = value; korRenderMenahotRows(); };
+    filters.appendChild(korSelect('kor-m-flour', 'tools.korbanot_m_flour', korOptions({ 'blé': D.MENAHOT_LABELS.flour['blé'], orge: D.MENAHOT_LABELS.flour.orge }, 'tools.korbanot_all'), f.flour, set('flour')));
+    filters.appendChild(korSelect('kor-m-incense', 'tools.korbanot_m_incense', [{ id: 'all', label: t('tools.korbanot_all') }, { id: 'oui', label: t('tools.korbanot_m_incense_yes') }, { id: 'non', label: t('tools.korbanot_m_incense_no') }], f.incense, set('incense')));
+    filters.appendChild(korSelect('kor-m-burned', 'tools.korbanot_m_burned', korOptions(D.MENAHOT_LABELS.burned, 'tools.korbanot_all'), f.burned, set('burned')));
+    filters.appendChild(korSelect('kor-m-scope', 'tools.korbanot_m_scope', korOptions({ individuel: 'Individuel', collectif: 'Collectif' }, 'tools.korbanot_all'), f.scope, set('scope')));
+    sec.appendChild(filters);
+    const msg = korNode('p', 'tool-msg', '');
+    msg.id = 'kor-m-msg';
+    msg.setAttribute('role', 'status');
+    sec.appendChild(msg);
+    const list = korNode('div', 'kor-list');
+    list.id = 'kor-m-rows';
+    sec.appendChild(list);
+    D.MENAHOT_NOTES.forEach(note => sec.appendChild(korNode('p', 'tool-small', note)));
+    body.appendChild(sec);
+    korRenderMenahotRows();
+}
+
+function korSyncAcc() {
+    document.querySelectorAll('#tool-korbanot-body input[data-acc]').forEach(input => { input.value = String(korState.acc[input.dataset.acc] || 0); });
+    korRenderAccTotals();
+}
+
+function korRenderAccTotals() {
+    const box = toolEl('kor-acc-totals');
+    toolClear(box);
+    const s = KorbanotCore.accompanimentTotals(korState.acc);
+    if (!s.animals) { box.appendChild(korNode('p', 'tool-small', t('tools.korbanot_acc_empty'))); return; }
+    box.appendChild(korNode('strong', 'kor-total-big', korN(s.animals, 'animal', 'animaux')));
+    const ul = korNode('ul', 'kor-lines');
+    ul.appendChild(korNode('li', '', t('tools.korbanot_acc_flour', { n: s.flour.toLocaleString('fr-FR'), epha: KorbanotCore.ephaText(s.flour) })));
+    ul.appendChild(korNode('li', '', t('tools.korbanot_acc_oil', { n: s.oil.toLocaleString('fr-FR'), hin: KorbanotCore.hinText(s.oil) })));
+    ul.appendChild(korNode('li', '', t('tools.korbanot_acc_wine', { n: s.wine.toLocaleString('fr-FR'), hin: KorbanotCore.hinText(s.wine) })));
+    box.appendChild(ul);
+}
+
+function korMenahotCard(m) {
+    const D = KorbanotData, L = D.MENAHOT_LABELS;
+    const card = korNode('article', 'tool-result kor-card');
+    card.dataset.menaha = m.id;
+    const head = korNode('div', 'kor-type-head');
+    head.appendChild(korHebrew('strong', m.he, 'kor-he kor-he-small'));
+    head.appendChild(korNode('span', 'kor-type-name', m.fr));
+    card.appendChild(head);
+    const tags = korNode('div', 'kor-tags');
+    [[L.flour[m.flour], 'flour'], [t('tools.korbanot_m_measure', { n: m.measure }), 'measure'],
+        [m.oil ? t('tools.korbanot_m_oil', { n: m.oil }) : t('tools.korbanot_m_no_oil'), 'oil'], [L.incense[m.incense], 'incense'],
+        [L.burned[m.burned], 'burned'], [L.scope[m.scope], 'scope']].forEach(pair => tags.appendChild(korNode('span', 'kor-tag kor-tag-' + pair[1], pair[0])));
+    card.appendChild(tags);
+    card.appendChild(korNode('p', 'tool-small', m.note));
+    card.appendChild(korNode('p', 'tool-small kor-ref', m.ref));
+    const dict = korDictButton(m.key);
+    if (dict) card.appendChild(dict);
+    return card;
+}
+
+function korRenderMenahotRows() {
+    const rows = KorbanotCore.filterMenahot(korState.menahot);
+    const list = toolEl('kor-m-rows');
+    toolClear(list);
+    rows.forEach(m => list.appendChild(korMenahotCard(m)));
+    toolEl('kor-m-msg').textContent = rows.length
+        ? t('tools.korbanot_m_count', { n: rows.length, total: KorbanotData.MENAHOT.length })
+        : t('tools.korbanot_none');
+}
+
+// =====================================================================================================================================
+// === 4. LES ANIMAUX ===
 // =====================================================================================================================================
 function korRenderAnimals(body) {
     const D = KorbanotData;
@@ -330,7 +455,7 @@ function korRenderAnimals(body) {
 }
 
 // =====================================================================================================================================
-// === 4. LES PRINCES ===
+// === 5. LES PRINCES ===
 // =====================================================================================================================================
 function korRenderPrinces(body) {
     const D = KorbanotData, o = D.PRINCE_OFFERING;
@@ -410,7 +535,7 @@ function korRenderPrincesTotals() {
 }
 
 // =====================================================================================================================================
-// === 5. LES DONS AU COHEN, LES PRÉLÈVEMENTS ET LE RACHAT DES PREMIERS-NÉS ===
+// === 6. LES DONS AU COHEN, LES PRÉLÈVEMENTS ET LE RACHAT DES PREMIERS-NÉS ===
 // =====================================================================================================================================
 function korRenderGifts(body) {
     const D = KorbanotData;
@@ -499,7 +624,7 @@ function korRenderTithe() {
 }
 
 // =====================================================================================================================================
-// === 6. LES PRÉMICES ===
+// === 7. LES PRÉMICES ===
 // =====================================================================================================================================
 function korRenderFirstFruits(body) {
     const D = KorbanotData;

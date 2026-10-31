@@ -751,12 +751,12 @@ test('dictionnaire français – hébreu : recherche dans les deux sens, famille
     expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
 });
 
-test('offrandes et sacrifices : six onglets à filtrer, additionner et parcourir', async ({ page }) => {
+test('offrandes et sacrifices : sept onglets à filtrer, additionner et parcourir', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await ouvrir(page, 'Offrandes et sacrifices');
     expect(await visibleScreen(page)).toBe('screen-tool-korbanot');
     expect(await page.locator('#screen-tool-korbanot').innerText()).not.toContain('tools.');
-    await expect(page.locator('#tool-korbanot-tabs button')).toHaveText(['Les offrandes', 'Moussaf', 'Animaux', 'Les princes', 'Dons au cohen', 'Prémices']);
+    await expect(page.locator('#tool-korbanot-tabs button')).toHaveText(['Les offrandes', 'Moussaf', 'Mena\'hot', 'Animaux', 'Les princes', 'Dons au cohen', 'Prémices']);
 
     // 1. Le tableau : 31 lignes, filtrées par type, par collectif ou individuel, par sexe et par recherche.
     await expect(page.locator('#kor-msg')).toHaveText('31 offrandes sur 31.');
@@ -785,13 +785,34 @@ test('offrandes et sacrifices : six onglets à filtrer, additionner et parcourir
     await page.locator('#kor-days input[data-day="chabbat"]').check();
     await expect(page.locator('#kor-totals')).toContainText('4 agneaux');
 
-    // 3. Les animaux : neuf entrées, filtrables par famille.
+    // 3. Les mena'hot : ce qui accompagne chaque animal (farine, huile, vin), repris du moussaf ; les quatorze offrandes de farine, filtrables.
+    await page.locator('#tool-korbanot-tab-menahot').click();
+    await expect(page.locator('#kor-acc-totals')).toContainText('Farine : 6 issaron, soit 6/10 d\'épha');
+    await expect(page.locator('#kor-acc-totals')).toContainText('Vin (pour la libation) : 13 log, soit 1 hin et 1/12');
+    await page.locator('#tool-korbanot-tab-moussaf').click();
+    await page.locator('#kor-preset-souccot').click();
+    await page.locator('#tool-korbanot-tab-menahot').click();
+    await page.locator('#kor-acc-moussaf').click();
+    await expect(page.locator('#kor-acc-totals')).toContainText('Farine : 336 issaron, soit 33,6 épha');
+    await expect(page.locator('#kor-acc-totals')).toContainText('Huile : 770 log, soit 64 hin et 1/6');
+    await page.locator('#kor-acc-zero').click();
+    await expect(page.locator('#kor-acc-totals')).toContainText('Entrez au moins un animal');
+    await page.locator('input[data-acc="bull"]').fill('2');
+    await expect(page.locator('#kor-acc-totals')).toContainText('Farine : 6 issaron');
+    await expect(page.locator('#kor-m-rows .kor-card')).toHaveCount(14);
+    await page.locator('#kor-m-flour').selectOption('orge');
+    await expect(page.locator('#kor-m-msg')).toHaveText('2 offrandes de farine sur 14.');
+    await page.locator('#kor-m-flour').selectOption('all');
+    await page.locator('#kor-m-burned').selectOption('integral');
+    await expect(page.locator('#kor-m-rows .kor-card')).toHaveCount(6);
+
+    // 4. Les animaux : neuf entrées, filtrables par famille.
     await page.locator('#tool-korbanot-tab-animaux').click();
     await expect(page.locator('#screen-tool-korbanot .kor-animal')).toHaveCount(9);
     await page.locator('#tool-korbanot-body .kor-chips button', { hasText: 'Oiseaux' }).click();
     await expect(page.locator('#screen-tool-korbanot .kor-animal')).toHaveCount(2);
 
-    // 4. Les princes : douze jours cochés au départ, soit 252 animaux et 2 400 chekels d'argent ; on décoche.
+    // 5. Les princes : douze jours cochés au départ, soit 252 animaux et 2 400 chekels d'argent ; on décoche.
     await page.locator('#tool-korbanot-tab-princes').click();
     await expect(page.locator('#kor-princes-totals')).toContainText('12 princes · 252 animaux');
     await expect(page.locator('#kor-princes-totals')).toContainText('2 400 chekels');
@@ -799,7 +820,7 @@ test('offrandes et sacrifices : six onglets à filtrer, additionner et parcourir
     await page.locator('#kor-princes input[data-prince="1"]').check();
     await expect(page.locator('#kor-princes-totals')).toContainText('1 prince · 21 animaux');
 
-    // 5. Les dons au cohen : 24, filtrables ; le calcul des dîmes ; le rachat des premiers-nés.
+    // 6. Les dons au cohen : 24, filtrables ; le calcul des dîmes ; le rachat des premiers-nés.
     await page.locator('#tool-korbanot-tab-dons').click();
     await expect(page.locator('#screen-tool-korbanot .kor-gift')).toHaveCount(24);
     await page.locator('#tool-korbanot-body .kor-chips button', { hasText: 'À Jérusalem' }).click();
@@ -812,7 +833,7 @@ test('offrandes et sacrifices : six onglets à filtrer, additionner et parcourir
     await expect(page.locator('#kor-tithe-out')).toContainText('Pour le propriétaire : 793,8');
     await expect(page.locator('.kor-levites')).toContainText('273 × 5 chekels = 1 365 chekels');
 
-    // 6. Les prémices : sept espèces et dix étapes, une à une, ou toutes ensemble ; un mot hébreu mène au dictionnaire et en revient.
+    // 7. Les prémices : sept espèces et dix étapes, une à une, ou toutes ensemble ; un mot hébreu mène au dictionnaire et en revient.
     await page.locator('#tool-korbanot-tab-premices').click();
     await expect(page.locator('#screen-tool-korbanot .kor-species-card')).toHaveCount(7);
     await expect(page.locator('#kor-step-card')).toContainText('Étape 1 sur 10');

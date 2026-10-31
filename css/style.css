@@ -15132,3 +15132,8 @@ body[data-view-profile="concours"] .league-btn {
 .kor-step-nav .btn:disabled { opacity: .45; }
 .kor-steps { list-style: decimal inside; }
 @media (max-width: 380px) { .kor-filters, .kor-species { grid-template-columns: 1fr; } }
+
+/* Offrandes et sacrifices : le calculateur d'accompagnements */
+.kor-counters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.kor-he-small { font-size: 20px; }
+@media (max-width: 380px) { .kor-counters { grid-template-columns: 1fr; } }

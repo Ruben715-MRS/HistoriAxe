@@ -147,7 +147,9 @@ test('le moussaf : le tamid ajoute deux agneaux par jour', () => {
 });
 
 test('le moussaf : farine, huile et vin accompagnent chaque ola (pas le bouc)', () => {
-    assert.deepEqual(D.SIDES, { bull: { flour: 3, oil: 6, wine: 6 }, ram: { flour: 2, oil: 4, wine: 4 }, lamb: { flour: 1, oil: 3, wine: 3 } });
+    const sides = (o) => ({ flour: o.flour, oil: o.oil, wine: o.wine });
+    assert.deepEqual({ bull: sides(D.SIDES.bull), ram: sides(D.SIDES.ram), lamb: sides(D.SIDES.lamb) },
+        { bull: { flour: 3, oil: 6, wine: 6 }, ram: { flour: 2, oil: 4, wine: 4 }, lamb: { flour: 1, oil: 3, wine: 3 } });
     // Un jour de Roch 'Hodech : 2 taureaux, 1 bélier, 7 agneaux → farine 2×3 + 2 + 7 = 15 dixièmes ; vin 2×6 + 4 + 7×3 = 37 douzièmes de hin.
     const rc = K.moussafTotals(['roch-hodech']);
     assert.equal(rc.flour, 15);
@@ -182,6 +184,108 @@ test('les fractions de mesure : en lettres, à la française', () => {
     assert.equal(K.ephaText(10), '1 épha');
     assert.equal(K.ephaText(25), '2,5 épha');
     assert.equal(K.ephaText(336), '33,6 épha');
+});
+
+// --- Les mena'hot et les accompagnements -------------------------------------------------------------------------------------------
+test('les accompagnements : six lignes, avec les chiffres de la Torah (Nombres 15:4-12)', () => {
+    assert.equal(D.ACCOMPANIMENTS.length, 6);
+    const get = id => D.ACCOMPANIMENTS.find(a => a.id === id);
+    // Farine en issaron (dixièmes d'épha), huile et vin en log (douzièmes de hin).
+    assert.deepEqual([get('bull').flour, get('bull').oil, get('bull').wine], [3, 6, 6]);
+    assert.deepEqual([get('ram').flour, get('ram').oil, get('ram').wine], [2, 4, 4]);
+    assert.deepEqual([get('lamb').flour, get('lamb').oil, get('lamb').wine], [1, 3, 3]);
+    assert.deepEqual([get('kid').flour, get('kid').oil, get('kid').wine], [1, 3, 3]);
+    ['metsora-hatat', 'metsora-acham'].forEach(id => assert.deepEqual([get(id).flour, get(id).oil, get(id).wine], [1, 3, 3], id));
+    // L'huile et le vin vont toujours ensemble ; 1/2 hin = 6 log, 1/3 = 4 log, 1/4 = 3 log.
+    D.ACCOMPANIMENTS.forEach(a => { assert.equal(a.oil, a.wine, a.id); assert.match(a.ref, /\p{L}/u, a.id); });
+    assert.equal(K.hinText(get('bull').wine), '1/2 hin');
+    assert.equal(K.hinText(get('ram').wine), '1/3 hin');
+    assert.equal(K.hinText(get('lamb').wine), '1/4 hin');
+    // Le moussaf additionne les mêmes lignes : une seule source pour ces chiffres.
+    assert.equal(D.SIDES.bull, get('bull'));
+    assert.equal(D.SIDES.ram, get('ram'));
+    assert.equal(D.SIDES.lamb, get('lamb'));
+});
+
+test('les accompagnements : le calcul, et son accord avec le total du moussaf', () => {
+    const one = K.accompanimentTotals({ bull: 1, ram: 1, lamb: 1 });
+    assert.deepEqual([one.animals, one.flour, one.oil, one.wine], [3, 6, 13, 13]);
+    assert.equal(one.lines.length, 3);
+    // Souccot : 70 taureaux, 14 béliers, 98 agneaux → les mêmes farine, huile et vin que le moussaf.
+    const s = K.moussafTotals(K.moussafPresets().souccot);
+    const acc = K.accompanimentTotals({ bull: s.bulls, ram: s.rams, lamb: s.lambs });
+    assert.deepEqual([acc.flour, acc.oil, acc.wine], [s.flour, s.oil, s.wine]);
+    assert.equal(acc.flour, 336);
+    assert.equal(K.ephaText(acc.flour), '33,6 épha');
+    // Le chevreau et les deux agneaux du métsora comptent comme un agneau.
+    assert.deepEqual([K.accompanimentTotals({ kid: 2 }).flour, K.accompanimentTotals({ 'metsora-hatat': 1, 'metsora-acham': 1 }).wine], [2, 6]);
+    // Nombres invalides, négatifs, décimaux, absents.
+    assert.equal(K.accompanimentTotals({ bull: -3, ram: 'abc', lamb: null }).animals, 0);
+    assert.equal(K.accompanimentTotals({ bull: 2.9 }).animals, 2);
+    assert.equal(K.accompanimentTotals().animals, 0);
+    assert.equal(K.accompanimentTotals({ inconnu: 5 }).animals, 0);
+});
+
+test('les mena\'hot : quatorze offrandes de farine, complètes et sourcées', () => {
+    assert.equal(D.MENAHOT.length, 14);
+    assert.equal(new Set(D.MENAHOT.map(m => m.id)).size, 14);
+    D.MENAHOT.forEach(m => {
+        assert.match(m.he, /[\u05D0-\u05EA]/, m.id);
+        assert.ok(m.fr && m.note.length > 20, m.id);
+        assert.ok(D.MENAHOT_LABELS.flour[m.flour], m.id + ' : farine');
+        assert.ok(D.MENAHOT_LABELS.burned[m.burned], m.id + ' : ce qui brûle');
+        assert.ok(D.MENAHOT_LABELS.scope[m.scope], m.id + ' : collectif ou individuel');
+        assert.match(m.measure, /^\d+( à \d+)? issaron$/, m.id);
+        assert.match(m.ref, /\p{L}/u, m.id);
+    });
+    assert.equal(D.MENAHOT_NOTES.length, 3);
+});
+
+test('les mena\'hot : les règles (orge, huile, encens, ce qui brûle)', () => {
+    const get = id => D.MENAHOT.find(m => m.id === id);
+    // De l'orge seulement pour la sotah et le Omer.
+    assert.deepEqual(D.MENAHOT.filter(m => m.flour === 'orge').map(m => m.id).sort(), ['omer', 'sotah']);
+    // Pas d'huile ni d'encens pour le pécheur et la sotah ; l'encens n'accompagne pas les nessakhim.
+    ['hote', 'sotah'].forEach(id => { assert.equal(get(id).oil, '', id); assert.equal(get(id).incense, false, id); assert.equal(get(id).burned, 'komets', id); });
+    D.MENAHOT.filter(m => /^nessakhim/.test(m.id)).forEach(m => { assert.equal(m.incense, false, m.id); assert.equal(m.burned, 'integral', m.id); assert.ok(m.oil, m.id); });
+    // Celles du cohen sont brûlées en entier.
+    ['havitin', 'hinoukh'].forEach(id => assert.equal(get(id).burned, 'integral', id));
+    // Les cinq premières : de 1 à 60 issaron, un log d'huile par issaron, une poignée et l'encens.
+    ['soleth', 'mahavat', 'marhechet', 'hallot', 'rekikin'].forEach(id => {
+        assert.equal(get(id).measure, '1 à 60 issaron', id);
+        assert.equal(get(id).oil, '1 log par issaron', id);
+        assert.equal(get(id).burned, 'komets-encens', id);
+    });
+    assert.equal(get('omer').scope, 'collectif');
+    assert.equal(get('nessakhim-omer').measure, '2 issaron', 'le Omer double l\'agneau (Lévitique 23:13)');
+});
+
+test('les mena\'hot : les lignes « nessakhim » disent la même chose que les accompagnements', () => {
+    [['nessakhim-bull', 'bull'], ['nessakhim-ram', 'ram'], ['nessakhim-lamb', 'lamb']].forEach(([menaha, acc]) => {
+        const m = D.MENAHOT.find(x => x.id === menaha), a = D.ACCOMPANIMENTS.find(x => x.id === acc);
+        assert.equal(m.measure, a.flour + ' issaron', menaha);
+        assert.equal(m.oil, a.oil + ' log', menaha);
+    });
+});
+
+test('les mena\'hot : les filtres', () => {
+    const ids = f => K.filterMenahot(f).map(m => m.id);
+    assert.equal(K.filterMenahot({}).length, 14);
+    assert.equal(K.filterMenahot().length, 14);
+    assert.equal(K.filterMenahot({ flour: 'all', incense: '' }).length, 14);
+    assert.deepEqual(ids({ flour: 'orge' }), ['sotah', 'omer']);
+    assert.equal(ids({ incense: 'oui' }).length, 8, '5 + 2 du cohen + le Omer');
+    assert.equal(ids({ incense: 'non' }).length, 6);
+    assert.equal(ids({ burned: 'integral' }).length, 6);
+    assert.deepEqual(ids({ burned: 'komets' }), ['hote', 'sotah']);
+    assert.equal(ids({ burned: 'komets-encens' }).length, 6);
+    // « Collectif » garde aussi les lignes « individuel ou collectif » ; « individuel » aussi.
+    assert.deepEqual(ids({ scope: 'collectif' }), ['omer', 'nessakhim-bull', 'nessakhim-ram', 'nessakhim-lamb', 'nessakhim-omer']);
+    assert.ok(ids({ scope: 'individuel' }).includes('nessakhim-bull') && !ids({ scope: 'individuel' }).includes('omer'));
+    assert.deepEqual(ids({ query: 'SOTAH' }), ['sotah']);
+    assert.ok(ids({ query: 'pecheur' }).includes('hote'), 'sans accent');
+    assert.deepEqual(ids({ flour: 'orge', incense: 'oui' }), ['omer']);
+    assert.deepEqual(ids({ flour: 'orge', burned: 'integral' }), []);
 });
 
 // --- Les animaux --------------------------------------------------------------------------------------------------------------
@@ -315,12 +419,11 @@ test('chaque texte de l\'écran existe dans ui/fr.json', () => {
     const code = read('js/app/korbanot.js');
     const keys = new Set();
     // Les préfixes construits (`korbanot_tab_` + identifiant, `korbanot_lead_` + identifiant) se terminent par « _ » : leurs clés complètes sont ajoutées plus bas.
-    for (const m of code.matchAll(/t\('tools\.(korbanot_[a-z0-9_]+)'/g)) if (!m[1].endsWith('_')) keys.add(m[1]);
-    for (const m of code.matchAll(/\['[a-zA-Z0-9]+', 'tools\.(korbanot_[a-z0-9_]+)'\]/g)) keys.add(m[1]);
-    ['offrandes', 'moussaf', 'animaux', 'princes', 'dons', 'premices'].forEach(tab => { keys.add('korbanot_tab_' + tab); keys.add('korbanot_lead_' + tab); });
+    for (const m of code.matchAll(/'tools\.(korbanot_[a-z0-9_]+)'/g)) if (!m[1].endsWith('_')) keys.add(m[1]);
+    ['offrandes', 'moussaf', 'menahot', 'animaux', 'princes', 'dons', 'premices'].forEach(tab => { keys.add('korbanot_tab_' + tab); keys.add('korbanot_lead_' + tab); });
     ['title', 'desc', 'intro', 'tabs_aria'].forEach(k => keys.add('korbanot_' + k));
     ['prince_ola', 'prince_hatat', 'prince_chelamim'].forEach(k => keys.add('korbanot_' + k));
-    assert.ok(keys.size >= 50, 'clés relevées : ' + keys.size);
+    assert.ok(keys.size >= 80, 'clés relevées : ' + keys.size);
     keys.forEach(k => assert.ok(fr[k], 'tools.' + k));
     // Les textes avec paramètres gardent leurs paramètres.
     assert.match(fr.korbanot_count, /\{n\}.*\{total\}/);
@@ -340,6 +443,8 @@ test('l\'outil est branché : écran, carte de l\'Atelier, scripts, cache hors l
     // Les données avant le calcul, le calcul avant l'écran.
     const order = ['js/korbanotData.js', 'js/korbanotCore.js', 'js/app/korbanot.js'].map(f => html.indexOf(`<script src="${f}">`));
     assert.ok(order[0] < order[1] && order[1] < order[2]);
+    // Sept onglets, dans l'ordre : le tableau, le moussaf, les mena'hot, les animaux, les princes, les dons, les prémices.
+    assert.match(read('js/app/korbanot.js'), /const KOR_TABS = \['offrandes', 'moussaf', 'menahot', 'animaux', 'princes', 'dons', 'premices'\];/);
     const tools = read('js/app/tools.js');
     assert.match(tools, /korbanot: 'screen-tool-korbanot'/);
     assert.match(tools, /korbanot: toolKorbanotInit/);

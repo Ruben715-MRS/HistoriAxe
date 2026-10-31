@@ -4,6 +4,7 @@
 // Les données sont dans js/korbanotData.js ; l'écran dans js/app/korbanot.js. Ici, ce qui se calcule, testé dans tests/korbanotCore.test.js :
 //  - le tableau des offrandes, filtré par type, collectif ou individuel, animal, sexe, caractère (obligatoire ou volontaire), sainteté, texte ;
 //  - le moussaf : on choisit des jours (ou des fêtes), on obtient le total des animaux, de la farine, de l'huile et du vin ;
+//  - les accompagnements (farine, huile, vin) d'un nombre d'animaux, et les mena'hot (offrandes de farine) filtrées ;
 //  - les princes : on choisit des jours de l'inauguration de l'autel, on obtient les animaux et les métaux ;
 //  - les prélèvements et dîmes : à partir d'une quantité, la terouma, les dîmes et ce qui reste ;
 //  - le rachat des premiers-nés (Nombres 3), détaillé ligne à ligne.
@@ -111,6 +112,36 @@
         return String(tenths / 10).replace('.', ',') + ' épha';
     }
 
+    // --- Les accompagnements (nessakhim) --------------------------------------------------------------------------------------------
+    // `counts` : { <identifiant d'un accompagnement>: nombre d'animaux } → ce qu'il faut en farine (issaron), en huile et en vin (log), animal par animal.
+    function accompanimentTotals(counts) {
+        counts = counts || {};
+        var total = { animals: 0, flour: 0, oil: 0, wine: 0, lines: [] };
+        Data.ACCOMPANIMENTS.forEach(function (a) {
+            var n = Math.max(0, Math.floor(Number(counts[a.id]) || 0));
+            if (!n) return;
+            total.animals += n;
+            total.flour += a.flour * n; total.oil += a.oil * n; total.wine += a.wine * n;
+            total.lines.push({ id: a.id, n: n, flour: a.flour * n, oil: a.oil * n, wine: a.wine * n });
+        });
+        return total;
+    }
+
+    // --- Les mena'hot -----------------------------------------------------------------------------------------------------------------
+    // `f` : { flour: 'blé' | 'orge', incense: 'oui' | 'non', burned, scope, query } ; « individuel » et « collectif » gardent aussi les lignes « les deux ».
+    function filterMenahot(f) {
+        f = f || {};
+        var q = active(f.query) ? normalize(f.query) : '';
+        return Data.MENAHOT.filter(function (m) {
+            if (active(f.flour) && m.flour !== f.flour) return false;
+            if (active(f.incense) && m.incense !== (f.incense === 'oui')) return false;
+            if (active(f.burned) && m.burned !== f.burned) return false;
+            if (active(f.scope) && !(m.scope === f.scope || m.scope === 'les-deux')) return false;
+            if (q && normalize([m.fr, m.note, m.ref, m.measure, m.oil].join(' ')).indexOf(q) < 0) return false;
+            return true;
+        });
+    }
+
     // --- Les princes -------------------------------------------------------------------------------------------------------
     // Les jours choisis (1 à 12) → ce que les princes ont offert en tout.
     function princesTotals(days) {
@@ -173,6 +204,6 @@
     return {
         holinessOf: holinessOf, filterRows: filterRows, TYPE_BY_ID: TYPE_BY_ID,
         moussafTotals: moussafTotals, moussafPresets: moussafPresets, hinText: hinText, ephaText: ephaText,
-        princesTotals: princesTotals, giftsByGroup: giftsByGroup, titheBreakdown: titheBreakdown, levitesRedemption: levitesRedemption
+        accompanimentTotals: accompanimentTotals, filterMenahot: filterMenahot, princesTotals: princesTotals, giftsByGroup: giftsByGroup, titheBreakdown: titheBreakdown, levitesRedemption: levitesRedemption
     };
 }));

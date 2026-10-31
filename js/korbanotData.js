@@ -1,14 +1,17 @@
 // =========================================================================
 // === HISTORIAXE — LES KORBANOT (OFFRANDES ET SACRIFICES) : DONNÉES ===
 // =========================================================================
-// Le contenu de l'écran « Offrandes et sacrifices » (js/app/korbanot.js), en six parties : le tableau des offrandes (qui offre quoi, dans quelle
-// circonstance), le moussaf (les offrandes des jours de fête), les animaux (espèces et âges), les offrandes des princes à l'inauguration de l'autel,
+// Le contenu de l'écran « Offrandes et sacrifices » (js/app/korbanot.js), en sept parties : le tableau des offrandes (qui offre quoi, dans quelle
+// circonstance), le moussaf (les offrandes des jours de fête), les mena'hot et libations (farine, huile, vin), les animaux (espèces et âges), les offrandes des princes à l'inauguration de l'autel,
 // les dons faits au cohen, les prémices. Les calculs (totaux, filtres) sont dans js/korbanotCore.js.
 //
 // Rédigé d'après la Torah (chaque ligne cite son verset) et la tradition rabbinique (Michna, Talmud), en s'appuyant sur les tableaux d'un
 // ouvrage de référence pour le choix des lignes et le recoupement. Les textes sont écrits ici en propres termes. Un point d'attention : dans le
 // tableau de référence, la case « sexe » de la ligne « office public de Kippour » porte le mot « femelle » (en bleu, couleur des mâles) ; la
 // Torah parle de boucs (Lévitique 16:5), c'est donc « mâle » qui est retenu ici.
+//
+// Un second point d'attention, dans le tableau des mena'hot : la ligne du bélier porte, en français, « jointe au Omer » alors que son titre hébreu (נְסָכִים – אַיִל)
+// et ses chiffres (2 issaron, 4 log) sont ceux du bélier ; c'est le titre hébreu qui est retenu. La vraie min'ha « jointe au Omer » est la dernière ligne (2 issaron, 3 log).
 //
 // Chiffres : Nombres 7 (princes), 15:4-10 et 28-29 (moussaf et accompagnements), Deutéronome 8:8 (sept espèces).
 
@@ -111,13 +114,54 @@
         D('souccot-7', 'Souccot, 7e jour', 7, 2, 14, 1, 'Nombres 29:32-34'),
         D('chemini-atseret', 'Chemini Atséret', 1, 1, 7, 1, 'Nombres 29:35-38')
     ];
-    // Ce qui accompagne chaque ola (Nombres 15:4-10 ; 28:12-14) : farine en dixièmes d'épha, huile et vin en douzièmes de hin. Le bouc de 'hatat n'a pas d'accompagnement.
-    var SIDES = {
-        bull: { flour: 3, oil: 6, wine: 6 },     // 3/10 d'épha ; 1/2 hin
-        ram: { flour: 2, oil: 4, wine: 4 },      // 2/10 d'épha ; 1/3 de hin
-        lamb: { flour: 1, oil: 3, wine: 3 }      // 1/10 d'épha ; 1/4 de hin
-    };
+    // Ce qui accompagne chaque ola ou chelamim, les « nessakhim » (Nombres 15:4-12 ; 28:12-14) : la farine en issaron (un dixième d'épha), l'huile et le vin
+    // en log (un douzième de hin : 12 log font 1 hin). Le bouc de 'hatat n'a pas d'accompagnement. Les deux dernières lignes sont celles du métsora
+    // (son agnelle de 'hatat et son agneau d'acham reçoivent aussi leur min'ha, Lévitique 14:10, 21).
+    var ACCOMPANIMENTS = [
+        { id: 'bull', fr: 'Taureau', one: 'taureau', many: 'taureaux', flour: 3, oil: 6, wine: 6, ref: 'Nombres 15:8-10 ; 28:12' },
+        { id: 'ram', fr: 'Bélier', one: 'bélier', many: 'béliers', flour: 2, oil: 4, wine: 4, ref: 'Nombres 15:6-7 ; 28:12' },
+        { id: 'lamb', fr: 'Agneau', one: 'agneau', many: 'agneaux', flour: 1, oil: 3, wine: 3, ref: 'Nombres 15:4-5 ; 28:13' },
+        { id: 'kid', fr: 'Chevreau', one: 'chevreau', many: 'chevreaux', flour: 1, oil: 3, wine: 3, ref: 'Nombres 15:11' },
+        { id: 'metsora-hatat', fr: '\'Hatat du métsora (agnelle)', one: 'agnelle de \'hatat du métsora', many: 'agnelles de \'hatat du métsora', flour: 1, oil: 3, wine: 3, ref: 'Lévitique 14:10, 19' },
+        { id: 'metsora-acham', fr: 'Acham du métsora (agneau)', one: 'agneau d\'acham du métsora', many: 'agneaux d\'acham du métsora', flour: 1, oil: 3, wine: 3, ref: 'Lévitique 14:12, 21' }
+    ];
+    var SIDES = { bull: ACCOMPANIMENTS[0], ram: ACCOMPANIMENTS[1], lamb: ACCOMPANIMENTS[2] };   // ce que le moussaf additionne
     var TAMID = { lambs: 2, ref: 'Nombres 28:3-8' };    // deux agneaux par jour, chacun avec 1/10 d'épha de farine, 1/4 de hin d'huile et de vin
+
+    // --- Les mena'hot : les offrandes de farine ---------------------------------------------------------------------------------
+    // flour : 'blé' ou 'orge' ; measure : la farine en issaron ; oil : l'huile ; incense : avec de l'encens (levona) ; burned : ce qui brûle sur l'autel
+    // ('komets-encens' : une poignée et l'encens ; 'komets' : une poignée ; 'integral' : tout, comme toute min'ha offerte par un cohen) ;
+    // scope : 'individuel', 'collectif' ou 'les-deux'.
+    var M = function (id, fr, he, key, flour, measure, oil, incense, burned, scope, ref, note) {
+        return { id: id, fr: fr, he: he, key: key, flour: flour, measure: measure, oil: oil, incense: incense, burned: burned, scope: scope, ref: ref, note: note };
+    };
+    var MENAHOT = [
+        M('soleth', 'Fleur de farine', 'מִנְחַת סֹלֶת', 'מנחה', 'blé', '1 à 60 issaron', '1 log par issaron', true, 'komets-encens', 'individuel', 'Lévitique 2:1-3', 'La plus simple : de la fleur de farine, de l\'huile et de l\'encens, apportée crue.'),
+        M('mahavat', 'Poêle', 'מִנְחַת מַחֲבַת', 'מנחה', 'blé', '1 à 60 issaron', '1 log par issaron', true, 'komets-encens', 'individuel', 'Lévitique 2:5-6', 'La pâte est cuite sur une plaque.'),
+        M('marhechet', 'Poêle creuse', 'מִנְחַת מַרְחֶשֶׁת', 'מנחה', 'blé', '1 à 60 issaron', '1 log par issaron', true, 'komets-encens', 'individuel', 'Lévitique 2:7', 'La pâte est cuite dans une poêle creuse, plus profonde.'),
+        M('hallot', 'Pains', 'מִנְחַת מַאֲפֶה – חַלּוֹת', 'מנחה', 'blé', '1 à 60 issaron', '1 log par issaron', true, 'komets-encens', 'individuel', 'Lévitique 2:4', 'Des pains azymes cuits au four, pétris à l\'huile.'),
+        M('rekikin', 'Galettes', 'מִנְחַת מַאֲפֶה – רְקִיקִין', 'מנחה', 'blé', '1 à 60 issaron', '1 log par issaron', true, 'komets-encens', 'individuel', 'Lévitique 2:4', 'Des galettes azymes minces, enduites d\'huile.'),
+        M('havitin', '\'Havitin du cohen gadol', 'חֲבִיתֵי כֹהֵן גָּדוֹל', 'מנחה', 'blé', '1 issaron', '3 log', true, 'integral', 'individuel', 'Lévitique 6:12-15', 'Offerte chaque jour par le grand prêtre : la moitié le matin, la moitié le soir.'),
+        M('hinoukh', 'Investiture du cohen', 'מִנְחַת חִנּוּךְ', 'מנחה', 'blé', '1 issaron', '3 log', true, 'integral', 'individuel', 'Lévitique 6:12-15', 'Offerte par chaque cohen le jour où il entre en fonction.'),
+        M('hote', 'Min\'ha du pécheur', 'מִנְחַת חוֹטֵא', 'מנחה', 'blé', '1 issaron', '', false, 'komets', 'individuel', 'Lévitique 5:11-13', 'Pour un pauvre, à la place d\'un animal ou d\'oiseaux : sans huile ni encens.'),
+        M('sotah', 'Min\'ha de la sotah', 'מִנְחַת סוֹטָה', 'מנחה', 'orge', '1 issaron', '', false, 'komets', 'individuel', 'Nombres 5:15, 25', 'Offerte pour la femme soupçonnée d\'adultère : de l\'orge, sans huile ni encens.'),
+        M('omer', 'Min\'ha du Omer', 'מִנְחַת הָעוֹמֶר', 'מנחה', 'orge', '1 issaron', '1 log', true, 'komets-encens', 'collectif', 'Lévitique 23:10-14', 'Offerte le 16 nissan, avec la première gerbe d\'orge.'),
+        M('nessakhim-bull', 'Min\'hat nessakhim du taureau', 'מִנְחַת נְסָכִים – פַּר', 'נסכ', 'blé', '3 issaron', '6 log', false, 'integral', 'les-deux', 'Nombres 15:8-10', 'L\'accompagnement d\'une ola ou d\'un chelamim de taureau.'),
+        M('nessakhim-ram', 'Min\'hat nessakhim du bélier', 'מִנְחַת נְסָכִים – אַיִל', 'נסכ', 'blé', '2 issaron', '4 log', false, 'integral', 'les-deux', 'Nombres 15:6-7', 'L\'accompagnement d\'une ola ou d\'un chelamim de bélier.'),
+        M('nessakhim-lamb', 'Min\'hat nessakhim de l\'agneau', 'מִנְחַת נְסָכִים – כֶּבֶשׂ', 'נסכ', 'blé', '1 issaron', '3 log', false, 'integral', 'les-deux', 'Nombres 15:4-5', 'L\'accompagnement d\'une ola ou d\'un chelamim d\'agneau.'),
+        M('nessakhim-omer', 'Min\'hat nessakhim jointe au Omer', 'מִנְחַת נְסָכִים עִם הָעוֹמֶר', 'נסכ', 'blé', '2 issaron', '3 log', false, 'integral', 'collectif', 'Lévitique 23:13', 'L\'accompagnement de l\'agneau offert avec le Omer : deux issaron, au lieu d\'un.')
+    ];
+    var MENAHOT_LABELS = {
+        flour: { 'blé': 'Blé', orge: 'Orge' },
+        incense: { true: 'Avec encens (levona)', false: 'Sans encens' },
+        burned: { 'komets-encens': 'Une poignée (komets) et l\'encens', komets: 'Une poignée (komets)', integral: 'Intégralement' },
+        scope: { individuel: 'Individuel', collectif: 'Collectif', 'les-deux': 'Individuel ou collectif' }
+    };
+    var MENAHOT_NOTES = [
+        'Un issaron est un dixième d\'épha ; un log est un douzième de hin (12 log font 1 hin).',
+        'Pour les cinq premières, de 1 à 60 issaron selon ce qu\'on offre (Michna Mena\'hot 9:3), avec un log d\'huile par issaron.',
+        'Les mena\'hot offertes par un cohen sont entièrement brûlées sur l\'autel. Le komets de la min\'ha d\'une sotah qui serait la femme d\'un cohen est déposé avec les cendres.'
+    ];
 
     // --- Les animaux : espèces et âges ---------------------------------------------------------------------------------------
     // key : les lettres du mot pour ouvrir le dictionnaire.
@@ -237,7 +281,7 @@
 
     return {
         SCOPES: SCOPES, SPECIES: SPECIES, SEXES: SEXES, DUTIES: DUTIES, HOLINESS: HOLINESS, TYPES: TYPES, ROWS: ROWS,
-        MOUSSAF: MOUSSAF, SIDES: SIDES, TAMID: TAMID, ANIMALS: ANIMALS, ANIMAL_GROUPS: ANIMAL_GROUPS, ANIMAL_GROUP_HE: ANIMAL_GROUP_HE, ANIMAL_NOTE: ANIMAL_NOTE,
+        MOUSSAF: MOUSSAF, ACCOMPANIMENTS: ACCOMPANIMENTS, SIDES: SIDES, MENAHOT: MENAHOT, MENAHOT_LABELS: MENAHOT_LABELS, MENAHOT_NOTES: MENAHOT_NOTES, TAMID: TAMID, ANIMALS: ANIMALS, ANIMAL_GROUPS: ANIMAL_GROUPS, ANIMAL_GROUP_HE: ANIMAL_GROUP_HE, ANIMAL_NOTE: ANIMAL_NOTE,
         PRINCES: PRINCES, PRINCE_OFFERING: PRINCE_OFFERING, GIFTS: GIFTS, GIFT_GROUPS: GIFT_GROUPS,
         TEROUMA: TEROUMA, TITHE_YEARS: TITHE_YEARS, LEVITES: LEVITES, SEVEN_SPECIES: SEVEN_SPECIES, SPECIES_REF: SPECIES_REF, BIKKURIM_STEPS: BIKKURIM_STEPS
     };
