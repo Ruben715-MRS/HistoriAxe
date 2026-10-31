@@ -4869,6 +4869,14 @@
                   "titre": "Tesla annonce près de deux millions de miles non supervisés",
                   "description": "Dans sa mise à jour du troisième trimestre 2026, publiée le 21 octobre, Tesla indique avoir atteint près de deux millions de miles cumulés sans supervision humaine, soit une multiplication par huit au cours du trimestre. Ces trajets concernent sa flotte de robotaxis, dont le Cybercab. Ces données sont publiées par Tesla et n'ont pas été vérifiées par un organisme indépendant.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Tesla,_Inc."
+                },
+                {
+                  "id": "inv406",
+                  "axe": "Médecine et sciences du vivant",
+                  "date": 2026,
+                  "titre": "Telepathy : Musk rappelle que c'est le premier produit de Neuralink",
+                  "description": "Le 30 octobre 2026, Elon Musk rappelle publiquement que Telepathy est le premier produit de Neuralink. Il en souligne le potentiel : une communication à grande vitesse avec des ordinateurs ou d'autres personnes par la seule pensée, dont le débit pourrait dépasser à terme celui de la parole ou de la frappe humaine. Il ne s'agit pas de l'annonce initiale du produit, mais d'une mise en avant médiatique dans le contexte de travaux récents sur la restauration de la parole.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Neuralink"
                 }
               ],
               "axeOrder": [
