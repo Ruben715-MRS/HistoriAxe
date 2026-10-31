@@ -2069,7 +2069,8 @@
                 <div class="tool-history-chips" id="tool-lexicon-levels" role="group" aria-labelledby="tool-lexicon-levels-label"></div>
                 <p class="tool-small hidden" id="tool-lexicon-level-help" data-i18n="tools.lexicon_level_help"></p>
             </div>
-            <div class="lex-index" id="tool-lexicon-index" role="group" aria-label="Index des lettres : choisir une initiale" data-i18n-attr="aria-label:tools.lexicon_index_aria" dir="rtl"></div>
+            <button type="button" class="tool-history-chip lex-index-btn" id="tool-lexicon-index-btn" aria-expanded="false" aria-controls="tool-lexicon-index" onclick="toolLexiconIndexToggle()"><span id="tool-lexicon-index-btn-label" data-i18n="tools.lexicon_index_btn">Index des lettres</span><span class="lex-chevron" aria-hidden="true">▾</span></button>
+            <div class="lex-index hidden" id="tool-lexicon-index" role="group" aria-label="Index des lettres : choisir une initiale" data-i18n-attr="aria-label:tools.lexicon_index_aria" dir="rtl"></div>
             <div class="tool-history-chips hidden" id="tool-lexicon-view" role="group" aria-label="Feuilleter les mots ou les racines" data-i18n-attr="aria-label:tools.lexicon_view_aria">
                 <button type="button" class="tool-history-chip" id="tool-lexicon-view-words" aria-pressed="true" onclick="toolLexiconView('words')" data-i18n="tools.lexicon_view_words">Mots</button>
                 <button type="button" class="tool-history-chip" id="tool-lexicon-view-roots" aria-pressed="false" onclick="toolLexiconView('roots')" data-i18n="tools.lexicon_view_roots">Racines</button>

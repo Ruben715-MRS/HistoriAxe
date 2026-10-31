@@ -15057,3 +15057,9 @@ body[data-view-profile="concours"] .league-btn {
 .lex-help-btn { width: 44px; height: 44px; margin: -8px 0; padding: 0; border: 0; background: transparent; color: var(--muted-text); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; position: relative; }
 .lex-help-btn::before { content: ''; position: absolute; inset: 10px; border: 1.5px solid currentColor; border-radius: 50%; }
 .lex-help-btn[aria-expanded="true"] { color: var(--text-dark); }
+
+/* Dictionnaire : le bouton qui plie et déplie l'index des lettres */
+.lex-index-btn { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; }
+.lex-chevron { display: inline-block; transition: transform .15s; }
+.lex-index-btn[aria-expanded="true"] .lex-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .lex-chevron { transition: none; } }

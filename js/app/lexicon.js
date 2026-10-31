@@ -19,12 +19,15 @@ let lexiconLetter = '';
 let lexiconView = 'words';
 // Le filtre : 'all', ou le niveau 0 (absent de la Torah), 1 (rare), 2 (courant) ou 3 (très fréquent).
 let lexiconLevel = 'all';
+// L'index des lettres est replié derrière un bouton (il prend quatre rangées) : il se referme quand on choisit une lettre.
+let lexiconIndexOpen = false;
 
 function toolLexiconInit() {
     toolEl('tool-lexicon-input').value = '';
     lexiconLetter = '';
     lexiconView = 'words';
     lexiconLevel = 'all';
+    lexiconIndexOpen = false;
     toolLexiconLevelHelp(false);
     toolLexiconUpdate();
 }
@@ -69,14 +72,27 @@ function toolLexiconIndexRender() {
         btn.onclick = () => toolLexiconLetter(stat.letter);
         holder.appendChild(btn);
     });
+    // Le bouton qui plie ou déplie la grille ; fermée, il rappelle la lettre ouverte.
+    holder.classList.toggle('hidden', !lexiconIndexOpen);
+    toolEl('tool-lexicon-index-btn').setAttribute('aria-expanded', lexiconIndexOpen ? 'true' : 'false');
+    toolEl('tool-lexicon-index-btn-label').textContent = lexiconLetter
+        ? t('tools.lexicon_index_btn_letter', { letter: '\u2068' + lexiconLetter + '\u2069', name: lexiconLetterName(lexiconLetter) })
+        : t('tools.lexicon_index_btn');
     toolEl('tool-lexicon-view').classList.toggle('hidden', !lexiconLetter);
     toolEl('tool-lexicon-view-words').setAttribute('aria-pressed', lexiconView === 'words' ? 'true' : 'false');
     toolEl('tool-lexicon-view-roots').setAttribute('aria-pressed', lexiconView === 'roots' ? 'true' : 'false');
 }
 
+function toolLexiconIndexToggle() {
+    lexiconIndexOpen = !lexiconIndexOpen;
+    toolLexiconIndexRender();
+}
+
 // Un clic sur une lettre l'ouvre ; un second clic la referme (retour à la liste complète). La saisie est vidée : on feuillette, on ne cherche plus.
+// La grille se replie, pour que les résultats soient visibles aussitôt.
 function toolLexiconLetter(letter) {
     lexiconLetter = letter === lexiconLetter ? '' : letter;
+    lexiconIndexOpen = false;
     toolEl('tool-lexicon-input').value = '';
     lexiconShown = LEXICON_PAGE;
     lexiconLast = lexiconCompute();

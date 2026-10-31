@@ -2685,6 +2685,8 @@
     "lexicon_occ": "{n} occurrences",
     "lexicon_occ_one": "1 occurrence",
     "lexicon_more": "Afficher {n} mots de plus ({left} restants)",
+    "lexicon_index_btn": "Index des lettres",
+    "lexicon_index_btn_letter": "Index des lettres : {letter} ({name})",
     "lexicon_index_aria": "Index des lettres : choisir une initiale",
     "lexicon_view_aria": "Feuilleter les mots ou les racines",
     "lexicon_view_words": "Mots",

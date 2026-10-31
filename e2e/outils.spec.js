@@ -697,8 +697,15 @@ test('dictionnaire français – hébreu : recherche dans les deux sens, famille
     await expect(page.locator('#tool-lexicon-msg')).toContainText('5 mots');
 
     // L'index des lettres : 22 boutons ; le shin ouvre ses mots (dans l'ordre alphabétique), puis ses racines.
+    // L'index est replié derrière un bouton ; il s'ouvre, puis se referme quand on choisit une lettre (le bouton rappelle alors la lettre).
+    await expect(page.locator('#tool-lexicon-index')).toBeHidden();
+    await expect(page.locator('#tool-lexicon-index-btn')).toHaveAttribute('aria-expanded', 'false');
+    await page.locator('#tool-lexicon-index-btn').click();
+    await expect(page.locator('#tool-lexicon-index-btn')).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('#tool-lexicon-index .lex-letter')).toHaveCount(22);
     await page.locator('#tool-lexicon-index .lex-letter', { hasText: 'ש' }).click();
+    await expect(page.locator('#tool-lexicon-index')).toBeHidden();
+    await expect(page.locator('#tool-lexicon-index-btn')).toContainText('shin');
     await expect(page.locator('#tool-lexicon-msg')).toContainText('Mots commençant par');
     await expect(page.locator('#tool-lexicon-input')).toHaveValue('');
     await expect(page.locator('#tool-lexicon-list .lex-card').first()).toBeVisible();

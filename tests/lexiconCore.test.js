@@ -252,6 +252,6 @@ test('les textes du dictionnaire sont dans ui/fr.json', () => {
     ['lexicon_title', 'lexicon_desc', 'lexicon_intro', 'lexicon_label', 'lexicon_placeholder', 'lexicon_all', 'lexicon_count', 'lexicon_count_one',
         'lexicon_none', 'lexicon_family', 'lexicon_ref', 'lexicon_root', 'lexicon_root_aria', 'lexicon_gematria', 'lexicon_caveat', 'lexicon_occ',
         'lexicon_occ_one', 'lexicon_more', 'lexicon_level_label', 'lexicon_level_all', 'lexicon_level_3', 'lexicon_level_2', 'lexicon_level_1', 'lexicon_level_0', 'lexicon_level_help', 'lexicon_level_help_btn',
-        'lexicon_badge_3', 'lexicon_badge_2', 'lexicon_badge_1', 'lexicon_in_torah', 'lexicon_not_in_torah', 'lexicon_index_aria', 'lexicon_view_aria', 'lexicon_view_words', 'lexicon_view_roots', 'lexicon_n_words',
+        'lexicon_badge_3', 'lexicon_badge_2', 'lexicon_badge_1', 'lexicon_in_torah', 'lexicon_not_in_torah', 'lexicon_index_btn', 'lexicon_index_btn_letter', 'lexicon_index_aria', 'lexicon_view_aria', 'lexicon_view_words', 'lexicon_view_roots', 'lexicon_n_words',
         'lexicon_n_words_one', 'lexicon_n_roots', 'lexicon_n_roots_one', 'lexicon_letter_words', 'lexicon_letter_roots', 'lexicon_letter_roots_none'].forEach(k => assert.ok(fr[k], k));
 });
