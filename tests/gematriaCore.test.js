@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const G = require('../js/gematriaCore.js');
 
-const total = (text, mode, reduce) => G.compute(text, mode, reduce).total;
+const total = (text, mode, reduce, gadol) => G.compute(text, mode, reduce, gadol).total;
 
 test('standard : les 22 lettres, de 1 à 400', () => {
     assert.equal(G.LETTERS.length, 22);
@@ -90,6 +90,41 @@ test('réduction à un chiffre : on additionne les chiffres jusqu\'à n\'en avoi
     assert.equal(G.compute('abc', 'standard', true).reduced, null, 'rien à réduire sans lettre');
 });
 
+test('mispar gadol : les lettres finales prennent 500 à 900', () => {
+    assert.deepEqual(G.GADOL, { 'ך': 500, 'ם': 600, 'ן': 700, 'ף': 800, 'ץ': 900 });
+    ['ך', 'ם', 'ן', 'ף', 'ץ'].forEach(c => {
+        assert.equal(total(c, 'standard', false, true), G.GADOL[c], c);
+        assert.equal(total(c, 'standard', false, false), total(G.FINALS[c], 'standard'), c + ' sans l\'option');
+    });
+    // Les lettres ordinaires ne changent pas ; seule la finale compte plus : שלום = 300 + 30 + 6 + 600.
+    assert.equal(total('שלום', 'standard', false, true), 936);
+    assert.equal(total('שלום', 'standard', false, false), 376);
+    assert.equal(total('כמו', 'standard', false, true), total('כמו', 'standard'), 'sans lettre finale, rien ne change');
+    // Le résultat dit si l'option a joué ; la réduction à un chiffre s'applique au total gadol (936 → 18 → 9).
+    assert.equal(G.compute('שלום', 'standard', true, true).gadol, true);
+    assert.deepEqual(G.compute('שלום', 'standard', true, true).reduced, [936, 18, 9]);
+    assert.equal(G.compute('שלום', 'standard').gadol, false);
+});
+
+test('mispar gadol : katan (premier chiffre) et milui (le nom de la lettre compte ses finales)', () => {
+    assert.equal(total('ך', 'katan', false, true), 5);
+    assert.equal(total('ץ', 'katan', false, true), 9);
+    assert.equal(total('ך', 'katan'), 2, 'sans l\'option, ך vaut comme כ');
+    // אלף = 1 + 30 + 80 (ף ordinaire) ou 1 + 30 + 800 (ף final).
+    assert.equal(total('א', 'milui', false, true), 831);
+    assert.deepEqual(G.compute('א', 'milui', false, true).letters[0].parts, [1, 30, 800]);
+    assert.equal(total('א', 'milui'), 111);
+    // מם (nom de la lettre mem) : 40 + 40, ou 40 + 600.
+    assert.equal(total('מ', 'milui', false, true), 640);
+    // Une lettre sans finale dans son nom ne change pas : בית.
+    assert.equal(total('ב', 'milui', false, true), 412);
+});
+
+test('mispar gadol : sans effet en atbash', () => {
+    assert.equal(total('ם', 'atbash', false, true), total('ם', 'atbash'));
+    assert.equal(G.compute('ם', 'atbash', false, true).gadol, false);
+});
+
 test('un mode inconnu retombe sur le standard', () => {
     assert.equal(G.compute('אב', 'nimporte').mode, 'standard');
     assert.equal(G.compute('אב', 'nimporte').total, 3);
@@ -98,7 +133,7 @@ test('un mode inconnu retombe sur le standard', () => {
 test('chaque mode et chaque libellé a son texte dans ui/fr.json', () => {
     const fr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ui', 'fr.json'), 'utf8')).tools;
     ['gematria_title', 'gematria_desc', 'gematria_intro', 'gematria_label', 'gematria_empty', 'gematria_modes_aria', 'gematria_reduce',
-        'gematria_ignored', 'gematria_sum_reduced'].forEach(k => assert.ok(fr[k], k));
+        'gematria_ignored', 'gematria_sum_reduced', 'gematria_gadol', 'gematria_gadol_atbash', 'gematria_gadol_help'].forEach(k => assert.ok(fr[k], k));
     G.MODES.forEach(m => {
         assert.ok(fr['gematria_mode_' + m], 'mode ' + m);
         assert.ok(fr['gematria_help_' + m], 'aide ' + m);

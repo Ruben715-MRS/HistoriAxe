@@ -730,6 +730,17 @@ test('guématria : les quatre modes, la valeur sous chaque lettre et la réducti
     await page.locator('#tool-gematria-mode-atbash').click();
     await expect(page.locator('#tool-gematria-big')).toHaveText('400');
 
+    // Mispar gadol : le ם final compte 600 (936), sauf en atbash où la case est grisée.
+    await page.locator('#tool-gematria-input').fill('שלום');
+    await page.locator('#tool-gematria-mode-standard').click();
+    await page.locator('#tool-gematria-gadol').check();
+    await expect(page.locator('#tool-gematria-big')).toHaveText('936');
+    await expect(page.locator('#tool-gematria-sum')).toHaveText('300 + 30 + 6 + 600 = 936');
+    await page.locator('#tool-gematria-mode-atbash').click();
+    await expect(page.locator('#tool-gematria-gadol')).toBeDisabled();
+    await page.locator('#tool-gematria-mode-standard').click();
+    await page.locator('#tool-gematria-gadol').uncheck();
+
     // Réduction à un chiffre : 376 → 16 → 7.
     await page.locator('#tool-gematria-input').fill('שלום');
     await page.locator('#tool-gematria-mode-standard').click();

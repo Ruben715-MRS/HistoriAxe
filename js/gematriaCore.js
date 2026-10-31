@@ -8,6 +8,9 @@
 //  - « milui » (mispar milui) : la valeur de la lettre écrite en toutes lettres (alef = אלף = 1 + 30 + 80 = 111). Les lettres du nom
 //    comptent à leur valeur standard. Plusieurs écritures existent pour quelques lettres (hé : הא ou הי) ; on retient הא.
 //  - « atbash » (א–ת ב–ש) : la première lettre de l'alphabet prend la valeur de la dernière, la deuxième celle de l'avant-dernière, etc.
+// Option « mispar gadol » (le « grand » décompte) : les cinq lettres finales prennent leur propre valeur, ך = 500, ם = 600, ן = 700, ף = 800, ץ = 900.
+// Elle s'applique au standard, au katan (ך = 5…) et au milui (où les lettres finales du nom comptent aussi : אלף = 1 + 30 + 800 = 831) ; elle est sans effet
+// sur l'atbash, dont les valeurs sont celles des lettres miroirs, toutes ordinaires.
 // À cela s'ajoute, au choix, la réduction à un chiffre : on additionne les chiffres du total, jusqu'à n'en avoir plus qu'un (1994 → 23 → 5). Les voyelles et les signes de cantillation (U+0591–U+05C7) sont ignorés, de même que tout ce qui n'est pas une
 // lettre hébraïque.
 
@@ -46,6 +49,9 @@
     // Les formes finales, avec la lettre ordinaire qu'elles prolongent.
     var FINALS = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
 
+    // Valeur des formes finales dans le mispar gadol.
+    var GADOL = { 'ך': 500, 'ם': 600, 'ן': 700, 'ף': 800, 'ץ': 900 };
+
     var MODES = ['standard', 'katan', 'milui', 'atbash'];
 
     var BY_LETTER = {};
@@ -59,17 +65,20 @@
 
     function standardValue(base) { return BY_LETTER[base].entry.value; }
 
-    // 30 → 3, 400 → 4, 7 → 7 : le premier chiffre.
-    function katanValue(base) { return parseInt(String(standardValue(base)).charAt(0), 10); }
+    // La valeur d'un caractère (ordinaire ou final) : la valeur standard, ou celle du mispar gadol pour une lettre finale si `gadol`.
+    function charValue(ch, gadol) { return gadol && GADOL[ch] ? GADOL[ch] : standardValue(baseLetter(ch)); }
 
-    // Somme des valeurs standard des lettres du nom : alef → 1 + 30 + 80 = 111.
-    function spellingParts(base) {
+    // 30 → 3, 400 → 4, 7 → 7, ך (gadol) 500 → 5 : le premier chiffre.
+    function katanValue(ch, gadol) { return parseInt(String(charValue(ch, gadol)).charAt(0), 10); }
+
+    // Les valeurs des lettres du nom de la lettre : alef → 1 + 30 + 80 (ou 1 + 30 + 800 en gadol : le ף final compte 800).
+    function spellingParts(base, gadol) {
         var parts = [];
         var spelling = BY_LETTER[base].entry.spelling;
-        for (var i = 0; i < spelling.length; i++) parts.push(standardValue(baseLetter(spelling.charAt(i))));
+        for (var i = 0; i < spelling.length; i++) parts.push(charValue(spelling.charAt(i), gadol));
         return parts;
     }
-    function miluiValue(base) { return spellingParts(base).reduce(function (a, b) { return a + b; }, 0); }
+    function miluiValue(base, gadol) { return spellingParts(base, gadol).reduce(function (a, b) { return a + b; }, 0); }
 
     // La lettre en miroir : א ↔ ת, ב ↔ ש, ג ↔ ר…
     function atbashLetter(base) { return LETTERS[LETTERS.length - 1 - BY_LETTER[base].index].letter; }
@@ -99,11 +108,13 @@
     // La valeur d'une lettre dans un mode : { value, via?, parts? }.
     //  - atbash : via = la lettre en miroir
     //  - milui : via = le nom écrit en toutes lettres, parts = les valeurs additionnées
-    function letterValue(base, mode) {
-        if (mode === 'katan') return { value: katanValue(base) };
-        if (mode === 'milui') return { value: miluiValue(base), via: BY_LETTER[base].entry.spelling, parts: spellingParts(base) };
+    // `ch` : le caractère tel qu'il est écrit (ordinaire ou final) ; `gadol` : le mispar gadol (sans effet sur l'atbash).
+    function letterValue(base, mode, ch, gadol) {
+        ch = ch || base;
+        if (mode === 'katan') return { value: katanValue(ch, gadol) };
+        if (mode === 'milui') return { value: miluiValue(base, gadol), via: BY_LETTER[base].entry.spelling, parts: spellingParts(base, gadol) };
         if (mode === 'atbash') return { value: atbashValue(base), via: atbashLetter(base) };
-        return { value: standardValue(base) };
+        return { value: charValue(ch, gadol) };
     }
 
     // Additionne les chiffres jusqu'à n'en avoir plus qu'un : 1994 → 23 → 5. Retour : la suite des étapes, la première étant le nombre de départ
@@ -118,21 +129,23 @@
     }
 
     // Le calcul complet. Retour :
-    //  { mode, letters: [{ char, base, final, startsWord, value, via?, parts? }], ignored, total, reduced: [steps] | null }
-    function compute(text, mode, reduce) {
+    //  { mode, gadol, letters: [{ char, base, final, startsWord, value, via?, parts? }], ignored, total, reduced: [steps] | null }
+    // `gadol` (le mispar gadol) est ramené à faux pour l'atbash, où il ne change rien.
+    function compute(text, mode, reduce, gadol) {
         var m = MODES.indexOf(mode) >= 0 ? mode : 'standard';
+        var g = !!gadol && m !== 'atbash';
         var parsed = parse(text);
         var total = 0;
         var letters = parsed.letters.map(function (l) {
-            var v = letterValue(l.base, m);
+            var v = letterValue(l.base, m, l.char, g);
             total += v.value;
             return { char: l.char, base: l.base, final: l.final, startsWord: l.startsWord, value: v.value, via: v.via, parts: v.parts };
         });
-        return { mode: m, letters: letters, ignored: parsed.ignored, total: total, reduced: reduce && letters.length ? reduceSteps(total) : null };
+        return { mode: m, gadol: g, letters: letters, ignored: parsed.ignored, total: total, reduced: reduce && letters.length ? reduceSteps(total) : null };
     }
 
     return {
-        LETTERS: LETTERS, FINALS: FINALS, MODES: MODES,
+        LETTERS: LETTERS, FINALS: FINALS, GADOL: GADOL, MODES: MODES,
         baseLetter: baseLetter, parse: parse, letterValue: letterValue, reduceSteps: reduceSteps, compute: compute
     };
 });

@@ -2,7 +2,7 @@
 // === GUÉMATRIA (écran de l'Atelier, groupe « Bible et tradition ») ===
 // =========================================================================
 // On tape un mot hébreu : chaque lettre s'affiche avec sa valeur dessous (comme les chiffres romains), puis l'addition. Quatre modes de calcul
-// (standard, katan, milui, atbash) et, en option, la réduction à un chiffre. Les calculs sont dans js/gematriaCore.js (pur, testé) ; les textes
+// (standard, katan, milui, atbash) et, en options, le mispar gadol (lettres finales à 500–900) et la réduction à un chiffre. Les calculs sont dans js/gematriaCore.js (pur, testé) ; les textes
 // sous `tools.gematria_*` de ui/fr.json. Tout ce qui vient de la saisie passe par textContent, jamais par du HTML.
 
 let gematriaMode = 'standard';
@@ -64,7 +64,11 @@ function toolGematriaUpdate() {
     result.classList.add('hidden');
     msg.textContent = '';
     const text = toolEl('tool-gematria-input').value;
-    const calc = GematriaCore.compute(text, gematriaMode, toolEl('tool-gematria-reduce').checked);
+    // Le mispar gadol ne change rien à l'atbash : la case est alors grisée, avec son explication.
+    const gadolBox = toolEl('tool-gematria-gadol');
+    gadolBox.disabled = gematriaMode === 'atbash';
+    toolEl('tool-gematria-gadol-note').textContent = gadolBox.disabled ? t('tools.gematria_gadol_atbash') : (gadolBox.checked ? t('tools.gematria_gadol_help') : '');
+    const calc = GematriaCore.compute(text, gematriaMode, toolEl('tool-gematria-reduce').checked, gadolBox.checked);
     if (!calc.letters.length) {
         msg.textContent = t(text.trim() ? 'tools.gematria_none' : 'tools.gematria_empty');
         return;
