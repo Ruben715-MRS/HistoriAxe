@@ -15032,3 +15032,14 @@ body[data-view-profile="concours"] .league-btn {
 .lex-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .lex-foot > .tool-small { flex-basis: 100%; }
 .lex-chip { min-height: 44px; padding: 6px 12px; font-size: 13px; }
+
+/* Dictionnaire : l'index des 22 lettres (de droite à gauche) et les puces de racines */
+.lex-index { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start; }
+.lex-letter { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 52px; min-height: 52px; padding: 4px 8px; border-radius: 12px; line-height: 1.15; }
+.lex-letter strong { font-size: 22px; }
+.lex-letter small { font-size: 11px; color: var(--muted-text); }
+.lex-letter:disabled { opacity: .4; cursor: default; }
+.lex-roots { gap: 8px; }
+.lex-root-chip { display: inline-flex; flex-direction: column; align-items: center; min-width: 76px; border-radius: 12px; padding: 6px 12px; }
+.lex-root-chip strong { font-size: 20px; }
+.lex-root-chip small { font-size: 11px; color: var(--muted-text); }

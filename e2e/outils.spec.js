@@ -694,6 +694,23 @@ test('dictionnaire français – hébreu : recherche dans les deux sens, famille
     await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(5);
     await expect(page.locator('#tool-lexicon-msg')).toContainText('5 mots');
 
+    // L'index des lettres : 22 boutons ; le shin ouvre ses mots (dans l'ordre alphabétique), puis ses racines.
+    await expect(page.locator('#tool-lexicon-index .lex-letter')).toHaveCount(22);
+    await page.locator('#tool-lexicon-index .lex-letter', { hasText: 'ש' }).click();
+    await expect(page.locator('#tool-lexicon-msg')).toContainText('Mots commençant par');
+    await expect(page.locator('#tool-lexicon-input')).toHaveValue('');
+    await expect(page.locator('#tool-lexicon-list .lex-card').first()).toBeVisible();
+    await page.locator('#tool-lexicon-view-roots').click();
+    await expect(page.locator('#tool-lexicon-view-roots')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-lexicon-msg')).toContainText('Racines commençant par');
+    expect(await page.locator('#tool-lexicon-list .lex-root-chip').count()).toBeGreaterThan(20);
+    // Une racine mène à sa famille ; taper dans la recherche referme l'index.
+    await page.locator('#tool-lexicon-list .lex-root-chip', { hasText: 'שבת' }).click();
+    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(2);
+    await expect(page.locator('#tool-lexicon-view')).toBeHidden();
+    await page.locator('#tool-lexicon-input').fill('מלך');
+    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(5);
+
     // Le bouton « Guématria » ouvre l'outil avec le mot : מלך = 40 + 30 + 20 = 90.
     await page.locator('#tool-lexicon-list .lex-card').first().getByRole('button', { name: /Guématria/ }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-gematria');

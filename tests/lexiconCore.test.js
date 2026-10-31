@@ -113,6 +113,35 @@ test('rien à chercher : tout le dictionnaire ; du texte sans lettre : français
     assert.equal(L.search('123').results.length, 0);
 });
 
+test('l\'index des lettres : 22 lettres, chaque mot et chaque racine y figure une fois', () => {
+    assert.equal(L.ALPHABET.length, 22);
+    const stats = L.initialStats();
+    assert.deepEqual(stats.map(s => s.letter), L.ALPHABET);
+    assert.equal(stats.reduce((a, s) => a + s.words, 0), L.ENTRIES.length, 'chaque mot commence par une lettre');
+    const roots = new Set(L.ENTRIES.filter(e => e.root).map(e => e.rootKey));
+    assert.equal(stats.reduce((a, s) => a + s.roots, 0), roots.size, 'chaque racine commence par une lettre');
+    stats.forEach(s => {
+        assert.equal(L.byInitial(s.letter).length, s.words, s.letter);
+        assert.equal(L.rootsOf(s.letter).length, s.roots, s.letter);
+    });
+});
+
+test('l\'index des lettres : l\'ordre est alphabétique, et les mots commencent bien par la lettre', () => {
+    const alef = L.byInitial('א');
+    assert.ok(alef.length > 50);
+    alef.forEach(e => assert.equal(e.key.charAt(0), 'א', e.strong));
+    for (let i = 1; i < alef.length; i++) assert.ok(alef[i - 1].key <= alef[i].key, 'ordre alphabétique : ' + alef[i].strong);
+    // Avec voyelles ou sans, la lettre est la même ; une forme finale est ramenée à la lettre ordinaire (comme dans la recherche).
+    assert.equal(L.byInitial('אָ').length, alef.length);
+    assert.equal(L.byInitial('ם').length, L.byInitial('מ').length);
+    assert.equal(L.byInitial('x').length, 0);
+    const shin = L.rootsOf('ש');
+    assert.ok(shin.length > 20);
+    shin.forEach(g => { assert.equal(g.root.charAt(0), 'ש'); assert.ok(g.entries.length >= 1); assert.ok(g.entries.every(e => e.root === g.root)); });
+    for (let i = 1; i < shin.length; i++) assert.ok(shin[i - 1].root < shin[i].root, 'racines classées');
+    assert.deepEqual(L.rootsOf('מ').find(g => g.root === 'מלך').entries.map(e => e.strong).sort(), ['H4427', 'H4428', 'H4436', 'H4438', 'H4467']);
+});
+
 test('chaque mot a une valeur en guématria (le mot est bien en lettres hébraïques)', () => {
     assert.equal(G.compute(L.ENTRIES.find(e => e.strong === 'H4428').he, 'standard').total, 40 + 30 + 20);
     L.ENTRIES.forEach(e => assert.ok(G.compute(e.he, 'standard').total > 0, e.strong));
@@ -122,5 +151,6 @@ test('les textes du dictionnaire sont dans ui/fr.json', () => {
     const fr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ui', 'fr.json'), 'utf8')).tools;
     ['lexicon_title', 'lexicon_desc', 'lexicon_intro', 'lexicon_label', 'lexicon_placeholder', 'lexicon_all', 'lexicon_count', 'lexicon_count_one',
         'lexicon_none', 'lexicon_family', 'lexicon_ref', 'lexicon_root', 'lexicon_root_aria', 'lexicon_gematria', 'lexicon_caveat', 'lexicon_occ',
-        'lexicon_occ_one', 'lexicon_more'].forEach(k => assert.ok(fr[k], k));
+        'lexicon_occ_one', 'lexicon_more', 'lexicon_index_aria', 'lexicon_view_aria', 'lexicon_view_words', 'lexicon_view_roots', 'lexicon_n_words',
+        'lexicon_n_words_one', 'lexicon_n_roots', 'lexicon_n_roots_one', 'lexicon_letter_words', 'lexicon_letter_roots'].forEach(k => assert.ok(fr[k], k));
 });

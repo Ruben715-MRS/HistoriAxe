@@ -6,6 +6,7 @@
 //  - En hébreu : sans voyelles ni signes de cantillation, les lettres finales comptant comme les lettres ordinaires. Les préfixes courants
 //    (ו « et », ה « le », ב « dans », ל « pour », כ « comme », מ « de », ש « que ») sont retirés si le mot tel quel ne donne rien : הַמֶּלֶךְ trouve מֶלֶךְ.
 //  - Une racine de trois lettres que le dictionnaire connaît donne toute sa famille de mots.
+//  - L'index des 22 lettres : les mots (ou les racines) qui commencent par une lettre, dans l'ordre alphabétique.
 // Les entrées sont rangées de la plus fréquente à la moins fréquente (js/lexiconData.js) : à score égal, le mot le plus courant passe en premier.
 
 (function (root, factory) {
@@ -107,6 +108,41 @@
         return { kind: 'french', results: scored.slice(0, MAX_RESULTS).map(function (s) { return s.entry; }) };
     }
 
+    // --- L'index des lettres ---------------------------------------------------------------------------------------------------------
+    // Les 22 lettres, dans l'ordre de l'alphabet (les formes finales n'ouvrent jamais un mot).
+    var ALPHABET = 'אבגדהוזחטיכלמנסעפצקרשת'.split('');
+
+    // Pour chaque lettre : combien de mots et combien de racines commencent par elle. [{ letter, words, roots }]
+    function initialStats() {
+        var words = {}, roots = {}, seenRoot = {};
+        ENTRIES.forEach(function (e) {
+            var c = e.key.charAt(0);
+            words[c] = (words[c] || 0) + 1;
+            if (e.rootKey && !seenRoot[e.rootKey]) {
+                seenRoot[e.rootKey] = true;
+                roots[e.rootKey.charAt(0)] = (roots[e.rootKey.charAt(0)] || 0) + 1;
+            }
+        });
+        return ALPHABET.map(function (l) { return { letter: l, words: words[l] || 0, roots: roots[l] || 0 }; });
+    }
+
+    // Les mots qui commencent par une lettre, dans l'ordre alphabétique (à lettres égales, le plus fréquent d'abord).
+    function byInitial(letter) {
+        var l = normalizeHebrew(letter).charAt(0);
+        return ENTRIES.filter(function (e) { return l && e.key.charAt(0) === l; })
+            .sort(function (a, b) { return a.key < b.key ? -1 : a.key > b.key ? 1 : a.id - b.id; });
+    }
+
+    // Les racines qui commencent par une lettre, dans l'ordre alphabétique, avec leurs mots : [{ root, entries }].
+    function rootsOf(letter) {
+        var l = normalizeHebrew(letter).charAt(0);
+        var groups = {};
+        ENTRIES.forEach(function (e) {
+            if (e.rootKey && l && e.rootKey.charAt(0) === l) (groups[e.rootKey] = groups[e.rootKey] || { root: e.root, entries: [] }).entries.push(e);
+        });
+        return Object.keys(groups).sort().map(function (k) { return groups[k]; });
+    }
+
     // La recherche : de l'hébreu si le texte contient une lettre hébraïque, du français sinon. Un texte vide donne tout le dictionnaire.
     function search(text) {
         var s = String(text == null ? '' : text).trim();
@@ -116,6 +152,7 @@
 
     return {
         ENTRIES: ENTRIES, normalizeHebrew: normalizeHebrew, normalizeFrench: normalizeFrench, hasHebrew: hasHebrew,
+        ALPHABET: ALPHABET, initialStats: initialStats, byInitial: byInitial, rootsOf: rootsOf,
         entryById: entryById, family: family, search: search
     };
 });

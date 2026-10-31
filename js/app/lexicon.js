@@ -1,18 +1,78 @@
 // =========================================================================
 // === DICTIONNAIRE FRANÇAIS – HÉBREU BIBLIQUE (écran de l'Atelier, groupe « Bible et tradition ») ===
 // =========================================================================
-// On tape un mot français ou hébreu : les entrées correspondantes s'affichent (mot vocalisé, transcription, catégorie, traductions, verset, racine,
-// valeur en guématria). Un clic sur la racine donne toute sa famille de mots ; un clic sur la valeur ouvre l'outil Guématria avec le mot. Sans
-// saisie, tout le dictionnaire s'affiche, du mot le plus fréquent au moins fréquent, par pages de 40 cartes (un millier de cartes d'un coup serait lourd). La recherche est dans js/lexiconCore.js, les mots dans js/lexiconData.js, les textes sous
-// `tools.lexicon_*` de ui/fr.json. Tout ce qui vient de la saisie passe par textContent, jamais par du HTML.
+// On tape un mot français ou hébreu : les entrées correspondantes s'affichent (mot vocalisé, transcription, catégorie, traductions, verset,
+// fréquence, racine, valeur en guématria). Un clic sur la racine donne toute sa famille de mots ; un clic sur la valeur ouvre l'outil Guématria
+// avec le mot. Sans saisie, tout le dictionnaire s'affiche, du mot le plus fréquent au moins fréquent, par pages de 40 cartes (un millier de
+// cartes d'un coup serait lourd). Au-dessus : l'index des 22 lettres, pour feuilleter les mots ou les racines par initiale.
+// La recherche est dans js/lexiconCore.js, les mots dans js/lexiconData.js, les textes sous `tools.lexicon_*` de ui/fr.json.
+// Tout ce qui vient de la saisie passe par textContent, jamais par du HTML.
 
 const LEXICON_PAGE = 40;
 let lexiconShown = LEXICON_PAGE;
 let lexiconLast = null;
 
+// L'index des lettres : la lettre choisie ('' = aucune) et ce qu'on feuillette, les mots ou les racines.
+let lexiconLetter = '';
+let lexiconView = 'words';
+let lexiconStats = null;
+
 function toolLexiconInit() {
     toolEl('tool-lexicon-input').value = '';
+    lexiconLetter = '';
+    lexiconView = 'words';
     toolLexiconUpdate();
+}
+
+function lexiconNWords(n) { return t(n === 1 ? 'tools.lexicon_n_words_one' : 'tools.lexicon_n_words', { n: n }); }
+function lexiconNRoots(n) { return t(n === 1 ? 'tools.lexicon_n_roots_one' : 'tools.lexicon_n_roots', { n: n }); }
+
+function lexiconLetterName(letter) {
+    const found = GematriaCore.LETTERS.find(l => l.letter === letter);
+    return found ? found.name : '';
+}
+
+// Les 22 boutons, de droite à gauche (l'alef à droite) : la lettre, et dessous combien de mots (ou de racines) elle ouvre.
+function toolLexiconIndexRender() {
+    if (!lexiconStats) lexiconStats = LexiconCore.initialStats();
+    const holder = toolEl('tool-lexicon-index');
+    toolClear(holder);
+    lexiconStats.forEach(stat => {
+        const n = lexiconView === 'roots' ? stat.roots : stat.words;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-history-chip lex-letter';
+        btn.id = 'tool-lexicon-letter-' + stat.letter.charCodeAt(0).toString(16);
+        btn.setAttribute('aria-pressed', stat.letter === lexiconLetter ? 'true' : 'false');
+        btn.setAttribute('aria-label', stat.letter + ' (' + lexiconLetterName(stat.letter) + ') : ' + (lexiconView === 'roots' ? lexiconNRoots(n) : lexiconNWords(n)));
+        btn.disabled = n === 0 && stat.letter !== lexiconLetter;
+        btn.appendChild(lexiconHebrew('strong', stat.letter));
+        const count = document.createElement('small');
+        count.textContent = String(n);
+        btn.appendChild(count);
+        btn.onclick = () => toolLexiconLetter(stat.letter);
+        holder.appendChild(btn);
+    });
+    toolEl('tool-lexicon-view').classList.toggle('hidden', !lexiconLetter);
+    toolEl('tool-lexicon-view-words').setAttribute('aria-pressed', lexiconView === 'words' ? 'true' : 'false');
+    toolEl('tool-lexicon-view-roots').setAttribute('aria-pressed', lexiconView === 'roots' ? 'true' : 'false');
+}
+
+// Un clic sur une lettre l'ouvre ; un second clic la referme (retour à la liste complète). La saisie est vidée : on feuillette, on ne cherche plus.
+function toolLexiconLetter(letter) {
+    lexiconLetter = letter === lexiconLetter ? '' : letter;
+    toolEl('tool-lexicon-input').value = '';
+    lexiconShown = LEXICON_PAGE;
+    lexiconLast = lexiconLetter ? { kind: 'letter', letter: lexiconLetter, results: LexiconCore.byInitial(lexiconLetter) } : LexiconCore.search('');
+    toolLexiconRender();
+    const screen = toolEl('screen-tool-lexicon');
+    if (screen) screen.scrollTop = 0;
+}
+
+function toolLexiconView(view) {
+    lexiconView = view === 'roots' ? 'roots' : 'words';
+    lexiconShown = LEXICON_PAGE;
+    toolLexiconRender();
 }
 
 // (U+2068 / U+2069 isolent le texte hébreu dans une phrase française : sans eux, le « : 4 » qui suit se glisse dans la lecture de droite à gauche.)
@@ -107,6 +167,7 @@ function toolLexiconToGematria(entry) {
 
 function toolLexiconUpdate() {
     lexiconShown = LEXICON_PAGE;
+    lexiconLetter = '';
     lexiconLast = LexiconCore.search(toolEl('tool-lexicon-input').value);
     toolLexiconRender();
 }
@@ -118,7 +179,32 @@ function toolLexiconRender() {
     const list = toolEl('tool-lexicon-list');
     const more = toolEl('tool-lexicon-more');
     toolClear(list);
-    if (found.kind === 'root') {
+    toolLexiconIndexRender();
+    if (found.kind === 'letter' && lexiconView === 'roots') {
+        // Les racines de la lettre : une puce par racine, qui mène à sa famille.
+        const groups = LexiconCore.rootsOf(found.letter);
+        msg.textContent = t('tools.lexicon_letter_roots', { letter: '\u2068' + found.letter + '\u2069', name: lexiconLetterName(found.letter), n: groups.length });
+        const chips = document.createElement('div');
+        chips.className = 'tool-history-chips lex-roots';
+        groups.forEach(group => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'tool-history-chip lex-root-chip';
+            chip.setAttribute('aria-label', t('tools.lexicon_root_aria', { root: group.root }) + ' (' + lexiconNWords(group.entries.length) + ')');
+            chip.appendChild(lexiconHebrew('strong', group.root));
+            const n = document.createElement('small');
+            n.textContent = lexiconNWords(group.entries.length);
+            chip.appendChild(n);
+            chip.onclick = () => toolLexiconSearch(group.root);
+            chips.appendChild(chip);
+        });
+        list.appendChild(chips);
+        more.classList.add('hidden');
+        return;
+    }
+    if (found.kind === 'letter') {
+        msg.textContent = t('tools.lexicon_letter_words', { letter: '\u2068' + found.letter + '\u2069', name: lexiconLetterName(found.letter), n: found.results.length });
+    } else if (found.kind === 'root') {
         msg.textContent = t('tools.lexicon_family', { root: '\u2068' + found.root + '\u2069', n: found.family.length });
     } else if (found.kind === 'all') {
         msg.textContent = t('tools.lexicon_all', { n: found.results.length });
