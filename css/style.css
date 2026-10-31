@@ -15010,3 +15010,13 @@ body[data-view-profile="concours"] .league-btn {
 
 /* « Mini-jeux » à droite de « Continuer » : le libellé ne se coupe pas au tiret sur téléphone. */
 #axes-minigames-btn { white-space: nowrap; }
+
+/* === Guématria (js/app/gematria.js) : les lettres se lisent de droite à gauche, un groupe par mot, la valeur sous chaque lettre === */
+.gem-input { font-size: 20px; text-align: right; }
+.gem-reduce { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: var(--text-dark); cursor: pointer; }
+.gem-reduce input { width: 20px; height: 20px; flex: none; }
+.gem-chips { gap: 14px; }
+.gem-word { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.gem-chip strong { font-size: 24px; line-height: 1.2; }
+.gem-chip .gem-via { font-size: 13px; direction: ltr; unicode-bidi: isolate; }
+.gem-chip .gem-value { font-size: 13px; font-weight: 700; color: var(--text-dark); direction: ltr; }

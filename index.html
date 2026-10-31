@@ -1430,6 +1430,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🕎</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.commandments_title"></strong><small data-i18n="tools.commandments_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('gematria', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true" lang="he">א</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.gematria_title"></strong><small data-i18n="tools.gematria_desc"></small></span>
+            </button>
             </div>
         </section>
         <section class="tools-group" aria-labelledby="tools-group-play">
@@ -2017,6 +2021,28 @@
             </div>
             <div class="tool-history-chips" id="tool-commandments-tabs" role="group" aria-label="Choisir une liste de commandements" data-i18n-attr="aria-label:tools.commandments_tabs_aria"></div>
             <div id="tool-commandments-body" class="cmd-body"></div>
+        </div>
+    </div>
+
+    <div id="screen-tool-gematria" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('gematria')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.gematria_title">Guématria</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.gematria_intro"></p>
+        <div class="tool-panel">
+            <div class="tool-field">
+                <label for="tool-gematria-input" data-i18n="tools.gematria_label">Un mot ou une phrase en hébreu</label>
+                <input type="text" id="tool-gematria-input" class="tool-input gem-input" lang="he" dir="rtl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="שלום" oninput="toolGematriaUpdate()">
+            </div>
+            <div class="tool-history-chips" id="tool-gematria-modes" role="group" aria-label="Mode de calcul" data-i18n-attr="aria-label:tools.gematria_modes_aria"></div>
+            <p class="tool-small" id="tool-gematria-help"></p>
+            <label class="gem-reduce"><input type="checkbox" id="tool-gematria-reduce" onchange="toolGematriaUpdate()"> <span data-i18n="tools.gematria_reduce">Réduire à un seul chiffre</span></label>
+            <p class="tool-msg" id="tool-gematria-msg" role="status"></p>
+            <div class="tool-result hidden" id="tool-gematria-result">
+                <p class="tool-big" id="tool-gematria-big"></p>
+                <div class="tool-chips gem-chips" id="tool-gematria-parts" role="list" dir="rtl"></div>
+                <p class="tool-small" id="tool-gematria-sum"></p>
+                <p class="tool-small" id="tool-gematria-reduced"></p>
+            </div>
         </div>
     </div>
 
@@ -3804,6 +3830,8 @@
     <script src="js/commandments613Data.js"></script>
     <script src="js/commandmentsCore.js"></script>
     <script src="js/app/commandments.js"></script>
+    <script src="js/gematriaCore.js"></script>
+    <script src="js/app/gematria.js"></script>
     <script src="js/app/rewards.js"></script>
     <script src="js/app/clio.js"></script>
     <script src="js/app/streak-card.js"></script>

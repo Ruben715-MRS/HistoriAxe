@@ -12,9 +12,9 @@
 // 'install' recharge tout depuis le réseau. Un pack de langue ou un texte
 // d'UI modifié qui ne s'affiche pas malgré un déploiement réussi est
 // généralement le signe que l'un de ces deux numéros n'a pas été incrémenté.
-const CACHE_VERSION = '1.4.344';
+const CACHE_VERSION = '1.4.345';
 const APP_SHELL_CACHE = `historiaxe-shell-v${CACHE_VERSION}`;
-const DATA_CACHE = 'historiaxe-data-v1.0.171';
+const DATA_CACHE = 'historiaxe-data-v1.0.172';
 
 // Portraits des personnages (assets/portraits/*.jpg, champ `image` des
 // événements). Un cache À PART, et c'est tout l'objet : 'activate' purge tout
@@ -166,6 +166,8 @@ const APP_SHELL_FILES = [
     './js/commandments613Data.js',
     './js/commandmentsCore.js',
     './js/app/commandments.js',
+    './js/gematriaCore.js',
+    './js/app/gematria.js',
     './js/app/rewards.js',
     './js/app/clio.js',
     './js/app/streak-card.js',

@@ -18,15 +18,15 @@ async function ouvrir(page, texte) {
     await page.locator('#screen-tools .arcade-card', { hasText: texte }).click();
 }
 
-test('l\'Atelier s\'ouvre depuis les catégories, range ses dix-huit entrées en six groupes et revient', async ({ page }) => {
+test('l\'Atelier s\'ouvre depuis les catégories, range ses dix-neuf entrées en six groupes et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card')).toHaveCount(18);
+    await expect(page.locator('#screen-tools .arcade-card')).toHaveCount(19);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group')).toHaveCount(6);
     await expect(page.locator('#screen-tools .tools-group .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition', 'Jeux et exploration']);
     await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(4);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(5);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
@@ -664,6 +664,42 @@ test('généalogie biblique, à l\'horizontale : déplier une branche fait défi
         return r.left >= view.left - 1 && r.right <= view.right + 1;
     });
     expect(visible).toBe(true);
+});
+
+test('guématria : les quatre modes, la valeur sous chaque lettre et la réduction', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Guématria' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-gematria');
+    expect(await page.locator('#screen-tool-gematria').innerText()).not.toContain('tools.');
+
+    // Standard : שלום = 300 + 30 + 6 + 40 (le ם final vaut 40).
+    await page.locator('#tool-gematria-input').fill('שלום');
+    await expect(page.locator('#tool-gematria-mode-standard')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gematria-parts .gem-chip')).toHaveCount(4);
+    await expect(page.locator('#tool-gematria-big')).toHaveText('376');
+    await expect(page.locator('#tool-gematria-sum')).toHaveText('300 + 30 + 6 + 40 = 376');
+
+    // Katan : 3 + 3 + 6 + 4.
+    await page.locator('#tool-gematria-mode-katan').click();
+    await expect(page.locator('#tool-gematria-big')).toHaveText('16');
+
+    // Milui : א = אלף = 111.
+    await page.locator('#tool-gematria-input').fill('א');
+    await page.locator('#tool-gematria-mode-milui').click();
+    await expect(page.locator('#tool-gematria-big')).toHaveText('111');
+    await expect(page.locator('#tool-gematria-parts')).toContainText('אלף');
+
+    // Atbash : א prend la valeur de ת.
+    await page.locator('#tool-gematria-mode-atbash').click();
+    await expect(page.locator('#tool-gematria-big')).toHaveText('400');
+
+    // Réduction à un chiffre : 376 → 16 → 7.
+    await page.locator('#tool-gematria-input').fill('שלום');
+    await page.locator('#tool-gematria-mode-standard').click();
+    await page.locator('#tool-gematria-reduce').check();
+    await expect(page.locator('#tool-gematria-big')).toHaveText('7');
+    await expect(page.locator('#tool-gematria-reduced')).toContainText('376 → 16 → 7');
 });
 
 test('textes de référence : navigation entre les sections, par les onglets', async ({ page }) => {
