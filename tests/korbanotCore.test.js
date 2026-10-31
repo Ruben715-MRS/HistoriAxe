@@ -448,7 +448,7 @@ test('l\'outil est branché : écran, carte de l\'Atelier, scripts, cache hors l
     const tools = read('js/app/tools.js');
     assert.match(tools, /korbanot: 'screen-tool-korbanot'/);
     assert.match(tools, /korbanot: toolKorbanotInit/);
-    // La carte vient après « Textes de référence » et avant le dictionnaire.
+    // La carte vient après « Poids et mesures bibliques » et avant « Textes de référence » : du concret (personnes, lieux, mesures, offrandes), puis trois sections littéraires.
     const at = (s) => html.indexOf(s);
-    assert.ok(at("openTool('commandments'") < at("openTool('korbanot'") && at("openTool('korbanot'") < at("openTool('lexicon'"));
+    assert.ok(at("openTool('measures'") < at("openTool('korbanot'") && at("openTool('korbanot'") < at("openTool('commandments'") && at("openTool('commandments'") < at("openTool('lexicon'") && at("openTool('lexicon'") < at("openTool('gematria'"));
 });
