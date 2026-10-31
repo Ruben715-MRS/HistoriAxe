@@ -27,6 +27,8 @@ test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes 
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
     await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(6);
+    // L'ordre : les personnes, les lieux, les mesures, les textes, puis les outils de langue (le dictionnaire avant la guématria, vers laquelle il renvoie).
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Cartes bibliques', 'Poids et mesures bibliques', 'Textes de référence', 'Dictionnaire français – hébreu', 'Guématria']);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
