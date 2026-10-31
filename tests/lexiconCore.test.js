@@ -61,8 +61,9 @@ test('les racines : trois lettres, sans voyelles, et beaucoup de mots en ont une
 });
 
 test('les traductions à vérifier (repérage interne, jamais affiché) : peu nombreuses, et toujours un mot rare', () => {
+    // Les 13 mots rares signalés au départ ont été vérifiés (BDB, HALOT, Strong, TWOT) : il n'en reste aucun. Le repérage demeure possible (colonne « ? »).
     const doubtful = L.ENTRIES.filter(e => e.doubt);
-    assert.ok(doubtful.length >= 5 && doubtful.length <= 40, 'à vérifier : ' + doubtful.length);
+    assert.ok(doubtful.length <= 40, 'à vérifier : ' + doubtful.length);
     doubtful.forEach(e => assert.ok(e.occ <= 40, e.strong + ' : un mot fréquent ne devrait pas être douteux'));
     assert.equal(L.ENTRIES.find(e => e.strong === 'H430').doubt, false);
     // Le repérage sert à la relecture : l'application n'affiche aucune mention « à vérifier ».
@@ -70,6 +71,24 @@ test('les traductions à vérifier (repérage interne, jamais affiché) : peu no
     assert.ok(!/doubt/.test(ui), 'l\'écran ne doit pas afficher le repérage interne');
     const fr = fs.readFileSync(path.join(__dirname, '..', 'ui', 'fr.json'), 'utf8');
     assert.ok(!/à vérifier/i.test(fr.slice(fr.indexOf('"lexicon_title"'), fr.indexOf('"lexicon_title"') + 4000)), 'aucun texte « à vérifier » dans l\'écran du dictionnaire');
+});
+
+test('les 13 mots rares vérifiés : leurs sens principaux et leurs remarques', () => {
+    const by = n => L.ENTRIES.find(e => e.strong === n);
+    // Le sens le plus fréquent d'abord : « midi » avant « fenêtre » (celle-ci n'est qu'en Genèse 6:16).
+    assert.equal(by('H6672').fr[0], 'midi');
+    assert.ok(by('H6672').fr.some(f => /fenêtre/.test(f)));
+    assert.equal(L.search('midi').results[0].strong, 'H6672');
+    // Les deux sens de mots homographes sont gardés.
+    assert.ok(by('H6643').fr.includes('gazelle') && by('H6643').fr.includes('beauté'));
+    assert.ok(by('H2492').fr.includes('rêver') && by('H2492').fr.some(f => /fort/.test(f)));
+    assert.equal(L.search('gazelle').results[0].strong, 'H6643');
+    assert.equal(by('H3715').fr.join(), 'jeune lion');
+    assert.equal(by('H5980').pos, 'préposition');
+    ['H5980', 'H6643', 'H3715', 'H2492', 'H3411', 'H6672', 'H4962', 'H7991', 'H4634', 'H1265', 'H8561', 'H3730', 'H2742'].forEach(n => {
+        assert.ok(by(n).note && by(n).note.length > 30, n + ' : une remarque explique le sens');
+        assert.ok(!by(n).doubt, n + ' : vérifié');
+    });
 });
 
 test('les familles : plusieurs centaines de racines, dont de grandes familles', () => {
