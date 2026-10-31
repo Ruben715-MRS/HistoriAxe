@@ -253,5 +253,17 @@ test('les textes du dictionnaire sont dans ui/fr.json', () => {
         'lexicon_none', 'lexicon_family', 'lexicon_ref', 'lexicon_root', 'lexicon_root_aria', 'lexicon_gematria', 'lexicon_caveat', 'lexicon_occ',
         'lexicon_occ_one', 'lexicon_more', 'lexicon_level_label', 'lexicon_level_all', 'lexicon_level_3', 'lexicon_level_2', 'lexicon_level_1', 'lexicon_level_0', 'lexicon_level_help', 'lexicon_level_help_btn',
         'lexicon_badge_3', 'lexicon_badge_2', 'lexicon_badge_1', 'lexicon_in_torah', 'lexicon_not_in_torah', 'lexicon_index_btn', 'lexicon_index_btn_letter', 'lexicon_index_aria', 'lexicon_view_aria', 'lexicon_view_words', 'lexicon_view_roots', 'lexicon_n_words',
-        'lexicon_n_words_one', 'lexicon_n_roots', 'lexicon_n_roots_one', 'lexicon_letter_words', 'lexicon_letter_roots', 'lexicon_letter_roots_none'].forEach(k => assert.ok(fr[k], k));
+        'lexicon_n_words_one', 'lexicon_n_roots', 'lexicon_n_roots_one', 'lexicon_letter_words', 'lexicon_letter_roots', 'lexicon_letter_roots_none', 'lexicon_form_one', 'lexicon_form_many', 'lexicon_via_form'].forEach(k => assert.ok(fr[k], k));
+});
+
+test('index des formes : un mot tel qu\u2019écrit dans un verset mène à son entrée', () => {
+    const F = require('../js/lexiconForms.js').FORMS;
+    assert.ok(Object.keys(F).length > 1000);
+    assert.ok(strongs(L.search('יאמר')).includes('H559'));
+    assert.ok(L.search('יאמר').formHits.length >= 1);
+    assert.ok(strongs(L.search('ויאמר')).includes('H559'));
+    assert.ok(strongs(L.search('וילכו')).includes('H3212'));
+    assert.ok(strongs(L.search('ראיתי')).includes('H7200'));
+    assert.equal(first('המלך'), 'H4428');
+    assert.equal(L.search('שלום').formHits.length, 0);
 });

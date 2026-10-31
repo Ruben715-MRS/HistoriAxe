@@ -690,6 +690,11 @@ test('dictionnaire français – hébreu : recherche dans les deux sens, famille
     await page.locator('#tool-lexicon-input').fill('המלך');
     await expect(page.locator('#tool-lexicon-list .lex-card').first()).toHaveAttribute('data-strong', 'H4428');
 
+    // Un mot tel qu'il est écrit dans un verset (forme conjuguée) : « et il dit ».
+    await page.locator('#tool-lexicon-input').fill('ויאמר');
+    await expect(page.locator('#tool-lexicon-list .lex-card[data-strong="H559"]')).toContainText('Trouvé par sa forme dans le texte');
+    await expect(page.locator('#tool-lexicon-msg')).toContainText('forme');
+
     // Un clic sur la racine : toute la famille (5 mots).
     await page.locator('#tool-lexicon-list .lex-card').first().getByRole('button', { name: /Voir tous les mots de la racine/ }).click();
     await expect(page.locator('#tool-lexicon-input')).toHaveValue('מלך');

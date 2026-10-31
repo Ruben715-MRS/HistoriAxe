@@ -6,6 +6,9 @@
 //  - En hébreu : sans voyelles ni signes de cantillation, les lettres finales comptant comme les lettres ordinaires. Les préfixes courants
 //    (ו « et », ה « le », ב « dans », ל « pour », כ « comme », מ « de », ש « que ») sont retirés si le mot tel quel ne donne rien : הַמֶּלֶךְ trouve מֶלֶךְ.
 //  - Une racine de trois lettres que le dictionnaire connaît donne toute sa famille de mots.
+//  - Un mot tel qu'on le lit dans un verset (conjugué, au pluriel, avec un suffixe) est retrouvé par l'index des formes (js/lexiconForms.js) : « יאמר » mène à
+//    אָמַר. Les mots trouvés ainsi se reconnaissent (`formHits`) ; ils passent après les mots dont l'écriture est exactement celle qu'on a tapée. On ne cherche pas
+//    les formes quand on tape une racine de trois lettres connue (c'est alors la famille qui s'affiche).
 //  - Les niveaux de fréquence dans la Torah (Genèse à Deutéronome), de 1 à 3, comme les niveaux de renommée des figures : 3 · très fréquent
 //    (100 occurrences ou plus), 2 · courant (20 à 99), 1 · rare (1 à 19) ; 0 pour un mot absent de la Torah (aucune marque). Les seuils sont ici,
 //    et un seul endroit : ils donnent 143 mots au niveau 3 (64 % du texte de la Torah), 378 au niveau 2 et 810 au niveau 1 ; 171 mots sont absents.
@@ -13,9 +16,9 @@
 // Les entrées sont rangées de la plus fréquente à la moins fréquente (js/lexiconData.js) : à score égal, le mot le plus courant passe en premier.
 
 (function (root, factory) {
-    if (typeof module === 'object' && typeof module.exports === 'object') module.exports = factory(require('./lexiconData.js'));
-    else root.LexiconCore = factory(root.LexiconData);
-})(typeof self !== 'undefined' ? self : this, function (Data) {
+    if (typeof module === 'object' && typeof module.exports === 'object') module.exports = factory(require('./lexiconData.js'), require('./lexiconForms.js'));
+    else root.LexiconCore = factory(root.LexiconData, root.LexiconForms);
+})(typeof self !== 'undefined' ? self : this, function (Data, FormsData) {
     'use strict';
 
     var FINALS = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
@@ -71,33 +74,68 @@
         return out;
     }
 
+    // L'index des formes : une écriture (consonnes seules) → les mots du dictionnaire dont elle est une forme, du plus courant au moins courant.
+    // Construit à la première recherche seulement.
+    var formIndexCache = null;
+    function formIndex() {
+        if (formIndexCache) return formIndexCache;
+        formIndexCache = {};
+        var byStrong = {};
+        ENTRIES.forEach(function (e) { byStrong[e.strong] = e; });
+        var forms = (FormsData && FormsData.FORMS) || {};
+        Object.keys(forms).forEach(function (strong) {
+            var entry = byStrong[strong];
+            if (!entry) return;
+            forms[strong].split(' ').forEach(function (f) { (formIndexCache[f] = formIndexCache[f] || []).push(entry); });
+        });
+        Object.keys(formIndexCache).forEach(function (f) { formIndexCache[f].sort(function (a, b) { return a.id - b.id; }); });
+        return formIndexCache;
+    }
+
     function searchHebrew(text) {
         var key = normalizeHebrew(text);
         if (!key) return { kind: 'empty', results: [] };
         // Une racine connue : toute la famille.
         var fam = key.length === 3 ? family(key) : [];
         var rootHit = fam.length > 0;
-        // Le mot tel quel d'abord : s'il existe (ou s'il commence un mot connu), on n'essaie pas de lui retirer un préfixe (« שבת » n'est pas « ש » + « בת »).
-        var scored = [];
-        ENTRIES.forEach(function (e) {
-            if (e.key === key) scored.push({ entry: e, score: 100 });
-            else if (key.length >= 2 && e.key.indexOf(key) === 0) scored.push({ entry: e, score: 50 });
-        });
-        if (!scored.some(function (s) { return s.score === 100; }) && !rootHit) {
-            // Sinon, sans les préfixes (« le roi », « et la parole », « dans la maison ») : seulement un mot entier.
-            prefixVariants(key).slice(1).forEach(function (v, i) {
-                ENTRIES.forEach(function (e) { if (e.key === v) scored.push({ entry: e, score: 80 - i }); });
-            });
+        // Chaque mot garde sa meilleure raison d'être là : { entry, score, form } (`form` : trouvé par une forme du texte, pas par son écriture).
+        var best = {};
+        function offer(entry, score, viaForm) {
+            var current = best[entry.id];
+            if (!current || score > current.score) best[entry.id] = { entry: entry, score: score, form: viaForm };
         }
+        // Le mot tel quel d'abord : l'écriture exacte (100), le début d'un mot connu (50).
+        ENTRIES.forEach(function (e) {
+            if (e.key === key) offer(e, 100, false);
+            else if (key.length >= 2 && e.key.indexOf(key) === 0) offer(e, 50, false);
+        });
+        if (!rootHit) {
+            // Les mots dont c'est une forme du texte (90) : « יאמר » → אָמַר.
+            var index = formIndex();
+            (index[key] || []).forEach(function (e) { offer(e, 90, true); });
+            // Sans les préfixes (« le roi », « et la parole », « dans la maison ») : le mot entier (95), ou une de ses formes (85). Seule l'écriture exacte d'un mot
+            // empêche de couper un préfixe (« שבת » n'est pas « ש » + « בת ») : une forme rare ne doit pas cacher le mot (« המלך » est « le roi », pas « faire régner »).
+            var exact = Object.keys(best).some(function (id) { return best[id].score >= 100; });
+            if (!exact) {
+                var variants = prefixVariants(key).slice(1);
+                var whole = false;       // un mot entier a été trouvé sous l'écriture privée de son préfixe : on n'y ajoute pas des formes lointaines
+                variants.forEach(function (v, i) {
+                    ENTRIES.forEach(function (e) { if (e.key === v) { offer(e, 95 - i, false); whole = true; } });
+                });
+                if (!whole) variants.forEach(function (v, i) { (index[v] || []).forEach(function (e) { offer(e, 85 - i, true); }); });
+            }
+        }
+        var scored = Object.keys(best).map(function (id) { return best[id]; });
         scored.sort(function (a, b) { return b.score - a.score || a.entry.id - b.entry.id; });
-        var results = scored.slice(0, MAX_RESULTS).map(function (s) { return s.entry; });
+        var kept = scored.slice(0, MAX_RESULTS);
+        var results = kept.map(function (s) { return s.entry; });
         if (rootHit) {
             // La famille d'abord, puis les autres résultats éventuels.
             var seen = {};
             fam.forEach(function (e) { seen[e.id] = true; });
             return { kind: 'root', root: fam[0].root, family: fam, results: fam.concat(results.filter(function (e) { return !seen[e.id]; })) };
         }
-        return { kind: 'hebrew', results: results };
+        return { kind: 'hebrew', results: results, formHits: kept.filter(function (s) { return s.form; }).map(function (s) { return s.entry; }) };
     }
 
     function searchFrench(text) {

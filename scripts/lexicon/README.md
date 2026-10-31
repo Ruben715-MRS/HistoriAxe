@@ -55,3 +55,13 @@ Penser à augmenter `CACHE_VERSION` dans `sw.js` (les données sont dans la coqu
 - **Racines** : déduites de l'étymologie de Strong (un verbe « racine primitive » de trois lettres), puis corrigées à la main dans `glosses-fr.tsv`.
   Les rattachements discutés sont signalés par une remarque (et par un `-` quand le lien est trop incertain).
 - **Le Tétragramme** (H3068, H3069) ne se transcrit pas : on donne la lecture traditionnelle (« adonaï », « elohim »).
+
+## Index des formes
+
+`forms.py` produit `js/lexiconForms.js` (formes écrites rencontrées dans le texte pour chaque numéro de Strong, préfixes retirés, les plus fréquentes d'abord) :
+
+```
+python3 -I scripts/lexicon/forms.py /chemin/src /chemin/candidats.tsv scripts/lexicon/glosses-fr.tsv > js/lexiconForms.js
+```
+
+À relancer après toute modification de `glosses-fr.tsv`.

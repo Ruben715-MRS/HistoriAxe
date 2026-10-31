@@ -301,10 +301,22 @@ function toolLexiconRender() {
         msg.textContent = t('tools.lexicon_all', { n: found.results.length });
     } else if (!found.results.length) {
         msg.textContent = t('tools.lexicon_none');
+    } else if (found.formHits && found.formHits.length) {
+        const n = found.formHits.length;
+        msg.textContent = t(n === 1 ? 'tools.lexicon_form_one' : 'tools.lexicon_form_many', { form: '\u2068' + toolEl('tool-lexicon-input').value.trim() + '\u2069', n: n }) + ' ' + lexiconCount(found.results.length);
     } else {
         msg.textContent = lexiconCount(found.results.length);
     }
-    found.results.slice(0, lexiconShown).forEach(entry => list.appendChild(lexiconCard(entry)));
+    found.results.slice(0, lexiconShown).forEach(entry => {
+        const card = lexiconCard(entry);
+        if (found.formHits && found.formHits.indexOf(entry) !== -1) {
+            const tag = document.createElement('p');
+            tag.className = 'tool-small';
+            tag.textContent = t('tools.lexicon_via_form');
+            card.insertBefore(tag, card.querySelector('.lex-foot'));
+        }
+        list.appendChild(card);
+    });
     const left = found.results.length - lexiconShown;
     more.classList.toggle('hidden', left <= 0);
     more.textContent = t('tools.lexicon_more', { n: Math.min(LEXICON_PAGE, Math.max(left, 0)), left: Math.max(left, 0) });
