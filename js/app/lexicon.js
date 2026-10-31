@@ -25,6 +25,7 @@ function toolLexiconInit() {
     lexiconLetter = '';
     lexiconView = 'words';
     lexiconLevel = 'all';
+    toolLexiconLevelHelp(false);
     toolLexiconUpdate();
 }
 
@@ -98,6 +99,14 @@ function toolLexiconLevelsRender() {
         btn.onclick = () => toolLexiconLevel(level);
         holder.appendChild(btn);
     });
+}
+
+// Le bouton « ? » : déplie ou replie la légende des seuils (repliée par défaut, pour laisser la place aux cartes).
+function toolLexiconLevelHelp(open) {
+    const help = toolEl('tool-lexicon-level-help');
+    const show = typeof open === 'boolean' ? open : help.classList.contains('hidden');
+    help.classList.toggle('hidden', !show);
+    toolEl('tool-lexicon-level-help-btn').setAttribute('aria-expanded', show ? 'true' : 'false');
 }
 
 function toolLexiconLevel(level) {

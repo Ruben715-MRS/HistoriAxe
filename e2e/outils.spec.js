@@ -713,6 +713,15 @@ test('dictionnaire français – hébreu : recherche dans les deux sens, famille
     await page.locator('#tool-lexicon-input').fill('מלך');
     await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(5);
 
+    // La légende des niveaux est repliée derrière le bouton « ? » ; un clic la déplie, un second la replie.
+    await expect(page.locator('#tool-lexicon-level-help')).toBeHidden();
+    await expect(page.locator('#tool-lexicon-level-help-btn')).toHaveAttribute('aria-expanded', 'false');
+    await page.locator('#tool-lexicon-level-help-btn').click();
+    await expect(page.locator('#tool-lexicon-level-help')).toBeVisible();
+    await expect(page.locator('#tool-lexicon-level-help')).toContainText('100 occurrences ou plus');
+    await page.locator('#tool-lexicon-level-help-btn').click();
+    await expect(page.locator('#tool-lexicon-level-help')).toBeHidden();
+
     // Le filtre par fréquence dans la Torah : très fréquents (143 mots, pastille à trois points), absents (171 mots, sans pastille).
     await page.locator('#tool-lexicon-input').fill('');
     await page.locator('#tool-lexicon-level-3').click();

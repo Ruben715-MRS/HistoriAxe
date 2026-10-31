@@ -2702,6 +2702,7 @@
     "lexicon_level_2": "Courants",
     "lexicon_level_1": "Rares",
     "lexicon_level_0": "Absents de la Torah",
+    "lexicon_level_help_btn": "Expliquer les niveaux de fréquence",
     "lexicon_level_help": "Dans la Torah (de la Genèse au Deutéronome) : très fréquent = 100 occurrences ou plus ; courant = 20 à 99 ; rare = 1 à 19. Les mots absents de la Torah se trouvent dans les Prophètes et les Écrits.",
     "lexicon_badge_3": "Très fréquent dans la Torah",
     "lexicon_badge_2": "Courant dans la Torah",
