@@ -461,6 +461,13 @@ function profileShortcut(key) {
     closeProfileModal();
     const from = 'screen-categories';
     const go = {
+        favoris: () => openFavorites(),
+        revision: () => showScreen('screen-revision-hub'),
+        resume: () => {
+            const target = resumeTarget();
+            if (!target) { showToast(t('categories.resume_none')); return; }
+            openThemeAt(target.ci, target.si, target.ti);
+        },
         path: () => openPath(),
         shop: () => openShop(from),
         album: () => openAlbum(from),
@@ -473,7 +480,14 @@ function profileShortcut(key) {
 
 function renderProfileModal() {
     const shortcuts = document.getElementById('profile-shortcuts');
-    if (shortcuts) shortcuts.classList.toggle('hidden', ViewProfile.layout(currentViewProfile()).moreInProfile.length === 0);
+    if (shortcuts) {
+        const more = ViewProfile.layout(currentViewProfile()).moreInProfile;
+        shortcuts.classList.toggle('hidden', more.length === 0);
+        // Un bouton par accès retiré de l'accueil avec ce profil ; les autres restent cachés.
+        shortcuts.querySelectorAll('[data-shortcut]').forEach((btn) => {
+            btn.classList.toggle('hidden', more.indexOf(btn.dataset.shortcut) === -1);
+        });
+    }
     const data = gamificationLoad();
     const rankInfo = getRankInfo(data.xp);
     const streakData = streakLoad();

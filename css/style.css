@@ -5220,6 +5220,32 @@ textarea.form-input {
     color: #fff;
 }
 
+/* Le choix du profil d'accueil : quatre cases en rectangle, un profil par coin (haut gauche, haut droit, bas gauche,
+   bas droit). Même habillage que .segmented : la case active est en bleu. */
+.profile-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.profile-choices button {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 14px 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.profile-choices button.active {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: #fff;
+}
+
 .notif-type-row {
     display: flex;
     align-items: center;
@@ -9076,8 +9102,9 @@ input:not([type="range"]), label, select, summary, textarea {
     box-shadow: var(--card-shadow);
 }
 
-/* Profil « Concours » : pas de Ligue sur l'accueil (elle reste dans « Profil et Trophées »). */
-body[data-view-profile="concours"] .league-btn {
+/* Profils « Concours » et « Religieux » : pas de Ligue sur l'accueil (elle reste dans « Profil et Trophées »). */
+body[data-view-profile="concours"] .league-btn,
+body[data-view-profile="religieux"] .league-btn {
     display: none;
 }
 

@@ -14,6 +14,19 @@ function quickAction(id, emoji, label, attrs = '', disabled = false) {
                     </div>`;
 }
 
+// Les outils de « Bible et tradition » en boutons ronds de l'accueil (profil « Religieux », voir js/viewProfileCore.js) :
+// clé = identifiant d'outil de js/app/tools.js ; [emoji, libellé court de repli]. Le libellé court tient sous un rond de
+// 64 px ; le titre complet de l'outil est dans l'infobulle.
+const HOME_TOOL_BUTTONS = {
+    genealogy: ['🌳', 'Généalogie'],
+    biblical: ['📜', 'Cartes'],
+    measures: ['⚖️', 'Mesures'],
+    korbanot: ['🐑', 'Sacrifices'],
+    commandments: ['🕎', 'Textes'],
+    lexicon: ['📖', 'Dictionnaire'],
+    gematria: ['🔢', 'Guématria']
+};
+
 // Notes « Note importante » (sous-catégories, thèmes, axes) : repliées par défaut, le titre sert de bouton.
 function toggleImportantNote(titleBtn) {
     const box = titleBtn.closest('.subcategory-note');
@@ -94,6 +107,12 @@ function initCategories() {
         tools: quickAction('btn-tools', '🛠️', quickLabel('tools.title', 'Atelier')),
         atlas: quickAction('btn-atlas', '🗺️', quickLabel('categories.special_atlas', 'Atlas'))
     };
+    Object.keys(HOME_TOOL_BUTTONS).forEach((tool) => {
+        const [emoji, fallback] = HOME_TOOL_BUTTONS[tool];
+        const full = quickLabel('tools.' + tool + '_title', fallback);
+        quick[tool] = quickAction('btn-tool-' + tool, emoji, quickLabel('viewprofile.qa_' + tool, fallback),
+            `title="${escapeHtml(full)}" aria-label="${escapeHtml(full)}"`);
+    });
     const gridSection = document.createElement('section');
     gridSection.className = 'w-full';
     gridSection.style.marginTop = '24px';
@@ -149,6 +168,11 @@ function initCategories() {
     if (btnArcade) btnArcade.onclick = () => openArcade();
     const btnTools = gridSection.querySelector('#btn-tools');
     if (btnTools) btnTools.onclick = () => openTools();
+    // « Retour » d'un outil ouvert d'ici ramène à l'accueil (toolBack, js/app/tools.js).
+    Object.keys(HOME_TOOL_BUTTONS).forEach((tool) => {
+        const btn = gridSection.querySelector('#btn-tool-' + tool);
+        if (btn) btn.onclick = () => openTool(tool, 'screen-categories');
+    });
     const btnAtlas = gridSection.querySelector('#btn-atlas');
     if (btnAtlas) btnAtlas.onclick = () => { atlasReturnScreen = 'screen-categories'; showScreen('screen-atlas', 'forward'); };
     const btnFav = gridSection.querySelector('#btn-favoris');
@@ -233,9 +257,14 @@ function initCategories() {
     catSection.appendChild(catGrid);
     container.appendChild(catSection);
 
-    ViewProfile.categoryOrder(profile, currentBdd.map((c) => c.nom))
-        .map((i) => ({ cat: currentBdd[i], index: i }))
-        .forEach(({ cat, index }) => {
+    // Catégories entières, et sous-catégories promues au rang de catégorie par le profil (voir ViewProfile.homeEntries).
+    ViewProfile.homeEntries(profile, currentBdd)
+        .map((entry) => {
+            const root = currentBdd[entry.ci];
+            const cat = entry.kind === 'sub' ? resolveSubcategory(root, entry.path) : root;
+            return { cat, index: entry.ci, entry };
+        })
+        .forEach(({ cat, index, entry }) => {
         let bgImg = 'assets/images/cat_culture_generale.webp';
         if (cat.nom.toLowerCase().includes('culture')) bgImg = 'assets/images/cat_culture_generale.webp';
         if (cat.nom.toLowerCase().includes('illustres')) bgImg = 'assets/images/cat_personnages_illustres.webp';
@@ -244,6 +273,8 @@ function initCategories() {
         if (cat.nom.toLowerCase().includes('programmes')) bgImg = 'assets/images/cat_programmes_scolaires.webp';
         if (cat.nom.toLowerCase().includes('capes') || cat.nom.toLowerCase().includes('agrég')) bgImg = 'assets/images/cat_agregation.webp';
         if (cat.isCustomCategory || cat.nom.toLowerCase().includes('personnalisé')) bgImg = 'assets/images/cat_themes_personnalises.webp';
+        if (entry.kind === 'sub') bgImg = 'assets/images/sub_religions_croyances.webp';
+        const cardName = entry.kind === 'sub' ? entry.label : cat.nom;
 
         const card = document.createElement('div');
         card.className = 'relative h-32 md:h-40 rounded-[24px] overflow-hidden group cursor-pointer shadow-executive';
@@ -259,15 +290,17 @@ function initCategories() {
                     <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style="background-image: url('${bgImg}'); background-color: var(--primary-blue, #001a4b); position: absolute; inset: 0;"></div>
                     <div class="category-card-veil"></div>
                     <div class="absolute bottom-0 left-0 p-md w-full" style="position: absolute; bottom: 0; left: 0; padding: 16px;">
-                        <h4 class="font-headline-md text-on-primary" style="color: white; font-weight: 700; font-size: 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">${escapeHtml(cat.nom)}</h4>
+                        <h4 class="font-headline-md text-on-primary" style="color: white; font-weight: 700; font-size: 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">${escapeHtml(cardName)}</h4>
                         <p class="font-label-sm text-primary-fixed-dim mt-xs" style="color: #fff; font-size: 12px; margin-top: 4px; text-shadow: 0 1px 4px rgba(0,0,0,0.7);">${cat.subcategories ? t('themes.subcategories_count', { count: cat.subcategories.length }) : (cat.isCustomCategory ? t('themes.your_themes') : t('themes.select_cta'))}</p>
                     </div>
                 `;
         card.onclick = () => {
             selectedCategoryIndex = index;
-            selectedSubcategoryIndex = cat.subcategories ? [] : null;
+            // Une sous-catégorie promue s'ouvre directement ; « Retour » ramène alors à l'accueil (backFromSubcategories).
+            subcategoryEntryPath = entry.kind === 'sub' ? entry.path.slice() : null;
+            selectedSubcategoryIndex = entry.kind === 'sub' ? entry.path.slice() : (cat.subcategories ? [] : null);
 
-            if (cat.nom === "CAPES & Agrégation" || cat.isCustomCategory) {
+            if (entry.kind === 'category' && (cat.nom === "CAPES & Agrégation" || cat.isCustomCategory)) {
                 showScreen('screen-themes', 'forward');
             } else {
                 showScreen('screen-subcategories', 'forward');
@@ -351,7 +384,7 @@ function initSubcategories() {
 
     // Update Header title style
     const titleEl = document.getElementById('subcategory-screen-title');
-    titleEl.innerText = node.nom;
+    titleEl.innerText = ViewProfile.displayName(currentViewProfile(), node.nom);
     titleEl.style.fontWeight = '700';
     titleEl.style.fontSize = '24px';
     titleEl.style.color = 'var(--text-dark)';
@@ -471,7 +504,7 @@ function initSubcategories() {
                     <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style="background-image: url('${bgImg}'); background-color: var(--primary-blue); position: absolute; inset: 0;"></div>
                     <div class="category-card-veil"></div>
                     <div class="absolute bottom-0 left-0 p-md w-full" style="position: absolute; bottom: 0; left: 0; padding: 16px;">
-                        <h4 class="font-headline-md text-on-primary" style="color: white; font-weight: 700; font-size: 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">${escapeHtml(sub.nom)}</h4>
+                        <h4 class="font-headline-md text-on-primary" style="color: white; font-weight: 700; font-size: 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">${escapeHtml(ViewProfile.displayName(currentViewProfile(), sub.nom))}</h4>
                         <p class="font-label-sm text-primary-fixed-dim mt-xs" style="color: #fff; font-size: 12px; margin-top: 4px; text-shadow: 0 1px 4px rgba(0,0,0,0.7);">${textThemes}</p>
                     </div>
                 `;

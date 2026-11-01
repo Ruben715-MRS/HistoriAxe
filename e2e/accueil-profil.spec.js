@@ -60,3 +60,73 @@ test('profils « Culture générale » et « Scolaire » : « Jeux et exploratio
     await page.locator('#btn-tools').click();
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title', { hasText: 'Jeux et exploration' })).toBeVisible();
 });
+
+test('réglages : quatre profils en rectangle, « Religieux » dans le coin en bas à droite', async ({ page }) => {
+    await page.locator('.settings-btn').click();
+    const boutons = page.locator('#settings-view-profile button');
+    await expect(boutons).toHaveText(['Tout public', 'Scolaire', 'Concours', 'Religieux']);
+    const [hg, hd, bg, bd] = await boutons.evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top }; }));
+    expect(hg.y).toBeCloseTo(hd.y, 0);
+    expect(bg.y).toBeCloseTo(bd.y, 0);
+    expect(bg.y).toBeGreaterThan(hg.y);
+    expect(hd.x).toBeGreaterThan(hg.x);
+    expect(bd.x).toBeGreaterThan(bg.x);
+    expect(bd.x).toBeCloseTo(hd.x, 0);
+});
+
+test('profil « Religieux » : les sept outils de « Bible et tradition » puis l\'Atelier, rien de ludique sur l\'accueil', async ({ page }) => {
+    await choisirProfil(page, 'religieux');
+    const rangee1 = await page.locator('#quick-actions-1 > .quick-action').evaluateAll(els => els.map(e => e.id));
+    const rangee2 = await page.locator('#quick-actions-2 > .quick-action').evaluateAll(els => els.map(e => e.id));
+    expect(rangee1).toEqual(['btn-tool-genealogy', 'btn-tool-biblical', 'btn-tool-measures', 'btn-tool-korbanot']);
+    expect(rangee2).toEqual(['btn-tool-commandments', 'btn-tool-lexicon', 'btn-tool-gematria', 'btn-tools']);
+    for (const id of ['#btn-daily', '#btn-discover', '#btn-arcade', '#btn-atlas', '#btn-path']) await expect(page.locator(id)).toHaveCount(0);
+    await expect(page.locator('.league-btn')).toBeHidden();
+});
+
+test('profil « Religieux » : un outil s\'ouvre depuis l\'accueil et « Retour » ramène à l\'accueil', async ({ page }) => {
+    await choisirProfil(page, 'religieux');
+    await page.locator('#btn-tool-genealogy').click();
+    await expect(page.locator('#screen-tool-genealogy')).toBeVisible();
+    await page.locator('#screen-tool-genealogy .back-btn').click();
+    await expect(page.locator('#screen-categories')).toBeVisible();
+});
+
+test('profil « Religieux » : « Religions et croyances » en premier, CAPES masqué, puis l\'ordre voulu', async ({ page }) => {
+    await choisirProfil(page, 'religieux');
+    const titres = await page.locator('#cat-grid h4').allInnerTexts();
+    expect(titres.slice(0, 5)).toEqual(['Religions et croyances', 'Programmes scolaires', 'Culture générale', 'Histoires nationales', 'Personnages illustres']);
+    expect(titres.join('|')).not.toContain('CAPES');
+});
+
+test('profil « Religieux » : « Religions et croyances » s\'ouvre sur ses sous-catégories, « Retour » ramène à l\'accueil', async ({ page }) => {
+    await choisirProfil(page, 'religieux');
+    await page.locator('#cat-grid h4', { hasText: 'Religions et croyances' }).click();
+    await expect(page.locator('#screen-subcategories')).toBeVisible();
+    await expect(page.locator('#subcategory-screen-title')).toHaveText('Religions et croyances');
+    await page.locator('#screen-subcategories .back-btn').click();
+    await expect(page.locator('#screen-categories')).toBeVisible();
+});
+
+test('profil « Religieux » : l\'Atelier n\'a plus « Bible et tradition » mais garde « Jeux et exploration » en dernier', async ({ page }) => {
+    await choisirProfil(page, 'religieux');
+    await page.locator('#btn-tools').click();
+    const titres = await page.locator('#screen-tools .tools-group:visible .modes-group-title').allInnerTexts();
+    expect(titres.join('|')).not.toContain('BIBLE');
+    expect(titres[titres.length - 1].toLowerCase()).toBe('jeux et exploration');
+});
+
+test('profil « Religieux » : Favoris, Réviser et Reprendre sont dans « Profil et Trophées »', async ({ page }) => {
+    await choisirProfil(page, 'religieux');
+    await page.locator('.profile-btn').click();
+    await expect(page.locator('#profile-shortcuts')).toBeVisible();
+    await expect(page.locator('#profile-shortcuts button:visible')).toHaveCount(9);
+    await page.locator('#profile-shortcuts button', { hasText: 'Réviser' }).click();
+    await expect(page.locator('#screen-revision-hub')).toBeVisible();
+});
+
+test('profil « Concours » : les accès rapides restent les six d\'avant (pas de Favoris ni de Réviser en double)', async ({ page }) => {
+    await choisirProfil(page, 'concours');
+    await page.locator('.profile-btn').click();
+    await expect(page.locator('#profile-shortcuts button:visible')).toHaveCount(6);
+});

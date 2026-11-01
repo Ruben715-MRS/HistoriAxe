@@ -1465,7 +1465,7 @@
             </button>
             </div>
         </section>
-        <section class="tools-group" aria-labelledby="tools-group-bible">
+        <section class="tools-group" data-tools-group="bible" aria-labelledby="tools-group-bible">
             <h3 class="modes-group-title modes-group-static" id="tools-group-bible" data-i18n="tools.group_bible"></h3>
             <div class="arcade-menu">
             <button type="button" class="arcade-card" onclick="openTool('genealogy', 'screen-tools')">
@@ -3392,12 +3392,15 @@
                 <div class="profile-section-title" data-i18n="viewprofile.shortcuts_title">Accès rapide</div>
                 <p class="settings-hint" data-i18n="viewprofile.shortcuts_hint">Ces éléments sont masqués sur l'accueil avec votre profil. Ils restent ici.</p>
                 <div class="profile-shortcuts-grid">
-                    <button type="button" class="btn btn-secondary" onclick="profileShortcut('path')" data-i18n="viewprofile.sc_path">Chemin du temps</button>
-                    <button type="button" class="btn btn-secondary" onclick="profileShortcut('shop')" data-i18n="viewprofile.sc_shop">Pièces et boutique</button>
-                    <button type="button" class="btn btn-secondary" onclick="profileShortcut('album')" data-i18n="viewprofile.sc_album">Album</button>
-                    <button type="button" class="btn btn-secondary" onclick="profileShortcut('friends')" data-i18n="viewprofile.sc_friends">Amis</button>
-                    <button type="button" class="btn btn-secondary" onclick="profileShortcut('team')" data-i18n="viewprofile.sc_team">Équipe</button>
-                    <button type="button" class="btn btn-secondary" onclick="profileShortcut('league')" data-i18n="viewprofile.sc_league">Ligue</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="favoris" onclick="profileShortcut('favoris')" data-i18n="viewprofile.sc_favoris">Favoris</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="revision" onclick="profileShortcut('revision')" data-i18n="viewprofile.sc_revision">Réviser</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="resume" onclick="profileShortcut('resume')" data-i18n="viewprofile.sc_resume">Reprendre</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="path" onclick="profileShortcut('path')" data-i18n="viewprofile.sc_path">Chemin du temps</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="shop" onclick="profileShortcut('shop')" data-i18n="viewprofile.sc_shop">Pièces et boutique</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="album" onclick="profileShortcut('album')" data-i18n="viewprofile.sc_album">Album</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="friends" onclick="profileShortcut('friends')" data-i18n="viewprofile.sc_friends">Amis</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="team" onclick="profileShortcut('team')" data-i18n="viewprofile.sc_team">Équipe</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="league" onclick="profileShortcut('league')" data-i18n="viewprofile.sc_league">Ligue</button>
                 </div>
             </div>
 
@@ -3613,12 +3616,13 @@
 
             <div class="settings-group settings-quick">
                 <div class="settings-label" data-i18n="viewprofile.settings_label">Mon profil d'accueil</div>
-                <div class="segmented" id="settings-view-profile">
-                    <button type="button" data-value="culture" data-i18n="viewprofile.choice_culture">Culture générale</button>
+                <div class="profile-choices" id="settings-view-profile">
+                    <button type="button" data-value="culture" data-i18n="viewprofile.choice_culture">Tout public</button>
                     <button type="button" data-value="scolaire" data-i18n="viewprofile.choice_scolaire">Scolaire</button>
                     <button type="button" data-value="concours" data-i18n="viewprofile.choice_concours">Concours</button>
+                    <button type="button" data-value="religieux" data-i18n="viewprofile.choice_religieux">Religieux</button>
                 </div>
-                <p class="settings-hint" data-i18n="viewprofile.settings_hint">Ce choix change ce qui s'affiche en premier sur l'accueil. Toutes les parties et tous les modes restent accessibles avec chaque profil. Avec « Concours », Défis et Hasard se retrouvent avec « Culture générale ».</p>
+                <p class="settings-hint" data-i18n="viewprofile.settings_hint">Ce choix change ce qui s'affiche en premier sur l'accueil. Toutes les parties et tous les modes restent accessibles avec chaque profil. Avec « Concours » ou « Religieux », Défis et Hasard se retrouvent avec « Tout public ».</p>
             </div>
             <div class="settings-group settings-quick">
                 <div class="settings-label" data-i18n="settings.orientation_label">Orientation de la frise</div>

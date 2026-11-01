@@ -64,3 +64,60 @@ test('atelier : « culture » et « scolaire » masquent « Jeux et exploration 
         assert.ok(ViewProfile.layout(p).row2.indexOf('atlas') !== -1);
     }
 });
+
+test('les quatre profils, dans l\'ordre de la grille des réglages (haut gauche, haut droit, bas gauche, bas droit)', () => {
+    assert.deepEqual(ViewProfile.PROFILES, ['culture', 'scolaire', 'concours', 'religieux']);
+    assert.equal(ViewProfile.normalize('religieux'), 'religieux');
+});
+
+test('« religieux » : les sept outils de « Bible et tradition » puis l\'Atelier, aucun élément de jeu', () => {
+    const l = ViewProfile.layout('religieux');
+    assert.deepEqual(l.row1, ['genealogy', 'biblical', 'measures', 'korbanot']);
+    assert.deepEqual(l.row2, ['commandments', 'lexicon', 'gematria', 'tools']);
+    assert.equal(l.rewardsBar || l.pathCard || l.league || l.greeting, false);
+    for (const jeu of ['daily', 'discover', 'arcade', 'atlas']) {
+        assert.ok(l.row1.concat(l.row2).indexOf(jeu) === -1, jeu + ' ne doit pas être sur l\'accueil religieux');
+    }
+});
+
+test('« religieux » : l\'Atelier masque « Bible et tradition » (sur l\'accueil) mais garde « Jeux et exploration »', () => {
+    assert.deepEqual(ViewProfile.layout('religieux').atelierHidden, ['bible']);
+    for (const p of ['culture', 'scolaire', 'concours']) assert.ok(ViewProfile.layout(p).atelierHidden.indexOf('bible') === -1, p);
+});
+
+test('« religieux » : rien ne disparaît, Favoris, Réviser, Reprendre et le reste sont dans Profil et Trophées', () => {
+    const l = ViewProfile.layout('religieux');
+    for (const item of ['favoris', 'revision', 'resume', 'path', 'shop', 'album', 'friends', 'team', 'league']) {
+        assert.ok(l.moreInProfile.indexOf(item) !== -1, item);
+    }
+});
+
+test('« religieux » : catégories dans l\'ordre voulu, « Religions et croyances » en tête, CAPES masqué', () => {
+    const pack = [
+        { nom: 'Culture générale', subcategories: [{ nom: 'Arts' }, { nom: 'Religions, croyances et mythologies' }] },
+        { nom: 'Personnages illustres', subcategories: [] },
+        { nom: 'Histoires nationales', subcategories: [] },
+        { nom: 'Programmes scolaires', subcategories: [] },
+        { nom: 'CAPES & Agrégation', subcategories: [] },
+        { nom: '🎨 Mes thèmes personnalisés', isCustomCategory: true, themes: [] }
+    ];
+    const entries = ViewProfile.homeEntries('religieux', pack);
+    const noms = entries.map((e) => e.kind === 'sub' ? e.label : pack[e.ci].nom);
+    assert.deepEqual(noms, ['Religions et croyances', 'Programmes scolaires', 'Culture générale', 'Histoires nationales', 'Personnages illustres', '🎨 Mes thèmes personnalisés']);
+    assert.deepEqual(entries[0], { kind: 'sub', ci: 0, path: [1], label: 'Religions et croyances' });
+});
+
+test('les autres profils : mêmes catégories qu\'avant, aucune masquée ni promue', () => {
+    const pack = [{ nom: 'Culture générale', subcategories: [] }, { nom: 'Personnages illustres' }, { nom: 'Programmes scolaires' }, { nom: 'CAPES & Agrégation' }];
+    for (const p of ['culture', 'scolaire', 'concours']) {
+        const entries = ViewProfile.homeEntries(p, pack);
+        assert.ok(entries.every((e) => e.kind === 'category'), p);
+        assert.deepEqual(entries.map((e) => e.ci), ViewProfile.categoryOrder(p, pack.map((c) => c.nom)), p);
+    }
+});
+
+test('« Religions, croyances et mythologies » ne s\'appelle « Religions et croyances » que pour le profil religieux', () => {
+    assert.equal(ViewProfile.displayName('religieux', 'Religions, croyances et mythologies'), 'Religions et croyances');
+    assert.equal(ViewProfile.displayName('culture', 'Religions, croyances et mythologies'), 'Religions, croyances et mythologies');
+    assert.equal(ViewProfile.displayName('religieux', 'Autre'), 'Autre');
+});
