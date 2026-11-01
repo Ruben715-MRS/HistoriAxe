@@ -1,7 +1,7 @@
 {
   "_meta": {
     "titre": "Ce jour-là dans l'histoire",
-    "etat": "61 jours sur 366 rédigés, 4 faits par jour, dates vérifiées sur les pages Wikipédia de chaque jour ; à relire par un enseignant",
+    "etat": "92 jours sur 366 rédigés, 4 faits par jour, dates vérifiées sur les pages Wikipédia de chaque jour ; à relire par un enseignant",
     "relecture": "À relire par un enseignant avant publication",
     "regles": "Une entrée par fait, date exacte (jour, mois, année). Avant le 15 octobre 1582, style « julien ». Au plus une entrée « phare » par jour. Les dates incertaines ne sont pas publiées."
   },
@@ -1876,6 +1876,965 @@
         "titre": "Assassinat d'Olof Palme",
         "explication": "Le Premier ministre suédois Olof Palme est assassiné dans une rue de Stockholm. Le meurtre restera longtemps sans coupable identifié.",
         "wikipedia": "https://fr.wikipedia.org/wiki/Su%C3%A8de"
+      }
+    ],
+    "03-01": [
+      {
+        "annee": 1896,
+        "style": "gregorien",
+        "titre": "Victoire d'Adoua",
+        "explication": "À Adoua, en Éthiopie, l'armée de Ménélik II écrase l'armée italienne : c'est une victoire majeure d'une armée africaine sur une puissance coloniale européenne.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_d'Adoua",
+        "phare": true
+      },
+      {
+        "annee": 1562,
+        "style": "julien",
+        "titre": "Massacre de Wassy",
+        "explication": "À Wassy, une quatre-vingtaine de huguenots sont tués par les hommes du duc de Guise. Le massacre déclenche les guerres de Religion en France.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/massacre_de_Wassy"
+      },
+      {
+        "annee": 1981,
+        "style": "gregorien",
+        "titre": "Grève de la faim de Bobby Sands",
+        "explication": "À la prison de Maze, en Irlande du Nord, Bobby Sands entame une grève de la faim : il mourra après soixante-six jours.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Maze_(prison)"
+      },
+      {
+        "annee": 1811,
+        "style": "gregorien",
+        "titre": "Massacre des mamelouks au Caire",
+        "explication": "Au Caire, Méhémet Ali fait massacrer les mamelouks, rivaux qui contrôlent encore l'Égypte : il consolide son pouvoir.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/M%C3%A9h%C3%A9met_Ali"
+      }
+    ],
+    "03-02": [
+      {
+        "annee": 1956,
+        "style": "gregorien",
+        "titre": "Indépendance du Maroc",
+        "explication": "Le Maroc proclame son indépendance, après la fin du protectorat français.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Maroc",
+        "phare": true
+      },
+      {
+        "annee": 1962,
+        "style": "gregorien",
+        "titre": "Coup d'État de Ne Win en Birmanie",
+        "explication": "Le général Ne Win renverse le Premier ministre U Nu et instaure en Birmanie un régime militaire qui durera des décennies.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Ne_Win"
+      },
+      {
+        "annee": 1917,
+        "style": "gregorien",
+        "titre": "Citoyenneté américaine pour les Portoricains",
+        "explication": "Une loi américaine fait des Portoricains des citoyens des États-Unis.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Porto_Rico"
+      },
+      {
+        "annee": 1476,
+        "style": "julien",
+        "titre": "Bataille de Grandson",
+        "explication": "À Grandson, les Suisses battent les troupes de Charles le Téméraire, premier revers de l'armée bourguignonne dans les guerres de Bourgogne.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Grandson"
+      }
+    ],
+    "03-03": [
+      {
+        "annee": 1861,
+        "style": "gregorien",
+        "titre": "Abolition du servage en Russie",
+        "explication": "En Russie, le tsar Alexandre II proclame l'abolition du servage : des millions de paysans deviennent libres, mais sans terres suffisantes.",
+        "phare": true
+      },
+      {
+        "annee": 1918,
+        "style": "gregorien",
+        "titre": "Traité de Brest-Litovsk",
+        "explication": "La Russie soviétique signe le traité de Brest-Litovsk avec l'Allemagne : elle quitte la guerre, au prix de larges cessions territoriales.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/trait%C3%A9_de_Brest-Litovsk_(Empires_centraux-Russie)"
+      },
+      {
+        "annee": 1707,
+        "style": "gregorien",
+        "titre": "Mort d'Aurangzeb",
+        "explication": "Aurangzeb, dernier grand moghol, meurt : le déclin de l'empire moghol s'accélère.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Aurangzeb"
+      },
+      {
+        "annee": 1924,
+        "style": "gregorien",
+        "titre": "Abolition du califat",
+        "explication": "Mustafa Kemal Atatürk abolit le califat ottoman et sépare le pouvoir religieux du pouvoir politique.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Mustafa_Kemal_Atat%C3%BCrk"
+      }
+    ],
+    "03-04": [
+      {
+        "annee": 1789,
+        "style": "gregorien",
+        "titre": "Première session du Congrès américain",
+        "explication": "Le premier Congrès des États-Unis tient sa première session sous la nouvelle Constitution, qui entre en vigueur.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Congr%C3%A8s_des_%C3%89tats-Unis",
+        "phare": true
+      },
+      {
+        "annee": 1960,
+        "style": "gregorien",
+        "titre": "Explosion de La Coubre à La Havane",
+        "explication": "À La Havane, l'explosion du cargo français La Coubre fait des dizaines de morts sur les quais. Le régime cubain l'attribue à un sabotage.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Explosion_de_la_Coubre"
+      },
+      {
+        "annee": 1980,
+        "style": "gregorien",
+        "titre": "Élection de Robert Mugabe au Zimbabwe",
+        "explication": "Au Zimbabwe, Robert Mugabe remporte les premières élections après l'indépendance, et dominera le pays pendant près de quatre décennies.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Zimbabwe"
+      },
+      {
+        "annee": 1665,
+        "style": "gregorien",
+        "titre": "Deuxième guerre anglo-néerlandaise",
+        "explication": "Commence la deuxième guerre anglo-néerlandaise, rivalité commerciale et maritime entre Londres et Amsterdam.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/deuxi%C3%A8me_guerre_anglo-n%C3%A9erlandaise"
+      }
+    ],
+    "03-05": [
+      {
+        "annee": 1946,
+        "style": "gregorien",
+        "titre": "Discours de Fulton",
+        "explication": "À Fulton, dans le Missouri, Churchill prononce le discours du « rideau de fer », qui popularise l'expression de la guerre froide.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/discours_de_Fulton",
+        "phare": true
+      },
+      {
+        "annee": 1931,
+        "style": "gregorien",
+        "titre": "Pacte Gandhi-Irwin",
+        "explication": "Gandhi et le vice-roi Irwin signent un pacte : la désobéissance civile est suspendue, et Gandhi participe à une conférence à Londres.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/pacte_Gandhi-Irwin"
+      },
+      {
+        "annee": 1770,
+        "style": "gregorien",
+        "titre": "Massacre de Boston",
+        "explication": "À Boston, des soldats britanniques tirent sur une foule de manifestants et tuent cinq colons. L'incident alimente la révolte américaine.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/massacre_de_Boston"
+      },
+      {
+        "annee": 1998,
+        "style": "gregorien",
+        "titre": "Mort d'Adem Jashari",
+        "explication": "Adem Jashari, chef de l'UÇK, est tué lors d'une opération serbe. Sa mort est considérée comme le début de la guerre du Kosovo.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Adem_Jashari"
+      }
+    ],
+    "03-06": [
+      {
+        "annee": 1953,
+        "style": "gregorien",
+        "titre": "Malenkov succède à Staline",
+        "explication": "Gueorgui Malenkov succède à Staline à la tête du gouvernement soviétique, quelques heures après la mort du dictateur.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Gueorgui_Malenkov",
+        "phare": true
+      },
+      {
+        "annee": 1848,
+        "style": "gregorien",
+        "titre": "Troubles de la révolution de Mars à Berlin",
+        "explication": "À Berlin éclatent les premiers troubles de la révolution de Mars, vague de contestation qui touche les États allemands en 1848.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/r%C3%A9volution_de_Mars"
+      },
+      {
+        "annee": 1980,
+        "style": "gregorien",
+        "titre": "Marguerite Yourcenar à l'Académie française",
+        "explication": "Marguerite Yourcenar devient la première femme élue à l'Académie française.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Marguerite_Yourcenar"
+      },
+      {
+        "annee": 2013,
+        "style": "gregorien",
+        "titre": "Prise de Raqqa par les rebelles",
+        "explication": "Les rebelles syriens prennent Raqqa, première capitale provinciale tombée aux mains de l'opposition.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Bataille_de_Raqqa_(2013)"
+      }
+    ],
+    "03-07": [
+      {
+        "annee": 1936,
+        "style": "gregorien",
+        "titre": "Remilitarisation de la Rhénanie",
+        "explication": "Hitler fait réoccuper la Rhénanie par la Wehrmacht, en violation du traité de Versailles et des accords de Locarno.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Adolf_Hitler",
+        "phare": true
+      },
+      {
+        "annee": 1799,
+        "style": "gregorien",
+        "titre": "Prise de Jaffa",
+        "explication": "Le général Bonaparte prend Jaffa, en Palestine. Après la prise de la ville, de nombreux prisonniers sont exécutés.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Si%C3%A8ge_de_Jaffa"
+      },
+      {
+        "annee": 1965,
+        "style": "gregorien",
+        "titre": "Marche de Selma",
+        "explication": "À Selma, en Alabama, la marche pour le droit de vote est violemment réprimée, puis reprise jusqu'à Montgomery.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Marches_de_Selma_%C3%A0_Montgomery"
+      },
+      {
+        "annee": 1966,
+        "style": "gregorien",
+        "titre": "Retrait de la France du commandement de l'OTAN",
+        "explication": "Charles de Gaulle annonce le retrait de la France du commandement intégré de l'OTAN.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Charles_de_Gaulle"
+      }
+    ],
+    "03-08": [
+      {
+        "annee": 1702,
+        "style": "gregorien",
+        "titre": "Avènement de la reine Anne",
+        "explication": "Anne devient reine de Grande-Bretagne, d'Écosse et d'Irlande. Son règne est marqué par l'union de l'Angleterre et de l'Écosse.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Anne_(reine_de_Grande-Bretagne)",
+        "phare": true
+      },
+      {
+        "annee": 1782,
+        "style": "gregorien",
+        "titre": "Massacre de Gnadenhütten",
+        "explication": "Des miliciens américains massacrent quatre-vingt-seize Amérindiens délawares, convertis au christianisme, à Gnadenhütten.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/massacre_de_Gnadenh%C3%BCtten"
+      },
+      {
+        "annee": 1801,
+        "style": "gregorien",
+        "titre": "Bataille d'Aboukir",
+        "explication": "Pendant la campagne d'Égypte, Ralph Abercromby remporte la bataille d'Aboukir, qui affaiblit l'armée française.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Ralph_Abercromby"
+      },
+      {
+        "annee": 1868,
+        "style": "gregorien",
+        "titre": "Incident de Sakai",
+        "explication": "À Sakai, près d'Osaka, des marins français sont tués par des soldats japonais, pendant la transition vers l'ère Meiji.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/incident_de_Sakai"
+      }
+    ],
+    "03-09": [
+      {
+        "annee": 1762,
+        "style": "gregorien",
+        "titre": "Exécution de Jean Calas",
+        "explication": "À Toulouse, Jean Calas, protestant accusé à tort d'avoir tué son fils, est exécuté. L'affaire nourrira la campagne de Voltaire contre le fanatisme.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Affaire_Calas",
+        "phare": true
+      },
+      {
+        "annee": 1500,
+        "style": "julien",
+        "titre": "Départ de Cabral",
+        "explication": "Pedro Álvares Cabral quitte le Portugal à la tête d'une flotte vers les Indes ; elle touchera le Brésil en avril 1500.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Pedro_%C3%81lvares_Cabral"
+      },
+      {
+        "annee": 1945,
+        "style": "gregorien",
+        "titre": "Coup de force japonais en Indochine",
+        "explication": "Le Japon réalise un coup de force en Indochine française et renverse l'administration coloniale française.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/empire_du_Japon"
+      },
+      {
+        "annee": 1974,
+        "style": "gregorien",
+        "titre": "Reddition de Hirō Onoda",
+        "explication": "Hirō Onoda, officier japonais resté près de trente ans dans la jungle philippine, se rend après avoir refusé de croire à la fin de la guerre.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Hir%C5%8D_Onoda"
+      }
+    ],
+    "03-10": [
+      {
+        "annee": 1959,
+        "style": "gregorien",
+        "titre": "Soulèvement de Lhassa",
+        "explication": "À Lhassa, un soulèvement contre l'occupation chinoise éclate. Il est écrasé, et le dalaï-lama s'enfuit en Inde.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Tibet",
+        "phare": true
+      },
+      {
+        "annee": 1906,
+        "style": "gregorien",
+        "titre": "Catastrophe de Courrières",
+        "explication": "Dans la mine de Courrières, dans le Pas-de-Calais, un coup de grisou fait plus d'un millier de morts : c'est la plus grande catastrophe minière d'Europe.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Catastrophe_de_Courri%C3%A8res"
+      },
+      {
+        "annee": 1919,
+        "style": "gregorien",
+        "titre": "Émeutes nationalistes en Égypte",
+        "explication": "En Égypte, des émeutes nationalistes éclatent après la déportation de Saad Zaghloul : c'est le début de la révolution de 1919.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/%C3%89gypte"
+      },
+      {
+        "annee": 1975,
+        "style": "gregorien",
+        "titre": "Offensive sur Buôn Ma Thuột",
+        "explication": "Les Nord-Vietnamiens s'emparent de la plus grande partie de Buôn Ma Thuột, dans les hauts plateaux : c'est le début de l'offensive finale.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Bu%C3%B4n_Ma_Thu%E1%BB%99t"
+      }
+    ],
+    "03-11": [
+      {
+        "annee": 1985,
+        "style": "gregorien",
+        "titre": "Gorbatchev secrétaire général",
+        "explication": "Mikhaïl Gorbatchev est élu secrétaire général du Parti communiste de l'Union soviétique et lance la perestroïka.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Mikha%C3%AFl_Gorbatchev",
+        "phare": true
+      },
+      {
+        "annee": 1941,
+        "style": "gregorien",
+        "titre": "Loi du prêt-bail",
+        "explication": "Les États-Unis adoptent la loi du prêt-bail, qui permet de fournir armes et matériel aux Alliés sans paiement immédiat.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Lend-Lease"
+      },
+      {
+        "annee": 1879,
+        "style": "gregorien",
+        "titre": "Fin du royaume de Ryūkyū",
+        "explication": "Le roi Shō Tai abdique, mettant fin au royaume de Ryūkyū, intégré au Japon.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Sh%C5%8D_Tai"
+      },
+      {
+        "annee": 1938,
+        "style": "gregorien",
+        "titre": "Démission de Schuschnigg",
+        "explication": "Sous la pression de Hitler, le chancelier autrichien Kurt Schuschnigg démissionne. L'Anschluss suit dans les jours qui viennent.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Kurt_Schuschnigg"
+      }
+    ],
+    "03-12": [
+      {
+        "annee": 1930,
+        "style": "gregorien",
+        "titre": "Marche du sel de Gandhi",
+        "explication": "Gandhi entame la marche du sel vers la côte, pour protester contre le monopole britannique sur le sel. Elle lance la désobéissance civile de masse en Inde.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Marche_du_sel",
+        "phare": true
+      },
+      {
+        "annee": 1947,
+        "style": "gregorien",
+        "titre": "Doctrine Truman",
+        "explication": "Devant le Congrès, Harry Truman présente la doctrine qui promet l'aide américaine aux pays menacés par le communisme. Elle fonde l'engagement américain dans la guerre froide.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Harry_S._Truman"
+      },
+      {
+        "annee": 1968,
+        "style": "gregorien",
+        "titre": "Indépendance de l'île Maurice",
+        "explication": "L'île Maurice accède à l'indépendance, après la période britannique.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Histoire_de_Maurice"
+      },
+      {
+        "annee": 1971,
+        "style": "gregorien",
+        "titre": "Coup d'État militaire en Turquie",
+        "explication": "L'armée turque adresse un mémorandum au gouvernement, qui doit démissionner : le pays entre dans une période de troubles.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Coup_d'%C3%89tat_de_1971_en_Turquie"
+      }
+    ],
+    "03-13": [
+      {
+        "annee": 624,
+        "style": "julien",
+        "titre": "Bataille de Badr",
+        "explication": "À Badr, Mahomet et ses partisans remportent leur première grande victoire militaire contre les Mecquois. Date du calendrier julien, alors en usage.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Badr"
+      },
+      {
+        "annee": 1954,
+        "style": "gregorien",
+        "titre": "Début de la bataille de Diên Biên Phu",
+        "explication": "Commence la bataille de Diên Biên Phu. Après plusieurs semaines de combats, la garnison française encerclée capitulera en mai 1954.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Bataille_de_Di%C3%AAn_Bi%C3%AAn_Phu",
+        "phare": true
+      },
+      {
+        "annee": 1634,
+        "style": "gregorien",
+        "titre": "Première séance de l'Académie française",
+        "explication": "Première séance de l'Académie française, fondée sous l'impulsion de Richelieu pour fixer la langue française.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Acad%C3%A9mie_fran%C3%A7aise"
+      },
+      {
+        "annee": 1781,
+        "style": "gregorien",
+        "titre": "Découverte d'Uranus",
+        "explication": "William Herschel découvre Uranus, première planète découverte à l'aide d'un télescope.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Uranus_(plan%C3%A8te)"
+      }
+    ],
+    "03-14": [
+      {
+        "annee": 1369,
+        "style": "julien",
+        "titre": "Bataille de Montiel",
+        "explication": "À Montiel, Bertrand du Guesclin bat Pierre le Cruel et aide son demi-frère Henri de Trastamare à conquérir le trône de Castille.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Bertrand_du_Guesclin"
+      },
+      {
+        "annee": 1590,
+        "style": "gregorien",
+        "titre": "Bataille d'Ivry",
+        "explication": "À Ivry, Henri IV bat l'armée de la Ligue catholique. La victoire ouvre la voie à sa conquête du royaume.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_d'Ivry"
+      },
+      {
+        "annee": 1916,
+        "style": "gregorien",
+        "titre": "Expédition punitive contre Pancho Villa",
+        "explication": "Les États-Unis lancent une expédition punitive contre Pancho Villa, qui a attaqué la ville américaine de Columbus, au Nouveau-Mexique.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/exp%C3%A9dition_punitive_contre_Pancho_Villa"
+      },
+      {
+        "annee": 2005,
+        "style": "gregorien",
+        "titre": "Manifestation de Beyrouth",
+        "explication": "Plus d'un million de personnes manifestent à Beyrouth contre la présence syrienne, après l'assassinat de Rafiq Hariri.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Liban",
+        "phare": true
+      }
+    ],
+    "03-15": [
+      {
+        "annee": 1917,
+        "style": "gregorien",
+        "titre": "Abdication de Nicolas II",
+        "explication": "À Pskov, le tsar Nicolas II abdique, sous la pression de ses généraux. C'est la fin de la monarchie russe.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Pskov",
+        "phare": true
+      },
+      {
+        "annee": 1493,
+        "style": "julien",
+        "titre": "Retour de Christophe Colomb à Palos",
+        "explication": "Christophe Colomb, de retour du Nouveau Monde, arrive à Palos : son premier voyage est achevé.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Christophe_Colomb"
+      },
+      {
+        "annee": 1848,
+        "style": "gregorien",
+        "titre": "Début de la révolution hongroise",
+        "explication": "Commence la révolution hongroise de 1848, qui réclame l'autonomie de la Hongrie au sein de l'Empire d'Autriche.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9volution_hongroise_de_1848"
+      },
+      {
+        "annee": 1922,
+        "style": "gregorien",
+        "titre": "Fouad devient roi d'Égypte",
+        "explication": "Fouad change son titre de sultan pour celui de roi d'Égypte : le pays accède à une indépendance nominale.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Fouad_Ier"
+      }
+    ],
+    "03-16": [
+      {
+        "annee": 1968,
+        "style": "gregorien",
+        "titre": "Massacre de Mỹ Lai",
+        "explication": "À Mỹ Lai, au Sud-Viêt Nam, des soldats américains massacrent des centaines de civils désarmés, pour la plupart des femmes, des enfants et des vieillards.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/massacre_de_M%E1%BB%B9_Lai",
+        "phare": true
+      },
+      {
+        "annee": -597,
+        "style": "julien",
+        "titre": "Prise de Jérusalem par Nabuchodonosor",
+        "explication": "Le roi babylonien Nabuchodonosor prend Jérusalem et déporte une partie de ses habitants : c'est le premier exil de Juda à Babylone.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/J%C3%A9rusalem"
+      },
+      {
+        "annee": 1871,
+        "style": "gregorien",
+        "titre": "Révolte des Mokrani",
+        "explication": "En Kabylie, la révolte des Mokrani éclate contre la colonisation française. Elle sera écrasée dans l'année.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/r%C3%A9volte_des_Mokrani"
+      },
+      {
+        "annee": 1802,
+        "style": "gregorien",
+        "titre": "Fondation de West Point",
+        "explication": "Le Congrès américain fonde l'Académie militaire de West Point, qui deviendra la plus ancienne école militaire des États-Unis.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Acad%C3%A9mie_militaire_de_West_Point"
+      }
+    ],
+    "03-17": [
+      {
+        "annee": 1861,
+        "style": "gregorien",
+        "titre": "Proclamation du royaume d'Italie",
+        "explication": "À Turin, le royaume d'Italie est proclamé, avec Victor-Emmanuel II pour premier roi, un an après l'expédition des Mille.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Proclamation_du_royaume_d'Italie",
+        "phare": true
+      },
+      {
+        "annee": 180,
+        "style": "julien",
+        "titre": "Mort de Marc Aurèle",
+        "explication": "L'empereur Marc Aurèle meurt de la peste, pendant les guerres sur le Danube. Son fils Commode lui succède.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Marc_Aur%C3%A8le"
+      },
+      {
+        "annee": 1992,
+        "style": "gregorien",
+        "titre": "Référendum sur la fin de l'apartheid",
+        "explication": "En Afrique du Sud, les Blancs votent par référendum en faveur de la réforme de l'apartheid : une étape vers les élections multiraciales de 1994.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/r%C3%A9f%C3%A9rendum_sur_la_fin_de_l'apartheid"
+      },
+      {
+        "annee": 1966,
+        "style": "gregorien",
+        "titre": "Retour mouvementé de Gemini 8",
+        "explication": "La capsule Gemini 8, pilotée par Neil Armstrong, revient sur Terre après une panne sérieuse en orbite.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Gemini_8"
+      }
+    ],
+    "03-18": [
+      {
+        "annee": 1871,
+        "style": "gregorien",
+        "titre": "Soulèvement du 18 mars",
+        "explication": "Le soulèvement du 18 mars 1871 commence à Paris : la garde nationale refuse de rendre ses canons, et le pouvoir passe à la Commune.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Soul%C3%A8vement_du_18_mars_1871",
+        "phare": true
+      },
+      {
+        "annee": 1314,
+        "style": "julien",
+        "titre": "Supplice de Jacques de Molay",
+        "explication": "Jacques de Molay, dernier grand maître des Templiers, est brûlé vif à Paris après le procès de son ordre.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Jacques_de_Molay"
+      },
+      {
+        "annee": 1962,
+        "style": "gregorien",
+        "titre": "Accords d'Évian",
+        "explication": "Les accords d'Évian sont signés : ils mettent fin à la guerre d'Algérie et ouvrent la voie à l'indépendance de l'Algérie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/accords_d'%C3%89vian"
+      },
+      {
+        "annee": 1965,
+        "style": "gregorien",
+        "titre": "Première sortie dans l'espace",
+        "explication": "Alexeï Leonov devient le premier homme à effectuer une sortie dans l'espace, depuis le vaisseau Voskhod 2.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Alexe%C3%AF_Leonov"
+      }
+    ],
+    "03-19": [
+      {
+        "annee": 1279,
+        "style": "julien",
+        "titre": "Bataille de Yamen",
+        "explication": "À Yamen, la flotte mongole de la dynastie Yuan écrase les dernières forces Song : la Chine passe sous domination mongole.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/dynastie_Yuan",
+        "phare": true
+      },
+      {
+        "annee": 1853,
+        "style": "gregorien",
+        "titre": "Prise de Nankin par les Taiping",
+        "explication": "Nankin tombe aux mains des Taiping, qui en font leur capitale : le « royaume céleste » y est fondé.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9volte_des_Taiping"
+      },
+      {
+        "annee": 1920,
+        "style": "gregorien",
+        "titre": "Rejet du traité de Versailles par le Sénat",
+        "explication": "Le Sénat américain rejette le traité de Versailles : les États-Unis ne rejoindront pas la Société des Nations.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/trait%C3%A9_de_Versailles"
+      },
+      {
+        "annee": 2000,
+        "style": "gregorien",
+        "titre": "Élection d'Abdoulaye Wade au Sénégal",
+        "explication": "Abdoulaye Wade est élu président du Sénégal, mettant fin à la domination du Parti socialiste.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Abdoulaye_Wade"
+      }
+    ],
+    "03-20": [
+      {
+        "annee": 1602,
+        "style": "gregorien",
+        "titre": "Fondation de la VOC",
+        "explication": "Les États généraux des Provinces-Unies fondent la Compagnie néerlandaise des Indes orientales, dotée d'un monopole sur le commerce avec l'Asie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Compagnie_n%C3%A9erlandaise_des_Indes_orientales",
+        "phare": true
+      },
+      {
+        "annee": 1739,
+        "style": "gregorien",
+        "titre": "Prise de Delhi par Nader Chah",
+        "explication": "Nader Chah prend Delhi et la fait piller : les richesses de l'empire moghol sont emportées en Perse.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Nader_Chah"
+      },
+      {
+        "annee": 1956,
+        "style": "gregorien",
+        "titre": "Indépendance de la Tunisie",
+        "explication": "La Tunisie obtient son indépendance, après une période d'autonomie interne sous protectorat français.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Tunisie"
+      },
+      {
+        "annee": 2000,
+        "style": "gregorien",
+        "titre": "Premier pèlerinage de Jean-Paul II au Proche-Orient",
+        "explication": "Jean-Paul II entame par la Jordanie son premier pèlerinage au Proche-Orient, sur les traces de Jésus.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Jean-Paul_II"
+      }
+    ],
+    "03-21": [
+      {
+        "annee": 1960,
+        "style": "gregorien",
+        "titre": "Massacre de Sharpeville",
+        "explication": "À Sharpeville, en Afrique du Sud, la police tire sur une manifestation contre les lois sur les laissez-passer : soixante-neuf Africains sont tués.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Afrique_du_Sud",
+        "phare": true
+      },
+      {
+        "annee": 1935,
+        "style": "gregorien",
+        "titre": "La Perse devient l'Iran",
+        "explication": "La Perse prend officiellement le nom d'Iran, nom utilisé par ses habitants depuis l'Antiquité.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Iran"
+      },
+      {
+        "annee": 1804,
+        "style": "gregorien",
+        "titre": "Exécution du duc d'Enghien",
+        "explication": "Le duc d'Enghien, accusé de conspiration contre Napoléon, est fusillé dans les fossés du château de Vincennes.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Louis-Antoine_de_Bourbon-Cond%C3%A9"
+      },
+      {
+        "annee": 1990,
+        "style": "gregorien",
+        "titre": "Indépendance de la Namibie",
+        "explication": "La Namibie devient indépendante, après plus de soixante-dix ans de tutelle sud-africaine.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Namibie"
+      }
+    ],
+    "03-22": [
+      {
+        "annee": 1765,
+        "style": "gregorien",
+        "titre": "Stamp Act",
+        "explication": "Le Parlement britannique promulgue le Stamp Act, une taxe sur les documents imprimés dans les colonies américaines : elle déclenche une vive opposition.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Stamp_Act",
+        "phare": true
+      },
+      {
+        "annee": 1945,
+        "style": "gregorien",
+        "titre": "Fondation de la Ligue arabe",
+        "explication": "La Ligue arabe est fondée au Caire pour coordonner les États arabes indépendants.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Ligue_arabe"
+      },
+      {
+        "annee": 1958,
+        "style": "gregorien",
+        "titre": "Création du Parti progressiste martiniquais",
+        "explication": "Aimé Césaire fonde le Parti progressiste martiniquais, qui défend l'autonomie de la Martinique.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Aim%C3%A9_C%C3%A9saire"
+      },
+      {
+        "annee": 2016,
+        "style": "gregorien",
+        "titre": "Attentats de Bruxelles",
+        "explication": "Des attentats islamistes frappent l'aéroport et une station de métro de Bruxelles : trente-deux personnes sont tuées.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Attentats_du_22_mars_2016_%C3%A0_Bruxelles"
+      }
+    ],
+    "03-23": [
+      {
+        "annee": 1933,
+        "style": "gregorien",
+        "titre": "Loi des pleins pouvoirs",
+        "explication": "Le Reichstag adopte la loi des pleins pouvoirs, qui donne à Hitler le droit de légiférer sans le Parlement : la démocratie allemande est liquidée.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Reichstag_(R%C3%A9publique_de_Weimar)",
+        "phare": true
+      },
+      {
+        "annee": 1858,
+        "style": "gregorien",
+        "titre": "Siège de Jhansi",
+        "explication": "Commence le siège de Jhansi, où la rani Lakshmibai défend la ville contre les Britanniques pendant la révolte des cipayes.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Jhansi"
+      },
+      {
+        "annee": 1982,
+        "style": "gregorien",
+        "titre": "Coup d'État au Guatemala",
+        "explication": "Un coup d'État militaire porte au pouvoir le général Efraín Ríos Montt, au Guatemala.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Efra%C3%ADn_R%C3%ADos_Montt"
+      },
+      {
+        "annee": 1965,
+        "style": "gregorien",
+        "titre": "Émeutes étudiantes au Maroc",
+        "explication": "Au Maroc, des manifestations étudiantes pour les libertés sont réprimées : des émeutes éclatent à Casablanca.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Maroc"
+      }
+    ],
+    "03-24": [
+      {
+        "annee": 1999,
+        "style": "gregorien",
+        "titre": "Début des frappes de l'OTAN sur la Yougoslavie",
+        "explication": "L'OTAN commence ses frappes aériennes contre la République fédérale de Yougoslavie, pour mettre fin à la répression au Kosovo.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Kosovo",
+        "phare": true
+      },
+      {
+        "annee": 1603,
+        "style": "gregorien",
+        "titre": "Union des couronnes d'Angleterre et d'Écosse",
+        "explication": "Jacques VI d'Écosse succède à Élisabeth Ire : les couronnes d'Angleterre et d'Écosse sont réunies sous un même roi.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Jacques_Ier_d'Angleterre"
+      },
+      {
+        "annee": 1944,
+        "style": "gregorien",
+        "titre": "Massacre des Fosses ardéatines",
+        "explication": "Les troupes allemandes exécutent 335 civils italiens aux Fosses ardéatines, en représailles d'un attentat à Rome.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/massacre_des_fosses_Ard%C3%A9atines"
+      },
+      {
+        "annee": 1976,
+        "style": "gregorien",
+        "titre": "Coup d'État en Argentine",
+        "explication": "Les militaires prennent le pouvoir en Argentine, après le renversement d'Isabel Perón, et instaurent une dictature.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Coup_d'%C3%89tat_de_1976_en_Argentine"
+      }
+    ],
+    "03-25": [
+      {
+        "annee": 1807,
+        "style": "gregorien",
+        "titre": "Abolition de la traite britannique",
+        "explication": "Le Parlement britannique vote l'abolition de la traite atlantique des esclaves dans l'Empire britannique : le commerce des esclaves est interdit, mais pas encore l'esclavage.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Slave_Trade_Act_1807",
+        "phare": true
+      },
+      {
+        "annee": 1436,
+        "style": "julien",
+        "titre": "Consécration de la coupole de Florence",
+        "explication": "Le pape Eugène IV consacre la coupole de la cathédrale de Florence, œuvre de Brunelleschi, achevée après seize ans de travaux.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Eug%C3%A8ne_IV"
+      },
+      {
+        "annee": 1655,
+        "style": "gregorien",
+        "titre": "Découverte de Titan",
+        "explication": "Christian Huygens découvre Titan, le plus grand satellite de Saturne.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Christian_Huygens"
+      },
+      {
+        "annee": 1957,
+        "style": "gregorien",
+        "titre": "Traité de Rome",
+        "explication": "Six pays européens signent à Rome le traité instituant la Communauté économique européenne."
+      }
+    ],
+    "03-26": [
+      {
+        "annee": 1971,
+        "style": "gregorien",
+        "titre": "Indépendance du Bangladesh",
+        "explication": "Le Bangladesh proclame son indépendance, à la suite de la guerre de libération contre le Pakistan.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Bangladesh",
+        "phare": true
+      },
+      {
+        "annee": 1812,
+        "style": "gregorien",
+        "titre": "Séisme du Jeudi saint au Venezuela",
+        "explication": "Un séisme frappe le Venezuela le Jeudi saint, faisant plusieurs milliers de victimes à Caracas et dans les villes voisines.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/s%C3%A9isme_du_Jeudi_saint"
+      },
+      {
+        "annee": 1979,
+        "style": "gregorien",
+        "titre": "Traité de paix israélo-égyptien",
+        "explication": "Israël et l'Égypte signent le traité de paix qui met fin à l'état de guerre entre les deux pays.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Trait%C3%A9_de_paix_isra%C3%A9lo-%C3%A9gyptien"
+      },
+      {
+        "annee": 1995,
+        "style": "gregorien",
+        "titre": "Entrée en vigueur de Schengen",
+        "explication": "Les accords de Schengen entrent en vigueur et suppriment les contrôles aux frontières intérieures entre plusieurs pays européens.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Convention_de_Schengen"
+      }
+    ],
+    "03-27": [
+      {
+        "annee": -196,
+        "style": "julien",
+        "titre": "Décret de Memphis gravé sur la pierre de Rosette",
+        "explication": "Le décret de Memphis, gravé en trois écritures sur la pierre de Rosette, est affiché en Égypte. Cette inscription trilingue permettra à Champollion de déchiffrer les hiéroglyphes.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/pierre_de_Rosette",
+        "phare": true
+      },
+      {
+        "annee": 1964,
+        "style": "gregorien",
+        "titre": "Séisme de l'Alaska",
+        "explication": "Un séisme de magnitude 9,2 frappe l'Alaska : c'est le plus puissant jamais enregistré en Amérique du Nord.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/S%C3%A9isme_de_1964_en_Alaska"
+      },
+      {
+        "annee": 1993,
+        "style": "gregorien",
+        "titre": "Élection de Mahamane Ousmane au Niger",
+        "explication": "Mahamane Ousmane devient président du Niger, premier chef de l'État élu démocratiquement dans le pays.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Mahamane_Ousmane"
+      },
+      {
+        "annee": 1836,
+        "style": "gregorien",
+        "titre": "Massacre de Goliad",
+        "explication": "Pendant la révolution texane, l'armée mexicaine exécute des centaines de prisonniers texans à Goliad.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/massacre_de_Goliad"
+      }
+    ],
+    "03-28": [
+      {
+        "annee": 1939,
+        "style": "gregorien",
+        "titre": "Reddition de Madrid",
+        "explication": "Madrid capitule devant les troupes du général Franco : la guerre civile espagnole prend fin avec la défaite de la République.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Si%C3%A8ge_de_Madrid",
+        "phare": true
+      },
+      {
+        "annee": 845,
+        "style": "julien",
+        "titre": "Vikings devant Paris",
+        "explication": "Les Vikings remontent la Seine et apparaissent aux portes de Paris, qu'ils menacent. Charles le Chauve leur verse une rançon.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Viking"
+      },
+      {
+        "annee": 2005,
+        "style": "gregorien",
+        "titre": "Séisme de Sumatra",
+        "explication": "Un violent séisme frappe l'île de Sumatra, en Indonésie, et fait plus d'un millier de morts.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/S%C3%A9isme_de_2005_%C3%A0_Sumatra"
+      },
+      {
+        "annee": 1566,
+        "style": "julien",
+        "titre": "Construction de La Valette",
+        "explication": "Commence la construction de La Valette, nouvelle capitale de Malte, fondée par les chevaliers de Saint-Jean.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Histoire_de_La_Valette"
+      }
+    ],
+    "03-29": [
+      {
+        "annee": 1461,
+        "style": "julien",
+        "titre": "Bataille de Towton",
+        "explication": "À Towton, en Angleterre, la bataille de la guerre des Deux-Roses fait plusieurs milliers de morts. La victoire des York assure la couronne à Édouard IV.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Towton",
+        "phare": true
+      },
+      {
+        "annee": 1947,
+        "style": "gregorien",
+        "titre": "Insurrection malgache",
+        "explication": "À Madagascar, une insurrection contre la domination française est réprimée dans le sang : elle fait des milliers de victimes.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Insurrection_malgache_de_1947"
+      },
+      {
+        "annee": 1941,
+        "style": "gregorien",
+        "titre": "Bataille du cap Matapan",
+        "explication": "Au large du cap Matapan, la Royal Navy inflige une lourde défaite à la flotte italienne pendant la Seconde Guerre mondiale.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_du_cap_Matapan"
+      },
+      {
+        "annee": 1792,
+        "style": "gregorien",
+        "titre": "Mort de Gustave III de Suède",
+        "explication": "Le roi Gustave III de Suède, blessé d'un coup de feu lors d'un bal masqué, meurt de ses blessures quelques jours plus tard.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Gustave_III_de_Su%C3%A8de"
+      }
+    ],
+    "03-30": [
+      {
+        "annee": 1282,
+        "style": "julien",
+        "titre": "Vêpres siciliennes",
+        "explication": "À Palerme, la révolte des Vêpres siciliennes éclate contre la domination angevine. Elle se propage dans toute la Sicile.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/V%C3%AApres_siciliennes",
+        "phare": true
+      },
+      {
+        "annee": 1849,
+        "style": "gregorien",
+        "titre": "Annexion du Pendjab",
+        "explication": "Le Pendjab est annexé par l'Empire britannique, à l'issue de la deuxième guerre anglo-sikhe.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Inde"
+      },
+      {
+        "annee": 1912,
+        "style": "gregorien",
+        "titre": "Traité de Fès",
+        "explication": "Le sultan du Maroc signe avec la France le traité de Fès, qui instaure le protectorat français sur le Maroc.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Maroc"
+      },
+      {
+        "annee": 1867,
+        "style": "gregorien",
+        "titre": "Achat de l'Alaska",
+        "explication": "Les États-Unis achètent l'Alaska à la Russie pour 7,2 millions de dollars, un achat jugé à l'époque « folie de Seward ».",
+        "wikipedia": "https://fr.wikipedia.org/wiki/%C3%89tats-Unis"
+      }
+    ],
+    "03-31": [
+      {
+        "annee": 1492,
+        "style": "julien",
+        "titre": "Décret de l'Alhambra",
+        "explication": "Le décret de l'Alhambra ordonne l'expulsion des Juifs des royaumes d'Espagne, qui doivent se convertir ou partir.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/d%C3%A9cret_de_l'Alhambra",
+        "phare": true
+      },
+      {
+        "annee": 1854,
+        "style": "gregorien",
+        "titre": "Convention de Kanagawa",
+        "explication": "Le Japon signe avec les États-Unis la convention de Kanagawa, qui ouvre deux ports au commerce américain et met fin à son isolement.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/convention_de_Kanagawa"
+      },
+      {
+        "annee": 1905,
+        "style": "gregorien",
+        "titre": "Crise de Tanger",
+        "explication": "L'empereur Guillaume II débarque à Tanger et affirme les droits de l'Allemagne sur le Maroc : c'est le début de la crise de Tanger.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/crise_de_Tanger"
+      },
+      {
+        "annee": 1964,
+        "style": "gregorien",
+        "titre": "Coup d'État militaire au Brésil",
+        "explication": "Un coup d'État militaire renverse le président brésilien João Goulart. Une dictature militaire durera plus de vingt ans.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Dictature_militaire_au_Br%C3%A9sil_(1964-1985)"
       }
     ]
   }
