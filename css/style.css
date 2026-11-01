@@ -15304,3 +15304,9 @@ body[data-view-profile="religieux"] .league-btn {
 .tool-writing-play {
     margin: 10px 0;
 }
+
+/* Le crédit sous une partie (Villes du monde, Quiz des écritures) ne colle pas au bouton « Question suivante ». */
+#cities-credit,
+#screen-writingquiz > .tool-small:last-child {
+    margin-top: 24px;
+}

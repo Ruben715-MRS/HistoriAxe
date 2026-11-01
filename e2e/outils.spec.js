@@ -1385,6 +1385,8 @@ test('quiz des écritures : le bouton de la fiche ouvre le menu ; texte → nom,
     await expect(page.locator('#wq-options .quiz-option')).toHaveCount(4);
     for (let i = 0; i < 4; i++) await page.locator('#wq-options .quiz-option:not(:disabled)').first().click();
     await expect(page.locator('#wq-feedback')).toContainText('bien placée(s)');
+    // chaque carte est verte (bon rang) ou rouge (mauvais rang), comme « Remise en ordre »
+    await expect(page.locator('#wq-options .quiz-option.correct, #wq-options .quiz-option.wrong')).toHaveCount(4);
     await expect(page.locator('#wq-feedback')).toContainText('L\'ordre était');
     await page.locator('#screen-writingquiz .back-btn').click();
     await page.locator('#screen-writingquiz .back-btn').click();

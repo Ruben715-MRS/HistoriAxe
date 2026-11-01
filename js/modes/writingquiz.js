@@ -275,7 +275,12 @@ function wqFinishOrder(q) {
     const max = CityGameCore.ORDER_POINTS * CityGameCore.ORDER_SIZE;
     const points = CityGameCore.withSpeed(CityGameCore.orderPoints(wqSequence, q.ids), max, wqRemaining(), wqSeconds);
     wqScore += points;
-    document.querySelectorAll('#wq-options .quiz-option').forEach(b => { b.disabled = true; });
+    // Chaque carte prend la couleur de sa place : verte si l'écriture est au bon rang, rouge sinon (comme « Remise en ordre »).
+    document.querySelectorAll('#wq-options .quiz-option').forEach((b, i) => {
+        b.disabled = true;
+        const rank = wqSequence.indexOf(q.options[i].id);
+        b.classList.add(q.ids[rank] === q.options[i].id ? 'correct' : 'wrong');
+    });
     document.getElementById('wq-reset').classList.add('hidden');
     const right = CityGameCore.orderPoints(wqSequence, q.ids) / CityGameCore.ORDER_POINTS;
     // L'ordre juste, avec les dates : c'est ce qu'on retient du jeu.
