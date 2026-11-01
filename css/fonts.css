@@ -69,7 +69,7 @@
     font-weight: 400;
     font-display: swap;
     src: url('../assets/fonts/writing/arabe.woff2') format('woff2');
-    unicode-range: U+623, U+627, U+629-62A, U+62C-62D, U+62F, U+631, U+633, U+639, U+641-646, U+648, U+64A-64B;
+    unicode-range: U+622-623, U+626-62D, U+62F, U+631-634, U+638-639, U+641-648, U+64A-64B, U+67E, U+6A9, U+6BA, U+6C1, U+6CC, U+6D2, U+6D4, U+200C;
 }
 
 @font-face {
@@ -96,7 +96,7 @@
     font-weight: 400;
     font-display: swap;
     src: url('../assets/fonts/writing/devanagari.woff2') format('woff2');
-    unicode-range: U+902, U+905, U+914-915, U+917, U+91C, U+924, U+927-928, U+92A, U+92D-930, U+932, U+935, U+937-939, U+93E-941, U+947-948, U+94B-94D;
+    unicode-range: U+902-903, U+905, U+914-915, U+917, U+91C, U+920, U+924, U+927-928, U+92A, U+92D-930, U+932, U+935, U+937-939, U+93E-941, U+943, U+947-948, U+94B-94D;
 }
 
 @font-face {
@@ -105,7 +105,7 @@
     font-weight: 400;
     font-display: swap;
     src: url('../assets/fonts/writing/bengali.woff2') format('woff2');
-    unicode-range: U+982, U+985, U+98F, U+995, U+997, U+99C, U+9A3-9A4, U+9A6-9A8, U+9AC-9B0, U+9B7-9B9, U+9BC, U+9BE-9C1, U+9C7, U+9CD;
+    unicode-range: U+982, U+985, U+98F, U+995, U+997, U+99C, U+9A3-9A4, U+9A6-9A8, U+9AC-9B0, U+9B7-9B9, U+9BC, U+9BE-9C1, U+9C7, U+9CD, U+9F0;
 }
 
 @font-face {
@@ -186,7 +186,43 @@
     font-weight: 400;
     font-display: swap;
     src: url('../assets/fonts/writing/ethiopien.woff2') format('woff2');
-    unicode-range: U+120B, U+121B, U+121D, U+122D, U+1230, U+129B, U+12A0;
+    unicode-range: U+120B, U+121B, U+121D, U+122D, U+1230, U+1275, U+129B, U+12A0, U+130D;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/gujarati.woff2') format('woff2');
+    unicode-range: U+A97, U+A9C, U+AA4, U+AA8, U+AAE, U+AB0, U+AB8, U+ABE, U+AC0-AC1, U+AC7, U+ACD;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/kannada.woff2') format('woff2');
+    unicode-range: U+C95, U+CA1, U+CA8, U+CAE, U+CB0, U+CB8, U+CBE, U+CCD;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/malayalam.woff2') format('woff2');
+    unicode-range: U+D02, U+D15, U+D28, U+D2E-D30, U+D32-D33, U+D38, U+D3E, U+D4D;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/cingalais.woff2') format('woff2');
+    unicode-range: U+D82, U+D86, U+DB1, U+DB6, U+DBA, U+DBD, U+DC0, U+DC3-DC4, U+DCA, U+DD2, U+DD4, U+DDD;
 }
 
 @font-face {
@@ -204,7 +240,7 @@
     font-weight: 400;
     font-display: swap;
     src: url('../assets/fonts/writing/inuktitut.woff2') format('woff2');
-    unicode-range: U+1403, U+144E, U+1450, U+1466, U+1483, U+14C4, U+14C7, U+1557;
+    unicode-range: U+1403, U+140D, U+140F, U+1423, U+1426, U+144E, U+1450, U+1466, U+1483, U+14C0, U+14C4, U+14C7, U+152D, U+1557;
 }
 
 @font-face {

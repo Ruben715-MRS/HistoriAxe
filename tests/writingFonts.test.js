@@ -37,9 +37,9 @@ test('chaque écriture hors polices système a sa police, sur le disque, dans la
 test('tout signe d\'un texte d\'exemple est couvert par l\'unicode-range de sa police', () => {
     scripts.filter(s => !SYSTEM.has(s.id)).forEach(s => {
         const face = faces.find(f => f.id === s.id);
-        for (const ch of s.text) {
+        for (const sample of s.samples) for (const ch of sample.text) {
             if (SKIP.has(ch) || ch.codePointAt(0) < 0x80) continue;
-            assert.ok(covered(face, ch.codePointAt(0)), s.id + ' : U+' + ch.codePointAt(0).toString(16).toUpperCase() + ' (' + ch + ') hors de la police');
+            assert.ok(covered(face, ch.codePointAt(0)), s.id + '/' + sample.language + ' : U+' + ch.codePointAt(0).toString(16).toUpperCase() + ' (' + ch + ') hors de la police');
         }
     });
 });

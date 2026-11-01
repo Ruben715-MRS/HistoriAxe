@@ -59,12 +59,18 @@
             picks = picks.concat(extra).slice(0, OPTIONS - 1);
         }
         var options = shuffle([target].concat(picks), random).map(function (s) { return { id: s.id, value: s.name }; });
-        return { form: 'name', ask: 'name', target: target.id, options: options };
+        return { form: 'name', ask: 'name', target: target.id, sample: pickSample(target, random), options: options };
+    }
+
+    // Un exemple au hasard parmi les langues de l'écriture (le russe ou l'ukrainien pour le cyrillique) : `sample` est son rang dans `samples`.
+    function pickSample(script, random) {
+        var n = (script.samples || []).length;
+        return n > 1 ? Math.floor(random() * n) : 0;
     }
 
     function mapQuestion(target, random) {
         var byText = !NO_TEXT_QUESTION[target.id] && target.text && random() < 0.5;
-        return { form: 'map', ask: byText ? 'text' : 'name', target: target.id };
+        return { form: 'map', ask: byText ? 'text' : 'name', target: target.id, sample: pickSample(target, random) };
     }
 
     // Quatre écritures dont les dates d'apparition sont séparées d'au moins MIN_GAP ans ; `ids` : de la plus ancienne à la plus récente ;
@@ -121,6 +127,8 @@
             return true;
         }
         if (!byId[q.target]) return false;
+        var count = (byId[q.target].samples || [0]).length;
+        if (q.sample !== undefined && !(q.sample >= 0 && q.sample < count)) return false;
         if (q.form === 'map') return q.ask === 'name' || (q.ask === 'text' && !NO_TEXT_QUESTION[q.target]);
         var ids = q.options.map(function (op) { return op.id; });
         return q.options.length === OPTIONS && new Set(ids).size === OPTIONS && ids.indexOf(q.target) !== -1

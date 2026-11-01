@@ -91,13 +91,18 @@ function wqShowPanel(which) {
 function wqScript(id) { return writingData.byId.get(id); }
 
 // Le texte d'une question, dans sa graphie, sous la consigne.
-function wqShowSample(script) {
-    const sample = document.getElementById('wq-sample');
-    sample.classList.toggle('hidden', !script);
+function wqSampleOf(script, q) {
+    return (script.samples && script.samples[q.sample || 0]) || script;
+}
+
+function wqShowSample(script, q) {
+    const box = document.getElementById('wq-sample');
+    box.classList.toggle('hidden', !script);
     if (!script) return;
-    sample.textContent = script.text;
-    sample.setAttribute('lang', script.lang);
-    sample.setAttribute('dir', script.dir);
+    const sample = wqSampleOf(script, q);
+    box.textContent = sample.text;
+    box.setAttribute('lang', sample.lang);
+    box.setAttribute('dir', sample.dir);
 }
 
 function wqAsk(q) {
@@ -116,7 +121,7 @@ function wqRender() {
     document.getElementById('wq-ask').textContent = wqAsk(q);
     const onMap = q.form === 'map';
     const ordering = q.form === 'order';
-    wqShowSample(q.form === 'name' || q.ask === 'text' ? wqScript(q.target) : null);
+    wqShowSample(q.form === 'name' || q.ask === 'text' ? wqScript(q.target) : null, q);
     document.getElementById('wq-reveal').classList.add('hidden');
     document.getElementById('wq-map-wrap').classList.toggle('hidden', !onMap);
     document.getElementById('wq-options').classList.toggle('hidden', onMap);
@@ -189,7 +194,7 @@ function wqTimeout() {
     if (q.form === 'map') {
         const script = wqScript(q.target);
         wqRevealOnMap(script, null);
-        wqShowReveal(script);
+        wqShowReveal(script, q);
         feedback.textContent = t('geoquiz.timeout', { answer: script.originName });
     } else if (q.form === 'order') {
         document.querySelectorAll('#wq-options .quiz-option').forEach(b => { b.disabled = true; });
@@ -199,21 +204,24 @@ function wqTimeout() {
         const buttons = Array.from(document.querySelectorAll('#wq-options .quiz-option'));
         const correct = q.options.findIndex(o => o.id === q.target);
         buttons.forEach((b, k) => { b.disabled = true; if (k === correct) b.classList.add('correct'); });
-        wqShowReveal(wqScript(q.target));
+        wqShowReveal(wqScript(q.target), q);
         feedback.textContent = t('geoquiz.timeout', { answer: buttons[correct].textContent });
     }
     wqShowNext();
 }
 
 // Une fois la réponse donnée : ce que l'écriture est (type, époque, berceau), avec sa translittération et son sens quand il y en a.
-function wqShowReveal(script) {
+function wqShowReveal(script, q) {
     const box = document.getElementById('wq-reveal');
+    const sample = wqSampleOf(script, q);
     const lines = [script.name + ' — ' + script.type + ', ' + WritingCore.periodText(script) + ' · ' + script.originName];
-    if (script.translit) lines.push(script.translit);
-    if (script.meaning) lines.push(script.meaning);
+    // La langue du texte montré, quand l'écriture en a plusieurs (le cyrillique : russe, ukrainien…).
+    if (script.samples && script.samples.length > 1 && (q.form === 'name' || q.ask === 'text')) lines.push(t('writingquiz.sample_language', { language: sample.language }));
+    if (sample.translit) lines.push(sample.translit);
+    if (sample.meaning) lines.push(sample.meaning);
     box.replaceChildren(...lines.map((text, i) => {
         const p = document.createElement('p');
-        p.className = i === 1 ? 'tool-writing-translit' : 'tool-small';
+        p.className = text === sample.translit ? 'tool-writing-translit' : 'tool-small';
         p.textContent = text;
         return p;
     }));
@@ -240,7 +248,7 @@ function wqAnswer(i) {
         buttons[i].classList.add('wrong');
         feedback.textContent = t('writingquiz.wrong', { answer: buttons[correct].textContent });
     }
-    wqShowReveal(wqScript(q.target));
+    wqShowReveal(wqScript(q.target), q);
     wqShowNext();
 }
 
@@ -416,7 +424,7 @@ function wqTap(lon, lat) {
     wqScore += points;
     wqAnswered = true;
     wqRevealOnMap(script, { lon: lon, lat: lat });
-    wqShowReveal(script);
+    wqShowReveal(script, q);
     document.getElementById('wq-feedback').textContent = t('writingquiz.map_result', { place: script.originName, km: Math.round(km).toLocaleString('fr-FR'), points: points });
     wqShowNext();
 }

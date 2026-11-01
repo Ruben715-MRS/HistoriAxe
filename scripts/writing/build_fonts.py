@@ -22,7 +22,7 @@ FONTS = {
     'armenien': 'NotoSansArmenian', 'georgien': 'NotoSansGeorgian', 'arabe': 'NotoSansArabic', 'hebreu': 'NotoSansHebrew', 'syriaque': 'NotoSansSyriac',
     'devanagari': 'NotoSansDevanagari', 'bengali': 'NotoSansBengali', 'gurmukhi': 'NotoSansGurmukhi', 'tamoul': 'NotoSansTamil', 'telugu': 'NotoSansTelugu',
     'thai': 'NotoSansThai', 'lao': 'NotoSansLao', 'khmer': 'NotoSansKhmer', 'birman': 'NotoSansMyanmar', 'tibetain': 'NotoSerifTibetan',
-    'ethiopien': 'NotoSansEthiopic', 'cherokee': 'NotoSansCherokee', 'inuktitut': 'NotoSansCanadianAboriginal', 'tifinagh': 'NotoSansTifinagh',
+    'ethiopien': 'NotoSansEthiopic', 'gujarati': 'NotoSansGujarati', 'kannada': 'NotoSansKannada', 'malayalam': 'NotoSansMalayalam', 'cingalais': 'NotoSansSinhala', 'cherokee': 'NotoSansCherokee', 'inuktitut': 'NotoSansCanadianAboriginal', 'tifinagh': 'NotoSansTifinagh',
     'nko': 'NotoSansNKo', 'phenicien': 'NotoSansPhoenician', 'runes': 'NotoSansRunic', 'ogham': 'NotoSansOgham', 'lineaire_b': 'NotoSansLinearB',
     'cuneiforme': 'NotoSansCuneiform', 'hieroglyphes': 'NotoSansEgyptianHieroglyphs', 'glagolitique': 'NotoSansGlagolitic'
 }
@@ -60,7 +60,7 @@ def main(cache):
     scripts = {s['id']: s for s in json.load(open(os.path.join(ROOT, 'assets/geo/writing.json'), encoding='utf-8'))['scripts']}
     faces, total = [], 0
     for sid, folder in FONTS.items():
-        cps = signs(scripts[sid]['text'])
+        cps = signs(''.join(x['text'] for x in scripts[sid]['samples']))   # tous les exemples de l'écriture, dans toutes ses langues
         src = os.path.join(cache, folder + '.ttf')
         if not os.path.exists(src): fetch(folder, src)
         font = TTFont(src)

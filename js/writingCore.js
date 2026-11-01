@@ -38,6 +38,9 @@
           about: 'Plusieurs principes se mêlent dans un même texte : le japonais associe des caractères chinois (le sens) à deux syllabaires (la grammaire, les mots étrangers) ; les hiéroglyphes et le cunéiforme mêlent des signes de mots, de syllabes et de sens.' }
     ];
 
+    // Les pays où plusieurs écritures se partagent le pays (l'Inde) : une teinte à part, pas celle d'un type.
+    var SHARED_COLOR = '#9a8fb0';
+
     function typeOf(script) {
         for (var i = 0; i < TYPES.length; i++) if (TYPES[i].id === script.type) return TYPES[i];
         return null;
@@ -142,7 +145,7 @@
     }
 
     return {
-        TYPES: TYPES, typeOf: typeOf, yearText: yearText, startText: startText, periodText: periodText, inSpan: inSpan, searchScripts: searchScripts,
+        TYPES: TYPES, SHARED_COLOR: SHARED_COLOR, typeOf: typeOf, yearText: yearText, startText: startText, periodText: periodText, inSpan: inSpan, searchScripts: searchScripts,
         groupedByType: groupedByType, closeRing: closeRing, zoneFeatures: zoneFeatures, preparedZones: preparedZones, inArea: inArea,
         areaBox: areaBox, overview: overview, sharedCountries: sharedCountries
     };

@@ -1297,7 +1297,7 @@ test('atlas des écritures : la recherche par écriture, langue ou pays donne la
     expect(await visibleScreen(page)).toBe('screen-tool-writing');
     await page.waitForFunction(() => typeof writingData !== 'undefined' && writingData !== null);
     await expect(page.locator('#tool-writing-fiche')).toContainText('Touchez un pays coloré');
-    await expect(page.locator('#tool-writing-legend li')).toHaveCount(6);
+    await expect(page.locator('#tool-writing-legend li')).toHaveCount(7);   // six types, et « Plusieurs écritures » (l'Inde, le Sri Lanka)
     // le bouton « ? » explique les six types, avec des exemples qu'on peut toucher
     await expect(page.locator('#tool-writing-types')).toBeHidden();
     await page.locator('#tool-writing-help').click();
@@ -1320,6 +1320,21 @@ test('atlas des écritures : la recherche par écriture, langue ou pays donne la
     await expect(fiche.locator('.tool-writing-sample')).toContainText('Все люди рождаются свободными');
     await expect(fiche.locator('.tool-writing-sample')).toHaveAttribute('lang', 'ru');
     await expect(fiche).toContainText('Vse lyudi');
+    // la langue de l'exemple est dite, avec ← Langue → pour découvrir les autres (pas de flèche gauche sur la première)
+    await expect(fiche.locator('.tool-writing-lang-name')).toContainText('Russe');
+    await expect(fiche.locator('.tool-writing-arrow').first()).toBeHidden();
+    await fiche.locator('.tool-writing-arrow').last().click();
+    await expect(fiche.locator('.tool-writing-lang-name')).toContainText('Ukrainien');
+    await expect(fiche.locator('.tool-writing-sample')).toHaveAttribute('lang', 'uk');
+    await expect(fiche.locator('.tool-writing-sample')).toContainText('Всі люди народжуються');
+    await expect(fiche.locator('.tool-writing-arrow').first()).toBeVisible();
+    await fiche.locator('.tool-writing-arrow').first().click();
+    await expect(fiche.locator('.tool-writing-lang-name')).toContainText('Russe');
+    await fiche.locator('.tool-writing-arrow').last().click();
+    await fiche.locator('.tool-writing-arrow').last().click();
+    await fiche.locator('.tool-writing-arrow').last().click();
+    await expect(fiche.locator('.tool-writing-lang-name')).toContainText('Serbe');
+    await expect(fiche.locator('.tool-writing-arrow').last()).toBeHidden();   // plus de langue à droite
     await expect(fiche).toContainText('Tous les êtres humains naissent libres');
     // retoucher l'écriture déjà choisie sur la carte ne recadre rien et ne reconstruit pas la fiche (la carte tremblait)
     await page.waitForFunction(() => !writingMap.isMoving());
@@ -1391,4 +1406,36 @@ test('quiz des écritures : le bouton de la fiche ouvre le menu ; texte → nom,
     await page.locator('#screen-writingquiz .back-btn').click();
     await page.locator('#screen-writingquiz .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tool-writing');
+});
+
+test('atlas des écritures : l\'Inde a plusieurs écritures : on les choisit dans une liste ; le latin se lit en plusieurs langues, l\'écriture arabe s\'ouvre sur l\'ourdou depuis l\'Inde', async ({ page }) => {
+    await page.waitForFunction(() => window.bdd && window.bdd.some(c => (c.themes || []).some(t => t.id === 'thm_aut')), null, { timeout: 45_000 });
+    await ouvrir(page, 'Atlas des écritures');
+    await page.waitForFunction(() => typeof writingData !== 'undefined' && writingData !== null && writingMapReady === true);
+    // un vrai toucher sur l'Inde, qui n'est pas grisée : elle est violet-gris, « plusieurs écritures »
+    const box = await page.locator('#tool-writing-map').boundingBox();
+    const pt = await page.evaluate(() => { const p = writingMap.project([78, 22]); return { x: p.x, y: p.y }; });
+    await page.mouse.click(box.x + pt.x, box.y + pt.y);
+    const fiche = page.locator('#tool-writing-fiche');
+    await expect(fiche.locator('.tool-countries-name')).toHaveText('Inde');
+    await expect(fiche.locator('.tool-countries-badge')).toContainText('9 écritures en usage');
+    await expect(fiche.locator('.tool-writing-choice')).toHaveCount(9);
+    await expect(fiche.locator('.tool-writing-choice', { hasText: 'Ourdou' })).toHaveCount(1);
+    await fiche.locator('.tool-writing-choice', { hasText: 'kannada' }).click();
+    await expect(fiche.locator('.tool-countries-name')).toHaveText('Écriture kannada');
+    await expect(fiche.locator('.tool-writing-sample')).toHaveAttribute('lang', 'kn');
+    // l'écriture arabe, depuis l'Inde : l'exemple est en ourdou
+    await page.evaluate(() => toolWritingSelectShared('IND'));
+    await fiche.locator('.tool-writing-choice', { hasText: 'Ourdou' }).click();
+    await expect(fiche.locator('.tool-writing-lang-name')).toContainText('Ourdou');
+    await expect(fiche.locator('.tool-writing-sample')).toHaveAttribute('lang', 'ur');
+    await expect(fiche.locator('.tool-writing-sample')).toHaveAttribute('dir', 'rtl');
+    // le Sri Lanka : cingalais et tamoul
+    await page.evaluate(() => toolWritingSelectShared('LKA'));
+    await expect(fiche.locator('.tool-writing-choice')).toHaveCount(2);
+    // le latin : douze langues, l'espagnol d'abord, le vietnamien n'est plus qu'un exemple parmi d'autres
+    await page.locator('#tool-writing-select').selectOption('latin');
+    await expect(fiche.locator('.tool-writing-lang-name')).toContainText('Espagnol');
+    await expect(fiche.locator('.tool-writing-lang-name')).toContainText('1/12');
+    await expect(fiche.locator('.tool-writing-arrow').first()).toBeHidden();
 });

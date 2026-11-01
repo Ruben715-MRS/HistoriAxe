@@ -16,8 +16,8 @@ const prepared = new Map(geo.features.map(f => [f.properties.id, C.prepare(f.geo
 const S = data.scripts;
 const get = id => S.find(s => s.id === id);
 
-test('trente-trois écritures, aux identifiants uniques et aux champs complets', () => {
-    assert.equal(S.length, 33);
+test('trente-sept écritures, aux identifiants uniques et aux champs complets', () => {
+    assert.equal(S.length, 37);
     assert.equal(new Set(S.map(s => s.id)).size, S.length);
     assert.equal(new Set(S.map(s => s.name)).size, S.length);
     S.forEach(s => {
@@ -34,6 +34,47 @@ test('trente-trois écritures, aux identifiants uniques et aux champs complets',
         if (s.kind === 'mots') assert.ok(s.meaning && s.translit, s.id + ' : sens et translittération');
     });
     assert.match(data.frText, /^Tous les êtres humains naissent libres/);
+});
+
+test('chaque écriture a un ou plusieurs exemples (une langue chacun) ; le premier est repris à la racine', () => {
+    S.forEach(s => {
+        assert.ok(Array.isArray(s.samples) && s.samples.length >= 1, s.id + ' : exemples');
+        const names = s.samples.map(x => x.language);
+        assert.equal(new Set(names).size, names.length, s.id + ' : une langue deux fois');
+        s.samples.forEach(x => {
+            assert.ok(x.language && x.text && x.lang, s.id + ' : exemple incomplet');
+            assert.ok(['ltr', 'rtl'].includes(x.dir) && ['udhr', 'mots'].includes(x.kind));
+            if (x.kind === 'mots') assert.ok(x.meaning && x.translit, s.id + '/' + x.language + ' : sens et translittération');
+        });
+        const h = s.samples[0];
+        assert.deepEqual([s.text, s.lang, s.dir, s.kind, s.translit], [h.text, h.lang, h.dir, h.kind, h.translit]);
+    });
+    // les écritures qui se disent en plusieurs langues
+    assert.deepEqual(get('latin').samples.map(x => x.language).slice(0, 3), ['Espagnol', 'Français', 'Anglais']);
+    assert.ok(get('latin').samples.length >= 10, 'le latin se lit en au moins dix langues');
+    assert.ok(get('latin').samples.some(x => x.language === 'Vietnamien'));
+    ['cyrillique', 'arabe', 'devanagari', 'chinois'].forEach(id => assert.ok(get(id).samples.length >= 2, id));
+    assert.ok(get('arabe').samples.some(x => x.lang === 'fa' && x.dir === 'rtl'));
+});
+
+test('les pays à plusieurs écritures (l\'Inde, le Sri Lanka) : aucune écriture ne les prend, on choisit parmi les leurs', () => {
+    const shared = new Map(data.shared.map(x => [x.id, x]));
+    assert.deepEqual([...shared.keys()].sort(), ['IND', 'LKA']);
+    shared.forEach(info => {
+        assert.ok(countryIds.has(info.id) && prepared.has(info.id));
+        assert.ok(info.scripts.length >= 2 && info.note.length > 60);
+        Object.keys(info.languages).forEach(id => assert.ok(info.scripts.includes(id) && get(id).samples.some(x => x.language === info.languages[id]), info.id + ' : langue ' + info.languages[id] + ' absente de ' + id));
+        info.scripts.forEach(id => assert.ok(get(id), info.id + ' : écriture inconnue ' + id));
+        // le pays n'est dans la liste `countries` d'aucune écriture : sinon la carte l'attribuerait à celle-là
+        S.forEach(s => assert.ok(!(s.countries || []).includes(info.id), info.id + ' dans ' + s.id));
+    });
+    assert.ok(shared.get('IND').scripts.length >= 8, 'l\'Inde : au moins huit écritures');
+    ['devanagari', 'bengali', 'gurmukhi', 'gujarati', 'tamoul', 'telugu', 'kannada', 'malayalam'].forEach(id => assert.ok(shared.get('IND').scripts.includes(id), id));
+    assert.ok(shared.get('LKA').scripts.includes('cingalais') && shared.get('LKA').scripts.includes('tamoul'));
+    // chaque écriture d'un de ces pays a une zone dessinée dans le pays, sinon on ne la verrait pas sur la carte
+    const inCountry = (id, cid) => get(id).zones.some(z => W.preparedZones({ zones: [z] }).some(p => C.contains(prepared.get(cid), (p.box[0] + p.box[2]) / 2, (p.box[1] + p.box[3]) / 2)));
+    ['devanagari', 'bengali', 'gurmukhi', 'gujarati', 'tamoul', 'telugu', 'kannada', 'malayalam'].forEach(id => assert.ok(inCountry(id, 'IND'), id + ' : sa zone est hors de l\'Inde'));
+    assert.ok(inCountry('cingalais', 'LKA'));
 });
 
 test('les écritures historiques ont une date de fin, les écritures actives n\'en ont pas', () => {
@@ -89,7 +130,8 @@ test('les écritures actives qui partagent un pays sont connues (l\'ordre de la 
     assert.equal(overview.get('JPN'), 'japonais');
     assert.equal(overview.get('ISR'), 'hebreu');
     assert.equal(overview.get('ETH'), 'ethiopien');
-    assert.equal(overview.get('IND'), undefined, 'l\'Inde a plusieurs écritures : elle n\'est pas colorée d\'office');
+    assert.equal(overview.get('IND'), undefined, 'l\'Inde a plusieurs écritures : aucune ne la prend');
+    assert.equal(overview.get('LKA'), undefined);
 });
 
 test('l\'aire est cohérente avec le point : un lieu connu est dans l\'aire de l\'écriture', () => {
@@ -142,6 +184,8 @@ test('la recherche : nom, autre nom, langue, pays — sans accent ni majuscule',
     assert.ok(ids('hindi').includes('devanagari'));
     assert.ok(ids('coree').includes('hangeul'), 'pays, sans accent');
     assert.ok(ids('inde').includes('tamoul') && ids('inde').includes('bengali') && ids('inde').includes('devanagari'), 'plusieurs écritures dans un pays');
+    assert.ok(W.searchScripts(S, 'inde', 20).length >= 9, 'toutes les écritures de l\'Inde');
+    assert.ok(W.searchScripts(S, 'ourdou').map(s => s.id).includes('arabe'), 'une langue d\'un exemple (aka) retrouve l\'écriture');
     assert.ok(ids('sequoyah').includes('cherokee'));
     assert.deepEqual(ids(''), []);
     assert.deepEqual(ids('zzzzqx'), []);
@@ -159,13 +203,13 @@ test('les textes d\'exemple : dans le bon bloc Unicode, et dans le bon sens', ()
     const ranges = {
         grec: /[Ͱ-Ͽ]/, cyrillique: /[Ѐ-ӿ]/, armenien: /[԰-֏]/, georgien: /[Ⴀ-ჿ]/, hangeul: /[가-힯]/,
         arabe: /[؀-ۿ]/, hebreu: /[֐-׿]/, syriaque: /[܀-ݏ]/, devanagari: /[ऀ-ॿ]/, bengali: /[ঀ-৿]/,
-        gurmukhi: /[਀-੿]/, tamoul: /[஀-௿]/, telugu: /[ఀ-౿]/, thai: /[฀-๿]/, lao: /[຀-໿]/, khmer: /[ក-៿]/,
+        gujarati: /[\u0A80-\u0AFF]/, kannada: /[\u0C80-\u0CFF]/, malayalam: /[\u0D00-\u0D7F]/, cingalais: /[\u0D80-\u0DFF]/, gurmukhi: /[਀-੿]/, tamoul: /[஀-௿]/, telugu: /[ఀ-౿]/, thai: /[฀-๿]/, lao: /[຀-໿]/, khmer: /[ក-៿]/,
         birman: /[က-႟]/, tibetain: /[ༀ-࿿]/, ethiopien: /[ሀ-፿]/, chinois: /[一-鿿]/, japonais: /[぀-ヿ]/,
         cherokee: /[Ꭰ-᏿]/, inuktitut: /[᐀-ᙿ]/, tifinagh: /[ⴰ-⵿]/, nko: /[߀-߿]/, glagolitique: /[Ⰰ-ⱟ]/,
         ogham: /[ -᚟]/, runes: /[ᚠ-᛿]/, phenicien: /\uD802[\uDD00-\uDD1F]/, lineaire_b: /\uD800[\uDC00-\uDC7F]/,
         cuneiforme: /\uD808[\uDC00-\uDFFF]/, hieroglyphes: /\uD80C[\uDC00-\uDFFF]/, latin: /[a-zA-Zà-ỹ]/
     };
-    S.forEach(s => assert.match(s.text, ranges[s.id], s.id + ' : le texte n\'est pas dans la bonne écriture'));
+    S.forEach(s => s.samples.forEach(x => assert.match(x.text, ranges[s.id], s.id + '/' + x.language + ' : le texte n\'est pas dans la bonne écriture')));
     assert.equal(Object.keys(ranges).length, S.length);
     ['arabe', 'hebreu', 'syriaque', 'nko', 'phenicien'].forEach(id => assert.equal(get(id).dir, 'rtl', id + ' s\'écrit de droite à gauche'));
     ['latin', 'grec', 'cyrillique', 'devanagari', 'chinois', 'hangeul', 'runes'].forEach(id => assert.equal(get(id).dir, 'ltr'));

@@ -15316,3 +15316,50 @@ body[data-view-profile="religieux"] .league-btn {
     padding-left: 22px;
     font-size: 14px;
 }
+
+/* ← Langue → : la langue de l'exemple d'une écriture, et les flèches pour passer à l'autre. */
+.tool-writing-lang {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 2px 0 6px;
+}
+
+.tool-writing-lang-name {
+    flex: 1;
+    text-align: center;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.tool-writing-lang-name small {
+    font-weight: 400;
+    color: var(--muted-text);
+}
+
+.tool-writing-arrow {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--primary-blue);
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* La flèche qui n'a plus de langue de son côté disparaît mais garde sa place : le nom de la langue reste centré. */
+.tool-writing-arrow.is-off {
+    visibility: hidden;
+}
+
+.tool-writing-lang.is-single .tool-writing-arrow {
+    display: none;
+}
+
+.tool-writing-choice {
+    text-align: left;
+}

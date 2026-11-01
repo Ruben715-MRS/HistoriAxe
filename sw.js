@@ -12,7 +12,7 @@
 // 'install' recharge tout depuis le réseau. Un pack de langue ou un texte
 // d'UI modifié qui ne s'affiche pas malgré un déploiement réussi est
 // généralement le signe que l'un de ces deux numéros n'a pas été incrémenté.
-const CACHE_VERSION = '1.4.383';
+const CACHE_VERSION = '1.4.384';
 const APP_SHELL_CACHE = `historiaxe-shell-v${CACHE_VERSION}`;
 const DATA_CACHE = 'historiaxe-data-v1.0.192';
 
@@ -54,18 +54,22 @@ const APP_SHELL_FILES = [
     './assets/fonts/writing/bengali.woff2',
     './assets/fonts/writing/birman.woff2',
     './assets/fonts/writing/cherokee.woff2',
+    './assets/fonts/writing/cingalais.woff2',
     './assets/fonts/writing/cuneiforme.woff2',
     './assets/fonts/writing/devanagari.woff2',
     './assets/fonts/writing/ethiopien.woff2',
     './assets/fonts/writing/georgien.woff2',
     './assets/fonts/writing/glagolitique.woff2',
+    './assets/fonts/writing/gujarati.woff2',
     './assets/fonts/writing/gurmukhi.woff2',
     './assets/fonts/writing/hebreu.woff2',
     './assets/fonts/writing/hieroglyphes.woff2',
     './assets/fonts/writing/inuktitut.woff2',
+    './assets/fonts/writing/kannada.woff2',
     './assets/fonts/writing/khmer.woff2',
     './assets/fonts/writing/lao.woff2',
     './assets/fonts/writing/lineaire_b.woff2',
+    './assets/fonts/writing/malayalam.woff2',
     './assets/fonts/writing/nko.woff2',
     './assets/fonts/writing/ogham.woff2',
     './assets/fonts/writing/phenicien.woff2',

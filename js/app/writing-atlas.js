@@ -20,6 +20,8 @@ let writingDataPromise = null;
 let writingMap = null;
 let writingMapReady = false;
 let writingSelected = null;
+let writingSelectedShared = null;   // un pays à plusieurs écritures, choisi sur la carte (l'Inde) : on en montre la liste
+let writingSampleIndex = 0;          // l'exemple (la langue) affiché dans la fiche de l'écriture choisie
 const writingEventsCache = new Map();
 
 function writingLoad() {
@@ -31,6 +33,7 @@ function writingLoad() {
             byId: new Map(json.scripts.map(s => [s.id, s])),
             frText: json.frText,
             overview: WritingCore.overview(json.scripts),
+            shared: new Map((json.shared || []).map(s => [s.id, s])),
             zones: new Map(json.scripts.map(s => [s.id, WritingCore.preparedZones(s)]))
         };
         return true;
@@ -77,6 +80,13 @@ function toolWritingRenderLegend() {
         li.appendChild(document.createTextNode(' ' + type.id));
         holder.appendChild(li);
     });
+    const shared = document.createElement('li');
+    const dot = document.createElement('span');
+    dot.className = 'tool-history-dot';
+    dot.style.background = WritingCore.SHARED_COLOR;
+    dot.setAttribute('aria-hidden', 'true');
+    shared.append(dot, document.createTextNode(' ' + t('tools.writing_shared_legend')));
+    holder.appendChild(shared);
 }
 
 // Le bouton « ? » de la légende : ce que sont les six types, chacun avec quelques écritures de l'Atlas en exemple.
@@ -150,7 +160,8 @@ function writingBaseCollection() {
     const features = countriesData.geo.features.map(f => {
         const sid = writingData.overview.get(f.properties.id);
         const type = sid ? WritingCore.typeOf(writingData.byId.get(sid)) : null;
-        return { type: 'Feature', geometry: f.geometry, properties: { id: f.properties.id, ws: sid || '', wc: type ? type.color : '' } };
+        const shared = !sid && writingData.shared.has(f.properties.id);
+        return { type: 'Feature', geometry: f.geometry, properties: { id: f.properties.id, ws: sid || '', wm: shared ? 1 : 0, wc: type ? type.color : shared ? WritingCore.SHARED_COLOR : '' } };
     });
     return { type: 'FeatureCollection', features };
 }
@@ -218,6 +229,7 @@ function writingAddLayers() {
         if (zone) { toolWritingSelect(zone.properties.sid, { fromMap: true }); return; }
         const country = map.queryRenderedFeatures(event.point, { layers: ['base-land'] })[0];
         if (country && country.properties.ws) toolWritingSelect(country.properties.ws, { fromMap: true });
+        else if (country && country.properties.wm) toolWritingSelectShared(country.properties.id);
     });
     map.on('mouseenter', 'base-land', () => { map.getCanvas().style.cursor = 'pointer'; });
     map.on('mouseleave', 'base-land', () => { map.getCanvas().style.cursor = ''; });
@@ -295,7 +307,8 @@ function toolWritingSelect(id, how) {
     if (!script) return;
     // Retoucher l'écriture déjà choisie, sur la carte, ne recadre rien : le recadrage animé vers une vue presque identique faisait trembler la carte.
     const again = writingSelected === id && how && how.fromMap;
-    if (again) return;   // la carte et la fiche montrent déjà cette écriture : rien à refaire (ni à reconstruire, ce qui ferait clignoter la fiche)
+    if (again) return;
+    writingSelectedShared = null;   // la carte et la fiche montrent déjà cette écriture : rien à refaire (ni à reconstruire, ce qui ferait clignoter la fiche)
     writingSelected = id;
     if (how && how.fromSearch) {
         document.getElementById('tool-writing-input').value = '';
@@ -303,7 +316,7 @@ function toolWritingSelect(id, how) {
     }
     document.getElementById('tool-writing-select').value = id;
     writingShowOnMap(script, true);
-    toolWritingRenderFiche(script);
+    toolWritingRenderFiche(script, how && how.language);
     // On montre la CARTE, pas la fiche : la fiche est longue (texte, faits, événements), et la faire défiler dans l'écran chasserait la carte,
     // où l'on vient de voir l'aire de l'écriture. Elle est dessous ; on descend quand on veut la lire. (Un choix fait dans la recherche ou le menu,
     // au-dessus de la carte, ramène la carte à l'écran ; un toucher sur la carte ne bouge rien.)
@@ -326,7 +339,123 @@ function writingRow(dl, labelKey, value, note) {
     dl.appendChild(dd);
 }
 
-function toolWritingRenderFiche(script) {
+// Les exemples d'une écriture : une langue à la fois, avec ← Langue → pour passer à la suivante (le latin s'écrit en douze langues, le
+// cyrillique en quatre). `lang` choisit la bonne police et la bonne mise en forme, `dir` le sens d'écriture.
+function toolWritingRenderSample(script) {
+    const box = document.getElementById('tool-writing-sample-box');
+    if (!box) return;
+    const samples = script.samples;
+    const i = Math.max(0, Math.min(writingSampleIndex, samples.length - 1));
+    const sample = samples[i];
+    const label = document.createElement('h4');
+    label.className = 'tool-h';
+    label.textContent = t(sample.kind === 'udhr' ? 'tools.writing_sample_udhr' : 'tools.writing_sample_words');
+    const text = document.createElement('p');
+    text.className = 'tool-writing-sample';
+    text.setAttribute('lang', sample.lang);
+    text.setAttribute('dir', sample.dir);
+    text.textContent = sample.text;
+    box.replaceChildren(label, text);
+    // ← Langue → : la langue de l'exemple est toujours dite ; les flèches ne paraissent que s'il y a une autre langue de ce côté-là.
+    const nav = document.createElement('div');
+    nav.className = 'tool-writing-lang';
+    nav.setAttribute('role', 'group');
+    nav.setAttribute('aria-label', t('tools.writing_lang_label'));
+    const arrow = (dir, glyph, key) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-writing-arrow';
+        btn.textContent = glyph;
+        btn.setAttribute('aria-label', t(key));
+        const has = dir < 0 ? i > 0 : i < samples.length - 1;
+        btn.classList.toggle('is-off', !has);
+        btn.disabled = !has;
+        btn.onclick = () => { writingSampleIndex = i + dir; toolWritingRenderSample(script); const kept = box.querySelector('.tool-writing-arrow:not(.is-off)'); if (kept && document.activeElement === document.body) kept.focus({ preventScroll: true }); };
+        return btn;
+    };
+    const name = document.createElement('span');
+    name.className = 'tool-writing-lang-name';
+    name.setAttribute('aria-live', 'polite');
+    name.textContent = sample.language;
+    if (samples.length > 1) {
+        const count = document.createElement('small');
+        count.textContent = ' ' + (i + 1) + '/' + samples.length;
+        name.appendChild(count);
+    }
+    nav.append(arrow(-1, '←', 'tools.writing_lang_prev'), name, arrow(1, '→', 'tools.writing_lang_next'));
+    if (samples.length === 1) nav.classList.add('is-single');
+    box.appendChild(nav);
+    if (sample.translit) {
+        const translit = document.createElement('p');
+        translit.className = 'tool-writing-translit';
+        translit.textContent = sample.translit;
+        box.appendChild(translit);
+    }
+    // Le début de l'article 1er est traduit une fois pour toutes ; pour l'exemple en français, la traduction répéterait l'original.
+    const meaning = sample.kind === 'udhr' ? (sample.lang === 'fr' ? '' : '« ' + writingData.frText + ' »') : sample.meaning;
+    if (meaning) {
+        const fr = document.createElement('p');
+        fr.className = 'tool-small';
+        fr.textContent = meaning;
+        box.appendChild(fr);
+    }
+}
+
+// Un pays à plusieurs écritures (l'Inde, le Sri Lanka), touché sur la carte : la carte le montre, la fiche en liste les écritures, à choisir.
+function toolWritingSelectShared(id) {
+    if (!writingData || !countriesData) return;
+    const info = writingData.shared.get(id);
+    if (!info || writingSelectedShared === id) return;
+    writingSelected = null;
+    writingSelectedShared = id;
+    document.getElementById('tool-writing-select').value = '';
+    if (writingMap && writingMapReady) {
+        writingMap.setFilter('area-countries', ['==', ['get', 'id'], id]);
+        writingMap.setPaintProperty('base-land', 'fill-opacity', 0.3);
+        const none = { type: 'FeatureCollection', features: [] };
+        writingMap.getSource('zones').setData(none);
+        writingMap.getSource('origin').setData(none);
+        writingMap.getSource('origin-name').setData(none);
+        const prepared = countriesData.prepared.get(id);
+        if (prepared) {
+            const b = prepared.largest;
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            writingMap.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 40, maxZoom: 5, duration: reduce ? 0 : 700 });
+        }
+    }
+    const panel = document.getElementById('tool-writing-fiche');
+    while (panel.firstChild) panel.removeChild(panel.firstChild);
+    const head = document.createElement('h3');
+    head.className = 'tool-countries-name';
+    head.textContent = info.name;
+    const badge = document.createElement('p');
+    badge.className = 'tool-countries-badge';
+    badge.textContent = t('tools.writing_shared_badge', { n: info.scripts.length });
+    const note = document.createElement('p');
+    note.className = 'tool-small';
+    note.textContent = info.note;
+    const prompt = document.createElement('h4');
+    prompt.className = 'tool-h';
+    prompt.textContent = t('tools.writing_shared_choose');
+    const list = document.createElement('div');
+    list.className = 'tool-countries-event-list';
+    info.scripts.forEach(sid => {
+        const script = writingData.byId.get(sid);
+        if (!script) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-countries-event tool-writing-choice';
+        const name = document.createElement('strong');
+        name.textContent = script.name;
+        const language = (info.languages && info.languages[sid]) || script.samples[0].language;
+        btn.append(name, document.createTextNode(' · ' + script.type + ' · ' + language));
+        btn.onclick = () => toolWritingSelect(sid, { language: info.languages && info.languages[sid] });
+        list.appendChild(btn);
+    });
+    panel.append(head, badge, note, prompt, list);
+}
+
+function toolWritingRenderFiche(script, language) {
     const panel = document.getElementById('tool-writing-fiche');
     while (panel.firstChild) panel.removeChild(panel.firstChild);
     const type = WritingCore.typeOf(script);
@@ -339,30 +468,13 @@ function toolWritingRenderFiche(script) {
     badge.textContent = script.type + ' · ' + WritingCore.periodText(script) + ' · ' + script.status;
     panel.appendChild(badge);
 
-    // Le texte dans la graphie d'origine : `lang` choisit la bonne police de l'appareil, `dir` le sens d'écriture.
-    const label = document.createElement('h4');
-    label.className = 'tool-h';
-    label.textContent = t(script.kind === 'udhr' ? 'tools.writing_sample_udhr' : 'tools.writing_sample_words');
-    panel.appendChild(label);
-    const sample = document.createElement('p');
-    sample.className = 'tool-writing-sample';
-    sample.setAttribute('lang', script.lang);
-    sample.setAttribute('dir', script.dir);
-    sample.textContent = script.text;
-    panel.appendChild(sample);
-    if (script.translit) {
-        const translit = document.createElement('p');
-        translit.className = 'tool-writing-translit';
-        translit.textContent = script.translit;
-        panel.appendChild(translit);
-    }
-    const meaning = script.kind === 'udhr' ? '« ' + writingData.frText + ' »' : script.meaning;
-    if (meaning) {
-        const fr = document.createElement('p');
-        fr.className = 'tool-small';
-        fr.textContent = meaning;
-        panel.appendChild(fr);
-    }
+    // Le texte dans la graphie d'origine, dans une langue qu'on change avec les flèches (voir toolWritingRenderSample).
+    const box = document.createElement('div');
+    box.id = 'tool-writing-sample-box';
+    panel.appendChild(box);
+    // L'exemple de départ : la langue demandée (l'ourdou, depuis la liste de l'Inde), sinon la première.
+    writingSampleIndex = Math.max(0, script.samples.findIndex(x => x.language === language));
+    toolWritingRenderSample(script);
     // Les écritures qui ont leur police dans l'app (css/fonts.css, « HX Ecritures ») n'ont pas besoin d'avertissement ; seuls le chinois, le
     // japonais et le coréen dépendent des polices de l'appareil (présentes partout, mais pas sur un poste sans police CJK).
     if (WRITING_DEVICE_FONT.has(script.id)) {
