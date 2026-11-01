@@ -15244,3 +15244,18 @@ body[data-view-profile="religieux"] .league-btn {
     font-size: 14px;
     color: var(--text-dark);
 }
+
+.tool-writing-reveal {
+    margin: 4px 0 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface-2);
+}
+
+.tool-writing-reveal p {
+    margin: 2px 0;
+}
+
+.tool-writing-play {
+    margin: 10px 0;
+}

@@ -329,6 +329,13 @@ function toolWritingRenderFiche(script) {
     description.textContent = script.description;
     panel.appendChild(description);
 
+    const play = document.createElement('button');
+    play.type = 'button';
+    play.className = 'btn tool-writing-play';
+    play.textContent = t('tools.writing_play');
+    play.onclick = () => openWritingQuizMenu('screen-tool-writing');
+    panel.appendChild(play);
+
     const events = document.createElement('div');
     events.className = 'tool-countries-events';
     events.id = 'tool-writing-events';

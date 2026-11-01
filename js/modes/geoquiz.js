@@ -160,6 +160,7 @@ function geoQuizSetPref(key, value, groupId) {
     geoQuizPrefsSave(geoQuizPrefs);
     geoQuizRenderSettings();
     cityGameRenderSettings();
+    if (typeof writingQuizRenderSettings === 'function') writingQuizRenderSettings();
     const kept = document.querySelector('#' + groupId + ' .geoquiz-chip[aria-pressed="true"]');
     if (kept) kept.focus({ preventScroll: true });
 }

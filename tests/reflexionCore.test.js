@@ -270,8 +270,8 @@ test('la salle de jeux : textes, scripts et écrans des jeux de réflexion', () 
     ['games-h-mini', 'games-h-arcade', 'games-h-reflexion'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
     // Les cartes de la salle de jeux seulement (la boîte à outils réutilise la même classe, dans son propre écran).
     const hub = html.slice(html.indexOf('id="screen-arcade"'), html.indexOf('<div id="screen-', html.indexOf('id="screen-arcade"') + 10));
-    // 17 + le quiz des pays (js/modes/geoquiz.js) + la carte « Villes du monde » (js/modes/cities.js).
-    assert.equal((hub.match(/class="arcade-card"/g) || []).length, 19);
+    // 17 + le quiz des pays (js/modes/geoquiz.js) + la carte « Villes du monde » (js/modes/cities.js) + le Quiz des écritures (js/modes/writingquiz.js).
+    assert.equal((hub.match(/class="arcade-card"/g) || []).length, 20);
 });
 
 // --- Contenu rédigé à la main ---------------------------------------------------------------------------

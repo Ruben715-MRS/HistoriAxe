@@ -41,8 +41,10 @@
     function yearText(y) { return y < 0 ? (-y) + ' av. J.-C.' : String(y); }
 
     // « vers 700 av. J.-C. » ; pour une écriture historique, la fourchette : « vers 1450 av. J.-C. – vers 1200 av. J.-C. ».
+    function startText(script) { return (script.approx ? 'vers ' : '') + yearText(script.from); }
+
     function periodText(script) {
-        var start = (script.approx ? 'vers ' : '') + yearText(script.from);
+        var start = startText(script);
         if (script.to == null) return start;
         // « vers 3200 av. J.-C. – 394 ap. J.-C. » : quand la fourchette passe l'an 1, la fin dit de quelle ère elle est.
         return start + ' – ' + yearText(script.to) + (script.from < 0 && script.to > 0 ? ' ap. J.-C.' : '');
@@ -134,7 +136,7 @@
     }
 
     return {
-        TYPES: TYPES, typeOf: typeOf, yearText: yearText, periodText: periodText, inSpan: inSpan, searchScripts: searchScripts,
+        TYPES: TYPES, typeOf: typeOf, yearText: yearText, startText: startText, periodText: periodText, inSpan: inSpan, searchScripts: searchScripts,
         groupedByType: groupedByType, closeRing: closeRing, zoneFeatures: zoneFeatures, preparedZones: preparedZones, inArea: inArea,
         areaBox: areaBox, overview: overview, sharedCountries: sharedCountries
     };

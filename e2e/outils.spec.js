@@ -1326,3 +1326,47 @@ test('atlas des écritures : la recherche par écriture, langue ou pays donne la
     await page.locator('#screen-tool-writing .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
 });
+
+test('quiz des écritures : le bouton de la fiche ouvre le menu ; texte → nom, carte du berceau, classement par ancienneté ; retour à la fiche', async ({ page }) => {
+    await page.waitForFunction(() => window.bdd && window.bdd.some(c => (c.themes || []).some(t => t.id === 'thm_aut')), null, { timeout: 45_000 });
+    await ouvrir(page, 'Atlas des écritures');
+    await page.waitForFunction(() => typeof writingData !== 'undefined' && writingData !== null);
+    await page.locator('#tool-writing-select').selectOption('arabe');
+    await page.locator('#tool-writing-fiche .tool-writing-play').click();
+    expect(await visibleScreen(page)).toBe('screen-writingquiz');
+    await expect(page.locator('#wq-menu .btn')).toHaveText(['Quelle est cette écriture ?', 'Où est née cette écriture ?', 'Classer par ancienneté']);
+    await expect(page.locator('#wq-scope .geoquiz-chip')).toHaveText(['Toutes', 'Actuelles', 'Historiques']);
+
+    // 1. un texte, quatre noms ; la correction dit le nom, le type et le berceau
+    await page.locator('#wq-menu .btn').nth(0).click();
+    await expect(page.locator('#wq-ask')).toHaveText('De quelle écriture est ce texte ?');
+    await expect(page.locator('#wq-sample')).toBeVisible();
+    await expect(page.locator('#wq-options .quiz-option')).toHaveCount(4);
+    await page.locator('#wq-options .quiz-option').first().click();
+    await expect(page.locator('#wq-feedback')).toContainText(/Bonne réponse|Raté/);
+    await expect(page.locator('#wq-reveal')).toBeVisible();
+    await page.locator('#wq-next').click();
+    await expect(page.locator('#wq-progress')).toHaveText('Question 2 sur 10');
+    // « Retour » ramène au menu, puis à la fiche de l'Atlas
+    await page.locator('#screen-writingquiz .back-btn').click();
+    await expect(page.locator('#wq-menu')).toBeVisible();
+
+    // 2. la carte muette : un clic donne les points selon la distance, et dévoile le berceau
+    await page.locator('#wq-menu .btn').nth(1).click();
+    await page.waitForFunction(() => wqMapReady === true);
+    await expect(page.locator('#wq-map-wrap')).toBeVisible();
+    await page.evaluate(() => wqTap(0, 0));
+    await expect(page.locator('#wq-feedback')).toContainText('km de');
+    await expect(page.locator('#wq-next')).toBeVisible();
+    await page.locator('#screen-writingquiz .back-btn').click();
+
+    // 3. classer quatre écritures : les quatre choix, puis la correction avec les dates
+    await page.locator('#wq-menu .btn').nth(2).click();
+    await expect(page.locator('#wq-options .quiz-option')).toHaveCount(4);
+    for (let i = 0; i < 4; i++) await page.locator('#wq-options .quiz-option:not(:disabled)').first().click();
+    await expect(page.locator('#wq-feedback')).toContainText('bien placée(s)');
+    await expect(page.locator('#wq-feedback')).toContainText('L\'ordre était');
+    await page.locator('#screen-writingquiz .back-btn').click();
+    await page.locator('#screen-writingquiz .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-writing');
+});

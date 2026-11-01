@@ -117,6 +117,7 @@ test('l\'aire est cohérente avec le point : un lieu connu est dans l\'aire de l
 test('les dates : « vers », avant J.-C., fourchette des écritures historiques', () => {
     assert.equal(W.periodText(get('latin')), 'vers 700 av. J.-C.');
     assert.equal(W.periodText(get('hangeul')), '1443');
+    assert.equal(W.startText(get('ogham')), 'vers 400', 'le classement par ancienneté ne montre que l\'apparition');
     assert.equal(W.periodText(get('lineaire_b')), 'vers 1450 av. J.-C. – 1200 av. J.-C.');
     assert.equal(W.periodText(get('hieroglyphes')), 'vers 3200 av. J.-C. – 394 ap. J.-C.');
     assert.ok(W.inSpan(get('lineaire_b'), -1300));

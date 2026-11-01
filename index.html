@@ -772,6 +772,13 @@
                         <small data-i18n="cities.card_desc"></small>
                     </span>
                 </button>
+                <button type="button" class="arcade-card" onclick="openWritingQuizMenu('screen-arcade')">
+                    <span class="arcade-card-icon" aria-hidden="true">✍️</span>
+                    <span class="arcade-card-text">
+                        <strong data-i18n="writingquiz.card_title"></strong>
+                        <small data-i18n="writingquiz.card_desc"></small>
+                    </span>
+                </button>
             </div>
         </section>
 
@@ -1779,6 +1786,62 @@
             <button type="button" class="btn" onclick="openCitiesMenu()" data-i18n="cities.back">Autres jeux sur les villes</button>
         </div>
         <p class="tool-small" id="cities-credit" data-i18n="cities.credit"></p>
+    </div>
+
+    <!-- ÉCRAN : QUIZ DES ÉCRITURES (voir js/modes/writingquiz.js ; lancé depuis la Salle de jeux ou la fiche de l'Atlas des écritures) -->
+    <div id="screen-writingquiz" class="list-screen hidden">
+        <button class="back-btn" onclick="writingQuizQuit()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="writingquiz.title">Quiz des écritures</h2>
+        <p class="tool-msg" id="wq-status" role="status"></p>
+        <div id="wq-menu" class="geoquiz-menu">
+            <p class="modes-header-subtitle" data-i18n="writingquiz.menu_intro">Trois jeux sur les alphabets et les écritures du monde.</p>
+            <div class="geoquiz-settings">
+                <div class="geoquiz-setting" role="group" aria-labelledby="wq-scope-title">
+                    <h3 class="geoquiz-setting-title" id="wq-scope-title" data-i18n="writingquiz.scope_title">Écritures</h3>
+                    <div class="geoquiz-chips" id="wq-scope"></div>
+                </div>
+                <div class="geoquiz-setting" role="group" aria-labelledby="wq-timer-title">
+                    <h3 class="geoquiz-setting-title" id="wq-timer-title" data-i18n="geoquiz.timer_title">Chrono (temps accordé par question)</h3>
+                    <div class="geoquiz-chips" id="wq-timer-choice"></div>
+                    <p class="tool-small" data-i18n="geoquiz.timer_hint"></p>
+                </div>
+            </div>
+            <button type="button" class="btn" onclick="openWritingQuizGame('name')" data-i18n="writingquiz.menu_name">Quelle est cette écriture ?</button>
+            <button type="button" class="btn" onclick="openWritingQuizGame('map')" data-i18n="writingquiz.menu_map">Où est née cette écriture ?</button>
+            <button type="button" class="btn" onclick="openWritingQuizGame('order')" data-i18n="writingquiz.menu_order">Classer par ancienneté</button>
+        </div>
+        <div id="wq-play" class="geoquiz-play hidden">
+            <div class="cities-bar">
+                <p class="tool-small" id="wq-progress" aria-live="polite"></p>
+                <p class="tool-small" id="wq-score-now"></p>
+            </div>
+            <div class="geoquiz-timer hidden" id="wq-timer" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Temps restant" data-i18n-attr="aria-label:geoquiz.timer_label">
+                <span class="geoquiz-timer-fill" id="wq-timer-fill"></span>
+                <span class="geoquiz-timer-text" id="wq-timer-text"></span>
+            </div>
+            <div class="geoquiz-card">
+                <p class="geoquiz-ask" id="wq-ask"></p>
+                <p class="tool-writing-sample hidden" id="wq-sample"></p>
+            </div>
+            <div class="geoquiz-options" id="wq-options"></div>
+            <div id="wq-map-wrap" class="hidden">
+                <div class="cities-map-frame">
+                    <div id="wq-map" class="tool-countries-map geoquiz-map" tabindex="0" role="application" aria-label="Carte du monde : touchez le berceau de l'écriture" data-i18n-attr="aria-label:writingquiz.map_label"></div>
+                    <div class="cities-crosshair" aria-hidden="true"></div>
+                </div>
+                <p class="tool-small" data-i18n="cities.map_hint">Au clavier : les flèches déplacent la carte, Entrée pose le repère au centre.</p>
+            </div>
+            <p class="tool-small" id="wq-sequence" role="status" aria-live="polite"></p>
+            <button type="button" class="btn hidden" id="wq-reset" onclick="writingQuizResetOrder()" data-i18n="cities.order_reset">Recommencer</button>
+            <p class="geoquiz-feedback" id="wq-feedback" role="status" aria-live="polite"></p>
+            <div class="tool-writing-reveal hidden" id="wq-reveal"></div>
+            <button type="button" class="btn hidden" id="wq-next" onclick="writingQuizNext()"></button>
+        </div>
+        <div id="wq-end" class="geoquiz-end hidden">
+            <p class="geoquiz-score" id="wq-score" tabindex="-1" role="status"></p>
+            <button type="button" class="btn" onclick="openWritingQuizMenu()" data-i18n="writingquiz.again">Autres jeux sur les écritures</button>
+        </div>
+        <p class="tool-small" data-i18n="writingquiz.credit"></p>
     </div>
 
     <!-- ÉCRAN : QUIZ DES PAYS (lancé depuis l'Atlas des pays ou la Salle de jeux — voir js/modes/geoquiz.js) -->
@@ -3984,7 +4047,9 @@
     <script src="js/historyMapsCore.js"></script>
     <script src="js/app/history-maps.js"></script>
     <script src="js/writingCore.js"></script>
+    <script src="js/writingQuizCore.js"></script>
     <script src="js/app/writing-atlas.js"></script>
+    <script src="js/modes/writingquiz.js"></script>
     <script src="js/measuresCore.js"></script>
     <script src="js/app/biblical-measures.js"></script>
     <script src="js/biblicalMapsCore.js"></script>
