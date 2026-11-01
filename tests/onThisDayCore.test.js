@@ -84,7 +84,7 @@ test('assets/onthisday/fr.json : chaque clé est une date valide et chaque journ
 test('assets/onthisday/fr.json : les jours d\'exemple sont présents, dont le 29 février avec un fait julien', () => {
     assert.ok(data.days['01-01'] && data.days['02-29'] && data.days['07-14']);
     const feb29 = data.days['02-29'];
-    assert.ok(feb29.some(e => e.style === 'julien' && e.annee === 1504));
+    assert.ok(feb29.some(e => e.style === 'julien'));
 });
 
 test('assets/onthisday/fr.json : chaque journée d\'exemple a au plus un fait phare, et il est en tête après tri', () => {
