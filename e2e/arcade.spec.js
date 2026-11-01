@@ -651,12 +651,13 @@ test('Calendrier de l\'Avent : jouer toutes les cases offre le costume de Père 
     expect(state.equipped.costume).toBe('costume-fete');
 });
 
-test('Quiz des fêtes : un quatrième mini-jeu, après les siècles romains, qui propose les jeux de fête de la plus proche à la plus lointaine', async ({ page }) => {
+test('Quiz des fêtes : le premier mini-jeu, avant la roue des fêtes, qui propose les jeux de fête de la plus proche à la plus lointaine', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     const mini = page.locator('section[aria-labelledby="games-h-mini"] .arcade-card');
     await expect(mini).toHaveCount(4);
-    await expect(mini.nth(2)).toContainText('Siècles en chiffres romains');
-    await expect(mini.nth(3)).toContainText('Quiz des fêtes');
+    await expect(mini.nth(0)).toContainText('Quiz des fêtes');
+    await expect(mini.nth(1)).toContainText('La roue des fêtes');
+    await expect(mini.nth(3)).toContainText('Siècles en chiffres romains');
     await expect(page.locator('#screen-arcade #arcade-card-advent, #screen-arcade #arcade-card-halloween, #screen-arcade #arcade-card-aprilfool')).toHaveCount(0);
     const setDay = (m, d) => page.evaluate(([mo, da]) => {
         const day = () => new Date(2026, mo, da);
@@ -666,7 +667,7 @@ test('Quiz des fêtes : un quatrième mini-jeu, après les siècles romains, qui
     // Le 1er novembre : l'Avent d'abord (dans 30 jours), puis le poisson d'avril (151), puis Halloween (364).
     await setDay(10, 1);
     await expect(page.locator('#arcade-best-fetes')).toHaveText("Prochaine fête : Calendrier de l'Avent, dans 30 jours");
-    await mini.nth(3).click();
+    await mini.nth(0).click();
     expect(await visibleScreen(page)).toBe('screen-fetes');
     await expect(page.locator('#screen-fetes h2')).toHaveText('Quiz des fêtes');
     await expect(page.locator('#fetes-next')).toHaveText("Prochaine fête : Calendrier de l'Avent, dans 30 jours");

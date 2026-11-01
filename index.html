@@ -786,6 +786,14 @@
             <h3 id="games-h-mini" data-i18n="games.mini_title">Mini-jeux</h3>
             <p class="games-section-desc" data-i18n="games.mini_desc"></p>
             <div class="arcade-menu">
+            <button type="button" class="arcade-card" id="arcade-card-fetes" onclick="openFetes('screen-arcade')">
+                <span class="arcade-card-icon" aria-hidden="true">🎉</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="fetes.title"></strong>
+                    <small data-i18n="fetes.desc"></small>
+                    <small class="arcade-best" id="arcade-best-fetes"></small>
+                </span>
+            </button>
             <button type="button" class="arcade-card" onclick="openWheel('screen-arcade')">
                 <span class="arcade-card-icon" aria-hidden="true">🎡</span>
                 <span class="arcade-card-text">
@@ -808,14 +816,6 @@
                     <strong data-i18n="roman.title"></strong>
                     <small data-i18n="roman.desc"></small>
                     <small class="arcade-best" id="arcade-best-roman"></small>
-                </span>
-            </button>
-            <button type="button" class="arcade-card" id="arcade-card-fetes" onclick="openFetes('screen-arcade')">
-                <span class="arcade-card-icon" aria-hidden="true">🎉</span>
-                <span class="arcade-card-text">
-                    <strong data-i18n="fetes.title"></strong>
-                    <small data-i18n="fetes.desc"></small>
-                    <small class="arcade-best" id="arcade-best-fetes"></small>
                 </span>
             </button>
             </div>

@@ -538,7 +538,7 @@ le vérifie). **Tout ce contenu est à relire par un enseignant.**
 
 | Section | Jeux | Principe |
 |---|---|---|
-| **Mini-jeux** | la roue des fêtes, le convertisseur d'ères, les siècles en chiffres romains, le quiz des fêtes (poisson d'avril, Halloween, calendrier de l'Avent) | courts, liés à une notion du cours, avec des étoiles (aussi proposés dans la fiche de leur niveau du Monde 0) |
+| **Mini-jeux** | le quiz des fêtes (poisson d'avril, Halloween, calendrier de l'Avent), la roue des fêtes, le convertisseur d'ères, les siècles en chiffres romains | courts, liés à une notion du cours, avec des étoiles (aussi proposés dans la fiche de leur niveau du Monde 0) |
 | **Jeux d'arcade** | Snake, Tetris, Pac-Man, Space Invaders, Casse-briques des repères, Flappy Clio, Course de chars de la frise | de l'adresse en temps réel, un score à battre |
 | **Jeux de réflexion** | Memory, Qui suis-je ?, Cause ou conséquence ?, Chasse aux anachronismes, Pendu des dates | au tour par tour, sans minuteur |
 
@@ -598,7 +598,7 @@ Deux mini-jeux de plus, dont le contenu écrit à la main est **à relire par un
   l'an 1700 appartient au XVIIe ; l'an 100 av. J.-C. ouvre le IIe siècle av. J.-C.), et **remettre dans l'ordre chronologique** plusieurs siècles écrits en
   chiffres romains (av. J.-C. compris, où l'ordre s'inverse). 100 points par bonne réponse, −25 par erreur dans l'ordre. Aussi proposé dans la fiche du
   niveau 5 du Monde 0, à côté du Tetris.
-- **Quiz des fêtes** (quatrième mini-jeu de la Salle de jeux, après les siècles en chiffres romains ; `openFetes` dans `js/app/minigames.js`) : un appui ouvre
+- **Quiz des fêtes** (premier mini-jeu de la Salle de jeux, avant la roue des fêtes ; `openFetes` dans `js/app/minigames.js`) : un appui ouvre
   un écran qui propose les jeux de fête, chacun à ouvrir le bon jour. Ils sont **classés de la fête la plus proche à la plus lointaine**, avec en tête
   « Prochaine fête : *Halloween*, dans 12 jours » (« demain ! », « Aujourd'hui », « En ce moment » pour l'Avent, ouvert tout décembre) ; la carte de la
   Salle de jeux affiche la même ligne. Le calcul (`MiniGamesCore.fetesOrder`, dates calendaires UTC : l'heure d'été ne décale rien) et la liste des fêtes
