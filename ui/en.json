@@ -2556,6 +2556,7 @@
     "menu_neighbor": "Neighbours: who shares a border?",
     "menu_more": "Higher or lower: which of the two?",
     "menu_area": "Rank by area: largest to smallest",
+    "menu_pop": "Rank by population: most to least populous",
     "menu_leader": "Heads of state: who ruled in…?",
     "menu_duel": "Duel: take turns, the same number of questions",
     "form_neighbor": "Neighbours",
@@ -2628,22 +2629,26 @@
     "timer_3": "3 s",
     "timer_7": "7 s"
   },
-  "areaorder": {
-    "title": "Rank by area",
-    "menu_hint": "Country names to put in order, from largest to smallest: 3 countries on easy, 4 on medium, 5 on hard.",
-    "ask": "Rank these {n} countries, from largest to smallest.",
+  "rankorder": {
+    "title_area": "Rank by area",
+    "title_pop": "Rank by population",
+    "menu_hint": "Country names to put in order, from largest to smallest (area) or from most to least populous (population): 3 countries on easy, 4 on medium, 5 on hard.",
+    "ask_area": "Rank these {n} countries, from largest to smallest.",
+    "ask_pop": "Rank these {n} countries, from most to least populous.",
     "progress": "Question {n} of {total}",
     "score_now": "Score: {score} pts",
     "sequence": "Your order: {list}",
     "result": "{n} of {total} countries in the right place: {points} pts.",
     "timeout": "Time's up: 0 pts.",
-    "reveal_title": "From largest to smallest:",
+    "reveal_title_area": "From largest to smallest:",
+    "reveal_title_pop": "From most to least populous:",
     "none": "Not enough countries for a game: widen the zone or the difficulty.",
     "score_end": "Score: {score} pts out of {max}",
     "score_timed": "Score: {score} pts (speed bonus included)",
     "replay": "Play again",
     "back": "Back to the Countries quiz",
-    "credit": "Areas: Wikidata (CC0). Sources differ a little (inland waters included or not, overseas territories): two neighbours in a ranking therefore always differ by at least 10 to 25%."
+    "credit_area": "Areas: Wikidata (CC0). Sources differ a little (inland waters included or not, overseas territories): two neighbours in a ranking therefore always differ by at least 10 to 25%.",
+    "credit_pop": "Populations: rounded 2024 estimates. Sources differ a little (census or estimate, year): two neighbours in a ranking therefore always differ by at least 10 to 25%."
   },
   "cities": {
     "title": "World cities",

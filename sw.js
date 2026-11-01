@@ -12,7 +12,7 @@
 // 'install' recharge tout depuis le réseau. Un pack de langue ou un texte
 // d'UI modifié qui ne s'affiche pas malgré un déploiement réussi est
 // généralement le signe que l'un de ces deux numéros n'a pas été incrémenté.
-const CACHE_VERSION = '1.4.384';
+const CACHE_VERSION = '1.4.385';
 const APP_SHELL_CACHE = `historiaxe-shell-v${CACHE_VERSION}`;
 const DATA_CACHE = 'historiaxe-data-v1.0.192';
 
@@ -180,9 +180,9 @@ const APP_SHELL_FILES = [
     './js/cityGameCore.js',
     './js/cityHistoryCore.js',
     './js/cityPhotoCore.js',
-    './js/areaOrderCore.js',
+    './js/rankOrderCore.js',
     './js/modes/geoquiz.js',
-    './js/modes/areaorder.js',
+    './js/modes/rankorder.js',
     './js/modes/cities.js',
     './js/app/calendar.js',
     './js/onThisDayCore.js',

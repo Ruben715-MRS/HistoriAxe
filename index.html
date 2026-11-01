@@ -1844,36 +1844,36 @@
         <p class="tool-small" data-i18n="writingquiz.credit"></p>
     </div>
 
-    <!-- ÉCRAN : CLASSER PAR SUPERFICIE (lancé depuis le menu du Quiz des pays — voir js/modes/areaorder.js) -->
-    <div id="screen-areaorder" class="list-screen hidden">
-        <button class="back-btn" onclick="areaOrderQuit()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="areaorder.title">Classer par superficie</h2>
-        <p class="tool-msg" id="ao-status" role="status"></p>
-        <div id="ao-play" class="geoquiz-play hidden">
+    <!-- ÉCRAN : CLASSER PAR SUPERFICIE (lancé depuis le menu du Quiz des pays — voir js/modes/rankorder.js) -->
+    <div id="screen-rankorder" class="list-screen hidden">
+        <button class="back-btn" onclick="rankOrderQuit()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" id="ro-title">Classer par superficie</h2>
+        <p class="tool-msg" id="ro-status" role="status"></p>
+        <div id="ro-play" class="geoquiz-play hidden">
             <div class="cities-bar">
-                <p class="tool-small" id="ao-progress" aria-live="polite"></p>
-                <p class="tool-small" id="ao-score-now"></p>
+                <p class="tool-small" id="ro-progress" aria-live="polite"></p>
+                <p class="tool-small" id="ro-score-now"></p>
             </div>
-            <div class="geoquiz-timer hidden" id="ao-timer" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Temps restant" data-i18n-attr="aria-label:geoquiz.timer_label">
-                <span class="geoquiz-timer-fill" id="ao-timer-fill"></span>
-                <span class="geoquiz-timer-text" id="ao-timer-text"></span>
+            <div class="geoquiz-timer hidden" id="ro-timer" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Temps restant" data-i18n-attr="aria-label:geoquiz.timer_label">
+                <span class="geoquiz-timer-fill" id="ro-timer-fill"></span>
+                <span class="geoquiz-timer-text" id="ro-timer-text"></span>
             </div>
             <div class="geoquiz-card">
-                <p class="geoquiz-ask" id="ao-ask"></p>
+                <p class="geoquiz-ask" id="ro-ask"></p>
             </div>
-            <div class="geoquiz-options" id="ao-options"></div>
-            <p class="tool-small" id="ao-sequence" role="status" aria-live="polite"></p>
-            <button type="button" class="btn hidden" id="ao-reset" onclick="areaOrderReset()" data-i18n="cities.order_reset">Recommencer</button>
-            <p class="geoquiz-feedback" id="ao-feedback" role="status" aria-live="polite"></p>
-            <div class="tool-writing-reveal hidden" id="ao-reveal"></div>
-            <button type="button" class="btn hidden" id="ao-next" onclick="areaOrderNext()"></button>
+            <div class="geoquiz-options" id="ro-options"></div>
+            <p class="tool-small" id="ro-sequence" role="status" aria-live="polite"></p>
+            <button type="button" class="btn hidden" id="ro-reset" onclick="rankOrderReset()" data-i18n="cities.order_reset">Recommencer</button>
+            <p class="geoquiz-feedback" id="ro-feedback" role="status" aria-live="polite"></p>
+            <div class="tool-writing-reveal hidden" id="ro-reveal"></div>
+            <button type="button" class="btn hidden" id="ro-next" onclick="rankOrderNext()"></button>
         </div>
-        <div id="ao-end" class="geoquiz-end hidden">
-            <p class="geoquiz-score" id="ao-score" tabindex="-1" role="status"></p>
-            <button type="button" class="btn" onclick="areaOrderReplay()" data-i18n="areaorder.replay">Rejouer</button>
-            <button type="button" class="btn geoquiz-secondary" onclick="areaOrderQuit()" data-i18n="areaorder.back">Retour au Quiz des pays</button>
+        <div id="ro-end" class="geoquiz-end hidden">
+            <p class="geoquiz-score" id="ro-score" tabindex="-1" role="status"></p>
+            <button type="button" class="btn" onclick="rankOrderReplay()" data-i18n="rankorder.replay">Rejouer</button>
+            <button type="button" class="btn geoquiz-secondary" onclick="rankOrderQuit()" data-i18n="rankorder.back">Retour au Quiz des pays</button>
         </div>
-        <p class="tool-small" data-i18n="areaorder.credit"></p>
+        <p class="tool-small" id="ro-credit"></p>
     </div>
 
     <!-- ÉCRAN : QUIZ DES PAYS (lancé depuis l'Atlas des pays ou la Salle de jeux — voir js/modes/geoquiz.js) -->
@@ -1922,8 +1922,9 @@
             <button type="button" class="btn" onclick="startGeoQuizForm('mystery')" data-i18n="geoquiz.menu_mystery">Pays mystère : distance et direction</button>
             <button type="button" class="btn" onclick="startGeoQuizForm('neighbor')" data-i18n="geoquiz.menu_neighbor">Voisins : qui a une frontière avec ?</button>
             <button type="button" class="btn" onclick="startGeoQuizForm('more')" data-i18n="geoquiz.menu_more">Plus ou moins : lequel des deux ?</button>
-            <button type="button" class="btn" onclick="openAreaOrder()" data-i18n="geoquiz.menu_area">Classer par superficie</button>
-            <p class="tool-small" data-i18n="areaorder.menu_hint"></p>
+            <button type="button" class="btn" onclick="openRankOrder('area')" data-i18n="geoquiz.menu_area">Classer par superficie</button>
+            <button type="button" class="btn" onclick="openRankOrder('pop')" data-i18n="geoquiz.menu_pop">Classer par population</button>
+            <p class="tool-small" data-i18n="rankorder.menu_hint"></p>
             <button type="button" class="btn" onclick="startGeoQuizForm('leader')" data-i18n="geoquiz.menu_leader">Chefs d'État : qui dirigeait en… ?</button>
             <h3 class="geoquiz-setting-title" data-i18n="geoquiz.forms_challenge">Défis</h3>
             <button type="button" class="btn" onclick="startGeoQuizForm('burst')" data-i18n="geoquiz.menu_burst">Rafale : 60 secondes, un maximum de réponses</button>
@@ -4070,9 +4071,9 @@
     <script src="js/cityGameCore.js"></script>
     <script src="js/cityHistoryCore.js"></script>
     <script src="js/cityPhotoCore.js"></script>
-    <script src="js/areaOrderCore.js"></script>
+    <script src="js/rankOrderCore.js"></script>
     <script src="js/modes/geoquiz.js"></script>
-    <script src="js/modes/areaorder.js"></script>
+    <script src="js/modes/rankorder.js"></script>
     <script src="js/modes/cities.js"></script>
     <script src="js/app/calendar.js"></script>
     <script src="js/onThisDayCore.js"></script>
