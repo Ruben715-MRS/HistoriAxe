@@ -237,7 +237,9 @@ function writingShowOnMap(script, fit) {
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Une aire qui couvre le monde (latin) ou une seule bordure : on garde la vue d'ensemble.
     if (!box || box[2] - box[0] > 200) {
-        writingMap.fitBounds([[-170, -58], [190, 78]], { padding: 6, duration: reduce ? 0 : 700 });
+        // Une aire qui couvre le monde : si l'on regarde déjà le monde (peu de zoom), on ne bouge rien, plutôt que d'animer vers une vue presque
+        // identique (la carte tremblait) ; si l'on est zoomé sur une région, on revient au monde.
+        if (writingMap.getZoom() >= 1) writingMap.fitBounds([[-170, -58], [190, 78]], { padding: 6, duration: reduce ? 0 : 700 });
         return;
     }
     const o = script.origin;
@@ -291,6 +293,9 @@ function toolWritingSelect(id, how) {
     if (!writingData) return;
     const script = writingData.byId.get(id);
     if (!script) return;
+    // Retoucher l'écriture déjà choisie, sur la carte, ne recadre rien : le recadrage animé vers une vue presque identique faisait trembler la carte.
+    const again = writingSelected === id && how && how.fromMap;
+    if (again) return;   // la carte et la fiche montrent déjà cette écriture : rien à refaire (ni à reconstruire, ce qui ferait clignoter la fiche)
     writingSelected = id;
     if (how && how.fromSearch) {
         document.getElementById('tool-writing-input').value = '';

@@ -1321,6 +1321,13 @@ test('atlas des écritures : la recherche par écriture, langue ou pays donne la
     await expect(fiche.locator('.tool-writing-sample')).toHaveAttribute('lang', 'ru');
     await expect(fiche).toContainText('Vse lyudi');
     await expect(fiche).toContainText('Tous les êtres humains naissent libres');
+    // retoucher l'écriture déjà choisie sur la carte ne recadre rien et ne reconstruit pas la fiche (la carte tremblait)
+    await page.waitForFunction(() => !writingMap.isMoving());
+    const before = await page.evaluate(() => ({ z: writingMap.getZoom(), c: writingMap.getCenter() }));
+    await page.evaluate(() => { window.__fiche = document.querySelector('#tool-writing-fiche .tool-countries-name'); toolWritingSelect('cyrillique', { fromMap: true }); });
+    expect(await page.evaluate(() => writingMap.isMoving())).toBe(false);
+    expect(await page.evaluate(() => ({ z: writingMap.getZoom(), c: writingMap.getCenter() }))).toEqual(before);
+    expect(await page.evaluate(() => window.__fiche === document.querySelector('#tool-writing-fiche .tool-countries-name'))).toBe(true);
     // le menu suit la sélection
     await expect(page.locator('#tool-writing-select')).toHaveValue('cyrillique');
     // par pays, sans accent : « coree » trouve le hangeul ; puis une écriture qui va de droite à gauche
