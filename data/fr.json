@@ -2,8 +2,8 @@
   "version": "1.0.0",
   "lang": "fr",
   "name": "Français (Intégral)",
-  "totalThemes": 857,
-  "totalEvents": 25930,
+  "totalThemes": 858,
+  "totalEvents": 25999,
   "categories": [
     {
       "nom": "Culture générale",
@@ -40947,14 +40947,6 @@
                   "wikipedia": "https://fr.wikipedia.org/wiki/Auguste_Comte"
                 },
                 {
-                  "id": "phi_29",
-                  "axe": "Le XIXe siècle : positivisme, utilitarisme et nihilisme",
-                  "date": 1867,
-                  "titre": "Karl Marx publie Le Capital",
-                  "description": "Publié en 1867, Le Capital de Karl Marx propose une analyse critique approfondie du système économique capitaliste, développant notamment la théorie de la plus-value extraite du travail des ouvriers. L'ouvrage constitue le socle théorique majeur du marxisme économique. Il influence considérablement la pensée économique et politique du XXe siècle, tant dans les régimes communistes que dans la critique sociale occidentale.",
-                  "wikipedia": "https://fr.wikipedia.org/wiki/Le_Capital"
-                },
-                {
                   "id": "phi_30",
                   "axe": "Le XIXe siècle : positivisme, utilitarisme et nihilisme",
                   "date": 1883,
@@ -41264,7 +41256,6 @@
                 "phi_18",
                 "phi_21",
                 "phi_23",
-                "phi_29",
                 "phi_30",
                 "phi_32",
                 "phi_33",
@@ -41389,6 +41380,604 @@
                 "phi_27",
                 "phi_28",
                 "phi_35"
+              ]
+            },
+            {
+              "id": "thm_idees_economiques",
+              "nom": "Histoire des idées économiques",
+              "difficulte": "Intermédiaire",
+              "events": [
+                {
+                  "id": "eco_1",
+                  "axe": "Des penseurs antiques aux scolastiques : richesse, prix et monnaie",
+                  "date": -362,
+                  "titre": "Xénophon rédige l'Économique",
+                  "description": "Vers 362 av. J.-C., Xénophon compose l'Économique, un dialogue consacré à la bonne gestion du domaine agricole (oikos), dont le mot « économie » tire son origine. Il y vante le travail de la terre, l'organisation du ménage et le rôle du maître. L'ouvrage décrit une économie domestique, non encore une science des marchés.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Économique_(Xénophon)"
+                },
+                {
+                  "id": "eco_2",
+                  "axe": "Des penseurs antiques aux scolastiques : richesse, prix et monnaie",
+                  "date": -330,
+                  "titre": "Aristote distingue économie et chrématistique",
+                  "description": "Dans la Politique, rédigée vers 330 av. J.-C., Aristote oppose l'économie, art d'administrer la maison pour satisfaire les besoins, à la chrématistique, art d'accumuler de la richesse pour elle-même. Il distingue la valeur d'usage et la valeur d'échange d'un bien, et juge le prêt à intérêt « contre nature ». Ces catégories nourriront la réflexion médiévale sur l'usure et le juste prix.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Chrématistique"
+                },
+                {
+                  "id": "eco_3",
+                  "axe": "Des penseurs antiques aux scolastiques : richesse, prix et monnaie",
+                  "date": 1179,
+                  "titre": "Le IIIe concile du Latran condamne l'usure",
+                  "description": "Le IIIe concile du Latran, réuni par le pape Alexandre III, refuse la communion et la sépulture chrétienne aux usuriers manifestes. L'Église condamne le prêt à intérêt au nom de l'idée que le temps n'appartient qu'à Dieu et que l'argent ne produit pas d'argent. Cette interdiction pèsera longtemps sur la banque et le crédit en Europe, et favorisera de subtils contournements juridiques.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Troisième_concile_du_Latran"
+                },
+                {
+                  "id": "eco_4",
+                  "axe": "Des penseurs antiques aux scolastiques : richesse, prix et monnaie",
+                  "date": 1272,
+                  "titre": "Thomas d'Aquin théorise le juste prix",
+                  "description": "Vers 1272, dans la Somme théologique (IIa-IIae, question 77), Thomas d'Aquin examine la vente et affirme qu'un échange doit respecter un juste prix, qui ne lèse ni l'acheteur ni le vendeur. Ce prix tient compte de l'utilité du bien et du travail qu'il a demandé, et non de la seule loi de l'offre. La doctrine du juste prix domine la morale économique du Moyen Âge.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Juste_prix"
+                },
+                {
+                  "id": "eco_5",
+                  "axe": "Des penseurs antiques aux scolastiques : richesse, prix et monnaie",
+                  "date": 1360,
+                  "titre": "Nicole Oresme rédige son traité sur les monnaies",
+                  "description": "Vers 1360, Nicole Oresme, conseiller du futur Charles V, écrit le Traité de la première invention des monnaies. Il y soutient que la monnaie appartient à la communauté et non au prince, et condamne les mutations monétaires, altérations de la valeur des pièces qu'il compare à un vol. Il anticipe l'idée que la mauvaise monnaie chasse la bonne.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Nicole_Oresme"
+                },
+                {
+                  "id": "eco_6",
+                  "axe": "Des penseurs antiques aux scolastiques : richesse, prix et monnaie",
+                  "date": 1377,
+                  "titre": "Ibn Khaldoun achève la Muqaddima",
+                  "description": "Le savant maghrébin Ibn Khaldoun achève la Muqaddima, introduction à son histoire universelle. Il y étudie la division du travail, la formation des prix, le rôle de l'impôt et les cycles de croissance et de déclin des dynasties, liés à la fiscalité et au luxe. Cette analyse lui a valu d'être parfois présenté comme un précurseur de l'économie politique.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Muqaddima"
+                },
+                {
+                  "id": "eco_7",
+                  "axe": "Mercantilisme et physiocratie (XVIe-XVIIIe siècle)",
+                  "date": 1568,
+                  "titre": "Jean Bodin explique la hausse des prix",
+                  "description": "Dans sa Réponse aux paradoxes de M. de Malestroit, Jean Bodin explique la hausse générale des prix par l'afflux de métaux précieux venus d'Amérique, plutôt que par les seules manipulations monétaires. Il pose ainsi les bases de la théorie quantitative de la monnaie. Le débat sur la « révolution des prix » du XVIe siècle fait naître la réflexion économique moderne.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Jean_Bodin"
+                },
+                {
+                  "id": "eco_8",
+                  "axe": "Mercantilisme et physiocratie (XVIe-XVIIIe siècle)",
+                  "date": 1615,
+                  "titre": "Montchrestien publie le Traité de l'œconomie politique",
+                  "description": "Antoine de Montchrestien publie à Rouen le Traité de l'œconomie politique, dédié au jeune Louis XIII et à la reine mère. C'est le premier ouvrage à associer ces deux mots pour désigner la gestion des richesses de l'État. Il y plaide pour des manufactures, un commerce et une marine puissants au service du royaume.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Antoine_de_Montchrestien"
+                },
+                {
+                  "id": "eco_9",
+                  "axe": "Mercantilisme et physiocratie (XVIe-XVIIIe siècle)",
+                  "date": 1664,
+                  "titre": "Thomas Mun, England's Treasure by Forraign Trade",
+                  "description": "Publié à titre posthume, England's Treasure by Forraign Trade de Thomas Mun, négociant et dirigeant de la Compagnie des Indes orientales, devient un manifeste du mercantilisme. Mun soutient qu'un royaume s'enrichit en vendant à l'étranger plus qu'il n'achète, l'excédent commercial se soldant en métaux précieux. Cette conviction orientera les politiques commerciales européennes pendant plus d'un siècle.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Thomas_Mun"
+                },
+                {
+                  "id": "eco_10",
+                  "axe": "Mercantilisme et physiocratie (XVIe-XVIIIe siècle)",
+                  "date": 1665,
+                  "titre": "Colbert devient contrôleur général des finances",
+                  "description": "Jean-Baptiste Colbert devient contrôleur général des finances de Louis XIV. Il met en œuvre une version française du mercantilisme, le colbertisme, fondée sur les manufactures royales, les compagnies de commerce, les droits de douane protecteurs et l'accumulation de numéraire. Le terme est resté pour désigner un interventionnisme d'État en matière industrielle.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Colbertisme"
+                },
+                {
+                  "id": "eco_11",
+                  "axe": "Mercantilisme et physiocratie (XVIe-XVIIIe siècle)",
+                  "date": 1695,
+                  "titre": "Boisguilbert publie Le Détail de la France",
+                  "description": "Pierre de Boisguilbert, lieutenant général au bailliage de Rouen, publie Le Détail de la France, qui dénonce la misère des campagnes et un système fiscal arbitraire. Il soutient que la richesse vient de la consommation et de la circulation des biens, non de l'accumulation de monnaie. Précurseur des physiocrates, il défend l'idée d'un équilibre naturel des marchés.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Pierre_de_Boisguilbert"
+                },
+                {
+                  "id": "eco_12",
+                  "axe": "Mercantilisme et physiocratie (XVIe-XVIIIe siècle)",
+                  "date": 1720,
+                  "titre": "Faillite du système de Law",
+                  "description": "La banque et la Compagnie des Indes fondées par l'Écossais John Law pour résorber la dette de l'État, en émettant du papier-monnaie, connaissent en 1720 une spéculation effrénée puis une banqueroute. Law doit fuir la France. L'épisode, l'une des premières bulles financières modernes, installe pour longtemps la méfiance envers le papier-monnaie et les banques.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Système_de_Law"
+                },
+                {
+                  "id": "eco_13",
+                  "axe": "Mercantilisme et physiocratie (XVIe-XVIIIe siècle)",
+                  "date": 1752,
+                  "titre": "Hume critique le mercantilisme dans ses Discours politiques",
+                  "description": "Dans ses Discours politiques, David Hume critique le mercantilisme : un pays ne peut accumuler indéfiniment de l'or grâce à un excédent commercial, car l'afflux de métal fait monter les prix et ruine sa compétitivité. Ce mécanisme d'ajustement automatique des balances commerciales est connu comme le flux d'espèces. Hume y défend aussi le libre-échange comme source de prospérité mutuelle.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/David_Hume"
+                },
+                {
+                  "id": "eco_14",
+                  "axe": "Mercantilisme et physiocratie (XVIe-XVIIIe siècle)",
+                  "date": 1755,
+                  "titre": "Cantillon, Essai sur la nature du commerce en général",
+                  "description": "Publié à titre posthume, l'Essai sur la nature du commerce en général de Richard Cantillon, banquier irlandais installé à Paris, est souvent considéré comme le premier traité systématique d'économie. Il y analyse le rôle de l'entrepreneur qui assume un risque, la circulation de la monnaie et l'inégal effet de l'émission monétaire selon ceux qui la reçoivent d'abord. L'ouvrage influencera les physiocrates et Adam Smith.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Richard_Cantillon"
+                },
+                {
+                  "id": "eco_15",
+                  "axe": "Mercantilisme et physiocratie (XVIe-XVIIIe siècle)",
+                  "date": 1758,
+                  "titre": "Quesnay publie le Tableau économique",
+                  "description": "François Quesnay, médecin de Louis XV, publie le Tableau économique, qui représente la circulation des richesses entre trois classes : propriétaires, agriculteurs productifs et classe « stérile » des artisans et marchands. Pour les physiocrates, seule la terre crée un produit net. Ce schéma est considéré comme l'ancêtre de la comptabilité nationale et des modèles macroéconomiques.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Tableau_économique"
+                },
+                {
+                  "id": "eco_16",
+                  "axe": "Mercantilisme et physiocratie (XVIe-XVIIIe siècle)",
+                  "date": 1766,
+                  "titre": "Turgot rédige les Réflexions sur la formation et la distribution des richesses",
+                  "description": "Anne Robert Jacques Turgot, intendant de Limoges et futur contrôleur général, rédige les Réflexions sur la formation et la distribution des richesses, publiées en 1769-1770. Il y expose la loi des rendements décroissants appliquée à la terre, le rôle du capital et de l'épargne, et le principe de la liberté du commerce des grains. Ce texte fait le lien entre les physiocrates et Adam Smith.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Anne_Robert_Jacques_Turgot"
+                },
+                {
+                  "id": "eco_17",
+                  "axe": "L'économie politique classique et ses critiques (1776-1870)",
+                  "date": 1776,
+                  "titre": "Adam Smith publie La Richesse des nations",
+                  "description": "Adam Smith publie La Richesse des nations, qui fait du travail, de la division du travail et de l'échange la source de la prospérité. Il y décrit la « main invisible » par laquelle la poursuite des intérêts individuels sert l'intérêt général, et plaide pour la liberté du commerce contre le mercantilisme. L'ouvrage fonde l'économie politique classique.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Recherches_sur_la_nature_et_les_causes_de_la_richesse_des_nations"
+                },
+                {
+                  "id": "eco_18",
+                  "axe": "L'économie politique classique et ses critiques (1776-1870)",
+                  "date": 1798,
+                  "titre": "Malthus publie l'Essai sur le principe de population",
+                  "description": "Thomas Robert Malthus publie anonymement l'Essai sur le principe de population. Il y soutient que la population tend à croître plus vite que les subsistances, ce qui condamne à la misère si des freins préventifs, comme le mariage tardif, ne la limitent pas. Cette thèse pessimiste contribue à faire de l'économie une « science lugubre » et marque durablement le débat sur la pauvreté.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Essai_sur_le_principe_de_population"
+                },
+                {
+                  "id": "eco_19",
+                  "axe": "L'économie politique classique et ses critiques (1776-1870)",
+                  "date": 1803,
+                  "titre": "Jean-Baptiste Say publie le Traité d'économie politique",
+                  "description": "Jean-Baptiste Say publie le Traité d'économie politique, qui diffuse Smith en France. Sa « loi des débouchés » affirme que l'offre crée sa propre demande : les produits s'échangent contre des produits, si bien qu'une surproduction généralisée est impossible. Cette idée dominera l'économie jusqu'à sa critique par Keynes.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Traité_d'économie_politique"
+                },
+                {
+                  "id": "eco_20",
+                  "axe": "L'économie politique classique et ses critiques (1776-1870)",
+                  "date": 1817,
+                  "titre": "Ricardo publie ses Principes de l'économie politique et de l'impôt",
+                  "description": "David Ricardo publie les Principes de l'économie politique et de l'impôt, où il théorise la rente foncière, la valeur-travail et la répartition entre salaires, profits et rentes. Il y démontre la théorie des avantages comparatifs : deux pays ont intérêt à échanger même si l'un produit tout à moindre coût. Cette idée reste le fondement théorique du libre-échange.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Des_principes_de_l'économie_politique_et_de_l'impôt"
+                },
+                {
+                  "id": "eco_21",
+                  "axe": "L'économie politique classique et ses critiques (1776-1870)",
+                  "date": 1840,
+                  "titre": "Proudhon publie Qu'est-ce que la propriété ?",
+                  "description": "Pierre-Joseph Proudhon publie Qu'est-ce que la propriété ?, qui contient la formule « La propriété, c'est le vol ». Il critique la rente et le profit tirés de la propriété et prône une société de producteurs associés, fondée sur la mutualité et le crédit gratuit. L'ouvrage fait de lui l'un des pères de l'anarchisme et un acteur majeur du socialisme français.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Qu'est-ce_que_la_propriété_?"
+                },
+                {
+                  "id": "eco_22",
+                  "axe": "L'économie politique classique et ses critiques (1776-1870)",
+                  "date": 1841,
+                  "titre": "Friedrich List défend le protectionnisme éducateur",
+                  "description": "Friedrich List publie Le Système national d'économie politique. Contre Smith et Say, il défend un protectionnisme « éducateur » : une nation en retard doit protéger temporairement ses industries naissantes, avant de s'ouvrir au commerce mondial. Militant de l'union douanière allemande (Zollverein), il inspire durablement les stratégies d'industrialisation des pays qui cherchent à rattraper les premiers.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Friedrich_List"
+                },
+                {
+                  "id": "eco_23",
+                  "axe": "L'économie politique classique et ses critiques (1776-1870)",
+                  "date": 1845,
+                  "titre": "Bastiat publie les Sophismes économiques",
+                  "description": "Frédéric Bastiat publie les Sophismes économiques, recueil satirique contre le protectionnisme, dont la célèbre pétition des fabricants de chandelles demandant l'interdiction du soleil. Il y défend le libre-échange et l'idée que l'intérêt du consommateur doit primer sur celui des producteurs protégés. Il est l'un des grands vulgarisateurs du libéralisme économique français.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Frédéric_Bastiat"
+                },
+                {
+                  "id": "eco_24",
+                  "axe": "L'économie politique classique et ses critiques (1776-1870)",
+                  "date": 1846,
+                  "titre": "Abrogation des Corn Laws au Royaume-Uni",
+                  "description": "Le Premier ministre Robert Peel fait abroger les Corn Laws, droits de douane qui protégeaient les céréales britanniques depuis 1815. Cette victoire de la Ligue contre les lois céréalières de Richard Cobden et John Bright marque le triomphe du libre-échange au Royaume-Uni. Elle ouvre une ère de libéralisation commerciale, prolongée en 1860 par le traité Cobden-Chevalier avec la France.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Corn_Laws"
+                },
+                {
+                  "id": "eco_25",
+                  "axe": "L'économie politique classique et ses critiques (1776-1870)",
+                  "date": 1848,
+                  "titre": "John Stuart Mill publie ses Principes d'économie politique",
+                  "description": "John Stuart Mill publie les Principes d'économie politique, qui deviennent pour plusieurs décennies le manuel de référence de l'économie classique. Il y distingue les lois de la production, immuables, de celles de la distribution, que la société peut modifier, et se montre ouvert aux coopératives et à la réforme sociale. Il y envisage aussi un « état stationnaire » où la croissance cesserait d'être un but.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/John_Stuart_Mill"
+                },
+                {
+                  "id": "phi_29",
+                  "axe": "L'économie politique classique et ses critiques (1776-1870)",
+                  "date": 1867,
+                  "titre": "Karl Marx publie Le Capital",
+                  "description": "Publié en 1867, Le Capital de Karl Marx propose une analyse critique approfondie du système économique capitaliste, développant notamment la théorie de la plus-value extraite du travail des ouvriers. L'ouvrage constitue le socle théorique majeur du marxisme économique. Il influence considérablement la pensée économique et politique du XXe siècle, tant dans les régimes communistes que dans la critique sociale occidentale.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Le_Capital"
+                },
+                {
+                  "id": "eco_26",
+                  "axe": "La révolution marginaliste et la critique du capitalisme (1870-1920)",
+                  "date": 1871,
+                  "titre": "Carl Menger fonde l'école autrichienne",
+                  "description": "Carl Menger publie les Principes d'économie politique (Grundsätze), qui fondent l'école autrichienne. Il explique la valeur d'un bien non par le travail incorporé, mais par son utilité pour celui qui l'emploie, selon l'importance du besoin satisfait. Cette approche subjective de la valeur rompt avec la tradition classique et ricardienne.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Carl_Menger"
+                },
+                {
+                  "id": "eco_27",
+                  "axe": "La révolution marginaliste et la critique du capitalisme (1870-1920)",
+                  "date": 1871,
+                  "titre": "Jevons publie la Theory of Political Economy",
+                  "description": "William Stanley Jevons publie The Theory of Political Economy, qui applique les mathématiques à l'économie et affirme que la valeur d'un bien dépend de son utilité finale, ou marginale. Le Britannique rejoint ainsi, indépendamment, Menger et Walras dans ce qu'on appelle la révolution marginaliste des années 1871-1874.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/William_Stanley_Jevons"
+                },
+                {
+                  "id": "eco_28",
+                  "axe": "La révolution marginaliste et la critique du capitalisme (1870-1920)",
+                  "date": 1874,
+                  "titre": "Walras publie les Éléments d'économie politique pure",
+                  "description": "Léon Walras, professeur à Lausanne, publie les Éléments d'économie politique pure, qui exposent l'équilibre général : tous les marchés, interdépendants, s'ajustent simultanément grâce aux prix, ce que décrit un système d'équations. Walras imagine un commissaire-priseur fictif qui fait varier les prix jusqu'à l'équilibre. Cet édifice fonde l'économie mathématique moderne.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Léon_Walras"
+                },
+                {
+                  "id": "eco_29",
+                  "axe": "La révolution marginaliste et la critique du capitalisme (1870-1920)",
+                  "date": 1879,
+                  "titre": "Henry George publie Progrès et Pauvreté",
+                  "description": "L'Américain Henry George publie Progrès et Pauvreté, qui cherche pourquoi la misère croît avec le progrès. Il l'attribue à la rente foncière, qui capte les gains de la croissance, et propose un impôt unique sur la valeur des terres. Le livre connaît un immense succès et inspire un mouvement international de réforme fiscale.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Progrès_et_Pauvreté"
+                },
+                {
+                  "id": "eco_30",
+                  "axe": "La révolution marginaliste et la critique du capitalisme (1870-1920)",
+                  "date": 1883,
+                  "titre": "Querelle des méthodes entre Menger et Schmoller",
+                  "description": "Carl Menger publie les Recherches sur la méthode des sciences sociales, qui oppose la théorie abstraite et déductive aux historicistes de l'école de Gustav von Schmoller. Cette querelle des méthodes (Methodenstreit) divise les économistes de langue allemande : faut-il chercher des lois générales ou décrire l'évolution des institutions ? Le débat sur le rôle de l'histoire et des faits en économie reste ouvert.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Methodenstreit"
+                },
+                {
+                  "id": "eco_31",
+                  "axe": "La révolution marginaliste et la critique du capitalisme (1870-1920)",
+                  "date": 1890,
+                  "titre": "Alfred Marshall publie les Principles of Economics",
+                  "description": "Alfred Marshall publie les Principles of Economics, qui synthétisent l'héritage classique et la révolution marginaliste. Il y popularise les courbes d'offre et de demande, l'élasticité, la distinction entre court et long terme et l'analyse en équilibre partiel. Ce manuel de Cambridge reste longtemps la référence de l'économie néoclassique.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Alfred_Marshall"
+                },
+                {
+                  "id": "eco_32",
+                  "axe": "La révolution marginaliste et la critique du capitalisme (1870-1920)",
+                  "date": 1891,
+                  "titre": "Léon XIII publie l'encyclique Rerum novarum",
+                  "description": "Le pape Léon XIII publie l'encyclique Rerum novarum, premier grand texte de la doctrine sociale de l'Église. Il y défend la propriété privée et le droit des ouvriers à un salaire juste et à s'associer, tout en rejetant la lutte des classes prônée par le socialisme. Il pose les bases du catholicisme social.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Rerum_novarum"
+                },
+                {
+                  "id": "eco_33",
+                  "axe": "La révolution marginaliste et la critique du capitalisme (1870-1920)",
+                  "date": 1896,
+                  "titre": "Pareto publie son Cours d'économie politique",
+                  "description": "Vilfredo Pareto, successeur de Walras à Lausanne, publie son Cours d'économie politique (1896-1897). Il y étudie la répartition des revenus et observe une inégalité qui se retrouve selon une même loi dans de nombreux pays, dite loi de Pareto. Il développera plus tard la notion d'optimum de Pareto, situation où l'on ne peut améliorer le sort d'un agent sans détériorer celui d'un autre.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Vilfredo_Pareto"
+                },
+                {
+                  "id": "eco_34",
+                  "axe": "La révolution marginaliste et la critique du capitalisme (1870-1920)",
+                  "date": 1899,
+                  "titre": "Veblen publie La Théorie de la classe de loisir",
+                  "description": "Thorstein Veblen publie La Théorie de la classe de loisir, une critique de la « consommation ostentatoire » par laquelle les élites exhibent leur richesse. Il fonde l'économie institutionnelle, qui replace les comportements économiques dans leurs habitudes sociales et culturelles. Il s'oppose ainsi à l'image d'un agent purement rationnel.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Théorie_de_la_classe_de_loisir"
+                },
+                {
+                  "id": "eco_35",
+                  "axe": "La révolution marginaliste et la critique du capitalisme (1870-1920)",
+                  "date": 1905,
+                  "titre": "Max Weber publie L'Éthique protestante et l'esprit du capitalisme",
+                  "description": "Max Weber publie L'Éthique protestante et l'esprit du capitalisme (1904-1905). Il avance que l'ascétisme calviniste, en valorisant le travail et l'épargne, a favorisé l'émergence de l'esprit capitaliste moderne. Cette thèse alimente un débat toujours ouvert sur les racines culturelles du développement économique.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/L'Éthique_protestante_et_l'esprit_du_capitalisme"
+                },
+                {
+                  "id": "eco_36",
+                  "axe": "La révolution marginaliste et la critique du capitalisme (1870-1920)",
+                  "date": 1911,
+                  "titre": "Schumpeter publie La Théorie de l'évolution économique",
+                  "description": "Joseph Schumpeter publie La Théorie de l'évolution économique, où l'entrepreneur innovateur est le moteur du développement. L'innovation rompt périodiquement l'équilibre de l'économie et crée de nouveaux profits, que la concurrence finit par éroder. Cette idée sera prolongée par la célèbre notion de « destruction créatrice ».",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Joseph_Schumpeter"
+                },
+                {
+                  "id": "eco_37",
+                  "axe": "La révolution marginaliste et la critique du capitalisme (1870-1920)",
+                  "date": 1913,
+                  "titre": "Rosa Luxemburg publie L'Accumulation du capital",
+                  "description": "Rosa Luxemburg publie L'Accumulation du capital, qui soutient que le capitalisme ne peut croître sans écouler sa production dans des espaces non capitalistes. Elle y voit l'explication économique de l'impérialisme et de la colonisation. Ses thèses, contestées y compris parmi les marxistes, nourrissent longtemps les débats sur le lien entre capitalisme et expansion coloniale.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/L'Accumulation_du_capital"
+                },
+                {
+                  "id": "eco_38",
+                  "axe": "La révolution marginaliste et la critique du capitalisme (1870-1920)",
+                  "date": 1916,
+                  "titre": "Lénine écrit L'Impérialisme, stade suprême du capitalisme",
+                  "description": "Lénine écrit L'Impérialisme, stade suprême du capitalisme, publié en 1917. S'appuyant notamment sur Hobson et Hilferding, il y soutient que la concentration industrielle et le capital financier conduisent au partage du monde entre grandes puissances, et à la guerre. Le texte devient la référence du marxisme-léninisme sur l'impérialisme.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/L'Impérialisme,_stade_suprême_du_capitalisme"
+                },
+                {
+                  "id": "eco_39",
+                  "axe": "Crises, keynésianisme et économie dirigée (1919-1945)",
+                  "date": 1919,
+                  "titre": "Keynes publie Les Conséquences économiques de la paix",
+                  "description": "John Maynard Keynes, qui a démissionné de la délégation britannique à la conférence de Paris, publie Les Conséquences économiques de la paix. Il y juge les réparations imposées à l'Allemagne par le traité de Versailles démesurées et prévoit qu'elles déstabiliseront l'Europe. Le succès du livre fait de lui une figure publique de l'économie.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Les_Conséquences_économiques_de_la_paix"
+                },
+                {
+                  "id": "eco_40",
+                  "axe": "Crises, keynésianisme et économie dirigée (1919-1945)",
+                  "date": 1920,
+                  "titre": "Mises ouvre le débat sur le calcul économique socialiste",
+                  "description": "Ludwig von Mises publie un article sur le calcul économique en régime socialiste, qui soutient que sans propriété privée des moyens de production il n'y a ni marché ni prix, donc aucun moyen de calculer rationnellement. Ce texte déclenche le débat sur le calcul socialiste, auquel répondent notamment Oskar Lange et Friedrich Hayek. Il demeure un argument fondateur de l'école autrichienne contre la planification.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Problème_du_calcul_économique"
+                },
+                {
+                  "id": "eco_41",
+                  "axe": "Crises, keynésianisme et économie dirigée (1919-1945)",
+                  "date": 1928,
+                  "titre": "Premier plan quinquennal soviétique",
+                  "description": "L'URSS lance son premier plan quinquennal (1928-1932), qui fixe d'en haut des objectifs de production industrielle et s'accompagne de la collectivisation de l'agriculture. L'État, par le Gosplan, remplace le marché dans l'allocation des ressources. Cette planification impérative devient un modèle pour le bloc communiste et nourrit les débats sur l'efficacité de l'économie dirigée.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Plan_quinquennal"
+                },
+                {
+                  "id": "eco_42",
+                  "axe": "Crises, keynésianisme et économie dirigée (1919-1945)",
+                  "date": 1929,
+                  "titre": "Krach de Wall Street et début de la Grande Dépression",
+                  "description": "Le « jeudi noir », 24 octobre 1929, la Bourse de New York s'effondre, point de départ de la Grande Dépression. Faillites bancaires, chômage de masse et déflation marquent la décennie suivante et remettent en cause la croyance en l'autorégulation des marchés. La crise ouvre la voie à de nouvelles théories macroéconomiques et à l'intervention de l'État.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Krach_de_1929"
+                },
+                {
+                  "id": "eco_43",
+                  "axe": "Crises, keynésianisme et économie dirigée (1919-1945)",
+                  "date": 1933,
+                  "titre": "Roosevelt lance le New Deal",
+                  "description": "Franklin D. Roosevelt prend ses fonctions et lance le New Deal : régulation bancaire, grands travaux, soutien à l'agriculture, droit syndical et, en 1935, sécurité sociale. L'État fédéral prend en charge la lutte contre le chômage et la protection sociale. Cette expérience d'intervention publique inspire durablement les politiques de relance.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/New_Deal"
+                },
+                {
+                  "id": "eco_44",
+                  "axe": "Crises, keynésianisme et économie dirigée (1919-1945)",
+                  "date": 1936,
+                  "titre": "Keynes publie la Théorie générale",
+                  "description": "John Maynard Keynes publie la Théorie générale de l'emploi, de l'intérêt et de la monnaie. Il y soutient que la demande globale détermine le niveau de production et d'emploi, et qu'une économie peut rester durablement en sous-emploi. D'où la justification de politiques budgétaires de relance en période de crise. Ce livre fonde la macroéconomie moderne.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Théorie_générale_de_l'emploi,_de_l'intérêt_et_de_la_monnaie"
+                },
+                {
+                  "id": "eco_45",
+                  "axe": "Crises, keynésianisme et économie dirigée (1919-1945)",
+                  "date": 1937,
+                  "titre": "Ronald Coase publie La Nature de la firme",
+                  "description": "Ronald Coase publie « The Nature of the Firm », qui se demande pourquoi des entreprises existent alors que le marché peut coordonner les échanges. Sa réponse : recourir au marché a un coût, dit coût de transaction, et la firme apparaît quand organiser en interne coûte moins cher. Cet article fonde l'économie des organisations et vaudra à son auteur le prix Nobel en 1991.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Ronald_Coase"
+                },
+                {
+                  "id": "eco_46",
+                  "axe": "Crises, keynésianisme et économie dirigée (1919-1945)",
+                  "date": 1942,
+                  "titre": "Rapport Beveridge au Royaume-Uni",
+                  "description": "Le rapport Beveridge, remis au gouvernement britannique en pleine guerre, propose de combattre cinq « géants » : le besoin, la maladie, l'ignorance, la misère et l'oisiveté. Il préconise une assurance sociale universelle financée par cotisations et un service national de santé. Il inspire l'État-providence britannique d'après-guerre et, plus largement, le modèle beveridgien en Europe.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Rapport_Beveridge"
+                },
+                {
+                  "id": "eco_47",
+                  "axe": "Crises, keynésianisme et économie dirigée (1919-1945)",
+                  "date": 1942,
+                  "titre": "Schumpeter publie Capitalisme, socialisme et démocratie",
+                  "description": "Joseph Schumpeter publie Capitalisme, socialisme et démocratie. Il y décrit la « destruction créatrice », processus par lequel l'innovation détruit les anciennes structures pour en créer de nouvelles, moteur du capitalisme. Il y prédit aussi, paradoxalement, que le succès même du capitalisme sapera ses fondements sociaux et conduira au socialisme.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Capitalisme,_Socialisme_et_Démocratie"
+                },
+                {
+                  "id": "eco_48",
+                  "axe": "Reconstruction, croissance et développement (1944-1960)",
+                  "date": 1944,
+                  "titre": "Hayek publie La Route de la servitude",
+                  "description": "Friedrich Hayek publie La Route de la servitude. Il y soutient que la planification centrale de l'économie, même décidée démocratiquement, menace les libertés individuelles et conduit au totalitarisme. Écrit en Angleterre en pleine guerre, le livre devient un manifeste du libéralisme et un classique de la pensée néolibérale naissante.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/La_Route_de_la_servitude"
+                },
+                {
+                  "id": "eco_49",
+                  "axe": "Reconstruction, croissance et développement (1944-1960)",
+                  "date": 1944,
+                  "titre": "Polanyi publie La Grande Transformation",
+                  "description": "Karl Polanyi publie La Grande Transformation. Il y montre que le marché autorégulé, idée dominante du XIXe siècle, est une construction politique qui désencastre l'économie de la société. Les crises qui s'ensuivent, jusqu'aux fascismes, naîtraient des réactions de la société pour se protéger contre le marché.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/La_Grande_Transformation"
+                },
+                {
+                  "id": "eco_50",
+                  "axe": "Reconstruction, croissance et développement (1944-1960)",
+                  "date": 1944,
+                  "titre": "Conférence de Bretton Woods",
+                  "description": "La conférence de Bretton Woods, dans le New Hampshire, réunit 44 pays alliés pour organiser l'ordre monétaire d'après-guerre. Elle crée le Fonds monétaire international et la Banque internationale pour la reconstruction et le développement, et fait du dollar, convertible en or, la monnaie pivot d'un système de changes fixes. Ce compromis, où pèsent les plans de Keynes et de White, régit l'économie mondiale jusqu'en 1971.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Accords_de_Bretton_Woods"
+                },
+                {
+                  "id": "eco_51",
+                  "axe": "Reconstruction, croissance et développement (1944-1960)",
+                  "date": 1948,
+                  "titre": "Samuelson publie Economics",
+                  "description": "Paul Samuelson publie Economics, manuel qui s'impose dans le monde entier. Il y diffuse la « synthèse néoclassique », qui combine le keynésianisme pour la gestion de la conjoncture et la théorie néoclassique du marché pour le long terme. Il deviendra en 1970 le premier Américain à recevoir le prix Nobel d'économie.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Paul_Samuelson"
+                },
+                {
+                  "id": "eco_52",
+                  "axe": "Reconstruction, croissance et développement (1944-1960)",
+                  "date": 1950,
+                  "titre": "Raúl Prebisch et la détérioration des termes de l'échange",
+                  "description": "L'économiste argentin Raúl Prebisch, à la tête de la CEPAL, formule avec Hans Singer la thèse de la détérioration des termes de l'échange : les prix des matières premières exportées par la périphérie baissent par rapport à ceux des produits industriels du centre. Il en tire la nécessité d'une industrialisation par substitution aux importations. Cette analyse inspire la théorie de la dépendance en Amérique latine.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Raúl_Prebisch"
+                },
+                {
+                  "id": "eco_53",
+                  "axe": "Reconstruction, croissance et développement (1944-1960)",
+                  "date": 1956,
+                  "titre": "Solow publie son modèle de croissance",
+                  "description": "Robert Solow publie son modèle de croissance, qui explique la production par l'accumulation de capital, la population et le progrès technique. Il montre que l'accumulation de capital seule ne peut soutenir la croissance à long terme : c'est le progrès technique qui compte. Ce modèle, couronné par le prix Nobel en 1987, est la base de la théorie moderne de la croissance.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Robert_Solow"
+                },
+                {
+                  "id": "eco_54",
+                  "axe": "Reconstruction, croissance et développement (1944-1960)",
+                  "date": 1958,
+                  "titre": "A. W. Phillips publie la courbe de Phillips",
+                  "description": "L'économiste néo-zélandais A. W. Phillips publie une étude sur le Royaume-Uni de 1861 à 1957, qui révèle une relation inverse entre chômage et inflation des salaires. Cette « courbe de Phillips » suggère que les gouvernements peuvent arbitrer entre les deux maux. Sa remise en cause dans les années 1970, avec la stagflation, marque un tournant en macroéconomie.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Courbe_de_Phillips"
+                },
+                {
+                  "id": "eco_55",
+                  "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                  "date": 1962,
+                  "titre": "Milton Friedman publie Capitalisme et liberté",
+                  "description": "Milton Friedman publie Capitalisme et liberté, qui défend le marché libre, l'État minimal et la maîtrise de la masse monétaire comme garantie de la liberté politique. Il y propose notamment le chèque éducation et l'impôt négatif. Chef de file de l'école de Chicago, il popularise le monétarisme et inspirera les politiques des années 1980.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Capitalisme_et_liberté"
+                },
+                {
+                  "id": "eco_56",
+                  "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                  "date": 1970,
+                  "titre": "Akerlof publie « Le marché des citrons »",
+                  "description": "George Akerlof publie « The Market for Lemons ». Il montre que, lorsque l'acheteur connaît moins bien la qualité du bien que le vendeur, comme pour les voitures d'occasion, les mauvais produits peuvent chasser les bons du marché. L'article fonde l'économie de l'information asymétrique et vaudra à Akerlof le prix Nobel en 2001.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/George_Akerlof"
+                },
+                {
+                  "id": "eco_57",
+                  "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                  "date": 1971,
+                  "titre": "Nixon suspend la convertibilité du dollar en or",
+                  "description": "Le 15 août 1971, Richard Nixon annonce la suspension de la convertibilité du dollar en or. C'est la fin du système de Bretton Woods : les monnaies flottent désormais les unes par rapport aux autres. Ce « choc Nixon » ouvre l'ère des changes flottants et de la finance mondialisée.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Système_monétaire_international"
+                },
+                {
+                  "id": "eco_58",
+                  "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                  "date": 1972,
+                  "titre": "Le Club de Rome publie Les Limites à la croissance",
+                  "description": "Le Club de Rome publie Les Limites à la croissance, rapport rédigé par une équipe du MIT autour de Donella et Dennis Meadows. Une modélisation informatique y montre qu'une croissance exponentielle de la population et de la production conduirait, selon les scénarios, à un effondrement au cours du XXIe siècle. Le rapport lance le débat sur la décroissance et l'économie écologique.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Les_Limites_à_la_croissance"
+                },
+                {
+                  "id": "eco_59",
+                  "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                  "date": 1973,
+                  "titre": "Premier choc pétrolier",
+                  "description": "Après la guerre du Kippour, les pays arabes producteurs décrètent un embargo pétrolier et le prix du baril est multiplié par quatre en quelques mois. Le choc met fin aux Trente Glorieuses et installe la stagflation, mélange de chômage et d'inflation que le keynésianisme ne parvient pas à expliquer. Il favorise le retour des thèses monétaristes et libérales.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Choc_pétrolier_de_1973"
+                },
+                {
+                  "id": "eco_60",
+                  "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                  "date": 1976,
+                  "titre": "Robert Lucas formule sa critique",
+                  "description": "Robert Lucas publie la « critique de Lucas » : les relations statistiques observées dans le passé, comme la courbe de Phillips, changent quand la politique économique change, car les agents adaptent leurs anticipations. Il impose ainsi les anticipations rationnelles et l'exigence de fonder la macroéconomie sur des microfondations. Il recevra le prix Nobel en 1995.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Robert_Lucas"
+                },
+                {
+                  "id": "eco_61",
+                  "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                  "date": 1979,
+                  "titre": "Kahneman et Tversky publient la théorie des perspectives",
+                  "description": "Daniel Kahneman et Amos Tversky publient la théorie des perspectives, qui montre que les choix face au risque dépendent d'un point de référence et que les pertes pèsent plus que les gains équivalents. Elle remet en cause l'agent parfaitement rationnel de la théorie standard. Elle fonde l'économie comportementale et vaudra à Kahneman le prix Nobel en 2002.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Théorie_des_perspectives"
+                },
+                {
+                  "id": "eco_62",
+                  "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                  "date": 1979,
+                  "titre": "Thatcher et Reagan : le tournant néolibéral",
+                  "description": "Margaret Thatcher devient Première ministre du Royaume-Uni, et l'élection de Ronald Reagan à la présidence des États-Unis en 1980 prolonge ce virage. Privatisations, baisses d'impôts, dérégulation et lutte prioritaire contre l'inflation s'inspirent de Hayek et de Friedman. Le néolibéralisme devient la doctrine dominante des années 1980.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Néolibéralisme"
+                },
+                {
+                  "id": "eco_63",
+                  "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                  "date": 1987,
+                  "titre": "Rapport Brundtland et développement durable",
+                  "description": "La Commission mondiale sur l'environnement et le développement, présidée par Gro Harlem Brundtland, publie Notre avenir à tous. Elle définit le développement durable comme celui qui répond aux besoins du présent sans compromettre la capacité des générations futures à répondre aux leurs. Le concept s'impose dans les politiques économiques et internationales.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Rapport_Brundtland"
+                },
+                {
+                  "id": "eco_64",
+                  "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                  "date": 1989,
+                  "titre": "John Williamson formule le consensus de Washington",
+                  "description": "L'économiste John Williamson résume sous le nom de « consensus de Washington » dix recommandations de politique économique pour l'Amérique latine : discipline budgétaire, libéralisation du commerce, privatisations, dérégulation. Ces préceptes guident ensuite les programmes du FMI et de la Banque mondiale. Ils sont devenus le symbole, très contesté, du libéralisme appliqué aux pays en développement.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Consensus_de_Washington"
+                },
+                {
+                  "id": "eco_65",
+                  "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                  "date": 1990,
+                  "titre": "Elinor Ostrom publie La Gouvernance des biens communs",
+                  "description": "Elinor Ostrom publie Governing the Commons. Contre la « tragédie des communs » de Garrett Hardin, elle montre par de nombreux exemples que des communautés peuvent gérer collectivement forêts, pêcheries ou systèmes d'irrigation grâce à des règles qu'elles élaborent elles-mêmes. Elle recevra en 2009 le prix Nobel d'économie, première femme à l'obtenir.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Elinor_Ostrom"
+                },
+                {
+                  "id": "eco_66",
+                  "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                  "date": 1995,
+                  "titre": "Création de l'Organisation mondiale du commerce",
+                  "description": "L'Organisation mondiale du commerce succède au GATT le 1er janvier 1995, au terme du cycle de l'Uruguay. Elle dispose d'un mécanisme contraignant de règlement des différends et étend les règles du commerce aux services et à la propriété intellectuelle. Elle incarne le libre-échange multilatéral, tout en suscitant des mouvements de contestation de la mondialisation.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Organisation_mondiale_du_commerce"
+                },
+                {
+                  "id": "eco_67",
+                  "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                  "date": 1999,
+                  "titre": "Amartya Sen publie Un nouveau modèle économique",
+                  "description": "Amartya Sen publie Un nouveau modèle économique : développement, justice, liberté (Development as Freedom). Il y soutient que le développement doit se mesurer à l'extension des libertés réelles et des « capabilités » des personnes, et non au seul revenu. Ses travaux, couronnés par le prix Nobel en 1998, ont nourri l'indicateur de développement humain du PNUD.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Amartya_Sen"
+                },
+                {
+                  "id": "eco_68",
+                  "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                  "date": 2008,
+                  "titre": "Faillite de Lehman Brothers",
+                  "description": "Le 15 septembre 2008, la banque d'investissement américaine Lehman Brothers fait faillite, point culminant de la crise des subprimes. La panique gagne le système financier mondial et provoque la Grande Récession. Elle relance le débat sur la régulation de la finance, le rôle des banques centrales et les limites de l'efficience des marchés.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Lehman_Brothers"
+                },
+                {
+                  "id": "eco_69",
+                  "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                  "date": 2013,
+                  "titre": "Thomas Piketty publie Le Capital au XXIe siècle",
+                  "description": "Thomas Piketty publie Le Capital au XXIe siècle. À partir de séries historiques sur deux siècles, il soutient que, quand le rendement du capital dépasse durablement la croissance, les inégalités tendent à s'accroître, et propose un impôt mondial progressif sur le capital. Traduit dans de nombreuses langues, le livre relance le débat public sur les inégalités.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Le_Capital_au_XXIe_siècle"
+                }
+              ],
+              "axeOrder": [
+                "Des penseurs antiques aux scolastiques : richesse, prix et monnaie",
+                "Mercantilisme et physiocratie (XVIe-XVIIIe siècle)",
+                "L'économie politique classique et ses critiques (1776-1870)",
+                "La révolution marginaliste et la critique du capitalisme (1870-1920)",
+                "Crises, keynésianisme et économie dirigée (1919-1945)",
+                "Reconstruction, croissance et développement (1944-1960)",
+                "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)"
+              ],
+              "essentiel": [
+                "eco_2",
+                "eco_6",
+                "eco_15",
+                "eco_17",
+                "eco_18",
+                "eco_20",
+                "phi_29",
+                "eco_26",
+                "eco_31",
+                "eco_35",
+                "eco_42",
+                "eco_43",
+                "eco_44",
+                "eco_48",
+                "eco_50",
+                "eco_55",
+                "eco_59",
+                "eco_62",
+                "eco_68",
+                "eco_69"
               ]
             }
           ]
