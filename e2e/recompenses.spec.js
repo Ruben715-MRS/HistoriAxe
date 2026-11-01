@@ -161,7 +161,9 @@ test('la boutique de Clio : un costume s\'achète avec les pièces, s\'enfile, e
     await page.locator('#screen-categories .rewards-shop-btn').click();
     expect(await visibleScreen(page)).toBe('screen-shop');
     await expect(page.locator('#shop-coins')).toHaveText('130');
-    await expect(page.locator('.shop-item')).toHaveCount(21);
+    // 21 costumes de mondes, plus les 2 costumes de fête (offerts par le calendrier de l'Avent, jamais en vente).
+    await expect(page.locator('.shop-item')).toHaveCount(23);
+    await expect(page.locator('.shop-item.is-locked .shop-item-btn', { hasText: '🔒' })).toHaveCount(2);
     // Le monde de l'Orient est atteint (la Préhistoire est faite) : on peut acheter le costume de la Préhistoire.
     const mammouth = page.locator('.shop-item[data-item="costume-prehistoire"]');
     await expect(mammouth.locator('.shop-item-btn')).toHaveText('🪙 100');

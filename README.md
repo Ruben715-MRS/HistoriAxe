@@ -599,8 +599,12 @@ Deux mini-jeux de plus, dont le contenu écrit à la main est **à relire par un
   chiffres romains (av. J.-C. compris, où l'ordre s'inverse). 100 points par bonne réponse, −25 par erreur dans l'ordre. Aussi proposé dans la fiche du
   niveau 5 du Monde 0, à côté du Tetris.
 - **Calendrier de l'Avent historique** (`js/adventContent.js`, `js/app/minigames.js`) : 31 cases, une par jour de décembre, chacune un événement
-  daté de ce jour. On ouvre la case, on retrouve l'année parmi quatre propositions, puis l'événement est expliqué. En décembre, les cases s'ouvrent
-  jour après jour ; hors décembre, tout est ouvert pour s'exercer. Progression par année civile (`historiaxe_advent_v1`, sur l'appareil).
+  daté de ce jour. On ouvre la case, on retrouve l'année parmi quatre propositions, puis l'événement est expliqué. Le calendrier ne s'ouvre
+  **qu'en décembre**, et **une case que le jour même** (la case n° 12 le 12 décembre) : une case passée sans avoir été ouverte reste fermée ;
+  hors décembre, la carte de la Salle de jeux est grisée et explique que le calendrier ouvre le 1er décembre.
+  Progression par année civile (`historiaxe_advent_v1`, sur l'appareil). **Deux cadeaux** : qui a ouvert **toutes les cases du 1er au 25** reçoit
+  le **costume de Père Noël** de Clio, qui a ouvert **les 31** sa **tenue de fêtard** (réponses justes ou non : il suffit d'avoir joué). Les cadeaux
+  sont définis dans `ADVENT_GIFTS` (`js/minigamesCore.js`) ; le rattrapage des cases passées est un interrupteur (`ADVENT_CATCH_UP`, désactivé).
   **Le menu principal change chaque jour de décembre** : une carte (`adventHomeCard`) porte l'emoji du jour, une teinte propre à la date
   (`--advent-hue`) et le décompte « Plus que N jours avant Noël » (« Joyeux Noël ! » le 25, « Entre Noël et le Nouvel An » ensuite). Hors décembre,
   elle n'apparaît pas. Les tests moquent la date en remplaçant `adventNow`.
@@ -776,8 +780,9 @@ La boucle qui donne envie de « jouer encore un niveau » (modèle : Royal Match
   complet : +150 pièces ; carte en double : 10 / 20 / 40 pièces. Toucher une carte de l'album ouvre la fiche.
 - **Boutique de Clio 🛍️.** Un **costume par monde** (21, de 100 à 600 pièces), qui ne s'achète qu'une fois le monde
   atteint. Clio est la future mascotte (un chat, qui changera de costume à chaque époque) : en attendant les
-  dessins, un chat et l'emoji du costume en tiennent lieu — l'écran le dit. Le catalogue a déjà un emplacement
-  « décors d'arrière-plan », vide. Un Chemin entièrement fait à trois étoiles rapporte à peu près de quoi tout
+  dessins, un chat et l'emoji du costume en tiennent lieu — l'écran le dit. Deux **costumes de fête** (Père Noël, fêtard)
+  ne s'achètent pas : ils sont offerts par le calendrier de l'Avent et rangés à part dans la boutique (`RewardsCore.specialCostumes`, `grant`).
+  Le catalogue a déjà un emplacement « décors d'arrière-plan », vide. Un Chemin entièrement fait à trois étoiles rapporte à peu près de quoi tout
   acheter : ce rapport est vérifié par un test.
 - **Effets.** Les étoiles jaillissent l'une après l'autre, le gain monte (`+45 🪙`) pendant que des pièces volent
   jusqu'au porte-monnaie, la série à partir de 3 lance des confettis, puis la carte se retourne. Tout se montre

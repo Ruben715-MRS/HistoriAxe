@@ -1419,8 +1419,13 @@
       "entre-deux-guerres": "Outfit der Goldenen Zwanziger",
       "trente-glorieuses": "Raumanzug",
       "crises": "Lederjacke der 80er",
-      "depuis-1991": "Vernetztes Outfit"
-    }
+      "depuis-1991": "Vernetztes Outfit",
+      "noel": "Weihnachtsmann-Kostüm",
+      "fete": "Partyoutfit"
+    },
+    "shop_special": "Festkostüme",
+    "shop_special_owned": "Geschenk des Adventskalenders",
+    "shop_special_locked": "Zu gewinnen: alle Adventstürchen vom 1. bis zum {day}. Dezember öffnen"
   },
   "arcade": {
     "title": "Spielhalle",
@@ -1441,7 +1446,8 @@
     "empty": "In dieser Sprache gibt es nicht genug Ereignisse für dieses Spiel.",
     "wheel_progress": "{done} / {total} Kalender abgeschlossen",
     "stars_best": "Bestes Ergebnis: {stars}",
-    "advent_progress": "{opened} / {total} Türchen geöffnet · {right} richtig"
+    "advent_progress": "{opened} / {total} Türchen geöffnet · {right} richtig",
+    "advent_closed": "Öffnet am 1. Dezember"
   },
   "pacman": {
     "title": "Zeitleisten-Pac-Man",
@@ -2021,8 +2027,7 @@
     "title": "Historischer Adventskalender",
     "desc": "Ein Türchen pro Tag im Dezember: ein Ereignis, ein Jahr zu finden.",
     "grid_aria": "Kalendertürchen",
-    "rule_december": "Im Dezember öffnet sich jeden Tag ein Türchen. Vergangene Türchen bleiben offen.",
-    "rule_practice": "Außerhalb des Dezembers sind alle Türchen offen: Übe. Deine Antworten werden für das laufende Jahr gespeichert.",
+    "rule_december": "Jedes Türchen öffnet sich nur an seinem Tag im Dezember. Öffne alle Türchen vom 1. bis zum 25., um Clios Weihnachtsmann-Kostüm zu gewinnen, und bis zum 31. für ihr Partyoutfit.",
     "status": "{opened} Türchen geöffnet · {right} richtig",
     "day_aria": "Türchen {day}",
     "day_locked": "Türchen {day}, geschlossen",
@@ -2042,7 +2047,14 @@
     "home_christmas": "Frohe Weihnachten!",
     "home_after": "Zwischen Weihnachten und Neujahr",
     "home_open": "Das heutige Türchen wartet",
-    "home_done": "✓ Heutiges Türchen geöffnet"
+    "home_done": "✓ Heutiges Türchen geöffnet",
+    "not_yet": "Der Adventskalender öffnet am 1. Dezember seine Türen!",
+    "missed": "Dieses Türchen ließ sich nur am {day}. Dezember öffnen: Es bleibt geschlossen.",
+    "day_closed": "Türchen {day}, verpasst",
+    "gift_progress": "{icon} {name}: {done} / {total} Türchen",
+    "gift_earned": "{icon} {name}: gewonnen!",
+    "gift_lost": "{icon} {name}: dieses Jahr verpasst",
+    "gift_won": "Adventsgeschenk: {name}! Clio trägt es schon."
   },
   "breakout": {
     "title": "Marksteine-Breakout",

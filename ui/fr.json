@@ -1457,8 +1457,13 @@
       "entre-deux-guerres": "Tenue des années folles",
       "trente-glorieuses": "Combinaison spatiale",
       "crises": "Perfecto des années 80",
-      "depuis-1991": "Tenue connectée"
-    }
+      "depuis-1991": "Tenue connectée",
+      "noel": "Costume de Père Noël",
+      "fete": "Tenue de fêtard"
+    },
+    "shop_special": "Costumes de fête",
+    "shop_special_owned": "Offert par le calendrier de l'Avent",
+    "shop_special_locked": "À gagner : ouvrir toutes les cases de l'Avent, du 1er au {day} décembre"
   },
   "arcade": {
     "title": "Salle de jeux",
@@ -1482,7 +1487,8 @@
     "empty": "Il n'y a pas assez d'événements dans cette langue pour ce jeu.",
     "wheel_progress": "{done} / {total} calendriers terminés",
     "stars_best": "Meilleur résultat : {stars}",
-    "advent_progress": "{opened} / {total} cases ouvertes · {right} trouvées"
+    "advent_progress": "{opened} / {total} cases ouvertes · {right} trouvées",
+    "advent_closed": "Ouvre le 1er décembre"
   },
   "pacman": {
     "title": "Pac-Man de la frise",
@@ -2096,8 +2102,7 @@
     "title": "Calendrier de l'Avent historique",
     "desc": "Une case par jour de décembre : un événement, une année à retrouver.",
     "grid_aria": "Cases du calendrier",
-    "rule_december": "En décembre, une case s'ouvre chaque jour. Les cases passées restent ouvertes.",
-    "rule_practice": "Hors décembre, toutes les cases sont ouvertes : entraînez-vous. Vos réponses sont gardées pour l'année en cours.",
+    "rule_december": "Chaque case ne s'ouvre que le jour même, en décembre. Ouvrez toutes les cases du 1er au 25 pour gagner le costume de Père Noël de Clio, et jusqu'au 31 pour sa tenue de fêtard.",
     "status": "{opened} cases ouvertes · {right} trouvées",
     "day_aria": "Case {day}",
     "day_locked": "Case {day}, fermée",
@@ -2117,7 +2122,14 @@
     "home_christmas": "Joyeux Noël !",
     "home_after": "Entre Noël et le Nouvel An",
     "home_open": "Case du jour à ouvrir",
-    "home_done": "✓ Case du jour ouverte"
+    "home_done": "✓ Case du jour ouverte",
+    "not_yet": "Le calendrier de l'Avent ouvre ses portes le 1er décembre !",
+    "missed": "Cette case ne s'ouvrait que le {day} décembre : elle reste fermée.",
+    "day_closed": "Case {day}, manquée",
+    "gift_progress": "{icon} {name} : {done} / {total} cases",
+    "gift_earned": "{icon} {name} : gagné !",
+    "gift_lost": "{icon} {name} : manqué cette année",
+    "gift_won": "Cadeau de l'Avent : {name} ! Clio le porte déjà."
   },
   "breakout": {
     "title": "Casse-briques des repères",

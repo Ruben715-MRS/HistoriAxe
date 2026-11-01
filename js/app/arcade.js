@@ -243,9 +243,12 @@ function renderGamesHub() {
     const done = Object.keys(wheelProgress()).length;
     document.getElementById('arcade-best-wheel').textContent = done > 0
         ? t('arcade.wheel_progress', { done, total: CalendarWheel.CALENDARS.length }) : t('arcade.no_best');
-    // L'Avent : les cases ouvertes cette année (le calendrier se joue une fois par case, pas pour un score).
+    // L'Avent : fermé hors décembre ; en décembre, les cases ouvertes cette année (une seule fois par case, pas de score).
+    const adventClosed = MiniGamesCore.adventToday(adventNow()) === null;
+    const adventCard = document.getElementById('arcade-card-advent');
+    if (adventCard) { adventCard.classList.toggle('is-closed', adventClosed); adventCard.setAttribute('aria-disabled', adventClosed ? 'true' : 'false'); }
     const advent = MiniGamesCore.adventCounts(adventProgress(), adventYear());
-    document.getElementById('arcade-best-advent').textContent = advent.opened > 0
+    document.getElementById('arcade-best-advent').textContent = adventClosed ? t('arcade.advent_closed') : advent.opened > 0
         ? t('arcade.advent_progress', { opened: advent.opened, total: MiniGamesCore.ADVENT_DAYS, right: advent.right }) : t('arcade.no_best');
     const eras = erasProgress();
     document.getElementById('arcade-best-eras').textContent = eras

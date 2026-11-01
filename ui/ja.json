@@ -1419,8 +1419,13 @@
       "entre-deux-guerres": "狂騒の20年代の装い",
       "trente-glorieuses": "宇宙服",
       "crises": "80年代のレザージャケット",
-      "depuis-1991": "コネクテッドな装い"
-    }
+      "depuis-1991": "コネクテッドな装い",
+      "noel": "サンタの衣装",
+      "fete": "パーティー衣装"
+    },
+    "shop_special": "パーティー衣装",
+    "shop_special_owned": "アドベントカレンダーからの贈り物",
+    "shop_special_locked": "獲得方法：12月1日から{day}日までのアドベントの窓をすべて開ける"
   },
   "arcade": {
     "title": "ゲームルーム",
@@ -1441,7 +1446,8 @@
     "empty": "この言語には、このゲームに十分な出来事がありません。",
     "wheel_progress": "{done} / {total} 個の暦を完了",
     "stars_best": "ベスト結果：{stars}",
-    "advent_progress": "{opened} / {total} 個の窓を開封 ・{right} 個正解"
+    "advent_progress": "{opened} / {total} 個の窓を開封 ・{right} 個正解",
+    "advent_closed": "12月1日に開きます"
   },
   "pacman": {
     "title": "年表パックマン",
@@ -2021,8 +2027,7 @@
     "title": "歴史のアドベントカレンダー",
     "desc": "12月は毎日1つの窓。出来事を1つ、その年を当てよう。",
     "grid_aria": "カレンダーの窓",
-    "rule_december": "12月は毎日1つ窓が開きます。過去の窓は開いたままです。",
-    "rule_practice": "12月以外はすべての窓が開いています。練習しましょう。回答は今年分として保存されます。",
+    "rule_december": "各窓は12月のその日にしか開きません。1日から25日までのすべての窓を開けるとクリオのサンタ衣装、31日まで開けるとパーティー衣装がもらえます。",
     "status": "開いた窓 {opened} 個 ・正解 {right} 個",
     "day_aria": "{day}日の窓",
     "day_locked": "{day}日の窓、閉じています",
@@ -2042,7 +2047,14 @@
     "home_christmas": "メリークリスマス！",
     "home_after": "クリスマスから新年まで",
     "home_open": "今日の窓を開けよう",
-    "home_done": "✓ 今日の窓は開封済み"
+    "home_done": "✓ 今日の窓は開封済み",
+    "not_yet": "アドベントカレンダーは12月1日に開きます！",
+    "missed": "この窓は12月{day}日にしか開きませんでした。閉じたままです。",
+    "day_closed": "{day}番の窓、開け損ね",
+    "gift_progress": "{icon} {name}：{done} / {total} 個の窓",
+    "gift_earned": "{icon} {name}：獲得！",
+    "gift_lost": "{icon} {name}：今年は逃しました",
+    "gift_won": "アドベントのプレゼント：{name}！クリオがさっそく着ています。"
   },
   "breakout": {
     "title": "年表ブロックくずし",

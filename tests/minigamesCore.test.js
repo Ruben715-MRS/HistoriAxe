@@ -177,16 +177,63 @@ test('Avent : une case par jour de décembre, un titre qui ne donne pas l\'anné
     assert.equal(new Set(A.DAYS.map((d) => d.title)).size, 31);
 });
 
-test('Avent : le jour de décembre, et l\'ouverture des cases (en décembre jour après jour, sinon toutes)', () => {
+test('Avent : le jour de décembre, et l\'ouverture des cases (seulement en décembre, et seulement le jour même)', () => {
     assert.equal(M.adventToday(new Date(2026, 11, 12)), 12);
     assert.equal(M.adventToday(new Date(2026, 10, 30)), null);
     assert.equal(M.adventToday(new Date(2027, 0, 1)), null);
     const dec12 = new Date(2026, 11, 12);
-    assert.ok(M.adventOpen(1, dec12) && M.adventOpen(12, dec12));
-    assert.ok(!M.adventOpen(13, dec12) && !M.adventOpen(31, dec12));
-    const july = new Date(2026, 6, 4);
-    assert.ok(M.adventOpen(1, july) && M.adventOpen(31, july), 'hors décembre, tout est ouvert');
+    assert.equal(M.ADVENT_CATCH_UP, false);
+    assert.ok(M.adventOpen(12, dec12));
+    assert.ok(!M.adventOpen(1, dec12) && !M.adventOpen(11, dec12), 'une case passée ne se rouvre pas');
+    assert.ok(!M.adventOpen(13, dec12) && !M.adventOpen(31, dec12), 'une case future non plus');
+    ['2026-11-30', '2026-07-04', '2027-01-01', '2026-11-01'].forEach((day) => {
+        const [y, m, d] = day.split('-').map(Number);
+        for (let c = 1; c <= 31; c++) assert.ok(!M.adventOpen(c, new Date(y, m - 1, d)), `hors décembre, la case ${c} reste fermée (${day})`);
+    });
     assert.ok(M.adventOpen(31, new Date(2026, 11, 31)));
+    assert.ok(!M.adventOpen(30, new Date(2026, 11, 31)));
+    // Le rattrapage, s'il est un jour activé : les cases passées s'ouvrent, jamais les futures, jamais hors décembre.
+    assert.ok(M.adventOpen(1, dec12, true) && M.adventOpen(12, dec12, true));
+    assert.ok(!M.adventOpen(13, dec12, true));
+    assert.ok(!M.adventOpen(1, new Date(2026, 6, 4), true));
+});
+
+test('Avent : une case dont le jour est passé sans qu\'on l\'ait ouverte est manquée', () => {
+    const dec12 = new Date(2026, 11, 12);
+    let p = M.adventRecord(null, 2026, 11, false);
+    assert.equal(M.adventMissed(10, dec12, p, 2026), true);
+    assert.equal(M.adventMissed(11, dec12, p, 2026), false, 'ouverte (même ratée) : pas manquée');
+    assert.equal(M.adventMissed(12, dec12, p, 2026), false, 'c\'est son jour');
+    assert.equal(M.adventMissed(13, dec12, p, 2026), false, 'son jour n\'est pas venu');
+    assert.equal(M.adventMissed(10, dec12, p, 2025), true, 'une autre année ne compte pas');
+    assert.equal(M.adventMissed(10, new Date(2026, 6, 4), p, 2026), false, 'hors décembre : rien n\'est manqué');
+    assert.equal(M.adventMissed(10, dec12, p, 2026, true), false, 'avec rattrapage, elle est encore à ouvrir');
+});
+
+test('Avent : les cadeaux — Père Noël (cases 1 à 25) et fêtard (cases 1 à 31)', () => {
+    assert.deepEqual(M.ADVENT_GIFTS.map((g) => [g.id, g.through, g.costume]), [['noel', 25, 'costume-noel'], ['fete', 31, 'costume-fete']]);
+    const open = (upTo, skip) => {
+        let p = null;
+        for (let d = 1; d <= upTo; d++) if (d !== skip) p = M.adventRecord(p, 2026, d, d % 3 === 0);
+        return p;
+    };
+    // Tout ouvert jusqu'au 24 : le Père Noël n'est pas encore gagné, il se gagne en ouvrant la case du 25.
+    let g = M.adventGifts(open(24), 2026, new Date(2026, 11, 25));
+    assert.deepEqual(g.map((x) => [x.id, x.done, x.earned, x.lost]), [['noel', 24, false, false], ['fete', 24, false, false]]);
+    g = M.adventGifts(open(25), 2026, new Date(2026, 11, 25));
+    assert.deepEqual(g.map((x) => [x.earned, x.lost]), [[true, false], [false, false]], 'les réponses ratées comptent : il suffit d\'avoir joué');
+    g = M.adventGifts(open(31), 2026, new Date(2026, 11, 31));
+    assert.ok(g[0].earned && g[1].earned);
+    // Une case oubliée son jour : le cadeau est perdu pour cette année (sans rattrapage), pas celui qui n'en dépend pas.
+    g = M.adventGifts(open(25, 7), 2026, new Date(2026, 11, 25));
+    assert.deepEqual(g.map((x) => [x.done, x.earned, x.lost]), [[24, false, true], [24, false, true]]);
+    assert.equal(M.adventGifts(open(25, 7), 2026, new Date(2026, 11, 25), true)[0].lost, false, 'avec rattrapage, rien n\'est perdu');
+    // Un cadeau n'est pas « perdu » tant que les cases manquées ne le concernent pas : la case 28 oubliée ne touche que le fêtard.
+    let q = open(31, 28);
+    g = M.adventGifts(q, 2026, new Date(2026, 11, 31));
+    assert.deepEqual(g.map((x) => [x.earned, x.lost]), [[true, false], [false, true]]);
+    // Une autre année n'hérite de rien.
+    assert.deepEqual(M.adventGifts(open(31), 2027, new Date(2027, 11, 1)).map((x) => x.done), [0, 0]);
 });
 
 test('Avent : quatre années distinctes dont la bonne, toujours les mêmes pour une case, aucune dans le futur', () => {
@@ -216,10 +263,10 @@ test('Avent : la progression garde la première réponse, par année civile', ()
 test('textes, scripts et écrans des mini-jeux', () => {
     const need = {
         roman: ['title', 'desc', 'entry', 'status', 'ask_numeral', 'ask_span', 'ask_which', 'ask_order', 'right', 'wrong', 'order_done', 'order_errors', 'order_miss', 'next', 'finish', 'found'],
-        advent: ['title', 'desc', 'grid_aria', 'rule_december', 'rule_practice', 'status', 'case_title', 'question', 'locked', 'right', 'wrong', 'answer', 'closed', 'home_kicker', 'home_countdown', 'home_christmas', 'home_after', 'home_open', 'home_done']
+        advent: ['title', 'desc', 'grid_aria', 'rule_december', 'not_yet', 'missed', 'day_closed', 'gift_progress', 'gift_earned', 'gift_lost', 'gift_won', 'status', 'case_title', 'question', 'locked', 'right', 'wrong', 'answer', 'closed', 'home_kicker', 'home_countdown', 'home_christmas', 'home_after', 'home_open', 'home_done']
     };
     Object.keys(need).forEach((g) => need[g].forEach((k) => assert.ok(ui[g] && ui[g][k], `${g}.${k}`)));
-    assert.ok(ui.arcade.advent_progress);
+    assert.ok(ui.arcade.advent_progress && ui.arcade.advent_closed);
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
     ['js/adventContent.js', 'js/minigamesCore.js', 'js/app/minigames.js'].forEach((f) => {

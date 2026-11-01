@@ -7,7 +7,8 @@
 //    (XVIIIe siècle = 1701 à 1800, pas 1700 à 1799), dire le siècle d'une année (1900 est du XIXe, 2000 du XXe, 44 av. J.-C. du
 //    Ier siècle av. J.-C.), et ranger quatre siècles dans l'ordre chronologique (avant J.-C., on compte à rebours).
 //  - CALENDRIER DE L'AVENT HISTORIQUE : une case par jour de décembre (js/adventContent.js), un événement arrivé ce jour-là,
-//    une question d'année à quatre choix. En décembre, la case du jour s'ouvre ; les autres mois, toutes sont ouvertes.
+//    une question d'année à quatre choix. Le calendrier ne s'ouvre qu'en décembre, et chaque case que son jour (une case passée
+//    sans avoir été ouverte reste fermée). Cadeaux : les costumes de Clio « Père Noël » (cases 1 à 25 ouvertes) et « fêtard » (1 à 31).
 
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./arcadeCore.js'), require('./adventContent.js'));
@@ -202,10 +203,44 @@
         return now.getMonth() === ADVENT_MONTH ? now.getDate() : null;
     }
 
-    // Une case est ouverte si on n'est pas en décembre (entraînement), ou si son jour est venu.
-    function adventOpen(day, now) {
+    // Le calendrier ne s'ouvre qu'en décembre, et une case que le jour même (« 12 décembre » = case n°12 seulement).
+    // Passer ADVENT_CATCH_UP à true permettrait de rattraper les cases passées de décembre (jamais les futures).
+    var ADVENT_CATCH_UP = false;
+
+    function adventOpen(day, now, catchUp) {
         var today = adventToday(now);
-        return today === null || day <= today;
+        if (today === null) return false;
+        return (catchUp === undefined ? ADVENT_CATCH_UP : catchUp) ? day <= today : day === today;
+    }
+
+    // Une case jamais ouverte dont le jour est passé (en décembre) : elle reste fermée pour toujours.
+    function adventMissed(day, now, progress, calendarYear, catchUp) {
+        var today = adventToday(now);
+        if (today === null || day >= today || adventOpen(day, now, catchUp)) return false;
+        return (normalizeAdvent(progress)[String(calendarYear)] || {})[day] === undefined;
+    }
+
+    // Les cadeaux : un costume de Clio pour qui a ouvert chaque case de décembre du 1er jusqu'au jour `through`.
+    var ADVENT_GIFTS = [
+        { id: 'noel', through: 25, costume: 'costume-noel', icon: '🎅' },
+        { id: 'fete', through: 31, costume: 'costume-fete', icon: '🪩' }
+    ];
+
+    // Où en est un cadeau : { id, through, done (cases ouvertes parmi les `through` premières), earned, lost }.
+    // `lost` : une case nécessaire n'a pas été ouverte son jour — le cadeau ne peut plus être gagné cette année.
+    function adventGift(gift, progress, calendarYear, now, catchUp) {
+        var days = normalizeAdvent(progress)[String(calendarYear)] || {};
+        var done = 0, lost = false;
+        for (var d = 1; d <= gift.through; d++) {
+            if (days[d] !== undefined) done++;
+            else if (adventMissed(d, now, progress, calendarYear, catchUp)) lost = true;
+        }
+        var earned = done === gift.through;
+        return { id: gift.id, through: gift.through, done: done, earned: earned, lost: !earned && lost, icon: gift.icon, costume: gift.costume };
+    }
+
+    function adventGifts(progress, calendarYear, now, catchUp) {
+        return ADVENT_GIFTS.map(function (g) { return adventGift(g, progress, calendarYear, now, catchUp); });
     }
 
     function adventContent(day) {
@@ -269,7 +304,9 @@
     return {
         toRoman: toRoman, fromRoman: fromRoman, centuryOf: centuryOf, centuryName: centuryName, centurySpan: centurySpan, centuryRank: centuryRank,
         ROMAN_PLAN: ROMAN_PLAN, createRoman: createRoman, romanQuestion: romanQuestion, romanAnswer: romanAnswer, romanTap: romanTap, romanNext: romanNext,
-        ADVENT_DAYS: ADVENT_DAYS, adventToday: adventToday, adventOpen: adventOpen, adventContent: adventContent, adventQuestion: adventQuestion,
+        ADVENT_DAYS: ADVENT_DAYS, ADVENT_CATCH_UP: ADVENT_CATCH_UP, ADVENT_GIFTS: ADVENT_GIFTS,
+        adventToday: adventToday, adventOpen: adventOpen, adventMissed: adventMissed, adventGifts: adventGifts,
+        adventContent: adventContent, adventQuestion: adventQuestion,
         normalizeAdvent: normalizeAdvent, adventRecord: adventRecord, adventCounts: adventCounts
     };
 }));

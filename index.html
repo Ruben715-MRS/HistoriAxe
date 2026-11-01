@@ -810,7 +810,7 @@
                     <small class="arcade-best" id="arcade-best-roman"></small>
                 </span>
             </button>
-            <button type="button" class="arcade-card" onclick="openAdvent('screen-arcade')">
+            <button type="button" class="arcade-card" id="arcade-card-advent" onclick="openAdvent('screen-arcade')">
                 <span class="arcade-card-icon" aria-hidden="true">🎅</span>
                 <span class="arcade-card-text">
                     <strong data-i18n="advent.title"></strong>
@@ -1174,6 +1174,7 @@
         <h2 class="header-title" data-i18n="advent.title">Calendrier de l'Avent historique</h2>
         <p class="modes-header-subtitle" id="advent-status" role="status"></p>
         <p class="arcade-rule" id="advent-rule"></p>
+        <div class="advent-gifts" id="advent-gifts" role="status"></div>
         <div class="advent-grid" id="advent-grid" role="group" aria-label="Cases du calendrier" data-i18n-attr="aria-label:advent.grid_aria"></div>
         <div class="advent-case hidden" id="advent-case">
             <p class="advent-case-title" id="advent-case-title"></p>

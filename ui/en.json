@@ -1452,8 +1452,13 @@
       "entre-deux-guerres": "Roaring Twenties outfit",
       "trente-glorieuses": "Space suit",
       "crises": "1980s leather jacket",
-      "depuis-1991": "Connected outfit"
-    }
+      "depuis-1991": "Connected outfit",
+      "noel": "Santa costume",
+      "fete": "Party outfit"
+    },
+    "shop_special": "Party costumes",
+    "shop_special_owned": "A gift from the advent calendar",
+    "shop_special_locked": "To win: open every advent window from December 1st to {day}"
   },
   "arcade": {
     "title": "Game room",
@@ -1477,7 +1482,8 @@
     "empty": "There aren’t enough events in this language for this game.",
     "wheel_progress": "{done} / {total} calendars completed",
     "stars_best": "Best result: {stars}",
-    "advent_progress": "{opened} / {total} windows opened · {right} found"
+    "advent_progress": "{opened} / {total} windows opened · {right} found",
+    "advent_closed": "Opens on December 1st"
   },
   "pacman": {
     "title": "Timeline Pac-Man",
@@ -2059,8 +2065,7 @@
     "title": "Historical Advent calendar",
     "desc": "One window per day in December: an event, a year to find.",
     "grid_aria": "Calendar windows",
-    "rule_december": "In December, one window opens each day. Past windows stay open.",
-    "rule_practice": "Outside December, all windows are open: practise. Your answers are kept for the current year.",
+    "rule_december": "Each window opens only on its own day, in December. Open every window from the 1st to the 25th to win Clio's Santa costume, and up to the 31st for her party outfit.",
     "status": "{opened} windows opened · {right} found",
     "day_aria": "Window {day}",
     "day_locked": "Window {day}, closed",
@@ -2080,7 +2085,14 @@
     "home_christmas": "Merry Christmas!",
     "home_after": "Between Christmas and New Year",
     "home_open": "Today’s window to open",
-    "home_done": "✓ Today’s window opened"
+    "home_done": "✓ Today’s window opened",
+    "not_yet": "The advent calendar opens on December 1st!",
+    "missed": "This window only opened on December {day}: it stays closed.",
+    "day_closed": "Window {day}, missed",
+    "gift_progress": "{icon} {name}: {done} / {total} windows",
+    "gift_earned": "{icon} {name}: won!",
+    "gift_lost": "{icon} {name}: missed this year",
+    "gift_won": "Advent gift: {name}! Clio is already wearing it."
   },
   "breakout": {
     "title": "Landmark Breakout",

@@ -1419,8 +1419,13 @@
       "entre-deux-guerres": "Atuendo de los años locos",
       "trente-glorieuses": "Traje espacial",
       "crises": "Chaqueta de cuero de los 80",
-      "depuis-1991": "Atuendo conectado"
-    }
+      "depuis-1991": "Atuendo conectado",
+      "noel": "Disfraz de Papá Noel",
+      "fete": "Traje de fiesta"
+    },
+    "shop_special": "Disfraces de fiesta",
+    "shop_special_owned": "Regalo del calendario de Adviento",
+    "shop_special_locked": "Por ganar: abrir todas las casillas de Adviento, del 1 al {day} de diciembre"
   },
   "arcade": {
     "title": "Sala de juegos",
@@ -1441,7 +1446,8 @@
     "empty": "No hay suficientes acontecimientos en este idioma para este juego.",
     "wheel_progress": "{done} / {total} calendarios completados",
     "stars_best": "Mejor resultado: {stars}",
-    "advent_progress": "{opened} / {total} casillas abiertas · {right} acertadas"
+    "advent_progress": "{opened} / {total} casillas abiertas · {right} acertadas",
+    "advent_closed": "Abre el 1 de diciembre"
   },
   "pacman": {
     "title": "Pac-Man de la línea de tiempo",
@@ -2021,8 +2027,7 @@
     "title": "Calendario de Adviento histórico",
     "desc": "Una casilla por cada día de diciembre: un acontecimiento, un año por encontrar.",
     "grid_aria": "Casillas del calendario",
-    "rule_december": "En diciembre se abre una casilla cada día. Las casillas pasadas siguen abiertas.",
-    "rule_practice": "Fuera de diciembre, todas las casillas están abiertas: practica. Tus respuestas se guardan para el año en curso.",
+    "rule_december": "Cada casilla solo se abre el propio día, en diciembre. Abre todas las casillas del 1 al 25 para ganar el disfraz de Papá Noel de Clio, y hasta el 31 para su traje de fiesta.",
     "status": "{opened} casillas abiertas · {right} acertadas",
     "day_aria": "Casilla {day}",
     "day_locked": "Casilla {day}, cerrada",
@@ -2042,7 +2047,14 @@
     "home_christmas": "¡Feliz Navidad!",
     "home_after": "Entre Navidad y Año Nuevo",
     "home_open": "Casilla del día por abrir",
-    "home_done": "✓ Casilla del día abierta"
+    "home_done": "✓ Casilla del día abierta",
+    "not_yet": "¡El calendario de Adviento abre sus puertas el 1 de diciembre!",
+    "missed": "Esta casilla solo se abría el {day} de diciembre: sigue cerrada.",
+    "day_closed": "Casilla {day}, perdida",
+    "gift_progress": "{icon} {name}: {done} / {total} casillas",
+    "gift_earned": "{icon} {name}: ¡conseguido!",
+    "gift_lost": "{icon} {name}: perdido este año",
+    "gift_won": "Regalo de Adviento: ¡{name}! Clio ya lo lleva puesto."
   },
   "breakout": {
     "title": "Rompeladrillos de hitos",

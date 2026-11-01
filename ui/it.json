@@ -1419,8 +1419,13 @@
       "entre-deux-guerres": "Abito degli anni ruggenti",
       "trente-glorieuses": "Tuta spaziale",
       "crises": "Giubbotto di pelle anni ’80",
-      "depuis-1991": "Outfit connesso"
-    }
+      "depuis-1991": "Outfit connesso",
+      "noel": "Costume da Babbo Natale",
+      "fete": "Abito da festa"
+    },
+    "shop_special": "Costumi da festa",
+    "shop_special_owned": "Regalo del calendario dell'Avvento",
+    "shop_special_locked": "Da vincere: aprire tutte le caselle dell'Avvento, dal 1° al {day} dicembre"
   },
   "arcade": {
     "title": "Sala giochi",
@@ -1441,7 +1446,8 @@
     "empty": "Non ci sono abbastanza eventi in questa lingua per questo gioco.",
     "wheel_progress": "{done} / {total} calendari completati",
     "stars_best": "Miglior risultato: {stars}",
-    "advent_progress": "{opened} / {total} caselle aperte · {right} indovinate"
+    "advent_progress": "{opened} / {total} caselle aperte · {right} indovinate",
+    "advent_closed": "Apre il 1° dicembre"
   },
   "pacman": {
     "title": "Pac-Man della linea del tempo",
@@ -2021,8 +2027,7 @@
     "title": "Calendario dell’Avvento storico",
     "desc": "Una casella per ogni giorno di dicembre: un evento, un anno da trovare.",
     "grid_aria": "Caselle del calendario",
-    "rule_december": "A dicembre si apre una casella al giorno. Le caselle passate restano aperte.",
-    "rule_practice": "Fuori da dicembre tutte le caselle sono aperte: allenati. Le tue risposte sono conservate per l’anno in corso.",
+    "rule_december": "Ogni casella si apre solo nel suo giorno, a dicembre. Apri tutte le caselle dal 1° al 25 per vincere il costume da Babbo Natale di Clio, e fino al 31 per il suo abito da festa.",
     "status": "{opened} caselle aperte · {right} indovinate",
     "day_aria": "Casella {day}",
     "day_locked": "Casella {day}, chiusa",
@@ -2042,7 +2047,14 @@
     "home_christmas": "Buon Natale!",
     "home_after": "Tra Natale e Capodanno",
     "home_open": "Casella del giorno da aprire",
-    "home_done": "✓ Casella del giorno aperta"
+    "home_done": "✓ Casella del giorno aperta",
+    "not_yet": "Il calendario dell'Avvento apre le porte il 1° dicembre!",
+    "missed": "Questa casella si apriva solo il {day} dicembre: resta chiusa.",
+    "day_closed": "Casella {day}, persa",
+    "gift_progress": "{icon} {name}: {done} / {total} caselle",
+    "gift_earned": "{icon} {name}: vinto!",
+    "gift_lost": "{icon} {name}: perso quest'anno",
+    "gift_won": "Regalo dell'Avvento: {name}! Clio lo indossa già."
   },
   "breakout": {
     "title": "Breakout dei riferimenti",

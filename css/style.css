@@ -10342,6 +10342,7 @@ body[data-view-profile="religieux"] .league-btn {
 }
 
 .shop-item.is-locked { opacity: 0.6; }
+.shop-section { margin: 14px 4px 8px; font-size: 13px; font-weight: 800; color: var(--muted-text); text-transform: uppercase; letter-spacing: 0.04em; }
 .shop-item-emoji { font-size: 30px; width: 40px; text-align: center; }
 .shop-item-emoji.is-drawn { height: 64px; width: 56px; }
 .shop-item-view { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: zoom-in; }
@@ -11760,6 +11761,15 @@ body[data-view-profile="religieux"] .league-btn {
     font-size: 14px;
 }
 
+.advent-day.is-missed {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.advent-day.is-open {
+    border-color: var(--primary-blue);
+}
+
 .advent-day.is-right {
     border-color: var(--progress-green);
     background: var(--selected-tint);
@@ -11824,6 +11834,33 @@ body[data-view-profile="religieux"] .league-btn {
 
 #advent-feedback p {
     margin: 0;
+}
+
+.advent-gifts {
+    flex: 0 0 auto;
+    width: min(100%, 420px);
+    margin: 0 0 10px;
+}
+
+.advent-gift {
+    margin: 2px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted-text);
+    text-align: center;
+}
+
+.advent-gift.is-earned {
+    color: var(--success-text);
+}
+
+.advent-gift.is-lost {
+    opacity: 0.7;
+    text-decoration: line-through;
+}
+
+.arcade-card.is-closed {
+    opacity: 0.6;
 }
 
 /* La carte du jour de l'Avent sur l'écran des catégories : chaque jour de décembre a sa teinte (--advent-hue). */

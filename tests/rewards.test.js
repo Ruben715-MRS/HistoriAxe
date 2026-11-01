@@ -223,6 +223,35 @@ test('un costume par monde du Chemin, de plus en plus cher, et un titre pour cha
     assert.deepEqual(R.decors(), [], 'les décors viendront avec les dessins');
 });
 
+test('les costumes de fête : jamais en vente, offerts une fois et enfilés, nommés dans toutes les langues', () => {
+    const specials = R.specialCostumes();
+    assert.deepEqual(specials.map((c) => c.id), ['costume-noel', 'costume-fete']);
+    specials.forEach((c) => {
+        assert.ok(c.special && c.slot === 'costume');
+        assert.equal(R.findItem(c.id).id, c.id);
+        assert.ok(!R.costumes().some((w) => w.id === c.id), 'ils ne sont pas parmi les costumes des mondes');
+        assert.deepEqual(R.canBuy({ coins: 99999 }, c.id, true), { ok: false, reason: 'special' });
+        for (const lang of ['fr', 'en', 'de', 'es', 'it', 'ja']) {
+            const ui = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ui', lang + '.json'), 'utf8'));
+            assert.ok(ui.rewards.costumes[c.world], `${lang} : nom de ${c.world}`);
+        }
+    });
+    assert.equal(R.buy({ coins: 99999 }, 'costume-noel', true).ok, false);
+    const given = R.grant(R.normalizeState({ coins: 5 }), 'costume-noel');
+    assert.ok(given.ok);
+    assert.deepEqual(given.state.owned, ['costume-noel']);
+    assert.equal(given.state.equipped.costume, 'costume-noel', 'offert, il s\'enfile tout de suite');
+    assert.equal(given.state.coins, 5, 'un cadeau ne coûte rien');
+    const again = R.grant(given.state, 'costume-noel');
+    assert.equal(again.ok, false);
+    assert.deepEqual(again.state.owned, ['costume-noel'], 'jamais en double');
+    assert.equal(R.grant(given.state, 'costume-inconnu').ok, false);
+    const both = R.grant(given.state, 'costume-fete');
+    assert.deepEqual(both.state.owned, ['costume-noel', 'costume-fete']);
+    assert.equal(R.equip(both.state, 'costume', 'costume-noel').equipped.costume, 'costume-noel', 'on peut changer de tenue');
+    assert.equal(R.equip(R.normalizeState(null), 'costume', 'costume-fete').equipped.costume, null, 'pas offert : on ne le porte pas');
+});
+
 test('acheter : il faut le monde atteint et assez de pièces ; l\'achat débite, enfile le costume, et ne se refait pas', () => {
     const item = R.costumes()[0];
     let st = { coins: item.price - 1 };
