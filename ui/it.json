@@ -619,6 +619,7 @@
     "stat_streak": "Serie attuale",
     "no_activity_week": "Ancora nessuna attività questa settimana — la Sfida del giorno ti aspetta!",
     "no_activity_month": "Ancora nessuna attività questo mese — la Sfida del giorno ti aspetta!",
+    "no_xp_period": "Ancora nessun XP in questo periodo, ma la tua serie continua 🔥",
     "first_period_week": "Prima settimana monitorata — torna la prossima volta per vedere i tuoi progressi!",
     "first_period_month": "Primo mese monitorato — torna la prossima volta per vedere i tuoi progressi!",
     "delta_up": "📈 +{pct}% di XP rispetto a {prev}!",

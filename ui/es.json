@@ -619,6 +619,7 @@
     "stat_streak": "Racha actual",
     "no_activity_week": "Aún no hay actividad esta semana — ¡el Reto diario te espera!",
     "no_activity_month": "Aún no hay actividad este mes — ¡el Reto diario te espera!",
+    "no_xp_period": "Aún no hay XP en este periodo, pero tu racha sigue 🔥",
     "first_period_week": "Primera semana registrada — ¡vuelve la próxima vez para ver tu progreso!",
     "first_period_month": "Primer mes registrado — ¡vuelve la próxima vez para ver tu progreso!",
     "delta_up": "📈 ¡+{pct}% de XP respecto a {prev}!",

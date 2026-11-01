@@ -637,16 +637,20 @@ function recapLogSave(list) {
     try { localStorage.setItem(RECAP_LOG_KEY, JSON.stringify(list)); } catch (e) {}
 }
 
-function addRecapLogEntry(xpDelta, themesWonDelta) {
+// playsDelta : nombre de parties terminées comptées ce jour-là (0 pour une
+// ligne qui n'est qu'un gain d'XP sans partie terminée). Un jour compte comme
+// « actif » dès qu'il contient une partie terminée, même sans XP ni victoire.
+function addRecapLogEntry(xpDelta, themesWonDelta, playsDelta) {
     const today = getLocalDateString();
     const list = recapLogLoad();
     let entry = list.find(e => e.date === today);
     if (!entry) {
-        entry = { date: today, xp: 0, themesWon: 0 };
+        entry = { date: today, xp: 0, themesWon: 0, plays: 0 };
         list.push(entry);
     }
     entry.xp += Math.max(0, Math.round(xpDelta) || 0);
     entry.themesWon += Math.max(0, Math.round(themesWonDelta) || 0);
+    entry.plays = (entry.plays || 0) + Math.max(0, Math.round(playsDelta) || 0);
 
     const cutoff = Date.now() - RECAP_LOG_MAX_DAYS * 24 * 3600 * 1000;
     const pruned = list.filter(e => {

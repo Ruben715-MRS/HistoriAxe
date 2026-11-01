@@ -505,7 +505,7 @@ function pathOnLevelFinish(exp, won) {
     if (typeof awardXP === 'function') {
         const info = awardXP(xp, 'Chemin du Temps');
         if (info && typeof info.xpAwarded === 'number') xp = info.xpAwarded;
-        if (typeof addRecapLogEntry === 'function') addRecapLogEntry(xp, won ? 1 : 0);
+        if (typeof addRecapLogEntry === 'function') addRecapLogEntry(xp, won ? 1 : 0, 1);
     }
     // Finir un niveau compte pour la série quotidienne, gagné ou non, comme toute partie terminée.
     if (typeof streakRecordToday === 'function') {

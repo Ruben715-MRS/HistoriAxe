@@ -18,13 +18,17 @@ function aggregateRecapLog(keyOfEntry, currentKey, previousKey) {
     const previous = { xp: 0, themesWon: 0, daysPlayed: 0 };
     let hasPreviousData = false;
 
+    // Un jour est « actif » dès qu'il contient une partie terminée, même sans XP
+    // ni victoire (même règle que la série). Les anciennes lignes sans champ
+    // `plays` retombent sur l'ancienne règle (XP ou victoire).
     log.forEach(entry => {
         const key = keyOfEntry(entry);
         const bucket = key === currentKey ? current : (key === previousKey ? previous : null);
         if (!bucket) return;
         bucket.xp += entry.xp || 0;
         bucket.themesWon += entry.themesWon || 0;
-        if ((entry.xp || 0) > 0 || (entry.themesWon || 0) > 0) bucket.daysPlayed += 1;
+        const active = (entry.plays || 0) > 0 || (entry.xp || 0) > 0 || (entry.themesWon || 0) > 0;
+        if (active) bucket.daysPlayed += 1;
         if (bucket === previous) hasPreviousData = true;
     });
 
@@ -105,7 +109,12 @@ function renderRecapModal() {
 
     if (deltaEl) {
         const prevLabel = isMonth ? t('recap.prev_month') : t('recap.prev_week');
-        if (recap.daysPlayed === 0) {
+        if (recap.daysPlayed === 0 && recap.streak > 0) {
+            // La série est vivante mais aucune partie n'apparaît dans cette période
+            // (anciennes données sans le champ `plays`, ou série reprise de la veille) :
+            // on ne prétend pas qu'il n'y a aucune activité.
+            deltaEl.innerText = t('recap.no_xp_period');
+        } else if (recap.daysPlayed === 0) {
             deltaEl.innerText = isMonth ? t('recap.no_activity_month') : t('recap.no_activity_week');
         } else if (recap.xpDeltaPct === null) {
             deltaEl.innerText = isMonth ? t('recap.first_period_month') : t('recap.first_period_week');

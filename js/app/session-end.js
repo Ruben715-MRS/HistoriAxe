@@ -227,7 +227,7 @@ function endGame(isWin) {
         // multiplicateur de série) + une victoire de plus si la partie est
         // gagnée.
         if (typeof addRecapLogEntry === 'function') {
-            addRecapLogEntry(awardedXpInfo ? awardedXpInfo.xpAwarded : 0, isWin ? 1 : 0);
+            addRecapLogEntry(awardedXpInfo ? awardedXpInfo.xpAwarded : 0, isWin ? 1 : 0, 1);
         }
     }
 

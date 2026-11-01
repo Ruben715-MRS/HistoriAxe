@@ -221,7 +221,7 @@ function expeditionFinish(won) {
         if (typeof rewardsOnExpeditionFinish === 'function') expedition.finished.rewards = rewardsOnExpeditionFinish(won, done);
         if (typeof awardXP === 'function') {
             const info = awardXP(xp, 'Expédition');
-            if (typeof addRecapLogEntry === 'function') addRecapLogEntry(info ? info.xpAwarded : 0, won ? 1 : 0);
+            if (typeof addRecapLogEntry === 'function') addRecapLogEntry(info ? info.xpAwarded : 0, won ? 1 : 0, 1);
         }
     }
     if (won) { playVictorySound(); triggerHaptic('victory'); triggerConfetti(); } else { triggerHaptic('error'); }

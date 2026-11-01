@@ -644,6 +644,7 @@
     "stat_streak": "Current streak",
     "no_activity_week": "No activity this week yet — the Daily Challenge is waiting for you!",
     "no_activity_month": "No activity this month yet — the Daily Challenge is waiting for you!",
+    "no_xp_period": "No XP earned in this period yet, but your streak is still going 🔥",
     "first_period_week": "First week tracked — come back next time to see your progress!",
     "first_period_month": "First month tracked — come back next time to see your progress!",
     "delta_up": "📈 +{pct}% XP compared to {prev}!",
