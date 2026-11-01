@@ -332,6 +332,27 @@ test('calendrier annuel : l\'année choisie date les fêtes mobiles, « 5 avril 
     await expect(page.locator('#cal-year .cal-row', { has: page.locator('.cal-date', { hasText: /^1er mars$/ }) }).locator('.cal-religious')).toHaveText('\u262A\uFE0F Début du ramadan (2025)');
 });
 
+test('calendrier annuel : « Aujourd’hui » revient à l’année en cours et fait descendre la liste jusqu’au jour', async ({ page }) => {
+    await page.waitForFunction(() => window.bdd && window.bdd.some(c => (c.themes || []).some(t => t.id === 'thm_aut')), null, { timeout: 45_000 });
+    await ouvrir(page, 'Calendrier annuel');
+    const annee = page.locator('#cal-year');
+    await expect(annee.locator('.cal-row')).toHaveCount(366);
+    // on part de janvier d'une autre année, puis on revient à aujourd'hui
+    await page.locator('#cal-year-input').fill('1990');
+    await expect(annee.locator('.cal-month').first()).toBeVisible();
+    await page.locator('#cal-today').click();
+    const aujourdhui = new Date();
+    await expect(page.locator('#cal-year-input')).toHaveValue(String(aujourdhui.getFullYear()));
+    const jour = annee.locator('.cal-row.is-today');
+    await expect(jour).toHaveCount(1);
+    // la ligne du jour est visible dans l'écran après la descente animée
+    await expect.poll(async () => page.evaluate(() => {
+        const ligne = document.querySelector('#cal-year .cal-row.is-today').getBoundingClientRect();
+        const ecran = document.getElementById('screen-tool-calendar').getBoundingClientRect();
+        return ligne.top >= ecran.top && ligne.bottom <= ecran.bottom;
+    }), { timeout: 5_000 }).toBe(true);
+});
+
 test('atlas des pays : une capitale se cherche aussi, et un statut contesté est dit', async ({ page }) => {
     await ouvrir(page, 'Atlas des pays');
     await page.waitForFunction(() => typeof countriesData !== 'undefined' && countriesData !== null);

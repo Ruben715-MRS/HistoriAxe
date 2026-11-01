@@ -49,6 +49,39 @@ function calendarSetYear(value) {
     if (countriesData) renderCalendarYear();
 }
 
+// « Aujourd'hui » : revient à l'année en cours si besoin, puis fait descendre la liste jusqu'à la ligne du jour.
+// La descente est animée à la main (environ 0,7 s, ralentissement en fin de course) ; elle est instantanée si le système
+// demande moins de mouvement. Le défilement se fait sur l'écran lui-même (c'est lui qui a la barre de défilement).
+const CALENDAR_TODAY_SCROLL_MS = 700;
+
+function calendarGoToToday() {
+    const y = new Date().getFullYear();
+    if (y !== calendarYear) {
+        calendarYear = y;
+        document.getElementById('cal-year-input').value = String(y);
+        if (countriesData) renderCalendarYear();
+    }
+    const row = document.querySelector('#cal-year .cal-row.is-today');
+    if (!row) return;
+    const screen = document.getElementById('screen-tool-calendar');
+    // La ligne du jour se place au tiers haut de l'écran, pour voir aussi les jours qui précèdent.
+    const screenRect = screen.getBoundingClientRect();
+    const rowRect = row.getBoundingClientRect();
+    const target = Math.max(0, screen.scrollTop + (rowRect.top - screenRect.top) - screen.clientHeight / 3);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { screen.scrollTop = target; return; }
+    const start = screen.scrollTop;
+    const delta = target - start;
+    const t0 = performance.now();
+    const step = now => {
+        const p = Math.min(1, (now - t0) / CALENDAR_TODAY_SCROLL_MS);
+        const eased = 1 - Math.pow(1 - p, 3);   // départ franc, arrivée douce
+        screen.scrollTop = start + delta * eased;
+        if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+}
+
 function renderCalendarYear() {
     const year = document.getElementById('cal-year');
     while (year.firstChild) year.removeChild(year.firstChild);
