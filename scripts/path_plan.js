@@ -38,7 +38,7 @@ const only = (ids) => ids.filter((id) => known.has(id));
 
 // Groupes de thèmes où puisent les mondes (chrono-thématiques : chacun a ses bornes ET ses thèmes).
 const GROUPS = {
-    culture: only(['thm_inv', 'thm_med', 'thm_explo', 'thm_art', 'thm_lit', 'thm_mus', 'thm_mon', 'thm_archi', 'thm_idees_philo',
+    culture: only(['thm_inv', 'thm_med', 'thm_explo', 'thm_art', 'thm_lit', 'thm_mus', 'thm_mon', 'thm_archi', 'thm_idees_philo', 'thm_idees_politiques',
         'thm_bat', 'thm_traites', 'thm_femmes', 'thm_sp', 'thm_gastro_mode', 'thm_rel', 'thm_christianisme_general',
         'thm_christianisme_catholicisme', 'thm_christianisme_protestantisme', 'thm_medias', 'thm_cine', 'thm_aero', 'thm_espace']),
     // L'histoire de France et les programmes français (collège, lycée, CAPES/agrégation).
