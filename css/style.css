@@ -15207,3 +15207,40 @@ body[data-view-profile="religieux"] .league-btn {
 .onthisday-julian { margin: 0 0 6px; }
 .onthisday-link { font-size: 0.9rem; }
 @media (max-width: 380px) { .onthisday-pick select { min-width: 0; flex: 1 1 100%; } }
+
+/* --- Atlas des écritures (Atelier) --- */
+.tool-writing-sample {
+    margin: 4px 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    font-size: 22px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.tool-writing-sample[dir="rtl"] {
+    text-align: right;
+}
+
+.tool-writing-translit {
+    margin: 0 0 4px;
+    font-style: italic;
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+.tool-writing-fonthint {
+    opacity: 0.8;
+}
+
+.tool-writing-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    color: var(--text-dark);
+}

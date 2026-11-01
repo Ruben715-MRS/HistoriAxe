@@ -162,6 +162,8 @@ const APP_SHELL_FILES = [
     './js/app/state-leaders.js',
     './js/historyMapsCore.js',
     './js/app/history-maps.js',
+    './js/writingCore.js',
+    './js/app/writing-atlas.js',
     './js/measuresCore.js',
     './js/app/biblical-measures.js',
     './js/biblicalMapsCore.js',

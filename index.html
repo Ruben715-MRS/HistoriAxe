@@ -1463,6 +1463,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🗺️</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.history_title"></strong><small data-i18n="tools.history_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('writing', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">✍️</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.writing_title"></strong><small data-i18n="tools.writing_desc"></small></span>
+            </button>
             </div>
         </section>
         <section class="tools-group" data-tools-group="bible" aria-labelledby="tools-group-bible">
@@ -2217,6 +2221,33 @@
             <div id="tool-history-map" class="tool-countries-map" role="application" aria-label="Carte historique" data-i18n-attr="aria-label:tools.history_map_label"></div>
             <p class="tool-small tool-countries-credit" data-i18n="tools.history_credit"></p>
             <div class="tool-result tool-countries-fiche" id="tool-history-fiche" role="region" aria-live="polite" aria-label="Fiche de la carte" data-i18n-attr="aria-label:tools.history_fiche_label"></div>
+        </div>
+    </div>
+
+    <div id="screen-tool-writing" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('writing')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.writing_title">Atlas des écritures</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.writing_intro"></p>
+        <div class="tool-panel">
+            <div class="tool-field tool-countries-search">
+                <label for="tool-writing-input" data-i18n="tools.writing_search_label">Chercher une écriture, une langue ou un pays</label>
+                <input type="search" id="tool-writing-input" class="tool-input" autocomplete="off" autocapitalize="off" spellcheck="false"
+                    placeholder="cyrillique, hindi, Corée…" data-i18n-attr="placeholder:tools.writing_search_placeholder"
+                    role="combobox" aria-expanded="false" aria-controls="tool-writing-results"
+                    oninput="toolWritingSearch()" onkeydown="toolWritingInputKey(event)">
+                <ul id="tool-writing-results" class="tool-countries-results hidden" role="listbox"></ul>
+            </div>
+            <div class="tool-field">
+                <label for="tool-writing-select" data-i18n="tools.writing_select_label">Ou parcourir par type</label>
+                <select id="tool-writing-select" class="tool-input" onchange="toolWritingPick(this.value)">
+                    <option value="" data-i18n="tools.writing_select_first">Choisir une écriture…</option>
+                </select>
+            </div>
+            <p class="tool-msg" id="tool-writing-status" role="status"></p>
+            <div id="tool-writing-map" class="tool-countries-map" role="application" aria-label="Carte du monde des écritures" data-i18n-attr="aria-label:tools.writing_map_label"></div>
+            <ul class="tool-writing-legend" id="tool-writing-legend" aria-label="Types d'écriture" data-i18n-attr="aria-label:tools.writing_legend_label"></ul>
+            <p class="tool-small tool-countries-credit" data-i18n="tools.writing_credit"></p>
+            <div class="tool-result tool-countries-fiche" id="tool-writing-fiche" role="region" aria-live="polite" aria-label="Fiche de l'écriture" data-i18n-attr="aria-label:tools.writing_fiche_label"></div>
         </div>
     </div>
 
@@ -3952,6 +3983,8 @@
     <script src="js/app/state-leaders.js"></script>
     <script src="js/historyMapsCore.js"></script>
     <script src="js/app/history-maps.js"></script>
+    <script src="js/writingCore.js"></script>
+    <script src="js/app/writing-atlas.js"></script>
     <script src="js/measuresCore.js"></script>
     <script src="js/app/biblical-measures.js"></script>
     <script src="js/biblicalMapsCore.js"></script>

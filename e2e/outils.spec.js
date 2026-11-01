@@ -21,7 +21,7 @@ async function ouvrir(page, texte) {
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(20);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(21);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
@@ -1288,5 +1288,41 @@ test('« Ce jour-là dans l\'histoire » : dans le groupe Calendriers, un jour s
     await page.selectOption('#otd-day', '29');
     await expect(page.locator('#otd-list .onthisday-julian')).toHaveCount(1);
     await page.locator('#screen-tool-onthisday .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
+});
+
+test('atlas des écritures : la recherche par écriture, langue ou pays donne la fiche (texte dans sa graphie, sens d\'écriture, époque) et les événements de l\'app', async ({ page }) => {
+    await page.waitForFunction(() => window.bdd && window.bdd.some(c => (c.themes || []).some(t => t.id === 'thm_aut')), null, { timeout: 45_000 });
+    await ouvrir(page, 'Atlas des écritures');
+    expect(await visibleScreen(page)).toBe('screen-tool-writing');
+    await page.waitForFunction(() => typeof writingData !== 'undefined' && writingData !== null);
+    await expect(page.locator('#tool-writing-fiche')).toContainText('Touchez un pays coloré');
+    await expect(page.locator('#tool-writing-legend li')).toHaveCount(6);
+    // par langue : « russe » trouve le cyrillique
+    await page.locator('#tool-writing-input').fill('russe');
+    await page.locator('.tool-writing-hit', { hasText: 'Alphabet cyrillique' }).click();
+    const fiche = page.locator('#tool-writing-fiche');
+    await expect(fiche.locator('.tool-countries-name')).toHaveText('Alphabet cyrillique');
+    await expect(fiche.locator('.tool-countries-badge')).toContainText('Alphabet · vers 890 · Actif');
+    await expect(fiche.locator('.tool-writing-sample')).toContainText('Все люди рождаются свободными');
+    await expect(fiche.locator('.tool-writing-sample')).toHaveAttribute('lang', 'ru');
+    await expect(fiche).toContainText('Vse lyudi');
+    await expect(fiche).toContainText('Tous les êtres humains naissent libres');
+    // le menu suit la sélection
+    await expect(page.locator('#tool-writing-select')).toHaveValue('cyrillique');
+    // par pays, sans accent : « coree » trouve le hangeul ; puis une écriture qui va de droite à gauche
+    await page.locator('#tool-writing-input').fill('coree');
+    await page.locator('.tool-writing-hit', { hasText: 'Hangeul' }).click();
+    await expect(fiche.locator('.tool-countries-name')).toContainText('Hangeul');
+    await page.locator('#tool-writing-select').selectOption('hebreu');
+    await expect(fiche.locator('.tool-writing-sample')).toHaveAttribute('dir', 'rtl');
+    await expect(fiche).toContainText('Jérusalem');
+    // les événements de l'app situés en Israël depuis l'apparition de l'écriture (vers 500 av. J.-C.)
+    await expect(fiche.locator('.tool-countries-event').first()).toBeVisible({ timeout: 30_000 });
+    expect(await fiche.locator('.tool-countries-event').count()).toBeLessThanOrEqual(10);
+    // une écriture historique, dessinée à la main : la fiche donne la fourchette
+    await page.locator('#tool-writing-select').selectOption('lineaire_b');
+    await expect(fiche.locator('.tool-countries-badge')).toContainText('Syllabaire · vers 1450 av. J.-C. – 1200 av. J.-C. · Historique');
+    await page.locator('#screen-tool-writing .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
 });
