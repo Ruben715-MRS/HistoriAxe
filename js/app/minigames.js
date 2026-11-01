@@ -5,7 +5,7 @@
 // depuis la salle de jeux (`screen-arcade`) et lui rendent la main ; les siècles romains sont aussi proposés dans la fiche du niveau 5
 // du Monde 0. En décembre, la case du jour s'affiche sur l'écran des catégories (`adventHomeCard`, appelée par js/app/path.js).
 
-const ADVENT_KEY = 'historiaxe_advent_v1';
+// ADVENT_KEY (clé de la progression, synchronisée) est défini dans js/storage.js.
 
 // =====================================================================================================
 // === SIÈCLES EN CHIFFRES ROMAINS ===

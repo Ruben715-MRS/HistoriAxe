@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 const {
     mergeSyncableStates, mergeValues, STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY, GEOQUIZ_KEY, mergeGeoQuiz
 } = require('../js/storage.js');
+const storageSource = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'js', 'storage.js'), 'utf8');
 
 test('série quotidienne : la plus récente gagne, le record est le meilleur des deux', () => {
     const local = { [STREAK_KEY]: { currentStreak: 3, maxStreak: 3, lastPlayedDate: '2026-10-20' } };
@@ -105,4 +106,16 @@ test('quiz des pays : les statistiques par forme prennent le maximum de chaque c
     assert.deepEqual(merged.forms.qcm, { games: 5, correct: 30, total: 50, best: 900, streak: 4 });
     assert.deepEqual(merged.forms.flag, { games: 1, correct: 2, total: 10, best: 200, streak: 1 });
     assert.deepEqual(mergeGeoQuiz(merged, a).forms, merged.forms, 'fusionner deux fois ne change rien');
+});
+
+test('Avent : la progression est synchronisée, les cases ouvertes sur deux appareils s\'additionnent', () => {
+    const { ADVENT_KEY } = require('../js/storage.js');
+    assert.match(storageSource, /const SYNC_KEYS = \[[^\]]*ADVENT_KEY/);
+    assert.match(storageSource, /removeItem\(ADVENT_KEY\)/, 'effacée par la réinitialisation');
+    const phone = { [ADVENT_KEY]: { 2026: { 1: true, 2: false, 5: true } } };
+    const tablet = { [ADVENT_KEY]: { 2026: { 2: true, 3: false }, 2025: { 24: true } } };
+    const merged = mergeSyncableStates(phone, tablet)[ADVENT_KEY];
+    assert.deepEqual(merged[2026], { 1: true, 2: true, 3: false, 5: true });
+    assert.deepEqual(merged[2025], { 24: true });
+    assert.deepEqual(mergeSyncableStates(phone, merged)[ADVENT_KEY], merged, 'stable');
 });
