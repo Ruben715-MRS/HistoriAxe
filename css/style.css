@@ -15210,6 +15210,8 @@ body[data-view-profile="religieux"] .league-btn {
 
 /* --- Atlas des écritures (Atelier) --- */
 .tool-writing-sample {
+    /* « HX Ecritures » : les polices Noto réduites aux signes des exemples (css/fonts.css) ; le reste vient de la police de l'interface. */
+    font-family: 'HX Ecritures', var(--font-main), sans-serif;
     margin: 4px 0;
     padding: 12px 14px;
     border-radius: 12px;

@@ -12,6 +12,7 @@
 // Règles et données : js/writingCore.js (pur, testé). Contenu **à relire par un enseignant**.
 
 const WRITING_URL = 'assets/geo/writing.json';
+const WRITING_DEVICE_FONT = new Set(['chinois', 'japonais', 'hangeul']);
 const WRITING_HIGHLIGHT = { light: '#e8590c', dark: '#f2c14e' };
 
 let writingData = null;            // { scripts, byId, frText, overview: Map pays → écriture, zones: Map id → [prepared] }
@@ -309,10 +310,14 @@ function toolWritingRenderFiche(script) {
         fr.textContent = meaning;
         panel.appendChild(fr);
     }
-    const hint = document.createElement('p');
-    hint.className = 'tool-small tool-writing-fonthint';
-    hint.textContent = t('tools.writing_font_hint');
-    panel.appendChild(hint);
+    // Les écritures qui ont leur police dans l'app (css/fonts.css, « HX Ecritures ») n'ont pas besoin d'avertissement ; seuls le chinois, le
+    // japonais et le coréen dépendent des polices de l'appareil (présentes partout, mais pas sur un poste sans police CJK).
+    if (WRITING_DEVICE_FONT.has(script.id)) {
+        const hint = document.createElement('p');
+        hint.className = 'tool-small tool-writing-fonthint';
+        hint.textContent = t('tools.writing_font_hint');
+        panel.appendChild(hint);
+    }
 
     const dl = document.createElement('dl');
     dl.className = 'tool-countries-facts';
