@@ -338,6 +338,8 @@ const INVENTAIRE = () => {
         if (!clic) return;
         if (NATIFS.has(el.tagName)) return;
         if (el.tagName === 'INPUT' && el.type !== 'hidden') return;
+        // Un libellé dont le contrôle (case, bouton radio…) est focalisable : son équivalent clavier est ce contrôle.
+        if (el.tagName === 'LABEL' && el.control && !el.control.disabled && el.control.type !== 'hidden') return;
         if (el.tagName === 'A' && el.hasAttribute('href')) return;
         if (el.hasAttribute('tabindex')) return;
         if (ROLES.includes(el.getAttribute('role'))) return;
@@ -386,6 +388,26 @@ test('le détecteur détecte : un clic sans clavier est bien signalé', async ({
         return liste;
     }, INVENTAIRE.toString());
     expect(apres.some(l => l.includes('ok-a11y'))).toBe(false);
+
+    // Un libellé qui enveloppe une vraie case se prend au clavier par la case ; un libellé sans contrôle, non.
+    const labels = await page.evaluate(code => {
+        const avec = document.createElement('label');
+        avec.id = 'label-avec-case';
+        avec.style.cursor = 'pointer';
+        avec.innerHTML = '<input type="checkbox"> réduire';
+        const sans = document.createElement('label');
+        sans.id = 'label-sans-case';
+        sans.style.cursor = 'pointer';
+        sans.setAttribute('onclick', 'void 0');
+        sans.innerText = 'rien à cocher';
+        document.body.append(avec, sans);
+        const liste = (new Function('return (' + code + ')()'))();
+        avec.remove();
+        sans.remove();
+        return liste;
+    }, INVENTAIRE.toString());
+    expect(labels.some(l => l.includes('label-avec-case'))).toBe(false);
+    expect(labels.some(l => l.includes('label-sans-case'))).toBe(true);
 });
 
 test('aucun écran de l’app n’a de zone cliquable hors d’atteinte du clavier', async ({ page }) => {
