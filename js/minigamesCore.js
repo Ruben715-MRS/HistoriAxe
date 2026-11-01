@@ -455,7 +455,9 @@
     var APRILFOOL_TOTAL = APRILFOOL_PLAN.tf + APRILFOOL_PLAN.pick + APRILFOOL_PLAN.order;
 
     // --- Le quiz des fêtes : quel jeu s'ouvre quand ------------------------------------------------------------------
-    // Chaque fête s'ouvre sur une période de dates fixes (début et fin incluses, mois de 0 à 11).
+    // Chaque fête s'ouvre sur une période de dates fixes (début et fin incluses, mois de 0 à 11, dans la même année).
+    // RÈGLE : les périodes ne se chevauchent JAMAIS (une seule fête ouverte à la fois, et « Prochaine fête » n'en cache aucune) ;
+    // tests/minigamesCore.test.js le vérifie, ne pas en ajouter qui touchent une autre.
     var FETES = [
         { id: 'aprilfool', month: 3, day: 1, endMonth: 3, endDay: 1 },
         { id: 'halloween', month: 9, day: 31, endMonth: 9, endDay: 31 },

@@ -5120,7 +5120,7 @@
   },
   "fetes": {
     "title": "Quiz des fêtes",
-    "desc": "Un jeu par fête, à ouvrir le bon jour : le 1er avril, Halloween et l'Avent.",
+    "desc": "Un jeu par fête : on ne l'ouvre que pendant la fête, et on y gagne des costumes pour Clio.",
     "name_aprilfool": "Poisson d'avril",
     "name_halloween": "Halloween",
     "name_advent": "Calendrier de l'Avent",

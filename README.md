@@ -602,7 +602,7 @@ Deux mini-jeux de plus, dont le contenu écrit à la main est **à relire par un
   un écran qui propose les jeux de fête, chacun à ouvrir le bon jour. Ils sont **classés de la fête la plus proche à la plus lointaine**, avec en tête
   « Prochaine fête : *Halloween*, dans 12 jours » (« demain ! », « Aujourd'hui », « En ce moment » pour l'Avent, ouvert tout décembre) ; la carte de la
   Salle de jeux affiche la même ligne. Le calcul (`MiniGamesCore.fetesOrder`, dates calendaires UTC : l'heure d'été ne décale rien) et la liste des fêtes
-  (`FETES`) sont dans `js/minigamesCore.js`. Ajouter une fête = une ligne dans `FETES`, une carte `data-fete` dans `screen-fetes`, un jeu.
+  (`FETES`) sont dans `js/minigamesCore.js`. Ajouter une fête = une ligne dans `FETES`, une carte `data-fete` dans `screen-fetes`, un jeu. **Les périodes ne se chevauchent jamais** (règle vérifiée par un test) : une seule fête est ouverte à la fois.
   - **Poisson d'avril : vrai ou canular ?** (`js/aprilFoolContent.js`, `js/app/aprilfool.js`) — ouvert le **1er avril** seulement. Dix défis de trois sortes,
     tirés au hasard dans des réserves plus grandes (on peut rejouer sans retomber sur les mêmes, et un sujet n'apparaît jamais deux fois dans une partie) :
     **6 « vrai ou faux »** (3 vrais, 3 faux : événements absurdes mais réels — le procès du cochon de Falaise, la guerre des émeus, la girafe Zarafa — et canulars

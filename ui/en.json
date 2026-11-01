@@ -2777,7 +2777,7 @@
   },
   "fetes": {
     "title": "Holiday quizzes",
-    "desc": "One game per holiday, to open on the right day: April 1st, Halloween and Advent.",
+    "desc": "One game per holiday: it only opens during the holiday, and you win costumes for Clio.",
     "name_aprilfool": "April Fools'",
     "name_halloween": "Halloween",
     "name_advent": "Advent calendar",

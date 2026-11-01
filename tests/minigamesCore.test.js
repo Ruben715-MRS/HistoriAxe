@@ -473,6 +473,26 @@ test('Quiz des fêtes : les fêtes sont classées de la plus proche à la plus l
     }
 });
 
+test('Quiz des fêtes : les périodes ne se chevauchent jamais, et une seule fête est ouverte chaque jour de l\'année', () => {
+    const key = (m, d) => m * 100 + d;
+    M.FETES.forEach((f) => {
+        assert.ok(f.month >= 0 && f.month <= 11 && f.endMonth >= 0 && f.endMonth <= 11, f.id);
+        assert.ok(key(f.endMonth, f.endDay) >= key(f.month, f.day), `${f.id} : la période reste dans la même année`);
+    });
+    for (let i = 0; i < M.FETES.length; i++) {
+        for (let j = i + 1; j < M.FETES.length; j++) {
+            const a = M.FETES[i], b = M.FETES[j];
+            const apart = key(a.endMonth, a.endDay) < key(b.month, b.day) || key(b.endMonth, b.endDay) < key(a.month, a.day);
+            assert.ok(apart, `${a.id} et ${b.id} se chevauchent`);
+        }
+    }
+    // Vérifié jour par jour (année bissextile comprise) : jamais deux fêtes ouvertes ensemble.
+    for (let d = new Date(2028, 0, 1); d.getFullYear() === 2028; d.setDate(d.getDate() + 1)) {
+        const open = M.fetesOrder(d).filter((f) => f.days === 0);
+        assert.ok(open.length <= 1, `${d.toDateString()} : ${open.map((f) => f.id).join(' + ')}`);
+    }
+});
+
 test('textes, scripts et écrans des mini-jeux', () => {
     const need = {
         roman: ['title', 'desc', 'entry', 'status', 'ask_numeral', 'ask_span', 'ask_which', 'ask_order', 'right', 'wrong', 'order_done', 'order_errors', 'order_miss', 'next', 'finish', 'found'],

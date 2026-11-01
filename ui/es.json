@@ -2425,7 +2425,7 @@
   },
   "fetes": {
     "title": "Quiz de las fiestas",
-    "desc": "Un juego por fiesta, para abrir el día adecuado: 1 de abril, Halloween y Adviento.",
+    "desc": "Un juego por fiesta: solo se abre durante la fiesta, y se ganan disfraces para Clio.",
     "name_aprilfool": "Bromas de abril",
     "name_halloween": "Halloween",
     "name_advent": "Calendario de Adviento",
