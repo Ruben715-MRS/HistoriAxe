@@ -1,6 +1,6 @@
 # HistoriAxe
 
-Le Quiz Chronologique — PWA & app iOS native (Capacitor).
+Quiz chronologique d'Histoire — PWA & app iOS native (Capacitor).
 
 ## Où est quoi
 
