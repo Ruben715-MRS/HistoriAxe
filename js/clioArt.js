@@ -1016,7 +1016,7 @@
                         star(-34, -8, 6) + star(-6, 6, 5) + star(24, -14, 6) +
                         el('path', { d: 'M38 -3 A8 8 0 1 0 38 13 A6 6 0 1 1 38 -3 Z', fill: '#F5C542' });
                 },
-                hat: function (id) { return '<g transform="translate(20 6) rotate(-14 100 60)">' + witchHat(id) + '</g>'; }
+                hat: function () { return sideWitchHat(); }
             },
             sleeve: ['#4B2A7B', '#26133F'],
             paws: ['#2B1D3F', '#0E0A18'],
@@ -1061,6 +1061,17 @@
             el('rect', { x: 94, y: 47, width: 14, height: 11, rx: 2, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1.8 }) +
             el('rect', { x: 98, y: 50.5, width: 6, height: 4.5, rx: 1, fill: '#2B1D3F' }) +
             line('M92 18 Q90 34 86 44', 3, '#4B3A66') + star(104, 30, 5);
+    }
+
+    // Chapeau de sorcière de profil (museau vers la droite), repère de la tête : large rebord posé sur le crâne, cône court dont la pointe retombe
+    // vers l'arrière (la gauche). Il reste dans la hauteur du dessin en marche et en vol.
+    function sideWitchHat() {
+        return el('ellipse', { cx: 113, cy: 50, rx: 52, ry: 9, fill: '#2B1D3F', stroke: '#0E0A18', 'stroke-width': 3 }) +
+            el('path', { d: 'M86 50 C90 40 96 30 66 11 C98 22 124 36 140 50 Q113 57 86 50 Z', fill: '#2B1D3F', stroke: '#0E0A18', 'stroke-width': 3, 'stroke-linejoin': 'round' }) +
+            el('path', { d: 'M88 41 Q113 48 138 41 L140 50 Q113 57 86 50 Z', fill: '#F28C28', stroke: '#8A4A0C', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }) +
+            el('rect', { x: 106, y: 42, width: 15, height: 12, rx: 2, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1.8 }) +
+            el('rect', { x: 110, y: 46, width: 7, height: 5, rx: 1, fill: '#2B1D3F' }) +
+            line('M92 34 Q84 28 76 22', 3, '#4B3A66') + star(108, 33, 5);
     }
 
     // Une boule à facettes miroir, de rayon r.
