@@ -14306,12 +14306,19 @@ body[data-view-profile="religieux"] .league-btn {
     margin-bottom: 18px;
 }
 
+/* Le titre du mois reste en haut de l'écran pendant qu'on fait défiler le mois. Sa bande est pleine largeur, opaque (rien ne
+   transparaît dessus), et son retrait à gauche laisse la place à la flèche « Retour », fixe en haut à gauche. */
 .cal-month-title {
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 56px;
     margin: 0 0 6px;
-    padding: 8px 4px;
+    padding: 8px 4px 8px 66px;
     font-size: 18px;
     background: var(--bg-color);
     color: var(--text-dark);
