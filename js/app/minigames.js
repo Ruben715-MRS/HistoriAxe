@@ -162,7 +162,7 @@ function romanFinish() {
 // =====================================================================================================
 // === CALENDRIER DE L'AVENT HISTORIQUE ===
 // =====================================================================================================
-let adventReturn = 'screen-arcade';
+let adventReturn = 'screen-fetes';
 let adventSelected = null;
 
 // La date d'aujourd'hui : une fonction à part, que les tests remplacent pour jouer « un 12 décembre ».
@@ -222,7 +222,7 @@ function openAdvent(fromScreen, day) {
         if (typeof showToast === 'function') showToast(t('advent.not_yet'), 3200);
         return;
     }
-    adventReturn = fromScreen || 'screen-arcade';
+    adventReturn = fromScreen || 'screen-fetes';
     adventSelected = null;
     showScreen('screen-advent', 'forward');
     adventRender();
@@ -381,4 +381,48 @@ function adventHomeCard() {
     card.appendChild(text);
     card.onclick = () => openAdvent('screen-categories', day);
     return card;
+}
+
+// =====================================================================================================
+// === QUIZ DES FÊTES : L'ÉCRAN QUI RÉUNIT LE QUIZ D'HALLOWEEN ET LE CALENDRIER DE L'AVENT ===
+// =====================================================================================================
+// Un quatrième mini-jeu de la salle de jeux, qui ne se joue pas lui-même : il propose les deux jeux de fête, chacun à ouvrir son jour
+// (le 31 octobre ; en décembre). Leur carte se grise hors de ce jour. Les deux jeux reviennent ici (`gamesBackTo('screen-fetes')`).
+let fetesReturn = 'screen-arcade';
+
+function fetesOpenToday() {
+    return halloweenIsOpen() || MiniGamesCore.adventToday(adventNow()) !== null;
+}
+
+// La carte de la salle de jeux : un jeu est-il ouvert aujourd'hui ?
+function fetesRenderEntry() {
+    const el = document.getElementById('arcade-best-fetes');
+    if (el) el.textContent = t(fetesOpenToday() ? 'fetes.open_today' : 'fetes.none_today');
+}
+
+function openFetes(fromScreen) {
+    fetesReturn = fromScreen || 'screen-arcade';
+    showScreen('screen-fetes', 'forward');
+    renderFetes();
+}
+
+function fetesBack() {
+    gamesBackTo(fetesReturn);
+}
+
+function renderFetes() {
+    // L'Avent : fermé hors décembre ; en décembre, les cases ouvertes cette année (une seule fois par case, pas de score).
+    const adventClosed = MiniGamesCore.adventToday(adventNow()) === null;
+    const adventCard = document.getElementById('arcade-card-advent');
+    if (adventCard) { adventCard.classList.toggle('is-closed', adventClosed); adventCard.setAttribute('aria-disabled', adventClosed ? 'true' : 'false'); }
+    const advent = MiniGamesCore.adventCounts(adventProgress(), adventYear());
+    document.getElementById('arcade-best-advent').textContent = adventClosed ? t('arcade.advent_closed') : advent.opened > 0
+        ? t('arcade.advent_progress', { opened: advent.opened, total: MiniGamesCore.ADVENT_DAYS, right: advent.right }) : t('arcade.no_best');
+    // Halloween : fermé sauf le 31 octobre ; ouvert, le meilleur score.
+    const halloweenClosed = !halloweenIsOpen();
+    const halloweenCard = document.getElementById('arcade-card-halloween');
+    if (halloweenCard) { halloweenCard.classList.toggle('is-closed', halloweenClosed); halloweenCard.setAttribute('aria-disabled', halloweenClosed ? 'true' : 'false'); }
+    const halloween = halloweenProgress();
+    document.getElementById('arcade-best-halloween').textContent = halloweenClosed ? t('halloween.closed') : halloween.plays > 0
+        ? t('halloween.best', { best: halloween.best, total: MiniGamesCore.HALLOWEEN_TOTAL }) : t('arcade.no_best');
 }

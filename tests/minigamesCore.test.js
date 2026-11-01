@@ -347,12 +347,12 @@ test('textes, scripts et écrans des mini-jeux', () => {
     };
     Object.keys(need).forEach((g) => need[g].forEach((k) => assert.ok(ui[g] && ui[g][k], `${g}.${k}`)));
     assert.ok(ui.arcade.advent_progress && ui.arcade.advent_closed);
-    assert.ok(ui.games.fetes_title && ui.games.fetes_desc && ui.rewards.costumes.sorciere);
+    assert.ok(ui.fetes.title && ui.fetes.desc && ui.fetes.intro && ui.fetes.open_today && ui.fetes.none_today && ui.rewards.costumes.sorciere);
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
     ['js/adventContent.js', 'js/halloweenContent.js', 'js/minigamesCore.js', 'js/app/minigames.js', 'js/app/halloween.js'].forEach((f) => {
         assert.ok(html.includes(`<script src="${f}">`), f + ' dans index.html');
         assert.ok(sw.includes(`'./${f}'`), f + ' dans sw.js');
     });
-    ['screen-roman', 'screen-advent', 'screen-halloween'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
+    ['screen-roman', 'screen-advent', 'screen-halloween', 'screen-fetes'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
 });

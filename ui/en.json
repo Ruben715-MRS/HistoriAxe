@@ -1962,9 +1962,7 @@
     "reflexion_title": "Brain games",
     "reflexion_desc": "No timer: take your time to think.",
     "geo_title": "Geography games",
-    "geo_desc": "The world’s countries and big cities: capitals, flags, maps and figures.",
-    "fetes_title": "Holiday quizzes",
-    "fetes_desc": "One game per holiday, to open on the right day: the advent calendar and the Halloween quiz."
+    "geo_desc": "The world’s countries and big cities: capitals, flags, maps and figures."
   },
   "memory": {
     "title": "Chronological Memory",
@@ -2773,5 +2771,12 @@
     "perfect_won": "Perfect score! Clio won her witch costume and is already wearing it.",
     "perfect_owned": "Perfect score! Clio already has her witch costume.",
     "gift_won": "Witch costume won! Clio is already wearing it."
+  },
+  "fetes": {
+    "title": "Holiday quizzes",
+    "desc": "One game per holiday, to open on the right day: Halloween and Advent.",
+    "intro": "One game per holiday, to open on the right day: the Halloween quiz on October 31st, the advent calendar in December.",
+    "open_today": "A game is open today!",
+    "none_today": "None open today"
   }
 }

@@ -1,12 +1,12 @@
 // =========================================================================
 // === LE QUIZ D'HALLOWEEN (écran) ===
 // =========================================================================
-// Les règles sont dans js/minigamesCore.js (pur, testé), les dix questions dans js/halloweenContent.js. Le quiz se lance depuis la section
-// « Quiz des fêtes » de la salle de jeux (`screen-arcade`), le 31 octobre seulement, et lui rend la main. Autant de parties qu'on veut ;
+// Les règles sont dans js/minigamesCore.js (pur, testé), les dix questions dans js/halloweenContent.js. Le quiz se lance depuis l'écran
+// « Quiz des fêtes » (`screen-fetes`, mini-jeu de la salle de jeux), le 31 octobre seulement, et lui rend la main. Autant de parties qu'on veut ;
 // dix bonnes réponses sur dix offrent à Clio son costume de sorcière (RewardsCore.grant, comme les cadeaux de l'Avent).
 
 let halloweenGame = null;
-let halloweenReturn = 'screen-arcade';
+let halloweenReturn = 'screen-fetes';
 
 // La date d'aujourd'hui : une fonction à part, que les tests remplacent pour jouer « un 31 octobre ».
 function halloweenNow() {
@@ -33,7 +33,7 @@ function openHalloween(fromScreen) {
         if (typeof showToast === 'function') showToast(t('halloween.not_yet'), 3200);
         return;
     }
-    halloweenReturn = fromScreen || 'screen-arcade';
+    halloweenReturn = fromScreen || 'screen-fetes';
     showScreen('screen-halloween', 'forward');
     halloweenStart();
 }

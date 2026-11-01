@@ -1924,9 +1924,7 @@
     "arcade_title": "Giochi arcade",
     "arcade_desc": "Abilità e riflessi, con un punteggio da battere.",
     "reflexion_title": "Giochi di ragionamento",
-    "reflexion_desc": "Senza timer: ti prendi il tempo per riflettere.",
-    "fetes_title": "Quiz delle feste",
-    "fetes_desc": "Un gioco per festa, da aprire nel giorno giusto: il calendario dell'Avvento e il quiz di Halloween."
+    "reflexion_desc": "Senza timer: ti prendi il tempo per riflettere."
   },
   "memory": {
     "title": "Memory cronologico",
@@ -2421,5 +2419,12 @@
     "perfect_won": "Nessun errore! Clio ha vinto il suo costume da strega e lo indossa già.",
     "perfect_owned": "Nessun errore! Clio ha già il suo costume da strega.",
     "gift_won": "Costume da strega vinto! Clio lo indossa già."
+  },
+  "fetes": {
+    "title": "Quiz delle feste",
+    "desc": "Un gioco per festa, da aprire nel giorno giusto: Halloween e l'Avvento.",
+    "intro": "Un gioco per festa, da aprire nel giorno giusto: il quiz di Halloween il 31 ottobre, il calendario dell'Avvento a dicembre.",
+    "open_today": "Oggi c'è un gioco aperto!",
+    "none_today": "Nessuno aperto oggi"
   }
 }

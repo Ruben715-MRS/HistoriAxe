@@ -1924,9 +1924,7 @@
     "arcade_title": "Arcade-Spiele",
     "arcade_desc": "Geschick und Reflexe, mit einer Punktzahl zum Übertreffen.",
     "reflexion_title": "Denkspiele",
-    "reflexion_desc": "Ohne Zeitlimit: Nimm dir Zeit zum Nachdenken.",
-    "fetes_title": "Feiertags-Quiz",
-    "fetes_desc": "Ein Spiel pro Fest, am richtigen Tag zu öffnen: der Adventskalender und das Halloween-Quiz."
+    "reflexion_desc": "Ohne Zeitlimit: Nimm dir Zeit zum Nachdenken."
   },
   "memory": {
     "title": "Chronologisches Memory",
@@ -2421,5 +2419,12 @@
     "perfect_won": "Fehlerfrei! Clio hat ihr Hexenkostüm gewonnen und trägt es schon.",
     "perfect_owned": "Fehlerfrei! Clio hat ihr Hexenkostüm schon.",
     "gift_won": "Hexenkostüm gewonnen! Clio trägt es schon."
+  },
+  "fetes": {
+    "title": "Feiertags-Quiz",
+    "desc": "Ein Spiel pro Fest, am richtigen Tag zu öffnen: Halloween und Advent.",
+    "intro": "Ein Spiel pro Fest, am richtigen Tag zu öffnen: das Halloween-Quiz am 31. Oktober, der Adventskalender im Dezember.",
+    "open_today": "Heute ist ein Spiel geöffnet!",
+    "none_today": "Heute ist keines geöffnet"
   }
 }

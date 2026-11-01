@@ -243,20 +243,8 @@ function renderGamesHub() {
     const done = Object.keys(wheelProgress()).length;
     document.getElementById('arcade-best-wheel').textContent = done > 0
         ? t('arcade.wheel_progress', { done, total: CalendarWheel.CALENDARS.length }) : t('arcade.no_best');
-    // L'Avent : fermé hors décembre ; en décembre, les cases ouvertes cette année (une seule fois par case, pas de score).
-    const adventClosed = MiniGamesCore.adventToday(adventNow()) === null;
-    const adventCard = document.getElementById('arcade-card-advent');
-    if (adventCard) { adventCard.classList.toggle('is-closed', adventClosed); adventCard.setAttribute('aria-disabled', adventClosed ? 'true' : 'false'); }
-    const advent = MiniGamesCore.adventCounts(adventProgress(), adventYear());
-    document.getElementById('arcade-best-advent').textContent = adventClosed ? t('arcade.advent_closed') : advent.opened > 0
-        ? t('arcade.advent_progress', { opened: advent.opened, total: MiniGamesCore.ADVENT_DAYS, right: advent.right }) : t('arcade.no_best');
-    // Le quiz d'Halloween : fermé sauf le 31 octobre ; ouvert, le meilleur score.
-    const halloweenClosed = !halloweenIsOpen();
-    const halloweenCard = document.getElementById('arcade-card-halloween');
-    if (halloweenCard) { halloweenCard.classList.toggle('is-closed', halloweenClosed); halloweenCard.setAttribute('aria-disabled', halloweenClosed ? 'true' : 'false'); }
-    const halloween = halloweenProgress();
-    document.getElementById('arcade-best-halloween').textContent = halloweenClosed ? t('halloween.closed') : halloween.plays > 0
-        ? t('halloween.best', { best: halloween.best, total: MiniGamesCore.HALLOWEEN_TOTAL }) : t('arcade.no_best');
+    // Quiz des fêtes : les deux jeux (Avent, Halloween) se jouent un jour précis ; la carte dit si l'un d'eux est ouvert aujourd'hui.
+    fetesRenderEntry();
     const eras = erasProgress();
     document.getElementById('arcade-best-eras').textContent = eras
         ? t('arcade.stars_best', { stars: '★'.repeat(eras.stars) + '☆'.repeat(EraConverter.MAX_STARS - eras.stars) }) : t('arcade.no_best');
@@ -266,6 +254,7 @@ function renderGamesHub() {
 function gamesBackTo(screenId) {
     showScreen(screenId, 'back');
     if (screenId === 'screen-arcade') renderGamesHub();
+    else if (screenId === 'screen-fetes') renderFetes();
     else if (screenId === 'screen-path' && typeof renderPath === 'function') renderPath();
 }
 

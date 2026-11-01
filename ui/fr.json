@@ -1967,9 +1967,7 @@
     "reflexion_title": "Jeux de réflexion",
     "reflexion_desc": "Sans minuteur : on prend le temps de réfléchir.",
     "geo_title": "Jeux géographiques",
-    "geo_desc": "Les pays et les grandes villes du monde : capitales, drapeaux, cartes et chiffres.",
-    "fetes_title": "Quiz des fêtes",
-    "fetes_desc": "Un jeu par fête, à ouvrir le bon jour : le calendrier de l'Avent et le quiz d'Halloween."
+    "geo_desc": "Les pays et les grandes villes du monde : capitales, drapeaux, cartes et chiffres."
   },
   "lexgame": {
     "ask_scroll": "Que veut dire ce mot, écrit comme dans un rouleau de la Torah (sans voyelles) ?",
@@ -5116,5 +5114,12 @@
     "perfect_won": "Sans faute ! Clio a gagné son costume de sorcière et le porte déjà.",
     "perfect_owned": "Sans faute ! Clio a déjà son costume de sorcière.",
     "gift_won": "Costume de sorcière gagné ! Clio le porte déjà."
+  },
+  "fetes": {
+    "title": "Quiz des fêtes",
+    "desc": "Un jeu par fête, à ouvrir le bon jour : Halloween et l'Avent.",
+    "intro": "Un jeu par fête, à ouvrir le bon jour : le quiz d'Halloween le 31 octobre, le calendrier de l'Avent en décembre.",
+    "open_today": "Un jeu est ouvert aujourd'hui !",
+    "none_today": "Aucun ouvert aujourd'hui"
   }
 }

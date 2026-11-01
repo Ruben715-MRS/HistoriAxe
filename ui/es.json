@@ -1924,9 +1924,7 @@
     "arcade_title": "Juegos de arcade",
     "arcade_desc": "Destreza y reflejos, con una puntuación que batir.",
     "reflexion_title": "Juegos de reflexión",
-    "reflexion_desc": "Sin cronómetro: te tomas el tiempo para pensar.",
-    "fetes_title": "Quiz de las fiestas",
-    "fetes_desc": "Un juego por fiesta, para abrir el día adecuado: el calendario de Adviento y el quiz de Halloween."
+    "reflexion_desc": "Sin cronómetro: te tomas el tiempo para pensar."
   },
   "memory": {
     "title": "Memory cronológico",
@@ -2421,5 +2419,12 @@
     "perfect_won": "¡Sin fallos! Clio ha ganado su disfraz de bruja y ya lo lleva puesto.",
     "perfect_owned": "¡Sin fallos! Clio ya tiene su disfraz de bruja.",
     "gift_won": "¡Disfraz de bruja conseguido! Clio ya lo lleva puesto."
+  },
+  "fetes": {
+    "title": "Quiz de las fiestas",
+    "desc": "Un juego por fiesta, para abrir el día adecuado: Halloween y Adviento.",
+    "intro": "Un juego por fiesta, para abrir el día adecuado: el quiz de Halloween el 31 de octubre, el calendario de Adviento en diciembre.",
+    "open_today": "¡Hay un juego abierto hoy!",
+    "none_today": "Ninguno abierto hoy"
   }
 }

@@ -810,26 +810,12 @@
                     <small class="arcade-best" id="arcade-best-roman"></small>
                 </span>
             </button>
-            </div>
-        </section>
-        <section class="games-section" aria-labelledby="games-h-fetes">
-            <h3 id="games-h-fetes" data-i18n="games.fetes_title">Quiz des fêtes</h3>
-            <p class="games-section-desc" data-i18n="games.fetes_desc"></p>
-            <div class="arcade-menu">
-            <button type="button" class="arcade-card" id="arcade-card-halloween" onclick="openHalloween('screen-arcade')">
-                <span class="arcade-card-icon" aria-hidden="true">🎃</span>
+            <button type="button" class="arcade-card" id="arcade-card-fetes" onclick="openFetes('screen-arcade')">
+                <span class="arcade-card-icon" aria-hidden="true">🎉</span>
                 <span class="arcade-card-text">
-                    <strong data-i18n="halloween.title"></strong>
-                    <small data-i18n="halloween.desc"></small>
-                    <small class="arcade-best" id="arcade-best-halloween"></small>
-                </span>
-            </button>
-            <button type="button" class="arcade-card" id="arcade-card-advent" onclick="openAdvent('screen-arcade')">
-                <span class="arcade-card-icon" aria-hidden="true">🎅</span>
-                <span class="arcade-card-text">
-                    <strong data-i18n="advent.title"></strong>
-                    <small data-i18n="advent.desc"></small>
-                    <small class="arcade-best" id="arcade-best-advent"></small>
+                    <strong data-i18n="fetes.title"></strong>
+                    <small data-i18n="fetes.desc"></small>
+                    <small class="arcade-best" id="arcade-best-fetes"></small>
                 </span>
             </button>
             </div>
@@ -1179,6 +1165,31 @@
             <h3 data-i18n="arcade.over">Partie terminée</h3>
             <p id="roman-over-text"></p>
             <button type="button" class="btn" onclick="romanStart()" data-i18n="arcade.replay">Rejouer</button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN : QUIZ DES FÊTES — les deux jeux d'une fête (js/app/minigames.js : openFetes ; js/app/halloween.js ; calendrier de l'Avent) -->
+    <div id="screen-fetes" class="list-screen hidden">
+        <button class="back-btn" onclick="fetesBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="fetes.title">Quiz des fêtes</h2>
+        <p class="modes-header-subtitle" data-i18n="fetes.intro"></p>
+        <div class="arcade-menu">
+            <button type="button" class="arcade-card" id="arcade-card-halloween" onclick="openHalloween('screen-fetes')">
+                <span class="arcade-card-icon" aria-hidden="true">🎃</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="halloween.title"></strong>
+                    <small data-i18n="halloween.desc"></small>
+                    <small class="arcade-best" id="arcade-best-halloween"></small>
+                </span>
+            </button>
+            <button type="button" class="arcade-card" id="arcade-card-advent" onclick="openAdvent('screen-fetes')">
+                <span class="arcade-card-icon" aria-hidden="true">🎅</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="advent.title"></strong>
+                    <small data-i18n="advent.desc"></small>
+                    <small class="arcade-best" id="arcade-best-advent"></small>
+                </span>
+            </button>
         </div>
     </div>
 

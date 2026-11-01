@@ -210,12 +210,12 @@ test('Space Invaders : une période, des cartes qui descendent, un tir sur un an
     await expect(page.locator('#invaders-over')).toBeVisible();
 });
 
-test('la salle de jeux : cinq sections, vingt et un jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
+test('la salle de jeux : quatre sections, vingt jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     await expect(page.locator('#screen-arcade h2')).toHaveText('Salle de jeux');
-    await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Jeux géographiques', 'Mini-jeux', 'Quiz des fêtes', "Jeux d'arcade", 'Jeux de réflexion']);
-    // Seize jeux d'origine, le quiz des pays, la carte « Villes du monde », le Quiz des écritures (la section des jeux géographiques, en tête) et le Quiz d'Halloween.
-    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(21);
+    await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Jeux géographiques', 'Mini-jeux', "Jeux d'arcade", 'Jeux de réflexion']);
+    // Seize jeux d'origine, le quiz des pays, la carte « Villes du monde », le Quiz des écritures (la section des jeux géographiques, en tête) ; le calendrier de l'Avent et le Quiz d'Halloween sont rangés dans la carte « Quiz des fêtes ».
+    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(20);
     // Les cartes du menu disent où l'on en est.
     await expect(page.locator('#arcade-best-wheel')).toContainText('Pas encore joué');
     await page.evaluate(() => {
@@ -580,23 +580,31 @@ test('Calendrier de l\'Avent : chaque jour de décembre a son affichage ; hors d
         await page.evaluate(([m, d]) => { adventNow = () => new Date(2026, m, d); initCategories(); }, [month, day]);
         await expect(page.locator('#btn-advent')).toHaveCount(0);
         await page.locator('#btn-arcade').click();
+        await page.locator('#arcade-card-fetes').click();
+        expect(await visibleScreen(page)).toBe('screen-fetes');
         const entry = page.locator('#arcade-card-advent');
         await expect(entry).toHaveClass(/is-closed/);
         await expect(page.locator('#arcade-best-advent')).toHaveText('Ouvre le 1er décembre');
         // `aria-disabled` : la carte est annoncée comme indisponible mais reste touchable, pour expliquer pourquoi.
         await entry.click({ force: true });
-        expect(await visibleScreen(page)).toBe('screen-arcade');
+        expect(await visibleScreen(page)).toBe('screen-fetes');
         await expect(page.locator('#app-toast')).toContainText('1er décembre');
         // Même appelé directement, le calendrier ne s'ouvre pas.
-        await page.evaluate(() => openAdvent('screen-arcade', 12));
+        await page.evaluate(() => openAdvent('screen-fetes', 12));
+        expect(await visibleScreen(page)).toBe('screen-fetes');
+        await page.locator('#screen-fetes .back-btn').click();
         expect(await visibleScreen(page)).toBe('screen-arcade');
         await page.locator('#screen-arcade .back-btn').click();
     }
     await page.evaluate(() => { adventNow = () => new Date(2026, 11, 3); });
     await page.locator('#btn-arcade').click();
+    await page.locator('#arcade-card-fetes').click();
     await expect(page.locator('#arcade-card-advent')).not.toHaveClass(/is-closed/);
     await page.locator('#arcade-card-advent').click();
     expect(await visibleScreen(page)).toBe('screen-advent');
+    // Retour : on retrouve l'écran des fêtes, d'où l'on venait.
+    await page.locator('#screen-advent .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-fetes');
 });
 
 test('Calendrier de l\'Avent : jouer toutes les cases offre le costume de Père Noël le 25 puis celui de fêtard le 31, et rien tant qu\'une case reste à ouvrir', async ({ page }) => {
@@ -643,36 +651,49 @@ test('Calendrier de l\'Avent : jouer toutes les cases offre le costume de Père 
     expect(state.equipped.costume).toBe('costume-fete');
 });
 
-test('Quiz des fêtes : une section à part avec le calendrier de l\'Avent et le quiz d\'Halloween, hors des mini-jeux', async ({ page }) => {
+test('Quiz des fêtes : un quatrième mini-jeu, après les siècles romains, qui propose le Quiz d\'Halloween et le calendrier de l\'Avent', async ({ page }) => {
     await page.locator('#btn-arcade').click();
-    const section = page.locator('section[aria-labelledby="games-h-fetes"]');
-    await expect(section.locator('h3')).toHaveText('Quiz des fêtes');
-    await expect(section.locator('.arcade-card')).toHaveCount(2);
-    await expect(section.locator('#arcade-card-halloween')).toBeVisible();
-    await expect(section.locator('#arcade-card-advent')).toBeVisible();
-    await expect(page.locator('section[aria-labelledby="games-h-mini"] #arcade-card-advent')).toHaveCount(0);
+    const mini = page.locator('section[aria-labelledby="games-h-mini"] .arcade-card');
+    await expect(mini).toHaveCount(4);
+    await expect(mini.nth(2)).toContainText('Siècles en chiffres romains');
+    await expect(mini.nth(3)).toContainText('Quiz des fêtes');
+    await expect(page.locator('#screen-arcade #arcade-card-advent')).toHaveCount(0);
+    await expect(page.locator('#screen-arcade #arcade-card-halloween')).toHaveCount(0);
+    // Hors jour de fête : aucun jeu ouvert, et la carte le dit.
+    await page.evaluate(() => { halloweenNow = () => new Date(2026, 6, 4); adventNow = () => new Date(2026, 6, 4); renderGamesHub(); });
+    await expect(page.locator('#arcade-best-fetes')).toHaveText("Aucun ouvert aujourd'hui");
+    await page.evaluate(() => { halloweenNow = () => new Date(2026, 9, 31); renderGamesHub(); });
+    await expect(page.locator('#arcade-best-fetes')).toHaveText("Un jeu est ouvert aujourd'hui !");
+    await mini.nth(3).click();
+    expect(await visibleScreen(page)).toBe('screen-fetes');
+    await expect(page.locator('#screen-fetes h2')).toHaveText('Quiz des fêtes');
+    await expect(page.locator('#screen-fetes .arcade-card')).toHaveCount(2);
+    await expect(page.locator('#screen-fetes #arcade-card-halloween')).toBeVisible();
+    await expect(page.locator('#screen-fetes #arcade-card-advent')).toBeVisible();
+    await page.locator('#screen-fetes .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-arcade');
 });
 
 test('Quiz d\'Halloween : fermé tous les jours sauf le 31 octobre', async ({ page }) => {
     for (const [month, day] of [[9, 30], [10, 1], [6, 4], [11, 25]]) {
-        await page.evaluate(([m, d]) => { halloweenNow = () => new Date(2026, m, d); showScreen('screen-arcade'); renderGamesHub(); }, [month, day]);
+        await page.evaluate(([m, d]) => { halloweenNow = () => new Date(2026, m, d); showScreen('screen-fetes'); renderFetes(); }, [month, day]);
         const card = page.locator('#arcade-card-halloween');
         await expect(card).toHaveClass(/is-closed/);
         await expect(page.locator('#arcade-best-halloween')).toHaveText('Ouvre le 31 octobre');
         await card.click({ force: true });
-        expect(await visibleScreen(page)).toBe('screen-arcade');
+        expect(await visibleScreen(page)).toBe('screen-fetes');
         await expect(page.locator('#app-toast')).toContainText('31 octobre');
-        await page.evaluate(() => openHalloween('screen-arcade'));
-        expect(await visibleScreen(page)).toBe('screen-arcade');
+        await page.evaluate(() => openHalloween('screen-fetes'));
+        expect(await visibleScreen(page)).toBe('screen-fetes');
     }
-    await page.evaluate(() => { halloweenNow = () => new Date(2026, 9, 31); renderGamesHub(); });
+    await page.evaluate(() => { halloweenNow = () => new Date(2026, 9, 31); renderFetes(); });
     await expect(page.locator('#arcade-card-halloween')).not.toHaveClass(/is-closed/);
     await page.locator('#arcade-card-halloween').click();
     expect(await visibleScreen(page)).toBe('screen-halloween');
 });
 
 test('Quiz d\'Halloween : dix questions, un faux pas n\'offre rien, dix sur dix offre le costume de sorcière (parties illimitées)', async ({ page }) => {
-    await page.evaluate(() => { localStorage.removeItem('historiaxe_rewards_v1'); halloweenNow = () => new Date(2026, 9, 31); showScreen('screen-arcade'); renderGamesHub(); });
+    await page.evaluate(() => { localStorage.removeItem('historiaxe_rewards_v1'); halloweenNow = () => new Date(2026, 9, 31); showScreen('screen-fetes'); renderFetes(); });
     await expect(page.locator('#arcade-best-halloween')).toHaveText('Pas encore joué');
     await page.locator('#arcade-card-halloween').click();
     expect(await visibleScreen(page)).toBe('screen-halloween');
@@ -713,7 +734,7 @@ test('Quiz d\'Halloween : dix questions, un faux pas n\'offre rien, dix sur dix 
     expect((await page.evaluate(() => rewardsState())).owned).toEqual(['costume-sorciere']);
     // Retour à la salle de jeux : le meilleur score ; la boutique range le costume avec les costumes de fête.
     await page.locator('#screen-halloween .back-btn').click();
-    expect(await visibleScreen(page)).toBe('screen-arcade');
+    expect(await visibleScreen(page)).toBe('screen-fetes');
     await expect(page.locator('#arcade-best-halloween')).toHaveText('Meilleur score : 10 / 10');
     await page.evaluate(() => openShop('screen-arcade'));
     await expect(page.locator('#shop-clio-caption')).toContainText('Costume de sorcière');

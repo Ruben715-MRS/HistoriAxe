@@ -266,13 +266,13 @@ test('la salle de jeux : textes, scripts et écrans des jeux de réflexion', () 
         assert.ok(sw.includes(`'./${f}'`), f + ' dans sw.js');
     });
     ['screen-memory', 'screen-who', 'screen-cause', 'screen-scene', 'screen-hangman', 'screen-lexgame'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
-    // Sections : trois mini-jeux, deux quiz des fêtes (Avent, Halloween), sept jeux d'arcade, six jeux de réflexion (les cinq d'origine et « Mots essentiels »).
-    ['games-h-mini', 'games-h-fetes', 'games-h-arcade', 'games-h-reflexion'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
+    // Trois sections : quatre mini-jeux (dont le Quiz des fêtes), sept jeux d'arcade, six jeux de réflexion (les cinq d'origine et « Mots essentiels »).
+    ['games-h-mini', 'games-h-arcade', 'games-h-reflexion'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
     // Les cartes de la salle de jeux seulement (la boîte à outils réutilise la même classe, dans son propre écran).
     const hub = html.slice(html.indexOf('id="screen-arcade"'), html.indexOf('<div id="screen-', html.indexOf('id="screen-arcade"') + 10));
     // 17 + le quiz des pays (js/modes/geoquiz.js) + la carte « Villes du monde » (js/modes/cities.js) + le Quiz des écritures (js/modes/writingquiz.js)
-    // + le Quiz d'Halloween (js/app/halloween.js).
-    assert.equal((hub.match(/class="arcade-card"/g) || []).length, 21);
+    // - le calendrier de l'Avent (rangé dans l'écran du Quiz des fêtes avec le Quiz d'Halloween, js/app/halloween.js) + la carte « Quiz des fêtes ».
+    assert.equal((hub.match(/class="arcade-card"/g) || []).length, 20);
 });
 
 // --- Contenu rédigé à la main ---------------------------------------------------------------------------
