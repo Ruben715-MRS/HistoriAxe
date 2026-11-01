@@ -41358,7 +41358,317 @@
                 "phi_34",
                 "phi_71",
                 "phi_77"
-              ]
+              ],
+              "carteMentale": {
+                "sousTitre": "Histoire de la philosophie — de Thalès à la pensée contemporaine",
+                "esprit": "Ce thème parcourt vingt-six siècles de philosophie occidentale par leurs grands textes et leurs fondateurs d'écoles, de Milet à la phénoménologie. Il ne résume pas chaque système : il repère ce qui se joue d'une époque à l'autre. Les Présocratiques cherchent le principe de toute chose ; Socrate, Platon et Aristote fondent la raison et la cité ; les écoles hellénistiques cherchent le bonheur ; le Moyen Âge unit la foi et la raison ; l'âge classique fonde la connaissance, entre rationalisme et empirisme ; Kant critique la raison elle-même ; le XIXe siècle puis le XXe en interrogent les fondements. Les idées politiques et économiques ont chacune leur thème : « Histoire des idées politiques » et « Histoire des idées économiques ».",
+                "branches": [
+                  {
+                    "titre": "Les Grecs, de Thalès à Plotin",
+                    "couleur": "blue",
+                    "axe": "Philosophie antique et sagesses fondamentales",
+                    "intro": "Une pensée qui naît en Ionie et en Grande Grèce, culmine à Athènes, puis se fait art de vivre à l'époque hellénistique et romaine.",
+                    "sousBranches": [
+                      {
+                        "titre": "Les Présocratiques : chercher le principe",
+                        "items": [
+                          "**Thalès de Milet** (vers **585** av. J.-C.) : premier des « sages » ; il cherche un principe unique de toutes choses et aurait prédit l'éclipse de **585**.",
+                          "**Pythagore** (vers **530**) : une communauté fondée sur le nombre comme clé de l'ordre du monde.",
+                          "**Héraclite** (le devenir) s'oppose à **Parménide** (l'Être immuable) ; **Démocrite** (l'atomisme) et **Anaxagore** (le *Noûs*, intelligence ordonnatrice) proposent d'autres explications du monde."
+                        ]
+                      },
+                      {
+                        "titre": "Socrate, Platon, Aristote",
+                        "items": [
+                          "**Socrate** n'a rien écrit : il interroge ses concitoyens, et sa condamnation à mort (**399** av. J.-C.) fait de lui le martyr de la philosophie. Les **sophistes**, dont **Protagoras** (relativisme), sont ses adversaires.",
+                          "**Platon** fonde l'Académie (**387**) et soutient que le monde sensible n'est que l'ombre d'un monde d'Idées, ce qu'illustre le mythe de la caverne.",
+                          "**Aristote** fonde le Lycée (**335**) : il fonde la logique, étudie la nature, l'être, l'éthique et la politique, et ramène les Idées dans les choses."
+                        ]
+                      },
+                      {
+                        "titre": "Écoles hellénistiques et romaines",
+                        "items": [
+                          "**Épicure** (Jardin, **306**) : le plaisir bien compris et l'*ataraxie* (paix de l'âme) délivrent de la peur des dieux et de la mort.",
+                          "**Stoïcisme** : fondé par **Zénon de Cition** (vers **300**), il prône la vie conforme à la nature et à la raison. Il se prolonge à Rome avec **Sénèque**, **Épictète** et l'empereur **Marc Aurèle**.",
+                          "**Cynisme** (Diogène) et **scepticisme** (Pyrrhon) : deux autres manières de se rendre indépendant des opinions et des biens.",
+                          "**Plotin** (*Ennéades*, vers **250**) : le néoplatonisme, qui influencera durablement la pensée chrétienne et musulmane."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Foi, raison et humanisme",
+                    "couleur": "green",
+                    "axe": "Pensée médiévale, scolastique et humanisme de la Renaissance",
+                    "intro": "De saint Augustin à Montaigne : penser la relation entre Dieu et la raison, puis redécouvrir l'homme.",
+                    "sousBranches": [
+                      {
+                        "titre": "Foi et raison en chrétienté",
+                        "items": [
+                          "**Augustin** (*La Cité de Dieu*, **413**) : l'histoire comme lutte de deux cités, après le sac de Rome par Alaric.",
+                          "**Boèce** (*Consolation de la philosophie*, **524**) : le dernier des Romains transmet la logique d'Aristote au Moyen Âge.",
+                          "**Anselme** formule la preuve ontologique de l'existence de Dieu (**1078**).",
+                          "**Thomas d'Aquin** (*Somme théologique*, **1265**) accorde la raison d'Aristote et la foi chrétienne ; **Guillaume d'Ockham** (**1324**) défend le nominalisme et son « rasoir » : ne pas multiplier les êtres sans nécessité."
+                        ]
+                      },
+                      {
+                        "titre": "Les philosophes de l'islam et du judaïsme",
+                        "items": [
+                          "**Avicenne** (*Livre de la guérison*, vers **1020**) : une vaste synthèse aristotélicienne et néoplatonicienne.",
+                          "**Averroès** (vers **1180**), grand commentateur d'Aristote, défend l'accord de la foi et de la raison.",
+                          "**Maïmonide** (*Guide des égarés*, vers **1190**) tente la même conciliation dans le judaïsme."
+                        ]
+                      },
+                      {
+                        "titre": "L'humanisme de la Renaissance",
+                        "items": [
+                          "**Pic de la Mirandole** (*Discours sur la dignité de l'homme*, **1486**) : l'homme se fait lui-même.",
+                          "**Érasme** (*Éloge de la folie*, **1509**) : satire des pédants et des abus de l'Église.",
+                          "**Montaigne** (*Essais*, **1580**) : se connaître et douter, sans dogmatisme.",
+                          "**Giordano Bruno**, brûlé à Rome en **1600**, illustre les risques de la liberté de pensée."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Le siècle de la méthode",
+                    "couleur": "orange",
+                    "axe": "L'Âge classique : rationalisme et empirisme",
+                    "intro": "Comment fonder la connaissance ? Les rationalistes partent de la raison, les empiristes de l'expérience.",
+                    "sousBranches": [
+                      {
+                        "titre": "Les fondateurs de la méthode",
+                        "items": [
+                          "**Francis Bacon** (*Novum Organum*, **1620**) : la connaissance de la nature passe par l'observation et l'induction.",
+                          "**Descartes** (*Discours de la méthode*, **1637** ; *Méditations métaphysiques*, **1641**) : le doute méthodique mène à la première certitude, le cogito."
+                        ]
+                      },
+                      {
+                        "titre": "Rationalistes et critique de la raison",
+                        "items": [
+                          "**Pascal** (*Pensées*, publiées en **1670**) : les limites de la raison, « le cœur a ses raisons ».",
+                          "**Malebranche** (**1674**) : nous voyons toutes choses en Dieu.",
+                          "**Spinoza** (*Éthique*, publiée après sa mort en **1677**) : Dieu et la Nature ne font qu'un.",
+                          "**Leibniz** (*Monadologie*, **1714**) : le monde est composé de substances simples, les monades."
+                        ]
+                      },
+                      {
+                        "titre": "Les empiristes britanniques",
+                        "items": [
+                          "**Locke** (*Essai sur l'entendement humain*, **1689**) : l'esprit naît comme une feuille blanche et toutes les idées viennent de l'expérience.",
+                          "**Berkeley** (**1710**) : « être, c'est être perçu » ; il nie l'existence d'une matière indépendante des esprits."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Lumières et idéalisme allemand",
+                    "couleur": "purple",
+                    "axe": "Les Lumières et l'idéalisme allemand",
+                    "intro": "Penser par soi-même, puis soumettre la raison à sa propre critique.",
+                    "sousBranches": [
+                      {
+                        "titre": "Le mouvement des Lumières",
+                        "items": [
+                          "**Vico** (*Science nouvelle*, **1725**) : l'histoire des sociétés humaines est connaissable parce que les hommes l'ont faite.",
+                          "**Voltaire** (*Lettres philosophiques*, **1734**) : l'Angleterre libérale comme modèle.",
+                          "**Diderot** et **d'Alembert** lancent l'*Encyclopédie* (**1751**), somme du savoir et machine de guerre contre l'intolérance.",
+                          "**Kant** (« Qu'est-ce que les Lumières ? », **1784**) : « Sapere aude », ose penser par toi-même."
+                        ]
+                      },
+                      {
+                        "titre": "Hume et Kant",
+                        "items": [
+                          "**Hume** (*Traité de la nature humaine*, **1739**) : la causalité n'est qu'une habitude de l'esprit ; il pousse l'empirisme jusqu'au scepticisme.",
+                          "**Kant** répond dans la *Critique de la raison pure* (**1781**) : nous ne connaissons que les phénomènes, structurés par les formes de notre esprit (révolution copernicienne).",
+                          "La *Critique de la raison pratique* (**1788**) fonde la morale sur le devoir, selon l'impératif catégorique."
+                        ]
+                      },
+                      {
+                        "titre": "Utilitarisme et dialectique",
+                        "items": [
+                          "**Bentham** fonde l'utilitarisme (**1789**) : est bon ce qui produit le plus grand bonheur du plus grand nombre.",
+                          "**Hegel** (*Phénoménologie de l'esprit*, **1807**) : la conscience se développe à travers l'histoire par un processus dialectique."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Après les systèmes : le XIXe siècle",
+                    "couleur": "red",
+                    "axe": "Le XIXe siècle : positivisme, utilitarisme et nihilisme",
+                    "intro": "La raison ne règne plus seule : volonté, existence, histoire et science deviennent les nouveaux objets de la philosophie.",
+                    "sousBranches": [
+                      {
+                        "titre": "Positivisme et critique de la religion",
+                        "items": [
+                          "**Comte** (*Discours sur l'esprit positif*, **1844**) : la loi des trois états, théologique, métaphysique et positif, conduit à fonder la science de la société.",
+                          "**Feuerbach** (*L'Essence du christianisme*, **1841**) : Dieu est une projection de l'homme ; il influence Marx."
+                        ]
+                      },
+                      {
+                        "titre": "Volonté, existence, vie simple",
+                        "items": [
+                          "**Schopenhauer** (*Le Monde comme volonté*, **1819**) : le monde est une volonté aveugle, source de souffrance.",
+                          "**Kierkegaard** (*Ou bien... ou bien*, **1843**) : l'existence individuelle et les choix qu'elle impose contre les systèmes de Hegel.",
+                          "**Thoreau** (*Walden*, **1854**) : vivre simplement, en accord avec la nature."
+                        ]
+                      },
+                      {
+                        "titre": "Nietzsche et la logique moderne",
+                        "items": [
+                          "**Nietzsche** (*Ainsi parlait Zarathoustra*, **1883** ; *Généalogie de la morale*, **1887**) : la généalogie des valeurs morales, le surhomme, la critique du ressentiment.",
+                          "**Frege** (*Idéographie*, **1879**) : une logique formelle moderne, point de départ de la philosophie analytique."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Phénoménologie, existentialisme et philosophie analytique",
+                    "couleur": "teal",
+                    "axe": "Le XXe-XXIe siècle : Phénoménologie, existentialisme et pensée contemporaine",
+                    "intro": "Trois grandes familles se partagent le XXe siècle : décrire l'expérience, penser l'existence, analyser le langage.",
+                    "sousBranches": [
+                      {
+                        "titre": "Phénoménologie et existentialisme",
+                        "items": [
+                          "**Husserl** (*Recherches logiques*, **1900**) : retour « aux choses mêmes », fondation de la phénoménologie.",
+                          "**Heidegger** (*Être et Temps*, **1927**) : l'existence humaine (*Dasein*) comme être-au-monde.",
+                          "**Camus** (*Le Mythe de Sisyphe*, **1942**) : face à l'absurde, la révolte. **Sartre** (*L'Être et le Néant*, **1943**) : l'existence précède l'essence.",
+                          "**Merleau-Ponty** (**1945**) : le corps vécu est le lieu de la perception. **Beauvoir** (*Le Deuxième Sexe*, **1949**) : « On ne naît pas femme, on le devient ». **Levinas** (**1961**) : l'éthique comme rapport à l'Autre."
+                        ]
+                      },
+                      {
+                        "titre": "Langage, logique et sciences",
+                        "items": [
+                          "**William James** (*Le Pragmatisme*, **1907**) : une idée est vraie si elle fonctionne dans l'expérience.",
+                          "**Wittgenstein** (*Tractatus logico-philosophicus*, **1921**) : les limites du langage sont les limites du monde.",
+                          "Le **Cercle de Vienne** (manifeste de **1929**) : seul a un sens ce qui est vérifiable par l'expérience ou logique."
+                        ]
+                      },
+                      {
+                        "titre": "Vie, pouvoir et responsabilité",
+                        "items": [
+                          "**Bergson** (*L'Évolution créatrice*, **1907**) : la durée vécue contre le temps des horloges ; l'élan vital.",
+                          "**Foucault** (*Surveiller et punir*, **1975**) : les mécanismes du pouvoir disciplinaire.",
+                          "**Hans Jonas** (*Le Principe responsabilité*, **1979**) : une éthique pour l'âge technologique, tournée vers les générations futures."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Les grands débats qui traversent les siècles",
+                    "couleur": "gold",
+                    "intro": "Quelques questions reviennent d'une époque à l'autre, avec des réponses qui se répondent.",
+                    "sousBranches": [
+                      {
+                        "titre": "Comment connaître ?",
+                        "items": [
+                          "**Platon** (le monde des Idées) contre **Aristote** (la connaissance part des choses sensibles).",
+                          "**Rationalistes** (Descartes, Spinoza, Leibniz : des idées innées) contre **empiristes** (Locke, Berkeley, Hume : tout vient de l'expérience).",
+                          "**Kant** propose la synthèse : sans expérience les concepts sont vides, sans concepts l'expérience est aveugle."
+                        ]
+                      },
+                      {
+                        "titre": "Comment bien agir ?",
+                        "items": [
+                          "**La vertu et le bonheur** : Aristote, les stoïciens, Épicure.",
+                          "**Le devoir** : Kant. **Les conséquences** : Bentham et l'utilitarisme.",
+                          "**Les valeurs elles-mêmes mises en question** : Nietzsche ; **la responsabilité** à l'âge technique : Jonas."
+                        ]
+                      },
+                      {
+                        "titre": "Foi et raison",
+                        "items": [
+                          "Accord : **Anselme**, **Thomas d'Aquin**, **Averroès**, **Maïmonide**. Prudence devant la raison : **Pascal**, **Kierkegaard**.",
+                          "Critique de la religion : **Feuerbach**, **Nietzsche**."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Repères chronologiques",
+                    "couleur": "pink",
+                    "reperes": [
+                      {
+                        "date": "399 av. J.-C.",
+                        "texte": "Procès et mort de Socrate.",
+                        "eventId": "phi_4"
+                      },
+                      {
+                        "date": "387 av. J.-C.",
+                        "texte": "Platon fonde l'Académie.",
+                        "eventId": "phi_5"
+                      },
+                      {
+                        "date": "335 av. J.-C.",
+                        "texte": "Aristote fonde le Lycée.",
+                        "eventId": "phi_6"
+                      },
+                      {
+                        "date": "1265",
+                        "texte": "Thomas d'Aquin commence la Somme théologique.",
+                        "eventId": "phi_12"
+                      },
+                      {
+                        "date": "1637",
+                        "texte": "Descartes, Discours de la méthode.",
+                        "eventId": "phi_16"
+                      },
+                      {
+                        "date": "1677",
+                        "texte": "Publication posthume de l'Éthique de Spinoza.",
+                        "eventId": "phi_18"
+                      },
+                      {
+                        "date": "1689",
+                        "texte": "Locke, Essai sur l'entendement humain.",
+                        "eventId": "phi_73"
+                      },
+                      {
+                        "date": "1751",
+                        "texte": "Début de l'Encyclopédie.",
+                        "eventId": "phi_21"
+                      },
+                      {
+                        "date": "1781",
+                        "texte": "Kant, Critique de la raison pure.",
+                        "eventId": "phi_23"
+                      },
+                      {
+                        "date": "1807",
+                        "texte": "Hegel, Phénoménologie de l'esprit.",
+                        "eventId": "phi_25"
+                      },
+                      {
+                        "date": "1883",
+                        "texte": "Nietzsche, Ainsi parlait Zarathoustra.",
+                        "eventId": "phi_30"
+                      },
+                      {
+                        "date": "1927",
+                        "texte": "Heidegger, Être et Temps.",
+                        "eventId": "phi_32"
+                      },
+                      {
+                        "date": "1943",
+                        "texte": "Sartre, L'Être et le Néant.",
+                        "eventId": "phi_33"
+                      },
+                      {
+                        "date": "1949",
+                        "texte": "Beauvoir, Le Deuxième Sexe.",
+                        "eventId": "phi_34"
+                      },
+                      {
+                        "date": "1975",
+                        "texte": "Foucault, Surveiller et punir.",
+                        "eventId": "phi_37"
+                      }
+                    ]
+                  }
+                ]
+              }
             },
             {
               "id": "thm_idees_politiques",
@@ -41992,7 +42302,418 @@
                 "idp_51",
                 "idp_55",
                 "idp_61"
-              ]
+              ],
+              "carteMentale": {
+                "sousTitre": "Philosophie politique — de la cité grecque à la mondialisation",
+                "esprit": "Qui doit gouverner, au nom de quoi, et dans quelles limites ? Tout le thème tourne autour de ces trois questions. L'Antiquité cherche le meilleur régime ; le Moyen Âge oppose pouvoir spirituel et pouvoir temporel ; la Renaissance sépare politique et morale et fonde la souveraineté ; l'âge classique invente le contrat ; les Lumières et les révolutions font du peuple la source du pouvoir et proclament des droits ; le XIXe siècle oppose libéralisme, nationalisme et socialisme ; le XXe affronte les totalitarismes, la décolonisation et la mondialisation. À l'oral, mieux vaut maîtriser quelques textes et leur contexte que réciter des listes d'auteurs.",
+                "branches": [
+                  {
+                    "titre": "Athènes, Rome, la Chine et l'Inde",
+                    "couleur": "blue",
+                    "axe": "L'Antiquité : la cité, la loi et le meilleur régime",
+                    "intro": "Les premières réflexions sur la cité, la loi et le meilleur régime, en Méditerranée comme en Asie.",
+                    "sousBranches": [
+                      {
+                        "titre": "Athènes invente la démocratie",
+                        "items": [
+                          "**Solon** (**594** av. J.-C.) abolit l'esclavage pour dettes et répartit les citoyens en quatre classes censitaires.",
+                          "**Clisthène** (**508**) instaure l'isonomie, l'égalité des citoyens devant la loi, et réorganise la cité en dix tribus.",
+                          "**Périclès** (oraison funèbre, **431**, rapportée par Thucydide) fait l'éloge d'un régime où le pouvoir appartient au plus grand nombre."
+                        ]
+                      },
+                      {
+                        "titre": "Les philosophes et le meilleur régime",
+                        "items": [
+                          "**Platon** (*La République*, vers **375**) : la cité idéale, gouvernée par des philosophes-rois ; la démocratie dégénère en tyrannie.",
+                          "**Aristote** (*La Politique*, vers **330**) : l'homme est un « animal politique » ; il classe les régimes en bons (monarchie, aristocratie, politie) et déviés (tyrannie, oligarchie, démocratie).",
+                          "**Polybe** (vers **150**) : le cycle des régimes (*anacyclose*) et le régime mixte comme remède. **Cicéron** (**51**) : la *res publica*, « chose du peuple »."
+                        ]
+                      },
+                      {
+                        "titre": "Chine et Inde : vertu ou loi ?",
+                        "items": [
+                          "**Confucius** (vers **500**) : le souverain gouverne par l'exemple et la vertu.",
+                          "**Han Fei** (vers **250**), légiste : l'ordre repose sur des lois appliquées à tous, avec récompenses et châtiments.",
+                          "**Kautilya** (*Arthashastra*, vers **300**) : un traité d'art de gouverner, de fiscalité et de diplomatie, parfois comparé à Machiavel."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Deux pouvoirs, une seule chrétienté",
+                    "couleur": "green",
+                    "axe": "Le Moyen Âge : pouvoir spirituel, pouvoir temporel et souveraineté",
+                    "intro": "Pape contre empereur, roi contre barons, et un monde musulman qui pense lui aussi la cité.",
+                    "sousBranches": [
+                      {
+                        "titre": "Papauté et Empire",
+                        "items": [
+                          "**Gélase Ier** (**494**) : deux pouvoirs gouvernent le monde, celui des pontifes l'emportant sur celui des rois.",
+                          "**Grégoire VII** (*Dictatus papae*, **1075**) : primauté du pape, droit de déposer l'empereur ; c'est la querelle des Investitures.",
+                          "**Boniface VIII** (*Unam sanctam*, **1302**) : sommet de la prétention pontificale, avant l'attentat d'Anagni (**1303**).",
+                          "**Marsile de Padoue** (*Defensor pacis*, **1324**) : au contraire, l'autorité vient du peuple et l'Église est soumise au pouvoir civil."
+                        ]
+                      },
+                      {
+                        "titre": "Limiter le pouvoir du prince",
+                        "items": [
+                          "**Jean de Salisbury** (*Policraticus*, **1159**) distingue le roi légitime du tyran, et admet le tyrannicide.",
+                          "**Magna Carta** (**1215**) : le roi Jean sans Terre s'engage face à ses barons ; nul homme libre ne sera emprisonné sans jugement légal.",
+                          "**Christine de Pizan** (*Livre du corps de policie*, **1407**) compare la société à un corps dont chaque membre a sa fonction."
+                        ]
+                      },
+                      {
+                        "titre": "La pensée politique en terre d'islam",
+                        "items": [
+                          "**Al-Fârâbî** (*La Cité vertueuse*, vers **950**) : inspirée de Platon, une cité conduite par un chef philosophe.",
+                          "**Al-Mâwardî** (*Les Statuts gouvernementaux*, vers **1050**) : les conditions et les devoirs du califat."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Le Prince, la souveraineté et la résistance",
+                    "couleur": "orange",
+                    "axe": "La Renaissance : le Prince, l'utopie et la résistance",
+                    "intro": "L'État moderne naît dans la violence des guerres de Religion et des conquêtes.",
+                    "sousBranches": [
+                      {
+                        "titre": "Réalisme et utopie",
+                        "items": [
+                          "**Machiavel** (*Le Prince*, **1513**) : la politique obéit à sa propre logique, celle de l'efficacité, distincte de la morale.",
+                          "**Thomas More** (*L'Utopie*, **1516**) : la critique de l'Angleterre par l'image d'une société idéale."
+                        ]
+                      },
+                      {
+                        "titre": "Souveraineté et résistance",
+                        "items": [
+                          "**Jean Bodin** (*Les Six Livres de la République*, **1576**) : la souveraineté, « puissance absolue et perpétuelle d'une République ».",
+                          "**Vindiciae contra tyrannos** (**1579**) : après la Saint-Barthélemy, les monarchomaques soutiennent que le roi tient son pouvoir d'un contrat avec le peuple.",
+                          "**La Boétie** (*Discours de la servitude volontaire*, vers **1549**) : les tyrans ne tiennent que par la complicité de ceux qui les servent."
+                        ]
+                      },
+                      {
+                        "titre": "Les droits des peuples conquis",
+                        "items": [
+                          "**Vitoria** (**1539**) : les Indiens sont de vrais propriétaires et souverains ; l'un des fondateurs du droit international.",
+                          "**Controverse de Valladolid** (**1550-1551**) : Las Casas contre Sepúlveda sur la légitimité de la conquête."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Contrat, droit et libertés",
+                    "couleur": "purple",
+                    "axe": "L'Âge classique : souveraineté, contrat et droit",
+                    "intro": "Au temps des guerres civiles et des révolutions anglaises, le contrat remplace le droit divin.",
+                    "sousBranches": [
+                      {
+                        "titre": "Hobbes et Locke : deux contrats",
+                        "items": [
+                          "**Hobbes** (*Léviathan*, **1651**) : sans pouvoir commun, c'est la guerre de tous contre tous ; les hommes cèdent leurs droits à un souverain absolu.",
+                          "**Locke** (*Deux Traités du gouvernement*, **1689**) : droits naturels (vie, liberté, propriété), gouvernement limité, droit de résistance.",
+                          "**Filmer** (*Patriarcha*, **1680**), partisan du droit divin, est la cible de Locke."
+                        ]
+                      },
+                      {
+                        "titre": "Droit naturel et droits des Anglais",
+                        "items": [
+                          "**Grotius** (*Du droit de la guerre et de la paix*, **1625**) : un droit naturel fonde les relations entre États.",
+                          "**Niveleurs** (**1647**) : *Agreement of the People*, suffrage élargi et égalité devant la loi.",
+                          "**Bill of Rights** (**1689**) : le Parlement limite le roi ; naissance de la monarchie parlementaire.",
+                          "**Spinoza** (*Traité théologico-politique*, **1670**) : la liberté de penser est compatible avec la paix de l'État."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Les Lumières, le peuple et la tolérance",
+                    "couleur": "red",
+                    "axe": "Les Lumières : séparation des pouvoirs, contrat social et tolérance",
+                    "intro": "Limiter le pouvoir par la loi, fonder l'autorité sur le peuple, défendre la tolérance.",
+                    "sousBranches": [
+                      {
+                        "titre": "Les pouvoirs et la loi",
+                        "items": [
+                          "**Montesquieu** (*De l'esprit des lois*, **1748**) : la séparation des pouvoirs préserve la liberté.",
+                          "**Beccaria** (*Des délits et des peines*, **1764**) : contre la torture et la peine de mort, pour des peines proportionnées."
+                        ]
+                      },
+                      {
+                        "titre": "Peuple et égalité",
+                        "items": [
+                          "**Rousseau** (*Discours sur l'inégalité*, **1755**) : la société et la propriété ont creusé l'inégalité.",
+                          "**Rousseau** (*Du contrat social*, **1762**) : la souveraineté appartient au peuple, exprimant la volonté générale."
+                        ]
+                      },
+                      {
+                        "titre": "Tolérance et paix",
+                        "items": [
+                          "**Voltaire** (*Traité sur la tolérance*, **1763**), après l'affaire Calas.",
+                          "**Kant** (*Vers la paix perpétuelle*, **1795**) : des républiques et une fédération d'États libres."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Les révolutions atlantiques",
+                    "couleur": "teal",
+                    "axe": "Les révolutions atlantiques : droits, peuple et contre-révolution",
+                    "intro": "Des colonies d'Amérique à la France : le peuple devient la source du pouvoir, et les droits sont proclamés.",
+                    "sousBranches": [
+                      {
+                        "titre": "La naissance des États-Unis",
+                        "items": [
+                          "**Thomas Paine** (*Le Sens commun*, **1776**) plaide pour l'indépendance et la république.",
+                          "**Déclaration d'indépendance** (**4 juillet 1776**) : tous les hommes naissent égaux et dotés de droits inaliénables.",
+                          "**Le Fédéraliste** (**1788**) : Hamilton, Madison et Jay défendent un gouvernement fédéral fort, avec séparation des pouvoirs et contrepoids."
+                        ]
+                      },
+                      {
+                        "titre": "La Révolution française et les droits",
+                        "items": [
+                          "**Sieyès** (*Qu'est-ce que le tiers état ?*, **1789**) : le tiers état est la nation.",
+                          "**Déclaration des droits de l'homme et du citoyen** (**26 août 1789**) : liberté, égalité en droits, souveraineté de la nation.",
+                          "**Olympe de Gouges** (**1791**) et **Mary Wollstonecraft** (**1792**) réclament les mêmes droits pour les femmes."
+                        ]
+                      },
+                      {
+                        "titre": "La contre-révolution",
+                        "items": [
+                          "**Burke** (*Réflexions sur la Révolution de France*, **1790**) : tradition et réforme progressive contre la rupture.",
+                          "**Joseph de Maistre** (*Considérations sur la France*, **1796**) : la Révolution comme châtiment providentiel."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Libéralisme, nation et socialisme",
+                    "couleur": "gold",
+                    "axe": "Le XIXe siècle : libéralisme, nation et socialisme",
+                    "intro": "Le XIXe siècle oppose libertés individuelles, nations et question sociale.",
+                    "sousBranches": [
+                      {
+                        "titre": "Libéralisme et démocratie",
+                        "items": [
+                          "**Benjamin Constant** (**1819**) : la liberté des Modernes, faite d'indépendance privée, diffère de celle des Anciens.",
+                          "**Tocqueville** (*De la démocratie en Amérique*, **1835**) : l'égalité des conditions est irrésistible ; danger de la tyrannie de la majorité.",
+                          "**John Stuart Mill** (*De la liberté*, **1859**) : seule la nuisance à autrui limite la liberté individuelle."
+                        ]
+                      },
+                      {
+                        "titre": "Socialisme et mouvement ouvrier",
+                        "items": [
+                          "**Marx** et **Engels** (*Manifeste*, **1848**) : l'histoire est l'histoire de la lutte des classes.",
+                          "**Première Internationale** (**1864**) : l'organisation internationale des travailleurs, avec Marx.",
+                          "**Commune de Paris** (**1871**) : soixante-douze jours de démocratie directe, écrasée dans la Semaine sanglante."
+                        ]
+                      },
+                      {
+                        "titre": "Femmes, nation et désobéissance",
+                        "items": [
+                          "**Seneca Falls** (**1848**) : première convention pour les droits des femmes. **Mill** (*De l'assujettissement des femmes*, **1869**).",
+                          "**Thoreau** (*La Désobéissance civile*, **1849**) : obéir à sa conscience plutôt qu'à une loi injuste.",
+                          "**Renan** (**1882**) : la nation est « un plébiscite de tous les jours »."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Révolutions, totalitarismes et droits",
+                    "couleur": "pink",
+                    "axe": "Le premier XXe siècle : révolutions, totalitarismes et droits",
+                    "intro": "La première moitié du XXe siècle : l'État absolu et la réponse des démocrates.",
+                    "sousBranches": [
+                      {
+                        "titre": "Penser la révolution et l'État",
+                        "items": [
+                          "**Gandhi** (*Hind Swaraj*, **1909**) : indépendance par la non-violence.",
+                          "**Lénine** (*L'État et la Révolution*, **1917**) : briser l'appareil d'État bourgeois.",
+                          "**Max Weber** (*Le Savant et le Politique*, **1919**) : l'État détient le monopole de la violence physique légitime.",
+                          "**Gramsci** (*Cahiers de prison*, dès **1929**) : l'hégémonie culturelle."
+                        ]
+                      },
+                      {
+                        "titre": "Face aux totalitarismes",
+                        "items": [
+                          "**Carl Schmitt** (*La Notion de politique*, **1932**) : le politique, distinction de l'ami et de l'ennemi ; juriste rallié au nazisme.",
+                          "**Karl Popper** (*La Société ouverte et ses ennemis*, **1945**) : défense de la démocratie contre ceux qui prétendent connaître les lois de l'histoire.",
+                          "**Hannah Arendt** (*Les Origines du totalitarisme*, **1951**) : analyse du nazisme et du stalinisme."
+                        ]
+                      },
+                      {
+                        "titre": "Les droits de l'homme",
+                        "items": [
+                          "**Déclaration universelle des droits de l'homme** (**10 décembre 1948**), préparée sous la présidence d'Eleanor Roosevelt, avec René Cassin."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Liberté, justice et mondialisation",
+                    "couleur": "blue",
+                    "axe": "Après 1950 : décolonisation, liberté, justice et mondialisation",
+                    "intro": "Depuis les années 1950 : décolonisation, débats sur la justice, retour des identités.",
+                    "sousBranches": [
+                      {
+                        "titre": "Liberté et justice",
+                        "items": [
+                          "**Isaiah Berlin** (**1958**) : liberté négative et liberté positive.",
+                          "**John Rawls** (*Théorie de la justice*, **1971**) : des principes de justice choisis derrière un voile d'ignorance.",
+                          "**Robert Nozick** (*Anarchie, État et utopie*, **1974**) : l'État minimal contre la redistribution."
+                        ]
+                      },
+                      {
+                        "titre": "Décolonisation et droits civiques",
+                        "items": [
+                          "**Frantz Fanon** (*Les Damnés de la terre*, **1961**) : analyse de la violence coloniale et de la lutte de libération.",
+                          "**Martin Luther King** (*Lettre de la prison de Birmingham*, **1963**) : la désobéissance civile non violente contre les lois injustes."
+                        ]
+                      },
+                      {
+                        "titre": "Nation et mondialisation",
+                        "items": [
+                          "**Benedict Anderson** (*Imagined Communities*, **1983**) : la nation, communauté imaginée.",
+                          "**Fukuyama** (**1989**) : « la fin de l'histoire », victoire de la démocratie libérale.",
+                          "**Huntington** (**1993**) : le « choc des civilisations » comme grille de lecture de l'après-guerre froide."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Quatre grandes questions",
+                    "couleur": "green",
+                    "intro": "Quatre questions reviennent d'âge en âge ; les réponses se répondent.",
+                    "sousBranches": [
+                      {
+                        "titre": "Qui gouverne ?",
+                        "items": [
+                          "Les régimes : monarchie, aristocratie, démocratie ; le **régime mixte** (Polybe, Cicéron) ; la **séparation des pouvoirs** (Montesquieu)."
+                        ]
+                      },
+                      {
+                        "titre": "D'où vient l'autorité ?",
+                        "items": [
+                          "Du droit divin (Filmer) ; d'un **contrat** (Hobbes, Locke, Rousseau) ; de la **souveraineté du peuple** (1776, 1789) ; d'une légitimité légale-rationnelle (Weber)."
+                        ]
+                      },
+                      {
+                        "titre": "Où sont les limites du pouvoir ?",
+                        "items": [
+                          "Magna Carta (**1215**), Bill of Rights (**1689**), droits de l'homme (**1789**, **1948**), désobéissance civile (Thoreau, Gandhi, King)."
+                        ]
+                      },
+                      {
+                        "titre": "Liberté ou égalité ?",
+                        "items": [
+                          "Constant, Mill, Berlin et Nozick défendent la liberté ; Rousseau, Marx, Rawls et les socialistes insistent sur l'égalité et la justice."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Repères chronologiques",
+                    "couleur": "purple",
+                    "reperes": [
+                      {
+                        "date": "508 av. J.-C.",
+                        "texte": "Clisthène instaure l'isonomie à Athènes.",
+                        "eventId": "idp_2"
+                      },
+                      {
+                        "date": "375 av. J.-C.",
+                        "texte": "Platon rédige La République.",
+                        "eventId": "idp_5"
+                      },
+                      {
+                        "date": "330 av. J.-C.",
+                        "texte": "Aristote rédige La Politique.",
+                        "eventId": "idp_6"
+                      },
+                      {
+                        "date": "1075",
+                        "texte": "Dictatus papae de Grégoire VII.",
+                        "eventId": "idp_14"
+                      },
+                      {
+                        "date": "1215",
+                        "texte": "Magna Carta.",
+                        "eventId": "idp_16"
+                      },
+                      {
+                        "date": "1513",
+                        "texte": "Machiavel, Le Prince.",
+                        "eventId": "phi_13"
+                      },
+                      {
+                        "date": "1576",
+                        "texte": "Bodin, Les Six Livres de la République.",
+                        "eventId": "idp_23"
+                      },
+                      {
+                        "date": "1651",
+                        "texte": "Hobbes, Léviathan.",
+                        "eventId": "phi_17"
+                      },
+                      {
+                        "date": "1689",
+                        "texte": "Locke, Deux Traités du gouvernement ; Bill of Rights.",
+                        "eventId": "phi_19"
+                      },
+                      {
+                        "date": "1748",
+                        "texte": "Montesquieu, De l'esprit des lois.",
+                        "eventId": "phi_20"
+                      },
+                      {
+                        "date": "1762",
+                        "texte": "Rousseau, Du contrat social.",
+                        "eventId": "phi_22"
+                      },
+                      {
+                        "date": "1776",
+                        "texte": "Déclaration d'indépendance des États-Unis.",
+                        "eventId": "idp_34"
+                      },
+                      {
+                        "date": "1789",
+                        "texte": "Déclaration des droits de l'homme et du citoyen.",
+                        "eventId": "idp_37"
+                      },
+                      {
+                        "date": "1835",
+                        "texte": "Tocqueville, De la démocratie en Amérique.",
+                        "eventId": "idp_42"
+                      },
+                      {
+                        "date": "1848",
+                        "texte": "Marx et Engels, Manifeste du parti communiste.",
+                        "eventId": "phi_27"
+                      },
+                      {
+                        "date": "1917",
+                        "texte": "Lénine, L'État et la Révolution.",
+                        "eventId": "idp_50"
+                      },
+                      {
+                        "date": "1948",
+                        "texte": "Déclaration universelle des droits de l'homme.",
+                        "eventId": "idp_55"
+                      },
+                      {
+                        "date": "1971",
+                        "texte": "Rawls, Théorie de la justice.",
+                        "eventId": "phi_36"
+                      },
+                      {
+                        "date": "1989",
+                        "texte": "Fukuyama, « La fin de l'histoire ? ».",
+                        "eventId": "idp_61"
+                      }
+                    ]
+                  }
+                ]
+              }
             },
             {
               "id": "thm_idees_economiques",
@@ -42590,7 +43311,347 @@
                 "eco_62",
                 "eco_68",
                 "eco_69"
-              ]
+              ],
+              "carteMentale": {
+                "sousTitre": "Histoire de la pensée économique — des cités antiques à Piketty",
+                "esprit": "L'économie ne devient une science autonome qu'au XVIIIe siècle, mais on s'interroge depuis l'Antiquité sur la richesse, la monnaie, le prix juste et l'usure. Le fil du thème : l'économie domestique des Anciens et la morale médiévale ; le mercantilisme et la physiocratie ; l'économie politique classique (Smith, Ricardo) et ses critiques (Marx) ; la révolution marginaliste ; la crise de 1929 et Keynes ; la reconstruction d'après-guerre ; puis la rupture des années 1970, le tournant néolibéral, les crises financières et le retour des questions d'inégalités et d'environnement. Retenez moins une liste d'auteurs que les grandes controverses : marché ou État, valeur-travail ou utilité, libre-échange ou protection.",
+                "branches": [
+                  {
+                    "titre": "Richesse, prix et monnaie avant l'économie",
+                    "couleur": "blue",
+                    "axe": "Des penseurs antiques aux scolastiques : richesse, prix et monnaie",
+                    "intro": "Avant l'économie politique, on réfléchit à la maison, à l'argent et au juste échange.",
+                    "sousBranches": [
+                      {
+                        "titre": "L'économie domestique",
+                        "items": [
+                          "**Xénophon** (*Économique*, vers **362** av. J.-C.) : l'*oikos* (maison, domaine) et la gestion du ménage ; l'origine du mot « économie ».",
+                          "**Aristote** (vers **330**) : il distingue valeur d'usage et valeur d'échange, et oppose l'économie (satisfaire les besoins) à la **chrématistique** (accumuler pour elle-même)."
+                        ]
+                      },
+                      {
+                        "titre": "Usure, juste prix, monnaie",
+                        "items": [
+                          "**Latran III** (**1179**) : condamnation des usuriers manifestes ; l'argent ne doit pas produire d'argent.",
+                          "**Thomas d'Aquin** (vers **1272**) : le **juste prix**, qui ne lèse ni l'acheteur ni le vendeur.",
+                          "**Nicole Oresme** (vers **1360**) : la monnaie appartient à la communauté ; critique des mutations monétaires."
+                        ]
+                      },
+                      {
+                        "titre": "Un penseur du monde arabe",
+                        "items": [
+                          "**Ibn Khaldoun** (*Muqaddima*, **1377**) : division du travail, formation des prix, impôt, et cycles de croissance et de déclin des dynasties."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Mercantilisme et physiocratie",
+                    "couleur": "green",
+                    "axe": "Mercantilisme et physiocratie (XVIe-XVIIIe siècle)",
+                    "intro": "Deux écoles s'affrontent à l'époque moderne : la richesse tient-elle aux métaux et au commerce, ou à la terre ?",
+                    "sousBranches": [
+                      {
+                        "titre": "Le mercantilisme",
+                        "items": [
+                          "**Jean Bodin** (**1568**) lie la hausse des prix à l'afflux de métaux précieux d'Amérique : base de la théorie quantitative de la monnaie.",
+                          "**Montchrestien** (*Traité de l'œconomie politique*, **1615**) : première association des deux mots.",
+                          "**Thomas Mun** (**1664**) : s'enrichir en vendant plus qu'on n'achète. **Colbert** (contrôleur général des finances, **1665**) : manufactures, compagnies de commerce, droits de douane protecteurs."
+                        ]
+                      },
+                      {
+                        "titre": "Les précurseurs des classiques",
+                        "items": [
+                          "**Boisguilbert** (*Détail de la France*, **1695**) : la richesse vient de la consommation et de la circulation des biens.",
+                          "**Cantillon** (*Essai sur la nature du commerce en général*, **1755**) : l'entrepreneur et le risque ; l'effet de l'émission monétaire.",
+                          "**Hume** (**1752**) : le mécanisme du flux d'espèces ruine l'idée d'excédent commercial perpétuel."
+                        ]
+                      },
+                      {
+                        "titre": "La physiocratie",
+                        "items": [
+                          "**Quesnay** (*Tableau économique*, **1758**) : la terre est la seule source de produit net ; schéma de la circulation entre trois classes.",
+                          "**Turgot** (*Réflexions*, **1766**) : rendements décroissants, rôle du capital, liberté du commerce des grains.",
+                          "**Système de Law** (**1720**) : le papier-monnaie et la Banque royale s'effondrent."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "L'économie politique classique",
+                    "couleur": "orange",
+                    "axe": "L'économie politique classique et ses critiques (1776-1870)",
+                    "intro": "Smith fonde la discipline ; ses successeurs la systématisent ; d'autres la critiquent ou la nuancent.",
+                    "sousBranches": [
+                      {
+                        "titre": "Smith et ses successeurs",
+                        "items": [
+                          "**Adam Smith** (*La Richesse des nations*, **1776**) : division du travail, « main invisible », libre échange.",
+                          "**Malthus** (**1798**) : la population croît plus vite que les subsistances.",
+                          "**Jean-Baptiste Say** (**1803**) : la « loi des débouchés », l'offre crée sa demande.",
+                          "**Ricardo** (**1817**) : rente foncière, valeur-travail, **avantages comparatifs**."
+                        ]
+                      },
+                      {
+                        "titre": "Libre-échange et protection",
+                        "items": [
+                          "**Abrogation des Corn Laws** (**1846**) : le Royaume-Uni passe au libre-échange ; **Bastiat** (**1845**) en est le vulgarisateur français.",
+                          "**Friedrich List** (**1841**) : le protectionnisme « éducateur » protège les industries naissantes."
+                        ]
+                      },
+                      {
+                        "titre": "Critiques et prolongements",
+                        "items": [
+                          "**Proudhon** (**1840**) : « la propriété, c'est le vol ». **John Stuart Mill** (**1848**) : lois de la production et lois de la distribution.",
+                          "**Marx** (*Le Capital*, **1867**) : théorie de la valeur-travail et de la **plus-value** ; le capitalisme comme système historique."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Marginalisme et critique du capitalisme",
+                    "couleur": "purple",
+                    "axe": "La révolution marginaliste et la critique du capitalisme (1870-1920)",
+                    "intro": "Autour de 1870, la valeur s'explique par l'utilité marginale ; d'autres penseurs interrogent le capitalisme.",
+                    "sousBranches": [
+                      {
+                        "titre": "La révolution marginaliste",
+                        "items": [
+                          "**Menger** et **Jevons** (**1871**), **Walras** (**1874**) : la valeur dépend de l'utilité des dernières unités consommées.",
+                          "**Walras** : l'équilibre général. **Marshall** (**1890**) : offre et demande, élasticité, équilibre partiel. **Pareto** (**1896**) : répartition des revenus."
+                        ]
+                      },
+                      {
+                        "titre": "Querelles et hétérodoxies",
+                        "items": [
+                          "**Methodenstreit** (**1883**) : Menger contre l'école historique de Schmoller.",
+                          "**Henry George** (**1879**) : la rente foncière capte les gains du progrès. **Veblen** (**1899**) : consommation ostentatoire.",
+                          "**Max Weber** (**1905**) : l'éthique protestante et l'esprit du capitalisme. **Schumpeter** (**1911**) : l'entrepreneur innovateur."
+                        ]
+                      },
+                      {
+                        "titre": "Capitalisme, doctrine sociale et impérialisme",
+                        "items": [
+                          "**Rerum novarum** (**1891**) : première grande encyclique sociale.",
+                          "**Rosa Luxemburg** (**1913**) et **Lénine** (**1916**) : l'impérialisme comme prolongement du capitalisme."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Crises et économie dirigée",
+                    "couleur": "red",
+                    "axe": "Crises, keynésianisme et économie dirigée (1919-1945)",
+                    "intro": "La Première Guerre mondiale puis la crise de 1929 remettent en cause l'autorégulation des marchés.",
+                    "sousBranches": [
+                      {
+                        "titre": "Keynes et la crise",
+                        "items": [
+                          "**Keynes** (**1919**) condamne les réparations ; (**1936**) *Théorie générale* : la demande globale détermine l'emploi, d'où des politiques de relance.",
+                          "**Krach de 1929**, Grande Dépression ; **New Deal** de Roosevelt (**1933**)."
+                        ]
+                      },
+                      {
+                        "titre": "Planifier ou laisser faire ?",
+                        "items": [
+                          "**Mises** (**1920**) : sans marché, pas de calcul économique rationnel.",
+                          "**Premier plan quinquennal soviétique** (**1928**) : la planification impérative remplace le marché.",
+                          "**Coase** (**1937**) : pourquoi la firme existe — les coûts de transaction."
+                        ]
+                      },
+                      {
+                        "titre": "L'État social",
+                        "items": [
+                          "**Rapport Beveridge** (**1942**) : l'assurance sociale universelle ; modèle de l'État-providence.",
+                          "**Schumpeter** (**1942**) : la « destruction créatrice »."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Reconstruction et croissance",
+                    "couleur": "teal",
+                    "axe": "Reconstruction, croissance et développement (1944-1960)",
+                    "intro": "Les Trente Glorieuses : croissance, planification souple et nouvel ordre monétaire.",
+                    "sousBranches": [
+                      {
+                        "titre": "Un nouvel ordre",
+                        "items": [
+                          "**Bretton Woods** (**1944**) : FMI, Banque mondiale, dollar convertible en or et changes fixes.",
+                          "**Hayek** (*La Route de la servitude*, **1944**) contre la planification ; **Polanyi** (*La Grande Transformation*, **1944**) : le marché autorégulé est une construction politique."
+                        ]
+                      },
+                      {
+                        "titre": "Croissance et développement",
+                        "items": [
+                          "**Samuelson** (*Economics*, **1948**) : synthèse néoclassique. **Solow** (**1956**) : le modèle de croissance, où compte le progrès technique.",
+                          "**Prebisch** (**1950**) : détérioration des termes de l'échange, industrialisation par substitution. **Phillips** (**1958**) : la courbe chômage-inflation."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Ruptures et nouveaux paradigmes",
+                    "couleur": "gold",
+                    "axe": "Chocs, néolibéralisme et nouveaux paradigmes (depuis 1962)",
+                    "intro": "Depuis 1970, le consensus d'après-guerre se brise ; de nouvelles questions apparaissent.",
+                    "sousBranches": [
+                      {
+                        "titre": "La fin d'un monde",
+                        "items": [
+                          "**Friedman** (*Capitalisme et liberté*, **1962**) : le monétarisme.",
+                          "**Nixon** suspend la convertibilité du dollar en or (**1971**) ; **premier choc pétrolier** (**1973**) et stagflation ; **Lucas** (**1976**) : anticipations rationnelles."
+                        ]
+                      },
+                      {
+                        "titre": "Le tournant néolibéral",
+                        "items": [
+                          "**Thatcher** (**1979**) et **Reagan** (**1980**) : privatisations, dérégulation, lutte contre l'inflation.",
+                          "**Consensus de Washington** (**1989**) ; **OMC** (**1995**)."
+                        ]
+                      },
+                      {
+                        "titre": "Nouvelles approches",
+                        "items": [
+                          "**Akerlof** (**1970**) : l'information asymétrique. **Kahneman** et **Tversky** (**1979**) : l'économie comportementale.",
+                          "**Limites à la croissance** (**1972**), **rapport Brundtland** (**1987**) : environnement et développement durable.",
+                          "**Ostrom** (**1990**) : la gouvernance des biens communs. **Sen** (**1999**) : développement et libertés."
+                        ]
+                      },
+                      {
+                        "titre": "Crise financière et inégalités",
+                        "items": [
+                          "**Faillite de Lehman Brothers** (**2008**) : la crise financière mondiale.",
+                          "**Piketty** (*Le Capital au XXIe siècle*, **2013**) : quand le rendement du capital dépasse la croissance, les inégalités augmentent."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Les grandes controverses",
+                    "couleur": "pink",
+                    "intro": "Quatre débats structurent toute l'histoire de la pensée économique.",
+                    "sousBranches": [
+                      {
+                        "titre": "Marché ou État ?",
+                        "items": [
+                          "Smith, Say, Hayek, Friedman : confiance dans le marché. Keynes, Beveridge, Polanyi : rôle de l'État.",
+                          "Mises et Hayek contre la planification soviétique."
+                        ]
+                      },
+                      {
+                        "titre": "D'où vient la valeur ?",
+                        "items": [
+                          "**Valeur-travail** : Smith, Ricardo, Marx. **Utilité marginale** : Menger, Jevons, Walras."
+                        ]
+                      },
+                      {
+                        "titre": "Libre-échange ou protection ?",
+                        "items": [
+                          "Ricardo (avantages comparatifs) et Bastiat contre List (protection des industries naissantes) et Prebisch (développement)."
+                        ]
+                      },
+                      {
+                        "titre": "Croissance : jusqu'où ?",
+                        "items": [
+                          "Malthus puis le rapport Meadows (**1972**), Brundtland (**1987**) : les limites ; Solow : le progrès technique."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "titre": "Repères chronologiques",
+                    "couleur": "blue",
+                    "reperes": [
+                      {
+                        "date": "1377",
+                        "texte": "Ibn Khaldoun achève la Muqaddima.",
+                        "eventId": "eco_6"
+                      },
+                      {
+                        "date": "1665",
+                        "texte": "Colbert, contrôleur général des finances.",
+                        "eventId": "eco_10"
+                      },
+                      {
+                        "date": "1758",
+                        "texte": "Quesnay, Tableau économique.",
+                        "eventId": "eco_15"
+                      },
+                      {
+                        "date": "1776",
+                        "texte": "Adam Smith, La Richesse des nations.",
+                        "eventId": "eco_17"
+                      },
+                      {
+                        "date": "1817",
+                        "texte": "Ricardo, Principes de l'économie politique et de l'impôt.",
+                        "eventId": "eco_20"
+                      },
+                      {
+                        "date": "1846",
+                        "texte": "Abrogation des Corn Laws.",
+                        "eventId": "eco_24"
+                      },
+                      {
+                        "date": "1867",
+                        "texte": "Marx, Le Capital.",
+                        "eventId": "phi_29"
+                      },
+                      {
+                        "date": "1874",
+                        "texte": "Walras, Éléments d'économie politique pure.",
+                        "eventId": "eco_28"
+                      },
+                      {
+                        "date": "1929",
+                        "texte": "Krach de Wall Street.",
+                        "eventId": "eco_42"
+                      },
+                      {
+                        "date": "1936",
+                        "texte": "Keynes, Théorie générale.",
+                        "eventId": "eco_44"
+                      },
+                      {
+                        "date": "1944",
+                        "texte": "Conférence de Bretton Woods.",
+                        "eventId": "eco_50"
+                      },
+                      {
+                        "date": "1962",
+                        "texte": "Friedman, Capitalisme et liberté.",
+                        "eventId": "eco_55"
+                      },
+                      {
+                        "date": "1971",
+                        "texte": "Nixon suspend la convertibilité du dollar en or.",
+                        "eventId": "eco_57"
+                      },
+                      {
+                        "date": "1973",
+                        "texte": "Premier choc pétrolier.",
+                        "eventId": "eco_59"
+                      },
+                      {
+                        "date": "1995",
+                        "texte": "Création de l'OMC.",
+                        "eventId": "eco_66"
+                      },
+                      {
+                        "date": "2008",
+                        "texte": "Faillite de Lehman Brothers.",
+                        "eventId": "eco_68"
+                      },
+                      {
+                        "date": "2013",
+                        "texte": "Piketty, Le Capital au XXIe siècle.",
+                        "eventId": "eco_69"
+                      }
+                    ]
+                  }
+                ]
+              }
             }
           ]
         },
