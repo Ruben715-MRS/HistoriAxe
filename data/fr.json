@@ -3,7 +3,7 @@
   "lang": "fr",
   "name": "Français (Intégral)",
   "totalThemes": 858,
-  "totalEvents": 26073,
+  "totalEvents": 26074,
   "categories": [
     {
       "nom": "Culture générale",
@@ -42266,6 +42266,14 @@
                   "titre": "Samuel Huntington publie « Le choc des civilisations ? »",
                   "description": "Samuel Huntington publie dans Foreign Affairs l'article « Le choc des civilisations ? », développé en livre en 1996. Il y soutient que, après la guerre froide, les principaux conflits opposeront non plus des idéologies ou des États mais de grandes aires culturelles et religieuses. La thèse suscite un très large débat, avec de nombreuses critiques.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Choc_des_civilisations"
+                },
+                {
+                  "id": "idp_63",
+                  "axe": "Après 1950 : décolonisation, liberté, justice et mondialisation",
+                  "date": 2012,
+                  "titre": "Nick Land publie « The Dark Enlightenment »",
+                  "description": "En 2012, le philosophe britannique Nick Land publie en ligne « The Dark Enlightenment », série d'essais qui donne son nom au courant dit néoréactionnaire (NRx). Il y reprend les thèses du blogueur américain Curtis Yarvin (alias Mencius Moldbug), qui défend depuis 2007 un gouvernement dirigé comme une entreprise (le néocaméralisme) et dénonce la « Cathédrale », ensemble des médias et des universités censé imposer le progressisme. Ce courant rejette la démocratie et l'égalité, qu'il juge responsables du déclin des sociétés occidentales ; très controversé, il est critiqué pour ses liens avec l'extrême droite et le racisme scientifique.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Néoréaction"
                 }
               ],
               "axeOrder": [
@@ -42571,11 +42579,12 @@
                         ]
                       },
                       {
-                        "titre": "Nation et mondialisation",
+                        "titre": "Nation, mondialisation et nouvelles droites",
                         "items": [
                           "**Benedict Anderson** (*Imagined Communities*, **1983**) : la nation, communauté imaginée.",
                           "**Fukuyama** (**1989**) : « la fin de l'histoire », victoire de la démocratie libérale.",
-                          "**Huntington** (**1993**) : le « choc des civilisations » comme grille de lecture de l'après-guerre froide."
+                          "**Huntington** (**1993**) : le « choc des civilisations » comme grille de lecture de l'après-guerre froide.",
+                          "**Nick Land** (« The Dark Enlightenment », **2012**) et **Curtis Yarvin** : la **néoréaction** rejette la démocratie et l'égalité au profit d'un pouvoir fort, dirigé comme une entreprise ; courant très contesté, né sur Internet."
                         ]
                       }
                     ]
