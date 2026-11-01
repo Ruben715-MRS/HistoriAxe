@@ -600,11 +600,11 @@ Deux mini-jeux de plus, dont le contenu écrit à la main est **à relire par un
   niveau 5 du Monde 0, à côté du Tetris.
 - **Calendrier de l'Avent historique** (`js/adventContent.js`, `js/app/minigames.js`) : 31 cases, une par jour de décembre, chacune un événement
   daté de ce jour. On ouvre la case, on retrouve l'année parmi quatre propositions, puis l'événement est expliqué. Le calendrier ne s'ouvre
-  **qu'en décembre**, et **une case que le jour même** (la case n° 12 le 12 décembre) : une case passée sans avoir été ouverte reste fermée ;
+  **qu'en décembre**, et une case **à partir de son jour** : on rattrape les cases passées, jamais les futures ;
   hors décembre, la carte de la Salle de jeux est grisée et explique que le calendrier ouvre le 1er décembre.
   Progression par année civile (`historiaxe_advent_v1`, sur l'appareil). **Deux cadeaux** : qui a ouvert **toutes les cases du 1er au 25** reçoit
   le **costume de Père Noël** de Clio, qui a ouvert **les 31** sa **tenue de fêtard** (réponses justes ou non : il suffit d'avoir joué). Les cadeaux
-  sont définis dans `ADVENT_GIFTS` (`js/minigamesCore.js`) ; le rattrapage des cases passées est un interrupteur (`ADVENT_CATCH_UP`, désactivé).
+  sont définis dans `ADVENT_GIFTS` (`js/minigamesCore.js`) ; le rattrapage est un interrupteur (`ADVENT_CATCH_UP`, activé ; désactivé, seule la case du jour s'ouvrirait).
   **Le menu principal change chaque jour de décembre** : une carte (`adventHomeCard`) porte l'emoji du jour, une teinte propre à la date
   (`--advent-hue`) et le décompte « Plus que N jours avant Noël » (« Joyeux Noël ! » le 25, « Entre Noël et le Nouvel An » ensuite). Hors décembre,
   elle n'apparaît pas. Les tests moquent la date en remplaçant `adventNow`.

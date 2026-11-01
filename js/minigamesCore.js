@@ -7,8 +7,8 @@
 //    (XVIIIe siècle = 1701 à 1800, pas 1700 à 1799), dire le siècle d'une année (1900 est du XIXe, 2000 du XXe, 44 av. J.-C. du
 //    Ier siècle av. J.-C.), et ranger quatre siècles dans l'ordre chronologique (avant J.-C., on compte à rebours).
 //  - CALENDRIER DE L'AVENT HISTORIQUE : une case par jour de décembre (js/adventContent.js), un événement arrivé ce jour-là,
-//    une question d'année à quatre choix. Le calendrier ne s'ouvre qu'en décembre, et chaque case que son jour (une case passée
-//    sans avoir été ouverte reste fermée). Cadeaux : les costumes de Clio « Père Noël » (cases 1 à 25 ouvertes) et « fêtard » (1 à 31).
+//    une question d'année à quatre choix. Le calendrier ne s'ouvre qu'en décembre, une case à partir de son jour (on rattrape les
+//    cases passées, jamais les futures). Cadeaux : les costumes de Clio « Père Noël » (cases 1 à 25 ouvertes) et « fêtard » (1 à 31).
 
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./arcadeCore.js'), require('./adventContent.js'));
@@ -203,9 +203,9 @@
         return now.getMonth() === ADVENT_MONTH ? now.getDate() : null;
     }
 
-    // Le calendrier ne s'ouvre qu'en décembre, et une case que le jour même (« 12 décembre » = case n°12 seulement).
-    // Passer ADVENT_CATCH_UP à true permettrait de rattraper les cases passées de décembre (jamais les futures).
-    var ADVENT_CATCH_UP = false;
+    // Le calendrier ne s'ouvre qu'en décembre ; une case s'ouvre à partir de son jour : on rattrape les cases passées, jamais les
+    // futures. Passer ADVENT_CATCH_UP à false n'ouvrirait que la case du jour (une case passée serait perdue).
+    var ADVENT_CATCH_UP = true;
 
     function adventOpen(day, now, catchUp) {
         var today = adventToday(now);

@@ -2027,7 +2027,7 @@
     "title": "Calendario dell’Avvento storico",
     "desc": "Una casella per ogni giorno di dicembre: un evento, un anno da trovare.",
     "grid_aria": "Caselle del calendario",
-    "rule_december": "Ogni casella si apre solo nel suo giorno, a dicembre. Apri tutte le caselle dal 1° al 25 per vincere il costume da Babbo Natale di Clio, e fino al 31 per il suo abito da festa.",
+    "rule_december": "Ogni casella si apre a partire dal suo giorno, a dicembre: puoi recuperare le caselle passate, mai quelle future. Apri tutte le caselle dal 1° al 25 per vincere il costume da Babbo Natale di Clio, e fino al 31 per il suo abito da festa.",
     "status": "{opened} caselle aperte · {right} indovinate",
     "day_aria": "Casella {day}",
     "day_locked": "Casella {day}, chiusa",

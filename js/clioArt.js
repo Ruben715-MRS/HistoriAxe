@@ -949,7 +949,8 @@
                     return el('ellipse', { cx: 134, cy: 134, rx: 22, ry: 10, fill: '#FFFFFF', stroke: '#C9CED6', 'stroke-width': 2.5 });
                 },
                 hat: function () {
-                    return '<g transform="translate(14 -2) rotate(-6 100 60)">' + santaHat() + '</g>';
+                    // Retourné : le bonnet retombe vers l'arrière, le pompon derrière la tête.
+                    return '<g transform="translate(228 0) scale(-1 1)"><g transform="translate(14 -2) rotate(-6 100 60)">' + santaHat() + '</g></g>';
                 }
             },
             sleeve: ['#C8322F', '#7D1A17'],

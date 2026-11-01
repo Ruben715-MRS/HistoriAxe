@@ -2065,7 +2065,7 @@
     "title": "Historical Advent calendar",
     "desc": "One window per day in December: an event, a year to find.",
     "grid_aria": "Calendar windows",
-    "rule_december": "Each window opens only on its own day, in December. Open every window from the 1st to the 25th to win Clio's Santa costume, and up to the 31st for her party outfit.",
+    "rule_december": "Each window opens from its own day in December: you can catch up on past windows, never future ones. Open every window from the 1st to the 25th to win Clio's Santa costume, and up to the 31st for her party outfit.",
     "status": "{opened} windows opened · {right} found",
     "day_aria": "Window {day}",
     "day_locked": "Window {day}, closed",

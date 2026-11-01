@@ -517,7 +517,7 @@ test('Siècles en chiffres romains : dix questions de quatre sortes, un siècle 
     await expect(page.locator('#arcade-best-roman')).toContainText('Meilleur score');
 });
 
-test('Calendrier de l\'Avent : un 12 décembre, seule la case du jour s\'ouvre ; les passées et les futures restent fermées', async ({ page }) => {
+test('Calendrier de l\'Avent : un 12 décembre, les cases passées se rattrapent, les futures restent fermées', async ({ page }) => {
     await page.evaluate(() => { adventNow = () => new Date(2026, 11, 12); initCategories(); });
     // Le menu principal : une carte spéciale, avec la case du jour.
     const card = page.locator('#btn-advent');
@@ -529,22 +529,22 @@ test('Calendrier de l\'Avent : un 12 décembre, seule la case du jour s\'ouvre ;
     await card.click();
     expect(await visibleScreen(page)).toBe('screen-advent');
     await expect(page.locator('#advent-grid .advent-day')).toHaveCount(31);
-    await expect(page.locator('#advent-grid .advent-day.is-open')).toHaveCount(1);
+    await expect(page.locator('#advent-grid .advent-day.is-open')).toHaveCount(12);
     await expect(page.locator('#advent-grid .advent-day.is-locked')).toHaveCount(19);
-    await expect(page.locator('#advent-grid .advent-day.is-missed')).toHaveCount(11);
+    await expect(page.locator('#advent-grid .advent-day.is-missed')).toHaveCount(0);
     await expect(page.locator('#advent-grid .advent-day.is-selected')).toHaveText('12');
     await expect(page.locator('#advent-case-question')).toContainText('en quelle année');
     await expect(page.locator('#advent-options .advent-option')).toHaveCount(4);
-    // Une case future dit quand elle s'ouvrira ; une case passée jamais ouverte reste fermée pour toujours.
+    // Une case future dit quand elle s'ouvrira ; une case passée se rattrape.
     await page.locator('#advent-grid .advent-day[data-day="13"]').click();
     await expect(page.locator('#advent-case-question')).toContainText("s'ouvrira le 13 décembre");
     await expect(page.locator('#advent-options .advent-option')).toHaveCount(0);
     await page.locator('#advent-grid .advent-day[data-day="1"]').click();
-    await expect(page.locator('#advent-case-question')).toContainText("ne s'ouvrait que le 1 décembre");
-    await expect(page.locator('#advent-options .advent-option')).toHaveCount(0);
-    // Les cadeaux : le Père Noël et le fêtard sont déjà hors de portée cette année (onze cases manquées).
+    await expect(page.locator('#advent-case-question')).toContainText('en quelle année');
+    await expect(page.locator('#advent-options .advent-option')).toHaveCount(4);
+    // Les cadeaux restent à portée : rien n'est perdu tant qu'on peut rattraper.
     await expect(page.locator('#advent-gifts .advent-gift')).toHaveCount(2);
-    await expect(page.locator('#advent-gifts .advent-gift.is-lost')).toHaveCount(2);
+    await expect(page.locator('#advent-gifts .advent-gift.is-lost')).toHaveCount(0);
     // La case du jour : on répond, elle se marque et ne se rejoue pas.
     await page.locator('#advent-grid .advent-day[data-day="12"]').click();
     await page.locator('#advent-options .advent-option', { hasText: '1901' }).click();
@@ -599,7 +599,7 @@ test('Calendrier de l\'Avent : chaque jour de décembre a son affichage ; hors d
     expect(await visibleScreen(page)).toBe('screen-advent');
 });
 
-test('Calendrier de l\'Avent : jouer toutes les cases offre le costume de Père Noël le 25 puis celui de fêtard le 31, jamais si une case est manquée', async ({ page }) => {
+test('Calendrier de l\'Avent : jouer toutes les cases offre le costume de Père Noël le 25 puis celui de fêtard le 31, et rien tant qu\'une case reste à ouvrir', async ({ page }) => {
     await page.evaluate(() => { localStorage.removeItem('historiaxe_rewards_v1'); });
     const playDay = (day, right) => page.evaluate(([d, ok]) => {
         adventNow = () => new Date(2026, 11, d);
@@ -626,13 +626,21 @@ test('Calendrier de l\'Avent : jouer toutes les cases offre le costume de Père 
     await expect(page.locator('.shop-item[data-item="costume-fete"]')).toHaveClass(/is-owned/);
     await page.locator('.shop-item[data-item="costume-noel"] .shop-item-btn').click();
     await expect(page.locator('#shop-clio-caption')).toContainText('Costume de Père Noël');
-    // Une seule case manquée (le 9) : ni le Père Noël (1 à 25) ni le fêtard (1 à 31).
+    // Une case oubliée (le 9) : ni le Père Noël (1 à 25) ni le fêtard (1 à 31) tant qu'elle n'est pas rattrapée.
     await page.evaluate(() => { localStorage.removeItem('historiaxe_rewards_v1'); localStorage.removeItem('historiaxe_advent_v1'); });
     for (let day = 1; day <= 31; day++) if (day !== 9) state = await playDay(day, true);
     expect(state.owned).toEqual([]);
     await page.evaluate(() => { openShop('screen-categories'); });
     await expect(page.locator('.shop-item[data-item="costume-noel"]')).toHaveClass(/is-locked/);
     await expect(page.locator('.shop-item[data-item="costume-noel"] .shop-item-btn')).toBeDisabled();
+    // Rattrapée le 31 : la case du 9 s'ouvre, et les deux cadeaux arrivent d'un coup (le fêtard, dernier offert, est porté).
+    state = await page.evaluate(() => {
+        adventNow = () => new Date(2026, 11, 31);
+        adventAnswer(9, MiniGamesCore.adventContent(9).year);
+        return rewardsState();
+    });
+    expect(state.owned).toEqual(['costume-noel', 'costume-fete']);
+    expect(state.equipped.costume).toBe('costume-fete');
 });
 
 test('Casse-briques : cinq briques, la balle part au lancer, la plus ancienne se casse, une autre coûte une vie', async ({ page }) => {

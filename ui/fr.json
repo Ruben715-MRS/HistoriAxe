@@ -2102,7 +2102,7 @@
     "title": "Calendrier de l'Avent historique",
     "desc": "Une case par jour de décembre : un événement, une année à retrouver.",
     "grid_aria": "Cases du calendrier",
-    "rule_december": "Chaque case ne s'ouvre que le jour même, en décembre. Ouvrez toutes les cases du 1er au 25 pour gagner le costume de Père Noël de Clio, et jusqu'au 31 pour sa tenue de fêtard.",
+    "rule_december": "Chaque case s'ouvre à partir de son jour, en décembre : on peut rattraper les cases passées, jamais les futures. Ouvrez toutes les cases du 1er au 25 pour gagner le costume de Père Noël de Clio, et jusqu'au 31 pour sa tenue de fêtard.",
     "status": "{opened} cases ouvertes · {right} trouvées",
     "day_aria": "Case {day}",
     "day_locked": "Case {day}, fermée",

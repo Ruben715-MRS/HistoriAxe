@@ -2027,7 +2027,7 @@
     "title": "Calendario de Adviento histórico",
     "desc": "Una casilla por cada día de diciembre: un acontecimiento, un año por encontrar.",
     "grid_aria": "Casillas del calendario",
-    "rule_december": "Cada casilla solo se abre el propio día, en diciembre. Abre todas las casillas del 1 al 25 para ganar el disfraz de Papá Noel de Clio, y hasta el 31 para su traje de fiesta.",
+    "rule_december": "Cada casilla se abre a partir de su día, en diciembre: puedes recuperar las casillas pasadas, nunca las futuras. Abre todas las casillas del 1 al 25 para ganar el disfraz de Papá Noel de Clio, y hasta el 31 para su traje de fiesta.",
     "status": "{opened} casillas abiertas · {right} acertadas",
     "day_aria": "Casilla {day}",
     "day_locked": "Casilla {day}, cerrada",

@@ -2027,7 +2027,7 @@
     "title": "Historischer Adventskalender",
     "desc": "Ein Türchen pro Tag im Dezember: ein Ereignis, ein Jahr zu finden.",
     "grid_aria": "Kalendertürchen",
-    "rule_december": "Jedes Türchen öffnet sich nur an seinem Tag im Dezember. Öffne alle Türchen vom 1. bis zum 25., um Clios Weihnachtsmann-Kostüm zu gewinnen, und bis zum 31. für ihr Partyoutfit.",
+    "rule_december": "Jedes Türchen öffnet sich ab seinem Tag im Dezember: Vergangene Türchen kannst du nachholen, zukünftige nie. Öffne alle Türchen vom 1. bis zum 25., um Clios Weihnachtsmann-Kostüm zu gewinnen, und bis zum 31. für ihr Partyoutfit.",
     "status": "{opened} Türchen geöffnet · {right} richtig",
     "day_aria": "Türchen {day}",
     "day_locked": "Türchen {day}, geschlossen",
