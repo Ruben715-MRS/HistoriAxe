@@ -63,7 +63,7 @@ test('le menu propose les réglages (sans chrono par défaut), les formes et les
         await expect(chip(page, group, label)).toHaveAttribute('aria-pressed', 'true');
     }
     await expect(page.locator('#geoquiz-zone .geoquiz-chip')).toHaveCount(6);   // le monde, l'Afrique, les Amériques, l'Asie, l'Europe, l'Océanie
-    await expect(page.locator('#geoquiz-menu > .btn')).toHaveCount(19);   // défi du jour, pays faibles, maîtrise, 4 classiques, 8 autres façons, 2 défis, duel, « Mes scores »
+    await expect(page.locator('#geoquiz-menu > .btn')).toHaveCount(20);   // défi du jour, pays faibles, maîtrise, 4 classiques, 9 autres façons, 2 défis, duel, « Mes scores »
     await expect(page.locator('#geoquiz-level-hint')).toContainText(/20 %.*\d+ pays/);   // facile : 20 % des pays de la zone
     await chip(page, 'geoquiz-level', 'Difficile').click();
     await expect(page.locator('#geoquiz-level-hint')).toContainText(/Tous les \d+ pays/);   // difficile : tout le continent
@@ -564,4 +564,33 @@ test('« Mes scores » : la progression se dessine après deux parties ; les pay
     await expect(page.locator('#geoquiz-progress-chart svg')).toBeVisible();
     await expect(page.locator('#geoquiz-progress-chart .geoquiz-chart-dot')).toHaveCount(2);
     await expect(page.locator('#geoquiz-progress-chart svg')).toHaveAttribute('aria-label', /Progression sur 2 parties/);
+});
+
+test('classer par superficie : 3, 4 ou 5 pays selon la difficulté ; la correction colore chaque carte et donne les superficies', async ({ page }) => {
+    await openQuiz(page);
+    for (const [level, size] of [['Facile', 3], ['Moyen', 4], ['Difficile', 5]]) {
+        await chip(page, 'geoquiz-level', level).click();
+        await page.locator('#geoquiz-menu > .btn', { hasText: 'Classer par superficie' }).click();
+        expect(await visibleScreen(page)).toBe('screen-areaorder');
+        await expect(page.locator('#ao-ask')).toHaveText('Classez ces ' + size + ' pays, du plus grand au plus petit.');
+        await expect(page.locator('#ao-options .quiz-option')).toHaveCount(size);
+        if (level === 'Facile') {
+            // un classement juste : tout est vert, 100 points ; les superficies sont rappelées dans l'ordre
+            const order = await page.evaluate(() => { const q = aoQuestions[0]; return q.ids.map(id => q.options.findIndex(o => o.id === id)); });
+            for (const i of order) await page.locator('#ao-options .quiz-option').nth(i).click();
+            await expect(page.locator('#ao-options .quiz-option.correct')).toHaveCount(3);
+            await expect(page.locator('#ao-feedback')).toContainText('3 pays bien placé(s) sur 3 : 100 pts');
+            await expect(page.locator('#ao-reveal li')).toHaveCount(3);
+            await expect(page.locator('#ao-reveal')).toContainText('km²');
+            await page.locator('#ao-next').click();
+            await expect(page.locator('#ao-progress')).toHaveText('Question 2 sur 10');
+            // un classement à l'envers : rouge (le milieu, s'il y en a un, reste vert), moins de points
+            const reversed = await page.evaluate(() => { const q = aoQuestions[1]; return q.ids.slice().reverse().map(id => q.options.findIndex(o => o.id === id)); });
+            for (const i of reversed) await page.locator('#ao-options .quiz-option').nth(i).click();
+            await expect(page.locator('#ao-options .quiz-option.wrong')).toHaveCount(2);
+            await expect(page.locator('#ao-feedback')).toContainText('1 pays bien placé(s) sur 3 : 33 pts');
+        }
+        await page.locator('#screen-areaorder .back-btn').click();
+        expect(await visibleScreen(page)).toBe('screen-geoquiz');
+    }
 });

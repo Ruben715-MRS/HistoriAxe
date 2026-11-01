@@ -15310,3 +15310,9 @@ body[data-view-profile="religieux"] .league-btn {
 #screen-writingquiz > .tool-small:last-child {
     margin-top: 24px;
 }
+
+.tool-area-reveal-list {
+    margin: 4px 0 0;
+    padding-left: 22px;
+    font-size: 14px;
+}

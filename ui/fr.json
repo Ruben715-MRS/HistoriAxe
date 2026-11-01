@@ -4860,6 +4860,7 @@
     "clue_year": "Année",
     "menu_neighbor": "Voisins : qui a une frontière avec ?",
     "menu_more": "Plus ou moins : lequel des deux ?",
+    "menu_area": "Classer par superficie : du plus grand au plus petit",
     "menu_leader": "Chefs d'État : qui dirigeait en… ?",
     "menu_duel": "Duel : chacun son tour, le même nombre de questions",
     "form_neighbor": "Voisins",
@@ -4931,6 +4932,23 @@
     "level_floor": "Une zone aussi petite garde au moins {min} pays.",
     "timer_3": "3 s",
     "timer_7": "7 s"
+  },
+  "areaorder": {
+    "title": "Classer par superficie",
+    "menu_hint": "Des noms de pays à remettre en ordre, du plus grand au plus petit : 3 pays en facile, 4 en moyen, 5 en difficile.",
+    "ask": "Classez ces {n} pays, du plus grand au plus petit.",
+    "progress": "Question {n} sur {total}",
+    "score_now": "Score : {score} pts",
+    "sequence": "Votre ordre : {list}",
+    "result": "{n} pays bien placé(s) sur {total} : {points} pts.",
+    "timeout": "Temps écoulé : 0 pt.",
+    "reveal_title": "Du plus grand au plus petit :",
+    "none": "Pas assez de pays pour une partie : élargissez la zone ou la difficulté.",
+    "score_end": "Score : {score} pts sur {max}",
+    "score_timed": "Score : {score} pts (bonus de vitesse compris)",
+    "replay": "Rejouer",
+    "back": "Retour au Quiz des pays",
+    "credit": "Superficies : Wikidata (CC0). Les sources divergent un peu (eaux comprises ou non, territoires d'outre-mer) : deux pays voisins dans un classement diffèrent donc toujours d'au moins 10 à 25 %."
   },
   "writingquiz": {
     "title": "Quiz des écritures",
