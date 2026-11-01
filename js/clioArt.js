@@ -988,10 +988,6 @@
                         line('M-64 24 H64', 3, '#34146B');
                 },
                 over: function () { return discoBall(40, 4, 8); },
-                neck: function () {
-                    return el('path', { d: 'M146 146 L130 137 L130 155 Z M146 146 L162 137 L162 155 Z', fill: '#FF4FA3', stroke: '#9A1F63', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }) +
-                        el('circle', { cx: 146, cy: 146, r: 4, fill: '#C7307F', stroke: '#9A1F63', 'stroke-width': 1.5 });
-                },
                 hat: function (id) { return '<g transform="translate(20 6) rotate(-14 100 60)">' + partyHat(id) + '</g>'; }
             },
             sleeve: ['#6A2FB5', '#34146B'],
