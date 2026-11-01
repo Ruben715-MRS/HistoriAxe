@@ -1043,9 +1043,13 @@
                     }
                     return fill('#1FA3A3') + d;
                 },
+                // La collerette entoure le cou : un anneau de bouffants qui suit le bas de la tête (dessiné sous elle), du dos jusqu'au menton.
                 neck: function () {
                     var ruff = '';
-                    for (var i = 0; i < 6; i++) ruff += el('circle', { cx: 120 + i * 9, cy: 138 + (i % 2) * 3, r: 8, fill: '#FFFFFF', stroke: '#C9CED6', 'stroke-width': 2 });
+                    for (var i = 0; i <= 9; i++) {
+                        var a = (155 - i * 11) * Math.PI / 180;
+                        ruff += el('circle', { cx: (118 + 56 * Math.cos(a)).toFixed(1), cy: (92 + 50 * Math.sin(a)).toFixed(1), r: 9, fill: '#FFFFFF', stroke: '#C9CED6', 'stroke-width': 2 });
+                    }
                     return ruff;
                 },
                 hat: function () { return sideJesterHat(); }
