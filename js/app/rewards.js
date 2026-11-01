@@ -540,7 +540,9 @@ function renderShopSpecials(list, state) {
         icon.innerHTML = ClioArt.front('repos', { costume: item.world });
         icon.onclick = () => shopZoomCostume(item.id);
         li.querySelector('strong').innerText = name;
-        li.querySelector('small').innerText = owned ? t('rewards.shop_special_owned') : t('rewards.shop_special_locked', { day: gift ? gift.through : 25 });
+        // Comment le gagner : les costumes de l'Avent disent la dernière case à ouvrir, la sorcière le quiz d'Halloween.
+        const how = gift ? t('rewards.shop_special_locked', { day: gift.through }) : t('rewards.shop_special_locked_halloween');
+        li.querySelector('small').innerText = owned ? t(gift ? 'rewards.shop_special_owned' : 'rewards.shop_special_owned_halloween') : how;
         const btn = li.querySelector('.shop-item-btn');
         if (owned) {
             const wearing = state.equipped.costume === item.id;

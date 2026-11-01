@@ -1459,11 +1459,14 @@
       "crises": "Perfecto des années 80",
       "depuis-1991": "Tenue connectée",
       "noel": "Costume de Père Noël",
-      "fete": "Tenue de fêtard"
+      "fete": "Tenue de fêtard",
+      "sorciere": "Costume de sorcière"
     },
     "shop_special": "Costumes de fête",
     "shop_special_owned": "Offert par le calendrier de l'Avent",
-    "shop_special_locked": "À gagner : ouvrir toutes les cases de l'Avent, du 1er au {day} décembre"
+    "shop_special_locked": "À gagner : ouvrir toutes les cases de l'Avent, du 1er au {day} décembre",
+    "shop_special_locked_halloween": "À gagner : 10 / 10 au quiz d'Halloween, le 31 octobre",
+    "shop_special_owned_halloween": "Offert par le quiz d'Halloween"
   },
   "arcade": {
     "title": "Salle de jeux",
@@ -1964,7 +1967,9 @@
     "reflexion_title": "Jeux de réflexion",
     "reflexion_desc": "Sans minuteur : on prend le temps de réfléchir.",
     "geo_title": "Jeux géographiques",
-    "geo_desc": "Les pays et les grandes villes du monde : capitales, drapeaux, cartes et chiffres."
+    "geo_desc": "Les pays et les grandes villes du monde : capitales, drapeaux, cartes et chiffres.",
+    "fetes_title": "Quiz des fêtes",
+    "fetes_desc": "Un jeu par fête, à ouvrir le bon jour : le calendrier de l'Avent et le quiz d'Halloween."
   },
   "lexgame": {
     "ask_scroll": "Que veut dire ce mot, écrit comme dans un rouleau de la Torah (sans voyelles) ?",
@@ -5094,5 +5099,22 @@
     "sc_friends": "Amis",
     "sc_team": "Équipe",
     "sc_league": "Ligue"
+  },
+  "halloween": {
+    "title": "Quiz d'Halloween",
+    "desc": "Dix questions sur l'histoire d'Halloween, le 31 octobre. Dix sur dix : Clio en sorcière !",
+    "not_yet": "Le quiz d'Halloween ne s'ouvre que le 31 octobre !",
+    "closed": "Ouvre le 31 octobre",
+    "best": "Meilleur score : {best} / {total}",
+    "status": "Question {n} / {total} · score : {score}",
+    "right": "Juste !",
+    "wrong": "Pas tout à fait…",
+    "next": "Question suivante",
+    "finish": "Voir mon score",
+    "result": "{score} / {total} bonnes réponses",
+    "retry": "Il faut {total} / {total} pour gagner le costume de sorcière de Clio. Recommencez autant de fois que vous voulez !",
+    "perfect_won": "Sans faute ! Clio a gagné son costume de sorcière et le porte déjà.",
+    "perfect_owned": "Sans faute ! Clio a déjà son costume de sorcière.",
+    "gift_won": "Costume de sorcière gagné ! Clio le porte déjà."
   }
 }

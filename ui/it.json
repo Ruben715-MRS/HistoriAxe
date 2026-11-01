@@ -1421,11 +1421,14 @@
       "crises": "Giubbotto di pelle anni ’80",
       "depuis-1991": "Outfit connesso",
       "noel": "Costume da Babbo Natale",
-      "fete": "Abito da festa"
+      "fete": "Abito da festa",
+      "sorciere": "Costume da strega"
     },
     "shop_special": "Costumi da festa",
     "shop_special_owned": "Regalo del calendario dell'Avvento",
-    "shop_special_locked": "Da vincere: aprire tutte le caselle dell'Avvento, dal 1° al {day} dicembre"
+    "shop_special_locked": "Da vincere: aprire tutte le caselle dell'Avvento, dal 1° al {day} dicembre",
+    "shop_special_locked_halloween": "Da vincere: 10 / 10 al quiz di Halloween, il 31 ottobre",
+    "shop_special_owned_halloween": "Regalo del quiz di Halloween"
   },
   "arcade": {
     "title": "Sala giochi",
@@ -1921,7 +1924,9 @@
     "arcade_title": "Giochi arcade",
     "arcade_desc": "Abilità e riflessi, con un punteggio da battere.",
     "reflexion_title": "Giochi di ragionamento",
-    "reflexion_desc": "Senza timer: ti prendi il tempo per riflettere."
+    "reflexion_desc": "Senza timer: ti prendi il tempo per riflettere.",
+    "fetes_title": "Quiz delle feste",
+    "fetes_desc": "Un gioco per festa, da aprire nel giorno giusto: il calendario dell'Avvento e il quiz di Halloween."
   },
   "memory": {
     "title": "Memory cronologico",
@@ -2399,5 +2404,22 @@
     "history_active_many": "Nel {year}: {n} imperi o civiltà",
     "history_active_one": "Nel {year}: un impero o una civiltà",
     "history_entity_label": "Impero o civiltà"
+  },
+  "halloween": {
+    "title": "Quiz di Halloween",
+    "desc": "Dieci domande sulla storia di Halloween, il 31 ottobre. Dieci su dieci: Clio da strega!",
+    "not_yet": "Il quiz di Halloween si apre solo il 31 ottobre!",
+    "closed": "Apre il 31 ottobre",
+    "best": "Miglior punteggio: {best} / {total}",
+    "status": "Domanda {n} / {total} · punteggio: {score}",
+    "right": "Giusto!",
+    "wrong": "Non proprio…",
+    "next": "Domanda successiva",
+    "finish": "Vedi il mio punteggio",
+    "result": "{score} / {total} risposte corrette",
+    "retry": "Servono {total} / {total} per vincere il costume da strega di Clio. Riprova quante volte vuoi!",
+    "perfect_won": "Nessun errore! Clio ha vinto il suo costume da strega e lo indossa già.",
+    "perfect_owned": "Nessun errore! Clio ha già il suo costume da strega.",
+    "gift_won": "Costume da strega vinto! Clio lo indossa già."
   }
 }

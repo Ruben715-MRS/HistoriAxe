@@ -1421,11 +1421,14 @@
       "crises": "Chaqueta de cuero de los 80",
       "depuis-1991": "Atuendo conectado",
       "noel": "Disfraz de Papá Noel",
-      "fete": "Traje de fiesta"
+      "fete": "Traje de fiesta",
+      "sorciere": "Disfraz de bruja"
     },
     "shop_special": "Disfraces de fiesta",
     "shop_special_owned": "Regalo del calendario de Adviento",
-    "shop_special_locked": "Por ganar: abrir todas las casillas de Adviento, del 1 al {day} de diciembre"
+    "shop_special_locked": "Por ganar: abrir todas las casillas de Adviento, del 1 al {day} de diciembre",
+    "shop_special_locked_halloween": "Por ganar: 10 / 10 en el quiz de Halloween, el 31 de octubre",
+    "shop_special_owned_halloween": "Regalo del quiz de Halloween"
   },
   "arcade": {
     "title": "Sala de juegos",
@@ -1921,7 +1924,9 @@
     "arcade_title": "Juegos de arcade",
     "arcade_desc": "Destreza y reflejos, con una puntuación que batir.",
     "reflexion_title": "Juegos de reflexión",
-    "reflexion_desc": "Sin cronómetro: te tomas el tiempo para pensar."
+    "reflexion_desc": "Sin cronómetro: te tomas el tiempo para pensar.",
+    "fetes_title": "Quiz de las fiestas",
+    "fetes_desc": "Un juego por fiesta, para abrir el día adecuado: el calendario de Adviento y el quiz de Halloween."
   },
   "memory": {
     "title": "Memory cronológico",
@@ -2399,5 +2404,22 @@
     "history_active_many": "En {year}: {n} imperios o civilizaciones",
     "history_active_one": "En {year}: un imperio o una civilización",
     "history_entity_label": "Imperio o civilización"
+  },
+  "halloween": {
+    "title": "Quiz de Halloween",
+    "desc": "Diez preguntas sobre la historia de Halloween, el 31 de octubre. Diez de diez: ¡Clio de bruja!",
+    "not_yet": "¡El quiz de Halloween solo se abre el 31 de octubre!",
+    "closed": "Abre el 31 de octubre",
+    "best": "Mejor puntuación: {best} / {total}",
+    "status": "Pregunta {n} / {total} · puntos: {score}",
+    "right": "¡Correcto!",
+    "wrong": "No del todo…",
+    "next": "Siguiente pregunta",
+    "finish": "Ver mi puntuación",
+    "result": "{score} / {total} respuestas correctas",
+    "retry": "Hacen falta {total} / {total} para ganar el disfraz de bruja de Clio. ¡Inténtalo tantas veces como quieras!",
+    "perfect_won": "¡Sin fallos! Clio ha ganado su disfraz de bruja y ya lo lleva puesto.",
+    "perfect_owned": "¡Sin fallos! Clio ya tiene su disfraz de bruja.",
+    "gift_won": "¡Disfraz de bruja conseguido! Clio ya lo lleva puesto."
   }
 }

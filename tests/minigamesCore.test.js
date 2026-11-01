@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const M = require('../js/minigamesCore.js');
 const A = require('../js/adventContent.js');
+const H = require('../js/halloweenContent.js');
 
 const root = path.resolve(__dirname, '..');
 const ui = JSON.parse(fs.readFileSync(path.join(root, 'ui', 'fr.json'), 'utf8'));
@@ -258,18 +259,100 @@ test('Avent : la progression garde la première réponse, par année civile', ()
     assert.deepEqual(M.normalizeAdvent({ abc: { 1: true }, 2026: { 0: true, 32: true, 5: 'oui', 6: false } }), { 2026: { 6: false } });
 });
 
+test('Halloween : dix questions à quatre propositions dont une bonne, sans doublon, avec une explication', () => {
+    assert.equal(H.QUESTIONS.length, 10);
+    assert.equal(M.HALLOWEEN_TOTAL, 10);
+    H.QUESTIONS.forEach((q, i) => {
+        assert.equal(q.options.length, 4, `question ${i + 1}`);
+        assert.equal(new Set(q.options).size, 4, `question ${i + 1} : propositions distinctes`);
+        assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4, `question ${i + 1}`);
+        assert.ok(q.q.endsWith('?') && q.explain.length > 60, `question ${i + 1}`);
+    });
+    assert.equal(new Set(H.QUESTIONS.map((q) => q.q)).size, 10);
+});
+
+test('Halloween : le quiz ne s\'ouvre que le 31 octobre', () => {
+    assert.ok(M.halloweenOpen(new Date(2026, 9, 31)));
+    assert.ok(M.halloweenOpen(new Date(2027, 9, 31, 23, 59)));
+    [[2026, 9, 30], [2026, 10, 1], [2026, 11, 31], [2026, 0, 31], [2026, 6, 4], [2026, 11, 25]].forEach(([y, m, d]) => {
+        assert.ok(!M.halloweenOpen(new Date(y, m, d)), `${y}-${m + 1}-${d}`);
+    });
+});
+
+test('Halloween : une partie mêle les questions et les propositions, et la bonne réponse suit le mélange', () => {
+    const seeded = (seed) => { let x = seed; return () => { x = (x * 1664525 + 1013904223) % 4294967296; return x / 4294967296; }; };
+    const orders = new Set();
+    const places = new Set();
+    for (let seed = 1; seed <= 30; seed++) {
+        const g = M.createHalloween(seeded(seed));
+        assert.equal(g.questions.length, 10);
+        assert.deepEqual(g.questions.map((q) => q.text).sort(), H.QUESTIONS.map((q) => q.q).sort(), 'les dix questions, une seule fois chacune');
+        orders.add(g.questions.map((q) => q.text).join('|'));
+        g.questions.forEach((q) => {
+            const original = H.QUESTIONS.find((o) => o.q === q.text);
+            assert.equal(q.options[q.answer], original.options[original.answer], 'la bonne réponse reste la bonne');
+            assert.deepEqual(q.options.slice().sort(), original.options.slice().sort());
+            places.add(q.answer);
+        });
+    }
+    assert.ok(orders.size > 20, 'l\'ordre change d\'une partie à l\'autre');
+    assert.equal(places.size, 4, 'la bonne réponse change de place');
+});
+
+test('Halloween : dix sur dix, et seulement dix sur dix, est parfait ; on peut rejouer autant qu\'on veut', () => {
+    const play = (wrongAt) => {
+        const g = M.createHalloween();
+        for (let i = 0; i < 10; i++) {
+            const q = M.halloweenQuestion(g);
+            assert.deepEqual(M.halloweenAnswer(g, wrongAt.includes(i) ? (q.answer + 1) % 4 : q.answer), [wrongAt.includes(i) ? 'wrong' : 'right']);
+            assert.deepEqual(M.halloweenAnswer(g, q.answer), [], 'une question ne se répond qu\'une fois');
+            assert.deepEqual(M.halloweenNext(g), i === 9 ? ['done'] : ['next']);
+        }
+        return g;
+    };
+    const perfect = play([]);
+    assert.equal(perfect.score, 10);
+    assert.ok(M.halloweenPerfect(perfect));
+    [[0], [9], [3, 4], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]].forEach((wrong) => {
+        const g = play(wrong);
+        assert.equal(g.score, 10 - wrong.length);
+        assert.ok(!M.halloweenPerfect(g));
+    });
+    // Pas de « parfait » avant la fin, pas de réponse hors des choix, pas de passage sans réponse.
+    const g = M.createHalloween();
+    assert.ok(!M.halloweenPerfect(g));
+    assert.deepEqual(M.halloweenAnswer(g, 4), []);
+    assert.deepEqual(M.halloweenAnswer(g, -1), []);
+    assert.deepEqual(M.halloweenNext(g), []);
+});
+
+test('Halloween : la progression garde le meilleur score et le nombre de parties, et tolère un stockage altéré', () => {
+    let p = M.halloweenRecord(null, 7);
+    assert.deepEqual(p, { best: 7, plays: 1 });
+    p = M.halloweenRecord(p, 4);
+    assert.deepEqual(p, { best: 7, plays: 2 });
+    p = M.halloweenRecord(p, 10);
+    assert.deepEqual(p, { best: 10, plays: 3 });
+    assert.deepEqual(M.normalizeHalloween('n\'importe quoi'), { best: 0, plays: 0 });
+    assert.deepEqual(M.normalizeHalloween({ best: 99, plays: -3 }), { best: 10, plays: 0 });
+    assert.deepEqual(M.normalizeHalloween({ best: 'x', plays: 2.7 }), { best: 0, plays: 2 });
+    assert.deepEqual(M.HALLOWEEN_GIFT, { id: 'sorciere', costume: 'costume-sorciere', icon: '🧙‍♀️' });
+});
+
 test('textes, scripts et écrans des mini-jeux', () => {
     const need = {
         roman: ['title', 'desc', 'entry', 'status', 'ask_numeral', 'ask_span', 'ask_which', 'ask_order', 'right', 'wrong', 'order_done', 'order_errors', 'order_miss', 'next', 'finish', 'found'],
+        halloween: ['title', 'desc', 'not_yet', 'closed', 'best', 'status', 'right', 'wrong', 'next', 'finish', 'result', 'retry', 'perfect_won', 'perfect_owned', 'gift_won'],
         advent: ['title', 'desc', 'grid_aria', 'rule_december', 'not_yet', 'missed', 'day_closed', 'gift_progress', 'gift_earned', 'gift_lost', 'gift_won', 'status', 'case_title', 'question', 'locked', 'right', 'wrong', 'answer', 'closed', 'home_kicker', 'home_countdown', 'home_christmas', 'home_after', 'home_open', 'home_done']
     };
     Object.keys(need).forEach((g) => need[g].forEach((k) => assert.ok(ui[g] && ui[g][k], `${g}.${k}`)));
     assert.ok(ui.arcade.advent_progress && ui.arcade.advent_closed);
+    assert.ok(ui.games.fetes_title && ui.games.fetes_desc && ui.rewards.costumes.sorciere);
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-    ['js/adventContent.js', 'js/minigamesCore.js', 'js/app/minigames.js'].forEach((f) => {
+    ['js/adventContent.js', 'js/halloweenContent.js', 'js/minigamesCore.js', 'js/app/minigames.js', 'js/app/halloween.js'].forEach((f) => {
         assert.ok(html.includes(`<script src="${f}">`), f + ' dans index.html');
         assert.ok(sw.includes(`'./${f}'`), f + ' dans sw.js');
     });
-    ['screen-roman', 'screen-advent'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
+    ['screen-roman', 'screen-advent', 'screen-halloween'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
 });

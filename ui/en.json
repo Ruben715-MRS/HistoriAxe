@@ -1454,11 +1454,14 @@
       "crises": "1980s leather jacket",
       "depuis-1991": "Connected outfit",
       "noel": "Santa costume",
-      "fete": "Party outfit"
+      "fete": "Party outfit",
+      "sorciere": "Witch costume"
     },
     "shop_special": "Party costumes",
     "shop_special_owned": "A gift from the advent calendar",
-    "shop_special_locked": "To win: open every advent window from December 1st to {day}"
+    "shop_special_locked": "To win: open every advent window from December 1st to {day}",
+    "shop_special_locked_halloween": "To win: 10 / 10 on the Halloween quiz, on October 31st",
+    "shop_special_owned_halloween": "A gift from the Halloween quiz"
   },
   "arcade": {
     "title": "Game room",
@@ -1959,7 +1962,9 @@
     "reflexion_title": "Brain games",
     "reflexion_desc": "No timer: take your time to think.",
     "geo_title": "Geography games",
-    "geo_desc": "The world’s countries and big cities: capitals, flags, maps and figures."
+    "geo_desc": "The world’s countries and big cities: capitals, flags, maps and figures.",
+    "fetes_title": "Holiday quizzes",
+    "fetes_desc": "One game per holiday, to open on the right day: the advent calendar and the Halloween quiz."
   },
   "memory": {
     "title": "Chronological Memory",
@@ -2751,5 +2756,22 @@
     "sc_friends": "Friends",
     "sc_team": "Team",
     "sc_league": "League"
+  },
+  "halloween": {
+    "title": "Halloween quiz",
+    "desc": "Ten questions on the history of Halloween, on October 31st. Ten out of ten: Clio as a witch!",
+    "not_yet": "The Halloween quiz only opens on October 31st!",
+    "closed": "Opens on October 31st",
+    "best": "Best score: {best} / {total}",
+    "status": "Question {n} / {total} · score: {score}",
+    "right": "Correct!",
+    "wrong": "Not quite…",
+    "next": "Next question",
+    "finish": "See my score",
+    "result": "{score} / {total} correct answers",
+    "retry": "You need {total} / {total} to win Clio's witch costume. Try again as many times as you like!",
+    "perfect_won": "Perfect score! Clio won her witch costume and is already wearing it.",
+    "perfect_owned": "Perfect score! Clio already has her witch costume.",
+    "gift_won": "Witch costume won! Clio is already wearing it."
   }
 }

@@ -1421,11 +1421,14 @@
       "crises": "80年代のレザージャケット",
       "depuis-1991": "コネクテッドな装い",
       "noel": "サンタの衣装",
-      "fete": "パーティー衣装"
+      "fete": "パーティー衣装",
+      "sorciere": "魔女の衣装"
     },
     "shop_special": "パーティー衣装",
     "shop_special_owned": "アドベントカレンダーからの贈り物",
-    "shop_special_locked": "獲得方法：12月1日から{day}日までのアドベントの窓をすべて開ける"
+    "shop_special_locked": "獲得方法：12月1日から{day}日までのアドベントの窓をすべて開ける",
+    "shop_special_locked_halloween": "獲得方法：10月31日のハロウィンクイズで 10 / 10",
+    "shop_special_owned_halloween": "ハロウィンクイズからの贈り物"
   },
   "arcade": {
     "title": "ゲームルーム",
@@ -1921,7 +1924,9 @@
     "arcade_title": "アーケードゲーム",
     "arcade_desc": "腕前と反射神経で、スコアの更新を目指します。",
     "reflexion_title": "頭脳ゲーム",
-    "reflexion_desc": "タイマーなし。じっくり考えられます。"
+    "reflexion_desc": "タイマーなし。じっくり考えられます。",
+    "fetes_title": "行事クイズ",
+    "fetes_desc": "行事ごとにひとつのゲーム。その日にだけ開きます：アドベントカレンダーとハロウィンクイズ。"
   },
   "memory": {
     "title": "年代メモリー",
@@ -2399,5 +2404,22 @@
     "history_active_many": "{year}年：{n} の帝国・文明",
     "history_active_one": "{year}年：1つの帝国・文明",
     "history_entity_label": "帝国・文明"
+  },
+  "halloween": {
+    "title": "ハロウィンクイズ",
+    "desc": "10月31日に挑戦できる、ハロウィンの歴史についての10問。全問正解でクリオが魔女に！",
+    "not_yet": "ハロウィンクイズは10月31日にだけ開きます！",
+    "closed": "10月31日に開きます",
+    "best": "ベストスコア：{best} / {total}",
+    "status": "第{n}問 / {total} ・得点 {score}",
+    "right": "正解！",
+    "wrong": "おしい…",
+    "next": "次の問題",
+    "finish": "スコアを見る",
+    "result": "{score} / {total} 問正解",
+    "retry": "クリオの魔女の衣装をもらうには {total} / {total} が必要です。何度でも挑戦できます！",
+    "perfect_won": "全問正解！クリオは魔女の衣装を手に入れ、さっそく着ています。",
+    "perfect_owned": "全問正解！クリオはすでに魔女の衣装を持っています。",
+    "gift_won": "魔女の衣装を獲得！クリオがさっそく着ています。"
   }
 }

@@ -33,8 +33,8 @@
         renaissances: 'leonard', religion: 'fraise', absolus: 'roisoleil', lumieres: 'philosophe',
         revolution: 'phrygien', 'revolution-inachevee': 'hautdeforme', republique: 'belleepoque',
         'grande-guerre': 'adrian', 'entre-deux-guerres': 'anneesfolles', 'trente-glorieuses': 'spatiale', crises: 'perfecto', 'depuis-1991': 'connectee',
-        // Costumes de fête offerts par le calendrier de l'Avent (js/rewardsCore.js : specialCostumes).
-        noel: 'perenoel', fete: 'fete' };
+        // Costumes de fête offerts par le calendrier de l'Avent (js/rewardsCore.js : specialCostumes) : Père Noël, fêtard (Avent), sorcière (quiz d'Halloween).
+        noel: 'perenoel', fete: 'fete', sorciere: 'sorciere' };
 
     var uid = 0;
 
@@ -1004,6 +1004,31 @@
                     discoBall(100, 178, 10);
             },
             hat: function (id) { return partyHat(id); }
+        },
+        // Quiz d'Halloween — sorcière : robe violette à ourlet orange, croissant de lune et étoiles dorées, bottes noires,
+        // chapeau pointu à bande orange et boucle d'or (sans baguette ni balai : le visage et les pattes restent libres).
+        sorciere: {
+            side: {
+                edge: '#26133F',
+                legs: { front: ['#4B2A7B', '#26133F'], hind: ['#4B2A7B', '#26133F'] },
+                body: function () {
+                    return fill('#4B2A7B') + el('rect', { x: -64, y: 20, width: 128, height: 14, fill: '#F28C28' }) + line('M-64 20 H64', 2.5, '#26133F') +
+                        star(-34, -8, 6) + star(-6, 6, 5) + star(24, -14, 6) +
+                        el('path', { d: 'M38 -3 A8 8 0 1 0 38 13 A6 6 0 1 1 38 -3 Z', fill: '#F5C542' });
+                },
+                hat: function (id) { return '<g transform="translate(20 6) rotate(-14 100 60)">' + witchHat(id) + '</g>'; }
+            },
+            sleeve: ['#4B2A7B', '#26133F'],
+            paws: ['#2B1D3F', '#0E0A18'],
+            body: function (id) {
+                return shape(TUNIC, '#4B2A7B', '#26133F') +
+                    clipped(id + 'rb', TUNIC,
+                        line('M40 206 Q100 218 160 206', 15, '#26133F') + line('M40 206 Q100 218 160 206', 11, '#F28C28') +
+                        star(70, 170, 6) + star(128, 186, 5) + star(112, 160, 4) + star(76, 196, 4)) +
+                    el('path', { d: 'M80 167 A14 14 0 1 0 80 193 A11 11 0 1 1 80 167 Z', fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1.2 }) +
+                    el('path', { d: 'M76 146 L100 164 L124 146 L120 142 L100 154 L80 142 Z', fill: '#F28C28', stroke: '#8A4A0C', 'stroke-width': 1.8, 'stroke-linejoin': 'round' });
+            },
+            hat: function (id) { return witchHat(id); }
         }
     };
 
@@ -1026,6 +1051,16 @@
             el('path', { d: 'M80 56 L100 4 L122 56 Q101 62 80 56 Z', fill: 'none', stroke: '#9A1F63', 'stroke-width': 3, 'stroke-linejoin': 'round' }) +
             star(100, 5, 9) + el('circle', { cx: 90, cy: 30, r: 2.2, fill: '#FFFFFF' }) + el('circle', { cx: 108, cy: 24, r: 2, fill: '#FFFFFF' }) +
             el('circle', { cx: 110, cy: 44, r: 2.4, fill: '#7FE0FF' });
+    }
+
+    // Chapeau de sorcière, repère de la tête de face : cône qui se plie vers la droite, bande orange à boucle d'or, petit rebord, étoile.
+    function witchHat() {
+        return el('ellipse', { cx: 101, cy: 60, rx: 38, ry: 7, fill: '#2B1D3F', stroke: '#0E0A18', 'stroke-width': 3 }) +
+            el('path', { d: 'M76 56 C82 40 90 24 97 10 C103 -2 120 0 130 12 C118 8 112 18 116 34 C119 44 122 50 126 56 Q101 62 76 56 Z', fill: '#2B1D3F', stroke: '#0E0A18', 'stroke-width': 3, 'stroke-linejoin': 'round' }) +
+            el('path', { d: 'M78 47 Q101 53 124 47 L126 56 Q101 62 76 56 Z', fill: '#F28C28', stroke: '#8A4A0C', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }) +
+            el('rect', { x: 94, y: 47, width: 14, height: 11, rx: 2, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1.8 }) +
+            el('rect', { x: 98, y: 50.5, width: 6, height: 4.5, rx: 1, fill: '#2B1D3F' }) +
+            line('M92 18 Q90 34 86 44', 3, '#4B3A66') + star(104, 30, 5);
     }
 
     // Une boule à facettes miroir, de rayon r.

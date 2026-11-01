@@ -7,7 +7,7 @@ const { test, expect, visibleScreen } = require('./fixtures');
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
         markRecapShownThisWeek();
-        ['historiaxe_arcade_v1', 'historiaxe_lexicon_v1', 'historiaxe_lexgame_prefs_v1', 'historiaxe_arcade_difficulty_v1', 'historiaxe_eras_v1', 'historiaxe_wheel_v1', 'historiaxe_advent_v1'].forEach(k => localStorage.removeItem(k));
+        ['historiaxe_arcade_v1', 'historiaxe_lexicon_v1', 'historiaxe_lexgame_prefs_v1', 'historiaxe_arcade_difficulty_v1', 'historiaxe_eras_v1', 'historiaxe_wheel_v1', 'historiaxe_advent_v1', 'historiaxe_halloween_v1'].forEach(k => localStorage.removeItem(k));
         localStorage.setItem('historiaxe_path_v1', JSON.stringify({ levels: {}, skipped: [] }));
         showScreen('screen-categories');
         initCategories();
@@ -210,12 +210,12 @@ test('Space Invaders : une période, des cartes qui descendent, un tir sur un an
     await expect(page.locator('#invaders-over')).toBeVisible();
 });
 
-test('la salle de jeux : quatre sections, vingt jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
+test('la salle de jeux : cinq sections, vingt et un jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     await expect(page.locator('#screen-arcade h2')).toHaveText('Salle de jeux');
-    await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Jeux géographiques', 'Mini-jeux', "Jeux d'arcade", 'Jeux de réflexion']);
-    // Seize jeux d'origine, le quiz des pays, la carte « Villes du monde » et le Quiz des écritures (la section des jeux géographiques, en tête).
-    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(20);
+    await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Jeux géographiques', 'Mini-jeux', 'Quiz des fêtes', "Jeux d'arcade", 'Jeux de réflexion']);
+    // Seize jeux d'origine, le quiz des pays, la carte « Villes du monde », le Quiz des écritures (la section des jeux géographiques, en tête) et le Quiz d'Halloween.
+    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(21);
     // Les cartes du menu disent où l'on en est.
     await expect(page.locator('#arcade-best-wheel')).toContainText('Pas encore joué');
     await page.evaluate(() => {
@@ -641,6 +641,84 @@ test('Calendrier de l\'Avent : jouer toutes les cases offre le costume de Père 
     });
     expect(state.owned).toEqual(['costume-noel', 'costume-fete']);
     expect(state.equipped.costume).toBe('costume-fete');
+});
+
+test('Quiz des fêtes : une section à part avec le calendrier de l\'Avent et le quiz d\'Halloween, hors des mini-jeux', async ({ page }) => {
+    await page.locator('#btn-arcade').click();
+    const section = page.locator('section[aria-labelledby="games-h-fetes"]');
+    await expect(section.locator('h3')).toHaveText('Quiz des fêtes');
+    await expect(section.locator('.arcade-card')).toHaveCount(2);
+    await expect(section.locator('#arcade-card-halloween')).toBeVisible();
+    await expect(section.locator('#arcade-card-advent')).toBeVisible();
+    await expect(page.locator('section[aria-labelledby="games-h-mini"] #arcade-card-advent')).toHaveCount(0);
+});
+
+test('Quiz d\'Halloween : fermé tous les jours sauf le 31 octobre', async ({ page }) => {
+    for (const [month, day] of [[9, 30], [10, 1], [6, 4], [11, 25]]) {
+        await page.evaluate(([m, d]) => { halloweenNow = () => new Date(2026, m, d); showScreen('screen-arcade'); renderGamesHub(); }, [month, day]);
+        const card = page.locator('#arcade-card-halloween');
+        await expect(card).toHaveClass(/is-closed/);
+        await expect(page.locator('#arcade-best-halloween')).toHaveText('Ouvre le 31 octobre');
+        await card.click({ force: true });
+        expect(await visibleScreen(page)).toBe('screen-arcade');
+        await expect(page.locator('#app-toast')).toContainText('31 octobre');
+        await page.evaluate(() => openHalloween('screen-arcade'));
+        expect(await visibleScreen(page)).toBe('screen-arcade');
+    }
+    await page.evaluate(() => { halloweenNow = () => new Date(2026, 9, 31); renderGamesHub(); });
+    await expect(page.locator('#arcade-card-halloween')).not.toHaveClass(/is-closed/);
+    await page.locator('#arcade-card-halloween').click();
+    expect(await visibleScreen(page)).toBe('screen-halloween');
+});
+
+test('Quiz d\'Halloween : dix questions, un faux pas n\'offre rien, dix sur dix offre le costume de sorcière (parties illimitées)', async ({ page }) => {
+    await page.evaluate(() => { localStorage.removeItem('historiaxe_rewards_v1'); halloweenNow = () => new Date(2026, 9, 31); showScreen('screen-arcade'); renderGamesHub(); });
+    await expect(page.locator('#arcade-best-halloween')).toHaveText('Pas encore joué');
+    await page.locator('#arcade-card-halloween').click();
+    expect(await visibleScreen(page)).toBe('screen-halloween');
+    await expect(page.locator('#halloween-status')).toContainText('Question 1 / 10');
+    await expect(page.locator('#halloween-options .quiz-option')).toHaveCount(4);
+    const play = async (wrongAt) => {
+        for (let i = 0; i < 10; i++) {
+            const answer = await page.evaluate(() => halloweenGame.questions[halloweenGame.index].answer);
+            const wrong = wrongAt.includes(i);
+            await page.locator(`#halloween-options .quiz-option[data-choice="${wrong ? (answer + 1) % 4 : answer}"]`).click();
+            await expect(page.locator('#halloween-feedback-title')).toHaveText(wrong ? 'Pas tout à fait…' : 'Juste !');
+            await expect(page.locator('#halloween-options .quiz-option.correct')).toHaveCount(1);
+            await expect(page.locator('#halloween-options .quiz-option.wrong')).toHaveCount(wrong ? 1 : 0);
+            await expect(page.locator('#halloween-feedback-text')).not.toBeEmpty();
+            await page.locator('#halloween-next').click();
+        }
+    };
+    // Neuf sur dix : pas de costume, on peut recommencer tout de suite.
+    await play([4]);
+    await expect(page.locator('#halloween-over-title')).toHaveText('9 / 10 bonnes réponses');
+    await expect(page.locator('#halloween-over-text')).toContainText('Recommencez autant de fois');
+    expect((await page.evaluate(() => rewardsState())).owned).toEqual([]);
+    // Dix sur dix à la deuxième partie : le costume, porté tout de suite.
+    await page.locator('#halloween-over .btn').click();
+    await expect(page.locator('#halloween-status')).toContainText('Question 1 / 10');
+    await play([]);
+    await expect(page.locator('#halloween-over-title')).toHaveText('10 / 10 bonnes réponses');
+    await expect(page.locator('#halloween-over-text')).toContainText('costume de sorcière');
+    await expect(page.locator('#app-toast')).toContainText('sorcière');
+    let state = await page.evaluate(() => rewardsState());
+    expect(state.owned).toEqual(['costume-sorciere']);
+    expect(state.equipped.costume).toBe('costume-sorciere');
+    expect(await page.evaluate(() => halloweenProgress())).toEqual({ best: 10, plays: 2 });
+    // Une troisième partie parfaite n'ajoute rien.
+    await page.locator('#halloween-over .btn').click();
+    await play([]);
+    await expect(page.locator('#halloween-over-text')).toContainText('déjà');
+    expect((await page.evaluate(() => rewardsState())).owned).toEqual(['costume-sorciere']);
+    // Retour à la salle de jeux : le meilleur score ; la boutique range le costume avec les costumes de fête.
+    await page.locator('#screen-halloween .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-arcade');
+    await expect(page.locator('#arcade-best-halloween')).toHaveText('Meilleur score : 10 / 10');
+    await page.evaluate(() => openShop('screen-arcade'));
+    await expect(page.locator('#shop-clio-caption')).toContainText('Costume de sorcière');
+    await expect(page.locator('.shop-item[data-item="costume-sorciere"]')).toHaveClass(/is-owned/);
+    await expect(page.locator('#shop-clio-avatar svg.clio-art')).toHaveAttribute('data-costume', 'sorciere');
 });
 
 test('Casse-briques : cinq briques, la balle part au lancer, la plus ancienne se casse, une autre coûte une vie', async ({ page }) => {

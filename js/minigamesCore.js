@@ -1,7 +1,7 @@
 // =========================================================================
-// === LES MINI-JEUX DU COURS — RÈGLES : SIÈCLES EN CHIFFRES ROMAINS, CALENDRIER DE L'AVENT HISTORIQUE ===
+// === LES MINI-JEUX DU COURS — RÈGLES : SIÈCLES EN CHIFFRES ROMAINS, CALENDRIER DE L'AVENT HISTORIQUE, QUIZ D'HALLOWEEN ===
 // =========================================================================
-// Deux mini-jeux, états purs sans DOM (les écrans sont dans js/app/minigames.js). Testé dans tests/minigamesCore.test.js.
+// Trois mini-jeux, états purs sans DOM (les écrans sont dans js/app/minigames.js). Testé dans tests/minigamesCore.test.js.
 //
 //  - SIÈCLES EN CHIFFRES ROMAINS : dix questions de quatre sortes. Lire un chiffre romain (XIX = 19), dire les années d'un siècle
 //    (XVIIIe siècle = 1701 à 1800, pas 1700 à 1799), dire le siècle d'une année (1900 est du XIXe, 2000 du XXe, 44 av. J.-C. du
@@ -9,11 +9,13 @@
 //  - CALENDRIER DE L'AVENT HISTORIQUE : une case par jour de décembre (js/adventContent.js), un événement arrivé ce jour-là,
 //    une question d'année à quatre choix. Le calendrier ne s'ouvre qu'en décembre, une case à partir de son jour (on rattrape les
 //    cases passées, jamais les futures). Cadeaux : les costumes de Clio « Père Noël » (cases 1 à 25 ouvertes) et « fêtard » (1 à 31).
+//  - QUIZ D'HALLOWEEN (js/halloweenContent.js) : dix questions à choix multiple sur l'histoire de la fête, ouvert le 31 octobre seulement,
+//    autant de parties qu'on veut ; dix bonnes réponses sur dix offrent le costume de sorcière de Clio.
 
 (function (root, factory) {
-    if (typeof module === 'object' && module.exports) module.exports = factory(require('./arcadeCore.js'), require('./adventContent.js'));
-    else root.MiniGamesCore = factory(root.ArcadeCore, root.AdventContent);
-}(typeof self !== 'undefined' ? self : this, function (Arcade, Advent) {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./arcadeCore.js'), require('./adventContent.js'), require('./halloweenContent.js'));
+    else root.MiniGamesCore = factory(root.ArcadeCore, root.AdventContent, root.HalloweenContent);
+}(typeof self !== 'undefined' ? self : this, function (Arcade, Advent, Halloween) {
     'use strict';
 
     var shuffle = Arcade.shuffle;
@@ -301,7 +303,67 @@
         return { opened: opened, right: right };
     }
 
+    // --- Quiz d'Halloween -------------------------------------------------------------------------------------
+    // Dix questions à choix multiple (js/halloweenContent.js), ouvertes le 31 octobre seulement, autant de fois qu'on veut. Dix bonnes
+    // réponses sur dix offrent le costume de sorcière de Clio.
+    var HALLOWEEN_MONTH = 9; // octobre pour Date#getMonth
+    var HALLOWEEN_DAY = 31;
+    var HALLOWEEN_GIFT = { id: 'sorciere', costume: 'costume-sorciere', icon: '🧙‍♀️' };
+
+    function halloweenOpen(now) {
+        return now.getMonth() === HALLOWEEN_MONTH && now.getDate() === HALLOWEEN_DAY;
+    }
+
+    // Une partie : les dix questions dans un ordre mêlé, et leurs quatre propositions mêlées aussi (la bonne n'est jamais à la même place).
+    function createHalloween(rng) {
+        var random = rng || Math.random;
+        var questions = shuffle(Halloween.QUESTIONS, random).map(function (q) {
+            var options = shuffle(q.options.map(function (text, i) { return { text: text, right: i === q.answer }; }), random);
+            return { text: q.q, explain: q.explain, options: options.map(function (o) { return o.text; }), answer: options.map(function (o) { return o.right; }).indexOf(true) };
+        });
+        return { questions: questions, index: 0, score: 0, resolved: null, over: false };
+    }
+
+    function halloweenQuestion(state) { return state.questions[state.index] || null; }
+
+    // `choice` : l'indice de la proposition. Renvoie ['right'] ou ['wrong'] (rien si la réponse n'est pas recevable).
+    function halloweenAnswer(state, choice) {
+        var q = halloweenQuestion(state);
+        if (state.over || !q || state.resolved || !(choice >= 0 && choice < q.options.length)) return [];
+        var right = choice === q.answer;
+        state.resolved = right ? 'right' : 'wrong';
+        if (right) state.score += 1;
+        return [state.resolved];
+    }
+
+    function halloweenNext(state) {
+        if (state.over || !state.resolved) return [];
+        state.index += 1;
+        state.resolved = null;
+        if (state.index >= state.questions.length) { state.over = true; return ['done']; }
+        return ['next'];
+    }
+
+    // Dix sur dix : la seule façon de gagner le costume.
+    function halloweenPerfect(state) { return state.over && state.score === state.questions.length; }
+
+    // Progression : { best (meilleur score, de 0 à 10), plays (parties terminées) }, tolérante à un stockage altéré.
+    function normalizeHalloween(raw) {
+        var total = Halloween.QUESTIONS.length;
+        var int = function (v) { return typeof v === 'number' && isFinite(v) && v > 0 ? Math.floor(v) : 0; };
+        var src = raw && typeof raw === 'object' ? raw : {};
+        return { best: Math.min(total, int(src.best)), plays: int(src.plays) };
+    }
+
+    function halloweenRecord(progress, score) {
+        var p = normalizeHalloween(progress);
+        return { best: Math.max(p.best, normalizeHalloween({ best: score }).best), plays: p.plays + 1 };
+    }
+
     return {
+        HALLOWEEN_TOTAL: Halloween.QUESTIONS.length, HALLOWEEN_GIFT: HALLOWEEN_GIFT, halloweenOpen: halloweenOpen,
+        createHalloween: createHalloween, halloweenQuestion: halloweenQuestion, halloweenAnswer: halloweenAnswer,
+        halloweenNext: halloweenNext, halloweenPerfect: halloweenPerfect, normalizeHalloween: normalizeHalloween, halloweenRecord: halloweenRecord,
         toRoman: toRoman, fromRoman: fromRoman, centuryOf: centuryOf, centuryName: centuryName, centurySpan: centurySpan, centuryRank: centuryRank,
         ROMAN_PLAN: ROMAN_PLAN, createRoman: createRoman, romanQuestion: romanQuestion, romanAnswer: romanAnswer, romanTap: romanTap, romanNext: romanNext,
         ADVENT_DAYS: ADVENT_DAYS, ADVENT_CATCH_UP: ADVENT_CATCH_UP, ADVENT_GIFTS: ADVENT_GIFTS,

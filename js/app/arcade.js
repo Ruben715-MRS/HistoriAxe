@@ -250,6 +250,13 @@ function renderGamesHub() {
     const advent = MiniGamesCore.adventCounts(adventProgress(), adventYear());
     document.getElementById('arcade-best-advent').textContent = adventClosed ? t('arcade.advent_closed') : advent.opened > 0
         ? t('arcade.advent_progress', { opened: advent.opened, total: MiniGamesCore.ADVENT_DAYS, right: advent.right }) : t('arcade.no_best');
+    // Le quiz d'Halloween : fermé sauf le 31 octobre ; ouvert, le meilleur score.
+    const halloweenClosed = !halloweenIsOpen();
+    const halloweenCard = document.getElementById('arcade-card-halloween');
+    if (halloweenCard) { halloweenCard.classList.toggle('is-closed', halloweenClosed); halloweenCard.setAttribute('aria-disabled', halloweenClosed ? 'true' : 'false'); }
+    const halloween = halloweenProgress();
+    document.getElementById('arcade-best-halloween').textContent = halloweenClosed ? t('halloween.closed') : halloween.plays > 0
+        ? t('halloween.best', { best: halloween.best, total: MiniGamesCore.HALLOWEEN_TOTAL }) : t('arcade.no_best');
     const eras = erasProgress();
     document.getElementById('arcade-best-eras').textContent = eras
         ? t('arcade.stars_best', { stars: '★'.repeat(eras.stars) + '☆'.repeat(EraConverter.MAX_STARS - eras.stars) }) : t('arcade.no_best');

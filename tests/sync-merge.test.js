@@ -119,3 +119,11 @@ test('Avent : la progression est synchronisée, les cases ouvertes sur deux appa
     assert.deepEqual(merged[2025], { 24: true });
     assert.deepEqual(mergeSyncableStates(phone, { [ADVENT_KEY]: merged })[ADVENT_KEY], merged, 'refusionner ne change rien');
 });
+
+test('Halloween : le meilleur score est synchronisé, et le plus haut des deux appareils l\'emporte', () => {
+    const { HALLOWEEN_KEY } = require('../js/storage.js');
+    assert.match(storageSource, /const SYNC_KEYS = \[[^\]]*HALLOWEEN_KEY/);
+    assert.match(storageSource, /removeItem\(HALLOWEEN_KEY\)/);
+    const merged = mergeSyncableStates({ [HALLOWEEN_KEY]: { best: 6, plays: 2 } }, { [HALLOWEEN_KEY]: { best: 9, plays: 1 } })[HALLOWEEN_KEY];
+    assert.deepEqual(merged, { best: 9, plays: 2 });
+});

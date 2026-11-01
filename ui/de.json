@@ -1421,11 +1421,14 @@
       "crises": "Lederjacke der 80er",
       "depuis-1991": "Vernetztes Outfit",
       "noel": "Weihnachtsmann-Kostüm",
-      "fete": "Partyoutfit"
+      "fete": "Partyoutfit",
+      "sorciere": "Hexenkostüm"
     },
     "shop_special": "Festkostüme",
     "shop_special_owned": "Geschenk des Adventskalenders",
-    "shop_special_locked": "Zu gewinnen: alle Adventstürchen vom 1. bis zum {day}. Dezember öffnen"
+    "shop_special_locked": "Zu gewinnen: alle Adventstürchen vom 1. bis zum {day}. Dezember öffnen",
+    "shop_special_locked_halloween": "Zu gewinnen: 10 / 10 beim Halloween-Quiz, am 31. Oktober",
+    "shop_special_owned_halloween": "Geschenk des Halloween-Quiz"
   },
   "arcade": {
     "title": "Spielhalle",
@@ -1921,7 +1924,9 @@
     "arcade_title": "Arcade-Spiele",
     "arcade_desc": "Geschick und Reflexe, mit einer Punktzahl zum Übertreffen.",
     "reflexion_title": "Denkspiele",
-    "reflexion_desc": "Ohne Zeitlimit: Nimm dir Zeit zum Nachdenken."
+    "reflexion_desc": "Ohne Zeitlimit: Nimm dir Zeit zum Nachdenken.",
+    "fetes_title": "Feiertags-Quiz",
+    "fetes_desc": "Ein Spiel pro Fest, am richtigen Tag zu öffnen: der Adventskalender und das Halloween-Quiz."
   },
   "memory": {
     "title": "Chronologisches Memory",
@@ -2399,5 +2404,22 @@
     "history_active_many": "Im Jahr {year}: {n} Reiche oder Zivilisationen",
     "history_active_one": "Im Jahr {year}: ein Reich oder eine Zivilisation",
     "history_entity_label": "Reich oder Zivilisation"
+  },
+  "halloween": {
+    "title": "Halloween-Quiz",
+    "desc": "Zehn Fragen zur Geschichte von Halloween, am 31. Oktober. Zehn von zehn: Clio als Hexe!",
+    "not_yet": "Das Halloween-Quiz öffnet nur am 31. Oktober!",
+    "closed": "Öffnet am 31. Oktober",
+    "best": "Bestes Ergebnis: {best} / {total}",
+    "status": "Frage {n} / {total} · Punkte: {score}",
+    "right": "Richtig!",
+    "wrong": "Nicht ganz…",
+    "next": "Nächste Frage",
+    "finish": "Mein Ergebnis ansehen",
+    "result": "{score} / {total} richtige Antworten",
+    "retry": "Du brauchst {total} / {total}, um Clios Hexenkostüm zu gewinnen. Versuche es so oft du willst!",
+    "perfect_won": "Fehlerfrei! Clio hat ihr Hexenkostüm gewonnen und trägt es schon.",
+    "perfect_owned": "Fehlerfrei! Clio hat ihr Hexenkostüm schon.",
+    "gift_won": "Hexenkostüm gewonnen! Clio trägt es schon."
   }
 }
