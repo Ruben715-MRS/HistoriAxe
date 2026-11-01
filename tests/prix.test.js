@@ -65,7 +65,11 @@ test('les autres prix sont eux aussi datés de l\'année de la cérémonie', () 
         ['thm_festivals', 'fes_03', 1955], // première Palme d'or (Marty)
         ['thm_festivals', 'fes_68', 2020], // César de J'accuse et sortie d'Adèle Haenel
         ['thm_litteraires', 'plit_10', 1984], // Goncourt de L'Amant
-        ['thm_litteraires', 'plit_34', 2016], // Booker de Paul Beatty
+        ['thm_litteraires_en', 'plit_34', 2016], // Booker de Paul Beatty
+        ['thm_litteraires_en', 'plit_81', 2005], // Kadaré, premier Booker international
+        ['thm_litteraires_es', 'pesp_05', 1988], // María Zambrano, première lauréate du Cervantès
+        ['thm_litteraires_es', 'pesp_22', 2021], // Planeta de Carmen Mola
+        ['thm_litteraires_es', 'pesp_29', 1999], // Rómulo Gallegos des Détectives sauvages
         ['thm_sciences_prix', 'psc_13', 2014], // première femme médaillée Fields
         ['thm_ballon_dor', 'spo_25', 2020], // Ballon d'or non décerné
         ['thm_musique_prix', 'mus_04', 1984], // Thriller, huit Grammy (films et disques de 1983)
