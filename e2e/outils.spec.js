@@ -1298,6 +1298,16 @@ test('atlas des écritures : la recherche par écriture, langue ou pays donne la
     await page.waitForFunction(() => typeof writingData !== 'undefined' && writingData !== null);
     await expect(page.locator('#tool-writing-fiche')).toContainText('Touchez un pays coloré');
     await expect(page.locator('#tool-writing-legend li')).toHaveCount(6);
+    // le bouton « ? » explique les six types, avec des exemples qu'on peut toucher
+    await expect(page.locator('#tool-writing-types')).toBeHidden();
+    await page.locator('#tool-writing-help').click();
+    await expect(page.locator('#tool-writing-help')).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#tool-writing-types .tool-writing-type')).toHaveCount(6);
+    await expect(page.locator('#tool-writing-types')).toContainText('Seules les consonnes sont écrites');
+    await page.locator('#tool-writing-types .tool-writing-example', { hasText: 'Alphabet hébraïque' }).click();
+    await expect(page.locator('#tool-writing-fiche .tool-countries-name')).toHaveText('Alphabet hébraïque');
+    await page.locator('#tool-writing-help').click();
+    await expect(page.locator('#tool-writing-types')).toBeHidden();
     // par langue : « russe » trouve le cyrillique
     await page.locator('#tool-writing-input').fill('russe');
     await page.locator('.tool-writing-hit', { hasText: 'Alphabet cyrillique' }).click();

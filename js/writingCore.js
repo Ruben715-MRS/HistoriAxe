@@ -24,12 +24,18 @@
 
     // Les types d'écriture, du plus fréquent au plus rare ; `note` dit en une phrase ce qu'un signe représente.
     var TYPES = [
-        { id: 'Alphabet', color: '#2f7bd0', note: 'chaque son, consonne ou voyelle, a sa lettre' },
-        { id: 'Abjad', color: '#d98a1f', note: 'on n\'écrit que les consonnes ; le lecteur devine les voyelles' },
-        { id: 'Abugida', color: '#2a9d6a', note: 'chaque signe est une consonne, avec une voyelle de base que des marques modifient' },
-        { id: 'Syllabaire', color: '#c04a8c', note: 'chaque signe est une syllabe' },
-        { id: 'Logogrammes', color: '#d0463c', note: 'chaque signe est un mot, ou un morceau de mot' },
-        { id: 'Mixte', color: '#7a5cc9', note: 'plusieurs sortes de signes dans un même texte' }
+        { id: 'Alphabet', color: '#2f7bd0', note: 'chaque son, consonne ou voyelle, a sa lettre',
+          about: 'Chaque son élémentaire, consonne comme voyelle, a sa propre lettre : on lit en les mettant bout à bout. Le grec a été le premier à noter aussi les voyelles ; le latin et le cyrillique en descendent.' },
+        { id: 'Abjad', color: '#d98a1f', note: 'on n\'écrit que les consonnes ; le lecteur devine les voyelles',
+          about: 'Seules les consonnes sont écrites ; le lecteur retrouve les voyelles grâce à la langue et au contexte (des signes facultatifs les précisent dans les textes sacrés ou pour les enfants). C\'est le cas de l\'arabe et de l\'hébreu, qui s\'écrivent de droite à gauche. Le mot vient des premières lettres de l\'alphabet arabe : alif, ba, jim, dal.' },
+        { id: 'Abugida', color: '#2a9d6a', note: 'chaque signe est une consonne, avec une voyelle de base que des marques modifient',
+          about: 'Chaque signe note une consonne suivie d\'une voyelle de base (souvent « a ») ; pour une autre voyelle, on ajoute une marque au-dessus, au-dessous ou à côté de la consonne. C\'est le principe de la plupart des écritures de l\'Inde et de l\'Asie du Sud-Est, et de l\'éthiopien.' },
+        { id: 'Syllabaire', color: '#c04a8c', note: 'chaque signe est une syllabe',
+          about: 'Chaque signe note une syllabe entière (« ka », « mi »), sans lien visible entre « ka » et « ki ». Il faut apprendre autant de signes qu\'il y a de syllabes : une centaine tout au plus pour le cherokee ou les kana japonais.' },
+        { id: 'Logogrammes', color: '#d0463c', note: 'chaque signe est un mot, ou un morceau de mot',
+          about: 'Chaque signe représente un mot, ou un morceau de mot qui a un sens, et non un son : on peut le lire dans des langues différentes. Les caractères chinois en sont l\'exemple vivant ; il en faut des milliers pour lire couramment.' },
+        { id: 'Mixte', color: '#7a5cc9', note: 'plusieurs sortes de signes dans un même texte',
+          about: 'Plusieurs principes se mêlent dans un même texte : le japonais associe des caractères chinois (le sens) à deux syllabaires (la grammaire, les mots étrangers) ; les hiéroglyphes et le cunéiforme mêlent des signes de mots, de syllabes et de sens.' }
     ];
 
     function typeOf(script) {

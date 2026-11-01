@@ -114,6 +114,13 @@ test('l\'aire est cohérente avec le point : un lieu connu est dans l\'aire de l
     assert.ok(inside('phenicien', 10.3, 36.85), 'Carthage');
 });
 
+test('chaque type d\'écriture s\'explique (le bouton « ? » de la légende), avec de quoi donner des exemples', () => {
+    W.TYPES.forEach(type => {
+        assert.ok(type.about && type.about.length > 100, type.id + ' : explication');
+        assert.ok(S.filter(s => s.type === type.id).length >= 1, type.id + ' : au moins une écriture en exemple');
+    });
+});
+
 test('les dates : « vers », avant J.-C., fourchette des écritures historiques', () => {
     assert.equal(W.periodText(get('latin')), 'vers 700 av. J.-C.');
     assert.equal(W.periodText(get('hangeul')), '1443');

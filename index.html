@@ -2308,7 +2308,12 @@
             </div>
             <p class="tool-msg" id="tool-writing-status" role="status"></p>
             <div id="tool-writing-map" class="tool-countries-map" role="application" aria-label="Carte du monde des écritures" data-i18n-attr="aria-label:tools.writing_map_label"></div>
-            <ul class="tool-writing-legend" id="tool-writing-legend" aria-label="Types d'écriture" data-i18n-attr="aria-label:tools.writing_legend_label"></ul>
+            <div class="tool-writing-legend-row">
+                <ul class="tool-writing-legend" id="tool-writing-legend" aria-label="Types d'écriture" data-i18n-attr="aria-label:tools.writing_legend_label"></ul>
+                <button type="button" class="tool-writing-help" id="tool-writing-help" aria-expanded="false" aria-controls="tool-writing-types"
+                    aria-label="Que sont ces types d'écriture ?" data-i18n-attr="aria-label:tools.writing_types_help" onclick="toolWritingToggleTypes()">?</button>
+            </div>
+            <div class="tool-result tool-writing-types hidden" id="tool-writing-types" role="region" aria-label="Les types d'écriture" data-i18n-attr="aria-label:tools.writing_types_title"></div>
             <p class="tool-small tool-countries-credit" data-i18n="tools.writing_credit"></p>
             <div class="tool-result tool-countries-fiche" id="tool-writing-fiche" role="region" aria-live="polite" aria-label="Fiche de l'écriture" data-i18n-attr="aria-label:tools.writing_fiche_label"></div>
         </div>

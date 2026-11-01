@@ -79,6 +79,51 @@ function toolWritingRenderLegend() {
     });
 }
 
+// Le bouton « ? » de la légende : ce que sont les six types, chacun avec quelques écritures de l'Atlas en exemple.
+function toolWritingToggleTypes() {
+    const panel = document.getElementById('tool-writing-types');
+    const button = document.getElementById('tool-writing-help');
+    const open = panel.classList.contains('hidden');
+    if (open && !panel.firstChild && writingData) toolWritingRenderTypes();
+    panel.classList.toggle('hidden', !open);
+    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function toolWritingRenderTypes() {
+    const panel = document.getElementById('tool-writing-types');
+    WritingCore.TYPES.forEach(type => {
+        const block = document.createElement('div');
+        block.className = 'tool-writing-type';
+        const title = document.createElement('h4');
+        title.className = 'tool-h';
+        const dot = document.createElement('span');
+        dot.className = 'tool-history-dot';
+        dot.style.background = type.color;
+        dot.setAttribute('aria-hidden', 'true');
+        title.append(dot, document.createTextNode(' ' + type.id));
+        const about = document.createElement('p');
+        about.className = 'tool-small';
+        about.textContent = type.about;
+        block.append(title, about);
+        // Des exemples qu'on peut toucher : les écritures actuelles les plus anciennes du type, puis les autres.
+        const examples = writingData.scripts.filter(s => s.type === type.id).sort((a, b) => (a.status === b.status ? a.from - b.from : a.status === 'Actif' ? -1 : 1)).slice(0, 4);
+        const list = document.createElement('p');
+        list.className = 'tool-small tool-writing-examples';
+        list.append(document.createTextNode(t('tools.writing_examples') + ' '));
+        examples.forEach((script, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tool-writing-example';
+            btn.textContent = script.name;
+            btn.onclick = () => toolWritingSelect(script.id);
+            if (i) list.append(document.createTextNode(', '));
+            list.appendChild(btn);
+        });
+        block.appendChild(list);
+        panel.appendChild(block);
+    });
+}
+
 function toolWritingRenderSelect() {
     const select = document.getElementById('tool-writing-select');
     if (select.options.length > 1) return;

@@ -15236,11 +15236,54 @@ body[data-view-profile="religieux"] .league-btn {
     opacity: 0.8;
 }
 
+.tool-writing-legend-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.tool-writing-help {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border-soft);
+    background: var(--surface-2);
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.tool-writing-help[aria-expanded="true"] {
+    border-color: var(--text-dark);
+    box-shadow: var(--card-shadow);
+}
+
+.tool-writing-type {
+    margin-bottom: 10px;
+}
+
+.tool-writing-type .tool-h {
+    margin: 0 0 2px;
+}
+
+.tool-writing-example {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
 .tool-writing-legend {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 14px;
-    margin: 8px 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
     font-size: 14px;
