@@ -117,5 +117,5 @@ test('Avent : la progression est synchronisée, les cases ouvertes sur deux appa
     const merged = mergeSyncableStates(phone, tablet)[ADVENT_KEY];
     assert.deepEqual(merged[2026], { 1: true, 2: true, 3: false, 5: true });
     assert.deepEqual(merged[2025], { 24: true });
-    assert.deepEqual(mergeSyncableStates(phone, merged)[ADVENT_KEY], merged, 'stable');
+    assert.deepEqual(mergeSyncableStates(phone, { [ADVENT_KEY]: merged })[ADVENT_KEY], merged, 'refusionner ne change rien');
 });
