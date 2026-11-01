@@ -299,8 +299,11 @@ function toolWritingSelect(id, how) {
     document.getElementById('tool-writing-select').value = id;
     writingShowOnMap(script, true);
     toolWritingRenderFiche(script);
+    // On montre la CARTE, pas la fiche : la fiche est longue (texte, faits, événements), et la faire défiler dans l'écran chasserait la carte,
+    // où l'on vient de voir l'aire de l'écriture. Elle est dessous ; on descend quand on veut la lire. (Un choix fait dans la recherche ou le menu,
+    // au-dessus de la carte, ramène la carte à l'écran ; un toucher sur la carte ne bouge rien.)
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById('tool-writing-fiche').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    document.getElementById('tool-writing-map').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
 }
 
 function writingRow(dl, labelKey, value, note) {

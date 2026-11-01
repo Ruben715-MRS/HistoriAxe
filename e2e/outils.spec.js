@@ -1313,6 +1313,9 @@ test('atlas des écritures : la recherche par écriture, langue ou pays donne la
     await page.locator('.tool-writing-hit', { hasText: 'Alphabet cyrillique' }).click();
     const fiche = page.locator('#tool-writing-fiche');
     await expect(fiche.locator('.tool-countries-name')).toHaveText('Alphabet cyrillique');
+    // la carte reste à l'écran (la fiche est dessous, on descend pour la lire)
+    await expect(page.locator('#tool-writing-map')).toBeInViewport();
+    await expect(page.locator('#tool-writing-fiche')).not.toBeInViewport({ ratio: 0.5 });
     await expect(fiche.locator('.tool-countries-badge')).toContainText('Alphabet · vers 890 · Actif');
     await expect(fiche.locator('.tool-writing-sample')).toContainText('Все люди рождаются свободными');
     await expect(fiche.locator('.tool-writing-sample')).toHaveAttribute('lang', 'ru');
