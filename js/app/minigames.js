@@ -386,7 +386,7 @@ function adventHomeCard() {
 // =====================================================================================================
 // === QUIZ DES FÊTES : L'ÉCRAN QUI RÉUNIT LES JEUX DE FÊTE (POISSON D'AVRIL, HALLOWEEN, AVENT) ===
 // =====================================================================================================
-// Un mini-jeu de la salle de jeux, qui ne se joue pas lui-même : il propose les jeux de fête, chacun à ouvrir son jour (du 25 janvier au 19 février, le 1er avril, le
+// Un mini-jeu de la salle de jeux, qui ne se joue pas lui-même : il propose les jeux de fête, chacun à ouvrir son jour (du 21 janvier au 6 mars, le 1er avril, le
 // 31 octobre, en décembre). Ils sont classés de la fête la plus proche à la plus lointaine, avec « Prochaine fête : … dans N jours » en tête ; leur
 // carte se grise hors de leur jour. Les jeux reviennent ici (`gamesBackTo('screen-fetes')`).
 let fetesReturn = 'screen-arcade';
@@ -428,7 +428,7 @@ function fetesCardState(id, closed, best) {
 
 function renderFetes() {
     document.getElementById('fetes-next').textContent = fetesNextText();
-    // Nouvel An chinois : fermé hors du 25 janvier au 19 février ; ouvert, le meilleur score.
+    // Nouvel An chinois : fermé hors du 21 janvier au 6 mars ; ouvert, le meilleur score.
     const chinese = chinesenewyearProgress();
     fetesCardState('chinesenewyear', !chinesenewyearIsOpen(), !chinesenewyearIsOpen() ? t('chinesenewyear.closed')
         : chinese.plays > 0 ? t('chinesenewyear.best', { best: chinese.best, total: MiniGamesCore.CNY_TOTAL }) : t('arcade.no_best'));

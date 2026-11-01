@@ -681,10 +681,10 @@ test('Quiz des fêtes : le premier mini-jeu, avant la roue des fêtes, qui propo
         await expect(page.locator('#fetes-next')).toHaveText(text);
         expect((await page.locator('#fetes-menu .arcade-card').first().evaluate(c => c.dataset.fete))).toBe(first);
     }
-    // Le 24 janvier : le Nouvel An chinois s'ouvre demain ; le 25, « En ce moment » (fête de plusieurs jours).
-    await page.evaluate(() => { const day = () => new Date(2026, 0, 24); fetesNow = day; chinesenewyearNow = day; renderFetes(); });
+    // Le 20 janvier : le Nouvel An chinois s'ouvre demain ; le 21, « En ce moment » (fête de plusieurs jours).
+    await page.evaluate(() => { const day = () => new Date(2026, 0, 20); fetesNow = day; chinesenewyearNow = day; renderFetes(); });
     await expect(page.locator('#fetes-next')).toHaveText('Prochaine fête : Nouvel An chinois, demain !');
-    await page.evaluate(() => { const day = () => new Date(2026, 0, 25); fetesNow = day; chinesenewyearNow = day; renderFetes(); });
+    await page.evaluate(() => { const day = () => new Date(2026, 0, 21); fetesNow = day; chinesenewyearNow = day; renderFetes(); });
     await expect(page.locator('#fetes-next')).toHaveText('En ce moment : Nouvel An chinois !');
     expect((await page.locator('#fetes-menu .arcade-card').first().evaluate(c => c.dataset.fete))).toBe('chinesenewyear');
     // En décembre, l'Avent est ouvert tout le mois : « En ce moment ».
@@ -774,19 +774,19 @@ test('Poisson d\'avril : trois sortes de défis, une erreur n\'offre rien, dix s
     await expect(page.locator('#shop-clio-avatar svg.clio-art')).toHaveAttribute('data-costume', 'bouffon');
 });
 
-test('Nouvel An chinois : fermé tous les jours sauf du 25 janvier au 19 février', async ({ page }) => {
-    for (const [month, day] of [[0, 24], [1, 20], [3, 1], [9, 31], [11, 25]]) {
+test('Nouvel An chinois : fermé tous les jours sauf du 21 janvier au 6 mars', async ({ page }) => {
+    for (const [month, day] of [[0, 20], [2, 7], [3, 1], [9, 31], [11, 25]]) {
         await page.evaluate(([m, d]) => { chinesenewyearNow = () => new Date(2026, m, d); showScreen('screen-fetes'); renderFetes(); }, [month, day]);
         const card = page.locator('#arcade-card-chinesenewyear');
         await expect(card).toHaveClass(/is-closed/);
-        await expect(page.locator('#arcade-best-chinesenewyear')).toHaveText('Ouvre du 25 janvier au 19 février');
+        await expect(page.locator('#arcade-best-chinesenewyear')).toHaveText('Ouvre du 21 janvier au 6 mars');
         await card.click({ force: true });
         expect(await visibleScreen(page)).toBe('screen-fetes');
-        await expect(page.locator('#app-toast')).toContainText('25 janvier au 19 février');
+        await expect(page.locator('#app-toast')).toContainText('21 janvier au 6 mars');
         await page.evaluate(() => openChineseNewYear('screen-fetes'));
         expect(await visibleScreen(page)).toBe('screen-fetes');
     }
-    for (const [month, day] of [[0, 25], [1, 10], [1, 19]]) {
+    for (const [month, day] of [[0, 21], [1, 10], [2, 6]]) {
         await page.evaluate(([m, d]) => { chinesenewyearNow = () => new Date(2026, m, d); renderFetes(); }, [month, day]);
         await expect(page.locator('#arcade-card-chinesenewyear')).not.toHaveClass(/is-closed/);
     }

@@ -603,9 +603,9 @@ Deux mini-jeux de plus, dont le contenu écrit à la main est **à relire par un
   « Prochaine fête : *Halloween*, dans 12 jours » (« demain ! », « Aujourd'hui », « En ce moment » pour l'Avent, ouvert tout décembre) ; la carte de la
   Salle de jeux affiche la même ligne. Le calcul (`MiniGamesCore.fetesOrder`, dates calendaires UTC : l'heure d'été ne décale rien) et la liste des fêtes
   (`FETES`) sont dans `js/minigamesCore.js`. Ajouter une fête = une ligne dans `FETES`, une carte `data-fete` dans `screen-fetes`, un jeu. **Les périodes ne se chevauchent jamais** (règle vérifiée par un test) : une seule fête est ouverte à la fois.
-  - **Nouvel An chinois : le défi des douze animaux** (`js/chineseNewYearContent.js`, `js/app/chinesenewyear.js`) — ouvert du **25 janvier au 19 février** (période
-    fixe : le Nouvel An lunaire tombe entre le 21 janvier et le 20 février ; les années où il précède le 25 janvier, la période commence pendant les quinze
-    jours de fête, et quand il tombe le 19 ou le 20 février, elle s'arrête avant la fête des Lanternes). Dix défis de **quatre sortes**, mêlés : **4 « vrai ou faux »**
+  - **Nouvel An chinois : le défi des douze animaux** (`js/chineseNewYearContent.js`, `js/app/chinesenewyear.js`) — ouvert du **21 janvier au 6 mars** (période
+    fixe qui couvre toujours la fête entière : le Nouvel An lunaire tombe entre le 21 janvier et le 20 février, et la fête des Lanternes, quinze jours plus tard, au plus tard le
+    6 mars ; un test le vérifie pour 2024-2040). Dix défis de **quatre sortes**, mêlés : **4 « vrai ou faux »**
     (traditions et idées reçues : enveloppes rouges, monstre Nian, grand ménage, le chat absent du zodiaque…), **2 questions à choix multiple** (course de l'Empereur de
     Jade, fête des Lanternes, raviolis du réveillon, 1912…), **2 « quel animal pour cette année ? » calculés** (l'année chinoise qui commence en 1984 : le cycle de douze
     ans, 2020 = Rat — `MiniGamesCore.zodiacAnimal`) et **2 classements** (l'ordre d'arrivée de quatre animaux à la course de la légende, tirés au hasard parmi les douze ;

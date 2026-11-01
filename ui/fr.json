@@ -1471,7 +1471,7 @@
     "shop_special_owned_halloween": "Offert par le quiz d'Halloween",
     "shop_special_locked_aprilfool": "À gagner : 10 / 10 au jeu du poisson d'avril, le 1er avril",
     "shop_special_owned_aprilfool": "Offert par le jeu du poisson d'avril",
-    "shop_special_locked_chinesenewyear": "À gagner : 10 / 10 au jeu du Nouvel An chinois, du 25 janvier au 19 février",
+    "shop_special_locked_chinesenewyear": "À gagner : 10 / 10 au jeu du Nouvel An chinois, du 21 janvier au 6 mars",
     "shop_special_owned_chinesenewyear": "Offert par le jeu du Nouvel An chinois"
   },
   "arcade": {
@@ -5163,9 +5163,9 @@
   },
   "chinesenewyear": {
     "title": "Nouvel An chinois : le défi des douze animaux",
-    "desc": "Dix défis sur la fête du Printemps : la légende des douze animaux, les traditions, le calendrier lunaire. Du 25 janvier au 19 février. Dix sur dix : Clio en tenue du Nouvel An !",
-    "not_yet": "Le jeu du Nouvel An chinois ne s'ouvre que du 25 janvier au 19 février !",
-    "closed": "Ouvre du 25 janvier au 19 février",
+    "desc": "Dix défis sur la fête du Printemps : la légende des douze animaux, les traditions, le calendrier lunaire. Du 21 janvier au 6 mars. Dix sur dix : Clio en tenue du Nouvel An !",
+    "not_yet": "Le jeu du Nouvel An chinois ne s'ouvre que du 21 janvier au 6 mars !",
+    "closed": "Ouvre du 21 janvier au 6 mars",
     "best": "Meilleur score : {best} / {total}",
     "retry": "Il faut {total} / {total} pour gagner la tenue du Nouvel An chinois de Clio. Recommencez autant de fois que vous voulez : les défis changent !",
     "perfect_won": "Sans faute ! Clio a gagné sa tenue du Nouvel An chinois et la porte déjà.",

@@ -464,7 +464,8 @@
     var APRILFOOL_TOTAL = APRILFOOL_PLAN.tf + APRILFOOL_PLAN.pick + APRILFOOL_PLAN.order;
 
     // --- Nouvel An chinois : le défi des douze animaux ---------------------------------------------------------------
-    // Ouvert du 25 janvier au 19 février (voir FETES). Dix défis : 4 « vrai ou faux », 2 questions à choix multiple, 2 « quel animal pour cette année ? »
+    // Ouvert du 21 janvier au 6 mars (voir FETES) : le Nouvel An chinois tombe entre le 21 janvier et le 20 février, et la fête des Lanternes, quinze jours plus tard,
+    // au plus tard le 6 mars — la fête entière est donc toujours couverte. Dix défis : 4 « vrai ou faux », 2 questions à choix multiple, 2 « quel animal pour cette année ? »
     // calculés au hasard, 2 « à classer » (l'ordre d'arrivée d'animaux à la course de l'Empereur de Jade, et les étapes de la fête). Dix sur dix offre la
     // tenue du Nouvel An chinois de Clio. Le moteur des défis (mixedAnswer, mixedTap, mixedNext, mixedPerfect) est celui du poisson d'avril.
     var CNY_PLAN = { tf: 4, pick: 2, zodiac: 2, order: 2 };
@@ -533,7 +534,7 @@
         { id: 'aprilfool', month: 3, day: 1, endMonth: 3, endDay: 1 },
         { id: 'halloween', month: 9, day: 31, endMonth: 9, endDay: 31 },
         { id: 'advent', month: 11, day: 1, endMonth: 11, endDay: 31 },
-        { id: 'chinesenewyear', month: 0, day: 25, endMonth: 1, endDay: 19 }
+        { id: 'chinesenewyear', month: 0, day: 21, endMonth: 2, endDay: 6 }
     ];
 
     // Dans combien de jours une fête s'ouvre : 0 si elle est ouverte aujourd'hui, sinon le nombre de jours jusqu'à sa prochaine ouverture (l'an prochain

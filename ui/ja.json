@@ -1433,7 +1433,7 @@
     "shop_special_owned_halloween": "ハロウィンクイズからの贈り物",
     "shop_special_locked_aprilfool": "獲得方法：4月1日のエイプリルフールのゲームで 10 / 10",
     "shop_special_owned_aprilfool": "エイプリルフールのゲームからの贈り物",
-    "shop_special_locked_chinesenewyear": "獲得方法：1月25日〜2月19日の春節のゲームで 10 / 10",
+    "shop_special_locked_chinesenewyear": "獲得方法：1月21日〜3月6日の春節のゲームで 10 / 10",
     "shop_special_owned_chinesenewyear": "春節のゲームからの贈り物"
   },
   "arcade": {
@@ -2468,9 +2468,9 @@
   },
   "chinesenewyear": {
     "title": "春節：十二支の動物チャレンジ",
-    "desc": "春節についての10問：十二支の動物の伝説、習慣、太陰暦。1月25日から2月19日まで。全問正解でクリオが春節の衣装に！",
-    "not_yet": "春節のゲームは1月25日から2月19日までだけ開きます！",
-    "closed": "1月25日〜2月19日に開きます",
+    "desc": "春節についての10問：十二支の動物の伝説、習慣、太陰暦。1月21日から3月6日まで。全問正解でクリオが春節の衣装に！",
+    "not_yet": "春節のゲームは1月21日から3月6日までだけ開きます！",
+    "closed": "1月21日〜3月6日に開きます",
     "best": "ベストスコア：{best} / {total}",
     "retry": "クリオの春節の衣装をもらうには {total} / {total} が必要です。何度でも挑戦できます。問題は毎回変わります！",
     "perfect_won": "全問正解！クリオは春節の衣装を手に入れ、さっそく着ています。",

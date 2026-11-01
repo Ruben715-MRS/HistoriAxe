@@ -452,16 +452,16 @@ test('Poisson d\'avril : progression (meilleur score, parties) et costume offert
 
 test('Quiz des fêtes : les fêtes sont classées de la plus proche à la plus lointaine, avec le nombre de jours', () => {
     const order = (y, m, d) => M.fetesOrder(new Date(y, m - 1, d)).map((f) => `${f.id}:${f.days}`);
-    // Le 1er novembre : l'Avent dans 30 jours, le Nouvel An chinois (25 janvier) dans 85, le poisson d'avril dans 151, Halloween dans 364.
-    assert.deepEqual(order(2026, 11, 1), ['advent:30', 'chinesenewyear:85', 'aprilfool:151', 'halloween:364']);
+    // Le 1er novembre : l'Avent dans 30 jours, le Nouvel An chinois (21 janvier) dans 81, le poisson d'avril dans 151, Halloween dans 364.
+    assert.deepEqual(order(2026, 11, 1), ['advent:30', 'chinesenewyear:81', 'aprilfool:151', 'halloween:364']);
     // Le jour de fête, la fête est à 0 jour ; une fête de décembre est ouverte tout le mois.
-    assert.deepEqual(order(2026, 10, 31), ['halloween:0', 'advent:31', 'chinesenewyear:86', 'aprilfool:152']);
-    assert.deepEqual(order(2027, 4, 1), ['aprilfool:0', 'halloween:213', 'advent:244', 'chinesenewyear:299']);
-    // Le Nouvel An chinois : ouvert du 25 janvier au 19 février inclus, la veille à 1 jour, le lendemain repart dans un an.
-    assert.deepEqual(order(2026, 1, 24)[0], 'chinesenewyear:1');
-    assert.deepEqual(order(2026, 1, 25)[0], 'chinesenewyear:0');
-    assert.deepEqual(order(2026, 2, 19)[0], 'chinesenewyear:0');
-    assert.deepEqual(order(2026, 2, 20).pop(), 'chinesenewyear:339');
+    assert.deepEqual(order(2026, 10, 31), ['halloween:0', 'advent:31', 'chinesenewyear:82', 'aprilfool:152']);
+    assert.deepEqual(order(2027, 4, 1), ['aprilfool:0', 'halloween:213', 'advent:244', 'chinesenewyear:295']);
+    // Le Nouvel An chinois : ouvert du 21 janvier au 6 mars inclus, la veille à 1 jour, le lendemain repart dans un an.
+    assert.deepEqual(order(2026, 1, 20)[0], 'chinesenewyear:1');
+    assert.deepEqual(order(2026, 1, 21)[0], 'chinesenewyear:0');
+    assert.deepEqual(order(2026, 3, 6)[0], 'chinesenewyear:0');
+    assert.deepEqual(order(2026, 3, 7).pop(), 'chinesenewyear:320');
     assert.deepEqual(order(2026, 12, 15).slice(0, 1), ['advent:0']);
     assert.equal(M.fetesOrder(new Date(2026, 11, 15))[0].window, true, 'l\'Avent est une fête de plusieurs jours');
     assert.equal(M.fetesOrder(new Date(2026, 9, 31))[0].window, false);
@@ -536,9 +536,23 @@ test('Nouvel An chinois : l\'animal d\'une année chinoise (le cycle de douze an
     for (let y = 1900; y <= 2100; y++) assert.equal(name(y), name(y + 12), String(y));
 });
 
-test('Nouvel An chinois : le jeu est ouvert du 25 janvier au 19 février inclus', () => {
-    [[2026, 0, 25], [2026, 1, 1], [2026, 1, 17], [2026, 1, 19], [2028, 1, 19]].forEach(([y, m, d]) => assert.ok(M.chinesenewyearOpen(new Date(y, m, d)), `${y}-${m + 1}-${d}`));
-    [[2026, 0, 24], [2026, 1, 20], [2026, 0, 1], [2026, 3, 1], [2026, 9, 31], [2026, 11, 25]].forEach(([y, m, d]) => assert.ok(!M.chinesenewyearOpen(new Date(y, m, d)), `${y}-${m + 1}-${d}`));
+test('Nouvel An chinois : le jeu est ouvert du 21 janvier au 6 mars inclus', () => {
+    [[2026, 0, 21], [2026, 1, 1], [2026, 1, 17], [2026, 1, 28], [2026, 2, 1], [2026, 2, 6], [2028, 1, 29], [2028, 2, 6]].forEach(([y, m, d]) => assert.ok(M.chinesenewyearOpen(new Date(y, m, d)), `${y}-${m + 1}-${d}`));
+    [[2026, 0, 20], [2026, 2, 7], [2026, 0, 1], [2026, 3, 1], [2026, 9, 31], [2026, 11, 25]].forEach(([y, m, d]) => assert.ok(!M.chinesenewyearOpen(new Date(y, m, d)), `${y}-${m + 1}-${d}`));
+});
+
+test('Nouvel An chinois : la période couvre toujours la fête entière, du Nouvel An à la fête des Lanternes (15 jours)', () => {
+    // Dates du Nouvel An chinois de 2024 à 2040 (la plus précoce : 23 janvier 2031, la plus tardive : 19 février 2034).
+    const dates = [[2024, 2, 10], [2025, 1, 29], [2026, 2, 17], [2027, 2, 6], [2028, 1, 26], [2029, 2, 13], [2030, 2, 3], [2031, 1, 23], [2032, 2, 11],
+        [2033, 1, 31], [2034, 2, 19], [2035, 2, 8], [2036, 1, 28], [2037, 2, 15], [2038, 2, 4], [2039, 1, 24], [2040, 2, 12]];
+    dates.forEach(([year, month, day]) => {
+        for (let k = 0; k < 15; k++) {
+            const d = new Date(year, month - 1, day + k);
+            assert.ok(M.chinesenewyearOpen(d), `${year} : le jour ${k + 1} de la fête (${d.toDateString()}) est dans la période`);
+        }
+    });
+    // Au plus tôt le 21 janvier, au plus tard le 20 février : même ces extrêmes (non atteints entre 2024 et 2040) tiennent dans la période.
+    [[1, 21], [2, 20]].forEach(([m, d]) => { for (let k = 0; k < 15; k++) assert.ok(M.chinesenewyearOpen(new Date(2029, m - 1, d + k)), `${m}/${d} + ${k}`); });
 });
 
 test('Nouvel An chinois : une partie = 4 vrai/faux (2 + 2), 2 choix, 2 « quel animal ? » calculés, 2 classements, sans sujet répété', () => {

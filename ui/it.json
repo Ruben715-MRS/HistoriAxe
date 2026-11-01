@@ -1433,7 +1433,7 @@
     "shop_special_owned_halloween": "Regalo del quiz di Halloween",
     "shop_special_locked_aprilfool": "Da vincere: 10 / 10 al gioco del pesce d'aprile, il 1° aprile",
     "shop_special_owned_aprilfool": "Regalo del gioco del pesce d'aprile",
-    "shop_special_locked_chinesenewyear": "Da vincere: 10 / 10 al gioco del Capodanno cinese, dal 25 gennaio al 19 febbraio",
+    "shop_special_locked_chinesenewyear": "Da vincere: 10 / 10 al gioco del Capodanno cinese, dal 21 gennaio al 6 marzo",
     "shop_special_owned_chinesenewyear": "Regalo del gioco del Capodanno cinese"
   },
   "arcade": {
@@ -2468,9 +2468,9 @@
   },
   "chinesenewyear": {
     "title": "Capodanno cinese: la sfida dei dodici animali",
-    "desc": "Dieci sfide sulla Festa di Primavera: la leggenda dei dodici animali, le tradizioni, il calendario lunare. Dal 25 gennaio al 19 febbraio. Dieci su dieci: Clio con l'abito di Capodanno!",
-    "not_yet": "Il gioco del Capodanno cinese si apre solo dal 25 gennaio al 19 febbraio!",
-    "closed": "Apre dal 25 gennaio al 19 febbraio",
+    "desc": "Dieci sfide sulla Festa di Primavera: la leggenda dei dodici animali, le tradizioni, il calendario lunare. Dal 21 gennaio al 6 marzo. Dieci su dieci: Clio con l'abito di Capodanno!",
+    "not_yet": "Il gioco del Capodanno cinese si apre solo dal 21 gennaio al 6 marzo!",
+    "closed": "Apre dal 21 gennaio al 6 marzo",
     "best": "Miglior punteggio: {best} / {total}",
     "retry": "Servono {total} / {total} per vincere l'abito del Capodanno cinese di Clio. Riprova quante volte vuoi: le sfide cambiano!",
     "perfect_won": "Nessun errore! Clio ha vinto il suo abito del Capodanno cinese e lo indossa già.",

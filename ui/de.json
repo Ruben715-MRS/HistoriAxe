@@ -1433,7 +1433,7 @@
     "shop_special_owned_halloween": "Geschenk des Halloween-Quiz",
     "shop_special_locked_aprilfool": "Zu gewinnen: 10 / 10 im Aprilscherz-Spiel, am 1. April",
     "shop_special_owned_aprilfool": "Geschenk des Aprilscherz-Spiels",
-    "shop_special_locked_chinesenewyear": "Zu gewinnen: 10 / 10 im Spiel zum Chinesischen Neujahr, vom 25. Januar bis 19. Februar",
+    "shop_special_locked_chinesenewyear": "Zu gewinnen: 10 / 10 im Spiel zum Chinesischen Neujahr, vom 21. Januar bis 6. März",
     "shop_special_owned_chinesenewyear": "Geschenk des Spiels zum Chinesischen Neujahr"
   },
   "arcade": {
@@ -2468,9 +2468,9 @@
   },
   "chinesenewyear": {
     "title": "Chinesisches Neujahr: die Herausforderung der zwölf Tiere",
-    "desc": "Zehn Aufgaben zum Frühlingsfest: die Legende der zwölf Tiere, Bräuche, der Mondkalender. Vom 25. Januar bis zum 19. Februar. Zehn von zehn: Clio im Neujahrsgewand!",
-    "not_yet": "Das Spiel zum Chinesischen Neujahr öffnet nur vom 25. Januar bis zum 19. Februar!",
-    "closed": "Öffnet vom 25. Januar bis 19. Februar",
+    "desc": "Zehn Aufgaben zum Frühlingsfest: die Legende der zwölf Tiere, Bräuche, der Mondkalender. Vom 21. Januar bis zum 6. März. Zehn von zehn: Clio im Neujahrsgewand!",
+    "not_yet": "Das Spiel zum Chinesischen Neujahr öffnet nur vom 21. Januar bis zum 6. März!",
+    "closed": "Öffnet vom 21. Januar bis 6. März",
     "best": "Bestes Ergebnis: {best} / {total}",
     "retry": "Du brauchst {total} / {total}, um Clios Gewand zum Chinesischen Neujahr zu gewinnen. Versuche es so oft du willst: Die Aufgaben ändern sich!",
     "perfect_won": "Fehlerfrei! Clio hat ihr Neujahrsgewand gewonnen und trägt es schon.",

@@ -1466,7 +1466,7 @@
     "shop_special_owned_halloween": "A gift from the Halloween quiz",
     "shop_special_locked_aprilfool": "To win: 10 / 10 in the April Fools' game, on April 1st",
     "shop_special_owned_aprilfool": "A gift from the April Fools' game",
-    "shop_special_locked_chinesenewyear": "To win: 10 / 10 in the Chinese New Year game, from January 25th to February 19th",
+    "shop_special_locked_chinesenewyear": "To win: 10 / 10 in the Chinese New Year game, from January 21st to March 6th",
     "shop_special_owned_chinesenewyear": "A gift from the Chinese New Year game"
   },
   "arcade": {
@@ -2820,9 +2820,9 @@
   },
   "chinesenewyear": {
     "title": "Chinese New Year: the twelve animals challenge",
-    "desc": "Ten challenges on the Spring Festival: the legend of the twelve animals, traditions, the lunar calendar. From January 25th to February 19th. Ten out of ten: Clio in her New Year outfit!",
-    "not_yet": "The Chinese New Year game only opens from January 25th to February 19th!",
-    "closed": "Opens January 25th – February 19th",
+    "desc": "Ten challenges on the Spring Festival: the legend of the twelve animals, traditions, the lunar calendar. From January 21st to March 6th. Ten out of ten: Clio in her New Year outfit!",
+    "not_yet": "The Chinese New Year game only opens from January 21st to March 6th!",
+    "closed": "Opens January 21st – March 6th",
     "best": "Best score: {best} / {total}",
     "retry": "You need {total} / {total} to win Clio's Chinese New Year outfit. Try again as often as you like: the challenges change!",
     "perfect_won": "Perfect score! Clio won her Chinese New Year outfit and is already wearing it.",

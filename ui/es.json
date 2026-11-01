@@ -1433,7 +1433,7 @@
     "shop_special_owned_halloween": "Regalo del quiz de Halloween",
     "shop_special_locked_aprilfool": "Por ganar: 10 / 10 en el juego de las bromas de abril, el 1 de abril",
     "shop_special_owned_aprilfool": "Regalo del juego de las bromas de abril",
-    "shop_special_locked_chinesenewyear": "Por ganar: 10 / 10 en el juego del Año Nuevo chino, del 25 de enero al 19 de febrero",
+    "shop_special_locked_chinesenewyear": "Por ganar: 10 / 10 en el juego del Año Nuevo chino, del 21 de enero al 6 de marzo",
     "shop_special_owned_chinesenewyear": "Regalo del juego del Año Nuevo chino"
   },
   "arcade": {
@@ -2468,9 +2468,9 @@
   },
   "chinesenewyear": {
     "title": "Año Nuevo chino: el reto de los doce animales",
-    "desc": "Diez retos sobre la Fiesta de la Primavera: la leyenda de los doce animales, las tradiciones, el calendario lunar. Del 25 de enero al 19 de febrero. Diez de diez: ¡Clio con su traje de Año Nuevo!",
-    "not_yet": "¡El juego del Año Nuevo chino solo se abre del 25 de enero al 19 de febrero!",
-    "closed": "Abre del 25 de enero al 19 de febrero",
+    "desc": "Diez retos sobre la Fiesta de la Primavera: la leyenda de los doce animales, las tradiciones, el calendario lunar. Del 21 de enero al 6 de marzo. Diez de diez: ¡Clio con su traje de Año Nuevo!",
+    "not_yet": "¡El juego del Año Nuevo chino solo se abre del 21 de enero al 6 de marzo!",
+    "closed": "Abre del 21 de enero al 6 de marzo",
     "best": "Mejor puntuación: {best} / {total}",
     "retry": "Hacen falta {total} / {total} para ganar el traje de Año Nuevo chino de Clio. Inténtalo tantas veces como quieras: ¡los retos cambian!",
     "perfect_won": "¡Sin fallos! Clio ha ganado su traje de Año Nuevo chino y ya lo lleva puesto.",

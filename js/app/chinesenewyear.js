@@ -2,7 +2,7 @@
 // === NOUVEL AN CHINOIS : LE DÉFI DES DOUZE ANIMAUX (écran) ===
 // =========================================================================
 // Les règles sont dans js/minigamesCore.js (pur, testé), les défis dans js/chineseNewYearContent.js, l'écran dans js/app/mixedgame.js. Le jeu se lance
-// depuis l'écran « Quiz des fêtes » (`screen-fetes`), du 25 janvier au 19 février seulement, et lui rend la main. Dix défis : « vrai ou faux » sur les
+// depuis l'écran « Quiz des fêtes » (`screen-fetes`), du 21 janvier au 6 mars seulement, et lui rend la main. Dix défis : « vrai ou faux » sur les
 // traditions, questions à choix multiple, « quel animal pour cette année ? » calculés, et deux classements (la course des animaux, les étapes de la fête) —
 // autant de parties qu'on veut ; dix sur dix offre à Clio sa tenue du Nouvel An chinois.
 
