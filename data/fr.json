@@ -3,7 +3,7 @@
   "lang": "fr",
   "name": "Français (Intégral)",
   "totalThemes": 858,
-  "totalEvents": 25999,
+  "totalEvents": 26073,
   "categories": [
     {
       "nom": "Culture générale",
@@ -40780,7 +40780,7 @@
               "axeOrder": [
                 "Philosophie antique et sagesses fondamentales",
                 "Pensée médiévale, scolastique et humanisme de la Renaissance",
-                "L'Âge classique et le rationalisme",
+                "L'Âge classique : rationalisme et empirisme",
                 "Les Lumières et l'idéalisme allemand",
                 "Le XIXe siècle : positivisme, utilitarisme et nihilisme",
                 "Le XXe-XXIe siècle : Phénoménologie, existentialisme et pensée contemporaine"
@@ -40892,7 +40892,7 @@
                 },
                 {
                   "id": "phi_16",
-                  "axe": "L'Âge classique et le rationalisme",
+                  "axe": "L'Âge classique : rationalisme et empirisme",
                   "date": 1637,
                   "titre": "René Descartes, Discours de la méthode",
                   "description": "Publié en 1637, le Discours de la méthode de René Descartes énonce le principe du doute méthodique et la formule fondatrice « Je pense, donc je suis ». Descartes y établit une méthode rationnelle systématique pour parvenir à des connaissances certaines, indépendamment de l'autorité religieuse ou traditionnelle. L'ouvrage fonde le rationalisme moderne et marque un tournant décisif dans l'histoire de la philosophie occidentale.",
@@ -40900,7 +40900,7 @@
                 },
                 {
                   "id": "phi_18",
-                  "axe": "L'Âge classique et le rationalisme",
+                  "axe": "L'Âge classique : rationalisme et empirisme",
                   "date": 1677,
                   "titre": "Publication posthume de l'Éthique de Spinoza",
                   "description": "Publiée en 1677 après la mort de son auteur, l'Éthique de Baruch Spinoza développe, selon une méthode géométrique rigoureuse, une philosophie identifiant Dieu à la nature elle-même, rejetant tout dualisme entre l'esprit et le corps. Cette pensée panthéiste lui vaut d'être excommunié de sa communauté juive et censuré par les autorités religieuses. Elle influence profondément la philosophie ultérieure des Lumières et du rationalisme.",
@@ -41140,7 +41140,7 @@
                 },
                 {
                   "id": "phi_56",
-                  "axe": "L'Âge classique et le rationalisme",
+                  "axe": "L'Âge classique : rationalisme et empirisme",
                   "date": 1620,
                   "titre": "Francis Bacon publie le Novum Organum",
                   "description": "Le chancelier et philosophe anglais Francis Bacon publie le Novum Organum (« Nouvel instrument »). Rejetant la déduction syllogistique stérile, il propose la méthode empirique inductive fondée sur l'observation méthodique, l'expérimentation rigoureuse et la critique des illusions de l'esprit (les idoles), affirmant que « savoir, c'est pouvoir » (scientia potentia est).",
@@ -41148,7 +41148,7 @@
                 },
                 {
                   "id": "phi_57",
-                  "axe": "L'Âge classique et le rationalisme",
+                  "axe": "L'Âge classique : rationalisme et empirisme",
                   "date": 1670,
                   "titre": "Publication des Pensées de Blaise Pascal",
                   "description": "Les amis de Blaise Pascal publient les fragments de son apologie inachevée de la religion chrétienne, les Pensées. Méditant sur la double infinité, la misère et la grandeur de l'homme (« l'homme est un roseau pensant »), le divertissement et le célèbre argument du « pari », Pascal oppose l'esprit de géométrie à l'esprit de finesse et affirme que « le cœur a ses raisons que la raison ne connaît point ». L'édition des Pensées a été remaniée plusieurs fois avant les éditions critiques du XXe siècle.",
@@ -41156,7 +41156,7 @@
                 },
                 {
                   "id": "phi_58",
-                  "axe": "L'Âge classique et le rationalisme",
+                  "axe": "L'Âge classique : rationalisme et empirisme",
                   "date": 1714,
                   "titre": "Gottfried Wilhelm Leibniz publie la Monadologie",
                   "description": "Le savant universel allemand Gottfried Wilhelm Leibniz expose son système métaphysique dans la Monadologie. Il conçoit l'univers comme une harmonie préétablie de substances spirituelles simples et indestructibles (les monades) créées par Dieu, affirmant le « principe de raison suffisante » (« rien n'est sans raison ») et soutenant que notre monde est le « meilleur des mondes possibles ».",
@@ -41241,6 +41241,102 @@
                   "titre": "Emmanuel Levinas publie Totalité",
                   "description": "Le philosophe franco-lituanien Emmanuel Levinas publie Totalité et Infini : Essai sur l'extériorité. Rompant avec l'ontologie totalisante occidentale, il érige l'éthique en philosophie première, fondée sur l'épiphanie du « visage d'autrui » qui, dans sa nudité et sa vulnérabilité absolue, formule le commandement imprescriptible : « Tu ne tueras point ». Ce livre est l'une des grandes œuvres de la philosophie du XXe siècle.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Totalit%C3%A9_et_Infini"
+                },
+                {
+                  "id": "phi_71",
+                  "axe": "L'Âge classique : rationalisme et empirisme",
+                  "date": 1641,
+                  "titre": "Descartes publie les Méditations métaphysiques",
+                  "description": "René Descartes publie les Méditations métaphysiques, qui développent le doute méthodique jusqu'à la certitude du cogito (« je suis, j'existe »), puis prouvent l'existence de Dieu et la distinction de l'âme et du corps. Elles sont accompagnées d'objections de savants, dont Hobbes, Arnauld et Gassendi, et des réponses de l'auteur. Elles installent le sujet pensant au cœur de la philosophie moderne.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Méditations_métaphysiques"
+                },
+                {
+                  "id": "phi_72",
+                  "axe": "L'Âge classique : rationalisme et empirisme",
+                  "date": 1674,
+                  "titre": "Malebranche publie De la recherche de la vérité",
+                  "description": "Nicolas Malebranche publie le premier tome de De la recherche de la vérité. Disciple de Descartes et oratorien, il soutient que nous voyons toutes choses en Dieu et défend l'occasionnalisme : Dieu seul est cause véritable, les créatures n'étant que des causes occasionnelles. Sa pensée alimente les débats sur l'union de l'âme et du corps.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/De_la_recherche_de_la_vérité"
+                },
+                {
+                  "id": "phi_73",
+                  "axe": "L'Âge classique : rationalisme et empirisme",
+                  "date": 1689,
+                  "titre": "Locke publie l'Essai sur l'entendement humain",
+                  "description": "John Locke publie l'Essai sur l'entendement humain, qui réfute les idées innées : l'esprit naît comme une feuille blanche et toutes ses idées proviennent de l'expérience, par la sensation et la réflexion. Il examine aussi les limites de la connaissance. Ce texte fonde l'empirisme britannique et influence les Lumières.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Essai_sur_l'entendement_humain"
+                },
+                {
+                  "id": "phi_74",
+                  "axe": "L'Âge classique : rationalisme et empirisme",
+                  "date": 1710,
+                  "titre": "Berkeley publie le Traité sur les principes de la connaissance humaine",
+                  "description": "George Berkeley publie le Traité sur les principes de la connaissance humaine, où il soutient que « être, c'est être perçu » (esse est percipi) : les choses matérielles n'existent que dans l'esprit qui les perçoit. Il nie ainsi l'existence d'une matière indépendante des esprits. Cet immatérialisme défie le matérialisme de son temps.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/George_Berkeley"
+                },
+                {
+                  "id": "phi_75",
+                  "axe": "Les Lumières et l'idéalisme allemand",
+                  "date": 1725,
+                  "titre": "Vico publie la Science nouvelle",
+                  "description": "Giambattista Vico publie la Science nouvelle, qui soutient que les hommes ne peuvent connaître avec certitude que ce qu'ils ont fait : l'histoire des sociétés humaines. Il décrit les nations parcourant un cycle de trois âges, celui des dieux, des héros et des hommes. Il est considéré comme l'un des fondateurs de la philosophie de l'histoire.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Giambattista_Vico"
+                },
+                {
+                  "id": "phi_76",
+                  "axe": "Les Lumières et l'idéalisme allemand",
+                  "date": 1734,
+                  "titre": "Voltaire publie les Lettres philosophiques",
+                  "description": "Voltaire publie les Lettres philosophiques, ou Lettres anglaises, issues de son séjour en Angleterre. Il y vante la tolérance religieuse, le libéralisme, Locke et Newton, en regard de la France de l'Ancien Régime. L'ouvrage est condamné et brûlé par le Parlement de Paris, et son auteur doit s'éloigner de la capitale.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Lettres_philosophiques"
+                },
+                {
+                  "id": "phi_77",
+                  "axe": "Les Lumières et l'idéalisme allemand",
+                  "date": 1784,
+                  "titre": "Kant répond à la question « Qu'est-ce que les Lumières ? »",
+                  "description": "Dans un article de la Berlinische Monatsschrift, Emmanuel Kant répond à la question « Qu'est-ce que les Lumières ? » : la sortie de l'homme de sa minorité, dont il est lui-même responsable. Sa devise est « Sapere aude » : aie le courage de te servir de ton propre entendement. Le texte est un manifeste de l'Aufklärung.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Qu'est-ce_que_les_Lumières_?"
+                },
+                {
+                  "id": "phi_78",
+                  "axe": "Le XIXe siècle : positivisme, utilitarisme et nihilisme",
+                  "date": 1841,
+                  "titre": "Feuerbach publie L'Essence du christianisme",
+                  "description": "Ludwig Feuerbach publie L'Essence du christianisme, qui soutient que Dieu est une projection de l'essence de l'homme : l'humanité attribue à un être extérieur ses qualités les plus hautes. Il propose de ramener la théologie à l'anthropologie. Cet humanisme athée influence Marx et la gauche hégélienne.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/L'Essence_du_christianisme"
+                },
+                {
+                  "id": "phi_79",
+                  "axe": "Le XIXe siècle : positivisme, utilitarisme et nihilisme",
+                  "date": 1879,
+                  "titre": "Frege publie l'Idéographie",
+                  "description": "Gottlob Frege publie l'Idéographie, premier système de logique moderne, avec des quantificateurs et une notation formelle. Il y renouvelle la logique d'Aristote, qui dominait depuis plus de deux mille ans. Son travail fonde la logique mathématique et la philosophie analytique.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Gottlob_Frege"
+                },
+                {
+                  "id": "phi_80",
+                  "axe": "Le XXe-XXIe siècle : Phénoménologie, existentialisme et pensée contemporaine",
+                  "date": 1907,
+                  "titre": "William James publie Le Pragmatisme",
+                  "description": "William James publie Le Pragmatisme. Il y soutient qu'une idée est vraie si elle fonctionne, c'est-à-dire si ses conséquences pratiques sont utiles à l'expérience. Il s'inscrit dans la lignée de Charles Sanders Peirce. Le pragmatisme devient le courant philosophique majeur des États-Unis au début du XXe siècle.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/William_James"
+                },
+                {
+                  "id": "phi_81",
+                  "axe": "Le XXe-XXIe siècle : Phénoménologie, existentialisme et pensée contemporaine",
+                  "date": 1929,
+                  "titre": "Le Cercle de Vienne publie son manifeste",
+                  "description": "Le Cercle de Vienne publie son manifeste, La Conception scientifique du monde, rédigé par Hahn, Neurath et Carnap. Ses membres, dont Moritz Schlick, soutiennent que seules ont un sens les propositions vérifiables par l'expérience ou les énoncés de logique, et rejettent la métaphysique. Le positivisme logique influence durablement la philosophie des sciences.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Cercle_de_Vienne"
+                },
+                {
+                  "id": "phi_82",
+                  "axe": "Le XXe-XXIe siècle : Phénoménologie, existentialisme et pensée contemporaine",
+                  "date": 1945,
+                  "titre": "Merleau-Ponty publie la Phénoménologie de la perception",
+                  "description": "Maurice Merleau-Ponty publie la Phénoménologie de la perception, qui place le corps vécu au centre de l'expérience : percevoir, c'est être au monde par son corps, avant tout concept. Il critique à la fois l'intellectualisme et l'empirisme. L'ouvrage est un jalon de la phénoménologie française.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Phénoménologie_de_la_perception"
                 }
               ],
               "essentiel": [
@@ -41259,7 +41355,9 @@
                 "phi_30",
                 "phi_32",
                 "phi_33",
-                "phi_34"
+                "phi_34",
+                "phi_71",
+                "phi_77"
               ]
             },
             {
@@ -41268,8 +41366,160 @@
               "difficulte": "Intermédiaire",
               "events": [
                 {
+                  "id": "idp_1",
+                  "axe": "L'Antiquité : la cité, la loi et le meilleur régime",
+                  "date": -594,
+                  "titre": "Solon réforme la cité d'Athènes",
+                  "description": "Élu archonte à Athènes, Solon abolit l'esclavage pour dettes (la seisachtheia), libère les paysans endettés et répartit les citoyens en quatre classes censitaires, qui déterminent leurs droits politiques. Il crée aussi un tribunal populaire, l'Héliée, ouvert à tous les citoyens. Ces réformes posent les premières bases de la démocratie athénienne.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Solon"
+                },
+                {
+                  "id": "idp_2",
+                  "axe": "L'Antiquité : la cité, la loi et le meilleur régime",
+                  "date": -508,
+                  "titre": "Clisthène instaure l'isonomie à Athènes",
+                  "description": "Clisthène réorganise la cité d'Athènes en dix tribus formées de dèmes, ce qui brise l'influence des grandes familles, et instaure l'isonomie, l'égalité des citoyens devant la loi. Il crée le Conseil des Cinq-Cents et, selon la tradition, l'ostracisme. Ces réformes sont considérées comme la naissance de la démocratie athénienne.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Clisthène"
+                },
+                {
+                  "id": "idp_3",
+                  "axe": "L'Antiquité : la cité, la loi et le meilleur régime",
+                  "date": -500,
+                  "titre": "Confucius enseigne le bon gouvernement par la vertu",
+                  "description": "Vers 500 av. J.-C., Confucius enseigne que le bon gouvernement repose sur l'exemplarité morale du souverain plutôt que sur la contrainte. Il prône la piété filiale, le respect des rites et le choix des dirigeants selon leur vertu. Sa pensée, recueillie dans les Entretiens, structurera l'État et l'administration chinois pendant plus de deux millénaires.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Confucianisme"
+                },
+                {
+                  "id": "idp_4",
+                  "axe": "L'Antiquité : la cité, la loi et le meilleur régime",
+                  "date": -431,
+                  "titre": "Périclès prononce l'oraison funèbre des soldats athéniens",
+                  "description": "Selon Thucydide, Périclès prononce l'oraison funèbre des soldats athéniens morts durant la première année de la guerre du Péloponnèse. Il y célèbre la démocratie athénienne, où le pouvoir appartient au plus grand nombre, où chacun est égal devant la loi et où la cité reste ouverte à tous. Ce discours demeure l'un des textes fondateurs de l'idéal démocratique.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Oraison_funèbre_de_Périclès"
+                },
+                {
+                  "id": "idp_5",
+                  "axe": "L'Antiquité : la cité, la loi et le meilleur régime",
+                  "date": -375,
+                  "titre": "Platon rédige La République",
+                  "description": "Vers 375 av. J.-C., Platon rédige La République, dialogue consacré à la justice et à la cité idéale. Il y imagine une cité gouvernée par des philosophes-rois, divisée en trois classes (dirigeants, gardiens, producteurs), et critique la démocratie, qui peut dégénérer en tyrannie. Ce texte est l'une des sources de la philosophie politique.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/La_République_(Platon)"
+                },
+                {
+                  "id": "idp_6",
+                  "axe": "L'Antiquité : la cité, la loi et le meilleur régime",
+                  "date": -330,
+                  "titre": "Aristote rédige La Politique",
+                  "description": "Vers 330 av. J.-C., Aristote rédige La Politique, fondée sur l'étude de nombreuses constitutions de cités grecques. Il y affirme que l'homme est un « animal politique » et classe les régimes selon le nombre des gouvernants et leur but : monarchie, aristocratie et politie sont de bons régimes, tyrannie, oligarchie et démocratie des régimes déviés.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Politique_(Aristote)"
+                },
+                {
+                  "id": "idp_7",
+                  "axe": "L'Antiquité : la cité, la loi et le meilleur régime",
+                  "date": -300,
+                  "titre": "Kautilya et l'Arthashastra",
+                  "description": "Vers 300 av. J.-C., selon la tradition, le brahmane Kautilya, ministre du roi Chandragupta Maurya, rédige l'Arthashastra, traité d'État et d'économie. Il y détaille l'administration, la fiscalité, la diplomatie, l'espionnage et la guerre, au service de la puissance et de la prospérité du royaume. On le compare parfois à Machiavel pour son réalisme politique.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Arthashastra"
+                },
+                {
+                  "id": "idp_8",
+                  "axe": "L'Antiquité : la cité, la loi et le meilleur régime",
+                  "date": -250,
+                  "titre": "Han Fei systématise le légisme",
+                  "description": "Vers 250 av. J.-C., Han Fei systématise le légisme, doctrine selon laquelle l'ordre repose sur des lois publiques, des récompenses et des châtiments appliqués à tous, plutôt que sur la vertu du souverain. Il y associe la loi, la technique administrative et l'autorité du prince. Ses idées inspirent la monarchie des Qin, qui unifie la Chine en 221 av. J.-C.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Han_Fei"
+                },
+                {
+                  "id": "idp_9",
+                  "axe": "L'Antiquité : la cité, la loi et le meilleur régime",
+                  "date": -150,
+                  "titre": "Polybe expose la théorie du régime mixte",
+                  "description": "Vers 150 av. J.-C., dans le livre VI de ses Histoires, Polybe, otage grec à Rome, analyse la constitution romaine. Il expose l'anacyclose, selon laquelle les régimes se succèdent en cycle (royauté, tyrannie, aristocratie, oligarchie, démocratie, ochlocratie), et voit dans le mélange de royauté, d'aristocratie et de démocratie le moyen d'y échapper. Cette idée du régime mixte influencera Montesquieu et les Pères fondateurs américains.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Polybe"
+                },
+                {
+                  "id": "idp_10",
+                  "axe": "L'Antiquité : la cité, la loi et le meilleur régime",
+                  "date": -51,
+                  "titre": "Cicéron rédige La République",
+                  "description": "Entre 54 et 51 av. J.-C., Cicéron rédige La République (De re publica), dialogue sur le meilleur régime. Il y définit la res publica comme la « chose du peuple », rassemblée par un accord sur le droit et une communauté d'intérêts, et défend un régime mixte inspiré de la constitution romaine. Ses idées sur la loi naturelle marqueront durablement la pensée politique occidentale.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Cicéron"
+                },
+                {
+                  "id": "idp_11",
+                  "axe": "Le Moyen Âge : pouvoir spirituel, pouvoir temporel et souveraineté",
+                  "date": 494,
+                  "titre": "Le pape Gélase Ier formule la doctrine des deux pouvoirs",
+                  "description": "Dans une lettre à l'empereur Anastase, le pape Gélase Ier affirme que deux pouvoirs gouvernent le monde : l'autorité sacrée des pontifes et la puissance royale. Il juge la première supérieure, car les prêtres devront rendre compte à Dieu des rois eux-mêmes. Cette doctrine des deux pouvoirs sert de référence pendant tout le Moyen Âge aux conflits entre papauté et Empire.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Gélase_Ier"
+                },
+                {
+                  "id": "idp_12",
+                  "axe": "Le Moyen Âge : pouvoir spirituel, pouvoir temporel et souveraineté",
+                  "date": 950,
+                  "titre": "Al-Fârâbî rédige La Cité vertueuse",
+                  "description": "Vers 950, le philosophe Al-Fârâbî rédige La Cité vertueuse (Les Opinions des habitants de la cité vertueuse). Inspiré de Platon et d'Aristote, il y décrit une cité gouvernée par un chef philosophe qui, par la sagesse, mène ses habitants au bonheur, par opposition aux cités ignorantes. Le texte fonde la philosophie politique en terre d'islam.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Al-Fârâbî"
+                },
+                {
+                  "id": "idp_13",
+                  "axe": "Le Moyen Âge : pouvoir spirituel, pouvoir temporel et souveraineté",
+                  "date": 1050,
+                  "titre": "Al-Mâwardî rédige Les Statuts gouvernementaux",
+                  "description": "Vers 1050, le juriste Al-Mâwardî rédige Les Statuts gouvernementaux (al-Ahkam al-sultaniyya). Il y définit les conditions du califat et les devoirs du calife, du vizir, des gouverneurs et des juges, et cherche à préserver la légitimité du califat malgré la puissance des émirs. Cet ouvrage est un classique de la pensée politique sunnite.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Al-Mawardi"
+                },
+                {
+                  "id": "idp_14",
+                  "axe": "Le Moyen Âge : pouvoir spirituel, pouvoir temporel et souveraineté",
+                  "date": 1075,
+                  "titre": "Grégoire VII rédige le Dictatus papae",
+                  "description": "Le pape Grégoire VII fait consigner dans son registre les vingt-sept propositions du Dictatus papae, qui affirment la primauté du pape sur l'Église et sur les princes chrétiens. Il y revendique même le droit de déposer l'empereur. Ces thèses déclenchent la querelle des Investitures contre l'empereur Henri IV.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Dictatus_papae"
+                },
+                {
+                  "id": "idp_15",
+                  "axe": "Le Moyen Âge : pouvoir spirituel, pouvoir temporel et souveraineté",
+                  "date": 1159,
+                  "titre": "Jean de Salisbury rédige le Policraticus",
+                  "description": "Jean de Salisbury, clerc anglais lié à la cour d'Angleterre et à l'Église, rédige le Policraticus, premier grand traité de philosophie politique du Moyen Âge latin. Il compare l'État à un corps humain dont le prince est la tête et l'Église l'âme, et défend le tyrannicide du prince qui viole la loi divine. Il distingue ainsi le roi légitime du tyran.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Jean_de_Salisbury"
+                },
+                {
+                  "id": "idp_16",
+                  "axe": "Le Moyen Âge : pouvoir spirituel, pouvoir temporel et souveraineté",
+                  "date": 1215,
+                  "titre": "Jean sans Terre scelle la Magna Carta",
+                  "description": "Contraint par ses barons après la défaite de Bouvines, le roi Jean sans Terre scelle la Grande Charte à Runnymede. Elle limite l'arbitraire royal en matière d'impôts et de justice, et garantit qu'aucun homme libre ne sera emprisonné qu'en vertu d'un jugement légal. Elle devient un symbole de la soumission du pouvoir à la loi.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Magna_Carta"
+                },
+                {
+                  "id": "idp_17",
+                  "axe": "Le Moyen Âge : pouvoir spirituel, pouvoir temporel et souveraineté",
+                  "date": 1302,
+                  "titre": "Boniface VIII promulgue la bulle Unam sanctam",
+                  "description": "Dans la bulle Unam sanctam, le pape Boniface VIII affirme la suprématie du pouvoir spirituel sur le pouvoir temporel et la nécessité pour tout homme de se soumettre au pontife romain pour son salut. Elle s'inscrit dans son conflit avec le roi de France Philippe le Bel. Cette affirmation ultime de la théocratie pontificale est suivie de l'attentat d'Anagni en 1303.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Unam_sanctam"
+                },
+                {
+                  "id": "idp_18",
+                  "axe": "Le Moyen Âge : pouvoir spirituel, pouvoir temporel et souveraineté",
+                  "date": 1324,
+                  "titre": "Marsile de Padoue rédige le Defensor pacis",
+                  "description": "Marsile de Padoue rédige le Defensor pacis, qui soutient que l'autorité légitime vient du peuple des citoyens et que l'Église doit être soumise au pouvoir civil. Il refuse toute puissance temporelle au pape. Condamné par le pape Jean XXII, il trouve refuge auprès de l'empereur Louis de Bavière.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Marsile_de_Padoue"
+                },
+                {
+                  "id": "idp_19",
+                  "axe": "Le Moyen Âge : pouvoir spirituel, pouvoir temporel et souveraineté",
+                  "date": 1407,
+                  "titre": "Christine de Pizan rédige Le Livre du corps de policie",
+                  "description": "Christine de Pizan, souvent considérée comme la première femme de lettres vivant de sa plume en France, rédige Le Livre du corps de policie. Dédié au dauphin Louis de Guyenne, il traite des devoirs du prince, des nobles et du peuple, et plaide pour la paix et l'union dans un royaume déchiré par la guerre de Cent Ans. Elle y compare la société à un corps dont chaque membre a sa fonction.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Christine_de_Pizan"
+                },
+                {
                   "id": "phi_13",
-                  "axe": "La Renaissance : le Prince et l'utopie",
+                  "axe": "La Renaissance : le Prince, l'utopie et la résistance",
                   "date": 1513,
                   "titre": "Nicolas Machiavel rédige Le Prince",
                   "description": "Rédigé en 1513, Le Prince de Nicolas Machiavel analyse froidement les mécanismes réels de conquête et de conservation du pouvoir politique, indépendamment de toute considération morale traditionnelle. L'ouvrage rompt radicalement avec les traités politiques médiévaux fondés sur la vertu chrétienne du prince. Il fonde la pensée politique moderne réaliste, l'adjectif « machiavélique » étant depuis passé dans le langage courant.",
@@ -41277,99 +41527,447 @@
                 },
                 {
                   "id": "phi_14",
-                  "axe": "La Renaissance : le Prince et l'utopie",
+                  "axe": "La Renaissance : le Prince, l'utopie et la résistance",
                   "date": 1516,
                   "titre": "Thomas More publie L'Utopie",
                   "description": "L'humaniste et homme d'État anglais Thomas More publie à Louvain Utopia, décrivant une île imaginaire gouvernée par la raison pure où la propriété privée et l'argent sont abolis au profit du bien commun, de l'égalité et de la tolérance religieuse. L'ouvrage donne son nom au genre philosophique et littéraire de l'utopie politique. Le mot utopie est formé par More à partir du grec et signifie « nulle part ».",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Utopia_(livre)"
                 },
                 {
+                  "id": "idp_20",
+                  "axe": "La Renaissance : le Prince, l'utopie et la résistance",
+                  "date": 1539,
+                  "titre": "Francisco de Vitoria, leçons sur les Indiens",
+                  "description": "Le dominicain Francisco de Vitoria, professeur à Salamanque, donne ses leçons De Indis sur la conquête de l'Amérique. Il y affirme que les Indiens sont de véritables propriétaires et souverains de leurs terres, que la différence de religion ne justifie pas la conquête, et que les nations sont liées par un droit commun. Il est considéré comme l'un des fondateurs du droit international.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Francisco_de_Vitoria"
+                },
+                {
+                  "id": "idp_21",
+                  "axe": "La Renaissance : le Prince, l'utopie et la résistance",
+                  "date": 1549,
+                  "titre": "La Boétie rédige le Discours de la servitude volontaire",
+                  "description": "Le jeune Étienne de La Boétie, futur ami de Montaigne, rédige le Discours de la servitude volontaire. Il s'interroge sur la raison pour laquelle des peuples entiers obéissent à un seul homme, et répond que les tyrans ne tiennent que par la complicité de ceux qui consentent à les servir. Le texte, publié après sa mort, est devenu une référence de la pensée de la désobéissance.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Discours_de_la_servitude_volontaire"
+                },
+                {
+                  "id": "idp_22",
+                  "axe": "La Renaissance : le Prince, l'utopie et la résistance",
+                  "date": 1550,
+                  "titre": "La controverse de Valladolid",
+                  "description": "À Valladolid, Bartolomé de las Casas et Juan Ginés de Sepúlveda s'affrontent devant des théologiens et des juristes sur la légitimité de la conquête espagnole de l'Amérique. Sepúlveda soutient que les Indiens sont inférieurs et qu'il est licite de les soumettre ; Las Casas défend leur humanité et leurs droits. Cette controverse est un débat fondateur sur les droits des peuples colonisés.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Controverse_de_Valladolid"
+                },
+                {
+                  "id": "idp_23",
+                  "axe": "La Renaissance : le Prince, l'utopie et la résistance",
+                  "date": 1576,
+                  "titre": "Jean Bodin publie Les Six Livres de la République",
+                  "description": "Jean Bodin publie Les Six Livres de la République, en pleines guerres de Religion. Il y définit la souveraineté comme « la puissance absolue et perpétuelle d'une République », indivisible, dont la loi est la marque principale. Son ouvrage fonde la théorie moderne de l'État souverain et nourrit la pensée de l'absolutisme.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Les_Six_Livres_de_la_République"
+                },
+                {
+                  "id": "idp_24",
+                  "axe": "La Renaissance : le Prince, l'utopie et la résistance",
+                  "date": 1579,
+                  "titre": "Les Vindiciae contra tyrannos justifient la résistance au tyran",
+                  "description": "Les Vindiciae contra tyrannos, attribués à Philippe Duplessis-Mornay ou à Hubert Languet, paraissent sous le pseudonyme de Stephanus Junius Brutus, après le massacre de la Saint-Barthélemy. Ils soutiennent que le roi tient son pouvoir d'un contrat avec le peuple et que les magistrats peuvent résister à un tyran. Ils appartiennent au courant dit des monarchomaques.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Vindiciae_contra_tyrannos"
+                },
+                {
+                  "id": "idp_25",
+                  "axe": "L'Âge classique : souveraineté, contrat et droit",
+                  "date": 1625,
+                  "titre": "Grotius publie Du droit de la guerre et de la paix",
+                  "description": "Hugo Grotius publie Du droit de la guerre et de la paix, en pleine guerre de Trente Ans. Il y fonde les relations entre États sur un droit naturel, qui vaudrait même si Dieu n'existait pas, et énonce des règles pour limiter les violences de la guerre. Il est considéré comme l'un des pères du droit international.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Le_Droit_de_la_guerre_et_de_la_paix"
+                },
+                {
+                  "id": "idp_26",
+                  "axe": "L'Âge classique : souveraineté, contrat et droit",
+                  "date": 1647,
+                  "titre": "Les Niveleurs proposent l'Agreement of the People",
+                  "description": "Pendant la guerre civile anglaise, les Niveleurs (Levellers) de John Lilburne, Richard Overton et William Walwyn proposent un Agreement of the People qui réclame l'élargissement du suffrage, l'égalité devant la loi et la liberté de conscience. Leurs idées sont débattues dans l'armée parlementaire lors des débats de Putney. Elles annoncent les revendications démocratiques et les droits de l'individu.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Niveleurs"
+                },
+                {
                   "id": "phi_17",
-                  "axe": "L'Âge classique : souveraineté et contrat",
+                  "axe": "L'Âge classique : souveraineté, contrat et droit",
                   "date": 1651,
                   "titre": "Thomas Hobbes publie le Léviathan",
                   "description": "Publié en 1651, le Léviathan de Thomas Hobbes décrit l'état de nature comme une guerre de tous contre tous, que seul un pouvoir souverain absolu, issu d'un contrat social, peut réellement contenir. L'ouvrage est rédigé dans le contexte troublé de la guerre civile anglaise. Il fonde une tradition majeure de la philosophie politique moderne autour du concept de contrat social et de souveraineté.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/L%C3%A9viathan_(Thomas_Hobbes)"
                 },
                 {
+                  "id": "idp_27",
+                  "axe": "L'Âge classique : souveraineté, contrat et droit",
+                  "date": 1670,
+                  "titre": "Spinoza publie le Traité théologico-politique",
+                  "description": "Spinoza publie anonymement le Traité théologico-politique, où il défend la liberté de penser et d'expression comme compatible avec la paix de l'État. Il y soumet l'interprétation de la Bible à l'analyse critique et sépare la religion de la philosophie. L'ouvrage, interdit dès 1674, vaut à son auteur une réputation de scandale.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Traité_théologico-politique"
+                },
+                {
+                  "id": "idp_28",
+                  "axe": "L'Âge classique : souveraineté, contrat et droit",
+                  "date": 1680,
+                  "titre": "Publication posthume du Patriarcha de Filmer",
+                  "description": "Robert Filmer publie, à titre posthume, Patriarcha, qui soutient que le pouvoir des rois dérive de celui d'Adam, donné par Dieu, et s'apparente à l'autorité d'un père sur sa famille. Il justifie ainsi la monarchie absolue de droit divin. Locke le réfute dans le Premier Traité du gouvernement civil.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Robert_Filmer"
+                },
+                {
                   "id": "phi_19",
-                  "axe": "L'Âge classique : souveraineté et contrat",
+                  "axe": "L'Âge classique : souveraineté, contrat et droit",
                   "date": 1689,
                   "titre": "John Locke, Deux Traités du gouvernement",
                   "description": "Publiés en 1689, les Deux Traités du gouvernement civil de John Locke défendent l'idée de droits naturels inaliénables, notamment la propriété, et légitiment le droit de résistance à un pouvoir tyrannique. L'ouvrage s'inscrit dans le contexte de la Glorieuse Révolution anglaise. Il influence directement les révolutions américaine et française ainsi que toute la pensée libérale moderne.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Trait%C3%A9s_du_gouvernement_civil"
                 },
                 {
+                  "id": "idp_29",
+                  "axe": "L'Âge classique : souveraineté, contrat et droit",
+                  "date": 1689,
+                  "titre": "Adoption du Bill of Rights en Angleterre",
+                  "description": "Après la Glorieuse Révolution, le Parlement anglais adopte la Déclaration des droits (Bill of Rights), que Guillaume III et Marie II acceptent en montant sur le trône. Elle interdit au roi de lever des impôts ou de suspendre des lois sans l'accord du Parlement, et garantit la liberté d'expression des parlementaires. Elle établit la monarchie parlementaire.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Bill_of_Rights_1689"
+                },
+                {
                   "id": "phi_20",
-                  "axe": "Les Lumières : séparation des pouvoirs, contrat social et droits",
+                  "axe": "Les Lumières : séparation des pouvoirs, contrat social et tolérance",
                   "date": 1748,
                   "titre": "Montesquieu publie De l'esprit des lois",
                   "description": "Publié en 1748, De l'esprit des lois de Montesquieu théorise la séparation des pouvoirs législatif, exécutif et judiciaire comme garantie contre le despotisme. L'ouvrage compare également différents systèmes politiques et climats à travers le monde pour en dégager des lois générales. Cette théorie de la séparation des pouvoirs influencera directement les Constitutions américaine et française.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/De_l%27esprit_des_lois"
                 },
                 {
+                  "id": "idp_30",
+                  "axe": "Les Lumières : séparation des pouvoirs, contrat social et tolérance",
+                  "date": 1755,
+                  "titre": "Rousseau publie le Discours sur l'inégalité",
+                  "description": "Jean-Jacques Rousseau publie le Discours sur l'origine et les fondements de l'inégalité parmi les hommes. Il y imagine un état de nature où l'homme, libre et peu dépendant de ses semblables, ne connaît pas la domination, et accuse la propriété privée et la société d'avoir creusé les inégalités. Ce texte inspire les critiques sociales des siècles suivants.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Discours_sur_l'origine_et_les_fondements_de_l'inégalité_parmi_les_hommes"
+                },
+                {
                   "id": "phi_22",
-                  "axe": "Les Lumières : séparation des pouvoirs, contrat social et droits",
+                  "axe": "Les Lumières : séparation des pouvoirs, contrat social et tolérance",
                   "date": 1762,
                   "titre": "Jean-Jacques Rousseau publie Du contrat social",
                   "description": "Publié en 1762, Du contrat social de Jean-Jacques Rousseau développe l'idée d'une souveraineté populaire fondée sur la « volonté générale », par laquelle les individus renoncent à leur liberté naturelle pour gagner une liberté civile collective. L'ouvrage inspire directement les idéaux révolutionnaires de démocratie et de souveraineté du peuple. Il demeure l'un des textes fondateurs de la pensée démocratique moderne.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Du_contrat_social"
                 },
                 {
+                  "id": "idp_31",
+                  "axe": "Les Lumières : séparation des pouvoirs, contrat social et tolérance",
+                  "date": 1763,
+                  "titre": "Voltaire publie le Traité sur la tolérance",
+                  "description": "À la suite de l'affaire Calas, Voltaire publie le Traité sur la tolérance. Il y dénonce le fanatisme religieux et plaide pour la liberté de conscience et pour une réforme de la justice. Jean Calas, injustement roué à Toulouse en 1762, est réhabilité en 1765 après une campagne que Voltaire a menée.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Traité_sur_la_tolérance"
+                },
+                {
                   "id": "phi_60",
-                  "axe": "Les Lumières : séparation des pouvoirs, contrat social et droits",
+                  "axe": "Les Lumières : séparation des pouvoirs, contrat social et tolérance",
                   "date": 1764,
                   "titre": "Cesare Beccaria, Des délits et peines",
                   "description": "Le juriste milanais Cesare Beccaria publie à Livourne Dei delitti e delle pene. Appliquant la philosophie des Lumières et de l'utilitarisme au système judiciaire, il réclame la proportionnalité stricte des peines, l'abolition définitive de la torture judiciaire et de la peine de mort, inspirant la réforme pénale des démocraties occidentales. Voltaire en publie un commentaire en 1766.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Des_d%C3%A9lits_et_des_peines"
                 },
                 {
+                  "id": "idp_32",
+                  "axe": "Les Lumières : séparation des pouvoirs, contrat social et tolérance",
+                  "date": 1795,
+                  "titre": "Kant publie Vers la paix perpétuelle",
+                  "description": "Emmanuel Kant publie Vers la paix perpétuelle, projet philosophique pour mettre fin aux guerres. Il y propose que les États soient des républiques, que le droit international repose sur une fédération d'États libres, et que chacun ait un droit d'hospitalité universel. Ses idées inspireront la Société des Nations et l'ONU.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Vers_la_paix_perpétuelle"
+                },
+                {
+                  "id": "idp_33",
+                  "axe": "Les révolutions atlantiques : droits, peuple et contre-révolution",
+                  "date": 1776,
+                  "titre": "Thomas Paine publie Le Sens commun",
+                  "description": "Thomas Paine publie Le Sens commun (Common Sense), pamphlet qui plaide pour l'indépendance des treize colonies et pour la république contre la monarchie héréditaire. Écrit dans une langue simple, il connaît un succès considérable. Il contribue à convaincre l'opinion américaine de rompre avec la Couronne.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Thomas_Paine"
+                },
+                {
+                  "id": "idp_34",
+                  "axe": "Les révolutions atlantiques : droits, peuple et contre-révolution",
+                  "date": 1776,
+                  "titre": "Déclaration d'indépendance des États-Unis",
+                  "description": "Le 4 juillet 1776, le Congrès continental adopte la Déclaration d'indépendance des États-Unis, rédigée surtout par Thomas Jefferson. Elle proclame que tous les hommes naissent égaux, dotés de droits inaliénables (la vie, la liberté, la recherche du bonheur) et que les gouvernements tiennent leur pouvoir du consentement des gouvernés. Inspirée de Locke, elle devient une référence pour les mouvements d'émancipation.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Déclaration_d'indépendance_des_États-Unis"
+                },
+                {
+                  "id": "idp_35",
+                  "axe": "Les révolutions atlantiques : droits, peuple et contre-révolution",
+                  "date": 1788,
+                  "titre": "Publication du Fédéraliste",
+                  "description": "Alexander Hamilton, James Madison et John Jay publient, sous le pseudonyme de Publius, quatre-vingt-cinq articles pour convaincre l'État de New York de ratifier la Constitution. Rassemblés sous le titre Le Fédéraliste, ils défendent un gouvernement fédéral fort, la séparation des pouvoirs et un système de contrepoids. Ils sont un classique de la pensée constitutionnelle.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Le_Fédéraliste"
+                },
+                {
+                  "id": "idp_36",
+                  "axe": "Les révolutions atlantiques : droits, peuple et contre-révolution",
+                  "date": 1789,
+                  "titre": "Sieyès publie Qu'est-ce que le tiers état ?",
+                  "description": "Dans Qu'est-ce que le tiers état ?, l'abbé Sieyès soutient que le tiers état est tout, car il porte toute la nation, mais qu'il n'a eu jusqu'ici aucun poids politique. Il réclame pour lui une représentation à la mesure de son rôle. Ce pamphlet, largement diffusé, précède de peu la transformation des États généraux en Assemblée nationale.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Qu'est-ce_que_le_Tiers-État_?"
+                },
+                {
+                  "id": "idp_37",
+                  "axe": "Les révolutions atlantiques : droits, peuple et contre-révolution",
+                  "date": 1789,
+                  "titre": "Déclaration des droits de l'homme et du citoyen",
+                  "description": "Le 26 août 1789, l'Assemblée nationale constituante adopte la Déclaration des droits de l'homme et du citoyen. Elle proclame que les hommes naissent libres et égaux en droits, que la souveraineté réside dans la nation, et garantit la liberté, la propriété, la sûreté et la résistance à l'oppression. Ce texte devient un symbole universel des droits fondamentaux.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Déclaration_des_droits_de_l'homme_et_du_citoyen_de_1789"
+                },
+                {
+                  "id": "idp_38",
+                  "axe": "Les révolutions atlantiques : droits, peuple et contre-révolution",
+                  "date": 1790,
+                  "titre": "Edmund Burke publie les Réflexions sur la Révolution de France",
+                  "description": "Edmund Burke publie les Réflexions sur la Révolution de France, qui condamnent la rupture révolutionnaire au nom de la tradition, de l'expérience historique et de l'évolution lente des institutions. Il prévoit que la Révolution mènera à la violence et à la dictature. L'ouvrage est un texte fondateur du conservatisme.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Réflexions_sur_la_Révolution_de_France"
+                },
+                {
+                  "id": "idp_39",
+                  "axe": "Les révolutions atlantiques : droits, peuple et contre-révolution",
+                  "date": 1791,
+                  "titre": "Olympe de Gouges publie la Déclaration des droits de la femme et de la citoyenne",
+                  "description": "Olympe de Gouges publie la Déclaration des droits de la femme et de la citoyenne, qui reprend la Déclaration de 1789 pour réclamer l'égalité civile et politique des femmes : « La femme naît libre et demeure égale à l'homme en droits ». Elle y écrit que la femme, ayant le droit de monter à l'échafaud, doit avoir aussi celui de monter à la tribune. Guillotinée en 1793, elle devient une figure du féminisme.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Olympe_de_Gouges"
+                },
+                {
                   "id": "phi_62",
-                  "axe": "Les Lumières : séparation des pouvoirs, contrat social et droits",
+                  "axe": "Les révolutions atlantiques : droits, peuple et contre-révolution",
                   "date": 1792,
                   "titre": "Wollstonecraft, Défense des droits des femmes",
                   "description": "La philosophe et femme de lettres britannique Mary Wollstonecraft publie A Vindication of the Rights of Woman en pleine Révolution française. Réfutant les théories de Rousseau sur l'éducation féminine, elle démontre que l'apparente frivolité des femmes résulte d'un conditionnement social et éducatif défaillant et réclame l'égalité civile, politique et éducative stricte pour les femmes. Le livre est considéré comme l'un des textes fondateurs du féminisme.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/D%C3%A9fense_des_droits_de_la_femme"
                 },
                 {
+                  "id": "idp_40",
+                  "axe": "Les révolutions atlantiques : droits, peuple et contre-révolution",
+                  "date": 1796,
+                  "titre": "Joseph de Maistre publie les Considérations sur la France",
+                  "description": "Joseph de Maistre publie les Considérations sur la France, qui présentent la Révolution comme un châtiment providentiel et condamnent l'idée d'une constitution fondée sur la seule raison humaine. Il y défend la monarchie, la tradition et le rôle de la religion dans l'ordre social. Il devient l'un des principaux théoriciens de la contre-révolution.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Joseph_de_Maistre"
+                },
+                {
+                  "id": "idp_41",
+                  "axe": "Le XIXe siècle : libéralisme, nation et socialisme",
+                  "date": 1819,
+                  "titre": "Benjamin Constant compare la liberté des Anciens et celle des Modernes",
+                  "description": "Dans un discours à l'Athénée royal de Paris, Benjamin Constant oppose la liberté des Anciens, qui consiste à participer directement au pouvoir, à celle des Modernes, faite d'indépendance privée, de sécurité et de droits individuels. Il en conclut que les Modernes doivent défendre leurs libertés individuelles et choisir des représentants. Ce texte fonde le libéralisme politique français.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/De_la_liberté_des_Anciens_comparée_à_celle_des_Modernes"
+                },
+                {
+                  "id": "idp_42",
+                  "axe": "Le XIXe siècle : libéralisme, nation et socialisme",
+                  "date": 1835,
+                  "titre": "Tocqueville publie De la démocratie en Amérique",
+                  "description": "Alexis de Tocqueville publie le premier tome de De la démocratie en Amérique, issu de son voyage aux États-Unis. Il y analyse l'égalité des conditions comme tendance irrésistible des sociétés modernes et en mesure les bienfaits, comme la liberté locale, et les dangers, comme la tyrannie de la majorité et l'individualisme. L'ouvrage reste une référence sur la démocratie.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/De_la_démocratie_en_Amérique"
+                },
+                {
                   "id": "phi_27",
-                  "axe": "Le XIXe siècle : libéralisme et socialisme",
+                  "axe": "Le XIXe siècle : libéralisme, nation et socialisme",
                   "date": 1848,
                   "titre": "Marx et Engels publient le Manifeste",
                   "description": "Publié en 1848, le Manifeste du parti communiste de Karl Marx et Friedrich Engels analyse l'histoire comme une lutte des classes et appelle les ouvriers du monde entier à s'unir contre la bourgeoisie capitaliste. Le texte paraît au moment même où éclatent les révolutions de 1848 en Europe. Il devient le texte fondateur du mouvement communiste international, dont l'influence politique marquera profondément tout le XXe siècle.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Manifeste_du_Parti_communiste"
                 },
                 {
+                  "id": "idp_43",
+                  "axe": "Le XIXe siècle : libéralisme, nation et socialisme",
+                  "date": 1848,
+                  "titre": "Convention de Seneca Falls sur les droits des femmes",
+                  "description": "À Seneca Falls, dans l'État de New York, Elizabeth Cady Stanton, Lucretia Mott et leurs compagnes organisent la première convention pour les droits des femmes. Elles adoptent une Déclaration des sentiments, calquée sur la Déclaration d'indépendance, qui réclame l'égalité civile et le droit de vote. Elle marque le début du mouvement féministe organisé aux États-Unis.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Convention_de_Seneca_Falls"
+                },
+                {
+                  "id": "idp_44",
+                  "axe": "Le XIXe siècle : libéralisme, nation et socialisme",
+                  "date": 1849,
+                  "titre": "Thoreau publie La Désobéissance civile",
+                  "description": "Henry David Thoreau publie La Désobéissance civile, après avoir passé une nuit en prison pour avoir refusé de payer un impôt, en protestation contre l'esclavage et la guerre contre le Mexique. Il y soutient que le citoyen doit obéir à sa conscience plutôt qu'à une loi injuste. L'essai inspirera Gandhi et Martin Luther King.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/La_Désobéissance_civile"
+                },
+                {
                   "id": "phi_28",
-                  "axe": "Le XIXe siècle : libéralisme et socialisme",
+                  "axe": "Le XIXe siècle : libéralisme, nation et socialisme",
                   "date": 1859,
                   "titre": "John Stuart Mill, De la liberté",
                   "description": "Publié en 1859, De la liberté de John Stuart Mill défend les libertés individuelles, notamment la liberté d'expression et de pensée, contre la tyrannie potentielle tant de l'État que de la majorité sociale. L'ouvrage fonde le libéralisme politique moderne sur des bases utilitaristes tout en protégeant fermement les minorités et les opinions dissidentes. Il demeure une référence essentielle de la pensée démocratique libérale.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/De_la_libert%C3%A9"
                 },
                 {
+                  "id": "idp_45",
+                  "axe": "Le XIXe siècle : libéralisme, nation et socialisme",
+                  "date": 1864,
+                  "titre": "Fondation de la Première Internationale",
+                  "description": "Des ouvriers français et britanniques fondent à Londres l'Association internationale des travailleurs, ou Première Internationale. Karl Marx en rédige les statuts et en devient l'une des figures dominantes. Elle rassemble socialistes, syndicalistes et anarchistes, jusqu'à la rupture entre marxistes et partisans de Bakounine, qui conduit à sa dissolution en 1876.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Association_internationale_des_travailleurs"
+                },
+                {
+                  "id": "idp_46",
+                  "axe": "Le XIXe siècle : libéralisme, nation et socialisme",
+                  "date": 1869,
+                  "titre": "John Stuart Mill publie De l'assujettissement des femmes",
+                  "description": "John Stuart Mill publie De l'assujettissement des femmes, dont l'inspiration doit beaucoup à Harriet Taylor, son épouse. Il y soutient que la subordination légale des femmes aux hommes est un reste de la loi du plus fort et qu'elle freine le progrès de l'humanité. Il plaide pour l'égalité civile et politique et pour l'accès des femmes à l'éducation et aux professions.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/De_l'assujettissement_des_femmes"
+                },
+                {
+                  "id": "idp_47",
+                  "axe": "Le XIXe siècle : libéralisme, nation et socialisme",
+                  "date": 1871,
+                  "titre": "La Commune de Paris",
+                  "description": "Après la défaite de Napoléon III face à la Prusse, Paris se soulève et proclame la Commune. Pendant soixante-douze jours, elle adopte des mesures sociales, comme l'école laïque, l'interdiction du travail de nuit des boulangers et un moratoire sur les loyers, et se veut une démocratie directe. Elle est écrasée pendant la Semaine sanglante, et Marx y voit le premier gouvernement ouvrier de l'histoire.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Commune_de_Paris_(1871)"
+                },
+                {
+                  "id": "idp_48",
+                  "axe": "Le XIXe siècle : libéralisme, nation et socialisme",
+                  "date": 1882,
+                  "titre": "Renan prononce Qu'est-ce qu'une nation ?",
+                  "description": "Dans sa conférence Qu'est-ce qu'une nation ?, prononcée à la Sorbonne, Ernest Renan répond que la nation ne se fonde ni sur la race, ni sur la langue, ni sur la religion, mais sur un passé commun et la volonté de vivre ensemble : « un plébiscite de tous les jours ». Cette conception élective s'oppose à l'idée allemande d'une nation fondée sur l'origine.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Qu'est-ce_qu'une_nation_?"
+                },
+                {
+                  "id": "idp_49",
+                  "axe": "Le premier XXe siècle : révolutions, totalitarismes et droits",
+                  "date": 1909,
+                  "titre": "Gandhi rédige le Hind Swaraj",
+                  "description": "Sur le bateau qui le ramène de Londres vers l'Afrique du Sud, Mohandas Gandhi rédige en gujarati le Hind Swaraj (« L'autonomie de l'Inde »). Il y critique la civilisation industrielle occidentale et défend l'idée que l'Inde obtiendra son indépendance par la résistance passive, la vérité et la non-violence, plutôt que par les armes. Le texte pose les bases de sa pensée et de sa stratégie.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Gandhi"
+                },
+                {
+                  "id": "idp_50",
+                  "axe": "Le premier XXe siècle : révolutions, totalitarismes et droits",
+                  "date": 1917,
+                  "titre": "Lénine rédige L'État et la Révolution",
+                  "description": "À la veille de la révolution d'Octobre, Lénine rédige L'État et la Révolution. Reprenant Marx et Engels, il soutient que l'État est un instrument de domination d'une classe sur une autre, que le prolétariat doit briser l'appareil d'État bourgeois et instaurer sa propre dictature transitoire, avant le dépérissement de l'État. Le livre devient une référence du pouvoir bolchevique.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/L'État_et_la_Révolution"
+                },
+                {
+                  "id": "idp_51",
+                  "axe": "Le premier XXe siècle : révolutions, totalitarismes et droits",
+                  "date": 1919,
+                  "titre": "Max Weber prononce Le Savant et le Politique",
+                  "description": "Dans sa conférence Le Savant et le Politique, Max Weber définit l'État comme la communauté humaine qui revendique avec succès le monopole de la violence physique légitime. Il distingue trois types de domination légitime : traditionnelle, charismatique et légale-rationnelle. Il y décrit aussi la politique comme une vocation, qui exige passion, sens des responsabilités et coup d'œil.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Le_Savant_et_le_Politique"
+                },
+                {
+                  "id": "idp_52",
+                  "axe": "Le premier XXe siècle : révolutions, totalitarismes et droits",
+                  "date": 1929,
+                  "titre": "Gramsci commence ses Cahiers de prison",
+                  "description": "Emprisonné par le régime fasciste, Antonio Gramsci commence en 1929 la rédaction des Cahiers de prison. Il y élabore le concept d'hégémonie culturelle : les classes dominantes maintiennent leur pouvoir non par la seule force, mais aussi par le consentement obtenu grâce à l'école, l'Église et les médias. Ses réflexions influencent durablement la pensée politique de gauche.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Cahiers_de_prison"
+                },
+                {
+                  "id": "idp_53",
+                  "axe": "Le premier XXe siècle : révolutions, totalitarismes et droits",
+                  "date": 1932,
+                  "titre": "Carl Schmitt publie La Notion de politique",
+                  "description": "Carl Schmitt publie La Notion de politique, où il définit le politique par la distinction entre l'ami et l'ennemi. Dans la continuité de Théologie politique (1922), il soutient que le souverain est celui qui décide de l'état d'exception. Juriste rallié au nazisme en 1933, il demeure une référence controversée, discutée aussi à gauche.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/La_Notion_de_politique"
+                },
+                {
+                  "id": "idp_54",
+                  "axe": "Le premier XXe siècle : révolutions, totalitarismes et droits",
+                  "date": 1945,
+                  "titre": "Karl Popper publie La Société ouverte et ses ennemis",
+                  "description": "Karl Popper publie La Société ouverte et ses ennemis, écrit en exil en Nouvelle-Zélande pendant la guerre. Il y critique Platon, Hegel et Marx, accusés de justifier le totalitarisme par des lois de l'histoire. Il défend une société ouverte, où l'on peut critiquer et remplacer les gouvernants sans violence, par la démocratie.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/La_Société_ouverte_et_ses_ennemis"
+                },
+                {
+                  "id": "idp_55",
+                  "axe": "Le premier XXe siècle : révolutions, totalitarismes et droits",
+                  "date": 1948,
+                  "titre": "Adoption de la Déclaration universelle des droits de l'homme",
+                  "description": "Le 10 décembre 1948, l'Assemblée générale des Nations unies adopte à Paris la Déclaration universelle des droits de l'homme, préparée par une commission présidée par Eleanor Roosevelt, où René Cassin joue un rôle majeur. Elle proclame les droits civils, politiques, économiques, sociaux et culturels de toute personne. Elle n'a pas force obligatoire, mais devient un modèle pour les traités et les constitutions.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Déclaration_universelle_des_droits_de_l'homme"
+                },
+                {
                   "id": "phi_35",
-                  "axe": "Le XXe siècle : totalitarisme et justice",
+                  "axe": "Le premier XXe siècle : révolutions, totalitarismes et droits",
                   "date": 1951,
                   "titre": "Hannah Arendt, Les Origines du totalitarisme",
                   "description": "Publié en 1951, Les Origines du totalitarisme de Hannah Arendt analyse les mécanismes communs du nazisme et du stalinisme, notamment la terreur de masse, la propagande et la destruction de la pluralité humaine. L'ouvrage s'appuie sur son expérience personnelle de réfugiée juive fuyant l'Allemagne nazie. Il demeure une référence majeure de la philosophie politique du XXe siècle pour comprendre les régimes totalitaires.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Les_Origines_du_totalitarisme"
                 },
                 {
+                  "id": "idp_56",
+                  "axe": "Après 1950 : décolonisation, liberté, justice et mondialisation",
+                  "date": 1958,
+                  "titre": "Isaiah Berlin distingue deux conceptions de la liberté",
+                  "description": "Dans sa leçon inaugurale à Oxford, Isaiah Berlin distingue deux conceptions de la liberté : la liberté négative, absence d'obstacle ou de contrainte, et la liberté positive, capacité de se gouverner soi-même. Il met en garde contre le danger de justifier l'oppression au nom d'une liberté positive. Ce texte nourrit les débats contemporains sur le libéralisme.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Isaiah_Berlin"
+                },
+                {
+                  "id": "idp_57",
+                  "axe": "Après 1950 : décolonisation, liberté, justice et mondialisation",
+                  "date": 1961,
+                  "titre": "Frantz Fanon publie Les Damnés de la terre",
+                  "description": "Frantz Fanon, psychiatre martiniquais engagé auprès du FLN algérien, publie Les Damnés de la terre, préfacé par Jean-Paul Sartre. Il y analyse la violence de la colonisation et justifie la lutte armée des peuples colonisés pour se libérer, tout en mettant en garde contre les nouvelles élites nationales. Le livre devient une référence des mouvements anticoloniaux.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Les_Damnés_de_la_Terre"
+                },
+                {
+                  "id": "idp_58",
+                  "axe": "Après 1950 : décolonisation, liberté, justice et mondialisation",
+                  "date": 1963,
+                  "titre": "Martin Luther King écrit la Lettre de la prison de Birmingham",
+                  "description": "Emprisonné à Birmingham, en Alabama, pour avoir enfreint une interdiction de manifester, Martin Luther King écrit sa Lettre de la prison de Birmingham. Il y défend la désobéissance civile non violente contre les lois injustes, en réponse à des pasteurs blancs qui lui demandaient d'attendre. La lettre devient un texte majeur du mouvement des droits civiques.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Lettre_de_la_prison_de_Birmingham"
+                },
+                {
                   "id": "phi_36",
-                  "axe": "Le XXe siècle : totalitarisme et justice",
+                  "axe": "Après 1950 : décolonisation, liberté, justice et mondialisation",
                   "date": 1971,
                   "titre": "John Rawls, Théorie de la justice",
                   "description": "Le philosophe américain John Rawls publie A Theory of Justice à Harvard. Renouvelant le contractualisme à travers l'expérience de pensée du « voile d'ignorance », il formule les deux principes fondamentaux de la justice comme équité : égale liberté pour tous et principe de différence favorisant les plus désavantagés. Le livre est devenu l'un des plus influents de la philosophie politique contemporaine.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Th%C3%A9orie_de_la_justice"
+                },
+                {
+                  "id": "idp_59",
+                  "axe": "Après 1950 : décolonisation, liberté, justice et mondialisation",
+                  "date": 1974,
+                  "titre": "Robert Nozick publie Anarchie, État et utopie",
+                  "description": "Robert Nozick publie Anarchie, État et utopie, en réponse à Rawls. Il y défend un « État minimal » limité à la protection contre la force, le vol et la fraude, et refuse la redistribution forcée, qu'il juge comparable à un travail forcé. L'ouvrage devient une référence du libertarianisme.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Anarchie,_État_et_utopie"
+                },
+                {
+                  "id": "idp_60",
+                  "axe": "Après 1950 : décolonisation, liberté, justice et mondialisation",
+                  "date": 1983,
+                  "titre": "Benedict Anderson publie Imagined Communities",
+                  "description": "Benedict Anderson publie Imagined Communities, qui définit la nation comme une « communauté politique imaginée » : ses membres ne se connaissent pas, mais partagent le sentiment d'appartenir à un même ensemble. Il montre le rôle de l'imprimerie et de la presse dans la naissance des nationalismes. Le livre renouvelle l'étude du nationalisme.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Benedict_Anderson"
+                },
+                {
+                  "id": "idp_61",
+                  "axe": "Après 1950 : décolonisation, liberté, justice et mondialisation",
+                  "date": 1989,
+                  "titre": "Fukuyama publie « La fin de l'histoire ? »",
+                  "description": "Francis Fukuyama publie dans la revue The National Interest l'article « La fin de l'histoire ? », au moment de la chute du bloc communiste. Il soutient que la démocratie libérale pourrait constituer le point d'aboutissement de l'évolution idéologique de l'humanité. L'idée, développée en livre en 1992, est vivement discutée.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/La_Fin_de_l'histoire_et_le_Dernier_Homme"
+                },
+                {
+                  "id": "idp_62",
+                  "axe": "Après 1950 : décolonisation, liberté, justice et mondialisation",
+                  "date": 1993,
+                  "titre": "Samuel Huntington publie « Le choc des civilisations ? »",
+                  "description": "Samuel Huntington publie dans Foreign Affairs l'article « Le choc des civilisations ? », développé en livre en 1996. Il y soutient que, après la guerre froide, les principaux conflits opposeront non plus des idéologies ou des États mais de grandes aires culturelles et religieuses. La thèse suscite un très large débat, avec de nombreuses critiques.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Choc_des_civilisations"
                 }
               ],
               "axeOrder": [
-                "La Renaissance : le Prince et l'utopie",
-                "L'Âge classique : souveraineté et contrat",
-                "Les Lumières : séparation des pouvoirs, contrat social et droits",
-                "Le XIXe siècle : libéralisme et socialisme",
-                "Le XXe siècle : totalitarisme et justice"
+                "L'Antiquité : la cité, la loi et le meilleur régime",
+                "Le Moyen Âge : pouvoir spirituel, pouvoir temporel et souveraineté",
+                "La Renaissance : le Prince, l'utopie et la résistance",
+                "L'Âge classique : souveraineté, contrat et droit",
+                "Les Lumières : séparation des pouvoirs, contrat social et tolérance",
+                "Les révolutions atlantiques : droits, peuple et contre-révolution",
+                "Le XIXe siècle : libéralisme, nation et socialisme",
+                "Le premier XXe siècle : révolutions, totalitarismes et droits",
+                "Après 1950 : décolonisation, liberté, justice et mondialisation"
               ],
               "essentiel": [
                 "phi_13",
@@ -41379,7 +41977,21 @@
                 "phi_22",
                 "phi_27",
                 "phi_28",
-                "phi_35"
+                "phi_35",
+                "idp_2",
+                "idp_5",
+                "idp_6",
+                "idp_16",
+                "idp_23",
+                "idp_21",
+                "idp_25",
+                "idp_29",
+                "idp_34",
+                "idp_37",
+                "idp_42",
+                "idp_51",
+                "idp_55",
+                "idp_61"
               ]
             },
             {
