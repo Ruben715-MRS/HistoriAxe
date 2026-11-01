@@ -1,7 +1,7 @@
 {
   "_meta": {
     "titre": "Ce jour-là dans l'histoire",
-    "etat": "237 jours sur 366 rédigés, 4 faits par jour, dates vérifiées sur les pages Wikipédia de chaque jour ; à relire par un enseignant",
+    "etat": "279 jours sur 366 rédigés, 4 faits par jour, dates vérifiées sur les pages Wikipédia de chaque jour ; à relire par un enseignant",
     "relecture": "À relire par un enseignant avant publication",
     "regles": "Une entrée par fait, date exacte (jour, mois, année). Avant le 15 octobre 1582, style « julien ». Au plus une entrée « phare » par jour. Les dates incertaines ne sont pas publiées."
   },
@@ -7342,6 +7342,1306 @@
         "titre": "Indépendance de l'Ukraine",
         "explication": "L'Ukraine proclame son indépendance vis-à-vis de l'URSS, quelques jours après l'échec du putsch de Moscou.",
         "wikipedia": "https://fr.wikipedia.org/wiki/Histoire_de_l'Ukraine"
+      }
+    ],
+    "08-25": [
+      {
+        "annee": 1944,
+        "style": "gregorien",
+        "titre": "Libération de Paris",
+        "explication": "Paris est libérée de l'occupation allemande : la 2e division blindée du général Leclerc et les combattants de la Résistance entrent dans la capitale après quatre années de nazisme.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/lib%C3%A9ration_de_Paris",
+        "phare": true
+      },
+      {
+        "annee": 1830,
+        "style": "gregorien",
+        "titre": "Début de la révolution belge",
+        "explication": "À Bruxelles, des émeutes éclatent après la représentation de l'opéra « La Muette de Portici » : c'est le début de la révolution qui mènera à l'indépendance de la Belgique.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/r%C3%A9volution_belge"
+      },
+      {
+        "annee": 1920,
+        "style": "gregorien",
+        "titre": "Victoire polonaise à Varsovie",
+        "explication": "À Varsovie, les troupes polonaises du maréchal Piłsudski l'emportent sur l'Armée rouge : la victoire arrête l'avancée bolchévique vers l'Europe centrale.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Bataille_de_Varsovie_(1920)"
+      },
+      {
+        "annee": 1912,
+        "style": "gregorien",
+        "titre": "Naissance du Kuomintang",
+        "explication": "Le Kuomintang, parti nationaliste chinois, naît de la fusion de plusieurs mouvements révolutionnaires, autour de Sun Yat-sen.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Kuomintang"
+      }
+    ],
+    "08-26": [
+      {
+        "annee": 1789,
+        "style": "gregorien",
+        "titre": "Déclaration des droits de l'homme et du citoyen",
+        "explication": "L'Assemblée nationale constituante adopte à Versailles la Déclaration des droits de l'homme et du citoyen, texte fondateur des libertés individuelles et de l'égalité devant la loi.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/D%C3%A9claration_des_droits_de_l'homme_et_du_citoyen_de_1789",
+        "phare": true
+      },
+      {
+        "annee": 1346,
+        "style": "julien",
+        "titre": "Bataille de Crécy",
+        "explication": "À Crécy, l'armée anglaise d'Édouard III bat l'armée française de Philippe VI : la défaite de la chevalerie française marque la guerre de Cent Ans.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Cr%C3%A9cy"
+      },
+      {
+        "annee": 1071,
+        "style": "julien",
+        "titre": "Bataille de Manzikert",
+        "explication": "À Manzikert, le sultan seldjoukide Alp Arslan défait l'empereur byzantin Romain IV Diogène : la défaite ouvre l'Anatolie aux conquêtes turques.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Manzikert"
+      },
+      {
+        "annee": 1940,
+        "style": "gregorien",
+        "titre": "Le Tchad rejoint la France libre",
+        "explication": "Le Tchad, gouverné par Félix Eboué, se rallie officiellement à la France libre du général de Gaulle.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Tchad"
+      }
+    ],
+    "08-27": [
+      {
+        "annee": 1928,
+        "style": "gregorien",
+        "titre": "Pacte Briand-Kellogg",
+        "explication": "À Paris, les pays signataires du pacte Briand-Kellogg s'engagent à renoncer à la guerre pour régler leurs différends : le texte est un jalon du droit international.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/pacte_Briand-Kellogg",
+        "phare": true
+      },
+      {
+        "annee": 1883,
+        "style": "gregorien",
+        "titre": "Éruption du Krakatoa",
+        "explication": "Le volcan Krakatoa explose, dans le détroit de la Sonde, en Indonésie : l'éruption, entendue à plusieurs milliers de kilomètres, déclenche un tsunami meurtrier.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/%C3%89ruption_du_Krakatoa_en_1883"
+      },
+      {
+        "annee": 1776,
+        "style": "gregorien",
+        "titre": "Bataille de Long Island",
+        "explication": "Les Britanniques battent les insurgés américains à Long Island et prennent New York, qu'ils occuperont jusqu'en 1783.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Long_Island"
+      },
+      {
+        "annee": 1896,
+        "style": "gregorien",
+        "titre": "Bombardement de Zanzibar",
+        "explication": "La marine britannique bombarde le palais du sultan de Zanzibar : le conflit dure environ quarante minutes, c'est la « guerre la plus courte de l'histoire ».",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bombardement_de_Zanzibar"
+      }
+    ],
+    "08-28": [
+      {
+        "annee": 1963,
+        "style": "gregorien",
+        "titre": "Discours « I have a dream »",
+        "explication": "Martin Luther King prononce à Washington son discours « I have a dream », lors de la marche pour le travail et la liberté : il devient une figure centrale du mouvement des droits civiques.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Martin_Luther_King",
+        "phare": true
+      },
+      {
+        "annee": 1793,
+        "style": "gregorien",
+        "titre": "Début du siège de Toulon",
+        "explication": "Commence le siège de Toulon, livrée aux Britanniques par les royalistes : la ville sera reprise en décembre par les troupes républicaines, où se distingue un jeune officier, Bonaparte.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Si%C3%A8ge_de_Toulon_(1793)"
+      },
+      {
+        "annee": 2000,
+        "style": "gregorien",
+        "titre": "Signature de l'accord d'Arusha",
+        "explication": "Des accords sont signés à Arusha, en Tanzanie, pour mettre fin à la guerre civile burundaise, qui dure depuis 1993.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/accord_d'Arusha_(Burundi)"
+      },
+      {
+        "annee": 1913,
+        "style": "gregorien",
+        "titre": "Inauguration du palais de la Paix",
+        "explication": "Le palais de la Paix est inauguré à La Haye, aux Pays-Bas : il accueillera plus tard la Cour internationale de justice de l'ONU.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/palais_de_la_Paix"
+      }
+    ],
+    "08-29": [
+      {
+        "annee": 1756,
+        "style": "gregorien",
+        "titre": "Début de la guerre de Sept Ans",
+        "explication": "La Prusse de Frédéric II envahit la Saxe : commence la guerre de Sept Ans, premier conflit véritablement mondial, opposant la France et l'Autriche à la Prusse et au Royaume-Uni.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/guerre_de_Sept_Ans",
+        "phare": true
+      },
+      {
+        "annee": 1533,
+        "style": "julien",
+        "titre": "Exécution d'Atahualpa",
+        "explication": "L'Inca Atahualpa est exécuté à Cajamarca, sur ordre de Pizarro : la chute de l'empire inca est désormais proche.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Atahualpa"
+      },
+      {
+        "annee": 1842,
+        "style": "gregorien",
+        "titre": "Traité de Nankin",
+        "explication": "Le traité de Nankin met fin à la première guerre de l'opium : la Chine cède Hong Kong aux Britanniques et ouvre plusieurs ports au commerce étranger.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/trait%C3%A9_de_Nankin"
+      },
+      {
+        "annee": 2005,
+        "style": "gregorien",
+        "titre": "L'ouragan Katrina frappe La Nouvelle-Orléans",
+        "explication": "L'ouragan Katrina atteint les côtes de la Louisiane : La Nouvelle-Orléans est ravagée par les inondations, et la catastrophe fait plus de mille huit cents morts.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/ouragan_Katrina"
+      }
+    ],
+    "08-30": [
+      {
+        "annee": 1963,
+        "style": "gregorien",
+        "titre": "Mise en place du téléphone rouge",
+        "explication": "Les États-Unis et l'Union soviétique relient leurs dirigeants par une ligne directe, le « téléphone rouge », pour éviter une guerre nucléaire par erreur.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/t%C3%A9l%C3%A9phone_rouge",
+        "phare": true
+      },
+      {
+        "annee": 1363,
+        "style": "julien",
+        "titre": "Bataille navale du lac Poyang",
+        "explication": "Sur le lac Poyang, Zhu Yuanzhang affronte une flotte rivale : sa victoire prépare la chute de la dynastie mongole des Yuan.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_navale_du_lac_Poyang"
+      },
+      {
+        "annee": 1483,
+        "style": "julien",
+        "titre": "Avènement de Charles VIII",
+        "explication": "Charles VIII devient roi de France à treize ans, sous la régence de sa sœur Anne de Beaujeu, après la mort de Louis XI.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Charles_VIII_(roi_de_France)"
+      },
+      {
+        "annee": 1999,
+        "style": "gregorien",
+        "titre": "Référendum sur l'indépendance du Timor oriental",
+        "explication": "Lors d'un référendum organisé par l'ONU, les Est-Timorais votent massivement pour l'indépendance : le pays accédera à la souveraineté en 2002.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Histoire_du_Timor_oriental"
+      }
+    ],
+    "08-31": [
+      {
+        "annee": 1939,
+        "style": "gregorien",
+        "titre": "Opération Himmler",
+        "explication": "Des SS déguisés en Polonais simulent une attaque contre la radio de Gleiwitz : ce faux prétexte sert à l'Allemagne nazie pour envahir la Pologne le lendemain.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/op%C3%A9ration_Himmler",
+        "phare": true
+      },
+      {
+        "annee": 1763,
+        "style": "gregorien",
+        "titre": "Rio de Janeiro capitale du Brésil",
+        "explication": "Rio de Janeiro devient la capitale de la colonie portugaise du Brésil, en remplacement de Salvador de Bahia.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Rio_de_Janeiro"
+      },
+      {
+        "annee": 1957,
+        "style": "gregorien",
+        "titre": "Indépendance de la Malaisie",
+        "explication": "La Fédération des États malais proclame son indépendance vis-à-vis du Royaume-Uni, à Kuala Lumpur.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Malaisie"
+      },
+      {
+        "annee": 1991,
+        "style": "gregorien",
+        "titre": "Indépendance de l'Ouzbékistan",
+        "explication": "L'Ouzbékistan proclame son indépendance vis-à-vis de l'URSS, à l'approche de la dissolution de l'Union soviétique.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Ouzb%C3%A9kistan"
+      }
+    ],
+    "09-01": [
+      {
+        "annee": 1939,
+        "style": "gregorien",
+        "titre": "Invasion de la Pologne",
+        "explication": "L'armée allemande envahit la Pologne sans déclaration de guerre : c'est le début de la Seconde Guerre mondiale en Europe.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Campagne_de_Pologne_(1939)",
+        "phare": true
+      },
+      {
+        "annee": 1715,
+        "style": "gregorien",
+        "titre": "Mort de Louis XIV",
+        "explication": "Louis XIV meurt à Versailles après un règne de soixante-douze ans, le plus long de l'histoire de France : son arrière-petit-fils Louis XV, âgé de cinq ans, lui succède."
+      },
+      {
+        "annee": 1864,
+        "style": "gregorien",
+        "titre": "Conférence de Charlottetown",
+        "explication": "À Charlottetown, des délégués des colonies britanniques d'Amérique du Nord discutent d'une union : c'est le point de départ de la Confédération canadienne.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/conf%C3%A9rence_de_Charlottetown"
+      },
+      {
+        "annee": 1969,
+        "style": "gregorien",
+        "titre": "Fin de la monarchie libyenne",
+        "explication": "Un coup d'État militaire mené par Mouammar Kadhafi renverse le roi Idris Ier et abolit la monarchie en Libye.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/monarchie_libyenne"
+      }
+    ],
+    "09-02": [
+      {
+        "annee": 1945,
+        "style": "gregorien",
+        "titre": "Capitulation du Japon",
+        "explication": "À bord du cuirassé USS Missouri, dans la baie de Tokyo, le Japon signe sa capitulation : c'est la fin de la Seconde Guerre mondiale.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/reddition_du_Japon",
+        "phare": true
+      },
+      {
+        "annee": 1792,
+        "style": "gregorien",
+        "titre": "Massacres de Septembre",
+        "explication": "Dans les prisons parisiennes, des milliers de détenus sont massacrés : plus d'un millier de personnes sont tuées en quelques jours, pendant la Révolution française.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/massacres_de_Septembre"
+      },
+      {
+        "annee": 1898,
+        "style": "gregorien",
+        "titre": "Bataille d'Omdurman",
+        "explication": "À Omdurman, au Soudan, l'armée anglo-égyptienne de Kitchener écrase les mahdistes : la victoire permet la reconquête du pays.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_d'Omdurman"
+      },
+      {
+        "annee": 1666,
+        "style": "gregorien",
+        "titre": "Grand incendie de Londres",
+        "explication": "Un incendie ravage Londres pendant plusieurs jours : une grande partie de la ville, construite en bois, est détruite.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/grand_incendie_de_Londres"
+      }
+    ],
+    "09-03": [
+      {
+        "annee": 1939,
+        "style": "gregorien",
+        "titre": "Déclarations de guerre à l'Allemagne",
+        "explication": "La France et le Royaume-Uni déclarent la guerre à l'Allemagne nazie, deux jours après l'invasion de la Pologne.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Chronologie_de_la_Seconde_Guerre_mondiale",
+        "phare": true
+      },
+      {
+        "annee": 1783,
+        "style": "gregorien",
+        "titre": "Traité de Paris",
+        "explication": "Le traité de Paris met fin à la guerre d'indépendance américaine : le Royaume-Uni reconnaît l'indépendance des États-Unis.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Trait%C3%A9_de_Paris_(1783)"
+      },
+      {
+        "annee": 1967,
+        "style": "gregorien",
+        "titre": "Dagen H",
+        "explication": "La Suède passe à la conduite à droite, lors du « Dagen H » : le pays roulait à gauche depuis des décennies.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Dagen_H"
+      },
+      {
+        "annee": 1971,
+        "style": "gregorien",
+        "titre": "Indépendance du Qatar",
+        "explication": "Le Qatar accède à l'indépendance vis-à-vis du Royaume-Uni, dont il était le protectorat.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Qatar"
+      }
+    ],
+    "09-04": [
+      {
+        "annee": 1989,
+        "style": "gregorien",
+        "titre": "Première des « manifestations du lundi » à Leipzig",
+        "explication": "À Leipzig, la première des « manifestations du lundi » réunit des milliers de personnes pour réclamer des réformes : le mouvement contribuera à la chute du régime est-allemand.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/manifestations_du_lundi",
+        "phare": true
+      },
+      {
+        "annee": 1870,
+        "style": "gregorien",
+        "titre": "Proclamation de la Troisième République",
+        "explication": "À Paris, la République est proclamée après la capture de Napoléon III à Sedan : le régime durera jusqu'en 1940.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Troisi%C3%A8me_R%C3%A9publique_(France)"
+      },
+      {
+        "annee": 1957,
+        "style": "gregorien",
+        "titre": "Neuf de Little Rock",
+        "explication": "À Little Rock, dans l'Arkansas, la garde nationale empêche neuf lycéens noirs d'entrer dans leur établissement : la ségrégation scolaire devient un enjeu majeur des droits civiques.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Neuf_de_Little_Rock"
+      },
+      {
+        "annee": 1970,
+        "style": "gregorien",
+        "titre": "Élection de Salvador Allende",
+        "explication": "Salvador Allende est élu président du Chili : c'est le premier responsable marxiste élu président par voie démocratique en Amérique latine.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Salvador_Allende"
+      }
+    ],
+    "09-05": [
+      {
+        "annee": 1978,
+        "style": "gregorien",
+        "titre": "Ouverture des négociations de Camp David",
+        "explication": "Sous l'égide des États-Unis, l'Égypte et Israël ouvrent les négociations de Camp David : elles aboutiront aux accords de paix de 1979.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Accords_de_Camp_David",
+        "phare": true
+      },
+      {
+        "annee": 1905,
+        "style": "gregorien",
+        "titre": "Traité de Portsmouth",
+        "explication": "Le traité de Portsmouth met fin à la guerre russo-japonaise, remportée par le Japon : Tokyo obtient le sud de l'île de Sakhaline et une influence sur la Corée.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/trait%C3%A9_de_Portsmouth"
+      },
+      {
+        "annee": 1781,
+        "style": "gregorien",
+        "titre": "Bataille de la baie de Chesapeake",
+        "explication": "Une flotte française commandée par l'amiral de Grasse bat la flotte britannique : elle ferme la baie de Chesapeake, ce qui contribuera à la capitulation de Yorktown.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_la_baie_de_Chesapeake"
+      },
+      {
+        "annee": 1960,
+        "style": "gregorien",
+        "titre": "Léopold Sédar Senghor élu président du Sénégal",
+        "explication": "Léopold Sédar Senghor est élu président de la République du Sénégal : il en devient le premier chef de l'État.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/L%C3%A9opold_S%C3%A9dar_Senghor"
+      }
+    ],
+    "09-06": [
+      {
+        "annee": 1914,
+        "style": "gregorien",
+        "titre": "Première bataille de la Marne",
+        "explication": "Commence la première bataille de la Marne : les armées française et britannique arrêtent l'avance allemande, qui n'atteindra jamais Paris.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/premi%C3%A8re_bataille_de_la_Marne",
+        "phare": true
+      },
+      {
+        "annee": 1901,
+        "style": "gregorien",
+        "titre": "Assassinat de William McKinley",
+        "explication": "Le président américain William McKinley est blessé par balles à Buffalo par un anarchiste ; il meurt quelques jours plus tard, et Theodore Roosevelt lui succède.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/assassinat_de_William_McKinley"
+      },
+      {
+        "annee": 1522,
+        "style": "julien",
+        "titre": "Retour du Victoria à Séville",
+        "explication": "Le Victoria, dirigé par Juan Sebastián Elcano, achève le premier tour du monde : sur l'ensemble de l'expédition de Magellan, seule une poignée d'hommes revient.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/S%C3%A9ville"
+      },
+      {
+        "annee": 1689,
+        "style": "gregorien",
+        "titre": "Traité de Nertchinsk",
+        "explication": "Le traité de Nertchinsk fixe la frontière entre l'Empire russe et la Chine des Qing : c'est le premier traité signé par la Russie avec la Chine.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/trait%C3%A9_de_Nertchinsk"
+      }
+    ],
+    "09-07": [
+      {
+        "annee": 1940,
+        "style": "gregorien",
+        "titre": "Début du Blitz",
+        "explication": "La Luftwaffe lance des bombardements massifs sur Londres : le Blitz frappera la capitale britannique pendant huit mois.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Blitz",
+        "phare": true
+      },
+      {
+        "annee": 1822,
+        "style": "gregorien",
+        "titre": "Indépendance du Brésil",
+        "explication": "Pierre Ier proclame l'indépendance du Brésil, sur les rives du ruisseau d'Ipiranga, près de São Paulo.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Br%C3%A9sil"
+      },
+      {
+        "annee": 1860,
+        "style": "gregorien",
+        "titre": "Garibaldi entre à Naples",
+        "explication": "Garibaldi entre à Naples, après sa victoire sur les Bourbons : la conquête de l'Italie du Sud touche à sa fin.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_des_Mille"
+      },
+      {
+        "annee": 1901,
+        "style": "gregorien",
+        "titre": "Protocole de paix avec les Boxers",
+        "explication": "Le protocole de paix signé par la Chine et les puissances étrangères met fin à la révolte des Boxers et impose à Pékin de lourdes indemnités.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/protocole_de_paix_Boxer"
+      }
+    ],
+    "09-08": [
+      {
+        "annee": 1941,
+        "style": "gregorien",
+        "titre": "Début du siège de Léningrad",
+        "explication": "Les armées allemandes encerclent Léningrad : le siège, qui durera 872 jours, fera des centaines de milliers de morts parmi les civils.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/si%C3%A8ge_de_L%C3%A9ningrad",
+        "phare": true
+      },
+      {
+        "annee": 1760,
+        "style": "gregorien",
+        "titre": "Capitulation de Montréal",
+        "explication": "Montréal capitule devant les armées britanniques : c'est la fin de la Nouvelle-France.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Montr%C3%A9al"
+      },
+      {
+        "annee": 1978,
+        "style": "gregorien",
+        "titre": "Vendredi noir à Téhéran",
+        "explication": "À Téhéran, l'armée tire sur des manifestants : ce « vendredi noir » est l'un des moments clés de la révolution iranienne.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/vendredi_noir_(1978)"
+      },
+      {
+        "annee": 1963,
+        "style": "gregorien",
+        "titre": "Première constitution de l'Algérie indépendante",
+        "explication": "L'Algérie adopte par référendum sa première constitution, un an après son indépendance.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Constitution_alg%C3%A9rienne_de_1963"
+      }
+    ],
+    "09-09": [
+      {
+        "annee": 1776,
+        "style": "gregorien",
+        "titre": "Naissance du nom « États-Unis d'Amérique »",
+        "explication": "Le Congrès continental adopte le nom d'« États-Unis d'Amérique » pour désigner la nouvelle nation issue des treize colonies britanniques.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Treize_colonies_britanniques_en_Am%C3%A9rique_du_Nord",
+        "phare": true
+      },
+      {
+        "annee": 1513,
+        "style": "julien",
+        "titre": "Bataille de Flodden",
+        "explication": "À Flodden, les Anglais battent l'armée écossaise : le roi Jacques IV d'Écosse est tué au combat.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Flodden_Field"
+      },
+      {
+        "annee": 1939,
+        "style": "gregorien",
+        "titre": "Résistance de la péninsule de Hel",
+        "explication": "La péninsule de Hel résiste aux Allemands pendant plus d'un mois : la garnison polonaise ne capitule qu'en octobre 1939.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Hel"
+      },
+      {
+        "annee": 1948,
+        "style": "gregorien",
+        "titre": "Proclamation de la Corée du Nord",
+        "explication": "La République démocratique populaire de Corée est proclamée au nord du 38e parallèle : la division de la péninsule coréenne est officialisée.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Histoire_de_la_Cor%C3%A9e_du_Nord"
+      }
+    ],
+    "09-10": [
+      {
+        "annee": 1919,
+        "style": "gregorien",
+        "titre": "Traité de Saint-Germain-en-Laye",
+        "explication": "Le traité de Saint-Germain-en-Laye, signé avec la République d'Autriche, consacre le démembrement de l'empire austro-hongrois après la Première Guerre mondiale.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/trait%C3%A9_de_Saint-Germain-en-Laye_(1919)",
+        "phare": true
+      },
+      {
+        "annee": 1721,
+        "style": "gregorien",
+        "titre": "Traité de Nystad",
+        "explication": "Le traité de Nystad met fin à la Grande Guerre du Nord : la Suède cède à la Russie l'Estonie, la Livonie et l'Ingrie, ouvrant ainsi Saint-Pétersbourg sur la Baltique.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/trait%C3%A9_de_Nystad"
+      },
+      {
+        "annee": 1622,
+        "style": "gregorien",
+        "titre": "Grand martyre de Nagasaki",
+        "explication": "À Nagasaki, cinquante-deux chrétiens, missionnaires et convertis, sont exécutés pendant la persécution ordonnée par le shogunat.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/grand_martyre_de_Nagasaki"
+      },
+      {
+        "annee": 1898,
+        "style": "gregorien",
+        "titre": "Assassinat de l'impératrice Sissi",
+        "explication": "L'impératrice Élisabeth d'Autriche, dite Sissi, est poignardée à Genève par un anarchiste italien.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/%C3%89lisabeth_de_Wittelsbach"
+      }
+    ],
+    "09-11": [
+      {
+        "annee": 2001,
+        "style": "gregorien",
+        "titre": "Attentats du 11 septembre",
+        "explication": "Des attentats coordonnés frappent New York et Washington : près de trois mille personnes meurent, et le monde entre dans l'ère de la « guerre contre le terrorisme ».",
+        "wikipedia": "https://fr.wikipedia.org/wiki/attentats_du_11_septembre_2001",
+        "phare": true
+      },
+      {
+        "annee": 1973,
+        "style": "gregorien",
+        "titre": "Coup d'État au Chili",
+        "explication": "Un coup d'État militaire mené par Augusto Pinochet renverse le président Salvador Allende, qui meurt lors de l'assaut du palais de La Moneda.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Coup_d'%C3%89tat_du_11_septembre_1973_au_Chili"
+      },
+      {
+        "annee": 1714,
+        "style": "gregorien",
+        "titre": "Prise de Barcelone",
+        "explication": "Barcelone capitule devant Philippe V d'Espagne : la prise de la capitale catalane met fin à la guerre de Succession d'Espagne en Catalogne.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Si%C3%A8ge_de_Barcelone_(1713-1714)"
+      },
+      {
+        "annee": 1565,
+        "style": "julien",
+        "titre": "Fin du Grand Siège de Malte",
+        "explication": "Les Ottomans lèvent le siège de Malte après quatre mois de combats : la victoire des chevaliers hospitaliers arrête l'expansion ottomane en Méditerranée.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Grand_Si%C3%A8ge_de_Malte"
+      }
+    ],
+    "09-12": [
+      {
+        "annee": 1683,
+        "style": "gregorien",
+        "titre": "Bataille de Vienne",
+        "explication": "La coalition menée par le roi de Pologne Jean III Sobieski défait l'armée ottomane devant Vienne : le siège de la capitale autrichienne est levé.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Vienne",
+        "phare": true
+      },
+      {
+        "annee": 1213,
+        "style": "julien",
+        "titre": "Bataille de Muret",
+        "explication": "À Muret, Simon de Montfort bat le roi d'Aragon Pierre II, allié des cathares : le roi est tué au combat.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Muret"
+      },
+      {
+        "annee": 1974,
+        "style": "gregorien",
+        "titre": "Destitution de Haïlé Sélassié",
+        "explication": "L'armée éthiopienne destitue l'empereur Haïlé Sélassié Ier, qui règne depuis plus de quarante ans, et met fin à la monarchie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Ha%C3%AFl%C3%A9_S%C3%A9lassi%C3%A9_Ier"
+      },
+      {
+        "annee": 1915,
+        "style": "gregorien",
+        "titre": "Sauvetage du Musa Dagh",
+        "explication": "La marine française sauve les Arméniens réfugiés sur le Musa Dagh, assiégés par l'armée ottomane pendant le génocide arménien.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Musa_Dagh"
+      }
+    ],
+    "09-13": [
+      {
+        "annee": 1515,
+        "style": "julien",
+        "titre": "Bataille de Marignan",
+        "explication": "À Marignan, François Ier bat les mercenaires suisses de Maximilien Sforza : la victoire permet à la France de conquérir le duché de Milan.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Marignan",
+        "phare": true
+      },
+      {
+        "annee": 1759,
+        "style": "gregorien",
+        "titre": "Bataille des Plaines d'Abraham",
+        "explication": "Devant Québec, les troupes britanniques de Wolfe battent les Français de Montcalm : la bataille des Plaines d'Abraham décide du sort de la Nouvelle-France.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_des_Plaines_d'Abraham"
+      },
+      {
+        "annee": 1993,
+        "style": "gregorien",
+        "titre": "Signature des accords d'Oslo",
+        "explication": "À Washington, Yitzhak Rabin et Yasser Arafat signent les accords d'Oslo, une étape majeure du processus de paix israélo-palestinien.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/accords_d'Oslo"
+      },
+      {
+        "annee": 1968,
+        "style": "gregorien",
+        "titre": "L'Albanie quitte le pacte de Varsovie",
+        "explication": "L'Albanie se retire du pacte de Varsovie pour protester contre l'invasion de la Tchécoslovaquie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Albanie"
+      }
+    ],
+    "09-14": [
+      {
+        "annee": 1812,
+        "style": "gregorien",
+        "titre": "Prise de Moscou",
+        "explication": "Napoléon entre dans Moscou, désertée et en partie incendiée par les Russes : il espère négocier la paix, mais le tsar refuse.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/prise_de_Moscou",
+        "phare": true
+      },
+      {
+        "annee": 1791,
+        "style": "gregorien",
+        "titre": "Déclaration des droits de la femme et de la citoyenne",
+        "explication": "Olympe de Gouges publie la Déclaration des droits de la femme et de la citoyenne, réponse féministe à la Déclaration de 1789.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Olympe_de_Gouges"
+      },
+      {
+        "annee": 1960,
+        "style": "gregorien",
+        "titre": "Naissance de l'OPEP",
+        "explication": "À Bagdad, les pays producteurs de pétrole, dont l'Arabie saoudite et l'Iran, fondent l'OPEP pour défendre leurs revenus pétroliers.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Organisation_des_pays_exportateurs_de_p%C3%A9trole"
+      },
+      {
+        "annee": 1867,
+        "style": "gregorien",
+        "titre": "Parution du Capital",
+        "explication": "Karl Marx publie le premier tome du Capital, qui analyse le fonctionnement du capitalisme et la notion de plus-value.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Le_Capital"
+      }
+    ],
+    "09-15": [
+      {
+        "annee": 1940,
+        "style": "gregorien",
+        "titre": "Victoire britannique dans la bataille d'Angleterre",
+        "explication": "La Royal Air Force repousse les attaques aériennes allemandes : la bataille d'Angleterre se termine par une victoire britannique, qui empêche l'invasion de l'île.",
+        "phare": true
+      },
+      {
+        "annee": 1935,
+        "style": "gregorien",
+        "titre": "Lois de Nuremberg",
+        "explication": "Le régime nazi adopte les lois de Nuremberg, qui privent les juifs allemands de leur citoyenneté et interdisent les mariages entre juifs et non-juifs.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/lois_de_Nuremberg"
+      },
+      {
+        "annee": 1821,
+        "style": "gregorien",
+        "titre": "Indépendance de l'Amérique centrale",
+        "explication": "Le Costa Rica, le Guatemala, le Honduras, le Nicaragua et le Salvador proclament leur indépendance vis-à-vis de l'Espagne.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Costa_Rica"
+      },
+      {
+        "annee": 1963,
+        "style": "gregorien",
+        "titre": "Ahmed Ben Bella président de l'Algérie",
+        "explication": "Ahmed Ben Bella devient le premier président de l'Algérie indépendante.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Ahmed_Ben_Bella"
+      }
+    ],
+    "09-16": [
+      {
+        "annee": 1810,
+        "style": "gregorien",
+        "titre": "Cri de Dolores",
+        "explication": "Le curé Miguel Hidalgo lance le « Grito de Dolores », appel à l'insurrection : c'est le début de la guerre d'indépendance du Mexique.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Grito_de_Dolores",
+        "phare": true
+      },
+      {
+        "annee": 1931,
+        "style": "gregorien",
+        "titre": "Exécution d'Omar al-Mokhtar",
+        "explication": "L'Italie fasciste exécute Omar al-Mokhtar, chef de la résistance libyenne : sa mort marque la fin de la résistance armée à la colonisation italienne.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Omar_al-Mokhtar"
+      },
+      {
+        "annee": 1975,
+        "style": "gregorien",
+        "titre": "Indépendance de la Papouasie-Nouvelle-Guinée",
+        "explication": "La Papouasie-Nouvelle-Guinée accède à l'indépendance vis-à-vis de l'Australie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Papouasie-Nouvelle-Guin%C3%A9e"
+      },
+      {
+        "annee": 1987,
+        "style": "gregorien",
+        "titre": "Protocole de Montréal",
+        "explication": "Les États signataires du protocole de Montréal s'engagent à réduire la production de substances qui détruisent la couche d'ozone.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/protocole_de_Montr%C3%A9al"
+      }
+    ],
+    "09-17": [
+      {
+        "annee": 1787,
+        "style": "gregorien",
+        "titre": "Adoption de la Constitution des États-Unis",
+        "explication": "La convention de Philadelphie adopte la Constitution des États-Unis, dont James Madison est l'un des principaux rédacteurs.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Constitution_des_%C3%89tats-Unis",
+        "phare": true
+      },
+      {
+        "annee": 1849,
+        "style": "gregorien",
+        "titre": "Fuite de Harriet Tubman",
+        "explication": "Harriet Tubman s'évade de l'esclavage dans le Maryland : elle deviendra l'une des figures majeures du chemin de fer clandestin.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Harriet_Tubman"
+      },
+      {
+        "annee": 1939,
+        "style": "gregorien",
+        "titre": "Invasion soviétique de la Pologne",
+        "explication": "L'Union soviétique envahit à son tour la Pologne, conformément au pacte germano-soviétique : le pays est pris en étau.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Union_des_r%C3%A9publiques_socialistes_sovi%C3%A9tiques"
+      },
+      {
+        "annee": 1944,
+        "style": "gregorien",
+        "titre": "Bataille d'Arnhem",
+        "explication": "Commence la bataille d'Arnhem, dans le cadre de l'opération Market Garden : l'offensive aéroportée alliée échoue faute de pouvoir tenir le pont.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Op%C3%A9ration_Market_Garden"
+      }
+    ],
+    "09-18": [
+      {
+        "annee": 1931,
+        "style": "gregorien",
+        "titre": "Incident de Mukden",
+        "explication": "Des militaires japonais font sauter une voie ferrée près de Mukden et accusent les Chinois : ce prétexte sert à l'invasion de la Mandchourie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/incident_de_Mukden",
+        "phare": true
+      },
+      {
+        "annee": 1811,
+        "style": "gregorien",
+        "titre": "Création des sapeurs-pompiers de Paris",
+        "explication": "Napoléon crée le bataillon de sapeurs-pompiers de Paris, qui deviendra la première unité de pompiers militarisée de la capitale.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Brigade_de_sapeurs-pompiers_de_Paris"
+      },
+      {
+        "annee": 1850,
+        "style": "gregorien",
+        "titre": "Seconde loi sur les esclaves fugitifs",
+        "explication": "Le Congrès américain vote le second Fugitive Slave Act, qui oblige même les États du Nord à rendre les esclaves évadés.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Fugitive_Slave_Act"
+      },
+      {
+        "annee": 1860,
+        "style": "gregorien",
+        "titre": "Bataille de Castelfidardo",
+        "explication": "À Castelfidardo, l'armée piémontaise bat les troupes pontificales : cette victoire ouvre la voie à l'unification de l'Italie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Castelfidardo"
+      }
+    ],
+    "09-19": [
+      {
+        "annee": 1356,
+        "style": "julien",
+        "titre": "Bataille de Poitiers",
+        "explication": "À Poitiers, le Prince noir écrase l'armée française et capture le roi Jean II le Bon : cette défaite majeure de la guerre de Cent Ans plonge la France dans la crise.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Poitiers_(1356)",
+        "phare": true
+      },
+      {
+        "annee": 1946,
+        "style": "gregorien",
+        "titre": "Discours de Churchill à Zurich",
+        "explication": "Dans un discours à Zurich, Winston Churchill appelle à former des « États-Unis d'Europe » : c'est l'un des premiers appels à l'unité européenne après la guerre.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Winston_Churchill"
+      },
+      {
+        "annee": 1898,
+        "style": "gregorien",
+        "titre": "Rencontre de Fachoda",
+        "explication": "Kitchener et Marchand se rencontrent à Fachoda, sur le Nil : la confrontation entre les deux puissances coloniales oblige la France à reculer.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Horatio_Herbert_Kitchener"
+      },
+      {
+        "annee": 1899,
+        "style": "gregorien",
+        "titre": "Grâce d'Alfred Dreyfus",
+        "explication": "Le président Émile Loubet gracie Alfred Dreyfus, qui reste pourtant condamné : c'est l'épilogue de l'affaire Dreyfus.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/%C3%89mile_Loubet"
+      }
+    ],
+    "09-20": [
+      {
+        "annee": 1792,
+        "style": "gregorien",
+        "titre": "Bataille de Valmy",
+        "explication": "À Valmy, l'armée révolutionnaire française arrête l'avance des armées prussiennes et autrichiennes : cette victoire sauve la Révolution naissante.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Valmy",
+        "phare": true
+      },
+      {
+        "annee": 1870,
+        "style": "gregorien",
+        "titre": "Prise de Rome",
+        "explication": "Les troupes italiennes entrent dans Rome par la brèche de la Porta Pia : la ville devient la capitale de l'Italie unifiée.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/prise_de_Rome"
+      },
+      {
+        "annee": 1854,
+        "style": "gregorien",
+        "titre": "Bataille de l'Alma",
+        "explication": "Pendant la guerre de Crimée, les armées anglo-française et ottomane battent les Russes sur les bords de la rivière de l'Alma.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_l'Alma"
+      },
+      {
+        "annee": 2001,
+        "style": "gregorien",
+        "titre": "Discours de George W. Bush au Congrès",
+        "explication": "Devant le Congrès américain, George W. Bush annonce la « guerre contre le terrorisme » après les attentats du 11 septembre.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/George_W._Bush"
+      }
+    ],
+    "09-21": [
+      {
+        "annee": 1792,
+        "style": "gregorien",
+        "titre": "Abolition de la royauté",
+        "explication": "La Convention nationale se réunit pour la première fois et abolit la royauté : la France devient une République.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Convention_nationale",
+        "phare": true
+      },
+      {
+        "annee": 1898,
+        "style": "gregorien",
+        "titre": "Coup d'État de Cixi",
+        "explication": "L'impératrice douairière Cixi renverse l'empereur Guangxu : la réforme des Cent Jours, qui voulait moderniser la Chine, est écrasée.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9forme_des_Cent_Jours"
+      },
+      {
+        "annee": 1979,
+        "style": "gregorien",
+        "titre": "Chute de Bokassa",
+        "explication": "Jean-Bedel Bokassa est renversé pendant un voyage en Libye : la fin de son empire centrafricain marque la proclamation de la République.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Jean-Bedel_Bokassa"
+      },
+      {
+        "annee": 1964,
+        "style": "gregorien",
+        "titre": "Indépendance de Malte",
+        "explication": "Malte accède à l'indépendance vis-à-vis du Royaume-Uni.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Malte"
+      }
+    ],
+    "09-22": [
+      {
+        "annee": 1862,
+        "style": "gregorien",
+        "titre": "Annonce de la proclamation d'émancipation",
+        "explication": "Abraham Lincoln annonce la proclamation d'émancipation : à partir du 1er janvier 1863, les esclaves des États rebelles seront libres.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Abraham_Lincoln",
+        "phare": true
+      },
+      {
+        "annee": 1960,
+        "style": "gregorien",
+        "titre": "Indépendance du Mali",
+        "explication": "Le Soudan français, ancienne colonie française, devient indépendant sous le nom de République du Mali.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Soudan_fran%C3%A7ais"
+      },
+      {
+        "annee": 1957,
+        "style": "gregorien",
+        "titre": "Élection de François Duvalier",
+        "explication": "François Duvalier, dit « Papa Doc », est élu président d'Haïti : le début d'une dictature familiale qui durera près de trente ans.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Duvalier"
+      },
+      {
+        "annee": 1932,
+        "style": "gregorien",
+        "titre": "Création de l'Arabie saoudite",
+        "explication": "Ibn Saoud réunit le Nejd et le Hedjaz : le royaume d'Arabie saoudite est créé.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Histoire_de_l'Arabie_saoudite"
+      }
+    ],
+    "09-23": [
+      {
+        "annee": 2014,
+        "style": "gregorien",
+        "titre": "Premières frappes de la coalition contre l'État islamique",
+        "explication": "Les premières frappes de la coalition internationale contre l'État islamique ont lieu en Syrie : elles marquent le début de l'intervention militaire contre le groupe djihadiste.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Coalition_internationale_en_Irak_et_en_Syrie",
+        "phare": true
+      },
+      {
+        "annee": 1803,
+        "style": "gregorien",
+        "titre": "Bataille d'Assaye",
+        "explication": "À Assaye, en Inde, Arthur Wellesley bat l'empire marathe : c'est l'une des premières grandes victoires de celui qui deviendra le duc de Wellington.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Arthur_Wellesley_(1er_duc_de_Wellington)"
+      },
+      {
+        "annee": 1920,
+        "style": "gregorien",
+        "titre": "Élection d'Alexandre Millerand",
+        "explication": "Alexandre Millerand est élu président de la République française.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Alexandre_Millerand"
+      },
+      {
+        "annee": 1973,
+        "style": "gregorien",
+        "titre": "Retour de Juan Perón",
+        "explication": "Juan Perón revient au pouvoir en Argentine, élu président après dix-huit ans d'exil.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Juan_Per%C3%B3n"
+      }
+    ],
+    "09-24": [
+      {
+        "annee": 1941,
+        "style": "gregorien",
+        "titre": "Création du Comité national français",
+        "explication": "Le général de Gaulle crée à Londres le Comité national français, qui tient lieu de gouvernement de la France libre.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Comit%C3%A9_national_fran%C3%A7ais",
+        "phare": true
+      },
+      {
+        "annee": 1572,
+        "style": "julien",
+        "titre": "Exécution de Túpac Amaru",
+        "explication": "Túpac Amaru, dernier souverain inca de la résistance de Vilcabamba, est décapité par les Espagnols à Cuzco : la résistance inca s'achève.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Civilisation_inca"
+      },
+      {
+        "annee": 1853,
+        "style": "gregorien",
+        "titre": "La Nouvelle-Calédonie devient colonie française",
+        "explication": "La France proclame la Nouvelle-Calédonie colonie française.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Histoire_de_la_Nouvelle-Cal%C3%A9donie"
+      },
+      {
+        "annee": 1993,
+        "style": "gregorien",
+        "titre": "Retour de Norodom Sihanouk sur le trône",
+        "explication": "Norodom Sihanouk est de nouveau couronné roi du Cambodge, après les accords de paix de 1991.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Norodom_Sihanouk"
+      }
+    ],
+    "09-25": [
+      {
+        "annee": 1513,
+        "style": "julien",
+        "titre": "Balboa découvre l'océan Pacifique",
+        "explication": "Vasco Núñez de Balboa atteint l'océan Pacifique après avoir traversé l'isthme de Panama : les Européens découvrent ainsi l'autre rive du continent américain.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Vasco_N%C3%BA%C3%B1ez_de_Balboa",
+        "phare": true
+      },
+      {
+        "annee": 1555,
+        "style": "julien",
+        "titre": "Paix d'Augsbourg",
+        "explication": "La paix d'Augsbourg reconnaît le luthéranisme dans l'Empire : chaque prince choisit la religion de ses sujets.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/paix_d'Augsbourg"
+      },
+      {
+        "annee": 1493,
+        "style": "julien",
+        "titre": "Second voyage de Christophe Colomb",
+        "explication": "Christophe Colomb repart d'Espagne pour son deuxième voyage vers les Indes, avec dix-sept navires.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Christophe_Colomb"
+      },
+      {
+        "annee": 1964,
+        "style": "gregorien",
+        "titre": "Début de la guerre d'indépendance du Mozambique",
+        "explication": "Le Front de libération du Mozambique lance la lutte armée contre le Portugal : commence la guerre d'indépendance de ce pays africain.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/guerre_d'ind%C3%A9pendance_du_Mozambique"
+      }
+    ],
+    "09-26": [
+      {
+        "annee": 1983,
+        "style": "gregorien",
+        "titre": "Stanislav Petrov évite une riposte nucléaire",
+        "explication": "L'officier soviétique Stanislav Petrov juge fausse l'alerte d'une attaque nucléaire américaine : il évite ainsi une riposte nucléaire.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Stanislav_Petrov",
+        "phare": true
+      },
+      {
+        "annee": 1580,
+        "style": "julien",
+        "titre": "Francis Drake achève son tour du monde",
+        "explication": "Francis Drake rentre à Plymouth : il est le premier navigateur anglais à accomplir le tour du monde.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Francis_Drake"
+      },
+      {
+        "annee": 1980,
+        "style": "gregorien",
+        "titre": "Attentat de l'Oktoberfest",
+        "explication": "Une bombe explose pendant la fête de l'Oktoberfest, à Munich : c'est l'attentat le plus meurtrier de l'histoire de la République fédérale d'Allemagne.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/attentat_de_l'Oktoberfest"
+      },
+      {
+        "annee": 1918,
+        "style": "gregorien",
+        "titre": "Offensive Meuse-Argonne",
+        "explication": "Commence l'offensive Meuse-Argonne, la plus vaste opération de l'armée américaine pendant la Première Guerre mondiale.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/offensive_Meuse-Argonne"
+      }
+    ],
+    "09-27": [
+      {
+        "annee": 1940,
+        "style": "gregorien",
+        "titre": "Pacte tripartite",
+        "explication": "Par le pacte tripartite, l'Allemagne, l'Italie et le Japon forment l'axe Rome-Berlin-Tokyo : c'est l'alliance des puissances de l'Axe.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/axe_Rome-Berlin-Tokyo",
+        "phare": true
+      },
+      {
+        "annee": 1791,
+        "style": "gregorien",
+        "titre": "Émancipation des Juifs",
+        "explication": "L'Assemblée constituante vote l'émancipation des Juifs : ils deviennent citoyens à part entière.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Assembl%C3%A9e_constituante_de_1789"
+      },
+      {
+        "annee": 1996,
+        "style": "gregorien",
+        "titre": "Prise de Kaboul par les talibans",
+        "explication": "Les talibans prennent Kaboul et renversent le président Burhanuddin Rabbani : ils imposent leur régime à une grande partie de l'Afghanistan.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Afghanistan"
+      },
+      {
+        "annee": 1821,
+        "style": "gregorien",
+        "titre": "Indépendance du Mexique",
+        "explication": "Après onze ans de guerre, l'indépendance du Mexique est acquise : l'armée des Trois Garanties entre dans Mexico.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/guerre_d'ind%C3%A9pendance_du_Mexique"
+      }
+    ],
+    "09-28": [
+      {
+        "annee": 1066,
+        "style": "julien",
+        "titre": "Débarquement de Guillaume le Conquérant",
+        "explication": "Guillaume le Conquérant débarque à Pevensey : commence la conquête normande de l'Angleterre.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_normande_de_l'Angleterre",
+        "phare": true
+      },
+      {
+        "annee": 1958,
+        "style": "gregorien",
+        "titre": "Référendum sur la Cinquième République",
+        "explication": "Les Français approuvent par référendum la Constitution de la Cinquième République, qui fonde le régime actuel.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/r%C3%A9f%C3%A9rendum_du_28_septembre_1958"
+      },
+      {
+        "annee": 1864,
+        "style": "gregorien",
+        "titre": "Fondation de la Première Internationale",
+        "explication": "À Londres, des syndicalistes et militants ouvriers fondent l'Association internationale des travailleurs, la « Première Internationale ».",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Association_internationale_des_travailleurs"
+      },
+      {
+        "annee": 1938,
+        "style": "gregorien",
+        "titre": "Conspiration Oster",
+        "explication": "Des officiers allemands opposés à Hitler préparent un coup d'État, mais le renoncement après les accords de Munich fait avorter leur projet.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/conspiration_Oster"
+      }
+    ],
+    "09-29": [
+      {
+        "annee": 1941,
+        "style": "gregorien",
+        "titre": "Massacre de Babi Yar",
+        "explication": "Les Einsatzgruppen allemands massacrent plus de trente-trois mille Juifs de Kiev dans le ravin de Babi Yar, en deux jours.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/massacre_de_Babi_Yar",
+        "phare": true
+      },
+      {
+        "annee": 1972,
+        "style": "gregorien",
+        "titre": "Relations diplomatiques entre la Chine et le Japon",
+        "explication": "La Chine et le Japon établissent leurs relations diplomatiques, après des décennies d'hostilité.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Chine"
+      },
+      {
+        "annee": 1954,
+        "style": "gregorien",
+        "titre": "Création du CERN",
+        "explication": "Douze pays européens fondent le CERN, qui deviendra le plus grand laboratoire de physique des particules du monde.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Organisation_europ%C3%A9enne_pour_la_recherche_nucl%C3%A9aire"
+      },
+      {
+        "annee": 1793,
+        "style": "gregorien",
+        "titre": "Loi du maximum",
+        "explication": "La Convention vote la loi du maximum général, qui bloque les prix et les salaires pour lutter contre l'inflation.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Convention_nationale"
+      }
+    ],
+    "09-30": [
+      {
+        "annee": 1938,
+        "style": "gregorien",
+        "titre": "Accords de Munich",
+        "explication": "Les accords de Munich cèdent à l'Allemagne les Sudètes tchécoslovaques, sans que la Tchécoslovaquie soit consultée.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/accords_de_Munich",
+        "phare": true
+      },
+      {
+        "annee": 1971,
+        "style": "gregorien",
+        "titre": "Accord américano-soviétique sur les incidents nucléaires",
+        "explication": "Les États-Unis et l'URSS signent un accord destiné à éviter un conflit nucléaire déclenché par accident.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/N%C3%A9gociations_sur_la_limitation_des_armements_strat%C3%A9giques"
+      },
+      {
+        "annee": 1991,
+        "style": "gregorien",
+        "titre": "Renversement d'Aristide",
+        "explication": "Le général Raoul Cédras renverse le président Jean-Bertrand Aristide, pourtant élu démocratiquement : Haïti entre dans une crise profonde.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Ha%C3%AFti"
+      },
+      {
+        "annee": 1896,
+        "style": "gregorien",
+        "titre": "Protectorat français de Tunisie",
+        "explication": "Une convention franco-italienne voit Rome renoncer à ses prétentions sur la Tunisie : la voie est ouverte au protectorat français.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Protectorat_fran%C3%A7ais_de_Tunisie"
+      }
+    ],
+    "10-01": [
+      {
+        "annee": 1946,
+        "style": "gregorien",
+        "titre": "Verdict du procès de Nuremberg",
+        "explication": "Le tribunal militaire international de Nuremberg rend son verdict : douze dignitaires nazis sont condamnés à mort.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Proc%C3%A8s_de_Nuremberg",
+        "phare": true
+      },
+      {
+        "annee": 1949,
+        "style": "gregorien",
+        "titre": "Proclamation de la République populaire de Chine",
+        "explication": "À Pékin, Mao Zedong proclame la République populaire de Chine : le Parti communiste chinois prend le pouvoir sur l'ensemble du pays.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/P%C3%A9kin"
+      },
+      {
+        "annee": 1795,
+        "style": "gregorien",
+        "titre": "Annexion des Pays-Bas autrichiens",
+        "explication": "La France annexe les Pays-Bas autrichiens, qui correspondent en grande partie à l'actuelle Belgique.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Pays-Bas_autrichiens"
+      },
+      {
+        "annee": 1800,
+        "style": "gregorien",
+        "titre": "Traité de San Ildefonso",
+        "explication": "Par le traité de San Ildefonso, l'Espagne rétrocède la Louisiane à la France.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Trait%C3%A9_de_San_Ildefonso_(1800)"
+      }
+    ],
+    "10-02": [
+      {
+        "annee": 1187,
+        "style": "julien",
+        "titre": "Reprise de Jérusalem par Saladin",
+        "explication": "Saladin reprend Jérusalem aux croisés, quatre-vingt-huit ans après sa conquête par la première croisade.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Saladin",
+        "phare": true
+      },
+      {
+        "annee": 1552,
+        "style": "julien",
+        "titre": "Prise de Kazan",
+        "explication": "Ivan le Terrible prend Kazan, capitale du khanat tatar : la conquête ouvre la Volga à la Russie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/prise_de_Kazan"
+      },
+      {
+        "annee": 1992,
+        "style": "gregorien",
+        "titre": "Massacre de Carandiru",
+        "explication": "Dans la prison de Carandiru, à São Paulo, la police militaire tue cent onze détenus lors d'une intervention.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Massacre_de_Carandiru"
+      },
+      {
+        "annee": 1997,
+        "style": "gregorien",
+        "titre": "Signature du traité d'Amsterdam",
+        "explication": "L'Union européenne signe le traité d'Amsterdam, qui renforce les pouvoirs du Parlement européen et crée le poste de haut représentant pour la politique étrangère.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Union_europ%C3%A9enne"
+      }
+    ],
+    "10-03": [
+      {
+        "annee": 1940,
+        "style": "gregorien",
+        "titre": "Premier statut des Juifs sous Vichy",
+        "explication": "Le régime de Vichy promulgue le premier statut des Juifs : ils sont exclus de nombreuses professions, dans toute la France.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Lois_contre_les_Juifs_et_les_%C3%A9trangers_pendant_le_r%C3%A9gime_de_Vichy",
+        "phare": true
+      },
+      {
+        "annee": 1990,
+        "style": "gregorien",
+        "titre": "Réunification allemande",
+        "explication": "La République démocratique allemande est intégrée à la République fédérale : l'Allemagne est réunifiée, après quarante ans de division.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/r%C3%A9unification_allemande"
+      },
+      {
+        "annee": 1574,
+        "style": "julien",
+        "titre": "Fin du siège de Leyde",
+        "explication": "Les Néerlandais repoussent les troupes espagnoles qui assiégeaient Leyde : la ville est libérée après plusieurs mois de siège.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Si%C3%A8ge_de_Leyde_(1574)"
+      },
+      {
+        "annee": 1935,
+        "style": "gregorien",
+        "titre": "Invasion de l'Éthiopie par l'Italie",
+        "explication": "Les troupes de Mussolini envahissent l'Éthiopie : c'est le début de la seconde guerre italo-éthiopienne.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Benito_Mussolini"
+      }
+    ],
+    "10-04": [
+      {
+        "annee": 1957,
+        "style": "gregorien",
+        "titre": "Lancement de Spoutnik",
+        "explication": "L'Union soviétique lance Spoutnik 1, le premier satellite artificiel de la Terre : c'est le début de l'ère spatiale.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Spoutnik",
+        "phare": true
+      },
+      {
+        "annee": 1853,
+        "style": "gregorien",
+        "titre": "Début de la guerre de Crimée",
+        "explication": "L'Empire ottoman déclare la guerre à la Russie : commence la guerre de Crimée, qui verra bientôt la France et le Royaume-Uni s'engager.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/guerre_de_Crim%C3%A9e"
+      },
+      {
+        "annee": 1984,
+        "style": "gregorien",
+        "titre": "Discours de Thomas Sankara à l'ONU",
+        "explication": "Thomas Sankara, président du Burkina Faso, prononce à l'ONU un discours très remarqué contre la dette et l'impérialisme.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Thomas_Sankara"
+      },
+      {
+        "annee": 1945,
+        "style": "gregorien",
+        "titre": "Procès de Pierre Laval",
+        "explication": "Pierre Laval, ancien chef du gouvernement de Vichy, est jugé pour trahison : il sera condamné à mort et exécuté.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Pierre_Laval"
+      }
+    ],
+    "10-05": [
+      {
+        "annee": 1789,
+        "style": "gregorien",
+        "titre": "Marche des femmes sur Versailles",
+        "explication": "Des milliers de femmes parisiennes marchent sur Versailles, puis ramènent à Paris le roi, la reine et la famille royale.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Journ%C3%A9es_des_5_et_6_octobre_1789",
+        "phare": true
+      },
+      {
+        "annee": 1910,
+        "style": "gregorien",
+        "titre": "Proclamation de la République portugaise",
+        "explication": "Le Portugal proclame la République : le roi Manuel II, renversé, s'enfuit en Angleterre.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/proclamation_de_la_R%C3%A9publique_portugaise"
+      },
+      {
+        "annee": 1914,
+        "style": "gregorien",
+        "titre": "Premier combat aérien de l'histoire",
+        "explication": "Un pilote français abat un avion allemand : c'est le premier combat aérien de l'histoire.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Combat_a%C3%A9rien_du_5_octobre_1914"
+      },
+      {
+        "annee": 1994,
+        "style": "gregorien",
+        "titre": "Suicides collectifs de l'Ordre du Temple solaire",
+        "explication": "Des membres de la secte Ordre du Temple solaire se suicident collectivement au Canada et en Suisse : plus de cinquante personnes meurent.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Ordre_du_Temple_solaire"
       }
     ]
   }
