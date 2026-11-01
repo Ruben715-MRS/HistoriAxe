@@ -1422,13 +1422,16 @@
       "depuis-1991": "Atuendo conectado",
       "noel": "Disfraz de Papá Noel",
       "fete": "Traje de fiesta",
-      "sorciere": "Disfraz de bruja"
+      "sorciere": "Disfraz de bruja",
+      "bouffon": "Disfraz de bufón"
     },
     "shop_special": "Disfraces de fiesta",
     "shop_special_owned": "Regalo del calendario de Adviento",
     "shop_special_locked": "Por ganar: abrir todas las casillas de Adviento, del 1 al {day} de diciembre",
     "shop_special_locked_halloween": "Por ganar: 10 / 10 en el quiz de Halloween, el 31 de octubre",
-    "shop_special_owned_halloween": "Regalo del quiz de Halloween"
+    "shop_special_owned_halloween": "Regalo del quiz de Halloween",
+    "shop_special_locked_aprilfool": "Por ganar: 10 / 10 en el juego de las bromas de abril, el 1 de abril",
+    "shop_special_owned_aprilfool": "Regalo del juego de las bromas de abril"
   },
   "arcade": {
     "title": "Sala de juegos",
@@ -2423,8 +2426,38 @@
   "fetes": {
     "title": "Quiz de las fiestas",
     "desc": "Un juego por fiesta, para abrir el día adecuado: Halloween y Adviento.",
-    "intro": "Un juego por fiesta, para abrir el día adecuado: el quiz de Halloween el 31 de octubre, el calendario de Adviento en diciembre.",
-    "open_today": "¡Hay un juego abierto hoy!",
-    "none_today": "Ninguno abierto hoy"
+    "name_aprilfool": "Bromas de abril",
+    "name_halloween": "Halloween",
+    "name_advent": "Calendario de Adviento",
+    "next": "Próxima fiesta: {name}, dentro de {days} días",
+    "next_tomorrow": "Próxima fiesta: {name}, ¡mañana!",
+    "today": "Hoy: ¡{name}!",
+    "now": "Ahora: ¡{name}!"
+  },
+  "aprilfool": {
+    "title": "Bromas de abril: ¿verdad o bulo?",
+    "desc": "Diez retos sobre bromas, bulos y los acontecimientos más divertidos de la historia, el 1 de abril. Diez de diez: ¡Clio de bufón!",
+    "not_yet": "¡El juego de las bromas de abril solo se abre el 1 de abril!",
+    "closed": "Abre el 1 de abril",
+    "best": "Mejor puntuación: {best} / {total}",
+    "status": "Reto {n} / {total} · puntos: {score}",
+    "kind_tf": "¿Verdadero o falso?",
+    "kind_pick": "La guerra de verdad",
+    "kind_order": "Tócalos del más antiguo al más reciente",
+    "ask_pick": "Solo una de estas «guerras» ocurrió de verdad. ¿Cuál?",
+    "tf_true": "Verdadero, ocurrió",
+    "tf_false": "Falso, es una leyenda o un bulo",
+    "right": "¡Correcto!",
+    "wrong": "No del todo…",
+    "order_done": "¡Bien ordenado!",
+    "order_errors": "Ordenado, pero con {errors} error(es).",
+    "order_miss": "¡Ese no! Busca el más antiguo de los acontecimientos que quedan.",
+    "next": "Siguiente reto",
+    "finish": "Ver mi puntuación",
+    "result": "{score} / {total} retos superados",
+    "retry": "Hacen falta {total} / {total} para ganar el disfraz de bufón de Clio. Inténtalo tantas veces como quieras: ¡los retos cambian!",
+    "perfect_won": "¡Sin fallos! Clio ha ganado su disfraz de bufón y ya lo lleva puesto.",
+    "perfect_owned": "¡Sin fallos! Clio ya tiene su disfraz de bufón.",
+    "gift_won": "¡Disfraz de bufón conseguido! Clio ya lo lleva puesto."
   }
 }

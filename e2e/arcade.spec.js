@@ -7,7 +7,7 @@ const { test, expect, visibleScreen } = require('./fixtures');
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
         markRecapShownThisWeek();
-        ['historiaxe_arcade_v1', 'historiaxe_lexicon_v1', 'historiaxe_lexgame_prefs_v1', 'historiaxe_arcade_difficulty_v1', 'historiaxe_eras_v1', 'historiaxe_wheel_v1', 'historiaxe_advent_v1', 'historiaxe_halloween_v1'].forEach(k => localStorage.removeItem(k));
+        ['historiaxe_arcade_v1', 'historiaxe_lexicon_v1', 'historiaxe_lexgame_prefs_v1', 'historiaxe_arcade_difficulty_v1', 'historiaxe_eras_v1', 'historiaxe_wheel_v1', 'historiaxe_advent_v1', 'historiaxe_halloween_v1', 'historiaxe_aprilfool_v1'].forEach(k => localStorage.removeItem(k));
         localStorage.setItem('historiaxe_path_v1', JSON.stringify({ levels: {}, skipped: [] }));
         showScreen('screen-categories');
         initCategories();
@@ -651,27 +651,120 @@ test('Calendrier de l\'Avent : jouer toutes les cases offre le costume de Père 
     expect(state.equipped.costume).toBe('costume-fete');
 });
 
-test('Quiz des fêtes : un quatrième mini-jeu, après les siècles romains, qui propose le Quiz d\'Halloween et le calendrier de l\'Avent', async ({ page }) => {
+test('Quiz des fêtes : un quatrième mini-jeu, après les siècles romains, qui propose les jeux de fête de la plus proche à la plus lointaine', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     const mini = page.locator('section[aria-labelledby="games-h-mini"] .arcade-card');
     await expect(mini).toHaveCount(4);
     await expect(mini.nth(2)).toContainText('Siècles en chiffres romains');
     await expect(mini.nth(3)).toContainText('Quiz des fêtes');
-    await expect(page.locator('#screen-arcade #arcade-card-advent')).toHaveCount(0);
-    await expect(page.locator('#screen-arcade #arcade-card-halloween')).toHaveCount(0);
-    // Hors jour de fête : aucun jeu ouvert, et la carte le dit.
-    await page.evaluate(() => { halloweenNow = () => new Date(2026, 6, 4); adventNow = () => new Date(2026, 6, 4); renderGamesHub(); });
-    await expect(page.locator('#arcade-best-fetes')).toHaveText("Aucun ouvert aujourd'hui");
-    await page.evaluate(() => { halloweenNow = () => new Date(2026, 9, 31); renderGamesHub(); });
-    await expect(page.locator('#arcade-best-fetes')).toHaveText("Un jeu est ouvert aujourd'hui !");
+    await expect(page.locator('#screen-arcade #arcade-card-advent, #screen-arcade #arcade-card-halloween, #screen-arcade #arcade-card-aprilfool')).toHaveCount(0);
+    const setDay = (m, d) => page.evaluate(([mo, da]) => {
+        const day = () => new Date(2026, mo, da);
+        fetesNow = day; adventNow = day; halloweenNow = day; aprilfoolNow = day;
+        renderGamesHub();
+    }, [m, d]);
+    // Le 1er novembre : l'Avent d'abord (dans 30 jours), puis le poisson d'avril (151), puis Halloween (364).
+    await setDay(10, 1);
+    await expect(page.locator('#arcade-best-fetes')).toHaveText("Prochaine fête : Calendrier de l'Avent, dans 30 jours");
     await mini.nth(3).click();
     expect(await visibleScreen(page)).toBe('screen-fetes');
     await expect(page.locator('#screen-fetes h2')).toHaveText('Quiz des fêtes');
-    await expect(page.locator('#screen-fetes .arcade-card')).toHaveCount(2);
-    await expect(page.locator('#screen-fetes #arcade-card-halloween')).toBeVisible();
-    await expect(page.locator('#screen-fetes #arcade-card-advent')).toBeVisible();
+    await expect(page.locator('#fetes-next')).toHaveText("Prochaine fête : Calendrier de l'Avent, dans 30 jours");
+    await expect(page.locator('#fetes-menu .arcade-card')).toHaveCount(3);
+    expect(await page.locator('#fetes-menu .arcade-card').evaluateAll(cards => cards.map(c => c.dataset.fete))).toEqual(['advent', 'aprilfool', 'halloween']);
     await page.locator('#screen-fetes .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-arcade');
+    // Le 25 octobre : Halloween en tête, dans 6 jours ; la veille, « demain » ; le jour même, « Aujourd'hui ».
+    for (const [d, text, first] of [[25, 'Prochaine fête : Halloween, dans 6 jours', 'halloween'], [30, 'Prochaine fête : Halloween, demain !', 'halloween'], [31, "Aujourd'hui : Halloween !", 'halloween']]) {
+        await page.evaluate(([mo, da]) => { const day = () => new Date(2026, mo, da); fetesNow = day; halloweenNow = day; openFetes('screen-arcade'); }, [9, d]);
+        await expect(page.locator('#fetes-next')).toHaveText(text);
+        expect((await page.locator('#fetes-menu .arcade-card').first().evaluate(c => c.dataset.fete))).toBe(first);
+    }
+    // En décembre, l'Avent est ouvert tout le mois : « En ce moment ».
+    await page.evaluate(() => { const day = () => new Date(2026, 11, 15); fetesNow = day; adventNow = day; halloweenNow = day; renderFetes(); });
+    await expect(page.locator('#fetes-next')).toHaveText("En ce moment : Calendrier de l'Avent !");
+    expect((await page.locator('#fetes-menu .arcade-card').first().evaluate(c => c.dataset.fete))).toBe('advent');
+});
+
+test('Poisson d\'avril : fermé tous les jours sauf le 1er avril', async ({ page }) => {
+    for (const [month, day] of [[2, 31], [3, 2], [9, 31], [11, 25]]) {
+        await page.evaluate(([m, d]) => { aprilfoolNow = () => new Date(2026, m, d); showScreen('screen-fetes'); renderFetes(); }, [month, day]);
+        const card = page.locator('#arcade-card-aprilfool');
+        await expect(card).toHaveClass(/is-closed/);
+        await expect(page.locator('#arcade-best-aprilfool')).toHaveText('Ouvre le 1er avril');
+        await card.click({ force: true });
+        expect(await visibleScreen(page)).toBe('screen-fetes');
+        await expect(page.locator('#app-toast')).toContainText('1er avril');
+        await page.evaluate(() => openAprilFool('screen-fetes'));
+        expect(await visibleScreen(page)).toBe('screen-fetes');
+    }
+    await page.evaluate(() => { aprilfoolNow = () => new Date(2026, 3, 1); renderFetes(); });
+    await expect(page.locator('#arcade-card-aprilfool')).not.toHaveClass(/is-closed/);
+    await page.locator('#arcade-card-aprilfool').click();
+    expect(await visibleScreen(page)).toBe('screen-aprilfool');
+});
+
+test('Poisson d\'avril : trois sortes de défis, une erreur n\'offre rien, dix sur dix offre le costume de bouffon (parties illimitées)', async ({ page }) => {
+    await page.evaluate(() => { localStorage.removeItem('historiaxe_rewards_v1'); aprilfoolNow = () => new Date(2026, 3, 1); showScreen('screen-fetes'); renderFetes(); });
+    await expect(page.locator('#arcade-best-aprilfool')).toHaveText('Pas encore joué');
+    await page.locator('#arcade-card-aprilfool').click();
+    expect(await visibleScreen(page)).toBe('screen-aprilfool');
+    await expect(page.locator('#aprilfool-status')).toContainText('Défi 1 / 10');
+    const kinds = new Set();
+    // Un défi : bonne ou mauvaise réponse selon sa sorte (vrai/faux, vraie guerre, classement), puis « suivant ».
+    const playRound = async (wrong) => {
+        const q = await page.evaluate(() => { const r = aprilfoolGame.questions[aprilfoolGame.index]; return { type: r.type, real: r.real, answer: r.answer, order: r.order }; });
+        kinds.add(q.type);
+        if (q.type === 'order') {
+            await expect(page.locator('#aprilfool-options .roman-tile')).toHaveCount(4);
+            if (wrong) {
+                await page.locator(`#aprilfool-options .roman-tile[data-item="${q.order[1]}"]`).click();
+                await expect(page.locator('#aprilfool-feedback-title')).toContainText('Pas celui-là');
+            }
+            for (const item of q.order) await page.locator(`#aprilfool-options .roman-tile[data-item="${item}"]`).click();
+            await expect(page.locator('#aprilfool-feedback-title')).toContainText(wrong ? 'erreur' : 'Bien classé');
+        } else {
+            const good = q.type === 'tf' ? (q.real ? 0 : 1) : q.answer;
+            const choice = wrong ? (q.type === 'tf' ? 1 - good : (good + 1) % 4) : good;
+            await expect(page.locator('#aprilfool-options .quiz-option')).toHaveCount(q.type === 'tf' ? 2 : 4);
+            await page.locator(`#aprilfool-options .quiz-option[data-choice="${choice}"]`).click();
+            await expect(page.locator('#aprilfool-feedback-title')).toHaveText(wrong ? 'Pas tout à fait…' : 'Juste !');
+            await expect(page.locator('#aprilfool-options .quiz-option.correct')).toHaveCount(1);
+        }
+        await expect(page.locator('#aprilfool-feedback-text')).not.toBeEmpty();
+        await page.locator('#aprilfool-next').click();
+    };
+    const play = async (wrongAt) => { for (let i = 0; i < 10; i++) await playRound(wrongAt.includes(i)); };
+    // Neuf sur dix : pas de costume, on recommence tout de suite.
+    await play([3]);
+    await expect(page.locator('#aprilfool-over-title')).toHaveText('9 / 10 défis réussis');
+    await expect(page.locator('#aprilfool-over-text')).toContainText('Recommencez autant de fois');
+    expect((await page.evaluate(() => rewardsState())).owned).toEqual([]);
+    // Dix sur dix à la partie suivante : le costume, porté tout de suite.
+    await page.locator('#aprilfool-over .btn').click();
+    await expect(page.locator('#aprilfool-status')).toContainText('Défi 1 / 10');
+    await play([]);
+    await expect(page.locator('#aprilfool-over-title')).toHaveText('10 / 10 défis réussis');
+    await expect(page.locator('#aprilfool-over-text')).toContainText('bouffon');
+    await expect(page.locator('#app-toast')).toContainText('bouffon');
+    const state = await page.evaluate(() => rewardsState());
+    expect(state.owned).toEqual(['costume-bouffon']);
+    expect(state.equipped.costume).toBe('costume-bouffon');
+    expect(await page.evaluate(() => aprilfoolProgress())).toEqual({ best: 10, plays: 2 });
+    // Les trois sortes de défis sont passées au moins une fois sur les deux parties.
+    expect([...kinds].sort()).toEqual(['order', 'pick', 'tf']);
+    // Une troisième partie parfaite n'ajoute rien.
+    await page.locator('#aprilfool-over .btn').click();
+    await play([]);
+    await expect(page.locator('#aprilfool-over-text')).toContainText('déjà');
+    expect((await page.evaluate(() => rewardsState())).owned).toEqual(['costume-bouffon']);
+    // Retour à l'écran des fêtes : le meilleur score ; Clio le porte dans la boutique.
+    await page.locator('#screen-aprilfool .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-fetes');
+    await expect(page.locator('#arcade-best-aprilfool')).toHaveText('Meilleur score : 10 / 10');
+    await page.evaluate(() => openShop('screen-fetes'));
+    await expect(page.locator('#shop-clio-caption')).toContainText('Costume de bouffon');
+    await expect(page.locator('#shop-clio-avatar svg.clio-art')).toHaveAttribute('data-costume', 'bouffon');
 });
 
 test('Quiz d\'Halloween : fermé tous les jours sauf le 31 octobre', async ({ page }) => {

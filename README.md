@@ -538,7 +538,7 @@ le vérifie). **Tout ce contenu est à relire par un enseignant.**
 
 | Section | Jeux | Principe |
 |---|---|---|
-| **Mini-jeux** | la roue des fêtes, le convertisseur d'ères, les siècles en chiffres romains, le quiz des fêtes (Halloween et calendrier de l'Avent) | courts, liés à une notion du cours, avec des étoiles (aussi proposés dans la fiche de leur niveau du Monde 0) |
+| **Mini-jeux** | la roue des fêtes, le convertisseur d'ères, les siècles en chiffres romains, le quiz des fêtes (poisson d'avril, Halloween, calendrier de l'Avent) | courts, liés à une notion du cours, avec des étoiles (aussi proposés dans la fiche de leur niveau du Monde 0) |
 | **Jeux d'arcade** | Snake, Tetris, Pac-Man, Space Invaders, Casse-briques des repères, Flappy Clio, Course de chars de la frise | de l'adresse en temps réel, un score à battre |
 | **Jeux de réflexion** | Memory, Qui suis-je ?, Cause ou conséquence ?, Chasse aux anachronismes, Pendu des dates | au tour par tour, sans minuteur |
 
@@ -599,12 +599,21 @@ Deux mini-jeux de plus, dont le contenu écrit à la main est **à relire par un
   chiffres romains (av. J.-C. compris, où l'ordre s'inverse). 100 points par bonne réponse, −25 par erreur dans l'ordre. Aussi proposé dans la fiche du
   niveau 5 du Monde 0, à côté du Tetris.
 - **Quiz des fêtes** (quatrième mini-jeu de la Salle de jeux, après les siècles en chiffres romains ; `openFetes` dans `js/app/minigames.js`) : un appui ouvre
-  un écran qui propose les deux jeux de fête, chacun à ouvrir le bon jour — le calendrier de l'Avent historique
-  (ci-dessous) et le **Quiz d'Halloween** (`js/halloweenContent.js`, `js/minigamesCore.js`, `js/app/halloween.js`). Le quiz d'Halloween n'ouvre que le
-  **31 octobre** (la carte est grisée les autres jours) : dix questions à choix multiple sur l'histoire de la fête (le nom, Samain, la Toussaint, les
-  gâteaux d'âmes, les navets creusés, la Grande Famine irlandaise, Salem, le Día de Muertos, l'arrivée en France), mélangées à chaque partie, avec une explication
-  après chaque réponse. **Parties illimitées** ; **dix sur dix** offre le **costume de sorcière** de Clio (une seule fois, porté tout de suite). Le meilleur score
-  (`historiaxe_halloween_v1`) est synchronisé. Les tests moquent la date en remplaçant `halloweenNow`. Contenu en français seulement, à relire par un enseignant.
+  un écran qui propose les jeux de fête, chacun à ouvrir le bon jour. Ils sont **classés de la fête la plus proche à la plus lointaine**, avec en tête
+  « Prochaine fête : *Halloween*, dans 12 jours » (« demain ! », « Aujourd'hui », « En ce moment » pour l'Avent, ouvert tout décembre) ; la carte de la
+  Salle de jeux affiche la même ligne. Le calcul (`MiniGamesCore.fetesOrder`, dates calendaires UTC : l'heure d'été ne décale rien) et la liste des fêtes
+  (`FETES`) sont dans `js/minigamesCore.js`. Ajouter une fête = une ligne dans `FETES`, une carte `data-fete` dans `screen-fetes`, un jeu.
+  - **Poisson d'avril : vrai ou canular ?** (`js/aprilFoolContent.js`, `js/app/aprilfool.js`) — ouvert le **1er avril** seulement. Dix défis de trois sortes,
+    tirés au hasard dans des réserves plus grandes (on peut rejouer sans retomber sur les mêmes, et un sujet n'apparaît jamais deux fois dans une partie) :
+    **6 « vrai ou faux »** (3 vrais, 3 faux : événements absurdes mais réels — le procès du cochon de Falaise, la guerre des émeus, la girafe Zarafa — et canulars
+    ou idées reçues — les spaghettis de la BBC, les fées de Cottingley, les Vikings à casque à cornes), **2 « la vraie guerre »** (une seule des quatre a eu lieu :
+    guerre du seau, de l'oreille de Jenkins, des Pâtisseries…) et **2 listes de quatre événements à classer par date**. Chaque réponse est expliquée ; les récits
+    non prouvés (origine du poisson d'avril) sont présentés comme tels. Parties illimitées ; **dix sur dix** offre le **costume de bouffon** de Clio.
+    Contenu en français seulement, à relire par un enseignant ; meilleur score synchronisé (`historiaxe_aprilfool_v1`). Date moquée par `aprilfoolNow`.
+  - **Quiz d'Halloween** (`js/halloweenContent.js`, `js/app/halloween.js`) — ouvert le **31 octobre** seulement (la carte est grisée les autres jours) : dix questions à choix multiple sur l'histoire de la fête (le nom, Samain, la Toussaint, les
+    gâteaux d'âmes, les navets creusés, la Grande Famine irlandaise, Salem, le Día de Muertos, l'arrivée en France), mélangées à chaque partie, avec une explication
+    après chaque réponse. **Parties illimitées** ; **dix sur dix** offre le **costume de sorcière** de Clio (une seule fois, porté tout de suite). Le meilleur score
+    (`historiaxe_halloween_v1`) est synchronisé. Les tests moquent la date en remplaçant `halloweenNow`. Contenu en français seulement, à relire par un enseignant.
 - **Calendrier de l'Avent historique** (`js/adventContent.js`, `js/app/minigames.js`) : 31 cases, une par jour de décembre, chacune un événement
   daté de ce jour. On ouvre la case, on retrouve l'année parmi quatre propositions, puis l'événement est expliqué. Le calendrier ne s'ouvre
   **qu'en décembre**, et une case **à partir de son jour** : on rattrape les cases passées, jamais les futures ;
@@ -787,8 +796,8 @@ La boucle qui donne envie de « jouer encore un niveau » (modèle : Royal Match
   complet : +150 pièces ; carte en double : 10 / 20 / 40 pièces. Toucher une carte de l'album ouvre la fiche.
 - **Boutique de Clio 🛍️.** Un **costume par monde** (21, de 100 à 600 pièces), qui ne s'achète qu'une fois le monde
   atteint. Clio est la future mascotte (un chat, qui changera de costume à chaque époque) : en attendant les
-  dessins, un chat et l'emoji du costume en tiennent lieu — l'écran le dit. Trois **costumes de fête** (Père Noël, fêtard, sorcière)
-  ne s'achètent pas : ils sont offerts par le calendrier de l'Avent et le quiz d'Halloween et rangés à part dans la boutique (`RewardsCore.specialCostumes`, `grant`).
+  dessins, un chat et l'emoji du costume en tiennent lieu — l'écran le dit. Quatre **costumes de fête** (Père Noël, fêtard, sorcière, bouffon)
+  ne s'achètent pas : ils sont offerts par le calendrier de l'Avent, le quiz d'Halloween et le jeu du poisson d'avril et rangés à part dans la boutique (`RewardsCore.specialCostumes`, `grant`).
   Le catalogue a déjà un emplacement « décors d'arrière-plan », vide. Un Chemin entièrement fait à trois étoiles rapporte à peu près de quoi tout
   acheter : ce rapport est vérifié par un test.
 - **Effets.** Les étoiles jaillissent l'une après l'autre, le gain monte (`+45 🪙`) pendant que des pièces volent

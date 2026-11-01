@@ -1422,13 +1422,16 @@
       "depuis-1991": "Outfit connesso",
       "noel": "Costume da Babbo Natale",
       "fete": "Abito da festa",
-      "sorciere": "Costume da strega"
+      "sorciere": "Costume da strega",
+      "bouffon": "Costume da giullare"
     },
     "shop_special": "Costumi da festa",
     "shop_special_owned": "Regalo del calendario dell'Avvento",
     "shop_special_locked": "Da vincere: aprire tutte le caselle dell'Avvento, dal 1° al {day} dicembre",
     "shop_special_locked_halloween": "Da vincere: 10 / 10 al quiz di Halloween, il 31 ottobre",
-    "shop_special_owned_halloween": "Regalo del quiz di Halloween"
+    "shop_special_owned_halloween": "Regalo del quiz di Halloween",
+    "shop_special_locked_aprilfool": "Da vincere: 10 / 10 al gioco del pesce d'aprile, il 1° aprile",
+    "shop_special_owned_aprilfool": "Regalo del gioco del pesce d'aprile"
   },
   "arcade": {
     "title": "Sala giochi",
@@ -2423,8 +2426,38 @@
   "fetes": {
     "title": "Quiz delle feste",
     "desc": "Un gioco per festa, da aprire nel giorno giusto: Halloween e l'Avvento.",
-    "intro": "Un gioco per festa, da aprire nel giorno giusto: il quiz di Halloween il 31 ottobre, il calendario dell'Avvento a dicembre.",
-    "open_today": "Oggi c'è un gioco aperto!",
-    "none_today": "Nessuno aperto oggi"
+    "name_aprilfool": "Pesce d'aprile",
+    "name_halloween": "Halloween",
+    "name_advent": "Calendario dell'Avvento",
+    "next": "Prossima festa: {name}, tra {days} giorni",
+    "next_tomorrow": "Prossima festa: {name}, domani!",
+    "today": "Oggi: {name}!",
+    "now": "In questo momento: {name}!"
+  },
+  "aprilfool": {
+    "title": "Pesce d'aprile: vero o bufala?",
+    "desc": "Dieci sfide su scherzi, bufale e gli eventi più buffi della storia, il 1° aprile. Dieci su dieci: Clio da giullare!",
+    "not_yet": "Il gioco del pesce d'aprile si apre solo il 1° aprile!",
+    "closed": "Apre il 1° aprile",
+    "best": "Miglior punteggio: {best} / {total}",
+    "status": "Sfida {n} / {total} · punteggio: {score}",
+    "kind_tf": "Vero o falso?",
+    "kind_pick": "La vera guerra",
+    "kind_order": "Toccali dal più antico al più recente",
+    "ask_pick": "Solo una di queste «guerre» è davvero accaduta. Quale?",
+    "tf_true": "Vero, è successo",
+    "tf_false": "Falso, è una leggenda o una bufala",
+    "right": "Giusto!",
+    "wrong": "Non proprio…",
+    "order_done": "Ben ordinato!",
+    "order_errors": "Ordinato, ma con {errors} errore/i.",
+    "order_miss": "Non quello! Cerca il più antico degli eventi rimasti.",
+    "next": "Sfida successiva",
+    "finish": "Vedi il mio punteggio",
+    "result": "{score} / {total} sfide superate",
+    "retry": "Servono {total} / {total} per vincere il costume da giullare di Clio. Riprova quante volte vuoi: le sfide cambiano!",
+    "perfect_won": "Nessun errore! Clio ha vinto il suo costume da giullare e lo indossa già.",
+    "perfect_owned": "Nessun errore! Clio ha già il suo costume da giullare.",
+    "gift_won": "Costume da giullare vinto! Clio lo indossa già."
   }
 }

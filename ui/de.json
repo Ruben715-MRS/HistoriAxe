@@ -1422,13 +1422,16 @@
       "depuis-1991": "Vernetztes Outfit",
       "noel": "Weihnachtsmann-Kostüm",
       "fete": "Partyoutfit",
-      "sorciere": "Hexenkostüm"
+      "sorciere": "Hexenkostüm",
+      "bouffon": "Narrenkostüm"
     },
     "shop_special": "Festkostüme",
     "shop_special_owned": "Geschenk des Adventskalenders",
     "shop_special_locked": "Zu gewinnen: alle Adventstürchen vom 1. bis zum {day}. Dezember öffnen",
     "shop_special_locked_halloween": "Zu gewinnen: 10 / 10 beim Halloween-Quiz, am 31. Oktober",
-    "shop_special_owned_halloween": "Geschenk des Halloween-Quiz"
+    "shop_special_owned_halloween": "Geschenk des Halloween-Quiz",
+    "shop_special_locked_aprilfool": "Zu gewinnen: 10 / 10 im Aprilscherz-Spiel, am 1. April",
+    "shop_special_owned_aprilfool": "Geschenk des Aprilscherz-Spiels"
   },
   "arcade": {
     "title": "Spielhalle",
@@ -2423,8 +2426,38 @@
   "fetes": {
     "title": "Feiertags-Quiz",
     "desc": "Ein Spiel pro Fest, am richtigen Tag zu öffnen: Halloween und Advent.",
-    "intro": "Ein Spiel pro Fest, am richtigen Tag zu öffnen: das Halloween-Quiz am 31. Oktober, der Adventskalender im Dezember.",
-    "open_today": "Heute ist ein Spiel geöffnet!",
-    "none_today": "Heute ist keines geöffnet"
+    "name_aprilfool": "Aprilscherz",
+    "name_halloween": "Halloween",
+    "name_advent": "Adventskalender",
+    "next": "Nächstes Fest: {name}, in {days} Tagen",
+    "next_tomorrow": "Nächstes Fest: {name}, morgen!",
+    "today": "Heute: {name}!",
+    "now": "Gerade jetzt: {name}!"
+  },
+  "aprilfool": {
+    "title": "Aprilscherz: wahr oder Ente?",
+    "desc": "Zehn Aufgaben zu Streichen, Falschmeldungen und den lustigsten Ereignissen der Geschichte, am 1. April. Zehn von zehn: Clio als Hofnarr!",
+    "not_yet": "Das Aprilscherz-Spiel öffnet nur am 1. April!",
+    "closed": "Öffnet am 1. April",
+    "best": "Bestes Ergebnis: {best} / {total}",
+    "status": "Aufgabe {n} / {total} · Punkte: {score}",
+    "kind_tf": "Wahr oder falsch?",
+    "kind_pick": "Der echte Krieg",
+    "kind_order": "Tippe sie vom ältesten zum jüngsten an",
+    "ask_pick": "Nur einer dieser „Kriege“ hat wirklich stattgefunden. Welcher?",
+    "tf_true": "Wahr, es ist passiert",
+    "tf_false": "Falsch, es ist eine Legende oder Ente",
+    "right": "Richtig!",
+    "wrong": "Nicht ganz…",
+    "order_done": "Gut sortiert!",
+    "order_errors": "Sortiert, aber mit {errors} Fehler(n).",
+    "order_miss": "Nicht dieses! Suche das älteste der übrigen Ereignisse.",
+    "next": "Nächste Aufgabe",
+    "finish": "Mein Ergebnis ansehen",
+    "result": "{score} / {total} Aufgaben geschafft",
+    "retry": "Du brauchst {total} / {total}, um Clios Narrenkostüm zu gewinnen. Versuche es so oft du willst: Die Aufgaben ändern sich!",
+    "perfect_won": "Fehlerfrei! Clio hat ihr Narrenkostüm gewonnen und trägt es schon.",
+    "perfect_owned": "Fehlerfrei! Clio hat ihr Narrenkostüm schon.",
+    "gift_won": "Narrenkostüm gewonnen! Clio trägt es schon."
   }
 }

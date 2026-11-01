@@ -127,3 +127,11 @@ test('Halloween : le meilleur score est synchronisé, et le plus haut des deux a
     const merged = mergeSyncableStates({ [HALLOWEEN_KEY]: { best: 6, plays: 2 } }, { [HALLOWEEN_KEY]: { best: 9, plays: 1 } })[HALLOWEEN_KEY];
     assert.deepEqual(merged, { best: 9, plays: 2 });
 });
+
+test('Poisson d\'avril : le meilleur score est synchronisé comme celui d\'Halloween', () => {
+    const { APRILFOOL_KEY } = require('../js/storage.js');
+    assert.match(storageSource, /const SYNC_KEYS = \[[^\]]*APRILFOOL_KEY/);
+    assert.match(storageSource, /removeItem\(APRILFOOL_KEY\)/);
+    const merged = mergeSyncableStates({ [APRILFOOL_KEY]: { best: 4, plays: 3 } }, { [APRILFOOL_KEY]: { best: 10, plays: 1 } })[APRILFOOL_KEY];
+    assert.deepEqual(merged, { best: 10, plays: 3 });
+});

@@ -9,13 +9,17 @@
 //  - CALENDRIER DE L'AVENT HISTORIQUE : une case par jour de décembre (js/adventContent.js), un événement arrivé ce jour-là,
 //    une question d'année à quatre choix. Le calendrier ne s'ouvre qu'en décembre, une case à partir de son jour (on rattrape les
 //    cases passées, jamais les futures). Cadeaux : les costumes de Clio « Père Noël » (cases 1 à 25 ouvertes) et « fêtard » (1 à 31).
+//  - POISSON D'AVRIL : VRAI OU CANULAR ? (js/aprilFoolContent.js) : dix défis mêlant « vrai ou faux » sur des événements drôles ou des canulars, « la vraie
+//    guerre » parmi trois noms inventés, et des événements loufoques à classer par date ; ouvert le 1er avril seulement, autant de parties qu'on veut ;
+//    dix défis réussis sur dix offrent le costume de bouffon de Clio.
+//  - QUIZ DES FÊTES : le calendrier des fêtes (FETES) — quel jeu s'ouvre quand, et dans combien de jours.
 //  - QUIZ D'HALLOWEEN (js/halloweenContent.js) : dix questions à choix multiple sur l'histoire de la fête, ouvert le 31 octobre seulement,
 //    autant de parties qu'on veut ; dix bonnes réponses sur dix offrent le costume de sorcière de Clio.
 
 (function (root, factory) {
-    if (typeof module === 'object' && module.exports) module.exports = factory(require('./arcadeCore.js'), require('./adventContent.js'), require('./halloweenContent.js'));
-    else root.MiniGamesCore = factory(root.ArcadeCore, root.AdventContent, root.HalloweenContent);
-}(typeof self !== 'undefined' ? self : this, function (Arcade, Advent, Halloween) {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./arcadeCore.js'), require('./adventContent.js'), require('./halloweenContent.js'), require('./aprilFoolContent.js'));
+    else root.MiniGamesCore = factory(root.ArcadeCore, root.AdventContent, root.HalloweenContent, root.AprilFoolContent);
+}(typeof self !== 'undefined' ? self : this, function (Arcade, Advent, Halloween, AprilFool) {
     'use strict';
 
     var shuffle = Arcade.shuffle;
@@ -347,20 +351,139 @@
     // Dix sur dix : la seule façon de gagner le costume.
     function halloweenPerfect(state) { return state.over && state.score === state.questions.length; }
 
-    // Progression : { best (meilleur score, de 0 à 10), plays (parties terminées) }, tolérante à un stockage altéré.
-    function normalizeHalloween(raw) {
-        var total = Halloween.QUESTIONS.length;
+    // Progression d'un jeu de fête : { best (meilleur score, de 0 à `total`), plays (parties terminées) }, tolérante à un stockage altéré.
+    function normalizeBest(raw, total) {
         var int = function (v) { return typeof v === 'number' && isFinite(v) && v > 0 ? Math.floor(v) : 0; };
         var src = raw && typeof raw === 'object' ? raw : {};
         return { best: Math.min(total, int(src.best)), plays: int(src.plays) };
     }
 
-    function halloweenRecord(progress, score) {
-        var p = normalizeHalloween(progress);
-        return { best: Math.max(p.best, normalizeHalloween({ best: score }).best), plays: p.plays + 1 };
+    function recordBest(progress, score, total) {
+        var p = normalizeBest(progress, total);
+        return { best: Math.max(p.best, normalizeBest({ best: score }, total).best), plays: p.plays + 1 };
+    }
+
+    function normalizeHalloween(raw) { return normalizeBest(raw, Halloween.QUESTIONS.length); }
+    function halloweenRecord(progress, score) { return recordBest(progress, score, Halloween.QUESTIONS.length); }
+
+    // --- Poisson d'avril : vrai ou canular ? ------------------------------------------------------------------------
+    var APRILFOOL_MONTH = 3; // avril pour Date#getMonth
+    var APRILFOOL_DAY = 1;
+    var APRILFOOL_GIFT = { id: 'bouffon', costume: 'costume-bouffon', icon: '🃏' };
+    var APRILFOOL_PLAN = { tf: 6, pick: 2, order: 2 };
+
+    function aprilfoolOpen(now) {
+        return now.getMonth() === APRILFOOL_MONTH && now.getDate() === APRILFOOL_DAY;
+    }
+
+    function pickWithout(pool, count, used, random) {
+        var fresh = shuffle(pool, random).filter(function (item) { return !(item.topic ? used[item.topic] : item.topics.some(function (t) { return used[t]; })); });
+        var out = fresh.slice(0, count);
+        out.forEach(function (item) { (item.topics || [item.topic]).forEach(function (t) { used[t] = true; }); });
+        return out;
+    }
+
+    // Les dix défis d'une partie : « la vraie guerre » d'abord, puis les listes à classer, puis les « vrai ou faux » (trois vrais, trois faux) :
+    // un sujet n'apparaît jamais deux fois (un défi ne doit pas donner la réponse d'un autre). Le tout est mêlé.
+    function createAprilFool(rng) {
+        var random = rng || Math.random;
+        var used = {};
+        var rounds = [];
+        pickWithout(AprilFool.REAL_WAR, APRILFOOL_PLAN.pick, used, random).forEach(function (w) {
+            var options = shuffle([{ text: w.answer, right: true }].concat(w.fakes.map(function (f) { return { text: f, right: false }; })), random);
+            rounds.push({ type: 'pick', topic: w.topic, options: options.map(function (o) { return o.text; }), answer: options.map(function (o) { return o.right; }).indexOf(true), explain: w.explain });
+        });
+        pickWithout(AprilFool.ORDER_SETS, APRILFOOL_PLAN.order, used, random).forEach(function (set) {
+            var items = shuffle(set.items, random).map(function (it) { return { name: it.label, year: it.year }; });
+            var order = items.map(function (it, i) { return i; }).sort(function (a, b) { return items[a].year - items[b].year; });
+            rounds.push({ type: 'order', title: set.title, items: items, order: order, explain: set.explain });
+        });
+        var half = APRILFOOL_PLAN.tf / 2;
+        var real = pickWithout(AprilFool.TRUE_OR_FALSE.filter(function (q) { return q.real; }), half, used, random);
+        var fake = pickWithout(AprilFool.TRUE_OR_FALSE.filter(function (q) { return !q.real; }), half, used, random);
+        real.concat(fake).forEach(function (q) { rounds.push({ type: 'tf', topic: q.topic, text: q.text, real: q.real, explain: q.explain }); });
+        return { questions: shuffle(rounds, random), index: 0, score: 0, resolved: null, progress: 0, errors: 0, over: false };
+    }
+
+    function aprilfoolQuestion(state) { return state.questions[state.index] || null; }
+
+    // « Vrai ou faux » : choix 0 = « vrai », 1 = « faux ». « La vraie guerre » : `choice` est l'indice de la proposition.
+    // Renvoie ['right'] ou ['wrong'] (rien si la réponse n'est pas recevable ou si le défi est à classer).
+    function aprilfoolAnswer(state, choice) {
+        var q = aprilfoolQuestion(state);
+        if (state.over || !q || state.resolved || q.type === 'order') return [];
+        var right;
+        if (q.type === 'tf') {
+            if (choice !== 0 && choice !== 1) return [];
+            right = (choice === 0) === q.real;
+        } else {
+            if (!(choice >= 0 && choice < q.options.length)) return [];
+            right = choice === q.answer;
+        }
+        state.resolved = right ? 'right' : 'wrong';
+        if (right) state.score += 1;
+        return [state.resolved];
+    }
+
+    // À classer : on touche les événements du plus ancien au plus récent ; `item` est l'indice dans q.items. Renvoie ['ok'], ['miss'] (une erreur de
+    // plus, le bon reste attendu) ou ['ok', 'done'] (le dernier placé : le défi est réussi s'il n'y a eu aucune erreur).
+    function aprilfoolTap(state, item) {
+        var q = aprilfoolQuestion(state);
+        if (state.over || !q || state.resolved || q.type !== 'order' || !q.items[item]) return [];
+        if (q.order.slice(0, state.progress).indexOf(item) !== -1) return [];
+        if (q.order[state.progress] !== item) { state.errors += 1; return ['miss']; }
+        state.progress += 1;
+        if (state.progress < q.order.length) return ['ok'];
+        state.resolved = state.errors === 0 ? 'right' : 'wrong';
+        if (state.errors === 0) state.score += 1;
+        return ['ok', 'done'];
+    }
+
+    function aprilfoolNext(state) {
+        if (state.over || !state.resolved) return [];
+        state.index += 1;
+        state.resolved = null;
+        state.progress = 0;
+        state.errors = 0;
+        if (state.index >= state.questions.length) { state.over = true; return ['done']; }
+        return ['next'];
+    }
+
+    function aprilfoolPerfect(state) { return state.over && state.score === state.questions.length; }
+    function normalizeAprilFool(raw) { return normalizeBest(raw, APRILFOOL_TOTAL); }
+    function aprilfoolRecord(progress, score) { return recordBest(progress, score, APRILFOOL_TOTAL); }
+    var APRILFOOL_TOTAL = APRILFOOL_PLAN.tf + APRILFOOL_PLAN.pick + APRILFOOL_PLAN.order;
+
+    // --- Le quiz des fêtes : quel jeu s'ouvre quand ------------------------------------------------------------------
+    // Chaque fête s'ouvre sur une période de dates fixes (début et fin incluses, mois de 0 à 11).
+    var FETES = [
+        { id: 'aprilfool', month: 3, day: 1, endMonth: 3, endDay: 1 },
+        { id: 'halloween', month: 9, day: 31, endMonth: 9, endDay: 31 },
+        { id: 'advent', month: 11, day: 1, endMonth: 11, endDay: 31 }
+    ];
+
+    // Dans combien de jours une fête s'ouvre : 0 si elle est ouverte aujourd'hui, sinon le nombre de jours jusqu'à sa prochaine ouverture (l'an prochain
+    // si elle est passée). Comparaison par dates calendaires (UTC) : l'heure d'été ne décale jamais d'un jour.
+    function feteDaysUntil(fete, now) {
+        var key = function (m, d) { return m * 100 + d; };
+        var today = key(now.getMonth(), now.getDate());
+        if (today >= key(fete.month, fete.day) && today <= key(fete.endMonth, fete.endDay)) return 0;
+        var year = now.getFullYear() + (today < key(fete.month, fete.day) ? 0 : 1);
+        return Math.round((Date.UTC(year, fete.month, fete.day) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    }
+
+    // Les fêtes de la plus proche à la plus lointaine : [{ id, days, window }] (`window` : ouverte sur plusieurs jours, comme l'Avent).
+    function fetesOrder(now) {
+        return FETES.map(function (f, i) {
+            return { id: f.id, days: feteDaysUntil(f, now), window: f.endMonth !== f.month || f.endDay !== f.day, index: i };
+        }).sort(function (a, b) { return a.days - b.days || a.index - b.index; }).map(function (f) { return { id: f.id, days: f.days, window: f.window }; });
     }
 
     return {
+        APRILFOOL_TOTAL: APRILFOOL_TOTAL, APRILFOOL_GIFT: APRILFOOL_GIFT, aprilfoolOpen: aprilfoolOpen, createAprilFool: createAprilFool,
+        aprilfoolQuestion: aprilfoolQuestion, aprilfoolAnswer: aprilfoolAnswer, aprilfoolTap: aprilfoolTap, aprilfoolNext: aprilfoolNext,
+        aprilfoolPerfect: aprilfoolPerfect, normalizeAprilFool: normalizeAprilFool, aprilfoolRecord: aprilfoolRecord,
+        FETES: FETES, feteDaysUntil: feteDaysUntil, fetesOrder: fetesOrder,
         HALLOWEEN_TOTAL: Halloween.QUESTIONS.length, HALLOWEEN_GIFT: HALLOWEEN_GIFT, halloweenOpen: halloweenOpen,
         createHalloween: createHalloween, halloweenQuestion: halloweenQuestion, halloweenAnswer: halloweenAnswer,
         halloweenNext: halloweenNext, halloweenPerfect: halloweenPerfect, normalizeHalloween: normalizeHalloween, halloweenRecord: halloweenRecord,

@@ -1455,13 +1455,16 @@
       "depuis-1991": "Connected outfit",
       "noel": "Santa costume",
       "fete": "Party outfit",
-      "sorciere": "Witch costume"
+      "sorciere": "Witch costume",
+      "bouffon": "Jester costume"
     },
     "shop_special": "Party costumes",
     "shop_special_owned": "A gift from the advent calendar",
     "shop_special_locked": "To win: open every advent window from December 1st to {day}",
     "shop_special_locked_halloween": "To win: 10 / 10 on the Halloween quiz, on October 31st",
-    "shop_special_owned_halloween": "A gift from the Halloween quiz"
+    "shop_special_owned_halloween": "A gift from the Halloween quiz",
+    "shop_special_locked_aprilfool": "To win: 10 / 10 in the April Fools' game, on April 1st",
+    "shop_special_owned_aprilfool": "A gift from the April Fools' game"
   },
   "arcade": {
     "title": "Game room",
@@ -2775,8 +2778,38 @@
   "fetes": {
     "title": "Holiday quizzes",
     "desc": "One game per holiday, to open on the right day: Halloween and Advent.",
-    "intro": "One game per holiday, to open on the right day: the Halloween quiz on October 31st, the advent calendar in December.",
-    "open_today": "A game is open today!",
-    "none_today": "None open today"
+    "name_aprilfool": "April Fools'",
+    "name_halloween": "Halloween",
+    "name_advent": "Advent calendar",
+    "next": "Next holiday: {name}, in {days} days",
+    "next_tomorrow": "Next holiday: {name}, tomorrow!",
+    "today": "Today: {name}!",
+    "now": "Right now: {name}!"
+  },
+  "aprilfool": {
+    "title": "April Fools': true or hoax?",
+    "desc": "Ten challenges on pranks, hoaxes and the funniest events in history, on April 1st. Ten out of ten: Clio as a jester!",
+    "not_yet": "The April Fools' game only opens on April 1st!",
+    "closed": "Opens on April 1st",
+    "best": "Best score: {best} / {total}",
+    "status": "Challenge {n} / {total} · score: {score}",
+    "kind_tf": "True or false?",
+    "kind_pick": "The real war",
+    "kind_order": "Tap them from oldest to most recent",
+    "ask_pick": "Only one of these “wars” really happened. Which one?",
+    "tf_true": "True, it happened",
+    "tf_false": "False, it's a legend or a hoax",
+    "right": "Correct!",
+    "wrong": "Not quite…",
+    "order_done": "Well sorted!",
+    "order_errors": "Sorted, but with {errors} mistake(s).",
+    "order_miss": "Not that one! Look for the oldest of the remaining events.",
+    "next": "Next challenge",
+    "finish": "See my score",
+    "result": "{score} / {total} challenges passed",
+    "retry": "You need {total} / {total} to win Clio's jester costume. Try again as often as you like: the challenges change!",
+    "perfect_won": "Perfect score! Clio won her jester costume and is already wearing it.",
+    "perfect_owned": "Perfect score! Clio already has her jester costume.",
+    "gift_won": "Jester costume won! Clio is already wearing it."
   }
 }

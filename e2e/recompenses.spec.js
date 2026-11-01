@@ -161,9 +161,10 @@ test('la boutique de Clio : un costume s\'achète avec les pièces, s\'enfile, e
     await page.locator('#screen-categories .rewards-shop-btn').click();
     expect(await visibleScreen(page)).toBe('screen-shop');
     await expect(page.locator('#shop-coins')).toHaveText('130');
-    // 21 costumes de mondes, plus les 3 costumes de fête (Avent, Avent, Halloween : offerts, jamais en vente).
-    await expect(page.locator('.shop-item')).toHaveCount(24);
-    await expect(page.locator('.shop-item.is-locked .shop-item-btn', { hasText: '🔒' })).toHaveCount(3);
+    // 21 costumes de mondes, plus les 4 costumes de fête (Avent ×2, Halloween, poisson d'avril : offerts, jamais en vente).
+    await expect(page.locator('.shop-item')).toHaveCount(25);
+    await expect(page.locator('.shop-item.is-locked .shop-item-btn', { hasText: '🔒' })).toHaveCount(4);
+    await expect(page.locator('.shop-item[data-item="costume-bouffon"] small')).toContainText("poisson d'avril");
     await expect(page.locator('.shop-item[data-item="costume-sorciere"] small')).toContainText('quiz d\'Halloween');
     // Le monde de l'Orient est atteint (la Préhistoire est faite) : on peut acheter le costume de la Préhistoire.
     const mammouth = page.locator('.shop-item[data-item="costume-prehistoire"]');

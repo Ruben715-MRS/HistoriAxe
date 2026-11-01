@@ -1422,13 +1422,16 @@
       "depuis-1991": "コネクテッドな装い",
       "noel": "サンタの衣装",
       "fete": "パーティー衣装",
-      "sorciere": "魔女の衣装"
+      "sorciere": "魔女の衣装",
+      "bouffon": "道化師の衣装"
     },
     "shop_special": "パーティー衣装",
     "shop_special_owned": "アドベントカレンダーからの贈り物",
     "shop_special_locked": "獲得方法：12月1日から{day}日までのアドベントの窓をすべて開ける",
     "shop_special_locked_halloween": "獲得方法：10月31日のハロウィンクイズで 10 / 10",
-    "shop_special_owned_halloween": "ハロウィンクイズからの贈り物"
+    "shop_special_owned_halloween": "ハロウィンクイズからの贈り物",
+    "shop_special_locked_aprilfool": "獲得方法：4月1日のエイプリルフールのゲームで 10 / 10",
+    "shop_special_owned_aprilfool": "エイプリルフールのゲームからの贈り物"
   },
   "arcade": {
     "title": "ゲームルーム",
@@ -2423,8 +2426,38 @@
   "fetes": {
     "title": "行事クイズ",
     "desc": "行事ごとにひとつのゲーム。その日にだけ開きます：ハロウィンとアドベント。",
-    "intro": "行事ごとにひとつのゲーム。その日にだけ開きます：10月31日はハロウィンクイズ、12月はアドベントカレンダー。",
-    "open_today": "今日開いているゲームがあります！",
-    "none_today": "今日開いているゲームはありません"
+    "name_aprilfool": "エイプリルフール",
+    "name_halloween": "ハロウィン",
+    "name_advent": "アドベントカレンダー",
+    "next": "次の行事：{name}（あと{days}日）",
+    "next_tomorrow": "次の行事：{name}（明日！）",
+    "today": "今日は{name}！",
+    "now": "今は{name}の時期！"
+  },
+  "aprilfool": {
+    "title": "エイプリルフール：本当？それともデマ？",
+    "desc": "4月1日に挑戦できる、いたずらやデマ、歴史上いちばん笑える出来事についての10問。全問正解でクリオが道化師に！",
+    "not_yet": "エイプリルフールのゲームは4月1日にだけ開きます！",
+    "closed": "4月1日に開きます",
+    "best": "ベストスコア：{best} / {total}",
+    "status": "第{n}問 / {total} ・得点 {score}",
+    "kind_tf": "本当？ウソ？",
+    "kind_pick": "本当にあった戦争",
+    "kind_order": "古い順にタップしてください",
+    "ask_pick": "この「戦争」のうち、本当に起きたのはひとつだけ。どれ？",
+    "tf_true": "本当、実際にあった",
+    "tf_false": "ウソ、伝説かデマ",
+    "right": "正解！",
+    "wrong": "おしい…",
+    "order_done": "うまく並べました！",
+    "order_errors": "並べましたが、ミスが{errors}回ありました。",
+    "order_miss": "それではありません！残りでいちばん古い出来事を探しましょう。",
+    "next": "次の問題",
+    "finish": "スコアを見る",
+    "result": "{score} / {total} 問クリア",
+    "retry": "クリオの道化師の衣装をもらうには {total} / {total} が必要です。何度でも挑戦できます。問題は毎回変わります！",
+    "perfect_won": "全問正解！クリオは道化師の衣装を手に入れ、さっそく着ています。",
+    "perfect_owned": "全問正解！クリオはすでに道化師の衣装を持っています。",
+    "gift_won": "道化師の衣装を獲得！クリオがさっそく着ています。"
   }
 }

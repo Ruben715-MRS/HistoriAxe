@@ -33,8 +33,8 @@
         renaissances: 'leonard', religion: 'fraise', absolus: 'roisoleil', lumieres: 'philosophe',
         revolution: 'phrygien', 'revolution-inachevee': 'hautdeforme', republique: 'belleepoque',
         'grande-guerre': 'adrian', 'entre-deux-guerres': 'anneesfolles', 'trente-glorieuses': 'spatiale', crises: 'perfecto', 'depuis-1991': 'connectee',
-        // Costumes de fête offerts par le calendrier de l'Avent (js/rewardsCore.js : specialCostumes) : Père Noël, fêtard (Avent), sorcière (quiz d'Halloween).
-        noel: 'perenoel', fete: 'fete', sorciere: 'sorciere' };
+        // Costumes de fête offerts par le calendrier de l'Avent (js/rewardsCore.js : specialCostumes) : Père Noël, fêtard (Avent), sorcière (quiz d'Halloween), bouffon (poisson d'avril).
+        noel: 'perenoel', fete: 'fete', sorciere: 'sorciere', bouffon: 'bouffon' };
 
     var uid = 0;
 
@@ -1029,6 +1029,44 @@
                     el('path', { d: 'M76 146 L100 164 L124 146 L120 142 L100 154 L80 142 Z', fill: '#F28C28', stroke: '#8A4A0C', 'stroke-width': 1.8, 'stroke-linejoin': 'round' });
             },
             hat: function (id) { return witchHat(id); }
+        },
+        // Poisson d'avril — bouffon : tunique en losanges turquoise et magenta, collerette blanche, bonnet à trois pointes à grelots (les oreilles passent
+        // devant), chaussons magenta.
+        bouffon: {
+            side: {
+                edge: '#0B4A4A',
+                legs: { front: ['#1FA3A3', '#0B5E5E'], hind: ['#D81B7B', '#7A0E45'] },
+                body: function () {
+                    var d = '';
+                    for (var row = 0, y = -28; y <= 34; y += 14, row++) {
+                        for (var col = 0, x = -64; x <= 70; x += 14, col++) d += diamond(x + (row % 2 ? 7 : 0), y, 7, (row + col) % 2 ? '#D81B7B' : '#1FA3A3');
+                    }
+                    return fill('#1FA3A3') + d;
+                },
+                neck: function () {
+                    var ruff = '';
+                    for (var i = 0; i < 6; i++) ruff += el('circle', { cx: 120 + i * 9, cy: 138 + (i % 2) * 3, r: 8, fill: '#FFFFFF', stroke: '#C9CED6', 'stroke-width': 2 });
+                    return ruff;
+                },
+                hat: function () { return sideJesterHat(); }
+            },
+            sleeve: ['#1FA3A3', '#0B5E5E'],
+            paws: ['#D81B7B', '#6B0E34'],
+            body: function (id) {
+                var d = '';
+                for (var row = 0, y = 142; y <= 222; y += 14, row++) {
+                    for (var col = 0, x = 38; x <= 166; x += 14, col++) d += diamond(x + (row % 2 ? 7 : 0), y, 7, (row + col) % 2 ? '#D81B7B' : '#1FA3A3');
+                }
+                var ruff = '';
+                for (var i = 0; i <= 8; i++) {
+                    var p = quad(i / 8, 62, 148, 100, 176, 138, 148);
+                    ruff += el('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 8, fill: '#FFFFFF', stroke: '#C9CED6', 'stroke-width': 2 });
+                }
+                return shape(TUNIC, '#1FA3A3', '#0B5E5E') + clipped(id + 'jd', TUNIC, d) +
+                    el('path', { d: TUNIC, fill: 'none', stroke: '#0B5E5E', 'stroke-width': 3, 'stroke-linejoin': 'round' }) +
+                    ruff + bell(100, 178, 5) + bell(100, 194, 5);
+            },
+            hat: function () { return jesterHat(); }
         }
     };
 
@@ -1051,6 +1089,35 @@
             el('path', { d: 'M80 56 L100 4 L122 56 Q101 62 80 56 Z', fill: 'none', stroke: '#9A1F63', 'stroke-width': 3, 'stroke-linejoin': 'round' }) +
             star(100, 5, 9) + el('circle', { cx: 90, cy: 30, r: 2.2, fill: '#FFFFFF' }) + el('circle', { cx: 108, cy: 24, r: 2, fill: '#FFFFFF' }) +
             el('circle', { cx: 110, cy: 44, r: 2.4, fill: '#7FE0FF' });
+    }
+
+    // Un losange de demi-diagonale r centré en (cx, cy).
+    function diamond(cx, cy, r, color) {
+        return el('path', { d: 'M' + cx + ' ' + (cy - r) + ' L' + (cx + r) + ' ' + cy + ' L' + cx + ' ' + (cy + r) + ' L' + (cx - r) + ' ' + cy + ' Z', fill: color });
+    }
+
+    // Un grelot doré de rayon r centré en (cx, cy).
+    function bell(cx, cy, r) {
+        return el('circle', { cx: cx, cy: cy, r: r, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1.6 }) + el('circle', { cx: cx - r / 3, cy: cy - r / 3, r: r / 4, fill: '#FFF3B0' });
+    }
+
+    // Bonnet de bouffon, repère de la tête de face : bandeau jaune, deux cornes qui retombent de chaque côté et une corne droite, des grelots ;
+    // les oreilles sont redessinées devant (elles passent à travers le bonnet).
+    function jesterHat() {
+        var ear = function (outer, inner) { return el('path', { d: outer, fill: P.fur, stroke: P.line, 'stroke-width': 3, 'stroke-linejoin': 'round' }) + el('path', { d: inner, fill: P.inner }); };
+        return shape('M100 54 C96 36 98 20 100 8 C104 20 106 36 104 54 Z', '#6A2FB5', '#34146B', 2.5) + bell(100, 7, 6) +
+            shape('M58 64 C40 56 22 56 12 70 C20 62 34 62 50 72 Z', '#1FA3A3', '#0B5E5E', 2.5) + bell(11, 72, 6) +
+            shape('M142 64 C160 56 178 56 188 70 C180 62 166 62 150 72 Z', '#D81B7B', '#6B0E34', 2.5) + bell(189, 72, 6) +
+            shape('M52 70 Q100 50 148 70 Q152 82 144 82 Q100 62 56 82 Q48 82 52 70 Z', '#F5C542', '#8A6A10', 2.5) +
+            ear('M50 80 L55 24 Q59 18 66 22 L98 50 Z', 'M61 66 L62 35 L87 52 Z') +
+            ear('M150 80 L145 24 Q141 18 134 22 L102 50 Z', 'M139 66 L138 35 L113 52 Z');
+    }
+
+    // Bonnet de bouffon de profil (museau vers la droite), repère de la tête : calotte et bandeau sur le crâne, deux cornes qui retombent vers l'arrière.
+    function sideJesterHat() {
+        return shape('M92 52 C80 40 60 36 42 46 C60 44 76 50 88 62 Z', '#1FA3A3', '#0B5E5E', 2.5) + bell(41, 48, 6) +
+            shape('M96 54 C86 52 66 58 54 74 C74 64 90 66 100 68 Z', '#D81B7B', '#6B0E34', 2.5) + bell(53, 76, 6) +
+            shape('M84 56 Q116 36 150 54 Q152 66 144 66 Q116 50 86 68 Q78 68 84 56 Z', '#F5C542', '#8A6A10', 2.5);
     }
 
     // Chapeau de sorcière, repère de la tête de face : cône qui se plie vers la droite, bande orange à boucle d'or, petit rebord, étoile.

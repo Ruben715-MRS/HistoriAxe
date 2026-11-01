@@ -1168,13 +1168,21 @@
         </div>
     </div>
 
-    <!-- ÉCRAN : QUIZ DES FÊTES — les deux jeux d'une fête (js/app/minigames.js : openFetes ; js/app/halloween.js ; calendrier de l'Avent) -->
+    <!-- ÉCRAN : QUIZ DES FÊTES — les jeux de fête, de la plus proche à la plus lointaine (js/app/minigames.js : openFetes, renderFetes) -->
     <div id="screen-fetes" class="list-screen hidden">
         <button class="back-btn" onclick="fetesBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="fetes.title">Quiz des fêtes</h2>
-        <p class="modes-header-subtitle" data-i18n="fetes.intro"></p>
-        <div class="arcade-menu">
-            <button type="button" class="arcade-card" id="arcade-card-halloween" onclick="openHalloween('screen-fetes')">
+        <p class="modes-header-subtitle" id="fetes-next" role="status"></p>
+        <div class="arcade-menu" id="fetes-menu">
+            <button type="button" class="arcade-card" id="arcade-card-aprilfool" data-fete="aprilfool" onclick="openAprilFool('screen-fetes')">
+                <span class="arcade-card-icon" aria-hidden="true">🐟</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="aprilfool.title"></strong>
+                    <small data-i18n="aprilfool.desc"></small>
+                    <small class="arcade-best" id="arcade-best-aprilfool"></small>
+                </span>
+            </button>
+            <button type="button" class="arcade-card" id="arcade-card-halloween" data-fete="halloween" onclick="openHalloween('screen-fetes')">
                 <span class="arcade-card-icon" aria-hidden="true">🎃</span>
                 <span class="arcade-card-text">
                     <strong data-i18n="halloween.title"></strong>
@@ -1182,7 +1190,7 @@
                     <small class="arcade-best" id="arcade-best-halloween"></small>
                 </span>
             </button>
-            <button type="button" class="arcade-card" id="arcade-card-advent" onclick="openAdvent('screen-fetes')">
+            <button type="button" class="arcade-card" id="arcade-card-advent" data-fete="advent" onclick="openAdvent('screen-fetes')">
                 <span class="arcade-card-icon" aria-hidden="true">🎅</span>
                 <span class="arcade-card-text">
                     <strong data-i18n="advent.title"></strong>
@@ -1190,6 +1198,28 @@
                     <small class="arcade-best" id="arcade-best-advent"></small>
                 </span>
             </button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN : POISSON D'AVRIL, VRAI OU CANULAR ? (js/app/aprilfool.js, js/aprilFoolContent.js, js/minigamesCore.js) -->
+    <div id="screen-aprilfool" class="list-screen hidden">
+        <button class="back-btn" onclick="aprilfoolBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="aprilfool.title">Poisson d'avril : vrai ou canular ?</h2>
+        <p class="modes-header-subtitle" id="aprilfool-status" role="status"></p>
+        <div id="aprilfool-play">
+            <p class="arcade-rule" id="aprilfool-kind"></p>
+            <p class="cause-question" id="aprilfool-prompt"></p>
+            <div class="cause-cards" id="aprilfool-options"></div>
+            <div class="wheel-feedback hidden" id="aprilfool-feedback" role="status">
+                <strong id="aprilfool-feedback-title"></strong>
+                <p id="aprilfool-feedback-text"></p>
+                <button type="button" class="btn" id="aprilfool-next" onclick="aprilfoolContinue()"></button>
+            </div>
+        </div>
+        <div class="arcade-over hidden" id="aprilfool-over">
+            <h3 id="aprilfool-over-title"></h3>
+            <p id="aprilfool-over-text"></p>
+            <button type="button" class="btn" onclick="aprilfoolStart()" data-i18n="arcade.replay">Rejouer</button>
         </div>
     </div>
 
@@ -4041,6 +4071,7 @@
     <script src="js/arcadeCore.js"></script>
     <script src="js/adventContent.js"></script>
     <script src="js/halloweenContent.js"></script>
+    <script src="js/aprilFoolContent.js"></script>
     <script src="js/minigamesCore.js"></script>
     <script src="js/arcadeExtraCore.js"></script>
     <script src="js/reflexionContent.js"></script>
@@ -4103,6 +4134,7 @@
     <script src="js/app/reflexion.js"></script>
     <script src="js/app/minigames.js"></script>
     <script src="js/app/halloween.js"></script>
+    <script src="js/app/aprilfool.js"></script>
     <script src="js/app/flappy-backdrop.js"></script>
     <script src="js/app/arcade-extra.js"></script>
     <script src="js/periodSystems.js"></script>

@@ -333,12 +333,13 @@
         });
     }
 
-    // Les costumes de fête : ils ne s'achètent pas, ils s'offrent (calendrier de l'Avent historique et quiz d'Halloween, js/minigamesCore.js).
+    // Les costumes de fête : ils ne s'achètent pas, ils s'offrent (calendrier de l'Avent historique et quiz d'Halloween et poisson d'avril, js/minigamesCore.js).
     // `world` n'est pas un monde du Chemin : c'est l'identifiant du dessin (js/clioArt.js) et du nom (ui : rewards.costumes).
     var SPECIAL_COSTUMES = [
         { id: 'costume-noel', world: 'noel', slot: 'costume', price: 0, special: true, emoji: '🎅' },
         { id: 'costume-fete', world: 'fete', slot: 'costume', price: 0, special: true, emoji: '🪩' },
-        { id: 'costume-sorciere', world: 'sorciere', slot: 'costume', price: 0, special: true, emoji: '🧙‍♀️' }
+        { id: 'costume-sorciere', world: 'sorciere', slot: 'costume', price: 0, special: true, emoji: '🧙‍♀️' },
+        { id: 'costume-bouffon', world: 'bouffon', slot: 'costume', price: 0, special: true, emoji: '🃏' }
     ];
 
     function specialCostumes() {

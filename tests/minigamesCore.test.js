@@ -6,6 +6,7 @@ const path = require('node:path');
 const M = require('../js/minigamesCore.js');
 const A = require('../js/adventContent.js');
 const H = require('../js/halloweenContent.js');
+const AF = require('../js/aprilFoolContent.js');
 
 const root = path.resolve(__dirname, '..');
 const ui = JSON.parse(fs.readFileSync(path.join(root, 'ui', 'fr.json'), 'utf8'));
@@ -339,20 +340,154 @@ test('Halloween : la progression garde le meilleur score et le nombre de parties
     assert.deepEqual(M.HALLOWEEN_GIFT, { id: 'sorciere', costume: 'costume-sorciere', icon: '🧙‍♀️' });
 });
 
+test('Poisson d\'avril : un contenu cohérent (sujets uniques, quatre noms, années distinctes, assez de choix pour rejouer)', () => {
+    const topics = [...AF.TRUE_OR_FALSE.map((q) => q.topic), ...AF.REAL_WAR.map((q) => q.topic)];
+    assert.equal(new Set(AF.TRUE_OR_FALSE.map((q) => q.topic)).size, AF.TRUE_OR_FALSE.length);
+    assert.equal(new Set(AF.REAL_WAR.map((q) => q.topic)).size, AF.REAL_WAR.length);
+    assert.ok(topics.length > 0);
+    AF.TRUE_OR_FALSE.forEach((q) => assert.ok(typeof q.real === 'boolean' && q.text.length > 15 && q.explain.length > 60 && /^(Vrai|Faux)/.test(q.explain) && (q.real === q.explain.startsWith('Vrai')), q.topic));
+    assert.ok(AF.TRUE_OR_FALSE.filter((q) => q.real).length >= 6 && AF.TRUE_OR_FALSE.filter((q) => !q.real).length >= 6, 'de quoi rejouer');
+    AF.REAL_WAR.forEach((w) => {
+        assert.equal(w.fakes.length, 3, w.topic);
+        assert.equal(new Set([w.answer, ...w.fakes]).size, 4, w.topic);
+        assert.ok(w.explain.includes('inventés'), `${w.topic} : l'explication dit que les autres noms sont inventés`);
+    });
+    assert.ok(AF.REAL_WAR.length >= 4 && AF.ORDER_SETS.length >= 3);
+    AF.ORDER_SETS.forEach((set) => {
+        assert.equal(set.items.length, 4, set.title);
+        const years = set.items.map((i) => i.year);
+        assert.equal(new Set(years).size, 4, `${set.title} : années distinctes`);
+        assert.deepEqual(years, years.slice().sort((a, b) => a - b), `${set.title} : écrit dans l'ordre chronologique`);
+        years.forEach((y) => assert.ok(set.explain.includes(String(y)), `${set.title} : l'explication cite ${y}`));
+    });
+    // Les listes à classer ne se chevauchent pas, et ne répètent pas un sujet d'un autre défi sans le déclarer.
+    const orderTopics = AF.ORDER_SETS.flatMap((s) => s.topics);
+    assert.equal(new Set(orderTopics).size, orderTopics.length, 'un sujet dans une seule liste à classer');
+});
+
+test('Poisson d\'avril : le jeu ne s\'ouvre que le 1er avril', () => {
+    assert.ok(M.aprilfoolOpen(new Date(2026, 3, 1)));
+    assert.ok(M.aprilfoolOpen(new Date(2027, 3, 1, 23, 59)));
+    [[2026, 2, 31], [2026, 3, 2], [2026, 9, 31], [2026, 11, 25], [2026, 0, 1], [2026, 3, 30]].forEach(([y, m, d]) => assert.ok(!M.aprilfoolOpen(new Date(y, m, d)), `${y}-${m + 1}-${d}`));
+});
+
+test('Poisson d\'avril : une partie = 6 vrai/faux (3 vrais, 3 faux), 2 « vraie guerre », 2 listes à classer, sans jamais répéter un sujet', () => {
+    const seeded = (seed) => { let x = seed; return () => { x = (x * 1664525 + 1013904223) % 4294967296; return x / 4294967296; }; };
+    const signatures = new Set();
+    for (let seed = 1; seed <= 60; seed++) {
+        const g = M.createAprilFool(seeded(seed));
+        assert.equal(g.questions.length, 10);
+        const by = (type) => g.questions.filter((q) => q.type === type);
+        assert.equal(by('tf').length, 6);
+        assert.equal(by('tf').filter((q) => q.real).length, 3, 'trois vrais, trois faux');
+        assert.equal(by('pick').length, 2);
+        assert.equal(by('order').length, 2);
+        // Un sujet n'apparaît qu'une fois : ni deux fois le même, ni un « vrai ou faux » sur le sujet d'une liste à classer ou d'une « vraie guerre ».
+        const used = [...by('tf').map((q) => q.topic), ...by('pick').map((q) => q.topic),
+            ...by('order').flatMap((q) => AF.ORDER_SETS.find((s) => s.title === q.title).topics)];
+        assert.equal(new Set(used).size, used.length, `sujets distincts (graine ${seed})`);
+        by('pick').forEach((q) => {
+            const w = AF.REAL_WAR.find((x) => x.topic === q.topic);
+            assert.equal(q.options.length, 4);
+            assert.equal(q.options[q.answer], w.answer, 'la bonne réponse suit le mélange');
+        });
+        by('order').forEach((q) => {
+            assert.deepEqual(q.order.map((i) => q.items[i].year), q.order.map((i) => q.items[i].year).slice().sort((a, b) => a - b));
+        });
+        signatures.add(g.questions.map((q) => q.topic || q.title).join('|'));
+    }
+    assert.ok(signatures.size > 40, 'les parties diffèrent : on peut rejouer');
+});
+
+test('Poisson d\'avril : réponses, classement par touches, erreurs, et dix sur dix seulement est parfait', () => {
+    const play = (mistakeAt) => {
+        const g = M.createAprilFool();
+        for (let i = 0; i < 10; i++) {
+            const q = M.aprilfoolQuestion(g);
+            const wrong = mistakeAt.includes(i);
+            if (q.type === 'order') {
+                assert.deepEqual(M.aprilfoolAnswer(g, 0), [], 'un classement ne se répond pas par un choix');
+                if (wrong) {
+                    const bad = q.order[1]; // le deuxième plus ancien, touché trop tôt
+                    assert.deepEqual(M.aprilfoolTap(g, bad), ['miss']);
+                    assert.equal(g.errors, 1);
+                }
+                q.order.forEach((item, k) => assert.deepEqual(M.aprilfoolTap(g, item), k === 3 ? ['ok', 'done'] : ['ok']));
+                assert.deepEqual(M.aprilfoolTap(g, q.order[0]), [], 'un classement terminé ne se rejoue pas');
+                assert.equal(g.resolved, wrong ? 'wrong' : 'right');
+            } else {
+                assert.deepEqual(M.aprilfoolTap(g, 0), [], 'on ne classe que les listes à classer');
+                const good = q.type === 'tf' ? (q.real ? 0 : 1) : q.answer;
+                const choice = wrong ? (q.type === 'tf' ? 1 - good : (good + 1) % 4) : good;
+                assert.deepEqual(M.aprilfoolAnswer(g, choice), [wrong ? 'wrong' : 'right']);
+                assert.deepEqual(M.aprilfoolAnswer(g, good), [], 'un défi ne se répond qu\'une fois');
+            }
+            assert.deepEqual(M.aprilfoolNext(g), i === 9 ? ['done'] : ['next']);
+        }
+        return g;
+    };
+    const perfect = play([]);
+    assert.equal(perfect.score, 10);
+    assert.ok(M.aprilfoolPerfect(perfect));
+    [[0], [9], [2, 5], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]].forEach((wrong) => {
+        const g = play(wrong);
+        assert.equal(g.score, 10 - wrong.length);
+        assert.ok(!M.aprilfoolPerfect(g));
+    });
+    const g = M.createAprilFool();
+    assert.ok(!M.aprilfoolPerfect(g));
+    assert.deepEqual(M.aprilfoolNext(g), [], 'pas de passage sans réponse');
+    assert.deepEqual(M.aprilfoolAnswer(g, 9), []);
+});
+
+test('Poisson d\'avril : progression (meilleur score, parties) et costume offert', () => {
+    assert.equal(M.APRILFOOL_TOTAL, 10);
+    let p = M.aprilfoolRecord(null, 8);
+    p = M.aprilfoolRecord(p, 5);
+    assert.deepEqual(p, { best: 8, plays: 2 });
+    assert.deepEqual(M.normalizeAprilFool({ best: 99, plays: 'x' }), { best: 10, plays: 0 });
+    assert.deepEqual(M.APRILFOOL_GIFT, { id: 'bouffon', costume: 'costume-bouffon', icon: '🃏' });
+});
+
+test('Quiz des fêtes : les fêtes sont classées de la plus proche à la plus lointaine, avec le nombre de jours', () => {
+    const order = (y, m, d) => M.fetesOrder(new Date(y, m - 1, d)).map((f) => `${f.id}:${f.days}`);
+    // Le 1er novembre : l'Avent dans 30 jours, le poisson d'avril dans 151, Halloween dans 364.
+    assert.deepEqual(order(2026, 11, 1), ['advent:30', 'aprilfool:151', 'halloween:364']);
+    // Le jour de fête, la fête est à 0 jour ; une fête de décembre est ouverte tout le mois.
+    assert.deepEqual(order(2026, 10, 31), ['halloween:0', 'advent:31', 'aprilfool:152']);
+    assert.deepEqual(order(2027, 4, 1), ['aprilfool:0', 'halloween:213', 'advent:244']);
+    assert.deepEqual(order(2026, 12, 15).slice(0, 1), ['advent:0']);
+    assert.equal(M.fetesOrder(new Date(2026, 11, 15))[0].window, true, 'l\'Avent est une fête de plusieurs jours');
+    assert.equal(M.fetesOrder(new Date(2026, 9, 31))[0].window, false);
+    // Le lendemain d'une fête, elle repart dans un an (le 29 février 2028, année bissextile, compte dans l'attente d'avril 2027 à avril 2028).
+    assert.deepEqual(order(2026, 4, 2).pop(), 'aprilfool:364');
+    assert.deepEqual(order(2027, 4, 2).pop(), 'aprilfool:365');
+    // L'heure d'été ne décale rien : la veille d'Halloween, avant et après le changement d'heure d'octobre.
+    assert.equal(M.feteDaysUntil(M.FETES.find((f) => f.id === 'halloween'), new Date(2026, 9, 24, 23, 30)), 7);
+    assert.equal(M.feteDaysUntil(M.FETES.find((f) => f.id === 'halloween'), new Date(2026, 9, 25, 0, 30)), 6);
+    // Chaque jour de l'année : un seul ordre cohérent, jamais de nombre négatif, les jours croissent.
+    for (let d = new Date(2026, 0, 1); d.getFullYear() === 2026; d.setDate(d.getDate() + 1)) {
+        const days = M.fetesOrder(d).map((f) => f.days);
+        assert.ok(days.every((n) => n >= 0 && n <= 366), String(d));
+        assert.deepEqual(days, days.slice().sort((a, b) => a - b), String(d));
+    }
+});
+
 test('textes, scripts et écrans des mini-jeux', () => {
     const need = {
         roman: ['title', 'desc', 'entry', 'status', 'ask_numeral', 'ask_span', 'ask_which', 'ask_order', 'right', 'wrong', 'order_done', 'order_errors', 'order_miss', 'next', 'finish', 'found'],
+        aprilfool: ['title', 'desc', 'not_yet', 'closed', 'best', 'status', 'kind_tf', 'kind_pick', 'kind_order', 'ask_pick', 'tf_true', 'tf_false', 'right', 'wrong', 'order_done', 'order_errors', 'order_miss', 'next', 'finish', 'result', 'retry', 'perfect_won', 'perfect_owned', 'gift_won'],
         halloween: ['title', 'desc', 'not_yet', 'closed', 'best', 'status', 'right', 'wrong', 'next', 'finish', 'result', 'retry', 'perfect_won', 'perfect_owned', 'gift_won'],
         advent: ['title', 'desc', 'grid_aria', 'rule_december', 'not_yet', 'missed', 'day_closed', 'gift_progress', 'gift_earned', 'gift_lost', 'gift_won', 'status', 'case_title', 'question', 'locked', 'right', 'wrong', 'answer', 'closed', 'home_kicker', 'home_countdown', 'home_christmas', 'home_after', 'home_open', 'home_done']
     };
     Object.keys(need).forEach((g) => need[g].forEach((k) => assert.ok(ui[g] && ui[g][k], `${g}.${k}`)));
     assert.ok(ui.arcade.advent_progress && ui.arcade.advent_closed);
-    assert.ok(ui.fetes.title && ui.fetes.desc && ui.fetes.intro && ui.fetes.open_today && ui.fetes.none_today && ui.rewards.costumes.sorciere);
+    assert.ok(ui.fetes.title && ui.fetes.desc && ['name_aprilfool', 'name_halloween', 'name_advent', 'next', 'next_tomorrow', 'today', 'now'].every((k) => ui.fetes[k]) && ui.rewards.costumes.sorciere && ui.rewards.costumes.bouffon);
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-    ['js/adventContent.js', 'js/halloweenContent.js', 'js/minigamesCore.js', 'js/app/minigames.js', 'js/app/halloween.js'].forEach((f) => {
+    ['js/adventContent.js', 'js/halloweenContent.js', 'js/aprilFoolContent.js', 'js/minigamesCore.js', 'js/app/minigames.js', 'js/app/halloween.js', 'js/app/aprilfool.js'].forEach((f) => {
         assert.ok(html.includes(`<script src="${f}">`), f + ' dans index.html');
         assert.ok(sw.includes(`'./${f}'`), f + ' dans sw.js');
     });
-    ['screen-roman', 'screen-advent', 'screen-halloween', 'screen-fetes'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
+    ['screen-roman', 'screen-advent', 'screen-halloween', 'screen-aprilfool', 'screen-fetes'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
 });
