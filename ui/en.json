@@ -1456,7 +1456,8 @@
       "noel": "Santa costume",
       "fete": "Party outfit",
       "sorciere": "Witch costume",
-      "bouffon": "Jester costume"
+      "bouffon": "Jester costume",
+      "chinois": "Chinese New Year outfit"
     },
     "shop_special": "Party costumes",
     "shop_special_owned": "A gift from the advent calendar",
@@ -1464,7 +1465,9 @@
     "shop_special_locked_halloween": "To win: 10 / 10 on the Halloween quiz, on October 31st",
     "shop_special_owned_halloween": "A gift from the Halloween quiz",
     "shop_special_locked_aprilfool": "To win: 10 / 10 in the April Fools' game, on April 1st",
-    "shop_special_owned_aprilfool": "A gift from the April Fools' game"
+    "shop_special_owned_aprilfool": "A gift from the April Fools' game",
+    "shop_special_locked_chinesenewyear": "To win: 10 / 10 in the Chinese New Year game, from January 25th to February 19th",
+    "shop_special_owned_chinesenewyear": "A gift from the Chinese New Year game"
   },
   "arcade": {
     "title": "Game room",
@@ -2784,7 +2787,8 @@
     "next": "Next holiday: {name}, in {days} days",
     "next_tomorrow": "Next holiday: {name}, tomorrow!",
     "today": "Today: {name}!",
-    "now": "Right now: {name}!"
+    "now": "Right now: {name}!",
+    "name_chinesenewyear": "Chinese New Year"
   },
   "aprilfool": {
     "title": "April Fools': true or hoax?",
@@ -2792,13 +2796,19 @@
     "not_yet": "The April Fools' game only opens on April 1st!",
     "closed": "Opens on April 1st",
     "best": "Best score: {best} / {total}",
+    "ask_pick": "Only one of these “wars” really happened. Which one?",
+    "retry": "You need {total} / {total} to win Clio's jester costume. Try again as often as you like: the challenges change!",
+    "perfect_won": "Perfect score! Clio won her jester costume and is already wearing it.",
+    "perfect_owned": "Perfect score! Clio already has her jester costume.",
+    "gift_won": "Jester costume won! Clio is already wearing it."
+  },
+  "mixed": {
     "status": "Challenge {n} / {total} · score: {score}",
     "kind_tf": "True or false?",
-    "kind_pick": "The real war",
-    "kind_order": "Tap them from oldest to most recent",
-    "ask_pick": "Only one of these “wars” really happened. Which one?",
-    "tf_true": "True, it happened",
-    "tf_false": "False, it's a legend or a hoax",
+    "kind_pick": "Choose the right answer",
+    "kind_order": "Tap them in the right order",
+    "tf_true": "True",
+    "tf_false": "False",
     "right": "Correct!",
     "wrong": "Not quite…",
     "order_done": "Well sorted!",
@@ -2806,10 +2816,17 @@
     "order_miss": "Not that one! Look for the oldest of the remaining events.",
     "next": "Next challenge",
     "finish": "See my score",
-    "result": "{score} / {total} challenges passed",
-    "retry": "You need {total} / {total} to win Clio's jester costume. Try again as often as you like: the challenges change!",
-    "perfect_won": "Perfect score! Clio won her jester costume and is already wearing it.",
-    "perfect_owned": "Perfect score! Clio already has her jester costume.",
-    "gift_won": "Jester costume won! Clio is already wearing it."
+    "result": "{score} / {total} challenges passed"
+  },
+  "chinesenewyear": {
+    "title": "Chinese New Year: the twelve animals challenge",
+    "desc": "Ten challenges on the Spring Festival: the legend of the twelve animals, traditions, the lunar calendar. From January 25th to February 19th. Ten out of ten: Clio in her New Year outfit!",
+    "not_yet": "The Chinese New Year game only opens from January 25th to February 19th!",
+    "closed": "Opens January 25th – February 19th",
+    "best": "Best score: {best} / {total}",
+    "retry": "You need {total} / {total} to win Clio's Chinese New Year outfit. Try again as often as you like: the challenges change!",
+    "perfect_won": "Perfect score! Clio won her Chinese New Year outfit and is already wearing it.",
+    "perfect_owned": "Perfect score! Clio already has her Chinese New Year outfit.",
+    "gift_won": "Chinese New Year outfit won! Clio is already wearing it."
   }
 }

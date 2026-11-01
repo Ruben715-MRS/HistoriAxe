@@ -7,7 +7,7 @@ const { test, expect, visibleScreen } = require('./fixtures');
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
         markRecapShownThisWeek();
-        ['historiaxe_arcade_v1', 'historiaxe_lexicon_v1', 'historiaxe_lexgame_prefs_v1', 'historiaxe_arcade_difficulty_v1', 'historiaxe_eras_v1', 'historiaxe_wheel_v1', 'historiaxe_advent_v1', 'historiaxe_halloween_v1', 'historiaxe_aprilfool_v1'].forEach(k => localStorage.removeItem(k));
+        ['historiaxe_arcade_v1', 'historiaxe_lexicon_v1', 'historiaxe_lexgame_prefs_v1', 'historiaxe_arcade_difficulty_v1', 'historiaxe_eras_v1', 'historiaxe_wheel_v1', 'historiaxe_advent_v1', 'historiaxe_halloween_v1', 'historiaxe_aprilfool_v1', 'historiaxe_chinesenewyear_v1'].forEach(k => localStorage.removeItem(k));
         localStorage.setItem('historiaxe_path_v1', JSON.stringify({ levels: {}, skipped: [] }));
         showScreen('screen-categories');
         initCategories();
@@ -658,21 +658,21 @@ test('Quiz des fêtes : le premier mini-jeu, avant la roue des fêtes, qui propo
     await expect(mini.nth(0)).toContainText('Quiz des fêtes');
     await expect(mini.nth(1)).toContainText('La roue des fêtes');
     await expect(mini.nth(3)).toContainText('Siècles en chiffres romains');
-    await expect(page.locator('#screen-arcade #arcade-card-advent, #screen-arcade #arcade-card-halloween, #screen-arcade #arcade-card-aprilfool')).toHaveCount(0);
+    await expect(page.locator('#screen-arcade #arcade-card-advent, #screen-arcade #arcade-card-halloween, #screen-arcade #arcade-card-aprilfool, #screen-arcade #arcade-card-chinesenewyear')).toHaveCount(0);
     const setDay = (m, d) => page.evaluate(([mo, da]) => {
         const day = () => new Date(2026, mo, da);
-        fetesNow = day; adventNow = day; halloweenNow = day; aprilfoolNow = day;
+        fetesNow = day; adventNow = day; halloweenNow = day; aprilfoolNow = day; chinesenewyearNow = day;
         renderGamesHub();
     }, [m, d]);
-    // Le 1er novembre : l'Avent d'abord (dans 30 jours), puis le poisson d'avril (151), puis Halloween (364).
+    // Le 1er novembre : l'Avent d'abord (dans 30 jours), puis le Nouvel An chinois (85), le poisson d'avril (151) et Halloween (364).
     await setDay(10, 1);
     await expect(page.locator('#arcade-best-fetes')).toHaveText("Prochaine fête : Calendrier de l'Avent, dans 30 jours");
     await mini.nth(0).click();
     expect(await visibleScreen(page)).toBe('screen-fetes');
     await expect(page.locator('#screen-fetes h2')).toHaveText('Quiz des fêtes');
     await expect(page.locator('#fetes-next')).toHaveText("Prochaine fête : Calendrier de l'Avent, dans 30 jours");
-    await expect(page.locator('#fetes-menu .arcade-card')).toHaveCount(3);
-    expect(await page.locator('#fetes-menu .arcade-card').evaluateAll(cards => cards.map(c => c.dataset.fete))).toEqual(['advent', 'aprilfool', 'halloween']);
+    await expect(page.locator('#fetes-menu .arcade-card')).toHaveCount(4);
+    expect(await page.locator('#fetes-menu .arcade-card').evaluateAll(cards => cards.map(c => c.dataset.fete))).toEqual(['advent', 'chinesenewyear', 'aprilfool', 'halloween']);
     await page.locator('#screen-fetes .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-arcade');
     // Le 25 octobre : Halloween en tête, dans 6 jours ; la veille, « demain » ; le jour même, « Aujourd'hui ».
@@ -681,8 +681,14 @@ test('Quiz des fêtes : le premier mini-jeu, avant la roue des fêtes, qui propo
         await expect(page.locator('#fetes-next')).toHaveText(text);
         expect((await page.locator('#fetes-menu .arcade-card').first().evaluate(c => c.dataset.fete))).toBe(first);
     }
+    // Le 24 janvier : le Nouvel An chinois s'ouvre demain ; le 25, « En ce moment » (fête de plusieurs jours).
+    await page.evaluate(() => { const day = () => new Date(2026, 0, 24); fetesNow = day; chinesenewyearNow = day; renderFetes(); });
+    await expect(page.locator('#fetes-next')).toHaveText('Prochaine fête : Nouvel An chinois, demain !');
+    await page.evaluate(() => { const day = () => new Date(2026, 0, 25); fetesNow = day; chinesenewyearNow = day; renderFetes(); });
+    await expect(page.locator('#fetes-next')).toHaveText('En ce moment : Nouvel An chinois !');
+    expect((await page.locator('#fetes-menu .arcade-card').first().evaluate(c => c.dataset.fete))).toBe('chinesenewyear');
     // En décembre, l'Avent est ouvert tout le mois : « En ce moment ».
-    await page.evaluate(() => { const day = () => new Date(2026, 11, 15); fetesNow = day; adventNow = day; halloweenNow = day; renderFetes(); });
+    await page.evaluate(() => { const day = () => new Date(2026, 11, 15); fetesNow = day; adventNow = day; halloweenNow = day; chinesenewyearNow = day; renderFetes(); });
     await expect(page.locator('#fetes-next')).toHaveText("En ce moment : Calendrier de l'Avent !");
     expect((await page.locator('#fetes-menu .arcade-card').first().evaluate(c => c.dataset.fete))).toBe('advent');
 });
@@ -766,6 +772,80 @@ test('Poisson d\'avril : trois sortes de défis, une erreur n\'offre rien, dix s
     await page.evaluate(() => openShop('screen-fetes'));
     await expect(page.locator('#shop-clio-caption')).toContainText('Costume de bouffon');
     await expect(page.locator('#shop-clio-avatar svg.clio-art')).toHaveAttribute('data-costume', 'bouffon');
+});
+
+test('Nouvel An chinois : fermé tous les jours sauf du 25 janvier au 19 février', async ({ page }) => {
+    for (const [month, day] of [[0, 24], [1, 20], [3, 1], [9, 31], [11, 25]]) {
+        await page.evaluate(([m, d]) => { chinesenewyearNow = () => new Date(2026, m, d); showScreen('screen-fetes'); renderFetes(); }, [month, day]);
+        const card = page.locator('#arcade-card-chinesenewyear');
+        await expect(card).toHaveClass(/is-closed/);
+        await expect(page.locator('#arcade-best-chinesenewyear')).toHaveText('Ouvre du 25 janvier au 19 février');
+        await card.click({ force: true });
+        expect(await visibleScreen(page)).toBe('screen-fetes');
+        await expect(page.locator('#app-toast')).toContainText('25 janvier au 19 février');
+        await page.evaluate(() => openChineseNewYear('screen-fetes'));
+        expect(await visibleScreen(page)).toBe('screen-fetes');
+    }
+    for (const [month, day] of [[0, 25], [1, 10], [1, 19]]) {
+        await page.evaluate(([m, d]) => { chinesenewyearNow = () => new Date(2026, m, d); renderFetes(); }, [month, day]);
+        await expect(page.locator('#arcade-card-chinesenewyear')).not.toHaveClass(/is-closed/);
+    }
+    await page.locator('#arcade-card-chinesenewyear').click();
+    expect(await visibleScreen(page)).toBe('screen-chinesenewyear');
+});
+
+test('Nouvel An chinois : quatre sortes de défis, une erreur n\'offre rien, dix sur dix offre la tenue du Nouvel An (parties illimitées)', async ({ page }) => {
+    await page.evaluate(() => { localStorage.removeItem('historiaxe_rewards_v1'); chinesenewyearNow = () => new Date(2026, 1, 10); showScreen('screen-fetes'); renderFetes(); });
+    await expect(page.locator('#arcade-best-chinesenewyear')).toHaveText('Pas encore joué');
+    await page.locator('#arcade-card-chinesenewyear').click();
+    expect(await visibleScreen(page)).toBe('screen-chinesenewyear');
+    await expect(page.locator('#chinesenewyear-status')).toContainText('Défi 1 / 10');
+    const kinds = new Set();
+    const playRound = async (wrong) => {
+        const q = await page.evaluate(() => { const r = chinesenewyearGame.questions[chinesenewyearGame.index]; return { type: r.type, topic: r.topic || '', real: r.real, answer: r.answer, order: r.order }; });
+        kinds.add(q.type === 'pick' && q.topic.startsWith('zodiac-') ? 'zodiac' : q.type);
+        if (q.type === 'order') {
+            await expect(page.locator('#chinesenewyear-options .roman-tile')).toHaveCount(4);
+            if (wrong) {
+                await page.locator(`#chinesenewyear-options .roman-tile[data-item="${q.order[1]}"]`).click();
+                await expect(page.locator('#chinesenewyear-feedback-title')).toContainText('Pas celui-là');
+            }
+            for (const item of q.order) await page.locator(`#chinesenewyear-options .roman-tile[data-item="${item}"]`).click();
+            await expect(page.locator('#chinesenewyear-feedback-title')).toContainText(wrong ? 'erreur' : 'Bien classé');
+        } else {
+            const good = q.type === 'tf' ? (q.real ? 0 : 1) : q.answer;
+            const choice = wrong ? (q.type === 'tf' ? 1 - good : (good + 1) % 4) : good;
+            await expect(page.locator('#chinesenewyear-options .quiz-option')).toHaveCount(q.type === 'tf' ? 2 : 4);
+            await page.locator(`#chinesenewyear-options .quiz-option[data-choice="${choice}"]`).click();
+            await expect(page.locator('#chinesenewyear-feedback-title')).toHaveText(wrong ? 'Pas tout à fait…' : 'Juste !');
+            await expect(page.locator('#chinesenewyear-options .quiz-option.correct')).toHaveCount(1);
+        }
+        await expect(page.locator('#chinesenewyear-feedback-text')).not.toBeEmpty();
+        await page.locator('#chinesenewyear-next').click();
+    };
+    const play = async (wrongAt) => { for (let i = 0; i < 10; i++) await playRound(wrongAt.includes(i)); };
+    await play([6]);
+    await expect(page.locator('#chinesenewyear-over-title')).toHaveText('9 / 10 défis réussis');
+    await expect(page.locator('#chinesenewyear-over-text')).toContainText('Recommencez autant de fois');
+    expect((await page.evaluate(() => rewardsState())).owned).toEqual([]);
+    await page.locator('#chinesenewyear-over .btn').click();
+    await expect(page.locator('#chinesenewyear-status')).toContainText('Défi 1 / 10');
+    await play([]);
+    await expect(page.locator('#chinesenewyear-over-title')).toHaveText('10 / 10 défis réussis');
+    await expect(page.locator('#chinesenewyear-over-text')).toContainText('Nouvel An chinois');
+    await expect(page.locator('#app-toast')).toContainText('Nouvel An chinois');
+    const state = await page.evaluate(() => rewardsState());
+    expect(state.owned).toEqual(['costume-chinois']);
+    expect(state.equipped.costume).toBe('costume-chinois');
+    expect(await page.evaluate(() => chinesenewyearProgress())).toEqual({ best: 10, plays: 2 });
+    // Toutes les sortes de défis sont passées : vrai/faux, choix, animal d'une année, classement.
+    expect([...kinds].sort()).toEqual(['order', 'pick', 'tf', 'zodiac']);
+    await page.locator('#screen-chinesenewyear .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-fetes');
+    await expect(page.locator('#arcade-best-chinesenewyear')).toHaveText('Meilleur score : 10 / 10');
+    await page.evaluate(() => openShop('screen-fetes'));
+    await expect(page.locator('#shop-clio-caption')).toContainText('Tenue du Nouvel An chinois');
+    await expect(page.locator('#shop-clio-avatar svg.clio-art')).toHaveAttribute('data-costume', 'tangzhuang');
 });
 
 test('Quiz d\'Halloween : fermé tous les jours sauf le 31 octobre', async ({ page }) => {

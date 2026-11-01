@@ -72,7 +72,7 @@
     ];
 
     var ORDER_SETS = [
-        { topics: ['bucket', 'falaise', 'dance', 'jenkins'], title: "Drôles d'affaires, du Moyen Âge à l'Ancien Régime",
+        { topics: ['bucket', 'falaise', 'dance', 'jenkins'], title: "Drôles d'affaires, du Moyen Âge à l'Ancien Régime : du plus ancien au plus récent",
             items: [
                 { label: "La guerre du seau entre Modène et Bologne", year: 1325 },
                 { label: "Le procès du cochon de Falaise", year: 1386 },
@@ -80,7 +80,7 @@
                 { label: "L'oreille de Jenkins déclenche une guerre", year: 1739 }
             ],
             explain: "Dans l'ordre : la guerre du seau (1325), le cochon de Falaise (1386), la peste dansante (1518), l'oreille de Jenkins (1739)." },
-        { topics: ['moon', 'piltdown', 'cottingley', 'spaghetti'], title: "Quatre canulars célèbres",
+        { topics: ['moon', 'piltdown', 'cottingley', 'spaghetti'], title: "Quatre canulars célèbres : du plus ancien au plus récent",
             items: [
                 { label: "Des hommes-chauves-souris sur la Lune (journal The Sun)", year: 1835 },
                 { label: "L'homme de Piltdown, faux « chaînon manquant »", year: 1912 },
@@ -88,7 +88,7 @@
                 { label: "Les spaghettis qui poussent sur les arbres (BBC)", year: 1957 }
             ],
             explain: "Dans l'ordre : la Lune (1835), Piltdown (1912), les fées de Cottingley (1917), les spaghettis de la BBC (1957)." },
-        { topics: ['pigwar', 'zanzibar', 'emus', 'football'], title: "Quatre drôles de guerres",
+        { topics: ['pigwar', 'zanzibar', 'emus', 'football'], title: "Quatre drôles de guerres : de la plus ancienne à la plus récente",
             items: [
                 { label: "La guerre du cochon", year: 1859 },
                 { label: "La guerre anglo-zanzibarienne, en moins d'une heure", year: 1896 },
@@ -96,7 +96,7 @@
                 { label: "La guerre du football", year: 1969 }
             ],
             explain: "Dans l'ordre : le cochon (1859), Zanzibar (1896), les émeus (1932), le football (1969)." },
-        { topics: ['roussillon', 'gregorien', 'pluto', 'tacobell'], title: "Le 1er avril dans l'histoire",
+        { topics: ['roussillon', 'gregorien', 'pluto', 'tacobell'], title: "Le 1er avril dans l'histoire : du plus ancien au plus récent",
             items: [
                 { label: "L'édit de Roussillon place le début de l'année au 1er janvier", year: 1564 },
                 { label: "Le calendrier grégorien entre en vigueur en France", year: 1582 },

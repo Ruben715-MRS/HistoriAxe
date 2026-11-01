@@ -541,7 +541,8 @@ function renderShopSpecials(list, state) {
         icon.onclick = () => shopZoomCostume(item.id);
         li.querySelector('strong').innerText = name;
         // Comment le gagner : les costumes de l'Avent disent la dernière case à ouvrir ; la sorcière et le bouffon, le jeu de leur fête.
-        const hints = { 'costume-sorciere': ['shop_special_locked_halloween', 'shop_special_owned_halloween'], 'costume-bouffon': ['shop_special_locked_aprilfool', 'shop_special_owned_aprilfool'] };
+        const hints = { 'costume-sorciere': ['shop_special_locked_halloween', 'shop_special_owned_halloween'], 'costume-bouffon': ['shop_special_locked_aprilfool', 'shop_special_owned_aprilfool'],
+            'costume-chinois': ['shop_special_locked_chinesenewyear', 'shop_special_owned_chinesenewyear'] };
         const hint = hints[item.id];
         li.querySelector('small').innerText = hint ? t('rewards.' + hint[owned ? 1 : 0])
             : owned ? t('rewards.shop_special_owned') : t('rewards.shop_special_locked', { day: gift ? gift.through : 25 });

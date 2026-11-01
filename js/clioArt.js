@@ -33,8 +33,8 @@
         renaissances: 'leonard', religion: 'fraise', absolus: 'roisoleil', lumieres: 'philosophe',
         revolution: 'phrygien', 'revolution-inachevee': 'hautdeforme', republique: 'belleepoque',
         'grande-guerre': 'adrian', 'entre-deux-guerres': 'anneesfolles', 'trente-glorieuses': 'spatiale', crises: 'perfecto', 'depuis-1991': 'connectee',
-        // Costumes de fête offerts par le calendrier de l'Avent (js/rewardsCore.js : specialCostumes) : Père Noël, fêtard (Avent), sorcière (quiz d'Halloween), bouffon (poisson d'avril).
-        noel: 'perenoel', fete: 'fete', sorciere: 'sorciere', bouffon: 'bouffon' };
+        // Costumes de fête offerts par le calendrier de l'Avent (js/rewardsCore.js : specialCostumes) : Père Noël, fêtard (Avent), sorcière (quiz d'Halloween), bouffon (poisson d'avril), tenue du Nouvel An chinois.
+        noel: 'perenoel', fete: 'fete', sorciere: 'sorciere', bouffon: 'bouffon', chinois: 'tangzhuang' };
 
     var uid = 0;
 
@@ -1071,6 +1071,44 @@
                     ruff + bell(100, 178, 5) + bell(100, 194, 5);
             },
             hat: function () { return jesterHat(); }
+        },
+        // Nouvel An chinois — tenue Tang : veste rouge à col mandarin, boutons « pankou » dorés, pièces et nuages brodés, bonnet rond rouge à bouton doré
+        // (les oreilles passent devant), chaussons noirs.
+        tangzhuang: {
+            side: {
+                edge: '#7A0C14',
+                legs: { front: ['#C8102E', '#7A0C14'], hind: ['#C8102E', '#7A0C14'] },
+                body: function () {
+                    var coins = '';
+                    [[-40, -12], [-12, 8], [16, -14], [-52, 12], [30, 10]].forEach(function (c) { coins += coin(c[0], c[1], 6); });
+                    return fill('#C8102E') + coins + el('rect', { x: -64, y: 22, width: 128, height: 12, fill: '#F5C542' }) + line('M-64 22 H64', 2, '#8A6A10') +
+                        line('M46 -34 V34', 3, '#F5C542') + el('circle', { cx: 46, cy: -8, r: 3.2, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1 }) + el('circle', { cx: 46, cy: 8, r: 3.2, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1 });
+                },
+                // Le col mandarin entoure le cou : un ruban rouge bordé d'or qui suit le bas de la tête (dessiné sous elle), du dos jusqu'au menton.
+                neck: function () {
+                    var d = '';
+                    for (var i = 0; i <= 10; i++) {
+                        var a = (155 - i * 10) * Math.PI / 180;
+                        d += (i ? 'L' : 'M') + (118 + 55 * Math.cos(a)).toFixed(1) + ' ' + (92 + 49 * Math.sin(a)).toFixed(1) + ' ';
+                    }
+                    return line(d, 17, '#7A0C14') + line(d, 13, '#C8102E') + line(d, 3, '#F5C542');
+                },
+                hat: function () { return sideChineseCap(); }
+            },
+            sleeve: ['#C8102E', '#7A0C14'],
+            paws: ['#2B2B33', '#0E1015'],
+            body: function (id) {
+                var motifs = coin(64, 176, 7) + coin(138, 184, 7) + coin(112, 160, 5) + coin(78, 200, 5) +
+                    line('M120 192 q6 -8 12 0 q6 -8 12 0', 2.2, '#F5C542') + line('M56 190 q5 -7 10 0', 2.2, '#F5C542');
+                var knots = '';
+                [156, 172, 188].forEach(function (y) {
+                    knots += line('M100 ' + y + ' q-9 -8 -14 0 M100 ' + y + ' q9 -8 14 0', 2.6, '#F5C542') + el('circle', { cx: 100, cy: y, r: 3.4, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1.2 });
+                });
+                return shape(TUNIC, '#C8102E', '#7A0C14') + clipped(id + 'tz', TUNIC, motifs + line('M40 204 Q100 214 160 204', 14, '#F5C542') + line('M100 146 L100 214', 3, '#8A6A10')) +
+                    el('path', { d: TUNIC, fill: 'none', stroke: '#7A0C14', 'stroke-width': 3, 'stroke-linejoin': 'round' }) + knots +
+                    shape('M72 146 Q100 168 128 146 L124 140 Q100 156 76 140 Z', '#F5C542', '#8A6A10', 2);
+            },
+            hat: function () { return chineseCap(); }
         }
     };
 
@@ -1093,6 +1131,31 @@
             el('path', { d: 'M80 56 L100 4 L122 56 Q101 62 80 56 Z', fill: 'none', stroke: '#9A1F63', 'stroke-width': 3, 'stroke-linejoin': 'round' }) +
             star(100, 5, 9) + el('circle', { cx: 90, cy: 30, r: 2.2, fill: '#FFFFFF' }) + el('circle', { cx: 108, cy: 24, r: 2, fill: '#FFFFFF' }) +
             el('circle', { cx: 110, cy: 44, r: 2.4, fill: '#7FE0FF' });
+    }
+
+    // Une pièce chinoise : disque doré percé d'un carré, de rayon r centré en (cx, cy).
+    function coin(cx, cy, r) {
+        return el('circle', { cx: cx, cy: cy, r: r, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1.2 }) +
+            el('rect', { x: cx - r / 3, y: cy - r / 3, width: 2 * r / 3, height: 2 * r / 3, fill: '#C8102E', stroke: '#8A6A10', 'stroke-width': 0.8 });
+    }
+
+    // Bonnet rond rouge, repère de la tête de face : calotte, bandeau doré, bouton doré ; les oreilles sont redessinées devant (elles le traversent).
+    function chineseCap() {
+        var ear = function (outer, inner) { return el('path', { d: outer, fill: P.fur, stroke: P.line, 'stroke-width': 3, 'stroke-linejoin': 'round' }) + el('path', { d: inner, fill: P.inner }); };
+        return shape('M58 70 C56 40 80 28 100 28 C120 28 144 40 142 70 Q100 56 58 70 Z', '#C8102E', '#7A0C14') +
+            line('M72 42 Q90 32 108 34', 3.5, '#E8505F') +
+            shape('M56 66 Q100 52 144 66 L146 76 Q100 62 54 76 Z', '#F5C542', '#8A6A10', 2.5) +
+            el('circle', { cx: 100, cy: 24, r: 7, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 2 }) + line('M96 21 Q99 19 102 21', 1.6, '#FFF3B0') +
+            ear('M50 80 L55 24 Q59 18 66 22 L98 50 Z', 'M61 66 L62 35 L87 52 Z') +
+            ear('M150 80 L145 24 Q141 18 134 22 L102 50 Z', 'M139 66 L138 35 L113 52 Z');
+    }
+
+    // Bonnet rond de profil (museau vers la droite), repère de la tête : calotte rouge posée sur le crâne, bandeau doré, bouton doré.
+    function sideChineseCap() {
+        return shape('M76 58 C78 30 104 22 124 26 C146 30 154 46 152 58 Q114 48 76 58 Z', '#C8102E', '#7A0C14') +
+            line('M92 38 Q106 30 122 32', 3.5, '#E8505F') +
+            shape('M74 54 Q114 42 154 54 L156 64 Q114 52 72 64 Z', '#F5C542', '#8A6A10', 2.5) +
+            el('circle', { cx: 116, cy: 24, r: 6.5, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 2 });
     }
 
     // Un losange de demi-diagonale r centré en (cx, cy).

@@ -1423,7 +1423,8 @@
       "noel": "サンタの衣装",
       "fete": "パーティー衣装",
       "sorciere": "魔女の衣装",
-      "bouffon": "道化師の衣装"
+      "bouffon": "道化師の衣装",
+      "chinois": "春節の衣装"
     },
     "shop_special": "パーティー衣装",
     "shop_special_owned": "アドベントカレンダーからの贈り物",
@@ -1431,7 +1432,9 @@
     "shop_special_locked_halloween": "獲得方法：10月31日のハロウィンクイズで 10 / 10",
     "shop_special_owned_halloween": "ハロウィンクイズからの贈り物",
     "shop_special_locked_aprilfool": "獲得方法：4月1日のエイプリルフールのゲームで 10 / 10",
-    "shop_special_owned_aprilfool": "エイプリルフールのゲームからの贈り物"
+    "shop_special_owned_aprilfool": "エイプリルフールのゲームからの贈り物",
+    "shop_special_locked_chinesenewyear": "獲得方法：1月25日〜2月19日の春節のゲームで 10 / 10",
+    "shop_special_owned_chinesenewyear": "春節のゲームからの贈り物"
   },
   "arcade": {
     "title": "ゲームルーム",
@@ -2432,7 +2435,8 @@
     "next": "次の行事：{name}（あと{days}日）",
     "next_tomorrow": "次の行事：{name}（明日！）",
     "today": "今日は{name}！",
-    "now": "今は{name}の時期！"
+    "now": "今は{name}の時期！",
+    "name_chinesenewyear": "春節"
   },
   "aprilfool": {
     "title": "エイプリルフール：本当？それともデマ？",
@@ -2440,13 +2444,19 @@
     "not_yet": "エイプリルフールのゲームは4月1日にだけ開きます！",
     "closed": "4月1日に開きます",
     "best": "ベストスコア：{best} / {total}",
+    "ask_pick": "この「戦争」のうち、本当に起きたのはひとつだけ。どれ？",
+    "retry": "クリオの道化師の衣装をもらうには {total} / {total} が必要です。何度でも挑戦できます。問題は毎回変わります！",
+    "perfect_won": "全問正解！クリオは道化師の衣装を手に入れ、さっそく着ています。",
+    "perfect_owned": "全問正解！クリオはすでに道化師の衣装を持っています。",
+    "gift_won": "道化師の衣装を獲得！クリオがさっそく着ています。"
+  },
+  "mixed": {
     "status": "第{n}問 / {total} ・得点 {score}",
     "kind_tf": "本当？ウソ？",
-    "kind_pick": "本当にあった戦争",
-    "kind_order": "古い順にタップしてください",
-    "ask_pick": "この「戦争」のうち、本当に起きたのはひとつだけ。どれ？",
-    "tf_true": "本当、実際にあった",
-    "tf_false": "ウソ、伝説かデマ",
+    "kind_pick": "正しい答えを選んでください",
+    "kind_order": "正しい順にタップしてください",
+    "tf_true": "本当",
+    "tf_false": "ウソ",
     "right": "正解！",
     "wrong": "おしい…",
     "order_done": "うまく並べました！",
@@ -2454,10 +2464,17 @@
     "order_miss": "それではありません！残りでいちばん古い出来事を探しましょう。",
     "next": "次の問題",
     "finish": "スコアを見る",
-    "result": "{score} / {total} 問クリア",
-    "retry": "クリオの道化師の衣装をもらうには {total} / {total} が必要です。何度でも挑戦できます。問題は毎回変わります！",
-    "perfect_won": "全問正解！クリオは道化師の衣装を手に入れ、さっそく着ています。",
-    "perfect_owned": "全問正解！クリオはすでに道化師の衣装を持っています。",
-    "gift_won": "道化師の衣装を獲得！クリオがさっそく着ています。"
+    "result": "{score} / {total} 問クリア"
+  },
+  "chinesenewyear": {
+    "title": "春節：十二支の動物チャレンジ",
+    "desc": "春節についての10問：十二支の動物の伝説、習慣、太陰暦。1月25日から2月19日まで。全問正解でクリオが春節の衣装に！",
+    "not_yet": "春節のゲームは1月25日から2月19日までだけ開きます！",
+    "closed": "1月25日〜2月19日に開きます",
+    "best": "ベストスコア：{best} / {total}",
+    "retry": "クリオの春節の衣装をもらうには {total} / {total} が必要です。何度でも挑戦できます。問題は毎回変わります！",
+    "perfect_won": "全問正解！クリオは春節の衣装を手に入れ、さっそく着ています。",
+    "perfect_owned": "全問正解！クリオはすでに春節の衣装を持っています。",
+    "gift_won": "春節の衣装を獲得！クリオがさっそく着ています。"
   }
 }

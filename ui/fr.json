@@ -1461,7 +1461,8 @@
       "noel": "Costume de Père Noël",
       "fete": "Tenue de fêtard",
       "sorciere": "Costume de sorcière",
-      "bouffon": "Costume de bouffon"
+      "bouffon": "Costume de bouffon",
+      "chinois": "Tenue du Nouvel An chinois"
     },
     "shop_special": "Costumes de fête",
     "shop_special_owned": "Offert par le calendrier de l'Avent",
@@ -1469,7 +1470,9 @@
     "shop_special_locked_halloween": "À gagner : 10 / 10 au quiz d'Halloween, le 31 octobre",
     "shop_special_owned_halloween": "Offert par le quiz d'Halloween",
     "shop_special_locked_aprilfool": "À gagner : 10 / 10 au jeu du poisson d'avril, le 1er avril",
-    "shop_special_owned_aprilfool": "Offert par le jeu du poisson d'avril"
+    "shop_special_owned_aprilfool": "Offert par le jeu du poisson d'avril",
+    "shop_special_locked_chinesenewyear": "À gagner : 10 / 10 au jeu du Nouvel An chinois, du 25 janvier au 19 février",
+    "shop_special_owned_chinesenewyear": "Offert par le jeu du Nouvel An chinois"
   },
   "arcade": {
     "title": "Salle de jeux",
@@ -5127,7 +5130,8 @@
     "next": "Prochaine fête : {name}, dans {days} jours",
     "next_tomorrow": "Prochaine fête : {name}, demain !",
     "today": "Aujourd'hui : {name} !",
-    "now": "En ce moment : {name} !"
+    "now": "En ce moment : {name} !",
+    "name_chinesenewyear": "Nouvel An chinois"
   },
   "aprilfool": {
     "title": "Poisson d'avril : vrai ou canular ?",
@@ -5135,13 +5139,19 @@
     "not_yet": "Le jeu du poisson d'avril ne s'ouvre que le 1er avril !",
     "closed": "Ouvre le 1er avril",
     "best": "Meilleur score : {best} / {total}",
+    "ask_pick": "Parmi ces « guerres », une seule a vraiment eu lieu. Laquelle ?",
+    "retry": "Il faut {total} / {total} pour gagner le costume de bouffon de Clio. Recommencez autant de fois que vous voulez : les défis changent !",
+    "perfect_won": "Sans faute ! Clio a gagné son costume de bouffon et le porte déjà.",
+    "perfect_owned": "Sans faute ! Clio a déjà son costume de bouffon.",
+    "gift_won": "Costume de bouffon gagné ! Clio le porte déjà."
+  },
+  "mixed": {
     "status": "Défi {n} / {total} · score : {score}",
     "kind_tf": "Vrai ou faux ?",
-    "kind_pick": "La vraie guerre",
-    "kind_order": "Touchez-les du plus ancien au plus récent",
-    "ask_pick": "Parmi ces « guerres », une seule a vraiment eu lieu. Laquelle ?",
-    "tf_true": "Vrai, c'est arrivé",
-    "tf_false": "Faux, c'est une légende ou un canular",
+    "kind_pick": "Choisissez la bonne réponse",
+    "kind_order": "Touchez-les dans le bon ordre",
+    "tf_true": "Vrai",
+    "tf_false": "Faux",
     "right": "Juste !",
     "wrong": "Pas tout à fait…",
     "order_done": "Bien classé !",
@@ -5149,10 +5159,17 @@
     "order_miss": "Pas celui-là ! Cherchez le plus ancien des événements restants.",
     "next": "Défi suivant",
     "finish": "Voir mon score",
-    "result": "{score} / {total} défis réussis",
-    "retry": "Il faut {total} / {total} pour gagner le costume de bouffon de Clio. Recommencez autant de fois que vous voulez : les défis changent !",
-    "perfect_won": "Sans faute ! Clio a gagné son costume de bouffon et le porte déjà.",
-    "perfect_owned": "Sans faute ! Clio a déjà son costume de bouffon.",
-    "gift_won": "Costume de bouffon gagné ! Clio le porte déjà."
+    "result": "{score} / {total} défis réussis"
+  },
+  "chinesenewyear": {
+    "title": "Nouvel An chinois : le défi des douze animaux",
+    "desc": "Dix défis sur la fête du Printemps : la légende des douze animaux, les traditions, le calendrier lunaire. Du 25 janvier au 19 février. Dix sur dix : Clio en tenue du Nouvel An !",
+    "not_yet": "Le jeu du Nouvel An chinois ne s'ouvre que du 25 janvier au 19 février !",
+    "closed": "Ouvre du 25 janvier au 19 février",
+    "best": "Meilleur score : {best} / {total}",
+    "retry": "Il faut {total} / {total} pour gagner la tenue du Nouvel An chinois de Clio. Recommencez autant de fois que vous voulez : les défis changent !",
+    "perfect_won": "Sans faute ! Clio a gagné sa tenue du Nouvel An chinois et la porte déjà.",
+    "perfect_owned": "Sans faute ! Clio a déjà sa tenue du Nouvel An chinois.",
+    "gift_won": "Tenue du Nouvel An chinois gagnée ! Clio la porte déjà."
   }
 }

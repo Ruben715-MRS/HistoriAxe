@@ -135,3 +135,11 @@ test('Poisson d\'avril : le meilleur score est synchronisé comme celui d\'Hallo
     const merged = mergeSyncableStates({ [APRILFOOL_KEY]: { best: 4, plays: 3 } }, { [APRILFOOL_KEY]: { best: 10, plays: 1 } })[APRILFOOL_KEY];
     assert.deepEqual(merged, { best: 10, plays: 3 });
 });
+
+test('Nouvel An chinois : le meilleur score est synchronisé comme les autres jeux de fête', () => {
+    const { CHINESENEWYEAR_KEY } = require('../js/storage.js');
+    assert.match(storageSource, /const SYNC_KEYS = \[[^\]]*CHINESENEWYEAR_KEY/);
+    assert.match(storageSource, /removeItem\(CHINESENEWYEAR_KEY\)/);
+    const merged = mergeSyncableStates({ [CHINESENEWYEAR_KEY]: { best: 3, plays: 5 } }, { [CHINESENEWYEAR_KEY]: { best: 9, plays: 2 } })[CHINESENEWYEAR_KEY];
+    assert.deepEqual(merged, { best: 9, plays: 5 });
+});

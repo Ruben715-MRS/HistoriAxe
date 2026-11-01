@@ -225,7 +225,7 @@ test('un costume par monde du Chemin, de plus en plus cher, et un titre pour cha
 
 test('les costumes de fête : jamais en vente, offerts une fois et enfilés, nommés dans toutes les langues', () => {
     const specials = R.specialCostumes();
-    assert.deepEqual(specials.map((c) => c.id), ['costume-noel', 'costume-fete', 'costume-sorciere', 'costume-bouffon']);
+    assert.deepEqual(specials.map((c) => c.id), ['costume-noel', 'costume-fete', 'costume-sorciere', 'costume-bouffon', 'costume-chinois']);
     specials.forEach((c) => {
         assert.ok(c.special && c.slot === 'costume');
         assert.equal(R.findItem(c.id).id, c.id);

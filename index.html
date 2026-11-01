@@ -1174,6 +1174,14 @@
         <h2 class="header-title" data-i18n="fetes.title">Quiz des fêtes</h2>
         <p class="modes-header-subtitle" id="fetes-next" role="status"></p>
         <div class="arcade-menu" id="fetes-menu">
+            <button type="button" class="arcade-card" id="arcade-card-chinesenewyear" data-fete="chinesenewyear" onclick="openChineseNewYear('screen-fetes')">
+                <span class="arcade-card-icon" aria-hidden="true">🐉</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="chinesenewyear.title"></strong>
+                    <small data-i18n="chinesenewyear.desc"></small>
+                    <small class="arcade-best" id="arcade-best-chinesenewyear"></small>
+                </span>
+            </button>
             <button type="button" class="arcade-card" id="arcade-card-aprilfool" data-fete="aprilfool" onclick="openAprilFool('screen-fetes')">
                 <span class="arcade-card-icon" aria-hidden="true">🐟</span>
                 <span class="arcade-card-text">
@@ -1220,6 +1228,28 @@
             <h3 id="aprilfool-over-title"></h3>
             <p id="aprilfool-over-text"></p>
             <button type="button" class="btn" onclick="aprilfoolStart()" data-i18n="arcade.replay">Rejouer</button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN : NOUVEL AN CHINOIS : LE DÉFI DES DOUZE ANIMAUX (js/app/chinesenewyear.js, js/chineseNewYearContent.js, js/minigamesCore.js) -->
+    <div id="screen-chinesenewyear" class="list-screen hidden">
+        <button class="back-btn" onclick="chinesenewyearBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="chinesenewyear.title">Nouvel An chinois : le défi des douze animaux</h2>
+        <p class="modes-header-subtitle" id="chinesenewyear-status" role="status"></p>
+        <div id="chinesenewyear-play">
+            <p class="arcade-rule" id="chinesenewyear-kind"></p>
+            <p class="cause-question" id="chinesenewyear-prompt"></p>
+            <div class="cause-cards" id="chinesenewyear-options"></div>
+            <div class="wheel-feedback hidden" id="chinesenewyear-feedback" role="status">
+                <strong id="chinesenewyear-feedback-title"></strong>
+                <p id="chinesenewyear-feedback-text"></p>
+                <button type="button" class="btn" id="chinesenewyear-next" onclick="chinesenewyearContinue()"></button>
+            </div>
+        </div>
+        <div class="arcade-over hidden" id="chinesenewyear-over">
+            <h3 id="chinesenewyear-over-title"></h3>
+            <p id="chinesenewyear-over-text"></p>
+            <button type="button" class="btn" onclick="chinesenewyearStart()" data-i18n="arcade.replay">Rejouer</button>
         </div>
     </div>
 
@@ -4072,6 +4102,7 @@
     <script src="js/adventContent.js"></script>
     <script src="js/halloweenContent.js"></script>
     <script src="js/aprilFoolContent.js"></script>
+    <script src="js/chineseNewYearContent.js"></script>
     <script src="js/minigamesCore.js"></script>
     <script src="js/arcadeExtraCore.js"></script>
     <script src="js/reflexionContent.js"></script>
@@ -4134,7 +4165,9 @@
     <script src="js/app/reflexion.js"></script>
     <script src="js/app/minigames.js"></script>
     <script src="js/app/halloween.js"></script>
+    <script src="js/app/mixedgame.js"></script>
     <script src="js/app/aprilfool.js"></script>
+    <script src="js/app/chinesenewyear.js"></script>
     <script src="js/app/flappy-backdrop.js"></script>
     <script src="js/app/arcade-extra.js"></script>
     <script src="js/periodSystems.js"></script>

@@ -1423,7 +1423,8 @@
       "noel": "Costume da Babbo Natale",
       "fete": "Abito da festa",
       "sorciere": "Costume da strega",
-      "bouffon": "Costume da giullare"
+      "bouffon": "Costume da giullare",
+      "chinois": "Abito del Capodanno cinese"
     },
     "shop_special": "Costumi da festa",
     "shop_special_owned": "Regalo del calendario dell'Avvento",
@@ -1431,7 +1432,9 @@
     "shop_special_locked_halloween": "Da vincere: 10 / 10 al quiz di Halloween, il 31 ottobre",
     "shop_special_owned_halloween": "Regalo del quiz di Halloween",
     "shop_special_locked_aprilfool": "Da vincere: 10 / 10 al gioco del pesce d'aprile, il 1° aprile",
-    "shop_special_owned_aprilfool": "Regalo del gioco del pesce d'aprile"
+    "shop_special_owned_aprilfool": "Regalo del gioco del pesce d'aprile",
+    "shop_special_locked_chinesenewyear": "Da vincere: 10 / 10 al gioco del Capodanno cinese, dal 25 gennaio al 19 febbraio",
+    "shop_special_owned_chinesenewyear": "Regalo del gioco del Capodanno cinese"
   },
   "arcade": {
     "title": "Sala giochi",
@@ -2432,7 +2435,8 @@
     "next": "Prossima festa: {name}, tra {days} giorni",
     "next_tomorrow": "Prossima festa: {name}, domani!",
     "today": "Oggi: {name}!",
-    "now": "In questo momento: {name}!"
+    "now": "In questo momento: {name}!",
+    "name_chinesenewyear": "Capodanno cinese"
   },
   "aprilfool": {
     "title": "Pesce d'aprile: vero o bufala?",
@@ -2440,13 +2444,19 @@
     "not_yet": "Il gioco del pesce d'aprile si apre solo il 1° aprile!",
     "closed": "Apre il 1° aprile",
     "best": "Miglior punteggio: {best} / {total}",
+    "ask_pick": "Solo una di queste «guerre» è davvero accaduta. Quale?",
+    "retry": "Servono {total} / {total} per vincere il costume da giullare di Clio. Riprova quante volte vuoi: le sfide cambiano!",
+    "perfect_won": "Nessun errore! Clio ha vinto il suo costume da giullare e lo indossa già.",
+    "perfect_owned": "Nessun errore! Clio ha già il suo costume da giullare.",
+    "gift_won": "Costume da giullare vinto! Clio lo indossa già."
+  },
+  "mixed": {
     "status": "Sfida {n} / {total} · punteggio: {score}",
     "kind_tf": "Vero o falso?",
-    "kind_pick": "La vera guerra",
-    "kind_order": "Toccali dal più antico al più recente",
-    "ask_pick": "Solo una di queste «guerre» è davvero accaduta. Quale?",
-    "tf_true": "Vero, è successo",
-    "tf_false": "Falso, è una leggenda o una bufala",
+    "kind_pick": "Scegli la risposta giusta",
+    "kind_order": "Toccali nell'ordine giusto",
+    "tf_true": "Vero",
+    "tf_false": "Falso",
     "right": "Giusto!",
     "wrong": "Non proprio…",
     "order_done": "Ben ordinato!",
@@ -2454,10 +2464,17 @@
     "order_miss": "Non quello! Cerca il più antico degli eventi rimasti.",
     "next": "Sfida successiva",
     "finish": "Vedi il mio punteggio",
-    "result": "{score} / {total} sfide superate",
-    "retry": "Servono {total} / {total} per vincere il costume da giullare di Clio. Riprova quante volte vuoi: le sfide cambiano!",
-    "perfect_won": "Nessun errore! Clio ha vinto il suo costume da giullare e lo indossa già.",
-    "perfect_owned": "Nessun errore! Clio ha già il suo costume da giullare.",
-    "gift_won": "Costume da giullare vinto! Clio lo indossa già."
+    "result": "{score} / {total} sfide superate"
+  },
+  "chinesenewyear": {
+    "title": "Capodanno cinese: la sfida dei dodici animali",
+    "desc": "Dieci sfide sulla Festa di Primavera: la leggenda dei dodici animali, le tradizioni, il calendario lunare. Dal 25 gennaio al 19 febbraio. Dieci su dieci: Clio con l'abito di Capodanno!",
+    "not_yet": "Il gioco del Capodanno cinese si apre solo dal 25 gennaio al 19 febbraio!",
+    "closed": "Apre dal 25 gennaio al 19 febbraio",
+    "best": "Miglior punteggio: {best} / {total}",
+    "retry": "Servono {total} / {total} per vincere l'abito del Capodanno cinese di Clio. Riprova quante volte vuoi: le sfide cambiano!",
+    "perfect_won": "Nessun errore! Clio ha vinto il suo abito del Capodanno cinese e lo indossa già.",
+    "perfect_owned": "Nessun errore! Clio ha già il suo abito del Capodanno cinese.",
+    "gift_won": "Abito del Capodanno cinese vinto! Clio lo indossa già."
   }
 }

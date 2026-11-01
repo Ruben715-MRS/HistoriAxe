@@ -1423,7 +1423,8 @@
       "noel": "Weihnachtsmann-Kostüm",
       "fete": "Partyoutfit",
       "sorciere": "Hexenkostüm",
-      "bouffon": "Narrenkostüm"
+      "bouffon": "Narrenkostüm",
+      "chinois": "Gewand zum Chinesischen Neujahr"
     },
     "shop_special": "Festkostüme",
     "shop_special_owned": "Geschenk des Adventskalenders",
@@ -1431,7 +1432,9 @@
     "shop_special_locked_halloween": "Zu gewinnen: 10 / 10 beim Halloween-Quiz, am 31. Oktober",
     "shop_special_owned_halloween": "Geschenk des Halloween-Quiz",
     "shop_special_locked_aprilfool": "Zu gewinnen: 10 / 10 im Aprilscherz-Spiel, am 1. April",
-    "shop_special_owned_aprilfool": "Geschenk des Aprilscherz-Spiels"
+    "shop_special_owned_aprilfool": "Geschenk des Aprilscherz-Spiels",
+    "shop_special_locked_chinesenewyear": "Zu gewinnen: 10 / 10 im Spiel zum Chinesischen Neujahr, vom 25. Januar bis 19. Februar",
+    "shop_special_owned_chinesenewyear": "Geschenk des Spiels zum Chinesischen Neujahr"
   },
   "arcade": {
     "title": "Spielhalle",
@@ -2432,7 +2435,8 @@
     "next": "Nächstes Fest: {name}, in {days} Tagen",
     "next_tomorrow": "Nächstes Fest: {name}, morgen!",
     "today": "Heute: {name}!",
-    "now": "Gerade jetzt: {name}!"
+    "now": "Gerade jetzt: {name}!",
+    "name_chinesenewyear": "Chinesisches Neujahr"
   },
   "aprilfool": {
     "title": "Aprilscherz: wahr oder Ente?",
@@ -2440,13 +2444,19 @@
     "not_yet": "Das Aprilscherz-Spiel öffnet nur am 1. April!",
     "closed": "Öffnet am 1. April",
     "best": "Bestes Ergebnis: {best} / {total}",
+    "ask_pick": "Nur einer dieser „Kriege“ hat wirklich stattgefunden. Welcher?",
+    "retry": "Du brauchst {total} / {total}, um Clios Narrenkostüm zu gewinnen. Versuche es so oft du willst: Die Aufgaben ändern sich!",
+    "perfect_won": "Fehlerfrei! Clio hat ihr Narrenkostüm gewonnen und trägt es schon.",
+    "perfect_owned": "Fehlerfrei! Clio hat ihr Narrenkostüm schon.",
+    "gift_won": "Narrenkostüm gewonnen! Clio trägt es schon."
+  },
+  "mixed": {
     "status": "Aufgabe {n} / {total} · Punkte: {score}",
     "kind_tf": "Wahr oder falsch?",
-    "kind_pick": "Der echte Krieg",
-    "kind_order": "Tippe sie vom ältesten zum jüngsten an",
-    "ask_pick": "Nur einer dieser „Kriege“ hat wirklich stattgefunden. Welcher?",
-    "tf_true": "Wahr, es ist passiert",
-    "tf_false": "Falsch, es ist eine Legende oder Ente",
+    "kind_pick": "Wähle die richtige Antwort",
+    "kind_order": "Tippe sie in der richtigen Reihenfolge an",
+    "tf_true": "Wahr",
+    "tf_false": "Falsch",
     "right": "Richtig!",
     "wrong": "Nicht ganz…",
     "order_done": "Gut sortiert!",
@@ -2454,10 +2464,17 @@
     "order_miss": "Nicht dieses! Suche das älteste der übrigen Ereignisse.",
     "next": "Nächste Aufgabe",
     "finish": "Mein Ergebnis ansehen",
-    "result": "{score} / {total} Aufgaben geschafft",
-    "retry": "Du brauchst {total} / {total}, um Clios Narrenkostüm zu gewinnen. Versuche es so oft du willst: Die Aufgaben ändern sich!",
-    "perfect_won": "Fehlerfrei! Clio hat ihr Narrenkostüm gewonnen und trägt es schon.",
-    "perfect_owned": "Fehlerfrei! Clio hat ihr Narrenkostüm schon.",
-    "gift_won": "Narrenkostüm gewonnen! Clio trägt es schon."
+    "result": "{score} / {total} Aufgaben geschafft"
+  },
+  "chinesenewyear": {
+    "title": "Chinesisches Neujahr: die Herausforderung der zwölf Tiere",
+    "desc": "Zehn Aufgaben zum Frühlingsfest: die Legende der zwölf Tiere, Bräuche, der Mondkalender. Vom 25. Januar bis zum 19. Februar. Zehn von zehn: Clio im Neujahrsgewand!",
+    "not_yet": "Das Spiel zum Chinesischen Neujahr öffnet nur vom 25. Januar bis zum 19. Februar!",
+    "closed": "Öffnet vom 25. Januar bis 19. Februar",
+    "best": "Bestes Ergebnis: {best} / {total}",
+    "retry": "Du brauchst {total} / {total}, um Clios Gewand zum Chinesischen Neujahr zu gewinnen. Versuche es so oft du willst: Die Aufgaben ändern sich!",
+    "perfect_won": "Fehlerfrei! Clio hat ihr Neujahrsgewand gewonnen und trägt es schon.",
+    "perfect_owned": "Fehlerfrei! Clio hat ihr Neujahrsgewand schon.",
+    "gift_won": "Neujahrsgewand gewonnen! Clio trägt es schon."
   }
 }

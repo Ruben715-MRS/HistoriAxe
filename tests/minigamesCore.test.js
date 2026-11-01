@@ -7,6 +7,7 @@ const M = require('../js/minigamesCore.js');
 const A = require('../js/adventContent.js');
 const H = require('../js/halloweenContent.js');
 const AF = require('../js/aprilFoolContent.js');
+const CN = require('../js/chineseNewYearContent.js');
 
 const root = path.resolve(__dirname, '..');
 const ui = JSON.parse(fs.readFileSync(path.join(root, 'ui', 'fr.json'), 'utf8'));
@@ -451,11 +452,16 @@ test('Poisson d\'avril : progression (meilleur score, parties) et costume offert
 
 test('Quiz des fêtes : les fêtes sont classées de la plus proche à la plus lointaine, avec le nombre de jours', () => {
     const order = (y, m, d) => M.fetesOrder(new Date(y, m - 1, d)).map((f) => `${f.id}:${f.days}`);
-    // Le 1er novembre : l'Avent dans 30 jours, le poisson d'avril dans 151, Halloween dans 364.
-    assert.deepEqual(order(2026, 11, 1), ['advent:30', 'aprilfool:151', 'halloween:364']);
+    // Le 1er novembre : l'Avent dans 30 jours, le Nouvel An chinois (25 janvier) dans 85, le poisson d'avril dans 151, Halloween dans 364.
+    assert.deepEqual(order(2026, 11, 1), ['advent:30', 'chinesenewyear:85', 'aprilfool:151', 'halloween:364']);
     // Le jour de fête, la fête est à 0 jour ; une fête de décembre est ouverte tout le mois.
-    assert.deepEqual(order(2026, 10, 31), ['halloween:0', 'advent:31', 'aprilfool:152']);
-    assert.deepEqual(order(2027, 4, 1), ['aprilfool:0', 'halloween:213', 'advent:244']);
+    assert.deepEqual(order(2026, 10, 31), ['halloween:0', 'advent:31', 'chinesenewyear:86', 'aprilfool:152']);
+    assert.deepEqual(order(2027, 4, 1), ['aprilfool:0', 'halloween:213', 'advent:244', 'chinesenewyear:299']);
+    // Le Nouvel An chinois : ouvert du 25 janvier au 19 février inclus, la veille à 1 jour, le lendemain repart dans un an.
+    assert.deepEqual(order(2026, 1, 24)[0], 'chinesenewyear:1');
+    assert.deepEqual(order(2026, 1, 25)[0], 'chinesenewyear:0');
+    assert.deepEqual(order(2026, 2, 19)[0], 'chinesenewyear:0');
+    assert.deepEqual(order(2026, 2, 20).pop(), 'chinesenewyear:339');
     assert.deepEqual(order(2026, 12, 15).slice(0, 1), ['advent:0']);
     assert.equal(M.fetesOrder(new Date(2026, 11, 15))[0].window, true, 'l\'Avent est une fête de plusieurs jours');
     assert.equal(M.fetesOrder(new Date(2026, 9, 31))[0].window, false);
@@ -493,21 +499,133 @@ test('Quiz des fêtes : les périodes ne se chevauchent jamais, et une seule fê
     }
 });
 
+test('Nouvel An chinois : un contenu cohérent (animaux, sujets uniques, bonnes réponses, rangs)', () => {
+    assert.equal(CN.ANIMALS.length, 12);
+    assert.deepEqual(CN.ANIMALS.map((a) => a.id), ['rat', 'ox', 'tiger', 'rabbit', 'dragon', 'snake', 'horse', 'goat', 'monkey', 'rooster', 'dog', 'pig']);
+    assert.equal(new Set(CN.ANIMALS.map((a) => a.icon)).size, 12);
+    assert.equal(new Set(CN.TRUE_OR_FALSE.map((q) => q.topic)).size, CN.TRUE_OR_FALSE.length);
+    CN.TRUE_OR_FALSE.forEach((q) => assert.ok(q.text.length > 20 && q.explain.length > 60 && q.explain.startsWith(q.real ? 'Vrai' : 'Faux'), q.topic));
+    assert.ok(CN.TRUE_OR_FALSE.filter((q) => q.real).length >= 4 && CN.TRUE_OR_FALSE.filter((q) => !q.real).length >= 4, 'de quoi rejouer');
+    assert.equal(new Set(CN.PICKS.map((q) => q.topic)).size, CN.PICKS.length);
+    assert.ok(CN.PICKS.length >= 5);
+    CN.PICKS.forEach((q) => {
+        assert.equal(q.wrongs.length, 3, q.topic);
+        assert.equal(new Set([q.answer, ...q.wrongs]).size, 4, q.topic);
+        assert.ok(q.text.endsWith('?') && q.explain.length > 60, q.topic);
+    });
+    CN.ORDER_SETS.forEach((set) => {
+        assert.equal(set.items.length, 4, set.title);
+        const ranks = set.items.map((i) => i.rank);
+        assert.deepEqual(ranks, [1, 2, 3, 4], `${set.title} : écrit dans le bon ordre`);
+    });
+});
+
+test('Nouvel An chinois : l\'animal d\'une année chinoise (le cycle de douze ans, 2020 = Rat)', () => {
+    const name = (y) => M.zodiacAnimal(y).id;
+    assert.equal(name(2020), 'rat');
+    assert.equal(name(2024), 'dragon');
+    assert.equal(name(2025), 'snake');
+    assert.equal(name(2026), 'horse');
+    assert.equal(name(2027), 'goat');
+    assert.equal(name(1984), 'rat');
+    assert.equal(name(1949), 'ox');
+    assert.equal(name(1900), 'rat');
+    assert.equal(name(1948), 'rat');
+    assert.equal(name(2008), 'rat');
+    assert.equal(name(2043), 'pig');
+    for (let y = 1900; y <= 2100; y++) assert.equal(name(y), name(y + 12), String(y));
+});
+
+test('Nouvel An chinois : le jeu est ouvert du 25 janvier au 19 février inclus', () => {
+    [[2026, 0, 25], [2026, 1, 1], [2026, 1, 17], [2026, 1, 19], [2028, 1, 19]].forEach(([y, m, d]) => assert.ok(M.chinesenewyearOpen(new Date(y, m, d)), `${y}-${m + 1}-${d}`));
+    [[2026, 0, 24], [2026, 1, 20], [2026, 0, 1], [2026, 3, 1], [2026, 9, 31], [2026, 11, 25]].forEach(([y, m, d]) => assert.ok(!M.chinesenewyearOpen(new Date(y, m, d)), `${y}-${m + 1}-${d}`));
+});
+
+test('Nouvel An chinois : une partie = 4 vrai/faux (2 + 2), 2 choix, 2 « quel animal ? » calculés, 2 classements, sans sujet répété', () => {
+    const seeded = (seed) => { let x = seed; return () => { x = (x * 1664525 + 1013904223) % 4294967296; return x / 4294967296; }; };
+    const signatures = new Set();
+    for (let seed = 1; seed <= 80; seed++) {
+        const g = M.createChineseNewYear(seeded(seed));
+        assert.equal(g.questions.length, 10);
+        assert.equal(M.CNY_TOTAL, 10);
+        const by = (type) => g.questions.filter((q) => q.type === type);
+        assert.equal(by('tf').length, 4);
+        assert.equal(by('tf').filter((q) => q.real).length, 2, 'deux vrais, deux faux');
+        assert.equal(by('order').length, 2);
+        assert.equal(by('pick').length, 4, '2 choix + 2 animaux d\'une année');
+        const zodiac = by('pick').filter((q) => q.topic.startsWith('zodiac-'));
+        assert.equal(zodiac.length, 2);
+        assert.equal(new Set(zodiac.map((q) => q.topic)).size, 2, 'deux animaux différents');
+        zodiac.forEach((q) => {
+            const year = Number(q.text.match(/\b(\d{4})\b/)[1]);
+            assert.ok(year >= 1948 && year <= 2023, String(year));
+            assert.equal(q.options.length, 4);
+            assert.equal(new Set(q.options).size, 4);
+            assert.ok(q.options[q.answer].endsWith(M.zodiacAnimal(year).name), `${year} : la bonne réponse suit le cycle`);
+            assert.ok(q.explain.startsWith(M.zodiacAnimal(year).name));
+        });
+        by('pick').filter((q) => !q.topic.startsWith('zodiac-')).forEach((q) => {
+            const original = CN.PICKS.find((x) => x.topic === q.topic);
+            assert.equal(q.options[q.answer], original.answer, 'la bonne réponse suit le mélange');
+        });
+        by('order').forEach((q) => {
+            assert.equal(q.items.length, 4);
+            assert.deepEqual(q.order.map((i) => q.items[i].rank), q.order.map((i) => q.items[i].rank).slice().sort((a, b) => a - b));
+            assert.ok(!q.showYears, 'les rangs ne sont pas des années');
+        });
+        // Un sujet n'apparaît qu'une fois : jamais deux défis sur le même thème, jamais la course (premier = rat) à la fois classée et demandée.
+        const topics = [...by('tf').map((q) => q.topic), ...by('pick').map((q) => q.topic)];
+        assert.equal(new Set(topics).size, topics.length, `sujets distincts (graine ${seed})`);
+        assert.ok(!topics.includes('race'), 'la question « premier à la course » ne sort pas quand la course est à classer');
+        assert.ok(!topics.includes('lantern') || !by('order').some((q) => /Lanternes/.test(q.items.map((i) => i.name).join())), 'la fête des Lanternes n\'est pas demandée si elle est dans le classement des étapes');
+        signatures.add(g.questions.map((q) => q.topic || q.title).join('|'));
+    }
+    assert.ok(signatures.size > 50, 'les parties diffèrent : on peut rejouer');
+});
+
+test('Nouvel An chinois : on joue avec le moteur commun, dix sur dix seulement est parfait', () => {
+    const play = (mistakeAt) => {
+        const g = M.createChineseNewYear();
+        for (let i = 0; i < 10; i++) {
+            const q = M.mixedQuestion(g);
+            const wrong = mistakeAt.includes(i);
+            if (q.type === 'order') {
+                if (wrong) assert.deepEqual(M.mixedTap(g, q.order[1]), ['miss']);
+                q.order.forEach((item) => M.mixedTap(g, item));
+            } else {
+                const good = q.type === 'tf' ? (q.real ? 0 : 1) : q.answer;
+                M.mixedAnswer(g, wrong ? (q.type === 'tf' ? 1 - good : (good + 1) % 4) : good);
+            }
+            assert.equal(g.resolved, wrong ? 'wrong' : 'right');
+            M.mixedNext(g);
+        }
+        return g;
+    };
+    assert.ok(M.mixedPerfect(play([])));
+    [[0], [9], [3, 7]].forEach((wrong) => { const g = play(wrong); assert.equal(g.score, 10 - wrong.length); assert.ok(!M.mixedPerfect(g)); });
+    let p = M.chinesenewyearRecord(null, 7);
+    p = M.chinesenewyearRecord(p, 4);
+    assert.deepEqual(p, { best: 7, plays: 2 });
+    assert.deepEqual(M.CNY_GIFT, { id: 'chinois', costume: 'costume-chinois', icon: '🧧' });
+});
+
 test('textes, scripts et écrans des mini-jeux', () => {
     const need = {
         roman: ['title', 'desc', 'entry', 'status', 'ask_numeral', 'ask_span', 'ask_which', 'ask_order', 'right', 'wrong', 'order_done', 'order_errors', 'order_miss', 'next', 'finish', 'found'],
-        aprilfool: ['title', 'desc', 'not_yet', 'closed', 'best', 'status', 'kind_tf', 'kind_pick', 'kind_order', 'ask_pick', 'tf_true', 'tf_false', 'right', 'wrong', 'order_done', 'order_errors', 'order_miss', 'next', 'finish', 'result', 'retry', 'perfect_won', 'perfect_owned', 'gift_won'],
+        mixed: ['status', 'kind_tf', 'kind_pick', 'kind_order', 'tf_true', 'tf_false', 'right', 'wrong', 'order_done', 'order_errors', 'order_miss', 'next', 'finish', 'result'],
+        aprilfool: ['title', 'desc', 'not_yet', 'closed', 'best', 'ask_pick', 'retry', 'perfect_won', 'perfect_owned', 'gift_won'],
+        chinesenewyear: ['title', 'desc', 'not_yet', 'closed', 'best', 'retry', 'perfect_won', 'perfect_owned', 'gift_won'],
         halloween: ['title', 'desc', 'not_yet', 'closed', 'best', 'status', 'right', 'wrong', 'next', 'finish', 'result', 'retry', 'perfect_won', 'perfect_owned', 'gift_won'],
         advent: ['title', 'desc', 'grid_aria', 'rule_december', 'not_yet', 'missed', 'day_closed', 'gift_progress', 'gift_earned', 'gift_lost', 'gift_won', 'status', 'case_title', 'question', 'locked', 'right', 'wrong', 'answer', 'closed', 'home_kicker', 'home_countdown', 'home_christmas', 'home_after', 'home_open', 'home_done']
     };
     Object.keys(need).forEach((g) => need[g].forEach((k) => assert.ok(ui[g] && ui[g][k], `${g}.${k}`)));
     assert.ok(ui.arcade.advent_progress && ui.arcade.advent_closed);
-    assert.ok(ui.fetes.title && ui.fetes.desc && ['name_aprilfool', 'name_halloween', 'name_advent', 'next', 'next_tomorrow', 'today', 'now'].every((k) => ui.fetes[k]) && ui.rewards.costumes.sorciere && ui.rewards.costumes.bouffon);
+    assert.ok(ui.fetes.title && ui.fetes.desc && ['name_aprilfool', 'name_halloween', 'name_advent', 'name_chinesenewyear', 'next', 'next_tomorrow', 'today', 'now'].every((k) => ui.fetes[k]) && ui.rewards.costumes.sorciere && ui.rewards.costumes.bouffon && ui.rewards.costumes.chinois);
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-    ['js/adventContent.js', 'js/halloweenContent.js', 'js/aprilFoolContent.js', 'js/minigamesCore.js', 'js/app/minigames.js', 'js/app/halloween.js', 'js/app/aprilfool.js'].forEach((f) => {
+    ['js/adventContent.js', 'js/halloweenContent.js', 'js/aprilFoolContent.js', 'js/chineseNewYearContent.js', 'js/minigamesCore.js', 'js/app/minigames.js', 'js/app/halloween.js', 'js/app/mixedgame.js', 'js/app/aprilfool.js', 'js/app/chinesenewyear.js'].forEach((f) => {
         assert.ok(html.includes(`<script src="${f}">`), f + ' dans index.html');
         assert.ok(sw.includes(`'./${f}'`), f + ' dans sw.js');
     });
-    ['screen-roman', 'screen-advent', 'screen-halloween', 'screen-aprilfool', 'screen-fetes'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
+    ['screen-roman', 'screen-advent', 'screen-halloween', 'screen-aprilfool', 'screen-chinesenewyear', 'screen-fetes'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
 });
