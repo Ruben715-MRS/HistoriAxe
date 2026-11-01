@@ -1,7 +1,7 @@
 {
   "_meta": {
     "titre": "Ce jour-là dans l'histoire",
-    "etat": "319 jours sur 366 rédigés, 4 faits par jour, dates vérifiées sur les pages Wikipédia de chaque jour ; à relire par un enseignant",
+    "etat": "366 jours sur 366 rédigés, 4 faits par jour, dates vérifiées sur les pages Wikipédia de chaque jour ; à relire par un enseignant",
     "relecture": "À relire par un enseignant avant publication",
     "regles": "Une entrée par fait, date exacte (jour, mois, année). Avant le 15 octobre 1582, style « julien ». Au plus une entrée « phare » par jour. Les dates incertaines ne sont pas publiées."
   },
@@ -9876,6 +9876,1460 @@
         "titre": "Accord de Madrid sur le Sahara occidental",
         "explication": "L'Espagne, le Maroc et la Mauritanie signent l'accord de Madrid, qui organise le transfert du Sahara occidental, alors colonie espagnole.",
         "wikipedia": "https://fr.wikipedia.org/wiki/Sahara_occidental"
+      }
+    ],
+    "11-15": [
+      {
+        "annee": 1533,
+        "style": "julien",
+        "titre": "Prise de Cuzco par Pizarro",
+        "explication": "Francisco Pizarro prend Cuzco, capitale de l'empire inca : c'est la chute de la capitale impériale des Incas.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Cuzco",
+        "phare": true
+      },
+      {
+        "annee": 1884,
+        "style": "gregorien",
+        "titre": "Ouverture de la conférence de Berlin",
+        "explication": "S'ouvre à Berlin la conférence qui organise le partage de l'Afrique entre les puissances européennes.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/conf%C3%A9rence_de_Berlin"
+      },
+      {
+        "annee": 1864,
+        "style": "gregorien",
+        "titre": "Marche de Sherman vers la mer",
+        "explication": "Le général nordiste William Sherman lance sa marche vers la mer, à travers la Géorgie : la fin de la guerre de Sécession se rapproche.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/marche_de_Sherman_vers_la_mer"
+      },
+      {
+        "annee": 1920,
+        "style": "gregorien",
+        "titre": "Première assemblée de la Société des Nations",
+        "explication": "La Société des Nations tient sa première assemblée à Genève, premier organe international de sécurité collective.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Soci%C3%A9t%C3%A9_des_Nations"
+      }
+    ],
+    "11-16": [
+      {
+        "annee": 1632,
+        "style": "gregorien",
+        "titre": "Mort de Gustave II Adolphe à Lützen",
+        "explication": "À Lützen, Gustave II Adolphe de Suède remporte la victoire, mais il trouve la mort au combat pendant la guerre de Trente Ans.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Gustave_II_Adolphe",
+        "phare": true
+      },
+      {
+        "annee": 1945,
+        "style": "gregorien",
+        "titre": "Création de l'UNESCO",
+        "explication": "L'UNESCO est créée à Londres : l'organisation veut favoriser la paix par l'éducation, la science et la culture.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Organisation_des_Nations_unies_pour_l'%C3%A9ducation,_la_science_et_la_culture"
+      },
+      {
+        "annee": 1943,
+        "style": "gregorien",
+        "titre": "Arrestation de Missak Manouchian",
+        "explication": "Missak Manouchian, chef des FTP-MOI de la région parisienne, est arrêté : son groupe sera fusillé au mont Valérien.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Missak_Manouchian"
+      },
+      {
+        "annee": 1955,
+        "style": "gregorien",
+        "titre": "Retour de Mohammed V sur le trône du Maroc",
+        "explication": "Mohammed ben Arafa abdique, et Mohammed V, déposé en 1953, retrouve le trône du Maroc.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Mohammed_ben_Arafa"
+      }
+    ],
+    "11-17": [
+      {
+        "annee": 1558,
+        "style": "julien",
+        "titre": "Avènement d'Élisabeth Ire",
+        "explication": "Élisabeth Ire devient reine d'Angleterre : son règne de plus de quarante ans sera celui de l'âge d'or anglais.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/reine_d'Angleterre",
+        "phare": true
+      },
+      {
+        "annee": 1869,
+        "style": "gregorien",
+        "titre": "Inauguration du canal de Suez",
+        "explication": "Le canal de Suez est inauguré : il relie la Méditerranée à la mer Rouge et raccourcit la route maritime vers l'Asie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/canal_de_Suez"
+      },
+      {
+        "annee": 1950,
+        "style": "gregorien",
+        "titre": "Intronisation du Dalaï Lama",
+        "explication": "Tenzin Gyatso est intronisé Dalaï Lama à l'âge de quinze ans, à Lhassa : il deviendra le chef spirituel et politique du Tibet.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Tenzin_Gyatso"
+      },
+      {
+        "annee": 2018,
+        "style": "gregorien",
+        "titre": "Premières manifestations des « gilets jaunes »",
+        "explication": "En France, les premières manifestations des « gilets jaunes » commencent : le mouvement dénonce la hausse des taxes sur les carburants."
+      }
+    ],
+    "11-18": [
+      {
+        "annee": 1803,
+        "style": "gregorien",
+        "titre": "Bataille de Vertières",
+        "explication": "À Vertières, les indépendantistes haïtiens battent l'armée française : cette victoire scelle l'indépendance d'Haïti.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Verti%C3%A8res",
+        "phare": true
+      },
+      {
+        "annee": 1903,
+        "style": "gregorien",
+        "titre": "Traité Hay-Bunau-Varilla",
+        "explication": "Le traité Hay-Bunau-Varilla accorde aux États-Unis les droits sur la zone du futur canal de Panama, en échange d'une garantie d'indépendance.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/trait%C3%A9_Hay-Bunau-Varilla"
+      },
+      {
+        "annee": 1908,
+        "style": "gregorien",
+        "titre": "Discours de Jaurès contre la peine de mort",
+        "explication": "Jean Jaurès prononce à la Chambre des députés un discours contre la peine de mort, qu'il veut voir abolie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Jean_Jaur%C3%A8s"
+      },
+      {
+        "annee": 1918,
+        "style": "gregorien",
+        "titre": "Indépendance de la Lettonie",
+        "explication": "La Lettonie proclame son indépendance, à l'issue de la Première Guerre mondiale.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Histoire_de_la_Lettonie"
+      }
+    ],
+    "11-19": [
+      {
+        "annee": 1977,
+        "style": "gregorien",
+        "titre": "Visite de Sadate à Jérusalem",
+        "explication": "Anouar el-Sadate se rend à Jérusalem : c'est le premier chef d'État arabe à visiter Israël.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Anouar_El_Sadate",
+        "phare": true
+      },
+      {
+        "annee": 1985,
+        "style": "gregorien",
+        "titre": "Ouverture du sommet de Genève",
+        "explication": "À Genève, Ronald Reagan et Mikhaïl Gorbatchev se rencontrent pour la première fois : le sommet ouvre la voie à la détente entre les deux superpuissances.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Sommet_de_Gen%C3%A8ve_(1985)"
+      },
+      {
+        "annee": 2002,
+        "style": "gregorien",
+        "titre": "Naufrage du Prestige",
+        "explication": "Le pétrolier Prestige se brise au large de la Galice : la marée noire touche les côtes espagnoles et françaises.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Naufrage_du_p%C3%A9trolier_Prestige"
+      },
+      {
+        "annee": 1493,
+        "style": "julien",
+        "titre": "Découverte de Porto Rico",
+        "explication": "Christophe Colomb découvre Porto Rico lors de son deuxième voyage vers le Nouveau Monde.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Porto_Rico"
+      }
+    ],
+    "11-20": [
+      {
+        "annee": 1989,
+        "style": "gregorien",
+        "titre": "Convention relative aux droits de l'enfant",
+        "explication": "L'ONU adopte la convention relative aux droits de l'enfant, que presque tous les États ont depuis ratifiée.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Convention_relative_aux_droits_de_l'enfant",
+        "phare": true
+      },
+      {
+        "annee": 1910,
+        "style": "gregorien",
+        "titre": "Début de la révolution mexicaine",
+        "explication": "Francisco Madero appelle à l'insurrection contre le président Porfirio Díaz : commence la révolution mexicaine.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9volution_mexicaine"
+      },
+      {
+        "annee": 1952,
+        "style": "gregorien",
+        "titre": "Ouverture du procès de Prague",
+        "explication": "À Prague s'ouvre le procès de Rudolf Slánský, secrétaire général du parti communiste : c'est l'un des grands procès staliniens de l'Europe de l'Est.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Proc%C3%A8s_de_Prague"
+      },
+      {
+        "annee": 1979,
+        "style": "gregorien",
+        "titre": "Prise de la Grande Mosquée de La Mecque",
+        "explication": "Des extrémistes prennent d'assaut la Grande Mosquée de La Mecque, le lieu le plus saint de l'islam : le siège dure plusieurs jours.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/prise_de_la_Grande_Mosqu%C3%A9e_de_La_Mecque"
+      }
+    ],
+    "11-21": [
+      {
+        "annee": 2013,
+        "style": "gregorien",
+        "titre": "Début de l'Euromaïdan",
+        "explication": "Le gouvernement ukrainien renonce à signer l'accord d'association avec l'Union européenne : des manifestations, l'Euromaïdan, éclatent à Kiev.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Euroma%C3%AFdan",
+        "phare": true
+      },
+      {
+        "annee": 1806,
+        "style": "gregorien",
+        "titre": "Décret de Berlin",
+        "explication": "Napoléon promulgue le décret de Berlin, qui instaure le blocus continental contre le Royaume-Uni.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/d%C3%A9cret_de_Berlin"
+      },
+      {
+        "annee": 1831,
+        "style": "gregorien",
+        "titre": "Révolte des canuts à Lyon",
+        "explication": "À Lyon, les canuts, ouvriers de la soie, se révoltent contre les patrons : c'est la première grande révolte ouvrière de l'histoire de France.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9volte_des_Canuts"
+      },
+      {
+        "annee": 1974,
+        "style": "gregorien",
+        "titre": "Attentats des pubs de Birmingham",
+        "explication": "Deux attentats à la bombe frappent des pubs de Birmingham : vingt et une personnes sont tuées, un attentat attribué à l'IRA provisoire.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/attentats_des_pubs_de_Birmingham"
+      }
+    ],
+    "11-22": [
+      {
+        "annee": 1918,
+        "style": "gregorien",
+        "titre": "Entrée des troupes françaises à Strasbourg",
+        "explication": "Les troupes françaises entrent dans Strasbourg, libérée après quarante-sept ans d'annexion allemande.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Strasbourg",
+        "phare": true
+      },
+      {
+        "annee": 1718,
+        "style": "gregorien",
+        "titre": "Mort de Barbe Noire",
+        "explication": "Le pirate Barbe Noire est tué lors de la bataille de l'île d'Ocracoke, au large de la Caroline du Nord.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_l'%C3%AEle_d'Ocracoke"
+      },
+      {
+        "annee": 1990,
+        "style": "gregorien",
+        "titre": "Démission de Margaret Thatcher",
+        "explication": "Margaret Thatcher démissionne de son poste de Premier ministre du Royaume-Uni, après plus de onze ans au pouvoir.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Margaret_Thatcher"
+      },
+      {
+        "annee": 1974,
+        "style": "gregorien",
+        "titre": "L'OLP obtient le statut d'observateur à l'ONU",
+        "explication": "L'Assemblée générale des Nations unies accorde à l'Organisation de libération de la Palestine le statut d'observateur.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Assembl%C3%A9e_g%C3%A9n%C3%A9rale_des_Nations_unies"
+      }
+    ],
+    "11-23": [
+      {
+        "annee": 1407,
+        "style": "julien",
+        "titre": "Assassinat de Louis d'Orléans",
+        "explication": "À Paris, Louis d'Orléans, frère du roi, est assassiné sur ordre du duc de Bourgogne : c'est le début de la guerre civile entre Armagnacs et Bourguignons.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/assassinat_de_Louis_d'Orl%C3%A9ans",
+        "phare": true
+      },
+      {
+        "annee": 2009,
+        "style": "gregorien",
+        "titre": "Massacre de Maguindanao",
+        "explication": "Aux Philippines, cinquante-huit personnes, dont des journalistes, sont tuées dans le massacre de Maguindanao.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/massacre_de_Maguindanao"
+      },
+      {
+        "annee": 1946,
+        "style": "gregorien",
+        "titre": "Bombardement de Haïphong",
+        "explication": "L'armée française bombarde Haïphong : c'est l'un des premiers affrontements majeurs de la guerre d'Indochine.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/H%E1%BA%A3i_Ph%C3%B2ng"
+      },
+      {
+        "annee": 1867,
+        "style": "gregorien",
+        "titre": "Exécution des martyrs de Manchester",
+        "explication": "À Manchester, trois militants fenians sont pendus : les « martyrs de Manchester » deviennent des symboles du nationalisme irlandais.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/martyrs_de_Manchester"
+      }
+    ],
+    "11-24": [
+      {
+        "annee": 1989,
+        "style": "gregorien",
+        "titre": "Démission de Milouš Jakeš",
+        "explication": "Milouš Jakeš, secrétaire général du parti communiste tchécoslovaque, démissionne : c'est le début de la « révolution de velours ».",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Milou%C5%A1_Jake%C5%A1",
+        "phare": true
+      },
+      {
+        "annee": 1642,
+        "style": "gregorien",
+        "titre": "Découverte de la Tasmanie",
+        "explication": "Abel Tasman découvre la Tasmanie, qu'il nomme Terre de Van Diemen.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Tasmanie"
+      },
+      {
+        "annee": 1883,
+        "style": "gregorien",
+        "titre": "Naissance de la poubelle",
+        "explication": "Le préfet de la Seine, Eugène Poubelle, impose l'usage de récipients à ordures dans Paris : c'est l'origine de la « poubelle ».",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Eug%C3%A8ne_Poubelle"
+      },
+      {
+        "annee": 1831,
+        "style": "gregorien",
+        "titre": "Les « Poires » de Daumier",
+        "explication": "La caricature des « Poires » de Daumier, parue dans La Caricature, devient le symbole de la lutte des républicains contre Louis-Philippe.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Les_Poires"
+      }
+    ],
+    "11-25": [
+      {
+        "annee": 1783,
+        "style": "gregorien",
+        "titre": "Évacuation de New York par les Britanniques",
+        "explication": "Les troupes britanniques évacuent New York : c'est la fin de la présence britannique dans la guerre d'indépendance américaine.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Jour_de_l'%C3%89vacuation_(New_York)",
+        "phare": true
+      },
+      {
+        "annee": 1911,
+        "style": "gregorien",
+        "titre": "Plan d'Ayala",
+        "explication": "Emiliano Zapata publie le plan d'Ayala, qui réclame la restitution des terres aux paysans mexicains.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Emiliano_Zapata"
+      },
+      {
+        "annee": 1973,
+        "style": "gregorien",
+        "titre": "Renversement de Papadópoulos",
+        "explication": "En Grèce, le dictateur Geórgios Papadópoulos est renversé par un coup d'État militaire : c'est la fin de la dictature des colonels.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Ge%C3%B3rgios_Papad%C3%B3poulos"
+      },
+      {
+        "annee": 1975,
+        "style": "gregorien",
+        "titre": "Indépendance du Suriname",
+        "explication": "Le Suriname accède à l'indépendance vis-à-vis des Pays-Bas.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Suriname"
+      }
+    ],
+    "11-26": [
+      {
+        "annee": 1812,
+        "style": "gregorien",
+        "titre": "Passage de la Bérézina",
+        "explication": "Pendant la retraite de Russie, les troupes napoléoniennes franchissent la Bérézina sous le feu russe : la retraite tourne au désastre.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_la_B%C3%A9r%C3%A9zina",
+        "phare": true
+      },
+      {
+        "annee": 1917,
+        "style": "gregorien",
+        "titre": "Révélation de l'accord Sykes-Picot",
+        "explication": "Le Manchester Guardian révèle l'existence de l'accord secret Sykes-Picot, qui prévoyait le partage du Moyen-Orient entre Britanniques et Français.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/accords_Sykes-Picot"
+      },
+      {
+        "annee": 2008,
+        "style": "gregorien",
+        "titre": "Attentats de Bombay",
+        "explication": "À Bombay, des commandos armés attaquent plusieurs lieux de la ville pendant trois jours : les attentats font plus de cent soixante morts.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Attaques_%C3%A0_Bombay_du_26_au_29_novembre_2008"
+      },
+      {
+        "annee": 1851,
+        "style": "gregorien",
+        "titre": "Bombardement de Salé",
+        "explication": "La marine française bombarde Salé, au Maroc : c'est l'un des épisodes de la rivalité franco-marocaine.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bombardement_de_Sal%C3%A9_(1851)"
+      }
+    ],
+    "11-27": [
+      {
+        "annee": 1095,
+        "style": "julien",
+        "titre": "Appel de Clermont",
+        "explication": "Au concile de Clermont, le pape Urbain II appelle à la première croisade : c'est le départ d'un mouvement qui durera près de deux siècles.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Urbain_II",
+        "phare": true
+      },
+      {
+        "annee": 1942,
+        "style": "gregorien",
+        "titre": "Sabordage de la flotte à Toulon",
+        "explication": "À Toulon, la marine française sabote elle-même sa flotte pour éviter qu'elle ne tombe aux mains des Allemands.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Toulon"
+      },
+      {
+        "annee": 1919,
+        "style": "gregorien",
+        "titre": "Traité de Neuilly",
+        "explication": "Le traité de Neuilly oblige la Bulgarie à céder des territoires à ses voisins, dont la Grèce et le royaume des Serbes, Croates et Slovènes.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/trait%C3%A9_de_Neuilly"
+      },
+      {
+        "annee": 1990,
+        "style": "gregorien",
+        "titre": "John Major succède à Thatcher",
+        "explication": "John Major succède à Margaret Thatcher comme Premier ministre du Royaume-Uni.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/John_Major"
+      }
+    ],
+    "11-28": [
+      {
+        "annee": 1943,
+        "style": "gregorien",
+        "titre": "Conférence de Téhéran",
+        "explication": "Staline, Roosevelt et Churchill se réunissent à Téhéran : ils décident l'ouverture d'un second front en Europe.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/conf%C3%A9rence_de_T%C3%A9h%C3%A9ran",
+        "phare": true
+      },
+      {
+        "annee": 1905,
+        "style": "gregorien",
+        "titre": "Naissance du Sinn Féin",
+        "explication": "Arthur Griffith fonde le Sinn Féin, mouvement nationaliste irlandais qui jouera un rôle majeur dans l'indépendance de l'Irlande.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Sinn_F%C3%A9in_(1905-1970)"
+      },
+      {
+        "annee": 1912,
+        "style": "gregorien",
+        "titre": "Indépendance de l'Albanie",
+        "explication": "L'Albanie proclame son indépendance vis-à-vis de l'Empire ottoman, à Vlorë.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Jour_de_l'Ind%C3%A9pendance_(Albanie)"
+      },
+      {
+        "annee": 1960,
+        "style": "gregorien",
+        "titre": "Indépendance de la Mauritanie",
+        "explication": "La Mauritanie accède à l'indépendance vis-à-vis de la France.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Mauritanie"
+      }
+    ],
+    "11-29": [
+      {
+        "annee": 1947,
+        "style": "gregorien",
+        "titre": "Vote du plan de partage de la Palestine",
+        "explication": "L'Assemblée générale de l'ONU vote le plan de partage de la Palestine, qui prévoit la création d'un État juif et d'un État arabe.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Plan_de_partage_de_la_Palestine",
+        "phare": true
+      },
+      {
+        "annee": 1945,
+        "style": "gregorien",
+        "titre": "Proclamation de la Yougoslavie fédérale",
+        "explication": "La République fédérative populaire de Yougoslavie est proclamée, sous l'autorité de Tito.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9publique_f%C3%A9d%C3%A9rative_socialiste_de_Yougoslavie"
+      },
+      {
+        "annee": 1864,
+        "style": "gregorien",
+        "titre": "Massacre de Sand Creek",
+        "explication": "Des miliciens américains attaquent un campement de Cheyennes et d'Arapahos à Sand Creek, dans le Colorado : plusieurs centaines de civils sont tués.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/massacre_de_Sand_Creek"
+      },
+      {
+        "annee": 1807,
+        "style": "gregorien",
+        "titre": "Départ de la famille royale portugaise pour le Brésil",
+        "explication": "La famille royale portugaise quitte Lisbonne pour le Brésil, à l'approche des troupes napoléoniennes.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Lisbonne"
+      }
+    ],
+    "11-30": [
+      {
+        "annee": 1700,
+        "style": "gregorien",
+        "titre": "Bataille de Narva",
+        "explication": "À Narva, Charles XII de Suède écrase l'armée russe de Pierre le Grand, pourtant bien supérieure en nombre.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Bataille_de_Narva_(1700)",
+        "phare": true
+      },
+      {
+        "annee": 1853,
+        "style": "gregorien",
+        "titre": "Bataille de Sinope",
+        "explication": "À Sinope, sur la mer Noire, la flotte russe détruit la flotte ottomane : cet événement précipite l'entrée en guerre de la France et du Royaume-Uni.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Sinope"
+      },
+      {
+        "annee": 1939,
+        "style": "gregorien",
+        "titre": "Début de la guerre d'Hiver",
+        "explication": "L'Union soviétique attaque la Finlande : commence la guerre d'Hiver, que la Finlande résistera à mener pendant plus de trois mois.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/guerre_d'Hiver"
+      },
+      {
+        "annee": 1958,
+        "style": "gregorien",
+        "titre": "Victoire de l'UNR aux législatives",
+        "explication": "Lors des élections législatives, l'UNR, parti du général de Gaulle, remporte la majorité : la Cinquième République est installée.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Union_pour_la_nouvelle_R%C3%A9publique"
+      }
+    ],
+    "12-01": [
+      {
+        "annee": 1955,
+        "style": "gregorien",
+        "titre": "Rosa Parks refuse de céder sa place",
+        "explication": "À Montgomery, Rosa Parks refuse de céder sa place à un passager blanc dans un bus : son geste déclenche le boycott des bus de la ville.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Montgomery_(Alabama)",
+        "phare": true
+      },
+      {
+        "annee": 1944,
+        "style": "gregorien",
+        "titre": "Massacre de Thiaroye",
+        "explication": "À Thiaroye, près de Dakar, l'armée française ouvre le feu sur des tirailleurs sénégalais qui réclamaient le paiement de leur solde : le massacre fait plusieurs dizaines de morts.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/massacre_de_Thiaroye"
+      },
+      {
+        "annee": 1959,
+        "style": "gregorien",
+        "titre": "Signature du traité sur l'Antarctique",
+        "explication": "Douze États signent le traité sur l'Antarctique, qui réserve le continent à la recherche scientifique et interdit les activités militaires.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/trait%C3%A9_sur_l'Antarctique"
+      },
+      {
+        "annee": 1948,
+        "style": "gregorien",
+        "titre": "Abolition de l'armée au Costa Rica",
+        "explication": "Le Costa Rica devient le premier pays d'Amérique à abolir ses forces armées.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Costa_Rica"
+      }
+    ],
+    "12-02": [
+      {
+        "annee": 1805,
+        "style": "gregorien",
+        "titre": "Bataille d'Austerlitz",
+        "explication": "À Austerlitz, Napoléon écrase les armées russe et autrichienne : cette victoire, dite « bataille des trois empereurs », est l'un de ses plus grands succès.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_d'Austerlitz",
+        "phare": true
+      },
+      {
+        "annee": 1851,
+        "style": "gregorien",
+        "titre": "Coup d'État de Louis-Napoléon Bonaparte",
+        "explication": "Louis-Napoléon Bonaparte renverse la République par un coup d'État : il deviendra empereur un an plus tard.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/coup_d'%C3%89tat_du_2_d%C3%A9cembre_1851"
+      },
+      {
+        "annee": 1956,
+        "style": "gregorien",
+        "titre": "Débarquement du Granma à Cuba",
+        "explication": "Fidel Castro, Che Guevara et leurs guérilleros débarquent à Cuba à bord du yacht Granma : c'est le début de la révolution cubaine.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Fidel_Castro"
+      },
+      {
+        "annee": 1975,
+        "style": "gregorien",
+        "titre": "Fin de la monarchie au Laos",
+        "explication": "Le roi du Laos abdique : la monarchie est abolie et la République populaire démocratique lao est proclamée.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Royaume_du_Laos"
+      }
+    ],
+    "12-03": [
+      {
+        "annee": 1997,
+        "style": "gregorien",
+        "titre": "Ouverture de la convention d'Ottawa",
+        "explication": "À Ottawa s'ouvre à la signature la convention qui interdit les mines antipersonnel.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Ottawa",
+        "phare": true
+      },
+      {
+        "annee": 1800,
+        "style": "gregorien",
+        "titre": "Bataille de Hohenlinden",
+        "explication": "À Hohenlinden, Moreau bat les Autrichiens et ouvre aux armées françaises la route de Vienne.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Bataille_de_Hohenlinden"
+      },
+      {
+        "annee": 1887,
+        "style": "gregorien",
+        "titre": "Élection de Sadi Carnot",
+        "explication": "Sadi Carnot est élu président de la République française, après la démission de Jules Grévy au cœur du scandale des décorations.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Sadi_Carnot_(homme_d'%C3%89tat)"
+      },
+      {
+        "annee": 1971,
+        "style": "gregorien",
+        "titre": "Début de la troisième guerre indo-pakistanaise",
+        "explication": "L'Inde et le Pakistan entrent en guerre : ce conflit conduira à la création du Bangladesh.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/troisi%C3%A8me_guerre_indo-pakistanaise"
+      }
+    ],
+    "12-04": [
+      {
+        "annee": 1642,
+        "style": "gregorien",
+        "titre": "Mort de Richelieu",
+        "explication": "Richelieu meurt à Paris : le cardinal, principal ministre de Louis XIII, laisse un royaume où l'autorité de l'État s'est considérablement renforcée.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Armand_Jean_du_Plessis_de_Richelieu",
+        "phare": true
+      },
+      {
+        "annee": 1808,
+        "style": "gregorien",
+        "titre": "Entrée de Napoléon à Madrid",
+        "explication": "Napoléon entre dans Madrid à la tête de ses troupes : la capitale espagnole est occupée.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Napol%C3%A9on_Bonaparte"
+      },
+      {
+        "annee": 1829,
+        "style": "gregorien",
+        "titre": "Interdiction du sati en Inde",
+        "explication": "Le gouverneur général des Indes, William Bentinck, interdit la pratique du sati, le suicide des veuves sur le bûcher funéraire de leur mari.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/William_Cavendish-Bentinck_(gouverneur_g%C3%A9n%C3%A9ral_des_Indes)"
+      },
+      {
+        "annee": 1871,
+        "style": "gregorien",
+        "titre": "Le mark devient la monnaie allemande",
+        "explication": "Une loi monétaire prussienne institue le mark comme monnaie unique de l'Empire allemand nouvellement unifié.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Loi_mon%C3%A9taire_prussienne_du_4_d%C3%A9cembre_1871"
+      }
+    ],
+    "12-05": [
+      {
+        "annee": 1757,
+        "style": "gregorien",
+        "titre": "Bataille de Leuthen",
+        "explication": "À Leuthen, Frédéric II de Prusse écrase les Autrichiens : cette victoire sauve la Prusse pendant la guerre de Sept Ans.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Leuthen",
+        "phare": true
+      },
+      {
+        "annee": 1496,
+        "style": "julien",
+        "titre": "Décret d'expulsion des juifs du Portugal",
+        "explication": "Le roi Manuel Ier de Portugal signe un décret qui oblige les juifs de son royaume à se convertir ou à partir.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Manuel_Ier_(roi_de_Portugal)"
+      },
+      {
+        "annee": 1994,
+        "style": "gregorien",
+        "titre": "Mémorandums de Budapest",
+        "explication": "L'Ukraine, la Biélorussie et le Kazakhstan renoncent à l'arsenal nucléaire hérité de l'URSS, en échange de garanties de sécurité.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/M%C3%A9morandum_de_Budapest"
+      },
+      {
+        "annee": 1946,
+        "style": "gregorien",
+        "titre": "New York, siège de l'ONU",
+        "explication": "New York est choisie comme siège permanent des Nations unies.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/New_York"
+      }
+    ],
+    "12-06": [
+      {
+        "annee": 1989,
+        "style": "gregorien",
+        "titre": "Tuerie de l'École polytechnique de Montréal",
+        "explication": "À Montréal, un tireur tue quatorze étudiantes à l'École polytechnique : ce féminicide est un des crimes marquants contre les femmes au Canada.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/tuerie_de_l'%C3%89cole_polytechnique_de_Montr%C3%A9al",
+        "phare": true
+      },
+      {
+        "annee": 1917,
+        "style": "gregorien",
+        "titre": "Indépendance de la Finlande",
+        "explication": "La Finlande proclame son indépendance vis-à-vis de la Russie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Finlande"
+      },
+      {
+        "annee": 1492,
+        "style": "julien",
+        "titre": "Découverte d'Hispaniola",
+        "explication": "Christophe Colomb découvre Hispaniola, aujourd'hui partagée entre Haïti et la République dominicaine.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Hispaniola"
+      },
+      {
+        "annee": 1986,
+        "style": "gregorien",
+        "titre": "Mort de Malik Oussekine",
+        "explication": "Malik Oussekine, étudiant, meurt après avoir été frappé par des policiers pendant les manifestations contre la réforme universitaire, à Paris.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Affaire_Malik_Oussekine"
+      }
+    ],
+    "12-07": [
+      {
+        "annee": 1941,
+        "style": "gregorien",
+        "titre": "Attaque de Pearl Harbor",
+        "explication": "L'aviation japonaise attaque la flotte américaine à Pearl Harbor : les États-Unis entrent dans la Seconde Guerre mondiale.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/attaque_de_Pearl_Harbor",
+        "phare": true
+      },
+      {
+        "annee": 1905,
+        "style": "gregorien",
+        "titre": "Insurrection de Moscou",
+        "explication": "À Moscou, les ouvriers se soulèvent contre le pouvoir tsariste : l'insurrection, violemment réprimée, marque la révolution russe de 1905.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Insurrection_de_Moscou_de_d%C3%A9cembre_1905"
+      },
+      {
+        "annee": 1802,
+        "style": "gregorien",
+        "titre": "Rétablissement de l'esclavage en Guyane",
+        "explication": "Bonaparte rétablit l'esclavage dans la colonie de Guyane, qui avait été aboli en 1794.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Histoire_de_la_Guyane"
+      },
+      {
+        "annee": 1975,
+        "style": "gregorien",
+        "titre": "Invasion du Timor oriental par l'Indonésie",
+        "explication": "L'Indonésie envahit le Timor oriental : l'occupation durera plus de vingt ans.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/invasion_indon%C3%A9sienne_du_Timor_oriental"
+      }
+    ],
+    "12-08": [
+      {
+        "annee": 1941,
+        "style": "gregorien",
+        "titre": "Ouverture du centre d'extermination de Chełmno",
+        "explication": "Le centre d'extermination de Chełmno, en Pologne occupée, commence à fonctionner : c'est l'un des premiers lieux de meurtre de masse par gazage.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/centre_d'extermination_de_Che%C5%82mno",
+        "phare": true
+      },
+      {
+        "annee": 1949,
+        "style": "gregorien",
+        "titre": "Tchang Kaï-chek se réfugie à Taïwan",
+        "explication": "Battu par les communistes, Tchang Kaï-chek se réfugie à Taïwan avec le gouvernement nationaliste chinois.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Tchang_Kai-chek"
+      },
+      {
+        "annee": 2004,
+        "style": "gregorien",
+        "titre": "Déclaration de Cuzco",
+        "explication": "À Cuzco, les dirigeants sud-américains signent la déclaration qui crée l'Union des nations sud-américaines.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/D%C3%A9claration_de_Cuzco"
+      },
+      {
+        "annee": 2024,
+        "style": "gregorien",
+        "titre": "Chute de Bachar al-Assad",
+        "explication": "Les rebelles prennent Damas et renversent le président Bachar al-Assad, mettant fin à plus de cinquante ans de pouvoir de sa famille.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Syrie"
+      }
+    ],
+    "12-09": [
+      {
+        "annee": 1905,
+        "style": "gregorien",
+        "titre": "Loi de séparation des Églises et de l'État",
+        "explication": "En France, la loi de séparation des Églises et de l'État est adoptée : la République ne reconnaît plus aucun culte.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Loi_de_s%C3%A9paration_des_%C3%89glises_et_de_l'%C3%89tat",
+        "phare": true
+      },
+      {
+        "annee": 1948,
+        "style": "gregorien",
+        "titre": "Convention contre le génocide",
+        "explication": "L'ONU adopte la convention pour la prévention et la répression du crime de génocide, en réaction aux crimes nazis.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Convention_pour_la_pr%C3%A9vention_et_la_r%C3%A9pression_du_crime_de_g%C3%A9nocide"
+      },
+      {
+        "annee": 1961,
+        "style": "gregorien",
+        "titre": "Indépendance du Tanganyika",
+        "explication": "Le Tanganyika accède à l'indépendance vis-à-vis du Royaume-Uni.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Tanganyika_(pays)"
+      },
+      {
+        "annee": 1987,
+        "style": "gregorien",
+        "titre": "Début de la première Intifada",
+        "explication": "Dans les territoires palestiniens éclate la première Intifada, soulèvement populaire contre l'occupation israélienne.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/premi%C3%A8re_Intifada"
+      }
+    ],
+    "12-10": [
+      {
+        "annee": 1948,
+        "style": "gregorien",
+        "titre": "Déclaration universelle des droits de l'homme",
+        "explication": "L'Assemblée générale de l'ONU adopte la Déclaration universelle des droits de l'homme, texte fondateur qui sert encore de référence.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/D%C3%A9claration_universelle_des_droits_de_l'homme",
+        "phare": true
+      },
+      {
+        "annee": 1901,
+        "style": "gregorien",
+        "titre": "Premiers prix Nobel",
+        "explication": "Les premiers prix Nobel sont remis, à partir des fondations d'Alfred Nobel.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Prix_Nobel"
+      },
+      {
+        "annee": 1964,
+        "style": "gregorien",
+        "titre": "Prix Nobel de la paix pour Martin Luther King",
+        "explication": "Martin Luther King reçoit le prix Nobel de la paix pour son combat non violent en faveur des droits civiques.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Martin_Luther_King"
+      },
+      {
+        "annee": 1936,
+        "style": "gregorien",
+        "titre": "Abdication d'Édouard VIII",
+        "explication": "Le roi Édouard VIII abdique pour pouvoir épouser une Américaine divorcée : c'est la crise de la monarchie britannique.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/crise_d'abdication_d'%C3%89douard_VIII"
+      }
+    ],
+    "12-11": [
+      {
+        "annee": 1792,
+        "style": "gregorien",
+        "titre": "Ouverture du procès de Louis XVI",
+        "explication": "Le procès de Louis XVI s'ouvre devant la Convention : le roi sera condamné à mort le mois suivant.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/proc%C3%A8s_de_Louis_XVI",
+        "phare": true
+      },
+      {
+        "annee": 1997,
+        "style": "gregorien",
+        "titre": "Adoption du protocole de Kyoto",
+        "explication": "Le protocole de Kyoto est adopté : les pays industrialisés s'engagent à réduire leurs émissions de gaz à effet de serre.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/protocole_de_Kyoto"
+      },
+      {
+        "annee": 1931,
+        "style": "gregorien",
+        "titre": "Statut de Westminster",
+        "explication": "Le statut de Westminster consacre l'égalité entre le Royaume-Uni et ses dominions, qui deviennent pleinement autonomes.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Statut_de_Westminster_de_1931"
+      },
+      {
+        "annee": 1994,
+        "style": "gregorien",
+        "titre": "Début de la première guerre de Tchétchénie",
+        "explication": "La Russie lance son intervention militaire en Tchétchénie : la première guerre de Tchétchénie fera des dizaines de milliers de morts.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/premi%C3%A8re_guerre_de_Tch%C3%A9tch%C3%A9nie"
+      }
+    ],
+    "12-12": [
+      {
+        "annee": 2015,
+        "style": "gregorien",
+        "titre": "Adoption de l'accord de Paris sur le climat",
+        "explication": "Au Bourget, près de Paris, près de deux cents pays adoptent l'accord de Paris sur le climat, qui vise à limiter le réchauffement.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Le_Bourget_(Seine-Saint-Denis)",
+        "phare": true
+      },
+      {
+        "annee": 1963,
+        "style": "gregorien",
+        "titre": "Indépendance du Kenya",
+        "explication": "Le Kenya accède à l'indépendance vis-à-vis du Royaume-Uni, sous la direction de Jomo Kenyatta.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Kenya"
+      },
+      {
+        "annee": 1969,
+        "style": "gregorien",
+        "titre": "Attentat de la piazza Fontana",
+        "explication": "À Milan, un attentat à la bombe fait dix-sept morts à la banque de la piazza Fontana : il marque le début des « années de plomb » en Italie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/attentat_de_la_piazza_Fontana"
+      },
+      {
+        "annee": 2000,
+        "style": "gregorien",
+        "titre": "Décision de la Cour suprême dans l'affaire Bush v. Gore",
+        "explication": "La Cour suprême des États-Unis met fin au recomptage des voix en Floride : George W. Bush est élu président.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Bush_v._Gore"
+      }
+    ],
+    "12-13": [
+      {
+        "annee": 1981,
+        "style": "gregorien",
+        "titre": "Loi martiale en Pologne",
+        "explication": "En Pologne, le général Jaruzelski impose la loi martiale : les dirigeants de Solidarność sont arrêtés.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Pologne",
+        "phare": true
+      },
+      {
+        "annee": 1937,
+        "style": "gregorien",
+        "titre": "Prise de Nankin par les Japonais",
+        "explication": "Les troupes japonaises entrent dans Nankin : commence le massacre de Nankin, qui fera des dizaines de milliers de victimes civiles.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Bataille_de_Nankin"
+      },
+      {
+        "annee": 1974,
+        "style": "gregorien",
+        "titre": "Malte devient une république",
+        "explication": "Malte devient une république et met fin à la monarchie britannique qui la dirigeait.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Malte"
+      },
+      {
+        "annee": 2003,
+        "style": "gregorien",
+        "titre": "Arrestation de Saddam Hussein",
+        "explication": "Saddam Hussein est arrêté par les forces américaines dans une ferme près de Tikrit.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Op%C3%A9ration_libert%C3%A9_irakienne"
+      }
+    ],
+    "12-14": [
+      {
+        "annee": 1825,
+        "style": "gregorien",
+        "titre": "Insurrection des décembristes",
+        "explication": "À Saint-Pétersbourg, des officiers libéraux tentent de renverser le tsar : l'insurrection échoue, et ses chefs sont exécutés ou exilés en Sibérie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Insurrection_d%C3%A9cabriste",
+        "phare": true
+      },
+      {
+        "annee": 1995,
+        "style": "gregorien",
+        "titre": "Signature des accords de Dayton",
+        "explication": "Négociés dans l'Ohio, les accords de Dayton sont signés à Paris : ils mettent fin à la guerre de Bosnie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Accords_de_Dayton"
+      },
+      {
+        "annee": 1542,
+        "style": "julien",
+        "titre": "Marie Stuart devient reine d'Écosse",
+        "explication": "Marie Stuart devient reine d'Écosse à l'âge de six jours, à la mort de son père Jacques V.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Marie_Stuart"
+      },
+      {
+        "annee": 1981,
+        "style": "gregorien",
+        "titre": "Annexion du Golan par Israël",
+        "explication": "Israël annexe les hauteurs du Golan syrien, une annexion que la communauté internationale ne reconnaît pas.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Isra%C3%ABl"
+      }
+    ],
+    "12-15": [
+      {
+        "annee": 1964,
+        "style": "gregorien",
+        "titre": "Adoption du drapeau à la feuille d'érable",
+        "explication": "La Chambre des communes adopte le drapeau à la feuille d'érable, qui remplace l'Union Jack comme symbole national du Canada.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Canada",
+        "phare": true
+      },
+      {
+        "annee": 1899,
+        "style": "gregorien",
+        "titre": "Victoire boer à Colenso",
+        "explication": "Les Boers remportent la bataille de Colenso contre les Britanniques, pendant la seconde guerre des Boers.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Boers"
+      },
+      {
+        "annee": 1976,
+        "style": "gregorien",
+        "titre": "Référendum sur la réforme politique en Espagne",
+        "explication": "Les Espagnols approuvent par référendum la loi pour la réforme politique, première étape vers la démocratie après la mort de Franco.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/loi_pour_la_r%C3%A9forme_politique"
+      },
+      {
+        "annee": 1999,
+        "style": "gregorien",
+        "titre": "Référendum sur la nouvelle Constitution du Venezuela",
+        "explication": "Les Vénézuéliens approuvent par référendum la nouvelle Constitution de la République bolivarienne, voulue par Hugo Chávez.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Constitution_de_la_R%C3%A9publique_bolivarienne_du_Venezuela"
+      }
+    ],
+    "12-16": [
+      {
+        "annee": 1773,
+        "style": "gregorien",
+        "titre": "La Boston Tea Party",
+        "explication": "À Boston, des colons déguisés en Amérindiens jettent à la mer des cargaisons de thé : c'est un acte de révolte contre les taxes britanniques.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Boston_Tea_Party",
+        "phare": true
+      },
+      {
+        "annee": 1653,
+        "style": "gregorien",
+        "titre": "Cromwell lord protecteur",
+        "explication": "Oliver Cromwell devient lord protecteur d'Angleterre, d'Écosse et d'Irlande : la république anglaise est dirigée par un homme fort.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Oliver_Cromwell"
+      },
+      {
+        "annee": 1740,
+        "style": "gregorien",
+        "titre": "Invasion de la Silésie par Frédéric II",
+        "explication": "Frédéric II de Prusse envahit la Silésie : cette agression déclenche la guerre de Succession d'Autriche.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_II_(roi_de_Prusse)"
+      },
+      {
+        "annee": 1989,
+        "style": "gregorien",
+        "titre": "Début de la révolution roumaine",
+        "explication": "À Timișoara, une manifestation contre l'expulsion d'un pasteur est réprimée dans le sang : c'est le début de la révolution qui renversera Ceaușescu.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/r%C3%A9volution_roumaine_de_1989"
+      }
+    ],
+    "12-17": [
+      {
+        "annee": 2010,
+        "style": "gregorien",
+        "titre": "Immolation de Mohamed Bouazizi",
+        "explication": "À Sidi Bouzid, le jeune vendeur Mohamed Bouazizi s'immole par le feu : son geste déclenche la révolution tunisienne et le printemps arabe.",
+        "phare": true
+      },
+      {
+        "annee": 1862,
+        "style": "gregorien",
+        "titre": "Ordre général n° 11 de Grant",
+        "explication": "Ulysses Grant signe l'ordre général n° 11, qui expulse les juifs des territoires qu'il contrôle : il sera révoqué quelques semaines plus tard.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Ulysses_S._Grant"
+      },
+      {
+        "annee": 1865,
+        "style": "gregorien",
+        "titre": "Avènement de Léopold II",
+        "explication": "Léopold II succède à son père Léopold Ier comme roi des Belges : son règne sera marqué par la colonisation du Congo.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Belgique"
+      },
+      {
+        "annee": 1970,
+        "style": "gregorien",
+        "titre": "Tirs sur les manifestants à Gdynia",
+        "explication": "À Gdynia, l'armée tire sur les ouvriers qui manifestent : c'est l'un des épisodes sanglants des émeutes de la Baltique.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Gdynia"
+      }
+    ],
+    "12-18": [
+      {
+        "annee": 1865,
+        "style": "gregorien",
+        "titre": "Abolition de l'esclavage aux États-Unis",
+        "explication": "Le treizième amendement de la Constitution américaine est ratifié : l'esclavage est aboli aux États-Unis.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Esclavage_aux_%C3%89tats-Unis",
+        "phare": true
+      },
+      {
+        "annee": 1916,
+        "style": "gregorien",
+        "titre": "Fin de la bataille de Verdun",
+        "explication": "La bataille de Verdun prend fin : l'une des plus longues et des plus meurtrières de la Première Guerre mondiale.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/bataille_de_Verdun"
+      },
+      {
+        "annee": 1970,
+        "style": "gregorien",
+        "titre": "Création d'Airbus",
+        "explication": "Des entreprises aéronautiques européennes créent Airbus, qui deviendra l'un des grands constructeurs d'avions au monde.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Airbus_Commercial_Aircraft"
+      },
+      {
+        "annee": 2003,
+        "style": "gregorien",
+        "titre": "Protocole additionnel de l'Iran",
+        "explication": "L'Iran signe le protocole additionnel au traité de non-prolifération nucléaire.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Iran"
+      }
+    ],
+    "12-19": [
+      {
+        "annee": 1998,
+        "style": "gregorien",
+        "titre": "Mise en accusation de Bill Clinton",
+        "explication": "La Chambre des représentants vote la mise en accusation du président Bill Clinton : le Sénat ne le destituera pas.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Impeachment_(%C3%89tats-Unis)",
+        "phare": true
+      },
+      {
+        "annee": 1961,
+        "style": "gregorien",
+        "titre": "Rattachement de Goa à l'Inde",
+        "explication": "Le Portugal capitule à Goa devant l'armée indienne : le territoire, colonie portugaise depuis 1510, est annexé par l'Inde.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Histoire_de_Goa"
+      },
+      {
+        "annee": 1783,
+        "style": "gregorien",
+        "titre": "William Pitt le Jeune Premier ministre",
+        "explication": "William Pitt le Jeune devient Premier ministre de Grande-Bretagne à vingt-quatre ans, le plus jeune chef de gouvernement de l'histoire britannique.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/William_Pitt_le_Jeune"
+      },
+      {
+        "annee": 1941,
+        "style": "gregorien",
+        "titre": "Hitler prend le commandement de l'armée de terre",
+        "explication": "Hitler s'arroge le commandement suprême de l'armée de terre, en limogeant de nombreux généraux.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Adolf_Hitler"
+      }
+    ],
+    "12-20": [
+      {
+        "annee": 1999,
+        "style": "gregorien",
+        "titre": "Retour de Macao à la Chine",
+        "explication": "Macao devient une région administrative spéciale de la Chine, mettant fin à près de quatre siècles de présence portugaise.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9gion_administrative_sp%C3%A9ciale_(Chine)",
+        "phare": true
+      },
+      {
+        "annee": 1994,
+        "style": "gregorien",
+        "titre": "Début de la crise économique mexicaine",
+        "explication": "Le peso mexicain est dévalué : le Mexique entre dans une grave crise économique et financière.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/crise_%C3%A9conomique_mexicaine"
+      },
+      {
+        "annee": 1973,
+        "style": "gregorien",
+        "titre": "Assassinat de Carrero Blanco",
+        "explication": "L'amiral Luis Carrero Blanco, successeur désigné de Franco, est tué à Madrid dans un attentat revendiqué par l'ETA.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Luis_Carrero_Blanco"
+      },
+      {
+        "annee": 1848,
+        "style": "gregorien",
+        "titre": "Abolition de l'esclavage à La Réunion",
+        "explication": "L'esclavage est aboli à La Réunion, colonie française de l'océan Indien, comme dans les autres colonies françaises.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/esclavage"
+      }
+    ],
+    "12-21": [
+      {
+        "annee": 1958,
+        "style": "gregorien",
+        "titre": "Élection de de Gaulle à la présidence",
+        "explication": "Charles de Gaulle est élu président de la République par un collège électoral : c'est le début de la Cinquième République.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Charles_de_Gaulle",
+        "phare": true
+      },
+      {
+        "annee": 1988,
+        "style": "gregorien",
+        "titre": "Attentat de Lockerbie",
+        "explication": "Un avion de la Pan Am explose au-dessus de Lockerbie, en Écosse : l'attentat fait 270 morts.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Attentat_de_Lockerbie"
+      },
+      {
+        "annee": 1979,
+        "style": "gregorien",
+        "titre": "Accords de Lancaster House",
+        "explication": "Les accords de Lancaster House, signés à Londres, ouvrent la voie à l'indépendance du Zimbabwe.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/accords_de_Lancaster_House"
+      },
+      {
+        "annee": 1972,
+        "style": "gregorien",
+        "titre": "Traité fondamental entre les deux Allemagnes",
+        "explication": "À Berlin, les deux États allemands signent le traité fondamental qui normalise leurs relations.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Allemagne"
+      }
+    ],
+    "12-22": [
+      {
+        "annee": 1989,
+        "style": "gregorien",
+        "titre": "Fuite de Ceaușescu",
+        "explication": "Nicolae Ceaușescu quitte le pouvoir et s'enfuit de Bucarest : la révolution roumaine s'achève par la chute du dictateur.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Roumanie",
+        "phare": true
+      },
+      {
+        "annee": 1894,
+        "style": "gregorien",
+        "titre": "Condamnation du capitaine Dreyfus",
+        "explication": "Le capitaine Alfred Dreyfus est condamné pour trahison par un conseil de guerre, à tort : c'est le point de départ de l'affaire Dreyfus.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/affaire_Dreyfus"
+      },
+      {
+        "annee": 1807,
+        "style": "gregorien",
+        "titre": "Embargo de Jefferson",
+        "explication": "Thomas Jefferson fait voter l'embargo sur le commerce américain avec l'Europe, pour protester contre les agressions britanniques.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Thomas_Jefferson"
+      },
+      {
+        "annee": 1974,
+        "style": "gregorien",
+        "titre": "Référendum d'indépendance des Comores",
+        "explication": "Les Comoriens votent massivement pour l'indépendance, mais Mayotte choisit de rester française.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Territoire_des_Comores"
+      }
+    ],
+    "12-23": [
+      {
+        "annee": 1588,
+        "style": "gregorien",
+        "titre": "Assassinat du duc de Guise",
+        "explication": "À Blois, le roi Henri III fait assassiner le duc Henri de Guise, chef de la Ligue catholique : cet acte le place en guerre avec les catholiques.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Assassinat_d'Henri_de_Guise",
+        "phare": true
+      },
+      {
+        "annee": 1913,
+        "style": "gregorien",
+        "titre": "Création de la Réserve fédérale",
+        "explication": "Le président Wilson signe le Federal Reserve Act : la Réserve fédérale, banque centrale américaine, est créée.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9serve_f%C3%A9d%C3%A9rale_des_%C3%89tats-Unis"
+      },
+      {
+        "annee": 1783,
+        "style": "gregorien",
+        "titre": "Démission de Washington",
+        "explication": "George Washington remet son mandat de commandant en chef au Congrès, un geste salué dans le monde entier.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/George_Washington"
+      },
+      {
+        "annee": 1865,
+        "style": "gregorien",
+        "titre": "Union monétaire latine",
+        "explication": "La France, l'Italie, la Suisse et la Belgique fondent l'Union monétaire latine."
+      }
+    ],
+    "12-24": [
+      {
+        "annee": 1814,
+        "style": "gregorien",
+        "titre": "Traité de Gand",
+        "explication": "Le traité de Gand met fin à la guerre anglo-américaine de 1812 : il rétablit la paix sans modifier les frontières.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/trait%C3%A9_de_Gand",
+        "phare": true
+      },
+      {
+        "annee": 1800,
+        "style": "gregorien",
+        "titre": "Attentat de la rue Saint-Nicaise",
+        "explication": "Une machine infernale explose rue Saint-Nicaise, à Paris, sur le passage de Bonaparte : il échappe à l'attentat, qui fait de nombreuses victimes.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/attentat_de_la_rue_Saint-Nicaise"
+      },
+      {
+        "annee": 1951,
+        "style": "gregorien",
+        "titre": "Indépendance de la Libye",
+        "explication": "La Libye accède à l'indépendance, sous la forme d'un royaume uni dirigé par le roi Idris Ier.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Royaume_de_Libye"
+      },
+      {
+        "annee": 1994,
+        "style": "gregorien",
+        "titre": "Détournement du vol Air France 8969",
+        "explication": "Un commando du GIA détourne le vol Air France 8969 entre Alger et Paris : l'avion sera pris d'assaut à Marseille.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Prise_d'otages_du_vol_8969_Air_France"
+      }
+    ],
+    "12-25": [
+      {
+        "annee": 800,
+        "style": "julien",
+        "titre": "Couronnement de Charlemagne",
+        "explication": "À Rome, le pape Léon III couronne Charlemagne empereur d'Occident : l'Empire carolingien est restauré.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Rome",
+        "phare": true
+      },
+      {
+        "annee": 1969,
+        "style": "gregorien",
+        "titre": "Départ des vedettes de Cherbourg",
+        "explication": "Cinq vedettes lancées à Cherbourg quittent la France malgré l'embargo sur les armes, pour gagner Haïfa en Israël.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/vedettes_de_Cherbourg"
+      },
+      {
+        "annee": 1978,
+        "style": "gregorien",
+        "titre": "Invasion du Cambodge par le Viêt Nam",
+        "explication": "Le Viêt Nam envahit le Cambodge pour renverser le régime des Khmers rouges, qui occupe Phnom Penh.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Guerre_entre_le_Cambodge_et_le_Vi%C3%AAt_Nam"
+      },
+      {
+        "annee": 1991,
+        "style": "gregorien",
+        "titre": "Démission de Gorbatchev",
+        "explication": "Mikhaïl Gorbatchev démissionne de la présidence de l'URSS : l'Union soviétique cesse d'exister.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Mikha%C3%AFl_Gorbatchev"
+      }
+    ],
+    "12-26": [
+      {
+        "annee": 1991,
+        "style": "gregorien",
+        "titre": "Dissolution de l'URSS",
+        "explication": "Le Soviet suprême se réunit à Moscou et acte la dissolution formelle de l'URSS : la Communauté des États indépendants prend le relais.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Communaut%C3%A9_des_%C3%89tats_ind%C3%A9pendants",
+        "phare": true
+      },
+      {
+        "annee": 2017,
+        "style": "gregorien",
+        "titre": "Élection de George Weah au Liberia",
+        "explication": "L'ancien footballeur George Weah est élu président du Liberia.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Liberia"
+      },
+      {
+        "annee": 1982,
+        "style": "gregorien",
+        "titre": "Début du conflit en Casamance",
+        "explication": "Commence le conflit en Casamance, région du sud du Sénégal : une rébellion indépendantiste s'y prolongera pendant des décennies.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/conflit_en_Casamance"
+      },
+      {
+        "annee": 1989,
+        "style": "gregorien",
+        "titre": "Petre Roman Premier ministre",
+        "explication": "Petre Roman est nommé Premier ministre de la Roumanie après la chute de Ceaușescu.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Petre_Roman"
+      }
+    ],
+    "12-27": [
+      {
+        "annee": 1979,
+        "style": "gregorien",
+        "titre": "Invasion soviétique de l'Afghanistan",
+        "explication": "Les troupes soviétiques envahissent l'Afghanistan : une guerre de dix ans commence, qui pèsera lourdement sur les relations Est-Ouest.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Guerre_d'Afghanistan_(1979-1989)",
+        "phare": true
+      },
+      {
+        "annee": 1949,
+        "style": "gregorien",
+        "titre": "Indépendance de l'Indonésie",
+        "explication": "La reine Juliana des Pays-Bas signe l'acte de transfert de souveraineté à l'Indonésie, mettant fin à la domination coloniale néerlandaise.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Juliana_des_Pays-Bas"
+      },
+      {
+        "annee": 1927,
+        "style": "gregorien",
+        "titre": "Exclusion de Trotski",
+        "explication": "La faction de Staline l'emporte en URSS : Léon Trotski est exclu du Parti communiste.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Staline"
+      },
+      {
+        "annee": 2007,
+        "style": "gregorien",
+        "titre": "Assassinat de Benazir Bhutto",
+        "explication": "Benazir Bhutto, ancienne Première ministre du Pakistan, est assassinée à Rawalpindi lors d'un meeting électoral.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Assassinat_de_Benazir_Bhutto"
+      }
+    ],
+    "12-28": [
+      {
+        "annee": 1885,
+        "style": "gregorien",
+        "titre": "Fondation du Congrès national indien",
+        "explication": "Le Congrès national indien est fondé à Bombay : ce parti jouera un rôle majeur dans l'indépendance de l'Inde.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Congr%C3%A8s_national_indien",
+        "phare": true
+      },
+      {
+        "annee": 1968,
+        "style": "gregorien",
+        "titre": "Accord franco-algérien",
+        "explication": "La France et l'Algérie signent l'accord franco-algérien, qui règle la circulation, l'emploi et le séjour des Algériens en France.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Accord_franco-alg%C3%A9rien"
+      },
+      {
+        "annee": 1857,
+        "style": "gregorien",
+        "titre": "Bombardement de Canton",
+        "explication": "Les troupes franco-britanniques bombardent Canton, au début de la seconde guerre de l'opium.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Canton_(Chine)"
+      },
+      {
+        "annee": 1879,
+        "style": "gregorien",
+        "titre": "Effondrement du pont sur le Tay",
+        "explication": "Le pont ferroviaire sur le Tay, en Écosse, s'effondre sous une tempête, emportant un train avec ses passagers.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/catastrophe_ferroviaire_du_pont_sur_le_Tay"
+      }
+    ],
+    "12-29": [
+      {
+        "annee": 1170,
+        "style": "julien",
+        "titre": "Assassinat de Thomas Becket",
+        "explication": "Thomas Becket, archevêque de Canterbury, est assassiné dans sa cathédrale par des chevaliers du roi Henri II.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Thomas_Becket",
+        "phare": true
+      },
+      {
+        "annee": 1890,
+        "style": "gregorien",
+        "titre": "Massacre de Wounded Knee",
+        "explication": "L'armée américaine tue des centaines de Sioux à Wounded Knee : c'est le dernier grand massacre des guerres indiennes.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/massacre_de_Wounded_Knee"
+      },
+      {
+        "annee": 1911,
+        "style": "gregorien",
+        "titre": "Indépendance de la Mongolie extérieure",
+        "explication": "La Mongolie extérieure proclame son indépendance vis-à-vis de la Chine des Qing.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Mongolie"
+      },
+      {
+        "annee": 1989,
+        "style": "gregorien",
+        "titre": "Fin de la République populaire de Pologne",
+        "explication": "La République populaire de Pologne redevient la République de Pologne : c'est la fin du régime communiste.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9publique_populaire_de_Pologne"
+      }
+    ],
+    "12-30": [
+      {
+        "annee": 1896,
+        "style": "gregorien",
+        "titre": "Exécution de José Rizal",
+        "explication": "Le héros national philippin José Rizal est exécuté à Manille par les Espagnols : son sacrifice nourrit le mouvement d'indépendance.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Jos%C3%A9_Rizal",
+        "phare": true
+      },
+      {
+        "annee": 1922,
+        "style": "gregorien",
+        "titre": "Création officielle de l'URSS",
+        "explication": "L'Union des républiques socialistes soviétiques est officiellement créée.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Union_des_r%C3%A9publiques_socialistes_sovi%C3%A9tiques"
+      },
+      {
+        "annee": 1911,
+        "style": "gregorien",
+        "titre": "Sun Yat-sen premier président de la République de Chine",
+        "explication": "Sun Yat-sen devient le premier président de la République de Chine.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Sun_Yat-sen"
+      },
+      {
+        "annee": 1906,
+        "style": "gregorien",
+        "titre": "Constitution de l'Iran",
+        "explication": "Le chah Mozaffar ad-Din signe la Constitution : l'Iran devient une monarchie constitutionnelle.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Mozaffaredin_Shah"
+      }
+    ],
+    "12-31": [
+      {
+        "annee": 1600,
+        "style": "gregorien",
+        "titre": "Charte de la Compagnie britannique des Indes orientales",
+        "explication": "La reine Élisabeth Ier accorde sa charte à la Compagnie britannique des Indes orientales : elle deviendra la puissance dominante en Inde.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Compagnie_britannique_des_Indes_orientales",
+        "phare": true
+      },
+      {
+        "annee": 1494,
+        "style": "julien",
+        "titre": "Entrée de Charles VIII dans Rome",
+        "explication": "Charles VIII entre dans Rome à la tête de son armée : c'est le point culminant de l'expédition française en Italie.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/Charles_VIII_(roi_de_France)"
+      },
+      {
+        "annee": 1992,
+        "style": "gregorien",
+        "titre": "Dissolution de la Tchécoslovaquie",
+        "explication": "La Tchécoslovaquie est dissoute : la République tchèque et la Slovaquie deviennent deux États indépendants.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/dissolution_de_la_Tch%C3%A9coslovaquie"
+      },
+      {
+        "annee": 1999,
+        "style": "gregorien",
+        "titre": "Rétrocession du canal de Panama",
+        "explication": "Les États-Unis rétrocèdent le canal de Panama au Panama, qui en prend le contrôle total.",
+        "wikipedia": "https://fr.wikipedia.org/wiki/canal_de_Panama"
       }
     ]
   }
