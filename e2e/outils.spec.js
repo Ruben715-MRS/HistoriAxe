@@ -27,14 +27,14 @@ async function ouvrir(page, texte) {
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(22);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(23);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
     await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(8);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(9);
     // L'ordre : les personnes, les lieux, les mesures, les offrandes (du concret), puis trois sections purement littéraires : les textes, le dictionnaire, la guématria (le dictionnaire avant la guématria, vers laquelle il renvoie).
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Textes de référence', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria']);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Textes de référence', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria']);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
@@ -543,6 +543,42 @@ test('généalogie biblique : un arbre, hommes en bleu et femmes en rose, bascul
     // Tsippora, mariée à Moïse, porte le nom de son mari dans sa carte (encadré bleu).
     await expect(page.locator('#gen-stage .gen-card[data-id="tsippora"] .gen-spouse.is-man')).toContainText('Moïse');
     await page.locator('#screen-tool-genealogy .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
+    expect(errors).toEqual([]);
+});
+
+test('chaîne de transmission (Pirké Avot) : de Moïse à Rabbi Yehouda HaNasi, chaîne mise en valeur, fiche, bascule français / hébreu', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(String(e)));
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Chaîne de transmission' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
+    expect(await page.locator('#screen-tool-transmission').innerText()).not.toContain('tools.');
+    await expect(page.locator('#tr-stage .tr-card')).toHaveCount(await page.evaluate(() => TransmissionCore.SAGES.length));
+    await expect(page.locator('#tr-stage .tr-card[data-id="moche"] .tr-name')).toHaveText('Moïse');
+    // Une recherche mène à un maître : sa chaîne jusqu'à Moïse est en valeur, les autres cartes s'estompent, sa fiche s'ouvre.
+    await page.locator('#tr-search').fill('meir');
+    await page.locator('#tr-results .gen-result').first().click();
+    await expect(page.locator('#tr-stage .tr-card.is-focus .tr-name')).toHaveText('Rabbi Meïr');
+    await expect(page.locator('#tr-stage .tr-card[data-id="moche"]')).toHaveClass(/is-chain/);
+    await expect(page.locator('#tr-stage .tr-card[data-id="ben_zoma"]')).toHaveClass(/is-dim/);
+    await expect(page.locator('#tr-info')).toContainText('Rabbi Akiva');
+    await expect(page.locator('#tr-info')).toContainText('Elisha ben Abouya (second maître)');
+    await expect(page.locator('#tr-info')).toContainText('Yévamot 62b');
+    // Un bouton de la fiche mène au maître cité.
+    await page.locator('#tr-info .lex-chip', { hasText: 'Rabbi Akiva' }).click();
+    await expect(page.locator('#tr-stage .tr-card.is-focus .tr-name')).toHaveText('Rabbi Akiva');
+    // « א » : noms en hébreu.
+    await page.locator('#tr-lang-he').click();
+    await expect(page.locator('#tr-stage .tr-card[data-id="moche"] .tr-name')).toHaveText('משה');
+    await page.locator('#tr-lang-fr').click();
+    // Le bouton de la fiche ouvre le dictionnaire araméen sur ce sage, et « Retour » revient à la carte.
+    await page.locator('#tr-info .btn', { hasText: 'Fiche du dictionnaire' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-gemara');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('רַבִּי עֲקִיבָא');
+    await page.locator('#screen-tool-gemara .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
+    await page.locator('#screen-tool-transmission .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
     expect(errors).toEqual([]);
 });

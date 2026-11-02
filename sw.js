@@ -197,6 +197,8 @@ const APP_SHELL_FILES = [
     './assets/onthisday/fr.json',
     './js/genealogyCore.js',
     './js/app/genealogy.js',
+    './js/transmissionCore.js',
+    './js/app/transmission.js',
     './js/stateLeadersData.js',
     './js/stateLeadersGouvernements.js',
     './js/stateLeadersVices.js',

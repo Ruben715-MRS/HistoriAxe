@@ -1,0 +1,100 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const T = require('../js/transmissionCore.js');
+const GemaraData = require('../js/gemaraData.js');
+
+test('transmission : identifiants uniques, liens entre maîtres qui existent, noms français et hébreux', () => {
+    const ids = T.SAGES.map(p => p.id);
+    assert.strictEqual(new Set(ids).size, ids.length);
+    T.SAGES.forEach(p => {
+        assert.ok(p.fr && p.he && /[א-ת]/.test(p.he), p.id);
+        assert.ok(['sinai', 'zougot', 'tannaim'].includes(p.grp), p.id);
+        assert.ok(Number.isInteger(p.row) && p.row >= 0, p.id);
+    });
+    const seen = new Set();
+    T.EDGES.forEach(e => {
+        assert.ok(T.byId(e.from), 'maître inconnu : ' + e.from);
+        assert.ok(T.byId(e.to), 'élève inconnu : ' + e.to);
+        assert.ok(['maitre', 'second', 'pere', 'famille'].includes(e.kind), e.from + '>' + e.to);
+        assert.ok(e.src, 'source manquante : ' + e.from + '>' + e.to);
+        const k = e.from + '>' + e.to;
+        assert.ok(!seen.has(k), 'lien en double : ' + k);
+        seen.add(k);
+    });
+});
+
+test('transmission : un élève est toujours rangé plus bas que ses maîtres (graphe sans cycle)', () => {
+    T.EDGES.forEach(e => assert.ok(T.byId(e.to).row > T.byId(e.from).row, e.from + ' → ' + e.to));
+});
+
+test('transmission : les maîtres de la chaîne principale remontent tous à Moïse', () => {
+    ['josue', 'anciens', 'prophetes', 'grande_assemblee', 'chimon_tsadik', 'antigonos', 'hillel', 'chammai', 'yohanan_zakkai', 'akiva', 'meir', 'yehouda_nassi', 'gamliel3'].forEach(id => {
+        assert.ok(T.mastersOf(id).length > 0, id + ' sans maître');
+        assert.ok(T.ancestorsOf(id).includes('moche'), id + ' non relié à Moïse');
+    });
+    // Les autres maîtres d'Avot restent sans lien tant qu'aucune source ne nomme leur maître (ils sont rangés par époque) : pas de lien inventé.
+    const unlinked = T.SAGES.filter(p => p.id !== 'moche' && !T.ancestorsOf(p.id).includes('moche')).map(p => p.id);
+    ['akavya', 'tarfon', 'elazar_azarya', 'elazar_modai', 'hanania_teradion', 'halafta', 'yohanan_berokah', 'elisha_abouya', 'elazar_hisma'].forEach(id => assert.ok(unlinked.includes(id), id));
+});
+
+test('transmission : la chaîne de Pirké Avot 1:1 à 2:8, dans l\'ordre', () => {
+    const chain = T.chainTo('yohanan_zakkai');
+    ['hillel', 'chammai', 'chemaya', 'avtalyon', 'chimon_chetah', 'yehouda_tabai', 'nittai', 'yehoshoua_perahia', 'yossi_yoezer', 'yossi_yohanan',
+        'antigonos', 'chimon_tsadik', 'grande_assemblee', 'prophetes', 'anciens', 'josue', 'moche'].forEach(id => assert.ok(chain.ids.includes(id), id));
+    assert.strictEqual(chain.ids[0], 'yohanan_zakkai');
+    assert.strictEqual(T.studentsOf('yohanan_zakkai').length, 5);
+});
+
+test('transmission : plusieurs maîtres pour un élève, plusieurs élèves pour un maître', () => {
+    assert.deepStrictEqual(T.mastersOf('meir').map(e => e.from).sort(), ['akiva', 'elisha_abouya']);
+    assert.strictEqual(T.studentsOf('akiva').length, 6); // les cinq de Yévamot 62b, et Ben Azzaï
+    assert.strictEqual(T.mastersOf('hillel').length, 2);
+});
+
+test('transmission : Nassi et Av Beth Din des paires (Haguiga 2:2) : le premier nommé est Nassi, le second Av Beth Din', () => {
+    [['yossi_yoezer', 'yossi_yohanan'], ['yehoshoua_perahia', 'nittai'], ['yehouda_tabai', 'chimon_chetah'], ['chemaya', 'avtalyon'], ['hillel', 'chammai']].forEach(pair => {
+        assert.strictEqual(T.byId(pair[0]).role, 'nassi', pair[0]);
+        assert.strictEqual(T.byId(pair[1]).role, 'avbeitdin', pair[1]);
+        assert.strictEqual(T.byId(pair[0]).row, T.byId(pair[1]).row);
+    });
+});
+
+test('transmission : chaque fiche du dictionnaire araméen citée existe', () => {
+    const names = new Set(GemaraData.SAGES.map(s => s[2]));
+    T.SAGES.filter(p => p.dict).forEach(p => assert.ok(names.has(p.dict), p.id + ' : fiche « ' + p.dict + ' » introuvable'));
+});
+
+test('transmission : les maîtres et élèves du dictionnaire araméen sont d\'accord avec la carte', () => {
+    // Pour deux maîtres que les deux sources connaissent, le dictionnaire ne doit pas dire l'inverse de la carte.
+    const byDict = {};
+    T.SAGES.filter(p => p.dict).forEach(p => { byDict[p.dict] = p.id; });
+    GemaraData.SAGES.forEach(s => {
+        const id = byDict[s[2]];
+        if (!id) return;
+        s[6].forEach(m => {
+            if (!byDict[m]) return;
+            assert.ok(T.mastersOf(id).some(e => e.from === byDict[m]), s[2] + ' a pour maître ' + m + ' dans le dictionnaire, pas sur la carte');
+        });
+    });
+});
+
+test('transmission : la recherche trouve en français (sans accents ni apostrophes) et en hébreu', () => {
+    assert.strictEqual(T.search('akiva')[0].id, 'akiva');
+    assert.ok(T.search('nittai').some(p => p.id === 'nittai'));
+    assert.ok(T.search('הלל').some(p => p.id === 'hillel'));
+    assert.deepStrictEqual(T.search(''), []);
+});
+
+test('transmission : la mise en page ne fait jamais se chevaucher deux cartes d\'une même ligne', () => {
+    const L = T.layout({ cardWidth: 100, gap: 10, rowGap: 20, rowHeight: () => 50 });
+    assert.strictEqual(Object.keys(L.nodes).length, T.SAGES.length);
+    const byRow = {};
+    Object.keys(L.nodes).forEach(id => { (byRow[L.nodes[id].row] = byRow[L.nodes[id].row] || []).push(L.nodes[id]); });
+    Object.keys(byRow).forEach(r => {
+        const line = byRow[r].sort((a, b) => a.left - b.left);
+        for (let i = 1; i < line.length; i++) assert.ok(line[i].left >= line[i - 1].left + 100 + 10 - 0.001);
+        line.forEach(n => assert.ok(n.left >= -0.001 && n.left + 100 <= L.width + 0.001));
+    });
+    // Moïse est tout en haut.
+    assert.strictEqual(L.nodes.moche.top, 0);
+});
