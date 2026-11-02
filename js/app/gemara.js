@@ -14,6 +14,8 @@ let gemaraTab = 'words';
 let gemaraTier = 'all';
 let gemaraCat = 'all';
 let gemaraLast = null;
+// Le filtre de catégorie est replié derrière un bouton (il compte une quinzaine de choix) ; il se déplie, et se referme dès qu'on en choisit un.
+let gemaraCatsOpen = false;
 // Les cartes maîtrisées au jeu « Mots de la Guémara » (identifiants « w:… », « a:… », « s:… »), relevées une fois par affichage : leur fiche porte une marque.
 let gemaraMastered = null;
 
@@ -22,6 +24,7 @@ function toolGemaraInit() {
     gemaraTab = 'words';
     gemaraTier = 'all';
     gemaraCat = 'all';
+    gemaraCatsOpen = false;
     toolGemaraTierHelp(false);
     toolGemaraUpdate();
 }
@@ -31,6 +34,7 @@ function toolGemaraTab(tab) {
     gemaraTab = tab === 'abbr' || tab === 'sages' ? tab : 'words';
     gemaraTier = 'all';
     gemaraCat = 'all';
+    gemaraCatsOpen = false;
     toolEl('tool-gemara-input').value = '';
     toolGemaraUpdate();
     const screen = toolEl('screen-tool-gemara');
@@ -88,7 +92,51 @@ function toolGemaraTierPick(tier) {
 
 function toolGemaraCatPick(cat) {
     gemaraCat = cat;
+    gemaraCatsOpen = false;
     toolGemaraUpdate();
+}
+
+// Déplie ou replie le filtre de catégorie (sans recalculer les résultats).
+function toolGemaraCatsToggle() {
+    gemaraCatsOpen = !gemaraCatsOpen;
+    toolEl('tool-gemara-cats').classList.toggle('hidden', !gemaraCatsOpen);
+    toolEl('tool-gemara-cats-btn').setAttribute('aria-expanded', gemaraCatsOpen ? 'true' : 'false');
+}
+
+// Le filtre de catégorie : « Toutes », puis les valeurs par groupes (un titre par groupe, ou aucun). Un second clic sur la valeur active revient à « Toutes ».
+// Le bouton qui le replie rappelle la valeur choisie (« Catégorie · Chabbat »). `labelOf('all')` donne « Toutes ».
+function gemaraCatsRender(groups, labelOf) {
+    const holder = toolEl('tool-gemara-cats');
+    toolClear(holder);
+    const chip = value => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-history-chip';
+        btn.id = 'tool-gemara-cat-' + value;
+        btn.setAttribute('aria-pressed', value === gemaraCat ? 'true' : 'false');
+        btn.textContent = labelOf(value);
+        btn.onclick = () => toolGemaraCatPick(value === gemaraCat ? 'all' : value);
+        return btn;
+    };
+    const row = values => {
+        const div = document.createElement('div');
+        div.className = 'tool-history-chips';
+        values.forEach(v => div.appendChild(chip(v)));
+        return div;
+    };
+    holder.appendChild(row(['all']));
+    groups.forEach(group => {
+        if (group.title) {
+            const title = document.createElement('p');
+            title.className = 'tool-small gemara-cats-title';
+            title.textContent = group.title;
+            holder.appendChild(title);
+        }
+        holder.appendChild(row(group.values));
+    });
+    toolEl('tool-gemara-cats-current').textContent = labelOf(gemaraCat);
+    holder.classList.toggle('hidden', !gemaraCatsOpen);
+    toolEl('tool-gemara-cats-btn').setAttribute('aria-expanded', gemaraCatsOpen ? 'true' : 'false');
 }
 
 // Le bouton « ? » : déplie ou replie l'explication des paliers.
@@ -264,6 +312,7 @@ function gemaraAbbrCard(abbr) {
             gemaraTab = 'words';
             gemaraTier = 'all';
             gemaraCat = 'all';
+            gemaraCatsOpen = false;
             toolGemaraSearch(word.he);
         };
         foot.appendChild(btn);
@@ -360,6 +409,7 @@ function toolGemaraShow(tab, text) {
     gemaraTab = tab === 'abbr' || tab === 'sages' ? tab : 'words';
     gemaraTier = 'all';
     gemaraCat = 'all';
+    gemaraCatsOpen = false;
     toolGemaraSearch(text);
 }
 
@@ -404,7 +454,7 @@ function toolGemaraRender() {
     toolEl('tool-gemara-cats-label').textContent = t(sages ? 'tools.gemara_sage_group_label' : 'tools.gemara_cat_label');
     toolEl('tool-gemara-tier-block').classList.toggle('hidden', abbr || sages);
     if (sages) {
-        gemaraChips('tool-gemara-cats', GemaraCore.SAGE_GROUPS, gemaraCat, v => t(v === 'all' ? 'tools.gemara_cat_all' : 'tools.gemara_grp_' + v), toolGemaraCatPick, 'tool-gemara-cat-');
+        gemaraCatsRender([{ values: GemaraCore.SAGE_GROUPS }], v => t(v === 'all' ? 'tools.gemara_cat_all' : 'tools.gemara_grp_' + v));
         if (found.kind === 'all' && gemaraCat === 'all') msg.textContent = t('tools.gemara_sage_all', { n: found.results.length });
         else if (!found.results.length) msg.textContent = t('tools.gemara_sage_none');
         else msg.textContent = t(found.results.length === 1 ? 'tools.gemara_sage_count_one' : 'tools.gemara_sage_count', { n: found.results.length });
@@ -412,7 +462,7 @@ function toolGemaraRender() {
         return;
     }
     if (abbr) {
-        gemaraChips('tool-gemara-cats', GemaraCore.ABBR_CATEGORIES, gemaraCat, v => t(v === 'all' ? 'tools.gemara_cat_all' : 'tools.gemara_abbr_cat_' + v), toolGemaraCatPick, 'tool-gemara-cat-');
+        gemaraCatsRender([{ values: GemaraCore.ABBR_CATEGORIES }], v => t(v === 'all' ? 'tools.gemara_cat_all' : 'tools.gemara_abbr_cat_' + v));
         if (found.kind === 'all' && gemaraCat === 'all') msg.textContent = t('tools.gemara_abbr_all', { n: found.results.length });
         else if (!found.results.length) msg.textContent = t('tools.gemara_abbr_none');
         else msg.textContent = t(found.results.length === 1 ? 'tools.gemara_abbr_count_one' : 'tools.gemara_abbr_count', { n: found.results.length });
@@ -422,7 +472,10 @@ function toolGemaraRender() {
     // Un palier sans mot (« spécialisé », pour l'instant) n'a pas de bouton : il ne mènerait qu'à une liste vide.
     const tiers = GemaraCore.TIERS.filter(tier => GemaraCore.filter(GemaraCore.ENTRIES, { tier: tier }).length > 0);
     gemaraChips('tool-gemara-tiers', tiers, gemaraTier, v => t(v === 'all' ? 'tools.gemara_tier_all' : 'tools.gemara_tier_' + v), toolGemaraTierPick, 'tool-gemara-tier-');
-    gemaraChips('tool-gemara-cats', GemaraCore.CATEGORIES, gemaraCat, v => t(v === 'all' ? 'tools.gemara_cat_all' : 'tools.gemara_cat_' + v), toolGemaraCatPick, 'tool-gemara-cat-');
+    gemaraCatsRender([
+        { title: t('tools.gemara_cat_group_function'), values: GemaraCore.FUNCTION_CATEGORIES },
+        { title: t('tools.gemara_cat_group_treatise'), values: GemaraCore.TREATISE_CATEGORIES }
+    ], v => t(v === 'all' ? 'tools.gemara_cat_all' : 'tools.gemara_cat_' + v));
     if (found.kind === 'root') {
         msg.textContent = t('tools.gemara_family', { root: '⁨' + found.root + '⁩', n: found.family.length });
     } else if (found.kind === 'all' && gemaraTier === 'all' && gemaraCat === 'all') {

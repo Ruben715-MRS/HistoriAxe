@@ -424,3 +424,15 @@ test('un sigle tapé exactement est reconnu, même quand des mots commencent par
     assert.ok(G.search('קו').results.length > 0, 'des mots commencent par קו');
     assert.ok(!G.search('קו').results.some(e => e.key === 'קו'), 'mais aucun ne s\'écrit קו');
 });
+
+test('les catégories se rangent en deux groupes : par fonction et par traité, sans rien perdre ni compter deux fois', () => {
+    assert.ok(G.TREATISE_CATEGORIES.length >= 6);
+    G.TREATISE_CATEGORIES.forEach(c => assert.ok(G.CATEGORIES.includes(c), c + ' est une catégorie'));
+    G.TREATISE_CATEGORIES.forEach(c => assert.ok(!G.FUNCTION_CATEGORIES.includes(c), c + ' n\'est pas aussi « par fonction »'));
+    assert.deepEqual(G.FUNCTION_CATEGORIES.concat(G.TREATISE_CATEGORIES).sort(), G.CATEGORIES.slice().sort(), 'à elles deux, toutes les catégories');
+    // Les catégories qui servent partout restent « par fonction » ; chaque traité a la sienne.
+    ['question', 'reponse', 'connecteur', 'source', 'raisonnement', 'droit', 'verbe', 'monde', 'quotidien'].forEach(c => assert.ok(G.FUNCTION_CATEGORIES.includes(c), c));
+    ['priere', 'chabbat', 'pessah', 'metsia', 'sanhedrin', 'batra', 'guittin'].forEach(c => assert.ok(G.TREATISE_CATEGORIES.includes(c), c));
+    // Un mot de traité est de palier 3, ou de palier 1 ou 2 quand il sert partout : chaque catégorie de traité a des mots spécialisés.
+    G.TREATISE_CATEGORIES.forEach(c => assert.ok(G.filter(G.ENTRIES, { tier: 3, cat: c }).length > 0, c + ' n\'a aucun mot spécialisé'));
+});

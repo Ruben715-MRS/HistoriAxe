@@ -2409,8 +2409,8 @@
                 <p class="tool-small hidden" id="tool-gemara-tier-help" data-i18n="tools.gemara_tier_help"></p>
             </div>
             <div class="lex-levels">
-                <span class="tool-small" id="tool-gemara-cats-label"></span>
-                <div class="tool-history-chips" id="tool-gemara-cats" role="group" aria-labelledby="tool-gemara-cats-label"></div>
+                <button type="button" class="tool-history-chip lex-index-btn" id="tool-gemara-cats-btn" aria-expanded="false" aria-controls="tool-gemara-cats" onclick="toolGemaraCatsToggle()"><span id="tool-gemara-cats-label"></span><span id="tool-gemara-cats-current"></span><span class="lex-chevron" aria-hidden="true">▾</span></button>
+                <div class="gemara-cats hidden" id="tool-gemara-cats" role="group" aria-labelledby="tool-gemara-cats-label"></div>
             </div>
             <p class="tool-msg" id="tool-gemara-msg" role="status"></p>
             <div class="lex-list" id="tool-gemara-list"></div>

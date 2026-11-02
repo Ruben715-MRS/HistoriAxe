@@ -2924,6 +2924,8 @@
     "gemara_badge_3": "Spécialisé",
     "gemara_cat_label": "Catégorie",
     "gemara_cat_all": "Toutes",
+    "gemara_cat_group_function": "Par fonction",
+    "gemara_cat_group_treatise": "Par traité",
     "gemara_cat_question": "Poser une question",
     "gemara_cat_reponse": "Répondre, objecter",
     "gemara_cat_connecteur": "Mots de liaison",

@@ -19,6 +19,7 @@
     'use strict';
 
     var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin"];
+    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -723,5 +724,5 @@
         ["רָבִינָא", "ravina", "Ravina", ["Ravina bar Rav Huna", "Rabina"], "amoraim_babylonie", "Vᵉ siècle", [], [], "Contemporain de Rav Achi, avec qui il est associé à la mise en forme du Talmud de Babylone (Bava Metsia 86a). Les traditions distinguent deux Ravina : l’un est contemporain de Rav Achi, l’autre meurt vers 500.", 2]
     ];
 
-    return { CATEGORIES: CATEGORIES, ABBR_CATEGORIES: ABBR_CATEGORIES, SAGE_GROUPS: SAGE_GROUPS, ENTRIES: ENTRIES, ABBREVIATIONS: ABBREVIATIONS, SAGES: SAGES };
+    return { CATEGORIES: CATEGORIES, TREATISE_CATEGORIES: TREATISE_CATEGORIES, ABBR_CATEGORIES: ABBR_CATEGORIES, SAGE_GROUPS: SAGE_GROUPS, ENTRIES: ENTRIES, ABBREVIATIONS: ABBREVIATIONS, SAGES: SAGES };
 });
