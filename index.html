@@ -1634,6 +1634,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🌳</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.genealogy_title"></strong><small data-i18n="tools.genealogy_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('transmission', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">🔗</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.transmission_title"></strong><small data-i18n="tools.transmission_desc"></small></span>
+            </button>
             <button type="button" class="arcade-card" onclick="openTool('biblical', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">📜</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.biblical_title"></strong><small data-i18n="tools.biblical_desc"></small></span>
@@ -2307,6 +2311,31 @@
         <div class="gen-view" id="gen-view" tabindex="0" role="region" aria-label="Arbre généalogique" data-i18n-attr="aria-label:tools.genealogy_view_aria">
             <div class="gen-sizer" id="gen-sizer"><div class="gen-stage" id="gen-stage"></div></div>
         </div>
+    </div>
+
+    <div id="screen-tool-transmission" class="list-screen gen-screen tr-screen hidden">
+        <button class="back-btn" onclick="toolBack('transmission')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <div class="gen-tools">
+            <div class="gen-lang" role="group" aria-label="Langue des noms" data-i18n-attr="aria-label:tools.genealogy_lang_aria">
+                <button type="button" class="gen-lang-btn" id="tr-lang-fr" aria-pressed="true" lang="fr" onclick="trSetLang('fr')">A</button>
+                <button type="button" class="gen-lang-btn" id="tr-lang-he" aria-pressed="false" lang="he" onclick="trSetLang('he')">א</button>
+            </div>
+        </div>
+        <h2 class="header-title sr-only" data-i18n="tools.transmission_title">La chaîne de transmission</h2>
+        <p class="modes-header-subtitle sr-only" data-i18n="tools.transmission_intro"></p>
+        <div class="gen-bar">
+            <input type="search" id="tr-search" class="tool-input" autocomplete="off" placeholder="Chercher un maître" aria-label="Chercher un maître" data-i18n-attr="placeholder:tools.transmission_search;aria-label:tools.transmission_search">
+            <ul class="gen-results" id="tr-results"></ul>
+            <div class="gen-actions">
+                <button type="button" class="btn" onclick="trZoom(-1)" aria-label="Rétrécir" data-i18n-attr="aria-label:tools.genealogy_zoom_out">−</button>
+                <button type="button" class="btn" onclick="trZoom(1)" aria-label="Agrandir" data-i18n-attr="aria-label:tools.genealogy_zoom_in">+</button>
+            </div>
+            <p class="gen-legend"><span class="gen-key tr-key is-sinai" data-i18n="tools.transmission_grp_sinai">Du Sinaï</span> <span class="gen-key tr-key is-zougot" data-i18n="tools.transmission_grp_zougot">Zougot</span> <span class="gen-key tr-key is-tannaim" data-i18n="tools.transmission_grp_tannaim">Tannaïm</span></p>
+        </div>
+        <div class="gen-view" id="tr-view" tabindex="0" role="region" aria-label="Chaîne de transmission" data-i18n-attr="aria-label:tools.transmission_view_aria">
+            <div class="gen-sizer" id="tr-sizer"><div class="gen-stage" id="tr-stage"></div></div>
+        </div>
+        <div class="tr-info" id="tr-info" aria-live="polite"></div>
     </div>
 
     <div id="screen-tool-leaders" class="list-screen leaders-screen hidden">
@@ -4275,6 +4304,8 @@
     <script src="js/app/onthisday.js"></script>
     <script src="js/genealogyCore.js"></script>
     <script src="js/app/genealogy.js"></script>
+    <script src="js/transmissionCore.js"></script>
+    <script src="js/app/transmission.js"></script>
     <script src="js/stateLeadersData.js"></script>
     <script src="js/stateLeadersGouvernements.js"></script>
     <script src="js/stateLeadersVices.js"></script>
