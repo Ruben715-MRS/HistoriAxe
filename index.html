@@ -1610,6 +1610,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">📖</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.lexicon_title"></strong><small data-i18n="tools.lexicon_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('gemara', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">📚</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.gemara_title"></strong><small data-i18n="tools.gemara_desc"></small></span>
+            </button>
             <button type="button" class="arcade-card" onclick="openTool('gematria', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">🔢</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.gematria_title"></strong><small data-i18n="tools.gematria_desc"></small></span>
@@ -2334,6 +2338,33 @@
                 <p class="tool-small" id="tool-gematria-sum"></p>
                 <p class="tool-small" id="tool-gematria-reduced"></p>
             </div>
+        </div>
+    </div>
+
+    <div id="screen-tool-gemara" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('gemara')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.gemara_title">Dictionnaire français – araméen (Guémara)</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.gemara_intro"></p>
+        <div class="tool-panel">
+            <div class="tool-field">
+                <label for="tool-gemara-input" data-i18n="tools.gemara_label">Un mot français ou araméen</label>
+                <input type="text" id="tool-gemara-input" class="tool-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="pourquoi, מאי…" data-i18n-attr="placeholder:tools.gemara_placeholder" oninput="toolGemaraUpdate()">
+            </div>
+            <div class="lex-levels">
+                <div class="lex-levels-head">
+                    <span class="tool-small" id="tool-gemara-tiers-label" data-i18n="tools.gemara_tier_label">Palier</span>
+                    <button type="button" class="lex-help-btn" id="tool-gemara-tier-help-btn" aria-expanded="false" aria-controls="tool-gemara-tier-help" aria-label="Expliquer les paliers" data-i18n-attr="aria-label:tools.gemara_tier_help_btn" onclick="toolGemaraTierHelp()">?</button>
+                </div>
+                <div class="tool-history-chips" id="tool-gemara-tiers" role="group" aria-labelledby="tool-gemara-tiers-label"></div>
+                <p class="tool-small hidden" id="tool-gemara-tier-help" data-i18n="tools.gemara_tier_help"></p>
+            </div>
+            <div class="lex-levels">
+                <span class="tool-small" id="tool-gemara-cats-label" data-i18n="tools.gemara_cat_label">Catégorie</span>
+                <div class="tool-history-chips" id="tool-gemara-cats" role="group" aria-labelledby="tool-gemara-cats-label"></div>
+            </div>
+            <p class="tool-msg" id="tool-gemara-msg" role="status"></p>
+            <div class="lex-list" id="tool-gemara-list"></div>
+            <p class="tool-small" data-i18n="tools.gemara_caveat"></p>
         </div>
     </div>
 
@@ -4224,6 +4255,9 @@
     <script src="js/app/lexicon.js"></script>
     <script src="js/lexiconGameCore.js"></script>
     <script src="js/app/lexicon-game.js"></script>
+    <script src="js/gemaraData.js"></script>
+    <script src="js/gemaraCore.js"></script>
+    <script src="js/app/gemara.js"></script>
     <script src="js/app/rewards.js"></script>
     <script src="js/app/clio.js"></script>
     <script src="js/app/streak-card.js"></script>

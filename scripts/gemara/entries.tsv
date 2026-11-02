@@ -1,0 +1,41 @@
+# Dictionnaire français – araméen (Guémara) : la source des données. Une ligne par mot, séparée par des TABULATIONS :
+#   mot vocalisé | transcription | catégorie | traductions (séparées par « ; », la première est la principale) | racine (trois lettres ; « - » = aucune) | origine (araméen, hébreu ou commun) | formes écrites (consonnes seules, séparées par des espaces ; facultatif) | équivalent hébreu (mot sans voyelles, pour le lien vers le dictionnaire hébreu ; facultatif) | palier (1 essentiel, 2 courant, 3 spécialisé) | remarque (facultatif)
+# Catégories : question, reponse, connecteur, source, raisonnement, droit. Les lignes commençant par # sont des commentaires.
+# À relire par une personne compétente en araméen talmudique : les vocalisations suivent l'usage courant des éditions imprimées, qui varie.
+מַאי	maï	question	quoi ? ; que ? ; qu’est-ce que ?	-	araméen		מה	1	Le mot interrogatif le plus fréquent de la Guémara : l’équivalent araméen de מַה. Il ouvre la plupart des questions (« qu’est-ce que c’est ? », « que veut dire… ? »).
+מַאי טַעְמָא	maï taʿma	question	quelle en est la raison ? ; pourquoi ?	-	araméen			1	On l’écrit souvent en abrégé : מ״ט. On demande ainsi à un maître de justifier son avis. Littéralement : « quel est le goût (le sens) ? ».
+אֲמַאי	amaï	question	pourquoi ? ; à quel titre ?	-	araméen			1	Littéralement « à cause de quoi ? ». Il introduit une objection : « mais pourquoi alors… ? ».
+מִנָּלַן	minalan	question	d’où le savons-nous ? ; d’où cela vient-il ?	-	araméen			1	On demande la source d’une règle, en général un verset. Littéralement : « d’où (vient-il) à nous ? ».
+מַאן	man	question	qui ?	-	araméen		מי	1	Surtout dans la formule « מַאן תָּנָא ? » : « qui a enseigné (cette Michna) ? », c’est-à-dire : de quel maître est cet avis ?
+מַאי שְׁנָא	maï chena	question	en quoi est-ce différent ? ; pourquoi diffère-t-il ?	-	araméen			2	Question de distinction : on demande pourquoi deux cas voisins reçoivent un traitement différent.
+לֵימָא	leïma	question	disons ? ; est-ce à dire que… ?	אמר	araméen	לימא נימא		2	De la même famille que « dire » (אָמַר). On propose une hypothèse sous forme de question : « Disons que ces maîtres divergent sur… ? ».
+אִיבַּעְיָא לְהוּ	ibaʿya léhou	question	ils se sont demandé ; on a posé la question	בעי	araméen	איבעיא איבעיא להו בעי בעו		2	Formule qui introduit une question restée ouverte, posée par les maîtres de l’étude. Racine בעי : « demander, chercher ».
+קַשְׁיָא	kachya	reponse	c’est difficile ; objection	קשי	araméen	קשיא קשיה קשיא ליה	קשה	1	Le mot de l’objection : « קַשְׁיָא » (« voilà qui pose difficulté »). Voisin de l’hébreu קָשֶׁה, « dur ».
+פְּשִׁיטָא	pchita	reponse	c’est évident ; c’est simple	פשט	araméen	פשיטא פשיט		1	On l’emploie aussi pour dire qu’une question n’avait pas lieu d’être : « mais c’est évident ! ».
+תְּיוּבְתָּא	tyouvta	reponse	réfutation ; preuve contraire	תוב	araméen	תיובתא תיובתיה	שוב	2	Une objection décisive, qui réfute l’avis qu’on soutenait. Le mot vient de la racine du retour : on est obligé de « revenir » sur son avis.
+תֵּיקוּ	teïkou	reponse	que cela reste (sans réponse) ; question laissée ouverte	-	araméen			1	Quand une question n’a pas de réponse, la Guémara écrit : « תֵּיקוּ ». On l’explique souvent comme « que cela reste en place » ; la tradition y a aussi lu un sigle plein d’espoir : Élie le Tichbi résoudra les difficultés et les questions.
+בְּרָם	baram	reponse	mais ; cependant ; en revanche	-	araméen			2	Il introduit une réserve ou une distinction : « mais pour ce qui est de… ». Moins courant que אֶלָּא.
+אַדְּרַבָּה	adraba	reponse	au contraire	-	araméen	אדרבה		2	On l’emploie pour renverser un argument : « au contraire, c’est plutôt ceci qui… ».
+הָא	ha	connecteur	ceci ; voici ; or	-	araméen	הא והא		1	Mot de liaison très employé : « or voici que… ». Souvent en couple avec הָא (« celui-ci… celui-là ») pour opposer deux cas.
+הָכָא	hakha	connecteur	ici ; dans ce cas	-	araméen	הכא והכא		1	« Ici » désigne le cas qu’on étudie. Il s’oppose à הָתָם : « ici… là-bas ».
+הָתָם	hatam	connecteur	là-bas ; dans l’autre cas	-	araméen	התם והתם		1	« Là-bas » renvoie à un autre cas, ou à un autre enseignement, cité pour comparer. Il s’oppose à הָכָא.
+הַשְׁתָּא	hachta	connecteur	maintenant ; or maintenant	-	araméen	השתא והשתא		2	Fréquent dans les raisonnements a fortiori : « maintenant, si… à plus forte raison… ».
+אִיכָּא	ika	connecteur	il y a ; il existe	-	araméen	איכא אית איתא	יש	1	Remplace l’hébreu יֵשׁ. Il peut introduire : « il y a ceux qui disent… ».
+לֵיכָּא	leïka	connecteur	il n’y a pas ; il n’existe pas	-	araméen	ליכא לית	אין	1	Contraire de אִיכָּא. Formé de לָא (« non ») et אִיכָּא.
+לָא	la	connecteur	non ; ne… pas	-	commun	לא	לא	1	Identique en hébreu et en araméen.
+אִי	i	connecteur	si ; ou bien	-	araméen	אי	אם	1	L’équivalent araméen de אִם. Il introduit une condition ou une alternative : « si… sinon… ».
+אֶלָּא	ela	connecteur	mais ; sinon ; plutôt	-	commun	אלא		1	Il introduit une correction : « non pas… mais plutôt… ».
+דְּ־	de-	connecteur	qui ; que ; de ; parce que	-	araméen		אשר	1	Un préfixe, jamais un mot isolé : l’araméen ד correspond à l’hébreu אֲשֶׁר et à שֶׁ. Il est collé au mot suivant : דְּאָמַר (« qui a dit »).
+אָמַר	amar	source	dire ; il a dit	אמר	commun	אמר אמרי אמרו אמרה אמרת אמרינן אמרינהו אמינא אימא	אמר	1	La formule la plus fréquente de la Guémara : « אָמַר רַב » (« Rav a dit »). Toute citation commence par elle.
+תָּנוּ רַבָּנַן	tanou rabanan	source	nos maîtres ont enseigné	תנה	araméen	תנו רבנן		1	Formule d’introduction d’une braïta, un enseignement des Tannaïm qui ne figure pas dans la Michna. On l’écrit souvent : ת״ר.
+תַּנְיָא	tanya	source	il a été enseigné	תנה	araméen	תניא תנינא תנן תנא		1	On cite une braïta (ou un passage de la Michna) à l’appui d’un avis. Racine « enseigner » (תנה), parente de l’hébreu שָׁנָה.
+מַתְנִיתִין	matnitin	source	notre Michna ; la Michna que nous avons	תנה	araméen	מתניתין		1	Le texte de la Michna sur lequel s’ouvre chaque passage de la Guémara. Le mot est de la racine « enseigner ».
+גְּמָרָא	guemara	source	étude ; enseignement transmis ; le Talmud	גמר	araméen	גמרא גמרי גמר		1	À l’origine, l’enseignement transmis de bouche à oreille, par opposition à la Michna. Racine גמר : « achever, apprendre ».
+רַבָּנַן	rabanan	source	les Sages ; nos maîtres	-	araméen	רבנן		1	Désigne les maîtres dans leur ensemble, face à un avis individuel. On y lit généralement l’avis de la majorité.
+כּוּלֵּי עָלְמָא	koulé ʿalma	source	tout le monde ; tous les maîtres (sont d’accord)	-	araméen	כולי עלמא		1	Signale l’unanimité : « tous sont d’accord sur ce point ; la divergence porte sur autre chose ».
+קָסָבַר	kasavar	raisonnement	il est d’avis que ; il pense que	סבר	araméen	קסבר סבר סברי		2	On explique l’avis d’un maître en disant de quel principe il part.
+סְבָרָא	sevara	raisonnement	raisonnement ; logique ; bon sens	סבר	araméen	סברא סברי		1	S’oppose à un verset (קְרָא) : une règle peut s’appuyer sur la logique plutôt que sur le texte. De la racine « penser ».
+שְׁמַע מִינַּהּ	chema minah	raisonnement	apprends-en que ; on en déduit que	-	araméen	שמע מינה		1	Conclusion qu’on tire d’un passage. On l’abrège : ש״מ.
+כְּגוֹן	kégon	raisonnement	par exemple ; comme dans le cas de	-	araméen	כגון		1	Introduit un exemple ou un cas concret qui illustre la règle.
+חַיָּיב	ḥayav	droit	tenu ; redevable ; passible	חוב	hébreu	חייב חייבין חייבי		1	Mot juridique de l’hébreu talmudique : celui qui doit payer, offrir un sacrifice ou subir la peine prévue.
+פָּטוּר	patour	droit	exempt ; quitte ; non tenu	פטר	hébreu	פטור פטורין פטרו		1	Contraire de חַיָּיב : il n’a ni dette ni peine, ou il est dispensé d’un commandement.

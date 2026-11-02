@@ -21,14 +21,14 @@ async function ouvrir(page, texte) {
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(21);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(22);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
     await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(7);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(8);
     // L'ordre : les personnes, les lieux, les mesures, les offrandes (du concret), puis trois sections purement littéraires : les textes, le dictionnaire, la guématria (le dictionnaire avant la guématria, vers laquelle il renvoie).
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Textes de référence', 'Dictionnaire français – hébreu', 'Guématria']);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Textes de référence', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria']);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
@@ -775,6 +775,66 @@ test('dictionnaire français – hébreu : recherche dans les deux sens, famille
     await expect(page.locator('#tool-gematria-big')).toHaveText('90');
     await page.locator('#screen-tool-gematria .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+});
+
+test('dictionnaire français – araméen (Guémara) : recherche dans les deux sens, préfixe ד, famille d\'une racine, filtres, lien vers l\'hébreu', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Dictionnaire français – araméen');
+    expect(await visibleScreen(page)).toBe('screen-tool-gemara');
+    expect(await page.locator('#screen-tool-gemara').innerText()).not.toContain('tools.');
+
+    // Sans saisie : tout le dictionnaire.
+    const total = await page.locator('#tool-gemara-list .lex-card').count();
+    expect(total).toBeGreaterThanOrEqual(30);
+    await expect(page.locator('#tool-gemara-msg')).toContainText('mots du dictionnaire');
+
+    // Français : « pourquoi » → אֲמַאי en premier.
+    await page.locator('#tool-gemara-input').fill('pourquoi');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('אֲמַאי');
+
+    // Araméen sans voyelles, avec le préfixe ד : « dans le cas d'ici » → הָכָא.
+    await page.locator('#tool-gemara-input').fill('דהכא');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('הָכָא');
+
+    // Une forme écrite dans le texte : « nous disons » → אָמַר, avec la mention.
+    await page.locator('#tool-gemara-input').fill('אמרינן');
+    await expect(page.locator('#tool-gemara-list .lex-card').first()).toContainText('Trouvé par sa forme dans le texte');
+
+    // Un clic sur la racine : toute la famille (קָסָבַר et סְבָרָא).
+    await page.locator('#tool-gemara-input').fill('סברא');
+    await page.locator('#tool-gemara-list .lex-card').first().getByRole('button', { name: /Voir tous les mots de la racine/ }).click();
+    await expect(page.locator('#tool-gemara-input')).toHaveValue('סבר');
+    await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(2);
+    await expect(page.locator('#tool-gemara-msg')).toContainText('2 mots');
+
+    // Les filtres se combinent ; un second clic sur le bouton actif le désactive.
+    await page.locator('#tool-gemara-input').fill('');
+    await page.locator('#tool-gemara-cat-question').click();
+    await expect(page.locator('#tool-gemara-cat-question')).toHaveAttribute('aria-pressed', 'true');
+    const questions = await page.locator('#tool-gemara-list .lex-card').count();
+    expect(questions).toBeGreaterThan(0);
+    expect(questions).toBeLessThan(total);
+    await page.locator('#tool-gemara-tier-2').click();
+    expect(await page.locator('#tool-gemara-list .lex-card').count()).toBeLessThan(questions);
+    await page.locator('#tool-gemara-tier-2').click();
+    await page.locator('#tool-gemara-cat-question').click();
+    await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(total);
+
+    // L'aide des paliers est repliée par défaut.
+    await expect(page.locator('#tool-gemara-tier-help')).toBeHidden();
+    await page.locator('#tool-gemara-tier-help-btn').click();
+    await expect(page.locator('#tool-gemara-tier-help')).toBeVisible();
+
+    // Le lien vers l'hébreu : la fiche de מַאי mène au dictionnaire hébreu (מָה), et « Retour » ramène ici.
+    await page.locator('#tool-gemara-input').fill('מאי');
+    await page.locator('#tool-gemara-list .lex-card').first().getByRole('button', { name: /dans le dictionnaire français – hébreu/ }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+    await expect(page.locator('#tool-lexicon-input')).toHaveValue('מָה');
+    await page.locator('#screen-tool-lexicon .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-gemara');
+
+    // Pas de défilement horizontal sur un téléphone.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
 test('offrandes et sacrifices : sept onglets à filtrer, additionner et parcourir', async ({ page }) => {
