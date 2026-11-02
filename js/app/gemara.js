@@ -8,7 +8,8 @@
 // La recherche est dans js/gemaraCore.js, les mots dans js/gemaraData.js (généré), les textes sous `tools.gemara_*` de ui/fr.json.
 // L'écran emprunte les classes du dictionnaire hébreu (`lex-*`, css/style.css). Tout ce qui vient de la saisie passe par textContent.
 
-// Deux onglets : les mots et les abréviations (sigles comme מ״ט ou ת״ר, voir js/gemaraCore.js). Le palier ne concerne que les mots.
+// Trois onglets : les mots, les abréviations (sigles comme מ״ט ou ת״ר) et les sages (voir js/gemaraCore.js). Le palier ne concerne que les mots ;
+// le second filtre est la catégorie (mots, abréviations) ou l'époque et le lieu (sages).
 let gemaraTab = 'words';
 let gemaraTier = 'all';
 let gemaraCat = 'all';
@@ -25,7 +26,7 @@ function toolGemaraInit() {
 
 // Change d'onglet : la saisie et les filtres repartent à zéro (une catégorie de mots n'existe pas toujours parmi les abréviations).
 function toolGemaraTab(tab) {
-    gemaraTab = tab === 'abbr' ? 'abbr' : 'words';
+    gemaraTab = tab === 'abbr' || tab === 'sages' ? tab : 'words';
     gemaraTier = 'all';
     gemaraCat = 'all';
     toolEl('tool-gemara-input').value = '';
@@ -47,6 +48,11 @@ function gemaraCount(n) { return t(n === 1 ? 'tools.gemara_count_one' : 'tools.g
 
 // La recherche, puis les deux filtres (la famille d'une racine, elle, s'affiche toujours en entier).
 function gemaraCompute() {
+    if (gemaraTab === 'sages') {
+        const sages = GemaraCore.searchSages(toolEl('tool-gemara-input').value);
+        sages.results = GemaraCore.filterSages(sages.results, { grp: gemaraCat });
+        return sages;
+    }
     if (gemaraTab === 'abbr') {
         const abbr = GemaraCore.searchAbbreviations(toolEl('tool-gemara-input').value);
         abbr.results = GemaraCore.filterAbbreviations(abbr.results, { cat: gemaraCat });
@@ -92,15 +98,18 @@ function toolGemaraTierHelp(open) {
 }
 
 // La pastille du palier : trois points (essentiel = 3 pleins), toujours avec un libellé écrit, comme les niveaux du dictionnaire hébreu.
-function gemaraTierBadge(tier) {
+function gemaraTierBadge(tier) { return gemaraPipBadge(4 - tier, t('tools.gemara_badge_' + tier)); }
+
+// Trois points (`level` pleins, de 1 à 3) et un libellé écrit : le palier d'un mot, ou la renommée d'un sage.
+function gemaraPipBadge(level, label) {
     const badge = document.createElement('span');
-    badge.className = 'lex-level lex-level-' + (4 - tier);
+    badge.className = 'lex-level lex-level-' + level;
     const pips = document.createElement('span');
     pips.className = 'lex-pips';
     pips.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < 3; i++) pips.appendChild(document.createElement('i'));
     badge.appendChild(pips);
-    badge.appendChild(document.createTextNode(t('tools.gemara_badge_' + tier)));
+    badge.appendChild(document.createTextNode(label));
     return badge;
 }
 
@@ -238,6 +247,69 @@ function gemaraAbbrCard(abbr) {
     return card;
 }
 
+// Une ligne « Maîtres : … » ou « Disciples : … » : un bouton pour chaque sage qui a sa fiche, du texte simple pour les autres.
+function gemaraRelations(label, names) {
+    const row = document.createElement('div');
+    row.className = 'lex-rel';
+    const title = document.createElement('span');
+    title.className = 'tool-small';
+    title.textContent = label;
+    row.appendChild(title);
+    names.forEach(name => {
+        const target = GemaraCore.sageByName(name);
+        if (target) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tool-history-chip lex-chip';
+            btn.textContent = target.name;
+            btn.setAttribute('aria-label', t('tools.gemara_sage_link_aria', { name: target.name }));
+            btn.onclick = () => toolGemaraSearch(target.name);
+            row.appendChild(btn);
+        } else {
+            const plain = document.createElement('span');
+            plain.className = 'tool-small';
+            plain.textContent = name;
+            row.appendChild(plain);
+        }
+    });
+    return row;
+}
+
+// La fiche d'un sage : son nom (hébreu, transcription, français), son époque, sa renommée, une courte biographie, ses maîtres et ses disciples.
+function gemaraSageCard(sage) {
+    const card = document.createElement('article');
+    card.className = 'tool-result lex-card';
+    card.id = 'gem-sage-' + sage.id;
+
+    const head = document.createElement('div');
+    head.className = 'lex-head';
+    head.appendChild(gemaraHebrew('strong', sage.he, 'lex-he'));
+    const tr = document.createElement('span');
+    tr.className = 'lex-tr';
+    tr.textContent = sage.tr;
+    head.appendChild(tr);
+    const when = document.createElement('span');
+    when.className = 'tool-small lex-pos';
+    when.textContent = t('tools.gemara_grp_' + sage.grp) + ' · ' + sage.period;
+    head.appendChild(when);
+    head.appendChild(gemaraPipBadge(sage.fame, t('tools.gemara_sage_fame_' + sage.fame)));
+    card.appendChild(head);
+
+    const name = document.createElement('p');
+    name.className = 'lex-fr';
+    name.textContent = sage.name;
+    card.appendChild(name);
+
+    const bio = document.createElement('p');
+    bio.className = 'lex-bio';
+    bio.textContent = sage.bio;
+    card.appendChild(bio);
+
+    if (sage.masters.length) card.appendChild(gemaraRelations(t('tools.gemara_sage_masters'), sage.masters));
+    if (sage.disciples.length) card.appendChild(gemaraRelations(t('tools.gemara_sage_disciples'), sage.disciples));
+    return card;
+}
+
 // Remplit la recherche (par exemple avec une racine) et l'exécute.
 function toolGemaraSearch(text) {
     toolEl('tool-gemara-input').value = text;
@@ -259,11 +331,21 @@ function toolGemaraRender() {
     const list = toolEl('tool-gemara-list');
     toolClear(list);
     // L'onglet actif, le libellé et l'exemple de la saisie ; le palier ne concerne que les mots.
-    toolEl('tool-gemara-tab-words').setAttribute('aria-pressed', abbr ? 'false' : 'true');
-    toolEl('tool-gemara-tab-abbr').setAttribute('aria-pressed', abbr ? 'true' : 'false');
-    toolEl('tool-gemara-label').textContent = t(abbr ? 'tools.gemara_abbr_label' : 'tools.gemara_label');
-    toolEl('tool-gemara-input').placeholder = t(abbr ? 'tools.gemara_abbr_placeholder' : 'tools.gemara_placeholder');
-    toolEl('tool-gemara-tier-block').classList.toggle('hidden', abbr);
+    const sages = gemaraTab === 'sages';
+    ['words', 'abbr', 'sages'].forEach(tab => toolEl('tool-gemara-tab-' + tab).setAttribute('aria-pressed', tab === gemaraTab ? 'true' : 'false'));
+    const prefix = sages ? 'tools.gemara_sage_' : abbr ? 'tools.gemara_abbr_' : 'tools.gemara_';
+    toolEl('tool-gemara-label').textContent = t(prefix + 'label');
+    toolEl('tool-gemara-input').placeholder = t(prefix + 'placeholder');
+    toolEl('tool-gemara-cats-label').textContent = t(sages ? 'tools.gemara_sage_group_label' : 'tools.gemara_cat_label');
+    toolEl('tool-gemara-tier-block').classList.toggle('hidden', abbr || sages);
+    if (sages) {
+        gemaraChips('tool-gemara-cats', GemaraCore.SAGE_GROUPS, gemaraCat, v => t(v === 'all' ? 'tools.gemara_cat_all' : 'tools.gemara_grp_' + v), toolGemaraCatPick, 'tool-gemara-cat-');
+        if (found.kind === 'all' && gemaraCat === 'all') msg.textContent = t('tools.gemara_sage_all', { n: found.results.length });
+        else if (!found.results.length) msg.textContent = t('tools.gemara_sage_none');
+        else msg.textContent = t(found.results.length === 1 ? 'tools.gemara_sage_count_one' : 'tools.gemara_sage_count', { n: found.results.length });
+        found.results.forEach(a => list.appendChild(gemaraSageCard(a)));
+        return;
+    }
     if (abbr) {
         gemaraChips('tool-gemara-cats', GemaraCore.ABBR_CATEGORIES, gemaraCat, v => t(v === 'all' ? 'tools.gemara_cat_all' : 'tools.gemara_abbr_cat_' + v), toolGemaraCatPick, 'tool-gemara-cat-');
         if (found.kind === 'all' && gemaraCat === 'all') msg.textContent = t('tools.gemara_abbr_all', { n: found.results.length });

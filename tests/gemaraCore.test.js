@@ -133,6 +133,9 @@ test('la source, les données générées, l\'écran et le service worker sont d
     const abbrRows = read('scripts/gemara/abbreviations.tsv').split('\n').filter(l => l.trim() && !l.startsWith('#'));
     assert.equal(abbrRows.length, G.ABBREVIATIONS.length, 'abbreviations.tsv et js/gemaraData.js : régénérer avec scripts/gemara/build.py');
     abbrRows.forEach((row, i) => assert.equal(row.split('\t')[0], G.ABBREVIATIONS[i].sigle, 'abréviation, ligne ' + (i + 1)));
+    const sageRows = read('scripts/gemara/sages.tsv').split('\n').filter(l => l.trim() && !l.startsWith('#'));
+    assert.equal(sageRows.length, G.SAGES.length, 'sages.tsv et js/gemaraData.js : régénérer avec scripts/gemara/build.py');
+    sageRows.forEach((row, i) => assert.equal(row.split('\t')[0], G.SAGES[i].he, 'sage, ligne ' + (i + 1)));
     rows.forEach((row, i) => assert.equal(row.split('\t')[0], G.ENTRIES[i].he, 'ligne ' + (i + 1)));
     const sw = read('sw.js');
     ['js/gemaraData.js', 'js/gemaraCore.js', 'js/app/gemara.js'].forEach(f => assert.ok(sw.includes("'./" + f + "'"), f + ' absent de sw.js'));
@@ -152,6 +155,8 @@ test('les textes de l\'écran existent tous dans ui/fr.json', () => {
     }
     G.CATEGORIES.forEach(c => used.add('gemara_cat_' + c));
     G.ABBR_CATEGORIES.forEach(c => used.add('gemara_abbr_cat_' + c));
+    G.SAGE_GROUPS.forEach(g => used.add('gemara_grp_' + g));
+    [1, 2, 3].forEach(n => used.add('gemara_sage_fame_' + n));
     G.ENTRIES.forEach(e => used.add('gemara_origin_' + e.origin));
     [1, 2, 3].forEach(n => { used.add('gemara_tier_' + n); used.add('gemara_badge_' + n); });
     assert.ok(used.size > 20);
@@ -226,4 +231,104 @@ test('les abréviations : le filtre par catégorie, et le renvoi vers le mot du 
 test('la recherche de mots : une expression au milieu d\'une traduction se trouve aussi', () => {
     assert.ok(he(G.search('que cela reste')).includes('תֵּיקוּ'));
     assert.ok(he(G.search('a ete enseigne')).includes('תַּנְיָא'));
+});
+
+// --- Les sages ----------------------------------------------------------------------------------------------------------------------
+
+const names = (r) => r.results.map(a => a.name);
+const firstSage = (q) => { const r = G.searchSages(q).results[0]; return r && r.name; };
+const sage = (name) => G.sageByName(name);
+
+test('sages : chaque fiche est complète, les noms sont uniques', () => {
+    assert.ok(G.SAGES.length >= 30, 'effectif : ' + G.SAGES.length);
+    const seen = new Set();
+    G.SAGES.forEach(a => {
+        assert.ok(a.he !== a.key && /[א-ת]/.test(a.he), a.name + ' : nom hébreu vocalisé');
+        assert.ok(!seen.has(a.name), 'doublon : ' + a.name);
+        seen.add(a.name);
+        assert.match(a.tr, /^[a-zéïḥʿ' -]+$/, a.name + ' : transcription « ' + a.tr + ' »');
+        assert.ok(G.SAGE_GROUPS.includes(a.grp), a.name + ' : groupe ' + a.grp);
+        assert.ok(a.period.length > 0 && a.bio.length >= 60, a.name + ' : période et biographie');
+        assert.ok([1, 2, 3].includes(a.fame), a.name + ' : renommée');
+        assert.ok(!/[\u0400-\u04FF]/.test(a.name + a.bio + a.period), a.name + ' : lettre cyrillique égarée');
+    });
+    G.SAGE_GROUPS.forEach(g => assert.ok(G.SAGES.some(a => a.grp === g), g + ' est vide'));
+});
+
+test('sages : rangés du plus ancien au plus récent (les groupes se suivent)', () => {
+    const order = G.SAGES.map(a => G.SAGE_GROUPS.indexOf(a.grp));
+    assert.deepEqual(order.slice().sort((x, y) => x - y), order, 'tannaïm, puis amoraïm d\'Israël, puis de Babylonie');
+});
+
+test('sages : maîtres et disciples — un lien pointe vers une fiche, jamais vers soi-même, et les liens se répondent', () => {
+    G.SAGES.forEach(a => {
+        a.masters.concat(a.disciples).forEach(n => assert.notEqual(n, a.name, a.name + ' : son propre maître ou disciple'));
+    });
+    // Si A cite B comme disciple, alors B ne doit pas citer A comme disciple (ni l'inverse pour les maîtres).
+    G.SAGES.forEach(a => a.disciples.forEach(n => { const b = sage(n); if (b) assert.ok(!b.disciples.includes(a.name), a.name + ' et ' + n + ' : disciples réciproques'); }));
+    G.SAGES.forEach(a => a.masters.forEach(n => { const b = sage(n); if (b) assert.ok(!b.masters.includes(a.name), a.name + ' et ' + n + ' : maîtres réciproques'); }));
+    // Quand les deux fiches existent, une relation « disciple » de A vers B doit aussi apparaître comme « maître » de B vers A (et inversement).
+    G.SAGES.forEach(a => a.disciples.forEach(n => { const b = sage(n); if (b) assert.ok(b.masters.includes(a.name), n + ' devrait citer ' + a.name + ' comme maître'); }));
+    G.SAGES.forEach(a => a.masters.forEach(n => { const b = sage(n); if (b) assert.ok(b.disciples.includes(a.name), n + ' devrait citer ' + a.name + ' comme disciple'); }));
+    assert.equal(sage('Rabbi Akiva').name, 'Rabbi Akiva');
+    assert.equal(sage('rabbi akiva').name, 'Rabbi Akiva', 'sans tenir compte de la casse');
+    assert.equal(sage('Nahoum Ich Gamzou'), null, 'un maître sans fiche reste du texte simple');
+});
+
+test('sages : quelques faits sûrs, pour garder les données honnêtes', () => {
+    assert.equal(sage('Rabbi Yehouda HaNasi').grp, 'tannaim');
+    assert.equal(sage('Rav').grp, 'amoraim_babylonie');
+    assert.equal(sage('Rabbi Yohanan').grp, 'amoraim_israel');
+    assert.ok(sage('Rabbi Yehouda HaNasi').bio.includes('Michna'), 'Rabbi a ordonné la Michna');
+    assert.ok(sage('Rav Achi').bio.includes('Ravina') && sage('Ravina').bio.includes('Rav Achi'), 'Rav Achi et Ravina vont ensemble');
+    assert.ok(sage('Abayé').bio.includes('Rava') && sage('Rava').bio.includes('Abayé'));
+    assert.ok(sage('Rech Lakich').masters.includes('Rabbi Yohanan'), 'Rech Lakich est l\'élève de Rabbi Yohanan');
+    assert.equal(sage('Hillel').fame, 3);
+});
+
+test('recherche d\'un sage en français : nom, autre graphie, sans accents, sans majuscule', () => {
+    assert.equal(firstSage('akiva'), 'Rabbi Akiva');
+    assert.equal(firstSage('Akiba'), 'Rabbi Akiva', 'autre graphie');
+    assert.equal(firstSage('RACHBI'), 'Rabbi Chimon bar Yohaï');
+    assert.equal(firstSage('resh lakish'), 'Rech Lakich');
+    assert.equal(firstSage('meir'), 'Rabbi Meïr', 'sans le tréma');
+    assert.equal(firstSage('Abaye'), 'Abayé');
+    assert.equal(firstSage('rav ashi'), 'Rav Achi');
+    assert.equal(firstSage('Rabbi Akiva'), 'Rabbi Akiva');
+    assert.equal(G.searchSages('xyzzy').results.length, 0);
+    assert.equal(G.searchSages('').results.length, G.SAGES.length);
+});
+
+test('recherche d\'un sage : à score égal, le nom le plus court passe avant', () => {
+    assert.equal(firstSage('yohanan'), 'Rabbi Yohanan', 'avant Rabban Yohanan ben Zakkaï');
+    assert.ok(names(G.searchSages('yohanan')).includes('Rabban Yohanan ben Zakkaï'));
+});
+
+test('recherche d\'un sage : un mot de la biographie arrive après les noms', () => {
+    const r = G.searchSages('michna');
+    assert.ok(names(r).includes('Rabbi Yehouda HaNasi') && names(r).includes('Rabbi Meïr'));
+    assert.equal(G.searchSages('mi').results.length >= 0, true);
+    assert.deepEqual(names(G.searchSages('hillel')).slice(0, 1), ['Hillel'], 'le nom d\'abord, les fiches qui le citent ensuite');
+    assert.ok(names(G.searchSages('hillel')).length > 1, 'Chammaï cite Hillel');
+});
+
+test('recherche d\'un sage en hébreu : avec ou sans le titre, avec ou sans voyelles', () => {
+    assert.equal(firstSage('עקיבא'), 'Rabbi Akiva');
+    assert.equal(firstSage('רבי עקיבא'), 'Rabbi Akiva');
+    assert.equal(firstSage('רַבִּי עֲקִיבָא'), 'Rabbi Akiva');
+    assert.equal(firstSage('ר׳ עקיבא'), 'Rabbi Akiva', 'ר׳ comme titre abrégé');
+    assert.equal(firstSage('אביי'), 'Abayé');
+    assert.equal(firstSage('שמואל'), 'Chmouel');
+    assert.equal(firstSage('רב'), 'Rav', 'Rav lui-même avant les noms qui commencent par רב');
+    assert.equal(firstSage('הלל'), 'Hillel');
+});
+
+test('les sages : le filtre par époque et lieu', () => {
+    const all = G.SAGES;
+    const tannaim = G.filterSages(all, { grp: 'tannaim' });
+    assert.ok(tannaim.length > 0 && tannaim.length < all.length && tannaim.every(a => a.grp === 'tannaim'));
+    assert.equal(G.filterSages(all, { grp: 'all' }).length, all.length);
+    assert.equal(G.filterSages(all).length, all.length);
+    const sum = G.SAGE_GROUPS.reduce((n, g) => n + G.filterSages(all, { grp: g }).length, 0);
+    assert.equal(sum, all.length);
 });

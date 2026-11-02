@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Dictionnaire français – araméen (Guémara) : assemble js/gemaraData.js à partir de entries.tsv (les mots) et abbreviations.tsv (les sigles) (voir README.md).
+"""Dictionnaire français – araméen (Guémara) : assemble js/gemaraData.js à partir de entries.tsv (les mots) , abbreviations.tsv (les sigles) et sages.tsv (les sages) (voir README.md).
 
 Contrairement au dictionnaire hébreu, il n'y a pas de source lemmatisée libre : ces deux fichiers sont écrits à la main et DÉFINISSENT l'ensemble des entrées.
 Le script valide chaque ligne (champs, catégorie, palier, transcription, lien d'un sigle vers un mot) et refuse tout le lot à la première erreur.
-Usage : python3 -I scripts/gemara/build.py scripts/gemara/entries.tsv scripts/gemara/abbreviations.tsv > js/gemaraData.js
+Usage : python3 -I scripts/gemara/build.py scripts/gemara/entries.tsv scripts/gemara/abbreviations.tsv scripts/gemara/sages.tsv > js/gemaraData.js
 """
 import json
 import re
@@ -11,6 +11,7 @@ import sys
 
 CATEGORIES = ['question', 'reponse', 'connecteur', 'source', 'raisonnement', 'droit']
 ABBR_CATEGORIES = ['question', 'raisonnement', 'source', 'texte', 'droit']
+SAGE_GROUPS = ['tannaim', 'amoraim_israel', 'amoraim_babylonie']
 ORIGINS = ['araméen', 'hébreu', 'commun']
 TIERS = [1, 2, 3]
 HEBREW = re.compile('[א-ת]')
@@ -106,11 +107,59 @@ def parse_abbreviations(path, word_keys):
     return out
 
 
+def parse_sages(path):
+    name_file = 'sages.tsv'
+    rows = []
+    with open(path, encoding='utf-8') as f:
+        for n, line in enumerate(f, 1):
+            line = line.rstrip('\n')
+            if not line.strip() or line.startswith('#'):
+                continue
+            cols = line.split('\t')
+            if len(cols) != 10:
+                fail(n, '%d champs au lieu de 10' % len(cols), name_file)
+            he, tr, name, aliases, grp, period, masters, disciples, bio, fame = [c.strip() for c in cols]
+            if not HEBREW.search(he):
+                fail(n, 'nom sans lettre hébraïque', name_file)
+            if not TRANSLIT.match(tr):
+                fail(n, 'transcription « %s »' % tr, name_file)
+            if not name:
+                fail(n, 'nom français manquant', name_file)
+            if grp not in SAGE_GROUPS:
+                fail(n, 'groupe inconnu « %s »' % grp, name_file)
+            if not period or not bio:
+                fail(n, 'période et biographie obligatoires', name_file)
+            if not fame.isdigit() or int(fame) not in (1, 2, 3):
+                fail(n, 'renommée « %s » (1 à 3)' % fame, name_file)
+            for text in (name, aliases, period, masters, disciples, bio):
+                if re.search('[\u0400-\u04FF]', text):
+                    fail(n, 'lettre cyrillique égarée dans « %s »' % text[:40], name_file)
+            rows.append((n, [he, tr, name, [a.strip() for a in aliases.split(';') if a.strip()], grp, period,
+                             [m.strip() for m in masters.split(';') if m.strip()], [d.strip() for d in disciples.split(';') if d.strip()], bio, int(fame)]))
+    names = [r[1][2] for r in rows]
+    for n, r in rows:
+        if names.count(r[2]) > 1:
+            fail(n, 'nom en double : ' + r[2], name_file)
+        # Un maître ou un disciple est le nom d'un autre sage du fichier, ou porte un « ~ » (il n'a pas de fiche).
+        for idx in (6, 7):
+            cleaned = []
+            for who in r[idx]:
+                if who.startswith('~'):
+                    cleaned.append(who[1:].strip())
+                elif who in names and who != r[2]:
+                    cleaned.append(who)
+                else:
+                    fail(n, '« %s » : pas de fiche à ce nom (ajouter « ~ » devant s\'il n\'en a pas)' % who, name_file)
+            r[idx] = cleaned
+    return [r for _, r in rows]
+
+
 def main():
-    if len(sys.argv) != 3:
+    if len(sys.argv) != 4:
         sys.exit(__doc__)
     entries = parse(sys.argv[1])
     abbreviations = parse_abbreviations(sys.argv[2], set(key_of(e[0]) for e in entries))
+    sages = parse_sages(sys.argv[3])
     out = [
         '// =========================================================================',
         '// === HISTORIAXE — DICTIONNAIRE FRANÇAIS – ARAMÉEN (GUÉMARA) (données) ===',
@@ -123,6 +172,8 @@ def main():
         '//    équivalent hébreu (consonnes seules) ou null, palier (1 essentiel, 2 courant, 3 spécialisé)]',
         '// Chaque abréviation : [sigle, développé vocalisé, transcription, traductions (la première est la principale), catégorie,',
         '//    mot lié (consonnes du mot de ENTRIES, sans espace) ou null, remarque ou null]',
+        '// Chaque sage : [nom hébreu vocalisé, transcription, nom français usuel (unique), autres graphies, groupe, période (approximative),',
+        '//    maîtres, disciples (noms français : ceux d\'un autre sage du fichier deviennent des liens), biographie, renommée (1 à 3)]',
         '',
         '(function (root, factory) {',
         "    if (typeof module === 'object' && typeof module.exports === 'object') module.exports = factory();",
@@ -132,6 +183,7 @@ def main():
         '',
         '    var CATEGORIES = %s;' % json.dumps(CATEGORIES),
         '    var ABBR_CATEGORIES = %s;' % json.dumps(ABBR_CATEGORIES),
+        '    var SAGE_GROUPS = %s;' % json.dumps(SAGE_GROUPS),
         '',
         '    var ENTRIES = [',
     ]
@@ -143,7 +195,11 @@ def main():
         ',\n'.join('        ' + json.dumps(a, ensure_ascii=False) for a in abbreviations),
         '    ];',
         '',
-        '    return { CATEGORIES: CATEGORIES, ABBR_CATEGORIES: ABBR_CATEGORIES, ENTRIES: ENTRIES, ABBREVIATIONS: ABBREVIATIONS };',
+        '    var SAGES = [',
+        ',\n'.join('        ' + json.dumps(a, ensure_ascii=False) for a in sages),
+        '    ];',
+        '',
+        '    return { CATEGORIES: CATEGORIES, ABBR_CATEGORIES: ABBR_CATEGORIES, SAGE_GROUPS: SAGE_GROUPS, ENTRIES: ENTRIES, ABBREVIATIONS: ABBREVIATIONS, SAGES: SAGES };',
         '});',
         '',
     ]

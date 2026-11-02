@@ -883,6 +883,62 @@ test('dictionnaire araméen : l\'onglet « Abréviations » cherche un sigle, so
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
+test('dictionnaire araméen : l\'onglet « Sages » cherche un maître, affiche sa fiche et suit les liens maîtres / disciples', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Dictionnaire français – araméen');
+    await page.locator('#tool-gemara-tab-sages').click();
+    await expect(page.locator('#tool-gemara-tab-sages')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-tier-block')).toBeHidden();
+    await expect(page.locator('#tool-gemara-cats-label')).toHaveText('Époque et lieu');
+    const total = await page.locator('#tool-gemara-list .lex-card').count();
+    expect(total).toBeGreaterThanOrEqual(30);
+    await expect(page.locator('#tool-gemara-msg')).toContainText('sages du dictionnaire');
+    await expect(page.locator('#tool-gemara-cats button')).toHaveText(['Toutes', 'Tannaïm', 'Amoraïm d’Israël', 'Amoraïm de Babylonie']);
+
+    // Français, avec une autre graphie ; hébreu sans le titre.
+    await page.locator('#tool-gemara-input').fill('Akiba');
+    await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(1);
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he')).toHaveText('רַבִּי עֲקִיבָא');
+    await expect(page.locator('#tool-gemara-list .lex-card')).toContainText('Tannaïm');
+    await expect(page.locator('#tool-gemara-list .lex-card')).toContainText('Très cité');
+    await page.locator('#tool-gemara-input').fill('אביי');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('אַבָּיֵי');
+
+    // Les liens : de Rabbi Akiva à l'un de ses disciples, puis à son propre maître. Un maître sans fiche reste du texte simple.
+    await page.locator('#tool-gemara-input').fill('Rabbi Akiva');
+    const fiche = page.locator('#tool-gemara-list .lex-card').first();
+    await expect(fiche).toContainText('Nahoum Ich Gamzou');
+    expect(await fiche.getByRole('button', { name: /Nahoum/ }).count()).toBe(0);
+    await fiche.getByRole('button', { name: /Voir la fiche de Rabbi Meïr/ }).click();
+    await expect(page.locator('#tool-gemara-input')).toHaveValue('Rabbi Meïr');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('רַבִּי מֵאִיר');
+    await page.locator('#tool-gemara-list .lex-card').first().getByRole('button', { name: /Voir la fiche de Rabbi Akiva/ }).click();
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('רַבִּי עֲקִיבָא');
+
+    // Le filtre par époque et lieu, puis retour à tous.
+    await page.locator('#tool-gemara-input').fill('');
+    await page.locator('#tool-gemara-cat-amoraim_babylonie').click();
+    const babylone = await page.locator('#tool-gemara-list .lex-card').count();
+    expect(babylone).toBeGreaterThan(0);
+    expect(babylone).toBeLessThan(total);
+    await expect(page.locator('#tool-gemara-list .lex-card').first()).toContainText('Amoraïm de Babylonie');
+    await page.locator('#tool-gemara-cat-amoraim_babylonie').click();
+    await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(total);
+
+    // Un mot de la biographie : la Michna.
+    await page.locator('#tool-gemara-input').fill('michna');
+    await expect(page.locator('#tool-gemara-list .lex-card', { hasText: 'Rabbi Yehouda HaNasi' }).first()).toBeVisible();
+
+    // Revenir aux mots remet la saisie et les filtres à zéro.
+    await page.locator('#tool-gemara-tab-words').click();
+    await expect(page.locator('#tool-gemara-input')).toHaveValue('');
+    await expect(page.locator('#tool-gemara-tier-block')).toBeVisible();
+    await expect(page.locator('#tool-gemara-cats-label')).toHaveText('Catégorie');
+
+    // Pas de défilement horizontal sur un téléphone.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
 test('offrandes et sacrifices : sept onglets à filtrer, additionner et parcourir', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await ouvrir(page, 'Offrandes et sacrifices');
