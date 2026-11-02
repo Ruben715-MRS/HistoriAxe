@@ -58,13 +58,14 @@ Avant d'ajouter, vérifier ce qui suit (les tests et `build.py` en attrapent une
 - **La racine** : trois lettres, seulement quand elle est certaine. Deux mots de même racine forment une famille que l'écran affiche : une racine fausse se voit
   (ex. `שַׁתָּא`, « année », n'a pas la racine de `מִשְׁנָה`, « répéter » : homonymes, donc pas de racine commune).
 - **Le lien vers l'hébreu** (champ « équivalent hébreu ») : seulement si le mot existe dans le dictionnaire hébreu (`tests/gemaraCore.test.js` le vérifie).
+- **Un mot de la vie quotidienne** : donner le sens courant dans les textes (« חֲמָרָא » : l'âne) et signaler les homographes dangereux (« חַמְרָא », le vin, s'écrit avec les mêmes lettres : un seul des deux entre dans le dictionnaire, la remarque prévient). Écarter un mot dont les lettres sont une forme très fréquente d'un autre (« אִימָּא », mère, est aussi « אֵימָא », « dis ! », forme de אָמַר : c'est la seconde qu'on rencontre).
 - **Les traductions** : la première est la principale. Éviter qu'un synonyme proche d'un mot existant ait presque la même première traduction : le jeu ne les
   propose jamais ensemble (voir ci-dessous), mais une différence nette aide l'apprenant.
 - **Les formes écrites** (verbes surtout) : les consonnes seules, hors de l'écriture du mot lui-même.
 
 ## Choix
 
-- **Catégories** : `question`, `reponse`, `connecteur`, `source`, `raisonnement`, `droit`, `verbe` (verbes courants, au passé 3ᵉ personne), `monde` (personnes, choses, temps, nombres) (libellés sous `tools.gemara_cat_*` de `ui/fr.json`). Pour en
+- **Catégories** : `question`, `reponse`, `connecteur`, `source`, `raisonnement`, `droit`, `verbe` (verbes courants, au passé 3ᵉ personne), `monde` (personnes, famille, temps, nombres), `quotidien` (nourriture, maison, lieux, objets, corps, animaux, adjectifs courants) (libellés sous `tools.gemara_cat_*` de `ui/fr.json`). Pour en
   ajouter une : `CATEGORIES` dans `build.py`, puis le libellé.
 - **Paliers** : un classement éditorial, pas un décompte. 1 = les mots sans lesquels on ne suit pas une discussion ; 2 = le vocabulaire de la plupart
   des pages ; 3 = les termes propres à un traité (aujourd'hui ceux de Bava Kama : dommage, amende, vol, bœuf, fosse, gardien, peruta, plus la notion d'appui sur un verset ; le bouton du filtre n'apparaît que quand le palier a des mots).
