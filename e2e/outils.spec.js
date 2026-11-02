@@ -837,6 +837,52 @@ test('dictionnaire français – araméen (Guémara) : recherche dans les deux s
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
+test('dictionnaire araméen : l\'onglet « Abréviations » cherche un sigle, son développé ou sa traduction, et renvoie vers le mot', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Dictionnaire français – araméen');
+    // Onglet des mots par défaut ; le palier n'existe que pour les mots.
+    await expect(page.locator('#tool-gemara-tab-words')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-tier-block')).toBeVisible();
+
+    await page.locator('#tool-gemara-tab-abbr').click();
+    await expect(page.locator('#tool-gemara-tab-abbr')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-tier-block')).toBeHidden();
+    const total = await page.locator('#tool-gemara-list .lex-card').count();
+    expect(total).toBeGreaterThanOrEqual(30);
+    await expect(page.locator('#tool-gemara-msg')).toContainText('abréviations du dictionnaire');
+
+    // Un sigle, avec ou sans guillemet.
+    await page.locator('#tool-gemara-input').fill('מט');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('מ״ט');
+    await expect(page.locator('#tool-gemara-list .lex-card').first()).toContainText('quelle en est la raison');
+    // Une traduction en français, expression comprise.
+    await page.locator('#tool-gemara-input').fill('a fortiori');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('ק״ו');
+    // Un filtre de catégorie.
+    await page.locator('#tool-gemara-input').fill('');
+    await page.locator('#tool-gemara-cat-droit').click();
+    const droit = await page.locator('#tool-gemara-list .lex-card').count();
+    expect(droit).toBeGreaterThan(0);
+    expect(droit).toBeLessThan(total);
+    await page.locator('#tool-gemara-cat-droit').click();
+
+    // Le renvoi vers le mot : ת״ר → תָּנוּ רַבָּנַן dans l'onglet des mots.
+    await page.locator('#tool-gemara-input').fill('ת״ר');
+    await page.locator('#tool-gemara-list .lex-card').first().getByRole('button', { name: /dans les mots du dictionnaire/ }).click();
+    await expect(page.locator('#tool-gemara-tab-words')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('תָּנוּ רַבָּנַן');
+
+    // Dans l'onglet des mots, un sigle propose l'onglet des abréviations.
+    await page.locator('#tool-gemara-input').fill('ק״ו');
+    await expect(page.locator('#tool-gemara-abbr-hint')).toBeVisible();
+    await page.locator('#tool-gemara-abbr-hint').click();
+    await expect(page.locator('#tool-gemara-tab-abbr')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('ק״ו');
+
+    // Pas de défilement horizontal sur un téléphone.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
 test('offrandes et sacrifices : sept onglets à filtrer, additionner et parcourir', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await ouvrir(page, 'Offrandes et sacrifices');

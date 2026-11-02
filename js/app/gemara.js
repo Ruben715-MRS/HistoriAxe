@@ -8,16 +8,30 @@
 // La recherche est dans js/gemaraCore.js, les mots dans js/gemaraData.js (généré), les textes sous `tools.gemara_*` de ui/fr.json.
 // L'écran emprunte les classes du dictionnaire hébreu (`lex-*`, css/style.css). Tout ce qui vient de la saisie passe par textContent.
 
+// Deux onglets : les mots et les abréviations (sigles comme מ״ט ou ת״ר, voir js/gemaraCore.js). Le palier ne concerne que les mots.
+let gemaraTab = 'words';
 let gemaraTier = 'all';
 let gemaraCat = 'all';
 let gemaraLast = null;
 
 function toolGemaraInit() {
     toolEl('tool-gemara-input').value = '';
+    gemaraTab = 'words';
     gemaraTier = 'all';
     gemaraCat = 'all';
     toolGemaraTierHelp(false);
     toolGemaraUpdate();
+}
+
+// Change d'onglet : la saisie et les filtres repartent à zéro (une catégorie de mots n'existe pas toujours parmi les abréviations).
+function toolGemaraTab(tab) {
+    gemaraTab = tab === 'abbr' ? 'abbr' : 'words';
+    gemaraTier = 'all';
+    gemaraCat = 'all';
+    toolEl('tool-gemara-input').value = '';
+    toolGemaraUpdate();
+    const screen = toolEl('screen-tool-gemara');
+    if (screen) screen.scrollTop = 0;
 }
 
 function gemaraHebrew(tag, text, className) {
@@ -33,6 +47,11 @@ function gemaraCount(n) { return t(n === 1 ? 'tools.gemara_count_one' : 'tools.g
 
 // La recherche, puis les deux filtres (la famille d'une racine, elle, s'affiche toujours en entier).
 function gemaraCompute() {
+    if (gemaraTab === 'abbr') {
+        const abbr = GemaraCore.searchAbbreviations(toolEl('tool-gemara-input').value);
+        abbr.results = GemaraCore.filterAbbreviations(abbr.results, { cat: gemaraCat });
+        return abbr;
+    }
     const found = GemaraCore.search(toolEl('tool-gemara-input').value);
     if (found.kind !== 'root') found.results = GemaraCore.filter(found.results, { tier: gemaraTier, cat: gemaraCat });
     return found;
@@ -163,6 +182,62 @@ function gemaraCard(entry) {
     return card;
 }
 
+// La fiche d'une abréviation : le sigle en grand, son développé vocalisé, la traduction, et un bouton vers le mot du dictionnaire quand il y en a un.
+function gemaraAbbrCard(abbr) {
+    const card = document.createElement('article');
+    card.className = 'tool-result lex-card';
+    card.id = 'gem-abbr-' + abbr.id;
+
+    const head = document.createElement('div');
+    head.className = 'lex-head';
+    head.appendChild(gemaraHebrew('strong', abbr.sigle, 'lex-he'));
+    head.appendChild(gemaraHebrew('span', abbr.full, 'lex-full'));
+    const tr = document.createElement('span');
+    tr.className = 'lex-tr';
+    tr.textContent = abbr.tr;
+    head.appendChild(tr);
+    const cat = document.createElement('span');
+    cat.className = 'tool-small lex-pos';
+    cat.textContent = t('tools.gemara_abbr_cat_' + abbr.cat);
+    head.appendChild(cat);
+    card.appendChild(head);
+
+    const fr = document.createElement('p');
+    fr.className = 'lex-fr';
+    fr.textContent = abbr.fr.join(', ');
+    card.appendChild(fr);
+
+    if (abbr.note) {
+        const note = document.createElement('p');
+        note.className = 'tool-small';
+        note.textContent = abbr.note;
+        card.appendChild(note);
+    }
+
+    const word = GemaraCore.wordOf(abbr);
+    if (word) {
+        const foot = document.createElement('div');
+        foot.className = 'lex-foot';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-history-chip lex-chip';
+        btn.setAttribute('aria-label', t('tools.gemara_abbr_word_link_aria', { word: word.he }));
+        const [before, after] = t('tools.gemara_abbr_word_link', { word: '\u0000' }).split('\u0000');
+        btn.appendChild(document.createTextNode(before));
+        btn.appendChild(gemaraHebrew('span', word.he));
+        btn.appendChild(document.createTextNode(after || ''));
+        btn.onclick = () => {
+            gemaraTab = 'words';
+            gemaraTier = 'all';
+            gemaraCat = 'all';
+            toolGemaraSearch(word.he);
+        };
+        foot.appendChild(btn);
+        card.appendChild(foot);
+    }
+    return card;
+}
+
 // Remplit la recherche (par exemple avec une racine) et l'exécute.
 function toolGemaraSearch(text) {
     toolEl('tool-gemara-input').value = text;
@@ -179,9 +254,24 @@ function toolGemaraUpdate() {
 
 function toolGemaraRender() {
     const found = gemaraLast;
+    const abbr = gemaraTab === 'abbr';
     const msg = toolEl('tool-gemara-msg');
     const list = toolEl('tool-gemara-list');
     toolClear(list);
+    // L'onglet actif, le libellé et l'exemple de la saisie ; le palier ne concerne que les mots.
+    toolEl('tool-gemara-tab-words').setAttribute('aria-pressed', abbr ? 'false' : 'true');
+    toolEl('tool-gemara-tab-abbr').setAttribute('aria-pressed', abbr ? 'true' : 'false');
+    toolEl('tool-gemara-label').textContent = t(abbr ? 'tools.gemara_abbr_label' : 'tools.gemara_label');
+    toolEl('tool-gemara-input').placeholder = t(abbr ? 'tools.gemara_abbr_placeholder' : 'tools.gemara_placeholder');
+    toolEl('tool-gemara-tier-block').classList.toggle('hidden', abbr);
+    if (abbr) {
+        gemaraChips('tool-gemara-cats', GemaraCore.ABBR_CATEGORIES, gemaraCat, v => t(v === 'all' ? 'tools.gemara_cat_all' : 'tools.gemara_abbr_cat_' + v), toolGemaraCatPick, 'tool-gemara-cat-');
+        if (found.kind === 'all' && gemaraCat === 'all') msg.textContent = t('tools.gemara_abbr_all', { n: found.results.length });
+        else if (!found.results.length) msg.textContent = t('tools.gemara_abbr_none');
+        else msg.textContent = t(found.results.length === 1 ? 'tools.gemara_abbr_count_one' : 'tools.gemara_abbr_count', { n: found.results.length });
+        found.results.forEach(a => list.appendChild(gemaraAbbrCard(a)));
+        return;
+    }
     // Un palier sans mot (« spécialisé », pour l'instant) n'a pas de bouton : il ne mènerait qu'à une liste vide.
     const tiers = GemaraCore.TIERS.filter(tier => GemaraCore.filter(GemaraCore.ENTRIES, { tier: tier }).length > 0);
     gemaraChips('tool-gemara-tiers', tiers, gemaraTier, v => t(v === 'all' ? 'tools.gemara_tier_all' : 'tools.gemara_tier_' + v), toolGemaraTierPick, 'tool-gemara-tier-');
@@ -192,6 +282,18 @@ function toolGemaraRender() {
         msg.textContent = t('tools.gemara_all', { n: found.results.length });
     } else if (!found.results.length) {
         msg.textContent = t('tools.gemara_none');
+        // Aucun mot, mais ce qui est tapé est peut-être un sigle : on propose l'onglet des abréviations.
+        const typed = toolEl('tool-gemara-input').value.trim();
+        if (typed && GemaraCore.searchAbbreviations(typed).results.length) {
+            msg.textContent = t('tools.gemara_abbr_hint', { q: '\u2068' + typed + '\u2069' });
+            const go = document.createElement('button');
+            go.type = 'button';
+            go.className = 'tool-history-chip lex-chip';
+            go.id = 'tool-gemara-abbr-hint';
+            go.textContent = t('tools.gemara_abbr_hint_btn');
+            go.onclick = () => { toolGemaraTab('abbr'); toolGemaraSearch(typed); };
+            list.appendChild(go);
+        }
     } else if (found.formHits && found.formHits.length) {
         const n = found.formHits.length;
         msg.textContent = t(n === 1 ? 'tools.gemara_form_one' : 'tools.gemara_form_many', { form: '⁨' + toolEl('tool-gemara-input').value.trim() + '⁩', n: n }) + ' ' + gemaraCount(found.results.length);

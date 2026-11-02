@@ -1,6 +1,6 @@
 # Dictionnaire français – araméen (Guémara) : fabrication des données
 
-`js/gemaraData.js` est **généré** : on ne le modifie pas à la main. Les mots se corrigent et s'ajoutent dans `entries.tsv`, puis on régénère.
+`js/gemaraData.js` est **généré** : on ne le modifie pas à la main. Les mots se corrigent et s'ajoutent dans `entries.tsv`, les abréviations dans `abbreviations.tsv`, puis on régénère.
 
 Contrairement au dictionnaire hébreu (`scripts/lexicon/`), il n'y a pas de source lemmatisée libre pour l'araméen talmudique : **`entries.tsv` est écrit à la
 main et définit l'ensemble des mots**. Il est à relire par une personne compétente en araméen talmudique (vocalisations, traductions, remarques).
@@ -14,7 +14,7 @@ main et définit l'ensemble des mots**. Il est à relire par une personne compé
 2. Régénérer, puis lancer les tests :
 
 ```
-python3 -I scripts/gemara/build.py scripts/gemara/entries.tsv > js/gemaraData.js
+python3 -I scripts/gemara/build.py scripts/gemara/entries.tsv scripts/gemara/abbreviations.tsv > js/gemaraData.js
 npm test
 ```
 
@@ -23,6 +23,14 @@ npm test
 `build.py` refuse tout le lot à la première ligne invalide (champ manquant, catégorie ou origine inconnue, transcription hors alphabet, forme avec
 voyelles, doublon). `tests/gemaraCore.test.js` vérifie en plus que les liens vers l'hébreu mènent à un mot qui existe dans `js/lexiconData.js`
 (un équivalent absent du dictionnaire hébreu se laisse vide : le bouton n'apparaît pas).
+
+## Ajouter ou corriger une abréviation
+
+Éditer `abbreviations.tsv` (sept champs, séparés par des tabulations) : sigle (avec ״ ou ׳) · développé vocalisé · transcription · traductions · catégorie
+(`question`, `raisonnement`, `source`, `texte`, `droit`) · mot lié (facultatif : les consonnes du mot de `entries.tsv`, sans espace, lettres finales
+ordinaires ; il donne le bouton « Voir le mot ») · remarque (facultatif). `build.py` refuse un mot lié qui n'existe pas, un sigle en double ou sans guillemet.
+**Les sigles ambigus sont volontairement absents** (ר״י : Rabbi Yéhouda, Rabbi Yohanan ou Rabbi Yéhochoua selon le passage ; ר״ח…) : ils iront avec
+l'onglet « Sages », où le contexte les lève.
 
 ## Choix
 
@@ -35,9 +43,10 @@ voyelles, doublon). `tests/gemaraCore.test.js` vérifie en plus que les liens ve
 - **Préfixes** : le ד (« qui, de ») s'ajoute à ceux de l'hébreu (ו ה ב ל כ מ ש) ; ils ne sont retirés que si le mot tel quel ne donne rien.
 - **Expressions** : une entrée peut compter plusieurs mots (מַאי טַעְמָא) ; on la trouve aussi par un seul de ses mots.
 - **Transcription** : à la française, comme le dictionnaire hébreu (ch = ש, kh = כ, ḥ = ח, ʿ = ע), écrite à la main ici.
+- **Abréviations** : un second jeu d'entrées, avec sa propre recherche (le sigle avec ou sans guillemet : מ״ט, מ"ט, מט ; le développé ou un de ses mots, préfixe collé retiré ; la traduction en français, expression comprise). Elles sont triées par catégorie, indépendantes des catégories des mots.
 - **Pas de référence au Talmud pour l'instant** : une référence à un passage n'est donnée que si elle a été vérifiée.
 
 ## Prochaines étapes prévues
 
-Les abréviations (ת״ר, מ״ט, ש״מ…, avec une recherche directe), les sages cités avec leur courte biographie (un onglet distinct), le jeu
+Les sages cités avec leur courte biographie (un onglet distinct), le jeu
 d'entraînement sur le modèle de « Mots essentiels », puis l'extension à 600–800 mots par paliers.

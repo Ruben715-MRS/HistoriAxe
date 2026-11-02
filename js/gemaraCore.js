@@ -8,6 +8,8 @@
 //  - Les formes : il n'existe pas de texte lemmatisé libre du Talmud ; les formes écrites (אמרינן, אימא…) sont donc écrites à la main dans chaque
 //    entrée (champ « formes » de scripts/gemara/entries.tsv) et forment l'index des formes, comme js/lexiconForms.js pour la Bible.
 //  - Les expressions : une entrée peut compter plusieurs mots (מַאי טַעְמָא) ; on la trouve aussi en tapant un seul de ses mots (טעמא).
+//  - Les abréviations (ת״ר, מ״ט…) forment un second jeu d'entrées, avec leur propre recherche (`searchAbbreviations`) : on tape le sigle avec ou sans
+//    guillemet (מ״ט, מ"ט, מט), son développé (קל וחומר) ou un de ses mots, ou la traduction en français. Les sigles ambigus (ר״י…) en sont absents.
 //  - Les paliers (1 essentiel, 2 courant, 3 spécialisé) remplacent les niveaux de fréquence dans la Torah : on ne dispose pas de comptes fiables,
 //    c'est un classement éditorial. Les catégories (question, réponse, mot de liaison, source, raisonnement, droit) servent de second filtre.
 // Les entrées sont rangées dans l'ordre du fichier de données : à score égal, la première passe avant.
@@ -26,6 +28,7 @@
     var MAX_RESULTS = 200;
     var CATEGORIES = Data.CATEGORIES.slice();
     var TIERS = [1, 2, 3];
+    var ABBR_CATEGORIES = Data.ABBR_CATEGORIES.slice();
 
     var ENTRIES = Data.ENTRIES.map(function (e, i) {
         var key = normalizeHebrew(e[0]);
@@ -39,7 +42,23 @@
         };
     });
 
+    // Les abréviations : le sigle sans guillemet (clé de recherche), les mots du développé, et le mot lié du dictionnaire (ou null).
+    var ABBREVIATIONS = Data.ABBREVIATIONS.map(function (a, i) {
+        return {
+            id: i, sigle: a[0], full: a[1], tr: a[2], fr: a[3], cat: a[4], wordKey: a[5] || null, note: a[6] || null,
+            key: normalizeHebrew(a[0]),
+            wordKeys: a[1].split(/[\s־]+/).map(normalizeHebrew).filter(Boolean),
+            frKeys: a[3].map(normalizeFrench)
+        };
+    });
+
     function entryById(id) { return ENTRIES[id] || null; }
+
+    // Le mot du dictionnaire auquel renvoie une abréviation (écriture sans voyelles, sans espace), ou null.
+    function wordOf(abbr) {
+        if (!abbr || !abbr.wordKey) return null;
+        return ENTRIES.find(function (e) { return e.key.replace(/\s/g, '') === abbr.wordKey; }) || null;
+    }
 
     // Tous les mots d'une racine (écrite avec ou sans voyelles), dans l'ordre du dictionnaire.
     function family(rootText) {
@@ -125,7 +144,7 @@
                 var s = 0;
                 var words = g.split(' ');
                 if (g === q) s = i === 0 ? 100 : 90;
-                else if (words.indexOf(q) >= 0) s = 70;                  // le mot dans une expression : « il a dit »
+                else if (words.indexOf(q) >= 0 || (' ' + g + ' ').indexOf(' ' + q + ' ') >= 0) s = 70;   // le mot, ou l'expression, dans une traduction : « il a dit », « a fortiori »
                 else if (g.indexOf(q) === 0) s = 60;                     // un début de traduction : « rais » → « raisonnement »
                 else if (q.length >= 3 && words.some(function (w) { return w.indexOf(q) === 0; })) s = 40;
                 score = Math.max(score, s);
@@ -134,6 +153,53 @@
         });
         scored.sort(function (a, b) { return b.score - a.score || a.entry.id - b.entry.id; });
         return { kind: 'french', results: scored.slice(0, MAX_RESULTS).map(function (s) { return s.entry; }) };
+    }
+
+    // Un des mots d'un développé, avec ou sans le préfixe collé (« וחומר » se trouve aussi par « חומר » ; il reste au moins trois lettres).
+    function hasWord(wordKeys, key) {
+        return wordKeys.some(function (w) { return w === key || (w.length >= 4 && PREFIXES.indexOf(w.charAt(0)) >= 0 && w.slice(1) === key); });
+    }
+
+    // La recherche d'une abréviation : par le sigle (100 : exact ; 50 : début), par un mot du développé (60), ou par la traduction (comme searchFrench).
+    function searchAbbreviations(text) {
+        var s = String(text == null ? '' : text).trim();
+        if (!s) return { kind: 'all', results: ABBREVIATIONS.slice() };
+        var scored = [];
+        if (hasHebrew(s)) {
+            var key = normalizeHebrew(s);
+            ABBREVIATIONS.forEach(function (a) {
+                var score = 0;
+                if (a.key === key) score = 100;
+                else if (key.length >= 2 && a.key.indexOf(key) === 0) score = 50;
+                else if (hasWord(a.wordKeys, key)) score = 60;
+                else if (key.length >= 3 && a.wordKeys.join('') === key) score = 95;      // le développé entier, espaces compris : « קל וחומר »
+                if (score) scored.push({ entry: a, score: score });
+            });
+        } else {
+            var q = normalizeFrench(s);
+            if (!q) return { kind: 'empty', results: [] };
+            ABBREVIATIONS.forEach(function (a) {
+                var score = 0;
+                a.frKeys.forEach(function (g, i) {
+                    var sc = 0;
+                    var words = g.split(' ');
+                    if (g === q) sc = i === 0 ? 100 : 90;
+                    else if (words.indexOf(q) >= 0 || (' ' + g + ' ').indexOf(' ' + q + ' ') >= 0) sc = 70;
+                    else if (g.indexOf(q) === 0) sc = 60;
+                    else if (q.length >= 3 && words.some(function (w) { return w.indexOf(q) === 0; })) sc = 40;
+                    score = Math.max(score, sc);
+                });
+                if (score) scored.push({ entry: a, score: score });
+            });
+        }
+        scored.sort(function (x, y) { return y.score - x.score || x.entry.id - y.entry.id; });
+        return { kind: 'abbreviations', results: scored.map(function (x) { return x.entry; }) };
+    }
+
+    // Le filtre par catégorie d'une liste d'abréviations ; 'all', null ou rien = pas de filtre.
+    function filterAbbreviations(list, opts) {
+        var cat = opts && opts.cat;
+        return list.filter(function (a) { return isAll(cat) || a.cat === cat; });
     }
 
     // La recherche : de l'araméen si le texte contient une lettre hébraïque, du français sinon. Un texte vide donne tout le dictionnaire.
@@ -159,6 +225,8 @@
 
     return {
         ENTRIES: ENTRIES, CATEGORIES: CATEGORIES, TIERS: TIERS, PREFIXES: PREFIXES,
-        entryById: entryById, family: family, search: search, filter: filter, categoryStats: categoryStats
+        ABBREVIATIONS: ABBREVIATIONS, ABBR_CATEGORIES: ABBR_CATEGORIES,
+        entryById: entryById, family: family, search: search, filter: filter, categoryStats: categoryStats,
+        searchAbbreviations: searchAbbreviations, filterAbbreviations: filterAbbreviations, wordOf: wordOf
     };
 });

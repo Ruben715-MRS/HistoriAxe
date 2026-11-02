@@ -15115,6 +15115,7 @@ body[data-view-profile="religieux"] .league-btn {
 .lex-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .lex-he { font-size: 28px; line-height: 1.3; color: var(--text-dark); }
 .lex-tr { font-size: 15px; font-style: italic; color: var(--text-dark); }
+.lex-full { font-size: 19px; line-height: 1.3; color: var(--text-dark); }
 .lex-pos { flex-basis: 100%; }
 .lex-fr { margin: 0; font-size: 16px; font-weight: 700; color: var(--text-dark); }
 .lex-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

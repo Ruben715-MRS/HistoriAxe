@@ -2346,11 +2346,15 @@
         <h2 class="header-title" data-i18n="tools.gemara_title">Dictionnaire français – araméen (Guémara)</h2>
         <p class="modes-header-subtitle" data-i18n="tools.gemara_intro"></p>
         <div class="tool-panel">
-            <div class="tool-field">
-                <label for="tool-gemara-input" data-i18n="tools.gemara_label">Un mot français ou araméen</label>
-                <input type="text" id="tool-gemara-input" class="tool-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="pourquoi, מאי…" data-i18n-attr="placeholder:tools.gemara_placeholder" oninput="toolGemaraUpdate()">
+            <div class="tool-history-chips" id="tool-gemara-tabs" role="group" aria-label="Mots ou abréviations" data-i18n-attr="aria-label:tools.gemara_tabs_aria">
+                <button type="button" class="tool-history-chip" id="tool-gemara-tab-words" aria-pressed="true" onclick="toolGemaraTab('words')" data-i18n="tools.gemara_tab_words">Mots</button>
+                <button type="button" class="tool-history-chip" id="tool-gemara-tab-abbr" aria-pressed="false" onclick="toolGemaraTab('abbr')" data-i18n="tools.gemara_tab_abbr">Abréviations</button>
             </div>
-            <div class="lex-levels">
+            <div class="tool-field">
+                <label for="tool-gemara-input" id="tool-gemara-label"></label>
+                <input type="text" id="tool-gemara-input" class="tool-input" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="toolGemaraUpdate()">
+            </div>
+            <div class="lex-levels" id="tool-gemara-tier-block">
                 <div class="lex-levels-head">
                     <span class="tool-small" id="tool-gemara-tiers-label" data-i18n="tools.gemara_tier_label">Palier</span>
                     <button type="button" class="lex-help-btn" id="tool-gemara-tier-help-btn" aria-expanded="false" aria-controls="tool-gemara-tier-help" aria-label="Expliquer les paliers" data-i18n-attr="aria-label:tools.gemara_tier_help_btn" onclick="toolGemaraTierHelp()">?</button>

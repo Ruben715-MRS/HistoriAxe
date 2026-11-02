@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Dictionnaire français – araméen (Guémara) : assemble js/gemaraData.js à partir de entries.tsv (voir README.md).
+"""Dictionnaire français – araméen (Guémara) : assemble js/gemaraData.js à partir de entries.tsv (les mots) et abbreviations.tsv (les sigles) (voir README.md).
 
-Contrairement au dictionnaire hébreu, il n'y a pas de source lemmatisée libre : entries.tsv est écrit à la main et DÉFINIT l'ensemble des mots.
-Le script valide chaque ligne (champs, catégorie, palier, transcription) et refuse tout le lot à la première erreur.
-Usage : python3 -I scripts/gemara/build.py scripts/gemara/entries.tsv > js/gemaraData.js
+Contrairement au dictionnaire hébreu, il n'y a pas de source lemmatisée libre : ces deux fichiers sont écrits à la main et DÉFINISSENT l'ensemble des entrées.
+Le script valide chaque ligne (champs, catégorie, palier, transcription, lien d'un sigle vers un mot) et refuse tout le lot à la première erreur.
+Usage : python3 -I scripts/gemara/build.py scripts/gemara/entries.tsv scripts/gemara/abbreviations.tsv > js/gemaraData.js
 """
 import json
 import re
 import sys
 
 CATEGORIES = ['question', 'reponse', 'connecteur', 'source', 'raisonnement', 'droit']
+ABBR_CATEGORIES = ['question', 'raisonnement', 'source', 'texte', 'droit']
 ORIGINS = ['araméen', 'hébreu', 'commun']
 TIERS = [1, 2, 3]
 HEBREW = re.compile('[א-ת]')
@@ -17,8 +18,8 @@ TRANSLIT = re.compile(r"^[a-zéïḥʿ' -]+$")
 CONSONANTS = re.compile('^[א-ת]+$')
 
 
-def fail(n, message):
-    sys.exit('entries.tsv, ligne %d : %s' % (n, message))
+def fail(n, message, name='entries.tsv'):
+    sys.exit('%s, ligne %d : %s' % (name, n, message))
 
 
 def parse(path):
@@ -61,10 +62,55 @@ def parse(path):
     return entries
 
 
+SIGLE = re.compile('^[א-ת]+[״׳"\']?[א-ת]*[׳\']?$')
+
+
+def key_of(text):
+    """Les lettres hébraïques seules (sans voyelles ni ponctuation), lettres finales ramenées à la forme ordinaire."""
+    finals = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'}
+    return ''.join(finals.get(c, c) for c in text if 'א' <= c <= 'ת')
+
+
+def parse_abbreviations(path, word_keys):
+    name = 'abbreviations.tsv'
+    out = []
+    seen = set()
+    with open(path, encoding='utf-8') as f:
+        for n, line in enumerate(f, 1):
+            line = line.rstrip('\n')
+            if not line.strip() or line.startswith('#'):
+                continue
+            cols = line.split('\t')
+            if len(cols) != 7:
+                fail(n, '%d champs au lieu de 7' % len(cols), name)
+            sigle, full, tr, fr, cat, word, note = [c.strip() for c in cols]
+            if not HEBREW.search(sigle) or not any(m in sigle for m in '״׳"\''):
+                fail(n, 'sigle « %s » : lettres hébraïques et guillemet (״) ou apostrophe (׳)' % sigle, name)
+            k = key_of(sigle)
+            if len(k) < 2 or k in seen:
+                fail(n, 'sigle « %s » : trop court ou en double' % sigle, name)
+            seen.add(k)
+            if not HEBREW.search(full):
+                fail(n, 'développé sans lettre hébraïque', name)
+            if not TRANSLIT.match(tr):
+                fail(n, 'transcription « %s »' % tr, name)
+            glosses = [g.strip() for g in fr.split(';') if g.strip()]
+            if not glosses:
+                fail(n, 'aucune traduction', name)
+            if cat not in ABBR_CATEGORIES:
+                fail(n, 'catégorie inconnue « %s »' % cat, name)
+            word = key_of(word)
+            if word and word not in word_keys:
+                fail(n, 'mot lié « %s » : absent de entries.tsv' % word, name)
+            out.append([sigle, full, tr, glosses, cat, word or None, note or None])
+    return out
+
+
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 3:
         sys.exit(__doc__)
     entries = parse(sys.argv[1])
+    abbreviations = parse_abbreviations(sys.argv[2], set(key_of(e[0]) for e in entries))
     out = [
         '// =========================================================================',
         '// === HISTORIAXE — DICTIONNAIRE FRANÇAIS – ARAMÉEN (GUÉMARA) (données) ===',
@@ -75,6 +121,8 @@ def main():
         '// Chaque entrée : [mot vocalisé, transcription, catégorie, traductions (la première est la principale), racine à trois lettres ou null,',
         '//    origine (araméen, hébreu ou commun), remarque ou null, formes écrites (consonnes seules, séparées par des espaces),',
         '//    équivalent hébreu (consonnes seules) ou null, palier (1 essentiel, 2 courant, 3 spécialisé)]',
+        '// Chaque abréviation : [sigle, développé vocalisé, transcription, traductions (la première est la principale), catégorie,',
+        '//    mot lié (consonnes du mot de ENTRIES, sans espace) ou null, remarque ou null]',
         '',
         '(function (root, factory) {',
         "    if (typeof module === 'object' && typeof module.exports === 'object') module.exports = factory();",
@@ -83,6 +131,7 @@ def main():
         "    'use strict';",
         '',
         '    var CATEGORIES = %s;' % json.dumps(CATEGORIES),
+        '    var ABBR_CATEGORIES = %s;' % json.dumps(ABBR_CATEGORIES),
         '',
         '    var ENTRIES = [',
     ]
@@ -90,7 +139,11 @@ def main():
     out += [
         '    ];',
         '',
-        '    return { CATEGORIES: CATEGORIES, ENTRIES: ENTRIES };',
+        '    var ABBREVIATIONS = [',
+        ',\n'.join('        ' + json.dumps(a, ensure_ascii=False) for a in abbreviations),
+        '    ];',
+        '',
+        '    return { CATEGORIES: CATEGORIES, ABBR_CATEGORIES: ABBR_CATEGORIES, ENTRIES: ENTRIES, ABBREVIATIONS: ABBREVIATIONS };',
         '});',
         '',
     ]

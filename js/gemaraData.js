@@ -7,6 +7,8 @@
 // Chaque entrée : [mot vocalisé, transcription, catégorie, traductions (la première est la principale), racine à trois lettres ou null,
 //    origine (araméen, hébreu ou commun), remarque ou null, formes écrites (consonnes seules, séparées par des espaces),
 //    équivalent hébreu (consonnes seules) ou null, palier (1 essentiel, 2 courant, 3 spécialisé)]
+// Chaque abréviation : [sigle, développé vocalisé, transcription, traductions (la première est la principale), catégorie,
+//    mot lié (consonnes du mot de ENTRIES, sans espace) ou null, remarque ou null]
 
 (function (root, factory) {
     if (typeof module === 'object' && typeof module.exports === 'object') module.exports = factory();
@@ -15,6 +17,7 @@
     'use strict';
 
     var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit"];
+    var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit"];
 
     var ENTRIES = [
         ["מַאי", "maï", "question", ["quoi ?", "que ?", "qu’est-ce que ?"], null, "araméen", "Le mot interrogatif le plus fréquent de la Guémara : l’équivalent araméen de מַה. Il ouvre la plupart des questions (« qu’est-ce que c’est ? », « que veut dire… ? »).", "", "מה", 1],
@@ -56,5 +59,44 @@
         ["פָּטוּר", "patour", "droit", ["exempt", "quitte", "non tenu"], "פטר", "hébreu", "Contraire de חַיָּיב : il n’a ni dette ni peine, ou il est dispensé d’un commandement.", "פטור פטורין פטרו", null, 1]
     ];
 
-    return { CATEGORIES: CATEGORIES, ENTRIES: ENTRIES };
+    var ABBREVIATIONS = [
+        ["מ״ט", "מַאי טַעְמָא", "maï taʿma", ["quelle en est la raison ?", "pourquoi ?"], "question", "מאיטעמא", "On demande à un maître de justifier son avis."],
+        ["ק״ו", "קַל וָחוֹמֶר", "kal vaḥomer", ["raisonnement a fortiori", "à plus forte raison"], "raisonnement", null, "Littéralement « léger et lourd » : ce qui vaut dans un cas léger vaut a fortiori dans un cas plus grave. C’est la première des treize règles d’interprétation de Rabbi Ichmaël."],
+        ["ג״ש", "גְּזֵרָה שָׁוָה", "guezéra chava", ["analogie verbale", "règle d’analogie"], "raisonnement", null, "Deux versets qui emploient le même mot s’éclairent l’un l’autre : la règle d’un cas s’applique à l’autre."],
+        ["כ״ש", "כָּל שֶׁכֵּן", "kol chekén", ["à plus forte raison"], "raisonnement", null, "Voisin de ק״ו : il conclut d’un cas à un autre, plus fort encore."],
+        ["ה״ה", "הוּא הַדִּין", "hou hadin", ["il en va de même", "c’est la même règle"], "raisonnement", null, "Littéralement « c’est le même jugement » : la règle énoncée pour un cas vaut aussi pour un autre."],
+        ["ה״נ", "הָכִי נַמִּי", "hakhi nami", ["de même", "c’est aussi le cas"], "raisonnement", null, "Une réponse qui confirme : « en effet, c’est la même chose ici »."],
+        ["ס״ד", "סָלְקָא דַּעְתָּךְ", "salka daʿtakh", ["on pourrait penser", "il te vient à l’esprit"], "raisonnement", null, "Littéralement « cela monte à ton esprit ». Introduit une hypothèse, que la suite du passage corrige en général."],
+        ["ה״א", "הֲוָה אֲמִינָא", "havé aminna", ["j’aurais pensé"], "raisonnement", null, "On présente ce qu’on aurait pensé avant d’entendre l’enseignement qui vient."],
+        ["ל״ש", "לָא שְׁנָא", "la chena", ["il n’y a pas de différence"], "raisonnement", null, "Souvent en couple : « לָא שְׁנָא… וְלָא שְׁנָא » (« peu importe que… ou que… »)."],
+        ["ה״ק", "הָכִי קָאָמַר", "hakhi kaamar", ["voici ce qu’il dit", "il veut dire ainsi"], "raisonnement", null, "Introduit une explication qui précise le sens d’une phrase."],
+        ["אע״פ", "אַף עַל פִּי", "af ʿal pi", ["bien que", "même si"], "raisonnement", null, "Une concession : « même si… »."],
+        ["ת״ר", "תָּנוּ רַבָּנַן", "tanou rabanan", ["nos maîtres ont enseigné"], "source", "תנורבננ", "Introduit une braïta, un enseignement des Tannaïm qui ne figure pas dans la Michna."],
+        ["ש״מ", "שְׁמַע מִינַּהּ", "chema minah", ["apprends-en que", "on en déduit que"], "source", "שמעמינה", "La conclusion qu’on tire d’un passage."],
+        ["ת״ש", "תָּא שְׁמַע", "ta chema", ["viens et entends", "voici une preuve"], "source", null, "Introduit une preuve tirée d’un enseignement, pour trancher une question."],
+        ["ת״ק", "תַּנָּא קַמָּא", "tana kama", ["le premier Tanna", "le premier avis"], "source", null, "Le maître dont l’avis est cité en premier dans une Michna ou une braïta, avant qu’un autre ne le conteste."],
+        ["מ״ד", "מַאן דְּאָמַר", "man déamar", ["celui qui dit", "selon l’avis que…"], "source", null, "Désigne une opinion sans nommer son auteur : « selon celui qui dit que… »."],
+        ["כ״ע", "כּוּלֵּי עָלְמָא", "koulé ʿalma", ["tout le monde", "tous les maîtres"], "source", "כוליעלמא", "Signale l’unanimité : tous sont d’accord, et la divergence porte sur autre chose."],
+        ["ב״ה", "בֵּית הִלֵּל", "beit hillel", ["l’école de Hillel"], "source", null, "Avec ב״ש, les deux grandes écoles de l’époque du Second Temple. La règle suit en général Beit Hillel."],
+        ["ב״ש", "בֵּית שַׁמַּאי", "beit chamaï", ["l’école de Chammaï"], "source", null, "Voir ב״ה."],
+        ["ש״ס", "שִׁשָּׁה סְדָרִים", "chicha sédarim", ["les six ordres", "le Talmud"], "texte", null, "Les six ordres de la Michna ; par extension, tout le Talmud."],
+        ["ב״ק", "בָּבָא קַמָּא", "bava kama", ["Bava Kama (« la première porte »)"], "texte", null, "Traité du Talmud sur les dommages."],
+        ["ב״מ", "בָּבָא מְצִיעָא", "bava métsia", ["Bava Metsia (« la porte du milieu »)"], "texte", null, "Traité du Talmud sur les litiges d’argent et d’objets trouvés ou confiés."],
+        ["ב״ב", "בָּבָא בַּתְרָא", "bava batra", ["Bava Batra (« la dernière porte »)"], "texte", null, "Traité du Talmud sur la propriété, les ventes et les successions."],
+        ["ע״ז", "עֲבוֹדָה זָרָה", "avoda zara", ["idolâtrie", "traité Avoda Zara"], "texte", null, null],
+        ["ר״ה", "רֹאשׁ הַשָּׁנָה", "roch hachana", ["Nouvel An", "traité Roch Hachana"], "texte", null, null],
+        ["ע״א", "עַמּוּד א", "ʿamoud alef", ["recto (première face d’un feuillet)"], "texte", null, "Dans une référence comme « בבא קמא ב ע״א » : feuillet 2, première face."],
+        ["ע״ב", "עַמּוּד ב", "ʿamoud bet", ["verso (seconde face d’un feuillet)"], "texte", null, "Voir ע״א."],
+        ["ד״ה", "דִּבּוּר הַמַּתְחִיל", "dibour hamatḥil", ["début de citation"], "texte", null, "Les commentaires de Rachi et des Tossafistes ouvrent chaque remarque par les premiers mots du passage commenté."],
+        ["ע״כ", "עַד כָּאן", "ʿad kan", ["jusqu’ici"], "texte", null, "Marque la fin d’une citation."],
+        ["ה״ג", "הָכִי גָּרְסִינַן", "hakhi garsinan", ["ainsi nous lisons"], "texte", null, "Dans un commentaire, l’auteur indique la leçon du texte qu’il retient."],
+        ["ד״א", "דָּבָר אַחֵר", "davar aḥer", ["autre explication", "autre chose"], "texte", null, "Introduit une seconde explication."],
+        ["ס״ת", "סֵפֶר תּוֹרָה", "séfer tora", ["rouleau de la Torah"], "texte", null, null],
+        ["וכו׳", "וְכוּלֵּי", "vékoulé", ["et le reste", "et ainsi de suite"], "texte", null, "On cite le début d’un passage et on abrège la suite."],
+        ["ב״ד", "בֵּית דִּין", "beit din", ["tribunal rabbinique", "cour de justice"], "droit", null, null],
+        ["מ״ע", "מִצְוַת עֲשֵׂה", "mitsvat ʿassé", ["commandement positif"], "droit", null, "Un « tu feras ». Son contraire : ל״ת."],
+        ["ל״ת", "לֹא תַעֲשֶׂה", "lo taʿassé", ["commandement négatif", "interdiction"], "droit", null, "Un « tu ne feras pas ». Son contraire : מ״ע."]
+    ];
+
+    return { CATEGORIES: CATEGORIES, ABBR_CATEGORIES: ABBR_CATEGORIES, ENTRIES: ENTRIES, ABBREVIATIONS: ABBREVIATIONS };
 });

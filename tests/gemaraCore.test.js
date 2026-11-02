@@ -130,6 +130,9 @@ test('les catégories : chacune est utilisée, et le total y est', () => {
 test('la source, les données générées, l\'écran et le service worker sont d\'accord', () => {
     const rows = read('scripts/gemara/entries.tsv').split('\n').filter(l => l.trim() && !l.startsWith('#'));
     assert.equal(rows.length, G.ENTRIES.length, 'entries.tsv et js/gemaraData.js : régénérer avec scripts/gemara/build.py');
+    const abbrRows = read('scripts/gemara/abbreviations.tsv').split('\n').filter(l => l.trim() && !l.startsWith('#'));
+    assert.equal(abbrRows.length, G.ABBREVIATIONS.length, 'abbreviations.tsv et js/gemaraData.js : régénérer avec scripts/gemara/build.py');
+    abbrRows.forEach((row, i) => assert.equal(row.split('\t')[0], G.ABBREVIATIONS[i].sigle, 'abréviation, ligne ' + (i + 1)));
     rows.forEach((row, i) => assert.equal(row.split('\t')[0], G.ENTRIES[i].he, 'ligne ' + (i + 1)));
     const sw = read('sw.js');
     ['js/gemaraData.js', 'js/gemaraCore.js', 'js/app/gemara.js'].forEach(f => assert.ok(sw.includes("'./" + f + "'"), f + ' absent de sw.js'));
@@ -148,8 +151,79 @@ test('les textes de l\'écran existent tous dans ui/fr.json', () => {
         for (const m of read(f).matchAll(/(?:data-i18n(?:-attr)?="(?:[a-z-]+:)?tools\.|t\('tools\.)(gemara_[a-zéè_0-9]+)/g)) { if (!m[1].endsWith('_')) used.add(m[1]); }
     }
     G.CATEGORIES.forEach(c => used.add('gemara_cat_' + c));
+    G.ABBR_CATEGORIES.forEach(c => used.add('gemara_abbr_cat_' + c));
     G.ENTRIES.forEach(e => used.add('gemara_origin_' + e.origin));
     [1, 2, 3].forEach(n => { used.add('gemara_tier_' + n); used.add('gemara_badge_' + n); });
     assert.ok(used.size > 20);
     used.forEach(k => assert.ok(typeof ui[k] === 'string' && ui[k].length > 0, 'tools.' + k + ' manque dans ui/fr.json'));
+});
+
+// --- Les abréviations ---------------------------------------------------------------------------------------------------------------
+
+const sigles = (r) => r.results.map(a => a.sigle);
+const firstSigle = (q) => { const r = G.searchAbbreviations(q).results[0]; return r && r.sigle; };
+
+test('abréviations : chaque sigle est complet, unique, et son mot lié existe', () => {
+    assert.ok(G.ABBREVIATIONS.length >= 30, 'effectif : ' + G.ABBREVIATIONS.length);
+    const keys = new Set();
+    G.ABBREVIATIONS.forEach(a => {
+        assert.match(a.sigle, /[״׳"']/, a.sigle + ' : le sigle porte un guillemet ou une apostrophe');
+        assert.ok(a.key.length >= 2 && !keys.has(a.key), a.sigle + ' : sigle trop court ou en double');
+        keys.add(a.key);
+        assert.ok(a.full !== a.wordKeys.join('') && /[א-ת]/.test(a.full), a.sigle + ' : développé vocalisé');
+        assert.match(a.tr, /^[a-zéïḥʿ' -]+$/, a.sigle + ' : transcription « ' + a.tr + ' »');
+        assert.ok(a.fr.length >= 1 && a.fr.every(f => f.length > 0), a.sigle);
+        assert.ok(G.ABBR_CATEGORIES.includes(a.cat), a.sigle + ' : catégorie ' + a.cat);
+        if (a.wordKey) assert.ok(G.wordOf(a), a.sigle + ' : le mot lié « ' + a.wordKey + ' » n’existe pas dans les mots');
+    });
+    G.ABBR_CATEGORIES.forEach(c => assert.ok(G.ABBREVIATIONS.some(a => a.cat === c), c + ' est vide'));
+});
+
+test('abréviations : le sigle initial est bien celui du développé (les lettres, dans l\'ordre)', () => {
+    // Un sigle est fait de la première lettre de chaque mot du développé (hors préfixe collé) ; le seul écart connu est listé.
+    const known = new Set(['וכו׳']);        // « וכולי » : le sigle garde trois lettres du mot
+    G.ABBREVIATIONS.forEach(a => {
+        if (known.has(a.sigle)) return;
+        const initials = a.wordKeys.map(w => w.charAt(0)).join('');
+        assert.equal(a.key, initials, a.sigle + ' ≠ initiales de « ' + a.full + ' »');
+    });
+});
+
+test('recherche d\'une abréviation : avec ou sans guillemet, quelle que soit sa forme', () => {
+    ['מ״ט', 'מ"ט', 'מט', 'מ״ט '].forEach(q => assert.equal(firstSigle(q), 'מ״ט', q));
+    assert.equal(firstSigle('ת״ר'), 'ת״ר');
+    assert.equal(firstSigle('כ״ע'), 'כ״ע');
+    assert.equal(firstSigle('אעפ'), 'אע״פ');
+    assert.equal(firstSigle('וכו'), 'וכו׳');
+});
+
+test('recherche d\'une abréviation : par le développé ou un de ses mots, préfixe collé compris', () => {
+    assert.equal(firstSigle('קל וחומר'), 'ק״ו', 'développé entier, espaces compris');
+    assert.equal(firstSigle('קַל וָחוֹמֶר'), 'ק״ו', 'avec voyelles');
+    assert.ok(sigles(G.searchAbbreviations('חומר')).includes('ק״ו'), 'par « חומר », le ו collé étant retiré');
+    assert.ok(sigles(G.searchAbbreviations('טעמא')).includes('מ״ט'));
+    assert.ok(sigles(G.searchAbbreviations('אמר')).includes('מ״ד'), 'par « אמר », le ד collé étant retiré');
+});
+
+test('recherche d\'une abréviation : en français, sans accents, expression comprise', () => {
+    assert.equal(firstSigle('pourquoi'), 'מ״ט');
+    assert.ok(sigles(G.searchAbbreviations('a fortiori')).includes('ק״ו'), 'une expression au milieu d\'une traduction');
+    assert.ok(sigles(G.searchAbbreviations('ecole')).includes('ב״ה') && sigles(G.searchAbbreviations('ecole')).includes('ב״ש'));
+    assert.equal(G.searchAbbreviations('xyzzy').results.length, 0);
+    assert.equal(G.searchAbbreviations('').results.length, G.ABBREVIATIONS.length);
+});
+
+test('les abréviations : le filtre par catégorie, et le renvoi vers le mot du dictionnaire', () => {
+    const all = G.ABBREVIATIONS;
+    const droit = G.filterAbbreviations(all, { cat: 'droit' });
+    assert.ok(droit.length > 0 && droit.length < all.length && droit.every(a => a.cat === 'droit'));
+    assert.equal(G.filterAbbreviations(all, { cat: 'all' }).length, all.length);
+    assert.equal(G.wordOf(all.find(a => a.sigle === 'ת״ר')).he, 'תָּנוּ רַבָּנַן');
+    assert.equal(G.wordOf(all.find(a => a.sigle === 'מ״ט')).he, 'מַאי טַעְמָא');
+    assert.equal(G.wordOf(all.find(a => a.sigle === 'ק״ו')), null, 'pas de mot lié : null');
+});
+
+test('la recherche de mots : une expression au milieu d\'une traduction se trouve aussi', () => {
+    assert.ok(he(G.search('que cela reste')).includes('תֵּיקוּ'));
+    assert.ok(he(G.search('a ete enseigne')).includes('תַּנְיָא'));
 });
