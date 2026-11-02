@@ -17,7 +17,11 @@ test('chefs d’État : il y a une vingtaine de pays en plus de la France, et la
     assert.ok(list.length >= 21, 'au moins 21 pays');
     assert.ok(list.some(c => c.key === 'france'));
     const names = list.map(c => c.name);
-    assert.deepStrictEqual(names, names.slice().sort((a, b) => a.localeCompare(b, 'fr')));
+    const parContinent = {};
+    list.forEach(c => { (parContinent[c.continent] = parContinent[c.continent] || []).push(c.name); });
+    Object.values(parContinent).forEach(noms => {
+        assert.deepStrictEqual(noms, noms.slice().sort((a, b) => a.localeCompare(b, 'fr')));
+    });
 });
 
 test('chefs d’État : pour chaque pays, dates cohérentes, dans l’ordre du début du règne', () => {
@@ -224,4 +228,13 @@ test('chefs d’État : les papes légitimes ont chacun un numéro, et le nom de
     const dernier = popes[popes.length - 1];
     assert.strictEqual(dernier[2], 'Léon XIV');
     assert.ok(dernier[6].startsWith('n° 267'), 'Léon XIV est le 267e numéro');
+});
+
+test('chefs d’État : chaque pays a un continent connu, et le menu est groupé par continent dans l’ordre prévu', () => {
+    const list = S.countryList();
+    assert.strictEqual(list.length, 34, '34 pays, France comprise');
+    assert.ok(list.every(c => c.continent !== 'Autres'), 'aucun pays sans continent');
+    const order = [];
+    list.forEach(c => { if (order[order.length - 1] !== c.continent) order.push(c.continent); });
+    assert.deepStrictEqual(order, ['Europe', 'Asie', 'Afrique', 'Amériques', 'Océanie']);
 });

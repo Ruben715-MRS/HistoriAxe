@@ -214,11 +214,30 @@
         return out;
     }
 
-    // La liste des pays, par ordre alphabétique : { key, name }.
+    // Les continents, dans l'ordre d'affichage du menu des pays, et le continent de chaque pays.
+    var CONTINENTS = ['Europe', 'Asie', 'Afrique', 'Amériques', 'Océanie'];
+    var CONTINENT_OF = {
+        france: 'Europe', allemagne: 'Europe', royaume_uni: 'Europe', italie: 'Europe', espagne: 'Europe', belgique: 'Europe',
+        pays_bas: 'Europe', suede: 'Europe', danemark: 'Europe', norvege: 'Europe', pologne: 'Europe', ukraine: 'Europe',
+        russie: 'Europe', turquie: 'Europe', vatican: 'Europe',
+        arabie_saoudite: 'Asie', chine: 'Asie', coree_du_sud: 'Asie', inde: 'Asie', indonesie: 'Asie', iran: 'Asie',
+        israel: 'Asie', japon: 'Asie', pakistan: 'Asie',
+        afrique_du_sud: 'Afrique', algerie: 'Afrique', egypte: 'Afrique', nigeria: 'Afrique',
+        etats_unis: 'Amériques', canada: 'Amériques', mexique: 'Amériques', bresil: 'Amériques', argentine: 'Amériques',
+        australie: 'Océanie'
+    };
+
+    // La liste des pays : { key, name, continent }, groupée par continent (dans l'ordre ci-dessus), puis par ordre alphabétique.
     function countryList() {
+        function rank(k) {
+            var i = CONTINENTS.indexOf(CONTINENT_OF[k]);
+            return i < 0 ? CONTINENTS.length : i;
+        }
         return Object.keys(COUNTRIES).map(function (k) {
-            return { key: k, name: COUNTRIES[k].name };
-        }).sort(function (a, b) { return a.name.localeCompare(b.name, 'fr'); });
+            return { key: k, name: COUNTRIES[k].name, continent: CONTINENT_OF[k] || 'Autres' };
+        }).sort(function (a, b) {
+            return rank(a.key) - rank(b.key) || a.name.localeCompare(b.name, 'fr');
+        });
     }
 
     // La note du pays, suivie de la mention commune « Liste indicative ».

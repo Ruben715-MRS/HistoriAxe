@@ -14625,6 +14625,7 @@ body[data-view-profile="religieux"] .league-btn {
     cursor: pointer;
 }
 .leaders-country-btn[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
+.leaders-continent { flex-basis: 100%; text-align: center; margin-top: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b; }
 .leaders-modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
 .leaders-modes.hidden { display: none; }
 .leaders-mode-btn {

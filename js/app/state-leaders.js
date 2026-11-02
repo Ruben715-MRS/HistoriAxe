@@ -24,7 +24,16 @@ function toolLeadersInit() {
 // La liste des pays, en boutons : elle s'ouvre et se referme avec le bouton « Pays ».
 function leadersBuildPicker() {
     const box = document.getElementById('leaders-countries');
+    let continent = null;
     StateLeadersCore.countryList().forEach(c => {
+        // Un intertitre à chaque changement de continent (pleine largeur, voir css/style.css).
+        if (c.continent !== continent) {
+            continent = c.continent;
+            const title = document.createElement('div');
+            title.className = 'leaders-continent';
+            title.textContent = continent;
+            box.appendChild(title);
+        }
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'leaders-country-btn';
