@@ -102,6 +102,7 @@ test('profil « Religieux » : « Dictionnaires » déplie « Hébreu » et « A
     await expect(picker).toBeVisible();
     await expect(page.locator('#btn-dictionaries')).toHaveAttribute('aria-expanded', 'true');
     await expect(picker.locator('button > span:last-child')).toHaveText(['Hébreu', 'Araméen']);
+    await expect(picker.locator('.challenge-picker-icon')).toHaveText(['עברית', 'ארמית']);
     // Le volet est sous la grille de boutons ronds, pas au-dessus.
     const grille = await page.locator('#quick-actions-2').boundingBox();
     const volet = await picker.boundingBox();

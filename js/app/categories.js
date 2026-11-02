@@ -158,11 +158,11 @@ function initCategories() {
                 ${layout.row2.length ? `<div class="quick-actions-row" id="quick-actions-2">${layout.row2.map((key) => quick[key]).join('')}</div>` : ''}
                 <div class="challenge-picker hidden" id="dictionaries-picker">
                     <button type="button" class="challenge-picker-btn" id="btn-dictionary-hebrew">
-                        <span class="challenge-picker-icon" aria-hidden="true">📖</span>
+                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">עברית</span>
                         <span>${t('categories.dictionaries_hebrew')}</span>
                     </button>
                     <button type="button" class="challenge-picker-btn" id="btn-dictionary-aramaic">
-                        <span class="challenge-picker-icon" aria-hidden="true">📚</span>
+                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">ארמית</span>
                         <span>${t('categories.dictionaries_aramaic')}</span>
                     </button>
                 </div>
