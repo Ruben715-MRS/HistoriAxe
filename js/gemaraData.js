@@ -18,7 +18,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -356,7 +356,7 @@
         ["כִּבּוּי", "kibouï", "chabbat", ["extinction"], "כבה", "hébreu", "Éteindre un feu ou une lampe : voir מְכַבֶּה.", "כיבוי", null, 3],
         ["חֲנֻכָּה", "ḥanouka", "chabbat", ["Hanoucca"], "חנך", "hébreu", "La fête des lumières. La Guémara demande « מַאי חֲנֻכָּה ? » (qu’est-ce que Hanoucca ?) dans le traité Chabbat (21b).", "חנוכה", "חנכה", 2],
         ["נֵר חֲנֻכָּה", "nér ḥanouka", "chabbat", ["la lumière de Hanoucca"], null, "hébreu", "La lampe allumée pour Hanoucca : le traité Chabbat dit comment elle s’allume (Chabbat 21b).", "חנוכה", null, 3],
-        ["בִּשּׁוּל", "bichoul", "chabbat", ["cuisson"], "בשל", "hébreu", "Cuire ou chauffer un aliment : l’une des trente-neuf activités.", "בישול מבשל", null, 3],
+        ["בִּשּׁוּל", "bichoul", "chabbat", ["cuisson"], "בשל", "hébreu", "Cuire ou chauffer un aliment : l’une des trente-neuf activités.", "בישול", null, 3],
         ["אֲפִיָּה", "afiya", "chabbat", ["cuisson au four", "fournée"], "אפה", "hébreu", "La cuisson du pain ou de la pâte au four.", "", null, 3],
         ["תַּבְשִׁיל", "tavchil", "chabbat", ["plat cuit"], "בשל", "hébreu", "Un plat cuit ; l’« érouv des plats » permet de préparer le chabbat un jour de fête.", "תבשילין", null, 3],
         ["מֻקְצֶה", "mouqtsé", "chabbat", ["ce qui est mis de côté (qu’on ne manipule pas)"], "קצה", "hébreu", "Ce qui n’est pas destiné à servir le chabbat et qu’on ne déplace pas : les maîtres discutent ce que couvre cette règle.", "מוקצה מוקצים", null, 3],
@@ -383,7 +383,56 @@
         ["סַכָּנָה", "sakana", "chabbat", ["danger"], "סכן", "hébreu", "Un danger pour la vie, qui permet de transgresser le chabbat.", "סכנות", null, 2],
         ["חוֹלֶה", "ḥolé", "chabbat", ["malade"], "חלה", "hébreu", "Un malade : le chabbat est transgressé pour lui s’il est en danger ; sinon, des allégements limités s’appliquent.", "חולים", "חלה", 2],
         ["יוֹלֶדֶת", "yoledet", "chabbat", ["femme qui accouche"], "ילד", "hébreu", "La femme qui accouche : on transgresse le chabbat pour elle (Chabbat 18:3).", "ילדה", null, 3],
-        ["מִילָה", "mila", "chabbat", ["circoncision"], "מול", "hébreu", "La circoncision au huitième jour, qui repousse même le chabbat (Chabbat, chapitre 19).", "מילת", null, 2]
+        ["מִילָה", "mila", "chabbat", ["circoncision"], "מול", "hébreu", "La circoncision au huitième jour, qui repousse même le chabbat (Chabbat, chapitre 19).", "מילת", null, 2],
+        ["פֶּסַח", "pésaḥ", "pessah", ["Pâque", "agneau pascal"], "פסח", "hébreu", "À la fois la fête (le 15 nissan) et l’agneau qu’on offrait l’après-midi du 14, puis qu’on mangeait la nuit. Le traité Pessahim (« les Pâques ») lui est consacré.", "פסחים", "פסח", 2],
+        ["חָמֵץ", "ḥamétz", "pessah", ["levain", "pain levé"], "חמץ", "hébreu", "Une pâte de l’une des cinq céréales qui a eu le temps de lever : on ne peut ni le manger ni le posséder à Pâque (Exode 12:19).", "", "חמץ", 2],
+        ["מַצָּה", "matsa", "pessah", ["pain azyme", "matsa"], null, "hébreu", "Le pain non levé, qu’on mange la nuit du Séder. La Michna dit avec quelles céréales on l’accomplit (Pessahim 2:5).", "מצות", "מצה", 2],
+        ["שְׂאוֹר", "seor", "pessah", ["levain (pâte qui fait lever)"], null, "hébreu", "La pâte fermentée qu’on met pour faire lever : la Torah interdit aussi de le garder (« שְׂאֹר לֹא יִמָּצֵא בְּבָתֵּיכֶם », Exode 12:19).", "", "שאר", 3],
+        ["בַּל יֵרָאֶה וּבַל יִמָּצֵא", "bal yéraé ouval yimatsé", "pessah", ["qu’il ne soit ni vu ni trouvé"], null, "hébreu", "La double interdiction de la Torah à propos du levain pendant la fête (Exode 13:7 ; 12:19).", "", null, 3],
+        ["בְּדִיקַת חָמֵץ", "bdiqat ḥamétz", "pessah", ["la recherche du levain"], "בדק", "hébreu", "La recherche qu’on fait la nuit du 14, avant la fête : c’est la première Michna du traité (Pessahim 1:1).", "בודקין", null, 3],
+        ["אוֹר לְאַרְבָּעָה עָשָׂר", "or léarbaʿa ʿassar", "pessah", ["la nuit qui commence le 14"], null, "hébreu", "Les premiers mots de la Michna : « אוֹר » veut dire ici la nuit, ce que précise la Guémara (Pessahim 2a).", "", null, 3],
+        ["לְאוֹר הַנֵּר", "léor hanér", "pessah", ["à la lumière de la bougie"], null, "hébreu", "On cherche le levain à la lumière d’une lampe (Pessahim 1:1) ; la Guémara explique ce choix.", "", null, 3],
+        ["חוֹרִין וּסְדָקִים", "ḥorin ousdaqim", "pessah", ["trous et fissures"], null, "hébreu", "Les cachettes où le levain peut se trouver : la Michna en parle à propos de la recherche (Pessahim 1:2).", "", null, 3],
+        ["בִּעוּר חָמֵץ", "biʿour ḥamétz", "pessah", ["l’élimination du levain"], "בער", "hébreu", "On brûle ou on fait disparaître le levain : selon Rabbi Yehouda dans la Michna, on le mange jusqu’à la quatrième heure du jour, on le garde jusqu’à la cinquième et on le brûle au début de la sixième (Pessahim 1:4). Rabbi Meïr donne un autre horaire.", "ביעור שורפין", null, 3],
+        ["בִּיטּוּל", "bitoul", "pessah", ["annulation", "renonciation"], "בטל", "hébreu", "Une déclaration par laquelle on renonce au levain qu’on n’a pas trouvé ; la formule traditionnelle est en araméen.", "בטל מבטל", null, 3],
+        ["בֶּצֶק", "bétséq", "pessah", ["pâte"], null, "hébreu", "La pâte non cuite : celle qui lève devient du levain (Pessahim, chapitre 3).", "", null, 3],
+        ["קֶמַח", "qémaḥ", "pessah", ["farine"], null, "hébreu", "La farine, que l’eau transforme en pâte.", "", "קמח", 3],
+        ["שְׂעוֹרִים", "seorim", "pessah", ["orge"], null, "hébreu", "L’une des cinq céréales de la Michna qui peuvent devenir du levain (Pessahim 2:5).", "", null, 3],
+        ["כֻּסְמִין", "koussmin", "pessah", ["épeautre"], null, "hébreu", "L’une des cinq céréales de la Michna (Pessahim 2:5) ; l’identification en épeautre est la traditionnelle.", "כוסמין", null, 3],
+        ["שִׁבֹּלֶת שׁוּעָל", "chiboléth chouʿal", "pessah", ["avoine"], null, "hébreu", "L’une des cinq céréales de la Michna (Pessahim 2:5) ; l’identification en avoine est la traditionnelle.", "", null, 3],
+        ["שִׁיפּוֹן", "chipon", "pessah", ["seigle"], null, "hébreu", "L’une des cinq céréales de la Michna (Pessahim 2:5) ; l’identification en seigle est la traditionnelle.", "", null, 3],
+        ["קָרְבַּן פֶּסַח", "qorban pésaḥ", "pessah", ["l’agneau pascal", "l’offrande de Pâque"], "קרב", "hébreu", "L’agneau offert au Temple l’après-midi du 14 et mangé la nuit, rôti, avec des azymes et des herbes amères.", "", null, 3],
+        ["שֶׂה", "sé", "pessah", ["agneau", "petit bétail"], null, "hébreu", "La bête de l’offrande : un agneau ou un chevreau, âgé d’un an, sans défaut.", "", "שה", 3],
+        ["בֵּין הָעַרְבַּיִם", "bén haʿarbayim", "pessah", ["entre les deux soirs (l’après-midi)"], null, "hébreu", "Le moment où l’on égorge l’agneau, l’après-midi du 14 (Exode 12:6) ; la Michna fixe l’heure (Pessahim 5:1).", "", null, 3],
+        ["תָּמִיד", "tamid", "pessah", ["sacrifice perpétuel", "toujours"], null, "hébreu", "L’offrande quotidienne du Temple, qu’on offre avant l’agneau pascal (Pessahim 5:1).", "", "תמיד", 3],
+        ["עֲזָרָה", "ʿazara", "pessah", ["le parvis du Temple"], null, "hébreu", "La cour du Temple où l’on égorgeait l’agneau, par groupes (Pessahim 5:5).", "", null, 3],
+        ["בֵּית הַמִּקְדָּשׁ", "bét hamiqdach", "pessah", ["le Temple"], "קדש", "hébreu", "Le Temple de Jérusalem, où l’on offre l’agneau pascal.", "מקדש", null, 2],
+        ["מִזְבֵּחַ", "mizbéaḥ", "pessah", ["autel"], null, "hébreu", "L’autel du Temple, sur lequel on verse le sang.", "", "מזבח", 2],
+        ["דָּם", "dam", "pessah", ["sang"], null, "hébreu", "Le sang de l’agneau : on l’asperge sur l’autel.", "דמים", "דם", 2],
+        ["זְרִיקָה", "zriqa", "pessah", ["aspersion (du sang)"], "זרק", "hébreu", "Le geste par lequel on jette le sang sur l’autel.", "זורק", null, 3],
+        ["אֵשׁ", "éch", "pessah", ["feu"], null, "hébreu", "L’agneau pascal ne se mange que rôti au feu.", "", "אש", 2],
+        ["צָלִי", "tsali", "pessah", ["rôti"], "צלה", "hébreu", "L’agneau doit être rôti ; la Michna interdit de le manger cru ou bouilli (Pessahim 7:1).", "צולין", null, 3],
+        ["נָא", "na", "pessah", ["cru"], null, "hébreu", "L’agneau ne se mange ni cru ni bouilli (Exode 12:9).", "", "נא", 3],
+        ["מְבֻשָּׁל", "mévouchal", "pessah", ["bouilli", "cuit à l’eau"], "בשל", "hébreu", "Cuit à l’eau, ce qui est interdit pour l’agneau pascal (Exode 12:9).", "מבושל", null, 3],
+        ["חֲבוּרָה", "ḥavoura", "pessah", ["groupe (qui mange l’agneau ensemble)"], "חבר", "hébreu", "Le groupe qui s’inscrit à l’avance pour manger l’agneau ensemble : on ne le partage pas à n’importe qui (Pessahim, chapitre 8).", "חבורות", null, 3],
+        ["עֶצֶם", "ʿétsém", "pessah", ["os"], null, "hébreu", "On ne brise aucun os de l’agneau pascal (Exode 12:46).", "עצמות", "עצם", 3],
+        ["אֲפִיקוֹמָן", "afiqoman", "pessah", ["ce qu’on mange après le repas"], null, "hébreu", "Un mot d’origine grecque. La Michna interdit de terminer le repas de l’agneau par un autre aliment ou une autre compagnie ; le sens exact du mot est discuté (Pessahim 10:8).", "", null, 3],
+        ["פֶּסַח שֵׁנִי", "pésaḥ chéni", "pessah", ["la seconde Pâque"], null, "hébreu", "Un mois plus tard (le 14 iyar), pour ceux qui n’ont pu offrir l’agneau à temps, par impureté ou voyage lointain (Nombres 9 ; Pessahim, chapitre 9).", "", null, 3],
+        ["דֶּרֶךְ רְחוֹקָה", "dérékh réḥoqa", "pessah", ["un voyage lointain"], null, "hébreu", "Un des cas qui reporte à la seconde Pâque : la Michna dit à partir d’où l’on est « loin » (Pessahim 9:2).", "", null, 3],
+        ["סֵדֶר", "séder", "pessah", ["ordre", "le Séder"], "סדר", "hébreu", "L’ordre : le repas de la première nuit de Pâque suit des étapes fixes.", "סדרים", null, 2],
+        ["הַגָּדָה", "hagada", "pessah", ["récit", "la Haggada"], "נגד", "hébreu", "Le récit de la sortie d’Égypte, que chacun doit se faire comme s’il y était sorti (Pessahim 10:5).", "מגיד", null, 2],
+        ["יְצִיאַת מִצְרַיִם", "yétsiat mitsrayim", "pessah", ["la sortie d’Égypte"], "יצא", "hébreu", "L’événement que la fête rappelle : on le raconte, on le mange (azymes, herbes amères) et on le boit (quatre coupes).", "", null, 2],
+        ["מַה נִּשְׁתַּנָּה", "ma nichtana", "pessah", ["en quoi est-ce différent ?"], null, "hébreu", "Les mots d’une question que l’enfant pose le soir du Séder, selon la Michna (Pessahim 10:4).", "", null, 2],
+        ["אַרְבַּע כּוֹסוֹת", "arbaʿ kossot", "pessah", ["les quatre coupes (de vin)"], null, "hébreu", "On boit quatre coupes de vin à la table du Séder : même le plus pauvre ne doit pas en recevoir moins (Pessahim 10:1).", "", null, 2],
+        ["מָרוֹר", "maror", "pessah", ["herbes amères"], null, "hébreu", "Les herbes amères que l’on mange avec l’agneau et les azymes (Exode 12:8) ; la Michna énumère lesquelles conviennent (Pessahim 2:6).", "", null, 2],
+        ["חֲזֶרֶת", "ḥazéret", "pessah", ["laitue (herbe amère)"], null, "hébreu", "Première des herbes amères que nomme la Michna (Pessahim 2:6) ; l’identification en laitue est la traditionnelle.", "", null, 3],
+        ["חֲרוֹסֶת", "ḥarosét", "pessah", ["ḥaroset (purée de fruits)"], null, "hébreu", "La purée dans laquelle on trempe les herbes amères : la Michna dit que ce n’est pas un commandement (Pessahim 10:3).", "", null, 3],
+        ["הֲסָבָּה", "hasaba", "pessah", ["s’accouder (en signe de liberté)"], "סבב", "hébreu", "Manger accoudé, comme les hommes libres : même le plus pauvre ne mange pas avant de s’accouder (Pessahim 10:1).", "מסבין", null, 3],
+        ["חֵרוּת", "ḥérout", "pessah", ["liberté"], "חרר", "hébreu", "Le passage « de l’esclavage à la liberté », que la Michna met dans le récit (Pessahim 10:5).", "חירות", null, 3],
+        ["הַלֵּל", "halél", "pessah", ["Hallel (psaumes de louange)"], "הלל", "hébreu", "Les psaumes 113 à 118, qu’on dit à la fête (Pessahim 5:7 ; 10:6).", "", "הלל", 2],
+        ["זֵכֶר", "zékhér", "pessah", ["souvenir", "mémorial"], "זכר", "hébreu", "Tout ce qu’on fait le soir du Séder est un souvenir de la sortie d’Égypte et du Temple.", "זכרון", "זכר", 2],
+        ["יוֹם טוֹב", "yom tov", "pessah", ["jour de fête"], null, "hébreu", "Un jour de fête, où l’on s’interdit la plupart des travaux, sauf ce qui sert à manger.", "ימים טובים", null, 2],
+        ["חַג", "ḥag", "pessah", ["fête", "fête de pèlerinage"], null, "hébreu", "Pâque, Chavouot et Soukkot sont les trois fêtes de pèlerinage.", "חגים", "חג", 2]
     ];
 
     var ABBREVIATIONS = [
