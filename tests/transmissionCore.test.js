@@ -8,7 +8,7 @@ test('transmission : identifiants uniques, liens entre maîtres qui existent, no
     assert.strictEqual(new Set(ids).size, ids.length);
     T.SAGES.forEach(p => {
         assert.ok(p.fr && p.he && /[א-ת]/.test(p.he), p.id);
-        assert.ok(['sinai', 'zougot', 'tannaim'].includes(p.grp), p.id);
+        assert.ok(['sinai', 'zougot', 'tannaim', 'amoraim_israel', 'amoraim_babylonie'].includes(p.grp), p.id);
         assert.ok(Number.isInteger(p.row) && p.row >= 0, p.id);
     });
     const seen = new Set();
@@ -106,7 +106,7 @@ test('transmission : la mise en page ne fait jamais se chevaucher deux cartes d\
 test('transmission : le mode « Pirké Avot » masque les ajouts de la Michna et garde la chaîne entière', () => {
     const avot = T.layout({ only: p => !p.more });
     const more = T.SAGES.filter(p => p.more);
-    assert.ok(more.length >= 25);
+    assert.ok(more.length >= 50);
     assert.strictEqual(Object.keys(avot.nodes).length, T.SAGES.length - more.length);
     avot.edges.forEach(e => assert.ok(avot.nodes[e.from] && avot.nodes[e.to]));
     // Dans ce mode, la chaîne de Moïse à Rabbi Yehouda HaNasi reste d'un seul tenant.
@@ -119,4 +119,18 @@ test('transmission : les pères, beaux-pères et élèves ajoutés de la Michna'
     assert.deepStrictEqual(T.mastersOf('pinhas_yair').map(e => [e.from, e.kind]), [['chimon_yohai', 'beaupere']]);
     assert.ok(T.mastersOf('yonatan_ouziel').some(e => e.from === 'hillel'));
     assert.ok(T.ancestorsOf('bar_kappara').length === 1);
+});
+
+test('transmission : les amoraïm principaux descendent de Rabbi Yehouda HaNasi, et la chaîne remonte jusqu\'à Moïse', () => {
+    const amoraim = T.SAGES.filter(p => p.grp.indexOf('amoraim') === 0);
+    assert.ok(amoraim.length >= 25);
+    assert.ok(amoraim.every(p => p.more), 'un amora est toujours un ajout hors Pirké Avot');
+    ['rav', 'hanina_hama', 'yannai', 'yohanan', 'rech_lakich', 'zeira', 'rav_yehouda', 'abaye', 'rava', 'rav_papa'].forEach(id => {
+        assert.ok(T.ancestorsOf(id).includes('yehouda_nassi'), id + ' ne descend pas de Rabbi Yehouda HaNasi');
+        assert.ok(T.ancestorsOf(id).includes('moche'), id + ' non relié à Moïse');
+    });
+    assert.deepStrictEqual(T.mastersOf('rav_papa').map(e => e.from).sort(), ['abaye', 'rava']);
+    assert.deepStrictEqual(T.mastersOf('yohanan').map(e => e.from).sort(), ['hanina_hama', 'yannai']);
+    assert.strictEqual(T.byId('rav').grp, 'amoraim_babylonie');
+    assert.strictEqual(T.byId('yohanan').grp, 'amoraim_israel');
 });

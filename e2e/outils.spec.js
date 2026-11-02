@@ -593,6 +593,12 @@ test('chaîne de transmission (Pirké Avot) : de Moïse à Rabbi Yehouda HaNasi,
     await page.locator('#tr-info .btn', { hasText: 'Tout afficher' }).click();
     // « Pirké Avot » masque les tannaïm ajoutés de la Michna ; chercher l'un d'eux ramène à « Tous les tannaïm ».
     const avotOnly = await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.more).length);
+    const sansAmoraim = await page.evaluate(() => TransmissionCore.SAGES.filter(p => p.grp.indexOf('amoraim') !== 0).length);
+    await page.locator('#tr-scope-tannaim').click();
+    await expect(page.locator('#tr-stage .tr-card')).toHaveCount(sansAmoraim);
+    await expect(page.locator('#tr-stage .tr-card[data-id="rav_papa"]')).toHaveCount(0);
+    await page.locator('#tr-scope-all').click();
+    await expect(page.locator('#tr-stage .tr-card[data-id="rav_papa"]')).toHaveCount(1);
     await page.locator('#tr-scope-avot').click();
     await expect(page.locator('#tr-stage .tr-card')).toHaveCount(avotOnly);
     await expect(page.locator('#tr-scope-avot')).toHaveAttribute('aria-pressed', 'true');

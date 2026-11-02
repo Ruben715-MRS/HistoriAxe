@@ -14565,6 +14565,8 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-card.is-sinai { background: #fef3c7; border-color: #f59e0b; }
 .tr-card.is-zougot { background: #ede9fe; border-color: #8b5cf6; }
 .tr-card.is-tannaim { background: #dbeafe; border-color: #3b82f6; }
+.tr-card.is-amoraim_israel { background: #dcfce7; border-color: #22c55e; }
+.tr-card.is-amoraim_babylonie { background: #ffedd5; border-color: #f97316; }
 .tr-card.is-group { border-style: double; border-width: 3px; }
 .tr-card.is-dim { opacity: 0.3; }
 .tr-card.is-chain { box-shadow: 0 0 0 2px #f59e0b; }
@@ -14576,12 +14578,14 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-line.is-famille { stroke-dasharray: 1 4; stroke-linecap: round; }
 .tr-line.is-pere, .tr-line.is-beaupere { stroke-width: 2.5; }
 .tr-scope { margin: 8px 0 0; }
-.tr-scope .gen-lang-btn { width: auto; padding: 6px 12px; font-size: 13px; }
+.tr-scope .gen-lang-btn { width: auto; min-width: 0; padding: 6px 10px; font-size: 13px; }
 .tr-line.is-dim { opacity: 0.15; }
 .tr-line.is-chain { stroke: #f59e0b; stroke-width: 3; opacity: 1; }
 .tr-key.is-sinai { background: #fef3c7; }
 .tr-key.is-zougot { background: #ede9fe; }
 .tr-key.is-tannaim { background: #dbeafe; }
+.tr-key.is-amoraim_israel { background: #dcfce7; }
+.tr-key.is-amoraim_babylonie { background: #ffedd5; }
 .tr-screen .gen-view { min-height: 48vh; }
 .tr-line.is-far { stroke-dasharray: 6 4; }
 .gen-screen .gen-view { cursor: grab; user-select: none; -webkit-user-select: none; }
@@ -14601,6 +14605,8 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-help-card.is-sinai { background: #fef3c7; border-color: #f59e0b; }
 .tr-help-card.is-zougot { background: #ede9fe; border-color: #8b5cf6; }
 .tr-help-card.is-tannaim { background: #dbeafe; border-color: #3b82f6; }
+.tr-help-card.is-amoraim_israel { background: #dcfce7; border-color: #22c55e; }
+.tr-help-card.is-amoraim_babylonie { background: #ffedd5; border-color: #f97316; }
 .tr-help-card.is-group { border-style: double; border-width: 3px; }
 .tr-info { width: 100%; max-width: 720px; padding: 0 16px 24px; box-sizing: border-box; margin: 0 auto; }
 .tr-hint { text-align: center; margin: 8px 0 0; }

@@ -21,11 +21,14 @@ const TR_MAX_PER_LINE = 7;
 
 try {
     if (localStorage.getItem('transmissionLang') === 'he') trLang = 'he';
-    if (localStorage.getItem('transmissionScope') === 'avot') trScope = 'avot';
+    const savedScope = localStorage.getItem('transmissionScope');
+    if (savedScope === 'avot' || savedScope === 'tannaim') trScope = savedScope;
 } catch (e) { /* stockage indisponible */ }
 
-// Le mode « Pirké Avot » ne montre que les maîtres du traité ; « Tous les tannaïm » y ajoute les autres tannaïm de la Michna (`more`).
-function trShown(p) { return trScope === 'all' || !p.more; }
+// Trois modes : « Pirké Avot » ne montre que les maîtres du traité ; « Tannaïm » y ajoute les autres tannaïm de la Michna (`more`) ; « Avec les amoraïm »
+// montre aussi ceux de la Guémara (groupes `amoraim_israel` et `amoraim_babylonie`).
+function trIsAmora(p) { return p.grp.indexOf('amoraim') === 0; }
+function trShown(p) { return trScope === 'all' || (trScope === 'tannaim' ? !trIsAmora(p) : !p.more); }
 
 function trName(p) { return trLang === 'he' ? p.he : p.fr; }
 
@@ -60,18 +63,20 @@ function trSetLang(lang) {
 }
 
 function trApplyScopeButtons() {
-    const total = TransmissionCore.SAGES.length;
-    const inAvot = TransmissionCore.SAGES.filter(p => !p.more).length;
-    const avot = document.getElementById('tr-scope-avot');
-    const all = document.getElementById('tr-scope-all');
-    avot.textContent = t('tools.transmission_scope_avot', { n: inAvot });
-    all.textContent = t('tools.transmission_scope_all', { n: total });
-    avot.setAttribute('aria-pressed', trScope === 'avot' ? 'true' : 'false');
-    all.setAttribute('aria-pressed', trScope === 'all' ? 'true' : 'false');
+    const counts = {
+        avot: TransmissionCore.SAGES.filter(p => !p.more).length,
+        tannaim: TransmissionCore.SAGES.filter(p => !trIsAmora(p)).length,
+        all: TransmissionCore.SAGES.length
+    };
+    ['avot', 'tannaim', 'all'].forEach(scope => {
+        const btn = document.getElementById('tr-scope-' + scope);
+        btn.textContent = t('tools.transmission_scope_' + scope, { n: counts[scope] });
+        btn.setAttribute('aria-pressed', trScope === scope ? 'true' : 'false');
+    });
 }
 
 function trSetScope(scope) {
-    trScope = scope === 'avot' ? 'avot' : 'all';
+    trScope = scope === 'avot' || scope === 'tannaim' ? scope : 'all';
     try { localStorage.setItem('transmissionScope', trScope); } catch (e) { /* stockage indisponible */ }
     const sel = trSelected && TransmissionCore.byId(trSelected);
     if (sel && !trShown(sel)) trSelected = '';
@@ -282,7 +287,7 @@ function trRenderInfo() {
 
     const facts = [t('tools.transmission_grp_' + p.grp)];
     if (p.avot) facts.push(t('tools.transmission_avot', { ref: p.avot }));
-    else facts.push(t(p.more ? 'tools.transmission_other_tanna' : 'tools.transmission_not_in_avot'));
+    else facts.push(t(trIsAmora(p) ? 'tools.transmission_amora' : p.more ? 'tools.transmission_other_tanna' : 'tools.transmission_not_in_avot'));
     const role = trRole(p);
     if (role) facts.push(role);
     const meta = document.createElement('p');

@@ -6,7 +6,7 @@
 // « maître → élève », rangé par rangs de transmission (le rang d'un élève est toujours plus bas que celui de ses maîtres).
 // Pur, sans DOM : testé dans tests/transmissionCore.test.js.
 //
-// Un maître : { id, fr, he (sans voyelles), grp ('sinai' | 'zougot' | 'tannaim'), row (rang), role ('nassi' | 'avbeitdin' | null), avot (référence
+// Un maître : { id, fr, he (sans voyelles), grp ('sinai' | 'zougot' | 'tannaim' | 'amoraim_israel' | 'amoraim_babylonie'), row (rang), role ('nassi' | 'avbeitdin' | null), avot (référence
 //   dans Pirké Avot, texte libre, ou null si le maître n'y est pas cité), dict (nom français de sa fiche du dictionnaire araméen, ou null),
 //   group (true pour un ensemble : les Anciens, les Prophètes, la Grande Assemblée), more (true pour un maître ajouté au-delà de Pirké Avot : les autres
 //   tannaïm de la Michna ; le mode « Pirké Avot » de l'écran les masque) }.
@@ -135,6 +135,38 @@
     mo('elazar_kappar', 'Rabbi Elazar HaKappar', 'רבי אלעזר הקפר', 16, { avot: '4' });
     mo('bar_kappara', 'Bar Kappara', 'בר קפרא', 17);
 
+    // --- Les amoraïm principaux (ajout) : ceux de la Guémara, d'Israël (`amoraim_israel`) et de Babylonie (`amoraim_babylonie`). Rang 17 : la première
+    // génération, élèves de Rabbi Yehouda HaNasi (Rav, élève aussi de Rabbi Hiyya, est au rang 18) ; chaque génération suivante descend d'un rang. Les maîtres et élèves sont ceux du dictionnaire araméen.
+    function am(id, fr, he, grp, row, o) { var q = o || {}; q.more = true; return s(id, fr, he, grp, row, q); }
+    mo('hiyya', 'Rabbi Hiyya', 'רבי חייא', 17, { dict: 'Rabbi Hiyya' });
+    am('rav', 'Rav', 'רב', 'amoraim_babylonie', 18, { dict: 'Rav' });
+    am('chmouel', 'Chmouel', 'שמואל', 'amoraim_babylonie', 17, { dict: 'Chmouel' });
+    am('mar_oukba', 'Mar Oukba', 'מר עוקבא', 'amoraim_babylonie', 17, { dict: 'Mar Oukba' });
+    am('hanina_hama', 'Rabbi Hanina bar Hama', 'רבי חנינא בר חמא', 'amoraim_israel', 17, { dict: 'Rabbi Hanina bar Hama' });
+    am('yannai', 'Rabbi Yannaï', 'רבי ינאי', 'amoraim_israel', 17, { dict: 'Rabbi Yannaï' });
+    am('yohanan', 'Rabbi Yohanan', 'רבי יוחנן', 'amoraim_israel', 18, { dict: 'Rabbi Yohanan' });
+    am('yehoshoua_levi', 'Rabbi Yehoshoua ben Lévi', 'רבי יהושע בן לוי', 'amoraim_israel', 18, { dict: 'Rabbi Yehoshua ben Levi' });
+    am('simlai', 'Rabbi Simlaï', 'רבי שמלאי', 'amoraim_israel', 18, { dict: 'Rabbi Simlaï' });
+    am('rav_houna', 'Rav Houna', 'רב הונא', 'amoraim_babylonie', 19, { dict: 'Rav Houna' });
+    am('rav_yehouda', 'Rav Yehouda', 'רב יהודה', 'amoraim_babylonie', 19, { dict: 'Rav Yehouda' });
+    am('rav_hisda', 'Rav Hisda', 'רב חסדא', 'amoraim_babylonie', 19, { dict: 'Rav Hisda' });
+    am('rav_chechet', 'Rav Chéchet', 'רב ששת', 'amoraim_babylonie', 19, { dict: 'Rav Chéchet' });
+    am('rav_nahman', 'Rav Nahman', 'רב נחמן', 'amoraim_babylonie', 18, { dict: 'Rav Nahman' });
+    am('rech_lakich', 'Rech Lakich', 'ריש לקיש', 'amoraim_israel', 19, { dict: 'Rech Lakich' });
+    am('elazar_pedat', 'Rabbi Elazar ben Pedat', 'רבי אלעזר בן פדת', 'amoraim_israel', 19, { dict: 'Rabbi Elazar ben Pedat' });
+    am('ami', 'Rabbi Ami', 'רבי אמי', 'amoraim_israel', 19, { dict: 'Rabbi Ami' });
+    am('assi', 'Rabbi Assi', 'רבי אסי', 'amoraim_israel', 19, { dict: 'Rabbi Assi' });
+    am('abahou', 'Rabbi Abahou', 'רבי אבהו', 'amoraim_israel', 19, { dict: 'Rabbi Abahou' });
+    am('rabba', 'Rabba', 'רבה', 'amoraim_babylonie', 20, { dict: 'Rabba' });
+    am('rav_yossef', 'Rav Yossef', 'רב יוסף', 'amoraim_babylonie', 20, { dict: 'Rav Yossef' });
+    am('zeira', 'Rabbi Zeira', 'רבי זירא', 'amoraim_israel', 20, { dict: 'Rabbi Zeira' });
+    am('yirmiya', 'Rabbi Yirmiya', 'רבי ירמיה', 'amoraim_israel', 20, { dict: 'Rabbi Yirmiya' });
+    am('abaye', 'Abayé', 'אביי', 'amoraim_babylonie', 21, { dict: 'Abayé' });
+    am('rava', 'Rava', 'רבא', 'amoraim_babylonie', 21, { dict: 'Rava' });
+    am('rav_papa', 'Rav Papa', 'רב פפא', 'amoraim_babylonie', 22, { dict: 'Rav Papa' });
+    am('rav_achi', 'Rav Achi', 'רב אשי', 'amoraim_babylonie', 23, { dict: 'Rav Achi' });
+    am('ravina', 'Ravina', 'רבינא', 'amoraim_babylonie', 23, { dict: 'Ravina' });
+
     // --- Les liens maître → élève --------------------------------------------------------------------------
     // Avot 1:1 : la chaîne dite en toutes lettres.
     e('moche', 'josue', 'maitre', 'Avot 1:1');
@@ -209,6 +241,35 @@
     e('yossi_halafta', 'ichmael_yossi', 'pere', 'Michna ; Séder haDorot');
     e('yehouda_ilai', 'yossi_yehouda', 'pere', 'Michna ; Séder haDorot');
     e('elazar_kappar', 'bar_kappara', 'pere', 'Tradition (Séder haDorot)');
+
+    // --- Liens des amoraïm (les liens de la Michna au Talmud : élèves de Rabbi Yehouda HaNasi, puis de génération en génération) -----------------
+    var AM = 'Tradition (Séder haDorot)';
+    e('yehouda_nassi', 'hiyya', 'maitre', AM);
+    e('yehouda_nassi', 'rav', 'maitre', AM);
+    e('hiyya', 'rav', 'second', AM + ' : son oncle et son maître');
+    e('yehouda_nassi', 'hanina_hama', 'maitre', AM);
+    e('yehouda_nassi', 'yannai', 'maitre', AM);
+    e('bar_kappara', 'yehoshoua_levi', 'maitre', AM, true);
+    e('hanina_hama', 'yohanan', 'maitre', AM);
+    e('yannai', 'yohanan', 'maitre', AM);
+    e('yohanan', 'rech_lakich', 'maitre', 'Bava Metsia 84a');
+    ['elazar_pedat', 'ami', 'assi', 'abahou', 'zeira'].forEach(function (id) { e('yohanan', id, 'maitre', AM); });
+    e('elazar_pedat', 'zeira', 'second', AM);
+    e('chmouel', 'rav_yehouda', 'second', AM);
+    e('rav', 'rav_yehouda', 'maitre', AM);
+    e('rav_yehouda', 'zeira', 'second', AM);
+    e('rav', 'rav_houna', 'maitre', AM);
+    e('rav', 'rav_hisda', 'maitre', AM);
+    e('chmouel', 'rav_nahman', 'maitre', AM);
+    e('rav_houna', 'rabba', 'maitre', AM);
+    e('rav_yehouda', 'rabba', 'maitre', AM);
+    e('rav_yehouda', 'rav_yossef', 'maitre', AM);
+    e('rabba', 'abaye', 'maitre', AM);
+    e('rav_yossef', 'abaye', 'maitre', AM);
+    e('rav_nahman', 'rava', 'maitre', AM);
+    e('rav_yossef', 'rava', 'maitre', AM);
+    e('abaye', 'rav_papa', 'maitre', AM);
+    e('rava', 'rav_papa', 'maitre', AM);
 
     // --- Accès ---------------------------------------------------------------------------------------------
     function byId(id) { return BY[id] || null; }
