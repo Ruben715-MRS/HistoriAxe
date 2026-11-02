@@ -18,7 +18,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -432,7 +432,63 @@
         ["הַלֵּל", "halél", "pessah", ["Hallel (psaumes de louange)"], "הלל", "hébreu", "Les psaumes 113 à 118, qu’on dit à la fête (Pessahim 5:7 ; 10:6).", "", "הלל", 2],
         ["זֵכֶר", "zékhér", "pessah", ["souvenir", "mémorial"], "זכר", "hébreu", "Tout ce qu’on fait le soir du Séder est un souvenir de la sortie d’Égypte et du Temple.", "זכרון", "זכר", 2],
         ["יוֹם טוֹב", "yom tov", "pessah", ["jour de fête"], null, "hébreu", "Un jour de fête, où l’on s’interdit la plupart des travaux, sauf ce qui sert à manger.", "ימים טובים", null, 2],
-        ["חַג", "ḥag", "pessah", ["fête", "fête de pèlerinage"], null, "hébreu", "Pâque, Chavouot et Soukkot sont les trois fêtes de pèlerinage.", "חגים", "חג", 2]
+        ["חַג", "ḥag", "pessah", ["fête", "fête de pèlerinage"], null, "hébreu", "Pâque, Chavouot et Soukkot sont les trois fêtes de pèlerinage.", "חגים", "חג", 2],
+        ["מוֹתִיב", "motiv", "reponse", ["il oppose (une source)", "il objecte"], "תוב", "araméen", "Il oppose un enseignement à l’avis qu’on soutient : de la même racine que « תְּיוּבְתָּא » (réfutation).", "מותיבין", null, 1],
+        ["פָּרֵיךְ", "pariékh", "reponse", ["il objecte", "il pose une difficulté"], "פרך", "araméen", "Il soulève une objection de raisonnement, sans citer de source.", "מקשה", null, 2],
+        ["מְתָרֵץ", "métarets", "reponse", ["il résout", "il répond (à la difficulté)"], "תרץ", "araméen", "Il apporte la réponse qui lève la difficulté.", "תירוץ", null, 2],
+        ["מַתְקֵיף", "matqif", "reponse", ["il objecte (avec force)"], "תקף", "araméen", "Une objection plus directe : « מַתְקֵיף לַהּ רַב… » (Rav un tel objecte).", "", null, 2],
+        ["וְהָתְנַן", "véhatnan", "reponse", ["mais n’avons-nous pas appris ?"], "תנה", "araméen", "L’objection tirée de la Michna : une Michna semble contredire ce qu’on vient de dire.", "", null, 1],
+        ["מְצִיאָה", "métsia", "metsia", ["objet trouvé", "trouvaille"], "מצא", "hébreu", "Ce qu’on trouve et qui n’a pas de maître connu : la Michna dit ce qu’on garde et ce qu’on doit rendre (Bava Metsia, chapitre 2).", "מציאות מצא", null, 3],
+        ["אֲבֵדָה", "avéda", "metsia", ["objet perdu"], "אבד", "hébreu", "La Torah ordonne de rendre un objet perdu à son maître (Deutéronome 22:1-3).", "אבידה", "אבדה", 3],
+        ["הֲשָׁבַת אֲבֵדָה", "hachavat avéda", "metsia", ["la restitution d’un objet perdu"], "שוב", "hébreu", "Rendre l’objet perdu à son propriétaire : un commandement positif (Deutéronome 22:1-3).", "אבידה", null, 3],
+        ["סִימָן", "siman", "metsia", ["signe (qui identifie l’objet)"], null, "hébreu", "Un signe par lequel le propriétaire prouve que l’objet est le sien : il permet de le lui rendre.", "סימנים", null, 3],
+        ["יֵאוּשׁ", "yéouch", "metsia", ["renonciation (à retrouver l’objet)"], "יאש", "hébreu", "Le propriétaire perd l’espoir de retrouver son bien : la discussion porte sur ce qui permet alors à celui qui l’a trouvé de le garder.", "ייאוש מתייאש", null, 3],
+        ["פִּקָּדוֹן", "piqadon", "metsia", ["dépôt", "chose confiée en garde"], "פקד", "hébreu", "Un objet qu’on confie à quelqu’un pour qu’il le garde (Bava Metsia, chapitre 3).", "הפקיד", null, 3],
+        ["שׁוֹמֵר חִנָּם", "chomér ḥinam", "metsia", ["gardien gratuit (non payé)"], "שמר", "hébreu", "Il garde sans rien recevoir : il jure qu’il n’a pas été négligent et ne rembourse pas, sauf négligence (Bava Metsia 7:8).", "", null, 3],
+        ["שׁוֹמֵר שָׂכָר", "chomér sakhar", "metsia", ["gardien payé"], "שמר", "hébreu", "Il garde contre paiement : il rembourse le vol et la perte, et jure pour les cas de mort, de blessure ou de capture (Bava Metsia 7:8).", "נושא", null, 3],
+        ["שׁוֹאֵל", "choél", "metsia", ["emprunteur (d’un objet)"], "שאל", "hébreu", "Il emprunte gratuitement : il rembourse tout, même en cas de force majeure, sauf si le propriétaire travaille avec lui (Bava Metsia 7:8).", "השאלה", null, 3],
+        ["שׂוֹכֵר", "sokhér", "metsia", ["locataire", "celui qui loue un objet"], "שכר", "hébreu", "Il loue un objet ou une bête : la Michna lui applique le régime du gardien payé (Bava Metsia 7:8).", "", null, 3],
+        ["פְּשִׁיעָה", "pchiʿa", "metsia", ["négligence", "faute"], "פשע", "hébreu", "Une négligence grave : même le gardien gratuit paie pour la perte qu’elle cause.", "פשע", null, 3],
+        ["אֹנֶס", "ones", "metsia", ["force majeure", "contrainte"], "אנס", "hébreu", "Un événement qu’on ne peut pas empêcher : le gardien en est quitte.", "אונס", null, 3],
+        ["גְּנֵבָה וַאֲבֵדָה", "gnéva vaavéda", "metsia", ["vol et perte"], null, "hébreu", "Les deux cas dont le gardien payé répond (Bava Metsia 7:8) : le vol et la perte, par opposition à la mort ou à la capture de la bête.", "", null, 3],
+        ["הַלְוָאָה", "halvaa", "metsia", ["prêt (d’argent)"], "לוה", "hébreu", "Un prêt d’argent : la Torah interdit d’y prélever un intérêt (Exode 22:24).", "מלווה", null, 3],
+        ["מַלְוֶה", "malvé", "metsia", ["prêteur"], "לוה", "hébreu", "Celui qui prête de l’argent.", "", null, 3],
+        ["לֹוֶה", "lové", "metsia", ["emprunteur (d’argent)"], "לוה", "hébreu", "Celui qui reçoit un prêt d’argent.", "", null, 3],
+        ["רִבִּית", "ribit", "metsia", ["intérêt", "usure"], "רבה", "hébreu", "Ce qu’on prend en plus du capital : la Torah l’interdit entre Juifs. Le chapitre 5 en détaille les formes.", "ריבית", null, 3],
+        ["נֶשֶׁךְ", "néchékh", "metsia", ["intérêt (sur un prêt d’argent)"], "נשך", "hébreu", "Le mot biblique : « איזהו נשך ? » (qu’est-ce que le néchekh ?) ouvre le chapitre 5 (Bava Metsia 5:1), pour un prêt d’argent.", "", null, 3],
+        ["תַּרְבִּית", "tarbit", "metsia", ["intérêt (sur une denrée)", "accroissement"], "רבה", "hébreu", "L’intérêt pris sur un prêt de denrées : la Michna la distingue du néchekh (Bava Metsia 5:1).", "", null, 3],
+        ["אֲבַק רִבִּית", "avaq ribit", "metsia", ["« poussière d’intérêt » (intérêt d’origine rabbinique)"], "רבה", "hébreu", "Un avantage indirect qui ressemble à un intérêt, et que les Sages interdisent par précaution.", "", null, 3],
+        ["קֶרֶן", "qérén", "metsia", ["capital", "principal", "corne"], null, "hébreu", "La somme prêtée, sans l’intérêt. Le mot veut aussi dire « corne ».", "", "קרן", 3],
+        ["מַשְׁכּוֹן", "machkon", "metsia", ["gage (laissé en garantie)"], null, "hébreu", "Un objet que le débiteur laisse en garantie : la Michna dit qu’on ne saisit pas un gage sans le tribunal (Bava Metsia 9:13).", "משכנות", null, 3],
+        ["עֲבוֹט", "ʿavot", "metsia", ["gage (pris à un débiteur)"], "עבט", "hébreu", "Le gage pris sur un vêtement : la Torah demande de le rendre avant la nuit (Exode 22:25-26).", "", "עבוט", 3],
+        ["שָׂכָר", "sakhar", "metsia", ["salaire", "paiement", "récompense"], "שכר", "hébreu", "Ce qu’on reçoit pour un travail ; la Torah demande de payer le jour même (Deutéronome 24:15).", "", "שכר", 2],
+        ["שְׂכִירוּת", "skhirout", "metsia", ["location", "louage"], "שכר", "hébreu", "Le contrat par lequel on loue un objet, un bien ou son travail.", "", null, 3],
+        ["שָׂכִיר", "sakhir", "metsia", ["salarié", "ouvrier à la journée"], "שכר", "hébreu", "L’ouvrier engagé pour un travail : le patron doit le payer à temps.", "", null, 3],
+        ["פּוֹעֵל", "poʿél", "metsia", ["ouvrier"], "פעל", "hébreu", "Celui qui travaille pour un patron.", "פועלים", "פעל", 3],
+        ["בַּעַל הַבַּיִת", "baʿal habayit", "metsia", ["patron", "maître de maison"], "בעל", "hébreu", "Le propriétaire qui engage des ouvriers.", "", null, 3],
+        ["אֲרִיסוּת", "arisout", "metsia", ["métayage"], null, "hébreu", "Cultiver un champ contre une part de la récolte (Bava Metsia, chapitre 9), par opposition à la location à somme fixe.", "אריס", null, 3],
+        ["חוֹכֵר", "ḥokhér", "metsia", ["locataire (d’un champ, à somme fixe)"], "חכר", "hébreu", "Il loue un champ contre un loyer fixe, quelle que soit la récolte, à la différence de l’aris.", "חכירות", null, 3],
+        ["אוֹנָאָה", "onaa", "metsia", ["tromperie sur le prix", "lésion"], null, "hébreu", "Un écart d’un sixième du prix oblige à rendre la différence ; au-delà, la vente peut être annulée ; en deçà, on ne peut rien réclamer (Bava Metsia 4:3).", "", null, 3],
+        ["מִקָּח", "miqaḥ", "metsia", ["achat", "vente", "marché conclu"], "לקח", "hébreu", "La vente ou l’achat. « מִקָּח טָעוּת » est une vente entachée d’erreur.", "", null, 3],
+        ["קִנְיָן", "qinyan", "metsia", ["acquisition (acte qui transfère la propriété)"], "קנה", "hébreu", "L’acte par lequel on devient propriétaire : l’argent, la traction, le soulèvement ou la possession, selon le cas.", "קניין קונה", null, 3],
+        ["מְשִׁיכָה", "michikha", "metsia", ["traction (acquérir en tirant à soi)"], "משך", "hébreu", "Acquérir un bien meuble en le tirant à soi : l’un des actes qui concluent une vente, que la Michna étudie au chapitre 4.", "", null, 3],
+        ["הַגְבָּהָה", "hagbaha", "metsia", ["soulèvement (acquérir en soulevant)"], "גבה", "hébreu", "Acquérir un objet en le soulevant du sol.", "", null, 3],
+        ["חֲזָקָה", "ḥazaqa", "metsia", ["possession", "présomption"], "חזק", "hébreu", "Ce qu’on tient depuis un temps fait présumer qu’on en est le propriétaire.", "", null, 3],
+        ["כֶּסֶף", "késséf", "metsia", ["argent (monnaie)", "métal argent"], null, "hébreu", "L’argent, monnaie courante. La Michna dit pourtant que l’or acquiert l’argent, et non l’inverse (Bava Metsia 4:1).", "כספים", "כסף", 2],
+        ["זָהָב", "zahav", "metsia", ["or"], null, "hébreu", "La Michna dit que l’or acquiert l’argent, et non l’inverse (Bava Metsia 4:1) : l’argent est alors traité comme une marchandise.", "", "זהב", 3],
+        ["מַטְבֵּעַ", "matbéaʿ", "metsia", ["pièce de monnaie", "monnaie frappée"], "טבע", "hébreu", "Une pièce frappée, qui sert de monnaie (Bava Metsia 4:1).", "מטבעות", null, 3],
+        ["טוֹעֵן", "toʿén", "metsia", ["plaideur", "celui qui réclame"], "טען", "hébreu", "Celui qui soutient une prétention devant le tribunal.", "טענה", null, 3],
+        ["נִטְעָן", "nitʿan", "metsia", ["défendeur", "celui contre qui on réclame"], "טען", "hébreu", "Celui à qui l’on réclame quelque chose.", "", null, 3],
+        ["כּוֹפֵר", "kofér", "metsia", ["celui qui nie"], "כפר", "hébreu", "Celui qui nie devoir ce qu’on lui réclame.", "כפר", null, 3],
+        ["מוֹדֶה בְּמִקְצָת", "modé bémiqtsat", "metsia", ["qui admet une partie (de la dette)"], "ידה", "hébreu", "Celui qui admet devoir une partie de la somme réclamée : il doit alors jurer pour le reste (Bava Metsia, chapitre 1).", "", null, 3],
+        ["רְאָיָה", "raaya", "metsia", ["preuve"], "ראה", "hébreu", "Ce qui établit un fait ; la même racine que « voir ».", "ראיות", null, 3],
+        ["עָלָיו הָרְאָיָה", "ʿalav haraaya", "metsia", ["c’est à lui d’apporter la preuve"], "ראה", "hébreu", "La règle de base : « הַמּוֹצִיא מֵחֲבֵרוֹ עָלָיו הָרְאָיָה » : celui qui réclame à autrui doit prouver.", "", null, 3],
+        ["נֶאֱמָן", "néémane", "metsia", ["digne de foi", "on le croit"], "אמן", "hébreu", "Celui qu’on croit sur sa parole, sans autre preuve.", "", null, 3],
+        ["מִגּוֹ", "migo", "metsia", ["puisqu’il aurait pu (dire autrement)"], null, "araméen", "Un argument : puisqu’il aurait pu dire une chose plus avantageuse et ne l’a pas dite, on croit ce qu’il dit.", "", null, 3],
+        ["שְׁנַיִם אוֹחֲזִין בְּטַלִּית", "chnayim oḥazin bétalit", "metsia", ["deux tiennent un manteau"], null, "hébreu", "Les premiers mots du traité (Bava Metsia 1:1) : deux personnes se disputent un manteau, chacune disant « il est à moi ».", "", null, 3],
+        ["אוֹחֵז", "oḥéz", "metsia", ["il tient", "il saisit"], "אחז", "hébreu", "Celui qui tient l’objet en main : c’est de ce fait que part la discussion sur le propriétaire (Bava Metsia 1:1).", "אוחזין", "אחז", 3],
+        ["יַחֲלוֹקוּ", "yaḥaloqou", "metsia", ["ils partageront"], "חלק", "hébreu", "La solution de la première Michna : chacun jure et ils se partagent le manteau (Bava Metsia 1:1).", "", null, 3],
+        ["מִנְהַג הַמְּדִינָה", "minhag hamédina", "metsia", ["la coutume du lieu"], null, "hébreu", "Quand rien n’est précisé, on suit l’usage local : « הַכֹּל כְּמִנְהַג הַמְּדִינָה » (Bava Metsia 7:1).", "", null, 3]
     ];
 
     var ABBREVIATIONS = [
