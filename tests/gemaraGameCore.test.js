@@ -322,3 +322,26 @@ test('le jeu : l\'époque d\'un sage propose les quatre groupes, Zougot compris'
     assert.deepEqual(q.options.map(o => o.label), ['zougot', 'tannaim', 'amoraim_israel', 'amoraim_babylonie']);
     assert.equal(q.options[q.answer].label, 'zougot');
 });
+
+test('les quasi-synonymes ne sont jamais proposés ensemble : une traduction qui en contient une autre compte comme un recoupement', () => {
+    const word = (he) => G.cards('words').find(c => c.ref.he === he);
+    const pairs = [['מִנָּלַן', 'מִנַּיִן'], ['אֲפִילּוּ', 'אַף'], ['נַמִּי', 'אַף'], ['טַעְמָא', 'מַאי טַעְמָא'], ['מָר', 'רַבִּי'], ['בְּרָם', 'אֲבָל'], ['אִינִישׁ', 'גַּבְרָא']];
+    pairs.forEach(([a, b]) => {
+        assert.ok(word(a) && word(b), a + ' et ' + b + ' sont des mots du dictionnaire');
+        assert.ok(G.overlaps(word(a), word(b)), a + ' et ' + b + ' se recoupent');
+        for (let rep = 0; rep < 40; rep++) {
+            ['ar-fr', 'fr-ar'].forEach(type => {
+                const q = G.createGame({ cardIds: [word(a).id], types: { [word(a).id]: type }, rng: seeded(rep) }).questions[0];
+                const labels = q.options.map((o, i) => i === q.answer ? null : o.label);       // les fausses pistes seulement
+                assert.ok(!labels.includes(type === 'ar-fr' ? G.labelOf(word(b)) : G.hebrewOf(word(b))), b + ' proposé avec ' + a);
+            });
+        }
+    });
+    // Des mots-outils isolés (« que », « il ») ne suffisent pas à recouper deux cartes qui n'ont rien de commun.
+    assert.ok(!G.overlaps(word('מַאי'), word('תֵּיקוּ')), '« que ? » ne recoupe pas « que cela reste sans réponse »');
+    // Chaque carte garde assez de fausses pistes : il en faut trois, et il en reste des dizaines.
+    ['words', 'abbr'].forEach(section => {
+        const all = G.cards(section);
+        all.forEach(c => assert.ok(all.filter(x => x.id !== c.id && !G.overlaps(c, x)).length >= 20, c.id + ' manque de fausses pistes'));
+    });
+});

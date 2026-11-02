@@ -3,7 +3,7 @@
 # Catégories : question, reponse, connecteur, source, raisonnement, droit. Les lignes commençant par # sont des commentaires.
 # À relire par une personne compétente en araméen talmudique : les vocalisations suivent l'usage courant des éditions imprimées, qui varie.
 מַאי	maï	question	quoi ? ; que ? ; qu’est-ce que ?	-	araméen		מה	1	Le mot interrogatif le plus fréquent de la Guémara : l’équivalent araméen de מַה. Il ouvre la plupart des questions (« qu’est-ce que c’est ? », « que veut dire… ? »).
-מַאי טַעְמָא	maï taʿma	question	quelle en est la raison ? ; pourquoi ?	-	araméen			1	On l’écrit souvent en abrégé : מ״ט. On demande ainsi à un maître de justifier son avis. Littéralement : « quel est le goût (le sens) ? ».
+מַאי טַעְמָא	maï taʿma	question	quelle en est la raison ? ; pourquoi ?	טעם	araméen			1	On l’écrit souvent en abrégé : מ״ט. On demande ainsi à un maître de justifier son avis. Littéralement : « quel est le goût (le sens) ? ».
 אֲמַאי	amaï	question	pourquoi ? ; à quel titre ?	-	araméen			1	Littéralement « à cause de quoi ? ». Il introduit une objection : « mais pourquoi alors… ? ».
 מִנָּלַן	minalan	question	d’où le savons-nous ? ; d’où cela vient-il ?	-	araméen			1	On demande la source d’une règle, en général un verset. Littéralement : « d’où (vient-il) à nous ? ».
 מַאן	man	question	qui ?	-	araméen		מי	1	Surtout dans la formule « מַאן תָּנָא ? » : « qui a enseigné (cette Michna) ? », c’est-à-dire : de quel maître est cet avis ?
@@ -35,7 +35,109 @@
 כּוּלֵּי עָלְמָא	koulé ʿalma	source	tout le monde ; tous les maîtres (sont d’accord)	-	araméen	כולי עלמא		1	Signale l’unanimité : « tous sont d’accord sur ce point ; la divergence porte sur autre chose ».
 קָסָבַר	kasavar	raisonnement	il est d’avis que ; il pense que	סבר	araméen	קסבר סבר סברי		2	On explique l’avis d’un maître en disant de quel principe il part.
 סְבָרָא	sevara	raisonnement	raisonnement ; logique ; bon sens	סבר	araméen	סברא סברי		1	S’oppose à un verset (קְרָא) : une règle peut s’appuyer sur la logique plutôt que sur le texte. De la racine « penser ».
-שְׁמַע מִינַּהּ	chema minah	raisonnement	apprends-en que ; on en déduit que	-	araméen	שמע מינה		1	Conclusion qu’on tire d’un passage. On l’abrège : ש״מ.
+שְׁמַע מִינַּהּ	chema minah	raisonnement	apprends-en que ; on en déduit que	שמע	araméen	שמע מינה		1	Conclusion qu’on tire d’un passage. On l’abrège : ש״מ.
 כְּגוֹן	kégon	raisonnement	par exemple ; comme dans le cas de	-	araméen	כגון		1	Introduit un exemple ou un cas concret qui illustre la règle.
 חַיָּיב	ḥayav	droit	tenu ; redevable ; passible	חוב	hébreu	חייב חייבין חייבי		1	Mot juridique de l’hébreu talmudique : celui qui doit payer, offrir un sacrifice ou subir la peine prévue.
 פָּטוּר	patour	droit	exempt ; quitte ; non tenu	פטר	hébreu	פטור פטורין פטרו		1	Contraire de חַיָּיב : il n’a ni dette ni peine, ou il est dispensé d’un commandement.
+מִנַּיִן	minayin	question	d’où ?; d’où le sait-on ?	-	hébreu			1	Version hébraïque de מִנָּלַן : on demande d’où vient une règle, en général quel verset l’enseigne.
+הֵיכִי	héki	question	comment ?; de quelle façon ?	-	araméen			1	Il ouvre une question sur la manière : « comment cela se peut-il ? ».
+הֵיכִי דָּמֵי	héki damé	question	de quel cas s’agit-il ?; dans quelle situation ?	-	araméen			1	On demande de préciser le cas dont parle un enseignement : « comment est-ce, concrètement ? ».
+מַאי נָפְקָא מִינָּהּ	maï nafqa minah	question	quelle différence cela fait-il ?; quelle conséquence pratique ?	-	araméen			1	On demande ce que change, en pratique, une divergence ou une explication : s’il n’y a aucune conséquence, la discussion est théorique.
+לָמָּה לִי	lama li	question	à quoi bon ?; pourquoi en ai-je besoin ?	-	araméen			1	Souvent suivi de « קְרָא » : à quoi bon un verset pour enseigner cela, puisque la logique suffit ?
+מִנָּא הָנֵי מִילֵּי	mina hanéi millé	question	d’où ces paroles ?; d’où vient cette règle ?	-	araméen			1	On demande la source d’une règle énoncée ; la réponse cite un verset ou un raisonnement.
+אֶלָּא מַאי	ela maï	question	alors quoi ?; sinon, que dire ?	-	araméen			2	Une relance : si l’explication précédente est rejetée, quelle autre faut-il donner ?
+מַאי אִירְיָא	maï iryia	question	pourquoi donc… en particulier ?	-	araméen			2	On s’étonne qu’un enseignement choisisse tel cas plutôt qu’un autre, ou une formulation plutôt qu’une autre.
+הֵיכִי מַשְׁכַּחַתְּ לַהּ	héki machkaḥat lah	question	dans quel cas peut-on le trouver ?; comment cela se présente-t-il ?	שכח	araméen			2	On demande un cas concret où la règle s’appliquerait : sans cas possible, la règle n’aurait pas de sens. Racine « trouver ».
+בְּמַאי פְּלִיגִי	bémaï pligui	question	sur quoi divergent-ils ?	פלג	araméen			1	On cherche le point exact de désaccord entre deux maîtres.
+מַהוּ דְּתֵימָא	mahou détéïma	question	qu’aurait-on pu dire ?; on aurait pu penser que…	אמר	araméen			2	Introduit l’erreur qu’on aurait pu faire sans l’enseignement qui vient : il explique pourquoi cet enseignement n’était pas inutile. Racine « dire ».
+מַאי קָא מַשְׁמַע לַן	maï ka machmaʿ lan	question	qu’est-ce que cela nous apprend ?	שמע	araméen			1	On se demande ce qu’un enseignement ajoute, quand il semble aller de soi.
+קָא מַשְׁמַע לַן	ka machmaʿ lan	reponse	il nous apprend (que…)	שמע	araméen			1	La réponse à « מַאי קָא מַשְׁמַע לַן » : l’enseignement a un apport que l’on n’aurait pas deviné.
+צְרִיכָא	tsrikha	reponse	c’était nécessaire; il fallait (les deux)	צרך	araméen			1	Conclusion d’une discussion : deux enseignements voisins étaient tous deux nécessaires, car l’un ne suffisait pas à déduire l’autre.
+דַּיְקָא	daïqa	reponse	précisément; c’est une déduction	-	araméen			2	On tire un enseignement de la formulation exacte d’une phrase : « c’est précisément cela qu’elle dit ».
+שַׁפִּיר	chapir	reponse	bien; c’est correct	-	araméen			2	Réponse qui approuve un raisonnement : « c’est bien dit ».
+הָכִי	hakhi	connecteur	ainsi; de cette façon	-	araméen			1	Il renvoie à ce qui vient d’être dit : « voici ce qu’il veut dire ».
+אִי הָכִי	i hakhi	connecteur	s’il en est ainsi	-	araméen			1	Une objection : si l’on accepte cette explication, alors une autre conséquence en découle, qui pose problème.
+נַמִּי	nami	connecteur	aussi; également	-	araméen			1	Il se colle souvent à un autre mot : « הָכִי נַמִּי » (c’est aussi le cas ici).
+אֲבָל	aval	connecteur	mais; cependant	-	hébreu			2	Le « mais » de l’hébreu mishnaïque, par rapport à בְּרָם qui est araméen.
+אַף	af	connecteur	même; aussi	-	hébreu		אף	2	Il ajoute un élément : « même cela ».
+אֲפִילּוּ	afilou	connecteur	même (si); y compris	-	hébreu			1	Il introduit un cas extrême : « même dans ce cas ».
+כִּי	ki	connecteur	quand; lorsque; comme	-	commun		כי	1	Plus souvent « quand » qu’« car » dans la Guémara.
+דִּילְמָא	dilma	connecteur	peut-être; de peur que	-	araméen			1	Il introduit une hypothèse ou une objection : « peut-être que… ».
+הַאי	haï	connecteur	ce; cet; cette	-	araméen			1	Démonstratif au singulier : « ce cas-ci ».
+הָנֵי	hanéi	connecteur	ces	-	araméen			1	Démonstratif au pluriel : « ces cas-là ».
+הָהוּא	hahou	connecteur	ce (certain); un certain	-	araméen			1	Souvent au début d’un récit : « un certain homme… » (הָהוּא גַּבְרָא).
+הָהִיא	hahi	connecteur	cette (certaine); une certaine	-	araméen			2	Le féminin de הָהוּא : « une certaine femme… ».
+אִידַּךְ	idakh	connecteur	l’autre	-	araméen			2	Pour l’autre des deux maîtres, ou des deux cas.
+קַמָּא	kama	connecteur	premier; antérieur	-	araméen			2	Dans « תַּנָּא קַמָּא » (le premier Tanna) et dans le nom du traité « בָּבָא קַמָּא » (la première porte).
+בַּתְרָא	batra	connecteur	dernier; postérieur	-	araméen			2	Dans le nom du traité « בָּבָא בַּתְרָא » (la dernière porte).
+אֶפְשָׁר	efchar	connecteur	possible	-	hébreu			2	Souvent dans « אִי אֶפְשָׁר » (c’est impossible) ou « אֶפְשָׁר דְּ… » (se peut-il que… ?).
+תָּנָא	tana	source	le Tanna; l’auteur de la Michna; il a enseigné	תנה	araméen			1	Désigne un maître de la Michna, ou l’auteur d’un enseignement : « מַאן תָּנָא ? » (de qui est cet enseignement ?).
+תְּנַן	tenan	source	nous avons appris (dans la Michna)	תנה	araméen			1	On cite la Michna : « תְּנַן » renvoie à un passage de la Michna que l’on étudie.
+מַתְנִיתָא	matnita	source	enseignement; braïta	תנה	araméen			1	Un enseignement transmis ; selon le contexte, la Michna ou une braïta.
+בָּרַיְיתָא	barayta	source	braïta (enseignement extérieur à la Michna)	-	araméen			1	Un enseignement des Tannaïm qui n’a pas été retenu dans la Michna, cité dans la Guémara ; on l’introduit par « תַּנְיָא » ou « תָּנוּ רַבָּנַן ».
+מִשְׁנָה	michna	source	Michna; enseignement répété	שנה	hébreu			1	Le texte réuni par Rabbi Yehouda HaNasi, base du Talmud. Le mot vient de « répéter » (שָׁנָה).
+תַּלְמוּד	talmoud	source	Talmud; étude	למד	hébreu			2	Le mot signifie « étude », « enseignement ». Il désigne l’ensemble Michna et Guémara.
+סוּגְיָא	soughya	source	passage; discussion (unité de la Guémara)	-	araméen			1	Une discussion complète sur un sujet, avec ses questions, ses réponses et sa conclusion.
+קְרָא	qra	source	le verset; l’Écriture	קרי	araméen			1	Le verset de la Torah, en opposition à סְבָרָא (le raisonnement) : « קְרָא » ou « סְבָרָא » ?
+הֲלָכָה	halakha	source	règle pratique; la loi	הלך	hébreu			1	Ce qu’on doit faire, par opposition à ce que l’on discute. La halakha suit en général certains maîtres, avec des règles de décision.
+מַחֲלוֹקֶת	maḥloqét	source	désaccord; divergence	חלק	hébreu			1	Un désaccord entre maîtres, que la Guémara cherche à expliquer.
+פְּלִיגִי	pligui	source	ils divergent; ils sont en désaccord	פלג	araméen	פליגא פליג		1	Voir « בְּמַאי פְּלִיגִי » (sur quoi divergent-ils ?).
+מוֹדֶה	modé	source	il admet; il reconnaît	ידה	hébreu	מודים הודה		2	Un maître reconnaît la position de l’autre sur un point.
+טַעְמָא	taʿma	raisonnement	la raison; le motif; le sens	טעם	araméen			1	Dans « מַאי טַעְמָא » (quelle en est la raison ?), et quand on cherche le motif d’une règle.
+מִסְתַּבְּרָא	mistabra	raisonnement	c’est logique; cela paraît raisonnable	סבר	araméen			1	On préfère une explication parce qu’elle est logique, par opposition à celle qui s’appuie sur un verset.
+סָלְקָא דַּעְתָּךְ	salka daʿtakh	raisonnement	on pourrait penser; il te vient à l’esprit	סלק	araméen			1	Voir ס״ד. On expose une hypothèse que la suite corrige.
+הֲוָה אֲמִינָא	havé aminna	raisonnement	j’aurais pensé	אמר	araméen			1	Voir ה״א. On annonce l’idée qu’on aurait eue avant l’enseignement qui vient.
+אַסְמַכְתָּא	asmakhta	raisonnement	appui (d’une règle sur un verset)	סמך	araméen			3	Une règle d’origine rabbinique que l’on rattache à un verset sans que ce soit sa vraie source. Notion qui sert dans plusieurs traités.
+אָסוּר	assour	droit	interdit	אסר	hébreu	אסורין אסורה		1	Le contraire de מֻתָּר.
+מֻתָּר	moutar	droit	permis	-	hébreu	מותר		1	Le contraire de אָסוּר.
+כָּשֵׁר	kachér	droit	apte; valide; cachère	כשר	hébreu	כשרה כשרין		1	Se dit d’un objet ou d’un acte conforme à la loi.
+פָּסוּל	passoul	droit	invalide; inapte	פסל	hébreu	פסולה פסולין		1	Le contraire de כָּשֵׁר.
+טָמֵא	tamé	droit	impur	טמא	hébreu	טמאה טמאין	טמא	1	L’état d’impureté rituelle, par opposition à טָהוֹר.
+טָהוֹר	tahor	droit	pur	טהר	hébreu	טהורה טהורין	טהור	1	L’état de pureté rituelle, par opposition à טָמֵא.
+מִצְוָה	mitsva	droit	commandement; bonne action	צוה	hébreu	מצות מצוות	מצוה	1	Un commandement de la Torah, au sens large ; aussi une bonne action.
+עֲבֵרָה	avéra	droit	transgression; faute	עבר	hébreu			2	Le fait d’enfreindre un commandement.
+שַׁבָּת	chabat	droit	chabbat	שבת	hébreu	שבתא	שבת	1	Le jour de repos. Dans le Talmud, שַׁבְּתָא (araméen) est aussi employé.
+דִּין	din	droit	loi; jugement; procès	דין	commun	דינא דינים	דין	1	Aussi dans « בֵּית דִּין » (tribunal) : la règle de droit comme le procès qui l’applique.
+דַּיָּין	dayan	droit	juge	דין	hébreu	דיינים דיינא		2	Celui qui rend la justice, dans le tribunal rabbinique.
+עֵד	ʿed	droit	témoin	עוד	hébreu	עדים	עד	2	Un témoin ; en droit, deux témoins en général sont requis.
+שְׁבוּעָה	chevouʿa	droit	serment	שבע	hébreu	שבועות	שבועה	2	Un serment, par lequel on confirme ou on nie une chose devant le tribunal.
+קָרְבָּן	qorban	droit	offrande; sacrifice	קרב	hébreu	קרבנות	קרבן	2	Ce qu’on rapproche de l’autel : offrande ou sacrifice.
+מָמוֹנָא	mamona	droit	argent; biens; droit civil	-	araméen	ממון		2	Dans « דִּינֵי מָמוֹנוֹת » : le droit civil, par opposition au droit pénal.
+זוּזָא	zouza	droit	zouz (pièce de monnaie); argent	-	araméen	זוז זוזי		2	Une pièce d’argent, unité courante dans les récits de la Guémara.
+פְּרוּטָה	peroutah	droit	peruta (la plus petite monnaie)	פרט	hébreu	פרוטות		3	La plus petite valeur : une somme inférieure à une peruta n’est pas due.
+נֶזֶק	nezeq	droit	dommage; préjudice	נזק	hébreu			3	Au cœur du traité Bava Kama, consacré aux dommages.
+קְנָס	qnas	droit	amende	קנס	hébreu			3	Une somme due en punition, et non en réparation d’un dommage.
+גְּנֵבָה	gnéva	droit	vol	גנב	hébreu			3	Le vol, traité dans Bava Kama.
+שׁוֹר	chor	droit	bœuf; taureau	-	hébreu		שור	3	Le bœuf, exemple type d’animal qui cause un dommage dans Bava Kama.
+בּוֹר	bor	droit	fosse	-	hébreu		בור	3	Une fosse creusée, dans laquelle un animal peut tomber : l’un des cas de dommage.
+שׁוֹמֵר	choumér	droit	gardien	שמר	hébreu	שומרים	שמר	3	Celui à qui un objet est confié : la loi distingue plusieurs sortes de gardiens, selon qu’ils sont payés ou non.
+אֲתָא	ata	verbe	il est venu; il vient	אתי	araméen	אתי אתו אתיא		1	« הָא אֲתָא » : « le voici qui vient ». Aussi : « אָתֵי » (il vient).
+אֲזַל	azal	verbe	il est allé; il va	אזל	araméen	אזיל אזלי אזלו		1	Dans les récits : « אֲזַל » (il est allé) et « אָזֵיל » (il va).
+עֲבַד	avad	verbe	il a fait; il fait	עבד	araméen	עביד עבדי עבדו		1	Le verbe « faire » en araméen, à côté de « עָבַד » (servir) en hébreu.
+חֲזָא	ḥaza	verbe	il a vu; il voit	חזי	araméen	חזי חזינן חזו	חזה	1	Dans « חֲזֵי » (vois) et « מַאי חָזֵית » (qu’as-tu vu ? : pourquoi ce choix ?).
+שְׁמַע	chemaʿ	verbe	il a entendu; entends	שמע	araméen	שמעינן שמעת שמעו	שמע	1	Dans « שְׁמַע מִינַּהּ » (apprends-en que) et « תָּא שְׁמַע » (viens et entends).
+נְפַק	nefaq	verbe	il est sorti; il sort	נפק	araméen	נפיק נפקא נפקי		2	Dans « מַאי נָפְקָא מִינָּהּ » (quelle différence cela fait-il ?).
+יְהַב	yehav	verbe	il a donné; il donne	יהב	araméen	יהיב יהבי יהבו		2	Le « donner » araméen, que l’hébreu dit נָתַן.
+שְׁקַל	cheqal	verbe	il a pris; il a pesé	שקל	araméen	שקיל שקלי שקלו	שקל	2	Aussi « payer » : il a pris et pesé l’argent.
+יְתֵיב	yetév	verbe	il est assis; il siège	ישב	araméen	יתיב יתבי יתבו	ישב	1	Pour un maître qui siège et enseigne : « יָתֵיב רַב… » (Rav siégeait…).
+קָאֵי	qaé	verbe	il se tient; il porte sur (tel cas)	קום	araméen	קיימי קאים	קום	1	« בְּמַאי קָאֵי ? » : de quel cas parle-t-il ? Se dit aussi d’un enseignement qui s’applique à tel cas.
+בָּעֵי	baʿé	verbe	il demande; il veut	בעי	araméen	בעו בעינן בעיא		1	Dans « בָּעֵי רַבִּי… » : Rabbi un tel pose la question. Voir אִיבַּעְיָא לְהוּ.
+אִינִישׁ	inich	monde	homme; quelqu’un	-	araméen	אינשי	איש	1	« אִינִישׁ » : quelqu’un, un homme quelconque.
+גַּבְרָא	gavra	monde	homme; personne	גבר	araméen	גברי	גבר	1	Dans les récits : « הָהוּא גַּבְרָא » (un certain homme).
+אִתְּתָא	itta	monde	femme; épouse	-	araméen	איתתא אתתיה	אשה	2	Aussi « אִיתְּתֵיהּ » (sa femme).
+בַּר	bar	monde	fils de; fils	-	araméen		בן	1	Dans les noms (רַבִּי יְהוּדָה בַּר אִלְעַאי), où il correspond à l’hébreu בֶּן.
+חַבְרֵיהּ	ḥavréh	monde	son compagnon; autrui	חבר	araméen	חברו	חבר	1	Dans les textes de droit : « חַבְרֵיהּ » désigne l’autre personne, le prochain.
+מָרֵיהּ	maréh	monde	son maître; son propriétaire	-	araméen			2	Le maître d’un esclave ou d’un animal, le propriétaire d’un bien.
+מָר	mar	monde	maître; Monsieur	-	araméen			1	Titre de politesse : « מָר » s’adresse à un maître respecté.
+רַבִּי	rabbi	monde	mon maître; Rabbi	-	hébreu			1	Le titre des maîtres de la Terre d’Israël ; « רַבִּי » seul désigne Rabbi Yehouda HaNasi.
+רַב	rav	monde	maître; Rav	-	commun		רב	1	Le titre des maîtres de Babylonie ; « רַב » seul désigne souvent Abba Arikha.
+יוֹמָא	yoma	monde	jour	-	araméen	יומי	יום	1	Dans « הָהוּא יוֹמָא » (ce jour-là) et dans le nom du traité Yoma, le jour de Kippour.
+לֵילְיָא	lélya	monde	nuit	-	araméen			2	La nuit, par opposition à יוֹמָא.
+שַׁתָּא	chata	monde	année	-	araméen	שנין	שנה	2	Aussi : « בְּהָא שַׁתָּא » (cette année-là).
+עָלְמָא	ʿalma	monde	monde; les gens	עלם	araméen		עולם	1	Dans « כּוּלֵּי עָלְמָא » (tout le monde) et « אָמַר עָלְמָא » (les gens disent).
+מַיָּא	maya	monde	eau	-	araméen	מיא	מים	2	L’eau, dans les lois de pureté et dans les récits.
+בֵּיתָא	béta	monde	maison	-	araméen	ביתא	בית	2	La maison, dans les lois et les récits.
+מִילְּתָא	milta	monde	chose; affaire; parole	-	araméen	מילי מילתא		1	Un mot courant pour « une chose », « une question » : « מִילְּתָא » ou « הָנֵי מִילֵּי ».
+חַד	ḥad	monde	un; un certain	-	araméen		אחד	1	Le chiffre un, aussi « un certain » : « חַד גַּבְרָא » (un homme).
+תְּרֵי	tréi	monde	deux	-	araméen	תרתי	שני	1	Deux : « תְּרֵי » (masculin) et « תַּרְתֵּי » (féminin).
+תְּלָתָא	tlata	monde	trois	-	araméen	תלת		2	Trois : le masculin « תְּלָתָא », le féminin « תְּלָת ».

@@ -14,7 +14,7 @@ const firstHe = (q) => { const r = G.search(q).results[0]; return r && r.he; };
 const byKey = (k) => G.ENTRIES.find(e => e.key === L.normalizeHebrew(k));
 
 test('les données : chaque mot est complet et cohérent', () => {
-    assert.ok(G.ENTRIES.length >= 30, 'effectif : ' + G.ENTRIES.length);
+    assert.ok(G.ENTRIES.length >= 100, 'effectif : ' + G.ENTRIES.length);
     const seen = new Set();
     G.ENTRIES.forEach(e => {
         assert.ok(e.he !== e.key, e.he + ' : le mot doit être vocalisé');
@@ -92,9 +92,12 @@ test('recherche en araméen : les formes écrites du texte mènent au mot', () =
 test('recherche par racine : toute la famille, dans l\'ordre du dictionnaire', () => {
     const r = G.search('סבר');
     assert.equal(r.kind, 'root');
-    assert.deepEqual(r.family.map(e => e.he), ['קָסָבַר', 'סְבָרָא']);
-    assert.deepEqual(G.search('תנה').family.map(e => e.he).sort(), ['תַּנְיָא', 'תָּנוּ רַבָּנַן', 'מַתְנִיתִין'].sort());
-    assert.deepEqual(G.family('סְבַר').map(e => e.he), ['קָסָבַר', 'סְבָרָא'], 'la racine peut être vocalisée');
+    assert.deepEqual(r.family.map(e => e.he), ['קָסָבַר', 'סְבָרָא', 'מִסְתַּבְּרָא']);
+    // La famille de « enseigner » : tout ce qui s'enseigne (la braïta, la Michna, « nous avons appris »), dans l'ordre du dictionnaire.
+    const tana = G.search('תנה').family.map(e => e.he);
+    ['תָּנוּ רַבָּנַן', 'תַּנְיָא', 'מַתְנִיתִין', 'תָּנָא', 'תְּנַן', 'מַתְנִיתָא'].forEach(w => assert.ok(tana.includes(w), w + ' dans la famille de תנה'));
+    assert.ok(!tana.includes('מִשְׁנָה'), 'la Michna vient de « répéter » (שנה), pas de « enseigner »');
+    assert.deepEqual(G.family('סְבַר').map(e => e.he), ['קָסָבַר', 'סְבָרָא', 'מִסְתַּבְּרָא'], 'la racine peut être vocalisée');
 });
 
 test('recherche en français : sans accents ni majuscules, du plus exact au plus lointain', () => {
@@ -117,7 +120,11 @@ test('les filtres : palier et catégorie se combinent', () => {
     assert.ok(q1.length > 0 && q1.every(e => e.tier === 1 && e.cat === 'question'));
     assert.equal(G.filter(all, { tier: 'all', cat: 'all' }).length, all.length);
     assert.equal(G.filter(all).length, all.length);
-    assert.equal(G.filter(all, { tier: 3 }).length, 0, 'le palier spécialisé est vide pour l\'instant');
+    // Le palier « spécialisé » : les termes propres à un traité (ici, les dommages de Bava Kama) et la notion d'appui sur un verset.
+    const specialized = G.filter(all, { tier: 3 });
+    assert.ok(specialized.length >= 5 && specialized.every(e => e.tier === 3));
+    assert.ok(specialized.some(e => e.he === 'נֶזֶק') && specialized.some(e => e.he === 'שׁוֹר'));
+    assert.ok(G.filter(all, { tier: 3, cat: 'droit' }).length >= 5);
 });
 
 test('les catégories : chacune est utilisée, et le total y est', () => {

@@ -18,8 +18,8 @@
 // Les sigles de maîtres (ר״ע, ר״מ…) sont des abréviations comme les autres, quand ils ne désignent qu'un maître ; ceux dont le sens dépend du passage
 // (ר״י, ר״א, ר״ג, ר״ח) n'ont pas de bonne réponse unique : ils sont dans le dictionnaire, pas dans le jeu.
 // Seules des questions à réponse certaine : jamais « qui est le disciple de… ? », dont la liste est incomplète (un vrai disciple non listé serait
-// compté faux). Deux mots ou abréviations qui partagent une traduction ne sont jamais proposés ensemble, et leur libellé reçoit une seconde
-// traduction quand la première est ambiguë, pour qu'une seule réponse soit juste.
+// compté faux). Deux mots ou abréviations qui partagent une traduction — ou dont l'une contient l'autre (« même » et « même si ») — ne sont jamais proposés
+// ensemble, et leur libellé reçoit une seconde traduction quand la première est ambiguë, pour qu'une seule réponse soit juste.
 
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./gemaraCore.js'), require('./lexiconCore.js'), require('./arcadeCore.js'), require('./srs.js'));
@@ -58,9 +58,18 @@
 
     // --- Les libellés de traduction -------------------------------------------------------------------------------------
     function glossKeys(c) { return c.ref.fr.map(Lexicon.normalizeFrench); }
+    // Les mots-outils : une traduction faite d'eux seuls (« que », « ce », « il est ») est contenue dans trop de phrases pour compter comme un recoupement.
+    var STOP = ' que qui ce cet cette ces un une il elle le la les de du des a au en et si ne pas est sont nous on quel quelle ';
+    function hasContent(phrase) { return phrase.split(' ').some(function (w) { return w && STOP.indexOf(' ' + w + ' ') < 0; }); }
+    // Une traduction en contient une autre, mot pour mot (« quelle en est la raison » contient « la raison », « même si » contient « même »).
+    function containsPhrase(a, b) { return hasContent(b) && (' ' + a + ' ').indexOf(' ' + b + ' ') >= 0; }
+    // Deux cartes se recoupent quand une traduction de l'une est celle de l'autre, ou la contient : ce sont presque des synonymes, une seule
+    // réponse ne serait plus juste. Elles ne sont jamais proposées ensemble.
     function overlaps(a, b) {
         var kb = glossKeys(b);
-        return glossKeys(a).some(function (k) { return kb.indexOf(k) >= 0; });
+        return glossKeys(a).some(function (ka) {
+            return kb.some(function (k) { return ka === k || containsPhrase(ka, k) || containsPhrase(k, ka); });
+        });
     }
 
     // Combien de cartes d'un genre partagent chaque première traduction : si plusieurs, on ajoute la seconde au libellé.

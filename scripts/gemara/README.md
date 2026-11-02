@@ -51,15 +51,29 @@ Un maître ou un disciple écrit comme le nom français d'un autre sage du fichi
 **Prudence sur les faits** : chaque biographie tient en deux ou trois phrases, avec « selon le Talmud » ou « selon la tradition » quand il s'agit d'un récit ;
 les dates sont approximatives et les références (traité et page) ne figurent que si elles sont sûres.
 
+## Ajouter des mots : méthode
+
+Avant d'ajouter, vérifier ce qui suit (les tests et `build.py` en attrapent une partie, pas tout) :
+- **Le sens et la vocalisation** viennent de l'usage courant des éditions imprimées ; un mot dont on n'est pas sûr n'entre pas.
+- **La racine** : trois lettres, seulement quand elle est certaine. Deux mots de même racine forment une famille que l'écran affiche : une racine fausse se voit
+  (ex. `שַׁתָּא`, « année », n'a pas la racine de `מִשְׁנָה`, « répéter » : homonymes, donc pas de racine commune).
+- **Le lien vers l'hébreu** (champ « équivalent hébreu ») : seulement si le mot existe dans le dictionnaire hébreu (`tests/gemaraCore.test.js` le vérifie).
+- **Les traductions** : la première est la principale. Éviter qu'un synonyme proche d'un mot existant ait presque la même première traduction : le jeu ne les
+  propose jamais ensemble (voir ci-dessous), mais une différence nette aide l'apprenant.
+- **Les formes écrites** (verbes surtout) : les consonnes seules, hors de l'écriture du mot lui-même.
+
 ## Choix
 
-- **Catégories** : `question`, `reponse`, `connecteur`, `source`, `raisonnement`, `droit` (libellés sous `tools.gemara_cat_*` de `ui/fr.json`). Pour en
+- **Catégories** : `question`, `reponse`, `connecteur`, `source`, `raisonnement`, `droit`, `verbe` (verbes courants, au passé 3ᵉ personne), `monde` (personnes, choses, temps, nombres) (libellés sous `tools.gemara_cat_*` de `ui/fr.json`). Pour en
   ajouter une : `CATEGORIES` dans `build.py`, puis le libellé.
 - **Paliers** : un classement éditorial, pas un décompte. 1 = les mots sans lesquels on ne suit pas une discussion ; 2 = le vocabulaire de la plupart
-  des pages ; 3 = les termes propres à un traité (aucun pour l'instant : le bouton du filtre n'apparaît que quand le palier a des mots).
+  des pages ; 3 = les termes propres à un traité (aujourd'hui ceux de Bava Kama : dommage, amende, vol, bœuf, fosse, gardien, peruta, plus la notion d'appui sur un verset ; le bouton du filtre n'apparaît que quand le palier a des mots).
 - **Formes** : pas de texte lemmatisé libre du Talmud ; les formes écrites rencontrées (אמרינן, אימא…) sont notées à la main dans le champ « formes »,
   pour les verbes et les mots les plus courants. Un mot sans formes se trouve quand même par son écriture, avec ou sans préfixe.
 - **Préfixes** : le ד (« qui, de ») s'ajoute à ceux de l'hébreu (ו ה ב ל כ מ ש) ; ils ne sont retirés que si le mot tel quel ne donne rien.
+- **Quasi-synonymes dans le jeu** : `js/gemaraGameCore.js` (`overlaps`) traite deux cartes comme se recoupant quand une traduction de l'une est celle de l'autre **ou la
+  contient** (« quelle en est la raison » contient « la raison » ; « même si » contient « même »), hors mots-outils isolés. Elles ne sont jamais proposées
+  ensemble. Ajouter un mot qui en recoupe beaucoup réduit ses fausses pistes ; le test exige au moins vingt candidats libres par carte.
 - **Expressions** : une entrée peut compter plusieurs mots (מַאי טַעְמָא) ; on la trouve aussi par un seul de ses mots.
 - **Transcription** : à la française, comme le dictionnaire hébreu (ch = ש, kh = כ, ḥ = ח, ʿ = ע), écrite à la main ici.
 - **Abréviations** : un second jeu d'entrées, avec sa propre recherche (le sigle avec ou sans guillemet : מ״ט, מ"ט, מט ; le développé ou un de ses mots, préfixe collé retiré ; la traduction en français, expression comprise). Elles sont triées par catégorie, indépendantes des catégories des mots.
