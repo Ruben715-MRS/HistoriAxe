@@ -16,8 +16,16 @@ let trZoomIdx = 3;
 let trBuilt = false;
 let trBoxes = {};
 let trSelected = '';
+let trScope = 'all';
+const TR_MAX_PER_LINE = 7;
 
-try { if (localStorage.getItem('transmissionLang') === 'he') trLang = 'he'; } catch (e) { /* stockage indisponible */ }
+try {
+    if (localStorage.getItem('transmissionLang') === 'he') trLang = 'he';
+    if (localStorage.getItem('transmissionScope') === 'avot') trScope = 'avot';
+} catch (e) { /* stockage indisponible */ }
+
+// Le mode « Pirké Avot » ne montre que les maîtres du traité ; « Tous les tannaïm » y ajoute les autres tannaïm de la Michna (`more`).
+function trShown(p) { return trScope === 'all' || !p.more; }
 
 function trName(p) { return trLang === 'he' ? p.he : p.fr; }
 
@@ -28,6 +36,7 @@ function toolTransmissionInit() {
     }
     trSelected = '';
     trApplyLangButtons();
+    trApplyScopeButtons();
     trRender();
     trRenderInfo();
     trScrollTo('moche');
@@ -43,6 +52,27 @@ function trSetLang(lang) {
     trLang = lang === 'he' ? 'he' : 'fr';
     try { localStorage.setItem('transmissionLang', trLang); } catch (e) { /* stockage indisponible */ }
     trApplyLangButtons();
+    trRender();
+    trRenderInfo();
+}
+
+function trApplyScopeButtons() {
+    const total = TransmissionCore.SAGES.length;
+    const inAvot = TransmissionCore.SAGES.filter(p => !p.more).length;
+    const avot = document.getElementById('tr-scope-avot');
+    const all = document.getElementById('tr-scope-all');
+    avot.textContent = t('tools.transmission_scope_avot', { n: inAvot });
+    all.textContent = t('tools.transmission_scope_all', { n: total });
+    avot.setAttribute('aria-pressed', trScope === 'avot' ? 'true' : 'false');
+    all.setAttribute('aria-pressed', trScope === 'all' ? 'true' : 'false');
+}
+
+function trSetScope(scope) {
+    trScope = scope === 'avot' ? 'avot' : 'all';
+    try { localStorage.setItem('transmissionScope', trScope); } catch (e) { /* stockage indisponible */ }
+    const sel = trSelected && TransmissionCore.byId(trSelected);
+    if (sel && !trShown(sel)) trSelected = '';
+    trApplyScopeButtons();
     trRender();
     trRenderInfo();
 }
@@ -90,7 +120,7 @@ function trHighlight() {
 }
 
 function trRender() {
-    const L = TransmissionCore.layout({ cardWidth: TR_CARD_W, gap: TR_GAP, rowGap: TR_ROW_GAP, rowHeight: () => TR_ROW_H });
+    const L = TransmissionCore.layout({ cardWidth: TR_CARD_W, gap: TR_GAP, rowGap: TR_ROW_GAP, rowHeight: () => TR_ROW_H, maxPerLine: TR_MAX_PER_LINE, only: trShown });
     trBoxes = {};
     Object.keys(L.nodes).forEach(id => {
         const n = L.nodes[id];
@@ -125,7 +155,7 @@ function trRender() {
     });
     stage.appendChild(svg);
 
-    TransmissionCore.SAGES.forEach(p => {
+    TransmissionCore.SAGES.filter(trShown).forEach(p => {
         const b = trBoxes[p.id];
         const card = trBuildCard(p);
         card.style.left = b.left + 'px';
@@ -190,6 +220,7 @@ function trOnSearch() {
 }
 
 function trGoTo(id) {
+    if (!trShown(TransmissionCore.byId(id))) { trScope = 'all'; trApplyScopeButtons(); }
     trSelected = id;
     document.getElementById('tr-search').value = '';
     trOnSearch();
@@ -206,12 +237,12 @@ function trRelationRow(label, edges, otherKey) {
     lab.className = 'tool-small';
     lab.textContent = label;
     row.appendChild(lab);
-    edges.forEach(x => {
+    edges.filter(x => trShown(TransmissionCore.byId(x[otherKey]))).forEach(x => {
         const other = TransmissionCore.byId(x[otherKey]);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tool-history-chip lex-chip';
-        btn.textContent = trName(other) + (x.kind === 'pere' ? ' (' + t('tools.transmission_kind_pere') + ')' : x.kind === 'second' ? ' (' + t('tools.transmission_kind_second') + ')' : '') + (x.doubt ? ' ?' : '');
+        btn.textContent = trName(other) + (x.kind === 'pere' ? ' (' + t('tools.transmission_kind_pere') + ')' : x.kind === 'beaupere' ? ' (' + t('tools.transmission_kind_beaupere') + ')' : x.kind === 'second' ? ' (' + t('tools.transmission_kind_second') + ')' : '') + (x.doubt ? ' ?' : '');
         btn.title = x.src;
         btn.onclick = () => trGoTo(other.id);
         row.appendChild(btn);
@@ -248,7 +279,7 @@ function trRenderInfo() {
 
     const facts = [t('tools.transmission_grp_' + p.grp)];
     if (p.avot) facts.push(t('tools.transmission_avot', { ref: p.avot }));
-    else facts.push(t('tools.transmission_not_in_avot'));
+    else facts.push(t(p.more ? 'tools.transmission_other_tanna' : 'tools.transmission_not_in_avot'));
     const role = trRole(p);
     if (role) facts.push(role);
     const meta = document.createElement('p');

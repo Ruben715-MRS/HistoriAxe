@@ -556,6 +556,17 @@ test('chaîne de transmission (Pirké Avot) : de Moïse à Rabbi Yehouda HaNasi,
     expect(await page.locator('#screen-tool-transmission').innerText()).not.toContain('tools.');
     await expect(page.locator('#tr-stage .tr-card')).toHaveCount(await page.evaluate(() => TransmissionCore.SAGES.length));
     await expect(page.locator('#tr-stage .tr-card[data-id="moche"] .tr-name')).toHaveText('Moïse');
+    // « Pirké Avot » masque les tannaïm ajoutés de la Michna ; chercher l'un d'eux ramène à « Tous les tannaïm ».
+    const avotOnly = await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.more).length);
+    await page.locator('#tr-scope-avot').click();
+    await expect(page.locator('#tr-stage .tr-card')).toHaveCount(avotOnly);
+    await expect(page.locator('#tr-scope-avot')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('#tr-search').fill('nehemia');
+    await page.locator('#tr-results .gen-result').first().click();
+    await expect(page.locator('#tr-scope-all')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tr-stage .tr-card.is-focus .tr-name')).toHaveText('Rabbi Nehemia');
+    await expect(page.locator('#tr-info')).toContainText('Rabbi Akiva');
+    await page.locator('#tr-info .btn', { hasText: 'Tout afficher' }).click();
     // Une recherche mène à un maître : sa chaîne jusqu'à Moïse est en valeur, les autres cartes s'estompent, sa fiche s'ouvre.
     await page.locator('#tr-search').fill('meir');
     await page.locator('#tr-results .gen-result').first().click();

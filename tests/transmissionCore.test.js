@@ -15,7 +15,7 @@ test('transmission : identifiants uniques, liens entre maîtres qui existent, no
     T.EDGES.forEach(e => {
         assert.ok(T.byId(e.from), 'maître inconnu : ' + e.from);
         assert.ok(T.byId(e.to), 'élève inconnu : ' + e.to);
-        assert.ok(['maitre', 'second', 'pere', 'famille'].includes(e.kind), e.from + '>' + e.to);
+        assert.ok(['maitre', 'second', 'pere', 'beaupere', 'famille'].includes(e.kind), e.from + '>' + e.to);
         assert.ok(e.src, 'source manquante : ' + e.from + '>' + e.to);
         const k = e.from + '>' + e.to;
         assert.ok(!seen.has(k), 'lien en double : ' + k);
@@ -42,12 +42,12 @@ test('transmission : la chaîne de Pirké Avot 1:1 à 2:8, dans l\'ordre', () =>
     ['hillel', 'chammai', 'chemaya', 'avtalyon', 'chimon_chetah', 'yehouda_tabai', 'nittai', 'yehoshoua_perahia', 'yossi_yoezer', 'yossi_yohanan',
         'antigonos', 'chimon_tsadik', 'grande_assemblee', 'prophetes', 'anciens', 'josue', 'moche'].forEach(id => assert.ok(chain.ids.includes(id), id));
     assert.strictEqual(chain.ids[0], 'yohanan_zakkai');
-    assert.strictEqual(T.studentsOf('yohanan_zakkai').length, 5);
+    assert.strictEqual(T.studentsOf('yohanan_zakkai').filter(e => e.src === 'Avot 2:8').length, 5); // ses cinq élèves ; Hanina ben Dossa s'y ajoute (Berakhot 34b)
 });
 
 test('transmission : plusieurs maîtres pour un élève, plusieurs élèves pour un maître', () => {
     assert.deepStrictEqual(T.mastersOf('meir').map(e => e.from).sort(), ['akiva', 'elisha_abouya']);
-    assert.strictEqual(T.studentsOf('akiva').length, 6); // les cinq de Yévamot 62b, et Ben Azzaï
+    assert.strictEqual(T.studentsOf('akiva').filter(e => e.src === 'Yévamot 62b').length, 5); // les cinq de Yévamot 62b ; Ben Azzaï, Nehemia et Yohanan HaSandlar s'y ajoutent
     assert.strictEqual(T.mastersOf('hillel').length, 2);
 });
 
@@ -85,16 +85,38 @@ test('transmission : la recherche trouve en français (sans accents ni apostroph
     assert.deepStrictEqual(T.search(''), []);
 });
 
-test('transmission : la mise en page ne fait jamais se chevaucher deux cartes d\'une même ligne', () => {
-    const L = T.layout({ cardWidth: 100, gap: 10, rowGap: 20, rowHeight: () => 50 });
-    assert.strictEqual(Object.keys(L.nodes).length, T.SAGES.length);
-    const byRow = {};
-    Object.keys(L.nodes).forEach(id => { (byRow[L.nodes[id].row] = byRow[L.nodes[id].row] || []).push(L.nodes[id]); });
-    Object.keys(byRow).forEach(r => {
-        const line = byRow[r].sort((a, b) => a.left - b.left);
-        for (let i = 1; i < line.length; i++) assert.ok(line[i].left >= line[i - 1].left + 100 + 10 - 0.001);
-        line.forEach(n => assert.ok(n.left >= -0.001 && n.left + 100 <= L.width + 0.001));
+test('transmission : la mise en page ne fait jamais se chevaucher deux cartes d\'une même ligne, et ne dépasse pas la largeur', () => {
+    [0, 6].forEach(maxPerLine => {
+        const L = T.layout({ cardWidth: 100, gap: 10, rowGap: 20, rowHeight: () => 50, maxPerLine });
+        assert.strictEqual(Object.keys(L.nodes).length, T.SAGES.length);
+        const byLine = {};
+        Object.keys(L.nodes).forEach(id => { (byLine[L.nodes[id].line] = byLine[L.nodes[id].line] || []).push(L.nodes[id]); });
+        Object.keys(byLine).forEach(li => {
+            const line = byLine[li].sort((a, b) => a.left - b.left);
+            if (maxPerLine) assert.ok(line.length <= maxPerLine, 'ligne trop longue');
+            for (let i = 1; i < line.length; i++) assert.ok(line[i].left >= line[i - 1].left + 100 + 10 - 0.001);
+            line.forEach(n => { assert.ok(n.left >= -0.001 && n.left + 100 <= L.width + 0.001); assert.strictEqual(n.top, line[0].top); });
+        });
+        // Une ligne plus bas que les précédentes : un rang plus loin est toujours plus bas, Moïse est tout en haut.
+        T.EDGES.forEach(e => assert.ok(L.nodes[e.to].top > L.nodes[e.from].top, e.from + ' → ' + e.to));
+        assert.strictEqual(L.nodes.moche.top, 0);
     });
-    // Moïse est tout en haut.
-    assert.strictEqual(L.nodes.moche.top, 0);
+});
+
+test('transmission : le mode « Pirké Avot » masque les ajouts de la Michna et garde la chaîne entière', () => {
+    const avot = T.layout({ only: p => !p.more });
+    const more = T.SAGES.filter(p => p.more);
+    assert.ok(more.length >= 25);
+    assert.strictEqual(Object.keys(avot.nodes).length, T.SAGES.length - more.length);
+    avot.edges.forEach(e => assert.ok(avot.nodes[e.from] && avot.nodes[e.to]));
+    // Dans ce mode, la chaîne de Moïse à Rabbi Yehouda HaNasi reste d'un seul tenant.
+    assert.ok(avot.edges.some(e => e.from === 'akiva' && e.to === 'meir'));
+    assert.ok(avot.nodes.yehouda_nassi && !avot.nodes.nehemia);
+});
+
+test('transmission : les pères, beaux-pères et élèves ajoutés de la Michna', () => {
+    assert.deepStrictEqual(T.mastersOf('elazar_chimon').map(e => [e.from, e.kind]), [['chimon_yohai', 'pere']]);
+    assert.deepStrictEqual(T.mastersOf('pinhas_yair').map(e => [e.from, e.kind]), [['chimon_yohai', 'beaupere']]);
+    assert.ok(T.mastersOf('yonatan_ouziel').some(e => e.from === 'hillel'));
+    assert.ok(T.ancestorsOf('bar_kappara').length === 1);
 });

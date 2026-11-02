@@ -8,9 +8,10 @@
 //
 // Un maître : { id, fr, he (sans voyelles), grp ('sinai' | 'zougot' | 'tannaim'), row (rang), role ('nassi' | 'avbeitdin' | null), avot (référence
 //   dans Pirké Avot, texte libre, ou null si le maître n'y est pas cité), dict (nom français de sa fiche du dictionnaire araméen, ou null),
-//   group (true pour un ensemble : les Anciens, les Prophètes, la Grande Assemblée) }.
+//   group (true pour un ensemble : les Anciens, les Prophètes, la Grande Assemblée), more (true pour un maître ajouté au-delà de Pirké Avot : les autres
+//   tannaïm de la Michna ; le mode « Pirké Avot » de l'écran les masque) }.
 // Un lien : { from, to, kind, src, doubt } — kind : 'maitre' (a reçu de lui), 'second' (second maître), 'pere' (son père, qui fut aussi son maître),
-//   'famille' (descendant et héritier de la fonction) ; src : la source en texte libre ; doubt : vrai quand le lien est discuté ou connu par la seule tradition tardive.
+//   'beaupere' (son beau-père, qui fut aussi son maître), 'famille' (descendant et héritier de la fonction) ; src : la source en texte libre ; doubt : vrai quand le lien est discuté ou connu par la seule tradition tardive.
 //
 // Le contenu est écrit à la main d'après le texte de Pirké Avot (1:1 à 2:8 : la chaîne y est dite en toutes lettres : « X a reçu de Y »),
 // la Michna Haguiga 2:2 (qui était Nassi et Av Beth Din dans chaque paire), le Talmud (Yévamot 62b, Haguiga 15a, Souka 28a, Sanhédrin 68a) et la
@@ -29,7 +30,7 @@
 
     function s(id, fr, he, grp, row, o) {
         var opts = o || {};
-        var p = { id: id, fr: fr, he: he, grp: grp, row: row, role: opts.role || null, avot: opts.avot || null, dict: opts.dict || null, group: !!opts.group };
+        var p = { id: id, fr: fr, he: he, grp: grp, row: row, role: opts.role || null, avot: opts.avot || null, dict: opts.dict || null, group: !!opts.group, more: !!opts.more };
         SAGES.push(p);
         BY[id] = p;
         return p;
@@ -101,6 +102,39 @@
     s('yehouda_nassi', 'Rabbi Yehouda HaNasi', 'רבי יהודה הנשיא', 'tannaim', 16, { avot: '2:1', role: 'nassi', dict: 'Rabbi Yehouda HaNasi' });
     s('gamliel3', 'Rabban Gamliel, fils de Rabbi Yehouda HaNasi', 'רבן גמליאל בנו של רבי יהודה הנשיא', 'tannaim', 17, { avot: '2:2', role: 'nassi' });
 
+
+    // --- Les autres tannaïm de la Michna (ajout) : `more`. Rangés par génération de tannaïm (rang 12 = génération de Hillel, 13 = Yavné, 14 = Rabbi Akiva,
+    // 15 = Ousha, 16 = Rabbi). Un maître sans lien n'a pas de maître que les sources nomment : il est rangé par époque.
+    function mo(id, fr, he, row, o) { var q = o || {}; q.more = true; return s(id, fr, he, 'tannaim', row, q); }
+    mo('yonatan_ouziel', 'Yonatan ben Ouziel', 'יונתן בן עוזיאל', 12);
+    mo('chmouel_qatan', 'Chmouel HaQatan', 'שמואל הקטן', 12, { avot: '4:19' });
+    mo('tsadok', 'Rabbi Tsadok', 'רבי צדוק', 12, { avot: '4' });
+    mo('baba_buta', 'Baba ben Bouta', 'בבא בן בוטא', 12);
+    mo('admon', 'Admon', 'אדמון', 12);
+    mo('hanan_mitsri', 'Hanan HaMitsri', 'חנן המצרי', 12);
+    mo('hanina_dossa', 'Rabbi Hanina ben Dossa', 'רבי חנינא בן דוסא', 13, { avot: '3:9', dict: 'Rabbi Hanina ben Dossa' });
+    mo('yehouda_bathyra', 'Rabbi Yehouda ben Bathyra', 'רבי יהודה בן בתירא', 13);
+    mo('zekharia_haqatsav', 'Rabbi Zekharia ben HaQatsav', 'רבי זכריה בן הקצב', 13);
+    mo('yossi_galili', 'Rabbi Yossi HaGalili', 'רבי יוסי הגלילי', 14);
+    mo('yohanan_nouri', 'Rabbi Yohanan ben Nouri', 'רבי יוחנן בן נורי', 14);
+    mo('hanina_hakhinai', 'Rabbi Hanina ben Hakhinaï', 'רבי חנינא בן חכינאי', 14, { avot: '3' });
+    mo('chimon_timni', 'Rabbi Chimon HaTimni', 'רבי שמעון התימני', 14);
+    mo('hananya_akachya', 'Rabbi Hananya ben Akachya', 'רבי חנניה בן עקשיא', 14);
+    mo('yehouda_tema', 'Rabbi Yehouda ben Téma', 'רבי יהודה בן תימא', 14, { avot: '5:20' });
+    mo('elazar_bartota', 'Rabbi Elazar de Bartota', 'רבי אלעזר איש ברתותא', 14, { avot: '3:7' });
+    mo('yehouda_bava', 'Rabbi Yehouda ben Bava', 'רבי יהודה בן בבא', 14, { dict: 'Rabbi Yehouda ben Bava' });
+    mo('yehoshoua_korha', 'Rabbi Yehoshoua ben Korha', 'רבי יהושע בן קרחה', 15);
+    mo('nehemia', 'Rabbi Nehemia', 'רבי נחמיה', 15);
+    mo('yohanan_sandlar', 'Rabbi Yohanan HaSandlar', 'רבי יוחנן הסנדלר', 15, { avot: '4' });
+    mo('nathan_babli', 'Rabbi Nathan HaBabli', 'רבי נתן הבבלי', 15, { role: 'avbeitdin' });
+    mo('chimon_elazar', 'Rabbi Chimon ben Elazar', 'רבי שמעון בן אלעזר', 16);
+    mo('elazar_chimon', 'Rabbi Elazar ben Chimon', 'רבי אלעזר בן שמעון', 16);
+    mo('pinhas_yair', 'Rabbi Pinhas ben Yaïr', 'רבי פנחס בן יאיר', 16);
+    mo('ichmael_yossi', 'Rabbi Ichmaël, fils de Rabbi Yossi', 'רבי ישמעאל בר רבי יוסי', 16);
+    mo('yossi_yehouda', 'Rabbi Yossi bar Yehouda', 'רבי יוסי בר יהודה', 16, { avot: '4' });
+    mo('elazar_kappar', 'Rabbi Elazar HaKappar', 'רבי אלעזר הקפר', 16, { avot: '4' });
+    mo('bar_kappara', 'Bar Kappara', 'בר קפרא', 17);
+
     // --- Les liens maître → élève --------------------------------------------------------------------------
     // Avot 1:1 : la chaîne dite en toutes lettres.
     e('moche', 'josue', 'maitre', 'Avot 1:1');
@@ -161,6 +195,21 @@
     // Rabbi Yehouda HaNasi, élève de son père et de Rabbi Yehouda bar Ilaï.
     e('yehouda_ilai', 'yehouda_nassi', 'second', 'Tradition (Séder haDorot)');
 
+
+    // --- Liens des autres tannaïm de la Michna ---------------------------------------------------------------
+    e('hillel', 'yonatan_ouziel', 'maitre', 'Souka 28a : le plus grand des quatre-vingts élèves de Hillel');
+    e('hillel', 'chmouel_qatan', 'maitre', 'Tradition (Séder haDorot)', true);
+    e('chammai', 'baba_buta', 'maitre', 'Beitsa 20a : Baba ben Bouta, élève de Chammaï');
+    e('yohanan_zakkai', 'hanina_dossa', 'maitre', 'Berakhot 34b');
+    e('akiva', 'nehemia', 'maitre', 'Tradition (Séder haDorot)');
+    e('akiva', 'yohanan_sandlar', 'maitre', 'Tradition (Séder haDorot)', true);
+    e('meir', 'chimon_elazar', 'maitre', 'Tradition (Séder haDorot)');
+    e('chimon_yohai', 'elazar_chimon', 'pere', 'Bava Metsia 84b');
+    e('chimon_yohai', 'pinhas_yair', 'beaupere', 'Méïla 17b : son gendre');
+    e('yossi_halafta', 'ichmael_yossi', 'pere', 'Michna ; Séder haDorot');
+    e('yehouda_ilai', 'yossi_yehouda', 'pere', 'Michna ; Séder haDorot');
+    e('elazar_kappar', 'bar_kappara', 'pere', 'Tradition (Séder haDorot)');
+
     // --- Accès ---------------------------------------------------------------------------------------------
     function byId(id) { return BY[id] || null; }
     function mastersOf(id) { return EDGES.filter(function (x) { return x.to === id; }); }
@@ -205,25 +254,33 @@
     }
 
     // --- Mise en page ---------------------------------------------------------------------------------------
-    // Un rang par ligne ; dans une ligne, l'ordre limite les croisements (le barycentre de la position des maîtres, en descendant, puis des élèves,
-    // en remontant, trois fois), les paires de maîtres restent côte à côte. Rend, pour chaque maître, le centre de sa carte (cx) et le haut de sa ligne.
-    // opts : { cardWidth, gap, rowGap, rowHeight (une fonction rang → hauteur de la ligne) }.
+    // Un rang par ligne ; dans un rang, l'ordre limite les croisements (le barycentre de la position des maîtres, en descendant, puis des élèves,
+    // en remontant, trois fois). Un rang de plus de `maxPerLine` cartes se range sur plusieurs lignes égales, l'une sous l'autre.
+    // Rend, pour chaque maître, la position de sa carte (left, top) ; `edges` ne garde que les liens entre maîtres affichés.
+    // opts : { cardWidth, gap, rowGap, rowHeight (rang → hauteur), maxPerLine (0 : une seule ligne par rang), only (maître → vrai s'il est affiché) }.
     function layout(opts) {
         var o = opts || {};
         var cardW = o.cardWidth || 132, gap = o.gap || 14, rowGap = o.rowGap || 46;
         var rowHeight = o.rowHeight || function () { return 56; };
+        var maxPerLine = o.maxPerLine || 0;
+        var shown = SAGES.filter(function (p) { return !o.only || o.only(p); });
+        var visible = {};
+        shown.forEach(function (p) { visible[p.id] = true; });
+        var edges = EDGES.filter(function (x) { return visible[x.from] && visible[x.to]; });
+        function mastersIn(id) { return edges.filter(function (x) { return x.to === id; }); }
+        function studentsIn(id) { return edges.filter(function (x) { return x.from === id; }); }
         var rows = [];
-        SAGES.forEach(function (p) { (rows[p.row] = rows[p.row] || []).push(p.id); });
-        rows = rows.map(function (r) { return r || []; });
+        shown.forEach(function (p) { (rows[p.row] = rows[p.row] || []).push(p.id); });
+        for (var r0 = 0; r0 < rows.length; r0++) rows[r0] = rows[r0] || [];
         var pos = {};
         rows.forEach(function (r) { r.forEach(function (id, i) { pos[id] = i; }); });
-        function bary(id, edges, key) {
-            var ps = edges(id).map(function (x) { return pos[x[key]]; });
+        function bary(id, getEdges, key) {
+            var ps = getEdges(id).map(function (x) { return pos[x[key]]; });
             return ps.length ? ps.reduce(function (a, b) { return a + b; }, 0) / ps.length : null;
         }
-        function sweep(order, edges, key) {
+        function sweep(order, getEdges, key) {
             order.forEach(function (r) {
-                var keyed = r.map(function (id, i) { var b = bary(id, edges, key); return { id: id, b: b === null ? i : b, i: i }; });
+                var keyed = r.map(function (id, i) { var b = bary(id, getEdges, key); return { id: id, b: b === null ? i : b, i: i }; });
                 keyed.sort(function (a, b) { return a.b - b.b || a.i - b.i; });
                 keyed.forEach(function (k, i) { pos[k.id] = i; });
                 r.length = 0;
@@ -231,21 +288,27 @@
             });
         }
         for (var it = 0; it < 3; it++) {
-            sweep(rows.slice(1), mastersOf, 'from');
-            sweep(rows.slice(0, -1).reverse(), studentsOf, 'to');
+            sweep(rows.slice(1), mastersIn, 'from');
+            sweep(rows.slice(0, -1).reverse(), studentsIn, 'to');
         }
         var step = cardW + gap;
-        var width = 0;
-        rows.forEach(function (r) { width = Math.max(width, r.length * step - gap); });
-        var nodes = {}, y = 0, rowTops = [];
+        var lines = [];   // chaque ligne : { row, ids }
         rows.forEach(function (r, ri) {
-            rowTops[ri] = y;
-            var h = rowHeight(ri);
-            var left = (width - (r.length * step - gap)) / 2;
-            r.forEach(function (id, i) { nodes[id] = { row: ri, cx: left + i * step + cardW / 2, left: left + i * step, top: y, h: h }; });
+            if (!r.length) return;
+            var n = maxPerLine && r.length > maxPerLine ? Math.ceil(r.length / maxPerLine) : 1;
+            var size = Math.ceil(r.length / n);
+            for (var k = 0; k < n; k++) lines.push({ row: ri, ids: r.slice(k * size, (k + 1) * size) });
+        });
+        var width = 0;
+        lines.forEach(function (l) { width = Math.max(width, l.ids.length * step - gap); });
+        var nodes = {}, y = 0;
+        lines.forEach(function (l, li) {
+            var h = rowHeight(l.row);
+            var left = (width - (l.ids.length * step - gap)) / 2;
+            l.ids.forEach(function (id, i) { nodes[id] = { row: l.row, line: li, cx: left + i * step + cardW / 2, left: left + i * step, top: y, h: h }; });
             y += h + rowGap;
         });
-        return { nodes: nodes, rows: rows, width: width, height: Math.max(0, y - rowGap), edges: EDGES.slice() };
+        return { nodes: nodes, lines: lines, width: width, height: Math.max(0, y - rowGap), edges: edges };
     }
 
     return {
