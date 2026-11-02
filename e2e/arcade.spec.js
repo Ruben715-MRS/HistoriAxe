@@ -210,12 +210,12 @@ test('Space Invaders : une période, des cartes qui descendent, un tir sur un an
     await expect(page.locator('#invaders-over')).toBeVisible();
 });
 
-test('la salle de jeux : quatre sections, vingt et un jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
+test('la salle de jeux : quatre sections, vingt-deux jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     await expect(page.locator('#screen-arcade h2')).toHaveText('Salle de jeux');
     await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Jeux géographiques', 'Mini-jeux', "Jeux d'arcade", 'Jeux de réflexion']);
     // Seize jeux d'origine, le quiz des pays, la carte « Villes du monde », le Quiz des écritures (la section des jeux géographiques, en tête) ; le calendrier de l'Avent et le Quiz d'Halloween sont rangés dans la carte « Quiz des fêtes ».
-    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(21);
+    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(22);
     // Les cartes du menu disent où l'on en est.
     await expect(page.locator('#arcade-best-wheel')).toContainText('Pas encore joué');
     await page.evaluate(() => {
@@ -463,6 +463,50 @@ test('Mots de la Guémara : on rejoint le jeu depuis le dictionnaire, la fiche p
     // La partie rend la main au dictionnaire.
     await page.locator('#screen-gemgame .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tool-gemara');
+});
+
+test('Maîtres et élèves : une partie de dix questions (maître, intrus), une fiche après chaque réponse, le meilleur score au menu', async ({ page }) => {
+    await page.locator('#btn-arcade').click();
+    await expect(page.locator('#arcade-best-transmission')).toContainText('Pas encore joué');
+    await page.locator('.arcade-card', { hasText: 'Maîtres et élèves' }).click();
+    expect(await visibleScreen(page)).toBe('screen-trgame');
+    expect(await page.locator('#screen-trgame').innerText()).not.toContain('trgame.');
+    await expect(page.locator('#trgame-sections button')).toHaveText([/^Pirké Avot \(\d+\)$/, /^Tannaïm \(\d+\)$/, /^Avec les amoraïm \(\d+\)$/]);
+    // Le choix de la section est gardé.
+    await page.locator('#trgame-section-avot').click();
+    await expect(page.locator('#trgame-section-avot')).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('historiaxe_trgame_prefs_v1')).section)).toBe('avot');
+    await page.locator('#trgame-section-all').click();
+    await page.locator('#trgame-setup .btn').first().click();
+    await expect(page.locator('#trgame-status')).toContainText('Question 1 sur 10');
+    await expect(page.locator('#trgame-options .lexgame-option')).toHaveCount(4);
+    // Une mauvaise réponse : la bonne s'affiche en vert, la fiche donne les liens et leur source.
+    const wrong = await page.evaluate(() => { const q = TransmissionGameCore.question(trgame); return q.options.findIndex((_, i) => i !== q.answer); });
+    await page.locator('#trgame-options .lexgame-option').nth(wrong).click();
+    await expect(page.locator('#trgame-feedback-title')).toHaveText('Pas tout à fait');
+    await expect(page.locator('#trgame-options .correct')).toHaveCount(1);
+    await expect(page.locator('#trgame-options .wrong')).toHaveCount(1);
+    await expect(page.locator('#trgame-feedback-text')).not.toBeEmpty();
+    await expect(page.locator('#trgame-feedback-note')).toContainText('Sources :');
+    // « Voir la chaîne » ouvre la carte sur le sage de la question ; « Retour » ramène à la partie.
+    const subject = await page.evaluate(() => TransmissionGameCore.question(trgame).subject.fr);
+    await page.locator('#trgame-feedback .lexgame-dict-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
+    await expect(page.locator('#tr-stage .tr-card.is-focus .tr-name')).toHaveText(subject);
+    await page.locator('#screen-tool-transmission .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-trgame');
+    await expect(page.locator('#trgame-feedback')).toBeVisible();
+    await page.locator('#trgame-next').click();
+    for (let i = 1; i < 10; i++) {
+        const right = await page.evaluate(() => TransmissionGameCore.question(trgame).answer);
+        await page.locator('#trgame-options .lexgame-option').nth(right).click();
+        await expect(page.locator('#trgame-feedback-title')).toHaveText('Bonne réponse');
+        await page.locator('#trgame-next').click();
+    }
+    await expect(page.locator('#trgame-over')).toBeVisible();
+    await expect(page.locator('#trgame-over-text')).toContainText('9 bonnes réponses sur 10 : 900 points');
+    await page.locator('#screen-trgame .back-btn').click();
+    await expect(page.locator('#arcade-best-transmission')).toContainText('900');
 });
 
 test('Memory : douze cartes, une erreur recachée, toutes les paires, un meilleur score au menu', async ({ page }) => {

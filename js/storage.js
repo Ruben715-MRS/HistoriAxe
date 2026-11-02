@@ -55,6 +55,8 @@ const LEXICON_KEY = 'historiaxe_lexicon_v1';
 const GEMARA_KEY = 'historiaxe_gemara_v1';
 // Le choix de la section jouée (tout, mots, abréviations, sages) : propre à l'appareil, hors de SYNC_KEYS.
 const GEMARA_PREFS_KEY = 'historiaxe_gemgame_prefs_v1';
+// Le choix de la section du jeu « Maîtres et élèves » (Pirké Avot, tannaïm, tout) : propre à l'appareil, hors de SYNC_KEYS.
+const TRANSMISSION_PREFS_KEY = 'historiaxe_trgame_prefs_v1';
 // Calendrier de l'Avent historique : { <année civile>: { <jour>: true | false } } (js/app/minigames.js). Synchronisé : une case ouverte
 // sur un appareil l'est sur les autres, sinon les cadeaux de l'Avent dépendraient de l'appareil. La fusion générique suffit (union des cases).
 const ADVENT_KEY = 'historiaxe_advent_v1';
@@ -990,6 +992,7 @@ function resetAllGameData() {
     try { localStorage.removeItem(LEXICON_KEY); } catch (e) {}
     try { localStorage.removeItem(GEMARA_KEY); } catch (e) {}
     try { localStorage.removeItem(GEMARA_PREFS_KEY); } catch (e) {}
+    try { localStorage.removeItem(TRANSMISSION_PREFS_KEY); } catch (e) {}
     try { localStorage.removeItem(ADVENT_KEY); } catch (e) {}
     try { localStorage.removeItem(HALLOWEEN_KEY); } catch (e) {}
     try { localStorage.removeItem(APRILFOOL_KEY); } catch (e) {}

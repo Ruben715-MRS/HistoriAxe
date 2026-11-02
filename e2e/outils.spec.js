@@ -591,6 +591,11 @@ test('chaîne de transmission (Pirké Avot) : de Moïse à Rabbi Yehouda HaNasi,
     await page.locator('#tr-stage .tr-card[data-id="moche"]').click();
     await expect(page.locator('#tr-stage .tr-card.is-focus .tr-name')).toHaveText('Moïse');
     await page.locator('#tr-info .btn', { hasText: 'Tout afficher' }).click();
+    // Le bouton « S'entraîner » lance le jeu « Maîtres et élèves » ; « Retour » ramène à la carte.
+    await page.locator('#screen-tool-transmission .gen-actions .btn', { hasText: 'S\'entraîner' }).click();
+    expect(await visibleScreen(page)).toBe('screen-trgame');
+    await page.locator('#screen-trgame .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
     // « Pirké Avot » masque les tannaïm ajoutés de la Michna ; chercher l'un d'eux ramène à « Tous les tannaïm ».
     const avotOnly = await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.more).length);
     const sansAmoraim = await page.evaluate(() => TransmissionCore.SAGES.filter(p => p.grp.indexOf('amoraim') !== 0).length);

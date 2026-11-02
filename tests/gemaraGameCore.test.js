@@ -263,7 +263,7 @@ test('la progression est dans les clés synchronisées, effacée à la réinitia
     assert.match(storage, /localStorage\.removeItem\(GEMARA_KEY\)/);
     assert.match(storage, /localStorage\.removeItem\(GEMARA_PREFS_KEY\)/);
     assert.match(storage, /function gemaraRecord\(/);
-    assert.match(read('js/app/arcade.js'), /'lexicon', 'gemara'\]/);
+    assert.match(read('js/app/arcade.js'), /'lexicon', 'gemara'(, 'transmission')?\]/);
     assert.equal(Arcade.normalizeBest({ gemara: 700.9 }).gemara, 700);
     assert.equal(Arcade.normalizeBest(null).gemara, 0);
     assert.equal(Arcade.recordBest({}, 'gemara', 300).gemara, 300);

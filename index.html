@@ -942,6 +942,14 @@
                     <small class="arcade-best" id="arcade-best-gemara"></small>
                 </span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTransmissionGame('screen-arcade')">
+                <span class="arcade-card-icon" aria-hidden="true">🔗</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="trgame.title"></strong>
+                    <small data-i18n="trgame.desc"></small>
+                    <small class="arcade-best" id="arcade-best-transmission"></small>
+                </span>
+            </button>
             </div>
         </section>
     </div>
@@ -1430,6 +1438,39 @@
             <p id="lexgame-over-text"></p>
             <p id="lexgame-over-progress"></p>
             <button type="button" class="btn" onclick="lexgameStart()" data-i18n="arcade.replay">Rejouer</button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN : MAÎTRES ET ÉLÈVES, jeu sur la chaîne de transmission (js/app/transmission-game.js, js/transmissionGameCore.js) -->
+    <div id="screen-trgame" class="list-screen hidden">
+        <button class="back-btn" onclick="trgameBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="trgame.title">Maîtres et élèves</h2>
+        <p class="modes-header-subtitle" id="trgame-status" role="status"></p>
+        <div id="trgame-setup" class="lexgame-setup">
+            <div class="lexgame-levels" id="trgame-sections" role="group" aria-label="Maîtres joués" data-i18n-attr="aria-label:trgame.section_aria"></div>
+            <button type="button" class="btn" onclick="trgameStart()" data-i18n="arcade.play">Jouer</button>
+            <p class="tool-small" data-i18n="trgame.how"></p>
+            <p class="tool-small" data-i18n="trgame.how_sure"></p>
+        </div>
+        <div id="trgame-play" class="hidden">
+            <p class="cause-question" id="trgame-question"></p>
+            <p class="lexgame-word is-french" id="trgame-word"></p>
+            <p class="tool-small trgame-he" id="trgame-he" lang="he" dir="rtl"></p>
+            <div class="cause-cards" id="trgame-options"></div>
+            <div class="wheel-feedback hidden" id="trgame-feedback" role="status">
+                <strong id="trgame-feedback-title"></strong>
+                <p id="trgame-feedback-text"></p>
+                <p class="tool-small hidden" id="trgame-feedback-note"></p>
+                <div class="lexgame-actions">
+                    <button type="button" class="btn" id="trgame-next" onclick="trgameContinue()"></button>
+                    <button type="button" class="btn lexgame-dict-btn" onclick="trgameOpenChain()" data-i18n="trgame.see_chain">Voir la chaîne</button>
+                </div>
+            </div>
+        </div>
+        <div class="arcade-over hidden" id="trgame-over">
+            <h3 data-i18n="arcade.over">Partie terminée</h3>
+            <p id="trgame-over-text"></p>
+            <button type="button" class="btn" onclick="trgameStart()" data-i18n="arcade.replay">Rejouer</button>
         </div>
     </div>
 
@@ -2335,6 +2376,7 @@
             <div class="gen-actions">
                 <button type="button" class="btn" onclick="trZoom(-1)" aria-label="Rétrécir" data-i18n-attr="aria-label:tools.genealogy_zoom_out">−</button>
                 <button type="button" class="btn" onclick="trZoom(1)" aria-label="Agrandir" data-i18n-attr="aria-label:tools.genealogy_zoom_in">+</button>
+                <button type="button" class="btn" onclick="openTransmissionGame('screen-tool-transmission')" data-i18n="trgame.train">S'entraîner : Maîtres et élèves</button>
             </div>
             <p class="gen-legend"><span class="gen-key tr-key is-sinai" data-i18n="tools.transmission_grp_sinai">Du Sinaï</span> <span class="gen-key tr-key is-zougot" data-i18n="tools.transmission_grp_zougot">Zougot</span> <span class="gen-key tr-key is-tannaim" data-i18n="tools.transmission_grp_tannaim">Tannaïm</span> <span class="gen-key tr-key is-amoraim_israel" data-i18n="tools.transmission_grp_amoraim_israel">Amoraïm d'Israël</span> <span class="gen-key tr-key is-amoraim_babylonie" data-i18n="tools.transmission_grp_amoraim_babylonie">Amoraïm de Babylonie</span></p>
         </div>
@@ -4341,6 +4383,8 @@
     <script src="js/app/genealogy.js"></script>
     <script src="js/transmissionCore.js"></script>
     <script src="js/app/transmission.js"></script>
+    <script src="js/transmissionGameCore.js"></script>
+    <script src="js/app/transmission-game.js"></script>
     <script src="js/stateLeadersData.js"></script>
     <script src="js/stateLeadersGouvernements.js"></script>
     <script src="js/stateLeadersVices.js"></script>
