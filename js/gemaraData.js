@@ -18,7 +18,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -251,7 +251,60 @@
         ["סָבָא", "sava", "monde", ["vieillard", "grand-père"], null, "araméen", "Le vieux, l’ancien ; aussi le grand-père.", "סבא סבי", "זקן", 2],
         ["יַנּוּקָא", "yanouqa", "monde", ["petit enfant", "nourrisson"], null, "araméen", "Un très jeune enfant ; « תִּינוֹק » en hébreu.", "ינוקא ינוקי", null, 2],
         ["עַבְדָּא", "avda", "monde", ["esclave", "serviteur"], null, "araméen", "L’esclave cananéen et le serviteur, dans les lois de la vente et de l’affranchissement.", "עבדים עבדי", "עבד", 2],
-        ["בַּעְלָהּ", "baʿlah", "monde", ["son mari", "son maître"], "בעל", "araméen", "Le mari ; « בַּעַל » est aussi le propriétaire, le maître d’une chose.", "בעל בעלה", "בעל", 2]
+        ["בַּעְלָהּ", "baʿlah", "monde", ["son mari", "son maître"], "בעל", "araméen", "Le mari ; « בַּעַל » est aussi le propriétaire, le maître d’une chose.", "בעל בעלה", "בעל", 2],
+        ["בְּרָכָה", "bérakha", "priere", ["bénédiction"], "ברך", "hébreu", "Une bénédiction : ce que l’on dit avant ou après avoir joui d’un bien, ou à l’occasion d’un événement. Berakhot est le traité des bénédictions.", "ברכות ברכה", "ברכה", 2],
+        ["מְבָרֵךְ", "mévarékh", "priere", ["il bénit", "il dit la bénédiction"], "ברך", "hébreu", "Celui qui prononce la bénédiction : « עַל מָה מְבָרֵךְ ? » (quelle bénédiction dit-on sur cela ?).", "מברכין בירך ברך", null, 2],
+        ["תְּפִלָּה", "tefila", "priere", ["prière"], "פלל", "hébreu", "La prière, en particulier celle qu’on dit debout trois fois par jour (l’Amida).", "תפילה תפלות", "תפלה", 2],
+        ["מִתְפַּלֵּל", "mitpalél", "priere", ["il prie"], "פלל", "hébreu", "Celui qui prie : « הַמִּתְפַּלֵּל » (celui qui prie).", "התפלל מתפללין", null, 2],
+        ["קְרִיאַת שְׁמַע", "qriat chemaʿ", "priere", ["la lecture du Chema"], "קרא", "hébreu", "Les trois passages (« Écoute, Israël… ») que l’on lit matin et soir. La Michna ouvre Berakhot sur l’heure de cette lecture.", "קריאת שמע קורין", null, 2],
+        ["שַׁחֲרִית", "chaḥarit", "priere", ["prière du matin", "matin"], "שחר", "hébreu", "Le matin ; la prière dite le matin.", "שחרית", null, 2],
+        ["מִנְחָה", "minḥa", "priere", ["prière de l’après-midi", "offrande de farine"], null, "hébreu", "La prière de l’après-midi, qui correspond à l’offrande du soir ; le mot désigne aussi l’offrande de farine.", "מנחה", null, 2],
+        ["עַרְבִית", "ʿarvit", "priere", ["prière du soir"], "ערב", "hébreu", "La prière du soir, dite après la tombée de la nuit.", "ערבית מעריב", null, 2],
+        ["שְׁמוֹנֶה עֶשְׂרֵה", "chmoné ʿesré", "priere", ["les dix-huit (bénédictions)", "l’Amida"], null, "hébreu", "Le nom de la prière centrale, qui comptait dix-huit bénédictions à l’origine (une dix-neuvième fut ajoutée plus tard).", "", null, 2],
+        ["עֲמִידָה", "ʿamida", "priere", ["la prière debout", "l’Amida"], "עמד", "hébreu", "La prière que l’on dit debout, les pieds joints.", "עמידה עומד", null, 2],
+        ["תְּפִלִּין", "tefilin", "priere", ["tefilin", "phylactères"], null, "hébreu", "Les deux boîtiers de cuir contenant des passages de la Torah, que l’on porte sur le bras et sur la tête.", "תפילין", null, 2],
+        ["צִיצִית", "tsitsit", "priere", ["franges", "tsitsit"], null, "hébreu", "Les franges attachées aux quatre coins d’un vêtement (Nombres 15:37-41).", "ציצית", null, 2],
+        ["מְזוּזָה", "mezouza", "priere", ["mezouza"], null, "hébreu", "Le parchemin fixé au montant de la porte, avec des passages de la Torah.", "מזוזות", null, 2],
+        ["אָמֵן", "amén", "priere", ["amen", "ainsi soit-il"], "אמן", "hébreu", "La réponse à une bénédiction : on confirme ce qu’un autre vient de dire.", "אמן", "אמן", 2],
+        ["שֶׁבַח", "chévaḥ", "priere", ["louange"], "שבח", "hébreu", "Les trois premières bénédictions de l’Amida sont des louanges (Berakhot 34a).", "שבח שבחו", null, 3],
+        ["בַּקָּשָׁה", "bakacha", "priere", ["demande", "requête"], "בקש", "hébreu", "Les bénédictions du milieu de l’Amida sont des demandes (Berakhot 34a).", "בקשה", null, 3],
+        ["הוֹדָאָה", "hodaa", "priere", ["remerciement", "reconnaissance"], "ידה", "hébreu", "Les trois dernières bénédictions de l’Amida sont des remerciements (Berakhot 34a). Même racine que « admettre ».", "הודאה הודיה", null, 3],
+        ["כַּוָּנָה", "kavana", "priere", ["intention", "concentration"], "כון", "hébreu", "L’attention que l’on met en priant : les maîtres discutent de ce qu’il faut avoir à l’esprit.", "כוונה", null, 2],
+        ["תַּחֲנוּנִים", "taḥanounim", "priere", ["supplications"], "חנן", "hébreu", "Des supplications que l’on ajoute à la prière, à titre personnel.", "תחנונים תחנון", null, 3],
+        ["צִבּוּר", "tsibour", "priere", ["communauté", "assemblée"], null, "hébreu", "La communauté ; « תְּפִלַּת הַצִּבּוּר » est la prière dite en assemblée.", "ציבור", null, 2],
+        ["שְׁלִיחַ צִבּוּר", "chelioaḥ tsibour", "priere", ["l’officiant", "celui qui prie au nom de la communauté"], "שלח", "hébreu", "Celui qui dit la prière à voix haute pour la communauté.", "שליח ציבור", null, 3],
+        ["בֵּית הַכְּנֶסֶת", "bét hakneset", "priere", ["la synagogue", "la maison d’assemblée"], "כנס", "hébreu", "Le lieu de prière et de réunion de la communauté.", "בית כנסת בתי כנסיות", null, 2],
+        ["בֵּית הַמִּדְרָשׁ", "bét hamidrach", "priere", ["la maison d’étude"], "דרש", "hébreu", "Le lieu où l’on étudie. Le Talmud dit que Dieu aime plus les lieux d’étude que les synagogues (Berakhot 8a).", "בית מדרש בתי מדרשות", null, 2],
+        ["תְּפִלַּת הַדֶּרֶךְ", "tefilat hadérékh", "priere", ["la prière du voyageur"], null, "hébreu", "La prière que dit celui qui part en voyage, pour demander d’être protégé en chemin (Berakhot 29b-30a).", "", null, 3],
+        ["יְהֵא שְׁמֵיהּ רַבָּא", "yéhé chméh raba", "priere", ["que son grand Nom soit (béni)"], null, "araméen", "Le début de la réponse en araméen du Kaddich ; le Talmud la cite (Berakhot 3a).", "", null, 3],
+        ["שֶׁהֶחֱיָנוּ", "chéhéḥéyanou", "priere", ["« qui nous a fait vivre »"], "חיה", "hébreu", "La bénédiction que l’on dit pour une nouveauté ou une joie (Berakhot, chapitre 9). Elle commence par ce mot.", "", null, 3],
+        ["הֲנָאָה", "hanaa", "priere", ["jouissance", "profit", "usage"], null, "hébreu", "Le profit que l’on tire d’un bien. Il est interdit de jouir de ce monde sans dire de bénédiction (Berakhot 35a).", "הנאה נהנה", null, 3],
+        ["עָנָה", "ʿana", "priere", ["il a répondu"], "ענה", "hébreu", "Celui qui « répond » amen à une bénédiction : « הָעוֹנֶה אָמֵן ».", "עונה ענו", "ענה", 3],
+        ["הֶפְסֵק", "hefsék", "priere", ["interruption"], "פסק", "hébreu", "Ce qui interrompt entre une bénédiction et l’acte qu’elle accompagne : il peut obliger à la redire.", "הפסק מפסיק", null, 3],
+        ["זִמּוּן", "zimoun", "priere", ["l’invitation (à dire ensemble les grâces)"], "זמן", "hébreu", "L’invitation qu’on fait à ceux qui ont mangé ensemble de dire la bénédiction après le repas (Berakhot, chapitre 7).", "זימון מזמנין", null, 3],
+        ["כּוֹס", "kos", "priere", ["coupe", "verre"], null, "hébreu", "La « coupe de bénédiction » : on dit les grâces sur une coupe de vin (Berakhot, chapitre 7).", "כוס כוסות", "כוס", 3],
+        ["מָזוֹן", "mazon", "priere", ["nourriture", "subsistance"], "זון", "hébreu", "Ce qui nourrit. « בִּרְכַּת הַמָּזוֹן » est la bénédiction dite après le repas.", "מזון מזונות", null, 2],
+        ["בִּרְכַּת הַמָּזוֹן", "birkat hamazon", "priere", ["les grâces après le repas"], "ברך", "hébreu", "Les bénédictions dites après avoir mangé du pain à satiété (Berakhot, chapitre 7).", "ברכת המזון", null, 2],
+        ["הַמּוֹצִיא", "hamotsi", "priere", ["« qui fait sortir (le pain de la terre) »"], "יצא", "hébreu", "La bénédiction du pain, qui commence par ce mot (Berakhot, chapitre 6).", "המוציא", null, 3],
+        ["פַּת", "pat", "priere", ["pain", "morceau de pain"], null, "hébreu", "Le pain, dans les lois de la bénédiction et du repas ; le mot araméen est לַחְמָא.", "פת", null, 2],
+        ["יַיִן", "yayin", "priere", ["vin"], null, "hébreu", "Le vin, que l’on bénit avant de le boire et sur lequel on dit les grâces.", "יין", "יין", 2],
+        ["עֵץ", "ʿéts", "priere", ["arbre", "bois"], null, "hébreu", "Dans « פְּרִי הָעֵץ » (le fruit de l’arbre) : la bénédiction des fruits d’arbre.", "עצים", "עץ", 2],
+        ["אֲדָמָה", "adama", "priere", ["terre", "sol"], null, "hébreu", "Dans « פְּרִי הָאֲדָמָה » (le fruit de la terre) : la bénédiction des légumes et des plantes.", "אדמה", "אדמה", 2],
+        ["בּוֹרֵא פְּרִי הָעֵץ", "boré péri haʿéts", "priere", ["« qui crée le fruit de l’arbre »"], "ברא", "hébreu", "La bénédiction des fruits d’arbre (Berakhot, chapitre 6).", "", null, 3],
+        ["בּוֹרֵא פְּרִי הָאֲדָמָה", "boré péri haadama", "priere", ["« qui crée le fruit de la terre »"], "ברא", "hébreu", "La bénédiction des légumes et des plantes (Berakhot, chapitre 6).", "", null, 3],
+        ["בּוֹרֵא מִינֵי מְזוֹנוֹת", "boré minéi mzonot", "priere", ["« qui crée des sortes d’aliments »"], "ברא", "hébreu", "La bénédiction des aliments de céréales qui ne sont pas du pain (Berakhot, chapitre 6).", "", null, 3],
+        ["אַשְׁמוּרָה", "achmoura", "priere", ["veille (de la nuit)"], "שמר", "hébreu", "La nuit se divise en veilles : la Michna fixe l’heure du Chema du soir jusqu’à la fin de la première veille (Berakhot 1:1).", "אשמורה אשמורות", null, 3],
+        ["עֲמוּד הַשַּׁחַר", "ʿamoud hachaḥar", "priere", ["le lever de l’aurore"], null, "hébreu", "La première lueur de l’aube : elle marque la limite après laquelle on ne peut plus dire le Chema du soir (Berakhot 1:1-2).", "עמוד השחר", null, 3],
+        ["נֵץ הַחַמָּה", "nets haḥama", "priere", ["le lever du soleil"], null, "hébreu", "Le moment où le soleil se montre : selon la Michna, on peut dire le Chema du matin jusqu’à cette heure (Berakhot 1:2).", "הנץ החמה", null, 3],
+        ["תְּכֵלֶת", "tekhélét", "priere", ["bleu d’azur", "fil de couleur bleue"], null, "hébreu", "Le fil bleu des franges. On distingue le matin « entre le bleu et le blanc » (Berakhot 1:2).", "תכלת", "תכלת", 3],
+        ["חָתָן", "ḥatan", "priere", ["marié", "fiancé"], null, "hébreu", "Le marié est dispensé de la lecture du Chema, la première nuit (Berakhot 2:5).", "חתן חתנים", "חתן", 3],
+        ["מֵתוֹ מוּטָּל לְפָנָיו", "méto moutal léfanav", "priere", ["dont le mort est devant lui"], null, "hébreu", "Celui qui doit enterrer un proche est dispensé du Chema, de la prière et des commandements, jusqu’à l’enterrement (Berakhot 3:1).", "", null, 3],
+        ["מִדְּאוֹרַיְיתָא", "midéoraïta", "droit", ["de source toranique", "d’après la Torah"], null, "araméen", "Une obligation qui vient de la Torah elle-même, par opposition à « מִדְּרַבָּנַן ».", "דאורייתא", null, 1],
+        ["מִדְּרַבָּנַן", "midérabanan", "droit", ["de source rabbinique", "d’après les Sages"], null, "araméen", "Une règle instituée par les Sages : la différence entre les deux sources compte quand on hésite (en cas de doute, on est plus indulgent pour une règle rabbinique).", "דרבנן", null, 1],
+        ["גְּזֵרָה", "guézéra", "droit", ["décret rabbinique", "mesure de précaution"], "גזר", "hébreu", "Une règle que les Sages ajoutent pour éviter qu’on en transgresse une autre. Voir aussi « גְּזֵרָה שָׁוָה ».", "גזרה גזרו גזירה", null, 2],
+        ["סָפֵק", "safék", "droit", ["doute", "incertain"], "ספק", "hébreu", "Un cas douteux : « סְפֵיקָא » en araméen. Les maîtres discutent de la décision à prendre en cas de doute.", "ספק ספיקא", null, 2],
+        ["טָעָה", "taʿa", "droit", ["il s’est trompé", "il a fait une erreur"], "טעה", "hébreu", "Celui qui se trompe en priant, ou l’officiant qui se trompe : la Michna dit comment procéder (Berakhot 5:3).", "טועה טעו", null, 3],
+        ["כֹּהֵן", "kohén", "monde", ["prêtre", "cohen"], "כהן", "hébreu", "Le descendant d’Aaron, qui bénit le peuple et reçoit certains dons.", "כהנים כהנא", "כהן", 2]
     ];
 
     var ABBREVIATIONS = [
