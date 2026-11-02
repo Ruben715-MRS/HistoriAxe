@@ -18,8 +18,8 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin"];
-    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot"];
+    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -214,7 +214,7 @@
         ["אַתְרָא", "atra", "quotidien", ["lieu", "endroit"], null, "araméen", "Dans « בְּאַתְרָא » (à tel endroit) : on dit que la règle dépend du lieu, de la coutume locale.", "אתר", null, 1],
         ["אוֹרְחָא", "orḥa", "quotidien", ["chemin", "habitude", "usage"], null, "araméen", "Le chemin, et par image l’usage : « אוֹרְחֵיהּ » (sa manière habituelle).", "ארחא ארח", null, 2],
         ["כְּלִי", "kli", "quotidien", ["récipient", "ustensile", "outil"], null, "hébreu", "Un objet qui sert : récipient, outil. Il est central dans les lois de pureté (traité Kélim).", "כלים", "כלי", 1],
-        ["כְּסוּתָא", "kssouta", "quotidien", ["vêtement", "couverture"], null, "araméen", "Ce dont on se couvre : vêtement, étoffe.", "כסות", "כסות", 2],
+        ["כְּסוּתָא", "kssouta", "quotidien", ["vêtement", "couverture"], null, "araméen", "Ce dont on se couvre : vêtement, étoffe.", "", "כסות", 2],
         ["סַכִּינָא", "sakina", "quotidien", ["couteau"], null, "araméen", "Le couteau, en particulier celui de l’abattage rituel.", "סכין", null, 2],
         ["מַקְלָא", "maqla", "quotidien", ["bâton"], null, "araméen", "Le bâton, pour marcher ou frapper.", "מקל", "מקל", 3],
         ["חַבְלָא", "ḥavla", "quotidien", ["corde"], null, "araméen", "La corde, pour attacher ou puiser l’eau.", "חבל", "חבל", 2],
@@ -280,11 +280,11 @@
         ["יְהֵא שְׁמֵיהּ רַבָּא", "yéhé chméh raba", "priere", ["que son grand Nom soit (béni)"], null, "araméen", "Le début de la réponse en araméen du Kaddich ; le Talmud la cite (Berakhot 3a).", "", null, 3],
         ["שֶׁהֶחֱיָנוּ", "chéhéḥéyanou", "priere", ["« qui nous a fait vivre »"], "חיה", "hébreu", "La bénédiction que l’on dit pour une nouveauté ou une joie (Berakhot, chapitre 9). Elle commence par ce mot.", "", null, 3],
         ["הֲנָאָה", "hanaa", "priere", ["jouissance", "profit", "usage"], null, "hébreu", "Le profit que l’on tire d’un bien. Il est interdit de jouir de ce monde sans dire de bénédiction (Berakhot 35a).", "נהנה", null, 3],
-        ["עָנָה", "ʿana", "priere", ["il a répondu"], "ענה", "hébreu", "Celui qui « répond » amen à une bénédiction : « הָעוֹנֶה אָמֵן ».", "עונה ענו", "ענה", 3],
+        ["עָנָה", "ʿana", "priere", ["il a répondu"], "ענה", "hébreu", "Celui qui « répond » amen à une bénédiction : « הָעוֹנֶה אָמֵן ».", "ענו", "ענה", 3],
         ["הֶפְסֵק", "hefsék", "priere", ["interruption"], "פסק", "hébreu", "Ce qui interrompt entre une bénédiction et l’acte qu’elle accompagne : il peut obliger à la redire.", "מפסיק", null, 3],
         ["זִמּוּן", "zimoun", "priere", ["l’invitation (à dire ensemble les grâces)"], "זמן", "hébreu", "L’invitation qu’on fait à ceux qui ont mangé ensemble de dire la bénédiction après le repas (Berakhot, chapitre 7).", "זימון מזמנין", null, 3],
         ["כּוֹס", "kos", "priere", ["coupe", "verre"], null, "hébreu", "La « coupe de bénédiction » : on dit les grâces sur une coupe de vin (Berakhot, chapitre 7).", "כוסות", "כוס", 3],
-        ["מָזוֹן", "mazon", "priere", ["nourriture", "subsistance"], "זון", "hébreu", "Ce qui nourrit. « בִּרְכַּת הַמָּזוֹן » est la bénédiction dite après le repas.", "מזונות", null, 2],
+        ["מָזוֹן", "mazon", "priere", ["nourriture", "subsistance"], "זון", "hébreu", "Ce qui nourrit. « בִּרְכַּת הַמָּזוֹן » est la bénédiction dite après le repas.", "", null, 2],
         ["בִּרְכַּת הַמָּזוֹן", "birkat hamazon", "priere", ["les grâces après le repas"], "ברך", "hébreu", "Les bénédictions dites après avoir mangé du pain à satiété (Berakhot, chapitre 7).", "", null, 2],
         ["הַמּוֹצִיא", "hamotsi", "priere", ["« qui fait sortir (le pain de la terre) »"], "יצא", "hébreu", "La bénédiction du pain, qui commence par ce mot (Berakhot, chapitre 6).", "", null, 3],
         ["פַּת", "pat", "priere", ["pain", "morceau de pain"], null, "hébreu", "Le pain, dans les lois de la bénédiction et du repas ; le mot araméen est לַחְמָא.", "", null, 2],
@@ -600,7 +600,40 @@
         ["הֲרֵי אַתְּ מֻתֶּרֶת לְכָל אָדָם", "haré at moutéret lékhol adam", "guittin", ["tu es permise à tout homme"], null, "hébreu", "Selon la Michna, l’essentiel de l’acte de divorce : ce qui libère la femme du mari (Guittin 9:3).", "", null, 3],
         ["עֶרְוַת דָּבָר", "ʿervat davar", "guittin", ["chose honteuse (motif du divorce)"], null, "hébreu", "Le motif que la Torah donne au divorce (Deutéronome 24:1). Beit Chammaï n’y voient que l’adultère, Beit Hillel sont plus larges, Rabbi Akiva plus encore (Guittin 9:10).", "", null, 3],
         ["גֵּט מְעֻשֶּׂה", "guét mouʿssé", "guittin", ["acte de divorce donné sous contrainte"], "עשה", "hébreu", "Un acte que le mari a donné de force : la Michna dit quand il reste valide (Guittin 9:8).", "", null, 3],
-        ["קִדּוּשִׁין", "qidouchin", "guittin", ["fiançailles", "consécration (mariage)"], "קדש", "hébreu", "L’acte par lequel un homme consacre une femme à lui seul : le traité Kiddouchin lui est consacré. Le divorce le dissout.", "קידושין מקדש", null, 3]
+        ["קִדּוּשִׁין", "qidouchin", "guittin", ["fiançailles", "consécration (mariage)"], "קדש", "hébreu", "L’acte par lequel un homme consacre une femme à lui seul : le traité Kiddouchin lui est consacré. Le divorce le dissout.", "קידושין מקדש", null, 3],
+        ["כְּתוּבָּה", "ktouba", "ketoubot", ["contrat de mariage", "ketouba"], "כתב", "hébreu", "L’acte qui fixe ce que le mari doit à sa femme s’il divorce ou meurt. Le traité Ketoubot lui est consacré ; la Michna fixe deux cents zouz pour une vierge, cent pour une veuve (Ketoubot 1:2).", "כתובות כתובתה", null, 2],
+        ["תּוֹסֶפֶת כְּתוּבָּה", "tosséfét ktouba", "ketoubot", ["supplément à la ketouba"], "כתב", "hébreu", "Une somme que le mari ajoute de son plein gré au montant de la ketouba (Ketoubot 5:1).", "", null, 3],
+        ["מָאתַיִם", "matayim", "ketoubot", ["deux cents (zouz)"], null, "hébreu", "Le montant de la ketouba d’une vierge (Ketoubot 1:2).", "", null, 3],
+        ["מָנֶה", "mané", "ketoubot", ["maneh (cent zouz)"], null, "hébreu", "Le montant de la ketouba d’une veuve ou d’une divorcée (Ketoubot 1:2).", "", null, 3],
+        ["מֹהַר", "mohar", "ketoubot", ["prix de la fiancée", "mohar"], null, "hébreu", "Ce qu’on versait pour la fiancée, dans la Torah (Exode 22:16) ; le Talmud en parle à propos de la ketouba (Ketoubot, chapitre 1).", "מוהר", null, 3],
+        ["נְדוּנְיָה", "nédounya", "ketoubot", ["dot (apportée par la femme)"], null, "hébreu", "Les biens que la femme apporte en se mariant : le mari en a la jouissance, la Michna dit à quelles conditions (Ketoubot, chapitres 6 et 8).", "נדוניא", null, 3],
+        ["נִכְסֵי מְלוֹג", "nikhsé mlog", "ketoubot", ["biens « de plume » (dont le mari a l’usufruit)"], null, "hébreu", "Les biens dont la femme garde la propriété et dont le mari ne jouit que des fruits (Ketoubot 8:1).", "", null, 3],
+        ["נִכְסֵי צֹאן בַּרְזֶל", "nikhsé tson barzél", "ketoubot", ["biens « de fer » (dont le mari garantit la valeur)"], null, "hébreu", "Des biens de la femme dont le mari répond comme s’il les avait reçus à son compte : il doit en rendre la valeur (Ketoubot, chapitre 8).", "", null, 3],
+        ["אוֹכֵל פֵּרוֹת", "okhél pérot", "ketoubot", ["usufruitier (qui mange les fruits)"], null, "hébreu", "Celui qui jouit des fruits d’un bien sans en être le propriétaire : le mari, pour les biens de la femme (Ketoubot 8:1).", "פירות", null, 3],
+        ["מְזוֹנוֹת", "mzonot", "ketoubot", ["nourriture", "pension alimentaire"], "זון", "hébreu", "Ce que le mari doit pour faire vivre sa femme (Ketoubot 5:8). Même racine que « nourriture » (מָזוֹן).", "", null, 3],
+        ["כְּסוּת", "ksout", "ketoubot", ["vêtement", "couverture"], null, "hébreu", "Avec la nourriture et le devoir conjugal, ce que le mari doit à sa femme (Exode 21:10 ; Ketoubot 5:6).", "", null, 3],
+        ["עוֹנָה", "ʿona", "ketoubot", ["devoir conjugal"], null, "hébreu", "Le troisième devoir du mari envers sa femme dans la Torah (Exode 21:10) ; la Michna en règle la fréquence (Ketoubot 5:6-7).", "עונתה", null, 3],
+        ["מַעֲשֵׂה יָדֶיהָ", "maʿassé yadéha", "ketoubot", ["le travail de ses mains"], null, "hébreu", "La femme travaille pour son mari en échange de sa subsistance : la Michna énumère ses travaux (Ketoubot 5:5).", "", null, 3],
+        ["מוֹרֶדֶת", "morédét", "ketoubot", ["épouse rebelle (qui refuse son mari)"], null, "hébreu", "La femme qui refuse à son mari ce qu’elle lui doit : la Michna dit ce qu’elle perd (Ketoubot 5:7).", "", null, 3],
+        ["בְּתוּלָה", "btoula", "ketoubot", ["vierge", "jeune fille"], null, "hébreu", "Selon la Michna, la vierge se marie le mercredi et la veuve le jeudi (Ketoubot 1:1).", "בתולות", "בתולה", 3],
+        ["אַלְמָנָה", "almana", "ketoubot", ["veuve"], null, "hébreu", "La femme dont le mari est mort : sa ketouba est de cent zouz (Ketoubot 1:2).", "אלמנות", "אלמנה", 3],
+        ["בְּתוּלִים", "btoulim", "ketoubot", ["virginité"], null, "hébreu", "Une affaire que la Torah traite (Deutéronome 22:13-21) et dont la Michna parle (Ketoubot, chapitre 1).", "", null, 3],
+        ["טַעֲנַת בְּתוּלִים", "taʿanat btoulim", "ketoubot", ["accusation de non-virginité"], null, "hébreu", "L’accusation d’un mari contre sa femme sur sa virginité : le tribunal examine les preuves (Ketoubot, chapitre 1).", "", null, 3],
+        ["מוֹצִיא שֵׁם רָע", "motsi chém raʿ", "ketoubot", ["celui qui lance une mauvaise réputation"], null, "hébreu", "Un mari qui accuse à tort sa femme de ne pas avoir été vierge, et la peine que la Torah lui prévoit (Deutéronome 22:13-19).", "", null, 3],
+        ["אֵשֶׁת אִישׁ", "échét ich", "ketoubot", ["femme mariée"], null, "hébreu", "La femme qui est l’épouse d’un homme : elle est interdite à tout autre.", "", null, 3],
+        ["אֲרוּסָה", "aroussa", "ketoubot", ["fiancée (mariage conclu, non encore consommé)"], null, "hébreu", "La femme dont le mariage est conclu (קִדּוּשִׁין) mais qui n’est pas encore entrée sous la houppa.", "ארוסין", null, 3],
+        ["נְשׂוּאָה", "nsoua", "ketoubot", ["mariée (mariage accompli)"], "נשא", "hébreu", "La femme dont le mariage est accompli, après la houppa. Même racine que « porter » et « prince » (נָשִׂיא).", "", null, 3],
+        ["נִשּׂוּאִין", "nisouïn", "ketoubot", ["mariage", "noces"], "נשא", "hébreu", "Les noces : la houppa et les sept bénédictions.", "נישואין", null, 3],
+        ["חֻפָּה", "ḥoupa", "ketoubot", ["dais nuptial", "houppa"], "חפף", "hébreu", "Le dais sous lequel le mariage est célébré ; le mot désigne aussi le moment où la mariée entre chez son mari.", "חופה", null, 3],
+        ["כַּלָּה", "kala", "ketoubot", ["mariée", "fiancée"], null, "hébreu", "La mariée, aussi la fiancée avant la noce.", "כלות", "כלה", 3],
+        ["שֶׁבַע בְּרָכוֹת", "chévaʿ bérakhot", "ketoubot", ["les sept bénédictions (du mariage)"], "ברך", "hébreu", "Les bénédictions dites sous la houppa et pendant sept jours après la noce (Ketoubot 7b).", "", null, 3],
+        ["קְטַנָּה", "qtana", "ketoubot", ["mineure", "petite fille"], null, "hébreu", "Une fille de moins de douze ans, selon le Talmud : ses droits ne sont pas ceux d’une adulte (Ketoubot, chapitre 3).", "", null, 3],
+        ["נַעֲרָה", "naʿara", "ketoubot", ["jeune fille (de douze ans à douze ans et demi)"], null, "hébreu", "Le Talmud donne à cet âge un statut particulier, que la Michna utilise dans les lois sur la ketouba et les torts (Ketoubot, chapitre 3).", "", null, 3],
+        ["בּוֹגֶרֶת", "bogérét", "ketoubot", ["majeure (après douze ans et demi)"], null, "hébreu", "La femme adulte, par opposition à la mineure et à la jeune fille.", "", null, 3],
+        ["אֲנוּסָה", "anoussa", "ketoubot", ["jeune fille violentée"], null, "hébreu", "Le cas que la Torah règle (Deutéronome 22:28-29) : la Michna dit ce que doit l’auteur du tort (Ketoubot, chapitre 3).", "", null, 3],
+        ["מְפֻתָּה", "mfouta", "ketoubot", ["jeune fille séduite"], null, "hébreu", "Le cas que la Torah règle (Exode 22:15-16) : la Michna dit ce que doit celui qui l’a séduite (Ketoubot, chapitre 3).", "מפותה", null, 3],
+        ["בֹּשֶׁת", "bochét", "ketoubot", ["honte", "indemnité de honte"], null, "hébreu", "L’une des indemnités qui s’ajoutent, dans ces cas (Ketoubot, chapitre 3).", "בושת", null, 3],
+        ["פְּגָם", "pgam", "ketoubot", ["dépréciation", "défaut"], null, "hébreu", "L’indemnité pour la perte de valeur que subit la jeune fille, dans ces cas (Ketoubot, chapitre 3).", "", null, 3]
     ];
 
     var ABBREVIATIONS = [
