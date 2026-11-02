@@ -12,10 +12,9 @@ test.beforeEach(async ({ page }) => {
     });
 });
 
-// Le filtre de catégorie du dictionnaire araméen est replié derrière un bouton : on l'ouvre (seulement s'il est fermé) avant de cliquer un choix.
-async function ouvrirCategories(page) {
-    const bouton = page.locator('#tool-gemara-cats-btn');
-    if ((await bouton.getAttribute('aria-expanded')) !== 'true') await bouton.click();
+// Le filtre de catégorie du dictionnaire araméen est une liste déroulante : on y choisit une valeur par son identifiant.
+async function choisirCategorie(page, valeur) {
+    await page.locator('#tool-gemara-cats').selectOption(valeur);
 }
 
 async function ouvrir(page, texte) {
@@ -896,19 +895,17 @@ test('dictionnaire français – araméen (Guémara) : recherche dans les deux s
     await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(3);
     await expect(page.locator('#tool-gemara-msg')).toContainText('3 mots');
 
-    // Les filtres se combinent ; un second clic sur le bouton actif le désactive.
+    // Les filtres se combinent ; le tier se désactive par un second clic, la catégorie par « Toutes ».
     await page.locator('#tool-gemara-input').fill('');
-    await ouvrirCategories(page);
-    await page.locator('#tool-gemara-cat-question').click();
-    await expect(page.locator('#tool-gemara-cat-question')).toHaveAttribute('aria-pressed', 'true');
+    await choisirCategorie(page, 'question');
+    await expect(page.locator('#tool-gemara-cats')).toHaveValue('question');
     const questions = await page.locator('#tool-gemara-list .lex-card').count();
     expect(questions).toBeGreaterThan(0);
     expect(questions).toBeLessThan(total);
     await page.locator('#tool-gemara-tier-2').click();
     expect(await page.locator('#tool-gemara-list .lex-card').count()).toBeLessThan(questions);
     await page.locator('#tool-gemara-tier-2').click();
-    await ouvrirCategories(page);
-    await page.locator('#tool-gemara-cat-question').click();
+    await choisirCategorie(page, 'all');
     await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(total);
 
     // L'aide des paliers est repliée par défaut.
@@ -951,13 +948,11 @@ test('dictionnaire araméen : l\'onglet « Abréviations » cherche un sigle, so
     await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('ק״ו');
     // Un filtre de catégorie.
     await page.locator('#tool-gemara-input').fill('');
-    await ouvrirCategories(page);
-    await page.locator('#tool-gemara-cat-droit').click();
+    await choisirCategorie(page, 'droit');
     const droit = await page.locator('#tool-gemara-list .lex-card').count();
     expect(droit).toBeGreaterThan(0);
     expect(droit).toBeLessThan(total);
-    await ouvrirCategories(page);
-    await page.locator('#tool-gemara-cat-droit').click();
+    await choisirCategorie(page, 'all');
 
     // Le renvoi vers le mot : ת״ר → תָּנוּ רַבָּנַן dans l'onglet des mots.
     await page.locator('#tool-gemara-input').fill('ת״ר');
@@ -986,8 +981,7 @@ test('dictionnaire araméen : l\'onglet « Sages » cherche un maître, affiche 
     const total = await page.locator('#tool-gemara-list .lex-card').count();
     expect(total).toBeGreaterThanOrEqual(30);
     await expect(page.locator('#tool-gemara-msg')).toContainText('sages du dictionnaire');
-    await ouvrirCategories(page);
-    await expect(page.locator('#tool-gemara-cats button')).toHaveText(['Toutes', 'Zougot (avant les Tannaïm)', 'Tannaïm', 'Amoraïm d’Israël', 'Amoraïm de Babylonie']);
+    await expect(page.locator('#tool-gemara-cats option')).toHaveText(['Toutes', 'Zougot (avant les Tannaïm)', 'Tannaïm', 'Amoraïm d’Israël', 'Amoraïm de Babylonie']);
 
     // Français, avec une autre graphie ; hébreu sans le titre.
     await page.locator('#tool-gemara-input').fill('Akiba');
@@ -1013,14 +1007,12 @@ test('dictionnaire araméen : l\'onglet « Sages » cherche un maître, affiche 
 
     // Le filtre par époque et lieu, puis retour à tous.
     await page.locator('#tool-gemara-input').fill('');
-    await ouvrirCategories(page);
-    await page.locator('#tool-gemara-cat-amoraim_babylonie').click();
+    await choisirCategorie(page, 'amoraim_babylonie');
     const babylone = await page.locator('#tool-gemara-list .lex-card').count();
     expect(babylone).toBeGreaterThan(0);
     expect(babylone).toBeLessThan(total);
     await expect(page.locator('#tool-gemara-list .lex-card').first()).toContainText('Amoraïm de Babylonie');
-    await ouvrirCategories(page);
-    await page.locator('#tool-gemara-cat-amoraim_babylonie').click();
+    await choisirCategorie(page, 'all');
     await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(total);
 
     // Un mot de la biographie : la Michna.
@@ -1041,8 +1033,7 @@ test('dictionnaire araméen : les sigles de maîtres — un sigle mène à ses m
     await page.setViewportSize({ width: 390, height: 900 });
     await ouvrir(page, 'Dictionnaire français – araméen');
     await page.locator('#tool-gemara-tab-abbr').click();
-    await ouvrirCategories(page);
-    await expect(page.locator('#tool-gemara-cats button')).toContainText(['Toutes', 'Poser une question', 'Raisonner', 'Citer une source', 'Textes et références', 'Droit', 'Désigner un sage']);
+    await expect(page.locator('#tool-gemara-cats option')).toContainText(['Toutes', 'Poser une question', 'Raisonner', 'Citer une source', 'Textes et références', 'Droit', 'Désigner un sage']);
 
     // Un sigle ordinaire de maître : une fiche, un bouton vers le maître.
     await page.locator('#tool-gemara-input').fill('ר״ע');
@@ -1082,55 +1073,38 @@ test('dictionnaire araméen : les sigles de maîtres — un sigle mène à ses m
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
-test('dictionnaire araméen : le filtre de catégorie est replié, rangé par fonction et par traité, et se referme au choix', async ({ page }) => {
+test('dictionnaire araméen : le filtre de catégorie est une liste déroulante rangée par fonction et par traité', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await ouvrir(page, 'Dictionnaire français – araméen');
-    const panneau = page.locator('#tool-gemara-cats');
-    const bouton = page.locator('#tool-gemara-cats-btn');
+    const liste = page.locator('#tool-gemara-cats');
     const total = await page.locator('#tool-gemara-list .lex-card').count();
 
-    // Replié par défaut : seul le bouton se voit, et il dit la valeur choisie.
-    await expect(panneau).toBeHidden();
-    await expect(bouton).toHaveAttribute('aria-expanded', 'false');
+    // Une liste étiquetée, sur « Toutes » au départ, avec un groupe par fonction et un groupe par traité.
     await expect(page.locator('#tool-gemara-cats-label')).toHaveText('Catégorie');
-    await expect(page.locator('#tool-gemara-cats-current')).toHaveText('Toutes');
-
-    // Déplié : « Toutes », puis deux groupes, par fonction et par traité.
-    await bouton.click();
-    await expect(panneau).toBeVisible();
-    await expect(bouton).toHaveAttribute('aria-expanded', 'true');
-    await expect(panneau.locator('.gemara-cats-title')).toHaveText(['Par fonction', 'Par traité']);
+    await expect(liste).toHaveValue('all');
+    await expect(liste.locator('optgroup')).toHaveCount(2);
+    expect(await liste.locator('optgroup').evaluateAll(g => g.map(x => x.label))).toEqual(['Par fonction', 'Par traité']);
     const traite = await page.evaluate(() => GemaraCore.TREATISE_CATEGORIES.length);
     const fonction = await page.evaluate(() => GemaraCore.FUNCTION_CATEGORIES.length);
-    await expect(panneau.locator('.tool-history-chips').nth(0).locator('button')).toHaveText(['Toutes']);
-    await expect(panneau.locator('.tool-history-chips').nth(1).locator('button')).toHaveCount(fonction);
-    await expect(panneau.locator('.tool-history-chips').nth(2).locator('button')).toHaveCount(traite);
-    await expect(panneau.locator('.tool-history-chips').nth(2).locator('button').first()).toHaveText('Prière et bénédictions');
+    await expect(liste.locator('option')).toHaveCount(1 + fonction + traite);
+    await expect(liste.locator('optgroup').nth(0).locator('option')).toHaveCount(fonction);
+    await expect(liste.locator('optgroup').nth(1).locator('option')).toHaveCount(traite);
+    await expect(liste.locator('optgroup').nth(1).locator('option').first()).toHaveText('Berakhot (prière et bénédictions)');
 
-    // Choisir referme le panneau, le bouton rappelle le choix, et les résultats se filtrent.
-    await page.locator('#tool-gemara-cat-chabbat').click();
-    await expect(panneau).toBeHidden();
-    await expect(bouton).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('#tool-gemara-cats-current')).toHaveText('Chabbat');
+    // Choisir un traité filtre les résultats ; « Toutes » les rétablit.
+    await choisirCategorie(page, 'chabbat');
     const chabbat = await page.locator('#tool-gemara-list .lex-card').count();
     expect(chabbat).toBeGreaterThan(10);
     expect(chabbat).toBeLessThan(total);
     await expect(page.locator('#tool-gemara-list .lex-card .lex-pos').first()).toHaveText('Chabbat');
-
-    // Un second clic sur le choix actif revient à « Toutes ».
-    await bouton.click();
-    await expect(page.locator('#tool-gemara-cat-chabbat')).toHaveAttribute('aria-pressed', 'true');
-    await page.locator('#tool-gemara-cat-chabbat').click();
-    await expect(page.locator('#tool-gemara-cats-current')).toHaveText('Toutes');
+    await choisirCategorie(page, 'all');
     await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(total);
 
-    // Les onglets des abréviations et des sages ont le même filtre, replié, sans titres de groupes ; changer d'onglet le referme.
-    await bouton.click();
+    // Les onglets des abréviations et des sages ont la même liste, sans groupes ; changer d'onglet la remet sur « Toutes ».
+    await choisirCategorie(page, 'chabbat');
     await page.locator('#tool-gemara-tab-abbr').click();
-    await expect(panneau).toBeHidden();
-    await expect(page.locator('#tool-gemara-cats-current')).toHaveText('Toutes');
-    await bouton.click();
-    await expect(panneau.locator('.gemara-cats-title')).toHaveCount(0);
+    await expect(liste).toHaveValue('all');
+    await expect(liste.locator('optgroup')).toHaveCount(0);
 
     // Pas de défilement horizontal sur un téléphone.
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);

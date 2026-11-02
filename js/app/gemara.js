@@ -14,8 +14,6 @@ let gemaraTab = 'words';
 let gemaraTier = 'all';
 let gemaraCat = 'all';
 let gemaraLast = null;
-// Le filtre de catégorie est replié derrière un bouton (il compte une quinzaine de choix) ; il se déplie, et se referme dès qu'on en choisit un.
-let gemaraCatsOpen = false;
 // Les cartes maîtrisées au jeu « Mots de la Guémara » (identifiants « w:… », « a:… », « s:… »), relevées une fois par affichage : leur fiche porte une marque.
 let gemaraMastered = null;
 
@@ -24,7 +22,6 @@ function toolGemaraInit() {
     gemaraTab = 'words';
     gemaraTier = 'all';
     gemaraCat = 'all';
-    gemaraCatsOpen = false;
     toolGemaraTierHelp(false);
     toolGemaraUpdate();
 }
@@ -34,7 +31,6 @@ function toolGemaraTab(tab) {
     gemaraTab = tab === 'abbr' || tab === 'sages' ? tab : 'words';
     gemaraTier = 'all';
     gemaraCat = 'all';
-    gemaraCatsOpen = false;
     toolEl('tool-gemara-input').value = '';
     toolGemaraUpdate();
     const screen = toolEl('screen-tool-gemara');
@@ -92,51 +88,31 @@ function toolGemaraTierPick(tier) {
 
 function toolGemaraCatPick(cat) {
     gemaraCat = cat;
-    gemaraCatsOpen = false;
     toolGemaraUpdate();
 }
 
-// Déplie ou replie le filtre de catégorie (sans recalculer les résultats).
-function toolGemaraCatsToggle() {
-    gemaraCatsOpen = !gemaraCatsOpen;
-    toolEl('tool-gemara-cats').classList.toggle('hidden', !gemaraCatsOpen);
-    toolEl('tool-gemara-cats-btn').setAttribute('aria-expanded', gemaraCatsOpen ? 'true' : 'false');
-}
-
-// Le filtre de catégorie : « Toutes », puis les valeurs par groupes (un titre par groupe, ou aucun). Un second clic sur la valeur active revient à « Toutes ».
-// Le bouton qui le replie rappelle la valeur choisie (« Catégorie · Chabbat »). `labelOf('all')` donne « Toutes ».
+// Le filtre de catégorie : une liste déroulante (une quinzaine de choix, qui grandiront avec les traités). « Toutes », puis les valeurs par groupes (un
+// <optgroup> par groupe, ou aucun). `labelOf('all')` donne « Toutes ».
 function gemaraCatsRender(groups, labelOf) {
-    const holder = toolEl('tool-gemara-cats');
-    toolClear(holder);
-    const chip = value => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tool-history-chip';
-        btn.id = 'tool-gemara-cat-' + value;
-        btn.setAttribute('aria-pressed', value === gemaraCat ? 'true' : 'false');
-        btn.textContent = labelOf(value);
-        btn.onclick = () => toolGemaraCatPick(value === gemaraCat ? 'all' : value);
-        return btn;
+    const select = toolEl('tool-gemara-cats');
+    toolClear(select);
+    const option = value => {
+        const opt = document.createElement('option');
+        opt.value = value;
+        opt.textContent = labelOf(value);
+        return opt;
     };
-    const row = values => {
-        const div = document.createElement('div');
-        div.className = 'tool-history-chips';
-        values.forEach(v => div.appendChild(chip(v)));
-        return div;
-    };
-    holder.appendChild(row(['all']));
+    select.appendChild(option('all'));
     groups.forEach(group => {
+        let parent = select;
         if (group.title) {
-            const title = document.createElement('p');
-            title.className = 'tool-small gemara-cats-title';
-            title.textContent = group.title;
-            holder.appendChild(title);
+            parent = document.createElement('optgroup');
+            parent.label = group.title;
+            select.appendChild(parent);
         }
-        holder.appendChild(row(group.values));
+        group.values.forEach(v => parent.appendChild(option(v)));
     });
-    toolEl('tool-gemara-cats-current').textContent = labelOf(gemaraCat);
-    holder.classList.toggle('hidden', !gemaraCatsOpen);
-    toolEl('tool-gemara-cats-btn').setAttribute('aria-expanded', gemaraCatsOpen ? 'true' : 'false');
+    select.value = gemaraCat;
 }
 
 // Le bouton « ? » : déplie ou replie l'explication des paliers.
@@ -312,8 +288,7 @@ function gemaraAbbrCard(abbr) {
             gemaraTab = 'words';
             gemaraTier = 'all';
             gemaraCat = 'all';
-            gemaraCatsOpen = false;
-            toolGemaraSearch(word.he);
+                    toolGemaraSearch(word.he);
         };
         foot.appendChild(btn);
         card.appendChild(foot);
@@ -409,7 +384,6 @@ function toolGemaraShow(tab, text) {
     gemaraTab = tab === 'abbr' || tab === 'sages' ? tab : 'words';
     gemaraTier = 'all';
     gemaraCat = 'all';
-    gemaraCatsOpen = false;
     toolGemaraSearch(text);
 }
 

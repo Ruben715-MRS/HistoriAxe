@@ -15163,11 +15163,8 @@ body[data-view-profile="religieux"] .league-btn {
 .lex-he { font-size: 28px; line-height: 1.3; color: var(--text-dark); }
 .lex-tr { font-size: 15px; font-style: italic; color: var(--text-dark); }
 .lex-full { font-size: 19px; line-height: 1.3; color: var(--text-dark); }
-/* Le filtre de catégorie du dictionnaire araméen : replié derrière un bouton, il se déplie en groupes (par fonction, par traité). */
-.gemara-cats { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-.gemara-cats-title { margin: 6px 0 0; font-weight: 700; }
-#tool-gemara-cats-current { font-weight: 700; }
-#tool-gemara-cats-current::before { content: '· '; font-weight: 400; }
+/* Le filtre de catégorie du dictionnaire araméen : une liste déroulante (par fonction, par traité). */
+.gemara-cats { width: 100%; box-sizing: border-box; min-width: 0; margin-top: 4px; }
 .lex-bio { margin: 0; font-size: 15px; line-height: 1.45; color: var(--text-dark); }
 .lex-rel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .lex-rel > .tool-small { flex-basis: auto; font-weight: 700; }
