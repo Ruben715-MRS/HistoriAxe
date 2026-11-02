@@ -18,7 +18,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -177,8 +177,8 @@
         ["פָּסַק", "pasaq", "verbe", ["il a tranché", "il a décidé"], "פסק", "hébreu", "Le verbe de la décision de la loi : celui qui « tranche » la halakha.", "פוסק פסקינן", null, 2],
         ["קִבֵּל", "qibél", "verbe", ["il a reçu", "il a accepté"], "קבל", "hébreu", "Il reçoit un enseignement (la tradition) ou accepte une obligation.", "קבלו מקבל", "קבל", 2],
         ["זְבַן", "zevan", "verbe", ["il a acheté", "il a vendu"], "זבן", "araméen", "Le verbe araméen du commerce : le sens (acheter ou vendre) dépend du récit.", "זבין זבני זבנא", null, 1],
-        ["מָכַר", "makhar", "verbe", ["il a vendu"], "מכר", "hébreu", "Le « vendre » de l’hébreu : « הַמּוֹכֵר » (le vendeur).", "מוכר מכרו", "מכר", 1],
-        ["לָקַח", "laqaḥ", "verbe", ["il a pris", "il a acheté"], "לקח", "hébreu", "Dans les lois du commerce : « הַלּוֹקֵחַ » (l’acheteur).", "לוקח לקחו", "לקח", 1],
+        ["מָכַר", "makhar", "verbe", ["il a vendu"], "מכר", "hébreu", "Le « vendre » de l’hébreu : « הַמּוֹכֵר » (le vendeur).", "מכרו", "מכר", 1],
+        ["לָקַח", "laqaḥ", "verbe", ["il a pris", "il a acheté"], "לקח", "hébreu", "Dans les lois du commerce : « הַלּוֹקֵחַ » (l’acheteur).", "לקחו", "לקח", 1],
         ["שִׁלֵּם", "chilém", "verbe", ["il a payé", "il a remboursé"], "שלם", "hébreu", "Il paie ce qu’il doit : « מְשַׁלֵּם » (il doit payer).", "משלם שילם", "שלם", 2],
         ["הֲדַר", "hadar", "verbe", ["il est revenu", "il a changé d’avis"], "הדר", "araméen", "Dans « הָדַר בֵּיהּ » : il est revenu sur son avis.", "הדרי הדרינן", null, 1],
         ["חָזַר", "ḥazar", "verbe", ["il est revenu", "il a répété"], "חזר", "hébreu", "Le « revenir » de l’hébreu : on dit aussi « חָזַר בּוֹ » pour changer d’avis.", "חוזר חזרו", null, 2],
@@ -360,7 +360,7 @@
         ["אֲפִיָּה", "afiya", "chabbat", ["cuisson au four", "fournée"], "אפה", "hébreu", "La cuisson du pain ou de la pâte au four.", "", null, 3],
         ["תַּבְשִׁיל", "tavchil", "chabbat", ["plat cuit"], "בשל", "hébreu", "Un plat cuit ; l’« érouv des plats » permet de préparer le chabbat un jour de fête.", "תבשילין", null, 3],
         ["מֻקְצֶה", "mouqtsé", "chabbat", ["ce qui est mis de côté (qu’on ne manipule pas)"], "קצה", "hébreu", "Ce qui n’est pas destiné à servir le chabbat et qu’on ne déplace pas : les maîtres discutent ce que couvre cette règle.", "מוקצה מוקצים", null, 3],
-        ["טִלְטוּל", "tiltoul", "chabbat", ["déplacement (d’un objet)"], null, "hébreu", "Déplacer un objet à l’intérieur d’un domaine, sans le sortir : interdit par les Sages pour certains objets.", "מטלטלין", null, 3],
+        ["טִלְטוּל", "tiltoul", "chabbat", ["déplacement (d’un objet)"], null, "hébreu", "Déplacer un objet à l’intérieur d’un domaine, sans le sortir : interdit par les Sages pour certains objets.", "", null, 3],
         ["שְׁבוּת", "chevout", "chabbat", ["interdit rabbinique", "repos"], "שבת", "hébreu", "Un acte que les Sages ont interdit le chabbat, par précaution, bien qu’il ne fasse pas partie des trente-neuf. Même racine que « chabbat ».", "שבותים", null, 3],
         ["שׁוֹגֵג", "chogueg", "chabbat", ["involontaire", "par erreur"], null, "hébreu", "Celui qui transgresse sans le savoir : il est en général tenu d’un sacrifice, alors que le délibéré (מֵזִיד) encourt une peine plus lourde.", "שגגה", null, 3],
         ["מֵזִיד", "mézid", "chabbat", ["volontaire", "délibéré"], null, "hébreu", "Celui qui transgresse en connaissance de cause, par opposition à שׁוֹגֵג.", "זדון", null, 3],
@@ -530,7 +530,43 @@
         ["תְּחִיַּית הַמֵּתִים", "tḥiyat hamétim", "sanhedrin", ["la résurrection des morts"], "חיה", "hébreu", "La Michna met hors du monde à venir celui qui nie que la résurrection soit enseignée par la Torah (Sanhédrin 10:1).", "", null, 2],
         ["מָשִׁיחַ", "machiaḥ", "sanhedrin", ["Messie", "oint"], "משח", "hébreu", "L’oint, le roi qui doit venir : le chapitre 10 de Sanhédrin, dans la Guémara, parle longuement des temps messianiques (Sanhédrin 97-99).", "משיחו", "משיח", 2],
         ["חֶבְלֵי מָשִׁיחַ", "ḥevlé machiaḥ", "sanhedrin", ["les douleurs (de l’enfantement) du Messie"], null, "hébreu", "Les épreuves qui précèderaient la venue du Messie, selon la Guémara (Sanhédrin 98b).", "", null, 3],
-        ["גְּאֻלָּה", "gueoula", "sanhedrin", ["rédemption", "délivrance"], "גאל", "hébreu", "La délivrance de l’exil : le Talmud en discute les temps et les signes dans le chapitre 10 de Sanhédrin.", "גאולה גואל", "גאלה", 2]
+        ["גְּאֻלָּה", "gueoula", "sanhedrin", ["rédemption", "délivrance"], "גאל", "hébreu", "La délivrance de l’exil : le Talmud en discute les temps et les signes dans le chapitre 10 de Sanhédrin.", "גאולה גואל", "גאלה", 2],
+        ["שֻׁתָּפוּת", "choutafout", "batra", ["association", "copropriété"], "שתף", "hébreu", "Posséder ou exploiter un bien à plusieurs : le traité s’ouvre sur des associés qui veulent séparer leur cour par une cloison (Bava Batra 1:1).", "שותפות שותפין", null, 3],
+        ["שׁוּתָּף", "choutaf", "batra", ["associé", "copropriétaire"], "שתף", "hébreu", "Celui qui partage un bien ou une affaire avec un autre.", "שותפים", null, 3],
+        ["חֲלוּקָה", "ḥalouqa", "batra", ["partage (d’un bien commun)"], "חלק", "hébreu", "Le partage d’un bien que plusieurs possèdent : la Michna dit à quelles conditions on peut y obliger un associé (Bava Batra, chapitre 1).", "חולקין", null, 3],
+        ["הֶיזֵּק רְאִיָּה", "hézék réiya", "batra", ["dommage de vue (être vu chez soi)"], null, "hébreu", "Le dommage qu’on subit quand un voisin peut voir dans sa cour : le Talmud dit que la vue est un dommage et discute ce qu’il faut faire (Bava Batra 2b).", "", null, 3],
+        ["נְכָסִים", "nékhassim", "batra", ["biens", "patrimoine"], "נכס", "hébreu", "L’ensemble de ce que quelqu’un possède, meubles et immeubles.", "נכסי", null, 3],
+        ["קַרְקַע", "qarqaʿ", "batra", ["terre", "bien-fonds", "immeuble"], null, "hébreu", "Les biens immobiliers, que la loi distingue des biens meubles pour la vente, la garantie et la possession.", "קרקעות", null, 3],
+        ["מִטַּלְטְלִין", "mitaltlin", "batra", ["biens meubles", "objets mobiles"], null, "araméen", "Ce qu’on peut déplacer, par opposition à la terre.", "", null, 3],
+        ["בַּיִת", "bayit", "batra", ["maison", "foyer"], null, "hébreu", "La maison ; la Michna dit ce que la vente d’une maison comprend (Bava Batra, chapitre 4 et 6).", "בתים", "בית", 2],
+        ["עֲלִיָּה", "ʿaliya", "batra", ["étage", "chambre haute"], null, "hébreu", "La chambre au-dessus d’une maison : la Michna dit si la vente de la maison comprend l’étage (Bava Batra, chapitre 6).", "עליות", "עליה", 3],
+        ["סְפִינָה", "sfina", "batra", ["navire", "bateau"], null, "hébreu", "La vente d’un navire fait l’objet d’une Michna : on dit ce qu’elle comprend (Bava Batra, chapitre 5).", "ספינות", null, 3],
+        ["שָׁלֹשׁ שָׁנִים", "chalosh chanim", "batra", ["trois ans (de possession)"], null, "hébreu", "Celui qui occupe un bien trois ans de suite sans protestation en est présumé propriétaire (Bava Batra 3:1).", "", null, 3],
+        ["מְחָאָה", "mḥaa", "batra", ["protestation"], "מחה", "hébreu", "Celui qui proteste devant témoins empêche que la possession fasse présumer la propriété (Bava Batra, chapitre 3).", "מוחה", null, 3],
+        ["מְכִירָה", "mkhira", "batra", ["vente"], "מכר", "hébreu", "Le fait de vendre : le traité énumère ce qu’une vente comprend et ne comprend pas.", "מכירת", null, 3],
+        ["מוֹכֵר", "mokhér", "batra", ["vendeur"], "מכר", "hébreu", "Celui qui vend ; la Michna dit ce qu’il garde et ce qu’il transmet.", "", null, 3],
+        ["לוֹקֵחַ", "loqéaḥ", "batra", ["acheteur"], "לקח", "hébreu", "Celui qui achète.", "", null, 3],
+        ["מִדָּה", "mida", "batra", ["mesure", "dimension", "qualité"], "מדד", "hébreu", "Les fausses mesures sont interdites (Lévitique 19:35-36 ; Bava Batra, chapitre 5). Le mot veut aussi dire « qualité », « trait de caractère ».", "מדות מידה", "מדה", 2],
+        ["מִשְׁקָל", "michqal", "batra", ["poids", "pesée"], "שקל", "hébreu", "Les poids dont on se sert pour peser ; on doit les vérifier (Bava Batra, chapitre 5).", "משקלות", "משקל", 3],
+        ["מֹאזְנַיִם", "moznayim", "batra", ["balance"], null, "hébreu", "La balance : « מֹאזְנֵי צֶדֶק » (balances justes, Lévitique 19:36).", "מאזני", null, 3],
+        ["אֵיפָה", "éifa", "batra", ["épha (mesure de volume)"], null, "hébreu", "Une mesure de capacité pour les grains, de plusieurs dizaines de litres selon les avis : « אֵיפַת צֶדֶק » (Lévitique 19:36).", "", "איפה", 3],
+        ["חוֹב", "ḥov", "batra", ["dette", "ce qu’on doit"], "חוב", "hébreu", "La somme qu’on doit : le débiteur doit la payer, de ses biens si besoin.", "חובות", null, 3],
+        ["בַּעַל חוֹב", "baʿal ḥov", "batra", ["créancier"], "חוב", "hébreu", "Celui à qui l’on doit de l’argent : il peut se faire payer sur les biens du débiteur.", "בעלי", null, 3],
+        ["שְׁטַר חוֹב", "chtar ḥov", "batra", ["reconnaissance de dette"], "חוב", "hébreu", "L’acte écrit qui prouve une dette ; le chapitre 10 de Bava Batra traite des actes.", "", null, 3],
+        ["שׁוֹבֵר", "chovér", "batra", ["quittance", "reçu"], null, "hébreu", "L’écrit par lequel le créancier reconnaît qu’il a été payé.", "", null, 3],
+        ["שִׁעְבּוּד", "chiʿboud", "batra", ["hypothèque", "lien sur les biens"], null, "hébreu", "Le droit du créancier sur les biens du débiteur : un bien déjà engagé ne peut pas être vendu comme s’il était libre.", "משועבד", null, 3],
+        ["אַחֲרָיוּת", "aḥarayout", "batra", ["garantie", "responsabilité (des biens)"], null, "hébreu", "La garantie par laquelle les biens répondent d’une dette ou d’une vente.", "", null, 3],
+        ["תַּשְׁלוּמִין", "tachloumin", "batra", ["paiement", "réparation"], "שלם", "hébreu", "Ce que l’on paie pour réparer un tort ou régler une dette.", "", null, 3],
+        ["יְרוּשָׁה", "yéroucha", "batra", ["héritage", "succession"], "ירש", "hébreu", "Ce qui passe aux héritiers à la mort de quelqu’un : le chapitre 8 de Bava Batra en règle l’ordre.", "ירושת", null, 2],
+        ["נַחֲלָה", "naḥala", "batra", ["héritage", "patrimoine", "part"], "נחל", "hébreu", "Le patrimoine qu’on reçoit : « סֵדֶר נַחֲלוֹת » est l’ordre des héritiers (Nombres 27:8-11 ; Bava Batra, chapitre 8).", "נחלות", "נחלה", 2],
+        ["יוֹרֵשׁ", "yorésh", "batra", ["héritier"], "ירש", "hébreu", "Celui qui reçoit l’héritage : les fils d’abord, puis les filles, puis les frères du défunt (Nombres 27:8-11 ; Bava Batra, chapitre 8).", "יורשים", "ירש", 3],
+        ["מוֹרִישׁ", "morich", "batra", ["celui qui laisse en héritage (le défunt)"], "ירש", "hébreu", "Le défunt dont on hérite.", "מורישין", null, 3],
+        ["בְּכוֹר", "bkhor", "batra", ["premier-né", "aîné"], null, "hébreu", "Le fils aîné reçoit une part double de l’héritage de son père (Deutéronome 21:17 ; Bava Batra, chapitre 8).", "בכורה בכורים", "בכור", 2],
+        ["פִּי שְׁנַיִם", "pi chnayim", "batra", ["part double"], null, "hébreu", "La part de l’aîné dans l’héritage de son père : deux parts, quand les autres n’en reçoivent qu’une (Deutéronome 21:17).", "", null, 3],
+        ["צַוָּאָה", "tsavaa", "batra", ["testament", "dernières volontés"], "צוה", "hébreu", "L’acte par lequel on dispose de ses biens avant de mourir. La Michna dit ce qu’on peut changer à l’ordre de l’héritage, et ce qu’on ne peut pas, car la Torah l’a fixé (Bava Batra, chapitre 8).", "צוואה מצווה", null, 3],
+        ["מַתָּנָה", "matana", "batra", ["don", "cadeau"], "נתן", "hébreu", "Ce qu’on donne sans rien recevoir en retour : la Michna distingue le don qu’on fait de son vivant de celui qu’on fait en vue de sa mort (Bava Batra, chapitre 9).", "מתנות", "מתנה", 2],
+        ["שְׁכִיב מְרַע", "chkhiv méraʿ", "batra", ["moribond", "celui qui est alité par la maladie"], null, "araméen", "Celui dont la maladie est grave : ses dispositions sont traitées avec plus de souplesse que celles d’un homme en bonne santé (Bava Batra, chapitre 9).", "", null, 3],
+        ["מַתְּנַת שְׁכִיב מְרַע", "matnat chkhiv méraʿ", "batra", ["don d’un moribond"], "נתן", "araméen", "Le don que fait celui qui se croit mourant : le Talmud dit qu’il vaut sans les formalités qu’exige un don ordinaire (Bava Batra, chapitre 9).", "", null, 3]
     ];
 
     var ABBREVIATIONS = [

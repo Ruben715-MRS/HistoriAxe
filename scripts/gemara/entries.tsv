@@ -156,8 +156,8 @@
 פָּסַק	pasaq	verbe	il a tranché; il a décidé	פסק	hébreu	פוסק פסקינן		2	Le verbe de la décision de la loi : celui qui « tranche » la halakha.
 קִבֵּל	qibél	verbe	il a reçu; il a accepté	קבל	hébreu	קבלו מקבל	קבל	2	Il reçoit un enseignement (la tradition) ou accepte une obligation.
 זְבַן	zevan	verbe	il a acheté; il a vendu	זבן	araméen	זבין זבני זבנא		1	Le verbe araméen du commerce : le sens (acheter ou vendre) dépend du récit.
-מָכַר	makhar	verbe	il a vendu	מכר	hébreu	מוכר מכרו	מכר	1	Le « vendre » de l’hébreu : « הַמּוֹכֵר » (le vendeur).
-לָקַח	laqaḥ	verbe	il a pris; il a acheté	לקח	hébreu	לוקח לקחו	לקח	1	Dans les lois du commerce : « הַלּוֹקֵחַ » (l’acheteur).
+מָכַר	makhar	verbe	il a vendu	מכר	hébreu	מכרו	מכר	1	Le « vendre » de l’hébreu : « הַמּוֹכֵר » (le vendeur).
+לָקַח	laqaḥ	verbe	il a pris; il a acheté	לקח	hébreu	לקחו	לקח	1	Dans les lois du commerce : « הַלּוֹקֵחַ » (l’acheteur).
 שִׁלֵּם	chilém	verbe	il a payé; il a remboursé	שלם	hébreu	משלם שילם	שלם	2	Il paie ce qu’il doit : « מְשַׁלֵּם » (il doit payer).
 הֲדַר	hadar	verbe	il est revenu; il a changé d’avis	הדר	araméen	הדרי הדרינן		1	Dans « הָדַר בֵּיהּ » : il est revenu sur son avis.
 חָזַר	ḥazar	verbe	il est revenu; il a répété	חזר	hébreu	חוזר חזרו		2	Le « revenir » de l’hébreu : on dit aussi « חָזַר בּוֹ » pour changer d’avis.
@@ -339,7 +339,7 @@
 אֲפִיָּה	afiya	chabbat	cuisson au four; fournée	אפה	hébreu			3	La cuisson du pain ou de la pâte au four.
 תַּבְשִׁיל	tavchil	chabbat	plat cuit	בשל	hébreu	תבשילין		3	Un plat cuit ; l’« érouv des plats » permet de préparer le chabbat un jour de fête.
 מֻקְצֶה	mouqtsé	chabbat	ce qui est mis de côté (qu’on ne manipule pas)	קצה	hébreu	מוקצה מוקצים		3	Ce qui n’est pas destiné à servir le chabbat et qu’on ne déplace pas : les maîtres discutent ce que couvre cette règle.
-טִלְטוּל	tiltoul	chabbat	déplacement (d’un objet)	-	hébreu	מטלטלין		3	Déplacer un objet à l’intérieur d’un domaine, sans le sortir : interdit par les Sages pour certains objets.
+טִלְטוּל	tiltoul	chabbat	déplacement (d’un objet)	-	hébreu			3	Déplacer un objet à l’intérieur d’un domaine, sans le sortir : interdit par les Sages pour certains objets.
 שְׁבוּת	chevout	chabbat	interdit rabbinique; repos	שבת	hébreu	שבותים		3	Un acte que les Sages ont interdit le chabbat, par précaution, bien qu’il ne fasse pas partie des trente-neuf. Même racine que « chabbat ».
 שׁוֹגֵג	chogueg	chabbat	involontaire; par erreur	-	hébreu	שגגה		3	Celui qui transgresse sans le savoir : il est en général tenu d’un sacrifice, alors que le délibéré (מֵזִיד) encourt une peine plus lourde.
 מֵזִיד	mézid	chabbat	volontaire; délibéré	-	hébreu	זדון		3	Celui qui transgresse en connaissance de cause, par opposition à שׁוֹגֵג.
@@ -510,3 +510,39 @@
 מָשִׁיחַ	machiaḥ	sanhedrin	Messie; oint	משח	hébreu	משיחו	משיח	2	L’oint, le roi qui doit venir : le chapitre 10 de Sanhédrin, dans la Guémara, parle longuement des temps messianiques (Sanhédrin 97-99).
 חֶבְלֵי מָשִׁיחַ	ḥevlé machiaḥ	sanhedrin	les douleurs (de l’enfantement) du Messie	-	hébreu			3	Les épreuves qui précèderaient la venue du Messie, selon la Guémara (Sanhédrin 98b).
 גְּאֻלָּה	gueoula	sanhedrin	rédemption; délivrance	גאל	hébreu	גאולה גואל	גאלה	2	La délivrance de l’exil : le Talmud en discute les temps et les signes dans le chapitre 10 de Sanhédrin.
+שֻׁתָּפוּת	choutafout	batra	association; copropriété	שתף	hébreu	שותפות שותפין		3	Posséder ou exploiter un bien à plusieurs : le traité s’ouvre sur des associés qui veulent séparer leur cour par une cloison (Bava Batra 1:1).
+שׁוּתָּף	choutaf	batra	associé; copropriétaire	שתף	hébreu	שותפים		3	Celui qui partage un bien ou une affaire avec un autre.
+חֲלוּקָה	ḥalouqa	batra	partage (d’un bien commun)	חלק	hébreu	חולקין		3	Le partage d’un bien que plusieurs possèdent : la Michna dit à quelles conditions on peut y obliger un associé (Bava Batra, chapitre 1).
+הֶיזֵּק רְאִיָּה	hézék réiya	batra	dommage de vue (être vu chez soi)	-	hébreu			3	Le dommage qu’on subit quand un voisin peut voir dans sa cour : le Talmud dit que la vue est un dommage et discute ce qu’il faut faire (Bava Batra 2b).
+נְכָסִים	nékhassim	batra	biens; patrimoine	נכס	hébreu	נכסי		3	L’ensemble de ce que quelqu’un possède, meubles et immeubles.
+קַרְקַע	qarqaʿ	batra	terre; bien-fonds; immeuble	-	hébreu	קרקעות		3	Les biens immobiliers, que la loi distingue des biens meubles pour la vente, la garantie et la possession.
+מִטַּלְטְלִין	mitaltlin	batra	biens meubles; objets mobiles	-	araméen			3	Ce qu’on peut déplacer, par opposition à la terre.
+בַּיִת	bayit	batra	maison; foyer	-	hébreu	בתים	בית	2	La maison ; la Michna dit ce que la vente d’une maison comprend (Bava Batra, chapitre 4 et 6).
+עֲלִיָּה	ʿaliya	batra	étage; chambre haute	-	hébreu	עליות	עליה	3	La chambre au-dessus d’une maison : la Michna dit si la vente de la maison comprend l’étage (Bava Batra, chapitre 6).
+סְפִינָה	sfina	batra	navire; bateau	-	hébreu	ספינות		3	La vente d’un navire fait l’objet d’une Michna : on dit ce qu’elle comprend (Bava Batra, chapitre 5).
+שָׁלֹשׁ שָׁנִים	chalosh chanim	batra	trois ans (de possession)	-	hébreu			3	Celui qui occupe un bien trois ans de suite sans protestation en est présumé propriétaire (Bava Batra 3:1).
+מְחָאָה	mḥaa	batra	protestation	מחה	hébreu	מוחה		3	Celui qui proteste devant témoins empêche que la possession fasse présumer la propriété (Bava Batra, chapitre 3).
+מְכִירָה	mkhira	batra	vente	מכר	hébreu	מכירת		3	Le fait de vendre : le traité énumère ce qu’une vente comprend et ne comprend pas.
+מוֹכֵר	mokhér	batra	vendeur	מכר	hébreu			3	Celui qui vend ; la Michna dit ce qu’il garde et ce qu’il transmet.
+לוֹקֵחַ	loqéaḥ	batra	acheteur	לקח	hébreu			3	Celui qui achète.
+מִדָּה	mida	batra	mesure; dimension; qualité	מדד	hébreu	מדות מידה	מדה	2	Les fausses mesures sont interdites (Lévitique 19:35-36 ; Bava Batra, chapitre 5). Le mot veut aussi dire « qualité », « trait de caractère ».
+מִשְׁקָל	michqal	batra	poids; pesée	שקל	hébreu	משקלות	משקל	3	Les poids dont on se sert pour peser ; on doit les vérifier (Bava Batra, chapitre 5).
+מֹאזְנַיִם	moznayim	batra	balance	-	hébreu	מאזני		3	La balance : « מֹאזְנֵי צֶדֶק » (balances justes, Lévitique 19:36).
+אֵיפָה	éifa	batra	épha (mesure de volume)	-	hébreu		איפה	3	Une mesure de capacité pour les grains, de plusieurs dizaines de litres selon les avis : « אֵיפַת צֶדֶק » (Lévitique 19:36).
+חוֹב	ḥov	batra	dette; ce qu’on doit	חוב	hébreu	חובות		3	La somme qu’on doit : le débiteur doit la payer, de ses biens si besoin.
+בַּעַל חוֹב	baʿal ḥov	batra	créancier	חוב	hébreu	בעלי		3	Celui à qui l’on doit de l’argent : il peut se faire payer sur les biens du débiteur.
+שְׁטַר חוֹב	chtar ḥov	batra	reconnaissance de dette	חוב	hébreu			3	L’acte écrit qui prouve une dette ; le chapitre 10 de Bava Batra traite des actes.
+שׁוֹבֵר	chovér	batra	quittance; reçu	-	hébreu			3	L’écrit par lequel le créancier reconnaît qu’il a été payé.
+שִׁעְבּוּד	chiʿboud	batra	hypothèque; lien sur les biens	-	hébreu	משועבד		3	Le droit du créancier sur les biens du débiteur : un bien déjà engagé ne peut pas être vendu comme s’il était libre.
+אַחֲרָיוּת	aḥarayout	batra	garantie; responsabilité (des biens)	-	hébreu			3	La garantie par laquelle les biens répondent d’une dette ou d’une vente.
+תַּשְׁלוּמִין	tachloumin	batra	paiement; réparation	שלם	hébreu			3	Ce que l’on paie pour réparer un tort ou régler une dette.
+יְרוּשָׁה	yéroucha	batra	héritage; succession	ירש	hébreu	ירושת		2	Ce qui passe aux héritiers à la mort de quelqu’un : le chapitre 8 de Bava Batra en règle l’ordre.
+נַחֲלָה	naḥala	batra	héritage; patrimoine; part	נחל	hébreu	נחלות	נחלה	2	Le patrimoine qu’on reçoit : « סֵדֶר נַחֲלוֹת » est l’ordre des héritiers (Nombres 27:8-11 ; Bava Batra, chapitre 8).
+יוֹרֵשׁ	yorésh	batra	héritier	ירש	hébreu	יורשים	ירש	3	Celui qui reçoit l’héritage : les fils d’abord, puis les filles, puis les frères du défunt (Nombres 27:8-11 ; Bava Batra, chapitre 8).
+מוֹרִישׁ	morich	batra	celui qui laisse en héritage (le défunt)	ירש	hébreu	מורישין		3	Le défunt dont on hérite.
+בְּכוֹר	bkhor	batra	premier-né; aîné	-	hébreu	בכורה בכורים	בכור	2	Le fils aîné reçoit une part double de l’héritage de son père (Deutéronome 21:17 ; Bava Batra, chapitre 8).
+פִּי שְׁנַיִם	pi chnayim	batra	part double	-	hébreu			3	La part de l’aîné dans l’héritage de son père : deux parts, quand les autres n’en reçoivent qu’une (Deutéronome 21:17).
+צַוָּאָה	tsavaa	batra	testament; dernières volontés	צוה	hébreu	צוואה מצווה		3	L’acte par lequel on dispose de ses biens avant de mourir. La Michna dit ce qu’on peut changer à l’ordre de l’héritage, et ce qu’on ne peut pas, car la Torah l’a fixé (Bava Batra, chapitre 8).
+מַתָּנָה	matana	batra	don; cadeau	נתן	hébreu	מתנות	מתנה	2	Ce qu’on donne sans rien recevoir en retour : la Michna distingue le don qu’on fait de son vivant de celui qu’on fait en vue de sa mort (Bava Batra, chapitre 9).
+שְׁכִיב מְרַע	chkhiv méraʿ	batra	moribond; celui qui est alité par la maladie	-	araméen			3	Celui dont la maladie est grave : ses dispositions sont traitées avec plus de souplesse que celles d’un homme en bonne santé (Bava Batra, chapitre 9).
+מַתְּנַת שְׁכִיב מְרַע	matnat chkhiv méraʿ	batra	don d’un moribond	נתן	araméen			3	Le don que fait celui qui se croit mourant : le Talmud dit qu’il vaut sans les formalités qu’exige un don ordinaire (Bava Batra, chapitre 9).
