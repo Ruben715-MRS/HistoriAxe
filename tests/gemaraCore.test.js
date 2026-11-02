@@ -1,0 +1,155 @@
+// Dictionnaire français – araméen, Guémara (js/gemaraData.js, js/gemaraCore.js) : intégrité des données, recherche dans les deux sens,
+// filtres, et accord entre la source (scripts/gemara/entries.tsv), les données générées, l'écran et le service worker.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const G = require('../js/gemaraCore.js');
+const L = require('../js/lexiconCore.js');
+
+const root = path.join(__dirname, '..');
+const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+const he = (r) => r.results.map(e => e.he);
+const firstHe = (q) => { const r = G.search(q).results[0]; return r && r.he; };
+const byKey = (k) => G.ENTRIES.find(e => e.key === L.normalizeHebrew(k));
+
+test('les données : chaque mot est complet et cohérent', () => {
+    assert.ok(G.ENTRIES.length >= 30, 'effectif : ' + G.ENTRIES.length);
+    const seen = new Set();
+    G.ENTRIES.forEach(e => {
+        assert.ok(e.he !== e.key, e.he + ' : le mot doit être vocalisé');
+        assert.ok(!seen.has(e.he), 'doublon : ' + e.he);
+        seen.add(e.he);
+        assert.match(e.tr, /^[a-zéïḥʿ' -]+$/, e.he + ' : transcription « ' + e.tr + ' »');
+        assert.ok(G.CATEGORIES.includes(e.cat), e.he + ' : catégorie ' + e.cat);
+        assert.ok(e.fr.length >= 1 && e.fr.every(f => f.length > 0), e.he);
+        assert.ok(['araméen', 'hébreu', 'commun'].includes(e.origin), e.he + ' : origine');
+        assert.ok(G.TIERS.includes(e.tier), e.he + ' : palier');
+        if (e.root) assert.match(e.root, /^[א-ת]{3}$/, e.he + ' : racine');
+        e.forms.forEach(f => assert.match(f, /^[א-ת]+$/, e.he + ' : forme « ' + f + ' »'));
+    });
+});
+
+test('les données : les mots-clés de la Guémara y sont, avec la bonne traduction principale', () => {
+    const expected = { 'מאי': 'quoi ?', 'מנלן': 'd’où le savons-nous ?', 'קשיא': 'c’est difficile', 'תיקו': 'que cela reste (sans réponse)',
+        'תיובתא': 'réfutation', 'פשיטא': 'c’est évident', 'אמר': 'dire', 'הכא': 'ici', 'התם': 'là-bas', 'סברא': 'raisonnement', 'חייב': 'tenu', 'פטור': 'exempt' };
+    Object.keys(expected).forEach(k => {
+        const e = byKey(k);
+        assert.ok(e, k + ' absent');
+        assert.equal(e.fr[0], expected[k], k);
+    });
+});
+
+test('les liens vers le dictionnaire hébreu ne sont jamais morts', () => {
+    const linked = G.ENTRIES.filter(e => e.heb);
+    assert.ok(linked.length >= 5);
+    linked.forEach(e => {
+        const key = L.normalizeHebrew(e.heb);
+        assert.ok(L.ENTRIES.some(x => x.key === key), e.he + ' : « ' + e.heb + ' » n’est pas dans le dictionnaire hébreu');
+    });
+});
+
+test('recherche en araméen : avec ou sans voyelles, lettres finales comprises', () => {
+    assert.equal(firstHe('מאי'), 'מַאי');
+    assert.equal(firstHe('מַאי'), 'מַאי');
+    assert.equal(firstHe('מאן'), 'מַאן');
+    assert.equal(firstHe('תיקו'), 'תֵּיקוּ');
+    assert.equal(firstHe('הכא'), 'הָכָא');
+});
+
+test('recherche en araméen : un mot exact passe avant un début de mot', () => {
+    const r = G.search('מאי');
+    assert.equal(r.results[0].he, 'מַאי');
+    assert.ok(he(r).includes('מַאי טַעְמָא') && he(r).includes('מַאי שְׁנָא'), 'les expressions qui commencent par מאי suivent');
+});
+
+test('recherche en araméen : une expression se trouve par un de ses mots', () => {
+    assert.ok(he(G.search('טעמא')).includes('מַאי טַעְמָא'));
+    assert.ok(he(G.search('רבנן')).includes('תָּנוּ רַבָּנַן'));
+    assert.equal(firstHe('רבנן'), 'רַבָּנַן', 'le mot lui-même passe avant les expressions qui le contiennent');
+    assert.equal(firstHe('מאי טעמא'), 'מַאי טַעְמָא', 'une expression entière, espaces compris');
+});
+
+test('recherche en araméen : les préfixes, dont le ד, sont retirés quand le mot tel quel ne donne rien', () => {
+    assert.equal(firstHe('דהכא'), 'הָכָא');
+    assert.equal(firstHe('והתם'), 'הָתָם');
+    assert.equal(firstHe('דליכא'), 'לֵיכָּא');
+    assert.equal(firstHe('ואמר'), 'אָמַר', 'ו + une forme');
+    // Un mot dont l'écriture commence comme un préfixe n'est pas coupé quand il existe tel quel.
+    assert.equal(firstHe('מתניתין'), 'מַתְנִיתִין');
+    assert.equal(firstHe('אדרבה'), 'אַדְּרַבָּה');
+});
+
+test('recherche en araméen : les formes écrites du texte mènent au mot', () => {
+    const r = G.search('אמרינן');
+    assert.equal(r.kind, 'aramaic');
+    assert.equal(r.results[0].he, 'אָמַר');
+    assert.ok(r.formHits.length >= 1, 'trouvé par sa forme');
+    assert.equal(firstHe('אימא'), 'אָמַר');
+    assert.equal(firstHe('לית'), 'לֵיכָּא');
+});
+
+test('recherche par racine : toute la famille, dans l\'ordre du dictionnaire', () => {
+    const r = G.search('סבר');
+    assert.equal(r.kind, 'root');
+    assert.deepEqual(r.family.map(e => e.he), ['קָסָבַר', 'סְבָרָא']);
+    assert.deepEqual(G.search('תנה').family.map(e => e.he).sort(), ['תַּנְיָא', 'תָּנוּ רַבָּנַן', 'מַתְנִיתִין'].sort());
+    assert.deepEqual(G.family('סְבַר').map(e => e.he), ['קָסָבַר', 'סְבָרָא'], 'la racine peut être vocalisée');
+});
+
+test('recherche en français : sans accents ni majuscules, du plus exact au plus lointain', () => {
+    assert.equal(firstHe('pourquoi'), 'אֲמַאי');
+    assert.equal(firstHe('POURQUOI'), 'אֲמַאי');
+    assert.equal(firstHe('evident'), 'פְּשִׁיטָא');
+    assert.ok(he(G.search('raison')).includes('מַאי טַעְמָא'), 'dans une traduction');
+    assert.equal(firstHe('rais'), 'סְבָרָא', 'un début de traduction');
+    assert.equal(G.search('xyzzy').results.length, 0);
+    assert.equal(G.search('   ').kind, 'all');
+    assert.equal(G.search('').results.length, G.ENTRIES.length);
+});
+
+test('les filtres : palier et catégorie se combinent', () => {
+    const all = G.ENTRIES;
+    const tier1 = G.filter(all, { tier: 1 });
+    assert.ok(tier1.length > 0 && tier1.length < all.length);
+    assert.ok(tier1.every(e => e.tier === 1));
+    const q1 = G.filter(all, { tier: 1, cat: 'question' });
+    assert.ok(q1.length > 0 && q1.every(e => e.tier === 1 && e.cat === 'question'));
+    assert.equal(G.filter(all, { tier: 'all', cat: 'all' }).length, all.length);
+    assert.equal(G.filter(all).length, all.length);
+    assert.equal(G.filter(all, { tier: 3 }).length, 0, 'le palier spécialisé est vide pour l\'instant');
+});
+
+test('les catégories : chacune est utilisée, et le total y est', () => {
+    const stats = G.categoryStats();
+    assert.deepEqual(stats.map(s => s.cat), G.CATEGORIES);
+    stats.forEach(s => assert.ok(s.count > 0, s.cat + ' est vide'));
+    assert.equal(stats.reduce((n, s) => n + s.count, 0), G.ENTRIES.length);
+});
+
+test('la source, les données générées, l\'écran et le service worker sont d\'accord', () => {
+    const rows = read('scripts/gemara/entries.tsv').split('\n').filter(l => l.trim() && !l.startsWith('#'));
+    assert.equal(rows.length, G.ENTRIES.length, 'entries.tsv et js/gemaraData.js : régénérer avec scripts/gemara/build.py');
+    rows.forEach((row, i) => assert.equal(row.split('\t')[0], G.ENTRIES[i].he, 'ligne ' + (i + 1)));
+    const sw = read('sw.js');
+    ['js/gemaraData.js', 'js/gemaraCore.js', 'js/app/gemara.js'].forEach(f => assert.ok(sw.includes("'./" + f + "'"), f + ' absent de sw.js'));
+    const html = read('index.html');
+    const at = (s) => html.indexOf(s);
+    assert.ok(at('js/lexiconCore.js') < at('js/gemaraCore.js') && at('js/gemaraData.js') < at('js/gemaraCore.js') && at('js/gemaraCore.js') < at('js/app/gemara.js'), 'ordre des scripts');
+    assert.ok(html.includes('id="screen-tool-gemara"') && html.includes("openTool('gemara', 'screen-tools')"));
+    const tools = read('js/app/tools.js');
+    assert.ok(tools.includes("gemara: 'screen-tool-gemara'") && tools.includes('gemara: toolGemaraInit'));
+});
+
+test('les textes de l\'écran existent tous dans ui/fr.json', () => {
+    const ui = JSON.parse(read('ui/fr.json')).tools;
+    const used = new Set();
+    for (const f of ['index.html', 'js/app/gemara.js']) {
+        for (const m of read(f).matchAll(/(?:data-i18n(?:-attr)?="(?:[a-z-]+:)?tools\.|t\('tools\.)(gemara_[a-zéè_0-9]+)/g)) { if (!m[1].endsWith('_')) used.add(m[1]); }
+    }
+    G.CATEGORIES.forEach(c => used.add('gemara_cat_' + c));
+    G.ENTRIES.forEach(e => used.add('gemara_origin_' + e.origin));
+    [1, 2, 3].forEach(n => { used.add('gemara_tier_' + n); used.add('gemara_badge_' + n); });
+    assert.ok(used.size > 20);
+    used.forEach(k => assert.ok(typeof ui[k] === 'string' && ui[k].length > 0, 'tools.' + k + ' manque dans ui/fr.json'));
+});
