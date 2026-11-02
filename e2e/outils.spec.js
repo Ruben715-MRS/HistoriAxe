@@ -516,6 +516,16 @@ test('généalogie biblique : un arbre, hommes en bleu et femmes en rose, bascul
     await page.locator('.gen-actions .btn', { hasText: 'Tout déplier' }).click();
     await expect(page.locator('#gen-stage .gen-card')).toHaveCount(await page.evaluate(() => Object.keys(GenealogyCore.layout({}, () => 40).nodes).length));
     await expect(page.locator('#gen-stage .gen-card[data-id="josue"] .gen-name')).toHaveText('Josué');
+    // À la souris, glisser (bouton maintenu) fait défiler l'arbre sans replier ni déplier une branche.
+    const genBox = await page.locator('#gen-view').boundingBox();
+    const genCards = await page.locator('#gen-stage .gen-card').count();
+    const genPos0 = await page.locator('#gen-view').evaluate(el => el.scrollLeft + el.scrollTop);
+    await page.mouse.move(genBox.x + genBox.width - 60, genBox.y + genBox.height - 60);
+    await page.mouse.down();
+    await page.mouse.move(genBox.x + genBox.width - 200, genBox.y + genBox.height - 200, { steps: 6 });
+    await page.mouse.up();
+    expect(await page.locator('#gen-view').evaluate(el => el.scrollLeft + el.scrollTop)).toBeGreaterThan(genPos0 + 50);
+    await expect(page.locator('#gen-stage .gen-card')).toHaveCount(genCards);
     // Sur téléphone en portrait, l'arbre s'ouvre à l'horizontale (on lit de gauche à droite).
     await expect(page.locator('#gen-stage.is-vertical')).toHaveCount(0);
     await page.locator('#gen-dir').click();
