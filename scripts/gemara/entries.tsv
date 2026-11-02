@@ -162,7 +162,7 @@
 הֲדַר	hadar	verbe	il est revenu; il a changé d’avis	הדר	araméen	הדרי הדרינן		1	Dans « הָדַר בֵּיהּ » : il est revenu sur son avis.
 חָזַר	ḥazar	verbe	il est revenu; il a répété	חזר	hébreu	חוזר חזרו		2	Le « revenir » de l’hébreu : on dit aussi « חָזַר בּוֹ » pour changer d’avis.
 נְפַל	nefal	verbe	il est tombé	נפל	araméen	נפיל נפלי נפלו	נפל	2	Tomber : une chose qui tombe dans une fosse, une maison qui s’écroule.
-מֵת	mét	verbe	il est mort; mort	מות	commun	מתים מיתה	מת	1	Le mot est identique en hébreu et en araméen.
+מֵת	mét	verbe	il est mort; mort	מות	commun	מתים	מת	1	Le mot est identique en hébreu et en araméen.
 קְטַל	qetal	verbe	il a tué	קטל	araméen	קטיל קטלי		2	Dans les récits et les lois sur le meurtre.
 נְסַב	nesav	verbe	il a pris; il a épousé	נסב	araméen	נסיב נסבי		2	Dans « נְסִיבָא לֵיהּ » : il l’a épousée.
 סָלֵיק	saliq	verbe	il monte; il remonte	סלק	araméen	סלקי		2	Monter à Jérusalem, en Terre d’Israël, ou remonter d’un raisonnement à une conclusion.
@@ -468,3 +468,45 @@
 אוֹחֵז	oḥéz	metsia	il tient; il saisit	אחז	hébreu	אוחזין	אחז	3	Celui qui tient l’objet en main : c’est de ce fait que part la discussion sur le propriétaire (Bava Metsia 1:1).
 יַחֲלוֹקוּ	yaḥaloqou	metsia	ils partageront	חלק	hébreu			3	La solution de la première Michna : chacun jure et ils se partagent le manteau (Bava Metsia 1:1).
 מִנְהַג הַמְּדִינָה	minhag hamédina	metsia	la coutume du lieu	-	hébreu			3	Quand rien n’est précisé, on suit l’usage local : « הַכֹּל כְּמִנְהַג הַמְּדִינָה » (Bava Metsia 7:1).
+סַנְהֶדְרִין	sanhédrin	sanhedrin	Sanhédrin; assemblée de juges	-	hébreu	סנהדרי		2	Du grec « synédrion » (assemblée). Le grand Sanhédrin siégeait au Temple avec soixante et onze juges (Sanhédrin 1:5).
+בֵּית דִּין	bét din	sanhedrin	tribunal; cour de justice	דין	hébreu	בתי דינין		2	Le tribunal rabbinique : trois juges pour les affaires d’argent (Sanhédrin 1:1), vingt-trois pour les affaires capitales (1:4).
+סַנְהֶדְרִין גְּדוֹלָה	sanhédrin gdola	sanhedrin	le grand Sanhédrin (soixante et onze juges)	-	hébreu			3	La cour suprême, de soixante et onze juges (Sanhédrin 1:5), qui siégeait dans la salle de la Pierre Taillée, au Temple.
+בֵּית דִּין שֶׁל עֶשְׂרִים וּשְׁלֹשָׁה	bét din chél ʿesrim ouchlocha	sanhedrin	tribunal de vingt-trois juges	-	hébreu			3	Le tribunal qui juge les affaires capitales (Sanhédrin 1:4) ; on l’appelle aussi « petit Sanhédrin ».
+דִּינֵי מָמוֹנוֹת	diné mamonot	sanhedrin	affaires d’argent; droit civil	-	hébreu			3	Les litiges d’argent : trois juges suffisent (Sanhédrin 1:1), et la majorité d’une voix décide, pour l’acquittement comme pour la condamnation (4:1).
+דִּינֵי נְפָשׁוֹת	diné nefachot	sanhedrin	affaires capitales; procès où une vie est en jeu	-	hébreu			3	Il faut vingt-trois juges ; pour acquitter, la majorité d’une voix suffit, mais pour condamner il en faut deux de plus (Sanhédrin 4:1).
+נָשִׂיא	nassi	sanhedrin	président; prince	נשא	hébreu	נשיאים	נשיא	3	Le président de l’assemblée des Sages ; Rabbi Yehouda HaNasi (« le Prince ») en porte le titre.
+שׁוֹפֵט	chofét	sanhedrin	juge	שפט	hébreu	שופטים	שפט	3	Le juge, dans la Torah : « שֹׁפְטִים וְשֹׁטְרִים » (juges et agents, Deutéronome 16:18).
+שׁוֹטֵר	chotér	sanhedrin	agent de justice; officier	-	hébreu	שוטרים		3	Celui qui fait appliquer la décision du juge, avec le juge dans la Torah (Deutéronome 16:18).
+מִשְׁפָּט	michpat	sanhedrin	jugement; droit; procès	שפט	hébreu	משפטים	משפט	2	Le jugement rendu, et plus largement le droit.
+צֶדֶק	tsédék	sanhedrin	justice; équité	צדק	hébreu		צדק	2	« צֶדֶק צֶדֶק תִּרְדֹּף » (Deutéronome 16:20) : la justice, que le Talmud commente à propos du choix d’un bon tribunal.
+צַדִּיק	tsadiq	sanhedrin	juste; innocent	צדק	hébreu	צדיקים	צדיק	2	Le juste, par opposition à רָשָׁע ; aussi celui que le tribunal acquitte.
+רָשָׁע	rachaʿ	sanhedrin	méchant; coupable	רשע	hébreu	רשעים	רשע	2	Celui qui est dans son tort, ou que le tribunal condamne.
+פְּסַק דִּין	psaq din	sanhedrin	jugement; sentence	פסק	hébreu			3	La décision que le tribunal rend à la fin du procès.
+גְּמַר דִּין	gmar din	sanhedrin	verdict; fin du procès	גמר	hébreu	נגמר		3	Le moment où le jugement est prononcé : la Michna décrit ce qui suit, pour un condamné à mort (Sanhédrin 6:1).
+דְּרִישָׁה וַחֲקִירָה	dricha vaḥaqira	sanhedrin	enquête et interrogatoire	-	hébreu			3	« וְדָרַשְׁתָּ וְחָקַרְתָּ וְשָׁאַלְתָּ הֵיטֵב » (Deutéronome 13:15) : le tribunal enquête et interroge les témoins avec soin, surtout dans les affaires capitales (Sanhédrin 5:1).
+חֲקִירָה	ḥaqira	sanhedrin	interrogatoire; question posée aux témoins	חקר	hébreu	חקירות		3	Dans les affaires capitales, la Michna énumère sept questions que l’on pose aux témoins : à quelle semaine, quelle année, quel mois, quel jour, quelle heure, quel lieu… (Sanhédrin 5:1).
+זָכוּת	zakhout	sanhedrin	mérite; argument en faveur (de l’accusé)	זכה	hébreu	זכאי		3	Dans une affaire capitale, on commence par plaider en faveur de l’accusé (Sanhédrin 4:1).
+חוֹבָה	ḥova	sanhedrin	dette; obligation; culpabilité	חוב	hébreu	חיוב		3	L’argument qui charge l’accusé, par opposition à זָכוּת. Même racine que « חַיָּיב » (tenu).
+וִדּוּי	vidouy	sanhedrin	confession; aveu	ידה	hébreu	וידוי התוודה		3	Le condamné à mort confesse ses fautes avant l’exécution, en disant que sa mort expie toutes ses fautes (Sanhédrin 6:2).
+עֵדִים זוֹמְמִין	édim zomemin	sanhedrin	témoins convaincus de faux	-	hébreu			3	Des témoins dont d’autres prouvent qu’ils étaient ailleurs : ils subissent la peine qu’ils voulaient faire subir à l’accusé (Deutéronome 19:16-19).
+אֲנַן סָהֲדֵי	anan sahadé	sanhedrin	nous sommes témoins (c’est évident pour nous)	-	araméen			2	Un argument qui revient dans toute la Guémara : « nous le savons, nous en sommes témoins », sans qu’il faille de preuve.
+מִיתָה	mita	sanhedrin	mort; peine de mort	מות	hébreu	מיתות		2	La peine capitale : la Michna en énumère quatre (Sanhédrin 7:1).
+חַיָּיב מִיתָה	ḥayav mita	sanhedrin	passible de mort	מות	hébreu			3	Celui que la Torah condamne à la peine capitale pour sa faute.
+אַרְבַּע מִיתוֹת בֵּית דִּין	arbaʿ mitot bét din	sanhedrin	les quatre peines capitales du tribunal	-	hébreu			3	Lapidation, crémation, décapitation et étranglement (Sanhédrin 7:1).
+שְׂרֵפָה	sréfa	sanhedrin	crémation; peine du feu	שרף	hébreu	שריפה שרף		3	La deuxième peine : on verse du plomb fondu dans la gorge du condamné (Sanhédrin 7:2).
+הֶרֶג	hérég	sanhedrin	décapitation; mise à mort par l’épée	הרג	hébreu	הרוג נהרג		3	La troisième peine : on tranche la tête à l’épée (Sanhédrin 7:3).
+חֶנֶק	ḥénék	sanhedrin	étranglement	חנק	hébreu	נחנק		3	La quatrième peine : on serre le cou du condamné avec un linge (Sanhédrin 7:3).
+רוֹצֵחַ	rotséaḥ	sanhedrin	meurtrier; assassin	רצח	hébreu	רצח	רצח	3	Celui qui tue volontairement : il n’est exécuté que si des témoins l’ont vu et averti avant l’acte.
+מְגַדֵּף	mgadéf	sanhedrin	blasphémateur	גדף	hébreu	גידוף		3	Le blasphémateur n’est condamné que s’il prononce le Nom divin lui-même (Sanhédrin 7:5).
+מֵסִית	mésit	sanhedrin	séducteur (qui incite à l’idolâtrie)	-	hébreu	מדיח		3	Celui qui pousse quelqu’un à servir des idoles (Deutéronome 13:7-12 ; Sanhédrin 7:10).
+נָבִיא שֶׁקֶר	navi chéqér	sanhedrin	faux prophète	-	hébreu			3	Celui qui parle au nom de Dieu sans en avoir reçu l’ordre : la Torah le condamne à mort (Deutéronome 18:20 ; Sanhédrin 11:5).
+בֵּן סוֹרֵר וּמוֹרֶה	bén soréh oumoréh	sanhedrin	le fils rebelle et révolté	-	hébreu			3	Le cas du fils que ses parents amènent devant le tribunal (Deutéronome 21:18-21 ; Sanhédrin 8:1). Selon Rabbi Chimon, ce cas n’a jamais existé (Sanhédrin 71a).
+עִיר הַנִּדַּחַת	ʿir hanidaḥat	sanhedrin	la ville séduite (idolâtre)	-	hébreu			3	La ville où la majorité des habitants a été entraînée à l’idolâtrie (Deutéronome 13:13-19) ; le Talmud limite fortement son application (Sanhédrin 10:4-6).
+נֶפֶשׁ	néfech	sanhedrin	âme; vie; personne	-	hébreu	נפשות	נפש	2	Dans les affaires capitales, « נְפָשׁוֹת » désigne les vies. Selon la Michna, détruire une seule vie, c’est détruire un monde entier (Sanhédrin 4:5).
+אָדָם	adam	sanhedrin	homme; être humain	-	hébreu		אדם	2	Selon la Michna, l’homme fut créé seul pour que nul ne dise « mon père est plus grand que le tien » (Sanhédrin 4:5).
+עוֹלָם הַזֶּה	ʿolam hazé	sanhedrin	ce monde; le monde présent	-	hébreu			2	Le monde où l’on vit, par opposition à « הָעוֹלָם הַבָּא ».
+עוֹלָם הַבָּא	ʿolam habaʿ	sanhedrin	le monde à venir	-	hébreu			2	Le monde qui suit celui-ci : « כָּל יִשְׂרָאֵל יֵשׁ לָהֶם חֵלֶק לָעוֹלָם הַבָּא » (tout Israël a une part au monde à venir), ouvre le chapitre 10 (Sanhédrin 10:1).
+תְּחִיַּית הַמֵּתִים	tḥiyat hamétim	sanhedrin	la résurrection des morts	חיה	hébreu			2	La Michna met hors du monde à venir celui qui nie que la résurrection soit enseignée par la Torah (Sanhédrin 10:1).
+מָשִׁיחַ	machiaḥ	sanhedrin	Messie; oint	משח	hébreu	משיחו	משיח	2	L’oint, le roi qui doit venir : le chapitre 10 de Sanhédrin, dans la Guémara, parle longuement des temps messianiques (Sanhédrin 97-99).
+חֶבְלֵי מָשִׁיחַ	ḥevlé machiaḥ	sanhedrin	les douleurs (de l’enfantement) du Messie	-	hébreu			3	Les épreuves qui précèderaient la venue du Messie, selon la Guémara (Sanhédrin 98b).
+גְּאֻלָּה	gueoula	sanhedrin	rédemption; délivrance	גאל	hébreu	גאולה גואל	גאלה	2	La délivrance de l’exil : le Talmud en discute les temps et les signes dans le chapitre 10 de Sanhédrin.

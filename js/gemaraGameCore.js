@@ -57,7 +57,8 @@
     }
 
     // --- Les libellés de traduction -------------------------------------------------------------------------------------
-    function glossKeys(c) { return c.ref.fr.map(Lexicon.normalizeFrench); }
+    // Les traductions normalisées d'une carte, calculées une fois (la comparaison de toutes les paires de cartes les redemande des centaines de milliers de fois).
+    function glossKeys(c) { return c.glossKeys || (c.glossKeys = c.ref.fr.map(Lexicon.normalizeFrench)); }
     // Les mots-outils : une traduction faite d'eux seuls (« que », « ce », « il est ») est contenue dans trop de phrases pour compter comme un recoupement.
     var STOP = ' que qui ce cet cette ces un une il elle le la les de du des a au en et si ne pas est sont nous on quel quelle ';
     function hasContent(phrase) { return phrase.split(' ').some(function (w) { return w && STOP.indexOf(' ' + w + ' ') < 0; }); }

@@ -2,7 +2,7 @@
 // Contrôle du jeu « Mots de la Guémara » : joue chaque question possible de chaque carte (plusieurs tirages) et vérifie qu'il n'y a qu'une bonne réponse,
 // aucune proposition en double, et aucune mauvaise réponse qui recoupe la bonne (même traduction, ou une traduction qui en contient une autre).
 // À lancer après avoir ajouté des mots : `node scripts/gemara/simulate.js [tirages par question, 10 par défaut]`. Sortie 1 s'il y a un problème.
-// Les tables sont précalculées (la liste des cartes se trie une fois, pas à chaque question) : quelques secondes pour des milliers de questions.
+// Les tables sont précalculées (la liste des cartes se trie une fois, pas à chaque question) : une demi-minute pour une douzaine de milliers de questions.
 const path = require('node:path');
 const G = require(path.join(__dirname, '..', '..', 'js', 'gemaraGameCore.js'));
 

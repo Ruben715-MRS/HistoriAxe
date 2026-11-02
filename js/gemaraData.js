@@ -18,7 +18,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -183,7 +183,7 @@
         ["הֲדַר", "hadar", "verbe", ["il est revenu", "il a changé d’avis"], "הדר", "araméen", "Dans « הָדַר בֵּיהּ » : il est revenu sur son avis.", "הדרי הדרינן", null, 1],
         ["חָזַר", "ḥazar", "verbe", ["il est revenu", "il a répété"], "חזר", "hébreu", "Le « revenir » de l’hébreu : on dit aussi « חָזַר בּוֹ » pour changer d’avis.", "חוזר חזרו", null, 2],
         ["נְפַל", "nefal", "verbe", ["il est tombé"], "נפל", "araméen", "Tomber : une chose qui tombe dans une fosse, une maison qui s’écroule.", "נפיל נפלי נפלו", "נפל", 2],
-        ["מֵת", "mét", "verbe", ["il est mort", "mort"], "מות", "commun", "Le mot est identique en hébreu et en araméen.", "מתים מיתה", "מת", 1],
+        ["מֵת", "mét", "verbe", ["il est mort", "mort"], "מות", "commun", "Le mot est identique en hébreu et en araméen.", "מתים", "מת", 1],
         ["קְטַל", "qetal", "verbe", ["il a tué"], "קטל", "araméen", "Dans les récits et les lois sur le meurtre.", "קטיל קטלי", null, 2],
         ["נְסַב", "nesav", "verbe", ["il a pris", "il a épousé"], "נסב", "araméen", "Dans « נְסִיבָא לֵיהּ » : il l’a épousée.", "נסיב נסבי", null, 2],
         ["סָלֵיק", "saliq", "verbe", ["il monte", "il remonte"], "סלק", "araméen", "Monter à Jérusalem, en Terre d’Israël, ou remonter d’un raisonnement à une conclusion.", "סלקי", null, 2],
@@ -488,7 +488,49 @@
         ["שְׁנַיִם אוֹחֲזִין בְּטַלִּית", "chnayim oḥazin bétalit", "metsia", ["deux tiennent un manteau"], null, "hébreu", "Les premiers mots du traité (Bava Metsia 1:1) : deux personnes se disputent un manteau, chacune disant « il est à moi ».", "", null, 3],
         ["אוֹחֵז", "oḥéz", "metsia", ["il tient", "il saisit"], "אחז", "hébreu", "Celui qui tient l’objet en main : c’est de ce fait que part la discussion sur le propriétaire (Bava Metsia 1:1).", "אוחזין", "אחז", 3],
         ["יַחֲלוֹקוּ", "yaḥaloqou", "metsia", ["ils partageront"], "חלק", "hébreu", "La solution de la première Michna : chacun jure et ils se partagent le manteau (Bava Metsia 1:1).", "", null, 3],
-        ["מִנְהַג הַמְּדִינָה", "minhag hamédina", "metsia", ["la coutume du lieu"], null, "hébreu", "Quand rien n’est précisé, on suit l’usage local : « הַכֹּל כְּמִנְהַג הַמְּדִינָה » (Bava Metsia 7:1).", "", null, 3]
+        ["מִנְהַג הַמְּדִינָה", "minhag hamédina", "metsia", ["la coutume du lieu"], null, "hébreu", "Quand rien n’est précisé, on suit l’usage local : « הַכֹּל כְּמִנְהַג הַמְּדִינָה » (Bava Metsia 7:1).", "", null, 3],
+        ["סַנְהֶדְרִין", "sanhédrin", "sanhedrin", ["Sanhédrin", "assemblée de juges"], null, "hébreu", "Du grec « synédrion » (assemblée). Le grand Sanhédrin siégeait au Temple avec soixante et onze juges (Sanhédrin 1:5).", "סנהדרי", null, 2],
+        ["בֵּית דִּין", "bét din", "sanhedrin", ["tribunal", "cour de justice"], "דין", "hébreu", "Le tribunal rabbinique : trois juges pour les affaires d’argent (Sanhédrin 1:1), vingt-trois pour les affaires capitales (1:4).", "בתי דינין", null, 2],
+        ["סַנְהֶדְרִין גְּדוֹלָה", "sanhédrin gdola", "sanhedrin", ["le grand Sanhédrin (soixante et onze juges)"], null, "hébreu", "La cour suprême, de soixante et onze juges (Sanhédrin 1:5), qui siégeait dans la salle de la Pierre Taillée, au Temple.", "", null, 3],
+        ["בֵּית דִּין שֶׁל עֶשְׂרִים וּשְׁלֹשָׁה", "bét din chél ʿesrim ouchlocha", "sanhedrin", ["tribunal de vingt-trois juges"], null, "hébreu", "Le tribunal qui juge les affaires capitales (Sanhédrin 1:4) ; on l’appelle aussi « petit Sanhédrin ».", "", null, 3],
+        ["דִּינֵי מָמוֹנוֹת", "diné mamonot", "sanhedrin", ["affaires d’argent", "droit civil"], null, "hébreu", "Les litiges d’argent : trois juges suffisent (Sanhédrin 1:1), et la majorité d’une voix décide, pour l’acquittement comme pour la condamnation (4:1).", "", null, 3],
+        ["דִּינֵי נְפָשׁוֹת", "diné nefachot", "sanhedrin", ["affaires capitales", "procès où une vie est en jeu"], null, "hébreu", "Il faut vingt-trois juges ; pour acquitter, la majorité d’une voix suffit, mais pour condamner il en faut deux de plus (Sanhédrin 4:1).", "", null, 3],
+        ["נָשִׂיא", "nassi", "sanhedrin", ["président", "prince"], "נשא", "hébreu", "Le président de l’assemblée des Sages ; Rabbi Yehouda HaNasi (« le Prince ») en porte le titre.", "נשיאים", "נשיא", 3],
+        ["שׁוֹפֵט", "chofét", "sanhedrin", ["juge"], "שפט", "hébreu", "Le juge, dans la Torah : « שֹׁפְטִים וְשֹׁטְרִים » (juges et agents, Deutéronome 16:18).", "שופטים", "שפט", 3],
+        ["שׁוֹטֵר", "chotér", "sanhedrin", ["agent de justice", "officier"], null, "hébreu", "Celui qui fait appliquer la décision du juge, avec le juge dans la Torah (Deutéronome 16:18).", "שוטרים", null, 3],
+        ["מִשְׁפָּט", "michpat", "sanhedrin", ["jugement", "droit", "procès"], "שפט", "hébreu", "Le jugement rendu, et plus largement le droit.", "משפטים", "משפט", 2],
+        ["צֶדֶק", "tsédék", "sanhedrin", ["justice", "équité"], "צדק", "hébreu", "« צֶדֶק צֶדֶק תִּרְדֹּף » (Deutéronome 16:20) : la justice, que le Talmud commente à propos du choix d’un bon tribunal.", "", "צדק", 2],
+        ["צַדִּיק", "tsadiq", "sanhedrin", ["juste", "innocent"], "צדק", "hébreu", "Le juste, par opposition à רָשָׁע ; aussi celui que le tribunal acquitte.", "צדיקים", "צדיק", 2],
+        ["רָשָׁע", "rachaʿ", "sanhedrin", ["méchant", "coupable"], "רשע", "hébreu", "Celui qui est dans son tort, ou que le tribunal condamne.", "רשעים", "רשע", 2],
+        ["פְּסַק דִּין", "psaq din", "sanhedrin", ["jugement", "sentence"], "פסק", "hébreu", "La décision que le tribunal rend à la fin du procès.", "", null, 3],
+        ["גְּמַר דִּין", "gmar din", "sanhedrin", ["verdict", "fin du procès"], "גמר", "hébreu", "Le moment où le jugement est prononcé : la Michna décrit ce qui suit, pour un condamné à mort (Sanhédrin 6:1).", "נגמר", null, 3],
+        ["דְּרִישָׁה וַחֲקִירָה", "dricha vaḥaqira", "sanhedrin", ["enquête et interrogatoire"], null, "hébreu", "« וְדָרַשְׁתָּ וְחָקַרְתָּ וְשָׁאַלְתָּ הֵיטֵב » (Deutéronome 13:15) : le tribunal enquête et interroge les témoins avec soin, surtout dans les affaires capitales (Sanhédrin 5:1).", "", null, 3],
+        ["חֲקִירָה", "ḥaqira", "sanhedrin", ["interrogatoire", "question posée aux témoins"], "חקר", "hébreu", "Dans les affaires capitales, la Michna énumère sept questions que l’on pose aux témoins : à quelle semaine, quelle année, quel mois, quel jour, quelle heure, quel lieu… (Sanhédrin 5:1).", "חקירות", null, 3],
+        ["זָכוּת", "zakhout", "sanhedrin", ["mérite", "argument en faveur (de l’accusé)"], "זכה", "hébreu", "Dans une affaire capitale, on commence par plaider en faveur de l’accusé (Sanhédrin 4:1).", "זכאי", null, 3],
+        ["חוֹבָה", "ḥova", "sanhedrin", ["dette", "obligation", "culpabilité"], "חוב", "hébreu", "L’argument qui charge l’accusé, par opposition à זָכוּת. Même racine que « חַיָּיב » (tenu).", "חיוב", null, 3],
+        ["וִדּוּי", "vidouy", "sanhedrin", ["confession", "aveu"], "ידה", "hébreu", "Le condamné à mort confesse ses fautes avant l’exécution, en disant que sa mort expie toutes ses fautes (Sanhédrin 6:2).", "וידוי התוודה", null, 3],
+        ["עֵדִים זוֹמְמִין", "édim zomemin", "sanhedrin", ["témoins convaincus de faux"], null, "hébreu", "Des témoins dont d’autres prouvent qu’ils étaient ailleurs : ils subissent la peine qu’ils voulaient faire subir à l’accusé (Deutéronome 19:16-19).", "", null, 3],
+        ["אֲנַן סָהֲדֵי", "anan sahadé", "sanhedrin", ["nous sommes témoins (c’est évident pour nous)"], null, "araméen", "Un argument qui revient dans toute la Guémara : « nous le savons, nous en sommes témoins », sans qu’il faille de preuve.", "", null, 2],
+        ["מִיתָה", "mita", "sanhedrin", ["mort", "peine de mort"], "מות", "hébreu", "La peine capitale : la Michna en énumère quatre (Sanhédrin 7:1).", "מיתות", null, 2],
+        ["חַיָּיב מִיתָה", "ḥayav mita", "sanhedrin", ["passible de mort"], "מות", "hébreu", "Celui que la Torah condamne à la peine capitale pour sa faute.", "", null, 3],
+        ["אַרְבַּע מִיתוֹת בֵּית דִּין", "arbaʿ mitot bét din", "sanhedrin", ["les quatre peines capitales du tribunal"], null, "hébreu", "Lapidation, crémation, décapitation et étranglement (Sanhédrin 7:1).", "", null, 3],
+        ["שְׂרֵפָה", "sréfa", "sanhedrin", ["crémation", "peine du feu"], "שרף", "hébreu", "La deuxième peine : on verse du plomb fondu dans la gorge du condamné (Sanhédrin 7:2).", "שריפה שרף", null, 3],
+        ["הֶרֶג", "hérég", "sanhedrin", ["décapitation", "mise à mort par l’épée"], "הרג", "hébreu", "La troisième peine : on tranche la tête à l’épée (Sanhédrin 7:3).", "הרוג נהרג", null, 3],
+        ["חֶנֶק", "ḥénék", "sanhedrin", ["étranglement"], "חנק", "hébreu", "La quatrième peine : on serre le cou du condamné avec un linge (Sanhédrin 7:3).", "נחנק", null, 3],
+        ["רוֹצֵחַ", "rotséaḥ", "sanhedrin", ["meurtrier", "assassin"], "רצח", "hébreu", "Celui qui tue volontairement : il n’est exécuté que si des témoins l’ont vu et averti avant l’acte.", "רצח", "רצח", 3],
+        ["מְגַדֵּף", "mgadéf", "sanhedrin", ["blasphémateur"], "גדף", "hébreu", "Le blasphémateur n’est condamné que s’il prononce le Nom divin lui-même (Sanhédrin 7:5).", "גידוף", null, 3],
+        ["מֵסִית", "mésit", "sanhedrin", ["séducteur (qui incite à l’idolâtrie)"], null, "hébreu", "Celui qui pousse quelqu’un à servir des idoles (Deutéronome 13:7-12 ; Sanhédrin 7:10).", "מדיח", null, 3],
+        ["נָבִיא שֶׁקֶר", "navi chéqér", "sanhedrin", ["faux prophète"], null, "hébreu", "Celui qui parle au nom de Dieu sans en avoir reçu l’ordre : la Torah le condamne à mort (Deutéronome 18:20 ; Sanhédrin 11:5).", "", null, 3],
+        ["בֵּן סוֹרֵר וּמוֹרֶה", "bén soréh oumoréh", "sanhedrin", ["le fils rebelle et révolté"], null, "hébreu", "Le cas du fils que ses parents amènent devant le tribunal (Deutéronome 21:18-21 ; Sanhédrin 8:1). Selon Rabbi Chimon, ce cas n’a jamais existé (Sanhédrin 71a).", "", null, 3],
+        ["עִיר הַנִּדַּחַת", "ʿir hanidaḥat", "sanhedrin", ["la ville séduite (idolâtre)"], null, "hébreu", "La ville où la majorité des habitants a été entraînée à l’idolâtrie (Deutéronome 13:13-19) ; le Talmud limite fortement son application (Sanhédrin 10:4-6).", "", null, 3],
+        ["נֶפֶשׁ", "néfech", "sanhedrin", ["âme", "vie", "personne"], null, "hébreu", "Dans les affaires capitales, « נְפָשׁוֹת » désigne les vies. Selon la Michna, détruire une seule vie, c’est détruire un monde entier (Sanhédrin 4:5).", "נפשות", "נפש", 2],
+        ["אָדָם", "adam", "sanhedrin", ["homme", "être humain"], null, "hébreu", "Selon la Michna, l’homme fut créé seul pour que nul ne dise « mon père est plus grand que le tien » (Sanhédrin 4:5).", "", "אדם", 2],
+        ["עוֹלָם הַזֶּה", "ʿolam hazé", "sanhedrin", ["ce monde", "le monde présent"], null, "hébreu", "Le monde où l’on vit, par opposition à « הָעוֹלָם הַבָּא ».", "", null, 2],
+        ["עוֹלָם הַבָּא", "ʿolam habaʿ", "sanhedrin", ["le monde à venir"], null, "hébreu", "Le monde qui suit celui-ci : « כָּל יִשְׂרָאֵל יֵשׁ לָהֶם חֵלֶק לָעוֹלָם הַבָּא » (tout Israël a une part au monde à venir), ouvre le chapitre 10 (Sanhédrin 10:1).", "", null, 2],
+        ["תְּחִיַּית הַמֵּתִים", "tḥiyat hamétim", "sanhedrin", ["la résurrection des morts"], "חיה", "hébreu", "La Michna met hors du monde à venir celui qui nie que la résurrection soit enseignée par la Torah (Sanhédrin 10:1).", "", null, 2],
+        ["מָשִׁיחַ", "machiaḥ", "sanhedrin", ["Messie", "oint"], "משח", "hébreu", "L’oint, le roi qui doit venir : le chapitre 10 de Sanhédrin, dans la Guémara, parle longuement des temps messianiques (Sanhédrin 97-99).", "משיחו", "משיח", 2],
+        ["חֶבְלֵי מָשִׁיחַ", "ḥevlé machiaḥ", "sanhedrin", ["les douleurs (de l’enfantement) du Messie"], null, "hébreu", "Les épreuves qui précèderaient la venue du Messie, selon la Guémara (Sanhédrin 98b).", "", null, 3],
+        ["גְּאֻלָּה", "gueoula", "sanhedrin", ["rédemption", "délivrance"], "גאל", "hébreu", "La délivrance de l’exil : le Talmud en discute les temps et les signes dans le chapitre 10 de Sanhédrin.", "גאולה גואל", "גאלה", 2]
     ];
 
     var ABBREVIATIONS = [
