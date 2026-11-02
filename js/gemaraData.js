@@ -18,8 +18,8 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka"];
-    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama"];
+    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -713,7 +713,37 @@
         ["נִסּוּךְ הַמַּיִם", "nissoukh hamayim", "soukka", ["libation de l’eau"], "נסך", "hébreu", "La cérémonie où l’on versait de l’eau sur l’autel pendant la fête (Soukka 4:9).", "ניסוך המים נסוך המים", "נסך", 3],
         ["שִׂמְחַת בֵּית הַשּׁוֹאֵבָה", "simḥat bét hachoéva", "soukka", ["joie de la maison de puisage (de l’eau)"], null, "hébreu", "Les réjouissances nocturnes de la fête au Temple ; la Michna dit que qui ne les a pas vues n’a jamais vu de joie (Soukka 5:1).", "שמחת בית השואבה", "שמחה", 2],
         ["חָלִיל", "ḥalil", "soukka", ["flûte"], null, "hébreu", "L’instrument dont on jouait à l’occasion des réjouissances (Soukka 5:1).", "חליל", null, 3],
-        ["שְׁמִינִי עֲצֶרֶת", "chmini ʿatséret", "soukka", ["huitième jour de clôture"], null, "hébreu", "La fête qui suit les sept jours de Souccot (Lévitique 23:36).", "שמיני עצרת עצרת", null, 2]
+        ["שְׁמִינִי עֲצֶרֶת", "chmini ʿatséret", "soukka", ["huitième jour de clôture"], null, "hébreu", "La fête qui suit les sept jours de Souccot (Lévitique 23:36).", "שמיני עצרת עצרת", null, 2],
+        ["אַרְבָּעָה אָבוֹת נְזִיקִין", "arbaʿa avot nzikin", "kama", ["les quatre pères de dommages"], "נזק", "hébreu", "Le début de la Michna Baba Kama énumère le bœuf, la fosse, le dévorant et le feu (Baba Kama 1:1). Chacun est une catégorie de dommage dont d’autres dérivent.", "ארבעה אבות נזיקין נזיקין", null, 2],
+        ["נְזִיקִין", "nzikin", "kama", ["dommages (au sens du droit)"], "נזק", "hébreu", "Le mot qui donne son nom à l’ordre de la Michna sur le droit des dommages et du civil ; Baba Kama en est le premier traité.", "נזיקין", null, 2],
+        ["מַזִּיק", "mazziq", "kama", ["celui qui abîme le bien d’autrui"], "נזק", "hébreu", "Dans l’exposé d’un cas : l’auteur du dommage, qui doit réparer.", "מזיק", null, 2],
+        ["הַנִּזָּק", "hanizzaq", "kama", ["la victime (qui subit le dommage)"], "נזק", "hébreu", "Dans l’exposé d’un cas : la victime, à qui l’on doit réparation.", "ניזק", null, 2],
+        ["מַבְעֶה", "mav ʿé", "kama", ["dévorant (le dégât causé en mangeant)"], "בער", "hébreu", "Le deuxième père de dommage selon la Michna (Baba Kama 1:1). La Guémara en discute le sens et l’identifie en général au dégât que l’animal cause en mangeant.", "מבעה", null, 3],
+        ["הֶבְעֵר", "hev ʿér", "kama", ["feu (le dommage du feu)"], "בער", "hébreu", "Le quatrième père de dommage de la Michna (Baba Kama 1:1) : le feu qu’on a allumé et qui se propage (Exode 22:5).", "הבער", null, 3],
+        ["שֵׁן וָרֶגֶל", "chén varegel", "kama", ["la dent et le pied (dégâts de l’animal)"], null, "hébreu", "Dégâts de l’animal qui mange et qui piétine (Baba Kama 1:4). Le propriétaire les paie en entier.", "שן רגל", null, 3],
+        ["תָּם", "tam", "kama", ["bœuf inoffensif (qui n’a pas l’habitude de donner des coups)"], null, "hébreu", "Le bœuf non averti : s’il blesse, son maître paie la moitié du dommage (Exode 21:35 ; Baba Kama 1:4).", "תם", "תם", 3],
+        ["מוּעָד", "moʿad", "kama", ["bœuf averti (qui a l’habitude de donner des coups)"], null, "hébreu", "Le bœuf qui a déjà blessé et dont le maître a été averti : il paie le dommage en entier (Exode 21:36).", "מועד", "מועד", 3],
+        ["נֶזֶק שָׁלֵם", "nezeq chalém", "kama", ["dommage entier"], null, "hébreu", "La réparation complète du dommage (Exode 21:36) ; le contraire du demi-dommage.", "נזק שלם", null, 3],
+        ["חֲצִי נֶזֶק", "ḥatsi nezeq", "kama", ["demi-dommage"], null, "hébreu", "La moitié du dommage, due pour un coup du bœuf inoffensif (Exode 21:35).", "חצי נזק", "חצי", 3],
+        ["שׁוֹר הַנִּסְקָל", "chor hanniskal", "kama", ["bœuf qu’on lapide"], "סקל", "hébreu", "Le bœuf qui a tué une personne est lapidé (Exode 21:28) et on ne mange pas sa chair.", "שור הנסקל", null, 3],
+        ["כֹּפֶר", "kofer", "kama", ["rançon (que le maître paie)"], null, "hébreu", "Dans le cas du bœuf qui tue un homme et dont le maître était averti, celui-ci paie une rançon (Exode 21:30).", "כפר", null, 3],
+        ["שְׁלֹשִׁים שֶׁקֶל", "chlochim chéqel", "kama", ["trente sicles (prix d’un esclave tué)"], null, "hébreu", "Le prix fixé quand le bœuf tue un esclave ou une servante (Exode 21:32).", "שלשים שקל", null, 3],
+        ["אָדָם מוּעָד לְעוֹלָם", "adam moʿad léʿolam", "kama", ["l’homme est toujours averti"], null, "hébreu", "Règle de la Michna : l’homme répond toujours de ses dommages, qu’il ait agi par inadvertance ou volontairement (Baba Kama 2:6).", "אדם מועד לעולם", null, 3],
+        ["תַּשְׁלוּמֵי כֶפֶל", "tachloumé khéfél", "kama", ["paiement du double"], null, "hébreu", "Le voleur doit rendre le double de ce qu’il a pris (Exode 22:3).", "תשלומי כפל", "כפל", 3],
+        ["אַרְבָּעָה וַחֲמִשָּׁה", "arbaʿa vaḥamicha", "kama", ["quatre et cinq (le voleur qui égorge ou vend)"], null, "hébreu", "Le voleur d’un bœuf qui l’égorge ou le vend rend cinq bœufs ; pour un mouton, quatre (Exode 21:37).", "ארבעה וחמשה", null, 3],
+        ["טָבַח", "tavaḥ", "kama", ["il a égorgé"], "טבח", "hébreu", "Dans la loi du vol : l’animal volé et égorgé (Exode 21:37).", "טבח טבחו", "טבח", 3],
+        ["גַּזְלָן", "gazlan", "kama", ["brigand (qui prend de force)"], "גזל", "hébreu", "Celui qui prend par la force, par opposition au voleur qui prend en cachette (Baba Kama, chapitre 9).", "גזלן גזלנים", null, 3],
+        ["גְּזֵלָה", "gzéla", "kama", ["bien volé par la force"], "גזל", "hébreu", "L’objet qu’on a pris de force ; la Torah demande de le rendre (Lévitique 5:23).", "גזלה", null, 3],
+        ["חֹמֶשׁ", "ḥomech", "kama", ["cinquième (ajouté à la restitution)"], null, "hébreu", "Celui qui jure faussement au sujet d’un dépôt ajoute un cinquième à sa restitution (Lévitique 5:24).", "חמש חומש", null, 3],
+        ["חוֹבֵל", "ḥovél", "kama", ["celui qui blesse"], "חבל", "hébreu", "Celui qui blesse autrui ; la Michna dit qu’il doit payer sous cinq chefs (Baba Kama 8:1).", "חובל", null, 3],
+        ["חֲמִשָּׁה דְּבָרִים", "ḥamicha dvarim", "kama", ["cinq chefs d’indemnité"], null, "hébreu", "Les cinq paiements du blessé : dommage, douleur, soins, interruption de travail et humiliation (Baba Kama 8:1).", "חמשה דברים", null, 3],
+        ["צַעַר", "tsaʿar", "kama", ["douleur (indemnité de douleur)"], null, "hébreu", "L’un des cinq chefs : l’indemnité pour la douleur endurée (Baba Kama 8:1).", "צער", null, 3],
+        ["רִפּוּי", "ripouï", "kama", ["soins (frais de guérison)"], "רפא", "hébreu", "Les frais de guérison, l’un des cinq chefs d’indemnité (Baba Kama 8:1 ; voir Exode 21:19).", "רפוי", null, 3],
+        ["שִׁבְתּוֹ", "chivto", "kama", ["son interruption de travail (perte de revenus)"], null, "hébreu", "Le manque à gagner pendant l’arrêt, l’un des cinq chefs d’indemnité (Baba Kama 8:1 ; Exode 21:19).", "שבתו", null, 3],
+        ["עַיִן תַּחַת עַיִן", "ʿayin taḥat ʿayin", "kama", ["œil pour œil"], null, "hébreu", "Le verset d’Exode 21:24. La tradition rabbinique, que suit la Guémara, l’entend comme une indemnité en argent.", "עין תחת עין", null, 2],
+        ["פֶּצַע", "pétsaʿ", "kama", ["plaie (blessure)"], null, "hébreu", "L’une des blessures du verset d’Exode 21:25, avec la brûlure et la meurtrissure.", "פצע", "פצע", 3],
+        ["כְּוִיָּה", "kviya", "kama", ["brûlure"], null, "hébreu", "L’une des blessures du verset d’Exode 21:25, avec la plaie et la meurtrissure.", "כויה", null, 3],
+        ["חַבּוּרָה תַּחַת חַבּוּרָה", "ḥabboura taḥat ḥabboura", "kama", ["meurtrissure pour meurtrissure"], null, "hébreu", "La fin du verset d’Exode 21:25. Ne pas confondre avec חֲבוּרָה, le groupe qui mange l’agneau pascal.", "חבורה תחת חבורה", null, 3]
     ];
 
     var ABBREVIATIONS = [
