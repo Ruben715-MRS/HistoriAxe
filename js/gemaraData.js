@@ -18,8 +18,8 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit"];
-    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka"];
+    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -680,7 +680,40 @@
         ["מִשֶּׁנִּכְנַס אָב מְמַעֲטִין בְּשִׂמְחָה", "michénikhnas av mémaʿatin bssimḥa", "taanit", ["dès que commence Av, on diminue la joie"], null, "hébreu", "La règle de deuil du mois d’Av : dès qu’il commence, on diminue la joie (Taanit 4:6).", "", null, 3],
         ["חֲמִשָּׁה עָשָׂר בְּאָב", "ḥamicha ʿassar béav", "taanit", ["le quinze d’Av"], null, "hébreu", "La Michna dit qu’il n’y eut pas de jours plus joyeux pour Israël que le quinze d’Av et Kippour (Taanit 4:8).", "", null, 3],
         ["מַעֲמָד", "maʿamad", "taanit", ["délégation (des représentants du peuple au Temple)"], "עמד", "hébreu", "Un groupe d’Israélites qui représentait le peuple pendant la semaine de service des prêtres et jeûnait pour lui (Taanit 4:2).", "מעמדות", null, 3],
-        ["מִשְׁמָר", "michmar", "taanit", ["tour de service (des prêtres)"], "שמר", "hébreu", "Chacune des divisions de prêtres qui servaient au Temple à tour de rôle pendant une semaine (Taanit 4:2).", "משמרות", null, 3]
+        ["מִשְׁמָר", "michmar", "taanit", ["tour de service (des prêtres)"], "שמר", "hébreu", "Chacune des divisions de prêtres qui servaient au Temple à tour de rôle pendant une semaine (Taanit 4:2).", "משמרות", null, 3],
+        ["חַג הַסֻּכּוֹת", "ḥag hassoukkot", "soukka", ["la fête des Cabanes (Souccot)"], null, "hébreu", "La fête de sept jours qui commence le quinze du mois de Tichri (Lévitique 23:34). Le traité Soukka en règle la cabane, le loulav, l’étrog et les cérémonies du Temple.", "חג הסוכות", "חג", 1],
+        ["סֻכָּה", "soukka", "soukka", ["cabane", "soucca"], "סכך", "hébreu", "Le nom du traité : la cabane au toit de feuillage où l’on demeure pendant la fête (Lévitique 23:42).", "סוכה סוכת סוכות", null, 1],
+        ["סְכָךְ", "skhakh", "soukka", ["toit de feuillage (de la soucca)"], "סכך", "hébreu", "Le couvert végétal posé sur la cabane ; la Michna et la Guémara précisent ce qu’on peut y mettre.", "סכך סכוך", "סכך", 2],
+        ["דֹּפֶן", "dofen", "soukka", ["paroi (de la soucca)"], null, "hébreu", "Chacun des côtés de la cabane ; la Michna exige qu’elle en ait trois (Soukka 1:1).", "דפן דפנות דופן", null, 2],
+        ["שְׁלֹשָׁה דְּפָנוֹת", "chlocha dfanot", "soukka", ["trois parois"], null, "hébreu", "Selon la Michna, une soucca qui n’a pas trois parois est invalide (Soukka 1:1).", "שלשה דפנות", null, 3],
+        ["עֲשָׂרָה טְפָחִים", "ʿassara tfaḥim", "soukka", ["dix largeurs de main (hauteur minimale)"], null, "hébreu", "La Michna invalide une soucca de moins de dix largeurs de main de haut (Soukka 1:1).", "עשרה טפחים", null, 3],
+        ["עֶשְׂרִים אַמָּה", "ʿesrim amma", "soukka", ["vingt coudées (hauteur maximale)"], null, "hébreu", "La Michna invalide une soucca plus haute que vingt coudées ; Rabbi Yehouda la déclare valide (Soukka 1:1).", "עשרים אמה", null, 3],
+        ["חַמָּה", "ḥamma", "soukka", ["soleil"], null, "hébreu", "Dans la Michna, la soucca où le soleil est plus abondant que l’ombre est invalide (Soukka 1:1).", "חמה חמתה", "חמה", 3],
+        ["צֵל", "tsel", "soukka", ["ombre"], null, "hébreu", "L’ombre que donne le toit : la Michna la prend pour critère de la soucca (Soukka 1:1).", "צל צלה צילה", "צל", 2],
+        ["דִּירַת קֶבַע", "dirat qéva", "soukka", ["habitation stable"], null, "hébreu", "La Michna dit que, pendant la fête, on fait de la soucca son logis fixe et de la maison un logis passager (Soukka 2:9).", "דירת קבע", null, 3],
+        ["דִּירַת עֲרַאי", "dirat ʿaraï", "soukka", ["habitation passagère"], null, "araméen", "Le statut de la maison pendant la fête : un logis de passage (Soukka 2:9).", "דירת עראי", null, 3],
+        ["תֵּשְׁבוּ כְּעֵין תָּדוּרוּ", "téchvou kéʿén tadourou", "soukka", ["vous habiterez comme vous demeurez"], null, "hébreu", "Formule de la Guémara : on vit dans la soucca comme on vit dans sa maison (Soukka 26a).", "תשבו כעין תדורו", null, 3],
+        ["הַמִּצְטַעֵר פָּטוּר מִן הַסֻּכָּה", "hamitstaʿér patour min hassoukka", "soukka", ["celui qui souffre est dispensé de la soucca"], null, "hébreu", "Règle de la Michna (Soukka 2:4) ; elle illustre le cas par la pluie qui tombe dans la soucca (Soukka 2:9).", "המצטער פטור מן הסוכה", null, 3],
+        ["עוֹסֵק בְּמִצְוָה פָּטוּר מִן הַמִּצְוָה", "ʿossék bémitsva patour min hamitsva", "soukka", ["celui qui s’occupe d’un commandement est dispensé d’un autre"], null, "hébreu", "Principe que la Guémara pose à propos de la soucca (Soukka 25a) ; les commentateurs en précisent les limites.", "עוסק במצוה פטור מן המצוה", null, 3],
+        ["אֲכִילַת עֲרַאי", "akhilat ʿaraï", "soukka", ["repas occasionnel (en-cas)"], null, "hébreu", "Un repas de peu d’importance, que la Michna traite autrement que le repas fixe.", "אכילת עראי", null, 3],
+        ["שֻׁלְחָן", "choulḥan", "soukka", ["table"], null, "hébreu", "La Michna rapporte une dispute entre Beit Chammaï et Beit Hillel sur celui qui a la tête dans la soucca et la table dans la maison.", "שלחן שולחן", null, 3],
+        ["עֲנָנֵי כָּבוֹד", "ʿanané khavod", "soukka", ["nuées de gloire"], "ענן", "hébreu", "Selon la Guémara, Rabbi Eliezer voit dans les cabanes des fils d’Israël les nuées de gloire du désert, et Rabbi Akiva de vraies cabanes (Soukka 11b).", "ענני כבוד ענני הכבוד", null, 3],
+        ["אַרְבָּעָה מִינִים", "arbaʿa minim", "soukka", ["les quatre espèces"], null, "hébreu", "Le loulav, l’étrog, la myrte et la saule, que l’on prend pendant la fête (Lévitique 23:40).", "ארבעה מינים ארבעת המינים", null, 1],
+        ["לוּלָב", "loulav", "soukka", ["loulav (palme)"], null, "hébreu", "La palme du bouquet des quatre espèces (Lévitique 23:40, « branches de palmiers »).", "לולב", null, 1],
+        ["אֶתְרוֹג", "étrog", "soukka", ["étrog (cédrat)"], null, "hébreu", "Le fruit des quatre espèces, que la tradition reconnaît dans le « fruit de l’arbre magnifique » (Lévitique 23:40).", "אתרוג", null, 1],
+        ["הֲדַס", "hadass", "soukka", ["myrte"], null, "hébreu", "La branche de myrte des quatre espèces ; la Torah l’appelle « rameau d’arbre touffu » (Lévitique 23:40).", "הדס", null, 2],
+        ["עֲרָבָה", "ʿarava", "soukka", ["saule (branche de)"], null, "hébreu", "Les « saules du torrent » des quatre espèces (Lévitique 23:40) ; la Michna en décrit aussi les branches qu’on dressait contre l’autel (Soukka 4:5).", "ערבה ערבי נחל", null, 2],
+        ["כַּפּוֹת תְּמָרִים", "kappot tmarim", "soukka", ["branches de palmiers"], null, "hébreu", "L’expression du verset sur les quatre espèces (Lévitique 23:40), que la tradition applique au loulav.", "כפות תמרים", "תמר", 3],
+        ["פְּרִי עֵץ הָדָר", "pri ʿets hadar", "soukka", ["fruit de l’arbre magnifique"], null, "hébreu", "L’expression du verset (Lévitique 23:40) que la tradition applique à l’étrog.", "פרי עץ הדר", null, 3],
+        ["יָבֵשׁ", "yavéch", "soukka", ["sec"], "יבש", "hébreu", "La Michna déclare invalide un loulav sec (Soukka 3:1).", "יבש יבשה", "יבש", 3],
+        ["גָּזוּל", "gazoul", "soukka", ["volé"], "גזל", "hébreu", "La Michna déclare invalide un loulav volé (Soukka 3:1).", "גזול גזולה", "גזל", 3],
+        ["נִקְטַם", "niqtam", "soukka", ["coupé (au bout)"], null, "hébreu", "La Michna invalide un loulav dont la pointe est coupée (Soukka 3:1).", "נקטם", null, 3],
+        ["נַעֲנוּעַ", "naʿanouaʿ", "soukka", ["agitation (du loulav)"], null, "hébreu", "Le geste d’agiter le loulav à certains moments du Hallel (Soukka 3:9).", "נענוע מנענעין", null, 3],
+        ["הַקָּפָה", "haqqafa", "soukka", ["tour (de l’autel)"], null, "hébreu", "Le tour de l’autel avec les branches pendant la fête (Soukka 4:5).", "הקפה מקיפין", null, 3],
+        ["נִסּוּךְ הַמַּיִם", "nissoukh hamayim", "soukka", ["libation de l’eau"], "נסך", "hébreu", "La cérémonie où l’on versait de l’eau sur l’autel pendant la fête (Soukka 4:9).", "ניסוך המים נסוך המים", "נסך", 3],
+        ["שִׂמְחַת בֵּית הַשּׁוֹאֵבָה", "simḥat bét hachoéva", "soukka", ["joie de la maison de puisage (de l’eau)"], null, "hébreu", "Les réjouissances nocturnes de la fête au Temple ; la Michna dit que qui ne les a pas vues n’a jamais vu de joie (Soukka 5:1).", "שמחת בית השואבה", "שמחה", 2],
+        ["חָלִיל", "ḥalil", "soukka", ["flûte"], null, "hébreu", "L’instrument dont on jouait à l’occasion des réjouissances (Soukka 5:1).", "חליל", null, 3],
+        ["שְׁמִינִי עֲצֶרֶת", "chmini ʿatséret", "soukka", ["huitième jour de clôture"], null, "hébreu", "La fête qui suit les sept jours de Souccot (Lévitique 23:36).", "שמיני עצרת עצרת", null, 2]
     ];
 
     var ABBREVIATIONS = [
