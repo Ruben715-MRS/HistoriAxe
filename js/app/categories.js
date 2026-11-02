@@ -304,7 +304,6 @@ function initCategories() {
         if (cat.nom.toLowerCase().includes('nationale')) bgImg = 'assets/images/cat_histoires_nationales.webp';
         if (cat.nom.toLowerCase().includes('programmes')) bgImg = 'assets/images/cat_programmes_scolaires.webp';
         if (cat.nom.toLowerCase().includes('capes') || cat.nom.toLowerCase().includes('agrég')) bgImg = 'assets/images/cat_agregation.webp';
-        if (cat.nom.toLowerCase().includes('idées')) bgImg = 'assets/images/cat_histoire_des_idees.webp';
         if (cat.isCustomCategory || cat.nom.toLowerCase().includes('personnalisé')) bgImg = 'assets/images/cat_themes_personnalises.webp';
         if (entry.kind === 'sub') bgImg = 'assets/images/sub_religions_croyances.webp';
         const cardName = entry.kind === 'sub' ? entry.label : cat.nom;
@@ -520,6 +519,8 @@ function initSubcategories() {
         else if (nomLower === 'classe de première — tronc commun') bgImg = 'assets/images/sub_premiere_tronc_commun.webp';
         else if (nomLower === 'classe de première — hggsp') bgImg = 'assets/images/sub_premiere_hggsp.webp';
         else if (nomLower === 'classe de terminale — tronc commun') bgImg = 'assets/images/sub_terminale_tronc_commun.webp';
+        else if (nomLower === 'classe de terminale — hggsp') bgImg = 'assets/images/sub_terminale_hggsp.webp';
+        else if (nomLower.includes('idées')) bgImg = 'assets/images/cat_histoire_des_idees.webp';
         else if (nomLower.includes('collège') || node.nom.toLowerCase().includes('collège')) bgImg = 'assets/images/sub_programmes_college.webp';
         else if (nomLower.includes('lycée') || node.nom.toLowerCase().includes('lycée')) bgImg = 'assets/images/sub_programmes_lycee.webp';
         else if (category.nom.toLowerCase().includes('scolaire')) bgImg = 'assets/images/cat_programmes_scolaires.webp';
