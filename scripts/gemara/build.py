@@ -10,8 +10,8 @@ import re
 import sys
 
 CATEGORIES = ['question', 'reponse', 'connecteur', 'source', 'raisonnement', 'droit']
-ABBR_CATEGORIES = ['question', 'raisonnement', 'source', 'texte', 'droit']
-SAGE_GROUPS = ['tannaim', 'amoraim_israel', 'amoraim_babylonie']
+ABBR_CATEGORIES = ['question', 'raisonnement', 'source', 'texte', 'droit', 'sages']
+SAGE_GROUPS = ['zougot', 'tannaim', 'amoraim_israel', 'amoraim_babylonie']
 ORIGINS = ['araméen', 'hébreu', 'commun']
 TIERS = [1, 2, 3]
 HEBREW = re.compile('[א-ת]')
@@ -72,7 +72,7 @@ def key_of(text):
     return ''.join(finals.get(c, c) for c in text if 'א' <= c <= 'ת')
 
 
-def parse_abbreviations(path, word_keys):
+def parse_abbreviations(path, word_keys, sages):
     name = 'abbreviations.tsv'
     out = []
     seen = set()
@@ -82,9 +82,30 @@ def parse_abbreviations(path, word_keys):
             if not line.strip() or line.startswith('#'):
                 continue
             cols = line.split('\t')
-            if len(cols) != 7:
-                fail(n, '%d champs au lieu de 7' % len(cols), name)
-            sigle, full, tr, fr, cat, word, note = [c.strip() for c in cols]
+            if len(cols) != 8:
+                fail(n, '%d champs au lieu de 8' % len(cols), name)
+            sigle, full, tr, fr, cat, word, note, who = [c.strip() for c in cols]
+            names = [x.strip() for x in who.split(';') if x.strip()]
+            if cat == 'sages':
+                # Un sigle de sage : développé, transcription et traductions viennent des fiches ; chaque sage cité doit exister et avoir les initiales du sigle.
+                if not names:
+                    fail(n, 'catégorie « sages » : aucun sage cité', name)
+                if full or tr or fr or word:
+                    fail(n, 'sigle de sage : développé, transcription, traductions et mot lié se laissent vides (ils viennent de sages.tsv)', name)
+                found = []
+                for nm in names:
+                    hit = next((x for x in sages if x[2] == nm), None)
+                    if not hit:
+                        fail(n, 'sage « %s » : pas de fiche dans sages.tsv' % nm, name)
+                    initials = ''.join(key_of(w)[:1] for w in re.split('[\\s־]+', hit[0]) if key_of(w))
+                    if not initials.startswith(key_of(sigle)):
+                        fail(n, 'sigle « %s » : pas fait des initiales de « %s » (%s)' % (sigle, nm, initials), name)
+                    found.append(hit)
+                full = ' / '.join(h[0] for h in found)
+                tr = ' ou '.join(h[1] for h in found)
+                fr = '; '.join(names)
+            elif names:
+                fail(n, 'sages cités pour une catégorie autre que « sages »', name)
             if not HEBREW.search(sigle) or not any(m in sigle for m in '״׳"\''):
                 fail(n, 'sigle « %s » : lettres hébraïques et guillemet (״) ou apostrophe (׳)' % sigle, name)
             k = key_of(sigle)
@@ -103,7 +124,7 @@ def parse_abbreviations(path, word_keys):
             word = key_of(word)
             if word and word not in word_keys:
                 fail(n, 'mot lié « %s » : absent de entries.tsv' % word, name)
-            out.append([sigle, full, tr, glosses, cat, word or None, note or None])
+            out.append([sigle, full, tr, glosses, cat, word or None, note or None, names])
     return out
 
 
@@ -158,8 +179,8 @@ def main():
     if len(sys.argv) != 4:
         sys.exit(__doc__)
     entries = parse(sys.argv[1])
-    abbreviations = parse_abbreviations(sys.argv[2], set(key_of(e[0]) for e in entries))
     sages = parse_sages(sys.argv[3])
+    abbreviations = parse_abbreviations(sys.argv[2], set(key_of(e[0]) for e in entries), sages)
     out = [
         '// =========================================================================',
         '// === HISTORIAXE — DICTIONNAIRE FRANÇAIS – ARAMÉEN (GUÉMARA) (données) ===',
@@ -171,7 +192,7 @@ def main():
         '//    origine (araméen, hébreu ou commun), remarque ou null, formes écrites (consonnes seules, séparées par des espaces),',
         '//    équivalent hébreu (consonnes seules) ou null, palier (1 essentiel, 2 courant, 3 spécialisé)]',
         '// Chaque abréviation : [sigle, développé vocalisé, transcription, traductions (la première est la principale), catégorie,',
-        '//    mot lié (consonnes du mot de ENTRIES, sans espace) ou null, remarque ou null]',
+        '//    mot lié (consonnes du mot de ENTRIES, sans espace) ou null, remarque ou null, sages désignés (noms français : plusieurs = sigle ambigu)]',
         '// Chaque sage : [nom hébreu vocalisé, transcription, nom français usuel (unique), autres graphies, groupe, période (approximative),',
         '//    maîtres, disciples (noms français : ceux d\'un autre sage du fichier deviennent des liens), biographie, renommée (1 à 3)]',
         '',

@@ -12,7 +12,8 @@
 //    guillemet (מ״ט, מ"ט, מט), son développé (קל וחומר) ou un de ses mots, ou la traduction en français. Les sigles ambigus (ר״י…) en sont absents.
 //  - Les sages (Tannaïm, Amoraïm d'Israël et de Babylonie) forment un troisième jeu d'entrées (`searchSages`) : on tape le nom en français (avec ses autres
 //    graphies : Akiba, Rachbi, Resh Lakish…) ou en hébreu, avec ou sans le titre (רבי, רב, רבן : « עקיבא » trouve רַבִּי עֲקִיבָא), ou un mot de la
-//    biographie (« Michna »). Les maîtres et disciples cités qui ont leur fiche deviennent des liens (`sageByName`).
+//    biographie (« Michna »), ou leur sigle (ר״ע, ר״י : plusieurs maîtres si le sigle est ambigu). Les maîtres et disciples cités qui ont leur fiche deviennent
+//    des liens (`sageByName`). Les sigles de sages sont aussi des abréviations (catégorie « sages », champ `sages`) : ils renvoient à leurs fiches.
 //  - Les paliers (1 essentiel, 2 courant, 3 spécialisé) remplacent les niveaux de fréquence dans la Torah : on ne dispose pas de comptes fiables,
 //    c'est un classement éditorial. Les catégories (question, réponse, mot de liaison, source, raisonnement, droit) servent de second filtre.
 // Les entrées sont rangées dans l'ordre du fichier de données : à score égal, la première passe avant.
@@ -51,6 +52,8 @@
     var ABBREVIATIONS = Data.ABBREVIATIONS.map(function (a, i) {
         return {
             id: i, sigle: a[0], full: a[1], tr: a[2], fr: a[3], cat: a[4], wordKey: a[5] || null, note: a[6] || null,
+            // Les sages que le sigle désigne (noms français) : plusieurs = sigle ambigu, dont le sens dépend du passage.
+            sages: a[7] || [], ambiguous: (a[7] || []).length > 1,
             key: normalizeHebrew(a[0]),
             wordKeys: a[1].split(/[\s־]+/).map(normalizeHebrew).filter(Boolean),
             frKeys: a[3].map(normalizeFrench)
@@ -77,6 +80,12 @@
         };
     });
 
+    // Les sigles par lesquels un sage est désigné (ר״ע pour Rabbi Akiva), et, pour un sigle, les fiches des sages qu'il peut désigner.
+    SAGES.forEach(function (a) {
+        a.sigles = ABBREVIATIONS.filter(function (b) { return b.sages.indexOf(a.name) >= 0; });
+        a.sigleKeys = a.sigles.map(function (b) { return b.key; });
+    });
+
     // Le sage qui porte ce nom français (nom usuel), ou null : sert aux liens des maîtres et des disciples.
     function sageByName(name) {
         var q = normalizeFrench(name);
@@ -84,6 +93,9 @@
     }
 
     function entryById(id) { return ENTRIES[id] || null; }
+
+    // Les fiches des sages qu'une abréviation désigne (vide pour une abréviation ordinaire).
+    function sagesOf(abbr) { return (abbr && abbr.sages || []).map(sageByName).filter(Boolean); }
 
     // Le mot du dictionnaire auquel renvoie une abréviation (écriture sans voyelles, sans espace), ou null.
     function wordOf(abbr) {
@@ -223,6 +235,8 @@
                 if (score) scored.push({ entry: a, score: score });
             });
         }
+        // Un sigle trouvé tel quel (ר״י) : pas les autres sigles qui commencent par les mêmes lettres.
+        if (scored.some(function (x) { return x.score === 100; })) scored = scored.filter(function (x) { return x.score >= 95; });
         scored.sort(function (x, y) { return y.score - x.score || x.entry.id - y.entry.id; });
         return { kind: 'abbreviations', results: scored.map(function (x) { return x.entry; }) };
     }
@@ -245,6 +259,7 @@
             SAGES.forEach(function (a) {
                 var score = 0;
                 if (a.key === key) score = 100;
+                else if (a.sigleKeys.indexOf(key) >= 0) score = 96;                                  // un sigle : ר״ע trouve Rabbi Akiva, ר״י ses cinq candidats
                 else if (a.bareKey !== a.key && (a.bareKey === key || 'ר' + a.bareKey === key)) score = 95;
                 else if (key.length >= 2 && a.key.indexOf(key) === 0) score = 50;
                 else if (a.wordKeys.indexOf(key) >= 0) score = 60;
@@ -269,6 +284,8 @@
             });
         }
         // À score égal : le nom le plus court (« Rabbi Yohanan » avant « Rabban Yohanan ben Zakkaï »), puis le plus célèbre, puis l'ordre chronologique.
+        // Un sigle trouvé tel quel (ר״ח) : on ne garde que les maîtres qu'il désigne, pas les noms qui commencent par les mêmes lettres.
+        if (scored.some(function (x) { return x.score === 96; })) scored = scored.filter(function (x) { return x.score >= 95; });
         scored.sort(function (x, y) {
             return y.score - x.score || x.entry.name.split(' ').length - y.entry.name.split(' ').length || y.entry.fame - x.entry.fame || x.entry.id - y.entry.id;
         });
@@ -306,7 +323,7 @@
         ENTRIES: ENTRIES, CATEGORIES: CATEGORIES, TIERS: TIERS, PREFIXES: PREFIXES,
         ABBREVIATIONS: ABBREVIATIONS, ABBR_CATEGORIES: ABBR_CATEGORIES, SAGES: SAGES, SAGE_GROUPS: SAGE_GROUPS,
         entryById: entryById, family: family, search: search, filter: filter, categoryStats: categoryStats,
-        searchAbbreviations: searchAbbreviations, filterAbbreviations: filterAbbreviations, wordOf: wordOf,
+        searchAbbreviations: searchAbbreviations, filterAbbreviations: filterAbbreviations, wordOf: wordOf, sagesOf: sagesOf,
         searchSages: searchSages, filterSages: filterSages, sageByName: sageByName
     };
 });

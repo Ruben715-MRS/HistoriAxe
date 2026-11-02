@@ -26,16 +26,22 @@ voyelles, doublon). `tests/gemaraCore.test.js` vérifie en plus que les liens ve
 
 ## Ajouter ou corriger une abréviation
 
-Éditer `abbreviations.tsv` (sept champs, séparés par des tabulations) : sigle (avec ״ ou ׳) · développé vocalisé · transcription · traductions · catégorie
-(`question`, `raisonnement`, `source`, `texte`, `droit`) · mot lié (facultatif : les consonnes du mot de `entries.tsv`, sans espace, lettres finales
-ordinaires ; il donne le bouton « Voir le mot ») · remarque (facultatif). `build.py` refuse un mot lié qui n'existe pas, un sigle en double ou sans guillemet.
-**Les sigles ambigus sont volontairement absents** (ר״י : Rabbi Yéhouda, Rabbi Yohanan ou Rabbi Yéhochoua selon le passage ; ר״ח…) : ils iront avec
-l'onglet « Sages », où le contexte les lève.
+Éditer `abbreviations.tsv` (huit champs, séparés par des tabulations) : sigle (avec ״ ou ׳) · développé vocalisé · transcription · traductions · catégorie
+(`question`, `raisonnement`, `source`, `texte`, `droit`, `sages`) · mot lié (facultatif : les consonnes du mot de `entries.tsv`, sans espace, lettres finales
+ordinaires ; il donne le bouton « Voir le mot ») · remarque (facultatif) · sages désignés (catégorie `sages` seulement). `build.py` refuse un mot lié qui
+n'existe pas, un sigle en double ou sans guillemet.
+
+**Les sigles de maîtres** (catégorie `sages`) : on ne remplit que le sigle, la remarque et les noms français des sages désignés (séparés par « ; ») ; le
+développé, la transcription et les traductions sont **tirés des fiches de `sages.tsv`**, pour qu'ils ne puissent pas se contredire. `build.py` vérifie que
+le sigle est fait des initiales du nom hébreu de **chaque** sage cité (ר״ע pour רַבִּי עֲקִיבָא ; ר״ש pour רַבִּי שִׁמְעוֹן בַּר יוֹחַאי) et que chaque sage
+existe. **Un sigle qui désigne plusieurs sages est « ambigu »** (ר״י, ר״א, ר״ג, ר״ח) : le sens dépend du passage ; la fiche le dit (« selon le contexte »)
+et propose chaque maître en bouton, et le jeu l'écarte (pas de bonne réponse unique). N'y mettre un maître que si ce sigle le désigne vraiment dans les textes ;
+la remarque dit ce qu'on sait de l'usage (« dans la Guémara, il s'agit souvent de… »), jamais plus.
 
 ## Ajouter ou corriger un sage
 
 Éditer `sages.tsv` (dix champs, séparés par des tabulations) : nom hébreu vocalisé · transcription · **nom français usuel (unique)** · autres graphies
-(séparées par « ; » : elles servent à la recherche, `Akiba`, `Rachbi`, `Resh Lakish`…) · groupe (`tannaim`, `amoraim_israel`, `amoraim_babylonie`) ·
+(séparées par « ; » : elles servent à la recherche, `Akiba`, `Rachbi`, `Resh Lakish`…) · groupe (`zougot` : les maîtres d'avant les Tannaïm, cités dans les Pirké Avot ; `tannaim`, `amoraim_israel`, `amoraim_babylonie`) ·
 période (approximative) · maîtres · disciples · biographie · renommée (1 à 3). **Les sages sont rangés du plus ancien au plus récent**, groupe après groupe.
 Un maître ou un disciple écrit comme le nom français d'un autre sage du fichier devient un bouton ; un nom sans fiche s'écrit avec « ~ » devant
 (`~Chémaya`) et s'affiche en texte simple. `build.py` refuse un nom qui ne correspond à personne et qui n'a pas de « ~ » (c'est ainsi qu'une graphie
@@ -59,10 +65,12 @@ les dates sont approximatives et les références (traité et page) ne figurent 
 - **Abréviations** : un second jeu d'entrées, avec sa propre recherche (le sigle avec ou sans guillemet : מ״ט, מ"ט, מט ; le développé ou un de ses mots, préfixe collé retiré ; la traduction en français, expression comprise). Elles sont triées par catégorie, indépendantes des catégories des mots.
 - **Sages** : un troisième jeu d'entrées. On les trouve par leur nom français ou une autre graphie, par leur nom hébreu avec ou sans titre (`עקיבא` trouve
   `רַבִּי עֲקִיבָא` ; `ר׳ עקיבא` aussi), ou par un mot de la biographie (« michna »). À score égal, le nom le plus court passe d'abord (« Rabbi Yohanan »
-  avant « Rabban Yohanan ben Zakkaï »). Le filtre est l'époque et le lieu (Tannaïm, Amoraïm d'Israël, Amoraïm de Babylonie). Les sages cités plusieurs fois
-  sous un même sigle ambigu (ר״י…) pourront être rapprochés de ce sigle dans une étape ultérieure.
-- **Pas de référence au Talmud pour l'instant** : une référence à un passage n'est donnée que si elle a été vérifiée.
+  avant « Rabban Yohanan ben Zakkaï »). Le filtre est l'époque et le lieu (Zougot, Tannaïm, Amoraïm d'Israël, Amoraïm de Babylonie). On les trouve aussi par leur
+  sigle (ר״ע, ou ר״י : tous ses candidats) ; le lien vient de `abbreviations.tsv` (voir plus haut).
+- **Pas de référence au Talmud sans source sûre** (traité et page) : les biographies citent la source d'un récit seulement quand elle est connue.
 
 ## Prochaines étapes prévues
 
-Étendre les sages à 80–120 (les écoles, les générations suivantes, les femmes savantes citées), rapprocher les sigles ambigus de leurs sages, l'extension à 600–800 mots par paliers. Le jeu d'entraînement (« Mots de la Guémara ») lit ces trois fichiers : **tout mot, abréviation ou sage ajouté devient aussitôt une carte du jeu** (identifiants `w:`, `a:`, `s:` + les lettres de l'écriture, stables), sans autre travail.
+Étendre les sages (les Sabouraïm, d'autres Amoraïm, d'autres sigles de maîtres : רשב״א, ר״ז…), seulement avec des faits sûrs ; relire par une personne
+compétente. L'extension à 600–800 mots par paliers. Le jeu d'entraînement (« Mots de la Guémara ») lit ces trois fichiers : **tout mot, abréviation ou sage
+ajouté devient aussitôt une carte du jeu** (identifiants `w:`, `a:`, `s:` + les lettres de l'écriture, stables), sans autre travail.

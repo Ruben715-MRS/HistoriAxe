@@ -893,7 +893,7 @@ test('dictionnaire araméen : l\'onglet « Sages » cherche un maître, affiche 
     const total = await page.locator('#tool-gemara-list .lex-card').count();
     expect(total).toBeGreaterThanOrEqual(30);
     await expect(page.locator('#tool-gemara-msg')).toContainText('sages du dictionnaire');
-    await expect(page.locator('#tool-gemara-cats button')).toHaveText(['Toutes', 'Tannaïm', 'Amoraïm d’Israël', 'Amoraïm de Babylonie']);
+    await expect(page.locator('#tool-gemara-cats button')).toHaveText(['Toutes', 'Zougot (avant les Tannaïm)', 'Tannaïm', 'Amoraïm d’Israël', 'Amoraïm de Babylonie']);
 
     // Français, avec une autre graphie ; hébreu sans le titre.
     await page.locator('#tool-gemara-input').fill('Akiba');
@@ -904,11 +904,13 @@ test('dictionnaire araméen : l\'onglet « Sages » cherche un maître, affiche 
     await page.locator('#tool-gemara-input').fill('אביי');
     await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('אַבָּיֵי');
 
-    // Les liens : de Rabbi Akiva à l'un de ses disciples, puis à son propre maître. Un maître sans fiche reste du texte simple.
+    // Les liens : de Rabbi Akiva à l'un de ses maîtres (qui a sa fiche), puis à l'un de ses disciples, puis à son propre maître.
     await page.locator('#tool-gemara-input').fill('Rabbi Akiva');
     const fiche = page.locator('#tool-gemara-list .lex-card').first();
     await expect(fiche).toContainText('Nahoum Ich Gamzou');
-    expect(await fiche.getByRole('button', { name: /Nahoum/ }).count()).toBe(0);
+    await fiche.getByRole('button', { name: /Voir la fiche de Nahoum Ich Gamzou/ }).click();
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('נַחוּם אִישׁ גַּם זוּ');
+    await page.locator('#tool-gemara-list .lex-card').first().getByRole('button', { name: /Voir la fiche de Rabbi Akiva/ }).click();
     await fiche.getByRole('button', { name: /Voir la fiche de Rabbi Meïr/ }).click();
     await expect(page.locator('#tool-gemara-input')).toHaveValue('Rabbi Meïr');
     await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('רַבִּי מֵאִיר');
@@ -934,6 +936,50 @@ test('dictionnaire araméen : l\'onglet « Sages » cherche un maître, affiche 
     await expect(page.locator('#tool-gemara-input')).toHaveValue('');
     await expect(page.locator('#tool-gemara-tier-block')).toBeVisible();
     await expect(page.locator('#tool-gemara-cats-label')).toHaveText('Catégorie');
+
+    // Pas de défilement horizontal sur un téléphone.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
+test('dictionnaire araméen : les sigles de maîtres — un sigle mène à ses maîtres, un maître à ses sigles, un sigle ambigu les propose tous', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Dictionnaire français – araméen');
+    await page.locator('#tool-gemara-tab-abbr').click();
+    await expect(page.locator('#tool-gemara-cats button')).toContainText(['Toutes', 'Poser une question', 'Raisonner', 'Citer une source', 'Textes et références', 'Droit', 'Désigner un sage']);
+
+    // Un sigle ordinaire de maître : une fiche, un bouton vers le maître.
+    await page.locator('#tool-gemara-input').fill('ר״ע');
+    const akiva = page.locator('#tool-gemara-list .lex-card').first();
+    await expect(akiva.locator('.lex-he')).toHaveText('ר״ע');
+    await expect(akiva).toContainText('Désigner un sage');
+    await expect(akiva).not.toContainText('selon le contexte');
+    await akiva.getByRole('button', { name: /Voir la fiche de Rabbi Akiva/ }).click();
+    await expect(page.locator('#tool-gemara-tab-sages')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('רַבִּי עֲקִיבָא');
+    // Et le chemin inverse : la fiche du maître porte son sigle, en bouton vers l'abréviation.
+    await page.locator('#tool-gemara-list .lex-card').first().getByRole('button', { name: /Voir l’abréviation ר״ע/ }).click();
+    await expect(page.locator('#tool-gemara-tab-abbr')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('ר״ע');
+
+    // Un sigle ambigu : « selon le contexte », et tous les maîtres possibles en boutons.
+    await page.locator('#tool-gemara-input').fill('ר״י');
+    const yod = page.locator('#tool-gemara-list .lex-card').first();
+    await expect(yod).toContainText('selon le contexte');
+    await expect(yod).toContainText('Peut désigner');
+    await expect(yod.getByRole('button', { name: /Voir la fiche de/ })).toHaveCount(5);
+    await yod.getByRole('button', { name: /Voir la fiche de Rabbi Yohanan/ }).click();
+    await expect(page.locator('#tool-gemara-tab-sages')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('רַבִּי יוֹחָנָן');
+
+    // Dans l'onglet des sages, un sigle ambigu propose ses candidats, et eux seuls.
+    await page.locator('#tool-gemara-input').fill('ר״ח');
+    await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(3);
+    await expect(page.locator('#tool-gemara-list')).toContainText('Rav Hisda');
+    // Le groupe des Zougot, et les maîtres de Hillel qui ont maintenant leur fiche.
+    await page.locator('#tool-gemara-input').fill('Hillel');
+    const hillel = page.locator('#tool-gemara-list .lex-card').first();
+    await hillel.getByRole('button', { name: /Voir la fiche de Chémaya/ }).click();
+    await expect(page.locator('#tool-gemara-list .lex-card').first()).toContainText('Zougot (avant les Tannaïm)');
 
     // Pas de défilement horizontal sur un téléphone.
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);

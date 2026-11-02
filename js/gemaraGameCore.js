@@ -14,7 +14,9 @@
 //  - mot         : ar-fr « que veut dire ce mot ? » (le mot vocalisé, quatre traductions) · fr-ar « comment dit-on… en araméen ? » ;
 //  - abréviation : sigle-fr « que signifie ce sigle ? » · fr-sigle « quelle abréviation correspond à… ? » ;
 //  - sage        : sage-name « qui est ce sage ? » (son nom hébreu, quatre noms français) · sage-era « à quelle époque a-t-il enseigné ? »
-//                  (trois réponses : Tannaïm, Amoraïm d'Israël, Amoraïm de Babylonie).
+//                  (quatre réponses : Zougot, Tannaïm, Amoraïm d'Israël, Amoraïm de Babylonie).
+// Les sigles de maîtres (ר״ע, ר״מ…) sont des abréviations comme les autres, quand ils ne désignent qu'un maître ; ceux dont le sens dépend du passage
+// (ר״י, ר״א, ר״ג, ר״ח) n'ont pas de bonne réponse unique : ils sont dans le dictionnaire, pas dans le jeu.
 // Seules des questions à réponse certaine : jamais « qui est le disciple de… ? », dont la liste est incomplète (un vrai disciple non listé serait
 // compté faux). Deux mots ou abréviations qui partagent une traduction ne sont jamais proposés ensemble, et leur libellé reçoit une seconde
 // traduction quand la première est ambiguë, pour qu'une seule réponse soit juste.
@@ -26,7 +28,7 @@
     'use strict';
 
     var ROUNDS = 10;          // questions par partie
-    var CHOICES = 4;          // réponses proposées (trois pour l'époque d'un sage : il n'y a que trois groupes)
+    var CHOICES = 4;          // réponses proposées (l'époque d'un sage en propose autant que de groupes : quatre)
     var POINTS = 100;         // par bonne réponse
     var MASTERED_BOX = 4;     // boîte à partir de laquelle une carte est « maîtrisée » (intervalle de 14 jours atteint)
     var NEW_PER_SESSION = 5;  // cartes nouvelles au plus par partie…
@@ -41,7 +43,8 @@
     var ALL = [];
     var BY_ID = {};
     Gemara.ENTRIES.forEach(function (e) { ALL.push({ id: 'w:' + e.key, kind: 'w', ref: e, key: e.key, priority: e.tier === 1 ? 1 : 3 }); });
-    Gemara.ABBREVIATIONS.forEach(function (a) { ALL.push({ id: 'a:' + a.key, kind: 'a', ref: a, key: a.key, priority: 2 }); });
+    // Un sigle qui désigne plusieurs maîtres (ר״י…) n'est pas une carte : sa bonne réponse dépend du passage, il n'y en a pas une seule.
+    Gemara.ABBREVIATIONS.forEach(function (a) { if (!a.ambiguous) ALL.push({ id: 'a:' + a.key, kind: 'a', ref: a, key: a.key, priority: a.cat === 'sages' ? 3 : 2 }); });
     Gemara.SAGES.forEach(function (s) { ALL.push({ id: 's:' + s.key, kind: 's', ref: s, key: s.key, priority: s.fame === 3 ? 2 : s.fame === 2 ? 3 : 4 }); });
     ALL.forEach(function (c, i) { c.order = i; BY_ID[c.id] = c; });
 
@@ -81,8 +84,16 @@
     // L'écriture affichée d'une carte en hébreu : le mot vocalisé, le sigle, ou le nom du sage.
     function hebrewOf(c) { return c.kind === 'w' ? c.ref.he : c.kind === 'a' ? c.ref.sigle : c.ref.he; }
 
+    // Le groupe d'une carte, pour choisir des fausses pistes du même genre : l'époque d'un sage, « sages » ou « autres » pour une abréviation.
+    function groupOf(c) {
+        if (c.kind === 's') return c.ref.grp;
+        if (c.kind === 'a') return c.ref.cat === 'sages' ? 'sages' : 'autres';
+        return null;
+    }
+
     // --- Les mauvaises réponses ------------------------------------------------------------------------------------------
-    // `count` cartes du même genre que `card` (de préférence du même groupe pour un sage), qui ne partagent aucune traduction avec elle et dont
+    // `count` cartes du même genre que `card` (de préférence du même groupe : la même époque pour un sage, un autre sigle de maître pour un sigle de maître,
+    // pour que la bonne réponse ne se devine pas à la seule présence d'un nom propre), qui ne partagent aucune traduction avec elle et dont
     // l'étiquette (`labelFn`) diffère de toutes les autres : la bonne réponse est la seule possible.
     function distractors(card, rng, count, labelFn) {
         var taken = {};
@@ -90,9 +101,10 @@
         var candidates = Arcade.shuffle(ALL.filter(function (c) {
             return c.kind === card.kind && c.id !== card.id && (card.kind === 's' || !overlaps(card, c));
         }), rng);
-        if (card.kind === 's') {
-            var same = candidates.filter(function (c) { return c.ref.grp === card.ref.grp; });
-            candidates = same.concat(candidates.filter(function (c) { return c.ref.grp !== card.ref.grp; }));
+        var group = groupOf(card);
+        if (group) {
+            var same = candidates.filter(function (c) { return groupOf(c) === group; });
+            candidates = same.concat(candidates.filter(function (c) { return groupOf(c) !== group; }));
         }
         var out = [];
         candidates.forEach(function (c) {
@@ -228,7 +240,7 @@
             q.options = all.map(function (c) { return { label: hebrewOf(c), lang: 'he' }; });
             q.answer = all.indexOf(card);
         } else {
-            // sage-era : trois réponses, toujours dans l'ordre chronologique.
+            // sage-era : une réponse par groupe, toujours dans l'ordre chronologique.
             q.shown = card.ref.name;
             q.shownLang = 'fr';
             q.options = Gemara.SAGE_GROUPS.map(function (g) { return { label: g, lang: 'grp' }; });

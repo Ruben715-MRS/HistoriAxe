@@ -21,9 +21,10 @@ function seeded(seed) {
 
 test('les cartes : un mot, une abréviation ou un sage, un identifiant stable et unique', () => {
     const all = G.cards('all');
-    assert.equal(all.length, D.ENTRIES.length + D.ABBREVIATIONS.length + D.SAGES.length);
+    // Les sigles qui désignent plusieurs maîtres (ר״י…) ne sont pas des cartes : pas de bonne réponse unique.
+    assert.equal(all.length, D.ENTRIES.length + D.ABBREVIATIONS.filter(a => !a.ambiguous).length + D.SAGES.length);
     assert.equal(G.cards('words').length, D.ENTRIES.length);
-    assert.equal(G.cards('abbr').length, D.ABBREVIATIONS.length);
+    assert.equal(G.cards('abbr').length, D.ABBREVIATIONS.filter(a => !a.ambiguous).length);
     assert.equal(G.cards('sages').length, D.SAGES.length);
     const ids = new Set();
     all.forEach(c => {
@@ -55,7 +56,7 @@ test('les questions : pour chaque carte et chaque sorte, une seule bonne répons
                 assert.equal(q.type, type);
                 const labels = q.options.map(o => o.label);
                 assert.equal(new Set(labels).size, labels.length, c.id + ' ' + type + ' : propositions en double ' + labels.join(' | '));
-                assert.equal(q.options.length, type === 'sage-era' ? 3 : G.CHOICES, c.id + ' ' + type);
+                assert.equal(q.options.length, type === 'sage-era' ? D.SAGE_GROUPS.length : G.CHOICES, c.id + ' ' + type);
                 const expected = type === 'ar-fr' || type === 'sigle-fr' || type === 'sage-name' ? G.labelOf(c) : type === 'sage-era' ? c.ref.grp : G.hebrewOf(c);
                 assert.equal(q.options[q.answer].label, expected, c.id + ' ' + type + ' : la bonne réponse');
             }
@@ -96,7 +97,7 @@ test('les questions : le libellé reçoit une seconde traduction quand la premi�
     assert.ok(labels.length > 0);
 });
 
-test('les questions : l\'époque d\'un sage a trois réponses, dans l\'ordre chronologique', () => {
+test('les questions : l\'époque d\'un sage a une réponse par groupe, dans l\'ordre chronologique', () => {
     const rabbi = G.cards('sages').find(c => c.ref.name === 'Rabbi Akiva');
     const q = G.createGame({ cardIds: [rabbi.id], types: { [rabbi.id]: 'sage-era' } }).questions[0];
     assert.deepEqual(q.options.map(o => o.label), D.SAGE_GROUPS);
@@ -105,7 +106,8 @@ test('les questions : l\'époque d\'un sage a trois réponses, dans l\'ordre chr
     assert.equal(q.shown, 'Rabbi Akiva');
     assert.equal(q.shownLang, 'fr');
     const rav = G.cards('sages').find(c => c.ref.name === 'Abayé');
-    assert.equal(G.createGame({ cardIds: [rav.id], types: { [rav.id]: 'sage-era' } }).questions[0].options[2].label, 'amoraim_babylonie');
+    assert.equal(G.createGame({ cardIds: [rav.id], types: { [rav.id]: 'sage-era' } }).questions[0].options[3].label, 'amoraim_babylonie');
+    assert.equal(D.SAGE_GROUPS[0], 'zougot', 'les maîtres d\'avant les Tannaïm viennent en premier');
 });
 
 test('les questions : un sage « qui est-ce ? » montre son nom hébreu, et les fausses pistes sont d\'abord de la même époque', () => {
@@ -173,13 +175,13 @@ test('le bilan : cartes maîtrisées, en cours, jamais vues, à réviser', () =>
         [c.id]: { box: 2, lastReviewed: now - 3600_000, failCount: 0, successCount: 1 }
     } };
     const s = G.summary(progress, 'words', now);
-    assert.equal(s.total, 37);
+    assert.equal(s.total, D.ENTRIES.length);
     assert.equal(s.mastered, 1);
     assert.equal(s.learning, 2);
-    assert.equal(s.unseen, 34);
+    assert.equal(s.unseen, D.ENTRIES.length - 3);
     assert.equal(s.due, 2, 'la carte révisée il y a une heure n\'est pas due');
     assert.equal(G.summary(progress, 'abbr', now).mastered, 0, 'une autre section est vide');
-    assert.equal(G.summary({}, 'all', now).total, 108);
+    assert.equal(G.summary({}, 'all', now).total, G.cards('all').length);
 });
 
 test('une première partie : dix cartes nouvelles, l\'essentiel d\'abord, aucune sorte de question avancée', () => {
@@ -292,4 +294,31 @@ test('les textes du jeu existent tous dans ui/fr.json', () => {
     assert.ok(used.size > 20);
     used.forEach(k => assert.ok(typeof ui.gemgame[k] === 'string' && ui.gemgame[k].length > 0, 'gemgame.' + k + ' manque dans ui/fr.json'));
     assert.equal(ui.gemgame.title, 'Mots de la Guémara');
+});
+
+test('le jeu : les sigles ambigus n\'y sont pas, les sigles d\'un seul maître y sont, avec des fausses pistes du même genre', () => {
+    const cards = G.cards('abbr');
+    ['ר״י', 'ר״א', 'ר״ג', 'ר״ח'].forEach(sg => assert.ok(!cards.some(c => c.ref.sigle === sg), sg + ' ne doit pas être une carte'));
+    const akiva = cards.find(c => c.ref.sigle === 'ר״ע');
+    assert.ok(akiva, 'ר״ע est une carte');
+    assert.equal(G.labelOf(akiva), 'Rabbi Akiva');
+    // Les fausses pistes d'un sigle de maître sont d'abord d'autres maîtres : la bonne réponse ne se devine pas à son nom propre.
+    for (let rep = 0; rep < 40; rep++) {
+        const q = G.createGame({ cardIds: [akiva.id], types: { [akiva.id]: 'sigle-fr' }, rng: seeded(rep) }).questions[0];
+        assert.equal(q.shown, 'ר״ע');
+        q.options.forEach(o => assert.ok(D.sageByName(o.label), 'une fausse piste qui n\'est pas un maître : ' + o.label));
+    }
+    // Et l'inverse : un sigle ordinaire n'a pas de maître parmi ses fausses pistes tant qu'il y a assez d'abréviations ordinaires.
+    const ordinary = cards.find(c => c.ref.sigle === 'מ״ט');
+    for (let rep = 0; rep < 40; rep++) {
+        const q = G.createGame({ cardIds: [ordinary.id], types: { [ordinary.id]: 'sigle-fr' }, rng: seeded(rep) }).questions[0];
+        q.options.forEach(o => assert.ok(!D.sageByName(o.label), 'un maître parmi les fausses pistes de מ״ט : ' + o.label));
+    }
+});
+
+test('le jeu : l\'époque d\'un sage propose les quatre groupes, Zougot compris', () => {
+    const chemaya = G.cards('sages').find(c => c.ref.name === 'Chémaya');
+    const q = G.createGame({ cardIds: [chemaya.id], types: { [chemaya.id]: 'sage-era' } }).questions[0];
+    assert.deepEqual(q.options.map(o => o.label), ['zougot', 'tannaim', 'amoraim_israel', 'amoraim_babylonie']);
+    assert.equal(q.options[q.answer].label, 'zougot');
 });

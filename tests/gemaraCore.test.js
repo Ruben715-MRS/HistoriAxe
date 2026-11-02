@@ -188,7 +188,7 @@ test('abréviations : le sigle initial est bien celui du développé (les lettre
     // Un sigle est fait de la première lettre de chaque mot du développé (hors préfixe collé) ; le seul écart connu est listé.
     const known = new Set(['וכו׳']);        // « וכולי » : le sigle garde trois lettres du mot
     G.ABBREVIATIONS.forEach(a => {
-        if (known.has(a.sigle)) return;
+        if (known.has(a.sigle) || a.cat === 'sages') return;     // les sigles de sages : voir plus bas (initiales du nom hébreu de chaque sage)
         const initials = a.wordKeys.map(w => w.charAt(0)).join('');
         assert.equal(a.key, initials, a.sigle + ' ≠ initiales de « ' + a.full + ' »');
     });
@@ -272,7 +272,8 @@ test('sages : maîtres et disciples — un lien pointe vers une fiche, jamais ve
     G.SAGES.forEach(a => a.masters.forEach(n => { const b = sage(n); if (b) assert.ok(b.disciples.includes(a.name), n + ' devrait citer ' + a.name + ' comme disciple'); }));
     assert.equal(sage('Rabbi Akiva').name, 'Rabbi Akiva');
     assert.equal(sage('rabbi akiva').name, 'Rabbi Akiva', 'sans tenir compte de la casse');
-    assert.equal(sage('Nahoum Ich Gamzou'), null, 'un maître sans fiche reste du texte simple');
+    assert.equal(sage('Nahoum Ich Gamzou').name, 'Nahoum Ich Gamzou', 'le maître de Rabbi Akiva a sa fiche');
+    assert.equal(sage('Quelqu\'un qui n\'est pas dans le dictionnaire'), null, 'sans fiche : du texte simple');
 });
 
 test('sages : quelques faits sûrs, pour garder les données honnêtes', () => {
@@ -331,4 +332,76 @@ test('les sages : le filtre par époque et lieu', () => {
     assert.equal(G.filterSages(all).length, all.length);
     const sum = G.SAGE_GROUPS.reduce((n, g) => n + G.filterSages(all, { grp: g }).length, 0);
     assert.equal(sum, all.length);
+});
+
+// --- Les sigles de sages et les nouveaux groupes -------------------------------------------------------------------------------------
+
+test('les sigles de sages : chaque sage cité existe, et le sigle est fait des initiales de son nom hébreu', () => {
+    const sageSigles = G.ABBREVIATIONS.filter(a => a.cat === 'sages');
+    assert.ok(sageSigles.length >= 8, 'effectif : ' + sageSigles.length);
+    sageSigles.forEach(a => {
+        assert.ok(a.sages.length >= 1, a.sigle);
+        const designated = G.sagesOf(a);
+        assert.equal(designated.length, a.sages.length, a.sigle + ' : un sage cité n\'a pas de fiche');
+        designated.forEach(s => {
+            const initials = s.he.split(/[\s־]+/).map(w => L.normalizeHebrew(w).charAt(0)).join('');
+            assert.ok(initials.startsWith(a.key), a.sigle + ' n\'est pas fait des initiales de ' + s.name + ' (' + initials + ')');
+            assert.ok(s.sigles.includes(a), s.name + ' devrait connaître le sigle ' + a.sigle);
+        });
+        // Développé, transcription et traductions viennent des fiches : elles ne peuvent pas se contredire.
+        assert.equal(a.full, designated.map(s => s.he).join(' / '));
+        assert.deepEqual(a.fr, designated.map(s => s.name));
+        assert.equal(a.ambiguous, a.sages.length > 1);
+    });
+    G.SAGES.forEach(s => s.sigles.forEach(a => assert.ok(a.sages.includes(s.name), s.name + ' / ' + a.sigle)));
+});
+
+test('les sigles ambigus sont là, avec tous leurs candidats : ר״י, ר״א, ר״ג, ר״ח', () => {
+    const by = (sigle) => G.ABBREVIATIONS.find(a => a.sigle === sigle);
+    ['ר״י', 'ר״א', 'ר״ג', 'ר״ח'].forEach(sg => assert.ok(by(sg) && by(sg).ambiguous, sg + ' est ambigu'));
+    ['ר״ע', 'ר״מ', 'ר״ל', 'רשב״י', 'רשב״ג', 'ריב״ז', 'ר״ש'].forEach(sg => assert.ok(by(sg) && !by(sg).ambiguous, sg + ' désigne un seul maître'));
+    assert.ok(by('ר״י').sages.includes('Rabbi Yohanan') && by('ר״י').sages.length >= 4);
+    assert.deepEqual(by('ר״ג').sages, ['Rabban Gamliel de Yavné', 'Rabban Gamliel l’Ancien']);
+    assert.ok(by('ר״ח').note.includes('ראש חודש'), 'ר״ח peut aussi être « début du mois »');
+    assert.equal(by('ר״ע').sages[0], 'Rabbi Akiva');
+});
+
+test('recherche : un sigle trouve ses maîtres (et eux seuls), un maître trouve son sigle', () => {
+    assert.deepEqual(names(G.searchSages('ר״ע')), ['Rabbi Akiva']);
+    assert.deepEqual(names(G.searchSages('רע')), ['Rabbi Akiva'], 'sans guillemet');
+    const yod = names(G.searchSages('ר״י'));
+    assert.ok(yod.length >= 4 && yod.includes('Rabbi Yohanan') && yod.includes('Rabbi Yehouda bar Ilaï'));
+    assert.ok(!yod.includes('Rech Lakich'), 'pas les noms qui commencent par les mêmes lettres');
+    assert.deepEqual(names(G.searchSages('ר״ח')).sort(), ['Rabbi Hanina bar Hama', 'Rabbi Hiyya', 'Rav Hisda'].sort());
+    assert.equal(firstSigle('akiva'), 'ר״ע', 'par le nom du maître, dans les abréviations');
+    assert.ok(sigles(G.searchAbbreviations('Yohanan')).includes('ר״י') && sigles(G.searchAbbreviations('Yohanan')).includes('ריב״ז'));
+    assert.deepEqual(G.sageByName('Rabbi Akiva').sigles.map(a => a.sigle), ['ר״ע']);
+    assert.deepEqual(G.sageByName('Rabbi Chimon bar Yohaï').sigles.map(a => a.sigle).sort(), ['רשב״י', 'ר״ש'].sort());
+});
+
+test('le groupe des Zougot : les maîtres d\'avant les Tannaïm, rangés avant eux', () => {
+    const zougot = G.SAGES.filter(a => a.grp === 'zougot');
+    assert.ok(zougot.length >= 8, 'effectif : ' + zougot.length);
+    assert.equal(G.SAGES[0].grp, 'zougot');
+    assert.deepEqual(['Chémaya', 'Avtalyon'].map(n => sage(n).grp), ['zougot', 'zougot']);
+    assert.deepEqual(sage('Hillel').masters, ['Chémaya', 'Avtalyon'], 'les maîtres de Hillel ont maintenant leur fiche');
+    assert.equal(sage('Hillel').grp, 'tannaim');
+    assert.ok(sage('Chimon HaTsadik').disciples.includes('Antigonos de Sokho'));
+    zougot.forEach(a => assert.ok(a.period.includes('av. J.-C.'), a.name + ' : une époque avant notre ère'));
+});
+
+test('les femmes citées : elles ont leur fiche, avec la source du récit', () => {
+    ['Bruria', 'Imma Chalom', 'Rachel (épouse de Rabbi Akiva)', 'Yalta'].forEach(n => {
+        const a = sage(n);
+        assert.ok(a, n);
+        assert.match(a.bio, /\([A-Z][^)]*\d+[ab]/, n + ' : la source du récit (traité et page)');
+    });
+    assert.equal(sage('Yalta').grp, 'amoraim_babylonie');
+    assert.ok(G.searchSages('rachel').results.some(a => a.name.startsWith('Rachel')));
+});
+
+test('recherche d\'une abréviation : un sigle exact ne ramène pas ceux qui commencent par les mêmes lettres', () => {
+    assert.deepEqual(sigles(G.searchAbbreviations('ר״י')), ['ר״י']);
+    assert.deepEqual(sigles(G.searchAbbreviations('ר״ש')), ['ר״ש']);
+    assert.deepEqual(sigles(G.searchAbbreviations('רשב')).sort(), ['רשב״י', 'רשב״ג'].sort(), 'une saisie partielle propose encore les sigles qui commencent ainsi');
 });

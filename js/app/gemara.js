@@ -210,7 +210,7 @@ function gemaraAbbrCard(abbr) {
     head.appendChild(tr);
     const cat = document.createElement('span');
     cat.className = 'tool-small lex-pos';
-    cat.textContent = t('tools.gemara_abbr_cat_' + abbr.cat);
+    cat.textContent = t('tools.gemara_abbr_cat_' + abbr.cat) + (abbr.ambiguous ? ' · ' + t('tools.gemara_abbr_context') : '');
     head.appendChild(cat);
     gemaraMasteredMark(head, 'a:' + abbr.key);
     card.appendChild(head);
@@ -225,6 +225,27 @@ function gemaraAbbrCard(abbr) {
         note.className = 'tool-small';
         note.textContent = abbr.note;
         card.appendChild(note);
+    }
+
+    // Un sigle de sage : les maîtres qu'il désigne, en boutons vers leurs fiches (plusieurs si le sens dépend du passage).
+    const designated = GemaraCore.sagesOf(abbr);
+    if (designated.length) {
+        const row = document.createElement('div');
+        row.className = 'lex-rel';
+        const label = document.createElement('span');
+        label.className = 'tool-small';
+        label.textContent = t(designated.length > 1 ? 'tools.gemara_abbr_designates_many' : 'tools.gemara_abbr_designates_one');
+        row.appendChild(label);
+        designated.forEach(sage => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tool-history-chip lex-chip';
+            btn.textContent = sage.name;
+            btn.setAttribute('aria-label', t('tools.gemara_sage_link_aria', { name: sage.name }));
+            btn.onclick = () => toolGemaraShow('sages', sage.name);
+            row.appendChild(btn);
+        });
+        card.appendChild(row);
     }
 
     const word = GemaraCore.wordOf(abbr);
@@ -310,6 +331,25 @@ function gemaraSageCard(sage) {
     bio.textContent = sage.bio;
     card.appendChild(bio);
 
+    // Les sigles par lesquels on le désigne (ר״ע pour Rabbi Akiva), en boutons vers l'onglet des abréviations.
+    if (sage.sigles.length) {
+        const row = document.createElement('div');
+        row.className = 'lex-rel';
+        const label = document.createElement('span');
+        label.className = 'tool-small';
+        label.textContent = t('tools.gemara_sage_sigles');
+        row.appendChild(label);
+        sage.sigles.forEach(abbr => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tool-history-chip lex-chip';
+            btn.setAttribute('aria-label', t('tools.gemara_sage_sigle_aria', { sigle: abbr.sigle }));
+            btn.appendChild(gemaraHebrew('span', abbr.sigle));
+            btn.onclick = () => toolGemaraShow('abbr', abbr.sigle);
+            row.appendChild(btn);
+        });
+        card.appendChild(row);
+    }
     if (sage.masters.length) card.appendChild(gemaraRelations(t('tools.gemara_sage_masters'), sage.masters));
     if (sage.disciples.length) card.appendChild(gemaraRelations(t('tools.gemara_sage_disciples'), sage.disciples));
     return card;
