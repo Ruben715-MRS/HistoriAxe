@@ -109,7 +109,7 @@ function renderCommandments() {
         list.start = number + 1;
         group.items.forEach(itemId => {
             number++;
-            list.appendChild(commandmentItem(set.id, itemId, hebrew));
+            list.appendChild(commandmentItem(set.id, itemId, hebrew, !group.hideRefs));
         });
         section.appendChild(list);
         body.appendChild(section);
@@ -328,7 +328,7 @@ function sectionThemeMenu(set) {
     return select;
 }
 
-function commandmentItem(setId, itemId, hebrew) {
+function commandmentItem(setId, itemId, hebrew, showRef = true) {
     const key = field => CommandmentsCore.itemKey(setId, itemId, field);
     const li = document.createElement('li');
     li.className = 'cmd-item';
@@ -357,7 +357,7 @@ function commandmentItem(setId, itemId, hebrew) {
     text.textContent = cmdText(key('text'));
     li.appendChild(text);
 
-    const ref = cmdText(key('ref'));
+    const ref = showRef && cmdText(key('ref'));
     if (ref) {
         const r = document.createElement('p');
         r.className = 'cmd-ref';
