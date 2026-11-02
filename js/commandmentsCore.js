@@ -144,7 +144,9 @@
             restartPerGroup: true,
             groups: [
                 { id: 'piliers', items: ['p1', 'p2', 'p3'] },
-                { id: 'qualites', items: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18', 'q19', 'q20', 'q21', 'q22', 'q23', 'q24', 'q25', 'q26', 'q27', 'q28', 'q29', 'q30', 'q31', 'q32', 'q33', 'q34', 'q35', 'q36', 'q37', 'q38', 'q39', 'q40', 'q41', 'q42', 'q43', 'q44', 'q45', 'q46', 'q47', 'q48', 'q49', 'q50', 'q51'] },
+                { id: 'qualites', items: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18', 'q19', 'q20', 'q21', 'q22', 'q23', 'q24', 'q25', 'q26', 'q27', 'q28', 'q29', 'q30', 'q31', 'q32', 'q33', 'q34', 'q35', 'q36', 'q37', 'q38', 'q39', 'q40', 'q41', 'q42', 'q43', 'q44', 'q45', 'q46', 'q47', 'q48'] },
+                // Les trois compléments de la formulation classique (49 à 51) : présentés à part, sans entrée de menu, numérotés à la suite.
+                { id: 'complements', items: ['q49', 'q50', 'q51'], continues: true, menu: false },
                 { id: 'maximes', items: ['x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'x7', 'x8', 'x9', 'x10', 'x11'] }
             ]
         },
@@ -224,14 +226,16 @@
     }
 
     // Tous les éléments d'une liste, dans l'ordre, avec leur numéro (1, 2, 3…). Par défaut, les numéros se suivent d'un thème à l'autre (c'est le
-    // cas des travaux du Chabbat, numérotés selon la Michna) ; avec `restartPerGroup`, chaque thème recommence à 1.
+    // cas des travaux du Chabbat, numérotés selon la Michna) ; avec `restartPerGroup`, chaque thème recommence à 1, sauf un groupe marqué
+    // `continues` (la suite du thème précédent).
     function itemsOf(setId) {
         var set = getSet(setId);
         if (!set) return [];
         var out = [];
+        var n = 0;
         set.groups.forEach(function (g) {
-            var start = set.restartPerGroup ? 0 : out.length;
-            g.items.forEach(function (id, i) { out.push({ id: id, group: g.id, n: start + i + 1 }); });
+            if (set.restartPerGroup && !g.continues) n = 0;
+            g.items.forEach(function (id) { n++; out.push({ id: id, group: g.id, n: n }); });
         });
         return out;
     }

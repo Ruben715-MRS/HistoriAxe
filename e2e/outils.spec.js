@@ -1032,7 +1032,7 @@ test('textes de référence : navigation entre les sections, par les onglets', a
     await expect(page.locator('#tool-commandments-tab-avot')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(65);
     await expect(page.locator('#tool-commandments-theme-avot option')).toHaveCount(4); // 3 thèmes + l'invite
-    await page.locator('#tool-commandments-theme-avot').selectOption({ label: 'Les qualités pour acquérir la Torah (6:6)' });
+    await page.locator('#tool-commandments-theme-avot').selectOption({ label: 'Les 48 qualités pour acquérir la Torah (6:6)' });
     await expect(page.locator('#cmd-group-avot-qualites')).toBeInViewport();
     await expect(page.locator('#cmd-group-avot-qualites .cmd-item').first()).toContainText("L'étude");
 
