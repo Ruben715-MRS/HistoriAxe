@@ -14,6 +14,8 @@ let gemaraTab = 'words';
 let gemaraTier = 'all';
 let gemaraCat = 'all';
 let gemaraLast = null;
+// Les cartes maîtrisées au jeu « Mots de la Guémara » (identifiants « w:… », « a:… », « s:… »), relevées une fois par affichage : leur fiche porte une marque.
+let gemaraMastered = null;
 
 function toolGemaraInit() {
     toolEl('tool-gemara-input').value = '';
@@ -138,6 +140,7 @@ function gemaraCard(entry) {
     cat.textContent = t('tools.gemara_cat_' + entry.cat);
     head.appendChild(cat);
     head.appendChild(gemaraTierBadge(entry.tier));
+    gemaraMasteredMark(head, 'w:' + entry.key);
     card.appendChild(head);
 
     const fr = document.createElement('p');
@@ -209,6 +212,7 @@ function gemaraAbbrCard(abbr) {
     cat.className = 'tool-small lex-pos';
     cat.textContent = t('tools.gemara_abbr_cat_' + abbr.cat);
     head.appendChild(cat);
+    gemaraMasteredMark(head, 'a:' + abbr.key);
     card.appendChild(head);
 
     const fr = document.createElement('p');
@@ -293,6 +297,7 @@ function gemaraSageCard(sage) {
     when.textContent = t('tools.gemara_grp_' + sage.grp) + ' · ' + sage.period;
     head.appendChild(when);
     head.appendChild(gemaraPipBadge(sage.fame, t('tools.gemara_sage_fame_' + sage.fame)));
+    gemaraMasteredMark(head, 's:' + sage.key);
     card.appendChild(head);
 
     const name = document.createElement('p');
@@ -308,6 +313,23 @@ function gemaraSageCard(sage) {
     if (sage.masters.length) card.appendChild(gemaraRelations(t('tools.gemara_sage_masters'), sage.masters));
     if (sage.disciples.length) card.appendChild(gemaraRelations(t('tools.gemara_sage_disciples'), sage.disciples));
     return card;
+}
+
+// Ouvre un onglet avec une recherche (le jeu « Mots de la Guémara » mène ainsi à la fiche de la carte jouée) ; les filtres repartent à zéro.
+function toolGemaraShow(tab, text) {
+    gemaraTab = tab === 'abbr' || tab === 'sages' ? tab : 'words';
+    gemaraTier = 'all';
+    gemaraCat = 'all';
+    toolGemaraSearch(text);
+}
+
+// La marque « Maîtrisé » d'une fiche, si la carte l'est au jeu.
+function gemaraMasteredMark(head, id) {
+    if (!gemaraMastered || !gemaraMastered.has(id)) return;
+    const done = document.createElement('span');
+    done.className = 'lex-mastered';
+    done.textContent = '✓ ' + t('tools.lexicon_mastered');
+    head.appendChild(done);
 }
 
 // Remplit la recherche (par exemple avec une racine) et l'exécute.
@@ -330,6 +352,9 @@ function toolGemaraRender() {
     const msg = toolEl('tool-gemara-msg');
     const list = toolEl('tool-gemara-list');
     toolClear(list);
+    // Le bouton « S'entraîner » dit où l'on en est ; les fiches des cartes maîtrisées au jeu portent une marque.
+    gemaraMastered = typeof gemgameMasteredSet === 'function' ? gemgameMasteredSet() : null;
+    if (typeof gemgameProgressText === 'function') toolEl('tool-gemara-train-progress').textContent = gemgameProgressText();
     // L'onglet actif, le libellé et l'exemple de la saisie ; le palier ne concerne que les mots.
     const sages = gemaraTab === 'sages';
     ['words', 'abbr', 'sages'].forEach(tab => toolEl('tool-gemara-tab-' + tab).setAttribute('aria-pressed', tab === gemaraTab ? 'true' : 'false'));

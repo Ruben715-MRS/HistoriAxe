@@ -15157,9 +15157,12 @@ body[data-view-profile="religieux"] .league-btn {
 
 /* « Mots essentiels » (js/app/lexicon-game.js) : le mot hébreu à deviner, en grand */
 .lexgame-word { margin: 0 0 16px; text-align: center; font-size: 48px; line-height: 1.3; color: var(--text-dark); }
-#lexgame-play .wheel-feedback { margin-top: 12px; }
-#lexgame-feedback strong { display: block; margin-bottom: 4px; }
-#lexgame-feedback p { margin: 0 0 8px; }
+#lexgame-play .wheel-feedback,
+#gemgame-play .wheel-feedback { margin-top: 12px; }
+#lexgame-feedback strong,
+#gemgame-feedback strong { display: block; margin-bottom: 4px; }
+#lexgame-feedback p,
+#gemgame-feedback p { margin: 0 0 8px; }
 .lexgame-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .lex-train-btn { align-self: flex-start; }
 
@@ -15177,7 +15180,8 @@ body[data-view-profile="religieux"] .league-btn {
 .lexgame-word.is-french { font-size: 30px; font-weight: 700; }
 .lexgame-option-he { font-size: 28px; }
 .lexgame-option-num { font-size: 22px; font-variant-numeric: tabular-nums; }
-#lexgame-feedback-extra { color: var(--text-dark); }
+#lexgame-feedback-extra,
+#gemgame-feedback-note { color: var(--text-dark); }
 
 /* Offrandes et sacrifices (js/app/korbanot.js) */
 .kor-panel { max-width: 640px; }

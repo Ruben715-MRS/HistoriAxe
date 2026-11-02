@@ -65,5 +65,4 @@ les dates sont approximatives et les références (traité et page) ne figurent 
 
 ## Prochaines étapes prévues
 
-Étendre les sages à 80–120 (les écoles, les générations suivantes, les femmes savantes citées), rapprocher les sigles ambigus de leurs sages, le jeu
-d'entraînement sur le modèle de « Mots essentiels », puis l'extension à 600–800 mots par paliers.
+Étendre les sages à 80–120 (les écoles, les générations suivantes, les femmes savantes citées), rapprocher les sigles ambigus de leurs sages, l'extension à 600–800 mots par paliers. Le jeu d'entraînement (« Mots de la Guémara ») lit ces trois fichiers : **tout mot, abréviation ou sage ajouté devient aussitôt une carte du jeu** (identifiants `w:`, `a:`, `s:` + les lettres de l'écriture, stables), sans autre travail.

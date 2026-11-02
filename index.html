@@ -934,6 +934,14 @@
                     <small class="arcade-best" id="arcade-best-lexicon"></small>
                 </span>
             </button>
+            <button type="button" class="arcade-card" onclick="openGemaraGame('screen-arcade')">
+                <span class="arcade-card-icon" aria-hidden="true">📚</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="gemgame.title"></strong>
+                    <small data-i18n="gemgame.desc"></small>
+                    <small class="arcade-best" id="arcade-best-gemara"></small>
+                </span>
+            </button>
             </div>
         </section>
     </div>
@@ -1422,6 +1430,42 @@
             <p id="lexgame-over-text"></p>
             <p id="lexgame-over-progress"></p>
             <button type="button" class="btn" onclick="lexgameStart()" data-i18n="arcade.replay">Rejouer</button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN : MOTS DE LA GUÉMARA, jeu d'entraînement sur le dictionnaire araméen (js/app/gemara-game.js, js/gemaraGameCore.js) -->
+    <div id="screen-gemgame" class="list-screen hidden">
+        <button class="back-btn" onclick="gemgameBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="gemgame.title">Mots de la Guémara</h2>
+        <p class="modes-header-subtitle" id="gemgame-status" role="status"></p>
+        <div id="gemgame-setup" class="lexgame-setup">
+            <p class="lexgame-progress-text" id="gemgame-progress-text"></p>
+            <div class="lexgame-bar" id="gemgame-bar" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-labelledby="gemgame-progress-text"><i id="gemgame-bar-fill"></i></div>
+            <div class="lexgame-levels" id="gemgame-sections" role="group" aria-label="Ce qu'on révise" data-i18n-attr="aria-label:gemgame.section_aria"></div>
+            <p class="tool-small" id="gemgame-today"></p>
+            <button type="button" class="btn" onclick="gemgameStart()" data-i18n="arcade.play">Jouer</button>
+            <p class="tool-small" data-i18n="gemgame.how"></p>
+            <p class="tool-small" data-i18n="gemgame.how_types"></p>
+        </div>
+        <div id="gemgame-play" class="hidden">
+            <p class="cause-question" id="gemgame-question"></p>
+            <p class="lexgame-word" id="gemgame-word" lang="he" dir="rtl"></p>
+            <div class="cause-cards" id="gemgame-options"></div>
+            <div class="wheel-feedback hidden" id="gemgame-feedback" role="status">
+                <strong id="gemgame-feedback-title"></strong>
+                <p id="gemgame-feedback-text"></p>
+                <p class="tool-small hidden" id="gemgame-feedback-note"></p>
+                <div class="lexgame-actions">
+                    <button type="button" class="btn" id="gemgame-next" onclick="gemgameContinue()"></button>
+                    <button type="button" class="btn lexgame-dict-btn" onclick="gemgameOpenDictionary()" data-i18n="gemgame.dictionary">Voir dans le dictionnaire</button>
+                </div>
+            </div>
+        </div>
+        <div class="arcade-over hidden" id="gemgame-over">
+            <h3 data-i18n="arcade.over">Partie terminée</h3>
+            <p id="gemgame-over-text"></p>
+            <p id="gemgame-over-progress"></p>
+            <button type="button" class="btn" onclick="gemgameStart()" data-i18n="arcade.replay">Rejouer</button>
         </div>
     </div>
 
@@ -2346,6 +2390,7 @@
         <h2 class="header-title" data-i18n="tools.gemara_title">Dictionnaire français – araméen (Guémara)</h2>
         <p class="modes-header-subtitle" data-i18n="tools.gemara_intro"></p>
         <div class="tool-panel">
+            <button type="button" class="btn lex-train-btn" onclick="openGemaraGame('screen-tool-gemara')"><span data-i18n="gemgame.train">S'entraîner : Mots de la Guémara</span><small id="tool-gemara-train-progress"></small></button>
             <div class="tool-history-chips" id="tool-gemara-tabs" role="group" aria-label="Mots ou abréviations" data-i18n-attr="aria-label:tools.gemara_tabs_aria">
                 <button type="button" class="tool-history-chip" id="tool-gemara-tab-words" aria-pressed="true" onclick="toolGemaraTab('words')" data-i18n="tools.gemara_tab_words">Mots</button>
                 <button type="button" class="tool-history-chip" id="tool-gemara-tab-abbr" aria-pressed="false" onclick="toolGemaraTab('abbr')" data-i18n="tools.gemara_tab_abbr">Abréviations</button>
@@ -4263,6 +4308,8 @@
     <script src="js/gemaraData.js"></script>
     <script src="js/gemaraCore.js"></script>
     <script src="js/app/gemara.js"></script>
+    <script src="js/gemaraGameCore.js"></script>
+    <script src="js/app/gemara-game.js"></script>
     <script src="js/app/rewards.js"></script>
     <script src="js/app/clio.js"></script>
     <script src="js/app/streak-card.js"></script>

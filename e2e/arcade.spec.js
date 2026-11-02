@@ -7,7 +7,7 @@ const { test, expect, visibleScreen } = require('./fixtures');
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
         markRecapShownThisWeek();
-        ['historiaxe_arcade_v1', 'historiaxe_lexicon_v1', 'historiaxe_lexgame_prefs_v1', 'historiaxe_arcade_difficulty_v1', 'historiaxe_eras_v1', 'historiaxe_wheel_v1', 'historiaxe_advent_v1', 'historiaxe_halloween_v1', 'historiaxe_aprilfool_v1', 'historiaxe_chinesenewyear_v1'].forEach(k => localStorage.removeItem(k));
+        ['historiaxe_arcade_v1', 'historiaxe_lexicon_v1', 'historiaxe_lexgame_prefs_v1', 'historiaxe_gemara_v1', 'historiaxe_gemgame_prefs_v1', 'historiaxe_arcade_difficulty_v1', 'historiaxe_eras_v1', 'historiaxe_wheel_v1', 'historiaxe_advent_v1', 'historiaxe_halloween_v1', 'historiaxe_aprilfool_v1', 'historiaxe_chinesenewyear_v1'].forEach(k => localStorage.removeItem(k));
         localStorage.setItem('historiaxe_path_v1', JSON.stringify({ levels: {}, skipped: [] }));
         showScreen('screen-categories');
         initCategories();
@@ -210,12 +210,12 @@ test('Space Invaders : une période, des cartes qui descendent, un tir sur un an
     await expect(page.locator('#invaders-over')).toBeVisible();
 });
 
-test('la salle de jeux : quatre sections, vingt jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
+test('la salle de jeux : quatre sections, vingt et un jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     await expect(page.locator('#screen-arcade h2')).toHaveText('Salle de jeux');
     await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Jeux géographiques', 'Mini-jeux', "Jeux d'arcade", 'Jeux de réflexion']);
     // Seize jeux d'origine, le quiz des pays, la carte « Villes du monde », le Quiz des écritures (la section des jeux géographiques, en tête) ; le calendrier de l'Avent et le Quiz d'Halloween sont rangés dans la carte « Quiz des fêtes ».
-    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(20);
+    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(21);
     // Les cartes du menu disent où l'on en est.
     await expect(page.locator('#arcade-best-wheel')).toContainText('Pas encore joué');
     await page.evaluate(() => {
@@ -351,6 +351,114 @@ test('Mots essentiels : on rejoint le jeu depuis le dictionnaire, et on y revien
     // La partie rend la main au dictionnaire.
     await page.locator('#screen-lexgame .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+});
+
+test('Mots de la Guémara : une partie de dix questions, la progression enregistrée aussitôt, le meilleur score au menu', async ({ page }) => {
+    await page.locator('#btn-arcade').click();
+    await expect(page.locator('#arcade-best-gemara')).toContainText('Pas encore joué');
+    await page.locator('.arcade-card', { hasText: 'Mots de la Guémara' }).click();
+    expect(await visibleScreen(page)).toBe('screen-gemgame');
+    expect(await page.locator('#screen-gemgame').innerText()).not.toContain('gemgame.');
+    await expect(page.locator('#gemgame-progress-text')).toHaveText('0 carte sur 108 maîtrisée');
+    await expect(page.locator('#gemgame-sections button')).toHaveText(['Tout (108)', 'Mots (37)', 'Abréviations (36)', 'Sages (35)']);
+    await expect(page.locator('#gemgame-section-all')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('#gemgame-setup .btn').click();
+    await expect(page.locator('#gemgame-status')).toContainText('Question 1 sur 10');
+    // Une erreur : la bonne réponse en vert, la mauvaise en rouge, la fiche de la carte.
+    const wrong = await page.evaluate(() => { const q = GemaraGameCore.question(gemgame); return q.options.findIndex((_, i) => i !== q.answer); });
+    await page.locator('#gemgame-options .lexgame-option').nth(wrong).click();
+    await expect(page.locator('#gemgame-feedback-title')).toHaveText('Pas tout à fait');
+    await expect(page.locator('#gemgame-options .correct')).toHaveCount(1);
+    await expect(page.locator('#gemgame-options .wrong')).toHaveCount(1);
+    await expect(page.locator('#gemgame-feedback-text')).toContainText(':');
+    await page.locator('#gemgame-next').click();
+    // Les neuf autres, toutes justes : 900 points.
+    for (let i = 0; i < 9; i++) {
+        const right = await page.evaluate(() => GemaraGameCore.question(gemgame).answer);
+        await page.locator('#gemgame-options .lexgame-option').nth(right).click();
+        await expect(page.locator('#gemgame-feedback-title')).toHaveText('Bonne réponse');
+        await page.locator('#gemgame-next').click();
+    }
+    await expect(page.locator('#gemgame-over')).toBeVisible();
+    await expect(page.locator('#gemgame-over-text')).toContainText('9 bonnes réponses sur 10 : 900 points');
+    // Chaque réponse est enregistrée aussitôt, carte par carte (la clé qui part vers le compte) : neuf réussies (boîte 2), une ratée (boîte 1).
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('historiaxe_gemara_v1')));
+    expect(Object.keys(stored.cards)).toHaveLength(10);
+    Object.keys(stored.cards).forEach(id => expect(id).toMatch(/^[was]:/));
+    expect(Object.values(stored.cards).filter(c => c.box === 2)).toHaveLength(9);
+    expect(Object.values(stored.cards).filter(c => c.box === 1)).toHaveLength(1);
+    await expect(page.locator('#gemgame-over-progress')).toContainText('0 carte sur 108 maîtrisée');
+    await page.locator('#screen-gemgame .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-arcade');
+    await expect(page.locator('#arcade-best-gemara')).toContainText('900');
+});
+
+test('Mots de la Guémara : on choisit ce qu\'on révise, le choix est gardé, et l\'époque d\'un sage a trois réponses', async ({ page }) => {
+    await page.locator('#btn-arcade').click();
+    await page.locator('.arcade-card', { hasText: 'Mots de la Guémara' }).click();
+    await page.locator('#gemgame-section-sages').click();
+    await expect(page.locator('#gemgame-section-sages')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#gemgame-progress-text')).toHaveText('0 carte sur 35 maîtrisée');
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('historiaxe_gemgame_prefs_v1')).section)).toBe('sages');
+    // Seuls des sages : « Qui est ce sage ? », le nom hébreu en grand.
+    await page.locator('#gemgame-setup .btn').click();
+    await expect(page.locator('#gemgame-question')).toHaveText('Qui est ce sage ?');
+    expect(await page.evaluate(() => gemgame.questions.every(q => q.card.kind === 's'))).toBe(true);
+    await expect(page.locator('#gemgame-word')).toHaveAttribute('lang', 'he');
+    await expect(page.locator('#gemgame-options .lexgame-option')).toHaveCount(4);
+    // L'époque : trois réponses dans l'ordre chronologique, le nom français en grand.
+    await page.evaluate(() => {
+        const card = GemaraGameCore.cards('sages').find(c => c.ref.name === 'Rabbi Akiva');
+        gemgame = GemaraGameCore.createGame({ section: 'sages', cardIds: [card.id], types: { [card.id]: 'sage-era' } });
+        gemgameRender();
+    });
+    await expect(page.locator('#gemgame-question')).toHaveText('À quelle époque ce sage a-t-il enseigné ?');
+    await expect(page.locator('#gemgame-word')).toHaveText('Rabbi Akiva');
+    await expect(page.locator('#gemgame-word')).toHaveAttribute('lang', 'fr');
+    await expect(page.locator('#gemgame-options .lexgame-option')).toHaveText(['Tannaïm', 'Amoraïm d’Israël', 'Amoraïm de Babylonie']);
+    await page.locator('#gemgame-options .lexgame-option').nth(0).click();
+    await expect(page.locator('#gemgame-feedback-title')).toHaveText('Bonne réponse');
+    await expect(page.locator('#gemgame-feedback-text')).toContainText('Tannaïm');
+    await expect(page.locator('#gemgame-feedback-note')).toContainText('Bar Kokhba');
+    // Le choix est retrouvé à la réouverture.
+    await page.locator('#screen-gemgame .back-btn').click();
+    await page.locator('.arcade-card', { hasText: 'Mots de la Guémara' }).click();
+    await expect(page.locator('#gemgame-section-sages')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('Mots de la Guémara : on rejoint le jeu depuis le dictionnaire, la fiche porte la marque « Maîtrisé », et on y revient', async ({ page }) => {
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Dictionnaire français – araméen' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-gemara');
+    await expect(page.locator('#tool-gemara-train-progress')).toHaveText('0 carte sur 108 maîtrisée');
+    await page.evaluate(() => {
+        const old = Date.now() - 20 * 24 * 3600 * 1000;
+        const card = GemaraGameCore.cards('words')[0];
+        const cards = {};
+        cards[card.id] = { box: 4, lastReviewed: old, failCount: 0, successCount: 3 };
+        localStorage.setItem('historiaxe_gemara_v1', JSON.stringify({ v: 1, cards }));
+        toolGemaraUpdate();
+    });
+    await expect(page.locator('#tool-gemara-train-progress')).toHaveText('1 carte sur 108 maîtrisée');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-mastered')).toHaveCount(1);
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-mastered')).toHaveText('✓ Maîtrisé');
+    await page.locator('#screen-tool-gemara .lex-train-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-gemgame');
+    await page.locator('#gemgame-setup .btn').click();
+    // Après une réponse, « Voir dans le dictionnaire » ouvre la fiche de la carte, sur le bon onglet ; le retour ramène à la partie en cours.
+    const first = await page.evaluate(() => { const c = GemaraGameCore.question(gemgame).card; return { kind: c.kind, id: c.id }; });
+    await page.locator('#gemgame-options .lexgame-option').first().click();
+    await page.locator('#gemgame-feedback .lexgame-dict-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-gemara');
+    const tab = first.kind === 'a' ? 'abbr' : first.kind === 's' ? 'sages' : 'words';
+    await expect(page.locator('#tool-gemara-tab-' + tab)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-list .lex-card').first()).toBeVisible();
+    await page.locator('#screen-tool-gemara .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-gemgame');
+    await expect(page.locator('#gemgame-feedback')).toBeVisible();
+    // La partie rend la main au dictionnaire.
+    await page.locator('#screen-gemgame .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-gemara');
 });
 
 test('Memory : douze cartes, une erreur recachée, toutes les paires, un meilleur score au menu', async ({ page }) => {
