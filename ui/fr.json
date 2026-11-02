@@ -2989,6 +2989,8 @@
     "gemara_cat_batra": "Bava Batra (propriété, voisins, héritage)",
     "gemara_cat_guittin": "Guittin (divorce)",
     "gemara_cat_ketoubot": "Ketoubot (mariage, dot, obligations du mari)",
+    "gemara_cat_yoma": "Yoma (Kippour, grand prêtre)",
+    "gemara_cat_taanit": "Taanit (jeûnes, pluie, deuil)",
     "gemara_origin": "Langue : {lang}",
     "gemara_origin_araméen": "araméen",
     "gemara_origin_hébreu": "hébreu talmudique",

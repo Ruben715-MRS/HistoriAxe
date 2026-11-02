@@ -18,8 +18,8 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot"];
-    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit"];
+    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -449,7 +449,7 @@
         ["שׁוֹמֵר שָׂכָר", "chomér sakhar", "metsia", ["gardien payé"], "שמר", "hébreu", "Il garde contre paiement : il rembourse le vol et la perte, et jure pour les cas de mort, de blessure ou de capture (Bava Metsia 7:8).", "נושא", null, 3],
         ["שׁוֹאֵל", "choél", "metsia", ["emprunteur (d’un objet)"], "שאל", "hébreu", "Il emprunte gratuitement : il rembourse tout, même en cas de force majeure, sauf si le propriétaire travaille avec lui (Bava Metsia 7:8).", "השאלה", null, 3],
         ["שׂוֹכֵר", "sokhér", "metsia", ["locataire", "celui qui loue un objet"], "שכר", "hébreu", "Il loue un objet ou une bête : la Michna lui applique le régime du gardien payé (Bava Metsia 7:8).", "", null, 3],
-        ["פְּשִׁיעָה", "pchiʿa", "metsia", ["négligence", "faute"], "פשע", "hébreu", "Une négligence grave : même le gardien gratuit paie pour la perte qu’elle cause.", "פשע", null, 3],
+        ["פְּשִׁיעָה", "pchiʿa", "metsia", ["négligence", "faute"], "פשע", "hébreu", "Une négligence grave : même le gardien gratuit paie pour la perte qu’elle cause.", "", null, 3],
         ["אֹנֶס", "ones", "metsia", ["force majeure", "contrainte"], "אנס", "hébreu", "Un événement qu’on ne peut pas empêcher : le gardien en est quitte.", "אונס", null, 3],
         ["גְּנֵבָה וַאֲבֵדָה", "gnéva vaavéda", "metsia", ["vol et perte"], null, "hébreu", "Les deux cas dont le gardien payé répond (Bava Metsia 7:8) : le vol et la perte, par opposition à la mort ou à la capture de la bête.", "", null, 3],
         ["הַלְוָאָה", "halvaa", "metsia", ["prêt (d’argent)"], "לוה", "hébreu", "Un prêt d’argent : la Torah interdit d’y prélever un intérêt (Exode 22:24).", "מלווה", null, 3],
@@ -633,7 +633,54 @@
         ["אֲנוּסָה", "anoussa", "ketoubot", ["jeune fille violentée"], null, "hébreu", "Le cas que la Torah règle (Deutéronome 22:28-29) : la Michna dit ce que doit l’auteur du tort (Ketoubot, chapitre 3).", "", null, 3],
         ["מְפֻתָּה", "mfouta", "ketoubot", ["jeune fille séduite"], null, "hébreu", "Le cas que la Torah règle (Exode 22:15-16) : la Michna dit ce que doit celui qui l’a séduite (Ketoubot, chapitre 3).", "מפותה", null, 3],
         ["בֹּשֶׁת", "bochét", "ketoubot", ["honte", "indemnité de honte"], null, "hébreu", "L’une des indemnités qui s’ajoutent, dans ces cas (Ketoubot, chapitre 3).", "בושת", null, 3],
-        ["פְּגָם", "pgam", "ketoubot", ["dépréciation", "défaut"], null, "hébreu", "L’indemnité pour la perte de valeur que subit la jeune fille, dans ces cas (Ketoubot, chapitre 3).", "", null, 3]
+        ["פְּגָם", "pgam", "ketoubot", ["dépréciation", "défaut"], null, "hébreu", "L’indemnité pour la perte de valeur que subit la jeune fille, dans ces cas (Ketoubot, chapitre 3).", "", null, 3],
+        ["יוֹם הַכִּפּוּרִים", "yom hakipourim", "yoma", ["Yom Kippour", "le jour des expiations"], null, "hébreu", "Le dixième jour de tichri, jour de jeûne et d’expiation (Lévitique 16 ; 23:27-32). Le traité Yoma (« le jour ») lui est consacré.", "כיפור הכיפורים", null, 2],
+        ["כַּפָּרָה", "kapara", "yoma", ["expiation"], null, "hébreu", "Ce par quoi une faute est effacée : au Temple, le sang et l’encens ; aujourd’hui, le repentir et le jour lui-même (Lévitique 16).", "כפרת", null, 3],
+        ["כֹּהֵן גָּדוֹל", "kohén gadol", "yoma", ["grand prêtre"], "כהן", "hébreu", "Celui qui accomplit seul le service du jour de Kippour : la Michna le décrit étape par étape (Yoma, chapitres 1 à 7).", "", null, 2],
+        ["תְּשׁוּבָה", "tchouva", "yoma", ["repentir", "retour"], "שוב", "hébreu", "Selon la Michna, le jour de Kippour n’expie pas ce qu’on a fait contre autrui tant qu’on ne s’est pas réconcilié avec lui (Yoma 8:9).", "בעלי", null, 2],
+        ["סְלִיחָה", "slia", "yoma", ["pardon (accordé par Dieu)"], "סלח", "hébreu", "Le pardon d’une faute : les « sélikhot » sont les prières qui le demandent.", "סליחות", null, 2],
+        ["מְחִילָה", "mḥila", "yoma", ["pardon", "renonciation (à une réparation)"], "מחל", "hébreu", "Le pardon qu’on accorde à celui qui nous a fait du tort, ou la renonciation à ce qu’il nous doit (Yoma 8:9).", "מחל", null, 3],
+        ["חֵטְא", "ḥét", "yoma", ["faute", "péché (involontaire)"], "חטא", "hébreu", "Dans la confession du grand prêtre, le Talmud distingue la faute involontaire (חֵטְא), la faute délibérée (עָוֹן) et la révolte (פֶּשַׁע), selon un enseignement de Yoma 36b.", "חטאים", "חטא", 2],
+        ["עָוֹן", "ʿavon", "yoma", ["faute délibérée", "iniquité"], null, "hébreu", "La faute commise en connaissance de cause, dans la distinction du Talmud (Yoma 36b).", "עונות עוון", null, 3],
+        ["פֶּשַׁע", "péchaʿ", "yoma", ["révolte", "transgression"], "פשע", "hébreu", "La faute commise par défi, dans la distinction du Talmud (Yoma 36b).", "פשעים", "פשע", 3],
+        ["עִנּוּי", "ʿinouï", "yoma", ["mortification", "affliction (privation)"], null, "hébreu", "Le jour de Kippour, on s’afflige : on ne mange pas, on ne boit pas, on ne se lave pas, on ne s’oint pas, on ne se chausse pas, et l’on s’abstient de relations conjugales (Lévitique 16:29-31 ; Yoma 8:1).", "עינוי עינוים תענו", null, 3],
+        ["שָׂעִיר לַעֲזָאזֵל", "saʿir laʿazazel", "yoma", ["le bouc émissaire", "le bouc pour Azazel"], null, "hébreu", "Le bouc qu’on envoie dans le désert chargé des fautes du peuple (Lévitique 16:8-10, 21-22 ; Yoma, chapitre 6).", "המשתלח", null, 3],
+        ["גּוֹרָל", "gorol", "yoma", ["sort", "tirage au sort"], null, "hébreu", "On tire au sort lequel des deux boucs sera pour Dieu et lequel pour Azazel (Lévitique 16:8 ; Yoma, chapitre 4).", "גורלות", "גורל", 3],
+        ["קֹדֶשׁ הַקָּדָשִׁים", "qodéch haqodachim", "yoma", ["le Saint des Saints"], "קדש", "hébreu", "Le lieu le plus saint du Temple : le grand prêtre n’y entre qu’une fois par an, le jour de Kippour (Lévitique 16:2 ; Yoma, chapitre 5).", "קדשי", null, 3],
+        ["פָּרֹכֶת", "paroket", "yoma", ["rideau (du Saint des Saints)"], null, "hébreu", "Le rideau qui sépare le Saint des Saints du reste du Sanctuaire (Yoma, chapitre 5).", "פרוכת", null, 3],
+        ["קְטֹרֶת", "qtoret", "yoma", ["encens"], null, "hébreu", "L’encens que le grand prêtre fait brûler dans le Saint des Saints (Lévitique 16:12-13 ; Yoma, chapitres 4 et 5).", "קטורת", "קטרת", 3],
+        ["מַחְתָּה", "maḥta", "yoma", ["brasero", "pelle à braises"], null, "hébreu", "Le récipient dans lequel le grand prêtre apporte les braises et l’encens (Yoma 4:4).", "מחתות", "מחתה", 3],
+        ["אֶבֶן שְׁתִיָּה", "évén chtiya", "yoma", ["la pierre de fondation"], null, "hébreu", "La pierre qui occupait la place de l’arche dans le Saint des Saints, selon la Michna (Yoma 5:2).", "", null, 3],
+        ["אָרוֹן", "aron", "yoma", ["arche", "coffre"], null, "hébreu", "Le coffre sacré du Saint des Saints du premier Temple ; la Michna dit qu’après qu’elle fut cachée, la pierre de fondation resta à sa place (Yoma 5:2).", "", "ארון", 3],
+        ["הֵיכָל", "héikhal", "yoma", ["sanctuaire", "le Temple"], null, "hébreu", "Le bâtiment central du Temple, devant le Saint des Saints.", "", "היכל", 3],
+        ["עֲבוֹדָה", "ʿavoda", "yoma", ["service (du Temple)", "travail"], null, "hébreu", "Le service du Temple : le traité Yoma décrit celui du grand prêtre le jour de Kippour.", "עבודת", "עבדה", 3],
+        ["טְבִילָה", "tvila", "yoma", ["immersion (dans le bain rituel)"], "טבל", "hébreu", "Le grand prêtre se plonge plusieurs fois dans le bain rituel pendant ce jour (Yoma 3:3).", "טבל", null, 3],
+        ["בִּגְדֵי לָבָן", "bigdé lavan", "yoma", ["les habits blancs (du service du jour)"], null, "hébreu", "Les vêtements de lin blanc dans lesquels le grand prêtre entre au Saint des Saints (Lévitique 16:4 ; Yoma, chapitre 3).", "", null, 3],
+        ["הַשֵּׁם הַמְפֹרָשׁ", "hachém hamforach", "yoma", ["le Nom explicite"], null, "hébreu", "Le Nom divin que le grand prêtre prononçait ce jour-là et que le peuple entendait en se prosternant (Yoma 6:2).", "שם המפורש", null, 3],
+        ["לְשׁוֹן שֶׁל זְהוֹרִית", "lchon chél zhorit", "yoma", ["fil de laine écarlate"], null, "hébreu", "Un fil de laine rouge qu’on attachait au bouc émissaire (Yoma, chapitres 4 et 6) ; selon la tradition, il blanchissait quand le pardon était accordé.", "", null, 3],
+        ["תַּעֲנִית", "taʿanit", "taanit", ["jeûne"], null, "hébreu", "Le jeûne qu’on décrète en cas de sécheresse ou de malheur. Le traité Taanit lui est consacré.", "תעניות", null, 2],
+        ["צוֹם", "tsom", "taanit", ["jeûne"], null, "hébreu", "Le mot biblique du jeûne. Zacharie 8:19 parle des quatre jeûnes du souvenir de la destruction.", "צומות", "צום", 2],
+        ["תַּעֲנִית צִבּוּר", "taʿanit tsibour", "taanit", ["jeûne public"], null, "hébreu", "Un jeûne que la communauté s’impose ; la Michna règle quand le décréter selon le retard des pluies (Taanit 1:4-7).", "ציבור", null, 3],
+        ["גֶּשֶׁם", "guéchém", "taanit", ["pluie"], null, "hébreu", "La pluie, objet de la prière en saison. La Michna ouvre Taanit sur l’heure où l’on mentionne la pluie dans l’Amida (Taanit 1:1).", "גשמים", "גשם", 2],
+        ["מָטָר", "matar", "taanit", ["pluie (bienfaisante)"], null, "hébreu", "Un autre mot pour la pluie, dans la Torah : « וְנָתַתִּי מְטַר אַרְצְכֶם » (Deutéronome 11:14).", "", "מטר", 3],
+        ["יוֹרֶה", "yoré", "taanit", ["la première pluie (d’automne)"], null, "hébreu", "La première pluie de la saison, qui détrempe la terre : « יוֹרֶה וּמַלְקוֹשׁ » (Deutéronome 11:14).", "", null, 3],
+        ["מַלְקוֹשׁ", "malqoch", "taanit", ["la dernière pluie (de printemps)"], null, "hébreu", "La pluie de la fin de la saison : « יוֹרֶה וּמַלְקוֹשׁ » (Deutéronome 11:14).", "", null, 3],
+        ["עֲצִירַת גְּשָׁמִים", "ʿatsirat guéchamim", "taanit", ["l’arrêt des pluies (sécheresse)"], null, "hébreu", "La sécheresse, qui fait décréter des jeûnes de plus en plus sévères (Taanit, chapitres 1 à 3).", "", null, 3],
+        ["טַל", "tal", "taanit", ["rosée"], null, "hébreu", "L’eau du matin, qu’on mentionne dans la prière de la saison sèche.", "", "טל", 3],
+        ["גְּבוּרוֹת גְּשָׁמִים", "gvourot guéchamim", "taanit", ["la puissance (de Dieu) sur la pluie"], null, "hébreu", "La mention « מַשִּׁיב הָרוּחַ וּמוֹרִיד הַגֶּשֶׁם » dans l’Amida : Rabbi Eliezer la commence à la fin de Soukkot, Rabbi Yehoshua au début (Taanit 1:1).", "", null, 3],
+        ["שְׁאֵלָה", "chéela", "taanit", ["demande (de la pluie, dans la prière)"], "שאל", "hébreu", "La demande de pluie qu’on ajoute à la prière en saison (Taanit, chapitre 1).", "שאילה שאלת", null, 3],
+        ["שׁוֹפָר", "chofar", "taanit", ["chofar", "corne de bélier"], null, "hébreu", "La corne qu’on sonne : lors des jeûnes pour la pluie (Taanit, chapitre 2), à Roch Hachana et à Kippour.", "שופרות", "שופר", 2],
+        ["תְּקִיעָה", "tqiʿa", "taanit", ["sonnerie longue (du chofar)"], null, "hébreu", "Le son long et continu du chofar : on l’enchaîne avec la téroua (Taanit, chapitre 2).", "תקיעות", null, 3],
+        ["תְּרוּעָה", "trouʿa", "taanit", ["sonnerie courte (du chofar)"], "רוע", "hébreu", "Le son saccadé du chofar, que la Torah prescrit (Nombres 29:1).", "תרועות", "תרועה", 3],
+        ["אֵפֶר", "éfér", "taanit", ["cendre"], null, "hébreu", "Aux jeûnes, on met de la cendre sur l’arche et sur la tête (Taanit 2:1).", "", "אפר", 3],
+        ["תֵּבָה", "téva", "taanit", ["coffre", "arche (meuble de la synagogue)"], null, "hébreu", "Le coffre des rouleaux de la Torah, qu’aux jeûnes on sort sur la place de la ville (Taanit 2:1).", "תיבה", "תבה", 3],
+        ["שִׁבְעָה עָשָׂר בְּתַמּוּז", "chivʿa ʿassar bétamouz", "taanit", ["le dix-sept de Tamouz"], null, "hébreu", "Jour de jeûne : on y rappelle, entre autres malheurs, les tables brisées et la brèche faite dans les murs de Jérusalem (Taanit 4:6).", "", null, 3],
+        ["תִּשְׁעָה בְּאָב", "tichʿa béav", "taanit", ["le neuf d’Av"], null, "hébreu", "Le jour de jeûne où l’on rappelle la destruction des deux Temples et d’autres malheurs (Taanit 4:6).", "", null, 2],
+        ["חֻרְבָּן", "ḥourban", "taanit", ["destruction (du Temple)"], "חרב", "hébreu", "La destruction de Jérusalem et du Temple, que le jeûne du neuf d’Av rappelle.", "חורבן", null, 2],
+        ["מִשֶּׁנִּכְנַס אָב מְמַעֲטִין בְּשִׂמְחָה", "michénikhnas av mémaʿatin bssimḥa", "taanit", ["dès que commence Av, on diminue la joie"], null, "hébreu", "La règle de deuil du mois d’Av : dès qu’il commence, on diminue la joie (Taanit 4:6).", "", null, 3],
+        ["חֲמִשָּׁה עָשָׂר בְּאָב", "ḥamicha ʿassar béav", "taanit", ["le quinze d’Av"], null, "hébreu", "La Michna dit qu’il n’y eut pas de jours plus joyeux pour Israël que le quinze d’Av et Kippour (Taanit 4:8).", "", null, 3],
+        ["מַעֲמָד", "maʿamad", "taanit", ["délégation (des représentants du peuple au Temple)"], "עמד", "hébreu", "Un groupe d’Israélites qui représentait le peuple pendant la semaine de service des prêtres et jeûnait pour lui (Taanit 4:2).", "מעמדות", null, 3],
+        ["מִשְׁמָר", "michmar", "taanit", ["tour de service (des prêtres)"], "שמר", "hébreu", "Chacune des divisions de prêtres qui servaient au Temple à tour de rôle pendant une semaine (Taanit 4:2).", "משמרות", null, 3]
     ];
 
     var ABBREVIATIONS = [
