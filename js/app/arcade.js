@@ -14,6 +14,13 @@ const ARCADE_BOARD_BG = '#0f1a33';
 const ARCADE_MAX_BOARD = 360;
 
 let arcadePoolCache = null; // { bdd, size, pool }
+// Les mini-jeux sur des axes choisis (depuis l'écran des axes d'un thème) : { key, label, axes, pool }, ou null pour la salle entière.
+let arcadeScope = null;
+const ARCADE_SCOPE_KEY = 'historiaxe_arcade_scope_v1';   // les records de chaque sélection d'axes : { [scopeKey]: best }
+// Les jeux qui tirent leur vivier (les autres ne dépendent pas des événements choisis, et restent à la salle entière).
+const ARCADE_POOL_GAMES = ['snake', 'tetris', 'pacman', 'invaders', 'breakout', 'flappy', 'race', 'memory', 'hangman'];
+// Ceux qui exigent des événements dans chaque grande période de l'histoire (et non seulement un nombre suffisant).
+const ARCADE_PERIOD_GAMES = ['tetris', 'invaders'];
 
 // --- Le vivier ---------------------------------------------------------------------------------------
 // Seuls les ⭐ incontournables des thèmes, un seul par fait, avec leur titre : un événement obscur ne se devine pas, et le jeu n'y
@@ -21,6 +28,7 @@ let arcadePoolCache = null; // { bdd, size, pool }
 const ARCADE_MIN_POOL = 60;
 
 function arcadePool() {
+    if (arcadeScope) return arcadeScope.pool;
     const current = window.bdd || bdd || [];
     const size = current.length;
     if (arcadePoolCache && arcadePoolCache.bdd === current && arcadePoolCache.size === size) return arcadePoolCache.pool;
@@ -45,15 +53,97 @@ function arcadePool() {
 }
 
 function arcadeBest() {
+    if (arcadeScope) return arcadeScopeBest();
     let raw = null;
     try { raw = JSON.parse(localStorage.getItem(ARCADE_KEY)); } catch (e) { raw = null; }
     return ArcadeCore.normalizeBest(raw);
 }
 
+// Les records d'une sélection d'axes, rangés à part : un score sur cinq axes ne se compare pas à un score sur un seul.
+function arcadeScopeLoad() {
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(ARCADE_SCOPE_KEY)); } catch (e) { raw = null; }
+    return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+}
+
+function arcadeScopeBest() {
+    return ArcadeCore.normalizeBest(arcadeScopeLoad()[arcadeScope.key]);
+}
+
+function arcadeScopeRecord(game, score) {
+    const all = arcadeScopeLoad();
+    all[arcadeScope.key] = ArcadeCore.recordBest(all[arcadeScope.key], game, score);
+    try { localStorage.setItem(ARCADE_SCOPE_KEY, JSON.stringify(all)); } catch (e) {}
+    return all[arcadeScope.key];
+}
+
 function arcadeRecord(game, score) {
+    if (arcadeScope) return arcadeScopeRecord(game, score);
     const next = ArcadeCore.recordBest(arcadeBest(), game, score);
     try { localStorage.setItem(ARCADE_KEY, JSON.stringify(next)); } catch (e) {}
     return next;
+}
+
+// --- La difficulté : facile / moyen / difficile, retenue jeu par jeu --------------------------------------------
+// Le niveau choisi pèse sur le score compté pour le record (ArcadeCore.difficultyScore) : un seul meilleur score par jeu.
+const ARCADE_DIFFICULTY_KEY = 'historiaxe_arcade_difficulty_v1';
+
+function arcadeDifficulty(game) {
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(ARCADE_DIFFICULTY_KEY)); } catch (e) { raw = null; }
+    return ArcadeCore.normalizeDifficulty(raw && typeof raw === 'object' ? raw[game] : null);
+}
+
+function arcadeSetDifficulty(game, difficulty) {
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(ARCADE_DIFFICULTY_KEY)); } catch (e) { raw = null; }
+    const next = Object.assign({}, raw && typeof raw === 'object' ? raw : {}, { [game]: ArcadeCore.normalizeDifficulty(difficulty) });
+    try { localStorage.setItem(ARCADE_DIFFICULTY_KEY, JSON.stringify(next)); } catch (e) {}
+}
+
+function arcadeMultiplierLabel(difficulty) {
+    return new Intl.NumberFormat(document.documentElement.lang || 'fr').format(ArcadeCore.DIFFICULTY_MULTIPLIER[difficulty]);
+}
+
+// Trois boutons à choix unique dans `#<game>-difficulty` (ou `containerId`), une ligne qui dit ce que le niveau change dans le jeu
+// (`<game>.level_<niveau>`), et une autre ce qu'il change aux points.
+function renderArcadeDifficulty(game, containerId) {
+    const id = containerId || game + '-difficulty';
+    const box = document.getElementById(id);
+    if (!box) return;
+    const current = arcadeDifficulty(game);
+    box.innerHTML = '';
+    const group = document.createElement('div');
+    group.className = 'arcade-difficulty-group';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', t('arcade.difficulty_label'));
+    ArcadeCore.DIFFICULTIES.forEach(level => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'arcade-difficulty-btn' + (level === current ? ' is-active' : '');
+        btn.setAttribute('aria-pressed', level === current ? 'true' : 'false');
+        btn.textContent = t('arcade.difficulty_' + level);
+        btn.addEventListener('click', () => { arcadeSetDifficulty(game, level); renderArcadeDifficulty(game, id); });
+        group.appendChild(btn);
+    });
+    const detail = document.createElement('small');
+    detail.className = 'arcade-difficulty-hint';
+    detail.textContent = t(game + '.level_' + current);
+    const hint = document.createElement('small');
+    hint.className = 'arcade-difficulty-hint';
+    hint.textContent = t('arcade.difficulty_hint', { mult: arcadeMultiplierLabel(current) });
+    box.appendChild(group);
+    box.appendChild(detail);
+    box.appendChild(hint);
+}
+
+// La fin d'une partie : le score compté pour le record, et une phrase qui montre le calcul quand le niveau le change.
+function arcadeWeighted(game, rawScore, difficulty) {
+    const total = ArcadeCore.difficultyScore(rawScore, difficulty);
+    const note = difficulty === 'normal' ? '' : ' ' + t('arcade.weighted', {
+        level: t('arcade.difficulty_' + difficulty), mult: arcadeMultiplierLabel(difficulty), total
+    });
+    return { total, note };
 }
 
 // L'année sur un bloc : courte (−461 pour 461 av. J.-C.), elle doit tenir dans une case.
@@ -85,24 +175,76 @@ function arcadeBindSwipe(el, onDir) {
 // --- La salle de jeux : le menu ----------------------------------------------------------------------
 // L'écran garde son ancien identifiant (`screen-arcade`). Trois sections — mini-jeux, arcade, réflexion — et, sur
 // chaque carte, ce que le joueur y a fait : meilleur score, étoiles, calendriers terminés.
-function openArcade() {
+// `from` : l'écran à retrouver au retour (l'accueil par défaut, l'Atelier depuis ses jeux).
+let arcadeReturnScreen = 'screen-categories';
+
+function openArcade(from) {
+    arcadeScope = null;
+    arcadeReturnScreen = from || 'screen-categories';
     showScreen('screen-arcade', 'forward');
     renderGamesHub();
 }
 
+// Un jeu peut-il se jouer avec le vivier courant ? Chaque jeu refuse lui-même un vivier trop petit (`empty`) : on le lui demande.
+function arcadeGameFits(game) {
+    const pool = arcadePool();
+    const make = {
+        snake: () => ArcadeCore.createSnake(pool),
+        tetris: () => ArcadeCore.createTetris(pool),
+        pacman: () => ArcadeCore.createPac(pool),
+        invaders: () => ArcadeCore.createInvaders(pool),
+        breakout: () => ArcadeExtraCore.createBreakout(pool),
+        flappy: () => ArcadeExtraCore.createFlappy(pool),
+        race: () => ArcadeExtraCore.createRace(pool),
+        memory: () => ReflexionCore.createMemory(pool),
+        hangman: () => ReflexionCore.createHangman(pool)
+    };
+    return !make[game]().empty;
+}
+
+// Les cartes de la salle, en mode « axes choisis » : seuls les jeux à vivier, et ceux qui ont assez d'événements sont accessibles.
+function renderGamesScope() {
+    const banner = document.getElementById('arcade-scope');
+    banner.classList.toggle('hidden', !arcadeScope);
+    if (arcadeScope) banner.textContent = t('arcade.scope_banner', { theme: arcadeScope.label, axes: arcadeScope.axes, count: arcadeScope.pool.length });
+    // Chaque carte du menu : son jeu (d'après son compteur de meilleur score), ou aucun (le Quiz des pays ne dépend pas des événements).
+    document.querySelectorAll('#screen-arcade .arcade-card').forEach(card => {
+        const best = card.querySelector('[id^="arcade-best-"]');
+        const game = best ? best.id.slice('arcade-best-'.length) : null;
+        const inScope = !arcadeScope || ARCADE_POOL_GAMES.includes(game);
+        card.classList.toggle('hidden', !inScope);
+        const fits = !arcadeScope || !inScope || arcadeGameFits(game);
+        card.disabled = !fits;
+        card.classList.toggle('is-unavailable', !fits);
+        let why = card.querySelector('.arcade-why');
+        if (!fits && !why) {
+            why = document.createElement('small');
+            why.className = 'arcade-why';
+            card.querySelector('.arcade-card-text').appendChild(why);
+        }
+        if (why) {
+            why.classList.toggle('hidden', fits);
+            if (!fits) why.textContent = ARCADE_PERIOD_GAMES.includes(game) ? t('arcade.scope_periods') : t('arcade.scope_too_few', { count: arcadeScope.pool.length });
+        }
+    });
+    // Une section sans carte visible (les jeux géographiques, en portée) n'a pas lieu d'être affichée.
+    document.querySelectorAll('#screen-arcade .games-section').forEach(section => {
+        section.classList.toggle('hidden', !section.querySelector('.arcade-card:not(.hidden)'));
+    });
+}
+
 function renderGamesHub() {
     const best = arcadeBest();
-    ['snake', 'tetris', 'pacman', 'invaders', 'memory', 'who', 'cause', 'scene', 'breakout', 'flappy', 'race', 'hangman', 'roman'].forEach(game => {
+    ['snake', 'tetris', 'pacman', 'invaders', 'memory', 'who', 'cause', 'scene', 'breakout', 'flappy', 'race', 'hangman', 'roman', 'lexicon'].forEach(game => {
         document.getElementById('arcade-best-' + game).textContent = best[game] > 0
             ? t('arcade.best', { score: best[game] }) : t('arcade.no_best');
     });
+    renderGamesScope();
     const done = Object.keys(wheelProgress()).length;
     document.getElementById('arcade-best-wheel').textContent = done > 0
         ? t('arcade.wheel_progress', { done, total: CalendarWheel.CALENDARS.length }) : t('arcade.no_best');
-    // L'Avent : les cases ouvertes cette année (le calendrier se joue une fois par case, pas pour un score).
-    const advent = MiniGamesCore.adventCounts(adventProgress(), adventYear());
-    document.getElementById('arcade-best-advent').textContent = advent.opened > 0
-        ? t('arcade.advent_progress', { opened: advent.opened, total: MiniGamesCore.ADVENT_DAYS, right: advent.right }) : t('arcade.no_best');
+    // Quiz des fêtes : les deux jeux (Avent, Halloween) se jouent un jour précis ; la carte dit si l'un d'eux est ouvert aujourd'hui.
+    fetesRenderEntry();
     const eras = erasProgress();
     document.getElementById('arcade-best-eras').textContent = eras
         ? t('arcade.stars_best', { stars: '★'.repeat(eras.stars) + '☆'.repeat(EraConverter.MAX_STARS - eras.stars) }) : t('arcade.no_best');
@@ -112,11 +254,28 @@ function renderGamesHub() {
 function gamesBackTo(screenId) {
     showScreen(screenId, 'back');
     if (screenId === 'screen-arcade') renderGamesHub();
+    else if (screenId === 'screen-fetes') renderFetes();
     else if (screenId === 'screen-path' && typeof renderPath === 'function') renderPath();
 }
 
 function arcadeBack() {
-    showScreen('screen-categories', 'back');
+    if (arcadeScope) {
+        arcadeScope = null;
+        showScreen('screen-axes', 'back');
+        return;
+    }
+    showScreen(arcadeReturnScreen, 'back');
+}
+
+// « Mini-jeux » sur l'écran des axes : la salle s'ouvre sur les seuls événements des axes cochés, tous, incontournables ou non.
+function openMinigamesFromAxes() {
+    const theme = getCurrentTheme();
+    const axes = [...selectedAxes];
+    if (!theme || !axes.length) return;
+    const pool = ArcadeCore.themePool(theme.events, axes);
+    arcadeScope = { key: ArcadeCore.scopeKey(theme.id, axes), label: theme.nom, axes: axes.length, pool: pool };
+    showScreen('screen-arcade', 'forward');
+    renderGamesHub();
 }
 
 // Le canvas, à la taille du conteneur (au plus ARCADE_MAX_BOARD), net sur les écrans à forte densité.
@@ -175,6 +334,8 @@ function openSnake(fromScreen) {
     document.getElementById('snake-start').classList.remove('hidden');
     document.getElementById('snake-legend').innerHTML = '';
     document.getElementById('snake-status').textContent = '';
+    renderArcadeDifficulty('snake');
+    document.getElementById('snake-difficulty').classList.remove('hidden');
     snakeBindInput();
     snakeDraw();
 }
@@ -191,10 +352,11 @@ function snakeStop() {
 
 function snakeStart() {
     const pool = arcadePool();
-    const game = ArcadeCore.createSnake(pool);
+    const game = ArcadeCore.createSnake(pool, undefined, { difficulty: arcadeDifficulty('snake') });
     if (game.empty) { alert(t('arcade.empty')); return; }
     snakeStop();
     snakeGame = game;
+    document.getElementById('snake-difficulty').classList.add('hidden');
     document.getElementById('snake-start').classList.add('hidden');
     document.getElementById('snake-over').classList.add('hidden');
     snakeRenderLegend();
@@ -286,10 +448,11 @@ function snakeDraw() {
 function snakeFinish() {
     snakeStop();
     const g = snakeGame;
-    const best = arcadeRecord('snake', g.score);
+    const weighted = arcadeWeighted('snake', g.score, g.difficulty);
+    const best = arcadeRecord('snake', weighted.total);
     const over = document.getElementById('snake-over');
     document.getElementById('snake-over-text').textContent =
-        t('snake.over_text', { rounds: g.rounds, score: g.score }) + ' ' + t('arcade.best', { score: best.snake });
+        t('snake.over_text', { rounds: g.rounds, score: g.score }) + weighted.note + ' ' + t('arcade.best', { score: best.snake });
     const list = document.getElementById('snake-over-list');
     list.innerHTML = '';
     g.mistakes.slice(0, 5).forEach(m => {
@@ -301,6 +464,8 @@ function snakeFinish() {
     });
     over.classList.remove('hidden');
     document.getElementById('snake-start').classList.add('hidden');
+    renderArcadeDifficulty('snake');
+    document.getElementById('snake-difficulty').classList.remove('hidden');
 }
 
 // Les commandes : flèches (et WASD) au clavier, glisser du doigt sur le plateau (arcadeBindSwipe).
@@ -338,6 +503,8 @@ function openTetris(fromScreen) {
     document.getElementById('tetris-start').classList.remove('hidden');
     document.getElementById('tetris-banner').textContent = '';
     document.getElementById('tetris-status').textContent = '';
+    renderArcadeDifficulty('tetris');
+    document.getElementById('tetris-difficulty').classList.remove('hidden');
     tetrisRenderHeads();
     tetrisBindInput();
     tetrisDraw();
@@ -373,10 +540,11 @@ function tetrisRenderHeads() {
 }
 
 function tetrisStart() {
-    const game = ArcadeCore.createTetris(arcadePool());
+    const game = ArcadeCore.createTetris(arcadePool(), undefined, { difficulty: arcadeDifficulty('tetris') });
     if (game.empty) { alert(t('arcade.empty')); return; }
     tetrisStop();
     tetrisGame = game;
+    document.getElementById('tetris-difficulty').classList.add('hidden');
     document.getElementById('tetris-start').classList.add('hidden');
     document.getElementById('tetris-over').classList.add('hidden');
     tetrisRender();
@@ -457,9 +625,10 @@ function tetrisDraw() {
 function tetrisFinish() {
     tetrisStop();
     const g = tetrisGame;
-    const best = arcadeRecord('tetris', g.score);
+    const weighted = arcadeWeighted('tetris', g.score, g.difficulty);
+    const best = arcadeRecord('tetris', weighted.total);
     document.getElementById('tetris-over-text').textContent =
-        t('tetris.over_text', { placed: g.placed, good: g.good, rows: g.cleared, score: g.score }) + ' ' + t('arcade.best', { score: best.tetris });
+        t('tetris.over_text', { placed: g.placed, good: g.good, rows: g.cleared, score: g.score }) + weighted.note + ' ' + t('arcade.best', { score: best.tetris });
     const list = document.getElementById('tetris-over-list');
     list.innerHTML = '';
     g.mistakes.slice(0, 5).forEach(m => {
@@ -472,6 +641,8 @@ function tetrisFinish() {
     });
     document.getElementById('tetris-over').classList.remove('hidden');
     document.getElementById('tetris-start').classList.add('hidden');
+    renderArcadeDifficulty('tetris');
+    document.getElementById('tetris-difficulty').classList.remove('hidden');
 }
 
 function tetrisBindInput() {
@@ -493,9 +664,14 @@ function tetrisBindInput() {
 // =====================================================================================================
 // === PAC-MAN DE LA FRISE ===
 // =====================================================================================================
+// Durée de chaque chiffre du compte à rebours : plus longue au départ et pour une nouvelle manche (nouvelle consigne à lire).
+const PAC_COUNT_ROUND_MS = 1000;
+const PAC_COUNT_LIFE_MS = 750;
 const PAC_GHOST_COLORS = ['#ef4444', '#f472b6', '#22d3ee'];
 let pacGame = null;
 let pacTimer = 0;
+let pacCountTimer = 0;
+let pacCountHideTimer = 0;
 let pacReturn = 'screen-arcade';
 let pacInputBound = false;
 
@@ -516,6 +692,8 @@ function openPacman(fromScreen) {
     document.getElementById('pacman-banner').textContent = '';
     document.getElementById('pacman-status').textContent = '';
     arcadeMessage('pacman-message', '');
+    renderArcadeDifficulty('pacman');
+    document.getElementById('pacman-difficulty').classList.remove('hidden');
     pacmanBindInput();
     pacmanDraw();
 }
@@ -527,19 +705,53 @@ function pacmanBack() {
 
 function pacmanStop() {
     clearTimeout(pacTimer);
-    pacTimer = 0;
+    clearTimeout(pacCountTimer);
+    clearTimeout(pacCountHideTimer);
+    pacTimer = pacCountTimer = pacCountHideTimer = 0;
+    const box = document.getElementById('pacman-countdown');
+    if (box) box.classList.add('hidden');
+}
+
+// « 3, 2, 1, Go ! » sur le labyrinthe : la consigne et les dates restent lisibles, le jeu est figé jusqu'au « Go ! ».
+// `stepMs` : la durée de chaque chiffre (plus longue quand il y a une nouvelle consigne à lire).
+function pacmanCountdown(stepMs) {
+    const box = document.getElementById('pacman-countdown');
+    const steps = ['3', '2', '1', t('arcade.go')];
+    let i = 0;
+    box.classList.remove('hidden');
+    const next = () => {
+        pacCountTimer = 0;
+        if (!pacGame || pacGame.over || !arcadeScreenVisible('screen-pacman')) { box.classList.add('hidden'); return; }
+        box.textContent = steps[i];
+        box.classList.toggle('is-go', i === steps.length - 1);
+        // Relance l'animation d'arrivée du chiffre.
+        box.classList.remove('is-pop');
+        void box.offsetWidth;
+        box.classList.add('is-pop');
+        arcadeSfx(i === steps.length - 1 ? 'go' : 'count');
+        if (i === steps.length - 1) {
+            ArcadeCore.pacRelease(pacGame);
+            pacTimer = setTimeout(pacmanLoop, ArcadeCore.pacInterval(pacGame));
+            pacCountHideTimer = setTimeout(() => { pacCountHideTimer = 0; box.classList.add('hidden'); }, 700);
+            return;
+        }
+        i += 1;
+        pacCountTimer = setTimeout(next, stepMs);
+    };
+    next();
 }
 
 function pacmanStart() {
-    const game = ArcadeCore.createPac(arcadePool());
+    const game = ArcadeCore.createPac(arcadePool(), undefined, { difficulty: arcadeDifficulty('pacman') });
     if (game.empty) { alert(t('arcade.empty')); return; }
     pacmanStop();
     pacGame = game;
     document.getElementById('pacman-start').classList.add('hidden');
     document.getElementById('pacman-over').classList.add('hidden');
     arcadeMessage('pacman-message', '');
+    document.getElementById('pacman-difficulty').classList.add('hidden');
     pacmanRender();
-    pacTimer = setTimeout(pacmanLoop, ArcadeCore.pacInterval(game));
+    pacmanCountdown(PAC_COUNT_ROUND_MS);
 }
 
 function pacmanLoop() {
@@ -565,6 +777,8 @@ function pacmanLoop() {
         }
         pacmanRender();
         if (pacGame.over) { pacmanFinish(); return; }
+        // Une vie perdue ou une manche réussie : on refige, on laisse relire la consigne, puis « 3, 2, 1, Go ! ».
+        if (pacGame.frozen) { pacmanCountdown(events.includes('round') ? PAC_COUNT_ROUND_MS : PAC_COUNT_LIFE_MS); return; }
     }
     pacTimer = setTimeout(pacmanLoop, ArcadeCore.pacInterval(pacGame));
 }
@@ -635,9 +849,10 @@ function pacmanDraw() {
 function pacmanFinish() {
     pacmanStop();
     const g = pacGame;
-    const best = arcadeRecord('pacman', g.score);
+    const weighted = arcadeWeighted('pacman', g.score, g.difficulty);
+    const best = arcadeRecord('pacman', weighted.total);
     document.getElementById('pacman-over-text').textContent =
-        t('pacman.over_text', { rounds: g.rounds, score: g.score }) + ' ' + t('arcade.best', { score: best.pacman });
+        t('pacman.over_text', { rounds: g.rounds, score: g.score }) + weighted.note + ' ' + t('arcade.best', { score: best.pacman });
     const list = document.getElementById('pacman-over-list');
     list.innerHTML = '';
     g.mistakes.slice(0, 5).forEach(m => {
@@ -649,6 +864,8 @@ function pacmanFinish() {
     });
     document.getElementById('pacman-over').classList.remove('hidden');
     document.getElementById('pacman-start').classList.add('hidden');
+    renderArcadeDifficulty('pacman');
+    document.getElementById('pacman-difficulty').classList.remove('hidden');
 }
 
 function pacmanBindInput() {

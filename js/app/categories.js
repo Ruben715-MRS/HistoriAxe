@@ -14,10 +14,52 @@ function quickAction(id, emoji, label, attrs = '', disabled = false) {
                     </div>`;
 }
 
+// Les outils de « Bible et tradition » en boutons ronds de l'accueil (profil « Religieux », voir js/viewProfileCore.js) :
+// clé = identifiant d'outil de js/app/tools.js ; [emoji, libellé court de repli]. Le libellé court tient sous un rond de
+// 64 px ; le titre complet de l'outil est dans l'infobulle.
+const HOME_TOOL_BUTTONS = {
+    genealogy: ['🌳', 'Généalogie'],
+    biblical: ['📜', 'Cartes'],
+    measures: ['⚖️', 'Mesures'],
+    korbanot: ['🐑', 'Sacrifices'],
+    commandments: ['🕎', 'Textes'],
+    gematria: ['🔢', 'Guématria']
+};
+
+// Notes « Note importante » (sous-catégories, thèmes, axes) : repliées par défaut, le titre sert de bouton.
+function toggleImportantNote(titleBtn) {
+    const box = titleBtn.closest('.subcategory-note');
+    const open = box.classList.toggle('is-open');
+    titleBtn.setAttribute('aria-expanded', String(open));
+}
+
+// À appeler quand une note est remplacée par celle d'un autre nœud : elle repart repliée.
+function collapseImportantNote(box) {
+    box.classList.remove('is-open');
+    box.querySelector('.subcategory-note-title').setAttribute('aria-expanded', 'false');
+}
+
 // INIT CATÉGORIES (Dossiers)
+// Le profil d'accueil choisi dans les réglages (« culture » par défaut, voir js/viewProfileCore.js).
+function currentViewProfile() {
+    return ViewProfile.normalize(settingsLoad().viewProfile);
+}
+
+// Réaffiche l'accueil après un changement de profil : l'attribut du body sert au CSS (la Ligue, voir style.css).
+function applyViewProfile() {
+    initCategories();
+}
+
 function initCategories() {
     updateHeaderProfileBar();
     clearThemeSearch();
+    const profile = currentViewProfile();
+    const layout = ViewProfile.layout(profile);
+    document.body.dataset.viewProfile = profile;
+    // L'Atelier : les groupes déjà présents sur l'accueil du profil sont masqués (voir atelierHidden dans js/viewProfileCore.js).
+    document.querySelectorAll('[data-tools-group]').forEach((g) => {
+        g.classList.toggle('hidden', layout.atelierHidden.indexOf(g.dataset.toolsGroup) !== -1);
+    });
     const container = document.getElementById('categories-container');
     if (!container) return;
     container.innerHTML = '';
@@ -45,7 +87,7 @@ function initCategories() {
     const weakCount = (typeof getDueSummary === 'function') ? getDueSummary().due : 0;
     const favCount = (typeof favoritesLoad === 'function') ? favoritesLoad().length : 0;
 
-    renderHomeHeader(container);
+    renderHomeHeader(container, layout);
     // « Reprendre » est un bouton rond permanent : sans dernier thème, il reste affiché mais renvoie un message.
     const resume = resumeTarget();
     const resumeAttrs = resume
@@ -53,16 +95,31 @@ function initCategories() {
         : '';
 
     // --- QUICK ACTION GRID ---
+    // Chaque bouton rond, par clé ; la disposition de chaque profil choisit lesquels s'affichent, et dans quel ordre.
+    const quick = {
+        favoris: quickAction('btn-favoris', '⭐', `${quickLabel('categories.special_favorites', 'Favoris')} (${favCount})`),
+        daily: quickAction('btn-daily', '🎯', quickLabel('categories.special_challenges', 'Défis'), 'aria-expanded="false" aria-controls="challenge-picker"'),
+        discover: quickAction('btn-discover', '🎲', quickLabel('categories.special_discover', 'Hasard'), 'aria-expanded="false" aria-controls="discover-picker"'),
+        resume: quickAction('btn-resume', '▶️', quickLabel('categories.resume', 'Reprendre'), resumeAttrs, !resume),
+        revision: quickAction('btn-reviser', '🧠', `${quickLabel('categories.special_revision', 'Réviser')} (${weakCount})`),
+        arcade: quickAction('btn-arcade', '🕹️', quickLabel('arcade.title', 'Salle de jeux')),
+        tools: quickAction('btn-tools', '🛠️', quickLabel('tools.title', 'Atelier')),
+        atlas: quickAction('btn-atlas', '🗺️', quickLabel('categories.special_atlas', 'Atlas')),
+        // Un seul bouton pour les deux dictionnaires : il déplie « Hébreu » et « Araméen » sous la grille (comme « Défis » et « Hasard »).
+        dictionaries: quickAction('btn-dictionaries', '📖', quickLabel('viewprofile.qa_dictionaries', 'Dictionnaires'),
+            `title="${escapeHtml(quickLabel('tools.dictionaries_title', 'Dictionnaires'))}" aria-expanded="false" aria-controls="dictionaries-picker"`)
+    };
+    Object.keys(HOME_TOOL_BUTTONS).forEach((tool) => {
+        const [emoji, fallback] = HOME_TOOL_BUTTONS[tool];
+        const full = quickLabel('tools.' + tool + '_title', fallback);
+        quick[tool] = quickAction('btn-tool-' + tool, emoji, quickLabel('viewprofile.qa_' + tool, fallback),
+            `title="${escapeHtml(full)}" aria-label="${escapeHtml(full)}"`);
+    });
     const gridSection = document.createElement('section');
     gridSection.className = 'w-full';
     gridSection.style.marginTop = '24px';
     gridSection.innerHTML = `
-                <div class="quick-actions-row" id="quick-actions-1">
-                    ${quickAction('btn-favoris', '⭐', `${quickLabel('categories.special_favorites', 'Favoris')} (${favCount})`)}
-                    ${quickAction('btn-daily', '🎯', quickLabel('categories.special_challenges', 'Défis'), 'aria-expanded="false" aria-controls="challenge-picker"')}
-                    ${quickAction('btn-discover', '🎲', quickLabel('categories.special_discover', 'Hasard'), 'aria-expanded="false" aria-controls="discover-picker"')}
-                    ${quickAction('btn-resume', '▶️', quickLabel('categories.resume', 'Reprendre'), resumeAttrs, !resume)}
-                </div>
+                <div class="quick-actions-row" id="quick-actions-1">${layout.row1.map((key) => quick[key]).join('')}</div>
                 <div class="challenge-picker hidden" id="discover-picker">
                     <button type="button" class="challenge-picker-btn" id="btn-discover-event">
                         <span class="challenge-picker-icon" aria-hidden="true">🕰️</span>
@@ -71,6 +128,10 @@ function initCategories() {
                     <button type="button" class="challenge-picker-btn" id="btn-discover-person">
                         <span class="challenge-picker-icon" aria-hidden="true">👤</span>
                         <span>${t('categories.discover_person')}</span>
+                    </button>
+                    <button type="button" class="challenge-picker-btn" id="btn-discover-country">
+                        <span class="challenge-picker-icon" aria-hidden="true">🚩</span>
+                        <span>${t('categories.discover_country')}</span>
                     </button>
                 </div>
                 <div class="challenge-picker hidden" id="challenge-picker">
@@ -94,11 +155,16 @@ function initCategories() {
                         </span>
                     </button>
                 </div>
-                <div class="quick-actions-row" id="quick-actions-2">
-                    ${quickAction('btn-reviser', '🧠', `${quickLabel('categories.special_revision', 'Réviser')} (${weakCount})`)}
-                    ${quickAction('btn-arcade', '🕹️', quickLabel('arcade.title', 'Salle de jeux'))}
-                    ${quickAction('btn-tools', '🧰', quickLabel('tools.title', 'Boîte à outils'))}
-                    ${quickAction('btn-atlas', '🗺️', quickLabel('categories.special_atlas', 'Atlas'))}
+                ${layout.row2.length ? `<div class="quick-actions-row" id="quick-actions-2">${layout.row2.map((key) => quick[key]).join('')}</div>` : ''}
+                <div class="challenge-picker hidden" id="dictionaries-picker">
+                    <button type="button" class="challenge-picker-btn" id="btn-dictionary-hebrew">
+                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">עברית</span>
+                        <span>${t('categories.dictionaries_hebrew')}</span>
+                    </button>
+                    <button type="button" class="challenge-picker-btn" id="btn-dictionary-aramaic">
+                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">ארמית</span>
+                        <span>${t('categories.dictionaries_aramaic')}</span>
+                    </button>
                 </div>
             `;
     container.appendChild(gridSection);
@@ -114,8 +180,13 @@ function initCategories() {
     if (btnArcade) btnArcade.onclick = () => openArcade();
     const btnTools = gridSection.querySelector('#btn-tools');
     if (btnTools) btnTools.onclick = () => openTools();
+    // « Retour » d'un outil ouvert d'ici ramène à l'accueil (toolBack, js/app/tools.js).
+    Object.keys(HOME_TOOL_BUTTONS).forEach((tool) => {
+        const btn = gridSection.querySelector('#btn-tool-' + tool);
+        if (btn) btn.onclick = () => openTool(tool, 'screen-categories');
+    });
     const btnAtlas = gridSection.querySelector('#btn-atlas');
-    if (btnAtlas) btnAtlas.onclick = () => showScreen('screen-atlas', 'forward');
+    if (btnAtlas) btnAtlas.onclick = () => { atlasReturnScreen = 'screen-categories'; showScreen('screen-atlas', 'forward'); };
     const btnFav = gridSection.querySelector('#btn-favoris');
     if (btnFav) btnFav.onclick = () => openFavorites();
     const btnDisc = gridSection.querySelector('#btn-discover');
@@ -138,6 +209,7 @@ function initCategories() {
         };
         gridSection.querySelector('#btn-discover-event').onclick = () => discoverRandomEvent();
         gridSection.querySelector('#btn-discover-person').onclick = () => discoverRandomPortrait();
+        gridSection.querySelector('#btn-discover-country').onclick = () => discoverCountry();
     }
     // Le bouton « Défis » ne lance plus directement le Défi du jour : il
     // déplie/replie un choix entre Défi du jour et Défi hebdomadaire, sous
@@ -178,11 +250,31 @@ function initCategories() {
         btnPortrait.onclick = () => startPortraitOfTheDay();
         refreshPortraitDayButton(btnPortrait);
     }
+    // « Dictionnaires » (profil « Religieux ») : déplie « Hébreu » et « Araméen » sous la grille, comme « Défis » ; un seul volet à la fois.
+    // « Retour » d'un dictionnaire ouvert d'ici ramène à l'accueil.
+    const btnDicts = gridSection.querySelector('#btn-dictionaries');
+    const dictsPicker = gridSection.querySelector('#dictionaries-picker');
+    if (btnDicts && dictsPicker) {
+        btnDicts.onclick = () => {
+            const nowOpen = dictsPicker.classList.toggle('hidden') === false;
+            btnDicts.setAttribute('aria-expanded', String(nowOpen));
+            if (nowOpen) {
+                [['#discover-picker', '#btn-discover'], ['#challenge-picker', '#btn-daily']].forEach(([pickerSel, btnSel]) => {
+                    const other = gridSection.querySelector(pickerSel);
+                    if (other) other.classList.add('hidden');
+                    const otherBtn = gridSection.querySelector(btnSel);
+                    if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+                });
+            }
+        };
+        gridSection.querySelector('#btn-dictionary-hebrew').onclick = () => openTool('lexicon', 'screen-categories');
+        gridSection.querySelector('#btn-dictionary-aramaic').onclick = () => openTool('gemara', 'screen-categories');
+    }
     const btnRev = gridSection.querySelector('#btn-reviser');
     if (btnRev) btnRev.onclick = () => showScreen('screen-revision-hub');
 
     // Le bandeau des mondes / niveaux, entre les boutons ronds et les catégories.
-    renderPathBanner(container);
+    if (layout.pathCard) renderPathBanner(container);
 
     // --- BROWSE ARCHIVES (Categories) ---
     const catSection = document.createElement('section');
@@ -197,7 +289,14 @@ function initCategories() {
     catSection.appendChild(catGrid);
     container.appendChild(catSection);
 
-    currentBdd.forEach((cat, index) => {
+    // Catégories entières, et sous-catégories promues au rang de catégorie par le profil (voir ViewProfile.homeEntries).
+    ViewProfile.homeEntries(profile, currentBdd)
+        .map((entry) => {
+            const root = currentBdd[entry.ci];
+            const cat = entry.kind === 'sub' ? resolveSubcategory(root, entry.path) : root;
+            return { cat, index: entry.ci, entry };
+        })
+        .forEach(({ cat, index, entry }) => {
         let bgImg = 'assets/images/cat_culture_generale.webp';
         if (cat.nom.toLowerCase().includes('culture')) bgImg = 'assets/images/cat_culture_generale.webp';
         if (cat.nom.toLowerCase().includes('illustres')) bgImg = 'assets/images/cat_personnages_illustres.webp';
@@ -207,6 +306,8 @@ function initCategories() {
         if (cat.nom.toLowerCase().includes('capes') || cat.nom.toLowerCase().includes('agrég')) bgImg = 'assets/images/cat_agregation.webp';
         if (cat.nom.toLowerCase().includes('idées')) bgImg = 'assets/images/cat_histoire_des_idees.webp';
         if (cat.isCustomCategory || cat.nom.toLowerCase().includes('personnalisé')) bgImg = 'assets/images/cat_themes_personnalises.webp';
+        if (entry.kind === 'sub') bgImg = 'assets/images/sub_religions_croyances.webp';
+        const cardName = entry.kind === 'sub' ? entry.label : cat.nom;
 
         const card = document.createElement('div');
         card.className = 'relative h-32 md:h-40 rounded-[24px] overflow-hidden group cursor-pointer shadow-executive';
@@ -222,15 +323,17 @@ function initCategories() {
                     <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style="background-image: url('${bgImg}'); background-color: var(--primary-blue, #001a4b); position: absolute; inset: 0;"></div>
                     <div class="category-card-veil"></div>
                     <div class="absolute bottom-0 left-0 p-md w-full" style="position: absolute; bottom: 0; left: 0; padding: 16px;">
-                        <h4 class="font-headline-md text-on-primary" style="color: white; font-weight: 700; font-size: 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">${escapeHtml(cat.nom)}</h4>
+                        <h4 class="font-headline-md text-on-primary" style="color: white; font-weight: 700; font-size: 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">${escapeHtml(cardName)}</h4>
                         <p class="font-label-sm text-primary-fixed-dim mt-xs" style="color: #fff; font-size: 12px; margin-top: 4px; text-shadow: 0 1px 4px rgba(0,0,0,0.7);">${cat.subcategories ? t('themes.subcategories_count', { count: cat.subcategories.length }) : (cat.isCustomCategory ? t('themes.your_themes') : t('themes.select_cta'))}</p>
                     </div>
                 `;
         card.onclick = () => {
             selectedCategoryIndex = index;
-            selectedSubcategoryIndex = cat.subcategories ? [] : null;
+            // Une sous-catégorie promue s'ouvre directement ; « Retour » ramène alors à l'accueil (backFromSubcategories).
+            subcategoryEntryPath = entry.kind === 'sub' ? entry.path.slice() : null;
+            selectedSubcategoryIndex = entry.kind === 'sub' ? entry.path.slice() : (cat.subcategories ? [] : null);
 
-            if (cat.nom === "CAPES & Agrégation" || cat.isCustomCategory) {
+            if (entry.kind === 'category' && (cat.nom === "CAPES & Agrégation" || cat.isCustomCategory)) {
                 showScreen('screen-themes', 'forward');
             } else {
                 showScreen('screen-subcategories', 'forward');
@@ -314,7 +417,7 @@ function initSubcategories() {
 
     // Update Header title style
     const titleEl = document.getElementById('subcategory-screen-title');
-    titleEl.innerText = node.nom;
+    titleEl.innerText = ViewProfile.displayName(currentViewProfile(), node.nom);
     titleEl.style.fontWeight = '700';
     titleEl.style.fontSize = '24px';
     titleEl.style.color = 'var(--text-dark)';
@@ -329,6 +432,7 @@ function initSubcategories() {
     const noteBox = document.getElementById('subcategory-note');
     if (node.note) {
         document.getElementById('subcategory-note-text').innerText = node.note;
+        collapseImportantNote(noteBox);
         noteBox.classList.remove('hidden');
     } else {
         noteBox.classList.add('hidden');
@@ -353,7 +457,7 @@ function initSubcategories() {
     const launcher = pantheon ? buildGalleryLauncher(pantheon) : null;
     const geoEligible = typeof isGeoEligible === 'function' && isGeoEligible(node);
     if (geoEligible) {
-        gridSection.appendChild(buildGeoModeRow(node, node.nom, launcher));
+        gridSection.appendChild(buildGeoModeRow(node, node.nom, launcher ? [launcher] : []));
     }
 
     node.subcategories.forEach((sub, index) => {
@@ -437,7 +541,7 @@ function initSubcategories() {
                     <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style="background-image: url('${bgImg}'); background-color: var(--primary-blue); position: absolute; inset: 0;"></div>
                     <div class="category-card-veil"></div>
                     <div class="absolute bottom-0 left-0 p-md w-full" style="position: absolute; bottom: 0; left: 0; padding: 16px;">
-                        <h4 class="font-headline-md text-on-primary" style="color: white; font-weight: 700; font-size: 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">${escapeHtml(sub.nom)}</h4>
+                        <h4 class="font-headline-md text-on-primary" style="color: white; font-weight: 700; font-size: 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">${escapeHtml(ViewProfile.displayName(currentViewProfile(), sub.nom))}</h4>
                         <p class="font-label-sm text-primary-fixed-dim mt-xs" style="color: #fff; font-size: 12px; margin-top: 4px; text-shadow: 0 1px 4px rgba(0,0,0,0.7);">${textThemes}</p>
                     </div>
                 `;

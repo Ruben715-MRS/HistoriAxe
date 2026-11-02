@@ -43,6 +43,8 @@ let atlasMapLoaded = false;
 let atlasFilter = { from: null, to: null, cats: null };
 let atlasFilterTimer = null;
 let atlasPendingFocus = null;
+// L'écran qu'on quitte pour la carte (la frise d'une partie, une fiche…) : « Retour » y revient.
+let atlasReturnScreen = null;
 
 function atlasStatus(text) {
     const el = document.getElementById('atlas-status');
@@ -138,7 +140,9 @@ function initAtlas() {
 
 function backFromAtlas() {
     closeAtlasSheet();
-    showScreen('screen-categories', 'back');
+    const target = atlasReturnScreen || 'screen-categories';
+    atlasReturnScreen = null;
+    showScreen(target, 'back');
 }
 
 function atlasEnsureMap() {
@@ -168,6 +172,8 @@ function atlasEnsureMap() {
     }
     atlasMap = map;
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    map.addControl(HistoriAxeLocation.locateControl(atlasShowMe, atlasLocateFailed), 'top-right');
+    HistoriAxeLocation.askOnce(atlasShowMe);
     map.touchZoomRotate.disableRotation();
     map.on('load', function () {
         atlasLocalizeLabels();
@@ -183,6 +189,29 @@ function atlasEnsureMap() {
             atlasStatus(t('atlas.offline_basemap'));
         }
     });
+}
+
+// Position du joueur (js/location.js) : un point bleu, la carte se centre dessus.
+let atlasMeMarker = null;
+
+function atlasShowMe(pos) {
+    if (!atlasMap) return;
+    const lngLat = [pos.lon, pos.lat];
+    if (!atlasMeMarker) {
+        const el = document.createElement('div');
+        el.className = 'atlas-me-dot';
+        el.setAttribute('role', 'img');
+        el.setAttribute('aria-label', t('location.you_are_here'));
+        atlasMeMarker = new maplibregl.Marker({ element: el }).setLngLat(lngLat).addTo(atlasMap);
+    } else {
+        atlasMeMarker.setLngLat(lngLat);
+    }
+    atlasMap.flyTo({ center: lngLat, zoom: Math.max(atlasMap.getZoom(), 4), essential: true });
+}
+
+function atlasLocateFailed() {
+    atlasStatus(t('location.unavailable'));
+    setTimeout(function () { atlasStatus(''); }, 5000);
 }
 
 // Les noms de lieux du fond de carte, dans la langue de l'app quand OpenStreetMap la connaît
@@ -562,6 +591,12 @@ function openAtlasAt(evt) {
     atlasPendingFocus = evt;
     // Un filtre qui cacherait l'événement qu'on vient chercher n'aurait pas de sens.
     atlasFilter = { from: null, to: null, cats: null };
+    // Le fond de la carte est l'écran visible au moment de l'ouverture (une partie en cours reste intacte) :
+    // « Retour » le rouvre tel quel, sans relancer ni réinitialiser quoi que ce soit.
+    const visible = Array.from(document.querySelectorAll('body > div')).find(div =>
+        !div.classList.contains('hidden') && !div.id.startsWith('modal-')
+    );
+    atlasReturnScreen = visible ? visible.id : null;
     showScreen('screen-atlas');
 }
 

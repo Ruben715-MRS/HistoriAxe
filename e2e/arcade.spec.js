@@ -7,7 +7,7 @@ const { test, expect, visibleScreen } = require('./fixtures');
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
         markRecapShownThisWeek();
-        ['historiaxe_arcade_v1', 'historiaxe_eras_v1', 'historiaxe_wheel_v1', 'historiaxe_advent_v1'].forEach(k => localStorage.removeItem(k));
+        ['historiaxe_arcade_v1', 'historiaxe_lexicon_v1', 'historiaxe_lexgame_prefs_v1', 'historiaxe_arcade_difficulty_v1', 'historiaxe_eras_v1', 'historiaxe_wheel_v1', 'historiaxe_advent_v1', 'historiaxe_halloween_v1', 'historiaxe_aprilfool_v1', 'historiaxe_chinesenewyear_v1'].forEach(k => localStorage.removeItem(k));
         localStorage.setItem('historiaxe_path_v1', JSON.stringify({ levels: {}, skipped: [] }));
         showScreen('screen-categories');
         initCategories();
@@ -29,11 +29,12 @@ test('la salle d\'arcade s\'ouvre depuis les catégories et mène aux deux jeux'
     expect(await visibleScreen(page)).toBe('screen-categories');
 });
 
-test('Snake : quatre pastilles lettrées, un serpent qui avance, une fin de partie qui garde le score', async ({ page }) => {
+test('Snake : trois pastilles lettrées (niveau moyen), un serpent qui avance, une fin de partie qui garde le score', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     await page.locator('.arcade-card', { hasText: 'Snake' }).click();
+    await expect(page.locator('#snake-difficulty .is-active')).toHaveText('Moyen');
     await page.locator('#snake-start').click();
-    await expect(page.locator('#snake-legend .snake-legend-item')).toHaveCount(4);
+    await expect(page.locator('#snake-legend .snake-legend-item')).toHaveCount(3);
     await expect(page.locator('#snake-status')).toContainText('3 vies'.replace('3 vies', '♥♥♥'));
     const x0 = await page.evaluate(() => snakeGame.snake[0].x);
     await expect.poll(() => page.evaluate(() => snakeGame.snake[0].x)).toBeGreaterThan(x0);
@@ -123,9 +124,18 @@ test('Pac-Man : un labyrinthe, une consigne, un bon et un mauvais bonbon, une pa
     await page.locator('#btn-arcade').click();
     await page.locator('.arcade-card', { hasText: 'Pac-Man' }).click();
     expect(await visibleScreen(page)).toBe('screen-pacman');
+    // Trois niveaux au choix avant de jouer ; moyen par défaut.
+    await expect(page.locator('#pacman-difficulty .arcade-difficulty-btn')).toHaveCount(3);
+    await expect(page.locator('#pacman-difficulty .is-active')).toHaveText('Moyen');
     await page.locator('#pacman-start').click();
     await expect(page.locator('#pacman-banner')).toContainText('Où est la date de');
     await expect(page.locator('#pacman-status')).toContainText('♥♥♥');
+    // La consigne est lisible pendant le compte à rebours, et Pac-Man ne bouge pas avant le « Go ! ».
+    await expect(page.locator('#pacman-countdown')).toBeVisible();
+    const frozenAt = await page.evaluate(() => JSON.stringify(pacGame.player));
+    expect(await page.evaluate(() => pacGame.frozen)).toBe(true);
+    await expect(page.locator('#pacman-countdown')).toHaveText('Go !', { timeout: 6000 });
+    await expect(page.locator('#pacman-countdown')).toBeHidden();
     // Pac-Man avance tout seul.
     const before = await page.evaluate(() => JSON.stringify(pacGame.player));
     await expect.poll(() => page.evaluate(() => JSON.stringify(pacGame.player))).not.toBe(before);
@@ -134,6 +144,8 @@ test('Pac-Man : un labyrinthe, une consigne, un bon et un mauvais bonbon, une pa
         pacmanStop();
         const g = pacGame;
         g.ghosts = [];
+        g.lives = 3;
+        ArcadeCore.pacRelease(g);
         const p = g.pellets.find(it => it.event === ArcadeCore.pacTarget(g));
         g.player = { x: p.x - 1, y: p.y };
         if (!ArcadeCore.pacOpen(g.player.x, g.player.y)) g.player = { x: p.x + 1, y: p.y };
@@ -147,6 +159,7 @@ test('Pac-Man : un labyrinthe, une consigne, un bon et un mauvais bonbon, une pa
         const g = pacGame;
         const p = g.pellets.find(it => it.event !== ArcadeCore.pacTarget(g));
         g.ghosts = [];
+        ArcadeCore.pacRelease(g);
         g.player = { x: p.x - 1, y: p.y };
         if (!ArcadeCore.pacOpen(g.player.x, g.player.y)) g.player = { x: p.x + 1, y: p.y };
         g.dir = g.nextDir = g.player.x < p.x ? ArcadeCore.DIRS.right : ArcadeCore.DIRS.left;
@@ -154,6 +167,8 @@ test('Pac-Man : un labyrinthe, une consigne, un bon et un mauvais bonbon, une pa
         pacmanStop();
     });
     await expect(page.locator('#pacman-message')).toContainText('Pas celle-là');
+    // Une vie perdue : le jeu se fige (le compte à rebours repart ensuite).
+    expect(await page.evaluate(() => pacGame.frozen)).toBe(true);
     await page.evaluate(() => { pacGame.lives = 0; pacGame.over = true; pacmanFinish(); });
     await expect(page.locator('#pacman-over')).toBeVisible();
     await expect(page.locator('#pacman-over-list li').first()).toContainText('au lieu de');
@@ -195,11 +210,12 @@ test('Space Invaders : une période, des cartes qui descendent, un tir sur un an
     await expect(page.locator('#invaders-over')).toBeVisible();
 });
 
-test('la salle de jeux : trois sections, seize jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
+test('la salle de jeux : quatre sections, vingt jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     await expect(page.locator('#screen-arcade h2')).toHaveText('Salle de jeux');
-    await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Mini-jeux', "Jeux d'arcade", 'Jeux de réflexion']);
-    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(16);
+    await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Jeux géographiques', 'Mini-jeux', "Jeux d'arcade", 'Jeux de réflexion']);
+    // Seize jeux d'origine, le quiz des pays, la carte « Villes du monde », le Quiz des écritures (la section des jeux géographiques, en tête) ; le calendrier de l'Avent et le Quiz d'Halloween sont rangés dans la carte « Quiz des fêtes ».
+    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(20);
     // Les cartes du menu disent où l'on en est.
     await expect(page.locator('#arcade-best-wheel')).toContainText('Pas encore joué');
     await page.evaluate(() => {
@@ -219,11 +235,132 @@ test('la salle de jeux : trois sections, seize jeux, des mini-jeux qui reviennen
     expect(await visibleScreen(page)).toBe('screen-arcade');
 });
 
+test('Mots essentiels : quatre choix, la fiche du mot sans transcription, dix questions, le meilleur score au menu', async ({ page }) => {
+    await page.locator('#btn-arcade').click();
+    await expect(page.locator('#arcade-best-lexicon')).toContainText('Pas encore joué');
+    await page.locator('.arcade-card', { hasText: 'Mots essentiels' }).click();
+    expect(await visibleScreen(page)).toBe('screen-lexgame');
+    // Le bilan d'abord : aucun mot maîtrisé, dix mots nouveaux au départ.
+    await expect(page.locator('#lexgame-progress-text')).toHaveText('0 mot sur 107 maîtrisé');
+    await expect(page.locator('#lexgame-bar')).toHaveAttribute('aria-valuenow', '0');
+    await page.locator('#lexgame-setup .btn').click();
+    await expect(page.locator('#lexgame-word')).toHaveAttribute('lang', 'he');
+    await expect(page.locator('#lexgame-options .lexgame-option')).toHaveCount(4);
+    // Une mauvaise réponse d'abord : la bonne passe au vert, la fiche s'affiche (le mot et ses traductions, jamais sa transcription).
+    const wrong = await page.evaluate(() => (LexiconGameCore.question(lexgame).answer + 1) % 4);
+    await page.locator('#lexgame-options .lexgame-option').nth(wrong).click();
+    await expect(page.locator('#lexgame-options .correct')).toHaveCount(1);
+    await expect(page.locator('#lexgame-options .wrong')).toHaveCount(1);
+    await expect(page.locator('#lexgame-feedback')).toBeVisible();
+    await expect(page.locator('#lexgame-feedback-title')).toHaveText('Pas tout à fait');
+    // La fiche donne les traductions françaises ; le mot hébreu y est seul, sans lettres latines de transcription après lui.
+    await expect(page.locator('#lexgame-feedback-text')).toContainText(':');
+    await page.locator('#lexgame-next').click();
+    // Les neuf autres, toutes justes : 900 points.
+    for (let i = 0; i < 9; i++) {
+        const right = await page.evaluate(() => LexiconGameCore.question(lexgame).answer);
+        await page.locator('#lexgame-options .lexgame-option').nth(right).click();
+        await page.locator('#lexgame-next').click();
+    }
+    await expect(page.locator('#lexgame-over')).toBeVisible();
+    await expect(page.locator('#lexgame-over-text')).toContainText('9 bonnes réponses sur 10 : 900 points');
+    // Chaque réponse est enregistrée aussitôt, mot par mot, dans les boîtes de révision (la clé qui part vers le compte) :
+    // neuf mots réussis (boîte 2), un mot raté (boîte 1).
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('historiaxe_lexicon_v1')));
+    expect(Object.keys(stored.words)).toHaveLength(10);
+    expect(Object.values(stored.words).filter(w => w.box === 2)).toHaveLength(9);
+    expect(Object.values(stored.words).filter(w => w.box === 1)).toHaveLength(1);
+    await expect(page.locator('#lexgame-over-progress')).toContainText('0 mot sur 107 maîtrisé');
+    await page.locator('#screen-lexgame .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-arcade');
+    await expect(page.locator('#arcade-best-lexicon')).toContainText('900');
+});
+
+test('Mots essentiels : le niveau « courants » se débloque à 80 %, le mode rouleau retire les voyelles, les questions se corsent', async ({ page }) => {
+    await page.locator('#btn-arcade').click();
+    await page.locator('.arcade-card', { hasText: 'Mots essentiels' }).click();
+    // Le niveau « courants » est verrouillé, avec son explication.
+    await expect(page.locator('#lexgame-level-2')).toBeDisabled();
+    await expect(page.locator('#lexgame-level-note')).toContainText('80 %');
+    // 85 mots maîtrisés : encore verrouillé ; 86 : débloqué.
+    const seed = (n) => page.evaluate((count) => {
+        const words = {};
+        LexiconGameCore.poolOf(3).slice(0, count).forEach(e => { words[e.strong] = { box: 4, lastReviewed: Date.now() - 20 * 86400000, failCount: 0, successCount: 3 }; });
+        localStorage.setItem('historiaxe_lexicon_v1', JSON.stringify({ v: 1, words }));
+        lexgameSetup();
+    }, n);
+    await seed(85);
+    await expect(page.locator('#lexgame-level-2')).toBeDisabled();
+    await seed(86);
+    await expect(page.locator('#lexgame-level-2')).toBeEnabled();
+    await page.locator('#lexgame-level-2').click();
+    await expect(page.locator('#lexgame-level-2')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#lexgame-progress-text')).toContainText('sur 335');
+    // Le mode rouleau : tous les mots hébreux sans voyelles, réglage gardé sur l'appareil.
+    await page.locator('#lexgame-level-3').click();
+    await page.locator('#lexgame-scroll').check();
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('historiaxe_lexgame_prefs_v1')).scroll)).toBe(true);
+    await page.locator('#lexgame-setup .btn').click();
+    for (let i = 0; i < 10; i++) {
+        const info = await page.evaluate(() => { const q = LexiconGameCore.question(lexgame); return { type: q.type, answer: q.answer }; });
+        const shown = await page.locator('#lexgame-word').innerText();
+        expect(shown).not.toMatch(/[\u0591-\u05C7]/);
+        await page.locator('#lexgame-options .lexgame-option').nth(info.answer).click();
+        await page.locator('#lexgame-next').click();
+    }
+    await expect(page.locator('#lexgame-over')).toBeVisible();
+    // Sans le réglage, les mots sont vocalisés ; avec une progression avancée, d'autres sortes de questions apparaissent.
+    await page.locator('#screen-lexgame .back-btn').click();
+    await page.locator('.arcade-card', { hasText: 'Mots essentiels' }).click();
+    await page.locator('#lexgame-scroll').uncheck();
+    await page.locator('#lexgame-setup .btn').click();
+    const types = new Set();
+    for (let i = 0; i < 10; i++) {
+        const info = await page.evaluate(() => { const q = LexiconGameCore.question(lexgame); return { type: q.type, answer: q.answer }; });
+        types.add(info.type);
+        await page.locator('#lexgame-options .lexgame-option').nth(info.answer).click();
+        await page.locator('#lexgame-next').click();
+    }
+    expect(types.size).toBeGreaterThan(1);
+});
+
+test('Mots essentiels : on rejoint le jeu depuis le dictionnaire, et on y revient', async ({ page }) => {
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Dictionnaire français – hébreu' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+    // Le bouton dit où l'on en est ; une carte porte la marque « Maîtrisé » quand le mot l'est.
+    await expect(page.locator('#tool-lexicon-train-progress')).toHaveText('0 mot sur 107 maîtrisé');
+    await page.evaluate(() => {
+        const old = Date.now() - 20 * 24 * 3600 * 1000;
+        localStorage.setItem('historiaxe_lexicon_v1', JSON.stringify({ v: 1, words: { H4428: { box: 4, lastReviewed: old, failCount: 0, successCount: 3 } } }));
+        toolLexiconUpdate();
+    });
+    await expect(page.locator('#tool-lexicon-train-progress')).toHaveText('1 mot sur 107 maîtrisé');
+    await expect(page.locator('#tool-lexicon-list .lex-card[data-strong="H4428"] .lex-mastered')).toHaveText('✓ Maîtrisé');
+    await page.locator('#screen-tool-lexicon .lex-train-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-lexgame');
+    await page.locator('#lexgame-setup .btn').click();
+    // Après une réponse, « Voir dans le dictionnaire » ouvre le mot ; le retour ramène à la partie en cours.
+    await page.locator('#lexgame-options .lexgame-option').first().click();
+    await page.locator('#lexgame-feedback .lexgame-dict-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+    await expect(page.locator('#tool-lexicon-list .lex-card').first()).toBeVisible();
+    await page.locator('#screen-tool-lexicon .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-lexgame');
+    await expect(page.locator('#lexgame-feedback')).toBeVisible();
+    // La partie rend la main au dictionnaire.
+    await page.locator('#screen-lexgame .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+});
+
 test('Memory : douze cartes, une erreur recachée, toutes les paires, un meilleur score au menu', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     await page.locator('.arcade-card', { hasText: 'Memory' }).click();
     expect(await visibleScreen(page)).toBe('screen-memory');
+    await expect(page.locator('#memory-difficulty .is-active')).toHaveText('Moyen');
+    await page.locator('#memory-setup .btn').click();
     await expect(page.locator('#memory-grid .memory-card')).toHaveCount(12);
+    await expect(page.locator('#memory-grid .is-back-date')).toHaveCount(0);
     await expect(page.locator('#memory-status')).toContainText('0 / 6');
     // Deux événements ne font pas une paire : message, erreur, puis les cartes se recachent.
     const events = await page.evaluate(() => memoryGame.cards.map((c, i) => c.side === 'event' ? i : -1).filter(i => i >= 0));
@@ -250,6 +387,8 @@ test('Qui suis-je ? : des indices un à un, une mauvaise réponse dévoile le su
     await page.locator('#btn-arcade').click();
     await page.locator('.arcade-card', { hasText: 'Qui suis-je' }).click();
     expect(await visibleScreen(page)).toBe('screen-who');
+    await expect(page.locator('#who-difficulty .is-active')).toHaveText('Moyen');
+    await page.locator('#who-setup .btn').click();
     await expect(page.locator('#who-status')).toContainText('Manche 1 / 6');
     await expect(page.locator('#who-options .who-option')).toHaveCount(4);
     // Un seul indice au départ ; « Un indice de plus » en ajoute un, sans le portrait avant la fin.
@@ -309,6 +448,7 @@ test('Chasse aux anachronismes : désigner, valider, voir pourquoi, cinq scènes
     await page.locator('#btn-arcade').click();
     await page.locator('.arcade-card', { hasText: 'Chasse aux anachronismes' }).click();
     expect(await visibleScreen(page)).toBe('screen-scene');
+    await page.locator('#scene-setup .btn').click();
     await expect(page.locator('#scene-status')).toContainText('Scène 1 / 5');
     await expect(page.locator('#scene-grid .scene-tile')).toHaveCount(8);
     await expect(page.locator('#scene-check')).toContainText('Rien à signaler');
@@ -377,7 +517,7 @@ test('Siècles en chiffres romains : dix questions de quatre sortes, un siècle 
     await expect(page.locator('#arcade-best-roman')).toContainText('Meilleur score');
 });
 
-test('Calendrier de l\'Avent : un 12 décembre, la case du jour s\'ouvre, les suivantes sont fermées, la carte du menu aussi', async ({ page }) => {
+test('Calendrier de l\'Avent : un 12 décembre, les cases passées se rattrapent, les futures restent fermées', async ({ page }) => {
     await page.evaluate(() => { adventNow = () => new Date(2026, 11, 12); initCategories(); });
     // Le menu principal : une carte spéciale, avec la case du jour.
     const card = page.locator('#btn-advent');
@@ -389,14 +529,22 @@ test('Calendrier de l\'Avent : un 12 décembre, la case du jour s\'ouvre, les su
     await card.click();
     expect(await visibleScreen(page)).toBe('screen-advent');
     await expect(page.locator('#advent-grid .advent-day')).toHaveCount(31);
+    await expect(page.locator('#advent-grid .advent-day.is-open')).toHaveCount(12);
     await expect(page.locator('#advent-grid .advent-day.is-locked')).toHaveCount(19);
+    await expect(page.locator('#advent-grid .advent-day.is-missed')).toHaveCount(0);
     await expect(page.locator('#advent-grid .advent-day.is-selected')).toHaveText('12');
     await expect(page.locator('#advent-case-question')).toContainText('en quelle année');
     await expect(page.locator('#advent-options .advent-option')).toHaveCount(4);
-    // Une case fermée dit quand elle s'ouvrira.
+    // Une case future dit quand elle s'ouvrira ; une case passée se rattrape.
     await page.locator('#advent-grid .advent-day[data-day="13"]').click();
     await expect(page.locator('#advent-case-question')).toContainText("s'ouvrira le 13 décembre");
     await expect(page.locator('#advent-options .advent-option')).toHaveCount(0);
+    await page.locator('#advent-grid .advent-day[data-day="1"]').click();
+    await expect(page.locator('#advent-case-question')).toContainText('en quelle année');
+    await expect(page.locator('#advent-options .advent-option')).toHaveCount(4);
+    // Les cadeaux restent à portée : rien n'est perdu tant qu'on peut rattraper.
+    await expect(page.locator('#advent-gifts .advent-gift')).toHaveCount(2);
+    await expect(page.locator('#advent-gifts .advent-gift.is-lost')).toHaveCount(0);
     // La case du jour : on répond, elle se marque et ne se rejoue pas.
     await page.locator('#advent-grid .advent-day[data-day="12"]').click();
     await page.locator('#advent-options .advent-option', { hasText: '1901' }).click();
@@ -404,8 +552,6 @@ test('Calendrier de l\'Avent : un 12 décembre, la case du jour s\'ouvre, les su
     await expect(page.locator('#advent-feedback-text')).toContainText('Marconi');
     await expect(page.locator('#advent-grid .advent-day[data-day="12"]')).toHaveClass(/is-right/);
     await expect(page.locator('#advent-status')).toContainText('1 cases ouvertes · 1 trouvées');
-    await page.locator('#advent-grid .advent-day[data-day="1"]').click();
-    await page.locator('#advent-options .advent-option').first().click();
     await page.locator('#advent-grid .advent-day[data-day="12"]').click();
     await expect(page.locator('#advent-feedback-title')).toContainText('déjà ouverte');
     await expect(page.locator('#advent-options .advent-option')).toHaveCount(0);
@@ -414,7 +560,7 @@ test('Calendrier de l\'Avent : un 12 décembre, la case du jour s\'ouvre, les su
     await expect(page.locator('#btn-advent')).toContainText('Case du jour ouverte');
 });
 
-test('Calendrier de l\'Avent : chaque jour de décembre a son affichage, hors décembre il n\'y en a pas et tout est ouvert', async ({ page }) => {
+test('Calendrier de l\'Avent : chaque jour de décembre a son affichage ; hors décembre, pas de carte et le calendrier reste fermé', async ({ page }) => {
     const seen = await page.evaluate(() => {
         const out = [];
         for (let day = 1; day <= 31; day++) {
@@ -430,19 +576,351 @@ test('Calendrier de l\'Avent : chaque jour de décembre a son affichage, hors d�
     expect(seen[23].kicker).toContain('Plus que 1 jour');
     expect(seen[24].kicker).toContain('Joyeux Noël');
     expect(seen[30].kicker).toContain('Entre Noël et le Nouvel An');
-    await page.evaluate(() => { adventNow = () => new Date(2026, 6, 4); initCategories(); });
-    await expect(page.locator('#btn-advent')).toHaveCount(0);
+    for (const [month, day] of [[10, 30], [6, 4], [0, 1]]) {
+        await page.evaluate(([m, d]) => { adventNow = () => new Date(2026, m, d); initCategories(); }, [month, day]);
+        await expect(page.locator('#btn-advent')).toHaveCount(0);
+        await page.locator('#btn-arcade').click();
+        await page.locator('#arcade-card-fetes').click();
+        expect(await visibleScreen(page)).toBe('screen-fetes');
+        const entry = page.locator('#arcade-card-advent');
+        await expect(entry).toHaveClass(/is-closed/);
+        await expect(page.locator('#arcade-best-advent')).toHaveText('Ouvre le 1er décembre');
+        // `aria-disabled` : la carte est annoncée comme indisponible mais reste touchable, pour expliquer pourquoi.
+        await entry.click({ force: true });
+        expect(await visibleScreen(page)).toBe('screen-fetes');
+        await expect(page.locator('#app-toast')).toContainText('1er décembre');
+        // Même appelé directement, le calendrier ne s'ouvre pas.
+        await page.evaluate(() => openAdvent('screen-fetes', 12));
+        expect(await visibleScreen(page)).toBe('screen-fetes');
+        await page.locator('#screen-fetes .back-btn').click();
+        expect(await visibleScreen(page)).toBe('screen-arcade');
+        await page.locator('#screen-arcade .back-btn').click();
+    }
+    await page.evaluate(() => { adventNow = () => new Date(2026, 11, 3); });
     await page.locator('#btn-arcade').click();
-    await page.locator('.arcade-card', { hasText: "Calendrier de l'Avent" }).click();
+    await page.locator('#arcade-card-fetes').click();
+    await expect(page.locator('#arcade-card-advent')).not.toHaveClass(/is-closed/);
+    await page.locator('#arcade-card-advent').click();
     expect(await visibleScreen(page)).toBe('screen-advent');
-    await expect(page.locator('#advent-grid .advent-day.is-locked')).toHaveCount(0);
-    await expect(page.locator('#advent-rule')).toContainText('Hors décembre');
+    // Retour : on retrouve l'écran des fêtes, d'où l'on venait.
+    await page.locator('#screen-advent .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-fetes');
+});
+
+test('Calendrier de l\'Avent : jouer toutes les cases offre le costume de Père Noël le 25 puis celui de fêtard le 31, et rien tant qu\'une case reste à ouvrir', async ({ page }) => {
+    await page.evaluate(() => { localStorage.removeItem('historiaxe_rewards_v1'); });
+    const playDay = (day, right) => page.evaluate(([d, ok]) => {
+        adventNow = () => new Date(2026, 11, d);
+        const year = MiniGamesCore.adventContent(d).year;
+        adventAnswer(d, ok ? year : year + 1);
+        return rewardsState();
+    }, [day, right]);
+    let state;
+    for (let day = 1; day <= 24; day++) state = await playDay(day, day % 2 === 0);
+    expect(state.owned).toEqual([]);
+    state = await playDay(25, false);
+    expect(state.owned).toEqual(['costume-noel']);
+    expect(state.equipped.costume).toBe('costume-noel');
+    await expect(page.locator('#app-toast')).toContainText('Père Noël');
+    for (let day = 26; day <= 30; day++) state = await playDay(day, true);
+    expect(state.owned).toEqual(['costume-noel']);
+    state = await playDay(31, true);
+    expect(state.owned).toEqual(['costume-noel', 'costume-fete']);
+    expect(state.equipped.costume).toBe('costume-fete');
+    // Clio porte le costume, la boutique le range avec les costumes de fête.
+    await page.evaluate(() => { adventNow = () => new Date(2026, 11, 31); openShop('screen-categories'); });
+    await expect(page.locator('#shop-clio-caption')).toContainText('Tenue de fêtard');
+    await expect(page.locator('.shop-item[data-item="costume-noel"]')).toHaveClass(/is-owned/);
+    await expect(page.locator('.shop-item[data-item="costume-fete"]')).toHaveClass(/is-owned/);
+    await page.locator('.shop-item[data-item="costume-noel"] .shop-item-btn').click();
+    await expect(page.locator('#shop-clio-caption')).toContainText('Costume de Père Noël');
+    // Une case oubliée (le 9) : ni le Père Noël (1 à 25) ni le fêtard (1 à 31) tant qu'elle n'est pas rattrapée.
+    await page.evaluate(() => { localStorage.removeItem('historiaxe_rewards_v1'); localStorage.removeItem('historiaxe_advent_v1'); });
+    for (let day = 1; day <= 31; day++) if (day !== 9) state = await playDay(day, true);
+    expect(state.owned).toEqual([]);
+    await page.evaluate(() => { openShop('screen-categories'); });
+    await expect(page.locator('.shop-item[data-item="costume-noel"]')).toHaveClass(/is-locked/);
+    await expect(page.locator('.shop-item[data-item="costume-noel"] .shop-item-btn')).toBeDisabled();
+    // Rattrapée le 31 : la case du 9 s'ouvre, et les deux cadeaux arrivent d'un coup (le fêtard, dernier offert, est porté).
+    state = await page.evaluate(() => {
+        adventNow = () => new Date(2026, 11, 31);
+        adventAnswer(9, MiniGamesCore.adventContent(9).year);
+        return rewardsState();
+    });
+    expect(state.owned).toEqual(['costume-noel', 'costume-fete']);
+    expect(state.equipped.costume).toBe('costume-fete');
+});
+
+test('Quiz des fêtes : le premier mini-jeu, avant la roue des fêtes, qui propose les jeux de fête de la plus proche à la plus lointaine', async ({ page }) => {
+    await page.locator('#btn-arcade').click();
+    const mini = page.locator('section[aria-labelledby="games-h-mini"] .arcade-card');
+    await expect(mini).toHaveCount(4);
+    await expect(mini.nth(0)).toContainText('Quiz des fêtes');
+    await expect(mini.nth(1)).toContainText('La roue des fêtes');
+    await expect(mini.nth(3)).toContainText('Siècles en chiffres romains');
+    await expect(page.locator('#screen-arcade #arcade-card-advent, #screen-arcade #arcade-card-halloween, #screen-arcade #arcade-card-aprilfool, #screen-arcade #arcade-card-chinesenewyear')).toHaveCount(0);
+    const setDay = (m, d) => page.evaluate(([mo, da]) => {
+        const day = () => new Date(2026, mo, da);
+        fetesNow = day; adventNow = day; halloweenNow = day; aprilfoolNow = day; chinesenewyearNow = day;
+        renderGamesHub();
+    }, [m, d]);
+    // Le 1er novembre : l'Avent d'abord (dans 30 jours), puis le Nouvel An chinois (85), le poisson d'avril (151) et Halloween (364).
+    await setDay(10, 1);
+    await expect(page.locator('#arcade-best-fetes')).toHaveText("Prochaine fête : Calendrier de l'Avent, dans 30 jours");
+    await mini.nth(0).click();
+    expect(await visibleScreen(page)).toBe('screen-fetes');
+    await expect(page.locator('#screen-fetes h2')).toHaveText('Quiz des fêtes');
+    await expect(page.locator('#fetes-next')).toHaveText("Prochaine fête : Calendrier de l'Avent, dans 30 jours");
+    await expect(page.locator('#fetes-menu .arcade-card')).toHaveCount(4);
+    expect(await page.locator('#fetes-menu .arcade-card').evaluateAll(cards => cards.map(c => c.dataset.fete))).toEqual(['advent', 'chinesenewyear', 'aprilfool', 'halloween']);
+    await page.locator('#screen-fetes .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-arcade');
+    // Le 25 octobre : Halloween en tête, dans 6 jours ; la veille, « demain » ; le jour même, « Aujourd'hui ».
+    for (const [d, text, first] of [[25, 'Prochaine fête : Halloween, dans 6 jours', 'halloween'], [30, 'Prochaine fête : Halloween, demain !', 'halloween'], [31, "Aujourd'hui : Halloween !", 'halloween']]) {
+        await page.evaluate(([mo, da]) => { const day = () => new Date(2026, mo, da); fetesNow = day; halloweenNow = day; openFetes('screen-arcade'); }, [9, d]);
+        await expect(page.locator('#fetes-next')).toHaveText(text);
+        expect((await page.locator('#fetes-menu .arcade-card').first().evaluate(c => c.dataset.fete))).toBe(first);
+    }
+    // Le 20 janvier : le Nouvel An chinois s'ouvre demain ; le 21, « En ce moment » (fête de plusieurs jours).
+    await page.evaluate(() => { const day = () => new Date(2026, 0, 20); fetesNow = day; chinesenewyearNow = day; renderFetes(); });
+    await expect(page.locator('#fetes-next')).toHaveText('Prochaine fête : Nouvel An chinois, demain !');
+    await page.evaluate(() => { const day = () => new Date(2026, 0, 21); fetesNow = day; chinesenewyearNow = day; renderFetes(); });
+    await expect(page.locator('#fetes-next')).toHaveText('En ce moment : Nouvel An chinois !');
+    expect((await page.locator('#fetes-menu .arcade-card').first().evaluate(c => c.dataset.fete))).toBe('chinesenewyear');
+    // En décembre, l'Avent est ouvert tout le mois : « En ce moment ».
+    await page.evaluate(() => { const day = () => new Date(2026, 11, 15); fetesNow = day; adventNow = day; halloweenNow = day; chinesenewyearNow = day; renderFetes(); });
+    await expect(page.locator('#fetes-next')).toHaveText("En ce moment : Calendrier de l'Avent !");
+    expect((await page.locator('#fetes-menu .arcade-card').first().evaluate(c => c.dataset.fete))).toBe('advent');
+});
+
+test('Poisson d\'avril : fermé tous les jours sauf le 1er avril', async ({ page }) => {
+    for (const [month, day] of [[2, 31], [3, 2], [9, 31], [11, 25]]) {
+        await page.evaluate(([m, d]) => { aprilfoolNow = () => new Date(2026, m, d); showScreen('screen-fetes'); renderFetes(); }, [month, day]);
+        const card = page.locator('#arcade-card-aprilfool');
+        await expect(card).toHaveClass(/is-closed/);
+        await expect(page.locator('#arcade-best-aprilfool')).toHaveText('Ouvre le 1er avril');
+        await card.click({ force: true });
+        expect(await visibleScreen(page)).toBe('screen-fetes');
+        await expect(page.locator('#app-toast')).toContainText('1er avril');
+        await page.evaluate(() => openAprilFool('screen-fetes'));
+        expect(await visibleScreen(page)).toBe('screen-fetes');
+    }
+    await page.evaluate(() => { aprilfoolNow = () => new Date(2026, 3, 1); renderFetes(); });
+    await expect(page.locator('#arcade-card-aprilfool')).not.toHaveClass(/is-closed/);
+    await page.locator('#arcade-card-aprilfool').click();
+    expect(await visibleScreen(page)).toBe('screen-aprilfool');
+});
+
+test('Poisson d\'avril : trois sortes de défis, une erreur n\'offre rien, dix sur dix offre le costume de bouffon (parties illimitées)', async ({ page }) => {
+    await page.evaluate(() => { localStorage.removeItem('historiaxe_rewards_v1'); aprilfoolNow = () => new Date(2026, 3, 1); showScreen('screen-fetes'); renderFetes(); });
+    await expect(page.locator('#arcade-best-aprilfool')).toHaveText('Pas encore joué');
+    await page.locator('#arcade-card-aprilfool').click();
+    expect(await visibleScreen(page)).toBe('screen-aprilfool');
+    await expect(page.locator('#aprilfool-status')).toContainText('Défi 1 / 10');
+    const kinds = new Set();
+    // Un défi : bonne ou mauvaise réponse selon sa sorte (vrai/faux, vraie guerre, classement), puis « suivant ».
+    const playRound = async (wrong) => {
+        const q = await page.evaluate(() => { const r = aprilfoolGame.questions[aprilfoolGame.index]; return { type: r.type, real: r.real, answer: r.answer, order: r.order }; });
+        kinds.add(q.type);
+        if (q.type === 'order') {
+            await expect(page.locator('#aprilfool-options .roman-tile')).toHaveCount(4);
+            if (wrong) {
+                await page.locator(`#aprilfool-options .roman-tile[data-item="${q.order[1]}"]`).click();
+                await expect(page.locator('#aprilfool-feedback-title')).toContainText('Pas celui-là');
+            }
+            for (const item of q.order) await page.locator(`#aprilfool-options .roman-tile[data-item="${item}"]`).click();
+            await expect(page.locator('#aprilfool-feedback-title')).toContainText(wrong ? 'erreur' : 'Bien classé');
+        } else {
+            const good = q.type === 'tf' ? (q.real ? 0 : 1) : q.answer;
+            const choice = wrong ? (q.type === 'tf' ? 1 - good : (good + 1) % 4) : good;
+            await expect(page.locator('#aprilfool-options .quiz-option')).toHaveCount(q.type === 'tf' ? 2 : 4);
+            await page.locator(`#aprilfool-options .quiz-option[data-choice="${choice}"]`).click();
+            await expect(page.locator('#aprilfool-feedback-title')).toHaveText(wrong ? 'Pas tout à fait…' : 'Juste !');
+            await expect(page.locator('#aprilfool-options .quiz-option.correct')).toHaveCount(1);
+        }
+        await expect(page.locator('#aprilfool-feedback-text')).not.toBeEmpty();
+        await page.locator('#aprilfool-next').click();
+    };
+    const play = async (wrongAt) => { for (let i = 0; i < 10; i++) await playRound(wrongAt.includes(i)); };
+    // Neuf sur dix : pas de costume, on recommence tout de suite.
+    await play([3]);
+    await expect(page.locator('#aprilfool-over-title')).toHaveText('9 / 10 défis réussis');
+    await expect(page.locator('#aprilfool-over-text')).toContainText('Recommencez autant de fois');
+    expect((await page.evaluate(() => rewardsState())).owned).toEqual([]);
+    // Dix sur dix à la partie suivante : le costume, porté tout de suite.
+    await page.locator('#aprilfool-over .btn').click();
+    await expect(page.locator('#aprilfool-status')).toContainText('Défi 1 / 10');
+    await play([]);
+    await expect(page.locator('#aprilfool-over-title')).toHaveText('10 / 10 défis réussis');
+    await expect(page.locator('#aprilfool-over-text')).toContainText('bouffon');
+    await expect(page.locator('#app-toast')).toContainText('bouffon');
+    const state = await page.evaluate(() => rewardsState());
+    expect(state.owned).toEqual(['costume-bouffon']);
+    expect(state.equipped.costume).toBe('costume-bouffon');
+    expect(await page.evaluate(() => aprilfoolProgress())).toEqual({ best: 10, plays: 2 });
+    // Les trois sortes de défis sont passées au moins une fois sur les deux parties.
+    expect([...kinds].sort()).toEqual(['order', 'pick', 'tf']);
+    // Une troisième partie parfaite n'ajoute rien.
+    await page.locator('#aprilfool-over .btn').click();
+    await play([]);
+    await expect(page.locator('#aprilfool-over-text')).toContainText('déjà');
+    expect((await page.evaluate(() => rewardsState())).owned).toEqual(['costume-bouffon']);
+    // Retour à l'écran des fêtes : le meilleur score ; Clio le porte dans la boutique.
+    await page.locator('#screen-aprilfool .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-fetes');
+    await expect(page.locator('#arcade-best-aprilfool')).toHaveText('Meilleur score : 10 / 10');
+    await page.evaluate(() => openShop('screen-fetes'));
+    await expect(page.locator('#shop-clio-caption')).toContainText('Costume de bouffon');
+    await expect(page.locator('#shop-clio-avatar svg.clio-art')).toHaveAttribute('data-costume', 'bouffon');
+});
+
+test('Nouvel An chinois : fermé tous les jours sauf du 21 janvier au 6 mars', async ({ page }) => {
+    for (const [month, day] of [[0, 20], [2, 7], [3, 1], [9, 31], [11, 25]]) {
+        await page.evaluate(([m, d]) => { chinesenewyearNow = () => new Date(2026, m, d); showScreen('screen-fetes'); renderFetes(); }, [month, day]);
+        const card = page.locator('#arcade-card-chinesenewyear');
+        await expect(card).toHaveClass(/is-closed/);
+        await expect(page.locator('#arcade-best-chinesenewyear')).toHaveText('Ouvre du 21 janvier au 6 mars');
+        await card.click({ force: true });
+        expect(await visibleScreen(page)).toBe('screen-fetes');
+        await expect(page.locator('#app-toast')).toContainText('21 janvier au 6 mars');
+        await page.evaluate(() => openChineseNewYear('screen-fetes'));
+        expect(await visibleScreen(page)).toBe('screen-fetes');
+    }
+    for (const [month, day] of [[0, 21], [1, 10], [2, 6]]) {
+        await page.evaluate(([m, d]) => { chinesenewyearNow = () => new Date(2026, m, d); renderFetes(); }, [month, day]);
+        await expect(page.locator('#arcade-card-chinesenewyear')).not.toHaveClass(/is-closed/);
+    }
+    await page.locator('#arcade-card-chinesenewyear').click();
+    expect(await visibleScreen(page)).toBe('screen-chinesenewyear');
+});
+
+test('Nouvel An chinois : quatre sortes de défis, une erreur n\'offre rien, dix sur dix offre la tenue du Nouvel An (parties illimitées)', async ({ page }) => {
+    await page.evaluate(() => { localStorage.removeItem('historiaxe_rewards_v1'); chinesenewyearNow = () => new Date(2026, 1, 10); showScreen('screen-fetes'); renderFetes(); });
+    await expect(page.locator('#arcade-best-chinesenewyear')).toHaveText('Pas encore joué');
+    await page.locator('#arcade-card-chinesenewyear').click();
+    expect(await visibleScreen(page)).toBe('screen-chinesenewyear');
+    await expect(page.locator('#chinesenewyear-status')).toContainText('Défi 1 / 10');
+    const kinds = new Set();
+    const playRound = async (wrong) => {
+        const q = await page.evaluate(() => { const r = chinesenewyearGame.questions[chinesenewyearGame.index]; return { type: r.type, topic: r.topic || '', real: r.real, answer: r.answer, order: r.order }; });
+        kinds.add(q.type === 'pick' && q.topic.startsWith('zodiac-') ? 'zodiac' : q.type);
+        if (q.type === 'order') {
+            await expect(page.locator('#chinesenewyear-options .roman-tile')).toHaveCount(4);
+            if (wrong) {
+                await page.locator(`#chinesenewyear-options .roman-tile[data-item="${q.order[1]}"]`).click();
+                await expect(page.locator('#chinesenewyear-feedback-title')).toContainText('Pas celui-là');
+            }
+            for (const item of q.order) await page.locator(`#chinesenewyear-options .roman-tile[data-item="${item}"]`).click();
+            await expect(page.locator('#chinesenewyear-feedback-title')).toContainText(wrong ? 'erreur' : 'Bien classé');
+        } else {
+            const good = q.type === 'tf' ? (q.real ? 0 : 1) : q.answer;
+            const choice = wrong ? (q.type === 'tf' ? 1 - good : (good + 1) % 4) : good;
+            await expect(page.locator('#chinesenewyear-options .quiz-option')).toHaveCount(q.type === 'tf' ? 2 : 4);
+            await page.locator(`#chinesenewyear-options .quiz-option[data-choice="${choice}"]`).click();
+            await expect(page.locator('#chinesenewyear-feedback-title')).toHaveText(wrong ? 'Pas tout à fait…' : 'Juste !');
+            await expect(page.locator('#chinesenewyear-options .quiz-option.correct')).toHaveCount(1);
+        }
+        await expect(page.locator('#chinesenewyear-feedback-text')).not.toBeEmpty();
+        await page.locator('#chinesenewyear-next').click();
+    };
+    const play = async (wrongAt) => { for (let i = 0; i < 10; i++) await playRound(wrongAt.includes(i)); };
+    await play([6]);
+    await expect(page.locator('#chinesenewyear-over-title')).toHaveText('9 / 10 défis réussis');
+    await expect(page.locator('#chinesenewyear-over-text')).toContainText('Recommencez autant de fois');
+    expect((await page.evaluate(() => rewardsState())).owned).toEqual([]);
+    await page.locator('#chinesenewyear-over .btn').click();
+    await expect(page.locator('#chinesenewyear-status')).toContainText('Défi 1 / 10');
+    await play([]);
+    await expect(page.locator('#chinesenewyear-over-title')).toHaveText('10 / 10 défis réussis');
+    await expect(page.locator('#chinesenewyear-over-text')).toContainText('Nouvel An chinois');
+    await expect(page.locator('#app-toast')).toContainText('Nouvel An chinois');
+    const state = await page.evaluate(() => rewardsState());
+    expect(state.owned).toEqual(['costume-chinois']);
+    expect(state.equipped.costume).toBe('costume-chinois');
+    expect(await page.evaluate(() => chinesenewyearProgress())).toEqual({ best: 10, plays: 2 });
+    // Toutes les sortes de défis sont passées : vrai/faux, choix, animal d'une année, classement.
+    expect([...kinds].sort()).toEqual(['order', 'pick', 'tf', 'zodiac']);
+    await page.locator('#screen-chinesenewyear .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-fetes');
+    await expect(page.locator('#arcade-best-chinesenewyear')).toHaveText('Meilleur score : 10 / 10');
+    await page.evaluate(() => openShop('screen-fetes'));
+    await expect(page.locator('#shop-clio-caption')).toContainText('Tenue du Nouvel An chinois');
+    await expect(page.locator('#shop-clio-avatar svg.clio-art')).toHaveAttribute('data-costume', 'tangzhuang');
+});
+
+test('Quiz d\'Halloween : fermé tous les jours sauf le 31 octobre', async ({ page }) => {
+    for (const [month, day] of [[9, 30], [10, 1], [6, 4], [11, 25]]) {
+        await page.evaluate(([m, d]) => { halloweenNow = () => new Date(2026, m, d); showScreen('screen-fetes'); renderFetes(); }, [month, day]);
+        const card = page.locator('#arcade-card-halloween');
+        await expect(card).toHaveClass(/is-closed/);
+        await expect(page.locator('#arcade-best-halloween')).toHaveText('Ouvre le 31 octobre');
+        await card.click({ force: true });
+        expect(await visibleScreen(page)).toBe('screen-fetes');
+        await expect(page.locator('#app-toast')).toContainText('31 octobre');
+        await page.evaluate(() => openHalloween('screen-fetes'));
+        expect(await visibleScreen(page)).toBe('screen-fetes');
+    }
+    await page.evaluate(() => { halloweenNow = () => new Date(2026, 9, 31); renderFetes(); });
+    await expect(page.locator('#arcade-card-halloween')).not.toHaveClass(/is-closed/);
+    await page.locator('#arcade-card-halloween').click();
+    expect(await visibleScreen(page)).toBe('screen-halloween');
+});
+
+test('Quiz d\'Halloween : dix questions, un faux pas n\'offre rien, dix sur dix offre le costume de sorcière (parties illimitées)', async ({ page }) => {
+    await page.evaluate(() => { localStorage.removeItem('historiaxe_rewards_v1'); halloweenNow = () => new Date(2026, 9, 31); showScreen('screen-fetes'); renderFetes(); });
+    await expect(page.locator('#arcade-best-halloween')).toHaveText('Pas encore joué');
+    await page.locator('#arcade-card-halloween').click();
+    expect(await visibleScreen(page)).toBe('screen-halloween');
+    await expect(page.locator('#halloween-status')).toContainText('Question 1 / 10');
+    await expect(page.locator('#halloween-options .quiz-option')).toHaveCount(4);
+    const play = async (wrongAt) => {
+        for (let i = 0; i < 10; i++) {
+            const answer = await page.evaluate(() => halloweenGame.questions[halloweenGame.index].answer);
+            const wrong = wrongAt.includes(i);
+            await page.locator(`#halloween-options .quiz-option[data-choice="${wrong ? (answer + 1) % 4 : answer}"]`).click();
+            await expect(page.locator('#halloween-feedback-title')).toHaveText(wrong ? 'Pas tout à fait…' : 'Juste !');
+            await expect(page.locator('#halloween-options .quiz-option.correct')).toHaveCount(1);
+            await expect(page.locator('#halloween-options .quiz-option.wrong')).toHaveCount(wrong ? 1 : 0);
+            await expect(page.locator('#halloween-feedback-text')).not.toBeEmpty();
+            await page.locator('#halloween-next').click();
+        }
+    };
+    // Neuf sur dix : pas de costume, on peut recommencer tout de suite.
+    await play([4]);
+    await expect(page.locator('#halloween-over-title')).toHaveText('9 / 10 bonnes réponses');
+    await expect(page.locator('#halloween-over-text')).toContainText('Recommencez autant de fois');
+    expect((await page.evaluate(() => rewardsState())).owned).toEqual([]);
+    // Dix sur dix à la deuxième partie : le costume, porté tout de suite.
+    await page.locator('#halloween-over .btn').click();
+    await expect(page.locator('#halloween-status')).toContainText('Question 1 / 10');
+    await play([]);
+    await expect(page.locator('#halloween-over-title')).toHaveText('10 / 10 bonnes réponses');
+    await expect(page.locator('#halloween-over-text')).toContainText('costume de sorcière');
+    await expect(page.locator('#app-toast')).toContainText('sorcière');
+    let state = await page.evaluate(() => rewardsState());
+    expect(state.owned).toEqual(['costume-sorciere']);
+    expect(state.equipped.costume).toBe('costume-sorciere');
+    expect(await page.evaluate(() => halloweenProgress())).toEqual({ best: 10, plays: 2 });
+    // Une troisième partie parfaite n'ajoute rien.
+    await page.locator('#halloween-over .btn').click();
+    await play([]);
+    await expect(page.locator('#halloween-over-text')).toContainText('déjà');
+    expect((await page.evaluate(() => rewardsState())).owned).toEqual(['costume-sorciere']);
+    // Retour à la salle de jeux : le meilleur score ; la boutique range le costume avec les costumes de fête.
+    await page.locator('#screen-halloween .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-fetes');
+    await expect(page.locator('#arcade-best-halloween')).toHaveText('Meilleur score : 10 / 10');
+    await page.evaluate(() => openShop('screen-arcade'));
+    await expect(page.locator('#shop-clio-caption')).toContainText('Costume de sorcière');
+    await expect(page.locator('.shop-item[data-item="costume-sorciere"]')).toHaveClass(/is-owned/);
+    await expect(page.locator('#shop-clio-avatar svg.clio-art')).toHaveAttribute('data-costume', 'sorciere');
 });
 
 test('Casse-briques : cinq briques, la balle part au lancer, la plus ancienne se casse, une autre coûte une vie', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     await page.locator('.arcade-card', { hasText: 'Casse-briques' }).click();
     expect(await visibleScreen(page)).toBe('screen-breakout');
+    await expect(page.locator('#breakout-difficulty .is-active')).toHaveText('Moyen');
     await page.locator('#breakout-start').click();
     await expect(page.locator('#breakout-status')).toContainText('♥♥♥');
     expect(await page.evaluate(() => boGame.bricks.length)).toBe(5);
@@ -477,8 +955,11 @@ test('Flappy Clio : Clio attend le premier battement, vole, passe une porte et f
     await page.locator('#btn-arcade').click();
     await page.locator('.arcade-card', { hasText: 'Flappy Clio' }).click();
     expect(await visibleScreen(page)).toBe('screen-flappy');
+    await expect(page.locator('#flappy-difficulty .is-active')).toHaveText('Moyen');
     await page.locator('#flappy-start').click();
     await expect(page.locator('#flappy-banner')).toContainText('grande ouverture');
+    // La porte de départ n'a pas de choix : le bandeau des deux événements est masqué.
+    await expect(page.locator('#flappy-choices')).toBeHidden();
     expect(await page.evaluate(() => flGame.gates.length)).toBe(8);
     const y0 = await page.evaluate(() => flGame.clio.y);
     await page.waitForTimeout(300);
@@ -583,30 +1064,35 @@ test('Course de chars : l\'adversaire qui franchit la ligne le premier met fin �
     expect(await page.evaluate(() => raceMusicTimer)).toBe(0);
 });
 
-test('la salle de jeux ne tire que des événements ⭐ incontournables (le vivier et les figures de « Qui suis-je ? »)', async ({ page }) => {
+test('la salle de jeux ne tire que des événements ⭐ incontournables ; « Qui suis-je ? » tire ses figures selon leur notoriété (étoiles)', async ({ page }) => {
     await page.waitForFunction(() => window.bdd && window.bdd.some(c => (c.themes || []).some(t => t.id === 'thm_aut')), null, { timeout: 45_000 });
     const result = await page.evaluate(() => {
         const items = PathCore.flattenEvents(window.bdd);
         const essential = new Set(items.filter(i => i.essential).map(i => i.id));
         const pool = arcadePool();
-        const figures = whoFigures().known;
+        const candidates = whoFigures().candidates;
+        const tier = d => ReflexionCore.whoSelect(candidates, d).correct;
         return {
             pool: pool.length,
             poolOutside: pool.filter(e => !essential.has(e.id)).length,
-            figures: figures.length,
-            figuresOutside: figures.filter(e => !essential.has(e.id)).length
+            easy: tier('easy').length, easyWrong: tier('easy').filter(e => e.etoiles !== 3).length,
+            normal: tier('normal').length, normalWrong: tier('normal').filter(e => e.etoiles !== 2).length,
+            hard: tier('hard').length, hardWrong: tier('hard').filter(e => e.etoiles !== 1).length
         };
     });
     expect(result.pool).toBeGreaterThan(100);
     expect(result.poolOutside).toBe(0);
-    expect(result.figures).toBeGreaterThan(40);
-    expect(result.figuresOutside).toBe(0);
+    expect(result.easy).toBeGreaterThan(100);
+    expect(result.normal).toBeGreaterThan(500);
+    expect(result.hard).toBeGreaterThan(1000);
+    expect(result.easyWrong + result.normalWrong + result.hardWrong).toBe(0);
 });
 
 test('Pendu des dates : des chiffres à proposer, une année entière avec « plus tôt / plus tard », cinq événements', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     await page.locator('.arcade-card', { hasText: 'Pendu des dates' }).click();
     expect(await visibleScreen(page)).toBe('screen-hangman');
+    await page.locator('#hangman-setup .btn').click();
     await expect(page.locator('#hangman-status')).toContainText('Événement 1 / 5');
     await expect(page.locator('#hangman-pad .hangman-digit')).toHaveCount(10);
     const info = await page.evaluate(() => { const q = ReflexionCore.hangmanQuestion(hangmanGame); return { digits: q.digits, date: q.event.date }; });
@@ -614,7 +1100,7 @@ test('Pendu des dates : des chiffres à proposer, une année entière avec « pl
     // Un chiffre qui n'y est pas : une vie de moins.
     const absent = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].find(d => !info.digits.includes(String(d)));
     await page.locator(`#hangman-pad .hangman-digit[data-digit="${absent}"]`).click();
-    await expect(page.locator('#hangman-lives')).toHaveAttribute('aria-label', '5 vies');
+    await expect(page.locator('#hangman-lives')).toHaveAttribute('aria-label', '3 vies');
     await expect(page.locator(`#hangman-pad .hangman-digit[data-digit="${absent}"]`)).toHaveClass(/wrong/);
     // Un chiffre qui y est : il se dévoile.
     await page.locator(`#hangman-pad .hangman-digit[data-digit="${info.digits[0]}"]`).click();
@@ -643,4 +1129,150 @@ test('Pendu des dates : des chiffres à proposer, une année entière avec « pl
     await expect(page.locator('#hangman-over-list li')).toHaveCount(5);
     await page.locator('#screen-hangman .back-btn').click();
     await expect(page.locator('#arcade-best-hangman')).toContainText('Meilleur score');
+});
+
+test('Difficulté : le niveau choisi est retenu, change les règles (pendu, anachronismes) et pèse sur le score', async ({ page }) => {
+    await page.locator('#btn-arcade').click();
+    // Pendu, facile : six vies et le premier chiffre offert.
+    await page.locator('.arcade-card', { hasText: 'Pendu des dates' }).click();
+    await page.locator('#hangman-difficulty .arcade-difficulty-btn', { hasText: 'Facile' }).click();
+    await expect(page.locator('#hangman-difficulty')).toContainText('premier chiffre offert');
+    await page.locator('#hangman-setup .btn').click();
+    await expect(page.locator('#hangman-lives')).toHaveAttribute('aria-label', '6 vies');
+    const info = await page.evaluate(() => { const q = ReflexionCore.hangmanQuestion(hangmanGame); return { digits: q.digits }; });
+    if (info.digits.length >= 3) {
+        await expect(page.locator('#hangman-slots .hangman-slot.is-found').first()).toHaveText(info.digits[0]);
+        await expect(page.locator(`#hangman-pad .hangman-digit[data-digit="${info.digits[0]}"]`)).toBeDisabled();
+    }
+    // Le score compté : ×0,5 en facile.
+    await page.evaluate(() => { hangmanGame.score = 200; hangmanGame.over = true; hangmanFinish(); });
+    await expect(page.locator('#hangman-over-text')).toContainText('Facile ×0,5 : 100 pts comptés');
+    await expect(page.locator('#hangman-over-text')).toContainText('Meilleur score : 100');
+    await page.locator('#screen-hangman .back-btn').click();
+    // Retenu d'une visite à l'autre.
+    await page.locator('.arcade-card', { hasText: 'Pendu des dates' }).click();
+    await expect(page.locator('#hangman-difficulty .is-active')).toHaveText('Facile');
+    await page.locator('#hangman-difficulty .arcade-difficulty-btn', { hasText: 'Difficile' }).click();
+    await page.locator('#hangman-setup .btn').click();
+    await expect(page.locator('#hangman-lives')).toHaveAttribute('aria-label', '3 vies');
+    await page.locator('#screen-hangman .back-btn').click();
+    // Anachronismes, facile : le nombre d'intrus est annoncé.
+    await page.locator('.arcade-card', { hasText: 'Chasse aux anachronismes' }).click();
+    await page.locator('#scene-difficulty .arcade-difficulty-btn', { hasText: 'Facile' }).click();
+    await page.locator('#scene-setup .btn').click();
+    await expect(page.locator('#scene-intro')).toContainText('Intrus à trouver :');
+});
+
+test('Memory : facile, le dos des cartes dit leur genre (couleur et symbole) ; difficile, dix-huit cartes', async ({ page }) => {
+    await page.locator('#btn-arcade').click();
+    await page.locator('.arcade-card', { hasText: 'Memory' }).click();
+    await page.locator('#memory-difficulty .arcade-difficulty-btn', { hasText: 'Facile' }).click();
+    await page.locator('#memory-setup .btn').click();
+    await expect(page.locator('#memory-grid .memory-card')).toHaveCount(12);
+    await expect(page.locator('#memory-grid .is-back-date')).toHaveCount(6);
+    await expect(page.locator('#memory-grid .is-back-event')).toHaveCount(6);
+    await expect(page.locator('#memory-grid .is-back-date').first()).toHaveText('📅');
+    await expect(page.locator('#memory-grid .is-back-event').first()).toHaveAttribute('aria-label', /face cachée : événement/);
+    // Retourner une carte la montre face visible, sans la couleur du dos.
+    await page.locator('#memory-grid .is-back-date').first().click();
+    await expect(page.locator('#memory-grid .memory-card.is-up')).toHaveCount(1);
+    await expect(page.locator('#memory-grid .is-back-date')).toHaveCount(5);
+    await page.locator('#screen-memory .back-btn').click();
+
+    await page.locator('.arcade-card', { hasText: 'Memory' }).click();
+    await page.locator('#memory-difficulty .arcade-difficulty-btn', { hasText: 'Difficile' }).click();
+    await page.locator('#memory-setup .btn').click();
+    await expect(page.locator('#memory-grid .memory-card')).toHaveCount(18);
+    await expect(page.locator('#memory-status')).toContainText('0 / 9');
+    await expect(page.locator('#memory-grid .is-back-date')).toHaveCount(0);
+    for (let pair = 0; pair < 9; pair++) {
+        const idx = await page.evaluate((pair) => [memoryGame.cards.findIndex(c => c.pair === pair && c.side === 'event'), memoryGame.cards.findIndex(c => c.pair === pair && c.side === 'date')], pair);
+        await page.locator('#memory-grid .memory-card').nth(idx[0]).click();
+        await page.locator('#memory-grid .memory-card').nth(idx[1]).click();
+    }
+    await expect(page.locator('#memory-over')).toBeVisible();
+    await expect(page.locator('#memory-over-text')).toContainText('0 erreurs, 900 points');
+    await expect(page.locator('#memory-over-text')).toContainText('Difficile ×1,5 : 1350 pts comptés');
+});
+
+test('Casse-briques : le niveau règle la raquette et la balle ; en facile, la brique à casser est entourée', async ({ page }) => {
+    await page.locator('#btn-arcade').click();
+    await page.locator('.arcade-card', { hasText: 'Casse-briques' }).click();
+    await page.locator('#breakout-difficulty .arcade-difficulty-btn', { hasText: 'Facile' }).click();
+    await expect(page.locator('#breakout-difficulty')).toContainText('Raquette large');
+    await page.locator('#breakout-start').click();
+    expect(await page.evaluate(() => ({ w: boGame.paddle.w, bricks: boGame.bricks.length, d: boGame.difficulty, target: boGame.level.showTarget })))
+        .toEqual({ w: 96, bricks: 4, d: 'easy', target: true });
+    await page.evaluate(() => { breakoutStop(); boGame.score = 100; boGame.over = true; breakoutFinish(); });
+    await expect(page.locator('#breakout-over-text')).toContainText('Facile ×0,5 : 50 pts comptés');
+    await page.locator('#breakout-difficulty .arcade-difficulty-btn', { hasText: 'Difficile' }).click();
+    await page.locator('#breakout-over .btn').click();
+    expect(await page.evaluate(() => ({ w: boGame.paddle.w, d: boGame.difficulty }))).toEqual({ w: 72, d: 'hard' });
+    await page.evaluate(() => breakoutStop());
+});
+
+test('Flappy Clio : le bandeau donne les deux événements de la prochaine porte (↑ haut, ↓ bas), sans date sur les ouvertures ; le niveau règle la vitesse', async ({ page }) => {
+    await page.locator('#btn-arcade').click();
+    await page.locator('.arcade-card', { hasText: 'Flappy Clio' }).click();
+    await page.locator('#flappy-difficulty .arcade-difficulty-btn', { hasText: 'Facile' }).click();
+    await expect(page.locator('#flappy-difficulty')).toContainText('Défilement lent');
+    await page.locator('#flappy-start').click();
+    expect(await page.evaluate(() => ({ d: flGame.difficulty, speed: ArcadeExtraCore.flappySpeed(flGame) }))).toEqual({ d: 'easy', speed: 65 });
+    // On franchit la porte de départ : la porte suivante a deux événements, dans le bandeau, dans l'ordre des ouvertures.
+    await page.evaluate(() => {
+        flappyStop();
+        flGame.invulnerable = 0; flGame.started = true; flGame.waiting = false;
+        const gate = flGame.gates.find(g => !g.done);
+        gate.x = flGame.clio.x - gate.w / 2;
+        flGame.clio.y = gate.gaps[0].y; flGame.clio.vy = 0;
+        flappyAfter(ArcadeExtraCore.flappyStep(flGame, 0.01));
+        flappyRenderChoices();
+    });
+    await expect(page.locator('#flappy-choices')).toBeVisible();
+    const expected = await page.evaluate(() => {
+        const gate = flGame.gates.find(g => !g.done);
+        const sorted = gate.gaps.slice().sort((a, b) => a.y - b.y);
+        return { up: '↑ ' + sorted[0].event.title, down: '↓ ' + sorted[1].event.title, last: flGame.last.title };
+    });
+    await expect(page.locator('#flappy-choice-up')).toHaveText(expected.up);
+    await expect(page.locator('#flappy-choice-down')).toHaveText(expected.down);
+    await expect(page.locator('#flappy-banner')).toContainText(expected.last);
+    // La mauvaise ouverture : le message nomme les deux événements.
+    await page.evaluate(() => {
+        const gate = flGame.gates.find(g => !g.done);
+        gate.x = flGame.clio.x - gate.w / 2;
+        flGame.clio.y = gate.gaps.find(p => !p.correct).y; flGame.clio.vy = 0;
+        flappyAfter(ArcadeExtraCore.flappyStep(flGame, 0.01));
+    });
+    await expect(page.locator('#flappy-message')).toContainText('est plus ancien que le dernier repère');
+    await page.evaluate(() => { flGame.score = 100; flGame.over = true; flappyFinish(); });
+    await expect(page.locator('#flappy-over-text')).toContainText('Facile ×0,5 : 50 pts comptés');
+    await expect(page.locator('#flappy-over-list li').first()).toContainText('au lieu de');
+});
+
+test('Qui suis-je ? : le niveau choisit les figures (étoiles) et les indices montrés au départ', async ({ page }) => {
+    await page.locator('#btn-arcade').click();
+    await page.locator('.arcade-card', { hasText: 'Qui suis-je' }).click();
+    await page.locator('#who-difficulty .arcade-difficulty-btn', { hasText: 'Facile' }).click();
+    await expect(page.locator('#who-difficulty')).toContainText('connues presque partout');
+    await page.locator('#who-setup .btn').click();
+    await expect(page.locator('#who-status')).toContainText('Manche 1 / 6');
+    // Facile : des figures à trois étoiles, deux indices dès le départ, mauvaises réponses de toutes notoriétés.
+    expect(await page.evaluate(() => ({ d: whoGame.difficulty, stars: whoGame.questions.map(q => q.event.etoiles) }))).toEqual({ d: 'easy', stars: [3, 3, 3, 3, 3, 3] });
+    await expect(page.locator('#who-clues .who-clue')).toHaveCount(2);
+    const name = await page.evaluate(() => ReflexionCore.whoQuestion(whoGame).name);
+    // Pas de contour de renommée avant la réponse (il dirait que la figure est célèbre), le contour or et l'étiquette après.
+    await expect(page.locator('#who-portrait-img')).not.toHaveClass(/renown/);
+    await page.locator('#who-options .who-option', { hasText: name }).first().click();
+    await expect(page.locator('#who-feedback-title')).toContainText('80');
+    await expect(page.locator('#who-portrait-img')).toHaveClass(/renown-img renown-3/);
+    await expect(page.locator('#who-feedback-renown')).toContainText('Renommée mondiale');
+    // Difficile : des figures à une étoile, un seul indice.
+    await page.evaluate(() => { whoGame.over = true; whoFinish(); });
+    await expect(page.locator('#who-over-text')).toContainText('Facile ×0,5');
+    await page.locator('#who-difficulty-over .arcade-difficulty-btn', { hasText: 'Difficile' }).click();
+    await page.locator('#who-over .btn').click();
+    await expect(page.locator('#who-status')).toContainText('Manche 1 / 6');
+    expect(await page.evaluate(() => ({ d: whoGame.difficulty, stars: [...new Set(whoGame.questions.map(q => q.event.etoiles))] }))).toEqual({ d: 'hard', stars: [1] });
+    await expect(page.locator('#who-clues .who-clue')).toHaveCount(1);
 });

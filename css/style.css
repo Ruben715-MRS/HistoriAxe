@@ -943,43 +943,43 @@ body {
 }
 
 .mode-card.quiz-card {
-    background: linear-gradient(135deg, #1F8A70, #4FC3A1);
+    background: linear-gradient(135deg, #9A3412, #B9461B);
 }
 
 .mode-card.avap-card {
-    background: linear-gradient(135deg, #1A5276, #5DADE2);
+    background: linear-gradient(135deg, #7E2E0E, #A34A1E);
 }
 
 .mode-card.fil-card {
-    background: linear-gradient(135deg, #7A4B2E, #C98A4B);
+    background: linear-gradient(135deg, #6B3D1C, #8F5A30);
 }
 
 .mode-card.periodes-card {
-    background: linear-gradient(135deg, #6C3483, #B03A2E);
+    background: linear-gradient(135deg, #7A2E4D, #9E3D5E);
 }
 
 .mode-card.ecart-card {
-    background: linear-gradient(135deg, #9A7D0A, #F4D03F);
+    background: linear-gradient(135deg, #7A5C00, #937000);
 }
 
 .mode-card.simul-card {
-    background: linear-gradient(135deg, #1B4F72, #148F77);
+    background: linear-gradient(135deg, #1B4F72, #117A65);
 }
 
 .mode-card.ordre-mode-card {
-    background: linear-gradient(135deg, #4A235A, #7D3C98);
+    background: linear-gradient(135deg, #5C3A21, #7D4E2D);
 }
 
 .mode-card.blitz-card {
-    background: linear-gradient(135deg, #922B21, #E74C3C);
+    background: linear-gradient(135deg, #922B21, #B03A2E);
 }
 
 .mode-card.curseur-card {
-    background: linear-gradient(135deg, #0E6251, #16A085);
+    background: linear-gradient(135deg, #7A5200, #946200);
 }
 
 .mode-card.intrus-card {
-    background: linear-gradient(135deg, #784212, #CA6F1E);
+    background: linear-gradient(135deg, #784212, #A0520F);
 }
 
 /* --- Grille carrée 2x2 pour Entraînement / Classique / Chrono / Expert --- */
@@ -1370,6 +1370,20 @@ textarea.form-input {
     color: var(--primary-blue);
 }
 
+.league-country-row {
+    text-align: center;
+    font-size: 13.5px;
+    margin-bottom: 12px;
+}
+
+.league-country-row select {
+    margin-left: 6px;
+    max-width: 100%;
+    font-size: 13.5px;
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
 #league-list-container .leaderboard-row {
     display: grid;
     grid-template-columns: 28px 1fr auto;
@@ -1500,6 +1514,28 @@ textarea.form-input {
     border: 1.5px solid var(--border-soft);
 }
 
+/* Réglages ouverts depuis la frise : seulement orientation, disposition en paysage et apparence. */
+#modal-settings.is-quick > .modal-content > .settings-group:not(.settings-quick) {
+    display: none !important;
+}
+
+.layout-btn {
+    flex: none;
+    min-width: 34px;
+    height: 28px;
+    padding: 0 8px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--surface);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.layout-btn:active {
+    background: var(--surface-2);
+}
+
 .type-size {
     display: inline-flex;
     border: 1px solid var(--rule);
@@ -1566,6 +1602,10 @@ textarea.form-input {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+    overflow-x: hidden;
+    /* Une seule direction de défilement : vertical en portrait, horizontal en paysage (voir plus bas). */
+    touch-action: pan-y;
+    overscroll-behavior-x: none;
     -webkit-overflow-scrolling: touch;
     padding: 10px 16px 32px;
     scroll-padding: 90px 0;
@@ -1607,7 +1647,7 @@ textarea.form-input {
 
 .entry {
     display: grid;
-    grid-template-columns: var(--gutter) 23px 1fr;
+    grid-template-columns: var(--gutter) 23px minmax(0, 1fr);
     align-items: center;
     padding: calc(10px * var(--zoom-level)) 0;
     cursor: pointer;
@@ -1665,6 +1705,8 @@ textarea.form-input {
 
 .entry-title {
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-size: calc(15px * var(--zoom-level));
     line-height: 1.35;
     color: var(--ink);
@@ -1754,7 +1796,6 @@ textarea.form-input {
 
 .slot:focus-visible .slot-label {
     color: var(--amber);
-    font-weight: 600;
 }
 
 .slot:focus-visible .slot-caret {
@@ -1770,16 +1811,15 @@ textarea.form-input {
 
 .slot:active .slot-label {
     color: var(--amber);
-    font-weight: 600;
 }
 
 /* (hover: hover) évite qu'un tap sur mobile/tactile ne laisse l'intervalle
            « collé » dans son état survolé une fois le doigt relevé (aucun mouseleave
            n'est jamais émis sur ces appareils). */
 @media (hover: hover) {
+    /* Pas de changement de graisse ici : le texte plus large ferait revenir à la ligne toute la frise (les repères sautent). */
     .slot:hover .slot-label {
         color: var(--amber);
-        font-weight: 600;
     }
 
     .slot:hover .slot-caret {
@@ -1919,7 +1959,7 @@ textarea.form-input {
 }
 
 .entry-reveal {
-    animation: flag 1.4s ease-out;
+    animation: entryArrive 0.5s var(--ease-out) backwards, flag 1.4s ease-out;
 }
 
 /* Navigation catégories → sous-catégories → thèmes → axes thématiques → modes de jeu :
@@ -2889,7 +2929,8 @@ textarea.form-input {
 
 /* Mire : la carte se vise au clavier en posant le repère en son centre (Entrée) ; elle n'apparaît
    donc que lorsque la carte a le focus clavier. */
-.geo-crosshair {
+.geo-crosshair,
+.cities-crosshair {
     display: none;
     position: absolute;
     left: 50%;
@@ -3021,6 +3062,11 @@ textarea.form-input {
     margin-top: 0;
 }
 
+/* « Année entière » occupe toute la largeur sur téléphone, comme la galerie. */
+.geo-mode-row .year-mode-card {
+    grid-column: 1 / -1;
+}
+
 @media (min-width: 768px) {
     .geo-mode-row {
         gap: 16px;
@@ -3032,6 +3078,10 @@ textarea.form-input {
     }
 
     .geo-mode-row .gallery-launcher-btn {
+        grid-column: auto;
+    }
+
+    .geo-mode-row .year-mode-card {
         grid-column: auto;
     }
 
@@ -3486,6 +3536,90 @@ textarea.form-input {
     cursor: default;
 }
 
+/* « Trouve l'écart » et « Le fil du temps » : tout tient dans l'écran, pavé numérique et « Valider » compris. La zone des deux événements prend la
+   hauteur laissée libre par le reste ; quand le message (plus / moins / écart réel) apparaît, elle rétrécit d'autant, si bien
+   que l'affichage, les touches et « Valider » ne bougent jamais. */
+#screen-ecart,
+#screen-fil {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+#screen-ecart .fil-body,
+#screen-fil .fil-body {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 16px 14px;
+    overflow-y: auto;
+}
+
+.fil-top {
+    flex: 1 1 auto;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#screen-ecart .fil-question-card,
+#screen-fil .fil-question-card {
+    flex: 1 1 0;
+    min-height: 0;
+    margin: 0;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#screen-ecart .fil-kicker,
+#screen-fil .fil-kicker { margin-bottom: 6px; }
+
+#screen-ecart .ecart-pair,
+#screen-fil .ecart-pair { margin-top: 6px; }
+
+#screen-ecart .fil-answer-badge,
+#screen-fil .fil-answer-badge {
+    flex: none;
+    margin: 0 auto;
+    padding: 8px 16px;
+    max-width: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#screen-ecart .fil-display,
+#screen-fil .fil-display { margin-bottom: 0; }
+
+#screen-ecart .fil-display-value,
+#screen-fil .fil-display-value { padding: 10px; }
+
+#screen-ecart .fil-keypad,
+#screen-fil .fil-keypad {
+    gap: 8px;
+    margin-bottom: 0;
+}
+
+#screen-ecart .fil-key,
+#screen-fil .fil-key { padding: 11px 0; }
+
+#screen-ecart .fil-validate-btn,
+#screen-fil .fil-validate-btn { flex: none; padding: 14px 0; }
+
+/* Message affiché : la consigne cède la place, les deux événements restent lisibles. */
+@supports selector(:has(*)) {
+    .fil-top:has(.fil-answer-badge:not(.hidden)) .fil-kicker { display: none; }
+    .fil-top:has(.fil-answer-badge:not(.hidden)) .ecart-pair-event { font-size: 15px; }
+    .fil-top:has(.fil-answer-badge:not(.hidden)) .fil-prompt { font-size: 17px; }
+}
+
 #screen-end {
     flex: 1;
     display: flex;
@@ -3884,7 +4018,7 @@ textarea.form-input {
 }
 
 .entry-correct-pulse {
-    animation: correctPulse 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: entryLand 0.62s var(--ease-out) backwards;
 }
 
 /* Pulse bonne/mauvaise réponse sur les boutons de choix des modes Quiz,
@@ -4014,7 +4148,7 @@ textarea.form-input {
 }
 
 .stagger-in {
-    animation: staggerIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: staggerIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) backwards;
     animation-delay: calc(var(--stagger-i, 0) * 45ms);
 }
 
@@ -4132,11 +4266,15 @@ textarea.form-input {
     gap: 4px;
 }
 
+/* Le badge de série (🔥 ×1.1) ajoute de la largeur : sans retour à la ligne,
+   la rangée déborde sur le texte XP à droite et le masque. Les badges passent
+   alors sous le titre au lieu de recouvrir les points. */
 .player-rank-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 4px 8px;
 }
 
 .player-rank-title {
@@ -4513,18 +4651,73 @@ textarea.form-input {
     box-shadow: var(--card-shadow);
 }
 
+/* Note repliée par défaut : seul le titre est visible, avec un « + » ; un clic déplie le texte. */
 .subcategory-note-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 4px;
+    background: none;
+    border: 0;
+    font: inherit;
     font-weight: 700;
     font-size: 14px;
     color: var(--text-dark);
-    margin-bottom: 4px;
+    text-align: left;
+    cursor: pointer;
 }
 
-.subcategory-note p {
+.subcategory-note-toggle {
+    flex-shrink: 0;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--ink-soft);
+    transition: transform 0.2s;
+}
+
+.subcategory-note.is-open .subcategory-note-toggle {
+    transform: rotate(45deg);
+}
+
+/* Le texte se déploie et se replie en hauteur (grille 0fr → 1fr) : la transition porte sur la hauteur réelle. */
+.subcategory-note-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease, visibility 0.3s;
+}
+
+.subcategory-note.is-open .subcategory-note-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.26s ease 0.04s, visibility 0.3s;
+}
+
+.measures-fold .subcategory-note-body > .tool-rows {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.subcategory-note-body > p {
+    min-height: 0;
+    overflow: hidden;
     font-size: 13px;
     line-height: 1.5;
     color: var(--ink-soft);
     margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .subcategory-note-body,
+    .subcategory-note-toggle {
+        transition: none;
+    }
 }
 
 .reset-srs-btn {
@@ -4701,6 +4894,7 @@ textarea.form-input {
 .entry-axe-badge {
     display: inline-flex;
     align-items: center;
+    box-sizing: border-box;
     font-size: calc(11px * var(--zoom-level));
     font-weight: 600;
     line-height: 1.25;
@@ -5026,6 +5220,32 @@ textarea.form-input {
     color: #fff;
 }
 
+/* Le choix du profil d'accueil : quatre cases en rectangle, un profil par coin (haut gauche, haut droit, bas gauche,
+   bas droit). Même habillage que .segmented : la case active est en bleu. */
+.profile-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.profile-choices button {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 14px 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.profile-choices button.active {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: #fff;
+}
+
 .notif-type-row {
     display: flex;
     align-items: center;
@@ -5035,13 +5255,13 @@ textarea.form-input {
     border-bottom: 1px solid var(--rule);
     font-size: 14px;
     color: var(--ink);
-    cursor: pointer;
 }
 
 .notif-type-row input {
     width: 20px;
     height: 20px;
     flex-shrink: 0;
+    cursor: pointer;
     accent-color: var(--primary-blue);
 }
 
@@ -5178,6 +5398,7 @@ textarea.form-input {
            hauteur, et l'axe vient se caler dessus — jamais sur le texte.
            ===================================================================== */
 [data-layout="horizontal"] .board {
+    touch-action: pan-x;
     overflow-x: auto;
     overflow-y: hidden;
     display: flex;
@@ -5987,14 +6208,55 @@ textarea.form-input {
     --sar: env(safe-area-inset-right, 0px);
 }
 
+/* Le contenu va jusqu'aux bords de l'écran : l'heure et l'indicateur d'accueil passent par-dessus
+   (StatusBar overlaysWebView). Les marges haute et basse ne sont donc plus sur body mais sur chaque
+   écran : son défilement remonte ainsi sous la barre d'état au lieu d'être coupé net. */
 body {
-    padding-top: var(--sat);
-    padding-bottom: var(--sab);
     padding-left: var(--sal);
     padding-right: var(--sar);
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
+}
+
+body > [id^="screen-"] {
+    padding-top: var(--sat);
+    padding-bottom: var(--sab);
+}
+
+/* Les listes gardent leur marge de 20px, ajoutée à la zone de sécurité. */
+body > .list-screen {
+    padding-top: calc(var(--sat) + 20px);
+    padding-bottom: calc(var(--sab) + 20px);
+}
+
+/* Écrans qui occupent tout l'écran (accueil, carte, cadre des rapports) : aucune marge. */
+#screen-home,
+#screen-atlas,
+#screen-multi-turn,
+#screen-rapport {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+#screen-end {
+    padding-top: calc(var(--sat) + 20px);
+    padding-bottom: calc(var(--sab) + 20px);
+}
+
+/* Bande d'état floue : le contenu qui remonte sous l'heure se floute, comme dans les apps iOS natives. */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--sat);
+    z-index: 50;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--bg-color) 75%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 }
 
 input,
@@ -6233,7 +6495,7 @@ textarea {
 }
 
 #screen-mindmap {
-    padding-bottom: 60px;
+    padding-bottom: calc(var(--sab) + 60px);
 }
 
 .mindmap-subtitle {
@@ -7150,6 +7412,163 @@ input:not([type="range"]), label, select, summary, textarea {
 
 /* L'en-tête de la galerie reste bas : les visages sont ce qu'on vient voir, et sur un téléphone
    chaque ligne de commandes repousse la première carte sous le pli. */
+/* =====================================================================
+   RENOMMÉE DES PERSONNAGES (js/renown.js) : le contour du portrait.
+   1 filet bronze = renommée locale · 2 filets argent = régionale · 3 filets or = mondiale.
+   La couleur ne porte jamais seule le sens : le nombre de filets et le libellé le disent aussi.
+   ===================================================================== */
+.renown-1 { --rn: #b0703c; }
+.renown-2 { --rn: #8d99a6; }
+.renown-3 { --rn: #d4a017; }
+
+/* Image libre (fiche, révélation d'une réponse) : les filets entourent le portrait, dessinés par des ombres sans flou ; les marges
+   laissent la place du dernier filet. */
+.renown-img.renown-1 {
+    box-shadow: 0 0 0 3px var(--rn);
+    margin-top: 6px;
+    margin-bottom: 16px;
+}
+
+.renown-img.renown-2 {
+    box-shadow: 0 0 0 3px var(--rn), 0 0 0 5px var(--surface), 0 0 0 8px var(--rn);
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.renown-img.renown-3 {
+    box-shadow: 0 0 0 3px var(--rn), 0 0 0 5px var(--surface), 0 0 0 8px var(--rn), 0 0 0 10px var(--surface), 0 0 0 13px var(--rn);
+    margin-top: 14px;
+    margin-bottom: 24px;
+}
+
+/* Vignette de la galerie : le cadre rogne ce qui dépasse, les filets sont donc posés à l'intérieur, par-dessus la photo. */
+.renown-frame {
+    position: relative;
+}
+
+.renown-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.renown-frame.renown-1::after {
+    box-shadow: inset 0 0 0 3px var(--rn);
+}
+
+.renown-frame.renown-2::after {
+    box-shadow: inset 0 0 0 3px var(--rn), inset 0 0 0 5px rgba(255, 255, 255, 0.9), inset 0 0 0 8px var(--rn);
+}
+
+.renown-frame.renown-3::after {
+    box-shadow: inset 0 0 0 3px var(--rn), inset 0 0 0 5px rgba(255, 255, 255, 0.9), inset 0 0 0 8px var(--rn),
+        inset 0 0 0 10px rgba(255, 255, 255, 0.9), inset 0 0 0 13px var(--rn);
+}
+
+/* L'étiquette : trois pastilles dont autant sont pleines que de filets, puis le libellé. */
+.renown-chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 2px auto 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.renown-chip.hidden {
+    display: none;
+}
+
+.renown-pips {
+    display: inline-flex;
+    gap: 3px;
+}
+
+.renown-pips i {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--rn);
+}
+
+.renown-1 .renown-pips i:nth-child(n + 2),
+.renown-2 .renown-pips i:nth-child(3) {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--rn);
+}
+
+/* La galerie : la case, les trois boutons du filtre, une ligne d'explication. */
+.gallery-renown {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 12px;
+    width: 100%;
+    max-width: 520px;
+}
+
+.gallery-renown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    cursor: pointer;
+}
+
+.gallery-renown-toggle input {
+    width: 20px;
+    height: 20px;
+}
+
+.gallery-renown-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.gallery-renown-filter.hidden,
+.gallery-renown-help.hidden {
+    display: none;
+}
+
+.gallery-renown-btn {
+    min-height: 44px;
+    margin: 0;
+    padding: 0 12px;
+    border: 2px solid var(--rn);
+    border-radius: 999px;
+    background: var(--surface);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    cursor: pointer;
+}
+
+.gallery-renown-btn[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--rn) 22%, var(--surface));
+    box-shadow: 0 0 0 2px var(--rn);
+}
+
+.gallery-renown-help {
+    margin: 0;
+    max-width: 440px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--muted-text);
+}
+
 .gallery-header-title {
     font-size: 22px;
     margin-top: 12px;
@@ -7353,6 +7772,7 @@ input:not([type="range"]), label, select, summary, textarea {
 }
 
 [data-layout="horizontal"][data-landscape-multi] .board {
+    touch-action: pan-y;
     overflow-x: hidden !important;
     overflow-y: auto !important;
     justify-content: flex-start !important;
@@ -7555,13 +7975,13 @@ input:not([type="range"]), label, select, summary, textarea {
     border-left: 10px solid var(--flow-axis);
 }
 
-/* --- Axe thématique : liseré de couleur plutôt qu'étiquette. ---
+/* --- Axe thématique : liseré de couleur plutôt qu'étiquette, sur tous les écrans et dans toutes les orientations. ---
    L'étiquette (2 à 3 lignes de texte sous chaque carte) coûtait presque une
    ligne de frise par écran. La carte porte à la place un liseré de la couleur
    de l'axe — celle de la légende, quand il y en a une (Découverte) ; en
    partie, l'étiquette reste mais tient sur une seule ligne (nom complet dans
    l'infobulle). */
-[data-layout="horizontal"][data-landscape-multi] .entry[data-axis] .entry-title {
+.entry[data-axis] .entry-title {
     box-shadow: inset 0 5px 0 var(--axis-c), 0px 10px 30px rgba(0, 26, 75, 0.05) !important;
     padding-top: 14px !important;
 }
@@ -7573,20 +7993,6 @@ input:not([type="range"]), label, select, summary, textarea {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-}
-
-/* Avec la légende à l'écran, l'étiquette n'est plus visible mais reste lue
-   par les lecteurs d'écran. */
-[data-layout="horizontal"][data-landscape-multi] .axes-legend-visible .entry .entry-axe-badge {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    border: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
 }
 
 /* Case à cocher des réglages. */
@@ -7625,6 +8031,27 @@ input:not([type="range"]), label, select, summary, textarea {
 #atlas-map.atlas-map {
     position: absolute;
     inset: 0;
+}
+
+/* Point de la position du joueur sur l'Atlas (js/location.js, js/atlas.js). */
+.atlas-me-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #2f6fdb;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 4px rgba(47, 111, 219, 0.3);
+}
+
+.location-ctrl-btn {
+    width: 29px;
+    height: 29px;
+    font-size: 18px;
+    line-height: 1;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: var(--text-dark);
 }
 
 .atlas-status {
@@ -8675,6 +9102,53 @@ input:not([type="range"]), label, select, summary, textarea {
     box-shadow: var(--card-shadow);
 }
 
+/* Profils « Concours » et « Religieux » : pas de Ligue sur l'accueil (elle reste dans « Profil et Trophées »). */
+body[data-view-profile="concours"] .league-btn,
+body[data-view-profile="religieux"] .league-btn {
+    display: none;
+}
+
+.profile-shortcuts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.class-share {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Fond blanc même en mode sombre : un QR code se scanne mieux en noir sur blanc. */
+.class-qr {
+    width: min(220px, 70vw);
+    padding: 10px;
+    border-radius: 12px;
+    background: #fff;
+    line-height: 0;
+}
+
+.class-qr svg {
+    width: 100%;
+    height: auto;
+}
+
+.class-link-row {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.class-link-row input {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px; /* sous 16 px, iOS zoome à la saisie */
+}
+
 .class-code-kicker {
     font-size: 12px;
     font-weight: 700;
@@ -8760,11 +9234,158 @@ input:not([type="range"]), label, select, summary, textarea {
     overflow: hidden;
 }
 
-.class-progress-fill {
+.class-progress {
+    display: flex;
+}
+
+.class-progress-fill,
+.class-progress-bad {
     display: block;
     height: 100%;
-    background: var(--progress-green);
+    flex: none;
     transition: width 0.4s;
+}
+
+.class-progress-fill { background: var(--progress-green); }
+
+.class-progress-bad { background: var(--danger-red); }
+
+/* La grande barre de toute la classe : vert depuis la gauche, rouge depuis la droite, le taux de réussite au centre. */
+.class-meter {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 26px 0;
+}
+
+.class-meter-bar {
+    position: relative;
+    flex: 1;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--border-soft);
+    overflow: hidden;
+}
+
+.class-meter-good,
+.class-meter-bad {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    transition: width 0.6s;
+}
+
+.class-meter-good { left: 0; background: var(--progress-green); }
+
+.class-meter-bad { right: 0; background: var(--danger-red); }
+
+.class-meter-pct {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 3px solid var(--border-soft);
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+}
+
+.class-meter-pct b { font-size: 18px; }
+
+.class-meter-pct small {
+    font-size: 10px;
+    color: var(--muted-text);
+}
+
+/* Le podium de fin de séance : les marches montent l'une après l'autre (3e, 2e, puis 1er). */
+.class-podium {
+    padding: 8px 0 0;
+    text-align: center;
+}
+
+.class-podium-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.class-podium-stage {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    min-height: 230px;
+}
+
+.class-podium-place {
+    flex: 1;
+    max-width: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    opacity: 0;
+    animation: class-podium-in 0.4s ease-out forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+.class-podium-name {
+    align-self: center;
+    max-width: 100%;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.class-podium-step {
+    height: 0;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding-top: 10px;
+    color: #fff;
+    font-weight: 800;
+    overflow: hidden;
+    animation: class-podium-rise 0.9s cubic-bezier(.2, .8, .2, 1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+.class-podium-medal { font-size: 30px; }
+
+.class-podium-score { font-size: 14px; font-variant-numeric: tabular-nums; }
+
+.class-podium-place.place-1 .class-podium-step { background: linear-gradient(#e6b422, #b8860b); --h: 150px; }
+.class-podium-place.place-2 .class-podium-step { background: linear-gradient(#aab2bd, #7d8794); --h: 110px; }
+.class-podium-place.place-3 .class-podium-step { background: linear-gradient(#cd7f32, #8c5a24); --h: 80px; }
+
+@keyframes class-podium-in {
+    to { opacity: 1; }
+}
+
+@keyframes class-podium-rise {
+    to { height: var(--h); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .class-podium-place,
+    .class-podium-step {
+        animation-duration: 0.01s;
+        animation-delay: 0s;
+    }
 }
 
 .class-score {
@@ -9610,6 +10231,9 @@ input:not([type="range"]), label, select, summary, textarea {
     color: var(--muted-text);
 }
 
+.card-reveal-clio:empty { display: none; }
+.card-reveal-clio .clio-react { margin: 8px 0 0; }
+
 .card-reveal-actions {
     display: flex;
     flex-wrap: wrap;
@@ -9687,17 +10311,7 @@ input:not([type="range"]), label, select, summary, textarea {
 }
 
 .shop-clio-avatar {
-    position: relative;
     display: inline-block;
-    font-size: 72px;
-    line-height: 1;
-}
-
-.shop-clio-costume {
-    position: absolute;
-    right: -18px;
-    bottom: -6px;
-    font-size: 36px;
 }
 
 .shop-clio p {
@@ -9706,10 +10320,6 @@ input:not([type="range"]), label, select, summary, textarea {
     color: var(--text-dark);
 }
 
-.shop-clio .shop-clio-soon {
-    font-size: 12px;
-    color: var(--muted-text);
-}
 
 .shop-list {
     list-style: none;
@@ -9732,7 +10342,19 @@ input:not([type="range"]), label, select, summary, textarea {
 }
 
 .shop-item.is-locked { opacity: 0.6; }
+.shop-section { margin: 14px 4px 8px; font-size: 13px; font-weight: 800; color: var(--muted-text); text-transform: uppercase; letter-spacing: 0.04em; }
 .shop-item-emoji { font-size: 30px; width: 40px; text-align: center; }
+.shop-item-emoji.is-drawn { height: 64px; width: 56px; }
+.shop-item-view { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.shop-item.is-locked .shop-item-emoji.is-drawn svg { filter: grayscale(1); opacity: 0.45; }
+.shop-zoom { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); background: rgba(10, 16, 28, 0.6); }
+.shop-zoom-card { width: min(360px, 100%); display: grid; justify-items: center; gap: 12px; padding: 18px; border-radius: 20px; background: var(--surface); color: var(--text-dark); box-shadow: var(--card-shadow); }
+.shop-zoom-art { width: min(260px, 70vw); }
+.shop-zoom-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.shop-zoom-card.is-locked .shop-zoom-art svg { filter: grayscale(1); opacity: 0.5; }
+.shop-zoom-name { margin: 0; font-size: 18px; font-weight: 800; text-align: center; text-wrap: balance; }
+.shop-zoom-close { width: 100%; }
+.shop-item-emoji.is-drawn svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .shop-item-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .shop-item-text strong { font-size: 15px; }
 .shop-item-text small { font-size: 12px; color: var(--muted-text); }
@@ -9796,33 +10418,109 @@ input:not([type="range"]), label, select, summary, textarea {
     margin-top: 26px;
 }
 .team-secondary { display: block; margin: 8px auto; background: transparent; border: 1px solid rgba(127,127,127,.5); color: inherit; }
+.class-subhead { font-size: 16px; margin: 8px 0 0; }
+
+.class-modes { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+.class-mode-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+}
+
+.class-mode-row input { width: 20px; height: 20px; margin-top: 2px; flex: none; cursor: pointer; accent-color: var(--primary-blue); }
+
+.class-mode-text { display: flex; flex-direction: column; gap: 2px; }
+
+.class-mode-text b { font-size: 15px; }
+
+.class-mode-text small { font-size: 13px; line-height: 1.35; color: var(--muted-text); }
+
+.class-check { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+
+.class-check input { width: 18px; height: 18px; cursor: pointer; accent-color: var(--primary-blue); }
+
+/* En séance de classe, le fil du temps se joue sans indice : le bouton garde sa place (le pavé ne bouge pas). */
+#screen-fil.is-class .fil-hint-btn,
+#screen-quiz.is-class #quiz-fifty-btn { visibility: hidden; }
+
 .class-team-link { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 14px; }
 .rewards-team-btn small:empty,
 .rewards-friends-btn small:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .team-chest-bar { transition: none; } }
 
-/* --- Clio, la mascotte (js/app/clio.js) : un chat en emoji en attendant les dessins --- */
+/* --- Clio, la mascotte (js/app/clio.js, dessin : js/clioArt.js) --- */
 .clio { position: relative; display: inline-block; flex: none; line-height: 1; transform-origin: 50% 90%; }
-.clio-medium { width: 60px; height: 60px; font-size: 52px; }
-.clio-small { width: 38px; height: 38px; font-size: 32px; }
-.clio-cat { display: block; text-align: center; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2)); }
-.clio-costume { position: absolute; top: -4%; right: -8%; font-size: 0.5em; }
-.clio-fx { position: absolute; top: -10%; left: -12%; font-size: 0.45em; }
+.clio-small { width: 40px; height: 46px; }
+.clio-medium { width: 64px; height: 74px; }
+.clio-large { width: 132px; height: 152px; }
+.clio > svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18)); }
+/* Costume pas encore dessiné : un aperçu en emoji, posé contre Clio. */
+.clio-costume { position: absolute; right: -10%; bottom: 0; font-size: 0.42em; }
+.clio-small .clio-costume { font-size: 18px; }
+.clio-medium .clio-costume { font-size: 26px; }
+.clio-large .clio-costume { font-size: 44px; }
 
+/* Le personnage entier (une fois, à l'apparition) */
 .clio.is-content { animation: clio-hop 1.4s ease-in-out 2; }
 .clio.is-ravi { animation: clio-jump 0.8s ease-in-out 3; }
-.clio.is-triste { animation: clio-droop 2.4s ease-in-out infinite; }
-.clio.is-dort { animation: clio-breathe 3s ease-in-out infinite; opacity: 0.9; }
-.clio.is-salue .clio-fx { animation: clio-wave 1s ease-in-out 3; display: inline-block; }
 .clio.is-walking { animation: clio-walk 0.35s ease-in-out infinite; }
 @keyframes clio-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-6px); } }
 @keyframes clio-jump { 0%, 100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-14px) scale(1.08); } }
-@keyframes clio-droop { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg) translateY(2px); } }
-@keyframes clio-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-@keyframes clio-wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(24deg); } }
 @keyframes clio-walk { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-5px) rotate(4deg); } }
+
+/* Les parties du dessin (en continu) : queue, respiration, clignement, patte qui salue, oreilles tristes */
+.clio-art .ca-tail { transform-box: view-box; transform-origin: 136px 204px; animation: ca-tail 2.6s ease-in-out infinite; }
+.clio-art .ca-breath { transform-box: view-box; transform-origin: 100px 218px; animation: ca-breath 3.4s ease-in-out infinite; }
+.clio-art .ca-blink { transform-box: fill-box; transform-origin: center; animation: ca-blink 5.2s infinite; }
+.clio-art .ca-wave { transform-box: view-box; transform-origin: 136px 162px; animation: ca-wave 0.9s ease-in-out infinite alternate; }
+.clio-art .ca-zz { animation: ca-float 2.4s ease-in-out infinite; }
+.clio-art .ca-earL, .clio-art .ca-earR, .clio-art .ca-head { transform-box: view-box; }
+.clio-art .ca-earL { transform-origin: 74px 66px; }
+.clio-art .ca-earR { transform-origin: 126px 66px; }
+.clio-art .ca-head { transform-origin: 100px 140px; }
+.clio-art.ca-m-triste .ca-earL { transform: rotate(-24deg); }
+.clio-art.ca-m-triste .ca-earR { transform: rotate(24deg); }
+.clio-art.ca-m-dort .ca-head { transform: rotate(7deg); }
+.clio-art.ca-m-fier .ca-head { transform: rotate(-5deg); }
+@keyframes ca-tail { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(11deg); } }
+@keyframes ca-breath { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.018); } }
+@keyframes ca-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(0.08); } }
+@keyframes ca-wave { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+@keyframes ca-float { 0%, 100% { transform: translateY(0); opacity: 0.9; } 50% { transform: translateY(-5px); opacity: 0.5; } }
+
+/* Les poses : danse (album complété), essayage (boutique), marche de profil (le Chemin) */
+.clio-art.ca-m-danse .ca-whole { transform-box: view-box; transform-origin: 100px 218px; animation: ca-sway 0.8s ease-in-out infinite alternate; }
+.clio-art .ca-danceL { transform-box: view-box; transform-origin: 64px 162px; animation: ca-beat-l 0.4s ease-in-out infinite alternate; }
+.clio-art .ca-danceR { transform-box: view-box; transform-origin: 136px 162px; animation: ca-beat-r 0.4s ease-in-out infinite alternate-reverse; }
+.clio.is-essaie { animation: clio-spin 1.2s ease-in-out 1; }
+.clio-walk { width: 58px; height: 46px; }
+.clio.clio-walk.is-walking { animation: none; }
+.clio-walk.is-left > svg { transform: scaleX(-1); }
+.clio-walk-art .ca-walk-body { animation: ca-walk-bob 0.35s ease-in-out infinite alternate; }
+.clio-walk-art .ca-tail-walk { transform-box: view-box; transform-origin: 58px 112px; animation: ca-tail 1.4s ease-in-out infinite; }
+.clio-walk-art .ca-leg-nf, .clio-walk-art .ca-leg-fb, .clio-walk-art .ca-leg-nb, .clio-walk-art .ca-leg-ff { transform-box: view-box; animation: ca-step 0.35s ease-in-out infinite alternate; }
+.clio-walk-art .ca-leg-nb, .clio-walk-art .ca-leg-ff { animation-direction: alternate-reverse; }
+.clio-walk-art .ca-leg-nf { transform-origin: 150px 134px; }
+.clio-walk-art .ca-leg-nb { transform-origin: 82px 134px; }
+.clio-walk-art .ca-leg-ff { transform-origin: 140px 134px; }
+.clio-walk-art .ca-leg-fb { transform-origin: 72px 134px; }
+@keyframes ca-sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg) translateY(-4px); } }
+@keyframes ca-beat-l { from { transform: rotate(10deg); } to { transform: rotate(-12deg); } }
+@keyframes ca-beat-r { from { transform: rotate(-12deg); } to { transform: rotate(10deg); } }
+@keyframes clio-spin { 0%, 100% { transform: scaleX(1) translateY(0); } 25% { transform: scaleX(0.1) translateY(-8px); } 50% { transform: scaleX(-1) translateY(-12px); } 75% { transform: scaleX(-0.1) translateY(-8px); } }
+@keyframes ca-walk-bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes ca-step { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+
 @media (prefers-reduced-motion: reduce) {
-    .clio, .clio .clio-fx { animation: none !important; }
+    .clio, .clio-art .ca-tail, .clio-art .ca-breath, .clio-art .ca-blink, .clio-art .ca-wave, .clio-art .ca-zz,
+    .clio-art.ca-m-danse .ca-whole, .clio-art .ca-danceL, .clio-art .ca-danceR, .clio.is-essaie,
+    .clio-walk-art .ca-walk-body, .clio-walk-art .ca-tail-walk, .clio-walk-art .ca-leg-nf, .clio-walk-art .ca-leg-fb,
+    .clio-walk-art .ca-leg-nb, .clio-walk-art .ca-leg-ff { animation: none !important; }
 }
 
 .clio-react {
@@ -9841,6 +10539,31 @@ input:not([type="range"]), label, select, summary, textarea {
 .clio-bubble { flex: 1; margin: 0; font-size: 14px; font-weight: 700; line-height: 1.35; text-align: left; }
 .clio-close { position: absolute; top: 2px; right: 6px; min-width: 32px; min-height: 32px; border: 0; background: none; color: var(--muted-text); font-size: 20px; cursor: pointer; }
 .clio-home { margin: 8px 0 4px; }
+/* La présentation de Clio, à la première visite du Chemin : une carte en bas de l'écran, bulle par bulle. */
+.clio-intro {
+    position: fixed;
+    left: max(16px, env(safe-area-inset-left, 0px));
+    right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    z-index: 1000;
+    max-width: 460px;
+    margin: 0 auto;
+    display: grid;
+    gap: 10px;
+    padding: 10px 18px 16px;
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--text-dark);
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-soft);
+}
+.clio-intro-head { display: flex; justify-content: flex-end; }
+.clio-intro-skip { min-height: 32px; border: 0; background: none; color: var(--muted-text); font-size: 14px; cursor: pointer; }
+.clio-intro-body { display: flex; justify-content: center; }
+.clio-intro-bubble { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.4; text-align: left; min-height: 4.2em; }
+.clio-intro-count { justify-self: start; font-size: 12px; color: var(--muted-text); font-variant-numeric: tabular-nums; }
+.clio-intro-next { width: 100%; }
+@media (max-height: 560px) { .clio-intro .clio-large { width: 96px; height: 110px; } }
 .clio-costume-hint { flex-wrap: wrap; }
 .clio-shop-btn { flex-basis: 100%; margin-top: 4px; }
 
@@ -9848,14 +10571,14 @@ input:not([type="range"]), label, select, summary, textarea {
     position: absolute;
     z-index: 3;
     width: 44px;
-    height: 44px;
+    height: 48px;
     padding: 0;
     border: 0;
     background: none;
     cursor: pointer;
 }
-.clio-marker.on-left { margin: -30px 0 0 -88px; }
-.clio-marker.on-right { margin: -30px 0 0 44px; }
+.clio-marker.on-left { margin: -34px 0 0 -88px; }
+.clio-marker.on-right { margin: -34px 0 0 44px; }
 .clio-marker-bubble {
     position: absolute;
     bottom: 100%;
@@ -10133,6 +10856,15 @@ input:not([type="range"]), label, select, summary, textarea {
     max-width: 520px;
 }
 
+/* L'Atelier : des groupes d'outils, chacun sous son titre. */
+.tools-group {
+    width: 100%;
+    max-width: 520px;
+    margin-bottom: 22px;
+}
+
+.tools-group .modes-group-static { margin: 0 0 10px 4px; }
+
 .arcade-card {
     display: flex;
     align-items: center;
@@ -10201,6 +10933,123 @@ input:not([type="range"]), label, select, summary, textarea {
 .arcade-start.hidden,
 .arcade-over.hidden {
     display: none;
+}
+
+/* Flappy Clio : les deux événements de la prochaine porte, l'un pour l'ouverture du haut, l'autre pour celle du bas. */
+.flappy-choices {
+    flex: 0 0 auto;
+    width: min(100%, 360px);
+    margin: 0 0 8px;
+}
+
+.flappy-choices.hidden {
+    display: none;
+}
+
+.flappy-choices p {
+    margin: 3px 0;
+    padding: 6px 10px;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text-dark);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+/* La difficulté (facile / moyen / difficile) au-dessus du plateau d'un jeu. */
+.arcade-difficulty {
+    flex: 0 0 auto;
+    width: min(100%, 360px);
+    /* `auto` à gauche et à droite : centré aussi dans un conteneur plus large (écran de départ, écran de fin). */
+    margin: 0 auto 10px;
+    text-align: center;
+}
+
+.arcade-over .arcade-difficulty {
+    margin-top: 14px;
+}
+
+.arcade-difficulty.hidden {
+    display: none;
+}
+
+.arcade-difficulty-group {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+}
+
+.arcade-difficulty-btn {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text-dark);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.arcade-difficulty-btn.is-active {
+    background: var(--text-dark);
+    color: var(--surface);
+    border-color: var(--text-dark);
+}
+
+.arcade-difficulty-hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted-text);
+}
+
+/* « 3, 2, 1, Go ! » par-dessus le plateau : le chiffre arrive en grand et se pose (façon départ de course). */
+.arcade-countdown {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    font-size: 96px;
+    font-weight: 900;
+    line-height: 1;
+    color: #fde047;
+    text-shadow: 0 4px 0 #b45309, 0 0 24px rgba(0, 0, 0, 0.6);
+}
+
+.arcade-countdown.is-go {
+    font-size: 72px;
+    color: #4ade80;
+    text-shadow: 0 4px 0 #166534, 0 0 24px rgba(0, 0, 0, 0.6);
+}
+
+.arcade-countdown.hidden {
+    display: none;
+}
+
+.arcade-countdown.is-pop {
+    animation: arcade-count-pop 0.5s ease-out;
+}
+
+@keyframes arcade-count-pop {
+    from { transform: scale(2.4); opacity: 0; }
+    60% { opacity: 1; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .arcade-countdown.is-pop {
+        animation: none;
+    }
 }
 
 .snake-legend {
@@ -10595,6 +11444,11 @@ input:not([type="range"]), label, select, summary, textarea {
     width: min(100%, 360px);
 }
 
+/* Difficile : dix-huit cartes, six rangées. */
+.memory-grid.is-dense .memory-card {
+    min-height: 64px;
+}
+
 .memory-card {
     min-height: 84px;
     padding: 6px;
@@ -10615,6 +11469,17 @@ input:not([type="range"]), label, select, summary, textarea {
     font-size: 12px;
     font-weight: 700;
     line-height: 1.25;
+}
+
+/* Facile : le dos de la carte dit si c'est un événement (bleu, 📜) ou une date (ambre, 📅). */
+.memory-card.is-back-date {
+    border-color: #92400e;
+    background: #92400e;
+}
+
+.memory-card.is-back-event {
+    border-color: var(--primary-blue);
+    background: var(--primary-blue);
 }
 
 .memory-card.is-up.is-date {
@@ -10896,6 +11761,15 @@ input:not([type="range"]), label, select, summary, textarea {
     font-size: 14px;
 }
 
+.advent-day.is-missed {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.advent-day.is-open {
+    border-color: var(--primary-blue);
+}
+
 .advent-day.is-right {
     border-color: var(--progress-green);
     background: var(--selected-tint);
@@ -10960,6 +11834,33 @@ input:not([type="range"]), label, select, summary, textarea {
 
 #advent-feedback p {
     margin: 0;
+}
+
+.advent-gifts {
+    flex: 0 0 auto;
+    width: min(100%, 420px);
+    margin: 0 0 10px;
+}
+
+.advent-gift {
+    margin: 2px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted-text);
+    text-align: center;
+}
+
+.advent-gift.is-earned {
+    color: var(--success-text);
+}
+
+.advent-gift.is-lost {
+    opacity: 0.7;
+    text-decoration: line-through;
+}
+
+.arcade-card.is-closed {
+    opacity: 0.6;
 }
 
 /* La carte du jour de l'Avent sur l'écran des catégories : chaque jour de décembre a sa teinte (--advent-hue). */
@@ -11542,6 +12443,347 @@ input:not([type="range"]), label, select, summary, textarea {
 
 .tool-countries-event strong {
     margin-right: 4px;
+}
+
+/* --- LES CARTES BIBLIQUES (js/app/biblical-maps.js) --- */
+/* Les lieux sont des repères HTML posés sur la carte : un point (ou un numéro, une flamme, une bataille), et son nom en français avec le nom
+   hébreu dessous. Le halo suit le fond de la carte (sable le jour, brun la nuit) pour que le texte reste lisible sur la terre comme sur l'eau. */
+.bib-map {
+    --bib-ink: #3b2a14;
+    --bib-sub: #6b5230;
+    --bib-halo: #ecdcb8;
+    --bib-water: #1f5a85;
+    --bib-dot: #7a2e12;
+}
+
+:root[data-theme="dark"] .bib-map {
+    --bib-ink: #f3e7cf;
+    --bib-sub: #cdbb97;
+    --bib-halo: #1d1a14;
+    --bib-water: #8fc2e8;
+    --bib-dot: #f0a47c;
+}
+
+.bib-pin {
+    position: relative;
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--bib-ink);
+    cursor: default;
+}
+
+.bib-pin.has-note {
+    cursor: pointer;
+}
+
+.bib-pin.is-off {
+    display: none;
+}
+
+.bib-pin .bib-mark {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bib-dot);
+    border: 2px solid var(--bib-halo);
+    box-shadow: 0 0 0 1px var(--bib-dot);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    line-height: 1;
+}
+
+.bib-pin.is-doubt .bib-mark {
+    background: var(--bib-halo);
+    border: 2px dashed var(--bib-dot);
+    box-shadow: none;
+}
+
+.bib-pin.has-note::before {
+    /* une cible tactile de 44 px autour du repère */
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+}
+
+.bib-pin.is-selected .bib-mark {
+    box-shadow: 0 0 0 3px var(--bib-halo), 0 0 0 5px var(--bib-dot);
+}
+
+.bib-pin .bib-mark:has(.bib-num) {
+    width: auto;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    border-radius: 10px;
+    background: #4d7c0f;
+    box-shadow: 0 0 0 1px #2f4c08;
+}
+
+.bib-pin.is-doubt .bib-mark:has(.bib-num) {
+    background: #4d7c0f;
+    border: 2px dashed var(--bib-halo);
+    box-shadow: 0 0 0 1px #2f4c08;
+}
+
+.bib-pin .bib-mark.is-mountain {
+    border-radius: 4px;
+}
+
+.bib-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.bib-pin .bib-mark.is-icon,
+.bib-pin.bib-mountain .bib-mark:not(:has(.bib-num)),
+.bib-pin.bib-war .bib-mark,
+.bib-pin.bib-altar .bib-mark {
+    width: auto;
+    height: auto;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 20px;
+    color: var(--bib-dot);
+}
+
+.bib-pin.bib-altar .bib-mark {
+    transform: translate(-50%, -85%);
+}
+
+.bib-flame {
+    position: absolute;
+    left: 50%;
+    top: calc(50% - 8px);
+    transform: translate(-50%, -100%);
+    font-size: 21px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.bib-label {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: max-content;
+    max-width: 130px;
+    text-align: center;
+    pointer-events: none;
+    line-height: 1.15;
+    text-shadow: 0 0 2px var(--bib-halo), 0 0 3px var(--bib-halo), 0 0 5px var(--bib-halo), 0 0 5px var(--bib-halo);
+}
+
+.bib-label strong {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.bib-label small {
+    font-size: 11px;
+    color: var(--bib-sub);
+}
+
+.bib-pin.side-bottom .bib-label { left: 50%; top: calc(50% + 9px); transform: translateX(-50%); }
+.bib-pin.side-top .bib-label { left: 50%; bottom: calc(50% + 11px); transform: translateX(-50%); }
+.bib-pin.side-left .bib-label { right: calc(50% + 11px); top: 50%; transform: translateY(-50%); align-items: flex-end; text-align: right; }
+.bib-pin.side-right .bib-label { left: calc(50% + 11px); top: 50%; transform: translateY(-50%); align-items: flex-start; text-align: left; }
+
+.bib-pin.is-wide .bib-label {
+    max-width: 150px;
+}
+
+.bib-pin.no-label .bib-label {
+    display: none;
+}
+
+/* Un numéro d'étape est plus large qu'un point : l'étiquette s'écarte d'autant. */
+.bib-pin.is-numbered.side-bottom .bib-label { top: calc(50% + 14px); }
+.bib-pin.is-numbered.side-top .bib-label { bottom: calc(50% + 16px); }
+.bib-pin.is-numbered.side-left .bib-label { right: calc(50% + 18px); }
+.bib-pin.is-numbered.side-right .bib-label { left: calc(50% + 18px); }
+
+.bib-pin.bib-region .bib-label,
+.bib-pin.bib-water .bib-label {
+    left: 50%;
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    max-width: 96px;
+}
+
+.bib-pin.bib-region .bib-label strong {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--bib-sub);
+}
+
+.bib-pin.bib-water .bib-label strong {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--bib-water);
+}
+
+.bib-pin.bib-water .bib-label small {
+    color: var(--bib-water);
+}
+
+.bib-pin.bib-region.has-note .bib-label,
+.bib-pin.bib-mountain .bib-label {
+    pointer-events: none;
+}
+
+.bib-route-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    pointer-events: none;
+}
+
+.bib-map .maplibregl-popup-content {
+    padding: 12px 14px 10px;
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text-dark);
+    font-size: 13px;
+}
+
+.bib-map .maplibregl-popup-tip {
+    border-top-color: var(--surface);
+    border-bottom-color: var(--surface);
+}
+
+.bib-map .maplibregl-popup-close-button {
+    min-width: 32px;
+    min-height: 32px;
+    color: var(--text-dark);
+    font-size: 18px;
+}
+
+.bib-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding-right: 14px;
+}
+
+.bib-card strong {
+    font-size: 14px;
+}
+
+.bib-card p {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.bib-card small {
+    color: var(--muted-text);
+}
+
+.bib-card-he {
+    font-size: 14px;
+    color: var(--muted-text);
+}
+
+.bib-card-doubt {
+    font-size: 12px;
+    color: var(--muted-text);
+}
+
+#tool-biblical-selected:not(:empty) {
+    padding: 10px 12px;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.bib-places {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bib-places summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-dark);
+    cursor: pointer;
+}
+
+.bib-places .tool-countries-event-list {
+    margin-top: 6px;
+}
+
+.bib-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.bib-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.bib-list small {
+    color: var(--muted-text);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.bib-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bib-year {
+    padding: 8px 12px;
+    border-left: 3px solid var(--border-soft);
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.bib-year ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
 }
 
 /* --- LES CARTES HISTORIQUES (js/app/history-maps.js) --- */
@@ -12373,4 +13615,1796 @@ input:not([type="range"]), label, select, summary, textarea {
     display: block;
     width: 100%;
     margin: 12px 0;
+}
+
+/* --- CARTE DE LA SÉRIE (js/app/streak-card.js) : les 7 jours, 4 à 5 secondes, une fois par jour --- */
+.streak-card {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    left: 50%;
+    width: min(92vw, 420px);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    color: var(--text-dark);
+    border: 1px solid var(--border-soft);
+    border-radius: 20px;
+    box-shadow: var(--card-shadow-hover);
+    z-index: 100001;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -140%);
+}
+
+.streak-card.is-in {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.streak-card.is-out {
+    opacity: 0;
+    transform: translate(-50%, -30%);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.streak-card-reduced {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.streak-card-flame {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 46px;
+}
+
+.streak-card-flame-icon {
+    font-size: 34px;
+    line-height: 1;
+    filter: grayscale(1) opacity(0.45);
+}
+
+.streak-card-flame.is-lit .streak-card-flame-icon {
+    filter: none;
+    animation: streakFlameLight 0.7s ease-out;
+}
+
+.streak-card-count {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.streak-card-count.is-bump {
+    animation: streakCountBump 0.5s ease-out;
+}
+
+.streak-card-days {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.streak-card-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.streak-card-weekday {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted, #646464);
+}
+
+.streak-card-dot {
+    width: 24px;
+    height: 24px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 2px solid var(--border-soft);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.streak-card-dot.is-done,
+.streak-card-dot.is-todayDone {
+    background: #1A6E3A;
+    border-color: #1A6E3A;
+}
+
+.streak-card-dot.is-done::after,
+.streak-card-dot.is-todayDone::after {
+    content: '\2713';
+}
+
+.streak-card-dot.is-today {
+    border-color: #1A6E3A;
+}
+
+.streak-card-dot.is-pop {
+    animation: streakDotPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes streakFlameLight {
+    0% { transform: scale(0.7); }
+    60% { transform: scale(1.25); filter: drop-shadow(0 0 8px rgba(247, 147, 30, 0.9)); }
+    100% { transform: scale(1); }
+}
+
+@keyframes streakCountBump {
+    0% { transform: translateY(6px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes streakDotPop {
+    0% { transform: scale(0.6); }
+    60% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .streak-card.is-in,
+    .streak-card.is-out {
+        transition: none;
+    }
+
+    .streak-card-flame.is-lit .streak-card-flame-icon,
+    .streak-card-count.is-bump,
+    .streak-card-dot.is-pop {
+        animation: none;
+    }
+}
+
+/* =====================================================================
+   MOUVEMENT — apparitions et transitions partagées (js/app/motion.js)
+   Un seul tempérament pour toute l'app : les choses ne « surgissent » pas,
+   elles arrivent — un fondu court et un léger mouvement vers leur place,
+   avec la même courbe partout. Les animations d'entrée tiennent à ce qu'un
+   élément passe de `display: none` à affiché (écrans, modales, panneaux) ou
+   vient d'être inséré (listes reconstruites) : aucune ligne de JS n'est
+   nécessaire pour elles. Les sélecteurs `:where()` ont une spécificité nulle,
+   pour que les animations plus précises (glissements de navigation, rebond
+   de l'XP…) gardent toujours la main. « Réduire les animations » coupe tout,
+   en fin de section.
+   ===================================================================== */
+:root {
+    --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --dur-base: 280ms;
+    --dur-calm: 420ms;
+}
+
+/* Écrans : toute ouverture d'écran se fait en fondu + légère montée.
+   Les écrans qui ont déjà leur propre mouvement (.screen-slide-*, .screen-fade-*)
+   le gardent. */
+@keyframes motionScreenIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+:where(body > div[id^="screen-"]:not(.hidden)) {
+    animation: motionScreenIn var(--dur-base) var(--ease-out) backwards;
+}
+
+/* Modales : le voile se fond, le panneau monte en se posant. */
+@keyframes motionOverlayIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes motionModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+:where(.modal-overlay:not(.hidden)) {
+    animation: motionOverlayIn var(--dur-base) ease-out backwards;
+}
+
+:where(.modal-overlay:not(.hidden) .modal-content) {
+    animation: motionModalIn var(--dur-base) var(--ease-out) backwards;
+}
+
+/* La fiche d'événement reste ouverte quand on passe d'un événement lié à un
+   autre : son contenu se renouvelle d'un fondu plutôt que de changer d'un coup. */
+@keyframes motionSwap {
+    from {
+        opacity: 0.25;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.modal-content.modal-swap {
+    animation: motionSwap var(--dur-base) var(--ease-out);
+}
+
+/* Panneaux qui se dévoilent après une réponse (verdict, année, badge de
+   résultat, bouton « Continuer »…). */
+@keyframes motionReveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+:where(.curseur-verdict, .avap-option-year, .ecart-pair-year, .fil-answer-badge, .geo-reveal-label, #geo-continue-btn):not(.hidden),
+:where(details[open] > :not(summary)) {
+    animation: motionReveal var(--dur-base) var(--ease-out) backwards;
+}
+
+/* Frise : la carte posée arrive à sa place (fondu, léger rebond, halo vert)
+   au lieu d'être déjà là. Variante « manquée » : elle arrive sans halo, puis
+   rougit un instant (voir .entry-reveal). */
+@keyframes entryLand {
+    0% {
+        opacity: 0;
+        transform: translateY(-14px) scale(0.95);
+        box-shadow: 0 0 0 0 rgba(30, 142, 62, 0.3);
+    }
+
+    55% {
+        opacity: 1;
+        transform: translateY(0) scale(1.025);
+        box-shadow: 0 0 0 7px rgba(30, 142, 62, 0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: none;
+        box-shadow: 0 0 0 0 rgba(30, 142, 62, 0);
+    }
+}
+
+@keyframes entryArrive {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Les intervalles que la pose vient de créer se déploient en fondu pendant
+   que les repères voisins glissent vers leur nouvelle place (voir
+   timelineFlipPlay). */
+@keyframes slotIn {
+    from {
+        opacity: 0;
+        transform: scaleY(0.4);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.slot-new {
+    animation: slotIn var(--dur-calm) var(--ease-out) backwards;
+    transform-origin: top center;
+}
+
+/* Carte « en main » : chaque nouvel événement arrive par le bas. */
+@keyframes handCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.hand-card.hand-card-in {
+    animation: handCardIn var(--dur-calm) var(--ease-out) backwards;
+}
+
+/* La date de la carte se dévoile (réponse fausse) : elle se retourne
+   brièvement, et la bordure en pointillés devient pleine en douceur. */
+.hand-year {
+    transition: border-color var(--dur-base) ease, background-color var(--dur-base) ease;
+}
+
+@keyframes handYearReveal {
+    0% {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.hand-revealed .hand-year {
+    animation: handYearReveal 0.5s var(--ease-out);
+}
+
+/* Score : le nombre « rebondit » quand il change ; une vie perdue se gonfle
+   avant de se vider (voir initMotion). */
+[id$="hud-score"] {
+    display: inline-block;
+}
+
+@keyframes scoreBump {
+    0% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.35);
+        color: var(--amber);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.score-bump {
+    animation: scoreBump 0.45s var(--ease-out);
+}
+
+@keyframes pipLost {
+    from {
+        transform: scale(2);
+        background: var(--danger-red);
+        border-color: var(--danger-red);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.pip.pip-lost {
+    animation: pipLost 0.5s var(--ease-out);
+}
+
+/* Écran de fin : le titre, le score, les gains puis le reste arrivent l'un
+   après l'autre. (L'XP et la série ont leur propre rebond, qui reste prioritaire.) */
+:where(#screen-end:not(.hidden) .end-content-wrapper) > * {
+    animation: staggerIn var(--dur-calm) var(--ease-out) backwards;
+    animation-delay: calc(var(--fx-i, 0) * 70ms + 120ms);
+}
+
+/* Listes qui se remplissent d'un coup : leurs cartes arrivent en cascade
+   (les dix premières seulement — le reste est déjà hors de vue). La classe
+   .fx-cascade se pose dans index.html, ou par applyCascade() en JS. */
+.fx-cascade > :nth-child(-n+10) {
+    animation: staggerIn var(--dur-calm) var(--ease-out) backwards;
+    animation-delay: calc(var(--fx-i, 0) * 45ms);
+}
+
+.fx-cascade > :nth-child(1) { --fx-i: 0; }
+.fx-cascade > :nth-child(2) { --fx-i: 1; }
+.fx-cascade > :nth-child(3) { --fx-i: 2; }
+.fx-cascade > :nth-child(4) { --fx-i: 3; }
+.fx-cascade > :nth-child(5) { --fx-i: 4; }
+.fx-cascade > :nth-child(6) { --fx-i: 5; }
+.fx-cascade > :nth-child(7) { --fx-i: 6; }
+.fx-cascade > :nth-child(8) { --fx-i: 7; }
+.fx-cascade > :nth-child(9) { --fx-i: 8; }
+.fx-cascade > :nth-child(10) { --fx-i: 9; }
+
+/* Groupes de modes repliables : le contenu qui se déplie arrive en cascade. */
+:where(.modes-group:not(.collapsed) .modes-group-body) > :nth-child(-n+10) {
+    animation: staggerIn var(--dur-calm) var(--ease-out) backwards;
+    animation-delay: calc(var(--fx-i, 0) * 45ms);
+}
+
+:where(.modes-group:not(.collapsed) .modes-group-body) > :nth-child(1) { --fx-i: 0; }
+:where(.modes-group:not(.collapsed) .modes-group-body) > :nth-child(2) { --fx-i: 1; }
+:where(.modes-group:not(.collapsed) .modes-group-body) > :nth-child(3) { --fx-i: 2; }
+:where(.modes-group:not(.collapsed) .modes-group-body) > :nth-child(4) { --fx-i: 3; }
+:where(.modes-group:not(.collapsed) .modes-group-body) > :nth-child(5) { --fx-i: 4; }
+:where(.modes-group:not(.collapsed) .modes-group-body) > :nth-child(6) { --fx-i: 5; }
+:where(.modes-group:not(.collapsed) .modes-group-body) > :nth-child(7) { --fx-i: 6; }
+:where(.modes-group:not(.collapsed) .modes-group-body) > :nth-child(8) { --fx-i: 7; }
+:where(.modes-group:not(.collapsed) .modes-group-body) > :nth-child(9) { --fx-i: 8; }
+:where(.modes-group:not(.collapsed) .modes-group-body) > :nth-child(10) { --fx-i: 9; }
+
+:where(#screen-end .end-content-wrapper) > :nth-child(1) { --fx-i: 0; }
+:where(#screen-end .end-content-wrapper) > :nth-child(2) { --fx-i: 1; }
+:where(#screen-end .end-content-wrapper) > :nth-child(3) { --fx-i: 2; }
+:where(#screen-end .end-content-wrapper) > :nth-child(4) { --fx-i: 3; }
+:where(#screen-end .end-content-wrapper) > :nth-child(5) { --fx-i: 4; }
+:where(#screen-end .end-content-wrapper) > :nth-child(6) { --fx-i: 5; }
+:where(#screen-end .end-content-wrapper) > :nth-child(7) { --fx-i: 6; }
+:where(#screen-end .end-content-wrapper) > :nth-child(8) { --fx-i: 7; }
+:where(#screen-end .end-content-wrapper) > :nth-child(9) { --fx-i: 8; }
+:where(#screen-end .end-content-wrapper) > :nth-child(10) { --fx-i: 9; }
+
+@media (prefers-reduced-motion: reduce) {
+
+    :where(body > div[id^="screen-"]:not(.hidden)),
+    :where(.modal-overlay:not(.hidden)),
+    :where(.modal-overlay:not(.hidden) .modal-content),
+    .modal-content.modal-swap,
+    :where(.curseur-verdict, .avap-option-year, .ecart-pair-year, .fil-answer-badge, .geo-reveal-label, #geo-continue-btn):not(.hidden),
+    :where(details[open] > :not(summary)),
+    .slot-new,
+    .hand-card.hand-card-in,
+    .hand-revealed .hand-year,
+    .score-bump,
+    .pip.pip-lost,
+    :where(#screen-end:not(.hidden) .end-content-wrapper) > *,
+    .fx-cascade > :nth-child(-n+10),
+    :where(.modes-group:not(.collapsed) .modes-group-body) > :nth-child(-n+10) {
+        animation: none;
+    }
+
+    .hand-year {
+        transition: none;
+    }
+}
+
+/* Découvrir › Pays : la bannière de la fête nationale du jour, au-dessus de la fiche ; le bouton « Un autre pays » en bas d'écran. */
+.tool-countries-festive {
+    margin: 0 0 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #fff4d6;
+    color: #7c2d12;
+    font-weight: 700;
+    text-align: center;
+}
+
+[data-theme="dark"] .tool-countries-festive {
+    background: #3d3316;
+    color: #fde68a;
+}
+
+.tool-countries-another {
+    display: block;
+    width: 100%;
+    margin: 16px 0 8px;
+}
+
+/* Le quiz des pays (js/modes/geoquiz.js) : une question à la fois, quatre réponses, puis le score. */
+.geoquiz-play,
+.geoquiz-end {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.geoquiz-end {
+    align-items: center;
+    text-align: center;
+    margin-top: 24px;
+}
+
+.geoquiz-card {
+    background: var(--surface);
+    border: 2px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 16px 18px;
+}
+
+.geoquiz-ask {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.geoquiz-clues {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text-dark);
+}
+
+.geoquiz-options {
+    display: grid;
+    gap: 10px;
+}
+
+/* La question et les réponses sont espacées comme les réponses entre elles. */
+.geoquiz-qcm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.geoquiz-feedback {
+    min-height: 1.5em;
+    margin: 0;
+    font-weight: 600;
+}
+
+.geoquiz-menu {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Le drapeau seul, en grand : c'est l'indice entier du mode « drapeau → pays ». */
+.geoquiz-flag {
+    font-size: 72px;
+    line-height: 1.1;
+    list-style: none;
+    margin: 4px 0;
+    padding-left: 0;
+    text-align: center;
+}
+
+/* La carte des villes : la mire (même style que celle du Mode Carte) n'apparaît que lorsque la carte a le focus clavier ; Entrée pose alors le repère
+   en son centre. */
+.cities-map-frame {
+    position: relative;
+}
+
+#cities-map:focus-visible+.cities-crosshair {
+    display: block;
+}
+
+/* « Ville de l'histoire » : le fait à situer (titre, année et thème), puis sa description une fois la réponse donnée. */
+.cities-fact {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-soft);
+}
+
+.cities-fact-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.cities-fact-desc {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--text-dark);
+}
+
+/* La progression et le score courant, sur une même ligne au-dessus de la question. */
+/* « Quelle est cette ville ? » : la photo, pleine largeur dans le téléphone, et ses crédits dessous. */
+.cities-photo {
+    margin: 0 0 16px;
+}
+
+.cities-photo img {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border-radius: 12px;
+}
+
+.cities-photo figcaption {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Le crédit des données, sous le menu et les parties : un peu d'air après le dernier bouton. */
+#cities-credit {
+    margin-top: 24px;
+}
+
+.cities-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+}
+
+.geoquiz-locate {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Une carte pleine largeur, assez haute pour toucher un petit pays ; le quiz n'a pas de noms à lire dessus. */
+.geoquiz-map {
+    width: 100%;
+    height: 52vh;
+    min-height: 260px;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.geoquiz-score {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+/* Le choix d'année du calendrier : un champ, et une note sur le calcul des fêtes mobiles. */
+.cal-year-pick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    max-width: 720px;
+    margin: 0 auto 10px;
+}
+
+.cal-year-pick label {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.cal-year-pick input {
+    width: 110px;
+}
+
+.cal-year-pick .cal-today-btn {
+    width: auto;
+    padding: 8px 16px;
+}
+
+.cal-year-pick .tool-small {
+    flex: 1 1 100%;
+    margin: 0;
+}
+
+/* Le calendrier annuel : une liste de 366 jours, des mois en titres, une barre pour aller à un mois ; en colonnes sur grand écran. */
+.cal-months {
+    display: flex;
+    flex: 0 0 auto;   /* l'écran est en flex : sans cela la barre s'écrase et ses boutons disparaissent */
+    gap: 8px;
+    overflow-x: auto;   /* la barre défile seule, à la largeur de l'écran : jamais de défilement horizontal de la page */
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 4px 2px 12px;
+    margin: 0 auto;
+    max-width: 720px;
+    scrollbar-width: none;
+}
+
+.cal-months::-webkit-scrollbar {
+    display: none;
+}
+
+.cal-month-btn {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border-radius: 9999px;
+    border: 1px solid var(--border-soft);
+    background: var(--surface);
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cal-year {
+    max-width: 720px;
+    margin: 0 auto;
+    padding-bottom: 32px;
+}
+
+.cal-month {
+    margin-bottom: 18px;
+}
+
+/* Le titre du mois reste en haut de l'écran pendant qu'on fait défiler le mois. Sa bande est pleine largeur, opaque (rien ne
+   transparaît dessus), et son retrait à gauche laisse la place à la flèche « Retour », fixe en haut à gauche. */
+.cal-month-title {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 56px;
+    margin: 0 0 6px;
+    padding: 8px 4px 8px 66px;
+    font-size: 18px;
+    background: var(--bg-color);
+    color: var(--text-dark);
+}
+
+.cal-row {
+    display: flex;
+    gap: 14px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    align-items: baseline;
+}
+
+.cal-row.is-empty .cal-date {
+    color: var(--muted-text);
+    font-weight: 400;
+}
+
+.cal-row.is-today {
+    background: #fff4d6;
+    border-radius: 10px;
+}
+
+[data-theme="dark"] .cal-row.is-today {
+    background: #3d3316;
+}
+
+.cal-date {
+    flex: 0 0 104px;
+    font-weight: 700;
+    color: var(--text-dark);
+    font-size: 14px;
+}
+
+.cal-feasts {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    font-size: 14px;
+}
+
+.cal-country {
+    color: var(--text-dark);
+}
+
+.cal-religious {
+    color: var(--muted-text);
+    font-style: italic;
+}
+
+/* Grand écran : les mois en trois colonnes, pour voir l'année d'un coup d'œil. */
+@media (min-width: 900px) {
+    /* Une grille (et non des colonnes CSS) : dans des colonnes, le titre collé en haut ne tient pas. */
+    .cal-year {
+        max-width: 1100px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 28px;
+        align-items: start;
+    }
+
+    .cal-month {
+        margin-bottom: 0;
+    }
+
+    /* Grand écran : la flèche Retour est loin du contenu centré, le titre n'a pas besoin de retrait. */
+    .cal-month-title {
+        padding-left: 4px;
+    }
+
+    .cal-months {
+        max-width: 1100px;
+    }
+}
+
+/* --- Généalogie biblique --- */
+.gen-screen { padding-left: 0; padding-right: 0; }
+.gen-tools {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    right: 16px;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.gen-dir-btn {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--card-shadow);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+.gen-lang {
+    display: flex;
+    height: 42px;
+    border: 1px solid var(--glass-border);
+    border-radius: 21px;
+    overflow: hidden;
+    background: var(--glass-bg);
+    box-shadow: var(--card-shadow);
+}
+.gen-lang-btn {
+    min-width: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--text-dark);
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.gen-lang-btn + .gen-lang-btn { border-left: 1px solid var(--glass-border); }
+.gen-lang-btn[aria-pressed="true"] { background: #2563eb; color: #fff; }
+.gen-bar { width: 100%; max-width: 720px; padding: 0 16px; box-sizing: border-box; }
+.gen-results { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.gen-result { border: 1px solid #94a3b8; border-radius: 14px; padding: 4px 10px; color: #0f172a; cursor: pointer; }
+.gen-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.gen-actions .btn { width: auto; min-width: 44px; padding: 8px 12px; font-size: 14px; }
+.gen-legend { margin: 8px 0 4px; font-size: 13px; }
+.gen-key { display: inline-block; padding: 2px 10px; border-radius: 10px; color: #0f172a; }
+.is-man { background: #dbeafe; }
+.is-woman { background: #fce7f3; }
+.gen-view {
+    width: 100%;
+    flex: 1;
+    min-height: 60vh;
+    overflow: auto;
+    border-top: 1px solid var(--glass-border);
+}
+.gen-sizer { position: relative; margin: 12px; }
+.gen-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; direction: ltr; }
+.gen-probe { visibility: hidden; position: absolute; width: 140px; }
+.gen-probe .gen-card { position: static; width: 132px; margin-bottom: 4px; }
+.gen-lines { position: absolute; left: 0; top: 0; pointer-events: none; }
+.gen-line { fill: none; stroke: #64748b; stroke-width: 1.5; }
+.gen-line.is-far { stroke-dasharray: 5 4; }
+.gen-card {
+    position: absolute;
+    box-sizing: border-box;
+    padding: 5px 7px;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    color: #0f172a;
+    font-size: 13px;
+    line-height: 1.25;
+}
+.gen-card.is-man { border-color: #60a5fa; }
+.gen-card.is-woman { border-color: #f472b6; }
+.gen-card.is-far { border-style: dashed; }
+.gen-card.is-focus { box-shadow: 0 0 0 3px #f59e0b; }
+.gen-card[lang="he"] { text-align: right; direction: rtl; font-size: 15px; }
+.gen-name { font-weight: bold; }
+.gen-nation { margin-inline-start: 6px; padding: 0 5px; border-radius: 8px; background: #fff; font-size: 10px; font-weight: normal; }
+.gen-mother { font-size: 11px; color: #475569; }
+.gen-spouse { margin-top: 3px; padding: 2px 5px; border-radius: 6px; font-size: 12px; }
+.gen-toggle {
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    min-width: 22px;
+    height: 22px;
+    padding: 0 4px;
+    border: 1px solid #64748b;
+    border-radius: 11px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+}
+.gen-screen .header-title { padding: 58px 120px 0; font-size: 20px; margin-bottom: 4px; }
+.gen-screen .modes-header-subtitle { margin: 0 16px 8px; font-size: 13px; }
+/* Sans titre ni consigne : la barre de recherche passe sous le bouton retour et les boutons fixes du haut. */
+.gen-screen .sr-only { padding: 0; margin: -1px; }
+.gen-screen .gen-bar { margin-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+.gen-card { padding-right: 14px; }
+.gen-card[lang="he"] { padding-right: 14px; padding-left: 7px; }
+.gen-view { min-height: 62vh; }
+.gen-actions .btn { padding: 4px 10px; min-height: 36px; font-size: 13px; }
+.gen-stage.is-vertical .gen-toggle { right: auto; left: 50%; top: auto; bottom: -24px; transform: translateX(-50%); }
+
+/* Tout l'écran est centré : la barre de recherche et ses boutons, la légende, et l'arbre quand il est plus étroit que l'écran. */
+.gen-bar { display: flex; flex-direction: column; align-items: center; margin: 0 auto; }
+.gen-bar #gen-search { width: 100%; max-width: 420px; box-sizing: border-box; }
+.gen-results { width: 100%; justify-content: center; }
+.gen-actions { justify-content: center; }
+.gen-legend { text-align: center; }
+.gen-view { text-align: left; }
+.gen-sizer { margin: 12px auto; }
+/* En vertical, les textes des cartes sont centrés (le sens horizontal reste aligné à gauche, à droite pour l'hébreu). */
+.gen-stage.is-vertical .gen-card,
+.gen-stage.is-vertical .gen-card[lang="he"] { text-align: center; }
+
+/* --- Les chefs d'État --- */
+.leaders-screen { padding-left: 0; padding-right: 0; }
+.leaders-screen .header-title { padding: 58px 16px 0; font-size: 22px; }
+.leaders-bar { width: 100%; max-width: 620px; padding: 0 16px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; margin: 0 auto; }
+.leaders-bar #leaders-search { width: 100%; max-width: 420px; box-sizing: border-box; }
+.leaders-bar .tool-small { text-align: center; margin: 6px 0 0; }
+.leaders-note { font-size: 12px; opacity: 0.8; }
+.leaders-list { width: 100%; max-width: 620px; padding: 8px 16px 40px; box-sizing: border-box; margin: 0 auto; }
+.leader-row {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+.leader-dates {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 62px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    border-right: 2px solid rgba(15, 23, 42, 0.25);
+    padding-right: 10px;
+}
+.leader-to { font-size: 12px; color: #334155; }
+.leader-name { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.leader-name strong { font-size: 15px; }
+.leader-name small { font-size: 12px; color: #334155; }
+.leader-name .leader-civil { font-size: 11px; color: #64748b; font-style: italic; }
+.leaders-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 8px;
+    color: var(--text-dark, #0f172a);
+    font-size: 13px;
+    font-weight: bold;
+}
+.leaders-divider::before,
+.leaders-divider::after { content: ''; flex: 1; border-top: 2px solid currentColor; opacity: 0.5; }
+.leaders-pick {
+    margin: 4px 0 0;
+    padding: 10px 18px;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: var(--glass-bg);
+    color: var(--text-dark);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.leaders-countries { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; max-height: 40vh; overflow-y: auto; }
+.leaders-countries.hidden { display: none; }
+.leaders-country-btn {
+    padding: 6px 12px;
+    border: 1px solid #94a3b8;
+    border-radius: 14px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 13px;
+    cursor: pointer;
+}
+.leaders-country-btn[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
+.leaders-continent { flex-basis: 100%; text-align: center; margin-top: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b; }
+.leaders-modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+.leaders-modes.hidden { display: none; }
+.leaders-mode-btn {
+    padding: 6px 14px;
+    border: 1px solid #94a3b8;
+    border-radius: 14px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 14px;
+    cursor: pointer;
+}
+.leaders-mode-btn[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
+.leaders-mode-btn.hidden { display: none; }
+
+/* --- Quiz des pays : réglages, chrono, points, fin de partie --- */
+.geoquiz-settings { display: flex; flex-direction: column; gap: 14px; }
+.geoquiz-setting { display: flex; flex-direction: column; gap: 6px; }
+.geoquiz-setting-title { margin: 6px 0 2px; font-size: 15px; font-weight: 800; color: var(--text-dark); }
+.geoquiz-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.geoquiz-chip {
+    padding: 7px 13px;
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text-dark);
+    font-size: 14px;
+    cursor: pointer;
+}
+.geoquiz-chip[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
+.geoquiz-secondary { background: var(--surface); color: var(--text-dark); border: 1px solid var(--border-soft); box-shadow: none; }
+.geoquiz-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.geoquiz-head .tool-small { margin: 0; }
+.geoquiz-points { font-weight: 800; color: var(--text-dark); }
+.geoquiz-timer {
+    position: relative;
+    height: 22px;
+    border-radius: 11px;
+    background: var(--border-soft);
+    overflow: hidden;
+}
+.geoquiz-timer.hidden { display: none; }
+.geoquiz-timer-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #16a34a; transition: width 0.1s linear; }
+.geoquiz-timer.is-low .geoquiz-timer-fill { background: #dc2626; }
+.geoquiz-timer-text { position: relative; display: block; text-align: center; font-size: 13px; font-weight: 800; line-height: 22px; color: #0f172a; mix-blend-mode: normal; }
+.geoquiz-scores { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 10px; }
+.geoquiz-scores.hidden { display: none; }
+.geoquiz-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.geoquiz-list li { padding: 8px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-soft); color: var(--text-dark); font-size: 14px; }
+.geoquiz-detail { margin: 0; color: var(--text-dark); }
+.geoquiz-record { margin: 0; font-weight: 700; color: #15803d; }
+.geoquiz-errors { width: 100%; }
+.geoquiz-end .geoquiz-setting-title { margin-top: 12px; }
+#screen-geoquiz > .tool-small:last-child { margin-top: 22px; }
+.geoquiz-list li strong { font-weight: 700; }
+
+/* --- Quiz des pays : saisie libre, pays mystère, vies, carte raccourcie --- */
+.geoquiz-typed { display: flex; flex-direction: column; gap: 10px; }
+.geoquiz-typed .tool-input { width: 100%; box-sizing: border-box; font-size: 18px; }
+.geoquiz-map.is-short { height: 34vh; min-height: 200px; }
+.geoquiz-lives { margin: 0; font-size: 18px; letter-spacing: 2px; }
+.geoquiz-mystery { display: flex; flex-direction: column; gap: 10px; }
+.geoquiz-guesses { list-style: decimal inside; }
+.geoquiz-guesses li { font-variant-numeric: tabular-nums; }
+.geoquiz-head { flex-wrap: wrap; }
+
+/* --- Quiz des pays : défi du jour, pays faibles, maîtrise --- */
+.geoquiz-mastery { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 10px; }
+.geoquiz-mastery.hidden { display: none; }
+.geoquiz-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--text-dark); }
+.geoquiz-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; border: 2px solid transparent; }
+.geoquiz-zone-block { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.geoquiz-zone-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--text-dark); }
+.geoquiz-bar { height: 8px; border-radius: 4px; background: var(--border-soft); overflow: hidden; }
+.geoquiz-bar span { display: block; height: 100%; background: #16a34a; }
+.geoquiz-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+.geoquiz-cell { width: 34px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; border-radius: 6px; border: 2px solid transparent; box-sizing: border-box; }
+.geoquiz-m-mastered { border-color: #16a34a; background: rgba(22, 163, 74, 0.16); }
+.geoquiz-m-learning { border-color: #f59e0b; background: rgba(245, 158, 11, 0.16); }
+.geoquiz-m-weak { border-color: #dc2626; background: rgba(220, 38, 38, 0.16); }
+.geoquiz-m-new { border-color: var(--border-soft); background: transparent; opacity: 0.55; }
+.geoquiz-dot.geoquiz-m-new { opacity: 1; background: var(--border-soft); }
+.geoquiz-dot.geoquiz-m-mastered { background: #16a34a; }
+.geoquiz-dot.geoquiz-m-learning { background: #f59e0b; }
+.geoquiz-dot.geoquiz-m-weak { background: #dc2626; }
+#geoquiz-menu > .tool-small:empty { display: none; }
+
+/* --- Quiz des pays : duel à deux --- */
+.geoquiz-duel-names { display: flex; gap: 8px; }
+.geoquiz-duel-names .tool-input { flex: 1; min-width: 0; box-sizing: border-box; }
+
+/* --- Quiz des pays : mes statistiques --- */
+#geoquiz-stats-forms li { font-size: 14px; }
+
+/* --- Quiz des pays : progression --- */
+.geoquiz-chart { width: 100%; max-width: 420px; }
+.geoquiz-chart-svg { width: 100%; height: auto; display: block; }
+.geoquiz-chart-line { fill: none; stroke: #2563eb; stroke-width: 2; stroke-linejoin: round; }
+.geoquiz-chart-dot { fill: #2563eb; }
+
+/* --- LE DICTIONNAIRE (js/app/dictionnaire.js) --- */
+.dict-bar {
+    position: sticky;
+    /* Le haut de l'écran compte son rembourrage (20px) : à top: 0, la liste se verrait dans cette bande, au-dessus de la barre. */
+    top: -20px;
+    z-index: 2;
+    width: 100%;
+    max-width: 520px;
+    padding: 8px 0;
+    /* Le fond de la page : sans lui, la liste qui défile se voit à travers et autour du champ. */
+    background: var(--bg-color);
+}
+
+/* Sur téléphone, collée en haut, la barre déborde jusqu'aux bords de l'écran (pour que la liste ne se voie pas derrière le bouton de retour,
+   fixe, en haut à gauche) et son champ se décale à droite de ce bouton. */
+@media (max-width: 600px) {
+    .dict-bar {
+        transition: padding 0.2s ease;
+    }
+    .dict-bar.is-stuck {
+        margin-left: -20px;
+        margin-right: -20px;
+        width: calc(100% + 40px);
+        max-width: none;
+        padding: 16px 20px 8px 82px;
+    }
+}
+
+.dict-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    width: 100%;
+    max-width: 520px;
+    margin-bottom: 8px;
+}
+
+.dict-filters .tool-input {
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+.dict-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.dict-letters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    max-width: 520px;
+    margin: 4px 0;
+}
+
+.dict-letter-btn {
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0 6px;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text-dark);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dict-list {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+}
+
+.dict-letter {
+    scroll-margin-top: 120px;
+    margin: 14px 0 4px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--muted-text);
+}
+
+.dict-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 0;
+    border-bottom: 1px solid var(--border-soft);
+    background: transparent;
+    color: var(--text-dark);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dict-item small {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+.dict-jury {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-dark);
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 1px 8px;
+}
+
+.dict-term {
+    align-items: stretch;
+    text-align: left;
+}
+
+.dict-section h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-dark);
+    border-left: 3px solid var(--text-dark);
+    padding-left: 10px;
+}
+
+.dict-section p {
+    margin: 0 0 0 13px;
+    color: var(--muted-text);
+    line-height: 1.5;
+}
+
+.dict-examples {
+    margin: 0 0 0 13px;
+    padding-left: 18px;
+    color: var(--muted-text);
+    line-height: 1.5;
+}
+
+.dict-examples li + li {
+    margin-top: 4px;
+}
+
+.dict-jury-note {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted-text);
+}
+
+.dict-near {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: 13px;
+}
+
+.dict-near-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text-dark);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* --- LES CITATIONS (js/app/citations.js) : la barre, les filtres et la fiche réutilisent ceux du dictionnaire --- */
+.cit-order {
+    margin: 0 0 4px;
+}
+
+.cit-list {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.cit-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    border: 0;
+    border-bottom: 1px solid var(--border-soft);
+    background: transparent;
+    color: var(--text-dark);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.cit-item-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.cit-item-meta {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+.cit-badge {
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 1px 8px;
+    color: var(--text-dark);
+}
+
+.cit-quote {
+    margin: 0 0 4px;
+    padding: 4px 0 4px 14px;
+    border-left: 3px solid var(--text-dark);
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--text-dark);
+}
+
+/* La version originale est sur sa propre ligne, un vers par ligne (\n dans les données) : dir="auto" la range à droite pour l'hébreu, l'arabe ou le persan. */
+.cit-original span {
+    display: block;
+    white-space: pre-line;
+    text-align: start;
+    margin-top: 2px;
+}
+
+.cit-status,
+.cit-original {
+    margin: 0 0 0 13px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted-text);
+}
+
+.cit-status {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.cit-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* Rapports du jury : le document occupe tout l'écran (le document a son propre titre). Le bouton « retour » reste par-dessus,
+   avec son z-index de .back-btn. */
+#screen-rapport {
+    padding: 0;
+    overflow: hidden;
+}
+
+.rapport-frame {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+}
+
+.rapports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 16px;
+}
+
+/* --- POIDS ET MESURES BIBLIQUES (js/app/biblical-measures.js) --- */
+.measures-toolbar { display: flex; justify-content: flex-end; }
+/* Mode hébreu : le convertisseur et ses lignes se lisent de droite à gauche. Les chiffres saisis restent de gauche à droite. */
+.measures-converter.is-he { direction: rtl; }
+.measures-converter.is-he .tool-h,
+.measures-converter.is-he .tool-small,
+.measures-converter.is-he .tool-field label,
+.measures-converter.is-he .tool-msg { text-align: right; }
+.measures-converter.is-he #tool-measures-value { direction: ltr; text-align: left; }
+.measures-body { display: flex; flex-direction: column; gap: 22px; margin-top: 14px; }
+.measures-lesson { border-top: 1px solid var(--border-soft); padding-top: 16px; }
+.measures-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 4px 0 8px; border: 1px solid var(--border-soft); border-radius: 12px; }
+.measures-table { min-width: 100%; font-size: 13px; border-collapse: collapse; }
+.measures-table caption { padding: 8px 10px 4px; text-align: left; font-weight: 700; font-size: 13px; color: var(--text-dark); }
+.measures-table th, .measures-table td { padding: 6px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-soft); }
+.measures-table.is-matrix th, .measures-table.is-matrix td { padding: 6px 10px; white-space: nowrap; }
+.measures-table thead th { font-size: 12px; color: var(--muted-text); font-weight: 700; background: var(--surface-2); }
+.measures-table tbody th { font-weight: 700; color: var(--text-dark); white-space: normal; min-width: 6.5em; }
+.measures-table tbody tr:last-child th, .measures-table tbody tr:last-child td { border-bottom: 0; }
+.measures-table.is-matrix td { text-align: right; font-variant-numeric: tabular-nums; }
+.measures-table.is-matrix tbody th { white-space: normal; min-width: 7.5em; }
+.measures-table.is-matrix thead th { white-space: normal; min-width: 5.5em; }
+.measures-mnemonic { font-weight: 700; color: var(--text-dark); }
+.measures-hebrew { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 4px; font-size: 17px; font-weight: 700; color: var(--text-dark); }
+.measures-hebrew bdi { white-space: nowrap; }
+
+/* --- COMMANDEMENTS BIBLIQUES (js/app/commandments.js) --- */
+.cmd-panel { max-width: 640px; }
+.cmd-toolbar { display: flex; justify-content: flex-end; }
+.cmd-toolbar.hidden { display: none; }
+.cmd-full[dir="rtl"] { margin: 6px 0 0; font-size: 13px; font-weight: 400; line-height: 1.7; color: var(--muted-text); text-align: right; }
+.cmd-heb[dir="rtl"] { font-size: 18px; font-style: normal; font-weight: 600; color: var(--text-dark); }
+.cmd-subtitle[dir="rtl"] { font-size: 16px; letter-spacing: 0; text-transform: none; }
+.cmd-body { display: flex; flex-direction: column; gap: 18px; margin-top: 14px; }
+.cmd-head { display: flex; flex-direction: column; gap: 6px; }
+.cmd-title { margin-top: 0; font-size: 20px; }
+.cmd-subtitle { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-text); }
+.cmd-group { display: flex; flex-direction: column; gap: 8px; }
+.cmd-group-title { margin: 0; font-size: 15px; color: var(--text-dark); }
+/* Les compléments d'un thème (suite numérotée, hors menu) : cadre en pointillés pour les distinguer des entrées principales. */
+.cmd-group-complement .cmd-item { border-style: dashed; }
+.cmd-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.cmd-item { position: relative; padding: 10px 12px 10px 52px; background: var(--surface); border: 1px solid var(--border-soft); border-radius: 12px; }
+.cmd-item::before { content: counter(list-item); position: absolute; left: 12px; top: 10px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--surface-2); color: var(--text-dark); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cmd-name { display: block; font-size: 15px; line-height: 1.35; color: var(--text-dark); }
+.cmd-heb { display: block; margin-top: 1px; font-size: 13px; color: var(--muted-text); }
+.cmd-text { margin: 4px 0 0; }
+.cmd-ref { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted-text); }
+.cmd-ref span { font-weight: 700; }
+.cmd-know { border-top: 1px solid var(--border-soft); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.cmd-know-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45; color: var(--muted-text); }
+.cmd-note { font-style: italic; }
+.cmd-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+.cmd-nav-btn { flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px; min-height: 44px; }
+.cmd-nav-btn small { font-size: 11px; font-weight: 600; opacity: 0.8; }
+.cmd-613-controls { display: flex; flex-direction: column; gap: 8px; }
+.cmd-613-list { display: flex; flex-direction: column; gap: 18px; }
+.cmd-613-list .cmd-group { scroll-margin-top: 12px; }
+/* Le défilement vers un thème laisse la place au bouton « retour », qui flotte en haut à gauche. */
+#tool-commandments-body .cmd-group { scroll-margin-top: 72px; }
+.cmd-group-summary { margin: -4px 0 4px; }
+.cmd-kind-title { margin: 6px 0 -6px; font-size: 18px; padding-top: 12px; border-top: 2px solid var(--border-soft); }
+.cmd-kind-title:first-child { border-top: 0; padding-top: 0; }
+.cmd-613-list .cmd-item { padding-top: 8px; padding-bottom: 8px; }
+.cmd-613-list .cmd-item::before { top: 8px; width: 34px; height: 24px; border-radius: 12px; font-size: 12px; }
+.cmd-613-list .cmd-item { padding-left: 58px; }
+.cmd-613-list .cmd-ref { margin-top: 3px; }
+
+/* --- Mini-jeux sur des axes choisis : cartes trop petites pour le vivier --- */
+.arcade-card.is-unavailable { opacity: 0.55; cursor: not-allowed; }
+.arcade-why { color: var(--muted-text); font-style: italic; }
+
+/* « Mini-jeux » à droite de « Continuer » : le libellé ne se coupe pas au tiret sur téléphone. */
+#axes-minigames-btn { white-space: nowrap; }
+
+/* === Guématria (js/app/gematria.js) : les lettres se lisent de droite à gauche, un groupe par mot, la valeur sous chaque lettre === */
+.gem-input { font-size: 20px; text-align: right; }
+.gem-reduce { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: var(--text-dark); cursor: pointer; }
+.gem-reduce input { width: 20px; height: 20px; flex: none; }
+.gem-chips { gap: 14px; }
+.gem-word { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.gem-chip strong { font-size: 24px; line-height: 1.2; }
+.gem-chip .gem-via { font-size: 13px; direction: ltr; unicode-bidi: isolate; }
+.gem-chip .gem-value { font-size: 13px; font-weight: 700; color: var(--text-dark); direction: ltr; }
+
+/* === Dictionnaire français – hébreu (js/app/lexicon.js) : une carte par mot ; l'hébreu se lit de droite à gauche === */
+.lex-list { display: flex; flex-direction: column; gap: 10px; }
+.lex-card { gap: 6px; }
+.lex-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.lex-he { font-size: 28px; line-height: 1.3; color: var(--text-dark); }
+.lex-tr { font-size: 15px; font-style: italic; color: var(--text-dark); }
+.lex-full { font-size: 19px; line-height: 1.3; color: var(--text-dark); }
+.lex-bio { margin: 0; font-size: 15px; line-height: 1.45; color: var(--text-dark); }
+.lex-rel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.lex-rel > .tool-small { flex-basis: auto; font-weight: 700; }
+.lex-pos { flex-basis: 100%; }
+.lex-fr { margin: 0; font-size: 16px; font-weight: 700; color: var(--text-dark); }
+.lex-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lex-foot > .tool-small { flex-basis: 100%; }
+.lex-chip { min-height: 44px; padding: 6px 12px; font-size: 13px; }
+
+/* Dictionnaire : l'index des 22 lettres (de droite à gauche) et les puces de racines */
+.lex-index { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start; }
+.lex-letter { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 52px; min-height: 52px; padding: 4px 8px; border-radius: 12px; line-height: 1.15; }
+.lex-letter strong { font-size: 22px; }
+.lex-letter small { font-size: 11px; color: var(--muted-text); }
+.lex-letter:disabled { opacity: .4; cursor: default; }
+.lex-roots { gap: 8px; }
+.lex-root-chip { display: inline-flex; flex-direction: column; align-items: center; min-width: 76px; border-radius: 12px; padding: 6px 12px; }
+.lex-root-chip strong { font-size: 20px; }
+.lex-root-chip small { font-size: 11px; color: var(--muted-text); }
+
+/* Dictionnaire : le niveau de fréquence dans la Torah (trois points, comme les filets de la renommée) et le filtre */
+.lex-levels { display: flex; flex-direction: column; gap: 6px; }
+.lex-level { display: inline-flex; align-items: center; gap: 8px; flex-basis: 100%; font-size: 12px; color: var(--muted-text); }
+.lex-pips { display: inline-flex; gap: 3px; }
+.lex-pips i { display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--text-dark); }
+.lex-level-1 .lex-pips i:nth-child(n + 2),
+.lex-level-2 .lex-pips i:nth-child(3) { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text-dark); }
+
+/* Dictionnaire : la légende des niveaux se déplie derrière un bouton « ? » (comme l'aide des autres écrans) */
+.lex-levels-head { display: flex; align-items: center; gap: 8px; }
+.lex-help-btn { width: 44px; height: 44px; margin: -8px 0; padding: 0; border: 0; background: transparent; color: var(--muted-text); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; position: relative; }
+.lex-help-btn::before { content: ''; position: absolute; inset: 10px; border: 1.5px solid currentColor; border-radius: 50%; }
+.lex-help-btn[aria-expanded="true"] { color: var(--text-dark); }
+
+/* Dictionnaire : le bouton qui plie et déplie l'index des lettres */
+.lex-index-btn { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; }
+.lex-chevron { display: inline-block; }
+.lex-index-btn[aria-expanded="true"] .lex-chevron { transform: rotate(180deg); }
+
+/* « Mots essentiels » (js/app/lexicon-game.js) : le mot hébreu à deviner, en grand */
+.lexgame-word { margin: 0 0 16px; text-align: center; font-size: 48px; line-height: 1.3; color: var(--text-dark); }
+#lexgame-play .wheel-feedback { margin-top: 12px; }
+#lexgame-feedback strong { display: block; margin-bottom: 4px; }
+#lexgame-feedback p { margin: 0 0 8px; }
+.lexgame-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lex-train-btn { align-self: flex-start; }
+
+/* « Mots essentiels » : le bilan de départ, la barre de progression, le compteur du dictionnaire */
+.lexgame-setup { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 520px; text-align: center; }
+.lexgame-progress-text { margin: 0; font-size: 18px; font-weight: 700; color: var(--text-dark); }
+.lexgame-bar { width: 100%; height: 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border-soft); overflow: hidden; }
+.lexgame-bar i { display: block; height: 100%; width: 0; background: var(--progress-green); }
+.lex-train-btn { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
+.lex-train-btn small { font-size: 12px; font-weight: 400; opacity: .85; }
+.lex-mastered { flex-basis: 100%; font-size: 12px; font-weight: 700; color: var(--progress-green); }
+
+/* « Mots essentiels », étape 3 : le choix du niveau, les questions en français ou en nombres */
+.lexgame-levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.lexgame-word.is-french { font-size: 30px; font-weight: 700; }
+.lexgame-option-he { font-size: 28px; }
+.lexgame-option-num { font-size: 22px; font-variant-numeric: tabular-nums; }
+#lexgame-feedback-extra { color: var(--text-dark); }
+
+/* Offrandes et sacrifices (js/app/korbanot.js) */
+.kor-panel { max-width: 640px; }
+.kor-body { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+.kor-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+.kor-filter { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kor-filter .tool-input { width: 100%; min-width: 0; box-sizing: border-box; }
+.kor-search { width: 100%; }
+.kor-reset { align-self: flex-start; }
+.kor-list, .kor-days, .kor-gifts, .kor-steps { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.kor-card { gap: 8px; }
+.kor-card-head { display: flex; flex-direction: column; gap: 2px; }
+.kor-situation { font-size: 15px; line-height: 1.35; color: var(--text-dark); }
+.kor-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.kor-tag { padding: 3px 9px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface-2); font-size: 12px; color: var(--text-dark); }
+.kor-tag-scope { font-weight: 700; }
+.kor-ref { font-size: 12px; }
+.kor-details { border: 1px solid var(--border-soft); border-radius: 14px; padding: 8px 12px; background: var(--surface); }
+.kor-details > summary { min-height: 36px; display: flex; align-items: center; font-weight: 700; cursor: pointer; color: var(--text-dark); }
+.kor-details[open] { display: flex; flex-direction: column; gap: 10px; }
+.kor-type, .kor-animal, .kor-gift, .kor-step, .kor-species-card, .kor-offering { gap: 6px; }
+.kor-type-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.kor-he { font-size: 24px; line-height: 1.3; color: var(--text-dark); }
+.kor-he-inline { font-size: 18px; font-weight: 400; }
+.kor-type-name { font-size: 15px; font-weight: 700; color: var(--text-dark); }
+.kor-dict { align-self: flex-start; min-height: 44px; padding: 6px 12px; font-size: 13px; }
+.kor-group { display: flex; flex-direction: column; gap: 10px; }
+.kor-group-title { margin: 0; }
+.kor-section { display: flex; flex-direction: column; gap: 10px; }
+.kor-presets { gap: 8px; }
+.kor-day { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); cursor: pointer; }
+.kor-day input { width: 22px; height: 22px; flex: none; margin-top: 2px; }
+.kor-day-text { display: flex; flex-direction: column; gap: 2px; }
+.kor-totals { gap: 6px; }
+.kor-total-big { font-size: 18px; color: var(--text-dark); }
+.kor-total-line { margin: 0; font-size: 15px; font-weight: 700; color: var(--text-dark); }
+.kor-lines { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.45; color: var(--text-dark); }
+.kor-gift { display: list-item; list-style: decimal inside; }
+.kor-species { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.kor-species-card { align-items: flex-start; }
+.kor-step-card { gap: 8px; }
+.kor-step-title { font-size: 17px; color: var(--text-dark); }
+.kor-step-nav { display: flex; gap: 10px; }
+.kor-step-nav .btn:disabled { opacity: .45; }
+.kor-steps { list-style: decimal inside; }
+@media (max-width: 380px) { .kor-filters, .kor-species { grid-template-columns: 1fr; } }
+
+/* Offrandes et sacrifices : le calculateur d'accompagnements */
+.kor-counters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.kor-he-small { font-size: 20px; }
+@media (max-width: 380px) { .kor-counters { grid-template-columns: 1fr; } }
+
+/* Ce jour-là dans l'histoire (js/app/onthisday.js) */
+.onthisday-pick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    max-width: 720px;
+    margin: 0 auto 10px;
+}
+.onthisday-pick label { font-weight: 600; color: var(--text-dark); }
+.onthisday-pick select { min-width: 120px; }
+.onthisday-title { max-width: 720px; margin: 12px auto 6px; font-size: 1.15rem; font-weight: 700; }
+.onthisday-list { list-style: none; margin: 0 auto; padding: 0; max-width: 720px; display: grid; gap: 12px; }
+.onthisday-entry { padding: 12px 14px; border-radius: 10px; background: var(--surface, rgba(0, 0, 0, 0.04)); }
+.onthisday-entry.is-phare { border: 2px solid var(--accent, #b8860b); }
+.onthisday-badge { display: inline-block; margin-bottom: 4px; font-size: 0.8rem; font-weight: 700; color: var(--accent, #b8860b); }
+.onthisday-year { margin: 0; font-size: 0.85rem; opacity: 0.75; }
+.onthisday-entry-title { margin: 2px 0 6px; font-size: 1.05rem; font-weight: 700; }
+.onthisday-text { margin: 0 0 6px; line-height: 1.5; }
+.onthisday-julian { margin: 0 0 6px; }
+.onthisday-link { font-size: 0.9rem; }
+@media (max-width: 380px) { .onthisday-pick select { min-width: 0; flex: 1 1 100%; } }
+
+/* --- Atlas des écritures (Atelier) --- */
+.tool-writing-sample {
+    /* « HX Ecritures » : les polices Noto réduites aux signes des exemples (css/fonts.css) ; le reste vient de la police de l'interface. */
+    font-family: 'HX Ecritures', var(--font-main), sans-serif;
+    margin: 4px 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    font-size: 22px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.tool-writing-sample[dir="rtl"] {
+    text-align: right;
+}
+
+.tool-writing-translit {
+    margin: 0 0 4px;
+    font-style: italic;
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+.tool-writing-fonthint {
+    opacity: 0.8;
+}
+
+.tool-writing-legend-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.tool-writing-help {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border-soft);
+    background: var(--surface-2);
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.tool-writing-help[aria-expanded="true"] {
+    border-color: var(--text-dark);
+    box-shadow: var(--card-shadow);
+}
+
+.tool-writing-type {
+    margin-bottom: 10px;
+}
+
+.tool-writing-type .tool-h {
+    margin: 0 0 2px;
+}
+
+.tool-writing-example {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.tool-writing-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.tool-writing-reveal {
+    margin: 4px 0 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface-2);
+}
+
+.tool-writing-reveal p {
+    margin: 2px 0;
+}
+
+.tool-writing-play {
+    margin: 10px 0;
+}
+
+/* Le crédit sous une partie (Villes du monde, Quiz des écritures) ne colle pas au bouton « Question suivante ». */
+#cities-credit,
+#screen-writingquiz > .tool-small:last-child {
+    margin-top: 24px;
+}
+
+.tool-area-reveal-list {
+    margin: 4px 0 0;
+    padding-left: 22px;
+    font-size: 14px;
+}
+
+/* ← Langue → : la langue de l'exemple d'une écriture, et les flèches pour passer à l'autre. */
+.tool-writing-lang {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 2px 0 6px;
+}
+
+.tool-writing-lang-name {
+    flex: 1;
+    text-align: center;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.tool-writing-lang-name small {
+    font-weight: 400;
+    color: var(--muted-text);
+}
+
+.tool-writing-arrow {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--primary-blue);
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* La flèche qui n'a plus de langue de son côté disparaît mais garde sa place : le nom de la langue reste centré. */
+.tool-writing-arrow.is-off {
+    visibility: hidden;
+}
+
+.tool-writing-lang.is-single .tool-writing-arrow {
+    display: none;
+}
+
+.tool-writing-choice {
+    text-align: left;
 }

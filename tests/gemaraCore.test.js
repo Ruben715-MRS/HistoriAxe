@@ -1,0 +1,334 @@
+// Dictionnaire français – araméen, Guémara (js/gemaraData.js, js/gemaraCore.js) : intégrité des données, recherche dans les deux sens,
+// filtres, et accord entre la source (scripts/gemara/entries.tsv), les données générées, l'écran et le service worker.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const G = require('../js/gemaraCore.js');
+const L = require('../js/lexiconCore.js');
+
+const root = path.join(__dirname, '..');
+const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+const he = (r) => r.results.map(e => e.he);
+const firstHe = (q) => { const r = G.search(q).results[0]; return r && r.he; };
+const byKey = (k) => G.ENTRIES.find(e => e.key === L.normalizeHebrew(k));
+
+test('les données : chaque mot est complet et cohérent', () => {
+    assert.ok(G.ENTRIES.length >= 30, 'effectif : ' + G.ENTRIES.length);
+    const seen = new Set();
+    G.ENTRIES.forEach(e => {
+        assert.ok(e.he !== e.key, e.he + ' : le mot doit être vocalisé');
+        assert.ok(!seen.has(e.he), 'doublon : ' + e.he);
+        seen.add(e.he);
+        assert.match(e.tr, /^[a-zéïḥʿ' -]+$/, e.he + ' : transcription « ' + e.tr + ' »');
+        assert.ok(G.CATEGORIES.includes(e.cat), e.he + ' : catégorie ' + e.cat);
+        assert.ok(e.fr.length >= 1 && e.fr.every(f => f.length > 0), e.he);
+        assert.ok(['araméen', 'hébreu', 'commun'].includes(e.origin), e.he + ' : origine');
+        assert.ok(G.TIERS.includes(e.tier), e.he + ' : palier');
+        if (e.root) assert.match(e.root, /^[א-ת]{3}$/, e.he + ' : racine');
+        e.forms.forEach(f => assert.match(f, /^[א-ת]+$/, e.he + ' : forme « ' + f + ' »'));
+    });
+});
+
+test('les données : les mots-clés de la Guémara y sont, avec la bonne traduction principale', () => {
+    const expected = { 'מאי': 'quoi ?', 'מנלן': 'd’où le savons-nous ?', 'קשיא': 'c’est difficile', 'תיקו': 'que cela reste (sans réponse)',
+        'תיובתא': 'réfutation', 'פשיטא': 'c’est évident', 'אמר': 'dire', 'הכא': 'ici', 'התם': 'là-bas', 'סברא': 'raisonnement', 'חייב': 'tenu', 'פטור': 'exempt' };
+    Object.keys(expected).forEach(k => {
+        const e = byKey(k);
+        assert.ok(e, k + ' absent');
+        assert.equal(e.fr[0], expected[k], k);
+    });
+});
+
+test('les liens vers le dictionnaire hébreu ne sont jamais morts', () => {
+    const linked = G.ENTRIES.filter(e => e.heb);
+    assert.ok(linked.length >= 5);
+    linked.forEach(e => {
+        const key = L.normalizeHebrew(e.heb);
+        assert.ok(L.ENTRIES.some(x => x.key === key), e.he + ' : « ' + e.heb + ' » n’est pas dans le dictionnaire hébreu');
+    });
+});
+
+test('recherche en araméen : avec ou sans voyelles, lettres finales comprises', () => {
+    assert.equal(firstHe('מאי'), 'מַאי');
+    assert.equal(firstHe('מַאי'), 'מַאי');
+    assert.equal(firstHe('מאן'), 'מַאן');
+    assert.equal(firstHe('תיקו'), 'תֵּיקוּ');
+    assert.equal(firstHe('הכא'), 'הָכָא');
+});
+
+test('recherche en araméen : un mot exact passe avant un début de mot', () => {
+    const r = G.search('מאי');
+    assert.equal(r.results[0].he, 'מַאי');
+    assert.ok(he(r).includes('מַאי טַעְמָא') && he(r).includes('מַאי שְׁנָא'), 'les expressions qui commencent par מאי suivent');
+});
+
+test('recherche en araméen : une expression se trouve par un de ses mots', () => {
+    assert.ok(he(G.search('טעמא')).includes('מַאי טַעְמָא'));
+    assert.ok(he(G.search('רבנן')).includes('תָּנוּ רַבָּנַן'));
+    assert.equal(firstHe('רבנן'), 'רַבָּנַן', 'le mot lui-même passe avant les expressions qui le contiennent');
+    assert.equal(firstHe('מאי טעמא'), 'מַאי טַעְמָא', 'une expression entière, espaces compris');
+});
+
+test('recherche en araméen : les préfixes, dont le ד, sont retirés quand le mot tel quel ne donne rien', () => {
+    assert.equal(firstHe('דהכא'), 'הָכָא');
+    assert.equal(firstHe('והתם'), 'הָתָם');
+    assert.equal(firstHe('דליכא'), 'לֵיכָּא');
+    assert.equal(firstHe('ואמר'), 'אָמַר', 'ו + une forme');
+    // Un mot dont l'écriture commence comme un préfixe n'est pas coupé quand il existe tel quel.
+    assert.equal(firstHe('מתניתין'), 'מַתְנִיתִין');
+    assert.equal(firstHe('אדרבה'), 'אַדְּרַבָּה');
+});
+
+test('recherche en araméen : les formes écrites du texte mènent au mot', () => {
+    const r = G.search('אמרינן');
+    assert.equal(r.kind, 'aramaic');
+    assert.equal(r.results[0].he, 'אָמַר');
+    assert.ok(r.formHits.length >= 1, 'trouvé par sa forme');
+    assert.equal(firstHe('אימא'), 'אָמַר');
+    assert.equal(firstHe('לית'), 'לֵיכָּא');
+});
+
+test('recherche par racine : toute la famille, dans l\'ordre du dictionnaire', () => {
+    const r = G.search('סבר');
+    assert.equal(r.kind, 'root');
+    assert.deepEqual(r.family.map(e => e.he), ['קָסָבַר', 'סְבָרָא']);
+    assert.deepEqual(G.search('תנה').family.map(e => e.he).sort(), ['תַּנְיָא', 'תָּנוּ רַבָּנַן', 'מַתְנִיתִין'].sort());
+    assert.deepEqual(G.family('סְבַר').map(e => e.he), ['קָסָבַר', 'סְבָרָא'], 'la racine peut être vocalisée');
+});
+
+test('recherche en français : sans accents ni majuscules, du plus exact au plus lointain', () => {
+    assert.equal(firstHe('pourquoi'), 'אֲמַאי');
+    assert.equal(firstHe('POURQUOI'), 'אֲמַאי');
+    assert.equal(firstHe('evident'), 'פְּשִׁיטָא');
+    assert.ok(he(G.search('raison')).includes('מַאי טַעְמָא'), 'dans une traduction');
+    assert.equal(firstHe('rais'), 'סְבָרָא', 'un début de traduction');
+    assert.equal(G.search('xyzzy').results.length, 0);
+    assert.equal(G.search('   ').kind, 'all');
+    assert.equal(G.search('').results.length, G.ENTRIES.length);
+});
+
+test('les filtres : palier et catégorie se combinent', () => {
+    const all = G.ENTRIES;
+    const tier1 = G.filter(all, { tier: 1 });
+    assert.ok(tier1.length > 0 && tier1.length < all.length);
+    assert.ok(tier1.every(e => e.tier === 1));
+    const q1 = G.filter(all, { tier: 1, cat: 'question' });
+    assert.ok(q1.length > 0 && q1.every(e => e.tier === 1 && e.cat === 'question'));
+    assert.equal(G.filter(all, { tier: 'all', cat: 'all' }).length, all.length);
+    assert.equal(G.filter(all).length, all.length);
+    assert.equal(G.filter(all, { tier: 3 }).length, 0, 'le palier spécialisé est vide pour l\'instant');
+});
+
+test('les catégories : chacune est utilisée, et le total y est', () => {
+    const stats = G.categoryStats();
+    assert.deepEqual(stats.map(s => s.cat), G.CATEGORIES);
+    stats.forEach(s => assert.ok(s.count > 0, s.cat + ' est vide'));
+    assert.equal(stats.reduce((n, s) => n + s.count, 0), G.ENTRIES.length);
+});
+
+test('la source, les données générées, l\'écran et le service worker sont d\'accord', () => {
+    const rows = read('scripts/gemara/entries.tsv').split('\n').filter(l => l.trim() && !l.startsWith('#'));
+    assert.equal(rows.length, G.ENTRIES.length, 'entries.tsv et js/gemaraData.js : régénérer avec scripts/gemara/build.py');
+    const abbrRows = read('scripts/gemara/abbreviations.tsv').split('\n').filter(l => l.trim() && !l.startsWith('#'));
+    assert.equal(abbrRows.length, G.ABBREVIATIONS.length, 'abbreviations.tsv et js/gemaraData.js : régénérer avec scripts/gemara/build.py');
+    abbrRows.forEach((row, i) => assert.equal(row.split('\t')[0], G.ABBREVIATIONS[i].sigle, 'abréviation, ligne ' + (i + 1)));
+    const sageRows = read('scripts/gemara/sages.tsv').split('\n').filter(l => l.trim() && !l.startsWith('#'));
+    assert.equal(sageRows.length, G.SAGES.length, 'sages.tsv et js/gemaraData.js : régénérer avec scripts/gemara/build.py');
+    sageRows.forEach((row, i) => assert.equal(row.split('\t')[0], G.SAGES[i].he, 'sage, ligne ' + (i + 1)));
+    rows.forEach((row, i) => assert.equal(row.split('\t')[0], G.ENTRIES[i].he, 'ligne ' + (i + 1)));
+    const sw = read('sw.js');
+    ['js/gemaraData.js', 'js/gemaraCore.js', 'js/app/gemara.js'].forEach(f => assert.ok(sw.includes("'./" + f + "'"), f + ' absent de sw.js'));
+    const html = read('index.html');
+    const at = (s) => html.indexOf(s);
+    assert.ok(at('js/lexiconCore.js') < at('js/gemaraCore.js') && at('js/gemaraData.js') < at('js/gemaraCore.js') && at('js/gemaraCore.js') < at('js/app/gemara.js'), 'ordre des scripts');
+    assert.ok(html.includes('id="screen-tool-gemara"') && html.includes("openTool('gemara', 'screen-tools')"));
+    const tools = read('js/app/tools.js');
+    assert.ok(tools.includes("gemara: 'screen-tool-gemara'") && tools.includes('gemara: toolGemaraInit'));
+});
+
+test('les textes de l\'écran existent tous dans ui/fr.json', () => {
+    const ui = JSON.parse(read('ui/fr.json')).tools;
+    const used = new Set();
+    for (const f of ['index.html', 'js/app/gemara.js']) {
+        for (const m of read(f).matchAll(/(?:data-i18n(?:-attr)?="(?:[a-z-]+:)?tools\.|t\('tools\.)(gemara_[a-zéè_0-9]+)/g)) { if (!m[1].endsWith('_')) used.add(m[1]); }
+    }
+    G.CATEGORIES.forEach(c => used.add('gemara_cat_' + c));
+    G.ABBR_CATEGORIES.forEach(c => used.add('gemara_abbr_cat_' + c));
+    G.SAGE_GROUPS.forEach(g => used.add('gemara_grp_' + g));
+    [1, 2, 3].forEach(n => used.add('gemara_sage_fame_' + n));
+    G.ENTRIES.forEach(e => used.add('gemara_origin_' + e.origin));
+    [1, 2, 3].forEach(n => { used.add('gemara_tier_' + n); used.add('gemara_badge_' + n); });
+    assert.ok(used.size > 20);
+    used.forEach(k => assert.ok(typeof ui[k] === 'string' && ui[k].length > 0, 'tools.' + k + ' manque dans ui/fr.json'));
+});
+
+// --- Les abréviations ---------------------------------------------------------------------------------------------------------------
+
+const sigles = (r) => r.results.map(a => a.sigle);
+const firstSigle = (q) => { const r = G.searchAbbreviations(q).results[0]; return r && r.sigle; };
+
+test('abréviations : chaque sigle est complet, unique, et son mot lié existe', () => {
+    assert.ok(G.ABBREVIATIONS.length >= 30, 'effectif : ' + G.ABBREVIATIONS.length);
+    const keys = new Set();
+    G.ABBREVIATIONS.forEach(a => {
+        assert.match(a.sigle, /[״׳"']/, a.sigle + ' : le sigle porte un guillemet ou une apostrophe');
+        assert.ok(a.key.length >= 2 && !keys.has(a.key), a.sigle + ' : sigle trop court ou en double');
+        keys.add(a.key);
+        assert.ok(a.full !== a.wordKeys.join('') && /[א-ת]/.test(a.full), a.sigle + ' : développé vocalisé');
+        assert.match(a.tr, /^[a-zéïḥʿ' -]+$/, a.sigle + ' : transcription « ' + a.tr + ' »');
+        assert.ok(a.fr.length >= 1 && a.fr.every(f => f.length > 0), a.sigle);
+        assert.ok(G.ABBR_CATEGORIES.includes(a.cat), a.sigle + ' : catégorie ' + a.cat);
+        if (a.wordKey) assert.ok(G.wordOf(a), a.sigle + ' : le mot lié « ' + a.wordKey + ' » n’existe pas dans les mots');
+    });
+    G.ABBR_CATEGORIES.forEach(c => assert.ok(G.ABBREVIATIONS.some(a => a.cat === c), c + ' est vide'));
+});
+
+test('abréviations : le sigle initial est bien celui du développé (les lettres, dans l\'ordre)', () => {
+    // Un sigle est fait de la première lettre de chaque mot du développé (hors préfixe collé) ; le seul écart connu est listé.
+    const known = new Set(['וכו׳']);        // « וכולי » : le sigle garde trois lettres du mot
+    G.ABBREVIATIONS.forEach(a => {
+        if (known.has(a.sigle)) return;
+        const initials = a.wordKeys.map(w => w.charAt(0)).join('');
+        assert.equal(a.key, initials, a.sigle + ' ≠ initiales de « ' + a.full + ' »');
+    });
+});
+
+test('recherche d\'une abréviation : avec ou sans guillemet, quelle que soit sa forme', () => {
+    ['מ״ט', 'מ"ט', 'מט', 'מ״ט '].forEach(q => assert.equal(firstSigle(q), 'מ״ט', q));
+    assert.equal(firstSigle('ת״ר'), 'ת״ר');
+    assert.equal(firstSigle('כ״ע'), 'כ״ע');
+    assert.equal(firstSigle('אעפ'), 'אע״פ');
+    assert.equal(firstSigle('וכו'), 'וכו׳');
+});
+
+test('recherche d\'une abréviation : par le développé ou un de ses mots, préfixe collé compris', () => {
+    assert.equal(firstSigle('קל וחומר'), 'ק״ו', 'développé entier, espaces compris');
+    assert.equal(firstSigle('קַל וָחוֹמֶר'), 'ק״ו', 'avec voyelles');
+    assert.ok(sigles(G.searchAbbreviations('חומר')).includes('ק״ו'), 'par « חומר », le ו collé étant retiré');
+    assert.ok(sigles(G.searchAbbreviations('טעמא')).includes('מ״ט'));
+    assert.ok(sigles(G.searchAbbreviations('אמר')).includes('מ״ד'), 'par « אמר », le ד collé étant retiré');
+});
+
+test('recherche d\'une abréviation : en français, sans accents, expression comprise', () => {
+    assert.equal(firstSigle('pourquoi'), 'מ״ט');
+    assert.ok(sigles(G.searchAbbreviations('a fortiori')).includes('ק״ו'), 'une expression au milieu d\'une traduction');
+    assert.ok(sigles(G.searchAbbreviations('ecole')).includes('ב״ה') && sigles(G.searchAbbreviations('ecole')).includes('ב״ש'));
+    assert.equal(G.searchAbbreviations('xyzzy').results.length, 0);
+    assert.equal(G.searchAbbreviations('').results.length, G.ABBREVIATIONS.length);
+});
+
+test('les abréviations : le filtre par catégorie, et le renvoi vers le mot du dictionnaire', () => {
+    const all = G.ABBREVIATIONS;
+    const droit = G.filterAbbreviations(all, { cat: 'droit' });
+    assert.ok(droit.length > 0 && droit.length < all.length && droit.every(a => a.cat === 'droit'));
+    assert.equal(G.filterAbbreviations(all, { cat: 'all' }).length, all.length);
+    assert.equal(G.wordOf(all.find(a => a.sigle === 'ת״ר')).he, 'תָּנוּ רַבָּנַן');
+    assert.equal(G.wordOf(all.find(a => a.sigle === 'מ״ט')).he, 'מַאי טַעְמָא');
+    assert.equal(G.wordOf(all.find(a => a.sigle === 'ק״ו')), null, 'pas de mot lié : null');
+});
+
+test('la recherche de mots : une expression au milieu d\'une traduction se trouve aussi', () => {
+    assert.ok(he(G.search('que cela reste')).includes('תֵּיקוּ'));
+    assert.ok(he(G.search('a ete enseigne')).includes('תַּנְיָא'));
+});
+
+// --- Les sages ----------------------------------------------------------------------------------------------------------------------
+
+const names = (r) => r.results.map(a => a.name);
+const firstSage = (q) => { const r = G.searchSages(q).results[0]; return r && r.name; };
+const sage = (name) => G.sageByName(name);
+
+test('sages : chaque fiche est complète, les noms sont uniques', () => {
+    assert.ok(G.SAGES.length >= 30, 'effectif : ' + G.SAGES.length);
+    const seen = new Set();
+    G.SAGES.forEach(a => {
+        assert.ok(a.he !== a.key && /[א-ת]/.test(a.he), a.name + ' : nom hébreu vocalisé');
+        assert.ok(!seen.has(a.name), 'doublon : ' + a.name);
+        seen.add(a.name);
+        assert.match(a.tr, /^[a-zéïḥʿ' -]+$/, a.name + ' : transcription « ' + a.tr + ' »');
+        assert.ok(G.SAGE_GROUPS.includes(a.grp), a.name + ' : groupe ' + a.grp);
+        assert.ok(a.period.length > 0 && a.bio.length >= 60, a.name + ' : période et biographie');
+        assert.ok([1, 2, 3].includes(a.fame), a.name + ' : renommée');
+        assert.ok(!/[\u0400-\u04FF]/.test(a.name + a.bio + a.period), a.name + ' : lettre cyrillique égarée');
+    });
+    G.SAGE_GROUPS.forEach(g => assert.ok(G.SAGES.some(a => a.grp === g), g + ' est vide'));
+});
+
+test('sages : rangés du plus ancien au plus récent (les groupes se suivent)', () => {
+    const order = G.SAGES.map(a => G.SAGE_GROUPS.indexOf(a.grp));
+    assert.deepEqual(order.slice().sort((x, y) => x - y), order, 'tannaïm, puis amoraïm d\'Israël, puis de Babylonie');
+});
+
+test('sages : maîtres et disciples — un lien pointe vers une fiche, jamais vers soi-même, et les liens se répondent', () => {
+    G.SAGES.forEach(a => {
+        a.masters.concat(a.disciples).forEach(n => assert.notEqual(n, a.name, a.name + ' : son propre maître ou disciple'));
+    });
+    // Si A cite B comme disciple, alors B ne doit pas citer A comme disciple (ni l'inverse pour les maîtres).
+    G.SAGES.forEach(a => a.disciples.forEach(n => { const b = sage(n); if (b) assert.ok(!b.disciples.includes(a.name), a.name + ' et ' + n + ' : disciples réciproques'); }));
+    G.SAGES.forEach(a => a.masters.forEach(n => { const b = sage(n); if (b) assert.ok(!b.masters.includes(a.name), a.name + ' et ' + n + ' : maîtres réciproques'); }));
+    // Quand les deux fiches existent, une relation « disciple » de A vers B doit aussi apparaître comme « maître » de B vers A (et inversement).
+    G.SAGES.forEach(a => a.disciples.forEach(n => { const b = sage(n); if (b) assert.ok(b.masters.includes(a.name), n + ' devrait citer ' + a.name + ' comme maître'); }));
+    G.SAGES.forEach(a => a.masters.forEach(n => { const b = sage(n); if (b) assert.ok(b.disciples.includes(a.name), n + ' devrait citer ' + a.name + ' comme disciple'); }));
+    assert.equal(sage('Rabbi Akiva').name, 'Rabbi Akiva');
+    assert.equal(sage('rabbi akiva').name, 'Rabbi Akiva', 'sans tenir compte de la casse');
+    assert.equal(sage('Nahoum Ich Gamzou'), null, 'un maître sans fiche reste du texte simple');
+});
+
+test('sages : quelques faits sûrs, pour garder les données honnêtes', () => {
+    assert.equal(sage('Rabbi Yehouda HaNasi').grp, 'tannaim');
+    assert.equal(sage('Rav').grp, 'amoraim_babylonie');
+    assert.equal(sage('Rabbi Yohanan').grp, 'amoraim_israel');
+    assert.ok(sage('Rabbi Yehouda HaNasi').bio.includes('Michna'), 'Rabbi a ordonné la Michna');
+    assert.ok(sage('Rav Achi').bio.includes('Ravina') && sage('Ravina').bio.includes('Rav Achi'), 'Rav Achi et Ravina vont ensemble');
+    assert.ok(sage('Abayé').bio.includes('Rava') && sage('Rava').bio.includes('Abayé'));
+    assert.ok(sage('Rech Lakich').masters.includes('Rabbi Yohanan'), 'Rech Lakich est l\'élève de Rabbi Yohanan');
+    assert.equal(sage('Hillel').fame, 3);
+});
+
+test('recherche d\'un sage en français : nom, autre graphie, sans accents, sans majuscule', () => {
+    assert.equal(firstSage('akiva'), 'Rabbi Akiva');
+    assert.equal(firstSage('Akiba'), 'Rabbi Akiva', 'autre graphie');
+    assert.equal(firstSage('RACHBI'), 'Rabbi Chimon bar Yohaï');
+    assert.equal(firstSage('resh lakish'), 'Rech Lakich');
+    assert.equal(firstSage('meir'), 'Rabbi Meïr', 'sans le tréma');
+    assert.equal(firstSage('Abaye'), 'Abayé');
+    assert.equal(firstSage('rav ashi'), 'Rav Achi');
+    assert.equal(firstSage('Rabbi Akiva'), 'Rabbi Akiva');
+    assert.equal(G.searchSages('xyzzy').results.length, 0);
+    assert.equal(G.searchSages('').results.length, G.SAGES.length);
+});
+
+test('recherche d\'un sage : à score égal, le nom le plus court passe avant', () => {
+    assert.equal(firstSage('yohanan'), 'Rabbi Yohanan', 'avant Rabban Yohanan ben Zakkaï');
+    assert.ok(names(G.searchSages('yohanan')).includes('Rabban Yohanan ben Zakkaï'));
+});
+
+test('recherche d\'un sage : un mot de la biographie arrive après les noms', () => {
+    const r = G.searchSages('michna');
+    assert.ok(names(r).includes('Rabbi Yehouda HaNasi') && names(r).includes('Rabbi Meïr'));
+    assert.equal(G.searchSages('mi').results.length >= 0, true);
+    assert.deepEqual(names(G.searchSages('hillel')).slice(0, 1), ['Hillel'], 'le nom d\'abord, les fiches qui le citent ensuite');
+    assert.ok(names(G.searchSages('hillel')).length > 1, 'Chammaï cite Hillel');
+});
+
+test('recherche d\'un sage en hébreu : avec ou sans le titre, avec ou sans voyelles', () => {
+    assert.equal(firstSage('עקיבא'), 'Rabbi Akiva');
+    assert.equal(firstSage('רבי עקיבא'), 'Rabbi Akiva');
+    assert.equal(firstSage('רַבִּי עֲקִיבָא'), 'Rabbi Akiva');
+    assert.equal(firstSage('ר׳ עקיבא'), 'Rabbi Akiva', 'ר׳ comme titre abrégé');
+    assert.equal(firstSage('אביי'), 'Abayé');
+    assert.equal(firstSage('שמואל'), 'Chmouel');
+    assert.equal(firstSage('רב'), 'Rav', 'Rav lui-même avant les noms qui commencent par רב');
+    assert.equal(firstSage('הלל'), 'Hillel');
+});
+
+test('les sages : le filtre par époque et lieu', () => {
+    const all = G.SAGES;
+    const tannaim = G.filterSages(all, { grp: 'tannaim' });
+    assert.ok(tannaim.length > 0 && tannaim.length < all.length && tannaim.every(a => a.grp === 'tannaim'));
+    assert.equal(G.filterSages(all, { grp: 'all' }).length, all.length);
+    assert.equal(G.filterSages(all).length, all.length);
+    const sum = G.SAGE_GROUPS.reduce((n, g) => n + G.filterSages(all, { grp: g }).length, 0);
+    assert.equal(sum, all.length);
+});

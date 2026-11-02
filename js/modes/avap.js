@@ -77,6 +77,7 @@ function renderAvapQuestion() {
     document.getElementById('avap-hud-count').innerText = `${avapIndex + 1} / ${avapQuestions.length}`;
     const pct = Math.round(avapIndex / avapQuestions.length * 100);
     document.getElementById('avap-progress-fill').style.width = pct + '%';
+    animateQuestionIn('screen-avant-apres');
     updateAvapHUD();
 }
 
@@ -86,6 +87,8 @@ function answerAvap(chosenEvent, chosenBtn) {
 
     const q = avapQuestions[avapIndex];
     const isPerfect = chosenEvent.id === q.correctEvt.id;
+    // Mode Classe : le choix (0 = gauche) part au journal (js/classroom.js), le serveur rejoue la manche.
+    if (typeof classOnRound === 'function') classOnRound('avap', avapIndex, { choice: chosenEvent.id === q.left.id ? 0 : 1 });
 
     if (isPerfect) {
         const points = Math.round(100 * comboMultiplier);

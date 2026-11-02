@@ -333,10 +333,24 @@
         });
     }
 
+    // Les costumes de fête : ils ne s'achètent pas, ils s'offrent (calendrier de l'Avent historique et quiz d'Halloween, poisson d'avril et Nouvel An chinois, js/minigamesCore.js).
+    // `world` n'est pas un monde du Chemin : c'est l'identifiant du dessin (js/clioArt.js) et du nom (ui : rewards.costumes).
+    var SPECIAL_COSTUMES = [
+        { id: 'costume-noel', world: 'noel', slot: 'costume', price: 0, special: true, emoji: '🎅' },
+        { id: 'costume-fete', world: 'fete', slot: 'costume', price: 0, special: true, emoji: '🪩' },
+        { id: 'costume-sorciere', world: 'sorciere', slot: 'costume', price: 0, special: true, emoji: '🧙‍♀️' },
+        { id: 'costume-bouffon', world: 'bouffon', slot: 'costume', price: 0, special: true, emoji: '🃏' },
+        { id: 'costume-chinois', world: 'chinois', slot: 'costume', price: 0, special: true, emoji: '🧧' }
+    ];
+
+    function specialCostumes() {
+        return SPECIAL_COSTUMES.map(function (c) { return { id: c.id, world: c.world, slot: c.slot, price: c.price, special: true, emoji: c.emoji }; });
+    }
+
     // Les décors d'arrière-plan viendront avec les dessins : le catalogue est prêt à les recevoir.
     function decors() { return []; }
 
-    function catalog() { return costumes().concat(decors()); }
+    function catalog() { return costumes().concat(specialCostumes(), decors()); }
 
     function findItem(id) {
         var all = catalog();
@@ -350,6 +364,7 @@
         var item = findItem(itemId);
         if (!item) return { ok: false, reason: 'unknown' };
         if (s.owned.indexOf(itemId) !== -1) return { ok: false, reason: 'owned' };
+        if (item.special) return { ok: false, reason: 'special' };
         if (!worldReached) return { ok: false, reason: 'world' };
         if (s.coins < item.price) return { ok: false, reason: 'coins' };
         return { ok: true, reason: '' };
@@ -366,6 +381,17 @@
         // Un achat s'enfile tout de suite : on le voit porté.
         s.equipped[item.slot] = itemId;
         return { state: s, ok: true, reason: '' };
+    }
+
+    // Offrir un objet (costume de fête) : il rejoint les objets possédés et s'enfile tout de suite. Sans effet s'il est déjà
+    // possédé ou inconnu. Renvoie { state, ok }.
+    function grant(state, itemId) {
+        var s = clone(state);
+        var item = findItem(itemId);
+        if (!item || s.owned.indexOf(itemId) !== -1) return { state: s, ok: false };
+        s.owned.push(itemId);
+        s.equipped[item.slot] = itemId;
+        return { state: s, ok: true };
     }
 
     // Porter un objet acheté (ou retirer celui du slot avec `null`).
@@ -386,6 +412,7 @@
         gameCoins: gameCoins, awardStandalone: awardStandalone, today: today,
         flattenPortraits: flattenPortraits, rarityOf: rarityOf, buildAlbum: buildAlbum, buildAlbums: buildAlbums, albumOfWorld: albumOfWorld,
         albumProgress: albumProgress, cardCount: cardCount, drawCards: drawCards, claimAlbum: claimAlbum,
-        costumes: costumes, decors: decors, catalog: catalog, findItem: findItem, canBuy: canBuy, buy: buy, equip: equip
+        costumes: costumes, specialCostumes: specialCostumes, decors: decors, catalog: catalog, findItem: findItem,
+        canBuy: canBuy, buy: buy, grant: grant, equip: equip
     };
 }));

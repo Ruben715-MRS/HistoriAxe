@@ -40,6 +40,25 @@ const REWARDS_KEY = 'historiaxe_rewards_v1';
 // L'équipe de classe rejointe ou créée ({ code, role: 'member' | 'teacher', name }) : synchronisée, pour qu'un élève
 // connecté à un compte retrouve son équipe sur tous ses appareils.
 const TEAM_KEY = 'historiaxe_team_v1';
+// Les records et l'historique du quiz des pays ({ v, best: { <réglage>: { score, correct, total, at } }, history: [parties] },
+// js/geoQuizSessionCore.js) : synchronisés avec le compte, fusionnés par mergeGeoQuiz. Les réglages de la dernière partie
+// (zone, difficulté, longueur, chrono) sont propres à l'appareil, hors de SYNC_KEYS.
+const GEOQUIZ_KEY = 'historiaxe_geoquiz_v1';
+const GEOQUIZ_PREFS_KEY = 'historiaxe_geoquiz_prefs_v1';
+// Le vocabulaire hébreu du jeu « Mots essentiels » (js/lexiconGameCore.js) : { v: 1, words: { <numéro de Strong>: { box, lastReviewed,
+// failCount, successCount } } }, les mêmes boîtes à échéances que la révision des événements (js/srs.js). Synchronisé avec le compte :
+// la fusion entre appareils est la fusion générale (mergeValues), qui garde, mot par mot, la révision la plus récente.
+const LEXICON_KEY = 'historiaxe_lexicon_v1';
+// Calendrier de l'Avent historique : { <année civile>: { <jour>: true | false } } (js/app/minigames.js). Synchronisé : une case ouverte
+// sur un appareil l'est sur les autres, sinon les cadeaux de l'Avent dépendraient de l'appareil. La fusion générique suffit (union des cases).
+const ADVENT_KEY = 'historiaxe_advent_v1';
+// Quiz d'Halloween : { best, plays } (js/app/halloween.js). Synchronisé : la fusion générique garde le meilleur score des appareils.
+const HALLOWEEN_KEY = 'historiaxe_halloween_v1';
+// Poisson d'avril : { best, plays } (js/app/aprilfool.js), synchronisé de la même façon.
+const APRILFOOL_KEY = 'historiaxe_aprilfool_v1';
+// Nouvel An chinois : { best, plays } (js/app/chinesenewyear.js), synchronisé de la même façon.
+const CHINESENEWYEAR_KEY = 'historiaxe_chinesenewyear_v1';
+const GEOQUIZ_HISTORY_MAX = 50;
 // Ce que Clio sait du joueur ({ greetedDate, introSeen, last: { <événement>: <dernière phrase> } }) : propre à l'appareil,
 // hors de SYNC_KEYS — une salutation par jour et par appareil, pas par compte.
 const CLIO_KEY = 'historiaxe_clio_v1';
@@ -47,7 +66,7 @@ const CLIO_KEY = 'historiaxe_clio_v1';
 // Clés dont le contenu est envoyé/reçu par la synchronisation cloud
 // (api/sync.js) — progression de jeu uniquement, jamais les préférences
 // d'affichage (SETTINGS_KEY), qui restent propres à chaque appareil.
-const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY];
+const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, LEXICON_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY];
 
 const DEFAULT_SETTINGS = {
     orientation: 'auto',
@@ -63,6 +82,9 @@ const DEFAULT_SETTINGS = {
     landscapeByAxis: false,
     appearance: 'auto',
     axesLegendPinned: true,
+    // Le nom de l'axe thématique sous chaque événement : toujours en Découverte, à la demande en partie
+    // (le liseré de couleur de la carte suffit à le signaler).
+    axisUnderEvents: false,
     sound: true,
     haptics: true,
     notifications: true,
@@ -217,6 +239,27 @@ function srsRecord(eventId, isSuccess) {
     srsSave(data);
 }
 
+// --- VOCABULAIRE HÉBREU (jeu « Mots essentiels ») ---
+function lexiconLoad() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(LEXICON_KEY));
+        if (raw && typeof raw === 'object' && raw.words && typeof raw.words === 'object') return raw;
+    } catch (e) { /* stockage absent ou illisible : aucune progression */ }
+    return { v: 1, words: {} };
+}
+
+function lexiconSave(data) {
+    try { localStorage.setItem(LEXICON_KEY, JSON.stringify(data)); } catch (e) {}
+}
+
+// Enregistre une réponse sur un mot (numéro de Strong) : mêmes boîtes que srsRecord, une réussite avant l'échéance ne change rien.
+function lexiconRecord(strong, isSuccess) {
+    if (!strong) return;
+    const data = lexiconLoad();
+    data.words[strong] = SRS.applyResult(data.words[strong], isSuccess, Date.now());
+    lexiconSave(data);
+}
+
 // Note : getWeakEvents() (liste des événements « points faibles » du SRS,
 // utilisée pour les modes de révision) vit dans js/app.js — elle a besoin de
 // getAllEventsWithLocation() pour retrouver le thème d'origine de chaque
@@ -232,6 +275,27 @@ function rewardsLoad() {
 
 function rewardsSave(state) {
     try { localStorage.setItem(REWARDS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+// --- QUIZ DES PAYS (records, historique, réglages) ---
+function geoQuizStateLoad() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(GEOQUIZ_KEY)); } catch (e) { raw = null; }
+    return typeof GeoQuizSessionCore !== 'undefined' ? GeoQuizSessionCore.normalizeState(raw) : (raw || {});
+}
+
+function geoQuizStateSave(state) {
+    try { localStorage.setItem(GEOQUIZ_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function geoQuizPrefsLoad() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(GEOQUIZ_PREFS_KEY)); } catch (e) { raw = null; }
+    return typeof GeoQuizSessionCore !== 'undefined' ? GeoQuizSessionCore.normalizePrefs(raw) : (raw || {});
+}
+
+function geoQuizPrefsSave(prefs) {
+    try { localStorage.setItem(GEOQUIZ_PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
 }
 
 // --- CLIO (mascotte) ---
@@ -405,29 +469,54 @@ function getTodayStringUTC() {
     return `${year}-${month}-${day}`;
 }
 
-function streakRecordToday() {
-    const data = streakLoad();
-    const today = getTodayStringUTC();
+// Jour compté pour la série : la date locale du joueur (la carte des 7 jours montre des jours de calendrier ; le Défi
+// du jour garde sa frontière UTC, voir getTodayStringUTC, pour que tout le monde ait les mêmes questions).
+function getStreakDayString() {
+    return getLocalDateString();
+}
 
-    if (data.lastPlayedDate === today) {
-        return data;
+// js/streakCore.js : chargé avant ce fichier dans le navigateur, importé ici sous Node (tests).
+function streakCore() {
+    return (typeof StreakCore !== 'undefined') ? StreakCore : require('./streakCore.js');
+}
+
+// Les jours joués d'une série (le journal `days`, déduit des anciennes séries qui n'en avaient pas).
+function streakDays(data) {
+    const core = streakCore();
+    return Array.isArray(data.days) ? core.normalizeDays(data.days) : core.backfillDays(data);
+}
+
+// Enregistre une partie finie aujourd'hui. Renvoie la série à jour, avec `isNewDay` (non enregistré) à vrai quand c'est la
+// première partie du jour : c'est ce qui déclenche la carte des 7 jours (js/app/streak-card.js).
+function streakRecordToday() {
+    const core = streakCore();
+    const data = streakLoad();
+    const today = getStreakDayString();
+    data.days = streakDays(data);
+
+    const diff = data.lastPlayedDate ? getDaysDifference(data.lastPlayedDate, today) : null;
+    // Déjà compté aujourd'hui, ou horloge/fuseau revenus en arrière : rien à ajouter.
+    if (diff !== null && diff <= 0) {
+        if (diff === 0 && data.days.indexOf(today) === -1) {
+            data.days = core.addDay(data.days, today);
+            streakSave(data);
+        }
+        return Object.assign({}, data, { isNewDay: false });
     }
 
-    if (!data.lastPlayedDate) {
+    if (diff === null) {
         data.currentStreak = 1;
+    } else if (diff === 1) {
+        data.currentStreak += 1;
     } else {
-        const diff = getDaysDifference(data.lastPlayedDate, today);
-        if (diff === 1) {
-            data.currentStreak += 1;
-        } else if (diff > 1) {
-            data.currentStreak = 1;
-        }
+        data.currentStreak = 1;
     }
 
     data.maxStreak = Math.max(data.maxStreak || 0, data.currentStreak);
     data.lastPlayedDate = today;
+    data.days = core.addDay(data.days, today);
     streakSave(data);
-    return data;
+    return Object.assign({}, data, { isNewDay: true });
 }
 
 // Date locale (fuseau de l'appareil) au format YYYY-MM-DD — contrairement à
@@ -459,7 +548,7 @@ function getIsoWeekString(refDate) {
 
 function getStreakCount() {
     const data = streakLoad();
-    const today = getTodayStringUTC();
+    const today = getStreakDayString();
     if (!data.lastPlayedDate) return 0;
     const diff = getDaysDifference(data.lastPlayedDate, today);
     if (diff === 0 || diff === 1) {
@@ -740,7 +829,75 @@ function mergeStreaks(a, b, dateField) {
         : (da > db ? a : b);
     const out = Object.assign({}, b, a, latest);
     out.maxStreak = Math.max(a.maxStreak || 0, b.maxStreak || 0, latest.currentStreak || 0);
+    // Série quotidienne : les jours joués sur l'un ou l'autre appareil comptent tous pour la carte des 7 jours.
+    if (dateField === 'lastPlayedDate' && (Array.isArray(a.days) || Array.isArray(b.days))) {
+        out.days = streakCore().mergeDays(a.days, b.days);
+    }
     return out;
+}
+
+// Quiz des pays : pour chaque réglage, le meilleur score des deux appareils ; l'historique réuni (une partie jouée sur les deux n'est
+// comptée qu'une fois), le plus récent d'abord, GEOQUIZ_HISTORY_MAX parties au plus.
+function mergeGeoQuiz(a, b) {
+    if (!isPlainObject(a)) return b;
+    if (!isPlainObject(b)) return a;
+    const best = {};
+    [a.best, b.best].forEach(src => {
+        if (!isPlainObject(src)) return;
+        Object.keys(src).forEach(k => {
+            const e = src[k];
+            if (isPlainObject(e) && typeof e.score === 'number' && (!best[k] || e.score > best[k].score)) best[k] = e;
+        });
+    });
+    const seen = new Set();
+    const history = [].concat(Array.isArray(a.history) ? a.history : [], Array.isArray(b.history) ? b.history : [])
+        .filter(g => isPlainObject(g) && typeof g.at === 'number')
+        .filter(g => {
+            const id = g.at + '|' + g.form + '|' + g.score;
+            if (seen.has(id)) return false;
+            seen.add(id);
+            return true;
+        })
+        .sort((x, y) => y.at - x.at)
+        .slice(0, GEOQUIZ_HISTORY_MAX);
+    // Maîtrise des pays : pour chaque pays, le plus grand compte des deux appareils (jamais de double comptage), les dernières réponses
+    // de l'appareil le plus récent. Défi du jour : par jour, le meilleur des deux scores.
+    const countries = {};
+    [a.countries, b.countries].forEach(src => {
+        if (!isPlainObject(src)) return;
+        Object.keys(src).forEach(id => {
+            const e = src[id];
+            if (!isPlainObject(e) || typeof e.n !== 'number') return;
+            const c = countries[id];
+            if (!c) { countries[id] = Object.assign({}, e); return; }
+            const newer = (e.last || 0) > (c.last || 0) ? e : c;
+            countries[id] = { n: Math.max(c.n, e.n), ok: Math.max(c.ok || 0, e.ok || 0), last: Math.max(c.last || 0, e.last || 0), run: newer.run };
+        });
+    });
+    const daily = {};
+    [a.daily, b.daily].forEach(src => {
+        if (!isPlainObject(src)) return;
+        Object.keys(src).forEach(d => {
+            const e = src[d];
+            if (isPlainObject(e) && typeof e.score === 'number' && (!daily[d] || e.score > daily[d].score)) daily[d] = e;
+        });
+    });
+    // Compteurs par forme : pris par champ au maximum (une partie jouée sur les deux appareils n'est jamais comptée deux fois, mais
+    // une partie jouée seulement sur l'un des deux peut ne pas se retrouver dans le total de l'autre).
+    const forms = {};
+    [a.forms, b.forms].forEach(src => {
+        if (!isPlainObject(src)) return;
+        Object.keys(src).forEach(f => {
+            const e = src[f];
+            if (!isPlainObject(e)) return;
+            const c = forms[f] || { games: 0, correct: 0, total: 0, best: 0, streak: 0 };
+            forms[f] = {
+                games: Math.max(c.games, e.games || 0), correct: Math.max(c.correct, e.correct || 0), total: Math.max(c.total, e.total || 0),
+                best: Math.max(c.best, e.best || 0), streak: Math.max(c.streak, e.streak || 0)
+            };
+        });
+    });
+    return { v: 1, best, history, countries, daily, forms };
 }
 
 function mergeSyncableStates(local, cloud) {
@@ -750,9 +907,41 @@ function mergeSyncableStates(local, cloud) {
     new Set([...Object.keys(local), ...Object.keys(cloud)]).forEach(key => {
         if (key === STREAK_KEY) out[key] = mergeStreaks(local[key], cloud[key], 'lastPlayedDate');
         else if (key === WEEKLY_CHALLENGE_STREAK_KEY) out[key] = mergeStreaks(local[key], cloud[key], 'lastPlayedWeek');
+        else if (key === GEOQUIZ_KEY) out[key] = mergeGeoQuiz(local[key], cloud[key]);
         else out[key] = mergeValues(local[key], cloud[key]);
     });
     return out;
+}
+
+// --- FILE D'ATTENTE DE L'HISTORIQUE DES PARTIES (comptes, voir js/app/session-end.js) ---
+// Chaque partie terminée y entre avant d'être envoyée, et n'en sort qu'à la confirmation du serveur :
+// une partie jouée hors ligne n'est pas perdue. Entrées : { owner: e-mail du compte, game }. Propre à
+// l'appareil, hors de SYNC_KEYS : c'est un envoi en attente, pas une progression.
+const HISTORY_OUTBOX_KEY = 'historiaxe_history_outbox_v1';
+const HISTORY_OUTBOX_MAX = 500;
+
+// Fonctions pures : la file est renvoyée, jamais modifiée sur place.
+function historyOutboxWith(list, entry, max) {
+    const next = list.concat([entry]);
+    return next.length > max ? next.slice(next.length - max) : next;
+}
+
+function historyOutboxWithout(list, clientIds) {
+    const gone = new Set(clientIds);
+    return list.filter(e => !gone.has(e.game.clientId));
+}
+
+function historyOutboxLoad() {
+    try {
+        const data = JSON.parse(localStorage.getItem(HISTORY_OUTBOX_KEY));
+        return Array.isArray(data) ? data : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function historyOutboxSave(list) {
+    try { localStorage.setItem(HISTORY_OUTBOX_KEY, JSON.stringify(list)); } catch (e) {}
 }
 
 // --- RÉINITIALISATION GLOBALE ---
@@ -769,6 +958,13 @@ function resetAllGameData() {
     try { localStorage.removeItem(REWARDS_KEY); } catch (e) {}
     try { localStorage.removeItem(TEAM_KEY); } catch (e) {}
     try { localStorage.removeItem(CLIO_KEY); } catch (e) {}
+    try { localStorage.removeItem(GEOQUIZ_KEY); } catch (e) {}
+    try { localStorage.removeItem(GEOQUIZ_PREFS_KEY); } catch (e) {}
+    try { localStorage.removeItem(LEXICON_KEY); } catch (e) {}
+    try { localStorage.removeItem(ADVENT_KEY); } catch (e) {}
+    try { localStorage.removeItem(HALLOWEEN_KEY); } catch (e) {}
+    try { localStorage.removeItem(APRILFOOL_KEY); } catch (e) {}
+    try { localStorage.removeItem(CHINESENEWYEAR_KEY); } catch (e) {}
     try { localStorage.removeItem(GAMIFICATION_KEY); } catch (e) {}
     try { localStorage.removeItem(LAST_THEME_KEY); } catch (e) {}
 }
@@ -779,9 +975,10 @@ function resetAllGameData() {
 // exposées ici.
 if (typeof module === 'object' && typeof module.exports === 'object') {
     module.exports = {
-        getIsoWeekString, getLocalDateString, getDaysDifference, getTodayStringUTC,
+        getIsoWeekString, getLocalDateString, getDaysDifference, getTodayStringUTC, getStreakDayString, streakRecordToday, streakLoad, getStreakCount,
         DEFAULT_SETTINGS, ROUND_LENGTH_CHOICES, resolveRoundLength, roundLengthChoicesFor,
         activeRoundLengthChoice, mergeSyncableStates, mergeValues, mergeStreaks,
-        STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY
+        STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY, GEOQUIZ_KEY, mergeGeoQuiz, LEXICON_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY,
+        historyOutboxWith, historyOutboxWithout, HISTORY_OUTBOX_MAX
     };
 }

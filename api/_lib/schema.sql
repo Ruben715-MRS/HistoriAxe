@@ -20,6 +20,9 @@ create table if not exists players (
 -- Comptes (voir api/account.js) : identifiant Supabase Auth du joueur connecté.
 alter table players add column if not exists auth_user_id uuid unique;
 
+-- Pays déclaré par le joueur (classement national, voir api/league.js) : code ISO, '' si non renseigné.
+alter table players add column if not exists country text not null default '';
+
 create table if not exists daily_scores (
     id             bigserial primary key,
     player_id      uuid not null references players(id) on delete cascade,
@@ -200,4 +203,29 @@ create table if not exists friendships (
 );
 
 alter table class_sessions add column if not exists team_code text;
+-- Les modes enchaînés pendant la séance, dans l'ordre de jeu (js/classModes.js).
+alter table class_sessions add column if not exists modes jsonb not null default '["frise"]'::jsonb;
 alter table class_players add column if not exists credited smallint not null default 0;
+
+-- Historique des parties d'un compte (voir api/account.js, api/_lib/history.js). Une ligne par partie ;
+-- client_id (fourni par l'appareil) rend l'envoi idempotent.
+create table if not exists game_history (
+    id               bigserial primary key,
+    player_id        uuid not null references players(id) on delete cascade,
+    client_id        text not null,
+    mode             text not null,
+    theme_id         text,
+    theme_name       text,
+    lang             text,
+    score            integer not null,
+    won              boolean not null default false,
+    rounds           smallint not null default 0,
+    mistakes         smallint not null default 0,
+    duration_seconds numeric(8,1) not null default 0,
+    played_at        timestamptz not null,
+    created_at       timestamptz not null default now(),
+    unique (player_id, client_id)
+);
+
+create index if not exists idx_game_history_player_played
+    on game_history (player_id, played_at desc);

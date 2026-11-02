@@ -59,6 +59,7 @@ window.onload = async () => {
     applyOrientationLayout();
     initSettingsControls();
     initModesGroups();
+    initMotion();
     if (typeof initRecapControls === 'function') initRecapControls();
 
     // Initialisation i18n et chargement de la langue active
@@ -73,6 +74,8 @@ window.onload = async () => {
     // Retour d'une connexion (Google, lien reçu par e-mail) : Auth s'occupe de la synchronisation.
     const authRedirect = typeof Auth !== 'undefined' && Auth.init();
     if (!authRedirect) syncOnAppStart();
+    // Parties jouées hors ligne (historique des comptes) : on tente de les envoyer à chaque ouverture.
+    flushGameHistory();
 
     // Duels asynchrones entre amis (voir js/duels.js) : lien entrant
     // (?duel=xxx) et vérification best-effort des duels perdus depuis la
@@ -98,6 +101,8 @@ window.onload = async () => {
     // L'écran d'accueil n'est qu'un écran de chargement (visible dès l'ouverture de la page) :
     // une fois tout prêt, on passe définitivement au menu principal, sans retour possible.
     showScreen('screen-categories', 'fade');
+    // Lien ou QR code d'une classe (?classe=CODE) : on ouvre directement le salon des élèves.
+    if (typeof classOpenFromLink === 'function') classOpenFromLink();
 
     // Hors-ligne : les fiches d'un pack découpé (js/pack.js) arrivent à la demande ; on réchauffe
     // le cache en arrière-plan pour qu'elles restent lisibles sans réseau. Jamais sur données

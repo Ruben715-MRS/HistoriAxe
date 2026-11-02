@@ -20,6 +20,20 @@ import events as E  # noqa: E402
 THEME_ID = 'thm_catastrophes_transport'
 THEME_NAME = 'Grandes catastrophes de transport'
 PARENT = 'Société et Géopolitique'
+# Note importante affichée à l'ouverture du thème (écran des axes, js/app/axes-rounds.js).
+THEME_NOTE = ("Seuil principal : ≥ 50 morts. "
+              "Seuil élargi : ≥ 20 morts (événements significatifs mais sous le seuil principal). "
+              "En dessous de 20 morts, quelques évènements sont conservés pour leur portée sur la sécurité des transports : "
+              "l'accident de Brétigny-sur-Orge (7 morts, défaut de maintenance), les accidents d'Apollo 1, de Challenger et de "
+              "Columbia (3 à 7 morts, sécurité des vols habités), l'incendie du tunnel du Saint-Gothard (11 morts, sécurité des "
+              "tunnels) et l'accident de la gare Montparnasse (1 mort, image emblématique des débuts du chemin de fer). "
+              "Les naufrages de migrants en mer ne figurent pas dans ce thème. "
+              "Les marées noires et l'effondrement du pont de Tacoma ne sont pas dans ce thème : elles sont traitées ailleurs, "
+              "dans les thèmes sur le littoral et l'environnement. "
+              "Les bilans sont ceux connus à la date de rédaction (octobre 2026) et peuvent évoluer : ceux de 2025 et 2026 "
+              "sont souvent provisoires. Les lieux marqués « approximatif » ne sont pas des positions précises. "
+              "La liste n'est pas exhaustive : les catastrophes routières et maritimes sont les moins bien couvertes, "
+              "surtout entre 2015 et 2025.")
 FR = os.path.join(ROOT, 'data', 'fr.json')
 GEO = os.path.join(ROOT, 'assets', 'geo', 'events-geo.json')
 
@@ -73,6 +87,9 @@ def main():
     doc = json.load(open(FR, encoding='utf-8'))
     geo = json.load(open(GEO, encoding='utf-8'))
     points = geo['points']
+    # Points d'évènements retirés du thème (ex. Marrakech) : ils ne doivent pas rester orphelins.
+    for stale in [k for k in points if k.startswith(THEME_ID + ':')]:
+        del points[stale]
 
     parent = None
     for cat in doc['categories']:
@@ -84,7 +101,7 @@ def main():
                 parent = sub
     assert parent is not None, PARENT
 
-    theme = {'id': THEME_ID, 'nom': THEME_NAME, 'difficulte': 'Tous niveaux',
+    theme = {'id': THEME_ID, 'nom': THEME_NAME, 'difficulte': 'Tous niveaux', 'note': THEME_NOTE,
              'axeOrder': list(E.AXES), 'essentiel': list(E.ESSENTIEL), 'events': []}
     new_points = {}
     for (eid, axe, date, titre, wiki, desc, lat, lon, prec, label, flag) in E.EVENTS:

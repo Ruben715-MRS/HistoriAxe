@@ -1,0 +1,179 @@
+// =========================================================================
+// === HISTORIAXE — PROFIL D'ACCUEIL : DISPOSITION PAR PROFIL (PUR) ===
+// =========================================================================
+// Le profil ne change que l'AFFICHAGE de l'accueil : quels boutons sont en tête, quels éléments de jeu sont
+// masqués, et l'ordre des catégories. Rien ici ne touche au score, à la synchronisation ni aux records ; toutes les
+// fonctions restent accessibles avec chaque profil (les éléments masqués se retrouvent dans l'Atelier ou dans
+// « Profil et Trophées »). Ce module n'a aucune dépendance au DOM : il est testé hors navigateur
+// (tests/viewProfileCore.test.js).
+
+(function (root, factory) {
+    if (typeof module === 'object' && typeof module.exports === 'object') {
+        module.exports = factory();
+    } else {
+        root.ViewProfile = factory();
+    }
+})(typeof self !== 'undefined' ? self : this, function () {
+    'use strict';
+
+    // Dans l'ordre d'affichage des réglages (grille de deux colonnes : haut gauche, haut droit, bas gauche, bas droit).
+    // Les clés ne changent pas quand un libellé change : « culture » s'affiche « Tout public », et c'est le profil des
+    // joueurs existants.
+    const PROFILES = ['culture', 'scolaire', 'concours', 'religieux'];
+    const DEFAULT_PROFILE = 'culture';
+
+    // Les boutons ronds de l'accueil, par rangée. Les clés sont lues par js/app/categories.js.
+    const ALL_ROW_1 = ['favoris', 'daily', 'discover', 'resume'];
+    const ALL_ROW_2 = ['revision', 'arcade', 'tools', 'atlas'];
+    // Profil « Religieux » : les sections de « Bible et tradition » de l'Atelier (clés = identifiants d'outil de
+    // js/app/tools.js), puis l'Atelier lui-même en dernier. « dictionaries » n'est pas un outil : c'est un bouton qui déplie
+    // le choix entre les deux dictionnaires, hébreu (outil `lexicon`) et araméen (outil `gemara`), comme « Défis » (voir js/app/categories.js).
+    const RELIGIEUX_ROW_1 = ['genealogy', 'biblical', 'measures', 'korbanot'];
+    const RELIGIEUX_ROW_2 = ['commandments', 'dictionaries', 'gematria', 'tools'];
+
+    const LAYOUTS = {
+        // Accueil complet, tel qu'il était : aucun élément masqué. C'est aussi le profil des joueurs existants.
+        culture: {
+            row1: ALL_ROW_1,
+            row2: ALL_ROW_2,
+            rewardsBar: true,
+            pathCard: true,
+            league: true,
+            greeting: true,
+            moreInProfile: [],
+            // Salle de jeux et Atlas sont déjà sur l'accueil : le groupe ne se répète pas dans l'Atelier.
+            atelierHidden: ['play']
+        },
+        // Préparer un concours : quatre boutons, un accueil sans jeu. Défis et Hasard se retrouvent avec le profil
+        // « Culture générale » ; la Salle de jeux et l'Atlas sont dans l'Atelier ; le Chemin, les pièces et le reste
+        // sont dans « Profil et Trophées ».
+        concours: {
+            row1: ['favoris', 'revision', 'tools', 'resume'],
+            row2: [],
+            rewardsBar: false,
+            pathCard: false,
+            league: false,
+            greeting: false,
+            moreInProfile: ['path', 'shop', 'album', 'friends', 'team', 'league'],
+            // Ici, la Salle de jeux et l'Atlas ne sont pas sur l'accueil : ils restent dans l'Atelier.
+            atelierHidden: []
+        },
+        // Étude religieuse : aucun élément de jeu sur l'accueil, les sept outils de « Bible et tradition » en boutons
+        // ronds, et les catégories dans un autre ordre (voir CATEGORY_HEAD). Ces outils ne se répètent pas dans
+        // l'Atelier, qui reprend à la place « Jeux et exploration ». Ce que l'accueil ne montre plus (Favoris,
+        // Réviser, Reprendre, le Chemin, les pièces…) est dans « Profil et Trophées ».
+        religieux: {
+            row1: RELIGIEUX_ROW_1,
+            row2: RELIGIEUX_ROW_2,
+            rewardsBar: false,
+            pathCard: false,
+            league: false,
+            greeting: false,
+            moreInProfile: ['favoris', 'revision', 'resume', 'path', 'shop', 'album', 'friends', 'team', 'league'],
+            atelierHidden: ['bible']
+        },
+        // Programmes scolaires : même accueil que « Culture générale », avec les programmes en tête des catégories.
+        scolaire: {
+            row1: ALL_ROW_1,
+            row2: ALL_ROW_2,
+            rewardsBar: true,
+            pathCard: true,
+            league: true,
+            greeting: true,
+            moreInProfile: [],
+            atelierHidden: ['play']
+        }
+    };
+
+    // Les catégories mises en tête, dans l'ordre. Le reste garde l'ordre du pack.
+    const CATEGORY_HEAD = {
+        culture: [],
+        concours: ['CAPES & Agrégation', 'Programmes scolaires', 'Histoires nationales', 'Culture générale', 'Personnages illustres'],
+        scolaire: ['Programmes scolaires'],
+        // « @religions » : la sous-catégorie promue (voir PROMOTED).
+        religieux: ['@religions', 'Programmes scolaires', 'Culture générale', 'Histoires nationales', 'Personnages illustres', '@custom']
+    };
+
+    // Catégories absentes de l'accueil du profil (elles restent accessibles avec les autres profils).
+    const CATEGORY_HIDDEN = {
+        culture: [],
+        scolaire: [],
+        concours: [],
+        religieux: ['CAPES & Agrégation']
+    };
+
+    // Sous-catégories montées au rang de catégorie sur l'accueil, avec le nom qu'elles y portent. `head` : la clé de
+    // CATEGORY_HEAD qui fixe leur place.
+    const PROMOTED = {
+        culture: [],
+        scolaire: [],
+        concours: [],
+        religieux: [{
+            head: '@religions',
+            category: 'Culture générale',
+            sub: 'Religions, croyances et mythologies',
+            label: 'Religions et croyances'
+        }]
+    };
+
+    function normalize(value) {
+        return PROFILES.indexOf(value) !== -1 ? value : DEFAULT_PROFILE;
+    }
+
+    function layout(profile) {
+        return LAYOUTS[normalize(profile)];
+    }
+
+    // Les indices de `names` dans l'ordre d'affichage. Stable : deux catégories hors tête gardent leur ordre.
+    function categoryOrder(profile, names) {
+        const head = CATEGORY_HEAD[normalize(profile)];
+        const rank = (name) => {
+            const i = head.indexOf(name);
+            return i === -1 ? head.length : i;
+        };
+        return names.map((_, i) => i).sort((a, b) => (rank(names[a]) - rank(names[b])) || (a - b));
+    }
+
+    // Le nom d'une sous-catégorie pour ce profil (« Religions et croyances » au lieu de « Religions, croyances et
+    // mythologies » pour le profil religieux) ; le nom reçu sinon.
+    function displayName(profile, name) {
+        const hit = PROMOTED[normalize(profile)].find((p) => p.sub === name);
+        return hit ? hit.label : name;
+    }
+
+    // Ce que l'accueil affiche, dans l'ordre : des catégories entières ({ kind: 'category', ci }) et des sous-
+    // catégories promues ({ kind: 'sub', ci, path, label }). `categories` : le pack ({ nom, isCustomCategory,
+    // subcategories }). Les catégories masquées du profil n'y sont pas ; une promotion dont la catégorie ou la
+    // sous-catégorie est introuvable est ignorée. Stable : deux entrées hors tête gardent leur ordre.
+    function homeEntries(profile, categories) {
+        const p = normalize(profile);
+        const head = CATEGORY_HEAD[p];
+        const hidden = CATEGORY_HIDDEN[p];
+        const entries = [];
+        categories.forEach((c, ci) => {
+            if (!c || hidden.indexOf(c.nom) !== -1) return;
+            entries.push({ kind: 'category', ci, key: c.isCustomCategory ? '@custom' : c.nom });
+        });
+        PROMOTED[p].forEach((pr) => {
+            const ci = categories.findIndex((c) => c && c.nom === pr.category);
+            if (ci === -1) return;
+            const si = (categories[ci].subcategories || []).findIndex((s) => s.nom === pr.sub);
+            if (si === -1) return;
+            entries.push({ kind: 'sub', ci, path: [si], label: pr.label, key: pr.head });
+        });
+        const rank = (e) => {
+            const i = head.indexOf(e.key);
+            return i === -1 ? head.length : i;
+        };
+        return entries
+            .map((e, i) => ({ e, i }))
+            .sort((a, b) => (rank(a.e) - rank(b.e)) || (a.i - b.i))
+            .map((x) => {
+                const out = { kind: x.e.kind, ci: x.e.ci };
+                if (x.e.kind === 'sub') { out.path = x.e.path; out.label = x.e.label; }
+                return out;
+            });
+    }
+
+    return { PROFILES, DEFAULT_PROFILE, normalize, layout, categoryOrder, displayName, homeEntries };
+});

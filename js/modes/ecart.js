@@ -71,6 +71,7 @@ function renderEcartQuestion() {
     document.getElementById('ecart-hud-count').innerText = `${ecartIndex + 1} / ${ecartQuestions.length}`;
     const pct = Math.round(ecartIndex / ecartQuestions.length * 100);
     document.getElementById('ecart-progress-fill').style.width = pct + '%';
+    animateQuestionIn('screen-ecart');
     updateEcartHUD();
 }
 
@@ -122,6 +123,8 @@ function ecartSubmit() {
     const q = ecartQuestions[ecartIndex];
     const guessedGap = parseInt(ecartInput, 10);
     const isPerfect = guessedGap === q.gap;
+    // Mode Classe : chaque proposition part au journal (js/classroom.js), le serveur rejoue la manche.
+    if (typeof classOnEcartGuess === 'function') classOnEcartGuess(ecartIndex, guessedGap);
     const badge = document.getElementById('ecart-answer-badge');
 
     if (isPerfect) {

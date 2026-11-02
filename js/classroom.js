@@ -10,13 +10,18 @@
 //
 // Deux rôles sur le même écran (#screen-class), des panneaux qui se relaient :
 //   enseignant : réglage → salon (code, élèves) → séance en direct → bilan
-//   élève      : rejoindre → salon → (la frise, mode 'class') → attente du classement → bilan
+//   élève      : rejoindre → salon → (les modes choisis, l'un après l'autre) → attente du classement → bilan
+//
+// Les modes (js/classModes.js) : frise, fil du temps, écart, avant / après. La frise passe par le moteur de jeu
+// (mode 'class') ; les autres réutilisent leurs écrans habituels, avec des questions construites sans hasard à
+// partir du paquet, pour que toute la classe ait les mêmes.
 
 const CLASS_POLL_MS = 2500;
 const CLASS_SIZES = [10, 15, 20];
 
 let classState = null;   // null hors Mode Classe
-let classRoundLog = [];  // journal cumulatif des placements de l'élève (voir checkPlacement)
+let classRoundLog = [];  // journal cumulatif des placements de la frise (voir checkPlacement)
+let classLogs = {};      // les journaux de tous les modes : { frise: classRoundLog, fil: [...], ... }
 let classEventIndex = null;
 
 // --- Aides -------------------------------------------------------------------
@@ -74,11 +79,13 @@ function openClassSetup() {
         return;
     }
     classLeave(true);
-    classState = { role: 'teacher', size: Math.min(15, pool.length), eventIds: null, code: null, status: 'setup', timer: null };
+    classState = { role: 'teacher', size: Math.min(15, pool.length), eventIds: null, code: null, status: 'setup', timer: null, modeSel: ['frise'] };
     const theme = getCurrentTheme();
     document.getElementById('class-title').innerText = t('classroom.title');
     document.getElementById('class-subtitle').innerText = t('classroom.setup_subtitle', { theme: theme ? theme.nom : '' });
     classRenderSizes(pool.length);
+    document.getElementById('class-shuffle-input').checked = false;
+    classRenderModes();
     // Un enseignant qui a une équipe peut y verser les bonnes réponses de la séance.
     const team = typeof teamLoad === 'function' ? teamLoad() : null;
     const linkable = !!team && team.role === 'teacher';
@@ -107,6 +114,38 @@ function classRenderSizes(poolSize) {
     });
 }
 
+// La liste des modes, un par ligne : case à cocher, nom, puis explication en plus clair. Il en reste toujours un.
+function classRenderModes() {
+    const list = document.getElementById('class-modes-list');
+    list.innerHTML = '';
+    const only = classState.modeSel.length === 1 ? classState.modeSel[0] : null;
+    ClassModes.MODE_IDS.forEach(id => {
+        const li = document.createElement('li');
+        const label = document.createElement('label');
+        label.className = 'class-mode-row';
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.checked = classState.modeSel.includes(id);
+        box.disabled = id === only; // on ne décoche pas le dernier mode
+        box.onchange = () => {
+            classState.modeSel = ClassModes.MODE_IDS.filter(m => (m === id ? box.checked : classState.modeSel.includes(m)));
+            classRenderModes();
+        };
+        const text = document.createElement('span');
+        text.className = 'class-mode-text';
+        const name = document.createElement('b');
+        name.textContent = t('classroom.mode_' + id);
+        const desc = document.createElement('small');
+        desc.textContent = t('classroom.mode_' + id + '_desc');
+        text.append(name, desc);
+        label.append(box, text);
+        li.appendChild(label);
+        list.appendChild(li);
+    });
+    // L'ordre aléatoire n'a de sens qu'avec au moins deux modes.
+    document.getElementById('class-shuffle-input').disabled = classState.modeSel.length < 2;
+}
+
 function classCreate() {
     if (!classApiReady()) return;
     // Le paquet : n cartes tirées dans le thème, de dates distinctes (une égalité n'aurait pas de bonne réponse
@@ -122,6 +161,9 @@ function classCreate() {
     }
     if (deck.length < 6) { classSetError('class-setup-error', t('classroom.not_enough')); return; }
     const theme = getCurrentTheme();
+    // L'ordre des modes : celui de la liste (la frise d'abord), ou mélangé si l'enseignant l'a demandé.
+    const shuffle = document.getElementById('class-shuffle-input').checked && classState.modeSel.length > 1;
+    const modes = shuffle ? shuffleArray(classState.modeSel.slice()) : classState.modeSel.slice();
     const btn = document.getElementById('class-create-btn');
     btn.disabled = true;
     HistoriAxeAPI.classroom('create', {
@@ -130,12 +172,14 @@ function classCreate() {
         lang: i18n.currentLang,
         themeName: theme ? theme.nom : t('classroom.title'),
         eventIds: deck.map(e => e.id),
+        modes,
         teamCode: classTeamCodeToLink()
     }).then(res => {
         btn.disabled = false;
         if (!res.ok) { classSetError('class-setup-error', res.status === 400 && res.error ? res.error : t('classroom.error')); return; }
         classState.code = res.data.code;
         classState.eventIds = deck.map(e => e.id);
+        classState.modes = modes;
         classState.themeName = theme ? theme.nom : '';
         classState.status = 'lobby';
         classRenderLobby({ players: [], total: deck.length - 1 });
@@ -195,6 +239,7 @@ function classJoin() {
         if (typeof pseudoSave === 'function') pseudoSave(name);
         classState.code = code.toUpperCase().replace(/[\s-]+/g, '');
         classState.eventIds = res.data.eventIds;
+        classState.modes = ClassModes.sanitizeModes(res.data.modes);
         classState.themeName = res.data.themeName;
         classState.status = res.data.status;
         // Un paquet dont un événement manque à CE pack n'est pas jouable : mieux vaut le dire que bloquer en cours de route.
@@ -218,29 +263,177 @@ function classBeginPlay() {
     classState.playing = true;
     classStopPolling();
     classRoundLog = [];
-    startActualGame('class');
+    classLogs = { frise: classRoundLog };
+    classState.modeIdx = -1;
+    classNextMode();
 }
 
-// Envoie le journal cumulatif ; la réponse porte le rang, pour le suivre pendant la manche.
+// L'élève est en train de jouer un des modes de la séance (et n'a pas fini).
+function classRunning() {
+    return !!classState && classState.role === 'student' && !!classState.playing && !classState.finished;
+}
+
+// Le mode suivant de la séance : on prévient l'élève (sauf au tout début) et on le lance.
+function classNextMode() {
+    classState.modeIdx++;
+    // Un mode qui ne peut bâtir aucune manche sur ce paquet (« L'intrus » sur trop peu de cartes) est passé.
+    const cards = classDeckEvents();
+    while (classState.modeIdx < classState.modes.length && !ClassModes.roundsFor(classState.modes[classState.modeIdx], cards)) classState.modeIdx++;
+    if (classState.modeIdx >= classState.modes.length) { classFinishPlay(); return; }
+    const mode = classState.modes[classState.modeIdx];
+    classState.activeMode = mode;
+    if (classState.modeIdx > 0) showToast(t('classroom.next_mode', { mode: t('classroom.mode_' + mode) }), 2800);
+    classStartMode(mode);
+}
+
+// Lance un mode sur le paquet de la séance. Pas d'élimination (vies infinies) : le serveur rejoue le journal.
+function classStartMode(mode) {
+    if (mode === 'frise') { startActualGame('class'); return; }
+    resetPlacementAnimationState();
+    resetSessionHistory();
+    const cards = classDeckEvents();
+    const byId = new Map(cards.map(e => [e.id, e]));
+    const get = id => byId.get(id);
+    const rounds = ClassModes.plan(mode, cards);
+    lives = Infinity;
+    score = 0;
+    comboMultiplier = 1.0;
+    const dates = cards.map(e => e.date);
+    currentGameSpan = Math.max(1, Math.max(...dates) - Math.min(...dates));
+    classLogs[mode] = [];
+    // Les aides propres à la partie libre (indice du fil, 50/50 du quiz) n'existent pas en classe.
+    ['screen-fil', 'screen-quiz'].forEach(id => {
+        const screen = document.getElementById(id);
+        if (screen) screen.classList.toggle('is-class', (id === 'screen-fil' && mode === 'fil') || (id === 'screen-quiz' && mode === 'quiz'));
+    });
+    if (mode === 'fil') {
+        currentMode = 'fil';
+        filEvents = cards.slice(1);
+        filIndex = 0;
+        showScreen('screen-fil');
+        renderFilQuestion();
+    } else if (mode === 'ecart') {
+        currentMode = 'ecart';
+        ecartQuestions = [];
+        for (let r = 0; r < rounds.length; r++) {
+            const eventA = cards[2 * r];
+            const eventB = cards[2 * r + 1];
+            ecartQuestions.push({ eventA, eventB, gap: Math.abs(eventA.date - eventB.date) });
+        }
+        ecartIndex = 0;
+        showScreen('screen-ecart');
+        renderEcartQuestion();
+    } else if (mode === 'avap') {
+        currentMode = 'avantapres';
+        avapQuestions = rounds.map(q => {
+            const left = get(q.leftId);
+            const right = get(q.rightId);
+            return { left, right, correctEvt: left.date < right.date ? left : right };
+        });
+        avapIndex = 0;
+        showScreen('screen-avant-apres');
+        renderAvapQuestion();
+    } else if (mode === 'quiz') {
+        currentMode = 'quiz';
+        quizQuestions = rounds.map(q => ({ type: q.type, correct: get(q.correctId), distractorEvents: q.distractorIds.map(get) }));
+        quizIndex = 0;
+        quizFiftyLeft = 0;
+        document.getElementById('quiz-fifty-count').innerText = '(0)';
+        showScreen('screen-quiz');
+        renderQuizQuestion();
+    } else if (mode === 'ordre') {
+        currentMode = 'ordre';
+        ordreRounds = rounds.map(q => ({ cards: q.cardIds.map(get), solution: q.solution }));
+        ordreIndex = 0;
+        ordreAttempt = [];
+        currentRoundSize = ordreRounds.length;
+        currentGameSpan = 1;
+        showScreen('screen-ordre');
+        renderOrdreRound();
+    } else if (mode === 'curseur') {
+        currentMode = 'curseur';
+        curseurRounds = rounds.map(q => ({ event: get(q.eventId), min: q.min, max: q.max, tolerance: q.tolerance }));
+        curseurIndex = 0;
+        currentRoundSize = curseurRounds.length;
+        currentGameSpan = Math.max(1, curseurRounds[0].tolerance * 3);
+        const range = document.getElementById('curseur-range');
+        range.oninput = () => { document.getElementById('curseur-value').innerText = formatYear(Number(range.value)); };
+        showScreen('screen-curseur');
+        renderCurseurRound();
+    } else if (mode === 'blitz') {
+        // Sans chronomètre en classe : une série fixe d'énoncés « vrai ou faux », la même pour tous.
+        currentMode = 'blitz';
+        blitzPool = cards;
+        blitzQueue = rounds.map(q => ({ left: get(q.leftId), right: get(q.rightId), answer: q.answer, pairKey: '' }));
+        blitzCurrent = null;
+        blitzRight = 0;
+        blitzWrong = 0;
+        currentRoundSize = 0;
+        currentGameSpan = 1;
+        blitzDeadline = Date.now() + 24 * 3600 * 1000;
+        stopBlitzClock();
+        document.getElementById('blitz-clock').innerText = '';
+        document.getElementById('blitz-progress-fill').style.width = '100%';
+        showScreen('screen-blitz');
+        nextBlitzQuestion();
+    } else if (mode === 'intrus') {
+        currentMode = 'intrus';
+        intrusQuestions = rounds.map(q => ({
+            kind: q.kind, axis: q.axis, options: q.optionIds.map(get), intruderId: q.intruderId,
+            groupIds: q.optionIds.filter(id => id !== q.intruderId)
+        }));
+        intrusIndex = 0;
+        currentRoundSize = intrusQuestions.length;
+        currentGameSpan = 1;
+        showScreen('screen-intrus');
+        renderIntrusQuestion();
+    }
+}
+
+// Une manche (ou une proposition) de plus dans le journal du mode en cours : renvoyé au serveur aussitôt.
+function classOnRound(mode, index, entry) {
+    if (!classRunning() || classState.activeMode !== mode) return;
+    classLogs[mode][index] = entry;
+    classSubmitProgress();
+}
+
+// « Trouve l'écart » : chaque proposition compte, jusqu'à la bonne ou aux cinq essais.
+function classOnEcartGuess(index, value) {
+    if (!classRunning() || classState.activeMode !== 'ecart') return;
+    const entry = classLogs.ecart[index] || (classLogs.ecart[index] = { guesses: [] });
+    entry.guesses.push(value);
+    classSubmitProgress();
+}
+
+// Envoie les journaux cumulatifs ; le serveur les rejoue.
 function classSubmitProgress() {
     if (!classState || typeof HistoriAxeAPI === 'undefined') return;
     HistoriAxeAPI.classroom('submit', {
-        code: classState.code, deviceId: getOrCreateDeviceId(), rounds: classRoundLog
+        code: classState.code, deviceId: getOrCreateDeviceId(), logs: classLogs
     });
 }
 
 // Appelée par endGame() : la manche de l'élève est finie. true = prise en charge (endGame s'arrête là).
 function classOnGameEnd() {
-    if (!classState || classState.role !== 'student' || currentMode !== 'class') return false;
-    classState.finished = true;
+    if (!classRunning()) return false;
     classSubmitProgress();
     triggerHaptic('success');
+    classNextMode(); // encore un mode à jouer, ou la fin de la manche de l'élève
+    return true;
+}
+
+// Tous les modes sont joués : l'élève attend le classement.
+function classFinishPlay() {
+    classState.finished = true;
+    ['screen-fil', 'screen-quiz'].forEach(id => {
+        const screen = document.getElementById(id);
+        if (screen) screen.classList.remove('is-class');
+    });
     document.getElementById('class-title').innerText = classState.themeName;
     classShowPanel('live');
     showScreen('screen-class', 'forward');
-    classRenderBoard({ status: 'running', players: [], total: classState.eventIds.length - 1, me: null });
+    classRenderBoard({ status: 'running', players: [], total: ClassModes.totalRounds(classState.modes, classDeckEvents()), me: null });
     classStartPolling();
-    return true;
 }
 
 // --- Les deux rôles : interrogation et rendu ------------------------------------
@@ -273,6 +466,50 @@ function classApplyState(state) {
     if (state.status === 'ended') classStopPolling();
 }
 
+// --- Lien et QR code (enseignant) ------------------------------------------------
+// Le lien pointe vers le site web, y compris depuis l'app native (dont l'adresse n'est pas http).
+const CLASS_WEB_ORIGIN = 'https://histori-axe.vercel.app';
+
+function classRenderShare(code) {
+    const block = document.getElementById('class-share-block');
+    block.classList.toggle('hidden', !code);
+    if (!code || block.dataset.code === code) return; // le salon se redessine toutes les 2,5 s
+    block.dataset.code = code;
+    const origin = /^https?:$/.test(location.protocol) ? location.origin : CLASS_WEB_ORIGIN;
+    const link = ClassLink.joinLink(origin, code);
+    const qr = qrcode(0, 'M');
+    qr.addData(link);
+    qr.make();
+    // Le SVG ne contient que la matrice du QR code : rien de saisi par un élève n'y entre.
+    document.getElementById('class-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    document.getElementById('class-link').value = link;
+}
+
+function classCopyLink() {
+    const input = document.getElementById('class-link');
+    const btn = document.getElementById('class-copy-btn');
+    const done = () => {
+        btn.innerText = t('classroom.link_copied');
+        setTimeout(() => { btn.innerText = t('classroom.copy_link'); }, 2000);
+    };
+    input.select();
+    const copied = navigator.clipboard && window.isSecureContext
+        ? navigator.clipboard.writeText(input.value).then(() => true, () => document.execCommand('copy'))
+        : Promise.resolve(document.execCommand('copy'));
+    copied.then(ok => { if (ok) done(); });
+}
+
+// --- Élève : arrivée par le lien ou le QR code ---------------------------------
+// Le salon s'ouvre avec le code déjà saisi ; le paramètre est retiré de l'adresse pour qu'un rechargement
+// ne rouvre pas le salon sans raison.
+function classOpenFromLink() {
+    const code = ClassLink.codeFromSearch(location.search);
+    if (!code) return;
+    history.replaceState(null, '', location.pathname);
+    openClassJoin();
+    document.getElementById('class-code-input').value = code;
+}
+
 function classRenderLobby(state) {
     const teacher = classState.role === 'teacher';
     const code = classState.code || '';
@@ -280,6 +517,7 @@ function classRenderLobby(state) {
     codeEl.innerText = code; // l'espacement des lettres est du CSS : une seule ligne, même sur un petit écran
     codeEl.setAttribute('aria-label', t('classroom.code_aria', { code: code.split('').join(' ') }));
     document.getElementById('class-code-block').classList.toggle('hidden', !teacher);
+    classRenderShare(teacher ? code : '');
     document.getElementById('class-lobby-hint').innerText = teacher ? t('classroom.lobby_teacher') : t('classroom.lobby_student');
     document.getElementById('class-start-btn').classList.toggle('hidden', !teacher);
     const list = document.getElementById('class-lobby-players');
@@ -316,19 +554,86 @@ function classRenderBoard(state) {
         const li = document.createElement('li');
         const mine = !teacher && state.me && p.rank === state.me.rank;
         li.className = 'class-row' + (mine ? ' is-me' : '') + (p.finished ? ' is-done' : '');
-        li.innerHTML = '<span class="class-rank"></span><span class="class-name"></span><span class="class-progress"><span class="class-progress-fill"></span></span><span class="class-score"></span>';
+        li.innerHTML = '<span class="class-rank"></span><span class="class-name"></span><span class="class-progress"><span class="class-progress-fill"></span><span class="class-progress-bad"></span></span><span class="class-score"></span>';
         li.querySelector('.class-rank').innerText = '#' + p.rank;
         li.querySelector('.class-name').textContent = p.name;
-        li.querySelector('.class-progress-fill').style.width = Math.round(Math.min(1, p.answered / total) * 100) + '%';
+        // Vert : les cartes bien placées ; rouge : la part de fautes.
+        const good = Math.min(1, (p.correct || 0) / total);
+        const bad = Math.min(1 - good, Math.max(0, (p.answered - (p.correct || 0)) / total));
+        li.querySelector('.class-progress-fill').style.width = (good * 100).toFixed(1) + '%';
+        li.querySelector('.class-progress-bad').style.width = (bad * 100).toFixed(1) + '%';
         li.querySelector('.class-progress').setAttribute('aria-label', t('classroom.progress_aria', { done: p.answered, total }));
         li.querySelector('.class-score').innerText = String(p.score);
         board.appendChild(li);
     });
 
+    classRenderMeter(state);
+    classRenderPodium(state);
+
     const recapBox = document.getElementById('class-recap');
     const recap = state.recap || [];
     recapBox.classList.toggle('hidden', !recap.length || (!teacher && !ended));
     if (recap.length) classRenderRecap(recap);
+}
+
+// La grande barre du haut : le vert avance depuis la gauche avec les bonnes réponses de toute la classe, le rouge
+// depuis la droite avec les fautes ; au centre, le taux de réussite.
+function classRenderMeter(state) {
+    const box = document.getElementById('class-meter');
+    const totals = state.totals;
+    const show = !!totals && state.status !== 'lobby' && (totals.correct + totals.wrong) > 0;
+    box.classList.toggle('hidden', !show);
+    if (!show) return;
+    const slots = Math.max(1, (state.playerCount || (state.players || []).length || 1) * (state.total || 1));
+    const good = Math.min(1, totals.correct / slots);
+    const bad = Math.min(1 - good, totals.wrong / slots);
+    box.querySelector('.class-meter-good').style.width = (good * 100).toFixed(1) + '%';
+    box.querySelector('.class-meter-bad').style.width = (bad * 100).toFixed(1) + '%';
+    const pct = Math.round(100 * totals.correct / (totals.correct + totals.wrong));
+    box.querySelector('.class-meter-pct b').innerText = pct + ' %';
+    box.setAttribute('aria-label', t('classroom.meter_aria', { right: totals.correct, wrong: totals.wrong, pct }));
+}
+
+// Le podium de fin de séance : les trois premiers, 2e – 1er – 3e, dont les marches montent l'une après l'autre.
+// Il ne se joue qu'une fois par séance, à l'instant où elle se termine.
+function classRenderPodium(state) {
+    const box = document.getElementById('class-podium');
+    const top = (state.players || []).slice(0, 3);
+    const show = state.status === 'ended' && top.length > 0;
+    box.classList.toggle('hidden', !show);
+    if (!show) { box.innerHTML = ''; return; }
+    if (box.dataset.code === classState.code && box.childElementCount) return;
+    box.dataset.code = classState.code;
+    box.innerHTML = '';
+    const title = document.createElement('h3');
+    title.className = 'class-podium-title';
+    title.innerText = t('classroom.podium_title');
+    const stage = document.createElement('div');
+    stage.className = 'class-podium-stage';
+    // Ordre visuel : 2e à gauche, 1er au centre, 3e à droite.
+    [1, 0, 2].forEach(i => {
+        const p = top[i];
+        if (!p) return;
+        const place = document.createElement('div');
+        place.className = 'class-podium-place place-' + (i + 1);
+        place.style.setProperty('--delay', (i === 2 ? 0.2 : i === 1 ? 0.8 : 1.5) + 's');
+        const name = document.createElement('span');
+        name.className = 'class-podium-name';
+        name.textContent = p.name;
+        const step = document.createElement('div');
+        step.className = 'class-podium-step';
+        const medal = document.createElement('span');
+        medal.className = 'class-podium-medal';
+        medal.innerText = ['🥇', '🥈', '🥉'][i];
+        const score = document.createElement('span');
+        score.className = 'class-podium-score';
+        score.innerText = t('classroom.podium_pts', { score: p.score });
+        step.append(medal, score);
+        place.append(name, step);
+        stage.appendChild(place);
+    });
+    box.append(title, stage);
+    if (typeof triggerConfetti === 'function') setTimeout(() => triggerConfetti(3000), 1700);
 }
 
 function classMyStatus(state) {
@@ -354,10 +659,14 @@ function classRenderRecap(recap) {
         return;
     }
     hardest.forEach(r => {
-        const evt = index.get(r.eventId);
         const li = document.createElement('li');
         li.innerHTML = '<span class="class-recap-title"></span><span class="class-recap-miss"></span>';
-        li.querySelector('.class-recap-title').textContent = evt ? `${evt.titre} (${formatYear(evt.date)})` : r.eventId;
+        const events = (r.ids || []).map(id => index.get(id));
+        let title;
+        if (events.length === 1) title = events[0] ? events[0].titre + ' (' + formatYear(events[0].date) + ')' : r.ids[0];
+        else title = events.map((e, i) => e ? e.titre : r.ids[i]).join(r.mode === 'ordre' ? ' · ' : ' ↔ ');
+        const tag = classState.modes && classState.modes.length > 1 && r.mode ? '[' + t('classroom.mode_' + r.mode) + '] ' : '';
+        li.querySelector('.class-recap-title').textContent = tag + title;
         li.querySelector('.class-recap-miss').innerText = t('classroom.recap_miss', { pct: Math.round(100 * r.wrong / r.answered), wrong: r.wrong, answered: r.answered });
         list.appendChild(li);
     });
@@ -371,6 +680,11 @@ function classLeave(quiet) {
     const teacher = !!classState && classState.role === 'teacher';
     classState = null;
     classRoundLog = [];
+    classLogs = {};
+    ['screen-fil', 'screen-quiz'].forEach(id => {
+        const screen = document.getElementById(id);
+        if (screen) screen.classList.remove('is-class');
+    });
     if (quiet === true) return;
     if (wasPlaying || currentMode === 'class') { resetPlacementAnimationState(); stopTimer(); }
     // L'enseignant revient à l'écran des modes d'où il est parti, l'élève aux catégories.

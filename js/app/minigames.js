@@ -5,7 +5,7 @@
 // depuis la salle de jeux (`screen-arcade`) et lui rendent la main ; les siècles romains sont aussi proposés dans la fiche du niveau 5
 // du Monde 0. En décembre, la case du jour s'affiche sur l'écran des catégories (`adventHomeCard`, appelée par js/app/path.js).
 
-const ADVENT_KEY = 'historiaxe_advent_v1';
+// ADVENT_KEY (clé de la progression, synchronisée) est défini dans js/storage.js.
 
 // =====================================================================================================
 // === SIÈCLES EN CHIFFRES ROMAINS ===
@@ -162,7 +162,7 @@ function romanFinish() {
 // =====================================================================================================
 // === CALENDRIER DE L'AVENT HISTORIQUE ===
 // =====================================================================================================
-let adventReturn = 'screen-arcade';
+let adventReturn = 'screen-fetes';
 let adventSelected = null;
 
 // La date d'aujourd'hui : une fonction à part, que les tests remplacent pour jouer « un 12 décembre ».
@@ -184,19 +184,49 @@ function adventYear() {
     return adventNow().getFullYear();
 }
 
-// L'état d'une case : 'locked', 'right', 'wrong' ou 'open' (pas encore ouverte).
+// L'état d'une case : 'right' ou 'wrong' (déjà ouverte), 'open' (c'est son jour, pas encore ouverte), 'missed' (son jour est passé sans
+// l'avoir ouverte : fermée pour toujours) ou 'locked' (son jour n'est pas venu).
 function adventState(day) {
-    if (!MiniGamesCore.adventOpen(day, adventNow())) return 'locked';
-    const days = adventProgress()[String(adventYear())] || {};
-    if (days[day] === undefined) return 'open';
-    return days[day] ? 'right' : 'wrong';
+    const progress = adventProgress();
+    const days = progress[String(adventYear())] || {};
+    if (days[day] !== undefined) return days[day] ? 'right' : 'wrong';
+    if (MiniGamesCore.adventOpen(day, adventNow())) return 'open';
+    return MiniGamesCore.adventMissed(day, adventNow(), progress, adventYear()) ? 'missed' : 'locked';
+}
+
+// Les costumes offerts (Père Noël, fêtard) à qui a ouvert toutes les cases requises : renvoie les cadeaux qu'on vient de recevoir.
+function adventClaimGifts() {
+    if (typeof rewardsState !== 'function' || typeof rewardsCommit !== 'function') return [];
+    let state = rewardsState();
+    const won = [];
+    MiniGamesCore.adventGifts(adventProgress(), adventYear(), adventNow()).forEach(gift => {
+        if (!gift.earned) return;
+        const res = RewardsCore.grant(state, gift.costume);
+        if (res.ok) { state = res.state; won.push(gift); }
+    });
+    if (won.length) rewardsCommit(state);
+    return won;
+}
+
+function adventCelebrate(won) {
+    if (!won.length) return;
+    const names = won.map(g => g.icon + ' ' + t('rewards.costumes.' + g.id)).join(' · ');
+    if (typeof playVictorySound === 'function') playVictorySound();
+    if (typeof triggerConfetti === 'function') triggerConfetti(2200);
+    if (typeof showToast === 'function') showToast(t('advent.gift_won', { name: names }), 4500);
 }
 
 function openAdvent(fromScreen, day) {
-    adventReturn = fromScreen || 'screen-arcade';
+    // Le calendrier n'ouvre ses portes qu'en décembre.
+    if (MiniGamesCore.adventToday(adventNow()) === null) {
+        if (typeof showToast === 'function') showToast(t('advent.not_yet'), 3200);
+        return;
+    }
+    adventReturn = fromScreen || 'screen-fetes';
     adventSelected = null;
     showScreen('screen-advent', 'forward');
     adventRender();
+    adventCelebrate(adventClaimGifts());
     if (day) adventOpenCase(day);
 }
 
@@ -204,10 +234,26 @@ function adventBack() {
     gamesBackTo(adventReturn);
 }
 
+// Où en sont les deux cadeaux : « Père Noël 12 / 25 », « gagné ! », ou « manqué cette année ».
+function adventRenderGifts() {
+    const box = document.getElementById('advent-gifts');
+    if (!box) return;
+    box.replaceChildren();
+    MiniGamesCore.adventGifts(adventProgress(), adventYear(), adventNow()).forEach(gift => {
+        const line = document.createElement('p');
+        line.className = 'advent-gift' + (gift.earned ? ' is-earned' : gift.lost ? ' is-lost' : '');
+        line.dataset.gift = gift.id;
+        const params = { icon: gift.icon, name: t('rewards.costumes.' + gift.id), done: gift.done, total: gift.through };
+        line.textContent = t(gift.earned ? 'advent.gift_earned' : gift.lost ? 'advent.gift_lost' : 'advent.gift_progress', params);
+        box.appendChild(line);
+    });
+}
+
 function adventRender() {
     const counts = MiniGamesCore.adventCounts(adventProgress(), adventYear());
     document.getElementById('advent-status').textContent = t('advent.status', counts);
-    document.getElementById('advent-rule').textContent = t(MiniGamesCore.adventToday(adventNow()) === null ? 'advent.rule_practice' : 'advent.rule_december');
+    document.getElementById('advent-rule').textContent = t('advent.rule_december');
+    adventRenderGifts();
     const grid = document.getElementById('advent-grid');
     grid.innerHTML = '';
     for (let day = 1; day <= MiniGamesCore.ADVENT_DAYS; day++) {
@@ -216,8 +262,9 @@ function adventRender() {
         btn.type = 'button';
         btn.className = 'advent-day is-' + state + (day === adventSelected ? ' is-selected' : '');
         btn.dataset.day = String(day);
-        btn.textContent = state === 'locked' ? '🔒' : state === 'right' ? '✓' : state === 'wrong' ? '✗' : String(day);
-        btn.setAttribute('aria-label', t(state === 'locked' ? 'advent.day_locked' : state === 'right' ? 'advent.day_done' : state === 'wrong' ? 'advent.day_missed' : 'advent.day_aria', { day }));
+        btn.textContent = state === 'locked' ? '🔒' : state === 'missed' ? '—' : state === 'right' ? '✓' : state === 'wrong' ? '✗' : String(day);
+        const ariaKey = { locked: 'advent.day_locked', missed: 'advent.day_closed', right: 'advent.day_done', wrong: 'advent.day_missed', open: 'advent.day_aria' }[state];
+        btn.setAttribute('aria-label', t(ariaKey, { day }));
         if (state === 'right' || state === 'wrong') {
             const num = document.createElement('small');
             num.textContent = String(day);
@@ -242,8 +289,8 @@ function adventOpenCase(day) {
     const feedback = document.getElementById('advent-feedback');
     options.innerHTML = '';
     feedback.classList.add('hidden');
-    if (state === 'locked') {
-        question.textContent = t('advent.locked', { day });
+    if (state === 'locked' || state === 'missed') {
+        question.textContent = t(state === 'locked' ? 'advent.locked' : 'advent.missed', { day });
         return;
     }
     question.textContent = t('advent.question', { title: item.title });
@@ -287,6 +334,8 @@ function adventAnswer(day, year) {
         else if (y === year) btn.classList.add('wrong');
     });
     adventShowAnswer(item, right, false);
+    adventRenderGifts();
+    adventCelebrate(adventClaimGifts());
     // La grille et le compteur suivent ; la case reste ouverte sur sa réponse.
     const counts = MiniGamesCore.adventCounts(adventProgress(), adventYear());
     document.getElementById('advent-status').textContent = t('advent.status', counts);
@@ -332,4 +381,74 @@ function adventHomeCard() {
     card.appendChild(text);
     card.onclick = () => openAdvent('screen-categories', day);
     return card;
+}
+
+// =====================================================================================================
+// === QUIZ DES FÊTES : L'ÉCRAN QUI RÉUNIT LES JEUX DE FÊTE (POISSON D'AVRIL, HALLOWEEN, AVENT) ===
+// =====================================================================================================
+// Un mini-jeu de la salle de jeux, qui ne se joue pas lui-même : il propose les jeux de fête, chacun à ouvrir son jour (du 21 janvier au 6 mars, le 1er avril, le
+// 31 octobre, en décembre). Ils sont classés de la fête la plus proche à la plus lointaine, avec « Prochaine fête : … dans N jours » en tête ; leur
+// carte se grise hors de leur jour. Les jeux reviennent ici (`gamesBackTo('screen-fetes')`).
+let fetesReturn = 'screen-arcade';
+
+// La date d'aujourd'hui pour le classement des fêtes : une fonction à part, que les tests remplacent.
+function fetesNow() {
+    return new Date();
+}
+
+// « Prochaine fête : Halloween, dans 12 jours » (ou « demain », « Aujourd'hui : … », « En ce moment : … » pour une fête ouverte plusieurs jours).
+function fetesNextText() {
+    const next = MiniGamesCore.fetesOrder(fetesNow())[0];
+    const name = t('fetes.name_' + next.id);
+    if (next.days === 0) return t(next.window ? 'fetes.now' : 'fetes.today', { name });
+    return t(next.days === 1 ? 'fetes.next_tomorrow' : 'fetes.next', { name, days: next.days });
+}
+
+// La carte de la salle de jeux : où en est la prochaine fête ?
+function fetesRenderEntry() {
+    const el = document.getElementById('arcade-best-fetes');
+    if (el) el.textContent = fetesNextText();
+}
+
+function openFetes(fromScreen) {
+    fetesReturn = fromScreen || 'screen-arcade';
+    showScreen('screen-fetes', 'forward');
+    renderFetes();
+}
+
+function fetesBack() {
+    gamesBackTo(fetesReturn);
+}
+
+function fetesCardState(id, closed, best) {
+    const card = document.getElementById('arcade-card-' + id);
+    if (card) { card.classList.toggle('is-closed', closed); card.setAttribute('aria-disabled', closed ? 'true' : 'false'); }
+    document.getElementById('arcade-best-' + id).textContent = best;
+}
+
+function renderFetes() {
+    document.getElementById('fetes-next').textContent = fetesNextText();
+    // Nouvel An chinois : fermé hors du 21 janvier au 6 mars ; ouvert, le meilleur score.
+    const chinese = chinesenewyearProgress();
+    fetesCardState('chinesenewyear', !chinesenewyearIsOpen(), !chinesenewyearIsOpen() ? t('chinesenewyear.closed')
+        : chinese.plays > 0 ? t('chinesenewyear.best', { best: chinese.best, total: MiniGamesCore.CNY_TOTAL }) : t('arcade.no_best'));
+    // Poisson d'avril : fermé sauf le 1er avril ; ouvert, le meilleur score.
+    const april = aprilfoolProgress();
+    fetesCardState('aprilfool', !aprilfoolIsOpen(), !aprilfoolIsOpen() ? t('aprilfool.closed')
+        : april.plays > 0 ? t('aprilfool.best', { best: april.best, total: MiniGamesCore.APRILFOOL_TOTAL }) : t('arcade.no_best'));
+    // Halloween : fermé sauf le 31 octobre ; ouvert, le meilleur score.
+    const halloween = halloweenProgress();
+    fetesCardState('halloween', !halloweenIsOpen(), !halloweenIsOpen() ? t('halloween.closed')
+        : halloween.plays > 0 ? t('halloween.best', { best: halloween.best, total: MiniGamesCore.HALLOWEEN_TOTAL }) : t('arcade.no_best'));
+    // L'Avent : fermé hors décembre ; en décembre, les cases ouvertes cette année (une seule fois par case, pas de score).
+    const adventClosed = MiniGamesCore.adventToday(adventNow()) === null;
+    const advent = MiniGamesCore.adventCounts(adventProgress(), adventYear());
+    fetesCardState('advent', adventClosed, adventClosed ? t('arcade.advent_closed') : advent.opened > 0
+        ? t('arcade.advent_progress', { opened: advent.opened, total: MiniGamesCore.ADVENT_DAYS, right: advent.right }) : t('arcade.no_best'));
+    // Les cartes, de la fête la plus proche à la plus lointaine.
+    const menu = document.getElementById('fetes-menu');
+    MiniGamesCore.fetesOrder(fetesNow()).forEach(fete => {
+        const card = menu.querySelector('[data-fete="' + fete.id + '"]');
+        if (card) menu.appendChild(card);
+    });
 }

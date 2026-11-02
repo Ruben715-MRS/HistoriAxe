@@ -30,7 +30,7 @@ SOURCES = os.path.join(ROOT, 'scripts', 'prix')
 CATEGORY = 'Culture générale'
 WIKI = 'https://fr.wikipedia.org/wiki/'
 # Ordre des thèmes dans la sous-catégorie (le Prix Nobel est toujours le premier).
-CODES = ['oscars', 'festivals', 'litteraires', 'sciences', 'sport', 'musique']
+CODES = ['oscars', 'festivals', 'litteraires', 'litteraires_en', 'litteraires_es', 'sciences', 'sport', 'musique']
 
 
 def load(name):

@@ -142,9 +142,60 @@ test('données : poids raisonnable', () => {
 
 test('fiche : les lignes affichées', () => {
     const rows = C.factRows(byId.get('FRA'));
-    assert.deepEqual(rows.map(r => r.key), ['capital', 'languages', 'currency', 'population', 'continent']);
+    // six lignes : la fête nationale vient en dernier
+    assert.deepEqual(rows.map(r => r.key), ['capital', 'languages', 'currency', 'population', 'continent', 'national_day']);
     assert.equal(rows[3].value, '68,4 millions d\'habitants');
     assert.equal(rows[3].year, 2024);
+    assert.equal(rows[5].value, '14 juillet : Fête de la Fédération (1790)');
+    assert.equal(C.factRows(byId.get('GBR')).find(r => r.key === 'national_day').value, 'aucune fête nationale officielle');
     // l'Antarctique n'a ni capitale, ni langue, ni population
-    assert.deepEqual(C.factRows(byId.get('ATA')).map(r => r.key), ['continent']);
+    assert.deepEqual(C.factRows(byId.get('ATA')).map(r => r.key), ['continent', 'national_day']);
+});
+
+test('fêtes nationales : chaque pays a sa fête ou « null », et le jour [mois, jour] est cohérent avec le libellé', () => {
+    facts.countries.forEach(c => {
+        assert.ok('fete' in c && 'fete_jour' in c, c.n);
+        assert.ok(c.fete === null || c.fete.length > 5, c.n);
+        if (c.fete_jour) {
+            const [m, j] = c.fete_jour;
+            assert.ok(m >= 1 && m <= 12 && j >= 1 && j <= 31, c.n);
+            assert.ok(c.fete.startsWith(j + ' '), c.n + ' : ' + c.fete);
+        }
+    });
+    assert.equal(facts.countries.filter(c => c.fete).length, 199);
+});
+
+test('régions : le Zimbabwe, la Zambie, le Malawi, le Mozambique et l\'Angola sont en Afrique australe ; l\'Iran est en Asie de l\'Ouest', () => {
+    const sub = name => facts.countries.find(c => c.n === name).sub;
+    ['Zimbabwe', 'Zambie', 'Malawi', 'Mozambique', 'Afrique du Sud', 'Namibie', 'Angola'].forEach(n => assert.equal(sub(n), 'Afrique australe', n));
+    assert.equal(sub('Tanzanie'), "Afrique de l'Est");
+    assert.equal(sub('Iran'), "Asie de l'Ouest");
+    assert.equal(sub('Afghanistan'), 'Asie du Sud');
+});
+
+test('Découvrir › Pays : la fête nationale du jour d\'abord, sinon au hasard, jamais le pays précédent', () => {
+    const seq = (...xs) => { let i = 0; return () => xs[i++ % xs.length]; };
+    // 14 juillet : la France passe avant tout
+    const fr = C.discoverPick(facts.countries, seq(0.3), { month: 7, day: 14 }, { first: true });
+    assert.equal(fr.country.id, 'FRA');
+    assert.equal(fr.festive, true);
+    // plusieurs fêtes le même jour (1er octobre : Chine, Chypre, Nigeria, Palaos, Tuvalu…) : au sort parmi elles
+    const oct = new Set();
+    for (let k = 0; k < 40; k++) {
+        const p = C.discoverPick(facts.countries, Math.random, { month: 10, day: 1 }, { first: true });
+        assert.equal(p.festive, true);
+        assert.deepEqual(p.country.fete_jour, [10, 1]);
+        oct.add(p.country.id);
+    }
+    assert.ok(oct.size > 1, 'le tirage se répartit entre les pays du jour');
+    // un jour sans fête : tirage au hasard, pas marqué festif
+    const none = C.discoverPick(facts.countries, seq(0.5), { month: 10, day: 23 }, { first: true });
+    assert.equal(none.festive, false);
+    // « Un autre pays » ignore la fête du jour et ne repropose jamais le précédent
+    const again = C.discoverPick(facts.countries, seq(0), { month: 7, day: 14 }, { first: false, previousId: 'FRA' });
+    assert.equal(again.festive, false);
+    assert.notEqual(again.country.id, 'FRA');
+    // un seul pays restant : il reste le seul possible
+    const only = C.discoverPick([facts.countries[0]], seq(0), { month: 1, day: 1 }, { first: false, previousId: facts.countries[0].id });
+    assert.equal(only.country.id, facts.countries[0].id);
 });

@@ -191,24 +191,23 @@ function endGame(isWin) {
         saveScoreToLeaderboard('geo:' + scopeSlug, geoYearVariant === 'slider' ? 'chronogeo' : 'carte', score);
     }
 
-    // Enregistrement de la série quotidienne (Défi du jour toujours, ou
-    // toute autre victoire hors Découverte/Entraînement) et de la série
-    // hebdomadaire (Défi hebdomadaire uniquement — cf. trophée
-    // « pilier_hebdomadaire », propre à ce défi et non à l'activité
-    // générale de la semaine, déjà suivie par ailleurs via la ligue XP).
-    if (currentMode === 'daily' || (isWin && currentMode !== 'discovery' && currentMode !== 'training')) {
-        streakRecordToday();
+    // Enregistrement de la série quotidienne : toute partie terminée compte, gagnée ou non, hors Découverte et
+    // Entraînement. La première du jour fait apparaître la carte des 7 jours (js/app/streak-card.js). Série
+    // hebdomadaire (Défi hebdomadaire uniquement — cf. trophée « pilier_hebdomadaire », propre à ce défi et non
+    // à l'activité générale de la semaine, déjà suivie par ailleurs via la ligue XP).
+    if (currentMode !== 'discovery' && currentMode !== 'training') {
+        const streakData = streakRecordToday();
+        if (typeof showStreakCard === 'function') showStreakCard(streakData);
     }
     if (currentMode === 'weekly') {
         weeklyChallengeStreakRecordThisWeek();
     }
 
-    // Notifications locales (voir js/notifications.js) : demande la
-    // permission (no-op si déjà répondue ou déjà accordée) puis
-    // reprogramme les rappels — en particulier le rappel de série, qui
-    // doit maintenant tenir compte de la partie qui vient d'être jouée.
+    // Notifications locales (voir js/notifications.js) : après la première partie, une explication
+    // puis la demande de permission (une seule fois) ; ensuite, reprogrammation des rappels — en
+    // particulier le rappel de série, qui doit tenir compte de la partie qui vient d'être jouée.
     if (currentMode !== 'discovery' && typeof HistoriAxeNotifications !== 'undefined') {
-        HistoriAxeNotifications.enableAndSchedule();
+        HistoriAxeNotifications.askAfterFirstGame();
     }
 
     // Calcul des erreurs de la session
@@ -231,6 +230,9 @@ function endGame(isWin) {
             addRecapLogEntry(awardedXpInfo ? awardedXpInfo.xpAwarded : 0, isWin ? 1 : 0);
         }
     }
+
+    // Historique de la partie (comptes uniquement, voir recordGameHistory ci-dessous).
+    recordGameHistory(isWin, sessionMistakes);
 
     // Pièces d'une partie libre (js/app/rewards.js) : peu, plafonnées par jour, aucune sans enjeu (entraînement…).
     const gameCoins = typeof rewardsOnGameEnd === 'function'
@@ -367,6 +369,63 @@ function endGame(isWin) {
     }
 }
 
+// --- HISTORIQUE DES PARTIES (comptes uniquement) ---
+// Chaque partie terminée est rangée dans la file d'attente locale (storage.js), puis envoyée à
+// api/account.js. Sans compte, rien n'est gardé : l'historique est une fonctionnalité de compte.
+// La Découverte n'a pas de score : elle n'entre pas dans l'historique.
+// Les épreuves d'Expédition et les manches de Mode Classe ont leur propre fin (voir endGame) : elles
+// ne sont pas encore historisées.
+function recordGameHistory(isWin, mistakes) {
+    if (currentMode === 'discovery' || typeof Auth === 'undefined' || !Auth.isSignedIn()) return;
+
+    let themeId = null;
+    let themeName = null;
+    if (currentMode === 'carte') {
+        themeId = 'geo:' + normalizeSearchText(geoScopeLabel || 'monde').replace(/[^a-z0-9]+/g, '-');
+        themeName = geoScopeLabel || null;
+    } else if (!revisionMode && !dailyChallengeMode && !weeklyChallengeMode && !isSimultaneityChallenge()) {
+        const theme = getCurrentTheme();
+        if (theme) { themeId = theme.id; themeName = theme.nom; }
+    }
+
+    const clientId = (typeof crypto !== 'undefined' && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+    const game = {
+        clientId: clientId,
+        mode: currentMode,
+        themeId: themeId,
+        themeName: themeName,
+        lang: settingsLoad().lang || null,
+        score: score,
+        won: !!isWin,
+        rounds: sessionHistory.length,
+        mistakes: mistakes,
+        durationSeconds: totalTimePlayed || 0,
+        playedAt: new Date().toISOString()
+    };
+    historyOutboxSave(historyOutboxWith(historyOutboxLoad(), { owner: Auth.email() || '', game: game }, HISTORY_OUTBOX_MAX));
+    flushGameHistory();
+}
+
+// Envoie les parties en attente du compte connecté, par lots de 50 (la limite de l'API). Une partie
+// retirée de la file n'est jamais renvoyée ; un envoi relancé reste sans effet (client_id unique).
+function flushGameHistory() {
+    if (typeof Auth === 'undefined' || !Auth.isSignedIn() || !HistoriAxeAPI.isConfigured()) return Promise.resolve(false);
+    const owner = Auth.email() || '';
+    const mine = historyOutboxLoad().filter(e => e.owner === owner).slice(0, 50);
+    if (!mine.length) return Promise.resolve(false);
+    return Auth.getAccessToken().then(token => {
+        if (!token) return false;
+        return HistoriAxeAPI.recordGames(token, mine.map(e => e.game)).then(res => {
+            if (!res.ok) return false;
+            historyOutboxSave(historyOutboxWithout(historyOutboxLoad(), mine.map(e => e.game.clientId)));
+            flushGameHistory(); // s'il reste des parties en attente, on envoie le lot suivant
+            return true;
+        });
+    });
+}
+
 // Confirmation intégrée à l'interface (remplace window.confirm, qui peut être
 // bloqué ou silencieusement ignoré dans certains environnements d'affichage)
 function showConfirm(message, onConfirm, options = {}) {
@@ -410,7 +469,7 @@ function quitGame() {
             return;
         }
         // Quitter la manche d'une séance de classe : on sort de la séance (l'enseignant voit l'élève s'arrêter).
-        if (currentMode === 'class' && typeof classLeave === 'function') { classLeave(); return; }
+        if ((currentMode === 'class' || (typeof classRunning === 'function' && classRunning())) && typeof classLeave === 'function') { classLeave(); return; }
         showScreen(screenAfterGame());
     });
 }

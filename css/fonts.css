@@ -42,3 +42,286 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
 }
+
+/* BEGIN writing fonts (généré par scripts/writing/build_fonts.py : ne pas modifier à la main) */
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/armenien.woff2') format('woff2');
+    unicode-range: U+532, U+561-562, U+564-566, U+569-56C, U+56E-570, U+574-576, U+578, U+57A, U+57D-582, U+584, U+587, U+589;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/georgien.woff2') format('woff2');
+    unicode-range: U+10D0-10D1, U+10D3-10D5, U+10D7-10D8, U+10DA-10DD, U+10E0-10E1, U+10E3-10E4, U+10E6-10E7, U+10EC;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/arabe.woff2') format('woff2');
+    unicode-range: U+622-623, U+626-62D, U+62F, U+631-634, U+638-639, U+641-648, U+64A-64B, U+67E, U+6A9, U+6BA, U+6C1, U+6CC, U+6D2, U+6D4, U+200C;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/hebreu.woff2') format('woff2');
+    unicode-range: U+5D0-5D1, U+5D3-5D7, U+5D9, U+5DB-5DD, U+5DF-5E0, U+5E2, U+5E8-5EA;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/syriaque.woff2') format('woff2');
+    unicode-range: U+710, U+718, U+71D, U+720-721, U+723, U+72A-72B;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/devanagari.woff2') format('woff2');
+    unicode-range: U+902-903, U+905, U+914-915, U+917, U+91C, U+920, U+924, U+927-928, U+92A, U+92D-930, U+932, U+935, U+937-939, U+93E-941, U+943, U+947-948, U+94B-94D;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/bengali.woff2') format('woff2');
+    unicode-range: U+982, U+985, U+98F, U+995, U+997, U+99C, U+9A3-9A4, U+9A6-9A8, U+9AC-9B0, U+9B7-9B9, U+9BC, U+9BE-9C1, U+9C7, U+9CD, U+9F0;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/gurmukhi.woff2') format('woff2');
+    unicode-range: U+A05, U+A15, U+A1C, U+A24, U+A2A, U+A2C, U+A30, U+A32, U+A38, U+A3E-A40, U+A4D, U+A70;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/tamoul.woff2') format('woff2');
+    unicode-range: U+B95, U+BA3-BA4, U+BAE, U+BB4-BB5, U+BBF, U+BCD;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/telugu.woff2') format('woff2');
+    unicode-range: U+C02, U+C15, U+C17, U+C24, U+C28, U+C2E, U+C30, U+C32, U+C38, U+C3E, U+C41, U+C46, U+C4D;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/thai.woff2') format('woff2');
+    unicode-range: U+E14, U+E17, U+E20, U+E22, U+E27, U+E29-E2A, U+E31-E32, U+E35, U+E44;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/lao.woff2') format('woff2');
+    unicode-range: U+E8D, U+E94, U+E9A, U+E9E, U+EA5, U+EA7, U+EAA, U+EB0, U+EB2, U+EB5;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/khmer.woff2') format('woff2');
+    unicode-range: U+1781, U+178F, U+1797-1798, U+179A, U+179F, U+17B6, U+17B8, U+17BD, U+17C2, U+17D2;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/birman.woff2') format('woff2');
+    unicode-range: U+1002, U+1004, U+1014-1015, U+1018-1019, U+101C, U+101E, U+102B-102C, U+1039-103A, U+103C;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/tibetain.woff2') format('woff2');
+    unicode-range: U+F0B, U+F40, U+F42, U+F51, U+F56, U+F61, U+F63-F64, U+F66, U+F72, U+F7A, U+F7C, U+FB2;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/ethiopien.woff2') format('woff2');
+    unicode-range: U+120B, U+121B, U+121D, U+122D, U+1230, U+1275, U+129B, U+12A0, U+130D;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/gujarati.woff2') format('woff2');
+    unicode-range: U+A97, U+A9C, U+AA4, U+AA8, U+AAE, U+AB0, U+AB8, U+ABE, U+AC0-AC1, U+AC7, U+ACD;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/kannada.woff2') format('woff2');
+    unicode-range: U+C95, U+CA1, U+CA8, U+CAE, U+CB0, U+CB8, U+CBE, U+CCD;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/malayalam.woff2') format('woff2');
+    unicode-range: U+D02, U+D15, U+D28, U+D2E-D30, U+D32-D33, U+D38, U+D3E, U+D4D;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/cingalais.woff2') format('woff2');
+    unicode-range: U+D82, U+D86, U+DB1, U+DB6, U+DBA, U+DBD, U+DC0, U+DC3-DC4, U+DCA, U+DD2, U+DD4, U+DDD;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/cherokee.woff2') format('woff2');
+    unicode-range: U+13A6, U+13A9, U+13AF, U+13B3, U+13C2, U+13CD, U+13D7, U+13E3, U+13EC;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/inuktitut.woff2') format('woff2');
+    unicode-range: U+1403, U+140D, U+140F, U+1423, U+1426, U+144E, U+1450, U+1466, U+1483, U+14C0, U+14C4, U+14C7, U+152D, U+1557;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/tifinagh.woff2') format('woff2');
+    unicode-range: U+2D30, U+2D49, U+2D4E, U+2D56, U+2D5C, U+2D63;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/nko.woff2') format('woff2');
+    unicode-range: U+7CD, U+7CF, U+7D2-7D3, U+7DB, U+7DE;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/phenicien.woff2') format('woff2');
+    unicode-range: U+10900-10902, U+10904, U+10906-10907, U+1090A-1090D, U+1090F-10910, U+10913, U+10915;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/runes.woff2') format('woff2');
+    unicode-range: U+16A8, U+16B1-16B2, U+16B7, U+16B9-16BA, U+16BE, U+16C1, U+16C3, U+16C9-16CA, U+16CF, U+16D6, U+16DA, U+16DE-16DF;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/ogham.woff2') format('woff2');
+    unicode-range: U+1689-168B, U+1690-1692, U+1694, U+169B-169C;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/lineaire_b.woff2') format('woff2');
+    unicode-range: U+1000A, U+1000F, U+10019, U+1001B, U+10021, U+10034, U+10037;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/cuneiforme.woff2') format('woff2');
+    unicode-range: U+1202D, U+1208D, U+121B3, U+12217;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/hieroglyphes.woff2') format('woff2');
+    unicode-range: U+132AA, U+132B5, U+132F9, U+1339F, U+133CF;
+}
+
+@font-face {
+    font-family: 'HX Ecritures';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/writing/glagolitique.woff2') format('woff2');
+    unicode-range: U+2C30-2C35;
+}
+
+/* END writing fonts */

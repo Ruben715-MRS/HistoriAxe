@@ -69,6 +69,7 @@ function renderIntrusQuestion() {
         `${intrusIndex + 1} / ${intrusQuestions.length}`;
     document.getElementById('intrus-progress-fill').style.width =
         Math.round(intrusIndex / intrusQuestions.length * 100) + '%';
+    animateQuestionIn('screen-intrus');
     updateIntrusHUD();
 }
 
@@ -78,6 +79,8 @@ function answerIntrus(chosenId) {
 
     const q = intrusQuestions[intrusIndex];
     const correct = chosenId === q.intruderId;
+    // Mode Classe : l'intrus désigné part au journal (js/classroom.js).
+    if (typeof classOnRound === 'function') classOnRound('intrus', intrusIndex, { choice: chosenId });
 
     awardPoints(correct ? 0 : 1, correct);
     if (correct) { playCorrectSound(comboMultiplier); triggerHaptic('success'); }
