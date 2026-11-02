@@ -2357,6 +2357,7 @@
     <div id="screen-tool-transmission" class="list-screen gen-screen tr-screen hidden">
         <button class="back-btn" onclick="toolBack('transmission')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <div class="gen-tools">
+            <button type="button" class="gen-dir-btn tr-eye-btn" id="tr-eye-btn" aria-pressed="true" aria-label="Masquer les noms des groupes" title="Masquer les noms des groupes" onclick="trToggleLegend()"></button>
             <button type="button" class="gen-dir-btn tr-help-btn" id="tr-help-btn" aria-expanded="false" aria-controls="tr-help" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria" onclick="trToggleHelp()">?</button>
             <div class="gen-lang" role="group" aria-label="Langue des noms" data-i18n-attr="aria-label:tools.genealogy_lang_aria">
                 <button type="button" class="gen-lang-btn" id="tr-lang-fr" aria-pressed="true" lang="fr" onclick="trSetLang('fr')">A</button>
@@ -2365,20 +2366,20 @@
         </div>
         <h2 class="header-title sr-only" data-i18n="tools.transmission_title">La chaîne de transmission</h2>
         <p class="modes-header-subtitle sr-only" data-i18n="tools.transmission_intro"></p>
-        <div class="gen-bar">
-            <input type="search" id="tr-search" class="tool-input" autocomplete="off" placeholder="Chercher un maître" aria-label="Chercher un maître" data-i18n-attr="placeholder:tools.transmission_search;aria-label:tools.transmission_search">
+        <div class="gen-bar tr-bar">
+            <div class="tr-row">
+                <input type="search" id="tr-search" class="tool-input" autocomplete="off" placeholder="Chercher un maître" aria-label="Chercher un maître" data-i18n-attr="placeholder:tools.transmission_search;aria-label:tools.transmission_search">
+                <button type="button" class="btn tr-mini-btn" onclick="trZoom(-1)" aria-label="Rétrécir" data-i18n-attr="aria-label:tools.genealogy_zoom_out">−</button>
+                <button type="button" class="btn tr-mini-btn" onclick="trZoom(1)" aria-label="Agrandir" data-i18n-attr="aria-label:tools.genealogy_zoom_in">+</button>
+                <button type="button" class="btn tr-mini-btn" id="tr-play-btn" onclick="openTransmissionGame('screen-tool-transmission')" aria-label="S'entraîner : Maîtres et élèves" title="S'entraîner : Maîtres et élèves" data-i18n-attr="aria-label:trgame.train;title:trgame.train">🎮</button>
+            </div>
             <ul class="gen-results" id="tr-results"></ul>
             <div class="gen-lang tr-scope" role="group" aria-label="Maîtres affichés" data-i18n-attr="aria-label:tools.transmission_scope_aria">
                 <button type="button" class="gen-lang-btn" id="tr-scope-avot" aria-pressed="false" onclick="trSetScope('avot')">Pirké Avot</button>
                 <button type="button" class="gen-lang-btn" id="tr-scope-tannaim" aria-pressed="false" onclick="trSetScope('tannaim')">Tannaïm</button>
                 <button type="button" class="gen-lang-btn" id="tr-scope-all" aria-pressed="true" onclick="trSetScope('all')">Avec les amoraïm</button>
             </div>
-            <div class="gen-actions">
-                <button type="button" class="btn" onclick="trZoom(-1)" aria-label="Rétrécir" data-i18n-attr="aria-label:tools.genealogy_zoom_out">−</button>
-                <button type="button" class="btn" onclick="trZoom(1)" aria-label="Agrandir" data-i18n-attr="aria-label:tools.genealogy_zoom_in">+</button>
-                <button type="button" class="btn" onclick="openTransmissionGame('screen-tool-transmission')" data-i18n="trgame.train">S'entraîner : Maîtres et élèves</button>
-            </div>
-            <p class="gen-legend"><span class="gen-key tr-key is-sinai" data-i18n="tools.transmission_grp_sinai">Du Sinaï</span> <span class="gen-key tr-key is-zougot" data-i18n="tools.transmission_grp_zougot">Zougot</span> <span class="gen-key tr-key is-tannaim" data-i18n="tools.transmission_grp_tannaim">Tannaïm</span> <span class="gen-key tr-key is-amoraim_israel" data-i18n="tools.transmission_grp_amoraim_israel">Amoraïm d'Israël</span> <span class="gen-key tr-key is-amoraim_babylonie" data-i18n="tools.transmission_grp_amoraim_babylonie">Amoraïm de Babylonie</span></p>
+            <p class="gen-legend tr-legend" id="tr-legend"><span class="gen-key tr-key is-sinai" data-i18n="tools.transmission_grp_sinai">Du Sinaï</span> <span class="gen-key tr-key is-zougot" data-i18n="tools.transmission_grp_zougot">Zougot</span> <span class="gen-key tr-key is-tannaim" data-i18n="tools.transmission_grp_tannaim">Tannaïm</span> <span class="gen-key tr-key is-amoraim_israel" data-i18n="tools.transmission_grp_amoraim_israel">Amoraïm d'Israël</span> <span class="gen-key tr-key is-amoraim_babylonie" data-i18n="tools.transmission_grp_amoraim_babylonie">Amoraïm de Babylonie</span></p>
         </div>
         <section class="tr-help hidden" id="tr-help" role="region" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria">
             <button type="button" class="tr-help-close" onclick="trToggleHelp(false)" aria-label="Fermer" data-i18n-attr="aria-label:tools.transmission_help_close">×</button>
@@ -2412,7 +2413,7 @@
         <div class="gen-view" id="tr-view" tabindex="0" role="region" aria-label="Chaîne de transmission" data-i18n-attr="aria-label:tools.transmission_view_aria">
             <div class="gen-sizer" id="tr-sizer"><div class="gen-stage" id="tr-stage"></div></div>
         </div>
-        <div class="tr-info" id="tr-info" aria-live="polite"></div>
+        <div class="tr-info hidden" id="tr-info" aria-live="polite"></div>
     </div>
 
     <div id="screen-tool-leaders" class="list-screen leaders-screen hidden">

@@ -565,6 +565,24 @@ test('chaîne de transmission (Pirké Avot) : de Moïse à Rabbi Yehouda HaNasi,
     expect(await page.locator('#screen-tool-transmission').innerText()).not.toContain('tools.');
     await expect(page.locator('#tr-stage .tr-card')).toHaveCount(await page.evaluate(() => TransmissionCore.SAGES.length));
     await expect(page.locator('#tr-stage .tr-card[data-id="moche"] .tr-name')).toHaveText('Moïse');
+    // Rien n'est collé en bas de l'écran tant qu'aucun maître n'est choisi : la fiche est une feuille flottante.
+    await expect(page.locator('#tr-info')).toBeHidden();
+    // L'œil masque ou montre les noms des groupes (la légende) ; le choix est gardé.
+    const ouvert = (await page.locator('#tr-eye-btn').getAttribute('aria-pressed')) === 'true';
+    await expect(page.locator('#tr-legend')).toBeVisible({ visible: ouvert });
+    await page.locator('#tr-eye-btn').click();
+    await expect(page.locator('#tr-eye-btn')).toHaveAttribute('aria-pressed', ouvert ? 'false' : 'true');
+    await expect(page.locator('#tr-legend')).toBeVisible({ visible: !ouvert });
+    expect(await page.evaluate(() => localStorage.getItem('transmissionLegend'))).toBe(ouvert ? 'hidden' : 'shown');
+    await page.locator('#tr-eye-btn').click();
+    await expect(page.locator('#tr-legend')).toBeVisible({ visible: ouvert });
+    // La fiche se ferme par « × » (le maître reste trouvé, mais rien n'est plus choisi).
+    await page.locator('#tr-search').fill('hillel');
+    await page.locator('#tr-results .gen-result').first().click();
+    await expect(page.locator('#tr-info')).toBeVisible();
+    await page.locator('#tr-info .tr-info-close').click();
+    await expect(page.locator('#tr-info')).toBeHidden();
+    await expect(page.locator('#tr-stage .tr-card.is-focus')).toHaveCount(0);
     // Le bouton « ? » explique les signes, les lignes et les groupes ; il se ferme par « × » ou Échap.
     await expect(page.locator('#tr-help')).toBeHidden();
     await page.locator('#tr-help-btn').click();
@@ -592,7 +610,7 @@ test('chaîne de transmission (Pirké Avot) : de Moïse à Rabbi Yehouda HaNasi,
     await expect(page.locator('#tr-stage .tr-card.is-focus .tr-name')).toHaveText('Moïse');
     await page.locator('#tr-info .btn', { hasText: 'Tout afficher' }).click();
     // Le bouton « S'entraîner » lance le jeu « Maîtres et élèves » ; « Retour » ramène à la carte.
-    await page.locator('#screen-tool-transmission .gen-actions .btn', { hasText: 'S\'entraîner' }).click();
+    await page.locator('#tr-play-btn').click();
     expect(await visibleScreen(page)).toBe('screen-trgame');
     await page.locator('#screen-trgame .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tool-transmission');
@@ -1782,4 +1800,26 @@ test('atlas des écritures : l\'Inde a plusieurs écritures : on les choisit dan
     await expect(fiche.locator('.tool-writing-lang-name')).toContainText('Espagnol');
     await expect(fiche.locator('.tool-writing-lang-name')).toContainText('1/12');
     await expect(fiche.locator('.tool-writing-arrow').first()).toBeHidden();
+});
+
+test('chaîne de transmission, sur un téléphone : la carte occupe au moins les trois quarts de la hauteur, noms des groupes masqués par défaut', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Chaîne de transmission' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
+    await expect(page.locator('#tr-legend')).toBeHidden();
+    const ratio = async () => (await page.locator('#tr-view').boundingBox()).height / 844;
+    expect(await ratio()).toBeGreaterThan(0.72);
+    await page.locator('#tr-eye-btn').click();
+    await expect(page.locator('#tr-legend')).toBeVisible();
+    expect(await ratio()).toBeGreaterThan(0.62);
+    // Une fiche ouverte ne déplace pas la carte : elle flotte au-dessus, et rien ne reste affiché une fois fermée.
+    await page.locator('#tr-eye-btn').click();
+    const h0 = await ratio();
+    await page.locator('#tr-search').fill('akiva');
+    await page.locator('#tr-results .gen-result').first().click();
+    expect(Math.abs((await ratio()) - h0)).toBeLessThan(0.01);
+    await expect(page.locator('#tr-info')).toBeVisible();
+    await page.locator('#tr-info .tr-info-close').click();
+    await expect(page.locator('#tr-info')).toBeHidden();
 });

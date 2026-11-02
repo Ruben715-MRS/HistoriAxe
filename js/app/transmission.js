@@ -17,12 +17,15 @@ let trBuilt = false;
 let trBoxes = {};
 let trSelected = '';
 let trScope = 'all';
+let trLegend = null;   // noms des groupes affichés (œil ouvert) ; null : pas de choix, selon l'écran
 const TR_MAX_PER_LINE = 7;
 
 try {
     if (localStorage.getItem('transmissionLang') === 'he') trLang = 'he';
     const savedScope = localStorage.getItem('transmissionScope');
     if (savedScope === 'avot' || savedScope === 'tannaim') trScope = savedScope;
+    const savedLegend = localStorage.getItem('transmissionLegend');
+    if (savedLegend === 'shown' || savedLegend === 'hidden') trLegend = savedLegend === 'shown';
 } catch (e) { /* stockage indisponible */ }
 
 // Trois modes : « Pirké Avot » ne montre que les maîtres du traité ; « Tannaïm » y ajoute les autres tannaïm de la Michna (`more`) ; « Avec les amoraïm »
@@ -43,6 +46,7 @@ function toolTransmissionInit() {
     trSelected = '';
     trApplyLangButtons();
     trApplyScopeButtons();
+    trApplyLegend();
     trRender();
     trRenderInfo();
     trScrollTo('moche');
@@ -60,6 +64,31 @@ function trSetLang(lang) {
     trApplyLangButtons();
     trRender();
     trRenderInfo();
+}
+
+// Les noms des groupes (la légende de couleurs) : un œil ouvert ou fermé, comme la légende des axes de la frise. Sans choix de l'utilisateur,
+// ils sont masqués sur un téléphone en portrait (la carte y a besoin de toute la hauteur ; le « ? » les explique) et affichés ailleurs.
+function trLegendShown() {
+    if (trLegend !== null) return trLegend;
+    const phonePortrait = typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 600px) and (orientation: portrait)').matches;
+    return !phonePortrait;
+}
+
+function trApplyLegend() {
+    const shown = trLegendShown();
+    document.getElementById('tr-legend').classList.toggle('hidden', !shown);
+    const btn = document.getElementById('tr-eye-btn');
+    const label = t(shown ? 'tools.transmission_legend_hide' : 'tools.transmission_legend_show');
+    btn.setAttribute('aria-pressed', shown ? 'true' : 'false');
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+    btn.innerHTML = typeof AXES_EYE_OPEN_SVG === 'string' ? (shown ? AXES_EYE_OPEN_SVG : AXES_EYE_CLOSED_SVG).replace(/width="16" height="16"/, 'width="20" height="20"') : (shown ? '👁' : '–');
+}
+
+function trToggleLegend() {
+    trLegend = !trLegendShown();
+    try { localStorage.setItem('transmissionLegend', trLegend ? 'shown' : 'hidden'); } catch (e) { /* stockage indisponible */ }
+    trApplyLegend();
 }
 
 function trApplyScopeButtons() {
@@ -261,16 +290,20 @@ function trRelationRow(label, edges, otherKey) {
 function trRenderInfo() {
     const box = document.getElementById('tr-info');
     while (box.firstChild) box.removeChild(box.firstChild);
-    if (!trSelected) {
-        const hint = document.createElement('p');
-        hint.className = 'tool-small tr-hint';
-        hint.textContent = t('tools.transmission_hint');
-        box.appendChild(hint);
-        return;
-    }
+    // La fiche est une feuille flottante : elle n'existe que pour un maître choisi, sans quoi la carte garde tout l'écran.
+    box.classList.toggle('hidden', !trSelected);
+    document.getElementById('tr-view').classList.toggle('has-info', !!trSelected);
+    if (!trSelected) return;
     const p = TransmissionCore.byId(trSelected);
     const card = document.createElement('article');
     card.className = 'tool-result lex-card';
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'tr-info-close';
+    close.textContent = '×';
+    close.setAttribute('aria-label', t('tools.transmission_info_close'));
+    close.onclick = trClear;
+    card.appendChild(close);
     const head = document.createElement('div');
     head.className = 'lex-head';
     const he = document.createElement('strong');

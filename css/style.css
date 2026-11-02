@@ -14586,7 +14586,6 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-key.is-tannaim { background: #dbeafe; }
 .tr-key.is-amoraim_israel { background: #dcfce7; }
 .tr-key.is-amoraim_babylonie { background: #ffedd5; }
-.tr-screen .gen-view { min-height: 48vh; }
 .tr-line.is-far { stroke-dasharray: 6 4; }
 .gen-screen .gen-view { cursor: grab; user-select: none; -webkit-user-select: none; }
 .gen-screen .gen-view.is-dragging, .gen-screen .gen-view.is-dragging .gen-card, .gen-screen .gen-view.is-dragging .gen-toggle { cursor: grabbing; }
@@ -14608,8 +14607,25 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-help-card.is-amoraim_israel { background: #dcfce7; border-color: #22c55e; }
 .tr-help-card.is-amoraim_babylonie { background: #ffedd5; border-color: #f97316; }
 .tr-help-card.is-group { border-style: double; border-width: 3px; }
-.tr-info { width: 100%; max-width: 720px; padding: 0 16px 24px; box-sizing: border-box; margin: 0 auto; }
-.tr-hint { text-align: center; margin: 8px 0 0; }
+/* Écran de la chaîne : la carte prend tout ce que la barre d'outils lui laisse (trois quarts de l'écran d'un téléphone et plus), sans marge en bas ;
+   la fiche d'un maître est une feuille flottante, qui n'existe que pour un maître choisi (rien de fixé en bas sinon). */
+.tr-screen { padding-top: 0; padding-bottom: 0; }
+.tr-screen .gen-bar { margin-top: calc(env(safe-area-inset-top, 0px) + 58px); gap: 6px; }
+.tr-row { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 420px; }
+.tr-row #tr-search { flex: 1 1 auto; min-width: 0; width: auto; height: 40px; margin: 0; }
+.tr-mini-btn { flex: none; width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; font-size: 18px; line-height: 1; margin: 0; }
+.tr-scope { width: 100%; max-width: 420px; margin: 0; display: flex; }
+.tr-scope .gen-lang-btn { flex: 1 1 0; min-width: 0; width: auto; padding: 7px 4px; font-size: 12px; white-space: nowrap; }
+.tr-screen .tr-legend { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.tr-screen .tr-legend .gen-key { padding: 1px 8px; font-size: 11px; }
+.tr-legend.hidden { display: none; }
+.tr-screen .gen-view { flex: 1 1 auto; min-height: 0; margin-top: 6px; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.tr-screen .gen-view.has-info .gen-sizer { margin-bottom: 42vh; }
+.tr-eye-btn { color: var(--text-dark); }
+.tr-info { position: fixed; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); z-index: 55; max-width: 704px; margin: 0 auto; box-sizing: border-box; }
+.tr-info.hidden { display: none; }
+.tr-info .lex-card { position: relative; margin: 0; max-height: 40vh; overflow: auto; box-shadow: var(--card-shadow); padding-right: 40px; }
+.tr-info-close { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
 
 /* --- Les chefs d'État --- */
 .leaders-screen { padding-left: 0; padding-right: 0; }
