@@ -412,3 +412,15 @@ test('recherche d\'une abréviation : un sigle exact ne ramène pas ceux qui com
     assert.deepEqual(sigles(G.searchAbbreviations('ר״ש')), ['ר״ש']);
     assert.deepEqual(sigles(G.searchAbbreviations('רשב')).sort(), ['רשב״י', 'רשב״ג'].sort(), 'une saisie partielle propose encore les sigles qui commencent ainsi');
 });
+
+test('un sigle tapé exactement est reconnu, même quand des mots commencent par les mêmes lettres', () => {
+    assert.equal(G.sigleOf('ק״ו').sigle, 'ק״ו');
+    assert.equal(G.sigleOf('קו').sigle, 'ק״ו', 'sans guillemet');
+    assert.equal(G.sigleOf('מ"ט').sigle, 'מ״ט');
+    assert.equal(G.sigleOf('אמר'), null, 'un mot n\'est pas un sigle');
+    assert.equal(G.sigleOf('ק'), null, 'une seule lettre : trop court');
+    assert.equal(G.sigleOf('pourquoi'), null);
+    // Dans les mots, « קו » ramène des mots qui commencent ainsi (c'est ce qui masquait la piste vers les abréviations).
+    assert.ok(G.search('קו').results.length > 0, 'des mots commencent par קו');
+    assert.ok(!G.search('קו').results.some(e => e.key === 'קו'), 'mais aucun ne s\'écrit קו');
+});

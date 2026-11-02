@@ -429,23 +429,32 @@ function toolGemaraRender() {
         msg.textContent = t('tools.gemara_all', { n: found.results.length });
     } else if (!found.results.length) {
         msg.textContent = t('tools.gemara_none');
-        // Aucun mot, mais ce qui est tapé est peut-être un sigle : on propose l'onglet des abréviations.
-        const typed = toolEl('tool-gemara-input').value.trim();
-        if (typed && GemaraCore.searchAbbreviations(typed).results.length) {
-            msg.textContent = t('tools.gemara_abbr_hint', { q: '\u2068' + typed + '\u2069' });
-            const go = document.createElement('button');
-            go.type = 'button';
-            go.className = 'tool-history-chip lex-chip';
-            go.id = 'tool-gemara-abbr-hint';
-            go.textContent = t('tools.gemara_abbr_hint_btn');
-            go.onclick = () => { toolGemaraTab('abbr'); toolGemaraSearch(typed); };
-            list.appendChild(go);
-        }
     } else if (found.formHits && found.formHits.length) {
         const n = found.formHits.length;
         msg.textContent = t(n === 1 ? 'tools.gemara_form_one' : 'tools.gemara_form_many', { form: '⁨' + toolEl('tool-gemara-input').value.trim() + '⁩', n: n }) + ' ' + gemaraCount(found.results.length);
     } else {
         msg.textContent = gemaraCount(found.results.length);
+    }
+    // Ce qui est tapé est exactement un sigle (ק״ו), et aucun mot ne s'écrit ainsi : on propose l'onglet des abréviations, même si des mots commencent par
+    // les mêmes lettres (קוֹשֵׁר) — sans cela, plus il y a de mots, moins on verrait qu'il s'agit d'un sigle.
+    const typedText = toolEl('tool-gemara-input').value.trim();
+    const sigle = typedText ? GemaraCore.sigleOf(typedText) : null;
+    if (sigle && !found.results.some(e => e.key === sigle.key)) {
+        const hint = t('tools.gemara_abbr_hint', { q: '\u2068' + typedText + '\u2069' });
+        if (!found.results.length) msg.textContent = hint;
+        else {
+            const p = document.createElement('p');
+            p.className = 'tool-small';
+            p.textContent = hint;
+            list.appendChild(p);
+        }
+        const go = document.createElement('button');
+        go.type = 'button';
+        go.className = 'tool-history-chip lex-chip';
+        go.id = 'tool-gemara-abbr-hint';
+        go.textContent = t('tools.gemara_abbr_hint_btn');
+        go.onclick = () => { toolGemaraTab('abbr'); toolGemaraSearch(typedText); };
+        list.appendChild(go);
     }
     found.results.forEach(entry => {
         const card = gemaraCard(entry);

@@ -241,6 +241,15 @@
         return { kind: 'abbreviations', results: scored.map(function (x) { return x.entry; }) };
     }
 
+    // L'abréviation que ce texte écrit exactement (avec ou sans guillemet), ou null : ר״ע, רע. Il faut deux lettres au moins.
+    function sigleOf(text) {
+        var s = String(text == null ? '' : text).trim();
+        if (!hasHebrew(s)) return null;
+        var key = normalizeHebrew(s);
+        if (key.length < 2) return null;
+        return ABBREVIATIONS.find(function (a) { return a.key === key; }) || null;
+    }
+
     // Le filtre par catégorie d'une liste d'abréviations ; 'all', null ou rien = pas de filtre.
     function filterAbbreviations(list, opts) {
         var cat = opts && opts.cat;
@@ -323,7 +332,7 @@
         ENTRIES: ENTRIES, CATEGORIES: CATEGORIES, TIERS: TIERS, PREFIXES: PREFIXES,
         ABBREVIATIONS: ABBREVIATIONS, ABBR_CATEGORIES: ABBR_CATEGORIES, SAGES: SAGES, SAGE_GROUPS: SAGE_GROUPS,
         entryById: entryById, family: family, search: search, filter: filter, categoryStats: categoryStats,
-        searchAbbreviations: searchAbbreviations, filterAbbreviations: filterAbbreviations, wordOf: wordOf, sagesOf: sagesOf,
+        searchAbbreviations: searchAbbreviations, filterAbbreviations: filterAbbreviations, sigleOf: sigleOf, wordOf: wordOf, sagesOf: sagesOf,
         searchSages: searchSages, filterSages: filterSages, sageByName: sageByName
     };
 });
