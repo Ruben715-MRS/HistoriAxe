@@ -74,12 +74,12 @@ test('réglages : quatre profils en rectangle, « Religieux » dans le coin en b
     expect(bd.x).toBeCloseTo(hd.x, 0);
 });
 
-test('profil « Religieux » : les sept outils de « Bible et tradition » puis l\'Atelier, rien de ludique sur l\'accueil', async ({ page }) => {
+test('profil « Religieux » : les outils de « Bible et tradition » puis l\'Atelier, rien de ludique sur l\'accueil', async ({ page }) => {
     await choisirProfil(page, 'religieux');
     const rangee1 = await page.locator('#quick-actions-1 > .quick-action').evaluateAll(els => els.map(e => e.id));
     const rangee2 = await page.locator('#quick-actions-2 > .quick-action').evaluateAll(els => els.map(e => e.id));
     expect(rangee1).toEqual(['btn-tool-genealogy', 'btn-tool-biblical', 'btn-tool-measures', 'btn-tool-korbanot']);
-    expect(rangee2).toEqual(['btn-tool-commandments', 'btn-tool-lexicon', 'btn-tool-gematria', 'btn-tools']);
+    expect(rangee2).toEqual(['btn-tool-commandments', 'btn-dictionaries', 'btn-tool-gematria', 'btn-tools']);
     for (const id of ['#btn-daily', '#btn-discover', '#btn-arcade', '#btn-atlas', '#btn-path']) await expect(page.locator(id)).toHaveCount(0);
     await expect(page.locator('.league-btn')).toBeHidden();
 });
@@ -89,6 +89,37 @@ test('profil « Religieux » : un outil s\'ouvre depuis l\'accueil et « Retour 
     await page.locator('#btn-tool-genealogy').click();
     await expect(page.locator('#screen-tool-genealogy')).toBeVisible();
     await page.locator('#screen-tool-genealogy .back-btn').click();
+    await expect(page.locator('#screen-categories')).toBeVisible();
+});
+
+test('profil « Religieux » : « Dictionnaires » déplie « Hébreu » et « Araméen » sous la grille, et chacun s\'ouvre avec « Retour » vers l\'accueil', async ({ page }) => {
+    await choisirProfil(page, 'religieux');
+    const picker = page.locator('#dictionaries-picker');
+    await expect(page.locator('#btn-dictionaries')).toContainText('Dictionnaires');
+    await expect(picker).toBeHidden();
+    await expect(page.locator('#btn-dictionaries')).toHaveAttribute('aria-expanded', 'false');
+    await page.locator('#btn-dictionaries').click();
+    await expect(picker).toBeVisible();
+    await expect(page.locator('#btn-dictionaries')).toHaveAttribute('aria-expanded', 'true');
+    await expect(picker.locator('button > span:last-child')).toHaveText(['Hébreu', 'Araméen']);
+    // Le volet est sous la grille de boutons ronds, pas au-dessus.
+    const grille = await page.locator('#quick-actions-2').boundingBox();
+    const volet = await picker.boundingBox();
+    expect(volet.y).toBeGreaterThan(grille.y + grille.height - 1);
+    // Un second appui replie.
+    await page.locator('#btn-dictionaries').click();
+    await expect(picker).toBeHidden();
+    // Hébreu, puis retour à l'accueil.
+    await page.locator('#btn-dictionaries').click();
+    await page.locator('#btn-dictionary-hebrew').click();
+    await expect(page.locator('#screen-tool-lexicon')).toBeVisible();
+    await page.locator('#screen-tool-lexicon .back-btn').click();
+    await expect(page.locator('#screen-categories')).toBeVisible();
+    // Araméen, puis retour à l'accueil.
+    await page.locator('#btn-dictionaries').click();
+    await page.locator('#btn-dictionary-aramaic').click();
+    await expect(page.locator('#screen-tool-gemara')).toBeVisible();
+    await page.locator('#screen-tool-gemara .back-btn').click();
     await expect(page.locator('#screen-categories')).toBeVisible();
 });
 

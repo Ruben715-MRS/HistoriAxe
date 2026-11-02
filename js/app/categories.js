@@ -23,7 +23,6 @@ const HOME_TOOL_BUTTONS = {
     measures: ['⚖️', 'Mesures'],
     korbanot: ['🐑', 'Sacrifices'],
     commandments: ['🕎', 'Textes'],
-    lexicon: ['📖', 'Dictionnaire'],
     gematria: ['🔢', 'Guématria']
 };
 
@@ -105,7 +104,10 @@ function initCategories() {
         revision: quickAction('btn-reviser', '🧠', `${quickLabel('categories.special_revision', 'Réviser')} (${weakCount})`),
         arcade: quickAction('btn-arcade', '🕹️', quickLabel('arcade.title', 'Salle de jeux')),
         tools: quickAction('btn-tools', '🛠️', quickLabel('tools.title', 'Atelier')),
-        atlas: quickAction('btn-atlas', '🗺️', quickLabel('categories.special_atlas', 'Atlas'))
+        atlas: quickAction('btn-atlas', '🗺️', quickLabel('categories.special_atlas', 'Atlas')),
+        // Un seul bouton pour les deux dictionnaires : il déplie « Hébreu » et « Araméen » sous la grille (comme « Défis » et « Hasard »).
+        dictionaries: quickAction('btn-dictionaries', '📖', quickLabel('viewprofile.qa_dictionaries', 'Dictionnaires'),
+            `title="${escapeHtml(quickLabel('tools.dictionaries_title', 'Dictionnaires'))}" aria-expanded="false" aria-controls="dictionaries-picker"`)
     };
     Object.keys(HOME_TOOL_BUTTONS).forEach((tool) => {
         const [emoji, fallback] = HOME_TOOL_BUTTONS[tool];
@@ -154,6 +156,16 @@ function initCategories() {
                     </button>
                 </div>
                 ${layout.row2.length ? `<div class="quick-actions-row" id="quick-actions-2">${layout.row2.map((key) => quick[key]).join('')}</div>` : ''}
+                <div class="challenge-picker hidden" id="dictionaries-picker">
+                    <button type="button" class="challenge-picker-btn" id="btn-dictionary-hebrew">
+                        <span class="challenge-picker-icon" aria-hidden="true">📖</span>
+                        <span>${t('categories.dictionaries_hebrew')}</span>
+                    </button>
+                    <button type="button" class="challenge-picker-btn" id="btn-dictionary-aramaic">
+                        <span class="challenge-picker-icon" aria-hidden="true">📚</span>
+                        <span>${t('categories.dictionaries_aramaic')}</span>
+                    </button>
+                </div>
             `;
     container.appendChild(gridSection);
 
@@ -237,6 +249,26 @@ function initCategories() {
     if (btnPortrait) {
         btnPortrait.onclick = () => startPortraitOfTheDay();
         refreshPortraitDayButton(btnPortrait);
+    }
+    // « Dictionnaires » (profil « Religieux ») : déplie « Hébreu » et « Araméen » sous la grille, comme « Défis » ; un seul volet à la fois.
+    // « Retour » d'un dictionnaire ouvert d'ici ramène à l'accueil.
+    const btnDicts = gridSection.querySelector('#btn-dictionaries');
+    const dictsPicker = gridSection.querySelector('#dictionaries-picker');
+    if (btnDicts && dictsPicker) {
+        btnDicts.onclick = () => {
+            const nowOpen = dictsPicker.classList.toggle('hidden') === false;
+            btnDicts.setAttribute('aria-expanded', String(nowOpen));
+            if (nowOpen) {
+                [['#discover-picker', '#btn-discover'], ['#challenge-picker', '#btn-daily']].forEach(([pickerSel, btnSel]) => {
+                    const other = gridSection.querySelector(pickerSel);
+                    if (other) other.classList.add('hidden');
+                    const otherBtn = gridSection.querySelector(btnSel);
+                    if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+                });
+            }
+        };
+        gridSection.querySelector('#btn-dictionary-hebrew').onclick = () => openTool('lexicon', 'screen-categories');
+        gridSection.querySelector('#btn-dictionary-aramaic').onclick = () => openTool('gemara', 'screen-categories');
     }
     const btnRev = gridSection.querySelector('#btn-reviser');
     if (btnRev) btnRev.onclick = () => showScreen('screen-revision-hub');

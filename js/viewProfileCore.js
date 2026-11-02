@@ -25,10 +25,11 @@
     // Les boutons ronds de l'accueil, par rangée. Les clés sont lues par js/app/categories.js.
     const ALL_ROW_1 = ['favoris', 'daily', 'discover', 'resume'];
     const ALL_ROW_2 = ['revision', 'arcade', 'tools', 'atlas'];
-    // Profil « Religieux » : les sept sections de « Bible et tradition » de l'Atelier (clés = identifiants d'outil de
-    // js/app/tools.js), puis l'Atelier lui-même en dernier.
+    // Profil « Religieux » : les sections de « Bible et tradition » de l'Atelier (clés = identifiants d'outil de
+    // js/app/tools.js), puis l'Atelier lui-même en dernier. « dictionaries » n'est pas un outil : c'est un bouton qui déplie
+    // le choix entre les deux dictionnaires, hébreu (outil `lexicon`) et araméen (outil `gemara`), comme « Défis » (voir js/app/categories.js).
     const RELIGIEUX_ROW_1 = ['genealogy', 'biblical', 'measures', 'korbanot'];
-    const RELIGIEUX_ROW_2 = ['commandments', 'lexicon', 'gematria', 'tools'];
+    const RELIGIEUX_ROW_2 = ['commandments', 'dictionaries', 'gematria', 'tools'];
 
     const LAYOUTS = {
         // Accueil complet, tel qu'il était : aucun élément masqué. C'est aussi le profil des joueurs existants.

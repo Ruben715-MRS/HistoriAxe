@@ -70,10 +70,10 @@ test('les quatre profils, dans l\'ordre de la grille des réglages (haut gauche,
     assert.equal(ViewProfile.normalize('religieux'), 'religieux');
 });
 
-test('« religieux » : les sept outils de « Bible et tradition » puis l\'Atelier, aucun élément de jeu', () => {
+test('« religieux » : les outils de « Bible et tradition » puis l\'Atelier, aucun élément de jeu', () => {
     const l = ViewProfile.layout('religieux');
     assert.deepEqual(l.row1, ['genealogy', 'biblical', 'measures', 'korbanot']);
-    assert.deepEqual(l.row2, ['commandments', 'lexicon', 'gematria', 'tools']);
+    assert.deepEqual(l.row2, ['commandments', 'dictionaries', 'gematria', 'tools']);
     assert.equal(l.rewardsBar || l.pathCard || l.league || l.greeting, false);
     for (const jeu of ['daily', 'discover', 'arcade', 'atlas']) {
         assert.ok(l.row1.concat(l.row2).indexOf(jeu) === -1, jeu + ' ne doit pas être sur l\'accueil religieux');
