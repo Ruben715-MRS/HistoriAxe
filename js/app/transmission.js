@@ -33,7 +33,10 @@ function toolTransmissionInit() {
     if (!trBuilt) {
         trBuilt = true;
         document.getElementById('tr-search').addEventListener('input', trOnSearch);
+        trEnableMouseDrag(document.getElementById('tr-view'));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') trToggleHelp(false); });
     }
+    trToggleHelp(false);
     trSelected = '';
     trApplyLangButtons();
     trApplyScopeButtons();
@@ -323,4 +326,54 @@ function trRenderInfo() {
     actions.appendChild(clear);
     card.appendChild(actions);
     box.appendChild(card);
+}
+
+// L'aide « ? » : ce que veulent dire les signes des cartes (♛ ⚖), les lignes et les groupes. `open` force l'état ; sans lui, elle bascule.
+function trToggleHelp(open) {
+    const box = document.getElementById('tr-help');
+    const show = typeof open === 'boolean' ? open : box.classList.contains('hidden');
+    box.classList.toggle('hidden', !show);
+    document.getElementById('tr-help-btn').setAttribute('aria-expanded', show ? 'true' : 'false');
+    if (show) box.scrollTop = 0;
+}
+
+// Au doigt, la carte défile toute seule ; à la souris, il faut le faire à la main : maintenir le bouton et glisser déplace la vue.
+// Un clic sans déplacement (moins de 5 px) reste un clic sur la carte ; après un glissement, le clic qui suit est ignoré, pour ne pas
+// choisir une carte par erreur.
+function trEnableMouseDrag(view) {
+    let drag = null;
+    let moved = false;
+    view.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: view.scrollLeft, top: view.scrollTop, active: false };
+    });
+    view.addEventListener('pointermove', e => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.x;
+        const dy = e.clientY - drag.y;
+        if (!drag.active) {
+            if (Math.abs(dx) + Math.abs(dy) < 5) return;
+            drag.active = true;
+            view.classList.add('is-dragging');
+            try { view.setPointerCapture(e.pointerId); } catch (err) { /* capture impossible : le glissement marche quand même dans la vue */ }
+        }
+        view.scrollLeft = drag.left - dx;
+        view.scrollTop = drag.top - dy;
+    });
+    const end = () => {
+        if (!drag) return;
+        if (drag.active) {
+            moved = true;
+            setTimeout(() => { moved = false; }, 0);
+        }
+        view.classList.remove('is-dragging');
+        drag = null;
+    };
+    view.addEventListener('pointerup', end);
+    view.addEventListener('pointercancel', end);
+    view.addEventListener('click', e => {
+        if (!moved) return;
+        e.stopPropagation();
+        e.preventDefault();
+    }, true);
 }

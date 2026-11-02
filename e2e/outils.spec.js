@@ -556,6 +556,32 @@ test('chaîne de transmission (Pirké Avot) : de Moïse à Rabbi Yehouda HaNasi,
     expect(await page.locator('#screen-tool-transmission').innerText()).not.toContain('tools.');
     await expect(page.locator('#tr-stage .tr-card')).toHaveCount(await page.evaluate(() => TransmissionCore.SAGES.length));
     await expect(page.locator('#tr-stage .tr-card[data-id="moche"] .tr-name')).toHaveText('Moïse');
+    // Le bouton « ? » explique les signes, les lignes et les groupes ; il se ferme par « × » ou Échap.
+    await expect(page.locator('#tr-help')).toBeHidden();
+    await page.locator('#tr-help-btn').click();
+    await expect(page.locator('#tr-help')).toBeVisible();
+    await expect(page.locator('#tr-help-btn')).toHaveAttribute('aria-expanded', 'true');
+    for (const mot of ['Nassi', 'Av Beth Din', 'Trait discontinu', 'Zougot', 'Tannaïm', 'Du Sinaï à la Grande Assemblée']) await expect(page.locator('#tr-help')).toContainText(mot);
+    expect(await page.locator('#tr-help').innerText()).not.toContain('tools.');
+    await page.locator('#tr-help .tr-help-close').click();
+    await expect(page.locator('#tr-help')).toBeHidden();
+    await page.locator('#tr-help-btn').click();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#tr-help')).toBeHidden();
+    // À la souris, glisser (bouton maintenu) fait défiler la carte ; un glissement ne choisit pas la carte survolée, un simple clic oui.
+    const box = await page.locator('#tr-view').boundingBox();
+    const view = page.locator('#tr-view');
+    const top0 = await view.evaluate(el => el.scrollTop);
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height - 40);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height - 140, { steps: 6 });
+    await page.mouse.up();
+    expect(await view.evaluate(el => el.scrollTop)).toBeGreaterThan(top0 + 50);
+    await expect(page.locator('#tr-stage .tr-card.is-focus')).toHaveCount(0);
+    await page.locator('#tr-stage .tr-card[data-id="moche"]').evaluate(el => el.scrollIntoView({ block: 'center', inline: 'center' }));
+    await page.locator('#tr-stage .tr-card[data-id="moche"]').click();
+    await expect(page.locator('#tr-stage .tr-card.is-focus .tr-name')).toHaveText('Moïse');
+    await page.locator('#tr-info .btn', { hasText: 'Tout afficher' }).click();
     // « Pirké Avot » masque les tannaïm ajoutés de la Michna ; chercher l'un d'eux ramène à « Tous les tannaïm ».
     const avotOnly = await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.more).length);
     await page.locator('#tr-scope-avot').click();

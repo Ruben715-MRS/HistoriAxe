@@ -2316,6 +2316,7 @@
     <div id="screen-tool-transmission" class="list-screen gen-screen tr-screen hidden">
         <button class="back-btn" onclick="toolBack('transmission')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <div class="gen-tools">
+            <button type="button" class="gen-dir-btn tr-help-btn" id="tr-help-btn" aria-expanded="false" aria-controls="tr-help" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria" onclick="trToggleHelp()">?</button>
             <div class="gen-lang" role="group" aria-label="Langue des noms" data-i18n-attr="aria-label:tools.genealogy_lang_aria">
                 <button type="button" class="gen-lang-btn" id="tr-lang-fr" aria-pressed="true" lang="fr" onclick="trSetLang('fr')">A</button>
                 <button type="button" class="gen-lang-btn" id="tr-lang-he" aria-pressed="false" lang="he" onclick="trSetLang('he')">א</button>
@@ -2336,6 +2337,33 @@
             </div>
             <p class="gen-legend"><span class="gen-key tr-key is-sinai" data-i18n="tools.transmission_grp_sinai">Du Sinaï</span> <span class="gen-key tr-key is-zougot" data-i18n="tools.transmission_grp_zougot">Zougot</span> <span class="gen-key tr-key is-tannaim" data-i18n="tools.transmission_grp_tannaim">Tannaïm</span></p>
         </div>
+        <section class="tr-help hidden" id="tr-help" role="region" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria">
+            <button type="button" class="tr-help-close" onclick="trToggleHelp(false)" aria-label="Fermer" data-i18n-attr="aria-label:tools.transmission_help_close">×</button>
+            <h3 data-i18n="tools.transmission_help_title">Comment lire la carte</h3>
+            <p class="tool-small" data-i18n="tools.transmission_help_position"></p>
+            <h4 data-i18n="tools.transmission_help_marks_title">Les petits signes sur les cartes</h4>
+            <ul class="tr-help-list">
+                <li><span class="tr-help-sample"><span class="tr-role is-nassi" aria-hidden="true">♛</span></span><span data-i18n="tools.transmission_help_nassi"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-role is-avbeitdin" aria-hidden="true">⚖</span></span><span data-i18n="tools.transmission_help_avbeitdin"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-sinai is-group" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_group"></span></li>
+            </ul>
+            <h4 data-i18n="tools.transmission_help_lines_title">Les lignes</h4>
+            <ul class="tr-help-list">
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line " d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_maitre"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-pere" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_pere"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-second" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_second"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-famille" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_famille"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-far" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_doubt"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-chain" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_chain"></span></li>
+            </ul>
+            <p class="tool-small" data-i18n="tools.transmission_help_select"></p>
+            <h4 data-i18n="tools.transmission_help_groups_title">Les groupes de maîtres</h4>
+            <ul class="tr-help-list">
+                <li><span class="tr-help-sample"><span class="tr-help-card is-sinai" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_sinai"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-zougot" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_zougot"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-tannaim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_tannaim"></span></li>
+            </ul>
+        </section>
         <div class="gen-view" id="tr-view" tabindex="0" role="region" aria-label="Chaîne de transmission" data-i18n-attr="aria-label:tools.transmission_view_aria">
             <div class="gen-sizer" id="tr-sizer"><div class="gen-stage" id="tr-stage"></div></div>
         </div>
