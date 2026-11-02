@@ -18,7 +18,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -218,7 +218,7 @@
         ["מַקְלָא", "maqla", "quotidien", ["bâton"], null, "araméen", "Le bâton, pour marcher ou frapper.", "מקל", "מקל", 3],
         ["חַבְלָא", "ḥavla", "quotidien", ["corde"], null, "araméen", "La corde, pour attacher ou puiser l’eau.", "חבל", "חבל", 2],
         ["מַפְתְּחָא", "maftéḥa", "quotidien", ["clé"], null, "araméen", "La clé, dans les lois de la garde et du chabbat.", "מפתח", null, 3],
-        ["שְׁטָרָא", "chetara", "quotidien", ["acte écrit", "reconnaissance de dette"], null, "araméen", "Un document juridique : « שְׁטָר » est l’acte qui prouve une dette, un mariage ou une vente.", "שטר שטרי", "שטר", 2],
+        ["שְׁטָרָא", "chetara", "quotidien", ["acte écrit", "reconnaissance de dette"], null, "araméen", "Un document juridique : « שְׁטָר » est l’acte qui prouve une dette, un mariage ou une vente.", "שטרי", "שטר", 2],
         ["רֵישָׁא", "richa", "quotidien", ["début", "première partie", "tête"], null, "araméen", "Dans « רֵישָׁא וְסֵיפָא » : le début et la fin d’une Michna ; on se demande si les deux parties disent la même chose.", "ריש", "ראש", 1],
         ["סֵיפָא", "séfa", "quotidien", ["fin", "seconde partie"], null, "araméen", "Le contraire de רֵישָׁא : la fin d’une Michna, sa seconde partie.", "", null, 1],
         ["גּוּפָא", "goufa", "quotidien", ["corps", "le texte lui-même", "le fond"], null, "araméen", "Il reprend le texte de la Michna après une digression : « גּוּפָא » (revenons au fond).", "גוף", null, 1],
@@ -251,7 +251,7 @@
         ["סָבָא", "sava", "monde", ["vieillard", "grand-père"], null, "araméen", "Le vieux, l’ancien ; aussi le grand-père.", "סבי", "זקן", 2],
         ["יַנּוּקָא", "yanouqa", "monde", ["petit enfant", "nourrisson"], null, "araméen", "Un très jeune enfant ; « תִּינוֹק » en hébreu.", "ינוקי", null, 2],
         ["עַבְדָּא", "avda", "monde", ["esclave", "serviteur"], null, "araméen", "L’esclave cananéen et le serviteur, dans les lois de la vente et de l’affranchissement.", "עבדים עבדי", "עבד", 2],
-        ["בַּעְלָהּ", "baʿlah", "monde", ["son mari", "son maître"], "בעל", "araméen", "Le mari ; « בַּעַל » est aussi le propriétaire, le maître d’une chose.", "בעל", "בעל", 2],
+        ["בַּעְלָהּ", "baʿlah", "monde", ["son mari", "son maître"], "בעל", "araméen", "Le mari ; « בַּעַל » est aussi le propriétaire, le maître d’une chose.", "", "בעל", 2],
         ["בְּרָכָה", "bérakha", "priere", ["bénédiction"], "ברך", "hébreu", "Une bénédiction : ce que l’on dit avant ou après avoir joui d’un bien, ou à l’occasion d’un événement. Berakhot est le traité des bénédictions.", "ברכות", "ברכה", 2],
         ["מְבָרֵךְ", "mévarékh", "priere", ["il bénit", "il dit la bénédiction"], "ברך", "hébreu", "Celui qui prononce la bénédiction : « עַל מָה מְבָרֵךְ ? » (quelle bénédiction dit-on sur cela ?).", "מברכין בירך ברך", null, 2],
         ["תְּפִלָּה", "tefila", "priere", ["prière"], "פלל", "hébreu", "La prière, en particulier celle qu’on dit debout trois fois par jour (l’Amida).", "תפילה תפלות", "תפלה", 2],
@@ -342,7 +342,7 @@
         ["תּוֹפֵר", "tofér", "chabbat", ["il coud"], "תפר", "hébreu", "Coudre deux étoffes : au moins deux points.", "תפירה", null, 3],
         ["קוֹרֵעַ", "qoréaʿ", "chabbat", ["il déchire"], "קרע", "hébreu", "Déchirer pour recoudre ensuite : l’une des trente-neuf activités.", "קריעה", "קרע", 3],
         ["שׁוֹחֵט", "chohét", "chabbat", ["il abat (un animal)"], "שחט", "hébreu", "Abattre un animal : l’une des trente-neuf activités.", "שחיטה", "שחט", 3],
-        ["כּוֹתֵב", "kotév", "chabbat", ["il écrit"], "כתב", "hébreu", "Écrire au moins deux lettres : l’une des trente-neuf activités.", "כתיבה", "כתב", 3],
+        ["כּוֹתֵב", "kotév", "chabbat", ["il écrit"], "כתב", "hébreu", "Écrire au moins deux lettres : l’une des trente-neuf activités.", "", "כתב", 3],
         ["מוֹחֵק", "moḥéq", "chabbat", ["il efface"], "מחק", "hébreu", "Effacer pour écrire à la place : l’une des trente-neuf activités.", "מחיקה", null, 3],
         ["בּוֹנֶה", "boné", "chabbat", ["il construit"], "בנה", "hébreu", "Construire, même une petite chose : l’une des trente-neuf activités.", "בניה", "בנה", 3],
         ["סוֹתֵר", "sotér", "chabbat", ["il démolit"], "סתר", "hébreu", "Démolir pour reconstruire.", "סתירה", "סתר", 3],
@@ -566,7 +566,40 @@
         ["צַוָּאָה", "tsavaa", "batra", ["testament", "dernières volontés"], "צוה", "hébreu", "L’acte par lequel on dispose de ses biens avant de mourir. La Michna dit ce qu’on peut changer à l’ordre de l’héritage, et ce qu’on ne peut pas, car la Torah l’a fixé (Bava Batra, chapitre 8).", "צוואה מצווה", null, 3],
         ["מַתָּנָה", "matana", "batra", ["don", "cadeau"], "נתן", "hébreu", "Ce qu’on donne sans rien recevoir en retour : la Michna distingue le don qu’on fait de son vivant de celui qu’on fait en vue de sa mort (Bava Batra, chapitre 9).", "מתנות", "מתנה", 2],
         ["שְׁכִיב מְרַע", "chkhiv méraʿ", "batra", ["moribond", "celui qui est alité par la maladie"], null, "araméen", "Celui dont la maladie est grave : ses dispositions sont traitées avec plus de souplesse que celles d’un homme en bonne santé (Bava Batra, chapitre 9).", "", null, 3],
-        ["מַתְּנַת שְׁכִיב מְרַע", "matnat chkhiv méraʿ", "batra", ["don d’un moribond"], "נתן", "araméen", "Le don que fait celui qui se croit mourant : le Talmud dit qu’il vaut sans les formalités qu’exige un don ordinaire (Bava Batra, chapitre 9).", "", null, 3]
+        ["מַתְּנַת שְׁכִיב מְרַע", "matnat chkhiv méraʿ", "batra", ["don d’un moribond"], "נתן", "araméen", "Le don que fait celui qui se croit mourant : le Talmud dit qu’il vaut sans les formalités qu’exige un don ordinaire (Bava Batra, chapitre 9).", "", null, 3],
+        ["גֵּט", "guét", "guittin", ["acte de divorce", "get"], null, "hébreu", "L’acte écrit par lequel le mari renvoie sa femme (Deutéronome 24:1-3). Le traité Guittin (« les actes de divorce ») lui est consacré.", "גיטין גיטו", null, 2],
+        ["סֵפֶר כְּרִיתוּת", "séfér krithout", "guittin", ["acte de séparation (acte de divorce)"], "כרת", "hébreu", "Le nom biblique de l’acte de divorce : « וְכָתַב לָהּ סֵפֶר כְּרִיתֻת » (Deutéronome 24:1).", "", null, 3],
+        ["גֵּרוּשִׁין", "guéroushin", "guittin", ["divorce"], "גרש", "hébreu", "Le divorce, que la Torah fait dépendre d’un acte écrit remis à la femme (Deutéronome 24:1-3).", "גירושין מגרש", null, 3],
+        ["גְּרוּשָׁה", "gueroucha", "guittin", ["divorcée"], "גרש", "hébreu", "La femme à qui l’acte de divorce a été remis.", "מגורשת", null, 3],
+        ["אִשָּׁה", "icha", "guittin", ["femme", "épouse"], null, "hébreu", "La femme, l’épouse : l’acte de divorce la libère de son mari.", "נשים", "אשה", 2],
+        ["בַּעַל", "baʿal", "guittin", ["mari", "maître", "propriétaire"], "בעל", "hébreu", "Le mari de la femme, mais aussi le propriétaire d’un bien.", "בעלים", "בעל", 2],
+        ["הַמֵּבִיא גֵּט", "hamévi guét", "guittin", ["celui qui apporte un acte de divorce"], "בוא", "hébreu", "Les premiers mots du traité (Guittin 1:1) : celui qui apporte un acte d’outre-mer doit dire comment il a été écrit.", "", null, 3],
+        ["מְדִינַת הַיָּם", "mdinat hayam", "guittin", ["le pays d’outre-mer", "l’étranger"], null, "hébreu", "Un pays hors de la Terre d’Israël : la Michna y pose des règles particulières pour l’acte de divorce (Guittin 1:1).", "", null, 3],
+        ["בְּפָנַי נִכְתַּב וּבְפָנַי נֶחְתַּם", "béfanaï nikhtav oufanaï néḥtam", "guittin", ["devant moi il a été écrit et devant moi il a été signé"], null, "hébreu", "La déclaration que fait celui qui apporte l’acte d’outre-mer (Guittin 1:1).", "", null, 3],
+        ["שָׁלִיחַ", "chaliaḥ", "guittin", ["messager", "envoyé", "mandataire"], "שלח", "hébreu", "Quelqu’un qui agit au nom d’un autre : pour porter ou recevoir l’acte de divorce, par exemple (Guittin, chapitre 6).", "שליחות שלוחו", null, 2],
+        ["שְׁלִיחַ הוֹלָכָה", "chliaḥ holakha", "guittin", ["messager qui porte (l’acte)"], "שלח", "hébreu", "Celui que le mari charge de porter l’acte à sa femme.", "", null, 3],
+        ["שְׁלִיחַ קַבָּלָה", "chliaḥ qabala", "guittin", ["messager qui reçoit (l’acte)"], "שלח", "hébreu", "Celui que la femme charge de recevoir l’acte à sa place.", "", null, 3],
+        ["סוֹפֵר", "sofér", "guittin", ["scribe"], "ספר", "hébreu", "Celui qui écrit l’acte de divorce à la demande du mari.", "סופרים", "ספר", 3],
+        ["לִשְׁמָהּ", "lichmah", "guittin", ["pour elle (en vue d’elle)"], null, "hébreu", "L’acte doit être écrit en vue de ce mari et de cette femme : sinon il est invalide (Guittin 3:1).", "", null, 3],
+        ["כְּתִיבָה", "ktiva", "guittin", ["écriture", "le fait d’écrire"], "כתב", "hébreu", "L’acte de divorce doit être écrit, et non seulement dit.", "", null, 3],
+        ["חֲתִימָה", "ḥatima", "guittin", ["signature", "le fait de signer"], "חתם", "hébreu", "L’acte est signé par des témoins.", "חתום", null, 3],
+        ["עֵדֵי חֲתִימָה", "édé ḥatima", "guittin", ["les témoins de la signature"], "חתם", "hébreu", "Les témoins dont la signature rend l’acte valide.", "", null, 3],
+        ["עֵדֵי מְסִירָה", "édé mssira", "guittin", ["les témoins de la remise (de l’acte)"], "מסר", "hébreu", "Les témoins qui voient le mari remettre l’acte à sa femme.", "", null, 3],
+        ["מְסִירָה", "mssira", "guittin", ["remise", "le fait de remettre"], "מסר", "hébreu", "L’acte doit être remis à la femme : « וְנָתַן בְּיָדָהּ » (il le donnera dans sa main, Deutéronome 24:1).", "מוסר", null, 3],
+        ["זְמַן", "zman", "guittin", ["date", "temps"], "זמן", "hébreu", "La date inscrite sur l’acte : le Talmud en discute la nécessité.", "זמנו", null, 3],
+        ["שְׁטָר", "chtar", "guittin", ["acte écrit", "document"], null, "hébreu", "Un document juridique : acte de divorce, de dette, de vente… Voir aussi « שְׁטָרָא » (araméen).", "שטרות", "שטר", 2],
+        ["תִּקּוּן הָעוֹלָם", "tiqoun haʿolam", "guittin", ["la bonne marche du monde (de la société)"], "תקן", "hébreu", "La raison que la Michna donne à plusieurs règles qui protègent la femme ou le créancier : « מִפְּנֵי תִּקּוּן הָעוֹלָם » (Guittin 4:2-3).", "תיקון", null, 3],
+        ["מִפְּנֵי דַּרְכֵי שָׁלוֹם", "mipné darkhé chalom", "guittin", ["pour les voies de la paix"], "שלם", "hébreu", "La raison de règles qui évitent les conflits : on nourrit aussi les pauvres des autres peuples, par exemple (Guittin 5:8-9).", "", null, 3],
+        ["שָׁלוֹם", "chalom", "guittin", ["paix", "salut"], "שלם", "hébreu", "La paix ; aussi le salut qu’on se dit en se rencontrant.", "", "שלום", 2],
+        ["עֲגוּנָה", "aguna", "guittin", ["femme « enchaînée » (dont le mari a disparu)"], null, "hébreu", "La femme dont le mari a disparu sans lui remettre d’acte : elle ne peut pas se remarier. Les Sages ont assoupli certaines règles pour lui venir en aide.", "עגונות", null, 3],
+        ["שִׁחְרוּר", "chiḥrour", "guittin", ["affranchissement"], "חרר", "hébreu", "L’acte par lequel un maître libère son esclave (Guittin 4:4-5). Même racine que « liberté ».", "משוחרר", null, 3],
+        ["תְּנַאי", "tnai", "guittin", ["condition"], null, "hébreu", "Une condition posée à un acte : l’acte de divorce peut en comporter, ce que la Michna règle (Guittin, chapitre 7).", "תנאים", null, 3],
+        ["עַל מְנָת", "ʿal mnat", "guittin", ["à condition que"], null, "hébreu", "La formule de la condition : « הֲרֵי זֶה גִּטֵּךְ עַל מְנָת… » (voici ton acte, à condition que…) (Guittin, chapitre 7).", "", null, 3],
+        ["הֲרֵי זֶה גִּטֵּךְ", "haré zé guitékh", "guittin", ["voici ton acte de divorce"], null, "hébreu", "La formule par laquelle le mari remet l’acte, parfois avec une condition (Guittin 7:1).", "", null, 3],
+        ["הֲרֵי אַתְּ מֻתֶּרֶת לְכָל אָדָם", "haré at moutéret lékhol adam", "guittin", ["tu es permise à tout homme"], null, "hébreu", "Selon la Michna, l’essentiel de l’acte de divorce : ce qui libère la femme du mari (Guittin 9:3).", "", null, 3],
+        ["עֶרְוַת דָּבָר", "ʿervat davar", "guittin", ["chose honteuse (motif du divorce)"], null, "hébreu", "Le motif que la Torah donne au divorce (Deutéronome 24:1). Beit Chammaï n’y voient que l’adultère, Beit Hillel sont plus larges, Rabbi Akiva plus encore (Guittin 9:10).", "", null, 3],
+        ["גֵּט מְעֻשֶּׂה", "guét mouʿssé", "guittin", ["acte de divorce donné sous contrainte"], "עשה", "hébreu", "Un acte que le mari a donné de force : la Michna dit quand il reste valide (Guittin 9:8).", "", null, 3],
+        ["קִדּוּשִׁין", "qidouchin", "guittin", ["fiançailles", "consécration (mariage)"], "קדש", "hébreu", "L’acte par lequel un homme consacre une femme à lui seul : le traité Kiddouchin lui est consacré. Le divorce le dissout.", "קידושין מקדש", null, 3]
     ];
 
     var ABBREVIATIONS = [

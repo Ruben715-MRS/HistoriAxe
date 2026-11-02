@@ -9,7 +9,7 @@ import json
 import re
 import sys
 
-CATEGORIES = ['question', 'reponse', 'connecteur', 'source', 'raisonnement', 'droit', 'verbe', 'monde', 'quotidien', 'priere', 'chabbat', 'pessah', 'metsia', 'sanhedrin', 'batra']
+CATEGORIES = ['question', 'reponse', 'connecteur', 'source', 'raisonnement', 'droit', 'verbe', 'monde', 'quotidien', 'priere', 'chabbat', 'pessah', 'metsia', 'sanhedrin', 'batra', 'guittin']
 ABBR_CATEGORIES = ['question', 'raisonnement', 'source', 'texte', 'droit', 'sages']
 SAGE_GROUPS = ['zougot', 'tannaim', 'amoraim_israel', 'amoraim_babylonie']
 ORIGINS = ['araméen', 'hébreu', 'commun']

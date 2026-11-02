@@ -197,7 +197,7 @@
 מַקְלָא	maqla	quotidien	bâton	-	araméen	מקל	מקל	3	Le bâton, pour marcher ou frapper.
 חַבְלָא	ḥavla	quotidien	corde	-	araméen	חבל	חבל	2	La corde, pour attacher ou puiser l’eau.
 מַפְתְּחָא	maftéḥa	quotidien	clé	-	araméen	מפתח		3	La clé, dans les lois de la garde et du chabbat.
-שְׁטָרָא	chetara	quotidien	acte écrit; reconnaissance de dette	-	araméen	שטר שטרי	שטר	2	Un document juridique : « שְׁטָר » est l’acte qui prouve une dette, un mariage ou une vente.
+שְׁטָרָא	chetara	quotidien	acte écrit; reconnaissance de dette	-	araméen	שטרי	שטר	2	Un document juridique : « שְׁטָר » est l’acte qui prouve une dette, un mariage ou une vente.
 רֵישָׁא	richa	quotidien	début; première partie; tête	-	araméen	ריש	ראש	1	Dans « רֵישָׁא וְסֵיפָא » : le début et la fin d’une Michna ; on se demande si les deux parties disent la même chose.
 סֵיפָא	séfa	quotidien	fin; seconde partie	-	araméen			1	Le contraire de רֵישָׁא : la fin d’une Michna, sa seconde partie.
 גּוּפָא	goufa	quotidien	corps; le texte lui-même; le fond	-	araméen	גוף		1	Il reprend le texte de la Michna après une digression : « גּוּפָא » (revenons au fond).
@@ -230,7 +230,7 @@
 סָבָא	sava	monde	vieillard; grand-père	-	araméen	סבי	זקן	2	Le vieux, l’ancien ; aussi le grand-père.
 יַנּוּקָא	yanouqa	monde	petit enfant; nourrisson	-	araméen	ינוקי		2	Un très jeune enfant ; « תִּינוֹק » en hébreu.
 עַבְדָּא	avda	monde	esclave; serviteur	-	araméen	עבדים עבדי	עבד	2	L’esclave cananéen et le serviteur, dans les lois de la vente et de l’affranchissement.
-בַּעְלָהּ	baʿlah	monde	son mari; son maître	בעל	araméen	בעל	בעל	2	Le mari ; « בַּעַל » est aussi le propriétaire, le maître d’une chose.
+בַּעְלָהּ	baʿlah	monde	son mari; son maître	בעל	araméen		בעל	2	Le mari ; « בַּעַל » est aussi le propriétaire, le maître d’une chose.
 בְּרָכָה	bérakha	priere	bénédiction	ברך	hébreu	ברכות	ברכה	2	Une bénédiction : ce que l’on dit avant ou après avoir joui d’un bien, ou à l’occasion d’un événement. Berakhot est le traité des bénédictions.
 מְבָרֵךְ	mévarékh	priere	il bénit; il dit la bénédiction	ברך	hébreu	מברכין בירך ברך		2	Celui qui prononce la bénédiction : « עַל מָה מְבָרֵךְ ? » (quelle bénédiction dit-on sur cela ?).
 תְּפִלָּה	tefila	priere	prière	פלל	hébreu	תפילה תפלות	תפלה	2	La prière, en particulier celle qu’on dit debout trois fois par jour (l’Amida).
@@ -321,7 +321,7 @@
 תּוֹפֵר	tofér	chabbat	il coud	תפר	hébreu	תפירה		3	Coudre deux étoffes : au moins deux points.
 קוֹרֵעַ	qoréaʿ	chabbat	il déchire	קרע	hébreu	קריעה	קרע	3	Déchirer pour recoudre ensuite : l’une des trente-neuf activités.
 שׁוֹחֵט	chohét	chabbat	il abat (un animal)	שחט	hébreu	שחיטה	שחט	3	Abattre un animal : l’une des trente-neuf activités.
-כּוֹתֵב	kotév	chabbat	il écrit	כתב	hébreu	כתיבה	כתב	3	Écrire au moins deux lettres : l’une des trente-neuf activités.
+כּוֹתֵב	kotév	chabbat	il écrit	כתב	hébreu		כתב	3	Écrire au moins deux lettres : l’une des trente-neuf activités.
 מוֹחֵק	moḥéq	chabbat	il efface	מחק	hébreu	מחיקה		3	Effacer pour écrire à la place : l’une des trente-neuf activités.
 בּוֹנֶה	boné	chabbat	il construit	בנה	hébreu	בניה	בנה	3	Construire, même une petite chose : l’une des trente-neuf activités.
 סוֹתֵר	sotér	chabbat	il démolit	סתר	hébreu	סתירה	סתר	3	Démolir pour reconstruire.
@@ -546,3 +546,36 @@
 מַתָּנָה	matana	batra	don; cadeau	נתן	hébreu	מתנות	מתנה	2	Ce qu’on donne sans rien recevoir en retour : la Michna distingue le don qu’on fait de son vivant de celui qu’on fait en vue de sa mort (Bava Batra, chapitre 9).
 שְׁכִיב מְרַע	chkhiv méraʿ	batra	moribond; celui qui est alité par la maladie	-	araméen			3	Celui dont la maladie est grave : ses dispositions sont traitées avec plus de souplesse que celles d’un homme en bonne santé (Bava Batra, chapitre 9).
 מַתְּנַת שְׁכִיב מְרַע	matnat chkhiv méraʿ	batra	don d’un moribond	נתן	araméen			3	Le don que fait celui qui se croit mourant : le Talmud dit qu’il vaut sans les formalités qu’exige un don ordinaire (Bava Batra, chapitre 9).
+גֵּט	guét	guittin	acte de divorce; get	-	hébreu	גיטין גיטו		2	L’acte écrit par lequel le mari renvoie sa femme (Deutéronome 24:1-3). Le traité Guittin (« les actes de divorce ») lui est consacré.
+סֵפֶר כְּרִיתוּת	séfér krithout	guittin	acte de séparation (acte de divorce)	כרת	hébreu			3	Le nom biblique de l’acte de divorce : « וְכָתַב לָהּ סֵפֶר כְּרִיתֻת » (Deutéronome 24:1).
+גֵּרוּשִׁין	guéroushin	guittin	divorce	גרש	hébreu	גירושין מגרש		3	Le divorce, que la Torah fait dépendre d’un acte écrit remis à la femme (Deutéronome 24:1-3).
+גְּרוּשָׁה	gueroucha	guittin	divorcée	גרש	hébreu	מגורשת		3	La femme à qui l’acte de divorce a été remis.
+אִשָּׁה	icha	guittin	femme; épouse	-	hébreu	נשים	אשה	2	La femme, l’épouse : l’acte de divorce la libère de son mari.
+בַּעַל	baʿal	guittin	mari; maître; propriétaire	בעל	hébreu	בעלים	בעל	2	Le mari de la femme, mais aussi le propriétaire d’un bien.
+הַמֵּבִיא גֵּט	hamévi guét	guittin	celui qui apporte un acte de divorce	בוא	hébreu			3	Les premiers mots du traité (Guittin 1:1) : celui qui apporte un acte d’outre-mer doit dire comment il a été écrit.
+מְדִינַת הַיָּם	mdinat hayam	guittin	le pays d’outre-mer; l’étranger	-	hébreu			3	Un pays hors de la Terre d’Israël : la Michna y pose des règles particulières pour l’acte de divorce (Guittin 1:1).
+בְּפָנַי נִכְתַּב וּבְפָנַי נֶחְתַּם	béfanaï nikhtav oufanaï néḥtam	guittin	devant moi il a été écrit et devant moi il a été signé	-	hébreu			3	La déclaration que fait celui qui apporte l’acte d’outre-mer (Guittin 1:1).
+שָׁלִיחַ	chaliaḥ	guittin	messager; envoyé; mandataire	שלח	hébreu	שליחות שלוחו		2	Quelqu’un qui agit au nom d’un autre : pour porter ou recevoir l’acte de divorce, par exemple (Guittin, chapitre 6).
+שְׁלִיחַ הוֹלָכָה	chliaḥ holakha	guittin	messager qui porte (l’acte)	שלח	hébreu			3	Celui que le mari charge de porter l’acte à sa femme.
+שְׁלִיחַ קַבָּלָה	chliaḥ qabala	guittin	messager qui reçoit (l’acte)	שלח	hébreu			3	Celui que la femme charge de recevoir l’acte à sa place.
+סוֹפֵר	sofér	guittin	scribe	ספר	hébreu	סופרים	ספר	3	Celui qui écrit l’acte de divorce à la demande du mari.
+לִשְׁמָהּ	lichmah	guittin	pour elle (en vue d’elle)	-	hébreu			3	L’acte doit être écrit en vue de ce mari et de cette femme : sinon il est invalide (Guittin 3:1).
+כְּתִיבָה	ktiva	guittin	écriture; le fait d’écrire	כתב	hébreu			3	L’acte de divorce doit être écrit, et non seulement dit.
+חֲתִימָה	ḥatima	guittin	signature; le fait de signer	חתם	hébreu	חתום		3	L’acte est signé par des témoins.
+עֵדֵי חֲתִימָה	édé ḥatima	guittin	les témoins de la signature	חתם	hébreu			3	Les témoins dont la signature rend l’acte valide.
+עֵדֵי מְסִירָה	édé mssira	guittin	les témoins de la remise (de l’acte)	מסר	hébreu			3	Les témoins qui voient le mari remettre l’acte à sa femme.
+מְסִירָה	mssira	guittin	remise; le fait de remettre	מסר	hébreu	מוסר		3	L’acte doit être remis à la femme : « וְנָתַן בְּיָדָהּ » (il le donnera dans sa main, Deutéronome 24:1).
+זְמַן	zman	guittin	date; temps	זמן	hébreu	זמנו		3	La date inscrite sur l’acte : le Talmud en discute la nécessité.
+שְׁטָר	chtar	guittin	acte écrit; document	-	hébreu	שטרות	שטר	2	Un document juridique : acte de divorce, de dette, de vente… Voir aussi « שְׁטָרָא » (araméen).
+תִּקּוּן הָעוֹלָם	tiqoun haʿolam	guittin	la bonne marche du monde (de la société)	תקן	hébreu	תיקון		3	La raison que la Michna donne à plusieurs règles qui protègent la femme ou le créancier : « מִפְּנֵי תִּקּוּן הָעוֹלָם » (Guittin 4:2-3).
+מִפְּנֵי דַּרְכֵי שָׁלוֹם	mipné darkhé chalom	guittin	pour les voies de la paix	שלם	hébreu			3	La raison de règles qui évitent les conflits : on nourrit aussi les pauvres des autres peuples, par exemple (Guittin 5:8-9).
+שָׁלוֹם	chalom	guittin	paix; salut	שלם	hébreu		שלום	2	La paix ; aussi le salut qu’on se dit en se rencontrant.
+עֲגוּנָה	aguna	guittin	femme « enchaînée » (dont le mari a disparu)	-	hébreu	עגונות		3	La femme dont le mari a disparu sans lui remettre d’acte : elle ne peut pas se remarier. Les Sages ont assoupli certaines règles pour lui venir en aide.
+שִׁחְרוּר	chiḥrour	guittin	affranchissement	חרר	hébreu	משוחרר		3	L’acte par lequel un maître libère son esclave (Guittin 4:4-5). Même racine que « liberté ».
+תְּנַאי	tnai	guittin	condition	-	hébreu	תנאים		3	Une condition posée à un acte : l’acte de divorce peut en comporter, ce que la Michna règle (Guittin, chapitre 7).
+עַל מְנָת	ʿal mnat	guittin	à condition que	-	hébreu			3	La formule de la condition : « הֲרֵי זֶה גִּטֵּךְ עַל מְנָת… » (voici ton acte, à condition que…) (Guittin, chapitre 7).
+הֲרֵי זֶה גִּטֵּךְ	haré zé guitékh	guittin	voici ton acte de divorce	-	hébreu			3	La formule par laquelle le mari remet l’acte, parfois avec une condition (Guittin 7:1).
+הֲרֵי אַתְּ מֻתֶּרֶת לְכָל אָדָם	haré at moutéret lékhol adam	guittin	tu es permise à tout homme	-	hébreu			3	Selon la Michna, l’essentiel de l’acte de divorce : ce qui libère la femme du mari (Guittin 9:3).
+עֶרְוַת דָּבָר	ʿervat davar	guittin	chose honteuse (motif du divorce)	-	hébreu			3	Le motif que la Torah donne au divorce (Deutéronome 24:1). Beit Chammaï n’y voient que l’adultère, Beit Hillel sont plus larges, Rabbi Akiva plus encore (Guittin 9:10).
+גֵּט מְעֻשֶּׂה	guét mouʿssé	guittin	acte de divorce donné sous contrainte	עשה	hébreu			3	Un acte que le mari a donné de force : la Michna dit quand il reste valide (Guittin 9:8).
+קִדּוּשִׁין	qidouchin	guittin	fiançailles; consécration (mariage)	קדש	hébreu	קידושין מקדש		3	L’acte par lequel un homme consacre une femme à lui seul : le traité Kiddouchin lui est consacré. Le divorce le dissout.
