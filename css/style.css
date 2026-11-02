@@ -14590,6 +14590,7 @@ body[data-view-profile="religieux"] .league-btn {
 .leader-name { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
 .leader-name strong { font-size: 15px; }
 .leader-name small { font-size: 12px; color: #334155; }
+.leader-name .leader-civil { font-size: 11px; color: #64748b; font-style: italic; }
 .leaders-divider {
     display: flex;
     align-items: center;
