@@ -167,7 +167,7 @@
 
     function toRows(rows) {
         return rows.map(function (r) {
-            return { from: r[0], to: r[1], name: r[2], title: capitalize(r[3]), group: r[4], party: r[5] || null, sub: r[6] || null };
+            return { from: r[0], to: r[1], name: r[2], title: capitalize(r[3]), group: r[4], party: r[5] || null, sub: r[6] || null, civil: r[7] || null };
         });
     }
 

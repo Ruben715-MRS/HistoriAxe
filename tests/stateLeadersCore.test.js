@@ -212,3 +212,16 @@ test('vice-présidents américains : le sous-texte dit sous quel président chac
     const found = S.search(S.rowsOf('etats_unis', 'vice'), 'Eisenhower').map(it => it.row.name);
     assert.deepStrictEqual(found, ['Richard Nixon']);
 });
+
+test('chefs d’État : les papes légitimes ont chacun un numéro, et le nom de naissance est une chaîne ou absent', () => {
+    const { vatican } = require('../js/stateLeadersData.js');
+    const popes = vatican.rows.filter(r => r[3] === 'Pape');
+    assert.strictEqual(popes.length, 265, '265 papes distincts (Benoît IX compté une fois)');
+    popes.forEach(r => {
+        assert.ok(typeof r[6] === 'string' && r[6].startsWith('n° '), 'numéro dans le sous-titre pour ' + r[2]);
+        assert.ok(r[7] === null || typeof r[7] === 'string', 'nom de naissance : chaîne ou null pour ' + r[2]);
+    });
+    const dernier = popes[popes.length - 1];
+    assert.strictEqual(dernier[2], 'Léon XIV');
+    assert.ok(dernier[6].startsWith('n° 267'), 'Léon XIV est le 267e numéro');
+});

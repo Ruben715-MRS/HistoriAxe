@@ -126,6 +126,13 @@ function leadersRender(query) {
         small.textContent = r.sub || r.title;
         name.appendChild(strong);
         name.appendChild(small);
+        // La troisième ligne, facultative : le nom de naissance (papes), quand il est connu.
+        if (r.civil) {
+            const civil = document.createElement('span');
+            civil.className = 'leader-civil';
+            civil.textContent = r.civil;
+            name.appendChild(civil);
+        }
         line.appendChild(dates);
         line.appendChild(name);
         list.appendChild(line);
