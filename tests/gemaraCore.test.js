@@ -92,12 +92,12 @@ test('recherche en araméen : les formes écrites du texte mènent au mot', () =
 test('recherche par racine : toute la famille, dans l\'ordre du dictionnaire', () => {
     const r = G.search('סבר');
     assert.equal(r.kind, 'root');
-    assert.deepEqual(r.family.map(e => e.he), ['קָסָבַר', 'סְבָרָא', 'מִסְתַּבְּרָא']);
+    assert.deepEqual(r.family.map(e => e.he), ['קָסָבַר', 'סְבָרָא', 'מִסְתַּבְּרָא', 'סָבַר']);
     // La famille de « enseigner » : tout ce qui s'enseigne (la braïta, la Michna, « nous avons appris »), dans l'ordre du dictionnaire.
     const tana = G.search('תנה').family.map(e => e.he);
     ['תָּנוּ רַבָּנַן', 'תַּנְיָא', 'מַתְנִיתִין', 'תָּנָא', 'תְּנַן', 'מַתְנִיתָא'].forEach(w => assert.ok(tana.includes(w), w + ' dans la famille de תנה'));
     assert.ok(!tana.includes('מִשְׁנָה'), 'la Michna vient de « répéter » (שנה), pas de « enseigner »');
-    assert.deepEqual(G.family('סְבַר').map(e => e.he), ['קָסָבַר', 'סְבָרָא', 'מִסְתַּבְּרָא'], 'la racine peut être vocalisée');
+    assert.deepEqual(G.family('סְבַר').map(e => e.he), ['קָסָבַר', 'סְבָרָא', 'מִסְתַּבְּרָא', 'סָבַר'], 'la racine peut être vocalisée');
 });
 
 test('recherche en français : sans accents ni majuscules, du plus exact au plus lointain', () => {

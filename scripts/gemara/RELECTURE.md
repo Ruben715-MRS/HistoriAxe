@@ -12,7 +12,7 @@ Les remarques ont été écrites de mémoire, sans édition du Talmud sous les y
 
 Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à supprimer ». Je modifie alors les fichiers de données et je republie.
 
-**Total : 308 remarques en A, 167 en B, 430 en C**, plus 6 lignes sans remarque.
+**Total : 308 remarques en A, 168 en B, 494 en C**, plus 6 lignes sans remarque.
 
 ## Vue d'ensemble
 
@@ -24,7 +24,7 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | Citer une source | 2 | 4 | 13 | 0 |
 | Raisonner | 0 | 1 | 8 | 0 |
 | Droit | 1 | 2 | 27 | 0 |
-| Verbes courants | 2 | 2 | 32 | 0 |
+| Verbes courants | 2 | 3 | 96 | 0 |
 | Personnes, famille, temps, nombres | 1 | 0 | 32 | 0 |
 | Vie quotidienne | 1 | 1 | 49 | 0 |
 | Berakhot (prière et bénédictions) | 13 | 10 | 24 | 0 |
@@ -334,6 +334,7 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | A | בָּעֵי | il demande | Dans « בָּעֵי רַבִּי… » : Rabbi un tel pose la question. Voir אִיבַּעְיָא לְהוּ. |  |
 | B | הֲדַר | il est revenu | Dans « הָדַר בֵּיהּ » : il est revenu sur son avis. |  |
 | B | חָזַר | il est revenu | Le « revenir » de l’hébreu : on dit aussi « חָזַר בּוֹ » pour changer d’avis. |  |
+| B | סָבַר | il pense | Voisin de קָסָבַר ; introduit l’avis d’un maître. |  |
 | C | אֲתָא | il est venu | « הָא אֲתָא » : « le voici qui vient ». Aussi : « אָתֵי » (il vient). |  |
 | C | אֲזַל | il est allé | Dans les récits : « אֲזַל » (il est allé) et « אָזֵיל » (il va). |  |
 | C | עֲבַד | il a fait | Le verbe « faire » en araméen, à côté de « עָבַד » (servir) en hébreu. |  |
@@ -366,6 +367,70 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | C | נְסַב | il a pris | Dans « נְסִיבָא לֵיהּ » : il l’a épousée. |  |
 | C | סָלֵיק | il monte | Monter à Jérusalem, en Terre d’Israël, ou remonter d’un raisonnement à une conclusion. |  |
 | C | נָחֵית | il descend | Descendre ; aussi « descendre » à un raisonnement, ou en Babylonie. |  |
+| C | קָא | marque l’action en cours ou l’insistance (« il est en train de dire ») | Petit mot placé devant un verbe pour dire qu’on est en train de faire quelque chose, ou pour insister : קָא אָמַר « il dit (là) », קָא מִיפַּלְגִי « ils sont en désaccord sur ceci ». |  |
+| C | מָצֵי | il peut | Verbe très fréquent dans le raisonnement : לָא מָצֵי « il ne peut pas (dire cela) ». |  |
+| C | נִיחָא | ça va | Se dit quand une explication ou un cas se comprend sans difficulté : הָא נִיחָא « cela, c’est clair ». |  |
+| C | אַקְשִׁי | il a objecté | Il pose une question difficile sur ce qui vient d’être dit ; le participe מַקְשֵׁי introduit l’objection. |  |
+| C | רָמֵי | il oppose (un texte à un autre) | On confronte deux sources qui se contredisent : רָמֵי « ceci contredit cela », רָמִינְהוּ « on les a opposés ». |  |
+| C | שָׁרֵי | il permet | Le contraire d’אָסוּר. Peut aussi vouloir dire « il commence » dans certains contextes. |  |
+| C | אָסַר | il a interdit | Le contraire de שָׁרֵי ou de הִתִּיר. |  |
+| C | עָיֵיל | il entre | Se dit de quelqu’un qui entre dans un lieu ou dans une discussion. |  |
+| C | מְטָא | il est arrivé | Se dit aussi d’un moment qui arrive : מְטָא זְמַן « le moment est venu ». |  |
+| C | שְׁבַק | il a laissé | Sert aussi dans les formules de renoncement à un bien ou à un droit. |  |
+| C | שְׁדָא | il a jeté | Se dit aussi d’un acte qu’on « rejette » sur quelqu’un. |  |
+| C | נְקַט | il a tenu | Dans la discussion : « il a pris tel cas pour exemple ». |  |
+| C | פְּלִיג | il diverge | Le singulier de פְּלִיגִי. |  |
+| C | אִיתְמַר | il a été dit | Introduit un enseignement des maîtres transmis : אִיתְמַר « on a dit ». |  |
+| C | אַיְיתֵי | il a apporté | On amène un verset, une preuve ou un objet : מַיְיתֵי « il apporte (comme preuve) ». |  |
+| C | אַפֵּיק | il a sorti | Forme causative de נָפַק : « il a sorti ». |  |
+| C | קָם | il s’est levé | Aussi dans les formules légales où l’on « se tient » sur un cas. |  |
+| C | תְּפַס | il a saisi | Il tient fermement une chose. |  |
+| C | אַחְזֵי | il a montré | La forme causative de חֲזָא : « il a fait voir ». |  |
+| C | שְׁאֵיל | il a demandé (une question) | Sert aussi dans le contexte de l’emprunt. |  |
+| C | קְבַע | il a fixé | Un lieu, une règle ou un moment qu’on fixe. |  |
+| C | חֲשִׁיב | il compte | Se dit de ce qui a de la valeur ou de ce qu’on prend en compte. |  |
+| C | צָרִיךְ | il faut | Verbe de nécessité : צָרִיךְ לוֹמַר « il faut dire ». |  |
+| C | פָּטַר | il a exempté | Le verbe de פָּטוּר. |  |
+| C | אוֹדִי | il a reconnu | Reconnaître un fait ou un tort : voir aussi מוֹדֶה. |  |
+| C | תְּבַע | il a réclamé (une dette) | Celui qui réclame son dû. |  |
+| C | מְחַל | il a pardonné | Renoncement à une créance ou pardon d’une offense. |  |
+| C | נָתַן | il a donné | L’équivalent hébreu de יְהַב. |  |
+| C | גָּנַב | il a volé | Le verbe de גְּנֵבָה. |  |
+| C | גָּזַל | il a pris de force | Le verbe de גְּזֵלָה. |  |
+| C | קָרַב | il s’est approché | Aussi : l’offrande qu’on « approche » de l’autel. |  |
+| C | חָלַק | il a partagé | Partager un bien, ou ne pas être d’accord. |  |
+| C | דָּחֵי | il repousse | Écarter une preuve ou une explication : דָּחֵי « il la repousse ». |  |
+| C | סַיֵּיעַ | il a soutenu | Apporter une preuve à une opinion : מְסַיֵּיעַ לֵיהּ « il l’appuie ». |  |
+| C | לָמַד | il a appris | Le verbe de la déduction : « il l’a appris de… ». |  |
+| C | הוֹרָה | il a enseigné la règle | Rendre une décision de halakha. |  |
+| C | הִתִּיר | il a rendu permis | Le contraire d’אָסַר. |  |
+| C | טִהֵר | il a rendu pur | Rendre pur ; le contraire de טִמֵּא. |  |
+| C | זָכָה | il a gagné | Obtenir un droit ou un mérite : « il a acquis ». |  |
+| C | קָנָה | il a acquis | Le verbe de קִנְיָן. |  |
+| C | הִקְנָה | il a transféré la propriété | Faire acquérir à un autre. |  |
+| C | שָׁמַר | il a gardé | Le verbe de שׁוֹמֵר. |  |
+| C | כָּתַב | il a écrit | Le verbe de כְּתִיב. |  |
+| C | הָלַךְ | il est allé | L’équivalent hébreu de אֲזַל. |  |
+| C | בָּא | il est venu | L’équivalent hébreu de אֲתָא. |  |
+| C | יָצָא | il est sorti | L’équivalent hébreu de נְפַק. |  |
+| C | נִכְנַס | il est entré | Entrer dans un lieu ou dans une période. |  |
+| C | עָמַד | il s’est tenu debout | Verbe de position et d’arrêt. |  |
+| C | יָשַׁב | il s’est assis | L’équivalent hébreu de יְתֵיב. |  |
+| C | שָׁאַל | il a demandé | L’équivalent hébreu de שְׁאֵיל. |  |
+| C | הֵשִׁיב | il a répondu | Répondre, ou rendre un bien. |  |
+| C | הוֹסִיף | il a ajouté | Ajouter à un montant ou à une règle. |  |
+| C | הִתְחִיל | il a commencé | Entamer une action ou un discours. |  |
+| C | גָּמַר | il a terminé | Terminer, ou conclure. Voisin de גְּמָרָא. |  |
+| C | שָׁתָה | il a bu | Le verbe de la boisson. |  |
+| C | לָבַשׁ | il a porté (un vêtement) | Se vêtir. |  |
+| C | נָשָׂא | il a porté | Porter un fardeau, ou épouser une femme. |  |
+| C | עָשָׂה | il a fait | L’équivalent hébreu de עֲבַד. |  |
+| C | הָיָה | il a été | L’équivalent hébreu de הֲוָה. |  |
+| C | רָאָה | il a vu | L’équivalent hébreu de חֲזָא. |  |
+| C | הֵבִיא | il a apporté | L’équivalent hébreu de אַיְיתֵי. |  |
+| C | קִיֵּים | il a accompli | Accomplir un commandement ou maintenir une règle. |  |
+| C | בִּטֵּל | il a annulé | Annuler un acte, une règle ou un contrat. |  |
+| C | מִיבָּעֵי לֵיהּ | il aurait dû dire | Une objection : si le texte voulait dire cela, il aurait dû l’exprimer ainsi. |  |
 
 ## Personnes, famille, temps, nombres
 

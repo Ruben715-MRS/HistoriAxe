@@ -910,12 +910,12 @@ test('dictionnaire français – araméen (Guémara) : recherche dans les deux s
     await page.locator('#tool-gemara-input').fill('אמרינן');
     await expect(page.locator('#tool-gemara-list .lex-card').first()).toContainText('Trouvé par sa forme dans le texte');
 
-    // Un clic sur la racine : toute la famille (קָסָבַר, סְבָרָא et מִסְתַּבְּרָא).
+    // Un clic sur la racine : toute la famille (קָסָבַר, סְבָרָא, מִסְתַּבְּרָא et סָבַר).
     await page.locator('#tool-gemara-input').fill('סברא');
     await page.locator('#tool-gemara-list .lex-card').first().getByRole('button', { name: /Voir tous les mots de la racine/ }).click();
     await expect(page.locator('#tool-gemara-input')).toHaveValue('סבר');
-    await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(3);
-    await expect(page.locator('#tool-gemara-msg')).toContainText('3 mots');
+    await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(4);
+    await expect(page.locator('#tool-gemara-msg')).toContainText('4 mots');
 
     // Les filtres se combinent ; le tier se désactive par un second clic, la catégorie par « Toutes ».
     await page.locator('#tool-gemara-input').fill('');
