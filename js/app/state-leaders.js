@@ -96,7 +96,7 @@ function leadersRender(query) {
         }
         const r = it.row;
         const line = document.createElement('div');
-        line.className = 'leader-row';
+        line.className = r.framed ? 'leader-row leader-framed' : 'leader-row';
         line.style.background = it.color;
         const dates = document.createElement('div');
         dates.className = 'leader-dates';
