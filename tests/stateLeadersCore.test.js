@@ -232,7 +232,7 @@ test('chefs d’État : les papes légitimes ont chacun un numéro, et le nom de
 
 test('chefs d’État : chaque pays a un continent connu, et le menu est groupé par continent dans l’ordre prévu', () => {
     const list = S.countryList();
-    assert.strictEqual(list.length, 34, '34 pays, France comprise');
+    assert.strictEqual(list.length, 39, '39 pays, France comprise');
     assert.ok(list.every(c => c.continent !== 'Autres'), 'aucun pays sans continent');
     const order = [];
     list.forEach(c => { if (order[order.length - 1] !== c.continent) order.push(c.continent); });
