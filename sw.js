@@ -12,7 +12,7 @@
 // 'install' recharge tout depuis le réseau. Un pack de langue ou un texte
 // d'UI modifié qui ne s'affiche pas malgré un déploiement réussi est
 // généralement le signe que l'un de ces deux numéros n'a pas été incrémenté.
-const CACHE_VERSION = '1.4.442';
+const CACHE_VERSION = '1.4.443';
 const APP_SHELL_CACHE = `historiaxe-shell-v${CACHE_VERSION}`;
 const DATA_CACHE = 'historiaxe-data-v1.0.192';
 
@@ -45,6 +45,7 @@ const APP_SHELL_FILES = [
     './css/tailwind.generated.css',
     './css/fonts.css',
     './assets/fonts/inter-latin.woff2',
+    './assets/fonts/torah/noto-serif-hebrew.woff2',
     './assets/fonts/material-symbols-outlined.woff2',
     // L'Atlas des écritures : ses données et ses polices (un sous-ensemble Noto par écriture, voir scripts/writing/build_fonts.py), précachées pour
     // qu'il marche dès le premier lancement hors ligne.
@@ -230,6 +231,7 @@ const APP_SHELL_FILES = [
     './js/app/statuts.js',
     './js/gematriaCore.js',
     './js/app/gematria.js',
+    './js/app/torah.js',
     './js/lexiconData.js',
     './js/lexiconForms.js',
     './js/lexiconCore.js',

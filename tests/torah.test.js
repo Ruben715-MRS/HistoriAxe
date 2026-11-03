@@ -63,6 +63,41 @@ test('le ketiv et le qere : 33 cas, et la lecture change le texte', () => {
 });
 
 // ---------------------------------------------------------------------------
+// Index des chapitres (écran)
+// ---------------------------------------------------------------------------
+
+test('chapterIndex : 187 chapitres, 50/40/27/36/34 par livre, sans trou ni chevauchement', () => {
+    const idx = T.chapterIndex(blocks);
+    assert.equal(idx.length, 187);
+    const per = {};
+    idx.forEach((c) => { per[c.book] = (per[c.book] || 0) + 1; });
+    assert.deepEqual(per, { 1: 50, 2: 40, 3: 27, 4: 36, 5: 34 });
+    assert.equal(idx[0].start, 0);
+    assert.equal(idx[idx.length - 1].end, blocks.length);
+    for (let k = 0; k + 1 < idx.length; k++) {
+        assert.equal(idx[k].end, idx[k + 1].start, `trou après ${idx[k].book}:${idx[k].chapter}`);
+        assert.ok(idx[k].end > idx[k].start, `chapitre vide ${idx[k].book}:${idx[k].chapter}`);
+    }
+});
+
+test('chapterIndex : les versets de chaque chapitre tombent dans son intervalle de blocs', () => {
+    const idx = T.chapterIndex(blocks);
+    const span = new Map(idx.map((c) => [c.book + ':' + c.chapter, c]));
+    blocks.forEach((b, i) => {
+        b.verses.forEach((v) => {
+            const c = span.get(v.book + ':' + v.chapter);
+            assert.ok(i >= c.start && i < c.end, `verset ${v.book}:${v.chapter}:${v.verse} hors de son chapitre`);
+        });
+    });
+});
+
+test('chapterIndex : le total des versets reste 5 846 à travers les chapitres', () => {
+    const idx = T.chapterIndex(blocks);
+    const total = idx.reduce((sum, c) => sum + blocks.slice(c.start, c.end).reduce((n, b) => n + b.verses.length, 0), 0);
+    assert.equal(total, 5846);
+});
+
+// ---------------------------------------------------------------------------
 // Modes d'affichage
 // ---------------------------------------------------------------------------
 

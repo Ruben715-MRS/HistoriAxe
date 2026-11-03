@@ -112,6 +112,24 @@
         });
     }
 
+    // Index des chapitres : pour chaque chapitre (livre, chapitre), le premier bloc qui porte un de ses versets,
+    // et le bloc où commence le suivant (fin exclue). Une ligne de la source n'est pas découpée au verset : le bloc
+    // appartient au chapitre dont un verset y commence en dernier. Renvoie [{ book, chapter, start, end }] dans l'ordre.
+    function chapterIndex(blocks) {
+        var chapters = [];
+        var seen = {};
+        blocks.forEach(function (block, i) {
+            block.verses.forEach(function (v) {
+                var key = v.book + ':' + v.chapter;
+                if (seen[key]) return;
+                seen[key] = true;
+                chapters.push({ book: v.book, chapter: v.chapter, start: i, end: blocks.length });
+            });
+        });
+        for (var k = 0; k + 1 < chapters.length; k++) chapters[k].end = chapters[k + 1].start;
+        return chapters;
+    }
+
     // Chargeur : `fetchFn(url)` doit renvoyer une réponse façon fetch. Renvoie une fonction `load()`
     // qui résout vers les blocs décodés ; le téléchargement n'a lieu qu'au premier appel.
     function createLoader(fetchFn, url) {
@@ -148,6 +166,7 @@
         stripMarks: stripMarks,
         decode: decode,
         blockLines: blockLines,
+        chapterIndex: chapterIndex,
         segmentText: segmentText,
         createLoader: createLoader,
         load: load

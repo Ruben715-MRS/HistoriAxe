@@ -1,0 +1,77 @@
+// Écran « Torah » de l'Atelier (js/app/torah.js) : branchement dans index.html, le registre des outils, les textes,
+// la police, et le précache du service worker. La logique (index des chapitres, modes) est testée dans torah.test.js.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+const html = read('index.html');
+const tools = read('js/app/tools.js');
+const screen = read('js/app/torah.js');
+const sw = read('sw.js');
+const ui = JSON.parse(read('ui/fr.json')).tools;
+
+test('l\'écran existe, avec son retour et sa carte dans le hub « Bible et tradition »', () => {
+    assert.ok(html.includes('id="screen-tool-torah"'));
+    assert.ok(html.includes("toolBack('torah')"));
+    assert.ok(html.includes("openTool('torah', 'screen-tools')"));
+});
+
+test('le registre des outils connaît l\'écran et son initialisation', () => {
+    assert.match(tools, /torah: 'screen-tool-torah'/);
+    assert.match(tools, /torah: toolTorahInit/);
+});
+
+test('les scripts se chargent dans le bon ordre : torahCore avant torah.js, et torah.js après la guématria', () => {
+    const scripts = [...html.matchAll(/<script src="(js\/[^"]+)"><\/script>/g)].map((m) => m[1]);
+    const core = scripts.indexOf('js/torahCore.js');
+    const app = scripts.indexOf('js/app/torah.js');
+    const gem = scripts.indexOf('js/app/gematria.js');
+    assert.ok(core >= 0 && app >= 0 && gem >= 0);
+    assert.ok(core < app, 'torahCore.js doit précéder js/app/torah.js');
+    assert.equal(app, gem + 1, 'torah.js suit gematria.js');
+});
+
+test('chaque clé de texte utilisée existe dans ui/fr.json, y compris les clés construites à partir d\'une valeur', () => {
+    const literal = [...screen.matchAll(/t\('(tools\.torah_[a-z_]+)'(?=[,)])/g)].map((m) => m[1].replace(/^tools\./, ''));
+    const attrs = [...html.matchAll(/data-i18n(?:-attr)?="([^"]*)"/g)]
+        .flatMap((m) => m[1].split(',').map((x) => x.replace(/^[^:]*:/, '')))
+        .filter((k) => k.startsWith('tools.torah_'))
+        .map((k) => k.replace(/^tools\./, ''));
+    // Clés construites : préfixe + valeur (livres 1 à 5, affichage, lecture, aliyah).
+    const built = [1, 2, 3, 4, 5].map((n) => 'torah_book_' + n)
+        .concat(['full', 'vowels', 'consonants'].map((m) => 'torah_vowels_' + m))
+        .concat(['qere', 'ketiv'].map((r) => 'torah_reading_' + r))
+        .concat(['torah_aliyah', 'torah_aliyah_double']);
+    const needed = new Set([...literal, ...attrs, ...built]);
+    assert.ok(needed.size >= 25, `trop peu de clés repérées : ${needed.size}`);
+    for (const k of needed) assert.ok(k in ui, `clé absente de ui/fr.json : tools.${k}`);
+});
+
+test('les clés construites par le code correspondent aux valeurs réelles', () => {
+    assert.match(screen, /'tools\.torah_book_' \+ book/);
+    assert.match(screen, /keyPrefix \+ value/);
+    assert.match(screen, /'tools\.torah_vowels_'/);
+    assert.match(screen, /'tools\.torah_reading_'/);
+    assert.match(read('js/torahCore.js'), /var MODES = \['full', 'vowels', 'consonants'\];/);
+    assert.match(read('js/torahCore.js'), /var READINGS = \['qere', 'ketiv'\];/);
+});
+
+test('la police de la Torah est présente, sous licence, et déclarée', () => {
+    assert.ok(fs.existsSync(path.join(root, 'assets/fonts/torah/noto-serif-hebrew.woff2')));
+    assert.match(read('assets/fonts/torah/OFL.txt'), /SIL Open Font License/);
+    assert.match(read('css/fonts.css'), /font-family: 'HX Torah'/);
+    assert.match(read('css/fonts.css'), /assets\/fonts\/torah\/noto-serif-hebrew\.woff2/);
+});
+
+test('le service worker précache le script de l\'écran et la police', () => {
+    assert.ok(sw.includes("'./js/app/torah.js'"));
+    assert.ok(sw.includes("'./assets/fonts/torah/noto-serif-hebrew.woff2'"));
+    assert.ok(sw.includes("'./js/torahCore.js'"));
+});
+
+test('la saisie ne passe jamais par innerHTML : le texte vient de la source', () => {
+    assert.doesNotMatch(screen, /innerHTML/);
+});

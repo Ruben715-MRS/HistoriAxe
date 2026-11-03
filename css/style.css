@@ -15577,3 +15577,13 @@ body[data-view-profile="religieux"] .league-btn {
 .gemara-conj-table td { text-align: end; }
 .gemara-conj-table td .lex-he { font-size: 22px; }
 .gemara-conj-first th, .gemara-conj-first td { border-top-width: 2px; }
+
+/* Torah (écran de l'Atelier, js/app/torah.js) */
+.torah-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+.torah-nav .tool-history-chip { min-width: 44px; min-height: 44px; font-size: 20px; }
+.torah-chapter { width: auto; min-width: 150px; }
+.torah-text { margin: 16px 0 8px; font-family: 'HX Torah', 'Times New Roman', serif; direction: rtl; text-align: right; color: var(--text-dark); }
+.torah-line { margin: 0 0 4px; font-size: 22px; line-height: 2.1; }
+.torah-line.is-petucha { margin-bottom: 22px; }
+.torah-verse { display: inline-block; min-width: 1.6em; margin-inline-end: 6px; font-family: system-ui, sans-serif; font-size: 11px; color: var(--muted-text); vertical-align: super; }
+.torah-aliyah { margin: 14px 0 4px; direction: ltr; text-align: left; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 600; color: var(--muted-text); }

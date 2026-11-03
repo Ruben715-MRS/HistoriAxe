@@ -325,3 +325,13 @@
 }
 
 /* END writing fonts */
+
+/* Torah (écran de l'Atelier, js/app/torah.js) : Noto Serif Hebrew, voyelles et accents compris (SIL OFL 1.1, voir
+   assets/fonts/torah/OFL.txt). Hors du bloc généré ci-dessus, qui ne concerne que les écritures. */
+@font-face {
+    font-family: 'HX Torah';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/torah/noto-serif-hebrew.woff2') format('woff2');
+}
