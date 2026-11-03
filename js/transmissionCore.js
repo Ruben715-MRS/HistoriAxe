@@ -28,6 +28,9 @@
     var BY = {};
     var EDGES = [];
 
+    // Les courants de la Hassidout, dans l'ordre de l'affichage : une clé (pour la couleur) et le nom du courant tel qu'il figure dans les données.
+    var HASS_COURANTS = [{ key: 'baal', label: 'Premier cercle du Baal Shem Tov' },{ key: 'mezeritch', label: 'Mezeritch (le Maggid)' },{ key: 'breslev', label: 'Breslev' },{ key: 'karlin', label: 'Karlin' },{ key: 'pshischa', label: 'Pshischa' },{ key: 'lublin', label: 'Lublin (le Voyant)' },{ key: 'kotzk', label: 'Kotzk' },{ key: 'ruzhin', label: 'Ruzhin' },{ key: 'ger', label: 'Ger' },{ key: 'habad', label: 'Habad' },{ key: 'belz', label: 'Belz' },{ key: 'satmar', label: 'Satmar' },{ key: 'sanz', label: 'Sanz' },{ key: 'sighet', label: 'Sighet' },{ key: 'spinka', label: 'Spinka' },{ key: 'vizhnitz', label: 'Vizhnitz' }];
+    var HASS_KEYS = {'Premier cercle du Baal Shem Tov': 'baal','Mezeritch (le Maggid)': 'mezeritch','Breslev': 'breslev','Karlin': 'karlin','Pshischa': 'pshischa','Lublin (le Voyant)': 'lublin','Kotzk': 'kotzk','Ruzhin': 'ruzhin','Ger': 'ger','Habad': 'habad','Belz': 'belz','Satmar': 'satmar','Sanz': 'sanz','Sighet': 'sighet','Spinka': 'spinka','Vizhnitz': 'vizhnitz'};
     function s(id, fr, he, grp, row, o) {
         var opts = o || {};
         var p = { id: id, fr: fr, he: he, grp: grp, row: row, role: opts.role || null, avot: opts.avot || null, dict: opts.dict || null, group: !!opts.group, more: !!opts.more };
@@ -290,6 +293,7 @@
             var p = s(q.id, q.fr, q.he, 'hassidout', HASS_BASE + hdepth(q.id), { more: true });
             p.hass = true;
             p.courant = q.courant;
+            p.ckey = HASS_KEYS[q.courant] || 'autre';
             p.naissance = q.naissance;
             p.deces = q.deces;
             p.statut = q.statut;
@@ -403,6 +407,7 @@
     }
 
     return {
+        HASS_COURANTS: HASS_COURANTS,
         SAGES: SAGES, EDGES: EDGES, byId: byId, mastersOf: mastersOf, studentsOf: studentsOf,
         ancestorsOf: ancestorsOf, descendantsOf: descendantsOf, chainTo: chainTo, search: search, layout: layout
     };

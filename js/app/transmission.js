@@ -51,11 +51,24 @@ function toolHassidoutInit() {
     trSelected = '';
     trSetLang(trLang);
     trApplyLangButtons();
+    trBuildHassLegend();
     trApplyLegend();
     trToggleHelp(false);
     trRender();
     trRenderInfo();
     trEl('view').scrollTo({ left: 0, top: 0 });
+}
+
+// La légende de l'écran Hassidout : un repère coloré par courant (Habad, Breslev, Ger…).
+function trBuildHassLegend() {
+    const box = trEl('legend');
+    toolClear(box);
+    TransmissionCore.HASS_COURANTS.forEach(c => {
+        const span = document.createElement('span');
+        span.className = 'gen-key tr-key is-c-' + c.key;
+        span.textContent = c.label;
+        box.appendChild(span);
+    });
 }
 
 // Les écouteurs de l'écran courant, posés une seule fois par écran.
@@ -154,7 +167,7 @@ function trRole(p) {
 function trBuildCard(p) {
     const card = document.createElement('button');
     card.type = 'button';
-    card.className = 'gen-card tr-card is-' + p.grp + (p.group ? ' is-group' : '');
+    card.className = 'gen-card tr-card is-' + p.grp + (p.group ? ' is-group' : '') + (p.ckey ? ' is-c-' + p.ckey : '');
     card.dataset.id = p.id;
     card.setAttribute('lang', trLang);
     card.title = trName(p);

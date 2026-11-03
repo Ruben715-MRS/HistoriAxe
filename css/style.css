@@ -14591,6 +14591,39 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-key.is-amoraim_israel { background: #dcfce7; }
 .tr-key.is-amoraim_babylonie { background: #ffedd5; }
 .tr-key.is-hassidout { background: #ccfbf1; }
+.tr-card.is-c-baal { background: #e0f2fe; border-color: #0284c7; }
+.tr-card.is-c-mezeritch { background: #dbeafe; border-color: #2563eb; }
+.tr-card.is-c-breslev { background: #dcfce7; border-color: #16a34a; }
+.tr-card.is-c-karlin { background: #fef9c3; border-color: #ca8a04; }
+.tr-card.is-c-pshischa { background: #ffedd5; border-color: #ea580c; }
+.tr-card.is-c-lublin { background: #fae8ff; border-color: #a21caf; }
+.tr-card.is-c-kotzk { background: #fee2e2; border-color: #dc2626; }
+.tr-card.is-c-ruzhin { background: #ccfbf1; border-color: #0d9488; }
+.tr-card.is-c-ger { background: #ede9fe; border-color: #7c3aed; }
+.tr-card.is-c-habad { background: #fce7f3; border-color: #db2777; }
+.tr-card.is-c-belz { background: #ecfccb; border-color: #65a30d; }
+.tr-card.is-c-satmar { background: #fef3c7; border-color: #b45309; }
+.tr-card.is-c-sanz { background: #cffafe; border-color: #0891b2; }
+.tr-card.is-c-sighet { background: #e7e5e4; border-color: #78716c; }
+.tr-card.is-c-spinka { background: #d1fae5; border-color: #047857; }
+.tr-card.is-c-vizhnitz { background: #fbcfe8; border-color: #9d174d; }
+.tr-key.is-c-baal { background: #e0f2fe; }
+.tr-key.is-c-mezeritch { background: #dbeafe; }
+.tr-key.is-c-breslev { background: #dcfce7; }
+.tr-key.is-c-karlin { background: #fef9c3; }
+.tr-key.is-c-pshischa { background: #ffedd5; }
+.tr-key.is-c-lublin { background: #fae8ff; }
+.tr-key.is-c-kotzk { background: #fee2e2; }
+.tr-key.is-c-ruzhin { background: #ccfbf1; }
+.tr-key.is-c-ger { background: #ede9fe; }
+.tr-key.is-c-habad { background: #fce7f3; }
+.tr-key.is-c-belz { background: #ecfccb; }
+.tr-key.is-c-satmar { background: #fef3c7; }
+.tr-key.is-c-sanz { background: #cffafe; }
+.tr-key.is-c-sighet { background: #e7e5e4; }
+.tr-key.is-c-spinka { background: #d1fae5; }
+.tr-key.is-c-vizhnitz { background: #fbcfe8; }
+#screen-tool-hassidout .tr-bar { margin-top: 8px; }
 .tr-line.is-far { stroke-dasharray: 6 4; }
 .gen-screen .gen-view { cursor: grab; user-select: none; -webkit-user-select: none; }
 .gen-screen .gen-view.is-dragging, .gen-screen .gen-view.is-dragging .gen-card, .gen-screen .gen-view.is-dragging .gen-toggle { cursor: grabbing; }
