@@ -14621,7 +14621,8 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-legend.hidden { display: none; }
 .tr-screen .gen-view { flex: 1 1 auto; min-height: 0; margin-top: 6px; padding-bottom: env(safe-area-inset-bottom, 0px); }
 .tr-screen .gen-view.has-info .gen-sizer { margin-bottom: 42vh; }
-.tr-eye-btn { color: var(--text-dark); }
+.tr-eye-btn { color: var(--text-dark); display: flex; align-items: center; justify-content: center; line-height: 0; }
+.tr-eye-btn svg { display: block; margin: 0; }
 .tr-info { position: fixed; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); z-index: 55; max-width: 704px; margin: 0 auto; box-sizing: border-box; }
 .tr-info.hidden { display: none; }
 .tr-info .lex-card { position: relative; margin: 0; max-height: 40vh; overflow: auto; box-shadow: var(--card-shadow); padding-right: 40px; }

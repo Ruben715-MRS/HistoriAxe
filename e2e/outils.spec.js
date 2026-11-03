@@ -1803,10 +1803,18 @@ test('chaîne de transmission, sur un téléphone : la carte occupe au moins les
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chaîne de transmission' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-transmission');
     await expect(page.locator('#tr-legend')).toBeHidden();
+    // L'œil est centré dans son bouton, dans les deux états.
+    const centre = async () => page.evaluate(() => {
+        const b = document.getElementById('tr-eye-btn').getBoundingClientRect();
+        const s = document.querySelector('#tr-eye-btn svg').getBoundingClientRect();
+        return Math.hypot(s.left + s.width / 2 - (b.left + b.width / 2), s.top + s.height / 2 - (b.top + b.height / 2));
+    });
+    expect(await centre()).toBeLessThan(1);
     const ratio = async () => (await page.locator('#tr-view').boundingBox()).height / 844;
     expect(await ratio()).toBeGreaterThan(0.72);
     await page.locator('#tr-eye-btn').click();
     await expect(page.locator('#tr-legend')).toBeVisible();
+    expect(await centre()).toBeLessThan(1);
     expect(await ratio()).toBeGreaterThan(0.62);
     // Une fiche ouverte ne déplace pas la carte : elle flotte au-dessus, et rien ne reste affiché une fois fermée.
     await page.locator('#tr-eye-btn').click();
