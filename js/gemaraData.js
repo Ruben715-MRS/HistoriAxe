@@ -18,8 +18,8 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh"];
-    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed"];
+    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -775,7 +775,30 @@
         ["יוֹצֵא יְדֵי חוֹבָתוֹ", "yotsé yedé ḥovato", "rosh", ["il s’est acquitté de son obligation"], null, "hébreu", "La formule qui dit qu’on a accompli le commandement. La Michna l’emploie pour celui qui entend le chofar (Roch Hachana, chapitre 3).", "יוצא ידי חובתו יצא ידי חובתו", null, 2],
         ["כִּוֵּן לִבּוֹ", "kivvén libo", "rosh", ["il a dirigé son cœur (avec l’intention voulue)"], "כון", "hébreu", "Selon la Michna, celui qui entend le chofar s’acquitte s’il a eu l’intention voulue, sinon non (Roch Hachana 3:7).", "כוון לבו כוונת הלב", null, 3],
         ["תְּפִלַּת מוּסָף", "tfillat moussaf", "rosh", ["prière additionnelle"], null, "hébreu", "La prière ajoutée les jours de fête ; à Roch Hachana, la Michna y place les trois séries de versets (Roch Hachana 4:5).", "תפלת מוסף מוסף", null, 2],
-        ["תִּקֵּן רַבָּן יוֹחָנָן בֶּן זַכַּאי", "tiqqén raban yoḥanan ben zakkaï", "rosh", ["Rabban Yoḥanan ben Zakkaï a institué"], null, "hébreu", "Après la destruction du Temple, il fit sonner le chofar à Roch Hachana, même un chabbat, partout où siège un tribunal (Roch Hachana 4:1).", "תקן רבן יוחנן בן זכאי", null, 3]
+        ["תִּקֵּן רַבָּן יוֹחָנָן בֶּן זַכַּאי", "tiqqén raban yoḥanan ben zakkaï", "rosh", ["Rabban Yoḥanan ben Zakkaï a institué"], null, "hébreu", "Après la destruction du Temple, il fit sonner le chofar à Roch Hachana, même un chabbat, partout où siège un tribunal (Roch Hachana 4:1).", "תקן רבן יוחנן בן זכאי", null, 3],
+        ["מוֹעֵד קָטָן", "moʿéd qatan", "moed", ["Moed Katan (« petite fête »)"], null, "hébreu", "Le nom du traité, qui traite des jours intermédiaires des fêtes et des règles du deuil.", "מועד קטן", null, 1],
+        ["חֹל הַמּוֹעֵד", "ḥol hamoʿéd", "moed", ["jours intermédiaires de la fête"], null, "hébreu", "Les jours entre le premier et le dernier jour de Pessah ou de Souccot. On y limite le travail et on y garde le caractère de fête.", "חול המועד", null, 1],
+        ["צָרְכֵי הַמּוֹעֵד", "tsorkhé hamoʿéd", "moed", ["besoins de la fête"], null, "hébreu", "Les travaux permis pendant les jours intermédiaires parce qu’ils servent la fête (Moed Katan, chapitre 1).", "צרכי המועד צרכי מועד", null, 3],
+        ["דָּבָר הָאָבֵד", "davar haavéd", "moed", ["chose qui se perdrait (perte à éviter)"], "אבד", "hébreu", "Un travail qu’on peut faire pendant les jours intermédiaires pour éviter une perte (Moed Katan, chapitre 1).", "דבר האבד", null, 3],
+        ["מְלֶאכֶת אֻמָּן", "mlékhét oumman", "moed", ["travail d’artisan"], null, "hébreu", "Travail d’un métier, que la Michna et la Guémara limitent pendant les jours intermédiaires (Moed Katan, chapitre 1).", "מלאכת אומן", null, 3],
+        ["בֵּית הַשְּׁלָחִין", "bét hachlaḥin", "moed", ["champ irrigué artificiellement"], null, "hébreu", "Le premier cas de la Michna : on peut arroser ce champ pendant les jours intermédiaires (Moed Katan 1:1).", "בית השלחין", null, 3],
+        ["אֵין נוֹשְׂאִין נָשִׁים בַּמּוֹעֵד", "éin nosséïn nachim bamoʿéd", "moed", ["on ne se marie pas pendant les jours intermédiaires"], null, "hébreu", "Règle de la Michna (Moed Katan 1:7).", "אין נושאין נשים במועד", null, 3],
+        ["אֵין מְעָרְבִין שִׂמְחָה בְּשִׂמְחָה", "éin meʿarvin simḥa bessimḥa", "moed", ["on ne mêle pas une joie à une autre joie"], null, "hébreu", "Principe de la Guémara qui explique l’interdit du mariage pendant la fête (Moed Katan 8b).", "אין מערבין שמחה בשמחה", null, 3],
+        ["אֲבֵלוּת", "avélout", "moed", ["deuil"], null, "hébreu", "L’ensemble des règles de deuil traitées dans le troisième chapitre.", "אבלות", null, 2],
+        ["נִחוּם אֲבֵלִים", "niḥoum avélim", "moed", ["consolation des endeuillés"], "נחם", "hébreu", "Le commandement de consoler ceux qui sont en deuil.", "נחום אבלים", null, 2],
+        ["סְעוּדַת הַבְרָאָה", "séʿoudat havraa", "moed", ["repas de consolation"], null, "hébreu", "Le premier repas que les amis offrent à l’endeuillé après l’enterrement (Moed Katan 27b).", "סעודת הבראה", null, 3],
+        ["שְׁלֹשִׁים", "chlochim", "moed", ["les trente jours (de deuil)"], null, "hébreu", "La période de trente jours, dont les sept premiers sont les plus stricts ; certaines restrictions durent jusqu’à elle (Moed Katan, chapitre 3).", "שלשים", null, 3],
+        ["גִּלּוּחַ", "guilloua", "moed", ["rasage", "coupe des cheveux"], null, "hébreu", "Interdit pendant les jours intermédiaires et pendant le deuil, avec des exceptions que la Michna énumère (Moed Katan 3:1).", "גלוח מגלחין", "גלח", 3],
+        ["הַבָּא מִמְּדִינַת הַיָּם", "habba mimmdinat hayam", "moed", ["celui qui vient d’outre-mer"], null, "hébreu", "La Michna cite parmi ceux qui peuvent se raser pendant la fête celui qui revient d’un pays lointain ou de captivité (Moed Katan 3:1).", "הבא ממדינת הים", null, 3],
+        ["קְרִיעָה", "qriʿa", "moed", ["déchirure (du vêtement, en signe de deuil)"], "קרע", "hébreu", "Le geste du deuil dont la Michna règle les cas (Moed Katan 3:7-8).", "קריעה", null, 3],
+        ["נְעִילַת הַסַּנְדָּל", "nʿilat hassandal", "moed", ["le fait de se chausser"], null, "hébreu", "L’endeuillé s’en abstient pendant la période qui suit l’enterrement (Moed Katan, chapitre 3).", "נעילת הסנדל", null, 3],
+        ["שְׁמוּעָה קְרוֹבָה", "chmouʿa qrova", "moed", ["nouvelle récente (d’un décès)"], null, "hébreu", "La Michna distingue la nouvelle récente de la nouvelle ancienne pour la durée du deuil (Moed Katan, chapitre 3).", "שמועה קרובה", null, 3],
+        ["הֶסְפֵּד", "hespéd", "moed", ["éloge funèbre"], null, "hébreu", "Le discours qu’on prononce pour le défunt ; la Guémara y consacre de longs développements (Moed Katan 27b-28b).", "הספד", null, 3],
+        ["קִינָה", "qina", "moed", ["complainte (chant de deuil)"], null, "hébreu", "Le chant de deuil, que la Michna distingue de la simple lamentation (Moed Katan 3:9).", "קינה", "קינה", 3],
+        ["נִדּוּי", "niddouï", "moed", ["mise au ban"], null, "hébreu", "La mise au ban prononcée par le tribunal ; la Guémara en traite dans le chapitre 3 (Moed Katan 14b-17a).", "נדוי", null, 3],
+        ["חֵרֶם", "ḥérém", "moed", ["anathème"], null, "hébreu", "Une mise au ban plus grave que le nidouï ; la Guémara en parle avec lui (Moed Katan 14b-17a).", "חרם", "חרם", 3],
+        ["חַיֵּי בְּנֵי וּמְזוֹנֵי", "ḥayyé bnéï umzonéï", "moed", ["vie, enfants et subsistance"], null, "araméen", "Rava dit dans la Guémara que ces trois biens ne dépendent pas du mérite, mais du sort (Moed Katan 28a).", "חיי בני ומזוני", null, 3],
+        ["מַזָּלָא", "mazzala", "moed", ["sort", "destinée"], null, "araméen", "Le mot par lequel Rava explique que la vie, les enfants et la subsistance tiennent au sort (Moed Katan 28a).", "מזלא מזל", null, 3]
     ];
 
     var ABBREVIATIONS = [
