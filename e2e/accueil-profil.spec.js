@@ -78,7 +78,7 @@ test('profil « Religieux » : les outils de « Bible et tradition » puis l\'At
     await choisirProfil(page, 'religieux');
     const rangee1 = await page.locator('#quick-actions-1 > .quick-action').evaluateAll(els => els.map(e => e.id));
     const rangee2 = await page.locator('#quick-actions-2 > .quick-action').evaluateAll(els => els.map(e => e.id));
-    expect(rangee1).toEqual(['btn-genealogy', 'btn-tool-biblical', 'btn-tool-measures', 'btn-tool-korbanot']);
+    expect(rangee1).toEqual(['btn-genealogy', 'btn-tool-biblical', 'btn-tool-measures', 'btn-holiness']);
     expect(rangee2).toEqual(['btn-tool-commandments', 'btn-dictionaries', 'btn-tool-gematria', 'btn-religious-games']);
     for (const id of ['#btn-daily', '#btn-discover', '#btn-arcade', '#btn-atlas', '#btn-path']) await expect(page.locator(id)).toHaveCount(0);
     await expect(page.locator('.league-btn')).toBeHidden();
@@ -119,6 +119,40 @@ test('profil « Religieux » : « Généalogie » déplie « Tanakh » (généal
     await page.locator('#btn-genealogy-sages').click();
     await expect(page.locator('#screen-tool-transmission')).toBeVisible();
     await page.locator('#screen-tool-transmission .back-btn').click();
+    await expect(page.locator('#screen-categories')).toBeVisible();
+});
+
+test('profil « Religieux » : « Sainteté » (mouton) déplie « Sacrifices » et « Unions » ; chacun ouvre son outil, et « Retour » ramène à l\'accueil', async ({ page }) => {
+    await choisirProfil(page, 'religieux');
+    const bouton = page.locator('#btn-holiness');
+    await expect(bouton).toContainText('Sainteté');
+    await expect(bouton.locator('.quick-action-emoji')).toHaveText('🐑');
+    const picker = page.locator('#holiness-picker');
+    await expect(picker).toBeHidden();
+    await expect(bouton).toHaveAttribute('aria-expanded', 'false');
+    await bouton.click();
+    await expect(picker).toBeVisible();
+    await expect(bouton).toHaveAttribute('aria-expanded', 'true');
+    await expect(picker.locator('button > span:last-child')).toHaveText(['Sacrifices', 'Unions']);
+    await expect(picker.locator('.challenge-picker-icon')).toHaveText(['קרבנות', 'עריות']);
+    // Le volet est sous la première rangée ; ouvrir « Généalogie » referme « Sainteté » (un seul volet à la fois).
+    const rangee = await page.locator('#quick-actions-1').boundingBox();
+    const volet = await picker.boundingBox();
+    expect(volet.y).toBeGreaterThan(rangee.y + rangee.height - 1);
+    await page.locator('#btn-genealogy').click();
+    await expect(picker).toBeHidden();
+    await expect(bouton).toHaveAttribute('aria-expanded', 'false');
+    // Sacrifices : « Offrandes et sacrifices », puis « Retour » vers l'accueil.
+    await bouton.click();
+    await page.locator('#btn-holiness-sacrifices').click();
+    await expect(page.locator('#screen-tool-korbanot')).toBeVisible();
+    await page.locator('#screen-tool-korbanot .back-btn').click();
+    await expect(page.locator('#screen-categories')).toBeVisible();
+    // Unions : « Statuts et unions », puis « Retour » vers l'accueil.
+    await bouton.click();
+    await page.locator('#btn-holiness-unions').click();
+    await expect(page.locator('#screen-tool-statuts')).toBeVisible();
+    await page.locator('#screen-tool-statuts .back-btn').click();
     await expect(page.locator('#screen-categories')).toBeVisible();
 });
 
