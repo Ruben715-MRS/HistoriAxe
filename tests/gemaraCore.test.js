@@ -439,8 +439,8 @@ test('les catégories se rangent en deux groupes : par fonction et par traité, 
 
 test('repli par la racine : une forme conjuguée absente de l\'index renvoie à la racine, annoncée comme une hypothèse', () => {
     // Futur, pluriel, 1ʳᵉ personne, passif, pronom complément, préfixe de mot : la racine est retrouvée sans que la forme soit écrite à la main.
-    const cases = { 'אזלינן': 'אזל', 'ניזיל': 'אזל', 'איתעביד': 'עבד', 'עבידנא': 'עבד', 'כתבינהו': 'כתב', 'אמרוה': 'אמר', 'אשתכח': 'שכח', 'משתכח': 'שכח',
-        'חזיתיה': 'חזי', 'ניתי': 'אתי', 'ליכול': 'אכל', 'ניכול': 'אכל', 'וקטלו': 'קטל', 'שמעתיה': 'שמע', 'אפקיה': 'נפק', 'נסבו': 'נסב', 'קאמרי': 'אמר' };
+    const cases = { 'אזלתיה': 'אזל', 'ניזילו': 'אזל', 'איתעביד': 'עבד', 'עבידנא': 'עבד', 'כתבינהו': 'כתב', 'אמרוה': 'אמר', 'אשתכח': 'שכח', 'משתכח': 'שכח',
+        'חזיתיה': 'חזי', 'ניתיה': 'אתי', 'ליכלינהו': 'אכל', 'ניכולו': 'אכל', 'וקטלו': 'קטל', 'שמעתיה': 'שמע', 'אפקיה': 'נפק', 'נסבו': 'נסב', 'קאמרי': 'אמר' };
     Object.keys(cases).forEach(form => {
         const r = G.search(form);
         assert.equal(r.kind, 'guess', form + ' : une hypothèse');
@@ -449,7 +449,7 @@ test('repli par la racine : une forme conjuguée absente de l\'index renvoie à 
     });
     // Le mot de la racine passe en premier : « אמרוה » commence par אָמַר.
     assert.equal(G.search('אמרוה').results[0].he, 'אָמַר');
-    assert.equal(G.search('ניזיל').results[0].he, 'אֲזַל');
+    assert.equal(G.search('ניזילו').results[0].he, 'אֲזַל');
 });
 
 test('repli par la racine : jamais à la place d\'un mot ou d\'une forme trouvés, jamais pour du bruit', () => {
@@ -464,5 +464,30 @@ test('repli par la racine : jamais à la place d\'un mot ou d\'une forme trouvé
     assert.ok(r.roots.length <= 3);
     assert.equal(G.guessRoots('כתבינהו')[0].root, 'כתב');
     // Chaque racine proposée existe dans le dictionnaire.
-    Object.keys({ 'אזלינן': 1, 'שקלינן': 1, 'נפקי': 1 }).forEach(f => G.guessRoots(f).forEach(g => assert.ok(G.family(g.root).length > 0, g.root)));
+    Object.keys({ 'אזלתיה': 1, 'שקלתיה': 1, 'נפקתיה': 1 }).forEach(f => G.guessRoots(f).forEach(g => assert.ok(G.family(g.root).length > 0, g.root)));
+});
+
+test('grilles de conjugaison : chaque verbe a ses cases, et chaque écriture de la grille mène à son verbe', () => {
+    const withGrid = G.ENTRIES.filter(e => e.conj);
+    assert.ok(withGrid.length >= 14, 'au moins quatorze verbes ont une grille');
+    const cells = G.CONJUGATION_ROWS.reduce((all, g) => all.concat(g.rows), []);
+    assert.equal(cells.length, 12);
+    withGrid.forEach(e => {
+        assert.deepEqual(Object.keys(e.conj), cells, e.he + ' : douze cases, dans l\'ordre');
+        const filled = cells.filter(c => e.conj[c]);
+        assert.ok(filled.length >= 5, e.he + ' : au moins cinq formes');
+        filled.forEach(c => {
+            assert.match(e.conj[c], /^[א-ת]+$/, e.he + ' / ' + c + ' : consonnes seules');
+            // La recherche d'une écriture de la grille donne le verbe (parmi les résultats : certaines écritures sont aussi d'autres mots).
+            assert.ok(G.search(e.conj[c]).results.some(r => r.id === e.id), e.he + ' / ' + c + ' → ' + e.conj[c]);
+        });
+    });
+    // Un exemple vérifié à la main : אזל.
+    const azal = G.ENTRIES.find(e => e.he === 'אֲזַל');
+    assert.equal(azal.conj.fut, 'ניזיל');
+    assert.equal(azal.conj.imp, 'זיל');
+    assert.equal(azal.conj.inf, 'למיזל');
+    assert.equal(G.search('ניזיל').results[0].he, 'אֲזַל');
+    // Un verbe sans grille n'en a pas.
+    assert.equal(G.ENTRIES.find(e => e.he === 'נְסַב').conj, undefined);
 });

@@ -54,6 +54,27 @@
         };
     });
 
+    // Les grilles de conjugaison (js/gemaraData.js, CONJUGATIONS) : 12 cases par verbe, rangées dans CONJUGATION_ROWS (de quoi les afficher). Les écritures
+    // d'une grille sont aussi des formes du verbe : on les retrouve par la recherche, comme les formes saisies à la main.
+    var CONJUGATION_ROWS = [
+        { group: 'past', rows: ['p3ms', 'p3pl', 'p2ms', 'p1s', 'p1pl'] },
+        { group: 'participle', rows: ['ms', 'fs', 'pl'] },
+        { group: 'future', rows: ['fut', 'jus'] },
+        { group: 'imperative', rows: ['imp'] },
+        { group: 'infinitive', rows: ['inf'] }
+    ];
+    var CONJUGATION_CELLS = CONJUGATION_ROWS.reduce(function (all, g) { return all.concat(g.rows); }, []);
+    (Data.CONJUGATIONS || []).forEach(function (c) {
+        var entry = ENTRIES.filter(function (e) { return e.he === c[0]; })[0];
+        if (!entry) return;
+        entry.conj = {};
+        CONJUGATION_CELLS.forEach(function (cell, i) {
+            var form = c[1][i];
+            entry.conj[cell] = form || null;
+            if (form && entry.forms.indexOf(form) === -1 && normalizeHebrew(form) !== entry.key) entry.forms.push(form);
+        });
+    });
+
     // Les abréviations : le sigle sans guillemet (clé de recherche), les mots du développé, et le mot lié du dictionnaire (ou null).
     var ABBREVIATIONS = Data.ABBREVIATIONS.map(function (a, i) {
         return {
@@ -432,7 +453,7 @@
     return {
         ENTRIES: ENTRIES, CATEGORIES: CATEGORIES, TREATISE_CATEGORIES: TREATISE_CATEGORIES, FUNCTION_CATEGORIES: FUNCTION_CATEGORIES, TIERS: TIERS, PREFIXES: PREFIXES,
         ABBREVIATIONS: ABBREVIATIONS, ABBR_CATEGORIES: ABBR_CATEGORIES, SAGES: SAGES, SAGE_GROUPS: SAGE_GROUPS,
-        entryById: entryById, family: family, guessRoots: guessRoots, search: search, filter: filter, categoryStats: categoryStats,
+        entryById: entryById, family: family, guessRoots: guessRoots, CONJUGATION_ROWS: CONJUGATION_ROWS, search: search, filter: filter, categoryStats: categoryStats,
         searchAbbreviations: searchAbbreviations, filterAbbreviations: filterAbbreviations, sigleOf: sigleOf, wordOf: wordOf, sagesOf: sagesOf,
         searchSages: searchSages, filterSages: filterSages, sageByName: sageByName
     };

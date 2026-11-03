@@ -215,7 +215,46 @@ function gemaraCard(entry) {
     }
 
     card.appendChild(foot);
+    const conj = gemaraConjugation(entry);
+    if (conj) card.appendChild(conj);
     return card;
+}
+
+// La grille de conjugaison d'un verbe (sous un « Conjugaison » qui se déplie), ou null s'il n'en a pas : passé, participe (le présent), futur, impératif,
+// infinitif ; une case vide est un tiret. Les écritures sont sans voyelles : la vocalisation varie selon les éditions.
+function gemaraConjugation(entry) {
+    if (!entry.conj) return null;
+    const details = document.createElement('details');
+    details.className = 'gemara-conj';
+    const summary = document.createElement('summary');
+    summary.textContent = t('tools.gemara_conj');
+    details.appendChild(summary);
+    const note = document.createElement('p');
+    note.className = 'tool-small';
+    note.textContent = t('tools.gemara_conj_note');
+    details.appendChild(note);
+    const table = document.createElement('table');
+    table.className = 'gemara-conj-table';
+    GemaraCore.CONJUGATION_ROWS.forEach(g => {
+        g.rows.forEach((cell, i) => {
+            const tr = document.createElement('tr');
+            if (i === 0) tr.className = 'gemara-conj-first';
+            const head = document.createElement('th');
+            head.scope = 'row';
+            head.textContent = t('tools.gemara_conj_' + cell);
+            tr.appendChild(head);
+            const td = document.createElement('td');
+            if (entry.conj[cell]) td.appendChild(gemaraHebrew('span', entry.conj[cell], 'lex-he'));
+            else {
+                td.textContent = '—';
+                td.setAttribute('aria-label', t('tools.gemara_conj_none'));
+            }
+            tr.appendChild(td);
+            table.appendChild(tr);
+        });
+    });
+    details.appendChild(table);
+    return details;
 }
 
 // La fiche d'une abréviation : le sigle en grand, son développé vocalisé, la traduction, et un bouton vers le mot du dictionnaire quand il y en a un.

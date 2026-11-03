@@ -1138,20 +1138,49 @@ test('dictionnaire araméen : une forme conjuguée absente du dictionnaire mène
     const message = page.locator('#tool-gemara-msg');
     const cartes = page.locator('#tool-gemara-list .lex-card');
 
-    // « אזלינן » (nous allons) n'est écrit dans aucune entrée : le mot de la racine אזל est proposé, avec l'avertissement.
-    await page.locator('#tool-gemara-input').fill('אזלינן');
+    // « אזלתיה » (tu l'as suivi) n'est écrit dans aucune entrée : le mot de la racine אזל est proposé, avec l'avertissement.
+    await page.locator('#tool-gemara-input').fill('אזלתיה');
     await expect(message).toContainText('hypothèse');
     await expect(message).toContainText('racine');
-    await expect(cartes.first().locator('.lex-he')).toHaveText('אֲזַל');
+    await expect(cartes.first().locator('.lex-head .lex-he')).toHaveText('אֲזַל');
 
-    // Un futur de racine faible : « ניכול » (nous mangerons) mène à אֲכַל.
-    await page.locator('#tool-gemara-input').fill('ניכול');
-    await expect(cartes.first().locator('.lex-he')).toHaveText('אֲכַל');
+    // Un futur de racine faible : « ניכולו » (qu'ils mangent) mène à אֲכַל.
+    await page.locator('#tool-gemara-input').fill('ניכולו');
+    await expect(cartes.first().locator('.lex-head .lex-he')).toHaveText('אֲכַל');
     await expect(message).toContainText('hypothèse');
 
     // Un mot qui existe, lui, ne passe jamais par l'hypothèse.
     await page.locator('#tool-gemara-input').fill('דינא');
     await expect(message).not.toContainText('hypothèse');
+
+    // Pas de défilement horizontal sur un téléphone.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
+test('dictionnaire araméen : un verbe courant a sa grille de conjugaison, repliée, en consonnes seules', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Dictionnaire français – araméen');
+    await page.locator('#tool-gemara-input').fill('אזל');
+    const carte = page.locator('#tool-gemara-list .lex-card').first();
+    await expect(carte.locator('.lex-he').first()).toHaveText('אֲזַל');
+    const grille = carte.locator('details.gemara-conj');
+    await expect(grille).toHaveCount(1);
+
+    // Repliée par défaut ; dépliée, elle donne les douze cases, avec l'avertissement.
+    await expect(grille.locator('table')).toBeHidden();
+    await grille.locator('summary').click();
+    await expect(grille.locator('table')).toBeVisible();
+    await expect(grille.locator('tr')).toHaveCount(12);
+    await expect(grille).toContainText('sans voyelles');
+    await expect(grille.locator('tr', { hasText: 'Futur' }).locator('td')).toHaveText('ניזיל');
+    await expect(grille.locator('tr', { hasText: 'Impératif' }).locator('td')).toHaveText('זיל');
+    await expect(grille.locator('tr', { hasText: 'Infinitif' }).locator('td')).toHaveText('למיזל');
+
+    // Une écriture de la grille mène au verbe ; un verbe sans grille n'en montre pas.
+    await page.locator('#tool-gemara-input').fill('ניזיל');
+    await expect(page.locator('#tool-gemara-list .lex-card').first().locator('.lex-he').first()).toHaveText('אֲזַל');
+    await page.locator('#tool-gemara-input').fill('נסב');
+    await expect(page.locator('#tool-gemara-list .lex-card').first().locator('details.gemara-conj')).toHaveCount(0);
 
     // Pas de défilement horizontal sur un téléphone.
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);

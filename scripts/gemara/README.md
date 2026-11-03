@@ -14,7 +14,7 @@ main et définit l'ensemble des mots**. Il est à relire par une personne compé
 2. Régénérer, puis lancer les tests :
 
 ```
-python3 -I scripts/gemara/build.py scripts/gemara/entries.tsv scripts/gemara/abbreviations.tsv scripts/gemara/sages.tsv > js/gemaraData.js.tmp && mv js/gemaraData.js.tmp js/gemaraData.js
+python3 -I scripts/gemara/build.py scripts/gemara/entries.tsv scripts/gemara/abbreviations.tsv scripts/gemara/sages.tsv scripts/gemara/conjugations.tsv > js/gemaraData.js.tmp && mv js/gemaraData.js.tmp js/gemaraData.js
 npm test
 ```
 
@@ -104,3 +104,7 @@ ajouté devient aussitôt une carte du jeu** (identifiants `w:`, `a:`, `s:` + le
 ## Repli par la racine
 
 Une forme conjuguée qui n'est pas dans le champ « formes » d'une entrée n'est plus une impasse : `GemaraCore.guessRoots(forme)` essaie de retirer les préfixes de mot (ד ו ה ב ל כ מ ש), les préfixes verbaux (י נ ת א מ קא, אית/אשת…), les terminaisons (ו י ה ת תי נא נן ינן ין, pronoms compléments ־יה ־יהו ־ינהו…), puis de reconstituer la racine de trois lettres (lettre faible intercalée : עביד → עבד ; lettre faible rendue : קמ → קום ; א initial devenu י au futur : ניזיל → אזל ; ת de אשת- : אשתכח → שכח). Seules comptent les racines que portent déjà les entrées (champ « racine ») : **donner une racine à un verbe, c'est le rendre retrouvable par toutes ses formes**. Le résultat est une hypothèse (`kind: 'guess'`, au plus trois racines, la plus simple d'abord), jamais à la place d'un mot trouvé. Ce n'est pas une grille de conjugaison : on ne génère pas de formes vocalisées.
+
+## Grilles de conjugaison
+
+`conjugations.tsv` donne, pour une quinzaine de verbes très fréquents (אזל, אתי, אמר, עבד, חזי, שמע, שקל, נפק, יהב, יתב, אכל, קם, בעי, עייל), un tableau de douze cases : passé (il, ils, tu, je, nous), participe (le présent : masculin, féminin, pluriel), futur, souhait, impératif, infinitif. Les écritures sont en **consonnes seules** (la vocalisation varie selon les éditions et je ne voulais pas en inventer) ; une case que je n'ai pas jugée assez sûre reste vide (`-`). `build.py` vérifie que le verbe existe dans `entries.tsv`, que les cases sont des consonnes, qu'il y en a au moins cinq. Les écritures d'une grille sont aussi des **formes** du verbe : on les retrouve par la recherche. La fiche du verbe affiche la grille sous un « Conjugaison » replié. **Tout est à faire relire** (section dédiée de `RELECTURE.md`).

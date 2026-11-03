@@ -3,7 +3,8 @@
 
 Contrairement au dictionnaire hébreu, il n'y a pas de source lemmatisée libre : ces deux fichiers sont écrits à la main et DÉFINISSENT l'ensemble des entrées.
 Le script valide chaque ligne (champs, catégorie, palier, transcription, lien d'un sigle vers un mot) et refuse tout le lot à la première erreur.
-Usage : python3 -I scripts/gemara/build.py scripts/gemara/entries.tsv scripts/gemara/abbreviations.tsv scripts/gemara/sages.tsv > js/gemaraData.js
+Un cinquième fichier facultatif, conjugations.tsv, donne les grilles de conjugaison de quelques verbes.
+Usage : python3 -I scripts/gemara/build.py scripts/gemara/entries.tsv scripts/gemara/abbreviations.tsv scripts/gemara/sages.tsv [scripts/gemara/conjugations.tsv] > js/gemaraData.js
 """
 import json
 import re
@@ -183,12 +184,44 @@ for _c in TREATISE_CATEGORIES:
         sys.exit('TREATISE_CATEGORIES : « %s » n\'est pas dans CATEGORIES' % _c)
 
 
+CONJ_CELLS = 12
+
+
+def parse_conjugations(path, verbs):
+    """Les grilles : [verbe, [12 cases : passé il, ils, tu, je, nous ; participe m, f, pl ; futur, jussif, impératif, infinitif]], une case vide valant null."""
+    out = []
+    seen = set()
+    name = 'conjugations.tsv'
+    with open(path, encoding='utf-8') as f:
+        for n, line in enumerate(f, 1):
+            line = line.rstrip('\n')
+            if not line.strip() or line.startswith('#'):
+                continue
+            cols = [c.strip() for c in line.split('\t')]
+            if len(cols) != CONJ_CELLS + 1:
+                fail(n, '%d champs au lieu de %d' % (len(cols), CONJ_CELLS + 1), name)
+            he, cells = cols[0], cols[1:]
+            if he in seen:
+                fail(n, 'doublon : ' + he, name)
+            seen.add(he)
+            if he not in verbs:
+                fail(n, 'le verbe « %s » n\'est pas une entrée de entries.tsv' % he, name)
+            for c in cells:
+                if c != '-' and not CONSONANTS.match(c):
+                    fail(n, 'case « %s » : consonnes seules, ou « - »' % c, name)
+            if sum(1 for c in cells if c != '-') < 5:
+                fail(n, 'moins de cinq formes : une grille doit en valoir la peine', name)
+            out.append([he, [None if c == '-' else c for c in cells]])
+    return out
+
+
 def main():
-    if len(sys.argv) != 4:
+    if len(sys.argv) not in (4, 5):
         sys.exit(__doc__)
     entries = parse(sys.argv[1])
     sages = parse_sages(sys.argv[3])
     abbreviations = parse_abbreviations(sys.argv[2], set(key_of(e[0]) for e in entries), sages)
+    conjugations = parse_conjugations(sys.argv[4], set(e[0] for e in entries)) if len(sys.argv) == 5 else []
     out = [
         '// =========================================================================',
         '// === HISTORIAXE — DICTIONNAIRE FRANÇAIS – ARAMÉEN (GUÉMARA) (données) ===',
@@ -201,6 +234,8 @@ def main():
         '//    équivalent hébreu (consonnes seules) ou null, palier (1 essentiel, 2 courant, 3 spécialisé)]',
         '// Chaque abréviation : [sigle, développé vocalisé, transcription, traductions (la première est la principale), catégorie,',
         '//    mot lié (consonnes du mot de ENTRIES, sans espace) ou null, remarque ou null, sages désignés (noms français : plusieurs = sigle ambigu)]',
+        '// Chaque grille de conjugaison : [verbe vocalisé (celui d\'une entrée), [12 cases en consonnes seules ou null : passé il, ils, tu, je, nous ;',
+        '//    participe masculin, féminin, pluriel ; futur, jussif, impératif, infinitif]]',
         '// Chaque sage : [nom hébreu vocalisé, transcription, nom français usuel (unique), autres graphies, groupe, période (approximative),',
         '//    maîtres, disciples (noms français : ceux d\'un autre sage du fichier deviennent des liens), biographie, renommée (1 à 3)]',
         '',
@@ -229,7 +264,11 @@ def main():
         ',\n'.join('        ' + json.dumps(a, ensure_ascii=False) for a in sages),
         '    ];',
         '',
-        '    return { CATEGORIES: CATEGORIES, TREATISE_CATEGORIES: TREATISE_CATEGORIES, ABBR_CATEGORIES: ABBR_CATEGORIES, SAGE_GROUPS: SAGE_GROUPS, ENTRIES: ENTRIES, ABBREVIATIONS: ABBREVIATIONS, SAGES: SAGES };',
+        '    var CONJUGATIONS = [',
+        ',\n'.join('        ' + json.dumps(c, ensure_ascii=False) for c in conjugations),
+        '    ];',
+        '',
+        '    return { CATEGORIES: CATEGORIES, TREATISE_CATEGORIES: TREATISE_CATEGORIES, ABBR_CATEGORIES: ABBR_CATEGORIES, SAGE_GROUPS: SAGE_GROUPS, ENTRIES: ENTRIES, ABBREVIATIONS: ABBREVIATIONS, SAGES: SAGES, CONJUGATIONS: CONJUGATIONS };',
         '});',
         '',
     ]

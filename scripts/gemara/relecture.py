@@ -72,6 +72,7 @@ def main():
     entries = read('entries.tsv')
     sages = read('sages.tsv')
     abbrs = read('abbreviations.tsv')
+    conjs = read('conjugations.tsv')
     sections = OrderedDict((k, []) for k in LABELS)
     for f in entries:
         note = f[9].strip() if len(f) > 9 else ''
@@ -84,6 +85,7 @@ def main():
         abbr_rows.append((classify(note)[0] if note else '-', f[0], f[1] or f[7], note))
 
     total = {'A': 0, 'B': 0, 'C': 0, '-': 0}
+    total['A'] += len(conjs)
     for rows in sections.values():
         for r in rows:
             total[r[0]] += 1
@@ -125,6 +127,10 @@ def main():
     order = {'A': 0, 'B': 1, 'C': 2, '-': 3}
     p('## Sages\n\n')
     table([(r[0], r[1], r[2], r[3], r[4]) for r in sorted(sage_rows, key=lambda r: order[r[0]])], ['Prio', 'Nom', 'Français', 'Période', 'Biographie'])
+    p('## Grilles de conjugaison\n\n')
+    p('Écrites de mémoire, en consonnes seules, **toutes à vérifier** (priorité A) : chaque case est-elle bien attestée et à la bonne personne ? Les cases vides sont celles que je n\'ai pas jugées assez sûres.\n\n')
+    table([('A', f[0]) + tuple(c if c != '-' else '' for c in f[1:]) for f in conjs],
+          ['Prio', 'Verbe', 'il', 'ils', 'tu', 'je', 'nous', 'part. m', 'part. f', 'part. pl', 'futur', 'souhait', 'impératif', 'infinitif'])
     p('## Abréviations\n\n')
     table(sorted(abbr_rows, key=lambda r: order[r[0]]), ['Prio', 'Sigle', 'Sens', 'Remarque'])
     for k, rows in sections.items():

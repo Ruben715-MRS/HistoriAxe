@@ -15493,3 +15493,13 @@ body[data-view-profile="religieux"] .league-btn {
 .tool-writing-choice {
     text-align: left;
 }
+
+/* La grille de conjugaison d'un verbe du dictionnaire araméen : un « Conjugaison » qui se déplie, un tableau à deux colonnes. */
+.gemara-conj { margin-top: 8px; }
+.gemara-conj > summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.gemara-conj-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.gemara-conj-table th, .gemara-conj-table td { padding: 5px 8px; border-top: 1px solid var(--border, rgba(128, 128, 128, 0.3)); text-align: start; vertical-align: baseline; }
+.gemara-conj-table th { font-weight: 400; font-size: 14px; color: var(--text-dark); }
+.gemara-conj-table td { text-align: end; }
+.gemara-conj-table td .lex-he { font-size: 22px; }
+.gemara-conj-first th, .gemara-conj-first td { border-top-width: 2px; }

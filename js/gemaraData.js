@@ -9,6 +9,8 @@
 //    équivalent hébreu (consonnes seules) ou null, palier (1 essentiel, 2 courant, 3 spécialisé)]
 // Chaque abréviation : [sigle, développé vocalisé, transcription, traductions (la première est la principale), catégorie,
 //    mot lié (consonnes du mot de ENTRIES, sans espace) ou null, remarque ou null, sages désignés (noms français : plusieurs = sigle ambigu)]
+// Chaque grille de conjugaison : [verbe vocalisé (celui d'une entrée), [12 cases en consonnes seules ou null : passé il, ils, tu, je, nous ;
+//    participe masculin, féminin, pluriel ; futur, jussif, impératif, infinitif]]
 // Chaque sage : [nom hébreu vocalisé, transcription, nom français usuel (unique), autres graphies, groupe, période (approximative),
 //    maîtres, disciples (noms français : ceux d'un autre sage du fichier deviennent des liens), biographie, renommée (1 à 3)]
 
@@ -1138,5 +1140,22 @@
         ["רָבִינָא", "ravina", "Ravina", ["Ravina bar Rav Huna", "Rabina"], "amoraim_babylonie", "Vᵉ siècle", [], [], "Contemporain de Rav Achi, avec qui il est associé à la mise en forme du Talmud de Babylone (Bava Metsia 86a). Les traditions distinguent deux Ravina : l’un est contemporain de Rav Achi, l’autre meurt vers 500.", 2]
     ];
 
-    return { CATEGORIES: CATEGORIES, TREATISE_CATEGORIES: TREATISE_CATEGORIES, ABBR_CATEGORIES: ABBR_CATEGORIES, SAGE_GROUPS: SAGE_GROUPS, ENTRIES: ENTRIES, ABBREVIATIONS: ABBREVIATIONS, SAGES: SAGES };
+    var CONJUGATIONS = [
+        ["אֲזַל", ["אזל", "אזלו", "אזלת", "אזלית", "אזלינן", "אזיל", "אזלא", "אזלי", "ניזיל", "ליזיל", "זיל", "למיזל"]],
+        ["אֲתָא", ["אתא", "אתו", null, null, null, "אתי", "אתיא", "אתו", "ניתי", "ליתי", "תא", "למיתי"]],
+        ["אָמַר", ["אמר", "אמרו", "אמרת", "אמרית", "אמרינן", "אמר", null, "אמרי", "נימא", "לימא", "אימא", "למימר"]],
+        ["עֲבַד", ["עבד", "עבדו", "עבדת", "עבדית", "עבדינן", "עביד", "עבידא", "עבדי", "ניעביד", "ליעביד", "עביד", "למיעבד"]],
+        ["חֲזָא", ["חזא", "חזו", "חזית", null, "חזינן", "חזי", null, null, "ניחזי", "ליחזי", "חזי", "למיחזי"]],
+        ["שְׁמַע", ["שמע", "שמעו", "שמעת", "שמעית", "שמעינן", "שמע", null, null, null, null, "שמע", null]],
+        ["שְׁקַל", ["שקל", "שקלו", "שקלת", "שקלית", "שקלינן", "שקיל", null, "שקלי", "נשקול", "לישקול", "שקול", "למישקל"]],
+        ["נְפַק", ["נפק", "נפקו", "נפקת", "נפקית", "נפקינן", "נפיק", null, "נפקי", "ניפוק", "ליפוק", "פוק", "למיפק"]],
+        ["יְהַב", ["יהב", "יהבו", "יהבת", "יהבית", "יהבינן", "יהיב", null, "יהבי", null, null, "הב", "למיהב"]],
+        ["יְתֵיב", ["יתיב", "יתבו", "יתבת", "יתבית", "יתבינן", "יתיב", null, "יתבי", "ניתיב", "ליתיב", "תיב", "למיתב"]],
+        ["אֲכַל", ["אכל", "אכלו", "אכלת", "אכלית", "אכלינן", "אכיל", null, "אכלי", "ניכול", "ליכול", "אכול", "למיכל"]],
+        ["קָם", ["קם", "קמו", null, null, null, "קאי", "קיימא", "קיימי", "ניקום", "ליקום", "קום", "למיקם"]],
+        ["בָּעֵי", ["בעי", "בעו", "בעית", null, "בעינן", "בעי", null, null, "ניבעי", "ליבעי", "בעי", "למיבעי"]],
+        ["עָיֵיל", ["על", "עלו", null, null, null, "עייל", "עיילא", "עיילי", "ניעול", "ליעול", "עול", "למיעל"]]
+    ];
+
+    return { CATEGORIES: CATEGORIES, TREATISE_CATEGORIES: TREATISE_CATEGORIES, ABBR_CATEGORIES: ABBR_CATEGORIES, SAGE_GROUPS: SAGE_GROUPS, ENTRIES: ENTRIES, ABBREVIATIONS: ABBREVIATIONS, SAGES: SAGES, CONJUGATIONS: CONJUGATIONS };
 });

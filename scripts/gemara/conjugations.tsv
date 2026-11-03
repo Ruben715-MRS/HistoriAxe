@@ -1,0 +1,19 @@
+# Grilles de conjugaison de la Guémara : la source des tableaux « Conjugaison » du dictionnaire araméen. Une ligne par verbe, séparée par des TABULATIONS (13 champs) :
+#   verbe (le mot vocalisé de entries.tsv) | passé : il | passé : ils | passé : tu | passé : je | passé : nous | participe : masculin | participe : féminin | participe : pluriel | futur (« nous… », « on va… ») | jussif (« qu'il… ») | impératif | infinitif
+# Chaque case est une écriture en consonnes seules (la vocalisation des éditions varie ; la recherche, elle, ne s'en sert pas) ; « - » = case vide, quand la forme n'est pas assez sûre pour figurer ici.
+# Le participe sert de présent : אזיל « il va », אזלי « ils vont ». Le passé en ־ית (je) et ־ינן (nous) sont ceux de l'araméen de la Guémara.
+# À relire par une personne compétente : écrit de mémoire, à comparer à une grammaire de l'araméen babylonien et aux éditions.
+אֲזַל	אזל	אזלו	אזלת	אזלית	אזלינן	אזיל	אזלא	אזלי	ניזיל	ליזיל	זיל	למיזל
+אֲתָא	אתא	אתו	-	-	-	אתי	אתיא	אתו	ניתי	ליתי	תא	למיתי
+אָמַר	אמר	אמרו	אמרת	אמרית	אמרינן	אמר	-	אמרי	נימא	לימא	אימא	למימר
+עֲבַד	עבד	עבדו	עבדת	עבדית	עבדינן	עביד	עבידא	עבדי	ניעביד	ליעביד	עביד	למיעבד
+חֲזָא	חזא	חזו	חזית	-	חזינן	חזי	-	-	ניחזי	ליחזי	חזי	למיחזי
+שְׁמַע	שמע	שמעו	שמעת	שמעית	שמעינן	שמע	-	-	-	-	שמע	-
+שְׁקַל	שקל	שקלו	שקלת	שקלית	שקלינן	שקיל	-	שקלי	נשקול	לישקול	שקול	למישקל
+נְפַק	נפק	נפקו	נפקת	נפקית	נפקינן	נפיק	-	נפקי	ניפוק	ליפוק	פוק	למיפק
+יְהַב	יהב	יהבו	יהבת	יהבית	יהבינן	יהיב	-	יהבי	-	-	הב	למיהב
+יְתֵיב	יתיב	יתבו	יתבת	יתבית	יתבינן	יתיב	-	יתבי	ניתיב	ליתיב	תיב	למיתב
+אֲכַל	אכל	אכלו	אכלת	אכלית	אכלינן	אכיל	-	אכלי	ניכול	ליכול	אכול	למיכל
+קָם	קם	קמו	-	-	-	קאי	קיימא	קיימי	ניקום	ליקום	קום	למיקם
+בָּעֵי	בעי	בעו	בעית	-	בעינן	בעי	-	-	ניבעי	ליבעי	בעי	למיבעי
+עָיֵיל	על	עלו	-	-	-	עייל	עיילא	עיילי	ניעול	ליעול	עול	למיעל

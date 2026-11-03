@@ -12,7 +12,7 @@ Les remarques ont été écrites de mémoire, sans édition du Talmud sous les y
 
 Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à supprimer ». Je modifie alors les fichiers de données et je republie.
 
-**Total : 308 remarques en A, 170 en B, 622 en C**, plus 6 lignes sans remarque.
+**Total : 322 remarques en A, 170 en B, 622 en C**, plus 6 lignes sans remarque.
 
 ## Vue d'ensemble
 
@@ -123,6 +123,27 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | B | רַבִּי עֲקִיבָא | Rabbi Akiva | v. 50 – v. 135 | Berger sans instruction jusqu’à l’âge de quarante ans, selon la tradition, il devint le plus grand maître de sa génération. Il organisa la matière de la Torah orale et tira un enseignement de chaque détail du texte. Il soutint la révolte de Bar Kokhba et fut exécuté par les Romains. |
 | C | רַבִּי יְהוֹשֻׁעַ בֶּן לֵוִי | Rabbi Yehoshua ben Levi | IIIᵉ siècle | Maître de Lod. Le Talmud lui prête des rencontres avec le prophète Élie et de nombreux enseignements sur la vie quotidienne et la prière. |
 | C | רַבִּי יִרְמְיָה | Rabbi Yirmiya | fin du IIIᵉ – début du IVᵉ siècle | Né en Babylonie, il monta en Terre d’Israël. Le Talmud lui prête de nombreuses questions subtiles, dont certaines restent sans réponse (teïkou). |
+
+## Grilles de conjugaison
+
+Écrites de mémoire, en consonnes seules, **toutes à vérifier** (priorité A) : chaque case est-elle bien attestée et à la bonne personne ? Les cases vides sont celles que je n'ai pas jugées assez sûres.
+
+| Prio | Verbe | il | ils | tu | je | nous | part. m | part. f | part. pl | futur | souhait | impératif | infinitif |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | אֲזַל | אזל | אזלו | אזלת | אזלית | אזלינן | אזיל | אזלא | אזלי | ניזיל | ליזיל | זיל | למיזל |
+| A | אֲתָא | אתא | אתו |  |  |  | אתי | אתיא | אתו | ניתי | ליתי | תא | למיתי |
+| A | אָמַר | אמר | אמרו | אמרת | אמרית | אמרינן | אמר |  | אמרי | נימא | לימא | אימא | למימר |
+| A | עֲבַד | עבד | עבדו | עבדת | עבדית | עבדינן | עביד | עבידא | עבדי | ניעביד | ליעביד | עביד | למיעבד |
+| A | חֲזָא | חזא | חזו | חזית |  | חזינן | חזי |  |  | ניחזי | ליחזי | חזי | למיחזי |
+| A | שְׁמַע | שמע | שמעו | שמעת | שמעית | שמעינן | שמע |  |  |  |  | שמע |  |
+| A | שְׁקַל | שקל | שקלו | שקלת | שקלית | שקלינן | שקיל |  | שקלי | נשקול | לישקול | שקול | למישקל |
+| A | נְפַק | נפק | נפקו | נפקת | נפקית | נפקינן | נפיק |  | נפקי | ניפוק | ליפוק | פוק | למיפק |
+| A | יְהַב | יהב | יהבו | יהבת | יהבית | יהבינן | יהיב |  | יהבי |  |  | הב | למיהב |
+| A | יְתֵיב | יתיב | יתבו | יתבת | יתבית | יתבינן | יתיב |  | יתבי | ניתיב | ליתיב | תיב | למיתב |
+| A | אֲכַל | אכל | אכלו | אכלת | אכלית | אכלינן | אכיל |  | אכלי | ניכול | ליכול | אכול | למיכל |
+| A | קָם | קם | קמו |  |  |  | קאי | קיימא | קיימי | ניקום | ליקום | קום | למיקם |
+| A | בָּעֵי | בעי | בעו | בעית |  | בעינן | בעי |  |  | ניבעי | ליבעי | בעי | למיבעי |
+| A | עָיֵיל | על | עלו |  |  |  | עייל | עיילא | עיילי | ניעול | ליעול | עול | למיעל |
 
 ## Abréviations
 
