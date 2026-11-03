@@ -1853,6 +1853,15 @@ test('atlas des écritures : l\'Inde a plusieurs écritures : on les choisit dan
     await expect(fiche.locator('.tool-writing-arrow').first()).toBeHidden();
 });
 
+test('généalogie biblique, sur un téléphone : la barre de recherche est collée sous les boutons ronds', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Généalogie biblique' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-genealogy');
+    const gap = await page.evaluate(() => document.getElementById('gen-search').getBoundingClientRect().top - document.getElementById('gen-dir').getBoundingClientRect().bottom);
+    expect(gap).toBeLessThan(24);
+});
+
 test('chaîne de transmission, sur un téléphone : la carte occupe au moins les trois quarts de la hauteur, noms des groupes masqués par défaut', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('#btn-tools').click();

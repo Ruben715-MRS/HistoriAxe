@@ -14539,7 +14539,9 @@ body[data-view-profile="religieux"] .league-btn {
 .gen-screen .modes-header-subtitle { margin: 0 16px 8px; font-size: 13px; }
 /* Sans titre ni consigne : la barre de recherche passe sous le bouton retour et les boutons fixes du haut. */
 .gen-screen .sr-only { padding: 0; margin: -1px; }
-.gen-screen .gen-bar { margin-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+/* Sous la rangée de boutons ronds fixes (14 px du haut, 42 px de haut) : la barre de recherche suit de près, sans l'espace de la page. */
+.list-screen.gen-screen { padding-top: 0; }
+.list-screen.gen-screen .gen-bar { margin-top: calc(env(safe-area-inset-top, 0px) + 70px); }
 .gen-card { padding-right: 14px; }
 .gen-card[lang="he"] { padding-right: 14px; padding-left: 7px; }
 .gen-view { min-height: 62vh; }
