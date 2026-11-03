@@ -46,7 +46,9 @@
     "discover_person": "Personnage",
     "discover_country": "Pays",
     "dictionaries_hebrew": "Hébreu",
-    "dictionaries_aramaic": "Araméen"
+    "dictionaries_aramaic": "Araméen",
+    "genealogy_tanakh": "Tanakh",
+    "genealogy_sages": "Sages"
   },
   "subcategories": {
     "choose_region": "Choisissez une région / sous-catégorie",

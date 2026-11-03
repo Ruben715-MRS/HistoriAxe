@@ -17,6 +17,18 @@ function quickAction(id, emoji, label, attrs = '', disabled = false) {
 // Les outils de « Bible et tradition » en boutons ronds de l'accueil (profil « Religieux », voir js/viewProfileCore.js) :
 // clé = identifiant d'outil de js/app/tools.js ; [emoji, libellé court de repli]. Le libellé court tient sous un rond de
 // 64 px ; le titre complet de l'outil est dans l'infobulle.
+// Les volets dépliés sous la grille (Défis, Hasard, Dictionnaires, Généalogie) : un seul ouvert à la fois. `keepPicker` : le volet qu'on ouvre.
+const HOME_PICKERS = [['#discover-picker', '#btn-discover'], ['#challenge-picker', '#btn-daily'], ['#dictionaries-picker', '#btn-dictionaries'], ['#genealogy-picker', '#btn-genealogy']];
+function closePickersExcept(root, keepPicker) {
+    HOME_PICKERS.forEach(([pickerSel, btnSel]) => {
+        if (pickerSel === keepPicker) return;
+        const picker = root.querySelector(pickerSel);
+        if (picker) picker.classList.add('hidden');
+        const btn = root.querySelector(btnSel);
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+}
+
 const HOME_TOOL_BUTTONS = {
     genealogy: ['🌳', 'Généalogie'],
     biblical: ['📜', 'Cartes'],
@@ -115,11 +127,24 @@ function initCategories() {
         quick[tool] = quickAction('btn-tool-' + tool, emoji, quickLabel('viewprofile.qa_' + tool, fallback),
             `title="${escapeHtml(full)}" aria-label="${escapeHtml(full)}"`);
     });
+    // « Généalogie » déplie deux choix, « Tanakh » (la généalogie biblique) et « Sages » (la chaîne de transmission), comme « Dictionnaires ».
+    quick.genealogy = quickAction('btn-genealogy', HOME_TOOL_BUTTONS.genealogy[0], quickLabel('viewprofile.qa_genealogy', 'Généalogie'),
+        `title="${escapeHtml(quickLabel('tools.genealogy_title', 'Généalogie biblique'))}" aria-expanded="false" aria-controls="genealogy-picker"`);
     const gridSection = document.createElement('section');
     gridSection.className = 'w-full';
     gridSection.style.marginTop = '24px';
     gridSection.innerHTML = `
                 <div class="quick-actions-row" id="quick-actions-1">${layout.row1.map((key) => quick[key]).join('')}</div>
+                <div class="challenge-picker hidden" id="genealogy-picker">
+                    <button type="button" class="challenge-picker-btn" id="btn-genealogy-tanakh">
+                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">תנ״ך</span>
+                        <span>${t('categories.genealogy_tanakh')}</span>
+                    </button>
+                    <button type="button" class="challenge-picker-btn" id="btn-genealogy-sages">
+                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">חכמים</span>
+                        <span>${t('categories.genealogy_sages')}</span>
+                    </button>
+                </div>
                 <div class="challenge-picker hidden" id="discover-picker">
                     <button type="button" class="challenge-picker-btn" id="btn-discover-event">
                         <span class="challenge-picker-icon" aria-hidden="true">🕰️</span>
@@ -194,18 +219,13 @@ function initCategories() {
     // (comme « Défis »). Sans aucun portrait dans la base (pack sans panthéons), il n'y a pas de choix à
     // offrir : il pioche un événement directement, comme avant.
     const discoverPicker = gridSection.querySelector('#discover-picker');
-    const challengePickerEl = gridSection.querySelector('#challenge-picker');
     if (btnDisc && discoverPicker) {
         btnDisc.onclick = () => {
             if (getDiscoverablePortraits().length === 0) { discoverRandomEvent(); return; }
             const nowOpen = discoverPicker.classList.toggle('hidden') === false;
             btnDisc.setAttribute('aria-expanded', String(nowOpen));
-            // Un seul volet à la fois : « Défis » se referme.
-            if (nowOpen && challengePickerEl) {
-                challengePickerEl.classList.add('hidden');
-                const btnDaily = gridSection.querySelector('#btn-daily');
-                if (btnDaily) btnDaily.setAttribute('aria-expanded', 'false');
-            }
+            // Un seul volet à la fois.
+            if (nowOpen) closePickersExcept(gridSection, '#discover-picker');
         };
         gridSection.querySelector('#btn-discover-event').onclick = () => discoverRandomEvent();
         gridSection.querySelector('#btn-discover-person').onclick = () => discoverRandomPortrait();
@@ -221,10 +241,7 @@ function initCategories() {
         btnDay.onclick = () => {
             const nowOpen = challengePicker.classList.toggle('hidden') === false;
             btnDay.setAttribute('aria-expanded', String(nowOpen));
-            if (nowOpen && discoverPicker) {
-                discoverPicker.classList.add('hidden');
-                if (btnDisc) btnDisc.setAttribute('aria-expanded', 'false');
-            }
+            if (nowOpen) closePickersExcept(gridSection, '#challenge-picker');
         };
     }
     const btnChallengeDaily = gridSection.querySelector('#btn-challenge-daily');
@@ -252,20 +269,26 @@ function initCategories() {
     }
     // « Dictionnaires » (profil « Religieux ») : déplie « Hébreu » et « Araméen » sous la grille, comme « Défis » ; un seul volet à la fois.
     // « Retour » d'un dictionnaire ouvert d'ici ramène à l'accueil.
+    // « Généalogie » (profil « Religieux ») : déplie « Tanakh » (la généalogie biblique) et « Sages » (la chaîne de transmission).
+    // Un seul volet à la fois, parmi « Défis », « Hasard », « Dictionnaires » et « Généalogie ».
+    const btnGen = gridSection.querySelector('#btn-genealogy');
+    const genPicker = gridSection.querySelector('#genealogy-picker');
+    if (btnGen && genPicker) {
+        btnGen.onclick = () => {
+            const nowOpen = genPicker.classList.toggle('hidden') === false;
+            btnGen.setAttribute('aria-expanded', String(nowOpen));
+            if (nowOpen) closePickersExcept(gridSection, '#genealogy-picker');
+        };
+        gridSection.querySelector('#btn-genealogy-tanakh').onclick = () => openTool('genealogy', 'screen-categories');
+        gridSection.querySelector('#btn-genealogy-sages').onclick = () => openTool('transmission', 'screen-categories');
+    }
     const btnDicts = gridSection.querySelector('#btn-dictionaries');
     const dictsPicker = gridSection.querySelector('#dictionaries-picker');
     if (btnDicts && dictsPicker) {
         btnDicts.onclick = () => {
             const nowOpen = dictsPicker.classList.toggle('hidden') === false;
             btnDicts.setAttribute('aria-expanded', String(nowOpen));
-            if (nowOpen) {
-                [['#discover-picker', '#btn-discover'], ['#challenge-picker', '#btn-daily']].forEach(([pickerSel, btnSel]) => {
-                    const other = gridSection.querySelector(pickerSel);
-                    if (other) other.classList.add('hidden');
-                    const otherBtn = gridSection.querySelector(btnSel);
-                    if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
-                });
-            }
+            if (nowOpen) closePickersExcept(gridSection, '#dictionaries-picker');
         };
         gridSection.querySelector('#btn-dictionary-hebrew').onclick = () => openTool('lexicon', 'screen-categories');
         gridSection.querySelector('#btn-dictionary-aramaic').onclick = () => openTool('gemara', 'screen-categories');
