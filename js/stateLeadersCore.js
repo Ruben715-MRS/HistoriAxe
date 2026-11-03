@@ -219,13 +219,14 @@
     var CONTINENT_OF = {
         france: 'Europe', allemagne: 'Europe', royaume_uni: 'Europe', italie: 'Europe', espagne: 'Europe', belgique: 'Europe',
         pays_bas: 'Europe', suede: 'Europe', danemark: 'Europe', norvege: 'Europe', pologne: 'Europe', ukraine: 'Europe',
-        russie: 'Europe', turquie: 'Europe', vatican: 'Europe',
-        arabie_saoudite: 'Asie', chine: 'Asie', coree_du_sud: 'Asie', inde: 'Asie', indonesie: 'Asie', iran: 'Asie',
+        russie: 'Europe', vatican: 'Europe',
+        arabie_saoudite: 'Asie', turquie: 'Asie', chine: 'Asie', coree_du_sud: 'Asie', inde: 'Asie', indonesie: 'Asie', iran: 'Asie',
         israel: 'Asie', japon: 'Asie', pakistan: 'Asie',
         afrique_du_sud: 'Afrique', algerie: 'Afrique', egypte: 'Afrique', nigeria: 'Afrique',
         etats_unis: 'Amériques', canada: 'Amériques', mexique: 'Amériques', bresil: 'Amériques', argentine: 'Amériques',
         australie: 'Océanie',
-        maroc: 'Afrique', tunisie: 'Afrique', senegal: 'Afrique', cote_divoire: 'Afrique', rdc: 'Afrique'
+        maroc: 'Afrique', tunisie: 'Afrique', senegal: 'Afrique', cote_divoire: 'Afrique', rdc: 'Afrique',
+        panama: 'Amériques'
     };
     // L'emoji du drapeau de chaque pays, affiché à côté de son nom dans la liste.
     var FLAG_OF = {
@@ -237,7 +238,8 @@
         afrique_du_sud: '🇿🇦', algerie: '🇩🇿', egypte: '🇪🇬', nigeria: '🇳🇬',
         etats_unis: '🇺🇸', canada: '🇨🇦', mexique: '🇲🇽', bresil: '🇧🇷', argentine: '🇦🇷',
         australie: '🇦🇺',
-        maroc: '🇲🇦', tunisie: '🇹🇳', senegal: '🇸🇳', cote_divoire: '🇨🇮', rdc: '🇨🇩'
+        maroc: '🇲🇦', tunisie: '🇹🇳', senegal: '🇸🇳', cote_divoire: '🇨🇮', rdc: '🇨🇩',
+        panama: '🇵🇦'
     };
 
     // La liste des pays : { key, name, continent, flag }, groupée par continent (dans l'ordre ci-dessus), puis par ordre alphabétique.

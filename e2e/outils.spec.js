@@ -677,7 +677,7 @@ test('chronologie des chefs d’État : de Clovis à Macron, barres de dynastie,
     await expect(rows).toHaveCount(0);
     await expect(page.locator('#leaders-count')).toContainText('Aucun');
     // La liste déroulante « Pays » : le Japon s'affiche, avec sa note.
-    await expect(page.locator('#leaders-country option')).toHaveCount(39);
+    await expect(page.locator('#leaders-country option')).toHaveCount(40);
     await page.locator('#leaders-country').selectOption('japon');
     await expect(page.locator('#leaders-country')).toHaveValue('japon');
     await expect(rows.first()).toContainText('Meiji');

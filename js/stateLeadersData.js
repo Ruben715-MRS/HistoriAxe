@@ -1,5 +1,5 @@
 // =========================================================================
-// === LES CHEFS D'ÉTAT : DONNÉES DE TRENTE-HUIT PAYS (complète js/stateLeadersCore.js, qui a la France : trente-neuf pays) ===
+// === LES CHEFS D'ÉTAT : DONNÉES DE TRENTE-NEUF PAYS (complète js/stateLeadersCore.js, qui a la France : quarante pays) ===
 // =========================================================================
 // Même forme que la France : [début, fin (null = en fonction), nom, fonction, groupe]. Chaque pays a ses groupes (dynastie ou régime),
 // dont la couleur de fond et le nom apparaissent quand le régime change. Liste indicative, « à relire par un enseignant ».
@@ -1154,6 +1154,57 @@
                 [1997, 2001, "Laurent-Désiré Kabila", "Président", "kabila"],
                 [2001, 2019, "Joseph Kabila", "Président", "kabila"],
                 [2019, null, "Félix Tshisekedi", "Président", "kabila"]
+            ]
+        },
+
+        panama: {
+            name: "Panama",
+            note: "Présidents depuis l’indépendance (1903), à partir de 1904. Les intérims et la junte de 1968 ne sont pas donnés. De 1968 à 1989, le pouvoir appartient aux chefs militaires (Omar Torrijos, puis Manuel Noriega), qui ne figurent pas dans cette liste.",
+            groups: {
+                premiere: G("Premières décennies (1904-1931)", "#fef3c7"),
+                entre_deux: G("Entre-deux-guerres et années 1940 (1932-1951)", "#ede9fe"),
+                coalition: G("Coalition patriotique (1952-1968)", "#e0e7ff"),
+                militaire: G("Régime militaire (1968-1989) : présidents civils", MIL),
+                democratie: G("Démocratie depuis 1989", REP)
+            },
+            rows: [
+                [1904, 1908, "Manuel Amador Guerrero", "Président", "premiere"],
+                [1908, 1910, "José Domingo de Obaldía", "Président", "premiere"],
+                [1912, 1916, "Belisario Porras", "Président", "premiere"],
+                [1916, 1918, "Ramón Maximiliano Valdés", "Président", "premiere"],
+                [1920, 1924, "Belisario Porras", "Président", "premiere"],
+                [1924, 1928, "Rodolfo Chiari", "Président", "premiere"],
+                [1928, 1931, "Florencio Harmodio Arosemena", "Président", "premiere"],
+                [1932, 1936, "Harmodio Arias Madrid", "Président", "entre_deux"],
+                [1936, 1939, "Juan Demóstenes Arosemena", "Président", "entre_deux"],
+                [1940, 1941, "Arnulfo Arias", "Président", "entre_deux"],
+                [1941, 1945, "Ricardo Adolfo de la Guardia", "Président", "entre_deux"],
+                [1945, 1948, "Enrique A. Jiménez", "Président", "entre_deux"],
+                [1948, 1949, "Domingo Díaz Arosemena", "Président", "entre_deux"],
+                [1949, 1949, "Daniel Chanis Pinzón", "Président", "entre_deux"],
+                [1949, 1951, "Arnulfo Arias", "Président", "entre_deux"],
+                [1951, 1952, "Alcibíades Arosemena", "Président", "entre_deux"],
+                [1952, 1955, "José Antonio Remón Cantera", "Président", "coalition"],
+                [1955, 1955, "José Ramón Guizado", "Président", "coalition"],
+                [1955, 1956, "Ricardo Arias Espinosa", "Président", "coalition"],
+                [1956, 1960, "Ernesto de la Guardia", "Président", "coalition"],
+                [1960, 1964, "Roberto F. Chiari", "Président", "coalition"],
+                [1964, 1968, "Marco Aurelio Robles", "Président", "coalition"],
+                [1968, 1968, "Arnulfo Arias", "Président", "militaire"],
+                [1969, 1978, "Demetrio B. Lakas", "Président", "militaire"],
+                [1978, 1982, "Arístides Royo", "Président", "militaire"],
+                [1982, 1984, "Ricardo de la Espriella", "Président", "militaire"],
+                [1984, 1984, "Jorge Illueca", "Président", "militaire"],
+                [1984, 1985, "Nicolás Ardito Barletta", "Président", "militaire"],
+                [1985, 1988, "Eric Arturo Delvalle", "Président", "militaire"],
+                [1989, 1994, "Guillermo Endara", "Président", "democratie"],
+                [1994, 1999, "Ernesto Pérez Balladares", "Président", "democratie"],
+                [1999, 2004, "Mireya Moscoso", "Président", "democratie"],
+                [2004, 2009, "Martín Torrijos", "Président", "democratie"],
+                [2009, 2014, "Ricardo Martinelli", "Président", "democratie"],
+                [2014, 2019, "Juan Carlos Varela", "Président", "democratie"],
+                [2019, 2024, "Laurentino Cortizo", "Président", "democratie"],
+                [2024, null, "José Raúl Mulino", "Président", "democratie"]
             ]
         }
     };
