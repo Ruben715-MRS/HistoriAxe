@@ -1,5 +1,5 @@
 // =========================================================================
-// === LES CHEFS D'ÉTAT : DONNÉES DE TRENTE-TROIS PAYS (complète js/stateLeadersCore.js, qui a la France : trente-quatre pays) ===
+// === LES CHEFS D'ÉTAT : DONNÉES DE TRENTE-HUIT PAYS (complète js/stateLeadersCore.js, qui a la France : trente-neuf pays) ===
 // =========================================================================
 // Même forme que la France : [début, fin (null = en fonction), nom, fonction, groupe]. Chaque pays a ses groupes (dynastie ou régime),
 // dont la couleur de fond et le nom apparaissent quand le régime change. Liste indicative, « à relire par un enseignant ».
@@ -1073,6 +1073,87 @@
                 [2005, 2013, "Benoît XVI", "Pape", "vatican", null, "n° 265 · 🇩🇪 Allemagne", "Joseph Aloisius Ratzinger"],
                 [2013, 2025, "François", "Pape", "vatican", null, "n° 266 · 🇦🇷 Argentine", "Jorge Mario Bergoglio"],
                 [2025, null, "Léon XIV", "Pape", "vatican", null, "n° 267 · 🇺🇸 États-Unis", "Robert Francis Prevost"]
+            ]
+        },
+
+        maroc: {
+            name: "Maroc",
+            note: "Depuis l’indépendance (1956) : les rois, de Mohammed V à Mohammed VI. Le roi est chef de l’État ; le Premier ministre ne l’est pas. Les sultans antérieurs ne sont pas donnés.",
+            groups: {
+                alaouite: G("Dynastie alaouite", "#fef3c7")
+            },
+            rows: [
+                [1957, 1961, "Mohammed V", "Roi", "alaouite"],
+                [1961, 1999, "Hassan II", "Roi", "alaouite"],
+                [1999, null, "Mohammed VI", "Roi", "alaouite"]
+            ]
+        },
+
+        tunisie: {
+            name: "Tunisie",
+            note: "Depuis l’indépendance (1956) : les beys, puis la République (1957). Les intérims sont donnés.",
+            groups: {
+                bourguiba: G("Présidence de Bourguiba (1957-1987)", REP),
+                ben_ali: G("Présidence de Ben Ali (1987-2011)", EMP),
+                apres2011: G("Depuis la révolution (2011)", MIL)
+            },
+            rows: [
+                [1957, 1987, "Habib Bourguiba", "Président", "bourguiba"],
+                [1987, 2011, "Zine el-Abidine Ben Ali", "Président", "ben_ali"],
+                [2011, 2011, "Fouad Mebazaa", "Président par intérim", "apres2011"],
+                [2011, 2014, "Moncef Marzouki", "Président", "apres2011"],
+                [2014, 2019, "Béji Caïd Essebsi", "Président", "apres2011"],
+                [2019, 2019, "Mohamed Ennaceur", "Président par intérim", "apres2011"],
+                [2019, null, "Kaïs Saïed", "Président", "apres2011"]
+            ]
+        },
+
+        senegal: {
+            name: "Sénégal",
+            note: "Depuis l’indépendance (1960). Les présidents élus au suffrage universel sont donnés ; les intérims ne le sont pas.",
+            groups: {
+                senghor: G("Présidence de Senghor (1960-1980)", REP),
+                ouvert: G("Depuis 1981", MIL)
+            },
+            rows: [
+                [1960, 1980, "Léopold Sédar Senghor", "Président", "senghor"],
+                [1981, 2000, "Abdou Diouf", "Président", "ouvert"],
+                [2000, 2012, "Abdoulaye Wade", "Président", "ouvert"],
+                [2012, 2024, "Macky Sall", "Président", "ouvert"],
+                [2024, null, "Bassirou Diomaye Faye", "Président", "ouvert"]
+            ]
+        },
+
+        cote_divoire: {
+            name: "Côte d’Ivoire",
+            note: "Depuis l’indépendance (1960). Les présidents sont donnés ; les intérims ne le sont pas.",
+            groups: {
+                houphouet: G("Présidence d’Houphouët-Boigny (1960-1993)", REP),
+                ouvert: G("Depuis 1993", MIL)
+            },
+            rows: [
+                [1960, 1993, "Félix Houphouët-Boigny", "Président", "houphouet"],
+                [1993, 1999, "Henri Konan Bédié", "Président", "ouvert"],
+                [1999, 2000, "Robert Guéï", "Président", "ouvert"],
+                [2000, 2011, "Laurent Gbagbo", "Président", "ouvert"],
+                [2011, null, "Alassane Ouattara", "Président", "ouvert"]
+            ]
+        },
+
+        rdc: {
+            name: "RDC",
+            note: "Depuis l’indépendance (1960) : Congo, puis Zaïre (1971-1997), puis RDC. Les intérims ne sont pas donnés.",
+            groups: {
+                kasa: G("Premières années (1960-1965)", "#fef3c7"),
+                mobutu: G("Mobutu (1965-1997)", EMP),
+                kabila: G("Depuis 1997", REP)
+            },
+            rows: [
+                [1960, 1965, "Joseph Kasa-Vubu", "Président", "kasa"],
+                [1965, 1997, "Mobutu Sese Seko", "Président", "mobutu"],
+                [1997, 2001, "Laurent-Désiré Kabila", "Président", "kabila"],
+                [2001, 2019, "Joseph Kabila", "Président", "kabila"],
+                [2019, null, "Félix Tshisekedi", "Président", "kabila"]
             ]
         }
     };

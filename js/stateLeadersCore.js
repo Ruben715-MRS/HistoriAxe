@@ -224,7 +224,8 @@
         israel: 'Asie', japon: 'Asie', pakistan: 'Asie',
         afrique_du_sud: 'Afrique', algerie: 'Afrique', egypte: 'Afrique', nigeria: 'Afrique',
         etats_unis: 'Amériques', canada: 'Amériques', mexique: 'Amériques', bresil: 'Amériques', argentine: 'Amériques',
-        australie: 'Océanie'
+        australie: 'Océanie',
+        maroc: 'Afrique', tunisie: 'Afrique', senegal: 'Afrique', cote_divoire: 'Afrique', rdc: 'Afrique'
     };
     // L'emoji du drapeau de chaque pays, affiché à côté de son nom dans la liste.
     var FLAG_OF = {
@@ -235,7 +236,8 @@
         israel: '🇮🇱', japon: '🇯🇵', pakistan: '🇵🇰',
         afrique_du_sud: '🇿🇦', algerie: '🇩🇿', egypte: '🇪🇬', nigeria: '🇳🇬',
         etats_unis: '🇺🇸', canada: '🇨🇦', mexique: '🇲🇽', bresil: '🇧🇷', argentine: '🇦🇷',
-        australie: '🇦🇺'
+        australie: '🇦🇺',
+        maroc: '🇲🇦', tunisie: '🇹🇳', senegal: '🇸🇳', cote_divoire: '🇨🇮', rdc: '🇨🇩'
     };
 
     // La liste des pays : { key, name, continent, flag }, groupée par continent (dans l'ordre ci-dessus), puis par ordre alphabétique.
