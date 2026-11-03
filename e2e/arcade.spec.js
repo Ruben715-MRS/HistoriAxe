@@ -235,10 +235,10 @@ test('la salle de jeux : cinq sections, vingt-deux jeux, des mini-jeux qui revie
     expect(await visibleScreen(page)).toBe('screen-arcade');
 });
 
-test('Mots hébreux essentiels : quatre choix, la fiche du mot sans transcription, dix questions, le meilleur score au menu', async ({ page }) => {
+test('Mots du Tanakh : quatre choix, la fiche du mot sans transcription, dix questions, le meilleur score au menu', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     await expect(page.locator('#arcade-best-lexicon')).toContainText('Pas encore joué');
-    await page.locator('.arcade-card', { hasText: 'Mots hébreux essentiels' }).click();
+    await page.locator('.arcade-card', { hasText: 'Mots du Tanakh' }).click();
     expect(await visibleScreen(page)).toBe('screen-lexgame');
     // Le bilan d'abord : aucun mot maîtrisé, dix mots nouveaux au départ.
     await expect(page.locator('#lexgame-progress-text')).toHaveText('0 mot sur 107 maîtrisé');
@@ -276,9 +276,9 @@ test('Mots hébreux essentiels : quatre choix, la fiche du mot sans transcriptio
     await expect(page.locator('#arcade-best-lexicon')).toContainText('900');
 });
 
-test('Mots hébreux essentiels : le niveau « courants » se débloque à 80 %, le mode rouleau retire les voyelles, les questions se corsent', async ({ page }) => {
+test('Mots du Tanakh : le niveau « courants » se débloque à 80 %, le mode rouleau retire les voyelles, les questions se corsent', async ({ page }) => {
     await page.locator('#btn-arcade').click();
-    await page.locator('.arcade-card', { hasText: 'Mots hébreux essentiels' }).click();
+    await page.locator('.arcade-card', { hasText: 'Mots du Tanakh' }).click();
     // Le niveau « courants » est verrouillé, avec son explication.
     await expect(page.locator('#lexgame-level-2')).toBeDisabled();
     await expect(page.locator('#lexgame-level-note')).toContainText('80 %');
@@ -311,7 +311,7 @@ test('Mots hébreux essentiels : le niveau « courants » se débloque à 80 %, 
     await expect(page.locator('#lexgame-over')).toBeVisible();
     // Sans le réglage, les mots sont vocalisés ; avec une progression avancée, d'autres sortes de questions apparaissent.
     await page.locator('#screen-lexgame .back-btn').click();
-    await page.locator('.arcade-card', { hasText: 'Mots hébreux essentiels' }).click();
+    await page.locator('.arcade-card', { hasText: 'Mots du Tanakh' }).click();
     await page.locator('#lexgame-scroll').uncheck();
     await page.locator('#lexgame-setup .btn').click();
     const types = new Set();
@@ -324,7 +324,7 @@ test('Mots hébreux essentiels : le niveau « courants » se débloque à 80 %, 
     expect(types.size).toBeGreaterThan(1);
 });
 
-test('Mots hébreux essentiels : on rejoint le jeu depuis le dictionnaire, et on y revient', async ({ page }) => {
+test('Mots du Tanakh : on rejoint le jeu depuis le dictionnaire, et on y revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Dictionnaire français – hébreu' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-lexicon');

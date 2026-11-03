@@ -28,7 +28,7 @@ function lexgameBack() {
     gamesBackTo(lexgameReturn);
 }
 
-// Les réglages de l'appareil : le niveau de fréquence joué (3 : très fréquents ; 2 : courants, une fois débloqué) et le mode « rouleau ».
+// Les réglages de l'appareil : le niveau de fréquence joué (3 très fréquents, 2 courants, 1 rares, 0 absents de la Torah, chacun une fois débloqué) et le mode « rouleau ».
 const LEXGAME_PREFS_KEY = 'historiaxe_lexgame_prefs_v1';
 let lexgameLevel = 3;
 let lexgameScroll = false;
@@ -36,7 +36,7 @@ let lexgameScroll = false;
 function lexgameLoadPrefs() {
     let raw = null;
     try { raw = JSON.parse(localStorage.getItem(LEXGAME_PREFS_KEY)); } catch (e) { raw = null; }
-    lexgameLevel = raw && raw.level === 2 ? 2 : 3;
+    lexgameLevel = LexiconGameCore.clampLevel(raw && raw.level);
     lexgameScroll = !!(raw && raw.scroll);
     // Un niveau verrouillé (progression réinitialisée depuis) n'est pas rejoué.
     if (!LexiconGameCore.unlockInfo(lexiconLoad(), lexgameLevel, Date.now()).unlocked) lexgameLevel = 3;
@@ -47,8 +47,9 @@ function lexgameSavePrefs() {
 }
 
 function lexgameSetLevel(level) {
-    if (level === 2 && !LexiconGameCore.unlockInfo(lexiconLoad(), 2, Date.now()).unlocked) return;
-    lexgameLevel = level === 2 ? 2 : 3;
+    const lv = LexiconGameCore.clampLevel(level);
+    if (!LexiconGameCore.unlockInfo(lexiconLoad(), lv, Date.now()).unlocked) return;
+    lexgameLevel = lv;
     lexgameSavePrefs();
     lexgameSetup();
 }
@@ -93,16 +94,17 @@ function lexgameSetup() {
     document.getElementById('lexgame-bar-fill').style.width = (s.total ? Math.round(100 * s.mastered / s.total) : 0) + '%';
     // Ce que la prochaine partie contiendra vraiment (les mots nouveaux dépendent de la place laissée par les mots à réviser).
     const fresh = LexiconGameCore.chooseSession({ progress: lexiconLoad(), level: lexgameLevel, now: Date.now() }).fresh;
-    // Le choix du niveau : « courants » reste verrouillé tant que 80 % des mots très fréquents ne sont pas maîtrisés.
-    const unlock = LexiconGameCore.unlockInfo(lexiconLoad(), 2, Date.now());
-    [3, 2].forEach(level => {
+    // Le choix du niveau : chacun reste verrouillé tant que 80 % du niveau précédent ne sont pas maîtrisés ; la note dit ce qui manque au premier verrouillé.
+    let note = '';
+    LexiconGameCore.LEVELS.forEach(level => {
+        const info = LexiconGameCore.unlockInfo(lexiconLoad(), level, Date.now());
         const btn = document.getElementById('lexgame-level-' + level);
-        const locked = level === 2 && !unlock.unlocked;
         btn.setAttribute('aria-pressed', level === lexgameLevel ? 'true' : 'false');
-        btn.disabled = locked;
-        btn.textContent = (locked ? '🔒 ' : '') + t('lexgame.level_' + level);
+        btn.disabled = !info.unlocked;
+        btn.textContent = (info.unlocked ? '' : '🔒 ') + t('tools.lexicon_level_' + level);
+        if (!info.unlocked && !note) note = t('lexgame.level_locked', { level: t('tools.lexicon_level_' + level), prev: t('tools.lexicon_level_' + (level + 1)), have: info.have, need: info.need });
     });
-    document.getElementById('lexgame-level-note').textContent = unlock.unlocked ? '' : t('lexgame.level_locked', { have: unlock.have, need: unlock.need });
+    document.getElementById('lexgame-level-note').textContent = note;
     document.getElementById('lexgame-scroll').checked = lexgameScroll;
     document.getElementById('lexgame-today').textContent = s.due > 0
         ? t('lexgame.today', { due: s.due, fresh: fresh })

@@ -44,7 +44,10 @@
     var MASTERED_BOX = 4;     // boîte à partir de laquelle un mot est « maîtrisé » (intervalle de 14 jours atteint)
     var NEW_PER_SESSION = 5;  // mots nouveaux au plus par partie…
     var MIN_NEW = 2;          // …et au moins deux tant qu'il en reste, même quand beaucoup de mots sont à réviser
-    var UNLOCK_RATIO = 0.8;   // part des mots très fréquents à maîtriser pour débloquer le niveau « courants »
+    var UNLOCK_RATIO = 0.8;   // part des mots du niveau précédent à maîtriser pour débloquer le suivant
+    // Les niveaux, du plus fréquent au plus rare (js/lexiconCore.js) : 3 très fréquents (Torah, 100 occurrences ou plus), 2 courants (20 à 99),
+    // 1 rares (1 à 19 dans la Torah), 0 absents de la Torah (présents dans les Prophètes et les Écrits). Chacun se débloque quand 80 % du précédent est maîtrisé.
+    var LEVELS = [3, 2, 1, 0];
     var TYPES = ['he-fr', 'scroll', 'fr-he', 'root', 'value'];
 
     // --- Quels mots jouer -----------------------------------------------------------------------------------------------
@@ -64,6 +67,8 @@
     }
 
     // Les mots jouables d'un niveau de fréquence (3 : très fréquents, 2 : courants), du plus fréquent au moins fréquent.
+    // Un niveau demandé, ramené à un niveau connu (3 par défaut).
+    function clampLevel(level) { var n = Number(level); return LEVELS.indexOf(n) >= 0 ? n : 3; }
     function poolOf(level) {
         return Lexicon.ENTRIES.filter(function (e) { return e.level === level && isPlayable(e); });
     }
@@ -229,7 +234,7 @@
         var p = normalizeProgress(progress);
         var t = now || Date.now();
         var out = { total: 0, mastered: 0, learning: 0, unseen: 0, due: 0 };
-        poolOf(level === 2 ? 2 : 3).forEach(function (e) {
+        poolOf(clampLevel(level)).forEach(function (e) {
             var entry = p.words[e.strong];
             out.total += 1;
             if (!entry) { out.unseen += 1; return; }
@@ -239,10 +244,12 @@
         return out;
     }
 
-    // Le niveau « courants » (2) se débloque quand 80 % des mots très fréquents sont maîtrisés : { unlocked, need, have }.
+    // Un niveau se débloque quand 80 % du niveau qui le précède est maîtrisé : { unlocked, need, have }. Le plus fréquent est toujours ouvert.
     function unlockInfo(progress, level, now) {
-        if (level !== 2) return { unlocked: true, need: 0, have: 0 };
-        var s = summary(progress, 3, now);
+        var lv = clampLevel(level);
+        var i = LEVELS.indexOf(lv);
+        if (i === 0) return { unlocked: true, need: 0, have: 0 };
+        var s = summary(progress, LEVELS[i - 1], now);
         var need = Math.ceil(UNLOCK_RATIO * s.total);
         return { unlocked: s.mastered >= need, need: need, have: s.mastered };
     }
@@ -257,7 +264,7 @@
         var random = options.rng || Math.random;
         var now = options.now || Date.now();
         var rounds = options.rounds || ROUNDS;
-        var level = options.level === 2 ? 2 : 3;
+        var level = clampLevel(options.level);
         var p = normalizeProgress(options.progress);
         var seen = [], unseen = [];
         poolOf(level).forEach(function (e) { (p.words[e.strong] ? seen : unseen).push(e); });
@@ -327,7 +334,7 @@
     function createGame(options) {
         options = options || {};
         var random = options.rng || Math.random;
-        var level = options.level === 2 ? 2 : 3;
+        var level = clampLevel(options.level);
         var pool = poolOf(level);
         var everyone = Lexicon.ENTRIES.filter(isPlayable);
         var byStrong = {};
@@ -372,7 +379,7 @@
     return {
         ROUNDS: ROUNDS, CHOICES: CHOICES, POINTS: POINTS, MASTERED_BOX: MASTERED_BOX, NEW_PER_SESSION: NEW_PER_SESSION, MIN_NEW: MIN_NEW,
         normalizeProgress: normalizeProgress, isMastered: isMastered, recordResult: recordResult, summary: summary, chooseSession: chooseSession,
-        UNLOCK_RATIO: UNLOCK_RATIO, TYPES: TYPES, unlockInfo: unlockInfo, scrollForm: scrollForm, valueOf: valueOf, typesFor: typesFor, pickType: pickType,
+        LEVELS: LEVELS, clampLevel: clampLevel, UNLOCK_RATIO: UNLOCK_RATIO, TYPES: TYPES, unlockInfo: unlockInfo, scrollForm: scrollForm, valueOf: valueOf, typesFor: typesFor, pickType: pickType,
         rootEligible: rootEligible, hebrewDistractors: hebrewDistractors,
         isName: isName, isFunctionWord: isFunctionWord, isPlayable: isPlayable, kindOf: kindOf, poolOf: poolOf,
         labelOf: labelOf, overlaps: overlaps, distractors: distractors,
