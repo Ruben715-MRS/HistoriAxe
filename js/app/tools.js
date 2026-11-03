@@ -8,7 +8,7 @@
 
 const TOOL_SCREENS = {
     eras: 'screen-tool-eras', roman: 'screen-tool-roman', centuries: 'screen-tool-centuries',
-    duration: 'screen-tool-duration', dates: 'screen-tool-dates', periods: 'screen-tool-periods', countries: 'screen-tool-countries', history: 'screen-tool-history', writing: 'screen-tool-writing', biblical: 'screen-tool-biblical', measures: 'screen-tool-measures', commandments: 'screen-tool-commandments', korbanot: 'screen-tool-korbanot', statuts: 'screen-tool-statuts', gematria: 'screen-tool-gematria', torah: 'screen-tool-torah', lexicon: 'screen-tool-lexicon', gemara: 'screen-tool-gemara',
+    duration: 'screen-tool-duration', dates: 'screen-tool-dates', periods: 'screen-tool-periods', countries: 'screen-tool-countries', history: 'screen-tool-history', writing: 'screen-tool-writing', biblical: 'screen-tool-biblical', measures: 'screen-tool-measures', commandments: 'screen-tool-commandments', korbanot: 'screen-tool-korbanot', statuts: 'screen-tool-statuts', gematria: 'screen-tool-gematria', torah: 'screen-tool-torah', torahReader: 'screen-torah-reader', lexicon: 'screen-tool-lexicon', gemara: 'screen-tool-gemara',
     calendar: 'screen-tool-calendar', onthisday: 'screen-tool-onthisday', genealogy: 'screen-tool-genealogy', transmission: 'screen-tool-transmission', hassidout: 'screen-tool-hassidout', leaders: 'screen-tool-leaders',
     dictionary: 'screen-tool-dictionary', citations: 'screen-tool-citations'
 };
@@ -36,7 +36,7 @@ function openTool(id, from) {
     showScreen(TOOL_SCREENS[id], 'forward');
     const init = {
         eras: toolErasInit, roman: toolRomanInit, centuries: toolCenturiesInit,
-        duration: toolDurationInit, dates: toolDatesInit, periods: toolPeriodsInit, countries: toolCountriesInit, history: toolHistoryInit, writing: toolWritingInit, biblical: toolBiblicalInit, measures: toolMeasuresInit, commandments: toolCommandmentsInit, korbanot: toolKorbanotInit, statuts: toolStatutsInit, gematria: toolGematriaInit, torah: toolTorahInit, lexicon: toolLexiconInit, gemara: toolGemaraInit,
+        duration: toolDurationInit, dates: toolDatesInit, periods: toolPeriodsInit, countries: toolCountriesInit, history: toolHistoryInit, writing: toolWritingInit, biblical: toolBiblicalInit, measures: toolMeasuresInit, commandments: toolCommandmentsInit, korbanot: toolKorbanotInit, statuts: toolStatutsInit, gematria: toolGematriaInit, torah: toolTorahInit, torahReader: toolTorahReaderInit, lexicon: toolLexiconInit, gemara: toolGemaraInit,
         calendar: toolCalendarInit, onthisday: toolOnThisDayInit, genealogy: toolGenealogyInit, transmission: toolTransmissionInit, hassidout: toolHassidoutInit, leaders: toolLeadersInit, dictionary: toolDictionaryInit, citations: toolCitationsInit
     }[id];
     if (init) init();

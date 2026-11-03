@@ -12,7 +12,7 @@
 // 'install' recharge tout depuis le réseau. Un pack de langue ou un texte
 // d'UI modifié qui ne s'affiche pas malgré un déploiement réussi est
 // généralement le signe que l'un de ces deux numéros n'a pas été incrémenté.
-const CACHE_VERSION = '1.4.445';
+const CACHE_VERSION = '1.4.446';
 const APP_SHELL_CACHE = `historiaxe-shell-v${CACHE_VERSION}`;
 const DATA_CACHE = 'historiaxe-data-v1.0.192';
 
@@ -232,6 +232,7 @@ const APP_SHELL_FILES = [
     './js/gematriaCore.js',
     './js/app/gematria.js',
     './js/app/torah.js',
+    './js/app/torah-reader.js',
     './js/lexiconData.js',
     './js/lexiconForms.js',
     './js/lexiconCore.js',

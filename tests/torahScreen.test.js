@@ -82,9 +82,28 @@ test('profil Religieux : « Textes » déplie « Torah » et « Textes saints »
     assert.match(cat, /aria-controls="texts-picker"/);
     assert.ok(cat.includes("['#texts-picker', '#btn-textes']"));
     assert.ok(cat.includes('id="texts-picker"') && cat.includes('id="btn-texts-torah"') && cat.includes('id="btn-texts-saints"'));
-    assert.ok(cat.includes("openTool('torah', 'screen-categories')"));
+    assert.ok(cat.includes("openTool('torahReader', 'screen-categories')"));
     assert.ok(cat.includes("openTool('commandments', 'screen-categories')"));
     const fr = JSON.parse(read('ui/fr.json')).categories;
     assert.equal(fr.texts_torah, 'Torah');
     assert.equal(fr.texts_saints, 'Textes saints');
+});
+
+test('le rouleau : écran, scripts, registre, précache et textes', () => {
+    assert.ok(html.includes('id="screen-torah-reader"'));
+    assert.ok(html.includes("openTool('torahReader', 'screen-tools')"));
+    assert.match(tools, /torahReader: 'screen-torah-reader'/);
+    assert.match(tools, /torahReader: toolTorahReaderInit/);
+    const scripts = [...html.matchAll(/<script src="(js\/[^"]+)"><\/script>/g)].map((m) => m[1]);
+    assert.equal(scripts.indexOf('js/app/torah-reader.js'), scripts.indexOf('js/app/torah.js') + 1);
+    assert.ok(sw.includes("'./js/app/torah-reader.js'"));
+    const reader = read('js/app/torah-reader.js');
+    assert.doesNotMatch(reader, /innerHTML/);
+    const keys = [...reader.matchAll(/t\('(tools\.torah_reader_[a-z_]+)'/g)].map((m) => m[1].replace(/^tools\./, ''))
+        .concat([...html.matchAll(/data-i18n(?:-attr)?="([^"]*)"/g)].flatMap((m) => m[1].split(',')).map((x) => x.replace(/^[^:]*:/, ''))
+            .filter((k) => k.startsWith('tools.torah_reader_')).map((k) => k.replace(/^tools\./, '')));
+    // Les libellés du bouton voyelles sont choisis par une condition : listés à part.
+    const expected = ['torah_reader_title', 'torah_reader_desc', 'torah_reader_vowels_on', 'torah_reader_vowels_off',
+        'torah_reader_pick', 'torah_reader_search', 'torah_reader_close', 'torah_reader_none', 'torah_reader_chapter'];
+    for (const k of new Set([...keys, ...expected])) assert.ok(k in ui, `clé absente : tools.${k}`);
 });

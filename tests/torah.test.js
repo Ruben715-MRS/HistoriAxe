@@ -222,3 +222,45 @@ test('load : hors ligne (fetch rejette), l\'erreur remonte et un nouvel essai es
     const blocksOnRetry = await load();
     assert.equal(blocksOnRetry.length, 10292);
 });
+
+// ---------------------------------------------------------------------------
+// Paraschiyot (data/torah/parashot.json)
+// ---------------------------------------------------------------------------
+
+const PARASHOT = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'torah', 'parashot.json'), 'utf8'));
+
+test('parashot.json : 54 paraschiyot, 12/11/10/10/11 par livre, noms hébreux et français', () => {
+    const P = PARASHOT.parashot;
+    assert.equal(P.length, 54);
+    const per = {};
+    P.forEach((p) => { per[p.book] = (per[p.book] || 0) + 1; });
+    assert.deepEqual(per, { 1: 12, 2: 11, 3: 10, 4: 10, 5: 11 });
+    assert.equal(PARASHOT.books.length, 5);
+    P.forEach((p) => { assert.ok(p.he && p.fr, 'nom manquant'); });
+});
+
+test('chaque paracha commence à un verset du texte, dans l\'ordre, et les intervalles couvrent toute la Torah', () => {
+    const ranges = T.parashaRanges(blocks, PARASHOT.parashot.map((p) => ({ book: p.book, c: p.c, v: p.v })));
+    assert.equal(ranges.length, 54);
+    assert.equal(ranges[0].start, 0);
+    assert.equal(ranges[53].end, blocks.length);
+    for (let k = 0; k + 1 < ranges.length; k++) assert.equal(ranges[k].end, ranges[k + 1].start);
+    const total = ranges.reduce((n, r) => n + blocks.slice(r.start, r.end).reduce((m, b) => m + b.verses.length, 0), 0);
+    assert.equal(total, 5846);
+});
+
+test('les premiers mots de quelques paraschiyot (consonnes) figurent au début d\'un verset de la source', () => {
+    const C = (s) => s.replace(/[\u0591-\u05BD\u05BF-\u05C2\u05C4\u05C5\u05C7]/g, '').replace(/[\u05BE\u05C0\u05C6#()]/g, ' ').replace(/\s+/g, ' ');
+    const ranges = T.parashaRanges(blocks, PARASHOT.parashot.map((p) => ({ book: p.book, c: p.c, v: p.v })));
+    const expect = { 'נח': 'אלה תולדת', 'לך לך': 'ויאמר יהוה', 'וירא': 'וירא אליו יהוה', 'חיי שרה': 'ויהיו חיי', 'תולדות': 'ואלה תולדת',
+        'ויצא': 'ויצא יעקב', 'וישלח': 'וישלח יעקב', 'וישב': 'וישב יעקב', 'מקץ': 'ויהי מקץ', 'ויגש': 'ויגש אליו', 'ויחי': 'ויחי יעקב',
+        'שמות': 'ואלה שמות', 'וארא': 'וידבר אלהים', 'בא': 'ויאמר יהוה', 'בשלח': 'ויהי בשלח', 'יתרו': 'וישמע יתרו',
+        'משפטים': 'ואלה המשפטים', 'תרומה': 'וידבר יהוה', 'תצוה': 'ואתה תצוה', 'ויקהל': 'ויקהל משה', 'פקודי': 'אלה פקודי',
+        'ויקרא': 'ויקרא אל', 'במדבר': 'וידבר יהוה', 'האזינו': 'האזינו השמים', 'וזאת הברכה': 'וזאת הברכה' };
+    PARASHOT.parashot.forEach((p, k) => {
+        if (!(p.he in expect)) return;
+        const text = C(blocks.slice(ranges[k].start, ranges[k].start + 3).map((b) => T.blockLines(b, { vowels: 'full' }).join(' ')).join(' '));
+        const starts = text.split('׃').some((seg) => seg.trim().startsWith(expect[p.he]));
+        assert.ok(starts, `${p.he} : « ${expect[p.he]} » absent au début d'un verset`);
+    });
+});

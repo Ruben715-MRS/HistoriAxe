@@ -347,7 +347,7 @@ function initCategories() {
             btnTexts.setAttribute('aria-expanded', String(nowOpen));
             if (nowOpen) closePickersExcept(gridSection, '#texts-picker');
         };
-        gridSection.querySelector('#btn-texts-torah').onclick = () => openTool('torah', 'screen-categories');
+        gridSection.querySelector('#btn-texts-torah').onclick = () => openTool('torahReader', 'screen-categories');
         gridSection.querySelector('#btn-texts-saints').onclick = () => openTool('commandments', 'screen-categories');
     }
     const btnReligious = gridSection.querySelector('#btn-religious-games');

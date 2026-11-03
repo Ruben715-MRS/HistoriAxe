@@ -1727,6 +1727,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🪶</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.torah_title"></strong><small data-i18n="tools.torah_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('torahReader', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">📜</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.torah_reader_title"></strong><small data-i18n="tools.torah_reader_desc"></small></span>
+            </button>
             </div>
         </section>
         <section class="tools-group" data-tools-group="play" aria-labelledby="tools-group-play">
@@ -2575,6 +2579,24 @@
         </div>
         <div class="torah-text" id="tool-torah-text" aria-live="polite"></div>
         <p class="tool-small" data-i18n="tools.torah_source"></p>
+    </div>
+    <div id="screen-torah-reader" class="torah-reader hidden">
+        <header class="torah-reader-bar">
+            <button class="back-btn" onclick="toolBack('torahReader')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+            <button type="button" class="torah-reader-title" id="torah-reader-title" aria-haspopup="dialog" aria-expanded="false" aria-controls="torah-reader-picker" onclick="torahReaderTogglePicker()"><span lang="he" id="torah-reader-he">בראשית</span></button>
+        </header>
+        <p class="tool-msg torah-reader-msg" id="torah-reader-msg" role="status"></p>
+        <button type="button" class="btn hidden torah-reader-retry" id="torah-reader-retry" onclick="toolTorahReaderInit()" data-i18n="tools.torah_retry">Réessayer</button>
+        <main class="torah-reader-body" id="torah-reader-body" aria-label="Texte de la Torah"></main>
+        <button type="button" class="torah-reader-vowels" id="torah-reader-vowels" onclick="torahReaderToggleVowels()" aria-pressed="true"><span lang="he" aria-hidden="true">אָ</span></button>
+        <div class="torah-picker hidden" id="torah-reader-picker" role="dialog" aria-modal="true" aria-labelledby="torah-picker-title">
+            <div class="torah-picker-head">
+                <h2 id="torah-picker-title" data-i18n="tools.torah_reader_pick">Choisir une paracha</h2>
+                <button type="button" class="torah-picker-close" onclick="torahReaderTogglePicker(false)" aria-label="Fermer" data-i18n-attr="aria-label:tools.torah_reader_close">×</button>
+            </div>
+            <input type="search" id="torah-reader-search" class="tool-input torah-picker-search" placeholder="Rechercher une paracha" aria-label="Rechercher une paracha" data-i18n-attr="placeholder:tools.torah_reader_search,aria-label:tools.torah_reader_search" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="torahReaderSearch(this.value)">
+            <div id="torah-reader-list"></div>
+        </div>
     </div>
     <div id="screen-tool-gemara" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('gemara')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
@@ -4511,6 +4533,7 @@
     <script src="js/gematriaCore.js"></script>
     <script src="js/app/gematria.js"></script>
     <script src="js/app/torah.js"></script>
+    <script src="js/app/torah-reader.js"></script>
     <script src="js/lexiconData.js"></script>
     <script src="js/lexiconForms.js"></script>
     <script src="js/lexiconCore.js"></script>

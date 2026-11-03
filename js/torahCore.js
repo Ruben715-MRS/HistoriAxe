@@ -130,6 +130,35 @@
         return chapters;
     }
 
+    // Index verset → bloc : « livre:chapitre:verset » → index du bloc où le verset commence.
+    function verseBlockIndex(blocks) {
+        var map = {};
+        blocks.forEach(function (block, i) {
+            block.verses.forEach(function (v) {
+                var key = v.book + ':' + v.chapter + ':' + v.verse;
+                if (!(key in map)) map[key] = i;
+            });
+        });
+        return map;
+    }
+
+    // Découpe la Torah en paracha. `starts` : [{ book, c, v }] dans l'ordre de la Torah (le premier verset de chaque paracha).
+    // Chaque paracha va du bloc de son premier verset jusqu'au bloc de la suivante (fin exclue). Renvoie [{ index, start, end }].
+    // Lève une erreur si un verset n'existe pas dans le texte.
+    function parashaRanges(blocks, starts) {
+        var map = verseBlockIndex(blocks);
+        var ranges = starts.map(function (s, k) {
+            var key = s.book + ':' + s.c + ':' + s.v;
+            if (!(key in map)) throw new Error('Torah : verset de paracha introuvable (' + key + ')');
+            return { index: k, start: map[key], end: blocks.length };
+        });
+        for (var k = 0; k + 1 < ranges.length; k++) {
+            ranges[k].end = ranges[k + 1].start;
+            if (ranges[k].end < ranges[k].start) throw new Error('Torah : parachiot dans le désordre');
+        }
+        return ranges;
+    }
+
     // Chargeur : `fetchFn(url)` doit renvoyer une réponse façon fetch. Renvoie une fonction `load()`
     // qui résout vers les blocs décodés ; le téléchargement n'a lieu qu'au premier appel.
     function createLoader(fetchFn, url) {
@@ -167,6 +196,8 @@
         decode: decode,
         blockLines: blockLines,
         chapterIndex: chapterIndex,
+        verseBlockIndex: verseBlockIndex,
+        parashaRanges: parashaRanges,
         segmentText: segmentText,
         createLoader: createLoader,
         load: load
