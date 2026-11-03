@@ -12,7 +12,7 @@ Les remarques ont été écrites de mémoire, sans édition du Talmud sous les y
 
 Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à supprimer ». Je modifie alors les fichiers de données et je republie.
 
-**Total : 322 remarques en A, 170 en B, 622 en C**, plus 6 lignes sans remarque.
+**Total : 322 remarques en A, 171 en B, 689 en C**, plus 6 lignes sans remarque.
 
 ## Vue d'ensemble
 
@@ -23,10 +23,10 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | Relier les idées | 0 | 3 | 81 | 0 |
 | Citer une source | 2 | 4 | 13 | 0 |
 | Raisonner | 0 | 1 | 10 | 0 |
-| Droit | 1 | 2 | 38 | 0 |
+| Droit | 1 | 2 | 44 | 0 |
 | Verbes courants | 2 | 3 | 96 | 0 |
-| Personnes, famille, temps, nombres | 1 | 0 | 57 | 0 |
-| Vie quotidienne | 1 | 1 | 83 | 0 |
+| Personnes, famille, temps, nombres | 1 | 1 | 76 | 0 |
+| Vie quotidienne | 1 | 1 | 125 | 0 |
 | Berakhot (prière et bénédictions) | 13 | 10 | 24 | 0 |
 | Chabbat | 11 | 7 | 61 | 0 |
 | Pessahim | 25 | 9 | 15 | 0 |
@@ -417,6 +417,12 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | C | הִלְכְתָא | la règle pratique | Ce que l’on retient comme règle à suivre. |  |
 | C | עוֹבָדָא | fait | Un événement réel, cité comme exemple. |  |
 | C | לִישָּׁנָא | formule | La manière dont un texte est formulé, ou une version d’un enseignement. |  |
+| C | שִׁיעוּרָא | mesure | La quantité à partir de laquelle une règle s’applique. |  |
+| C | כַּזַּיִת | gros comme une olive | Une mesure de nourriture, souvent exigée pour accomplir un commandement. |  |
+| C | כַּבֵּיצָה | gros comme un œuf | Une autre mesure de nourriture. |  |
+| C | קַב | kav (mesure de volume) | Une mesure de grains ou de liquide. |  |
+| C | סְאָה | séa (mesure de volume) | Une mesure de volume plus grande que le kav. |  |
+| C | לוֹג | log (mesure de liquide) | Une petite mesure de liquide. |  |
 
 ## Verbes courants
 
@@ -529,6 +535,7 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | Prio | Mot | Traduction | Remarque | Renvois à vérifier |
 |---|---|---|---|---|
 | A | רַבִּי | mon maître | Le titre des maîtres de la Terre d’Israël ; « רַבִּי » seul désigne Rabbi Yehouda HaNasi. |  |
+| B | דַּעְתָּא | esprit | La pensée ou l’avis de quelqu’un. |  |
 | C | אִינִישׁ | homme | « אִינִישׁ » : quelqu’un, un homme quelconque. |  |
 | C | גַּבְרָא | homme | Dans les récits : « הָהוּא גַּבְרָא » (un certain homme). |  |
 | C | אִתְּתָא | femme | Aussi « אִיתְּתֵיהּ » (sa femme). |  |
@@ -586,6 +593,25 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | C | אוֹרַיְיתָא | la Torah | La Loi écrite et son enseignement ; voir aussi מִדְּאוֹרַיְיתָא. |  |
 | C | בֵּי כְנִישְׁתָּא | synagogue | La maison où l’on se réunit pour prier. |  |
 | C | בֵּי מִדְרָשָׁא | maison d’étude | Le lieu où l’on étudie et où l’on enseigne. |  |
+| C | מָחָר | demain | Le jour qui suit. |  |
+| C | אֶתְמוֹל | hier | Le jour qui précède. |  |
+| C | אִמָּא | mère | Celle qui a enfanté. |  |
+| C | אַחְתָּא | sœur | La sœur. |  |
+| C | חֲתַנָּא | gendre | Celui qui épouse, ou le mari de sa fille. |  |
+| C | כַּלְתָּא | belle-fille | Celle qui épouse, ou la femme de son fils. |  |
+| C | בַּר נָשׁ | un homme | Une personne indéterminée. |  |
+| C | בְּנֵי נָשָׁא | les gens | Les hommes en général. |  |
+| C | דַּרְדְּקֵי | enfants | Les petits enfants qu’on instruit. |  |
+| C | רַחֲמָנָא | le Miséricordieux (Dieu | Dans la Guémara, « רַחֲמָנָא אָמַר » veut dire « la Torah dit », ou « Dieu a dit ». |  |
+| C | אֱלָהָא | Dieu | Le mot araméen pour Dieu. |  |
+| C | מַלְאָכָא | ange | Un envoyé de Dieu. |  |
+| C | שָׂטָנָא | l’accusateur | Celui qui accuse devant Dieu. |  |
+| C | עָלְמָא דְאָתֵי | le monde à venir | L’autre monde, où les justes ont leur part. |  |
+| C | שְׁלָמָא | paix | Dit aussi « admettons » dans la discussion : שְׁלָמָא… אֶלָּא. |  |
+| C | חִידּוּשָׁא | nouveauté | Ce qu’un texte apprend de nouveau. |  |
+| C | פִּלְפּוּלָא | discussion serrée | Un raisonnement subtil. |  |
+| C | מַעֲלִיוּתָא | supériorité | Ce qui rend un cas préférable. |  |
+| C | חֲסִירוּתָא | manque | Ce qui fait défaut. |  |
 
 ## Vie quotidienne
 
@@ -676,6 +702,48 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | C | טַבָּחָא | boucher | Celui qui abat et vend la viande. |  |
 | C | גַּרְדִּיָּא | tisserand | Celui qui tisse les étoffes. |  |
 | C | אָסְיָא | médecin | Celui qui soigne les malades. |  |
+| C | כּוּזָא | cruche | Un récipient pour l’eau. |  |
+| C | דַּנָּא | jarre | Un grand récipient. |  |
+| C | חַצְבָּא | cruche d’argile | Un récipient en terre cuite. |  |
+| C | קַנְקַנָּא | jarre à vin | Un récipient pour le vin. |  |
+| C | סַלָּא | panier | Un panier de fruits ou de pain. |  |
+| C | כִּיסָא | bourse | Un petit sac qui contient de l’argent. |  |
+| C | מַנְעוּלָא | serrure | Ce qui ferme une porte. |  |
+| C | פִּיתְחָא | entrée | L’ouverture d’une maison. |  |
+| C | דַּרְגָּא | marche | Une marche d’escalier. |  |
+| C | מִגְדָּלָא | tour | Un bâtiment élevé. |  |
+| C | גִּישְׁרָא | pont | Ce qui traverse un fleuve. |  |
+| C | אִדְרָא | aire de battage | Le lieu où l’on bat le grain. |  |
+| C | סוּדָרָא | foulard | Un morceau de tissu. |  |
+| C | גְּלִימָא | manteau | Un vêtement de dessus. |  |
+| C | חָלוּקָא | tunique | Un vêtement de dessous. |  |
+| C | מְסָאנָא | chaussure | Ce qu’on met aux pieds. |  |
+| C | חוּטָא | fil | Un fil de laine ou de lin. |  |
+| C | מַחַטָא | aiguille | Une aiguille à coudre. |  |
+| C | דּוּבְשָׁא | miel | Le miel d’abeille ou de dattes. |  |
+| C | בִּצְלָא | oignon | Un légume. |  |
+| C | שׁוּמָא | ail | Un bulbe de cuisine. |  |
+| C | אֲגוֹזָא | noix | Un fruit à coque. |  |
+| C | תְּאֵנְתָּא | figue | Un fruit de figuier. |  |
+| C | עִנְבָּא | raisin | Le fruit de la vigne. |  |
+| C | רִימּוֹנָא | grenade | Un fruit à nombreux grains. |  |
+| C | חוֹמְצָא | vinaigre | Un liquide acide. |  |
+| C | תּוֹרָא | bœuf | L’animal de labour. |  |
+| C | עֶגְלָא | veau | Un jeune bovin. |  |
+| C | גַּדְיָא | chevreau | Un jeune de la chèvre. |  |
+| C | סוּסְיָא | cheval | Un cheval. |  |
+| C | אַרְנְבָא | lièvre | Un lièvre. |  |
+| C | חִוְיָא | serpent | Un serpent. |  |
+| C | עַקְרַבָּא | scorpion | Un scorpion. |  |
+| C | נִשְׁרָא | aigle | Un grand oiseau de proie. |  |
+| C | פִּילָא | éléphant | Le plus grand des animaux. |  |
+| C | צַבָּעָא | teinturier | Celui qui teint les étoffes. |  |
+| C | סַנְדְּלָרָא | cordonnier | Celui qui fait les chaussures. |  |
+| C | חַיָּיטָא | tailleur | Celui qui coud les vêtements. |  |
+| C | נַפָּחָא | forgeron | Celui qui travaille le métal. |  |
+| C | דַּיָּיגָא | pêcheur | Celui qui prend des poissons. |  |
+| C | רְעִיָּא | berger | Celui qui garde le troupeau. |  |
+| C | בַּלָּנָא | baigneur | Celui qui tient un bain public. |  |
 
 ## Berakhot (prière et bénédictions)
 
