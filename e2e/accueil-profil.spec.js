@@ -156,6 +156,29 @@ test('profil « Religieux » : « Sainteté » (mouton) déplie « Sacrifices »
     await expect(page.locator('#screen-categories')).toBeVisible();
 });
 
+test('profil « Religieux » : la roue des fêtes s\'ouvre sur « Judaïsme », sans toucher au choix du joueur ; les autres profils gardent le calendrier chrétien', async ({ page }) => {
+    // Profil par défaut : la roue s'ouvre sur le calendrier chrétien, comme toujours.
+    await page.evaluate(() => { openWheel('screen-categories'); });
+    await expect(page.locator('#wheel-cal')).toContainText('chrétien');
+    await page.locator('#screen-wheel .back-btn').click();
+
+    // Profil « Religieux » : elle s'ouvre sur le calendrier juif.
+    await choisirProfil(page, 'religieux');
+    await page.locator('#btn-religious-games').click();
+    await page.locator('#screen-arcade .arcade-card', { hasText: 'La roue des fêtes' }).click();
+    await expect(page.locator('#screen-wheel')).toBeVisible();
+    await expect(page.locator('#wheel-cal')).toContainText('juif');
+    await expect(page.locator('#wheel-svg')).toContainText('Tichri');
+
+    // Un calendrier choisi par le joueur est gardé à la réouverture.
+    await page.locator('#wheel-kind-religieux').click();
+    await page.locator('#wheel-choices .wheel-choice', { hasText: 'Islam' }).click();
+    await expect(page.locator('#wheel-cal')).not.toContainText('juif');
+    await page.locator('#screen-wheel .back-btn').click();
+    await page.locator('#screen-arcade .arcade-card', { hasText: 'La roue des fêtes' }).click();
+    await expect(page.locator('#wheel-cal')).not.toContainText('juif');
+});
+
 test('profil « Religieux » : « Réviser » ouvre la Salle de jeux réduite à « Jeux religieux », avec la roue des fêtes en tête ; « Retour » rétablit la salle', async ({ page }) => {
     await choisirProfil(page, 'religieux');
     await expect(page.locator('#btn-religious-games')).toContainText('Réviser');
