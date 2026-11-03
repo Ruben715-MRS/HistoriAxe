@@ -457,3 +457,14 @@ test('les textes des extensions sont dans ui/fr.json', () => {
     const fr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ui', 'fr.json'), 'utf8'));
     ['ask_scroll', 'ask_fr_he', 'ask_root', 'ask_value', 'family', 'value_sum', 'level_aria', 'level_3', 'level_2', 'level_locked', 'scroll', 'how_types'].forEach(k => assert.ok(fr.lexgame[k], 'lexgame.' + k));
 });
+
+test('quatre niveaux : chacun se débloque à 80 % du précédent ; le très fréquent est toujours ouvert', () => {
+    assert.deepStrictEqual(G.LEVELS, [3, 2, 1, 0]);
+    assert.strictEqual(G.unlockInfo({ words: {} }, 3, 0).unlocked, true);
+    assert.strictEqual(G.unlockInfo({ words: {} }, 2, 0).unlocked, false);
+    assert.strictEqual(G.unlockInfo({ words: {} }, 1, 0).unlocked, false);
+    assert.strictEqual(G.unlockInfo({ words: {} }, 0, 0).unlocked, false);
+    assert.strictEqual(G.clampLevel(undefined), 3);
+    assert.strictEqual(G.clampLevel('1'), 1);
+    assert.strictEqual(G.clampLevel(7), 3);
+});

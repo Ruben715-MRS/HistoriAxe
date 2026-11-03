@@ -1408,7 +1408,7 @@
     <!-- ÉCRAN : MOTS ESSENTIELS, jeu de vocabulaire hébreu (js/app/lexicon-game.js, js/lexiconGameCore.js) -->
     <div id="screen-lexgame" class="list-screen hidden">
         <button class="back-btn" onclick="lexgameBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="lexgame.title">Mots hébreux essentiels</h2>
+        <h2 class="header-title" data-i18n="lexgame.title">Mots du Tanakh</h2>
         <p class="modes-header-subtitle" id="lexgame-status" role="status"></p>
         <div id="lexgame-setup" class="lexgame-setup">
             <p class="lexgame-progress-text" id="lexgame-progress-text"></p>
@@ -1416,6 +1416,8 @@
             <div class="lexgame-levels" role="group" aria-label="Niveau de fréquence des mots" data-i18n-attr="aria-label:lexgame.level_aria">
                 <button type="button" class="tool-history-chip" id="lexgame-level-3" aria-pressed="true" onclick="lexgameSetLevel(3)"></button>
                 <button type="button" class="tool-history-chip" id="lexgame-level-2" aria-pressed="false" onclick="lexgameSetLevel(2)"></button>
+                <button type="button" class="tool-history-chip" id="lexgame-level-1" aria-pressed="false" onclick="lexgameSetLevel(1)"></button>
+                <button type="button" class="tool-history-chip" id="lexgame-level-0" aria-pressed="false" onclick="lexgameSetLevel(0)"></button>
             </div>
             <p class="tool-small" id="lexgame-level-note"></p>
             <label class="gem-reduce"><input type="checkbox" id="lexgame-scroll" onchange="lexgameToggleScroll()"> <span data-i18n="lexgame.scroll">Tout en lettres de rouleau (sans voyelles)</span></label>
