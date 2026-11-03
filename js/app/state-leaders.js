@@ -33,7 +33,7 @@ function leadersBuildPicker() {
         }
         const option = document.createElement('option');
         option.value = c.key;
-        option.textContent = c.name;
+        option.textContent = (c.flag ? c.flag + ' ' : '') + c.name;
         group.appendChild(option);
     });
     select.onchange = () => leadersShowCountry(select.value);
