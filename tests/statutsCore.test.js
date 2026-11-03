@@ -4,6 +4,12 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const D = require('../js/statutsData.js');
 const S = require('../js/statutsCore.js');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+const fr = JSON.parse(read('ui/fr.json')).tools;
 
 // Un cas : [père, mère, union permise ?, niveau, statut de l'enfant, règle, source du cas]
 const GOLD = [
@@ -231,7 +237,7 @@ test('libellés : masculin, féminin, et enfant au sexe inconnu', () => {
     assert.equal(S.label('gerushah', true), 'Divorcée', 'pas de forme masculine : la même');
     assert.equal(S.label('ger', true), 'Guiyoret');
     assert.equal(S.childLabel('halal'), '\'Halal / \'Halala');
-    assert.equal(S.childLabel('eved'), 'Esclave cananéen / Shifha (esclave cananéenne)');
+    assert.equal(S.childLabel('eved'), 'Esclave cananéen / Shifha');
     assert.equal(S.label('inconnu'), '');
 });
 
@@ -281,4 +287,57 @@ test('les données : le Cohen Gadol, le chétouki, le natin, Ammon/Moav et Égyp
         assert.ok(S.BY_ID[id], id + ' : au catalogue');
     });
     assert.match(S.BY_ID.ammoni.summary, /Sennachérib/, '12:25');
+});
+
+// --- Les textes et l'intégration -----------------------------------------------------------------------------------------------
+test('chaque texte de l\'écran existe dans ui/fr.json', () => {
+    const code = read('js/app/statuts.js');
+    const keys = new Set();
+    // Les préfixes construits (`statuts_tab_` + onglet, `statuts_verdict_` + niveau…) se terminent par « _ » : leurs clés complètes sont ajoutées plus bas.
+    for (const m of code.matchAll(/'tools\.(statuts_[a-z0-9_-]+)'/g)) if (!m[1].endsWith('_')) keys.add(m[1]);
+    ['catalogue', 'triangle'].forEach(tab => { keys.add('statuts_tab_' + tab); keys.add('statuts_lead_' + tab); });
+    ['permise', 'rabbinique', 'lav', 'erva'].forEach(l => keys.add('statuts_verdict_' + l));
+    ['valides', 'sans-effet'].forEach(k => keys.add('statuts_kiddushin_' + k));
+    ['pere', 'pagoum', 'mere', 'erva'].forEach(r => keys.add('statuts_rule_' + r));
+    ['title', 'desc', 'intro', 'tabs_aria'].forEach(k => keys.add('statuts_' + k));
+    assert.ok(keys.size >= 30, 'clés relevées : ' + keys.size);
+    keys.forEach(k => assert.ok(fr[k], 'tools.' + k));
+    assert.match(fr.statuts_skip, /\{why\}/);
+    assert.match(fr.statuts_kiddushin, /\{v\}/);
+    // Toute règle que le moteur peut renvoyer a son texte.
+    S.matrix().forEach(({ result: r }) => {
+        if (!r.rule) return;
+        assert.ok(fr['statuts_rule_' + r.rule], r.rule);
+        assert.ok(fr['statuts_verdict_' + r.union.level], r.union.level);
+        assert.ok(fr['statuts_kiddushin_' + r.kiddushin], r.kiddushin);
+    });
+});
+
+test('l\'outil est branché : écran, carte de l\'Atelier, scripts, cache hors ligne', () => {
+    const html = read('index.html');
+    const sw = read('sw.js');
+    assert.ok(html.includes('id="screen-tool-statuts"'));
+    assert.ok(html.includes('id="tool-statuts-tabs"') && html.includes('id="tool-statuts-body"'));
+    assert.ok(html.includes("openTool('statuts', 'screen-tools')"));
+    const files = ['js/statutsData.js', 'js/statutsCore.js', 'js/app/statuts.js'];
+    files.forEach(f => {
+        assert.ok(html.includes(`<script src="${f}"></script>`), f + ' dans index.html');
+        assert.ok(sw.includes(`'./${f}'`), f + ' dans sw.js');
+    });
+    // Les données avant le calcul, le calcul avant l'écran.
+    const order = files.map(f => html.indexOf(`<script src="${f}">`));
+    assert.ok(order[0] < order[1] && order[1] < order[2]);
+    assert.match(read('js/app/statuts.js'), /const STA_TABS = \['catalogue', 'triangle'\];/);
+    const tools = read('js/app/tools.js');
+    assert.match(tools, /statuts: 'screen-tool-statuts'/);
+    assert.match(tools, /statuts: toolStatutsInit/);
+    // La carte suit « Chaîne de transmission » (les personnes, puis leurs statuts) et précède « Cartes bibliques ».
+    const at = (x) => html.indexOf(x);
+    assert.ok(at("openTool('transmission', 'screen-tools')") < at("openTool('statuts', 'screen-tools')"));
+    assert.ok(at("openTool('statuts', 'screen-tools')") < at("openTool('biblical', 'screen-tools')"));
+});
+
+test('l\'écran n\'écrit jamais de HTML : tout passe par textContent', () => {
+    const code = read('js/app/statuts.js');
+    assert.ok(!/innerHTML|insertAdjacentHTML|outerHTML/.test(code));
 });
