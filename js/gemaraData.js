@@ -18,8 +18,8 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama"];
-    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh"];
+    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -743,7 +743,39 @@
         ["עַיִן תַּחַת עַיִן", "ʿayin taḥat ʿayin", "kama", ["œil pour œil"], null, "hébreu", "Le verset d’Exode 21:24. La tradition rabbinique, que suit la Guémara, l’entend comme une indemnité en argent.", "עין תחת עין", null, 2],
         ["פֶּצַע", "pétsaʿ", "kama", ["plaie (blessure)"], null, "hébreu", "L’une des blessures du verset d’Exode 21:25, avec la brûlure et la meurtrissure.", "פצע", "פצע", 3],
         ["כְּוִיָּה", "kviya", "kama", ["brûlure"], null, "hébreu", "L’une des blessures du verset d’Exode 21:25, avec la plaie et la meurtrissure.", "כויה", null, 3],
-        ["חַבּוּרָה תַּחַת חַבּוּרָה", "ḥabboura taḥat ḥabboura", "kama", ["meurtrissure pour meurtrissure"], null, "hébreu", "La fin du verset d’Exode 21:25. Ne pas confondre avec חֲבוּרָה, le groupe qui mange l’agneau pascal.", "חבורה תחת חבורה", null, 3]
+        ["חַבּוּרָה תַּחַת חַבּוּרָה", "ḥabboura taḥat ḥabboura", "kama", ["meurtrissure pour meurtrissure"], null, "hébreu", "La fin du verset d’Exode 21:25. Ne pas confondre avec חֲבוּרָה, le groupe qui mange l’agneau pascal.", "חבורה תחת חבורה", null, 3],
+        ["רֹאשׁ הַשָּׁנָה", "roch hachana", "rosh", ["Roch Hachana (le nouvel an)"], null, "hébreu", "Le nom du traité et de la fête du premier du mois de Tichri. La Michna y distingue quatre « débuts d’année » selon l’usage (Roch Hachana 1:1).", "ראש השנה", null, 1],
+        ["אַרְבָּעָה רָאשֵׁי שָׁנִים", "arbaʿa rachéi chanim", "rosh", ["les quatre débuts d’année"], null, "hébreu", "Selon la Michna, le premier Nissan pour les rois et les fêtes, le premier Elloul pour la dîme du bétail, le premier Tichri pour les années, la shemita et le jubilé, et une date en Chevat pour les arbres, que Beit Chammaï et Beit Hillel ne fixent pas au même jour (Roch Hachana 1:1).", "ארבעה ראשי שנים", null, 2],
+        ["רֹאשׁ חֹדֶשׁ", "roch ḥodech", "rosh", ["début du mois", "nouvelle lune"], null, "hébreu", "Le premier jour du mois, fixé d’après l’observation de la nouvelle lune (chapitres 1 et 2).", "ראש חדש", "חדש", 2],
+        ["עֵדֵי הַחֹדֶשׁ", "ʿédé haḥodech", "rosh", ["témoins de la nouvelle lune"], null, "hébreu", "Les personnes qui viennent déclarer au tribunal qu’elles ont vu la nouvelle lune (chapitres 1 et 2).", "עדי החדש עדי", null, 2],
+        ["קִדּוּשׁ הַחֹדֶשׁ", "qiddouch haḥodech", "rosh", ["sanctification du mois"], "קדש", "hébreu", "La proclamation par le tribunal que le mois commence : le président dit « consacré, consacré » (Roch Hachana 2:7).", "קדוש החדש", null, 2],
+        ["צוּרוֹת הַלְּבָנָה", "tsourot halévana", "rosh", ["figures de la lune"], null, "hébreu", "Selon la Michna, Rabban Gamliel avait une planche montrant les formes de la lune pour interroger les témoins (Roch Hachana 2:8).", "צורות הלבנה לבנה", "לבנה", 3],
+        ["מַשּׂוּאוֹת", "massouot", "rosh", ["feux de signalisation"], null, "hébreu", "Des feux qu’on allumait de colline en colline pour annoncer la nouvelle lune (Roch Hachana 2:2-4).", "משואות משיאין", null, 3],
+        ["הַר הַמִּשְׁחָה", "har hamichḥa", "rosh", ["le mont des Oliviers"], null, "hébreu", "Le point de départ des feux de la nouvelle lune d’après la Michna (Roch Hachana 2:2).", "הר המשחה", null, 3],
+        ["בֵּית יַעְזֵק", "bét yaʿzéq", "rosh", ["Beit Yaʿzeq (lieu de réunion du tribunal)"], null, "hébreu", "Un lieu où le tribunal se réunissait pour entendre les témoins de la lune (Roch Hachana 2:5).", "בית יעזק", null, 3],
+        ["שׁוֹפָר שֶׁל יָעֵל", "chofar chel yaʿél", "rosh", ["chofar de bouquetin"], null, "hébreu", "La Michna précise que le chofar de Roch Hachana est celui d’un yaël, droit, dont l’embouchure est plaquée d’or (Roch Hachana 3:2).", "שופר של יעל", null, 3],
+        ["שׁוֹפָר כָּפוּף", "chofar kafouf", "rosh", ["chofar recourbé"], null, "hébreu", "La Michna distingue le chofar droit de Roch Hachana du chofar recourbé des jours de jeûne (Roch Hachana 3:2-5).", "שופר כפוף", null, 3],
+        ["חֲצוֹצְרוֹת", "ḥatsotsrot", "rosh", ["trompettes"], null, "hébreu", "Instruments de métal, distincts du chofar, dont la Michna règle l’emploi les jours de jeûne et de fête (Roch Hachana 3:3-4).", "חצוצרות", null, 3],
+        ["שְׁבָרִים", "chvarim", "rosh", ["chevarim (sons brisés)"], "שבר", "hébreu", "Une des sonneries du chofar ; la Guémara discute si la teroua est faite de chevarim ou de sanglots (Roch Hachana 33b-34a).", "שברים", null, 3],
+        ["יְבָבָה", "yévava", "rosh", ["sanglot (sonnerie du chofar)"], null, "hébreu", "Le mot qui sert à décrire la teroua comme une plainte ; il vient de Juges 5:28 (Roch Hachana 33b).", "יבבה", null, 3],
+        ["תְּקִיעָה תְּרוּעָה תְּקִיעָה", "tqiʿa terouʿa tqiʿa", "rosh", ["tekia, teroua, tekia (la série de sonneries)"], null, "hébreu", "La série de base du chofar que la Michna prescrit trois fois (Roch Hachana 4:9).", "תקיעה תרועה תקיעה", null, 2],
+        ["מַלְכֻיּוֹת זִכְרוֹנוֹת וְשׁוֹפָרוֹת", "malkhouyot zikhronot vechofarot", "rosh", ["royautés, souvenirs et sonneries"], null, "hébreu", "Les trois séries de versets que la Michna demande dans la prière additionnelle de la fête (Roch Hachana 4:5-6).", "מלכיות זכרונות ושופרות", null, 3],
+        ["יוֹם תְּרוּעָה", "yom terouʿa", "rosh", ["jour de sonnerie"], null, "hébreu", "Le nom de la fête dans le livre des Nombres (Nombres 29:1).", "יום תרועה", null, 3],
+        ["זִכְרוֹן תְּרוּעָה", "zikhron terouʿa", "rosh", ["commémoration de sonneries"], null, "hébreu", "Le nom de la fête dans le livre du Lévitique (Lévitique 23:24).", "זכרון תרועה", "זכרון", 3],
+        ["כִּבְנֵי מָרוֹן", "kivnéi maron", "rosh", ["comme les fils de Maron"], null, "hébreu", "La Michna dit que tous les êtres passent devant Dieu à Roch Hachana « comme les fils de Maron » (Roch Hachana 1:2). La Guémara en donne plusieurs explications (Roch Hachana 18a).", "כבני מרון", null, 3],
+        ["שְׁלֹשָׁה סְפָרִים", "chlocha sfarim", "rosh", ["trois livres"], null, "hébreu", "Selon la Guémara, trois livres s’ouvrent à Roch Hachana : celui des justes parfaits, celui des méchants parfaits et celui des moyens (Roch Hachana 16b).", "שלשה ספרים", null, 3],
+        ["בֵּינוֹנִים", "béinonim", "rosh", ["les moyens (ni tout à fait justes ni tout à fait méchants)"], null, "hébreu", "Dans la Guémara, ceux dont le jugement reste en suspens jusqu’à Kippour (Roch Hachana 16b).", "בינונים", null, 3],
+        ["עֲקֵדַת יִצְחָק", "ʿaqédat yitsḥaq", "rosh", ["ligature d’Isaac"], null, "hébreu", "La Guémara dit que Dieu demande de sonner du chofar de bélier pour se souvenir de la ligature d’Isaac (Roch Hachana 16a).", "עקדת יצחק עקידה", null, 3],
+        ["שְׁמִטָּה", "chmitta", "rosh", ["année sabbatique"], null, "hébreu", "L’une des années comptées à partir de Tichri selon la Michna (Roch Hachana 1:1).", "שמטה שמיטה", "שמטה", 3],
+        ["יוֹבֵל", "yovél", "rosh", ["jubilé"], null, "hébreu", "L’année du jubilé, annoncée par le chofar, dont la Michna fait commencer le compte à Tichri (Roch Hachana 1:1 ; Lévitique 25:9).", "יובל", "יובל", 3],
+        ["תִּשְׁרֵי", "tichré", "rosh", ["Tichri (mois)"], null, "hébreu", "Le mois du nouvel an. Le Talmud de Jérusalem rapporte que les noms des mois sont venus de Babylone (Roch Hachana 1:2).", "תשרי", null, 2],
+        ["אֱלוּל", "éloul", "rosh", ["Elloul (mois)"], null, "hébreu", "Le mois qui précède Tichri ; son premier jour est le début de l’année pour la dîme du bétail (Roch Hachana 1:1).", "אלול", null, 3],
+        ["נִיסָן", "nissan", "rosh", ["Nissan (mois)"], null, "hébreu", "Son premier jour est le début de l’année pour les rois et les fêtes (Roch Hachana 1:1).", "ניסן", null, 3],
+        ["מַעְשַׂר בְּהֵמָה", "maʿsér béhéma", "rosh", ["dîme du bétail"], null, "hébreu", "Le dixième des jeunes bêtes, dont l’année commence au premier Elloul selon la Michna (Roch Hachana 1:1).", "מעשר בהמה", null, 3],
+        ["יוֹצֵא יְדֵי חוֹבָתוֹ", "yotsé yedé ḥovato", "rosh", ["il s’est acquitté de son obligation"], null, "hébreu", "La formule qui dit qu’on a accompli le commandement. La Michna l’emploie pour celui qui entend le chofar (Roch Hachana, chapitre 3).", "יוצא ידי חובתו יצא ידי חובתו", null, 2],
+        ["כִּוֵּן לִבּוֹ", "kivvén libo", "rosh", ["il a dirigé son cœur (avec l’intention voulue)"], "כון", "hébreu", "Selon la Michna, celui qui entend le chofar s’acquitte s’il a eu l’intention voulue, sinon non (Roch Hachana 3:7).", "כוון לבו כוונת הלב", null, 3],
+        ["תְּפִלַּת מוּסָף", "tfillat moussaf", "rosh", ["prière additionnelle"], null, "hébreu", "La prière ajoutée les jours de fête ; à Roch Hachana, la Michna y place les trois séries de versets (Roch Hachana 4:5).", "תפלת מוסף מוסף", null, 2],
+        ["תִּקֵּן רַבָּן יוֹחָנָן בֶּן זַכַּאי", "tiqqén raban yoḥanan ben zakkaï", "rosh", ["Rabban Yoḥanan ben Zakkaï a institué"], null, "hébreu", "Après la destruction du Temple, il fit sonner le chofar à Roch Hachana, même un chabbat, partout où siège un tribunal (Roch Hachana 4:1).", "תקן רבן יוחנן בן זכאי", null, 3]
     ];
 
     var ABBREVIATIONS = [

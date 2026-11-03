@@ -9,10 +9,10 @@ import json
 import re
 import sys
 
-CATEGORIES = ['question', 'reponse', 'connecteur', 'source', 'raisonnement', 'droit', 'verbe', 'monde', 'quotidien', 'priere', 'chabbat', 'pessah', 'metsia', 'sanhedrin', 'batra', 'guittin', 'ketoubot', 'yoma', 'taanit', 'soukka', 'kama']
+CATEGORIES = ['question', 'reponse', 'connecteur', 'source', 'raisonnement', 'droit', 'verbe', 'monde', 'quotidien', 'priere', 'chabbat', 'pessah', 'metsia', 'sanhedrin', 'batra', 'guittin', 'ketoubot', 'yoma', 'taanit', 'soukka', 'kama', 'rosh']
 # Les catégories propres à un traité : le filtre les range sous « Par traité », à part de celles qui servent partout (« Par fonction »).
 # Un nouveau traité s'ajoute ici et dans CATEGORIES.
-TREATISE_CATEGORIES = ['priere', 'chabbat', 'pessah', 'metsia', 'sanhedrin', 'batra', 'guittin', 'ketoubot', 'yoma', 'taanit', 'soukka', 'kama']
+TREATISE_CATEGORIES = ['priere', 'chabbat', 'pessah', 'metsia', 'sanhedrin', 'batra', 'guittin', 'ketoubot', 'yoma', 'taanit', 'soukka', 'kama', 'rosh']
 ABBR_CATEGORIES = ['question', 'raisonnement', 'source', 'texte', 'droit', 'sages']
 SAGE_GROUPS = ['zougot', 'tannaim', 'amoraim_israel', 'amoraim_babylonie']
 ORIGINS = ['araméen', 'hébreu', 'commun']
