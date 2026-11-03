@@ -12,7 +12,7 @@ Les remarques ont été écrites de mémoire, sans édition du Talmud sous les y
 
 Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à supprimer ». Je modifie alors les fichiers de données et je republie.
 
-**Total : 323 remarques en A, 203 en B, 735 en C**, plus 6 lignes sans remarque.
+**Total : 340 remarques en A, 217 en B, 740 en C**, plus 6 lignes sans remarque.
 
 ## Vue d'ensemble
 
@@ -42,6 +42,7 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | Roch Hachana | 27 | 5 | 0 | 0 |
 | Moed Katan | 13 | 7 | 3 | 0 |
 | Yevamot | 12 | 7 | 2 | 0 |
+| Avoda Zara (idolâtrie, rapports avec les nations) | 17 | 14 | 5 | 0 |
 | Zeraïm (agriculture, dîmes, Terre d'Israël) | 1 | 32 | 46 | 0 |
 | Sages (biographies) | 62 | 4 | 2 | 0 |
 | Abréviations | 9 | 4 | 28 | 6 |
@@ -1376,6 +1377,47 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | B | סָרִיס | eunuque | Un chapitre du traité traite des eunuques et de leurs unions (Yevamot, chapitre 8). | chapitre, chapitre 8 |
 | C | יְבָמוֹת | Yevamot (« belles-sœurs ») | Le nom du traité, qui traite du mariage avec la veuve du frère mort sans enfant, et de nombreuses règles sur les unions interdites et le statut de la femme. |  |
 | C | יְבָמָה | veuve du frère (belle-sœur) | La femme que son mari a laissée sans enfant et dont le beau-frère doit décider du sort. |  |
+
+## Avoda Zara (idolâtrie, rapports avec les nations)
+
+| Prio | Mot | Traduction | Remarque | Renvois à vérifier |
+|---|---|---|---|---|
+| A | הַזּוֹבֵחַ | celui qui sacrifie (à une idole) | Le premier des quatre services qu’on ne rend qu’à Dieu (Sanhédrin 7:6). | Sanhédrin 7:6 |
+| A | הַמְקַטֵּר | celui qui brûle de l’encens (à une idole) | Un des quatre services (Sanhédrin 7:6). | Sanhédrin 7:6 |
+| A | הַמְנַסֵּךְ | celui qui verse une libation (à une idole) | Un des quatre services (Sanhédrin 7:6). | Sanhédrin 7:6 |
+| A | הַמִּשְׁתַּחֲוֶה | celui qui se prosterne (devant une idole) | Un des quatre services (Sanhédrin 7:6). | Sanhédrin 7:6 |
+| A | אִסּוּר הֲנָאָה | interdit de tirer profit | Une chose dont on ne peut ni manger ni tirer profit, comme certains objets de l’idolâtrie (Avoda Zara 2:3). | Avoda Zara 2:3 |
+| A | אֵיד | fête idolâtre | La fête d’une religion étrangère : la Michna interdit le commerce avec les idolâtres avant ces fêtes (Avoda Zara 1:1). | Avoda Zara 1:1 |
+| A | לִפְנֵי אֵידֵיהֶן | avant leurs fêtes | Selon la Michna, pendant les trois jours qui précèdent leurs fêtes, on ne fait pas d’affaires avec eux (Avoda Zara 1:1). | Avoda Zara 1:1 |
+| A | לָשֵׂאת וְלָתֵת | faire du commerce | Littéralement « prendre et donner » : la Michna emploie cette formule pour le commerce (Avoda Zara 1:1). | Avoda Zara 1:1 |
+| A | קַלָּנְדָּא | Calendes (fête romaine) | La Michna cite parmi les fêtes des idolâtres les calendes, le premier jour de l’an romain (Avoda Zara 1:3). | Avoda Zara 1:3 |
+| A | יוֹם גְּנוּסְיָא | anniversaire (des rois) | Le jour de naissance d’un roi, que la Michna compte parmi les fêtes interdites (Avoda Zara 1:3). | Avoda Zara 1:3 |
+| A | לִפְנֵי עִוֵּר | devant l’aveugle | « Devant l’aveugle, tu ne mettras pas d’obstacle » (Lévitique 19:14) ; la Guémara y voit aussi l’interdit d’aider quelqu’un à fauter (Avoda Zara 6b). | Avoda Zara 6b, Lévitique 19:14 |
+| A | דַּרְכֵי הָאֱמוֹרִי | les usages de l’Amorite (superstitions) | Des pratiques superstitieuses d’origine idolâtre, que la Michna et la Guémara interdisent (Chabbat 6:10). | Chabbat 6:10 |
+| A | שֶׁבַע מִצְווֹת בְּנֵי נֹחַ | les sept commandements des fils de Noé | Les lois qui s’appliquent à tous les hommes, dont l’interdit de l’idolâtrie (Sanhédrin 56a). | Sanhédrin 56a |
+| A | גֵּר תּוֹשָׁב | résident étranger (qui a renoncé à l’idolâtrie) | Selon la Guémara, un non-juif qui s’engage à ne pas pratiquer l’idolâtrie et vit en Terre d’Israël (Avoda Zara 64b). | Avoda Zara 64b |
+| A | יֵהָרֵג וְאַל יַעֲבֹר | qu’il se laisse tuer plutôt que de transgresser | La règle de Sanhédrin 74a : pour l’idolâtrie, les relations interdites et le meurtre, on préfère mourir plutôt que de les commettre. | Sanhédrin 74a |
+| A | גִּלּוּי עֲרָיוֹת | relations interdites (mot à mot : « découvrir la nudité ») | Les unions interdites de Lévitique 18 ; avec l’idolâtrie et le meurtre, les trois fautes pour lesquelles on se laisse tuer (Sanhédrin 74a). | Sanhédrin 74a, Lévitique 18 |
+| A | שְׁפִיכוּת דָּמִים | effusion de sang (meurtre) | Le meurtre, une des trois fautes pour lesquelles on se laisse tuer (Sanhédrin 74a). | Sanhédrin 74a |
+| B | אֱלִיל | idole | Le mot de la Bible pour une idole, qui dit aussi « rien » (Lévitique 19:4). | Lévitique 19:4 |
+| B | פֶּסֶל | image taillée | « Tu ne te feras pas d’image taillée » (Exode 20:4). | Exode 20:4 |
+| B | תְּמוּנָה | image | « …ni aucune représentation » (Exode 20:4). | Exode 20:4 |
+| B | מַסֵּכָה | statue fondue | « Tu ne te feras pas de dieux de métal fondu » (Exode 34:17). | Exode 34:17 |
+| B | גִּלּוּלִים | idoles (mot méprisant) | Un des noms que la Bible donne aux idoles (Lévitique 26:30). | Lévitique 26:30 |
+| B | אֲשֵׁרָה | arbre sacré (de l’idolâtrie) | Un arbre qu’on adore ou planté près d’un autel (Deutéronome 16:21) ; la Michna en règle l’usage au chapitre 3. | Deutéronome 16:21, chapitre 3 |
+| B | מַצֵּבָה | stèle (de culte) | Une pierre dressée pour un culte étranger (Deutéronome 16:22). | Deutéronome 16:22 |
+| B | סְתַם יֵינָם | le vin ordinaire des non-juifs | Le vin d’un non-juif dont on ne sait pas s’il a servi à une libation : les Sages l’ont interdit par précaution (Avoda Zara, chapitre 2). | chapitre 2 |
+| B | בִּטּוּל עֲבוֹדָה זָרָה | annulation d’une idole | La Michna décrit comment une idole perd son caractère interdit (Avoda Zara, chapitre 4). | chapitre 4 |
+| B | חֻקּוֹת הַגּוֹי | les coutumes des nations | Les usages des autres peuples qu’on n’imite pas (Lévitique 18:3). | Lévitique 18:3 |
+| B | מוֹלֶךְ | Molekh (idole) | Une idole à qui l’on faisait passer des enfants (Lévitique 18:21). | Lévitique 18:21 |
+| B | פְּעוֹר | Pe’or (idole) | L’idole de Moab, adorée par Israël à Chittim (Nombres 25:3). | Nombres 25:3 |
+| B | אוֹב וְיִדְּעוֹנִי | nécromancien et devin | Ceux qui interrogent les morts (Deutéronome 18:11). | Deutéronome 18:11 |
+| B | מְכַשֵּׁף | sorcier | « La sorcière, tu ne la laisseras pas vivre » (Exode 22:17). | Exode 22:17 |
+| C | עֲבוֹדָה זָרָה | Avoda Zara (l’idolâtrie) | Le nom du traité : le culte rendu à une autre divinité que Dieu, et les règles qui séparent le juif de l’idolâtre (commerce, nourriture, fêtes). |  |
+| C | עֲבוֹדַת כּוֹכָבִים | culte des astres (l’idolâtrie) | Une autre expression pour l’idolâtrie, fréquente dans les éditions imprimées ; la censure l’a souvent mise à la place d’appellations plus directes. |  |
+| C | עוֹבֵד כּוֹכָבִים | adorateur des astres (l’idolâtre) | Celui qui pratique l’idolâtrie ; dans les éditions imprimées, la censure a souvent remplacé par cette expression des termes plus directs. |  |
+| C | יֵין נֶסֶךְ | vin de libation (pour une idole) | Le vin qu’on verse en libation à une idole est interdit même à en tirer profit. |  |
+| C | מַרְאִית הָעַיִן | apparence (faire croire à une faute) | On évite un acte permis qui ferait croire à un acte interdit. |  |
 
 ## Zeraïm (agriculture, dîmes, Terre d'Israël)
 

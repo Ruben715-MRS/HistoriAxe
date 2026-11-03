@@ -20,8 +20,8 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed", "yevamot", "zeraim"];
-    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed", "yevamot"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed", "yevamot", "zeraim", "avodazara"];
+    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed", "yevamot", "avodazara"];
     var THEME_CATEGORIES = ["zeraim"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
@@ -1164,7 +1164,43 @@
         ["עָנִי", "ani", "zeraim", ["pauvre"], null, "hébreu", "Celui qui a droit aux dons du champ.", "עניים", "עני", 2],
         ["זָר", "zar", "zeraim", ["non-prêtre", "étranger"], null, "hébreu", "Dans les lois de la trouma : celui qui n’est pas prêtre (Lévitique 22:10).", "", "זר", 3],
         ["הֶקְדֵּשׁ", "hékdéch", "zeraim", ["bien consacré (au Temple)"], null, "hébreu", "Un bien mis à part pour le Temple ; on ne l’utilise pas pour soi.", "", null, 3],
-        ["וִדּוּי מַעֲשֵׂר", "viddouï maasér", "zeraim", ["déclaration de la dîme"], null, "hébreu", "La déclaration qu’on faisait après avoir donné toutes les dîmes (Deutéronome 26:13-15).", "וידוי מעשר", null, 3]
+        ["וִדּוּי מַעֲשֵׂר", "viddouï maasér", "zeraim", ["déclaration de la dîme"], null, "hébreu", "La déclaration qu’on faisait après avoir donné toutes les dîmes (Deutéronome 26:13-15).", "וידוי מעשר", null, 3],
+        ["עֲבוֹדָה זָרָה", "avoda zara", "avodazara", ["Avoda Zara (l’idolâtrie)"], null, "hébreu", "Le nom du traité : le culte rendu à une autre divinité que Dieu, et les règles qui séparent le juif de l’idolâtre (commerce, nourriture, fêtes).", "", null, 1],
+        ["עֲבוֹדַת כּוֹכָבִים", "avodat kokhavim", "avodazara", ["culte des astres (l’idolâtrie)"], null, "hébreu", "Une autre expression pour l’idolâtrie, fréquente dans les éditions imprimées ; la censure l’a souvent mise à la place d’appellations plus directes.", "", null, 2],
+        ["עוֹבֵד כּוֹכָבִים", "ovéd kokhavim", "avodazara", ["adorateur des astres (l’idolâtre)"], null, "hébreu", "Celui qui pratique l’idolâtrie ; dans les éditions imprimées, la censure a souvent remplacé par cette expression des termes plus directs.", "", null, 2],
+        ["אֱלִיל", "élil", "avodazara", ["idole", "néant"], null, "hébreu", "Le mot de la Bible pour une idole, qui dit aussi « rien » (Lévitique 19:4).", "אלילים", null, 2],
+        ["פֶּסֶל", "pésél", "avodazara", ["image taillée"], null, "hébreu", "« Tu ne te feras pas d’image taillée » (Exode 20:4).", "פסילים", null, 2],
+        ["תְּמוּנָה", "tmouna", "avodazara", ["image", "représentation"], null, "hébreu", "« …ni aucune représentation » (Exode 20:4).", "תמונות", null, 3],
+        ["מַסֵּכָה", "massékha", "avodazara", ["statue fondue"], null, "hébreu", "« Tu ne te feras pas de dieux de métal fondu » (Exode 34:17).", "", null, 3],
+        ["גִּלּוּלִים", "guilloulim", "avodazara", ["idoles (mot méprisant)"], null, "hébreu", "Un des noms que la Bible donne aux idoles (Lévitique 26:30).", "", null, 3],
+        ["אֲשֵׁרָה", "achéra", "avodazara", ["arbre sacré (de l’idolâtrie)"], null, "hébreu", "Un arbre qu’on adore ou planté près d’un autel (Deutéronome 16:21) ; la Michna en règle l’usage au chapitre 3.", "אשירה", null, 3],
+        ["מַצֵּבָה", "matsséva", "avodazara", ["stèle (de culte)"], null, "hébreu", "Une pierre dressée pour un culte étranger (Deutéronome 16:22).", "", null, 3],
+        ["הַזּוֹבֵחַ", "hazzovéaḥ", "avodazara", ["celui qui sacrifie (à une idole)"], null, "hébreu", "Le premier des quatre services qu’on ne rend qu’à Dieu (Sanhédrin 7:6).", "זובח", null, 3],
+        ["הַמְקַטֵּר", "hamqattér", "avodazara", ["celui qui brûle de l’encens (à une idole)"], null, "hébreu", "Un des quatre services (Sanhédrin 7:6).", "מקטר", null, 3],
+        ["הַמְנַסֵּךְ", "hamnassékh", "avodazara", ["celui qui verse une libation (à une idole)"], null, "hébreu", "Un des quatre services (Sanhédrin 7:6).", "מנסך", null, 3],
+        ["הַמִּשְׁתַּחֲוֶה", "hamichtaḥavé", "avodazara", ["celui qui se prosterne (devant une idole)"], null, "hébreu", "Un des quatre services (Sanhédrin 7:6).", "משתחוה", null, 3],
+        ["יֵין נֶסֶךְ", "yéin nésékh", "avodazara", ["vin de libation (pour une idole)"], null, "hébreu", "Le vin qu’on verse en libation à une idole est interdit même à en tirer profit.", "", null, 2],
+        ["סְתַם יֵינָם", "stam yéinam", "avodazara", ["le vin ordinaire des non-juifs"], null, "hébreu", "Le vin d’un non-juif dont on ne sait pas s’il a servi à une libation : les Sages l’ont interdit par précaution (Avoda Zara, chapitre 2).", "", null, 3],
+        ["אִסּוּר הֲנָאָה", "issour hanaa", "avodazara", ["interdit de tirer profit"], null, "hébreu", "Une chose dont on ne peut ni manger ni tirer profit, comme certains objets de l’idolâtrie (Avoda Zara 2:3).", "", null, 2],
+        ["בִּטּוּל עֲבוֹדָה זָרָה", "bittoul avoda zara", "avodazara", ["annulation d’une idole"], null, "hébreu", "La Michna décrit comment une idole perd son caractère interdit (Avoda Zara, chapitre 4).", "", null, 3],
+        ["אֵיד", "éid", "avodazara", ["fête idolâtre"], null, "hébreu", "La fête d’une religion étrangère : la Michna interdit le commerce avec les idolâtres avant ces fêtes (Avoda Zara 1:1).", "אידיהם אידיהן", null, 2],
+        ["לִפְנֵי אֵידֵיהֶן", "lifné éidéhén", "avodazara", ["avant leurs fêtes"], null, "hébreu", "Selon la Michna, pendant les trois jours qui précèdent leurs fêtes, on ne fait pas d’affaires avec eux (Avoda Zara 1:1).", "", null, 3],
+        ["לָשֵׂאת וְלָתֵת", "lassét velatét", "avodazara", ["faire du commerce"], null, "hébreu", "Littéralement « prendre et donner » : la Michna emploie cette formule pour le commerce (Avoda Zara 1:1).", "", null, 3],
+        ["קַלָּנְדָּא", "kalanda", "avodazara", ["Calendes (fête romaine)"], null, "araméen", "La Michna cite parmi les fêtes des idolâtres les calendes, le premier jour de l’an romain (Avoda Zara 1:3).", "", null, 3],
+        ["יוֹם גְּנוּסְיָא", "yom gnousya", "avodazara", ["anniversaire (des rois)"], null, "hébreu", "Le jour de naissance d’un roi, que la Michna compte parmi les fêtes interdites (Avoda Zara 1:3).", "", null, 3],
+        ["לִפְנֵי עִוֵּר", "lifné ivér", "avodazara", ["devant l’aveugle"], null, "hébreu", "« Devant l’aveugle, tu ne mettras pas d’obstacle » (Lévitique 19:14) ; la Guémara y voit aussi l’interdit d’aider quelqu’un à fauter (Avoda Zara 6b).", "", null, 2],
+        ["מַרְאִית הָעַיִן", "marit haayin", "avodazara", ["apparence (faire croire à une faute)"], null, "hébreu", "On évite un acte permis qui ferait croire à un acte interdit.", "", null, 2],
+        ["חֻקּוֹת הַגּוֹי", "ḥoukot hagoï", "avodazara", ["les coutumes des nations"], null, "hébreu", "Les usages des autres peuples qu’on n’imite pas (Lévitique 18:3).", "", null, 3],
+        ["דַּרְכֵי הָאֱמוֹרִי", "darkhé haémori", "avodazara", ["les usages de l’Amorite (superstitions)"], null, "hébreu", "Des pratiques superstitieuses d’origine idolâtre, que la Michna et la Guémara interdisent (Chabbat 6:10).", "", null, 3],
+        ["שֶׁבַע מִצְווֹת בְּנֵי נֹחַ", "chéva mitsvot bné noaḥ", "avodazara", ["les sept commandements des fils de Noé"], null, "hébreu", "Les lois qui s’appliquent à tous les hommes, dont l’interdit de l’idolâtrie (Sanhédrin 56a).", "", null, 2],
+        ["גֵּר תּוֹשָׁב", "gér toshav", "avodazara", ["résident étranger (qui a renoncé à l’idolâtrie)"], null, "hébreu", "Selon la Guémara, un non-juif qui s’engage à ne pas pratiquer l’idolâtrie et vit en Terre d’Israël (Avoda Zara 64b).", "", null, 3],
+        ["יֵהָרֵג וְאַל יַעֲבֹר", "yéhaarég véal yaavor", "avodazara", ["qu’il se laisse tuer plutôt que de transgresser"], null, "hébreu", "La règle de Sanhédrin 74a : pour l’idolâtrie, les relations interdites et le meurtre, on préfère mourir plutôt que de les commettre.", "", null, 2],
+        ["גִּלּוּי עֲרָיוֹת", "guilloui arayot", "avodazara", ["relations interdites (mot à mot : « découvrir la nudité »)"], null, "hébreu", "Les unions interdites de Lévitique 18 ; avec l’idolâtrie et le meurtre, les trois fautes pour lesquelles on se laisse tuer (Sanhédrin 74a).", "", null, 2],
+        ["שְׁפִיכוּת דָּמִים", "chfikhout damim", "avodazara", ["effusion de sang (meurtre)"], null, "hébreu", "Le meurtre, une des trois fautes pour lesquelles on se laisse tuer (Sanhédrin 74a).", "", null, 2],
+        ["מוֹלֶךְ", "molékh", "avodazara", ["Molekh (idole)"], null, "hébreu", "Une idole à qui l’on faisait passer des enfants (Lévitique 18:21).", "", null, 3],
+        ["פְּעוֹר", "péor", "avodazara", ["Pe’or (idole)"], null, "hébreu", "L’idole de Moab, adorée par Israël à Chittim (Nombres 25:3).", "", null, 3],
+        ["אוֹב וְיִדְּעוֹנִי", "ov véyidoni", "avodazara", ["nécromancien et devin"], null, "hébreu", "Ceux qui interrogent les morts (Deutéronome 18:11).", "", null, 3],
+        ["מְכַשֵּׁף", "mékhachéf", "avodazara", ["sorcier"], null, "hébreu", "« La sorcière, tu ne la laisseras pas vivre » (Exode 22:17).", "מכשפה", null, 3]
     ];
 
     var ABBREVIATIONS = [
