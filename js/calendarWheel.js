@@ -1020,8 +1020,14 @@
         return next;
     }
 
+    // Le calendrier sur lequel la roue s'ouvre, selon le profil de l'accueil : « Judaïsme » pour le profil « Religieux », le calendrier
+    // chrétien (le premier de la liste, comme depuis toujours) pour tous les autres.
+    function defaultCalendarId(profile) {
+        return profile === 'religieux' ? 'juif' : 'chretien';
+    }
+
     return {
-        CALENDARS: CALENDARS, KINDS: KINDS, MAX_STARS: MAX_STARS, byKind: byKind,
+        CALENDARS: CALENDARS, KINDS: KINDS, MAX_STARS: MAX_STARS, byKind: byKind, defaultCalendarId: defaultCalendarId,
         find: find, findEvent: findEvent, accepts: accepts, starsFor: starsFor,
         shuffle: shuffle, deal: deal, normalizeProgress: normalizeProgress, recordResult: recordResult
     };
