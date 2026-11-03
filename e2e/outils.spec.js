@@ -12,21 +12,28 @@ test.beforeEach(async ({ page }) => {
     });
 });
 
+// Le filtre de catégorie du dictionnaire araméen est une liste déroulante : on y choisit une valeur par son identifiant.
+async function choisirCategorie(page, valeur) {
+    await page.locator('#tool-gemara-cats').selectOption(valeur);
+}
+
 async function ouvrir(page, texte) {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
     await page.locator('#screen-tools .arcade-card', { hasText: texte }).click();
 }
 
-test('l\'Atelier s\'ouvre depuis les catégories, range ses seize entrées en cinq groupes et revient', async ({ page }) => {
+test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card')).toHaveCount(16);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(25);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
-    await expect(page.locator('#screen-tools .tools-group')).toHaveCount(5);
-    await expect(page.locator('#screen-tools .tools-group .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
+    await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
+    await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
     await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(4);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(11);
+    // L'ordre : les personnes, les lieux, les mesures, les offrandes (du concret), puis trois sections purement littéraires : les textes, le dictionnaire, la guématria (le dictionnaire avant la guématria, vers laquelle il renvoie).
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Hassidout', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Textes de référence', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria']);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
@@ -330,6 +337,27 @@ test('calendrier annuel : l\'année choisie date les fêtes mobiles, « 5 avril 
     await expect(page.locator('#cal-year .cal-row', { has: page.locator('.cal-date', { hasText: /^1er mars$/ }) }).locator('.cal-religious')).toHaveText('\u262A\uFE0F Début du ramadan (2025)');
 });
 
+test('calendrier annuel : « Aujourd’hui » revient à l’année en cours et fait descendre la liste jusqu’au jour', async ({ page }) => {
+    await page.waitForFunction(() => window.bdd && window.bdd.some(c => (c.themes || []).some(t => t.id === 'thm_aut')), null, { timeout: 45_000 });
+    await ouvrir(page, 'Calendrier annuel');
+    const annee = page.locator('#cal-year');
+    await expect(annee.locator('.cal-row')).toHaveCount(366);
+    // on part de janvier d'une autre année, puis on revient à aujourd'hui
+    await page.locator('#cal-year-input').fill('1990');
+    await expect(annee.locator('.cal-month').first()).toBeVisible();
+    await page.locator('#cal-today').click();
+    const aujourdhui = new Date();
+    await expect(page.locator('#cal-year-input')).toHaveValue(String(aujourdhui.getFullYear()));
+    const jour = annee.locator('.cal-row.is-today');
+    await expect(jour).toHaveCount(1);
+    // la ligne du jour est visible dans l'écran après la descente animée
+    await expect.poll(async () => page.evaluate(() => {
+        const ligne = document.querySelector('#cal-year .cal-row.is-today').getBoundingClientRect();
+        const ecran = document.getElementById('screen-tool-calendar').getBoundingClientRect();
+        return ligne.top >= ecran.top && ligne.bottom <= ecran.bottom;
+    }), { timeout: 5_000 }).toBe(true);
+});
+
 test('atlas des pays : une capitale se cherche aussi, et un statut contesté est dit', async ({ page }) => {
     await ouvrir(page, 'Atlas des pays');
     await page.waitForFunction(() => typeof countriesData !== 'undefined' && countriesData !== null);
@@ -487,6 +515,16 @@ test('généalogie biblique : un arbre, hommes en bleu et femmes en rose, bascul
     await page.locator('.gen-actions .btn', { hasText: 'Tout déplier' }).click();
     await expect(page.locator('#gen-stage .gen-card')).toHaveCount(await page.evaluate(() => Object.keys(GenealogyCore.layout({}, () => 40).nodes).length));
     await expect(page.locator('#gen-stage .gen-card[data-id="josue"] .gen-name')).toHaveText('Josué');
+    // À la souris, glisser (bouton maintenu) fait défiler l'arbre sans replier ni déplier une branche.
+    const genBox = await page.locator('#gen-view').boundingBox();
+    const genCards = await page.locator('#gen-stage .gen-card').count();
+    const genPos0 = await page.locator('#gen-view').evaluate(el => el.scrollLeft + el.scrollTop);
+    await page.mouse.move(genBox.x + genBox.width - 60, genBox.y + genBox.height - 60);
+    await page.mouse.down();
+    await page.mouse.move(genBox.x + genBox.width - 200, genBox.y + genBox.height - 200, { steps: 6 });
+    await page.mouse.up();
+    expect(await page.locator('#gen-view').evaluate(el => el.scrollLeft + el.scrollTop)).toBeGreaterThan(genPos0 + 50);
+    await expect(page.locator('#gen-stage .gen-card')).toHaveCount(genCards);
     // Sur téléphone en portrait, l'arbre s'ouvre à l'horizontale (on lit de gauche à droite).
     await expect(page.locator('#gen-stage.is-vertical')).toHaveCount(0);
     await page.locator('#gen-dir').click();
@@ -518,6 +556,108 @@ test('généalogie biblique : un arbre, hommes en bleu et femmes en rose, bascul
     expect(errors).toEqual([]);
 });
 
+test('chaîne de transmission (Pirké Avot) : de Moïse à Rabbi Yehouda HaNasi, chaîne mise en valeur, fiche, bascule français / hébreu', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(String(e)));
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Chaîne de transmission' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
+    expect(await page.locator('#screen-tool-transmission').innerText()).not.toContain('tools.');
+    await expect(page.locator('#tr-stage .tr-card')).toHaveCount(await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.hass).length));
+    await expect(page.locator('#tr-stage .tr-card[data-id="moche"] .tr-name')).toHaveText('Moïse');
+    // Rien n'est collé en bas de l'écran tant qu'aucun maître n'est choisi : la fiche est une feuille flottante.
+    await expect(page.locator('#tr-info')).toBeHidden();
+    // L'œil masque ou montre les noms des groupes (la légende) ; le choix est gardé.
+    const ouvert = (await page.locator('#tr-eye-btn').getAttribute('aria-pressed')) === 'true';
+    await expect(page.locator('#tr-legend')).toBeVisible({ visible: ouvert });
+    await page.locator('#tr-eye-btn').click();
+    await expect(page.locator('#tr-eye-btn')).toHaveAttribute('aria-pressed', ouvert ? 'false' : 'true');
+    await expect(page.locator('#tr-legend')).toBeVisible({ visible: !ouvert });
+    expect(await page.evaluate(() => localStorage.getItem('transmissionLegend'))).toBe(ouvert ? 'hidden' : 'shown');
+    await page.locator('#tr-eye-btn').click();
+    await expect(page.locator('#tr-legend')).toBeVisible({ visible: ouvert });
+    // La fiche se ferme par « × » (le maître reste trouvé, mais rien n'est plus choisi).
+    await page.locator('#tr-search').fill('hillel');
+    await page.locator('#tr-results .gen-result').first().click();
+    await expect(page.locator('#tr-info')).toBeVisible();
+    await page.locator('#tr-info .tr-info-close').click();
+    await expect(page.locator('#tr-info')).toBeHidden();
+    await expect(page.locator('#tr-stage .tr-card.is-focus')).toHaveCount(0);
+    // Le bouton « ? » explique les signes, les lignes et les groupes ; il se ferme par « × » ou Échap.
+    await expect(page.locator('#tr-help')).toBeHidden();
+    await page.locator('#tr-help-btn').click();
+    await expect(page.locator('#tr-help')).toBeVisible();
+    await expect(page.locator('#tr-help-btn')).toHaveAttribute('aria-expanded', 'true');
+    for (const mot of ['Nassi', 'Av Beth Din', 'Trait discontinu', 'Zougot', 'Tannaïm', 'Du Sinaï à la Grande Assemblée']) await expect(page.locator('#tr-help')).toContainText(mot);
+    expect(await page.locator('#tr-help').innerText()).not.toContain('tools.');
+    await page.locator('#tr-help .tr-help-close').click();
+    await expect(page.locator('#tr-help')).toBeHidden();
+    await page.locator('#tr-help-btn').click();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#tr-help')).toBeHidden();
+    // À la souris, glisser (bouton maintenu) fait défiler la carte ; un glissement ne choisit pas la carte survolée, un simple clic oui.
+    const box = await page.locator('#tr-view').boundingBox();
+    const view = page.locator('#tr-view');
+    const top0 = await view.evaluate(el => el.scrollTop);
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height - 40);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height - 140, { steps: 6 });
+    await page.mouse.up();
+    expect(await view.evaluate(el => el.scrollTop)).toBeGreaterThan(top0 + 50);
+    await expect(page.locator('#tr-stage .tr-card.is-focus')).toHaveCount(0);
+    await page.locator('#tr-stage .tr-card[data-id="moche"]').evaluate(el => el.scrollIntoView({ block: 'center', inline: 'center' }));
+    await page.locator('#tr-stage .tr-card[data-id="moche"]').click();
+    await expect(page.locator('#tr-stage .tr-card.is-focus .tr-name')).toHaveText('Moïse');
+    await page.locator('#tr-info .btn', { hasText: 'Tout afficher' }).click();
+    // Le bouton « S'entraîner » lance le jeu « Maîtres et élèves » ; « Retour » ramène à la carte.
+    await page.locator('#tr-play-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-trgame');
+    await page.locator('#screen-trgame .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
+    // « Pirké Avot » masque les tannaïm ajoutés de la Michna ; chercher l'un d'eux ramène à « Tous les tannaïm ».
+    const avotOnly = await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.more).length);
+    const sansAmoraim = await page.evaluate(() => TransmissionCore.SAGES.filter(p => p.grp.indexOf('amoraim') !== 0 && !p.hass).length);
+    await page.locator('#tr-scope-tannaim').click();
+    await expect(page.locator('#tr-stage .tr-card')).toHaveCount(sansAmoraim);
+    await expect(page.locator('#tr-stage .tr-card[data-id="rav_papa"]')).toHaveCount(0);
+    await page.locator('#tr-scope-all').click();
+    await expect(page.locator('#tr-stage .tr-card[data-id="rav_papa"]')).toHaveCount(1);
+    await page.locator('#tr-scope-avot').click();
+    await expect(page.locator('#tr-stage .tr-card')).toHaveCount(avotOnly);
+    await expect(page.locator('#tr-scope-avot')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('#tr-search').fill('nehemia');
+    await page.locator('#tr-results .gen-result').first().click();
+    await expect(page.locator('#tr-scope-all')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tr-stage .tr-card.is-focus .tr-name')).toHaveText('Rabbi Nehemia');
+    await expect(page.locator('#tr-info')).toContainText('Rabbi Akiva');
+    await page.locator('#tr-info .btn', { hasText: 'Tout afficher' }).click();
+    // Une recherche mène à un maître : sa chaîne jusqu'à Moïse est en valeur, les autres cartes s'estompent, sa fiche s'ouvre.
+    await page.locator('#tr-search').fill('meir');
+    await page.locator('#tr-results .gen-result').first().click();
+    await expect(page.locator('#tr-stage .tr-card.is-focus .tr-name')).toHaveText('Rabbi Meïr');
+    await expect(page.locator('#tr-stage .tr-card[data-id="moche"]')).toHaveClass(/is-chain/);
+    await expect(page.locator('#tr-stage .tr-card[data-id="ben_zoma"]')).toHaveClass(/is-dim/);
+    await expect(page.locator('#tr-info')).toContainText('Rabbi Akiva');
+    await expect(page.locator('#tr-info')).toContainText('Elisha ben Abouya (second maître)');
+    await expect(page.locator('#tr-info')).toContainText('Yévamot 62b');
+    // Un bouton de la fiche mène au maître cité.
+    await page.locator('#tr-info .lex-chip', { hasText: 'Rabbi Akiva' }).click();
+    await expect(page.locator('#tr-stage .tr-card.is-focus .tr-name')).toHaveText('Rabbi Akiva');
+    // « א » : noms en hébreu.
+    await page.locator('#tr-lang-he').click();
+    await expect(page.locator('#tr-stage .tr-card[data-id="moche"] .tr-name')).toHaveText('משה');
+    await page.locator('#tr-lang-fr').click();
+    // Le bouton de la fiche ouvre le dictionnaire araméen sur ce sage, et « Retour » revient à la carte.
+    await page.locator('#tr-info .btn', { hasText: 'Fiche du dictionnaire' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-gemara');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('רַבִּי עֲקִיבָא');
+    await page.locator('#screen-tool-gemara .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
+    await page.locator('#screen-tool-transmission .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
+    expect(errors).toEqual([]);
+});
+
 test('chronologie des chefs d’État : de Clovis à Macron, barres de dynastie, recherche par nom', async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
@@ -536,12 +676,10 @@ test('chronologie des chefs d’État : de Clovis à Macron, barres de dynastie,
     await page.locator('#leaders-search').fill('zzzz');
     await expect(rows).toHaveCount(0);
     await expect(page.locator('#leaders-count')).toContainText('Aucun');
-    // Le bouton « Pays » ouvre la liste ; le Japon s'affiche, avec sa note.
-    await page.locator('#leaders-pick').click();
-    await expect(page.locator('#leaders-countries .leaders-country-btn')).toHaveCount(33);
-    await page.locator('.leaders-country-btn', { hasText: 'Japon' }).click();
-    await expect(page.locator('#leaders-countries')).toBeHidden();
-    await expect(page.locator('#leaders-pick')).toContainText('Japon');
+    // La liste déroulante « Pays » : le Japon s'affiche, avec sa note.
+    await expect(page.locator('#leaders-country option')).toHaveCount(40);
+    await page.locator('#leaders-country').selectOption('japon');
+    await expect(page.locator('#leaders-country')).toHaveValue('japon');
     await expect(rows.first()).toContainText('Meiji');
     await expect(rows.last()).toContainText('Naruhito');
     await expect(page.locator('#leaders-country-note')).toContainText('ère Meiji');
@@ -557,8 +695,7 @@ test('chronologie : un régime parlementaire propose les chefs du gouvernement, 
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chronologie des chefs d’État' }).click();
     const rows = page.locator('#leaders-list .leader-row');
     await expect(page.locator('#leaders-mode-vice')).toBeHidden();
-    await page.locator('#leaders-pick').click();
-    await page.locator('.leaders-country-btn', { hasText: 'Royaume-Uni' }).click();
+    await page.locator('#leaders-country').selectOption('royaume_uni');
     await expect(page.locator('#leaders-modes')).toBeVisible();
     await expect(page.locator('#leaders-mode-etat')).toHaveAttribute('aria-pressed', 'true');
     await expect(rows.first()).toContainText('Jacques Ier');
@@ -568,8 +705,7 @@ test('chronologie : un régime parlementaire propose les chefs du gouvernement, 
     await expect(rows.last()).toContainText('Andy Burnham');
     await page.locator('#leaders-mode-etat').click();
     await expect(rows.first()).toContainText('Jacques Ier');
-    await page.locator('#leaders-pick').click();
-    await page.locator('.leaders-country-btn', { hasText: 'France' }).click();
+    await page.locator('#leaders-country').selectOption('france');
     await expect(page.locator('#leaders-modes')).toBeVisible();
     await expect(page.locator('#leaders-mode-gouv')).toHaveText('Premiers ministres');
     // La seconde ligne dit « Président », plus « Président de la République ».
@@ -577,8 +713,7 @@ test('chronologie : un régime parlementaire propose les chefs du gouvernement, 
     await expect(page.locator('#leaders-list')).toContainText('Président : Jules Grévy');
     await expect(page.locator('#leaders-list')).not.toContainText('Président de la République');
     // L'Allemagne a son bouton « Chanceliers ».
-    await page.locator('#leaders-pick').click();
-    await page.locator('.leaders-country-btn', { hasText: 'Allemagne' }).click();
+    await page.locator('#leaders-country').selectOption('allemagne');
     await expect(page.locator('#leaders-mode-gouv')).toHaveText('Chanceliers');
     await page.locator('#leaders-mode-gouv').click();
     await expect(page.locator('#leaders-list .leader-row').first()).toContainText('Otto von Bismarck');
@@ -593,8 +728,7 @@ test('chronologie : les États-Unis proposent les vice-présidents, en couleur s
     await page.locator('#btn-tools').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chronologie des chefs d’État' }).click();
     const rows = page.locator('#leaders-list .leader-row');
-    await page.locator('#leaders-pick').click();
-    await page.locator('.leaders-country-btn', { hasText: 'États-Unis' }).click();
+    await page.locator('#leaders-country').selectOption('etats_unis');
     await expect(page.locator('#leaders-mode-vice')).toBeVisible();
     await expect(page.locator('#leaders-mode-gouv')).toBeHidden();
     await expect(rows.first()).toContainText('George Washington');
@@ -618,8 +752,7 @@ test('chronologie : la Chine propose les secrétaires généraux du Parti', asyn
     await page.locator('#btn-tools').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chronologie des chefs d’État' }).click();
     const rows = page.locator('#leaders-list .leader-row');
-    await page.locator('#leaders-pick').click();
-    await page.locator('.leaders-country-btn', { hasText: 'Chine' }).click();
+    await page.locator('#leaders-country').selectOption('chine');
     await expect(page.locator('#leaders-mode-parti')).toBeVisible();
     await page.locator('#leaders-mode-parti').click();
     await expect(rows.first()).toContainText('Chen Duxiu');
@@ -664,6 +797,542 @@ test('généalogie biblique, à l\'horizontale : déplier une branche fait défi
         return r.left >= view.left - 1 && r.right <= view.right + 1;
     });
     expect(visible).toBe(true);
+});
+
+test('dictionnaire français – hébreu : recherche dans les deux sens, famille d\'une racine, lien vers la guématria', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Dictionnaire français – hébreu' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+    expect(await page.locator('#screen-tool-lexicon').innerText()).not.toContain('tools.');
+
+    // Sans saisie : le dictionnaire du plus fréquent au moins fréquent, par pages de 40.
+    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(40);
+    await expect(page.locator('#tool-lexicon-more')).toBeVisible();
+    await page.locator('#tool-lexicon-more').click();
+    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(80);
+
+    // Français : « roi » → מֶלֶךְ en premier.
+    await page.locator('#tool-lexicon-input').fill('roi');
+    await expect(page.locator('#tool-lexicon-list .lex-card').first()).toHaveAttribute('data-strong', 'H4428');
+    await expect(page.locator('#tool-lexicon-more')).toBeHidden();
+
+    // Hébreu sans voyelles, avec préfixe : « le roi ».
+    await page.locator('#tool-lexicon-input').fill('המלך');
+    await expect(page.locator('#tool-lexicon-list .lex-card').first()).toHaveAttribute('data-strong', 'H4428');
+
+    // Un mot tel qu'il est écrit dans un verset (forme conjuguée) : « et il dit ».
+    await page.locator('#tool-lexicon-input').fill('ויאמר');
+    await expect(page.locator('#tool-lexicon-list .lex-card[data-strong="H559"]')).toContainText('Trouvé par sa forme dans le texte');
+    await expect(page.locator('#tool-lexicon-msg')).toContainText('forme');
+
+    // Un clic sur la racine : toute la famille (5 mots).
+    await page.locator('#tool-lexicon-list .lex-card').first().getByRole('button', { name: /Voir tous les mots de la racine/ }).click();
+    await expect(page.locator('#tool-lexicon-input')).toHaveValue('מלך');
+    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(5);
+    await expect(page.locator('#tool-lexicon-msg')).toContainText('5 mots');
+
+    // L'index des lettres : 22 boutons ; le shin ouvre ses mots (dans l'ordre alphabétique), puis ses racines.
+    // L'index est replié derrière un bouton ; il s'ouvre, puis se referme quand on choisit une lettre (le bouton rappelle alors la lettre).
+    await expect(page.locator('#tool-lexicon-index')).toBeHidden();
+    await expect(page.locator('#tool-lexicon-index-btn')).toHaveAttribute('aria-expanded', 'false');
+    await page.locator('#tool-lexicon-index-btn').click();
+    await expect(page.locator('#tool-lexicon-index-btn')).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#tool-lexicon-index .lex-letter')).toHaveCount(22);
+    await page.locator('#tool-lexicon-index .lex-letter', { hasText: 'ש' }).click();
+    await expect(page.locator('#tool-lexicon-index')).toBeHidden();
+    await expect(page.locator('#tool-lexicon-index-btn')).toContainText('shin');
+    await expect(page.locator('#tool-lexicon-msg')).toContainText('Mots commençant par');
+    await expect(page.locator('#tool-lexicon-input')).toHaveValue('');
+    await expect(page.locator('#tool-lexicon-list .lex-card').first()).toBeVisible();
+    await page.locator('#tool-lexicon-view-roots').click();
+    await expect(page.locator('#tool-lexicon-view-roots')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-lexicon-msg')).toContainText('Racines commençant par');
+    expect(await page.locator('#tool-lexicon-list .lex-root-chip').count()).toBeGreaterThan(20);
+    // Une racine mène à sa famille ; taper dans la recherche referme l'index.
+    await page.locator('#tool-lexicon-list .lex-root-chip', { hasText: 'שבת' }).click();
+    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(2);
+    await expect(page.locator('#tool-lexicon-view')).toBeHidden();
+    await page.locator('#tool-lexicon-input').fill('מלך');
+    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(5);
+
+    // La légende des niveaux est repliée derrière le bouton « ? » ; un clic la déplie, un second la replie.
+    await expect(page.locator('#tool-lexicon-level-help')).toBeHidden();
+    await expect(page.locator('#tool-lexicon-level-help-btn')).toHaveAttribute('aria-expanded', 'false');
+    await page.locator('#tool-lexicon-level-help-btn').click();
+    await expect(page.locator('#tool-lexicon-level-help')).toBeVisible();
+    await expect(page.locator('#tool-lexicon-level-help')).toContainText('100 occurrences ou plus');
+    await page.locator('#tool-lexicon-level-help-btn').click();
+    await expect(page.locator('#tool-lexicon-level-help')).toBeHidden();
+
+    // Le filtre par fréquence dans la Torah : très fréquents (143 mots, pastille à trois points), absents (171 mots, sans pastille).
+    await page.locator('#tool-lexicon-input').fill('');
+    await page.locator('#tool-lexicon-level-3').click();
+    await expect(page.locator('#tool-lexicon-level-3')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-lexicon-msg')).toContainText('143 mots');
+    await expect(page.locator('#tool-lexicon-list .lex-card').first().locator('.lex-level-3')).toContainText('Très fréquent dans la Torah');
+    await page.locator('#tool-lexicon-level-0').click();
+    await expect(page.locator('#tool-lexicon-msg')).toContainText('171 mots');
+    await expect(page.locator('#tool-lexicon-list .lex-level')).toHaveCount(0);
+    await expect(page.locator('#tool-lexicon-list .lex-card').first()).toContainText('absent de la Torah');
+    // Le filtre agit aussi sur l'index : un second clic le retire.
+    await page.locator('#tool-lexicon-level-0').click();
+    await expect(page.locator('#tool-lexicon-level-all')).toHaveAttribute('aria-pressed', 'true');
+
+    // Le bouton « Guématria » ouvre l'outil avec le mot : מלך = 40 + 30 + 20 = 90.
+    await page.locator('#tool-lexicon-list .lex-card').first().getByRole('button', { name: /Guématria/ }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-gematria');
+    await expect(page.locator('#tool-gematria-big')).toHaveText('90');
+    await page.locator('#screen-tool-gematria .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+});
+
+test('dictionnaire français – araméen (Guémara) : recherche dans les deux sens, préfixe ד, famille d\'une racine, filtres, lien vers l\'hébreu', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Dictionnaire français – araméen');
+    expect(await visibleScreen(page)).toBe('screen-tool-gemara');
+    expect(await page.locator('#screen-tool-gemara').innerText()).not.toContain('tools.');
+
+    // Sans saisie : tout le dictionnaire.
+    const total = await page.locator('#tool-gemara-list .lex-card').count();
+    expect(total).toBeGreaterThanOrEqual(30);
+    await expect(page.locator('#tool-gemara-msg')).toContainText('mots du dictionnaire');
+
+    // Français : « pourquoi » → אֲמַאי en premier.
+    await page.locator('#tool-gemara-input').fill('pourquoi');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('אֲמַאי');
+
+    // Araméen sans voyelles, avec le préfixe ד : « dans le cas d'ici » → הָכָא.
+    await page.locator('#tool-gemara-input').fill('דהכא');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('הָכָא');
+
+    // Une forme écrite dans le texte : « nous disons » → אָמַר, avec la mention.
+    await page.locator('#tool-gemara-input').fill('אמרינן');
+    await expect(page.locator('#tool-gemara-list .lex-card').first()).toContainText('Trouvé par sa forme dans le texte');
+
+    // Un clic sur la racine : toute la famille (קָסָבַר, סְבָרָא, מִסְתַּבְּרָא et סָבַר).
+    await page.locator('#tool-gemara-input').fill('סברא');
+    await page.locator('#tool-gemara-list .lex-card').first().getByRole('button', { name: /Voir tous les mots de la racine/ }).click();
+    await expect(page.locator('#tool-gemara-input')).toHaveValue('סבר');
+    await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(4);
+    await expect(page.locator('#tool-gemara-msg')).toContainText('4 mots');
+
+    // Les filtres se combinent ; le tier se désactive par un second clic, la catégorie par « Toutes ».
+    await page.locator('#tool-gemara-input').fill('');
+    await choisirCategorie(page, 'question');
+    await expect(page.locator('#tool-gemara-cats')).toHaveValue('question');
+    const questions = await page.locator('#tool-gemara-list .lex-card').count();
+    expect(questions).toBeGreaterThan(0);
+    expect(questions).toBeLessThan(total);
+    await page.locator('#tool-gemara-tier-2').click();
+    expect(await page.locator('#tool-gemara-list .lex-card').count()).toBeLessThan(questions);
+    await page.locator('#tool-gemara-tier-2').click();
+    await choisirCategorie(page, 'all');
+    await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(total);
+
+    // L'aide des paliers est repliée par défaut.
+    await expect(page.locator('#tool-gemara-tier-help')).toBeHidden();
+    await page.locator('#tool-gemara-tier-help-btn').click();
+    await expect(page.locator('#tool-gemara-tier-help')).toBeVisible();
+
+    // Le lien vers l'hébreu : la fiche de מַאי mène au dictionnaire hébreu (מָה), et « Retour » ramène ici.
+    await page.locator('#tool-gemara-input').fill('מאי');
+    await page.locator('#tool-gemara-list .lex-card').first().getByRole('button', { name: /dans le dictionnaire français – hébreu/ }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+    await expect(page.locator('#tool-lexicon-input')).toHaveValue('מָה');
+    await page.locator('#screen-tool-lexicon .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-gemara');
+
+    // Pas de défilement horizontal sur un téléphone.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
+test('dictionnaire araméen : l\'onglet « Abréviations » cherche un sigle, son développé ou sa traduction, et renvoie vers le mot', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Dictionnaire français – araméen');
+    // Onglet des mots par défaut ; le palier n'existe que pour les mots.
+    await expect(page.locator('#tool-gemara-tab-words')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-tier-block')).toBeVisible();
+
+    await page.locator('#tool-gemara-tab-abbr').click();
+    await expect(page.locator('#tool-gemara-tab-abbr')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-tier-block')).toBeHidden();
+    const total = await page.locator('#tool-gemara-list .lex-card').count();
+    expect(total).toBeGreaterThanOrEqual(30);
+    await expect(page.locator('#tool-gemara-msg')).toContainText('abréviations du dictionnaire');
+
+    // Un sigle, avec ou sans guillemet.
+    await page.locator('#tool-gemara-input').fill('מט');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('מ״ט');
+    await expect(page.locator('#tool-gemara-list .lex-card').first()).toContainText('quelle en est la raison');
+    // Une traduction en français, expression comprise.
+    await page.locator('#tool-gemara-input').fill('a fortiori');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('ק״ו');
+    // Un filtre de catégorie.
+    await page.locator('#tool-gemara-input').fill('');
+    await choisirCategorie(page, 'droit');
+    const droit = await page.locator('#tool-gemara-list .lex-card').count();
+    expect(droit).toBeGreaterThan(0);
+    expect(droit).toBeLessThan(total);
+    await choisirCategorie(page, 'all');
+
+    // Le renvoi vers le mot : ת״ר → תָּנוּ רַבָּנַן dans l'onglet des mots.
+    await page.locator('#tool-gemara-input').fill('ת״ר');
+    await page.locator('#tool-gemara-list .lex-card').first().getByRole('button', { name: /dans les mots du dictionnaire/ }).click();
+    await expect(page.locator('#tool-gemara-tab-words')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('תָּנוּ רַבָּנַן');
+
+    // Dans l'onglet des mots, un sigle propose l'onglet des abréviations.
+    await page.locator('#tool-gemara-input').fill('ק״ו');
+    await expect(page.locator('#tool-gemara-abbr-hint')).toBeVisible();
+    await page.locator('#tool-gemara-abbr-hint').click();
+    await expect(page.locator('#tool-gemara-tab-abbr')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('ק״ו');
+
+    // Pas de défilement horizontal sur un téléphone.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
+test('dictionnaire araméen : l\'onglet « Sages » cherche un maître, affiche sa fiche et suit les liens maîtres / disciples', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Dictionnaire français – araméen');
+    await page.locator('#tool-gemara-tab-sages').click();
+    await expect(page.locator('#tool-gemara-tab-sages')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-tier-block')).toBeHidden();
+    await expect(page.locator('#tool-gemara-cats-label')).toHaveText('Époque et lieu');
+    const total = await page.locator('#tool-gemara-list .lex-card').count();
+    expect(total).toBeGreaterThanOrEqual(30);
+    await expect(page.locator('#tool-gemara-msg')).toContainText('sages du dictionnaire');
+    await expect(page.locator('#tool-gemara-cats option')).toHaveText(['Toutes', 'Zougot (avant les Tannaïm)', 'Tannaïm', 'Amoraïm d’Israël', 'Amoraïm de Babylonie']);
+
+    // Français, avec une autre graphie ; hébreu sans le titre.
+    await page.locator('#tool-gemara-input').fill('Akiba');
+    await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(1);
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he')).toHaveText('רַבִּי עֲקִיבָא');
+    await expect(page.locator('#tool-gemara-list .lex-card')).toContainText('Tannaïm');
+    await expect(page.locator('#tool-gemara-list .lex-card')).toContainText('Très cité');
+    await page.locator('#tool-gemara-input').fill('אביי');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('אַבָּיֵי');
+
+    // Les liens : de Rabbi Akiva à l'un de ses maîtres (qui a sa fiche), puis à l'un de ses disciples, puis à son propre maître.
+    await page.locator('#tool-gemara-input').fill('Rabbi Akiva');
+    const fiche = page.locator('#tool-gemara-list .lex-card').first();
+    await expect(fiche).toContainText('Nahoum Ich Gamzou');
+    await fiche.getByRole('button', { name: /Voir la fiche de Nahoum Ich Gamzou/ }).click();
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('נַחוּם אִישׁ גַּם זוּ');
+    await page.locator('#tool-gemara-list .lex-card').first().getByRole('button', { name: /Voir la fiche de Rabbi Akiva/ }).click();
+    await fiche.getByRole('button', { name: /Voir la fiche de Rabbi Meïr/ }).click();
+    await expect(page.locator('#tool-gemara-input')).toHaveValue('Rabbi Meïr');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('רַבִּי מֵאִיר');
+    await page.locator('#tool-gemara-list .lex-card').first().getByRole('button', { name: /Voir la fiche de Rabbi Akiva/ }).click();
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('רַבִּי עֲקִיבָא');
+
+    // Le filtre par époque et lieu, puis retour à tous.
+    await page.locator('#tool-gemara-input').fill('');
+    await choisirCategorie(page, 'amoraim_babylonie');
+    const babylone = await page.locator('#tool-gemara-list .lex-card').count();
+    expect(babylone).toBeGreaterThan(0);
+    expect(babylone).toBeLessThan(total);
+    await expect(page.locator('#tool-gemara-list .lex-card').first()).toContainText('Amoraïm de Babylonie');
+    await choisirCategorie(page, 'all');
+    await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(total);
+
+    // Un mot de la biographie : la Michna.
+    await page.locator('#tool-gemara-input').fill('michna');
+    await expect(page.locator('#tool-gemara-list .lex-card', { hasText: 'Rabbi Yehouda HaNasi' }).first()).toBeVisible();
+
+    // Revenir aux mots remet la saisie et les filtres à zéro.
+    await page.locator('#tool-gemara-tab-words').click();
+    await expect(page.locator('#tool-gemara-input')).toHaveValue('');
+    await expect(page.locator('#tool-gemara-tier-block')).toBeVisible();
+    await expect(page.locator('#tool-gemara-cats-label')).toHaveText('Catégorie');
+
+    // Pas de défilement horizontal sur un téléphone.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
+test('dictionnaire araméen : les sigles de maîtres — un sigle mène à ses maîtres, un maître à ses sigles, un sigle ambigu les propose tous', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Dictionnaire français – araméen');
+    await page.locator('#tool-gemara-tab-abbr').click();
+    await expect(page.locator('#tool-gemara-cats option')).toContainText(['Toutes', 'Poser une question', 'Raisonner', 'Citer une source', 'Textes et références', 'Droit', 'Désigner un sage']);
+
+    // Un sigle ordinaire de maître : une fiche, un bouton vers le maître.
+    await page.locator('#tool-gemara-input').fill('ר״ע');
+    const akiva = page.locator('#tool-gemara-list .lex-card').first();
+    await expect(akiva.locator('.lex-he')).toHaveText('ר״ע');
+    await expect(akiva).toContainText('Désigner un sage');
+    await expect(akiva).not.toContainText('selon le contexte');
+    await akiva.getByRole('button', { name: /Voir la fiche de Rabbi Akiva/ }).click();
+    await expect(page.locator('#tool-gemara-tab-sages')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('רַבִּי עֲקִיבָא');
+    // Et le chemin inverse : la fiche du maître porte son sigle, en bouton vers l'abréviation.
+    await page.locator('#tool-gemara-list .lex-card').first().getByRole('button', { name: /Voir l’abréviation ר״ע/ }).click();
+    await expect(page.locator('#tool-gemara-tab-abbr')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('ר״ע');
+
+    // Un sigle ambigu : « selon le contexte », et tous les maîtres possibles en boutons.
+    await page.locator('#tool-gemara-input').fill('ר״י');
+    const yod = page.locator('#tool-gemara-list .lex-card').first();
+    await expect(yod).toContainText('selon le contexte');
+    await expect(yod).toContainText('Peut désigner');
+    await expect(yod.getByRole('button', { name: /Voir la fiche de/ })).toHaveCount(5);
+    await yod.getByRole('button', { name: /Voir la fiche de Rabbi Yohanan/ }).click();
+    await expect(page.locator('#tool-gemara-tab-sages')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-he').first()).toHaveText('רַבִּי יוֹחָנָן');
+
+    // Dans l'onglet des sages, un sigle ambigu propose ses candidats, et eux seuls.
+    await page.locator('#tool-gemara-input').fill('ר״ח');
+    await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(3);
+    await expect(page.locator('#tool-gemara-list')).toContainText('Rav Hisda');
+    // Le groupe des Zougot, et les maîtres de Hillel qui ont maintenant leur fiche.
+    await page.locator('#tool-gemara-input').fill('Hillel');
+    const hillel = page.locator('#tool-gemara-list .lex-card').first();
+    await hillel.getByRole('button', { name: /Voir la fiche de Chémaya/ }).click();
+    await expect(page.locator('#tool-gemara-list .lex-card').first()).toContainText('Zougot (avant les Tannaïm)');
+
+    // Pas de défilement horizontal sur un téléphone.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
+test('dictionnaire araméen : le filtre de catégorie est une liste déroulante rangée par fonction et par traité', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Dictionnaire français – araméen');
+    const liste = page.locator('#tool-gemara-cats');
+    const total = await page.locator('#tool-gemara-list .lex-card').count();
+
+    // Une liste étiquetée, sur « Toutes » au départ, avec un groupe par fonction et un groupe par traité.
+    await expect(page.locator('#tool-gemara-cats-label')).toHaveText('Catégorie');
+    await expect(liste).toHaveValue('all');
+    await expect(liste.locator('optgroup')).toHaveCount(3);
+    expect(await liste.locator('optgroup').evaluateAll(g => g.map(x => x.label))).toEqual(['Par fonction', 'Par traité', 'Par thème']);
+    const traite = await page.evaluate(() => GemaraCore.TREATISE_CATEGORIES.length);
+    const theme = await page.evaluate(() => GemaraCore.THEME_CATEGORIES.length);
+    const fonction = await page.evaluate(() => GemaraCore.FUNCTION_CATEGORIES.length);
+    await expect(liste.locator('option')).toHaveCount(1 + fonction + traite + theme);
+    await expect(liste.locator('optgroup').nth(0).locator('option')).toHaveCount(fonction);
+    await expect(liste.locator('optgroup').nth(1).locator('option')).toHaveCount(traite);
+    await expect(liste.locator('optgroup').nth(1).locator('option').first()).toHaveText('Berakhot (prière et bénédictions)');
+    await expect(liste.locator('optgroup').nth(2).locator('option')).toHaveText(['Zeraïm (agriculture, dîmes, Terre d’Israël)', 'Kodachim (sacrifices, abattage, Temple)']);
+
+    // Choisir un traité filtre les résultats ; « Toutes » les rétablit.
+    await choisirCategorie(page, 'chabbat');
+    const chabbat = await page.locator('#tool-gemara-list .lex-card').count();
+    expect(chabbat).toBeGreaterThan(10);
+    expect(chabbat).toBeLessThan(total);
+    await expect(page.locator('#tool-gemara-list .lex-card .lex-pos').first()).toHaveText('Chabbat');
+    await choisirCategorie(page, 'all');
+    await expect(page.locator('#tool-gemara-list .lex-card')).toHaveCount(total);
+
+    // Les onglets des abréviations et des sages ont la même liste, sans groupes ; changer d'onglet la remet sur « Toutes ».
+    await choisirCategorie(page, 'chabbat');
+    await page.locator('#tool-gemara-tab-abbr').click();
+    await expect(liste).toHaveValue('all');
+    await expect(liste.locator('optgroup')).toHaveCount(0);
+
+    // Pas de défilement horizontal sur un téléphone.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
+test('dictionnaire araméen : une forme conjuguée absente du dictionnaire mène à sa racine, annoncée comme une hypothèse', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Dictionnaire français – araméen');
+    const message = page.locator('#tool-gemara-msg');
+    const cartes = page.locator('#tool-gemara-list .lex-card');
+
+    // « אזלתיה » (tu l'as suivi) n'est écrit dans aucune entrée : le mot de la racine אזל est proposé, avec l'avertissement.
+    await page.locator('#tool-gemara-input').fill('אזלתיה');
+    await expect(message).toContainText('hypothèse');
+    await expect(message).toContainText('racine');
+    await expect(cartes.first().locator('.lex-head .lex-he')).toHaveText('אֲזַל');
+
+    // Un futur de racine faible : « ניכולו » (qu'ils mangent) mène à אֲכַל.
+    await page.locator('#tool-gemara-input').fill('ניכולו');
+    await expect(cartes.first().locator('.lex-head .lex-he')).toHaveText('אֲכַל');
+    await expect(message).toContainText('hypothèse');
+
+    // Un mot qui existe, lui, ne passe jamais par l'hypothèse.
+    await page.locator('#tool-gemara-input').fill('דינא');
+    await expect(message).not.toContainText('hypothèse');
+
+    // Pas de défilement horizontal sur un téléphone.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
+test('dictionnaire araméen : un verbe courant a sa grille de conjugaison, repliée, en consonnes seules', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Dictionnaire français – araméen');
+    await page.locator('#tool-gemara-input').fill('אזל');
+    const carte = page.locator('#tool-gemara-list .lex-card').first();
+    await expect(carte.locator('.lex-he').first()).toHaveText('אֲזַל');
+    const grille = carte.locator('details.gemara-conj');
+    await expect(grille).toHaveCount(1);
+
+    // Repliée par défaut ; dépliée, elle donne les douze cases, avec l'avertissement.
+    await expect(grille.locator('table')).toBeHidden();
+    await grille.locator('summary').click();
+    await expect(grille.locator('table')).toBeVisible();
+    await expect(grille.locator('tr')).toHaveCount(12);
+    await expect(grille).toContainText('sans voyelles');
+    await expect(grille.locator('tr', { hasText: 'Futur' }).locator('td')).toHaveText('ניזיל');
+    await expect(grille.locator('tr', { hasText: 'Impératif' }).locator('td')).toHaveText('זיל');
+    await expect(grille.locator('tr', { hasText: 'Infinitif' }).locator('td')).toHaveText('למיזל');
+
+    // Une écriture de la grille mène au verbe ; un verbe sans grille n'en montre pas.
+    await page.locator('#tool-gemara-input').fill('ניזיל');
+    await expect(page.locator('#tool-gemara-list .lex-card').first().locator('.lex-he').first()).toHaveText('אֲזַל');
+    await page.locator('#tool-gemara-input').fill('נסב');
+    await expect(page.locator('#tool-gemara-list .lex-card').first().locator('details.gemara-conj')).toHaveCount(0);
+
+    // Pas de défilement horizontal sur un téléphone.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
+test('offrandes et sacrifices : sept onglets à filtrer, additionner et parcourir', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Offrandes et sacrifices');
+    expect(await visibleScreen(page)).toBe('screen-tool-korbanot');
+    expect(await page.locator('#screen-tool-korbanot').innerText()).not.toContain('tools.');
+    await expect(page.locator('#tool-korbanot-tabs button')).toHaveText(['Les offrandes', 'Moussaf', 'Mena\'hot', 'Animaux', 'Les princes', 'Dons au cohen', 'Prémices']);
+
+    // 1. Le tableau : 31 lignes, filtrées par type, par collectif ou individuel, par sexe et par recherche.
+    await expect(page.locator('#kor-msg')).toHaveText('31 offrandes sur 31.');
+    await page.locator('#kor-f-type').selectOption('ola');
+    await page.locator('#kor-f-scope').selectOption('collectif');
+    await expect(page.locator('#kor-msg')).toHaveText('5 offrandes sur 31.');
+    await expect(page.locator('#kor-rows .kor-card')).toHaveCount(5);
+    await page.locator('#kor-reset').click();
+    await page.locator('#kor-f-sex').selectOption('F');
+    await expect(page.locator('#kor-msg')).toHaveText('7 offrandes sur 31.');
+    await page.locator('#kor-reset').click();
+    await page.locator('#kor-f-query').fill('kippour');
+    await expect(page.locator('#kor-rows .kor-card')).toHaveCount(4);
+    await page.locator('#kor-f-query').fill('zzzz');
+    await expect(page.locator('#kor-msg')).toHaveText('Aucune offrande ne correspond à ces filtres.');
+
+    // 2. Le moussaf : Souccot compte 70 taureaux, 14 béliers, 98 agneaux et 7 boucs ; le tamid ajoute deux agneaux par jour.
+    await page.locator('#tool-korbanot-tab-moussaf').click();
+    await expect(page.locator('#kor-totals')).toContainText('Cochez au moins un jour');
+    await page.locator('#kor-preset-souccot').click();
+    await expect(page.locator('#kor-totals')).toContainText('189 animaux · 7 jours');
+    await expect(page.locator('#kor-totals')).toContainText('70 taureaux · 14 béliers · 98 agneaux');
+    await page.locator('#kor-tamid').check();
+    await expect(page.locator('#kor-totals')).toContainText('112 agneaux');
+    await page.locator('#kor-preset-none').click();
+    await page.locator('#kor-days input[data-day="chabbat"]').check();
+    await expect(page.locator('#kor-totals')).toContainText('4 agneaux');
+
+    // 3. Les mena'hot : ce qui accompagne chaque animal (farine, huile, vin), repris du moussaf ; les quatorze offrandes de farine, filtrables.
+    await page.locator('#tool-korbanot-tab-menahot').click();
+    await expect(page.locator('#kor-acc-totals')).toContainText('Farine : 6 issaron, soit 6/10 d\'épha');
+    await expect(page.locator('#kor-acc-totals')).toContainText('Vin (pour la libation) : 13 log, soit 1 hin et 1/12');
+    await page.locator('#tool-korbanot-tab-moussaf').click();
+    await page.locator('#kor-preset-souccot').click();
+    await page.locator('#tool-korbanot-tab-menahot').click();
+    await page.locator('#kor-acc-moussaf').click();
+    await expect(page.locator('#kor-acc-totals')).toContainText('Farine : 336 issaron, soit 33,6 épha');
+    await expect(page.locator('#kor-acc-totals')).toContainText('Huile : 770 log, soit 64 hin et 1/6');
+    await page.locator('#kor-acc-zero').click();
+    await expect(page.locator('#kor-acc-totals')).toContainText('Entrez au moins un animal');
+    await page.locator('input[data-acc="bull"]').fill('2');
+    await expect(page.locator('#kor-acc-totals')).toContainText('Farine : 6 issaron');
+    await expect(page.locator('#kor-m-rows .kor-card')).toHaveCount(14);
+    await page.locator('#kor-m-flour').selectOption('orge');
+    await expect(page.locator('#kor-m-msg')).toHaveText('2 offrandes de farine sur 14.');
+    await page.locator('#kor-m-flour').selectOption('all');
+    await page.locator('#kor-m-burned').selectOption('integral');
+    await expect(page.locator('#kor-m-rows .kor-card')).toHaveCount(6);
+
+    // 4. Les animaux : neuf entrées, filtrables par famille.
+    await page.locator('#tool-korbanot-tab-animaux').click();
+    await expect(page.locator('#screen-tool-korbanot .kor-animal')).toHaveCount(9);
+    await page.locator('#tool-korbanot-body .kor-chips button', { hasText: 'Oiseaux' }).click();
+    await expect(page.locator('#screen-tool-korbanot .kor-animal')).toHaveCount(2);
+
+    // 5. Les princes : douze jours cochés au départ, soit 252 animaux et 2 400 chekels d'argent ; on décoche.
+    await page.locator('#tool-korbanot-tab-princes').click();
+    await expect(page.locator('#kor-princes-totals')).toContainText('12 princes · 252 animaux');
+    await expect(page.locator('#kor-princes-totals')).toContainText('2 400 chekels');
+    await page.locator('#kor-princes-none').click();
+    await page.locator('#kor-princes input[data-prince="1"]').check();
+    await expect(page.locator('#kor-princes-totals')).toContainText('1 prince · 21 animaux');
+
+    // 6. Les dons au cohen : 24, filtrables ; le calcul des dîmes ; le rachat des premiers-nés.
+    await page.locator('#tool-korbanot-tab-dons').click();
+    await expect(page.locator('#screen-tool-korbanot .kor-gift')).toHaveCount(24);
+    await page.locator('#tool-korbanot-body .kor-chips button', { hasText: 'À Jérusalem' }).click();
+    await expect(page.locator('#screen-tool-korbanot .kor-gift')).toHaveCount(4);
+    await page.locator('#tool-korbanot-body .kor-chips button', { hasText: 'Tous' }).click();
+    await expect(page.locator('#kor-tithe-out')).toContainText('Pour le propriétaire : 79,38');
+    await page.locator('#kor-tithe-total').fill('1000');
+    await page.locator('#kor-tithe-kind').selectOption('ani');
+    await expect(page.locator('#kor-tithe-out')).toContainText('remis aux pauvres');
+    await expect(page.locator('#kor-tithe-out')).toContainText('Pour le propriétaire : 793,8');
+    await expect(page.locator('.kor-levites')).toContainText('273 × 5 chekels = 1 365 chekels');
+
+    // 7. Les prémices : sept espèces et dix étapes, une à une, ou toutes ensemble ; un mot hébreu mène au dictionnaire et en revient.
+    await page.locator('#tool-korbanot-tab-premices').click();
+    await expect(page.locator('#screen-tool-korbanot .kor-species-card')).toHaveCount(7);
+    await expect(page.locator('#kor-step-card')).toContainText('Étape 1 sur 10');
+    await expect(page.locator('#kor-step-prev')).toBeDisabled();
+    await page.locator('#kor-step-next').click();
+    await expect(page.locator('#kor-step-card')).toContainText('Étape 2 sur 10');
+    await page.locator('#kor-all-steps').check();
+    await expect(page.locator('#screen-tool-korbanot .kor-steps .kor-step')).toHaveCount(10);
+    await page.locator('#kor-all-steps').uncheck();
+    await page.locator('#screen-tool-korbanot .kor-species-card .kor-dict').first().click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+    await expect(page.locator('#tool-lexicon-list .lex-card').first()).toBeVisible();
+    await page.locator('#screen-tool-lexicon .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-korbanot');
+    await expect(page.locator('#kor-step-card')).toBeVisible();
+});
+
+test('guématria : les quatre modes, la valeur sous chaque lettre et la réduction', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Guématria' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-gematria');
+    expect(await page.locator('#screen-tool-gematria').innerText()).not.toContain('tools.');
+
+    // Standard : שלום = 300 + 30 + 6 + 40 (le ם final vaut 40).
+    await page.locator('#tool-gematria-input').fill('שלום');
+    await expect(page.locator('#tool-gematria-mode-standard')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-gematria-parts .gem-chip')).toHaveCount(4);
+    await expect(page.locator('#tool-gematria-big')).toHaveText('376');
+    await expect(page.locator('#tool-gematria-sum')).toHaveText('300 + 30 + 6 + 40 = 376');
+
+    // Katan : 3 + 3 + 6 + 4.
+    await page.locator('#tool-gematria-mode-katan').click();
+    await expect(page.locator('#tool-gematria-big')).toHaveText('16');
+
+    // Milui : א = אלף = 111.
+    await page.locator('#tool-gematria-input').fill('א');
+    await page.locator('#tool-gematria-mode-milui').click();
+    await expect(page.locator('#tool-gematria-big')).toHaveText('111');
+    await expect(page.locator('#tool-gematria-parts')).toContainText('אלף');
+
+    // Atbash : א prend la valeur de ת.
+    await page.locator('#tool-gematria-mode-atbash').click();
+    await expect(page.locator('#tool-gematria-big')).toHaveText('400');
+
+    // Mispar gadol : le ם final compte 600 (936), sauf en atbash où la case est grisée.
+    await page.locator('#tool-gematria-input').fill('שלום');
+    await page.locator('#tool-gematria-mode-standard').click();
+    await page.locator('#tool-gematria-gadol').check();
+    await expect(page.locator('#tool-gematria-big')).toHaveText('936');
+    await expect(page.locator('#tool-gematria-sum')).toHaveText('300 + 30 + 6 + 600 = 936');
+    await page.locator('#tool-gematria-mode-atbash').click();
+    await expect(page.locator('#tool-gematria-gadol')).toBeDisabled();
+    await page.locator('#tool-gematria-mode-standard').click();
+    await page.locator('#tool-gematria-gadol').uncheck();
+
+    // Réduction à un chiffre : 376 → 16 → 7.
+    await page.locator('#tool-gematria-input').fill('שלום');
+    await page.locator('#tool-gematria-mode-standard').click();
+    await page.locator('#tool-gematria-reduce').check();
+    await expect(page.locator('#tool-gematria-big')).toHaveText('7');
+    await expect(page.locator('#tool-gematria-reduced')).toContainText('376 → 16 → 7');
 });
 
 test('textes de référence : navigation entre les sections, par les onglets', async ({ page }) => {
@@ -774,7 +1443,7 @@ test('textes de référence : navigation entre les sections, par les onglets', a
     await expect(page.locator('#tool-commandments-tab-avot')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(65);
     await expect(page.locator('#tool-commandments-theme-avot option')).toHaveCount(4); // 3 thèmes + l'invite
-    await page.locator('#tool-commandments-theme-avot').selectOption({ label: 'Les qualités pour acquérir la Torah (6:6)' });
+    await page.locator('#tool-commandments-theme-avot').selectOption({ label: 'Les 48 qualités pour acquérir la Torah (6:6)' });
     await expect(page.locator('#cmd-group-avot-qualites')).toBeInViewport();
     await expect(page.locator('#cmd-group-avot-qualites .cmd-item').first()).toContainText("L'étude");
 
@@ -782,6 +1451,29 @@ test('textes de référence : navigation entre les sections, par les onglets', a
     await page.locator('#tool-commandments-tab-noah').click();
     await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(7);
     await expect(page.locator('#tool-commandments-body .cmd-item').first().locator('.cmd-heb')).toHaveText('עבודה זרה');
+});
+
+test('poids et mesures bibliques : l\'onglet Temps compare Gra et Magen Avraham, sans convertisseur', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Poids et mesures bibliques' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-measures');
+    await expect(page.locator('#tool-measures-tabs button')).toHaveCount(5);
+    await page.locator('#tool-measures-tab-temps').click();
+    await expect(page.locator('#tool-measures-tab-temps')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.measures-converter')).toHaveCount(0);
+    // Exemple : lever 6 h, coucher 18 h (Gra) ; aube 72 min avant, nuit 72 min après (Magen Avraham).
+    // Chema 9 h / 8 h 24 ; Mincha ketana 15 h 30 / 16 h 12 ; Plag 16 h 45 / 17 h 42.
+    const temps = page.locator('.measures-temps');
+    await expect(temps).toContainText('09:00');
+    await expect(temps).toContainText('08:24');
+    await expect(temps).toContainText('15:30');
+    await expect(temps).toContainText('16:12');
+    await expect(temps).toContainText('16:45');
+    await expect(temps).toContainText('17:42');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await page.locator('#screen-tool-measures .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
 });
 
 test('poids et mesures bibliques : distances, volumes et monnaies se convertissent, dans les deux sens, avec la leçon dessous', async ({ page }) => {
@@ -810,24 +1502,28 @@ test('poids et mesures bibliques : distances, volumes et monnaies se convertisse
     await expect(page.locator('.measures-lesson .measures-table').first()).toBeVisible();
     await expect(page.locator('.measures-lesson')).toContainText('57,6 cm');
 
-    // Volumes : un épha ≈ 22 L, 3 séa, 432 œufs ; 44 litres font deux éphas.
+    // Volumes (Rav Naé) : un épha ≈ 24,88 L, 3 séa, 432 œufs ; 44 litres font ≈ 1,768 épha.
     await page.locator('#tool-measures-tab-volumes').click();
-    await expect(ligne('Litre')).toHaveText('≈ 22');
+    await expect(ligne('Litre')).toHaveText('≈ 24,88');
     await expect(ligne('Séa')).toHaveText('3');
     await expect(ligne('Œuf')).toHaveText('432');
     await page.locator('#tool-measures-unit').selectOption('l');
     await page.locator('#tool-measures-value').fill('44');
-    await expect(ligne('Épha')).toHaveText('≈ 2');
+    await expect(ligne('Épha')).toHaveText('≈ 1,768');
     await expect(page.locator('.measures-lesson')).toContainText('432');
 
-    // Monnaies : un talent ≈ 17,1 kg d'argent, 1 500 chékels ; un talent pour usages sacrés ≈ 34,2 kg ; le tableau des équivalences.
+    // Monnaies (Rav Naé) : un talent ≈ 28,8 kg d'argent, 1 500 sela ; un talent pour usages sacrés ≈ 57,6 kg ; le tableau des équivalences.
     await page.locator('#tool-measures-tab-money').click();
-    await expect(ligne('Kilogramme')).toHaveText('≈ 17,1');
+    await expect(ligne('Kilogramme')).toHaveText('≈ 28,8');
     await expect(ligne('Chékel')).toHaveText('1 500');
     await page.locator('#tool-measures-unit').selectOption('talent_sacre');
-    await expect(ligne('Kilogramme')).toHaveText('≈ 34,2');
+    await expect(ligne('Kilogramme')).toHaveText('≈ 57,6');
+    // Avec l'avis de Gueonim, la sela pèse 17 g : le talent ordinaire vaut 25,5 kg.
+    await page.locator('#tool-measures-unit').selectOption('talent');
+    await page.locator('.measures-converter .tool-history-chips button', { hasText: 'Gueonim' }).click();
+    await expect(ligne('Kilogramme')).toHaveText('≈ 25,5');
     await page.locator('#tool-measures-unit').selectOption('kg');
-    await page.locator('#tool-measures-value').fill('34,2');
+    await page.locator('#tool-measures-value').fill('57,6');
     await expect(ligne('Talent pour usages sacrés')).toHaveText('≈ 1');
     await expect(page.locator('.measures-table.is-matrix')).toBeVisible();
     await expect(page.locator('.measures-table.is-matrix tbody tr')).toHaveCount(8);
@@ -953,4 +1649,335 @@ test('5 méguilot : les cinq livres dans le menu, et les chapitres numérotés d
     await expect(page.locator('#cmd-group-megilot-ruth')).toBeInViewport();
     await expect(page.locator('#cmd-group-megilot-ruth .cmd-item').first()).toContainText('retour de Naomi');
     await expect(page.locator('.cmd-nav-btn')).toHaveCount(2); // « précédent » et « suivant » : le Chabbat
+});
+
+test('mesures : le bouton A / א passe les noms d\'unités et des avis en hébreu, dans les trois domaines', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Poids et mesures bibliques' }).click();
+    await page.locator('#measures-lang-he').click();
+    await expect(page.locator('#measures-lang-he')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-measures-unit option').first()).toHaveText('אצבע');
+    await expect(page.locator('.measures-converter .tool-history-chips button').first()).toHaveText('הרב אברהם חיים נאה');
+    await page.locator('#tool-measures-tab-money').click();
+    await expect(page.locator('.measures-converter .tool-history-chips button')).toHaveCount(3);
+    await expect(page.locator('#tool-measures-opinion-label')).toHaveText('משקל הסלע');
+    await expect(page.locator('.measures-converter')).toHaveCSS('direction', 'rtl');
+    // Les lignes de résultats : le nom à droite, la valeur à gauche.
+    const ligneRtl = page.locator('#tool-measures-rows-modern .tool-row').first().locator('.tool-row-head');
+    expect(await ligneRtl.evaluate(el => getComputedStyle(el).flexDirection)).toBe('row');
+    const nomX = await page.locator('#tool-measures-rows-modern .tool-row').first().locator('strong').evaluate(el => el.getBoundingClientRect().left);
+    const valX = await page.locator('#tool-measures-rows-modern .tool-row').first().locator('.tool-row-value').evaluate(el => el.getBoundingClientRect().left);
+    expect(nomX).toBeGreaterThan(valX);
+    await page.locator('#measures-lang-fr').click();
+    await expect(page.locator('#tool-measures-opinion-label')).toHaveText("Poids de la sela (argent)");
+});
+
+test('superficies : le beit seah vaut 576 m² avec Rav Naé, et l\'onglet propose les trois avis', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Poids et mesures bibliques' }).click();
+    await page.locator('#tool-measures-tab-surfaces').click();
+    await expect(page.locator('#tool-measures-tab-surfaces')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.measures-converter .tool-history-chips button')).toHaveCount(3);
+    await expect(page.locator('#tool-measures-rows .tool-row', { hasText: 'Mètre carré' }).locator('.tool-row-value')).toHaveText('≈ 576');
+    await page.locator('.measures-converter .tool-history-chips button', { hasText: 'Hazon' }).click();
+    await expect(page.locator('#tool-measures-rows .tool-row', { hasText: 'Mètre carré' }).locator('.tool-row-value')).toHaveText('≈ 829,4');
+    await expect(page.locator('.measures-lesson .measures-table')).toBeVisible();
+});
+
+test('« Ce jour-là dans l\'histoire » : dans le groupe Calendriers, un jour se choisit et affiche ses faits, phare en tête', async ({ page }) => {
+    await ouvrir(page, 'Ce jour-là');
+    expect(await visibleScreen(page)).toBe('screen-tool-onthisday');
+    await page.selectOption('#otd-month', '7');
+    await page.selectOption('#otd-day', '14');
+    await expect(page.locator('#otd-title')).toHaveText('14 juillet');
+    await expect(page.locator('#otd-list .onthisday-entry-title').first()).toHaveText('Prise de la Bastille');
+    await expect(page.locator('#otd-list .onthisday-entry.is-phare')).toHaveCount(1);
+    await page.selectOption('#otd-month', '2');
+    await expect(page.locator('#otd-day option')).toHaveCount(29);
+    await page.selectOption('#otd-day', '29');
+    await expect(page.locator('#otd-list .onthisday-julian')).toHaveCount(1);
+    await page.locator('#screen-tool-onthisday .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
+});
+
+test('atlas des écritures : la recherche par écriture, langue ou pays donne la fiche (texte dans sa graphie, sens d\'écriture, époque) et les événements de l\'app', async ({ page }) => {
+    await page.waitForFunction(() => window.bdd && window.bdd.some(c => (c.themes || []).some(t => t.id === 'thm_aut')), null, { timeout: 45_000 });
+    await ouvrir(page, 'Atlas des écritures');
+    expect(await visibleScreen(page)).toBe('screen-tool-writing');
+    await page.waitForFunction(() => typeof writingData !== 'undefined' && writingData !== null);
+    await expect(page.locator('#tool-writing-fiche')).toContainText('Touchez un pays coloré');
+    await expect(page.locator('#tool-writing-legend li')).toHaveCount(7);   // six types, et « Plusieurs écritures » (l'Inde, le Sri Lanka)
+    // le bouton « ? » explique les six types, avec des exemples qu'on peut toucher
+    await expect(page.locator('#tool-writing-types')).toBeHidden();
+    await page.locator('#tool-writing-help').click();
+    await expect(page.locator('#tool-writing-help')).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#tool-writing-types .tool-writing-type')).toHaveCount(6);
+    await expect(page.locator('#tool-writing-types')).toContainText('Seules les consonnes sont écrites');
+    await page.locator('#tool-writing-types .tool-writing-example', { hasText: 'Alphabet hébraïque' }).click();
+    await expect(page.locator('#tool-writing-fiche .tool-countries-name')).toHaveText('Alphabet hébraïque');
+    await page.locator('#tool-writing-help').click();
+    await expect(page.locator('#tool-writing-types')).toBeHidden();
+    // par langue : « russe » trouve le cyrillique
+    await page.locator('#tool-writing-input').fill('russe');
+    await page.locator('.tool-writing-hit', { hasText: 'Alphabet cyrillique' }).click();
+    const fiche = page.locator('#tool-writing-fiche');
+    await expect(fiche.locator('.tool-countries-name')).toHaveText('Alphabet cyrillique');
+    // la carte reste à l'écran (la fiche est dessous, on descend pour la lire)
+    await expect(page.locator('#tool-writing-map')).toBeInViewport();
+    await expect(page.locator('#tool-writing-fiche')).not.toBeInViewport({ ratio: 0.5 });
+    await expect(fiche.locator('.tool-countries-badge')).toContainText('Alphabet · vers 890 · Actif');
+    await expect(fiche.locator('.tool-writing-sample')).toContainText('Все люди рождаются свободными');
+    await expect(fiche.locator('.tool-writing-sample')).toHaveAttribute('lang', 'ru');
+    await expect(fiche).toContainText('Vse lyudi');
+    // la langue de l'exemple est dite, avec ← Langue → pour découvrir les autres (pas de flèche gauche sur la première)
+    await expect(fiche.locator('.tool-writing-lang-name')).toContainText('Russe');
+    await expect(fiche.locator('.tool-writing-arrow').first()).toBeHidden();
+    await fiche.locator('.tool-writing-arrow').last().click();
+    await expect(fiche.locator('.tool-writing-lang-name')).toContainText('Ukrainien');
+    await expect(fiche.locator('.tool-writing-sample')).toHaveAttribute('lang', 'uk');
+    await expect(fiche.locator('.tool-writing-sample')).toContainText('Всі люди народжуються');
+    await expect(fiche.locator('.tool-writing-arrow').first()).toBeVisible();
+    await fiche.locator('.tool-writing-arrow').first().click();
+    await expect(fiche.locator('.tool-writing-lang-name')).toContainText('Russe');
+    await fiche.locator('.tool-writing-arrow').last().click();
+    await fiche.locator('.tool-writing-arrow').last().click();
+    await fiche.locator('.tool-writing-arrow').last().click();
+    await expect(fiche.locator('.tool-writing-lang-name')).toContainText('Serbe');
+    await expect(fiche.locator('.tool-writing-arrow').last()).toBeHidden();   // plus de langue à droite
+    await expect(fiche).toContainText('Tous les êtres humains naissent libres');
+    // retoucher l'écriture déjà choisie sur la carte ne recadre rien et ne reconstruit pas la fiche (la carte tremblait)
+    await page.waitForFunction(() => !writingMap.isMoving());
+    const before = await page.evaluate(() => ({ z: writingMap.getZoom(), c: writingMap.getCenter() }));
+    await page.evaluate(() => { window.__fiche = document.querySelector('#tool-writing-fiche .tool-countries-name'); toolWritingSelect('cyrillique', { fromMap: true }); });
+    expect(await page.evaluate(() => writingMap.isMoving())).toBe(false);
+    expect(await page.evaluate(() => ({ z: writingMap.getZoom(), c: writingMap.getCenter() }))).toEqual(before);
+    expect(await page.evaluate(() => window.__fiche === document.querySelector('#tool-writing-fiche .tool-countries-name'))).toBe(true);
+    // le menu suit la sélection
+    await expect(page.locator('#tool-writing-select')).toHaveValue('cyrillique');
+    // par pays, sans accent : « coree » trouve le hangeul ; puis une écriture qui va de droite à gauche
+    await page.locator('#tool-writing-input').fill('coree');
+    await page.locator('.tool-writing-hit', { hasText: 'Hangeul' }).click();
+    await expect(fiche.locator('.tool-countries-name')).toContainText('Hangeul');
+    await page.locator('#tool-writing-select').selectOption('hebreu');
+    await expect(fiche.locator('.tool-writing-sample')).toHaveAttribute('dir', 'rtl');
+    await expect(fiche).toContainText('Jérusalem');
+    // les événements de l'app situés en Israël depuis l'apparition de l'écriture (vers 500 av. J.-C.)
+    await expect(fiche.locator('.tool-countries-event').first()).toBeVisible({ timeout: 30_000 });
+    expect(await fiche.locator('.tool-countries-event').count()).toBeLessThanOrEqual(10);
+    // une écriture historique, dessinée à la main : la fiche donne la fourchette
+    await page.locator('#tool-writing-select').selectOption('lineaire_b');
+    await expect(fiche.locator('.tool-countries-badge')).toContainText('Syllabaire · vers 1450 av. J.-C. – 1200 av. J.-C. · Historique');
+    await page.locator('#screen-tool-writing .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
+});
+
+test('quiz des écritures : le bouton de la fiche ouvre le menu ; texte → nom, carte du berceau, classement par ancienneté ; retour à la fiche', async ({ page }) => {
+    await page.waitForFunction(() => window.bdd && window.bdd.some(c => (c.themes || []).some(t => t.id === 'thm_aut')), null, { timeout: 45_000 });
+    await ouvrir(page, 'Atlas des écritures');
+    await page.waitForFunction(() => typeof writingData !== 'undefined' && writingData !== null);
+    await page.locator('#tool-writing-select').selectOption('arabe');
+    await page.locator('#tool-writing-fiche .tool-writing-play').click();
+    expect(await visibleScreen(page)).toBe('screen-writingquiz');
+    await expect(page.locator('#wq-menu .btn')).toHaveText(['Quelle est cette écriture ?', 'Où est née cette écriture ?', 'Classer par ancienneté']);
+    await expect(page.locator('#wq-scope .geoquiz-chip')).toHaveText(['Toutes', 'Actuelles', 'Historiques']);
+
+    // 1. un texte, quatre noms ; la correction dit le nom, le type et le berceau
+    await page.locator('#wq-menu .btn').nth(0).click();
+    await expect(page.locator('#wq-ask')).toHaveText('De quelle écriture est ce texte ?');
+    await expect(page.locator('#wq-sample')).toBeVisible();
+    await expect(page.locator('#wq-options .quiz-option')).toHaveCount(4);
+    await page.locator('#wq-options .quiz-option').first().click();
+    await expect(page.locator('#wq-feedback')).toContainText(/Bonne réponse|Raté/);
+    await expect(page.locator('#wq-reveal')).toBeVisible();
+    await page.locator('#wq-next').click();
+    await expect(page.locator('#wq-progress')).toHaveText('Question 2 sur 10');
+    // « Retour » ramène au menu, puis à la fiche de l'Atlas
+    await page.locator('#screen-writingquiz .back-btn').click();
+    await expect(page.locator('#wq-menu')).toBeVisible();
+
+    // 2. la carte muette : un clic donne les points selon la distance, et dévoile le berceau
+    await page.locator('#wq-menu .btn').nth(1).click();
+    await page.waitForFunction(() => wqMapReady === true);
+    await expect(page.locator('#wq-map-wrap')).toBeVisible();
+    await page.evaluate(() => wqTap(0, 0));
+    await expect(page.locator('#wq-feedback')).toContainText('km de');
+    await expect(page.locator('#wq-next')).toBeVisible();
+    await page.locator('#screen-writingquiz .back-btn').click();
+
+    // 3. classer quatre écritures : les quatre choix, puis la correction avec les dates
+    await page.locator('#wq-menu .btn').nth(2).click();
+    await expect(page.locator('#wq-options .quiz-option')).toHaveCount(4);
+    for (let i = 0; i < 4; i++) await page.locator('#wq-options .quiz-option:not(:disabled)').first().click();
+    await expect(page.locator('#wq-feedback')).toContainText('bien placée(s)');
+    // chaque carte est verte (bon rang) ou rouge (mauvais rang), comme « Remise en ordre »
+    await expect(page.locator('#wq-options .quiz-option.correct, #wq-options .quiz-option.wrong')).toHaveCount(4);
+    await expect(page.locator('#wq-feedback')).toContainText('L\'ordre était');
+    await page.locator('#screen-writingquiz .back-btn').click();
+    await page.locator('#screen-writingquiz .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-writing');
+});
+
+test('atlas des écritures : l\'Inde a plusieurs écritures : on les choisit dans une liste ; le latin se lit en plusieurs langues, l\'écriture arabe s\'ouvre sur l\'ourdou depuis l\'Inde', async ({ page }) => {
+    await page.waitForFunction(() => window.bdd && window.bdd.some(c => (c.themes || []).some(t => t.id === 'thm_aut')), null, { timeout: 45_000 });
+    await ouvrir(page, 'Atlas des écritures');
+    await page.waitForFunction(() => typeof writingData !== 'undefined' && writingData !== null && writingMapReady === true);
+    // un vrai toucher sur l'Inde, qui n'est pas grisée : elle est violet-gris, « plusieurs écritures » (la carte doit avoir fini de s'installer : sous charge, le point visé bougeait)
+    await page.waitForFunction(() => !writingMap.isMoving() && writingMap.loaded());
+    await page.locator('#tool-writing-map').scrollIntoViewIfNeeded();
+    const box = await page.locator('#tool-writing-map').boundingBox();
+    const pt = await page.evaluate(() => { const p = writingMap.project([78, 22]); return { x: p.x, y: p.y }; });
+    await page.mouse.click(box.x + pt.x, box.y + pt.y);
+    const fiche = page.locator('#tool-writing-fiche');
+    await expect(fiche.locator('.tool-countries-name')).toHaveText('Inde');
+    await expect(fiche.locator('.tool-countries-badge')).toContainText('9 écritures en usage');
+    await expect(fiche.locator('.tool-writing-choice')).toHaveCount(9);
+    await expect(fiche.locator('.tool-writing-choice', { hasText: 'Ourdou' })).toHaveCount(1);
+    await fiche.locator('.tool-writing-choice', { hasText: 'kannada' }).click();
+    await expect(fiche.locator('.tool-countries-name')).toHaveText('Écriture kannada');
+    await expect(fiche.locator('.tool-writing-sample')).toHaveAttribute('lang', 'kn');
+    // l'écriture arabe, depuis l'Inde : l'exemple est en ourdou
+    await page.evaluate(() => toolWritingSelectShared('IND'));
+    await fiche.locator('.tool-writing-choice', { hasText: 'Ourdou' }).click();
+    await expect(fiche.locator('.tool-writing-lang-name')).toContainText('Ourdou');
+    await expect(fiche.locator('.tool-writing-sample')).toHaveAttribute('lang', 'ur');
+    await expect(fiche.locator('.tool-writing-sample')).toHaveAttribute('dir', 'rtl');
+    // le Sri Lanka : cingalais et tamoul
+    await page.evaluate(() => toolWritingSelectShared('LKA'));
+    await expect(fiche.locator('.tool-writing-choice')).toHaveCount(2);
+    // le latin : douze langues, l'espagnol d'abord, le vietnamien n'est plus qu'un exemple parmi d'autres
+    await page.locator('#tool-writing-select').selectOption('latin');
+    await expect(fiche.locator('.tool-writing-lang-name')).toContainText('Espagnol');
+    await expect(fiche.locator('.tool-writing-lang-name')).toContainText('1/12');
+    await expect(fiche.locator('.tool-writing-arrow').first()).toBeHidden();
+});
+
+test('généalogie biblique, sur un téléphone : la barre de recherche est collée sous les boutons ronds', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Généalogie biblique' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-genealogy');
+    const gap = await page.evaluate(() => document.getElementById('gen-search').getBoundingClientRect().top - document.getElementById('gen-dir').getBoundingClientRect().bottom);
+    expect(gap).toBeLessThan(24);
+});
+
+test('hassidout : l’Atelier ouvre un écran à part (53 personnes), une fiche indique le courant, le conjoint et le statut', async ({ page }) => {
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Hassidout' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-hassidout');
+    const n = await page.evaluate(() => TransmissionCore.SAGES.filter(p => p.hass).length);
+    expect(n).toBe(53);
+    await expect(page.locator('#hd-stage .tr-card')).toHaveCount(n);
+    await page.locator('#hd-search').fill('Schneerson');
+    await page.locator('#hd-results .gen-result').first().click();
+    await expect(page.locator('#hd-info')).toContainText('Habad');
+    await expect(page.locator('#hd-info')).toContainText('Statut');
+    await page.locator('#hd-info .tr-info-close').click();
+    await page.locator('#screen-tool-hassidout .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
+});
+
+test('hassidout : absente de la chaîne de transmission (Pirké Avot, Tannaïm, avec amoraïm) et des questions « Maîtres et élèves »', async ({ page }) => {
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Chaîne de transmission' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
+    await expect(page.locator('#tr-scope-hassidout')).toHaveCount(0);
+    await expect(page.locator('#tr-legend')).not.toContainText('Hassidout');
+    await page.locator('#tr-scope-all').click();
+    const cartes = await page.locator('#tr-stage .tr-card').count();
+    const hors = await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.hass).length);
+    expect(cartes).toBe(hors);
+    expect(await page.evaluate(() => TransmissionGameCore.sagesOf('all').some(p => p.hass))).toBe(false);
+});
+
+test('chaîne de transmission, sur un téléphone : la carte occupe au moins les trois quarts de la hauteur, noms des groupes masqués par défaut', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Chaîne de transmission' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
+    await expect(page.locator('#tr-legend')).toBeHidden();
+    // L'œil est centré dans son bouton, dans les deux états.
+    const centre = async () => page.evaluate(() => {
+        const b = document.getElementById('tr-eye-btn').getBoundingClientRect();
+        const s = document.querySelector('#tr-eye-btn svg').getBoundingClientRect();
+        return Math.hypot(s.left + s.width / 2 - (b.left + b.width / 2), s.top + s.height / 2 - (b.top + b.height / 2));
+    });
+    expect(await centre()).toBeLessThan(1);
+    const ratio = async () => (await page.locator('#tr-view').boundingBox()).height / 844;
+    expect(await ratio()).toBeGreaterThan(0.72);
+    await page.locator('#tr-eye-btn').click();
+    await expect(page.locator('#tr-legend')).toBeVisible();
+    expect(await centre()).toBeLessThan(1);
+    expect(await ratio()).toBeGreaterThan(0.62);
+    // Barre de recherche juste sous les boutons ronds : pas d'espace vide entre les deux.
+    const gap = await page.evaluate(() => document.getElementById('tr-search').getBoundingClientRect().top - document.getElementById('tr-help-btn').getBoundingClientRect().bottom);
+    expect(gap).toBeLessThan(24);
+    // Une fiche ouverte réserve sa place en bas : la carte se réduit au-dessus d'elle, elle n'est pas recouverte.
+    await page.locator('#tr-eye-btn').click();
+    await page.locator('#tr-search').fill('akiva');
+    await page.locator('#tr-results .gen-result').first().click();
+    await expect(page.locator('#tr-info')).toBeVisible();
+    const bords = await page.evaluate(() => [document.getElementById('tr-view').getBoundingClientRect().bottom, document.getElementById('tr-info').getBoundingClientRect().top]);
+    expect(bords[0]).toBeLessThanOrEqual(bords[1] + 1);
+    expect(await ratio()).toBeGreaterThan(0.45);
+    await page.locator('#tr-info .tr-info-close').click();
+    await expect(page.locator('#tr-info')).toBeHidden();
+});
+
+test('statuts et unions : le catalogue, puis le triangle père · mère · enfant, avec raisons et sources', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Statuts et unions');
+    expect(await visibleScreen(page)).toBe('screen-tool-statuts');
+    expect(await page.locator('#screen-tool-statuts').innerText()).not.toContain('tools.');
+    await expect(page.locator('#tool-statuts-tabs button')).toHaveText(['Catalogue', 'Le triangle']);
+
+    // Le catalogue : 18 fiches, en cinq familles ; les statuts hors calculateur le disent.
+    await expect(page.locator('#screen-tool-statuts .sta-card')).toHaveCount(18);
+    await expect(page.locator('#screen-tool-statuts .sta-group')).toHaveCount(5);
+    await expect(page.locator('#screen-tool-statuts .sta-card[data-status="ammoni"]')).toContainText('Sennachérib');
+    await expect(page.locator('#screen-tool-statuts .sta-card[data-status="ammoni"]')).toContainText('Pas dans le triangle');
+    await expect(page.locator('#screen-tool-statuts .sta-card[data-status="ammoni"] .sta-try-btn')).toHaveCount(0);
+
+    // « Essayer comme père » ouvre le triangle avec ce père déjà choisi.
+    await page.locator('#screen-tool-statuts .sta-card[data-status="cohen"] .sta-try-btn[data-role="father"]').click();
+    await expect(page.locator('#tool-statuts-tab-triangle')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#sta-father')).toHaveValue('cohen');
+    await expect(page.locator('#sta-verdict')).toContainText('Choisissez un père et une mère');
+
+    // Cohen + divorcée : interdit par la Torah, l'enfant est 'halal, avec la source.
+    await page.locator('#sta-mother').selectOption('gerushah');
+    await expect(page.locator('#sta-verdict')).toContainText('Union interdite par la Torah');
+    await expect(page.locator('#sta-verdict')).toContainText('ils prennent effet');
+    await expect(page.locator('#sta-child .sta-child-name')).toHaveText("'Halal / 'Halala");
+    await expect(page.locator('#sta-why')).toContainText('Issouré Biah 17:1');
+    await expect(page.locator('#sta-father')).toBeVisible();
+    await expect(page.locator('#sta-he-father')).toHaveText('כהן');
+
+    // Cohen + veuve : permis, l'enfant est cohen.
+    await page.locator('#sta-mother').selectOption('almanah');
+    await expect(page.locator('#sta-verdict')).toContainText('Union permise');
+    await expect(page.locator('#sta-child .sta-child-name')).toHaveText('Cohen / Bat cohen');
+
+    // Un non-Juif et une Juive : pas de kidouchin, l'enfant suit sa mère ; la note sur la zona.
+    await page.locator('#sta-father').selectOption('nochri');
+    await page.locator('#sta-mother').selectOption('israel');
+    await expect(page.locator('#sta-verdict')).toContainText('sans effet');
+    await expect(page.locator('#sta-child .sta-child-name')).toHaveText('Israël / Bat Israël');
+    await expect(page.locator('#sta-why .sta-notes')).toContainText('zona');
+
+    // Deux personnes hors du peuple juif : hors du champ, sans enfant.
+    await page.locator('#sta-mother').selectOption('nochri');
+    await expect(page.locator('#sta-verdict')).toContainText('Hors du champ');
+    await expect(page.locator('#sta-child .sta-child-name')).toHaveText('—');
+
+    // Effacer remet tout à zéro.
+    await page.locator('#sta-reset').click();
+    await expect(page.locator('#sta-father')).toHaveValue('');
+    await expect(page.locator('#sta-mother')).toHaveValue('');
+
+    // Pas de défilement horizontal sur un téléphone ; retour à l'Atelier.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+    await page.locator('#screen-tool-statuts .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
 });

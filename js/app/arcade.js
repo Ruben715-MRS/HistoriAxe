@@ -16,6 +16,9 @@ const ARCADE_MAX_BOARD = 360;
 let arcadePoolCache = null; // { bdd, size, pool }
 // Les mini-jeux sur des axes choisis (depuis l'écran des axes d'un thème) : { key, label, axes, pool }, ou null pour la salle entière.
 let arcadeScope = null;
+// Le mode « Jeux religieux » (bouton « Réviser » du profil Religieux) : seule la section religieuse reste, avec la roue des fêtes en tête.
+let arcadeFocus = false;
+let arcadeFocusRecord = null;
 const ARCADE_SCOPE_KEY = 'historiaxe_arcade_scope_v1';   // les records de chaque sélection d'axes : { [scopeKey]: best }
 // Les jeux qui tirent leur vivier (les autres ne dépendent pas des événements choisis, et restent à la salle entière).
 const ARCADE_POOL_GAMES = ['snake', 'tetris', 'pacman', 'invaders', 'breakout', 'flappy', 'race', 'memory', 'hangman'];
@@ -175,8 +178,42 @@ function arcadeBindSwipe(el, onDir) {
 // --- La salle de jeux : le menu ----------------------------------------------------------------------
 // L'écran garde son ancien identifiant (`screen-arcade`). Trois sections — mini-jeux, arcade, réflexion — et, sur
 // chaque carte, ce que le joueur y a fait : meilleur score, étoiles, calendriers terminés.
-function openArcade() {
+// `from` : l'écran à retrouver au retour (l'accueil par défaut, l'Atelier depuis ses jeux).
+let arcadeReturnScreen = 'screen-categories';
+
+// Le bouton « Réviser » du profil Religieux : la Salle de jeux, réduite à « Jeux religieux » et à la roue des fêtes en tête.
+function openReligiousGames(from) {
     arcadeScope = null;
+    arcadeFocus = true;
+    arcadeReturnScreen = from || 'screen-categories';
+    showScreen('screen-arcade', 'forward');
+    arcadeFocusEnter();
+    renderGamesHub();
+}
+
+// La roue des fêtes (carte de la section « Mini-jeux ») passe en tête de « Jeux religieux » ; sa place d'origine est gardée pour la restaurer.
+function arcadeFocusEnter() {
+    if (arcadeFocusRecord) return;
+    const wheel = document.querySelector('#screen-arcade .arcade-card[onclick="openWheel(\'screen-arcade\')"]');
+    const menu = document.querySelector('#screen-arcade .games-section[aria-labelledby="games-h-religious"] .arcade-menu');
+    if (!wheel || !menu) return;
+    arcadeFocusRecord = { node: wheel, parent: wheel.parentNode, next: wheel.nextSibling };
+    menu.insertBefore(wheel, menu.firstChild);
+}
+
+// Quitter le mode : la roue retrouve sa place, et la Salle de jeux entière reprend.
+function arcadeFocusLeave() {
+    arcadeFocus = false;
+    if (!arcadeFocusRecord) return;
+    const r = arcadeFocusRecord;
+    arcadeFocusRecord = null;
+    r.parent.insertBefore(r.node, r.next && r.next.parentNode === r.parent ? r.next : null);
+}
+
+function openArcade(from) {
+    arcadeFocusLeave();
+    arcadeScope = null;
+    arcadeReturnScreen = from || 'screen-categories';
     showScreen('screen-arcade', 'forward');
     renderGamesHub();
 }
@@ -227,11 +264,17 @@ function renderGamesScope() {
     document.querySelectorAll('#screen-arcade .games-section').forEach(section => {
         section.classList.toggle('hidden', !section.querySelector('.arcade-card:not(.hidden)'));
     });
+    // Mode « Jeux religieux » : seule cette section reste visible.
+    if (arcadeFocus) {
+        document.querySelectorAll('#screen-arcade .games-section').forEach(section => {
+            section.classList.toggle('hidden', section.getAttribute('aria-labelledby') !== 'games-h-religious');
+        });
+    }
 }
 
 function renderGamesHub() {
     const best = arcadeBest();
-    ['snake', 'tetris', 'pacman', 'invaders', 'memory', 'who', 'cause', 'scene', 'breakout', 'flappy', 'race', 'hangman', 'roman'].forEach(game => {
+    ['snake', 'tetris', 'pacman', 'invaders', 'memory', 'who', 'cause', 'scene', 'breakout', 'flappy', 'race', 'hangman', 'roman', 'lexicon', 'gemara', 'transmission'].forEach(game => {
         document.getElementById('arcade-best-' + game).textContent = best[game] > 0
             ? t('arcade.best', { score: best[game] }) : t('arcade.no_best');
     });
@@ -239,10 +282,8 @@ function renderGamesHub() {
     const done = Object.keys(wheelProgress()).length;
     document.getElementById('arcade-best-wheel').textContent = done > 0
         ? t('arcade.wheel_progress', { done, total: CalendarWheel.CALENDARS.length }) : t('arcade.no_best');
-    // L'Avent : les cases ouvertes cette année (le calendrier se joue une fois par case, pas pour un score).
-    const advent = MiniGamesCore.adventCounts(adventProgress(), adventYear());
-    document.getElementById('arcade-best-advent').textContent = advent.opened > 0
-        ? t('arcade.advent_progress', { opened: advent.opened, total: MiniGamesCore.ADVENT_DAYS, right: advent.right }) : t('arcade.no_best');
+    // Quiz des fêtes : les deux jeux (Avent, Halloween) se jouent un jour précis ; la carte dit si l'un d'eux est ouvert aujourd'hui.
+    fetesRenderEntry();
     const eras = erasProgress();
     document.getElementById('arcade-best-eras').textContent = eras
         ? t('arcade.stars_best', { stars: '★'.repeat(eras.stars) + '☆'.repeat(EraConverter.MAX_STARS - eras.stars) }) : t('arcade.no_best');
@@ -252,6 +293,7 @@ function renderGamesHub() {
 function gamesBackTo(screenId) {
     showScreen(screenId, 'back');
     if (screenId === 'screen-arcade') renderGamesHub();
+    else if (screenId === 'screen-fetes') renderFetes();
     else if (screenId === 'screen-path' && typeof renderPath === 'function') renderPath();
 }
 
@@ -261,7 +303,7 @@ function arcadeBack() {
         showScreen('screen-axes', 'back');
         return;
     }
-    showScreen('screen-categories', 'back');
+    showScreen(arcadeReturnScreen, 'back');
 }
 
 // « Mini-jeux » sur l'écran des axes : la salle s'ouvre sur les seuls événements des axes cochés, tous, incontournables ou non.

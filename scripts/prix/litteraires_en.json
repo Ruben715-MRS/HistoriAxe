@@ -1,0 +1,363 @@
+{
+  "theme": {
+    "id": "thm_litteraires_en",
+    "nom": "Prix littéraires anglophones",
+    "difficulte": "Tous niveaux"
+  },
+  "axes": [
+    "Booker Prize",
+    "Prix Pulitzer de la fiction",
+    "Autres prix anglophones"
+  ],
+  "essentiel": [
+    "plit_28",
+    "plit_30",
+    "plit_34",
+    "plit_36",
+    "plit_40",
+    "plit_44",
+    "plit_73",
+    "plit_75",
+    "plit_79",
+    "plit_80",
+    "plit_81"
+  ],
+  "events": [
+    {
+      "id": "plit_40",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 1918,
+      "titre": "Premier Pulitzer du roman",
+      "wp": "Prix Pulitzer du roman",
+      "description": "Le prix Pulitzer du roman est décerné pour la première fois à Ernest Poole pour His Family, histoire d'un père new-yorkais et de ses filles. Créé par le legs du journaliste Joseph Pulitzer, il récompense des œuvres traitant de préférence de la vie américaine. Le prix Pulitzer est remis par l'université Columbia."
+    },
+    {
+      "id": "plit_73",
+      "axe": "Autres prix anglophones",
+      "date": 1919,
+      "titre": "Naissance du James Tait Black",
+      "wp": "James Tait Black Memorial Prize",
+      "description": "L'université d'Édimbourg décerne pour la première fois le James Tait Black Memorial Prize, fondé par la veuve d'un éditeur. Ce prix, qui couronne un roman et une biographie, est l'un des plus anciens prix littéraires britanniques et reste choisi par des universitaires."
+    },
+    {
+      "id": "plit_41",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 1921,
+      "titre": "Edith Wharton, première lauréate",
+      "wp": "Edith Wharton",
+      "description": "Edith Wharton reçoit le Pulitzer pour Le Temps de l'innocence, chronique de la haute société new-yorkaise des années 1870 prise dans ses convenances. Elle est la première femme à obtenir le prix du roman. Le roman est adapté au cinéma par Martin Scorsese en 1993."
+    },
+    {
+      "id": "plit_74",
+      "axe": "Autres prix anglophones",
+      "date": 1936,
+      "titre": "Les prix du Gouverneur général",
+      "wp": "Prix du Gouverneur général",
+      "description": "Au Canada, l'Association des écrivains canadiens lance les prix du Gouverneur général. Ils couronnent aujourd'hui des œuvres de langue anglaise et de langue française, et reflètent la dualité du pays plutôt qu'un seul espace linguistique."
+    },
+    {
+      "id": "plit_42",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 1937,
+      "titre": "Autant en emporte le vent, un Pulitzer",
+      "wp": "Autant en emporte le vent (roman)",
+      "description": "Margaret Mitchell reçoit le Pulitzer du roman pour Autant en emporte le vent, saga d'une planteuse de Géorgie pendant et après la guerre de Sécession. Le livre, vendu à des dizaines de millions d'exemplaires, nourrit un film mythique mais aussi des critiques sur sa vision de l'esclavage. Le film tiré du roman, sorti en 1939, remporte huit Oscars."
+    },
+    {
+      "id": "plit_43",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 1940,
+      "titre": "Steinbeck, Les Raisins de la colère",
+      "wp": "Les Raisins de la colère",
+      "description": "John Steinbeck reçoit le Pulitzer pour Les Raisins de la colère, roman sur une famille de paysans de l'Oklahoma chassée par la sécheresse et la crise vers la Californie. Il devient le grand livre de la Grande Dépression, et Steinbeck recevra le prix Nobel en 1962. Le roman est adapté au cinéma par John Ford en 1940."
+    },
+    {
+      "id": "plit_44",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 1948,
+      "titre": "Le prix devient celui de la fiction",
+      "wp": "Prix Pulitzer de la fiction",
+      "description": "Le prix du roman est remplacé par celui de la fiction, ouvert aux nouvelles et aux recueils. Son premier lauréat est James Michener pour Tales of the South Pacific, recueil de récits de soldats américains qui inspirera la comédie musicale South Pacific. Michener publiera ensuite d'autres succès comme Hawaï."
+    },
+    {
+      "id": "plit_75",
+      "axe": "Autres prix anglophones",
+      "date": 1950,
+      "titre": "Algren, premier National Book Award",
+      "wp": "National Book Awards",
+      "description": "Nelson Algren reçoit le premier National Book Award du roman pour L'Homme au bras d'or, histoire d'un joueur de cartes morphinomane à Chicago. Remis par l'industrie du livre américaine, le prix devient l'un des principaux rivaux du Pulitzer."
+    },
+    {
+      "id": "plit_45",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 1953,
+      "titre": "Hemingway, Le Vieil Homme et la Mer",
+      "wp": "Le Vieil Homme et la Mer",
+      "description": "Ernest Hemingway reçoit le Pulitzer pour Le Vieil Homme et la Mer, histoire d'un pêcheur cubain qui lutte trois jours contre un espadon géant. Ce court roman relance sa carrière et pèsera dans son prix Nobel de littérature de 1954. Le livre est d'abord publié en 1952 dans le magazine Life."
+    },
+    {
+      "id": "plit_76",
+      "axe": "Autres prix anglophones",
+      "date": 1957,
+      "titre": "Patrick White, premier Miles Franklin",
+      "wp": "Prix Miles Franklin",
+      "description": "Patrick White reçoit le premier prix Miles Franklin pour Voss, roman d'une expédition australienne au XIXe siècle. Le prix a été légué par une écrivaine pour récompenser un roman sur la vie australienne, et White obtient le Nobel en 1973."
+    },
+    {
+      "id": "plit_46",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 1961,
+      "titre": "Harper Lee, Ne tirez pas sur l'oiseau moqueur",
+      "wp": "Ne tirez pas sur l'oiseau moqueur",
+      "description": "Harper Lee reçoit le Pulitzer pour Ne tirez pas sur l'oiseau moqueur, roman raconté par une fillette dont le père avocat défend un Noir injustement accusé en Alabama. Il devient un classique de la lutte contre le racisme, étudié dans les écoles américaines. Le roman est adapté au cinéma avec Gregory Peck en 1962."
+    },
+    {
+      "id": "plit_23",
+      "axe": "Booker Prize",
+      "date": 1969,
+      "titre": "Naissance du Booker Prize",
+      "wp": "Prix Booker",
+      "description": "Le groupe Booker McConnell crée un prix pour le meilleur roman écrit en anglais par un auteur du Commonwealth ou d'Irlande. Le premier lauréat est P. H. Newby pour Something to Answer For, et la récompense devient vite la plus médiatisée du monde anglophone."
+    },
+    {
+      "id": "plit_24",
+      "axe": "Booker Prize",
+      "date": 1971,
+      "titre": "V. S. Naipaul, In a Free State",
+      "wp": "V. S. Naipaul",
+      "description": "V. S. Naipaul, écrivain d'origine indienne né à Trinidad, reçoit le Booker Prize pour In a Free State, recueil de récits sur l'exil et les nouveaux États africains. Il recevra le prix Nobel de littérature en 2001."
+    },
+    {
+      "id": "plit_77",
+      "axe": "Autres prix anglophones",
+      "date": 1971,
+      "titre": "Naissance du prix Whitbread",
+      "wp": "Prix Costa",
+      "description": "Le brasseur Whitbread lance un prix littéraire pour les auteurs du Royaume-Uni et d'Irlande, avec plusieurs catégories : roman, premier roman, biographie, poésie. Rebaptisé Costa en 2006, il deviendra l'un des grands rendez-vous de la fin d'année."
+    },
+    {
+      "id": "plit_47",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 1974,
+      "titre": "Pas de Pulitzer de la fiction",
+      "wp": "Prix Pulitzer de la fiction",
+      "description": "Le jury de la fiction choisit à l'unanimité L'Arc-en-ciel de la gravité, de Thomas Pynchon, mais le comité du prix refuse de l'entériner en le jugeant illisible et obscène. Aucun prix n'est décerné cette année-là, un cas rare. Pynchon est devenu l'un des auteurs américains les plus étudiés."
+    },
+    {
+      "id": "plit_25",
+      "axe": "Booker Prize",
+      "date": 1981,
+      "titre": "Salman Rushdie, Les Enfants de minuit",
+      "wp": "Les Enfants de minuit",
+      "description": "Salman Rushdie reçoit le Booker Prize pour Les Enfants de minuit, roman de l'Inde indépendante où les enfants nés à minuit le 15 août 1947 ont des pouvoirs magiques. Il sera deux fois élu meilleur lauréat du prix, en 1993 et 2008. Le roman est adapté au cinéma en 2012."
+    },
+    {
+      "id": "plit_78",
+      "axe": "Autres prix anglophones",
+      "date": 1981,
+      "titre": "Naissance du prix PEN/Faulkner",
+      "wp": "Prix PEN/Faulkner",
+      "description": "Des écrivains américains fondent le prix PEN/Faulkner, remis par des auteurs et non par des éditeurs. Il porte le nom de William Faulkner, qui avait consacré l'argent de son prix Nobel à soutenir de jeunes romanciers."
+    },
+    {
+      "id": "plit_26",
+      "axe": "Booker Prize",
+      "date": 1982,
+      "titre": "Thomas Keneally, La Liste de Schindler",
+      "wp": "La Liste de Schindler (roman)",
+      "description": "Thomas Keneally reçoit le Booker Prize pour La Liste de Schindler, roman fondé sur le récit de rescapés de Cracovie sur l'industriel qui a sauvé plus de mille Juifs. Steven Spielberg l'adaptera au cinéma, avec sept Oscars à la clé. Le livre est publié sous le titre Schindler's Ark au Royaume-Uni."
+    },
+    {
+      "id": "plit_27",
+      "axe": "Booker Prize",
+      "date": 1985,
+      "titre": "Keri Hulme, première lauréate néo-zélandaise",
+      "wp": "Keri Hulme",
+      "description": "Keri Hulme reçoit le Booker Prize pour Les Os du peuple, roman sur une artiste solitaire, un enfant muet et un pêcheur maori, dans la Nouvelle-Zélande rurale. Elle est la première Néo-Zélandaise à l'obtenir, avec un livre refusé par plusieurs éditeurs. Keri Hulme est aussi poète."
+    },
+    {
+      "id": "plit_48",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 1988,
+      "titre": "Toni Morrison, Beloved",
+      "wp": "Beloved (roman)",
+      "description": "Toni Morrison reçoit le Pulitzer pour Beloved, roman sur une ancienne esclave hantée par la fille qu'elle a tuée pour lui épargner la servitude. Cette récompense, qui suit une vive controverse sur son absence d'une autre distinction, précède le Nobel de 1993. Beloved est adapté au cinéma avec Oprah Winfrey en 1998."
+    },
+    {
+      "id": "plit_28",
+      "axe": "Booker Prize",
+      "date": 1989,
+      "titre": "Kazuo Ishiguro, Les Vestiges du jour",
+      "wp": "Les Vestiges du jour (roman)",
+      "description": "Kazuo Ishiguro reçoit le Booker Prize pour Les Vestiges du jour, histoire d'un majordome anglais qui a sacrifié sa vie intérieure à son service. Le roman, adapté au cinéma avec Anthony Hopkins, vaudra à son auteur le prix Nobel de littérature en 2017. Le film date de 1993."
+    },
+    {
+      "id": "plit_29",
+      "axe": "Booker Prize",
+      "date": 1992,
+      "titre": "Ondaatje et Unsworth, un ex æquo",
+      "wp": "Michael Ondaatje",
+      "description": "Le jury hésite entre Michael Ondaatje, pour Le Patient anglais, et Barry Unsworth, pour Sacred Hunger, et décide de les récompenser tous deux, en dépit du règlement. Le roman d'Ondaatje deviendra un film couronné de neuf Oscars. C'était alors le deuxième ex æquo de l'histoire du prix."
+    },
+    {
+      "id": "plit_79",
+      "axe": "Autres prix anglophones",
+      "date": 1994,
+      "titre": "Naissance du prix Giller",
+      "wp": "Prix Giller",
+      "description": "Le prix Giller est créé à Toronto par un homme d'affaires, en mémoire de sa femme, une journaliste littéraire. Il couronne un roman ou un recueil de nouvelles canadiens, et le premier lauréat est M. G. Vassanji, d'origine indienne."
+    },
+    {
+      "id": "plit_80",
+      "axe": "Autres prix anglophones",
+      "date": 1996,
+      "titre": "Naissance du Women's Prize",
+      "wp": "Women's Prize for Fiction",
+      "description": "Après une sélection du Booker sans aucune femme, un groupe d'éditrices et d'écrivaines crée le prix Orange, aujourd'hui Women's Prize for Fiction. Le premier lauréat est Helen Dunmore, pour A Spell of Winter ; le prix réserve la compétition aux seules autrices."
+    },
+    {
+      "id": "plit_30",
+      "axe": "Booker Prize",
+      "date": 1997,
+      "titre": "Arundhati Roy, Le Dieu des Petits Riens",
+      "wp": "Le Dieu des Petits Riens",
+      "description": "Arundhati Roy reçoit le Booker Prize pour Le Dieu des Petits Riens, histoire de jumeaux dans le Kerala et d'un amour interdit entre castes. Premier roman de l'auteure, il connaît un succès mondial, et elle consacrera ensuite sa plume au militantisme. Le livre se déroule au Kerala dans les années 1960."
+    },
+    {
+      "id": "plit_31",
+      "axe": "Booker Prize",
+      "date": 2000,
+      "titre": "Margaret Atwood, Le Tueur aveugle",
+      "wp": "Le Tueur aveugle",
+      "description": "Margaret Atwood reçoit le Booker Prize pour Le Tueur aveugle, roman à tiroirs mêlant mémoires d'une vieille dame, science-fiction et fait divers. L'auteure canadienne était déjà célèbre pour La Servante écarlate, et elle sera de nouveau couronnée en 2019. Atwood est née à Ottawa."
+    },
+    {
+      "id": "plit_49",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 2001,
+      "titre": "Michael Chabon, Les Extraordinaires Aventures de Kavalier & Clay",
+      "wp": "Les Extraordinaires Aventures de Kavalier & Clay",
+      "description": "Michael Chabon reçoit le Pulitzer pour Les Extraordinaires Aventures de Kavalier & Clay, roman sur deux cousins qui inventent un super-héros dans le New York des années 1940. Il consacre le monde de la bande dessinée comme matière littéraire. Michael Chabon est né à Washington."
+    },
+    {
+      "id": "plit_32",
+      "axe": "Booker Prize",
+      "date": 2002,
+      "titre": "Yann Martel, L'Histoire de Pi",
+      "wp": "L'Histoire de Pi",
+      "description": "Yann Martel reçoit le Booker Prize pour L'Histoire de Pi, roman d'un adolescent indien naufragé sur une barque avec un tigre. Le livre, que l'on croyait inadaptable, deviendra un film d'Ang Lee couronné de quatre Oscars. Le film d'Ang Lee sort en 2012."
+    },
+    {
+      "id": "plit_50",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 2003,
+      "titre": "Jeffrey Eugenides, Middlesex",
+      "wp": "Middlesex (roman)",
+      "description": "Jeffrey Eugenides reçoit le Pulitzer pour Middlesex, saga d'une famille grecque émigrée à Detroit dont la narratrice est intersexuée. Il mêle histoire de l'immigration et récit d'une identité de genre, ce qui en fait un grand roman américain contemporain. Eugenides est d'origine grecque par son père."
+    },
+    {
+      "id": "plit_81",
+      "axe": "Autres prix anglophones",
+      "date": 2005,
+      "titre": "Kadare, premier Booker international",
+      "wp": "Prix international Booker",
+      "description": "Le Man Booker International Prize récompense pour la première fois un auteur pour l'ensemble de son œuvre : l'Albanais Ismaïl Kadaré. Le prix existe aujourd'hui sous la forme d'un prix annuel qui couronne un roman traduit en anglais."
+    },
+    {
+      "id": "plit_51",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 2007,
+      "titre": "Cormac McCarthy, La Route",
+      "wp": "La Route (roman)",
+      "description": "Cormac McCarthy reçoit le Pulitzer pour La Route, récit d'un père et de son fils qui marchent vers la mer dans un monde dévasté par une catastrophe inconnue. Ce roman sombre sur la transmission et la survie devient un modèle de la littérature post-apocalyptique. Le roman est adapté au cinéma en 2009."
+    },
+    {
+      "id": "plit_33",
+      "axe": "Booker Prize",
+      "date": 2013,
+      "titre": "Eleanor Catton, plus jeune lauréate",
+      "wp": "Eleanor Catton",
+      "description": "Eleanor Catton reçoit à 28 ans le Booker Prize pour The Luminaries, roman policier du XIXe siècle de plus de huit cents pages, situé sur la côte ouest de la Nouvelle-Zélande. Elle est la plus jeune lauréate de l'histoire du prix. Catton est née au Canada et a grandi en Nouvelle-Zélande."
+    },
+    {
+      "id": "plit_34",
+      "axe": "Booker Prize",
+      "date": 2016,
+      "titre": "Paul Beatty, premier lauréat américain",
+      "wp": "Paul Beatty",
+      "description": "Paul Beatty reçoit le Booker Prize pour The Sellout, satire d'un Afro-Américain qui rétablit l'esclavage et la ségrégation dans sa banlieue de Los Angeles. Il est le premier Américain à l'obtenir, depuis l'ouverture du prix aux auteurs de toute nationalité, en 2014. Beatty est aussi poète."
+    },
+    {
+      "id": "plit_52",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 2017,
+      "titre": "Colson Whitehead, Underground Railroad",
+      "wp": "Underground Railroad (roman)",
+      "description": "Colson Whitehead reçoit le Pulitzer pour Underground Railroad, roman qui transforme en véritable réseau ferroviaire la filière d'évasion des esclaves vers le Nord. Il l'obtiendra de nouveau en 2020 pour Nickel Boys, devenant l'un des rares auteurs à l'avoir reçu deux fois. Whitehead est né à New York."
+    },
+    {
+      "id": "plit_35",
+      "axe": "Booker Prize",
+      "date": 2019,
+      "titre": "Atwood et Evaristo, un ex æquo",
+      "wp": "Bernardine Evaristo",
+      "description": "Le jury décerne le prix à Margaret Atwood, pour Les Testaments, suite de La Servante écarlate, et à Bernardine Evaristo, pour Girl, Woman, Other, roman choral de douze femmes noires britanniques. Evaristo est la première femme noire à l'obtenir. Atwood devient à 79 ans la plus âgée lauréate."
+    },
+    {
+      "id": "plit_36",
+      "axe": "Booker Prize",
+      "date": 2020,
+      "titre": "Douglas Stuart, Shuggie Bain",
+      "wp": "Douglas Stuart",
+      "description": "Douglas Stuart reçoit le Booker Prize pour son premier roman, Shuggie Bain, sur un garçon et sa mère alcoolique dans la Glasgow des années 1980. L'auteur, ancien créateur de mode, avait écrit le livre pendant dix ans en marge de son métier. Le roman est en partie autobiographique."
+    },
+    {
+      "id": "plit_37",
+      "axe": "Booker Prize",
+      "date": 2022,
+      "titre": "Shehan Karunatilaka, Les Sept Lunes de Maali Almeida",
+      "wp": "Shehan Karunatilaka",
+      "description": "Shehan Karunatilaka reçoit le Booker Prize pour The Seven Moons of Maali Almeida, enquête fantastique d'un photographe assassiné pendant la guerre civile sri-lankaise. Il est le deuxième écrivain sri-lankais à l'obtenir, après Michael Ondaatje. Karunatilaka est né à Galle."
+    },
+    {
+      "id": "plit_53",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 2023,
+      "titre": "Diaz et Kingsolver, un ex æquo",
+      "wp": "Barbara Kingsolver",
+      "description": "Le jury décerne le Pulitzer de la fiction à Hernan Diaz, pour Trust, roman sur un couple de la haute finance new-yorkaise, et à Barbara Kingsolver, pour Demon Copperhead, relecture de David Copperfield dans les Appalaches. Un ex æquo reste très rare dans cette catégorie. Hernan Diaz est né en Argentine et a grandi en Suède."
+    },
+    {
+      "id": "plit_38",
+      "axe": "Booker Prize",
+      "date": 2024,
+      "titre": "Samantha Harvey, Orbital",
+      "wp": "Samantha Harvey",
+      "description": "Samantha Harvey reçoit le Booker Prize pour Orbital, roman court sur une journée de six astronautes dans la Station spatiale internationale, qui font seize fois le tour de la Terre. Le livre mêle contemplation et réflexion sur le sort de la planète. Le roman est écrit dans une prose lyrique."
+    },
+    {
+      "id": "plit_39",
+      "axe": "Booker Prize",
+      "date": 2025,
+      "titre": "David Szalay, Flesh",
+      "wp": "David Szalay",
+      "description": "David Szalay reçoit le Booker Prize pour Flesh, roman sobre sur un Hongrois taciturne dont le destin le mène de l'adolescence à la haute société londonienne. Écrivain d'origine hongroise installé à Vienne, il est salué pour une prose dépouillée, presque sans émotion apparente. Szalay est né à Montréal."
+    },
+    {
+      "id": "plit_54",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 2025,
+      "titre": "Percival Everett, James",
+      "wp": "Percival Everett",
+      "description": "Percival Everett reçoit le Pulitzer pour James, qui reprend Les Aventures de Huckleberry Finn du point de vue de l'esclave Jim, qui parle en secret un anglais soigné. Le roman a déjà reçu le National Book Award et vaut à son auteur une reconnaissance mondiale. Everett est aussi professeur d'université en Californie."
+    },
+    {
+      "id": "plit_62",
+      "axe": "Prix Pulitzer de la fiction",
+      "date": 2026,
+      "titre": "Daniel Kraus, Pulitzer pour Angel Down",
+      "wp": "Prix Pulitzer de la fiction",
+      "description": "Daniel Kraus reçoit le prix Pulitzer de la fiction pour « Angel Down », un roman sur la Première Guerre mondiale qui mêle allégorie, réalisme magique et science-fiction. Le jury y voit une prouesse stylistique, écrite en une seule phrase sur environ trois cents pages. Katie Kitamura et Torrey Peters figuraient parmi les finalistes."
+    }
+  ]
+}

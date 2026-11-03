@@ -86,9 +86,9 @@ function renderCommandments() {
     // Les éléments, par groupe. Les numéros courent d'un groupe à l'autre.
     let number = 0;
     set.groups.forEach(group => {
-        if (set.restartPerGroup) number = 0; // chaque thème recommence à 1
+        if (set.restartPerGroup && !group.continues) number = 0; // chaque thème recommence à 1, sauf la suite d'un thème
         const section = document.createElement('section');
-        section.className = 'cmd-group';
+        section.className = group.continues ? 'cmd-group cmd-group-complement' : 'cmd-group';
         section.id = 'cmd-group-' + set.id + '-' + group.id;
         if (set.groups.length > 1) {
             const gh = document.createElement('h4');
@@ -109,7 +109,7 @@ function renderCommandments() {
         list.start = number + 1;
         group.items.forEach(itemId => {
             number++;
-            list.appendChild(commandmentItem(set.id, itemId, hebrew));
+            list.appendChild(commandmentItem(set.id, itemId, hebrew, !group.hideRefs));
         });
         section.appendChild(list);
         body.appendChild(section);
@@ -311,7 +311,7 @@ function sectionThemeMenu(set) {
     placeholder.value = '';
     placeholder.textContent = cmdText('cmd_mitzvot_theme_placeholder');
     select.appendChild(placeholder);
-    set.groups.forEach(group => {
+    set.groups.filter(group => group.menu !== false).forEach(group => {
         const option = document.createElement('option');
         option.value = 'cmd-group-' + set.id + '-' + group.id;
         option.textContent = cmdText('cmd_' + set.id + '_group_' + group.id);
@@ -328,7 +328,7 @@ function sectionThemeMenu(set) {
     return select;
 }
 
-function commandmentItem(setId, itemId, hebrew) {
+function commandmentItem(setId, itemId, hebrew, showRef = true) {
     const key = field => CommandmentsCore.itemKey(setId, itemId, field);
     const li = document.createElement('li');
     li.className = 'cmd-item';
@@ -357,7 +357,7 @@ function commandmentItem(setId, itemId, hebrew) {
     text.textContent = cmdText(key('text'));
     li.appendChild(text);
 
-    const ref = cmdText(key('ref'));
+    const ref = showRef && cmdText(key('ref'));
     if (ref) {
         const r = document.createElement('p');
         r.className = 'cmd-ref';

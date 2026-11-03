@@ -17,7 +17,11 @@ test('chefs d’État : il y a une vingtaine de pays en plus de la France, et la
     assert.ok(list.length >= 21, 'au moins 21 pays');
     assert.ok(list.some(c => c.key === 'france'));
     const names = list.map(c => c.name);
-    assert.deepStrictEqual(names, names.slice().sort((a, b) => a.localeCompare(b, 'fr')));
+    const parContinent = {};
+    list.forEach(c => { (parContinent[c.continent] = parContinent[c.continent] || []).push(c.name); });
+    Object.values(parContinent).forEach(noms => {
+        assert.deepStrictEqual(noms, noms.slice().sort((a, b) => a.localeCompare(b, 'fr')));
+    });
 });
 
 test('chefs d’État : pour chaque pays, dates cohérentes, dans l’ordre du début du règne', () => {
@@ -211,4 +215,32 @@ test('vice-présidents américains : le sous-texte dit sous quel président chac
     // La recherche par nom de président trouve aussi ses vice-présidents.
     const found = S.search(S.rowsOf('etats_unis', 'vice'), 'Eisenhower').map(it => it.row.name);
     assert.deepStrictEqual(found, ['Richard Nixon']);
+});
+
+test('chefs d’État : les papes légitimes ont chacun un numéro, et le nom de naissance est une chaîne ou absent', () => {
+    const { vatican } = require('../js/stateLeadersData.js');
+    const popes = vatican.rows.filter(r => r[3] === 'Pape');
+    assert.strictEqual(popes.length, 265, '265 papes distincts (Benoît IX compté une fois)');
+    popes.forEach(r => {
+        assert.ok(typeof r[6] === 'string' && r[6].startsWith('n° '), 'numéro dans le sous-titre pour ' + r[2]);
+        assert.ok(r[7] === null || typeof r[7] === 'string', 'nom de naissance : chaîne ou null pour ' + r[2]);
+    });
+    const dernier = popes[popes.length - 1];
+    assert.strictEqual(dernier[2], 'Léon XIV');
+    assert.ok(dernier[6].startsWith('n° 267'), 'Léon XIV est le 267e numéro');
+});
+
+test('chefs d’État : chaque pays a un continent connu, et le menu est groupé par continent dans l’ordre prévu', () => {
+    const list = S.countryList();
+    assert.strictEqual(list.length, 40, '40 pays, France comprise');
+    assert.ok(list.every(c => c.continent !== 'Autres'), 'aucun pays sans continent');
+    const order = [];
+    list.forEach(c => { if (order[order.length - 1] !== c.continent) order.push(c.continent); });
+    assert.deepStrictEqual(order, ['Europe', 'Asie', 'Afrique', 'Amériques', 'Océanie']);
+});
+
+test('chefs d’État : chaque pays a son drapeau (emoji), affiché à côté de son nom', () => {
+    const list = S.countryList();
+    assert.ok(list.every(c => typeof c.flag === 'string' && c.flag.length > 0), 'un drapeau pour chaque pays');
+    assert.strictEqual(list.find(c => c.key === 'japon').flag, '🇯🇵');
 });

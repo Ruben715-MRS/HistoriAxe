@@ -1,0 +1,51 @@
+# Abréviations de la Guémara : la source des données du second onglet du dictionnaire araméen. Une ligne par sigle, séparée par des TABULATIONS (huit champs) :
+#   sigle (avec ״ ou ׳) | développé vocalisé | transcription | traductions (séparées par « ; », la première est la principale) | catégorie | mot lié (consonnes du mot de entries.tsv, sans espace ; facultatif) | remarque (facultatif) | sages désignés (noms français de sages.tsv, séparés par « ; » ; catégorie « sages » seulement)
+# Catégories : question, raisonnement, source, texte, droit, sages. Pour un sigle de sage (catégorie « sages »), le développé, la transcription et les traductions se laissent vides : ils sont tirés des fiches de sages.tsv. Un sigle qui désigne plusieurs sages est « ambigu » : le sens dépend du passage.
+# À relire par une personne compétente.
+מ״ט	מַאי טַעְמָא	maï taʿma	quelle en est la raison ?; pourquoi ?	question	מאיטעמא	On demande à un maître de justifier son avis.	
+ק״ו	קַל וָחוֹמֶר	kal vaḥomer	raisonnement a fortiori; à plus forte raison	raisonnement		Littéralement « léger et lourd » : ce qui vaut dans un cas léger vaut a fortiori dans un cas plus grave. C’est la première des treize règles d’interprétation de Rabbi Ichmaël.	
+ג״ש	גְּזֵרָה שָׁוָה	guezéra chava	analogie verbale; règle d’analogie	raisonnement		Deux versets qui emploient le même mot s’éclairent l’un l’autre : la règle d’un cas s’applique à l’autre.	
+כ״ש	כָּל שֶׁכֵּן	kol chekén	à plus forte raison	raisonnement		Voisin de ק״ו : il conclut d’un cas à un autre, plus fort encore.	
+ה״ה	הוּא הַדִּין	hou hadin	il en va de même; c’est la même règle	raisonnement		Littéralement « c’est le même jugement » : la règle énoncée pour un cas vaut aussi pour un autre.	
+ה״נ	הָכִי נַמִּי	hakhi nami	de même; c’est aussi le cas	raisonnement		Une réponse qui confirme : « en effet, c’est la même chose ici ».	
+ס״ד	סָלְקָא דַּעְתָּךְ	salka daʿtakh	on pourrait penser; il te vient à l’esprit	raisonnement		Littéralement « cela monte à ton esprit ». Introduit une hypothèse, que la suite du passage corrige en général.	
+ה״א	הֲוָה אֲמִינָא	havé aminna	j’aurais pensé	raisonnement		On présente ce qu’on aurait pensé avant d’entendre l’enseignement qui vient.	
+ל״ש	לָא שְׁנָא	la chena	il n’y a pas de différence	raisonnement		Souvent en couple : « לָא שְׁנָא… וְלָא שְׁנָא » (« peu importe que… ou que… »).	
+ה״ק	הָכִי קָאָמַר	hakhi kaamar	voici ce qu’il dit; il veut dire ainsi	raisonnement		Introduit une explication qui précise le sens d’une phrase.	
+אע״פ	אַף עַל פִּי	af ʿal pi	bien que; même si	raisonnement		Une concession : « même si… ».	
+ת״ר	תָּנוּ רַבָּנַן	tanou rabanan	nos maîtres ont enseigné	source	תנורבנן	Introduit une braïta, un enseignement des Tannaïm qui ne figure pas dans la Michna.	
+ש״מ	שְׁמַע מִינַּהּ	chema minah	apprends-en que; on en déduit que	source	שמעמינה	La conclusion qu’on tire d’un passage.	
+ת״ש	תָּא שְׁמַע	ta chema	viens et entends; voici une preuve	source		Introduit une preuve tirée d’un enseignement, pour trancher une question.	
+ת״ק	תַּנָּא קַמָּא	tana kama	le premier Tanna; le premier avis	source		Le maître dont l’avis est cité en premier dans une Michna ou une braïta, avant qu’un autre ne le conteste.	
+מ״ד	מַאן דְּאָמַר	man déamar	celui qui dit; selon l’avis que…	source		Désigne une opinion sans nommer son auteur : « selon celui qui dit que… ».	
+כ״ע	כּוּלֵּי עָלְמָא	koulé ʿalma	tout le monde; tous les maîtres	source	כוליעלמא	Signale l’unanimité : tous sont d’accord, et la divergence porte sur autre chose.	
+ב״ה	בֵּית הִלֵּל	beit hillel	l’école de Hillel	source		Avec ב״ש, les deux grandes écoles de l’époque du Second Temple. La règle suit en général Beit Hillel.	
+ב״ש	בֵּית שַׁמַּאי	beit chamaï	l’école de Chammaï	source		Voir ב״ה.	
+ש״ס	שִׁשָּׁה סְדָרִים	chicha sédarim	les six ordres; le Talmud	texte		Les six ordres de la Michna ; par extension, tout le Talmud.	
+ב״ק	בָּבָא קַמָּא	bava kama	Bava Kama (« la première porte »)	texte		Traité du Talmud sur les dommages.	
+ב״מ	בָּבָא מְצִיעָא	bava métsia	Bava Metsia (« la porte du milieu »)	texte		Traité du Talmud sur les litiges d’argent et d’objets trouvés ou confiés.	
+ב״ב	בָּבָא בַּתְרָא	bava batra	Bava Batra (« la dernière porte »)	texte		Traité du Talmud sur la propriété, les ventes et les successions.	
+ע״ז	עֲבוֹדָה זָרָה	avoda zara	idolâtrie; traité Avoda Zara	texte			
+ר״ה	רֹאשׁ הַשָּׁנָה	roch hachana	Nouvel An; traité Roch Hachana	texte			
+ע״א	עַמּוּד א	ʿamoud alef	recto (première face d’un feuillet)	texte		Dans une référence comme « בבא קמא ב ע״א » : feuillet 2, première face.	
+ע״ב	עַמּוּד ב	ʿamoud bet	verso (seconde face d’un feuillet)	texte		Voir ע״א.	
+ד״ה	דִּבּוּר הַמַּתְחִיל	dibour hamatḥil	début de citation	texte		Les commentaires de Rachi et des Tossafistes ouvrent chaque remarque par les premiers mots du passage commenté.	
+ע״כ	עַד כָּאן	ʿad kan	jusqu’ici	texte		Marque la fin d’une citation.	
+ה״ג	הָכִי גָּרְסִינַן	hakhi garsinan	ainsi nous lisons	texte		Dans un commentaire, l’auteur indique la leçon du texte qu’il retient.	
+ד״א	דָּבָר אַחֵר	davar aḥer	autre explication; autre chose	texte		Introduit une seconde explication.	
+ס״ת	סֵפֶר תּוֹרָה	séfer tora	rouleau de la Torah	texte			
+וכו׳	וְכוּלֵּי	vékoulé	et le reste; et ainsi de suite	texte		On cite le début d’un passage et on abrège la suite.	
+ב״ד	בֵּית דִּין	beit din	tribunal rabbinique; cour de justice	droit			
+מ״ע	מִצְוַת עֲשֵׂה	mitsvat ʿassé	commandement positif	droit		Un « tu feras ». Son contraire : ל״ת.	
+ל״ת	לֹא תַעֲשֶׂה	lo taʿassé	commandement négatif; interdiction	droit		Un « tu ne feras pas ». Son contraire : מ״ע.	
+ר״ע				sages		Dans la Michna et la Guémara, le sigle désigne Rabbi Akiva.	Rabbi Akiva
+ר״מ				sages		Rabbi Meïr : une Michna anonyme exprime en général son avis (Sanhédrin 86a).	Rabbi Meïr
+ר״ל				sages		Dans l’usage moderne, le même sigle veut aussi dire « Rahmana litzlan » (« que le Miséricordieux nous préserve »).	Rech Lakich
+רשב״י				sages		On l’appelle aussi Rachbi.	Rabbi Chimon bar Yohaï
+רשב״ג				sages			Rabban Chimon ben Gamliel
+ריב״ז				sages			Rabban Yohanan ben Zakkaï
+ר״ש				sages		Dans la Michna, « Rabbi Chimon » sans précision désigne en général Rabbi Chimon bar Yohaï.	Rabbi Chimon bar Yohaï
+ר״י				sages		Le sens dépend du passage ; dans la Guémara, il s’agit souvent de Rabbi Yohanan.	Rabbi Yehouda bar Ilaï; Rabbi Yohanan; Rabbi Yehoshua ben Hananya; Rabbi Ichmaël; Rabbi Yossi ben Halafta
+ר״א				sages		Le sens dépend du passage : Rabbi Eliezer dans la Michna, Rabbi Elazar (ben Pedat) souvent dans la Guémara.	Rabbi Eliezer ben Hyrcanus; Rabbi Elazar ben Pedat; Rabbi Elazar ben Azaria; Rabbi Elazar ben Chamoua
+ר״ג				sages		Dans la Michna, « Rabban Gamliel » désigne en général celui de Yavné.	Rabban Gamliel de Yavné; Rabban Gamliel l’Ancien
+ר״ח				sages		Peut aussi vouloir dire « ראש חודש » (le début du mois), selon le passage.	Rabbi Hanina bar Hama; Rabbi Hiyya; Rav Hisda

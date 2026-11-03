@@ -1,0 +1,2003 @@
+# Traductions françaises du dictionnaire hébreu biblique. Une ligne par mot, séparée par des TABULATIONS :
+#   numéro de Strong | traductions (séparées par « ; », la première est la principale) | racine (facultatif : « - » = aucune ; sinon trois lettres) | catégorie (facultatif) | remarque (facultatif ; « ? » seul = traduction à vérifier)
+# Les lignes commençant par # sont des commentaires. Le mot hébreu, la fréquence et la première référence viennent de extract.py.
+H853	[marque du complément d'objet]; même	-	particule	Le mot ne se traduit pas : il annonce que le mot suivant est le complément d'objet direct. Il est le plus fréquent de la Bible.
+H3068	l'Éternel; le Tétragramme	-	nom divin	Le nom de Dieu, composé de quatre lettres. Il ne se prononce pas : on lit à sa place Adonaï, ou HaChem (« le Nom »). Ici, les voyelles notées sont celles de « Adonaï ».
+H5921	sur; au-dessus de; contre; à cause de	-
+H413	vers; à; auprès de	-
+H834	qui; que; ce que; où; parce que	-	pronom relatif
+H3605	tout; chaque; l'ensemble	-
+H559	dire; parler	אמר
+H3808	ne… pas; non	-	adverbe de négation
+H1121	fils; enfant; petit (d'un animal)	בנה	nom m.	On rattache souvent « fils », « maison » (בַּיִת) et « fille » (בַּת) au verbe « bâtir » (בָּנָה) : les enfants bâtissent la maison. Le lien est celui des lexiques classiques ; il reste discuté.
+H3588	que; car; parce que; quand; si	-	conjonction
+H1961	être; devenir; arriver	היה
+H6213	faire; accomplir; agir	עשה
+H430	Dieu; dieux	-	nom m. pl.	Pluriel de forme, mais accordé au singulier quand il désigne le Dieu d'Israël.
+H935	venir; entrer; aller	בוא
+H4428	roi	מלך
+H3478	Israël	-	nom propre (personne)	Le nouveau nom de Jacob, puis celui du peuple et du pays.
+H776	terre; pays; sol	-
+H3117	jour; temps; aujourd'hui (avec l'article)	-
+H376	homme; mari; chacun	-
+H6440	face; visage; devant	פנה	nom m. pl.	Toujours au pluriel : « la face ». Avec une préposition : « devant », « à cause de ».
+H1004	maison; famille; temple	בנה	nom m.	Voir « fils » (בֵּן) : le rattachement à « bâtir » est discuté.
+H5414	donner; mettre; placer	נתן
+H1931	il; elle; ce	-	pronom
+H5971	peuple; gens; parenté	עמם
+H3027	main; pouvoir; côté	-
+H1697	parole; chose; affaire	דבר	nom m.	Le même mot dit « parole » et « chose » : ce que l'on dit est aussi ce qui arrive.
+H7200	voir; regarder; apparaître	ראה
+H5704	jusqu'à; jusqu'à ce que; pour toujours	-
+H4480	de; hors de; depuis; plus que	-
+H1	père; ancêtre	-
+H2088	ce; celui-ci	-	pronom démonstratif
+H8085	entendre; écouter; obéir	שמע	verbe	En hébreu, écouter et obéir sont un seul verbe.
+H1696	parler; dire	דבר
+H859	toi; tu	-	pronom
+H5892	ville	-
+H3427	s'asseoir; habiter; rester	ישב
+H3318	sortir; faire sortir	יצא
+H1732	David	-	nom propre (personne)
+H7725	revenir; retourner; se détourner	שוב
+H518	si; ou; que	-	particule
+H5973	avec; auprès de	-	préposition
+H3212	aller; marcher	הלך	verbe	Les formes de l'inaccompli (« il ira ») se rattachent à ce verbe ; celles de l'accompli viennent de הָלַךְ.
+H259	un; premier; unique	-	adjectif numéral
+H3947	prendre; saisir; recevoir	לקח
+H3045	connaître; savoir	ידע
+H5869	œil; source	-
+H5927	monter; s'élever; offrir (un sacrifice)	עלה
+H854	avec; auprès de	-	préposition
+H8141	année	שנה
+H589	moi; je	-	pronom
+H8034	nom; renom	-
+H7971	envoyer; étendre	שלח
+H2009	voici; voilà	-	interjection
+H4191	mourir; faire mourir	מות
+H8033	là; là-bas	-	adverbe
+H3063	Juda	-	nom propre (personne)
+H398	manger; dévorer	אכל
+H5650	serviteur; esclave	עבד
+H369	il n'y a pas; sans	-	particule de négation
+H802	femme; épouse	-
+H3651	ainsi; juste; vrai	-	adverbe
+H8147	deux	-	numéral
+H1571	aussi; même	-	adverbe
+H4872	Moïse	-	nom propre (personne)
+H5315	âme; vie; personne; gorge	-	nom f.	Le mot n'est pas l'« âme » immortelle des Grecs : il désigne l'être vivant, ou sa vie.
+H4100	quoi ; que ; pourquoi	-	pronom interrogatif
+H3548	prêtre	כהן
+H428	ceux-ci; ces	-	pronom démonstratif
+H7121	appeler; crier; lire à haute voix; nommer	קרא
+H408	ne… pas (défense); non	-	adverbe de négation
+H310	après; derrière; ensuite	-
+H1870	chemin; route; manière de vivre	דרך
+H7451	mauvais; mal; méchant	רעע
+H5375	porter; lever; prendre	נשא
+H3389	Jérusalem	-	nom propre (lieu)
+H4714	Égypte	-	nom propre (lieu)
+H251	frère; parent	-
+H6965	se lever; se tenir debout; s'établir	קום
+H2063	ceci; cette	-	pronom démonstratif
+H7218	tête; chef; sommet; début	-
+H3820	cœur; esprit	-	nom m.	Le cœur est le siège de la pensée et de la volonté, pas seulement des sentiments.
+H1323	fille	בנה	nom f.	Voir « fils » (בֵּן) : le rattachement à « bâtir » est discuté.
+H7760	mettre; poser; établir	שים
+H3967	cent	-	numéral
+H4325	eau; eaux	-	nom m. pl.
+H3541	ainsi; de cette façon; ici	-	adverbe
+H1471	nation; peuple	-
+H1992	eux; ils	-	pronom
+H2896	bon; bien	טוב	adjectif
+H5674	traverser; passer; transgresser	עבר
+H120	homme; être humain; Adam	אדם	nom m.	Un mot de la même famille que « terre » (אֲדָמָה) : l'être humain, tiré du sol.
+H2022	montagne; mont	-
+H1419	grand; important; âgé	גדל	adjectif
+H5975	se tenir debout; s'arrêter; rester	עמד
+H8478	sous; à la place de	-	préposition
+H1980	marcher; aller; vivre	הלך
+H505	mille	-	numéral
+H6963	voix; son; bruit	-
+H2416	vivant; en vie	חיה	adjectif
+H5221	frapper; battre; tuer	נכה
+H3205	enfanter; engendrer	ילד
+H6310	bouche; selon (« à la bouche de »)	-
+H6680	ordonner; commander	צוה
+H5750	encore; toujours	-	adverbe
+H6635	armée; troupe; service	צבא
+H8104	garder; observer; surveiller	שמר
+H6944	sainteté; lieu saint	קדש	nom m.
+H7227	nombreux; grand; beaucoup	-	adjectif
+H4672	trouver; atteindre	מצא
+H136	Seigneur; mon Seigneur	-	nom divin	Adonaï : le nom que l'on lit à la place du Tétragramme.
+H5769	toujours; éternité; temps lointain	-
+H5307	tomber; se jeter	נפל
+H6258	maintenant	-	adverbe
+H7969	trois	-	numéral
+H4941	jugement; justice; droit	שפט
+H4310	qui ?	-	pronom interrogatif
+H8064	ciel; cieux	-	nom m. pl.
+H8269	chef; prince; officier	-
+H8432	milieu; centre	-
+H2719	épée	-
+H996	entre; parmi	-	préposition
+H7586	Saül	-	nom propre (personne)
+H4196	autel	זבח
+H4994	je t'en prie; donc; maintenant	-	interjection
+H3701	argent (métal); argent (monnaie)	-
+H4725	lieu; endroit	קום
+H3220	mer; ouest	-
+H7651	sept	-	numéral
+H2091	or	-
+H3381	descendre	ירד
+H7307	souffle; esprit; vent	-	nom f.
+H784	feu	-
+H1129	bâtir; construire	בנה
+H5002	oracle; déclaration (de l'Éternel)	נאם	nom m.
+H8179	porte (d'une ville); portail	-
+H5046	annoncer; informer; raconter	נגד
+H1818	sang	-
+H595	moi; je	-	pronom
+H4427	régner; être roi	מלך
+H3290	Jacob	-	nom propre (personne)
+H168	tente	-
+H175	Aaron	-	nom propre (personne)
+H2568	cinq	-	numéral
+H6240	dix (dans onze à dix-neuf)	-	numéral
+H5439	autour; alentour	-	adverbe
+H7704	champ; campagne	-
+H6086	arbre; bois	-
+H1288	bénir; louer; s'agenouiller	ברך
+H3372	craindre; révérer	ירא
+H113	seigneur; maître	-
+H6030	répondre; répliquer	ענה
+H3627	objet; ustensile; vase; arme	כלה
+H176	ou	-	conjonction
+H702	quatre	-	numéral
+H4421	guerre; bataille	לחם
+H2005	voici; si	-	interjection
+H5030	prophète	נבא
+H6242	vingt	-	numéral
+H3069	l'Éternel	-	nom divin	Le même nom divin que le Tétragramme, mais noté avec les voyelles de « Elohim » : on lit Elohim (par exemple dans « Adonaï l'Éternel »).
+H4940	famille; clan	-
+H6485	visiter; inspecter; recenser; punir	פקד	verbe
+H5493	s'écarter; se détourner; ôter	סור
+H3966	très; beaucoup; fort	-	adverbe
+H3899	pain; nourriture	לחם	nom m.	Même suite de lettres que « combattre » (לָחַם) ; les lexiques y voient deux racines distinctes.
+H2403	péché; faute; sacrifice pour le péché	חטא
+H6256	temps; moment; saison	-
+H8010	Salomon	-	nom propre (personne)
+H3772	couper; conclure (une alliance)	כרת	verbe	On « coupe » une alliance : l'expression vient du rite où l'on partageait des animaux.
+H6430	Philistin	-	nom (peuple)
+H2388	être fort; saisir; se fortifier	חזק
+H5647	servir; travailler; cultiver	עבד
+H5930	holocauste; offrande entièrement brûlée	עלה
+H3881	lévite	-	nom (peuple)
+H1285	alliance; pacte	ברה
+H341	ennemi	איב
+H2320	mois; nouvelle lune	חדש
+H7126	s'approcher; offrir	קרב
+H639	nez; colère; visage	אנף
+H6629	petit bétail; troupeau (de moutons et de chèvres)	-
+H68	pierre	-
+H4616	afin de; à cause de	-	préposition
+H4057	désert; steppe	דבר	nom m.	Le rattachement à cette racine est discuté : on y voit le lieu où l'on mène (דבר) les troupeaux, la steppe de pâture.
+H1320	chair; corps; être vivant	בשר
+H6547	Pharaon	-	nom propre (titre)
+H2421	vivre; rester en vie; faire vivre	חיה
+H7563	méchant; coupable	רשע	adjectif
+H894	Babylone	-	nom propre (lieu)
+H3824	cœur	לבב
+H4294	bâton; tribu	נטה
+H7272	pied; jambe; fois	רגל
+H2617	bienveillance; fidélité; bonté	חסד	nom m.	Un mot central de la Bible : la fidélité aimante envers l'autre, surtout dans le cadre d'une alliance.
+H4390	être plein; remplir	מלא
+H520	coudée	-	nom f.	Mesure de longueur : de l'avant-bras, d'environ 45 cm.
+H410	Dieu; puissance	-	nom m.
+H1366	frontière; territoire	גבל
+H2398	pécher; commettre une faute	חטא
+H5288	garçon; jeune homme; serviteur	נער
+H7965	paix; bien-être; salut	שלם	nom m.	Au sens large : que tout soit en bon état, complet. C'est aussi la formule de salutation.
+H3915	nuit	-
+H7235	devenir nombreux; multiplier	רבה
+H4639	œuvre; travail; action	עשה
+H2142	se souvenir; se rappeler	זכר
+H2428	force; armée; richesse	חול
+H5771	faute; iniquité; culpabilité	-
+H3423	posséder; hériter; déposséder	ירש
+H2233	semence; descendance	זרע
+H7130	milieu; intérieur; entrailles	קרב
+H3789	écrire	כתב
+H127	terre; sol	אדם	nom f.
+H1245	chercher; demander	בקש
+H4150	temps fixé; fête; assemblée	יעד	nom m.	Dans « tente de réunion » (אֹהֶל מוֹעֵד), c'est le lieu du rendez-vous avec Dieu.
+H8451	Torah; enseignement; loi	ירה	nom f.	Le mot vient de « diriger, enseigner » (יָרָה) : la Torah est d'abord une instruction, pas seulement une loi.
+H5159	héritage; patrimoine	נחל
+H517	mère	-
+H3559	établir; préparer; être stable	כון
+H3091	Josué	-	nom propre (personne)
+H899	vêtement; étoffe; trahison	בגד
+H8354	boire	שתה
+H5186	étendre; tendre; incliner	נטה
+H4264	camp; armée	חנה
+H5800	abandonner; laisser	עזב
+H8337	six	-	numéral
+H1242	matin	בקר
+H3130	Joseph	-	nom propre (personne)
+H4397	messager; ange	-
+H7901	se coucher; dormir	שכב
+H5337	délivrer; sauver; arracher	נצל
+H4503	offrande; don; tribut	-
+H157	aimer	אהב
+H3254	ajouter; continuer à; encore	יסף
+H6662	juste	צדק	adjectif
+H3467	sauver; délivrer	ישע
+H3615	achever; finir; être fini	כלה
+H8199	juger; gouverner	שפט
+H905	à part; seul (« le seul »)	בדד
+H622	rassembler; recueillir	אסף
+H727	coffre; arche	-
+H3519	gloire; honneur; poids	כבד	nom m.	Au départ : « ce qui pèse » ; la gloire de Dieu est sa présence qui pèse de tout son poids.
+H352	bélier; chef	-
+H3709	paume; plante du pied	כפף
+H3201	pouvoir; être capable de	יכל
+H7311	être haut; s'élever; élever	רום
+H8081	huile	שמן
+H929	bête; bétail; animal domestique	-
+H2691	cour; enclos	חצר
+H7626	bâton; tribu	-	nom m.	Le « bâton » du chef de clan est devenu le mot pour « tribu » : les douze tribus d'Israël.
+H7453	compagnon; prochain; ami	רעה	nom m.	Dans « Tu aimeras ton prochain comme toi-même » (Lévitique 19:18), c'est ce mot.
+H5612	livre; document; lettre	ספר
+H241	oreille	אזן
+H1540	partir en exil; découvrir; révéler	גלה
+H7650	jurer; prêter serment	שבע
+H6	périr; se perdre; détruire	אבד
+H4687	commandement	צוה	nom f.	Le mot de « mitsvot » : les commandements.
+H3383	Jourdain	-	nom propre (lieu)
+H1241	gros bétail; bœufs	בקר
+H7223	premier; ancien	-	adjectif
+H4124	Moab	-	nom propre (personne ; pays)
+H669	Éphraïm	-	nom propre (personne)
+H2205	vieux; ancien	זקן	adjectif
+H6235	dix	עשר	numéral
+H8193	lèvre; langue; bord	-
+H3898	combattre; faire la guerre	לחם	verbe
+H7592	demander; interroger	שאל
+H85	Abraham	-	nom propre (personne)
+H7970	trente	שלש	numéral
+H7812	se prosterner; adorer	שחה
+H6942	être saint; sanctifier; consacrer	קדש
+H995	comprendre; discerner	בין
+H977	choisir; élire	בחר
+H1755	génération; âge	דור
+H1144	Benjamin	-	nom propre (personne)
+H4399	travail; ouvrage; mission	-	nom f.
+H2026	tuer; massacrer	הרג
+H312	autre; un autre; suivant	אחר	adjectif
+H1875	chercher; consulter; s'enquérir	דרש
+H1984	louer; célébrer	הלל	verbe	De ce verbe vient « Alléluia » : « louez (הַלְלוּ) Yah ».
+H7462	faire paître; garder (un troupeau)	רעה
+H6607	entrée; ouverture; porte	פתח
+H2351	dehors; extérieur; rue	-
+H2572	cinquante	-	numéral
+H2077	sacrifice (animal partagé et mangé)	זבח
+H2930	être impur	טמא
+H389	seulement; mais	-	adverbe
+H5127	fuir; s'enfuir	נוס
+H5608	compter; raconter	ספר	verbe
+H1368	vaillant; héros; fort	גבר
+H6666	justice; droiture	צדק
+H5437	faire le tour; entourer; se tourner	סבב
+H4194	mort	מות	nom m.
+H8055	se réjouir	שמח
+H8145	deuxième; second; encore	שנה	adjectif
+H6726	Sion	-	nom propre (lieu)
+H3680	couvrir; cacher	כסה
+H6828	nord	צפן
+H804	Assour; Assyrie	-	nom propre (lieu)
+H5048	devant; en face de	-	préposition
+H5060	toucher; atteindre; frapper	נגע
+H7230	abondance; multitude	רבב
+H7665	briser; rompre	שבר
+H5712	assemblée; communauté	-
+H2451	sagesse	חכם	nom f.
+H8130	haïr	שנא
+H3414	Jérémie	-	nom propre (personne)
+H7843	détruire; corrompre; ruiner	שחת
+H4519	Manassé	-	nom propre (personne)
+H5265	partir; lever le camp	נסע
+H3097	Joab	-	nom propre (personne)
+H6605	ouvrir	פתח
+H5656	service; travail; culte	עבד
+H1008	Béthel	-	nom propre (lieu)
+H7291	poursuivre; pourchasser	רדף
+H2490	profaner; souiller; commencer	חלל	verbe
+H2583	camper; dresser son camp	חנה
+H3162	ensemble; en même temps	יחד	adverbe
+H3644	comme; tel que	-	préposition
+H227	alors; autrefois	-	adverbe
+H3196	vin	-
+H3225	main droite; droite; sud	ימן
+H5158	torrent; vallée; wadi	נחל
+H5483	cheval	-
+H8050	Samuel	-	nom propre (personne)
+H5178	bronze; cuivre	-
+H4605	au-dessus; en haut	-	adverbe
+H4908	tabernacle; demeure	שכן	nom m.	Le « Michkan » : la tente sacrée du désert, de la racine « habiter » (שָׁכַן).
+H3426	il y a; il existe	-	particule
+H2450	sage; habile	חכם	adjectif
+H705	quarante	-	numéral
+H6437	se tourner; regarder	פנה
+H3678	trône	כסה
+H1568	Galaad	-	nom propre (lieu)
+H6153	soir	ערב
+H637	aussi; même; et même	-	particule
+H8121	soleil	-	nom f.
+H5387	prince; chef; dirigeant	נשא
+H2076	sacrifier; immoler	זבח
+H4557	nombre	-
+H758	Aram; Syrie	-	nom propre (lieu)
+H6435	de peur que; afin que ne… pas	-	conjonction
+H7604	rester; être de reste	שאר
+H6912	enterrer	קבר
+H6499	taureau; jeune taureau	-
+H2346	rempart; muraille	-
+H2396	Ézéchias	-	nom propre (personne)
+H7931	habiter; demeurer	שכן
+H2706	loi; statut; part	חקק	nom m.
+H3581	force; puissance	-
+H571	vérité; fidélité	אמן	nom f.	Le mot garde l'idée de « solide, sur quoi l'on peut s'appuyer », comme « amen ».
+H6908	rassembler; réunir	קבץ
+H6106	os; essence (« le jour même »)	עצם
+H5066	s'approcher; avancer	נגש
+H7993	jeter; lancer	שלך
+H2803	penser; compter; estimer	חשב
+H2534	colère; fureur; chaleur	יחם
+H6951	assemblée; communauté	קהל	nom m.
+H2677	moitié; demi	חצה
+H216	lumière	אור	nom f.
+H587	nous	-	pronom
+H3920	prendre; capturer; saisir	לכד
+H7393	char; attelage; cavalerie	רכב
+H982	se confier; avoir confiance	בטח
+H6529	fruit	פרה
+H5104	fleuve; rivière	נהר
+H269	sœur	-
+H3477	droit; juste; honnête	ישר	adjectif
+H6918	saint	קדש	adjectif
+H6664	justice; droit	צדק
+H6471	fois; pas; coup	פעם
+H1060	premier-né	בכר
+H8441	abomination	-
+H8210	verser; répandre	שפך
+H3956	langue; langage	לשן
+H4467	royaume; règne	מלך	nom f.	Dans « un royaume de prêtres » (Exode 19:6), le mot est à l'état construit : mamleket.
+H8313	brûler; incendier	שרף
+H6999	faire fumer; brûler de l'encens	קטר
+H1431	grandir; devenir grand	גדל
+H3513	être lourd; honorer	כבד
+H1058	pleurer	בכה
+H7999	payer; rendre; être complet	שלם	verbe	Remettre les choses « au complet » : régler une dette.
+H4054	pâturage; terrain autour d'une ville	גרש
+H5012	prophétiser	נבא
+H954	avoir honte	בוש
+H3034	louer; remercier; confesser	ידה	verbe	De ce verbe viennent « Juda » (יְהוּדָה, « Je louerai ») et « Todah » (merci).
+H8267	mensonge; fausseté	שקר
+H1115	sans; sauf; ne… pas	-
+H3190	être bon; être bien	יטב
+H5982	colonne; pilier	עמד
+H53	Absalom	-	nom propre (personne)
+H3671	aile; pan (de vêtement); extrémité	כנף
+H3847	revêtir; s'habiller	לבש
+H5045	Néguev; sud	-
+H7676	chabbat; repos	שבת	nom	Le chabbat est, au sens propre, le jour où l'on « cesse » (שָׁבַת).
+H6083	poussière; terre	עפר
+H6862	ennemi; détresse; étroit	צרר
+H8111	Samarie	-	nom propre (lieu)
+H8083	huit	-	numéral
+H7535	seulement; mais	-	adverbe
+H3327	Isaac	-	nom propre (personne)	Le nom signifie « il rira » : voir Genèse 17:17 ; 18:12 ; 21:6.
+H7992	troisième	-	adjectif
+H5162	se repentir; être consolé; consoler	נחם
+H539	croire; être fidèle; soutenir	אמן	verbe	Même racine que « amen » et « vérité » (אֱמֶת) : être solide, digne de confiance.
+H3498	rester; être de reste	יתר
+H3532	agneau; jeune bélier	-
+H5983	Ammon	-	nom propre (personne ; pays)
+H2708	loi; décret; règle	חקק	nom f.
+H1350	racheter; revendiquer (comme proche parent)	גאל
+H3379	Jéroboam	-	nom propre (personne)
+H4758	aspect; vision; apparence	ראה
+H7323	courir	רוץ
+H8548	toujours; continu; perpétuel	-	adverbe
+H1116	haut lieu; hauteur	-
+H3722	expier; couvrir; apaiser	כפר	verbe	La racine de « Kippour » : le jour de l'expiation (Yom Kippour).
+H1157	derrière; pour; autour de	-	préposition
+H7489	être mauvais; mal faire	רעע
+H7911	oublier	שכח
+H3499	reste; surplus	יתר
+H6996	petit; jeune	קטן	adjectif
+H7341	largeur	רחב
+H7458	faim; famine	רעב
+H4592	peu; petit nombre	מעט
+H123	Édom	-	nom propre (personne ; pays)
+H7125	rencontre; à la rencontre de	קרא
+H5785	peau; cuir	עור
+H3282	parce que; à cause de	-	conjonction
+H7637	septième	-	adjectif
+H1481	séjourner (comme étranger); habiter	גור
+H8334	servir; assister	שרת
+H6215	Ésaü	-	nom propre (personne)
+H7097	extrémité; bout; fin	קצה
+H7646	être rassasié; se rassasier	שבע
+H426	Dieu (en araméen)	-	nom m. (araméen)
+H2543	âne	-
+H753	longueur; durée	ארך
+H4422	s'échapper; échapper à; sauver	מלט
+H2891	être pur; purifier	טהר
+H3667	Canaan	-	nom propre (personne ; pays)
+H2015	retourner; changer; renverser	הפך
+H2889	pur	טהר	adjectif
+H8057	joie; réjouissance	שמח
+H2491	transpercé; tué (au combat); profane	חלל	nom m.
+H1197	brûler; consumer; être stupide	בער
+H256	Achab	-	nom propre (personne)
+H1847	connaissance; savoir	ידע	nom f.
+H6588	révolte; transgression; crime	פשע
+H2181	se prostituer; commettre l'infidélité	זנה
+H2459	graisse; le meilleur	-
+H3754	vigne; vignoble	-
+H1616	étranger; immigré (qui séjourne dans le pays)	גור	nom m.
+H5676	autre côté; au-delà	עבר
+H5797	force; puissance	עזז
+H5462	fermer; enfermer; livrer	סגר
+H3742	chérubin	-
+H7657	soixante-dix	-	numéral
+H8549	intègre; complet; sans défaut	תמם	adjectif
+H7892	chant; cantique	שיר	nom m.
+H2220	bras; force	זרע
+H4438	royauté; règne; royaume	מלך
+H2734	s'enflammer (de colère); brûler	חרה
+H3206	enfant; garçon	ילד
+H8045	être détruit; exterminer	שמד
+H6098	conseil; projet	יעץ
+H1817	porte; battant de porte	דלה
+H8255	sicle (poids et monnaie)	שקל
+H7891	chanter	שיר	verbe
+H2931	impur	טמא	adjectif
+H6924	est; antiquité; avant	-
+H6051	nuage	ענן
+H567	Amorite	-	nom (peuple)
+H3885	passer la nuit; loger; demeurer	לון
+H8002	sacrifice de paix; offrande de communion	שלם	nom m.
+H3925	apprendre; enseigner	למד	verbe	De ce verbe vient « Talmud » : l'étude.
+H7896	placer; mettre	שית
+H7069	acquérir; acheter; créer	קנה
+H3384	jeter; enseigner; montrer	ירה	verbe	Au hifil, « enseigner » (הוֹרָה) : de là vient « Torah ».
+H6285	coin; côté; angle	-	nom f.	La « péa » : l'angle du champ que l'on laisse aux pauvres (Lévitique 19:9).
+H8074	être dévasté; être stupéfait	שמם
+H1995	foule; tumulte; abondance	המה
+H7350	lointain; éloigné	רחק	adjectif
+H3092	Josaphat	-	nom propre (personne)
+H6419	prier; juger	פלל	verbe
+H1167	maître; propriétaire; mari	בעל	nom m.
+H6031	affliger; humilier; opprimer	ענה
+H3778	Chaldéen	-	nom (peuple)
+H1035	Bethléem	-	nom propre (lieu)	Littéralement « maison du pain » (בֵּית לֶחֶם).
+H4910	dominer; gouverner	משל
+H2145	mâle	זכר	nom m.	Même suite de lettres que « se souvenir » ; les lexiques y voient deux racines distinctes.
+H5641	cacher; se cacher	סתר
+H7043	être léger; maudire	קלל
+H6311	ici	-	adverbe
+H7819	égorger; abattre	שחט
+H349	comment ?	-	adverbe
+H5826	aider; secourir	עזר
+H7133	offrande; sacrifice	קרב	nom m.	Du verbe « s'approcher » (קָרַב) : ce que l'on approche de l'autel.
+H738	lion	-
+H3064	Judéen; juif	-	nom (peuple)
+H1168	Baal	-	nom propre (divinité)
+H3083	Jonathan	-	nom propre (personne)
+H2822	obscurité; ténèbres	חשך
+H4376	vendre	מכר
+H5782	se réveiller; éveiller	עור	verbe
+H1964	palais; temple	-
+H226	signe; marque	-
+H7794	bœuf; taureau	-
+H2603	faire grâce; avoir pitié	חנן
+H3289	conseiller; décider	יעץ
+H6041	pauvre; humble; opprimé	ענה	adjectif
+H205	malheur; iniquité; idole	-
+H214	trésor; réserve	אצר
+H5061	plaie; coup; fléau	נגע	nom m.
+H7138	proche; voisin	קרב	adjectif
+H7392	monter (à cheval, sur un char)	רכב
+H4931	garde; fonction; charge	-
+H6697	rocher; roc	צור	nom m.	Le « Rocher » est un nom de Dieu dans les Psaumes et le Deutéronome.
+H3444	salut; délivrance; victoire	-	nom f.	Même racine que « Josué » et « Jésus » (Yeshoua).
+H2114	s'écarter; être étranger	זור
+H1486	sort; part (tirée au sort)	-
+H8605	prière; supplication	פלל
+H4735	troupeau; bétail; possession	קנה
+H1270	fer	-
+H7198	arc	-
+H4713	égyptien	-	adjectif
+H6186	disposer; arranger; mettre en ordre	ערך
+H7161	corne; puissance	-
+H5291	jeune fille	-
+H8641	prélèvement; offrande	רום	nom f.	Une partie prélevée et « élevée » pour Dieu ou pour les prêtres : la « térouma ».
+H3988	rejeter; mépriser	מאס
+H3240	poser; laisser; reposer	ינח
+H5324	se tenir; être placé	נצב
+H2654	se plaire à; vouloir	חפץ
+H2470	être malade; être faible	חלה
+H5795	chèvre	עזז
+H7998	butin; dépouilles	שלל
+H4720	sanctuaire; lieu saint	קדש	nom m.
+H4217	est; lever du soleil	זרח
+H7023	mur	קור
+H5542	Sélah	-	mot (liturgique)	Mot placé dans les Psaumes : sans doute une pause ou un signal musical. Le sens exact est incertain.
+H3001	se dessécher; être honteux	יבש
+H3669	Cananéen; marchand	-	nom (peuple)
+H2781	opprobre; honte	חרף
+H6869	détresse; angoisse; rivale	-
+H631	lier; attacher; enchaîner	אסר
+H2199	crier; appeler au secours	זעק
+H730	cèdre	-
+H1892	vanité; souffle; fumée	הבל	nom m.	Le mot de l'Ecclésiaste (« vanité des vanités ») ; c'est aussi le nom d'Abel.
+H7205	Ruben	-	nom propre (personne)
+H1410	Gad	-	nom propre (personne)
+H499	Éléazar	-	nom propre (personne)
+H7364	laver; se baigner	רחץ
+H2790	labourer; graver; façonner	חרש
+H990	ventre; sein	-
+H4069	pourquoi ?	-	adverbe
+H7782	shofar; corne de bélier	-	nom m.	La corne sonnée à Roch Hachana et pour les grandes occasions.
+H1077	ne… pas; sans	-	adverbe
+H2275	Hébron	-	nom propre (lieu)
+H3844	Liban	-	nom propre (lieu)
+H452	Élie	-	nom propre (personne)
+H5775	oiseau; volatile	-
+H7673	cesser; se reposer	שבת	verbe	Le chabbat est, au sens propre, le jour où l'on « cesse ».
+H6381	être extraordinaire; faire des merveilles	פלא
+H1389	colline	-
+H7979	table; repas	שלח
+H1835	Dan	-	nom propre (personne)
+H5027	regarder; porter le regard	נבט
+H7378	se quereller; plaider	ריב
+H8628	sonner (du shofar); planter (une tente)	תקע
+H5707	témoin; témoignage	עוד
+H3684	insensé; sot	כסל
+H2580	grâce; faveur; charme	חנן
+H1293	bénédiction	ברך	nom f.
+H6010	vallée; plaine	עמק
+H7495	guérir; soigner	רפא
+H4886	oindre; consacrer	משח	verbe	De ce verbe vient « Messie » (מָשִׁיחַ) : l'oint.
+H441	chef de clan; chef	-
+H6921	est; vent d'est	קדם
+H884	Beer-Chéva	-	nom propre (lieu)
+H6327	se disperser; disperser	פוץ
+H3603	talent (poids); disque; district	כרר
+H270	saisir; prendre possession	אחז
+H953	fosse; citerne; puits	בור
+H40	Abimélek	-	nom propre (personne)
+H7093	fin; bout	קצץ
+H5117	se reposer; s'installer	נוח	verbe	De ce verbe vient le nom de Noé (נֹחַ).
+H2506	part; portion; lot	חלק
+H6913	tombeau; sépulture	קבר
+H6566	étendre; déployer; disperser	פרש
+H3802	épaule	-
+H272	possession; propriété	אחז
+H7585	Shéol; séjour des morts	שאל	nom f.	Le lieu où l'on descend à la mort. L'origine du mot est discutée.
+H7611	reste; survivants	שאר
+H8610	saisir; prendre; manier	תפש
+H2505	partager; diviser	חלק
+H1272	fuir; s'enfuir	ברח
+H7925	se lever tôt; se lever de bon matin	שכם
+H6743	réussir; prospérer	צלח
+H2975	Nil; fleuve; canal	-
+H1397	homme (vaillant); personne	גבר
+H4853	charge; fardeau; oracle	נשא
+H801	sacrifice consumé par le feu; offrande	-	nom m.	Même suite de lettres que « femme » (אִשָּׁה) ; les lexiques y voient deux mots distincts.
+H3782	trébucher; chanceler	כשל
+H5329	diriger; surveiller; exceller	נצח	verbe	Dans les titres des Psaumes, « au chef de chœur » (לַמְנַצֵּחַ).
+H3878	Lévi	-	nom propre (personne)
+H4116	se hâter; se presser	מהר
+H2472	rêve	חלם
+H5262	libation	נסך
+H7927	Sichem	-	nom propre (lieu)
+H74	Abner	-	nom propre (personne)
+H6667	Sédécias	-	nom propre (personne)
+H3335	former; façonner	יצר	verbe	Le participe « yotser » désigne le potier, et Dieu « qui forme » l'être humain (Genèse 2:7).
+H7919	être sage; réussir; comprendre	שכל
+H779	maudire	ארר
+H8198	servante; esclave	שפה
+H4043	bouclier; protecteur	גנן
+H7167	déchirer	קרע
+H8552	être complet; s'achever; être intègre	תמם
+H5341	garder; protéger; observer	נצר
+H1869	fouler; marcher; tendre (un arc)	דרך
+H8248	faire boire; abreuver	שקה
+H7070	roseau; canne; tige	קנה
+H2282	fête; pèlerinage	חגג	nom m.	Les trois fêtes de pèlerinage : Pessa'h, Chavouot, Soukkot.
+H1369	force; exploit; puissance	גבר
+H1516	vallée; ravin	-
+H2256	corde; cordeau; lot (de terre)	חבל
+H87	Abram	-	nom propre (personne)
+H2342	tourner; danser; trembler; enfanter	חול
+H7379	querelle; procès	ריב
+H681	à côté de; auprès de	אצל	préposition
+H319	fin; avenir; postérité	-
+H34	pauvre; indigent	-	adjectif
+H1730	bien-aimé; amour; oncle	-	nom m.	Le mot de « David » (דָּוִד) et du Cantique des cantiques (« mon bien-aimé »).
+H6160	steppe; plaine désertique (Arava)	ערב
+H2555	violence; injustice	חמס
+H734	chemin; sentier; manière de vivre	ארח
+H5088	vœu	נדר
+H7004	encens; parfum brûlé	-
+H433	Dieu; dieu	-	nom m.
+H5193	planter	נטע
+H8346	soixante	-	numéral
+H2308	cesser; s'arrêter; renoncer	חדל
+H3198	reprendre; juger; prouver	יכח
+H8163	bouc; velu	-
+H6299	racheter; délivrer	פדה
+H5715	témoignage; rappel (les tables de la Loi)	-
+H5157	recevoir en héritage; posséder	נחל
+H5553	rocher; falaise; forteresse	-
+H3293	forêt; bois	-
+H8672	neuf	-	numéral
+H7381	odeur; parfum	רוח
+H7368	s'éloigner; être loin	רחק
+H4392	plein; rempli	מלא	adjectif
+H8416	louange; chant de louange	הלל	nom f.	Le titre hébreu du livre des Psaumes est « Tehilim » (תְּהִלִּים), de ce mot.
+H8077	désolation; dévastation	-
+H7703	dévaster; piller; détruire	שדד
+H2962	avant que; pas encore	-	préposition
+H7521	agréer; se plaire à; accepter	רצה
+H6571	cavalier; cheval de guerre	פרש
+H134	socle; base	-
+H4210	psaume; chant accompagné	זמר	nom m.
+H2232	semer	זרע
+H4284	pensée; projet; ouvrage ingénieux	חשב
+H519	servante; esclave	-
+H490	veuve	-
+H7522	faveur; bon plaisir; volonté	רצה
+H2389	fort; dur; puissant	חזק	adjectif
+H6466	agir; faire; accomplir	פעל
+H7243	quatrième	רבע	adjectif
+H6817	crier; appeler	צעק
+H1612	vigne; cep	-
+H5999	peine; labeur; fatigue	עמל
+H8127	dent; ivoire	שנן
+H4060	mesure; taille	-
+H3707	irriter; provoquer à la colère	כעס
+H1254	créer	ברא	verbe	Dans la Bible, ce verbe a toujours Dieu pour sujet.
+H1692	s'attacher; coller; s'unir	דבק
+H7105	moisson	קצר
+H6172	nudité; honte; chose indécente	ערה
+H1581	chameau	גמל
+H8040	gauche; nord	-
+H3373	craignant; qui révère	ירא	adjectif
+H14	vouloir; consentir	אבה
+H1706	miel	-
+H7723	néant; mensonge; vanité	-
+H3407	tenture; rideau (de la tente)	ירע
+H5766	injustice; mal	עול
+H4791	hauteur; ciel	רום
+H5945	très haut; Très-Haut	עלה	adjectif	Un titre de Dieu : « Dieu Très-Haut » (אֵל עֶלְיוֹן).
+H5560	fleur de farine; semoule	-
+H4682	pain sans levain; matsa	-	nom f.	Le pain de Pessa'h, mangé sept jours en souvenir de la sortie d'Égypte.
+H2319	nouveau	חדש	adjectif
+H6887	serrer; opprimer; être à l'étroit	צרר
+H7442	crier de joie; chanter	רנן
+H4082	province; juridiction	דין
+H3332	verser; couler (un métal)	יצק
+H4279	demain	אחר	adverbe
+H2763	vouer à Dieu; détruire; consacrer à l'anathème	חרם
+H5080	pousser; chasser; disperser	נדח
+H7225	commencement; prémices; le meilleur	-	nom f.	Le premier mot de la Bible : « Au commencement » (בְּרֵאשִׁית).
+H1234	fendre; briser; percer	בקע
+H8582	errer; s'égarer	תעה
+H314	dernier; postérieur; occidental	אחר	adjectif
+H3526	laver (des vêtements); fouler	כבס
+H3119	de jour; pendant le jour	-	adverbe
+H5703	éternité; à perpétuité	עדה
+H4058	mesurer	מדד
+H2372	voir; contempler; avoir une vision	חזה
+H7175	planche; poutre; cadre	-
+H8597	splendeur; beauté; gloire	פאר
+H7114	être court; moissonner; être à bout	קצר
+H2865	être brisé; être terrifié	חתת
+H1945	hélas; ah!	-	interjection
+H2008	ici; là; de ce côté	-	adverbe
+H6565	rompre; annuler; briser (une alliance)	פרר
+H1330	vierge; jeune fille	-
+H5234	reconnaître; distinguer; méconnaître	נכר
+H6555	faire une brèche; se répandre	פרץ
+H5381	atteindre; rattraper	נשג
+H1104	engloutir; avaler	בלע
+H2885	anneau; bague (à cacheter)	טבע
+H4609	montée; marche; degré	עלה	nom f.	Dans les Psaumes, « Cantique des montées » (שִׁיר הַמַּעֲלוֹת).
+H4148	instruction; correction; discipline	יסר	nom m.
+H6960	espérer; attendre	קוה
+H5668	à cause de; afin de	עבר	préposition
+H4026	tour	גדל
+H6738	ombre; abri	צלל
+H4948	poids	שקל
+H6343	crainte; terreur	פחד
+H561	parole; discours	אמר	nom m.
+H1698	peste; épidémie	דבר	nom m.
+H5062	frapper; heurter; battre	נגף
+H6453	Pessa'h; Pâque	פסח	nom m.	La Pâque : le verbe « passer par-dessus » (פָּסַח) rappelle la dixième plaie (Exode 12:13).
+H1347	orgueil; fierté; majesté	גאה
+H530	fidélité; foi	אמן	nom f.	Même racine que « amen » (אָמֵן) et « vérité » (אֱמֶת).
+H898	trahir; agir perfidement	בגד
+H8504	bleu azuré (« tekhélet »); pourpre violette	-
+H646	éphod (vêtement sacerdotal)	-
+H2007	elles; ils (féminin)	-	pronom
+H2850	Hittite	-	nom (peuple)
+H7706	Tout-Puissant (Chaddaï)	-	nom divin	Un nom de Dieu, traditionnellement rendu par « le Tout-Puissant ». L'origine du mot est discutée.
+H5564	s'appuyer; poser la main	סמך
+H8242	sac (de deuil); étoffe grossière	-
+H3320	se tenir; se présenter	יצב
+H7628	captif; captivité; exil	שבה
+H5216	lampe; lumière	-
+H5545	pardonner	סלח	verbe	Sélihot (« pardons ») : les prières de pénitence viennent de ce verbe.
+H5038	cadavre	נבל
+H4347	coup; plaie; blessure	נכה
+H1544	idole	גלל
+H3957	chambre; salle	-
+H2595	lance	-
+H1644	chasser; expulser; répudier	גרש
+H5271	jeunesse	נער
+H7617	emmener en captivité	שבה
+H346	où ?	-	adverbe
+H7716	brebis ou chèvre; tête de petit bétail	-
+H4975	reins; hanches	-
+H7523	assassiner; tuer	רצח	verbe	Le verbe du sixième commandement : « Tu ne commettras pas de meurtre » (Exode 20:13).
+H1800	faible; pauvre	דלל	adjectif
+H6823	recouvrir (de métal)	צפה
+H7355	avoir pitié; aimer avec tendresse	רחם
+H6967	hauteur; taille	קום
+H6113	retenir; arrêter; empêcher	עצר
+H4960	festin; banquet; boisson	שתה
+H6293	rencontrer; atteindre; intercéder	פגע
+H817	faute; culpabilité; sacrifice de réparation	אשם	nom m.
+H5237	étranger; inconnu	נכר	adjectif
+H4904	lit; couche	שכב
+H7503	lâcher; relâcher; faiblir	רפה
+H970	jeune homme	-
+H7181	écouter attentivement; être attentif	קשב
+H1523	se réjouir; exulter	גיל
+H2549	cinquième	-	adjectif
+H194	peut-être	-	adverbe
+H7356	matrice; ventre; compassion	רחם	nom f.	Le mot « miséricorde » (רַחֲמִים) est le pluriel de ce mot, qui désigne l'utérus : la tendresse d'une mère.
+H2671	flèche	חצץ
+H4784	se rebeller; être amer	מרה
+H835	heureux (est…); bonheur	אשר	nom m.	Le premier mot du livre des Psaumes (« Heureux l'homme… » : אַשְׁרֵי).
+H2167	chanter; jouer d'un instrument	זמר
+H5978	avec; auprès de	-	préposition
+H4186	siège; séjour; demeure	ישב
+H400	nourriture	אכל
+H2461	lait	-
+H5352	être innocent; être pur; être acquitté	נקה
+H7194	lier; conspirer	קשר
+H4818	char	רכב
+H5749	témoigner; avertir; répéter	עוד
+H2296	ceindre; s'équiper	חגר
+H2502	retirer; délivrer; équiper pour la guerre	חלץ
+H7667	cassure; ruine; interprétation (d'un rêve)	שבר
+H7321	pousser des cris; sonner (de la trompette)	רוע
+H657	fin; plus de; néant	אפס
+H5057	chef; prince; dirigeant	נגד
+H215	briller; éclairer	אור	verbe
+H2029	être enceinte; concevoir	הרה
+H5207	apaisant; agréable (odeur)	נוח	nom m.	Dans « une odeur apaisante pour l'Éternel » : l'odeur des sacrifices (Genèse 8:21).
+H1101	mêler; mélanger	בלל
+H3303	beau	יפה	adjectif
+H575	où ?; jusqu'à quand ?	-	adverbe
+H7339	place; rue; large espace	רחב
+H5355	innocent; pur	נקה	adjectif
+H959	mépriser	בזה
+H4970	quand ?	-	adverbe
+H962	piller; faire du butin	בזז
+H6584	étendre; se déployer; dépouiller	פשט
+H8393	récolte; revenu	בוא
+H2040	démolir; renverser	הרס
+H8438	ver; écarlate	-	nom m.
+H3871	tablette; planche	-
+H8394	intelligence; discernement	בין
+H3256	corriger; instruire; discipliner	יסר
+H7068	jalousie; zèle	קנא
+H4611	action; œuvre	עלל
+H5331	pour toujours; victoire; éclat	נצח
+H1473	exil; déportés	גלה
+H914	séparer; distinguer	בדל	verbe	De ce verbe vient la « havdala » (הַבְדָּלָה) : la cérémonie qui sépare le chabbat de la semaine.
+H1588	jardin	-	nom m.	Le « jardin d'Éden » est « gan Éden » (גַּן עֵדֶן).
+H5128	vaciller; errer; trembler	נוע
+H3658	harpe; lyre	-
+H3176	attendre; espérer	יחל
+H2717	être desséché; être dévasté	חרב
+H3374	crainte; révérence	-	nom f.
+H983	sécurité; confiance	בטח
+H2945	petits enfants; famille	-
+H5631	eunuque; haut fonctionnaire	-
+H8144	écarlate	-	nom m.
+H8336	lin fin; byssus	-
+H2100	couler; avoir un écoulement	זוב
+H3245	fonder; établir	יסד
+H3490	orphelin	-
+H4501	chandelier à sept branches (ménorah)	-
+H1280	verrou; barre	-
+H5422	démolir; renverser	נתץ
+H2723	ruine; lieu dévasté	-
+H582	homme; mortel	אנש	nom m.
+H4256	groupe; classe (de prêtres)	חלק
+H8252	être tranquille; se calmer	שקט
+H6763	côte; côté; planche	צלע
+H238	prêter l'oreille; écouter	אזן
+H2983	Jébusite	-	nom (peuple)
+H553	être fort; être courageux	אמץ
+H6677	cou; nuque	-
+H3985	refuser	מאן
+H6663	être juste; être innocent; justifier	צדק
+H7264	trembler; s'irriter	רגז
+H268	derrière; en arrière	-	adverbe
+H2550	épargner; avoir pitié	חמל
+H2740	ardeur (de la colère)	חרה
+H2778	insulter; outrager	חרף
+H693	guetter; dresser une embuscade	ארב
+H7622	captivité; exil	שבה
+H6586	se révolter; transgresser	פשע
+H6833	oiseau; moineau	-
+H4631	caverne; grotte	-
+H1715	blé; grain	-
+H5923	joug	עלל
+H1589	voler (dérober)	גנב
+H5203	abandonner; laisser; permettre	נטש
+H374	épha (mesure de grain)	-
+H160	amour	אהב	nom f.
+H8047	ruine; épouvante	שמם
+H8435	généalogie; histoire; descendance	ילד	nom f.	Le nom de la parasha « Toledot » (Genèse 25:19–28:9) : « voici les générations ».
+H8384	figue; figuier	-
+H3515	lourd; pesant; nombreux	כבד	adjectif
+H5148	conduire; guider	נחה
+H2729	trembler; s'effrayer	חרד
+H4751	amer; amertume	מרר	adjectif
+H4820	tromperie; fraude	רמה
+H5739	troupeau	עדר
+H56	faire le deuil; se lamenter	אבל
+H926	être effrayé; se hâter	בהל
+H6950	convoquer; rassembler	קהל
+H2219	disperser; vanner	זרה
+H1767	assez; suffisamment	-
+H4899	oint; Messie	משח	nom m.	Mot hébreu d'où viennent « Messie » et « Christ » : celui qui a reçu l'onction d'huile (rois, prêtres).
+H4131	chanceler; glisser; tomber	מוט
+H4912	proverbe; sentence; parabole	משל	nom m.	Le livre des Proverbes s'appelle « Michlé » (מִשְׁלֵי).
+H2656	plaisir; désir; chose précieuse	חפץ
+H335	où ?	-	adverbe
+H8084	quatre-vingts	-	numéral
+H2132	olive; olivier	-
+H1219	vendanger; fortifier	בצר
+H2436	sein; giron	-
+H8492	moût; vin nouveau	-
+H2315	chambre; pièce	חדר
+H4393	plénitude; contenu; pleine main	מלא
+H4306	pluie	מטר	nom m.
+H713	pourpre	-
+H2764	interdit consacré; anathème	חרם	nom m.
+H3637	humilier; insulter	כלם
+H998	intelligence; discernement	בין	nom f.
+H6467	action; œuvre	פעל
+H5035	outre; luth	-
+H4405	mot; parole	מלל
+H3556	étoile	-
+H565	parole; promesse	אמר	nom f.
+H1364	haut; élevé; orgueilleux	גבה	adjectif
+H875	puits	באר
+H1580	rendre (bien ou mal); sevrer; mûrir	גמל
+H6370	concubine	-
+H6239	richesse	עשר
+H3950	glaner; ramasser	לקט
+H6822	guetter; observer	צפה
+H7122	rencontrer; arriver	קרא	verbe
+H3557	contenir; mesurer; soutenir	כול
+H1637	aire (de battage)	-
+H3602	ainsi	-	adverbe
+H5130	agiter; brandir; secouer	נוף
+H4013	forteresse; place forte	בצר
+H2620	se réfugier; avoir recours à	חסה
+H4581	refuge; forteresse	עזז
+H7778	portier; gardien	-
+H8415	abîme; profondeurs	-	nom	Les eaux profondes de Genèse 1:2.
+H4229	effacer; essuyer	מחה
+H339	île; côte	-
+H6040	affliction; misère	ענה
+H4135	circoncire	מול
+H5236	étranger; étrange	נכר
+H5254	mettre à l'épreuve; tenter	נסה
+H423	serment; malédiction	אלה
+H3816	peuple; nation	-
+H4900	tirer; traîner; prolonger	משך
+H6524	fleurir; éclore; s'envoler	פרח
+H7186	dur; difficile; raide	קשה	adjectif
+H3766	s'agenouiller; ployer	כרע
+H4159	prodige; signe	-
+H4136	en face de; devant	מול	préposition
+H7561	être coupable; être méchant	רשע
+H6696	assiéger; enfermer; façonner	צור	verbe
+H7098	extrémité; fin	קצה
+H2796	artisan; ouvrier	חרש
+H2932	impureté	טמא
+H4603	commettre une infidélité; trahir	מעל
+H6231	opprimer; exploiter	עשק
+H8643	cri; sonnerie; acclamation	רוע	nom f.	La « Téroua » : le cri de joie ou la sonnerie de guerre ; à Roch Hachana, la sonnerie du shofar.
+H3665	s'humilier; se soumettre	כנע
+H5643	abri; cachette	סתר
+H7832	rire; jouer; se moquer	שחק
+H8398	monde; terre habitée	-
+H3368	précieux; rare	יקר	adjectif
+H3468	salut; délivrance	ישע
+H5358	se venger; punir	נקם
+H1653	pluie; averse	גשם
+H6189	incirconcis	ערל	adjectif
+H5401	embrasser; baiser	נשק
+H2399	péché; faute	חטא
+H4932	copie; double; second	שנה	nom m.	Dans « une copie de cette loi » (Deutéronome 17:18) : le Deutéronome s'appelle « Michné Torah » en hébreu rabbinique.
+H2236	asperger; répandre	זרק
+H212	roue	-
+H5116	pâturage; demeure; agréable	נוה
+H5695	veau	-
+H816	être coupable; se rendre coupable	אשם
+H6883	lèpre (tsaraat)	צרע	nom f.	La « tsaraat » de Lévitique 13–14, une maladie de la peau (et des étoffes, des murs) ; on ne l'identifie pas avec la lèpre moderne.
+H2377	vision; révélation	חזה
+H4436	reine	מלך	nom f.
+H3618	épouse; belle-fille; fiancée	כלל
+H860	ânesse	-
+H3409	cuisse; flanc	-
+H748	être long; prolonger	ארך
+H1530	tas (de pierres); vague	גלל
+H7107	s'irriter; être en colère	קצף
+H3563	coupe	-
+H5678	fureur; colère; débordement	עבר
+H6845	cacher; mettre en réserve	צפן
+H8184	orge	-
+H5518	marmite; chaudron	-
+H8227	daman (petit mammifère des rochers)	-
+H2623	pieux; fidèle	חסד	adjectif	Du même mot vient « hassidim » (les pieux) ; il est lié à « bienveillance » (חֶסֶד).
+H8615	espérance; attente; fil	קוה	nom f.
+H6884	fondre; affiner; éprouver	צרף
+H8668	salut; délivrance	שוע
+H1361	être haut; s'enorgueillir	גבה
+H1993	gronder; s'agiter; bruire	המה
+H197	vestibule; porche	-
+H6212	herbe; verdure	-
+H6779	germer; pousser	צמח
+H2244	se cacher; cacher	חבא
+H6654	côté; flanc	-
+H3123	colombe; pigeon	-	nom f.	Le nom du prophète Jonas (יוֹנָה) est le même mot.
+H3051	donner; apporter (impératif : « allons ! »)	-
+H2280	bander; panser; seller	חבש
+H7065	être jaloux; être zélé	קנא
+H7045	malédiction	קלל
+H2859	s'allier par mariage; devenir gendre	חתן
+H6203	nuque	-
+H3830	vêtement	לבש
+H1416	troupe; bande armée	גדד
+H3233	droit; de droite	ימן	adjectif
+H6241	dixième (d'épha)	עשר
+H6187	valeur; estimation; arrangement	ערך
+H8328	racine	שרש	nom m.	Le mot « shoresh » (racine) désigne aussi les racines de trois lettres des mots hébreux.
+H7440	cri de joie; chant	רנן
+H5774	voler	-	verbe
+H2474	fenêtre	-
+H4643	dîme; dixième	-	nom m.
+H4578	entrailles; ventre	-
+H4283	lendemain; le lendemain	אחר
+H3243	téter; allaiter	ינק
+H3972	quelque chose; (avec négation :) rien	-	pronom indéfini
+H5594	se lamenter; faire le deuil	ספד
+H2898	bonté; bien; bonheur	טוב	nom m.
+H4676	stèle; pierre dressée	-
+H2600	gratuitement; pour rien	-	adverbe
+H2876	cuisinier; garde; bourreau	טבח	nom m.
+H8003	complet; entier; intègre	שלם	adjectif
+H1290	genou	ברך	nom f.	On rattache souvent « bénir » au geste de s'agenouiller ; le lien reste débattu.
+H2146	souvenir; mémorial	זכר	nom m.
+H122	rouge; roux	אדם	adjectif	La couleur de la terre rougeâtre ; aussi le nom d'Édom, « le Roux ».
+H2053	crochet; vav (nom de la lettre ו)	-	nom m.	Les « vav » sont les crochets qui retenaient les tentures du Tabernacle (Exode 26–27). C'est aussi le nom de la sixième lettre de l'alphabet, ו, dont la forme rappelle un crochet. Presque aucun autre mot hébreu ne commence par vav : le ו initial est le plus souvent la conjonction « et ».
+H1109	Balaam	-	nom propre (personne)
+H1316	Bashân	-	nom propre (lieu)
+H5019	Nabuchodonosor	-	nom propre (personne)
+H4782	Mardochée	-	nom propre (personne)
+H4080	Madian	-	nom propre (personne ; pays)
+H1097	sans; ne… pas	-	particule
+H609	Asa	-	nom propre (personne)
+H3058	Jéhu	-	nom propre (personne)
+H477	Élisée	-	nom propre (personne)
+H347	Job	-	nom propre (personne)
+H3405	Jéricho	-	nom propre (lieu)
+H3837	Laban	-	nom propre (personne)
+H635	Esther	-	nom propre (personne)
+H2001	Haman	-	nom propre (personne)
+H6659	Tsadoq (Sadoc)	-	nom propre (personne)
+H2977	Josias	-	nom propre (personne)
+H1841	Daniel	-	nom propre (personne)
+H5321	Nephtali	-	nom propre (personne)
+H3077	Joïada	-	nom propre (personne)
+H3050	Yah	-	nom divin	Forme abrégée du Nom de Dieu. Elle se trouve dans « Alléluia » (הַלְלוּ־יָהּ, « louez Yah ») et dans beaucoup de noms (« Élie », « Isaïe »).
+H7346	Roboam	-	nom propre (personne)
+H1130	Ben-Hadad	-	nom propre (personne)
+H3458	Ismaël	-	nom propre (personne)
+H5838	Azaria	-	nom propre (personne)
+H7354	Rachel	-	nom propre (personne)
+H3101	Joas	-	nom propre (personne)
+H5146	Noé	-	nom propre (personne)	Le nom est de la même famille que le verbe « se reposer » (נוּחַ).
+H623	Asaph	-	nom propre (personne)
+H1834	Damas	-	nom propre (lieu)
+H2074	Zabulon	-	nom propre (personne)
+H8095	Siméon	-	nom propre (personne)
+H8096	Shiméï	-	nom propre (personne)
+H3129	Jonathan	-	nom propre (personne)
+H836	Aser	-	nom propre (personne)
+H3485	Issacar	-	nom propre (personne)
+H1111	Balaq	-	nom propre (personne)
+H1390	Guibéa	-	nom propre (lieu)
+H2148	Zacharie	-	nom propre (personne)
+H1053	Beth-Shémesh	-	nom propre (lieu)
+H6865	Tyr	-	nom propre (lieu)
+H3582	cacher; détruire; faire disparaître	כחד
+H591	navire; bateau	-
+H3611	chien	-
+H5592	seuil; coupe; bassin	-
+H5645	nuage épais; feuillage touffu	-
+H5980	à côté de; le long de; en regard de; correspondant à	-	préposition	Surtout à l'état construit, לְעֻמַּת : « en face de, à côté de ». Il marque la correspondance exacte (Exode 25:27).
+H4219	bassin; coupe (pour asperger)	זרק
+H7416	grenade (fruit ou grenadier)	-
+H8426	action de grâce; louange; offrande de remerciement	ידה	nom f.	De la racine « louer, remercier » (יָדָה) : « todah » veut dire « merci ».
+H6486	surveillance; charge; recensement	פקד
+H6643	splendeur; beauté; gloire; gazelle	-	nom m.	Deux mots de même écriture : la splendeur, la beauté (2 Samuel 1:19 ; Isaïe 4:2) et la gazelle (Deutéronome 12:15 ; Cantique 2:9).
+H3715	jeune lion	-	nom m.	Le jeune lion déjà capable de chasser (Juges 14:5 ; Amos 3:4), à distinguer du petit (גּוּר).
+H6442	intérieur; du dedans	פנה	adjectif
+H759	palais; forteresse	-
+H7262	Rab-Shaqé (haut officier assyrien)	-	titre
+H4327	espèce; sorte (« selon son espèce »)	-
+H5175	serpent	נחש
+H8071	manteau; vêtement; robe	-
+H2563	argile; mortier; tas	חמר
+H6099	puissant; nombreux; fort	-	adjectif
+H2919	rosée	-
+H5087	faire un vœu; vouer	נדר
+H5090	conduire; mener; chasser (un troupeau)	נהג
+H5521	cabane; hutte; Soukkot (« les cabanes »)	-	nom f.	La souka, la cabane de feuillages de la fête de Soukkot (Lévitique 23:42).
+H2934	cacher; enfouir	טמן
+H676	doigt	-
+H5003	commettre l'adultère	נאף
+H3629	rein; reins (siège des sentiments)	-
+H1406	toit; terrasse	-
+H7857	se répandre; inonder; laver	שטף
+H3341	brûler; mettre le feu	יצת
+H1322	honte	בוש
+H3213	hurler; gémir	ילל
+H3978	nourriture; aliment	אכל
+H7257	se coucher; s'étendre (animal)	רבץ
+H1497	voler; arracher; piller	גזל
+H7621	serment	שבע
+H2492	rêver; être fort; être rétabli	חלם	verbe	Deux verbes de même écriture : « rêver » (très fréquent : Genèse 28:12 ; 37:5) et « être fort, être en bonne santé » (rare : Job 39:4 ; Isaïe 38:16).
+H2406	blé; froment	-
+H3411	flanc; côté éloigné; fond; recoin	-	nom f.	Surtout au duel (יַרְכָתַיִם) : le fond d'une maison, d'un navire ou d'un pays (Genèse 49:13 ; Jonas 1:5).
+H1826	se taire; rester silencieux; cesser	דמם
+H6459	idole sculptée	פסל
+H8573	offrande agitée; mouvement	נוף	nom f.	La « tenoufa » : une offrande que le prêtre agite devant Dieu (Lévitique 7:30).
+H1926	majesté; splendeur; éclat	הדר
+H543	vraiment; amen	אמן	adverbe	« Amen » : « c'est vrai, qu'il en soit ainsi ». Même racine que « croire » (אָמַן) et « vérité » (אֱמֶת).
+H7562	méchanceté; iniquité	רשע
+H7493	trembler; faire trembler; secouer	רעש
+H3639	honte; confusion	כלם
+H6509	porter du fruit; être fécond	פרה
+H3801	tunique	-
+H6224	dixième	עשר	adjectif
+H2266	s'unir; s'allier; se joindre	חבר
+H4417	sel	-
+H2513	portion; part de champ; flatterie	חלק
+H4513	retenir; refuser; empêcher	מנע
+H3836	blanc	לבן	adjectif
+H6260	bouc; mâle du petit bétail	-
+H8518	pendre; suspendre	תלה
+H974	éprouver; mettre à l'épreuve	בחן
+H4296	lit; litière	נטה
+H1259	grêle	-
+H3259	fixer; désigner; se rencontrer	יעד
+H1314	parfum; baume	-
+H6438	angle; coin; chef	-
+H5081	généreux; noble; prince	נדב	adjectif
+H5079	impureté; menstrues	-
+H2154	plan (mauvais); infamie; débauche	זמם
+H7110	colère; rage; irritation	קצף
+H2689	trompette	-
+H7151	ville	-
+H8300	survivant; rescapé	שרד
+H1819	ressembler; comparer; penser	דמה
+H8213	s'abaisser; être humilié	שפל
+H3577	mensonge; tromperie	כזב
+H8345	sixième	-	numéral
+H2530	désirer; convoiter	חמד	verbe	Le verbe du dixième commandement : « Tu ne convoiteras pas » (Exode 20:14).
+H8392	arche; coffre	-	nom f.	Le mot de l'arche de Noé (Genèse 6:14) et du panier où fut déposé Moïse (Exode 2:3).
+H6601	séduire; persuader; être naïf	פתה
+H7399	biens; richesses; possessions	רכש
+H4487	compter; assigner; désigner	מנה
+H7939	salaire; récompense	שכר
+H8181	cheveu; poil	שער
+H2498	passer; changer; se renouveler	חלף
+H5074	fuir; errer; s'enfuir	נדד
+H6413	rescapé; survivance; délivrance	פלט
+H7185	être dur; être difficile; s'endurcir	קשה
+H1310	cuire; bouillir; mûrir	בשל
+H1065	pleurs; larmes	בכה
+H2449	être sage; devenir sage	חכם
+H5488	roseau; jonc; papyrus (« mer des Roseaux »)	-	nom m.	Dans « Yam Souf » (יַם סוּף), la « mer des Roseaux » : la mer Rouge de la tradition.
+H8066	huitième	-	adjectif
+H7848	acacia	-
+H4598	manteau; robe de dessus	-
+H4541	idole en métal fondu; statue coulée	נסך
+H5956	cacher; dissimuler; se cacher	עלם
+H4604	infidélité; trahison	מעל
+H183	désirer; avoir envie de	אוה
+H3474	être droit; être juste	ישר
+H8251	abomination; idole abominable	שקץ
+H550	Amnon	-	nom propre (personne)
+H6346	gouverneur; préfet	-
+H8433	réprimande; correction; preuve	יכח
+H7287	dominer; piétiner; gouverner	רדה
+H2204	vieillir; être vieux	זקן
+H2820	retenir; épargner; s'abstenir	חשך
+H7136	rencontrer; arriver par hasard	קרה
+H3887	se moquer; railler	לוץ
+H4170	piège; lacet; appât	יקש
+H117	puissant; magnifique; noble	אדר	adjectif
+H3104	jubilé; sonnerie de corne de bélier	יבל	nom m.	L'« année du jubilé » (שְׁנַת הַיּוֹבֵל, Lévitique 25) est annoncée par une sonnerie de corne ; de ce mot vient « jubilé ».
+H2254	lier; saisir en gage; détruire; ruiner	חבל
+H3727	propitiatoire (couvercle de l'arche)	כפר	nom f.	Le couvercle d'or de l'arche de l'alliance, d'où Dieu parlait (Exode 25:17-22). De la racine « expier » (כָּפַר).
+H6341	piège; filet; plaque de métal	-
+H2856	sceller; fermer; cacheter	חתם
+H5423	arracher; rompre; déchirer	נתק
+H4546	route; chaussée; voie	סלל
+H7854	adversaire; le Satan	שטן	nom m.	Dans le livre de Job, « le Satan » (avec l'article) est un accusateur au service du tribunal divin ; le mot signifie d'abord « adversaire ».
+H4161	sortie; source; origine	יצא
+H5360	vengeance	-
+H1100	vaurien; perversité; destruction	-	nom m.	On le trouve dans « fils de Bélial » : des vauriens.
+H2713	sonder; examiner; explorer	חקר
+H7797	se réjouir; exulter	שוש
+H8052	nouvelle; rumeur; message	שמע
+H361	vestibule; porche	-
+H8577	grand monstre marin; serpent; chacal	-
+H6504	se séparer; se disperser	פרד
+H7358	utérus; matrice	רחם
+H5713	témoignage; rappel	עוד
+H3867	emprunter; s'attacher; se joindre	לוה
+H6510	génisse; vache	-
+H3394	lune	-
+H5787	aveugle	עור	adjectif
+H4046	fléau; épidémie; défaite	נגף
+H5404	aigle; vautour	-
+H4888	onction; huile d'onction	משח
+H2905	rangée; rang	-
+H5071	offrande volontaire; générosité	נדב
+H6035	humble; doux; affligé	ענה	adjectif
+H4692	siège; blocus; rempart	צור
+H6923	devancer; précéder; aller au-devant	קדם
+H3021	se fatiguer; s'épuiser; travailler dur	יגע
+H5410	sentier; chemin	-
+H5833	aide; secours	עזר
+H6685	jeûne	צום
+H5591	tempête; ouragan	סער
+H7605	reste; surplus	שאר
+H191	insensé; sot	-
+H1952	richesse; fortune	הון
+H1823	ressemblance; image; forme	דמה
+H5110	errer; s'enfuir; hocher la tête	נוד
+H1396	être fort; l'emporter; prévaloir	גבר
+H2340	Hivvite	-	nom (peuple)
+H4775	se révolter; se rebeller	מרד
+H6227	fumée	עשן
+H3863	si; ah si!	-	particule
+H644	cuire; faire cuire (du pain)	אפה
+H7837	aube; aurore	שחר
+H7337	s'élargir; être large	רחב
+H8032	avant-hier	-	adverbe
+H5258	verser (une libation); fondre (un métal)	נסך
+H2963	déchirer; dévorer	טרף
+H7270	espionner; explorer; marcher	רגל
+H5699	chariot; char à bœufs	-
+H7860	officier; scribe; surveillant	-
+H5034	se faner; tomber; être insensé	נבל
+H2833	pectoral (du grand prêtre)	-	nom m.	Le pectoral orné de douze pierres, une pour chaque tribu (Exode 28:15-30).
+H6532	voile du sanctuaire	-	nom f.	Le rideau qui séparait le lieu saint du saint des saints (Exode 26:31-33).
+H4539	rideau; voile; écran	סכך
+H5145	diadème; consécration; nazir	נזר
+H6597	soudain; tout à coup	-	adverbe
+H957	butin; pillage	בזז
+H5006	mépriser; blasphémer	נאץ
+H8025	tirer; dégainer	שלף
+H8444	issue; limite; frontière	יצא
+H2672	tailler; creuser; extraire	חצב
+H6342	trembler; craindre; s'effrayer	פחד
+H3708	irritation; dépit; chagrin	כעס
+H1897	méditer; murmurer; réfléchir	הגה
+H8467	supplication; demande de grâce	חנן
+H6403	échapper; sauver; mettre en sûreté	פלט
+H2435	extérieur; du dehors	-	adjectif
+H7701	ravage; violence; destruction	שדד
+H200	folie; sottise	-
+H5397	souffle; haleine; esprit	נשם	nom f.	Le « souffle de vie » insufflé à Adam (Genèse 2:7). Le mot est devenu, en hébreu rabbinique, l'âme.
+H1777	juger; plaider	דין
+H6672	midi; plein jour; fenêtre (ouverture de lumière)	צהר	nom m.	« Midi » est le sens courant (forme plurielle צָהֳרַיִם). Le sens « fenêtre » ou « ouverture de lumière » ne se trouve qu'en Genèse 6:16 (l'arche).
+H1478	expirer; mourir	גוע
+H6412	fugitif; rescapé	פלט
+H6810	petit; jeune; cadet	צער	adjectif
+H8537	intégrité; innocence; perfection	תמם
+H60	deuil; lamentation	אבל
+H7921	perdre ses enfants; priver; avorter	שכל
+H5344	percer; désigner; maudire	נקב
+H2347	épargner; avoir pitié	חוס
+H5794	fort; violent; dur	עזז	adjectif
+H7699	sein; mamelle	-
+H697	sauterelle; criquet	רבה
+H5526	couvrir; protéger; abriter	סכך
+H3489	piquet; pieu; cheville	-
+H5688	cordon; corde; touffu (branches)	-
+H5137	asperger	נזה
+H3518	s'éteindre; éteindre	כבה
+H2895	être bon; être bien; faire du bien	טוב	verbe
+H188	hélas; malheur	-	interjection
+H1935	majesté; splendeur; dignité	-
+H6456	idole taillée; statue	פסל
+H2483	maladie; souffrance	חלה
+H5949	acte; exploit; œuvre	עלל
+H343	malheur; ruine; désastre	-
+H1319	annoncer une bonne nouvelle	בשר	verbe	De ce verbe vient « Évangile » en grec (« bonne nouvelle ») ; le sens premier est « annoncer des nouvelles ».
+H4410	royauté; royaume	מלך
+H7326	être pauvre; manquer de	רוש
+H3805	chapiteau (de colonne)	-
+H4350	base; socle (de bronze)	כון
+H6490	ordres; préceptes; commandements	פקד	nom m.	Mot des Psaumes, surtout le Psaume 119 : les « ordonnances » de Dieu.
+H4599	source; fontaine	-
+H8462	commencement; au début	חלל
+H6522	Perizzite	-	nom (peuple)
+H2344	sable	חול
+H8254	peser	שקל
+H5227	en face de; devant	-	adverbe
+H8142	sommeil	ישן
+H8543	hier	-	adverbe
+H2664	fouiller; chercher; se déguiser	חפש
+H1215	gain (injuste); profit	בצע
+H1548	raser; se raser	גלח
+H6148	garantir; se porter garant; mêler	ערב
+H2964	proie; nourriture; feuille fraîche	טרף
+H4522	corvée; travaux forcés; tribut	-
+H5065	presser; exiger; harceler	נגש
+H2143	souvenir; mémoire; mention	זכר	nom m.
+H4744	convocation; assemblée sainte; lecture	קרא	nom m.	Désigne les assemblées saintes des fêtes (Lévitique 23) ; en hébreu rabbinique, « Mikra » est aussi la Bible (ce qu'on lit).
+H2094	briller; avertir	זהר
+H7810	pot-de-vin; cadeau	-
+H8486	sud; Téman	ימן
+H3547	exercer la prêtrise	כהן
+H906	lin; toile de lin	בדד
+H6223	riche	עשר	adjectif
+H3595	bassin; cuve (de bronze)	-
+H7941	boisson forte; liqueur fermentée	שכר
+H8446	explorer; parcourir; chercher	תור
+H4805	rébellion; entêtement	מרה
+H3323	huile (fraîche); huile d'olive	צהר
+H4334	plaine; terrain plat	ישר
+H3996	entrée; coucher du soleil; couchant	בוא
+H7080	pratiquer la divination; deviner	קסם
+H3276	être utile; profiter	יעל
+H4686	filet; forteresse	-
+H6974	se réveiller; s'éveiller	קוץ
+H5850	couronne	עטר
+H3569	Couchite; Éthiopien	-	nom (peuple)
+H1832	larme	-
+H7845	fosse; tombeau; ruine	-
+H5347	femelle; féminin	נקב
+H5828	aide; secours	עזר	nom m.	Dans « une aide qui lui corresponde » (עֵזֶר כְּנֶגְדּוֹ), l'être humain créé pour Adam (Genèse 2:18).
+H5310	briser; disperser	נפץ
+H4138	naissance; patrie; lignée	ילד
+H5275	sandale	נעל
+H6297	cadavre; dépouille	פגר
+H8172	s'appuyer; se reposer sur	שען
+H3584	mentir; nier; démentir	כחש
+H8259	se pencher; regarder (d'en haut)	שקף
+H665	cendre	-
+H2658	creuser; fouiller; avoir honte	חפר
+H4962	homme; gens (« peu d'hommes »)	-	nom m.	Uniquement au pluriel (מְתֵי), surtout dans « peu d'hommes » (מְתֵי מִסְפָּר) : Genèse 34:30 ; Deutéronome 4:27.
+H4929	garde; poste; prison	שמר
+H8138	répéter; changer; faire une seconde fois	שנה	verbe	De ce verbe vient « Michna » (מִשְׁנָה) : l'enseignement qu'on répète pour l'apprendre.
+H4496	repos; lieu de repos	נוח
+H1639	retrancher; diminuer; enlever	גרע
+H5619	lapider	סקל
+H4591	être peu nombreux; diminuer	מעט
+H4289	brasero; pelle à braise	-
+H7568	filet; réseau	-
+H7050	fronde	קלע
+H1969	hîn (mesure de liquide)	-
+H7281	instant; moment	רגע
+H6581	se répandre; s'étendre	פשה
+H3971	défaut; tare; tache	-
+H1438	couper; abattre; briser	גדע
+H8581	avoir en horreur; abhorrer	תעב
+H1881	décret; édit; loi	-
+H5633	prince philistin; essieu	-
+H6793	bouclier (grand); épine; crochet	-
+H8342	joie; allégresse	שוש
+H2195	fureur; indignation	זעם
+H8457	prostitution; infidélité	זנה
+H3462	dormir	ישן
+H6491	ouvrir (les yeux); voir	פקח
+H8378	désir; convoitise	אוה
+H2637	manquer; faire défaut; diminuer	חסר
+H7926	épaule; nuque; Sichem (région)	שכם
+H5804	Gaza	-	nom propre (lieu)
+H6818	cri; plainte	צעק
+H3617	destruction; achèvement; entièrement	כלה
+H2486	loin de moi ! Dieu m'en garde !	-	interjection
+H5503	faire du commerce; trafiquer	סחר
+H7936	louer; engager (à salaire)	שכר
+H7342	large; spacieux	רחב	adjectif
+H7666	acheter du blé; vendre du grain	-
+H8551	soutenir; tenir ferme	תמך
+H5475	conseil; assemblée intime; secret	יסד
+H7934	voisin; habitant	שכן
+H5413	verser; couler; fondre	נתך
+H6541	sabot (fendu)	-
+H4185	bouger; quitter; s'éloigner	מוש
+H4549	fondre; se dissoudre; défaillir	מסס
+H1300	éclair	ברק
+H7806	tordre; tresser	שזר
+H3828	encens (oliban)	לבן
+H7686	errer; s'égarer; se tromper	שגה
+H2682	herbe; verdure; poireau	-
+H1779	jugement; justice; procès	דין	nom m.	Le mot « din » : le tribunal rabbinique est un « beit din » (בֵּית דִּין).
+H3895	joue; mâchoire	-
+H5428	arracher; déraciner	נתש
+H857	venir; arriver	אתה
+H7834	ciel; nuage	שחק
+H7580	rugir; mugir	שאג
+H6684	jeûner	צום
+H7737	égaler; mettre au niveau; ressembler	שוה
+H2374	voyant; visionnaire	חזה
+H7817	s'incliner; être abaissé	שחח
+H7768	crier à l'aide; appeler au secours	שוע
+H4039	rouleau (de parchemin)	גלל	nom f.	Les cinq « méguilot » (Cantique, Ruth, Lamentations, Ecclésiaste, Esther) sont lues sur de petits rouleaux.
+H8414	vide; chaos; néant	-	nom m.	Dans « informe et vide » (תֹהוּ וָבֹהוּ, « tohu-bohu »), Genèse 1:2.
+H2425	vivre	חיה	verbe
+H8673	quatre-vingt-dix	-	numéral
+H7019	été; fruits d'été; récolte	-
+H1237	vallée; plaine	בקע
+H5595	balayer; emporter; ajouter	ספה
+H2860	gendre; époux; fiancé	חתן
+H6279	prier; supplier; implorer	עתר
+H6105	être puissant; fermer (les yeux)	עצם
+H7620	semaine; sept (« fête des semaines »)	שבע	nom m.	La fête de Chavouot, « fête des semaines » (חַג הַשָּׁבֻעוֹת), vient de ce mot.
+H6879	avoir la lèpre; être lépreux	צרע
+H7950	neige	-
+H5953	agir; glaner; maltraiter	עלל
+H7991	officier (de char; de troisième rang); instrument à trois cordes	-	nom m.	Le sens le plus courant est celui d'officier, le « troisième » homme du char (Exode 14:7 ; 2 Rois 7:2). Un autre emploi désigne un instrument à trois cordes, triangle ou luth (1 Samuel 18:6).
+H8403	modèle; plan; forme	בנה
+H3247	fondation; base	יסד
+H4634	rangée; disposition; ordre de bataille	-	nom f.	Un même sens, « mise en ordre » : les rangées de pains ou de lampes du sanctuaire (Exode 39:37 ; Lévitique 24:6) et la ligne de bataille (1 Samuel 17).
+H457	idole; néant; vanité	-	nom m.
+H4120	vite; promptement	מהר	adverbe
+H5251	étendard; signal; mât	-
+H2363	se hâter; se dépêcher	חוש
+H4733	refuge; asile	קלט	nom m.	Les « villes de refuge » (עָרֵי מִקְלָט) abritaient l'auteur d'un homicide involontaire (Nombres 35).
+H8219	Shéfélah (plaine du littoral); basses terres	שפל
+H7682	être élevé; protéger; être inaccessible	שגב
+H7488	verdoyant; frais; prospère	-	adjectif
+H8056	joyeux; heureux	שמח	adjectif
+H5944	chambre haute; étage; montée	עלה	nom f.	Une chambre à l'étage. En hébreu moderne, « aliya » est la montée en Israël.
+H7878	méditer; parler; se plaindre	שיח
+H7457	affamé	רעב	adjectif
+H5768	nourrisson; petit enfant	עלל
+H1265	cyprès; sapin; pin	-	nom m.	L'identification de l'arbre est discutée (cyprès, sapin, pin ou genévrier). Son bois servait au Temple (1 Rois 5–6) et aux instruments de musique (2 Samuel 6:5).
+H8561	palmette; motif de palmier (décor)	-	nom f.	Uniquement un décor sculpté (1 Rois 6:29 ; Ézéchiel 40–41), à ne pas confondre avec le palmier vivant (תָּמָר).
+H6957	cordeau; ligne; règle	קוה
+H3187	être inscrit dans une généalogie	יחש	verbe	De ce verbe vient « yihous » : l'ascendance, le pédigrée.
+H2186	rejeter; abandonner	זנח
+H6184	tyran; puissant; terrible	ערץ
+H4268	refuge; abri	חסה
+H3974	luminaire; astre	אור	nom m.	Les « deux grands luminaires » : le soleil et la lune (Genèse 1:16).
+H8482	inférieur; du dessous; plus bas	-	adjectif
+H1709	poisson	-
+H7937	s'enivrer; être ivre	שכר
+H4945	échanson; boisson; arrosage	שקה
+H2400	pécheur; coupable	חטא
+H7324	vider; verser	רוק
+H7872	vieillesse; cheveux blancs	-
+H2201	cri; clameur	זעק
+H2974	consentir; accepter; entreprendre	יאל
+H3811	se lasser; s'épuiser	לאה
+H7579	puiser (de l'eau)	שאב
+H7533	écraser; briser	רצץ
+H199	mais; cependant; en vérité	-	adverbe
+H6556	brèche; fissure	פרץ
+H6025	raisin; grain de raisin	-
+H7641	épi; courant d'eau	-	nom f.	Le « shibbolet » (Juges 12:6) : le mot qui permit de distinguer les Éphraïmites, qui disaient « sibbolet ».
+H7455	mal; méchanceté	רעע
+H2710	graver; décréter; prescrire	חקק
+H3905	opprimer; presser	לחץ
+H4201	montant de porte; poteau	-	nom f.	La « mezouza » : le parchemin fixé au montant de la porte (Deutéronome 6:9).
+H3238	opprimer; maltraiter	ינה
+H6249	onze (dans « onze jours »)	-	numéral
+H4295	en bas; vers le bas	-	adverbe
+H7785	jambe; cuisse	-
+H7684	erreur; faute involontaire	שגג	nom f.	Une faute commise par inadvertance : elle appelle un sacrifice (Lévitique 4).
+H819	culpabilité; faute; sacrifice de réparation	-
+H8217	bas; humble	שפל	adjectif
+H2206	barbe	-
+H5362	faire le tour; encercler; frapper	נקף
+H3852	flamme	-
+H1346	orgueil; majesté	גאה
+H1576	acte (bon ou mauvais); rétribution	גמל
+H2638	manquant; dépourvu de	חסר	adjectif
+H2426	armée; force; rempart	-
+H5051	éclat; lumière	נגה
+H650	lit de torrent; canal; fort	-
+H7429	piétiner; fouler	רמס
+H4339	droiture; équité; concorde	ישר
+H3308	beauté	יפה
+H4209	dessein; projet; ruse	זמם
+H6612	naïf; simple; crédule	-	adjectif
+H402	nourriture; aliment	אכל
+H5929	feuille; feuillage	עלה
+H3607	retenir; interdire; empêcher	כלא
+H3537	cruche; jarre	-
+H7233	dix mille; myriade	רבב
+H6679	chasser; guetter; capturer	צוד
+H2532	désir; chose précieuse	חמד
+H403	certes; en vérité; mais	-	adverbe
+H1556	rouler; faire rouler	גלל
+H8088	renommée; bruit	שמע
+H4731	bâton; baguette	-
+H2224	se lever (soleil); briller	זרח
+H887	sentir mauvais; se rendre odieux	באש
+H2821	s'obscurcir; être sombre	חשך
+H1061	prémices; premiers fruits	בכר	nom m.	Les prémices que l'on offre à Dieu (Exode 23:19) : de là la fête de « Bikourim ».
+H4526	cadre; bordure; forteresse	סגר
+H3730	bouton; bulbe (décoratif); chapiteau	-	nom m.	Sur le chandelier, un bouton en forme de bulbe (Exode 25:31-36) ; en Amos 9:1 et Sophonie 2:14, le haut d'une colonne, le chapiteau.
+H4118	vite; promptement	מהר
+H4726	source; fontaine	קור
+H1513	braise; charbon ardent	-
+H8671	neuvième	-	adjectif
+H3576	mentir; décevoir	כזב
+H7206	Rubénite	-	nom (peuple)
+H5984	Ammonite	-	nom (peuple)
+H5496	inciter; séduire; pousser	סות
+H5036	insensé; stupide; impie	נבל	adjectif
+H4608	montée; degré; escalier	עלה
+H5197	dégoutter; couler goutte à goutte	נטף
+H8505	peser; mesurer; régler	תכן
+H7015	complainte; élégie	קון	nom f.	Le genre de chant funèbre dont relève le livre des Lamentations (« Qinot »).
+H1305	purifier; choisir; examiner	ברר
+H3932	se moquer; railler	לעג
+H5411	Netinim (serviteurs du Temple)	נתן	nom (peuple)
+H8469	supplication; prière de grâce	חנן
+H6757	ombre de la mort; obscurité profonde	-	nom m.	« La vallée de l'ombre de la mort » (Psaume 23:4) : le mot signifie plutôt « ténèbres profondes ».
+H1792	écraser; briser; opprimer	דכא
+H2441	palais (de la bouche); bouche	-
+H2986	conduire; apporter	יבל
+H2742	or (fin); diligent; décidé	-	nom m.	Du sens « tranché, aigu » : l'or (en poésie), l'homme zélé et décidé ; le mot désigne aussi un traîneau à dents pour battre le grain.
+H7588	vacarme; tumulte	שאה
+H7549	firmament; voûte du ciel	רקע	nom m.	Genèse 1:6-8 : la voûte que Dieu étend pour séparer les eaux.
+H7430	ramper; se glisser	רמש
+H7431	reptile; petite bête qui rampe	רמש
+H6754	image; statue	-	nom m.	Dans « à notre image » (בְּצַלְמֵנוּ), Genèse 1:26.
+H4305	faire pleuvoir; pleuvoir	מטר
+H6087	peiner; affliger; façonner	עצב
+H3724	rançon; prix du rachat	כפר
+H6718	chasse; gibier	צוד
+H6238	s'enrichir	עשר
+H1107	sans; sauf; excepté	-	préposition
+H367	terreur; épouvante	-
+H5141	anneau (de nez ou d'oreille)	-
+H8401	paille	-
+H309	tarder; s'attarder	אחר
+H4979	don; cadeau	נתן
+H7086	écuelle; plat creux	קער
+H4372	couverture (de la tente); couvercle	כסה
+H8318	petit animal qui grouille; bestiole rampante	שרץ
+H572	sac (de grain)	-
+H249	indigène; autochtone; natif du pays	-
+H5561	aromate; épice (d'encens)	-
+H931	pouce (de la main); gros orteil	-
+H5536	panier	-
+H4394	installation; consécration; sertissage (de pierres)	מלא		Au pluriel : le rite d'investiture des prêtres. Le mot vient de « remplir » : on remplit la main du prêtre.
+H5424	teigne; gale du cuir chevelu	-
+H1375	coupe; gobelet	-
+H8476	peau de tahash (dugong ?); cuir de tahash	-		Animal non identifié avec certitude : on propose le dugong (d'après l'arabe), le dauphin, le blaireau ou une antilope. Les anciennes versions grecques y voient plutôt un cuir teint couleur hyacinthe. Il sert à couvrir le Tabernacle.
+H2471	gâteau (rond, souvent percé)	-
+H1714	étendard; bannière (de camp)	דגל
+H3775	jeune brebis; agneau	-
+H3924	boucle; ganse	-
+H2373	poitrine (d'une bête sacrifiée)	-
+H2101	écoulement (maladie impure)	זוב
+H8317	grouiller; fourmiller	שרץ
+H3999	déluge	-
+H6711	rire; se moquer; jouer	צחק
+H2557	levain; pain levé	חמץ
+H4550	départ; étape (de marche); voyage	נסע
+H934	tache blanche (sur la peau)	-
+H4276	moitié; milieu	חצה
+H2893	purification; pureté	טהר
+H1062	droit d'aînesse; primogéniture	בכר
+H8449	tourterelle	-
+H8453	résident; habitant étranger; hôte	ישב
+H1851	mince; fin; maigre	דקק
+H6016	omer (mesure de grain); gerbe	-
+H3516	foie	-
+H6536	rompre; diviser (le sabot)	פרס
+H6854	grenouille	-
+H6363	prémices (premier-né qui « ouvre » la matrice)	פטר
+H4701	turban (du grand prêtre)	-
+H5997	compagnon; prochain	-
+H7677	jour de repos solennel; chômage complet	שבת
+H3508	lobe du foie	יתר
+H1625	rumination; ce qu'on remâche	גרר
+H632	engagement; interdit que l'on s'impose	אסר
+H3653	socle; piédestal (de la cuve)	-
+H7916	salarié; ouvrier à gage	שכר
+H6525	bourgeon; fleur	פרח
+H6190	prépuce	ערל
+H2881	tremper; plonger	טבל
+H5139	nazir; consacré (qui s'abstient de vin et ne se coupe pas les cheveux)	נזר
+H7275	lapider	רגם
+H4736	acquisition; troupeau acquis	קנה
+H6154	mélange; trame (d'un tissu)	ערב
+H4478	manne	-
+H7822	inflammation; ulcère	-
+H2213	couronne; moulure en couronne	זור
+H7165	crochet; agrafe	-
+H2287	faire un pèlerinage; célébrer une fête	חגג
+H7613	tumeur; élévation (sur la peau)	נשא
+H1353	rachat; droit de rachat; rédemption	גאל
+H6616	cordon; fil	פתל
+H2748	magicien (d'Égypte)	-
+H8263	chose abominable; idole détestable	שקץ
+H4749	ouvrage martelé	-
+H5348	tacheté	נקד
+H6622	interpréter (un rêve)	פתר
+H8519	murmure; plainte	לון
+H7902	dépôt (de rosée); union charnelle	שכב
+H5736	rester en surplus; déborder	עדף
+H8359	chaîne (d'un tissu)	-
+H1423	chevreau	-
+H5391	mordre	נשך
+H7607	chair; proche parent	שאר
+H3550	sacerdoce	כהן
+H3211	né (dans la maison)	ילד
+H5409	morceau (de viande)	נתח
+H7718	onyx (ou béryl)	-		Pierre précieuse dont l'identification reste incertaine : onyx, béryl, chrysoprase, malachite ou cornaline selon les versions.
+H3843	brique	לבן
+H231	hysope	-
+H8544	forme; image; ressemblance	-
+H4465	marchandise; vente	מכר
+H3767	jarret; patte (de sauterelle)	כרע
+H7551	broder	רקם
+H73	ceinture (du prêtre)	-
+H4865	sertissage; chaton (pierre précieuse)	שבץ
+H6895	maudire; invectiver	קבב
+H5470	prison; cachot	-
+H24	abîb (épi vert; premier mois du printemps)	-
+H4225	assemblage; couture	חבר
+H2838	tringle; baguette (reliant les colonnes)	חשק
+H2805	ceinture tissée (de l'éphod)	חשב
+H8571	lobe (de l'oreille)	-
+H2670	libre; affranchi	-
+H6013	profond	עמק
+H6544	dénuder; laisser aller (les cheveux); rejeter	פרע
+H6915	s'incliner; se courber	קדד
+H3632	entier; complet (holocauste)	כלל
+H3004	terre ferme; sol sec	יבש
+H2368	sceau; cachet	חתם
+H3425	héritage; possession	ירש
+H1538	crâne; tête (dans un recensement)	-
+H4033	séjour; résidence d'étranger	גור
+H5172	deviner; pratiquer la divination	נחש
+H2836	s'attacher; désirer	חשק
+H781	fiancer; promettre en mariage	ארש
+H5144	se consacrer; s'abstenir	נזר
+H4959	tâter; palper	משש
+H7668	grain; blé	שבר
+H6157	essaim (de mouches piquantes, de taons)	-		Quatrième plaie d'Égypte. La version grecque traduit « mouche-chien » ; la tradition talmudique y voit un mélange de bêtes sauvages.
+H5106	décourager; annuler; empêcher	נוא		Nombres 32:7 « décourager » ; Nombres 30:6 « annuler ».
+H7550	galette mince	רקק
+H6124	rayé	עקד
+H6472	clochette	פעם
+H3725	expiation	כפר
+H234	mémorial (partie de l'offrande qui est brûlée)	זכר
+H7147	hostilité; opposition	קרה
+H3322	poser; placer; dresser	יצג
+H2789	tesson; morceau de poterie	-
+H7390	tendre; doux; faible	רכך
+H1973	plus loin; au-delà	-
+H6218	dixième; dix cordes	עשר
+H7387	à vide; en vain	ריק
+H1710	poisson	דגה
+H8574	four	-
+H2673	diviser en deux; partager	חצה
+H4171	échanger; changer	מור
+H6633	faire la guerre; servir (comme soldat)	צבא
+H8316	incendie; combustion	שרף
+H1277	gras; bien nourri	ברא
+H1433	grandeur; majesté	גדל
+H6135	stérile	עקר
+H5392	intérêt; usure	נשך
+H7251	accroupi; se coucher	רבע
+H7473	berger	רעה
+H182	à cause de; au sujet de	-
+H5327	se détruire; être détruit	נצה
+H6603	gravure; sculpture	פתח
+H7757	pan; bord (d'un vêtement)	-
+H1558	à cause de; en raison de	גלל
+H2102	bouillir; agir avec arrogance	זיד
+H3179	s'échauffer; concevoir	יחם
+H119	être rouge	אדם
+H1331	virginité	-
+H4916	envoi; cadeau d'adieu	שלח
+H2966	bête déchirée (par un fauve)	טרף
+H4340	corde (de tente)	-
+H8156	fendre; déchirer	שסע
+H3544	faible; terne	כהה
+H4303	mets délicat; friandise	טעם
+H2921	tacheté; rapiécé	טלא
+H7647	abondance	שבע
+H1165	bétail	בער
+H8262	abhorrer; avoir en horreur	שקץ
+H5450	portage; corvée de porteur	סבל
+H5572	buisson d'épines (le buisson ardent)	-
+H7067	jaloux	קנא
+H8246	veiller; être en éveil	שקד
+H4345	grille	-
+H125	rougeâtre	אדם
+H4371	taxe; contribution (sur le butin)	כסס
+H6785	laine	-
+H6593	lin	-
+H6118	talon; en retour de; parce que	עקב
+H8389	forme; aspect	תאר
+H1880	graisse; cendres grasses (de l'autel)	דשן
+H5697	génisse	-
+H1250	blé; grain	-
+H3689	flanc; reins	-
+H4172	crainte; terreur	ירא
+H6720	provision; vivres	-
+H994	de grâce; pardon	-
+H7306	flairer; sentir	רוח
+H5055	donner des coups de corne	נגח
+H3364	se réveiller	יקץ
+H1602	rejeter avec dégoût	געל
+H436	chêne; térébinthe	-
+H3682	couverture; vêtement	כסה
+H6973	éprouver du dégoût; craindre	קוץ
+H6237	prélever la dîme	עשר
+H3535	agnelle; brebis	כבש
+H7193	écaille (de poisson); cuirasse	-
+H4455	mâchoires	-
+H4022	chose précieuse; trésor	-
+H6781	bracelet	-
+H1736	mandragores	-		Traduction traditionnelle, discutée par les botanistes.
+H5394	chasser; arracher	נשל
+H5063	plaie; fléau	נגף
+H6569	excrément; fiente	-
+H1067	fille aînée	בכר
+H6531	dureté; oppression (travail forcé)	-
+H5670	prendre en gage; prêter sur gage	עבט
+H7408	acquérir; amasser	רכש
+H6623	interprétation (d'un rêve)	פתר
+H611	accident; malheur	-
+H8029	descendant à la troisième génération	שלש
+H7603	levain; pâte levée	שאר
+H7698	petit (d'un animal); portée; produit	-		Le petit qui sort du ventre de sa mère (Ex 13:12 ; Dt 7:13).
+H451	queue grasse (de l'agneau)	-
+H5579	nageoire	-
+H4348	brûlure	כוה
+H3849	log (mesure de liquide)	-
+H4134	s'appauvrir; s'abaisser	מוך
+H8059	remise (de dettes); année sabbatique	שמט
+H3738	creuser; acheter	כרה
+H1590	voleur	גנב
+H178	nécromancien; esprit des morts; médium	-		Dans Job 32:19, un mot de même écriture signifie « outre (à vin) ».
+H3807	piler; broyer	כתת
+H5359	vengeance	נקם
+H2030	enceinte	הרה
+H1086	s'user; vieillir	בלה
+H1166	posséder (comme maître); épouser	בעל
+H8201	jugement; châtiment	שפט
+H2000	mettre en déroute; troubler	המם
+H8008	manteau; vêtement	-
+H3342	cuve (de pressoir); pressoir	-
+H645	alors; donc	-
+H1494	tondre; couper	גזז
+H6731	lame d'or (du turban du grand prêtre); fleur	-
+H6206	trembler; redouter	ערץ
+H1624	provoquer; irriter	גרה
+H6298	rencontrer; tomber sur	פגש
+H6900	sépulture; tombeau	קבר
+H3833	lion; lionne	-
+H5383	prêter à intérêt; exiger	נשה
+H4272	briser; transpercer	מחץ
+H599	se mettre en colère	אנף
+H6119	talon; trace; arrière	עקב
+H7064	nid	-
+H7411	jeter; tromper	רמה
+H386	permanent; qui coule toujours	-
+H707	tisser	ארג
+H2981	récolte; produit de la terre	יבל
+H8558	palmier	-
+H6049	pratiquer la magie; deviner	ענן
+H6936	sommet de la tête	-
+H2134	pur; limpide	זכך
+H3049	devin; esprit familier	ידע
+H1920	repousser; chasser	הדף
+H354	cerf	-
+H5903	nu; nudité	-
+H6561	arracher; briser	פרק
+H7075	acquisition; possession	קנה
+H7054	tige (de blé); blé sur pied	קום
+H1367	frontière; territoire	גבל
+H8027	faire trois; tripler	שלש
+H1681	calomnie; mauvaise réputation	-
+H811	grappe (de raisin)	-
+H5408	découper; mettre en morceaux	נתח
+H4385	écrit; inscription	כתב
+H3344	brûler	יקד
+H8042	à gauche; gauche	-
+H2401	péché; sacrifice pour le péché	חטא
+H7197	ramasser (du bois); recueillir	קשש
+H7648	rassasiement; abondance	שבע
+H5459	bien précieux; trésor propre	-
+H7543	parfumer	רקח
+H6958	vomir	קיא
+H2598	dédicace; inauguration	חנך
+H504	millier; clan; bœuf	-
+H6395	distinguer; mettre à part	פלא
+H1342	s'élever; triompher	גאה
+H2239	empan (mesure de longueur)	-
+H224	Ourim (objet de divination du grand prêtre)	-
+H3465	vieux; ancien	ישן
+H185	désir; envie	אוה
+H3418	vert; verdure	ירק
+H4315	le meilleur; la meilleure part	יטב
+H6202	briser la nuque	ערף
+H6458	tailler (une pierre ou du bois)	פסל
+H7847	dévier; s'écarter	שטה
+H4554	fourrage	-
+H485	gerbe	אלם
+H6948	prostituée sacrée	קדש
+H5168	nous	-
+H2590	embaumer; mûrir	חנט
+H3717	doubler; plier en deux	כפל
+H3795	pilé; pressé (huile pure)	כתת
+H4370	caleçon	כנס
+H1626	guéra (très petite mesure de poids)	-
+H6826	revêtement (de métal)	צפה
+H3536	four; fournaise	-
+H2208	vieillesse	זקן
+H2345	brun; foncé	-
+H7062	poignée	קמץ
+H4863	pétrin	שאר
+H7256	descendant à la quatrième génération	רבע
+H9	chose perdue	אבד
+H2138	mâle	זכר
+H2279	jointure; assemblage	חבר
+H7020	extrême; du bout	קצה
+H4021	bonnet; coiffure (des prêtres)	-
+H2799	travail d'artisan; taille	חרש
+H8278	vêtement tissé; vêtement de service	-		Uniquement dans l'expression « vêtements de service » (Ex 31:10 ; 39:1) : étoffe tressée ou brodée.
+H8157	fente; fissure	שסע
+H7146	calvitie	קרח
+H1372	calvitie du front	גבח
+H7903	écoulement (de semence)	שכב
+H3610	mélange de deux espèces	-
+H6302	rachat; rançon	פדה
+H5667	gage	עבט
+H2935	corbeille	-
+H5889	fatigué; épuisé	עיף
+H8596	tambourin	תפף
+H5068	offrir spontanément; s'engager volontairement	נדב
+H8135	haine	שנא
+H370	où ?	-
+H4864	élévation; offrande; charge	נשא
+H5140	couler; ruisseler	נזל
+H1877	herbe; verdure	דשא
+H3533	soumettre; assujettir	כבש
+H8159	regarder; se tourner vers	שעה
+H6475	ouvrir (la bouche)	פצה
+H6595	morceau (de pain)	פתת
+H6168	mettre à nu; vider	ערה
+H8655	théraphim (idoles du foyer)	-
+H6205	obscurité épaisse; nuée sombre	-
+H7564	méchanceté; iniquité	רשע
+H3884	si ce n'était; sans cela	-
+H7386	vide; vain	ריק
+H4843	être amer; rendre amer	מרר
+H4490	portion; part	מנה
+H5716	parure; ornement	עדה
+H4005	le meilleur; choix	בחר
+H2263	embrasser; étreindre	חבק
+H3391	mois	-
+H2940	goût; jugement; décret	טעם
+H1854	écraser; réduire en poudre	דקק
+H3452	désert; terre désolée	-
+H3173	unique; seul; fils unique	יחד
+H2902	enduire	טוח
+H2042	montagne	הרר
+H2194	maudire; être indigné	זעם
+H7633	captivité; captifs	שבה
+H7219	plante vénéneuse; poison	-
+H2873	égorger; abattre	טבח
+H4759	apparence; vision; miroir	ראה
+H2180	queue	-
+H5601	saphir	-
+H1878	être gras; réduire en cendres	דשן
+H6116	assemblée solennelle	עצר
+H7081	divination; oracle	קסם
+H1448	enclos; parc à bétail	גדר
+H6693	serrer; opprimer	צוק
+H3336	forme; dessein; penchant	יצר
+H6158	corbeau	-
+H7649	rassasié	שבע
+H5895	ânon	-
+H5095	conduire (un troupeau); guider	נהל
+H8058	relâcher; laisser en jachère	שמט
+H910	seul; à l'écart	בדד
+H1404	maîtresse; dame	גבר
+H4102	tarder; hésiter	מהה
+H6064	punir; infliger une amende	ענש
+H3257	pelle	-
+H7214	buffle sauvage; aurochs	-
+H6482	blessure; plaie	פצע
+H3835	être blanc; faire des briques	לבן
+H4411	lieu de séjour; halte	לון
+H4241	subsistance; chair vive	חיה
+H6452	passer par-dessus; épargner; boiter	פסח
+H4395	plénitude; récolte	מלא
+H2912	moudre	טחן
+H7117	bout; fin	קצה
+H7131	proche	קרב
+H2250	meurtrissure; trace de coup	חבר
+H4808	querelle; dispute	ריב
+H5692	galette (cuite sous la cendre)	-
+H6484	insister; presser	פצר
+H6651	entasser; amasser	צבר
+H2348	rivage; côte	-
+H1921	honorer; embellir	הדר
+H4207	fourchette; fourche	-
+H8333	chaîne; guirlande	-
+H8314	serpent brûlant (venimeux)	שרף
+H7852	poursuivre d'une haine; harceler	שטם
+H3784	pratiquer la sorcellerie	כשף
+H3909	secret; en secret	-
+H4457	pince; pincettes	-
+H4132	barre; joug; perche	מוט
+H4689	détresse; angoisse	צוק
+H342	hostilité; inimitié	איב
+H570	hier soir; hier	-
+H680	réserver; retirer à l'écart	אצל
+H6446	tunique	-
+H1802	puiser	דלה
+H4971	mesure; proportion; quantité	תכן
+H7347	meule	רחה
+H2392	force; puissance	חזק
+H1379	délimiter; border	גבל
+H8382	être double; aller par paires	תאם
+H4227	poêle; plaque à cuire	חבת
+H4531	épreuve; tentation	נסה
+H2994	belle-sœur (veuve du frère)	יבם
+H4236	vision	חזה
+H6185	sans enfant	ערר
+H2573	outre	-
+H4909	salaire	שכר
+H7298	auge; abreuvoir	-
+H225	consentir; se mettre d'accord	אות
+H5322	fleur; bouton; faucon; épervier	-		Deux mots distincts selon le contexte : la fleur (Is 18:5) et le faucon (Lv 11:16).
+H3986	qui refuse	מאן
+H7958	caille	-
+H1610	dos; corps	-
+H7184	cruche	קשה
+H4518	bassin; coupe sacrificielle	נקה
+H4142	rebord; enchâssement	סבב
+H7160	rayonner; avoir des cornes	קרן
+H3992	piquer; causer de la douleur	מאר
+H6734	frange; houppe; tsitsit	ציץ
+H6093	labeur; peine	עצב
+H5303	géant; tyran	נפל
+H3351	être vivant; être debout	קום
+H2564	bitume; ciment	-
+H6809	voile	צעף
+H2992	accomplir le lévirat; épouser la veuve de son frère	יבם
+H6162	gage; garantie	ערב
+H7710	dessécher; brûler (vent d'est)	שדף
+H7534	maigre; décharné	רקק
+H6487	dépôt	פקד
+H1733	tante paternelle	דוד
+H4947	linteau	שקף
+H2903	bandeau; fronteau (tefillin)	-
+H4396	sertissage; plénitude	מלא
+H4533	voile	-
+H6309	graisse; suif	-
+H7061	prendre une poignée	קמץ
+H6533	déchirer	פרם
+H8580	chouette (ou ibis); caméléon	-		Deux animaux impurs portent ce nom : un oiseau (Lv 11:18 ; Dt 14:16 : chouette, ibis ou cygne selon les versions) et un reptile (Lv 11:30 : le plus souvent le caméléon).
+H4556	dartre; tache sur la peau	ספח
+H6669	jaune; doré	צהב
+H7250	s'accoupler (bêtes)	רבע
+H1618	gale	-
+H7148	appelé; élu	קרא
+H3417	cracher	ירק
+H6772	soif	-
+H5637	être rebelle; se révolter	סרר
+H5848	se couvrir; s'envelopper; défaillir	עטף
+H3733	bélier gras; agneau gras	-
+H3018	travail; fruit du travail	יגע
+H7179	paille	-
+H3759	verger; jardin planté	-
+H7789	observer; guetter	שור
+H2108	sauf; excepté	-
+H4475	domination; empire	משל
+H2527	chaleur	חמם
+H750	long	ארך
+H3940	torche; flambeau	-
+H7058	farine	-
+H8535	intègre; complet	תמם
+H5640	boucher; cacher	סתם
+H3015	chagrin; affliction	יגה
+H6286	orner; glorifier	פאר
+H6901	recevoir; accueillir	קבל
+H7112	couper; trancher	קצץ
+H2161	projeter; comploter	זמם
+H5039	folie; infamie	נבל
+H615	prisonnier; captif	אסר
+H7456	avoir faim	רעב
+H577	de grâce; je t'en prie	-
+H2587	compatissant; miséricordieux	חנן
+H4696	front	-
+H7349	miséricordieux; compatissant	רחם
+H6455	boiteux	פסח
+H8593	couteau; rasoir	-
+H6975	épine	-
+H2487	changement; relève	חלף
+H202	force; vigueur; richesse	-
+H3906	oppression	לחץ
+H2782	trancher; décider	חרץ
+H7273	fantassin; piéton	רגל
+H4938	appui; soutien	שען
+H4740	angle; coin	קצע
+H4803	polir; arracher (les cheveux)	מרט
+H7385	vide; vanité	ריק
+H5532	être utile; servir	סכן
+H4103	trouble; confusion	המם
+H1988	ici; jusqu'ici	-
+H61	en vérité; hélas	-
+H4763	chevet (de la tête)	ראש
+H8484	milieu; central	תוך
+H7554	étendre en martelant; marteler	רקע
+H7144	calvitie; tonsure	קרח
+H1447	clôture; muret	גדר
+H2610	profaner; être impie	חנף
+H2087	arrogance; orgueil	זיד
+H2529	crème; beurre	-
+H213	presser; se hâter	אוץ
+H2048	tromper; se moquer	התל
+H6872	sachet; paquet	צרר
+H8082	gras; riche	שמן
+H653	obscurité; ténèbres	אפל
+H4743	se dissoudre; pourrir	מקק
+H6210	lit; divan	-
+H699	fenêtre; treillis	ארב
+H6275	avancer en âge; se déplacer	עתק
+H2795	sourd	חרש
+H4181	possession; héritage	ירש
+H98	marais; étang	-
+H5777	plomb	-
+H4635	rangée (de pains de proposition)	ערך
+H3002	sec	יבש

@@ -41,6 +41,7 @@
     "profile_btn_title": "Mein Profil und meine Trophäen ansehen",
     "settings_btn_aria": "Einstellungen",
     "streak_badge_title": "Tägliche Serie: Je länger sie dauert, desto stärker wird dein XP-Gewinn multipliziert",
+    "streak_card_aria": "Serie: {n} Tage. Heutige Partie gezählt.",
     "discover_event": "Ereignis",
     "discover_person": "Persönlichkeit"
   },
@@ -79,7 +80,7 @@
     "play": "Spielen",
     "play_sub": "Modus: {mode}",
     "group_frise": "Die Zeitleiste",
-    "group_express": "Blitz-Challenges",
+    "group_express": "Herausforderungen",
     "group_explore": "Entdecken",
     "group_tools": "Werkzeuge",
     "choose_mode": "Wählen Sie einen Spielmodus",
@@ -1418,8 +1419,22 @@
       "entre-deux-guerres": "Outfit der Goldenen Zwanziger",
       "trente-glorieuses": "Raumanzug",
       "crises": "Lederjacke der 80er",
-      "depuis-1991": "Vernetztes Outfit"
-    }
+      "depuis-1991": "Vernetztes Outfit",
+      "noel": "Weihnachtsmann-Kostüm",
+      "fete": "Partyoutfit",
+      "sorciere": "Hexenkostüm",
+      "bouffon": "Narrenkostüm",
+      "chinois": "Gewand zum Chinesischen Neujahr"
+    },
+    "shop_special": "Festkostüme",
+    "shop_special_owned": "Geschenk des Adventskalenders",
+    "shop_special_locked": "Zu gewinnen: alle Adventstürchen vom 1. bis zum {day}. Dezember öffnen",
+    "shop_special_locked_halloween": "Zu gewinnen: 10 / 10 beim Halloween-Quiz, am 31. Oktober",
+    "shop_special_owned_halloween": "Geschenk des Halloween-Quiz",
+    "shop_special_locked_aprilfool": "Zu gewinnen: 10 / 10 im Aprilscherz-Spiel, am 1. April",
+    "shop_special_owned_aprilfool": "Geschenk des Aprilscherz-Spiels",
+    "shop_special_locked_chinesenewyear": "Zu gewinnen: 10 / 10 im Spiel zum Chinesischen Neujahr, vom 21. Januar bis 6. März",
+    "shop_special_owned_chinesenewyear": "Geschenk des Spiels zum Chinesischen Neujahr"
   },
   "arcade": {
     "title": "Spielhalle",
@@ -1440,7 +1455,8 @@
     "empty": "In dieser Sprache gibt es nicht genug Ereignisse für dieses Spiel.",
     "wheel_progress": "{done} / {total} Kalender abgeschlossen",
     "stars_best": "Bestes Ergebnis: {stars}",
-    "advent_progress": "{opened} / {total} Türchen geöffnet · {right} richtig"
+    "advent_progress": "{opened} / {total} Türchen geöffnet · {right} richtig",
+    "advent_closed": "Öffnet am 1. Dezember"
   },
   "pacman": {
     "title": "Zeitleisten-Pac-Man",
@@ -1635,7 +1651,12 @@
     "offline": "Der Klassenmodus braucht eine Verbindung.",
     "error": "Die Sitzung ist gerade nicht erreichbar. Versuche es erneut.",
     "outdated": "Deine App ist nicht aktuell: Starte sie neu, um dieser Sitzung beizutreten.",
-    "gone": "Diese Sitzung existiert nicht mehr."
+    "gone": "Diese Sitzung existiert nicht mehr.",
+    "share_help": "Die Schüler scannen diesen Code oder öffnen diesen Link: Ihr Code ist schon eingetragen.",
+    "qr_aria": "QR-Code, um der Sitzung beizutreten",
+    "link_aria": "Link zum Beitreten der Sitzung",
+    "copy_link": "Link kopieren",
+    "link_copied": "Link kopiert ✓"
   },
   "account": {
     "section": "Konto",
@@ -2015,8 +2036,7 @@
     "title": "Historischer Adventskalender",
     "desc": "Ein Türchen pro Tag im Dezember: ein Ereignis, ein Jahr zu finden.",
     "grid_aria": "Kalendertürchen",
-    "rule_december": "Im Dezember öffnet sich jeden Tag ein Türchen. Vergangene Türchen bleiben offen.",
-    "rule_practice": "Außerhalb des Dezembers sind alle Türchen offen: Übe. Deine Antworten werden für das laufende Jahr gespeichert.",
+    "rule_december": "Jedes Türchen öffnet sich ab seinem Tag im Dezember: Vergangene Türchen kannst du nachholen, zukünftige nie. Öffne alle Türchen vom 1. bis zum 25., um Clios Weihnachtsmann-Kostüm zu gewinnen, und bis zum 31. für ihr Partyoutfit.",
     "status": "{opened} Türchen geöffnet · {right} richtig",
     "day_aria": "Türchen {day}",
     "day_locked": "Türchen {day}, geschlossen",
@@ -2036,7 +2056,14 @@
     "home_christmas": "Frohe Weihnachten!",
     "home_after": "Zwischen Weihnachten und Neujahr",
     "home_open": "Das heutige Türchen wartet",
-    "home_done": "✓ Heutiges Türchen geöffnet"
+    "home_done": "✓ Heutiges Türchen geöffnet",
+    "not_yet": "Der Adventskalender öffnet am 1. Dezember seine Türen!",
+    "missed": "Dieses Türchen ließ sich nur am {day}. Dezember öffnen: Es bleibt geschlossen.",
+    "day_closed": "Türchen {day}, verpasst",
+    "gift_progress": "{icon} {name}: {done} / {total} Türchen",
+    "gift_earned": "{icon} {name}: gewonnen!",
+    "gift_lost": "{icon} {name}: dieses Jahr verpasst",
+    "gift_won": "Adventsgeschenk: {name}! Clio trägt es schon."
   },
   "breakout": {
     "title": "Marksteine-Breakout",
@@ -2381,5 +2408,73 @@
     "history_active_many": "Im Jahr {year}: {n} Reiche oder Zivilisationen",
     "history_active_one": "Im Jahr {year}: ein Reich oder eine Zivilisation",
     "history_entity_label": "Reich oder Zivilisation"
+  },
+  "halloween": {
+    "title": "Halloween-Quiz",
+    "desc": "Zehn Fragen zur Geschichte von Halloween, am 31. Oktober. Zehn von zehn: Clio als Hexe!",
+    "not_yet": "Das Halloween-Quiz öffnet nur am 31. Oktober!",
+    "closed": "Öffnet am 31. Oktober",
+    "best": "Bestes Ergebnis: {best} / {total}",
+    "status": "Frage {n} / {total} · Punkte: {score}",
+    "right": "Richtig!",
+    "wrong": "Nicht ganz…",
+    "next": "Nächste Frage",
+    "finish": "Mein Ergebnis ansehen",
+    "result": "{score} / {total} richtige Antworten",
+    "retry": "Du brauchst {total} / {total}, um Clios Hexenkostüm zu gewinnen. Versuche es so oft du willst!",
+    "perfect_won": "Fehlerfrei! Clio hat ihr Hexenkostüm gewonnen und trägt es schon.",
+    "perfect_owned": "Fehlerfrei! Clio hat ihr Hexenkostüm schon.",
+    "gift_won": "Hexenkostüm gewonnen! Clio trägt es schon."
+  },
+  "fetes": {
+    "title": "Feiertags-Quiz",
+    "desc": "Ein Spiel pro Fest: Es öffnet sich nur während des Festes, und man gewinnt Kostüme für Clio.",
+    "name_aprilfool": "Aprilscherz",
+    "name_halloween": "Halloween",
+    "name_advent": "Adventskalender",
+    "next": "Nächstes Fest: {name}, in {days} Tagen",
+    "next_tomorrow": "Nächstes Fest: {name}, morgen!",
+    "today": "Heute: {name}!",
+    "now": "Gerade jetzt: {name}!",
+    "name_chinesenewyear": "Chinesisches Neujahr"
+  },
+  "aprilfool": {
+    "title": "Aprilscherz: wahr oder Ente?",
+    "desc": "Zehn Aufgaben zu Streichen, Falschmeldungen und den lustigsten Ereignissen der Geschichte, am 1. April. Zehn von zehn: Clio als Hofnarr!",
+    "not_yet": "Das Aprilscherz-Spiel öffnet nur am 1. April!",
+    "closed": "Öffnet am 1. April",
+    "best": "Bestes Ergebnis: {best} / {total}",
+    "ask_pick": "Nur einer dieser „Kriege“ hat wirklich stattgefunden. Welcher?",
+    "retry": "Du brauchst {total} / {total}, um Clios Narrenkostüm zu gewinnen. Versuche es so oft du willst: Die Aufgaben ändern sich!",
+    "perfect_won": "Fehlerfrei! Clio hat ihr Narrenkostüm gewonnen und trägt es schon.",
+    "perfect_owned": "Fehlerfrei! Clio hat ihr Narrenkostüm schon.",
+    "gift_won": "Narrenkostüm gewonnen! Clio trägt es schon."
+  },
+  "mixed": {
+    "status": "Aufgabe {n} / {total} · Punkte: {score}",
+    "kind_tf": "Wahr oder falsch?",
+    "kind_pick": "Wähle die richtige Antwort",
+    "kind_order": "Tippe sie in der richtigen Reihenfolge an",
+    "tf_true": "Wahr",
+    "tf_false": "Falsch",
+    "right": "Richtig!",
+    "wrong": "Nicht ganz…",
+    "order_done": "Gut sortiert!",
+    "order_errors": "Sortiert, aber mit {errors} Fehler(n).",
+    "order_miss": "Nicht dieses! Suche das älteste der übrigen Ereignisse.",
+    "next": "Nächste Aufgabe",
+    "finish": "Mein Ergebnis ansehen",
+    "result": "{score} / {total} Aufgaben geschafft"
+  },
+  "chinesenewyear": {
+    "title": "Chinesisches Neujahr: die Herausforderung der zwölf Tiere",
+    "desc": "Zehn Aufgaben zum Frühlingsfest: die Legende der zwölf Tiere, Bräuche, der Mondkalender. Vom 21. Januar bis zum 6. März. Zehn von zehn: Clio im Neujahrsgewand!",
+    "not_yet": "Das Spiel zum Chinesischen Neujahr öffnet nur vom 21. Januar bis zum 6. März!",
+    "closed": "Öffnet vom 21. Januar bis 6. März",
+    "best": "Bestes Ergebnis: {best} / {total}",
+    "retry": "Du brauchst {total} / {total}, um Clios Gewand zum Chinesischen Neujahr zu gewinnen. Versuche es so oft du willst: Die Aufgaben ändern sich!",
+    "perfect_won": "Fehlerfrei! Clio hat ihr Neujahrsgewand gewonnen und trägt es schon.",
+    "perfect_owned": "Fehlerfrei! Clio hat ihr Neujahrsgewand schon.",
+    "gift_won": "Neujahrsgewand gewonnen! Clio trägt es schon."
   }
 }

@@ -213,7 +213,7 @@ Deuxième passe (pages HTML de Commons, `scripts/search_portraits.py`) : sept fi
 - **Khalid ibn al-Walid** (Arabie saoudite, Guerres et résistances) : seuls des dessins modernes, dont les deux illustrations de 1935 portent un modèle « Not-PD-US » ; biographie liée, date 592.
 - **Zaha Hadid** (Irak, Beaux-arts) : les photographies trouvées sont sous Free Art License, hors liste, ou ne la montrent pas ; une image CC BY ou CC BY-SA est à chercher ; biographie liée, date 1950.
 - **Asmahan** (Syrie, Musique, spectacle et sport) : photographie sous modèle « Not-PD-US », les autres sont des photos de famille ou une affiche.
-- **Mahomet** : aucun portrait individuel libre. Les miniatures trouvées le montrent en groupe avec d'autres prophètes (Moïse, Jésus, au XVe siècle) ; on n'en tire pas une carte « Naissance de Mahomet ». À revoir seulement si une illustration isolée apparaît.
+- **Mahomet** : **entré dans le panthéon** (`machrek.json`) avec la miniature ottomane du XVIIe siècle « Muslim depiction of Muhammad… from the "Edinburgh codex" », domaine public, recadrée sur sa seule figure. Les autres miniatures le montrent en groupe avec d'autres prophètes.
 - **Fairuz** (Liban) : EXCLUE : vivante (la règle du panthéon exige un décès). Sa biographie reste en Biographies.
 
 **Sans image libre trouvée** (aucun fichier principal sur la page française) : Hiram Ier de Tyr, Ibn Asakir, Abou al-Fida, Ibn al-Athir, Samir Kassir, Hanna Mina, Mohammed al-Maghout, Saadallah Wannous, Jabra Ibrahim Jabra, Ghazi Al-Gosaibi, Abdel Rahman Mounif, Mustafa Akkad, Ziriab, Salima Mourad, Mohammed ibn Saoud, Yaqout al-Hamawi, Thabit ibn Qurra, Georges Nasser, Saloua Raouda Choucair, Paul Guiragossian.

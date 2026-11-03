@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>HistoriAxe - Le quiz chronologique de l'Histoire</title>
+    <title>HistoriAxe - Quiz chronologique d'Histoire</title>
     <meta name="description"
         content="Révisez la chronologie de l'Histoire en plaçant les événements sur la frise : défis quotidiens, nombreux modes de jeu et classement mondial vérifié côté serveur.">
 
@@ -457,16 +457,47 @@
             </div>
         </section>
 
+        <section class="modes-group" id="modes-group-explore" data-group="explore">
+            <button type="button" class="modes-group-head" aria-expanded="true" aria-controls="modes-group-explore-body">
+                <span class="modes-group-title" data-i18n="modes.group_explore">Explorer</span>
+                <span class="modes-group-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="modes-group-body grid-modes" id="modes-group-explore-body">
+                <div class="discovery-block">
+                    <div role="button" tabindex="0" class="mode-card" id="mode-card-discovery" style="background-color: #2c3e50;"
+                        onclick="openDiscoveryMode()">
+                        <h3 data-i18n="modes.discovery.title">Découverte</h3>
+                        <p data-i18n="modes.discovery.desc">Consultez la frise chronologique sans jouer.</p>
+                    </div>
+                    <div class="mode-picker hidden" id="discovery-picker">
+                        <button type="button" class="mode-picker-btn" onclick="startActualGame('discovery')">
+                            <span class="mode-picker-icon">📜</span>
+                            <span data-i18n="mindmap.picker_frise">Frise</span>
+                        </button>
+                        <button type="button" class="mode-picker-btn" onclick="openMindMap()">
+                            <span class="mode-picker-icon">🗂️</span>
+                            <span data-i18n="mindmap.picker_summary">Sommaire</span>
+                        </button>
+                    </div>
+                </div>
+                <div role="button" tabindex="0" class="mode-card simul-card" id="mode-card-simultaneity" onclick="startSimultaneityGame()">
+                    <h3 data-i18n="simultaneity.title">Pendant ce temps, ailleurs…</h3>
+                    <p data-i18n="simultaneity.desc">3 vies. Un événement du thème, et le monde autour : retrouvez ce qui
+                        se passait ailleurs au même moment.</p>
+                </div>
+                <div role="button" tabindex="0" class="mode-card whois-card hidden" id="mode-card-whois" onclick="startWhoisGame()">
+                    <h3 data-i18n="whois.title">Qui est-ce ?</h3>
+                    <p data-i18n="whois.desc">3 vies. Un portrait, quatre noms : retrouvez qui se cache derrière ce visage.</p>
+                </div>
+            </div>
+        </section>
+
         <section class="modes-group" id="modes-group-express" data-group="express">
             <button type="button" class="modes-group-head" aria-expanded="true" aria-controls="modes-group-express-body">
-                <span class="modes-group-title" data-i18n="modes.group_express">Défis express</span>
+                <span class="modes-group-title" data-i18n="modes.group_express">Défis</span>
                 <span class="modes-group-chevron" aria-hidden="true">▾</span>
             </button>
             <div class="modes-group-body grid-modes" id="modes-group-express-body">
-                <div role="button" tabindex="0" class="mode-card expedition-card" id="mode-card-expedition" onclick="startExpedition()">
-                    <h3 data-i18n="expedition.title">Expédition</h3>
-                    <p data-i18n="expedition.desc">8 épreuves enchaînées, 3 vies pour tout le parcours, et des jokers gagnés en route.</p>
-                </div>
                 <div role="button" tabindex="0" class="mode-card quiz-card" onclick="startQuizGame()">
                     <h3 data-i18n="modes.quiz.title">Quiz</h3>
                     <p data-i18n="modes.quiz.desc">Questions à choix multiples (QCM).</p>
@@ -501,41 +532,6 @@
                     <p data-i18n="modes.periodes.desc">3 vies. Situez chaque événement dans son siècle, son époque ou ses
                         contemporains.</p>
                 </div>
-            </div>
-        </section>
-
-        <section class="modes-group" id="modes-group-explore" data-group="explore">
-            <button type="button" class="modes-group-head" aria-expanded="true" aria-controls="modes-group-explore-body">
-                <span class="modes-group-title" data-i18n="modes.group_explore">Explorer</span>
-                <span class="modes-group-chevron" aria-hidden="true">▾</span>
-            </button>
-            <div class="modes-group-body grid-modes" id="modes-group-explore-body">
-                <div class="discovery-block">
-                    <div role="button" tabindex="0" class="mode-card" id="mode-card-discovery" style="background-color: #2c3e50;"
-                        onclick="openDiscoveryMode()">
-                        <h3 data-i18n="modes.discovery.title">Découverte</h3>
-                        <p data-i18n="modes.discovery.desc">Consultez la frise chronologique sans jouer.</p>
-                    </div>
-                    <div class="mode-picker hidden" id="discovery-picker">
-                        <button type="button" class="mode-picker-btn" onclick="startActualGame('discovery')">
-                            <span class="mode-picker-icon">📜</span>
-                            <span data-i18n="mindmap.picker_frise">Frise</span>
-                        </button>
-                        <button type="button" class="mode-picker-btn" onclick="openMindMap()">
-                            <span class="mode-picker-icon">🗂️</span>
-                            <span data-i18n="mindmap.picker_summary">Sommaire</span>
-                        </button>
-                    </div>
-                </div>
-                <div role="button" tabindex="0" class="mode-card simul-card" id="mode-card-simultaneity" onclick="startSimultaneityGame()">
-                    <h3 data-i18n="simultaneity.title">Pendant ce temps, ailleurs…</h3>
-                    <p data-i18n="simultaneity.desc">3 vies. Un événement du thème, et le monde autour : retrouvez ce qui
-                        se passait ailleurs au même moment.</p>
-                </div>
-                <div role="button" tabindex="0" class="mode-card whois-card hidden" id="mode-card-whois" onclick="startWhoisGame()">
-                    <h3 data-i18n="whois.title">Qui est-ce ?</h3>
-                    <p data-i18n="whois.desc">3 vies. Un portrait, quatre noms : retrouvez qui se cache derrière ce visage.</p>
-                </div>
                 <div role="button" tabindex="0" class="mode-card fil-card" onclick="startFilGame()">
                     <h3 data-i18n="modes.fil.title">Le fil du temps</h3>
                     <p data-i18n="modes.fil.desc">Du tout premier événement du thème jusqu'au dernier, dans l'ordre
@@ -545,6 +541,10 @@
                     <h3 data-i18n="modes.ecart.title">Trouve l'écart</h3>
                     <p data-i18n="modes.ecart.desc">3 vies. Devinez le nombre d'années entre deux événements : 5 essais, le
                         jeu vous dit si c'est plus ou moins.</p>
+                </div>
+                <div role="button" tabindex="0" class="mode-card expedition-card" id="mode-card-expedition" onclick="startExpedition()">
+                    <h3 data-i18n="expedition.title">Expédition</h3>
+                    <p data-i18n="expedition.desc">8 épreuves enchaînées, 3 vies pour tout le parcours, et des jokers gagnés en route.</p>
                 </div>
             </div>
         </section>
@@ -772,6 +772,13 @@
                         <small data-i18n="cities.card_desc"></small>
                     </span>
                 </button>
+                <button type="button" class="arcade-card" onclick="openWritingQuizMenu('screen-arcade')">
+                    <span class="arcade-card-icon" aria-hidden="true">✍️</span>
+                    <span class="arcade-card-text">
+                        <strong data-i18n="writingquiz.card_title"></strong>
+                        <small data-i18n="writingquiz.card_desc"></small>
+                    </span>
+                </button>
             </div>
         </section>
 
@@ -779,6 +786,14 @@
             <h3 id="games-h-mini" data-i18n="games.mini_title">Mini-jeux</h3>
             <p class="games-section-desc" data-i18n="games.mini_desc"></p>
             <div class="arcade-menu">
+            <button type="button" class="arcade-card" id="arcade-card-fetes" onclick="openFetes('screen-arcade')">
+                <span class="arcade-card-icon" aria-hidden="true">🎉</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="fetes.title"></strong>
+                    <small data-i18n="fetes.desc"></small>
+                    <small class="arcade-best" id="arcade-best-fetes"></small>
+                </span>
+            </button>
             <button type="button" class="arcade-card" onclick="openWheel('screen-arcade')">
                 <span class="arcade-card-icon" aria-hidden="true">🎡</span>
                 <span class="arcade-card-text">
@@ -801,14 +816,6 @@
                     <strong data-i18n="roman.title"></strong>
                     <small data-i18n="roman.desc"></small>
                     <small class="arcade-best" id="arcade-best-roman"></small>
-                </span>
-            </button>
-            <button type="button" class="arcade-card" onclick="openAdvent('screen-arcade')">
-                <span class="arcade-card-icon" aria-hidden="true">🎅</span>
-                <span class="arcade-card-text">
-                    <strong data-i18n="advent.title"></strong>
-                    <small data-i18n="advent.desc"></small>
-                    <small class="arcade-best" id="arcade-best-advent"></small>
                 </span>
             </button>
             </div>
@@ -917,6 +924,36 @@
                     <strong data-i18n="hangman.title"></strong>
                     <small data-i18n="hangman.desc"></small>
                     <small class="arcade-best" id="arcade-best-hangman"></small>
+                </span>
+            </button>
+            </div>
+        </section>
+        <section class="games-section" aria-labelledby="games-h-religious">
+            <h3 id="games-h-religious" data-i18n="games.religious_title">Jeux religieux</h3>
+            <p class="games-section-desc" data-i18n="games.religious_desc"></p>
+            <div class="arcade-menu">
+            <button type="button" class="arcade-card" onclick="openLexiconGame('screen-arcade')">
+                <span class="arcade-card-icon" aria-hidden="true">🧠</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="lexgame.title"></strong>
+                    <small data-i18n="lexgame.desc"></small>
+                    <small class="arcade-best" id="arcade-best-lexicon"></small>
+                </span>
+            </button>
+            <button type="button" class="arcade-card" onclick="openGemaraGame('screen-arcade')">
+                <span class="arcade-card-icon" aria-hidden="true">📚</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="gemgame.title"></strong>
+                    <small data-i18n="gemgame.desc"></small>
+                    <small class="arcade-best" id="arcade-best-gemara"></small>
+                </span>
+            </button>
+            <button type="button" class="arcade-card" onclick="openTransmissionGame('screen-arcade')">
+                <span class="arcade-card-icon" aria-hidden="true">🔗</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="trgame.title"></strong>
+                    <small data-i18n="trgame.desc"></small>
+                    <small class="arcade-best" id="arcade-best-transmission"></small>
                 </span>
             </button>
             </div>
@@ -1153,12 +1190,119 @@
         </div>
     </div>
 
+    <!-- ÉCRAN : QUIZ DES FÊTES — les jeux de fête, de la plus proche à la plus lointaine (js/app/minigames.js : openFetes, renderFetes) -->
+    <div id="screen-fetes" class="list-screen hidden">
+        <button class="back-btn" onclick="fetesBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="fetes.title">Quiz des fêtes</h2>
+        <p class="modes-header-subtitle" id="fetes-next" role="status"></p>
+        <div class="arcade-menu" id="fetes-menu">
+            <button type="button" class="arcade-card" id="arcade-card-chinesenewyear" data-fete="chinesenewyear" onclick="openChineseNewYear('screen-fetes')">
+                <span class="arcade-card-icon" aria-hidden="true">🐉</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="chinesenewyear.title"></strong>
+                    <small data-i18n="chinesenewyear.desc"></small>
+                    <small class="arcade-best" id="arcade-best-chinesenewyear"></small>
+                </span>
+            </button>
+            <button type="button" class="arcade-card" id="arcade-card-aprilfool" data-fete="aprilfool" onclick="openAprilFool('screen-fetes')">
+                <span class="arcade-card-icon" aria-hidden="true">🐟</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="aprilfool.title"></strong>
+                    <small data-i18n="aprilfool.desc"></small>
+                    <small class="arcade-best" id="arcade-best-aprilfool"></small>
+                </span>
+            </button>
+            <button type="button" class="arcade-card" id="arcade-card-halloween" data-fete="halloween" onclick="openHalloween('screen-fetes')">
+                <span class="arcade-card-icon" aria-hidden="true">🎃</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="halloween.title"></strong>
+                    <small data-i18n="halloween.desc"></small>
+                    <small class="arcade-best" id="arcade-best-halloween"></small>
+                </span>
+            </button>
+            <button type="button" class="arcade-card" id="arcade-card-advent" data-fete="advent" onclick="openAdvent('screen-fetes')">
+                <span class="arcade-card-icon" aria-hidden="true">🎅</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="advent.title"></strong>
+                    <small data-i18n="advent.desc"></small>
+                    <small class="arcade-best" id="arcade-best-advent"></small>
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN : POISSON D'AVRIL, VRAI OU CANULAR ? (js/app/aprilfool.js, js/aprilFoolContent.js, js/minigamesCore.js) -->
+    <div id="screen-aprilfool" class="list-screen hidden">
+        <button class="back-btn" onclick="aprilfoolBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="aprilfool.title">Poisson d'avril : vrai ou canular ?</h2>
+        <p class="modes-header-subtitle" id="aprilfool-status" role="status"></p>
+        <div id="aprilfool-play">
+            <p class="arcade-rule" id="aprilfool-kind"></p>
+            <p class="cause-question" id="aprilfool-prompt"></p>
+            <div class="cause-cards" id="aprilfool-options"></div>
+            <div class="wheel-feedback hidden" id="aprilfool-feedback" role="status">
+                <strong id="aprilfool-feedback-title"></strong>
+                <p id="aprilfool-feedback-text"></p>
+                <button type="button" class="btn" id="aprilfool-next" onclick="aprilfoolContinue()"></button>
+            </div>
+        </div>
+        <div class="arcade-over hidden" id="aprilfool-over">
+            <h3 id="aprilfool-over-title"></h3>
+            <p id="aprilfool-over-text"></p>
+            <button type="button" class="btn" onclick="aprilfoolStart()" data-i18n="arcade.replay">Rejouer</button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN : NOUVEL AN CHINOIS : LE DÉFI DES DOUZE ANIMAUX (js/app/chinesenewyear.js, js/chineseNewYearContent.js, js/minigamesCore.js) -->
+    <div id="screen-chinesenewyear" class="list-screen hidden">
+        <button class="back-btn" onclick="chinesenewyearBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="chinesenewyear.title">Nouvel An chinois : le défi des douze animaux</h2>
+        <p class="modes-header-subtitle" id="chinesenewyear-status" role="status"></p>
+        <div id="chinesenewyear-play">
+            <p class="arcade-rule" id="chinesenewyear-kind"></p>
+            <p class="cause-question" id="chinesenewyear-prompt"></p>
+            <div class="cause-cards" id="chinesenewyear-options"></div>
+            <div class="wheel-feedback hidden" id="chinesenewyear-feedback" role="status">
+                <strong id="chinesenewyear-feedback-title"></strong>
+                <p id="chinesenewyear-feedback-text"></p>
+                <button type="button" class="btn" id="chinesenewyear-next" onclick="chinesenewyearContinue()"></button>
+            </div>
+        </div>
+        <div class="arcade-over hidden" id="chinesenewyear-over">
+            <h3 id="chinesenewyear-over-title"></h3>
+            <p id="chinesenewyear-over-text"></p>
+            <button type="button" class="btn" onclick="chinesenewyearStart()" data-i18n="arcade.replay">Rejouer</button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN : QUIZ D'HALLOWEEN (js/app/halloween.js, js/halloweenContent.js, js/minigamesCore.js) -->
+    <div id="screen-halloween" class="list-screen hidden">
+        <button class="back-btn" onclick="halloweenBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="halloween.title">Quiz d'Halloween</h2>
+        <p class="modes-header-subtitle" id="halloween-status" role="status"></p>
+        <div id="halloween-play">
+            <p class="cause-question" id="halloween-prompt"></p>
+            <div class="cause-cards" id="halloween-options"></div>
+            <div class="wheel-feedback hidden" id="halloween-feedback" role="status">
+                <strong id="halloween-feedback-title"></strong>
+                <p id="halloween-feedback-text"></p>
+                <button type="button" class="btn" id="halloween-next" onclick="halloweenContinue()"></button>
+            </div>
+        </div>
+        <div class="arcade-over hidden" id="halloween-over">
+            <h3 id="halloween-over-title"></h3>
+            <p id="halloween-over-text"></p>
+            <button type="button" class="btn" onclick="halloweenStart()" data-i18n="arcade.replay">Rejouer</button>
+        </div>
+    </div>
+
     <!-- ÉCRAN : CALENDRIER DE L'AVENT HISTORIQUE (js/app/minigames.js, js/adventContent.js) -->
     <div id="screen-advent" class="list-screen hidden">
         <button class="back-btn" onclick="adventBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="advent.title">Calendrier de l'Avent historique</h2>
         <p class="modes-header-subtitle" id="advent-status" role="status"></p>
         <p class="arcade-rule" id="advent-rule"></p>
+        <div class="advent-gifts" id="advent-gifts" role="status"></div>
         <div class="advent-grid" id="advent-grid" role="group" aria-label="Cases du calendrier" data-i18n-attr="aria-label:advent.grid_aria"></div>
         <div class="advent-case hidden" id="advent-case">
             <p class="advent-case-title" id="advent-case-title"></p>
@@ -1258,6 +1402,117 @@
             <h4 class="race-recap-title" id="race-recap-title"></h4>
             <ul class="arcade-mistakes race-recap" id="race-over-list"></ul>
             <button type="button" class="btn" onclick="raceSetup()" data-i18n="arcade.replay">Rejouer</button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN : MOTS ESSENTIELS, jeu de vocabulaire hébreu (js/app/lexicon-game.js, js/lexiconGameCore.js) -->
+    <div id="screen-lexgame" class="list-screen hidden">
+        <button class="back-btn" onclick="lexgameBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="lexgame.title">Mots hébreux essentiels</h2>
+        <p class="modes-header-subtitle" id="lexgame-status" role="status"></p>
+        <div id="lexgame-setup" class="lexgame-setup">
+            <p class="lexgame-progress-text" id="lexgame-progress-text"></p>
+            <div class="lexgame-bar" id="lexgame-bar" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-labelledby="lexgame-progress-text"><i id="lexgame-bar-fill"></i></div>
+            <div class="lexgame-levels" role="group" aria-label="Niveau de fréquence des mots" data-i18n-attr="aria-label:lexgame.level_aria">
+                <button type="button" class="tool-history-chip" id="lexgame-level-3" aria-pressed="true" onclick="lexgameSetLevel(3)"></button>
+                <button type="button" class="tool-history-chip" id="lexgame-level-2" aria-pressed="false" onclick="lexgameSetLevel(2)"></button>
+            </div>
+            <p class="tool-small" id="lexgame-level-note"></p>
+            <label class="gem-reduce"><input type="checkbox" id="lexgame-scroll" onchange="lexgameToggleScroll()"> <span data-i18n="lexgame.scroll">Tout en lettres de rouleau (sans voyelles)</span></label>
+            <p class="tool-small" id="lexgame-today"></p>
+            <button type="button" class="btn" onclick="lexgameStart()" data-i18n="arcade.play">Jouer</button>
+            <p class="tool-small" data-i18n="lexgame.how"></p>
+            <p class="tool-small" data-i18n="lexgame.how_types"></p>
+        </div>
+        <div id="lexgame-play" class="hidden">
+            <p class="cause-question" id="lexgame-question"></p>
+            <p class="lexgame-word" id="lexgame-word" lang="he" dir="rtl"></p>
+            <div class="cause-cards" id="lexgame-options"></div>
+            <div class="wheel-feedback hidden" id="lexgame-feedback" role="status">
+                <strong id="lexgame-feedback-title"></strong>
+                <p id="lexgame-feedback-text"></p>
+                <p class="tool-small hidden" id="lexgame-feedback-extra"></p>
+                <p class="tool-small hidden" id="lexgame-feedback-note"></p>
+                <div class="lexgame-actions">
+                    <button type="button" class="btn" id="lexgame-next" onclick="lexgameContinue()"></button>
+                    <button type="button" class="btn lexgame-dict-btn" onclick="lexgameOpenDictionary()" data-i18n="lexgame.dictionary">Voir dans le dictionnaire</button>
+                </div>
+            </div>
+        </div>
+        <div class="arcade-over hidden" id="lexgame-over">
+            <h3 data-i18n="arcade.over">Partie terminée</h3>
+            <p id="lexgame-over-text"></p>
+            <p id="lexgame-over-progress"></p>
+            <button type="button" class="btn" onclick="lexgameStart()" data-i18n="arcade.replay">Rejouer</button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN : MAÎTRES ET ÉLÈVES, jeu sur la chaîne de transmission (js/app/transmission-game.js, js/transmissionGameCore.js) -->
+    <div id="screen-trgame" class="list-screen hidden">
+        <button class="back-btn" onclick="trgameBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="trgame.title">Maîtres et élèves</h2>
+        <p class="modes-header-subtitle" id="trgame-status" role="status"></p>
+        <div id="trgame-setup" class="lexgame-setup">
+            <div class="lexgame-levels" id="trgame-sections" role="group" aria-label="Maîtres joués" data-i18n-attr="aria-label:trgame.section_aria"></div>
+            <button type="button" class="btn" onclick="trgameStart()" data-i18n="arcade.play">Jouer</button>
+            <p class="tool-small" data-i18n="trgame.how"></p>
+            <p class="tool-small" data-i18n="trgame.how_sure"></p>
+        </div>
+        <div id="trgame-play" class="hidden">
+            <p class="cause-question" id="trgame-question"></p>
+            <p class="lexgame-word is-french" id="trgame-word"></p>
+            <p class="tool-small trgame-he" id="trgame-he" lang="he" dir="rtl"></p>
+            <div class="cause-cards" id="trgame-options"></div>
+            <div class="wheel-feedback hidden" id="trgame-feedback" role="status">
+                <strong id="trgame-feedback-title"></strong>
+                <p id="trgame-feedback-text"></p>
+                <p class="tool-small hidden" id="trgame-feedback-note"></p>
+                <div class="lexgame-actions">
+                    <button type="button" class="btn" id="trgame-next" onclick="trgameContinue()"></button>
+                    <button type="button" class="btn lexgame-dict-btn" onclick="trgameOpenChain()" data-i18n="trgame.see_chain">Voir la chaîne</button>
+                </div>
+            </div>
+        </div>
+        <div class="arcade-over hidden" id="trgame-over">
+            <h3 data-i18n="arcade.over">Partie terminée</h3>
+            <p id="trgame-over-text"></p>
+            <button type="button" class="btn" onclick="trgameStart()" data-i18n="arcade.replay">Rejouer</button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN : MOTS DE LA GUÉMARA, jeu d'entraînement sur le dictionnaire araméen (js/app/gemara-game.js, js/gemaraGameCore.js) -->
+    <div id="screen-gemgame" class="list-screen hidden">
+        <button class="back-btn" onclick="gemgameBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="gemgame.title">Mots de la Guémara</h2>
+        <p class="modes-header-subtitle" id="gemgame-status" role="status"></p>
+        <div id="gemgame-setup" class="lexgame-setup">
+            <p class="lexgame-progress-text" id="gemgame-progress-text"></p>
+            <div class="lexgame-bar" id="gemgame-bar" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-labelledby="gemgame-progress-text"><i id="gemgame-bar-fill"></i></div>
+            <div class="lexgame-levels" id="gemgame-sections" role="group" aria-label="Ce qu'on révise" data-i18n-attr="aria-label:gemgame.section_aria"></div>
+            <p class="tool-small" id="gemgame-today"></p>
+            <button type="button" class="btn" onclick="gemgameStart()" data-i18n="arcade.play">Jouer</button>
+            <p class="tool-small" data-i18n="gemgame.how"></p>
+            <p class="tool-small" data-i18n="gemgame.how_types"></p>
+        </div>
+        <div id="gemgame-play" class="hidden">
+            <p class="cause-question" id="gemgame-question"></p>
+            <p class="lexgame-word" id="gemgame-word" lang="he" dir="rtl"></p>
+            <div class="cause-cards" id="gemgame-options"></div>
+            <div class="wheel-feedback hidden" id="gemgame-feedback" role="status">
+                <strong id="gemgame-feedback-title"></strong>
+                <p id="gemgame-feedback-text"></p>
+                <p class="tool-small hidden" id="gemgame-feedback-note"></p>
+                <div class="lexgame-actions">
+                    <button type="button" class="btn" id="gemgame-next" onclick="gemgameContinue()"></button>
+                    <button type="button" class="btn lexgame-dict-btn" onclick="gemgameOpenDictionary()" data-i18n="gemgame.dictionary">Voir dans le dictionnaire</button>
+                </div>
+            </div>
+        </div>
+        <div class="arcade-over hidden" id="gemgame-over">
+            <h3 data-i18n="arcade.over">Partie terminée</h3>
+            <p id="gemgame-over-text"></p>
+            <p id="gemgame-over-progress"></p>
+            <button type="button" class="btn" onclick="gemgameStart()" data-i18n="arcade.replay">Rejouer</button>
         </div>
     </div>
 
@@ -1375,6 +1630,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🗓️</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.calendar_title"></strong><small data-i18n="tools.calendar_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('onthisday', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">📜</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.onthisday_title"></strong><small data-i18n="tools.onthisday_desc"></small></span>
+            </button>
             </div>
         </section>
         <section class="tools-group" aria-labelledby="tools-group-landmarks">
@@ -1409,14 +1668,30 @@
                 <span class="arcade-card-icon" aria-hidden="true">🗺️</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.history_title"></strong><small data-i18n="tools.history_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('writing', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">✍️</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.writing_title"></strong><small data-i18n="tools.writing_desc"></small></span>
+            </button>
             </div>
         </section>
-        <section class="tools-group" aria-labelledby="tools-group-bible">
+        <section class="tools-group" data-tools-group="bible" aria-labelledby="tools-group-bible">
             <h3 class="modes-group-title modes-group-static" id="tools-group-bible" data-i18n="tools.group_bible"></h3>
             <div class="arcade-menu">
             <button type="button" class="arcade-card" onclick="openTool('genealogy', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">🌳</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.genealogy_title"></strong><small data-i18n="tools.genealogy_desc"></small></span>
+            </button>
+            <button type="button" class="arcade-card" onclick="openTool('transmission', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">🔗</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.transmission_title"></strong><small data-i18n="tools.transmission_desc"></small></span>
+            </button>
+            <button type="button" class="arcade-card" onclick="openTool('hassidout', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">📿</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.hassidout_title"></strong><small data-i18n="tools.hassidout_desc"></small></span>
+            </button>
+            <button type="button" class="arcade-card" onclick="openTool('statuts', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">💍</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.statuts_title"></strong><small data-i18n="tools.statuts_desc"></small></span>
             </button>
             <button type="button" class="arcade-card" onclick="openTool('biblical', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">📜</span>
@@ -1426,9 +1701,38 @@
                 <span class="arcade-card-icon" aria-hidden="true">⚖️</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.measures_title"></strong><small data-i18n="tools.measures_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('korbanot', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">🐑</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.korbanot_title"></strong><small data-i18n="tools.korbanot_desc"></small></span>
+            </button>
             <button type="button" class="arcade-card" onclick="openTool('commandments', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">🕎</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.commandments_title"></strong><small data-i18n="tools.commandments_desc"></small></span>
+            </button>
+            <button type="button" class="arcade-card" onclick="openTool('lexicon', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">📖</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.lexicon_title"></strong><small data-i18n="tools.lexicon_desc"></small></span>
+            </button>
+            <button type="button" class="arcade-card" onclick="openTool('gemara', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">📚</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.gemara_title"></strong><small data-i18n="tools.gemara_desc"></small></span>
+            </button>
+            <button type="button" class="arcade-card" onclick="openTool('gematria', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">🔢</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.gematria_title"></strong><small data-i18n="tools.gematria_desc"></small></span>
+            </button>
+            </div>
+        </section>
+        <section class="tools-group" data-tools-group="play" aria-labelledby="tools-group-play">
+            <h3 class="modes-group-title modes-group-static" id="tools-group-play" data-i18n="viewprofile.group_play">Jeux et exploration</h3>
+            <div class="arcade-menu">
+            <button type="button" class="arcade-card" onclick="openArcade('screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">🕹️</span>
+                <span class="arcade-card-text"><strong data-i18n="arcade.title">Salle de jeux</strong><small data-i18n="viewprofile.arcade_desc">Tetris, Snake, Pac-Man et les autres jeux.</small></span>
+            </button>
+            <button type="button" class="arcade-card" onclick="openAtlasFrom('screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">🗺️</span>
+                <span class="arcade-card-text"><strong data-i18n="categories.special_atlas">Atlas</strong><small data-i18n="viewprofile.atlas_desc">Les événements sur une carte du monde.</small></span>
             </button>
             </div>
         </section>
@@ -1698,6 +2002,94 @@
         <p class="tool-small" id="cities-credit" data-i18n="cities.credit"></p>
     </div>
 
+    <!-- ÉCRAN : QUIZ DES ÉCRITURES (voir js/modes/writingquiz.js ; lancé depuis la Salle de jeux ou la fiche de l'Atlas des écritures) -->
+    <div id="screen-writingquiz" class="list-screen hidden">
+        <button class="back-btn" onclick="writingQuizQuit()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="writingquiz.title">Quiz des écritures</h2>
+        <p class="tool-msg" id="wq-status" role="status"></p>
+        <div id="wq-menu" class="geoquiz-menu">
+            <p class="modes-header-subtitle" data-i18n="writingquiz.menu_intro">Trois jeux sur les alphabets et les écritures du monde.</p>
+            <div class="geoquiz-settings">
+                <div class="geoquiz-setting" role="group" aria-labelledby="wq-scope-title">
+                    <h3 class="geoquiz-setting-title" id="wq-scope-title" data-i18n="writingquiz.scope_title">Écritures</h3>
+                    <div class="geoquiz-chips" id="wq-scope"></div>
+                </div>
+                <div class="geoquiz-setting" role="group" aria-labelledby="wq-timer-title">
+                    <h3 class="geoquiz-setting-title" id="wq-timer-title" data-i18n="geoquiz.timer_title">Chrono (temps accordé par question)</h3>
+                    <div class="geoquiz-chips" id="wq-timer-choice"></div>
+                    <p class="tool-small" data-i18n="geoquiz.timer_hint"></p>
+                </div>
+            </div>
+            <button type="button" class="btn" onclick="openWritingQuizGame('name')" data-i18n="writingquiz.menu_name">Quelle est cette écriture ?</button>
+            <button type="button" class="btn" onclick="openWritingQuizGame('map')" data-i18n="writingquiz.menu_map">Où est née cette écriture ?</button>
+            <button type="button" class="btn" onclick="openWritingQuizGame('order')" data-i18n="writingquiz.menu_order">Classer par ancienneté</button>
+        </div>
+        <div id="wq-play" class="geoquiz-play hidden">
+            <div class="cities-bar">
+                <p class="tool-small" id="wq-progress" aria-live="polite"></p>
+                <p class="tool-small" id="wq-score-now"></p>
+            </div>
+            <div class="geoquiz-timer hidden" id="wq-timer" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Temps restant" data-i18n-attr="aria-label:geoquiz.timer_label">
+                <span class="geoquiz-timer-fill" id="wq-timer-fill"></span>
+                <span class="geoquiz-timer-text" id="wq-timer-text"></span>
+            </div>
+            <div class="geoquiz-card">
+                <p class="geoquiz-ask" id="wq-ask"></p>
+                <p class="tool-writing-sample hidden" id="wq-sample"></p>
+            </div>
+            <div class="geoquiz-options" id="wq-options"></div>
+            <div id="wq-map-wrap" class="hidden">
+                <div class="cities-map-frame">
+                    <div id="wq-map" class="tool-countries-map geoquiz-map" tabindex="0" role="application" aria-label="Carte du monde : touchez le berceau de l'écriture" data-i18n-attr="aria-label:writingquiz.map_label"></div>
+                    <div class="cities-crosshair" aria-hidden="true"></div>
+                </div>
+                <p class="tool-small" data-i18n="cities.map_hint">Au clavier : les flèches déplacent la carte, Entrée pose le repère au centre.</p>
+            </div>
+            <p class="tool-small" id="wq-sequence" role="status" aria-live="polite"></p>
+            <button type="button" class="btn hidden" id="wq-reset" onclick="writingQuizResetOrder()" data-i18n="cities.order_reset">Recommencer</button>
+            <p class="geoquiz-feedback" id="wq-feedback" role="status" aria-live="polite"></p>
+            <div class="tool-writing-reveal hidden" id="wq-reveal"></div>
+            <button type="button" class="btn hidden" id="wq-next" onclick="writingQuizNext()"></button>
+        </div>
+        <div id="wq-end" class="geoquiz-end hidden">
+            <p class="geoquiz-score" id="wq-score" tabindex="-1" role="status"></p>
+            <button type="button" class="btn" onclick="openWritingQuizMenu()" data-i18n="writingquiz.again">Autres jeux sur les écritures</button>
+        </div>
+        <p class="tool-small" data-i18n="writingquiz.credit"></p>
+    </div>
+
+    <!-- ÉCRAN : CLASSER PAR SUPERFICIE (lancé depuis le menu du Quiz des pays — voir js/modes/rankorder.js) -->
+    <div id="screen-rankorder" class="list-screen hidden">
+        <button class="back-btn" onclick="rankOrderQuit()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" id="ro-title">Classer par superficie</h2>
+        <p class="tool-msg" id="ro-status" role="status"></p>
+        <div id="ro-play" class="geoquiz-play hidden">
+            <div class="cities-bar">
+                <p class="tool-small" id="ro-progress" aria-live="polite"></p>
+                <p class="tool-small" id="ro-score-now"></p>
+            </div>
+            <div class="geoquiz-timer hidden" id="ro-timer" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Temps restant" data-i18n-attr="aria-label:geoquiz.timer_label">
+                <span class="geoquiz-timer-fill" id="ro-timer-fill"></span>
+                <span class="geoquiz-timer-text" id="ro-timer-text"></span>
+            </div>
+            <div class="geoquiz-card">
+                <p class="geoquiz-ask" id="ro-ask"></p>
+            </div>
+            <div class="geoquiz-options" id="ro-options"></div>
+            <p class="tool-small" id="ro-sequence" role="status" aria-live="polite"></p>
+            <button type="button" class="btn hidden" id="ro-reset" onclick="rankOrderReset()" data-i18n="cities.order_reset">Recommencer</button>
+            <p class="geoquiz-feedback" id="ro-feedback" role="status" aria-live="polite"></p>
+            <div class="tool-writing-reveal hidden" id="ro-reveal"></div>
+            <button type="button" class="btn hidden" id="ro-next" onclick="rankOrderNext()"></button>
+        </div>
+        <div id="ro-end" class="geoquiz-end hidden">
+            <p class="geoquiz-score" id="ro-score" tabindex="-1" role="status"></p>
+            <button type="button" class="btn" onclick="rankOrderReplay()" data-i18n="rankorder.replay">Rejouer</button>
+            <button type="button" class="btn geoquiz-secondary" onclick="rankOrderQuit()" data-i18n="rankorder.back">Retour au Quiz des pays</button>
+        </div>
+        <p class="tool-small" id="ro-credit"></p>
+    </div>
+
     <!-- ÉCRAN : QUIZ DES PAYS (lancé depuis l'Atlas des pays ou la Salle de jeux — voir js/modes/geoquiz.js) -->
     <div id="screen-geoquiz" class="list-screen hidden">
         <button class="back-btn" onclick="geoQuizQuit()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
@@ -1744,6 +2136,9 @@
             <button type="button" class="btn" onclick="startGeoQuizForm('mystery')" data-i18n="geoquiz.menu_mystery">Pays mystère : distance et direction</button>
             <button type="button" class="btn" onclick="startGeoQuizForm('neighbor')" data-i18n="geoquiz.menu_neighbor">Voisins : qui a une frontière avec ?</button>
             <button type="button" class="btn" onclick="startGeoQuizForm('more')" data-i18n="geoquiz.menu_more">Plus ou moins : lequel des deux ?</button>
+            <button type="button" class="btn" onclick="openRankOrder('area')" data-i18n="geoquiz.menu_area">Classer par superficie</button>
+            <button type="button" class="btn" onclick="openRankOrder('pop')" data-i18n="geoquiz.menu_pop">Classer par population</button>
+            <p class="tool-small" data-i18n="rankorder.menu_hint"></p>
             <button type="button" class="btn" onclick="startGeoQuizForm('leader')" data-i18n="geoquiz.menu_leader">Chefs d'État : qui dirigeait en… ?</button>
             <h3 class="geoquiz-setting-title" data-i18n="geoquiz.forms_challenge">Défis</h3>
             <button type="button" class="btn" onclick="startGeoQuizForm('burst')" data-i18n="geoquiz.menu_burst">Rafale : 60 secondes, un maximum de réponses</button>
@@ -1920,11 +2315,29 @@
         <div class="cal-year-pick">
             <label for="cal-year-input" data-i18n="tools.calendar_year_label">Année des fêtes mobiles</label>
             <input type="number" inputmode="numeric" min="1583" max="2400" step="1" id="cal-year-input" class="tool-input" oninput="calendarSetYear(this.value)">
+            <button type="button" class="btn cal-today-btn" id="cal-today" onclick="calendarGoToToday()" data-i18n="tools.calendar_today">Aujourd’hui</button>
             <p class="tool-small" data-i18n="tools.calendar_mobile_note">Pâques et les fêtes qui en dépendent, les fêtes juives et les fêtes musulmanes changent chaque année : elles sont calculées pour l'année choisie. Le calendrier hégirien est calculé de façon arithmétique : il peut différer d'un jour de l'observation locale de la lune.</p>
         </div>
         <nav class="cal-months" id="cal-months" aria-label="Aller à un mois" data-i18n-attr="aria-label:tools.calendar_months_aria"></nav>
         <p class="tool-msg" id="cal-status" role="status"></p>
         <div class="cal-year" id="cal-year"></div>
+    </div>
+
+    <div id="screen-tool-onthisday" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('onthisday')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.onthisday_title">Ce jour-là dans l'histoire</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.onthisday_intro">Choisissez une date : les grands faits de ce jour, de l'Antiquité à nos jours.</p>
+        <div class="tool-panel">
+            <div class="onthisday-pick">
+                <label for="otd-day" data-i18n="tools.onthisday_day">Jour</label>
+                <select id="otd-day" class="tool-input" onchange="onThisDayRender()"></select>
+                <label for="otd-month" data-i18n="tools.onthisday_month">Mois</label>
+                <select id="otd-month" class="tool-input" onchange="onThisDayMonthChanged()"></select>
+            </div>
+            <p class="tool-msg" id="otd-status" role="status"></p>
+            <h3 class="onthisday-title" id="otd-title"></h3>
+            <ol class="onthisday-list" id="otd-list"></ol>
+        </div>
     </div>
 
     <div id="screen-tool-genealogy" class="list-screen gen-screen hidden">
@@ -1955,13 +2368,118 @@
         </div>
     </div>
 
+    <div id="screen-tool-transmission" class="list-screen gen-screen tr-screen hidden">
+        <button class="back-btn" onclick="toolBack('transmission')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <div class="gen-tools">
+            <button type="button" class="gen-dir-btn tr-eye-btn" id="tr-eye-btn" aria-pressed="true" aria-label="Masquer les noms des groupes" title="Masquer les noms des groupes" onclick="trToggleLegend()"></button>
+            <button type="button" class="gen-dir-btn tr-help-btn" id="tr-help-btn" aria-expanded="false" aria-controls="tr-help" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria" onclick="trToggleHelp()">?</button>
+            <div class="gen-lang" role="group" aria-label="Langue des noms" data-i18n-attr="aria-label:tools.genealogy_lang_aria">
+                <button type="button" class="gen-lang-btn" id="tr-lang-fr" aria-pressed="true" lang="fr" onclick="trSetLang('fr')">A</button>
+                <button type="button" class="gen-lang-btn" id="tr-lang-he" aria-pressed="false" lang="he" onclick="trSetLang('he')">א</button>
+            </div>
+        </div>
+        <h2 class="header-title sr-only" data-i18n="tools.transmission_title">La chaîne de transmission</h2>
+        <p class="modes-header-subtitle sr-only" data-i18n="tools.transmission_intro"></p>
+        <div class="gen-bar tr-bar">
+            <div class="tr-row">
+                <input type="search" id="tr-search" class="tool-input" autocomplete="off" placeholder="Chercher un maître" aria-label="Chercher un maître" data-i18n-attr="placeholder:tools.transmission_search;aria-label:tools.transmission_search">
+                <button type="button" class="btn tr-mini-btn" onclick="trZoom(-1)" aria-label="Rétrécir" data-i18n-attr="aria-label:tools.genealogy_zoom_out">−</button>
+                <button type="button" class="btn tr-mini-btn" onclick="trZoom(1)" aria-label="Agrandir" data-i18n-attr="aria-label:tools.genealogy_zoom_in">+</button>
+                <button type="button" class="btn tr-mini-btn" id="tr-play-btn" onclick="openTransmissionGame('screen-tool-transmission')" aria-label="S'entraîner : Maîtres et élèves" title="S'entraîner : Maîtres et élèves" data-i18n-attr="aria-label:trgame.train;title:trgame.train">🎮</button>
+            </div>
+            <ul class="gen-results" id="tr-results"></ul>
+            <div class="gen-lang tr-scope" role="group" aria-label="Maîtres affichés" data-i18n-attr="aria-label:tools.transmission_scope_aria">
+                <button type="button" class="gen-lang-btn" id="tr-scope-avot" aria-pressed="false" onclick="trSetScope('avot')">Pirké Avot</button>
+                <button type="button" class="gen-lang-btn" id="tr-scope-tannaim" aria-pressed="false" onclick="trSetScope('tannaim')">Tannaïm</button>
+                <button type="button" class="gen-lang-btn" id="tr-scope-all" aria-pressed="true" onclick="trSetScope('all')">Avec les amoraïm</button>
+            </div>
+            <p class="gen-legend tr-legend" id="tr-legend"><span class="gen-key tr-key is-sinai" data-i18n="tools.transmission_grp_sinai">Du Sinaï</span> <span class="gen-key tr-key is-zougot" data-i18n="tools.transmission_grp_zougot">Zougot</span> <span class="gen-key tr-key is-tannaim" data-i18n="tools.transmission_grp_tannaim">Tannaïm</span> <span class="gen-key tr-key is-amoraim_israel" data-i18n="tools.transmission_grp_amoraim_israel">Amoraïm d'Israël</span> <span class="gen-key tr-key is-amoraim_babylonie" data-i18n="tools.transmission_grp_amoraim_babylonie">Amoraïm de Babylonie</span></p>
+        </div>
+        <section class="tr-help hidden" id="tr-help" role="region" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria">
+            <button type="button" class="tr-help-close" onclick="trToggleHelp(false)" aria-label="Fermer" data-i18n-attr="aria-label:tools.transmission_help_close">×</button>
+            <h3 data-i18n="tools.transmission_help_title">Comment lire la carte</h3>
+            <p class="tool-small" data-i18n="tools.transmission_help_position"></p>
+            <h4 data-i18n="tools.transmission_help_marks_title">Les petits signes sur les cartes</h4>
+            <ul class="tr-help-list">
+                <li><span class="tr-help-sample"><span class="tr-role is-nassi" aria-hidden="true">♛</span></span><span data-i18n="tools.transmission_help_nassi"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-role is-avbeitdin" aria-hidden="true">⚖</span></span><span data-i18n="tools.transmission_help_avbeitdin"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-sinai is-group" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_group"></span></li>
+            </ul>
+            <h4 data-i18n="tools.transmission_help_lines_title">Les lignes</h4>
+            <ul class="tr-help-list">
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line " d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_maitre"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-pere" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_pere"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-second" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_second"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-famille" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_famille"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-far" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_doubt"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-chain" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_chain"></span></li>
+            </ul>
+            <p class="tool-small" data-i18n="tools.transmission_help_select"></p>
+            <h4 data-i18n="tools.transmission_help_groups_title">Les groupes de maîtres</h4>
+            <ul class="tr-help-list">
+                <li><span class="tr-help-sample"><span class="tr-help-card is-sinai" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_sinai"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-zougot" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_zougot"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-tannaim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_tannaim"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-amoraim_israel" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_amoraim_israel"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-amoraim_babylonie" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_amoraim_babylonie"></span></li>
+            </ul>
+        </section>
+        <div class="gen-view" id="tr-view" tabindex="0" role="region" aria-label="Chaîne de transmission" data-i18n-attr="aria-label:tools.transmission_view_aria">
+            <div class="gen-sizer" id="tr-sizer"><div class="gen-stage" id="tr-stage"></div></div>
+        </div>
+        <div class="tr-info hidden" id="tr-info" aria-live="polite"></div>
+    </div>
+
+    <div id="screen-tool-hassidout" class="list-screen gen-screen tr-screen hidden">
+        <button class="back-btn" onclick="toolBack('hassidout')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <div class="gen-tools">
+            <button type="button" class="gen-dir-btn tr-eye-btn" id="hd-eye-btn" aria-pressed="true" aria-label="Masquer les noms des groupes" title="Masquer les noms des groupes" onclick="trToggleLegend()"></button>
+            <button type="button" class="gen-dir-btn tr-help-btn" id="hd-help-btn" aria-expanded="false" aria-controls="hd-help" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria" onclick="trToggleHelp()">?</button>
+            <div class="gen-lang" role="group" aria-label="Langue des noms" data-i18n-attr="aria-label:tools.genealogy_lang_aria">
+                <button type="button" class="gen-lang-btn" id="hd-lang-fr" aria-pressed="true" lang="fr" onclick="trSetLang('fr')">A</button>
+                <button type="button" class="gen-lang-btn" id="hd-lang-he" aria-pressed="false" lang="he" onclick="trSetLang('he')">א</button>
+            </div>
+        </div>
+        <h2 class="header-title" data-i18n="tools.hassidout_title">Hassidout</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.hassidout_desc">Du Baal Chem Tov à nos jours : les maîtres, les dynasties et leurs successions.</p>
+        <div class="gen-bar tr-bar">
+            <div class="tr-row">
+                <input type="search" id="hd-search" class="tool-input" autocomplete="off" placeholder="Chercher un maître" aria-label="Chercher un maître" data-i18n-attr="placeholder:tools.transmission_search;aria-label:tools.transmission_search">
+                <button type="button" class="btn tr-mini-btn" onclick="trZoom(-1)" aria-label="Rétrécir" data-i18n-attr="aria-label:tools.genealogy_zoom_out">−</button>
+                <button type="button" class="btn tr-mini-btn" onclick="trZoom(1)" aria-label="Agrandir" data-i18n-attr="aria-label:tools.genealogy_zoom_in">+</button>
+            </div>
+            <ul class="gen-results" id="hd-results"></ul>
+            <p class="gen-legend tr-legend" id="hd-legend"></p>
+        </div>
+        <section class="tr-help hidden" id="hd-help" role="region" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria">
+            <button type="button" class="tr-help-close" onclick="trToggleHelp(false)" aria-label="Fermer" data-i18n-attr="aria-label:tools.transmission_help_close">×</button>
+            <h3>Comment lire la carte</h3>
+            <p class="tool-small">Chaque carte est une personne de la Hassidout. Les plus hautes sont les plus anciennes de la lignée (le Baal Chem Tov, puis ses premiers disciples) ; plus une carte est basse, plus elle vient tard dans la transmission. La hauteur montre la filiation, pas l'âge ni le nombre d'années entre les personnes.</p>
+            <h4>Les lignes</h4>
+            <ul class="tr-help-list">
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-maitre" d="M2 7 H54"/></svg><span>Trait continu : l'élève a reçu la transmission de ce maître (disciple, successeur direct).</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-succession" d="M2 7 H54"/></svg><span>Tirets et points : succession à la tête d'un courant (le rebbe qui suit un autre), à distinguer de la transmission d'un maître à son disciple.</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-maitre is-far" d="M2 7 H54"/></svg><span>Trait discontinu, avec un « ? » dans la fiche : un lien à vérifier, que les sources consultées ne confirment pas encore.</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-chain" d="M2 7 H54"/></svg><span>Trait orange épais : la chaîne qui relie la carte touchée à son point de départ, le Baal Chem Tov.</span></li>
+            </ul>
+            <h4>Les couleurs</h4>
+            <p class="tool-small">Une couleur par courant (Habad, Breslev, Ger, Karlin…), à lire dans la légende en haut de l'écran. Les personnes d'un même courant ont la même couleur, même quand elles ne sont pas de la même génération.</p>
+            <h4>La fiche</h4>
+            <p class="tool-small">Elle indique le courant, le conjoint, le statut des sources : « sûr » lorsque les dates, les liens et l'épouse sont confirmés, sinon la liste de ce qui reste à vérifier (une date, un lien avec un maître, une épouse). Et la source de chaque lien.</p>
+            <p class="tool-small">Touchez une carte : sa chaîne jusqu'au Baal Chem Tov s'allume en orange, ses élèves directs en vert, et le reste s'estompe.</p>
+        </section>
+        <div class="gen-view" id="hd-view" tabindex="0" role="region" aria-label="Hassidout" data-i18n-attr="aria-label:tools.hassidout_title">
+            <div class="gen-sizer" id="hd-sizer"><div class="gen-stage" id="hd-stage"></div></div>
+        </div>
+        <div class="tr-info hidden" id="hd-info" aria-live="polite"></div>
+    </div>
+
     <div id="screen-tool-leaders" class="list-screen leaders-screen hidden">
         <button class="back-btn" onclick="toolBack('leaders')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.leaders_title">Chronologie des chefs d’État</h2>
         <p class="modes-header-subtitle" data-i18n="tools.leaders_intro">De Clovis à aujourd'hui : rois, empereurs et présidents, par dynastie et par régime.</p>
         <div class="leaders-bar">
-            <button type="button" class="leaders-pick" id="leaders-pick" aria-expanded="false" aria-controls="leaders-countries" onclick="leadersTogglePicker()">Pays : France ▾</button>
-            <div class="leaders-countries hidden" id="leaders-countries" role="group" aria-label="Liste des pays" data-i18n-attr="aria-label:tools.leaders_countries_aria"></div>
+            <select class="leaders-select" id="leaders-country" aria-label="Choisir un pays" data-i18n-attr="aria-label:tools.leaders_countries_aria"></select>
             <div class="leaders-modes hidden" id="leaders-modes" role="group" aria-label="Type de liste" data-i18n-attr="aria-label:tools.leaders_modes_aria">
                 <button type="button" class="leaders-mode-btn" id="leaders-mode-etat" aria-pressed="true" onclick="leadersSetMode('etat')" data-i18n="tools.leaders_mode_etat">Chefs d’État</button>
                 <button type="button" class="leaders-mode-btn" id="leaders-mode-gouv" aria-pressed="false" onclick="leadersSetMode('gouvernement')" data-i18n="tools.leaders_mode_gouv">Chefs du gouvernement</button>
@@ -1980,6 +2498,12 @@
         <h2 class="header-title" data-i18n="tools.measures_title">Poids et mesures bibliques</h2>
         <p class="modes-header-subtitle" data-i18n="tools.measures_intro"></p>
         <div class="tool-panel">
+            <div class="measures-toolbar">
+                <div class="gen-lang" role="group" aria-label="Noms en transcription ou en hébreu" data-i18n-attr="aria-label:tools.measures_he_toggle_aria">
+                    <button type="button" class="gen-lang-btn" id="measures-lang-fr" aria-pressed="true" lang="fr" onclick="measuresSetLang('fr')">A</button>
+                    <button type="button" class="gen-lang-btn" id="measures-lang-he" aria-pressed="false" lang="he" onclick="measuresSetLang('he')">א</button>
+                </div>
+            </div>
             <div class="tool-history-chips" id="tool-measures-tabs" role="group" aria-label="Distances, volumes ou monnaies" data-i18n-attr="aria-label:tools.measures_tabs_aria"></div>
             <div id="tool-measures-body" class="measures-body"></div>
         </div>
@@ -1998,6 +2522,114 @@
             </div>
             <div class="tool-history-chips" id="tool-commandments-tabs" role="group" aria-label="Choisir une liste de commandements" data-i18n-attr="aria-label:tools.commandments_tabs_aria"></div>
             <div id="tool-commandments-body" class="cmd-body"></div>
+        </div>
+    </div>
+
+    <div id="screen-tool-gematria" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('gematria')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.gematria_title">Guématria</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.gematria_intro"></p>
+        <div class="tool-panel">
+            <div class="tool-field">
+                <label for="tool-gematria-input" data-i18n="tools.gematria_label">Un mot ou une phrase en hébreu</label>
+                <input type="text" id="tool-gematria-input" class="tool-input gem-input" lang="he" dir="rtl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="שלום" oninput="toolGematriaUpdate()">
+            </div>
+            <div class="tool-history-chips" id="tool-gematria-modes" role="group" aria-label="Mode de calcul" data-i18n-attr="aria-label:tools.gematria_modes_aria"></div>
+            <p class="tool-small" id="tool-gematria-help"></p>
+            <label class="gem-reduce"><input type="checkbox" id="tool-gematria-gadol" onchange="toolGematriaUpdate()"> <span data-i18n="tools.gematria_gadol">Lettres finales de 500 à 900 (mispar gadol)</span></label>
+            <p class="tool-small" id="tool-gematria-gadol-note"></p>
+            <label class="gem-reduce"><input type="checkbox" id="tool-gematria-reduce" onchange="toolGematriaUpdate()"> <span data-i18n="tools.gematria_reduce">Réduire à un seul chiffre</span></label>
+            <p class="tool-msg" id="tool-gematria-msg" role="status"></p>
+            <div class="tool-result hidden" id="tool-gematria-result">
+                <p class="tool-big" id="tool-gematria-big"></p>
+                <div class="tool-chips gem-chips" id="tool-gematria-parts" role="list" dir="rtl"></div>
+                <p class="tool-small" id="tool-gematria-sum"></p>
+                <p class="tool-small" id="tool-gematria-reduced"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-tool-gemara" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('gemara')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.gemara_title">Dictionnaire français – araméen (Guémara)</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.gemara_intro"></p>
+        <div class="tool-panel">
+            <button type="button" class="btn lex-train-btn" onclick="openGemaraGame('screen-tool-gemara')"><span data-i18n="gemgame.train">S'entraîner : Mots de la Guémara</span><small id="tool-gemara-train-progress"></small></button>
+            <div class="tool-history-chips" id="tool-gemara-tabs" role="group" aria-label="Mots ou abréviations" data-i18n-attr="aria-label:tools.gemara_tabs_aria">
+                <button type="button" class="tool-history-chip" id="tool-gemara-tab-words" aria-pressed="true" onclick="toolGemaraTab('words')" data-i18n="tools.gemara_tab_words">Mots</button>
+                <button type="button" class="tool-history-chip" id="tool-gemara-tab-abbr" aria-pressed="false" onclick="toolGemaraTab('abbr')" data-i18n="tools.gemara_tab_abbr">Abréviations</button>
+                <button type="button" class="tool-history-chip" id="tool-gemara-tab-sages" aria-pressed="false" onclick="toolGemaraTab('sages')" data-i18n="tools.gemara_tab_sages">Sages</button>
+            </div>
+            <div class="tool-field">
+                <label for="tool-gemara-input" id="tool-gemara-label"></label>
+                <input type="text" id="tool-gemara-input" class="tool-input" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="toolGemaraUpdate()">
+            </div>
+            <div class="lex-levels" id="tool-gemara-tier-block">
+                <div class="lex-levels-head">
+                    <span class="tool-small" id="tool-gemara-tiers-label" data-i18n="tools.gemara_tier_label">Palier</span>
+                    <button type="button" class="lex-help-btn" id="tool-gemara-tier-help-btn" aria-expanded="false" aria-controls="tool-gemara-tier-help" aria-label="Expliquer les paliers" data-i18n-attr="aria-label:tools.gemara_tier_help_btn" onclick="toolGemaraTierHelp()">?</button>
+                </div>
+                <div class="tool-history-chips" id="tool-gemara-tiers" role="group" aria-labelledby="tool-gemara-tiers-label"></div>
+                <p class="tool-small hidden" id="tool-gemara-tier-help" data-i18n="tools.gemara_tier_help"></p>
+            </div>
+            <div class="lex-levels">
+                <label class="tool-small" id="tool-gemara-cats-label" for="tool-gemara-cats"></label>
+                <select id="tool-gemara-cats" class="tool-input gemara-cats" onchange="toolGemaraCatPick(this.value)"></select>
+            </div>
+            <p class="tool-msg" id="tool-gemara-msg" role="status"></p>
+            <div class="lex-list" id="tool-gemara-list"></div>
+            <p class="tool-small" data-i18n="tools.gemara_caveat"></p>
+        </div>
+    </div>
+
+    <div id="screen-tool-lexicon" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('lexicon')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.lexicon_title">Dictionnaire français – hébreu</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.lexicon_intro"></p>
+        <div class="tool-panel">
+            <div class="tool-field">
+                <label for="tool-lexicon-input" data-i18n="tools.lexicon_label">Un mot français ou hébreu</label>
+                <input type="text" id="tool-lexicon-input" class="tool-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="roi, מלך…" data-i18n-attr="placeholder:tools.lexicon_placeholder" oninput="toolLexiconUpdate()">
+            </div>
+            <button type="button" class="btn lex-train-btn" onclick="openLexiconGame('screen-tool-lexicon')"><span data-i18n="tools.lexicon_train">S'entraîner : Mots hébreux essentiels</span><small id="tool-lexicon-train-progress"></small></button>
+            <div class="lex-levels">
+                <div class="lex-levels-head">
+                    <span class="tool-small" id="tool-lexicon-levels-label" data-i18n="tools.lexicon_level_label">Fréquence dans la Torah</span>
+                    <button type="button" class="lex-help-btn" id="tool-lexicon-level-help-btn" aria-expanded="false" aria-controls="tool-lexicon-level-help" aria-label="Expliquer les niveaux de fréquence" data-i18n-attr="aria-label:tools.lexicon_level_help_btn" onclick="toolLexiconLevelHelp()">?</button>
+                </div>
+                <div class="tool-history-chips" id="tool-lexicon-levels" role="group" aria-labelledby="tool-lexicon-levels-label"></div>
+                <p class="tool-small hidden" id="tool-lexicon-level-help" data-i18n="tools.lexicon_level_help"></p>
+            </div>
+            <button type="button" class="tool-history-chip lex-index-btn" id="tool-lexicon-index-btn" aria-expanded="false" aria-controls="tool-lexicon-index" onclick="toolLexiconIndexToggle()"><span id="tool-lexicon-index-btn-label" data-i18n="tools.lexicon_index_btn">Index des lettres</span><span class="lex-chevron" aria-hidden="true">▾</span></button>
+            <div class="lex-index hidden" id="tool-lexicon-index" role="group" aria-label="Index des lettres : choisir une initiale" data-i18n-attr="aria-label:tools.lexicon_index_aria" dir="rtl"></div>
+            <div class="tool-history-chips hidden" id="tool-lexicon-view" role="group" aria-label="Feuilleter les mots ou les racines" data-i18n-attr="aria-label:tools.lexicon_view_aria">
+                <button type="button" class="tool-history-chip" id="tool-lexicon-view-words" aria-pressed="true" onclick="toolLexiconView('words')" data-i18n="tools.lexicon_view_words">Mots</button>
+                <button type="button" class="tool-history-chip" id="tool-lexicon-view-roots" aria-pressed="false" onclick="toolLexiconView('roots')" data-i18n="tools.lexicon_view_roots">Racines</button>
+            </div>
+            <p class="tool-msg" id="tool-lexicon-msg" role="status"></p>
+            <div class="lex-list" id="tool-lexicon-list"></div>
+            <button type="button" class="btn hidden" id="tool-lexicon-more" onclick="toolLexiconMore()"></button>
+            <p class="tool-small" data-i18n="tools.lexicon_caveat"></p>
+        </div>
+    </div>
+
+    <div id="screen-tool-statuts" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('statuts')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.statuts_title">Statuts et unions</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.statuts_intro"></p>
+        <div class="tool-panel kor-panel">
+            <div class="tool-history-chips" id="tool-statuts-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.statuts_tabs_aria"></div>
+            <div id="tool-statuts-body" class="kor-body"></div>
+        </div>
+    </div>
+
+    <div id="screen-tool-korbanot" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('korbanot')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.korbanot_title">Offrandes et sacrifices</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.korbanot_intro"></p>
+        <div class="tool-panel kor-panel">
+            <div class="tool-history-chips" id="tool-korbanot-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.korbanot_tabs_aria"></div>
+            <div id="tool-korbanot-body" class="kor-body"></div>
         </div>
     </div>
 
@@ -2049,6 +2681,38 @@
             <div id="tool-history-map" class="tool-countries-map" role="application" aria-label="Carte historique" data-i18n-attr="aria-label:tools.history_map_label"></div>
             <p class="tool-small tool-countries-credit" data-i18n="tools.history_credit"></p>
             <div class="tool-result tool-countries-fiche" id="tool-history-fiche" role="region" aria-live="polite" aria-label="Fiche de la carte" data-i18n-attr="aria-label:tools.history_fiche_label"></div>
+        </div>
+    </div>
+
+    <div id="screen-tool-writing" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('writing')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.writing_title">Atlas des écritures</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.writing_intro"></p>
+        <div class="tool-panel">
+            <div class="tool-field tool-countries-search">
+                <label for="tool-writing-input" data-i18n="tools.writing_search_label">Chercher une écriture, une langue ou un pays</label>
+                <input type="search" id="tool-writing-input" class="tool-input" autocomplete="off" autocapitalize="off" spellcheck="false"
+                    placeholder="cyrillique, hindi, Corée…" data-i18n-attr="placeholder:tools.writing_search_placeholder"
+                    role="combobox" aria-expanded="false" aria-controls="tool-writing-results"
+                    oninput="toolWritingSearch()" onkeydown="toolWritingInputKey(event)">
+                <ul id="tool-writing-results" class="tool-countries-results hidden" role="listbox"></ul>
+            </div>
+            <div class="tool-field">
+                <label for="tool-writing-select" data-i18n="tools.writing_select_label">Ou parcourir par type</label>
+                <select id="tool-writing-select" class="tool-input" onchange="toolWritingPick(this.value)">
+                    <option value="" data-i18n="tools.writing_select_first">Choisir une écriture…</option>
+                </select>
+            </div>
+            <p class="tool-msg" id="tool-writing-status" role="status"></p>
+            <div id="tool-writing-map" class="tool-countries-map" role="application" aria-label="Carte du monde des écritures" data-i18n-attr="aria-label:tools.writing_map_label"></div>
+            <div class="tool-writing-legend-row">
+                <ul class="tool-writing-legend" id="tool-writing-legend" aria-label="Types d'écriture" data-i18n-attr="aria-label:tools.writing_legend_label"></ul>
+                <button type="button" class="tool-writing-help" id="tool-writing-help" aria-expanded="false" aria-controls="tool-writing-types"
+                    aria-label="Que sont ces types d'écriture ?" data-i18n-attr="aria-label:tools.writing_types_help" onclick="toolWritingToggleTypes()">?</button>
+            </div>
+            <div class="tool-result tool-writing-types hidden" id="tool-writing-types" role="region" aria-label="Les types d'écriture" data-i18n-attr="aria-label:tools.writing_types_title"></div>
+            <p class="tool-small tool-countries-credit" data-i18n="tools.writing_credit"></p>
+            <div class="tool-result tool-countries-fiche" id="tool-writing-fiche" role="region" aria-live="polite" aria-label="Fiche de l'écriture" data-i18n-attr="aria-label:tools.writing_fiche_label"></div>
         </div>
     </div>
 
@@ -2237,6 +2901,14 @@
             <div id="class-code-block" class="class-code-block">
                 <div class="class-code-kicker" data-i18n="classroom.code_kicker">Code à saisir sur les téléphones</div>
                 <div class="class-code" id="class-code" role="img"></div>
+            </div>
+            <div id="class-share-block" class="class-share hidden">
+                <p class="class-help" data-i18n="classroom.share_help">Les élèves scannent ce code ou ouvrent ce lien : leur code est déjà saisi.</p>
+                <div class="class-qr" id="class-qr" role="img" data-i18n-attr="aria-label:classroom.qr_aria" aria-label="QR code pour rejoindre la séance"></div>
+                <div class="class-link-row">
+                    <input type="text" readonly id="class-link" class="form-input" data-i18n-attr="aria-label:classroom.link_aria" aria-label="Lien pour rejoindre la séance">
+                    <button type="button" class="btn" id="class-copy-btn" onclick="classCopyLink()" data-i18n="classroom.copy_link">Copier le lien</button>
+                </div>
             </div>
             <p class="class-help" id="class-lobby-hint"></p>
             <p class="class-count" id="class-lobby-count" role="status"></p>
@@ -3213,6 +3885,23 @@
                 onclick="closeProfileModal(); openRecapModal();" data-i18n="gamification.recap_btn">📊 Voir mon récap
                 hebdo/mensuel</button>
 
+            <div class="profile-shortcuts hidden" id="profile-shortcuts">
+                <div class="profile-section-title" data-i18n="viewprofile.shortcuts_title">Accès rapide</div>
+                <p class="settings-hint" data-i18n="viewprofile.shortcuts_hint">Ces éléments sont masqués sur l'accueil avec votre profil. Ils restent ici.</p>
+                <div class="profile-shortcuts-grid">
+                    <button type="button" class="btn btn-secondary" data-shortcut="favoris" onclick="profileShortcut('favoris')" data-i18n="viewprofile.sc_favoris">Favoris</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="revision" onclick="profileShortcut('revision')" data-i18n="viewprofile.sc_revision">Réviser</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="resume" onclick="profileShortcut('resume')" data-i18n="viewprofile.sc_resume">Reprendre</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="path" onclick="profileShortcut('path')" data-i18n="viewprofile.sc_path">Chemin du temps</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="shop" onclick="profileShortcut('shop')" data-i18n="viewprofile.sc_shop">Pièces et boutique</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="album" onclick="profileShortcut('album')" data-i18n="viewprofile.sc_album">Album</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="friends" onclick="profileShortcut('friends')" data-i18n="viewprofile.sc_friends">Amis</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="team" onclick="profileShortcut('team')" data-i18n="viewprofile.sc_team">Équipe</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="league" onclick="profileShortcut('league')" data-i18n="viewprofile.sc_league">Ligue</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="tools" onclick="profileShortcut('tools')" data-i18n="viewprofile.sc_tools">Atelier</button>
+                </div>
+            </div>
+
             <div class="profile-section-title" data-i18n="gamification.trophies_title">🏆 Trophées & Hauts Faits</div>
             <div class="trophies-grid fx-cascade" id="profile-trophies-container">
                 <!-- Badges générés dynamiquement -->
@@ -3423,6 +4112,16 @@
             <h2 style="font-size:20px; margin-bottom:24px; color:var(--text-dark);" data-i18n="settings.title">Réglages
             </h2>
 
+            <div class="settings-group settings-quick">
+                <div class="settings-label" data-i18n="viewprofile.settings_label">Mon profil d'accueil</div>
+                <div class="profile-choices" id="settings-view-profile">
+                    <button type="button" data-value="culture" data-i18n="viewprofile.choice_culture">Tout public</button>
+                    <button type="button" data-value="scolaire" data-i18n="viewprofile.choice_scolaire">Scolaire</button>
+                    <button type="button" data-value="concours" data-i18n="viewprofile.choice_concours">Concours</button>
+                    <button type="button" data-value="religieux" data-i18n="viewprofile.choice_religieux">Religieux</button>
+                </div>
+                <p class="settings-hint" data-i18n="viewprofile.settings_hint">Ce choix change ce qui s'affiche en premier sur l'accueil. Toutes les parties et tous les modes restent accessibles avec chaque profil. Avec « Concours » ou « Religieux », Défis et Hasard se retrouvent avec « Tout public ».</p>
+            </div>
             <div class="settings-group settings-quick">
                 <div class="settings-label" data-i18n="settings.orientation_label">Orientation de la frise</div>
                 <div class="segmented" id="settings-orientation">
@@ -3636,6 +4335,7 @@
 
     <!-- MODULES JAVASCRIPT MODULAIRES HISTORIAXE -->
     <script src="js/escape.js"></script>
+    <script src="js/streakCore.js"></script>
     <script src="js/srs.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/a11y.js"></script>
@@ -3656,6 +4356,9 @@
     <script src="js/eraConverter.js"></script>
     <script src="js/arcadeCore.js"></script>
     <script src="js/adventContent.js"></script>
+    <script src="js/halloweenContent.js"></script>
+    <script src="js/aprilFoolContent.js"></script>
+    <script src="js/chineseNewYearContent.js"></script>
     <script src="js/minigamesCore.js"></script>
     <script src="js/arcadeExtraCore.js"></script>
     <script src="js/reflexionContent.js"></script>
@@ -3717,6 +4420,10 @@
     <script src="js/app/arcade.js"></script>
     <script src="js/app/reflexion.js"></script>
     <script src="js/app/minigames.js"></script>
+    <script src="js/app/halloween.js"></script>
+    <script src="js/app/mixedgame.js"></script>
+    <script src="js/app/aprilfool.js"></script>
+    <script src="js/app/chinesenewyear.js"></script>
     <script src="js/app/flappy-backdrop.js"></script>
     <script src="js/app/arcade-extra.js"></script>
     <script src="js/periodSystems.js"></script>
@@ -3734,11 +4441,20 @@
     <script src="js/cityGameCore.js"></script>
     <script src="js/cityHistoryCore.js"></script>
     <script src="js/cityPhotoCore.js"></script>
+    <script src="js/rankOrderCore.js"></script>
     <script src="js/modes/geoquiz.js"></script>
+    <script src="js/modes/rankorder.js"></script>
     <script src="js/modes/cities.js"></script>
     <script src="js/app/calendar.js"></script>
+    <script src="js/onThisDayCore.js"></script>
+    <script src="js/app/onthisday.js"></script>
     <script src="js/genealogyCore.js"></script>
     <script src="js/app/genealogy.js"></script>
+    <script src="js/hassidoutData.js"></script>
+    <script src="js/transmissionCore.js"></script>
+    <script src="js/app/transmission.js"></script>
+    <script src="js/transmissionGameCore.js"></script>
+    <script src="js/app/transmission-game.js"></script>
     <script src="js/stateLeadersData.js"></script>
     <script src="js/stateLeadersGouvernements.js"></script>
     <script src="js/stateLeadersVices.js"></script>
@@ -3747,6 +4463,10 @@
     <script src="js/app/state-leaders.js"></script>
     <script src="js/historyMapsCore.js"></script>
     <script src="js/app/history-maps.js"></script>
+    <script src="js/writingCore.js"></script>
+    <script src="js/writingQuizCore.js"></script>
+    <script src="js/app/writing-atlas.js"></script>
+    <script src="js/modes/writingquiz.js"></script>
     <script src="js/measuresCore.js"></script>
     <script src="js/app/biblical-measures.js"></script>
     <script src="js/biblicalMapsCore.js"></script>
@@ -3754,14 +4474,37 @@
     <script src="js/commandments613Data.js"></script>
     <script src="js/commandmentsCore.js"></script>
     <script src="js/app/commandments.js"></script>
+    <script src="js/korbanotData.js"></script>
+    <script src="js/korbanotCore.js"></script>
+    <script src="js/app/korbanot.js"></script>
+    <script src="js/statutsData.js"></script>
+    <script src="js/statutsCore.js"></script>
+    <script src="js/app/statuts.js"></script>
+    <script src="js/gematriaCore.js"></script>
+    <script src="js/app/gematria.js"></script>
+    <script src="js/lexiconData.js"></script>
+    <script src="js/lexiconForms.js"></script>
+    <script src="js/lexiconCore.js"></script>
+    <script src="js/app/lexicon.js"></script>
+    <script src="js/lexiconGameCore.js"></script>
+    <script src="js/app/lexicon-game.js"></script>
+    <script src="js/gemaraData.js"></script>
+    <script src="js/gemaraCore.js"></script>
+    <script src="js/app/gemara.js"></script>
+    <script src="js/gemaraGameCore.js"></script>
+    <script src="js/app/gemara-game.js"></script>
     <script src="js/app/rewards.js"></script>
     <script src="js/app/clio.js"></script>
+    <script src="js/app/streak-card.js"></script>
     <script src="js/teamBadge.js"></script>
     <script src="js/teamProfile.js"></script>
     <script src="js/app/team.js"></script>
     <script src="js/app/team-social.js"></script>
     <script src="js/app/friends.js"></script>
     <script src="js/app/ranks.js"></script>
+    <script src="js/viewProfileCore.js"></script>
+    <script src="js/vendor/qrcode-generator.js"></script>
+    <script src="js/classLink.js"></script>
     <script src="js/classroom.js"></script>
     <script src="js/app.js"></script>
 

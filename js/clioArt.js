@@ -32,7 +32,9 @@
         'haut-moyen-age': 'merovingien', feodalites: 'mailles', capetiens: 'lys', 'cent-ans': 'jeanne',
         renaissances: 'leonard', religion: 'fraise', absolus: 'roisoleil', lumieres: 'philosophe',
         revolution: 'phrygien', 'revolution-inachevee': 'hautdeforme', republique: 'belleepoque',
-        'grande-guerre': 'adrian', 'entre-deux-guerres': 'anneesfolles', 'trente-glorieuses': 'spatiale', crises: 'perfecto', 'depuis-1991': 'connectee' };
+        'grande-guerre': 'adrian', 'entre-deux-guerres': 'anneesfolles', 'trente-glorieuses': 'spatiale', crises: 'perfecto', 'depuis-1991': 'connectee',
+        // Costumes de fête offerts par le calendrier de l'Avent (js/rewardsCore.js : specialCostumes) : Père Noël, fêtard (Avent), sorcière (quiz d'Halloween), bouffon (poisson d'avril), tenue du Nouvel An chinois.
+        noel: 'perenoel', fete: 'fete', sorciere: 'sorciere', bouffon: 'bouffon', chinois: 'tangzhuang' };
 
     var uid = 0;
 
@@ -929,8 +931,291 @@
                     el('circle', { cx: 64, cy: 150, r: 6.5, fill: '#E9C349', stroke: '#8A6A10', 'stroke-width': 2 });
             },
             hat: function () { return laurel('#E9C349', '#8A6A10') + el('circle', { cx: 100, cy: 40, r: 4, fill: '#C8322F', stroke: '#7D1A17', 'stroke-width': 1.5 }); }
+        },
+        // Avent, le 25 décembre — Père Noël : manteau rouge bordé de fourrure, ceinture noire à boucle d'or, bottes et gants noirs,
+        // bonnet à pompon (les oreilles passent devant). Pas de barbe : le museau reste libre.
+        perenoel: {
+            side: {
+                edge: '#7D1A17',
+                legs: { front: ['#C8322F', '#7D1A17'], hind: ['#C8322F', '#7D1A17'] },
+                body: function () {
+                    return fill('#C8322F') +
+                        el('rect', { x: -64, y: 22, width: 128, height: 12, fill: '#FFFFFF' }) + line('M-64 22 H64', 2, '#C9CED6') +
+                        el('rect', { x: -12, y: -34, width: 16, height: 68, fill: '#25262C' }) +
+                        el('rect', { x: -14, y: -9, width: 20, height: 18, rx: 2.5, fill: '#E9C349', stroke: '#8A6A10', 'stroke-width': 2 }) +
+                        el('rect', { x: -8, y: -4, width: 8, height: 8, rx: 1, fill: '#25262C' });
+                },
+                neck: function () {
+                    return el('ellipse', { cx: 134, cy: 134, rx: 22, ry: 10, fill: '#FFFFFF', stroke: '#C9CED6', 'stroke-width': 2.5 });
+                },
+                hat: function () {
+                    // Retourné : le bonnet retombe vers l'arrière, le pompon derrière la tête.
+                    return '<g transform="translate(228 0) scale(-1 1)"><g transform="translate(14 -2)">' + santaHat() + '</g></g>';
+                }
+            },
+            sleeve: ['#C8322F', '#7D1A17'],
+            paws: ['#2B2B33', '#0E1015'],
+            body: function (id) {
+                return shape(TUNIC, '#C8322F', '#7D1A17') +
+                    clipped(id + 'fu', TUNIC,
+                        line('M100 146 L100 214', 13, '#C9CED6') + line('M100 146 L100 214', 9, '#FFFFFF') +
+                        line('M40 206 Q100 218 160 206', 15, '#C9CED6') + line('M40 206 Q100 218 160 206', 11, '#FFFFFF')) +
+                    el('path', { d: 'M54 176 Q100 184 146 176 L146 190 Q100 198 54 190 Z', fill: '#25262C', stroke: '#0E1015', 'stroke-width': 2, 'stroke-linejoin': 'round' }) +
+                    el('rect', { x: 89, y: 177, width: 22, height: 19, rx: 3, fill: '#E9C349', stroke: '#8A6A10', 'stroke-width': 2.5 }) +
+                    el('rect', { x: 95, y: 183, width: 10, height: 8, rx: 1.5, fill: '#25262C' }) +
+                    line('M66 150 Q100 168 134 150', 17, '#C9CED6') + line('M66 150 Q100 168 134 150', 13, '#FFFFFF');
+            },
+            hat: function () {
+                var ear = function (outer, inner) { return el('path', { d: outer, fill: P.fur, stroke: P.line, 'stroke-width': 3, 'stroke-linejoin': 'round' }) + el('path', { d: inner, fill: P.inner }); };
+                return santaHat() +
+                    ear('M50 80 L55 24 Q59 18 66 22 L98 50 Z', 'M61 66 L62 35 L87 52 Z') +
+                    ear('M150 80 L145 24 Q141 18 134 22 L102 50 Z', 'M139 66 L138 35 L113 52 Z');
+            }
+        },
+        // Avent, le 31 décembre — fêtard : veste de soirée violette à paillettes, revers dorés, plastron rose, médaillon boule à facettes,
+        // chapeau pointu de réveillon. Bottes dorées.
+        fete: {
+            side: {
+                edge: '#34146B',
+                legs: { front: ['#6A2FB5', '#34146B'], hind: ['#6A2FB5', '#34146B'] },
+                body: function () {
+                    var dots = '', k = 0;
+                    for (var y = -28, row = 0; y <= 30; y += 11, row++) {
+                        for (var x = -58 + (row % 2 ? 6 : 0); x <= 60; x += 12) dots += el('circle', { cx: x, cy: y, r: 1.9, fill: SEQUIN[k++ % 3] });
+                    }
+                    return fill('#6A2FB5') + dots +
+                        el('path', { d: 'M30 -34 H64 V34 H42 Q34 0 30 -34 Z', fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 2 }) +
+                        line('M-64 24 H64', 3, '#34146B');
+                },
+                over: function () { return discoBall(40, 4, 8); },
+                hat: function (id) { return '<g transform="translate(20 6) rotate(-14 100 60)">' + partyHat(id) + '</g>'; }
+            },
+            sleeve: ['#6A2FB5', '#34146B'],
+            paws: ['#FFD65C', '#8A6A10'],
+            body: function (id) {
+                var dots = '', k = 0;
+                for (var y = 150, row = 0; y <= 210; y += 9, row++) {
+                    for (var x = 52 + (row % 2 ? 5 : 0); x <= 148; x += 10) dots += el('circle', { cx: x, cy: y, r: 1.7, fill: SEQUIN[k++ % 3] });
+                }
+                return shape(TUNIC, '#6A2FB5', '#34146B') + clipped(id + 'sq', TUNIC, dots) +
+                    el('path', { d: 'M88 144 L100 182 L112 144 Z', fill: '#FF4FA3', stroke: '#9A1F63', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }) +
+                    shape('M76 146 L100 190 L62 168 Z', '#F5C542', '#8A6A10', 2.5) + shape('M124 146 L100 190 L138 168 Z', '#F5C542', '#8A6A10', 2.5) +
+                    line('M90 150 Q100 176 110 150', 1.8, '#E9C349') +
+                    discoBall(100, 178, 10);
+            },
+            hat: function (id) { return partyHat(id); }
+        },
+        // Quiz d'Halloween — sorcière : robe violette à ourlet orange, croissant de lune et étoiles dorées, bottes noires,
+        // chapeau pointu à bande orange et boucle d'or (sans baguette ni balai : le visage et les pattes restent libres).
+        sorciere: {
+            side: {
+                edge: '#26133F',
+                legs: { front: ['#4B2A7B', '#26133F'], hind: ['#4B2A7B', '#26133F'] },
+                body: function () {
+                    return fill('#4B2A7B') + el('rect', { x: -64, y: 20, width: 128, height: 14, fill: '#F28C28' }) + line('M-64 20 H64', 2.5, '#26133F') +
+                        star(-34, -8, 6) + star(-6, 6, 5) + star(24, -14, 6) +
+                        el('path', { d: 'M38 -3 A8 8 0 1 0 38 13 A6 6 0 1 1 38 -3 Z', fill: '#F5C542' });
+                },
+                hat: function () { return sideWitchHat(); }
+            },
+            sleeve: ['#4B2A7B', '#26133F'],
+            paws: ['#2B1D3F', '#0E0A18'],
+            body: function (id) {
+                return shape(TUNIC, '#4B2A7B', '#26133F') +
+                    clipped(id + 'rb', TUNIC,
+                        line('M40 206 Q100 218 160 206', 15, '#26133F') + line('M40 206 Q100 218 160 206', 11, '#F28C28') +
+                        star(70, 170, 6) + star(128, 186, 5) + star(112, 160, 4) + star(76, 196, 4)) +
+                    el('path', { d: 'M80 167 A14 14 0 1 0 80 193 A11 11 0 1 1 80 167 Z', fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1.2 }) +
+                    el('path', { d: 'M76 146 L100 164 L124 146 L120 142 L100 154 L80 142 Z', fill: '#F28C28', stroke: '#8A4A0C', 'stroke-width': 1.8, 'stroke-linejoin': 'round' });
+            },
+            hat: function (id) { return witchHat(id); }
+        },
+        // Poisson d'avril — bouffon : tunique en losanges turquoise et magenta, collerette blanche, bonnet à trois pointes à grelots (les oreilles passent
+        // devant), chaussons magenta.
+        bouffon: {
+            side: {
+                edge: '#0B4A4A',
+                legs: { front: ['#1FA3A3', '#0B5E5E'], hind: ['#D81B7B', '#7A0E45'] },
+                body: function () {
+                    var d = '';
+                    for (var row = 0, y = -28; y <= 34; y += 14, row++) {
+                        for (var col = 0, x = -64; x <= 70; x += 14, col++) d += diamond(x + (row % 2 ? 7 : 0), y, 7, (row + col) % 2 ? '#D81B7B' : '#1FA3A3');
+                    }
+                    return fill('#1FA3A3') + d;
+                },
+                // La collerette entoure le cou : un anneau de bouffants qui suit le bas de la tête (dessiné sous elle), du dos jusqu'au menton.
+                neck: function () {
+                    var ruff = '';
+                    for (var i = 0; i <= 9; i++) {
+                        var a = (155 - i * 11) * Math.PI / 180;
+                        ruff += el('circle', { cx: (118 + 56 * Math.cos(a)).toFixed(1), cy: (92 + 50 * Math.sin(a)).toFixed(1), r: 9, fill: '#FFFFFF', stroke: '#C9CED6', 'stroke-width': 2 });
+                    }
+                    return ruff;
+                },
+                hat: function () { return sideJesterHat(); }
+            },
+            sleeve: ['#1FA3A3', '#0B5E5E'],
+            paws: ['#D81B7B', '#6B0E34'],
+            body: function (id) {
+                var d = '';
+                for (var row = 0, y = 142; y <= 222; y += 14, row++) {
+                    for (var col = 0, x = 38; x <= 166; x += 14, col++) d += diamond(x + (row % 2 ? 7 : 0), y, 7, (row + col) % 2 ? '#D81B7B' : '#1FA3A3');
+                }
+                var ruff = '';
+                for (var i = 0; i <= 8; i++) {
+                    var p = quad(i / 8, 62, 148, 100, 176, 138, 148);
+                    ruff += el('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 8, fill: '#FFFFFF', stroke: '#C9CED6', 'stroke-width': 2 });
+                }
+                return shape(TUNIC, '#1FA3A3', '#0B5E5E') + clipped(id + 'jd', TUNIC, d) +
+                    el('path', { d: TUNIC, fill: 'none', stroke: '#0B5E5E', 'stroke-width': 3, 'stroke-linejoin': 'round' }) +
+                    ruff + bell(100, 178, 5) + bell(100, 194, 5);
+            },
+            hat: function () { return jesterHat(); }
+        },
+        // Nouvel An chinois — tenue Tang : veste rouge à col mandarin, boutons « pankou » dorés, pièces et nuages brodés, bonnet rond rouge à bouton doré
+        // (les oreilles passent devant), chaussons noirs.
+        tangzhuang: {
+            side: {
+                edge: '#7A0C14',
+                legs: { front: ['#C8102E', '#7A0C14'], hind: ['#C8102E', '#7A0C14'] },
+                body: function () {
+                    var coins = '';
+                    [[-40, -12], [-12, 8], [16, -14], [-52, 12], [30, 10]].forEach(function (c) { coins += coin(c[0], c[1], 6); });
+                    return fill('#C8102E') + coins + el('rect', { x: -64, y: 22, width: 128, height: 12, fill: '#F5C542' }) + line('M-64 22 H64', 2, '#8A6A10') +
+                        line('M46 -34 V34', 3, '#F5C542') + el('circle', { cx: 46, cy: -8, r: 3.2, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1 }) + el('circle', { cx: 46, cy: 8, r: 3.2, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1 });
+                },
+                // Le col mandarin entoure le cou : un ruban rouge bordé d'or qui suit le bas de la tête (dessiné sous elle), du dos jusqu'au menton.
+                neck: function () {
+                    var d = '';
+                    for (var i = 0; i <= 10; i++) {
+                        var a = (155 - i * 10) * Math.PI / 180;
+                        d += (i ? 'L' : 'M') + (118 + 55 * Math.cos(a)).toFixed(1) + ' ' + (92 + 49 * Math.sin(a)).toFixed(1) + ' ';
+                    }
+                    return line(d, 17, '#7A0C14') + line(d, 13, '#C8102E') + line(d, 3, '#F5C542');
+                },
+                hat: function () { return sideChineseCap(); }
+            },
+            sleeve: ['#C8102E', '#7A0C14'],
+            paws: ['#2B2B33', '#0E1015'],
+            body: function (id) {
+                var motifs = coin(64, 176, 7) + coin(138, 184, 7) + coin(112, 160, 5) + coin(78, 200, 5) +
+                    line('M120 192 q6 -8 12 0 q6 -8 12 0', 2.2, '#F5C542') + line('M56 190 q5 -7 10 0', 2.2, '#F5C542');
+                var knots = '';
+                [156, 172, 188].forEach(function (y) {
+                    knots += line('M100 ' + y + ' q-9 -8 -14 0 M100 ' + y + ' q9 -8 14 0', 2.6, '#F5C542') + el('circle', { cx: 100, cy: y, r: 3.4, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1.2 });
+                });
+                return shape(TUNIC, '#C8102E', '#7A0C14') + clipped(id + 'tz', TUNIC, motifs + line('M40 204 Q100 214 160 204', 14, '#F5C542') + line('M100 146 L100 214', 3, '#8A6A10')) +
+                    el('path', { d: TUNIC, fill: 'none', stroke: '#7A0C14', 'stroke-width': 3, 'stroke-linejoin': 'round' }) + knots +
+                    shape('M72 146 Q100 168 128 146 L124 140 Q100 156 76 140 Z', '#F5C542', '#8A6A10', 2);
+            },
+            hat: function () { return chineseCap(); }
         }
     };
+
+    // --- Pièces communes aux costumes de fête --------------------------------------------------------------------
+    var SEQUIN = ['#F5C542', '#FFFFFF', '#FF7EB6'];
+
+    // Bonnet de Père Noël, repère de la tête de face : bonnet rouge qui retombe sur la droite, bandeau et pompon blancs.
+    function santaHat() {
+        return shape('M52 66 C50 34 80 10 118 12 C148 12 168 30 174 56 C160 44 148 50 148 66 Q100 50 52 66 Z', '#C8322F', '#7D1A17') +
+            line('M70 42 Q88 22 116 21', 4, '#E05A55') +
+            el('circle', { cx: 174, cy: 59, r: 10, fill: '#FFFFFF', stroke: '#C9CED6', 'stroke-width': 2.5 }) +
+            el('path', { d: 'M46 68 Q100 44 154 68 Q158 82 148 82 Q100 62 52 82 Q42 82 46 68 Z', fill: '#FFFFFF', stroke: '#C9CED6', 'stroke-width': 2.5, 'stroke-linejoin': 'round' });
+    }
+
+    // Chapeau pointu de réveillon, repère de la tête de face : rayures roses et jaunes, étoile au sommet, pompon.
+    function partyHat(id) {
+        var stripes = line('M86 46 L120 36 M90 34 L112 28 M82 56 L124 44', 6, '#F5C542');
+        return clipped(id + 'pt', 'M80 56 L100 4 L122 56 Q101 62 80 56 Z',
+            el('rect', { x: 70, y: 0, width: 62, height: 70, fill: '#FF4FA3' }) + stripes) +
+            el('path', { d: 'M80 56 L100 4 L122 56 Q101 62 80 56 Z', fill: 'none', stroke: '#9A1F63', 'stroke-width': 3, 'stroke-linejoin': 'round' }) +
+            star(100, 5, 9) + el('circle', { cx: 90, cy: 30, r: 2.2, fill: '#FFFFFF' }) + el('circle', { cx: 108, cy: 24, r: 2, fill: '#FFFFFF' }) +
+            el('circle', { cx: 110, cy: 44, r: 2.4, fill: '#7FE0FF' });
+    }
+
+    // Une pièce chinoise : disque doré percé d'un carré, de rayon r centré en (cx, cy).
+    function coin(cx, cy, r) {
+        return el('circle', { cx: cx, cy: cy, r: r, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1.2 }) +
+            el('rect', { x: cx - r / 3, y: cy - r / 3, width: 2 * r / 3, height: 2 * r / 3, fill: '#C8102E', stroke: '#8A6A10', 'stroke-width': 0.8 });
+    }
+
+    // Bonnet rond rouge, repère de la tête de face : calotte, bandeau doré, bouton doré ; les oreilles sont redessinées devant (elles le traversent).
+    function chineseCap() {
+        var ear = function (outer, inner) { return el('path', { d: outer, fill: P.fur, stroke: P.line, 'stroke-width': 3, 'stroke-linejoin': 'round' }) + el('path', { d: inner, fill: P.inner }); };
+        return shape('M58 70 C56 40 80 28 100 28 C120 28 144 40 142 70 Q100 56 58 70 Z', '#C8102E', '#7A0C14') +
+            line('M72 42 Q90 32 108 34', 3.5, '#E8505F') +
+            shape('M56 66 Q100 52 144 66 L146 76 Q100 62 54 76 Z', '#F5C542', '#8A6A10', 2.5) +
+            el('circle', { cx: 100, cy: 24, r: 7, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 2 }) + line('M96 21 Q99 19 102 21', 1.6, '#FFF3B0') +
+            ear('M50 80 L55 24 Q59 18 66 22 L98 50 Z', 'M61 66 L62 35 L87 52 Z') +
+            ear('M150 80 L145 24 Q141 18 134 22 L102 50 Z', 'M139 66 L138 35 L113 52 Z');
+    }
+
+    // Bonnet rond de profil (museau vers la droite), repère de la tête : calotte rouge posée sur le crâne, bandeau doré, bouton doré.
+    function sideChineseCap() {
+        return shape('M76 58 C78 30 104 22 124 26 C146 30 154 46 152 58 Q114 48 76 58 Z', '#C8102E', '#7A0C14') +
+            line('M92 38 Q106 30 122 32', 3.5, '#E8505F') +
+            shape('M74 54 Q114 42 154 54 L156 64 Q114 52 72 64 Z', '#F5C542', '#8A6A10', 2.5) +
+            el('circle', { cx: 116, cy: 24, r: 6.5, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 2 });
+    }
+
+    // Un losange de demi-diagonale r centré en (cx, cy).
+    function diamond(cx, cy, r, color) {
+        return el('path', { d: 'M' + cx + ' ' + (cy - r) + ' L' + (cx + r) + ' ' + cy + ' L' + cx + ' ' + (cy + r) + ' L' + (cx - r) + ' ' + cy + ' Z', fill: color });
+    }
+
+    // Un grelot doré de rayon r centré en (cx, cy).
+    function bell(cx, cy, r) {
+        return el('circle', { cx: cx, cy: cy, r: r, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1.6 }) + el('circle', { cx: cx - r / 3, cy: cy - r / 3, r: r / 4, fill: '#FFF3B0' });
+    }
+
+    // Bonnet de bouffon, repère de la tête de face : bandeau jaune, deux cornes qui retombent de chaque côté et une corne droite, des grelots ;
+    // les oreilles sont redessinées devant (elles passent à travers le bonnet).
+    function jesterHat() {
+        var ear = function (outer, inner) { return el('path', { d: outer, fill: P.fur, stroke: P.line, 'stroke-width': 3, 'stroke-linejoin': 'round' }) + el('path', { d: inner, fill: P.inner }); };
+        return shape('M100 54 C96 36 98 20 100 8 C104 20 106 36 104 54 Z', '#6A2FB5', '#34146B', 2.5) + bell(100, 7, 6) +
+            shape('M58 64 C40 56 22 56 12 70 C20 62 34 62 50 72 Z', '#1FA3A3', '#0B5E5E', 2.5) + bell(11, 72, 6) +
+            shape('M142 64 C160 56 178 56 188 70 C180 62 166 62 150 72 Z', '#D81B7B', '#6B0E34', 2.5) + bell(189, 72, 6) +
+            shape('M52 70 Q100 50 148 70 Q152 82 144 82 Q100 62 56 82 Q48 82 52 70 Z', '#F5C542', '#8A6A10', 2.5) +
+            ear('M50 80 L55 24 Q59 18 66 22 L98 50 Z', 'M61 66 L62 35 L87 52 Z') +
+            ear('M150 80 L145 24 Q141 18 134 22 L102 50 Z', 'M139 66 L138 35 L113 52 Z');
+    }
+
+    // Bonnet de bouffon de profil (museau vers la droite), repère de la tête : calotte et bandeau sur le crâne, deux cornes qui retombent vers l'arrière.
+    function sideJesterHat() {
+        return shape('M92 52 C80 40 60 36 42 46 C60 44 76 50 88 62 Z', '#1FA3A3', '#0B5E5E', 2.5) + bell(41, 48, 6) +
+            shape('M96 54 C86 52 66 58 54 74 C74 64 90 66 100 68 Z', '#D81B7B', '#6B0E34', 2.5) + bell(53, 76, 6) +
+            shape('M84 56 Q116 36 150 54 Q152 66 144 66 Q116 50 86 68 Q78 68 84 56 Z', '#F5C542', '#8A6A10', 2.5);
+    }
+
+    // Chapeau de sorcière, repère de la tête de face : cône qui se plie vers la droite, bande orange à boucle d'or, petit rebord, étoile.
+    function witchHat() {
+        return el('ellipse', { cx: 101, cy: 60, rx: 38, ry: 7, fill: '#2B1D3F', stroke: '#0E0A18', 'stroke-width': 3 }) +
+            el('path', { d: 'M76 56 C82 40 90 24 97 10 C103 -2 120 0 130 12 C118 8 112 18 116 34 C119 44 122 50 126 56 Q101 62 76 56 Z', fill: '#2B1D3F', stroke: '#0E0A18', 'stroke-width': 3, 'stroke-linejoin': 'round' }) +
+            el('path', { d: 'M78 47 Q101 53 124 47 L126 56 Q101 62 76 56 Z', fill: '#F28C28', stroke: '#8A4A0C', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }) +
+            el('rect', { x: 94, y: 47, width: 14, height: 11, rx: 2, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1.8 }) +
+            el('rect', { x: 98, y: 50.5, width: 6, height: 4.5, rx: 1, fill: '#2B1D3F' }) +
+            line('M92 18 Q90 34 86 44', 3, '#4B3A66') + star(104, 30, 5);
+    }
+
+    // Chapeau de sorcière de profil (museau vers la droite), repère de la tête : large rebord posé sur le crâne, cône court dont la pointe retombe
+    // vers l'arrière (la gauche). Il reste dans la hauteur du dessin en marche et en vol.
+    function sideWitchHat() {
+        return el('ellipse', { cx: 113, cy: 50, rx: 52, ry: 9, fill: '#2B1D3F', stroke: '#0E0A18', 'stroke-width': 3 }) +
+            el('path', { d: 'M86 50 C90 40 96 30 66 11 C98 22 124 36 140 50 Q113 57 86 50 Z', fill: '#2B1D3F', stroke: '#0E0A18', 'stroke-width': 3, 'stroke-linejoin': 'round' }) +
+            el('path', { d: 'M88 41 Q113 48 138 41 L140 50 Q113 57 86 50 Z', fill: '#F28C28', stroke: '#8A4A0C', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }) +
+            el('rect', { x: 106, y: 42, width: 15, height: 12, rx: 2, fill: '#F5C542', stroke: '#8A6A10', 'stroke-width': 1.8 }) +
+            el('rect', { x: 110, y: 46, width: 7, height: 5, rx: 1, fill: '#2B1D3F' }) +
+            line('M92 34 Q84 28 76 22', 3, '#4B3A66') + star(108, 33, 5);
+    }
+
+    // Une boule à facettes miroir, de rayon r.
+    function discoBall(cx, cy, r) {
+        var g = '';
+        for (var i = -2; i <= 2; i++) g += 'M' + (cx + i * r / 2.5) + ' ' + (cy - r) + ' L' + (cx + i * r / 2.5) + ' ' + (cy + r) + ' ';
+        for (var j = -1; j <= 1; j++) g += 'M' + (cx - r) + ' ' + (cy + j * r / 2) + ' L' + (cx + r) + ' ' + (cy + j * r / 2) + ' ';
+        return el('circle', { cx: cx, cy: cy, r: r, fill: '#C9D1DB', stroke: '#6E7885', 'stroke-width': 2 }) +
+            line(g, 0.9, '#8B96A5') + el('circle', { cx: cx - r / 3, cy: cy - r / 3, r: r / 4, fill: '#FFFFFF' });
+    }
 
     // La manche du bras qui bouge (salue, réfléchit) : [couleur, contour], ou rien pour un bras nu.
     // Queue gainée ([couleur, contour, coutures]) et pattes chaussées et gantées ([couleur, contour]) : costumes intégraux.

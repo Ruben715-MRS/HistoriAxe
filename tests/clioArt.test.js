@@ -42,7 +42,7 @@ test('deux dessins n\'ont jamais les mêmes identifiants (clipPath)', () => {
 });
 
 test('les costumes dessinés correspondent à des costumes de la boutique, et s\'affichent', () => {
-    const worlds = RewardsCore.costumes().map((c) => c.world);
+    const worlds = RewardsCore.costumes().concat(RewardsCore.specialCostumes()).map((c) => c.world);
     for (const world of Object.keys(A.COSTUMES)) {
         assert.ok(worlds.includes(world), `costume ${world} absent de la boutique`);
         assert.ok(A.hasCostume(world));

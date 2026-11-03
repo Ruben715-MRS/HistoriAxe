@@ -1,7 +1,7 @@
 {
   "name": "historiaxe",
   "version": "1.0.0",
-  "description": "HistoriAxe — Le Quiz Chronologique (PWA & iOS Native App)",
+  "description": "HistoriAxe — Quiz chronologique d'Histoire (PWA & iOS Native App)",
   "private": true,
   "scripts": {
     "build:pack": "node scripts/build_pack.js",

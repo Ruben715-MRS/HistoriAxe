@@ -19,7 +19,7 @@
     var GROUPS = {
         culture: [
             'thm_inv', 'thm_med', 'thm_explo', 'thm_art', 'thm_lit', 'thm_mus', 'thm_mon', 'thm_archi',
-            'thm_idees_philo', 'thm_bat', 'thm_traites', 'thm_femmes', 'thm_sp', 'thm_gastro_mode', 'thm_rel',
+            'thm_idees_philo', 'thm_idees_politiques', 'thm_idees_economiques', 'thm_bat', 'thm_traites', 'thm_femmes', 'thm_sp', 'thm_gastro_mode', 'thm_rel',
             'thm_christianisme_general', 'thm_christianisme_catholicisme', 'thm_christianisme_protestantisme',
             'thm_medias', 'thm_cine', 'thm_aero', 'thm_espace'
         ],

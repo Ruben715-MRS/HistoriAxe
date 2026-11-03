@@ -26,7 +26,13 @@ test('effectifs de la tradition : 7 lois de Noé, 10 commandements, 39 travaux (
 test('les éléments sont numérotés de 1 à N sans trou ni doublon', () => {
     C.SETS.filter(s => s.kind !== 'list613').forEach(s => {
         const items = C.itemsOf(s.id);
-        const sets = s.restartPerGroup ? s.groups.map(g => g.items.map((_, i) => i + 1)).flat() : items.map((_, i) => i + 1);
+        // Avec `restartPerGroup`, chaque groupe recommence à 1, sauf un groupe `continues` (la suite du précédent).
+        const sets = [];
+        let n = 0;
+        s.groups.forEach(g => {
+            if (s.restartPerGroup && !g.continues) n = 0;
+            g.items.forEach(() => sets.push(++n));
+        });
         assert.deepEqual(items.map(i => i.n), sets, s.id);
         assert.equal(new Set(items.map(i => i.id)).size, items.length, 'identifiants uniques : ' + s.id);
     });
@@ -221,15 +227,18 @@ test('les douze Psoukim ont leur passage hébreu complet, en lettres hébraïque
     ['p6', 'p11', 'p12'].forEach(id => assert.doesNotMatch(text(C.itemKey('principes', id, 'ref')), /à compléter/));
 });
 
-test('Pirkei Avot : trois thèmes (3 piliers, 51 formulations de 6:6, 11 maximes), chacun numéroté à partir de 1, avec le menu', () => {
+test('Pirkei Avot : trois thèmes (3 piliers, 48 qualités de 6:6 + 3 compléments, 11 maximes), numérotés à partir de 1, compléments dans la suite des qualités, hors menu', () => {
     const set = C.getSet('avot');
     assert.equal(set.themeMenu, true);
     assert.equal(set.restartPerGroup, true);
-    assert.deepEqual(set.groups.map(g => g.items.length), [3, 51, 11]);
+    assert.deepEqual(set.groups.map(g => g.items.length), [3, 48, 3, 11]);
     assert.equal(C.itemsOf('avot').length, 65);
     const n = [].concat(Array.from({ length: 3 }, (_, i) => i + 1), Array.from({ length: 51 }, (_, i) => i + 1), Array.from({ length: 11 }, (_, i) => i + 1));
     assert.deepEqual(C.itemsOf('avot').map(i => i.n), n);
-    ['piliers', 'qualites', 'maximes'].forEach(g => assert.ok(text('cmd_avot_group_' + g), 'titre ' + g));
+    assert.deepEqual(set.groups.filter(g => g.menu !== false).map(g => g.id), ['piliers', 'qualites', 'maximes']);
+    assert.equal(set.groups[2].continues, true);
+    ['piliers', 'qualites', 'complements', 'maximes'].forEach(g => assert.ok(text('cmd_avot_group_' + g), 'titre ' + g));
+    assert.ok(text('cmd_avot_group_complements_summary'));
     // La règle de Hillel n'est pas une maxime de Pirkei Avot : elle figure en « à savoir », avec sa source talmudique.
     assert.match(text('cmd_avot_know_1'), /Chabbat 31a/);
     assert.ok(!C.itemsOf('avot').some(i => /haïssable/.test(text(C.itemKey('avot', i.id, 'text')))));

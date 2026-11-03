@@ -1,0 +1,284 @@
+{
+  "theme": {
+    "id": "thm_litteraires_es",
+    "nom": "Prix littéraires hispanophones",
+    "difficulte": "Tous niveaux"
+  },
+  "axes": [
+    "Prix Cervantès",
+    "Prix espagnols (Nadal, Planeta…)",
+    "Prix d'Amérique latine"
+  ],
+  "essentiel": [
+    "pesp_01",
+    "pesp_04",
+    "pesp_05",
+    "pesp_07",
+    "pesp_13",
+    "pesp_15",
+    "pesp_17",
+    "pesp_19",
+    "pesp_22",
+    "pesp_23",
+    "pesp_24",
+    "pesp_29"
+  ],
+  "events": [
+    {
+      "id": "pesp_13",
+      "axe": "Prix espagnols (Nadal, Planeta…)",
+      "date": 1944,
+      "titre": "Carmen Laforet, Nada",
+      "wp": "Carmen Laforet",
+      "description": "Carmen Laforet, vingt-trois ans, remporte le premier prix Nadal avec Nada, récit d'une étudiante dans la Barcelone de l'après-guerre civile. Ce roman sombre et poétique est devenu un classique de la littérature espagnole du XXe siècle."
+    },
+    {
+      "id": "pesp_14",
+      "axe": "Prix espagnols (Nadal, Planeta…)",
+      "date": 1947,
+      "titre": "Miguel Delibes, prix Nadal",
+      "wp": "Miguel Delibes",
+      "description": "Miguel Delibes, à vingt-sept ans, reçoit le prix Nadal pour La sombra del ciprés es alargada. Ce premier roman est le début d'une œuvre qui fera de lui l'un des grands romanciers de l'Espagne rurale."
+    },
+    {
+      "id": "pesp_15",
+      "axe": "Prix espagnols (Nadal, Planeta…)",
+      "date": 1952,
+      "titre": "Naissance du prix Planeta",
+      "wp": "Prix Planeta",
+      "description": "L'éditeur José Manuel Lara fonde le prix Planeta, qui devient l'un des prix littéraires les mieux dotés du monde. Remis à Barcelone devant le monde du livre espagnol, il fait du roman un grand événement éditorial."
+    },
+    {
+      "id": "pesp_16",
+      "axe": "Prix espagnols (Nadal, Planeta…)",
+      "date": 1957,
+      "titre": "Carmen Martín Gaite, Entre visillos",
+      "wp": "Carmen Martín Gaite",
+      "description": "Carmen Martín Gaite reçoit le prix Nadal pour Entre visillos, roman sur les jeunes filles d'une ville de province sous le franquisme. Elle y décrit une société qui limite les ambitions des femmes."
+    },
+    {
+      "id": "pesp_17",
+      "axe": "Prix espagnols (Nadal, Planeta…)",
+      "date": 1958,
+      "titre": "Naissance du prix Biblioteca Breve",
+      "wp": "Seix Barral",
+      "description": "La maison barcelonaise Seix Barral crée le prix Biblioteca Breve pour des romans inédits. Sous la censure franquiste, il va révéler des auteurs espagnols et surtout ouvrir l'Espagne aux romanciers latino-américains du « boom »."
+    },
+    {
+      "id": "pesp_18",
+      "axe": "Prix espagnols (Nadal, Planeta…)",
+      "date": 1959,
+      "titre": "Ana María Matute, Primera memoria",
+      "wp": "Ana María Matute",
+      "description": "Ana María Matute remporte le prix Nadal pour Primera memoria, roman d'une adolescence durant la guerre civile, sur une île des Baléares. Elle devient l'une des voix majeures du roman espagnol d'après-guerre."
+    },
+    {
+      "id": "pesp_19",
+      "axe": "Prix espagnols (Nadal, Planeta…)",
+      "date": 1962,
+      "titre": "Vargas Llosa, La Ville et les Chiens",
+      "wp": "La Ville et les Chiens",
+      "description": "Le jeune Péruvien Mario Vargas Llosa reçoit le prix Biblioteca Breve pour La Ville et les Chiens, roman d'un collège militaire de Lima. Le livre lance sa carrière et la reconnaissance européenne du roman latino-américain."
+    },
+    {
+      "id": "pesp_23",
+      "axe": "Prix d'Amérique latine",
+      "date": 1967,
+      "titre": "Vargas Llosa, premier prix Rómulo Gallegos",
+      "wp": "Prix Rómulo-Gallegos",
+      "description": "Le prix vénézuélien Rómulo Gallegos est remis pour la première fois à Mario Vargas Llosa, pour La Maison verte. Créé en hommage à l'écrivain Rómulo Gallegos, il couronne un roman en espagnol et fait connaître le « boom »."
+    },
+    {
+      "id": "pesp_24",
+      "axe": "Prix d'Amérique latine",
+      "date": 1972,
+      "titre": "García Márquez, Cent ans de solitude",
+      "wp": "Gabriel García Márquez",
+      "description": "Le prix Rómulo Gallegos couronne Gabriel García Márquez pour Cent ans de solitude, roman de la famille Buendía à Macondo. Le livre est désormais le symbole du réalisme magique latino-américain et se vend dans le monde entier."
+    },
+    {
+      "id": "pesp_01",
+      "axe": "Prix Cervantès",
+      "date": 1976,
+      "titre": "Jorge Guillén, premier Cervantès",
+      "wp": "Jorge Guillén",
+      "description": "Le poète espagnol Jorge Guillén, exilé aux États-Unis après la guerre civile, reçoit le premier prix Cervantès. Créé par le ministère espagnol de la Culture, ce prix est la plus haute distinction des lettres hispaniques et couronne l'ensemble de l'œuvre d'un écrivain en langue espagnole."
+    },
+    {
+      "id": "pesp_02",
+      "axe": "Prix Cervantès",
+      "date": 1977,
+      "titre": "Carpentier, premier Cubain couronné",
+      "wp": "Alejo Carpentier",
+      "description": "Le Cubain Alejo Carpentier, l'un des fondateurs du « réel merveilleux », reçoit le prix Cervantès. Son œuvre, qui va du Royaume de ce monde au Siècle des Lumières, fait de lui un maître de la littérature latino-américaine avant le « boom »."
+    },
+    {
+      "id": "pesp_25",
+      "axe": "Prix d'Amérique latine",
+      "date": 1977,
+      "titre": "Carlos Fuentes, Terra Nostra",
+      "wp": "Carlos Fuentes",
+      "description": "Le Mexicain Carlos Fuentes reçoit le prix Rómulo Gallegos pour Terra Nostra, immense roman qui traverse cinq siècles d'histoire de l'Espagne et de l'Amérique. Il y mêle les époques et les mythes pour penser l'héritage hispanique."
+    },
+    {
+      "id": "pesp_03",
+      "axe": "Prix Cervantès",
+      "date": 1979,
+      "titre": "Borges et Gerardo Diego, ex æquo",
+      "wp": "Jorge Luis Borges",
+      "description": "Le prix Cervantès est partagé entre l'Argentin Jorge Luis Borges et l'Espagnol Gerardo Diego, poète de la génération de 27. Ce partage rare réunit dans un même palmarès l'Espagne et l'Amérique latine, et distingue deux poètes de générations différentes."
+    },
+    {
+      "id": "pesp_04",
+      "axe": "Prix Cervantès",
+      "date": 1981,
+      "titre": "Octavio Paz couronné",
+      "wp": "Octavio Paz",
+      "description": "Le poète et essayiste mexicain Octavio Paz reçoit le prix Cervantès, neuf ans avant d'obtenir le Nobel de littérature. Son œuvre mêle poésie, critique et réflexion sur l'identité mexicaine, notamment dans Le Labyrinthe de la solitude."
+    },
+    {
+      "id": "pesp_26",
+      "axe": "Prix d'Amérique latine",
+      "date": 1982,
+      "titre": "Fernando del Paso, Palinuro de México",
+      "wp": "Palinuro de México",
+      "description": "Le Mexicain Fernando del Paso reçoit le prix Rómulo Gallegos pour Palinuro de México, roman d'un étudiant en médecine à Mexico. Ce livre foisonnant, publié en 1977, devient un classique du roman mexicain."
+    },
+    {
+      "id": "pesp_05",
+      "axe": "Prix Cervantès",
+      "date": 1988,
+      "titre": "María Zambrano, première lauréate",
+      "wp": "María Zambrano",
+      "description": "La philosophe espagnole María Zambrano est la première femme à recevoir le prix Cervantès. Exilée depuis la guerre civile, elle était rentrée en Espagne en 1984 ; son œuvre pense la raison poétique et l'exil."
+    },
+    {
+      "id": "pesp_27",
+      "axe": "Prix d'Amérique latine",
+      "date": 1991,
+      "titre": "Nicanor Parra, premier prix Juan Rulfo",
+      "wp": "Nicanor Parra",
+      "description": "Le poète chilien Nicanor Parra reçoit le premier prix Juan Rulfo, remis à la Foire du livre de Guadalajara. Inventeur de l'« antipoésie », il y est couronné pour une œuvre qui rompt avec la tradition lyrique."
+    },
+    {
+      "id": "pesp_06",
+      "axe": "Prix Cervantès",
+      "date": 1992,
+      "titre": "Dulce María Loynaz, poète cubaine",
+      "wp": "Dulce María Loynaz",
+      "description": "La poétesse cubaine Dulce María Loynaz reçoit le prix Cervantès à près de quatre-vingt-dix ans, après des décennies de retrait à La Havane. Cet hommage tardif révèle au grand public hispanophone une œuvre discrète, mêlant poèmes et romans."
+    },
+    {
+      "id": "pesp_07",
+      "axe": "Prix Cervantès",
+      "date": 1994,
+      "titre": "Vargas Llosa, prix Cervantès",
+      "wp": "Mario Vargas Llosa",
+      "description": "Le romancier péruvien Mario Vargas Llosa, figure du « boom » latino-américain, reçoit le prix Cervantès. Auteur de La Ville et les Chiens, il recevra le prix Nobel de littérature en 2010."
+    },
+    {
+      "id": "pesp_20",
+      "axe": "Prix espagnols (Nadal, Planeta…)",
+      "date": 1994,
+      "titre": "Camilo José Cela, prix Planeta",
+      "wp": "Camilo José Cela",
+      "description": "Camilo José Cela, prix Nobel de littérature en 1989, reçoit le prix Planeta pour La cruz de San Andrés. Ce prix très populaire couronne un grand nom des lettres espagnoles, qui avait écrit La Famille de Pascal Duarte."
+    },
+    {
+      "id": "pesp_08",
+      "axe": "Prix Cervantès",
+      "date": 1997,
+      "titre": "Cabrera Infante, exilé cubain",
+      "wp": "Guillermo Cabrera Infante",
+      "description": "Le Cubain Guillermo Cabrera Infante, exilé à Londres, reçoit le prix Cervantès. Son roman Trois tristes tigres, jeu de langage sur la nuit de La Havane, l'a imposé parmi les grands écrivains du « boom »."
+    },
+    {
+      "id": "pesp_28",
+      "axe": "Prix d'Amérique latine",
+      "date": 1998,
+      "titre": "Sergio Ramírez, premier Alfaguara",
+      "wp": "Sergio Ramírez",
+      "description": "Le Nicaraguayen Sergio Ramírez reçoit le premier prix Alfaguara de roman pour Margarita, está linda la mar. Le prix, devenu international, publie chaque année un roman en même temps en Espagne et dans toute l'Amérique latine."
+    },
+    {
+      "id": "pesp_29",
+      "axe": "Prix d'Amérique latine",
+      "date": 1999,
+      "titre": "Roberto Bolaño, Les Détectives sauvages",
+      "wp": "Les Détectives sauvages",
+      "description": "Roberto Bolaño reçoit le prix Rómulo Gallegos pour Les Détectives sauvages, roman de poètes errants entre le Mexique et l'Europe. Ce livre consacre un auteur chilien resté à l'écart, qui deviendra culte après sa mort."
+    },
+    {
+      "id": "pesp_30",
+      "axe": "Prix d'Amérique latine",
+      "date": 2001,
+      "titre": "Poniatowska, La Peau du ciel",
+      "wp": "Elena Poniatowska",
+      "description": "La Mexicaine Elena Poniatowska reçoit le prix Alfaguara pour La Piel del cielo, un roman sur un astronome et sur le Mexique du XXe siècle. Journaliste d'abord, elle y donne à son œuvre de romancière une large audience."
+    },
+    {
+      "id": "pesp_31",
+      "axe": "Prix d'Amérique latine",
+      "date": 2002,
+      "titre": "Tomás Eloy Martínez, Alfaguara",
+      "wp": "Tomás Eloy Martínez",
+      "description": "L'Argentin Tomás Eloy Martínez reçoit le prix Alfaguara pour El vuelo de la reina, roman sur un journaliste et la dictature. Il est déjà connu pour Santa Evita, consacré à la dépouille d'Eva Perón."
+    },
+    {
+      "id": "pesp_32",
+      "axe": "Prix d'Amérique latine",
+      "date": 2004,
+      "titre": "Laura Restrepo, Delirio",
+      "wp": "Laura Restrepo",
+      "description": "La Colombienne Laura Restrepo reçoit le prix Alfaguara pour Delirio, roman de la folie d'une femme dans la Bogotá des années du narcotrafic. Il reflète la violence colombienne à travers le récit d'une famille bourgeoise."
+    },
+    {
+      "id": "pesp_09",
+      "axe": "Prix Cervantès",
+      "date": 2007,
+      "titre": "Juan Gelman, poète argentin",
+      "wp": "Juan Gelman",
+      "description": "L'Argentin Juan Gelman reçoit le prix Cervantès. Son œuvre poétique est marquée par l'exil et par la dictature, qui a fait disparaître son fils et sa belle-fille ; il avait retrouvé sa petite-fille, enlevée à la naissance, en 2000."
+    },
+    {
+      "id": "pesp_10",
+      "axe": "Prix Cervantès",
+      "date": 2013,
+      "titre": "Elena Poniatowska, prix Cervantès",
+      "wp": "Elena Poniatowska",
+      "description": "La journaliste et romancière mexicaine Elena Poniatowska reçoit le prix Cervantès. Son livre La Nuit de Tlatelolco, qui recueille les témoignages du massacre de 1968, fait d'elle une voix majeure du Mexique contemporain."
+    },
+    {
+      "id": "pesp_11",
+      "axe": "Prix Cervantès",
+      "date": 2018,
+      "titre": "Ida Vitale, lauréate à 95 ans",
+      "wp": "Ida Vitale",
+      "description": "La poétesse uruguayenne Ida Vitale reçoit le prix Cervantès à 95 ans. Exilée au Mexique puis aux États-Unis, elle est l'une des dernières voix de la génération uruguayenne de 1945."
+    },
+    {
+      "id": "pesp_21",
+      "axe": "Prix espagnols (Nadal, Planeta…)",
+      "date": 2019,
+      "titre": "Javier Cercas, prix Planeta",
+      "wp": "Javier Cercas",
+      "description": "Javier Cercas reçoit le prix Planeta pour Terra Alta, un roman policier qui marque un virage pour un écrivain venu de la littérature de mémoire. Son héros, un ancien délinquant devenu policier et lecteur des Misérables, a rencontré un large public."
+    },
+    {
+      "id": "pesp_12",
+      "axe": "Prix Cervantès",
+      "date": 2021,
+      "titre": "Cristina Peri Rossi, voix de l'exil",
+      "wp": "Cristina Peri Rossi",
+      "description": "L'Uruguayenne Cristina Peri Rossi, exilée en Espagne depuis la dictature, reçoit le prix Cervantès. Poétesse, romancière et nouvelliste, elle écrit sur l'exil, le désir et l'identité."
+    },
+    {
+      "id": "pesp_22",
+      "axe": "Prix espagnols (Nadal, Planeta…)",
+      "date": 2021,
+      "titre": "Le secret de Carmen Mola",
+      "wp": "Carmen Mola",
+      "description": "Le prix Planeta couronne La Bestia, signé Carmen Mola, nom d'une prétendue romancière. Les lauréats se révèlent être trois scénaristes, Jorge Díaz, Agustín Martínez et Antonio Mercero, ce qui provoque un débat sur la place des femmes dans la littérature."
+    }
+  ]
+}

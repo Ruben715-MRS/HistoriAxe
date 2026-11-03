@@ -111,9 +111,11 @@ function pathWorldTitle(world) {
 }
 
 // Barre de récompenses et salut de Clio, en tête de l'écran des catégories.
-function renderHomeHeader(container) {
-    if (typeof renderRewardsBar === 'function') renderRewardsBar(container, 'screen-categories');
-    const greeting = typeof clioHomeGreeting === 'function' ? clioHomeGreeting() : null;
+// `layout` : la disposition du profil d'accueil (js/viewProfileCore.js) ; le bandeau des pièces et la phrase de Clio
+// n'apparaissent que dans les profils qui les gardent.
+function renderHomeHeader(container, layout) {
+    if (layout.rewardsBar && typeof renderRewardsBar === 'function') renderRewardsBar(container, 'screen-categories');
+    const greeting = layout.greeting && typeof clioHomeGreeting === 'function' ? clioHomeGreeting() : null;
     if (greeting) container.appendChild(greeting);
 }
 
@@ -505,8 +507,11 @@ function pathOnLevelFinish(exp, won) {
         if (info && typeof info.xpAwarded === 'number') xp = info.xpAwarded;
         if (typeof addRecapLogEntry === 'function') addRecapLogEntry(xp, won ? 1 : 0);
     }
-    // Finir un niveau compte pour la série quotidienne, comme n'importe quelle victoire.
-    if (won && typeof streakRecordToday === 'function') streakRecordToday();
+    // Finir un niveau compte pour la série quotidienne, gagné ou non, comme toute partie terminée.
+    if (typeof streakRecordToday === 'function') {
+        const streakData = streakRecordToday();
+        if (typeof showStreakCard === 'function') showStreakCard(streakData);
+    }
     if (typeof HistoriAxeNotifications !== 'undefined') HistoriAxeNotifications.askAfterFirstGame();
 
     // Pièces, série de victoires, cartes (js/app/rewards.js) : un niveau perdu paie quand même une consolation.

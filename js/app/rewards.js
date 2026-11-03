@@ -518,6 +518,46 @@ function renderShop(tryOn) {
         }
         list.appendChild(li);
     });
+    renderShopSpecials(list, state);
+}
+
+// Les costumes de fête : offerts par le calendrier de l'Avent historique, jamais en vente.
+function renderShopSpecials(list, state) {
+    const head = document.createElement('li');
+    head.className = 'shop-section';
+    head.textContent = t('rewards.shop_special');
+    list.appendChild(head);
+    RewardsCore.specialCostumes().forEach(item => {
+        const owned = state.owned.indexOf(item.id) !== -1;
+        const gift = MiniGamesCore.ADVENT_GIFTS.find(g => g.costume === item.id);
+        const li = document.createElement('li');
+        li.className = 'shop-item' + (owned ? ' is-owned' : ' is-locked');
+        li.dataset.item = item.id;
+        li.innerHTML = '<button type="button" class="shop-item-emoji shop-item-view is-drawn"></button><span class="shop-item-text"><strong></strong><small></small></span><button type="button" class="btn shop-item-btn"></button>';
+        const name = rewardsCostumeName(item);
+        const icon = li.querySelector('.shop-item-emoji');
+        icon.setAttribute('aria-label', t('rewards.shop_zoom', { name: name }));
+        icon.innerHTML = ClioArt.front('repos', { costume: item.world });
+        icon.onclick = () => shopZoomCostume(item.id);
+        li.querySelector('strong').innerText = name;
+        // Comment le gagner : les costumes de l'Avent disent la dernière case à ouvrir ; la sorcière et le bouffon, le jeu de leur fête.
+        const hints = { 'costume-sorciere': ['shop_special_locked_halloween', 'shop_special_owned_halloween'], 'costume-bouffon': ['shop_special_locked_aprilfool', 'shop_special_owned_aprilfool'],
+            'costume-chinois': ['shop_special_locked_chinesenewyear', 'shop_special_owned_chinesenewyear'] };
+        const hint = hints[item.id];
+        li.querySelector('small').innerText = hint ? t('rewards.' + hint[owned ? 1 : 0])
+            : owned ? t('rewards.shop_special_owned') : t('rewards.shop_special_locked', { day: gift ? gift.through : 25 });
+        const btn = li.querySelector('.shop-item-btn');
+        if (owned) {
+            const wearing = state.equipped.costume === item.id;
+            btn.innerText = t(wearing ? 'rewards.shop_worn' : 'rewards.shop_wear');
+            btn.disabled = wearing;
+            btn.onclick = () => shopEquip(item.id);
+        } else {
+            btn.innerText = '🔒';
+            btn.disabled = true;
+        }
+        list.appendChild(li);
+    });
 }
 
 // L'agrandissement d'un costume : Clio habillée, en grand. Fermé par le bouton, un appui à côté ou la touche Échap.

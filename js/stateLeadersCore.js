@@ -167,7 +167,7 @@
 
     function toRows(rows) {
         return rows.map(function (r) {
-            return { from: r[0], to: r[1], name: r[2], title: capitalize(r[3]), group: r[4], party: r[5] || null, sub: r[6] || null };
+            return { from: r[0], to: r[1], name: r[2], title: capitalize(r[3]), group: r[4], party: r[5] || null, sub: r[6] || null, civil: r[7] || null, framed: !!r[8] };
         });
     }
 
@@ -214,11 +214,45 @@
         return out;
     }
 
-    // La liste des pays, par ordre alphabétique : { key, name }.
+    // Les continents, dans l'ordre d'affichage du menu des pays, et le continent de chaque pays.
+    var CONTINENTS = ['Europe', 'Asie', 'Afrique', 'Amériques', 'Océanie'];
+    var CONTINENT_OF = {
+        france: 'Europe', allemagne: 'Europe', royaume_uni: 'Europe', italie: 'Europe', espagne: 'Europe', belgique: 'Europe',
+        pays_bas: 'Europe', suede: 'Europe', danemark: 'Europe', norvege: 'Europe', pologne: 'Europe', ukraine: 'Europe',
+        russie: 'Europe', vatican: 'Europe',
+        arabie_saoudite: 'Asie', turquie: 'Asie', chine: 'Asie', coree_du_sud: 'Asie', inde: 'Asie', indonesie: 'Asie', iran: 'Asie',
+        israel: 'Asie', japon: 'Asie', pakistan: 'Asie',
+        afrique_du_sud: 'Afrique', algerie: 'Afrique', egypte: 'Afrique', nigeria: 'Afrique',
+        etats_unis: 'Amériques', canada: 'Amériques', mexique: 'Amériques', bresil: 'Amériques', argentine: 'Amériques',
+        australie: 'Océanie',
+        maroc: 'Afrique', tunisie: 'Afrique', senegal: 'Afrique', cote_divoire: 'Afrique', rdc: 'Afrique',
+        panama: 'Amériques'
+    };
+    // L'emoji du drapeau de chaque pays, affiché à côté de son nom dans la liste.
+    var FLAG_OF = {
+        france: '🇫🇷', allemagne: '🇩🇪', royaume_uni: '🇬🇧', italie: '🇮🇹', espagne: '🇪🇸', belgique: '🇧🇪',
+        pays_bas: '🇳🇱', suede: '🇸🇪', danemark: '🇩🇰', norvege: '🇳🇴', pologne: '🇵🇱', ukraine: '🇺🇦',
+        russie: '🇷🇺', turquie: '🇹🇷', vatican: '🇻🇦',
+        arabie_saoudite: '🇸🇦', chine: '🇨🇳', coree_du_sud: '🇰🇷', inde: '🇮🇳', indonesie: '🇮🇩', iran: '🇮🇷',
+        israel: '🇮🇱', japon: '🇯🇵', pakistan: '🇵🇰',
+        afrique_du_sud: '🇿🇦', algerie: '🇩🇿', egypte: '🇪🇬', nigeria: '🇳🇬',
+        etats_unis: '🇺🇸', canada: '🇨🇦', mexique: '🇲🇽', bresil: '🇧🇷', argentine: '🇦🇷',
+        australie: '🇦🇺',
+        maroc: '🇲🇦', tunisie: '🇹🇳', senegal: '🇸🇳', cote_divoire: '🇨🇮', rdc: '🇨🇩',
+        panama: '🇵🇦'
+    };
+
+    // La liste des pays : { key, name, continent, flag }, groupée par continent (dans l'ordre ci-dessus), puis par ordre alphabétique.
     function countryList() {
+        function rank(k) {
+            var i = CONTINENTS.indexOf(CONTINENT_OF[k]);
+            return i < 0 ? CONTINENTS.length : i;
+        }
         return Object.keys(COUNTRIES).map(function (k) {
-            return { key: k, name: COUNTRIES[k].name };
-        }).sort(function (a, b) { return a.name.localeCompare(b.name, 'fr'); });
+            return { key: k, name: COUNTRIES[k].name, continent: CONTINENT_OF[k] || 'Autres', flag: FLAG_OF[k] || '' };
+        }).sort(function (a, b) {
+            return rank(a.key) - rank(b.key) || a.name.localeCompare(b.name, 'fr');
+        });
     }
 
     // La note du pays, suivie de la mention commune « Liste indicative ».

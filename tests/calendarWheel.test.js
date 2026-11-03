@@ -148,3 +148,11 @@ test('la roue est branchée : script dans index.html et dans le service worker, 
     assert.ok(html.includes('id="screen-wheel"'));
     assert.ok(html.includes('id="path-sheet-wheel"'));
 });
+
+test('calendrier d\'ouverture : « Judaïsme » pour le profil « Religieux », le calendrier chrétien pour tous les autres', () => {
+    assert.equal(W.defaultCalendarId('religieux'), 'juif');
+    ['culture', 'scolaire', 'concours', undefined, null, '', 'inconnu'].forEach((p) => assert.equal(W.defaultCalendarId(p), 'chretien', String(p)));
+    // Les deux existent, et sont de la famille « religieux » (la liste de cette famille s'ouvre sous le bon bouton).
+    ['religieux', 'culture'].forEach((p) => assert.equal(W.find(W.defaultCalendarId(p)).kind, 'religieux'));
+    assert.equal(W.find('juif').short, 'Judaïsme');
+});

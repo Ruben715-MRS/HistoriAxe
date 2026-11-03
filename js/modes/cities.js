@@ -397,7 +397,12 @@ function cityGameFinishOrder(q) {
     const max = CityGameCore.ORDER_POINTS * CityGameCore.ORDER_SIZE;
     const points = CityGameCore.withSpeed(CityGameCore.orderPoints(citySequence, q.ids), max, cityGameRemaining(), cityGameSeconds);
     cityGameScore += points;
-    document.querySelectorAll('#cities-options .quiz-option').forEach(b => { b.disabled = true; });
+    // Chaque carte prend la couleur de sa place : verte si la ville est au bon rang, rouge sinon (comme « Remise en ordre »).
+    document.querySelectorAll('#cities-options .quiz-option').forEach((b, i) => {
+        b.disabled = true;
+        const rank = citySequence.indexOf(q.options[i].id);
+        b.classList.add(q.ids[rank] === q.options[i].id ? 'correct' : 'wrong');
+    });
     document.getElementById('cities-reset').classList.add('hidden');
     const right = points / CityGameCore.ORDER_POINTS;
     let text = t('cities.order_result', { n: right, points: points });

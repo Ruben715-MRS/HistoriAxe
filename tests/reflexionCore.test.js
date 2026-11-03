@@ -251,6 +251,7 @@ test('la salle de jeux : textes, scripts et écrans des jeux de réflexion', () 
     const need = {
         games: ['mini_title', 'mini_desc', 'arcade_title', 'arcade_desc', 'reflexion_title', 'reflexion_desc'],
         memory: ['title', 'desc', 'rule', 'status', 'card_hidden', 'card_event', 'card_date', 'match', 'miss_pair', 'miss_same', 'won', 'over_text'],
+        lexgame: ['title', 'desc', 'status', 'ask_he_fr', 'option_aria', 'right', 'wrong', 'next', 'finish', 'found', 'dictionary'],
         cause: ['title', 'desc', 'status', 'ask_cause', 'ask_effect', 'right', 'wrong', 'links', 'next', 'finish', 'found', 'card_aria'],
         scene: ['title', 'desc', 'status', 'when', 'check', 'check_none', 'hint', 'result', 'found_item', 'missed_item', 'wrong_item', 'next', 'finish', 'over_text', 'result_line'],
         hangman: ['title', 'desc', 'status', 'prompt', 'bc', 'lives', 'try_label', 'try', 'earlier', 'later', 'solved', 'lost', 'answer', 'next', 'finish', 'found', 'result_found', 'result_lost'],
@@ -260,17 +261,18 @@ test('la salle de jeux : textes, scripts et écrans des jeux de réflexion', () 
     assert.equal(ui.arcade.title, 'Salle de jeux');
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-    ['js/reflexionContent.js', 'js/reflexionCore.js', 'js/app/reflexion.js'].forEach((f) => {
+    ['js/reflexionContent.js', 'js/reflexionCore.js', 'js/app/reflexion.js', 'js/lexiconGameCore.js', 'js/app/lexicon-game.js', 'js/gemaraGameCore.js', 'js/app/gemara-game.js'].forEach((f) => {
         assert.ok(html.includes(`<script src="${f}">`), f + ' dans index.html');
         assert.ok(sw.includes(`'./${f}'`), f + ' dans sw.js');
     });
-    ['screen-memory', 'screen-who', 'screen-cause', 'screen-scene', 'screen-hangman'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
-    // Trois sections : quatre mini-jeux, sept jeux d'arcade, cinq jeux de réflexion.
-    ['games-h-mini', 'games-h-arcade', 'games-h-reflexion'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
+    ['screen-memory', 'screen-who', 'screen-cause', 'screen-scene', 'screen-hangman', 'screen-lexgame', 'screen-gemgame', 'screen-trgame'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
+    // Cinq sections : quatre mini-jeux (dont le Quiz des fêtes), sept jeux d'arcade, six jeux de réflexion (les cinq d'origine), puis les jeux religieux (« Mots hébreux essentiels », « Mots de la Guémara », « Maîtres et élèves »).
+    ['games-h-mini', 'games-h-arcade', 'games-h-reflexion', 'games-h-religious'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
     // Les cartes de la salle de jeux seulement (la boîte à outils réutilise la même classe, dans son propre écran).
     const hub = html.slice(html.indexOf('id="screen-arcade"'), html.indexOf('<div id="screen-', html.indexOf('id="screen-arcade"') + 10));
-    // 16 + le quiz des pays (js/modes/geoquiz.js) + la carte « Villes du monde » (js/modes/cities.js).
-    assert.equal((hub.match(/class="arcade-card"/g) || []).length, 18);
+    // 17 + le quiz des pays (js/modes/geoquiz.js) + la carte « Villes du monde » (js/modes/cities.js) + le Quiz des écritures (js/modes/writingquiz.js)
+    // - le calendrier de l'Avent (rangé dans l'écran du Quiz des fêtes avec le Quiz d'Halloween, js/app/halloween.js) + la carte « Quiz des fêtes » + « Mots de la Guémara » + « Maîtres et élèves ».
+    assert.equal((hub.match(/class="arcade-card"/g) || []).length, 22);
 });
 
 // --- Contenu rédigé à la main ---------------------------------------------------------------------------

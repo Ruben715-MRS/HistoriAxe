@@ -212,6 +212,26 @@
       "etoiles": 1
     },
     {
+      "slug": "mahomet",
+      "nom": "Mahomet",
+      "classement": "Mahomet",
+      "titre": "Naissance de Mahomet",
+      "axe": "Chefs d'État et dirigeants",
+      "naissance": 570,
+      "pays": "SA",
+      "description": "Mahomet (vers 570-632) est le fondateur de l'islam, né à La Mecque, prophète pour les musulmans, qui reçoit les révélations du Coran à partir de 610. Persécuté par les notables mecquois, il émigre à Médine en 622 (l'hégire), où il fonde une communauté politique et religieuse, puis conquiert La Mecque en 630 et unifie l'Arabie sous l'autorité de l'islam. Mort à Médine en 632, il laisse une religion qui s'étend en moins d'un siècle de l'Espagne à l'Inde.",
+      "wikipedia": "Mahomet",
+      "essentiel": true,
+      "biographie": "bio_mahomet",
+      "portrait": {
+        "fichier": "Muslim depiction of Muhammad - 17th century Ottoman copy from the \"Edinburgh codex\".jpg",
+        "legende": "Mahomet, copie ottomane du XVIIe siècle d'un manuscrit ilkhanide du début du XIVe siècle (codex d'Édimbourg) : une image imaginée, plus de sept siècles après sa mort",
+        "licence": "Domaine public",
+        "auteur": "Snitty (recadrage) ; manuscrit anonyme"
+      },
+      "etoiles": 3
+    },
+    {
       "slug": "abubakr",
       "nom": "Abou Bakr",
       "classement": "Abou Bakr",

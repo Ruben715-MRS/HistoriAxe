@@ -8,14 +8,20 @@
 
 const TOOL_SCREENS = {
     eras: 'screen-tool-eras', roman: 'screen-tool-roman', centuries: 'screen-tool-centuries',
-    duration: 'screen-tool-duration', dates: 'screen-tool-dates', periods: 'screen-tool-periods', countries: 'screen-tool-countries', history: 'screen-tool-history', biblical: 'screen-tool-biblical', measures: 'screen-tool-measures', commandments: 'screen-tool-commandments',
-    calendar: 'screen-tool-calendar', genealogy: 'screen-tool-genealogy', leaders: 'screen-tool-leaders',
+    duration: 'screen-tool-duration', dates: 'screen-tool-dates', periods: 'screen-tool-periods', countries: 'screen-tool-countries', history: 'screen-tool-history', writing: 'screen-tool-writing', biblical: 'screen-tool-biblical', measures: 'screen-tool-measures', commandments: 'screen-tool-commandments', korbanot: 'screen-tool-korbanot', statuts: 'screen-tool-statuts', gematria: 'screen-tool-gematria', lexicon: 'screen-tool-lexicon', gemara: 'screen-tool-gemara',
+    calendar: 'screen-tool-calendar', onthisday: 'screen-tool-onthisday', genealogy: 'screen-tool-genealogy', transmission: 'screen-tool-transmission', hassidout: 'screen-tool-hassidout', leaders: 'screen-tool-leaders',
     dictionary: 'screen-tool-dictionary', citations: 'screen-tool-citations'
 };
 const toolReturns = {};
 
 function openTools() {
     showScreen('screen-tools', 'forward');
+}
+
+// L'Atlas proposé dans l'Atelier : « Retour » ramène à l'Atelier (voir backFromAtlas, js/atlas.js).
+function openAtlasFrom(from) {
+    atlasReturnScreen = from;
+    showScreen('screen-atlas', 'forward');
 }
 
 function toolsHubBack() {
@@ -30,8 +36,8 @@ function openTool(id, from) {
     showScreen(TOOL_SCREENS[id], 'forward');
     const init = {
         eras: toolErasInit, roman: toolRomanInit, centuries: toolCenturiesInit,
-        duration: toolDurationInit, dates: toolDatesInit, periods: toolPeriodsInit, countries: toolCountriesInit, history: toolHistoryInit, biblical: toolBiblicalInit, measures: toolMeasuresInit, commandments: toolCommandmentsInit,
-        calendar: toolCalendarInit, genealogy: toolGenealogyInit, leaders: toolLeadersInit, dictionary: toolDictionaryInit, citations: toolCitationsInit
+        duration: toolDurationInit, dates: toolDatesInit, periods: toolPeriodsInit, countries: toolCountriesInit, history: toolHistoryInit, writing: toolWritingInit, biblical: toolBiblicalInit, measures: toolMeasuresInit, commandments: toolCommandmentsInit, korbanot: toolKorbanotInit, statuts: toolStatutsInit, gematria: toolGematriaInit, lexicon: toolLexiconInit, gemara: toolGemaraInit,
+        calendar: toolCalendarInit, onthisday: toolOnThisDayInit, genealogy: toolGenealogyInit, transmission: toolTransmissionInit, hassidout: toolHassidoutInit, leaders: toolLeadersInit, dictionary: toolDictionaryInit, citations: toolCitationsInit
     }[id];
     if (init) init();
 }

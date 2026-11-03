@@ -1,18 +1,25 @@
 // =========================================================================
-// === LES MINI-JEUX DU COURS — RÈGLES : SIÈCLES EN CHIFFRES ROMAINS, CALENDRIER DE L'AVENT HISTORIQUE ===
+// === LES MINI-JEUX DU COURS — RÈGLES : SIÈCLES EN CHIFFRES ROMAINS, CALENDRIER DE L'AVENT HISTORIQUE, QUIZ D'HALLOWEEN ===
 // =========================================================================
-// Deux mini-jeux, états purs sans DOM (les écrans sont dans js/app/minigames.js). Testé dans tests/minigamesCore.test.js.
+// Trois mini-jeux, états purs sans DOM (les écrans sont dans js/app/minigames.js). Testé dans tests/minigamesCore.test.js.
 //
 //  - SIÈCLES EN CHIFFRES ROMAINS : dix questions de quatre sortes. Lire un chiffre romain (XIX = 19), dire les années d'un siècle
 //    (XVIIIe siècle = 1701 à 1800, pas 1700 à 1799), dire le siècle d'une année (1900 est du XIXe, 2000 du XXe, 44 av. J.-C. du
 //    Ier siècle av. J.-C.), et ranger quatre siècles dans l'ordre chronologique (avant J.-C., on compte à rebours).
 //  - CALENDRIER DE L'AVENT HISTORIQUE : une case par jour de décembre (js/adventContent.js), un événement arrivé ce jour-là,
-//    une question d'année à quatre choix. En décembre, la case du jour s'ouvre ; les autres mois, toutes sont ouvertes.
+//    une question d'année à quatre choix. Le calendrier ne s'ouvre qu'en décembre, une case à partir de son jour (on rattrape les
+//    cases passées, jamais les futures). Cadeaux : les costumes de Clio « Père Noël » (cases 1 à 25 ouvertes) et « fêtard » (1 à 31).
+//  - POISSON D'AVRIL : VRAI OU CANULAR ? (js/aprilFoolContent.js) : dix défis mêlant « vrai ou faux » sur des événements drôles ou des canulars, « la vraie
+//    guerre » parmi trois noms inventés, et des événements loufoques à classer par date ; ouvert le 1er avril seulement, autant de parties qu'on veut ;
+//    dix défis réussis sur dix offrent le costume de bouffon de Clio.
+//  - QUIZ DES FÊTES : le calendrier des fêtes (FETES) — quel jeu s'ouvre quand, et dans combien de jours.
+//  - QUIZ D'HALLOWEEN (js/halloweenContent.js) : dix questions à choix multiple sur l'histoire de la fête, ouvert le 31 octobre seulement,
+//    autant de parties qu'on veut ; dix bonnes réponses sur dix offrent le costume de sorcière de Clio.
 
 (function (root, factory) {
-    if (typeof module === 'object' && module.exports) module.exports = factory(require('./arcadeCore.js'), require('./adventContent.js'));
-    else root.MiniGamesCore = factory(root.ArcadeCore, root.AdventContent);
-}(typeof self !== 'undefined' ? self : this, function (Arcade, Advent) {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./arcadeCore.js'), require('./adventContent.js'), require('./halloweenContent.js'), require('./aprilFoolContent.js'), require('./chineseNewYearContent.js'));
+    else root.MiniGamesCore = factory(root.ArcadeCore, root.AdventContent, root.HalloweenContent, root.AprilFoolContent, root.ChineseNewYearContent);
+}(typeof self !== 'undefined' ? self : this, function (Arcade, Advent, Halloween, AprilFool, ChineseNewYear) {
     'use strict';
 
     var shuffle = Arcade.shuffle;
@@ -202,10 +209,44 @@
         return now.getMonth() === ADVENT_MONTH ? now.getDate() : null;
     }
 
-    // Une case est ouverte si on n'est pas en décembre (entraînement), ou si son jour est venu.
-    function adventOpen(day, now) {
+    // Le calendrier ne s'ouvre qu'en décembre ; une case s'ouvre à partir de son jour : on rattrape les cases passées, jamais les
+    // futures. Passer ADVENT_CATCH_UP à false n'ouvrirait que la case du jour (une case passée serait perdue).
+    var ADVENT_CATCH_UP = true;
+
+    function adventOpen(day, now, catchUp) {
         var today = adventToday(now);
-        return today === null || day <= today;
+        if (today === null) return false;
+        return (catchUp === undefined ? ADVENT_CATCH_UP : catchUp) ? day <= today : day === today;
+    }
+
+    // Une case jamais ouverte dont le jour est passé (en décembre) : elle reste fermée pour toujours.
+    function adventMissed(day, now, progress, calendarYear, catchUp) {
+        var today = adventToday(now);
+        if (today === null || day >= today || adventOpen(day, now, catchUp)) return false;
+        return (normalizeAdvent(progress)[String(calendarYear)] || {})[day] === undefined;
+    }
+
+    // Les cadeaux : un costume de Clio pour qui a ouvert chaque case de décembre du 1er jusqu'au jour `through`.
+    var ADVENT_GIFTS = [
+        { id: 'noel', through: 25, costume: 'costume-noel', icon: '🎅' },
+        { id: 'fete', through: 31, costume: 'costume-fete', icon: '🪩' }
+    ];
+
+    // Où en est un cadeau : { id, through, done (cases ouvertes parmi les `through` premières), earned, lost }.
+    // `lost` : une case nécessaire n'a pas été ouverte son jour — le cadeau ne peut plus être gagné cette année.
+    function adventGift(gift, progress, calendarYear, now, catchUp) {
+        var days = normalizeAdvent(progress)[String(calendarYear)] || {};
+        var done = 0, lost = false;
+        for (var d = 1; d <= gift.through; d++) {
+            if (days[d] !== undefined) done++;
+            else if (adventMissed(d, now, progress, calendarYear, catchUp)) lost = true;
+        }
+        var earned = done === gift.through;
+        return { id: gift.id, through: gift.through, done: done, earned: earned, lost: !earned && lost, icon: gift.icon, costume: gift.costume };
+    }
+
+    function adventGifts(progress, calendarYear, now, catchUp) {
+        return ADVENT_GIFTS.map(function (g) { return adventGift(g, progress, calendarYear, now, catchUp); });
     }
 
     function adventContent(day) {
@@ -266,10 +307,275 @@
         return { opened: opened, right: right };
     }
 
+    // --- Quiz d'Halloween -------------------------------------------------------------------------------------
+    // Dix questions à choix multiple (js/halloweenContent.js), ouvertes le 31 octobre seulement, autant de fois qu'on veut. Dix bonnes
+    // réponses sur dix offrent le costume de sorcière de Clio.
+    var HALLOWEEN_MONTH = 9; // octobre pour Date#getMonth
+    var HALLOWEEN_DAY = 31;
+    var HALLOWEEN_GIFT = { id: 'sorciere', costume: 'costume-sorciere', icon: '🧙‍♀️' };
+
+    function halloweenOpen(now) {
+        return now.getMonth() === HALLOWEEN_MONTH && now.getDate() === HALLOWEEN_DAY;
+    }
+
+    // Une partie : les dix questions dans un ordre mêlé, et leurs quatre propositions mêlées aussi (la bonne n'est jamais à la même place).
+    function createHalloween(rng) {
+        var random = rng || Math.random;
+        var questions = shuffle(Halloween.QUESTIONS, random).map(function (q) {
+            var options = shuffle(q.options.map(function (text, i) { return { text: text, right: i === q.answer }; }), random);
+            return { text: q.q, explain: q.explain, options: options.map(function (o) { return o.text; }), answer: options.map(function (o) { return o.right; }).indexOf(true) };
+        });
+        return { questions: questions, index: 0, score: 0, resolved: null, over: false };
+    }
+
+    function halloweenQuestion(state) { return state.questions[state.index] || null; }
+
+    // `choice` : l'indice de la proposition. Renvoie ['right'] ou ['wrong'] (rien si la réponse n'est pas recevable).
+    function halloweenAnswer(state, choice) {
+        var q = halloweenQuestion(state);
+        if (state.over || !q || state.resolved || !(choice >= 0 && choice < q.options.length)) return [];
+        var right = choice === q.answer;
+        state.resolved = right ? 'right' : 'wrong';
+        if (right) state.score += 1;
+        return [state.resolved];
+    }
+
+    function halloweenNext(state) {
+        if (state.over || !state.resolved) return [];
+        state.index += 1;
+        state.resolved = null;
+        if (state.index >= state.questions.length) { state.over = true; return ['done']; }
+        return ['next'];
+    }
+
+    // Dix sur dix : la seule façon de gagner le costume.
+    function halloweenPerfect(state) { return state.over && state.score === state.questions.length; }
+
+    // Progression d'un jeu de fête : { best (meilleur score, de 0 à `total`), plays (parties terminées) }, tolérante à un stockage altéré.
+    function normalizeBest(raw, total) {
+        var int = function (v) { return typeof v === 'number' && isFinite(v) && v > 0 ? Math.floor(v) : 0; };
+        var src = raw && typeof raw === 'object' ? raw : {};
+        return { best: Math.min(total, int(src.best)), plays: int(src.plays) };
+    }
+
+    function recordBest(progress, score, total) {
+        var p = normalizeBest(progress, total);
+        return { best: Math.max(p.best, normalizeBest({ best: score }, total).best), plays: p.plays + 1 };
+    }
+
+    function normalizeHalloween(raw) { return normalizeBest(raw, Halloween.QUESTIONS.length); }
+    function halloweenRecord(progress, score) { return recordBest(progress, score, Halloween.QUESTIONS.length); }
+
+    // --- Poisson d'avril : vrai ou canular ? ------------------------------------------------------------------------
+    var APRILFOOL_MONTH = 3; // avril pour Date#getMonth
+    var APRILFOOL_DAY = 1;
+    var APRILFOOL_GIFT = { id: 'bouffon', costume: 'costume-bouffon', icon: '🃏' };
+    var APRILFOOL_PLAN = { tf: 6, pick: 2, order: 2 };
+
+    // Un défi « à classer » : `items` ({ name, rank }) sont mêlés ; `order` donne leurs indices du plus petit rang au plus grand. `showYears` : le rang est
+    // une année, que l'on rappelle après la réponse.
+    function orderRound(title, items, explain, showYears, random) {
+        var shown = shuffle(items, random);
+        var order = shown.map(function (it, i) { return i; }).sort(function (a, b) { return shown[a].rank - shown[b].rank; });
+        return { type: 'order', title: title, items: shown, order: order, explain: explain, showYears: !!showYears };
+    }
+
+    function aprilfoolOpen(now) {
+        return now.getMonth() === APRILFOOL_MONTH && now.getDate() === APRILFOOL_DAY;
+    }
+
+    function pickWithout(pool, count, used, random) {
+        var fresh = shuffle(pool, random).filter(function (item) { return !(item.topic ? used[item.topic] : item.topics.some(function (t) { return used[t]; })); });
+        var out = fresh.slice(0, count);
+        out.forEach(function (item) { (item.topics || [item.topic]).forEach(function (t) { used[t] = true; }); });
+        return out;
+    }
+
+    // Les dix défis d'une partie : « la vraie guerre » d'abord, puis les listes à classer, puis les « vrai ou faux » (trois vrais, trois faux) :
+    // un sujet n'apparaît jamais deux fois (un défi ne doit pas donner la réponse d'un autre). Le tout est mêlé.
+    function createAprilFool(rng) {
+        var random = rng || Math.random;
+        var used = {};
+        var rounds = [];
+        pickWithout(AprilFool.REAL_WAR, APRILFOOL_PLAN.pick, used, random).forEach(function (w) {
+            var options = shuffle([{ text: w.answer, right: true }].concat(w.fakes.map(function (f) { return { text: f, right: false }; })), random);
+            rounds.push({ type: 'pick', topic: w.topic, options: options.map(function (o) { return o.text; }), answer: options.map(function (o) { return o.right; }).indexOf(true), explain: w.explain });
+        });
+        pickWithout(AprilFool.ORDER_SETS, APRILFOOL_PLAN.order, used, random).forEach(function (set) {
+            rounds.push(orderRound(set.title, set.items.map(function (it) { return { name: it.label, rank: it.year, year: it.year }; }), set.explain, true, random));
+        });
+        var half = APRILFOOL_PLAN.tf / 2;
+        var real = pickWithout(AprilFool.TRUE_OR_FALSE.filter(function (q) { return q.real; }), half, used, random);
+        var fake = pickWithout(AprilFool.TRUE_OR_FALSE.filter(function (q) { return !q.real; }), half, used, random);
+        real.concat(fake).forEach(function (q) { rounds.push({ type: 'tf', topic: q.topic, text: q.text, real: q.real, explain: q.explain }); });
+        return { questions: shuffle(rounds, random), index: 0, score: 0, resolved: null, progress: 0, errors: 0, over: false };
+    }
+
+    function mixedQuestion(state) { return state.questions[state.index] || null; }
+
+    // Moteur commun aux jeux de défis mêlés (poisson d'avril, Nouvel An chinois) : l'état d'une partie est { questions, index, score, resolved, progress,
+    // errors, over } ; un défi est de type tf (vrai ou faux), pick (une bonne proposition parmi quatre) ou order (à classer).
+    // « Vrai ou faux » : choix 0 = « vrai », 1 = « faux ». « La vraie guerre » : `choice` est l'indice de la proposition.
+    // Renvoie ['right'] ou ['wrong'] (rien si la réponse n'est pas recevable ou si le défi est à classer).
+    function mixedAnswer(state, choice) {
+        var q = mixedQuestion(state);
+        if (state.over || !q || state.resolved || q.type === 'order') return [];
+        var right;
+        if (q.type === 'tf') {
+            if (choice !== 0 && choice !== 1) return [];
+            right = (choice === 0) === q.real;
+        } else {
+            if (!(choice >= 0 && choice < q.options.length)) return [];
+            right = choice === q.answer;
+        }
+        state.resolved = right ? 'right' : 'wrong';
+        if (right) state.score += 1;
+        return [state.resolved];
+    }
+
+    // À classer : on touche les événements du plus ancien au plus récent ; `item` est l'indice dans q.items. Renvoie ['ok'], ['miss'] (une erreur de
+    // plus, le bon reste attendu) ou ['ok', 'done'] (le dernier placé : le défi est réussi s'il n'y a eu aucune erreur).
+    function mixedTap(state, item) {
+        var q = mixedQuestion(state);
+        if (state.over || !q || state.resolved || q.type !== 'order' || !q.items[item]) return [];
+        if (q.order.slice(0, state.progress).indexOf(item) !== -1) return [];
+        if (q.order[state.progress] !== item) { state.errors += 1; return ['miss']; }
+        state.progress += 1;
+        if (state.progress < q.order.length) return ['ok'];
+        state.resolved = state.errors === 0 ? 'right' : 'wrong';
+        if (state.errors === 0) state.score += 1;
+        return ['ok', 'done'];
+    }
+
+    function mixedNext(state) {
+        if (state.over || !state.resolved) return [];
+        state.index += 1;
+        state.resolved = null;
+        state.progress = 0;
+        state.errors = 0;
+        if (state.index >= state.questions.length) { state.over = true; return ['done']; }
+        return ['next'];
+    }
+
+    function mixedPerfect(state) { return state.over && state.score === state.questions.length; }
+    var aprilfoolQuestion = mixedQuestion, aprilfoolAnswer = mixedAnswer, aprilfoolTap = mixedTap, aprilfoolNext = mixedNext, aprilfoolPerfect = mixedPerfect;
+    function normalizeAprilFool(raw) { return normalizeBest(raw, APRILFOOL_TOTAL); }
+    function aprilfoolRecord(progress, score) { return recordBest(progress, score, APRILFOOL_TOTAL); }
+    var APRILFOOL_TOTAL = APRILFOOL_PLAN.tf + APRILFOOL_PLAN.pick + APRILFOOL_PLAN.order;
+
+    // --- Nouvel An chinois : le défi des douze animaux ---------------------------------------------------------------
+    // Ouvert du 21 janvier au 6 mars (voir FETES) : le Nouvel An chinois tombe entre le 21 janvier et le 20 février, et la fête des Lanternes, quinze jours plus tard,
+    // au plus tard le 6 mars — la fête entière est donc toujours couverte. Dix défis : 4 « vrai ou faux », 2 questions à choix multiple, 2 « quel animal pour cette année ? »
+    // calculés au hasard, 2 « à classer » (l'ordre d'arrivée d'animaux à la course de l'Empereur de Jade, et les étapes de la fête). Dix sur dix offre la
+    // tenue du Nouvel An chinois de Clio. Le moteur des défis (mixedAnswer, mixedTap, mixedNext, mixedPerfect) est celui du poisson d'avril.
+    var CNY_PLAN = { tf: 4, pick: 2, zodiac: 2, order: 2 };
+    var CNY_TOTAL = CNY_PLAN.tf + CNY_PLAN.pick + CNY_PLAN.zodiac + CNY_PLAN.order;
+    var CNY_GIFT = { id: 'chinois', costume: 'costume-chinois', icon: '🧧' };
+    var CNY_ANIMALS = ChineseNewYear.ANIMALS;
+
+    // L'animal de l'année chinoise qui COMMENCE en l'an `year` du calendrier grégorien : 2020 est une année du Rat, et le cycle compte douze ans.
+    function zodiacIndex(year) { return (((year - 4) % 12) + 12) % 12; }
+    function zodiacAnimal(year) { return CNY_ANIMALS[zodiacIndex(year)]; }
+    function animalLabel(animal) { return animal.icon + ' ' + animal.name; }
+
+    // Un défi « quel animal ? » pour l'animal d'indice `index` : une année du passé au hasard (de 1948 à 2023), quatre propositions.
+    function zodiacRound(index, random) {
+        var first = 1948 + ((index - zodiacIndex(1948) + 12) % 12);
+        var years = [];
+        for (var y = first; y <= 2023; y += 12) years.push(y);
+        var year = years[Math.floor(random() * years.length)];
+        var animal = CNY_ANIMALS[index];
+        var others = shuffle(CNY_ANIMALS.filter(function (a) { return a !== animal; }), random).slice(0, 3);
+        var options = shuffle([{ text: animalLabel(animal), right: true }].concat(others.map(function (a) { return { text: animalLabel(a), right: false }; })), random);
+        var rat = year - index;
+        return { type: 'pick', topic: 'zodiac-' + animal.id, text: "L'année chinoise qui commence en " + year + " est celle de quel animal ?",
+            options: options.map(function (o) { return o.text; }), answer: options.map(function (o) { return o.right; }).indexOf(true),
+            explain: animal.name + ". Repère : " + rat + " est une année du Rat (2020 aussi : le cycle revient tous les douze ans), puis on avance de " + index + (index > 1 ? " animaux" : " animal") + " dans l'ordre " +
+                CNY_ANIMALS.map(function (a) { return a.name.replace(/^(Le|La) /, ''); }).join(', ') + ". Attention : l'année chinoise ne commence qu'entre la fin janvier et la mi-février ; une personne née en janvier appartient donc à l'animal de l'année précédente." };
+    }
+
+    // L'ordre d'arrivée de quatre animaux à la course de la légende (les douze se classent dans l'ordre du cycle : le Rat premier, le Cochon dernier).
+    function raceRound(random) {
+        var picks = shuffle(CNY_ANIMALS.map(function (a, i) { return i; }), random).slice(0, 4).sort(function (a, b) { return a - b; });
+        var items = picks.map(function (i) { return { name: animalLabel(CNY_ANIMALS[i]), rank: i }; });
+        return orderRound("Dans la course de l'Empereur de Jade : du premier au dernier arrivé", items,
+            "Dans l'ordre d'arrivée de la légende : " + picks.map(function (i) { return CNY_ANIMALS[i].name.replace(/^(Le|La) /, ''); }).join(', ') +
+            ". Les douze animaux se classent ainsi : le Rat est premier, le Cochon dernier ; c'est aussi l'ordre des années du cycle.", false, random);
+    }
+
+    function createChineseNewYear(rng) {
+        var random = rng || Math.random;
+        var used = { race: true };
+        var rounds = [raceRound(random)];
+        pickWithout(ChineseNewYear.ORDER_SETS, CNY_PLAN.order - 1, used, random).forEach(function (set) {
+            rounds.push(orderRound(set.title, set.items.map(function (it) { return { name: it.label, rank: it.rank }; }), set.explain, false, random));
+        });
+        pickWithout(ChineseNewYear.PICKS, CNY_PLAN.pick, used, random).forEach(function (q) {
+            var options = shuffle([{ text: q.answer, right: true }].concat(q.wrongs.map(function (w) { return { text: w, right: false }; })), random);
+            rounds.push({ type: 'pick', topic: q.topic, text: q.text, options: options.map(function (o) { return o.text; }), answer: options.map(function (o) { return o.right; }).indexOf(true), explain: q.explain });
+        });
+        shuffle(CNY_ANIMALS.map(function (a, i) { return i; }), random).slice(0, CNY_PLAN.zodiac).forEach(function (index) { rounds.push(zodiacRound(index, random)); });
+        var half = CNY_PLAN.tf / 2;
+        var real = pickWithout(ChineseNewYear.TRUE_OR_FALSE.filter(function (q) { return q.real; }), half, used, random);
+        var fake = pickWithout(ChineseNewYear.TRUE_OR_FALSE.filter(function (q) { return !q.real; }), half, used, random);
+        real.concat(fake).forEach(function (q) { rounds.push({ type: 'tf', topic: q.topic, text: q.text, real: q.real, explain: q.explain }); });
+        return { questions: shuffle(rounds, random), index: 0, score: 0, resolved: null, progress: 0, errors: 0, over: false };
+    }
+
+    function chinesenewyearOpen(now) { return feteOpenOn('chinesenewyear', now); }
+    function normalizeChineseNewYear(raw) { return normalizeBest(raw, CNY_TOTAL); }
+    function chinesenewyearRecord(progress, score) { return recordBest(progress, score, CNY_TOTAL); }
+
+    // --- Le quiz des fêtes : quel jeu s'ouvre quand ------------------------------------------------------------------
+    // Chaque fête s'ouvre sur une période de dates fixes (début et fin incluses, mois de 0 à 11, dans la même année).
+    // RÈGLE : les périodes ne se chevauchent JAMAIS (une seule fête ouverte à la fois, et « Prochaine fête » n'en cache aucune) ;
+    // tests/minigamesCore.test.js le vérifie, ne pas en ajouter qui touchent une autre.
+    var FETES = [
+        { id: 'aprilfool', month: 3, day: 1, endMonth: 3, endDay: 1 },
+        { id: 'halloween', month: 9, day: 31, endMonth: 9, endDay: 31 },
+        { id: 'advent', month: 11, day: 1, endMonth: 11, endDay: 31 },
+        { id: 'chinesenewyear', month: 0, day: 21, endMonth: 2, endDay: 6 }
+    ];
+
+    // Dans combien de jours une fête s'ouvre : 0 si elle est ouverte aujourd'hui, sinon le nombre de jours jusqu'à sa prochaine ouverture (l'an prochain
+    // si elle est passée). Comparaison par dates calendaires (UTC) : l'heure d'été ne décale jamais d'un jour.
+    function feteDaysUntil(fete, now) {
+        var key = function (m, d) { return m * 100 + d; };
+        var today = key(now.getMonth(), now.getDate());
+        if (today >= key(fete.month, fete.day) && today <= key(fete.endMonth, fete.endDay)) return 0;
+        var year = now.getFullYear() + (today < key(fete.month, fete.day) ? 0 : 1);
+        return Math.round((Date.UTC(year, fete.month, fete.day) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    }
+
+    // La fête `id` est-elle ouverte ce jour-là ?
+    function feteOpenOn(id, now) {
+        for (var i = 0; i < FETES.length; i++) if (FETES[i].id === id) return feteDaysUntil(FETES[i], now) === 0;
+        return false;
+    }
+
+    // Les fêtes de la plus proche à la plus lointaine : [{ id, days, window }] (`window` : ouverte sur plusieurs jours, comme l'Avent).
+    function fetesOrder(now) {
+        return FETES.map(function (f, i) {
+            return { id: f.id, days: feteDaysUntil(f, now), window: f.endMonth !== f.month || f.endDay !== f.day, index: i };
+        }).sort(function (a, b) { return a.days - b.days || a.index - b.index; }).map(function (f) { return { id: f.id, days: f.days, window: f.window }; });
+    }
+
     return {
+        APRILFOOL_TOTAL: APRILFOOL_TOTAL, APRILFOOL_GIFT: APRILFOOL_GIFT, aprilfoolOpen: aprilfoolOpen, createAprilFool: createAprilFool,
+        aprilfoolQuestion: aprilfoolQuestion, aprilfoolAnswer: aprilfoolAnswer, aprilfoolTap: aprilfoolTap, aprilfoolNext: aprilfoolNext,
+        aprilfoolPerfect: aprilfoolPerfect, normalizeAprilFool: normalizeAprilFool, aprilfoolRecord: aprilfoolRecord,
+        mixedQuestion: mixedQuestion, mixedAnswer: mixedAnswer, mixedTap: mixedTap, mixedNext: mixedNext, mixedPerfect: mixedPerfect,
+        CNY_TOTAL: CNY_TOTAL, CNY_GIFT: CNY_GIFT, createChineseNewYear: createChineseNewYear, chinesenewyearOpen: chinesenewyearOpen, zodiacAnimal: zodiacAnimal,
+        normalizeChineseNewYear: normalizeChineseNewYear, chinesenewyearRecord: chinesenewyearRecord,
+        FETES: FETES, feteDaysUntil: feteDaysUntil, feteOpenOn: feteOpenOn, fetesOrder: fetesOrder,
+        HALLOWEEN_TOTAL: Halloween.QUESTIONS.length, HALLOWEEN_GIFT: HALLOWEEN_GIFT, halloweenOpen: halloweenOpen,
+        createHalloween: createHalloween, halloweenQuestion: halloweenQuestion, halloweenAnswer: halloweenAnswer,
+        halloweenNext: halloweenNext, halloweenPerfect: halloweenPerfect, normalizeHalloween: normalizeHalloween, halloweenRecord: halloweenRecord,
         toRoman: toRoman, fromRoman: fromRoman, centuryOf: centuryOf, centuryName: centuryName, centurySpan: centurySpan, centuryRank: centuryRank,
         ROMAN_PLAN: ROMAN_PLAN, createRoman: createRoman, romanQuestion: romanQuestion, romanAnswer: romanAnswer, romanTap: romanTap, romanNext: romanNext,
-        ADVENT_DAYS: ADVENT_DAYS, adventToday: adventToday, adventOpen: adventOpen, adventContent: adventContent, adventQuestion: adventQuestion,
+        ADVENT_DAYS: ADVENT_DAYS, ADVENT_CATCH_UP: ADVENT_CATCH_UP, ADVENT_GIFTS: ADVENT_GIFTS,
+        adventToday: adventToday, adventOpen: adventOpen, adventMissed: adventMissed, adventGifts: adventGifts,
+        adventContent: adventContent, adventQuestion: adventQuestion,
         normalizeAdvent: normalizeAdvent, adventRecord: adventRecord, adventCounts: adventCounts
     };
 }));

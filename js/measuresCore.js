@@ -16,8 +16,13 @@
     'use strict';
 
     // --- Distances : l'unité de base est le doigt (etzba). 1 coudée = 24 doigts. ------------------------------------------------
-    // Deux opinions sur la longueur de la coudée : 48 cm (Rav Naé) ou 57,6 cm ('Hazon Ich) ; toutes les autres unités suivent.
-    var DISTANCE_OPINIONS = { nae: { id: 'nae', fingerMetres: 0.02 }, hazon: { id: 'hazon', fingerMetres: 0.024 } };
+    // Trois opinions sur la longueur de la coudée : 48 cm (Rav Naé), 21,25 pouces = 53,975 cm (Rav Moché Feinstein, Igrot Moshé OC 1:136),
+    // 57,6 cm ('Hazon Ich) ; toutes les autres unités suivent. Le pouce (inch) vaut 2,54 cm.
+    var DISTANCE_OPINIONS = {
+        nae: { id: 'nae', fingerMetres: 0.02 },
+        feinstein: { id: 'feinstein', fingerMetres: 0.53975 / 24 },
+        hazon: { id: 'hazon', fingerMetres: 0.024 }
+    };
     var MIL_WALK_MINUTES = 18; // un mil se marche en 18 minutes (avis de la majorité des décisionnaires)
 
     var DISTANCE_UNITS = [
@@ -28,16 +33,20 @@
         { id: 'mil', group: 'biblical', size: 48000 },      // 2 000 coudées
         { id: 'parsa', group: 'biblical', size: 192000 },   // 4 mil
         { id: 'yom', group: 'biblical', size: 1920000 },    // journée de marche : 10 parsa
+        { id: 'inch', group: 'modern', metres: 0.0254 },
         { id: 'cm', group: 'modern', metres: 0.01 },
         { id: 'm', group: 'modern', metres: 1 },
         { id: 'km', group: 'modern', metres: 1000 }
     ];
 
-    // --- Volumes : l'unité de base est l'œuf (bétsa). 1 épha = 432 œufs = ≈ 22 L. ----------------------------------------------
-    // Les volumes se disent en œufs dans le Talmud ; un épha de 22 litres donne l'œuf à ≈ 51 mL, ce qui retombe sur les valeurs
-    // modernes usuelles (log ≈ 0,31 L ; kav ≈ 1,2 L ; omer = 2,2 L ; séa ≈ 7,3 L ; hin ≈ 3,7 L).
-    var EPHA_LITRES = 22;
+    // --- Volumes : l'unité de base est l'œuf (bétsa). 1 épha = 432 œufs. ----------------------------------------------------------
+    // Deux avis, chacun avec la valeur exacte de son œuf :
+    //  - Rav Naé : œuf = 57,6 mL, donc épha = 432 × 0,0576 L = 24,8832 L (log 0,3456 L, hin 4,1472 L, homer 248,832 L) ;
+    //  - 'Hazon Ich : épha = 43,0 L (œuf ≈ 99,5 mL, log ≈ 0,597 L, hin 7,2 L, homer 430 L).
+    // Les rapports entre unités bibliques restent exacts dans les deux cas ; seul le passage aux litres dépend de l'avis.
     var EGGS_PER_EPHA = 432;
+    var EPHA_LITRES = 24.8832;
+    var VOLUME_OPINIONS = { nae: { id: 'nae', eppaLitres: EPHA_LITRES }, hazon: { id: 'hazon', eppaLitres: 43.0 } };
     var VOLUME_UNITS = [
         { id: 'betsa', group: 'biblical', size: 1 },
         { id: 'log', group: 'biblical', size: 6 },
@@ -53,27 +62,58 @@
         { id: 'l', group: 'modern', litres: 1 }
     ];
 
-    // --- Monnaies : l'unité de base est la proutah. Ce sont des POIDS d'argent : le chékel pèse ≈ 11,4 g. ---------------------------
-    var SHEKEL_GRAMS = 11.4;
-    var PROUTOT_PER_SHEKEL = 640;
+    // --- Monnaies : l'unité de base est la proutah (un poids d'argent). Chaîne fixe, commune aux trois traditions :
+    // 1 issar = 8 proutot ; 1 pundion = 2 issar ; 1 ma'ah = 2 pundion ; 1 dinar = 6 ma'ot ; 1 sela = 4 dinars ; 1 sicle (demi-sela) = 2 dinars.
+    // Le poids du dinar dépend de l'avis : Rav Naé 4,8 g (sela 19,2 g), Gueonim 4,25 g (sela 17 g), Rashi 3,525 g (sela 14,1 g,
+    // milieu de la fourchette 14 à 14,2 g). Chaque avis donne donc le poids d'une proutah, puis tout le reste en découle.
+    var PROUTOT = { issar: 8, pundion: 16, maah: 32, dinar: 192, beka: 384, shekel: 768 };
+    var MONEY_OPINIONS = {
+        nae: { id: 'nae', dinarGrams: 4.8 },
+        gueonim: { id: 'gueonim', dinarGrams: 4.25 },
+        rashi: { id: 'rashi', dinarGrams: 3.525 }
+    };
+    function proutahGrams(opinion) {
+        var op = MONEY_OPINIONS[opinion] || MONEY_OPINIONS.nae;
+        return op.dinarGrams / PROUTOT.dinar;
+    }
     var MONEY_UNITS = [
         { id: 'proutah', group: 'biblical', size: 1 },
-        { id: 'maah', group: 'biblical', size: 32 },             // ma'a / guéra / agoura : 20 par chékel
-        { id: 'dinar', group: 'biblical', size: 160 },           // dinar / zouz / zahouv : 4 par chékel
-        { id: 'beka', group: 'biblical', size: 320 },            // béka / demi-chékel
-        { id: 'shekel', group: 'biblical', size: 640 },          // chékel / séla
-        { id: 'mane', group: 'biblical', size: 16000 },          // 25 chékels
-        { id: 'mane_sacre', group: 'biblical', size: 32000 },    // 50 chékels
-        { id: 'talent', group: 'biblical', size: 960000 },       // 1 500 chékels
-        { id: 'talent_sacre', group: 'biblical', size: 1920000 },// 3 000 chékels
+        { id: 'issar', group: 'biblical', size: PROUTOT.issar },            // issar : 8 proutot
+        { id: 'pundion', group: 'biblical', size: PROUTOT.pundion },        // pundion : 2 issar
+        { id: 'maah', group: 'biblical', size: PROUTOT.maah },              // ma'ah / guéra : 6 par dinar
+        { id: 'dinar', group: 'biblical', size: PROUTOT.dinar },            // dinar / zouz : 4 par sela
+        { id: 'beka', group: 'biblical', size: PROUTOT.beka },              // béka / demi-sela (sicle talmudique) : 2 dinars
+        { id: 'shekel', group: 'biblical', size: PROUTOT.shekel },          // chékel / séla : 4 dinars
+        { id: 'mane', group: 'biblical', size: 25 * PROUTOT.shekel },       // mine : 25 sela
+        { id: 'mane_sacre', group: 'biblical', size: 50 * PROUTOT.shekel }, // mine des usages sacrés : 50 sela
+        { id: 'talent', group: 'biblical', size: 1500 * PROUTOT.shekel },   // talent : 60 mines, soit 1 500 sela
+        { id: 'talent_sacre', group: 'biblical', size: 3000 * PROUTOT.shekel }, // talent des usages sacrés : 3 000 sela
         { id: 'kg', group: 'modern', grams: 1000 },
         { id: 'g', group: 'modern', grams: 1 }
     ];
 
+    // --- Superficies : l'unité de base est la coudée carrée. Le beit seah (surface semée avec un séa de grain) vaut 50 × 50 coudées.
+    // La coudée dépend de l'avis : Rav Naé 48 cm, Rav Moché Feinstein 53,975 cm, 'Hazon Ich 57,6 cm.
+    var SURFACE_OPINIONS = {
+        nae: { id: 'nae', amahMetres: 0.48 },
+        feinstein: { id: 'feinstein', amahMetres: 0.53975 },
+        hazon: { id: 'hazon', amahMetres: 0.576 }
+    };
+    var SURFACE_UNITS = [
+        { id: 'beitrova', group: 'biblical', size: 625 },       // ¼ beit seah
+        { id: 'beitseah', group: 'biblical', size: 2500 },     // 50 × 50 coudées
+        { id: 'beitletech', group: 'biblical', size: 37500 },  // 15 beit seah
+        { id: 'beitkor', group: 'biblical', size: 75000 },     // 30 beit seah
+        { id: 'm2', group: 'modern', m2: 1 },
+        { id: 'are', group: 'modern', m2: 100 },
+        { id: 'ha', group: 'modern', m2: 10000 }
+    ];
+
     var CATEGORIES = {
-        distances: { units: DISTANCE_UNITS, opinions: ['nae', 'hazon'], defaultUnit: 'amah' },
-        volumes: { units: VOLUME_UNITS, opinions: [], defaultUnit: 'epha' },
-        money: { units: MONEY_UNITS, opinions: [], defaultUnit: 'shekel' }
+        distances: { units: DISTANCE_UNITS, opinions: ['nae', 'feinstein', 'hazon'], defaultUnit: 'amah' },
+        volumes: { units: VOLUME_UNITS, opinions: ['nae', 'hazon'], defaultUnit: 'epha' },
+        money: { units: MONEY_UNITS, opinions: ['nae', 'gueonim', 'rashi'], defaultUnit: 'shekel' },
+        surfaces: { units: SURFACE_UNITS, opinions: ['nae', 'feinstein', 'hazon'], defaultUnit: 'beitseah' }
     };
 
     function unitsOf(category) { return CATEGORIES[category].units; }
@@ -95,10 +135,16 @@
         }
         if (category === 'volumes') {
             if (u.group === 'modern') return u.litres;
-            return u.size * EPHA_LITRES / EGGS_PER_EPHA;
+            var vop = VOLUME_OPINIONS[opinion] || VOLUME_OPINIONS.nae;
+            return u.size * vop.eppaLitres / EGGS_PER_EPHA;
+        }
+        if (category === 'surfaces') {
+            if (u.group === 'modern') return u.m2;
+            var sop = SURFACE_OPINIONS[opinion] || SURFACE_OPINIONS.nae;
+            return u.size * sop.amahMetres * sop.amahMetres;
         }
         if (u.group === 'modern') return u.grams;
-        return u.size * SHEKEL_GRAMS / PROUTOT_PER_SHEKEL;
+        return u.size * proutahGrams(opinion);
     }
 
     // Convertit `value` (dans l'unité `fromId`) vers toutes les unités de la famille. `approx` : la ligne mêle une unité biblique et
@@ -143,19 +189,18 @@
     // --- Les tableaux de référence des livres, tels quels, pour la leçon (et pour vérifier le calcul dans les tests). -------------
 
     // « Vaut / Cette monnaie » : combien de chaque monnaie (en ligne) vaut chaque monnaie en colonne. null = case vide du tableau.
-    var MONEY_TABLE = {
-        columns: ['talent_sacre', 'talent', 'mane_sacre', 'mane', 'shekel', 'beka', 'dinar', 'maah'],
-        rows: [
-            { id: 'talent', cells: [2, null, null, null, null, null, null, null] },
-            { id: 'mane_sacre', cells: [60, 30, null, null, null, null, null, null] },
-            { id: 'mane', cells: [120, 60, 2, null, null, null, null, null] },
-            { id: 'shekel', cells: [3000, 1500, 50, 25, null, null, null, null] },
-            { id: 'beka', cells: [6000, 3000, 100, 50, 2, null, null, null] },
-            { id: 'dinar', cells: [12000, 6000, 200, 100, 4, 2, null, null] },
-            { id: 'maah', cells: [60000, 30000, 1000, 500, 20, 10, 5, null] },
-            { id: 'proutah', cells: [1920000, 960000, 32000, 16000, 640, 320, 160, 32] }
-        ]
-    };
+    var MONEY_TABLE = (function () {
+        var columns = ['talent_sacre', 'talent', 'mane_sacre', 'mane', 'shekel', 'beka', 'dinar', 'maah'];
+        var rowIds = ['talent', 'mane_sacre', 'mane', 'shekel', 'beka', 'dinar', 'maah', 'proutah'];
+        var size = id => MONEY_UNITS.filter(u => u.id === id)[0].size;
+        // Combien de chaque unité (en ligne) entrent dans une unité (en colonne). Case vide : l'unité de la ligne n'est pas plus petite.
+        return {
+            columns: columns,
+            rows: rowIds.map(function (r) {
+                return { id: r, cells: columns.map(function (c) { return size(r) < size(c) ? size(c) / size(r) : null; }) };
+            })
+        };
+    })();
 
     // Les solides, en œufs (bétsim) : pour chaque unité, ce qu'elle vaut dans les plus petites, tel que le donne le livre.
     // Chaque relation : [unité, nombre, texte affiché] (les fractions s'écrivent comme dans le livre).
@@ -178,11 +223,30 @@
         { id: 'yom', per: 'parsa', n: 10 }
     ];
 
+    // --- Temps (tableau comparatif, pas un convertisseur) : les heures zmaniyot dépendent du jour et du lieu. Les moments se calculent
+    // à partir de l'aube et de la sortie des étoiles (Magen Avraham), ou du lever et du coucher du soleil (Gra), en minutes depuis minuit.
+    // Une heure zmanit = (fin − début) ÷ 12 ; les moments se lisent en minutes depuis minuit.
+    function zmanimOf(dawn, dusk) {
+        var z = (dusk - dawn) / 12;
+        return {
+            zmanit: z,
+            shema: dawn + 3 * z,                 // sof zman kriat chema
+            tefila: dawn + 4 * z,                // sof zman tefila
+            chatzot: dawn + 6 * z,               // midi solaire
+            guedola: dawn + 6 * z + z / 2,       // mincha guedola : chatzot + ½ heure zmanit
+            ketana: dawn + 9.5 * z,              // mincha ketana : shkia − 2½ heures zmaniyot
+            plag: dawn + 10.75 * z               // plag haMincha : shkia − 1¼ heure zmanit
+        };
+    }
+
     return {
         DISTANCE_OPINIONS: DISTANCE_OPINIONS,
+        zmanimOf: zmanimOf,
         MIL_WALK_MINUTES: MIL_WALK_MINUTES,
         EPHA_LITRES: EPHA_LITRES,
-        SHEKEL_GRAMS: SHEKEL_GRAMS,
+        MONEY_OPINIONS: MONEY_OPINIONS,
+        SURFACE_OPINIONS: SURFACE_OPINIONS,
+        proutahGrams: proutahGrams,
         CATEGORIES: CATEGORIES,
         MONEY_TABLE: MONEY_TABLE,
         VOLUME_TABLE: VOLUME_TABLE,

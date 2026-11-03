@@ -41,6 +41,7 @@
     "profile_btn_title": "Vedi il mio profilo e i miei trofei",
     "settings_btn_aria": "Impostazioni",
     "streak_badge_title": "Serie quotidiana: più dura, più viene moltiplicato l'XP guadagnato",
+    "streak_card_aria": "Serie: {n} giorni. Partita di oggi conteggiata.",
     "discover_event": "Evento",
     "discover_person": "Personaggio"
   },
@@ -79,7 +80,7 @@
     "play": "Gioca",
     "play_sub": "Modalità: {mode}",
     "group_frise": "La linea del tempo",
-    "group_express": "Sfide lampo",
+    "group_express": "Sfide",
     "group_explore": "Esplora",
     "group_tools": "Strumenti",
     "choose_mode": "Scegli una Modalità di Gioco",
@@ -1418,8 +1419,22 @@
       "entre-deux-guerres": "Abito degli anni ruggenti",
       "trente-glorieuses": "Tuta spaziale",
       "crises": "Giubbotto di pelle anni ’80",
-      "depuis-1991": "Outfit connesso"
-    }
+      "depuis-1991": "Outfit connesso",
+      "noel": "Costume da Babbo Natale",
+      "fete": "Abito da festa",
+      "sorciere": "Costume da strega",
+      "bouffon": "Costume da giullare",
+      "chinois": "Abito del Capodanno cinese"
+    },
+    "shop_special": "Costumi da festa",
+    "shop_special_owned": "Regalo del calendario dell'Avvento",
+    "shop_special_locked": "Da vincere: aprire tutte le caselle dell'Avvento, dal 1° al {day} dicembre",
+    "shop_special_locked_halloween": "Da vincere: 10 / 10 al quiz di Halloween, il 31 ottobre",
+    "shop_special_owned_halloween": "Regalo del quiz di Halloween",
+    "shop_special_locked_aprilfool": "Da vincere: 10 / 10 al gioco del pesce d'aprile, il 1° aprile",
+    "shop_special_owned_aprilfool": "Regalo del gioco del pesce d'aprile",
+    "shop_special_locked_chinesenewyear": "Da vincere: 10 / 10 al gioco del Capodanno cinese, dal 21 gennaio al 6 marzo",
+    "shop_special_owned_chinesenewyear": "Regalo del gioco del Capodanno cinese"
   },
   "arcade": {
     "title": "Sala giochi",
@@ -1440,7 +1455,8 @@
     "empty": "Non ci sono abbastanza eventi in questa lingua per questo gioco.",
     "wheel_progress": "{done} / {total} calendari completati",
     "stars_best": "Miglior risultato: {stars}",
-    "advent_progress": "{opened} / {total} caselle aperte · {right} indovinate"
+    "advent_progress": "{opened} / {total} caselle aperte · {right} indovinate",
+    "advent_closed": "Apre il 1° dicembre"
   },
   "pacman": {
     "title": "Pac-Man della linea del tempo",
@@ -1635,7 +1651,12 @@
     "offline": "La modalità Classe richiede una connessione.",
     "error": "Impossibile raggiungere la sessione al momento. Riprova.",
     "outdated": "La tua app non è aggiornata: riavviala per unirti a questa sessione.",
-    "gone": "Questa sessione non esiste più."
+    "gone": "Questa sessione non esiste più.",
+    "share_help": "Gli studenti scansionano questo codice o aprono questo link: il loro codice è già inserito.",
+    "qr_aria": "Codice QR per unirsi alla sessione",
+    "link_aria": "Link per unirsi alla sessione",
+    "copy_link": "Copia link",
+    "link_copied": "Link copiato ✓"
   },
   "account": {
     "section": "Account",
@@ -2015,8 +2036,7 @@
     "title": "Calendario dell’Avvento storico",
     "desc": "Una casella per ogni giorno di dicembre: un evento, un anno da trovare.",
     "grid_aria": "Caselle del calendario",
-    "rule_december": "A dicembre si apre una casella al giorno. Le caselle passate restano aperte.",
-    "rule_practice": "Fuori da dicembre tutte le caselle sono aperte: allenati. Le tue risposte sono conservate per l’anno in corso.",
+    "rule_december": "Ogni casella si apre a partire dal suo giorno, a dicembre: puoi recuperare le caselle passate, mai quelle future. Apri tutte le caselle dal 1° al 25 per vincere il costume da Babbo Natale di Clio, e fino al 31 per il suo abito da festa.",
     "status": "{opened} caselle aperte · {right} indovinate",
     "day_aria": "Casella {day}",
     "day_locked": "Casella {day}, chiusa",
@@ -2036,7 +2056,14 @@
     "home_christmas": "Buon Natale!",
     "home_after": "Tra Natale e Capodanno",
     "home_open": "Casella del giorno da aprire",
-    "home_done": "✓ Casella del giorno aperta"
+    "home_done": "✓ Casella del giorno aperta",
+    "not_yet": "Il calendario dell'Avvento apre le porte il 1° dicembre!",
+    "missed": "Questa casella si apriva solo il {day} dicembre: resta chiusa.",
+    "day_closed": "Casella {day}, persa",
+    "gift_progress": "{icon} {name}: {done} / {total} caselle",
+    "gift_earned": "{icon} {name}: vinto!",
+    "gift_lost": "{icon} {name}: perso quest'anno",
+    "gift_won": "Regalo dell'Avvento: {name}! Clio lo indossa già."
   },
   "breakout": {
     "title": "Breakout dei riferimenti",
@@ -2381,5 +2408,73 @@
     "history_active_many": "Nel {year}: {n} imperi o civiltà",
     "history_active_one": "Nel {year}: un impero o una civiltà",
     "history_entity_label": "Impero o civiltà"
+  },
+  "halloween": {
+    "title": "Quiz di Halloween",
+    "desc": "Dieci domande sulla storia di Halloween, il 31 ottobre. Dieci su dieci: Clio da strega!",
+    "not_yet": "Il quiz di Halloween si apre solo il 31 ottobre!",
+    "closed": "Apre il 31 ottobre",
+    "best": "Miglior punteggio: {best} / {total}",
+    "status": "Domanda {n} / {total} · punteggio: {score}",
+    "right": "Giusto!",
+    "wrong": "Non proprio…",
+    "next": "Domanda successiva",
+    "finish": "Vedi il mio punteggio",
+    "result": "{score} / {total} risposte corrette",
+    "retry": "Servono {total} / {total} per vincere il costume da strega di Clio. Riprova quante volte vuoi!",
+    "perfect_won": "Nessun errore! Clio ha vinto il suo costume da strega e lo indossa già.",
+    "perfect_owned": "Nessun errore! Clio ha già il suo costume da strega.",
+    "gift_won": "Costume da strega vinto! Clio lo indossa già."
+  },
+  "fetes": {
+    "title": "Quiz delle feste",
+    "desc": "Un gioco per festa: si apre solo durante la festa, e si vincono costumi per Clio.",
+    "name_aprilfool": "Pesce d'aprile",
+    "name_halloween": "Halloween",
+    "name_advent": "Calendario dell'Avvento",
+    "next": "Prossima festa: {name}, tra {days} giorni",
+    "next_tomorrow": "Prossima festa: {name}, domani!",
+    "today": "Oggi: {name}!",
+    "now": "In questo momento: {name}!",
+    "name_chinesenewyear": "Capodanno cinese"
+  },
+  "aprilfool": {
+    "title": "Pesce d'aprile: vero o bufala?",
+    "desc": "Dieci sfide su scherzi, bufale e gli eventi più buffi della storia, il 1° aprile. Dieci su dieci: Clio da giullare!",
+    "not_yet": "Il gioco del pesce d'aprile si apre solo il 1° aprile!",
+    "closed": "Apre il 1° aprile",
+    "best": "Miglior punteggio: {best} / {total}",
+    "ask_pick": "Solo una di queste «guerre» è davvero accaduta. Quale?",
+    "retry": "Servono {total} / {total} per vincere il costume da giullare di Clio. Riprova quante volte vuoi: le sfide cambiano!",
+    "perfect_won": "Nessun errore! Clio ha vinto il suo costume da giullare e lo indossa già.",
+    "perfect_owned": "Nessun errore! Clio ha già il suo costume da giullare.",
+    "gift_won": "Costume da giullare vinto! Clio lo indossa già."
+  },
+  "mixed": {
+    "status": "Sfida {n} / {total} · punteggio: {score}",
+    "kind_tf": "Vero o falso?",
+    "kind_pick": "Scegli la risposta giusta",
+    "kind_order": "Toccali nell'ordine giusto",
+    "tf_true": "Vero",
+    "tf_false": "Falso",
+    "right": "Giusto!",
+    "wrong": "Non proprio…",
+    "order_done": "Ben ordinato!",
+    "order_errors": "Ordinato, ma con {errors} errore/i.",
+    "order_miss": "Non quello! Cerca il più antico degli eventi rimasti.",
+    "next": "Sfida successiva",
+    "finish": "Vedi il mio punteggio",
+    "result": "{score} / {total} sfide superate"
+  },
+  "chinesenewyear": {
+    "title": "Capodanno cinese: la sfida dei dodici animali",
+    "desc": "Dieci sfide sulla Festa di Primavera: la leggenda dei dodici animali, le tradizioni, il calendario lunare. Dal 21 gennaio al 6 marzo. Dieci su dieci: Clio con l'abito di Capodanno!",
+    "not_yet": "Il gioco del Capodanno cinese si apre solo dal 21 gennaio al 6 marzo!",
+    "closed": "Apre dal 21 gennaio al 6 marzo",
+    "best": "Miglior punteggio: {best} / {total}",
+    "retry": "Servono {total} / {total} per vincere l'abito del Capodanno cinese di Clio. Riprova quante volte vuoi: le sfide cambiano!",
+    "perfect_won": "Nessun errore! Clio ha vinto il suo abito del Capodanno cinese e lo indossa già.",
+    "perfect_owned": "Nessun errore! Clio ha già il suo abito del Capodanno cinese.",
+    "gift_won": "Abito del Capodanno cinese vinto! Clio lo indossa già."
   }
 }

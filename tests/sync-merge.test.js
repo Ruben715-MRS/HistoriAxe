@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 const {
     mergeSyncableStates, mergeValues, STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY, GEOQUIZ_KEY, mergeGeoQuiz
 } = require('../js/storage.js');
+const storageSource = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'js', 'storage.js'), 'utf8');
 
 test('série quotidienne : la plus récente gagne, le record est le meilleur des deux', () => {
     const local = { [STREAK_KEY]: { currentStreak: 3, maxStreak: 3, lastPlayedDate: '2026-10-20' } };
@@ -105,4 +106,40 @@ test('quiz des pays : les statistiques par forme prennent le maximum de chaque c
     assert.deepEqual(merged.forms.qcm, { games: 5, correct: 30, total: 50, best: 900, streak: 4 });
     assert.deepEqual(merged.forms.flag, { games: 1, correct: 2, total: 10, best: 200, streak: 1 });
     assert.deepEqual(mergeGeoQuiz(merged, a).forms, merged.forms, 'fusionner deux fois ne change rien');
+});
+
+test('Avent : la progression est synchronisée, les cases ouvertes sur deux appareils s\'additionnent', () => {
+    const { ADVENT_KEY } = require('../js/storage.js');
+    assert.match(storageSource, /const SYNC_KEYS = \[[^\]]*ADVENT_KEY/);
+    assert.match(storageSource, /removeItem\(ADVENT_KEY\)/, 'effacée par la réinitialisation');
+    const phone = { [ADVENT_KEY]: { 2026: { 1: true, 2: false, 5: true } } };
+    const tablet = { [ADVENT_KEY]: { 2026: { 2: true, 3: false }, 2025: { 24: true } } };
+    const merged = mergeSyncableStates(phone, tablet)[ADVENT_KEY];
+    assert.deepEqual(merged[2026], { 1: true, 2: true, 3: false, 5: true });
+    assert.deepEqual(merged[2025], { 24: true });
+    assert.deepEqual(mergeSyncableStates(phone, { [ADVENT_KEY]: merged })[ADVENT_KEY], merged, 'refusionner ne change rien');
+});
+
+test('Halloween : le meilleur score est synchronisé, et le plus haut des deux appareils l\'emporte', () => {
+    const { HALLOWEEN_KEY } = require('../js/storage.js');
+    assert.match(storageSource, /const SYNC_KEYS = \[[^\]]*HALLOWEEN_KEY/);
+    assert.match(storageSource, /removeItem\(HALLOWEEN_KEY\)/);
+    const merged = mergeSyncableStates({ [HALLOWEEN_KEY]: { best: 6, plays: 2 } }, { [HALLOWEEN_KEY]: { best: 9, plays: 1 } })[HALLOWEEN_KEY];
+    assert.deepEqual(merged, { best: 9, plays: 2 });
+});
+
+test('Poisson d\'avril : le meilleur score est synchronisé comme celui d\'Halloween', () => {
+    const { APRILFOOL_KEY } = require('../js/storage.js');
+    assert.match(storageSource, /const SYNC_KEYS = \[[^\]]*APRILFOOL_KEY/);
+    assert.match(storageSource, /removeItem\(APRILFOOL_KEY\)/);
+    const merged = mergeSyncableStates({ [APRILFOOL_KEY]: { best: 4, plays: 3 } }, { [APRILFOOL_KEY]: { best: 10, plays: 1 } })[APRILFOOL_KEY];
+    assert.deepEqual(merged, { best: 10, plays: 3 });
+});
+
+test('Nouvel An chinois : le meilleur score est synchronisé comme les autres jeux de fête', () => {
+    const { CHINESENEWYEAR_KEY } = require('../js/storage.js');
+    assert.match(storageSource, /const SYNC_KEYS = \[[^\]]*CHINESENEWYEAR_KEY/);
+    assert.match(storageSource, /removeItem\(CHINESENEWYEAR_KEY\)/);
+    const merged = mergeSyncableStates({ [CHINESENEWYEAR_KEY]: { best: 3, plays: 5 } }, { [CHINESENEWYEAR_KEY]: { best: 9, plays: 2 } })[CHINESENEWYEAR_KEY];
+    assert.deepEqual(merged, { best: 9, plays: 5 });
 });

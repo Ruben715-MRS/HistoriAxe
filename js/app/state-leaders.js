@@ -21,25 +21,22 @@ function toolLeadersInit() {
     leadersShowCountry('france');
 }
 
-// La liste des pays, en boutons : elle s'ouvre et se referme avec le bouton « Pays ».
+// La liste déroulante des pays : une option par pays, regroupées par continent (balises <optgroup>).
 function leadersBuildPicker() {
-    const box = document.getElementById('leaders-countries');
+    const select = document.getElementById('leaders-country');
+    let group = null;
     StateLeadersCore.countryList().forEach(c => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'leaders-country-btn';
-        btn.dataset.country = c.key;
-        btn.textContent = c.name;
-        btn.onclick = () => leadersShowCountry(c.key);
-        box.appendChild(btn);
+        if (!group || group.label !== c.continent) {
+            group = document.createElement('optgroup');
+            group.label = c.continent;
+            select.appendChild(group);
+        }
+        const option = document.createElement('option');
+        option.value = c.key;
+        option.textContent = (c.flag ? c.flag + ' ' : '') + c.name;
+        group.appendChild(option);
     });
-}
-
-function leadersTogglePicker() {
-    const box = document.getElementById('leaders-countries');
-    const btn = document.getElementById('leaders-pick');
-    const open = box.classList.toggle('hidden') === false;
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    select.onchange = () => leadersShowCountry(select.value);
 }
 
 // Le choix entre chefs d’État (par défaut) et chefs du gouvernement, pour les régimes parlementaires.
@@ -72,13 +69,7 @@ function leadersShowCountry(key) {
     document.getElementById('leaders-mode-gouv').setAttribute('aria-pressed', 'false');
     document.getElementById('leaders-mode-vice').setAttribute('aria-pressed', 'false');
     document.getElementById('leaders-mode-gouv').textContent = t('tools.' + StateLeadersCore.govModeKey(key));
-    const name = StateLeadersCore.COUNTRIES[key].name;
-    document.getElementById('leaders-pick').textContent = t('tools.leaders_country_btn', { name: name });
-    document.getElementById('leaders-countries').classList.add('hidden');
-    document.getElementById('leaders-pick').setAttribute('aria-expanded', 'false');
-    document.querySelectorAll('.leaders-country-btn').forEach(b => {
-        b.setAttribute('aria-pressed', b.dataset.country === key ? 'true' : 'false');
-    });
+    document.getElementById('leaders-country').value = key;
     leadersShowNote();
     document.getElementById('leaders-search').value = '';
     leadersRender('');
@@ -105,7 +96,7 @@ function leadersRender(query) {
         }
         const r = it.row;
         const line = document.createElement('div');
-        line.className = 'leader-row';
+        line.className = r.framed ? 'leader-row leader-framed' : 'leader-row';
         line.style.background = it.color;
         const dates = document.createElement('div');
         dates.className = 'leader-dates';
@@ -126,6 +117,13 @@ function leadersRender(query) {
         small.textContent = r.sub || r.title;
         name.appendChild(strong);
         name.appendChild(small);
+        // La troisième ligne, facultative : le nom de naissance (papes), quand il est connu.
+        if (r.civil) {
+            const civil = document.createElement('span');
+            civil.className = 'leader-civil';
+            civil.textContent = r.civil;
+            name.appendChild(civil);
+        }
         line.appendChild(dates);
         line.appendChild(name);
         list.appendChild(line);

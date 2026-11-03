@@ -177,6 +177,9 @@ dans `css/style.css` (classes `ca-*`). Costumes déjà dessinés : les cinq de l
 modernes (Léonard, fraise, Roi-Soleil, philosophe) les trois du XIXᵉ siècle (bonnet phrygien, haut-de-forme, Belle Époque) et les cinq du XXᵉ siècle et
 d'aujourd'hui (casque Adrian, années folles, combinaison spatiale, perfecto, tenue connectée) : **les 21 costumes sont
 dessinés**, de face et de profil (Clio marche sur le Chemin et vole dans Flappy Clio avec son costume).
+S'y ajoutent cinq **costumes de fête** hors Chemin, offerts par le calendrier de l'Avent, le quiz d'Halloween, le jeu du poisson d'avril et celui du Nouvel An chinois (`COSTUMES.noel` : Père Noël, bonnet à pompon, manteau
+bordé de fourrure, ceinture à boucle d'or ; `COSTUMES.fete` : fêtard, veste violette à paillettes, médaillon boule à facettes, chapeau pointu ; `COSTUMES.sorciere` : robe violette à ourlet orange, croissant de lune et étoiles, chapeau pointu à boucle d'or ; `COSTUMES.bouffon` : tunique en losanges turquoise et magenta, collerette, bonnet à trois pointes et grelots ; `COSTUMES.chinois` : veste Tang rouge à boutons « pankou » dorés et pièces brodées, col mandarin, bonnet rond rouge à bouton doré), eux aussi
+dessinés de face et de profil.
 
 Palette figée : pelage `#EE8A3C`, rayures `#C65E1C`, contour `#9C4A17`, crème `#FFF0DA`, intérieur des oreilles
 `#F7B3A6`, yeux `#5FB46A`, truffe `#E26F80`, pupilles `#17171F`.

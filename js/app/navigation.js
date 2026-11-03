@@ -58,7 +58,20 @@ function backFromThemes() {
 
 // Remonte d'un cran dans la hiérarchie de sous-catégories (ex. Terminale → Lycée),
 // ou revient aux catégories si l'on est déjà au premier niveau de sous-catégories.
+// Le chemin de la sous-catégorie ouverte depuis l'accueil quand le profil la promeut au rang de catégorie
+// (voir ViewProfile.homeEntries) ; null sinon. « Retour » depuis cette sous-catégorie va à l'accueil, pas à la
+// catégorie qui la contient.
+let subcategoryEntryPath = null;
+
 function backFromSubcategories() {
+    if (subcategoryEntryPath && selectedSubcategoryIndex
+        && selectedSubcategoryIndex.length === subcategoryEntryPath.length
+        && selectedSubcategoryIndex.every((v, i) => v === subcategoryEntryPath[i])) {
+        subcategoryEntryPath = null;
+        selectedSubcategoryIndex = [];
+        showScreen('screen-categories', 'back');
+        return;
+    }
     if (selectedSubcategoryIndex && selectedSubcategoryIndex.length > 0) {
         selectedSubcategoryIndex = selectedSubcategoryIndex.slice(0, -1);
         showScreen('screen-subcategories', 'back');
@@ -76,7 +89,10 @@ let pendingFadeSwitch = null;
 
 function showScreen(screenId, direction) {
     // Quitter l'écran d'un thème ou la navigation générale met fin aux mini-jeux sur des axes choisis : la salle entière reprend.
-    if (['screen-categories', 'screen-subcategories', 'screen-themes', 'screen-path'].includes(screenId)) arcadeScope = null;
+    if (['screen-categories', 'screen-subcategories', 'screen-themes', 'screen-path'].includes(screenId)) {
+        arcadeScope = null;
+        if (typeof arcadeFocusLeave === 'function') arcadeFocusLeave();
+    }
     if (pendingFadeSwitch) {
         clearTimeout(pendingFadeSwitch);
         pendingFadeSwitch = null;

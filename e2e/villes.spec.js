@@ -36,7 +36,7 @@ test('« Villes du monde » est une carte de « Jeux géographiques », premièr
     expect(sections[0]).toBe('Jeux géographiques');
     expect(sections).not.toContain('Villes du monde');
     const cards = await page.locator('#screen-arcade .games-section').first().locator('.arcade-card strong').allTextContents();
-    expect(cards).toEqual(['Quiz des pays', 'Villes du monde']);
+    expect(cards).toEqual(['Quiz des pays', 'Villes du monde', 'Quiz des écritures']);
     await page.locator('.arcade-card', { hasText: 'Villes du monde' }).click();
     await expect(page.locator('#cities-menu .btn')).toHaveText([
         'Capitale ou plus grande ville ?', 'Quelle ville est la plus au nord ?', 'Touchez la ville sur la carte',
