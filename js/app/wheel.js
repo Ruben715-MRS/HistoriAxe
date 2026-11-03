@@ -18,7 +18,10 @@ const WHEEL_TOKEN_R = 12;
 const WHEEL_DRAG_DEG_PER_PX = 0.6;
 const WHEEL_DRAG_THRESHOLD_PX = 6;
 
-let wheelCalendarId = 'chretien';
+let wheelCalendarId = CalendarWheel.defaultCalendarId();
+// Tant que le joueur n'a pas choisi un calendrier lui-même, la roue s'ouvre sur celui de son profil (« Judaïsme » pour « Religieux »,
+// le calendrier chrétien pour les autres) ; dès qu'il en choisit un, ce choix est gardé jusqu'à la fermeture de l'appli.
+let wheelCalendarPicked = false;
 // La famille dont la liste est ouverte (null : fermée).
 let wheelOpenKind = null;
 // Une partie par calendrier, gardée tant que l'appli reste ouverte : changer d'onglet ne fait rien perdre.
@@ -63,6 +66,7 @@ let wheelReturn = 'screen-path';
 
 function openWheel(fromScreen) {
     wheelReturn = fromScreen || 'screen-path';
+    if (!wheelCalendarPicked) wheelCalendarId = CalendarWheel.defaultCalendarId(typeof currentViewProfile === 'function' ? currentViewProfile() : undefined);
     wheelOpenKind = null;
     showScreen('screen-wheel', 'forward');
     wheelRenderAll();
@@ -76,6 +80,7 @@ function wheelBack() {
 function wheelSelectCalendar(id) {
     if (!CalendarWheel.find(id)) return;
     wheelCalendarId = id;
+    wheelCalendarPicked = true;
     wheelOpenKind = null;
     wheelSelectedId = null;
     wheelHideFeedback();
