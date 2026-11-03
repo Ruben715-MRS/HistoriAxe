@@ -473,7 +473,8 @@ function profileShortcut(key) {
         album: () => openAlbum(from),
         friends: () => openFriends(from),
         team: () => openTeam(from),
-        league: () => openLeagueModal()
+        league: () => openLeagueModal(),
+        tools: () => openTools()
     };
     if (go[key]) go[key]();
 }

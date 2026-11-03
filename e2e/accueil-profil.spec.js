@@ -79,7 +79,7 @@ test('profil « Religieux » : les outils de « Bible et tradition » puis l\'At
     const rangee1 = await page.locator('#quick-actions-1 > .quick-action').evaluateAll(els => els.map(e => e.id));
     const rangee2 = await page.locator('#quick-actions-2 > .quick-action').evaluateAll(els => els.map(e => e.id));
     expect(rangee1).toEqual(['btn-genealogy', 'btn-tool-biblical', 'btn-tool-measures', 'btn-tool-korbanot']);
-    expect(rangee2).toEqual(['btn-tool-commandments', 'btn-dictionaries', 'btn-tool-gematria', 'btn-tools']);
+    expect(rangee2).toEqual(['btn-tool-commandments', 'btn-dictionaries', 'btn-tool-gematria', 'btn-religious-games']);
     for (const id of ['#btn-daily', '#btn-discover', '#btn-arcade', '#btn-atlas', '#btn-path']) await expect(page.locator(id)).toHaveCount(0);
     await expect(page.locator('.league-btn')).toBeHidden();
 });
@@ -120,6 +120,28 @@ test('profil « Religieux » : « Généalogie » déplie « Tanakh » (généal
     await expect(page.locator('#screen-tool-transmission')).toBeVisible();
     await page.locator('#screen-tool-transmission .back-btn').click();
     await expect(page.locator('#screen-categories')).toBeVisible();
+});
+
+test('profil « Religieux » : « Réviser » ouvre la Salle de jeux réduite à « Jeux religieux », avec la roue des fêtes en tête ; « Retour » rétablit la salle', async ({ page }) => {
+    await choisirProfil(page, 'religieux');
+    await expect(page.locator('#btn-religious-games')).toContainText('Réviser');
+    await page.locator('#btn-religious-games').click();
+    await expect(page.locator('#screen-arcade')).toBeVisible();
+    // Seule la section « Jeux religieux » est visible, la roue en premier : quatre jeux.
+    const sections = await page.locator('#screen-arcade .games-section:visible h3').allInnerTexts();
+    expect(sections).toEqual(['Jeux religieux']);
+    const jeux = await page.locator('#screen-arcade .games-section:visible .arcade-card strong').allInnerTexts();
+    expect(jeux).toEqual(['La roue des fêtes', 'Mots hébreux essentiels', 'Mots de la Guémara', 'Maîtres et élèves']);
+    await expect(page.locator('#screen-arcade .arcade-card:visible')).toHaveCount(4);
+    // Une roue ouverte depuis ici revient en tête à la sortie.
+    await page.locator('#screen-arcade .arcade-card', { hasText: 'La roue des fêtes' }).click();
+    await expect(page.locator('#screen-wheel')).toBeVisible();
+    await page.locator('#screen-wheel .back-btn').click();
+    await expect(page.locator('#screen-arcade')).toBeVisible();
+    // « Retour » ramène à l'accueil, et la roue reprend sa place dans « Mini-jeux ».
+    await page.locator('#screen-arcade .back-btn').click();
+    await expect(page.locator('#screen-categories')).toBeVisible();
+    expect(await page.evaluate(() => document.querySelector('#screen-arcade .arcade-card[onclick="openWheel(\'screen-arcade\')"]').closest('.games-section').getAttribute('aria-labelledby'))).toBe('games-h-mini');
 });
 
 test('profil « Religieux » : un seul volet ouvert à la fois, entre « Généalogie » et « Dictionnaires »', async ({ page }) => {
@@ -182,7 +204,10 @@ test('profil « Religieux » : « Religions et croyances » s\'ouvre sur ses sou
 
 test('profil « Religieux » : l\'Atelier n\'a plus « Bible et tradition » mais garde « Jeux et exploration » en dernier', async ({ page }) => {
     await choisirProfil(page, 'religieux');
-    await page.locator('#btn-tools').click();
+    // L'Atelier n'est plus sur l'accueil : il reste dans « Profil et Trophées ».
+    await expect(page.locator('#btn-tools')).toHaveCount(0);
+    await page.locator('.profile-btn').click();
+    await page.locator('#profile-shortcuts button', { hasText: 'Atelier' }).click();
     const titres = await page.locator('#screen-tools .tools-group:visible .modes-group-title').allInnerTexts();
     expect(titres.join('|')).not.toContain('BIBLE');
     expect(titres[titres.length - 1].toLowerCase()).toBe('jeux et exploration');
@@ -192,7 +217,7 @@ test('profil « Religieux » : Favoris, Réviser et Reprendre sont dans « Profi
     await choisirProfil(page, 'religieux');
     await page.locator('.profile-btn').click();
     await expect(page.locator('#profile-shortcuts')).toBeVisible();
-    await expect(page.locator('#profile-shortcuts button:visible')).toHaveCount(9);
+    await expect(page.locator('#profile-shortcuts button:visible')).toHaveCount(10);
     await page.locator('#profile-shortcuts button', { hasText: 'Réviser' }).click();
     await expect(page.locator('#screen-revision-hub')).toBeVisible();
 });

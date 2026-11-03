@@ -116,6 +116,8 @@ function initCategories() {
         revision: quickAction('btn-reviser', '🧠', `${quickLabel('categories.special_revision', 'Réviser')} (${weakCount})`),
         arcade: quickAction('btn-arcade', '🕹️', quickLabel('arcade.title', 'Salle de jeux')),
         tools: quickAction('btn-tools', '🛠️', quickLabel('tools.title', 'Atelier')),
+        // « Réviser » du profil Religieux : pas les révisions, mais la Salle de jeux réduite à « Jeux religieux » (voir openReligiousGames).
+        religiousGames: quickAction('btn-religious-games', '🧠', quickLabel('categories.special_revision', 'Réviser')),
         atlas: quickAction('btn-atlas', '🗺️', quickLabel('categories.special_atlas', 'Atlas')),
         // Un seul bouton pour les deux dictionnaires : il déplie « Hébreu » et « Araméen » sous la grille (comme « Défis » et « Hasard »).
         dictionaries: quickAction('btn-dictionaries', '📖', quickLabel('viewprofile.qa_dictionaries', 'Dictionnaires'),
@@ -293,6 +295,8 @@ function initCategories() {
         gridSection.querySelector('#btn-dictionary-hebrew').onclick = () => openTool('lexicon', 'screen-categories');
         gridSection.querySelector('#btn-dictionary-aramaic').onclick = () => openTool('gemara', 'screen-categories');
     }
+    const btnReligious = gridSection.querySelector('#btn-religious-games');
+    if (btnReligious) btnReligious.onclick = () => openReligiousGames('screen-categories');
     const btnRev = gridSection.querySelector('#btn-reviser');
     if (btnRev) btnRev.onclick = () => showScreen('screen-revision-hub');
 

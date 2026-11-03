@@ -29,7 +29,7 @@
     // js/app/tools.js), puis l'Atelier lui-même en dernier. « dictionaries » n'est pas un outil : c'est un bouton qui déplie
     // le choix entre les deux dictionnaires, hébreu (outil `lexicon`) et araméen (outil `gemara`), comme « Défis » (voir js/app/categories.js).
     const RELIGIEUX_ROW_1 = ['genealogy', 'biblical', 'measures', 'korbanot'];
-    const RELIGIEUX_ROW_2 = ['commandments', 'dictionaries', 'gematria', 'tools'];
+    const RELIGIEUX_ROW_2 = ['commandments', 'dictionaries', 'gematria', 'religiousGames'];
 
     const LAYOUTS = {
         // Accueil complet, tel qu'il était : aucun élément masqué. C'est aussi le profil des joueurs existants.
@@ -69,7 +69,7 @@
             pathCard: false,
             league: false,
             greeting: false,
-            moreInProfile: ['favoris', 'revision', 'resume', 'path', 'shop', 'album', 'friends', 'team', 'league'],
+            moreInProfile: ['favoris', 'revision', 'resume', 'path', 'shop', 'album', 'friends', 'team', 'league', 'tools'],
             atelierHidden: ['bible']
         },
         // Programmes scolaires : même accueil que « Culture générale », avec les programmes en tête des catégories.
