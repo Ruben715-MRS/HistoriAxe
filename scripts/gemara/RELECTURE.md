@@ -12,7 +12,7 @@ Les remarques ont été écrites de mémoire, sans édition du Talmud sous les y
 
 Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à supprimer ». Je modifie alors les fichiers de données et je republie.
 
-**Total : 340 remarques en A, 217 en B, 740 en C**, plus 6 lignes sans remarque.
+**Total : 351 remarques en A, 283 en B, 753 en C**, plus 6 lignes sans remarque.
 
 ## Vue d'ensemble
 
@@ -43,6 +43,7 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | Moed Katan | 13 | 7 | 3 | 0 |
 | Yevamot | 12 | 7 | 2 | 0 |
 | Avoda Zara (idolâtrie, rapports avec les nations) | 17 | 14 | 5 | 0 |
+| Kodachim (sacrifices, abattage, Temple) | 11 | 66 | 13 | 0 |
 | Zeraïm (agriculture, dîmes, Terre d'Israël) | 1 | 32 | 46 | 0 |
 | Sages (biographies) | 62 | 4 | 2 | 0 |
 | Abréviations | 9 | 4 | 28 | 6 |
@@ -1418,6 +1419,101 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | C | עוֹבֵד כּוֹכָבִים | adorateur des astres (l’idolâtre) | Celui qui pratique l’idolâtrie ; dans les éditions imprimées, la censure a souvent remplacé par cette expression des termes plus directs. |  |
 | C | יֵין נֶסֶךְ | vin de libation (pour une idole) | Le vin qu’on verse en libation à une idole est interdit même à en tirer profit. |  |
 | C | מַרְאִית הָעַיִן | apparence (faire croire à une faute) | On évite un acte permis qui ferait croire à un acte interdit. |  |
+
+## Kodachim (sacrifices, abattage, Temple)
+
+| Prio | Mot | Traduction | Remarque | Renvois à vérifier |
+|---|---|---|---|---|
+| A | שְׁלֹשִׁים וְשֵׁשׁ כְּרֵיתוֹת | trente-six retranchements | La première Michna de Kritout énumère les trente-six fautes qui valent le karet (Kritout 1:1). | Kritout 1:1 |
+| A | חוּץ לִזְמַנּוֹ | hors de son temps | L’intention de manger ou de brûler le sacrifice hors du délai (Zevaḥim 2:2-3). | Zevaḥim 2:2-3 |
+| A | חוּץ לִמְקוֹמוֹ | hors de son lieu | L’intention de manger ou de brûler le sacrifice hors du lieu permis (Zevaḥim 2:2-3). | Zevaḥim 2:2-3 |
+| A | שֶׁלֹּא לִשְׁמָהּ | non pour son propre nom (pour un autre sacrifice) | Un sacrifice offert sous le nom d’un autre : la Michna dit qu’il est valide, mais ne compte pas pour le propriétaire (Zevaḥim 1:1). | Zevaḥim 1:1 |
+| A | צָפוֹן | le nord | Là où l’on égorge les sacrifices les plus saints (Lévitique 1:11 ; Zevaḥim 5:1). | Zevaḥim 5:1, Lévitique 1:11 |
+| A | לִשְׁכַּת הַגָּזִית | chambre de pierre taillée | Là où siégeait le grand tribunal (Middot 5:4). | Middot 5:4 |
+| A | שְׁהִיָּיה | pause (pendant l’abattage) | Un arrêt qui rend l’abattage invalide (Houlin 1:2). | Houlin 1:2 |
+| A | דְּרָסָה | pression (du couteau) | Appuyer le couteau au lieu de le faire glisser invalide l’abattage (Houlin 1:2). | Houlin 1:2 |
+| A | חֲלָדָה | dissimulation (du couteau) | Cacher le couteau sous un objet ou dans la peau pendant l’abattage l’invalide (Houlin 1:2). | Houlin 1:2 |
+| A | הַגְרָמָה | coupure au mauvais endroit | Égorger hors de la zone permise l’invalide (Houlin 1:2). | Houlin 1:2 |
+| A | עִקּוּר | arrachement (du gosier) | Arracher le gosier au lieu de l’égorger l’invalide (Houlin 1:2). | Houlin 1:2 |
+| B | עֲרָכִין | Arakhin (« évaluations ») | Les promesses d’une valeur pour le Temple (Lévitique 27) : évaluer une personne, un champ, une maison, un bien consacré. | Lévitique 27 |
+| B | תְּמוּרָה | substitution (d’un animal consacré) | Celui qui remplace un animal consacré par un autre : les deux deviennent sacrés (Lévitique 27:10) ; c’est aussi le nom d’un traité. | Lévitique 27:10 |
+| B | הוּא וּתְמוּרָתוֹ | lui et sa substitution | Les deux animaux sont consacrés (Lévitique 27:10). | Lévitique 27:10 |
+| B | עוֹלֶה וְיוֹרֵד | sacrifice « qui monte et qui descend » | Un sacrifice dont la valeur dépend des moyens de l’offrant : une brebis, deux oiseaux, ou de la farine (Lévitique 5:7-11). | Lévitique 5:7-11 |
+| B | אָשָׁם תָּלוּי | sacrifice de culpabilité en suspens | Celui qui doute d’avoir commis une faute passible de karet l’apporte (Lévitique 5:17-19). | Lévitique 5:17-19 |
+| B | מְעִילָה | détournement (d’un bien consacré) | Utiliser pour soi ce qui appartient au Temple (Lévitique 5:15) ; c’est aussi le nom d’un traité. | Lévitique 5:15 |
+| B | אָשָׁם מְעִילוֹת | sacrifice pour détournement de biens consacrés | Le sacrifice de réparation, avec ajout d’un cinquième (Lévitique 5:15-16). | Lévitique 5:15-16 |
+| B | קָרְבַּן תָּמִיד | sacrifice perpétuel (du matin et du soir) | Deux agneaux offerts chaque jour, matin et soir (Nombres 28:3-4) ; c’est aussi le nom d’un traité qui décrit le service quotidien du Temple. | Nombres 28:3-4 |
+| B | תּוֹרִים וּבְנֵי יוֹנָה | tourterelles et jeunes pigeons | Les oiseaux des offrandes de ceux qui n’ont pas les moyens d’un animal (Lévitique 1:14 ; 5:7). | Lévitique 1:14 |
+| B | קָדְשֵׁי קָדָשִׁים | le plus saint (sacrifices de rang supérieur) | Sacrifices dont la chair se mange seulement dans le Temple et par les prêtres (Lévitique 6:18). | Lévitique 6:18 |
+| B | עוֹלָה | holocauste | Le sacrifice entièrement brûlé sur l’autel (Lévitique 1). | Lévitique 1 |
+| B | אָשָׁם | sacrifice de culpabilité | Sacrifice qui répare certaines fautes (Lévitique 5:14-26 ; 7:1-7). | Lévitique 5:14-26 |
+| B | שְׁלָמִים | sacrifice de paix | Sacrifice dont l’offrant mange une part (Lévitique 3 ; 7:11-21). | Lévitique 3 |
+| B | קָרְבַּן מִנְחָה | offrande de farine | Une offrande de farine fine, d’huile et d’encens (Lévitique 2). | Lévitique 2 |
+| B | פִּגּוּל | sacrifice invalidé (par l’intention de le manger hors du temps) | Le sacrifice dont l’officiant a eu l’intention de manger hors de son temps (Lévitique 7:18 ; Zevaḥim, chapitre 2). | Lévitique 7:18, chapitre 2 |
+| B | נוֹתָר | reste (de sacrifice, après le délai) | La part qu’on a laissée au-delà du délai : elle est brûlée (Lévitique 7:17). | Lévitique 7:17 |
+| B | סְמִיכָה | appui des mains (sur l’animal) | Le propriétaire appuie les mains sur la tête de l’animal (Lévitique 1:4). | Lévitique 1:4 |
+| B | תְּנוּפָה | geste de balancement (de l’offrande) | L’offrande est balancée devant Dieu (Lévitique 7:30). | Lévitique 7:30 |
+| B | הַגָּשָׁה | approche (de l’offrande à l’autel) | La farine est apportée à l’autel (Lévitique 2:8). | Lévitique 2:8 |
+| B | מְלִיקָה | nipper (le cou d’un oiseau) | Le prêtre coupe le cou de l’oiseau avec l’ongle (Lévitique 1:15). | Lévitique 1:15 |
+| B | הַקְטָרָה | fait de brûler (sur l’autel) | Brûler sur l’autel la part qui lui revient (Lévitique 1:9). | Lévitique 1:9 |
+| B | אֵימוּרִין | parties brûlées sur l’autel (graisses) | Les graisses et organes de l’animal que l’on brûle (Lévitique 3:3-5). | Lévitique 3:3-5 |
+| B | תְּרוּמַת הַדֶּשֶׁן | prélèvement des cendres | Chaque matin, le prêtre retire un peu de cendres de l’autel (Lévitique 6:3). | Lévitique 6:3 |
+| B | מַעֲרָכָה | bûcher (de l’autel) | Le tas de bois de l’autel (Lévitique 1:7). | Lévitique 1:7 |
+| B | מוּם | défaut (qui écarte un animal ou un prêtre) | Un défaut physique rend l’animal impropre au Temple (Lévitique 22:20-25) et le prêtre impropre au service (Lévitique 21:17-23). | Lévitique 22:20-25, Lévitique 21:17-23 |
+| B | תָּמִים | sans défaut | L’animal sans défaut exigé pour le sacrifice (Lévitique 22:21). | Lévitique 22:21 |
+| B | קֹמֶץ | poignée (de farine) | Le prêtre prend une poignée de farine de l’offrande et la brûle (Lévitique 2:2). | Lévitique 2:2 |
+| B | קְמִיצָה | le fait de prendre la poignée | Le geste qui prélève le קֹמֶץ ; c’est la part qui se consacre à l’autel (Menaḥot, chapitre 1). | chapitre 1 |
+| B | לְבוֹנָה | encens (oliban) | Résine parfumée qui accompagne l’offrande de farine (Lévitique 2:1-2). | Lévitique 2:1-2 |
+| B | סֹלֶת | fleur de farine | La farine fine de l’offrande (Lévitique 2:1). | Lévitique 2:1 |
+| B | מַחֲבַת | poêle plate | Où l’on prépare une offrande de farine (Lévitique 6:14). | Lévitique 6:14 |
+| B | מַרְחֶשֶׁת | casserole profonde | Où l’on prépare une autre offrande de farine (Lévitique 2:7). | Lévitique 2:7 |
+| B | נְסָכִים | libations (de vin, d’huile et de farine) | Les libations qui accompagnent les sacrifices (Nombres 15:5 ; Menaḥot, chapitre 9). | Nombres 15:5, chapitre 9 |
+| B | לֶחֶם הַפָּנִים | pain de proposition | Douze pains placés chaque chabbat sur la table du Temple (Lévitique 24:5-9 ; Menaḥot, chapitre 11). | Lévitique 24:5-9, chapitre 11 |
+| B | שֻׁלְחַן הַפָּנִים | table du pain de proposition | La table d’or où l’on dispose le pain (Exode 25:23-30). | Exode 25:23-30 |
+| B | מְנוֹרָה | chandelier (de sept branches) | Le chandelier d’or du Temple (Exode 25:31-40). | Exode 25:31-40 |
+| B | הֲטָבַת הַנֵּרוֹת | entretien des lampes | Chaque matin, le prêtre nettoie et remet de l’huile dans les lampes (Exode 30:7-8 ; Tamid, chapitre 3). | Exode 30:7-8, chapitre 3 |
+| B | מִזְבַּח הַזָּהָב | autel d’or (de l’encens) | L’autel où l’on brûle l’encens (Exode 30:1-10). | Exode 30:1-10 |
+| B | כִּיּוֹר | bassin (pour se laver les mains et les pieds) | Le bassin d’airain où les prêtres se purifient (Exode 30:18-21). | Exode 30:18-21 |
+| B | פַּיִס | tirage au sort (des services du Temple) | On tirait au sort les prêtres chargés des services du jour (Yoma, chapitre 2 ; Tamid, chapitre 1). | chapitre 2, chapitre 1 |
+| B | הַר הַבַּיִת | le mont du Temple | L’esplanade, large de cinq cents coudées sur cinq cents (Middot, chapitre 2). | chapitre 2 |
+| B | אוּלָם | vestibule (du Temple) | La partie qui précède la salle principale (Middot, chapitre 3). | chapitre 3 |
+| B | לִשְׁכָּה | chambre (du Temple) | Une des salles qui entourent le Temple (Middot, chapitres 1 et 2). | chapitres 1 et 2 |
+| B | עֶזְרַת נָשִׁים | parvis des femmes | La cour où se rassemblaient les femmes (Middot, chapitre 2). | chapitre 2 |
+| B | שַׁעַר נִיקָנוֹר | porte de Nicanor | Une des portes du Temple, entre le parvis des femmes et celui d’Israël (Middot, chapitre 1). | chapitre 1 |
+| B | בֶּדֶק הַבַּיִת | réparation du Temple | Les biens consacrés pour entretenir le Temple (2 Rois 12:6). | Rois 12:6 |
+| B | עֲרָכִים | évaluations (valeurs fixées pour le Temple) | Les valeurs que la Torah fixe selon l’âge et le sexe de la personne promise (Lévitique 27:2-8). | Lévitique 27:2-8 |
+| B | חֲרָמִים | biens voués (au Temple) | Les biens qu’on consacre sans retour (Lévitique 27:28). | Lévitique 27:28 |
+| B | שְׂדֵה אֲחֻזָּה | champ de propriété (héritage) | Un champ hérité, qu’on peut consacrer (Lévitique 27:16). | Lévitique 27:16 |
+| B | בַּיִת בְּעִיר חוֹמָה | maison d’une ville fortifiée | Le droit de rachat de la maison ne dure qu’une année (Lévitique 25:29-30 ; Arakhin, chapitre 9). | Lévitique 25:29-30, chapitre 9 |
+| B | בְּכוֹר בְּהֵמָה | premier-né d’un animal | Le premier-né d’un animal pur est consacré (Exode 13:2 ; Deutéronome 15:19-22). | Exode 13:2, Deutéronome 15:19-22 |
+| B | פֶּטֶר רֶחֶם | premier fruit du ventre | Le premier-né de la mère (Exode 13:12). | Exode 13:12 |
+| B | פֶּטֶר חֲמוֹר | premier-né de l’ânesse | On le rachète par un agneau, ou on lui brise la nuque (Exode 13:13). | Exode 13:13 |
+| B | עֲרִיפָה | nuque brisée (du premier-né de l’âne) | Si le propriétaire ne le rachète pas (Exode 13:13). | Exode 13:13 |
+| B | פִּדְיוֹן הַבֵּן | rachat du fils aîné | Le père rachète son premier-né, au prix de cinq sicles, auprès d’un prêtre (Nombres 18:15-16). | Nombres 18:15-16 |
+| B | קָנֶה וָוֶשֶׁט | trachée et œsophage | Les deux conduits qu’on tranche pour l’abattage (Houlin, chapitre 1). | chapitre 1 |
+| B | טְרֵפָה | animal fatalement atteint | L’animal dont une blessure ou une maladie le condamne : sa chair est interdite (Exode 22:30). | Exode 22:30 |
+| B | נְבֵלָה | bête morte non abattue | La chair d’un animal mort sans abattage, interdite à la consommation (Deutéronome 14:21). | Deutéronome 14:21 |
+| B | בָּשָׂר בְּחָלָב | viande avec du lait | « Tu ne feras pas cuire le chevreau dans le lait de sa mère » (Exode 23:19 ; 34:26 ; Deutéronome 14:21) ; la Guémara en tire l’interdit de mêler viande et lait (Houlin, chapitre 8). | Exode 23:19, Deutéronome 14:21, chapitre 8 |
+| B | גִּיד הַנָּשֶׁה | nerf sciatique | On ne le mange pas (Genèse 32:33 ; Houlin, chapitre 7). | Genèse 32:33, chapitre 7 |
+| B | חֵלֶב | graisse (interdite) | La graisse de certains animaux est interdite à manger (Lévitique 7:23). | Lévitique 7:23 |
+| B | כִּסּוּי הַדָּם | couverture du sang | On recouvre de terre le sang d’une bête sauvage ou d’un oiseau qu’on a égorgé (Lévitique 17:13 ; Houlin, chapitre 6). | Lévitique 17:13, chapitre 6 |
+| B | שִׁלּוּחַ הַקֵּן | renvoi de la mère (de l’oiseau) | On chasse la mère avant de prendre les petits (Deutéronome 22:6-7 ; Houlin, chapitre 12). | Deutéronome 22:6-7, chapitre 12 |
+| B | אוֹתוֹ וְאֶת בְּנוֹ | elle et son petit | On n’égorge pas la bête et son petit le même jour (Lévitique 22:28 ; Houlin, chapitre 5). | Lévitique 22:28, chapitre 5 |
+| B | זְרוֹעַ לְחָיַיִם וְקֵיבָה | épaule, mâchoires et estomac | Les parts de chaque bête abattue qui reviennent au prêtre (Deutéronome 18:3 ; Houlin, chapitre 10). | Deutéronome 18:3, chapitre 10 |
+| B | רֵאשִׁית הַגֵּז | première tonte | La première laine, qu’on donne au prêtre (Deutéronome 18:4 ; Houlin, chapitre 11). | Deutéronome 18:4, chapitre 11 |
+| C | קָדָשִׁים | Kodachim (« choses saintes ») | Le cinquième ordre de la Michna : les sacrifices, les offrandes, l’abattage des animaux, les premiers-nés, les évaluations consacrées et la description du Temple. Le Talmud de Babylone commente huit de ses traités ; Middot et Kinnim n’ont pas de Guémara, et Tamid n’en a qu’une partie. |  |
+| C | זְבָחִים | Zevaḥim (« sacrifices ») | Le premier traité de l’ordre : les sacrifices d’animaux, leur offrande, ce qui les rend valides ou invalides. |  |
+| C | מְנָחוֹת | Menaḥot (« offrandes végétales ») | Les offrandes de farine, d’huile et de vin, le pain de proposition ; le traité traite aussi des tefilin et des tsitsit. |  |
+| C | חוּלִּין | Houlin (« choses profanes ») | Les animaux mangés hors du Temple : l’abattage rituel, les interdits de nourriture, la viande et le lait. |  |
+| C | בְּכוֹרוֹת | Bekhorot (« premiers-nés ») | Les premiers-nés des animaux et des hommes, leur rachat ; ce traité parle aussi de la dîme du bétail et des défauts qui écartent un prêtre. |  |
+| C | כְּרִיתוֹת | Kritout (« retranchements ») | Les fautes qui valent le retranchement du peuple (karet) et les sacrifices qui les réparent ; la Michna ouvre par la liste des trente-six cas. |  |
+| C | מִדּוֹת | Middot (« mesures ») | Les dimensions et l’ordonnance du Temple ; un traité sans Guémara. |  |
+| C | קִנִּים | Kinnim (« nids ») | Les offrandes d’oiseaux, tourterelles et jeunes pigeons, et leurs mélanges ; un traité sans Guémara. |  |
+| C | קָדָשִׁים קַלִּים | sacrifices de rang moindre | Sacrifices dont la chair peut se manger dans toute Jérusalem. |  |
+| C | זֶבַח | sacrifice (d’un animal) | Le mot général pour un sacrifice qu’on égorge. |  |
+| C | שְׁחִיטָה | abattage (rituel) | Égorger l’animal avec un couteau sans défaut ; c’est le premier service du sacrifice et la condition pour manger de la viande. |  |
+| C | קַבָּלָה | recueil du sang | Le prêtre recueille le sang de l’animal dans un vase ; deuxième des quatre services du sang (Zevaḥim). |  |
+| C | הוֹלָכָה | transport du sang | Le prêtre porte le sang jusqu’à l’autel ; troisième des quatre services du sang (Zevaḥim). |  |
 
 ## Zeraïm (agriculture, dîmes, Terre d'Israël)
 

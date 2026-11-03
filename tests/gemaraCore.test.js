@@ -430,7 +430,7 @@ test('les catégories se rangent en trois groupes : par fonction, par traité et
     G.TREATISE_CATEGORIES.forEach(c => assert.ok(G.CATEGORIES.includes(c), c + ' est une catégorie'));
     G.TREATISE_CATEGORIES.forEach(c => assert.ok(!G.FUNCTION_CATEGORIES.includes(c), c + ' n\'est pas aussi « par fonction »'));
     G.THEME_CATEGORIES.forEach(c => assert.ok(G.CATEGORIES.includes(c) && !G.FUNCTION_CATEGORIES.includes(c) && !G.TREATISE_CATEGORIES.includes(c), c + ' : un thème, ni fonction ni traité'));
-    assert.deepEqual(G.THEME_CATEGORIES, ['zeraim'], 'le thème de l\'agriculture et de la Terre d\'Israël');
+    assert.deepEqual(G.THEME_CATEGORIES, ['zeraim', 'kodachim'], 'les thèmes : l\'agriculture et la Terre d\'Israël, les sacrifices et le Temple');
     assert.deepEqual(G.FUNCTION_CATEGORIES.concat(G.TREATISE_CATEGORIES, G.THEME_CATEGORIES).sort(), G.CATEGORIES.slice().sort(), 'à eux trois, toutes les catégories');
     // Les catégories qui servent partout restent « par fonction » ; chaque traité a la sienne.
     ['question', 'reponse', 'connecteur', 'source', 'raisonnement', 'droit', 'verbe', 'monde', 'quotidien'].forEach(c => assert.ok(G.FUNCTION_CATEGORIES.includes(c), c));
