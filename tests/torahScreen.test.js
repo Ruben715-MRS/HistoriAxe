@@ -85,7 +85,7 @@ test('profil Religieux : « Textes » déplie « Torah » et « Textes saints »
     assert.ok(cat.includes("openTool('torahReader', 'screen-categories')"));
     assert.ok(cat.includes("openTool('commandments', 'screen-categories')"));
     const fr = JSON.parse(read('ui/fr.json')).categories;
-    assert.equal(fr.texts_torah, 'Torah');
+    assert.equal(fr.texts_torah, 'Tikkoun Korim');
     assert.equal(fr.texts_saints, 'Textes saints');
 });
 
