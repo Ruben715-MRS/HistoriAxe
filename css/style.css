@@ -15623,7 +15623,7 @@ body[data-view-profile="religieux"] .league-btn {
 .torah-reader-retry { margin: 8px 16px; }
 
 /* Le corps : une page de la source après l'autre, comme tikkun.io (.tikkun-book) */
-.tk-book { flex: 1; min-height: 0; padding-top: 1em; padding-bottom: 5em; font-size: 1.5em; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; font-family: var(--torah-font); color: var(--tk-ink); }
+.tk-book { flex: 1; min-height: 0; padding-top: 1em; padding-bottom: 5em; font-size: 1.5em; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; font-family: var(--torah-font); color: var(--tk-ink); direction: rtl; }  /* l'hébreu se lit de droite à gauche */
 .tk-book table { border-spacing: 2px; }
 .tk-page { display: flex; justify-content: center; font-family: var(--torah-font); color: var(--tk-ink); }
 .tk-page:not(:first-child) { padding-top: 5em; }
@@ -15665,7 +15665,7 @@ body[data-view-profile="religieux"] .league-btn {
 .torah-picker-head h2 { margin: 0; font-size: 20px; }
 .torah-picker-close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--text-dark); font-size: 24px; cursor: pointer; }
 .torah-picker-search { width: 100%; margin: 12px 0 16px; }
-.torah-picker-table { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 4px; }
+.torah-picker-table { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 4px; direction: rtl; }  /* Bereshit à droite, Devarim à gauche */
 .torah-picker-col { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
 .torah-picker-col h4 { margin: 0 0 6px; font-family: var(--torah-font); font-size: 16px; font-weight: 700; color: var(--text-dark); }
 .torah-picker-item { width: 100%; padding: 6px 2px; border: 0; background: none; color: var(--text-dark); font-family: var(--torah-font); font-size: 15px; text-align: center; cursor: pointer; border-radius: 8px; }
