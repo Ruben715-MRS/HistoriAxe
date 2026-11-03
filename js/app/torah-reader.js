@@ -13,8 +13,8 @@ let torahReaderBlocks = null;
 let torahReaderRanges = null;   // paraschiyot : [{ index, start, end }]
 let torahReaderData = null;     // { books, parashot } de data/torah/parashot.json
 let torahReaderPages = null;    // pages de la source : [{ start, end }]
-let torahReaderNextPage = 0;    // prochaine page à ajouter au défilement
-let torahReaderObserver = null;
+let torahReaderFirst = 0;       // première page rendue
+let torahReaderNext = 0;        // page suivante à ajouter en bas
 let torahReaderParashotPromise = null;
 let torahReaderScrollBound = false;
 let torahReaderTitleFrame = 0;
@@ -96,31 +96,22 @@ function torahReaderShiftKey(event) {
 
 // --- Rendu des pages ----------------------------------------------------------------------------
 
-// Vide le lecteur et commence à la page qui contient la première ligne de la paracha `k`.
+// Vide le lecteur et commence à la page qui contient la première ligne de la paracha `k`. Une page avant et les suivantes
+// se chargent au défilement (torahReaderLoadAround) : on peut donc remonter comme descendre.
 function torahReaderGo(k) {
     const body = torahReaderBody();
     toolClear(body);
-    if (torahReaderObserver) torahReaderObserver.disconnect();
-    torahReaderObserver = null;
     const startBlock = torahReaderRanges[k].start;
     const page = torahReaderPageOf(startBlock);
-    torahReaderNextPage = page;
-    const sentinel = document.createElement('div');
-    sentinel.id = 'torah-reader-sentinel';
-    body.appendChild(sentinel);
-    if (typeof IntersectionObserver === 'function') {
-        torahReaderObserver = new IntersectionObserver(entries => {
-            if (entries.some(e => e.isIntersecting)) torahReaderAppendPage();
-        }, { root: body, rootMargin: '1200px 0px' });
-        torahReaderObserver.observe(sentinel);
-        torahReaderAppendPage();
-    } else {
-        while (torahReaderNextPage < torahReaderPages.length) torahReaderAppendPage();
-    }
-    // Place la première ligne de la paracha au milieu de l'écran, comme tikkun.io.
+    torahReaderFirst = page;
+    torahReaderNext = page;
+    torahReaderAppendPage();
+    torahReaderLoadAround();
     const row = body.querySelector('tr[data-block="' + startBlock + '"]');
     if (row) row.scrollIntoView({ block: 'center' });
     else body.scrollTop = 0;
+    // Le titre affiche la paracha choisie tout de suite ; le défilement le mettra ensuite à jour.
+    toolEl('torah-reader-he').textContent = torahReaderData.parashot[k].he;
     torahReaderScheduleTitle();
 }
 
@@ -131,12 +122,31 @@ function torahReaderPageOf(block) {
     return 0;
 }
 
-// Ajoute la page suivante avant le repère de fin.
+// Ajoute la page suivante, en bas.
 function torahReaderAppendPage() {
-    if (torahReaderNextPage >= torahReaderPages.length) return;
-    const page = torahReaderPages[torahReaderNextPage];
-    torahReaderBody().insertBefore(torahReaderPageNode(page, torahReaderNextPage), document.getElementById('torah-reader-sentinel'));
-    torahReaderNextPage += 1;
+    if (torahReaderNext >= torahReaderPages.length) return false;
+    torahReaderBody().appendChild(torahReaderPageNode(torahReaderPages[torahReaderNext], torahReaderNext));
+    torahReaderNext += 1;
+    return true;
+}
+
+// Ajoute la page précédente, en haut, en gardant la même ligne sous les yeux.
+function torahReaderPrependPage() {
+    if (torahReaderFirst <= 0) return false;
+    const body = torahReaderBody();
+    const heightBefore = body.scrollHeight;
+    torahReaderFirst -= 1;
+    body.insertBefore(torahReaderPageNode(torahReaderPages[torahReaderFirst], torahReaderFirst), body.firstChild);
+    body.scrollTop += body.scrollHeight - heightBefore;
+    return true;
+}
+
+// Charge les pages nécessaires autour de la position actuelle : en haut près du début, en bas près de la fin.
+const TORAH_READER_MARGIN = 1200;
+function torahReaderLoadAround() {
+    const body = torahReaderBody();
+    while (body.scrollTop < TORAH_READER_MARGIN && torahReaderPrependPage()) { /* on remonte */ }
+    while (body.scrollHeight - body.scrollTop - body.clientHeight < TORAH_READER_MARGIN && torahReaderAppendPage()) { /* on descend */ }
 }
 
 // Étiquettes d'aliyot par bloc, calculées une fois par paracha (torahCore.aliyahLabels).
@@ -229,23 +239,33 @@ function torahReaderFragment(text, setuma, annotated) {
     return span;
 }
 
-// --- Titre : le livre et la paracha visibles ------------------------------------------------------
+// --- Titre : le nom de la paracha au centre de l'écran ----------------------------------------
 
 function torahReaderScheduleTitle() {
     cancelAnimationFrame(torahReaderTitleFrame);
-    torahReaderTitleFrame = requestAnimationFrame(torahReaderUpdateTitle);
+    torahReaderTitleFrame = requestAnimationFrame(() => {
+        torahReaderLoadAround();
+        torahReaderUpdateTitle();
+    });
 }
 
+// La dernière ligne qui commence au-dessus du centre donne la paracha. Sans ligne trouvée, le titre ne change pas.
 function torahReaderUpdateTitle() {
-    const body = torahReaderBody();
     if (!torahReaderRanges) return;
+    const body = torahReaderBody();
     const rect = body.getBoundingClientRect();
-    const probe = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);  // le centre, comme tikkun.io
-    const row = probe && probe.closest ? probe.closest('.tk-row') : null;
-    const block = row ? Number(row.dataset.block) : (torahReaderRanges[0].start);
-    const k = torahReaderParashaOf(block);
-    const p = torahReaderData.parashot[k];
-    toolEl('torah-reader-he').textContent = torahReaderData.books[p.book - 1] + ' – ' + p.he;
+    const centre = rect.top + rect.height / 2;
+    let found = null;
+    outer: for (const page of body.querySelectorAll('.tk-page')) {
+        if (page.getBoundingClientRect().bottom < rect.top) continue;
+        for (const row of page.querySelectorAll('.tk-row')) {
+            if (row.getBoundingClientRect().top > centre) break outer;
+            found = Number(row.dataset.block);
+        }
+    }
+    if (found === null) return;
+    const p = torahReaderData.parashot[torahReaderParashaOf(found)];
+    toolEl('torah-reader-he').textContent = p.he;
 }
 
 // --- Menu des paraschiyot ----------------------------------------------------------------------
