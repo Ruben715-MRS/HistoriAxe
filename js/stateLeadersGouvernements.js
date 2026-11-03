@@ -381,6 +381,28 @@
                 [2021, 2025, "Olaf Scholz", "Chancelier fédéral", "rfa", null, "Président fédéral : Frank-Walter Steinmeier"],
                 [2025, null, "Friedrich Merz", "Chancelier fédéral", "rfa", null, "Président fédéral : Frank-Walter Steinmeier"]
             ]
+        },
+
+        espagne: {
+            note: "Présidents du gouvernement depuis Franco (1938) : Franco, puis, après sa mort, les présidents élus depuis la monarchie parlementaire (le roi est chef de l’État depuis 1975).",
+            groups: {
+                franquisme: G("Régime franquiste", "#e5e7eb"),
+                transition: G("Transition démocratique", "#fef3c7"),
+                psoe: G("Gouvernements socialistes (PSOE)", "#fee2e2"),
+                pp: G("Gouvernements du Parti populaire", "#dbeafe")
+            },
+            rows: [
+                [1938, 1973, "Francisco Franco", "Chef du gouvernement", "franquisme"],
+                [1973, 1973, "Luis Carrero Blanco", "Président du gouvernement", "franquisme"],
+                [1973, 1976, "Carlos Arias Navarro", "Président du gouvernement", "franquisme"],
+                [1976, 1981, "Adolfo Suárez", "Président du gouvernement", "transition"],
+                [1981, 1982, "Leopoldo Calvo-Sotelo", "Président du gouvernement", "transition"],
+                [1982, 1996, "Felipe González", "Président du gouvernement", "psoe"],
+                [1996, 2004, "José María Aznar", "Président du gouvernement", "pp"],
+                [2004, 2011, "José Luis Rodríguez Zapatero", "Président du gouvernement", "psoe"],
+                [2011, 2018, "Mariano Rajoy", "Président du gouvernement", "pp"],
+                [2018, null, "Pedro Sánchez", "Président du gouvernement", "psoe"]
+            ]
         }
     };
 }));
