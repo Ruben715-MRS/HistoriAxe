@@ -289,7 +289,7 @@ function trZoom(delta) {
 function trOnSearch() {
     const box = trEl('results');
     while (box.firstChild) box.removeChild(box.firstChild);
-    TransmissionCore.search(trEl('search').value, 8).forEach(p => {
+    TransmissionCore.search(trEl('search').value).filter(trShown).slice(0, 8).forEach(p => {
         const li = document.createElement('li');
         const b = document.createElement('button');
         b.type = 'button';
