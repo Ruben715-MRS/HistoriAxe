@@ -3,7 +3,7 @@
   "lang": "fr",
   "name": "Français (Intégral)",
   "totalThemes": 858,
-  "totalEvents": 26074,
+  "totalEvents": 26075,
   "categories": [
     {
       "nom": "Culture générale",
@@ -151539,6 +151539,25 @@
                   }
                 },
                 {
+                  "id": "pan_machrek_mahomet",
+                  "axe": "Chefs d'État et dirigeants",
+                  "date": 570,
+                  "titre": "Naissance de Mahomet",
+                  "description": "Mahomet (vers 570-632) est le fondateur de l'islam, né à La Mecque, prophète pour les musulmans, qui reçoit les révélations du Coran à partir de 610. Persécuté par les notables mecquois, il émigre à Médine en 622 (l'hégire), où il fonde une communauté politique et religieuse, puis conquiert La Mecque en 630 et unifie l'Arabie sous l'autorité de l'islam. Mort à Médine en 632, il laisse une religion qui s'étend en moins d'un siècle de l'Espagne à l'Inde.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Mahomet",
+                  "pays": "SA",
+                  "classement": "Mahomet",
+                  "etoiles": 3,
+                  "biographie": "bio_mahomet",
+                  "image": {
+                    "src": "assets/portraits/pan_machrek_mahomet.jpg",
+                    "legende": "Mahomet, copie ottomane du XVIIe siècle d'un manuscrit ilkhanide du début du XIVe siècle (codex d'Édimbourg) : une image imaginée, plus de sept siècles après sa mort",
+                    "auteur": "Snitty (recadrage) ; manuscrit anonyme",
+                    "licence": "Domaine public",
+                    "source": "https://commons.wikimedia.org/wiki/File:Muslim_depiction_of_Muhammad_-_17th_century_Ottoman_copy_from_the_%22Edinburgh_codex%22.jpg"
+                  }
+                },
+                {
                   "id": "pan_machrek_abubakr",
                   "axe": "Chefs d'État et dirigeants",
                   "date": 573,
@@ -153351,6 +153370,7 @@
               ],
               "essentiel": [
                 "pan_machrek_hammurabi",
+                "pan_machrek_mahomet",
                 "pan_machrek_abubakr",
                 "pan_machrek_omar",
                 "pan_machrek_ali",

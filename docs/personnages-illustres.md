@@ -218,7 +218,7 @@ l'Italie (126 proposés, plus Enzo Ferrari), 80 à 100
 pour l'Amérique hispanique (dix-neuf pays, de 1 à 19 figures chacun), 58 pour le
 Maghreb (cinq pays, de 1 à 21), 149 pour l'Allemagne, l'Autriche et la Suisse (170 candidats,
 21 coupés ; trois pays, de 26 à 85 figures), 151 pour le Royaume-Uni (194 candidats, 4 ajoutés, 47 écartés), 132 pour l'Espagne (132 proposés, tous retenus),
-103 pour le Machrek et la péninsule Arabique (182 noms testés, 106 avec une image libre, 3 en attente de leur portrait ; dix pays, de 1 à 25 figures),
+109 pour le Machrek et la péninsule Arabique (182 noms testés, 107 avec une image libre, 3 en attente de leur portrait ; dix pays, de 1 à 25 figures),
 127 pour le sous-continent indien (262 noms testés, 129 fiches rédigées, 127 avec une image libre ; sept pays, de 2 à 77 figures),
 83 pour Israël (93 fiches rédigées, dix mises en attente faute d'image libre),
 40 pour les grands pays, 30 pour les autres. À 6
@@ -545,12 +545,12 @@ Les choix qui ne vont pas de soi :
 ### Le cinquième bloc : le Machrek et la péninsule Arabique
 
 `pan_machrek`, « Grandes figures du Machrek et de la péninsule Arabique » (code `machrek`) :
-**108 personnages de douze pays** — Liban 25, Syrie 21, Irak 19, Palestine 15, Arabie saoudite 12,
+**109 personnages de douze pays** — Liban 25, Syrie 21, Irak 19, Palestine 15, Arabie saoudite 13,
 Jordanie, Yémen et Qatar 3 chacun, Émirats arabes unis, Koweït et Bahreïn 2 chacun, Oman 1 — de Assurbanipal
-(vers 685 av. J.-C.) à Shireen Abu Akleh (1971). Par axe : 50 Chefs d'État et dirigeants, 33
+(vers 685 av. J.-C.) à Shireen Abu Akleh (1971). Par axe : 51 Chefs d'État et dirigeants, 33
 Littérature et pensée, 12 Guerres et résistances, 6 Sciences, techniques et innovation, 5
-Musique, spectacle et sport, 2 Beaux-arts ; 25 ⭐ et 2 biographies liées (Saladin et Ibn
-al-Haytham). Le Liban, le plus fourni, pèse 23 % du bloc, sous le seuil de 40 % du
+Musique, spectacle et sport, 2 Beaux-arts ; 26 ⭐ et 3 biographies liées (Saladin, Ibn
+al-Haytham et Mahomet). Le Liban, le plus fourni, pèse 23 % du bloc, sous le seuil de 40 % du
 constructeur. Les mots-clés du thème portent les noms des pays, de Babylone à Bagdad, si bien
 que « irak », « liban » ou « yémen » mènent au Machrek dans la recherche.
 
@@ -575,9 +575,12 @@ Les choix qui ne vont pas de soi :
   califes (Abou Bakr, Omar, Othman et Ali), ainsi que Mu'awiya et Abd al-Malik, sont là, mais **le
   principe est : pas de portrait, pas de carte, sauf une illustration, même imaginaire,
   légendée comme telle**. Les quatre premiers sont montrés par des miniatures ottomanes de
-  la fin du XVIe siècle, Mu'awiya et Abd al-Malik par des monnaies de leur règne. Mahomet n'y
-  est pas : aucune illustration libre ne le montre seul (les miniatures trouvées le réunissent
-  à d'autres prophètes), et il garde ses Biographies.
+  la fin du XVIe siècle, Mu'awiya et Abd al-Malik par des monnaies de leur règne.
+- **Mahomet, entré après coup.** Il n'était pas dans la première liste : aucune miniature trouvée
+  ne le montrait seul (elles le réunissaient à d'autres prophètes). Il y est entré avec une miniature
+  ottomane du XVIIe siècle, copie d'un manuscrit ilkhanide du début du XIVe siècle (« codex d'Édimbourg »),
+  recadrée sur sa seule figure, domaine public. Image imaginée, légendée comme telle ; sa fiche
+  dit « vers 570-632 » (date de l'article Wikipédia, que sa biographie ne donne pas), et il garde ses Biographies.
 - **Les figures très contestées sont dans le bloc**, avec une fiche qui dit ce qu'on leur
   reproche, comme Castro ou Kadhafi : Saddam Hussein et Hafez el-Assad (la répression des
   Kurdes et des chiites, Hama), le mufti de Jérusalem Mohammed Amin al-Husseini (sa rencontre
