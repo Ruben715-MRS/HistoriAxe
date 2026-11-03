@@ -8,14 +8,14 @@ test('transmission : identifiants uniques, liens entre maîtres qui existent, no
     assert.strictEqual(new Set(ids).size, ids.length);
     T.SAGES.forEach(p => {
         assert.ok(p.fr && p.he && /[א-ת]/.test(p.he), p.id);
-        assert.ok(['sinai', 'zougot', 'tannaim', 'amoraim_israel', 'amoraim_babylonie'].includes(p.grp), p.id);
+        assert.ok(['sinai', 'zougot', 'tannaim', 'amoraim_israel', 'amoraim_babylonie', 'hassidout'].includes(p.grp), p.id);
         assert.ok(Number.isInteger(p.row) && p.row >= 0, p.id);
     });
     const seen = new Set();
     T.EDGES.forEach(e => {
         assert.ok(T.byId(e.from), 'maître inconnu : ' + e.from);
         assert.ok(T.byId(e.to), 'élève inconnu : ' + e.to);
-        assert.ok(['maitre', 'second', 'pere', 'beaupere', 'famille'].includes(e.kind), e.from + '>' + e.to);
+        assert.ok(['maitre', 'second', 'pere', 'beaupere', 'famille', 'succession'].includes(e.kind), e.from + '>' + e.to);
         assert.ok(e.src, 'source manquante : ' + e.from + '>' + e.to);
         const k = e.from + '>' + e.to;
         assert.ok(!seen.has(k), 'lien en double : ' + k);
@@ -133,4 +133,39 @@ test('transmission : les amoraïm principaux descendent de Rabbi Yehouda HaNasi,
     assert.deepStrictEqual(T.mastersOf('yohanan').map(e => e.from).sort(), ['hanina_hama', 'yannai']);
     assert.strictEqual(T.byId('rav').grp, 'amoraim_babylonie');
     assert.strictEqual(T.byId('yohanan').grp, 'amoraim_israel');
+});
+
+// --- La hassidout (js/hassidoutData.js, généré par scripts/hassidout/build.js) ---
+const fsH = require('node:fs');
+const pathH = require('node:path');
+const HD = require('../js/hassidoutData.js');
+
+test('hassidout : le fichier généré correspond au brouillon (mêmes personnes, sources et statuts présents)', () => {
+    const rows = fsH.readFileSync(pathH.join(__dirname, '..', 'scripts', 'hassidout', 'personnes-brouillon.tsv'), 'utf8')
+        .split('\n').filter(l => l.trim() && !l.startsWith('#')).map(l => l.split('\t'));
+    assert.strictEqual(HD.PEOPLE.length, rows.length);
+    rows.forEach(f => {
+        const p = HD.PEOPLE.find(q => q.id === f[0]);
+        assert.ok(p, f[0] + ' absent des données générées');
+        assert.ok(f[10] && f[10].trim(), f[0] + ' : sans source');
+        assert.ok(f[8] && f[8].trim(), f[0] + ' : sans statut');
+    });
+});
+
+test('hassidout : chaque personne a un courant, et les successions sont dans le graphe (rang après les amoraïm)', () => {
+    HD.PEOPLE.forEach(p => {
+        assert.ok(p.courant, p.id + ' : sans courant');
+        const t = T.byId(p.id);
+        assert.ok(t && t.hass, p.id + ' : absent du graphe');
+        assert.ok(t.row >= 23, p.id + ' : rang trop haut');
+    });
+    const succ = T.EDGES.filter(x => x.kind === 'succession');
+    assert.ok(succ.length >= 10);
+    succ.forEach(x => assert.ok(T.byId(x.to).row > T.byId(x.from).row, x.from + ' → ' + x.to));
+});
+
+test('hassidout : les liens de succession ne sont jamais des liens de maîtrise (pas de jeu « qui est le maître de… ? » sur eux)', () => {
+    const succ = T.EDGES.filter(x => x.kind === 'succession');
+    assert.ok(succ.length > 0);
+    succ.forEach(x => assert.ok(!['maitre', 'second', 'pere', 'beaupere'].includes(x.kind)));
 });

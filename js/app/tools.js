@@ -9,7 +9,7 @@
 const TOOL_SCREENS = {
     eras: 'screen-tool-eras', roman: 'screen-tool-roman', centuries: 'screen-tool-centuries',
     duration: 'screen-tool-duration', dates: 'screen-tool-dates', periods: 'screen-tool-periods', countries: 'screen-tool-countries', history: 'screen-tool-history', writing: 'screen-tool-writing', biblical: 'screen-tool-biblical', measures: 'screen-tool-measures', commandments: 'screen-tool-commandments', korbanot: 'screen-tool-korbanot', statuts: 'screen-tool-statuts', gematria: 'screen-tool-gematria', lexicon: 'screen-tool-lexicon', gemara: 'screen-tool-gemara',
-    calendar: 'screen-tool-calendar', onthisday: 'screen-tool-onthisday', genealogy: 'screen-tool-genealogy', transmission: 'screen-tool-transmission', leaders: 'screen-tool-leaders',
+    calendar: 'screen-tool-calendar', onthisday: 'screen-tool-onthisday', genealogy: 'screen-tool-genealogy', transmission: 'screen-tool-transmission', hassidout: 'screen-tool-transmission', leaders: 'screen-tool-leaders',
     dictionary: 'screen-tool-dictionary', citations: 'screen-tool-citations'
 };
 const toolReturns = {};
@@ -37,7 +37,7 @@ function openTool(id, from) {
     const init = {
         eras: toolErasInit, roman: toolRomanInit, centuries: toolCenturiesInit,
         duration: toolDurationInit, dates: toolDatesInit, periods: toolPeriodsInit, countries: toolCountriesInit, history: toolHistoryInit, writing: toolWritingInit, biblical: toolBiblicalInit, measures: toolMeasuresInit, commandments: toolCommandmentsInit, korbanot: toolKorbanotInit, statuts: toolStatutsInit, gematria: toolGematriaInit, lexicon: toolLexiconInit, gemara: toolGemaraInit,
-        calendar: toolCalendarInit, onthisday: toolOnThisDayInit, genealogy: toolGenealogyInit, transmission: toolTransmissionInit, leaders: toolLeadersInit, dictionary: toolDictionaryInit, citations: toolCitationsInit
+        calendar: toolCalendarInit, onthisday: toolOnThisDayInit, genealogy: toolGenealogyInit, transmission: toolTransmissionInit, hassidout: toolHassidoutInit, leaders: toolLeadersInit, dictionary: toolDictionaryInit, citations: toolCitationsInit
     }[id];
     if (init) init();
 }

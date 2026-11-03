@@ -32,7 +32,7 @@
 
     function isAmora(p) { return p.grp.indexOf('amoraim') === 0; }
     // Les maîtres de la section : ceux que le bouton correspondant de l'écran de la chaîne affiche.
-    function inSection(section, p) { return section === 'all' || (section === 'tannaim' ? !isAmora(p) : !p.more); }
+    function inSection(section, p) { return section === 'all' || (section === 'tannaim' ? !isAmora(p) && !p.hass : !p.more); }
 
     // Un lien sûr : ni discuté, ni de simple famille.
     function sure(edge) { return !edge.doubt && !!SURE_KINDS[edge.kind]; }

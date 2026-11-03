@@ -1685,6 +1685,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🔗</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.transmission_title"></strong><small data-i18n="tools.transmission_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('hassidout', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">📿</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.hassidout_title"></strong><small data-i18n="tools.hassidout_desc"></small></span>
+            </button>
             <button type="button" class="arcade-card" onclick="openTool('statuts', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">💍</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.statuts_title"></strong><small data-i18n="tools.statuts_desc"></small></span>
@@ -2387,9 +2391,10 @@
             <div class="gen-lang tr-scope" role="group" aria-label="Maîtres affichés" data-i18n-attr="aria-label:tools.transmission_scope_aria">
                 <button type="button" class="gen-lang-btn" id="tr-scope-avot" aria-pressed="false" onclick="trSetScope('avot')">Pirké Avot</button>
                 <button type="button" class="gen-lang-btn" id="tr-scope-tannaim" aria-pressed="false" onclick="trSetScope('tannaim')">Tannaïm</button>
+                <button type="button" class="gen-lang-btn" id="tr-scope-hassidout" aria-pressed="false" onclick="trSetScope('hassidout')">Hassidout</button>
                 <button type="button" class="gen-lang-btn" id="tr-scope-all" aria-pressed="true" onclick="trSetScope('all')">Avec les amoraïm</button>
             </div>
-            <p class="gen-legend tr-legend" id="tr-legend"><span class="gen-key tr-key is-sinai" data-i18n="tools.transmission_grp_sinai">Du Sinaï</span> <span class="gen-key tr-key is-zougot" data-i18n="tools.transmission_grp_zougot">Zougot</span> <span class="gen-key tr-key is-tannaim" data-i18n="tools.transmission_grp_tannaim">Tannaïm</span> <span class="gen-key tr-key is-amoraim_israel" data-i18n="tools.transmission_grp_amoraim_israel">Amoraïm d'Israël</span> <span class="gen-key tr-key is-amoraim_babylonie" data-i18n="tools.transmission_grp_amoraim_babylonie">Amoraïm de Babylonie</span></p>
+            <p class="gen-legend tr-legend" id="tr-legend"><span class="gen-key tr-key is-sinai" data-i18n="tools.transmission_grp_sinai">Du Sinaï</span> <span class="gen-key tr-key is-zougot" data-i18n="tools.transmission_grp_zougot">Zougot</span> <span class="gen-key tr-key is-tannaim" data-i18n="tools.transmission_grp_tannaim">Tannaïm</span> <span class="gen-key tr-key is-amoraim_israel" data-i18n="tools.transmission_grp_amoraim_israel">Amoraïm d'Israël</span> <span class="gen-key tr-key is-amoraim_babylonie" data-i18n="tools.transmission_grp_amoraim_babylonie">Amoraïm de Babylonie</span> <span class="gen-key tr-key is-hassidout" data-i18n="tools.transmission_grp_hassidout">Hassidout</span></p>
         </div>
         <section class="tr-help hidden" id="tr-help" role="region" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria">
             <button type="button" class="tr-help-close" onclick="trToggleHelp(false)" aria-label="Fermer" data-i18n-attr="aria-label:tools.transmission_help_close">×</button>
@@ -4402,6 +4407,7 @@
     <script src="js/app/onthisday.js"></script>
     <script src="js/genealogyCore.js"></script>
     <script src="js/app/genealogy.js"></script>
+    <script src="js/hassidoutData.js"></script>
     <script src="js/transmissionCore.js"></script>
     <script src="js/app/transmission.js"></script>
     <script src="js/transmissionGameCore.js"></script>

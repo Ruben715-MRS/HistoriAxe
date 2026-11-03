@@ -100,8 +100,8 @@ test('profil « Religieux » : « Généalogie » déplie « Tanakh » (généal
     await page.locator('#btn-genealogy').click();
     await expect(picker).toBeVisible();
     await expect(page.locator('#btn-genealogy')).toHaveAttribute('aria-expanded', 'true');
-    await expect(picker.locator('button > span:last-child')).toHaveText(['Tanakh', 'Sages']);
-    await expect(picker.locator('.challenge-picker-icon')).toHaveText(['תנ״ך', 'חכמים']);
+    await expect(picker.locator('button > span:last-child')).toHaveText(['Tanakh', 'Sages', 'Hassidout']);
+    await expect(picker.locator('.challenge-picker-icon')).toHaveText(['תנ״ך', 'חכמים', 'חסידות']);
     // Le volet est sous la première rangée, et un second appui le replie.
     const rangee = await page.locator('#quick-actions-1').boundingBox();
     const volet = await picker.boundingBox();

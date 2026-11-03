@@ -14569,6 +14569,8 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-card.is-tannaim { background: #dbeafe; border-color: #3b82f6; }
 .tr-card.is-amoraim_israel { background: #dcfce7; border-color: #22c55e; }
 .tr-card.is-amoraim_babylonie { background: #ffedd5; border-color: #f97316; }
+.tr-card.is-hassidout { background: #ccfbf1; border-color: #14b8a6; }
+.tr-line.is-succession { stroke: #0f766e; stroke-width: 2; stroke-dasharray: 8 3 2 3; }
 .tr-card.is-group { border-style: double; border-width: 3px; }
 .tr-card.is-dim { opacity: 0.3; }
 .tr-card.is-chain { box-shadow: 0 0 0 2px #f59e0b; }
@@ -14588,6 +14590,7 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-key.is-tannaim { background: #dbeafe; }
 .tr-key.is-amoraim_israel { background: #dcfce7; }
 .tr-key.is-amoraim_babylonie { background: #ffedd5; }
+.tr-key.is-hassidout { background: #ccfbf1; }
 .tr-line.is-far { stroke-dasharray: 6 4; }
 .gen-screen .gen-view { cursor: grab; user-select: none; -webkit-user-select: none; }
 .gen-screen .gen-view.is-dragging, .gen-screen .gen-view.is-dragging .gen-card, .gen-screen .gen-view.is-dragging .gen-toggle { cursor: grabbing; }

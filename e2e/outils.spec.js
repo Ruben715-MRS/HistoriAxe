@@ -26,14 +26,14 @@ async function ouvrir(page, texte) {
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(24);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(25);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
     await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(10);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(11);
     // L'ordre : les personnes, les lieux, les mesures, les offrandes (du concret), puis trois sections purement littéraires : les textes, le dictionnaire, la guématria (le dictionnaire avant la guématria, vers laquelle il renvoie).
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Textes de référence', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria']);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Hassidout', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Textes de référence', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria']);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
@@ -616,7 +616,7 @@ test('chaîne de transmission (Pirké Avot) : de Moïse à Rabbi Yehouda HaNasi,
     expect(await visibleScreen(page)).toBe('screen-tool-transmission');
     // « Pirké Avot » masque les tannaïm ajoutés de la Michna ; chercher l'un d'eux ramène à « Tous les tannaïm ».
     const avotOnly = await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.more).length);
-    const sansAmoraim = await page.evaluate(() => TransmissionCore.SAGES.filter(p => p.grp.indexOf('amoraim') !== 0).length);
+    const sansAmoraim = await page.evaluate(() => TransmissionCore.SAGES.filter(p => p.grp.indexOf('amoraim') !== 0 && !p.hass).length);
     await page.locator('#tr-scope-tannaim').click();
     await expect(page.locator('#tr-stage .tr-card')).toHaveCount(sansAmoraim);
     await expect(page.locator('#tr-stage .tr-card[data-id="rav_papa"]')).toHaveCount(0);
@@ -1860,6 +1860,23 @@ test('généalogie biblique, sur un téléphone : la barre de recherche est coll
     expect(await visibleScreen(page)).toBe('screen-tool-genealogy');
     const gap = await page.evaluate(() => document.getElementById('gen-search').getBoundingClientRect().top - document.getElementById('gen-dir').getBoundingClientRect().bottom);
     expect(gap).toBeLessThan(24);
+});
+
+test('hassidout : l’Atelier ouvre la seule hassidout (53 personnes), une fiche indique le courant, le conjoint et le statut', async ({ page }) => {
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Hassidout' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
+    await expect(page.locator('#tr-scope-hassidout')).toHaveAttribute('aria-pressed', 'true');
+    const n = await page.evaluate(() => TransmissionCore.SAGES.filter(p => p.hass).length);
+    await expect(page.locator('#tr-stage .tr-card')).toHaveCount(n);
+    expect(n).toBe(53);
+    await page.locator('#tr-search').fill('Schneerson');
+    await page.locator('#tr-results .gen-result').first().click();
+    await expect(page.locator('#tr-info')).toContainText('Habad');
+    await expect(page.locator('#tr-info')).toContainText('Statut');
+    await page.locator('#tr-info .tr-info-close').click();
+    await page.locator('#screen-tool-transmission .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
 });
 
 test('chaîne de transmission, sur un téléphone : la carte occupe au moins les trois quarts de la hauteur, noms des groupes masqués par défaut', async ({ page }) => {

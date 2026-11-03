@@ -23,7 +23,7 @@ const TR_MAX_PER_LINE = 7;
 try {
     if (localStorage.getItem('transmissionLang') === 'he') trLang = 'he';
     const savedScope = localStorage.getItem('transmissionScope');
-    if (savedScope === 'avot' || savedScope === 'tannaim') trScope = savedScope;
+    if (savedScope === 'avot' || savedScope === 'tannaim' || savedScope === 'hassidout') trScope = savedScope;
     const savedLegend = localStorage.getItem('transmissionLegend');
     if (savedLegend === 'shown' || savedLegend === 'hidden') trLegend = savedLegend === 'shown';
 } catch (e) { /* stockage indisponible */ }
@@ -31,11 +31,25 @@ try {
 // Trois modes : « Pirké Avot » ne montre que les maîtres du traité ; « Tannaïm » y ajoute les autres tannaïm de la Michna (`more`) ; « Avec les amoraïm »
 // montre aussi ceux de la Guémara (groupes `amoraim_israel` et `amoraim_babylonie`).
 function trIsAmora(p) { return p.grp.indexOf('amoraim') === 0; }
-function trShown(p) { return trScope === 'all' || (trScope === 'tannaim' ? !trIsAmora(p) : !p.more); }
+function trShown(p) {
+    if (trScope === 'all') return true;
+    if (trScope === 'hassidout') return !!p.hass;
+    if (trScope === 'tannaim') return !trIsAmora(p) && !p.hass;
+    return !p.more;
+}
+
+// Le bouton « Hassidout » (Atelier, ou picker « Généalogie » du profil Religieux) ouvre cet écran sur la seule hassidout, sans changer le réglage enregistré.
+let trPendingScope = null;
+function toolHassidoutInit() {
+    trPendingScope = 'hassidout';
+    toolTransmissionInit();
+}
 
 function trName(p) { return trLang === 'he' ? p.he : p.fr; }
 
 function toolTransmissionInit() {
+    if (trPendingScope) { trScope = trPendingScope; trPendingScope = null; }
+    else { try { const sv = localStorage.getItem('transmissionScope'); trScope = ['avot', 'tannaim', 'hassidout'].includes(sv) ? sv : 'all'; } catch (e) { trScope = 'all'; } }
     if (!trBuilt) {
         trBuilt = true;
         document.getElementById('tr-search').addEventListener('input', trOnSearch);
@@ -94,10 +108,11 @@ function trToggleLegend() {
 function trApplyScopeButtons() {
     const counts = {
         avot: TransmissionCore.SAGES.filter(p => !p.more).length,
-        tannaim: TransmissionCore.SAGES.filter(p => !trIsAmora(p)).length,
+        tannaim: TransmissionCore.SAGES.filter(p => !trIsAmora(p) && !p.hass).length,
+        hassidout: TransmissionCore.SAGES.filter(p => p.hass).length,
         all: TransmissionCore.SAGES.length
     };
-    ['avot', 'tannaim', 'all'].forEach(scope => {
+    ['avot', 'tannaim', 'hassidout', 'all'].forEach(scope => {
         const btn = document.getElementById('tr-scope-' + scope);
         btn.textContent = t('tools.transmission_scope_' + scope, { n: counts[scope] });
         btn.setAttribute('aria-pressed', trScope === scope ? 'true' : 'false');
@@ -105,7 +120,7 @@ function trApplyScopeButtons() {
 }
 
 function trSetScope(scope) {
-    trScope = scope === 'avot' || scope === 'tannaim' ? scope : 'all';
+    trScope = ['avot', 'tannaim', 'hassidout'].includes(scope) ? scope : 'all';
     try { localStorage.setItem('transmissionScope', trScope); } catch (e) { /* stockage indisponible */ }
     const sel = trSelected && TransmissionCore.byId(trSelected);
     if (sel && !trShown(sel)) trSelected = '';
@@ -279,7 +294,7 @@ function trRelationRow(label, edges, otherKey) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tool-history-chip lex-chip';
-        btn.textContent = trName(other) + (x.kind === 'pere' ? ' (' + t('tools.transmission_kind_pere') + ')' : x.kind === 'beaupere' ? ' (' + t('tools.transmission_kind_beaupere') + ')' : x.kind === 'second' ? ' (' + t('tools.transmission_kind_second') + ')' : '') + (x.doubt ? ' ?' : '');
+        btn.textContent = trName(other) + (x.kind === 'pere' ? ' (' + t('tools.transmission_kind_pere') + ')' : x.kind === 'beaupere' ? ' (' + t('tools.transmission_kind_beaupere') + ')' : x.kind === 'second' ? ' (' + t('tools.transmission_kind_second') + ')' : x.kind === 'succession' ? ' (' + t('tools.transmission_kind_succession') + ')' : '') + (x.doubt ? ' ?' : '');
         btn.title = x.src;
         btn.onclick = () => trGoTo(other.id);
         row.appendChild(btn);
@@ -319,7 +334,9 @@ function trRenderInfo() {
     card.appendChild(head);
 
     const facts = [t('tools.transmission_grp_' + p.grp)];
+    if (p.hass) facts.push(p.courant);
     if (p.avot) facts.push(t('tools.transmission_avot', { ref: p.avot }));
+    else if (p.hass) facts.push(t('tools.transmission_hass_fact'));
     else facts.push(t(trIsAmora(p) ? 'tools.transmission_amora' : p.more ? 'tools.transmission_other_tanna' : 'tools.transmission_not_in_avot'));
     const role = trRole(p);
     if (role) facts.push(role);
@@ -330,16 +347,27 @@ function trRenderInfo() {
 
     const masters = TransmissionCore.mastersOf(p.id);
     const students = TransmissionCore.studentsOf(p.id);
-    if (masters.length) card.appendChild(trRelationRow(t('tools.transmission_masters'), masters, 'from'));
+    if (p.hass) {
+        // Hassidout : prédécesseur et maîtres d'un côté, successeurs et élèves de l'autre ; le conjoint, le statut et les sources de la personne.
+        if (masters.length) card.appendChild(trRelationRow(t('tools.hassidout_up'), masters, 'from'));
+        if (students.length) card.appendChild(trRelationRow(t('tools.hassidout_down'), students, 'to'));
+        [['tools.hassidout_spouse', p.conjoint], ['tools.hassidout_status', p.statut], ['tools.transmission_sources', p.sources]].forEach(([key, val]) => {
+            if (!val) return;
+            const para = document.createElement('p');
+            para.className = 'tool-small';
+            para.textContent = t(key) + ' ' + val;
+            card.appendChild(para);
+        });
+    } else if (masters.length) card.appendChild(trRelationRow(t('tools.transmission_masters'), masters, 'from'));
     else if (p.id !== 'moche') {
         const none = document.createElement('p');
         none.className = 'tool-small';
         none.textContent = t('tools.transmission_no_master');
         card.appendChild(none);
     }
-    if (students.length) card.appendChild(trRelationRow(t('tools.transmission_students'), students, 'to'));
+    if (!p.hass && students.length) card.appendChild(trRelationRow(t('tools.transmission_students'), students, 'to'));
 
-    if (masters.length) {
+    if (!p.hass && masters.length) {
         const src = document.createElement('p');
         src.className = 'tool-small';
         src.textContent = t('tools.transmission_sources') + ' ' + masters.map(x => x.src).filter((v, i, a) => v && a.indexOf(v) === i).join(' ; ');

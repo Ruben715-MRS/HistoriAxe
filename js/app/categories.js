@@ -149,6 +149,10 @@ function initCategories() {
                         <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">חכמים</span>
                         <span>${t('categories.genealogy_sages')}</span>
                     </button>
+                    <button type="button" class="challenge-picker-btn" id="btn-genealogy-hassidout">
+                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">חסידות</span>
+                        <span>${t('categories.genealogy_hassidout')}</span>
+                    </button>
                 </div>
                 <div class="challenge-picker hidden" id="holiness-picker">
                     <button type="button" class="challenge-picker-btn" id="btn-holiness-sacrifices">
@@ -296,6 +300,7 @@ function initCategories() {
         };
         gridSection.querySelector('#btn-genealogy-tanakh').onclick = () => openTool('genealogy', 'screen-categories');
         gridSection.querySelector('#btn-genealogy-sages').onclick = () => openTool('transmission', 'screen-categories');
+        gridSection.querySelector('#btn-genealogy-hassidout').onclick = () => openTool('hassidout', 'screen-categories');
     }
     // « Sainteté » (profil « Religieux ») : déplie « Sacrifices » (offrandes et sacrifices) et « Unions » (statuts et unions).
     // « Retour » d'un de ces outils ramène à l'accueil.

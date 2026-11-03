@@ -19,9 +19,9 @@
 // portent `doubt`. À relire par une personne compétente.
 
 (function (root, factory) {
-    if (typeof module === 'object' && module.exports) module.exports = factory();
-    else root.TransmissionCore = factory();
-}(typeof self !== 'undefined' ? self : this, function () {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./hassidoutData.js'));
+    else root.TransmissionCore = factory(root.HassidoutData || null);
+}(typeof self !== 'undefined' ? self : this, function (HD) {
     'use strict';
 
     var SAGES = [];
@@ -270,6 +270,36 @@
     e('rav_yossef', 'rava', 'maitre', AM);
     e('abaye', 'rav_papa', 'maitre', AM);
     e('rava', 'rav_papa', 'maitre', AM);
+
+    // --- La hassidout (js/hassidoutData.js, généré depuis scripts/hassidout) --------------------------------
+    // Personnes hors Pirké Avot et hors Guémara : `hass` vrai, grp « hassidout », courant précis (Habad, Breslev, Ger…), conjoint et statut.
+    // Les successions (père → fils, rebbe → successeur) sont des liens `succession`, tracés autrement que les liens maître → élève.
+    // Le rang d'une personne = 23 + la profondeur de son plus long chemin d'ascendance (les amoraïm s'arrêtent au rang 22).
+    if (HD && HD.PEOPLE) {
+        var HASS_BASE = 23;
+        var parentsOf = {};
+        HD.PEOPLE.forEach(function (q) { parentsOf[q.id] = q.maitres.concat(q.succession ? [q.succession] : []); });
+        var depth = {};
+        function hdepth(id) {
+            if (depth[id] !== undefined) return depth[id];
+            var ps = parentsOf[id] || [];
+            depth[id] = ps.length ? 1 + Math.max.apply(null, ps.map(hdepth)) : 0;
+            return depth[id];
+        }
+        HD.PEOPLE.forEach(function (q) {
+            var p = s(q.id, q.fr, q.he, 'hassidout', HASS_BASE + hdepth(q.id), { more: true });
+            p.hass = true;
+            p.courant = q.courant;
+            p.naissance = q.naissance;
+            p.deces = q.deces;
+            p.statut = q.statut;
+            p.conjoint = q.conjoint;
+            p.sources = q.sources;
+        });
+        HD.EDGES.forEach(function (x) {
+            e(x.from, x.to, x.kind, x.kind === 'succession' ? 'Succession (voir la fiche de la personne)' : 'Maître (voir la fiche de la personne)', x.doubt);
+        });
+    }
 
     // --- Accès ---------------------------------------------------------------------------------------------
     function byId(id) { return BY[id] || null; }
