@@ -100,3 +100,7 @@ ajouté devient aussitôt une carte du jeu** (identifiants `w:`, `a:`, `s:` + le
 ## Relecture des remarques
 
 `python3 -I scripts/gemara/relecture.py > scripts/gemara/RELECTURE.md` produit la liste de relecture : toutes les remarques, classées A (renvoi au Talmud ou avis attribué à un sage : à comparer à l'édition), B (verset ou chapitre) et C (simple définition), section par section. Les remarques ont été écrites de mémoire : la relecture par une personne compétente reste à faire.
+
+## Repli par la racine
+
+Une forme conjuguée qui n'est pas dans le champ « formes » d'une entrée n'est plus une impasse : `GemaraCore.guessRoots(forme)` essaie de retirer les préfixes de mot (ד ו ה ב ל כ מ ש), les préfixes verbaux (י נ ת א מ קא, אית/אשת…), les terminaisons (ו י ה ת תי נא נן ינן ין, pronoms compléments ־יה ־יהו ־ינהו…), puis de reconstituer la racine de trois lettres (lettre faible intercalée : עביד → עבד ; lettre faible rendue : קמ → קום ; א initial devenu י au futur : ניזיל → אזל ; ת de אשת- : אשתכח → שכח). Seules comptent les racines que portent déjà les entrées (champ « racine ») : **donner une racine à un verbe, c'est le rendre retrouvable par toutes ses formes**. Le résultat est une hypothèse (`kind: 'guess'`, au plus trois racines, la plus simple d'abord), jamais à la place d'un mot trouvé. Ce n'est pas une grille de conjugaison : on ne génère pas de formes vocalisées.

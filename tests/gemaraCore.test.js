@@ -436,3 +436,33 @@ test('les catégories se rangent en deux groupes : par fonction et par traité, 
     // Un mot de traité est de palier 3, ou de palier 1 ou 2 quand il sert partout : chaque catégorie de traité a des mots spécialisés.
     G.TREATISE_CATEGORIES.forEach(c => assert.ok(G.filter(G.ENTRIES, { tier: 3, cat: c }).length > 0, c + ' n\'a aucun mot spécialisé'));
 });
+
+test('repli par la racine : une forme conjuguée absente de l\'index renvoie à la racine, annoncée comme une hypothèse', () => {
+    // Futur, pluriel, 1ʳᵉ personne, passif, pronom complément, préfixe de mot : la racine est retrouvée sans que la forme soit écrite à la main.
+    const cases = { 'אזלינן': 'אזל', 'ניזיל': 'אזל', 'איתעביד': 'עבד', 'עבידנא': 'עבד', 'כתבינהו': 'כתב', 'אמרוה': 'אמר', 'אשתכח': 'שכח', 'משתכח': 'שכח',
+        'חזיתיה': 'חזי', 'ניתי': 'אתי', 'ליכול': 'אכל', 'ניכול': 'אכל', 'וקטלו': 'קטל', 'שמעתיה': 'שמע', 'אפקיה': 'נפק', 'נסבו': 'נסב', 'קאמרי': 'אמר' };
+    Object.keys(cases).forEach(form => {
+        const r = G.search(form);
+        assert.equal(r.kind, 'guess', form + ' : une hypothèse');
+        assert.equal(r.roots[0], cases[form], form + ' → ' + cases[form]);
+        assert.ok(r.results.length > 0 && r.results.every(e => e.rootKey && r.roots.includes(e.rootKey)), form + ' : seulement des mots de ces racines');
+    });
+    // Le mot de la racine passe en premier : « אמרוה » commence par אָמַר.
+    assert.equal(G.search('אמרוה').results[0].he, 'אָמַר');
+    assert.equal(G.search('ניזיל').results[0].he, 'אֲזַל');
+});
+
+test('repli par la racine : jamais à la place d\'un mot ou d\'une forme trouvés, jamais pour du bruit', () => {
+    // Un mot, une forme écrite, une racine tapée, un préfixe : la recherche ordinaire répond, sans hypothèse.
+    ['דינא', 'אמרי', 'יהב', 'מצי', 'עלמא', 'בית', 'דכתיב'].forEach(w => assert.notEqual(G.search(w).kind, 'guess', w));
+    // Du texte sans lien avec une racine du dictionnaire, ou trop court, ne donne rien.
+    assert.deepEqual(G.guessRoots('אב'), []);
+    assert.deepEqual(G.guessRoots(''), []);
+    assert.equal(G.search('ששששש').results.length, 0);
+    // Les hypothèses les plus lointaines sont écartées : au plus trois racines, la plus simple d'abord.
+    const r = G.search('כתבינהו');
+    assert.ok(r.roots.length <= 3);
+    assert.equal(G.guessRoots('כתבינהו')[0].root, 'כתב');
+    // Chaque racine proposée existe dans le dictionnaire.
+    Object.keys({ 'אזלינן': 1, 'שקלינן': 1, 'נפקי': 1 }).forEach(f => G.guessRoots(f).forEach(g => assert.ok(G.family(g.root).length > 0, g.root)));
+});

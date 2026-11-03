@@ -7,6 +7,9 @@
 //    דהכא trouve הָכָא, ואמר trouve אָמַר. Ils ne sont retirés que si le mot tel quel ne donne rien (דינא n'est pas « ד » + « ינא »).
 //  - Les formes : il n'existe pas de texte lemmatisé libre du Talmud ; les formes écrites (אמרינן, אימא…) sont donc écrites à la main dans chaque
 //    entrée (champ « formes » de scripts/gemara/entries.tsv) et forment l'index des formes, comme js/lexiconForms.js pour la Bible.
+//  - Le repli par la racine : quand aucun mot ni aucune forme écrite ne correspond, `guessRoots` retire les préfixes et les terminaisons verbales
+//    (י נ ת א מ…, ו י ה ת נן ין…) et les lettres faibles (ו י א) pour proposer des racines : אזלינן → אזל, קמו → קום, איתעביד → עבד. Le résultat est
+//    `{ kind: 'guess' }` : une hypothèse, annoncée comme telle, qui ne remplace jamais un mot trouvé.
 //  - Les expressions : une entrée peut compter plusieurs mots (מַאי טַעְמָא) ; on la trouve aussi en tapant un seul de ses mots (טעמא).
 //  - Les abréviations (ת״ר, מ״ט…) forment un second jeu d'entrées, avec leur propre recherche (`searchAbbreviations`) : on tape le sigle avec ou sans
 //    guillemet (מ״ט, מ"ט, מט), son développé (קל וחומר) ou un de ses mots, ou la traduction en français. Les sigles ambigus (ר״י…) en sont absents.
@@ -137,6 +140,87 @@
         return formIndexCache;
     }
 
+    // Le repli par la racine. Les racines connues (celles des entrées), puis les morphèmes qu'on peut retirer d'une forme écrite sans voyelles.
+    var rootIndexCache = null;
+    function rootIndex() {
+        if (rootIndexCache) return rootIndexCache;
+        rootIndexCache = {};
+        ENTRIES.forEach(function (e) {
+            if (!e.rootKey || e.rootKey.length !== 3) return;
+            (rootIndexCache[e.rootKey] = rootIndexCache[e.rootKey] || []).push(e);
+        });
+        return rootIndexCache;
+    }
+    // Préfixes de conjugaison (futur י נ ת א, participe מ, passif et dérivés אית את אשת הת…) et terminaisons (pluriel, féminin, personnes, pronoms
+    // compléments : אמרינהו). Écrits avec voyelles ou non, ils sont ramenés à l'écriture sans voyelles, finales ordinaires.
+    var VERB_PREFIXES = ['', 'קא', 'י', 'נ', 'ת', 'א', 'מ', 'לי', 'ל', 'אי', 'את', 'אית', 'אשת', 'אישת', 'הת', 'ית', 'נת', 'תת', 'מת', 'הו'].map(normalizeHebrew);
+    var VERB_SUFFIXES = ['', 'ו', 'י', 'ה', 'ת', 'תי', 'נא', 'נן', 'ינן', 'ין', 'ן', 'ים', 'ות', 'תו', 'תון', 'ינא', 'ית', 'ך', 'יה', 'יהו', 'הו', 'נהו', 'ינהו', 'ינהי', 'ינון', 'תא', 'תיה', 'תיהו', 'תינהו', 'תן'].map(normalizeHebrew);
+    var WEAK = 'יוא';
+
+    // Les racines de trois lettres qu'un radical (une forme dépouillée de ses préfixes et terminaisons) peut cacher, avec un coût (plus il est bas, plus
+    // l'hypothèse est simple) : le radical lui-même ; sans une lettre faible intercalée (עביד → עבד) ; avec une lettre faible rendue (קמ → קום, חז → חזי).
+    function coreRoots(core) {
+        var out = [];
+        // Une racine qui commence par א prend un י au futur (ניזיל = נ + איזל : אזל) ; le ת des formes en אשת- s'intercale après une sifflante (אשתכח = שכח).
+        var variants = [core];
+        if (core.length >= 3 && core.charAt(0) === 'י') variants.push('א' + core.slice(1));
+        if (core.length >= 4 && 'שסצז'.indexOf(core.charAt(0)) >= 0 && core.charAt(1) === 'ת') variants.push(core.charAt(0) + core.slice(2));
+        variants.forEach(function (v) { coreRootsOf(v, out); });
+        return out;
+    }
+    function coreRootsOf(core, out) {
+        function add(r, cost) { if (r.length === 3) out.push({ root: r, cost: cost }); }
+        var n = core.length, i;
+        if (n === 3) add(core, 0);
+        if (n === 2) {
+            'יהאו'.split('').forEach(function (w) { add(core + w, 1); });
+            'וי'.split('').forEach(function (w) { add(core.charAt(0) + w + core.charAt(1), 1); });
+            add('א' + core, 1);
+            add('י' + core, 2);
+            add('נ' + core, 2);
+        }
+        if (n === 4) {
+            for (i = 1; i < 4; i++) if (WEAK.indexOf(core.charAt(i)) >= 0) add(core.slice(0, i) + core.slice(i + 1), 1);
+            if ('אהמנתי'.indexOf(core.charAt(0)) >= 0) add(core.slice(1), 1);
+        }
+        if (n === 5) {
+            for (i = 1; i < 5; i++) {
+                if (WEAK.indexOf(core.charAt(i)) < 0) continue;
+                var rest = core.slice(0, i) + core.slice(i + 1);
+                for (var j = 1; j < 4; j++) if (WEAK.indexOf(rest.charAt(j)) >= 0) add(rest.slice(0, j) + rest.slice(j + 1), 2);
+            }
+        }
+    }
+
+    // Les racines (parmi celles du dictionnaire) que cette forme peut venir de, de la plus simple à la plus lointaine : [{ root, cost }]. Vide si aucune.
+    function guessRoots(text) {
+        var key = normalizeHebrew(text);
+        if (!key || key.length < 3) return [];
+        var known = rootIndex();
+        var found = {};
+        // Chaque préfixe de mot (ד ו ה ב ל כ מ ש) retiré compte une unité ; chaque préfixe et chaque terminaison verbale aussi.
+        prefixVariants(key).forEach(function (variant, vi) {
+            VERB_PREFIXES.forEach(function (p, pi) {
+                if (p && variant.indexOf(p) !== 0) return;
+                VERB_SUFFIXES.forEach(function (suf, si) {
+                    var core = variant.slice(p.length);
+                    if (suf) {
+                        if (core.length - suf.length < 2 || core.slice(core.length - suf.length) !== suf) return;
+                        core = core.slice(0, core.length - suf.length);
+                    }
+                    coreRoots(core).forEach(function (c) {
+                        if (!known[c.root]) return;
+                        var cost = c.cost + vi + (p ? 1 : 0) + (suf ? 1 : 0);
+                        if (found[c.root] === undefined || cost < found[c.root]) found[c.root] = cost;
+                    });
+                });
+            });
+        });
+        var all = Object.keys(found).map(function (r) { return { root: r, cost: found[r] }; }).sort(function (a, b) { return a.cost - b.cost || (a.root < b.root ? -1 : 1); });
+        // Les hypothèses bien plus lointaines que la meilleure ne sont que du bruit.
+        return all.filter(function (g) { return g.cost <= all[0].cost + 1; });
+    }
+
     function searchAramaic(text) {
         var key = normalizeHebrew(text);
         if (!key) return { kind: 'empty', results: [] };
@@ -176,6 +260,20 @@
             var seen = {};
             fam.forEach(function (e) { seen[e.id] = true; });
             return { kind: 'root', root: fam[0].root, family: fam, results: fam.concat(results.filter(function (e) { return !seen[e.id]; })) };
+        }
+        // Rien ne correspond : on tente le repli par la racine (une hypothèse : au plus trois racines, les verbes d'abord dans chaque famille).
+        if (!results.length) {
+            var guessed = guessRoots(key).slice(0, 3);
+            if (guessed.length) {
+                var index = rootIndex();
+                var list = [];
+                guessed.forEach(function (g) {
+                    index[g.root].slice().sort(function (a, b) { return (b.key === g.root) - (a.key === g.root) || (b.cat === 'verbe') - (a.cat === 'verbe') || a.id - b.id; }).forEach(function (e) {
+                        if (list.indexOf(e) === -1) list.push(e);
+                    });
+                });
+                return { kind: 'guess', roots: guessed.map(function (g) { return g.root; }), results: list.slice(0, MAX_RESULTS) };
+            }
         }
         return { kind: 'aramaic', results: results, formHits: kept.filter(function (s) { return s.form; }).map(function (s) { return s.entry; }) };
     }
@@ -334,7 +432,7 @@
     return {
         ENTRIES: ENTRIES, CATEGORIES: CATEGORIES, TREATISE_CATEGORIES: TREATISE_CATEGORIES, FUNCTION_CATEGORIES: FUNCTION_CATEGORIES, TIERS: TIERS, PREFIXES: PREFIXES,
         ABBREVIATIONS: ABBREVIATIONS, ABBR_CATEGORIES: ABBR_CATEGORIES, SAGES: SAGES, SAGE_GROUPS: SAGE_GROUPS,
-        entryById: entryById, family: family, search: search, filter: filter, categoryStats: categoryStats,
+        entryById: entryById, family: family, guessRoots: guessRoots, search: search, filter: filter, categoryStats: categoryStats,
         searchAbbreviations: searchAbbreviations, filterAbbreviations: filterAbbreviations, sigleOf: sigleOf, wordOf: wordOf, sagesOf: sagesOf,
         searchSages: searchSages, filterSages: filterSages, sageByName: sageByName
     };

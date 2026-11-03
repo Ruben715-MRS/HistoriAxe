@@ -450,7 +450,12 @@ function toolGemaraRender() {
         { title: t('tools.gemara_cat_group_function'), values: GemaraCore.FUNCTION_CATEGORIES },
         { title: t('tools.gemara_cat_group_treatise'), values: GemaraCore.TREATISE_CATEGORIES }
     ], v => t(v === 'all' ? 'tools.gemara_cat_all' : 'tools.gemara_cat_' + v));
-    if (found.kind === 'root') {
+    if (found.kind === 'guess') {
+        // Aucun mot ni aucune forme écrite : une hypothèse par la racine, annoncée comme telle.
+        msg.textContent = t(found.roots.length === 1 ? 'tools.gemara_guess_one' : 'tools.gemara_guess_many', {
+            form: '⁨' + toolEl('tool-gemara-input').value.trim() + '⁩', roots: found.roots.map(r => '⁨' + r + '⁩').join(' · '), n: found.results.length
+        });
+    } else if (found.kind === 'root') {
         msg.textContent = t('tools.gemara_family', { root: '⁨' + found.root + '⁩', n: found.family.length });
     } else if (found.kind === 'all' && gemaraTier === 'all' && gemaraCat === 'all') {
         msg.textContent = t('tools.gemara_all', { n: found.results.length });

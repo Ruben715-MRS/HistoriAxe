@@ -1132,6 +1132,31 @@ test('dictionnaire araméen : le filtre de catégorie est une liste déroulante 
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
+test('dictionnaire araméen : une forme conjuguée absente du dictionnaire mène à sa racine, annoncée comme une hypothèse', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Dictionnaire français – araméen');
+    const message = page.locator('#tool-gemara-msg');
+    const cartes = page.locator('#tool-gemara-list .lex-card');
+
+    // « אזלינן » (nous allons) n'est écrit dans aucune entrée : le mot de la racine אזל est proposé, avec l'avertissement.
+    await page.locator('#tool-gemara-input').fill('אזלינן');
+    await expect(message).toContainText('hypothèse');
+    await expect(message).toContainText('racine');
+    await expect(cartes.first().locator('.lex-he')).toHaveText('אֲזַל');
+
+    // Un futur de racine faible : « ניכול » (nous mangerons) mène à אֲכַל.
+    await page.locator('#tool-gemara-input').fill('ניכול');
+    await expect(cartes.first().locator('.lex-he')).toHaveText('אֲכַל');
+    await expect(message).toContainText('hypothèse');
+
+    // Un mot qui existe, lui, ne passe jamais par l'hypothèse.
+    await page.locator('#tool-gemara-input').fill('דינא');
+    await expect(message).not.toContainText('hypothèse');
+
+    // Pas de défilement horizontal sur un téléphone.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
 test('offrandes et sacrifices : sept onglets à filtrer, additionner et parcourir', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await ouvrir(page, 'Offrandes et sacrifices');

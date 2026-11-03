@@ -801,7 +801,7 @@
 קָא	qa	verbe	marque l’action en cours ou l’insistance (« il est en train de dire »)	-	araméen			1	Petit mot placé devant un verbe pour dire qu’on est en train de faire quelque chose, ou pour insister : קָא אָמַר « il dit (là) », קָא מִיפַּלְגִי « ils sont en désaccord sur ceci ».
 מָצֵי	matsé	verbe	il peut ; il est capable de	מצי	araméen	מצינן מצית מצו מצית		1	Verbe très fréquent dans le raisonnement : לָא מָצֵי « il ne peut pas (dire cela) ».
 נִיחָא	nia	verbe	ça va ; ça s’explique bien	נוח	araméen			1	Se dit quand une explication ou un cas se comprend sans difficulté : הָא נִיחָא « cela, c’est clair ».
-אַקְשִׁי	aqchi	verbe	il a objecté	-	araméen	מקשי מקשינן אקשינן		2	Il pose une question difficile sur ce qui vient d’être dit ; le participe מַקְשֵׁי introduit l’objection.
+אַקְשִׁי	aqchi	verbe	il a objecté	קשי	araméen	מקשי מקשינן אקשינן		2	Il pose une question difficile sur ce qui vient d’être dit ; le participe מַקְשֵׁי introduit l’objection.
 רָמֵי	ramé	verbe	il oppose (un texte à un autre)	רמי	araméen	רמינן רמינהו מרמי		2	On confronte deux sources qui se contredisent : רָמֵי « ceci contredit cela », רָמִינְהוּ « on les a opposés ».
 שָׁרֵי	charé	verbe	il permet ; permis	שרי	araméen	שרא שרינן משרי		1	Le contraire d’אָסוּר. Peut aussi vouloir dire « il commence » dans certains contextes.
 אָסַר	assar	verbe	il a interdit	אסר	hébreu	אסרה אסרו		2	Le contraire de שָׁרֵי ou de הִתִּיר.
@@ -832,10 +832,10 @@
 קָרַב	qarav	verbe	il s’est approché ; il a offert	קרב	hébreu	קרבו מקריב		3	Aussi : l’offrande qu’on « approche » de l’autel.
 חָלַק	ḥalaq	verbe	il a partagé ; il a divergé	חלק	hébreu	חלקו חולק חולקין		2	Partager un bien, ou ne pas être d’accord.
 דָּחֵי	daḥé	verbe	il repousse ; il rejette (un argument)	דחי	araméen	דחינן דחה דחו מדחי		2	Écarter une preuve ou une explication : דָּחֵי « il la repousse ».
-סַיֵּיעַ	sayyéaʿ	verbe	il a soutenu ; il a appuyé	-	araméen	מסייע סייעיה		3	Apporter une preuve à une opinion : מְסַיֵּיעַ לֵיהּ « il l’appuie ».
+סַיֵּיעַ	sayyéaʿ	verbe	il a soutenu ; il a appuyé	סיע	araméen	מסייע סייעיה		3	Apporter une preuve à une opinion : מְסַיֵּיעַ לֵיהּ « il l’appuie ».
 לָמַד	lamad	verbe	il a appris ; il a étudié	למד	hébreu	למדו לומד		2	Le verbe de la déduction : « il l’a appris de… ».
-הוֹרָה	hora	verbe	il a enseigné la règle ; il a rendu une décision	-	hébreu	הורו		3	Rendre une décision de halakha.
-הִתִּיר	hittir	verbe	il a rendu permis	-	hébreu	התירו		3	Le contraire d’אָסַר.
+הוֹרָה	hora	verbe	il a enseigné la règle ; il a rendu une décision	ירה	hébreu	הורו		3	Rendre une décision de halakha.
+הִתִּיר	hittir	verbe	il a rendu permis	נתר	hébreu	התירו		3	Le contraire d’אָסַר.
 טִהֵר	tihér	verbe	il a rendu pur	טהר	hébreu	טיהר מטהר טהרו		3	Rendre pur ; le contraire de טִמֵּא.
 זָכָה	zakha	verbe	il a gagné ; il a acquis	זכה	hébreu	זוכה זכו מזכה		3	Obtenir un droit ou un mérite : « il a acquis ».
 קָנָה	qana	verbe	il a acquis ; il a acheté	קנה	hébreu	קנו קונה		2	Le verbe de קִנְיָן.
@@ -851,7 +851,7 @@
 שָׁאַל	chaal	verbe	il a demandé	שאל	hébreu	שאלו		2	L’équivalent hébreu de שְׁאֵיל.
 הֵשִׁיב	héchiv	verbe	il a répondu ; il a rendu	שוב	hébreu	השיבו משיב		2	Répondre, ou rendre un bien.
 הוֹסִיף	hossif	verbe	il a ajouté	יסף	hébreu	הוסיפו מוסיף		2	Ajouter à un montant ou à une règle.
-הִתְחִיל	hitḥil	verbe	il a commencé	-	hébreu	התחילו מתחיל		2	Entamer une action ou un discours.
+הִתְחִיל	hitḥil	verbe	il a commencé	חלל	hébreu	התחילו מתחיל		2	Entamer une action ou un discours.
 גָּמַר	gamar	verbe	il a terminé ; il a décidé	גמר	hébreu	גמרו גומר		2	Terminer, ou conclure. Voisin de גְּמָרָא.
 שָׁתָה	chata	verbe	il a bu	שתה	hébreu	שתו שותה		2	Le verbe de la boisson.
 לָבַשׁ	lavach	verbe	il a porté (un vêtement)	לבש	hébreu	לבשו לובש		3	Se vêtir.
