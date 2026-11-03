@@ -1,19 +1,23 @@
 // =========================================================================
-// === ROULEAU DE LA TORAH (lecteur continu, paracha par paracha) ===
+// === ROULEAU DE LA TORAH (lecteur page par page, rendu façon Tikkoun Korim) ===
 // =========================================================================
-// Le texte intégral, en colonne justifiée comme sur un rouleau, qui défile de paracha en paracha. Un bouton en bas à droite
-// affiche ou masque les voyelles et les accents ; le menu (le nom de la paracha en haut) permet d'en choisir une, ou de la
-// chercher. Le texte vient de js/torahCore.js (data/torah/torah.json) et les paraschiyot de data/torah/parashot.json.
-// Les textes sous `tools.torah_reader_*` de ui/fr.json. Tout ce qui vient du texte passe par textContent.
+// Une page du lecteur = une page de la source (data/torah/torah.json, lu par js/torahCore.js), avec les mêmes lignes, les mêmes
+// colonnes et les mêmes marges que tikkun.io (akivajgordon/tikkun.io, MIT) : versets à droite, aliyot en bleu à droite, lignes
+// justifiées, séparation entre les pages. Le bouton en bas à droite alterne avec voyelles (le qere est surligné) et sans voyelles
+// (les consonnes du ketiv) ; la touche Maj. fait la même chose. Le nom en haut suit la paracha visible. Le menu choisit une paracha.
+// Les styles `.tk-*` sont adaptés de css/page.css et css/master.css du dépôt tikkun.io. Tout ce qui vient du texte passe par
+// textContent (les accolades du qere sont traduites en éléments, jamais en HTML).
 
-const TORAH_READER_VOWELS_KEY = 'historiaxe_torah_reader_vowels';
+const TORAH_READER_ANNOTATIONS_KEY = 'historiaxe_torah_reader_annotations';
 let torahReaderBlocks = null;
-let torahReaderRanges = null;
-let torahReaderData = null;   // { books, parashot } de data/torah/parashot.json
-let torahReaderVowels = 'full';
-let torahReaderNext = 0;      // index de la prochaine paracha à ajouter au défilement
+let torahReaderRanges = null;   // paraschiyot : [{ index, start, end }]
+let torahReaderData = null;     // { books, parashot } de data/torah/parashot.json
+let torahReaderPages = null;    // pages de la source : [{ start, end }]
+let torahReaderNextPage = 0;    // prochaine page à ajouter au défilement
 let torahReaderObserver = null;
 let torahReaderParashotPromise = null;
+let torahReaderScrollBound = false;
+let torahReaderTitleFrame = 0;
 
 function torahReaderLoadParashot() {
     if (!torahReaderParashotPromise) {
@@ -24,29 +28,23 @@ function torahReaderLoadParashot() {
     return torahReaderParashotPromise;
 }
 
-function torahReaderRememberVowels() {
-    try { return localStorage.getItem(TORAH_READER_VOWELS_KEY) === 'consonants' ? 'consonants' : 'full'; } catch (e) { return 'full'; }
-}
+function torahReaderBody() { return toolEl('torah-reader-body'); }
 
-function torahReaderSaveVowels(mode) {
-    try { localStorage.setItem(TORAH_READER_VOWELS_KEY, mode); } catch (e) { /* stockage indisponible : le choix vaut pour cette session */ }
-}
-
-let torahReaderScrollBound = false;
 function toolTorahReaderInit() {
     if (!torahReaderScrollBound) {
-        toolEl('torah-reader-body').addEventListener('scroll', torahReaderTrackTitle, { passive: true });
+        torahReaderBody().addEventListener('scroll', torahReaderScheduleTitle, { passive: true });
+        document.addEventListener('keydown', torahReaderShiftKey);
         torahReaderScrollBound = true;
     }
     torahReaderTogglePicker(false);
-    torahReaderVowels = torahReaderRememberVowels();
-    torahReaderSyncVowelButton();
+    torahReaderApplyAnnotations(torahReaderRemembered());
     const msg = toolEl('torah-reader-msg');
     msg.textContent = t('tools.torah_loading');
     toolEl('torah-reader-retry').classList.add('hidden');
     if (torahReaderBlocks) { msg.textContent = ''; torahReaderOpenFirst(); return; }
     Promise.all([TorahCore.load(), torahReaderLoadParashot()]).then(([blocks, data]) => {
         torahReaderBlocks = blocks;
+        torahReaderPages = blocks.pages;
         torahReaderData = data;
         torahReaderRanges = TorahCore.parashaRanges(blocks, data.parashot.map(p => ({ book: p.book, c: p.c, v: p.v })));
         msg.textContent = '';
@@ -58,131 +56,196 @@ function toolTorahReaderInit() {
     });
 }
 
-// Ouvre le rouleau à la première paracha (la Genèse) ; un choix précédent est rappelé par torahReaderGo depuis le menu.
 function torahReaderOpenFirst() {
-    if (!torahReaderRanges) return;
-    if (toolEl('torah-reader-body').childElementCount === 0) torahReaderGo(0);
+    if (torahReaderRanges && torahReaderBody().childElementCount === 0) torahReaderGo(0);
 }
 
-// Vide le lecteur et commence à la paracha `k` ; le défilement ajoute les suivantes, avant un repère invisible en bas.
-function torahReaderGo(k) {
-    const body = toolEl('torah-reader-body');
-    toolClear(body);
-    torahReaderNext = k;
-    if (torahReaderObserver) torahReaderObserver.disconnect();
-    torahReaderObserver = null;
-    const sentinel = document.createElement('div');
-    sentinel.id = 'torah-reader-sentinel';
-    body.appendChild(sentinel);
-    if (typeof IntersectionObserver === 'function') {
-        torahReaderObserver = new IntersectionObserver(entries => {
-            if (entries.some(e => e.isIntersecting)) torahReaderAppendMore(torahReaderNext);
-        }, { root: body, rootMargin: '900px 0px' });
-        torahReaderObserver.observe(sentinel);
-        torahReaderAppendMore(k);
-    } else {
-        // Sans IntersectionObserver : tout le rouleau d'un coup.
-        for (let i = k; i < torahReaderRanges.length; i++) torahReaderAppendMore(i);
-    }
-    body.scrollTop = 0;
-    torahReaderTrackTitle();
+// --- Annotations : avec voyelles (qere surligné) ou sans voyelles (ketiv) ----------------------
+
+function torahReaderRemembered() {
+    try { return localStorage.getItem(TORAH_READER_ANNOTATIONS_KEY) === 'off' ? 'off' : 'on'; } catch (e) { return 'on'; }
 }
 
-// Ajoute la paracha `k` juste avant le repère de fin (le repère reste donc en bas).
-function torahReaderAppendMore(k) {
-    if (k >= torahReaderRanges.length || k < torahReaderNext) return;
-    const body = toolEl('torah-reader-body');
-    torahReaderAppendParasha(k, body, document.getElementById('torah-reader-sentinel'));
-    torahReaderNext = k + 1;
-}
-
-function torahReaderAppendParasha(k, body, before) {
-    const p = torahReaderData.parashot[k];
-    const range = torahReaderRanges[k];
-    const section = document.createElement('section');
-    section.className = 'torah-parasha';
-    section.dataset.parasha = String(k);
-
-    const head = document.createElement('header');
-    head.className = 'torah-parasha-head';
-    const he = document.createElement('h3');
-    he.lang = 'he';
-    he.textContent = p.he;
-    const fr = document.createElement('p');
-    fr.className = 'torah-parasha-fr';
-    fr.textContent = p.fr;
-    head.appendChild(he);
-    head.appendChild(fr);
-    section.appendChild(head);
-
-    const column = document.createElement('div');
-    column.className = 'torah-column';
-    let chapter = null;
-    for (let i = range.start; i < range.end; i++) {
-        const block = torahReaderBlocks[i];
-        // Le premier verset d'un chapitre : une marque « Chapitre n » au-dessus de la ligne.
-        const first = block.verses.find(v => v.verse === 1);
-        if (first && first.chapter !== chapter) {
-            chapter = first.chapter;
-            const mark = document.createElement('p');
-            mark.className = 'torah-chapter-mark';
-            mark.textContent = t('tools.torah_reader_chapter', { n: chapter });
-            column.appendChild(mark);
-        }
-        const lines = TorahCore.blockLines(block, { vowels: torahReaderVowels, reading: 'qere' });
-        lines.forEach((text, j) => {
-            const line = document.createElement('p');
-            line.className = 'torah-sline' + (block.isPetucha && j === lines.length - 1 ? ' is-petucha' : '');
-            line.lang = 'he';
-            line.dir = 'rtl';
-            line.dataset.block = String(i);
-            line.dataset.line = String(j);
-            line.textContent = text;
-            column.appendChild(line);
-        });
-    }
-    section.appendChild(column);
-    body.insertBefore(section, before || null);
-}
-
-// Met à jour le texte de chaque ligne affichée (changement de voyelles), sans rien reconstruire.
-function torahReaderUpdateText() {
-    document.querySelectorAll('#torah-reader-body .torah-sline').forEach(el => {
-        const block = torahReaderBlocks[Number(el.dataset.block)];
-        const lines = TorahCore.blockLines(block, { vowels: torahReaderVowels, reading: 'qere' });
-        el.textContent = lines[Number(el.dataset.line)];
-    });
-}
-
-function torahReaderToggleVowels() {
-    torahReaderVowels = torahReaderVowels === 'full' ? 'consonants' : 'full';
-    torahReaderSaveVowels(torahReaderVowels);
-    torahReaderSyncVowelButton();
-    torahReaderUpdateText();
-}
-
-function torahReaderSyncVowelButton() {
+// Comme tikkun.io : « on » = annotations activées (avec voyelles), « off » = sans voyelles.
+function torahReaderApplyAnnotations(state) {
+    const root = toolEl('screen-torah-reader');
+    root.classList.toggle('tk-annotations-on', state === 'on');
+    root.classList.toggle('tk-annotations-off', state !== 'on');
     const btn = toolEl('torah-reader-vowels');
-    const on = torahReaderVowels === 'full';
+    const on = state === 'on';
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     const label = t(on ? 'tools.torah_reader_vowels_off' : 'tools.torah_reader_vowels_on');
     btn.setAttribute('aria-label', label);
     btn.title = label;
 }
 
-// Le nom en haut suit la paracha qui occupe la partie haute de l'écran.
-let torahReaderTitleFrame = 0;
-function torahReaderTrackTitle() {
-    cancelAnimationFrame(torahReaderTitleFrame);
-    torahReaderTitleFrame = requestAnimationFrame(() => {
-        const body = toolEl('torah-reader-body');
-        const sections = body.querySelectorAll('.torah-parasha');
-        let current = null;
-        const top = body.getBoundingClientRect().top + 90;
-        sections.forEach(s => { if (s.getBoundingClientRect().top <= top) current = s; });
-        if (!current) current = sections[0];
-        if (current) toolEl('torah-reader-he').textContent = torahReaderData.parashot[Number(current.dataset.parasha)].he;
+function torahReaderToggleVowels() {
+    const next = toolEl('screen-torah-reader').classList.contains('tk-annotations-on') ? 'off' : 'on';
+    try { localStorage.setItem(TORAH_READER_ANNOTATIONS_KEY, next); } catch (e) { /* stockage indisponible : valable pour cette session */ }
+    torahReaderApplyAnnotations(next);
+}
+
+// La touche Maj. bascule, comme dans tikkun.io, sauf quand on tape dans un champ.
+function torahReaderShiftKey(event) {
+    if (event.key !== 'Shift' || event.repeat) return;
+    if (toolEl('screen-torah-reader').classList.contains('hidden')) return;
+    const tag = document.activeElement && document.activeElement.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    torahReaderToggleVowels();
+}
+
+// --- Rendu des pages ----------------------------------------------------------------------------
+
+// Vide le lecteur et commence à la page qui contient la première ligne de la paracha `k`.
+function torahReaderGo(k) {
+    const body = torahReaderBody();
+    toolClear(body);
+    if (torahReaderObserver) torahReaderObserver.disconnect();
+    torahReaderObserver = null;
+    const startBlock = torahReaderRanges[k].start;
+    const page = torahReaderPageOf(startBlock);
+    torahReaderNextPage = page;
+    const sentinel = document.createElement('div');
+    sentinel.id = 'torah-reader-sentinel';
+    body.appendChild(sentinel);
+    if (typeof IntersectionObserver === 'function') {
+        torahReaderObserver = new IntersectionObserver(entries => {
+            if (entries.some(e => e.isIntersecting)) torahReaderAppendPage();
+        }, { root: body, rootMargin: '1200px 0px' });
+        torahReaderObserver.observe(sentinel);
+        torahReaderAppendPage();
+    } else {
+        while (torahReaderNextPage < torahReaderPages.length) torahReaderAppendPage();
+    }
+    // Place la première ligne de la paracha au milieu de l'écran, comme tikkun.io.
+    const row = body.querySelector('tr[data-block="' + startBlock + '"]');
+    if (row) row.scrollIntoView({ block: 'center' });
+    else body.scrollTop = 0;
+    torahReaderScheduleTitle();
+}
+
+function torahReaderPageOf(block) {
+    for (let k = 0; k < torahReaderPages.length; k++) {
+        if (block >= torahReaderPages[k].start && block < torahReaderPages[k].end) return k;
+    }
+    return 0;
+}
+
+// Ajoute la page suivante avant le repère de fin.
+function torahReaderAppendPage() {
+    if (torahReaderNextPage >= torahReaderPages.length) return;
+    const page = torahReaderPages[torahReaderNextPage];
+    torahReaderBody().insertBefore(torahReaderPageNode(page, torahReaderNextPage), document.getElementById('torah-reader-sentinel'));
+    torahReaderNextPage += 1;
+}
+
+// Étiquettes d'aliyot par bloc, calculées une fois par paracha (torahCore.aliyahLabels).
+const torahReaderLabelCache = {};
+function torahReaderLabelsOf(parashaIndex) {
+    if (!torahReaderLabelCache[parashaIndex]) {
+        const r = torahReaderRanges[parashaIndex];
+        torahReaderLabelCache[parashaIndex] = TorahCore.aliyahLabels(torahReaderBlocks, r.start, r.end, torahReaderData.parashot[parashaIndex].he);
+    }
+    return torahReaderLabelCache[parashaIndex];
+}
+
+function torahReaderParashaOf(block) {
+    for (let k = 0; k < torahReaderRanges.length; k++) {
+        if (block >= torahReaderRanges[k].start && block < torahReaderRanges[k].end) return k;
+    }
+    return 0;
+}
+
+function torahReaderPageNode(page, pageIndex) {
+    const node = document.createElement('div');
+    node.className = 'tk-page';
+    node.dataset.page = String(pageIndex);
+    const table = document.createElement('table');
+    for (let b = page.start; b < page.end; b++) {
+        const labels = torahReaderLabelsOf(torahReaderParashaOf(b))[b] || [];
+        table.appendChild(torahReaderRow(b, labels));
+    }
+    node.appendChild(table);
+    return node;
+}
+
+// Une ligne de la source : une colonne par texte de la ligne, un fragment par segment, avec les deux vues (annotée et non).
+function torahReaderRow(index, labels) {
+    const block = torahReaderBlocks[index];
+    const row = document.createElement('tr');
+    row.className = 'tk-row';
+    row.dataset.block = String(index);
+    const td = document.createElement('td');
+    td.className = 'tk-line' + (block.isPetucha ? ' tk-petucha' : '');
+    block.text.forEach(column => {
+        const col = document.createElement('div');
+        col.className = 'tk-column';
+        column.forEach(fragment => {
+            col.appendChild(torahReaderFragment(fragment, column.length > 1, true));
+            col.appendChild(torahReaderFragment(fragment, column.length > 1, false));
+        });
+        td.appendChild(col);
     });
+    const verses = document.createElement('span');
+    verses.className = 'tk-verses';
+    verses.textContent = TorahCore.versesRangeLabel(block.verses);
+    td.appendChild(verses);
+    if (labels && labels.length) {
+        const aliyot = document.createElement('span');
+        aliyot.className = 'tk-aliyot';
+        labels.forEach(label => {
+            const el = document.createElement('span');
+            el.className = 'tk-aliyah';
+            el.textContent = label;
+            aliyot.appendChild(el);
+        });
+        td.appendChild(aliyot);
+    }
+    row.appendChild(td);
+    return row;
+}
+
+// `annotated` : vue avec voyelles (le qere entre accolades devient un élément surligné) ; sinon les consonnes du ketiv.
+function torahReaderFragment(text, setuma, annotated) {
+    const span = document.createElement('span');
+    span.className = 'tk-fragment ' + (annotated ? 'tk-on' : 'tk-off') + (setuma ? ' tk-setuma' : '');
+    const filtered = annotated ? TorahCore.ketivText(text) : TorahCore.kriText(text);
+    // Les accolades de la vue annotée marquent les mots surlignés (qere) ; le texte reste en textContent.
+    const parts = filtered.split(/([{}])/);
+    let inside = false;
+    parts.forEach(part => {
+        if (part === '{') { inside = true; return; }
+        if (part === '}') { inside = false; return; }
+        if (!part) return;
+        if (inside) {
+            const mark = document.createElement('span');
+            mark.className = 'tk-ktiv-kri';
+            mark.textContent = part;
+            span.appendChild(mark);
+        } else {
+            span.appendChild(document.createTextNode(part));
+        }
+    });
+    return span;
+}
+
+// --- Titre : le livre et la paracha visibles ------------------------------------------------------
+
+function torahReaderScheduleTitle() {
+    cancelAnimationFrame(torahReaderTitleFrame);
+    torahReaderTitleFrame = requestAnimationFrame(torahReaderUpdateTitle);
+}
+
+function torahReaderUpdateTitle() {
+    const body = torahReaderBody();
+    if (!torahReaderRanges) return;
+    const rect = body.getBoundingClientRect();
+    const probe = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);  // le centre, comme tikkun.io
+    const row = probe && probe.closest ? probe.closest('.tk-row') : null;
+    const block = row ? Number(row.dataset.block) : (torahReaderRanges[0].start);
+    const k = torahReaderParashaOf(block);
+    const p = torahReaderData.parashot[k];
+    toolEl('torah-reader-he').textContent = torahReaderData.books[p.book - 1] + ' – ' + p.he;
 }
 
 // --- Menu des paraschiyot ----------------------------------------------------------------------
@@ -197,7 +260,7 @@ function torahReaderBuildList() {
     list.appendChild(torahReaderTable(''));
 }
 
-// Le tableau des paraschiyot, une colonne par livre ; avec une recherche, une liste simple des résultats.
+// Les paraschiyot, une colonne par livre ; avec une recherche, une liste des résultats.
 function torahReaderTable(query) {
     const wrap = document.createElement('div');
     const q = torahReaderNormalize(query);
@@ -213,7 +276,7 @@ function torahReaderTable(query) {
             col.appendChild(h);
             torahReaderData.parashot.forEach((p, k) => {
                 if (p.book - 1 !== b) return;
-                col.appendChild(torahReaderPickButton(p, k));
+                col.appendChild(torahReaderPickButton(p, k, false));
             });
             grid.appendChild(col);
         });

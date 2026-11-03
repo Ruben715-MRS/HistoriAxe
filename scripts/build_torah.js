@@ -15,13 +15,14 @@
 // d'entiers. Mesuré : 343 Ko compressés en gzip (254 Ko en brotli), contre 559 Ko pour les pages.
 //
 // Format v1 (champs du fichier) :
-//   v   version du format (1)
+//   v   version du format (2 ; 1 = sans débuts de page)
 //   n   nombre de blocs (une ligne de texte de la source chacun)
 //   t   blocs séparés par \n ; lignes d'un bloc séparées par \v ; segments d'une ligne séparés par \t.
 //       Le marqueur de petucha « #(פ) » est retiré du texte (il est dans p).
 //   vs  marqueurs de verset, à plat : [décalage de bloc, livre, chapitre, verset, …]
 //   p   indices des blocs qui portent une petucha
 //   a   aliyot, à plat : [décalage de bloc, standard ou -1, double ou -1, …]
+//   pg  premier bloc de chaque page de la source (une page = une page du Tikkoun Korim)
 // Les décalages sont relatifs au bloc précédent du même champ, ce qui garde les nombres petits.
 
 const fs = require('node:fs');
@@ -80,7 +81,11 @@ function encode(pages) {
         }
     });
 
-    return { v: 1, n: blocks.length, t: texts.join(BLOCK_SEP), vs, p, a };
+    // Débuts de page : une page de la source = un bloc de départ dans `pg` (la page suivante commence à la fin de celle-ci).
+    const pg = [];
+    let offset = 0;
+    for (const page of pages) { pg.push(offset); offset += page.length; }
+    return { v: 2, n: blocks.length, t: texts.join(BLOCK_SEP), vs, p, a, pg };
 }
 
 // Trouve le dossier des pages Torah, que --source désigne la racine du dépôt ou le dossier lui-même.

@@ -21,7 +21,7 @@
     'use strict';
 
     var DEFAULT_URL = 'data/torah/torah.json';
-    var FORMAT_VERSION = 1;
+    var FORMAT_VERSIONS = [1, 2];
     // Séparateurs du champ « t » (voir scripts/build_torah.js) : absents du texte hébreu.
     var BLOCK_SEP = '\n';
     var LINE_SEP = '\u000b';
@@ -47,7 +47,7 @@
 
     // Transforme le format compact en blocs au format de la source.
     function decode(compact) {
-        if (!compact || compact.v !== FORMAT_VERSION) throw new Error('Torah : version de format inconnue');
+        if (!compact || FORMAT_VERSIONS.indexOf(compact.v) < 0) throw new Error('Torah : version de format inconnue');
         var texts = compact.t.split(BLOCK_SEP);
         if (texts.length !== compact.n) throw new Error('Torah : nombre de blocs incohérent');
         if (compact.vs.length % 4 !== 0 || compact.a.length % 3 !== 0) throw new Error('Torah : index mal formé');
@@ -75,6 +75,11 @@
             var raw = texts[b] + (blocks[b].isPetucha ? PETUCHA_TOKEN : '');
             blocks[b].text = raw.split(LINE_SEP).map(function (line) { return line.split(SEG_SEP); });
         }
+        // Pages de la source : [{ start, end }] (fin exclue). Non énumérable, pour que les comparaisons JSON restent inchangées.
+        var pages = (compact.pg || [0]).map(function (start, k, all) {
+            return { start: start, end: k + 1 < all.length ? all[k + 1] : blocks.length };
+        });
+        Object.defineProperty(blocks, 'pages', { value: pages, enumerable: false });
         return blocks;
     }
 
@@ -159,6 +164,119 @@
         return ranges;
     }
 
+    // --- Rendu façon tikkun.io (akivajgordon/tikkun.io, MIT : src/text-filter.ts, src/hebrew-numeral.ts,
+    //     src/display-range.ts, src/view-model/aliyah-labeller.ts) ---------------------------------------------------
+
+    var NUN = '׆'; // nun hafukha, « ׆ »
+
+    // Vue « ketiv » (annotations activées) : le qere est entre accolades (surligné), le ketiv est retiré.
+    function ketivText(text) {
+        var t = text.replace('#(פ)', '')
+            .replace('(' + NUN + ')#', NUN + ' ')
+            .replace('#(' + NUN + ')', ' ' + NUN);
+        t = t.split(' ').map(function (mot) {
+            return mot.split('־').map(function (word) {
+                var parts = word.split('#');
+                return parts.length <= 1 ? parts[0] : parts.slice(1);
+            }).join('־');
+        }).join(' ');
+        return t.replace(/\[/g, '{').replace(/\]/g, '}');
+    }
+
+    // Vue « sans voyelles » (annotations désactivées) : les consonnes du ketiv seul.
+    function kriText(text) {
+        return text.replace('#(פ)', '')
+            .replace('(' + NUN + ')#', NUN + ' ')
+            .replace('#(' + NUN + ')', ' ' + NUN)
+            .replace(/־/g, ' ')
+            .replace(/#\[.+?\]/g, ' ')
+            .replace(new RegExp('[^א-ת\\s' + NUN + ']', 'g'), '')
+            .replace(/\s{2,}/g, ' ');
+    }
+
+    var HEB_LETTERS = [[400, 'ת'], [300, 'ש'], [200, 'ר'], [100, 'ק'], [90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'],
+        [40, 'מ'], [30, 'ל'], [20, 'כ'], [10, 'י'], [9, 'ט'], [8, 'ח'], [7, 'ז'], [6, 'ו'], [5, 'ה'], [4, 'ד'], [3, 'ג'], [2, 'ב'], [1, 'א']];
+
+    // Nombre en lettres hébraïques (15 et 16 s'écrivent טו et טז, pas יה et יו).
+    function hebrewNumeral(n) {
+        if (n <= 0) return '';
+        if (n === 15) return 'טו';
+        if (n === 16) return 'טז';
+        for (var i = 0; i < HEB_LETTERS.length; i++) {
+            if (n >= HEB_LETTERS[i][0]) return HEB_LETTERS[i][1] + hebrewNumeral(n - HEB_LETTERS[i][0]);
+        }
+        return '';
+    }
+
+    // Étiquette de versets d'une ligne : « א:א » pour un premier verset (chapitre et verset), « כא-כב » pour une plage.
+    function versesRangeLabel(verses) {
+        if (!verses.length) return '';
+        var labels = verses.map(function (v) {
+            var parts = [];
+            if (v.verse === 1) parts.push(hebrewNumeral(v.chapter));
+            parts.push(hebrewNumeral(v.verse));
+            return parts.join(':');
+        });
+        return labels.length === 1 ? labels[0] : labels[0] + '-' + labels[labels.length - 1];
+    }
+
+    var ALIYAH_ORDINALS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'ששי', 'שביעי'];
+    // La source compte les aliyot 1 à 7, puis le maftir sous le numéro 8.
+    function aliyahStartName(n, parashaHe) {
+        if (n === 8) return 'מפטיר';
+        if (n === 1) return parashaHe;
+        return ALIYAH_ORDINALS[n - 1] || '';
+    }
+    function aliyahEndName(n) {
+        if (n === 8) return 'מפטיר';
+        return ALIYAH_ORDINALS[n - 1] || '';
+    }
+
+    // Étiquettes d'aliyot par bloc, pour la paracha des blocs [start, end). Renvoie { indexDeBloc: [étiquettes] }.
+    // Une aliyah commence au premier verset de son bloc ; elle finit au verset qui précède la suivante.
+    // Une étiquette « סוף … » suit la fin d'une aliyah, comme dans tikkun.io (aliyah-labeller.ts).
+    function aliyahLabels(blocks, start, end, parashaHe) {
+        var verses = [];
+        var position = {};
+        for (var b = start; b < end; b++) {
+            blocks[b].verses.forEach(function (v) {
+                var key = v.book + ':' + v.chapter + ':' + v.verse;
+                if (!(key in position)) position[key] = verses.length;
+                verses.push({ key: key, block: b });
+            });
+        }
+        var aliyot = [];
+        for (var c = start; c < end; c++) {
+            var first = blocks[c].verses[0];
+            if (!first) continue;
+            blocks[c].aliyot.forEach(function (a) {
+                if (a.standard !== undefined) {
+                    aliyot.push({ n: a.standard, pos: position[first.book + ':' + first.chapter + ':' + first.verse] });
+                }
+            });
+        }
+        var startsAt = {};
+        var endsAt = {};
+        aliyot.forEach(function (a, k) {
+            (startsAt[a.pos] = startsAt[a.pos] || []).push(a.n);
+            var last = k + 1 < aliyot.length ? aliyot[k + 1].pos - 1 : verses.length - 1;
+            endsAt[last] = a.n;
+        });
+        var out = {};
+        var previousEnd = null;
+        verses.forEach(function (v, i) {
+            var starts = startsAt[i] || [];
+            var labels = starts.map(function (n) { return aliyahStartName(n, parashaHe); });
+            if (previousEnd !== null) {
+                var fin = 'סוף ' + aliyahEndName(previousEnd);
+                if (starts.length === 0 || starts.indexOf(previousEnd + 1) < 0) labels.push(fin);
+            }
+            previousEnd = endsAt.hasOwnProperty(i) ? endsAt[i] : null;
+            if (labels.length) (out[v.block] = out[v.block] || []).push.apply(out[v.block], labels);
+        });
+        return out;
+    }
+
     // Chargeur : `fetchFn(url)` doit renvoyer une réponse façon fetch. Renvoie une fonction `load()`
     // qui résout vers les blocs décodés ; le téléchargement n'a lieu qu'au premier appel.
     function createLoader(fetchFn, url) {
@@ -197,6 +315,11 @@
         blockLines: blockLines,
         chapterIndex: chapterIndex,
         verseBlockIndex: verseBlockIndex,
+        ketivText: ketivText,
+        kriText: kriText,
+        hebrewNumeral: hebrewNumeral,
+        versesRangeLabel: versesRangeLabel,
+        aliyahLabels: aliyahLabels,
         parashaRanges: parashaRanges,
         segmentText: segmentText,
         createLoader: createLoader,

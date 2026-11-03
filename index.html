@@ -2587,8 +2587,10 @@
         </header>
         <p class="tool-msg torah-reader-msg" id="torah-reader-msg" role="status"></p>
         <button type="button" class="btn hidden torah-reader-retry" id="torah-reader-retry" onclick="toolTorahReaderInit()" data-i18n="tools.torah_retry">Réessayer</button>
-        <main class="torah-reader-body" id="torah-reader-body" aria-label="Texte de la Torah"></main>
-        <button type="button" class="torah-reader-vowels" id="torah-reader-vowels" onclick="torahReaderToggleVowels()" aria-pressed="true"><span lang="he" aria-hidden="true">אָ</span></button>
+        <div class="tk-book" id="torah-reader-body" aria-label="Texte de la Torah"></div>
+        <div class="tk-toggle">
+            <button type="button" class="tk-annotations-toggle" id="torah-reader-vowels" aria-pressed="true" onclick="torahReaderToggleVowels()"><span class="tk-toggle-off" lang="he" aria-hidden="true">א</span><span class="tk-toggle-on" lang="he" aria-hidden="true">אֶ֨</span></button>
+        </div>
         <div class="torah-picker hidden" id="torah-reader-picker" role="dialog" aria-modal="true" aria-labelledby="torah-picker-title">
             <div class="torah-picker-head">
                 <h2 id="torah-picker-title" data-i18n="tools.torah_reader_pick">Choisir une paracha</h2>

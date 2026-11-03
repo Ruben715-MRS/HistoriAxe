@@ -171,7 +171,7 @@ test('encode refuse un séparateur dans le texte', () => {
 });
 
 test('decode refuse une version inconnue et un nombre de blocs incohérent', () => {
-    assert.throws(() => T.decode({ v: 2 }), /version/);
+    assert.throws(() => T.decode({ v: 3 }), /version/);
     assert.throws(() => T.decode(Object.assign({}, B.encode(PAGES), { n: 99 })), /nombre de blocs/);
 });
 
@@ -263,4 +263,52 @@ test('les premiers mots de quelques paraschiyot (consonnes) figurent au début d
         const starts = text.split('׃').some((seg) => seg.trim().startsWith(expect[p.he]));
         assert.ok(starts, `${p.he} : « ${expect[p.he]} » absent au début d'un verset`);
     });
+});
+
+// ---------------------------------------------------------------------------
+// Pages de la source et rendu tikkun.io (ketiv/kri, numéros, étiquettes d'aliyot)
+// ---------------------------------------------------------------------------
+
+test('pages : 245 pages de la source, contiguës, qui couvrent tous les blocs', () => {
+    const pages = blocks.pages;
+    assert.equal(pages.length, 245);
+    assert.equal(pages[0].start, 0);
+    assert.equal(pages[244].end, blocks.length);
+    for (let k = 0; k + 1 < pages.length; k++) assert.equal(pages[k].end, pages[k + 1].start);
+});
+
+test('ketivText / kriText : le qere est surligné dans la vue annotée, le ketiv seul sans voyelles', () => {
+    const src = 'הוצא#[הַיְצֵ֣א] אִתָּ֑ךְ';
+    assert.equal(T.ketivText(src), '{הַיְצֵ֣א} אִתָּ֑ךְ');
+    assert.equal(T.kriText(src), 'הוצא אתך');
+    assert.equal(T.kriText('בְּרֵאשִׁ֖ית בָּרָ֣א׃'), 'בראשית ברא');
+    assert.equal(T.kriText('וַיִּ֩צֶר־הָ֨אָדָ֜ם'), 'ויצר האדם');
+});
+
+test('hebrewNumeral : 15 et 16 en טו et טז, puis les nombres usuels', () => {
+    assert.equal(T.hebrewNumeral(15), 'טו');
+    assert.equal(T.hebrewNumeral(16), 'טז');
+    assert.equal(T.hebrewNumeral(17), 'יז');
+    assert.equal(T.hebrewNumeral(22), 'כב');
+    assert.equal(T.hebrewNumeral(400), 'ת');
+});
+
+test('versesRangeLabel : premier verset avec son chapitre, puis plage', () => {
+    assert.equal(T.versesRangeLabel([{ chapter: 1, verse: 1 }]), 'א:א');
+    assert.equal(T.versesRangeLabel([{ chapter: 4, verse: 21 }, { chapter: 4, verse: 22 }]), 'כא-כב');
+    assert.equal(T.versesRangeLabel([]), '');
+});
+
+test('aliyahLabels : Bamidbar et Naso portent les étiquettes de la capture (מפטיר en 4:17, נשא en 4:21)', () => {
+    const r = T.parashaRanges(blocks, PARASHOT.parashot.map((p) => ({ book: p.book, c: p.c, v: p.v })));
+    const labelsOf = (k) => {
+        const out = T.aliyahLabels(blocks, r[k].start, r[k].end, PARASHOT.parashot[k].he);
+        return Object.keys(out).map((b) => [blocks[b].verses.map((v) => v.chapter + ':' + v.verse).join(','), out[b]]);
+    };
+    const bamidbar = labelsOf(33);
+    assert.deepEqual(bamidbar[0], ['1:1', ['במדבר']]);
+    assert.ok(bamidbar.some(([v, l]) => v === '4:17,4:18' && l.includes('מפטיר')));
+    const naso = labelsOf(34);
+    assert.deepEqual(naso[0], ['4:21,4:22', ['נשא']]);
+    assert.ok(naso.some(([, l]) => l.includes('שני')));
 });
