@@ -17,8 +17,8 @@ function quickAction(id, emoji, label, attrs = '', disabled = false) {
 // Les outils de « Bible et tradition » en boutons ronds de l'accueil (profil « Religieux », voir js/viewProfileCore.js) :
 // clé = identifiant d'outil de js/app/tools.js ; [emoji, libellé court de repli]. Le libellé court tient sous un rond de
 // 64 px ; le titre complet de l'outil est dans l'infobulle.
-// Les volets dépliés sous la grille (Défis, Hasard, Dictionnaires, Généalogie) : un seul ouvert à la fois. `keepPicker` : le volet qu'on ouvre.
-const HOME_PICKERS = [['#discover-picker', '#btn-discover'], ['#challenge-picker', '#btn-daily'], ['#dictionaries-picker', '#btn-dictionaries'], ['#genealogy-picker', '#btn-genealogy']];
+// Les volets dépliés sous la grille (Défis, Hasard, Dictionnaires, Généalogie, Sainteté) : un seul ouvert à la fois. `keepPicker` : le volet qu'on ouvre.
+const HOME_PICKERS = [['#discover-picker', '#btn-discover'], ['#challenge-picker', '#btn-daily'], ['#dictionaries-picker', '#btn-dictionaries'], ['#genealogy-picker', '#btn-genealogy'], ['#holiness-picker', '#btn-holiness']];
 function closePickersExcept(root, keepPicker) {
     HOME_PICKERS.forEach(([pickerSel, btnSel]) => {
         if (pickerSel === keepPicker) return;
@@ -33,7 +33,7 @@ const HOME_TOOL_BUTTONS = {
     genealogy: ['🌳', 'Généalogie'],
     biblical: ['📜', 'Cartes'],
     measures: ['⚖️', 'Mesures'],
-    korbanot: ['🐑', 'Sacrifices'],
+    korbanot: ['🐑', 'Sainteté'],
     commandments: ['🕎', 'Textes'],
     gematria: ['🔢', 'Guématria']
 };
@@ -132,6 +132,9 @@ function initCategories() {
     // « Généalogie » déplie deux choix, « Tanakh » (la généalogie biblique) et « Sages » (la chaîne de transmission), comme « Dictionnaires ».
     quick.genealogy = quickAction('btn-genealogy', HOME_TOOL_BUTTONS.genealogy[0], quickLabel('viewprofile.qa_genealogy', 'Généalogie'),
         `title="${escapeHtml(quickLabel('tools.genealogy_title', 'Généalogie biblique'))}" aria-expanded="false" aria-controls="genealogy-picker"`);
+    // « Sainteté » (le mouton, ex-« Sacrifices ») déplie deux choix, « Sacrifices » (offrandes et sacrifices) et « Unions » (statuts et unions interdites).
+    quick.korbanot = quickAction('btn-holiness', HOME_TOOL_BUTTONS.korbanot[0], quickLabel('viewprofile.qa_korbanot', HOME_TOOL_BUTTONS.korbanot[1]),
+        `title="${escapeHtml(quickLabel('viewprofile.qa_korbanot', HOME_TOOL_BUTTONS.korbanot[1]))}" aria-expanded="false" aria-controls="holiness-picker"`);
     const gridSection = document.createElement('section');
     gridSection.className = 'w-full';
     gridSection.style.marginTop = '24px';
@@ -145,6 +148,16 @@ function initCategories() {
                     <button type="button" class="challenge-picker-btn" id="btn-genealogy-sages">
                         <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">חכמים</span>
                         <span>${t('categories.genealogy_sages')}</span>
+                    </button>
+                </div>
+                <div class="challenge-picker hidden" id="holiness-picker">
+                    <button type="button" class="challenge-picker-btn" id="btn-holiness-sacrifices">
+                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">קרבנות</span>
+                        <span>${t('categories.holiness_sacrifices')}</span>
+                    </button>
+                    <button type="button" class="challenge-picker-btn" id="btn-holiness-unions">
+                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">עריות</span>
+                        <span>${t('categories.holiness_unions')}</span>
                     </button>
                 </div>
                 <div class="challenge-picker hidden" id="discover-picker">
@@ -272,7 +285,7 @@ function initCategories() {
     // « Dictionnaires » (profil « Religieux ») : déplie « Hébreu » et « Araméen » sous la grille, comme « Défis » ; un seul volet à la fois.
     // « Retour » d'un dictionnaire ouvert d'ici ramène à l'accueil.
     // « Généalogie » (profil « Religieux ») : déplie « Tanakh » (la généalogie biblique) et « Sages » (la chaîne de transmission).
-    // Un seul volet à la fois, parmi « Défis », « Hasard », « Dictionnaires » et « Généalogie ».
+    // Un seul volet à la fois, parmi « Défis », « Hasard », « Dictionnaires », « Généalogie » et « Sainteté ».
     const btnGen = gridSection.querySelector('#btn-genealogy');
     const genPicker = gridSection.querySelector('#genealogy-picker');
     if (btnGen && genPicker) {
@@ -283,6 +296,19 @@ function initCategories() {
         };
         gridSection.querySelector('#btn-genealogy-tanakh').onclick = () => openTool('genealogy', 'screen-categories');
         gridSection.querySelector('#btn-genealogy-sages').onclick = () => openTool('transmission', 'screen-categories');
+    }
+    // « Sainteté » (profil « Religieux ») : déplie « Sacrifices » (offrandes et sacrifices) et « Unions » (statuts et unions).
+    // « Retour » d'un de ces outils ramène à l'accueil.
+    const btnHoliness = gridSection.querySelector('#btn-holiness');
+    const holinessPicker = gridSection.querySelector('#holiness-picker');
+    if (btnHoliness && holinessPicker) {
+        btnHoliness.onclick = () => {
+            const nowOpen = holinessPicker.classList.toggle('hidden') === false;
+            btnHoliness.setAttribute('aria-expanded', String(nowOpen));
+            if (nowOpen) closePickersExcept(gridSection, '#holiness-picker');
+        };
+        gridSection.querySelector('#btn-holiness-sacrifices').onclick = () => openTool('korbanot', 'screen-categories');
+        gridSection.querySelector('#btn-holiness-unions').onclick = () => openTool('statuts', 'screen-categories');
     }
     const btnDicts = gridSection.querySelector('#btn-dictionaries');
     const dictsPicker = gridSection.querySelector('#dictionaries-picker');

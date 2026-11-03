@@ -48,7 +48,9 @@
     "dictionaries_hebrew": "Hébreu",
     "dictionaries_aramaic": "Araméen",
     "genealogy_tanakh": "Tanakh",
-    "genealogy_sages": "Sages"
+    "genealogy_sages": "Sages",
+    "holiness_sacrifices": "Sacrifices",
+    "holiness_unions": "Unions"
   },
   "subcategories": {
     "choose_region": "Choisissez une région / sous-catégorie",
@@ -5370,7 +5372,7 @@
     "qa_genealogy": "Généalogie",
     "qa_biblical": "Cartes",
     "qa_measures": "Mesures",
-    "qa_korbanot": "Sacrifices",
+    "qa_korbanot": "Sainteté",
     "qa_commandments": "Textes",
     "qa_dictionaries": "Dictionnaires",
     "qa_gematria": "Guématria",
