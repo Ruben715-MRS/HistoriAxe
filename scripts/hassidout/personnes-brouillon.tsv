@@ -1,0 +1,32 @@
+# Hassidout : BROUILLON du jeu de données (non chargé par l'application). À vérifier avant intégration.
+# Colonnes (séparées par des TABULATIONS) :
+#   id | nom français | nom hébreu | courant | naissance | décès | maîtres (ids, séparés par « ; ») | lien de succession (id du père ou du prédécesseur, ou vide) | certitude | source / remarque
+# Certitude : « sûr » = dates et rôle largement attestés ; « à vérifier » = dates approximatives ou filiation incertaine à confirmer dans une source.
+# Les dates sont approximatives (« c. » = environ) ; la vie du Baal Chem Tov est surtout connue par des récits hagiographiques.
+# Les liens de succession (fils, successeur) ne sont PAS des liens maître → élève : ils seront tracés à part dans l'application.
+bst	Israël ben Éliézer (Baal Chem Tov)	ישראל בן אליעזר בעל שם טוב	fondateur	c. 1698	1760			sûr	Fondateur. Sources : Shivhei HaBesht, Keter Shem Tov (hagiographies).
+maggid	Dov Ber de Mezeritch (le Maggid)	דב בער ממעזריטש	Mezeritch	c. 1704	1772	bst		sûr	Disciple direct du Baal Chem Tov, il dirige le cercle de Mezeritch.
+yaakov_yosef	Yaakov Yosef de Polonnoye	יעקב יוסף מפולנאה	fondateur	c. 1710	1783	bst		sûr	Premier chroniqueur du mouvement (Toldot Yaakov Yosef).
+elimelech	Elimelech de Lijensk	אלימלך מליז'נסק	Mezeritch	1717	1787	maggid		sûr	Auteur du Noam Elimelech.
+levi_yitzhak	Levi Yitzhak de Berditchev	לוי יצחק מברדיצ'ב	Mezeritch	1740	1809	maggid		sûr	Connu pour son plaidoyer envers Dieu en faveur d'Israël.
+schneur	Schneour Zalman de Liadi	שניאור זלמן מליאדי	Habad	1745	1812	maggid		sûr	Fondateur de Habad (Chabad).
+menahem_mendel_vitebsk	Menahem Mendel de Vitebsk	מנחם מנדל מויטבסק	Habad	c. 1730	1788	maggid		à vérifier	Disciple du Maggid. Rôle dans la transmission de Habad à confirmer.
+naftali_ropshitz	Naftali Tzvi de Ropshitz	נפתלי צבי מרופשיץ	Mezeritch	c. 1760	1827	elimelech		à vérifier	Dates et lignée à confirmer.
+menahem_nahum	Menahem Nahum de Tchernobyl	מנחם נחום מצ'רנוביל	Mezeritch	c. 1730	1797	maggid		à vérifier	Fondateur de la dynastie de Tchernobyl.
+moshe_leib	Moshe Leib de Sassov	משה לייב מסאסוב	Mezeritch	c. 1745	1807	maggid		à vérifier	Disciple du Maggid.
+shlomo_karlin	Shlomo de Karlin	שלמה מקרלין	Mezeritch	c. 1738	1792	maggid		à vérifier	Dates et rôle à confirmer.
+yaakov_yitzhak	Yaakov Yitzhak « le Juif » de Pshischa	יעקב יצחק היהודי מפשיסחא	Pshischa		c. 1814		 	à vérifier	Maître de Simha Bunem de Pshischa. Maîtres à confirmer.
+simhah_bunem	Simha Bunem de Pshischa	שמחה בונם מפשיסחא	Pshischa	c. 1765	1827	yaakov_yitzhak		à vérifier	Maître de Menahem Mendel de Kotzk.
+menahem_mendel_kotzk	Menahem Mendel de Kotzk	מנחם מנדל מקוצק	Kotzk	c. 1787	1859	simhah_bunem		à vérifier	Fondateur de l'école de Kotzk.
+yitzhak_meir_ger	Yitzhak Meir Alter de Ger (Hidushei HaRim)	יצחק מאיר אלתר מגור	Ger	1798	1866	simhah_bunem		à vérifier	Fondateur de la dynastie de Ger. Lien avec Simha Bunem à confirmer.
+israel_ruzhin	Israël Friedman de Ruzhin	ישראל פרידמן מרוז'ין	Ruzhin	1796	1850			à vérifier	Fondateur de la dynastie de Ruzhin. Filiation à confirmer.
+shalom_belz	Shalom Rokeach de Belz	שלום רוקח מבלז	Belz	c. 1779	1855			à vérifier	Fondateur de la dynastie de Belz.
+yoel_satmar	Yoel Teitelbaum de Satmar	יואל טייטלבוים מסאטמר	Satmar	1887	1979			à vérifier	Dates sûres ; filiation et rattachement à confirmer.
+nahman	Nahman de Breslev (Bratslav)	נחמן מברסלב	Breslev	1772	1810			sûr	Arrière-petit-fils du Baal Chem Tov par sa mère (descendance, pas maître).
+nathan	Nathan de Breslev	נתן מברסלב	Breslev	1780	1844	nahman		sûr	Disciple et principal éditeur de Rabbi Nahman.
+dov_ber_mitteler	Dov Ber de Lubavitch (le Mitteler Rebbe)	דב בער מליובאוויטש	Habad	1773	1827		schneur	sûr	Fils de Schneour Zalman, deuxième dirigeant de Habad.
+menahem_mendel_tsemah	Menahem Mendel de Lubavitch (Tsemah Tsedek)	מנחם מנדל מליובאוויטש (צמח צדק)	Habad	1789	1866		dov_ber_mitteler	sûr	Fils du précédent.
+shmuel_maharash	Shmuel de Lubavitch (Maharash)	שמואל מליובאוויטש (מהרש"ב)	Habad	1834	1882		menahem_mendel_tsemah	sûr	Fils du précédent.
+sholom_dovber	Sholom DovBer de Lubavitch (Rashab)	שלום דובער מליובאוויטש (רש"ב)	Habad	1860	1920		shmuel_maharash	sûr	Fils du précédent.
+yosef_yitzhak	Yosef Yitzhak de Lubavitch (Rayatz)	יוסף יצחק מליובאוויטש (רי"צ)	Habad	1880	1950		sholom_dovber	sûr	Fils du précédent.
+menahem_mendel_schneerson	Menahem Mendel Schneerson (le Rabbi de Loubavitch)	מנחם מנדל שניאורסון	Habad	1902	1994		yosef_yitzhak	sûr	Gendre du précédent. Pas de successeur désigné. La succession et le statut messianique qui lui est attribué par une partie de la communauté sont des questions disputées : à présenter sans trancher.
