@@ -2622,8 +2622,10 @@
                 <h2 id="torah-picker-title" data-i18n="tools.torah_reader_pick">Choisir une paracha</h2>
                 <button type="button" class="torah-picker-close" onclick="torahReaderTogglePicker(false)" aria-label="Fermer" data-i18n-attr="aria-label:tools.torah_reader_close">×</button>
             </div>
-            <input type="search" id="torah-reader-search" class="tool-input torah-picker-search" placeholder="Rechercher une paracha" aria-label="Rechercher une paracha" data-i18n-attr="placeholder:tools.torah_reader_search,aria-label:tools.torah_reader_search" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="torahReaderSearch(this.value)">
-            <div id="torah-reader-list"></div>
+            <div class="torah-picker-body">
+                <input type="search" id="torah-reader-search" class="tool-input torah-picker-search" placeholder="Rechercher une paracha" aria-label="Rechercher une paracha" data-i18n-attr="placeholder:tools.torah_reader_search,aria-label:tools.torah_reader_search" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="torahReaderSearch(this.value)">
+                <div id="torah-reader-list"></div>
+            </div>
         </div>
     </div>
     <div id="screen-tool-gemara" class="list-screen hidden">
