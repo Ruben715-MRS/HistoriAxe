@@ -36,7 +36,9 @@
     var CATEGORIES = Data.CATEGORIES.slice();
     // Les catégories propres à un traité (Chabbat, Pessahim…) et celles qui servent partout : le filtre les range en deux groupes.
     var TREATISE_CATEGORIES = Data.TREATISE_CATEGORIES.slice();
-    var FUNCTION_CATEGORIES = CATEGORIES.filter(function (c) { return TREATISE_CATEGORIES.indexOf(c) < 0; });
+    // Les catégories par thème (l'agriculture et la Terre d'Israël : Zeraïm) : ni une fonction ni un traité de la Guémara.
+    var THEME_CATEGORIES = Data.THEME_CATEGORIES.slice();
+    var FUNCTION_CATEGORIES = CATEGORIES.filter(function (c) { return TREATISE_CATEGORIES.indexOf(c) < 0 && THEME_CATEGORIES.indexOf(c) < 0; });
     var TIERS = [1, 2, 3];
     var ABBR_CATEGORIES = Data.ABBR_CATEGORIES.slice();
     var SAGE_GROUPS = Data.SAGE_GROUPS.slice();
@@ -451,7 +453,7 @@
     }
 
     return {
-        ENTRIES: ENTRIES, CATEGORIES: CATEGORIES, TREATISE_CATEGORIES: TREATISE_CATEGORIES, FUNCTION_CATEGORIES: FUNCTION_CATEGORIES, TIERS: TIERS, PREFIXES: PREFIXES,
+        ENTRIES: ENTRIES, CATEGORIES: CATEGORIES, TREATISE_CATEGORIES: TREATISE_CATEGORIES, THEME_CATEGORIES: THEME_CATEGORIES, FUNCTION_CATEGORIES: FUNCTION_CATEGORIES, TIERS: TIERS, PREFIXES: PREFIXES,
         ABBREVIATIONS: ABBREVIATIONS, ABBR_CATEGORIES: ABBR_CATEGORIES, SAGES: SAGES, SAGE_GROUPS: SAGE_GROUPS,
         entryById: entryById, family: family, guessRoots: guessRoots, CONJUGATION_ROWS: CONJUGATION_ROWS, search: search, filter: filter, categoryStats: categoryStats,
         searchAbbreviations: searchAbbreviations, filterAbbreviations: filterAbbreviations, sigleOf: sigleOf, wordOf: wordOf, sagesOf: sagesOf,

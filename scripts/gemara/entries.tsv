@@ -1061,3 +1061,82 @@
 קַב	qav	droit	kav (mesure de volume)	-	hébreu			3	Une mesure de grains ou de liquide.
 סְאָה	séa	droit	séa (mesure de volume)	-	hébreu			3	Une mesure de volume plus grande que le kav.
 לוֹג	log	droit	log (mesure de liquide)	-	hébreu			3	Une petite mesure de liquide.
+זְרָעִים	zraim	zeraim	Zeraïm (« semences »)	-	hébreu			2	Le premier des six ordres de la Michna : lois de l’agriculture, des dîmes, des dons aux prêtres et aux pauvres, et de la Terre d’Israël. Berakhot, sur les prières, y figure aussi. Le Talmud de Babylone ne commente que ce traité-là ; les autres sont commentés dans le Talmud de Jérusalem.
+אֶרֶץ יִשְׂרָאֵל	érets yisraél	zeraim	la Terre d’Israël	-	hébreu	ארץ ישראל		1	Le pays où s’appliquent en plein les lois agricoles de ce thème.
+חוּצָה לָאָרֶץ	ḥoutsa laarets	zeraim	hors de la Terre (la diaspora)	-	hébreu	חוצה לארץ חוץ לארץ		2	Le pays hors d’Israël, où beaucoup de ces lois ne s’appliquent pas ou s’appliquent moins.
+גָּלִיל	galil	zeraim	la Galilée	-	hébreu			3	La région du nord du pays, citée dans la Michna.
+יְהוּדָה	yéhouda	zeraim	la Judée	-	hébreu			3	La région du sud du pays autour de Jérusalem.
+יַרְדֵּן	yardén	zeraim	le Jourdain	-	hébreu			3	Le fleuve qui borde l’est du pays.
+שִׁבְעַת הַמִּינִים	chivat haminim	zeraim	les sept espèces	-	hébreu	שבעת המינים		2	Les productions qui font la gloire du pays : blé, orge, vigne, figuier, grenadier, olivier, miel de dattes (Deutéronome 8:8).
+בִּכּוּרִים	bikkourim	zeraim	premières récoltes (offertes au Temple)	-	hébreu			2	On apporte à Jérusalem les premiers fruits mûrs d’une des sept espèces (Deutéronome 26:1-11) ; c’est aussi le nom d’un traité.
+תְּרוּמָה	trouma	zeraim	prélèvement (pour le prêtre)	-	hébreu	תרומות	תרומה	2	La part de la récolte qu’on met de côté pour le prêtre (Nombres 18:8-12) ; c’est aussi le nom d’un traité.
+מַעֲשֵׂר רִאשׁוֹן	maasér rishon	zeraim	première dîme	-	hébreu	מעשר ראשון		2	Un dixième de la récolte, qu’on donne au Lévite (Nombres 18:21).
+מַעֲשֵׂר שֵׁנִי	maasér chéni	zeraim	seconde dîme	-	hébreu	מעשר שני		2	Un second dixième, que le propriétaire mange à Jérusalem (Deutéronome 14:22-26) ; c’est aussi le nom d’un traité.
+מַעֲשֵׂר עָנִי	maasér ani	zeraim	dîme du pauvre	-	hébreu	מעשר עני		2	Dans les troisième et sixième années, la seconde dîme est donnée aux pauvres (Deutéronome 14:28-29).
+תְּרוּמַת מַעֲשֵׂר	troumat maasér	zeraim	prélèvement sur la dîme	-	hébreu	תרומת מעשר		3	Le Lévite prélève un dixième de la dîme qu’il a reçue, pour le prêtre (Nombres 18:26).
+טֶבֶל	tével	zeraim	récolte non encore prélevée	-	hébreu		טבל	3	Un produit dont on n’a pas encore ôté les parts sacrées : il est interdit à la consommation.
+הַפְרָשָׁה	hafracha	zeraim	le fait de mettre à part (les prélèvements)	-	hébreu	מפריש		3	Séparer la part due avant de consommer le reste.
+דְּמַאי	démaï	zeraim	produit douteux	-	hébreu			3	Un produit dont on ignore si les dîmes ont été séparées ; c’est aussi le nom d’un traité.
+חַלָּה	ḥalla	zeraim	part de pâte (pour le prêtre)	-	hébreu			2	La part de pâte qu’on met de côté (Nombres 15:18-21) ; c’est aussi le nom d’un traité.
+מַתְּנוֹת כְּהֻנָּה	matnot kehouna	zeraim	dons du prêtre	-	hébreu	מתנות כהנה		3	Les parts de nourriture que la Torah assigne aux prêtres (Nombres 18).
+פֵּאָה	péa	zeraim	coin du champ (laissé aux pauvres)	-	hébreu			2	On ne moissonne pas le coin du champ (Lévitique 19:9) ; c’est aussi le nom d’un traité.
+לֶקֶט	léqet	zeraim	épis tombés	-	hébreu			2	Les épis tombés pendant la moisson, laissés aux pauvres (Lévitique 19:9).
+שִׁכְחָה	chikḥa	zeraim	gerbe oubliée	-	hébreu			2	La gerbe oubliée dans le champ, laissée aux pauvres (Deutéronome 24:19).
+עוֹלֵלוֹת	olélot	zeraim	grappillons	-	hébreu			3	Les grappes incomplètes de la vigne, laissées aux pauvres (Lévitique 19:10).
+פֶּרֶט	péret	zeraim	grains tombés de la vigne	-	hébreu			3	Les grains tombés pendant la vendange, laissés aux pauvres (Lévitique 19:10).
+מַתְּנוֹת עֲנִיִּים	matnot aniyim	zeraim	dons aux pauvres	-	hébreu	מתנות עניים		2	Les parts de récolte qui reviennent aux pauvres : coin, épis tombés, gerbe oubliée, grappillons, grains tombés.
+הַגֵּר לַיָּתוֹם וְלָאַלְמָנָה	hagér layatom velalmana	zeraim	à l’étranger, à l’orphelin et à la veuve	-	hébreu	הגר ליתום ולאלמנה		3	Les bénéficiaires des dons du champ : le verset les désigne ensemble (Deutéronome 24:19-21).
+עָרְלָה	orla	zeraim	fruits des trois premières années (interdits)	-	hébreu			3	Les fruits d’un arbre pendant ses trois premières années sont interdits (Lévitique 19:23) ; c’est aussi le nom d’un traité.
+רְבָעִי	révaï	zeraim	fruits de la quatrième année	-	hébreu			3	Les fruits de la quatrième année sont consacrés (Lévitique 19:24).
+כִּלְאַיִם	kilayim	zeraim	mélanges interdits	-	hébreu			2	On ne sème pas deux espèces ensemble, on n’attelle pas deux animaux différents (Lévitique 19:19 ; Deutéronome 22:9-11) ; c’est aussi le nom d’un traité.
+שַׁעַטְנֵז	chaatnez	zeraim	mélange de laine et de lin	-	hébreu			3	On ne porte pas de vêtement mêlé de laine et de lin (Deutéronome 22:11).
+שְׁבִיעִית	chviit	zeraim	septième année	-	hébreu			2	L’année où la terre se repose (Lévitique 25:1-7) ; c’est aussi le nom d’un traité.
+שְׁמִטַּת כְּסָפִים	chmittat késafim	zeraim	annulation des dettes	-	hébreu	שמטת כספים		3	À la fin de la septième année, on lâche les dettes (Deutéronome 15:1-2).
+פְּרוֹזְבּוּל	prozboul	zeraim	prozboul (acte qui sauve les dettes de l’annulation)	-	hébreu			3	Selon la Michna, Hillel l’Ancien l’a institué pour que les gens ne refusent pas de prêter avant la septième année (Chevi’it 10:3-4 ; Guittin 4:3).
+שְׂדֵה בַּעַל	sdé baal	zeraim	champ qui boit l’eau de pluie (sans arrosage)	-	hébreu	שדה		3	Par opposition au champ qu’on arrose : la Michna traite de façon différente les deux champs.
+עֹמֶר	omer	zeraim	omer (gerbe offerte) ; gerbe	-	hébreu	עומר	עמר	2	La première gerbe d’orge qu’on offre (Lévitique 23:10-14) ; le mot dit aussi une gerbe (Deutéronome 24:19).
+סְפִירַת הָעֹמֶר	sfirat haomer	zeraim	le compte de l’omer	-	hébreu	ספירת העומר		2	On compte sept semaines pleines à partir de l’omer jusqu’à Chavouot (Lévitique 23:15).
+חָדָשׁ	ḥadach	zeraim	nouvelle récolte (de céréales)	-	hébreu			3	Le grain nouveau est interdit jusqu’à l’offrande de l’omer (Lévitique 23:14).
+חַג הַשָּׁבוּעוֹת	ḥag hachavouot	zeraim	fête des semaines (Chavouot)	-	hébreu	השבועות שבועות		2	La fête de la moisson du blé, sept semaines après la Pâque (Exode 34:22).
+שְׁתֵּי הַלֶּחֶם	chté haléḥem	zeraim	les deux pains	-	hébreu	שתי הלחם		3	Les deux pains qu’on offre à Chavouot (Lévitique 23:17).
+זֶרַע	zéraʿ	zeraim	semence ; graine	-	hébreu		זרע	2	Ce qu’on sème ; le mot dit aussi la descendance.
+שָׂדֶה	sadé	zeraim	champ	-	hébreu		שדה	2	La terre cultivée.
+כֶּרֶם	kérém	zeraim	vigne ; vignoble	-	hébreu		כרם	2	Un champ de vigne.
+גִּנָּה	guinna	zeraim	jardin	-	hébreu			3	Un jardin potager.
+עֲרוּגָה	arouga	zeraim	planche de jardin	-	hébreu			3	Un carré de jardin où l’on sème ; la Michna y règle les mélanges (Kilayim, chapitre 3).
+גֶּפֶן	géfén	zeraim	vigne (la plante)	-	hébreu		גפן	2	Le cep de vigne.
+זַיִת	zayit	zeraim	olivier ; olive	-	hébreu		זית	2	L’arbre et son fruit.
+תְּאֵנָה	tééna	zeraim	figuier ; figue	-	hébreu			3	L’arbre et son fruit.
+רִמּוֹן	rimmon	zeraim	grenadier ; grenade	-	hébreu		רמון	3	L’arbre et son fruit.
+שִׁקְמָה	chikma	zeraim	sycomore	-	hébreu			3	Un arbre à fruit, dont le bois sert à construire.
+דָּגָן	dagan	zeraim	céréale ; blé	-	hébreu		דגן	2	Le grain des champs.
+תִּירוֹשׁ	tirosh	zeraim	vin nouveau	-	hébreu		תירוש	3	Le jus de raisin avant qu’il ne fermente ; avec דָּגָן et יִצְהָר, la récolte soumise à la dîme (Deutéronome 14:23).
+יִצְהָר	yitshar	zeraim	huile fraîche	-	hébreu		יצהר	3	L’huile d’olive sortant du pressoir.
+תְּבוּאָה	tvoua	zeraim	récolte ; produit du champ	-	hébreu		תבואה	2	Les céréales qu’on moissonne.
+קָמָה	qama	zeraim	blé sur pied	-	hébreu		קמה	3	Le blé qui n’est pas encore moissonné (Deutéronome 23:26).
+יָרָק	yaraq	zeraim	légume ; verdure	-	hébreu	ירקות	ירק	3	Ce qui pousse vert dans le jardin.
+קִטְנִית	qitnit	zeraim	légumineuse	-	hébreu	קטניות		3	Les pois, les lentilles et les haricots.
+גָּדִישׁ	gadich	zeraim	meule de gerbes	-	hébreu			3	Un tas de gerbes qu’on a rassemblées (Exode 22:5).
+אֲלֻמָּה	alouma	zeraim	gerbe	-	hébreu	אלומה		3	Un faisceau d’épis moissonnés.
+חָרִישׁ	ḥarich	zeraim	labour	-	hébreu			3	Le travail de la charrue.
+קָצִיר	qatsir	zeraim	moisson	-	hébreu		קציר	2	La coupe des céréales.
+בָּצִיר	batsir	zeraim	vendange	-	hébreu			3	La cueillette du raisin.
+בּוֹצֵר	botsér	zeraim	vendangeur	-	hébreu			3	Celui qui cueille le raisin.
+קוֹטֵף	qotéf	zeraim	cueilleur	-	hébreu			3	Celui qui cueille les fruits.
+זוֹמֵר	zomér	zeraim	celui qui taille la vigne	-	hébreu			3	Celui qui émonde la vigne.
+מְנַכֵּשׁ	mnakkéch	zeraim	celui qui sarcle	-	hébreu			3	Celui qui arrache les mauvaises herbes.
+הַשְׁקָאָה	hachqaa	zeraim	arrosage	-	hébreu			3	L’irrigation du champ.
+גֹּרֶן	goren	zeraim	aire de battage	-	hébreu	גורן	גרן	2	Le lieu où l’on bat les céréales.
+יֶקֶב	yéqév	zeraim	cuve du pressoir	-	hébreu		יקב	3	La cuve où coule le jus de la vendange.
+גַּת	gat	zeraim	pressoir à vin	-	hébreu			3	Le lieu où l’on foule le raisin.
+בֵּית הַבַּד	bét habad	zeraim	pressoir à huile	-	hébreu	הבד		3	Le lieu où l’on presse les olives.
+מַחֲרֵשָׁה	maḥarécha	zeraim	charrue	-	hébreu			3	L’instrument du labour.
+עֹל	ol	zeraim	joug	-	hébreu		עול	3	Ce qui attelle les bœufs à la charrue.
+צֶמֶד	tsémed	zeraim	paire (de bœufs)	-	hébreu			3	Deux bêtes attelées ensemble.
+מַגָּל	maggal	zeraim	faucille	-	hébreu			3	L’instrument de la moisson.
+מַעְדֵּר	maʿdér	zeraim	houe	-	hébreu			3	L’outil qui sert à biner la terre.
+לֵוִי	lévi	zeraim	Lévite	-	hébreu	לוים	לוי	2	Le descendant de la tribu de Lévi, qui reçoit la première dîme.
+עָנִי	ani	zeraim	pauvre	-	hébreu	עניים	עני	2	Celui qui a droit aux dons du champ.
+זָר	zar	zeraim	non-prêtre ; étranger	-	hébreu		זר	3	Dans les lois de la trouma : celui qui n’est pas prêtre (Lévitique 22:10).
+הֶקְדֵּשׁ	hékdéch	zeraim	bien consacré (au Temple)	-	hébreu			3	Un bien mis à part pour le Temple ; on ne l’utilise pas pour soi.
+וִדּוּי מַעֲשֵׂר	viddouï maasér	zeraim	déclaration de la dîme	-	hébreu	וידוי מעשר		3	La déclaration qu’on faisait après avoir donné toutes les dîmes (Deutéronome 26:13-15).

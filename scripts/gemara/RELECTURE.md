@@ -12,7 +12,7 @@ Les remarques ont été écrites de mémoire, sans édition du Talmud sous les y
 
 Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à supprimer ». Je modifie alors les fichiers de données et je republie.
 
-**Total : 322 remarques en A, 171 en B, 689 en C**, plus 6 lignes sans remarque.
+**Total : 323 remarques en A, 203 en B, 735 en C**, plus 6 lignes sans remarque.
 
 ## Vue d'ensemble
 
@@ -42,6 +42,7 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | Roch Hachana | 27 | 5 | 0 | 0 |
 | Moed Katan | 13 | 7 | 3 | 0 |
 | Yevamot | 12 | 7 | 2 | 0 |
+| Zeraïm (agriculture, dîmes, Terre d'Israël) | 1 | 32 | 46 | 0 |
 | Sages (biographies) | 62 | 4 | 2 | 0 |
 | Abréviations | 9 | 4 | 28 | 6 |
 
@@ -1375,4 +1376,88 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | B | סָרִיס | eunuque | Un chapitre du traité traite des eunuques et de leurs unions (Yevamot, chapitre 8). | chapitre, chapitre 8 |
 | C | יְבָמוֹת | Yevamot (« belles-sœurs ») | Le nom du traité, qui traite du mariage avec la veuve du frère mort sans enfant, et de nombreuses règles sur les unions interdites et le statut de la femme. |  |
 | C | יְבָמָה | veuve du frère (belle-sœur) | La femme que son mari a laissée sans enfant et dont le beau-frère doit décider du sort. |  |
+
+## Zeraïm (agriculture, dîmes, Terre d'Israël)
+
+| Prio | Mot | Traduction | Remarque | Renvois à vérifier |
+|---|---|---|---|---|
+| A | פְּרוֹזְבּוּל | prozboul (acte qui sauve les dettes de l’annulation) | Selon la Michna, Hillel l’Ancien l’a institué pour que les gens ne refusent pas de prêter avant la septième année (Chevi’it 10:3-4 ; Guittin 4:3). | Chevi’it 10:3-4, Guittin 4:3 |
+| B | שִׁבְעַת הַמִּינִים | les sept espèces | Les productions qui font la gloire du pays : blé, orge, vigne, figuier, grenadier, olivier, miel de dattes (Deutéronome 8:8). | Deutéronome 8:8 |
+| B | בִּכּוּרִים | premières récoltes (offertes au Temple) | On apporte à Jérusalem les premiers fruits mûrs d’une des sept espèces (Deutéronome 26:1-11) ; c’est aussi le nom d’un traité. | Deutéronome 26:1-11 |
+| B | תְּרוּמָה | prélèvement (pour le prêtre) | La part de la récolte qu’on met de côté pour le prêtre (Nombres 18:8-12) ; c’est aussi le nom d’un traité. | Nombres 18:8-12 |
+| B | מַעֲשֵׂר רִאשׁוֹן | première dîme | Un dixième de la récolte, qu’on donne au Lévite (Nombres 18:21). | Nombres 18:21 |
+| B | מַעֲשֵׂר שֵׁנִי | seconde dîme | Un second dixième, que le propriétaire mange à Jérusalem (Deutéronome 14:22-26) ; c’est aussi le nom d’un traité. | Deutéronome 14:22-26 |
+| B | מַעֲשֵׂר עָנִי | dîme du pauvre | Dans les troisième et sixième années, la seconde dîme est donnée aux pauvres (Deutéronome 14:28-29). | Deutéronome 14:28-29 |
+| B | תְּרוּמַת מַעֲשֵׂר | prélèvement sur la dîme | Le Lévite prélève un dixième de la dîme qu’il a reçue, pour le prêtre (Nombres 18:26). | Nombres 18:26 |
+| B | חַלָּה | part de pâte (pour le prêtre) | La part de pâte qu’on met de côté (Nombres 15:18-21) ; c’est aussi le nom d’un traité. | Nombres 15:18-21 |
+| B | מַתְּנוֹת כְּהֻנָּה | dons du prêtre | Les parts de nourriture que la Torah assigne aux prêtres (Nombres 18). | Nombres 18 |
+| B | פֵּאָה | coin du champ (laissé aux pauvres) | On ne moissonne pas le coin du champ (Lévitique 19:9) ; c’est aussi le nom d’un traité. | Lévitique 19:9 |
+| B | לֶקֶט | épis tombés | Les épis tombés pendant la moisson, laissés aux pauvres (Lévitique 19:9). | Lévitique 19:9 |
+| B | שִׁכְחָה | gerbe oubliée | La gerbe oubliée dans le champ, laissée aux pauvres (Deutéronome 24:19). | Deutéronome 24:19 |
+| B | עוֹלֵלוֹת | grappillons | Les grappes incomplètes de la vigne, laissées aux pauvres (Lévitique 19:10). | Lévitique 19:10 |
+| B | פֶּרֶט | grains tombés de la vigne | Les grains tombés pendant la vendange, laissés aux pauvres (Lévitique 19:10). | Lévitique 19:10 |
+| B | הַגֵּר לַיָּתוֹם וְלָאַלְמָנָה | à l’étranger, à l’orphelin et à la veuve | Les bénéficiaires des dons du champ : le verset les désigne ensemble (Deutéronome 24:19-21). | Deutéronome 24:19-21 |
+| B | עָרְלָה | fruits des trois premières années (interdits) | Les fruits d’un arbre pendant ses trois premières années sont interdits (Lévitique 19:23) ; c’est aussi le nom d’un traité. | Lévitique 19:23 |
+| B | רְבָעִי | fruits de la quatrième année | Les fruits de la quatrième année sont consacrés (Lévitique 19:24). | Lévitique 19:24 |
+| B | כִּלְאַיִם | mélanges interdits | On ne sème pas deux espèces ensemble, on n’attelle pas deux animaux différents (Lévitique 19:19 ; Deutéronome 22:9-11) ; c’est aussi le nom d’un traité. | Lévitique 19:19, Deutéronome 22:9-11 |
+| B | שַׁעַטְנֵז | mélange de laine et de lin | On ne porte pas de vêtement mêlé de laine et de lin (Deutéronome 22:11). | Deutéronome 22:11 |
+| B | שְׁבִיעִית | septième année | L’année où la terre se repose (Lévitique 25:1-7) ; c’est aussi le nom d’un traité. | Lévitique 25:1-7 |
+| B | שְׁמִטַּת כְּסָפִים | annulation des dettes | À la fin de la septième année, on lâche les dettes (Deutéronome 15:1-2). | Deutéronome 15:1-2 |
+| B | עֹמֶר | omer (gerbe offerte) | La première gerbe d’orge qu’on offre (Lévitique 23:10-14) ; le mot dit aussi une gerbe (Deutéronome 24:19). | Lévitique 23:10-14, Deutéronome 24:19 |
+| B | סְפִירַת הָעֹמֶר | le compte de l’omer | On compte sept semaines pleines à partir de l’omer jusqu’à Chavouot (Lévitique 23:15). | Lévitique 23:15 |
+| B | חָדָשׁ | nouvelle récolte (de céréales) | Le grain nouveau est interdit jusqu’à l’offrande de l’omer (Lévitique 23:14). | Lévitique 23:14 |
+| B | חַג הַשָּׁבוּעוֹת | fête des semaines (Chavouot) | La fête de la moisson du blé, sept semaines après la Pâque (Exode 34:22). | Exode 34:22 |
+| B | שְׁתֵּי הַלֶּחֶם | les deux pains | Les deux pains qu’on offre à Chavouot (Lévitique 23:17). | Lévitique 23:17 |
+| B | עֲרוּגָה | planche de jardin | Un carré de jardin où l’on sème ; la Michna y règle les mélanges (Kilayim, chapitre 3). | chapitre 3 |
+| B | תִּירוֹשׁ | vin nouveau | Le jus de raisin avant qu’il ne fermente ; avec דָּגָן et יִצְהָר, la récolte soumise à la dîme (Deutéronome 14:23). | Deutéronome 14:23 |
+| B | קָמָה | blé sur pied | Le blé qui n’est pas encore moissonné (Deutéronome 23:26). | Deutéronome 23:26 |
+| B | גָּדִישׁ | meule de gerbes | Un tas de gerbes qu’on a rassemblées (Exode 22:5). | Exode 22:5 |
+| B | זָר | non-prêtre | Dans les lois de la trouma : celui qui n’est pas prêtre (Lévitique 22:10). | Lévitique 22:10 |
+| B | וִדּוּי מַעֲשֵׂר | déclaration de la dîme | La déclaration qu’on faisait après avoir donné toutes les dîmes (Deutéronome 26:13-15). | Deutéronome 26:13-15 |
+| C | זְרָעִים | Zeraïm (« semences ») | Le premier des six ordres de la Michna : lois de l’agriculture, des dîmes, des dons aux prêtres et aux pauvres, et de la Terre d’Israël. Berakhot, sur les prières, y figure aussi. Le Talmud de Babylone ne commente que ce traité-là ; les autres sont commentés dans le Talmud de Jérusalem. |  |
+| C | אֶרֶץ יִשְׂרָאֵל | la Terre d’Israël | Le pays où s’appliquent en plein les lois agricoles de ce thème. |  |
+| C | חוּצָה לָאָרֶץ | hors de la Terre (la diaspora) | Le pays hors d’Israël, où beaucoup de ces lois ne s’appliquent pas ou s’appliquent moins. |  |
+| C | גָּלִיל | la Galilée | La région du nord du pays, citée dans la Michna. |  |
+| C | יְהוּדָה | la Judée | La région du sud du pays autour de Jérusalem. |  |
+| C | יַרְדֵּן | le Jourdain | Le fleuve qui borde l’est du pays. |  |
+| C | טֶבֶל | récolte non encore prélevée | Un produit dont on n’a pas encore ôté les parts sacrées : il est interdit à la consommation. |  |
+| C | הַפְרָשָׁה | le fait de mettre à part (les prélèvements) | Séparer la part due avant de consommer le reste. |  |
+| C | דְּמַאי | produit douteux | Un produit dont on ignore si les dîmes ont été séparées ; c’est aussi le nom d’un traité. |  |
+| C | מַתְּנוֹת עֲנִיִּים | dons aux pauvres | Les parts de récolte qui reviennent aux pauvres : coin, épis tombés, gerbe oubliée, grappillons, grains tombés. |  |
+| C | שְׂדֵה בַּעַל | champ qui boit l’eau de pluie (sans arrosage) | Par opposition au champ qu’on arrose : la Michna traite de façon différente les deux champs. |  |
+| C | זֶרַע | semence | Ce qu’on sème ; le mot dit aussi la descendance. |  |
+| C | שָׂדֶה | champ | La terre cultivée. |  |
+| C | כֶּרֶם | vigne | Un champ de vigne. |  |
+| C | גִּנָּה | jardin | Un jardin potager. |  |
+| C | גֶּפֶן | vigne (la plante) | Le cep de vigne. |  |
+| C | זַיִת | olivier | L’arbre et son fruit. |  |
+| C | תְּאֵנָה | figuier | L’arbre et son fruit. |  |
+| C | רִמּוֹן | grenadier | L’arbre et son fruit. |  |
+| C | שִׁקְמָה | sycomore | Un arbre à fruit, dont le bois sert à construire. |  |
+| C | דָּגָן | céréale | Le grain des champs. |  |
+| C | יִצְהָר | huile fraîche | L’huile d’olive sortant du pressoir. |  |
+| C | תְּבוּאָה | récolte | Les céréales qu’on moissonne. |  |
+| C | יָרָק | légume | Ce qui pousse vert dans le jardin. |  |
+| C | קִטְנִית | légumineuse | Les pois, les lentilles et les haricots. |  |
+| C | אֲלֻמָּה | gerbe | Un faisceau d’épis moissonnés. |  |
+| C | חָרִישׁ | labour | Le travail de la charrue. |  |
+| C | קָצִיר | moisson | La coupe des céréales. |  |
+| C | בָּצִיר | vendange | La cueillette du raisin. |  |
+| C | בּוֹצֵר | vendangeur | Celui qui cueille le raisin. |  |
+| C | קוֹטֵף | cueilleur | Celui qui cueille les fruits. |  |
+| C | זוֹמֵר | celui qui taille la vigne | Celui qui émonde la vigne. |  |
+| C | מְנַכֵּשׁ | celui qui sarcle | Celui qui arrache les mauvaises herbes. |  |
+| C | הַשְׁקָאָה | arrosage | L’irrigation du champ. |  |
+| C | גֹּרֶן | aire de battage | Le lieu où l’on bat les céréales. |  |
+| C | יֶקֶב | cuve du pressoir | La cuve où coule le jus de la vendange. |  |
+| C | גַּת | pressoir à vin | Le lieu où l’on foule le raisin. |  |
+| C | בֵּית הַבַּד | pressoir à huile | Le lieu où l’on presse les olives. |  |
+| C | מַחֲרֵשָׁה | charrue | L’instrument du labour. |  |
+| C | עֹל | joug | Ce qui attelle les bœufs à la charrue. |  |
+| C | צֶמֶד | paire (de bœufs) | Deux bêtes attelées ensemble. |  |
+| C | מַגָּל | faucille | L’instrument de la moisson. |  |
+| C | מַעְדֵּר | houe | L’outil qui sert à biner la terre. |  |
+| C | לֵוִי | Lévite | Le descendant de la tribu de Lévi, qui reçoit la première dîme. |  |
+| C | עָנִי | pauvre | Celui qui a droit aux dons du champ. |  |
+| C | הֶקְדֵּשׁ | bien consacré (au Temple) | Un bien mis à part pour le Temple ; on ne l’utilise pas pour soi. |  |
 

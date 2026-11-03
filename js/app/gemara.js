@@ -487,7 +487,8 @@ function toolGemaraRender() {
     gemaraChips('tool-gemara-tiers', tiers, gemaraTier, v => t(v === 'all' ? 'tools.gemara_tier_all' : 'tools.gemara_tier_' + v), toolGemaraTierPick, 'tool-gemara-tier-');
     gemaraCatsRender([
         { title: t('tools.gemara_cat_group_function'), values: GemaraCore.FUNCTION_CATEGORIES },
-        { title: t('tools.gemara_cat_group_treatise'), values: GemaraCore.TREATISE_CATEGORIES }
+        { title: t('tools.gemara_cat_group_treatise'), values: GemaraCore.TREATISE_CATEGORIES },
+        { title: t('tools.gemara_cat_group_theme'), values: GemaraCore.THEME_CATEGORIES }
     ], v => t(v === 'all' ? 'tools.gemara_cat_all' : 'tools.gemara_cat_' + v));
     if (found.kind === 'guess') {
         // Aucun mot ni aucune forme écrite : une hypothèse par la racine, annoncée comme telle.

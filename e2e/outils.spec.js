@@ -1104,14 +1104,16 @@ test('dictionnaire araméen : le filtre de catégorie est une liste déroulante 
     // Une liste étiquetée, sur « Toutes » au départ, avec un groupe par fonction et un groupe par traité.
     await expect(page.locator('#tool-gemara-cats-label')).toHaveText('Catégorie');
     await expect(liste).toHaveValue('all');
-    await expect(liste.locator('optgroup')).toHaveCount(2);
-    expect(await liste.locator('optgroup').evaluateAll(g => g.map(x => x.label))).toEqual(['Par fonction', 'Par traité']);
+    await expect(liste.locator('optgroup')).toHaveCount(3);
+    expect(await liste.locator('optgroup').evaluateAll(g => g.map(x => x.label))).toEqual(['Par fonction', 'Par traité', 'Par thème']);
     const traite = await page.evaluate(() => GemaraCore.TREATISE_CATEGORIES.length);
+    const theme = await page.evaluate(() => GemaraCore.THEME_CATEGORIES.length);
     const fonction = await page.evaluate(() => GemaraCore.FUNCTION_CATEGORIES.length);
-    await expect(liste.locator('option')).toHaveCount(1 + fonction + traite);
+    await expect(liste.locator('option')).toHaveCount(1 + fonction + traite + theme);
     await expect(liste.locator('optgroup').nth(0).locator('option')).toHaveCount(fonction);
     await expect(liste.locator('optgroup').nth(1).locator('option')).toHaveCount(traite);
     await expect(liste.locator('optgroup').nth(1).locator('option').first()).toHaveText('Berakhot (prière et bénédictions)');
+    await expect(liste.locator('optgroup').nth(2).locator('option')).toHaveText(['Zeraïm (agriculture, dîmes, Terre d’Israël)']);
 
     // Choisir un traité filtre les résultats ; « Toutes » les rétablit.
     await choisirCategorie(page, 'chabbat');

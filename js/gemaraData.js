@@ -20,8 +20,9 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed", "yevamot"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed", "yevamot", "zeraim"];
     var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed", "yevamot"];
+    var THEME_CATEGORIES = ["zeraim"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -1084,7 +1085,86 @@
         ["כַּבֵּיצָה", "kabbéitsa", "droit", ["gros comme un œuf"], null, "hébreu", "Une autre mesure de nourriture.", "", null, 2],
         ["קַב", "qav", "droit", ["kav (mesure de volume)"], null, "hébreu", "Une mesure de grains ou de liquide.", "", null, 3],
         ["סְאָה", "séa", "droit", ["séa (mesure de volume)"], null, "hébreu", "Une mesure de volume plus grande que le kav.", "", null, 3],
-        ["לוֹג", "log", "droit", ["log (mesure de liquide)"], null, "hébreu", "Une petite mesure de liquide.", "", null, 3]
+        ["לוֹג", "log", "droit", ["log (mesure de liquide)"], null, "hébreu", "Une petite mesure de liquide.", "", null, 3],
+        ["זְרָעִים", "zraim", "zeraim", ["Zeraïm (« semences »)"], null, "hébreu", "Le premier des six ordres de la Michna : lois de l’agriculture, des dîmes, des dons aux prêtres et aux pauvres, et de la Terre d’Israël. Berakhot, sur les prières, y figure aussi. Le Talmud de Babylone ne commente que ce traité-là ; les autres sont commentés dans le Talmud de Jérusalem.", "", null, 2],
+        ["אֶרֶץ יִשְׂרָאֵל", "érets yisraél", "zeraim", ["la Terre d’Israël"], null, "hébreu", "Le pays où s’appliquent en plein les lois agricoles de ce thème.", "ארץ ישראל", null, 1],
+        ["חוּצָה לָאָרֶץ", "ḥoutsa laarets", "zeraim", ["hors de la Terre (la diaspora)"], null, "hébreu", "Le pays hors d’Israël, où beaucoup de ces lois ne s’appliquent pas ou s’appliquent moins.", "חוצה לארץ חוץ לארץ", null, 2],
+        ["גָּלִיל", "galil", "zeraim", ["la Galilée"], null, "hébreu", "La région du nord du pays, citée dans la Michna.", "", null, 3],
+        ["יְהוּדָה", "yéhouda", "zeraim", ["la Judée"], null, "hébreu", "La région du sud du pays autour de Jérusalem.", "", null, 3],
+        ["יַרְדֵּן", "yardén", "zeraim", ["le Jourdain"], null, "hébreu", "Le fleuve qui borde l’est du pays.", "", null, 3],
+        ["שִׁבְעַת הַמִּינִים", "chivat haminim", "zeraim", ["les sept espèces"], null, "hébreu", "Les productions qui font la gloire du pays : blé, orge, vigne, figuier, grenadier, olivier, miel de dattes (Deutéronome 8:8).", "שבעת המינים", null, 2],
+        ["בִּכּוּרִים", "bikkourim", "zeraim", ["premières récoltes (offertes au Temple)"], null, "hébreu", "On apporte à Jérusalem les premiers fruits mûrs d’une des sept espèces (Deutéronome 26:1-11) ; c’est aussi le nom d’un traité.", "", null, 2],
+        ["תְּרוּמָה", "trouma", "zeraim", ["prélèvement (pour le prêtre)"], null, "hébreu", "La part de la récolte qu’on met de côté pour le prêtre (Nombres 18:8-12) ; c’est aussi le nom d’un traité.", "תרומות", "תרומה", 2],
+        ["מַעֲשֵׂר רִאשׁוֹן", "maasér rishon", "zeraim", ["première dîme"], null, "hébreu", "Un dixième de la récolte, qu’on donne au Lévite (Nombres 18:21).", "מעשר ראשון", null, 2],
+        ["מַעֲשֵׂר שֵׁנִי", "maasér chéni", "zeraim", ["seconde dîme"], null, "hébreu", "Un second dixième, que le propriétaire mange à Jérusalem (Deutéronome 14:22-26) ; c’est aussi le nom d’un traité.", "מעשר שני", null, 2],
+        ["מַעֲשֵׂר עָנִי", "maasér ani", "zeraim", ["dîme du pauvre"], null, "hébreu", "Dans les troisième et sixième années, la seconde dîme est donnée aux pauvres (Deutéronome 14:28-29).", "מעשר עני", null, 2],
+        ["תְּרוּמַת מַעֲשֵׂר", "troumat maasér", "zeraim", ["prélèvement sur la dîme"], null, "hébreu", "Le Lévite prélève un dixième de la dîme qu’il a reçue, pour le prêtre (Nombres 18:26).", "תרומת מעשר", null, 3],
+        ["טֶבֶל", "tével", "zeraim", ["récolte non encore prélevée"], null, "hébreu", "Un produit dont on n’a pas encore ôté les parts sacrées : il est interdit à la consommation.", "", "טבל", 3],
+        ["הַפְרָשָׁה", "hafracha", "zeraim", ["le fait de mettre à part (les prélèvements)"], null, "hébreu", "Séparer la part due avant de consommer le reste.", "מפריש", null, 3],
+        ["דְּמַאי", "démaï", "zeraim", ["produit douteux"], null, "hébreu", "Un produit dont on ignore si les dîmes ont été séparées ; c’est aussi le nom d’un traité.", "", null, 3],
+        ["חַלָּה", "ḥalla", "zeraim", ["part de pâte (pour le prêtre)"], null, "hébreu", "La part de pâte qu’on met de côté (Nombres 15:18-21) ; c’est aussi le nom d’un traité.", "", null, 2],
+        ["מַתְּנוֹת כְּהֻנָּה", "matnot kehouna", "zeraim", ["dons du prêtre"], null, "hébreu", "Les parts de nourriture que la Torah assigne aux prêtres (Nombres 18).", "מתנות כהנה", null, 3],
+        ["פֵּאָה", "péa", "zeraim", ["coin du champ (laissé aux pauvres)"], null, "hébreu", "On ne moissonne pas le coin du champ (Lévitique 19:9) ; c’est aussi le nom d’un traité.", "", null, 2],
+        ["לֶקֶט", "léqet", "zeraim", ["épis tombés"], null, "hébreu", "Les épis tombés pendant la moisson, laissés aux pauvres (Lévitique 19:9).", "", null, 2],
+        ["שִׁכְחָה", "chikḥa", "zeraim", ["gerbe oubliée"], null, "hébreu", "La gerbe oubliée dans le champ, laissée aux pauvres (Deutéronome 24:19).", "", null, 2],
+        ["עוֹלֵלוֹת", "olélot", "zeraim", ["grappillons"], null, "hébreu", "Les grappes incomplètes de la vigne, laissées aux pauvres (Lévitique 19:10).", "", null, 3],
+        ["פֶּרֶט", "péret", "zeraim", ["grains tombés de la vigne"], null, "hébreu", "Les grains tombés pendant la vendange, laissés aux pauvres (Lévitique 19:10).", "", null, 3],
+        ["מַתְּנוֹת עֲנִיִּים", "matnot aniyim", "zeraim", ["dons aux pauvres"], null, "hébreu", "Les parts de récolte qui reviennent aux pauvres : coin, épis tombés, gerbe oubliée, grappillons, grains tombés.", "מתנות עניים", null, 2],
+        ["הַגֵּר לַיָּתוֹם וְלָאַלְמָנָה", "hagér layatom velalmana", "zeraim", ["à l’étranger, à l’orphelin et à la veuve"], null, "hébreu", "Les bénéficiaires des dons du champ : le verset les désigne ensemble (Deutéronome 24:19-21).", "הגר ליתום ולאלמנה", null, 3],
+        ["עָרְלָה", "orla", "zeraim", ["fruits des trois premières années (interdits)"], null, "hébreu", "Les fruits d’un arbre pendant ses trois premières années sont interdits (Lévitique 19:23) ; c’est aussi le nom d’un traité.", "", null, 3],
+        ["רְבָעִי", "révaï", "zeraim", ["fruits de la quatrième année"], null, "hébreu", "Les fruits de la quatrième année sont consacrés (Lévitique 19:24).", "", null, 3],
+        ["כִּלְאַיִם", "kilayim", "zeraim", ["mélanges interdits"], null, "hébreu", "On ne sème pas deux espèces ensemble, on n’attelle pas deux animaux différents (Lévitique 19:19 ; Deutéronome 22:9-11) ; c’est aussi le nom d’un traité.", "", null, 2],
+        ["שַׁעַטְנֵז", "chaatnez", "zeraim", ["mélange de laine et de lin"], null, "hébreu", "On ne porte pas de vêtement mêlé de laine et de lin (Deutéronome 22:11).", "", null, 3],
+        ["שְׁבִיעִית", "chviit", "zeraim", ["septième année"], null, "hébreu", "L’année où la terre se repose (Lévitique 25:1-7) ; c’est aussi le nom d’un traité.", "", null, 2],
+        ["שְׁמִטַּת כְּסָפִים", "chmittat késafim", "zeraim", ["annulation des dettes"], null, "hébreu", "À la fin de la septième année, on lâche les dettes (Deutéronome 15:1-2).", "שמטת כספים", null, 3],
+        ["פְּרוֹזְבּוּל", "prozboul", "zeraim", ["prozboul (acte qui sauve les dettes de l’annulation)"], null, "hébreu", "Selon la Michna, Hillel l’Ancien l’a institué pour que les gens ne refusent pas de prêter avant la septième année (Chevi’it 10:3-4 ; Guittin 4:3).", "", null, 3],
+        ["שְׂדֵה בַּעַל", "sdé baal", "zeraim", ["champ qui boit l’eau de pluie (sans arrosage)"], null, "hébreu", "Par opposition au champ qu’on arrose : la Michna traite de façon différente les deux champs.", "שדה", null, 3],
+        ["עֹמֶר", "omer", "zeraim", ["omer (gerbe offerte)", "gerbe"], null, "hébreu", "La première gerbe d’orge qu’on offre (Lévitique 23:10-14) ; le mot dit aussi une gerbe (Deutéronome 24:19).", "עומר", "עמר", 2],
+        ["סְפִירַת הָעֹמֶר", "sfirat haomer", "zeraim", ["le compte de l’omer"], null, "hébreu", "On compte sept semaines pleines à partir de l’omer jusqu’à Chavouot (Lévitique 23:15).", "ספירת העומר", null, 2],
+        ["חָדָשׁ", "ḥadach", "zeraim", ["nouvelle récolte (de céréales)"], null, "hébreu", "Le grain nouveau est interdit jusqu’à l’offrande de l’omer (Lévitique 23:14).", "", null, 3],
+        ["חַג הַשָּׁבוּעוֹת", "ḥag hachavouot", "zeraim", ["fête des semaines (Chavouot)"], null, "hébreu", "La fête de la moisson du blé, sept semaines après la Pâque (Exode 34:22).", "השבועות שבועות", null, 2],
+        ["שְׁתֵּי הַלֶּחֶם", "chté haléḥem", "zeraim", ["les deux pains"], null, "hébreu", "Les deux pains qu’on offre à Chavouot (Lévitique 23:17).", "שתי הלחם", null, 3],
+        ["זֶרַע", "zéraʿ", "zeraim", ["semence", "graine"], null, "hébreu", "Ce qu’on sème ; le mot dit aussi la descendance.", "", "זרע", 2],
+        ["שָׂדֶה", "sadé", "zeraim", ["champ"], null, "hébreu", "La terre cultivée.", "", "שדה", 2],
+        ["כֶּרֶם", "kérém", "zeraim", ["vigne", "vignoble"], null, "hébreu", "Un champ de vigne.", "", "כרם", 2],
+        ["גִּנָּה", "guinna", "zeraim", ["jardin"], null, "hébreu", "Un jardin potager.", "", null, 3],
+        ["עֲרוּגָה", "arouga", "zeraim", ["planche de jardin"], null, "hébreu", "Un carré de jardin où l’on sème ; la Michna y règle les mélanges (Kilayim, chapitre 3).", "", null, 3],
+        ["גֶּפֶן", "géfén", "zeraim", ["vigne (la plante)"], null, "hébreu", "Le cep de vigne.", "", "גפן", 2],
+        ["זַיִת", "zayit", "zeraim", ["olivier", "olive"], null, "hébreu", "L’arbre et son fruit.", "", "זית", 2],
+        ["תְּאֵנָה", "tééna", "zeraim", ["figuier", "figue"], null, "hébreu", "L’arbre et son fruit.", "", null, 3],
+        ["רִמּוֹן", "rimmon", "zeraim", ["grenadier", "grenade"], null, "hébreu", "L’arbre et son fruit.", "", "רמון", 3],
+        ["שִׁקְמָה", "chikma", "zeraim", ["sycomore"], null, "hébreu", "Un arbre à fruit, dont le bois sert à construire.", "", null, 3],
+        ["דָּגָן", "dagan", "zeraim", ["céréale", "blé"], null, "hébreu", "Le grain des champs.", "", "דגן", 2],
+        ["תִּירוֹשׁ", "tirosh", "zeraim", ["vin nouveau"], null, "hébreu", "Le jus de raisin avant qu’il ne fermente ; avec דָּגָן et יִצְהָר, la récolte soumise à la dîme (Deutéronome 14:23).", "", "תירוש", 3],
+        ["יִצְהָר", "yitshar", "zeraim", ["huile fraîche"], null, "hébreu", "L’huile d’olive sortant du pressoir.", "", "יצהר", 3],
+        ["תְּבוּאָה", "tvoua", "zeraim", ["récolte", "produit du champ"], null, "hébreu", "Les céréales qu’on moissonne.", "", "תבואה", 2],
+        ["קָמָה", "qama", "zeraim", ["blé sur pied"], null, "hébreu", "Le blé qui n’est pas encore moissonné (Deutéronome 23:26).", "", "קמה", 3],
+        ["יָרָק", "yaraq", "zeraim", ["légume", "verdure"], null, "hébreu", "Ce qui pousse vert dans le jardin.", "ירקות", "ירק", 3],
+        ["קִטְנִית", "qitnit", "zeraim", ["légumineuse"], null, "hébreu", "Les pois, les lentilles et les haricots.", "קטניות", null, 3],
+        ["גָּדִישׁ", "gadich", "zeraim", ["meule de gerbes"], null, "hébreu", "Un tas de gerbes qu’on a rassemblées (Exode 22:5).", "", null, 3],
+        ["אֲלֻמָּה", "alouma", "zeraim", ["gerbe"], null, "hébreu", "Un faisceau d’épis moissonnés.", "אלומה", null, 3],
+        ["חָרִישׁ", "ḥarich", "zeraim", ["labour"], null, "hébreu", "Le travail de la charrue.", "", null, 3],
+        ["קָצִיר", "qatsir", "zeraim", ["moisson"], null, "hébreu", "La coupe des céréales.", "", "קציר", 2],
+        ["בָּצִיר", "batsir", "zeraim", ["vendange"], null, "hébreu", "La cueillette du raisin.", "", null, 3],
+        ["בּוֹצֵר", "botsér", "zeraim", ["vendangeur"], null, "hébreu", "Celui qui cueille le raisin.", "", null, 3],
+        ["קוֹטֵף", "qotéf", "zeraim", ["cueilleur"], null, "hébreu", "Celui qui cueille les fruits.", "", null, 3],
+        ["זוֹמֵר", "zomér", "zeraim", ["celui qui taille la vigne"], null, "hébreu", "Celui qui émonde la vigne.", "", null, 3],
+        ["מְנַכֵּשׁ", "mnakkéch", "zeraim", ["celui qui sarcle"], null, "hébreu", "Celui qui arrache les mauvaises herbes.", "", null, 3],
+        ["הַשְׁקָאָה", "hachqaa", "zeraim", ["arrosage"], null, "hébreu", "L’irrigation du champ.", "", null, 3],
+        ["גֹּרֶן", "goren", "zeraim", ["aire de battage"], null, "hébreu", "Le lieu où l’on bat les céréales.", "גורן", "גרן", 2],
+        ["יֶקֶב", "yéqév", "zeraim", ["cuve du pressoir"], null, "hébreu", "La cuve où coule le jus de la vendange.", "", "יקב", 3],
+        ["גַּת", "gat", "zeraim", ["pressoir à vin"], null, "hébreu", "Le lieu où l’on foule le raisin.", "", null, 3],
+        ["בֵּית הַבַּד", "bét habad", "zeraim", ["pressoir à huile"], null, "hébreu", "Le lieu où l’on presse les olives.", "הבד", null, 3],
+        ["מַחֲרֵשָׁה", "maḥarécha", "zeraim", ["charrue"], null, "hébreu", "L’instrument du labour.", "", null, 3],
+        ["עֹל", "ol", "zeraim", ["joug"], null, "hébreu", "Ce qui attelle les bœufs à la charrue.", "", "עול", 3],
+        ["צֶמֶד", "tsémed", "zeraim", ["paire (de bœufs)"], null, "hébreu", "Deux bêtes attelées ensemble.", "", null, 3],
+        ["מַגָּל", "maggal", "zeraim", ["faucille"], null, "hébreu", "L’instrument de la moisson.", "", null, 3],
+        ["מַעְדֵּר", "maʿdér", "zeraim", ["houe"], null, "hébreu", "L’outil qui sert à biner la terre.", "", null, 3],
+        ["לֵוִי", "lévi", "zeraim", ["Lévite"], null, "hébreu", "Le descendant de la tribu de Lévi, qui reçoit la première dîme.", "לוים", "לוי", 2],
+        ["עָנִי", "ani", "zeraim", ["pauvre"], null, "hébreu", "Celui qui a droit aux dons du champ.", "עניים", "עני", 2],
+        ["זָר", "zar", "zeraim", ["non-prêtre", "étranger"], null, "hébreu", "Dans les lois de la trouma : celui qui n’est pas prêtre (Lévitique 22:10).", "", "זר", 3],
+        ["הֶקְדֵּשׁ", "hékdéch", "zeraim", ["bien consacré (au Temple)"], null, "hébreu", "Un bien mis à part pour le Temple ; on ne l’utilise pas pour soi.", "", null, 3],
+        ["וִדּוּי מַעֲשֵׂר", "viddouï maasér", "zeraim", ["déclaration de la dîme"], null, "hébreu", "La déclaration qu’on faisait après avoir donné toutes les dîmes (Deutéronome 26:13-15).", "וידוי מעשר", null, 3]
     ];
 
     var ABBREVIATIONS = [
@@ -1225,5 +1305,5 @@
         ["עָיֵיל", ["על", "עלו", null, null, null, "עייל", "עיילא", "עיילי", "ניעול", "ליעול", "עול", "למיעל"]]
     ];
 
-    return { CATEGORIES: CATEGORIES, TREATISE_CATEGORIES: TREATISE_CATEGORIES, ABBR_CATEGORIES: ABBR_CATEGORIES, SAGE_GROUPS: SAGE_GROUPS, ENTRIES: ENTRIES, ABBREVIATIONS: ABBREVIATIONS, SAGES: SAGES, CONJUGATIONS: CONJUGATIONS };
+    return { CATEGORIES: CATEGORIES, TREATISE_CATEGORIES: TREATISE_CATEGORIES, THEME_CATEGORIES: THEME_CATEGORIES, ABBR_CATEGORIES: ABBR_CATEGORIES, SAGE_GROUPS: SAGE_GROUPS, ENTRIES: ENTRIES, ABBREVIATIONS: ABBREVIATIONS, SAGES: SAGES, CONJUGATIONS: CONJUGATIONS };
 });
