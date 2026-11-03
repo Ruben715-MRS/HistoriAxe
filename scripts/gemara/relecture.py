@@ -26,7 +26,7 @@ LABELS = OrderedDict([
     ('quotidien', 'Vie quotidienne'), ('priere', 'Berakhot (prière et bénédictions)'), ('chabbat', 'Chabbat'), ('pessah', 'Pessahim'),
     ('metsia', 'Bava Metsia'), ('sanhedrin', 'Sanhédrin'), ('batra', 'Bava Batra'), ('guittin', 'Guittin'), ('ketoubot', 'Ketoubot'),
     ('yoma', 'Yoma'), ('taanit', 'Taanit'), ('soukka', 'Soukka'), ('kama', 'Baba Kama'), ('rosh', 'Roch Hachana'),
-    ('moed', 'Moed Katan'), ('yevamot', 'Yevamot'), ('zeraim', 'Zeraïm (agriculture, dîmes, Terre d\'Israël)'),
+    ('moed', 'Moed Katan'), ('yevamot', 'Yevamot'), ('avodazara', 'Avoda Zara (idolâtrie, rapports avec les nations)'), ('kodachim', 'Kodachim (sacrifices, abattage, Temple)'), ('zeraim', 'Zeraïm (agriculture, dîmes, Terre d\'Israël)'),
 ])
 
 

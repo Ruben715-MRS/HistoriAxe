@@ -1113,7 +1113,7 @@ test('dictionnaire araméen : le filtre de catégorie est une liste déroulante 
     await expect(liste.locator('optgroup').nth(0).locator('option')).toHaveCount(fonction);
     await expect(liste.locator('optgroup').nth(1).locator('option')).toHaveCount(traite);
     await expect(liste.locator('optgroup').nth(1).locator('option').first()).toHaveText('Berakhot (prière et bénédictions)');
-    await expect(liste.locator('optgroup').nth(2).locator('option')).toHaveText(['Zeraïm (agriculture, dîmes, Terre d’Israël)']);
+    await expect(liste.locator('optgroup').nth(2).locator('option')).toHaveText(['Zeraïm (agriculture, dîmes, Terre d’Israël)', 'Kodachim (sacrifices, abattage, Temple)']);
 
     // Choisir un traité filtre les résultats ; « Toutes » les rétablit.
     await choisirCategorie(page, 'chabbat');
