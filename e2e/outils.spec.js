@@ -676,12 +676,10 @@ test('chronologie des chefs d’État : de Clovis à Macron, barres de dynastie,
     await page.locator('#leaders-search').fill('zzzz');
     await expect(rows).toHaveCount(0);
     await expect(page.locator('#leaders-count')).toContainText('Aucun');
-    // Le bouton « Pays » ouvre la liste ; le Japon s'affiche, avec sa note.
-    await page.locator('#leaders-pick').click();
-    await expect(page.locator('#leaders-countries .leaders-country-btn')).toHaveCount(33);
-    await page.locator('.leaders-country-btn', { hasText: 'Japon' }).click();
-    await expect(page.locator('#leaders-countries')).toBeHidden();
-    await expect(page.locator('#leaders-pick')).toContainText('Japon');
+    // La liste déroulante « Pays » : le Japon s'affiche, avec sa note.
+    await expect(page.locator('#leaders-country option')).toHaveCount(34);
+    await page.locator('#leaders-country').selectOption({ label: 'Japon' });
+    await expect(page.locator('#leaders-country')).toHaveValue('japon');
     await expect(rows.first()).toContainText('Meiji');
     await expect(rows.last()).toContainText('Naruhito');
     await expect(page.locator('#leaders-country-note')).toContainText('ère Meiji');
@@ -697,8 +695,7 @@ test('chronologie : un régime parlementaire propose les chefs du gouvernement, 
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chronologie des chefs d’État' }).click();
     const rows = page.locator('#leaders-list .leader-row');
     await expect(page.locator('#leaders-mode-vice')).toBeHidden();
-    await page.locator('#leaders-pick').click();
-    await page.locator('.leaders-country-btn', { hasText: 'Royaume-Uni' }).click();
+    await page.locator('#leaders-country').selectOption({ label: 'Royaume-Uni' });
     await expect(page.locator('#leaders-modes')).toBeVisible();
     await expect(page.locator('#leaders-mode-etat')).toHaveAttribute('aria-pressed', 'true');
     await expect(rows.first()).toContainText('Jacques Ier');
@@ -708,8 +705,7 @@ test('chronologie : un régime parlementaire propose les chefs du gouvernement, 
     await expect(rows.last()).toContainText('Andy Burnham');
     await page.locator('#leaders-mode-etat').click();
     await expect(rows.first()).toContainText('Jacques Ier');
-    await page.locator('#leaders-pick').click();
-    await page.locator('.leaders-country-btn', { hasText: 'France' }).click();
+    await page.locator('#leaders-country').selectOption({ label: 'France' });
     await expect(page.locator('#leaders-modes')).toBeVisible();
     await expect(page.locator('#leaders-mode-gouv')).toHaveText('Premiers ministres');
     // La seconde ligne dit « Président », plus « Président de la République ».
@@ -717,8 +713,7 @@ test('chronologie : un régime parlementaire propose les chefs du gouvernement, 
     await expect(page.locator('#leaders-list')).toContainText('Président : Jules Grévy');
     await expect(page.locator('#leaders-list')).not.toContainText('Président de la République');
     // L'Allemagne a son bouton « Chanceliers ».
-    await page.locator('#leaders-pick').click();
-    await page.locator('.leaders-country-btn', { hasText: 'Allemagne' }).click();
+    await page.locator('#leaders-country').selectOption({ label: 'Allemagne' });
     await expect(page.locator('#leaders-mode-gouv')).toHaveText('Chanceliers');
     await page.locator('#leaders-mode-gouv').click();
     await expect(page.locator('#leaders-list .leader-row').first()).toContainText('Otto von Bismarck');
@@ -733,8 +728,7 @@ test('chronologie : les États-Unis proposent les vice-présidents, en couleur s
     await page.locator('#btn-tools').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chronologie des chefs d’État' }).click();
     const rows = page.locator('#leaders-list .leader-row');
-    await page.locator('#leaders-pick').click();
-    await page.locator('.leaders-country-btn', { hasText: 'États-Unis' }).click();
+    await page.locator('#leaders-country').selectOption({ label: 'États-Unis' });
     await expect(page.locator('#leaders-mode-vice')).toBeVisible();
     await expect(page.locator('#leaders-mode-gouv')).toBeHidden();
     await expect(rows.first()).toContainText('George Washington');
@@ -758,8 +752,7 @@ test('chronologie : la Chine propose les secrétaires généraux du Parti', asyn
     await page.locator('#btn-tools').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chronologie des chefs d’État' }).click();
     const rows = page.locator('#leaders-list .leader-row');
-    await page.locator('#leaders-pick').click();
-    await page.locator('.leaders-country-btn', { hasText: 'Chine' }).click();
+    await page.locator('#leaders-country').selectOption({ label: 'Chine' });
     await expect(page.locator('#leaders-mode-parti')).toBeVisible();
     await page.locator('#leaders-mode-parti').click();
     await expect(rows.first()).toContainText('Chen Duxiu');
