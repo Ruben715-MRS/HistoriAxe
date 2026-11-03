@@ -12,7 +12,7 @@ Les remarques ont été écrites de mémoire, sans édition du Talmud sous les y
 
 Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à supprimer ». Je modifie alors les fichiers de données et je republie.
 
-**Total : 308 remarques en A, 168 en B, 564 en C**, plus 6 lignes sans remarque.
+**Total : 308 remarques en A, 170 en B, 622 en C**, plus 6 lignes sans remarque.
 
 ## Vue d'ensemble
 
@@ -20,9 +20,9 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 |---|---:|---:|---:|---:|
 | Poser une question | 0 | 2 | 18 | 0 |
 | Répondre | 1 | 2 | 13 | 0 |
-| Relier les idées | 0 | 1 | 25 | 0 |
+| Relier les idées | 0 | 3 | 81 | 0 |
 | Citer une source | 2 | 4 | 13 | 0 |
-| Raisonner | 0 | 1 | 8 | 0 |
+| Raisonner | 0 | 1 | 10 | 0 |
 | Droit | 1 | 2 | 38 | 0 |
 | Verbes courants | 2 | 3 | 96 | 0 |
 | Personnes, famille, temps, nombres | 1 | 0 | 57 | 0 |
@@ -227,6 +227,8 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | Prio | Mot | Traduction | Remarque | Renvois à vérifier |
 |---|---|---|---|---|
 | B | הָכִי | ainsi | Il renvoie à ce qui vient d’être dit : « voici ce qu’il veut dire ». |  |
+| B | כְּוָותֵיהּ | comme lui | Se dit de la règle qui s’accorde avec son avis. |  |
+| B | אֵין | oui | Selon le contexte, un « oui » ou « il n’y a pas ». |  |
 | C | הָא | ceci | Mot de liaison très employé : « or voici que… ». Souvent en couple avec הָא (« celui-ci… celui-là ») pour opposer deux cas. |  |
 | C | הָכָא | ici | « Ici » désigne le cas qu’on étudie. Il s’oppose à הָתָם : « ici… là-bas ». |  |
 | C | הָתָם | là-bas | « Là-bas » renvoie à un autre cas, ou à un autre enseignement, cité pour comparer. Il s’oppose à הָכָא. |  |
@@ -252,6 +254,62 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | C | קַמָּא | premier | Dans « תַּנָּא קַמָּא » (le premier Tanna) et dans le nom du traité « בָּבָא קַמָּא » (la première porte). |  |
 | C | בַּתְרָא | dernier | Dans le nom du traité « בָּבָא בַּתְרָא » (la dernière porte). |  |
 | C | אֶפְשָׁר | possible | Souvent dans « אִי אֶפְשָׁר » (c’est impossible) ou « אֶפְשָׁר דְּ… » (se peut-il que… ?). |  |
+| C | אֲנָא | moi | Le pronom de la première personne, dans les paroles d’un maître : אֲנָא « moi ». |  |
+| C | אֲנַן | nous | Le pronom de la première personne du pluriel. |  |
+| C | אַתְּ | toi | Le pronom de la deuxième personne. |  |
+| C | הוּא | lui | Le pronom de la troisième personne, aussi « c’est (celui-ci) ». |  |
+| C | הִיא | elle | Le pronom féminin, aussi « c’est (celle-ci) ». |  |
+| C | אִינְהוּ | eux | Le pronom de la troisième personne du pluriel. |  |
+| C | הָנְהוּ | ces (personnes ou choses-là) | Pluriel de הָהוּא : « certains… » dans un récit. |  |
+| C | הַיְינוּ | c’est-à-dire | Une explication ou une identité : הַיְינוּ « c’est exactement cela ». |  |
+| C | מַנּוּ | qui est-ce ? | Se dit pour demander de quel maître on parle : מַנּוּ « de qui s’agit-il ? ». |  |
+| C | לֵיהּ | à lui | Se colle à beaucoup de verbes : אָמַר לֵיהּ « il lui dit ». |  |
+| C | לַהּ | à elle | Le pendant féminin de לֵיהּ. |  |
+| C | לַן | à nous | Voir קָא מַשְׁמַע לַן. |  |
+| C | לְהוּ | à eux | Voir אִיבַּעְיָא לְהוּ. |  |
+| C | מִינֵּיהּ | de lui | Souvent dans « il a demandé de lui » : בָּעֵי מִינֵּיהּ. |  |
+| C | בֵּיהּ | en lui | Se dit de ce qui concerne cette personne ou cette chose. |  |
+| C | בְּהוּ | en eux | Pluriel de בֵּיהּ. |  |
+| C | קַמֵּיהּ | devant lui | Devant un maître ou devant un tribunal. |  |
+| C | דִּידֵיהּ | le sien | Marque la possession : דִּידֵיהּ « de lui ». |  |
+| C | דִּידִי | le mien | Marque la possession à la première personne. |  |
+| C | גַּבֵּי | à propos de | Très fréquent pour annoncer le cas dont on parle : גַּבֵּי « à propos de… ». |  |
+| C | בָּתַר | après | Le temps ou l’ordre : « après ». |  |
+| C | בַּהֲדֵי | avec | La compagnie ou la simultanéité. |  |
+| C | אִיפְּכָא | inversement | On renverse un raisonnement ou une affirmation. |  |
+| C | אַלְמָא | il en résulte donc que | Tire une conclusion de ce qui vient d’être dit. |  |
+| C | מִיהוּ | toutefois | Introduit une réserve ou une nuance. |  |
+| C | מִיהָא | en tout cas | Ce qu’on peut retenir malgré le doute. |  |
+| C | תּוּב | encore | Ajoute une difficulté ou un cas. |  |
+| C | אֲחֵרִינָא | un autre | Désigne une autre version, un autre cas. |  |
+| C | כְּדֵי | afin de | Dit le but ou la mesure suffisante. |  |
+| C | הוֹאִיל | attendu que | Introduit la raison d’une règle ou d’un cas. |  |
+| C | כֵּיוָן | du moment que | Introduit une raison : « du moment qu’il en est ainsi ». |  |
+| C | מִשּׁוּם | à cause de | Dit la raison ou l’intention. |  |
+| C | אִם כֵּן | s’il en est ainsi | Équivalent hébreu de אִי הָכִי. |  |
+| C | אַף עַל פִּי | bien que | Introduit une concession. |  |
+| C | לְפִיכָךְ | c’est pourquoi | Introduit la conclusion d’un raisonnement. |  |
+| C | אֶלָּא אִם כֵּן | sauf si | Pose une exception à une règle. |  |
+| C | בִּלְבַד | seulement | Limite une règle ou pose une condition. |  |
+| C | חוּץ מִן | sauf | Exclut un cas de la règle. |  |
+| C | לְעוֹלָם | toujours | Dans la discussion, introduit « en réalité, je maintiens ». |  |
+| C | לָאו | non | Une négation forte, souvent en question. |  |
+| C | כֵּן | ainsi | Confirme ou renvoie à ce qui précède. |  |
+| C | מָה | quoi | Interrogatif ou comparatif : מָה לִי « qu’est-ce que cela me fait ? ». |  |
+| C | לָמָּה | pourquoi | Interrogatif hébreu ; voir aussi אֲמַאי. |  |
+| C | הֵיכָא | où | Demande un lieu ou un cas. |  |
+| C | אֵימַת | quand | Demande un moment. |  |
+| C | כַּמָּה | combien | Demande une quantité ou une mesure. |  |
+| C | בֵּין | entre | Dans « soit par erreur, soit volontairement » : בֵּין שׁוֹגֵג בֵּין מֵזִיד. |  |
+| C | כָּל | tout | Un principe général : כָּל הַ… « tout… ». |  |
+| C | כּוּלָּהּ | en entier | La totalité d’une chose. |  |
+| C | מִקְצָת | une partie | Une partie de l’ensemble. |  |
+| C | יוֹתֵר | plus | Une quantité plus grande. |  |
+| C | פָּחוֹת | moins | Une quantité plus petite. |  |
+| C | טוּבָא | en abondance | Dit le grand nombre ou l’excès. |  |
+| C | כִּדְאִיתָא | comme il se doit | Renvoie à une explication déjà donnée ailleurs. |  |
+| C | עַל כָּרְחָךְ | de force | Une conclusion qu’on est contraint de tirer. |  |
+| C | כִּי הֵיכִי דְּ־ | pour que | Introduit un but : « afin que… ». |  |
 
 ## Citer une source
 
@@ -290,6 +348,8 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | C | סָלְקָא דַּעְתָּךְ | on pourrait penser | Voir ס״ד. On expose une hypothèse que la suite corrige. |  |
 | C | הֲוָה אֲמִינָא | j’aurais pensé | Voir ה״א. On annonce l’idée qu’on aurait eue avant l’enseignement qui vient. |  |
 | C | אַסְמַכְתָּא | appui (d’une règle sur un verset) | Une règle d’origine rabbinique que l’on rattache à un verset sans que ce soit sa vraie source. Notion qui sert dans plusieurs traités. |  |
+| C | תָּא שְׁמַע | viens entendre (voici une preuve) | Introduit une source citée comme preuve. |  |
+| C | הָכִי נַמִּי | c’est bien ainsi | Se dit pour admettre : « effectivement ». |  |
 
 ## Droit
 

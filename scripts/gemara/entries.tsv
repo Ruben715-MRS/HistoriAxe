@@ -933,3 +933,63 @@
 טַבָּחָא	tabbaḥa	quotidien	boucher	טבח	araméen			3	Celui qui abat et vend la viande.
 גַּרְדִּיָּא	gardiya	quotidien	tisserand	-	araméen	גרדי		3	Celui qui tisse les étoffes.
 אָסְיָא	asya	quotidien	médecin	-	araméen	אסי		3	Celui qui soigne les malades.
+אֲנָא	ana	connecteur	moi ; je	-	araméen			1	Le pronom de la première personne, dans les paroles d’un maître : אֲנָא « moi ».
+אֲנַן	anan	connecteur	nous	-	araméen			2	Le pronom de la première personne du pluriel.
+אַתְּ	at	connecteur	toi ; tu	-	araméen			2	Le pronom de la deuxième personne.
+הוּא	hou	connecteur	lui ; il	-	araméen			1	Le pronom de la troisième personne, aussi « c’est (celui-ci) ».
+הִיא	hi	connecteur	elle	-	araméen			2	Le pronom féminin, aussi « c’est (celle-ci) ».
+אִינְהוּ	inhou	connecteur	eux ; ils	-	araméen	אינון אינהי		2	Le pronom de la troisième personne du pluriel.
+הָנְהוּ	honhou	connecteur	ces (personnes ou choses-là)	-	araméen			3	Pluriel de הָהוּא : « certains… » dans un récit.
+הַיְינוּ	hayyénou	connecteur	c’est-à-dire ; c’est la même chose	-	araméen			1	Une explication ou une identité : הַיְינוּ « c’est exactement cela ».
+מַנּוּ	mannou	connecteur	qui est-ce ?	-	araméen			2	Se dit pour demander de quel maître on parle : מַנּוּ « de qui s’agit-il ? ».
+לֵיהּ	lé	connecteur	à lui ; pour lui	-	araméen			1	Se colle à beaucoup de verbes : אָמַר לֵיהּ « il lui dit ».
+לַהּ	la	connecteur	à elle ; pour elle	-	araméen			2	Le pendant féminin de לֵיהּ.
+לַן	lan	connecteur	à nous ; pour nous	-	araméen			2	Voir קָא מַשְׁמַע לַן.
+לְהוּ	lhou	connecteur	à eux ; pour eux	-	araméen			2	Voir אִיבַּעְיָא לְהוּ.
+מִינֵּיהּ	minnéh	connecteur	de lui ; à lui	-	araméen			1	Souvent dans « il a demandé de lui » : בָּעֵי מִינֵּיהּ.
+בֵּיהּ	béh	connecteur	en lui ; sur ce point	-	araméen			2	Se dit de ce qui concerne cette personne ou cette chose.
+בְּהוּ	bhou	connecteur	en eux ; sur ces points	-	araméen			3	Pluriel de בֵּיהּ.
+קַמֵּיהּ	qaméh	connecteur	devant lui	-	araméen			2	Devant un maître ou devant un tribunal.
+כְּוָותֵיהּ	kvatéh	connecteur	comme lui ; selon lui	-	araméen			2	Se dit de la règle qui s’accorde avec son avis.
+דִּידֵיהּ	didéh	connecteur	le sien ; qui lui est propre	-	araméen	דיליה		2	Marque la possession : דִּידֵיהּ « de lui ».
+דִּידִי	didi	connecteur	le mien ; qui m’est propre	-	araméen	דילי		3	Marque la possession à la première personne.
+גַּבֵּי	gabbé	connecteur	à propos de ; chez ; auprès de	-	araméen			1	Très fréquent pour annoncer le cas dont on parle : גַּבֵּי « à propos de… ».
+בָּתַר	batar	connecteur	après ; à la suite de	-	araméen			1	Le temps ou l’ordre : « après ».
+בַּהֲדֵי	bahadé	connecteur	avec ; en même temps que	-	araméen			3	La compagnie ou la simultanéité.
+אִיפְּכָא	ipkha	connecteur	inversement ; c’est l’inverse	-	araméen			2	On renverse un raisonnement ou une affirmation.
+אַלְמָא	alma	connecteur	il en résulte donc que	-	araméen			1	Tire une conclusion de ce qui vient d’être dit.
+מִיהוּ	mihou	connecteur	toutefois ; cela dit	-	araméen			1	Introduit une réserve ou une nuance.
+מִיהָא	miha	connecteur	en tout cas ; du moins	-	araméen			2	Ce qu’on peut retenir malgré le doute.
+תּוּב	toub	connecteur	encore ; de plus	-	araméen			2	Ajoute une difficulté ou un cas.
+אֲחֵרִינָא	ahérina	connecteur	un autre ; autre	-	araméen	אחריני אחרינתא		3	Désigne une autre version, un autre cas.
+כְּדֵי	kdé	connecteur	afin de ; assez pour	-	hébreu			2	Dit le but ou la mesure suffisante.
+הוֹאִיל	hoïl	connecteur	attendu que	-	hébreu			2	Introduit la raison d’une règle ou d’un cas.
+כֵּיוָן	kéïvan	connecteur	du moment que	-	hébreu	כיוון		1	Introduit une raison : « du moment qu’il en est ainsi ».
+מִשּׁוּם	michoum	connecteur	à cause de ; parce que	-	hébreu			1	Dit la raison ou l’intention.
+אִם כֵּן	im kén	connecteur	s’il en est ainsi	-	hébreu	אם כן		2	Équivalent hébreu de אִי הָכִי.
+אַף עַל פִּי	af al pi	connecteur	bien que ; même si	-	hébreu	על פי		2	Introduit une concession.
+לְפִיכָךְ	lfikhakh	connecteur	c’est pourquoi	-	hébreu			2	Introduit la conclusion d’un raisonnement.
+אֶלָּא אִם כֵּן	éla im kén	connecteur	sauf si	-	hébreu	אם כן		2	Pose une exception à une règle.
+בִּלְבַד	bilvad	connecteur	seulement ; à condition que	-	hébreu			2	Limite une règle ou pose une condition.
+חוּץ מִן	houts min	connecteur	sauf ; à l’exception de	-	hébreu	חוץ		2	Exclut un cas de la règle.
+לְעוֹלָם	léolam	connecteur	toujours ; de toute façon	-	hébreu			2	Dans la discussion, introduit « en réalité, je maintiens ».
+לָאו	lav	connecteur	non ; n’est-ce pas	-	araméen			2	Une négation forte, souvent en question.
+כֵּן	kén	connecteur	ainsi ; oui	-	hébreu			2	Confirme ou renvoie à ce qui précède.
+אֵין	én	connecteur	oui ; il n’y a pas	-	hébreu			2	Selon le contexte, un « oui » ou « il n’y a pas ».
+מָה	ma	connecteur	quoi ; comme	-	hébreu			2	Interrogatif ou comparatif : מָה לִי « qu’est-ce que cela me fait ? ».
+לָמָּה	lamma	connecteur	pourquoi	-	hébreu			1	Interrogatif hébreu ; voir aussi אֲמַאי.
+הֵיכָא	héka	connecteur	où ; dans quel cas	-	araméen			2	Demande un lieu ou un cas.
+אֵימַת	émat	connecteur	quand	-	araméen	אימתי		2	Demande un moment.
+כַּמָּה	kamma	connecteur	combien	-	araméen			1	Demande une quantité ou une mesure.
+בֵּין	bén	connecteur	entre ; soit… soit…	-	hébreu			2	Dans « soit par erreur, soit volontairement » : בֵּין שׁוֹגֵג בֵּין מֵזִיד.
+כָּל	kol	connecteur	tout ; chaque	-	hébreu			1	Un principe général : כָּל הַ… « tout… ».
+כּוּלָּהּ	koullah	connecteur	en entier ; tout entier	-	araméen	כולו		2	La totalité d’une chose.
+מִקְצָת	miqtsat	connecteur	une partie ; certains	-	hébreu			2	Une partie de l’ensemble.
+יוֹתֵר	yotér	connecteur	plus ; davantage	-	hébreu			2	Une quantité plus grande.
+פָּחוֹת	paḥot	connecteur	moins	-	hébreu			2	Une quantité plus petite.
+טוּבָא	touva	connecteur	en abondance ; beaucoup	-	araméen			2	Dit le grand nombre ou l’excès.
+כִּדְאִיתָא	kidéta	connecteur	comme il se doit ; comme il est dit	-	araméen			3	Renvoie à une explication déjà donnée ailleurs.
+עַל כָּרְחָךְ	al karhakh	connecteur	de force ; nécessairement	-	araméen			3	Une conclusion qu’on est contraint de tirer.
+כִּי הֵיכִי דְּ־	ki héki d	connecteur	pour que ; afin que	-	araméen			3	Introduit un but : « afin que… ».
+תָּא שְׁמַע	ta chma	raisonnement	viens entendre (voici une preuve)	-	araméen	תא		1	Introduit une source citée comme preuve.
+הָכִי נַמִּי	haki nami	raisonnement	c’est bien ainsi	-	araméen			1	Se dit pour admettre : « effectivement ».
