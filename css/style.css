@@ -14602,7 +14602,7 @@ body[data-view-profile="religieux"] .league-btn {
 }
 .leaders-divider::before,
 .leaders-divider::after { content: ''; flex: 1; border-top: 2px solid currentColor; opacity: 0.5; }
-.leaders-pick {
+.leaders-select {
     margin: 4px 0 0;
     padding: 10px 18px;
     border: 1px solid var(--glass-border);
@@ -14612,20 +14612,10 @@ body[data-view-profile="religieux"] .league-btn {
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
+    max-width: 100%;
 }
-.leaders-countries { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; max-height: 40vh; overflow-y: auto; }
-.leaders-countries.hidden { display: none; }
-.leaders-country-btn {
-    padding: 6px 12px;
-    border: 1px solid #94a3b8;
-    border-radius: 14px;
-    background: #fff;
-    color: #0f172a;
-    font-size: 13px;
-    cursor: pointer;
-}
-.leaders-country-btn[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
-.leaders-continent { flex-basis: 100%; text-align: center; margin-top: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b; }
+.leaders-select optgroup { font-weight: 600; }
+.leaders-select option { font-weight: normal; }
 .leaders-modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
 .leaders-modes.hidden { display: none; }
 .leaders-mode-btn {

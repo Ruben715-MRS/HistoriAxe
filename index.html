@@ -2266,8 +2266,7 @@
         <h2 class="header-title" data-i18n="tools.leaders_title">Chronologie des chefs d’État</h2>
         <p class="modes-header-subtitle" data-i18n="tools.leaders_intro">De Clovis à aujourd'hui : rois, empereurs et présidents, par dynastie et par régime.</p>
         <div class="leaders-bar">
-            <button type="button" class="leaders-pick" id="leaders-pick" aria-expanded="false" aria-controls="leaders-countries" onclick="leadersTogglePicker()">Pays : France ▾</button>
-            <div class="leaders-countries hidden" id="leaders-countries" role="group" aria-label="Liste des pays" data-i18n-attr="aria-label:tools.leaders_countries_aria"></div>
+            <select class="leaders-select" id="leaders-country" aria-label="Choisir un pays" data-i18n-attr="aria-label:tools.leaders_countries_aria"></select>
             <div class="leaders-modes hidden" id="leaders-modes" role="group" aria-label="Type de liste" data-i18n-attr="aria-label:tools.leaders_modes_aria">
                 <button type="button" class="leaders-mode-btn" id="leaders-mode-etat" aria-pressed="true" onclick="leadersSetMode('etat')" data-i18n="tools.leaders_mode_etat">Chefs d’État</button>
                 <button type="button" class="leaders-mode-btn" id="leaders-mode-gouv" aria-pressed="false" onclick="leadersSetMode('gouvernement')" data-i18n="tools.leaders_mode_gouv">Chefs du gouvernement</button>
