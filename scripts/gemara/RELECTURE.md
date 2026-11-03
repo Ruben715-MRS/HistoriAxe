@@ -12,7 +12,7 @@ Les remarques ont été écrites de mémoire, sans édition du Talmud sous les y
 
 Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à supprimer ». Je modifie alors les fichiers de données et je republie.
 
-**Total : 308 remarques en A, 168 en B, 494 en C**, plus 6 lignes sans remarque.
+**Total : 308 remarques en A, 168 en B, 564 en C**, plus 6 lignes sans remarque.
 
 ## Vue d'ensemble
 
@@ -23,10 +23,10 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | Relier les idées | 0 | 1 | 25 | 0 |
 | Citer une source | 2 | 4 | 13 | 0 |
 | Raisonner | 0 | 1 | 8 | 0 |
-| Droit | 1 | 2 | 27 | 0 |
+| Droit | 1 | 2 | 38 | 0 |
 | Verbes courants | 2 | 3 | 96 | 0 |
-| Personnes, famille, temps, nombres | 1 | 0 | 32 | 0 |
-| Vie quotidienne | 1 | 1 | 49 | 0 |
+| Personnes, famille, temps, nombres | 1 | 0 | 57 | 0 |
+| Vie quotidienne | 1 | 1 | 83 | 0 |
 | Berakhot (prière et bénédictions) | 13 | 10 | 24 | 0 |
 | Chabbat | 11 | 7 | 61 | 0 |
 | Pessahim | 25 | 9 | 15 | 0 |
@@ -325,6 +325,17 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | C | מִדְּאוֹרַיְיתָא | de source toranique | Une obligation qui vient de la Torah elle-même, par opposition à « מִדְּרַבָּנַן ». |  |
 | C | מִדְּרַבָּנַן | de source rabbinique | Une règle instituée par les Sages : la différence entre les deux sources compte quand on hésite (en cas de doute, on est plus indulgent pour une règle rabbinique). |  |
 | C | גְּזֵרָה | décret rabbinique | Une règle que les Sages ajoutent pour éviter qu’on en transgresse une autre. Voir aussi « גְּזֵרָה שָׁוָה ». |  |
+| C | דִּינָא | jugement | Un cas jugé ou la règle qui s’y applique. |  |
+| C | בֵּי דִינָא | tribunal | La cour qui juge. |  |
+| C | שִׁעְבּוּדָא | hypothèque | La garantie qu’un créancier a sur les biens de son débiteur. |  |
+| C | אַגְרָא | salaire | Ce qu’on reçoit pour un travail ou pour un commandement. |  |
+| C | פִּסְקָא | décision tranchée | Une décision prise, ou la coupure qui sépare deux passages. |  |
+| C | תֵּירוּצָא | solution | La réponse qui résout une difficulté. |  |
+| C | פִּירְכָא | réfutation | Une objection qui détruit un raisonnement. |  |
+| C | שְׁמַעְתָּא | enseignement | Un enseignement transmis, ou un sujet de discussion. |  |
+| C | הִלְכְתָא | la règle pratique | Ce que l’on retient comme règle à suivre. |  |
+| C | עוֹבָדָא | fait | Un événement réel, cité comme exemple. |  |
+| C | לִישָּׁנָא | formule | La manière dont un texte est formulé, ou une version d’un enseignement. |  |
 
 ## Verbes courants
 
@@ -469,6 +480,31 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | C | עַבְדָּא | esclave | L’esclave cananéen et le serviteur, dans les lois de la vente et de l’affranchissement. |  |
 | C | בַּעְלָהּ | son mari | Le mari ; « בַּעַל » est aussi le propriétaire, le maître d’une chose. |  |
 | C | כֹּהֵן | prêtre | Le descendant d’Aaron, qui bénit le peuple et reçoit certains dons. |  |
+| C | תַּלְמִידָא | disciple | Celui qui étudie auprès d’un maître. |  |
+| C | עַנְיָא | pauvre | Celui qui n’a pas de quoi vivre ; l’aumône lui est due. |  |
+| C | עַתִּירָא | riche | Le contraire de עַנְיָא. |  |
+| C | מַלְכָּא | roi | Un souverain ; aussi dans les paraboles de la Guémara. |  |
+| C | סָהֲדָא | témoin | Celui qui atteste un fait devant le tribunal. |  |
+| C | נָשֵׁי | les femmes | Pluriel de אִתְּתָא. |  |
+| C | אַרְמַלְתָּא | veuve | La femme dont le mari est mort. |  |
+| C | יְתוֹמָא | orphelin | L’enfant qui a perdu son père. |  |
+| C | עַמָּא | peuple | Un peuple ; les gens en général. |  |
+| C | נָכְרִי | non-juif | Celui qui n’appartient pas au peuple juif. |  |
+| C | גּוֹי | non-juif | Une nation ; le mot désigne aussi une personne non juive. |  |
+| C | שְׁלִיחָא | envoyé | Celui qui agit au nom d’un autre. |  |
+| C | צַפְרָא | le matin | Le début du jour. |  |
+| C | רַמְשָׁא | le soir | Le moment où le jour finit. |  |
+| C | יַרְחָא | mois | Un mois du calendrier. |  |
+| C | שִׁבְתָּא | semaine | Le mot désigne la semaine et aussi le jour du chabbat. |  |
+| C | זִמְנָא | fois | Une fois ; l’occasion où quelque chose arrive. |  |
+| C | עִדָּנָא | période | Un temps donné ; une saison. |  |
+| C | שַׁעְתָּא | heure | Un instant précis. |  |
+| C | שְׁמַיָּא | le ciel | Le ciel, ou Dieu quand on évite son nom (« le Ciel »). |  |
+| C | קוּדְשָׁא בְּרִיךְ הוּא | le Saint, béni soit-Il | La façon habituelle de nommer Dieu dans la Guémara. |  |
+| C | שְׁכִינְתָּא | la Présence divine | L’aspect de Dieu qui réside parmi les hommes. |  |
+| C | אוֹרַיְיתָא | la Torah | La Loi écrite et son enseignement ; voir aussi מִדְּאוֹרַיְיתָא. |  |
+| C | בֵּי כְנִישְׁתָּא | synagogue | La maison où l’on se réunit pour prier. |  |
+| C | בֵּי מִדְרָשָׁא | maison d’étude | Le lieu où l’on étudie et où l’on enseigne. |  |
 
 ## Vie quotidienne
 
@@ -525,6 +561,40 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | C | בִּישׁ | mauvais | Mauvais, par opposition à טָב. |  |
 | C | סַגִּי | beaucoup | Il suffit : « סַגִּי » dans « לָא סַגִּי » (ce n’est pas suffisant). Aussi « beaucoup ». |  |
 | C | פַּלְגָּא | moitié | La moitié : « פַּלְגָּא » (moitié), « פְּלוֹג » (partager). |  |
+| C | אֶצְבְּעָא | doigt | Un doigt de la main. |  |
+| C | כַּרְסָא | ventre | Le ventre. |  |
+| C | שִׁנָּא | dent | Une dent. |  |
+| C | שַׂעֲרָא | cheveu | Un cheveu ou un poil. |  |
+| C | נַפְשָׁא | âme | Le souffle de vie ; la personne même. |  |
+| C | רוּחָא | esprit | Le souffle, le vent ou l’esprit. |  |
+| C | עַרְסָא | lit | Le meuble où l’on dort. |  |
+| C | כּוּרְסְיָא | chaise | Le siège ou le trône. |  |
+| C | פָּתוֹרָא | table | La table où l’on mange. |  |
+| C | סִפְלָא | bassine | Un récipient creux. |  |
+| C | תַּנּוּרָא | four | Le four où l’on cuit le pain. |  |
+| C | נוּרָא | feu | La flamme et le feu. |  |
+| C | קִיטְמָא | cendre | Ce qui reste du feu. |  |
+| C | שְׁרָגָא | lampe | La lampe qu’on allume. |  |
+| C | סְפִינְתָּא | bateau | Le navire. |  |
+| C | טוּרָא | montagne | Une montagne. |  |
+| C | יַמָּא | mer | La mer. |  |
+| C | שִׁמְשָׁא | astre du jour | Le soleil. |  |
+| C | סִיהֲרָא | lune | La lune. |  |
+| C | כּוֹכְבָא | étoile | Une étoile. |  |
+| C | עַפְרָא | poussière | La poussière du sol. |  |
+| C | אַבְנָא | pierre | Une pierre. |  |
+| C | אִימְּרָא | agneau | Un jeune mouton. |  |
+| C | עִיזָּא | chèvre | Une chèvre. |  |
+| C | חַיְיתָא | bête | Un animal. |  |
+| C | צִיפֹּרָא | oiseau | Un oiseau. |  |
+| C | תַּרְנְגוֹלָא | coq | Le coq ou la poule. |  |
+| C | דֻּבָּא | ours | Un ours. |  |
+| C | נַחְתּוֹמָא | boulanger | Celui qui fait le pain. |  |
+| C | אֻמָּנָא | artisan | Celui qui exerce un métier. |  |
+| C | נַגָּרָא | menuisier | Celui qui travaille le bois. |  |
+| C | טַבָּחָא | boucher | Celui qui abat et vend la viande. |  |
+| C | גַּרְדִּיָּא | tisserand | Celui qui tisse les étoffes. |  |
+| C | אָסְיָא | médecin | Celui qui soigne les malades. |  |
 
 ## Berakhot (prière et bénédictions)
 
