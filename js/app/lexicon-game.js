@@ -1,5 +1,5 @@
 // =========================================================================
-// === « MOTS ESSENTIELS » : LE JEU DE VOCABULAIRE HÉBREU (écran de la Salle de jeux, « Jeux de réflexion ») ===
+// === « MOTS HÉBREUX ESSENTIELS » : LE JEU DE VOCABULAIRE HÉBREU (écran de la Salle de jeux, « Jeux religieux ») ===
 // =========================================================================
 // Les règles sont dans js/lexiconGameCore.js (pur, testé) ; les mots et leurs niveaux de fréquence dans le dictionnaire (js/lexiconCore.js).
 // Ici : l'écran, les boutons de réponse et la fiche du mot après chaque réponse. La transcription n'est jamais montrée. Le jeu se lance

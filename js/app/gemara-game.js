@@ -1,5 +1,5 @@
 // =========================================================================
-// === « MOTS DE LA GUÉMARA » : LE JEU D'ENTRAÎNEMENT (écran de la Salle de jeux, « Jeux de réflexion ») ===
+// === « MOTS DE LA GUÉMARA » : LE JEU D'ENTRAÎNEMENT (écran de la Salle de jeux, « Jeux religieux ») ===
 // =========================================================================
 // Les règles sont dans js/gemaraGameCore.js (pur, testé) ; le contenu dans le dictionnaire araméen (js/gemaraCore.js : mots, abréviations, sages).
 // Ici : l'écran, les boutons de réponse et la fiche de la carte après chaque réponse. Le jeu se lance depuis la salle de jeux (`screen-arcade`) ou depuis

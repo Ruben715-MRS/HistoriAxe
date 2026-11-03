@@ -1,5 +1,5 @@
 // =========================================================================
-// === « MAÎTRES ET ÉLÈVES » : LE JEU SUR LA CHAÎNE DE TRANSMISSION (écran de la Salle de jeux, « Jeux de réflexion ») ===
+// === « MAÎTRES ET ÉLÈVES » : LE JEU SUR LA CHAÎNE DE TRANSMISSION (écran de la Salle de jeux, « Jeux religieux ») ===
 // =========================================================================
 // Les règles sont dans js/transmissionGameCore.js (pur, testé) ; le contenu dans la chaîne de transmission (js/transmissionCore.js). Ici : l'écran, les
 // boutons de réponse et la fiche après chaque réponse. Le jeu se lance depuis la salle de jeux (`screen-arcade`) ou depuis l'écran de la chaîne

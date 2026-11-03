@@ -926,6 +926,12 @@
                     <small class="arcade-best" id="arcade-best-hangman"></small>
                 </span>
             </button>
+            </div>
+        </section>
+        <section class="games-section" aria-labelledby="games-h-religious">
+            <h3 id="games-h-religious" data-i18n="games.religious_title">Jeux religieux</h3>
+            <p class="games-section-desc" data-i18n="games.religious_desc"></p>
+            <div class="arcade-menu">
             <button type="button" class="arcade-card" onclick="openLexiconGame('screen-arcade')">
                 <span class="arcade-card-icon" aria-hidden="true">🧠</span>
                 <span class="arcade-card-text">
@@ -1402,7 +1408,7 @@
     <!-- ÉCRAN : MOTS ESSENTIELS, jeu de vocabulaire hébreu (js/app/lexicon-game.js, js/lexiconGameCore.js) -->
     <div id="screen-lexgame" class="list-screen hidden">
         <button class="back-btn" onclick="lexgameBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="lexgame.title">Mots essentiels</h2>
+        <h2 class="header-title" data-i18n="lexgame.title">Mots hébreux essentiels</h2>
         <p class="modes-header-subtitle" id="lexgame-status" role="status"></p>
         <div id="lexgame-setup" class="lexgame-setup">
             <p class="lexgame-progress-text" id="lexgame-progress-text"></p>
@@ -2533,7 +2539,7 @@
                 <label for="tool-lexicon-input" data-i18n="tools.lexicon_label">Un mot français ou hébreu</label>
                 <input type="text" id="tool-lexicon-input" class="tool-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="roi, מלך…" data-i18n-attr="placeholder:tools.lexicon_placeholder" oninput="toolLexiconUpdate()">
             </div>
-            <button type="button" class="btn lex-train-btn" onclick="openLexiconGame('screen-tool-lexicon')"><span data-i18n="tools.lexicon_train">S'entraîner : Mots essentiels</span><small id="tool-lexicon-train-progress"></small></button>
+            <button type="button" class="btn lex-train-btn" onclick="openLexiconGame('screen-tool-lexicon')"><span data-i18n="tools.lexicon_train">S'entraîner : Mots hébreux essentiels</span><small id="tool-lexicon-train-progress"></small></button>
             <div class="lex-levels">
                 <div class="lex-levels-head">
                     <span class="tool-small" id="tool-lexicon-levels-label" data-i18n="tools.lexicon_level_label">Fréquence dans la Torah</span>

@@ -210,10 +210,10 @@ test('Space Invaders : une période, des cartes qui descendent, un tir sur un an
     await expect(page.locator('#invaders-over')).toBeVisible();
 });
 
-test('la salle de jeux : quatre sections, vingt-deux jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
+test('la salle de jeux : cinq sections, vingt-deux jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     await expect(page.locator('#screen-arcade h2')).toHaveText('Salle de jeux');
-    await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Jeux géographiques', 'Mini-jeux', "Jeux d'arcade", 'Jeux de réflexion']);
+    await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Jeux géographiques', 'Mini-jeux', "Jeux d'arcade", 'Jeux de réflexion', 'Jeux religieux']);
     // Seize jeux d'origine, le quiz des pays, la carte « Villes du monde », le Quiz des écritures (la section des jeux géographiques, en tête) ; le calendrier de l'Avent et le Quiz d'Halloween sont rangés dans la carte « Quiz des fêtes ».
     await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(22);
     // Les cartes du menu disent où l'on en est.
@@ -235,10 +235,10 @@ test('la salle de jeux : quatre sections, vingt-deux jeux, des mini-jeux qui rev
     expect(await visibleScreen(page)).toBe('screen-arcade');
 });
 
-test('Mots essentiels : quatre choix, la fiche du mot sans transcription, dix questions, le meilleur score au menu', async ({ page }) => {
+test('Mots hébreux essentiels : quatre choix, la fiche du mot sans transcription, dix questions, le meilleur score au menu', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     await expect(page.locator('#arcade-best-lexicon')).toContainText('Pas encore joué');
-    await page.locator('.arcade-card', { hasText: 'Mots essentiels' }).click();
+    await page.locator('.arcade-card', { hasText: 'Mots hébreux essentiels' }).click();
     expect(await visibleScreen(page)).toBe('screen-lexgame');
     // Le bilan d'abord : aucun mot maîtrisé, dix mots nouveaux au départ.
     await expect(page.locator('#lexgame-progress-text')).toHaveText('0 mot sur 107 maîtrisé');
@@ -276,9 +276,9 @@ test('Mots essentiels : quatre choix, la fiche du mot sans transcription, dix qu
     await expect(page.locator('#arcade-best-lexicon')).toContainText('900');
 });
 
-test('Mots essentiels : le niveau « courants » se débloque à 80 %, le mode rouleau retire les voyelles, les questions se corsent', async ({ page }) => {
+test('Mots hébreux essentiels : le niveau « courants » se débloque à 80 %, le mode rouleau retire les voyelles, les questions se corsent', async ({ page }) => {
     await page.locator('#btn-arcade').click();
-    await page.locator('.arcade-card', { hasText: 'Mots essentiels' }).click();
+    await page.locator('.arcade-card', { hasText: 'Mots hébreux essentiels' }).click();
     // Le niveau « courants » est verrouillé, avec son explication.
     await expect(page.locator('#lexgame-level-2')).toBeDisabled();
     await expect(page.locator('#lexgame-level-note')).toContainText('80 %');
@@ -311,7 +311,7 @@ test('Mots essentiels : le niveau « courants » se débloque à 80 %, le mode r
     await expect(page.locator('#lexgame-over')).toBeVisible();
     // Sans le réglage, les mots sont vocalisés ; avec une progression avancée, d'autres sortes de questions apparaissent.
     await page.locator('#screen-lexgame .back-btn').click();
-    await page.locator('.arcade-card', { hasText: 'Mots essentiels' }).click();
+    await page.locator('.arcade-card', { hasText: 'Mots hébreux essentiels' }).click();
     await page.locator('#lexgame-scroll').uncheck();
     await page.locator('#lexgame-setup .btn').click();
     const types = new Set();
@@ -324,7 +324,7 @@ test('Mots essentiels : le niveau « courants » se débloque à 80 %, le mode r
     expect(types.size).toBeGreaterThan(1);
 });
 
-test('Mots essentiels : on rejoint le jeu depuis le dictionnaire, et on y revient', async ({ page }) => {
+test('Mots hébreux essentiels : on rejoint le jeu depuis le dictionnaire, et on y revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Dictionnaire français – hébreu' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
