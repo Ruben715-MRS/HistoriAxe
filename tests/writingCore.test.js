@@ -25,13 +25,13 @@ test('trente-sept écritures, aux identifiants uniques et aux champs complets', 
         assert.ok(W.typeOf(s), s.id + ' : type inconnu ' + s.type);
         assert.ok(['Actif', 'Historique'].includes(s.status), s.id + ' statut');
         assert.ok(['ltr', 'rtl'].includes(s.dir), s.id + ' sens');
-        assert.ok(['udhr', 'mots'].includes(s.kind), s.id + ' nature du texte');
+        assert.ok(['udhr', 'phrase', 'mots'].includes(s.kind), s.id + ' nature du texte');
         assert.equal(typeof s.from, 'number');
         assert.equal(typeof s.approx, 'boolean');
         assert.ok(s.description.length > 150, s.id + ' description');
         assert.ok(Array.isArray(s.aka) && s.aka.length >= 1, s.id + ' autres noms');
         // le texte « mots » doit dire ce qu'il signifie ; le texte « udhr » est traduit une fois pour toutes (data.frText)
-        if (s.kind === 'mots') assert.ok(s.meaning && s.translit, s.id + ' : sens et translittération');
+        if (s.kind !== 'udhr') assert.ok(s.meaning && s.translit, s.id + ' : sens et translittération');
     });
     assert.match(data.frText, /^Tous les êtres humains naissent libres/);
 });
@@ -43,8 +43,8 @@ test('chaque écriture a un ou plusieurs exemples (une langue chacun) ; le premi
         assert.equal(new Set(names).size, names.length, s.id + ' : une langue deux fois');
         s.samples.forEach(x => {
             assert.ok(x.language && x.text && x.lang, s.id + ' : exemple incomplet');
-            assert.ok(['ltr', 'rtl'].includes(x.dir) && ['udhr', 'mots'].includes(x.kind));
-            if (x.kind === 'mots') assert.ok(x.meaning && x.translit, s.id + '/' + x.language + ' : sens et translittération');
+            assert.ok(['ltr', 'rtl'].includes(x.dir) && ['udhr', 'phrase', 'mots'].includes(x.kind));
+            if (x.kind !== 'udhr') assert.ok(x.meaning && x.translit, s.id + '/' + x.language + ' : sens et translittération');
         });
         const h = s.samples[0];
         assert.deepEqual([s.text, s.lang, s.dir, s.kind, s.translit], [h.text, h.lang, h.dir, h.kind, h.translit]);
@@ -252,4 +252,25 @@ test('l\'écran et le service worker : fichiers présents, chargés dans l\'ordr
     for (const m of fs.readFileSync(path.join(root, 'js/app/writing-atlas.js'), 'utf8').matchAll(/writingRow\(dl, '([a-z_]+)'/g)) used.add('writing_' + m[1]);
     assert.ok(used.size > 20);
     used.forEach(k => assert.ok(fr.tools[k], 'clé manquante dans ui/fr.json : tools.' + k));
+});
+
+test('chaque exemple est assez long : au moins sept mots, ou une vraie phrase', () => {
+    // Les écritures sans espaces entre les mots (thaï, khmer, tibétain, chinois, japonais) comptent en signes : une phrase ne tient pas en moins de quinze.
+    // Les runes ne gardent que l'inscription de la corne de Gallehus (cinq mots, une phrase complète : « Moi, Hlewagastir, j'ai fait la corne »).
+    const SHORT_OK = new Set(['runes']);
+    S.forEach(s => s.samples.forEach(x => {
+        const where = s.id + '/' + x.language;
+        const items = x.text.split(/[\s·]+/).filter(Boolean);
+        if (SHORT_OK.has(s.id)) { assert.ok(items.length >= 5, where); return; }
+        if (items.length >= 7) return;
+        assert.ok(x.kind !== 'mots', where + ' : une liste de mots en compte au moins sept (' + items.length + ')');
+        assert.ok([...x.text].length >= 15 || items.length >= 6, where + ' : une phrase, pas quelques mots');
+    }));
+    // les listes de mots disent le sens de chaque mot : autant de sens que de mots
+    S.forEach(s => s.samples.filter(x => x.kind === 'mots').forEach(x => {
+        const n = x.text.split(' · ').length;
+        assert.equal(x.translit.split(' · ').length, n, s.id + '/' + x.language + ' : translittération');
+        assert.equal(x.meaning.split(' · ').length, n, s.id + '/' + x.language + ' : sens');
+    }));
+    assert.ok(get('hieroglyphes').samples[0].text.split(' · ').length >= 7);
 });

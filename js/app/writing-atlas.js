@@ -349,7 +349,7 @@ function toolWritingRenderSample(script) {
     const sample = samples[i];
     const label = document.createElement('h4');
     label.className = 'tool-h';
-    label.textContent = t(sample.kind === 'udhr' ? 'tools.writing_sample_udhr' : 'tools.writing_sample_words');
+    label.textContent = t(sample.kind === 'udhr' ? 'tools.writing_sample_udhr' : sample.kind === 'phrase' ? 'tools.writing_sample_phrase' : 'tools.writing_sample_words');
     const text = document.createElement('p');
     text.className = 'tool-writing-sample';
     text.setAttribute('lang', sample.lang);
@@ -392,7 +392,7 @@ function toolWritingRenderSample(script) {
         box.appendChild(translit);
     }
     // Le début de l'article 1er est traduit une fois pour toutes ; pour l'exemple en français, la traduction répéterait l'original.
-    const meaning = sample.kind === 'udhr' ? (sample.lang === 'fr' ? '' : '« ' + writingData.frText + ' »') : sample.meaning;
+    const meaning = sample.kind === 'udhr' ? (sample.lang === 'fr' ? '' : '« ' + writingData.frText + ' »') : sample.meaning;   // 'phrase' et 'mots' portent leur propre sens
     if (meaning) {
         const fr = document.createElement('p');
         fr.className = 'tool-small';

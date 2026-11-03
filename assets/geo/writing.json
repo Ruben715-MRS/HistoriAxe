@@ -641,12 +641,12 @@
     },
     {
      "language": "Yiddish",
-     "text": "ייִדיש · מאמע־לשון",
+     "text": "ייִדיש · שלום־עליכם · װאַסער · הויז · זון · בוך · מאַמע · פֿרײַנט",
      "lang": "yi",
      "dir": "rtl",
      "kind": "mots",
-     "translit": "Yidish · Mame-loshn",
-     "meaning": "« yiddish » · « langue maternelle » (le nom affectueux que les locuteurs donnent au yiddish)"
+     "translit": "Yidish · Sholem-aleykhem · Vaser · Hoyz · Zun · Bukh · Mame · Fraynt",
+     "meaning": "« yiddish » · « paix sur vous » (bonjour) · « eau » · « maison » · « soleil » · « livre » · « mère » · « ami »"
     }
    ],
    "zones": []
@@ -672,22 +672,22 @@
    "langs": "syriaque (liturgie), néo-araméen",
    "where": "Haute-Mésopotamie, Kerala (liturgie), diaspora",
    "countries": [],
-   "text": "ܣܘܪܝܝܐ · ܫܠܡܐ",
+   "text": "ܐܒܘܢ ܕܒܫܡܝܐ ܢܬܩܕܫ ܫܡܟ ܬܐܬܐ ܡܠܟܘܬܟ ܢܗܘܐ ܨܒܝܢܟ",
    "lang": "syr",
    "dir": "rtl",
-   "kind": "mots",
-   "translit": "Sūryāyā · Shlāmā",
-   "meaning": "« syriaque » · « paix »",
+   "kind": "phrase",
+   "translit": "Abun d-bashmayo nethqadash shmokh tethé malkuthokh nehwe tzevyanokh",
+   "meaning": "« Notre Père qui es aux cieux, que ton nom soit sanctifié, que ton règne vienne, que ta volonté soit faite » (début du Notre Père, en syriaque)",
    "description": "La plus ancienne inscription datée est de l'an 6, près d'Édesse. Langue et écriture des chrétiens d'Orient, elle a porté une grande littérature, des traductions du grec à l'arabe et une tradition savante. Elle s'écrit de droite à gauche, en trois formes (estranghélo, serto, madnhaya). Les Syriaques ont aussi transmis leur écriture à l'ouest (serto) et à l'est (Mongolie, Chine, avec l'écriture sogdienne).",
    "samples": [
     {
      "language": "Syriaque",
-     "text": "ܣܘܪܝܝܐ · ܫܠܡܐ",
+     "text": "ܐܒܘܢ ܕܒܫܡܝܐ ܢܬܩܕܫ ܫܡܟ ܬܐܬܐ ܡܠܟܘܬܟ ܢܗܘܐ ܨܒܝܢܟ",
      "lang": "syr",
      "dir": "rtl",
-     "kind": "mots",
-     "translit": "Sūryāyā · Shlāmā",
-     "meaning": "« syriaque » · « paix »"
+     "kind": "phrase",
+     "translit": "Abun d-bashmayo nethqadash shmokh tethé malkuthokh nehwe tzevyanokh",
+     "meaning": "« Notre Père qui es aux cieux, que ton nom soit sanctifié, que ton règne vienne, que ta volonté soit faite » (début du Notre Père, en syriaque)"
     }
    ],
    "zones": [
@@ -764,30 +764,30 @@
     },
     {
      "language": "Marathi",
-     "text": "मराठी · नमस्कार",
+     "text": "सर्व माणसे जन्मतः स्वतंत्र असून प्रतिष्ठा व अधिकार यांबाबतीत समान आहेत.",
      "lang": "mr",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Marāṭhī · Namaskār",
-     "meaning": "« marathi » · « bonjour »"
+     "kind": "phrase",
+     "translit": "Sarva māṇase janmataḥ svatantra asūn pratiṣṭhā va adhikār yāmbābtīta samān āhet.",
+     "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »"
     },
     {
      "language": "Népalais",
-     "text": "नेपाली · नमस्ते",
+     "text": "सबै मानिसहरू जन्मजात स्वतन्त्र छन् र मर्यादा र अधिकारमा समान छन्।",
      "lang": "ne",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Nepālī · Namaste",
-     "meaning": "« népalais » · « bonjour »"
+     "kind": "phrase",
+     "translit": "Sabai mānisharū janmajāt svatantra chan ra maryādā ra adhikārmā samān chan.",
+     "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »"
     },
     {
      "language": "Sanskrit",
-     "text": "संस्कृतम् · नमो नमः",
+     "text": "सत्यमेव जयते नानृतं सत्येन पन्था विततो देवयानः",
      "lang": "sa",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Saṃskṛtam · Namo namaḥ",
-     "meaning": "« sanskrit » (« parfaitement fait ») · « salutations »"
+     "kind": "phrase",
+     "translit": "Satyam eva jayate nānṛtaṃ satyena panthā vitato devayānaḥ",
+     "meaning": "« La vérité seule triomphe, non le mensonge ; par la vérité s'étend la voie qui mène aux dieux » (Mundaka Upanishad ; devise de l'Inde)"
     }
    ],
    "zones": [
@@ -870,12 +870,12 @@
     },
     {
      "language": "Assamais",
-     "text": "অসমীয়া · নমস্কাৰ",
+     "text": "সকলো মানুহ জন্মগতভাৱে স্বাধীন আৰু মৰ্যাদা আৰু অধিকাৰত সমান।",
      "lang": "as",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Asamīyā · Namaskār",
-     "meaning": "« assamais » · « bonjour »"
+     "kind": "phrase",
+     "translit": "Sakalo mānuh janmagatabhāwe swādhīn āru marjādā āru adhikārat samān.",
+     "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »"
     }
    ],
    "zones": [
@@ -927,22 +927,22 @@
    "langs": "pendjabi (Inde)",
    "where": "Pendjab (Inde)",
    "countries": [],
-   "text": "ਪੰਜਾਬੀ · ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ",
+   "text": "ਸਾਰੇ ਇਨਸਾਨ ਆਜ਼ਾਦ ਅਤੇ ਇੱਜ਼ਤ ਤੇ ਹੱਕਾਂ ਵਿੱਚ ਬਰਾਬਰ ਪੈਦਾ ਹੁੰਦੇ ਹਨ।",
    "lang": "pa",
    "dir": "ltr",
-   "kind": "mots",
-   "translit": "Pañjābī · Sat srī akāl",
-   "meaning": "« pendjabi » · formule de salutation sikhe",
+   "kind": "phrase",
+   "translit": "Sāre insān āzād ate izzat te hakkāṁ vicc barābar paidā hunde han.",
+   "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »",
    "description": "Son nom signifie « de la bouche du Gourou ». Elle est standardisée au XVIe siècle par Guru Angad, deuxième gourou des Sikhs, et sert à écrire le Guru Granth Sahib, le livre saint. Au Pakistan, le pendjabi s'écrit en revanche avec l'écriture arabe (shahmukhi).",
    "samples": [
     {
      "language": "Pendjabi",
-     "text": "ਪੰਜਾਬੀ · ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ",
+     "text": "ਸਾਰੇ ਇਨਸਾਨ ਆਜ਼ਾਦ ਅਤੇ ਇੱਜ਼ਤ ਤੇ ਹੱਕਾਂ ਵਿੱਚ ਬਰਾਬਰ ਪੈਦਾ ਹੁੰਦੇ ਹਨ।",
      "lang": "pa",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Pañjābī · Sat srī akāl",
-     "meaning": "« pendjabi » · formule de salutation sikhe"
+     "kind": "phrase",
+     "translit": "Sāre insān āzād ate izzat te hakkāṁ vicc barābar paidā hunde han.",
+     "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »"
     }
    ],
    "zones": [
@@ -989,22 +989,22 @@
    "langs": "tamoul",
    "where": "Tamil Nadu (Inde), nord du Sri Lanka, Singapour, diaspora",
    "countries": [],
-   "text": "தமிழ் · வணக்கம்",
+   "text": "எல்லா மனிதர்களும் சுதந்திரமாகவே பிறக்கிறார்கள்; அவர்கள் மதிப்பிலும் உரிமையிலும் சமமானவர்கள்.",
    "lang": "ta",
    "dir": "ltr",
-   "kind": "mots",
-   "translit": "Tamiḻ · Vaṇakkam",
-   "meaning": "« tamoul » · « bonjour »",
+   "kind": "phrase",
+   "translit": "Ellā maṉitarkaḷum cutantiramākavē piṟakkiṟārkaḷ; avarkaḷ matippilum urimaiyilum camamāṉavarkaḷ.",
+   "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »",
    "description": "Le tamoul est l'une des plus anciennes langues littéraires vivantes. Les premières inscriptions, en brahmi tamoule, sont datées de la fin du IIIe siècle av. J.-C. Ses lettres arrondies s'expliquent, dit-on, par l'écriture sur feuilles de palmier, que des traits droits auraient déchirées. Langue officielle en Inde, à Singapour et au Sri Lanka.",
    "samples": [
     {
      "language": "Tamoul",
-     "text": "தமிழ் · வணக்கம்",
+     "text": "எல்லா மனிதர்களும் சுதந்திரமாகவே பிறக்கிறார்கள்; அவர்கள் மதிப்பிலும் உரிமையிலும் சமமானவர்கள்.",
      "lang": "ta",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Tamiḻ · Vaṇakkam",
-     "meaning": "« tamoul » · « bonjour »"
+     "kind": "phrase",
+     "translit": "Ellā maṉitarkaḷum cutantiramākavē piṟakkiṟārkaḷ; avarkaḷ matippilum urimaiyilum camamāṉavarkaḷ.",
+     "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »"
     }
    ],
    "zones": [
@@ -1080,22 +1080,22 @@
    "langs": "télougou",
    "where": "Andhra Pradesh et Telangana (Inde)",
    "countries": [],
-   "text": "తెలుగు · నమస్కారం",
+   "text": "మనుషులందరూ స్వేచ్ఛగా, గౌరవంలోనూ హక్కులలోనూ సమానంగా పుడతారు.",
    "lang": "te",
    "dir": "ltr",
-   "kind": "mots",
-   "translit": "Telugu · Namaskāraṁ",
-   "meaning": "« télougou » · « salutation »",
+   "kind": "phrase",
+   "translit": "Manuṣulandarū svecchagā, gauravamlōnū hakkulalōnū samānaṅgā puḍatāru.",
+   "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »",
    "description": "Écriture très arrondie, proche du kannada avec laquelle elle forme un seul ensemble jusqu'au XIIIe siècle. Le télougou est la langue de plus de 80 millions de personnes.",
    "samples": [
     {
      "language": "Télougou",
-     "text": "తెలుగు · నమస్కారం",
+     "text": "మనుషులందరూ స్వేచ్ఛగా, గౌరవంలోనూ హక్కులలోనూ సమానంగా పుడతారు.",
      "lang": "te",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Telugu · Namaskāraṁ",
-     "meaning": "« télougou » · « salutation »"
+     "kind": "phrase",
+     "translit": "Manuṣulandarū svecchagā, gauravamlōnū hakkulalōnū samānaṅgā puḍatāru.",
+     "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »"
     }
    ],
    "zones": [
@@ -1150,22 +1150,22 @@
    "langs": "gujarati",
    "where": "Gujarat (Inde), diaspora gujarati",
    "countries": [],
-   "text": "ગુજરાતી · નમસ્તે",
+   "text": "બધા માણસો સ્વતંત્ર અને ગૌરવ તથા અધિકારોમાં સમાન જન્મે છે.",
    "lang": "gu",
    "dir": "ltr",
-   "kind": "mots",
-   "translit": "Gujarātī · Namaste",
-   "meaning": "« gujarati » · « bonjour »",
+   "kind": "phrase",
+   "translit": "Badhā māṇaso svatantra ane gaurav tathā adhikāromā̃ samān janme che.",
+   "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »",
    "description": "Elle se reconnaît à l'absence de barre horizontale, qui la distingue du devanagari dont elle est issue. Le plus ancien document connu écrit en gujarati date de la fin du XVIe siècle ; les marchands gujaratis l'ont diffusée de l'Afrique de l'Est à l'Asie du Sud-Est. Le Mahatma Gandhi écrivait en gujarati.",
    "samples": [
     {
      "language": "Gujarati",
-     "text": "ગુજરાતી · નમસ્તે",
+     "text": "બધા માણસો સ્વતંત્ર અને ગૌરવ તથા અધિકારોમાં સમાન જન્મે છે.",
      "lang": "gu",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Gujarātī · Namaste",
-     "meaning": "« gujarati » · « bonjour »"
+     "kind": "phrase",
+     "translit": "Badhā māṇaso svatantra ane gaurav tathā adhikāromā̃ samān janme che.",
+     "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »"
     }
    ],
    "zones": [
@@ -1228,22 +1228,22 @@
    "langs": "kannada, tulu, kodava",
    "where": "Karnataka (Inde)",
    "countries": [],
-   "text": "ಕನ್ನಡ · ನಮಸ್ಕಾರ",
+   "text": "ಎಲ್ಲ ಮನುಷ್ಯರೂ ಸ್ವತಂತ್ರರಾಗಿಯೇ ಹುಟ್ಟಿದ್ದಾರೆ; ಘನತೆ ಹಕ್ಕುಗಳಲ್ಲಿ ಅವರು ಸಮಾನರು.",
    "lang": "kn",
    "dir": "ltr",
-   "kind": "mots",
-   "translit": "Kannaḍa · Namaskāra",
-   "meaning": "« kannada » · « bonjour »",
+   "kind": "phrase",
+   "translit": "Ella manuṣyarū svatantrarāgiyē huṭṭiddāre; ghanate hakkugaḷalli avaru samānaru.",
+   "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »",
    "description": "L'inscription de Halmidi, vers l'an 450, est le plus ancien texte en kannada. L'écriture, aux lettres très arrondies, est proche de celle du télougou avec laquelle elle forme un seul ensemble jusqu'au XIIIe siècle.",
    "samples": [
     {
      "language": "Kannada",
-     "text": "ಕನ್ನಡ · ನಮಸ್ಕಾರ",
+     "text": "ಎಲ್ಲ ಮನುಷ್ಯರೂ ಸ್ವತಂತ್ರರಾಗಿಯೇ ಹುಟ್ಟಿದ್ದಾರೆ; ಘನತೆ ಹಕ್ಕುಗಳಲ್ಲಿ ಅವರು ಸಮಾನರು.",
      "lang": "kn",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Kannaḍa · Namaskāra",
-     "meaning": "« kannada » · « bonjour »"
+     "kind": "phrase",
+     "translit": "Ella manuṣyarū svatantrarāgiyē huṭṭiddāre; ghanate hakkugaḷalli avaru samānaru.",
+     "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »"
     }
    ],
    "zones": [
@@ -1306,22 +1306,22 @@
    "langs": "malayalam",
    "where": "Kerala (Inde)",
    "countries": [],
-   "text": "മലയാളം · നമസ്കാരം",
+   "text": "എല്ലാ മനുഷ്യരും സ്വതന്ത്രരായാണ് ജനിക്കുന്നത്; അന്തസ്സിലും അവകാശങ്ങളിലും എല്ലാവരും തുല്യരാണ്.",
    "lang": "ml",
    "dir": "ltr",
-   "kind": "mots",
-   "translit": "Malayāḷaṁ · Namaskāraṁ",
-   "meaning": "« malayalam » · « bonjour »",
+   "kind": "phrase",
+   "translit": "Ellā manuṣyarum svatantrarāyāṇ janikkunnat; antassilum avakāśaṅṅaḷilum ellāvarum tulyarāṇ.",
+   "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »",
    "description": "Ses lettres très rondes comptent parmi les plus complexes des écritures indiennes : il faut plus de 500 signes, avec les ligatures, pour tout écrire. Une réforme de l'imprimerie, dans les années 1970, a simplifié l'usage des ligatures. Le Kerala est l'État de l'Inde où l'on sait le plus lire.",
    "samples": [
     {
      "language": "Malayalam",
-     "text": "മലയാളം · നമസ്കാരം",
+     "text": "എല്ലാ മനുഷ്യരും സ്വതന്ത്രരായാണ് ജനിക്കുന്നത്; അന്തസ്സിലും അവകാശങ്ങളിലും എല്ലാവരും തുല്യരാണ്.",
      "lang": "ml",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Malayāḷaṁ · Namaskāraṁ",
-     "meaning": "« malayalam » · « bonjour »"
+     "kind": "phrase",
+     "translit": "Ellā manuṣyarum svatantrarāyāṇ janikkunnat; antassilum avakāśaṅṅaḷilum ellāvarum tulyarāṇ.",
+     "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »"
     }
    ],
    "zones": [
@@ -1377,22 +1377,22 @@
    "langs": "cingalais",
    "where": "Sri Lanka (sud et ouest)",
    "countries": [],
-   "text": "සිංහල · ආයුබෝවන්",
+   "text": "සියලු මනුෂ්‍යයෝ නිදහස්ව උපත ලබා ඇත; ගරුත්වයෙන් හා අයිතිවාසිකම්වලින් ඔවුහු සමාන වෙති.",
    "lang": "si",
    "dir": "ltr",
-   "kind": "mots",
-   "translit": "Siṁhala · Āyubōvan",
-   "meaning": "« cingalais » · « bonjour » (littéralement : « longue vie »)",
+   "kind": "phrase",
+   "translit": "Siyalu manuṣyayō nidahasva upata labā ætæ; garutvayen hā ayitivāsikam valin ovuhu samāna veti.",
+   "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »",
    "description": "Ses lettres rondes, sans angle, s'expliquent par l'écriture sur feuilles de palmier. Elle sert à écrire le cingalais, langue de près de trois Sri-Lankais sur quatre, et le pali des textes bouddhiques de l'île.",
    "samples": [
     {
      "language": "Cingalais",
-     "text": "සිංහල · ආයුබෝවන්",
+     "text": "සියලු මනුෂ්‍යයෝ නිදහස්ව උපත ලබා ඇත; ගරුත්වයෙන් හා අයිතිවාසිකම්වලින් ඔවුහු සමාන වෙති.",
      "lang": "si",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Siṁhala · Āyubōvan",
-     "meaning": "« cingalais » · « bonjour » (littéralement : « longue vie »)"
+     "kind": "phrase",
+     "translit": "Siyalu manuṣyayō nidahasva upata labā ætæ; garutvayen hā ayitivāsikam valin ovuhu samāna veti.",
+     "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »"
     }
    ],
    "zones": [
@@ -1453,22 +1453,22 @@
    "countries": [
     "THA"
    ],
-   "text": "ภาษาไทย · สวัสดี",
+   "text": "มนุษย์ทั้งหลายเกิดมามีอิสระและเสมอภาคกันในศักดิ์ศรีและสิทธิ",
    "lang": "th",
    "dir": "ltr",
-   "kind": "mots",
-   "translit": "Phāsā Thai · Sawatdī",
-   "meaning": "« langue thaïe » · « bonjour »",
+   "kind": "phrase",
+   "translit": "Manut thanglai koet ma mi itsara lae samoephak kan nai sakdi si lae sit",
+   "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »",
    "description": "La tradition l'attribue au roi Ramkhamhaeng de Sukhothaï en 1283 (une inscription dont l'authenticité reste discutée). Elle s'écrit sans espaces entre les mots, et ses tons sont notés par de petits signes au-dessus des consonnes.",
    "samples": [
     {
      "language": "Thaï",
-     "text": "ภาษาไทย · สวัสดี",
+     "text": "มนุษย์ทั้งหลายเกิดมามีอิสระและเสมอภาคกันในศักดิ์ศรีและสิทธิ",
      "lang": "th",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Phāsā Thai · Sawatdī",
-     "meaning": "« langue thaïe » · « bonjour »"
+     "kind": "phrase",
+     "translit": "Manut thanglai koet ma mi itsara lae samoephak kan nai sakdi si lae sit",
+     "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »"
     }
    ],
    "zones": []
@@ -1495,22 +1495,22 @@
    "countries": [
     "LAO"
    ],
-   "text": "ພາສາລາວ · ສະບາຍດີ",
+   "text": "ມະນຸດທຸກຄົນເກີດມາມີເສລີພາບ ແລະ ມີກຽດສັກສີ ແລະ ສິດທິ ເທົ່າທຽມກັນ",
    "lang": "lo",
    "dir": "ltr",
-   "kind": "mots",
-   "translit": "Phasa Lao · Sabaidi",
-   "meaning": "« langue lao » · « bonjour »",
+   "kind": "phrase",
+   "translit": "Manut thuk khon koet ma mi seli-phap lae mi kiat sak-si lae sit thao-thiam kan",
+   "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »",
    "description": "Plus simple que l'écriture thaïe : les lettres de consonnes rares ont été supprimées après la réforme de 1960. Elle sert aussi à des langues minoritaires du Laos.",
    "samples": [
     {
      "language": "Lao",
-     "text": "ພາສາລາວ · ສະບາຍດີ",
+     "text": "ມະນຸດທຸກຄົນເກີດມາມີເສລີພາບ ແລະ ມີກຽດສັກສີ ແລະ ສິດທິ ເທົ່າທຽມກັນ",
      "lang": "lo",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Phasa Lao · Sabaidi",
-     "meaning": "« langue lao » · « bonjour »"
+     "kind": "phrase",
+     "translit": "Manut thuk khon koet ma mi seli-phap lae mi kiat sak-si lae sit thao-thiam kan",
+     "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »"
     }
    ],
    "zones": []
@@ -1537,22 +1537,22 @@
    "countries": [
     "KHM"
    ],
-   "text": "ភាសាខ្មែរ · សួស្តី",
+   "text": "មនុស្សទាំងអស់កើតមកមានសេរីភាព និងស្មើភាពគ្នាក្នុងសេចក្តីថ្លៃថ្នូរ និងសិទ្ធិ។",
    "lang": "km",
    "dir": "ltr",
-   "kind": "mots",
-   "translit": "Phéasa Khmêr · Suostei",
-   "meaning": "« langue khmère » · « bonjour »",
+   "kind": "phrase",
+   "translit": "Mnus teang ahs kaet mok mean seripheap nenh smaeu pheap knea knong sechkdei thlai thnou nenh set.",
+   "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »",
    "description": "La plus ancienne inscription datée (611) vient d'Angkor Borei. L'écriture compte plus de lettres que presque toute autre : 33 consonnes, une vingtaine de voyelles. Les temples d'Angkor portent de très nombreuses inscriptions, essentielles pour l'histoire du Cambodge.",
    "samples": [
     {
      "language": "Khmer",
-     "text": "ភាសាខ្មែរ · សួស្តី",
+     "text": "មនុស្សទាំងអស់កើតមកមានសេរីភាព និងស្មើភាពគ្នាក្នុងសេចក្តីថ្លៃថ្នូរ និងសិទ្ធិ។",
      "lang": "km",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Phéasa Khmêr · Suostei",
-     "meaning": "« langue khmère » · « bonjour »"
+     "kind": "phrase",
+     "translit": "Mnus teang ahs kaet mok mean seripheap nenh smaeu pheap knea knong sechkdei thlai thnou nenh set.",
+     "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »"
     }
    ],
    "zones": []
@@ -1579,22 +1579,22 @@
    "countries": [
     "MMR"
    ],
-   "text": "မြန်မာဘာသာ · မင်္ဂလာပါ",
+   "text": "လူတိုင်းသည် လွတ်လပ်စွာ မွေးဖွားလာကြပြီး ဂုဏ်သိက္ခာနှင့် အခွင့်အရေးများတွင် တန်းတူညီမျှ ဖြစ်သည်။",
    "lang": "my",
    "dir": "ltr",
-   "kind": "mots",
-   "translit": "Myanma bhasa · Mingalaba",
-   "meaning": "« langue birmane » · « bonjour »",
+   "kind": "phrase",
+   "translit": "Lu-taing thi lutlat zwa mwe-hpwa la kya pi, gon-theikkha hnin akhwint-ayei mya twin tan-tu-nyi-hmya hpyit thi.",
+   "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »",
    "description": "Ses lettres sont presque toutes rondes, parce que, dit-on, l'écriture sur feuilles de palmier se déchirait avec des traits droits. Les plus anciens textes datés viennent de Pagan, la capitale des rois birmans.",
    "samples": [
     {
      "language": "Birman",
-     "text": "မြန်မာဘာသာ · မင်္ဂလာပါ",
+     "text": "လူတိုင်းသည် လွတ်လပ်စွာ မွေးဖွားလာကြပြီး ဂုဏ်သိက္ခာနှင့် အခွင့်အရေးများတွင် တန်းတူညီမျှ ဖြစ်သည်။",
      "lang": "my",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Myanma bhasa · Mingalaba",
-     "meaning": "« langue birmane » · « bonjour »"
+     "kind": "phrase",
+     "translit": "Lu-taing thi lutlat zwa mwe-hpwa la kya pi, gon-theikkha hnin akhwint-ayei mya twin tan-tu-nyi-hmya hpyit thi.",
+     "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »"
     }
    ],
    "zones": []
@@ -1621,22 +1621,22 @@
    "countries": [
     "BTN"
    ],
-   "text": "བོད་ཡིག · བཀྲ་ཤིས་བདེ་ལེགས",
+   "text": "སངས་རྒྱས་ལ་སྐྱབས་སུ་མཆིའོ། ཆོས་ལ་སྐྱབས་སུ་མཆིའོ། དགེ་འདུན་ལ་སྐྱབས་སུ་མཆིའོ།",
    "lang": "bo",
    "dir": "ltr",
-   "kind": "mots",
-   "translit": "Bod yig · Bkra shis bde legs",
-   "meaning": "« écriture tibétaine » · « bonne chance, bonheur »",
+   "kind": "phrase",
+   "translit": "Sangs rgyas la skyabs su mchi'o; chos la skyabs su mchi'o; dge 'dun la skyabs su mchi'o.",
+   "meaning": "« Je prends refuge dans le Bouddha ; je prends refuge dans le Dharma ; je prends refuge dans le Sangha » (la formule des Trois Refuges)",
    "description": "Selon la tradition, le ministre Thonmi Sambhota l'aurait créée au VIIe siècle, envoyé en Inde par le roi. L'orthographe, figée alors, note encore des consonnes qui ne se prononcent plus : elle reflète le tibétain ancien plus que le tibétain parlé.",
    "samples": [
     {
      "language": "Tibétain",
-     "text": "བོད་ཡིག · བཀྲ་ཤིས་བདེ་ལེགས",
+     "text": "སངས་རྒྱས་ལ་སྐྱབས་སུ་མཆིའོ། ཆོས་ལ་སྐྱབས་སུ་མཆིའོ། དགེ་འདུན་ལ་སྐྱབས་སུ་མཆིའོ།",
      "lang": "bo",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Bod yig · Bkra shis bde legs",
-     "meaning": "« écriture tibétaine » · « bonne chance, bonheur »"
+     "kind": "phrase",
+     "translit": "Sangs rgyas la skyabs su mchi'o; chos la skyabs su mchi'o; dge 'dun la skyabs su mchi'o.",
+     "meaning": "« Je prends refuge dans le Bouddha ; je prends refuge dans le Dharma ; je prends refuge dans le Sangha » (la formule des Trois Refuges)"
     }
    ],
    "zones": [
@@ -1704,31 +1704,22 @@
     "ETH",
     "ERI"
    ],
-   "text": "አማርኛ · ሰላም",
+   "text": "የሰው ልጅ ሁሉ ሲወለድ ነጻና በክብርና በመብትም እኩልነት ያለው ነው።",
    "lang": "am",
    "dir": "ltr",
-   "kind": "mots",
-   "translit": "Amarəñña · Sälam",
-   "meaning": "« amharique » · « paix, bonjour »",
+   "kind": "phrase",
+   "translit": "Yäsäw ləǧ hullu siwäläd näṣanna bäkəbrənna bämäbtəm ʾəkkulənät yaläw näw.",
+   "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »",
    "description": "La seule écriture africaine autochtone à avoir servi à un empire durable. À Aksoum, les stèles du roi Ézana (IVe siècle) en témoignent. Chaque consonne a sept formes selon sa voyelle ; on parle d'un « fidel » (« lettre ») de plus de 200 signes.",
    "samples": [
     {
      "language": "Amharique",
-     "text": "አማርኛ · ሰላም",
+     "text": "የሰው ልጅ ሁሉ ሲወለድ ነጻና በክብርና በመብትም እኩልነት ያለው ነው።",
      "lang": "am",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "Amarəñña · Sälam",
-     "meaning": "« amharique » · « paix, bonjour »"
-    },
-    {
-     "language": "Tigrigna",
-     "text": "ትግርኛ · ሰላም",
-     "lang": "ti",
-     "dir": "ltr",
-     "kind": "mots",
-     "translit": "Təgrəñña · Sälam",
-     "meaning": "« tigrigna » · « paix, bonjour »"
+     "kind": "phrase",
+     "translit": "Yäsäw ləǧ hullu siwäläd näṣanna bäkəbrənna bämäbtəm ʾəkkulənät yaläw näw.",
+     "meaning": "« Tous les êtres humains naissent libres et égaux en dignité et en droits. »"
     }
    ],
    "zones": []
@@ -1851,22 +1842,22 @@
    "langs": "cherokee",
    "where": "Oklahoma, Caroline du Nord",
    "countries": [],
-   "text": "ᏣᎳᎩ · ᏣᎳᎩ ᎦᏬᏂᎯᏍᏗ",
+   "text": "ᏣᎳᎩ · ᎣᏏᏲ · ᎠᎹ · ᎠᏥᎸ · ᏥᏍᏆ · ᏩᏯ · ᎡᏙᏓ",
    "lang": "chr",
    "dir": "ltr",
    "kind": "mots",
-   "translit": "Tsalagi · Tsalagi gawonihisdi",
-   "meaning": "« cherokee » · « langue cherokee »",
+   "translit": "Tsalagi · Osiyo · Ama · Atsilv · Tsisqua · Wahya · Edoda",
+   "meaning": "« cherokee » · « bonjour » · « eau » · « feu » · « oiseau » · « loup » · « père »",
    "description": "Mis au point par Sequoyah entre 1809 et 1821, ce syllabaire de 85 signes (certains ressemblent à des lettres latines, mais avec un autre son) a été adopté en quelques années : dès 1828, le Cherokee Phoenix, premier journal amérindien, paraît dans les deux langues. Un des rares cas où l'on connaît l'inventeur d'une écriture.",
    "samples": [
     {
      "language": "Cherokee",
-     "text": "ᏣᎳᎩ · ᏣᎳᎩ ᎦᏬᏂᎯᏍᏗ",
+     "text": "ᏣᎳᎩ · ᎣᏏᏲ · ᎠᎹ · ᎠᏥᎸ · ᏥᏍᏆ · ᏩᏯ · ᎡᏙᏓ",
      "lang": "chr",
      "dir": "ltr",
      "kind": "mots",
-     "translit": "Tsalagi · Tsalagi gawonihisdi",
-     "meaning": "« cherokee » · « langue cherokee »"
+     "translit": "Tsalagi · Osiyo · Ama · Atsilv · Tsisqua · Wahya · Edoda",
+     "meaning": "« cherokee » · « bonjour » · « eau » · « feu » · « oiseau » · « loup » · « père »"
     }
    ],
    "zones": [
@@ -1936,31 +1927,22 @@
    "langs": "inuktitut, cri, ojibwé",
    "where": "Nunavut, Nunavik, Labrador",
    "countries": [],
-   "text": "ᐃᓄᒃᑎᑐᑦ · ᓄᓇᕗᑦ",
+   "text": "ᐃᓄᒃᑎᑐᑦ · ᓄᓇᕗᑦ · ᐃᓄᒃ · ᐃᒡᓗ · ᓄᓇ · ᐃᒥᖅ · ᓇᓄᖅ · ᓯᓚ",
    "lang": "iu",
    "dir": "ltr",
    "kind": "mots",
-   "translit": "Inuktitut · Nunavut",
-   "meaning": "« à la manière des Inuits » (la langue) · « notre terre » (le territoire)",
+   "translit": "Inuktitut · Nunavut · Inuk · Iglu · Nuna · Imiq · Nanuq · Sila",
+   "meaning": "« inuktitut » · « Nunavut » (notre terre) · « personne » · « maison » · « terre » · « eau » · « ours polaire » · « air, temps qu'il fait »",
    "description": "Chaque signe est un triangle, un cercle ou un arc, orienté dans une direction : la direction donne la voyelle, la forme la consonne. Les missionnaires en ont adapté l'usage à l'inuktitut dans les années 1850. Depuis 1999, c'est l'une des écritures officielles du Nunavut.",
    "samples": [
     {
      "language": "Inuktitut",
-     "text": "ᐃᓄᒃᑎᑐᑦ · ᓄᓇᕗᑦ",
+     "text": "ᐃᓄᒃᑎᑐᑦ · ᓄᓇᕗᑦ · ᐃᓄᒃ · ᐃᒡᓗ · ᓄᓇ · ᐃᒥᖅ · ᓇᓄᖅ · ᓯᓚ",
      "lang": "iu",
      "dir": "ltr",
      "kind": "mots",
-     "translit": "Inuktitut · Nunavut",
-     "meaning": "« à la manière des Inuits » (la langue) · « notre terre » (le territoire)"
-    },
-    {
-     "language": "Cri",
-     "text": "ᓀᐦᐃᔭᐍᐏᐣ",
-     "lang": "cr",
-     "dir": "ltr",
-     "kind": "mots",
-     "translit": "Nēhiyawēwin",
-     "meaning": "« la langue crie » (le cri des plaines)"
+     "translit": "Inuktitut · Nunavut · Inuk · Iglu · Nuna · Imiq · Nanuq · Sila",
+     "meaning": "« inuktitut » · « Nunavut » (notre terre) · « personne » · « maison » · « terre » · « eau » · « ours polaire » · « air, temps qu'il fait »"
     }
    ],
    "zones": [
@@ -2055,22 +2037,22 @@
    "langs": "tamazight, tachelhit, kabyle, touareg",
    "where": "Maroc, Algérie, Sahara (Touaregs du Mali, du Niger…)",
    "countries": [],
-   "text": "ⴰⵎⴰⵣⵉⵖ · ⵜⴰⵎⴰⵣⵉⵖⵜ",
+   "text": "ⵜⴰⵎⴰⵣⵉⵖⵜ · ⴰⵣⵓⵍ · ⴰⵎⴰⵏ · ⵜⴰⴼⵓⴽⵜ · ⵜⴰⵎⵓⵔⵜ · ⴰⴷⵔⴰⵔ · ⴰⵎⴰⵣⵉⵖ · ⵢⵉⵎⵎⴰ",
    "lang": "zgh",
    "dir": "ltr",
    "kind": "mots",
-   "translit": "Amaziɣ · Tamaziɣt",
-   "meaning": "« homme libre » (les Berbères) · la langue berbère",
+   "translit": "Tamaziɣt · Azul · Aman · Tafukt · Tamurt · Adrar · Amaziɣ · Yemma",
+   "meaning": "« tamazight » (la langue) · « bonjour » · « eau » · « soleil » · « terre, pays » · « montagne » · « homme libre » · « mère »",
    "description": "Les plus anciennes inscriptions libyco-berbères datent d'environ trois siècles avant notre ère, notamment le monument bilingue de Dougga. Les Touaregs ont conservé l'écriture pendant deux millénaires ; l'Institut royal de la culture amazighe (Maroc) a fixé une version moderne, le néo-tifinagh, devenue officielle au Maroc en 2003.",
    "samples": [
     {
      "language": "Tamazight",
-     "text": "ⴰⵎⴰⵣⵉⵖ · ⵜⴰⵎⴰⵣⵉⵖⵜ",
+     "text": "ⵜⴰⵎⴰⵣⵉⵖⵜ · ⴰⵣⵓⵍ · ⴰⵎⴰⵏ · ⵜⴰⴼⵓⴽⵜ · ⵜⴰⵎⵓⵔⵜ · ⴰⴷⵔⴰⵔ · ⴰⵎⴰⵣⵉⵖ · ⵢⵉⵎⵎⴰ",
      "lang": "zgh",
      "dir": "ltr",
      "kind": "mots",
-     "translit": "Amaziɣ · Tamaziɣt",
-     "meaning": "« homme libre » (les Berbères) · la langue berbère"
+     "translit": "Tamaziɣt · Azul · Aman · Tafukt · Tamurt · Adrar · Amaziɣ · Yemma",
+     "meaning": "« tamazight » (la langue) · « bonjour » · « eau » · « soleil » · « terre, pays » · « montagne » · « homme libre » · « mère »"
     }
    ],
    "zones": [
@@ -2170,22 +2152,22 @@
    "langs": "mandingue (maninka, bambara, dioula)",
    "where": "Guinée, Mali, Côte d'Ivoire, Burkina Faso",
    "countries": [],
-   "text": "ߒߞߏ · ߛߓߍ",
+   "text": "ߒߞߏ · ߛߓߍ · ߖߌ߬ · ߛߏ · ߕߌߟߋ · ߓߊ · ߝߊ · ߘߍ߲",
    "lang": "nqo",
    "dir": "rtl",
    "kind": "mots",
-   "translit": "N’ko · Sɛbɛ",
-   "meaning": "« je dis » (le nom de l'écriture) · « écriture »",
+   "translit": "N’ko · Sɛbɛ · Ji · So · Tile · Ba · Fa · Den",
+   "meaning": "« je dis » (le nom de l'écriture) · « écriture » · « eau » · « maison » · « jour, soleil » · « mère » · « père » · « enfant »",
    "description": "Créé en 1949 par Solomana Kanté, un Guinéen qui jugeait que les langues mandingues méritaient leur propre écriture, face à l'arabe et au latin. Il s'écrit de droite à gauche. Il compte aujourd'hui des millions d'utilisateurs et des journaux, et il a son bloc dans le standard Unicode depuis 2006.",
    "samples": [
     {
      "language": "Mandingue",
-     "text": "ߒߞߏ · ߛߓߍ",
+     "text": "ߒߞߏ · ߛߓߍ · ߖߌ߬ · ߛߏ · ߕߌߟߋ · ߓߊ · ߝߊ · ߘߍ߲",
      "lang": "nqo",
      "dir": "rtl",
      "kind": "mots",
-     "translit": "N’ko · Sɛbɛ",
-     "meaning": "« je dis » (le nom de l'écriture) · « écriture »"
+     "translit": "N’ko · Sɛbɛ · Ji · So · Tile · Ba · Fa · Den",
+     "meaning": "« je dis » (le nom de l'écriture) · « écriture » · « eau » · « maison » · « jour, soleil » · « mère » · « père » · « enfant »"
     }
    ],
    "zones": [
@@ -2505,22 +2487,22 @@
    "countries": [
     "IRL"
    ],
-   "text": "᚛ᚋᚐᚊᚔ ᚋᚒᚉᚑᚔ᚜",
+   "text": "᚛ᚁ · ᚂ · ᚃ · ᚄ · ᚅ · ᚆ · ᚇ᚜",
    "lang": "sga",
    "dir": "ltr",
    "kind": "mots",
-   "translit": "maqi mucoi",
-   "meaning": "« fils de » · « de la lignée de » : une formule des pierres dressées",
+   "translit": "B · L · F · S · N · H · D",
+   "meaning": "« beith » (bouleau) · « luis » (sorbier) · « fern » (aulne) · « sail » (saule) · « nin » (frêne) · « úath » (aubépine) · « dair » (chêne) : les sept premières lettres, qui portent des noms d'arbres",
    "description": "Une écriture de trait : chaque lettre est un groupe de un à cinq tirets (ou encoches) le long d'une arête de pierre, qu'on lit de bas en haut. On compte environ 400 pierres, surtout dans le sud-ouest de l'Irlande : des noms de personnes, souvent selon la formule « X, fils de Y ».",
    "samples": [
     {
      "language": "Irlandais ancien",
-     "text": "᚛ᚋᚐᚊᚔ ᚋᚒᚉᚑᚔ᚜",
+     "text": "᚛ᚁ · ᚂ · ᚃ · ᚄ · ᚅ · ᚆ · ᚇ᚜",
      "lang": "sga",
      "dir": "ltr",
      "kind": "mots",
-     "translit": "maqi mucoi",
-     "meaning": "« fils de » · « de la lignée de » : une formule des pierres dressées"
+     "translit": "B · L · F · S · N · H · D",
+     "meaning": "« beith » (bouleau) · « luis » (sorbier) · « fern » (aulne) · « sail » (saule) · « nin » (frêne) · « úath » (aubépine) · « dair » (chêne) : les sept premières lettres, qui portent des noms d'arbres"
     }
    ],
    "zones": [
@@ -2590,22 +2572,22 @@
    "langs": "grec mycénien (le plus ancien grec connu)",
    "where": "Crète, Grèce continentale (Pylos, Mycènes)",
    "countries": [],
-   "text": "𐀷𐀙𐀏 · 𐀡𐀴𐀛𐀊",
+   "text": "𐀷𐀙𐀏 · 𐀡𐀴𐀛𐀊 · 𐀞𐀳 · 𐀔𐀳 · 𐀳𐀃 · 𐀂𐀦 · 𐀓𐀬𐀰 · 𐀁𐀨𐀺",
    "lang": "und",
    "dir": "ltr",
    "kind": "mots",
-   "translit": "wa-na-ka · po-ti-ni-ja",
-   "meaning": "« roi » (wanax) · « dame, souveraine » (potnia)",
+   "translit": "wa-na-ka · po-ti-ni-ja · pa-te · ma-te · te-o · i-qo · ku-ru-so · e-ra-wo",
+   "meaning": "« roi » · « dame, souveraine » · « père » · « mère » · « dieu » · « cheval » · « or » · « huile d'olive »",
    "description": "Gravé dans l'argile des palais mycéniens, il n'a servi qu'à la comptabilité : stocks, offrandes, personnel. L'ingénieur britannique Michael Ventris le déchiffre en 1952 et montre qu'il note du grec, bien plus ancien qu'Homère. Ses tablettes se sont conservées parce que l'incendie des palais, vers -1200, les a cuites.",
    "samples": [
     {
      "language": "Grec mycénien",
-     "text": "𐀷𐀙𐀏 · 𐀡𐀴𐀛𐀊",
+     "text": "𐀷𐀙𐀏 · 𐀡𐀴𐀛𐀊 · 𐀞𐀳 · 𐀔𐀳 · 𐀳𐀃 · 𐀂𐀦 · 𐀓𐀬𐀰 · 𐀁𐀨𐀺",
      "lang": "und",
      "dir": "ltr",
      "kind": "mots",
-     "translit": "wa-na-ka · po-ti-ni-ja",
-     "meaning": "« roi » (wanax) · « dame, souveraine » (potnia)"
+     "translit": "wa-na-ka · po-ti-ni-ja · pa-te · ma-te · te-o · i-qo · ku-ru-so · e-ra-wo",
+     "meaning": "« roi » · « dame, souveraine » · « père » · « mère » · « dieu » · « cheval » · « or » · « huile d'olive »"
     }
    ],
    "zones": [
@@ -2681,22 +2663,22 @@
    "langs": "sumérien, akkadien, hittite, élamite, vieux perse",
    "where": "Mésopotamie, Élam, Anatolie hittite, Syrie",
    "countries": [],
-   "text": "𒈗 · 𒀭 · 𒆳 · 𒂍",
-   "lang": "akk",
+   "text": "𒈗 · 𒀭 · 𒆠 · 𒂍 · 𒀀 · 𒌓 · 𒈬 · 𒆳",
+   "lang": "sux",
    "dir": "ltr",
    "kind": "mots",
-   "translit": "lugal · dingir · kur · é",
-   "meaning": "« roi, grand homme » · « dieu » · « pays » · « maison »",
+   "translit": "lugal · an · ki · é · a · ud · mu · kur",
+   "meaning": "« roi, grand homme » · « ciel, dieu » · « terre » · « maison » · « eau » · « jour, soleil » · « nom » · « pays, montagne »",
    "description": "Les scribes impriment dans l'argile fraîche des coins (cuneus en latin, d'où le nom) avec un roseau taillé. À l'origine, des dessins pour compter les sacs de grain ; au fil des siècles, les signes notent des syllabes et des mots entiers. Plus de 500 000 tablettes sont conservées. La dernière tablette datée est de l'an 75.",
    "samples": [
     {
      "language": "Sumérien",
-     "text": "𒈗 · 𒀭 · 𒆳 · 𒂍",
-     "lang": "akk",
+     "text": "𒈗 · 𒀭 · 𒆠 · 𒂍 · 𒀀 · 𒌓 · 𒈬 · 𒆳",
+     "lang": "sux",
      "dir": "ltr",
      "kind": "mots",
-     "translit": "lugal · dingir · kur · é",
-     "meaning": "« roi, grand homme » · « dieu » · « pays » · « maison »"
+     "translit": "lugal · an · ki · é · a · ud · mu · kur",
+     "meaning": "« roi, grand homme » · « ciel, dieu » · « terre » · « maison » · « eau » · « jour, soleil » · « nom » · « pays, montagne »"
     }
    ],
    "zones": [
@@ -2791,22 +2773,22 @@
    "langs": "égyptien ancien",
    "where": "Égypte, Nubie",
    "countries": [],
-   "text": "𓋹 · 𓎟 · 𓊵𓏏𓊪",
+   "text": "𓋹 · 𓄤 · 𓎟 · 𓉐 · 𓇳 · 𓊹 · 𓊵𓏏𓊪",
    "lang": "egy",
    "dir": "ltr",
    "kind": "mots",
-   "translit": "ʿnḫ · nb · ḥtp",
-   "meaning": "« vivre » · « maître, tout » · « offrande, paix »",
+   "translit": "ꜥnḫ · nfr · nb · pr · rꜥ · nṯr · ḥtp",
+   "meaning": "« vivre » · « beau, bon » · « seigneur, tout » · « maison » · « Rê, le soleil » · « dieu » · « offrande, paix »",
    "description": "Les signes notent à la fois des sons, des idées et le sens (« déterminatifs »). Les plus anciens, sur des étiquettes de tombe d'Abydos, sont datés d'environ -3300. La dernière inscription date de l'an 394, à Philae. L'écriture est oubliée pendant 1 400 ans jusqu'à ce que Champollion la déchiffre en 1822, grâce à la pierre de Rosette.",
    "samples": [
     {
      "language": "Égyptien ancien",
-     "text": "𓋹 · 𓎟 · 𓊵𓏏𓊪",
+     "text": "𓋹 · 𓄤 · 𓎟 · 𓉐 · 𓇳 · 𓊹 · 𓊵𓏏𓊪",
      "lang": "egy",
      "dir": "ltr",
      "kind": "mots",
-     "translit": "ʿnḫ · nb · ḥtp",
-     "meaning": "« vivre » · « maître, tout » · « offrande, paix »"
+     "translit": "ꜥnḫ · nfr · nb · pr · rꜥ · nṯr · ḥtp",
+     "meaning": "« vivre » · « beau, bon » · « seigneur, tout » · « maison » · « Rê, le soleil » · « dieu » · « offrande, paix »"
     }
    ],
    "zones": [
@@ -2883,22 +2865,22 @@
    "langs": "vieux-slave, croate (liturgie)",
    "where": "Grande-Moravie, Bulgarie, Croatie",
    "countries": [],
-   "text": "ⰰⰱⰲⰳⰴⰵ",
+   "text": "ⱁⱅⱐⱍⰵ ⱀⰰⱎⱐ ⰹⰶⰵ ⰵⱄⰹ ⱀⰰ ⱀⰵⰱⰵⱄⱑⱈⱏ ⰴⰰ ⱄⰲⱔⱅⰹⱅⱏ ⱄⱔ ⰹⰿⱔ ⱅⰲⱁⰵ",
    "lang": "cu-Glag",
    "dir": "ltr",
-   "kind": "mots",
-   "translit": "az · buky · vědě · glagoli · dobro · jestŭ",
-   "meaning": "les six premières lettres : « je », « lettre », « savoir », « parler », « bien », « il est »",
+   "kind": "phrase",
+   "translit": "otĭče našĭ iže esi na nebesěchŭ da svętitŭ sę imę tvoe",
+   "meaning": "« Notre Père qui es aux cieux, que ton nom soit sanctifié » (début du Notre Père, en vieux-slave)",
    "description": "Inventé en 863 par Cyrille, envoyé avec son frère Méthode en Grande-Moravie. Ses lettres sont rondes et pleines de boucles. Supplanté par le cyrillique, il survit en Croatie, où des prêtres disent encore la messe en glagolitique jusqu'au XXe siècle.",
    "samples": [
     {
      "language": "Vieux-slave",
-     "text": "ⰰⰱⰲⰳⰴⰵ",
+     "text": "ⱁⱅⱐⱍⰵ ⱀⰰⱎⱐ ⰹⰶⰵ ⰵⱄⰹ ⱀⰰ ⱀⰵⰱⰵⱄⱑⱈⱏ ⰴⰰ ⱄⰲⱔⱅⰹⱅⱏ ⱄⱔ ⰹⰿⱔ ⱅⰲⱁⰵ",
      "lang": "cu-Glag",
      "dir": "ltr",
-     "kind": "mots",
-     "translit": "az · buky · vědě · glagoli · dobro · jestŭ",
-     "meaning": "les six premières lettres : « je », « lettre », « savoir », « parler », « bien », « il est »"
+     "kind": "phrase",
+     "translit": "otĭče našĭ iže esi na nebesěchŭ da svętitŭ sę imę tvoe",
+     "meaning": "« Notre Père qui es aux cieux, que ton nom soit sanctifié » (début du Notre Père, en vieux-slave)"
     }
    ],
    "zones": [

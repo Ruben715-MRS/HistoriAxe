@@ -1767,7 +1767,9 @@ test('atlas des écritures : l\'Inde a plusieurs écritures : on les choisit dan
     await page.waitForFunction(() => window.bdd && window.bdd.some(c => (c.themes || []).some(t => t.id === 'thm_aut')), null, { timeout: 45_000 });
     await ouvrir(page, 'Atlas des écritures');
     await page.waitForFunction(() => typeof writingData !== 'undefined' && writingData !== null && writingMapReady === true);
-    // un vrai toucher sur l'Inde, qui n'est pas grisée : elle est violet-gris, « plusieurs écritures »
+    // un vrai toucher sur l'Inde, qui n'est pas grisée : elle est violet-gris, « plusieurs écritures » (la carte doit avoir fini de s'installer : sous charge, le point visé bougeait)
+    await page.waitForFunction(() => !writingMap.isMoving() && writingMap.loaded());
+    await page.locator('#tool-writing-map').scrollIntoViewIfNeeded();
     const box = await page.locator('#tool-writing-map').boundingBox();
     const pt = await page.evaluate(() => { const p = writingMap.project([78, 22]); return { x: p.x, y: p.y }; });
     await page.mouse.click(box.x + pt.x, box.y + pt.y);

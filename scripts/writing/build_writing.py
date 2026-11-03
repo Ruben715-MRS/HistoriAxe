@@ -366,6 +366,18 @@ def ex(language, text, lang, translit='', meaning=None, kind='udhr', dir='ltr'):
     if meaning: d['meaning'] = meaning
     return d
 
+UDHR_SENSE = '« ' + UDHR_FR + ' »'
+def ph(language, text, lang, translit, meaning=UDHR_SENSE, dir='ltr'):
+    return ex(language, text, lang, translit, meaning, 'phrase', dir)
+def words(language, text, lang, translit, meaning, dir='ltr'):
+    return ex(language, text, lang, translit, meaning, 'mots', dir)
+
+def glag(cyrillic):
+    m = {'о': 'ONU', 'т': 'TVRIDO', 'ь': 'YERI', 'ч': 'CHRIVI', 'е': 'YESTU', 'н': 'NASHI', 'а': 'AZU', 'ш': 'SHA', 'и': 'IZHE', 'ж': 'ZHIVETE', 'с': 'SLOVO',
+         'ѣ': 'YATI', 'х': 'HERU', 'ъ': 'YERU', 'д': 'DOBRO', 'в': 'VEDE', 'ѧ': 'SMALL YUS', 'м': 'MYSLITE', 'б': 'BUKY'}
+    return ''.join(' ' if ch == ' ' else unicodedata.lookup('GLAGOLITIC SMALL LETTER ' + m[ch]) for ch in cyrillic)
+
+
 # Le latin : la liste complète (l'espagnol d'abord ; le vietnamien, premier exemple de la première version, n'est plus qu'un parmi d'autres).
 FULL = {
   'latin': [
@@ -394,25 +406,64 @@ EXTRA = {
         ex('Ourdou', 'تمام انسان آزاد اور حقوق و عزت کے اعتبار سے برابر پیدا ہوئے ہیں۔', 'ur', 'Tamām insān āzād aur ḥuqūq o ʿizzat ke iʿtibār se barābar paidā hue haiṅ.', dir='rtl'),
     ],
     'devanagari': [
-        ex('Marathi', 'मराठी · नमस्कार', 'mr', 'Marāṭhī · Namaskār', '« marathi » · « bonjour »', 'mots'),
-        ex('Népalais', 'नेपाली · नमस्ते', 'ne', 'Nepālī · Namaste', '« népalais » · « bonjour »', 'mots'),
-        ex('Sanskrit', 'संस्कृतम् · नमो नमः', 'sa', 'Saṃskṛtam · Namo namaḥ', '« sanskrit » (« parfaitement fait ») · « salutations »', 'mots'),
+        ph('Marathi', 'सर्व माणसे जन्मतः स्वतंत्र असून प्रतिष्ठा व अधिकार यांबाबतीत समान आहेत.', 'mr', 'Sarva māṇase janmataḥ svatantra asūn pratiṣṭhā va adhikār yāmbābtīta samān āhet.'),
+        ph('Népalais', 'सबै मानिसहरू जन्मजात स्वतन्त्र छन् र मर्यादा र अधिकारमा समान छन्।', 'ne', 'Sabai mānisharū janmajāt svatantra chan ra maryādā ra adhikārmā samān chan.'),
+        ph('Sanskrit', 'सत्यमेव जयते नानृतं सत्येन पन्था विततो देवयानः', 'sa', 'Satyam eva jayate nānṛtaṃ satyena panthā vitato devayānaḥ',
+           '« La vérité seule triomphe, non le mensonge ; par la vérité s\'étend la voie qui mène aux dieux » (Mundaka Upanishad ; devise de l\'Inde)'),
     ],
     'hebreu': [
-        ex('Yiddish', 'ייִדיש · מאמע־לשון', 'yi', 'Yidish · Mame-loshn', '« yiddish » · « langue maternelle » (le nom affectueux que les locuteurs donnent au yiddish)', 'mots', dir='rtl'),
+        words('Yiddish', 'ייִדיש · שלום־עליכם · װאַסער · הויז · זון · בוך · מאַמע · פֿרײַנט', 'yi', 'Yidish · Sholem-aleykhem · Vaser · Hoyz · Zun · Bukh · Mame · Fraynt',
+              '« yiddish » · « paix sur vous » (bonjour) · « eau » · « maison » · « soleil » · « livre » · « mère » · « ami »', 'rtl'),
     ],
     'bengali': [
-        ex('Assamais', 'অসমীয়া · নমস্কাৰ', 'as', 'Asamīyā · Namaskār', '« assamais » · « bonjour »', 'mots'),
-    ],
-    'ethiopien': [
-        ex('Tigrigna', 'ትግርኛ · ሰላም', 'ti', 'Təgrəñña · Sälam', '« tigrigna » · « paix, bonjour »', 'mots'),
+        ph('Assamais', 'সকলো মানুহ জন্মগতভাৱে স্বাধীন আৰু মৰ্যাদা আৰু অধিকাৰত সমান।', 'as', 'Sakalo mānuh janmagatabhāwe swādhīn āru marjādā āru adhikārat samān.'),
     ],
     'chinois': [
         ex('Chinois (caractères traditionnels)', '人人生而自由,在尊嚴和權利上一律平等。', 'zh-Hant', 'Rénrén shēng ér zìyóu, zài zūnyán hé quánlì shàng yīlǜ píngděng.'),
     ],
-    'inuktitut': [
-        ex('Cri', 'ᓀᐦᐃᔭᐍᐏᐣ', 'cr', 'Nēhiyawēwin', '« la langue crie » (le cri des plaines)', 'mots'),
-    ],
+}
+
+
+# --- des exemples assez longs : au moins sept mots, ou une vraie phrase -----------------------------------------------------------------
+# FIRST remplace le premier exemple (celui de l'add ci-dessus) des écritures qui n'en avaient que quelques mots. 'phrase' : une phrase, avec son sens
+# (un début d'article 1er traduit, un verset, une devise) ; 'mots' : sept mots ou plus, du vocabulaire de base (« eau », « maison »…), avec leur sens.
+# Les phrases en langues rares sont de ma main (traductions de l'article 1er, pas le texte officiel de l'ONU) : à relire.
+FIRST = {
+    'syriaque': ph('Syriaque', 'ܐܒܘܢ ܕܒܫܡܝܐ ܢܬܩܕܫ ܫܡܟ ܬܐܬܐ ܡܠܟܘܬܟ ܢܗܘܐ ܨܒܝܢܟ', 'syr', 'Abun d-bashmayo nethqadash shmokh tethé malkuthokh nehwe tzevyanokh',
+        '« Notre Père qui es aux cieux, que ton nom soit sanctifié, que ton règne vienne, que ta volonté soit faite » (début du Notre Père, en syriaque)', 'rtl'),
+    'gurmukhi': ph('Pendjabi', 'ਸਾਰੇ ਇਨਸਾਨ ਆਜ਼ਾਦ ਅਤੇ ਇੱਜ਼ਤ ਤੇ ਹੱਕਾਂ ਵਿੱਚ ਬਰਾਬਰ ਪੈਦਾ ਹੁੰਦੇ ਹਨ।', 'pa', 'Sāre insān āzād ate izzat te hakkāṁ vicc barābar paidā hunde han.'),
+    'tamoul': ph('Tamoul', 'எல்லா மனிதர்களும் சுதந்திரமாகவே பிறக்கிறார்கள்; அவர்கள் மதிப்பிலும் உரிமையிலும் சமமானவர்கள்.', 'ta', 'Ellā maṉitarkaḷum cutantiramākavē piṟakkiṟārkaḷ; avarkaḷ matippilum urimaiyilum camamāṉavarkaḷ.'),
+    'telugu': ph('Télougou', 'మనుషులందరూ స్వేచ్ఛగా, గౌరవంలోనూ హక్కులలోనూ సమానంగా పుడతారు.', 'te', 'Manuṣulandarū svecchagā, gauravamlōnū hakkulalōnū samānaṅgā puḍatāru.'),
+    'gujarati': ph('Gujarati', 'બધા માણસો સ્વતંત્ર અને ગૌરવ તથા અધિકારોમાં સમાન જન્મે છે.', 'gu', 'Badhā māṇaso svatantra ane gaurav tathā adhikāromā̃ samān janme che.'),
+    'kannada': ph('Kannada', 'ಎಲ್ಲ ಮನುಷ್ಯರೂ ಸ್ವತಂತ್ರರಾಗಿಯೇ ಹುಟ್ಟಿದ್ದಾರೆ; ಘನತೆ ಹಕ್ಕುಗಳಲ್ಲಿ ಅವರು ಸಮಾನರು.', 'kn', 'Ella manuṣyarū svatantrarāgiyē huṭṭiddāre; ghanate hakkugaḷalli avaru samānaru.'),
+    'malayalam': ph('Malayalam', 'എല്ലാ മനുഷ്യരും സ്വതന്ത്രരായാണ് ജനിക്കുന്നത്; അന്തസ്സിലും അവകാശങ്ങളിലും എല്ലാവരും തുല്യരാണ്.', 'ml', 'Ellā manuṣyarum svatantrarāyāṇ janikkunnat; antassilum avakāśaṅṅaḷilum ellāvarum tulyarāṇ.'),
+    'cingalais': ph('Cingalais', 'සියලු මනුෂ්‍යයෝ නිදහස්ව උපත ලබා ඇත; ගරුත්වයෙන් හා අයිතිවාසිකම්වලින් ඔවුහු සමාන වෙති.', 'si', 'Siyalu manuṣyayō nidahasva upata labā ætæ; garutvayen hā ayitivāsikam valin ovuhu samāna veti.'),
+    'thai': ph('Thaï', 'มนุษย์ทั้งหลายเกิดมามีอิสระและเสมอภาคกันในศักดิ์ศรีและสิทธิ', 'th', 'Manut thanglai koet ma mi itsara lae samoephak kan nai sakdi si lae sit'),
+    'lao': ph('Lao', 'ມະນຸດທຸກຄົນເກີດມາມີເສລີພາບ ແລະ ມີກຽດສັກສີ ແລະ ສິດທິ ເທົ່າທຽມກັນ', 'lo', 'Manut thuk khon koet ma mi seli-phap lae mi kiat sak-si lae sit thao-thiam kan'),
+    'khmer': ph('Khmer', 'មនុស្សទាំងអស់កើតមកមានសេរីភាព និងស្មើភាពគ្នាក្នុងសេចក្តីថ្លៃថ្នូរ និងសិទ្ធិ។', 'km', 'Mnus teang ahs kaet mok mean seripheap nenh smaeu pheap knea knong sechkdei thlai thnou nenh set.'),
+    'birman': ph('Birman', 'လူတိုင်းသည် လွတ်လပ်စွာ မွေးဖွားလာကြပြီး ဂုဏ်သိက္ခာနှင့် အခွင့်အရေးများတွင် တန်းတူညီမျှ ဖြစ်သည်။', 'my', 'Lu-taing thi lutlat zwa mwe-hpwa la kya pi, gon-theikkha hnin akhwint-ayei mya twin tan-tu-nyi-hmya hpyit thi.'),
+    'tibetain': ph('Tibétain', 'སངས་རྒྱས་ལ་སྐྱབས་སུ་མཆིའོ། ཆོས་ལ་སྐྱབས་སུ་མཆིའོ། དགེ་འདུན་ལ་སྐྱབས་སུ་མཆིའོ།', 'bo', "Sangs rgyas la skyabs su mchi'o; chos la skyabs su mchi'o; dge 'dun la skyabs su mchi'o.",
+        '« Je prends refuge dans le Bouddha ; je prends refuge dans le Dharma ; je prends refuge dans le Sangha » (la formule des Trois Refuges)'),
+    'ethiopien': ph('Amharique', 'የሰው ልጅ ሁሉ ሲወለድ ነጻና በክብርና በመብትም እኩልነት ያለው ነው።', 'am', 'Yäsäw ləǧ hullu siwäläd näṣanna bäkəbrənna bämäbtəm ʾəkkulənät yaläw näw.'),
+    'cherokee': words('Cherokee', 'ᏣᎳᎩ · ᎣᏏᏲ · ᎠᎹ · ᎠᏥᎸ · ᏥᏍᏆ · ᏩᏯ · ᎡᏙᏓ', 'chr', 'Tsalagi · Osiyo · Ama · Atsilv · Tsisqua · Wahya · Edoda',
+        '« cherokee » · « bonjour » · « eau » · « feu » · « oiseau » · « loup » · « père »'),
+    'inuktitut': words('Inuktitut', 'ᐃᓄᒃᑎᑐᑦ · ᓄᓇᕗᑦ · ᐃᓄᒃ · ᐃᒡᓗ · ᓄᓇ · ᐃᒥᖅ · ᓇᓄᖅ · ᓯᓚ', 'iu', 'Inuktitut · Nunavut · Inuk · Iglu · Nuna · Imiq · Nanuq · Sila',
+        '« inuktitut » · « Nunavut » (notre terre) · « personne » · « maison » · « terre » · « eau » · « ours polaire » · « air, temps qu\'il fait »'),
+    'tifinagh': words('Tamazight', 'ⵜⴰⵎⴰⵣⵉⵖⵜ · ⴰⵣⵓⵍ · ⴰⵎⴰⵏ · ⵜⴰⴼⵓⴽⵜ · ⵜⴰⵎⵓⵔⵜ · ⴰⴷⵔⴰⵔ · ⴰⵎⴰⵣⵉⵖ · ⵢⵉⵎⵎⴰ', 'zgh', 'Tamaziɣt · Azul · Aman · Tafukt · Tamurt · Adrar · Amaziɣ · Yemma',
+        '« tamazight » (la langue) · « bonjour » · « eau » · « soleil » · « terre, pays » · « montagne » · « homme libre » · « mère »'),
+    'nko': words('Mandingue', 'ߒߞߏ · ߛߓߍ · ߖߌ߬ · ߛߏ · ߕߌߟߋ · ߓߊ · ߝߊ · ߘߍ߲', 'nqo', 'N’ko · Sɛbɛ · Ji · So · Tile · Ba · Fa · Den',
+        '« je dis » (le nom de l\'écriture) · « écriture » · « eau » · « maison » · « jour, soleil » · « mère » · « père » · « enfant »', 'rtl'),
+    'ogham': words('Irlandais ancien', '᚛ᚁ · ᚂ · ᚃ · ᚄ · ᚅ · ᚆ · ᚇ᚜', 'sga', 'B · L · F · S · N · H · D',
+        '« beith » (bouleau) · « luis » (sorbier) · « fern » (aulne) · « sail » (saule) · « nin » (frêne) · « úath » (aubépine) · « dair » (chêne) : les sept premières lettres, qui portent des noms d\'arbres'),
+    'lineaire_b': words('Grec mycénien', lb('wa', 'na', 'ka') + ' · ' + lb('po', 'ti', 'ni', 'ja') + ' · ' + lb('pa', 'te') + ' · ' + lb('ma', 'te') + ' · ' + lb('te', 'o') + ' · ' + lb('i', 'qo') + ' · ' + lb('ku', 'ru', 'so') + ' · ' + lb('e', 'ra', 'wo'), 'und',
+        'wa-na-ka · po-ti-ni-ja · pa-te · ma-te · te-o · i-qo · ku-ru-so · e-ra-wo',
+        '« roi » · « dame, souveraine » · « père » · « mère » · « dieu » · « cheval » · « or » · « huile d\'olive »'),
+    'cuneiforme': words('Sumérien', ' · '.join(cun(n) for n in ['LUGAL', 'AN', 'KI', 'E2', 'A', 'UD', 'MU', 'KUR']), 'sux', 'lugal · an · ki · é · a · ud · mu · kur',
+        '« roi, grand homme » · « ciel, dieu » · « terre » · « maison » · « eau » · « jour, soleil » · « nom » · « pays, montagne »'),
+    'hieroglyphes': words('Égyptien ancien', hiero('S034') + ' · ' + hiero('F035') + ' · ' + hiero('V030') + ' · ' + hiero('O001') + ' · ' + hiero('N005') + ' · ' + hiero('R008') + ' · ' + hiero('R004', 'X001', 'Q003'), 'egy', 'ꜥnḫ · nfr · nb · pr · rꜥ · nṯr · ḥtp',
+        '« vivre » · « beau, bon » · « seigneur, tout » · « maison » · « Rê, le soleil » · « dieu » · « offrande, paix »'),
+    'glagolitique': ph('Vieux-slave', glag('отьче нашь иже еси на небесѣхъ да свѧтитъ сѧ имѧ твое'), 'cu-Glag', 'otĭče našĭ iže esi na nebesěchŭ da svętitŭ sę imę tvoe',
+        '« Notre Père qui es aux cieux, que ton nom soit sanctifié » (début du Notre Père, en vieux-slave)'),
 }
 
 # Les pays où plusieurs écritures sont en usage à parts comparables : aucune écriture ne les « prend » sur la carte d'ensemble ; on touche le
@@ -429,6 +480,7 @@ out = []
 for s in S:
     first = {'language': LANGUAGE[s['id']], 'text': s['text'], 'lang': s['lang'], 'dir': s['dir'], 'kind': s['kind'], 'translit': s.get('translit') or ''}
     if s.get('meaning'): first['meaning'] = s['meaning']
+    if s['id'] in FIRST: first = FIRST[s['id']]
     samples = FULL[s['id']] if s['id'] in FULL else [first] + EXTRA.get(s['id'], [])
     head = samples[0]
     r = {'id': s['id'], 'name': s['name'], 'type': s['type'], 'from': s['from_'], 'approx': s['approx'], 'status': s['status']}
