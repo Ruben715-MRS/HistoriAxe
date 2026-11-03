@@ -75,3 +75,16 @@ test('le service worker précache le script de l\'écran et la police', () => {
 test('la saisie ne passe jamais par innerHTML : le texte vient de la source', () => {
     assert.doesNotMatch(screen, /innerHTML/);
 });
+
+test('profil Religieux : « Textes » déplie « Torah » et « Textes saints », comme « Dictionnaires »', () => {
+    const cat = read('js/app/categories.js');
+    assert.match(cat, /quick\.commandments = quickAction\('btn-textes'/);
+    assert.match(cat, /aria-controls="texts-picker"/);
+    assert.ok(cat.includes("['#texts-picker', '#btn-textes']"));
+    assert.ok(cat.includes('id="texts-picker"') && cat.includes('id="btn-texts-torah"') && cat.includes('id="btn-texts-saints"'));
+    assert.ok(cat.includes("openTool('torah', 'screen-categories')"));
+    assert.ok(cat.includes("openTool('commandments', 'screen-categories')"));
+    const fr = JSON.parse(read('ui/fr.json')).categories;
+    assert.equal(fr.texts_torah, 'Torah');
+    assert.equal(fr.texts_saints, 'Textes saints');
+});

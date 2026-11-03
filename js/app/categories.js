@@ -18,7 +18,7 @@ function quickAction(id, emoji, label, attrs = '', disabled = false) {
 // clé = identifiant d'outil de js/app/tools.js ; [emoji, libellé court de repli]. Le libellé court tient sous un rond de
 // 64 px ; le titre complet de l'outil est dans l'infobulle.
 // Les volets dépliés sous la grille (Défis, Hasard, Dictionnaires, Généalogie, Sainteté) : un seul ouvert à la fois. `keepPicker` : le volet qu'on ouvre.
-const HOME_PICKERS = [['#discover-picker', '#btn-discover'], ['#challenge-picker', '#btn-daily'], ['#dictionaries-picker', '#btn-dictionaries'], ['#genealogy-picker', '#btn-genealogy'], ['#holiness-picker', '#btn-holiness']];
+const HOME_PICKERS = [['#discover-picker', '#btn-discover'], ['#challenge-picker', '#btn-daily'], ['#dictionaries-picker', '#btn-dictionaries'], ['#genealogy-picker', '#btn-genealogy'], ['#holiness-picker', '#btn-holiness'], ['#texts-picker', '#btn-textes']];
 function closePickersExcept(root, keepPicker) {
     HOME_PICKERS.forEach(([pickerSel, btnSel]) => {
         if (pickerSel === keepPicker) return;
@@ -135,6 +135,9 @@ function initCategories() {
     // « Sainteté » (le mouton, ex-« Sacrifices ») déplie deux choix, « Sacrifices » (offrandes et sacrifices) et « Unions » (statuts et unions interdites).
     quick.korbanot = quickAction('btn-holiness', HOME_TOOL_BUTTONS.korbanot[0], quickLabel('viewprofile.qa_korbanot', HOME_TOOL_BUTTONS.korbanot[1]),
         `title="${escapeHtml(quickLabel('viewprofile.qa_korbanot', HOME_TOOL_BUTTONS.korbanot[1]))}" aria-expanded="false" aria-controls="holiness-picker"`);
+    // « Textes » (profil Religieux) déplie deux choix, « Torah » (le texte intégral) et « Textes saints » (les textes de référence).
+    quick.commandments = quickAction('btn-textes', HOME_TOOL_BUTTONS.commandments[0], quickLabel('viewprofile.qa_commandments', HOME_TOOL_BUTTONS.commandments[1]),
+        `title="${escapeHtml(quickLabel('viewprofile.qa_commandments', HOME_TOOL_BUTTONS.commandments[1]))}" aria-expanded="false" aria-controls="texts-picker"`);
     const gridSection = document.createElement('section');
     gridSection.className = 'w-full';
     gridSection.style.marginTop = '24px';
@@ -208,6 +211,16 @@ function initCategories() {
                     <button type="button" class="challenge-picker-btn" id="btn-dictionary-aramaic">
                         <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">ארמית</span>
                         <span>${t('categories.dictionaries_aramaic')}</span>
+                    </button>
+                </div>
+                <div class="challenge-picker hidden" id="texts-picker">
+                    <button type="button" class="challenge-picker-btn" id="btn-texts-torah">
+                        <span class="challenge-picker-icon" aria-hidden="true">🕍</span>
+                        <span>${t('categories.texts_torah')}</span>
+                    </button>
+                    <button type="button" class="challenge-picker-btn" id="btn-texts-saints">
+                        <span class="challenge-picker-icon" aria-hidden="true">✡️</span>
+                        <span>${t('categories.texts_saints')}</span>
                     </button>
                 </div>
             `;
@@ -325,6 +338,17 @@ function initCategories() {
         };
         gridSection.querySelector('#btn-dictionary-hebrew').onclick = () => openTool('lexicon', 'screen-categories');
         gridSection.querySelector('#btn-dictionary-aramaic').onclick = () => openTool('gemara', 'screen-categories');
+    }
+    const btnTexts = gridSection.querySelector('#btn-textes');
+    const textsPicker = gridSection.querySelector('#texts-picker');
+    if (btnTexts && textsPicker) {
+        btnTexts.onclick = () => {
+            const nowOpen = textsPicker.classList.toggle('hidden') === false;
+            btnTexts.setAttribute('aria-expanded', String(nowOpen));
+            if (nowOpen) closePickersExcept(gridSection, '#texts-picker');
+        };
+        gridSection.querySelector('#btn-texts-torah').onclick = () => openTool('torah', 'screen-categories');
+        gridSection.querySelector('#btn-texts-saints').onclick = () => openTool('commandments', 'screen-categories');
     }
     const btnReligious = gridSection.querySelector('#btn-religious-games');
     if (btnReligious) btnReligious.onclick = () => openReligiousGames('screen-categories');
