@@ -15625,13 +15625,22 @@ body[data-view-profile="religieux"] .league-btn {
 /* Le corps : une page de la source après l'autre, comme tikkun.io (.tikkun-book) */
 .tk-book { overflow-anchor: none; flex: 1; min-height: 0; padding-top: 1em; padding-bottom: 5em; font-size: 1.5em; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; font-family: var(--torah-font); color: var(--tk-ink); direction: rtl; }  /* l'hébreu se lit de droite à gauche */
 .tk-book table { border-spacing: 2px; }
+/* Glissement vers la gauche : la table se décale et révèle la colonne bleue des aliyot (tikkun.io : --pull-translation) */
+.tk-book { touch-action: pan-y; }
+.tk-page table { transform: translateX(var(--pull-translation, 0px)); }
+.tk-book.tk-pull-releasing .tk-page table { transition: transform 0.15s; }
+/* Téléphone : plus de place pour le texte, marge de droite pour les versets, bouton voyelles plus petit */
+@media screen and (max-width: 600px) {
+    .tk-book { padding-left: 0.4em; padding-right: 0; }
+    .tk-page { font-size: 0.7em; }
+    .tk-page table { width: calc(100% - 3em); }
+}
 .tk-page { display: flex; justify-content: center; font-family: var(--torah-font); color: var(--tk-ink); }
 .tk-page:not(:first-child) { padding-top: 5em; }
 .tk-page:not(:last-child) { padding-bottom: 5em; border-bottom: 1px solid var(--tk-heavy); }
 @media screen and (max-width: 900px) { .tk-page { font-size: 0.9em; } }
 @media screen and (max-width: 800px) { .tk-page { font-size: 0.8em; } }
 @media screen and (max-width: 700px) { .tk-page { font-size: 0.7em; } }
-@media screen and (max-width: 600px) { .tk-page { font-size: 0.6em; } }
 
 .tk-line { position: relative; text-align: justify; line-height: 100%; display: flex; justify-content: space-between; }
 .tk-line.tk-petucha { text-align: start; }
@@ -15673,3 +15682,9 @@ body[data-view-profile="religieux"] .league-btn {
 .torah-picker-item small { font-family: system-ui, sans-serif; font-size: 12px; color: var(--muted-text); }
 .torah-picker-results { display: flex; flex-direction: column; gap: 2px; }
 .torah-picker-results .torah-picker-item { text-align: start; font-size: 18px; }
+
+/* Téléphone : bouton voyelles plus petit (placé après sa règle de base) */
+@media screen and (max-width: 600px) {
+    .tk-toggle { right: 1em; bottom: 1em; }
+    .tk-annotations-toggle { width: 2.6rem; height: 2.6rem; font-size: 1rem; }
+}

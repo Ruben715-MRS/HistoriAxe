@@ -18,6 +18,10 @@ let torahReaderNext = 0;        // page suivante à ajouter en bas
 let torahReaderParashotPromise = null;
 let torahReaderScrollBound = false;
 let torahReaderTitleFrame = 0;
+const TORAH_READER_PULL_MAX = 120;  // px : de quoi révéler la colonne des aliyot
+let torahReaderTouchX = null;
+let torahReaderTouchY = null;
+let torahReaderPulling = false;
 
 function torahReaderLoadParashot() {
     if (!torahReaderParashotPromise) {
@@ -33,6 +37,10 @@ function torahReaderBody() { return toolEl('torah-reader-body'); }
 function toolTorahReaderInit() {
     if (!torahReaderScrollBound) {
         torahReaderBody().addEventListener('scroll', torahReaderScheduleTitle, { passive: true });
+        torahReaderBody().addEventListener('touchstart', torahReaderTouchStart, { passive: true });
+        torahReaderBody().addEventListener('touchmove', torahReaderTouchMove, { passive: true });
+        torahReaderBody().addEventListener('touchend', torahReaderTouchEnd, { passive: true });
+        torahReaderBody().addEventListener('touchcancel', torahReaderTouchEnd, { passive: true });
         document.addEventListener('keydown', torahReaderShiftKey);
         torahReaderScrollBound = true;
     }
@@ -359,4 +367,37 @@ function torahReaderTogglePicker(force) {
         torahReaderSearch('');
         toolEl('torah-reader-search').focus();
     }
+}
+
+// Glissement vers la gauche : la page se décale pour révéler les aliyot (en bleu, à droite) ; elle revient au relâchement.
+function torahReaderTouchStart(event) {
+    const touch = event.touches[0];
+    torahReaderTouchX = touch.clientX;
+    torahReaderTouchY = touch.clientY;
+    torahReaderPulling = false;
+}
+
+function torahReaderTouchMove(event) {
+    if (torahReaderTouchX === null) return;
+    const touch = event.touches[0];
+    const dx = touch.clientX - torahReaderTouchX;
+    const dy = touch.clientY - torahReaderTouchY;
+    if (!torahReaderPulling) {
+        // Seul un geste nettement horizontal vers la gauche tire la page ; le reste défile normalement.
+        if (dx >= 0 || Math.abs(dy) > Math.abs(dx)) return;
+        torahReaderPulling = true;
+    }
+    const body = torahReaderBody();
+    body.classList.remove('tk-pull-releasing');
+    body.style.setProperty('--pull-translation', Math.max(dx, -TORAH_READER_PULL_MAX) + 'px');
+}
+
+function torahReaderTouchEnd() {
+    const body = torahReaderBody();
+    if (torahReaderPulling) {
+        body.classList.add('tk-pull-releasing');
+        body.style.setProperty('--pull-translation', '0px');
+    }
+    torahReaderTouchX = null;
+    torahReaderPulling = false;
 }
