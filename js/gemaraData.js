@@ -18,8 +18,8 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed"];
-    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed", "yevamot"];
+    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed", "yevamot"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -798,7 +798,28 @@
         ["נִדּוּי", "niddouï", "moed", ["mise au ban"], null, "hébreu", "La mise au ban prononcée par le tribunal ; la Guémara en traite dans le chapitre 3 (Moed Katan 14b-17a).", "נדוי", null, 3],
         ["חֵרֶם", "ḥérém", "moed", ["anathème"], null, "hébreu", "Une mise au ban plus grave que le nidouï ; la Guémara en parle avec lui (Moed Katan 14b-17a).", "חרם", "חרם", 3],
         ["חַיֵּי בְּנֵי וּמְזוֹנֵי", "ḥayyé bnéï umzonéï", "moed", ["vie, enfants et subsistance"], null, "araméen", "Rava dit dans la Guémara que ces trois biens ne dépendent pas du mérite, mais du sort (Moed Katan 28a).", "חיי בני ומזוני", null, 3],
-        ["מַזָּלָא", "mazzala", "moed", ["sort", "destinée"], null, "araméen", "Le mot par lequel Rava explique que la vie, les enfants et la subsistance tiennent au sort (Moed Katan 28a).", "מזלא מזל", null, 3]
+        ["מַזָּלָא", "mazzala", "moed", ["sort", "destinée"], null, "araméen", "Le mot par lequel Rava explique que la vie, les enfants et la subsistance tiennent au sort (Moed Katan 28a).", "מזלא מזל", null, 3],
+        ["יְבָמוֹת", "yvamot", "yevamot", ["Yevamot (« belles-sœurs »)"], "יבם", "hébreu", "Le nom du traité, qui traite du mariage avec la veuve du frère mort sans enfant, et de nombreuses règles sur les unions interdites et le statut de la femme.", "יבמות", null, 1],
+        ["יִבּוּם", "yiboum", "yevamot", ["mariage avec la veuve du frère (lévirat)"], "יבם", "hébreu", "Le frère du mort sans enfant épouse sa veuve (Deutéronome 25:5).", "יבום", null, 1],
+        ["יָבָם", "yavam", "yevamot", ["beau-frère (frère du mari mort)"], "יבם", "hébreu", "Celui à qui la Torah demande d’épouser la veuve de son frère, ou de lui accorder la ḥalitsa (Deutéronome 25:5-9).", "יבם", null, 2],
+        ["יְבָמָה", "yvama", "yevamot", ["veuve du frère (belle-sœur)"], "יבם", "hébreu", "La femme que son mari a laissée sans enfant et dont le beau-frère doit décider du sort.", "יבמה יבמתו", null, 2],
+        ["חֲלִיצָה", "ḥalitsa", "yevamot", ["cérémonie de déchaussage (qui délie la veuve)"], "חלץ", "hébreu", "Si le beau-frère ne veut pas épouser la veuve, elle lui retire sa chaussure et il est libéré (Deutéronome 25:9).", "חליצה", null, 1],
+        ["בֵּית חֲלוּץ הַנָּעַל", "bét ḥalouts hannaʿal", "yevamot", ["maison de celui qui a été déchaussé"], "חלץ", "hébreu", "Le surnom que le verset donne à la famille de celui qui refuse (Deutéronome 25:10).", "בית חלוץ הנעל", null, 3],
+        ["יָקוּם עַל שֵׁם אָחִיו", "yaqoum ʿal chém akhiv", "yevamot", ["il se lèvera au nom de son frère"], null, "hébreu", "Le premier fils du lévirat relève le nom du frère mort (Deutéronome 25:6).", "יקום על שם אחיו", null, 3],
+        ["צָרָה", "tsara", "yevamot", ["coépouse (rivale)"], null, "hébreu", "Une autre femme du même mari ; la Michna parle des femmes qui libèrent leurs coépouses du lévirat (Yevamot 1:1).", "צרה צרות", null, 3],
+        ["חֲמֵשׁ עֶשְׂרֵה נָשִׁים", "ḥamésh ʿesré nachim", "yevamot", ["quinze femmes"], null, "hébreu", "La première Michna énumère quinze femmes qui, avec leurs coépouses, sont libérées du lévirat et de la ḥalitsa (Yevamot 1:1).", "חמש עשרה נשים", null, 3],
+        ["עֶרְוָה", "ʿerva", "yevamot", ["union interdite", "parente interdite"], null, "hébreu", "Les unions interdites du Lévitique 18, qui empêchent le lévirat quand la veuve est parente proche du beau-frère (Yevamot 1:1).", "ערוה עריות", "ערוה", 2],
+        ["לֹא נִמְנְעוּ בֵּית שַׁמַּאי מִלִּשָּׂא נָשִׁים מִבֵּית הִלֵּל", "lo nimnʿou bét chammaï milissa nachim mibbét hillél", "yevamot", ["Beit Chammaï ne se sont pas abstenus d’épouser des femmes de Beit Hillel"], null, "hébreu", "Malgré leurs désaccords sur ces unions, les deux écoles ne se sont pas fermé les mariages (Yevamot 1:4).", "לא נמנעו בית שמאי מלישא נשים מבית הלל", null, 3],
+        ["לֹא תִּתְגּוֹדְדוּ", "lo titgodedou", "yevamot", ["ne vous faites pas d’incisions", "ne formez pas des groupes séparés"], null, "hébreu", "Le verset (Deutéronome 14:1) interdit des incisions de deuil ; la Guémara y lit aussi : ne formez pas deux pratiques séparées dans une même ville (Yevamot 13b).", "לא תתגודדו", null, 3],
+        ["פְּרִיָּה וּרְבִיָּה", "priya ouréviya", "yevamot", ["croissez et multipliez-vous"], null, "hébreu", "Le commandement de la procréation (Genèse 1:28). La Michna rapporte que Beit Chammaï le remplissent avec deux garçons, et Beit Hillel avec un garçon et une fille (Yevamot 6:6).", "פריה ורביה", null, 2],
+        ["מַמְזֵר", "mamzér", "yevamot", ["enfant d’une union interdite (mamzer)"], null, "hébreu", "Le statut de l’enfant né d’une union que la Torah interdit absolument (Deutéronome 23:3 ; Yevamot 4:13).", "ממזר", null, 2],
+        ["מֵיאוּן", "méoun", "yevamot", ["refus (d’une jeune fille mariée avant sa majorité)"], null, "hébreu", "Le droit d’une mineure mariée par sa mère ou ses frères de refuser ce mariage (Yevamot, chapitre 13).", "מיאון", null, 3],
+        ["עֵד אֶחָד נֶאֱמָן", "ʿéd éḥad néman", "yevamot", ["un seul témoin est cru"], null, "hébreu", "Pour attester la mort du mari absent, la Michna accepte un seul témoin (Yevamot 16:7).", "עד אחד נאמן", null, 3],
+        ["סָרִיס", "sariss", "yevamot", ["eunuque"], "סרס", "hébreu", "Un chapitre du traité traite des eunuques et de leurs unions (Yevamot, chapitre 8).", "סריס", "סריס", 3],
+        ["גֵּר", "gér", "yevamot", ["converti (prosélyte)"], "גור", "hébreu", "Celui qui rejoint le peuple juif ; la Guémara décrit les étapes de sa conversion (Yevamot 46a-47b).", "גר גרים", "גר", 2],
+        ["גִּיּוּר", "guiyour", "yevamot", ["conversion"], "גור", "hébreu", "L’ensemble des étapes pour devenir juif, que décrit la Guémara à partir de Yevamot 46a.", "גיור", null, 3],
+        ["מִילָה וּטְבִילָה", "mila outvila", "yevamot", ["circoncision et immersion"], null, "hébreu", "Deux étapes de la conversion ; la Guémara rapporte que Rabbi Eliezer et Rabbi Yehoshua se contentent chacun d’une seule, et que les sages exigent les deux (Yevamot 46a).", "מילה וטבילה", null, 3],
+        ["קַבָּלַת עֹל מִצְוֹת", "qabbalat ʿol mitsvot", "yevamot", ["acceptation du joug des commandements"], "קבל", "hébreu", "L’engagement du candidat à la conversion, que la Guémara place avant l’immersion (Yevamot 47a-b).", "קבלת על מצוות קבלת מצוות", null, 3]
     ];
 
     var ABBREVIATIONS = [
