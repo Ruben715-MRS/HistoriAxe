@@ -14609,8 +14609,9 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-help-card.is-group { border-style: double; border-width: 3px; }
 /* Écran de la chaîne : la carte prend tout ce que la barre d'outils lui laisse (trois quarts de l'écran d'un téléphone et plus), sans marge en bas ;
    la fiche d'un maître est une feuille flottante, qui n'existe que pour un maître choisi (rien de fixé en bas sinon). */
-.tr-screen { padding-top: 0; padding-bottom: 0; }
-.tr-screen .gen-bar { margin-top: calc(env(safe-area-inset-top, 0px) + 58px); gap: 6px; }
+.list-screen.tr-screen { padding-top: 0; padding-bottom: 0; }
+/* Sous la rangée de boutons ronds fixes (retour à 20 px, 42 px de haut ; œil, « ? », A/א à 14 px) : aucun espace en plus. */
+.list-screen.tr-screen .tr-bar { margin-top: calc(env(safe-area-inset-top, 0px) + 70px); gap: 6px; }
 .tr-row { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 420px; }
 .tr-row #tr-search { flex: 1 1 auto; min-width: 0; width: auto; height: 40px; margin: 0; }
 .tr-mini-btn { flex: none; width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; font-size: 18px; line-height: 1; margin: 0; }
@@ -14619,13 +14620,25 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-screen .tr-legend { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .tr-screen .tr-legend .gen-key { padding: 1px 8px; font-size: 11px; }
 .tr-legend.hidden { display: none; }
-.tr-screen .gen-view { flex: 1 1 auto; min-height: 0; margin-top: 6px; padding-bottom: env(safe-area-inset-bottom, 0px); }
-.tr-screen .gen-view.has-info .gen-sizer { margin-bottom: 42vh; }
+/* La carte prend toute la place restante ; une fiche ouverte réserve sa propre hauteur en bas, la carte se réduit au-dessus d'elle (rien n'est recouvert). */
+.list-screen.tr-screen .gen-view { flex: 1 1 auto; min-height: 0; margin-top: 6px; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.list-screen.tr-screen .gen-view.has-info { margin-bottom: calc(var(--tr-sheet) + env(safe-area-inset-bottom, 0px) + 12px); }
 .tr-eye-btn { color: var(--text-dark); display: flex; align-items: center; justify-content: center; line-height: 0; }
 .tr-eye-btn svg { display: block; margin: 0; }
+:root { --tr-sheet: 24vh; }
 .tr-info { position: fixed; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); z-index: 55; max-width: 704px; margin: 0 auto; box-sizing: border-box; }
 .tr-info.hidden { display: none; }
-.tr-info .lex-card { position: relative; margin: 0; max-height: 40vh; overflow: auto; box-shadow: var(--card-shadow); padding-right: 40px; }
+.tr-info .lex-card { position: relative; margin: 0; max-height: var(--tr-sheet); overflow: auto; box-shadow: var(--card-shadow); padding: 8px 40px 8px 12px; }
+.tr-info .lex-card .lex-he { font-size: 20px; }
+.tr-info .lex-card .lex-fr { margin: 0; font-size: 13px; }
+.tr-info .lex-card .lex-head { margin-bottom: 2px; }
+.tr-info .lex-card .lex-bio { margin: 2px 0; font-size: 13px; }
+.tr-info .lex-card .lex-rel { margin: 2px 0; }
+.tr-info .lex-card .tool-small { margin: 2px 0; font-size: 12px; }
+.tr-info .lex-card .gen-actions { margin-top: 4px; }
+.tr-info .lex-card .lex-chip { min-height: 32px; padding: 2px 9px; font-size: 12px; margin: 2px 4px 2px 0; }
+.tr-info .lex-card .lex-rel .tool-small { font-size: 12px; min-width: 54px; }
+.tr-info .lex-card .gen-actions .btn { min-height: 32px; padding: 4px 10px; font-size: 13px; }
 .tr-info-close { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
 
 /* --- Les chefs d'État --- */

@@ -1816,13 +1816,17 @@ test('chaîne de transmission, sur un téléphone : la carte occupe au moins les
     await expect(page.locator('#tr-legend')).toBeVisible();
     expect(await centre()).toBeLessThan(1);
     expect(await ratio()).toBeGreaterThan(0.62);
-    // Une fiche ouverte ne déplace pas la carte : elle flotte au-dessus, et rien ne reste affiché une fois fermée.
+    // Barre de recherche juste sous les boutons ronds : pas d'espace vide entre les deux.
+    const gap = await page.evaluate(() => document.getElementById('tr-search').getBoundingClientRect().top - document.getElementById('tr-help-btn').getBoundingClientRect().bottom);
+    expect(gap).toBeLessThan(24);
+    // Une fiche ouverte réserve sa place en bas : la carte se réduit au-dessus d'elle, elle n'est pas recouverte.
     await page.locator('#tr-eye-btn').click();
-    const h0 = await ratio();
     await page.locator('#tr-search').fill('akiva');
     await page.locator('#tr-results .gen-result').first().click();
-    expect(Math.abs((await ratio()) - h0)).toBeLessThan(0.01);
     await expect(page.locator('#tr-info')).toBeVisible();
+    const bords = await page.evaluate(() => [document.getElementById('tr-view').getBoundingClientRect().bottom, document.getElementById('tr-info').getBoundingClientRect().top]);
+    expect(bords[0]).toBeLessThanOrEqual(bords[1] + 1);
+    expect(await ratio()).toBeGreaterThan(0.45);
     await page.locator('#tr-info .tr-info-close').click();
     await expect(page.locator('#tr-info')).toBeHidden();
 });
