@@ -398,6 +398,9 @@ EXTRA = {
         ex('Népalais', 'नेपाली · नमस्ते', 'ne', 'Nepālī · Namaste', '« népalais » · « bonjour »', 'mots'),
         ex('Sanskrit', 'संस्कृतम् · नमो नमः', 'sa', 'Saṃskṛtam · Namo namaḥ', '« sanskrit » (« parfaitement fait ») · « salutations »', 'mots'),
     ],
+    'hebreu': [
+        ex('Yiddish', 'ייִדיש · מאמע־לשון', 'yi', 'Yidish · Mame-loshn', '« yiddish » · « langue maternelle » (le nom affectueux que les locuteurs donnent au yiddish)', 'mots', dir='rtl'),
+    ],
     'bengali': [
         ex('Assamais', 'অসমীয়া · নমস্কাৰ', 'as', 'Asamīyā · Namaskār', '« assamais » · « bonjour »', 'mots'),
     ],

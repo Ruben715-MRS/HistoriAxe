@@ -78,7 +78,7 @@
     font-weight: 400;
     font-display: swap;
     src: url('../assets/fonts/writing/hebreu.woff2') format('woff2');
-    unicode-range: U+5D0-5D1, U+5D3-5D7, U+5D9, U+5DB-5DD, U+5DF-5E0, U+5E2, U+5E8-5EA;
+    unicode-range: U+5B4, U+5BE, U+5D0-5D1, U+5D3-5D7, U+5D9, U+5DB-5E0, U+5E2, U+5E8-5EA;
 }
 
 @font-face {

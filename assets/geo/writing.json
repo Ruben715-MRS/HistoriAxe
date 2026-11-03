@@ -638,6 +638,15 @@
      "dir": "rtl",
      "kind": "udhr",
      "translit": "Kol bnei ha-adam nolad’u bnei ḥorin ve-shavim be-erkam uv-zkhuyoteihem."
+    },
+    {
+     "language": "Yiddish",
+     "text": "ייִדיש · מאמע־לשון",
+     "lang": "yi",
+     "dir": "rtl",
+     "kind": "mots",
+     "translit": "Yidish · Mame-loshn",
+     "meaning": "« yiddish » · « langue maternelle » (le nom affectueux que les locuteurs donnent au yiddish)"
     }
    ],
    "zones": []

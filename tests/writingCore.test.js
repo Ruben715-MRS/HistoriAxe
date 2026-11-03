@@ -55,6 +55,8 @@ test('chaque écriture a un ou plusieurs exemples (une langue chacun) ; le premi
     assert.ok(get('latin').samples.some(x => x.language === 'Vietnamien'));
     ['cyrillique', 'arabe', 'devanagari', 'chinois'].forEach(id => assert.ok(get(id).samples.length >= 2, id));
     assert.ok(get('arabe').samples.some(x => x.lang === 'fa' && x.dir === 'rtl'));
+    assert.deepEqual(get('hebreu').samples.map(x => x.language), ['Hébreu', 'Yiddish']);
+    assert.ok(get('hebreu').samples[1].dir === 'rtl' && get('hebreu').samples[1].lang === 'yi');
 });
 
 test('les pays à plusieurs écritures (l\'Inde, le Sri Lanka) : aucune écriture ne les prend, on choisit parmi les leurs', () => {
