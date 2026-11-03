@@ -96,3 +96,7 @@ Avant d'ajouter, vérifier ce qui suit (les tests et `build.py` en attrapent une
 Étendre les sages (les Sabouraïm, d'autres Amoraïm, d'autres sigles de maîtres : רשב״א, ר״ז…), seulement avec des faits sûrs ; relire par une personne
 compétente. L'extension à 600–800 mots par paliers. Le jeu d'entraînement (« Mots de la Guémara ») lit ces trois fichiers : **tout mot, abréviation ou sage
 ajouté devient aussitôt une carte du jeu** (identifiants `w:`, `a:`, `s:` + les lettres de l'écriture, stables), sans autre travail.
+
+## Relecture des remarques
+
+`python3 -I scripts/gemara/relecture.py > scripts/gemara/RELECTURE.md` produit la liste de relecture : toutes les remarques, classées A (renvoi au Talmud ou avis attribué à un sage : à comparer à l'édition), B (verset ou chapitre) et C (simple définition), section par section. Les remarques ont été écrites de mémoire : la relecture par une personne compétente reste à faire.
