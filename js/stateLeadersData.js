@@ -1159,7 +1159,7 @@
 
         panama: {
             name: "Panama",
-            note: "Présidents depuis l’indépendance (1903), à partir de 1904. Les intérims et la junte de 1968 ne sont pas donnés. De 1968 à 1989, le pouvoir appartient aux chefs militaires (Omar Torrijos, puis Manuel Noriega), qui ne figurent pas dans cette liste.",
+            note: "Présidents depuis l’indépendance (1903), à partir de 1904. Les intérims et la junte de 1968 ne sont pas donnés. De 1968 à 1989, le pouvoir réel appartient aux chefs militaires (Omar Torrijos, puis Manuel Noriega) : ils sont indiqués sur une seule ligne, et les présidents civils de la période sont listés en dessous.",
             groups: {
                 premiere: G("Premières décennies (1904-1931)", "#fef3c7"),
                 entre_deux: G("Entre-deux-guerres et années 1940 (1932-1951)", "#ede9fe"),
@@ -1190,6 +1190,7 @@
                 [1956, 1960, "Ernesto de la Guardia", "Président", "coalition"],
                 [1960, 1964, "Roberto F. Chiari", "Président", "coalition"],
                 [1964, 1968, "Marco Aurelio Robles", "Président", "coalition"],
+                [1968, 1989, "Chefs militaires", "Pouvoir réel (voir la note)", "militaire"],
                 [1968, 1968, "Arnulfo Arias", "Président", "militaire"],
                 [1969, 1978, "Demetrio B. Lakas", "Président", "militaire"],
                 [1978, 1982, "Arístides Royo", "Président", "militaire"],
