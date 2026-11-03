@@ -238,3 +238,9 @@ test('chefs d’État : chaque pays a un continent connu, et le menu est groupé
     list.forEach(c => { if (order[order.length - 1] !== c.continent) order.push(c.continent); });
     assert.deepStrictEqual(order, ['Europe', 'Asie', 'Afrique', 'Amériques', 'Océanie']);
 });
+
+test('chefs d’État : chaque pays a son drapeau (emoji), affiché à côté de son nom', () => {
+    const list = S.countryList();
+    assert.ok(list.every(c => typeof c.flag === 'string' && c.flag.length > 0), 'un drapeau pour chaque pays');
+    assert.strictEqual(list.find(c => c.key === 'japon').flag, '🇯🇵');
+});

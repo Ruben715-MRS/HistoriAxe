@@ -226,15 +226,26 @@
         etats_unis: 'Amériques', canada: 'Amériques', mexique: 'Amériques', bresil: 'Amériques', argentine: 'Amériques',
         australie: 'Océanie'
     };
+    // L'emoji du drapeau de chaque pays, affiché à côté de son nom dans la liste.
+    var FLAG_OF = {
+        france: '🇫🇷', allemagne: '🇩🇪', royaume_uni: '🇬🇧', italie: '🇮🇹', espagne: '🇪🇸', belgique: '🇧🇪',
+        pays_bas: '🇳🇱', suede: '🇸🇪', danemark: '🇩🇰', norvege: '🇳🇴', pologne: '🇵🇱', ukraine: '🇺🇦',
+        russie: '🇷🇺', turquie: '🇹🇷', vatican: '🇻🇦',
+        arabie_saoudite: '🇸🇦', chine: '🇨🇳', coree_du_sud: '🇰🇷', inde: '🇮🇳', indonesie: '🇮🇩', iran: '🇮🇷',
+        israel: '🇮🇱', japon: '🇯🇵', pakistan: '🇵🇰',
+        afrique_du_sud: '🇿🇦', algerie: '🇩🇿', egypte: '🇪🇬', nigeria: '🇳🇬',
+        etats_unis: '🇺🇸', canada: '🇨🇦', mexique: '🇲🇽', bresil: '🇧🇷', argentine: '🇦🇷',
+        australie: '🇦🇺'
+    };
 
-    // La liste des pays : { key, name, continent }, groupée par continent (dans l'ordre ci-dessus), puis par ordre alphabétique.
+    // La liste des pays : { key, name, continent, flag }, groupée par continent (dans l'ordre ci-dessus), puis par ordre alphabétique.
     function countryList() {
         function rank(k) {
             var i = CONTINENTS.indexOf(CONTINENT_OF[k]);
             return i < 0 ? CONTINENTS.length : i;
         }
         return Object.keys(COUNTRIES).map(function (k) {
-            return { key: k, name: COUNTRIES[k].name, continent: CONTINENT_OF[k] || 'Autres' };
+            return { key: k, name: COUNTRIES[k].name, continent: CONTINENT_OF[k] || 'Autres', flag: FLAG_OF[k] || '' };
         }).sort(function (a, b) {
             return rank(a.key) - rank(b.key) || a.name.localeCompare(b.name, 'fr');
         });
