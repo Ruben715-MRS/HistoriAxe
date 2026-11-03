@@ -2584,12 +2584,38 @@
         <header class="torah-reader-bar">
             <button class="back-btn" onclick="toolBack('torahReader')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
             <button type="button" class="torah-reader-title" id="torah-reader-title" aria-haspopup="dialog" aria-expanded="false" aria-controls="torah-reader-picker" onclick="torahReaderTogglePicker()"><span lang="he" id="torah-reader-he">בראשית</span></button>
+            <button type="button" class="torah-reader-help-btn" id="torah-reader-help-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="torah-reader-help" aria-label="Aide sur le Tikkoun Korim" data-i18n-attr="aria-label:tools.torah_reader_help_btn" onclick="torahReaderToggleHelp(true)">?</button>
         </header>
         <p class="tool-msg torah-reader-msg" id="torah-reader-msg" role="status"></p>
         <button type="button" class="btn hidden torah-reader-retry" id="torah-reader-retry" onclick="toolTorahReaderInit()" data-i18n="tools.torah_retry">Réessayer</button>
         <div class="tk-book" id="torah-reader-body" aria-label="Texte de la Torah"></div>
         <div class="tk-toggle">
             <button type="button" class="tk-annotations-toggle" id="torah-reader-vowels" aria-pressed="true" onclick="torahReaderToggleVowels()"><span class="tk-toggle-off" lang="he" aria-hidden="true">א</span><span class="tk-toggle-on" lang="he" aria-hidden="true">אֶ֨</span></button>
+        </div>
+        <div class="torah-picker hidden" id="torah-reader-help" role="dialog" aria-modal="true" aria-labelledby="torah-help-title">
+            <div class="torah-picker-head">
+                <h2 id="torah-help-title" data-i18n="tools.torah_reader_help_title">Le Tikkoun Korim</h2>
+                <button type="button" class="torah-picker-close" onclick="torahReaderToggleHelp(false)" aria-label="Fermer" data-i18n-attr="aria-label:tools.torah_reader_close">×</button>
+            </div>
+            <div class="torah-help-body">
+                <h3 data-i18n="tools.torah_help_what_title">Ce que c'est</h3>
+                <p data-i18n="tools.torah_help_what"></p>
+                <ul>
+                    <li data-i18n="tools.torah_help_what_1"></li>
+                    <li data-i18n="tools.torah_help_what_2"></li>
+                    <li data-i18n="tools.torah_help_what_3"></li>
+                    <li data-i18n="tools.torah_help_what_4"></li>
+                </ul>
+                <h3 data-i18n="tools.torah_help_how_title">Comment l'utiliser ici</h3>
+                <ol>
+                    <li data-i18n="tools.torah_help_how_1"></li>
+                    <li data-i18n="tools.torah_help_how_2"></li>
+                    <li data-i18n="tools.torah_help_how_3"></li>
+                    <li data-i18n="tools.torah_help_how_4"></li>
+                    <li data-i18n="tools.torah_help_how_5"></li>
+                </ol>
+                <p class="tool-small" data-i18n="tools.torah_help_caution"></p>
+            </div>
         </div>
         <div class="torah-picker hidden" id="torah-reader-picker" role="dialog" aria-modal="true" aria-labelledby="torah-picker-title">
             <div class="torah-picker-head">

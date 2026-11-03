@@ -48,6 +48,7 @@ function toolTorahReaderInit() {
         torahReaderScrollBound = true;
     }
     torahReaderTogglePicker(false);
+    torahReaderToggleHelp(false);
     torahReaderApplyAnnotations(torahReaderRemembered());
     const msg = toolEl('torah-reader-msg');
     msg.textContent = t('tools.torah_loading');
@@ -395,6 +396,16 @@ function torahReaderSearch(value) {
 function torahReaderPick(k) {
     torahReaderTogglePicker(false);
     torahReaderGo(k);
+}
+
+// La fenêtre d'aide (le Tikkoun Korim et son usage ici). Elle remplace le menu s'il était ouvert.
+function torahReaderToggleHelp(force) {
+    const help = toolEl('torah-reader-help');
+    const open = typeof force === 'boolean' ? force : help.classList.contains('hidden');
+    if (open) torahReaderTogglePicker(false);
+    help.classList.toggle('hidden', !open);
+    toolEl('torah-reader-help-btn').setAttribute('aria-expanded', String(open));
+    if (open) help.querySelector('.torah-picker-close').focus();
 }
 
 function torahReaderTogglePicker(force) {
