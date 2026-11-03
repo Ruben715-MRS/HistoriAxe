@@ -2453,32 +2453,20 @@
         </div>
         <section class="tr-help hidden" id="hd-help" role="region" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria">
             <button type="button" class="tr-help-close" onclick="trToggleHelp(false)" aria-label="Fermer" data-i18n-attr="aria-label:tools.transmission_help_close">×</button>
-            <h3 data-i18n="tools.transmission_help_title">Comment lire la carte</h3>
-            <p class="tool-small" data-i18n="tools.transmission_help_position"></p>
-            <h4 data-i18n="tools.transmission_help_marks_title">Les petits signes sur les cartes</h4>
+            <h3>Comment lire la carte</h3>
+            <p class="tool-small">Chaque carte est une personne de la Hassidout. Les plus hautes sont les plus anciennes de la lignée (le Baal Chem Tov, puis ses premiers disciples) ; plus une carte est basse, plus elle vient tard dans la transmission. La hauteur montre la filiation, pas l'âge ni le nombre d'années entre les personnes.</p>
+            <h4>Les lignes</h4>
             <ul class="tr-help-list">
-                <li><span class="tr-help-sample"><span class="tr-role is-nassi" aria-hidden="true">♛</span></span><span data-i18n="tools.transmission_help_nassi"></span></li>
-                <li><span class="tr-help-sample"><span class="tr-role is-avbeitdin" aria-hidden="true">⚖</span></span><span data-i18n="tools.transmission_help_avbeitdin"></span></li>
-                <li><span class="tr-help-sample"><span class="tr-help-card is-sinai is-group" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_group"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-maitre" d="M2 7 H54"/></svg><span>Trait continu : l'élève a reçu la transmission de ce maître (disciple, successeur direct).</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-succession" d="M2 7 H54"/></svg><span>Tirets et points : succession à la tête d'un courant (le rebbe qui suit un autre), à distinguer de la transmission d'un maître à son disciple.</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-maitre is-far" d="M2 7 H54"/></svg><span>Trait discontinu, avec un « ? » dans la fiche : un lien à vérifier, que les sources consultées ne confirment pas encore.</span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-chain" d="M2 7 H54"/></svg><span>Trait orange épais : la chaîne qui relie la carte touchée à son point de départ, le Baal Chem Tov.</span></li>
             </ul>
-            <h4 data-i18n="tools.transmission_help_lines_title">Les lignes</h4>
-            <ul class="tr-help-list">
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line " d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_maitre"></span></li>
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-pere" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_pere"></span></li>
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-second" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_second"></span></li>
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-famille" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_famille"></span></li>
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-far" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_doubt"></span></li>
-                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-chain" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_chain"></span></li>
-            </ul>
-            <p class="tool-small" data-i18n="tools.transmission_help_select"></p>
-            <h4 data-i18n="tools.transmission_help_groups_title">Les groupes de maîtres</h4>
-            <ul class="tr-help-list">
-                <li><span class="tr-help-sample"><span class="tr-help-card is-sinai" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_sinai"></span></li>
-                <li><span class="tr-help-sample"><span class="tr-help-card is-zougot" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_zougot"></span></li>
-                <li><span class="tr-help-sample"><span class="tr-help-card is-tannaim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_tannaim"></span></li>
-                <li><span class="tr-help-sample"><span class="tr-help-card is-amoraim_israel" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_amoraim_israel"></span></li>
-                <li><span class="tr-help-sample"><span class="tr-help-card is-amoraim_babylonie" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_amoraim_babylonie"></span></li>
-            </ul>
+            <h4>Les couleurs</h4>
+            <p class="tool-small">Une couleur par courant (Habad, Breslev, Ger, Karlin…), à lire dans la légende en haut de l'écran. Les personnes d'un même courant ont la même couleur, même quand elles ne sont pas de la même génération.</p>
+            <h4>La fiche</h4>
+            <p class="tool-small">Elle indique le courant, le conjoint, le statut des sources : « sûr » lorsque les dates, les liens et l'épouse sont confirmés, sinon la liste de ce qui reste à vérifier (une date, un lien avec un maître, une épouse). Et la source de chaque lien.</p>
+            <p class="tool-small">Touchez une carte : sa chaîne jusqu'au Baal Chem Tov s'allume en orange, ses élèves directs en vert, et le reste s'estompe.</p>
         </section>
         <div class="gen-view" id="hd-view" tabindex="0" role="region" aria-label="Hassidout" data-i18n-attr="aria-label:tools.hassidout_title">
             <div class="gen-sizer" id="hd-sizer"><div class="gen-stage" id="hd-stage"></div></div>
