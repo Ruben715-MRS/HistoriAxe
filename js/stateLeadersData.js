@@ -1190,7 +1190,7 @@
                 [1956, 1960, "Ernesto de la Guardia", "Président", "coalition"],
                 [1960, 1964, "Roberto F. Chiari", "Président", "coalition"],
                 [1964, 1968, "Marco Aurelio Robles", "Président", "coalition"],
-                [1968, 1989, "Chefs militaires", "Pouvoir réel (voir la note)", "militaire"],
+                [1968, 1989, "Chefs militaires", "Pouvoir réel (voir la note)", "militaire", null, null, null, true],
                 [1968, 1968, "Arnulfo Arias", "Président", "militaire"],
                 [1969, 1978, "Demetrio B. Lakas", "Président", "militaire"],
                 [1978, 1982, "Arístides Royo", "Président", "militaire"],

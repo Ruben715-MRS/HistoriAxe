@@ -14566,6 +14566,7 @@ body[data-view-profile="religieux"] .league-btn {
 .leaders-bar .tool-small { text-align: center; margin: 6px 0 0; }
 .leaders-note { font-size: 12px; opacity: 0.8; }
 .leaders-list { width: 100%; max-width: 620px; padding: 8px 16px 40px; box-sizing: border-box; margin: 0 auto; }
+.leader-row.leader-framed { border: 2px solid #64748b; border-radius: 10px; padding: 6px 8px; margin: 4px 0; background: rgba(100, 116, 139, 0.08); }
 .leader-row {
     display: flex;
     align-items: stretch;
