@@ -15623,7 +15623,7 @@ body[data-view-profile="religieux"] .league-btn {
 .torah-reader-retry { margin: 8px 16px; }
 
 /* Le corps : une page de la source après l'autre, comme tikkun.io (.tikkun-book) */
-.tk-book { overflow-anchor: none; flex: 1; min-height: 0; padding-top: 1em; padding-bottom: 5em; font-size: 1.5em; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; font-family: var(--torah-font); color: var(--tk-ink); direction: rtl; }  /* l'hébreu se lit de droite à gauche */
+.tk-book { position: relative; overflow-anchor: none; flex: 1; min-height: 0; padding-top: 1em; padding-bottom: 5em; font-size: 1.5em; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; font-family: var(--torah-font); color: var(--tk-ink); direction: rtl; }  /* l'hébreu se lit de droite à gauche */
 .tk-book table { border-spacing: 2px; }
 /* Glissement vers la gauche : la table se décale et révèle la colonne bleue des aliyot (tikkun.io : --pull-translation) */
 .tk-book { touch-action: pan-y; }
@@ -15635,6 +15635,7 @@ body[data-view-profile="religieux"] .league-btn {
     .tk-page { font-size: 0.7em; }
     .tk-page table { width: calc(100% - 3em); }
 }
+.tk-placeholder { display: block; }
 .tk-page { display: flex; justify-content: center; font-family: var(--torah-font); color: var(--tk-ink); }
 .tk-page:not(:first-child) { padding-top: 5em; }
 .tk-page:not(:last-child) { padding-bottom: 5em; border-bottom: 1px solid var(--tk-heavy); }

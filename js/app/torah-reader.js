@@ -13,11 +13,14 @@ let torahReaderBlocks = null;
 let torahReaderRanges = null;   // paraschiyot : [{ index, start, end }]
 let torahReaderData = null;     // { books, parashot } de data/torah/parashot.json
 let torahReaderPages = null;    // pages de la source : [{ start, end }]
-let torahReaderFirst = 0;       // première page rendue
-let torahReaderNext = 0;        // page suivante à ajouter en bas
+let torahReaderSlots = [];      // une entrée par page : la page rendue, ou un espace réservé de même hauteur
+let torahReaderHeights = [];    // hauteur (px) de chaque page, mesurée au dernier rendu
+let torahReaderCurrent = -1;    // page au centre de l'écran
+let torahReaderFrame = 0;
+const TORAH_READER_KEEP_BEFORE = 2;  // pages rendues au-dessus de la page courante
+const TORAH_READER_KEEP_AFTER = 3;   // et en dessous
 let torahReaderParashotPromise = null;
 let torahReaderScrollBound = false;
-let torahReaderTitleFrame = 0;
 const TORAH_READER_PULL_MAX = 120;  // px : de quoi révéler la colonne des aliyot
 let torahReaderTouchX = null;
 let torahReaderTouchY = null;
@@ -36,7 +39,7 @@ function torahReaderBody() { return toolEl('torah-reader-body'); }
 
 function toolTorahReaderInit() {
     if (!torahReaderScrollBound) {
-        torahReaderBody().addEventListener('scroll', torahReaderScheduleTitle, { passive: true });
+        torahReaderBody().addEventListener('scroll', torahReaderOnScroll, { passive: true });
         torahReaderBody().addEventListener('touchstart', torahReaderTouchStart, { passive: true });
         torahReaderBody().addEventListener('touchmove', torahReaderTouchMove, { passive: true });
         torahReaderBody().addEventListener('touchend', torahReaderTouchEnd, { passive: true });
@@ -104,23 +107,25 @@ function torahReaderShiftKey(event) {
 
 // --- Rendu des pages ----------------------------------------------------------------------------
 
-// Vide le lecteur et commence à la page qui contient la première ligne de la paracha `k`. Une page avant et les suivantes
-// se chargent au défilement (torahReaderLoadAround) : on peut donc remonter comme descendre.
+// Construit une entrée par page (espaces réservés à hauteur estimée), puis rend la fenêtre autour de la paracha `k`.
+// Seules quelques pages sont dans le DOM : les autres restent des espaces de même hauteur, ce qui garde le défilement stable.
 function torahReaderGo(k) {
     const body = torahReaderBody();
     toolClear(body);
     const startBlock = torahReaderRanges[k].start;
     const page = torahReaderPageOf(startBlock);
-    torahReaderFirst = page;
-    torahReaderNext = page;
-    torahReaderAppendPage();
-    torahReaderLoadAround();
+    torahReaderHeights = torahReaderPages.map(() => 1400);
+    torahReaderSlots = torahReaderPages.map((_, i) => torahReaderPlaceholder(i));
+    torahReaderSlots.forEach(slot => body.appendChild(slot));
+    torahReaderCurrent = page;
+    torahReaderUpdateWindow(page);
     const row = body.querySelector('tr[data-block="' + startBlock + '"]');
     if (row) row.scrollIntoView({ block: 'center' });
     else body.scrollTop = 0;
-    // Le titre affiche la paracha choisie tout de suite ; le défilement le mettra ensuite à jour.
+    torahReaderCurrent = torahReaderPageAtCentre();
+    torahReaderUpdateWindow(torahReaderCurrent);
     toolEl('torah-reader-he').textContent = torahReaderData.parashot[k].he;
-    torahReaderScheduleTitle();
+    torahReaderUpdateTitle();
 }
 
 function torahReaderPageOf(block) {
@@ -130,31 +135,75 @@ function torahReaderPageOf(block) {
     return 0;
 }
 
-// Ajoute la page suivante, en bas.
-function torahReaderAppendPage() {
-    if (torahReaderNext >= torahReaderPages.length) return false;
-    torahReaderBody().appendChild(torahReaderPageNode(torahReaderPages[torahReaderNext], torahReaderNext));
-    torahReaderNext += 1;
-    return true;
+function torahReaderPlaceholder(i) {
+    const el = document.createElement('div');
+    el.className = 'tk-placeholder';
+    el.dataset.page = String(i);
+    el.style.height = torahReaderHeights[i] + 'px';
+    return el;
 }
 
-// Ajoute la page précédente, en haut, en gardant la même ligne sous les yeux.
-function torahReaderPrependPage() {
-    if (torahReaderFirst <= 0) return false;
+// Rend la page `i` à la place de son espace. Si elle est déjà au-dessus de l'écran, on compense la hauteur réelle.
+function torahReaderRender(i) {
     const body = torahReaderBody();
-    const heightBefore = body.scrollHeight;
-    torahReaderFirst -= 1;
-    body.insertBefore(torahReaderPageNode(torahReaderPages[torahReaderFirst], torahReaderFirst), body.firstChild);
-    body.scrollTop += body.scrollHeight - heightBefore;
-    return true;
+    const slot = torahReaderSlots[i];
+    if (slot.classList.contains('tk-page')) return;
+    const above = slot.offsetTop + slot.offsetHeight <= body.scrollTop;
+    const node = torahReaderPageNode(torahReaderPages[i], i);
+    body.replaceChild(node, slot);
+    torahReaderSlots[i] = node;
+    const height = node.offsetHeight;
+    const diff = height - torahReaderHeights[i];
+    torahReaderHeights[i] = height;
+    if (above && diff) body.scrollTop += diff;
 }
 
-// Charge les pages nécessaires autour de la position actuelle : en haut près du début, en bas près de la fin.
-const TORAH_READER_MARGIN = 1200;
-function torahReaderLoadAround() {
+// Remplace la page `i` par un espace de même hauteur : la mise en page autour ne bouge pas.
+function torahReaderUnrender(i) {
     const body = torahReaderBody();
-    while (body.scrollTop < TORAH_READER_MARGIN && torahReaderPrependPage()) { /* on remonte */ }
-    while (body.scrollHeight - body.scrollTop - body.clientHeight < TORAH_READER_MARGIN && torahReaderAppendPage()) { /* on descend */ }
+    const node = torahReaderSlots[i];
+    if (!node.classList.contains('tk-page')) return;
+    torahReaderHeights[i] = node.offsetHeight;
+    const slot = torahReaderPlaceholder(i);
+    body.replaceChild(slot, node);
+    torahReaderSlots[i] = slot;
+}
+
+// Garde autour de la page `centre` une fenêtre rendue, et libère le reste.
+function torahReaderUpdateWindow(centre) {
+    const lo = Math.max(0, centre - TORAH_READER_KEEP_BEFORE);
+    const hi = Math.min(torahReaderPages.length - 1, centre + TORAH_READER_KEEP_AFTER);
+    for (let i = 0; i < torahReaderSlots.length; i++) {
+        if (i < lo || i > hi) torahReaderUnrender(i);
+    }
+    for (let i = lo; i <= hi; i++) torahReaderRender(i);
+}
+
+// La page dont le haut est le plus bas sans dépasser le milieu de l'écran (recherche dichotomique).
+function torahReaderPageAtCentre() {
+    const body = torahReaderBody();
+    const middle = body.scrollTop + body.clientHeight / 2;
+    let lo = 0;
+    let hi = torahReaderSlots.length - 1;
+    while (lo < hi) {
+        const m = (lo + hi + 1) >> 1;
+        if (torahReaderSlots[m].offsetTop <= middle) lo = m; else hi = m - 1;
+    }
+    return lo;
+}
+
+// Un seul calcul par image : la page courante, la fenêtre, puis le titre.
+function torahReaderOnScroll() {
+    if (torahReaderFrame) return;
+    torahReaderFrame = requestAnimationFrame(() => {
+        torahReaderFrame = 0;
+        const centre = torahReaderPageAtCentre();
+        if (centre !== torahReaderCurrent) {
+            torahReaderCurrent = centre;
+            torahReaderUpdateWindow(centre);
+        }
+        torahReaderUpdateTitle();
+    });
 }
 
 // Étiquettes d'aliyot par bloc, calculées une fois par paracha (torahCore.aliyahLabels).
@@ -249,29 +298,20 @@ function torahReaderFragment(text, setuma, annotated) {
 
 // --- Titre : le nom de la paracha au centre de l'écran ----------------------------------------
 
-function torahReaderScheduleTitle() {
-    cancelAnimationFrame(torahReaderTitleFrame);
-    torahReaderTitleFrame = requestAnimationFrame(() => {
-        torahReaderLoadAround();
-        torahReaderUpdateTitle();
-    });
-}
-
-// La dernière ligne qui commence au-dessus du centre donne la paracha. Sans ligne trouvée, le titre ne change pas.
+// La dernière ligne de la page courante qui commence au-dessus du centre donne la paracha. Sans ligne trouvée, le titre ne change pas.
 function torahReaderUpdateTitle() {
-    if (!torahReaderRanges) return;
+    if (!torahReaderRanges || torahReaderCurrent < 0) return;
+    const page = torahReaderSlots[torahReaderCurrent];
+    if (!page || !page.classList.contains('tk-page')) return;
     const body = torahReaderBody();
     const rect = body.getBoundingClientRect();
     const centre = rect.top + rect.height / 2;
     let found = null;
-    outer: for (const page of body.querySelectorAll('.tk-page')) {
-        if (page.getBoundingClientRect().bottom < rect.top) continue;
-        for (const row of page.querySelectorAll('.tk-row')) {
-            if (row.getBoundingClientRect().top > centre) break outer;
-            found = Number(row.dataset.block);
-        }
+    for (const row of page.querySelectorAll('.tk-row')) {
+        if (row.getBoundingClientRect().top > centre) break;
+        found = Number(row.dataset.block);
     }
-    if (found === null) return;
+    if (found === null) found = Number(page.querySelector('.tk-row').dataset.block);
     const p = torahReaderData.parashot[torahReaderParashaOf(found)];
     toolEl('torah-reader-he').textContent = p.he;
 }
