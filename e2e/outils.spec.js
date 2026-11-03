@@ -26,14 +26,14 @@ async function ouvrir(page, texte) {
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(23);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(24);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
     await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(9);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(10);
     // L'ordre : les personnes, les lieux, les mesures, les offrandes (du concret), puis trois sections purement littéraires : les textes, le dictionnaire, la guématria (le dictionnaire avant la guématria, vers laquelle il renvoie).
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Textes de référence', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria']);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Textes de référence', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria']);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
@@ -1885,4 +1885,61 @@ test('chaîne de transmission, sur un téléphone : la carte occupe au moins les
     expect(await ratio()).toBeGreaterThan(0.45);
     await page.locator('#tr-info .tr-info-close').click();
     await expect(page.locator('#tr-info')).toBeHidden();
+});
+
+test('statuts et unions : le catalogue, puis le triangle père · mère · enfant, avec raisons et sources', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Statuts et unions');
+    expect(await visibleScreen(page)).toBe('screen-tool-statuts');
+    expect(await page.locator('#screen-tool-statuts').innerText()).not.toContain('tools.');
+    await expect(page.locator('#tool-statuts-tabs button')).toHaveText(['Catalogue', 'Le triangle']);
+
+    // Le catalogue : 18 fiches, en cinq familles ; les statuts hors calculateur le disent.
+    await expect(page.locator('#screen-tool-statuts .sta-card')).toHaveCount(18);
+    await expect(page.locator('#screen-tool-statuts .sta-group')).toHaveCount(5);
+    await expect(page.locator('#screen-tool-statuts .sta-card[data-status="ammoni"]')).toContainText('Sennachérib');
+    await expect(page.locator('#screen-tool-statuts .sta-card[data-status="ammoni"]')).toContainText('Pas dans le triangle');
+    await expect(page.locator('#screen-tool-statuts .sta-card[data-status="ammoni"] .sta-try-btn')).toHaveCount(0);
+
+    // « Essayer comme père » ouvre le triangle avec ce père déjà choisi.
+    await page.locator('#screen-tool-statuts .sta-card[data-status="cohen"] .sta-try-btn[data-role="father"]').click();
+    await expect(page.locator('#tool-statuts-tab-triangle')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#sta-father')).toHaveValue('cohen');
+    await expect(page.locator('#sta-verdict')).toContainText('Choisissez un père et une mère');
+
+    // Cohen + divorcée : interdit par la Torah, l'enfant est 'halal, avec la source.
+    await page.locator('#sta-mother').selectOption('gerushah');
+    await expect(page.locator('#sta-verdict')).toContainText('Union interdite par la Torah');
+    await expect(page.locator('#sta-verdict')).toContainText('ils prennent effet');
+    await expect(page.locator('#sta-child .sta-child-name')).toHaveText("'Halal / 'Halala");
+    await expect(page.locator('#sta-why')).toContainText('Issouré Biah 17:1');
+    await expect(page.locator('#sta-father')).toBeVisible();
+    await expect(page.locator('#sta-he-father')).toHaveText('כהן');
+
+    // Cohen + veuve : permis, l'enfant est cohen.
+    await page.locator('#sta-mother').selectOption('almanah');
+    await expect(page.locator('#sta-verdict')).toContainText('Union permise');
+    await expect(page.locator('#sta-child .sta-child-name')).toHaveText('Cohen / Bat cohen');
+
+    // Un non-Juif et une Juive : pas de kidouchin, l'enfant suit sa mère ; la note sur la zona.
+    await page.locator('#sta-father').selectOption('nochri');
+    await page.locator('#sta-mother').selectOption('israel');
+    await expect(page.locator('#sta-verdict')).toContainText('sans effet');
+    await expect(page.locator('#sta-child .sta-child-name')).toHaveText('Israël / Bat Israël');
+    await expect(page.locator('#sta-why .sta-notes')).toContainText('zona');
+
+    // Deux personnes hors du peuple juif : hors du champ, sans enfant.
+    await page.locator('#sta-mother').selectOption('nochri');
+    await expect(page.locator('#sta-verdict')).toContainText('Hors du champ');
+    await expect(page.locator('#sta-child .sta-child-name')).toHaveText('—');
+
+    // Effacer remet tout à zéro.
+    await page.locator('#sta-reset').click();
+    await expect(page.locator('#sta-father')).toHaveValue('');
+    await expect(page.locator('#sta-mother')).toHaveValue('');
+
+    // Pas de défilement horizontal sur un téléphone ; retour à l'Atelier.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+    await page.locator('#screen-tool-statuts .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
 });

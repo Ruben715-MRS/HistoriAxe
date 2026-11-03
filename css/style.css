@@ -15305,6 +15305,42 @@ body[data-view-profile="religieux"] .league-btn {
 .kor-species-card { align-items: flex-start; }
 .kor-step-card { gap: 8px; }
 .kor-step-title { font-size: 17px; color: var(--text-dark); }
+
+/* --- Statuts et unions (js/app/statuts.js) : le catalogue et le triangle père · mère · enfant. Réutilise les briques « kor- » (panneau, étiquettes, hébreu). --- */
+.sta-group { display: flex; flex-direction: column; gap: 10px; }
+.sta-group-title { margin: 6px 0 0; }
+.sta-card { gap: 8px; }
+.sta-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.sta-name { font-size: 15px; font-weight: 700; color: var(--text-dark); }
+.sta-tag-in { font-weight: 700; }
+.sta-skip { font-style: italic; }
+.sta-try { display: flex; flex-wrap: wrap; gap: 8px; }
+.sta-try-btn { min-height: 44px; padding: 6px 12px; font-size: 13px; }
+.sta-caveat { margin-top: 4px; }
+.sta-triangle { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+.sta-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sta-role { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sta-role-title { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-text); }
+.sta-select { width: 100%; min-width: 0; box-sizing: border-box; }
+.sta-he { min-height: 22px; font-size: 18px; line-height: 1.3; color: var(--text-dark); }
+.sta-middle { position: relative; display: flex; justify-content: center; align-items: center; min-height: 150px; padding: 6px 0; }
+.sta-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sta-lines line { stroke: var(--muted-text); stroke-width: 2; stroke-dasharray: 5 4; opacity: .55; }
+.sta-verdict { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: 78%; padding: 8px 14px; border: 2px solid var(--border-soft); border-radius: 14px; background: var(--surface); text-align: center; }
+.sta-verdict-icon { font-size: 20px; line-height: 1; }
+.sta-verdict-text { font-size: 15px; font-weight: 700; color: var(--text-dark); }
+.sta-verdict.is-permise { border-color: var(--progress-green); }
+.sta-verdict.is-permise .sta-verdict-text { color: var(--success-text); }
+.sta-verdict.is-lav, .sta-verdict.is-erva { border-color: var(--danger-red); }
+.sta-verdict.is-lav .sta-verdict-text, .sta-verdict.is-erva .sta-verdict-text { color: var(--danger-red-text); }
+.sta-verdict.is-rabbinique { border-color: var(--favorite-yellow); }
+.sta-child { align-items: center; text-align: center; gap: 4px; }
+.sta-child-name { margin: 0; font-size: 20px; font-weight: 800; color: var(--text-dark); }
+.sta-child-he { font-size: 22px; }
+.sta-why { display: flex; flex-direction: column; gap: 10px; }
+.sta-why-block { gap: 6px; }
+.sta-reasons { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45; color: var(--text-dark); }
+.sta-reason { display: flex; flex-direction: column; gap: 2px; }
 .kor-step-nav { display: flex; gap: 10px; }
 .kor-step-nav .btn:disabled { opacity: .45; }
 .kor-steps { list-style: decimal inside; }

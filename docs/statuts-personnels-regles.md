@@ -20,9 +20,9 @@ Généré à partir de `js/statutsCore.js` : ce tableau montre **exactement** ce
 | Veuve | ✅ Permise | valides | **Cohen / Bat cohen** | suit le père |  |
 | 'Halouça | ⚠️ Interdite (sages) | valides | **'Halal / 'Halala** | suit le côté diminué | Issouré Biah 17:7 |
 | Zona | ⛔ Interdite (Torah) | valides | **'Halal / 'Halala** | suit le côté diminué | Issouré Biah 17:1, 18:3, 19:11 |
-| Femme mariée à un autre | ⛔⛔ Interdite ('erva) | sans effet | **Mamzer / Mamzeret** | 'erva → mamzer | Issouré Biah 1:6 |
+| Femme mariée | ⛔⛔ Interdite ('erva) | sans effet | **Mamzer / Mamzeret** | 'erva → mamzer | Issouré Biah 1:6 |
 | Non-Juive | ⛔ Interdite (Torah) | sans effet | **Non-Juif / Non-Juive** | suit la mère | Issouré Biah 12:1 |
-| Shifha (esclave cananéenne) | ⛔ Interdite (Torah) | sans effet | **Esclave cananéen / Shifha (esclave cananéenne)** | suit la mère | Issouré Biah 18:1, 17:6 |
+| Shifha | ⛔ Interdite (Torah) | sans effet | **Esclave cananéen / Shifha** | suit la mère | Issouré Biah 18:1, 17:6 |
 
 ## Père : Lévi
 
@@ -38,9 +38,9 @@ Généré à partir de `js/statutsCore.js` : ce tableau montre **exactement** ce
 | Veuve | ✅ Permise | valides | **Lévi / Bat lévi** | suit le père |  |
 | 'Halouça | ✅ Permise | valides | **Lévi / Bat lévi** | suit le père |  |
 | Zona | ✅ Permise | valides | **Lévi / Bat lévi** | suit le père |  |
-| Femme mariée à un autre | ⛔⛔ Interdite ('erva) | sans effet | **Mamzer / Mamzeret** | 'erva → mamzer | Issouré Biah 1:6 |
+| Femme mariée | ⛔⛔ Interdite ('erva) | sans effet | **Mamzer / Mamzeret** | 'erva → mamzer | Issouré Biah 1:6 |
 | Non-Juive | ⛔ Interdite (Torah) | sans effet | **Non-Juif / Non-Juive** | suit la mère | Issouré Biah 12:1 |
-| Shifha (esclave cananéenne) | ⚠️ Interdite (sages) | sans effet | **Esclave cananéen / Shifha (esclave cananéenne)** | suit la mère | Issouré Biah 12:11 |
+| Shifha | ⚠️ Interdite (sages) | sans effet | **Esclave cananéen / Shifha** | suit la mère | Issouré Biah 12:11 |
 
 ## Père : Israël
 
@@ -56,9 +56,9 @@ Généré à partir de `js/statutsCore.js` : ce tableau montre **exactement** ce
 | Veuve | ✅ Permise | valides | **Israël / Bat Israël** | suit le père |  |
 | 'Halouça | ✅ Permise | valides | **Israël / Bat Israël** | suit le père |  |
 | Zona | ✅ Permise | valides | **Israël / Bat Israël** | suit le père |  |
-| Femme mariée à un autre | ⛔⛔ Interdite ('erva) | sans effet | **Mamzer / Mamzeret** | 'erva → mamzer | Issouré Biah 1:6 |
+| Femme mariée | ⛔⛔ Interdite ('erva) | sans effet | **Mamzer / Mamzeret** | 'erva → mamzer | Issouré Biah 1:6 |
 | Non-Juive | ⛔ Interdite (Torah) | sans effet | **Non-Juif / Non-Juive** | suit la mère | Issouré Biah 12:1 |
-| Shifha (esclave cananéenne) | ⚠️ Interdite (sages) | sans effet | **Esclave cananéen / Shifha (esclave cananéenne)** | suit la mère | Issouré Biah 12:11 |
+| Shifha | ⚠️ Interdite (sages) | sans effet | **Esclave cananéen / Shifha** | suit la mère | Issouré Biah 12:11 |
 
 ## Père : 'Halal
 
@@ -74,9 +74,9 @@ Généré à partir de `js/statutsCore.js` : ce tableau montre **exactement** ce
 | Veuve | ✅ Permise | valides | **'Halal / 'Halala** | suit le père |  |
 | 'Halouça | ✅ Permise | valides | **'Halal / 'Halala** | suit le père |  |
 | Zona | ✅ Permise | valides | **'Halal / 'Halala** | suit le père |  |
-| Femme mariée à un autre | ⛔⛔ Interdite ('erva) | sans effet | **Mamzer / Mamzeret** | 'erva → mamzer | Issouré Biah 1:6 |
+| Femme mariée | ⛔⛔ Interdite ('erva) | sans effet | **Mamzer / Mamzeret** | 'erva → mamzer | Issouré Biah 1:6 |
 | Non-Juive | ⛔ Interdite (Torah) | sans effet | **Non-Juif / Non-Juive** | suit la mère | Issouré Biah 12:1 |
-| Shifha (esclave cananéenne) | ⚠️ Interdite (sages) | sans effet | **Esclave cananéen / Shifha (esclave cananéenne)** | suit la mère | Issouré Biah 12:11 |
+| Shifha | ⚠️ Interdite (sages) | sans effet | **Esclave cananéen / Shifha** | suit la mère | Issouré Biah 12:11 |
 
 ## Père : Mamzer
 
@@ -92,9 +92,9 @@ Généré à partir de `js/statutsCore.js` : ce tableau montre **exactement** ce
 | Veuve | ⛔ Interdite (Torah) | valides | **Mamzer / Mamzeret** | suit le côté diminué | Issouré Biah 15:2, 15:7, 19:11 |
 | 'Halouça | ⛔ Interdite (Torah) | valides | **Mamzer / Mamzeret** | suit le côté diminué | Issouré Biah 15:2, 15:7, 19:11 |
 | Zona | ⛔ Interdite (Torah) | valides | **Mamzer / Mamzeret** | suit le côté diminué | Issouré Biah 15:2, 15:7, 19:11 |
-| Femme mariée à un autre | ⛔⛔ Interdite ('erva) | sans effet | **Mamzer / Mamzeret** | 'erva → mamzer | Issouré Biah 1:6 |
+| Femme mariée | ⛔⛔ Interdite ('erva) | sans effet | **Mamzer / Mamzeret** | 'erva → mamzer | Issouré Biah 1:6 |
 | Non-Juive | ⛔ Interdite (Torah) | sans effet | **Non-Juif / Non-Juive** | suit la mère | Issouré Biah 12:1 |
-| Shifha (esclave cananéenne) | ✅ Permise | sans effet | **Esclave cananéen / Shifha (esclave cananéenne)** | suit la mère | Issouré Biah 15:4 |
+| Shifha | ✅ Permise | sans effet | **Esclave cananéen / Shifha** | suit la mère | Issouré Biah 15:4 |
 
 ## Père : Guer
 
@@ -110,9 +110,9 @@ Généré à partir de `js/statutsCore.js` : ce tableau montre **exactement** ce
 | Veuve | ✅ Permise | valides | **Israël / Bat Israël** | suit le père |  |
 | 'Halouça | ✅ Permise | valides | **Israël / Bat Israël** | suit le père |  |
 | Zona | ✅ Permise | valides | **Israël / Bat Israël** | suit le père |  |
-| Femme mariée à un autre | ⛔⛔ Interdite ('erva) | sans effet | **Mamzer / Mamzeret** | 'erva → mamzer | Issouré Biah 1:6 |
+| Femme mariée | ⛔⛔ Interdite ('erva) | sans effet | **Mamzer / Mamzeret** | 'erva → mamzer | Issouré Biah 1:6 |
 | Non-Juive | ⛔ Interdite (Torah) | sans effet | **Non-Juif / Non-Juive** | suit la mère | Issouré Biah 12:1 |
-| Shifha (esclave cananéenne) | ⚠️ Interdite (sages) | sans effet | **Esclave cananéen / Shifha (esclave cananéenne)** | suit la mère | Issouré Biah 12:11 |
+| Shifha | ⚠️ Interdite (sages) | sans effet | **Esclave cananéen / Shifha** | suit la mère | Issouré Biah 12:11 |
 
 ## Père : Non-Juif
 
@@ -128,9 +128,9 @@ Généré à partir de `js/statutsCore.js` : ce tableau montre **exactement** ce
 | Veuve | ⛔ Interdite (Torah) | sans effet | **Israël / Bat Israël** | suit la mère | Issouré Biah 12:1 |
 | 'Halouça | ⛔ Interdite (Torah) | sans effet | **Israël / Bat Israël** | suit la mère | Issouré Biah 12:1 |
 | Zona | ⛔ Interdite (Torah) | sans effet | **Israël / Bat Israël** | suit la mère | Issouré Biah 12:1 |
-| Femme mariée à un autre | ⛔⛔ Interdite ('erva) | sans effet | **Israël / Bat Israël** | suit la mère | Issouré Biah 1:6 ; Issouré Biah 12:1 |
+| Femme mariée | ⛔⛔ Interdite ('erva) | sans effet | **Israël / Bat Israël** | suit la mère | Issouré Biah 1:6 ; Issouré Biah 12:1 |
 | Non-Juive | — hors champ | — | — | — | — |
-| Shifha (esclave cananéenne) | — hors champ | — | — | — | — |
+| Shifha | — hors champ | — | — | — | — |
 
 ## Notes affichées avec certains résultats
 
