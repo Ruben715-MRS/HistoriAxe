@@ -2391,10 +2391,9 @@
             <div class="gen-lang tr-scope" role="group" aria-label="Maîtres affichés" data-i18n-attr="aria-label:tools.transmission_scope_aria">
                 <button type="button" class="gen-lang-btn" id="tr-scope-avot" aria-pressed="false" onclick="trSetScope('avot')">Pirké Avot</button>
                 <button type="button" class="gen-lang-btn" id="tr-scope-tannaim" aria-pressed="false" onclick="trSetScope('tannaim')">Tannaïm</button>
-                <button type="button" class="gen-lang-btn" id="tr-scope-hassidout" aria-pressed="false" onclick="trSetScope('hassidout')">Hassidout</button>
                 <button type="button" class="gen-lang-btn" id="tr-scope-all" aria-pressed="true" onclick="trSetScope('all')">Avec les amoraïm</button>
             </div>
-            <p class="gen-legend tr-legend" id="tr-legend"><span class="gen-key tr-key is-sinai" data-i18n="tools.transmission_grp_sinai">Du Sinaï</span> <span class="gen-key tr-key is-zougot" data-i18n="tools.transmission_grp_zougot">Zougot</span> <span class="gen-key tr-key is-tannaim" data-i18n="tools.transmission_grp_tannaim">Tannaïm</span> <span class="gen-key tr-key is-amoraim_israel" data-i18n="tools.transmission_grp_amoraim_israel">Amoraïm d'Israël</span> <span class="gen-key tr-key is-amoraim_babylonie" data-i18n="tools.transmission_grp_amoraim_babylonie">Amoraïm de Babylonie</span> <span class="gen-key tr-key is-hassidout" data-i18n="tools.transmission_grp_hassidout">Hassidout</span></p>
+            <p class="gen-legend tr-legend" id="tr-legend"><span class="gen-key tr-key is-sinai" data-i18n="tools.transmission_grp_sinai">Du Sinaï</span> <span class="gen-key tr-key is-zougot" data-i18n="tools.transmission_grp_zougot">Zougot</span> <span class="gen-key tr-key is-tannaim" data-i18n="tools.transmission_grp_tannaim">Tannaïm</span> <span class="gen-key tr-key is-amoraim_israel" data-i18n="tools.transmission_grp_amoraim_israel">Amoraïm d'Israël</span> <span class="gen-key tr-key is-amoraim_babylonie" data-i18n="tools.transmission_grp_amoraim_babylonie">Amoraïm de Babylonie</span></p>
         </div>
         <section class="tr-help hidden" id="tr-help" role="region" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria">
             <button type="button" class="tr-help-close" onclick="trToggleHelp(false)" aria-label="Fermer" data-i18n-attr="aria-label:tools.transmission_help_close">×</button>
@@ -2429,6 +2428,62 @@
             <div class="gen-sizer" id="tr-sizer"><div class="gen-stage" id="tr-stage"></div></div>
         </div>
         <div class="tr-info hidden" id="tr-info" aria-live="polite"></div>
+    </div>
+
+    <div id="screen-tool-hassidout" class="list-screen gen-screen tr-screen hidden">
+        <button class="back-btn" onclick="toolBack('hassidout')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <div class="gen-tools">
+            <button type="button" class="gen-dir-btn tr-eye-btn" id="hd-eye-btn" aria-pressed="true" aria-label="Masquer les noms des groupes" title="Masquer les noms des groupes" onclick="trToggleLegend()"></button>
+            <button type="button" class="gen-dir-btn tr-help-btn" id="hd-help-btn" aria-expanded="false" aria-controls="hd-help" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria" onclick="trToggleHelp()">?</button>
+            <div class="gen-lang" role="group" aria-label="Langue des noms" data-i18n-attr="aria-label:tools.genealogy_lang_aria">
+                <button type="button" class="gen-lang-btn" id="hd-lang-fr" aria-pressed="true" lang="fr" onclick="trSetLang('fr')">A</button>
+                <button type="button" class="gen-lang-btn" id="hd-lang-he" aria-pressed="false" lang="he" onclick="trSetLang('he')">א</button>
+            </div>
+        </div>
+        <h2 class="header-title" data-i18n="tools.hassidout_title">Hassidout</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.hassidout_desc">Du Baal Chem Tov à nos jours : les maîtres, les dynasties et leurs successions.</p>
+        <div class="gen-bar tr-bar">
+            <div class="tr-row">
+                <input type="search" id="hd-search" class="tool-input" autocomplete="off" placeholder="Chercher un maître" aria-label="Chercher un maître" data-i18n-attr="placeholder:tools.transmission_search;aria-label:tools.transmission_search">
+                <button type="button" class="btn tr-mini-btn" onclick="trZoom(-1)" aria-label="Rétrécir" data-i18n-attr="aria-label:tools.genealogy_zoom_out">−</button>
+                <button type="button" class="btn tr-mini-btn" onclick="trZoom(1)" aria-label="Agrandir" data-i18n-attr="aria-label:tools.genealogy_zoom_in">+</button>
+            </div>
+            <ul class="gen-results" id="hd-results"></ul>
+            <p class="gen-legend tr-legend" id="hd-legend"><span class="gen-key tr-key is-hassidout" data-i18n="tools.transmission_grp_hassidout">Hassidout</span></p>
+        </div>
+        <section class="tr-help hidden" id="hd-help" role="region" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria">
+            <button type="button" class="tr-help-close" onclick="trToggleHelp(false)" aria-label="Fermer" data-i18n-attr="aria-label:tools.transmission_help_close">×</button>
+            <h3 data-i18n="tools.transmission_help_title">Comment lire la carte</h3>
+            <p class="tool-small" data-i18n="tools.transmission_help_position"></p>
+            <h4 data-i18n="tools.transmission_help_marks_title">Les petits signes sur les cartes</h4>
+            <ul class="tr-help-list">
+                <li><span class="tr-help-sample"><span class="tr-role is-nassi" aria-hidden="true">♛</span></span><span data-i18n="tools.transmission_help_nassi"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-role is-avbeitdin" aria-hidden="true">⚖</span></span><span data-i18n="tools.transmission_help_avbeitdin"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-sinai is-group" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_group"></span></li>
+            </ul>
+            <h4 data-i18n="tools.transmission_help_lines_title">Les lignes</h4>
+            <ul class="tr-help-list">
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line " d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_maitre"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-pere" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_pere"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-second" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_second"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-famille" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_famille"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-far" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_doubt"></span></li>
+                <li><svg class="tr-help-line" width="56" height="14" viewBox="0 0 56 14" aria-hidden="true"><path class="gen-line tr-line is-chain" d="M2 7 H54"/></svg><span data-i18n="tools.transmission_help_line_chain"></span></li>
+            </ul>
+            <p class="tool-small" data-i18n="tools.transmission_help_select"></p>
+            <h4 data-i18n="tools.transmission_help_groups_title">Les groupes de maîtres</h4>
+            <ul class="tr-help-list">
+                <li><span class="tr-help-sample"><span class="tr-help-card is-sinai" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_sinai"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-zougot" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_zougot"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-tannaim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_tannaim"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-amoraim_israel" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_amoraim_israel"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-amoraim_babylonie" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_amoraim_babylonie"></span></li>
+            </ul>
+        </section>
+        <div class="gen-view" id="hd-view" tabindex="0" role="region" aria-label="Hassidout" data-i18n-attr="aria-label:tools.hassidout_title">
+            <div class="gen-sizer" id="hd-sizer"><div class="gen-stage" id="hd-stage"></div></div>
+        </div>
+        <div class="tr-info hidden" id="hd-info" aria-live="polite"></div>
     </div>
 
     <div id="screen-tool-leaders" class="list-screen leaders-screen hidden">

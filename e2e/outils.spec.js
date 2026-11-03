@@ -563,7 +563,7 @@ test('chaîne de transmission (Pirké Avot) : de Moïse à Rabbi Yehouda HaNasi,
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chaîne de transmission' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-transmission');
     expect(await page.locator('#screen-tool-transmission').innerText()).not.toContain('tools.');
-    await expect(page.locator('#tr-stage .tr-card')).toHaveCount(await page.evaluate(() => TransmissionCore.SAGES.length));
+    await expect(page.locator('#tr-stage .tr-card')).toHaveCount(await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.hass).length));
     await expect(page.locator('#tr-stage .tr-card[data-id="moche"] .tr-name')).toHaveText('Moïse');
     // Rien n'est collé en bas de l'écran tant qu'aucun maître n'est choisi : la fiche est une feuille flottante.
     await expect(page.locator('#tr-info')).toBeHidden();
@@ -1862,21 +1862,33 @@ test('généalogie biblique, sur un téléphone : la barre de recherche est coll
     expect(gap).toBeLessThan(24);
 });
 
-test('hassidout : l’Atelier ouvre la seule hassidout (53 personnes), une fiche indique le courant, le conjoint et le statut', async ({ page }) => {
+test('hassidout : l’Atelier ouvre un écran à part (53 personnes), une fiche indique le courant, le conjoint et le statut', async ({ page }) => {
     await page.locator('#btn-tools').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Hassidout' }).click();
-    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
-    await expect(page.locator('#tr-scope-hassidout')).toHaveAttribute('aria-pressed', 'true');
+    expect(await visibleScreen(page)).toBe('screen-tool-hassidout');
     const n = await page.evaluate(() => TransmissionCore.SAGES.filter(p => p.hass).length);
-    await expect(page.locator('#tr-stage .tr-card')).toHaveCount(n);
     expect(n).toBe(53);
-    await page.locator('#tr-search').fill('Schneerson');
-    await page.locator('#tr-results .gen-result').first().click();
-    await expect(page.locator('#tr-info')).toContainText('Habad');
-    await expect(page.locator('#tr-info')).toContainText('Statut');
-    await page.locator('#tr-info .tr-info-close').click();
-    await page.locator('#screen-tool-transmission .back-btn').click();
+    await expect(page.locator('#hd-stage .tr-card')).toHaveCount(n);
+    await page.locator('#hd-search').fill('Schneerson');
+    await page.locator('#hd-results .gen-result').first().click();
+    await expect(page.locator('#hd-info')).toContainText('Habad');
+    await expect(page.locator('#hd-info')).toContainText('Statut');
+    await page.locator('#hd-info .tr-info-close').click();
+    await page.locator('#screen-tool-hassidout .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
+});
+
+test('hassidout : absente de la chaîne de transmission (Pirké Avot, Tannaïm, avec amoraïm) et des questions « Maîtres et élèves »', async ({ page }) => {
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Chaîne de transmission' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
+    await expect(page.locator('#tr-scope-hassidout')).toHaveCount(0);
+    await expect(page.locator('#tr-legend')).not.toContainText('Hassidout');
+    await page.locator('#tr-scope-all').click();
+    const cartes = await page.locator('#tr-stage .tr-card').count();
+    const hors = await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.hass).length);
+    expect(cartes).toBe(hors);
+    expect(await page.evaluate(() => TransmissionGameCore.sagesOf('all').some(p => p.hass))).toBe(false);
 });
 
 test('chaîne de transmission, sur un téléphone : la carte occupe au moins les trois quarts de la hauteur, noms des groupes masqués par défaut', async ({ page }) => {

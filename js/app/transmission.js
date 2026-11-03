@@ -13,17 +13,21 @@ const TR_ROW_GAP = 46;
 const TR_ZOOMS = [0.4, 0.55, 0.7, 0.85, 1, 1.25];
 let trLang = 'fr';
 let trZoomIdx = 3;
-let trBuilt = false;
 let trBoxes = {};
 let trSelected = '';
 let trScope = 'all';
+// La chaîne (Pirké Avot, Michna, amoraïm) et la Hassidout sont deux écrans séparés : chacun a ses identifiants (tr- ou hd-) et son domaine.
+let trDomain = 'sages';
+let trPrefix = 'tr-';
+const trBoundPrefixes = {};
+function trEl(name) { return document.getElementById(trPrefix + name); }
 let trLegend = null;   // noms des groupes affichés (œil ouvert) ; null : pas de choix, selon l'écran
 const TR_MAX_PER_LINE = 7;
 
 try {
     if (localStorage.getItem('transmissionLang') === 'he') trLang = 'he';
     const savedScope = localStorage.getItem('transmissionScope');
-    if (savedScope === 'avot' || savedScope === 'tannaim' || savedScope === 'hassidout') trScope = savedScope;
+    if (savedScope === 'avot' || savedScope === 'tannaim') trScope = savedScope;
     const savedLegend = localStorage.getItem('transmissionLegend');
     if (savedLegend === 'shown' || savedLegend === 'hidden') trLegend = savedLegend === 'shown';
 } catch (e) { /* stockage indisponible */ }
@@ -32,30 +36,44 @@ try {
 // montre aussi ceux de la Guémara (groupes `amoraim_israel` et `amoraim_babylonie`).
 function trIsAmora(p) { return p.grp.indexOf('amoraim') === 0; }
 function trShown(p) {
+    if (trDomain === 'hass') return !!p.hass;
+    if (p.hass) return false;
     if (trScope === 'all') return true;
-    if (trScope === 'hassidout') return !!p.hass;
-    if (trScope === 'tannaim') return !trIsAmora(p) && !p.hass;
+    if (trScope === 'tannaim') return !trIsAmora(p);
     return !p.more;
 }
 
-// Le bouton « Hassidout » (Atelier, ou picker « Généalogie » du profil Religieux) ouvre cet écran sur la seule hassidout, sans changer le réglage enregistré.
-let trPendingScope = null;
+// L'écran « Hassidout » (Atelier, ou picker « Généalogie » du profil Religieux) : un document à part, avec sa propre carte et sa propre légende.
 function toolHassidoutInit() {
-    trPendingScope = 'hassidout';
-    toolTransmissionInit();
+    trDomain = 'hass';
+    trPrefix = 'hd-';
+    trBindOnce();
+    trSelected = '';
+    trSetLang(trLang);
+    trApplyLangButtons();
+    trApplyLegend();
+    trToggleHelp(false);
+    trRender();
+    trRenderInfo();
+    trEl('view').scrollTo({ left: 0, top: 0 });
+}
+
+// Les écouteurs de l'écran courant, posés une seule fois par écran.
+function trBindOnce() {
+    if (trBoundPrefixes[trPrefix]) return;
+    trBoundPrefixes[trPrefix] = true;
+    trEl('search').addEventListener('input', trOnSearch);
+    enableMouseDragScroll(trEl('view'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') trToggleHelp(false); });
 }
 
 function trName(p) { return trLang === 'he' ? p.he : p.fr; }
 
 function toolTransmissionInit() {
-    if (trPendingScope) { trScope = trPendingScope; trPendingScope = null; }
-    else { try { const sv = localStorage.getItem('transmissionScope'); trScope = ['avot', 'tannaim', 'hassidout'].includes(sv) ? sv : 'all'; } catch (e) { trScope = 'all'; } }
-    if (!trBuilt) {
-        trBuilt = true;
-        document.getElementById('tr-search').addEventListener('input', trOnSearch);
-        enableMouseDragScroll(document.getElementById('tr-view'));
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') trToggleHelp(false); });
-    }
+    trDomain = 'sages';
+    trPrefix = 'tr-';
+    try { const sv = localStorage.getItem('transmissionScope'); trScope = ['avot', 'tannaim'].includes(sv) ? sv : 'all'; } catch (e) { trScope = 'all'; }
+    trBindOnce();
     trToggleHelp(false);
     trSelected = '';
     trApplyLangButtons();
@@ -67,9 +85,9 @@ function toolTransmissionInit() {
 }
 
 function trApplyLangButtons() {
-    document.getElementById('tr-lang-fr').setAttribute('aria-pressed', trLang === 'fr' ? 'true' : 'false');
-    document.getElementById('tr-lang-he').setAttribute('aria-pressed', trLang === 'he' ? 'true' : 'false');
-    document.getElementById('tr-view').setAttribute('lang', trLang);
+    trEl('lang-fr').setAttribute('aria-pressed', trLang === 'fr' ? 'true' : 'false');
+    trEl('lang-he').setAttribute('aria-pressed', trLang === 'he' ? 'true' : 'false');
+    trEl('view').setAttribute('lang', trLang);
 }
 
 function trSetLang(lang) {
@@ -90,8 +108,8 @@ function trLegendShown() {
 
 function trApplyLegend() {
     const shown = trLegendShown();
-    document.getElementById('tr-legend').classList.toggle('hidden', !shown);
-    const btn = document.getElementById('tr-eye-btn');
+    trEl('legend').classList.toggle('hidden', !shown);
+    const btn = trEl('eye-btn');
     const label = t(shown ? 'tools.transmission_legend_hide' : 'tools.transmission_legend_show');
     btn.setAttribute('aria-pressed', shown ? 'true' : 'false');
     btn.setAttribute('aria-label', label);
@@ -109,18 +127,17 @@ function trApplyScopeButtons() {
     const counts = {
         avot: TransmissionCore.SAGES.filter(p => !p.more).length,
         tannaim: TransmissionCore.SAGES.filter(p => !trIsAmora(p) && !p.hass).length,
-        hassidout: TransmissionCore.SAGES.filter(p => p.hass).length,
-        all: TransmissionCore.SAGES.length
+        all: TransmissionCore.SAGES.filter(p => !p.hass).length
     };
-    ['avot', 'tannaim', 'hassidout', 'all'].forEach(scope => {
-        const btn = document.getElementById('tr-scope-' + scope);
+    ['avot', 'tannaim', 'all'].forEach(scope => {
+        const btn = trEl('scope-' + scope);
         btn.textContent = t('tools.transmission_scope_' + scope, { n: counts[scope] });
         btn.setAttribute('aria-pressed', trScope === scope ? 'true' : 'false');
     });
 }
 
 function trSetScope(scope) {
-    trScope = ['avot', 'tannaim', 'hassidout'].includes(scope) ? scope : 'all';
+    trScope = ['avot', 'tannaim'].includes(scope) ? scope : 'all';
     try { localStorage.setItem('transmissionScope', trScope); } catch (e) { /* stockage indisponible */ }
     const sel = trSelected && TransmissionCore.byId(trSelected);
     if (sel && !trShown(sel)) trSelected = '';
@@ -179,8 +196,8 @@ function trRender() {
         trBoxes[id] = { left: n.left, top: n.top, w: TR_CARD_W, h: n.h };
     });
     const scale = TR_ZOOMS[trZoomIdx];
-    const sizer = document.getElementById('tr-sizer');
-    const stage = document.getElementById('tr-stage');
+    const sizer = trEl('sizer');
+    const stage = trEl('stage');
     sizer.style.width = Math.ceil(L.width * scale + 24) + 'px';
     sizer.style.height = Math.ceil(L.height * scale + 24) + 'px';
     stage.style.width = L.width + 'px';
@@ -228,7 +245,7 @@ function trRender() {
 function trScrollTo(id) {
     const b = trBoxes[id];
     if (!b) return;
-    const view = document.getElementById('tr-view');
+    const view = trEl('view');
     const scale = TR_ZOOMS[trZoomIdx];
     view.scrollTo({
         left: Math.max(0, (b.left + b.w / 2) * scale - view.clientWidth / 2),
@@ -257,9 +274,9 @@ function trZoom(delta) {
 }
 
 function trOnSearch() {
-    const box = document.getElementById('tr-results');
+    const box = trEl('results');
     while (box.firstChild) box.removeChild(box.firstChild);
-    TransmissionCore.search(document.getElementById('tr-search').value, 8).forEach(p => {
+    TransmissionCore.search(trEl('search').value, 8).forEach(p => {
         const li = document.createElement('li');
         const b = document.createElement('button');
         b.type = 'button';
@@ -272,9 +289,9 @@ function trOnSearch() {
 }
 
 function trGoTo(id) {
-    if (!trShown(TransmissionCore.byId(id))) { trScope = 'all'; trApplyScopeButtons(); }
+    if (trDomain === 'sages' && !trShown(TransmissionCore.byId(id))) { trScope = 'all'; trApplyScopeButtons(); }
     trSelected = id;
-    document.getElementById('tr-search').value = '';
+    trEl('search').value = '';
     trOnSearch();
     trRender();
     trRenderInfo();
@@ -303,11 +320,11 @@ function trRelationRow(label, edges, otherKey) {
 }
 
 function trRenderInfo() {
-    const box = document.getElementById('tr-info');
+    const box = trEl('info');
     while (box.firstChild) box.removeChild(box.firstChild);
     // La fiche est une feuille flottante : elle n'existe que pour un maître choisi, sans quoi la carte garde tout l'écran.
     box.classList.toggle('hidden', !trSelected);
-    document.getElementById('tr-view').classList.toggle('has-info', !!trSelected);
+    trEl('view').classList.toggle('has-info', !!trSelected);
     if (!trSelected) return;
     const p = TransmissionCore.byId(trSelected);
     const card = document.createElement('article');
@@ -396,9 +413,9 @@ function trRenderInfo() {
 
 // L'aide « ? » : ce que veulent dire les signes des cartes (♛ ⚖), les lignes et les groupes. `open` force l'état ; sans lui, elle bascule.
 function trToggleHelp(open) {
-    const box = document.getElementById('tr-help');
+    const box = trEl('help');
     const show = typeof open === 'boolean' ? open : box.classList.contains('hidden');
     box.classList.toggle('hidden', !show);
-    document.getElementById('tr-help-btn').setAttribute('aria-expanded', show ? 'true' : 'false');
+    trEl('help-btn').setAttribute('aria-expanded', show ? 'true' : 'false');
     if (show) box.scrollTop = 0;
 }
