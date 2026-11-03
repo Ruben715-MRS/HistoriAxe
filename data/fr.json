@@ -3,7 +3,7 @@
   "lang": "fr",
   "name": "Français (Intégral)",
   "totalThemes": 853,
-  "totalEvents": 25840,
+  "totalEvents": 25841,
   "categories": [
     {
       "nom": "Culture générale",
@@ -48844,6 +48844,14 @@
                   "titre": "Percival Everett, James",
                   "description": "Percival Everett reçoit le Pulitzer pour James, qui reprend Les Aventures de Huckleberry Finn du point de vue de l'esclave Jim, qui parle en secret un anglais soigné. Le roman a déjà reçu le National Book Award et vaut à son auteur une reconnaissance mondiale. Everett est aussi professeur d'université en Californie.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Percival_Everett"
+                },
+                {
+                  "id": "plit_63",
+                  "axe": "Prix Goncourt",
+                  "date": 2026,
+                  "titre": "Philippe Jaenada, Goncourt pour L'Inconnue du quai de Javel",
+                  "description": "Philippe Jaenada reçoit le prix Goncourt 2026 pour « L'Inconnue du quai de Javel », enquête sur le meurtre de Louise Cansot, modèle pour des artistes, retrouvée sur les quais de la Seine en 1949. L'affaire, classée faute de preuves, est reconstituée à partir des archives, de l'enfance de la victime à Tréguier et de son métier de modèle. Le jury salue un livre qui rend visible une femme oubliée.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Prix_Goncourt"
                 },
                 {
                   "id": "plit_62",
