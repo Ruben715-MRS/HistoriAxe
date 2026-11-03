@@ -12,7 +12,7 @@
 // 'install' recharge tout depuis le réseau. Un pack de langue ou un texte
 // d'UI modifié qui ne s'affiche pas malgré un déploiement réussi est
 // généralement le signe que l'un de ces deux numéros n'a pas été incrémenté.
-const CACHE_VERSION = '1.4.441';
+const CACHE_VERSION = '1.4.442';
 const APP_SHELL_CACHE = `historiaxe-shell-v${CACHE_VERSION}`;
 const DATA_CACHE = 'historiaxe-data-v1.0.192';
 
@@ -118,6 +118,7 @@ const APP_SHELL_FILES = [
     './js/daily.js',
     './js/weekly.js',
     './js/pack.js',
+    './js/torahCore.js',
     './js/i18n.js',
     './js/geoMap.js',
     './js/mindMap.js',
