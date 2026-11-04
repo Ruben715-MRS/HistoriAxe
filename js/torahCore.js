@@ -277,6 +277,17 @@
         return out;
     }
 
+    // Paraschiyot de la semaine. `calendar` : { sabbaths: { 'AAAA-MM-JJ': [indices de parashot.json] } }, un samedi par clé.
+    // Renvoie les indices du prochain samedi à partir de `date` (le jour même compte), ou null si le calendrier ne va pas jusque-là.
+    function parashaForDate(calendar, date) {
+        if (!calendar || !calendar.sabbaths) return null;
+        var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
+        var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+        var key = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        return calendar.sabbaths[key] || null;
+    }
+
     // Chargeur : `fetchFn(url)` doit renvoyer une réponse façon fetch. Renvoie une fonction `load()`
     // qui résout vers les blocs décodés ; le téléchargement n'a lieu qu'au premier appel.
     function createLoader(fetchFn, url) {
@@ -315,6 +326,7 @@
         blockLines: blockLines,
         chapterIndex: chapterIndex,
         verseBlockIndex: verseBlockIndex,
+        parashaForDate: parashaForDate,
         ketivText: ketivText,
         kriText: kriText,
         hebrewNumeral: hebrewNumeral,

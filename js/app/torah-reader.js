@@ -53,6 +53,7 @@ function toolTorahReaderInit() {
     if (!torahReaderScrollBound) {
         torahReaderBody().addEventListener('scroll', torahReaderOnScroll, { passive: true });
         window.addEventListener('resize', torahReaderScheduleFit);
+        ['touchstart', 'wheel', 'pointerdown'].forEach(type => torahReaderBody().addEventListener(type, torahReaderUserAction, { passive: true }));
         torahReaderBody().addEventListener('touchstart', torahReaderTouchStart, { passive: true });
         torahReaderBody().addEventListener('touchmove', torahReaderTouchMove, { passive: true });
         torahReaderBody().addEventListener('touchend', torahReaderTouchEnd, { passive: true });
@@ -75,6 +76,7 @@ function toolTorahReaderInit() {
         torahReaderRanges = TorahCore.parashaRanges(blocks, data.parashot.map(p => ({ book: p.book, c: p.c, v: p.v })));
         msg.textContent = '';
         torahReaderBuildList();
+        torahReaderLoadWeek();
         torahReaderFit();
         torahReaderOpenFirst();
     }).catch(() => {
@@ -83,8 +85,28 @@ function toolTorahReaderInit() {
     });
 }
 
+// Mémoire de lecture : le bloc au centre de l'écran, gardé sur l'appareil. Rien n'est enregistré avant la restauration.
+const TORAH_READER_POSITION_KEY = 'historiaxe_torah_reader_position';
+// La position n'est enregistrée qu'après une action de l'utilisateur (toucher, molette, clic) : les ajustements automatiques
+// (mise à l'échelle, rendu des pages voisines) ne modifient pas la mémoire.
+let torahReaderSaveEnabled = false;
+let torahReaderWeek = null;   // calendrier des paraschiyot (data/torah/calendar.json), s'il est installé
+function torahReaderSavedBlock() {
+    try {
+        const b = JSON.parse(localStorage.getItem(TORAH_READER_POSITION_KEY) || 'null');
+        return b && Number.isInteger(b.block) && b.block >= 0 && b.block < torahReaderBlocks.length ? b.block : null;
+    } catch (e) { return null; }
+}
+function torahReaderSavePosition(block) {
+    try { localStorage.setItem(TORAH_READER_POSITION_KEY, JSON.stringify({ block: block })); } catch (e) { /* stockage indisponible */ }
+}
+
+// À l'ouverture : on reprend là où on était ; sinon le début de la Torah.
 function torahReaderOpenFirst() {
-    if (torahReaderRanges && torahReaderBody().childElementCount === 0) torahReaderGo(0);
+    if (!torahReaderRanges || torahReaderBody().childElementCount !== 0) return;
+    const saved = torahReaderSavedBlock();
+    torahReaderGoBlock(saved !== null ? saved : torahReaderRanges[0].start);
+    torahReaderSaveEnabled = false;
 }
 
 // --- Annotations : avec voyelles (qere surligné) ou sans voyelles (ketiv) ----------------------
@@ -172,12 +194,16 @@ function torahReaderShrinkRow(td, block) {
 
 // Après un changement de police ou de largeur, on rend de nouveau les pages affichées.
 function torahReaderRefitRendered() {
+    const anchor = torahReaderBlockAtCentre();
     for (let i = 0; i < torahReaderSlots.length; i++) {
         if (torahReaderSlots[i] && torahReaderSlots[i].classList.contains('tk-page')) {
             torahReaderUnrender(i);
             torahReaderRender(i);
         }
     }
+    // Le texte a changé de taille : on revient sur la même ligne, sinon la position sauvegardée dériverait.
+    const row = anchor !== null ? torahReaderBody().querySelector('tr[data-block="' + anchor + '"]') : null;
+    if (row) row.scrollIntoView({ block: 'center' });
 }
 
 function torahReaderScheduleFit() {
@@ -233,9 +259,19 @@ function torahReaderShiftKey(event) {
 // Construit une entrée par page (espaces réservés à hauteur estimée), puis rend la fenêtre autour de la paracha `k`.
 // Seules quelques pages sont dans le DOM : les autres restent des espaces de même hauteur, ce qui garde le défilement stable.
 function torahReaderGo(k) {
+    torahReaderGoBlock(torahReaderRanges[k].start);
+    toolEl('torah-reader-he').textContent = torahReaderData.parashot[k].he;
+    torahReaderSavePosition(torahReaderRanges[k].start);
+    torahReaderSaveEnabled = true;
+}
+
+// Toute action de l'utilisateur sur le texte active la mémoire de lecture.
+function torahReaderUserAction() { torahReaderSaveEnabled = true; }
+
+// Commence au bloc `startBlock` (une ligne du rouleau) et centre cette ligne à l'écran.
+function torahReaderGoBlock(startBlock) {
     const body = torahReaderBody();
     toolClear(body);
-    const startBlock = torahReaderRanges[k].start;
     const page = torahReaderPageOf(startBlock);
     torahReaderHeights = torahReaderPages.map(() => 1400);
     torahReaderSlots = torahReaderPages.map((_, i) => torahReaderPlaceholder(i));
@@ -247,7 +283,9 @@ function torahReaderGo(k) {
     else body.scrollTop = 0;
     torahReaderCurrent = torahReaderPageAtCentre();
     torahReaderUpdateWindow(torahReaderCurrent);
-    toolEl('torah-reader-he').textContent = torahReaderData.parashot[k].he;
+    // Le rendu des pages voisines change leurs hauteurs : on recentre la ligne une seconde fois, pour rester exactement sur elle.
+    const again = body.querySelector('tr[data-block="' + startBlock + '"]');
+    if (again) again.scrollIntoView({ block: 'center' });
     torahReaderUpdateTitle();
 }
 
@@ -423,10 +461,11 @@ function torahReaderFragment(text, setuma, annotated) {
 // --- Titre : le nom de la paracha au centre de l'écran ----------------------------------------
 
 // La dernière ligne de la page courante qui commence au-dessus du centre donne la paracha. Sans ligne trouvée, le titre ne change pas.
-function torahReaderUpdateTitle() {
-    if (!torahReaderRanges || torahReaderCurrent < 0) return;
+// Le bloc (ligne) au centre de l'écran, ou null.
+function torahReaderBlockAtCentre() {
+    if (!torahReaderRanges || torahReaderCurrent < 0) return null;
     const page = torahReaderSlots[torahReaderCurrent];
-    if (!page || !page.classList.contains('tk-page')) return;
+    if (!page || !page.classList.contains('tk-page')) return null;
     const body = torahReaderBody();
     const rect = body.getBoundingClientRect();
     const centre = rect.top + rect.height / 2;
@@ -436,8 +475,15 @@ function torahReaderUpdateTitle() {
         found = Number(row.dataset.block);
     }
     if (found === null) found = Number(page.querySelector('.tk-row').dataset.block);
+    return found;
+}
+
+function torahReaderUpdateTitle() {
+    const found = torahReaderBlockAtCentre();
+    if (found === null) return;
     const p = torahReaderData.parashot[torahReaderParashaOf(found)];
     toolEl('torah-reader-he').textContent = p.he;
+    if (torahReaderSaveEnabled) torahReaderSavePosition(found);
 }
 
 // --- Menu des paraschiyot ----------------------------------------------------------------------
@@ -508,6 +554,30 @@ function torahReaderPickButton(p, k, withFr) {
     }
     btn.onclick = () => torahReaderPick(k);
     return btn;
+}
+
+// Calendrier des paraschiyot : data/torah/calendar.json. Sans ce fichier, le bouton de la semaine reste caché.
+function torahReaderLoadWeek() {
+    fetch('data/torah/calendar.json')
+        .then(res => (res.ok ? res.json() : null))
+        .catch(() => null)
+        .then(calendar => {
+            torahReaderWeek = calendar;
+            torahReaderShowWeek();
+        });
+}
+
+function torahReaderShowWeek() {
+    const btn = toolEl('torah-reader-week');
+    if (!btn || !torahReaderData) return;
+    const indices = TorahCore.parashaForDate(torahReaderWeek, new Date());
+    if (!indices || !indices.length) { btn.classList.add('hidden'); return; }
+    const names = indices.map(k => torahReaderData.parashot[k].he);
+    btn.textContent = names.join(' – ');
+    btn.title = indices.map(k => torahReaderData.parashot[k].fr).join(' – ');
+    btn.setAttribute('aria-label', 'Paracha de la semaine : ' + btn.title);
+    btn.onclick = () => torahReaderPick(indices[0]);
+    btn.classList.remove('hidden');
 }
 
 function torahReaderSearch(value) {

@@ -15703,4 +15703,7 @@ body[data-view-profile="religieux"] .league-btn {
 .torah-font-option[aria-checked="true"] { border-color: var(--tk-toggle-active); background: var(--tk-accent); }
 .torah-font-sample { font-size: 22px; line-height: 1.6; }
 .torah-font-name { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted-text); white-space: nowrap; }
+.torah-picker-searchrow { display: flex; align-items: center; gap: 8px; margin: 12px 0 16px; }
+.torah-picker-searchrow .torah-picker-search { flex: 1 1 auto; min-width: 0; width: auto; margin: 0; }
+.torah-week-btn { flex: none; max-width: 45%; min-height: 44px; padding: 0 12px; border: 1px solid var(--tk-heavy); border-radius: 12px; background: var(--surface); color: var(--text-dark); font-family: var(--torah-font); font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 

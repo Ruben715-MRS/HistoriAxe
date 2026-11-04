@@ -312,3 +312,12 @@ test('aliyahLabels : Bamidbar et Naso portent les étiquettes de la capture (מ�
     assert.deepEqual(naso[0], ['4:21,4:22', ['נשא']]);
     assert.ok(naso.some(([, l]) => l.includes('שני')));
 });
+
+test('parashaForDate : le prochain samedi, le jour même compte, puis null hors calendrier', () => {
+    const cal = { sabbaths: { '2026-11-07': [0], '2026-11-14': [1, 2] } };
+    assert.deepEqual(T.parashaForDate(cal, new Date(2026, 10, 4)), [0]);  // mercredi -> samedi 7
+    assert.deepEqual(T.parashaForDate(cal, new Date(2026, 10, 7)), [0]);  // samedi lui-même
+    assert.deepEqual(T.parashaForDate(cal, new Date(2026, 10, 8)), [1, 2]); // dimanche -> samedi 14
+    assert.equal(T.parashaForDate(cal, new Date(2026, 10, 15)), null);     // pas de samedi 21 dans le calendrier
+    assert.equal(T.parashaForDate(null, new Date(2026, 10, 4)), null);
+});
