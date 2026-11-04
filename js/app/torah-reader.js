@@ -9,6 +9,16 @@
 // textContent (les accolades du qere sont traduites en éléments, jamais en HTML).
 
 const TORAH_READER_ANNOTATIONS_KEY = 'historiaxe_torah_reader_annotations';
+const TORAH_READER_FONT_KEY = 'historiaxe_torah_reader_font';
+// Polices proposées. Aucune ne reproduit exactement l'écriture du Sefer Torah (la police de tikkun.io n'est pas
+// utilisée : sa licence interdit l'usage commercial). Chacune repose sur Noto Serif Hebrew pour les accents qu'elle ne contient pas.
+const TORAH_READER_FONTS = [
+    { id: 'noto-serif', label: 'Noto Serif', stack: "'HX Torah', serif" },
+    { id: 'frank', label: 'Frank Ruhl Libre', stack: "'HX Frank', 'HX Torah', serif" },
+    { id: 'david', label: 'David Libre', stack: "'HX David', 'HX Torah', serif" },
+    { id: 'miriam', label: 'Miriam Libre', stack: "'HX Miriam', 'HX Torah', serif" },
+    { id: 'noto-sans', label: 'Noto Sans', stack: "'HX Sans', 'HX Torah', sans-serif" }
+];
 let torahReaderBlocks = null;
 let torahReaderRanges = null;   // paraschiyot : [{ index, start, end }]
 let torahReaderData = null;     // { books, parashot } de data/torah/parashot.json
@@ -50,6 +60,7 @@ function toolTorahReaderInit() {
     torahReaderTogglePicker(false);
     torahReaderToggleHelp(false);
     torahReaderApplyAnnotations(torahReaderRemembered());
+    torahReaderSetFont(torahReaderFontId());
     const msg = toolEl('torah-reader-msg');
     msg.textContent = t('tools.torah_loading');
     toolEl('torah-reader-retry').classList.add('hidden');
@@ -89,6 +100,49 @@ function torahReaderApplyAnnotations(state) {
     const label = t(on ? 'tools.torah_reader_vowels_off' : 'tools.torah_reader_vowels_on');
     btn.setAttribute('aria-label', label);
     btn.title = label;
+}
+
+// Police choisie : mémorisée sur l'appareil ; appliquée à tout le lecteur par la variable --torah-font.
+function torahReaderFontId() {
+    try {
+        const id = localStorage.getItem(TORAH_READER_FONT_KEY);
+        return TORAH_READER_FONTS.some(f => f.id === id) ? id : 'noto-serif';
+    } catch (e) { return 'noto-serif'; }
+}
+
+function torahReaderSetFont(id) {
+    const font = TORAH_READER_FONTS.find(f => f.id === id) || TORAH_READER_FONTS[0];
+    toolEl('screen-torah-reader').style.setProperty('--torah-font', font.stack);
+    try { localStorage.setItem(TORAH_READER_FONT_KEY, font.id); } catch (e) { /* valable pour cette session */ }
+    torahReaderBuildFonts();
+}
+
+// Une option par police, avec un aperçu écrit dans sa propre police (accents compris).
+function torahReaderBuildFonts() {
+    const box = toolEl('torah-reader-fonts');
+    if (!box) return;
+    toolClear(box);
+    const current = torahReaderFontId();
+    TORAH_READER_FONTS.forEach(font => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'torah-font-option';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', font.id === current ? 'true' : 'false');
+        btn.style.fontFamily = font.stack;
+        const sample = document.createElement('span');
+        sample.className = 'torah-font-sample';
+        sample.lang = 'he';
+        sample.dir = 'rtl';
+        sample.textContent = 'בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים';
+        const name = document.createElement('small');
+        name.className = 'torah-font-name';
+        name.textContent = font.label;
+        btn.appendChild(sample);
+        btn.appendChild(name);
+        btn.onclick = () => torahReaderSetFont(font.id);
+        box.appendChild(btn);
+    });
 }
 
 function torahReaderToggleVowels() {

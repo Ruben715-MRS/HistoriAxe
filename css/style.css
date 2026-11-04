@@ -15699,3 +15699,9 @@ body[data-view-profile="religieux"] .league-btn {
 .torah-help-body ul { list-style-type: disc; }
 .torah-help-body ol { list-style-type: decimal; }
 .torah-help-body { padding-bottom: 40px; }
+.torah-font-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 4px; }
+.torah-font-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 14px; border: 1px solid var(--tk-heavy); border-radius: 12px; background: var(--tk-paper); color: var(--tk-ink); cursor: pointer; text-align: start; }
+.torah-font-option[aria-checked="true"] { border-color: var(--tk-toggle-active); background: var(--tk-accent); }
+.torah-font-sample { font-size: 22px; line-height: 1.6; }
+.torah-font-name { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted-text); white-space: nowrap; }
+
