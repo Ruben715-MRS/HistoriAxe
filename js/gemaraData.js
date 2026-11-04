@@ -20,9 +20,9 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed", "yevamot", "zeraim", "avodazara", "kodachim"];
+    var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed", "yevamot", "zeraim", "avodazara", "kodachim", "taharot"];
     var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed", "yevamot", "avodazara"];
-    var THEME_CATEGORIES = ["zeraim", "kodachim"];
+    var THEME_CATEGORIES = ["zeraim", "kodachim", "taharot"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
 
@@ -1290,7 +1290,69 @@
         ["שִׁלּוּחַ הַקֵּן", "chilloua haqén", "kodachim", ["renvoi de la mère (de l’oiseau)"], null, "hébreu", "On chasse la mère avant de prendre les petits (Deutéronome 22:6-7 ; Houlin, chapitre 12).", "", null, 3],
         ["אוֹתוֹ וְאֶת בְּנוֹ", "oto vét bno", "kodachim", ["elle et son petit"], null, "hébreu", "On n’égorge pas la bête et son petit le même jour (Lévitique 22:28 ; Houlin, chapitre 5).", "", null, 3],
         ["זְרוֹעַ לְחָיַיִם וְקֵיבָה", "zroa lehayayim veqéva", "kodachim", ["épaule, mâchoires et estomac"], null, "hébreu", "Les parts de chaque bête abattue qui reviennent au prêtre (Deutéronome 18:3 ; Houlin, chapitre 10).", "", null, 3],
-        ["רֵאשִׁית הַגֵּז", "réchit hagéz", "kodachim", ["première tonte"], null, "hébreu", "La première laine, qu’on donne au prêtre (Deutéronome 18:4 ; Houlin, chapitre 11).", "", null, 3]
+        ["רֵאשִׁית הַגֵּז", "réchit hagéz", "kodachim", ["première tonte"], null, "hébreu", "La première laine, qu’on donne au prêtre (Deutéronome 18:4 ; Houlin, chapitre 11).", "", null, 3],
+        ["טָהֳרוֹת", "tahorot", "taharot", ["Taharot (« puretés »)"], null, "hébreu", "Le sixième ordre de la Michna : la pureté et l’impureté rituelles. Son traité du même nom règle l’impureté des aliments. Le Talmud de Babylone ne commente que Nidda ; le reste n’existe que dans la Michna et la Tossefta.", "", null, 2],
+        ["כֵּלִים", "kélim", "taharot", ["Kélim (« ustensiles »)"], null, "hébreu", "Le plus long traité de la Michna : l’impureté des objets, selon leur matière et leur forme.", "", null, 2],
+        ["אֳהָלוֹת", "ohalot", "taharot", ["Ohalot (« tentes »)"], null, "hébreu", "L’impureté d’un mort, qui se transmet sous un même toit.", "", null, 2],
+        ["נְגָעִים", "négaïm", "taharot", ["Négaïm (« plaies »)"], null, "hébreu", "Les signes de la tsaraat sur la peau, les vêtements et les maisons (Lévitique 13-14).", "נגע", null, 2],
+        ["פָּרָה", "para", "taharot", ["Para (la vache rousse)"], null, "hébreu", "Le traité de la vache rousse et de l’eau qui purifie du contact d’un mort (Nombres 19).", "", null, 2],
+        ["מִקְוָאוֹת", "miqvaot", "taharot", ["Miqvaot (« bains rituels »)"], null, "hébreu", "Les bains rituels : leur eau, leur mesure, leur construction.", "", null, 2],
+        ["מַכְשִׁירִין", "makhchirin", "taharot", ["Makhchirin (« ce qui rend apte »)"], null, "hébreu", "Les liquides qui rendent une récolte capable de contracter l’impureté.", "", null, 3],
+        ["זָבִים", "zavim", "taharot", ["Zavim (« ceux qui ont un écoulement »)"], null, "hébreu", "L’impureté de l’homme ayant un écoulement et celle de ce qui le touche.", "", null, 3],
+        ["טְבוּל יוֹם", "tevoul yom", "taharot", ["celui qui s’est immergé dans la journée"], null, "hébreu", "Il est encore impur jusqu’au coucher du soleil, bien qu’il se soit immergé (Lévitique 22:6-7) ; c’est aussi le nom d’un traité.", "", null, 3],
+        ["יָדַיִם", "yadayim", "taharot", ["Yadayim (« les mains »)"], null, "hébreu", "Le lavage rituel des mains, et l’impureté que causent les livres saints.", "", null, 2],
+        ["עֻקְצִין", "oqtsin", "taharot", ["Oqtsin (« tiges des fruits »)"], null, "hébreu", "La façon dont la queue d’un fruit transmet l’impureté, ou la protège.", "עוקצין", null, 3],
+        ["טֻמְאָה", "toumaa", "taharot", ["impureté (rituelle)"], null, "hébreu", "Un état qui empêche d’entrer au Temple ou de manger des aliments saints ; il se transmet par contact, par porter, ou en étant sous le même toit.", "טומאה", null, 1],
+        ["טָהֳרָה", "tahara", "taharot", ["pureté (rituelle)"], null, "hébreu", "L’état de celui qui peut s’approcher des choses saintes.", "", null, 1],
+        ["אֲבִי אֲבוֹת הַטֻּמְאָה", "avi avot hatoumaa", "taharot", ["père des pères d’impureté (le cadavre)"], null, "hébreu", "Selon la Michna, l’impureté d’un mort est la plus forte des sources d’impureté (Kélim 1:4).", "", null, 3],
+        ["אָב הַטֻּמְאָה", "av hatoumaa", "taharot", ["père d’impureté (source principale)"], null, "hébreu", "Une source qui rend impur ce qu’elle touche : par exemple un reptile, une émission séminale, un mort (Kélim 1:1).", "", null, 3],
+        ["וְלַד הַטֻּמְאָה", "vélad hatoumaa", "taharot", ["descendant d’impureté"], null, "hébreu", "Ce qui est devenu impur par contact avec un père d’impureté.", "", null, 3],
+        ["רִאשׁוֹן לְטֻמְאָה", "rishon létoumaa", "taharot", ["premier degré d’impureté"], null, "hébreu", "Un objet qui a touché directement un père d’impureté.", "", null, 3],
+        ["שֵׁנִי לְטֻמְאָה", "chéni létoumaa", "taharot", ["second degré d’impureté"], null, "hébreu", "Un objet qui a touché ce qui était au premier degré.", "", null, 3],
+        ["טֻמְאַת מֵת", "toumat mét", "taharot", ["impureté du mort"], null, "hébreu", "Celui qui touche un mort est impur sept jours (Nombres 19:11-16).", "", null, 2],
+        ["טֻמְאַת אֹהֶל", "toumat ohél", "taharot", ["impureté de la tente (le toit commun)"], null, "hébreu", "Celui qui est sous le même toit qu’un mort devient impur (Nombres 19:14).", "", null, 3],
+        ["צָמִיד פָּתִיל", "tsamid patil", "taharot", ["couvercle scellé (qui préserve de l’impureté)"], null, "hébreu", "Un récipient clos d’un couvercle attaché échappe à l’impureté de la tente (Nombres 19:15).", "", null, 3],
+        ["שֶׁרֶץ", "chérets", "taharot", ["reptile", "petite bête rampante"], null, "hébreu", "Le contact d’un des huit reptiles de la Torah rend impur (Lévitique 11:29-31).", "", null, 2],
+        ["מַגָּע", "magga", "taharot", ["contact (qui transmet l’impureté)"], null, "hébreu", "Toucher une source d’impureté la transmet.", "", null, 3],
+        ["מַשָּׂא", "massa", "taharot", ["fait de porter (une source d’impureté)"], null, "hébreu", "Porter une source d’impureté suffit à devenir impur (Lévitique 11:25, 28).", "", null, 3],
+        ["זָב", "zav", "taharot", ["homme ayant un écoulement"], null, "hébreu", "Il est impur et rend impurs ce qu’il touche (Lévitique 15:2).", "", null, 2],
+        ["זָבָה", "zava", "taharot", ["femme ayant un écoulement (hors règles)"], null, "hébreu", "Une femme qui perd du sang en dehors de la période de ses règles (Lévitique 15:25).", "", null, 3],
+        ["מִשְׁכָּב", "michkav", "taharot", ["lit (qui devient impur)"], null, "hébreu", "Ce sur quoi le zav couche devient impur (Lévitique 15:4-5).", "", null, 3],
+        ["מוֹשָׁב", "mochav", "taharot", ["siège (qui devient impur)"], null, "hébreu", "Ce sur quoi le zav s’assied devient impur (Lévitique 15:6).", "", null, 3],
+        ["מִדְרָס", "midras", "taharot", ["ce qui est foulé (par le zav)"], null, "hébreu", "Un objet porteur ou foulé par un zav ; c’est la source d’impureté la plus forte parmi les objets.", "", null, 3],
+        ["בַּעַל קֶרִי", "baal qéri", "taharot", ["homme qui a eu une émission séminale"], null, "hébreu", "Il est impur jusqu’au soir et doit se laver (Lévitique 15:16-17).", "", null, 3],
+        ["נִדָּה", "nidda", "taharot", ["femme en période de règles"], null, "hébreu", "Elle est impure sept jours (Lévitique 15:19) et on ne s’approche pas d’elle (Lévitique 18:19). C’est le nom du seul traité de Taharot que le Talmud de Babylone commente : l’impureté de la femme en période de règles, de l’accouchée et de la perte de sang.", "", null, 2],
+        ["וֶסֶת", "vését", "taharot", ["cycle (de la femme)"], null, "hébreu", "L’habitude des jours où une femme a ses règles (Nidda, chapitre 1).", "", null, 3],
+        ["כֶּתֶם", "kétém", "taharot", ["tache (de sang suspecte)"], null, "hébreu", "Une tache sur un vêtement ou un drap dont on ignore l’origine (Nidda, chapitre 8).", "כתמים", null, 3],
+        ["שִׁבְעָה נְקִיִּים", "chivaa nekiyyim", "taharot", ["sept jours propres"], null, "hébreu", "La période sans écoulement qu’on compte avant l’immersion (Lévitique 15:13, 28).", "", null, 3],
+        ["טֻמְאַת יוֹלֶדֶת", "toumat yolédét", "taharot", ["impureté de l’accouchée"], null, "hébreu", "Sept jours après la naissance d’un garçon, quatorze après celle d’une fille, puis un temps de sang pur (Lévitique 12:2-5).", "", null, 3],
+        ["דְּמֵי טֹהַר", "dmé tohar", "taharot", ["sang de pureté"], null, "hébreu", "Les jours qui suivent, pendant lesquels elle reste sans pouvoir toucher aux choses saintes (Lévitique 12:4).", "", null, 3],
+        ["צָרַעַת", "tsaraat", "taharot", ["tsaraat (mal de peau de la Torah)"], null, "hébreu", "Une atteinte de la peau décrite en Lévitique 13. La Guémara y voit le châtiment de la médisance (Arakhin 15b).", "", null, 2],
+        ["מְצֹרָע", "mtsora", "taharot", ["celui qui souffre de tsaraat"], null, "hébreu", "Il est impur ; il vit hors du camp jusqu’à sa purification (Lévitique 13:45-46 ; 14).", "מצורע", null, 2],
+        ["בַּהֶרֶת", "baheret", "taharot", ["tache claire"], null, "hébreu", "Un des signes de la tsaraat (Lévitique 13:2).", "", null, 3],
+        ["אַרְבָּעָה מַרְאוֹת נְגָעִים", "arbaa marot négaïm", "taharot", ["les quatre aspects de la plaie"], null, "hébreu", "La Michna énumère quatre aspects de base, d’où dérivent huit blancs (Négaïm 1:1).", "", null, 3],
+        ["הֶסְגֵּר", "hesgér", "taharot", ["mise en quarantaine"], null, "hébreu", "Le prêtre enferme celui qui présente un signe douteux pendant sept jours (Lévitique 13:4).", "", null, 3],
+        ["נִגְעֵי בָתִּים", "nigé batim", "taharot", ["plaies des maisons"], null, "hébreu", "Des taches sur les murs d’une maison, que le prêtre examine (Lévitique 14:33-53).", "", null, 3],
+        ["כְּלִי חֶרֶס", "kli ḥérés", "taharot", ["ustensile de terre cuite"], null, "hébreu", "Il devient impur par ce qui tombe à l’intérieur, et on le brise (Lévitique 11:33).", "", null, 3],
+        ["אֲוִיר כְּלִי חֶרֶס", "avir kli ḥérés", "taharot", ["l’intérieur d’un récipient de terre"], null, "hébreu", "La Michna dit qu’un récipient de terre est atteint par l’impureté qui entre dans son intérieur vide, sans qu’on le touche (Kélim, chapitre 2).", "", null, 3],
+        ["כְּלִי עֵץ", "kli ets", "taharot", ["ustensile de bois"], null, "hébreu", "Un des objets qui contractent l’impureté (Lévitique 11:32).", "", null, 3],
+        ["כְּלֵי מַתָּכוֹת", "klé mattakhot", "taharot", ["ustensiles de métal"], null, "hébreu", "Les objets de métal qu’on purifie par le feu et par l’eau (Nombres 31:22-23).", "", null, 3],
+        ["הֶכְשֵׁר", "hékhchér", "taharot", ["ce qui rend apte (à devenir impur)"], null, "hébreu", "Des liquides sur une récolte la rendent capable de contracter l’impureté (Lévitique 11:37-38 ; Makhchirin).", "", null, 3],
+        ["שִׁבְעָה מַשְׁקִין", "chivaa machqin", "taharot", ["les sept liquides"], null, "hébreu", "La Michna cite la rosée, l’eau, le vin, l’huile, le sang, le lait et le miel (Makhchirin 6:4).", "", null, 3],
+        ["מִקְוֶה", "miqvé", "taharot", ["bain rituel"], null, "hébreu", "Un réservoir d’eau où l’on s’immerge pour se purifier (Lévitique 11:36).", "", null, 2],
+        ["אַרְבָּעִים סְאָה", "arbaim séa", "taharot", ["quarante séa (volume minimal du bain)"], null, "hébreu", "La Michna fixe à quarante séa l’eau d’un bain rituel (Miqvaot 7:1).", "", null, 3],
+        ["מַעְיָן", "maayan", "taharot", ["source"], null, "hébreu", "Une eau vive qui purifie (Lévitique 11:36).", "", null, 3],
+        ["הַזָּאָה", "hazaa", "taharot", ["aspersion"], null, "hébreu", "On asperge d’eau de la vache rousse celui qui s’est approché d’un mort (Nombres 19:18-19).", "", null, 3],
+        ["פָּרָה אֲדֻמָּה", "para adumma", "taharot", ["vache rousse"], null, "hébreu", "Ses cendres, mêlées à l’eau, purifient du contact d’un mort (Nombres 19).", "", null, 2],
+        ["מֵי חַטָּאת", "mé ḥattat", "taharot", ["eau de purification"], null, "hébreu", "L’eau mêlée aux cendres de la vache rousse (Nombres 19:9).", "", null, 3],
+        ["אֵזוֹב", "ézov", "taharot", ["hysope"], null, "hébreu", "La plante avec laquelle on asperge l’eau de purification (Nombres 19:18).", "", null, 3],
+        ["טָמֵא עַד הָעֶרֶב", "tamé ad haérév", "taharot", ["impur jusqu’au soir"], null, "hébreu", "La durée de l’impureté de beaucoup de contacts : on s’immerge, et il faut attendre la nuit (Lévitique 11:24).", "", null, 3],
+        ["מְחוּסַּר כִּפּוּרִים", "mḥoussar kippourim", "taharot", ["celui à qui manque le sacrifice d’expiation"], null, "hébreu", "Il s’est immergé, mais ne peut manger les choses saintes avant d’avoir offert son sacrifice (Lévitique 12:6-8).", "", null, 3],
+        ["סְפֵק טֻמְאָה", "spéq toumaa", "taharot", ["doute d’impureté"], null, "hébreu", "La Michna : dans un espace privé, le doute est impur ; dans un espace public, il est pur (Tohorot 6:1).", "", null, 3],
+        ["נְטִילַת יָדַיִם", "netilat yadayim", "taharot", ["lavage des mains"], null, "hébreu", "Verser de l’eau sur les mains avant de manger du pain (Yadayim, chapitre 1).", "", null, 2],
+        ["מְטַמֵּא אֶת הַיָּדַיִם", "mtammé et hayadayim", "taharot", ["rend impures les mains"], null, "hébreu", "Les livres saints rendent impures les mains qui les touchent (Yadayim 3:5).", "", null, 3],
+        ["טֻמְאַת כֹּהֲנִים", "toumat kohanim", "taharot", ["impureté des prêtres (le prêtre et les morts)"], null, "hébreu", "Le prêtre ne se rend pas impur pour un mort, sauf pour ses proches (Lévitique 21:1-3).", "", null, 3],
+        ["מֵת מִצְוָה", "mét mitsva", "taharot", ["mort sans personne pour l’enterrer"], null, "hébreu", "Même un prêtre ou un nazir s’en occupe (Nazir 7:1).", "", null, 2]
     ];
 
     var ABBREVIATIONS = [
