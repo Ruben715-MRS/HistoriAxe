@@ -64,37 +64,31 @@ function tanakhRender() {
     toolEl('tool-tanakh-source').textContent = t('tools.tanakh_source', { edition: book.edition });
 }
 
-// Les 24 livres, groupés par tradition. Un livre non généré est affiché mais désactivé.
+// Les 24 livres dans une liste déroulante, groupés par tradition (Torah, Nevi'im, Ketouvim). Un livre non généré est désactivé.
 function tanakhRenderBooks() {
     const box = toolEl('tool-tanakh-books');
     toolClear(box);
     if (!tanakhIndex) return;
+    const select = document.createElement('select');
+    select.id = 'tool-tanakh-book';
+    select.className = 'tool-input tanakh-book-select';
+    select.setAttribute('aria-label', t('tools.torah_book_label'));
+    select.onchange = () => tanakhPickBook(tanakhIndex.books.find(b => b.id === select.value));
     TANAKH_GROUPS.forEach(([group, labelKey]) => {
-        const block = document.createElement('div');
-        block.className = 'tanakh-group';
-        const title = document.createElement('h3');
-        title.className = 'tanakh-group-title';
-        title.textContent = t(labelKey);
-        block.appendChild(title);
-        const chips = document.createElement('div');
-        chips.className = 'tool-history-chips';
-        chips.setAttribute('role', 'group');
-        chips.setAttribute('aria-label', t(labelKey));
+        const og = document.createElement('optgroup');
+        og.label = t(labelKey);
         tanakhIndex.books.filter(b => b.group === group).forEach(entry => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'tool-history-chip';
-            btn.disabled = !entry.available;
-            btn.setAttribute('aria-pressed', entry.id === tanakhState.book ? 'true' : 'false');
-            btn.textContent = entry.fr;
-            btn.lang = 'fr';
-            btn.title = entry.available ? entry.he : t('tools.tanakh_unavailable');
-            btn.onclick = () => tanakhPickBook(entry);
-            chips.appendChild(btn);
+            const opt = document.createElement('option');
+            opt.value = entry.id;
+            opt.lang = 'fr';
+            opt.textContent = entry.fr;
+            opt.disabled = !entry.available;
+            opt.selected = entry.id === tanakhState.book;
+            og.appendChild(opt);
         });
-        block.appendChild(chips);
-        box.appendChild(block);
+        select.appendChild(og);
     });
+    box.appendChild(select);
 }
 
 // Une liste déroulante des chapitres ; un livre en parties affiche le nom de la partie devant le numéro.

@@ -15712,4 +15712,5 @@ body[data-view-profile="religieux"] .league-btn {
 .tanakh-num { font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; color: var(--muted-text); margin-inline-end: 4px; }
 .tanakh-group { margin: 6px 0 10px; }
 .tanakh-group-title { margin: 10px 0 6px; font-size: 15px; font-weight: 700; color: var(--muted-text); }
+.tanakh-book-select { width: 100%; margin: 10px 0 6px; }
 
