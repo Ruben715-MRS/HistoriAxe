@@ -8377,6 +8377,12 @@ input:not([type="range"]), label, select, summary, textarea {
     font-size: 28px;
 }
 
+/* Un bouton rond « déplié » (Défis, Hasard, Dictionnaires, Généalogie, Sainteté, Textes : il affiche ses sous-boutons) garde le fond bleu clair du survol,
+   pour qu'on voie sur lequel on a appuyé. Posé après la règle du thème sombre, qu'il doit battre à spécificité égale. */
+.quick-action[aria-expanded="true"] .quick-action-circle {
+    background: var(--surface-2);
+}
+
 .quick-action .quick-action-label {
     font-size: 13px;
     font-weight: 600;
