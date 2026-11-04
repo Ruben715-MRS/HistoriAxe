@@ -109,3 +109,7 @@ test('Tanakh : tous les livres s\'affichent verset par verset, la Torah comprise
     assert.doesNotMatch(src, /openTool\('torahReader'/);
     assert.doesNotMatch(src, /inRouleau/);
 });
+
+test('Tanakh : changer de chapitre ne fait pas défiler la page', () => {
+    assert.doesNotMatch(read('js/app/tanakh.js'), /scrollIntoView|scrollTo|scrollTop/);
+});

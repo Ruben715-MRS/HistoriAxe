@@ -168,6 +168,5 @@ function tanakhGoChapter(delta) {
     const next = tanakhState.chapter + delta;
     if (!book || next < 0 || next >= book.chapters.length) return;
     tanakhState.chapter = next;
-    tanakhRender();
-    toolEl('tool-tanakh-text').scrollIntoView({ block: 'start' });
+    tanakhRender();  // pas de défilement : l'écran reste à la même place
 }
