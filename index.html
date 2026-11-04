@@ -402,7 +402,8 @@
             <button type="button" class="round-length-btn" id="axes-select-none" data-i18n="axes.select_none">Tout désélectionner</button>
         </div>
         <div class="grid-cards" id="axes-container"></div>
-        <div style="margin-top: 30px; margin-bottom: 50px; display:flex; gap:15px; justify-content:center;">
+        <!-- Barre d'action toujours visible en bas de l'écran : on n'a plus à descendre jusqu'au bout de la liste pour lancer la partie. -->
+        <div class="axes-action-bar" id="axes-action-bar">
             <button class="btn" id="axes-continue-btn" onclick="confirmAxesSelection()"
                 data-i18n="axes.continue_btn">Continuer ›</button>
             <button class="btn btn-secondary" id="axes-minigames-btn" onclick="openMinigamesFromAxes()"

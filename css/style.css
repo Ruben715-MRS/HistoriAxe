@@ -15408,6 +15408,37 @@ body[data-view-profile="religieux"] .league-btn {
 /* « Mini-jeux » à droite de « Continuer » : le libellé ne se coupe pas au tiret sur téléphone. */
 #axes-minigames-btn { white-space: nowrap; }
 
+/* Barre d'action de l'écran des axes : « Continuer » et « Mini-jeux » restent en bas de l'écran.
+   Collante dans le défilement (et poussée en bas quand la liste est courte), elle ne dépend pas
+   d'un position: fixed qui se comporte mal sous les transitions d'écran. Le bas de l'écran n'a plus
+   de marge : la barre affleure le bord, et sa marge basse est celle de la zone de sécurité iOS. */
+#screen-axes { padding-bottom: 0; }
+#axes-container { margin-bottom: 16px; }
+.axes-action-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    align-self: stretch;
+    margin: auto -20px 0;
+    padding: 12px 20px calc(12px + var(--sab));
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-color);
+    box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.06);
+}
+/* Une seule ligne par bouton : la taille du libellé suit la largeur de l'écran (320 px à 16 px et plus). */
+.axes-action-bar .btn {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 12px 16px;
+    font-size: clamp(13px, 3.9vw, 16px);
+    white-space: nowrap;
+}
+#axes-continue-btn { flex: 0 1 auto; }
+
 /* === Guématria (js/app/gematria.js) : les lettres se lisent de droite à gauche, un groupe par mot, la valeur sous chaque lettre === */
 .gem-input { font-size: 20px; text-align: right; }
 .gem-reduce { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: var(--text-dark); cursor: pointer; }
