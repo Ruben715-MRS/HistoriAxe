@@ -10,7 +10,8 @@
 const TANAKH_GROUPS = [['torah', 'tools.tanakh_group_torah'], ['nevi', 'tools.tanakh_group_nevi'], ['ketouvim', 'tools.tanakh_group_ketouvim']];
 let tanakhIndex = null;   // data/tanakh/index.json
 const tanakhLoaded = {};  // id -> livre chargé
-let tanakhState = { book: null, chapter: 0, vowels: 'full' };  // chapter : index dans le livre (0 = premier)
+let tanakhState = { book: null, chapter: 0, vowels: 'full', show: 'both' };  // chapter : index dans le livre (0 = premier)
+// show : 'both' (hébreu et français), 'he' (hébreu seul), 'fr' (français seul)
 
 function toolTanakhInit() {
     if (tanakhIndex) { tanakhRender(); return; }
@@ -33,7 +34,7 @@ function tanakhOpen(id) {
     const msg = toolEl('tool-tanakh-msg');
     const show = (book) => {
         tanakhLoaded[id] = book;
-        tanakhState = { book: id, chapter: 0, vowels: tanakhState.vowels };
+        tanakhState = { book: id, chapter: 0, vowels: tanakhState.vowels, show: tanakhState.show };
         msg.textContent = '';
         tanakhRender();
     };
@@ -60,6 +61,7 @@ function tanakhRender() {
     if (!book) return;
     tanakhRenderChapters(book);
     tanakhRenderVowels();
+    tanakhRenderShow();
     tanakhRenderText(book);
     toolEl('tool-tanakh-source').textContent = t('tools.tanakh_source', { edition: book.edition });
 }
@@ -115,6 +117,21 @@ function tanakhPartOf(book, i) {
     return current;
 }
 
+// Hébreu et français, hébreu seul, ou français seul.
+function tanakhRenderShow() {
+    const box = toolEl('tool-tanakh-show');
+    toolClear(box);
+    [['both', 'tools.tanakh_show_both'], ['he', 'tools.tanakh_show_he'], ['fr', 'tools.tanakh_show_fr']].forEach(([mode, key]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-history-chip';
+        btn.setAttribute('aria-pressed', mode === tanakhState.show ? 'true' : 'false');
+        btn.textContent = t(key);
+        btn.onclick = () => { tanakhState.show = mode; tanakhRender(); };
+        box.appendChild(btn);
+    });
+}
+
 function tanakhRenderVowels() {
     const box = toolEl('tool-tanakh-vowels');
     toolClear(box);
@@ -129,26 +146,47 @@ function tanakhRenderVowels() {
     });
 }
 
-// Un verset par paragraphe, numéroté dans son chapitre. Le qere est lu ; « sans voyelles » garde les consonnes du ketiv.
+// Un verset par bloc, numéroté dans son chapitre : l'hébreu (voyelles ou consonnes) et, dessous, la traduction française.
+// Le qere est lu ; « sans voyelles » garde les consonnes du ketiv. `show` choisit ce qui s'affiche.
 function tanakhRenderText(book) {
     const box = toolEl('tool-tanakh-text');
     toolClear(box);
     const verses = book.chapters[tanakhState.chapter];
     if (!verses) return;
+    const frChapter = book.french ? book.french[tanakhState.chapter] : null;
+    const showHe = tanakhState.show !== 'fr' || !frChapter;
+    const showFr = tanakhState.show !== 'he' && !!frChapter;
     verses.forEach((verse, i) => {
-        const p = document.createElement('p');
-        p.className = 'tanakh-verse';
-        p.lang = 'he';
-        p.dir = 'rtl';
-        const num = document.createElement('span');
-        num.className = 'tanakh-num';
-        num.textContent = TorahCore.hebrewNumeral(i + 1);
-        p.appendChild(num);
-        const text = tanakhState.vowels === 'full'
-            ? TorahCore.ketivText(verse).replace(/[{}]/g, '')
-            : TorahCore.kriText(verse);
-        p.appendChild(document.createTextNode(' ' + text));
-        box.appendChild(p);
+        const block = document.createElement('div');
+        block.className = 'tanakh-block';
+        if (showHe) {
+            const p = document.createElement('p');
+            p.className = 'tanakh-verse';
+            p.lang = 'he';
+            p.dir = 'rtl';
+            const num = document.createElement('span');
+            num.className = 'tanakh-num';
+            num.textContent = TorahCore.hebrewNumeral(i + 1);
+            p.appendChild(num);
+            const text = tanakhState.vowels === 'full'
+                ? TorahCore.ketivText(verse).replace(/[{}]/g, '')
+                : TorahCore.kriText(verse);
+            p.appendChild(document.createTextNode(' ' + text));
+            block.appendChild(p);
+        }
+        if (showFr) {
+            const f = document.createElement('p');
+            f.className = 'tanakh-fr';
+            f.lang = 'fr';
+            f.dir = 'ltr';
+            const num = document.createElement('span');
+            num.className = 'tanakh-num';
+            num.textContent = String(i + 1);
+            f.appendChild(num);
+            f.appendChild(document.createTextNode(' ' + frChapter[i]));
+            block.appendChild(f);
+        }
+        box.appendChild(block);
     });
 }
 

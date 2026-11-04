@@ -113,3 +113,17 @@ test('Tanakh : tous les livres s\'affichent verset par verset, la Torah comprise
 test('Tanakh : changer de chapitre ne fait pas défiler la page', () => {
     assert.doesNotMatch(read('js/app/tanakh.js'), /scrollIntoView|scrollTo|scrollTop/);
 });
+
+test('Tanakh : traduction française verset par verset pour les 24 livres, domaine public, sans balises', () => {
+    const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh/index.json'), 'utf8'));
+    for (const b of idx.books) {
+        const d = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', b.id + '.json'), 'utf8'));
+        assert.equal(d.license, 'Public Domain', b.id);
+        assert.equal(d.french.length, d.chapters.length, b.id);
+        d.french.forEach((c, i) => assert.equal(c.length, d.chapters[i].length, b.id + ' ch ' + (i + 1)));
+        assert.ok(!d.french.flat().some((v) => /<[^>]+>/.test(v)), b.id + ' : balise HTML');
+    }
+    const src = read('js/app/tanakh.js');
+    assert.doesNotMatch(src, /innerHTML/);
+    for (const k of ['tanakh_show_label', 'tanakh_show_both', 'tanakh_show_he', 'tanakh_show_fr']) assert.ok(k in ui, k);
+});

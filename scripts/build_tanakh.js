@@ -19,6 +19,8 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'data', 'tanakh');
 const EDITION = "Tanach with Ta'amei Hamikra";
+// Traduction française : Bible du Rabbinat 1899 (domaine public), récupérée verset par verset, comme l'hébreu.
+const FR_EDITION = 'Bible du Rabbinat 1899 [fr]';
 const BUILT = ['ruth']; // livres générés par défaut
 
 // Les 24 livres. `refs` : les parties dans l'API de Sefaria ; `names` : nom hébreu et français de chaque partie.
@@ -72,18 +74,36 @@ async function fetchPart(ref) {
     return { license: he.license, text: he.text };
 }
 
+// Traduction française d'une partie : même nombre de chapitres et de versets que l'hébreu, licence domaine public.
+async function fetchFrench(ref) {
+    const url = `https://www.sefaria.org/api/texts/${encodeURIComponent(ref)}?context=0&commentary=0&pad=0&wrapLinks=0&ven=${encodeURIComponent(FR_EDITION)}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Sefaria : HTTP ${res.status} pour la traduction de ${ref}`);
+    const data = await res.json();
+    if (data.versionTitle !== FR_EDITION) throw new Error(`${ref} : traduction inattendue (${data.versionTitle})`);
+    if (data.license !== 'Public Domain') throw new Error(`${ref} : licence de la traduction ${data.license}, attendue : Public Domain`);
+    // Les balises HTML éventuelles sont retirées : le texte doit être du simple texte.
+    return data.text.map((chapter) => chapter.map((v) => v.replace(/<[^>]+>/g, '').trim()));
+}
+
 // Ketiv et qere : « mot écrit [lecture] » devient « mot écrit#[lecture] », la convention de tikkun.io (voir js/torahCore.js).
 const normaliseKetivQere = (verse) => verse.replace(/(\S+) \[([^\]]*)\]/g, '$1#[$2]');
 
 async function buildBook(book) {
     const chapters = [];
+    const french = [];
     const parts = [];
     for (let i = 0; i < book.refs.length; i++) {
         const { text } = await fetchPart(book.refs[i]);
+        const frText = await fetchFrench(book.refs[i]);
+        if (JSON.stringify(frText.map((c) => c.length)) !== JSON.stringify(text.map((c) => c.length))) {
+            throw new Error(`${book.refs[i]} : la traduction n'a pas les mêmes versets que l'hébreu`);
+        }
         const first = chapters.length;
         const names = book.names && book.names[i];
         parts.push({ he: names ? names[0] : book.he, fr: names ? names[1] : book.fr, first });
         text.forEach((chapter) => chapters.push(chapter.map(normaliseKetivQere)));
+        frText.forEach((chapter) => french.push(chapter));
     }
     if (book.expect) {
         const counts = chapters.map((c) => c.length);
@@ -99,9 +119,11 @@ async function buildBook(book) {
         fr: book.fr,
         edition: EDITION,
         license: 'Public Domain',
-        source: 'Sefaria (texte de tanach.us, domaine public)',
+        source: 'Sefaria : texte hébreu de tanach.us, traduction Bible du Rabbinat 1899 (domaine public)',
+        french_edition: FR_EDITION,
         parts: parts.length > 1 ? parts : undefined,
         chapters,
+        french,
     };
 }
 
