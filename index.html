@@ -2644,10 +2644,10 @@
         <h2 class="header-title" data-i18n="tools.tanakh_title">Tanakh : les livres</h2>
         <p class="modes-header-subtitle" data-i18n="tools.tanakh_intro"></p>
         <div class="tool-panel">
-            <div class="tool-history-chips" id="tool-tanakh-books" role="group" aria-label="Livre" data-i18n-attr="aria-label:tools.torah_book_label"></div>
-            <div class="tool-history-chips" id="tool-tanakh-chapters" role="group" aria-label="Chapitre"></div>
+            <div id="tool-tanakh-books" aria-label="Livres" data-i18n-attr="aria-label:tools.torah_book_label"></div>
             <div class="torah-nav">
                 <button type="button" class="tool-history-chip" id="tool-tanakh-prev" onclick="tanakhGoChapter(-1)" aria-label="Chapitre précédent" data-i18n-attr="aria-label:tools.torah_prev">‹</button>
+                <select id="tool-tanakh-chapter" class="tool-input torah-chapter" aria-label="Chapitre" data-i18n-attr="aria-label:tools.torah_chapter_label" onchange="tanakhSelectChapter(this.value)"></select>
                 <button type="button" class="tool-history-chip" id="tool-tanakh-next" onclick="tanakhGoChapter(1)" aria-label="Chapitre suivant" data-i18n-attr="aria-label:tools.torah_next">›</button>
             </div>
             <div class="tool-history-chips" id="tool-tanakh-vowels" role="group" aria-label="Affichage du texte" data-i18n-attr="aria-label:tools.torah_vowels_label"></div>

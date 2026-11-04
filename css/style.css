@@ -15710,4 +15710,6 @@ body[data-view-profile="religieux"] .league-btn {
 .tanakh-text { margin: 16px 0 8px; font-family: var(--torah-font); direction: rtl; text-align: justify; color: var(--text-dark); }
 .tanakh-verse { margin: 0 0 14px; font-size: 22px; line-height: 1.9; }
 .tanakh-num { font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; color: var(--muted-text); margin-inline-end: 4px; }
+.tanakh-group { margin: 6px 0 10px; }
+.tanakh-group-title { margin: 10px 0 6px; font-size: 15px; font-weight: 700; color: var(--muted-text); }
 

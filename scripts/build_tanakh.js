@@ -1,13 +1,17 @@
-// Construit data/tanakh/<livre>.json et data/tanakh/index.json : le texte hébreu de livres de la Bible (voyelles et accents),
-// depuis l'API de Sefaria. Usage : npm run build:tanakh
+// Construit data/tanakh/<livre>.json et data/tanakh/index.json : le texte hébreu des 24 livres du Tanakh (voyelles et accents),
+// depuis l'API de Sefaria. Usage :
 //
-// Édition : « Tanach with Ta'amei Hamikra » (tanach.us), domaine public, telle que Sefaria la distribue. Les fichiers
-// produits sont COMMITÉS : l'application les lit sans réseau vers Sefaria.
+//   npm run build:tanakh                    génère les livres listés dans BUILT (ici : Ruth)
+//   npm run build:tanakh -- --only ruth,esther   génère seulement ces livres
 //
-// Vérifications à chaque génération : le nombre de chapitres et de versets de chaque livre doit correspondre au décompte
-// attendu (ci-dessous). Un écart arrête la génération.
+// Édition : « Tanach with Ta'amei Hamikra » (tanach.us), domaine public. Chaque partie est vérifiée : son édition et sa
+// licence doivent être celles-là, sinon la génération s'arrête. Les fichiers produits sont COMMITÉS : l'application les lit
+// sans réseau vers Sefaria.
 //
-// Pour ajouter un livre : une entrée dans BOOKS, avec son nombre de versets par chapitre.
+// Les livres en plusieurs parties (Samuel, Rois, les douze petits prophètes, Esdras-Néhémie, Chroniques) sont concaténés :
+// `parts` indique, pour chaque partie, le premier chapitre (index) qui lui appartient.
+//
+// index.json liste les 24 livres, rangés selon la tradition (Torah, Nevi'im, Ketouvim), avec `available` : vrai si le texte est généré.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -15,50 +19,111 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'data', 'tanakh');
 const EDITION = "Tanach with Ta'amei Hamikra";
+const BUILT = ['ruth']; // livres générés par défaut
 
+// Les 24 livres. `refs` : les parties dans l'API de Sefaria ; `names` : nom hébreu et français de chaque partie.
 const BOOKS = [
-    { id: 'ruth', ref: 'Ruth', he: 'רות', fr: 'Ruth', verses: [22, 23, 18, 22] },
+    // Torah (les cinq livres sont dans le rouleau, data/torah/torah.json)
+    { id: 'genesis', group: 'torah', he: 'בראשית', fr: 'Genèse', refs: ['Genesis'] },
+    { id: 'exode', group: 'torah', he: 'שמות', fr: 'Exode', refs: ['Exodus'] },
+    { id: 'levitique', group: 'torah', he: 'ויקרא', fr: 'Lévitique', refs: ['Leviticus'] },
+    { id: 'nombres', group: 'torah', he: 'במדבר', fr: 'Nombres', refs: ['Numbers'] },
+    { id: 'deuteronome', group: 'torah', he: 'דברים', fr: 'Deutéronome', refs: ['Deuteronomy'] },
+    // Nevi'im
+    { id: 'josue', group: 'nevi', he: 'יהושע', fr: 'Josué', refs: ['Joshua'] },
+    { id: 'juges', group: 'nevi', he: 'שופטים', fr: 'Juges', refs: ['Judges'] },
+    { id: 'samuel', group: 'nevi', he: 'שמואל', fr: 'Samuel', refs: ['I Samuel', 'II Samuel'], names: [['שמואל א', 'I Samuel'], ['שמואל ב', 'II Samuel']] },
+    { id: 'rois', group: 'nevi', he: 'מלכים', fr: 'Rois', refs: ['I Kings', 'II Kings'], names: [['מלכים א', 'I Rois'], ['מלכים ב', 'II Rois']] },
+    { id: 'isaie', group: 'nevi', he: 'ישעיהו', fr: 'Isaïe', refs: ['Isaiah'] },
+    { id: 'jeremie', group: 'nevi', he: 'ירמיהו', fr: 'Jérémie', refs: ['Jeremiah'] },
+    { id: 'ezechiel', group: 'nevi', he: 'יחזקאל', fr: 'Ézéchiel', refs: ['Ezekiel'] },
+    {
+        id: 'douze', group: 'nevi', he: 'תרי עשר', fr: 'Les douze petits prophètes',
+        refs: ['Hosea', 'Joel', 'Amos', 'Obadiah', 'Jonah', 'Micah', 'Nahum', 'Habakkuk', 'Zephaniah', 'Haggai', 'Zechariah', 'Malachi'],
+        names: [['הושע', 'Osée'], ['יואל', 'Joël'], ['עמוס', 'Amos'], ['עובדיה', 'Abdias'], ['יונה', 'Jonas'], ['מיכה', 'Michée'], ['נחום', 'Nahum'], ['חבקוק', 'Habacuc'], ['צפניה', 'Sophonie'], ['חגי', 'Aggée'], ['זכריה', 'Zacharie'], ['מלאכי', 'Malachie']],
+    },
+    // Ketouvim
+    { id: 'psaumes', group: 'ketouvim', he: 'תהלים', fr: 'Psaumes', refs: ['Psalms'] },
+    { id: 'proverbes', group: 'ketouvim', he: 'משלי', fr: 'Proverbes', refs: ['Proverbs'] },
+    { id: 'job', group: 'ketouvim', he: 'איוב', fr: 'Job', refs: ['Job'] },
+    { id: 'cantique', group: 'ketouvim', he: 'שיר השירים', fr: 'Cantique des cantiques', refs: ['Song of Songs'] },
+    { id: 'ruth', group: 'ketouvim', he: 'רות', fr: 'Ruth', refs: ['Ruth'], expect: [[22, 23, 18, 22]] },
+    { id: 'lamentations', group: 'ketouvim', he: 'איכה', fr: 'Lamentations', refs: ['Lamentations'] },
+    { id: 'qohelet', group: 'ketouvim', he: 'קהלת', fr: 'Qohélet', refs: ['Ecclesiastes'] },
+    { id: 'esther', group: 'ketouvim', he: 'אסתר', fr: 'Esther', refs: ['Esther'] },
+    { id: 'daniel', group: 'ketouvim', he: 'דניאל', fr: 'Daniel', refs: ['Daniel'] },
+    { id: 'esdras', group: 'ketouvim', he: 'עזרא ונחמיה', fr: 'Esdras et Néhémie', refs: ['Ezra', 'Nehemiah'], names: [['עזרא', 'Esdras'], ['נחמיה', 'Néhémie']] },
+    { id: 'chroniques', group: 'ketouvim', he: 'דברי הימים', fr: 'Chroniques', refs: ['I Chronicles', 'II Chronicles'], names: [['דברי הימים א', 'I Chroniques'], ['דברי הימים ב', 'II Chroniques']] },
 ];
 
-async function fetchBook(book) {
+async function fetchPart(ref) {
     const version = encodeURIComponent(`hebrew|${EDITION}`);
-    const url = `https://www.sefaria.org/api/v3/texts/${book.ref}.1-${book.verses.length}?version=${version}&context=0&commentary=0&pad=0&wrapLinks=0`;
+    const url = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(ref)}?version=${version}&context=0&commentary=0&pad=0&wrapLinks=0`;
     const res = await fetch(url);
-    if (!res.ok) throw new Error(`Sefaria : HTTP ${res.status} pour ${book.ref}`);
+    if (!res.ok) throw new Error(`Sefaria : HTTP ${res.status} pour ${ref}`);
     const data = await res.json();
-    const version0 = (data.versions || []).find((v) => v.language === 'he');
-    if (!version0 || version0.versionTitle !== EDITION) {
-        throw new Error(`${book.ref} : édition hébraïque inattendue (${version0 && version0.versionTitle})`);
+    const he = (data.versions || []).find((v) => v.language === 'he');
+    if (!he || he.versionTitle !== EDITION) {
+        throw new Error(`${ref} : édition hébraïque inattendue (${he && he.versionTitle})`);
     }
-    return { license: version0.license, text: version0.text };
+    if (he.license !== 'Public Domain') {
+        throw new Error(`${ref} : licence ${he.license}, attendue : Public Domain`);
+    }
+    return { license: he.license, text: he.text };
+}
+
+// Ketiv et qere : « mot écrit [lecture] » devient « mot écrit#[lecture] », la convention de tikkun.io (voir js/torahCore.js).
+const normaliseKetivQere = (verse) => verse.replace(/(\S+) \[([^\]]*)\]/g, '$1#[$2]');
+
+async function buildBook(book) {
+    const chapters = [];
+    const parts = [];
+    for (let i = 0; i < book.refs.length; i++) {
+        const { text } = await fetchPart(book.refs[i]);
+        const first = chapters.length;
+        const names = book.names && book.names[i];
+        parts.push({ he: names ? names[0] : book.he, fr: names ? names[1] : book.fr, first });
+        text.forEach((chapter) => chapters.push(chapter.map(normaliseKetivQere)));
+    }
+    if (book.expect) {
+        const counts = chapters.map((c) => c.length);
+        if (JSON.stringify(counts) !== JSON.stringify(book.expect[0])) {
+            throw new Error(`${book.id} : versets par chapitre ${JSON.stringify(counts)}, attendu ${JSON.stringify(book.expect[0])}`);
+        }
+    }
+    return {
+        v: 1,
+        id: book.id,
+        group: book.group,
+        he: book.he,
+        fr: book.fr,
+        edition: EDITION,
+        license: 'Public Domain',
+        source: 'Sefaria (texte de tanach.us, domaine public)',
+        parts: parts.length > 1 ? parts : undefined,
+        chapters,
+    };
 }
 
 async function build() {
+    const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : BUILT;
     fs.mkdirSync(OUT_DIR, { recursive: true });
-    const index = [];
-    for (const book of BOOKS) {
-        const { license, text } = await fetchBook(book);
-        const counts = text.map((chapter) => chapter.length);
-        if (JSON.stringify(counts) !== JSON.stringify(book.verses)) {
-            throw new Error(`${book.ref} : versets par chapitre ${JSON.stringify(counts)}, attendu ${JSON.stringify(book.verses)}`);
-        }
-        // Ketiv et qere : « mot écrit [lecture] » devient « mot écrit#[lecture] », la convention de tikkun.io (voir js/torahCore.js).
-        const normalised = text.map((chapter) => chapter.map((verse) => verse.replace(/(\S+) \[([^\]]*)\]/g, '$1#[$2]')));
-        const out = {
-            v: 1,
-            id: book.id,
-            he: book.he,
-            fr: book.fr,
-            edition: EDITION,
-            license,
-            source: 'Sefaria (texte de tanach.us, domaine public)',
-            chapters: normalised, // chapitres > versets (texte hébreu avec voyelles et accents)
-        };
+    for (const book of BOOKS.filter((b) => only.includes(b.id))) {
+        const out = await buildBook(book);
+        const verses = out.chapters.reduce((n, c) => n + c.length, 0);
         fs.writeFileSync(path.join(OUT_DIR, `${book.id}.json`), JSON.stringify(out));
-        index.push({ id: book.id, he: book.he, fr: book.fr, chapters: book.verses.length, verses: book.verses.reduce((a, b) => a + b, 0) });
-        console.log(`${book.ref} : ${book.verses.length} chapitres, ${index[index.length - 1].verses} versets.`);
+        console.log(`${book.fr} : ${out.chapters.length} chapitres, ${verses} versets.`);
     }
+    // Index des 24 livres : `available` vrai si le fichier du livre existe.
+    const index = BOOKS.map((b) => ({
+        id: b.id,
+        group: b.group,
+        he: b.he,
+        fr: b.fr,
+        available: fs.existsSync(path.join(OUT_DIR, `${b.id}.json`)),
+    }));
     fs.writeFileSync(path.join(OUT_DIR, 'index.json'), JSON.stringify({ v: 1, edition: EDITION, books: index }));
+    console.log(`index : ${index.length} livres, ${index.filter((b) => b.available).length} disponibles.`);
 }
 
 build().catch((err) => {

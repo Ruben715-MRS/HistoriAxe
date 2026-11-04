@@ -130,3 +130,16 @@ test('Tanakh : écran, registre, script et données de Ruth (4 chapitres, 85 ver
         assert.ok(k in ui, 'clé absente : tools.' + k);
     }
 });
+
+test('Tanakh étape 2 : 24 livres en 5/8/11, index, livres en parties, textes des groupes', () => {
+    const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh/index.json'), 'utf8'));
+    assert.equal(idx.books.length, 24);
+    const per = idx.books.reduce((a, b) => { a[b.group] = (a[b.group] || 0) + 1; return a; }, {});
+    assert.deepEqual(per, { torah: 5, nevi: 8, ketouvim: 11 });
+    assert.equal(idx.books.find(b => b.id === 'ruth').available, true);
+    assert.equal(idx.books.find(b => b.id === 'psaumes').available, false);
+    assert.doesNotMatch(read('js/app/tanakh.js'), /innerHTML/);
+    for (const k of ['tanakh_group_torah', 'tanakh_group_nevi', 'tanakh_group_ketouvim', 'tanakh_torah_rouleau', 'tanakh_unavailable', 'tanakh_part_chapter']) {
+        assert.ok(k in ui, 'clé absente : tools.' + k);
+    }
+});
