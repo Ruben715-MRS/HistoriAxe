@@ -15591,7 +15591,7 @@ body[data-view-profile="religieux"] .league-btn {
 /* Rouleau de la Torah (js/app/torah-reader.js) : rendu adapté de tikkun.io (css/page.css, css/master.css, MIT).
    Police du texte : --torah-font (ShlomosemiStam si elle est installée, sinon Noto Serif Hebrew). */
 .torah-reader {
-    --torah-font: 'HX Torah', 'Times New Roman', serif;
+    --torah-font: 'ShlomosemiStam', 'HX Torah', 'Times New Roman', serif;
     --tk-paper: hsl(0, 0%, 98%);
     --tk-ink: hsla(0, 0%, 0%, 0.8);
     --tk-verses: hsla(0, 0%, 0%, 0.35);

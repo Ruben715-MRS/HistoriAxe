@@ -9,7 +9,8 @@
 // textContent (les accolades du qere sont traduites en éléments, jamais en HTML).
 
 const TORAH_READER_ANNOTATIONS_KEY = 'historiaxe_torah_reader_annotations';
-const TORAH_READER_FONT_KEY = 'historiaxe_torah_reader_font';
+// Nouvelle clé : les choix mémorisés avant (essais) ne s'appliquent plus, Shlomo semiStam redevient la police par défaut.
+const TORAH_READER_FONT_KEY = 'historiaxe_torah_reader_font_v2';
 // Polices proposées. Shlomo semiStam est la police de tikkun.io (par défaut). Les autres reposent sur Noto Serif Hebrew
 // pour les accents qu'elles ne contiennent pas.
 const TORAH_READER_FONTS = [
