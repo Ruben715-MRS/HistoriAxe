@@ -1723,10 +1723,6 @@
                 <span class="arcade-card-icon" aria-hidden="true">🔢</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.gematria_title"></strong><small data-i18n="tools.gematria_desc"></small></span>
             </button>
-            <button type="button" class="arcade-card" onclick="openTool('torah', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">🪶</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.torah_title"></strong><small data-i18n="tools.torah_desc"></small></span>
-            </button>
             <button type="button" class="arcade-card" onclick="openTool('torahReader', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">📜</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.torah_reader_title"></strong><small data-i18n="tools.torah_reader_desc"></small></span>
@@ -2563,27 +2559,6 @@
         </div>
     </div>
 
-    <div id="screen-tool-torah" class="list-screen hidden">
-        <button class="back-btn" onclick="toolBack('torah')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="tools.torah_title">Torah : texte hébreu</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.torah_intro"></p>
-        <div class="tool-panel">
-            <div class="tool-history-chips" id="tool-torah-books" role="group" aria-label="Livre" data-i18n-attr="aria-label:tools.torah_book_label"></div>
-            <div class="torah-nav">
-                <button type="button" class="tool-history-chip" id="tool-torah-prev" onclick="toolTorahStep(-1)" aria-label="Chapitre précédent" data-i18n-attr="aria-label:tools.torah_prev">‹</button>
-                <label class="tool-small" for="tool-torah-chapter" data-i18n="tools.torah_chapter_label">Chapitre</label>
-                <select id="tool-torah-chapter" class="tool-input torah-chapter" onchange="toolTorahPickChapter(this.value)"></select>
-                <button type="button" class="tool-history-chip" id="tool-torah-next" onclick="toolTorahStep(1)" aria-label="Chapitre suivant" data-i18n-attr="aria-label:tools.torah_next">›</button>
-            </div>
-            <div class="tool-history-chips" id="tool-torah-vowels" role="group" aria-label="Affichage des voyelles" data-i18n-attr="aria-label:tools.torah_vowels_label"></div>
-            <div class="tool-history-chips" id="tool-torah-reading" role="group" aria-label="Lecture" data-i18n-attr="aria-label:tools.torah_reading_label"></div>
-            <p class="tool-small" data-i18n="tools.torah_reading_help"></p>
-            <p class="tool-msg" id="tool-torah-msg" role="status"></p>
-            <button type="button" class="btn hidden" id="tool-torah-retry" onclick="torahLoadAndRender()" data-i18n="tools.torah_retry">Réessayer</button>
-        </div>
-        <div class="torah-text" id="tool-torah-text" aria-live="polite"></div>
-        <p class="tool-small" data-i18n="tools.torah_source"></p>
-    </div>
     <div id="screen-torah-reader" class="torah-reader hidden">
         <header class="torah-reader-bar">
             <button class="back-btn" onclick="toolBack('torahReader')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
@@ -4590,7 +4565,6 @@
     <script src="js/app/statuts.js"></script>
     <script src="js/gematriaCore.js"></script>
     <script src="js/app/gematria.js"></script>
-    <script src="js/app/torah.js"></script>
     <script src="js/app/torah-reader.js"></script>
     <script src="js/app/tanakh.js"></script>
     <script src="js/lexiconData.js"></script>
