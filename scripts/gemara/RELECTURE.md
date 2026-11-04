@@ -12,7 +12,7 @@ Les remarques ont été écrites de mémoire, sans édition du Talmud sous les y
 
 Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à supprimer ». Je modifie alors les fichiers de données et je republie.
 
-**Total : 351 remarques en A, 283 en B, 753 en C**, plus 6 lignes sans remarque.
+**Total : 360 remarques en A, 322 en B, 767 en C**, plus 6 lignes sans remarque.
 
 ## Vue d'ensemble
 
@@ -44,6 +44,7 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | Yevamot | 12 | 7 | 2 | 0 |
 | Avoda Zara (idolâtrie, rapports avec les nations) | 17 | 14 | 5 | 0 |
 | Kodachim (sacrifices, abattage, Temple) | 11 | 66 | 13 | 0 |
+| Taharot (pureté et impureté) | 9 | 39 | 14 | 0 |
 | Zeraïm (agriculture, dîmes, Terre d'Israël) | 1 | 32 | 46 | 0 |
 | Sages (biographies) | 62 | 4 | 2 | 0 |
 | Abréviations | 9 | 4 | 28 | 6 |
@@ -1514,6 +1515,73 @@ Pour chaque remarque, dites-moi : « exact », « à corriger : … », ou « à
 | C | שְׁחִיטָה | abattage (rituel) | Égorger l’animal avec un couteau sans défaut ; c’est le premier service du sacrifice et la condition pour manger de la viande. |  |
 | C | קַבָּלָה | recueil du sang | Le prêtre recueille le sang de l’animal dans un vase ; deuxième des quatre services du sang (Zevaḥim). |  |
 | C | הוֹלָכָה | transport du sang | Le prêtre porte le sang jusqu’à l’autel ; troisième des quatre services du sang (Zevaḥim). |  |
+
+## Taharot (pureté et impureté)
+
+| Prio | Mot | Traduction | Remarque | Renvois à vérifier |
+|---|---|---|---|---|
+| A | אֲבִי אֲבוֹת הַטֻּמְאָה | père des pères d’impureté (le cadavre) | Selon la Michna, l’impureté d’un mort est la plus forte des sources d’impureté (Kélim 1:4). | Kélim 1:4 |
+| A | אָב הַטֻּמְאָה | père d’impureté (source principale) | Une source qui rend impur ce qu’elle touche : par exemple un reptile, une émission séminale, un mort (Kélim 1:1). | Kélim 1:1 |
+| A | צָרַעַת | tsaraat (mal de peau de la Torah) | Une atteinte de la peau décrite en Lévitique 13. La Guémara y voit le châtiment de la médisance (Arakhin 15b). | Arakhin 15b, Lévitique 13 |
+| A | אַרְבָּעָה מַרְאוֹת נְגָעִים | les quatre aspects de la plaie | La Michna énumère quatre aspects de base, d’où dérivent huit blancs (Négaïm 1:1). | Négaïm 1:1 |
+| A | שִׁבְעָה מַשְׁקִין | les sept liquides | La Michna cite la rosée, l’eau, le vin, l’huile, le sang, le lait et le miel (Makhchirin 6:4). | Makhchirin 6:4 |
+| A | אַרְבָּעִים סְאָה | quarante séa (volume minimal du bain) | La Michna fixe à quarante séa l’eau d’un bain rituel (Miqvaot 7:1). | Miqvaot 7:1 |
+| A | סְפֵק טֻמְאָה | doute d’impureté | La Michna : dans un espace privé, le doute est impur ; dans un espace public, il est pur (Tohorot 6:1). | Tohorot 6:1 |
+| A | מְטַמֵּא אֶת הַיָּדַיִם | rend impures les mains | Les livres saints rendent impures les mains qui les touchent (Yadayim 3:5). | Yadayim 3:5 |
+| A | מֵת מִצְוָה | mort sans personne pour l’enterrer | Même un prêtre ou un nazir s’en occupe (Nazir 7:1). | Nazir 7:1 |
+| B | כֵּלִים | Kélim (« ustensiles ») | Le plus long traité de la Michna : l’impureté des objets, selon leur matière et leur forme. |  |
+| B | נְגָעִים | Négaïm (« plaies ») | Les signes de la tsaraat sur la peau, les vêtements et les maisons (Lévitique 13-14). | Lévitique 13-14 |
+| B | פָּרָה | Para (la vache rousse) | Le traité de la vache rousse et de l’eau qui purifie du contact d’un mort (Nombres 19). | Nombres 19 |
+| B | טְבוּל יוֹם | celui qui s’est immergé dans la journée | Il est encore impur jusqu’au coucher du soleil, bien qu’il se soit immergé (Lévitique 22:6-7) ; c’est aussi le nom d’un traité. | Lévitique 22:6-7 |
+| B | טֻמְאַת מֵת | impureté du mort | Celui qui touche un mort est impur sept jours (Nombres 19:11-16). | Nombres 19:11-16 |
+| B | טֻמְאַת אֹהֶל | impureté de la tente (le toit commun) | Celui qui est sous le même toit qu’un mort devient impur (Nombres 19:14). | Nombres 19:14 |
+| B | צָמִיד פָּתִיל | couvercle scellé (qui préserve de l’impureté) | Un récipient clos d’un couvercle attaché échappe à l’impureté de la tente (Nombres 19:15). | Nombres 19:15 |
+| B | שֶׁרֶץ | reptile | Le contact d’un des huit reptiles de la Torah rend impur (Lévitique 11:29-31). | Lévitique 11:29-31 |
+| B | מַשָּׂא | fait de porter (une source d’impureté) | Porter une source d’impureté suffit à devenir impur (Lévitique 11:25, 28). | Lévitique 11:25 |
+| B | זָב | homme ayant un écoulement | Il est impur et rend impurs ce qu’il touche (Lévitique 15:2). | Lévitique 15:2 |
+| B | זָבָה | femme ayant un écoulement (hors règles) | Une femme qui perd du sang en dehors de la période de ses règles (Lévitique 15:25). | Lévitique 15:25 |
+| B | מִשְׁכָּב | lit (qui devient impur) | Ce sur quoi le zav couche devient impur (Lévitique 15:4-5). | Lévitique 15:4-5 |
+| B | מוֹשָׁב | siège (qui devient impur) | Ce sur quoi le zav s’assied devient impur (Lévitique 15:6). | Lévitique 15:6 |
+| B | בַּעַל קֶרִי | homme qui a eu une émission séminale | Il est impur jusqu’au soir et doit se laver (Lévitique 15:16-17). | Lévitique 15:16-17 |
+| B | נִדָּה | femme en période de règles | Elle est impure sept jours (Lévitique 15:19) et on ne s’approche pas d’elle (Lévitique 18:19). C’est le nom du seul traité de Taharot que le Talmud de Babylone commente : l’impureté de la femme en période de règles, de l’accouchée et de la perte de sang. | Lévitique 15:19, Lévitique 18:19 |
+| B | וֶסֶת | cycle (de la femme) | L’habitude des jours où une femme a ses règles (Nidda, chapitre 1). | chapitre 1 |
+| B | כֶּתֶם | tache (de sang suspecte) | Une tache sur un vêtement ou un drap dont on ignore l’origine (Nidda, chapitre 8). | chapitre 8 |
+| B | שִׁבְעָה נְקִיִּים | sept jours propres | La période sans écoulement qu’on compte avant l’immersion (Lévitique 15:13, 28). | Lévitique 15:13 |
+| B | טֻמְאַת יוֹלֶדֶת | impureté de l’accouchée | Sept jours après la naissance d’un garçon, quatorze après celle d’une fille, puis un temps de sang pur (Lévitique 12:2-5). | Lévitique 12:2-5 |
+| B | דְּמֵי טֹהַר | sang de pureté | Les jours qui suivent, pendant lesquels elle reste sans pouvoir toucher aux choses saintes (Lévitique 12:4). | Lévitique 12:4 |
+| B | מְצֹרָע | celui qui souffre de tsaraat | Il est impur ; il vit hors du camp jusqu’à sa purification (Lévitique 13:45-46 ; 14). | Lévitique 13:45-46 |
+| B | בַּהֶרֶת | tache claire | Un des signes de la tsaraat (Lévitique 13:2). | Lévitique 13:2 |
+| B | הֶסְגֵּר | mise en quarantaine | Le prêtre enferme celui qui présente un signe douteux pendant sept jours (Lévitique 13:4). | Lévitique 13:4 |
+| B | נִגְעֵי בָתִּים | plaies des maisons | Des taches sur les murs d’une maison, que le prêtre examine (Lévitique 14:33-53). | Lévitique 14:33-53 |
+| B | כְּלִי חֶרֶס | ustensile de terre cuite | Il devient impur par ce qui tombe à l’intérieur, et on le brise (Lévitique 11:33). | Lévitique 11:33 |
+| B | אֲוִיר כְּלִי חֶרֶס | l’intérieur d’un récipient de terre | La Michna dit qu’un récipient de terre est atteint par l’impureté qui entre dans son intérieur vide, sans qu’on le touche (Kélim, chapitre 2). | chapitre 2 |
+| B | כְּלִי עֵץ | ustensile de bois | Un des objets qui contractent l’impureté (Lévitique 11:32). | Lévitique 11:32 |
+| B | כְּלֵי מַתָּכוֹת | ustensiles de métal | Les objets de métal qu’on purifie par le feu et par l’eau (Nombres 31:22-23). | Nombres 31:22-23 |
+| B | הֶכְשֵׁר | ce qui rend apte (à devenir impur) | Des liquides sur une récolte la rendent capable de contracter l’impureté (Lévitique 11:37-38 ; Makhchirin). | Lévitique 11:37-38 |
+| B | מִקְוֶה | bain rituel | Un réservoir d’eau où l’on s’immerge pour se purifier (Lévitique 11:36). | Lévitique 11:36 |
+| B | מַעְיָן | source | Une eau vive qui purifie (Lévitique 11:36). | Lévitique 11:36 |
+| B | הַזָּאָה | aspersion | On asperge d’eau de la vache rousse celui qui s’est approché d’un mort (Nombres 19:18-19). | Nombres 19:18-19 |
+| B | פָּרָה אֲדֻמָּה | vache rousse | Ses cendres, mêlées à l’eau, purifient du contact d’un mort (Nombres 19). | Nombres 19 |
+| B | מֵי חַטָּאת | eau de purification | L’eau mêlée aux cendres de la vache rousse (Nombres 19:9). | Nombres 19:9 |
+| B | אֵזוֹב | hysope | La plante avec laquelle on asperge l’eau de purification (Nombres 19:18). | Nombres 19:18 |
+| B | טָמֵא עַד הָעֶרֶב | impur jusqu’au soir | La durée de l’impureté de beaucoup de contacts : on s’immerge, et il faut attendre la nuit (Lévitique 11:24). | Lévitique 11:24 |
+| B | מְחוּסַּר כִּפּוּרִים | celui à qui manque le sacrifice d’expiation | Il s’est immergé, mais ne peut manger les choses saintes avant d’avoir offert son sacrifice (Lévitique 12:6-8). | Lévitique 12:6-8 |
+| B | נְטִילַת יָדַיִם | lavage des mains | Verser de l’eau sur les mains avant de manger du pain (Yadayim, chapitre 1). | chapitre 1 |
+| B | טֻמְאַת כֹּהֲנִים | impureté des prêtres (le prêtre et les morts) | Le prêtre ne se rend pas impur pour un mort, sauf pour ses proches (Lévitique 21:1-3). | Lévitique 21:1-3 |
+| C | טָהֳרוֹת | Taharot (« puretés ») | Le sixième ordre de la Michna : la pureté et l’impureté rituelles. Son traité du même nom règle l’impureté des aliments. Le Talmud de Babylone ne commente que Nidda ; le reste n’existe que dans la Michna et la Tossefta. |  |
+| C | אֳהָלוֹת | Ohalot (« tentes ») | L’impureté d’un mort, qui se transmet sous un même toit. |  |
+| C | מִקְוָאוֹת | Miqvaot (« bains rituels ») | Les bains rituels : leur eau, leur mesure, leur construction. |  |
+| C | מַכְשִׁירִין | Makhchirin (« ce qui rend apte ») | Les liquides qui rendent une récolte capable de contracter l’impureté. |  |
+| C | זָבִים | Zavim (« ceux qui ont un écoulement ») | L’impureté de l’homme ayant un écoulement et celle de ce qui le touche. |  |
+| C | יָדַיִם | Yadayim (« les mains ») | Le lavage rituel des mains, et l’impureté que causent les livres saints. |  |
+| C | עֻקְצִין | Oqtsin (« tiges des fruits ») | La façon dont la queue d’un fruit transmet l’impureté, ou la protège. |  |
+| C | טֻמְאָה | impureté (rituelle) | Un état qui empêche d’entrer au Temple ou de manger des aliments saints ; il se transmet par contact, par porter, ou en étant sous le même toit. |  |
+| C | טָהֳרָה | pureté (rituelle) | L’état de celui qui peut s’approcher des choses saintes. |  |
+| C | וְלַד הַטֻּמְאָה | descendant d’impureté | Ce qui est devenu impur par contact avec un père d’impureté. |  |
+| C | רִאשׁוֹן לְטֻמְאָה | premier degré d’impureté | Un objet qui a touché directement un père d’impureté. |  |
+| C | שֵׁנִי לְטֻמְאָה | second degré d’impureté | Un objet qui a touché ce qui était au premier degré. |  |
+| C | מַגָּע | contact (qui transmet l’impureté) | Toucher une source d’impureté la transmet. |  |
+| C | מִדְרָס | ce qui est foulé (par le zav) | Un objet porteur ou foulé par un zav ; c’est la source d’impureté la plus forte parmi les objets. |  |
 
 ## Zeraïm (agriculture, dîmes, Terre d'Israël)
 
