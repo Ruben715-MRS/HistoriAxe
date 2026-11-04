@@ -26,14 +26,14 @@ async function ouvrir(page, texte) {
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(25);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(28);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
     await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(11);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(14);
     // L'ordre : les personnes, les lieux, les mesures, les offrandes (du concret), puis trois sections purement littéraires : les textes, le dictionnaire, la guématria (le dictionnaire avant la guématria, vers laquelle il renvoie).
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Hassidout', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Textes de référence', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria']);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Hassidout', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Tsaraat : la plaie biblique', 'Textes essentiels', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria', 'Torah : le rouleau', 'Tanakh : les livres']);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
@@ -1934,6 +1934,68 @@ test('chaîne de transmission, sur un téléphone : la carte occupe au moins les
     expect(await ratio()).toBeGreaterThan(0.45);
     await page.locator('#tr-info .tr-info-close').click();
     await expect(page.locator('#tr-info')).toBeHidden();
+});
+
+test('tsaraat : le parcours par étapes jusqu\'au verdict, les couleurs, « Et ensuite ? », puis un cas de cohen', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Tsaraat');
+    expect(await visibleScreen(page)).toBe('screen-tool-tsaraat');
+    expect(await page.locator('#screen-tool-tsaraat').innerText()).not.toContain('tools.');
+    await expect(page.locator('#tool-tsaraat-tabs button')).toHaveText(['Parcours', 'Couleurs', 'Et ensuite ?', 'Cohen', 'Mots']);
+
+    // Le parcours de la peau : une question à la fois, la frise avance, le chemin déjà fait s'affiche.
+    await expect(page.locator('#screen-tool-tsaraat .tsa-supports button')).toHaveCount(6);
+    await expect(page.locator('#screen-tool-tsaraat .tsa-question')).toContainText('Une plaie suspecte apparaît sur la peau');
+    await expect(page.locator('#screen-tool-tsaraat .tsa-day')).toHaveCount(3);
+    await expect(page.locator('#tsa-back')).toBeDisabled();
+    await page.locator('.tsa-option[data-option="1"]').click();
+    await expect(page.locator('#screen-tool-tsaraat .tsa-question')).toContainText('isolée pendant sept jours');
+    await expect(page.locator('#screen-tool-tsaraat .tsa-day.is-reached')).toHaveCount(2);
+    await expect(page.locator('#screen-tool-tsaraat .tsa-trail-step')).toHaveCount(1);
+    await page.locator('.tsa-option[data-option="1"]').click();
+    await expect(page.locator('#screen-tool-tsaraat .tsa-day.is-reached')).toHaveCount(3);
+    await page.locator('.tsa-option[data-option="0"]').click();
+    await expect(page.locator('#screen-tool-tsaraat .tsa-verdict.is-pur')).toContainText('Déclaré pur');
+    await expect(page.locator('#screen-tool-tsaraat .tsa-verdict')).toContainText('Lévitique 13:6-8');
+    await expect(page.locator('#tsa-after')).toHaveCount(0);
+
+    // « Revenir en arrière » rouvre la dernière question ; un verdict « métsora » mène à « Et ensuite ? ».
+    await page.locator('#tsa-back').click();
+    await expect(page.locator('#screen-tool-tsaraat .tsa-verdict')).toHaveCount(0);
+    await page.locator('.tsa-option[data-option="1"]').click();
+    await expect(page.locator('#screen-tool-tsaraat .tsa-verdict.is-metsora')).toBeVisible();
+    await page.locator('#tsa-after').click();
+    await expect(page.locator('#tool-tsaraat-tab-ensuite')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#screen-tool-tsaraat .tsa-step')).toHaveCount(6);
+    await expect(page.locator('#screen-tool-tsaraat .tsa-step[data-step="offrandes"]')).toContainText('trois dixièmes de fleur de farine');
+
+    // La maison : jusqu'à quatre jours d'examen sur la frise, et six parcours dans l'arbre complet.
+    await page.locator('#tool-tsaraat-tab-parcours').click();
+    await page.locator('.tsa-supports button[data-support="maison"]').click();
+    await expect(page.locator('#screen-tool-tsaraat .tsa-day')).toHaveCount(4);
+    await page.locator('#screen-tool-tsaraat .tsa-tree-details summary').click();
+    await expect(page.locator('#screen-tool-tsaraat .tsa-tree-leaf')).toHaveCount(6);
+
+    // Les couleurs et les mots.
+    await page.locator('#tool-tsaraat-tab-couleurs').click();
+    await expect(page.locator('#screen-tool-tsaraat .tsa-color-row')).toHaveCount(8);
+    await page.locator('#tool-tsaraat-tab-mots').click();
+    await expect(page.locator('#screen-tool-tsaraat .tsa-word').first()).toContainText('Tsaraat');
+
+    // Cohen : un cas, une réponse, l'explication et le score.
+    await page.locator('#tool-tsaraat-tab-cohen').click();
+    await expect(page.locator('#screen-tool-tsaraat .tsa-score')).toContainText('0 bonne(s) réponse(s) sur 0');
+    const reponses = page.locator('#screen-tool-tsaraat .tsa-case .tsa-option');
+    expect(await reponses.count()).toBeGreaterThanOrEqual(2);
+    await reponses.first().click();
+    await expect(page.locator('#tsa-feedback')).toBeVisible();
+    await expect(page.locator('#screen-tool-tsaraat .tsa-case .tsa-option.is-right')).toHaveCount(1);
+    await expect(page.locator('#screen-tool-tsaraat .tsa-score')).toContainText('sur 1');
+    await page.locator('#tsa-next-case').click();
+    await expect(page.locator('#tsa-feedback')).toHaveCount(0);
+
+    await page.locator('#screen-tool-tsaraat .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
 });
 
 test('statuts et unions : le catalogue, puis le triangle père · mère · enfant, avec raisons et sources', async ({ page }) => {

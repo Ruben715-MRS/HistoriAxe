@@ -1707,6 +1707,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🐑</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.korbanot_title"></strong><small data-i18n="tools.korbanot_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('tsaraat', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">🩹</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.tsaraat_title"></strong><small data-i18n="tools.tsaraat_desc"></small></span>
+            </button>
             <button type="button" class="arcade-card" onclick="openTool('commandments', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">🕎</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.commandments_title"></strong><small data-i18n="tools.commandments_desc"></small></span>
@@ -2701,6 +2705,15 @@
         <div class="tool-panel kor-panel">
             <div class="tool-history-chips" id="tool-statuts-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.statuts_tabs_aria"></div>
             <div id="tool-statuts-body" class="kor-body"></div>
+        </div>
+    </div>
+    <div id="screen-tool-tsaraat" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('tsaraat')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.tsaraat_title">Tsaraat : la plaie biblique</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.tsaraat_intro"></p>
+        <div class="tool-panel kor-panel">
+            <div class="tool-history-chips" id="tool-tsaraat-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.tsaraat_tabs_aria"></div>
+            <div id="tool-tsaraat-body" class="kor-body"></div>
         </div>
     </div>
 
@@ -4562,6 +4575,9 @@
     <script src="js/statutsData.js"></script>
     <script src="js/statutsCore.js"></script>
     <script src="js/app/statuts.js"></script>
+    <script src="js/tsaraatData.js"></script>
+    <script src="js/tsaraatCore.js"></script>
+    <script src="js/app/tsaraat.js"></script>
     <script src="js/gematriaCore.js"></script>
     <script src="js/app/gematria.js"></script>
     <script src="js/app/torah-reader.js"></script>

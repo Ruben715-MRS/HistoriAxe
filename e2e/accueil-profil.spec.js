@@ -122,7 +122,7 @@ test('profil « Religieux » : « Généalogie » déplie « Tanakh » (généal
     await expect(page.locator('#screen-categories')).toBeVisible();
 });
 
-test('profil « Religieux » : « Sainteté » (mouton) déplie « Sacrifices » et « Unions » ; chacun ouvre son outil, et « Retour » ramène à l\'accueil', async ({ page }) => {
+test('profil « Religieux » : « Sainteté » (mouton) déplie « Sacrifices », « Unions » et « Plaies » ; chacun ouvre son outil, et « Retour » ramène à l\'accueil', async ({ page }) => {
     await choisirProfil(page, 'religieux');
     const bouton = page.locator('#btn-holiness');
     await expect(bouton).toContainText('Sainteté');
@@ -133,8 +133,8 @@ test('profil « Religieux » : « Sainteté » (mouton) déplie « Sacrifices »
     await bouton.click();
     await expect(picker).toBeVisible();
     await expect(bouton).toHaveAttribute('aria-expanded', 'true');
-    await expect(picker.locator('button > span:last-child')).toHaveText(['Sacrifices', 'Unions']);
-    await expect(picker.locator('.challenge-picker-icon')).toHaveText(['קרבנות', 'עריות']);
+    await expect(picker.locator('button > span:last-child')).toHaveText(['Sacrifices', 'Unions', 'Plaies']);
+    await expect(picker.locator('.challenge-picker-icon')).toHaveText(['קרבנות', 'עריות', 'צרעת']);
     // Le volet est sous la première rangée ; ouvrir « Généalogie » referme « Sainteté » (un seul volet à la fois).
     const rangee = await page.locator('#quick-actions-1').boundingBox();
     const volet = await picker.boundingBox();
@@ -153,6 +153,12 @@ test('profil « Religieux » : « Sainteté » (mouton) déplie « Sacrifices »
     await page.locator('#btn-holiness-unions').click();
     await expect(page.locator('#screen-tool-statuts')).toBeVisible();
     await page.locator('#screen-tool-statuts .back-btn').click();
+    await expect(page.locator('#screen-categories')).toBeVisible();
+    // Plaies : « Tsaraat », puis « Retour » vers l'accueil.
+    await bouton.click();
+    await page.locator('#btn-holiness-tsaraat').click();
+    await expect(page.locator('#screen-tool-tsaraat')).toBeVisible();
+    await page.locator('#screen-tool-tsaraat .back-btn').click();
     await expect(page.locator('#screen-categories')).toBeVisible();
 });
 

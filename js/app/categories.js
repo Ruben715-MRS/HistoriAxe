@@ -166,6 +166,10 @@ function initCategories() {
                         <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">עריות</span>
                         <span>${t('categories.holiness_unions')}</span>
                     </button>
+                    <button type="button" class="challenge-picker-btn" id="btn-holiness-tsaraat">
+                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">צרעת</span>
+                        <span>${t('categories.holiness_tsaraat')}</span>
+                    </button>
                 </div>
                 <div class="challenge-picker hidden" id="discover-picker">
                     <button type="button" class="challenge-picker-btn" id="btn-discover-event">
@@ -319,7 +323,7 @@ function initCategories() {
         gridSection.querySelector('#btn-genealogy-sages').onclick = () => openTool('transmission', 'screen-categories');
         gridSection.querySelector('#btn-genealogy-hassidout').onclick = () => openTool('hassidout', 'screen-categories');
     }
-    // « Sainteté » (profil « Religieux ») : déplie « Sacrifices » (offrandes et sacrifices) et « Unions » (statuts et unions).
+    // « Sainteté » (profil « Religieux ») : déplie « Sacrifices » (offrandes et sacrifices), « Unions » (statuts et unions) et « Plaies » (tsaraat).
     // « Retour » d'un de ces outils ramène à l'accueil.
     const btnHoliness = gridSection.querySelector('#btn-holiness');
     const holinessPicker = gridSection.querySelector('#holiness-picker');
@@ -331,6 +335,7 @@ function initCategories() {
         };
         gridSection.querySelector('#btn-holiness-sacrifices').onclick = () => openTool('korbanot', 'screen-categories');
         gridSection.querySelector('#btn-holiness-unions').onclick = () => openTool('statuts', 'screen-categories');
+        gridSection.querySelector('#btn-holiness-tsaraat').onclick = () => openTool('tsaraat', 'screen-categories');
     }
     const btnDicts = gridSection.querySelector('#btn-dictionaries');
     const dictsPicker = gridSection.querySelector('#dictionaries-picker');
