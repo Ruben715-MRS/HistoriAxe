@@ -2942,7 +2942,7 @@
     "torah_help_how_5": "Sur ordinateur, la touche Maj. fait la même chose.",
     "torah_help_how_6": "Le lecteur retrouve la dernière ligne lue, sur cet appareil. Le bouton de la paracha de la semaine, dans le menu, ouvre la paracha en cours.",
     "tanakh_title": "Tanakh : les livres",
-    "tanakh_desc": "Le texte hébreu avec voyelles et accents, livre par livre. Pour l'instant : Ruth.",
+    "tanakh_desc": "Les 24 livres du Tanakh, verset par verset, avec voyelles et accents.",
     "tanakh_intro": "Les livres de la Bible hébraïque. Un verset par paragraphe, numéroté.",
     "tanakh_chapter_option": "Chapitre {n}",
     "tanakh_vowels_full": "Voyelles et accents",
