@@ -81,7 +81,7 @@ function tanakhRenderBooks() {
             const opt = document.createElement('option');
             opt.value = entry.id;
             opt.lang = 'fr';
-            opt.textContent = entry.fr;
+            opt.textContent = `${entry.fr} / ${entry.he}`;
             opt.disabled = !entry.available;
             opt.selected = entry.id === tanakhState.book;
             og.appendChild(opt);
