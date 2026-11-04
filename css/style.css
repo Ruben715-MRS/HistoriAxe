@@ -5246,6 +5246,85 @@ textarea.form-input {
     color: #fff;
 }
 
+/* Premier lancement : le choix du profil d'accueil (js/app/first-profile.js), avant le tutoriel. */
+.first-profile-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 26, 75, 0.55);
+    overflow-y: auto;
+}
+
+.first-profile-card {
+    width: 100%;
+    max-width: 520px;
+    background: var(--surface, #fff);
+    border-radius: 20px;
+    padding: 24px 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.first-profile-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink, #0f172a);
+    margin: 0 0 8px;
+}
+
+.first-profile-intro {
+    font-size: 14px;
+    color: var(--ink-soft, #475569);
+    margin: 0 0 16px;
+    line-height: 1.45;
+}
+
+.first-profile-choices {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+@media (min-width: 480px) {
+    .first-profile-choices {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.first-profile-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    text-align: left;
+    background: var(--surface, #fff);
+    border: 1px solid var(--rule, #e2e8f0);
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+    color: var(--ink, #0f172a);
+}
+
+.first-profile-choice:hover,
+.first-profile-choice:focus-visible {
+    border-color: var(--primary-blue, #001a4b);
+    background: #f1f5fb;
+}
+
+.first-profile-name {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.first-profile-desc {
+    font-size: 13px;
+    color: var(--ink-soft, #475569);
+    line-height: 1.4;
+}
+
 .notif-type-row {
     display: flex;
     align-items: center;

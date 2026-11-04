@@ -120,7 +120,7 @@ function showScreen(screenId, direction) {
     }
 
     document.querySelectorAll('body > div').forEach(div => {
-        if (div.id !== 'modal-details' && div.id !== 'modal-confirm' && div.id !== 'modal-settings' && div.id !== 'modal-scoring-info' && div.id !== 'modal-daily-results') div.classList.add('hidden');
+        if (div.id !== 'modal-details' && div.id !== 'modal-confirm' && div.id !== 'modal-settings' && div.id !== 'modal-scoring-info' && div.id !== 'modal-daily-results' && div.id !== 'first-profile-chooser') div.classList.add('hidden');
     });
     // Toute bulle d'onboarding affichée sur l'écran quitté n'a plus de sens
     // une fois l'écran caché (sa cible n'est plus visible) : on la retire.

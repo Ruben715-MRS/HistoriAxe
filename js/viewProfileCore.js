@@ -116,6 +116,56 @@
         }]
     };
 
+    // Premier lancement : le choix du profil est proposé une seule fois, avant le tutoriel. `stored` : les réglages
+    // enregistrés (ou null) ; `hasOnboarding` : vrai dès qu'un tutoriel a déjà été enregistré sur cet appareil (un joueur
+    // existant n'est donc jamais interrompu, même s'il n'a jamais choisi de profil).
+    function needsChoice(stored, hasOnboarding) {
+        if (hasOnboarding) return false;
+        return !(stored && PROFILES.indexOf(stored.viewProfile) !== -1);
+    }
+
+    // Le tutoriel du menu, par profil. Chaque pas est une bulle : `target` est le sélecteur qu'elle éclaire (null : bulle
+    // centrée). Un pas dont la cible est absente de l'accueil est sauté. `TOUR_TAIL` : les pas des écrans qui suivent
+    // (Chemin, modes, premier gain d'XP), communs à tous les profils. Le tutoriel est terminé quand tous ses pas ont été vus.
+    const TOUR_TAIL = ['path_screen', 'modes_play', 'modes', 'first_xp'];
+    const TOURS = {
+        culture: [
+            { id: 'welcome', target: null },
+            { id: 'path', target: '#btn-path' },
+            { id: 'rewards', target: '.rewards-bar' },
+            { id: 'daily_or_categories', target: '#btn-daily' },
+            { id: 'revise', target: '#btn-reviser' },
+            { id: 'more', target: '#quick-actions-2' },
+            { id: 'profile', target: '.profile-btn' }
+        ],
+        scolaire: [
+            { id: 'welcome_scolaire', target: null },
+            { id: 'path', target: '#btn-path' },
+            { id: 'rewards', target: '.rewards-bar' },
+            { id: 'daily_or_categories', target: '#btn-daily' },
+            { id: 'revise', target: '#btn-reviser' },
+            { id: 'more', target: '#quick-actions-2' },
+            { id: 'profile', target: '.profile-btn' }
+        ],
+        concours: [
+            { id: 'welcome_concours', target: null },
+            { id: 'concours_rows', target: '#quick-actions-1' },
+            { id: 'profile_concours', target: '.profile-btn' }
+        ],
+        religieux: [
+            { id: 'welcome_religieux', target: null },
+            { id: 'religieux_textes', target: '#quick-actions-1' },
+            { id: 'religieux_cartes', target: '#quick-actions-2' },
+            { id: 'profile_religieux', target: '.profile-btn' }
+        ]
+    };
+
+    // Le tutoriel d'un profil : `menu` (les bulles du menu, dans l'ordre) et `steps` (les pas qui comptent pour « terminé »).
+    function tour(profile) {
+        const menu = TOURS[normalize(profile)];
+        return { menu: menu, steps: menu.map((s) => s.id).concat(TOUR_TAIL) };
+    }
+
     function normalize(value) {
         return PROFILES.indexOf(value) !== -1 ? value : DEFAULT_PROFILE;
     }
@@ -175,5 +225,5 @@
             });
     }
 
-    return { PROFILES, DEFAULT_PROFILE, normalize, layout, categoryOrder, displayName, homeEntries };
+    return { PROFILES, DEFAULT_PROFILE, normalize, layout, categoryOrder, displayName, homeEntries, needsChoice, tour };
 });

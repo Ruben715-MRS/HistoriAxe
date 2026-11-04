@@ -101,6 +101,8 @@ window.onload = async () => {
     // L'écran d'accueil n'est qu'un écran de chargement (visible dès l'ouverture de la page) :
     // une fois tout prêt, on passe définitivement au menu principal, sans retour possible.
     showScreen('screen-categories', 'fade');
+    // Premier lancement : le choix du profil d'accueil, avant le tutoriel (js/app/first-profile.js).
+    if (typeof profileChoiceNeeded === 'function' && profileChoiceNeeded()) showFirstProfileChooser();
     // Lien ou QR code d'une classe (?classe=CODE) : on ouvre directement le salon des élèves.
     if (typeof classOpenFromLink === 'function') classOpenFromLink();
 

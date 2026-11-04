@@ -60,8 +60,10 @@ const test = base.test.extend({
             body: JSON.stringify({ version: 8, sources: {}, layers: [{ id: 'fond', type: 'background', paint: { 'background-color': '#dbe9f5' } }] })
         }));
         await page.addInitScript(() => {
+            // Sauf pour un test de premier lancement (premier-lancement.spec.js) : il pose ce drapeau de session,
+            // et repart d'un appareil neuf, où l'on propose le choix du profil puis le tutoriel.
             try {
-                localStorage.setItem('historiaxe_onboarding_v1', JSON.stringify({ completed: true, shownSteps: [] }));
+                if (!sessionStorage.getItem('historiaxe_premier_lancement')) localStorage.setItem('historiaxe_onboarding_v1', JSON.stringify({ completed: true, shownSteps: [] }));
             } catch (e) { /* stockage indisponible : le tutoriel s'affichera, tant pis */ }
             // La présentation de Clio (carte du premier passage sur le Chemin) couvrirait les clics des
             // parcours qui n'en parlent pas : elle est donc déjà vue. clio.spec.js la remet à zéro.

@@ -25,19 +25,18 @@ var Onboarding = (function () {
 
     // Les identifiants d'origine (welcome, daily_or_categories, modes, first_xp) sont gardés tels quels : un
     // joueur au milieu de l'ancien tutoriel ne revoit pas ce qu'il a déjà vu.
-    var STEPS = ['welcome', 'path', 'rewards', 'daily_or_categories', 'revise', 'more', 'profile',
-        'path_screen', 'modes_play', 'modes', 'first_xp'];
-
-    // Le tour du menu principal, dans l'ordre. `target` : ce que la bulle éclaire (aucun : bulle centrée).
-    var MENU_TOUR = [
-        { id: 'welcome', target: null, nextKey: 'onboarding.lets_go_btn', nextFallback: "C'est parti" },
-        { id: 'path', target: '#btn-path' },
-        { id: 'rewards', target: '.rewards-bar' },
-        { id: 'daily_or_categories', target: '#btn-daily' },
-        { id: 'revise', target: '#btn-reviser' },
-        { id: 'more', target: '#quick-actions-2' },
-        { id: 'profile', target: '.profile-btn', nextKey: 'onboarding.got_it_label', nextFallback: 'Compris !' }
-    ];
+    // Le tutoriel dépend du profil d'accueil choisi (voir ViewProfile.tour dans js/viewProfileCore.js) : ses bulles du
+    // menu, et les pas qui comptent pour « terminé ». Repli sur « Tout public » si le module de profil est absent.
+    function currentTour() {
+        var profile = (typeof currentViewProfile === 'function') ? currentViewProfile() : 'culture';
+        return ViewProfile.tour(profile);
+    }
+    // Le bouton de la dernière bulle du menu (« C'est parti » pour la bienvenue, « Compris ! » pour le profil).
+    function nextKeyFor(id) {
+        if (/^welcome/.test(id)) return { key: 'onboarding.lets_go_btn', fallback: "C'est parti" };
+        if (/^profile/.test(id)) return { key: 'onboarding.got_it_label', fallback: 'Compris !' };
+        return null;
+    }
 
     // Textes de repli (français), utilisés si le pack de langue n'a pas encore la clé.
     var FALLBACK = {
@@ -47,6 +46,14 @@ var Onboarding = (function () {
         daily: ["🎯 Les Défis", "Le Défi du jour : 10 événements à remettre dans l'ordre, en 2 minutes chrono. C'est le point de départ de ta série quotidienne 🔥. Il y a aussi un Défi hebdomadaire et un Défi de simultanéité, avec classement."],
         revise: ["🧠 Réviser", "Le jeu retient tes erreurs et te les repropose au bon moment (répétition espacée). Le chiffre entre parenthèses, c'est le nombre d'événements à revoir aujourd'hui."],
         more: ["🕹️ Et aussi…", "La Salle de jeux (arcade : Tetris des siècles, Snake, Pac-Man…), l'Atelier (convertisseurs, calendriers, repères, cartes historiques) et l'Atlas, qui place tous les événements sur une carte."],
+        welcome_scolaire: ["👋 Bienvenue, profil Scolaire !", "Les programmes scolaires sont en tête des catégories, et l'accueil reste complet. Remets des événements dans l'ordre, retrouve des dates, explore des cartes… Un tour rapide, à passer quand tu veux."],
+        welcome_concours: ["👋 Bienvenue, profil Concours !", "Un accueil sans jeu, qui va droit au but : Favoris, Réviser, l'Atelier et Reprendre. Les catégories de concours sont en tête. Un tour rapide, à passer quand tu veux."],
+        concours_rows: ["🎓 Ton accueil", "Favoris garde tes événements à revoir ; Réviser propose les révisions du jour ; l'Atelier regroupe convertisseurs, calendriers, repères et cartes, avec la Salle de jeux et l'Atlas ; Reprendre rouvre ton dernier thème."],
+        profile_concours: ["🏆 Ton profil", "Le Chemin, les pièces, les amis et les trophées sont dans Profil et Trophées, en haut. Les réglages ⚙ te permettent de changer de profil ou de revoir ce tutoriel."],
+        welcome_religieux: ["👋 Bienvenue, profil Religieux !", "L'accueil est tourné vers les textes : les outils de « Bible et tradition » sont en boutons ronds, et les catégories commencent par Religions et croyances. Un tour rapide, à passer quand tu veux."],
+        religieux_textes: ["📜 Textes, dictionnaires, analyse", "Textes propose le Tanakh, la Torah et les textes essentiels. Dictionnaires donne l'hébreu et l'araméen. Guématria calcule la valeur numérique d'un mot. Réviser lance les jeux religieux et la roue des fêtes."],
+        religieux_cartes: ["🗺️ Cartes, généalogie, mesures, sainteté", "Cartes ouvre les cartes bibliques. Généalogie propose le Tanakh, les Sages et la Hassidout. Mesures donne les poids et mesures de la Bible. Sainteté regroupe les sacrifices, la tsaraat et les unions interdites."],
+        profile_religieux: ["🏆 Ton profil", "Le Chemin, les pièces, les amis, l'Atelier et Favoris sont dans Profil et Trophées, en haut. Les réglages ⚙ te permettent de changer de profil ou de revoir ce tutoriel."],
         profile: ["🏆 Ton profil", "En haut : tes trophées et ton grade 🏆, la ligue de la semaine 🥇 et les réglages ⚙ (c'est là que tu peux revoir ce tutoriel). Cherche un thème dans la barre de recherche, ou ouvre une catégorie plus bas."],
         path_screen: ["🗺️ La carte des mondes", "Touche un monde pour ouvrir ses niveaux. Un niveau enchaîne plusieurs épreuves ; réussis-le pour débloquer le suivant. Le Monde 0 explique comment les historiens découpent le temps : tu peux le passer si tu le connais déjà."],
         modes_play: ["▶ Jouer", "Un seul tap pour lancer ta partie favorite (Classique au départ). Tu peux changer ce mode dans les Réglages."],
@@ -74,13 +81,14 @@ var Onboarding = (function () {
         var s = state();
         s.shownSteps = s.shownSteps || [];
         if (s.shownSteps.indexOf(step) === -1) s.shownSteps.push(step);
-        if (s.shownSteps.length >= STEPS.length) s.completed = true;
+        var steps = currentTour().steps;
+        if (steps.every(function (id) { return s.shownSteps.indexOf(id) !== -1; })) s.completed = true;
         onboardingSave(s);
     }
 
     function skipAll() {
         if (typeof onboardingSave === 'function') {
-            onboardingSave({ completed: true, shownSteps: STEPS.slice(), skippedAt: Date.now() });
+            onboardingSave({ completed: true, shownSteps: currentTour().steps.slice(), skippedAt: Date.now() });
         }
         teardown();
     }
@@ -176,8 +184,9 @@ var Onboarding = (function () {
 
     // Le prochain pas du tour du menu qui n'a pas encore été vu et dont la cible est à l'écran.
     function nextMenuStep() {
-        for (var i = 0; i < MENU_TOUR.length; i++) {
-            var step = MENU_TOUR[i];
+        var menu = currentTour().menu;
+        for (var i = 0; i < menu.length; i++) {
+            var step = menu[i];
             if (hasShown(step.id)) continue;
             if (step.target && !document.querySelector(step.target)) continue;
             return step;
@@ -195,7 +204,7 @@ var Onboarding = (function () {
             targetSelector: step.target || undefined,
             title: texts.title,
             text: texts.text,
-            nextLabel: step.nextKey ? ob(step.nextKey, step.nextFallback) : undefined,
+            nextLabel: nextKeyFor(step.id) ? ob(nextKeyFor(step.id).key, nextKeyFor(step.id).fallback) : undefined,
             onNext: function () { setTimeout(showMenuStep, 250); }
         });
     }
@@ -203,7 +212,8 @@ var Onboarding = (function () {
     // Le menu principal est le premier écran de l'app (l'accueil n'est qu'un écran de chargement) :
     // le tour s'y déroule bulle après bulle, et reprend là où il s'était arrêté si on le quitte.
     function onCategoriesScreen() {
-        if (isDone()) return;
+        // Le choix du profil (premier lancement, js/app/first-profile.js) passe avant le tutoriel : il le relance ensuite.
+        if (isDone() || document.getElementById('first-profile-chooser')) return;
         setTimeout(showMenuStep, 300);
     }
 

@@ -123,3 +123,55 @@ test('« Religions, croyances et mythologies » ne s\'appelle « Religions et cr
     assert.equal(ViewProfile.displayName('culture', 'Religions, croyances et mythologies'), 'Religions, croyances et mythologies');
     assert.equal(ViewProfile.displayName('religieux', 'Autre'), 'Autre');
 });
+
+test('premier lancement : le choix du profil est proposé une fois, et jamais à un joueur existant', () => {
+    // Aucun réglage ni tutoriel enregistré : on propose le choix.
+    assert.equal(ViewProfile.needsChoice(null, false), true);
+    // Des réglages sans profil (un joueur qui a déjà changé un autre réglage) : on propose aussi.
+    assert.equal(ViewProfile.needsChoice({ portraitCollection: 'color' }, false), true);
+    // Un profil déjà choisi : rien.
+    assert.equal(ViewProfile.needsChoice({ viewProfile: 'religieux' }, false), false);
+    // Un tutoriel déjà enregistré (joueur existant) : rien, même sans profil.
+    assert.equal(ViewProfile.needsChoice(null, true), false);
+    // Un profil inconnu n'est pas un choix.
+    assert.equal(ViewProfile.needsChoice({ viewProfile: 'n-importe-quoi' }, false), true);
+});
+
+test('tutoriel par profil : chaque profil a son premier pas de bienvenue et son pas de profil, sans identifiant en double', () => {
+    for (const p of ViewProfile.PROFILES) {
+        const { menu, steps } = ViewProfile.tour(p);
+        const ids = menu.map((s) => s.id);
+        assert.equal(new Set(ids).size, ids.length, p + ' : identifiants de pas en double');
+        assert.equal(new Set(steps).size, steps.length, p + ' : pas en double');
+        assert.ok(ids[0].indexOf('welcome') === 0, p + ' commence par la bienvenue');
+        assert.ok(ids[ids.length - 1].indexOf('profile') === 0, p + ' finit par le profil');
+        // Les pas des écrans qui suivent sont communs à tous les profils.
+        assert.deepEqual(steps.slice(-4), ['path_screen', 'modes_play', 'modes', 'first_xp'], p);
+    }
+});
+
+test('tutoriel par profil : chaque bulle éclaire un élément qui existe sur l\'accueil de son profil', () => {
+    for (const p of ViewProfile.PROFILES) {
+        const l = ViewProfile.layout(p);
+        for (const step of ViewProfile.tour(p).menu) {
+            if (step.target === '#quick-actions-1') assert.ok(l.row1.length > 0, p + ' : ' + step.id + ' vise une rangée absente');
+            if (step.target === '#quick-actions-2') assert.ok(l.row2.length > 0, p + ' : ' + step.id + ' vise une rangée absente');
+            if (step.target === '.rewards-bar') assert.equal(l.rewardsBar, true, p + ' : ' + step.id);
+        }
+    }
+});
+
+test('tutoriel « Religieux » : les deux rangées des outils, puis le profil ; pas de pas Défis ni Chemin', () => {
+    const ids = ViewProfile.tour('religieux').menu.map((s) => s.id);
+    assert.deepEqual(ids, ['welcome_religieux', 'religieux_textes', 'religieux_cartes', 'profile_religieux']);
+});
+
+test('tutoriel « Concours » : la rangée Favoris, Réviser, Atelier, Reprendre, puis le profil', () => {
+    const ids = ViewProfile.tour('concours').menu.map((s) => s.id);
+    assert.deepEqual(ids, ['welcome_concours', 'concours_rows', 'profile_concours']);
+});
+
+test('tutoriel « Tout public » : inchangé (mêmes pas qu\'avant, sauf le pas d\'accueil qui reste « welcome »)', () => {
+    const ids = ViewProfile.tour('culture').menu.map((s) => s.id);
+    assert.deepEqual(ids, ['welcome', 'path', 'rewards', 'daily_or_categories', 'revise', 'more', 'profile']);
+});
