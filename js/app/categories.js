@@ -141,96 +141,117 @@ function initCategories() {
     const gridSection = document.createElement('section');
     gridSection.className = 'w-full';
     gridSection.style.marginTop = '24px';
+    // Les volets dépliés sous une rangée (un seul ouvert à la fois, voir HOME_PICKERS) : chacun suit le bouton
+    // qui l'ouvre, où que la disposition du profil place ce bouton (clé = bouton rond).
+    const PICKERS = {
+        genealogy: `
+        <div class="challenge-picker hidden" id="genealogy-picker">
+            <button type="button" class="challenge-picker-btn" id="btn-genealogy-tanakh">
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">תנ״ך</span>
+                <span>${t('categories.genealogy_tanakh')}</span>
+            </button>
+            <button type="button" class="challenge-picker-btn" id="btn-genealogy-sages">
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">חכמים</span>
+                <span>${t('categories.genealogy_sages')}</span>
+            </button>
+            <button type="button" class="challenge-picker-btn" id="btn-genealogy-hassidout">
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">חסידות</span>
+                <span>${t('categories.genealogy_hassidout')}</span>
+            </button>
+        </div>
+        `,
+        korbanot: `
+        <div class="challenge-picker hidden" id="holiness-picker">
+            <button type="button" class="challenge-picker-btn" id="btn-holiness-sacrifices">
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">קרבנות</span>
+                <span>${t('categories.holiness_sacrifices')}</span>
+            </button>
+            <button type="button" class="challenge-picker-btn" id="btn-holiness-tsaraat">
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">צרעת</span>
+                <span>${t('categories.holiness_tsaraat')}</span>
+            </button>
+            <button type="button" class="challenge-picker-btn" id="btn-holiness-unions">
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">עריות</span>
+                <span>${t('categories.holiness_unions')}</span>
+            </button>
+        </div>
+        `,
+        discover: `
+        <div class="challenge-picker hidden" id="discover-picker">
+            <button type="button" class="challenge-picker-btn" id="btn-discover-event">
+                <span class="challenge-picker-icon" aria-hidden="true">🕰️</span>
+                <span>${t('categories.discover_event')}</span>
+            </button>
+            <button type="button" class="challenge-picker-btn" id="btn-discover-person">
+                <span class="challenge-picker-icon" aria-hidden="true">👤</span>
+                <span>${t('categories.discover_person')}</span>
+            </button>
+            <button type="button" class="challenge-picker-btn" id="btn-discover-country">
+                <span class="challenge-picker-icon" aria-hidden="true">🚩</span>
+                <span>${t('categories.discover_country')}</span>
+            </button>
+        </div>
+        `,
+        daily: `
+        <div class="challenge-picker hidden" id="challenge-picker">
+            <button type="button" class="challenge-picker-btn" id="btn-challenge-daily">
+                <span class="challenge-picker-icon">☀️</span>
+                <span>${(typeof t === 'function' ? t('categories.special_daily') : 'Défi du jour')}</span>
+            </button>
+            <button type="button" class="challenge-picker-btn" id="btn-challenge-weekly">
+                <span class="challenge-picker-icon">🗓️</span>
+                <span>${(typeof t === 'function' ? t('categories.special_weekly') : 'Défi hebdomadaire')}</span>
+            </button>
+            <button type="button" class="challenge-picker-btn" id="btn-challenge-simul">
+                <span class="challenge-picker-icon">🌍</span>
+                <span>${(typeof t === 'function' ? t('simultaneity.challenge_title') : 'Défi de simultanéité')}</span>
+            </button>
+            <button type="button" class="challenge-picker-btn portrait-day-btn hidden" id="btn-challenge-portrait">
+                <span class="challenge-picker-icon" aria-hidden="true">🖼️</span>
+                <span class="portrait-day-text">
+                    <span class="portrait-day-title">${t('whois.daily_title')}</span>
+                    <small class="portrait-day-status" id="portrait-day-status"></small>
+                </span>
+            </button>
+        </div>
+        `,
+        dictionaries: `
+        <div class="challenge-picker hidden" id="dictionaries-picker">
+            <button type="button" class="challenge-picker-btn" id="btn-dictionary-hebrew">
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">עברית</span>
+                <span>${t('categories.dictionaries_hebrew')}</span>
+            </button>
+            <button type="button" class="challenge-picker-btn" id="btn-dictionary-aramaic">
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">ארמית</span>
+                <span>${t('categories.dictionaries_aramaic')}</span>
+            </button>
+        </div>
+        `,
+        commandments: `
+        <div class="challenge-picker hidden" id="texts-picker">
+            <button type="button" class="challenge-picker-btn" id="btn-texts-saints">
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">חיוני</span>
+                <span>${t('categories.texts_essentiel')}</span>
+            </button>
+            <button type="button" class="challenge-picker-btn" id="btn-texts-torah">
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">תיקון</span>
+                <span>${t('categories.texts_torah')}</span>
+            </button>
+            <button type="button" class="challenge-picker-btn" id="btn-texts-tanakh">
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">תנ״ך</span>
+                <span>${t('categories.texts_tanakh')}</span>
+            </button>
+        </div>
+        `,
+    };
+    const rowHtml = (keys, id) => `<div class="quick-actions-row" id="${id}">${keys.map((k) => quick[k]).join('')}</div>${keys.map((k) => PICKERS[k] || '').join('')}`;
+    // Un volet dont le bouton n'est pas sur cette disposition (ex. « Défis » hors du profil « Religieux ») reste dans le DOM, à la fin.
+    const placed = layout.row1.concat(layout.row2);
+    const strays = Object.keys(PICKERS).filter((k) => placed.indexOf(k) === -1).map((k) => PICKERS[k]).join('');
     gridSection.innerHTML = `
-                <div class="quick-actions-row" id="quick-actions-1">${layout.row1.map((key) => quick[key]).join('')}</div>
-                <div class="challenge-picker hidden" id="genealogy-picker">
-                    <button type="button" class="challenge-picker-btn" id="btn-genealogy-tanakh">
-                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">תנ״ך</span>
-                        <span>${t('categories.genealogy_tanakh')}</span>
-                    </button>
-                    <button type="button" class="challenge-picker-btn" id="btn-genealogy-sages">
-                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">חכמים</span>
-                        <span>${t('categories.genealogy_sages')}</span>
-                    </button>
-                    <button type="button" class="challenge-picker-btn" id="btn-genealogy-hassidout">
-                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">חסידות</span>
-                        <span>${t('categories.genealogy_hassidout')}</span>
-                    </button>
-                </div>
-                <div class="challenge-picker hidden" id="holiness-picker">
-                    <button type="button" class="challenge-picker-btn" id="btn-holiness-sacrifices">
-                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">קרבנות</span>
-                        <span>${t('categories.holiness_sacrifices')}</span>
-                    </button>
-                    <button type="button" class="challenge-picker-btn" id="btn-holiness-tsaraat">
-                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">צרעת</span>
-                        <span>${t('categories.holiness_tsaraat')}</span>
-                    </button>
-                    <button type="button" class="challenge-picker-btn" id="btn-holiness-unions">
-                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">עריות</span>
-                        <span>${t('categories.holiness_unions')}</span>
-                    </button>
-                </div>
-                <div class="challenge-picker hidden" id="discover-picker">
-                    <button type="button" class="challenge-picker-btn" id="btn-discover-event">
-                        <span class="challenge-picker-icon" aria-hidden="true">🕰️</span>
-                        <span>${t('categories.discover_event')}</span>
-                    </button>
-                    <button type="button" class="challenge-picker-btn" id="btn-discover-person">
-                        <span class="challenge-picker-icon" aria-hidden="true">👤</span>
-                        <span>${t('categories.discover_person')}</span>
-                    </button>
-                    <button type="button" class="challenge-picker-btn" id="btn-discover-country">
-                        <span class="challenge-picker-icon" aria-hidden="true">🚩</span>
-                        <span>${t('categories.discover_country')}</span>
-                    </button>
-                </div>
-                <div class="challenge-picker hidden" id="challenge-picker">
-                    <button type="button" class="challenge-picker-btn" id="btn-challenge-daily">
-                        <span class="challenge-picker-icon">☀️</span>
-                        <span>${(typeof t === 'function' ? t('categories.special_daily') : 'Défi du jour')}</span>
-                    </button>
-                    <button type="button" class="challenge-picker-btn" id="btn-challenge-weekly">
-                        <span class="challenge-picker-icon">🗓️</span>
-                        <span>${(typeof t === 'function' ? t('categories.special_weekly') : 'Défi hebdomadaire')}</span>
-                    </button>
-                    <button type="button" class="challenge-picker-btn" id="btn-challenge-simul">
-                        <span class="challenge-picker-icon">🌍</span>
-                        <span>${(typeof t === 'function' ? t('simultaneity.challenge_title') : 'Défi de simultanéité')}</span>
-                    </button>
-                    <button type="button" class="challenge-picker-btn portrait-day-btn hidden" id="btn-challenge-portrait">
-                        <span class="challenge-picker-icon" aria-hidden="true">🖼️</span>
-                        <span class="portrait-day-text">
-                            <span class="portrait-day-title">${t('whois.daily_title')}</span>
-                            <small class="portrait-day-status" id="portrait-day-status"></small>
-                        </span>
-                    </button>
-                </div>
-                ${layout.row2.length ? `<div class="quick-actions-row" id="quick-actions-2">${layout.row2.map((key) => quick[key]).join('')}</div>` : ''}
-                <div class="challenge-picker hidden" id="dictionaries-picker">
-                    <button type="button" class="challenge-picker-btn" id="btn-dictionary-hebrew">
-                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">עברית</span>
-                        <span>${t('categories.dictionaries_hebrew')}</span>
-                    </button>
-                    <button type="button" class="challenge-picker-btn" id="btn-dictionary-aramaic">
-                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">ארמית</span>
-                        <span>${t('categories.dictionaries_aramaic')}</span>
-                    </button>
-                </div>
-                <div class="challenge-picker hidden" id="texts-picker">
-                    <button type="button" class="challenge-picker-btn" id="btn-texts-saints">
-                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">חיוני</span>
-                        <span>${t('categories.texts_essentiel')}</span>
-                    </button>
-                    <button type="button" class="challenge-picker-btn" id="btn-texts-torah">
-                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">תיקון</span>
-                        <span>${t('categories.texts_torah')}</span>
-                    </button>
-                    <button type="button" class="challenge-picker-btn" id="btn-texts-tanakh">
-                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">תנ״ך</span>
-                        <span>${t('categories.texts_tanakh')}</span>
-                    </button>
-                </div>
+                ${rowHtml(layout.row1, 'quick-actions-1')}
+                ${layout.row2.length ? rowHtml(layout.row2, 'quick-actions-2') : ''}
+                ${strays}
             `;
     container.appendChild(gridSection);
 

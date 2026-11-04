@@ -78,8 +78,8 @@ test('profil « Religieux » : les outils de « Bible et tradition » puis l\'At
     await choisirProfil(page, 'religieux');
     const rangee1 = await page.locator('#quick-actions-1 > .quick-action').evaluateAll(els => els.map(e => e.id));
     const rangee2 = await page.locator('#quick-actions-2 > .quick-action').evaluateAll(els => els.map(e => e.id));
-    expect(rangee1).toEqual(['btn-genealogy', 'btn-tool-biblical', 'btn-tool-measures', 'btn-holiness']);
-    expect(rangee2).toEqual(['btn-tool-commandments', 'btn-dictionaries', 'btn-tool-gematria', 'btn-religious-games']);
+    expect(rangee1).toEqual(['btn-textes', 'btn-dictionaries', 'btn-tool-gematria', 'btn-religious-games']);
+    expect(rangee2).toEqual(['btn-tool-biblical', 'btn-genealogy', 'btn-tool-measures', 'btn-holiness']);
     for (const id of ['#btn-daily', '#btn-discover', '#btn-arcade', '#btn-atlas', '#btn-path']) await expect(page.locator(id)).toHaveCount(0);
     await expect(page.locator('.league-btn')).toBeHidden();
 });
@@ -102,8 +102,8 @@ test('profil « Religieux » : « Généalogie » déplie « Tanakh » (généal
     await expect(page.locator('#btn-genealogy')).toHaveAttribute('aria-expanded', 'true');
     await expect(picker.locator('button > span:last-child')).toHaveText(['Tanakh', 'Sages', 'Hassidout']);
     await expect(picker.locator('.challenge-picker-icon')).toHaveText(['תנ״ך', 'חכמים', 'חסידות']);
-    // Le volet est sous la première rangée, et un second appui le replie.
-    const rangee = await page.locator('#quick-actions-1').boundingBox();
+    // Le volet est sous la seconde rangée (où se trouve « Généalogie »), et un second appui le replie.
+    const rangee = await page.locator('#quick-actions-2').boundingBox();
     const volet = await picker.boundingBox();
     expect(volet.y).toBeGreaterThan(rangee.y + rangee.height - 1);
     await page.locator('#btn-genealogy').click();
@@ -135,8 +135,8 @@ test('profil « Religieux » : « Sainteté » (mouton) déplie « Sacrifices »
     await expect(bouton).toHaveAttribute('aria-expanded', 'true');
     await expect(picker.locator('button > span:last-child')).toHaveText(['Sacrifices', 'Plaies', 'Unions']);
     await expect(picker.locator('.challenge-picker-icon')).toHaveText(['קרבנות', 'צרעת', 'עריות']);
-    // Le volet est sous la première rangée ; ouvrir « Généalogie » referme « Sainteté » (un seul volet à la fois).
-    const rangee = await page.locator('#quick-actions-1').boundingBox();
+    // Le volet est sous la seconde rangée (où se trouve « Sainteté ») ; ouvrir « Généalogie » referme « Sainteté » (un seul volet à la fois).
+    const rangee = await page.locator('#quick-actions-2').boundingBox();
     const volet = await picker.boundingBox();
     expect(volet.y).toBeGreaterThan(rangee.y + rangee.height - 1);
     await page.locator('#btn-genealogy').click();
@@ -228,8 +228,8 @@ test('profil « Religieux » : « Dictionnaires » déplie « Hébreu » et « A
     await expect(page.locator('#btn-dictionaries')).toHaveAttribute('aria-expanded', 'true');
     await expect(picker.locator('button > span:last-child')).toHaveText(['Hébreu', 'Araméen']);
     await expect(picker.locator('.challenge-picker-icon')).toHaveText(['עברית', 'ארמית']);
-    // Le volet est sous la grille de boutons ronds, pas au-dessus.
-    const grille = await page.locator('#quick-actions-2').boundingBox();
+    // Le volet est sous la grille de boutons ronds (« Dictionnaires » est en première rangée), pas au-dessus.
+    const grille = await page.locator('#quick-actions-1').boundingBox();
     const volet = await picker.boundingBox();
     expect(volet.y).toBeGreaterThan(grille.y + grille.height - 1);
     // Un second appui replie.
@@ -252,7 +252,7 @@ test('profil « Religieux » : « Dictionnaires » déplie « Hébreu » et « A
 test('profil « Religieux » : « Religions et croyances » en premier, CAPES masqué, puis l\'ordre voulu', async ({ page }) => {
     await choisirProfil(page, 'religieux');
     const titres = await page.locator('#cat-grid h4').allInnerTexts();
-    expect(titres.slice(0, 5)).toEqual(['Religions et croyances', 'Programmes scolaires', 'Culture générale', 'Histoires nationales', 'Personnages illustres']);
+    expect(titres.slice(0, 6)).toEqual(['Religions et croyances', 'Personnages illustres', 'Histoires nationales', 'Culture générale', 'Programmes scolaires', '🎨 Mes thèmes personnalisés']);
     expect(titres.join('|')).not.toContain('CAPES');
 });
 

@@ -70,10 +70,10 @@ test('les quatre profils, dans l\'ordre de la grille des réglages (haut gauche,
     assert.equal(ViewProfile.normalize('religieux'), 'religieux');
 });
 
-test('« religieux » : les outils de « Bible et tradition », puis « Réviser » (Salle de jeux religieuse), aucun élément de jeu', () => {
+test('« religieux » : Textes, Dictionnaires, Guématria et Réviser en première rangée, les outils Cartes, Généalogie, Mesures et Sainteté en seconde, aucun élément de jeu', () => {
     const l = ViewProfile.layout('religieux');
-    assert.deepEqual(l.row1, ['genealogy', 'biblical', 'measures', 'korbanot']);
-    assert.deepEqual(l.row2, ['commandments', 'dictionaries', 'gematria', 'religiousGames']);
+    assert.deepEqual(l.row1, ['commandments', 'dictionaries', 'gematria', 'religiousGames']);
+    assert.deepEqual(l.row2, ['biblical', 'genealogy', 'measures', 'korbanot']);
     // L'Atelier n'est plus sur l'accueil : il reste dans « Profil et Trophées ».
     assert.ok(ViewProfile.layout('religieux').moreInProfile.indexOf('tools') !== -1);
     assert.equal(l.rewardsBar || l.pathCard || l.league || l.greeting, false);
@@ -94,7 +94,7 @@ test('« religieux » : rien ne disparaît, Favoris, Réviser, Reprendre et le r
     }
 });
 
-test('« religieux » : catégories dans l\'ordre voulu, « Religions et croyances » en tête, CAPES masqué', () => {
+test('« religieux » : catégories dans l\'ordre voulu (Religions et croyances, Personnages illustres, Histoires nationales, Culture générale, Programmes scolaires, Mes thèmes), CAPES masqué', () => {
     const pack = [
         { nom: 'Culture générale', subcategories: [{ nom: 'Arts' }, { nom: 'Religions, croyances et mythologies' }] },
         { nom: 'Personnages illustres', subcategories: [] },
@@ -105,7 +105,7 @@ test('« religieux » : catégories dans l\'ordre voulu, « Religions et croyanc
     ];
     const entries = ViewProfile.homeEntries('religieux', pack);
     const noms = entries.map((e) => e.kind === 'sub' ? e.label : pack[e.ci].nom);
-    assert.deepEqual(noms, ['Religions et croyances', 'Programmes scolaires', 'Culture générale', 'Histoires nationales', 'Personnages illustres', '🎨 Mes thèmes personnalisés']);
+    assert.deepEqual(noms, ['Religions et croyances', 'Personnages illustres', 'Histoires nationales', 'Culture générale', 'Programmes scolaires', '🎨 Mes thèmes personnalisés']);
     assert.deepEqual(entries[0], { kind: 'sub', ci: 0, path: [1], label: 'Religions et croyances' });
 });
 
