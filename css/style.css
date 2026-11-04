@@ -15635,18 +15635,14 @@ body[data-view-profile="religieux"] .league-btn {
 /* Téléphone : plus de place pour le texte, marge de droite pour les versets, bouton voyelles plus petit */
 @media screen and (max-width: 600px) {
     .tk-book { padding-left: 0.4em; padding-right: 0; }
-    .tk-page { font-size: 0.7em; }
     .tk-page table { width: calc(100% - 3em); }
 }
 .tk-placeholder { display: block; }
-.tk-page { display: flex; justify-content: center; font-family: var(--torah-font); color: var(--tk-ink); }
+.tk-page { display: flex; justify-content: center; font-size: var(--tk-page-px, 20px); font-family: var(--torah-font); color: var(--tk-ink); }
 .tk-page:not(:first-child) { padding-top: 5em; }
 .tk-page:not(:last-child) { padding-bottom: 5em; border-bottom: 1px solid var(--tk-heavy); }
-@media screen and (max-width: 900px) { .tk-page { font-size: 0.9em; } }
-@media screen and (max-width: 800px) { .tk-page { font-size: 0.8em; } }
-@media screen and (max-width: 700px) { .tk-page { font-size: 0.7em; } }
 
-.tk-line { position: relative; text-align: justify; line-height: 100%; display: flex; justify-content: space-between; }
+.tk-line { white-space: normal; position: relative; text-align: justify; line-height: 100%; display: flex; justify-content: space-between; }
 .tk-line.tk-petucha { text-align: start; }
 .tk-column { flex: 1; display: flex; justify-content: space-between; min-width: 18ch; }
 .tk-column:nth-child(2) { margin-right: 5em; width: 12em; }

@@ -51,6 +51,7 @@ function torahReaderBody() { return toolEl('torah-reader-body'); }
 function toolTorahReaderInit() {
     if (!torahReaderScrollBound) {
         torahReaderBody().addEventListener('scroll', torahReaderOnScroll, { passive: true });
+        window.addEventListener('resize', torahReaderScheduleFit);
         torahReaderBody().addEventListener('touchstart', torahReaderTouchStart, { passive: true });
         torahReaderBody().addEventListener('touchmove', torahReaderTouchMove, { passive: true });
         torahReaderBody().addEventListener('touchend', torahReaderTouchEnd, { passive: true });
@@ -73,6 +74,7 @@ function toolTorahReaderInit() {
         torahReaderRanges = TorahCore.parashaRanges(blocks, data.parashot.map(p => ({ book: p.book, c: p.c, v: p.v })));
         msg.textContent = '';
         torahReaderBuildList();
+        torahReaderFit();
         torahReaderOpenFirst();
     }).catch(() => {
         msg.textContent = t('tools.torah_error');
@@ -116,6 +118,70 @@ function torahReaderSetFont(id) {
     toolEl('screen-torah-reader').style.setProperty('--torah-font', font.stack);
     try { localStorage.setItem(TORAH_READER_FONT_KEY, font.id); } catch (e) { /* valable pour cette session */ }
     torahReaderBuildFonts();
+    torahReaderFit();
+}
+
+// Taille du texte pour que la ligne la plus longue tienne sur une seule ligne, dans la police choisie. Chaque ligne du
+// rouleau doit rester une ligne : sans cela, une police plus large (ou un Safari qui la rend autrement) coupe les lignes.
+// On mesure avec un canevas, sur les deux vues (avec voyelles et sans voyelles), et on retient la plus large.
+const TORAH_READER_MAX_PX = 26;
+let torahReaderFitTimer = 0;
+let torahReaderFit_ctx = null;   // canevas de mesure, dans la police choisie (100 px)
+let torahReaderAvailable = 0;    // largeur disponible pour une ligne (px)
+let torahReaderBasePx = 16;      // taille de base : celle des lignes typiques
+// Largeur d'un bloc, en em, dans la vue la plus large (avec voyelles ou sans voyelles).
+function torahReaderBlockEm(block) {
+    let on = '';
+    let off = '';
+    block.text.forEach(column => {
+        column.forEach(fragment => {
+            on += TorahCore.ketivText(fragment).replace(/[{}]/g, '');
+            off += TorahCore.kriText(fragment);
+        });
+        on += ' ';
+        off += ' ';
+    });
+    return Math.max(torahReaderFit_ctx.measureText(on).width, torahReaderFit_ctx.measureText(off).width) / 100;
+}
+function torahReaderFit() {
+    if (!torahReaderBlocks) return;
+    const body = torahReaderBody();
+    const family = getComputedStyle(body).fontFamily;
+    document.fonts.load('100px ' + family, 'בְּרֵאשִׁית').catch(() => {}).then(() => {
+        torahReaderFit_ctx = document.createElement('canvas').getContext('2d');
+        torahReaderFit_ctx.font = '100px ' + family;
+        torahReaderAvailable = body.clientWidth - 48;
+        // La taille de base est celle qui fait tenir 95 % des lignes ; les quelques lignes plus longues seront réduites une à une.
+        const sorted = torahReaderBlocks.map(torahReaderBlockEm).sort((a, b) => a - b);
+        const p95 = sorted[Math.floor(sorted.length * 0.95)] || 20;
+        torahReaderBasePx = Math.max(14, Math.min(TORAH_READER_MAX_PX, torahReaderAvailable / p95 * 0.97));
+        body.style.setProperty('--tk-page-px', torahReaderBasePx.toFixed(2) + 'px');
+        torahReaderRefitRendered();
+    });
+}
+
+// Réduit une ligne seulement si elle dépasse la largeur disponible : elle reste sur une seule ligne.
+function torahReaderShrinkRow(td, block) {
+    if (!torahReaderFit_ctx) return;
+    const em = torahReaderBlockEm(block);
+    if (em * torahReaderBasePx > torahReaderAvailable) {
+        td.style.fontSize = (torahReaderAvailable / em * 0.97).toFixed(2) + 'px';
+    }
+}
+
+// Après un changement de police ou de largeur, on rend de nouveau les pages affichées.
+function torahReaderRefitRendered() {
+    for (let i = 0; i < torahReaderSlots.length; i++) {
+        if (torahReaderSlots[i] && torahReaderSlots[i].classList.contains('tk-page')) {
+            torahReaderUnrender(i);
+            torahReaderRender(i);
+        }
+    }
+}
+
+function torahReaderScheduleFit() {
+    clearTimeout(torahReaderFitTimer);
+    torahReaderFitTimer = setTimeout(torahReaderFit, 150);
 }
 
 // Une option par police, avec un aperçu écrit dans sa propre police (accents compris).
@@ -325,6 +391,7 @@ function torahReaderRow(index, labels) {
         td.appendChild(aliyot);
     }
     row.appendChild(td);
+    torahReaderShrinkRow(td, block);
     return row;
 }
 
