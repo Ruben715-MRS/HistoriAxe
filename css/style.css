@@ -15706,4 +15706,8 @@ body[data-view-profile="religieux"] .league-btn {
 .torah-picker-searchrow { display: flex; align-items: center; gap: 8px; margin: 12px 0 16px; }
 .torah-picker-searchrow .torah-picker-search { flex: 1 1 auto; min-width: 0; width: auto; margin: 0; }
 .torah-week-btn { flex: none; max-width: 45%; min-height: 44px; padding: 0 12px; border: 1px solid var(--tk-heavy); border-radius: 12px; background: var(--surface); color: var(--text-dark); font-family: var(--torah-font); font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+/* Tanakh (js/app/tanakh.js) */
+.tanakh-text { margin: 16px 0 8px; font-family: var(--torah-font); direction: rtl; text-align: justify; color: var(--text-dark); }
+.tanakh-verse { margin: 0 0 14px; font-size: 22px; line-height: 1.9; }
+.tanakh-num { font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; color: var(--muted-text); margin-inline-end: 4px; }
 

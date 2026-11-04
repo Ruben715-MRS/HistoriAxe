@@ -116,3 +116,17 @@ test('Shlomo semiStam : police, licence et premier choix par défaut', () => {
     assert.match(read('js/app/torah-reader.js'), /return 'shlomo'/);
     assert.ok(sw.includes("'./assets/fonts/torah/ShlomosemiStam.woff2'"));
 });
+
+test('Tanakh : écran, registre, script et données de Ruth (4 chapitres, 85 versets, licence domaine public)', () => {
+    assert.ok(html.includes('id="screen-tool-tanakh"') && html.includes("openTool('tanakh', 'screen-tools')"));
+    assert.match(tools, /tanakh: 'screen-tool-tanakh'/);
+    assert.match(tools, /tanakh: toolTanakhInit/);
+    assert.ok(sw.includes("'./js/app/tanakh.js'"));
+    const ruth = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh/ruth.json'), 'utf8'));
+    assert.deepEqual(ruth.chapters.map((c) => c.length), [22, 23, 18, 22]);
+    assert.equal(ruth.license, 'Public Domain');
+    assert.doesNotMatch(read('js/app/tanakh.js'), /innerHTML/);
+    for (const k of ['tanakh_title', 'tanakh_desc', 'tanakh_intro', 'tanakh_chapter_option', 'tanakh_vowels_full', 'tanakh_vowels_consonants', 'tanakh_source']) {
+        assert.ok(k in ui, 'clé absente : tools.' + k);
+    }
+});
