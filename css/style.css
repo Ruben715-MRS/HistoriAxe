@@ -5308,10 +5308,17 @@ textarea.form-input {
     color: var(--ink, #0f172a);
 }
 
+/* Survol et focus : bleu de marque et texte blanc, comme le profil choisi dans les réglages (valable en mode sombre). */
 .first-profile-choice:hover,
 .first-profile-choice:focus-visible {
     border-color: var(--primary-blue, #001a4b);
-    background: #f1f5fb;
+    background: var(--primary-blue, #001a4b);
+    color: #fff;
+}
+
+.first-profile-choice:hover .first-profile-desc,
+.first-profile-choice:focus-visible .first-profile-desc {
+    color: rgba(255, 255, 255, 0.88);
 }
 
 .first-profile-name {

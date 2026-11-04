@@ -4,10 +4,10 @@
 
 // Les quatre profils, dans l'ordre des réglages. Textes de repli français, comme le tutoriel (js/onboarding.js).
 const FIRST_PROFILE_CHOICES = [
-    { value: 'culture', label: 'Tout public', desc: "L'accueil complet : défis, jeux, Chemin du temps et Atelier." },
-    { value: 'scolaire', label: 'Scolaire', desc: "Les programmes scolaires en tête, avec l'accueil complet." },
-    { value: 'concours', label: 'Concours', desc: 'Un accueil sans jeu : favoris, révisions, Atelier et reprise.' },
-    { value: 'religieux', label: 'Religieux', desc: 'Les outils de « Bible et tradition » en boutons ronds, et les catégories religieuses en tête.' }
+    { value: 'culture', label: 'Tout public', desc: "L'expérience complète pour explorer l'Histoire en toute liberté ! Idéal pour les curieux et les passionnés." },
+    { value: 'scolaire', label: 'Scolaire', desc: "Pensé pour les collégiens et lycéens : révise efficacement tes cours et maîtrise tes programmes !" },
+    { value: 'concours', label: 'Concours', desc: "Taillé pour les candidats au CAPES et à l'agrégation : un espace épuré, sans distraction pour aller à l'essentiel." },
+    { value: 'religieux', label: 'Religieux', desc: "Conçu pour l'étude biblique au quotidien : intègre et approfondis les textes fondamentaux ainsi que la tradition juive." }
 ];
 
 // Le texte de la langue si la clé existe, sinon le repli français (une clé absente de ui/*.json rend la clé elle-même).
