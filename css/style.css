@@ -12652,6 +12652,111 @@ body[data-view-profile="religieux"] .league-btn {
     pointer-events: none;
 }
 
+/* Une carte reprise d'une image (« les royaumes vers 830 ») : les noms ont l'allure de la source — majuscules grasses noires pour les royaumes, gris pour les
+   peuples, italique bleu pour la mer, points blancs cernés de noir pour les villes, étoiles pour les capitales — et la taille qu'ils ont sur l'image : `--bib-k`
+   (pixels d'écran par pixel d'image) suit le zoom (js/app/biblical-maps.js). Le texte reste lisible aux deux thèmes, la carte gardant ses couleurs. */
+.bib-map.bib-atlas {
+    --bib-k: 0.3;
+    --bib-gap: max(7px, calc(var(--bib-k) * 26px));
+}
+
+.bib-atlas .bib-label {
+    max-width: none;
+    white-space: pre;
+    text-shadow: none;
+    font-family: Arial, 'Liberation Sans', Helvetica, sans-serif;
+}
+
+.bib-atlas .bib-label small {
+    display: none;
+}
+
+.bib-atlas .bib-pin.bib-region .bib-label strong {
+    font-size: max(8px, calc(var(--bib-k) * 52px));
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0;
+    color: #000000;
+}
+
+.bib-atlas .bib-pin.bib-region.tone-tribe .bib-label strong {
+    font-size: max(8px, calc(var(--bib-k) * 56px));
+    color: #646360;
+}
+
+.bib-atlas .bib-pin.bib-water .bib-label strong {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: max(9px, calc(var(--bib-k) * 66px));
+    font-weight: 700;
+    line-height: 1.15;
+    color: #0b74a0;
+}
+
+.bib-atlas .bib-pin.bib-city .bib-label strong {
+    font-size: max(8px, calc(var(--bib-k) * 38px));
+    font-weight: 400;
+    color: #000000;
+}
+
+.bib-atlas .bib-pin.bib-city .bib-mark {
+    box-sizing: border-box;
+    width: max(8px, calc(var(--bib-k) * 26px));
+    height: max(8px, calc(var(--bib-k) * 26px));
+    border: max(2px, calc(var(--bib-k) * 6px)) solid #000000;
+    background: #ffffff;
+    box-shadow: none;
+}
+
+.bib-atlas .bib-pin.bib-city.is-selected .bib-mark {
+    box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px #000000;
+}
+
+.bib-atlas .bib-pin.bib-city.is-capital .bib-mark {
+    width: max(14px, calc(var(--bib-k) * 54px));
+    height: max(14px, calc(var(--bib-k) * 54px));
+    border: 0;
+    border-radius: 0;
+    background: #000000;
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.bib-atlas .bib-pin.bib-city.is-capital .bib-mark::after {
+    content: '';
+    position: absolute;
+    inset: 17%;
+    background: #ffffff;
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.bib-atlas .bib-pin.bib-city.side-right .bib-label { left: calc(50% + var(--bib-gap)); }
+.bib-atlas .bib-pin.bib-city.side-left .bib-label { right: calc(50% + var(--bib-gap)); }
+.bib-atlas .bib-pin.bib-city.side-bottom .bib-label { top: calc(50% + var(--bib-gap)); }
+.bib-atlas .bib-pin.bib-city.side-top .bib-label { bottom: calc(50% + var(--bib-gap)); }
+
+/* La flèche du nord, en haut à gauche de la carte, comme sur la source. */
+.bib-north {
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    color: #1e1a17;
+    font: italic 700 17px Georgia, 'Times New Roman', serif;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.bib-north i {
+    display: block;
+    width: 13px;
+    height: 24px;
+    background: #1e1a17;
+    clip-path: polygon(50% 0, 100% 100%, 50% 82%, 0 100%);
+}
+
 .bib-route-num {
     display: inline-flex;
     align-items: center;
