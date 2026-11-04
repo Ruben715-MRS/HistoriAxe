@@ -11,8 +11,8 @@ const sea = C.prepare(JSON.parse(fs.readFileSync(path.join(root, 'assets/geo/sea
 const get = id => { const m = B.mapById(id); return { map: m, places: B.placesOf(m) }; };
 const named = (places, id) => places.find(p => p.id === id);
 
-test('quatre cartes, aux identifiants uniques et aux champs complets', () => {
-    assert.deepEqual(B.MAPS.map(m => m.id), ['abraham', 'guerre', 'jacob', 'desert', 'ebal', 'tribus']);
+test('les cartes, aux identifiants uniques et aux champs complets', () => {
+    assert.deepEqual(B.MAPS.map(m => m.id), ['abraham', 'guerre', 'jacob', 'desert', 'ebal', 'tribus', 'royaumes']);
     B.MAPS.forEach(m => {
         ['name', 'icon', 'ref', 'summary'].forEach(k => assert.ok(m[k] && String(m[k]).length >= 1, m.id + ' ' + k));
         assert.ok(m.summary.length > 120, m.id + ' résumé');
@@ -173,4 +173,20 @@ test('le partage par tribu : douze zones (Siméon fondu dans Juda, Manassé en d
 test('les eaux : des anneaux fermés et des fleuves de deux points au moins', () => {
     B.HYDRO.lakes.forEach(l => { assert.ok(l.ring.length >= 6, l.id); assert.ok(l.ring.every(p => p.length === 2 && p.every(Number.isFinite)), l.id + ' points valides'); });
     B.HYDRO.rivers.forEach(r => assert.ok(r.pts.length >= 3, r.id));
+});
+
+test('les royaumes vers 830 : royaumes en anneaux simples, étiquette dans son royaume, crédit CC BY-SA affiché', () => {
+    const H = require('../js/historyMapsCore.js');
+    const { map, places } = get('royaumes');
+    assert.equal(map.zones.length, 8);
+    assert.equal(new Set(map.zones.map(z => z.id)).size, map.zones.length);
+    map.zones.forEach(z => {
+        assert.match(z.color, /^#[0-9a-f]{6}$/i, z.id + ' couleur');
+        assert.equal(H.selfIntersection(z.ring), null, z.id + ' se recoupe');
+        const prepared = C.prepare({ type: 'Polygon', coordinates: [B.closeRing(z.ring)] });
+        const label = named(places, z.id + '-r');
+        assert.ok(label, z.id + ' sans étiquette de royaume');
+        assert.ok(C.contains(prepared, label.c[0], label.c[1]), z.id + ' : l\'étiquette est hors de son royaume');
+    });
+    assert.ok(map.sections.some(s => s.items.some(i => /CC BY-SA 4\.0/.test(i.t))), 'crédit de la carte source');
 });

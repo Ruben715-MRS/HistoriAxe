@@ -387,6 +387,83 @@
                 { id: 'tiberiade', kind: 'water', n: 'Lac de Tibériade', he: 'ים כנרת', c: [35.82, 32.80], lv: 1 },
                 { id: 'mer-morte', kind: 'water', n: 'Mer Morte', he: 'ים המלח', c: [35.25, 31.45], lv: 1 }
             ]
+        },
+        {
+            id: 'royaumes', icon: '👑', name: 'Les royaumes autour d\'Israël vers 830 av. J.-C.', ref: 'Amos 1 – 2 ; 2 Rois 8 – 13',
+            summary: "Vers 830 av. J.-C., le royaume d'Israël occupe le nord, avec Samarie pour capitale, et le royaume de Juda le sud, avec Jérusalem. À l'est du Jourdain, Ammon, Moab et Édom se tiennent à leurs frontières, et Aram-Damas, au nord-est, est le voisin le plus puissant. Sur la côte, les Phéniciens (Tyr, Sidon, Byblos) et les cités philistines (Gath, Ashdod, Ashkelon, Gaza) commercent avec les royaumes. Au-delà, l'Égypte au sud-ouest et l'Assyrie au nord-est encadrent la scène. Amos, au chapitre 1, énumère ces peuples l'un après l'autre.",
+            views: [
+                { id: 'monde', label: 'Le Proche-Orient', bounds: [[32.0, 29.0], [44.0, 35.8]] },
+                { id: 'royaumes', label: 'Israël et ses voisins', bounds: [[34.3, 29.4], [37.4, 34.3]], full: true }
+            ],
+            legend: [
+                { color: '#8fcf7e', text: "Royaume d'Israël (nord, capitale Samarie)" },
+                { color: '#d6d24a', text: 'Royaume de Juda (sud, capitale Jérusalem)' },
+                { color: '#b7a3dc', text: 'Aram-Damas (nord-est)' },
+                { color: '#f0a95a', text: 'Ammon' },
+                { color: '#e0699f', text: 'Moab' },
+                { color: '#e8896a', text: 'Édom' },
+                { color: '#6fb4e3', text: 'Cités philistines' },
+                { color: '#f2b8a2', text: 'Cités phéniciennes' }
+            ],
+            sections: [
+                { title: 'Les peuples de la carte', items: [
+                    { t: "Israël, Juda, Aram-Damas, Ammon, Moab, Édom" },
+                    { t: 'Philistins (Gath, Ashdod, Ashkelon, Gaza) et Phéniciens (Tyr, Sidon, Byblos)' },
+                    { t: "Égypte et Assyrie, aux limites de la carte" }
+                ] },
+                { title: 'Source', items: [
+                    { t: "Dessin à la main, d'après « Royaumes autour d'Israël en 830 » (Wikimedia Commons, CC BY-SA 4.0). Cette carte dérivée est partagée dans les mêmes conditions." }
+                ] }
+            ],
+            zones: [
+                { id: 'phenicie', color: '#f2b8a2', ring: [[35.00, 32.95], [35.15, 33.25], [35.35, 33.55], [35.55, 33.90], [35.65, 34.15], [35.85, 34.50], [35.95, 34.70], [36.00, 34.65], [35.95, 34.35], [35.80, 34.35], [35.75, 33.95], [35.60, 33.65], [35.55, 33.40], [35.50, 33.20], [35.25, 33.05]] },
+                { id: 'israel', color: '#8fcf7e', ring: [[34.95, 32.80], [35.20, 33.05], [35.50, 33.25], [35.70, 33.30], [35.90, 33.22], [36.10, 32.92], [36.15, 32.50], [36.00, 32.25], [35.80, 32.20], [35.60, 31.95], [35.40, 31.92], [35.25, 31.92], [35.10, 32.05], [34.95, 32.35]] },
+                { id: 'aram', color: '#b7a3dc', ring: [[35.70, 33.30], [35.90, 33.22], [36.10, 32.92], [36.45, 32.85], [36.75, 33.10], [37.10, 33.40], [37.20, 34.00], [36.90, 34.45], [36.45, 34.20], [36.25, 33.85], [35.95, 33.60]] },
+                { id: 'juda', color: '#d6d24a', ring: [[34.82, 31.85], [35.10, 31.95], [35.30, 31.85], [35.55, 31.70], [35.55, 31.25], [35.40, 31.00], [35.10, 30.95], [34.85, 30.90], [34.70, 31.05], [34.62, 31.35], [34.80, 31.60]] },
+                { id: 'philistie', color: '#6fb4e3', ring: [[34.30, 31.25], [34.35, 31.65], [34.50, 31.95], [34.75, 32.02], [34.82, 31.85], [34.80, 31.60], [34.62, 31.35], [34.45, 31.20]] },
+                { id: 'ammon', color: '#f0a95a', ring: [[35.80, 32.20], [36.00, 32.25], [36.20, 32.10], [36.30, 31.70], [36.15, 31.35], [35.95, 31.20], [35.75, 31.40], [35.75, 31.80], [35.70, 32.00]] },
+                { id: 'moab', color: '#e0699f', ring: [[35.55, 31.45], [35.90, 31.45], [36.00, 31.25], [35.85, 31.00], [35.60, 30.95], [35.55, 31.20]] },
+                { id: 'edom', color: '#e8896a', ring: [[35.15, 30.95], [35.60, 30.95], [35.80, 30.75], [35.75, 30.40], [35.45, 29.65], [35.10, 29.50], [34.95, 29.90], [35.05, 30.40]] }
+            ],
+            places: [
+                { id: 'mediterranee', kind: 'water', n: 'MER MÉDITERRANÉE', he: 'הים הגדול', c: [33.9, 32.2] },
+                { id: 'mer-morte', kind: 'water', n: 'Mer Morte', he: 'ים המלח', c: [35.45, 31.30], lv: 1 },
+                { id: 'egypte', kind: 'region', n: 'ÉGYPTE', he: 'מצרים', c: [32.6, 30.0] },
+                { id: 'assyrie', kind: 'region', n: 'ASSYRIE', he: 'אשור', c: [42.3, 35.3] },
+                { id: 'arabes', kind: 'region', n: 'ARABES', he: 'ערב', c: [38.6, 31.6], lv: 1 },
+                { id: 'israel-r', kind: 'region', n: 'ROYAUME D\'ISRAËL', he: 'ממלכת ישראל', c: [35.45, 32.45] },
+                { id: 'juda-r', kind: 'region', n: 'ROYAUME DE JUDA', he: 'ממלכת יהודה', c: [34.95, 31.35] },
+                { id: 'aram-r', kind: 'region', n: 'ARAM-DAMAS', he: 'ארם דמשק', c: [36.75, 33.55] },
+                { id: 'ammon-r', kind: 'region', n: 'AMMON', he: 'עמון', c: [36.05, 31.75] },
+                { id: 'moab-r', kind: 'region', n: 'MOAB', he: 'מואב', c: [35.70, 31.15] },
+                { id: 'edom-r', kind: 'region', n: 'ÉDOM', he: 'אדום', c: [35.25, 30.20] },
+                { id: 'philistie-r', kind: 'region', n: 'PHILISTINS', he: 'פלשתים', c: [34.45, 31.75], lv: 1 },
+                { id: 'phenicie-r', kind: 'region', n: 'PHÉNICIE', he: 'צידון', c: [35.55, 33.45], lv: 1 },
+                { id: 'samarie', kind: 'city', n: 'Samarie', he: 'שומרון', c: [35.19, 32.28], lv: 0, side: 'left', note: "Capitale du royaume d'Israël, bâtie par Omri sur la colline acquise à Chémer. Elle domine la carte du nord, entre Chékhem et la plaine de Jezréel.", ref: '1 Rois 16,23-24 ; 2 Rois 10,1' },
+                { id: 'chekhem', kind: 'city', lv: 1, side: 'right', note: "Ville de la montagne d'Éphraïm, au centre du pays, entre Samarie et Jérusalem. Elle est la première halte d'Abraham en Canaan.", ref: 'Genèse 12,6 ; 1 Rois 12,1' },
+                { id: 'jezreel', kind: 'city', n: 'Jezréel', he: 'יזרעאל', c: [35.30, 32.56], lv: 1, side: 'right', note: "Résidence royale du nord, où Jéhu tue Yoram, roi d'Israël, et Jézabel. Naboth y fut tué pour sa vigne, à côté du palais.", ref: '2 Rois 9,14-37 ; 1 Rois 21' },
+                { id: 'hatsor', kind: 'city', n: 'Hatsor', he: 'חצור', c: [35.55, 33.02], lv: 1, side: 'right', note: "Grande cité du nord, au-dessus du lac de Tibériade. Salomon l'avait fortifiée, avec Megiddo et Guézer.", ref: '1 Rois 9,15' },
+                { id: 'dan', kind: 'city', n: 'Dan', he: 'דן', c: [35.66, 33.24], lv: 1, side: 'left', note: "Ville du nord, à la frontière d'Israël et d'Aram : Jéroboam y avait placé un des veaux d'or.", ref: '1 Rois 12,29' },
+                { id: 'ramot', kind: 'city', n: 'Ramot-Galaad', he: 'רמות גלעד', c: [36.00, 32.55], lv: 1, side: 'left', note: "Ville frontière de Guilad, disputée entre Israël et Aram-Damas. Achab y mourut, et Jéhu y fut oint.", ref: '1 Rois 22 ; 2 Rois 8,28-9,6' },
+                { id: 'damas', kind: 'city', lv: 0, side: 'right', note: "Capitale d'Aram. Hazaël y règne vers 840 av. J.-C. et mène les guerres contre Israël.", ref: '2 Rois 8,7-15' },
+                { id: 'hazael', kind: 'region', n: 'PAYS DE HAZAËL', he: 'ארם', c: [36.85, 33.95], lv: 1, note: "Hazaël, roi d'Aram-Damas, bat Israël et menace Juda ; le royaume se tient au nord-est de la carte.", ref: '2 Rois 8,28 ; 10,32-33' },
+                { id: 'tyr', kind: 'city', n: 'Tyr', he: 'צור', c: [35.31, 33.30], lv: 0, side: 'left', note: "Cité phénicienne, grand port de commerce. Elle fournit des bois et des artisans pour les bâtisseurs de Jérusalem et de Samarie.", ref: 'Amos 1,9-10 ; 1 Rois 5' },
+                { id: 'sidon', kind: 'city', n: 'Sidon', he: 'צידון', c: [35.42, 33.60], lv: 1, side: 'right', note: "Cité phénicienne, au nord de Tyr. Jézabel, qu'Achab épouse, est fille du roi de Sidon.", ref: '1 Rois 16,31' },
+                { id: 'byblos', kind: 'city', n: 'Byblos', he: 'גבל', c: [35.70, 34.12], lv: 1, side: 'right', note: "Cité phénicienne au nord de Sidon, parmi les plus anciennes de la côte. Ses bâtisseurs travaillent le bois de cèdre du Liban.", ref: '1 Rois 5,32 ; Ézéchiel 27,9' },
+                { id: 'jerusalem', kind: 'city', lv: 0, side: 'right', note: "Capitale du royaume de Juda, avec le Temple de Salomon. Joas, roi de Juda, y règne et fait réparer la Maison de D.ieu.", ref: '1 Rois 11,42 ; 2 Rois 12,5-17' },
+                { id: 'hebron', kind: 'city', lv: 1, side: 'left', note: "Cité des patriarches, dans les collines de Juda, avant d'être la première capitale de David.", ref: 'Genèse 23 ; 2 Samuel 2,1-4' },
+                { id: 'lakhish', kind: 'city', n: 'Lakhish', he: 'לכיש', c: [34.85, 31.56], lv: 1, side: 'left', note: "Place forte de Juda, à l'ouest de Hébron, sur la route de la côte. Elle est fortifiée par Roboam.", ref: '2 Chroniques 11,9' },
+                { id: 'beersheva', kind: 'city', lv: 1, side: 'left', note: "Extrême sud du royaume de Juda, « de Dan à Béer-Chéva », formule qui dit toute l'étendue du pays.", ref: '2 Rois 23,8 ; Amos 8,14' },
+                { id: 'arad', kind: 'city', n: "'Arad", he: 'ערד', c: [35.21, 31.26], lv: 1, side: 'right', note: "Cité du Néguev, au sud de Hébron, sur la frontière méridionale de Juda.", ref: 'Nombres 21,1 ; Josué 12,14' },
+                { id: 'gath', kind: 'city', n: 'Gath', he: 'גת', c: [34.77, 31.71], lv: 1, side: 'right', note: "Une des cinq cités philistines, qu'Hazaël attaque avant de monter vers Jérusalem.", ref: '2 Rois 12,18 ; Amos 6,2' },
+                { id: 'ashdod', kind: 'city', n: 'Ashdod', he: 'אשדוד', c: [34.65, 31.80], lv: 1, side: 'left', note: "Une des cinq cités philistines de la côte. Amos la menace de jugement.", ref: 'Amos 1,8' },
+                { id: 'ashkelon', kind: 'city', n: 'Ashkelon', he: 'אשקלון', c: [34.56, 31.67], lv: 1, side: 'left', note: "Cité philistine de la côte, au sud d'Ashdod. Amos annonce sa destruction.", ref: 'Amos 1,8' },
+                { id: 'gaza', kind: 'city', n: 'Gaza', he: 'עזה', c: [34.45, 31.50], lv: 0, side: 'left', note: "Première des cités philistines dans la liste d'Amos, pour le commerce de déportés vers Édom.", ref: 'Amos 1,6-7' },
+                { id: 'rabbath', kind: 'city', n: 'Rabbath-Ammon', he: 'רבת בני עמון', c: [35.93, 31.95], lv: 0, side: 'right', note: "Capitale d'Ammon, au bord de l'Ammon moderne. Amos reproche à ses habitants d'avoir éventré les femmes enceintes de Galaad.", ref: 'Amos 1,13-15' },
+                { id: 'dibon', kind: 'city', n: 'Dibon', he: 'דיבון', c: [35.78, 31.40], lv: 1, side: 'left', note: "Cité de Moab, au nord de l'Arnon. Amos reproche à Moab d'avoir brûlé les os du roi d'Édom.", ref: 'Amos 2,1-3 ; Nombres 21' },
+                { id: 'petra', kind: 'city', n: 'Séla (Petra)', he: 'סלע', c: [35.44, 30.33], lv: 1, side: 'right', note: "Cité d'Édom, dans les rochers au sud de la mer Morte. Amos reproche à Édom d'avoir poursuivi son frère l'épée à la main.", ref: 'Amos 1,11-12 ; 2 Rois 14,7' },
+                { id: 'bozrah', kind: 'city', n: 'Bozra', he: 'בצרה', c: [35.52, 30.50], lv: 1, side: 'right', note: "Capitale d'Édom, sur les hauteurs de Séir.", ref: 'Amos 1,12 ; Genèse 36,33' }
+            ]
         }
     ];
 
