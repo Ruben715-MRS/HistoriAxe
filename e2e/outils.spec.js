@@ -837,11 +837,13 @@ test('dictionnaire français – hébreu : recherche dans les deux sens, famille
     await expect(page.locator('#tool-lexicon-list .lex-card[data-strong="H559"]')).toContainText('Trouvé par sa forme dans le texte');
     await expect(page.locator('#tool-lexicon-msg')).toContainText('forme');
 
-    // Un clic sur la racine : toute la famille (5 mots).
+    // Un clic sur la racine : toute la famille (6 mots). La carte à cliquer est celle de « roi », pas celle de « ויאמר » (racine אמר).
+    await page.locator('#tool-lexicon-input').fill('roi');
+    await expect(page.locator('#tool-lexicon-list .lex-card').first()).toHaveAttribute('data-strong', 'H4428');
     await page.locator('#tool-lexicon-list .lex-card').first().getByRole('button', { name: /Voir tous les mots de la racine/ }).click();
     await expect(page.locator('#tool-lexicon-input')).toHaveValue('מלך');
-    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(5);
-    await expect(page.locator('#tool-lexicon-msg')).toContainText('5 mots');
+    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(6);
+    await expect(page.locator('#tool-lexicon-msg')).toContainText('6 mots');
 
     // L'index des lettres : 22 boutons ; le shin ouvre ses mots (dans l'ordre alphabétique), puis ses racines.
     // L'index est replié derrière un bouton ; il s'ouvre, puis se referme quand on choisit une lettre (le bouton rappelle alors la lettre).
@@ -862,10 +864,10 @@ test('dictionnaire français – hébreu : recherche dans les deux sens, famille
     expect(await page.locator('#tool-lexicon-list .lex-root-chip').count()).toBeGreaterThan(20);
     // Une racine mène à sa famille ; taper dans la recherche referme l'index.
     await page.locator('#tool-lexicon-list .lex-root-chip', { hasText: 'שבת' }).click();
-    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(2);
+    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(3);
     await expect(page.locator('#tool-lexicon-view')).toBeHidden();
     await page.locator('#tool-lexicon-input').fill('מלך');
-    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(5);
+    await expect(page.locator('#tool-lexicon-list .lex-card')).toHaveCount(6);
 
     // La légende des niveaux est repliée derrière le bouton « ? » ; un clic la déplie, un second la replie.
     await expect(page.locator('#tool-lexicon-level-help')).toBeHidden();
@@ -891,7 +893,7 @@ test('dictionnaire français – hébreu : recherche dans les deux sens, famille
     await expect(page.locator('#tool-lexicon-level-all')).toHaveAttribute('aria-pressed', 'true');
 
     // Le bouton « Guématria » ouvre l'outil avec le mot : מלך = 40 + 30 + 20 = 90.
-    await page.locator('#tool-lexicon-list .lex-card').first().getByRole('button', { name: /Guématria/ }).click();
+    await page.locator('#tool-lexicon-list .lex-card[data-strong="H4428"]').getByRole('button', { name: /Guématria/ }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-gematria');
     await expect(page.locator('#tool-gematria-big')).toHaveText('90');
     await page.locator('#screen-tool-gematria .back-btn').click();
@@ -1239,6 +1241,8 @@ test('offrandes et sacrifices : sept onglets à filtrer, additionner et parcouri
     await expect(page.locator('#kor-acc-totals')).toContainText('Vin (pour la libation) : 13 log, soit 1 hin et 1/12');
     await page.locator('#tool-korbanot-tab-moussaf').click();
     await page.locator('#kor-preset-souccot').click();
+    // Le tamid, coché plus haut, reste coché : il ajoute 14 agneaux (une issaron de farine et trois logs d'huile chacun) ; on le retire ici.
+    await page.locator('#kor-tamid').uncheck();
     await page.locator('#tool-korbanot-tab-menahot').click();
     await page.locator('#kor-acc-moussaf').click();
     await expect(page.locator('#kor-acc-totals')).toContainText('Farine : 336 issaron, soit 33,6 épha');
@@ -1349,7 +1353,7 @@ test('guématria : les quatre modes, la valeur sous chaque lettre et la réducti
 test('textes de référence : navigation entre les sections, par les onglets', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.locator('#btn-tools').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Textes de référence' }).click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Textes essentiels' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-commandments');
     expect(await page.locator('#screen-tool-commandments').innerText()).not.toContain('tools.');
 
@@ -1433,7 +1437,8 @@ test('textes de référence : navigation entre les sections, par les onglets', a
     await expect(page.locator('#tool-commandments-theme-pratiques option')).toHaveCount(8); // 7 thèmes + l'invite
     await page.locator('#tool-commandments-theme-pratiques').selectOption({ label: 'Les quatre espèces de Soukkot' });
     await expect(page.locator('#cmd-group-pratiques-soukkot')).toBeInViewport();
-    await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(10);
+    // Le menu mène à la liste sans cacher les autres : les 26 mitsvot restent affichées.
+    await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(26);
     await expect(page.locator('#cmd-group-pratiques-soukkot .cmd-item').first()).toContainText('L\'étrog');
     await page.locator('#tool-commandments-lang-he').click();
     await expect(page.locator('#cmd-group-pratiques-soukkot .cmd-item').first().locator('.cmd-heb')).toHaveText('אתרוג');
@@ -1458,9 +1463,10 @@ test('textes de référence : navigation entre les sections, par les onglets', a
     await expect(page.locator('#cmd-group-avot-qualites')).toBeInViewport();
     await expect(page.locator('#cmd-group-avot-qualites .cmd-item').first()).toContainText("L'étude");
 
-    // Les onglets font aussi revenir en arrière ; le choix « א » suit : les lois de Noé s'affichent avec leur nom hébreu.
+    // Les onglets font aussi revenir en arrière ; avec le choix « א » (repris à la main), les lois de Noé s'affichent avec leur nom hébreu.
     await page.locator('#tool-commandments-tab-noah').click();
     await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(7);
+    await page.locator('#tool-commandments-lang-he').click();
     await expect(page.locator('#tool-commandments-body .cmd-item').first().locator('.cmd-heb')).toHaveText('עבודה זרה');
 });
 
@@ -1535,6 +1541,8 @@ test('poids et mesures bibliques : distances, volumes et monnaies se convertisse
     await expect(ligne('Kilogramme')).toHaveText('≈ 25,5');
     await page.locator('#tool-measures-unit').selectOption('kg');
     await page.locator('#tool-measures-value').fill('57,6');
+    // L'avis de Gueonim reste choisi (il règle aussi la sela) : c'est l'avis Rav Naé qui donne 57,6 kg pour le talent des usages sacrés.
+    await page.locator('.measures-converter .tool-history-chips button', { hasText: 'Rav Naé' }).click();
     await expect(ligne('Talent pour usages sacrés')).toHaveText('≈ 1');
     await expect(page.locator('.measures-table.is-matrix')).toBeVisible();
     await expect(page.locator('.measures-table.is-matrix tbody tr')).toHaveCount(8);
@@ -1607,7 +1615,7 @@ test('citations : une phrase apocryphe le dit sur sa fiche, sans lien quand l\'a
 test('54 parachiot : les cinq livres dans le menu, et la numérotation continue jusqu\'à 54', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.locator('#btn-tools').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Textes de référence' }).click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Textes essentiels' }).click();
     await page.locator('#tool-commandments-tab-parachiot').click();
     await expect(page.locator('#tool-commandments-tab-parachiot')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(54);
@@ -1615,14 +1623,15 @@ test('54 parachiot : les cinq livres dans le menu, et la numérotation continue 
     await page.locator('#tool-commandments-theme-parachiot').selectOption({ label: 'Lévitique' });
     await expect(page.locator('#cmd-group-parachiot-levitique')).toBeInViewport();
     await expect(page.locator('#cmd-group-parachiot-levitique .cmd-item').first()).toContainText('Vayikra');
-    await expect(page.locator('#cmd-group-parachiot-levitique .cmd-item').first()).toContainText('24');
+    // Le numéro est dessiné par CSS (counter(list-item)) à partir du début de la liste : la liste du Lévitique commence à 24.
+    await expect(page.locator('#cmd-group-parachiot-levitique ol.cmd-list')).toHaveJSProperty('start', 24);
     await expect(page.locator('.cmd-nav-btn')).toHaveCount(1); // « précédent » seulement : c'est la dernière section
 });
 
 test('La Michna : les six ordres dans le menu, et la numérotation continue jusqu\'à 63', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.locator('#btn-tools').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Textes de référence' }).click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Textes essentiels' }).click();
     await page.locator('#tool-commandments-tab-michna').click();
     await expect(page.locator('#tool-commandments-tab-michna')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(63);
@@ -1637,7 +1646,7 @@ test('La Michna : les six ordres dans le menu, et la numérotation continue jusq
 test('Les dix épreuves d\'Abraham : les deux avis dans le menu, chacun numéroté de 1 à 10', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.locator('#btn-tools').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Textes de référence' }).click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Textes essentiels' }).click();
     await page.locator('#tool-commandments-tab-epreuves').click();
     await expect(page.locator('#tool-commandments-tab-epreuves')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(20);
@@ -1651,7 +1660,7 @@ test('Les dix épreuves d\'Abraham : les deux avis dans le menu, chacun numérot
 test('5 méguilot : les cinq livres dans le menu, et les chapitres numérotés dans chaque livre', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.locator('#btn-tools').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Textes de référence' }).click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Textes essentiels' }).click();
     await page.locator('#tool-commandments-tab-megilot').click();
     await expect(page.locator('#tool-commandments-tab-megilot')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(39);

@@ -35,9 +35,13 @@ try {
 // Trois modes : « Pirké Avot » ne montre que les maîtres du traité ; « Tannaïm » y ajoute les autres tannaïm de la Michna (`more`) ; « Avec les amoraïm »
 // montre aussi ceux de la Guémara (groupes `amoraim_israel` et `amoraim_babylonie`).
 function trIsAmora(p) { return p.grp.indexOf('amoraim') === 0; }
-function trShown(p) {
+// Le domaine seul (Guémara et Michna, ou Hassidout) : la recherche le respecte, mais pas la portée affichée.
+function trInDomain(p) {
     if (trDomain === 'hass') return !!p.hass;
-    if (p.hass) return false;
+    return !p.hass;
+}
+function trShown(p) {
+    if (!trInDomain(p)) return false;
     if (trScope === 'all') return true;
     if (trScope === 'tannaim') return !trIsAmora(p);
     return !p.more;
@@ -289,7 +293,8 @@ function trZoom(delta) {
 function trOnSearch() {
     const box = trEl('results');
     while (box.firstChild) box.removeChild(box.firstChild);
-    TransmissionCore.search(trEl('search').value).filter(trShown).slice(0, 8).forEach(p => {
+    // Un maître hors de la portée affichée se trouve quand même : le clic élargit la portée (voir trGoTo).
+    TransmissionCore.search(trEl('search').value).filter(trInDomain).slice(0, 8).forEach(p => {
         const li = document.createElement('li');
         const b = document.createElement('button');
         b.type = 'button';
@@ -302,8 +307,7 @@ function trOnSearch() {
 }
 
 function trGoTo(id) {
-    if (trDomain === 'sages' && !trShown(TransmissionCore.byId(id))) { trScope = 'all'; trApplyScopeButtons(); }
-    trSelected = id;
+    if (trDomain === 'sages' && !trShown(TransmissionCore.byId(id))) { trScope = 'all'; trApplyScopeButtons(); }    trSelected = id;
     trEl('search').value = '';
     trOnSearch();
     trRender();

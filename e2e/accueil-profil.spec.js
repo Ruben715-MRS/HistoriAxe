@@ -194,7 +194,7 @@ test('profil « Religieux » : « Réviser » ouvre la Salle de jeux réduite à
     const sections = await page.locator('#screen-arcade .games-section:visible h3').allInnerTexts();
     expect(sections).toEqual(['Jeux religieux']);
     const jeux = await page.locator('#screen-arcade .games-section:visible .arcade-card strong').allInnerTexts();
-    expect(jeux).toEqual(['La roue des fêtes', 'Mots hébreux essentiels', 'Mots de la Guémara', 'Maîtres et élèves']);
+    expect(jeux).toEqual(['La roue des fêtes', 'Mots du Tanakh', 'Mots de la Guémara', 'Maîtres et élèves']);
     await expect(page.locator('#screen-arcade .arcade-card:visible')).toHaveCount(4);
     // Une roue ouverte depuis ici revient en tête à la sortie.
     await page.locator('#screen-arcade .arcade-card', { hasText: 'La roue des fêtes' }).click();
