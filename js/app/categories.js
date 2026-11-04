@@ -323,7 +323,7 @@ function initCategories() {
         gridSection.querySelector('#btn-genealogy-sages').onclick = () => openTool('transmission', 'screen-categories');
         gridSection.querySelector('#btn-genealogy-hassidout').onclick = () => openTool('hassidout', 'screen-categories');
     }
-    // « Sainteté » (profil « Religieux ») : déplie « Sacrifices » (offrandes et sacrifices), « Tsaraat » (la plaie biblique) et « Unions » (statuts et unions).
+    // « Sainteté » (profil « Religieux ») : déplie « Sacrifices » (offrandes et sacrifices), « Plaies » (la tsaraat) et « Unions » (statuts et unions).
     // « Retour » d'un de ces outils ramène à l'accueil.
     const btnHoliness = gridSection.querySelector('#btn-holiness');
     const holinessPicker = gridSection.querySelector('#holiness-picker');
