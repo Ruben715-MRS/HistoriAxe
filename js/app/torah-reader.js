@@ -10,9 +10,10 @@
 
 const TORAH_READER_ANNOTATIONS_KEY = 'historiaxe_torah_reader_annotations';
 const TORAH_READER_FONT_KEY = 'historiaxe_torah_reader_font';
-// Polices proposées. Aucune ne reproduit exactement l'écriture du Sefer Torah (la police de tikkun.io n'est pas
-// utilisée : sa licence interdit l'usage commercial). Chacune repose sur Noto Serif Hebrew pour les accents qu'elle ne contient pas.
+// Polices proposées. Shlomo semiStam est la police de tikkun.io (par défaut). Les autres reposent sur Noto Serif Hebrew
+// pour les accents qu'elles ne contiennent pas.
 const TORAH_READER_FONTS = [
+    { id: 'shlomo', label: 'Shlomo semiStam', stack: "'ShlomosemiStam', 'HX Torah', serif" },
     { id: 'noto-serif', label: 'Noto Serif', stack: "'HX Torah', serif" },
     { id: 'frank', label: 'Frank Ruhl Libre', stack: "'HX Frank', 'HX Torah', serif" },
     { id: 'david', label: 'David Libre', stack: "'HX David', 'HX Torah', serif" },
@@ -106,8 +107,8 @@ function torahReaderApplyAnnotations(state) {
 function torahReaderFontId() {
     try {
         const id = localStorage.getItem(TORAH_READER_FONT_KEY);
-        return TORAH_READER_FONTS.some(f => f.id === id) ? id : 'noto-serif';
-    } catch (e) { return 'noto-serif'; }
+        return TORAH_READER_FONTS.some(f => f.id === id) ? id : 'shlomo';
+    } catch (e) { return 'shlomo'; }
 }
 
 function torahReaderSetFont(id) {

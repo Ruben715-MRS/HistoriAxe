@@ -107,3 +107,12 @@ test('le rouleau : écran, scripts, registre, précache et textes', () => {
         'torah_reader_pick', 'torah_reader_search', 'torah_reader_close', 'torah_reader_none', 'torah_reader_chapter'];
     for (const k of new Set([...keys, ...expected])) assert.ok(k in ui, `clé absente : tools.${k}`);
 });
+
+test('Shlomo semiStam : police, licence et premier choix par défaut', () => {
+    assert.ok(fs.existsSync(path.join(root, 'assets/fonts/torah/ShlomosemiStam.woff2')));
+    assert.match(read('assets/fonts/torah/LICENSE-ShlomosemiStam.txt'), /SIL Open Font License|SIL/);
+    assert.match(read('css/fonts.css'), /font-family: 'ShlomosemiStam'/);
+    assert.match(read('js/app/torah-reader.js'), /id: 'shlomo'/);
+    assert.match(read('js/app/torah-reader.js'), /return 'shlomo'/);
+    assert.ok(sw.includes("'./assets/fonts/torah/ShlomosemiStam.woff2'"));
+});

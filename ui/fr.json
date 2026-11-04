@@ -2941,7 +2941,7 @@
     "torah_help_how_4": "Le bouton en bas à droite affiche ou masque les voyelles. Sans voyelles, seules les consonnes du ketiv restent, sans accents ni versets.",
     "torah_help_how_5": "Sur ordinateur, la touche Maj. fait la même chose.",
     "torah_help_fonts_title": "Police du texte",
-    "torah_help_fonts_what": "Choisissez la police qui vous convient le mieux. Aucune ne reproduit exactement l'écriture du Sefer Torah. Les accents qu'une police ne contient pas sont pris dans Noto Serif Hebrew. Votre choix est mémorisé sur cet appareil.",
+    "torah_help_fonts_what": "Choisissez la police du texte. Shlomo semiStam est celle de tikkun.io, la plus proche de l'écriture d'un Sefer Torah. Les autres polices sont des choix de substitution : les accents qu'elles ne contiennent pas sont pris dans Noto Serif Hebrew. Votre choix est mémorisé sur cet appareil.",
     "torah_help_caution": "Cette application ne remplace pas un rouleau : pour une lecture publique, vérifiez toujours sur un Sefer Torah. Le texte suit la source tikkun.io.",
     "gematria_desc": "La valeur des lettres hébraïques d'un mot, en quatre modes de calcul.",
     "gematria_intro": "Tapez un mot en hébreu : chaque lettre s'affiche avec sa valeur, puis l'addition. Les voyelles sont ignorées.",

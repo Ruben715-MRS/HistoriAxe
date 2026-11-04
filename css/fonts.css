@@ -365,3 +365,14 @@
     font-display: swap;
     src: url('../assets/fonts/torah/noto-sans-hebrew-400.woff2') format('woff2');
 }
+
+/* Shlomo semiStam : la police de tikkun.io, pour le rendu du Tikkoun Korim. Base SIL OFL (voir assets/fonts/torah/LICENSE-ShlomosemiStam.txt) ;
+   mention « usage non commercial » de l'éditeur : à vérifier avant toute diffusion payante. */
+@font-face {
+    font-family: 'ShlomosemiStam';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/torah/ShlomosemiStam.woff2') format('woff2');
+}
+
