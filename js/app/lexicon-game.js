@@ -25,6 +25,9 @@ function openLexiconGame(fromScreen) {
 }
 
 function lexgameBack() {
+    // Le dictionnaire a pu être rouvert depuis la partie (« Voir dans le dictionnaire ») : son « Retour » mène alors à la partie. Quand on quitte la
+    // partie, il retrouve son écran d'origine, sinon les deux écrans se renvoient la balle sans jamais revenir au menu.
+    if (toolReturns.lexicon === 'screen-lexgame') toolReturns.lexicon = lexgameDictOrigin;
     gamesBackTo(lexgameReturn);
 }
 
@@ -215,10 +218,14 @@ function lexgameAnswer(choice) {
 }
 
 // Du retour à l'écran du dictionnaire, on retrouve la partie en cours : le bouton « Voir dans le dictionnaire » y mène.
+// L'écran d'où le dictionnaire a été ouvert avant la partie (ce que son « Retour » doit retrouver au final).
+let lexgameDictOrigin = 'screen-tools';
+
 function lexgameOpenDictionary() {
     const g = lexgame;
     const q = g && LexiconGameCore.question(g);
     if (!q) return;
+    if (toolReturns.lexicon !== 'screen-lexgame') lexgameDictOrigin = toolReturns.lexicon || 'screen-tools';
     openTool('lexicon', 'screen-lexgame');
     toolLexiconSearch(q.word.key);
 }

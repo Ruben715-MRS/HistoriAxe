@@ -351,6 +351,28 @@ test('Mots du Tanakh : on rejoint le jeu depuis le dictionnaire, et on y revient
     // La partie rend la main au dictionnaire.
     await page.locator('#screen-lexgame .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+    // Et le dictionnaire, ouvert d'abord depuis le hub, revient au hub : pas de va-et-vient entre le jeu et le dictionnaire.
+    await page.locator('#screen-tool-lexicon .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
+});
+
+test('Mots du Tanakh : dictionnaire, partie, « Voir dans le dictionnaire », puis Retour jusqu’au menu (sans boucle)', async ({ page }) => {
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Dictionnaire français – hébreu' }).click();
+    await page.locator('#tool-lexicon-train-progress').waitFor();
+    await page.locator('#screen-tool-lexicon .lex-train-btn').click();
+    await page.locator('#lexgame-setup .btn').click();
+    await page.locator('#lexgame-options .lexgame-option').first().click();
+    await page.locator('#lexgame-feedback .lexgame-dict-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+    // Retour du dictionnaire : la partie en cours.
+    await page.locator('#screen-tool-lexicon .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-lexgame');
+    // Retour de la partie : le dictionnaire, puis son retour d’origine (le hub), en deux pas au plus.
+    await page.locator('#screen-lexgame .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-lexicon');
+    await page.locator('#screen-tool-lexicon .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
 });
 
 test('Mots de la Guémara : une partie de dix questions, la progression enregistrée aussitôt, le meilleur score au menu', async ({ page }) => {
