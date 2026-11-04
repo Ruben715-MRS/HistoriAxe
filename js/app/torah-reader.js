@@ -146,7 +146,11 @@ function torahReaderSetFont(id) {
 
 // Taille du texte pour que la ligne la plus longue tienne sur une seule ligne, dans la police choisie. Chaque ligne du
 // rouleau doit rester une ligne : sans cela, une police plus large (ou un Safari qui la rend autrement) coupe les lignes.
-// On mesure avec un canevas, sur les deux vues (avec voyelles et sans voyelles), et on retient la plus large.
+// Deux temps. 1) Estimation : on mesure avec un canevas, sur les deux vues (avec voyelles et sans voyelles), et on retient la
+// plus large, pour choisir la taille de base. 2) Vérification : chaque page rendue est contrôlée dans le vrai navigateur, dans
+// les DEUX vues (torahReaderFitPage) ; une ligne qui s'enroulerait est réduite jusqu'à tenir. La vérification est la seule
+// qui fait foi : le canevas peut différer de la mise en page réelle de quelques pour cent (c'était la cause d'un mot qui
+// passait à la ligne suivante avec les voyelles).
 const TORAH_READER_MAX_PX = 26;
 let torahReaderFitTimer = 0;
 let torahReaderFit_ctx = null;   // canevas de mesure, dans la police choisie (100 px)
@@ -166,6 +170,17 @@ function torahReaderBlockEm(block) {
     });
     return Math.max(torahReaderFit_ctx.measureText(on).width, torahReaderFit_ctx.measureText(off).width) / 100;
 }
+
+// Largeur réelle d'une ligne (cellule du tableau) pour une taille de base `px`. Reprend la mise en page du CSS : le
+// corps (.tk-book) a un remplissage, l'espacement des cellules du tableau est de 2 px de chaque côté, et sur téléphone
+// (max-width: 600px) le tableau laisse 3em à droite pour les numéros de versets.
+function torahReaderLineWidth(body, px) {
+    const style = getComputedStyle(body);
+    let width = body.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 4;
+    if (window.matchMedia('(max-width: 600px)').matches) width -= 3 * px;
+    return width;
+}
+
 function torahReaderFit() {
     if (!torahReaderBlocks) return;
     const body = torahReaderBody();
@@ -173,23 +188,92 @@ function torahReaderFit() {
     document.fonts.load('100px ' + family, 'בְּרֵאשִׁית').catch(() => {}).then(() => {
         torahReaderFit_ctx = document.createElement('canvas').getContext('2d');
         torahReaderFit_ctx.font = '100px ' + family;
-        torahReaderAvailable = body.clientWidth - 48;
         // La taille de base est celle qui fait tenir 95 % des lignes ; les quelques lignes plus longues seront réduites une à une.
         const sorted = torahReaderBlocks.map(torahReaderBlockEm).sort((a, b) => a - b);
         const p95 = sorted[Math.floor(sorted.length * 0.95)] || 20;
-        torahReaderBasePx = Math.max(14, Math.min(TORAH_READER_MAX_PX, torahReaderAvailable / p95 * 0.97));
+        // La largeur d'une ligne dépend de la taille (la marge des versets est en em) : quelques passes suffisent.
+        let px = 16;
+        for (let i = 0; i < 4; i++) {
+            torahReaderAvailable = torahReaderLineWidth(body, px);
+            px = Math.max(14, Math.min(TORAH_READER_MAX_PX, torahReaderAvailable / p95 * 0.97));
+        }
+        torahReaderAvailable = torahReaderLineWidth(body, px);
+        torahReaderBasePx = px;
         body.style.setProperty('--tk-page-px', torahReaderBasePx.toFixed(2) + 'px');
         torahReaderRefitRendered();
     });
 }
 
-// Réduit une ligne seulement si elle dépasse la largeur disponible : elle reste sur une seule ligne.
+// Première estimation, avant le rendu : une ligne que le canevas juge trop large est réduite d'un coup. Elle ne prétend pas
+// être exacte (voir torahReaderFitPage) : elle évite surtout de longues boucles pour les lignes très larges.
 function torahReaderShrinkRow(td, block) {
     if (!torahReaderFit_ctx) return;
     const em = torahReaderBlockEm(block);
     if (em * torahReaderBasePx > torahReaderAvailable) {
         td.style.fontSize = (torahReaderAvailable / em * 0.97).toFixed(2) + 'px';
     }
+}
+
+// Vrai si le texte de ce fragment occupe plus d'une ligne (une ligne enroulée). On compare les centres verticaux des
+// rectangles du texte : deux lignes de texte sont distantes d'au moins une hauteur de ligne.
+function torahReaderFragmentWraps(fragment, fontPx) {
+    const range = document.createRange();
+    range.selectNodeContents(fragment);
+    let min = Infinity;
+    let max = -Infinity;
+    for (const rect of range.getClientRects()) {
+        if (!rect.width) continue;
+        const centre = rect.top + rect.height / 2;
+        if (centre < min) min = centre;
+        if (centre > max) max = centre;
+    }
+    return max - min > 0.5 * fontPx;
+}
+
+// Les lignes de `node` (page déjà dans le document) dont le texte s'enroule dans la vue demandée.
+function torahReaderWrappedRows(rows, annotated) {
+    return rows.filter(td => {
+        const fontPx = parseFloat(getComputedStyle(td).fontSize);
+        return Array.from(td.querySelectorAll(annotated ? '.tk-on' : '.tk-off')).some(f => torahReaderFragmentWraps(f, fontPx));
+    });
+}
+
+// Contrôle une page rendue dans les deux vues et réduit la taille des lignes qui s'enrouleraient, jusqu'à ce que chaque
+// ligne tienne sur une seule ligne dans l'une comme dans l'autre : le texte reste identique en changeant de vue.
+// La taille d'une ligne est la même dans les deux vues (elle est portée par la cellule).
+function torahReaderFitPage(node) {
+    const root = toolEl('screen-torah-reader');
+    const startedOn = root.classList.contains('tk-annotations-on');
+    const lines = Array.from(node.querySelectorAll('.tk-line'));
+    let pending = lines;
+    for (let pass = 0; pass < 16 && pending.length; pass++) {
+        const wrapped = new Set();
+        [true, false].forEach(annotated => {
+            // Le changement de classe et les mesures se font sans rendu intermédiaire : l'utilisateur ne voit rien.
+            root.classList.toggle('tk-annotations-on', annotated);
+            root.classList.toggle('tk-annotations-off', !annotated);
+            torahReaderWrappedRows(pending, annotated).forEach(td => wrapped.add(td));
+        });
+        wrapped.forEach(td => {
+            const current = parseFloat(getComputedStyle(td).fontSize);
+            td.style.fontSize = (current * (pass < 8 ? 0.985 : 0.94)).toFixed(2) + 'px';
+        });
+        pending = Array.from(wrapped);
+    }
+    // Sur grand écran, le tableau prend la largeur de sa ligne la plus large, qui n'est pas la même dans les deux vues : le
+    // texte se déplacerait en changeant de vue. On impose aux deux vues la plus grande des deux largeurs.
+    const table = node.querySelector('table');
+    if (table) {
+        let widest = 0;
+        [true, false].forEach(annotated => {
+            root.classList.toggle('tk-annotations-on', annotated);
+            root.classList.toggle('tk-annotations-off', !annotated);
+            widest = Math.max(widest, table.getBoundingClientRect().width);
+        });
+        table.style.minWidth = widest.toFixed(2) + 'px';
+    }
+    root.classList.toggle('tk-annotations-on', startedOn);
+    root.classList.toggle('tk-annotations-off', !startedOn);
 }
 
 // Après un changement de police ou de largeur, on rend de nouveau les pages affichées.
@@ -242,7 +326,16 @@ function torahReaderBuildFonts() {
 function torahReaderToggleVowels() {
     const next = toolEl('screen-torah-reader').classList.contains('tk-annotations-on') ? 'off' : 'on';
     try { localStorage.setItem(TORAH_READER_ANNOTATIONS_KEY, next); } catch (e) { /* stockage indisponible : valable pour cette session */ }
+    // Le texte doit rester exactement à la même place : on note où est la ligne du milieu, on change de vue, puis on
+    // remet cette ligne au même endroit de l'écran (au cas où une hauteur aurait différé d'une vue à l'autre).
+    const body = torahReaderBody();
+    const anchor = torahReaderBlockAtCentre();
+    const rowOf = () => (anchor === null ? null : body.querySelector('tr[data-block="' + anchor + '"]'));
+    const before = rowOf();
+    const offset = before ? before.getBoundingClientRect().top : 0;
     torahReaderApplyAnnotations(next);
+    const after = rowOf();
+    if (after) body.scrollTop += after.getBoundingClientRect().top - offset;
 }
 
 // La touche Maj. bascule, comme dans tikkun.io, sauf quand on tape dans un champ.
@@ -313,6 +406,7 @@ function torahReaderRender(i) {
     const node = torahReaderPageNode(torahReaderPages[i], i);
     body.replaceChild(node, slot);
     torahReaderSlots[i] = node;
+    torahReaderFitPage(node);
     const height = node.offsetHeight;
     const diff = height - torahReaderHeights[i];
     torahReaderHeights[i] = height;
