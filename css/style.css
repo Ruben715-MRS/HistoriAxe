@@ -15878,14 +15878,14 @@ body[data-view-profile="religieux"] .league-btn {
 .tk-book { position: relative; overflow-anchor: none; flex: 1; min-height: 0; padding-top: 1em; padding-bottom: 5em; font-size: 1.5em; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; font-family: var(--torah-font); color: var(--tk-ink); direction: rtl; }  /* l'hébreu se lit de droite à gauche */
 .tk-book table { border-spacing: 2px; }
 /* Glissement vers la gauche : la table se décale et révèle la colonne bleue des aliyot (tikkun.io : --pull-translation) */
-.tk-book { touch-action: pan-y; }
+.tk-book { touch-action: pan-y; --tk-gutter: 0px; }
 .tk-page table { transform: translateX(var(--pull-translation, 0px)); }
 .tk-book.tk-pull-releasing .tk-page table { transition: transform 0.15s; }
 /* Téléphone : plus de place pour le texte, marge de droite pour les versets, bouton voyelles plus petit */
 @media screen and (max-width: 600px) {
     .tk-book { padding-left: 0.4em; padding-right: 0; }
+    .tk-book { --tk-gutter: calc(1.5 * var(--tk-page-px, 20px)); }
     .tk-page table { width: calc(100% - 3em); }
-    .tk-book .tk-page { justify-content: flex-end; }  /* texte à gauche (le côté « fin » en rtl) : les 3em réservés sont tous à droite, pour les numéros */
 }
 .tk-placeholder { display: block; }
 .tk-page { display: flex; justify-content: center; font-size: var(--tk-page-px, 20px); font-family: var(--torah-font); color: var(--tk-ink); }
@@ -15904,8 +15904,11 @@ body[data-view-profile="religieux"] .league-btn {
 .torah-reader.tk-annotations-off .tk-on, .torah-reader.tk-annotations-on .tk-off { display: none; }
 .torah-reader.tk-annotations-off .tk-verses, .torah-reader.tk-annotations-off .tk-aliyot { display: none; }
 .tk-verses, .tk-aliyot { position: absolute; font-family: sans-serif; font-size: 0.8em; user-select: none; -webkit-user-select: none; }
-.tk-verses { left: 100%; padding-left: 0.5em; white-space: nowrap; color: var(--tk-verses); }  /* depuis le bord droit du texte : jamais sur le texte, quelle que soit la largeur du numéro */
-.tk-aliyot { right: 0; color: hsla(203, 100%, 50%, 0.75); max-width: 8ch; transform: translateX(calc(9ch + 100%)); text-align: right; }
+/* Deux colonnes à droite du texte, hors de l'écran : le numéro du verset, puis le nom de la montée. Elles n'apparaissent qu'en
+   glissant le doigt vers la gauche (le tableau se décale, voir --pull-translation). --tk-gutter : la distance entre le texte et
+   le bord de l'écran (sur téléphone, la moitié des 3em réservés ; sur grand écran, 0 : les colonnes restent à côté du texte). */
+.tk-verses { left: calc(100% + var(--tk-gutter) + 0.6em); white-space: nowrap; color: var(--tk-verses); }
+.tk-aliyot { left: calc(100% + var(--tk-gutter) + 4.2em); white-space: nowrap; color: hsla(203, 100%, 50%, 0.75); }
 .tk-aliyah { display: block; }
 .tk-ktiv-kri { background-color: var(--tk-accent); padding: 0.1rem 0.1rem; border: 1px solid var(--tk-accent); border-radius: 8px; position: relative; }
 
