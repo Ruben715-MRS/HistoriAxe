@@ -321,3 +321,15 @@ test('parashaForDate : le prochain samedi, le jour même compte, puis null hors 
     assert.equal(T.parashaForDate(cal, new Date(2026, 10, 15)), null);     // pas de samedi 21 dans le calendrier
     assert.equal(T.parashaForDate(null, new Date(2026, 10, 4)), null);
 });
+
+test('calendar.json : des samedis seulement, indices valides, 53 paraschiyot couvertes (Vézot est à Simhat Torah)', () => {
+    const cal = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'torah', 'calendar.json'), 'utf8'));
+    const keys = Object.keys(cal.sabbaths);
+    assert.ok(keys.length > 500);
+    for (const k of keys) {
+        const [y, m, d] = k.split('-').map(Number);
+        assert.equal(new Date(y, m - 1, d).getDay(), 6, `${k} n'est pas un samedi`);
+        for (const i of cal.sabbaths[k]) assert.ok(Number.isInteger(i) && i >= 0 && i <= 53, `indice invalide ${i} le ${k}`);
+    }
+    assert.equal(new Set(Object.values(cal.sabbaths).flat()).size, 53);
+});
