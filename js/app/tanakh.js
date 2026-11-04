@@ -1,9 +1,9 @@
 // =========================================================================
 // === TANAKH (les 24 livres de la Bible hébraïque, écran de l'Atelier) ===
 // =========================================================================
-// Le texte hébreu avec voyelles et accents, livre par livre : data/tanakh/<livre>.json, produit par scripts/build_tanakh.js
-// (édition « Tanach with Ta'amei Hamikra », domaine public). Les livres sont rangés comme dans la tradition : Torah, Nevi'im,
-// Ketouvim. Les livres de la Torah s'ouvrent dans le rouleau (tikkun), les autres dans cet écran, s'ils sont générés.
+// Le texte hébreu avec voyelles et accents, livre par livre, verset par verset : data/tanakh/<livre>.json, produit par
+// scripts/build_tanakh.js (édition « Tanach with Ta'amei Hamikra », domaine public). Les livres sont rangés comme dans la
+// tradition : Torah, Nevi'im, Ketouvim. Le rouleau (Tikkoun) a sa propre section.
 // Les livres en plusieurs parties (Samuel, Rois, les douze petits prophètes…) gardent leurs chapitres numérotés par partie.
 // Ketiv et qere : même convention que le rouleau (js/torahCore.js). Tout ce qui vient du texte passe par textContent.
 
@@ -45,12 +45,8 @@ function tanakhOpen(id) {
         .catch(() => { msg.textContent = t('tools.torah_error'); });
 }
 
-// Un livre de la Torah s'ouvre dans le rouleau, qui contient le Pentateuque entier.
+// Tous les livres, la Torah comprise, s'affichent ici verset par verset. Le rouleau (Tikkoun) a sa propre section.
 function tanakhPickBook(entry) {
-    if (entry.group === 'torah') {
-        openTool('torahReader', 'screen-tool-tanakh');
-        return;
-    }
     tanakhOpen(entry.id);
 }
 
@@ -88,13 +84,11 @@ function tanakhRenderBooks() {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'tool-history-chip';
-            const inRouleau = entry.group === 'torah';
-            const enabled = inRouleau || entry.available;
-            btn.disabled = !enabled;
+            btn.disabled = !entry.available;
             btn.setAttribute('aria-pressed', entry.id === tanakhState.book ? 'true' : 'false');
             btn.textContent = entry.fr;
             btn.lang = 'fr';
-            btn.title = inRouleau ? t('tools.tanakh_torah_rouleau') : (entry.available ? entry.he : t('tools.tanakh_unavailable'));
+            btn.title = entry.available ? entry.he : t('tools.tanakh_unavailable');
             btn.onclick = () => tanakhPickBook(entry);
             chips.appendChild(btn);
         });

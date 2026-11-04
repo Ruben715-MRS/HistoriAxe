@@ -139,7 +139,13 @@ test('Tanakh étape 2 : 24 livres en 5/8/11, index, livres en parties, textes de
     assert.equal(idx.books.find(b => b.id === 'ruth').available, true);
     assert.ok(idx.books.every(b => b.available), 'les 24 livres doivent être générés');
     assert.doesNotMatch(read('js/app/tanakh.js'), /innerHTML/);
-    for (const k of ['tanakh_group_torah', 'tanakh_group_nevi', 'tanakh_group_ketouvim', 'tanakh_torah_rouleau', 'tanakh_unavailable', 'tanakh_part_chapter']) {
+    for (const k of ['tanakh_group_torah', 'tanakh_group_nevi', 'tanakh_group_ketouvim', 'tanakh_unavailable', 'tanakh_part_chapter']) {
         assert.ok(k in ui, 'clé absente : tools.' + k);
     }
+});
+
+test('Tanakh : tous les livres s\'affichent verset par verset, la Torah comprise (pas de renvoi vers le rouleau)', () => {
+    const src = read('js/app/tanakh.js');
+    assert.doesNotMatch(src, /openTool\('torahReader'/);
+    assert.doesNotMatch(src, /inRouleau/);
 });
