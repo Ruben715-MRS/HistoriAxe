@@ -137,7 +137,7 @@ test('Tanakh étape 2 : 24 livres en 5/8/11, index, livres en parties, textes de
     const per = idx.books.reduce((a, b) => { a[b.group] = (a[b.group] || 0) + 1; return a; }, {});
     assert.deepEqual(per, { torah: 5, nevi: 8, ketouvim: 11 });
     assert.equal(idx.books.find(b => b.id === 'ruth').available, true);
-    assert.equal(idx.books.find(b => b.id === 'psaumes').available, false);
+    assert.ok(idx.books.every(b => b.available), 'les 24 livres doivent être générés');
     assert.doesNotMatch(read('js/app/tanakh.js'), /innerHTML/);
     for (const k of ['tanakh_group_torah', 'tanakh_group_nevi', 'tanakh_group_ketouvim', 'tanakh_torah_rouleau', 'tanakh_unavailable', 'tanakh_part_chapter']) {
         assert.ok(k in ui, 'clé absente : tools.' + k);
