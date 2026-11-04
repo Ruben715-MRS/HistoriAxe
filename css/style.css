@@ -15885,6 +15885,7 @@ body[data-view-profile="religieux"] .league-btn {
 @media screen and (max-width: 600px) {
     .tk-book { padding-left: 0.4em; padding-right: 0; }
     .tk-page table { width: calc(100% - 3em); }
+    .tk-book .tk-page { justify-content: flex-end; }  /* texte à gauche (le côté « fin » en rtl) : les 3em réservés sont tous à droite, pour les numéros */
 }
 .tk-placeholder { display: block; }
 .tk-page { display: flex; justify-content: center; font-size: var(--tk-page-px, 20px); font-family: var(--torah-font); color: var(--tk-ink); }
@@ -15903,7 +15904,7 @@ body[data-view-profile="religieux"] .league-btn {
 .torah-reader.tk-annotations-off .tk-on, .torah-reader.tk-annotations-on .tk-off { display: none; }
 .torah-reader.tk-annotations-off .tk-verses, .torah-reader.tk-annotations-off .tk-aliyot { display: none; }
 .tk-verses, .tk-aliyot { position: absolute; font-family: sans-serif; font-size: 0.8em; user-select: none; -webkit-user-select: none; }
-.tk-verses { right: -2ch; color: var(--tk-verses); }
+.tk-verses { left: 100%; padding-left: 0.5em; white-space: nowrap; color: var(--tk-verses); }  /* depuis le bord droit du texte : jamais sur le texte, quelle que soit la largeur du numéro */
 .tk-aliyot { right: 0; color: hsla(203, 100%, 50%, 0.75); max-width: 8ch; transform: translateX(calc(9ch + 100%)); text-align: right; }
 .tk-aliyah { display: block; }
 .tk-ktiv-kri { background-color: var(--tk-accent); padding: 0.1rem 0.1rem; border: 1px solid var(--tk-accent); border-radius: 8px; position: relative; }
