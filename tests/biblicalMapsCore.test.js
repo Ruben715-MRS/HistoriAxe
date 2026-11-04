@@ -56,7 +56,8 @@ test('chaque lieu se voit dans au moins une vue, sauf les noms de mers laissés 
 });
 
 test('les villes et les montagnes sont sur la terre : pas dans le masque de mer', () => {
-    B.MAPS.forEach(m => {
+    // Les cartes reprises d'une image (`look`) ont leur propre mer et des positions schématiques : voir leur test.
+    B.MAPS.filter(m => !m.look).forEach(m => {
         B.placesOf(m).forEach(p => {
             if (!['city', 'mountain', 'altar', 'war'].includes(p.kind)) return;
             assert.ok(!C.contains(sea, p.c[0], p.c[1]), m.id + '/' + p.id + ' tombe en mer : ' + p.c);
@@ -66,7 +67,7 @@ test('les villes et les montagnes sont sur la terre : pas dans le masque de mer'
 
 test('les lieux communs gardent le même nom et la même position sur toutes les cartes', () => {
     ['hebron', 'chekhem', 'beitel', 'jerusalem'].forEach(id => {
-        const positions = B.MAPS.map(m => named(B.placesOf(m), id)).filter(Boolean).map(p => p.c.join(','));
+        const positions = B.MAPS.filter(m => !m.look).map(m => named(B.placesOf(m), id)).filter(Boolean).map(p => p.c.join(','));
         assert.ok(positions.length >= 2, id + ' est sur plusieurs cartes');
         assert.equal(new Set(positions).size, 1, id + ' : une seule position');
     });
@@ -175,18 +176,38 @@ test('les eaux : des anneaux fermés et des fleuves de deux points au moins', ()
     B.HYDRO.rivers.forEach(r => assert.ok(r.pts.length >= 3, r.id));
 });
 
-test('les royaumes vers 830 : royaumes en anneaux simples, étiquette dans son royaume, crédit CC BY-SA affiché', () => {
+test('les royaumes vers 830 : la carte de la source, en zones simples, avec ses eaux, ses noms français et le crédit CC BY-SA', () => {
     const H = require('../js/historyMapsCore.js');
     const { map, places } = get('royaumes');
-    assert.equal(map.zones.length, 8);
+    // les neuf couleurs de la version anglaise ; l'Assyrie y a deux morceaux (le nord-ouest, vers le Liban, et le coin nord-est)
+    assert.deepEqual([...new Set(map.zones.map(z => z.color.toLowerCase()))].sort(),
+        ['#56b6ea', '#7bc5b0', '#b68a10', '#b9f6bd', '#ba8fb9', '#d58589', '#eb2729', '#f1d91b', '#f7a701']);
+    assert.equal(map.look.land.toLowerCase(), '#f6e2b9');
+    assert.equal(map.look.sea.toLowerCase(), '#c6ecff');
     assert.equal(new Set(map.zones.map(z => z.id)).size, map.zones.length);
-    map.zones.forEach(z => {
-        assert.match(z.color, /^#[0-9a-f]{6}$/i, z.id + ' couleur');
+    assert.ok(map.waters.length >= 3, 'la mer, le lac, la mer Morte et le Jourdain');
+    const [[w, s], [e, n]] = map.look.bounds;
+    [...map.zones, ...map.waters].forEach(z => {
         assert.equal(H.selfIntersection(z.ring), null, z.id + ' se recoupe');
-        const prepared = C.prepare({ type: 'Polygon', coordinates: [B.closeRing(z.ring)] });
-        const label = named(places, z.id + '-r');
-        assert.ok(label, z.id + ' sans étiquette de royaume');
-        assert.ok(C.contains(prepared, label.c[0], label.c[1]), z.id + ' : l\'étiquette est hors de son royaume');
+        assert.ok(z.ring.every(p => B.inBounds(p, [[w - 0.01, s - 0.01], [e + 0.01, n + 0.01]])), z.id + ' dépasse le cadre de défilement');
     });
+    map.zones.forEach(z => assert.match(z.color, /^#[0-9a-f]{6}$/i, z.id + ' couleur'));
+    // chaque royaume a son nom, posé dans son contour (les États phéniciens, dont le nom est sur la mer, font exception)
+    ['israel', 'juda', 'aram', 'ammon', 'moab', 'edom', 'philistie', 'phenicie', 'assyrie'].forEach(id => {
+        const zone = map.zones.find(z => z.id === id);
+        const label = named(places, id + '-r');
+        assert.ok(zone && label, id + ' sans zone ou sans nom');
+        const prepared = C.prepare({ type: 'Polygon', coordinates: [B.closeRing(zone.ring)] });
+        assert.ok(label.offshore || C.contains(prepared, label.c[0], label.c[1]), id + ' : le nom est hors de son royaume');
+    });
+    // les cinq capitales de la source ont leur étoile, et les villes ne sont pas au fond de la mer de la source
+    assert.deepEqual(places.filter(p => p.capital).map(p => p.id).sort(), ['damas', 'dibon', 'jerusalem', 'rabbath', 'samarie']);
+    const seaRings = map.waters.map(wt => C.prepare({ type: 'Polygon', coordinates: [B.closeRing(wt.ring)] }));
+    places.filter(p => p.kind === 'city').forEach(p => {
+        // un point posé sur la côte peut déborder d'un rien dans la mer de l'image : on regarde un voisinage de 0,07 degré
+        const around = [[0, 0], [0.07, 0], [-0.07, 0], [0, 0.07], [0, -0.07]].map(([dx, dy]) => [p.c[0] + dx, p.c[1] + dy]);
+        assert.ok(around.some(pt => !seaRings.some(r => C.contains(r, pt[0], pt[1]))), p.id + ' est loin de la terre');
+    });
+    assert.ok(places.some(p => p.id === 'mediterranee' && p.kind === 'water'));
     assert.ok(map.sections.some(s => s.items.some(i => /CC BY-SA 4\.0/.test(i.t))), 'crédit de la carte source');
 });

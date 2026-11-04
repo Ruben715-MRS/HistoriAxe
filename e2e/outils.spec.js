@@ -371,11 +371,11 @@ test('atlas des pays : une capitale se cherche aussi, et un statut contesté est
     await expect(page.locator('.tool-countries-none')).toBeVisible();
 });
 
-test('cartes bibliques : six cartes, des vues, des lieux avec leur verset, et la poursuite d\'Abraham en deux versions', async ({ page }) => {
+test('cartes bibliques : sept cartes, des vues, des lieux avec leur verset, et la poursuite d\'Abraham en deux versions', async ({ page }) => {
     await ouvrir(page, 'Cartes bibliques');
     expect(await visibleScreen(page)).toBe('screen-tool-biblical');
     const menu = page.locator('#tool-biblical-select');
-    await expect(menu.locator('option')).toHaveCount(6);
+    await expect(menu.locator('option')).toHaveCount(7);
     expect(await page.locator('#screen-tool-biblical').innerText()).not.toContain('tools.');
     // Abraham : deux vues, quatre autels, une note par lieu
     await expect(page.locator('#tool-biblical-views .tool-history-chip')).toHaveCount(2);
@@ -406,6 +406,17 @@ test('cartes bibliques : six cartes, des vues, des lieux avec leur verset, et la
     // Guerizim et Ebal
     await menu.selectOption('ebal');
     await expect(page.locator('#tool-biblical-fiche')).toContainText('Sur le mont Ebal');
+    // les royaumes vers 830 : la carte de la source (ses couleurs, ses capitales en étoile), sans les pays actuels, avec le crédit
+    await menu.selectOption('royaumes');
+    await expect(page.locator('#tool-biblical-map.bib-atlas')).toHaveCount(1);
+    await expect(page.locator('.bib-pin.bib-city.is-capital')).toHaveCount(5);
+    await expect(page.locator('.bib-pin[data-place="israel-r"]')).toContainText('ROYAUME');
+    await expect(page.locator('#tool-biblical-fiche')).toContainText('CC BY-SA 4.0');
+    await page.locator('.bib-pin[data-place="jerusalem"]').click();
+    await expect(page.locator('.bib-popup')).toContainText('2 Rois 12,5-17');
+    // et le fond habituel revient sur les autres cartes
+    await menu.selectOption('abraham');
+    await expect(page.locator('#tool-biblical-map.bib-atlas')).toHaveCount(0);
 });
 
 test('cartes historiques : un menu groupé par époque, des dates, une fiche, et les événements de l\'app situés dans la zone', async ({ page }) => {

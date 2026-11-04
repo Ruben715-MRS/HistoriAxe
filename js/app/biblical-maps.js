@@ -18,6 +18,9 @@ let bibPopup = null;
 let bibBaseZoom = 0;
 const BIB_ARROW_COLORS = ['#4d7c0f', '#5b3a1e', '#c2410c'];
 const BIB_LEVEL_STEP = 0.9;
+// Le trait de côte de la carte reprise d'une image : environ 3 pixels de l'image, donc proportionnel au zoom (doublé à chaque cran), avec un plancher
+// pour que le fin Jourdain reste tracé quand la carte entière tient dans un petit écran.
+const BIB_COAST_WIDTH = ['interpolate', ['exponential', 2], ['zoom'], 0, 0.8, 6.6, 0.8, 10, 8.5];
 const BIB_LAND = { light: '#ecdcb8', dark: '#3a3428' };
 const BIB_WATER = { light: '#a9cde8', dark: '#2c4a63' };
 
@@ -189,6 +192,10 @@ function bibAddLayers() {
     map.addSource('zones', { type: 'geojson', data: empty });
     map.addLayer({ id: 'zones-fill', type: 'fill', source: 'zones', paint: { 'fill-color': ['get', 'color'], 'fill-opacity': theme === 'dark' ? 0.75 : 0.85 } });
     map.addLayer({ id: 'zones-line', type: 'line', source: 'zones', paint: { 'line-color': theme === 'dark' ? '#1d1a14' : '#5b3a1e', 'line-width': 1, 'line-opacity': 0.7 } });
+    // Les eaux d'une carte reprise d'une image (les royaumes vers 830) : par-dessus les zones, avec le trait de côte de la source.
+    map.addSource('waters', { type: 'geojson', data: empty });
+    map.addLayer({ id: 'waters-fill', type: 'fill', source: 'waters', paint: { 'fill-color': '#c6ecff' } });
+    map.addLayer({ id: 'waters-line', type: 'line', source: 'waters', layout: { 'line-join': 'round' }, paint: { 'line-color': '#1e759c', 'line-width': BIB_COAST_WIDTH } });
     const lakes = BiblicalMapsCore.HYDRO.lakes.map(l => ({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [l.ring.concat([l.ring[0]])] } }));
     const rivers = BiblicalMapsCore.HYDRO.rivers.map(r => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: BiblicalMapsCore.smooth(r.pts) } }));
     map.addSource('lakes', { type: 'geojson', data: { type: 'FeatureCollection', features: lakes } });
@@ -231,12 +238,59 @@ function bibZoneFeatures(map) {
     }));
 }
 
+// Les eaux d'une carte reprise d'une image : des polygones simples, comme les zones.
+function bibWaterFeatures(map) {
+    return (map.waters || []).map(w => ({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [BiblicalMapsCore.closeRing(w.ring)] } }));
+}
+
+// Le fond d'une carte reprise d'une image (`look`) : ni pays actuels, ni masque de mer, ni lacs dessinés à la main, mais la terre, la mer et le trait de côte
+// de la source ; le défilement reste dans l'image prolongée. Les autres cartes retrouvent le fond habituel.
+const BIB_BASE_LAYERS = ['land-fill', 'land-seams', 'lakes-fill', 'lakes-line', 'rivers-line', 'sea-mask'];
+
+function bibApplyLook(map) {
+    const look = map.look || null;
+    const theme = countriesTheme();
+    BIB_BASE_LAYERS.forEach(id => { if (bibMap.getLayer(id)) bibMap.setLayoutProperty(id, 'visibility', look ? 'none' : 'visible'); });
+    bibMap.setPaintProperty('ocean', 'background-color', look ? look.land : COUNTRIES_OCEAN[theme]);
+    bibMap.setPaintProperty('zones-fill', 'fill-opacity', look ? 1 : (theme === 'dark' ? 0.75 : 0.85));
+    bibMap.setPaintProperty('zones-line', 'line-opacity', look ? 0 : 0.7);
+    if (look) {
+        bibMap.setPaintProperty('waters-fill', 'fill-color', look.sea);
+        bibMap.setPaintProperty('waters-line', 'line-color', look.coast);
+    }
+    bibMap.getSource('waters').setData({ type: 'FeatureCollection', features: bibWaterFeatures(map) });
+    bibMap.setMaxBounds(look ? look.bounds : null);
+    bibMap.getContainer().classList.toggle('bib-atlas', !!look);
+    bibSetAtlasChrome(!!look);
+}
+
+// L'échelle et la flèche du nord, comme sur la carte source : l'échelle est celle de MapLibre, juste à toute hauteur de zoom.
+let bibScale = null;
+let bibNorth = null;
+function bibSetAtlasChrome(on) {
+    if (on && !bibScale) { bibScale = new maplibregl.ScaleControl({ maxWidth: 110, unit: 'metric' }); bibMap.addControl(bibScale, 'bottom-left'); }
+    if (!on && bibScale) { bibMap.removeControl(bibScale); bibScale = null; }
+    if (on && !bibNorth) {
+        bibNorth = document.createElement('div');
+        bibNorth.className = 'bib-north';
+        bibNorth.setAttribute('aria-hidden', 'true');
+        const letter = document.createElement('span');
+        letter.textContent = 'N';
+        const arrow = document.createElement('i');
+        bibNorth.appendChild(letter);
+        bibNorth.appendChild(arrow);
+        bibMap.getContainer().appendChild(bibNorth);
+    }
+    if (!on && bibNorth) { bibNorth.remove(); bibNorth = null; }
+}
+
 function bibDrawMap(fit) {
     const map = bibCurrent();
     const view = bibCurrentView();
     if (bibPopup) { bibPopup.remove(); bibPopup = null; }
+    bibApplyLook(map);
     bibMap.getSource('zones').setData({ type: 'FeatureCollection', features: bibZoneFeatures(map) });
-    if (map.zones) bibEnsureSea();
+    if (map.zones && !map.look) bibEnsureSea();
     const lines = [];
     const heads = [];
     bibRoutesVisible(map).forEach(route => {
@@ -264,7 +318,7 @@ function bibLabel(place) {
     const label = document.createElement('span');
     label.className = 'bib-label';
     const name = document.createElement('strong');
-    name.textContent = place.n + (place.doubt ? ' (?)' : '');
+    name.textContent = (place.label || place.n) + (place.doubt ? ' (?)' : '');
     label.appendChild(name);
     if (place.he) {
         const he = document.createElement('small');
@@ -280,7 +334,7 @@ function bibPinElement(place) {
     const interactive = !!place.note;
     const el = document.createElement(interactive ? 'button' : 'div');
     if (interactive) { el.type = 'button'; el.setAttribute('aria-label', place.n); }
-    el.className = 'bib-pin bib-' + place.kind + ' side-' + (place.side || 'bottom') + (place.doubt ? ' is-doubt' : '') + (interactive ? ' has-note' : '') + (place.wide ? ' is-wide' : '') + (place.num ? ' is-numbered' : '');
+    el.className = 'bib-pin bib-' + place.kind + ' side-' + (place.side || 'bottom') + (place.doubt ? ' is-doubt' : '') + (interactive ? ' has-note' : '') + (place.wide ? ' is-wide' : '') + (place.num ? ' is-numbered' : '') + (place.capital ? ' is-capital' : '') + (place.tone ? ' tone-' + place.tone : '');
     el.dataset.place = place.id;
     if (place.kind === 'region' || place.kind === 'water') {
         el.appendChild(bibLabel(place));
@@ -349,6 +403,9 @@ function bibUpdateLevels() {
     if (!bibMap) return;
     const view = bibCurrentView();
     const zoom = bibMap.getZoom();
+    // Carte reprise d'une image : les noms gardent la taille qu'ils ont sur l'image (`--bib-k` : pixels d'écran par pixel d'image) à tout niveau de zoom.
+    const look = bibCurrent().look;
+    if (look) bibMap.getContainer().style.setProperty('--bib-k', (512 * Math.pow(2, zoom) / 360 / look.pxPerDeg).toFixed(4));
     bibMarkers.forEach(m => {
         if (!m.place) return;
         const zoomed = zoom >= bibBaseZoom + BIB_LEVEL_STEP - 0.05;
