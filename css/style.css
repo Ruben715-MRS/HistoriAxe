@@ -15615,6 +15615,9 @@ body[data-view-profile="religieux"] .league-btn {
         --tk-toggle-inactive: hsla(0, 0%, 100%, 0.5); --tk-toggle-active: hsla(0, 0%, 100%, 0.85);
     }
 }
+/* La règle universelle `*` impose Inter à chaque élément et empêche l'héritage : dans le lecteur, la police vient du parent
+   (--torah-font sur .tk-book, ou la police en ligne des aperçus). Les règles plus précises placées après gardent leur valeur. */
+.torah-reader * { font-family: inherit; }
 .torah-reader.hidden { display: none; }
 .torah-reader-bar { flex: none; display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; gap: 12px; padding: 10px 14px; background: var(--tk-paper); border-bottom: 1px solid var(--tk-heavy); }
 .torah-reader .back-btn { position: static; z-index: auto; flex: none; margin: 0; }
