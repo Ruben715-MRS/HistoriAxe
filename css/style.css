@@ -15654,7 +15654,7 @@ body[data-view-profile="religieux"] .league-btn {
 .torah-reader.tk-annotations-off .tk-on, .torah-reader.tk-annotations-on .tk-off { display: none; }
 .torah-reader.tk-annotations-off .tk-verses, .torah-reader.tk-annotations-off .tk-aliyot { display: none; }
 .tk-verses, .tk-aliyot { position: absolute; font-family: sans-serif; font-size: 0.8em; user-select: none; -webkit-user-select: none; }
-.tk-verses { right: -6ch; color: var(--tk-verses); }
+.tk-verses { right: -2ch; color: var(--tk-verses); }
 .tk-aliyot { right: 0; color: hsla(203, 100%, 50%, 0.75); max-width: 8ch; transform: translateX(calc(9ch + 100%)); text-align: right; }
 .tk-aliyah { display: block; }
 .tk-ktiv-kri { background-color: var(--tk-accent); padding: 0.1rem 0.1rem; border: 1px solid var(--tk-accent); border-radius: 8px; position: relative; }
