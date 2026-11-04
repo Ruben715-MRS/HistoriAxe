@@ -47,9 +47,10 @@ test('profil Religieux : « Textes » déplie « Torah » et « Textes saints »
     assert.ok(cat.includes("openTool('tanakh', 'screen-categories')"));
     assert.ok(cat.includes("openTool('commandments', 'screen-categories')"));
     const fr = JSON.parse(read('ui/fr.json')).categories;
-    assert.equal(fr.texts_torah, 'Tikkoun / תיקון');
-    assert.equal(fr.texts_essentiel, 'Essentiel / חיוני');
-    assert.equal(fr.texts_tanakh, 'Tanakh / תנ״ך');
+    assert.equal(fr.texts_torah, 'Tikkoun');
+    assert.equal(fr.texts_essentiel, 'Essentiel');
+    assert.equal(fr.texts_tanakh, 'Tanakh');
+    assert.ok(cat.includes('>חיוני<') && cat.includes('>תיקון<') && cat.includes('>תנ״ך<'), 'textes hébreux des cartes');
 });
 
 test('le rouleau : écran, scripts, registre, précache et textes', () => {

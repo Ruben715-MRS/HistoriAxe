@@ -215,12 +215,15 @@ function initCategories() {
                 </div>
                 <div class="challenge-picker hidden" id="texts-picker">
                     <button type="button" class="challenge-picker-btn" id="btn-texts-saints">
+                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">חיוני</span>
                         <span>${t('categories.texts_essentiel')}</span>
                     </button>
                     <button type="button" class="challenge-picker-btn" id="btn-texts-torah">
+                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">תיקון</span>
                         <span>${t('categories.texts_torah')}</span>
                     </button>
                     <button type="button" class="challenge-picker-btn" id="btn-texts-tanakh">
+                        <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">תנ״ך</span>
                         <span>${t('categories.texts_tanakh')}</span>
                     </button>
                 </div>
