@@ -3,7 +3,7 @@
   "lang": "fr",
   "name": "Français (Intégral)",
   "totalThemes": 858,
-  "totalEvents": 26076,
+  "totalEvents": 26077,
   "categories": [
     {
       "nom": "Culture générale",
@@ -51016,6 +51016,14 @@
                   "titre": "Philippe Jaenada, Goncourt pour L'Inconnue du quai de Javel",
                   "description": "Philippe Jaenada reçoit le prix Goncourt 2026 pour « L'Inconnue du quai de Javel », enquête sur le meurtre de Louise Cansot, modèle pour des artistes, retrouvée sur les quais de la Seine en 1949. L'affaire, classée faute de preuves, est reconstituée à partir des archives, de l'enfance de la victime à Tréguier et de son métier de modèle. Le jury salue un livre qui rend visible une femme oubliée.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Prix_Goncourt"
+                },
+                {
+                  "id": "plit_83",
+                  "axe": "Renaudot, Femina et Médicis",
+                  "date": 2026,
+                  "titre": "Yannick Haenel, Femina pour La solitude des professeurs est infinie",
+                  "description": "Yannick Haenel reçoit le prix Femina 2026 pour « La solitude des professeurs est infinie », roman sur le métier d'enseignant à travers Jean Deichel, son double, jeune professeur de banlieue au bord de la crise de nerfs. Le jury, exclusivement féminin et composé de douze membres, a choisi ce livre parmi les finalistes. Il figurait aussi dans la dernière sélection du prix Goncourt.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Prix_Femina"
                 }
               ],
               "axeOrder": [
