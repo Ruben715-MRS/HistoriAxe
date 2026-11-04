@@ -34,7 +34,7 @@ const HOME_TOOL_BUTTONS = {
     biblical: ['📜', 'Cartes'],
     measures: ['⚖️', 'Mesures'],
     korbanot: ['🐑', 'Sainteté'],
-    commandments: ['🕎', 'Textes'],
+    commandments: ['✡️', 'Textes'],
     gematria: ['🔢', 'Guématria']
 };
 
@@ -214,13 +214,14 @@ function initCategories() {
                     </button>
                 </div>
                 <div class="challenge-picker hidden" id="texts-picker">
+                    <button type="button" class="challenge-picker-btn" id="btn-texts-saints">
+                        <span>${t('categories.texts_essentiel')}</span>
+                    </button>
                     <button type="button" class="challenge-picker-btn" id="btn-texts-torah">
-                        <span class="challenge-picker-icon" aria-hidden="true">🕍</span>
                         <span>${t('categories.texts_torah')}</span>
                     </button>
-                    <button type="button" class="challenge-picker-btn" id="btn-texts-saints">
-                        <span class="challenge-picker-icon" aria-hidden="true">✡️</span>
-                        <span>${t('categories.texts_saints')}</span>
+                    <button type="button" class="challenge-picker-btn" id="btn-texts-tanakh">
+                        <span>${t('categories.texts_tanakh')}</span>
                     </button>
                 </div>
             `;
@@ -349,6 +350,7 @@ function initCategories() {
         };
         gridSection.querySelector('#btn-texts-torah').onclick = () => openTool('torahReader', 'screen-categories');
         gridSection.querySelector('#btn-texts-saints').onclick = () => openTool('commandments', 'screen-categories');
+        gridSection.querySelector('#btn-texts-tanakh').onclick = () => openTool('tanakh', 'screen-categories');
     }
     const btnReligious = gridSection.querySelector('#btn-religious-games');
     if (btnReligious) btnReligious.onclick = () => openReligiousGames('screen-categories');
