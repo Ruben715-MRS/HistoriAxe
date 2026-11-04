@@ -21,7 +21,8 @@
     'use strict';
 
     var CATEGORIES = ["question", "reponse", "connecteur", "source", "raisonnement", "droit", "verbe", "monde", "quotidien", "priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed", "yevamot", "zeraim", "avodazara", "kodachim", "taharot"];
-    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "metsia", "sanhedrin", "batra", "guittin", "ketoubot", "yoma", "taanit", "soukka", "kama", "rosh", "moed", "yevamot", "avodazara"];
+    // Ordre d'affichage des traités : Berakhot, Chabbat, Pessaḥim, Yoma, Soukka, Roch Hachana, Taanit, Moëd Katan, Yevamot, Ketoubot, Guittin, Bava Kamma, Bava Metsia, Bava Batra, Sanhédrin, Avoda Zara.
+    var TREATISE_CATEGORIES = ["priere", "chabbat", "pessah", "yoma", "soukka", "rosh", "taanit", "moed", "yevamot", "ketoubot", "guittin", "kama", "metsia", "batra", "sanhedrin", "avodazara"];
     var THEME_CATEGORIES = ["zeraim", "kodachim", "taharot"];
     var ABBR_CATEGORIES = ["question", "raisonnement", "source", "texte", "droit", "sages"];
     var SAGE_GROUPS = ["zougot", "tannaim", "amoraim_israel", "amoraim_babylonie"];
