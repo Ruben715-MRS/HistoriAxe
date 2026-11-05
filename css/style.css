@@ -845,6 +845,20 @@ body {
     margin: 0 auto;
 }
 
+/* Les onglets de Réviser prennent toute la largeur de l'écran. Sans cela, comme ils sont
+   centrés dans une colonne flex, ils se dimensionnent sur leur contenu et débordent des deux côtés. */
+#revision-hub-due-container,
+#revision-hub-weak-container,
+#revision-hub-progress-container {
+    width: 100%;
+    max-width: 800px;
+}
+
+/* Thèmes à reprendre : une seule colonne, les cartes les unes sous les autres. */
+#revision-themes-container {
+    grid-template-columns: 1fr;
+}
+
 .revision-option-block {
     margin-bottom: 38px;
 }
