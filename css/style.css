@@ -4764,7 +4764,7 @@ textarea.form-input {
     width: 100%;
     max-width: 800px;
     box-sizing: border-box;
-    margin: 0 auto 24px;
+    margin: 12px auto 24px;
     padding: 16px;
     background: var(--surface-2);
     color: var(--text-dark);
