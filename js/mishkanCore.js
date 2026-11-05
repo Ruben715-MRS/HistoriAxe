@@ -1,0 +1,264 @@
+// =========================================================================
+// === LE MICHKAN ET LE MIKDASH (données et géométrie, sans DOM) ===
+// =========================================================================
+// Le Tabernacle (Michkan), sa cour, ses ustensiles, les vêtements des prêtres, et la suite : les Temples. Tout ce qui est chiffré vient du texte
+// de la Torah (Exode 25 à 31, 35 à 40 ; Lévitique 8 et 16), vérifié sur data/tanakh (Bible du Rabbinat) ; les avis des Sages sont signalés comme
+// des avis. Les mesures sont en coudées ; js/measuresCore.js les convertit en mètres selon l'avis choisi (Rav Naé, Rav Feinstein, 'Hazon Ich).
+// Les emplacements du plan sont ceux de la tradition rabbinique (le plan de la cour : Zevachim 58-62 ; Yoma 37) ; ceux qui ne sont pas précisés
+// par le texte sont marqués `approx` et dessinés sans cote. Les schémas sont dessinés par l'application (js/app/mishkan.js), aucune image de livre.
+// Contenu écrit à la main en français seulement : **à relire par une personne compétente**. Testé dans tests/mishkanCore.test.js.
+
+(function (root, factory) {
+    if (typeof module === 'object' && module.exports) module.exports = factory();
+    else root.MishkanCore = factory();
+}(typeof self !== 'undefined' ? self : this, function () {
+    'use strict';
+
+    // --- Les mesures du texte (en coudées) ----------------------------------------------------------------------------------
+    var COURT = {
+        length: 100, width: 50, hangingHeight: 5,          // Exode 27:9-18 (est-ouest 100, nord-sud 50 ; toiles hautes de 5)
+        entrance: 20, wing: 15,                            // Exode 27:14-16 : deux ailes de 15 et une porte de 20 à l'est
+        pillars: { south: 20, north: 20, west: 10, east: 10 },
+        eastPillars: { wingEach: 3, gate: 4 }              // 3 + 4 + 3 piliers sur le côté est
+    };
+    var TABERNACLE = {
+        length: 30, width: 10, height: 10,                 // 20 solives de 1 coudée et demie de large par côté ; 10 de haut
+        holyOfHolies: { length: 10, width: 10 },           // Exode 26:33
+        holy: { length: 20, width: 10 },
+        planks: { south: 20, north: 20, west: 6, corners: 2, plankWidth: 1.5, plankHeight: 10, tenons: 2 }, // Exode 26:15-25
+        sockets: { perPlank: 2, silverTalentEach: 1 },     // 96 socles d'argent ; avec les 4 de la parokhet : cent socles, cent talents (38:27)
+        barsPerSide: 5,                                    // Exode 26:26-27
+        curtains: { inner: { count: 10, length: 28, width: 4 }, goat: { count: 11, length: 30, width: 4 } }, // Exode 26:1-8
+        parokhetPillars: 4, massakhPillars: 5              // Exode 26:32, 26:37
+    };
+    var ALTAR = { length: 5, width: 5, height: 3 };        // Exode 27:1
+    var GOLD_ALTAR = { length: 1, width: 1, height: 2 };   // Exode 30:2
+    var ARK = { length: 2.5, width: 1.5, height: 1.5 };    // Exode 25:10
+    var TABLE = { length: 2, width: 1, height: 1.5 };      // Exode 25:23 (la largeur d'une coudée est donnée par le même verset)
+    var MENORAH = { heightPalms: 18, branches: 6, lamps: 7, stemCups: 4, branchCups: 3 }; // Exode 25:31-37 ; hauteur : Menahot 28b
+    var HOSHEN = { rows: 4, perRow: 3, spanHalfCubit: 1 };  // Exode 28:16-20 : carré plié, un empan de côté (une demi-coudée)
+
+    // Le plan de la cour : les rectangles en coudées (x vers l'est, y vers le sud, l'origine est l'angle nord-ouest de la cour).
+    // `approx` : l'emplacement n'est pas donné par le texte ; il suit la tradition, sans mesure. `view` : où l'élément est dessiné.
+    var PLAN = [
+        { id: 'tabernacle', x: 20, y: 20, w: 30, h: 10, view: 'court' },
+        { id: 'holyOfHolies', x: 20, y: 20, w: 10, h: 10, view: 'tabernacle' },
+        { id: 'holy', x: 30, y: 20, w: 20, h: 10, view: 'tabernacle' },
+        { id: 'ark', x: 23.75, y: 24.25, w: 2.5, h: 1.5, view: 'tabernacle' },
+        { id: 'table', x: 38, y: 21, w: 2, h: 1, view: 'tabernacle' },
+        { id: 'menorah', x: 38, y: 28, w: 1.5, h: 1.5, view: 'tabernacle' },
+        { id: 'goldAltar', x: 32, y: 24.5, w: 1, h: 1, view: 'tabernacle' },
+        { id: 'altar', x: 62.5, y: 22.5, w: 5, h: 5, view: 'court' },
+        { id: 'laver', x: 54, y: 27, w: 3, h: 3, view: 'court', approx: true },
+        { id: 'ramp', x: 62.5, y: 27.5, w: 5, h: 14, view: 'court', approx: true }
+    ];
+    // Les tailles en coudées (longueur, largeur, hauteur) des éléments dont le texte donne la mesure : pour l'affichage en mètres.
+    var SIZES = {
+        court: [100, 50], entrance: [20], tabernacle: [30, 10, 10], holyOfHolies: [10, 10], holy: [20, 10],
+        ark: [2.5, 1.5, 1.5], table: [2, 1, 1.5], goldAltar: [1, 1, 2], altar: [5, 5, 3], menorah: [3]
+    };
+    // Les douze pierres du pectoral, rangée par rangée (Exode 28:17-20) : le nom hébreu et sa transcription. L'identification des pierres est discutée.
+    var HOSHEN_STONES = [
+        [{ he: 'אדם', fr: 'Odem' }, { he: 'פטדה', fr: 'Pitda' }, { he: 'ברקת', fr: 'Bareket' }],
+        [{ he: 'נפך', fr: 'Nofekh' }, { he: 'ספיר', fr: 'Sappir' }, { he: 'יהלם', fr: 'Yahalom' }],
+        [{ he: 'לשם', fr: 'Léchem' }, { he: 'שבו', fr: 'Chevo' }, { he: 'אחלמה', fr: "A'hlama" }],
+        [{ he: 'תרשיש', fr: 'Tarchich' }, { he: 'שהם', fr: 'Choham' }, { he: 'ישפה', fr: 'Yachpé' }]
+    ];
+    // Les rideaux à l'intérieur du Tabernacle : la parokhet à 20 coudées de l'entrée, le rideau d'entrée à l'extrémité est.
+    var CURTAINS = [
+        { id: 'parokhet', x: 30, pillars: 4 },
+        { id: 'massakh', x: 50, pillars: 5 }
+    ];
+
+    // --- Les éléments : nom hébreu, source, description --------------------------------------------------------------------
+    // `plan` : numéro affiché sur le plan. Ordre : l'ordre de la Torah (Exode 25 : de l'arche vers le dehors).
+    var ITEMS = {
+        court: { he: 'חצר', fr: 'La cour (parvis)', ref: 'Exode 27:9-19 ; 38:9-20',
+            dims: '100 × 50 coudées, toiles hautes de 5 coudées',
+            text: "Un enclos rectangulaire de toiles de lin retors, tendues entre des piliers sur des socles de cuivre, avec des crochets et des tringles d'argent. Le texte compte 20 piliers au sud, 20 au nord, 10 à l'ouest et 10 à l'est. C'est là que se fait le service du peuple et des prêtres : sacrifices, ablutions." },
+        entrance: { he: 'שער החצר', fr: "La porte de la cour", ref: 'Exode 27:14-16',
+            dims: '20 coudées, entre deux ailes de 15',
+            text: "À l'est, face au soleil levant : un rideau de 20 coudées (bleu, pourpre, écarlate et lin retors, brodé) sur quatre piliers, et de chaque côté une aile de toiles de 15 coudées sur trois piliers : 15 + 20 + 15 = 50." },
+        tabernacle: { he: 'משכן', fr: 'Le Tabernacle (Michkan)', ref: 'Exode 26',
+            dims: '30 × 10 coudées, 10 de haut',
+            text: "La tente de la présence : une ossature de 48 planches recouvertes de quatre couches de tentures. Elle se divise en deux : le Saint (20 × 10) et le Saint des saints (10 × 10), séparés par la parokhet. Moïse l'érige le 1er Nissan de la deuxième année (Exode 40:2, 17)." },
+        holyOfHolies: { he: 'קדש הקדשים', fr: 'Le Saint des saints', ref: 'Exode 26:33-34',
+            dims: '10 × 10 coudées',
+            text: "La pièce du fond, à l'ouest, derrière la parokhet : elle ne contient que l'arche. Seul le grand prêtre y entre, une fois par an, à Yom Kippour (Lévitique 16)." },
+        holy: { he: 'הקדש', fr: 'Le Saint', ref: 'Exode 26:33-35',
+            dims: '20 × 10 coudées',
+            text: "La pièce d'entrée : la table au nord, la ménorah au sud, l'autel d'or devant la parokhet. Les prêtres y entrent chaque jour pour allumer les lampes, offrir l'encens et renouveler le pain." },
+        ark: { he: 'ארון', fr: "L'arche de l'alliance", ref: 'Exode 25:10-22 ; 37:1-9',
+            dims: '2,5 × 1,5 × 1,5 coudées',
+            text: "Un coffre de bois d'acacia (chittim) plaqué d'or dedans et dehors, avec une couronne d'or. Quatre anneaux d'or et deux barres de bois plaquées d'or, qui n'en sortent jamais (25:15). Elle contient les Tables de l'alliance (25:16). Son couvercle (kapporet) est d'or pur, surmonté de deux kerouvim d'or battu, ailes déployées, face à face. C'est la première pièce que Betsalel fabrique (37:1).",
+            facts: ['Couvercle (kapporet) : 2,5 × 1,5 coudées, or pur', 'Deux kerouvim, d\'une seule pièce avec le couvercle (25:18-19)', 'Quatre anneaux et deux barres : « elles ne s\'en écarteront pas »'] },
+        table: { he: 'שלחן', fr: 'La table', ref: 'Exode 25:23-30 ; Lévitique 24:5-9',
+            dims: '2 × 1 × 1,5 coudées',
+            text: "Table de bois d'acacia plaquée d'or, avec une couronne d'or et un encadrement d'une palme tout autour. Elle porte le pain de proposition (lehem hapanim) : douze gâteaux en deux rangées de six, renouvelés chaque chabbat. Elle se tient au nord du Saint (26:35).",
+            facts: ['Ses ustensiles : plats, cuillères, tubes-supports et piliers (25:29)', 'Le pain : 12 gâteaux, deux rangées de six (Lévitique 24:5-6)', 'Au nord du Saint, en dehors de la parokhet'] },
+        menorah: { he: 'מנורה', fr: 'La ménorah', ref: 'Exode 25:31-40 ; 37:17-24',
+            dims: '18 palmes de haut (3 coudées)',
+            text: "Un candélabre d'or pur battu d'une seule pièce, d'un talent d'or (kikkar). Une tige centrale et six branches, trois de chaque côté, soit sept lampes, tournées vers l'avant (Nombres 8:2). Chaque branche porte trois coupes en forme d'amande, avec pommeau et fleur ; la tige en porte quatre. Elle se tient au sud du Saint (26:35). Les Sages précisent que sa hauteur était de 18 palmes.",
+            facts: ['6 branches + la tige : 7 lampes', 'Coupes : 3 par branche, 4 sur la tige', 'Un talent d\'or pur, d\'un seul bloc', 'Le dessin des branches (arrondies ou droites) est discuté'] },
+        goldAltar: { he: 'מזבח הקטרת', fr: "L'autel d'or (de l'encens)", ref: 'Exode 30:1-10 ; 37:25-28',
+            dims: '1 × 1 × 2 coudées',
+            text: "Petit autel carré de bois d'acacia plaqué d'or, avec des cornes d'une pièce, une bordure d'or, des anneaux et des barres. On y brûle l'encens (ketoret) chaque matin et chaque soir, en préparant les lampes. Il se tient devant la parokhet (30:6). Une fois par an, à Yom Kippour, on y met du sang (30:10).",
+            facts: ['Aucun sacrifice d\'animal ni d\'offrande de farine dessus (30:9)', 'Encens : matin et soir (30:7-8)'] },
+        altar: { he: 'מזבח העולה', fr: "L'autel de cuivre (des holocaustes)", ref: 'Exode 27:1-8 ; 38:1-7',
+            dims: '5 × 5 × 3 coudées',
+            text: "L'autel du plein air, devant l'entrée du Tabernacle : un coffre creux de planches d'acacia (27:8) plaqué de cuivre, carré, avec des cornes aux quatre angles faites d'une pièce avec lui (27:2). À mi-hauteur : un contour (karkov) et une grille de cuivre en réseau (mikhbar) ; quatre anneaux et deux barres. On y offre les sacrifices (korbanot). Pas de marches : « tu ne monteras pas par des degrés à mon autel » (Exode 20:23), donc une rampe.",
+            facts: ['Ses ustensiles : pots (cendres), pelles, vases (sang), fourches, encensoirs (27:3)', 'Le feu y brûle sans cesse (Lévitique 6:5-6)', 'Voir « Offrandes et sacrifices »'] },
+        laver: { he: 'כיור', fr: 'La cuve', ref: 'Exode 30:17-21 ; 38:8',
+            dims: 'Mesures non données par le texte',
+            text: "Une cuve de cuivre sur un support de cuivre, faite des miroirs des femmes qui servaient à l'entrée de la Tente d'assignation (38:8). Elle se trouve entre la Tente et l'autel, remplie d'eau : Aaron et ses fils s'y lavent les mains et les pieds avant d'entrer ou d'approcher de l'autel, « afin de ne pas mourir » (30:20). Les Sages la placent un peu au sud de l'axe." },
+        ramp: { he: 'כבש', fr: "La rampe", ref: 'Exode 20:23 ; Zevachim 62a',
+            dims: 'Mesures non données par le texte',
+            text: "Le texte interdit les marches vers l'autel (Exode 20:23), pour ne pas découvrir la nudité des prêtres. Les Sages en déduisent une rampe de terre ou de pierre, placée du côté sud de l'autel (Zevachim 62a)." },
+        parokhet: { he: 'פרכת', fr: 'La parokhet (le rideau du Saint des saints)', ref: 'Exode 26:31-33',
+            dims: '4 piliers plaqués d\'or sur 4 socles d\'argent',
+            text: "Un rideau de bleu, de pourpre, d'écarlate et de lin retors, tissé avec des kerouvim, suspendu à quatre piliers d'acacia plaqués d'or, à crochets d'or, sur quatre socles d'argent (26:31-32). Il sépare le Saint du Saint des saints." },
+        massakh: { he: 'מסך', fr: "Le rideau d'entrée (massakh)", ref: 'Exode 26:36-37',
+            dims: '5 piliers plaqués d\'or sur 5 socles de cuivre',
+            text: "À l'entrée de la Tente : un rideau de bleu, pourpre, écarlate et lin retors, brodé, suspendu à cinq piliers d'acacia plaqués d'or, à crochets d'or, sur cinq socles de cuivre." }
+    };
+
+    // L'ordre des fiches de l'onglet « Ustensiles » : de l'intérieur vers l'extérieur.
+    var UTENSIL_ORDER = ['ark', 'table', 'menorah', 'goldAltar', 'altar', 'laver'];
+
+    // --- La structure -------------------------------------------------------------------------------------------------------
+    var STRUCTURE = {
+        planks: { he: 'קרשים', fr: 'Les planches', ref: 'Exode 26:15-25',
+            text: "Des planches d'acacia de 10 coudées de haut sur 1 coudée et demie de large, chacune avec deux tenons (yadot) enfoncés dans deux socles d'argent. Il y en a 20 au sud, 20 au nord et 6 à l'ouest, plus 2 pour les angles : 48 planches et 96 socles. Les 6 planches de l'ouest font 9 coudées ; les planches d'angle complètent à 10 (Rachi sur 26:23).",
+            facts: ['20 + 20 + 6 + 2 = 48 planches', '48 × 2 = 96 socles d\'argent', 'Avec les 4 socles de la parokhet : 100 socles, un talent d\'argent chacun (38:27)', 'Les tenons sont écartés d\'une demi-coudée selon Rachi (Chabbat 95b)'] },
+        bars: { he: 'בריחים', fr: 'Les barres', ref: 'Exode 26:26-29',
+            text: "Cinq barres de bois d'acacia sur chaque côté (nord, sud, ouest), passées dans des anneaux d'or ; les planches et les barres sont plaquées d'or. La barre du milieu court d'un bout à l'autre (26:28)." },
+        inner: { he: 'יריעות', fr: 'Les tentures de lin (le Tabernacle)', ref: 'Exode 26:1-6',
+            text: "Dix tentures de lin retors, de bleu, de pourpre et d'écarlate, artistement damassées de kerouvim : 28 × 4 coudées chacune. Cousues par cinq, en deux ensembles, puis réunies par 50 boucles de bleu et 50 agrafes d'or. Elles forment la couche la plus intérieure, visible du dedans." },
+        goat: { he: 'אהל', fr: 'Les tentures de poil de chèvre (la tente)', ref: 'Exode 26:7-13',
+            text: "Onze tentures de poil de chèvre, de 30 × 4 coudées : par cinq et par six, réunies par 50 agrafes de cuivre. La sixième est repliée sur le devant de la Tente (26:9). L'excédent pend à l'arrière, et une coudée de chaque côté descend sur les parois (26:12-13)." },
+        rams: { he: 'מכסה', fr: 'La couverture : peaux de béliers rouges et de tahach', ref: 'Exode 26:14',
+            text: "Des peaux de béliers teintes en rouge, et par-dessus une couverture de peaux de tahach. Les Sages se partagent : pour Rabbi Né'hémia, deux couvertures superposées ; pour Rabbi Yehouda, une seule, moitié peaux de béliers rouges et moitié peaux de tahach." },
+        courtHangings: { he: 'קלעים', fr: 'Les toiles de la cour', ref: 'Exode 27:9-19',
+            text: "Des toiles de lin retors hautes de 5 coudées, accrochées à des crochets d'argent fixés aux piliers et reliées par des tringles d'argent ; les socles sont de cuivre (27:10, 17)." }
+    };
+    var STRUCTURE_ORDER = ['planks', 'bars', 'inner', 'goat', 'rams', 'courtHangings'];
+
+    // Les couches de toiture, de la plus intérieure à la plus extérieure : pour le schéma de l'onglet Structure.
+    var LAYERS = [
+        { id: 'inner', color: 'linen' },
+        { id: 'goat', color: 'goat' },
+        { id: 'rams', color: 'rams' },
+        { id: 'tachash', color: 'tachash' }
+    ];
+
+    // --- Les vêtements des prêtres (Exode 28 ; 39) ---------------------------------------------------------------------------
+    // `who` : 'all' (les quatre de tous les prêtres) ou 'high' (les quatre de plus du grand prêtre). Le turban du grand prêtre porte un autre nom
+    // (`highHe`, `highFr`). `hidden` : porté sous les autres vêtements.
+    var GARMENTS = [
+        { id: 'ketonet', who: 'all', he: 'כתנת', fr: 'La tunique', ref: 'Exode 28:39-40 ; 39:27', material: 'lin',
+            text: "Une tunique de lin, tissée en mailles (ketonet tashbets). Elle se porte sous les autres vêtements ; elle est de lin chez tous les prêtres.", hidden: false },
+        { id: 'avnet', who: 'all', he: 'אבנט', fr: 'La ceinture', ref: 'Exode 28:39-40 ; 39:29', material: 'bleu, pourpre, écarlate et lin retors',
+            text: "Une longue ceinture brodée, de bleu, de pourpre, d'écarlate et de lin retors, nouée à la taille sur la tunique.", hidden: false },
+        { id: 'migbaat', who: 'all', he: 'מגבעת', highHe: 'מצנפת', highFr: 'Le turban du grand prêtre (mitsnefet)', fr: 'Le turban', ref: 'Exode 28:40 ; 39:28', material: 'lin',
+            text: "Le prêtre ordinaire porte un turban de lin (migba'at), « signe d'honneur et de dignité ». Celui du grand prêtre s'appelle mitsnefet (28:4, 39) : même rôle, autre nom. C'est sur lui que se fixe la plaque d'or.", hidden: false },
+        { id: 'michnasayim', who: 'all', he: 'מכנסים', fr: 'Le caleçon', ref: 'Exode 28:42 ; 39:28', material: 'lin',
+            text: "Un caleçon de lin « pour couvrir la nudité de la chair, depuis les reins jusqu'aux cuisses ». Il est porté sous la tunique et jamais vu.", hidden: true },
+        { id: 'hoshen', who: 'high', he: 'חשן', fr: "Le pectoral ('hochen)", ref: 'Exode 28:15-30 ; 39:8-21', material: 'or, bleu, pourpre, écarlate et lin retors',
+            text: "Le « pectoral de jugement » : une pièce carrée, pliée en deux, d'un empan de côté (une demi-coudée), portant douze pierres en quatre rangées de trois, chacune gravée du nom d'une tribu (28:16-21). On y joint les ourim et les toummim (28:30). Il se suspend aux épaulettes par des chaînettes d'or et des anneaux.", hidden: false },
+        { id: 'efod', who: 'high', he: 'אפוד', fr: "L'éphod", ref: 'Exode 28:6-14 ; 39:2-7', material: 'or, bleu, pourpre, écarlate et lin retors',
+            text: "Un vêtement brodé, retenu par deux épaulettes. Sur chacune, une pierre de choham porte six noms de tribus, selon l'ordre de leur naissance (28:9-12). Il est serré par une ceinture tissée dans la même étoffe, le 'hechev (28:8).", hidden: false },
+        { id: 'meil', who: 'high', he: 'מעיל', fr: 'La robe', ref: 'Exode 28:31-35 ; 39:22-26', material: 'bleu (techelet) uniquement',
+            text: "Une robe entièrement bleue, portée sous l'éphod. À son bord inférieur : une clochette d'or, puis une grenade de bleu, de pourpre et d'écarlate, en alternance, tout autour (28:33-34). Le son des clochettes s'entend quand il entre dans le sanctuaire et quand il en sort, « et qu'il ne meure point » (28:35).", hidden: false },
+        { id: 'tsits', who: 'high', he: 'ציץ', fr: 'La plaque frontale (tsits)', ref: 'Exode 28:36-38 ; 39:30-31', material: 'or pur',
+            text: "Une plaque d'or pur gravée « Consacré à l'Éternel » (Kodesh LaHashem), fixée par un ruban de bleu à l'avant du turban, sur le front d'Aaron (28:36-38).", hidden: false }
+    ];
+    // Les quatre vêtements de lin blanc de Yom Kippour (Lévitique 16:4) : la tunique, le caleçon, la ceinture, le turban, tous en lin blanc.
+    var YOM_KIPPUR_GARMENTS = ['ketonet', 'michnasayim', 'avnet', 'migbaat'];
+
+    // --- Les Temples ------------------------------------------------------------------------------------------------------
+    // Colonnes du tableau comparatif ; les lignes sont dans TEMPLE_ROWS (une valeur par colonne).
+    var TEMPLE_COLUMNS = ['mishkan', 'first', 'second', 'herod'];
+    var TEMPLE_ROWS = [
+        { id: 'builder',
+            mishkan: "Betsalel et Oholiav, sur l'ordre de Moïse (Exode 31:1-6 ; 35:30-35)",
+            first: "Salomon, avec des artisans de Tyr (1 Rois 5-7)",
+            second: "Zorobabel et le grand prêtre Josué, après l'édit de Cyrus (Esdras 1:1-4 ; 3:2, 8)",
+            herod: "Hérode le Grand, qui agrandit le mont du Temple et reconstruit le sanctuaire (d'après Flavius Josèphe)" },
+        { id: 'when',
+            mishkan: "Érigé le 1er Nissan de la deuxième année après la sortie d'Égypte (Exode 40:17)",
+            first: "Commencé la 4e année de Salomon, au mois de ziv ; fini la 11e année, au mois de boul : sept ans (1 Rois 6:1, 37-38)",
+            second: "Achevé le 3 Adar, la 6e année de Darius (Esdras 6:15), vers 516 av. J.-C.",
+            herod: "Travaux à partir de vers 20 av. J.-C." },
+        { id: 'size',
+            mishkan: "Tabernacle de 30 × 10 × 10 coudées, dans une cour de 100 × 50",
+            first: "60 × 20 × 30 coudées (1 Rois 6:2) ; portique de 20 × 10 ; Saint des saints de 20 × 20 × 20 (6:3, 20)",
+            second: "L'édit de Cyrus prévoyait 60 coudées de haut et 60 de large (Esdras 6:3)",
+            herod: "Mont du Temple de 500 × 500 coudées (Michna, Middot 2:1) ; parvis des prêtres et d'Israël de 187 × 135 coudées (Middot 5:1)" },
+        { id: 'inside',
+            mishkan: "L'arche, la table, la ménorah, l'autel d'or ; dans la cour, l'autel de cuivre et la cuve",
+            first: "L'arche ; dix ménorot et dix cuves ; la Mer de bronze (10 coudées de diamètre) ; les colonnes de cuivre Yakhin et Boaz (1 Rois 7:15-39, 49)",
+            second: "Pas d'arche : « cinq choses manquaient » (Yoma 21b). Dans le Saint des saints, la pierre dite even chetiya (Yoma 53b)",
+            herod: "Le même service que le second Temple, dans un édifice agrandi et orné" },
+        { id: 'duration',
+            mishkan: "Dans le désert, puis à Guilgal, Silo, Nov et Gabaon, jusqu'au Temple de Salomon (1 Rois 8:4)",
+            first: "410 ans selon les Sages (Yoma 9a)",
+            second: "420 ans selon les Sages (Yoma 9a)",
+            herod: "Fait partie du second Temple : de la rénovation de vers 20 av. J.-C. à l'an 70" },
+        { id: 'end',
+            mishkan: "Remplacé par le Temple : l'arche et la Tente sont transportées (1 Rois 8:4)",
+            first: "Détruit par Nabuchodonosor, le 9 Av selon la tradition (2 Rois 25:8-9 ; Michna Taanit 4:6), en 586 av. J.-C. selon les historiens",
+            second: "Détruit par les Romains le 9 Av de l'an 70 (Michna Taanit 4:6)",
+            herod: "Détruit en l'an 70 : il en reste le mur de soutènement, dit mur Occidental" }
+    ];
+    var TEMPLE_QUOTE = { text: "Qui n'a pas vu l'édifice d'Hérode n'a jamais vu de belle construction.", ref: 'Soucca 51b ; Baba Batra 4a' };
+    // Le lien avec l'année : trois fêtes de pèlerinage et deux jeûnes (Deutéronome 16:16 ; voir le calendrier hébraïque).
+    var TEMPLE_CALENDAR = ['pessah', 'chavouot', 'souccot', 'tamouz17', 'tichabav'];
+
+    // --- La conversion en mètres --------------------------------------------------------------------------------------------
+    // Trois avis sur la longueur de la coudée (voir js/measuresCore.js) : on lui demande la valeur plutôt que de la recopier.
+    var CUBIT_OPINIONS = ['nae', 'feinstein', 'hazon'];
+    var FALLBACK_CUBIT = { nae: 0.48, feinstein: 0.53975, hazon: 0.576 };
+    var measures = null;
+    if (typeof module === 'object' && module.exports) { try { measures = require('./measuresCore.js'); } catch (e) { measures = null; } }
+    else if (typeof self !== 'undefined' && self.MeasuresCore) measures = self.MeasuresCore;
+
+    function cubitMetres(opinion) {
+        var key = CUBIT_OPINIONS.indexOf(opinion) >= 0 ? opinion : 'nae';
+        if (measures && typeof measures.factor === 'function') return measures.factor('distances', 'amah', key);
+        return FALLBACK_CUBIT[key];
+    }
+
+    function metres(cubits, opinion) { return cubits * cubitMetres(opinion); }
+
+    // Un élément du plan, par identifiant.
+    function planItem(id) {
+        for (var i = 0; i < PLAN.length; i++) if (PLAN[i].id === id) return PLAN[i];
+        return null;
+    }
+
+    // Deux rectangles du plan se chevauchent-ils (intérieurs) ? Sert aux tests : les ustensiles ne se marchent pas dessus.
+    function overlaps(a, b) {
+        return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+    }
+
+    // Les vêtements d'un groupe : 'all' (les quatre du prêtre ordinaire) ou 'high' (les quatre de plus du grand prêtre).
+    function garmentsOf(who) {
+        return GARMENTS.filter(function (g) { return g.who === who; });
+    }
+
+    // Le nombre total de planches et de socles du Tabernacle (Exode 26:18-25).
+    function plankCount() {
+        var p = TABERNACLE.planks;
+        return p.south + p.north + p.west + p.corners;
+    }
+    function socketCount() { return plankCount() * TABERNACLE.sockets.perPlank; }
+
+    return {
+        COURT: COURT, TABERNACLE: TABERNACLE, ALTAR: ALTAR, GOLD_ALTAR: GOLD_ALTAR, ARK: ARK, TABLE: TABLE, MENORAH: MENORAH, HOSHEN: HOSHEN,
+        PLAN: PLAN, SIZES: SIZES, HOSHEN_STONES: HOSHEN_STONES, CURTAINS: CURTAINS, ITEMS: ITEMS, UTENSIL_ORDER: UTENSIL_ORDER, STRUCTURE: STRUCTURE, STRUCTURE_ORDER: STRUCTURE_ORDER, LAYERS: LAYERS,
+        GARMENTS: GARMENTS, YOM_KIPPUR_GARMENTS: YOM_KIPPUR_GARMENTS,
+        TEMPLE_COLUMNS: TEMPLE_COLUMNS, TEMPLE_ROWS: TEMPLE_ROWS, TEMPLE_QUOTE: TEMPLE_QUOTE, TEMPLE_CALENDAR: TEMPLE_CALENDAR,
+        CUBIT_OPINIONS: CUBIT_OPINIONS, cubitMetres: cubitMetres, metres: metres, planItem: planItem, overlaps: overlaps,
+        garmentsOf: garmentsOf, plankCount: plankCount, socketCount: socketCount
+    };
+}));

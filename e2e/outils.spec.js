@@ -26,14 +26,14 @@ async function ouvrir(page, texte) {
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(29);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(30);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
     await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(15);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(16);
     // L'ordre : les personnes, les lieux, les mesures, les offrandes (du concret), puis trois sections purement littéraires : les textes, le dictionnaire, la guématria (le dictionnaire avant la guématria, vers laquelle il renvoie).
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Hassidout', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Tsaraat : la plaie biblique', 'Textes essentiels', 'Calendrier hébraïque et fêtes', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria', 'Torah : le rouleau', 'Tanakh : les livres']);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Hassidout', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Tsaraat : la plaie biblique', 'Textes essentiels', 'Calendrier hébraïque et fêtes', 'Michkan et Mikdash', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria', 'Torah : le rouleau', 'Tanakh : les livres']);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
@@ -2128,5 +2128,75 @@ test('calendrier hébraïque : conversion dans les deux sens, fêtes de l\'anné
     expect(await visibleScreen(page)).toBe('screen-tool-hebrew-calendar');
 
     await page.locator('#screen-tool-hebrew-calendar .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
+});
+
+test('Michkan et Mikdash : plan (cour et Tabernacle, fiches, mètres), ustensiles, structure, vêtements des prêtres, Temples, liens', async ({ page }) => {
+    await ouvrir(page, 'Michkan et Mikdash');
+    expect(await visibleScreen(page)).toBe('screen-tool-mishkan');
+    expect(await page.locator('#screen-tool-mishkan').innerText()).not.toContain('tools.');
+    await expect(page.locator('#tool-mkn-tabs button')).toHaveText(['🗺️ Plan', '🕯️ Ustensiles', '🏕️ Structure', '👘 Cohen', '🏛️ Mikdash']);
+
+    // Plan de la cour : six éléments numérotés ; l'autel de cuivre en fiche, avec ses mètres selon l'avis sur la coudée.
+    await expect(page.locator('#tool-mkn-body .mkn-legend-btn')).toHaveCount(6);
+    await expect(page.locator('#tool-mkn-body .mkn-svg .mkn-item')).toHaveCount(6);
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'autel de cuivre' }).click();
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('5 × 5 × 3 coudées');
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('≈ 2,4 × 2,4 × 1,44 m');
+    await page.locator('#tool-mkn-opinion').selectOption('hazon');
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'autel de cuivre' }).click();
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('≈ 2,88 × 2,88 × 1,73 m');
+    // Un élément du dessin se touche aussi.
+    await page.locator('#tool-mkn-body .mkn-svg .mkn-item[data-id="tabernacle"]').dispatchEvent('click');
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('30 × 10 coudées');
+
+    // Le Tabernacle de l'intérieur : huit éléments, la ménorah (18 palmes, sept lampes).
+    await page.locator('#tool-mkn-view-tabernacle').click();
+    await expect(page.locator('#tool-mkn-body .mkn-legend-btn')).toHaveCount(8);
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'ménorah' }).click();
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('18 palmes');
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('7 lampes');
+
+    // Ustensiles : six fiches, avec un dessin chacune.
+    await page.locator('#tool-mkn-tab-utensils').click();
+    await expect(page.locator('#tool-mkn-body .mkn-card')).toHaveCount(6);
+    await expect(page.locator('#tool-mkn-body .mkn-card .mkn-icon')).toHaveCount(6);
+    await page.locator('#tool-mkn-body .mkn-card', { hasText: "L'arche de l'alliance" }).locator('summary').click();
+    await expect(page.locator('#tool-mkn-body .mkn-card', { hasText: "L'arche de l'alliance" })).toContainText('Exode 25:10-22');
+
+    // Structure : 48 planches dessinées (20 + 20 + 6 + 2), quatre couches de toit, fiches.
+    await page.locator('#tool-mkn-tab-structure').click();
+    await expect(page.locator('#tool-mkn-body .mkn-svg').first().locator('.mkn-plank')).toHaveCount(48);
+    await expect(page.locator('#tool-mkn-body .mkn-svg').first().locator('.mkn-plank.is-corner')).toHaveCount(2);
+    await expect(page.locator('#tool-mkn-body .mkn-layer-line')).toHaveCount(4);
+    await expect(page.locator('#tool-mkn-body .mkn-card')).toHaveCount(8);
+
+    // Cohen : quatre vêtements du prêtre, huit pour le grand prêtre (turban : mitsnefet), quatre en lin blanc à Yom Kippour ; douze pierres.
+    await page.locator('#tool-mkn-tab-cohen').click();
+    await expect(page.locator('#tool-mkn-body .mkn-legend-btn')).toHaveCount(8);
+    await expect(page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'mitsnefet' })).toHaveCount(1);
+    await expect(page.locator('#tool-mkn-body .mkn-stone')).toHaveCount(12);
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'plaque frontale' }).click();
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('Consacré à l\'Éternel');
+    await page.locator('#tool-mkn-who-all').click();
+    await expect(page.locator('#tool-mkn-body .mkn-legend-btn')).toHaveCount(4);
+    await page.locator('#tool-mkn-who-kippur').click();
+    await expect(page.locator('#tool-mkn-body .mkn-legend-btn')).toHaveCount(4);
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'ceinture' }).click();
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('lin blanc');
+
+    // Mikdash : quatre édifices, six lignes chacun.
+    await page.locator('#tool-mkn-tab-mikdash').click();
+    await expect(page.locator('#tool-mkn-body .mkn-temple')).toHaveCount(4);
+    await page.locator('#mkn-temple-first > summary').click();
+    await expect(page.locator('#mkn-temple-first .mkn-row')).toHaveCount(6);
+    await expect(page.locator('#mkn-temple-first')).toContainText('60 × 20 × 30 coudées');
+
+    // Liens vers les cartes voisines, et retour ici.
+    await page.locator('#tool-mkn-link-calendar').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-hebrew-calendar');
+    await page.locator('#screen-tool-hebrew-calendar .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-mishkan');
+    await page.locator('#screen-tool-mishkan .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
 });

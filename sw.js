@@ -226,6 +226,8 @@ const APP_SHELL_FILES = [
     './js/measuresCore.js',
     './js/app/biblical-measures.js',
     './js/app/hebrew-calendar.js',
+    './js/mishkanCore.js',
+    './js/app/mishkan.js',
     './js/biblicalMapsCore.js',
     './js/app/biblical-maps.js',
     './js/commandments613Data.js',

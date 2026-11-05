@@ -15483,6 +15483,95 @@ body[data-view-profile="religieux"] .league-btn {
 .hcal-cycle-year.is-leap { background: var(--surface-2); font-weight: 700; }
 .hcal-cycle-year.is-chosen { border: 2px solid var(--text-dark); }
 
+/* --- Michkan et Mikdash (js/app/mishkan.js) : schémas SVG dessinés en coudées ; les couleurs sont celles de la matière --- */
+:root {
+    --mkn-gold: #d4a72c; --mkn-copper: #c27a4a; --mkn-copper-dark: #8f5230; --mkn-silver: #aab3bb; --mkn-wood: #8a5a36;
+    --mkn-blue: #2b4c94; --mkn-purple: #7a4a9a; --mkn-scarlet: #b3262f; --mkn-linen: #efe8d6; --mkn-goat: #3b3430; --mkn-tachash: #6f7f8a; --mkn-skin: #e2b896;
+}
+.mkn-body { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+.mkn-svg { display: block; width: 100%; height: auto; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 12px; margin: 8px 0; }
+.mkn-svg.is-figure { max-width: 300px; margin-left: auto; margin-right: auto; }
+.mkn-svg *, .mkn-icon * { vector-effect: non-scaling-stroke; stroke: var(--text-dark); stroke-width: 1px; stroke-linejoin: round; stroke-linecap: round; }
+.mkn-svg text { stroke: none; vector-effect: none; }
+.mkn-court { fill: var(--surface); stroke-width: 2px; stroke-dasharray: 1 0; }
+.mkn-walls { fill: none; stroke-width: 3px; stroke: var(--mkn-wood); }
+.mkn-room { fill: var(--mkn-linen); fill-opacity: .55; stroke-width: 1.4px; }
+.mkn-room.is-holy { fill: var(--mkn-gold); fill-opacity: .22; }
+.mkn-pillar { fill: var(--mkn-silver); stroke-width: .7px; }
+.mkn-pillar.is-gold { fill: var(--mkn-gold); }
+.mkn-gate { stroke: var(--mkn-scarlet); stroke-width: 4px; stroke-dasharray: 5 3; }
+.mkn-hit { stroke: transparent !important; stroke-width: 18px !important; fill: none; }
+.mkn-copper { fill: var(--mkn-copper); }
+.mkn-copper-dark { fill: var(--mkn-copper-dark); }
+.mkn-horn { fill: var(--mkn-copper-dark); }
+.mkn-gold { fill: var(--mkn-gold); }
+.mkn-wood { fill: var(--mkn-wood); }
+.mkn-ramp { fill: var(--mkn-wood); fill-opacity: .55; stroke-dasharray: 4 3; }
+.mkn-gold-line { fill: none; stroke: var(--mkn-gold); stroke-width: 3px; }
+.mkn-line { fill: none; stroke-width: 1px; stroke-opacity: .55; }
+.mkn-bar { stroke: var(--mkn-wood); stroke-width: 3px; }
+.mkn-ring { fill: var(--mkn-gold); }
+.mkn-bread { fill: #e6c98a; stroke-width: .8px; }
+.mkn-flame { fill: #f6b21a; stroke: #d97a06; }
+.mkn-smoke { fill: none; stroke: var(--text-dark); stroke-opacity: .35; stroke-width: 1.5px; }
+.mkn-water { fill: #6fb3d8; stroke-width: .8px; }
+.mkn-curtain { stroke-width: 2.4px; stroke-dasharray: 6 3; }
+.mkn-curtain.is-parokhet { stroke: var(--mkn-purple); }
+.mkn-curtain.is-massakh { stroke: var(--mkn-scarlet); }
+.mkn-item { cursor: pointer; outline: none; }
+.mkn-item:focus-visible > *, .mkn-item:hover > * { stroke-width: 2px; }
+.mkn-item.is-selected > * { stroke: var(--primary-blue); stroke-width: 2.4px; }
+.mkn-dim { stroke-width: 1px; stroke-opacity: .7; fill: none; }
+.mkn-dim-text, .mkn-compass, .mkn-room-name { fill: var(--muted-text); font-family: inherit; }
+.mkn-room-name { font-weight: 700; }
+.mkn-badge { fill: var(--surface); stroke-width: 1px; }
+.mkn-badge-text { fill: var(--text-dark); font-family: inherit; font-weight: 700; pointer-events: none; }
+.mkn-icon { width: 96px; height: 76px; flex: 0 0 auto; background: var(--surface-2); border-radius: 10px; }
+.mkn-card-summary { flex-direction: row !important; align-items: center; gap: 12px; }
+.mkn-sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.mkn-sheet-name { font-size: 16px; color: var(--text-dark); }
+.mkn-sheet-he { font-size: 20px; font-weight: 700; color: var(--text-dark); }
+.mkn-sheet-head.is-compact { margin-bottom: 0; }
+.mkn-dims { font-weight: 700; color: var(--text-dark); }
+.mkn-card-sheet .mkn-sheet-name { display: none; }
+.mkn-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.mkn-legend-btn { min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.mkn-legend-btn[aria-pressed="true"] { border-color: var(--text-dark); background: var(--surface-2); font-weight: 700; box-shadow: var(--card-shadow); }
+.mkn-keys { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted-text); }
+.mkn-key { display: inline-flex; align-items: center; gap: 6px; }
+.mkn-key i, .mkn-layer { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--text-dark); border-radius: 3px; }
+.mkn-key-plank { background: var(--mkn-wood); }
+.mkn-key-corner { background: var(--mkn-gold); }
+.mkn-key-post { background: var(--mkn-gold); border-radius: 50% !important; }
+.mkn-plank { fill: var(--mkn-wood); stroke-width: .8px; }
+.mkn-plank.is-corner { fill: var(--mkn-gold); }
+.mkn-layer.is-linen, .mkn-layer-line.is-linen { background: var(--mkn-linen); stroke: var(--mkn-purple); }
+.mkn-layer.is-goat, .mkn-layer-line.is-goat { background: var(--mkn-goat); stroke: var(--mkn-goat); }
+.mkn-layer.is-rams, .mkn-layer-line.is-rams { background: var(--mkn-scarlet); stroke: var(--mkn-scarlet); }
+.mkn-layer.is-tachash, .mkn-layer-line.is-tachash { background: var(--mkn-tachash); stroke: var(--mkn-tachash); }
+.mkn-layer-line { stroke-width: 5px; stroke-linecap: butt; }
+.mkn-skin { fill: var(--mkn-skin); }
+.mkn-linen { fill: var(--mkn-linen); }
+.mkn-linen.is-white, .mkn-belt.is-white { fill: #ffffff; }
+.mkn-blue { fill: var(--mkn-blue); }
+.mkn-efod { fill: var(--mkn-purple); fill-opacity: .85; }
+.mkn-belt { fill: var(--mkn-purple); }
+.mkn-bell { fill: var(--mkn-gold); stroke-width: .8px; }
+.mkn-pomegranate { fill: var(--mkn-scarlet); stroke-width: .8px; }
+.mkn-gem { stroke-width: .6px; }
+.mkn-gem.is-row1, .mkn-stone.is-row1 { background: #d9885f; fill: #d9885f; }
+.mkn-gem.is-row2, .mkn-stone.is-row2 { background: #6aa6c9; fill: #6aa6c9; }
+.mkn-gem.is-row3, .mkn-stone.is-row3 { background: #c9b6e0; fill: #c9b6e0; }
+.mkn-gem.is-row4, .mkn-stone.is-row4 { background: #8dc08a; fill: #8dc08a; }
+.mkn-stones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; }
+.mkn-stone { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 2px solid var(--mkn-gold); border-radius: 8px; color: #1a1a1a; }
+.mkn-stone-he { font-size: 20px; font-weight: 700; }
+.mkn-stone-fr { font-size: 12px; }
+.mkn-row { margin-bottom: 10px; }
+.mkn-row-label { display: block; font-size: 13px; color: var(--text-dark); }
+.mkn-row .tool-small { margin: 2px 0 0; }
+.mkn-quote { margin: 0; padding: 4px 0 4px 12px; border-left: 3px solid var(--mkn-gold); font-size: 15px; font-style: italic; color: var(--text-dark); }
+
 /* --- COMMANDEMENTS BIBLIQUES (js/app/commandments.js) --- */
 .cmd-panel { max-width: 640px; }
 .cmd-toolbar { display: flex; justify-content: flex-end; }

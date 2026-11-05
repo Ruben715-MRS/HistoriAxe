@@ -1732,6 +1732,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🕯️</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.hcal_title"></strong><small data-i18n="tools.hcal_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('mishkan', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">⛺</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.mkn_title"></strong><small data-i18n="tools.mkn_desc"></small></span>
+            </button>
             <button type="button" class="arcade-card" onclick="openTool('lexicon', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">📖</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.lexicon_title"></strong><small data-i18n="tools.lexicon_desc"></small></span>
@@ -2744,6 +2748,30 @@
         <div class="tool-panel kor-panel">
             <div class="tool-history-chips" id="tool-korbanot-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.korbanot_tabs_aria"></div>
             <div id="tool-korbanot-body" class="kor-body"></div>
+        </div>
+    </div>
+
+    <div id="screen-tool-mishkan" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('mishkan')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.mkn_title">Michkan et Mikdash</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.mkn_intro"></p>
+        <div class="tool-panel">
+            <div class="tool-history-chips" id="tool-mkn-tabs" role="group" aria-label="Plan, ustensiles, structure, vêtements ou Temples" data-i18n-attr="aria-label:tools.mkn_tabs_aria"></div>
+            <div id="tool-mkn-body" class="mkn-body"></div>
+        </div>
+        <div class="arcade-menu hcal-game">
+            <button type="button" class="arcade-card" id="tool-mkn-link-korbanot" onclick="mknOpen('korbanot')">
+                <span class="arcade-card-icon" aria-hidden="true">🐑</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.korbanot_title"></strong><small data-i18n="tools.korbanot_desc"></small></span>
+            </button>
+            <button type="button" class="arcade-card" id="tool-mkn-link-calendar" onclick="mknOpen('hebrewCalendar')">
+                <span class="arcade-card-icon" aria-hidden="true">🕯️</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.hcal_title"></strong><small data-i18n="tools.hcal_desc"></small></span>
+            </button>
+            <button type="button" class="arcade-card" id="tool-mkn-link-measures" onclick="mknOpen('measures')">
+                <span class="arcade-card-icon" aria-hidden="true">⚖️</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.measures_title"></strong><small data-i18n="tools.measures_desc"></small></span>
+            </button>
         </div>
     </div>
 
@@ -4604,6 +4632,8 @@
     <script src="js/measuresCore.js"></script>
     <script src="js/app/biblical-measures.js"></script>
     <script src="js/app/hebrew-calendar.js"></script>
+    <script src="js/mishkanCore.js"></script>
+    <script src="js/app/mishkan.js"></script>
     <script src="js/biblicalMapsCore.js"></script>
     <script src="js/app/biblical-maps.js"></script>
     <script src="js/commandments613Data.js"></script>
