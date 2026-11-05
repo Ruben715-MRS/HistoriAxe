@@ -6,6 +6,10 @@
     "subtitle": "Le quiz chronologique de l'Histoire",
     "tagline": "Quiz chronologique · Classement mondial vérifié"
   },
+  "update": {
+    "message": "Une nouvelle version de HistoriAxe ({version}) est disponible sur l'App Store. Mettez l'application à jour pour profiter de toutes les nouveautés.",
+    "action": "Mettre à jour"
+  },
   "nav": {
     "back": "Retour",
     "menu": "Menu",

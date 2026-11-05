@@ -124,4 +124,11 @@ window.onload = async () => {
     if (typeof maybeShowAutoRecap === 'function') {
         setTimeout(maybeShowAutoRecap, 1200);
     }
+
+    // Invitation à mettre à jour (app iOS native seulement, voir js/appUpdate.js) :
+    // comparaison avec la version publiée sur l'App Store à chaque ouverture.
+    // Différée pour laisser passer le récap et l'onboarding, qui sont prioritaires.
+    if (typeof HistoriAxeAppUpdate !== 'undefined') {
+        setTimeout(() => HistoriAxeAppUpdate.checkAndPrompt(), 2500);
+    }
 };

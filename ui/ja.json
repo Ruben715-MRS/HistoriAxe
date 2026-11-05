@@ -6,6 +6,10 @@
     "subtitle": "年表で遊ぶ世界史クイズ",
     "tagline": "年表クイズ · 検証済み世界ランキング"
   },
+  "update": {
+    "message": "HistoriAxeの新バージョン（{version}）がApp Storeで公開されています。アップデートして新機能をご利用ください。",
+    "action": "アップデート"
+  },
   "nav": {
     "back": "戻る",
     "menu": "メニュー",

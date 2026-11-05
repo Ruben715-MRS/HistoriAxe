@@ -6,6 +6,10 @@
     "subtitle": "The Chronological History Quiz",
     "tagline": "Chronological quiz · Verified global leaderboard"
   },
+  "update": {
+    "message": "A new version of HistoriAxe ({version}) is available on the App Store. Update the app to get all the new features.",
+    "action": "Update"
+  },
   "nav": {
     "back": "Back",
     "menu": "Menu",
