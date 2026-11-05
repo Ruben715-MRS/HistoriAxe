@@ -1978,6 +1978,7 @@
     }
   },
   "games": {
+    "more_title": "Voir les autres jeux",
     "mini_title": "Mini-jeux",
     "mini_desc": "Courts et liés au cours : calendriers, ères, périodes.",
     "arcade_title": "Jeux d'arcade",

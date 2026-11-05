@@ -186,6 +186,10 @@ function openReligiousGames(from) {
     arcadeScope = null;
     arcadeFocus = true;
     arcadeReturnScreen = from || 'screen-categories';
+    // Le dépliant « Voir les autres jeux » repart refermé à chaque arrivée.
+    const fold = document.getElementById('games-fold');
+    fold.classList.remove('is-open');
+    fold.querySelector('.games-fold-title').setAttribute('aria-expanded', 'false');
     showScreen('screen-arcade', 'forward');
     arcadeFocusEnter();
     renderGamesHub();
@@ -264,12 +268,21 @@ function renderGamesScope() {
     document.querySelectorAll('#screen-arcade .games-section').forEach(section => {
         section.classList.toggle('hidden', !section.querySelector('.arcade-card:not(.hidden)'));
     });
-    // Mode « Jeux religieux » : seule cette section reste visible.
+    // Mode « Jeux religieux » : seule cette section reste visible. Les autres sections vivent dans le dépliant
+    // « Voir les autres jeux » (#games-fold), qui garde son propre filtre ci-dessus.
+    document.getElementById('games-fold').classList.toggle('is-focus', arcadeFocus);
     if (arcadeFocus) {
         document.querySelectorAll('#screen-arcade .games-section').forEach(section => {
+            if (section.closest('#games-fold')) return;
             section.classList.toggle('hidden', section.getAttribute('aria-labelledby') !== 'games-h-religious');
         });
     }
+}
+
+// Le dépliant « Voir les autres jeux » : un clic ouvre ou referme la liste des autres sections.
+function toggleGamesFold(btn) {
+    const open = document.getElementById('games-fold').classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
 }
 
 function renderGamesHub() {

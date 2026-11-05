@@ -755,6 +755,15 @@
         <h2 class="header-title" data-i18n="arcade.title">Salle de jeux</h2>
         <p class="modes-header-subtitle" data-i18n="arcade.subtitle">Jeux géographiques, mini-jeux, jeux d'arcade et jeux de réflexion pour réviser les dates et les pays.</p>
         <p class="modes-header-subtitle hidden" id="arcade-scope" role="status"></p>
+        <!-- Dépliant « Voir les autres jeux » : visible seulement dans le profil Religieux (voir openReligiousGames, js/app/arcade.js).
+             Ailleurs, il est transparent et les sections gardent leur place. -->
+        <div class="games-fold" id="games-fold">
+        <button type="button" class="subcategory-note-title games-fold-title" aria-expanded="false" onclick="toggleGamesFold(this)">
+            <span data-i18n="games.more_title">Voir les autres jeux</span>
+            <span class="subcategory-note-toggle" aria-hidden="true">+</span>
+        </button>
+        <div class="games-fold-body">
+        <div class="games-fold-inner">
         <section class="games-section" aria-labelledby="games-h-geo">
             <h3 id="games-h-geo" data-i18n="games.geo_title">Jeux géographiques</h3>
             <p class="games-section-desc" data-i18n="games.geo_desc"></p>
@@ -929,6 +938,9 @@
             </button>
             </div>
         </section>
+        </div>
+        </div>
+        </div>
         <section class="games-section" aria-labelledby="games-h-religious">
             <h3 id="games-h-religious" data-i18n="games.religious_title">Jeux religieux</h3>
             <p class="games-section-desc" data-i18n="games.religious_desc"></p>

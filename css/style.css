@@ -4747,6 +4747,57 @@ textarea.form-input {
     }
 }
 
+/* Salle de jeux, profil Religieux : « Voir les autres jeux » est une note repliable, sur le modèle de « Note importante ».
+   Il passe après « Jeux religieux » (order). Hors de ce mode, le conteneur est transparent : les sections gardent leur place. */
+.games-fold:not(.is-focus),
+.games-fold:not(.is-focus) > .games-fold-body,
+.games-fold:not(.is-focus) > .games-fold-body > .games-fold-inner {
+    display: contents;
+}
+
+.games-fold:not(.is-focus) > .games-fold-title {
+    display: none;
+}
+
+.games-fold.is-focus {
+    order: 1;
+    width: 100%;
+    max-width: 800px;
+    box-sizing: border-box;
+    margin: 0 auto 24px;
+    padding: 16px;
+    background: var(--surface-2);
+    color: var(--text-dark);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+}
+
+.games-fold.is-focus.is-open .subcategory-note-toggle {
+    transform: rotate(45deg);
+}
+
+/* La visibilité ne passe pas par une transition : sinon, à l'arrivée dans le mode, les jeux repliés restent visibles 0,3 s. */
+.games-fold.is-focus > .games-fold-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease;
+}
+
+.games-fold.is-focus.is-open > .games-fold-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.26s ease 0.04s;
+}
+
+.games-fold.is-focus .games-fold-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
 .reset-srs-btn {
     font-size: 20px;
     opacity: 0.85;

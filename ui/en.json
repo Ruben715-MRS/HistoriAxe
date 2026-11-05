@@ -1961,6 +1961,7 @@
     }
   },
   "games": {
+    "more_title": "See the other games",
     "mini_title": "Mini-games",
     "mini_desc": "Short and tied to the lesson: calendars, eras, periods.",
     "arcade_title": "Arcade games",
