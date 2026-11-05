@@ -59,11 +59,20 @@
     };
     // Les douze pierres du pectoral, rangée par rangée (Exode 28:17-20) : le nom hébreu et sa transcription. L'identification des pierres est discutée.
     var HOSHEN_STONES = [
-        [{ he: 'אדם', fr: 'Odem' }, { he: 'פטדה', fr: 'Pitda' }, { he: 'ברקת', fr: 'Bareket' }],
-        [{ he: 'נפך', fr: 'Nofekh' }, { he: 'ספיר', fr: 'Sappir' }, { he: 'יהלם', fr: 'Yahalom' }],
-        [{ he: 'לשם', fr: 'Léchem' }, { he: 'שבו', fr: 'Chevo' }, { he: 'אחלמה', fr: "A'hlama" }],
-        [{ he: 'תרשיש', fr: 'Tarchich' }, { he: 'שהם', fr: 'Choham' }, { he: 'ישפה', fr: 'Yachpé' }]
+        [{ he: 'אדם', fr: 'Odem', color: '#E0115F', hint: 'rouge rubis' }, { he: 'פטדה', fr: 'Pitda', color: '#E4D00A', hint: 'jaune topaze' }, { he: 'ברקת', fr: 'Bareket', color: '#50C878', hint: 'vert émeraude' }],
+        [{ he: 'נפך', fr: 'Nofekh', color: '#40E0D0', hint: 'turquoise' }, { he: 'ספיר', fr: 'Sappir', color: '#0F52BA', hint: 'bleu saphir' }, { he: 'יהלם', fr: 'Yahalom', color: '#F8F8FF', hint: 'cristal' }],
+        [{ he: 'לשם', fr: 'Léchem', color: '#E25822', hint: 'orangé' }, { he: 'שבו', fr: 'Chevo', color: '#A9A9A9', hint: 'gris, agate' }, { he: 'אחלמה', fr: "A'hlama", color: '#9966CC', hint: 'violet améthyste' }],
+        [{ he: 'תרשיש', fr: 'Tarchich', color: '#B5EAAA', hint: 'vert clair' }, { he: 'שהם', fr: 'Choham', color: '#353839', hint: 'onyx sombre' }, { he: 'ישפה', fr: 'Yachpé', color: '#D2691E', hint: 'jaspe brun-rouge' }]
     ];
+    // Les couleurs sont des approximations (teintes les plus souvent associées à chaque nom) : les vraies pierres ont des nuances et des inclusions,
+    // et l'identification de chaque nom est discutée. Chaque pierre a sa propre couleur.
+    // Noir ou blanc, selon ce qui se lit le mieux sur une couleur (luminance relative, WCAG).
+    function readableOn(hex) {
+        var n = parseInt(hex.slice(1), 16);
+        var chan = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+        var lum = 0.2126 * chan((n >> 16) & 255) + 0.7152 * chan((n >> 8) & 255) + 0.0722 * chan(n & 255);
+        return lum > 0.4 ? '#111111' : '#ffffff';
+    }
     // Les rideaux à l'intérieur du Tabernacle : la parokhet à 20 coudées de l'entrée, le rideau d'entrée à l'extrémité est.
     var CURTAINS = [
         { id: 'parokhet', x: 30, pillars: 4 },
@@ -255,7 +264,7 @@
 
     return {
         COURT: COURT, TABERNACLE: TABERNACLE, ALTAR: ALTAR, GOLD_ALTAR: GOLD_ALTAR, ARK: ARK, TABLE: TABLE, MENORAH: MENORAH, HOSHEN: HOSHEN,
-        PLAN: PLAN, SIZES: SIZES, HOSHEN_STONES: HOSHEN_STONES, CURTAINS: CURTAINS, ITEMS: ITEMS, UTENSIL_ORDER: UTENSIL_ORDER, STRUCTURE: STRUCTURE, STRUCTURE_ORDER: STRUCTURE_ORDER, LAYERS: LAYERS,
+        PLAN: PLAN, SIZES: SIZES, HOSHEN_STONES: HOSHEN_STONES, readableOn: readableOn, CURTAINS: CURTAINS, ITEMS: ITEMS, UTENSIL_ORDER: UTENSIL_ORDER, STRUCTURE: STRUCTURE, STRUCTURE_ORDER: STRUCTURE_ORDER, LAYERS: LAYERS,
         GARMENTS: GARMENTS, YOM_KIPPUR_GARMENTS: YOM_KIPPUR_GARMENTS,
         TEMPLE_COLUMNS: TEMPLE_COLUMNS, TEMPLE_ROWS: TEMPLE_ROWS, TEMPLE_QUOTE: TEMPLE_QUOTE, TEMPLE_CALENDAR: TEMPLE_CALENDAR,
         CUBIT_OPINIONS: CUBIT_OPINIONS, cubitMetres: cubitMetres, metres: metres, planItem: planItem, overlaps: overlaps,

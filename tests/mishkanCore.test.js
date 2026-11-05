@@ -152,3 +152,26 @@ test('les Temples : quatre colonnes, six lignes, une valeur pour chaque case', (
     M.TEMPLE_ROWS.forEach((row) => M.TEMPLE_COLUMNS.forEach((c) => assert.ok(row[c] && row[c].length > 10, row.id + '.' + c)));
     assert.ok(M.TEMPLE_QUOTE.text && M.TEMPLE_QUOTE.ref);
 });
+
+test('les douze pierres du pectoral ont chacune leur couleur (douze couleurs différentes) et un texte lisible dessus', () => {
+    const stones = M.HOSHEN_STONES.flat();
+    assert.equal(stones.length, 12);
+    stones.forEach((st) => {
+        assert.match(st.color, /^#[0-9A-Fa-f]{6}$/, st.fr);
+        assert.ok(st.hint && st.hint.length > 0, st.fr);
+        assert.ok(['#111111', '#ffffff'].includes(M.readableOn(st.color)), st.fr);
+    });
+    assert.equal(new Set(stones.map((st) => st.color.toLowerCase())).size, 12);
+    // Deux pierres voisines ne se ressemblent pas : l'écart de couleur entre rangées et colonnes contiguës est net.
+    const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    const dist = (a, b) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i]));
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
+        if (c < 2) assert.ok(dist(M.HOSHEN_STONES[r][c].color, M.HOSHEN_STONES[r][c + 1].color) > 70, M.HOSHEN_STONES[r][c].fr);
+        if (r < 3) assert.ok(dist(M.HOSHEN_STONES[r][c].color, M.HOSHEN_STONES[r + 1][c].color) > 70, M.HOSHEN_STONES[r][c].fr);
+    }
+    // Les teintes sombres reçoivent du texte clair, les teintes claires du texte foncé.
+    assert.equal(M.readableOn('#0F52BA'), '#ffffff');
+    assert.equal(M.readableOn('#353839'), '#ffffff');
+    assert.equal(M.readableOn('#F8F8FF'), '#111111');
+    assert.equal(M.readableOn('#E4D00A'), '#111111');
+});

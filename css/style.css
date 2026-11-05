@@ -15559,14 +15559,11 @@ body[data-view-profile="religieux"] .league-btn {
 .mkn-bell { fill: var(--mkn-gold); stroke-width: .8px; }
 .mkn-pomegranate { fill: var(--mkn-scarlet); stroke-width: .8px; }
 .mkn-gem { stroke-width: .6px; }
-.mkn-gem.is-row1, .mkn-stone.is-row1 { background: #d9885f; fill: #d9885f; }
-.mkn-gem.is-row2, .mkn-stone.is-row2 { background: #6aa6c9; fill: #6aa6c9; }
-.mkn-gem.is-row3, .mkn-stone.is-row3 { background: #c9b6e0; fill: #c9b6e0; }
-.mkn-gem.is-row4, .mkn-stone.is-row4 { background: #8dc08a; fill: #8dc08a; }
 .mkn-stones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; }
 .mkn-stone { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 2px solid var(--mkn-gold); border-radius: 8px; color: #1a1a1a; }
 .mkn-stone-he { font-size: 20px; font-weight: 700; }
 .mkn-stone-fr { font-size: 12px; }
+.mkn-stone-hint { font-size: 11px; opacity: .85; }
 .mkn-row { margin-bottom: 10px; }
 .mkn-row-label { display: block; font-size: 13px; color: var(--text-dark); }
 .mkn-row .tool-small { margin: 2px 0 0; }

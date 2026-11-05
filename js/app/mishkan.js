@@ -529,12 +529,15 @@ function mknCohenTab(body) {
     mknPara(stones, t('tools.mkn_stones_intro'));
     const grid = mknEl('div', 'mkn-stones');
     M.HOSHEN_STONES.forEach((row, r) => row.forEach((st, c) => {
-        const cell = mknEl('div', 'mkn-stone is-row' + (r + 1));
+        const cell = mknEl('div', 'mkn-stone');
+        cell.style.background = st.color;
+        cell.style.color = M.readableOn(st.color);
         const he = mknEl('span', 'mkn-stone-he', st.he);
         he.lang = 'he';
         he.dir = 'rtl';
         cell.appendChild(he);
         cell.appendChild(mknEl('span', 'mkn-stone-fr', st.fr));
+        cell.appendChild(mknEl('span', 'mkn-stone-hint', st.hint));
         grid.appendChild(cell);
     }));
     stones.appendChild(grid);
@@ -619,7 +622,7 @@ function mknFigureSvg() {
     if (has('hoshen')) {
         const g = mknMakeGarment(mknSvg('g', {}, svg), 'hoshen');
         mknSvg('rect', { x: 62, y: 80, width: 36, height: 38, class: 'mkn-gold' }, g);
-        for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) mknSvg('rect', { x: 65 + c * 10.4, y: 83 + r * 8.6, width: 8.6, height: 7, class: 'mkn-gem is-row' + (r + 1) }, g);
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) mknSvg('rect', { x: 65 + c * 10.4, y: 83 + r * 8.6, width: 8.6, height: 7, class: 'mkn-gem', fill: MishkanCore.HOSHEN_STONES[r][c].color }, g);
     }
     if (has('avnet')) {
         const g = mknMakeGarment(mknSvg('g', {}, svg), 'avnet');
