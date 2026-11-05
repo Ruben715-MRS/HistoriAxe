@@ -6,11 +6,15 @@
 // tradition : Torah, Nevi'im, Ketouvim. Le rouleau (Tikkoun) a sa propre section.
 // Les livres en plusieurs parties (Samuel, Rois, les douze petits prophètes…) gardent leurs chapitres numérotés par partie.
 // Ketiv et qere : même convention que le rouleau (js/torahCore.js). Tout ce qui vient du texte passe par textContent.
+// Rachi (Torah seulement) : case à cocher « Rachi », commentaire en hébreu sous chaque verset (data/tanakh/rashi-<livre>.json,
+// produit par scripts/build_rashi.js, chargé à la première coche). Pas de traduction française de Rachi pour l'instant : en
+// mode « Français » seul, Rachi reste en hébreu. La case disparaît pour les Prophètes et les Ketouvim.
 
 const TANAKH_GROUPS = [['torah', 'tools.tanakh_group_torah'], ['nevi', 'tools.tanakh_group_nevi'], ['ketouvim', 'tools.tanakh_group_ketouvim']];
 let tanakhIndex = null;   // data/tanakh/index.json
 const tanakhLoaded = {};  // id -> livre chargé
-let tanakhState = { book: null, chapter: 0, vowels: 'full', show: 'both' };  // chapter : index dans le livre (0 = premier)
+const tanakhRashiLoaded = {};  // id -> commentaire de Rachi chargé
+let tanakhState = { book: null, chapter: 0, vowels: 'full', show: 'both', rashi: false };  // chapter : index dans le livre (0 = premier)
 // show : 'both' (hébreu et français), 'he' (hébreu seul), 'fr' (français seul)
 
 function toolTanakhInit() {
@@ -34,9 +38,10 @@ function tanakhOpen(id) {
     const msg = toolEl('tool-tanakh-msg');
     const show = (book) => {
         tanakhLoaded[id] = book;
-        tanakhState = { book: id, chapter: 0, vowels: tanakhState.vowels, show: tanakhState.show };
+        tanakhState = { book: id, chapter: 0, vowels: tanakhState.vowels, show: tanakhState.show, rashi: tanakhState.rashi };
         msg.textContent = '';
         tanakhRender();
+        tanakhLoadRashi(id);
     };
     if (tanakhLoaded[id]) { show(tanakhLoaded[id]); return; }
     msg.textContent = t('tools.torah_loading');
@@ -55,6 +60,33 @@ function tanakhCurrent() {
     return tanakhLoaded[tanakhState.book];
 }
 
+// Le livre ouvert a-t-il un commentaire de Rachi ? Oui pour les cinq livres de la Torah, non pour les autres.
+function tanakhHasRashi() {
+    const book = tanakhCurrent();
+    return !!book && book.group === 'torah';
+}
+
+// Charge le commentaire de Rachi du livre (une fois) quand la case est cochée ; puis réaffiche si on est toujours sur ce livre.
+function tanakhLoadRashi(id) {
+    if (!tanakhState.rashi || tanakhRashiLoaded[id] || !tanakhHasRashi() || tanakhState.book !== id) return;
+    const msg = toolEl('tool-tanakh-msg');
+    msg.textContent = t('tools.torah_loading');
+    fetch('data/tanakh/rashi-' + id + '.json')
+        .then(res => { if (!res.ok) throw new Error('rachi HTTP ' + res.status); return res.json(); })
+        .then(rashi => {
+            tanakhRashiLoaded[id] = rashi;
+            msg.textContent = '';
+            if (tanakhState.book === id) tanakhRender();
+        })
+        .catch(() => { msg.textContent = t('tools.tanakh_rashi_error'); });
+}
+
+function tanakhToggleRashi(checked) {
+    tanakhState.rashi = checked;
+    tanakhRender();
+    if (checked) tanakhLoadRashi(tanakhState.book);
+}
+
 function tanakhRender() {
     tanakhRenderBooks();
     const book = tanakhCurrent();
@@ -62,8 +94,10 @@ function tanakhRender() {
     tanakhRenderChapters(book);
     tanakhRenderVowels();
     tanakhRenderShow();
+    tanakhRenderRashiToggle();
     tanakhRenderText(book);
-    toolEl('tool-tanakh-source').textContent = t('tools.tanakh_source', { edition: book.edition });
+    const source = t('tools.tanakh_source', { edition: book.edition });
+    toolEl('tool-tanakh-source').textContent = tanakhState.rashi && tanakhHasRashi() ? source + ' ' + t('tools.tanakh_rashi_source') : source;
 }
 
 // Les 24 livres dans une liste déroulante, groupés par tradition (Torah, Nevi'im, Ketouvim). Un livre non généré est désactivé.
@@ -132,6 +166,13 @@ function tanakhRenderShow() {
     });
 }
 
+// La case « Rachi » : visible seulement pour un livre de la Torah.
+function tanakhRenderRashiToggle() {
+    const label = toolEl('tool-tanakh-rashi-label');
+    label.hidden = !tanakhHasRashi();
+    toolEl('tool-tanakh-rashi').checked = tanakhState.rashi;
+}
+
 function tanakhRenderVowels() {
     const box = toolEl('tool-tanakh-vowels');
     toolClear(box);
@@ -156,6 +197,7 @@ function tanakhRenderText(book) {
     const frChapter = book.french ? book.french[tanakhState.chapter] : null;
     const showHe = tanakhState.show !== 'fr' || !frChapter;
     const showFr = tanakhState.show !== 'he' && !!frChapter;
+    const rashi = tanakhState.rashi && tanakhHasRashi() ? tanakhRashiLoaded[tanakhState.book] : null;
     verses.forEach((verse, i) => {
         const block = document.createElement('div');
         block.className = 'tanakh-block';
@@ -186,8 +228,34 @@ function tanakhRenderText(book) {
             f.appendChild(document.createTextNode(' ' + frChapter[i]));
             block.appendChild(f);
         }
+        const comments = rashi ? rashi.chapters[tanakhState.chapter][i] : null;
+        if (comments) comments.forEach(c => block.appendChild(tanakhRashiComment(c)));
         box.appendChild(block);
     });
+}
+
+// Un commentaire de Rachi : le texte avec <b> (mot commenté) et <small> (variante). Les balises deviennent des éléments
+// créés ici ; le reste passe par des nœuds texte, jamais par du HTML brut. « Sans voyelles » retire aussi les voyelles de Rachi.
+function tanakhRashiComment(raw) {
+    const p = document.createElement('p');
+    p.className = 'tanakh-rashi';
+    p.lang = 'he';
+    p.dir = 'rtl';
+    let target = p;
+    raw.split(/(<\/?(?:b|small)>)/).forEach(part => {
+        const tag = /^<(\/?)(b|small)>$/.exec(part);
+        if (!tag) {
+            if (!part) return;
+            const text = tanakhState.vowels === 'full' ? part : TorahCore.stripMarks(part, 'consonants');
+            target.appendChild(document.createTextNode(text));
+        } else if (tag[1]) {
+            target = p;
+        } else {
+            target = document.createElement(tag[2]);
+            p.appendChild(target);
+        }
+    });
+    return p;
 }
 
 function tanakhSelectChapter(value) {

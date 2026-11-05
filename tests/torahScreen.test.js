@@ -131,3 +131,24 @@ test('Tanakh : traduction française verset par verset pour les 24 livres, domai
     assert.doesNotMatch(src, /innerHTML/);
     for (const k of ['tanakh_show_label', 'tanakh_show_both', 'tanakh_show_he', 'tanakh_show_fr']) assert.ok(k in ui, k);
 });
+
+test('Tanakh : Rachi (hébreu) sur les cinq livres de la Torah, domaine public, balises <b> et <small> seulement, une case à cocher réservée à la Torah', () => {
+    const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh/index.json'), 'utf8'));
+    for (const b of idx.books.filter((x) => x.group === 'torah')) {
+        const base = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', b.id + '.json'), 'utf8'));
+        const r = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', 'rashi-' + b.id + '.json'), 'utf8'));
+        assert.equal(r.license, 'Public Domain', b.id);
+        assert.equal(r.chapters.length, base.chapters.length, b.id);
+        r.chapters.forEach((c, i) => assert.equal(c.length, base.chapters[i].length, b.id + ' ch ' + (i + 1)));
+        const all = r.chapters.flat(2);
+        assert.ok(all.length > 1000, b.id + ' : trop peu de commentaires');
+        assert.ok(!all.some((s) => /<(?!\/?(?:b|small)>)[^>]*>/.test(s)), b.id + ' : balise inattendue');
+    }
+    // Pas de fichier Rachi pour les Prophètes et les Ketouvim : la case n'y existe pas.
+    assert.ok(!idx.books.filter((x) => x.group !== 'torah').some((x) => fs.existsSync(path.join(root, 'data/tanakh', 'rashi-' + x.id + '.json'))));
+    const src = read('js/app/tanakh.js');
+    assert.match(src, /group === 'torah'/);
+    assert.doesNotMatch(src, /innerHTML/);
+    assert.ok(html.includes('id="tool-tanakh-rashi"') && html.includes('id="tool-tanakh-rashi-label" hidden'));
+    for (const k of ['tanakh_rashi', 'tanakh_rashi_error', 'tanakh_rashi_source']) assert.ok(k in ui, k);
+});

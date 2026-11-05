@@ -16092,4 +16092,8 @@ body[data-view-profile="religieux"] .league-btn {
 .tanakh-block .tanakh-verse { margin: 0 0 4px; }
 .tanakh-fr { margin: 0 0 4px; font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: var(--muted-text); text-align: start; }
 .tanakh-fr .tanakh-num { font-family: system-ui, sans-serif; }
+.tanakh-rashi { margin: 6px 0 4px; padding-inline-start: 10px; border-inline-start: 3px solid var(--muted-text); font-size: 17px; line-height: 1.7; color: var(--muted-text); text-align: justify; }
+.dict-toggle[hidden] { display: none; }
+.tanakh-rashi b { color: var(--text-dark); }
+.tanakh-rashi small { font-size: 0.8em; }
 

@@ -1,0 +1,49 @@
+// Tanakh : la case « Rachi » (js/app/tanakh.js). Elle n'existe que pour les cinq livres de la Torah ; cochée, elle affiche
+// le commentaire de Rachi en hébreu sous les versets.
+
+const { test, expect } = require('./fixtures');
+
+test.beforeEach(async ({ page }) => {
+    await page.evaluate(() => {
+        markRecapShownThisWeek();
+        showScreen('screen-categories');
+        initCategories();
+        openTool('tanakh', 'screen-tools');
+    });
+    await expect(page.locator('#tool-tanakh-text .tanakh-block').first()).toBeVisible();
+});
+
+test('la case « Rachi » affiche le commentaire sous les versets de la Torah, avec le mot commenté en gras', async ({ page }) => {
+    const rachi = page.locator('#tool-tanakh-rashi');
+    await expect(page.locator('#tool-tanakh-rashi-label')).toBeVisible();
+    await expect(rachi).not.toBeChecked();
+    await expect(page.locator('.tanakh-rashi')).toHaveCount(0);
+    await rachi.check();
+    await expect(page.locator('.tanakh-rashi').first()).toBeVisible();
+    await expect(page.locator('.tanakh-rashi b').first()).toBeVisible();
+    await expect(page.locator('.tanakh-rashi').first()).toHaveAttribute('lang', 'he');
+    await rachi.uncheck();
+    await expect(page.locator('.tanakh-rashi')).toHaveCount(0);
+});
+
+test('la case disparaît pour un livre des Prophètes ou des Ketouvim, et le choix revient avec un livre de la Torah', async ({ page }) => {
+    await page.locator('#tool-tanakh-rashi').check();
+    await expect(page.locator('.tanakh-rashi').first()).toBeVisible();
+    await page.locator('#tool-tanakh-book').selectOption('isaie');
+    await expect(page.locator('#tool-tanakh-rashi-label')).toBeHidden();
+    await expect(page.locator('.tanakh-rashi')).toHaveCount(0);
+    await page.locator('#tool-tanakh-book').selectOption('psaumes');
+    await expect(page.locator('#tool-tanakh-rashi-label')).toBeHidden();
+    await page.locator('#tool-tanakh-book').selectOption('exode');
+    await expect(page.locator('#tool-tanakh-rashi-label')).toBeVisible();
+    await expect(page.locator('#tool-tanakh-rashi')).toBeChecked();
+    await expect(page.locator('.tanakh-rashi').first()).toBeVisible();
+});
+
+test('« Sans voyelles » retire aussi les voyelles de Rachi', async ({ page }) => {
+    await page.locator('#tool-tanakh-rashi').check();
+    await expect(page.locator('.tanakh-rashi').first()).toBeVisible();
+    await page.locator('#tool-tanakh-vowels button', { hasText: 'Sans voyelles' }).click();
+    const texte = await page.locator('.tanakh-rashi').first().textContent();
+    expect(texte).not.toMatch(/[֑-ׇ]/);
+});
