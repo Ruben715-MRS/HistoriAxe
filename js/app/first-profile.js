@@ -50,8 +50,6 @@ function showFirstProfileChooser() {
     overlay.querySelectorAll('.first-profile-choice').forEach((btn) => {
         btn.onclick = () => chooseFirstProfile(btn.dataset.value);
     });
-    const first = overlay.querySelector('.first-profile-choice');
-    if (first) first.focus();
 }
 
 // Enregistre le profil, retire l'écran, réaffiche l'accueil, puis lance le tutoriel (retenu tant que l'écran était là).
