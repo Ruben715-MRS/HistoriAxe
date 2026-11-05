@@ -140,7 +140,14 @@ function torahReaderSetFont(id) {
     const font = TORAH_READER_FONTS.find(f => f.id === id) || TORAH_READER_FONTS[0];
     toolEl('screen-torah-reader').style.setProperty('--torah-font', font.stack);
     try { localStorage.setItem(TORAH_READER_FONT_KEY, font.id); } catch (e) { /* valable pour cette session */ }
-    torahReaderBuildFonts();
+    // On met à jour les options en place (sans les recréer) : le bouton touché reste le même élément, ce qui évite qu'un
+    // second toucher rapide tombe dans le vide sur iOS.
+    const box = toolEl('torah-reader-fonts');
+    if (box && box.childElementCount === TORAH_READER_FONTS.length) {
+        Array.from(box.children).forEach((btn, i) => btn.setAttribute('aria-checked', TORAH_READER_FONTS[i].id === font.id ? 'true' : 'false'));
+    } else {
+        torahReaderBuildFonts();
+    }
     torahReaderFit();
 }
 
