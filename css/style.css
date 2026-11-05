@@ -885,6 +885,19 @@ body {
     min-width: 64px;
 }
 
+/* Session aléatoire : les cinq quantités tiennent sur une seule ligne, de même largeur. */
+#revision-hub-content .revision-quantity-row {
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+#revision-hub-content .revision-quantity-row .quantity-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+
 .data-card-badge {
     flex-shrink: 0;
     background: rgba(255, 255, 255, 0.25);
