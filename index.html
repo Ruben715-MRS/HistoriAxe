@@ -1728,6 +1728,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🕎</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.commandments_title"></strong><small data-i18n="tools.commandments_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('hebrewCalendar', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">🕯️</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.hcal_title"></strong><small data-i18n="tools.hcal_desc"></small></span>
+            </button>
             <button type="button" class="arcade-card" onclick="openTool('lexicon', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">📖</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.lexicon_title"></strong><small data-i18n="tools.lexicon_desc"></small></span>
@@ -2740,6 +2744,16 @@
         <div class="tool-panel kor-panel">
             <div class="tool-history-chips" id="tool-korbanot-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.korbanot_tabs_aria"></div>
             <div id="tool-korbanot-body" class="kor-body"></div>
+        </div>
+    </div>
+
+    <div id="screen-tool-hebrew-calendar" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('hebrewCalendar')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.hcal_title">Calendrier hébraïque et fêtes</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.hcal_intro"></p>
+        <div class="tool-panel">
+            <div class="tool-history-chips" id="tool-hcal-tabs" role="group" aria-label="Convertir, fêtes, mois ou règle du calendrier" data-i18n-attr="aria-label:tools.hcal_tabs_aria"></div>
+            <div id="tool-hcal-body" class="hcal-body"></div>
         </div>
     </div>
 
@@ -4547,6 +4561,7 @@
     <script src="js/geoQuizCore.js"></script>
     <script src="js/geoQuizSessionCore.js"></script>
     <script src="js/calendarYearCore.js"></script>
+    <script src="js/hebrewCalendarCore.js"></script>
     <script src="js/app/tools.js"></script>
     <script src="js/app/dictionnaire.js"></script>
     <script src="js/app/citations.js"></script>
@@ -4582,6 +4597,7 @@
     <script src="js/modes/writingquiz.js"></script>
     <script src="js/measuresCore.js"></script>
     <script src="js/app/biblical-measures.js"></script>
+    <script src="js/app/hebrew-calendar.js"></script>
     <script src="js/biblicalMapsCore.js"></script>
     <script src="js/app/biblical-maps.js"></script>
     <script src="js/commandments613Data.js"></script>

@@ -26,14 +26,14 @@ async function ouvrir(page, texte) {
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(28);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(29);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
     await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(14);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(15);
     // L'ordre : les personnes, les lieux, les mesures, les offrandes (du concret), puis trois sections purement littéraires : les textes, le dictionnaire, la guématria (le dictionnaire avant la guématria, vers laquelle il renvoie).
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Hassidout', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Tsaraat : la plaie biblique', 'Textes essentiels', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria', 'Torah : le rouleau', 'Tanakh : les livres']);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Hassidout', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Tsaraat : la plaie biblique', 'Textes essentiels', 'Calendrier hébraïque et fêtes', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria', 'Torah : le rouleau', 'Tanakh : les livres']);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
@@ -2061,5 +2061,64 @@ test('statuts et unions : le catalogue, puis le triangle père · mère · enfan
     // Pas de défilement horizontal sur un téléphone ; retour à l'Atelier.
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     await page.locator('#screen-tool-statuts .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
+});
+
+test('calendrier hébraïque : conversion dans les deux sens, fêtes de l\'année (diaspora puis Israël), mois, règle', async ({ page }) => {
+    await ouvrir(page, 'Calendrier hébraïque et fêtes');
+    expect(await visibleScreen(page)).toBe('screen-tool-hebrew-calendar');
+    expect(await page.locator('#screen-tool-hebrew-calendar').innerText()).not.toContain('tools.');
+    await expect(page.locator('#tool-hcal-tabs button')).toHaveText(['🔁 Convertir', '🕯️ Fêtes', '🌙 Mois', '📐 La règle']);
+
+    // Grégorien → hébraïque : le 3 mars 2026 est le 14 Adar 5786, Pourim.
+    await page.locator('#tool-hcal-greg').fill('2026-03-03');
+    await expect(page.locator('#tool-hcal-greg-result .tool-big')).toHaveText('14 Adar 5786');
+    await expect(page.locator('#tool-hcal-greg-result')).toContainText('Pourim');
+    await expect(page.locator('#tool-hcal-greg-result')).toContainText('י״ד אדר תשפ״ו');
+    await page.locator('#tool-hcal-greg').fill('2026-05-05');
+    await expect(page.locator('#tool-hcal-greg-result')).toContainText('33e jour de l\'Omer');
+
+    // Hébraïque → grégorien : 1 Tichri 5787 est le samedi 12 septembre 2026 ; Adar II n'existe qu'en année embolismique.
+    await page.locator('#tool-hcal-year').fill('5787');
+    await page.locator('#tool-hcal-month').selectOption('Tishri');
+    await page.locator('#tool-hcal-day').fill('1');
+    await expect(page.locator('#tool-hcal-heb-result')).toContainText('12 septembre 2026');
+    await expect(page.locator('#tool-hcal-heb-result')).toContainText('Roch Hachana');
+    await page.locator('#tool-hcal-year').fill('5786');
+    await expect(page.locator('#tool-hcal-month option')).toHaveCount(12);
+    await page.locator('#tool-hcal-year').fill('5784');
+    await expect(page.locator('#tool-hcal-month option')).toHaveCount(13);
+    await page.locator('#tool-hcal-month').selectOption('Nisan');
+    await page.locator('#tool-hcal-day').fill('31');
+    await expect(page.locator('#tool-hcal-heb-msg')).toContainText('30 jours');
+
+    // Fêtes : l'année 5786, diaspora (Pessa'h dure 8 jours), puis Israël (7 jours).
+    await page.locator('#tool-hcal-tab-feasts').click();
+    await page.locator('#tool-hcal-year-nav').fill('5786');
+    await page.locator('#tool-hcal-year-nav').dispatchEvent('change');
+    await expect(page.locator('#hcal-feast-pessah .hcal-feast-date')).toContainText('2 avril');
+    await expect(page.locator('#hcal-feast-pessah .hcal-feast-date')).toContainText('9 avril 2026');
+    await page.locator('#tool-hcal-where-israel').click();
+    await expect(page.locator('#hcal-feast-pessah .hcal-feast-date')).toContainText('8 avril 2026');
+    await expect(page.locator('#hcal-feast-pourimkatan')).toHaveCount(0);
+    await page.locator('#hcal-feast-pourim > summary').click();
+    await expect(page.locator('#hcal-feast-pourim')).toContainText('Livre d\'Esther 9:20-32');
+    await page.locator('#tool-hcal-where-diaspora').click();
+
+    // Mois : 12 mois en année ordinaire, 13 en embolismique avec Adar I et Adar II.
+    await page.locator('#tool-hcal-tab-months').click();
+    await expect(page.locator('#tool-hcal-body .hcal-month')).toHaveCount(12);
+    await page.locator('#tool-hcal-year-nav').fill('5787');
+    await page.locator('#tool-hcal-year-nav').dispatchEvent('change');
+    await expect(page.locator('#tool-hcal-body .hcal-month')).toHaveCount(13);
+    await expect(page.locator('#tool-hcal-body .hcal-month-name', { hasText: 'Adar II' })).toHaveCount(1);
+
+    // La règle : le cycle de 19 ans, sept années embolismiques.
+    await page.locator('#tool-hcal-tab-rules').click();
+    await expect(page.locator('.hcal-cycle-year')).toHaveCount(19);
+    await expect(page.locator('.hcal-cycle-year.is-leap')).toHaveCount(7);
+    await expect(page.locator('.hcal-cycle-year.is-chosen')).toHaveText('11');
+
+    await page.locator('#screen-tool-hebrew-calendar .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
 });

@@ -15441,6 +15441,47 @@ body[data-view-profile="religieux"] .league-btn {
 .measures-hebrew { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 4px; font-size: 17px; font-weight: 700; color: var(--text-dark); }
 .measures-hebrew bdi { white-space: nowrap; }
 
+/* --- Calendrier hébraïque et fêtes (js/app/hebrew-calendar.js) : réutilise les tableaux des poids et mesures --- */
+.hcal-body { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+.hcal-he { margin: 0 0 4px; font-size: 20px; font-weight: 700; color: var(--text-dark); text-align: left; }
+.hcal-today-line { margin: 0 0 2px; }
+.hcal-result { margin-top: 8px; }
+.hcal-list { margin: 4px 0 8px; padding-left: 20px; font-size: 14px; color: var(--text-dark); }
+.hcal-nav { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 6px; }
+.hcal-step { min-width: 44px; font-size: 20px; line-height: 1; padding: 8px 12px; }
+.hcal-step:disabled { opacity: .4; cursor: default; }
+.hcal-year-input { width: 6.5em; text-align: center; font-variant-numeric: tabular-nums; }
+.hcal-year-line { text-align: center; margin-top: 0; }
+.hcal-he.hcal-year-he { text-align: center; margin-bottom: 0; }
+.hcal-feasts { display: flex; flex-direction: column; gap: 8px; }
+.hcal-feast { border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); }
+.hcal-feast > summary { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; cursor: pointer; list-style: none; min-height: 44px; }
+.hcal-feast > summary::-webkit-details-marker { display: none; }
+.hcal-feast[open] > summary { border-bottom: 1px solid var(--border-soft); }
+.hcal-feast-head { display: flex; flex-direction: column; gap: 2px; }
+.hcal-feast-name { font-size: 15px; color: var(--text-dark); }
+.hcal-feast-date { font-size: 13px; color: var(--muted-text); }
+.hcal-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.hcal-badge { padding: 2px 8px; border: 1px solid var(--border-soft); border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--muted-text); background: var(--surface-2); }
+.hcal-badge.is-fast { color: var(--danger-red-text); border-color: var(--danger-red-text); }
+.hcal-badge.is-moed { color: var(--text-dark); border-color: var(--text-dark); }
+.hcal-badge.is-next { color: var(--success-text); border-color: var(--success-text); }
+.hcal-feast-body { padding: 8px 12px 12px; }
+.hcal-feast-hebrew { font-weight: 700; }
+.hcal-months { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.hcal-month { border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); padding: 10px 12px; }
+.hcal-month .tool-small { margin: 2px 0 4px; }
+.hcal-month-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.hcal-month-name { font-size: 15px; color: var(--text-dark); }
+.hcal-month-he { font-size: 18px; font-weight: 700; color: var(--text-dark); }
+.hcal-month-line { color: var(--muted-text); }
+.hcal-shifted { color: var(--danger-red-text); }
+.hcal-source { color: var(--muted-text); font-style: italic; }
+.hcal-cycle { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 6px; margin: 4px 0 8px; padding: 0; list-style: none; }
+.hcal-cycle-year { display: flex; align-items: center; justify-content: center; min-height: 36px; border: 1px solid var(--border-soft); border-radius: 10px; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--text-dark); background: var(--surface); }
+.hcal-cycle-year.is-leap { background: var(--surface-2); font-weight: 700; }
+.hcal-cycle-year.is-chosen { border: 2px solid var(--text-dark); }
+
 /* --- COMMANDEMENTS BIBLIQUES (js/app/commandments.js) --- */
 .cmd-panel { max-width: 640px; }
 .cmd-toolbar { display: flex; justify-content: flex-end; }

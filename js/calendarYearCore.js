@@ -150,6 +150,11 @@
         return null;
     }
 
+    // Le jour fixe d'une date grégorienne (année à partir de 100 ; le contraire de fixedToGregorian).
+    function gregorianToFixed(year, month, day) {
+        return Math.round(Date.UTC(year, month - 1, day) / 86400000) + FIXED_UNIX_EPOCH;
+    }
+
     // Un jour fixe, en date grégorienne { month, day } (et l'année, pour contrôle).
     function fixedToGregorian(f) {
         var d = new Date((f - FIXED_UNIX_EPOCH) * 86400000);
@@ -285,7 +290,8 @@
 
     return {
         MONTHS: MONTHS, RELIGIOUS: RELIGIOUS, CULTURE: CULTURE, MOBILE: MOBILE, JEWISH: JEWISH, easterSunday: easterSunday, mobileFeasts: mobileFeasts,
-        hebrewLeap: hebrewLeap, hebrewNewYear: hebrewNewYear, hebrewToFixed: hebrewToFixed, fixedToGregorian: fixedToGregorian,
+        hebrewLeap: hebrewLeap, hebrewNewYear: hebrewNewYear, hebrewMonths: hebrewMonths, hebrewToFixed: hebrewToFixed, fixedToGregorian: fixedToGregorian,
+        gregorianToFixed: gregorianToFixed,
         jewishFeasts: jewishFeasts, islamicFeasts: islamicFeasts, israelCelebrationDay: israelCelebrationDay, islamicToFixed: islamicToFixed, CRESCENT: CRESCENT, israelIndependenceDay: israelIndependenceDay, CROSS: CROSS, STAR: STAR, MENORAH: MENORAH,
         yearDays: yearDays, dateLabel: dateLabel, monthName: monthName
     };
