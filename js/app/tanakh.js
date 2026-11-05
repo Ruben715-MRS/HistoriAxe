@@ -6,14 +6,15 @@
 // tradition : Torah, Nevi'im, Ketouvim. Le rouleau (Tikkoun) a sa propre section.
 // Les livres en plusieurs parties (Samuel, Rois, les douze petits prophètes…) gardent leurs chapitres numérotés par partie.
 // Ketiv et qere : même convention que le rouleau (js/torahCore.js). Tout ce qui vient du texte passe par textContent.
-// Rachi (Torah seulement) : case à cocher « Rachi », commentaire en hébreu sous chaque verset (data/tanakh/rashi-<livre>.json,
-// produit par scripts/build_rashi.js, chargé à la première coche). Pas de traduction française de Rachi pour l'instant : en
-// mode « Français » seul, Rachi reste en hébreu. La case disparaît pour les Prophètes et les Ketouvim.
+// Rachi (Torah seulement) : case à cocher « Rachi », commentaire sous chaque verset (data/tanakh/rashi-<livre>.json, produit par
+// scripts/build_rashi.js, chargé à la première coche). La traduction française (data/tanakh/rashi-fr-<livre>.json, scripts/rashi_fr.js)
+// n'est chargée que pour un livre terminé (`rashiFr` dans index.json) : « Hébreu » montre Rachi en hébreu, « Français » sa traduction,
+// « Hébreu et français » les deux ; sans traduction, Rachi reste en hébreu. La case disparaît pour les Prophètes et les Ketouvim.
 
 const TANAKH_GROUPS = [['torah', 'tools.tanakh_group_torah'], ['nevi', 'tools.tanakh_group_nevi'], ['ketouvim', 'tools.tanakh_group_ketouvim']];
 let tanakhIndex = null;   // data/tanakh/index.json
 const tanakhLoaded = {};  // id -> livre chargé
-const tanakhRashiLoaded = {};  // id -> commentaire de Rachi chargé
+const tanakhRashiLoaded = {};  // id -> { he, fr } : commentaire de Rachi chargé (fr : null sans traduction)
 let tanakhState = { book: null, chapter: 0, vowels: 'full', show: 'both', rashi: false };  // chapter : index dans le livre (0 = premier)
 // show : 'both' (hébreu et français), 'he' (hébreu seul), 'fr' (français seul)
 
@@ -71,10 +72,11 @@ function tanakhLoadRashi(id) {
     if (!tanakhState.rashi || tanakhRashiLoaded[id] || !tanakhHasRashi() || tanakhState.book !== id) return;
     const msg = toolEl('tool-tanakh-msg');
     msg.textContent = t('tools.torah_loading');
-    fetch('data/tanakh/rashi-' + id + '.json')
-        .then(res => { if (!res.ok) throw new Error('rachi HTTP ' + res.status); return res.json(); })
-        .then(rashi => {
-            tanakhRashiLoaded[id] = rashi;
+    const entry = tanakhIndex.books.find(b => b.id === id);
+    const get = (file) => fetch('data/tanakh/' + file + '.json').then(res => { if (!res.ok) throw new Error('rachi HTTP ' + res.status); return res.json(); });
+    Promise.all([get('rashi-' + id), entry && entry.rashiFr ? get('rashi-fr-' + id) : Promise.resolve(null)])
+        .then(([he, fr]) => {
+            tanakhRashiLoaded[id] = { he, fr };
             msg.textContent = '';
             if (tanakhState.book === id) tanakhRender();
         })
@@ -228,25 +230,38 @@ function tanakhRenderText(book) {
             f.appendChild(document.createTextNode(' ' + frChapter[i]));
             block.appendChild(f);
         }
-        const comments = rashi ? rashi.chapters[tanakhState.chapter][i] : null;
-        if (comments) comments.forEach(c => block.appendChild(tanakhRashiComment(c)));
+        if (rashi) tanakhRashiBlock(rashi, i).forEach(p => block.appendChild(p));
         box.appendChild(block);
     });
 }
 
+// Les commentaires de Rachi d'un verset, selon la langue choisie : l'hébreu, la traduction (l'hébreu quand elle manque), ou les
+// deux, commentaire par commentaire.
+function tanakhRashiBlock(rashi, verse) {
+    const he = rashi.he.chapters[tanakhState.chapter][verse] || [];
+    const fr = rashi.fr ? (rashi.fr.chapters[tanakhState.chapter] || [])[verse] || [] : [];
+    const out = [];
+    he.forEach((raw, k) => {
+        const french = fr[k];
+        if (tanakhState.show !== 'fr' || !french) out.push(tanakhRashiComment(raw, 'he'));
+        if (french && tanakhState.show !== 'he') out.push(tanakhRashiComment(french, 'fr'));
+    });
+    return out;
+}
+
 // Un commentaire de Rachi : le texte avec <b> (mot commenté) et <small> (variante). Les balises deviennent des éléments
 // créés ici ; le reste passe par des nœuds texte, jamais par du HTML brut. « Sans voyelles » retire aussi les voyelles de Rachi.
-function tanakhRashiComment(raw) {
+function tanakhRashiComment(raw, lang) {
     const p = document.createElement('p');
-    p.className = 'tanakh-rashi';
-    p.lang = 'he';
-    p.dir = 'rtl';
+    p.className = lang === 'fr' ? 'tanakh-rashi tanakh-rashi-fr' : 'tanakh-rashi';
+    p.lang = lang;
+    p.dir = lang === 'fr' ? 'ltr' : 'rtl';
     let target = p;
     raw.split(/(<\/?(?:b|small)>)/).forEach(part => {
         const tag = /^<(\/?)(b|small)>$/.exec(part);
         if (!tag) {
             if (!part) return;
-            const text = tanakhState.vowels === 'full' ? part : TorahCore.stripMarks(part, 'consonants');
+            const text = tanakhState.vowels === 'full' || lang === 'fr' ? part : TorahCore.stripMarks(part, 'consonants');
             target.appendChild(document.createTextNode(text));
         } else if (tag[1]) {
             target = p;

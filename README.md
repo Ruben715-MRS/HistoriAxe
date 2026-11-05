@@ -1771,6 +1771,21 @@ Le garde-fou est `tests/escaping.test.js` : il balaie tous les gabarits de `js/*
 
 Suite possible : une Content-Security-Policy, écartée pour l'instant (scripts inline, MapLibre, Capacitor).
 
+## Rachi sur la Torah (écran « Tanakh : les livres »)
+
+Une case « Rachi » (`js/app/tanakh.js`) apparaît pour les cinq livres de la Torah et disparaît pour les Prophètes et les Ketouvim. Le commentaire s'affiche sous chaque verset, avec le mot commenté en gras. « Hébreu » montre Rachi en hébreu, « Français » sa traduction, « Hébreu et français » les deux ; sans traduction, Rachi reste en hébreu. « Sans voyelles » s'applique aussi à Rachi.
+
+**Données.**
+- `data/tanakh/rashi-<livre>.json` : le texte hébreu vocalisé de Rachi, édition Rosenbaum et Silbermann (Londres, 1929-1934), récupéré chez Sefaria (`npm run build:rashi`, `scripts/build_rashi.js`). Sefaria l'indique « Public Domain » ; ce statut n'a pas été vérifié de façon indépendante, et il est moins évident pour les volumes les plus récents (1932-1934). À vérifier avant une diffusion large.
+- `data/tanakh/rashi-fr-<livre>.json` : la traduction française, alignée commentaire par commentaire sur l'hébreu (même nombre de commentaires, mêmes balises `<b>` et `<small>`).
+- `data/tanakh/index.json` : `rashi` (hébreu disponible) et `rashiFr` (traduction **terminée** pour ce livre). L'application ne charge la traduction que si `rashiFr` est vrai ; un livre à moitié traduit reste donc affiché en hébreu.
+
+**Nature de la traduction française (à ne pas perdre de vue).** Elle est faite directement depuis l'hébreu de Rachi, **sans relecture humaine** : c'est une traduction automatique. Il n'existe pas de traduction française libre de droits chez Sefaria (on y trouve de l'anglais, de l'allemand et du portugais). L'application ne l'indique pas à l'écran (choix du propriétaire du projet : une mention sous chaque commentaire alourdirait l'affichage) ; ce statut est consigné ici, dans `scripts/rashi_fr.js` et dans le champ `source` de chaque fichier `rashi-fr-<livre>.json`. Les erreurs possibles sont surtout dans les gloses très concises, les renvois au Talmud et les mots en langue romane (vieux français, translittérés). Toute correction se fait dans le fichier de données, puis `node --test` vérifie l'alignement.
+
+**Fabriquer ou compléter la traduction.** `scripts/rashi_fr.js` : `show <livre> <chapitre>` affiche l'hébreu d'un chapitre (sans voyelles), `put <livre> <chapitre> <fichier>` ajoute la traduction du chapitre (lignes `verset.rang<TAB>texte`, vérifiées : mêmes balises, aucun commentaire manquant ni en double), `status` donne l'avancement. Quand le dernier chapitre d'un livre est ajouté, `complete` passe à vrai ; il faut alors relancer `node scripts/build_tanakh.js --only none` pour que `index.json` active `rashiFr`, puis incrémenter `CACHE_VERSION` dans `sw.js`.
+
+**Avancement.** Voir `node scripts/rashi_fr.js status`. Lors de la rédaction de cette section : Genèse 1 traduit ; le reste de la Torah est à faire.
+
 ## Développement
 
 ### Pack de données découpé (`data/pack/`)

@@ -16096,4 +16096,5 @@ body[data-view-profile="religieux"] .league-btn {
 .dict-toggle[hidden] { display: none; }
 .tanakh-rashi b { color: var(--text-dark); }
 .tanakh-rashi small { font-size: 0.8em; }
+.tanakh-rashi.tanakh-rashi-fr { font-family: system-ui, sans-serif; font-size: 15px; line-height: 1.6; text-align: start; }
 

@@ -152,3 +152,30 @@ test('Tanakh : Rachi (hébreu) sur les cinq livres de la Torah, domaine public, 
     assert.ok(html.includes('id="tool-tanakh-rashi"') && html.includes('id="tool-tanakh-rashi-label" hidden'));
     for (const k of ['tanakh_rashi', 'tanakh_rashi_error', 'tanakh_rashi_source']) assert.ok(k in ui, k);
 });
+
+test('Rachi en français : chaque fichier est aligné sur l\'hébreu, et l\'index n\'active la traduction qu\'une fois le livre terminé', () => {
+    const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh/index.json'), 'utf8'));
+    const tags = (s) => (s.match(/<\/?(?:b|small)>/g) || []).join('');
+    for (const b of idx.books.filter((x) => x.group === 'torah')) {
+        const file = path.join(root, 'data/tanakh', 'rashi-fr-' + b.id + '.json');
+        if (!fs.existsSync(file)) { assert.equal(b.rashiFr, false, b.id); continue; }
+        const he = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', 'rashi-' + b.id + '.json'), 'utf8'));
+        const fr = JSON.parse(fs.readFileSync(file, 'utf8'));
+        assert.equal(fr.chapters.length, he.chapters.length, b.id);
+        let all = true;
+        fr.chapters.forEach((c, i) => {
+            if (!c) { all = false; return; }
+            assert.equal(c.length, he.chapters[i].length, b.id + ' ch ' + (i + 1));
+            c.forEach((comments, v) => {
+                assert.equal(comments.length, he.chapters[i][v].length, `${b.id} ${i + 1}:${v + 1}`);
+                comments.forEach((s, k) => {
+                    assert.ok(s && s.trim(), `${b.id} ${i + 1}:${v + 1}.${k + 1} vide`);
+                    assert.equal(tags(s), tags(he.chapters[i][v][k]), `${b.id} ${i + 1}:${v + 1}.${k + 1} : balises`);
+                });
+            });
+        });
+        assert.equal(fr.complete, all, b.id + ' : complete');
+        assert.equal(b.rashiFr, fr.complete, b.id + ' : index.rashiFr');
+    }
+    assert.match(read('js/app/tanakh.js'), /tanakhRashiBlock/);
+});

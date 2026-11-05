@@ -2961,7 +2961,7 @@
     "tanakh_show_both": "Hébreu et français",
     "tanakh_show_he": "Hébreu",
     "tanakh_show_fr": "Français",
-    "tanakh_rashi": "Rachi (commentaire en hébreu)",
+    "tanakh_rashi": "Rachi",
     "tanakh_rashi_error": "Le commentaire de Rachi n'a pas pu être chargé.",
     "tanakh_rashi_source": "Rachi : Sefaria, édition Rosenbaum et Silbermann, 1929-1934 (domaine public).",
     "tanakh_source": "Texte : Sefaria, édition « {edition} » (domaine public, tanach.us).",

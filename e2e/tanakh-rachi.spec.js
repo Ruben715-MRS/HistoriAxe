@@ -47,3 +47,28 @@ test('« Sans voyelles » retire aussi les voyelles de Rachi', async ({ page }) 
     const texte = await page.locator('.tanakh-rashi').first().textContent();
     expect(texte).not.toMatch(/[֑-ׇ]/);
 });
+
+test('Rachi en français : « Français » montre la traduction, « Hébreu et français » les deux, « Hébreu » l\'hébreu seul', async ({ page }) => {
+    // Aucun livre n'est encore entièrement traduit : on active la traduction de la Genèse (chapitre 1 déjà traduit) pour ce test.
+    await page.evaluate(() => {
+        tanakhIndex.books.find(b => b.id === 'genesis').rashiFr = true;
+        delete tanakhRashiLoaded.genesis;
+    });
+    await page.locator('#tool-tanakh-rashi').check();
+    await expect(page.locator('.tanakh-rashi-fr').first()).toBeVisible();
+    const fr = page.locator('.tanakh-rashi-fr').first();
+    await expect(fr).toHaveAttribute('lang', 'fr');
+    await expect(fr.locator('b').first()).toHaveText('Au commencement.');
+    await expect(page.locator('.tanakh-rashi:not(.tanakh-rashi-fr)').first()).toBeVisible();   // « Hébreu et français » (par défaut) : les deux
+    await page.locator('#tool-tanakh-show button', { hasText: /^Français$/ }).click();
+    await expect(page.locator('.tanakh-rashi:not(.tanakh-rashi-fr)')).toHaveCount(0);
+    await expect(page.locator('.tanakh-rashi-fr').first()).toBeVisible();
+    await page.locator('#tool-tanakh-show button', { hasText: /^Hébreu$/ }).click();
+    await expect(page.locator('.tanakh-rashi-fr')).toHaveCount(0);
+    await expect(page.locator('.tanakh-rashi').first()).toBeVisible();
+    // Un chapitre pas encore traduit retombe sur l'hébreu, même en mode « Français ».
+    await page.locator('#tool-tanakh-show button', { hasText: /^Français$/ }).click();
+    await page.locator('#tool-tanakh-next').click();
+    await expect(page.locator('.tanakh-rashi').first()).toBeVisible();
+    await expect(page.locator('.tanakh-rashi-fr')).toHaveCount(0);
+});

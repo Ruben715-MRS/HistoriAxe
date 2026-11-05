@@ -58,6 +58,11 @@ const BOOKS = [
     { id: 'chroniques', group: 'ketouvim', he: 'דברי הימים', fr: 'Chroniques', refs: ['I Chronicles', 'II Chronicles'], names: [['דברי הימים א', 'I Chroniques'], ['דברי הימים ב', 'II Chroniques']] },
 ];
 
+function isRashiFrComplete(id) {
+    const file = path.join(OUT_DIR, `rashi-fr-${id}.json`);
+    return fs.existsSync(file) && JSON.parse(fs.readFileSync(file, 'utf8')).complete === true;
+}
+
 async function fetchPart(ref) {
     const version = encodeURIComponent(`hebrew|${EDITION}`);
     const url = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(ref)}?version=${version}&context=0&commentary=0&pad=0&wrapLinks=0`;
@@ -143,6 +148,8 @@ async function build() {
         he: b.he,
         fr: b.fr,
         available: fs.existsSync(path.join(OUT_DIR, `${b.id}.json`)),
+        // Torah : Rachi en hébreu (build_rashi.js) ; rashiFr : sa traduction française, seulement une fois le livre terminé (rashi_fr.js)
+        ...(b.group === 'torah' ? { rashi: fs.existsSync(path.join(OUT_DIR, `rashi-${b.id}.json`)), rashiFr: isRashiFrComplete(b.id) } : {}),
     }));
     fs.writeFileSync(path.join(OUT_DIR, 'index.json'), JSON.stringify({ v: 1, edition: EDITION, books: index }));
     console.log(`index : ${index.length} livres, ${index.filter((b) => b.available).length} disponibles.`);
