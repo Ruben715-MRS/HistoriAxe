@@ -15559,11 +15559,11 @@ body[data-view-profile="religieux"] .league-btn {
 .mkn-bell { fill: var(--mkn-gold); stroke-width: .8px; }
 .mkn-pomegranate { fill: var(--mkn-scarlet); stroke-width: .8px; }
 .mkn-gem { stroke-width: .6px; }
-.mkn-stones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; }
-.mkn-stone { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 2px solid var(--mkn-gold); border-radius: 8px; color: #1a1a1a; }
+.mkn-stones { direction: rtl; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; }
+.mkn-stone { direction: ltr; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 2px solid var(--mkn-gold); border-radius: 8px; color: #1a1a1a; }
 .mkn-stone-he { font-size: 20px; font-weight: 700; }
 .mkn-stone-fr { font-size: 12px; }
-.mkn-stone-hint { font-size: 11px; opacity: .85; }
+.mkn-stone-tribe { font-size: 12px; font-weight: 700; margin-top: 2px; }
 .mkn-row { margin-bottom: 10px; }
 .mkn-row-label { display: block; font-size: 13px; color: var(--text-dark); }
 .mkn-row .tool-small { margin: 2px 0 0; }

@@ -58,12 +58,25 @@
         ark: [2.5, 1.5, 1.5], table: [2, 1, 1.5], goldAltar: [1, 1, 2], altar: [5, 5, 3], menorah: [3]
     };
     // Les douze pierres du pectoral, rangée par rangée (Exode 28:17-20) : le nom hébreu et sa transcription. L'identification des pierres est discutée.
+    // La tribu de chaque pierre : le texte dit seulement « chacune selon son nom » (28:21) ; l'attribution est celle de la tradition (Midrash,
+    // Bamidbar Rabba 2:7), dans l'ordre de naissance des fils de Jacob (Lévi compris, Joseph pour une seule tribu). Noms français comme dans la généalogie.
     var HOSHEN_STONES = [
-        [{ he: 'אדם', fr: 'Odem', color: '#E0115F', hint: 'rouge rubis' }, { he: 'פטדה', fr: 'Pitda', color: '#E4D00A', hint: 'jaune topaze' }, { he: 'ברקת', fr: 'Bareket', color: '#50C878', hint: 'vert émeraude' }],
-        [{ he: 'נפך', fr: 'Nofekh', color: '#40E0D0', hint: 'turquoise' }, { he: 'ספיר', fr: 'Sappir', color: '#0F52BA', hint: 'bleu saphir' }, { he: 'יהלם', fr: 'Yahalom', color: '#F8F8FF', hint: 'cristal' }],
-        [{ he: 'לשם', fr: 'Léchem', color: '#E25822', hint: 'orangé' }, { he: 'שבו', fr: 'Chevo', color: '#A9A9A9', hint: 'gris, agate' }, { he: 'אחלמה', fr: "A'hlama", color: '#9966CC', hint: 'violet améthyste' }],
-        [{ he: 'תרשיש', fr: 'Tarchich', color: '#B5EAAA', hint: 'vert clair' }, { he: 'שהם', fr: 'Choham', color: '#353839', hint: 'onyx sombre' }, { he: 'ישפה', fr: 'Yachpé', color: '#D2691E', hint: 'jaspe brun-rouge' }]
+        [{ he: 'אדם', fr: 'Odem', color: '#E0115F', hint: 'rouge rubis', tribe: { fr: 'Ruben', he: 'ראובן' } },
+            { he: 'פטדה', fr: 'Pitda', color: '#E4D00A', hint: 'jaune topaze', tribe: { fr: 'Siméon', he: 'שמעון' } },
+            { he: 'ברקת', fr: 'Bareket', color: '#50C878', hint: 'vert émeraude', tribe: { fr: 'Lévi', he: 'לוי' } }],
+        [{ he: 'נפך', fr: 'Nofekh', color: '#40E0D0', hint: 'turquoise', tribe: { fr: 'Juda', he: 'יהודה' } },
+            { he: 'ספיר', fr: 'Sappir', color: '#0F52BA', hint: 'bleu saphir', tribe: { fr: 'Issakhar', he: 'יששכר' } },
+            { he: 'יהלם', fr: 'Yahalom', color: '#F8F8FF', hint: 'cristal', tribe: { fr: 'Zabulon', he: 'זבולון' } }],
+        [{ he: 'לשם', fr: 'Léchem', color: '#E25822', hint: 'orangé', tribe: { fr: 'Dan', he: 'דן' } },
+            { he: 'שבו', fr: 'Chevo', color: '#A9A9A9', hint: 'gris, agate', tribe: { fr: 'Naphtali', he: 'נפתלי' } },
+            { he: 'אחלמה', fr: "A'hlama", color: '#9966CC', hint: 'violet améthyste', tribe: { fr: 'Gad', he: 'גד' } }],
+        [{ he: 'תרשיש', fr: 'Tarchich', color: '#B5EAAA', hint: 'vert clair', tribe: { fr: 'Acher', he: 'אשר' } },
+            { he: 'שהם', fr: 'Choham', color: '#353839', hint: 'onyx sombre', tribe: { fr: 'Joseph', he: 'יוסף' } },
+            { he: 'ישפה', fr: 'Yachpé', color: '#D2691E', hint: 'jaspe brun-rouge', tribe: { fr: 'Benjamin', he: 'בנימין' } }]
     ];
+    // Le sens de lecture : comme l'hébreu, de droite à gauche. Les pierres sont rangées dans l'ordre de lecture (la première est Odem) ; à l'écran,
+    // la première pierre de chaque rangée est à droite. `displayColumn` donne la colonne d'affichage (0 = gauche) d'une pierre (0 = première).
+    function displayColumn(index) { return HOSHEN.perRow - 1 - index; }
     // Les couleurs sont des approximations (teintes les plus souvent associées à chaque nom) : les vraies pierres ont des nuances et des inclusions,
     // et l'identification de chaque nom est discutée. Chaque pierre a sa propre couleur.
     // Noir ou blanc, selon ce qui se lit le mieux sur une couleur (luminance relative, WCAG).
@@ -264,7 +277,7 @@
 
     return {
         COURT: COURT, TABERNACLE: TABERNACLE, ALTAR: ALTAR, GOLD_ALTAR: GOLD_ALTAR, ARK: ARK, TABLE: TABLE, MENORAH: MENORAH, HOSHEN: HOSHEN,
-        PLAN: PLAN, SIZES: SIZES, HOSHEN_STONES: HOSHEN_STONES, readableOn: readableOn, CURTAINS: CURTAINS, ITEMS: ITEMS, UTENSIL_ORDER: UTENSIL_ORDER, STRUCTURE: STRUCTURE, STRUCTURE_ORDER: STRUCTURE_ORDER, LAYERS: LAYERS,
+        PLAN: PLAN, SIZES: SIZES, HOSHEN_STONES: HOSHEN_STONES, displayColumn: displayColumn, readableOn: readableOn, CURTAINS: CURTAINS, ITEMS: ITEMS, UTENSIL_ORDER: UTENSIL_ORDER, STRUCTURE: STRUCTURE, STRUCTURE_ORDER: STRUCTURE_ORDER, LAYERS: LAYERS,
         GARMENTS: GARMENTS, YOM_KIPPUR_GARMENTS: YOM_KIPPUR_GARMENTS,
         TEMPLE_COLUMNS: TEMPLE_COLUMNS, TEMPLE_ROWS: TEMPLE_ROWS, TEMPLE_QUOTE: TEMPLE_QUOTE, TEMPLE_CALENDAR: TEMPLE_CALENDAR,
         CUBIT_OPINIONS: CUBIT_OPINIONS, cubitMetres: cubitMetres, metres: metres, planItem: planItem, overlaps: overlaps,

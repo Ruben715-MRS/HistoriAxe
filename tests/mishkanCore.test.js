@@ -175,3 +175,18 @@ test('les douze pierres du pectoral ont chacune leur couleur (douze couleurs dif
     assert.equal(M.readableOn('#F8F8FF'), '#111111');
     assert.equal(M.readableOn('#E4D00A'), '#111111');
 });
+
+test('chaque pierre porte une tribu : les douze fils de Jacob, dans l\'ordre de lecture (Ruben, Siméon, Lévi, Juda, Issakhar, Zabulon, Dan, Naphtali, Gad, Acher, Joseph, Benjamin)', () => {
+    const stones = M.HOSHEN_STONES.flat();
+    assert.deepEqual(stones.map((st) => st.tribe.fr), ['Ruben', 'Siméon', 'Lévi', 'Juda', 'Issakhar', 'Zabulon', 'Dan', 'Naphtali', 'Gad', 'Acher', 'Joseph', 'Benjamin']);
+    assert.equal(new Set(stones.map((st) => st.tribe.he)).size, 12);
+    stones.forEach((st) => assert.match(st.tribe.he, /[\u0590-\u05FF]/, st.fr));
+    assert.equal(stones[0].fr, 'Odem');
+});
+
+test('les pierres se lisent de droite à gauche : la première de chaque rangée est à droite à l\'écran', () => {
+    assert.equal(M.displayColumn(0), 2);   // la première pierre est dans la colonne de droite
+    assert.equal(M.displayColumn(1), 1);
+    assert.equal(M.displayColumn(2), 0);   // la troisième à gauche
+    assert.deepEqual([0, 1, 2].map(M.displayColumn).sort(), [0, 1, 2]);
+});

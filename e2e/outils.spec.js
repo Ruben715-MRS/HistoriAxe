@@ -2176,6 +2176,12 @@ test('Michkan et Mikdash : plan (cour et Tabernacle, fiches, mètres), ustensile
     await expect(page.locator('#tool-mkn-body .mkn-legend-btn')).toHaveCount(8);
     await expect(page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'mitsnefet' })).toHaveCount(1);
     await expect(page.locator('#tool-mkn-body .mkn-stone')).toHaveCount(12);
+    // Les pierres se lisent de droite à gauche : Odem (la première) est à droite de Pitda, qui est à droite de Bareket ; chaque tuile porte sa tribu.
+    const stoneX = async (name) => (await page.locator('#tool-mkn-body .mkn-stone', { hasText: name }).boundingBox()).x;
+    expect(await stoneX('Odem')).toBeGreaterThan(await stoneX('Pitda'));
+    expect(await stoneX('Pitda')).toBeGreaterThan(await stoneX('Bareket'));
+    await expect(page.locator('#tool-mkn-body .mkn-stone', { hasText: 'Odem' })).toContainText('Ruben');
+    await expect(page.locator('#tool-mkn-body .mkn-stone', { hasText: 'Yachpé' })).toContainText('Benjamin');
     await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'plaque frontale' }).click();
     await expect(page.locator('#tool-mkn-sheet')).toContainText('Consacré à l\'Éternel');
     await page.locator('#tool-mkn-who-all').click();

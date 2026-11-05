@@ -537,7 +537,9 @@ function mknCohenTab(body) {
         he.dir = 'rtl';
         cell.appendChild(he);
         cell.appendChild(mknEl('span', 'mkn-stone-fr', st.fr));
-        cell.appendChild(mknEl('span', 'mkn-stone-hint', st.hint));
+        const tribe = mknEl('span', 'mkn-stone-tribe', st.tribe.fr);
+        cell.appendChild(tribe);
+        cell.title = st.fr + ' · ' + st.tribe.fr + ' · ' + st.hint;
         grid.appendChild(cell);
     }));
     stones.appendChild(grid);
@@ -622,7 +624,7 @@ function mknFigureSvg() {
     if (has('hoshen')) {
         const g = mknMakeGarment(mknSvg('g', {}, svg), 'hoshen');
         mknSvg('rect', { x: 62, y: 80, width: 36, height: 38, class: 'mkn-gold' }, g);
-        for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) mknSvg('rect', { x: 65 + c * 10.4, y: 83 + r * 8.6, width: 8.6, height: 7, class: 'mkn-gem', fill: MishkanCore.HOSHEN_STONES[r][c].color }, g);
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) mknSvg('rect', { x: 65 + MishkanCore.displayColumn(c) * 10.4, y: 83 + r * 8.6, width: 8.6, height: 7, class: 'mkn-gem', fill: MishkanCore.HOSHEN_STONES[r][c].color }, g);
     }
     if (has('avnet')) {
         const g = mknMakeGarment(mknSvg('g', {}, svg), 'avnet');
