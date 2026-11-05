@@ -15442,6 +15442,7 @@ body[data-view-profile="religieux"] .league-btn {
 .measures-hebrew bdi { white-space: nowrap; }
 
 /* --- Calendrier hébraïque et fêtes (js/app/hebrew-calendar.js) : réutilise les tableaux des poids et mesures --- */
+.hcal-game { margin-top: 14px; }
 .hcal-body { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
 .hcal-he { margin: 0 0 4px; font-size: 20px; font-weight: 700; color: var(--text-dark); text-align: left; }
 .hcal-today-line { margin: 0 0 2px; }

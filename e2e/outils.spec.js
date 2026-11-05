@@ -2119,6 +2119,14 @@ test('calendrier hébraïque : conversion dans les deux sens, fêtes de l\'anné
     await expect(page.locator('.hcal-cycle-year.is-leap')).toHaveCount(7);
     await expect(page.locator('.hcal-cycle-year.is-chosen')).toHaveText('11');
 
+    // Un lien vers la roue des fêtes, qui s'ouvre sur le judaïsme (même sous un profil qui ouvre le calendrier chrétien) et ramène ici.
+    await page.locator('#tool-hcal-wheel').click();
+    expect(await visibleScreen(page)).toBe('screen-wheel');
+    await expect(page.locator('#wheel-cal')).toContainText('juif');
+    await expect(page.locator('#wheel-svg')).toContainText('Tichri');
+    await page.locator('#screen-wheel .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-hebrew-calendar');
+
     await page.locator('#screen-tool-hebrew-calendar .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
 });

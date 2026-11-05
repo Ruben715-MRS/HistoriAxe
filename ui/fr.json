@@ -2568,6 +2568,8 @@
     "hcal_title": "Calendrier hébraïque et fêtes",
     "hcal_desc": "Convertis une date, trouve les fêtes de l'année (Israël ou diaspora), les mois et la règle du calendrier lunisolaire.",
     "hcal_intro": "Les mois suivent la Lune, les fêtes restent dans leur saison grâce au Soleil. Convertis une date, vois les fêtes d'une année avec leurs sources, les mois, puis la règle qui relie le tout.",
+    "hcal_wheel_title": "Jouer à la roue des fêtes",
+    "hcal_wheel_desc": "Pose les fêtes juives sur le bon mois de la roue, pour vérifier ce que tu viens de lire.",
     "hcal_tabs_aria": "Convertir, fêtes, mois ou règle du calendrier",
     "hcal_tab_convert": "Convertir",
     "hcal_tab_feasts": "Fêtes",

@@ -64,9 +64,12 @@ function wheelGame() {
 // `wheelReturn` : l'écran d'où l'on vient (le Chemin), pour y revenir.
 let wheelReturn = 'screen-path';
 
-function openWheel(fromScreen) {
+// `calendarId` (facultatif) : le calendrier sur lequel la roue s'ouvre cette fois, quand l'écran d'où l'on vient en impose un (la carte
+// « Calendrier hébraïque et fêtes » ouvre « juif »). Ce n'est pas un choix du joueur : la prochaine ouverture depuis ailleurs reprend le calendrier du profil.
+function openWheel(fromScreen, calendarId) {
     wheelReturn = fromScreen || 'screen-path';
-    if (!wheelCalendarPicked) wheelCalendarId = CalendarWheel.defaultCalendarId(typeof currentViewProfile === 'function' ? currentViewProfile() : undefined);
+    if (calendarId && CalendarWheel.find(calendarId)) wheelCalendarId = calendarId;
+    else if (!wheelCalendarPicked) wheelCalendarId = CalendarWheel.defaultCalendarId(typeof currentViewProfile === 'function' ? currentViewProfile() : undefined);
     wheelOpenKind = null;
     showScreen('screen-wheel', 'forward');
     wheelRenderAll();
