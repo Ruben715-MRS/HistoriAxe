@@ -2423,6 +2423,7 @@ test('pur et impur : signes, tableau filtré, oiseaux, sauterelles, mélanges', 
     await expect(page.locator('#food-m-rows')).toContainText('trois');
     await page.locator('#screen-tool-foodlaws .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
+});
 
 test('arbres (généalogie, chaîne de transmission) : deux doigts qui s\'écartent agrandissent, qui se rapprochent rétrécissent ; les boutons − / + restent', async ({ page }) => {
     const errors = [];
