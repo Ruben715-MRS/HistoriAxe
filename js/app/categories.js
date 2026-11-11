@@ -7,9 +7,9 @@ function quickLabel(key, fallback) {
     return typeof t === 'function' ? t(key) : fallback;
 }
 
-function quickAction(id, emoji, label, attrs = '', disabled = false) {
+function quickAction(id, emoji, label, attrs = '', disabled = false, badge = false) {
     return `<div class="quick-action${disabled ? ' is-disabled' : ''}" id="${id}" role="button" tabindex="0"${disabled ? ' aria-disabled="true"' : ''} ${attrs}>
-                        <div class="quick-action-circle"><span class="quick-action-emoji" aria-hidden="true">${emoji}</span></div>
+                        <div class="quick-action-circle"><span class="quick-action-emoji" aria-hidden="true">${emoji}</span>${badge ? '<span class="quick-action-badge" aria-hidden="true"></span>' : ''}</div>
                         <span class="quick-action-label">${label}</span>
                     </div>`;
 }
@@ -72,9 +72,48 @@ function refreshHomeToday() {
     box.querySelector('#home-today-zmanim-live').textContent = lines.zmanim;
 }
 
-// Revenir sur l'application (téléphone sorti de veille, onglet retrouvé) : l'heure a changé, le bandeau suit.
+// Les défis du moment, joués ou non sur cet appareil : le Quiz historique du jour (premier essai enregistré, js/daily.js), le
+// Quiz géographique du jour et le Défi hebdomadaire (état du Quiz des pays, js/geoQuizSessionCore.js). Ce sont eux qui comptent
+// dans les classements : le bouton « Défis » brille tant qu'il en reste un à jouer (voir refreshHomeChallenges).
+function homeChallengesStatus() {
+    const status = { daily: false, geo: false, weekly: false };
+    try {
+        if (typeof dailyAttemptLoad === 'function') status.daily = !!dailyAttemptLoad();
+        if (typeof geoQuizStateLoad === 'function' && typeof DailyEngine !== 'undefined') {
+            const geo = geoQuizStateLoad();
+            status.geo = !!(geo.daily && geo.daily[DailyEngine.getDailySeedString()]);
+            status.weekly = !!(geo.weekly && geo.weekly[DailyEngine.getWeeklySeedString()]);
+        }
+    } catch (e) { /* état illisible : on considère les défis comme à jouer */ }
+    return status;
+}
+
+function refreshHomeChallenges() {
+    const btn = document.getElementById('btn-daily');
+    if (!btn) return;
+    const status = homeChallengesStatus();
+    const left = ['daily', 'geo', 'weekly'].filter((k) => !status[k]).length;
+    btn.classList.toggle('is-pending', left > 0);
+    btn.classList.toggle('is-done', left === 0);
+    const badge = btn.querySelector('.quick-action-badge');
+    if (badge) badge.textContent = left > 0 ? String(left) : '✓';
+    const label = quickLabel('categories.special_challenges', 'Défis');
+    btn.setAttribute('aria-label', left > 0 ? t('categories.challenges_left_aria', { label, n: left }) : t('categories.challenges_done_aria', { label }));
+    [['daily', '#btn-challenge-daily'], ['geo', '#btn-challenge-geo-daily'], ['weekly', '#btn-challenge-weekly']].forEach(([k, sel]) => {
+        const el = document.querySelector(sel + ' .challenge-status');
+        if (!el) return;
+        el.textContent = status[k] ? t('categories.challenge_done') : t('categories.challenge_todo');
+        el.classList.toggle('is-done', status[k]);
+    });
+}
+
+// Revenir sur l'application (téléphone sorti de veille, onglet retrouvé) : l'heure a changé, le bandeau et les défis suivent.
 if (typeof document !== 'undefined') {
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshHomeToday(); });
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) return;
+        refreshHomeToday();
+        refreshHomeChallenges();
+    });
 }
 
 // Notes « Note importante » (sous-catégories, thèmes, axes) : repliées par défaut, le titre sert de bouton.
@@ -149,7 +188,8 @@ function initCategories() {
     // Chaque bouton rond, par clé ; la disposition de chaque profil choisit lesquels s'affichent, et dans quel ordre.
     const quick = {
         favoris: quickAction('btn-favoris', '⭐', `${quickLabel('categories.special_favorites', 'Favoris')} (${favCount})`),
-        daily: quickAction('btn-daily', '🎯', quickLabel('categories.special_challenges', 'Défis'), 'aria-expanded="false" aria-controls="challenge-picker"'),
+        // « Défis » brille et porte le nombre de défis restants tant qu'il en reste à jouer (voir refreshHomeChallenges).
+        daily: quickAction('btn-daily', '🎯', quickLabel('categories.special_challenges', 'Défis'), 'aria-expanded="false" aria-controls="challenge-picker"', false, true),
         discover: quickAction('btn-discover', '🎲', quickLabel('categories.special_discover', 'Hasard'), 'aria-expanded="false" aria-controls="discover-picker"'),
         resume: quickAction('btn-resume', '▶️', quickLabel('categories.resume', 'Reprendre'), resumeAttrs, !resume),
         revision: quickAction('btn-reviser', '🧠', `${quickLabel('categories.special_revision', 'Réviser')} (${weakCount})`),
@@ -236,14 +276,17 @@ function initCategories() {
             <button type="button" class="challenge-picker-btn" id="btn-challenge-daily">
                 <span class="challenge-picker-icon">☀️</span>
                 <span>${(typeof t === 'function' ? t('categories.special_daily') : 'Quiz historique du jour')}</span>
+                <small class="challenge-status"></small>
             </button>
             <button type="button" class="challenge-picker-btn" id="btn-challenge-geo-daily">
                 <span class="challenge-picker-icon" aria-hidden="true">🌍</span>
                 <span>${(typeof t === 'function' ? t('categories.special_geo_daily') : 'Quiz géographique du jour')}</span>
+                <small class="challenge-status"></small>
             </button>
             <button type="button" class="challenge-picker-btn" id="btn-challenge-weekly">
                 <span class="challenge-picker-icon">🗓️</span>
                 <span>${(typeof t === 'function' ? t('categories.special_weekly') : 'Défi hebdomadaire')}</span>
+                <small class="challenge-status"></small>
             </button>
             <button type="button" class="challenge-picker-btn portrait-day-btn hidden" id="btn-challenge-portrait">
                 <span class="challenge-picker-icon" aria-hidden="true">🖼️</span>
@@ -309,6 +352,7 @@ function initCategories() {
                 ${strays}
             `;
     container.appendChild(gridSection);
+    refreshHomeChallenges();
     if (layout.today) {
         refreshHomeToday();
         gridSection.querySelector('#btn-today-siddur').onclick = () => openTool('siddur', 'screen-categories');

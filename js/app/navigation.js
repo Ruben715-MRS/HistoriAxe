@@ -93,6 +93,11 @@ function showScreen(screenId, direction) {
         arcadeScope = null;
         if (typeof arcadeFocusLeave === 'function') arcadeFocusLeave();
     }
+    // Retour à l'accueil (après un défi, un outil…) : l'éclat du bouton « Défis » et le bandeau « Aujourd'hui » se mettent à jour.
+    if (screenId === 'screen-categories') {
+        if (typeof refreshHomeChallenges === 'function') refreshHomeChallenges();
+        if (typeof refreshHomeToday === 'function') refreshHomeToday();
+    }
     if (pendingFadeSwitch) {
         clearTimeout(pendingFadeSwitch);
         pendingFadeSwitch = null;
