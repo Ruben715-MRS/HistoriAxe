@@ -3012,6 +3012,7 @@
                         <button type="button" class="team-copy" onclick="teamCopyId()" data-i18n="team.id_copy">Copier</button>
                     </div>
                     <p class="team-card-desc hidden" id="team-desc"></p>
+                    <div class="qualifier-list hidden" id="team-keywords"></div>
                     <dl class="team-facts">
                         <div><dt data-i18n="team.country_label">Pays</dt><dd id="team-fact-country"></dd></div>
                         <div><dt data-i18n="team.lang_label">Langue parlée</dt><dd id="team-fact-lang"></dd></div>
@@ -4154,6 +4155,57 @@
         </div>
     </div>
 
+    <!-- FICHE DU JOUEUR CONNECTÉ (voir js/playerProfile.js) -->
+    <div id="modal-player-profile" class="modal-overlay hidden" onclick="if(event.target===this)closePlayerProfileModal()">
+        <div class="modal-content player-profile-card">
+            <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
+                data-i18n-attr="aria-label:nav.close" onclick="closePlayerProfileModal()">×</span>
+            <div class="player-profile-head">
+                <div class="player-profile-icon" id="player-profile-icon" aria-hidden="true">📜</div>
+                <div class="player-profile-id">
+                    <h2 id="player-profile-name"></h2>
+                    <div class="player-profile-rank" id="player-profile-rank"></div>
+                </div>
+                <div class="player-profile-level" id="player-profile-level"></div>
+            </div>
+            <div class="player-profile-xp">
+                <div class="player-rank-track"><div class="player-rank-fill" id="player-profile-fill" style="width: 0%;"></div></div>
+                <small id="player-profile-xp"></small>
+            </div>
+            <h3 class="player-profile-section" data-i18n="player_profile.ids_title">Mes identifiants</h3>
+            <div class="player-profile-ids">
+                <div class="player-profile-id-row">
+                    <span class="player-profile-id-label" data-i18n="player_profile.ids_player">Identifiant joueur</span>
+                    <span class="player-profile-id-end">
+                        <b class="player-profile-id-value" id="player-profile-friend-code">—</b>
+                        <button type="button" class="team-copy" id="player-profile-copy" onclick="copyPlayerFriendCode()" hidden
+                            data-i18n="player_profile.ids_copy">Copier</button>
+                    </span>
+                </div>
+                <div class="player-profile-id-row player-profile-team-row" id="player-profile-team-row">
+                    <span class="player-profile-team-badge" id="player-profile-team-badge" aria-hidden="true"></span>
+                    <span class="player-profile-team-info" id="player-profile-team-info">
+                        <b id="player-profile-team-name"></b>
+                        <small class="player-profile-id-value" id="player-profile-team-code"></small>
+                    </span>
+                    <span class="player-profile-id-end">
+                        <span class="player-profile-id-label" id="player-profile-no-team" data-i18n="player_profile.ids_no_team">Aucune équipe</span>
+                        <button type="button" class="team-copy" id="player-profile-join" onclick="playerProfileJoinTeam()" hidden
+                            aria-label="Rejoindre l'équipe" data-i18n-attr="aria-label:player_profile.ids_join_aria" data-i18n="player_profile.ids_join">Rejoindre</button>
+                    </span>
+                </div>
+            </div>
+            <h3 class="player-profile-section" data-i18n="player_profile.tags_title">Mes qualificatifs</h3>
+            <p class="settings-hint" data-i18n="player_profile.tags_hint">Choisis jusqu'à 5 qualificatifs qui te décrivent. Ils s'affichent sur ta fiche.</p>
+            <div id="player-profile-tags"></div>
+            <div class="player-profile-actions">
+                <button type="button" class="btn" id="player-profile-save" onclick="savePlayerTags()" data-i18n="player_profile.save">Enregistrer</button>
+                <button type="button" class="btn btn-secondary" onclick="closePlayerProfileModal(); openSettings()" data-i18n="player_profile.settings">Compte et réglages</button>
+            </div>
+            <p class="settings-hint" id="player-profile-status" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+
     <!-- MODAL LIGUE HEBDOMADAIRE (voir js/league.js + api/league.js) -->
     <div id="modal-league" class="modal-overlay hidden" onclick="if(event.target===this)closeLeagueModal()">
         <div class="modal-content" style="max-width: 460px;">
@@ -4169,6 +4221,33 @@
             <div class="league-week-hint" id="league-week-hint">Ton total cette semaine : <strong
                     id="league-my-xp">0</strong> XP. Le classement se réinitialise chaque semaine.</div>
             <div id="league-list-container" class="fx-cascade"></div>
+        </div>
+    </div>
+
+    <!-- FICHE PUBLIQUE D'UN JOUEUR (touché dans un classement, voir js/playerProfile.js) -->
+    <div id="modal-public-profile" class="modal-overlay hidden" onclick="if(event.target===this)closePublicProfileModal()">
+        <div class="modal-content player-profile-card">
+            <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
+                data-i18n-attr="aria-label:nav.close" onclick="closePublicProfileModal()">×</span>
+            <div class="player-profile-head">
+                <div class="player-profile-icon" id="public-profile-icon" aria-hidden="true">📜</div>
+                <div class="player-profile-id">
+                    <h2 id="public-profile-name"></h2>
+                    <div class="player-profile-rank" id="public-profile-rank"></div>
+                </div>
+                <div class="player-profile-level" id="public-profile-level"></div>
+            </div>
+            <p class="public-profile-stats">
+                <span id="public-profile-xp"></span>
+                <span id="public-profile-position"></span>
+            </p>
+            <h3 class="player-profile-section" data-i18n="player_profile.tags_title_public">Qualificatifs</h3>
+            <div class="qualifier-list" id="public-profile-tags"></div>
+            <div class="player-profile-actions">
+                <button type="button" class="btn" id="public-profile-friend-btn" onclick="publicProfileAddFriend()" hidden
+                    data-i18n="public_profile.add_friend">Demander en ami</button>
+            </div>
+            <p class="settings-hint" id="public-profile-status" role="status" aria-live="polite"></p>
         </div>
     </div>
 
@@ -4763,6 +4842,9 @@
     <script src="js/app/streak-card.js"></script>
     <script src="js/teamBadge.js"></script>
     <script src="js/teamProfile.js"></script>
+    <script src="js/playerTags.js"></script>
+    <script src="js/app/qualifiers.js"></script>
+    <script src="js/playerProfile.js"></script>
     <script src="js/app/team.js"></script>
     <script src="js/app/team-social.js"></script>
     <script src="js/app/friends.js"></script>

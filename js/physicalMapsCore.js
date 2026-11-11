@@ -32,6 +32,9 @@
         { id: 'plateau', plural: 'Plateaux', singular: 'plateau', icon: '🏔️', color: '#a16207', scale: 350, tol: 0 },
         { id: 'volcano', plural: 'Volcans', singular: 'volcan', icon: '🌋', color: '#ea580c', scale: 200, tol: 30 },
         { id: 'peak', plural: 'Sommets', singular: 'sommet', icon: '🗻', color: '#be123c', scale: 200, tol: 30 },
+        { id: 'island', plural: 'Îles et archipels', singular: 'île', icon: '🏝️', color: '#0d9488', scale: 250, tol: 20 },
+        { id: 'peninsula', plural: 'Péninsules', singular: 'péninsule', icon: '🧭', color: '#4d7c0f', scale: 350, tol: 0 },
+        { id: 'pass', plural: 'Cols', singular: 'col', icon: '🛤️', color: '#475569', scale: 150, tol: 25 },
         { id: 'forest', plural: 'Forêts', singular: 'forêt', icon: '🌲', color: '#15803d', scale: 400, tol: 0 }
     ];
     var OCEAN_SCALE_KM = 1500;     // un océan est si vaste que 450 km n'y suffisent pas
@@ -202,7 +205,10 @@
         plateau: [['alt', 'Altitude moyenne'], ['area', 'Superficie'], ['cty', 'Pays']],
         peak: [['ele', 'Altitude'], ['rng', 'Massif'], ['cty', 'Pays'], ['first', 'Première ascension']],
         volcano: [['ele', 'Altitude'], ['type', 'Type'], ['cty', 'Pays'], ['last', 'Éruption marquante']],
-        forest: [['type', 'Type'], ['area', 'Superficie'], ['cty', 'Pays']]
+        forest: [['type', 'Type'], ['area', 'Superficie'], ['cty', 'Pays']],
+        island: [['area', 'Superficie'], ['top', 'Point culminant'], ['cty', 'Pays']],
+        peninsula: [['area', 'Superficie'], ['cty', 'Pays']],
+        pass: [['ele', 'Altitude'], ['rng', 'Massif'], ['link', 'Relie'], ['cty', 'Pays']]
     };
 
     // Les lignes { label, value } d'une fiche, dans l'ordre du genre, sans les champs absents. `fact` : l'entrée de physical-facts.json (ou rien).

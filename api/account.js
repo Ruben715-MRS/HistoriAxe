@@ -6,6 +6,10 @@
 //        → { saved, skipped }   historique des parties (api/_lib/history.js)
 // GET    /api/account?limit=&offset=         (+ Authorization)
 //        → { games: [...], total }           la plus récente d'abord
+// GET    /api/account?profile=1              (+ Authorization)
+//        → { pseudo, level, tags }           présentation du joueur (qualificatifs personnels, voir js/playerTags.js)
+// PUT    /api/account { tags: [...] }        (+ Authorization)
+//        → { tags }                          remplace les qualificatifs personnels (au plus 5, liste fermée)
 //
 // Le historique reste dans cet endpoint plutôt que dans un fichier à part : Vercel (offre gratuite)
 // limite le dossier api/ à 12 fonctions, déjà atteintes.
@@ -28,6 +32,7 @@ const { isValidDeviceId, sanitizePseudo } = require('./_lib/players');
 const { getAuthUser, deleteAuthUser } = require('./_lib/auth');
 const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
 const { normalizeBatch, pageParams } = require('./_lib/history');
+const PlayerTags = require('../js/playerTags.js');
 
 // Tables de scores « un par défi » : en cas de doublon, la meilleure ligne gagne.
 const SCORE_TABLES = [
@@ -196,9 +201,20 @@ module.exports = async (req, res) => {
             const player = await playerOfAccount(user.id);
             if (!player) return sendError(res, 404, 'Aucun joueur rattaché à ce compte.');
             if (req.method === 'GET') {
+                if ((req.query || {}).profile) {
+                    const { rows } = await query('select pseudo, level, tags from players where id = $1', [player.id]);
+                    const row = rows[0];
+                    return res.status(200).json({ pseudo: row.pseudo, level: row.level, tags: row.tags || [] });
+                }
                 return res.status(200).json(await listGames(player.id, pageParams(req.query || {})));
             }
             const body = (await readJsonBody(req)) || {};
+            if (body.tags !== undefined) {
+                const tags = PlayerTags.sanitizePersonalTags(body.tags);
+                if (tags === null) return sendError(res, 400, 'Qualificatifs invalides.');
+                await query('update players set tags = $2 where id = $1', [player.id, tags]);
+                return res.status(200).json({ tags });
+            }
             const { games, skipped } = normalizeBatch(body);
             await saveGames(player.id, games);
             return res.status(200).json({ saved: games.length, skipped });

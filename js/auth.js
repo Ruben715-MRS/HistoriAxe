@@ -369,7 +369,7 @@ function openAccountModal() {
 }
 
 // Bouton « Connexion » de la barre d'accueil : « Connexion » hors ligne de compte,
-// pseudo du joueur une fois connecté. Connecté, il ouvre les Réglages (section Compte).
+// pseudo du joueur une fois connecté. Connecté, il ouvre la fiche du joueur (js/playerProfile.js).
 function renderAccountHeaderBtn() {
     var btn = document.getElementById('account-header-btn');
     if (!btn) return;
@@ -384,7 +384,7 @@ function renderAccountHeaderBtn() {
 
 function onAccountHeaderBtn() {
     if (Auth.isSignedIn()) {
-        if (typeof openSettings === 'function') openSettings();
+        openPlayerProfileModal();
     } else {
         openAccountModal();
     }

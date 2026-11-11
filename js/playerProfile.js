@@ -1,0 +1,197 @@
+// =========================================================================
+// === FICHE DU JOUEUR CONNECTÉ (bouton « Connexion » de l'accueil une fois connecté) ===
+// =========================================================================
+// Présentation du joueur : pseudo, niveau et grade, progression d'XP, et ses qualificatifs personnels
+// (liste fermée, au plus 5 — voir js/playerTags.js et api/account.js).
+
+let playerProfilePicker = null;
+
+function openPlayerProfileModal() {
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
+    const modal = document.getElementById('modal-player-profile');
+    if (!modal) return;
+    renderPlayerProfileStatic();
+    renderPlayerIdentifiers();
+    modal.classList.remove('hidden');
+    const host = document.getElementById('player-profile-tags');
+    const status = document.getElementById('player-profile-status');
+    status.textContent = '';
+    host.textContent = t('player_profile.loading');
+    playerProfilePicker = null;
+    Auth.getAccessToken().then(function (token) {
+        if (!token) throw new Error('session');
+        return HistoriAxeAPI.getAccountProfile(token);
+    }).then(function (res) {
+        if (!res.ok) throw new Error(res.error || 'profile');
+        playerProfilePicker = qualifierPicker(host, {
+            catalog: PlayerTags.PERSONAL_TAGS, max: PlayerTags.MAX_PERSONAL_TAGS,
+            selected: res.data.tags || [], labelPrefix: 'tags.personal.'
+        });
+    }).catch(function () {
+        host.textContent = t('player_profile.tags_error');
+    });
+}
+
+// Mes identifiants : l'identifiant joueur (8 caractères, celui des amis) et l'équipe (blason, nom, code à 6 caractères).
+function renderPlayerIdentifiers() {
+    const deviceId = getOrCreateDeviceId();
+    const friendEl = document.getElementById('player-profile-friend-code');
+    friendEl.textContent = '—';
+    const copyBtn = document.getElementById('player-profile-copy');
+    copyBtn.hidden = true;
+    HistoriAxeAPI.friends('list', { deviceId: deviceId }).then(function (res) {
+        const ok = res.ok && res.data && res.data.code;
+        friendEl.textContent = ok ? friendsFormatCode(res.data.code) : t('player_profile.ids_unavailable');
+        copyBtn.hidden = !ok;
+    });
+
+    const team = typeof teamLoad === 'function' ? teamLoad() : null;
+    const badgeEl = document.getElementById('player-profile-team-badge');
+    const info = document.getElementById('player-profile-team-info');
+    const none = document.getElementById('player-profile-no-team');
+    const join = document.getElementById('player-profile-join');
+    info.classList.toggle('hidden', !team);
+    badgeEl.classList.toggle('hidden', !team);
+    none.classList.toggle('hidden', !!team);
+    join.hidden = !!team;
+    if (!team) { badgeEl.innerHTML = ''; return; }
+    // Nom et blason viennent du serveur ; à défaut, le nom gardé localement et pas de blason.
+    document.getElementById('player-profile-team-name').textContent = team.name || '';
+    document.getElementById('player-profile-team-code').textContent = '#' + team.code;
+    badgeEl.innerHTML = '';
+    HistoriAxeAPI.getTeam(team.code, deviceId).then(function (res) {
+        if (!res.ok || !res.data) return;
+        const state = res.data;
+        document.getElementById('player-profile-team-name').textContent = state.name || team.name || '';
+        if (state.badge) {
+            badgeEl.innerHTML = TeamBadge.render(state.badge, { level: TeamBadge.levelOf(state.chestIndex), uid: 'profile', label: t('team.badge_aria') });
+        }
+    });
+}
+
+// Copie l'identifiant joueur affiché (ABCD-2345) dans le presse-papiers.
+function copyPlayerFriendCode() {
+    const text = document.getElementById('player-profile-friend-code').textContent;
+    const done = () => showToast(t('player_profile.ids_copied'));
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => {});
+    else done();
+}
+
+// --- Fiche publique : ce qu'un autre joueur voit en touchant son nom dans un classement ---------------------------
+
+let publicProfileEntry = null;
+
+// Grade d'après le niveau seul (un autre joueur n'a pas son XP total localement) : même barème que getRankInfo.
+function rankForLevel(level) {
+    const idx = Math.min(Math.max(1, Math.round(level) || 1), RANKS.length) - 1;
+    return RANKS[idx];
+}
+
+function openPublicProfile(entry) {
+    const modal = document.getElementById('modal-public-profile');
+    if (!modal || !entry) return;
+    publicProfileEntry = entry;
+    const rank = rankForLevel(entry.level);
+    document.getElementById('public-profile-icon').textContent = rank.icon;
+    document.getElementById('public-profile-name').textContent = entry.pseudo || '';
+    document.getElementById('public-profile-rank').textContent = rankTitle({ level: rank.level, titleLevel: rank.level });
+    document.getElementById('public-profile-level').textContent = String(entry.level || 1);
+    document.getElementById('public-profile-xp').textContent = t('public_profile.xp_week', { xp: entry.xp });
+    document.getElementById('public-profile-position').textContent = entry.rank != null ? t('public_profile.rank', { rank: entry.rank }) : '';
+
+    const tagsHost = document.getElementById('public-profile-tags');
+    tagsHost.innerHTML = '';
+    const tags = (entry.tags || []).filter(id => PlayerTags.PERSONAL_TAGS.indexOf(id) >= 0);
+    if (!tags.length) {
+        tagsHost.textContent = t('public_profile.no_tags');
+    } else {
+        tags.forEach(id => {
+            const chip = document.createElement('span');
+            chip.className = 'qualifier-chip is-static';
+            chip.textContent = t('tags.personal.' + id);
+            tagsHost.appendChild(chip);
+        });
+    }
+
+    // Bouton « Demander en ami » : seulement si le joueur accepte les demandes (il a alors un identifiant).
+    const isMe = !!(entry.isMe);
+    const btn = document.getElementById('public-profile-friend-btn');
+    btn.hidden = !entry.friendCode || isMe;
+    btn.disabled = false;
+    btn.textContent = t('public_profile.add_friend');
+    document.getElementById('public-profile-status').textContent = '';
+    modal.classList.remove('hidden');
+}
+
+function publicProfileAddFriend() {
+    const entry = publicProfileEntry;
+    if (!entry || !entry.friendCode) return;
+    if (!Auth.isSignedIn()) {
+        closePublicProfileModal();
+        openAccountModal();
+        return;
+    }
+    const btn = document.getElementById('public-profile-friend-btn');
+    const status = document.getElementById('public-profile-status');
+    btn.disabled = true;
+    HistoriAxeAPI.friends('request', { deviceId: getOrCreateDeviceId(), code: entry.friendCode }).then(function (res) {
+        if (res.ok) {
+            const accepted = res.data && res.data.status === 'accepted';
+            btn.textContent = accepted ? t('public_profile.friends') : t('public_profile.request_sent');
+            status.textContent = accepted ? t('public_profile.now_friends') : t('public_profile.request_sent_msg');
+            return;
+        }
+        btn.disabled = false;
+        if (res.status === 403) status.textContent = t('public_profile.sign_in_to_add');
+        else if (res.status === 409 && res.error) status.textContent = res.error;
+        else status.textContent = t('public_profile.request_error');
+    });
+}
+
+function closePublicProfileModal() {
+    const modal = document.getElementById('modal-public-profile');
+    if (modal) modal.classList.add('hidden');
+}
+
+// « Rejoindre l'équipe » : ouvre l'écran Équipe, sur son panneau « Rejoindre » (joueur sans équipe).
+function playerProfileJoinTeam() {
+    closePlayerProfileModal();
+    if (typeof openTeam === 'function') openTeam('screen-categories');
+}
+
+function closePlayerProfileModal() {
+    const modal = document.getElementById('modal-player-profile');
+    if (modal) modal.classList.add('hidden');
+}
+
+// Nom, niveau, grade et XP : calculés localement (même source que l'en-tête de l'accueil).
+function renderPlayerProfileStatic() {
+    const data = gamificationLoad();
+    const rankInfo = getRankInfo(data.xp);
+    document.getElementById('player-profile-name').textContent = pseudoLoad() || Auth.email() || '';
+    document.getElementById('player-profile-icon').textContent = rankInfo.currentRank.icon;
+    document.getElementById('player-profile-rank').textContent = rankTitle(rankInfo.currentRank);
+    document.getElementById('player-profile-level').textContent = String(rankInfo.currentRank.level);
+    document.getElementById('player-profile-level').setAttribute('aria-label', t('player_profile.level_label') + ' ' + rankInfo.currentRank.level);
+    document.getElementById('player-profile-fill').style.width = rankInfo.progressPct + '%';
+    document.getElementById('player-profile-xp').textContent = rankInfo.nextRank
+        ? t('player_profile.xp_next', { xp: data.xp, next: rankInfo.xpToNext })
+        : t('player_profile.xp_max', { xp: data.xp });
+}
+
+function savePlayerTags() {
+    if (!playerProfilePicker) return;
+    const status = document.getElementById('player-profile-status');
+    const btn = document.getElementById('player-profile-save');
+    btn.disabled = true;
+    Auth.getAccessToken().then(function (token) {
+        if (!token) throw new Error('session');
+        return HistoriAxeAPI.setPersonalTags(token, playerProfilePicker.get());
+    }).then(function (res) {
+        status.textContent = res.ok ? t('player_profile.saved') : t('player_profile.save_error');
+    }).catch(function () {
+        status.textContent = t('player_profile.save_error');
+    }).finally(function () {
+        btn.disabled = false;
+    });
+}

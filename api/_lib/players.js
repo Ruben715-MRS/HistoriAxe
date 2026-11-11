@@ -40,7 +40,7 @@ async function upsertPlayer(deviceId, pseudo) {
 }
 
 async function findPlayerByDeviceId(deviceId) {
-    const { rows } = await query('select id, pseudo, country, level from players where device_id = $1', [deviceId]);
+    const { rows } = await query('select id, pseudo, country, level, tags from players where device_id = $1', [deviceId]);
     return rows[0] || null;
 }
 
