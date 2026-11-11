@@ -41,6 +41,12 @@ function renderPlayerProfileStatic() {
     const data = gamificationLoad();
     const rankInfo = getRankInfo(data.xp);
     document.getElementById('player-profile-name').textContent = pseudoLoad() || Auth.email() || '';
+    // Identifiant à 6 caractères de l'équipe du joueur (code d'équipe, avec # devant), s'il en a une.
+    const team = typeof teamLoad === 'function' ? teamLoad() : null;
+    const codeEl = document.getElementById('player-profile-code');
+    codeEl.textContent = team ? '#' + team.code : '';
+    codeEl.title = t('player_profile.team_code_title');
+    codeEl.classList.toggle('hidden', !team);
     document.getElementById('player-profile-icon').textContent = rankInfo.currentRank.icon;
     document.getElementById('player-profile-rank').textContent = rankTitle(rankInfo.currentRank);
     document.getElementById('player-profile-level').textContent = String(rankInfo.currentRank.level);

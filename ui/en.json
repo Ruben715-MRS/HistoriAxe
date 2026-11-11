@@ -706,7 +706,8 @@
     "settings": "Account and settings",
     "level_label": "Level",
     "xp_next": "{xp} XP · {next} XP to the next level",
-    "xp_max": "{xp} XP · maximum level"
+    "xp_max": "{xp} XP · maximum level",
+    "team_code_title": "Your team's identifier"
   },
   "league": {
     "title": "🥇 Your weekly league",

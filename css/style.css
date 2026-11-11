@@ -1521,6 +1521,14 @@ textarea.form-input {
     white-space: nowrap;
 }
 
+.player-profile-code {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--primary-blue);
+    margin-top: 1px;
+}
+
 .player-profile-rank {
     font-size: 13.5px;
     color: var(--muted-text);

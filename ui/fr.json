@@ -735,7 +735,8 @@
     "settings": "Compte et réglages",
     "level_label": "Niveau",
     "xp_next": "{xp} XP · encore {next} XP pour le niveau suivant",
-    "xp_max": "{xp} XP · niveau maximum"
+    "xp_max": "{xp} XP · niveau maximum",
+    "team_code_title": "Identifiant de ton équipe"
   },
   "league": {
     "title": "🥇 Ta ligue de la semaine",
