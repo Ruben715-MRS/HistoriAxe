@@ -8478,6 +8478,26 @@ input:not([type="range"]), label, select, summary, textarea {
     text-align: center;
 }
 
+/* Les volets du profil « Religieux » (trois choix au plus) tiennent toujours sur une ligne, même sur les écrans les plus étroits :
+   les trois boutons se partagent la largeur au lieu de passer à la ligne. */
+#texts-picker,
+#dictionaries-picker,
+#genealogy-picker,
+#holiness-picker {
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+#texts-picker .challenge-picker-btn,
+#dictionaries-picker .challenge-picker-btn,
+#genealogy-picker .challenge-picker-btn,
+#holiness-picker .challenge-picker-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 12px 6px;
+    text-align: center;
+}
+
 .portrait-day-title {
     font-size: 14px;
 }
@@ -9120,6 +9140,33 @@ input:not([type="range"]), label, select, summary, textarea {
     #quick-actions-1 {
         margin-top: 0;
     }
+}
+
+/* Le bandeau « Aujourd'hui » (profil « Religieux ») : Siddour et Zmanim côte à côte, au-dessus des boutons ronds. Les cartes
+   reprennent le style des volets (mot hébreu, libellé), avec une troisième ligne vivante : la prière de l'heure, le prochain horaire. */
+.home-today {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.home-today .home-today-btn {
+    min-width: 0;
+    padding: 12px 10px;
+}
+
+.home-today-live {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--muted-text);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.home-today-live:empty {
+    display: none;
 }
 
 .quick-action {

@@ -27,13 +27,17 @@ test('choisir « Religieux » : accueil religieux, puis le tutoriel religieux, e
     await page.locator('#first-profile-chooser .first-profile-choice[data-value="religieux"]').click();
     await expect(page.locator('#first-profile-chooser')).toHaveCount(0);
     const rangee1 = await page.locator('#quick-actions-1 > .quick-action').evaluateAll(els => els.map(e => e.id));
-    expect(rangee1).toEqual(['btn-textes', 'btn-dictionaries', 'btn-tool-gematria', 'btn-religious-games']);
-    // Le tutoriel s'ouvre sur sa bienvenue religieuse, puis ses deux rangées, puis le profil.
+    expect(rangee1).toEqual(['btn-textes', 'btn-tool-library', 'btn-dictionaries', 'btn-tool-gematria']);
+    // Le tutoriel s'ouvre sur sa bienvenue religieuse, puis le bandeau « Aujourd'hui », ses trois rangées, puis le profil.
     await expect(page.locator('.onboarding-bubble-title')).toHaveText('👋 Bienvenue, profil Religieux !');
     await page.locator('.onboarding-next').click();
-    await expect(page.locator('.onboarding-bubble-title')).toHaveText('📜 Textes, dictionnaires, analyse');
+    await expect(page.locator('.onboarding-bubble-title')).toHaveText('🌅 Aujourd\'hui');
     await page.locator('.onboarding-next').click();
-    await expect(page.locator('.onboarding-bubble-title')).toHaveText('🗺️ Cartes, généalogie, mesures, sainteté');
+    await expect(page.locator('.onboarding-bubble-title')).toHaveText('📜 Lire et étudier');
+    await page.locator('.onboarding-next').click();
+    await expect(page.locator('.onboarding-bubble-title')).toHaveText('🗺️ Le temps et l\'espace');
+    await page.locator('.onboarding-next').click();
+    await expect(page.locator('.onboarding-bubble-title')).toHaveText('⚖️ La loi et la pratique');
     await page.locator('.onboarding-next').click();
     await expect(page.locator('.onboarding-bubble-title')).toHaveText('🏆 Ton profil');
     // Le réglage est enregistré : au lancement suivant, pas de nouveau choix.

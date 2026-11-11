@@ -42,15 +42,15 @@ test('profil Religieux : « Textes » déplie « Torah » et « Textes saints »
     assert.match(cat, /aria-controls="texts-picker"/);
     assert.ok(cat.includes("['#texts-picker', '#btn-textes']"));
     assert.ok(cat.includes('id="texts-picker"') && cat.includes('id="btn-texts-torah"') && cat.includes('id="btn-texts-saints"') && cat.includes('id="btn-texts-tanakh"'));
-    assert.ok(cat.indexOf('id="btn-texts-saints"') < cat.indexOf('id="btn-texts-torah"') && cat.indexOf('id="btn-texts-torah"') < cat.indexOf('id="btn-texts-tanakh"'), 'ordre : Essentiel, Tikkoun, Tanakh');
+    assert.ok(cat.indexOf('id="btn-texts-saints"') < cat.indexOf('id="btn-texts-torah"') && cat.indexOf('id="btn-texts-torah"') < cat.indexOf('id="btn-texts-tanakh"'), 'ordre : Synthèse, Tikkoun, Tanakh');
     assert.ok(cat.includes("openTool('torahReader', 'screen-categories')"));
     assert.ok(cat.includes("openTool('tanakh', 'screen-categories')"));
     assert.ok(cat.includes("openTool('commandments', 'screen-categories')"));
     const fr = JSON.parse(read('ui/fr.json')).categories;
     assert.equal(fr.texts_torah, 'Tikkoun');
-    assert.equal(fr.texts_essentiel, 'Essentiel');
+    assert.equal(fr.texts_essentiel, 'Synthèse');
     assert.equal(fr.texts_tanakh, 'Tanakh');
-    assert.ok(cat.includes('>חיוני<') && cat.includes('>תיקון<') && cat.includes('>תנ״ך<'), 'textes hébreux des cartes');
+    assert.ok(cat.includes('>סיכום<') && cat.includes('>תיקון<') && cat.includes('>תנ״ך<'), 'textes hébreux des cartes');
 });
 
 test('le rouleau : écran, scripts, registre, précache et textes', () => {
