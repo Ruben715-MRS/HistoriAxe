@@ -267,9 +267,11 @@ test('le double-tap est neutralisé sans interdire le pincement', () => {
     const bloc = /a, area, button[^{]*\{([^}]*)\}/.exec(css);
     assert.ok(bloc, 'règle touch-action introuvable');
     assert.match(bloc[1], /touch-action:\s*manipulation/);
-    // « none » interdirait aussi le pincement : ce serait rendre le zoom d'une
-    // main pour le reprendre de l'autre.
-    assert.doesNotMatch(css, /touch-action:\s*none/);
+    // « none » interdit le zoom du navigateur : partout ailleurs que dans le canevas
+    // des arbres (généalogie, chaîne de transmission), où le pincement sert à
+    // zoomer l'arbre lui-même, la page reste zoomable. Les boutons − / + restent là.
+    const regles = css.match(/[^{}]*\{[^}]*touch-action:\s*none[^}]*\}/g) || [];
+    regles.forEach(r => assert.match(r.split('{')[0], /^\s*\.gen-screen \.gen-view\s*$/, `touch-action: none hors du canevas : ${r}`));
 });
 
 // --- packs de langue -----------------------------------------------------------
