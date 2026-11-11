@@ -743,7 +743,8 @@
     "ids_copy": "Copier",
     "ids_copied": "Identifiant copié.",
     "tags_title_public": "Qualificatifs",
-    "ids_join": "Rejoindre l'équipe"
+    "ids_join": "Rejoindre",
+    "ids_join_aria": "Rejoindre l'équipe"
   },
   "public_profile": {
     "xp_week": "{xp} XP cette semaine",

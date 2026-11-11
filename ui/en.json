@@ -714,7 +714,8 @@
     "ids_copy": "Copy",
     "ids_copied": "Identifier copied.",
     "tags_title_public": "Qualifiers",
-    "ids_join": "Join team"
+    "ids_join": "Join",
+    "ids_join_aria": "Join team"
   },
   "public_profile": {
     "xp_week": "{xp} XP this week",
