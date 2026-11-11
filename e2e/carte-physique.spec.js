@@ -82,3 +82,16 @@ test('le jeu : dix manches, la distance à la forme donne les points, rien n\'es
     await page.locator('#tool-physical-mode-explore').click();
     await expect(page.locator('#tool-physical-explore')).toBeVisible();
 });
+
+test('depuis la Salle de jeux : l\'écran s\'ouvre directement sur le jeu, et « Retour » ramène à la Salle de jeux', async ({ page }) => {
+    await page.evaluate(() => { showScreen('screen-categories'); showScreen('screen-arcade'); });
+    await page.locator('#screen-arcade .arcade-card', { hasText: 'Relief : où est' }).click();
+    await expect(page.locator('#screen-tool-physical')).toBeVisible();
+    await expect(page.locator('#tool-physical-prompt')).toContainText('Où se trouve', { timeout: 30_000 });
+    await expect(page.locator('#tool-physical-explore')).toBeHidden();
+    await page.locator('#screen-tool-physical .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-arcade');
+    // Ouvert depuis l'Atelier ensuite, il revient en exploration.
+    await page.evaluate(() => openTool('physical', 'screen-tools'));
+    await expect(page.locator('#tool-physical-explore')).toBeVisible();
+});

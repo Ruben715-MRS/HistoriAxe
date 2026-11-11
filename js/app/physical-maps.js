@@ -21,6 +21,7 @@ let physDataPromise = null;
 let physMap = null;
 let physMapReady = false;
 let physMode = 'explore';
+let physWantPlay = false;   // ouvert depuis la Salle de jeux : directement en partie
 let physKinds = new Set(PhysicalMapsCore.KINDS.map(k => k.id));
 let physSelectedId = null;
 let physBordersOn = false;
@@ -48,11 +49,18 @@ function physTheme() {
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 }
 
+// L'entrée de la Salle de jeux (« Jeux géographiques ») : le même écran, ouvert sur le jeu ; « Retour » ramène à la Salle de jeux.
+function openPhysicalGame(from) {
+    physWantPlay = true;
+    openTool('physical', from);
+}
+
 function toolPhysicalInit() {
     const status = physEl('tool-physical-status');
     status.textContent = t('tools.physical_loading');
-    // On rouvre toujours en exploration, sans partie ni sélection restées de la visite précédente.
-    physMode = 'explore';
+    // On rouvre toujours en exploration (sauf depuis la Salle de jeux), sans partie ni sélection restées de la visite précédente.
+    physMode = physWantPlay ? 'play' : 'explore';
+    physWantPlay = false;
     physGame = null;
     physSelectedId = null;
     physClearGuess();
@@ -64,7 +72,7 @@ function toolPhysicalInit() {
         if (!ok) { status.textContent = t('tools.physical_error'); return; }
         status.textContent = '';
         physRenderSelect();
-        physShowHint();
+        if (physMode === 'play') toolPhysicalStart(); else physShowHint();
         return typeof atlasLoadLibrary === 'function' ? atlasLoadLibrary() : false;
     }).then(ok => {
         if (ok === undefined) return;

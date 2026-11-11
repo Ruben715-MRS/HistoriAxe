@@ -3002,6 +3002,8 @@
     "physical_map_label": "Carte physique du monde",
     "physical_fiche_label": "Fiche de l'élément",
     "physical_credit": "Relief et tracés : Natural Earth (domaine public), simplifiés. Les canaux et quelques détroits sont dessinés à la main, donc approximatifs. Les frontières viennent de la carte des pays.",
+    "physical_game_title": "Relief : où est… ?",
+    "physical_game_desc": "Fleuves, mers, détroits, canaux, lacs, déserts et montagnes : on vous donne un nom, vous le placez sur le relief.",
     "physical_hand": "Tracé à la main : approximatif.",
     "physical_doubt": "Définition discutable : certaines nomenclatures parlent de mer, d'autres de lac.",
     "physical_validate": "Valider",
