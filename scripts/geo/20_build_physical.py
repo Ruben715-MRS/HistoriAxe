@@ -320,6 +320,97 @@ VOLCANOES = [
     ('Erta Ale', 'Erta Ale', 3, [40.67, 13.6]),
     ('Sakurajima', 'Sakurajima', 3, [130.657, 31.585]),
 ]
+ISLANDS = [  # classes Island et Island group de ne_10m_geography_regions_polys (un archipel est une zone qui enveloppe ses îles)
+    (['GREENLAND'], 'Groenland', 1, 'île'),
+    (['MADAGASCAR'], 'Madagascar', 1, 'île'),
+    (['ICELAND'], 'Islande', 1, 'île'),
+    (['NEW GUINEA'], 'Nouvelle-Guinée', 2, 'île'),
+    (['BORNEO'], 'Bornéo', 2, 'île'),
+    (['SUMATRA'], 'Sumatra', 2, 'île'),
+    (['GREAT BRITAIN'], 'Grande-Bretagne', 1, 'île'),
+    (['IRELAND'], 'Irlande', 1, 'île'),
+    (['HONSHÜ'], 'Honshū', 2, 'île'),
+    (['HOKKAIDÖ'], 'Hokkaidō', 3, 'île'),
+    (['SOUTH ISLAND'], 'île du Sud (Nouvelle-Zélande)', 2, 'île'),
+    (['NORTH ISLAND'], 'île du Nord (Nouvelle-Zélande)', 2, 'île'),
+    (['TASMANIA'], 'Tasmanie', 2, 'île'),
+    (['SRI LANKA'], 'Sri Lanka', 2, 'île'),
+    (['BAFFIN ISLAND'], 'île de Baffin', 2, 'île'),
+    (['ELLESMERE  ISLAND'], "île d'Ellesmere", 3, 'île'),
+    (['SULAWESI'], 'Célèbes (Sulawesi)', 3, 'île'),
+    (['ISLAND OF NEWFOUNDLAND'], 'Terre-Neuve', 2, 'île'),
+    (['JAVA'], 'Java', 2, 'île'),
+    (['SAKHALIN'], 'Sakhaline', 3, 'île'),
+    (['LUZON'], 'Luçon', 3, 'île'),
+    (['TIERRA DEL FUEGO'], 'Terre de Feu', 2, 'île'),
+    (['Sicilia'], 'Sicile', 1, 'île'),
+    (['Sardegna'], 'Sardaigne', 1, 'île'),
+    (['Corse'], 'Corse', 1, 'île'),
+    (['Crete'], 'Crète', 1, 'île'),
+    (['Cyprus'], 'Chypre', 2, 'île'),
+    (['Mallorca'], 'Majorque', 3, 'île'),
+    (['CUBA'], 'Cuba', 1, 'île'),
+    (['HISPANIOLA'], 'Hispaniola', 2, 'île'),
+    (['Jamaica'], 'Jamaïque', 3, 'île'),
+    (['Puerto Rico'], 'Porto Rico', 3, 'île'),
+    (['TAIWAN'], 'Taïwan', 2, 'île'),
+    (['HAINAN'], 'Hainan', 3, 'île'),
+    (['Spitsbergen'], 'Spitzberg', 3, 'île'),
+    (['Reunion'], 'La Réunion', 2, 'île'),
+    (['Mauritius'], 'île Maurice', 3, 'île'),
+    (['HAWAIIAN ISLANDS'], "archipel d'Hawaï", 1, 'archipel'),
+    (['ISLAS CANARIAS'], 'îles Canaries', 1, 'archipel'),
+    (['Balearic Islands'], 'îles Baléares', 2, 'archipel'),
+    (['ARCHIPIÉLAGO DE COLÓN'], 'îles Galápagos', 1, 'archipel'),
+    (['GREATER ANTILLES'], 'Grandes Antilles', 2, 'archipel'),
+    (['LESSER ANTILLES'], 'Petites Antilles', 2, 'archipel'),
+    (['BAHAMA ISLANDS'], 'îles Bahamas', 3, 'archipel'),
+    (['Maldive Islands'], 'Maldives', 2, 'archipel'),
+    (['SEYCHELLES'], 'Seychelles', 3, 'archipel'),
+    (['Føroyar'], 'îles Féroé', 3, 'archipel'),
+    (['FIJI'], 'Fidji', 3, 'archipel'),
+    (['PHILIPPINES'], 'Philippines', 2, 'archipel'),
+    (['JAPAN'], 'archipel du Japon', 2, 'archipel'),
+    (['Cyclades'], 'Cyclades', 2, 'archipel'),
+]
+PENINSULAS = [  # classe Pen/cape (et la péninsule Ibérique, classée plateau)
+    (['PENÍNSULA IBÉRICA'], 'péninsule Ibérique', 1, 'péninsule'),
+    (['SCANDINAVIA'], 'Scandinavie', 1, 'péninsule'),
+    (['BALKAN PEN.'], 'péninsule des Balkans', 1, 'péninsule'),
+    (['ARABIAN PENINSULA'], "péninsule d'Arabie", 1, 'péninsule'),
+    (['INDOCHINA PENINSULA'], 'péninsule indochinoise', 2, 'péninsule'),
+    (['INDIA'], 'sous-continent indien', 2, 'sous-continent'),
+    (['SOMALI PENINSULA'], "Corne de l'Afrique", 2, 'péninsule'),
+    (['KAMCHATKA PENINSULA'], 'Kamtchatka', 2, 'péninsule'),
+    (['PEN. DE YUCATÁN'], 'péninsule du Yucatán', 2, 'péninsule'),
+    (['FLORIDA'], 'Floride', 2, 'péninsule'),
+    (['KOREA'], 'péninsule de Corée', 2, 'péninsule'),
+    (['CRIMEA'], 'Crimée', 2, 'péninsule'),
+    (['BAJA CALIFORNIA'], 'Basse-Californie', 3, 'péninsule'),
+    (['MALAY PENINSULA'], 'péninsule Malaise', 3, 'péninsule'),
+    (['KOLA PENINSULA'], 'péninsule de Kola', 3, 'péninsule'),
+    (['YAMAL PENINSULA'], 'Yamal', 3, 'péninsule'),
+]
+# Les cols : (clé, nom, niveau, [lon, lat]). Des points ; tolérance de toucher de 25 km.
+PASSES = [
+    ('Grand-Saint-Bernard', 'col du Grand-Saint-Bernard', 1, [7.171, 45.869]),
+    ('Petit-Saint-Bernard', 'col du Petit-Saint-Bernard', 3, [6.884, 45.679]),
+    ('Mont-Cenis', 'col du Mont-Cenis', 3, [6.902, 45.247]),
+    ('Montgenevre', 'col du Montgenèvre', 3, [6.722, 44.934]),
+    ('Simplon', 'col du Simplon', 2, [8.033, 46.251]),
+    ('Saint-Gothard', 'col du Saint-Gothard', 2, [8.561, 46.559]),
+    ('Brenner', 'col du Brenner', 2, [11.507, 47.004]),
+    ('Roncevaux', 'col de Roncevaux', 1, [-1.319, 42.998]),
+    ('Somport', 'col du Somport', 3, [-0.53, 42.79]),
+    ('Tourmalet', 'col du Tourmalet', 2, [0.145, 42.909]),
+    ('Galibier', 'col du Galibier', 2, [6.408, 45.064]),
+    ('Khyber', 'passe de Khyber', 1, [71.1, 34.1]),
+    ('Khunjerab', 'col du Khunjerab', 3, [75.42, 36.85]),
+    ('Nathu La', 'Nathu La', 3, [88.831, 27.386]),
+    ('Libertadores', 'passage des Libertadores (Cristo Redentor)', 2, [-70.093, -32.824]),
+    ('Cumberland Gap', 'Cumberland Gap', 2, [-83.67, 36.6]),
+    ('South Pass', 'South Pass', 3, [-108.883, 42.367]),
+]
 # Les grandes forêts : des polygones grossiers dessinés à la main, [lon, lat] ; Natural Earth n'a pas de couverture forestière vectorielle.
 FORESTS = [
     ('forêt amazonienne', 1, 'forêt tropicale humide', [[-78.0, 0.5], [-76.0, 2.5], [-72.0, 2.0], [-67.0, 3.5], [-64.0, 4.0], [-60.0, 5.0], [-57.0, 4.5], [-54.0, 3.8], [-51.5, 4.2], [-50.0, 1.5], [-48.5, -1.0], [-46.0, -2.5], [-44.0, -3.0], [-46.5, -5.5], [-49.0, -7.5], [-50.0, -9.5], [-54.0, -11.5], [-58.0, -12.5], [-61.0, -13.5], [-64.0, -12.5], [-66.5, -14.0], [-69.0, -13.0], [-73.0, -11.0], [-75.0, -8.5], [-77.0, -6.0], [-78.0, -3.5], [-78.5, -1.0]]),
@@ -327,11 +418,17 @@ FORESTS = [
     ('taïga eurasiatique', 1, 'forêt boréale (conifères)', [[10.0, 64.0], [20.0, 68.0], [30.0, 68.5], [40.0, 67.0], [50.0, 67.0], [60.0, 67.5], [70.0, 67.0], [80.0, 69.0], [90.0, 70.0], [100.0, 70.5], [110.0, 70.0], [125.0, 71.0], [140.0, 70.0], [150.0, 68.0], [160.0, 65.0], [160.0, 59.0], [150.0, 59.0], [140.0, 57.0], [135.0, 54.0], [132.0, 47.0], [128.0, 50.0], [120.0, 53.0], [110.0, 52.0], [100.0, 52.0], [90.0, 53.0], [80.0, 55.0], [70.0, 56.0], [60.0, 56.0], [50.0, 56.0], [40.0, 57.0], [32.0, 58.0], [26.0, 59.0], [20.0, 59.5], [16.0, 58.0], [12.0, 59.5], [8.0, 62.0]]),
     ('forêt boréale d\'Amérique du Nord', 1, 'forêt boréale (conifères)', [[-160.0, 68.0], [-150.0, 68.0], [-135.0, 69.0], [-125.0, 68.0], [-115.0, 66.0], [-105.0, 62.0], [-100.0, 60.0], [-94.0, 58.5], [-88.0, 56.0], [-80.0, 55.0], [-76.0, 57.0], [-70.0, 58.0], [-64.0, 58.5], [-60.0, 55.0], [-56.0, 52.0], [-58.0, 50.0], [-65.0, 49.0], [-70.0, 47.0], [-75.0, 46.0], [-80.0, 47.0], [-88.0, 48.0], [-95.0, 50.0], [-102.0, 52.0], [-110.0, 54.0], [-118.0, 55.0], [-125.0, 55.0], [-130.0, 56.0], [-135.0, 58.0], [-140.0, 60.0], [-148.0, 61.0], [-155.0, 60.0], [-160.0, 62.0], [-165.0, 64.0]]),
     ('forêt de Bornéo', 2, 'forêt tropicale humide', [[109.5, 1.5], [111.0, 2.5], [114.0, 3.5], [116.5, 4.5], [117.5, 2.0], [117.0, 0.0], [116.5, -1.5], [114.0, -3.0], [111.0, -2.5], [110.0, -1.0], [109.0, 0.5]]),
+    ('forêt de Nouvelle-Guinée', 2, 'forêt tropicale humide', [[133.0, -1.0], [136.0, -2.0], [139.0, -2.5], [142.0, -3.0], [145.5, -4.5], [147.5, -6.0], [148.5, -8.5], [146.5, -8.5], [144.0, -8.0], [141.0, -7.5], [139.0, -8.0], [137.5, -5.0], [135.0, -4.0], [133.5, -3.0]]),
+    ('forêt tempérée du nord-est de l\'Amérique du Nord', 2, 'forêt tempérée de feuillus', [[-93.0, 46.0], [-88.0, 46.0], [-83.0, 46.0], [-77.0, 45.0], [-71.0, 45.0], [-69.0, 44.0], [-70.0, 42.0], [-74.0, 40.0], [-76.0, 37.0], [-78.0, 34.0], [-82.0, 33.0], [-86.0, 33.0], [-90.0, 34.0], [-92.0, 36.0], [-94.0, 38.0], [-96.0, 41.0], [-95.0, 44.0]]),
+    ('forêt pluviale tempérée du Pacifique nord-américain', 2, 'forêt pluviale tempérée', [[-137.0, 58.8], [-134.0, 56.3], [-131.5, 53.8], [-128.5, 51.0], [-126.5, 49.5], [-125.0, 48.3], [-124.2, 46.5], [-124.3, 43.5], [-124.2, 40.5], [-122.8, 40.5], [-122.6, 43.5], [-122.2, 46.5], [-122.0, 48.5], [-123.5, 50.0], [-125.5, 52.0], [-128.0, 54.5], [-130.5, 56.5], [-133.5, 58.8], [-135.5, 60.0]]),
+    ('Forêt-Noire (Schwarzwald)', 2, 'forêt de montagne (sapins et épicéas)', [[8.2, 48.9], [8.7, 48.9], [8.9, 48.3], [8.8, 47.8], [8.3, 47.55], [7.6, 47.6], [7.7, 48.2], [8.0, 48.7]]),
+    ('forêt des Landes', 2, 'forêt cultivée de pins maritimes', [[-1.2, 45.2], [-0.6, 45.1], [-0.1, 44.6], [-0.2, 44.0], [-0.9, 43.8], [-1.4, 44.0], [-1.3, 44.7]]),
+
 ]
 
 # Précision de la simplification (degrés) et de l'arrondi des coordonnées
-EPS = {'river': 0.012, 'canal': 0, 'sea': 0.04, 'lake': 0.01, 'desert': 0.06, 'mountain': 0.05, 'strait': 0.01, 'plateau': 0.06}
-MIN_AREA = {'sea': 0.15, 'lake': 0.0, 'desert': 0.3, 'mountain': 0.25, 'strait': 0.0, 'plateau': 0.3}
+EPS = {'island': 0.01, 'peninsula': 0.05, 'river': 0.012, 'canal': 0, 'sea': 0.04, 'lake': 0.01, 'desert': 0.06, 'mountain': 0.05, 'strait': 0.01, 'plateau': 0.06}
+MIN_AREA = {'island': 0.0, 'peninsula': 0.3, 'sea': 0.15, 'lake': 0.0, 'desert': 0.3, 'mountain': 0.25, 'strait': 0.0, 'plateau': 0.3}
 
 
 def slug(text):
@@ -574,7 +671,7 @@ def build_items(ne_dir):
         feats = [f for n in names for f in lakes.get(n, [])]
         add(None, 'lake', names, fr, tier, sub, build_polygon_geom(feats, EPS['lake'], 0), flags=row[4:])
     regions = by_name(load(ne_dir, 'ne_10m_geography_regions_polys'), 'NAME')
-    for table, kind in ((DESERTS, 'desert'), (MOUNTAINS, 'mountain'), (PLATEAUS, 'plateau')):
+    for table, kind in ((DESERTS, 'desert'), (MOUNTAINS, 'mountain'), (PLATEAUS, 'plateau'), (ISLANDS, 'island'), (PENINSULAS, 'peninsula')):
         for row in table:
             names, fr, tier, sub = row[:4]
             feats = [f for n in names for f in regions.get(n, [])]
@@ -585,6 +682,8 @@ def build_items(ne_dir):
         add(None, 'peak', [key], fr, tier, 'sommet', {'type': 'Point', 'coordinates': lonlat})
     for key, fr, tier, lonlat in VOLCANOES:
         add(None, 'volcano', [key], fr, tier, 'volcan', {'type': 'Point', 'coordinates': lonlat})
+    for key, fr, tier, lonlat in PASSES:
+        add(None, 'pass', [key], fr, tier, 'col', {'type': 'Point', 'coordinates': lonlat})
     for fr, tier, sub, ring in FORESTS:
         add(None, 'forest', [fr], fr, tier, sub, {'type': 'Polygon', 'coordinates': [ring + [ring[0]]]}, hand=True)
     for key, fr, tier, center, radius in HAND_STRAITS:

@@ -11,7 +11,7 @@ const items = data.items;
 const byName = n => { const it = items.find(i => i.n.startsWith(n)); assert.ok(it, n + ' introuvable'); return it; };
 
 test('les données : identifiants uniques, genres connus, niveaux 1 à 3, cadre et ancre cohérents', () => {
-    assert.ok(items.length >= 250);
+    assert.ok(items.length >= 340);
     assert.equal(new Set(items.map(i => i.id)).size, items.length);
     items.forEach(it => {
         assert.ok(P.kindById(it.k), it.id + ' : genre inconnu');
@@ -21,7 +21,7 @@ test('les données : identifiants uniques, genres connus, niveaux 1 à 3, cadre 
         assert.ok(w <= e && s <= n && w >= -180 && e <= 180 && s >= -90 && n <= 90, it.id + ' : cadre');
         assert.ok(it.c[0] >= w - 0.01 && it.c[0] <= e + 0.01 && it.c[1] >= s - 0.01 && it.c[1] <= n + 0.01, it.id + ' : ancre dans le cadre');
         const polygon = it.g.type.endsWith('Polygon');
-        const expected = ['river', 'canal'].includes(it.k) ? 'line' : ['peak', 'volcano'].includes(it.k) ? 'point' : 'polygon';
+        const expected = ['river', 'canal'].includes(it.k) ? 'line' : ['peak', 'volcano', 'pass'].includes(it.k) ? 'point' : 'polygon';
         assert.equal(polygon ? 'polygon' : it.g.type === 'Point' ? 'point' : 'line', expected, it.id + ' : lignes pour fleuves et canaux, points pour les sommets, surfaces pour le reste');
         // Une surface est étiquetée À L'INTÉRIEUR d'elle-même ; une ligne, sur un de ses sommets ; un sommet, sur lui-même.
         if (polygon) assert.ok(P.contains(it.g, it.c[0], it.c[1]), it.id + ' : ancre hors de la forme');
@@ -30,7 +30,7 @@ test('les données : identifiants uniques, genres connus, niveaux 1 à 3, cadre 
 });
 
 test('il y a de quoi jouer dans chaque genre, et les incontournables y sont', () => {
-    const min = { sea: 40, strait: 15, canal: 4, river: 30, lake: 10, desert: 10, mountain: 15, plateau: 8, peak: 15, forest: 4, volcano: 15 };
+    const min = { sea: 40, strait: 15, canal: 4, river: 30, lake: 10, desert: 10, mountain: 15, plateau: 8, peak: 15, forest: 9, volcano: 15, island: 35, peninsula: 12, pass: 15 };
     Object.keys(min).forEach(k => assert.ok(items.filter(i => i.k === k).length >= min[k], k));
     ['Nil', 'Amazone', 'Danube', 'mer Méditerranée', 'mer Noire', 'mer Caspienne', 'Sahara', 'Himalaya', 'canal de Suez', 'canal de Panama', 'détroit de Gibraltar', 'détroit de Béring', "détroit d'Ormuz", 'Bosphore']
         .forEach(n => byName(n));
@@ -230,6 +230,9 @@ test('les champs essentiels : un fleuve a une longueur et une embouchure, un can
         if (it.k === 'peak') { assert.match(f.ele, /[\d  ]+ m/, it.id); assert.ok(f.rng && f.cty, it.id); }
         if (it.k === 'plateau') assert.ok(f.alt && f.cty, it.id);
         if (it.k === 'volcano') assert.ok(f.type && f.cty && f.last, it.id);
+        if (it.k === 'pass') { assert.match(f.ele, /[\d  ]+ m/, it.id); assert.ok(f.rng && f.link && f.cty, it.id); }
+        if (it.k === 'island') assert.ok(f.cty, it.id);
+        if (it.k === 'peninsula') assert.ok(f.cty, it.id);
         if (it.k === 'forest') assert.ok(f.type && f.cty, it.id);
     });
 });
@@ -358,4 +361,59 @@ test('les volcans : des points, pas de doublon avec les sommets, et les éruptio
     assert.match(F('Pinatubo').last, /1991/);
     assert.equal(P.judge(volcans.find(v => v.n === 'Vésuve'), 14.43, 40.82).verdict, 'exact');
     assert.equal(P.judge(volcans.find(v => v.n === 'Etna'), 12.5, 41.9).verdict, 'far', 'Rome n\'est pas l\'Etna');
+});
+
+// --- Îles, péninsules, cols, forêts de plus -------------------------------------------------------------------------------
+test('îles et archipels : dedans = 0 km ; un petit îlot se touche à 20 km près', () => {
+    assert.equal(P.judge(byName('Madagascar'), 46.8, -19.0).verdict, 'exact');
+    assert.equal(P.judge(byName('Corse'), 9.1, 42.1).verdict, 'exact');
+    assert.equal(P.judge(byName('Corse'), 9.0, 42.4).verdict, 'exact');
+    assert.equal(P.judge(byName('Sicile'), 14.0, 37.6).verdict, 'exact');
+    assert.equal(P.judge(byName('Sicile'), 2.0, 48.0).verdict, 'far');
+    assert.equal(P.judge(byName('archipel du Japon'), 138, 36).verdict, 'exact');
+    // Au toucher, l'île passe avant l'archipel qui l'enveloppe.
+    assert.equal(P.hitOrder([byName('Grandes Antilles'), byName('Cuba')])[0].n, 'Cuba');
+    assert.equal(P.hitOrder([byName('archipel du Japon'), byName('Honshū')])[0].n, 'Honshū');
+    // Le sous-type distingue île et archipel.
+    assert.equal(byName('Cuba').s, 'île');
+    assert.equal(byName('Maldives').s, 'archipel');
+});
+
+test('péninsules : dedans = 0 km', () => {
+    assert.equal(P.judge(byName('péninsule Ibérique'), -4, 40).verdict, 'exact');
+    assert.equal(P.judge(byName('Scandinavie'), 15, 62).verdict, 'exact');
+    assert.equal(P.judge(byName("péninsule d'Arabie"), 45, 24).verdict, 'exact');
+    assert.equal(P.judge(byName('péninsule de Corée'), 127.5, 37.5).verdict, 'exact');
+    assert.equal(P.judge(byName('Kamtchatka'), 160, 56).verdict, 'exact');
+});
+
+test('cols : des points, à 25 km près ; les fiches donnent altitude et liaison', () => {
+    const cols = items.filter(i => i.k === 'pass');
+    assert.ok(cols.length >= 15 && cols.every(c => c.g.type === 'Point' && c.s === 'col'));
+    const gsb = byName('col du Grand-Saint-Bernard');
+    assert.equal(P.judge(gsb, 7.2, 45.9).verdict, 'exact');
+    assert.equal(P.judge(gsb, 2.35, 48.85).verdict, 'far');
+    assert.match(factsDoc.facts[gsb.id].ele, /2 473 m/);
+    assert.match(factsDoc.facts[byName('col du Tourmalet').id].ele, /2 115 m/);
+    assert.match(factsDoc.facts[byName('col du Galibier').id].ele, /2 642 m/);
+    assert.match(factsDoc.facts[byName('col du Brenner').id].ele, /1 370 m/);
+    // Les cols sont dans leur massif : le Tourmalet dans les Pyrénées, le Brenner dans les Alpes (cadre approximatif).
+    const t = byName('col du Tourmalet'); assert.ok(t.c[0] > -2 && t.c[0] < 3 && t.c[1] > 42 && t.c[1] < 43.5);
+});
+
+test('forêts de plus : les repères tombent dedans', () => {
+    assert.equal(P.judge(byName('forêt de Nouvelle-Guinée'), 141, -5).verdict, 'exact');
+    assert.equal(P.judge(byName('Forêt-Noire (Schwarzwald)'), 8.2, 48.0).verdict, 'exact');
+    assert.equal(P.judge(byName('forêt des Landes'), -0.8, 44.3).verdict, 'exact');
+    assert.equal(P.judge(byName('forêt pluviale tempérée du Pacifique nord-américain'), -124, 47.0).verdict, 'exact');
+    assert.equal(items.filter(i => i.k === 'forest').length >= 9, true);
+});
+
+test('chaque genre a son icône, sa couleur et un nom pluriel, tous différents', () => {
+    const ids = P.KINDS.map(k => k.id);
+    assert.equal(new Set(ids).size, ids.length);
+    assert.equal(new Set(P.KINDS.map(k => k.icon)).size, P.KINDS.length, 'icônes distinctes');
+    assert.equal(new Set(P.KINDS.map(k => k.color)).size, P.KINDS.length, 'couleurs distinctes');
+    P.KINDS.forEach(k => assert.ok(k.plural && k.singular && /^#[0-9a-f]{6}$/i.test(k.color) && k.scale > 0, k.id));
+    assert.equal(P.KINDS.length, 14);
 });
