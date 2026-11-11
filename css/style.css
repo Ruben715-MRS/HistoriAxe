@@ -16292,6 +16292,8 @@ body[data-view-profile="religieux"] .league-btn {
 .tanakh-comm.tanakh-comm-fr { font-family: system-ui, sans-serif; font-size: 15px; line-height: 1.6; text-align: start; }
 .tanakh-comm-tag { display: inline-block; padding: 0 6px; border-radius: 6px; font-size: 0.8em; font-weight: 700; color: #fff; background: var(--comm-color, var(--muted-text)); }
 .dict-toggle[hidden] { display: none; }
+.tanakh-verse-repeat { opacity: 0.75; }
+.tanakh-targum { margin: 0 0 6px; padding-inline-start: 10px; border-inline-start: 3px solid #b8860b; font-family: var(--torah-font); font-size: 20px; line-height: 1.8; color: var(--muted-text); }
 .tanakh-comm-badge { margin-inline-start: 8px; padding: 0 8px; min-height: 24px; border: 1px solid var(--border-soft, #c9ced8); border-radius: 12px; background: transparent; color: var(--muted-text); font: 700 12px system-ui, sans-serif; cursor: pointer; vertical-align: middle; }
 .tanakh-comm-badge[aria-expanded="true"] { background: var(--muted-text); color: #fff; }
 .tanakh-comm-panel { margin: 8px 0; }

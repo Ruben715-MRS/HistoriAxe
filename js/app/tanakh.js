@@ -6,6 +6,9 @@
 // tradition : Torah, Nevi'im, Ketouvim. Le rouleau (Tikkoun) a sa propre section.
 // Les livres en plusieurs parties (Samuel, Rois, les douze petits prophètes…) gardent leurs chapitres numérotés par partie.
 // Ketiv et qere : même convention que le rouleau (js/torahCore.js). Tout ce qui vient du texte passe par textContent.
+// Chné Mikra (Torah seulement) : case « Chné Mikra », chaque verset hébreu deux fois puis son Targoum Onkelos en araméen (data/tanakh/onkelos-<livre>.json,
+// produit par scripts/build_onkelos.js, chargé à la première coche). L'hébreu s'affiche alors même en mode « Français » ; la répétition est masquée aux
+// lecteurs d'écran. « Sans voyelles » s'applique aussi à l'araméen.
 // Commentateurs : le panneau repliable « Commentateurs » liste les exégètes du registre TANAKH_COMMENTATORS, une case chacun ;
 // plusieurs peuvent être cochés ensemble, chacun sous le verset. Aujourd'hui : Rachi, Ibn Ezra, Ramban et Sforno (Torah seulement), par ordre chronologique.
 // Pour ajouter un exégète : une entrée du registre, ses fichiers data/tanakh/<préfixe><livre>.json (même format que Rachi :
@@ -30,8 +33,9 @@ let tanakhIndex = null;   // data/tanakh/index.json
 const tanakhLoaded = {};  // id -> livre chargé
 const tanakhCommLoaded = {};   // commentateur -> livre -> { he, fr } : commentaire chargé (fr : null sans traduction)
 const tanakhCommPending = {};  // « commentateur/livre » -> promesse en cours, pour ne charger qu'une fois
+const tanakhOnkelosLoaded = {};  // livre -> onkelos-<livre>.json (le Targoum)
 const tanakhCounts = {};   // livre -> counts-<livre>.json : { order, chapters[c][v] = masque } (quels exégètes commentent le verset)
-let tanakhState = { book: null, chapter: 0, vowels: 'full', show: 'both', comm: {}, open: {} };  // chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés ; open : { 'chapitre:verset': true } dépliés par la pastille
+let tanakhState = { book: null, chapter: 0, vowels: 'full', show: 'both', comm: {}, open: {}, chne: false };  // chne : mode Chné Mikra  // chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés ; open : { 'chapitre:verset': true } dépliés par la pastille
 // show : 'both' (hébreu et français), 'he' (hébreu seul), 'fr' (français seul)
 
 function toolTanakhInit() {
@@ -55,11 +59,12 @@ function tanakhOpen(id) {
     const msg = toolEl('tool-tanakh-msg');
     const show = (book) => {
         tanakhLoaded[id] = book;
-        tanakhState = { book: id, chapter: 0, vowels: tanakhState.vowels, show: tanakhState.show, comm: tanakhState.comm, open: {} };
+        tanakhState = { book: id, chapter: 0, vowels: tanakhState.vowels, show: tanakhState.show, comm: tanakhState.comm, open: {}, chne: tanakhState.chne };
         msg.textContent = '';
         tanakhRender();
         tanakhLoadComments(id);
         tanakhLoadCounts(id);
+        tanakhLoadOnkelos(id);
     };
     if (tanakhLoaded[id]) { show(tanakhLoaded[id]); return; }
     msg.textContent = t('tools.torah_loading');
@@ -76,6 +81,44 @@ function tanakhPickBook(entry) {
 
 function tanakhCurrent() {
     return tanakhLoaded[tanakhState.book];
+}
+
+// Le livre ouvert a-t-il son Targoum Onkelos (les cinq livres de la Torah) ?
+function tanakhHasOnkelos() {
+    const entry = tanakhState.book && tanakhIndex ? tanakhIndex.books.find(b => b.id === tanakhState.book) : null;
+    return !!entry && !!entry.onkelos;
+}
+
+// Le mode Chné Mikra est-il en marche ici ? Coché, et le livre a son Targoum.
+function tanakhChneOn() {
+    return tanakhState.chne && tanakhHasOnkelos();
+}
+
+// Charge le Targoum du livre (une fois) quand le mode est coché ; puis réaffiche si on est toujours sur ce livre.
+function tanakhLoadOnkelos(id) {
+    if (!tanakhChneOn() || tanakhOnkelosLoaded[id] || tanakhState.book !== id) return;
+    const msg = toolEl('tool-tanakh-msg');
+    msg.textContent = t('tools.torah_loading');
+    fetch('data/tanakh/onkelos-' + id + '.json')
+        .then(res => { if (!res.ok) throw new Error('onkelos HTTP ' + res.status); return res.json(); })
+        .then(data => {
+            tanakhOnkelosLoaded[id] = data;
+            msg.textContent = '';
+            if (tanakhState.book === id) tanakhRender();
+        })
+        .catch(() => { msg.textContent = t('tools.tanakh_onkelos_error'); });
+}
+
+function tanakhToggleChne(checked) {
+    tanakhState.chne = checked;
+    tanakhRender();
+    if (checked) tanakhLoadOnkelos(tanakhState.book);
+}
+
+// La case « Chné Mikra » : visible seulement pour un livre qui a son Targoum.
+function tanakhRenderChneToggle() {
+    toolEl('tool-tanakh-chne-label').hidden = !tanakhHasOnkelos();
+    toolEl('tool-tanakh-chne').checked = tanakhState.chne;
 }
 
 // Ce commentateur couvre-t-il le livre ? Le livre est dans l'un de ses groupes et l'index déclare son fichier.
@@ -184,9 +227,10 @@ function tanakhRender() {
     tanakhRenderVowels();
     tanakhRenderShow();
     tanakhRenderCommPanel();
+    tanakhRenderChneToggle();
     tanakhRenderText(book);
     const source = t('tools.tanakh_source', { edition: book.edition });
-    toolEl('tool-tanakh-source').textContent = [source].concat(tanakhCommActive().map(c => t(c.source))).join(' ');
+    toolEl('tool-tanakh-source').textContent = [source].concat(tanakhChneOn() ? [t('tools.tanakh_onkelos_source')] : [], tanakhCommActive().map(c => t(c.source))).join(' ');
 }
 
 // Les 24 livres dans une liste déroulante, groupés par tradition (Torah, Nevi'im, Ketouvim). Un livre non généré est désactivé.
@@ -320,7 +364,9 @@ function tanakhRenderText(book) {
     const verses = book.chapters[tanakhState.chapter];
     if (!verses) return;
     const frChapter = book.french ? book.french[tanakhState.chapter] : null;
-    const showHe = tanakhState.show !== 'fr' || !frChapter;
+    const chne = tanakhChneOn();
+    const targum = chne ? tanakhOnkelosLoaded[tanakhState.book] : null;   // chargé : sinon le mode attend
+    const showHe = tanakhState.show !== 'fr' || !frChapter || chne;
     const showFr = tanakhState.show !== 'he' && !!frChapter;
     verses.forEach((verse, i) => {
         const block = document.createElement('div');
@@ -342,6 +388,23 @@ function tanakhRenderText(book) {
             p.appendChild(document.createTextNode(' ' + text));
             block.appendChild(p);
             lead.push(p);
+            if (targum) {
+                // Chné Mikra : le verset une seconde fois (sans numéro, masqué aux lecteurs d'écran), puis le Targoum.
+                const again = document.createElement('p');
+                again.className = 'tanakh-verse tanakh-verse-repeat';
+                again.lang = 'he';
+                again.dir = 'rtl';
+                again.setAttribute('aria-hidden', 'true');
+                again.textContent = text;
+                block.appendChild(again);
+                const tg = document.createElement('p');
+                tg.className = 'tanakh-targum';
+                tg.lang = 'arc';
+                tg.dir = 'rtl';
+                const raw = targum.chapters[tanakhState.chapter][i] || '';
+                tg.textContent = tanakhState.vowels === 'full' ? raw : TorahCore.stripMarks(raw, 'consonants');
+                block.appendChild(tg);
+            }
         }
         if (showFr) {
             const f = document.createElement('p');

@@ -220,3 +220,24 @@ test('pastilles de commentateurs : chaque masque de counts-<livre>.json reflète
     assert.match(src, /tanakhBadge/);
     for (const k of ['tanakh_comm_count', 'tanakh_comm_count_one']) assert.ok(k in ui, k);
 });
+
+test('Chné Mikra : le Targoum Onkelos est aligné verset par verset sur le texte, en domaine public, sans balise', () => {
+    const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh/index.json'), 'utf8'));
+    for (const b of idx.books) {
+        const file = path.join(root, 'data/tanakh', 'onkelos-' + b.id + '.json');
+        if (b.group !== 'torah') { assert.ok(!fs.existsSync(file) && !b.onkelos, b.id + ' : pas de Targoum Onkelos hors de la Torah'); continue; }
+        assert.equal(b.onkelos, true, b.id + ' : index');
+        const base = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', b.id + '.json'), 'utf8'));
+        const r = JSON.parse(fs.readFileSync(file, 'utf8'));
+        assert.equal(r.license, 'Public Domain', b.id);
+        assert.equal(r.chapters.length, base.chapters.length, b.id);
+        r.chapters.forEach((c, i) => {
+            assert.equal(c.length, base.chapters[i].length, b.id + ' ch ' + (i + 1));
+            c.forEach((s, v) => assert.ok(typeof s === 'string' && s.trim() && !/[<>]/.test(s), `${b.id} ${i + 1}:${v + 1} : vide ou balisé`));
+        });
+    }
+    const src = read('js/app/tanakh.js');
+    assert.match(src, /tanakh-verse-repeat/);
+    assert.ok(html.includes('id="tool-tanakh-chne"') && html.includes('id="tool-tanakh-chne-label" hidden'));
+    for (const k of ['tanakh_chne', 'tanakh_chne_help', 'tanakh_onkelos_error', 'tanakh_onkelos_source']) assert.ok(k in ui, k);
+});

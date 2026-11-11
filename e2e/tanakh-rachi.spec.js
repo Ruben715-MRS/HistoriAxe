@@ -104,3 +104,28 @@ test('la pastille d\'un verset donne le nombre d\'exégètes et déplie tous leu
     await page.locator('#tool-tanakh-book').selectOption('isaie');
     await expect(page.locator('.tanakh-comm-badge')).toHaveCount(0);
 });
+
+test('Chné Mikra : chaque verset deux fois puis son Targoum en araméen, seulement pour la Torah', async ({ page }) => {
+    const chne = page.locator('#tool-tanakh-chne');
+    await expect(page.locator('#tool-tanakh-chne-label')).toBeVisible();
+    await expect(page.locator('.tanakh-targum')).toHaveCount(0);
+    await chne.check();
+    await expect(page.locator('.tanakh-targum').first()).toBeVisible();
+    await expect(page.locator('.tanakh-targum').first()).toHaveAttribute('lang', 'arc');
+    await expect(page.locator('.tanakh-targum').first()).toContainText('בְּקַדְמִין');   // Genèse 1:1
+    const n = await page.locator('.tanakh-block').count();
+    await expect(page.locator('.tanakh-targum')).toHaveCount(n);
+    await expect(page.locator('.tanakh-verse-repeat')).toHaveCount(n);
+    await expect(page.locator('.tanakh-verse-repeat').first()).toHaveAttribute('aria-hidden', 'true');
+    // Même en mode « Français », l'hébreu reste (le mode en a besoin) ; « Sans voyelles » retire aussi celles de l'araméen.
+    await page.locator('#tool-tanakh-show button', { hasText: /^Français$/ }).click();
+    await expect(page.locator('.tanakh-verse-repeat').first()).toBeVisible();
+    await page.locator('#tool-tanakh-vowels button', { hasText: 'Sans voyelles' }).click();
+    expect(await page.locator('.tanakh-targum').first().textContent()).not.toMatch(/[֑-ׇ]/);
+    await chne.uncheck();
+    await expect(page.locator('.tanakh-targum')).toHaveCount(0);
+    await chne.check();
+    await page.locator('#tool-tanakh-book').selectOption('isaie');
+    await expect(page.locator('#tool-tanakh-chne-label')).toBeHidden();
+    await expect(page.locator('.tanakh-targum')).toHaveCount(0);
+});

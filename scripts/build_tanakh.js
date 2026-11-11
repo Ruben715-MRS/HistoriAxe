@@ -153,6 +153,7 @@ async function build() {
         ...(b.group === 'torah' ? {
             rashi: fs.existsSync(path.join(OUT_DIR, `rashi-${b.id}.json`)),
             rashiFr: isRashiFrComplete(b.id),
+            onkelos: fs.existsSync(path.join(OUT_DIR, `onkelos-${b.id}.json`)),   // le Targoum, pour le mode « Chné Mikra » (build_onkelos.js)
             ...Object.fromEntries(['ramban', 'ibnezra', 'sforno'].map((c) => [c, fs.existsSync(path.join(OUT_DIR, `${c}-${b.id}.json`))])),
         } : {}),
     }));
