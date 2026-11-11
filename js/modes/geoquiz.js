@@ -203,7 +203,12 @@ function geoQuizBegin(form, review) {
     status.textContent = t('tools.countries_loading');
     const needsMap = review ? review.some(q => core.MAP_KINDS.includes(q.kind)) : core.kindsOf(form).some(k => core.MAP_KINDS.includes(k));
     const library = needsMap ? atlasLoadLibrary() : Promise.resolve(true);
-    Promise.all([countriesLoad(), library]).then(([ok, libOk]) => {
+    // Le Quiz géographique du jour panache aussi des villes et du relief (voir js/geoDailyMixCore.js) : leurs données se chargent avec lui.
+    // Hors ligne, elles manquent peut-être : les pays comblent alors.
+    const extras = form === 'daily' && !review
+        ? Promise.all([typeof cityGameLoad === 'function' ? cityGameLoad() : false, typeof physLoad === 'function' ? physLoad() : false])
+        : Promise.resolve([false, false]);
+    Promise.all([countriesLoad(), library, extras]).then(([ok, libOk, [citiesOk, physOk]]) => {
         if (!ok) { status.textContent = t('tools.countries_error'); return; }
         // Sans carte (bibliothèque absente ou pas de WebGL), le panaché, la Rafale et la Survie se jouent sans les formes « carte » ;
         // une forme qui n'existe que par la carte s'arrête.
@@ -218,7 +223,14 @@ function geoQuizBegin(form, review) {
             if (form === 'leader' && typeof StateLeadersCore !== 'undefined') opts.leaders = GeoQuizCore.leadersFrom(StateLeadersCore);
             // Le défi du jour : un tirage fixé par la date, le même pour tous.
             if (form === 'daily') opts.rng = DailyEngine.mulberry32(DailyEngine.hashStringToSeed('historiaxe_geoquiz_' + geoQuizDailyDate));
-            questions = core.generateGame(countriesData.facts, form, geoQuizGamePrefs, opts).questions;
+            if (form === 'daily' && typeof GeoDailyMixCore !== 'undefined') {
+                questions = GeoDailyMixCore.generateDaily({
+                    facts: countriesData.facts, kinds: opts.kinds,
+                    cities: citiesOk ? cityGameData : null, physical: physOk ? { items: physData.items, facts: physData.facts } : null
+                }, opts.rng);
+            } else {
+                questions = core.generateGame(countriesData.facts, form, geoQuizGamePrefs, opts).questions;
+            }
         }
         if (!questions.length) { status.textContent = t('geoquiz.none'); return; }
         status.textContent = '';
@@ -291,7 +303,7 @@ function geoQuizRender() {
 function geoQuizRenderCard(q) {
     if (q.kind !== 'mapname') {
         // Espace insécable avant « ? » : le point d'interrogation ne passe pas seul à la ligne.
-        geoQuizEl('geoquiz-ask').textContent = t('geoquiz.ask_' + q.ask).replace(' ?', ' ?');
+        geoQuizEl('geoquiz-ask').textContent = geoQuizAskText(q).replace(' ?', ' ?');
         if (q.kind === 'who') geoQuizWhoShown = 1, geoQuizWhoWrong = 0;
         geoQuizRenderClues(q);
     }
@@ -340,7 +352,18 @@ function geoQuizLabel(ask, value) {
 }
 
 // La question en une ligne, pour la liste des erreurs.
+// L'énoncé d'une question à choix multiple. Les villes et le relief du Quiz géographique du jour portent leur sujet (pays, nom du relief).
+function geoQuizAskText(q) {
+    if (q.kind === 'city') {
+        const country = countriesData.facts.find(f => f.iso2 === q.country);
+        return t('geoquiz.ask_city', { country: country ? country.n : q.country });
+    }
+    if (q.kind === 'relief') return t('geoquiz.ask_relief', { name: q.name, kind: q.reliefKind });
+    return t('geoquiz.ask_' + q.ask);
+}
+
 function geoQuizSummary(q) {
+    if (q.kind === 'city' || q.kind === 'relief') return geoQuizAskText(q);
     if (q.kind === 'map') return t('geoquiz.summary_locate', { name: q.clues[0].value });
     if (q.kind === 'mapname') return t('geoquiz.summary_mapname');
     if (q.kind === 'mystery') return t('geoquiz.summary_mystery');

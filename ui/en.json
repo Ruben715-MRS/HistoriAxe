@@ -2684,6 +2684,8 @@
     "duel_line": "{name}: {score} pts ({correct}/{total})",
     "duel_note": "Duel: nothing is saved, it is a game between friends.",
     "forms_today": "Today",
+    "ask_city": "What is the capital of {country}?",
+    "ask_relief": "{name} ({kind}): which country is it in?",
     "submit_label": "Your nickname for the ranking",
     "submit_prompt": "Send today's score to appear in the ranking.",
     "menu_daily": "Daily challenge: 10 questions, the same for everyone",

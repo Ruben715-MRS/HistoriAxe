@@ -254,7 +254,7 @@
         // Les pays à revoir se cherchent dans toute la zone, quelle que soit la difficulté réglée.
         var pool = form === 'weak' ? zoneCountries(facts, p.zone) : quizPool(facts, p);
         var rules = rulesOf(form);
-        var wanted = rules === 'burst' ? BURST_MAX_QUESTIONS : rules === 'survival' ? SURVIVAL_MAX_QUESTIONS : p.length;
+        var wanted = rules === 'burst' ? BURST_MAX_QUESTIONS : rules === 'survival' ? SURVIVAL_MAX_QUESTIONS : (opts && opts.count) || p.length;
         var count = Math.min(form === 'duel' ? 2 * wanted : wanted, pool.length);
         var leaders = opts && opts.leaders;
         var targets = form === 'weak' ? weakTargets(opts && opts.state, pool, count) : null;

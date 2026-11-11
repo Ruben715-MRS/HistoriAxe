@@ -5931,6 +5931,8 @@
     "duel_line": "{name} : {score} pts ({correct}/{total})",
     "duel_note": "Duel : rien n'est enregistré, c'est une partie entre amis.",
     "forms_today": "Aujourd'hui",
+    "ask_city": "Quelle est la capitale de {country} ?",
+    "ask_relief": "{name} ({kind}) : dans quel pays se trouve-t-il ?",
     "submit_label": "Ton pseudo pour le classement",
     "submit_prompt": "Envoie ton score du jour pour apparaître dans le classement.",
     "menu_daily": "Quiz géographique du jour : 10 questions, les mêmes pour tous",
