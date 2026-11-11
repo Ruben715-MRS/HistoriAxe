@@ -52,8 +52,12 @@ const tanakhCommPending = {};  // « commentateur/livre » -> promesse en cours,
 const tanakhOnkelosLoaded = {};  // livre -> onkelos-<livre>.json (le Targoum)
 const tanakhCounts = {};   // livre -> counts-<livre>.json : { order, chapters[c][v] = masque } (quels exégètes commentent le verset)
 let tanakhAliyot = null;     // data/torah/aliyot.json : { parashot[k] = [7 débuts [c, v], maftir ou null] } (null tant qu'il n'est pas chargé)
+let tanakhHaftarot = null;   // data/torah/haftarot.json : { regular, combined, sabbaths } (null tant qu'il n'est pas chargé)
+let tanakhCalendar = null;   // data/torah/calendar.json : { sabbaths } (le calendrier des parachiot, diaspora)
+let tanakhWeekDate = null;   // la date choisie pour « Paracha et haftara par date » (null : aujourd'hui)
+let tanakhWeekOpen = false;
 let tanakhParashot = null;  // data/torah/parashot.json : { books, parashot[] } (null tant qu'il n'est pas chargé)
-let tanakhState = { book: null, chapter: 0, parasha: 0, aliyah: 0, mode: 'chapter', vowels: 'full', show: 'both', comm: {}, open: {}, chne: false };  // mode : 'chapter' ou 'parasha' ; parasha : rang dans les parachiot du livre ; aliyah : 0 (toute la paracha), 1 à 7, 8 (maftir) ; chne : mode Chné Mikra ; chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés ; open : { 'chapitre:verset': true } dépliés par la pastille
+let tanakhState = { haftara: null, book: null, chapter: 0, parasha: 0, aliyah: 0, mode: 'chapter', vowels: 'full', show: 'both', comm: {}, open: {}, chne: false };  // mode : 'chapter' ou 'parasha' ; parasha : rang dans les parachiot du livre ; aliyah : 0 (toute la paracha), 1 à 7, 8 (maftir) ; chne : mode Chné Mikra ; chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés ; open : { 'chapitre:verset': true } dépliés par la pastille
 // show : 'both' (hébreu et français), 'he' (hébreu seul), 'fr' (français seul)
 
 function toolTanakhInit() {
@@ -73,11 +77,12 @@ function toolTanakhInit() {
 }
 
 // Ouvre un livre disponible (chargé une fois) au premier chapitre.
-function tanakhOpen(id) {
+function tanakhOpen(id, extra) {
     const msg = toolEl('tool-tanakh-msg');
     const show = (book) => {
         tanakhLoaded[id] = book;
-        tanakhState = { book: id, chapter: 0, parasha: 0, aliyah: 0, mode: tanakhState.mode, vowels: tanakhState.vowels, show: tanakhState.show, comm: tanakhState.comm, open: {}, chne: tanakhState.chne };
+        tanakhState = { book: id, chapter: 0, parasha: 0, aliyah: 0, mode: tanakhState.mode, vowels: tanakhState.vowels, show: tanakhState.show, comm: tanakhState.comm, open: {}, chne: tanakhState.chne, haftara: null };
+        Object.assign(tanakhState, extra || {});
         msg.textContent = '';
         tanakhRender();
         tanakhLoadComments(id);
@@ -251,6 +256,7 @@ function tanakhRender() {
     tanakhRenderMode();
     tanakhRenderChapters(book);
     tanakhRenderAliyah();
+    tanakhRenderCycle();
     tanakhRenderBottomNav();
     tanakhRenderVowels();
     tanakhRenderShow();
@@ -299,6 +305,15 @@ function tanakhLoadParashot() {
         .then(res => { if (!res.ok) throw new Error('aliyot HTTP ' + res.status); return res.json(); })
         .then(data => { tanakhAliyot = data; tanakhRender(); })
         .catch(() => { /* pas de découpage par aliyah */ });
+    // Les haftarot et le calendrier des parachiot : sans eux, ni la rangée « Haftara » ni la recherche par date.
+    fetch('data/torah/haftarot.json')
+        .then(res => { if (!res.ok) throw new Error('haftarot HTTP ' + res.status); return res.json(); })
+        .then(data => { tanakhHaftarot = data; tanakhRender(); })
+        .catch(() => { /* pas de haftarot */ });
+    fetch('data/torah/calendar.json')
+        .then(res => { if (!res.ok) throw new Error('calendrier HTTP ' + res.status); return res.json(); })
+        .then(data => { tanakhCalendar = data; tanakhRender(); })
+        .catch(() => { /* pas de recherche par date */ });
 }
 
 // Le livre ouvert est l'un des cinq de la Torah ? (`ignoreLoaded` : sans exiger que la liste soit chargée.)
@@ -341,6 +356,7 @@ function tanakhBounds() {
 // Les morceaux de texte à afficher : [{ c, from, to }] (chapitre depuis 0 ; versets de `from` à `to` exclu). Un chapitre en mode chapitre, une paracha
 // ou une aliyah en mode paracha, d'un verset de départ à celui qui précède la fin (ou à la fin du livre).
 function tanakhSegments(book) {
+    if (tanakhState.haftara) return tanakhHaftaraSegments(book);
     if (tanakhMode() !== 'parasha') return [{ c: tanakhState.chapter, from: 0, to: (book.chapters[tanakhState.chapter] || []).length }];
     const bounds = tanakhBounds();
     if (!bounds) return [];
@@ -574,12 +590,13 @@ function tanakhRenderText(book) {
         const frChapter = book.french ? book.french[c] : null;
         const showHe = tanakhState.show !== 'fr' || !frChapter || chne;
         const showFr = tanakhState.show !== 'he' && !!frChapter;
-        if (tanakhMode() === 'parasha') {
+        if (tanakhMode() === 'parasha' || tanakhState.haftara) {
             const title = document.createElement('h3');
             title.className = 'tanakh-chapter-title';
             title.lang = 'fr';
             title.dir = 'ltr';
-            title.textContent = t('tools.tanakh_chapter_option', { n: c + 1 });
+            const part = book.parts ? tanakhPartOf(book, c) : null;
+            title.textContent = part ? t('tools.tanakh_part_chapter', { part: part.fr, n: c - part.first + 1 }) : t('tools.tanakh_chapter_option', { n: c + 1 });
             box.appendChild(title);
         }
         verses.slice(from, to).forEach((verse, k) => {
@@ -709,6 +726,10 @@ function tanakhCommComment(comm, raw, lang) {
 // La rangée du bas : les mêmes boutons précédent / suivant que celle du haut (mêmes états), et au milieu le nom de l'endroit lu (chapitre, ou
 // paracha et aliyah), qui remonte au début du texte.
 function tanakhRenderBottomNav() {
+    // Une haftara s'affiche seule : ni choix de chapitre ni précédent / suivant.
+    const nav = toolEl('tool-tanakh-prev').parentElement;
+    nav.style.display = tanakhState.haftara ? 'none' : '';
+    toolEl('tool-tanakh-nav-bottom').style.display = tanakhState.haftara ? 'none' : '';
     toolEl('tool-tanakh-prev2').disabled = toolEl('tool-tanakh-prev').disabled;
     toolEl('tool-tanakh-next2').disabled = toolEl('tool-tanakh-next').disabled;
     const chosen = toolEl('tool-tanakh-chapter').selectedOptions[0];
@@ -765,4 +786,183 @@ function tanakhGoChapter(delta) {
         tanakhState.chapter = next;
     }
     tanakhRender();  // pas de défilement : l'écran reste à la même place
+}
+
+
+// =====================================================================================================================================
+// === HAFTAROT ET PARACHA PAR DATE (mode « Par paracha ») ===
+// =====================================================================================================================================
+// Sous les aliyot : la haftara de la paracha (rite achkénaze, et séfarade quand il diffère), qui ouvre le texte dans le livre des Prophètes ; et « Paracha et
+// haftara par date » : une date donne le chabbat, sa paracha, sa haftara (celle des chabbats spéciaux : Chékalim, Zakhor, Para, HaHodech, Hanoucca,
+// Roch ’Hodech…), calendrier de la diaspora, 2025 à 2036. Données : data/torah/haftarot.json et calendar.json (scripts/build_haftarot.js, build_calendar.js) ;
+// règles : js/haftarotCore.js (testé). Une haftara est affichée seule, avec un bandeau et « Retour à la paracha ».
+
+// Les morceaux de texte de la haftara dans le livre chargé : [{ c, from, to }].
+function tanakhHaftaraSegments(book) {
+    const lengths = book.chapters.map(c => c.length);
+    const out = [];
+    tanakhState.haftara.refs.forEach(ref => {
+        const p = HaftarotCore.parseRef(ref);
+        const part = p && p.part && book.parts ? book.parts.find(x => x.fr === p.part) : null;
+        HaftarotCore.segments(ref, part ? part.first : 0, lengths).forEach(seg => out.push(seg));
+    });
+    return out;
+}
+
+function tanakhCycleNode(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+}
+
+// La paracha (rang dans son livre) → ce qu'il faut pour l'ouvrir.
+function tanakhParashaTarget(gi) {
+    const p = tanakhParashot.parashot[gi];
+    const rank = tanakhParashot.parashot.slice(0, gi).filter(x => x.book === p.book).length;
+    return { id: TANAKH_TORAH_IDS[p.book - 1], rank: rank, p: p };
+}
+
+function tanakhGoParasha(gi) {
+    const target = tanakhParashaTarget(gi);
+    if (tanakhState.book === target.id && !tanakhState.haftara) {
+        Object.assign(tanakhState, { mode: 'parasha', parasha: target.rank, aliyah: 0 });
+        tanakhRender();
+        tanakhScrollTop();
+    } else {
+        tanakhOpen(target.id, { mode: 'parasha', parasha: target.rank, aliyah: 0 });
+    }
+}
+
+// Ouvre une haftara : `info` = { refs, title, rite ('a' | 's' | ''), back : { id, rank } } ; plusieurs livres (rare) : le premier s'ouvre, un bouton ouvre l'autre.
+function tanakhOpenHaftara(info, group) {
+    const groups = HaftarotCore.groupByBook(info.refs);
+    const g = groups[group || 0];
+    tanakhOpen(g.id, { mode: 'chapter', haftara: { refs: g.refs, all: info.refs, title: info.title, rite: info.rite, back: info.back, group: group || 0 } });
+}
+
+// Les boutons d'une haftara : « Achkénaze : Isaïe 54:1–55:5 », « Séfarade : … » ; un seul bouton quand les deux rites lisent la même chose.
+function tanakhHaftaraChips(entry, title, back) {
+    const row = tanakhCycleNode('div', 'tool-history-chips tanakh-haftara-chips');
+    row.setAttribute('role', 'group');
+    const add = (refs, rite, label) => {
+        const btn = tanakhCycleNode('button', 'tool-history-chip', label + HaftarotCore.refsLabel(refs));
+        btn.type = 'button';
+        btn.dataset.rite = rite || 'all';
+        btn.onclick = () => tanakhOpenHaftara({ refs: refs, title: title, rite: rite, back: back });
+        row.appendChild(btn);
+    };
+    if (entry.s) {
+        add(entry.a, 'a', t('tools.tanakh_haftara_ashk') + ' : ');
+        add(entry.s, 's', t('tools.tanakh_haftara_seph') + ' : ');
+    } else {
+        add(entry.a, '', '');
+    }
+    return row;
+}
+
+function tanakhRenderCycle() {
+    const box = toolEl('tool-tanakh-cycle');
+    toolClear(box);
+    // Une haftara ouverte : le bandeau, ses autres livres, et le retour.
+    const hf = tanakhState.haftara;
+    if (hf) {
+        box.hidden = false;
+        box.classList.add('is-haftara');
+        box.appendChild(tanakhCycleNode('strong', 'tanakh-cycle-title', t('tools.tanakh_haftara_title', { name: hf.title })));
+        const rite = hf.rite ? t('tools.tanakh_haftara_rite_' + hf.rite) + ' · ' : '';
+        box.appendChild(tanakhCycleNode('p', 'tool-small', rite + HaftarotCore.refsLabel(hf.all)));
+        const row = tanakhCycleNode('div', 'tool-history-chips');
+        HaftarotCore.groupByBook(hf.all).forEach((g, i) => {
+            if (i === hf.group) return;
+            const btn = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_haftara_other', { ref: HaftarotCore.refsLabel(g.refs) }));
+            btn.type = 'button';
+            btn.onclick = () => tanakhOpenHaftara(hf, i);
+            row.appendChild(btn);
+        });
+        const back = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_haftara_back'));
+        back.type = 'button';
+        back.id = 'tool-tanakh-haftara-back';
+        back.onclick = () => tanakhOpen(hf.back.id, { mode: 'parasha', parasha: hf.back.rank, aliyah: 0 });
+        row.appendChild(back);
+        box.appendChild(row);
+        return;
+    }
+    box.classList.remove('is-haftara');
+    const here = tanakhMode() === 'parasha' && tanakhHaftarot ? tanakhBookParashot()[tanakhState.parasha] : null;
+    box.hidden = !here;
+    if (!here) return;
+    // La haftara de la paracha affichée.
+    const reg = HaftarotCore.regular(tanakhHaftarot, here.gi);
+    const line = tanakhCycleNode('div', 'tanakh-cycle-row');
+    line.appendChild(tanakhCycleNode('strong', '', t('tools.tanakh_haftara') + ' '));
+    if (reg) {
+        line.appendChild(tanakhHaftaraChips(reg, here.fr, { id: tanakhState.book, rank: tanakhState.parasha }));
+    } else {
+        line.appendChild(tanakhCycleNode('span', 'tool-small', t('tools.tanakh_haftara_none')));
+    }
+    box.appendChild(line);
+    // Par date.
+    if (tanakhCalendar) box.appendChild(tanakhRenderWeek());
+}
+
+function tanakhWeekValue() {
+    const d = tanakhWeekDate || new Date();
+    const pad = n => (n < 10 ? '0' + n : String(n));
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+
+function tanakhRenderWeek() {
+    const details = tanakhCycleNode('details', 'tanakh-week');
+    details.open = tanakhWeekOpen;
+    details.ontoggle = () => { tanakhWeekOpen = details.open; };
+    details.appendChild(tanakhCycleNode('summary', '', t('tools.tanakh_week_title')));
+    const pick = tanakhCycleNode('label', 'tanakh-week-pick');
+    pick.appendChild(tanakhCycleNode('span', 'tool-small', t('tools.tanakh_week_date') + ' '));
+    const input = tanakhCycleNode('input', 'tool-input');
+    input.type = 'date';
+    input.id = 'tool-tanakh-date';
+    input.value = tanakhWeekValue();
+    input.onchange = () => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value);
+        tanakhWeekDate = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+        tanakhRenderCycle();
+    };
+    pick.appendChild(input);
+    const today = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_week_today'));
+    today.type = 'button';
+    today.onclick = () => { tanakhWeekDate = null; tanakhRenderCycle(); };
+    pick.appendChild(today);
+    details.appendChild(pick);
+    const result = tanakhCycleNode('div', 'tanakh-week-result');
+    result.id = 'tool-tanakh-week-result';
+    result.setAttribute('role', 'status');
+    const date = tanakhWeekDate || new Date();
+    const info = HaftarotCore.sabbathInfo(tanakhCalendar, tanakhHaftarot, date);
+    if (!info) {
+        const range = HaftarotCore.calendarRange(tanakhCalendar);
+        const key = HaftarotCore.sabbathKey(date);
+        const inside = range && key >= range.first && key <= range.last;
+        result.appendChild(tanakhCycleNode('p', 'tool-small', t(inside ? 'tools.tanakh_week_holiday' : 'tools.tanakh_week_out')));
+    } else {
+        const [y, m, d] = info.key.split('-').map(Number);
+        const when = new Date(y, m - 1, d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+        result.appendChild(tanakhCycleNode('strong', '', t('tools.tanakh_week_result', { date: when })));
+        const names = info.indices.map(gi => tanakhParashot.parashot[gi]);
+        result.appendChild(tanakhCycleNode('p', 'tanakh-week-parasha', names.map(p => p.fr).join(' – ') + ' · ' + names.map(p => p.he).join(' – ')));
+        if (info.why) result.appendChild(tanakhCycleNode('p', 'tool-small tanakh-week-why', info.why));
+        const open = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_week_open'));
+        open.type = 'button';
+        open.id = 'tool-tanakh-week-open';
+        open.onclick = () => tanakhGoParasha(info.indices[0]);
+        result.appendChild(open);
+        if (info.haftara) {
+            result.appendChild(tanakhCycleNode('strong', 'tanakh-week-haftara', t('tools.tanakh_haftara') + ' '));
+            const target = tanakhParashaTarget(info.indices[0]);
+            result.appendChild(tanakhHaftaraChips(info.haftara, names.map(p => p.fr).join(' – '), { id: target.id, rank: target.rank }));
+        }
+    }
+    details.appendChild(result);
+    details.appendChild(tanakhCycleNode('p', 'tool-small', t('tools.tanakh_week_note')));
+    return details;
 }
