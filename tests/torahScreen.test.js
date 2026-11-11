@@ -191,7 +191,7 @@ const COVERAGE = {
     ibnezra: TORAH_IDS.concat(['isaie', 'douze', 'psaumes', 'proverbes', 'job', 'cantique', 'ruth', 'lamentations', 'qohelet', 'esther', 'daniel', 'esdras']),
     radak: ['genesis', 'psaumes'],
     malbim: ['josue', 'juges', 'samuel', 'rois', 'jeremie', 'ezechiel', 'douze', 'psaumes', 'proverbes', 'job', 'cantique', 'ruth', 'esther', 'daniel', 'esdras', 'chroniques'],
-    ramban: TORAH_IDS, sforno: TORAH_IDS, rashbam: TORAH_IDS, daatzekenim: TORAH_IDS, abarbanel: TORAH_IDS, kliyakar: TORAH_IDS, orhachaim: TORAH_IDS, netziv: TORAH_IDS,
+    ramban: TORAH_IDS, baalhaturim: TORAH_IDS, sforno: TORAH_IDS, rashbam: TORAH_IDS, daatzekenim: TORAH_IDS, abarbanel: TORAH_IDS, kliyakar: TORAH_IDS, orhachaim: TORAH_IDS, netziv: TORAH_IDS,
 };
 
 test('Les exégètes : chaque fichier est aligné sur le texte, sous licence libre, avec les seules balises connues, et l\'index dit qui couvre quoi', () => {
@@ -232,7 +232,7 @@ test('pastilles de commentateurs : chaque masque de counts-<livre>.json reflète
         const counts = JSON.parse(fs.readFileSync(file, 'utf8'));
         // L'ordre des bits ne change plus : on n'ajoute qu'à la fin.
         assert.deepEqual(counts.order.slice(0, 4), ['rashi', 'ibnezra', 'ramban', 'sforno']);
-        assert.equal(counts.order.length, 12);
+        assert.equal(counts.order.length, 13);
         assert.deepEqual(counts.order.slice().sort(), Object.keys(COVERAGE).sort());
         const base = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', b.id + '.json'), 'utf8')).chapters;
         assert.equal(counts.chapters.length, base.length, b.id);

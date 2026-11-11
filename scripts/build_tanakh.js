@@ -20,7 +20,7 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'data', 'tanakh');
 // Les exégètes (Torah, Prophètes, Écrits) : l'ordre des bits de counts-<livre>.json (on n'ajoute qu'à la fin, l'ordre d'affichage est celui du registre de js/app/tanakh.js) et les clés d'index.json.
 // Un fichier data/tanakh/<exégète>-<livre>.json par livre couvert (build_rashi.js, build_commentary.js).
-const COMMENTATORS = ['rashi', 'ibnezra', 'ramban', 'sforno', 'rashbam', 'radak', 'daatzekenim', 'abarbanel', 'kliyakar', 'orhachaim', 'netziv', 'malbim'];
+const COMMENTATORS = ['rashi', 'ibnezra', 'ramban', 'sforno', 'rashbam', 'radak', 'daatzekenim', 'abarbanel', 'kliyakar', 'orhachaim', 'netziv', 'malbim', 'baalhaturim'];
 const EDITION = "Tanach with Ta'amei Hamikra";
 // Traduction française : Bible du Rabbinat 1899 (domaine public), récupérée verset par verset, comme l'hébreu.
 const FR_EDITION = 'Bible du Rabbinat 1899 [fr]';

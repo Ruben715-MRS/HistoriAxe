@@ -92,14 +92,14 @@ test('plusieurs commentateurs cochés s\'affichent ensemble, chacun avec son ét
 
 test('la pastille d\'un verset donne le nombre d\'exégètes et déplie tous leurs commentaires, cochés ou non', async ({ page }) => {
     const badge = page.locator('.tanakh-comm-badge').first();
-    await expect(badge).toHaveText('💬 10');   // Genèse 1:1 : tous sauf Rashbam (onze exégètes, dont Radak pour la Genèse seulement)
+    await expect(badge).toHaveText('💬 11');   // Genèse 1:1 : tous sauf Rashbam et Malbim (Radak ne couvre que la Genèse et les Psaumes)
     await expect(badge).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('.tanakh-comm')).toHaveCount(0);   // aucune case cochée : rien n'est affiché
     await badge.click();
     await expect(badge).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('.tanakh-comm-sforno').first()).toBeVisible();
     await expect(page.locator('.tanakh-comm-rashi').first()).toBeVisible();
-    await expect(page.locator('.tanakh-comm-tag')).toHaveCount(10);
+    await expect(page.locator('.tanakh-comm-tag')).toHaveCount(11);
     await expect(badge).toBeFocused();
     await badge.click();
     await expect(page.locator('.tanakh-comm')).toHaveCount(0);

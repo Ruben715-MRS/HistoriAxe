@@ -36,6 +36,7 @@ const TANAKH_COMMENTATORS = [
     { id: 'ibnezra', name: 'Ibn Ezra', he: 'אבן עזרא', hasKey: 'ibnezra', file: 'ibnezra-', source: 'tools.tanakh_ibnezra_source', color: '#2f8f83' },
     { id: 'radak', name: 'Radak', he: 'רד״ק', hasKey: 'radak', file: 'radak-', source: 'tools.tanakh_radak_source', color: '#5b8c2a' },
     { id: 'ramban', name: 'Ramban', he: 'רמב״ן', hasKey: 'ramban', file: 'ramban-', source: 'tools.tanakh_ramban_source', color: '#b5651d' },
+    { id: 'baalhaturim', name: 'Baal HaTurim (abrégé)', he: 'בעל הטורים', hasKey: 'baalhaturim', file: 'baalhaturim-', source: 'tools.tanakh_baalhaturim_source', color: '#7a6a2f' },
     { id: 'daatzekenim', name: 'Daat Zekenim', he: 'דעת זקנים', hasKey: 'daatzekenim', file: 'daatzekenim-', source: 'tools.tanakh_daatzekenim_source', color: '#a0522d' },
     { id: 'abarbanel', name: 'Abarbanel', he: 'אברבנאל', hasKey: 'abarbanel', file: 'abarbanel-', source: 'tools.tanakh_abarbanel_source', color: '#3d6fb4' },
     { id: 'sforno', name: 'Sforno', he: 'ספורנו', hasKey: 'sforno', file: 'sforno-', source: 'tools.tanakh_sforno_source', color: '#8e5aa8' },

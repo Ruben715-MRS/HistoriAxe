@@ -32,7 +32,7 @@ const LICENSES = ['Public Domain', 'CC0'];
 // de Sefaria n'est pas libre pour cet endroit et qu'une autre l'est (Rashbam sur la Genèse : la principale est CC-BY-SA, « daat » est du domaine
 // public ; Rachi sur Josué : la principale est Metsudah, CC-BY, « On Your Way » est du domaine public).
 // Ce qui n'est pas repris, faute de licence libre chez Sefaria : Radak sur les Prophètes (« Radak on Nach », licence inconnue) et sur les Chroniques
-// (CC-BY-NC), Abarbanel sur les Prophètes (Tel Aviv 1960, licence inconnue), Malbim sur Isaïe (licence inconnue), Baal HaTurim (Wikisource, CC-BY-SA).
+// (CC-BY-NC), Abarbanel sur les Prophètes (Tel Aviv 1960, licence inconnue), Malbim sur Isaïe (licence inconnue), le Baal HaTurim complet (Wikisource, CC-BY-SA, Genèse 1 seulement).
 const TORAH = ['genesis', 'exode', 'levitique', 'nombres', 'deuteronome'];
 const COMMENTATORS = [
     // Rachi sur la Torah vient de build_rashi.js (autre édition, avec traduction) ; ici, les Prophètes et les Écrits. Pas les Chroniques : le texte
@@ -43,6 +43,9 @@ const COMMENTATORS = [
     { id: 'ibnezra', ref: (en) => `Ibn Ezra on ${en}`, version: { Haggai: 'Ibn Ezra on Haggai -- Daat', Zechariah: 'Ibn Ezra on Zecharia -- Daat' }, books: TORAH.concat(['isaie', 'douze', 'psaumes', 'proverbes', 'job', 'cantique', 'ruth', 'lamentations', 'qohelet', 'esther', 'daniel', 'esdras']) },
     { id: 'radak', ref: (en) => `Radak on ${en}`, books: ['genesis', 'psaumes'] },
     { id: 'ramban', ref: (en) => `Ramban on ${en}` },
+    // Baal HaTurim : chez Sefaria, le texte complet n'existe qu'en version Wikisource (CC-BY-SA) et seulement pour Genèse 1 ; on reprend le « Kitzur Baal HaTurim »
+    // (l'abrégé imprimé dans les Houmachim) en édition « On Your Way », domaine public, pour les cinq livres.
+    { id: 'baalhaturim', ref: (en) => `Kitzur Ba'al HaTurim on ${en}` },
     { id: 'daatzekenim', ref: (en) => `Daat Zkenim on ${en}` },
     { id: 'abarbanel', ref: (en) => `Abarbanel on Torah, ${en}` },
     { id: 'sforno', ref: (en) => `Sforno on ${en}` },
