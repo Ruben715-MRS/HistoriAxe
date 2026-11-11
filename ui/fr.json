@@ -792,6 +792,8 @@
     "country_label": "Ton pays :",
     "country_placeholder": "— choisis —",
     "country_prompt": "Choisis ton pays pour voir le classement national.",
+    "country_edit": "Modifier",
+    "country_choose": "Choisir mon pays",
     "not_ranked": "Pas encore assez de joueurs dans ce classement cette semaine : il en faut au moins {min} qui marquent des points."
   },
   "duels": {

@@ -763,6 +763,8 @@
     "country_label": "Your country:",
     "country_placeholder": "— choose —",
     "country_prompt": "Pick your country to see the national ranking.",
+    "country_edit": "Edit",
+    "country_choose": "Choose my country",
     "not_ranked": "Not enough players in this ranking this week yet: at least {min} need to score points."
   },
   "duels": {
