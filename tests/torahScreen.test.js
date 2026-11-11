@@ -202,3 +202,69 @@ test('Ramban, Ibn Ezra et Sforno : chaque fichier est aligné sur le texte, sous
         assert.ok(!idx.books.filter((x) => x.group !== 'torah').some((x) => fs.existsSync(path.join(root, 'data/tanakh', c + '-' + x.id + '.json'))));
     }
 });
+
+test('pastilles de commentateurs : chaque masque de counts-<livre>.json reflète les fichiers des exégètes, et rien ne pèse', () => {
+    const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh/index.json'), 'utf8'));
+    for (const b of idx.books.filter((x) => x.group === 'torah')) {
+        const file = path.join(root, 'data/tanakh', 'counts-' + b.id + '.json');
+        assert.ok(fs.existsSync(file), b.id + ' : counts manquant');
+        assert.ok(fs.statSync(file).size < 20000, b.id + ' : counts trop lourd');
+        const counts = JSON.parse(fs.readFileSync(file, 'utf8'));
+        assert.deepEqual(counts.order, ['rashi', 'ibnezra', 'ramban', 'sforno']);
+        const data = counts.order.map((c) => JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', c + '-' + b.id + '.json'), 'utf8')).chapters);
+        counts.chapters.forEach((ch, c) => ch.forEach((mask, v) => {
+            counts.order.forEach((_, k) => assert.equal((mask >> k) & 1, data[k][c][v].length ? 1 : 0, `${b.id} ${c + 1}:${v + 1} bit ${k}`));
+        }));
+    }
+    const src = read('js/app/tanakh.js');
+    assert.match(src, /tanakhBadge/);
+    for (const k of ['tanakh_comm_count', 'tanakh_comm_count_one']) assert.ok(k in ui, k);
+});
+
+test('Chné Mikra : le Targoum Onkelos est aligné verset par verset sur le texte, en domaine public, sans balise', () => {
+    const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh/index.json'), 'utf8'));
+    for (const b of idx.books) {
+        const file = path.join(root, 'data/tanakh', 'onkelos-' + b.id + '.json');
+        if (b.group !== 'torah') { assert.ok(!fs.existsSync(file) && !b.onkelos, b.id + ' : pas de Targoum Onkelos hors de la Torah'); continue; }
+        assert.equal(b.onkelos, true, b.id + ' : index');
+        const base = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', b.id + '.json'), 'utf8'));
+        const r = JSON.parse(fs.readFileSync(file, 'utf8'));
+        assert.equal(r.license, 'Public Domain', b.id);
+        assert.equal(r.chapters.length, base.chapters.length, b.id);
+        r.chapters.forEach((c, i) => {
+            assert.equal(c.length, base.chapters[i].length, b.id + ' ch ' + (i + 1));
+            c.forEach((s, v) => assert.ok(typeof s === 'string' && s.trim() && !/[<>]/.test(s), `${b.id} ${i + 1}:${v + 1} : vide ou balisé`));
+        });
+    }
+    const src = read('js/app/tanakh.js');
+    assert.match(src, /tanakh-verse-repeat/);
+    assert.ok(html.includes('id="tool-tanakh-chne"') && html.includes('id="tool-tanakh-chne-label" hidden'));
+    for (const k of ['tanakh_chne', 'tanakh_chne_help', 'tanakh_onkelos_error', 'tanakh_onkelos_source']) assert.ok(k in ui, k);
+});
+
+test('choix par paracha : chaque paracha commence à un verset qui existe, dans l\'ordre, et couvre un livre sans trou', () => {
+    const data = JSON.parse(fs.readFileSync(path.join(root, 'data/torah/parashot.json'), 'utf8'));
+    const ids = ['genesis', 'exode', 'levitique', 'nombres', 'deuteronome'];
+    assert.equal(data.parashot.length, 54);
+    ids.forEach((id, k) => {
+        const book = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', id + '.json'), 'utf8'));
+        const list = data.parashot.filter((p) => p.book === k + 1);
+        assert.ok(list.length >= 10, id);
+        assert.deepEqual([list[0].c, list[0].v], [1, 1], id + ' : la première paracha commence au verset 1:1');
+        let prev = 0;
+        let total = 0;
+        list.forEach((p, i) => {
+            assert.ok(p.c >= 1 && p.c <= book.chapters.length && p.v >= 1 && p.v <= book.chapters[p.c - 1].length, `${id} ${p.fr} : verset ${p.c}:${p.v} introuvable`);
+            const pos = book.chapters.slice(0, p.c - 1).reduce((n, c) => n + c.length, 0) + p.v;   // rang du verset de départ dans le livre
+            assert.ok(pos > prev, `${id} ${p.fr} : parachiot dans le désordre`);
+            if (i) total += pos - prev;   // les versets de la paracha précédente
+            prev = pos;
+        });
+        total += book.chapters.reduce((n, c) => n + c.length, 0) - prev + 1;   // la dernière va jusqu'à la fin du livre
+        assert.equal(total, book.chapters.reduce((n, c) => n + c.length, 0), id + ' : les parachiot couvrent tout le livre');
+    });
+    const src = read('js/app/tanakh.js');
+    assert.match(src, /tanakhSegments/);
+    assert.ok(html.includes('id="tool-tanakh-mode"'));
+    for (const k of ['tanakh_mode_label', 'tanakh_mode_chapter', 'tanakh_mode_parasha', 'tanakh_parasha_label']) assert.ok(k in ui, k);
+});

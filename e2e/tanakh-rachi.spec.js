@@ -86,3 +86,68 @@ test('plusieurs commentateurs cochés s\'affichent ensemble, chacun avec son ét
     await expect(page.locator('.tanakh-comm-rashi')).toHaveCount(0);
     await expect(page.locator('.tanakh-comm-ramban').first()).toBeVisible();
 });
+
+test('la pastille d\'un verset donne le nombre d\'exégètes et déplie tous leurs commentaires, cochés ou non', async ({ page }) => {
+    const badge = page.locator('.tanakh-comm-badge').first();
+    await expect(badge).toHaveText('💬 4');   // Genèse 1:1 : Rachi, Ibn Ezra, Ramban, Sforno
+    await expect(badge).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('.tanakh-comm')).toHaveCount(0);   // aucune case cochée : rien n'est affiché
+    await badge.click();
+    await expect(badge).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('.tanakh-comm-sforno').first()).toBeVisible();
+    await expect(page.locator('.tanakh-comm-rashi').first()).toBeVisible();
+    await expect(page.locator('.tanakh-comm-tag')).toHaveCount(4);
+    await expect(badge).toBeFocused();
+    await badge.click();
+    await expect(page.locator('.tanakh-comm')).toHaveCount(0);
+    // Un livre des Prophètes n'a ni exégète ni pastille.
+    await page.locator('#tool-tanakh-book').selectOption('isaie');
+    await expect(page.locator('.tanakh-comm-badge')).toHaveCount(0);
+});
+
+test('Chné Mikra : chaque verset deux fois puis son Targoum en araméen, seulement pour la Torah', async ({ page }) => {
+    const chne = page.locator('#tool-tanakh-chne');
+    await expect(page.locator('#tool-tanakh-chne-label')).toBeVisible();
+    await expect(page.locator('.tanakh-targum')).toHaveCount(0);
+    await chne.check();
+    await expect(page.locator('.tanakh-targum').first()).toBeVisible();
+    await expect(page.locator('.tanakh-targum').first()).toHaveAttribute('lang', 'arc');
+    await expect(page.locator('.tanakh-targum').first()).toContainText('בְּקַדְמִין');   // Genèse 1:1
+    const n = await page.locator('.tanakh-block').count();
+    await expect(page.locator('.tanakh-targum')).toHaveCount(n);
+    await expect(page.locator('.tanakh-verse-repeat')).toHaveCount(n);
+    await expect(page.locator('.tanakh-verse-repeat').first()).toHaveAttribute('aria-hidden', 'true');
+    // Même en mode « Français », l'hébreu reste (le mode en a besoin) ; « Sans voyelles » retire aussi celles de l'araméen.
+    await page.locator('#tool-tanakh-show button', { hasText: /^Français$/ }).click();
+    await expect(page.locator('.tanakh-verse-repeat').first()).toBeVisible();
+    await page.locator('#tool-tanakh-vowels button', { hasText: 'Sans voyelles' }).click();
+    expect(await page.locator('.tanakh-targum').first().textContent()).not.toMatch(/[֑-ׇ]/);
+    await chne.uncheck();
+    await expect(page.locator('.tanakh-targum')).toHaveCount(0);
+    await chne.check();
+    await page.locator('#tool-tanakh-book').selectOption('isaie');
+    await expect(page.locator('#tool-tanakh-chne-label')).toBeHidden();
+    await expect(page.locator('.tanakh-targum')).toHaveCount(0);
+});
+
+test('choix par paracha : la paracha s\'affiche d\'un trait sur plusieurs chapitres, avec un titre par chapitre', async ({ page }) => {
+    const modes = page.locator('#tool-tanakh-mode button');
+    await expect(modes).toHaveText(['Par chapitre', 'Par paracha']);
+    await modes.nth(1).click();
+    await expect(page.locator('#tool-tanakh-chapter option:checked')).toHaveText(/Béréchit/);
+    await expect(page.locator('.tanakh-block')).toHaveCount(146);   // Genèse 1:1 à 6:8
+    await expect(page.locator('.tanakh-chapter-title')).toHaveText(['Chapitre 1', 'Chapitre 2', 'Chapitre 3', 'Chapitre 4', 'Chapitre 5', 'Chapitre 6']);
+    await page.locator('#tool-tanakh-next').click();
+    await expect(page.locator('#tool-tanakh-chapter option:checked')).toHaveText(/Noa'h/);
+    await expect(page.locator('.tanakh-block')).toHaveCount(153);   // Genèse 6:9 à 11:32
+    await expect(page.locator('.tanakh-chapter-title').first()).toHaveText('Chapitre 6');
+    // Revenir au chapitre : on garde la place (Noa'h commence au chapitre 6).
+    await modes.nth(0).click();
+    await expect(page.locator('#tool-tanakh-chapter option:checked')).toHaveText('Chapitre 6');
+    await expect(page.locator('.tanakh-chapter-title')).toHaveCount(0);
+    // Les Prophètes n'ont pas ce choix.
+    await modes.nth(1).click();
+    await page.locator('#tool-tanakh-book').selectOption('isaie');
+    await expect(page.locator('#tool-tanakh-mode')).toBeHidden();
+    await expect(page.locator('#tool-tanakh-chapter option').first()).toHaveText('Chapitre 1');
+});
