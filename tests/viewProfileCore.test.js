@@ -185,3 +185,10 @@ test('tutoriel « Tout public » : les bulles suivent l\'ordre de l\'écran (Dé
     const ids = ViewProfile.tour('culture').menu.map((s) => s.id);
     assert.deepEqual(ids, ['welcome', 'daily_or_categories', 'revise', 'more', 'rewards', 'path', 'profile']);
 });
+
+test('« scolaire » : le même accueil que « Tout public » (boutons, récompenses, Chemin, tutoriel) ; seule la tête des catégories change', () => {
+    assert.deepEqual(ViewProfile.layout('scolaire'), ViewProfile.layout('culture'));
+    const pas = (p) => ViewProfile.tour(p).menu.map((s) => s.id).slice(1);
+    assert.deepEqual(pas('scolaire'), pas('culture'));
+    assert.deepEqual(ViewProfile.categoryOrder('scolaire', ['Culture générale', 'Personnages illustres', 'Programmes scolaires']), [2, 0, 1]);
+});

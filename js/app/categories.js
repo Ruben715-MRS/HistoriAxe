@@ -219,8 +219,8 @@ function initCategories() {
     quick.commandments = quickAction('btn-textes', HOME_TOOL_BUTTONS.commandments[0], quickLabel('viewprofile.qa_commandments', HOME_TOOL_BUTTONS.commandments[1]),
         `title="${escapeHtml(quickLabel('viewprofile.qa_commandments', HOME_TOOL_BUTTONS.commandments[1]))}" aria-expanded="false" aria-controls="texts-picker"`);
     const gridSection = document.createElement('section');
-    gridSection.className = 'w-full';
-    gridSection.style.marginTop = '24px';
+    // Pas de marge propre sur téléphone : la grille suit la carte de niveau de près (voir .home-quick-grid).
+    gridSection.className = 'w-full home-quick-grid';
     // Les volets dépliés sous une rangée (un seul ouvert à la fois, voir HOME_PICKERS) : chacun suit le bouton
     // qui l'ouvre, où que la disposition du profil place ce bouton (clé = bouton rond).
     const PICKERS = {
@@ -275,7 +275,7 @@ function initCategories() {
         daily: `
         <div class="challenge-picker hidden" id="challenge-picker">
             <button type="button" class="challenge-picker-btn" id="btn-challenge-daily">
-                <span class="challenge-picker-icon">☀️</span>
+                <span class="challenge-picker-icon" aria-hidden="true">⏳</span>
                 <span>${(typeof t === 'function' ? t('categories.special_daily') : 'Quiz historique du jour')}</span>
                 <small class="challenge-status"></small>
             </button>

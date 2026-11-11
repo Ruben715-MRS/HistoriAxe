@@ -52,7 +52,7 @@ test('Personnages illustres : deux sous-catégories, chacune avec sa note et son
     const index = await page.evaluate(() => bdd.findIndex(c => c.nom === 'Personnages illustres'));
     expect(index, 'la catégorie « Personnages illustres » doit exister').toBeGreaterThanOrEqual(0);
 
-    // La tuile de la catégorie a sa propre image.
+    // La tuile de la catégorie a son image propre (les sous-catégories gardent la leur, dont celle des anciennes Biographies).
     await expect(page.locator('#cat-grid > div').nth(index).locator('div[style*="background-image"]').first())
         .toHaveAttribute('style', /cat_personnages_illustres\.webp/);
 
@@ -2527,7 +2527,7 @@ test('le portrait du jour, une fois répondu, se rouvre tel qu’on l’a laiss�
     await page.locator('#whois-continue').click();
 
     await page.locator('#btn-daily').click();
-    await expect(page.locator('#portrait-day-status')).toHaveText('✔\uFE0E Trouvé aujourd\'hui');
+    await expect(page.locator('#portrait-day-status')).toHaveText('✔︎ Trouvé aujourd\'hui');
     await page.locator('#btn-challenge-portrait').click();
     // Déjà répondu : la fiche est là d'emblée, la bonne réponse marquée, plus rien à cliquer.
     await expect(page.locator('#whois-reveal')).toBeVisible();

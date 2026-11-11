@@ -2457,9 +2457,9 @@ test('arbres (généalogie, chaîne de transmission) : deux doigts qui s\'écart
     const gen2 = await echelle('gen-stage');
     await page.locator('#screen-tool-genealogy .btn[aria-label="Rétrécir"]').click();
     expect(await echelle('gen-stage')).toBeLessThan(gen2);
+    // « Retour » ramène à l'Atelier, d'où l'outil a été ouvert.
     await page.locator('#screen-tool-genealogy .back-btn').click();
-
-    await page.locator('#btn-tools').click();
+    await expect(page.locator('#screen-tools')).toBeVisible();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chaîne de transmission' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-transmission');
     const tr0 = await echelle('tr-stage');
