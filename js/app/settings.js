@@ -71,6 +71,23 @@ function applyAppearance() {
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
 }
 
+// Fond d'écran (réglage « Fond ») : un dégradé de couleurs derrière toute l'appli.
+// Les teintes, claires et sombres, sont dans css/style.css (règles html[data-wallpaper]).
+// 'none' rend le fond d'origine.
+const WALLPAPERS = ['none', 'sand', 'sky', 'sage', 'slate'];
+// Motif superposé (réglage « Motif ») : un tracé répété, dessiné en CSS (css/style.css, html[data-motif]).
+const WALLPAPER_MOTIFS = ['none', 'dots', 'grid', 'meander'];
+const WALLPAPER_INTENSITIES = ['low', 'medium', 'high'];
+function applyWallpaper() {
+    const root = document.documentElement;
+    const value = WALLPAPERS.includes(appSettings.wallpaper) ? appSettings.wallpaper : 'none';
+    root.setAttribute('data-wallpaper', value);
+    const motif = WALLPAPER_MOTIFS.includes(appSettings.wallpaperMotif) ? appSettings.wallpaperMotif : 'none';
+    root.setAttribute('data-motif', motif);
+    const intensity = WALLPAPER_INTENSITIES.includes(appSettings.wallpaperIntensity) ? appSettings.wallpaperIntensity : 'medium';
+    root.setAttribute('data-motif-intensity', intensity);
+}
+
 // Tablette, ordinateur, téléphone pliant déplié : les écrans dont le côté le
 // plus court dépasse 600 px. Un téléphone ordinaire (16:9 ou 9:16) reste en
 // dessous dans les deux sens — 430 px de large en portrait, environ 430 px de
@@ -262,6 +279,18 @@ function renderSettingsUI() {
     document.querySelectorAll('#settings-appearance button').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.value === appSettings.appearance);
     });
+    document.querySelectorAll('#settings-wallpaper button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.value === (appSettings.wallpaper || 'none'));
+    });
+    document.querySelectorAll('#settings-motif button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.value === (appSettings.wallpaperMotif || 'none'));
+    });
+    document.querySelectorAll('#settings-motif-intensity button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.value === (appSettings.wallpaperIntensity || 'medium'));
+    });
+    // L'intensité ne sert qu'avec un motif.
+    const intensityGroup = document.getElementById('settings-motif-intensity');
+    if (intensityGroup) intensityGroup.classList.toggle('hidden', (appSettings.wallpaperMotif || 'none') === 'none');
     document.querySelectorAll('#settings-sound button').forEach(btn => {
         btn.classList.toggle('active', (btn.dataset.value === 'on') === appSettings.sound);
     });
@@ -288,7 +317,8 @@ function renderSettingsUI() {
         const supported = typeof HistoriAxeNotifications !== 'undefined' && HistoriAxeNotifications.isSupported();
         notifTypes.classList.toggle('hidden', !supported || !appSettings.notifications);
         notifTypes.querySelectorAll('input[data-notif-type]').forEach(box => {
-            box.checked = appSettings[NOTIF_TYPE_SETTINGS[box.dataset.notifType]] !== false;
+            const value = appSettings[NOTIF_TYPE_SETTINGS[box.dataset.notifType]];
+            box.checked = NOTIF_OPT_IN.includes(box.dataset.notifType) ? value === true : value !== false;
         });
     }
     renderPlayModeSetting();
@@ -300,8 +330,10 @@ function renderSettingsUI() {
 // Type de rappel -> clé de appSettings (voir js/storage.js: DEFAULT_SETTINGS et js/notifications.js).
 const NOTIF_TYPE_SETTINGS = {
     streak: 'notifStreak', daily: 'notifDaily', recap: 'notifRecap', review: 'notifReview',
-    duel: 'notifDuel', milestone: 'notifMilestone', comeback: 'notifComeback'
+    duel: 'notifDuel', milestone: 'notifMilestone', comeback: 'notifComeback', onthisday: 'notifOnThisDay'
 };
+// Les types décochés par défaut : actifs seulement si le joueur les a cochés.
+const NOTIF_OPT_IN = ['onthisday'];
 
 function initSettingsControls() {
     document.querySelectorAll('#settings-view-profile button').forEach(btn => {
@@ -353,6 +385,30 @@ function initSettingsControls() {
             renderSettingsUI();
         };
     });
+    document.querySelectorAll('#settings-wallpaper button').forEach(btn => {
+        btn.onclick = () => {
+            appSettings.wallpaper = btn.dataset.value;
+            settingsSave(appSettings);
+            applyWallpaper();
+            renderSettingsUI();
+        };
+    });
+    document.querySelectorAll('#settings-motif button').forEach(btn => {
+        btn.onclick = () => {
+            appSettings.wallpaperMotif = btn.dataset.value;
+            settingsSave(appSettings);
+            applyWallpaper();
+            renderSettingsUI();
+        };
+    });
+    document.querySelectorAll('#settings-motif-intensity button').forEach(btn => {
+        btn.onclick = () => {
+            appSettings.wallpaperIntensity = btn.dataset.value;
+            settingsSave(appSettings);
+            applyWallpaper();
+            renderSettingsUI();
+        };
+    });
     document.querySelectorAll('#settings-sound button').forEach(btn => {
         btn.onclick = () => {
             appSettings.sound = (btn.dataset.value === 'on');
@@ -385,8 +441,13 @@ function initSettingsControls() {
     document.querySelectorAll('#settings-group-notif-types input[data-notif-type]').forEach(box => {
         box.onchange = () => {
             appSettings[NOTIF_TYPE_SETTINGS[box.dataset.notifType]] = box.checked;
+            // Cocher « Ce jour-là » ici vaut réponse à l'invitation de l'écran : on ne la reposera pas.
+            if (box.dataset.notifType === 'onthisday') appSettings.onThisDayAsked = true;
             settingsSave(appSettings);
-            if (typeof HistoriAxeNotifications !== 'undefined') HistoriAxeNotifications.refreshAll();
+            if (typeof HistoriAxeNotifications === 'undefined') return;
+            // Un type qu'on vient de cocher peut ne pas avoir encore l'autorisation d'iOS : on la demande à ce moment-là.
+            if (box.checked) HistoriAxeNotifications.enableAndSchedule();
+            else HistoriAxeNotifications.refreshAll();
         };
     });
     document.querySelectorAll('#settings-notifications button').forEach(btn => {

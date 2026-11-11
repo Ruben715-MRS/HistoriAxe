@@ -206,8 +206,12 @@ function playArcadeSfx(kind) {
         playNote(ctx, 1150, now, 0.14, { type: 'square', glideTo: 240, volume: 0.05, attack: 0.002 });
         playNote(ctx, 2300, now, 0.06, { type: 'sine', glideTo: 600, volume: 0.04, attack: 0.002 });
     } else if (kind === 'explosion') {
-        playNoiseBurst(ctx, now, 0.3, { type: 'lowpass', from: 1800, to: 120, volume: 0.18, q: 0.7 });
-        playNote(ctx, 130, now, 0.28, { type: 'sine', glideTo: 38, volume: 0.16, attack: 0.003 });
+        // Un craquement aigu (l'impact), une longue gerbe de bruit qui s'éteint, un grondement grave et un second souffle différé.
+        playNoiseBurst(ctx, now, 0.08, { type: 'highpass', from: 3000, volume: 0.16 });
+        playNoiseBurst(ctx, now, 0.55, { type: 'lowpass', from: 2600, to: 90, volume: 0.32, q: 0.7 });
+        playNote(ctx, 150, now, 0.45, { type: 'sine', glideTo: 32, volume: 0.28, attack: 0.003 });
+        playNote(ctx, 90, now, 0.3, { type: 'sawtooth', glideTo: 30, volume: 0.07, attack: 0.003 });
+        playNoiseBurst(ctx, now + 0.09, 0.3, { type: 'bandpass', from: 700, to: 200, volume: 0.1, q: 1 });
     } else if (kind === 'chomp') {
         chompToggle = !chompToggle;
         playNote(ctx, chompToggle ? 260 : 520, now, 0.085, { type: 'triangle', glideTo: chompToggle ? 520 : 260, volume: 0.1, attack: 0.004 });

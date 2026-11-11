@@ -42,17 +42,60 @@ function genDefaultDir() {
 
 function genName(p) { return genLang === 'he' ? p.he : p.fr; }
 
-// Au doigt, la vue défile toute seule ; à la souris, il faut le faire à la main : maintenir le bouton et glisser déplace la vue.
-// Un clic sans déplacement (moins de 5 px) reste un clic sur la carte ; après un glissement, le clic qui suit est ignoré, pour ne pas
-// choisir une carte (ni replier une branche) par erreur. Partagé par la généalogie biblique et la chaîne de transmission (js/app/transmission.js).
-function enableMouseDragScroll(view) {
-    let drag = null;
+// Glisser et pincer dans la vue (généalogie biblique et chaîne de transmission, js/app/transmission.js).
+// Souris : maintenir le bouton et glisser déplace la vue. Doigt : glisser déplace la vue (le défilement natif est désactivé sur la
+// vue, voir css « .gen-screen .gen-view »). Deux doigts : pincer agrandit ou rétrécit, d'un cran à chaque écartement ou
+// rapprochement d'environ 25 %, autour du milieu des doigts. zoomBy(delta, x, y) est appelé pour chaque cran (x, y : coordonnées écran).
+// Un clic sans déplacement (moins de 5 px) reste un clic sur la carte ; après un glissement ou un pincement, le clic qui suit est
+// ignoré, pour ne pas choisir une carte (ni replier une branche) par erreur.
+const VIEW_PINCH_STEP = 1.25;
+function enableViewGestures(view, zoomBy) {
+    const pts = new Map();   // doigts posés : pointerId -> position
+    let drag = null;         // un glissement en cours (souris ou un doigt)
+    let pinchDist = 0;       // écart entre les deux doigts au dernier cran de zoom
     let moved = false;
-    view.addEventListener('pointerdown', e => {
-        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+
+    const markMoved = () => {
+        moved = true;
+        setTimeout(() => { moved = false; }, 0);
+    };
+    const dist = () => {
+        const [a, b] = [...pts.values()];
+        return Math.hypot(a.x - b.x, a.y - b.y);
+    };
+    const startDrag = e => {
         drag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: view.scrollLeft, top: view.scrollTop, active: false };
+    };
+
+    view.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'touch') {
+            pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            if (pts.size === 1) {
+                startDrag(e);
+            } else if (pts.size === 2) {
+                // Deux doigts : c'est un pincement, le glissement d'un doigt s'arrête. Les deux doigts restent suivis
+                // même si la carte sous eux disparaît au redessin.
+                drag = null;
+                pinchDist = dist() || 1;
+                view.classList.remove('is-dragging');
+                [...pts.keys()].forEach(id => { try { view.setPointerCapture(id); } catch (err) { /* capture impossible : le pincement marche quand même */ } });
+            }
+            return;
+        }
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        startDrag(e);
     });
     view.addEventListener('pointermove', e => {
+        if (pts.has(e.pointerId)) pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pts.size >= 2) {
+            const d = dist();
+            if (d >= pinchDist * VIEW_PINCH_STEP || d <= pinchDist / VIEW_PINCH_STEP) {
+                const [a, b] = [...pts.values()];
+                zoomBy(d > pinchDist ? 1 : -1, (a.x + b.x) / 2, (a.y + b.y) / 2);
+                pinchDist = d;
+            }
+            return;
+        }
         if (!drag || e.pointerId !== drag.id) return;
         const dx = e.clientX - drag.x;
         const dy = e.clientY - drag.y;
@@ -65,14 +108,21 @@ function enableMouseDragScroll(view) {
         view.scrollLeft = drag.left - dx;
         view.scrollTop = drag.top - dy;
     });
-    const end = () => {
-        if (!drag) return;
-        if (drag.active) {
-            moved = true;
-            setTimeout(() => { moved = false; }, 0);
+    const end = e => {
+        const pinched = pts.size >= 2;
+        pts.delete(e.pointerId);
+        if (pts.size < 2) pinchDist = 0;
+        if (drag && drag.id === e.pointerId) {
+            if (drag.active) markMoved();
+            view.classList.remove('is-dragging');
+            drag = null;
         }
-        view.classList.remove('is-dragging');
-        drag = null;
+        if (pinched) markMoved();
+        // Un doigt reste après un pincement : il continue à glisser la vue.
+        if (pts.size === 1 && !drag) {
+            const [id, p] = [...pts.entries()][0];
+            drag = { id, x: p.x, y: p.y, left: view.scrollLeft, top: view.scrollTop, active: true };
+        }
     };
     view.addEventListener('pointerup', end);
     view.addEventListener('pointercancel', end);
@@ -83,11 +133,25 @@ function enableMouseDragScroll(view) {
     }, true);
 }
 
+// Change l'échelle en gardant sous le doigt le point (clientX, clientY) : le contenu visé ne saute pas pendant le zoom.
+// change() redessine à la nouvelle échelle ; stage est l'élément mis à l'échelle (transform), view la zone qui défile.
+function zoomKeepingPoint(stage, view, clientX, clientY, change) {
+    const before = stage.getBoundingClientRect();
+    const oldScale = before.width / stage.offsetWidth;
+    const lx = (clientX - before.left) / oldScale;
+    const ly = (clientY - before.top) / oldScale;
+    change();
+    const after = stage.getBoundingClientRect();
+    const newScale = after.width / stage.offsetWidth;
+    view.scrollLeft += after.left - (clientX - lx * newScale);
+    view.scrollTop += after.top - (clientY - ly * newScale);
+}
+
 function toolGenealogyInit() {
     if (!genBuilt) {
         genBuilt = true;
         document.getElementById('gen-search').addEventListener('input', genOnSearch);
-        enableMouseDragScroll(document.getElementById('gen-view'));
+        enableViewGestures(document.getElementById('gen-view'), genZoom);
     }
     genDir = genDefaultDir();
     genApplyLangButtons();
@@ -332,11 +396,13 @@ function genRevealChildren(id) {
     view.scrollTo({ left: Math.max(0, left), top: Math.max(0, top), behavior: 'smooth' });
 }
 
-function genZoom(delta) {
+// Boutons − / + (sans point) : la vue garde son centre. Pincement (point = milieu des doigts) : le point reste sous les doigts.
+function genZoom(delta, clientX, clientY) {
     const next = Math.min(GEN_ZOOMS.length - 1, Math.max(0, genZoomIdx + delta));
     if (next === genZoomIdx) return;
-    genZoomIdx = next;
-    genRender();
+    const apply = () => { genZoomIdx = next; genRender(); };
+    if (clientX === undefined) apply();
+    else zoomKeepingPoint(document.getElementById('gen-stage'), document.getElementById('gen-view'), clientX, clientY, apply);
 }
 
 // Replie toutes les branches sauf celle d'Adam, pour que l'arbre s'ouvre sur Adam et ses fils.

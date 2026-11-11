@@ -266,7 +266,7 @@ function expeditionStageDesc(stage) {
 }
 
 function expeditionStageIcon(stage, i) {
-    if (stage.result && stage.result.skipped) return '⏭';
+    if (stage.result && stage.result.skipped) return '⏭︎';
     if (stage.result && stage.result.ok) return '✓';
     if (stage.result) return '✗';
     return i === expedition.index && !expedition.finished ? '●' : '○';
@@ -408,7 +408,7 @@ function expeditionShareText() {
         });
     }
     const theme = getCurrentTheme();
-    const row = expedition.stages.map(s => (s.result && s.result.skipped) ? '⏭' : (s.result && s.result.ok) ? '🟩' : s.result ? '🟥' : '⬜').join('');
+    const row = expedition.stages.map(s => (s.result && s.result.skipped) ? '⏭︎' : (s.result && s.result.ok) ? '🟩' : s.result ? '🟥' : '⬜').join('');
     return t('expedition.share', {
         theme: theme ? theme.nom : t('expedition.title'),
         row, score: expedition.total, lives: expedition.lives

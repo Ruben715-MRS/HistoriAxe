@@ -92,6 +92,11 @@ const DEFAULT_SETTINGS = {
     // Avec 'wrap' : une ligne par axe thématique (Découverte, thèmes à plusieurs axes).
     landscapeByAxis: false,
     appearance: 'auto',
+    // Fond d'écran derrière toute l'appli : 'none' (fond d'origine), 'sand', 'sky', 'sage' ou 'slate' (voir css/style.css).
+    wallpaper: 'none',
+    // Motif superposé au fond : 'none', 'dots', 'grid' ou 'meander' ; intensité 'low', 'medium' ou 'high'.
+    wallpaperMotif: 'none',
+    wallpaperIntensity: 'medium',
     axesLegendPinned: true,
     // Le nom de l'axe thématique sous chaque événement : toujours en Découverte, à la demande en partie
     // (le liseré de couleur de la carte suffit à le signaler).
@@ -107,6 +112,10 @@ const DEFAULT_SETTINGS = {
     notifDuel: true,
     notifMilestone: true,
     notifComeback: true,
+    // « Ce jour-là dans l'histoire » : sur option, décoché tant que le joueur n'a pas accepté (invitation à sa première visite
+    // de l'écran, voir js/app/onthisday.js). onThisDayAsked : l'invitation a été posée, on ne la redemande plus.
+    notifOnThisDay: false,
+    onThisDayAsked: false,
     lang: 'fr',
     // Longueur d'une manche : combien d'événements une partie retient du
     // thème. 0 = le thème entier.
@@ -925,6 +934,14 @@ function mergeGeoQuiz(a, b) {
             if (isPlainObject(e) && typeof e.score === 'number' && (!daily[d] || e.score > daily[d].score)) daily[d] = e;
         });
     });
+    const weekly = {};
+    [a.weekly, b.weekly].forEach(src => {
+        if (!isPlainObject(src)) return;
+        Object.keys(src).forEach(w => {
+            const e = src[w];
+            if (isPlainObject(e) && typeof e.score === 'number' && (!weekly[w] || e.score > weekly[w].score)) weekly[w] = e;
+        });
+    });
     // Compteurs par forme : pris par champ au maximum (une partie jouée sur les deux appareils n'est jamais comptée deux fois, mais
     // une partie jouée seulement sur l'un des deux peut ne pas se retrouver dans le total de l'autre).
     const forms = {};
@@ -940,7 +957,7 @@ function mergeGeoQuiz(a, b) {
             };
         });
     });
-    return { v: 1, best, history, countries, daily, forms };
+    return { v: 1, best, history, countries, daily, weekly, forms };
 }
 
 // Relief : pour chaque sélection, le meilleur score des deux appareils ; l'historique réuni sans doublon (le plus récent d'abord, 30 au plus) ;

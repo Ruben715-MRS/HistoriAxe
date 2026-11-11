@@ -81,8 +81,8 @@ function openDailyResultsModal(isWin) {
     const pseudoInput = document.getElementById('daily-pseudo-input');
 
     if (titleEl) titleEl.innerText = isWin
-        ? (t('daily.title_win') || '🌍 Défi du jour relevé !')
-        : (t('daily.title_over') || '🌍 Défi du jour terminé');
+        ? (t('daily.title_win') || '🌍 Quiz historique du jour : bravo !')
+        : (t('daily.title_over') || '🌍 Quiz historique du jour terminé');
     if (scoreEl) scoreEl.innerText = Math.round(score);
     if (timeEl) timeEl.innerText = `${formatDecimal(totalTimePlayed)} s`;
 

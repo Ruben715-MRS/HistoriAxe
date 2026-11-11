@@ -1436,6 +1436,30 @@ textarea.form-input {
     text-align: center;
 }
 
+/* Onglet « Défis » : rang, pseudo, points, détail (temps ou bonnes réponses). Pas de colonne niveau : le pseudo prend la place
+   restante au lieu de se loger dans une colonne de 30 px (celle du niveau, dans les autres onglets). */
+#league-list-container .league-challenge-row {
+    grid-template-columns: 28px minmax(0, 1fr) auto auto;
+}
+
+#league-list-container .league-challenge-row .leaderboard-pseudo {
+    color: var(--text-dark);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#league-list-container .league-challenge-row .leaderboard-pseudo em {
+    color: var(--muted-text);
+    font-style: italic;
+    font-weight: 400;
+}
+
+#league-list-container .league-challenge-row .leaderboard-time {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
 /* Qualificatifs (mots-clés d'équipe, qualificatifs personnels) : puces cochables, plafonnées. */
 .qualifier-picker,
 .qualifier-list {
@@ -1595,6 +1619,13 @@ textarea.form-input {
     text-underline-offset: 3px;
 }
 
+.leaderboard-friend-mark {
+    font-size: 12px;
+    margin-left: 3px;
+    text-decoration: none;
+    display: inline-block;
+}
+
 .public-profile-stats {
     display: flex;
     flex-wrap: wrap;
@@ -1608,6 +1639,7 @@ textarea.form-input {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-shrink: 0;
 }
 
 .player-profile-id-label {
@@ -1615,9 +1647,129 @@ textarea.form-input {
 }
 
 .player-profile-id-value {
+    white-space: nowrap;
+    flex-shrink: 0;
     font-weight: 700;
     letter-spacing: 0.06em;
     color: var(--primary-blue);
+}
+
+.player-profile-record-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.player-profile-fold {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: 18px 0 2px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text-dark);
+    cursor: pointer;
+    text-align: left;
+}
+
+.player-profile-fold-chevron {
+    font-size: 14px;
+    color: var(--muted-text);
+    transition: transform 0.2s;
+}
+
+.player-profile-fold.is-open .player-profile-fold-chevron {
+    transform: rotate(180deg);
+}
+
+.player-profile-kind {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(107, 142, 173, 0.10);
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.player-profile-kind .player-profile-id-row {
+    background: none;
+    padding: 4px 0;
+}
+
+.player-profile-kind-title {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: var(--text-dark);
+}
+
+.player-profile-tops {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.player-profile-tops .qualifier-list {
+    margin: 0;
+}
+
+/* Palier (Top 3, Top 10, Top 50) et nombre de semaines : deux couleurs distinctes, séparées. */
+.player-profile-top-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    border-radius: 9999px;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.player-profile-top-label {
+    padding: 7px 10px;
+    color: var(--muted-text);
+    font-weight: 600;
+}
+
+.player-profile-top-count {
+    min-width: 28px;
+    padding: 7px 10px;
+    text-align: center;
+    background: var(--primary-blue);
+    color: #fff;
+    font-weight: 800;
+}
+
+:root[data-theme="dark"] .player-profile-top-count {
+    background: #2475ab;
+}
+
+/* Médailles : or pour le top 3, argent pour le top 10, bronze pour le top 50 (fond du libellé). */
+.player-profile-top-chip.tier-3 .player-profile-top-label {
+    background: #f5c542;
+    color: #3d2e00;
+}
+
+.player-profile-top-chip.tier-10 .player-profile-top-label {
+    background: #d4d9de;
+    color: #2b3138;
+}
+
+.player-profile-top-chip.tier-50 .player-profile-top-label {
+    background: #d9a06b;
+    color: #3d2210;
+}
+
+.player-profile-record-sub {
+    display: block;
+    font-size: 12.5px;
+    color: var(--muted-text);
 }
 
 .player-profile-team-row {
@@ -2447,6 +2599,40 @@ textarea.form-input {
 
 .modal-link:hover {
     text-decoration: underline;
+}
+
+/* « Signaler une erreur » : discret, sous le lien Wikipédia. */
+.modal-report-row {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted-text);
+}
+
+.modal-report-link {
+    display: inline-block;
+    padding: 10px 0;
+    color: var(--muted-text);
+    text-decoration: none;
+}
+
+.modal-report-link:hover {
+    text-decoration: underline;
+}
+
+.modal-report-hint {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.modal-report-hint a,
+.modal-report-hint button {
+    padding: 0;
+    background: none;
+    border: none;
+    font: inherit;
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
 }
 
 /* Retour à la fiche précédente (après un saut par « Vu aussi dans… »). */
@@ -5539,6 +5725,12 @@ textarea.form-input {
     transform: rotate(35deg);
 }
 
+/* En sombre, le verre du bouton ⚙︎ est posé sur un fond plein : un lecteur de contraste (axe) lit le verre
+   translucide comme un aplat clair et signale à tort son icône. Le rendu reste le même, en plus franc. */
+:root[data-theme="dark"] .settings-btn {
+    background: #1B212B;
+}
+
 .settings-btn:active {
     transform: rotate(70deg);
 }
@@ -6753,6 +6945,67 @@ body::before {
     background: color-mix(in srgb, var(--bg-color) 75%, transparent);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
+}
+
+/* FOND D'ÉCRAN (Réglages › Fond d'écran) : un dégradé doux derrière toute l'appli.
+   Chaque teinte a sa variante sombre. Sans attribut, ou avec « none », rien ne change. */
+html[data-wallpaper="sand"] { --wp-from: #F6EFE0; --wp-to: #EEE2CD; }
+html[data-wallpaper="sky"] { --wp-from: #EAF3FB; --wp-to: #D6E5F3; }
+html[data-wallpaper="sage"] { --wp-from: #F0F5EA; --wp-to: #DCE7D4; }
+html[data-wallpaper="slate"] { --wp-from: #F0F2F5; --wp-to: #DFE4EA; }
+:root[data-theme="dark"][data-wallpaper="sand"] { --wp-from: #2B251C; --wp-to: #1C1812; }
+:root[data-theme="dark"][data-wallpaper="sky"] { --wp-from: #1A2636; --wp-to: #111A26; }
+:root[data-theme="dark"][data-wallpaper="sage"] { --wp-from: #1C2719; --wp-to: #131B11; }
+:root[data-theme="dark"][data-wallpaper="slate"] { --wp-from: #1F242C; --wp-to: #15181E; }
+
+html[data-wallpaper]:not([data-wallpaper="none"]) body {
+    background: linear-gradient(165deg, var(--wp-from), var(--wp-to));
+}
+
+/* Les surfaces qui posent leur propre fond uni laissent voir le dégradé. */
+html[data-wallpaper]:not([data-wallpaper="none"]) #screen-game,
+html[data-wallpaper]:not([data-wallpaper="none"]) .board,
+html[data-wallpaper]:not([data-wallpaper="none"]) .hand {
+    background: transparent !important;
+}
+
+/* Carte (Atlas) : la carte reste opaque, pour que sa géographie reste lisible ; seul le cadre suit le fond. */
+html[data-wallpaper]:not([data-wallpaper="none"]) #screen-atlas {
+    background: linear-gradient(165deg, var(--wp-from), var(--wp-to));
+}
+
+html[data-wallpaper]:not([data-wallpaper="none"]) body::before {
+    background: color-mix(in srgb, var(--wp-from) 75%, transparent);
+}
+
+/* MOTIF (Réglages › Motif) : un tracé répété sur un pseudo-élément fixe, sous le contenu.
+   Son opacité suit l'intensité ; la variante sombre est claire, pour rester visible. */
+html[data-motif="dots"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='1.2' fill='%23001a4b'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"][data-motif="dots"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='1.2' fill='%23F2F4F7'/%3E%3C/svg%3E"); }
+html[data-motif="grid"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0V32' fill='none' stroke='%23001a4b' stroke-width='1'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"][data-motif="grid"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0V32' fill='none' stroke='%23F2F4F7' stroke-width='1'/%3E%3C/svg%3E"); }
+html[data-motif="meander"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 36V4h32v24H14V16h12' fill='none' stroke='%23001a4b' stroke-width='2'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"][data-motif="meander"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 36V4h32v24H14V16h12' fill='none' stroke='%23F2F4F7' stroke-width='2'/%3E%3C/svg%3E"); }
+html { --wp-motif: none; --wp-motif-alpha: 0.6; }
+html[data-motif-intensity="low"] { --wp-motif-alpha: 0.25; }
+html[data-motif-intensity="medium"] { --wp-motif-alpha: 0.45; }
+html[data-motif-intensity="high"] { --wp-motif-alpha: 0.75; }
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--wp-motif);
+    opacity: var(--wp-motif-alpha);
+}
+
+/* Les mêmes surfaces unies laissent passer le motif, comme le fond. */
+html[data-motif]:not([data-motif="none"]) #screen-game,
+html[data-motif]:not([data-motif="none"]) .board,
+html[data-motif]:not([data-motif="none"]) .hand {
+    background: transparent !important;
 }
 
 input,
@@ -11441,7 +11694,7 @@ body[data-view-profile="religieux"] .league-btn {
 .flappy-choices {
     flex: 0 0 auto;
     width: min(100%, 360px);
-    margin: 0 0 8px;
+    margin: 8px 0 0;
 }
 
 .flappy-choices.hidden {
@@ -11816,6 +12069,7 @@ body[data-view-profile="religieux"] .league-btn {
 
 .arcade-message {
     flex: 0 0 auto;
+    margin-top: 10px;
     width: min(100%, 360px);
     min-height: 0;
     font-size: 13px;
@@ -15285,7 +15539,7 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-key.is-c-vizhnitz { background: #fbcfe8; }
 #screen-tool-hassidout .tr-bar { margin-top: 8px; }
 .tr-line.is-far { stroke-dasharray: 6 4; }
-.gen-screen .gen-view { cursor: grab; user-select: none; -webkit-user-select: none; }
+.gen-screen .gen-view { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
 .gen-screen .gen-view.is-dragging, .gen-screen .gen-view.is-dragging .gen-card, .gen-screen .gen-view.is-dragging .gen-toggle { cursor: grabbing; }
 .tr-help-btn { font-size: 20px; font-weight: bold; color: var(--text-dark); }
 .tr-help { position: fixed; left: 12px; right: 12px; top: calc(env(safe-area-inset-top, 0px) + 66px); bottom: 12px; z-index: 70; overflow: auto; box-sizing: border-box; max-width: 640px; margin: 0 auto; padding: 14px 16px 18px; border: 1px solid var(--glass-border); border-radius: 16px; background: var(--surface, #fff); color: var(--text-dark); box-shadow: var(--card-shadow); text-align: left; }
@@ -16520,6 +16774,7 @@ body[data-view-profile="religieux"] .league-btn {
 /* Torah (écran de l'Atelier, js/app/torah.js) */
 .torah-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
 .torah-nav .tool-history-chip { min-width: 44px; min-height: 44px; font-size: 20px; }
+.tanakh-chips-sep { margin: 10px 0; border: 0; border-top: 2px solid var(--border-soft, #c9ced8); }
 .tanakh-nav-bottom { margin: 18px 0 8px; }
 .tanakh-nav-bottom .tanakh-nav-label { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #screen-tool-tanakh .torah-nav { scroll-margin-top: 64px; }

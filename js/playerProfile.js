@@ -6,10 +6,23 @@
 
 let playerProfilePicker = null;
 
+// « Mes records » est replié par défaut : il ne s'ouvre que sur appui.
+function setPlayerRecordsOpen(open) {
+    document.getElementById('player-profile-records').classList.toggle('hidden', !open);
+    const toggle = document.getElementById('player-profile-records-toggle');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.classList.toggle('is-open', open);
+}
+
+function togglePlayerRecords() {
+    setPlayerRecordsOpen(document.getElementById('player-profile-records').classList.contains('hidden'));
+}
+
 function openPlayerProfileModal() {
     if (typeof triggerHaptic === 'function') triggerHaptic('light');
     const modal = document.getElementById('modal-player-profile');
     if (!modal) return;
+    setPlayerRecordsOpen(false);
     renderPlayerProfileStatic();
     renderPlayerIdentifiers();
     modal.classList.remove('hidden');
@@ -23,6 +36,8 @@ function openPlayerProfileModal() {
         return HistoriAxeAPI.getAccountProfile(token);
     }).then(function (res) {
         if (!res.ok) throw new Error(res.error || 'profile');
+        renderPlayerRecords(res.data.records);
+        renderPlayerCountry(res.data.country || '');
         playerProfilePicker = qualifierPicker(host, {
             catalog: PlayerTags.PERSONAL_TAGS, max: PlayerTags.MAX_PERSONAL_TAGS,
             selected: res.data.tags || [], labelPrefix: 'tags.personal.'
@@ -116,9 +131,10 @@ function openPublicProfile(entry) {
     // Bouton « Demander en ami » : seulement si le joueur accepte les demandes (il a alors un identifiant).
     const isMe = !!(entry.isMe);
     const btn = document.getElementById('public-profile-friend-btn');
-    btn.hidden = !entry.friendCode || isMe;
-    btn.disabled = false;
-    btn.textContent = t('public_profile.add_friend');
+    btn.hidden = isMe || !(entry.friendCode || entry.isFriend);
+    // Déjà ami : bouton désactivé « Amis », même si le joueur ne reçoit plus de demandes.
+    btn.disabled = !!entry.isFriend;
+    btn.textContent = entry.isFriend ? t('public_profile.friends') : t('public_profile.add_friend');
     document.getElementById('public-profile-status').textContent = '';
     modal.classList.remove('hidden');
 }
@@ -157,6 +173,304 @@ function closePublicProfileModal() {
 function playerProfileJoinTeam() {
     closePlayerProfileModal();
     if (typeof openTeam === 'function') openTeam('screen-categories');
+}
+
+// --- Amis : deux onglets (mes amis, mes demandes d'amis). Mêmes appels API que l'écran Amis (js/app/friends.js). ---
+
+let friendsHubTab = 'friends';
+let friendsHubData = null;
+
+function openFriendsHub() {
+    const modal = document.getElementById('modal-friends');
+    if (!modal) return;
+    friendsHubTab = 'friends';
+    friendsHubData = null;
+    document.getElementById('friends-hub-status').textContent = '';
+    renderFriendsHub();
+    modal.classList.remove('hidden');
+    loadFriendsHub();
+}
+
+function closeFriendsHub() {
+    const modal = document.getElementById('modal-friends');
+    if (modal) modal.classList.add('hidden');
+}
+
+function setFriendsHubTab(tab) {
+    friendsHubTab = tab;
+    renderFriendsHub();
+}
+
+function loadFriendsHub() {
+    if (typeof HistoriAxeAPI === 'undefined' || !HistoriAxeAPI.isConfigured()) {
+        document.getElementById('friends-hub-status').textContent = t('friends.err_generic');
+        return;
+    }
+    HistoriAxeAPI.friends('list', { deviceId: getOrCreateDeviceId() }).then(function (res) {
+        if (!res.ok) {
+            document.getElementById('friends-hub-status').textContent = t('friends.err_generic');
+            return;
+        }
+        friendsHubData = res.data;
+        renderFriendsHub();
+    });
+}
+
+// Une action (accepter, refuser, retirer...) puis rechargement. Les erreurs du serveur (ex. limite d'amis) sont affichées telles quelles.
+function friendsHubAct(action, payload) {
+    HistoriAxeAPI.friends(action, Object.assign({ deviceId: getOrCreateDeviceId() }, payload)).then(function (res) {
+        document.getElementById('friends-hub-status').textContent = res.ok ? '' : ((res.status === 409 && res.error) || t('friends.err_generic'));
+        loadFriendsHub();
+        if (typeof friendsRefresh === 'function') friendsRefresh();
+    });
+}
+
+function friendsHubRow(p, buttons) {
+    const li = document.createElement('li');
+    li.className = 'friends-person';
+    const name = document.createElement('b');
+    name.className = 'friends-person-name';
+    name.textContent = p.name;
+    li.appendChild(name);
+    if (p.level) {
+        const level = document.createElement('span');
+        level.className = 'team-member-level';
+        level.textContent = t('friends.level_short', { n: p.level });
+        li.appendChild(level);
+    }
+    const actions = document.createElement('span');
+    actions.className = 'friends-person-actions';
+    buttons.forEach(function (b) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'friends-btn' + (b.primary ? ' is-primary' : '');
+        btn.textContent = t(b.key);
+        btn.onclick = b.onClick;
+        actions.appendChild(btn);
+    });
+    li.appendChild(actions);
+    return li;
+}
+
+function renderFriendsHub() {
+    const d = friendsHubData || { friends: [], incoming: [], outgoing: [] };
+    const tabs = document.querySelectorAll('#friends-hub-tabs button');
+    tabs.forEach(function (btn) {
+        const on = btn.dataset.value === friendsHubTab;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelector('#friends-hub-tabs button[data-value="friends"]').textContent = t('friends_hub.tab_friends') + ' (' + d.friends.length + ')';
+    document.querySelector('#friends-hub-tabs button[data-value="requests"]').textContent = t('friends_hub.tab_requests') + ' (' + (d.incoming.length + d.outgoing.length) + ')';
+
+    const host = document.getElementById('friends-hub-list');
+    host.innerHTML = '';
+    const list = function (rows, build) {
+        const ul = document.createElement('ul');
+        ul.className = 'friends-list';
+        rows.forEach(function (r) { ul.appendChild(build(r)); });
+        host.appendChild(ul);
+    };
+    const empty = function (key) {
+        const p = document.createElement('p');
+        p.className = 'settings-hint';
+        p.textContent = t(key);
+        host.appendChild(p);
+    };
+
+    if (friendsHubTab === 'friends') {
+        if (!d.friends.length) return empty('friends.friends_none');
+        list(d.friends, function (p) {
+            return friendsHubRow(p, [
+                { key: 'friends.remove', onClick: function () { friendsConfirm('friends.confirm_remove', p, function () { friendsHubAct('remove', { id: p.id }); }); } },
+                { key: 'friends.block', onClick: function () { friendsConfirm('friends.confirm_block', p, function () { friendsHubAct('block', { id: p.id }); }); } }
+            ]);
+        });
+        return;
+    }
+
+    if (!d.incoming.length && !d.outgoing.length) return empty('friends_hub.requests_none');
+    if (d.incoming.length) {
+        const h = document.createElement('h3');
+        h.className = 'player-profile-section';
+        h.textContent = t('friends.incoming_title', { n: d.incoming.length });
+        host.appendChild(h);
+        list(d.incoming, function (p) {
+            return friendsHubRow(p, [
+                { key: 'friends.accept', primary: true, onClick: function () { friendsHubAct('respond', { id: p.id, accept: true }); } },
+                { key: 'friends.decline', onClick: function () { friendsHubAct('respond', { id: p.id, accept: false }); } },
+                { key: 'friends.block', onClick: function () { friendsConfirm('friends.confirm_block', p, function () { friendsHubAct('respond', { id: p.id, block: true }); }); } }
+            ]);
+        });
+    }
+    if (d.outgoing.length) {
+        const h = document.createElement('h3');
+        h.className = 'player-profile-section';
+        h.textContent = t('friends.outgoing_title', { n: d.outgoing.length });
+        host.appendChild(h);
+        list(d.outgoing, function (p) {
+            return friendsHubRow(p, [
+                { key: 'friends.cancel', onClick: function () { friendsHubAct('cancel', { id: p.id }); } }
+            ]);
+        });
+    }
+}
+
+// --- Pays : même champ que le classement national de la ligue (voir js/league.js) ----------------------------
+
+function renderPlayerCountry(current) {
+    const select = document.getElementById('player-profile-country');
+    const lang = (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr';
+    const names = new Intl.DisplayNames([lang], { type: 'region' });
+    const countries = TeamProfile.COUNTRIES
+        .map(function (code) { return { code: code, label: names.of(code) || code }; })
+        .sort(function (a, b) { return a.label.localeCompare(b.label, lang); });
+    select.innerHTML = '';
+    const none = document.createElement('option');
+    none.value = '';
+    none.textContent = t('league.country_placeholder');
+    select.appendChild(none);
+    countries.forEach(function (c) {
+        const opt = document.createElement('option');
+        opt.value = c.code;
+        // Drapeau en emoji (isoToFlagEmoji, js/geoMap.js) devant le nom.
+        opt.textContent = (typeof isoToFlagEmoji === 'function' ? isoToFlagEmoji(c.code) + ' ' : '') + c.label;
+        select.appendChild(opt);
+    });
+    select.value = current || '';
+    document.getElementById('player-profile-country-status').textContent = '';
+}
+
+function savePlayerCountry(country) {
+    const status = document.getElementById('player-profile-country-status');
+    const select = document.getElementById('player-profile-country');
+    select.disabled = true;
+    HistoriAxeAPI.setWeeklyLeagueCountry({
+        deviceId: getOrCreateDeviceId(),
+        isoWeek: getIsoWeekString(),
+        country: country
+    }).then(function (res) {
+        status.textContent = res.ok ? t('player_profile.country_saved') : t('player_profile.country_error');
+    }).catch(function () {
+        status.textContent = t('player_profile.country_error');
+    }).finally(function () {
+        select.disabled = false;
+    });
+}
+
+// --- Records : meilleures positions passées (api/_lib/ranks.js) ---------------------------------------------
+
+// Lundi d'une semaine ISO « YYYY-Www » (même calcul qu'au serveur).
+function isoWeekMonday(isoWeek) {
+    const parts = isoWeek.split('-W').map(Number);
+    const jan4 = new Date(Date.UTC(parts[0], 0, 4));
+    const mondayOfWeek1 = new Date(jan4.getTime() - ((jan4.getUTCDay() + 6) % 7) * 86400000);
+    return new Date(mondayOfWeek1.getTime() + (parts[1] - 1) * 7 * 86400000);
+}
+
+// « semaine 45 · novembre 2026 »
+function recordWeekLabel(isoWeek) {
+    const lang = (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr';
+    const week = Number(isoWeek.split('-W')[1]);
+    const month = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(isoWeekMonday(isoWeek));
+    return t('player_profile.record_week', { week: week, month: month });
+}
+
+function playerRecordRow(label, value, sub) {
+    const row = document.createElement('div');
+    row.className = 'player-profile-id-row';
+    const text = document.createElement('span');
+    text.className = 'player-profile-record-text';
+    const name = document.createElement('span');
+    name.className = 'player-profile-id-label';
+    name.textContent = label;
+    const detail = document.createElement('small');
+    detail.className = 'player-profile-record-sub';
+    detail.textContent = sub;
+    text.append(name, detail);
+    const val = document.createElement('b');
+    val.className = 'player-profile-id-value';
+    val.textContent = value;
+    row.append(text, val);
+    return row;
+}
+
+// Date d'une partie de défi : « 1 nov. 2026 » pour un défi du jour, « semaine 44 · … » pour le défi hebdomadaire.
+function challengeDateLabel(row) {
+    const lang = (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr';
+    const label = /^\d{4}-\d{2}-\d{2}$/.test(row.period)
+        ? new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(row.period + 'T12:00:00Z'))
+        : recordWeekLabel(row.period);
+    return row.lang ? label + ' · ' + String(row.lang).toUpperCase() : label;
+}
+
+// Records des défis : une carte par type (quotidien, géographique, hebdomadaire).
+function renderChallengeRecords(host, challenges) {
+    const kinds = [['daily', 'player_profile.challenge_daily'], ['geo', 'player_profile.challenge_geo'], ['weekly', 'player_profile.challenge_weekly']];
+    kinds.forEach(function (kind) {
+        const c = challenges[kind[0]];
+        if (!c || !c.played) return;
+        const card = document.createElement('div');
+        card.className = 'player-profile-kind';
+        const title = document.createElement('h4');
+        title.className = 'player-profile-kind-title';
+        title.textContent = t(kind[1]);
+        const sub = document.createElement('small');
+        sub.className = 'player-profile-record-sub';
+        sub.textContent = t('player_profile.challenge_played', { n: c.played });
+        card.append(title, sub);
+        if (c.bestRank) card.appendChild(playerRecordRow(t('player_profile.best_place'), '#' + c.bestRank.rank, challengeDateLabel(c.bestRank)));
+        if (c.best) card.appendChild(playerRecordRow(t('player_profile.best_score'), c.best.score + ' pts', challengeDateLabel(c.best)));
+        card.appendChild(playerTopsRow(t('player_profile.tops_label'), c.tops));
+        host.appendChild(card);
+    });
+}
+
+function renderPlayerRecords(records) {
+    const host = document.getElementById('player-profile-records');
+    host.innerHTML = '';
+    const world = records && records.world;
+    const national = records && records.national;
+    const challenges = records && records.challenges;
+    const hasChallenges = !!challenges && ['daily', 'geo', 'weekly'].some(function (k) { return challenges[k] && challenges[k].played; });
+    if (!world && !national && !hasChallenges) {
+        const none = document.createElement('p');
+        none.className = 'settings-hint';
+        none.textContent = t('player_profile.records_none');
+        host.appendChild(none);
+        return;
+    }
+    if (world) host.appendChild(playerRecordRow(t('player_profile.record_world'), '#' + world.rank, recordWeekLabel(world.week)));
+    if (national) host.appendChild(playerRecordRow(t('player_profile.record_national'), '#' + national.rank, teamCountryLabel(national.country) + ' · ' + recordWeekLabel(national.week)));
+    if (world) host.appendChild(playerTopsRow(t('player_profile.tops_world'), records.topsWorld));
+    if (national) host.appendChild(playerTopsRow(t('player_profile.tops_national'), records.topsNational));
+    if (hasChallenges) renderChallengeRecords(host, challenges);
+}
+
+// Semaines passées dans le top 3 / 10 / 50 (compteurs cumulés).
+function playerTopsRow(label, tops) {
+    const row = document.createElement('div');
+    row.className = 'player-profile-id-row player-profile-tops';
+    const name = document.createElement('span');
+    name.className = 'player-profile-id-label';
+    name.textContent = label;
+    const chips = document.createElement('div');
+    chips.className = 'qualifier-list';
+    [3, 10, 50].forEach(function (n) {
+        const chip = document.createElement('span');
+        chip.className = 'player-profile-top-chip tier-' + n;
+        const lbl = document.createElement('span');
+        lbl.className = 'player-profile-top-label';
+        lbl.textContent = t('player_profile.top_label', { n: n });
+        const count = document.createElement('b');
+        count.className = 'player-profile-top-count';
+        count.textContent = String((tops && tops[n]) || 0);
+        count.setAttribute('aria-label', t('player_profile.top_count_aria', { n: n, count: count.textContent }));
+        chip.append(lbl, count);
+        chips.appendChild(chip);
+    });
+    row.append(name, chips);
+    return row;
 }
 
 function closePlayerProfileModal() {

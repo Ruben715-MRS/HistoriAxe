@@ -1,4 +1,5 @@
-// POST /api/scores — soumission du score du Défi du jour.
+// POST /api/scores — soumission du score du Quiz historique du jour.
+// Avec `kind: 'geo'` : soumission du score du Quiz géographique du jour (score déclaré, borné ; voir api/_lib/geoDaily.js).
 //
 // Le corps ne contient JAMAIS de score : uniquement les actions brutes du
 // joueur (dans quel intervalle il a déposé chaque carte, en combien de
@@ -17,8 +18,47 @@ const { getDailyOrderedItems, resolveChallengeDate } = require('./_lib/dailyChal
 const { drawMatches, STALE_DRAW_MESSAGE } = require('./_lib/drawCheck');
 const DailyEngine = require('../js/dailyEngine.js');
 const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
+const { sanitizeGeoDaily } = require('./_lib/geoDaily');
 
 const MAX_ROUNDS = 9; // 10 événements tirés = 1 ancre gratuite + 9 manches
+
+// Quiz géographique du jour : un seul score par joueur et par jour, le premier (comme le Quiz historique du jour).
+async function submitGeoDaily(res, body) {
+    if (!isValidDeviceId(body.deviceId)) return sendError(res, 400, 'deviceId invalide.');
+    const clean = sanitizeGeoDaily(body);
+    if (!clean) return sendError(res, 400, 'Score invalide.');
+    await ensureSchema();
+    const player = await upsertPlayer(body.deviceId, body.pseudo);
+    const challengeDate = resolveChallengeDate(typeof body.date === 'string' ? body.date : '', new Date());
+    const inserted = await query(
+        `insert into geo_daily_scores (player_id, challenge_date, score, correct, total)
+         values ($1,$2,$3,$4,$5)
+         on conflict (player_id, challenge_date) do nothing
+         returning score`,
+        [player.id, challengeDate, clean.score, clean.correct, clean.total]
+    );
+    const alreadyRanked = inserted.rows.length === 0;
+    let bestScore = clean.score;
+    let bestCorrect = clean.correct;
+    if (alreadyRanked) {
+        const kept = await query(
+            'select score, correct from geo_daily_scores where player_id = $1 and challenge_date = $2',
+            [player.id, challengeDate]
+        );
+        bestScore = kept.rows[0].score;
+        bestCorrect = kept.rows[0].correct;
+    }
+    const rank = await query(
+        `select count(*)::int + 1 as rank from geo_daily_scores
+         where challenge_date = $1 and (score > $2 or (score = $2 and correct > $3))`,
+        [challengeDate, bestScore, bestCorrect]
+    );
+    const total = await query('select count(*)::int as total from geo_daily_scores where challenge_date = $1', [challengeDate]);
+    return res.status(200).json({
+        kind: 'geo', bestScore, alreadyRanked, rank: rank.rows[0].rank, totalPlayers: total.rows[0].total,
+        challengeDate, pseudo: player.pseudo, verified: false,
+    });
+}
 
 module.exports = async (req, res) => {
     if (handlePreflight(req, res)) return;
@@ -30,6 +70,7 @@ module.exports = async (req, res) => {
     try {
         const body = await readJsonBody(req);
         const { deviceId, pseudo, lang, date } = body || {};
+        if (body && body.kind === 'geo') return await submitGeoDaily(res, body);
         let rounds = Array.isArray(body && body.rounds) ? body.rounds : [];
 
         if (!isValidDeviceId(deviceId)) {

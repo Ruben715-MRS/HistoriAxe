@@ -88,7 +88,7 @@
                 <button class="profile-btn" onclick="openProfileModal()" aria-label="Profil et Trophées"
                     data-i18n-attr="aria-label:categories.profile_btn_aria">🏆</button>
                 <button class="settings-btn" onclick="openSettings()" aria-label="Réglages"
-                    data-i18n-attr="aria-label:categories.settings_btn_aria">⚙</button>
+                    data-i18n-attr="aria-label:categories.settings_btn_aria">⚙︎</button>
             </div>
         </div>
         <div class="search-bar-wrap">
@@ -435,7 +435,7 @@
              cours) en un tap. Le reste est rangé par intention ; chaque groupe se replie. -->
         <div class="modes-play">
             <button type="button" class="modes-play-btn" id="btn-modes-play" onclick="startFavoritePlayMode()">
-                <span class="modes-play-icon" aria-hidden="true">▶</span>
+                <span class="modes-play-icon" aria-hidden="true">▶︎</span>
                 <span class="modes-play-text">
                     <strong data-i18n="modes.play">Jouer</strong>
                     <small id="modes-play-mode">Mode : Classique</small>
@@ -910,6 +910,13 @@
             <h3 id="games-h-reflexion" data-i18n="games.reflexion_title">Jeux de réflexion</h3>
             <p class="games-section-desc" data-i18n="games.reflexion_desc"></p>
             <div class="arcade-menu">
+            <button type="button" class="arcade-card" id="arcade-card-simul-quiz" onclick="startSimultaneityChallenge()">
+                <span class="arcade-card-icon" aria-hidden="true">🌍</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="simultaneity.challenge_title">Quiz de simultanéité</strong>
+                    <small data-i18n="simultaneity.challenge_desc">Vos événements déjà rencontrés, remis dans l'histoire du monde.</small>
+                </span>
+            </button>
             <button type="button" class="arcade-card" onclick="openMemory('screen-arcade')">
                 <span class="arcade-card-icon" aria-hidden="true">🃏</span>
                 <span class="arcade-card-text">
@@ -996,15 +1003,16 @@
         <p class="arcade-rule" data-i18n="snake.rule">Mangez les pastilles dans l'ordre chronologique, de l'événement le plus ancien au plus récent. Une erreur, un mur ou votre queue : une vie en moins.</p>
         <div class="arcade-board" id="snake-board">
             <canvas id="snake-canvas" class="arcade-canvas" role="img" aria-label="Plateau du Snake" data-i18n-attr="aria-label:snake.board_aria"></canvas>
+            <div class="arcade-countdown hidden" id="snake-countdown" role="status" aria-live="assertive"></div>
             <button type="button" class="btn arcade-start" id="snake-start" onclick="snakeStart()" data-i18n="arcade.play">Jouer</button>
         </div>
-        <ol class="snake-legend" id="snake-legend"></ol>
         <div class="arcade-dpad" role="group" aria-label="Directions" data-i18n-attr="aria-label:snake.dpad_aria">
             <button type="button" class="arcade-key arcade-key-up" onclick="snakeTurnTo('up')" aria-label="Haut" data-i18n-attr="aria-label:snake.up">▲</button>
-            <button type="button" class="arcade-key arcade-key-left" onclick="snakeTurnTo('left')" aria-label="Gauche" data-i18n-attr="aria-label:snake.left">◀</button>
+            <button type="button" class="arcade-key arcade-key-left" onclick="snakeTurnTo('left')" aria-label="Gauche" data-i18n-attr="aria-label:snake.left">◀︎</button>
             <button type="button" class="arcade-key arcade-key-down" onclick="snakeTurnTo('down')" aria-label="Bas" data-i18n-attr="aria-label:snake.down">▼</button>
-            <button type="button" class="arcade-key arcade-key-right" onclick="snakeTurnTo('right')" aria-label="Droite" data-i18n-attr="aria-label:snake.right">▶</button>
+            <button type="button" class="arcade-key arcade-key-right" onclick="snakeTurnTo('right')" aria-label="Droite" data-i18n-attr="aria-label:snake.right">▶︎</button>
         </div>
+        <ol class="snake-legend" id="snake-legend"></ol>
         <div class="arcade-over hidden" id="snake-over">
             <h3 data-i18n="arcade.over">Partie terminée</h3>
             <p id="snake-over-text"></p>
@@ -1026,9 +1034,9 @@
             <button type="button" class="btn arcade-start" id="tetris-start" onclick="tetrisStart()" data-i18n="arcade.play">Jouer</button>
         </div>
         <div class="arcade-controls">
-            <button type="button" class="arcade-key" onclick="tetrisShift(-1)" aria-label="Colonne de gauche" data-i18n-attr="aria-label:tetris.left">◀</button>
+            <button type="button" class="arcade-key" onclick="tetrisShift(-1)" aria-label="Colonne de gauche" data-i18n-attr="aria-label:tetris.left">◀︎</button>
             <button type="button" class="arcade-key arcade-key-wide" onclick="tetrisDropNow()" data-i18n="tetris.drop">⏬ Lâcher</button>
-            <button type="button" class="arcade-key" onclick="tetrisShift(1)" aria-label="Colonne de droite" data-i18n-attr="aria-label:tetris.right">▶</button>
+            <button type="button" class="arcade-key" onclick="tetrisShift(1)" aria-label="Colonne de droite" data-i18n-attr="aria-label:tetris.right">▶︎</button>
         </div>
         <p class="wheel-hint" data-i18n="tetris.hint">Touchez une colonne (ou une période) pour y envoyer le bloc.</p>
         <div class="arcade-over hidden" id="tetris-over">
@@ -1051,13 +1059,13 @@
             <div class="arcade-countdown hidden" id="pacman-countdown" role="status" aria-live="assertive"></div>
             <button type="button" class="btn arcade-start" id="pacman-start" onclick="pacmanStart()" data-i18n="arcade.play">Jouer</button>
         </div>
-        <p class="wheel-feedback hidden arcade-message" id="pacman-message" role="status"></p>
         <div class="arcade-dpad" role="group" aria-label="Directions" data-i18n-attr="aria-label:snake.dpad_aria">
             <button type="button" class="arcade-key arcade-key-up" onclick="pacmanTurnTo('up')" aria-label="Haut" data-i18n-attr="aria-label:snake.up">▲</button>
-            <button type="button" class="arcade-key arcade-key-left" onclick="pacmanTurnTo('left')" aria-label="Gauche" data-i18n-attr="aria-label:snake.left">◀</button>
+            <button type="button" class="arcade-key arcade-key-left" onclick="pacmanTurnTo('left')" aria-label="Gauche" data-i18n-attr="aria-label:snake.left">◀︎</button>
             <button type="button" class="arcade-key arcade-key-down" onclick="pacmanTurnTo('down')" aria-label="Bas" data-i18n-attr="aria-label:snake.down">▼</button>
-            <button type="button" class="arcade-key arcade-key-right" onclick="pacmanTurnTo('right')" aria-label="Droite" data-i18n-attr="aria-label:snake.right">▶</button>
+            <button type="button" class="arcade-key arcade-key-right" onclick="pacmanTurnTo('right')" aria-label="Droite" data-i18n-attr="aria-label:snake.right">▶︎</button>
         </div>
+        <p class="wheel-feedback hidden arcade-message" id="pacman-message" role="status"></p>
         <div class="arcade-over hidden" id="pacman-over">
             <h3 data-i18n="arcade.over">Partie terminée</h3>
             <p id="pacman-over-text"></p>
@@ -1076,12 +1084,12 @@
             <canvas id="invaders-canvas" class="arcade-canvas" role="img" aria-label="Plateau des Invaders" data-i18n-attr="aria-label:invaders.board_aria"></canvas>
             <button type="button" class="btn arcade-start" id="invaders-start" onclick="invadersStart()" data-i18n="arcade.play">Jouer</button>
         </div>
-        <p class="wheel-feedback hidden arcade-message" id="invaders-message" role="status"></p>
         <div class="arcade-controls">
-            <button type="button" class="arcade-key" onclick="invadersShift(-1)" aria-label="Voie de gauche" data-i18n-attr="aria-label:invaders.left">◀</button>
+            <button type="button" class="arcade-key" onclick="invadersShift(-1)" aria-label="Voie de gauche" data-i18n-attr="aria-label:invaders.left">◀︎</button>
             <button type="button" class="arcade-key arcade-key-wide" onclick="invadersFire()" data-i18n="invaders.fire">💥 Tirer</button>
-            <button type="button" class="arcade-key" onclick="invadersShift(1)" aria-label="Voie de droite" data-i18n-attr="aria-label:invaders.right">▶</button>
+            <button type="button" class="arcade-key" onclick="invadersShift(1)" aria-label="Voie de droite" data-i18n-attr="aria-label:invaders.right">▶︎</button>
         </div>
+        <p class="wheel-feedback hidden arcade-message" id="invaders-message" role="status"></p>
         <p class="wheel-hint" data-i18n="invaders.hint">Touchez une voie pour y placer le vaisseau. Tirez sur les événements HORS de la période ; laissez passer les autres.</p>
         <div class="arcade-over hidden" id="invaders-over">
             <h3 data-i18n="arcade.over">Partie terminée</h3>
@@ -1353,12 +1361,12 @@
             <canvas id="breakout-canvas" class="arcade-canvas arcade-canvas-wide" role="img" aria-label="Plateau du Casse-briques" data-i18n-attr="aria-label:breakout.board_aria"></canvas>
             <button type="button" class="btn arcade-start" id="breakout-start" onclick="breakoutStart()" data-i18n="arcade.play">Jouer</button>
         </div>
-        <p class="wheel-feedback hidden arcade-message" id="breakout-message" role="status"></p>
         <div class="arcade-controls">
-            <button type="button" class="arcade-key" id="breakout-left" aria-label="Plateau vers la gauche" data-i18n-attr="aria-label:breakout.left">◀</button>
+            <button type="button" class="arcade-key" id="breakout-left" aria-label="Plateau vers la gauche" data-i18n-attr="aria-label:breakout.left">◀︎</button>
             <button type="button" class="arcade-key arcade-key-wide" onclick="breakoutLaunchNow()" data-i18n="breakout.launch">Lancer la balle</button>
-            <button type="button" class="arcade-key" id="breakout-right" aria-label="Plateau vers la droite" data-i18n-attr="aria-label:breakout.right">▶</button>
+            <button type="button" class="arcade-key" id="breakout-right" aria-label="Plateau vers la droite" data-i18n-attr="aria-label:breakout.right">▶︎</button>
         </div>
+        <p class="wheel-feedback hidden arcade-message" id="breakout-message" role="status"></p>
         <p class="wheel-hint" data-i18n="breakout.hint">Glissez le doigt sur le plateau pour déplacer la raquette ; touchez pour lancer.</p>
         <div class="arcade-over hidden" id="breakout-over">
             <h3 data-i18n="arcade.over">Partie terminée</h3>
@@ -1374,19 +1382,20 @@
         <h2 class="header-title" data-i18n="flappy.title">Flappy Clio</h2>
         <p class="modes-header-subtitle" id="flappy-status" role="status"></p>
         <p class="tetris-banner" id="flappy-banner" role="status"></p>
-        <div class="flappy-choices hidden" id="flappy-choices" role="status" aria-live="polite">
-            <p id="flappy-choice-up"></p>
-            <p id="flappy-choice-down"></p>
-        </div>
         <div class="arcade-difficulty" id="flappy-difficulty"></div>
         <div class="arcade-board" id="flappy-board">
             <canvas id="flappy-canvas" class="arcade-canvas arcade-canvas-wide" role="img" aria-label="Plateau de Flappy Clio" data-i18n-attr="aria-label:flappy.board_aria"></canvas>
             <button type="button" class="btn arcade-start" id="flappy-start" onclick="flappyStart()" data-i18n="arcade.play">Jouer</button>
         </div>
-        <p class="wheel-feedback hidden arcade-message" id="flappy-message" role="status"></p>
+        <!-- Le bouton « Voler » reste juste sous le plateau : tout ce qui change de hauteur (choix, messages) est en dessous, pour que le doigt ne bouge pas. -->
         <div class="arcade-controls">
             <button type="button" class="arcade-key arcade-key-wide" onclick="flappyFlapNow()" data-i18n="flappy.flap">🐾 Voler</button>
         </div>
+        <div class="flappy-choices hidden" id="flappy-choices" role="status" aria-live="polite">
+            <p id="flappy-choice-up"></p>
+            <p id="flappy-choice-down"></p>
+        </div>
+        <p class="wheel-feedback hidden arcade-message" id="flappy-message" role="status"></p>
         <p class="wheel-hint" data-i18n="flappy.hint">Touchez l'écran (ou la barre d'espace) pour battre des ailes. À chaque porte, passez par la date qui SUIT le dernier repère.</p>
         <div class="arcade-over hidden" id="flappy-over">
             <h3 data-i18n="arcade.over">Partie terminée</h3>
@@ -1591,7 +1600,7 @@
             <p class="eras-question" id="eras-question"></p>
             <div class="eras-ruler" role="group" aria-label="Règle des années" data-i18n-attr="aria-label:eras.ruler_aria">
                 <div class="eras-row eras-greg" id="eras-greg"></div>
-                <div class="eras-link" aria-hidden="true">↕</div>
+                <div class="eras-link" aria-hidden="true">↕︎</div>
                 <div class="eras-row eras-era" id="eras-era-row"></div>
                 <p class="eras-era-name" id="eras-era-name"></p>
             </div>
@@ -2284,6 +2293,13 @@
             <p class="geoquiz-detail" id="geoquiz-detail"></p>
             <p class="geoquiz-record" id="geoquiz-record"></p>
             <p class="geoquiz-record" id="geoquiz-reward"></p>
+            <!-- Quiz géographique du jour : envoi du score au classement (score déclaré, voir api/_lib/geoDaily.js). -->
+            <div class="geoquiz-submit hidden" id="geoquiz-submit">
+                <label class="form-label" for="geoquiz-pseudo-input" data-i18n="geoquiz.submit_label">Ton pseudo pour le classement</label>
+                <input type="text" id="geoquiz-pseudo-input" class="form-input" maxlength="20" autocomplete="nickname">
+                <button type="button" class="btn" id="geoquiz-submit-btn" onclick="geoQuizSubmitFromEnd()" data-i18n="daily.submit_btn">Envoyer mon score</button>
+                <p class="tool-small" id="geoquiz-submit-feedback" role="status" aria-live="polite"></p>
+            </div>
             <h3 class="geoquiz-setting-title" id="geoquiz-errors-title"></h3>
             <ul class="geoquiz-list geoquiz-errors" id="geoquiz-errors"></ul>
             <button type="button" class="btn" onclick="geoQuizReplay()" data-i18n="geoquiz.replay">Rejouer</button>
@@ -2467,7 +2483,7 @@
             <h4 data-i18n="tools.transmission_help_marks_title">Les petits signes sur les cartes</h4>
             <ul class="tr-help-list">
                 <li><span class="tr-help-sample"><span class="tr-role is-nassi" aria-hidden="true">♛</span></span><span data-i18n="tools.transmission_help_nassi"></span></li>
-                <li><span class="tr-help-sample"><span class="tr-role is-avbeitdin" aria-hidden="true">⚖</span></span><span data-i18n="tools.transmission_help_avbeitdin"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-role is-avbeitdin" aria-hidden="true">⚖︎</span></span><span data-i18n="tools.transmission_help_avbeitdin"></span></li>
                 <li><span class="tr-help-sample"><span class="tr-help-card is-sinai is-group" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_group"></span></li>
             </ul>
             <h4 data-i18n="tools.transmission_help_lines_title">Les lignes</h4>
@@ -2686,6 +2702,7 @@
             </div>
             <div class="tool-history-chips" id="tool-tanakh-aliyah" role="group" aria-label="Aliyot" data-i18n-attr="aria-label:tools.tanakh_aliyah_label" hidden></div>
             <div class="tool-history-chips" id="tool-tanakh-show" role="group" aria-label="Langues affichées" data-i18n-attr="aria-label:tools.tanakh_show_label"></div>
+            <hr class="tanakh-chips-sep" aria-hidden="true">
             <div class="tool-history-chips" id="tool-tanakh-vowels" role="group" aria-label="Affichage du texte" data-i18n-attr="aria-label:tools.torah_vowels_label"></div>
             <details class="tanakh-comm-panel" id="tool-tanakh-comm" hidden>
                 <summary id="tool-tanakh-comm-summary" data-i18n="tools.tanakh_comm_title">Commentateurs</summary>
@@ -3328,7 +3345,7 @@
         </div>
     </div>
 
-    <!-- ÉCRAN 5 : MODE QUIZ (QCM à 4 réponses, événement ↔ année) -->
+    <!-- ÉCRAN 5 : MODE QUIZ (QCM à 4 réponses, événement ↔︎ année) -->
     <div id="screen-quiz" class="hidden">
         <div class="game-bar">
             <div class="bar-row">
@@ -3837,7 +3854,7 @@
                         événements ? Proposez un nombre, le jeu vous dira si c'est plus ou moins.</div>
                     <div class="ecart-pair">
                         <div class="ecart-pair-event" id="ecart-event-a" data-i18n="nav.loading">Chargement…</div>
-                        <div class="ecart-pair-sep">↕</div>
+                        <div class="ecart-pair-sep">↕︎</div>
                         <div class="ecart-pair-event" id="ecart-event-b" data-i18n="nav.loading">Chargement…</div>
                     </div>
                     <div class="ecart-pair-years">
@@ -3934,6 +3951,15 @@
             <div class="modal-desc" id="modal-desc">Description explicative.</div>
             <a href="#" target="_blank" class="modal-link" id="modal-wiki" data-i18n="modal.wiki_link">Voir sur
                 Wikipédia</a>
+            <!-- « Signaler une erreur » : discret, sous le lien Wikipédia ; rempli par renderModalReport (js/app/modal.js). -->
+            <div class="modal-report-row" id="modal-report-row">
+                <a href="#" class="modal-report-link" id="modal-report" data-i18n="modal.report_link">⚑ Signaler une erreur</a>
+                <span class="modal-report-hint hidden" id="modal-report-hint">
+                    <span data-i18n="modal.report_nothing">Rien ne s'est ouvert ?</span>
+                    <span style="white-space:nowrap"><a href="#" target="_blank" rel="noopener" id="modal-report-gmail">Gmail</a> ·
+                    <button type="button" id="modal-report-copy" data-i18n="modal.report_copy">Copier l'adresse</button></span>
+                </span>
+            </div>
             <!-- « Vu aussi dans… » : le même fait raconté par d'autres thèmes (voir js/linkedEvents.js),
                  posé par renderModalLinkedEvents. -->
             <div id="modal-linked-row" class="modal-linked-row hidden">
@@ -3961,7 +3987,7 @@
         <div class="modal-content" style="max-width:420px; text-align:center;">
             <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
                 data-i18n-attr="aria-label:nav.close" onclick="closeDailyResultsModal()">×</span>
-            <div class="modal-title" id="daily-results-title">🌍 Défi du jour terminé !</div>
+            <div class="modal-title" id="daily-results-title">🌍 Quiz historique du jour terminé !</div>
 
             <div class="daily-results-summary">
                 <div class="daily-results-stat">
@@ -4089,6 +4115,13 @@
                     required data-i18n-attr="placeholder:custom.event_title_placeholder">
             </div>
             <div class="form-group">
+                <label class="form-label" for="custom-event-axe" data-i18n="custom.axis_label">Axe thématique</label>
+                <select id="custom-event-axe" class="form-input" onchange="onCustomAxisChange()"></select>
+                <input type="text" id="custom-event-axe-new" class="form-input hidden" maxlength="60"
+                    style="margin-top:8px;" placeholder="Ex: Vie quotidienne"
+                    data-i18n-attr="placeholder:custom.axis_new_placeholder,aria-label:custom.axis_new_placeholder">
+            </div>
+            <div class="form-group">
                 <label class="form-label" data-i18n="custom.event_desc_label">Description (facultatif)</label>
                 <textarea id="custom-event-desc" class="form-input" rows="3" placeholder="Quelques détails..."
                     data-i18n-attr="placeholder:custom.event_desc_placeholder"></textarea>
@@ -4208,11 +4241,23 @@
                     </span>
                 </div>
             </div>
+            <h3 class="player-profile-section" data-i18n="player_profile.country_title">Mon pays</h3>
+            <p class="settings-hint" data-i18n="player_profile.country_hint">Ton pays détermine le classement national.</p>
+            <select class="form-input player-profile-country" id="player-profile-country" aria-label="Mon pays"
+                data-i18n-attr="aria-label:player_profile.country_title" onchange="savePlayerCountry(this.value)"></select>
+            <p class="settings-hint" id="player-profile-country-status" role="status" aria-live="polite"></p>
+            <button type="button" class="player-profile-fold" id="player-profile-records-toggle" aria-expanded="false"
+                aria-controls="player-profile-records" onclick="togglePlayerRecords()">
+                <span data-i18n="player_profile.records_title">Mes records</span>
+                <span class="player-profile-fold-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="player-profile-ids hidden" id="player-profile-records"></div>
             <h3 class="player-profile-section" data-i18n="player_profile.tags_title">Mes qualificatifs</h3>
             <p class="settings-hint" data-i18n="player_profile.tags_hint">Choisis jusqu'à 5 qualificatifs qui te décrivent. Ils s'affichent sur ta fiche.</p>
             <div id="player-profile-tags"></div>
             <div class="player-profile-actions">
                 <button type="button" class="btn" id="player-profile-save" onclick="savePlayerTags()" data-i18n="player_profile.save">Enregistrer</button>
+                <button type="button" class="btn btn-secondary" onclick="openFriendsHub()" data-i18n="player_profile.friends_btn">Amis</button>
                 <button type="button" class="btn btn-secondary" onclick="closePlayerProfileModal(); openSettings()" data-i18n="player_profile.settings">Compte et réglages</button>
             </div>
             <p class="settings-hint" id="player-profile-status" role="status" aria-live="polite"></p>
@@ -4224,8 +4269,11 @@
         <div class="modal-content" style="max-width: 460px;">
             <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
                 data-i18n-attr="aria-label:nav.close" onclick="closeLeagueModal()">×</span>
-            <div class="segmented" id="league-scope-tabs" style="margin: 0 auto 16px;">
+            <!-- Quatre cases en rectangle, comme le choix du profil d'accueil (voir .profile-choices) : la ligue et les défis en haut,
+                 les classements national et mondial en bas. -->
+            <div class="profile-choices league-scope-choices" id="league-scope-tabs" style="margin: 0 0 16px;">
                 <button type="button" data-value="group" data-i18n="league.tab_group">Ligue de la semaine</button>
+                <button type="button" data-value="daily" data-i18n="league.tab_daily">Défis</button>
                 <button type="button" data-value="country" data-i18n="league.tab_country">Classement national</button>
                 <button type="button" data-value="world" data-i18n="league.tab_world">Classement mondial</button>
             </div>
@@ -4234,6 +4282,21 @@
             <div class="league-week-hint" id="league-week-hint">Ton total cette semaine : <strong
                     id="league-my-xp">0</strong> XP. Le classement se réinitialise chaque semaine.</div>
             <div id="league-list-container" class="fx-cascade"></div>
+        </div>
+    </div>
+
+    <!-- AMIS : mes amis et mes demandes d'amis (voir js/playerProfile.js ; mêmes actions que l'écran Amis) -->
+    <div id="modal-friends" class="modal-overlay hidden" onclick="if(event.target===this)closeFriendsHub()">
+        <div class="modal-content player-profile-card">
+            <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
+                data-i18n-attr="aria-label:nav.close" onclick="closeFriendsHub()">×</span>
+            <h2 class="friends-hub-title" data-i18n="friends_hub.title">Amis</h2>
+            <div class="segmented friends-hub-tabs" id="friends-hub-tabs" role="tablist">
+                <button type="button" data-value="friends" onclick="setFriendsHubTab('friends')" data-i18n="friends_hub.tab_friends">Mes amis</button>
+                <button type="button" data-value="requests" onclick="setFriendsHubTab('requests')" data-i18n="friends_hub.tab_requests">Mes demandes d'amis</button>
+            </div>
+            <div id="friends-hub-list" class="friends-hub-list"></div>
+            <p class="settings-hint" id="friends-hub-status" role="status" aria-live="polite"></p>
         </div>
     </div>
 
@@ -4343,7 +4406,7 @@
                 <p data-i18n="scoring.proximity_life_note">Une vie est retirée à chaque erreur (sauf en Entraînement),
                     quel que soit le nombre de points accordés.</p>
 
-                <h3 data-i18n="scoring.speed_title">⚡ Bonus de rapidité (Chrono et Expert)</h3>
+                <h3 data-i18n="scoring.speed_title">⚡︎ Bonus de rapidité (Chrono et Expert)</h3>
                 <p data-i18n="scoring.speed_desc">Sur les modes chronométrés Chrono et Expert, une bonne réponse donnée
                     en moins de 3 secondes confère jusqu'à +50 points supplémentaires (dégressif jusqu'à 0 au-delà de 15
                     secondes).</p>
@@ -4442,6 +4505,21 @@
         </div>
     </div>
 
+    <!-- INVITATION AUX NOTIFICATIONS « CE JOUR-LÀ » : posée une seule fois, à la première visite de l'écran (app native
+         seulement, voir js/app/onthisday.js: onThisDayMaybeAsk). Pas de fermeture par le fond : un appui égaré ne doit pas
+         décider à la place du joueur. Oui ou non, on ne la redemande jamais ; le choix se change dans Réglages. -->
+    <div id="modal-otd-notif" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="otd-notif-title">
+        <div class="modal-content" style="max-width:400px; text-align:center;">
+            <h2 class="modal-title" id="otd-notif-title" data-i18n="tools.onthisday_ask_title">Un fait d'histoire chaque jour ?</h2>
+            <p style="font-size:16px; color:var(--text-dark); margin-bottom:12px;" data-i18n="tools.onthisday_ask_body">Recevez chaque midi une notification pour découvrir ce qui s'est passé ce jour-là dans l'histoire.</p>
+            <p class="settings-hint" style="margin-bottom:22px;" data-i18n="tools.onthisday_ask_hint">Vous pourrez changer d'avis à tout moment dans les Réglages.</p>
+            <div style="display:flex; gap:15px; justify-content:center;">
+                <button type="button" class="btn btn-secondary" id="otd-notif-no" onclick="onThisDayAnswer(false)" data-i18n="tools.onthisday_ask_no">Non merci</button>
+                <button type="button" class="btn" id="otd-notif-yes" onclick="onThisDayAnswer(true)" data-i18n="tools.onthisday_ask_yes">Oui, je veux</button>
+            </div>
+        </div>
+    </div>
+
     <div id="modal-settings" class="modal-overlay hidden" onclick="if(event.target===this)closeSettings()">
         <div class="modal-content" style="max-width:420px;">
             <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
@@ -4494,6 +4572,34 @@
             </div>
 
             <div class="settings-group">
+                <div class="settings-label" data-i18n="settings.wallpaper_label">Fond d'écran</div>
+                <div class="segmented" id="settings-wallpaper">
+                    <button type="button" data-value="none" data-i18n="settings.wallpaper_none">Aucun</button>
+                    <button type="button" data-value="sand" data-i18n="settings.wallpaper_sand">Sable</button>
+                    <button type="button" data-value="sky" data-i18n="settings.wallpaper_sky">Ciel</button>
+                    <button type="button" data-value="sage" data-i18n="settings.wallpaper_sage">Sauge</button>
+                    <button type="button" data-value="slate" data-i18n="settings.wallpaper_slate">Ardoise</button>
+                </div>
+                <p class="settings-hint" data-i18n="settings.wallpaper_hint">Un fond de couleur douce, visible derrière les écrans. Il s'adapte au mode clair ou sombre.</p>
+            </div>
+
+            <div class="settings-group">
+                <div class="settings-label" data-i18n="settings.motif_label">Motif</div>
+                <div class="segmented" id="settings-motif">
+                    <button type="button" data-value="none" data-i18n="settings.motif_none">Aucun</button>
+                    <button type="button" data-value="dots" data-i18n="settings.motif_dots">Points</button>
+                    <button type="button" data-value="grid" data-i18n="settings.motif_grid">Quadrillage</button>
+                    <button type="button" data-value="meander" data-i18n="settings.motif_meander">Frise</button>
+                </div>
+                <div class="segmented" id="settings-motif-intensity" role="group" aria-label="Intensité du motif">
+                    <button type="button" data-value="low" data-i18n="settings.motif_intensity_low">Discret</button>
+                    <button type="button" data-value="medium" data-i18n="settings.motif_intensity_medium">Moyen</button>
+                    <button type="button" data-value="high" data-i18n="settings.motif_intensity_high">Marqué</button>
+                </div>
+                <p class="settings-hint" data-i18n="settings.motif_hint">Un tracé discret répété sur le fond, sous les cartes et les frises.</p>
+            </div>
+
+            <div class="settings-group">
                 <div class="settings-label" data-i18n="settings.sound_label">Son immersif</div>
                 <div class="segmented" id="settings-sound">
                     <button type="button" data-value="on" data-i18n="settings.sound_on">Activé</button>
@@ -4538,18 +4644,19 @@
                     <button type="button" data-value="off" data-i18n="settings.notifications_off">Désactivées</button>
                 </div>
                 <p class="settings-hint" data-i18n="settings.notifications_hint">Rappels pour garder ta série et ne pas
-                    manquer le Défi du jour. Disponible dans l'app iOS (pas sur le web).</p>
+                    manquer le Quiz historique du jour. Disponible dans l'app iOS (pas sur le web).</p>
             </div>
 
             <div class="settings-group hidden" id="settings-group-notif-types">
                 <div class="settings-label" data-i18n="settings.notif_types_label">Quelles notifications ?</div>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_streak">Série en danger (20 h)</span><input type="checkbox" data-notif-type="streak"></label>
-                <label class="notif-type-row"><span data-i18n="settings.notif_type_daily">Défi du jour disponible (9 h)</span><input type="checkbox" data-notif-type="daily"></label>
+                <label class="notif-type-row"><span data-i18n="settings.notif_type_daily">Quiz historique du jour disponible (9 h)</span><input type="checkbox" data-notif-type="daily"></label>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_recap">Récap hebdomadaire (dimanche, 19 h)</span><input type="checkbox" data-notif-type="recap"></label>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_review">Événements à réviser</span><input type="checkbox" data-notif-type="review"></label>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_duel">Rappel de duel</span><input type="checkbox" data-notif-type="duel"></label>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_milestone">Palier de série atteignable demain</span><input type="checkbox" data-notif-type="milestone"></label>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_comeback">Retour après quelques jours d'absence</span><input type="checkbox" data-notif-type="comeback"></label>
+                <label class="notif-type-row"><span data-i18n="settings.notif_type_onthisday">Ce jour-là dans l'histoire (12 h 30)</span><input type="checkbox" data-notif-type="onthisday"></label>
                 <p class="settings-hint" data-i18n="settings.notif_types_hint">Décoche les rappels que tu ne veux pas recevoir.</p>
             </div>
 
@@ -4673,6 +4780,7 @@
 
     <!-- MODULES JAVASCRIPT MODULAIRES HISTORIAXE -->
     <script src="js/escape.js"></script>
+    <script src="js/reportError.js"></script>
     <script src="js/streakCore.js"></script>
     <script src="js/srs.js"></script>
     <script src="js/storage.js"></script>
@@ -4780,6 +4888,8 @@
     <script src="js/app/citations.js"></script>
     <script src="js/app/countries.js"></script>
     <script src="js/cityGameCore.js"></script>
+    <script src="js/geoDailyMixCore.js"></script>
+    <script src="js/geoWeeklyMixCore.js"></script>
     <script src="js/cityHistoryCore.js"></script>
     <script src="js/cityPhotoCore.js"></script>
     <script src="js/rankOrderCore.js"></script>

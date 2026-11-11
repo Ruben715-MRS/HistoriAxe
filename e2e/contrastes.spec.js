@@ -27,8 +27,11 @@ test.use({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
 const AXE = require.resolve('axe-core/axe.min.js');
 const THEMES = [['light', 'clair'], ['dark', 'sombre']];
 
+// Le changement de thème déclenche des transitions de couleur (le fond des boutons, 0,2 s) : axe mesurerait
+// l'ancienne couleur, à mi-chemin. On attend donc la fin des animations, comme pour les révélations.
 async function appliquerLApparence(page, apparence) {
     await page.evaluate(a => { appSettings.appearance = a; applyAppearance(); }, apparence);
+    await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => null))));
 }
 
 // --- 1. axe-core ------------------------------------------------------------

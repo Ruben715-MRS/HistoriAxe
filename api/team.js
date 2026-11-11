@@ -155,7 +155,7 @@ async function contribute(body) {
     const me = await playerOf(body.deviceId);
     if (!me) throw httpError(404, 'Rejoignez d\'abord l\'équipe.');
     const level = Profile.sanitizeLevel(body.level);
-    if (level) await query('update team_members set level = $3 where code = $1 and player_id = $2', [code, me.id, level]);
+    if (level) await query('update team_members set level = greatest(level, $3) where code = $1 and player_id = $2', [code, me.id, level]);
     const result = await creditTeam(code, me.id, body.stars, 'path');
     if (!result) throw httpError(404, 'Rejoignez d\'abord l\'équipe.');
     return result;
@@ -208,8 +208,8 @@ async function setLevel(body) {
     const me = await playerOf(body.deviceId);
     if (!me) throw httpError(404, 'Rejoignez d\'abord l\'équipe.');
     const team = await loadTeam(code);
-    if (me.id === team.teacher_id) await query('update class_teams set leader_level = $2 where code = $1', [code, level]);
-    else await query('update team_members set level = $3 where code = $1 and player_id = $2', [code, me.id, level]);
+    if (me.id === team.teacher_id) await query('update class_teams set leader_level = greatest(leader_level, $2) where code = $1', [code, level]);
+    else await query('update team_members set level = greatest(level, $3) where code = $1 and player_id = $2', [code, me.id, level]);
     return { ok: true };
 }
 

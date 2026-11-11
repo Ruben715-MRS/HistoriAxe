@@ -140,6 +140,7 @@ test('« Défis » déplie le choix entre les deux défis', async ({ page }) => 
     await page.locator('#btn-daily').click();
     await expect(page.locator('#challenge-picker')).toBeVisible();
     await expect(page.locator('#btn-challenge-daily')).toBeVisible();
+    await expect(page.locator('#btn-challenge-geo-daily')).toBeVisible();
     await expect(page.locator('#btn-challenge-weekly')).toBeVisible();
 
     // Replié par un second appui : c'est un dépliant, pas un aller simple.

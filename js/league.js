@@ -1,11 +1,13 @@
 // =========================================================================
 // === HISTORIAXE — LIGUE HEBDOMADAIRE ET CLASSEMENTS (voir api/league.js) ===
 // =========================================================================
-// Trois onglets sur le même XP vérifié de la semaine :
+// Quatre onglets. Les trois premiers portent sur le même XP vérifié de la semaine :
 //   - la ligue : un groupe d'une trentaine de joueurs, tiré au hasard, qui se réinitialise chaque lundi ;
 //   - le classement national : les joueurs qui ont déclaré le même pays (choisi ici, une fois) ;
 //   - le classement mondial : tous les joueurs.
 // Les deux derniers n'apparaissent qu'à partir d'un minimum de joueurs actifs (voir api/league.js).
+// Le quatrième, « Défis », montre les classements des défis l'un sous l'autre : le Quiz historique du jour (score vérifié par le
+// serveur), le Quiz géographique du jour et le Défi hebdomadaire (scores déclarés, bornés par le serveur — voir api/_lib/geoDaily.js).
 
 let leagueScope = 'group';
 
@@ -59,40 +61,130 @@ function renderLeagueRow(entry, isMe) {
         <div class="leaderboard-row${isMe ? ' leaderboard-row-me' : ''}">
             <span class="leaderboard-rank">${medal}</span>
             ${renderLeagueLevel(entry.level)}
-            <button type="button" class="leaderboard-pseudo" onclick="openLeagueEntryProfile(${idx})">${escapeHtml(entry.pseudo)}${isMe ? ' <em>' + t('league.you_suffix') + '</em>' : ''}</button>
+            <button type="button" class="leaderboard-pseudo" onclick="openLeagueEntryProfile(${idx})">${escapeHtml(entry.pseudo)}${entry.isFriend ? ' <span class="leaderboard-friend-mark" role="img" title="' + escapeHtml(t('league.friend_aria')) + '" aria-label="' + escapeHtml(t('league.friend_aria')) + '">🤝</span>' : ''}${isMe ? ' <em>' + t('league.you_suffix') + '</em>' : ''}</button>
             <span class="leaderboard-score">${entry.xp} XP</span>
         </div>
     `;
 }
 
-// Sélecteur de pays (liste fermée de TeamProfile, noms affichés dans la langue de l'app).
+// Pays du joueur, en texte (drapeau + nom). Il se modifie dans la fiche personnelle : une seule source (voir js/playerProfile.js).
 function renderLeagueCountryPicker(current) {
     const lang = (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr';
+    if (!current) {
+        return `
+        <div class="league-country-row">
+            <button type="button" class="btn" onclick="openCountryFromLeague()">${escapeHtml(t('league.country_choose'))}</button>
+        </div>
+        <div class="daily-leaderboard-empty">${escapeHtml(t('league.country_prompt'))}</div>
+    `;
+    }
     const names = new Intl.DisplayNames([lang], { type: 'region' });
-    const countries = TeamProfile.COUNTRIES
-        .map(code => ({ code: code, label: names.of(code) || code }))
-        .sort((a, b) => a.label.localeCompare(b.label, lang));
-    const options = `<option value="">${escapeHtml(t('league.country_placeholder'))}</option>` + countries
-        .map(c => `<option value="${c.code}"${c.code === current ? ' selected' : ''}>${escapeHtml(c.label)}</option>`)
-        .join('');
-    const prompt = current ? '' : `<div class="daily-leaderboard-empty">${t('league.country_prompt')}</div>`;
+    const flag = typeof isoToFlagEmoji === 'function' ? isoToFlagEmoji(current) + ' ' : '';
     return `
         <div class="league-country-row">
-            <label>${escapeHtml(t('league.country_label'))}
-                <select onchange="setLeagueCountry(this.value)">${options}</select>
-            </label>
+            <span>${escapeHtml(t('league.country_label'))} <b>${escapeHtml(flag + (names.of(current) || current))}</b></span>
+            <button type="button" class="team-copy" onclick="openCountryFromLeague()">${escapeHtml(t('league.country_edit'))}</button>
         </div>
-        ${prompt}
     `;
 }
 
-function setLeagueCountry(country) {
-    if (typeof HistoriAxeAPI === 'undefined' || !HistoriAxeAPI.isConfigured()) return;
-    HistoriAxeAPI.setWeeklyLeagueCountry({
-        deviceId: getOrCreateDeviceId(),
-        isoWeek: getIsoWeekString(),
-        country: country
-    }).then(() => renderLeagueModal());
+// Ouvre la fiche personnelle, où le pays se modifie (la ligue est fermée d'abord).
+function openCountryFromLeague() {
+    closeLeagueModal();
+    openPlayerProfileModal();
+}
+
+// --- Onglet « Défi du jour » : les deux classements du jour, affichés ensemble -------------------------------
+
+function renderLeagueDailyRow(entry, isMe, detail) {
+    let medal = '#' + entry.rank;
+    if (entry.rank === 1) medal = '🥇';
+    else if (entry.rank === 2) medal = '🥈';
+    else if (entry.rank === 3) medal = '🥉';
+    return `
+        <div class="leaderboard-row league-challenge-row${isMe ? ' leaderboard-row-me' : ''}">
+            <span class="leaderboard-rank">${medal}</span>
+            <span class="leaderboard-pseudo">${escapeHtml(entry.pseudo)}${isMe ? ' <em>' + t('league.you_suffix') + '</em>' : ''}</span>
+            <span class="leaderboard-score">${entry.score} pts</span>
+            <span class="leaderboard-time">${detail}</span>
+        </div>
+    `;
+}
+
+// Une section du classement du jour : son titre, ses lignes (celles du top, puis la mienne si je suis plus bas), ou un message.
+function renderLeagueDailySection(title, res, detailOf, note) {
+    let body;
+    if (!res || !res.ok) {
+        body = `<div class="daily-leaderboard-empty">${t('daily.leaderboard_error')}</div>`;
+    } else {
+        const entries = res.data.entries || [];
+        if (entries.length === 0) {
+            body = `<div class="daily-leaderboard-empty">${t('daily.leaderboard_empty')}</div>`;
+        } else {
+            body = entries.map(e => renderLeagueDailyRow(e, !!(res.data.me && res.data.me.rank === e.rank && res.data.me.pseudo === e.pseudo), detailOf(e))).join('');
+            const me = res.data.me;
+            if (me && !entries.some(e => e.rank === me.rank && e.pseudo === me.pseudo)) body += renderLeagueDailyRow(me, true, detailOf(me));
+        }
+    }
+    return `<section class="league-daily-section"><h3 class="daily-leaderboard-title">${title}</h3>${body}${note ? `<p class="tool-small">${note}</p>` : ''}</section>`;
+}
+
+// Le formulaire d'envoi du score géographique du jour, quand la partie est jouée mais pas encore classée.
+function renderLeagueGeoSubmit() {
+    const pseudo = typeof pseudoLoad === 'function' ? pseudoLoad() : '';
+    return `
+        <div class="league-geo-submit">
+            <p class="tool-small">${t('geoquiz.submit_prompt')}</p>
+            <input type="text" id="league-geo-pseudo" class="form-input" maxlength="20" autocomplete="nickname" value="${escapeHtml(pseudo)}" aria-label="${escapeHtml(t('geoquiz.submit_label'))}">
+            <button type="button" class="btn" onclick="leagueSubmitGeoDaily()">${t('daily.submit_btn')}</button>
+        </div>
+    `;
+}
+
+// Le formulaire d'envoi du score du Défi hebdomadaire, quand la partie est jouée mais pas encore classée.
+function renderLeagueWeeklySubmit() {
+    const pseudo = typeof pseudoLoad === 'function' ? pseudoLoad() : '';
+    return `
+        <div class="league-geo-submit">
+            <p class="tool-small">${t('geoquiz.submit_prompt')}</p>
+            <input type="text" id="league-weekly-pseudo" class="form-input" maxlength="20" autocomplete="nickname" value="${escapeHtml(pseudo)}" aria-label="${escapeHtml(t('geoquiz.submit_label'))}">
+            <button type="button" class="btn" onclick="leagueSubmitWeekly()">${t('daily.submit_btn')}</button>
+        </div>
+    `;
+}
+
+function leagueSubmitWeekly() {
+    const input = document.getElementById('league-weekly-pseudo');
+    const pseudo = input ? input.value.trim() : '';
+    if (!pseudo) { if (input) input.focus(); return; }
+    geoQuizSubmitWeeklyScore(pseudo).then(res => { if (res.ok) renderLeagueModal(); });
+}
+
+function leagueSubmitGeoDaily() {
+    const input = document.getElementById('league-geo-pseudo');
+    const pseudo = input ? input.value.trim() : '';
+    if (!pseudo) { if (input) input.focus(); return; }
+    geoQuizSubmitDailyScore(pseudo).then(res => { if (res.ok) renderLeagueModal(); });
+}
+
+function renderLeagueDaily(container) {
+    const date = getDailySeedString();
+    const week = DailyEngine.getWeeklySeedString();
+    const deviceId = getOrCreateDeviceId();
+    const state = typeof geoQuizStateLoad === 'function' ? geoQuizStateLoad() : { daily: {}, weekly: {} };
+    Promise.all([
+        HistoriAxeAPI.getDailyLeaderboard({ lang: currentDailyLang(), date: date, deviceId: deviceId, limit: 10 }),
+        HistoriAxeAPI.getGeoDailyLeaderboard({ date: date, deviceId: deviceId, limit: 10 }),
+        HistoriAxeAPI.getWeeklyMixLeaderboard({ lang: currentDailyLang(), isoWeek: week, deviceId: deviceId, limit: 10 })
+    ]).then(([hist, geo, weekly]) => {
+        if (leagueScope !== 'daily') return; // l'utilisateur a changé d'onglet entre-temps
+        let html = renderLeagueDailySection(t('league.daily_history'), hist, e => e.timeSeconds + 's', '');
+        html += renderLeagueDailySection(t('league.daily_geo'), geo, e => e.correct + '/' + e.total, t('league.daily_geo_note'));
+        if (geo && geo.ok && !geo.data.me && state.daily && state.daily[date]) html += renderLeagueGeoSubmit();
+        html += renderLeagueDailySection(t('league.weekly_title'), weekly, e => e.correct + '/' + e.total, t('league.weekly_note'));
+        if (weekly && weekly.ok && !weekly.data.me && state.weekly && state.weekly[week]) html += renderLeagueWeeklySubmit();
+        container.innerHTML = html;
+    });
 }
 
 function renderLeagueModal() {
@@ -111,10 +203,11 @@ function renderLeagueModal() {
     const titleEl = document.getElementById('league-title');
     if (titleEl) titleEl.classList.toggle('hidden', leagueScope !== 'group');
 
+    if (leagueScope === 'daily' && hintEl) hintEl.textContent = t('league.daily_hint');
     const setHintXp = (xp, key, prefix) => {
         if (hintEl) hintEl.innerHTML = (prefix || '') + t(key, { xp: `<strong id="league-my-xp">${xp}</strong>` });
     };
-    setHintXp('–', leagueScope === 'group' ? 'league.week_hint' : 'league.week_hint_ranking');
+    if (leagueScope !== 'daily') setHintXp('–', leagueScope === 'group' ? 'league.week_hint' : 'league.week_hint_ranking');
 
     const container = document.getElementById('league-list-container');
     if (!container) return;
@@ -125,6 +218,8 @@ function renderLeagueModal() {
     }
 
     container.innerHTML = `<div class="daily-leaderboard-empty">${t('league.loading')}</div>`;
+
+    if (leagueScope === 'daily') { renderLeagueDaily(container); return; }
 
     const scope = leagueScope;
     const deviceId = getOrCreateDeviceId();

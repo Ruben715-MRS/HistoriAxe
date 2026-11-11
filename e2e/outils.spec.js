@@ -2423,4 +2423,46 @@ test('pur et impur : signes, tableau filtré, oiseaux, sauterelles, mélanges', 
     await expect(page.locator('#food-m-rows')).toContainText('trois');
     await page.locator('#screen-tool-foodlaws .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
+
+test('arbres (généalogie, chaîne de transmission) : deux doigts qui s\'écartent agrandissent, qui se rapprochent rétrécissent ; les boutons − / + restent', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(String(e)));
+    const cdp = await page.context().newCDPSession(page);
+    const pincer = async (selecteur, depart, arrivee) => {
+        const box = await page.locator(selecteur).boundingBox();
+        const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+        const doigts = d => [{ x: cx - d, y: cy, id: 1 }, { x: cx + d, y: cy, id: 2 }];
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: doigts(depart) });
+        const pas = 10;
+        const sens = arrivee > depart ? 1 : -1;
+        for (let d = depart + sens * pas; sens > 0 ? d <= arrivee : d >= arrivee; d += sens * pas) {
+            await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: doigts(d) });
+        }
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+    const echelle = id => page.locator(`#${id}`).evaluate(el => el.getBoundingClientRect().width / el.offsetWidth);
+
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Généalogie biblique' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-genealogy');
+    const gen0 = await echelle('gen-stage');
+    await pincer('#gen-view', 20, 90);
+    const gen1 = await echelle('gen-stage');
+    expect(gen1).toBeGreaterThan(gen0);
+    await pincer('#gen-view', 90, 10);
+    expect(await echelle('gen-stage')).toBeLessThan(gen1);
+    // Le bouton − rétrécit toujours, depuis le plus grand cran.
+    await pincer('#gen-view', 20, 90);
+    const gen2 = await echelle('gen-stage');
+    await page.locator('#screen-tool-genealogy .btn[aria-label="Rétrécir"]').click();
+    expect(await echelle('gen-stage')).toBeLessThan(gen2);
+    await page.locator('#screen-tool-genealogy .back-btn').click();
+
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Chaîne de transmission' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
+    const tr0 = await echelle('tr-stage');
+    await pincer('#tr-view', 20, 90);
+    expect(await echelle('tr-stage')).toBeGreaterThan(tr0);
+    expect(errors).toEqual([]);
 });

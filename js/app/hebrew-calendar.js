@@ -1,7 +1,7 @@
 // =========================================================================
 // === CALENDRIER HÉBRAÏQUE ET FÊTES (écran de l'Atelier) ===
 // =========================================================================
-// Quatre onglets : un convertisseur (jour grégorien ↔ jour hébraïque, avec les fêtes du jour), les fêtes d'une année hébraïque (Israël ou
+// Quatre onglets : un convertisseur (jour grégorien ↔︎ jour hébraïque, avec les fêtes du jour), les fêtes d'une année hébraïque (Israël ou
 // diaspora, avec leur source), les mois de l'année avec leur longueur et leur date, et la règle du calendrier (cycle de 19 ans, retards de
 // Roch Hachana, jeûnes déplacés). Les calculs sont dans js/hebrewCalendarCore.js (pur, testé). Tout ce qui vient de la saisie passe par
 // textContent, jamais par du HTML. Le contenu religieux est écrit à la main : à relire par une personne compétente.

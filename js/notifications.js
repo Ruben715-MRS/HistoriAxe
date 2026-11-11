@@ -25,6 +25,14 @@ var HistoriAxeNotifications = (function () {
         WEEKLY_RECAP: 1003,
         STREAK_MILESTONE: 1004
     };
+    // « Ce jour-là dans l'histoire » : un rappel par jour sur les 14 prochains jours (ids 1030 à 1043), car le texte
+    // change chaque jour. Sur option : décoché tant que le joueur n'a pas accepté (voir askOnThisDay).
+    var ONTHISDAY_BASE_ID = 1030;
+    var ONTHISDAY_DAYS = 14;
+    var ONTHISDAY_HOUR = 12;
+    var ONTHISDAY_MINUTE = 30;
+    var ONTHISDAY_ROUTE = 'onthisday';
+    var ONTHISDAY_DATA_URL = 'assets/onthisday/fr.json';
     // Retour après inactivité : un rappel à J+3, un à J+7 (ids 1020, 1021), jamais plus. Chaque ouverture de
     // l'app les reprogramme, donc ils ne partent que si le joueur n'est pas revenu entre-temps.
     var COMEBACK_BASE_ID = 1020;
@@ -42,8 +50,11 @@ var HistoriAxeNotifications = (function () {
         review: 'notifReview',
         duel: 'notifDuel',
         milestone: 'notifMilestone',
-        comeback: 'notifComeback'
+        comeback: 'notifComeback',
+        onthisday: 'notifOnThisDay'
     };
+    // Types « sur option » : actifs seulement si le joueur les a explicitement acceptés (true), pas par défaut.
+    var OPT_IN = { onthisday: true };
     // Rappels « n événements à réviser » : un par jour à venir, ids 1010, 1011, 1012… (voir
     // scheduleReviewReminders). REVIEW_SLOTS doit couvrir l'horizon de SRS.planReminders.
     var REVIEW_BASE_ID = 1010;
@@ -81,9 +92,10 @@ var HistoriAxeNotifications = (function () {
     function typeEnabled(type) {
         if (!userEnabled()) return false;
         try {
-            return !(typeof appSettings !== 'undefined' && appSettings && appSettings[TYPE_SETTING[type]] === false);
+            var value = (typeof appSettings !== 'undefined' && appSettings) ? appSettings[TYPE_SETTING[type]] : undefined;
+            return OPT_IN[type] ? value === true : value !== false;
         } catch (e) {
-            return true;
+            return !OPT_IN[type];
         }
     }
 
@@ -312,6 +324,156 @@ var HistoriAxeNotifications = (function () {
         } catch (e) {}
     }
 
+    // --- Ce jour-là dans l'histoire : « Le 11 novembre dans l'histoire » + le fait phare du jour (js/onThisDayCore.js,
+    // assets/onthisday/fr.json). Les faits ne sont écrits qu'en français : dans une autre langue, le rappel annonce la date
+    // sans citer de fait. Toucher la notification ouvre directement l'écran (voir listenForTaps).
+    var onThisDayData = null;
+    var onThisDayLoading = null;
+
+    function loadOnThisDayData() {
+        if (onThisDayData) return Promise.resolve(onThisDayData);
+        if (typeof fetch !== 'function') return Promise.resolve(null);
+        if (!onThisDayLoading) {
+            onThisDayLoading = fetch(ONTHISDAY_DATA_URL)
+                .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+                .then(function (json) { onThisDayData = json; return json; })
+                .catch(function () { onThisDayLoading = null; return null; });
+        }
+        return onThisDayLoading;
+    }
+
+    function currentLang() {
+        try {
+            return (typeof appSettings !== 'undefined' && appSettings && appSettings.lang) || 'fr';
+        } catch (e) {
+            return 'fr';
+        }
+    }
+
+    // La date en toutes lettres, sans année : « 1er janvier », « 11 novembre » en français ; Intl pour les autres langues.
+    function dateLabel(date, lang) {
+        if (lang === 'fr' && typeof OnThisDayCore !== 'undefined') {
+            var d = date.getDate();
+            return (d === 1 ? '1er' : String(d)) + ' ' + OnThisDayCore.monthName(date.getMonth() + 1);
+        }
+        try {
+            return new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long' }).format(date);
+        } catch (e) {
+            return date.getDate() + '/' + (date.getMonth() + 1);
+        }
+    }
+
+    // Le texte d'un jour donné : { title, body }. `data` peut être null (données indisponibles) : texte sans fait.
+    function onThisDayContent(date, data, lang, tFn) {
+        var label = dateLabel(date, lang);
+        var title = tFn('notifications.onthisday_title', { date: label });
+        var body = tFn('notifications.onthisday_body', { date: label });
+        if (lang === 'fr' && data && data.days && typeof OnThisDayCore !== 'undefined') {
+            var key = OnThisDayCore.dayKey(date.getMonth() + 1, date.getDate());
+            var entries = (key && data.days[key]) || [];
+            if (entries.length) {
+                var top = OnThisDayCore.sortEntries(entries)[0];
+                body = tFn('notifications.onthisday_body_fact', {
+                    year: OnThisDayCore.yearLabel(top.annee),
+                    fact: top.titre
+                });
+            }
+        }
+        return { title: title, body: body };
+    }
+
+    function cancelOnThisDay() {
+        for (var i = 0; i < ONTHISDAY_DAYS; i++) cancel(ONTHISDAY_BASE_ID + i);
+    }
+
+    // Une notification par jour à 12 h 30 sur les 14 prochains jours, reprogrammée à chaque ouverture de l'app : un joueur
+    // qui ne revient plus n'en reçoit donc plus au bout de deux semaines. Aujourd'hui compte seulement si 12 h 30 n'est pas passée.
+    function scheduleOnThisDay() {
+        if (!isSupported()) return Promise.resolve();
+        if (!typeEnabled('onthisday')) { cancelOnThisDay(); return Promise.resolve(); }
+        return loadOnThisDayData().then(function (data) {
+            try {
+                cancelOnThisDay();
+                var tFn = (typeof t === 'function') ? t : function (key) { return key; };
+                var lang = currentLang();
+                for (var i = 0; i < ONTHISDAY_DAYS; i++) {
+                    var at = new Date();
+                    at.setDate(at.getDate() + i);
+                    at.setHours(ONTHISDAY_HOUR, ONTHISDAY_MINUTE, 0, 0);
+                    if (at.getTime() <= Date.now()) continue;
+                    var content = onThisDayContent(at, data, lang, tFn);
+                    scheduleOne({
+                        id: ONTHISDAY_BASE_ID + i,
+                        title: content.title,
+                        body: content.body,
+                        schedule: { at: at },
+                        extra: { route: ONTHISDAY_ROUTE }
+                    });
+                }
+            } catch (e) {}
+        });
+    }
+
+    // --- Toucher une notification : ouvre l'écran voulu. Au démarrage à froid, l'écran d'accueil s'affiche après
+    // l'enregistrement de l'écouteur : la route est donc mise en attente, puis appliquée par flushRoute() une fois l'app prête.
+    var pendingRoute = null;
+    var appReady = false;
+
+    function listenForTaps() {
+        if (!isSupported()) return;
+        try {
+            plugin().addListener('localNotificationActionPerformed', function (event) {
+                var extra = event && event.notification && event.notification.extra;
+                if (extra && extra.route) {
+                    pendingRoute = extra.route;
+                    if (appReady) flushRoute();
+                }
+            });
+        } catch (e) {}
+    }
+
+    function visible(id) {
+        var el = typeof document !== 'undefined' ? document.getElementById(id) : null;
+        return !!(el && !el.classList.contains('hidden'));
+    }
+
+    // À appeler une fois l'écran d'accueil affiché. Une partie en cours n'est jamais interrompue.
+    function flushRoute() {
+        appReady = true;
+        var route = pendingRoute;
+        pendingRoute = null;
+        if (!route) return;
+        try {
+            if (visible('screen-game') || visible('screen-quiz')) return;
+            if (route === ONTHISDAY_ROUTE && typeof openTool === 'function') openTool('onthisday', 'screen-tools');
+        } catch (e) {}
+    }
+
+    // --- Invitation (écran « Ce jour-là dans l'histoire », première visite) : jamais pour qui a coupé les notifications.
+    function shouldAskOnThisDay() {
+        if (!isSupported() || !userEnabled()) return false;
+        if (typeof appSettings === 'undefined' || !appSettings) return false;
+        return !appSettings.onThisDayAsked && appSettings.notifOnThisDay !== true;
+    }
+
+    // Réponse du joueur. Oui : on demande l'autorisation iOS puis on programme ; si elle est refusée, le réglage retombe à faux
+    // pour ne pas afficher « activé » alors que rien ne partira. Non : on ne redemande jamais (réglable ensuite dans Réglages).
+    function answerOnThisDay(accepted) {
+        appSettings.onThisDayAsked = true;
+        appSettings.notifOnThisDay = !!accepted;
+        if (typeof settingsSave === 'function') settingsSave(appSettings);
+        if (!accepted) { cancelOnThisDay(); return Promise.resolve(false); }
+        return requestPermission().then(function (granted) {
+            if (!granted) {
+                appSettings.notifOnThisDay = false;
+                if (typeof settingsSave === 'function') settingsSave(appSettings);
+                return false;
+            }
+            scheduleAll();
+            return true;
+        });
+    }
+
     // Programme chaque type selon les réglages ; un type décoché est annulé. Les rappels de duel sont
     // ponctuels (programmés à la création du duel) : ici on ne fait qu'annuler s'ils sont décochés.
     function scheduleAll() {
@@ -321,6 +483,7 @@ var HistoriAxeNotifications = (function () {
         scheduleReviewReminders();
         scheduleStreakMilestone();
         scheduleComeback();
+        scheduleOnThisDay();
         if (!typeEnabled('duel')) cancelDuelNudges();
     }
 
@@ -378,6 +541,7 @@ var HistoriAxeNotifications = (function () {
         cancelReviewReminders();
         cancel(IDS.STREAK_MILESTONE);
         cancelComeback();
+        cancelOnThisDay();
         cancelDuelNudges();
     }
 
@@ -391,6 +555,11 @@ var HistoriAxeNotifications = (function () {
         scheduleStreakReminder: scheduleStreakReminder,
         scheduleReviewReminders: scheduleReviewReminders,
         scheduleDuelNudge: scheduleDuelNudge,
+        scheduleOnThisDay: scheduleOnThisDay,
+        shouldAskOnThisDay: shouldAskOnThisDay,
+        answerOnThisDay: answerOnThisDay,
+        listenForTaps: listenForTaps,
+        flushRoute: flushRoute,
         cancelAll: cancelAll
     };
 })();

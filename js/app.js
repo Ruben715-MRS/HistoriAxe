@@ -56,6 +56,7 @@ function syncOnAppStart() {
 
 window.onload = async () => {
     applyAppearance();
+    applyWallpaper();
     applyOrientationLayout();
     initSettingsControls();
     initModesGroups();
@@ -90,6 +91,8 @@ window.onload = async () => {
     // permission a déjà été accordée — jamais demandée au démarrage.
     if (typeof HistoriAxeNotifications !== 'undefined' && HistoriAxeNotifications.isSupported()) {
         HistoriAxeNotifications.refreshAll();
+        // Toucher une notification ouvre l'écran voulu (voir flushRoute plus bas, une fois l'accueil affiché).
+        HistoriAxeNotifications.listenForTaps();
         try {
             if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
                 window.Capacitor.Plugins.App.addListener('appStateChange', (state) => {
@@ -102,6 +105,8 @@ window.onload = async () => {
     // L'écran d'accueil n'est qu'un écran de chargement (visible dès l'ouverture de la page) :
     // une fois tout prêt, on passe définitivement au menu principal, sans retour possible.
     showScreen('screen-categories', 'fade');
+    // Une notification touchée au démarrage : on ouvre son écran maintenant que l'accueil est là.
+    if (typeof HistoriAxeNotifications !== 'undefined') HistoriAxeNotifications.flushRoute();
     // Premier lancement : le choix du profil d'accueil, avant le tutoriel (js/app/first-profile.js).
     if (typeof profileChoiceNeeded === 'function' && profileChoiceNeeded()) showFirstProfileChooser();
     // Lien ou QR code d'une classe (?classe=CODE) : on ouvre directement le salon des élèves.

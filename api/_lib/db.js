@@ -86,6 +86,43 @@ async function ensureSchema() {
             create index if not exists idx_daily_scores_player
                 on daily_scores (player_id);
         `);
+        // Quiz géographique du jour (voir api/scores.js, kind « geo », et api/_lib/geoDaily.js) : un score déclaré
+        // par joueur et par jour, le même tirage pour tous (donc sans langue).
+        await query(`
+            create table if not exists geo_daily_scores (
+                id             bigserial primary key,
+                player_id      uuid not null references players(id) on delete cascade,
+                challenge_date date not null,
+                score          integer not null,
+                correct        smallint not null default 0,
+                total          smallint not null default 0,
+                created_at     timestamptz not null default now(),
+                unique (player_id, challenge_date)
+            );
+        `);
+        await query(`
+            create index if not exists idx_geo_daily_scores_leaderboard
+                on geo_daily_scores (challenge_date, score desc, correct desc);
+        `);
+        // Défi hebdomadaire mixte, 15 questions d'histoire et 15 de géographie (voir api/weeklyScores.js, kind « mix », et
+        // api/_lib/geoDaily.js) : un score déclaré par joueur, semaine ISO et langue (la partie histoire dépend de la langue).
+        await query(`
+            create table if not exists weekly_mix_scores (
+                id             bigserial primary key,
+                player_id      uuid not null references players(id) on delete cascade,
+                challenge_week text not null,
+                lang           text not null,
+                score          integer not null,
+                correct        smallint not null default 0,
+                total          smallint not null default 0,
+                created_at     timestamptz not null default now(),
+                unique (player_id, challenge_week, lang)
+            );
+        `);
+        await query(`
+            create index if not exists idx_weekly_mix_scores_leaderboard
+                on weekly_mix_scores (challenge_week, lang, score desc, correct desc);
+        `);
         // Défi hebdomadaire (voir api/weeklyScores.js, api/weeklyLeaderboard.js) :
         // même structure que daily_scores ci-dessus, une ligne par joueur/
         // semaine ISO/langue — nommée "weekly_challenge_scores" (et non
@@ -251,6 +288,22 @@ async function ensureSchema() {
         await query(`alter table players add column if not exists country text not null default '';`);
         // Qualificatifs personnels (voir js/playerTags.js) : identifiants de la liste fermée, au plus 5.
         await query(`alter table players add column if not exists tags text[] not null default '{}';`);
+        // Dernier changement de niveau (règle d'un niveau par jour à partir du niveau 10, voir api/_lib/levelRules.js).
+        await query(`alter table players add column if not exists level_updated_at timestamptz;`);
+        // Records (api/_lib/ranks.js) : semaines terminées déjà calculées, et positions figées par semaine.
+        await query(`create table if not exists ranked_weeks (iso_week text primary key);`);
+        await query(`
+            create table if not exists player_week_ranks (
+                player_id uuid not null references players(id) on delete cascade,
+                iso_week  text not null,
+                scope     text not null,
+                country   text not null default '',
+                rank      integer not null,
+                xp        integer not null,
+                primary key (player_id, iso_week, scope)
+            );
+        `);
+        await query(`create index if not exists idx_player_week_ranks_player on player_week_ranks (player_id, scope, rank);`);
         // Mots-clés de l'équipe (voir js/playerTags.js), choisis par le chef d'équipe.
         await query(`alter table class_teams add column if not exists keywords text[] not null default '{}';`);
         await query(`

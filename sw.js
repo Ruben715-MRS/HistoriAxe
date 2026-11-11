@@ -12,9 +12,9 @@
 // 'install' recharge tout depuis le réseau. Un pack de langue ou un texte
 // d'UI modifié qui ne s'affiche pas malgré un déploiement réussi est
 // généralement le signe que l'un de ces deux numéros n'a pas été incrémenté.
-const CACHE_VERSION = '1.4.524';
+const CACHE_VERSION = '1.4.548';
 const APP_SHELL_CACHE = `historiaxe-shell-v${CACHE_VERSION}`;
-const DATA_CACHE = 'historiaxe-data-v1.0.197';
+const DATA_CACHE = 'historiaxe-data-v1.0.199';
 
 // Portraits des personnages (assets/portraits/*.jpg, champ `image` des
 // événements). Un cache À PART, et c'est tout l'objet : 'activate' purge tout
@@ -87,6 +87,7 @@ const APP_SHELL_FILES = [
     './assets/fonts/writing/tibetain.woff2',
     './assets/fonts/writing/tifinagh.woff2',
     './js/escape.js',
+    './js/reportError.js',
     './js/streakCore.js',
     './js/srs.js',
     './js/storage.js',
@@ -194,6 +195,8 @@ const APP_SHELL_FILES = [
     './js/app/citations.js',
     './js/app/countries.js',
     './js/cityGameCore.js',
+    './js/geoDailyMixCore.js',
+    './js/geoWeeklyMixCore.js',
     './js/cityHistoryCore.js',
     './js/cityPhotoCore.js',
     './js/rankOrderCore.js',
