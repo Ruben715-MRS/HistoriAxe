@@ -10,6 +10,8 @@
 var currentRecapPeriod = 'week';
 // 0 = semaine en cours ; 1 = semaine écoulée (récap automatique du lundi).
 var currentRecapWeekOffset = 0;
+// 0 = mois en cours ; 1 = mois écoulé (récap automatique en début de mois).
+var currentRecapMonthOffset = 0;
 
 // Regroupe recapLogLoad() par semaine ISO ou par mois calendaire, puis
 // additionne xp/themesWon/jours actifs pour la période demandée et la
@@ -57,10 +59,12 @@ function computeWeeklyRecap(offset) {
     return result;
 }
 
-function computeMonthlyRecap() {
+function computeMonthlyRecap(offset) {
+    offset = offset || 0;
     const now = new Date();
-    const currentMonth = getLocalDateString(now).slice(0, 7);
-    const prevMonthDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    const currentMonthDate = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+    const currentMonth = getLocalDateString(currentMonthDate).slice(0, 7);
+    const prevMonthDate = new Date(now.getFullYear(), now.getMonth() - offset - 1, 1);
     const previousMonth = getLocalDateString(prevMonthDate).slice(0, 7);
     const result = aggregateRecapLog(entry => entry.date.slice(0, 7), currentMonth, previousMonth);
     result.period = 'month';
@@ -68,13 +72,14 @@ function computeMonthlyRecap() {
 }
 
 function computeRecap(period) {
-    return period === 'month' ? computeMonthlyRecap() : computeWeeklyRecap(currentRecapWeekOffset);
+    return period === 'month' ? computeMonthlyRecap(currentRecapMonthOffset) : computeWeeklyRecap(currentRecapWeekOffset);
 }
 
-function openRecapModal(weekOffset) {
+function openRecapModal(weekOffset, monthOffset) {
     if (typeof triggerHaptic === 'function') triggerHaptic('light');
     currentRecapPeriod = 'week';
     currentRecapWeekOffset = weekOffset === 1 ? 1 : 0;
+    currentRecapMonthOffset = monthOffset === 1 ? 1 : 0;
     renderRecapModal();
     const modal = document.getElementById('modal-recap');
     if (modal) modal.classList.remove('hidden');
@@ -94,9 +99,10 @@ function renderRecapModal() {
     const recap = computeRecap(currentRecapPeriod);
     const isMonth = currentRecapPeriod === 'month';
     const isLastWeek = !isMonth && currentRecapWeekOffset === 1;
+    const isLastMonth = isMonth && currentRecapMonthOffset === 1;
 
     const titleEl = document.getElementById('recap-title');
-    if (titleEl) titleEl.innerText = isMonth ? t('recap.title_month') : t(isLastWeek ? 'recap.title_last_week' : 'recap.title_week');
+    if (titleEl) titleEl.innerText = isMonth ? t(isLastMonth ? 'recap.title_last_month' : 'recap.title_month') : t(isLastWeek ? 'recap.title_last_week' : 'recap.title_week');
 
     const xpEl = document.getElementById('recap-stat-xp');
     const themesEl = document.getElementById('recap-stat-themes');
@@ -110,7 +116,7 @@ function renderRecapModal() {
     if (streakEl) streakEl.innerText = `${recap.streak} 🔥`;
 
     if (deltaEl) {
-        const prevLabel = isMonth ? t('recap.prev_month') : t(isLastWeek ? 'recap.prev_last_week' : 'recap.prev_week');
+        const prevLabel = isMonth ? t(isLastMonth ? 'recap.prev_last_month' : 'recap.prev_month') : t(isLastWeek ? 'recap.prev_last_week' : 'recap.prev_week');
         if (recap.daysPlayed === 0) {
             deltaEl.innerText = isMonth ? t('recap.no_activity_month') : t('recap.no_activity_week');
         } else if (recap.xpDeltaPct === null) {
@@ -137,7 +143,7 @@ function initRecapControls() {
 // copie presse-papiers.
 function shareRecapResults() {
     const recap = computeRecap(currentRecapPeriod);
-    const periodLabel = currentRecapPeriod === 'month' ? t('recap.period_month')
+    const periodLabel = currentRecapPeriod === 'month' ? t(currentRecapMonthOffset === 1 ? 'recap.period_last_month' : 'recap.period_month')
         : t(currentRecapWeekOffset === 1 ? 'recap.period_last_week' : 'recap.period_week');
     const text = t('recap.share_text', { period: periodLabel, xp: recap.xp, games: recap.themesWon, days: recap.daysPlayed });
 
@@ -175,6 +181,11 @@ function maybeShowAutoRecap() {
         // semaine en cours est vide : on récapitule la semaine écoulée.
         const lastWeek = computeWeeklyRecap(1);
         const current = computeWeeklyRecap(0);
-        openRecapModal(lastWeek.daysPlayed > 0 && current.daysPlayed === 0 ? 1 : 0);
+        const lastMonth = computeMonthlyRecap(1);
+        const currentMonth = computeMonthlyRecap(0);
+        openRecapModal(
+            lastWeek.daysPlayed > 0 && current.daysPlayed === 0 ? 1 : 0,
+            lastMonth.daysPlayed > 0 && currentMonth.daysPlayed === 0 ? 1 : 0
+        );
     } catch (e) {}
 }
