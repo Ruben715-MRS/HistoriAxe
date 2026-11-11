@@ -554,7 +554,14 @@
     "notif_type_milestone": "Palier de série atteignable demain",
     "notif_type_comeback": "Retour après quelques jours d'absence",
     "notif_type_onthisday": "Ce jour-là dans l'histoire (12 h 30)",
-    "notif_types_hint": "Décoche les rappels que tu ne veux pas recevoir."
+    "notif_types_hint": "Décoche les rappels que tu ne veux pas recevoir.",
+    "wallpaper_label": "Fond d'écran",
+    "wallpaper_none": "Aucun",
+    "wallpaper_sand": "Sable",
+    "wallpaper_sky": "Ciel",
+    "wallpaper_sage": "Sauge",
+    "wallpaper_slate": "Ardoise",
+    "wallpaper_hint": "Un fond de couleur douce, visible derrière les écrans. Il s'adapte au mode clair ou sombre."
   },
   "anecdote": {
     "did_you_know": "💡 Le Saviez-vous ?",

@@ -499,7 +499,14 @@
     "notif_type_milestone": "Serien-Meilenstein morgen erreichbar",
     "notif_type_comeback": "Rückkehr nach einigen Tagen Pause",
     "notif_type_onthisday": "An diesem Tag in der Geschichte (12:30 Uhr)",
-    "notif_types_hint": "Entferne den Haken bei Erinnerungen, die du nicht erhalten möchtest."
+    "notif_types_hint": "Entferne den Haken bei Erinnerungen, die du nicht erhalten möchtest.",
+    "wallpaper_label": "Hintergrund",
+    "wallpaper_none": "Keiner",
+    "wallpaper_sand": "Sand",
+    "wallpaper_sky": "Himmel",
+    "wallpaper_sage": "Salbei",
+    "wallpaper_slate": "Schiefer",
+    "wallpaper_hint": "Ein sanfter Farbhintergrund hinter den Bildschirmen. Er passt sich dem hellen oder dunklen Modus an."
   },
   "anecdote": {
     "did_you_know": "💡 Wussten Sie schon?",

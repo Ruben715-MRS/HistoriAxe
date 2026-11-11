@@ -56,6 +56,7 @@ function syncOnAppStart() {
 
 window.onload = async () => {
     applyAppearance();
+    applyWallpaper();
     applyOrientationLayout();
     initSettingsControls();
     initModesGroups();

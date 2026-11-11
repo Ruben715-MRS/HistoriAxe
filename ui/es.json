@@ -499,7 +499,14 @@
     "notif_type_milestone": "Hito de racha al alcance mañana",
     "notif_type_comeback": "Vuelta tras unos días de ausencia",
     "notif_type_onthisday": "Un día como hoy en la historia (12:30)",
-    "notif_types_hint": "Desmarca los recordatorios que no quieras recibir."
+    "notif_types_hint": "Desmarca los recordatorios que no quieras recibir.",
+    "wallpaper_label": "Fondo de pantalla",
+    "wallpaper_none": "Ninguno",
+    "wallpaper_sand": "Arena",
+    "wallpaper_sky": "Cielo",
+    "wallpaper_sage": "Salvia",
+    "wallpaper_slate": "Pizarra",
+    "wallpaper_hint": "Un fondo de color suave, visible detrás de las pantallas. Se adapta al modo claro u oscuro."
   },
   "anecdote": {
     "did_you_know": "💡 ¿Sabías que…?",

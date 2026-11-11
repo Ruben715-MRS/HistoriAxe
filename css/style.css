@@ -6917,6 +6917,32 @@ body::before {
     -webkit-backdrop-filter: blur(16px);
 }
 
+/* FOND D'ÉCRAN (Réglages › Fond d'écran) : un dégradé doux derrière toute l'appli.
+   Chaque teinte a sa variante sombre. Sans attribut, ou avec « none », rien ne change. */
+html[data-wallpaper="sand"] { --wp-from: #F6EFE0; --wp-to: #E6D5B8; }
+html[data-wallpaper="sky"] { --wp-from: #EAF3FB; --wp-to: #C7DCEF; }
+html[data-wallpaper="sage"] { --wp-from: #F0F5EA; --wp-to: #CFDDC3; }
+html[data-wallpaper="slate"] { --wp-from: #F0F2F5; --wp-to: #CBD2DC; }
+:root[data-theme="dark"][data-wallpaper="sand"] { --wp-from: #2B251C; --wp-to: #1C1812; }
+:root[data-theme="dark"][data-wallpaper="sky"] { --wp-from: #1A2636; --wp-to: #111A26; }
+:root[data-theme="dark"][data-wallpaper="sage"] { --wp-from: #1C2719; --wp-to: #131B11; }
+:root[data-theme="dark"][data-wallpaper="slate"] { --wp-from: #1F242C; --wp-to: #15181E; }
+
+html[data-wallpaper]:not([data-wallpaper="none"]) body {
+    background: linear-gradient(165deg, var(--wp-from), var(--wp-to));
+}
+
+/* Les surfaces qui posent leur propre fond uni laissent voir le dégradé. */
+html[data-wallpaper]:not([data-wallpaper="none"]) #screen-game,
+html[data-wallpaper]:not([data-wallpaper="none"]) .board,
+html[data-wallpaper]:not([data-wallpaper="none"]) .hand {
+    background: transparent !important;
+}
+
+html[data-wallpaper]:not([data-wallpaper="none"]) body::before {
+    background: color-mix(in srgb, var(--wp-from) 75%, transparent);
+}
+
 input,
 textarea {
     -webkit-user-select: auto;
