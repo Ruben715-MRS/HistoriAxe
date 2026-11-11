@@ -1711,6 +1711,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🔗</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.transmission_title"></strong><small data-i18n="tools.transmission_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('library', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">📚</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.library_title"></strong><small data-i18n="tools.library_desc"></small></span>
+            </button>
             <button type="button" class="arcade-card" onclick="openTool('hassidout', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">📿</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.hassidout_title"></strong><small data-i18n="tools.hassidout_desc"></small></span>
@@ -2439,9 +2443,11 @@
             <div class="gen-lang tr-scope" role="group" aria-label="Maîtres affichés" data-i18n-attr="aria-label:tools.transmission_scope_aria">
                 <button type="button" class="gen-lang-btn" id="tr-scope-avot" aria-pressed="false" onclick="trSetScope('avot')">Pirké Avot</button>
                 <button type="button" class="gen-lang-btn" id="tr-scope-tannaim" aria-pressed="false" onclick="trSetScope('tannaim')">Tannaïm</button>
-                <button type="button" class="gen-lang-btn" id="tr-scope-all" aria-pressed="true" onclick="trSetScope('all')">Avec les amoraïm</button>
+                <button type="button" class="gen-lang-btn" id="tr-scope-amoraim" aria-pressed="false" onclick="trSetScope('amoraim')">Amoraïm</button>
+                <button type="button" class="gen-lang-btn" id="tr-scope-moyenage" aria-pressed="false" onclick="trSetScope('moyenage')">Moyen Âge</button>
+                <button type="button" class="gen-lang-btn" id="tr-scope-all" aria-pressed="true" onclick="trSetScope('all')">Jusqu'à nos jours</button>
             </div>
-            <p class="gen-legend tr-legend" id="tr-legend"><span class="gen-key tr-key is-sinai" data-i18n="tools.transmission_grp_sinai">Du Sinaï</span> <span class="gen-key tr-key is-zougot" data-i18n="tools.transmission_grp_zougot">Zougot</span> <span class="gen-key tr-key is-tannaim" data-i18n="tools.transmission_grp_tannaim">Tannaïm</span> <span class="gen-key tr-key is-amoraim_israel" data-i18n="tools.transmission_grp_amoraim_israel">Amoraïm d'Israël</span> <span class="gen-key tr-key is-amoraim_babylonie" data-i18n="tools.transmission_grp_amoraim_babylonie">Amoraïm de Babylonie</span></p>
+            <p class="gen-legend tr-legend" id="tr-legend"><span class="gen-key tr-key is-sinai" data-i18n="tools.transmission_grp_sinai">Du Sinaï</span> <span class="gen-key tr-key is-zougot" data-i18n="tools.transmission_grp_zougot">Zougot</span> <span class="gen-key tr-key is-tannaim" data-i18n="tools.transmission_grp_tannaim">Tannaïm</span> <span class="gen-key tr-key is-amoraim_israel" data-i18n="tools.transmission_grp_amoraim_israel">Amoraïm d'Israël</span> <span class="gen-key tr-key is-amoraim_babylonie" data-i18n="tools.transmission_grp_amoraim_babylonie">Amoraïm de Babylonie</span> <span class="gen-key tr-key is-gueonim" data-i18n="tools.transmission_grp_gueonim">Guéonim</span> <span class="gen-key tr-key is-richonim" data-i18n="tools.transmission_grp_richonim">Richonim</span> <span class="gen-key tr-key is-aharonim" data-i18n="tools.transmission_grp_aharonim">'Aharonim</span></p>
         </div>
         <section class="tr-help hidden" id="tr-help" role="region" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria">
             <button type="button" class="tr-help-close" onclick="trToggleHelp(false)" aria-label="Fermer" data-i18n-attr="aria-label:tools.transmission_help_close">×</button>
@@ -2470,6 +2476,9 @@
                 <li><span class="tr-help-sample"><span class="tr-help-card is-tannaim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_tannaim"></span></li>
                 <li><span class="tr-help-sample"><span class="tr-help-card is-amoraim_israel" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_amoraim_israel"></span></li>
                 <li><span class="tr-help-sample"><span class="tr-help-card is-amoraim_babylonie" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_amoraim_babylonie"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-gueonim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_gueonim"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-richonim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_richonim"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-aharonim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_aharonim"></span></li>
             </ul>
         </section>
         <div class="gen-view" id="tr-view" tabindex="0" role="region" aria-label="Chaîne de transmission" data-i18n-attr="aria-label:tools.transmission_view_aria">
@@ -2791,6 +2800,20 @@
                 <span class="arcade-card-icon" aria-hidden="true">⚖️</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.measures_title"></strong><small data-i18n="tools.measures_desc"></small></span>
             </button>
+        </div>
+    </div>
+
+    <div id="screen-tool-library" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('library')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.library_title">Bibliothèque juive</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.library_intro"></p>
+        <div class="tool-panel">
+            <input type="search" id="tool-lib-search" class="tool-input" autocomplete="off" placeholder="Chercher une œuvre ou un auteur" aria-label="Chercher une œuvre ou un auteur" data-i18n-attr="placeholder:tools.library_search;aria-label:tools.library_search">
+            <div class="tool-history-chips" id="tool-lib-modes" role="group" aria-label="Classer par" data-i18n-attr="aria-label:tools.library_modes_aria"></div>
+            <div class="tool-history-chips is-scroll" id="tool-lib-filters" role="group" aria-label="Filtrer" data-i18n-attr="aria-label:tools.library_filters_aria"></div>
+            <div class="tool-history-chips hidden" id="tool-lib-author"></div>
+            <p class="tool-small" id="tool-lib-count" aria-live="polite"></p>
+            <div id="tool-lib-list" class="lib-list"></div>
         </div>
     </div>
 
@@ -4666,8 +4689,11 @@
     <script src="js/genealogyChronology.js"></script>
     <script src="js/app/genealogy.js"></script>
     <script src="js/hassidoutData.js"></script>
+    <script src="js/transmissionMedievalData.js"></script>
     <script src="js/transmissionCore.js"></script>
+    <script src="js/libraryCore.js"></script>
     <script src="js/app/transmission.js"></script>
+    <script src="js/app/library.js"></script>
     <script src="js/transmissionGameCore.js"></script>
     <script src="js/app/transmission-game.js"></script>
     <script src="js/stateLeadersData.js"></script>

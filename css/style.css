@@ -14893,6 +14893,14 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-card.is-tannaim { background: #dbeafe; border-color: #3b82f6; }
 .tr-card.is-amoraim_israel { background: #dcfce7; border-color: #22c55e; }
 .tr-card.is-amoraim_babylonie { background: #ffedd5; border-color: #f97316; }
+.tr-card.is-gueonim { background: #fce7f3; border-color: #db2777; }
+.tr-card.is-richonim { background: #fef9c3; border-color: #a16207; }
+.tr-card.is-aharonim { background: #e0e7ff; border-color: #4f46e5; }
+.tr-key.is-gueonim { background: #fce7f3; }
+.tr-key.is-richonim { background: #fef9c3; }
+.tr-key.is-aharonim { background: #e0e7ff; }
+.tr-works { margin: 2px 0 6px; padding-left: 18px; font-size: 13px; }
+.tr-work-he { font-family: 'Frank Ruhl Libre', 'SBL Hebrew', serif; }
 .tr-card.is-hassidout { background: #ccfbf1; border-color: #14b8a6; }
 .tr-line.is-succession { stroke: #0f766e; stroke-width: 2; stroke-dasharray: 8 3 2 3; }
 .tr-card.is-group { border-style: double; border-width: 3px; }
@@ -14968,6 +14976,9 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-help-card.is-tannaim { background: #dbeafe; border-color: #3b82f6; }
 .tr-help-card.is-amoraim_israel { background: #dcfce7; border-color: #22c55e; }
 .tr-help-card.is-amoraim_babylonie { background: #ffedd5; border-color: #f97316; }
+.tr-help-card.is-gueonim { background: #fce7f3; border-color: #db2777; }
+.tr-help-card.is-richonim { background: #fef9c3; border-color: #a16207; }
+.tr-help-card.is-aharonim { background: #e0e7ff; border-color: #4f46e5; }
 .tr-help-card.is-group { border-style: double; border-width: 3px; }
 /* Écran de la chaîne : la carte prend tout ce que la barre d'outils lui laisse (trois quarts de l'écran d'un téléphone et plus), sans marge en bas ;
    la fiche d'un maître est une feuille flottante, qui n'existe que pour un maître choisi (rien de fixé en bas sinon). */
@@ -14977,8 +14988,8 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-row { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 420px; }
 .tr-row #tr-search { flex: 1 1 auto; min-width: 0; width: auto; height: 40px; margin: 0; }
 .tr-mini-btn { flex: none; width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; font-size: 18px; line-height: 1; margin: 0; }
-.tr-scope { width: 100%; max-width: 420px; margin: 0; display: flex; }
-.tr-scope .gen-lang-btn { flex: 1 1 0; min-width: 0; width: auto; padding: 7px 4px; font-size: 12px; white-space: nowrap; }
+.tr-scope { width: 100%; max-width: 520px; margin: 0; display: flex; flex-wrap: wrap; height: auto; min-height: 42px; border-radius: 18px; }
+.tr-scope .gen-lang-btn { flex: 1 1 auto; min-width: 0; width: auto; padding: 7px 8px; font-size: 12px; white-space: nowrap; }
 .tr-screen .tr-legend { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .tr-screen .tr-legend .gen-key { padding: 1px 8px; font-size: 11px; }
 .tr-legend.hidden { display: none; }
@@ -16452,3 +16463,13 @@ body[data-view-profile="religieux"] .league-btn {
 
 :root[data-theme="dark"] .phys-mastery.is-mastered { color: #4ade80; }
 :root[data-theme="dark"] .phys-mastery.is-weak { color: #fbbf24; }
+
+/* --- Bibliothèque juive --- */
+.lib-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.lib-item { border: 1px solid var(--border, #cbd5e1); border-radius: 10px; background: var(--card-bg, #fff); overflow: hidden; }
+.lib-item.is-open { border-color: #4f46e5; }
+.lib-head { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 8px 12px; background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.lib-names { display: flex; justify-content: space-between; gap: 8px; width: 100%; align-items: baseline; }
+.lib-he { font-family: 'Frank Ruhl Libre', 'SBL Hebrew', serif; font-size: 1.05em; opacity: 0.85; }
+.lib-body { padding: 0 12px 10px; }
+.lib-trad { font-style: italic; }

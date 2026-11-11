@@ -15,7 +15,8 @@ let trLang = 'fr';
 let trZoomIdx = 3;
 let trBoxes = {};
 let trSelected = '';
-let trScope = 'all';
+const TR_SCOPES = ['avot', 'tannaim', 'amoraim', 'moyenage', 'all'];
+let trScope = 'amoraim';
 // La chaîne (Pirké Avot, Michna, amoraïm) et la Hassidout sont deux écrans séparés : chacun a ses identifiants (tr- ou hd-) et son domaine.
 let trDomain = 'sages';
 let trPrefix = 'tr-';
@@ -27,7 +28,7 @@ const TR_MAX_PER_LINE = 7;
 try {
     if (localStorage.getItem('transmissionLang') === 'he') trLang = 'he';
     const savedScope = localStorage.getItem('transmissionScope');
-    if (savedScope === 'avot' || savedScope === 'tannaim') trScope = savedScope;
+    if (TR_SCOPES.includes(savedScope)) trScope = savedScope;
     const savedLegend = localStorage.getItem('transmissionLegend');
     if (savedLegend === 'shown' || savedLegend === 'hidden') trLegend = savedLegend === 'shown';
 } catch (e) { /* stockage indisponible */ }
@@ -43,7 +44,9 @@ function trInDomain(p) {
 function trShown(p) {
     if (!trInDomain(p)) return false;
     if (trScope === 'all') return true;
-    if (trScope === 'tannaim') return !trIsAmora(p);
+    if (trScope === 'moyenage') return p.grp !== 'aharonim';
+    if (trScope === 'amoraim') return !p.med;
+    if (trScope === 'tannaim') return !trIsAmora(p) && !p.med;
     return !p.more;
 }
 
@@ -89,7 +92,7 @@ function trName(p) { return trLang === 'he' ? p.he : p.fr; }
 function toolTransmissionInit() {
     trDomain = 'sages';
     trPrefix = 'tr-';
-    try { const sv = localStorage.getItem('transmissionScope'); trScope = ['avot', 'tannaim'].includes(sv) ? sv : 'all'; } catch (e) { trScope = 'all'; }
+    try { const sv = localStorage.getItem('transmissionScope'); trScope = TR_SCOPES.includes(sv) ? sv : 'amoraim'; } catch (e) { trScope = 'amoraim'; }
     trBindOnce();
     trToggleHelp(false);
     trSelected = '';
@@ -141,12 +144,15 @@ function trToggleLegend() {
 }
 
 function trApplyScopeButtons() {
+    const sages = TransmissionCore.SAGES.filter(p => !p.hass);
     const counts = {
-        avot: TransmissionCore.SAGES.filter(p => !p.more).length,
-        tannaim: TransmissionCore.SAGES.filter(p => !trIsAmora(p) && !p.hass).length,
-        all: TransmissionCore.SAGES.filter(p => !p.hass).length
+        avot: sages.filter(p => !p.more).length,
+        tannaim: sages.filter(p => !trIsAmora(p) && !p.med).length,
+        amoraim: sages.filter(p => !p.med).length,
+        moyenage: sages.filter(p => p.grp !== 'aharonim').length,
+        all: sages.length
     };
-    ['avot', 'tannaim', 'all'].forEach(scope => {
+    TR_SCOPES.forEach(scope => {
         const btn = trEl('scope-' + scope);
         btn.textContent = t('tools.transmission_scope_' + scope, { n: counts[scope] });
         btn.setAttribute('aria-pressed', trScope === scope ? 'true' : 'false');
@@ -154,13 +160,19 @@ function trApplyScopeButtons() {
 }
 
 function trSetScope(scope) {
-    trScope = ['avot', 'tannaim'].includes(scope) ? scope : 'all';
+    trScope = TR_SCOPES.includes(scope) ? scope : 'all';
     try { localStorage.setItem('transmissionScope', trScope); } catch (e) { /* stockage indisponible */ }
     const sel = trSelected && TransmissionCore.byId(trSelected);
     if (sel && !trShown(sel)) trSelected = '';
     trApplyScopeButtons();
     trRender();
     trRenderInfo();
+}
+
+// « 1040–1105 (dates approximatives) » : les années de l'ère commune.
+function trLife(p) {
+    const born = p.born === null ? '?' : p.born, died = p.died === null ? '?' : p.died;
+    return born + '–' + died + (p.approx ? ' ' + t('tools.transmission_approx') : '');
 }
 
 function trRole(p) {
@@ -371,6 +383,7 @@ function trRenderInfo() {
     if (p.hass) facts.push(p.courant);
     if (p.avot) facts.push(t('tools.transmission_avot', { ref: p.avot }));
     else if (p.hass) facts.push(t('tools.transmission_hass_fact'));
+    else if (p.med) { if (p.born !== null || p.died !== null) facts.push(trLife(p)); if (p.place) facts.push(p.place); }
     else facts.push(t(trIsAmora(p) ? 'tools.transmission_amora' : p.more ? 'tools.transmission_other_tanna' : 'tools.transmission_not_in_avot'));
     const role = trRole(p);
     if (role) facts.push(role);
@@ -408,8 +421,49 @@ function trRenderInfo() {
         card.appendChild(src);
     }
 
+    if (p.med) {
+        if (p.note) {
+            const note = document.createElement('p');
+            note.className = 'tool-small';
+            note.textContent = p.note;
+            card.appendChild(note);
+        }
+        if (p.works.length) {
+            const h = document.createElement('p');
+            h.className = 'tool-small';
+            const strong = document.createElement('strong');
+            strong.textContent = t('tools.transmission_works');
+            h.appendChild(strong);
+            card.appendChild(h);
+            const ul = document.createElement('ul');
+            ul.className = 'tr-works';
+            p.works.forEach(w => {
+                const li = document.createElement('li');
+                li.textContent = w[0];
+                if (w[1]) {
+                    const he = document.createElement('span');
+                    he.className = 'tr-work-he';
+                    he.setAttribute('lang', 'he');
+                    he.setAttribute('dir', 'rtl');
+                    he.textContent = ' ' + w[1];
+                    li.appendChild(he);
+                }
+                ul.appendChild(li);
+            });
+            card.appendChild(ul);
+        }
+    }
+
     const actions = document.createElement('div');
     actions.className = 'gen-actions';
+    if (p.med && typeof openLibrary === 'function' && typeof LibraryCore !== 'undefined' && LibraryCore.worksOf(p.id).length) {
+        const lib = document.createElement('button');
+        lib.type = 'button';
+        lib.className = 'btn';
+        lib.textContent = t('tools.transmission_open_library');
+        lib.onclick = () => openLibrary('screen-tool-transmission', p.id);
+        actions.appendChild(lib);
+    }
     if (p.dict && typeof toolGemaraShow === 'function') {
         const btn = document.createElement('button');
         btn.type = 'button';

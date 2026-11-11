@@ -26,14 +26,14 @@ async function ouvrir(page, texte) {
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(31);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(32);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
     await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(16);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(17);
     // L'ordre : les personnes, les lieux, les mesures, les offrandes (du concret), puis trois sections purement littéraires : les textes, le dictionnaire, la guématria (le dictionnaire avant la guématria, vers laquelle il renvoie).
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Hassidout', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Tsaraat : la plaie biblique', 'Textes essentiels', 'Calendrier hébraïque et fêtes', 'Michkan et Mikdash', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria', 'Torah : le rouleau', 'Tanakh : les livres']);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Bibliothèque juive', 'Hassidout', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Tsaraat : la plaie biblique', 'Textes essentiels', 'Calendrier hébraïque et fêtes', 'Michkan et Mikdash', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria', 'Torah : le rouleau', 'Tanakh : les livres']);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
@@ -574,7 +574,7 @@ test('chaîne de transmission (Pirké Avot) : de Moïse à Rabbi Yehouda HaNasi,
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chaîne de transmission' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-transmission');
     expect(await page.locator('#screen-tool-transmission').innerText()).not.toContain('tools.');
-    await expect(page.locator('#tr-stage .tr-card')).toHaveCount(await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.hass).length));
+    await expect(page.locator('#tr-stage .tr-card')).toHaveCount(await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.hass && !p.med).length));
     await expect(page.locator('#tr-stage .tr-card[data-id="moche"] .tr-name')).toHaveText('Moïse');
     // Rien n'est collé en bas de l'écran tant qu'aucun maître n'est choisi : la fiche est une feuille flottante.
     await expect(page.locator('#tr-info')).toBeHidden();
@@ -627,12 +627,29 @@ test('chaîne de transmission (Pirké Avot) : de Moïse à Rabbi Yehouda HaNasi,
     expect(await visibleScreen(page)).toBe('screen-tool-transmission');
     // « Pirké Avot » masque les tannaïm ajoutés de la Michna ; chercher l'un d'eux ramène à « Tous les tannaïm ».
     const avotOnly = await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.more).length);
-    const sansAmoraim = await page.evaluate(() => TransmissionCore.SAGES.filter(p => p.grp.indexOf('amoraim') !== 0 && !p.hass).length);
+    const sansAmoraim = await page.evaluate(() => TransmissionCore.SAGES.filter(p => p.grp.indexOf('amoraim') !== 0 && !p.hass && !p.med).length);
     await page.locator('#tr-scope-tannaim').click();
     await expect(page.locator('#tr-stage .tr-card')).toHaveCount(sansAmoraim);
     await expect(page.locator('#tr-stage .tr-card[data-id="rav_papa"]')).toHaveCount(0);
-    await page.locator('#tr-scope-all').click();
+    await page.locator('#tr-scope-amoraim').click();
     await expect(page.locator('#tr-stage .tr-card[data-id="rav_papa"]')).toHaveCount(1);
+    await expect(page.locator('#tr-stage .tr-card[data-id="rachi"]')).toHaveCount(0);
+    // « Moyen Âge » ajoute les Guéonim et les Richonim (Rachi, le Rambam), mais pas encore les 'Aharonim ; « Jusqu'à nos jours » les montre tous.
+    await page.locator('#tr-scope-moyenage').click();
+    await expect(page.locator('#tr-stage .tr-card[data-id="rambam"]')).toHaveCount(1);
+    await expect(page.locator('#tr-stage .tr-card[data-id="karo"]')).toHaveCount(0);
+    await page.locator('#tr-scope-all').click();
+    await expect(page.locator('#tr-stage .tr-card[data-id="karo"]')).toHaveCount(1);
+    // La fiche d'un Richon donne ses dates, son lieu, ses œuvres, et mène à la Bibliothèque juive.
+    await page.locator('#tr-search').fill('maimonide');
+    await page.locator('#tr-results .gen-result').first().click();
+    await expect(page.locator('#tr-info')).toContainText('1138–1204');
+    await expect(page.locator('#tr-info')).toContainText('Michné Torah');
+    await page.locator('#tr-info .btn', { hasText: 'Bibliothèque juive' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-library');
+    await expect(page.locator('#tool-lib-list .lib-item')).toHaveCount(await page.evaluate(() => LibraryCore.worksOf('rambam').length));
+    await page.locator('#screen-tool-library .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
     await page.locator('#tr-scope-avot').click();
     await expect(page.locator('#tr-stage .tr-card')).toHaveCount(avotOnly);
     await expect(page.locator('#tr-scope-avot')).toHaveAttribute('aria-pressed', 'true');
@@ -2339,4 +2356,32 @@ test('généalogie : le menu « Catégories » (origines et époques), les 48 pr
     await page.locator('#gen-cat-panel .gen-cat-close').click();
     await expect(page.locator('#gen-cat-panel')).toBeHidden();
     await expect(page.locator('#gen-cat-toggle')).toContainText('Catégories');
+});
+
+
+test('bibliothèque juive : œuvres par période ou par genre, recherche, fiche, lien vers l’auteur dans la chaîne', async ({ page }) => {
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Bibliothèque juive' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-library');
+    expect(await page.locator('#screen-tool-library').innerText()).not.toContain('tools.');
+    const total = await page.evaluate(() => LibraryCore.WORKS.length);
+    await expect(page.locator('#tool-lib-list .lib-item')).toHaveCount(total);
+    // Par période : les œuvres des Richonim seulement.
+    await page.locator('#tool-lib-filters .tool-history-chip', { hasText: 'Richonim' }).click();
+    await expect(page.locator('#tool-lib-list .lib-item')).toHaveCount(await page.evaluate(() => LibraryCore.ofEra('richonim').length));
+    // Par genre : la Kabbale.
+    await page.locator('#tool-lib-modes .tool-history-chip', { hasText: 'Par genre' }).click();
+    await page.locator('#tool-lib-filters .tool-history-chip', { hasText: 'Kabbale' }).click();
+    await expect(page.locator('#tool-lib-list .lib-item')).toHaveCount(await page.evaluate(() => LibraryCore.ofGenre('kabbale').length));
+    // Recherche, puis fiche d'une œuvre : l'attribution traditionnelle et le lien vers l'auteur.
+    await page.locator('#tool-lib-filters .tool-history-chip', { hasText: 'Tout' }).click();
+    await page.locator('#tool-lib-search').fill('zohar');
+    await expect(page.locator('#tool-lib-list .lib-item')).toHaveCount(1);
+    await page.locator('#tool-lib-list .lib-head').click();
+    await expect(page.locator('#tool-lib-list .lib-body')).toContainText('Chimon bar Yohaï');
+    await page.locator('#tool-lib-list .lib-body .btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
+    await expect(page.locator('#tr-stage .tr-card.is-focus .tr-name')).toContainText('Moché de Léon');
+    await page.locator('#screen-tool-transmission .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-library');
 });

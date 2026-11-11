@@ -8,7 +8,7 @@ test('transmission : identifiants uniques, liens entre maîtres qui existent, no
     assert.strictEqual(new Set(ids).size, ids.length);
     T.SAGES.forEach(p => {
         assert.ok(p.fr && p.he && /[א-ת]/.test(p.he), p.id);
-        assert.ok(['sinai', 'zougot', 'tannaim', 'amoraim_israel', 'amoraim_babylonie', 'hassidout'].includes(p.grp), p.id);
+        assert.ok(['sinai', 'zougot', 'tannaim', 'amoraim_israel', 'amoraim_babylonie', 'gueonim', 'richonim', 'aharonim', 'hassidout'].includes(p.grp), p.id);
         assert.ok(Number.isInteger(p.row) && p.row >= 0, p.id);
     });
     const seen = new Set();
@@ -168,4 +168,25 @@ test('hassidout : les liens de succession ne sont jamais des liens de maîtrise 
     const succ = T.EDGES.filter(x => x.kind === 'succession');
     assert.ok(succ.length > 0);
     succ.forEach(x => assert.ok(!['maitre', 'second', 'pere', 'beaupere'].includes(x.kind)));
+});
+
+test('transmission : après la Guémara — dates, lieux, œuvres, et chaîne jusqu’à Moïse', () => {
+    const med = T.SAGES.filter(p => p.med);
+    assert.ok(med.length >= 60);
+    med.forEach(p => {
+        assert.ok(['gueonim', 'richonim', 'aharonim'].includes(p.grp), p.id);
+        assert.ok(p.more && p.row >= 24, p.id);
+        if (p.born !== null && p.died !== null) assert.ok(p.died > p.born, p.id);
+        if (!p.group && p.id !== 'yaakov_yakar') assert.ok(p.place, 'lieu manquant : ' + p.id);
+    });
+    // Le Rambam, Rachi (par Rabbénou Guershom) et le Rema remontent jusqu’à Moïse par la Guémara.
+    assert.ok(T.ancestorsOf('rachi').includes('moche'));
+    assert.ok(T.ancestorsOf('karo').includes('rav_achi') || T.byId('karo').row > 24);
+    assert.ok(T.ancestorsOf('rambam').includes('moche'));
+    assert.ok(T.ancestorsOf('rif').includes('rav_achi'));
+    assert.ok(T.mastersOf('rambam').some(x => x.from === 'maimon_dayan' && x.kind === 'pere'));
+    assert.ok(T.mastersOf('rachi').some(x => x.from === 'yaakov_yakar'));
+    assert.ok(T.mastersOf('rema').some(x => x.from === 'chakhna'));
+    // Les maîtres de la Hassidout ne sont pas mêlés à ceux-ci.
+    assert.ok(!T.SAGES.some(p => p.med && p.hass));
 });
