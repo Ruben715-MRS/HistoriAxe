@@ -658,6 +658,7 @@ function raceFinish() {
     const g = raceGame;
     const score = ArcadeExtraCore.raceScore(g);
     const best = g.mode === 'solo' ? arcadeRecord('race', score) : arcadeBest();
+    if (typeof streakOnGameFinished === 'function') streakOnGameFinished(); // le duo n'appelle pas arcadeRecord
     document.getElementById('race-play').classList.add('hidden');
     document.getElementById('race-handover').classList.add('hidden');
     const title = g.winner === null ? t('race.draw')

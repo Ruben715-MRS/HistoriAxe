@@ -81,6 +81,8 @@ function arcadeScopeRecord(game, score) {
 }
 
 function arcadeRecord(game, score) {
+    // Toute fin de partie d'arcade ou de mini-jeu passe par ici : elle compte pour la série quotidienne.
+    if (typeof streakOnGameFinished === 'function') streakOnGameFinished();
     if (arcadeScope) return arcadeScopeRecord(game, score);
     const next = ArcadeCore.recordBest(arcadeBest(), game, score);
     try { localStorage.setItem(ARCADE_KEY, JSON.stringify(next)); } catch (e) {}

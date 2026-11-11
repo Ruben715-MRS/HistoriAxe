@@ -27,6 +27,16 @@ function streakCardClear() {
     if (old) old.remove();
 }
 
+// Point d'entrée unique : à appeler quand une partie vient de se terminer, quel que soit le mode (partie libre, Défis,
+// Chemin, Expédition, Mode Classe, Quiz des pays, jeux d'arcade…). Compte la journée pour la série et, si c'est la première
+// partie du jour, affiche la carte. Sans effet (et sans erreur) si la série n'est pas chargée.
+function streakOnGameFinished() {
+    if (typeof streakRecordToday !== 'function') return null;
+    const data = streakRecordToday();
+    showStreakCard(data);
+    return data;
+}
+
 // `data` : la série renvoyée par streakRecordToday() (isNewDay vrai). Sans effet dans les autres cas.
 function showStreakCard(data) {
     if (!data || !data.isNewDay || typeof StreakCore === 'undefined' || typeof document === 'undefined') return;

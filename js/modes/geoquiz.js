@@ -688,6 +688,7 @@ function geoQuizEnd() {
     }
     geoQuizEl('geoquiz-record').textContent = record;
     geoQuizEl('geoquiz-reward').textContent = geoQuizReward(summary, dailyFirst);
+    streakOnGameFinished();
     geoQuizRenderErrors();
     geoQuizEl('geoquiz-score').focus({ preventScroll: true });
 }

@@ -167,7 +167,8 @@ function endGame(isWin) {
     // (js/app/expedition.js), qui garde les vies et les points d'une épreuve à l'autre.
     if (typeof expeditionOnStageEnd === 'function' && expeditionOnStageEnd(isWin)) return;
     // Mode Classe : la fin de la manche de l'élève n'est pas la fin de la séance (js/classroom.js).
-    if (typeof classOnGameEnd === 'function' && classOnGameEnd()) return;
+    // La manche de l'élève compte pour la série, comme toute partie terminée.
+    if (typeof classOnGameEnd === 'function' && classOnGameEnd()) { streakOnGameFinished(); return; }
 
     if (isWin) { playVictorySound(); triggerHaptic('victory'); triggerConfetti(); } else { triggerHaptic('error'); }
 
@@ -196,8 +197,7 @@ function endGame(isWin) {
     // hebdomadaire (Défi hebdomadaire uniquement — cf. trophée « pilier_hebdomadaire », propre à ce défi et non
     // à l'activité générale de la semaine, déjà suivie par ailleurs via la ligue XP).
     if (currentMode !== 'discovery' && currentMode !== 'training') {
-        const streakData = streakRecordToday();
-        if (typeof showStreakCard === 'function') showStreakCard(streakData);
+        streakOnGameFinished();
     }
     if (currentMode === 'weekly') {
         weeklyChallengeStreakRecordThisWeek();

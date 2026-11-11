@@ -218,6 +218,7 @@ function expeditionFinish(won) {
         // L'XP est versée une fois, à la fin du parcours (les épreuves n'en versent pas : voir endGame).
         const done = expedition.stages.filter(s => s.result && s.result.ok).length;
         let xp = Math.round(expedition.total * 0.5) + done * 10 + (won ? 150 : 0);
+        streakOnGameFinished();
         if (typeof rewardsOnExpeditionFinish === 'function') expedition.finished.rewards = rewardsOnExpeditionFinish(won, done);
         if (typeof awardXP === 'function') {
             const info = awardXP(xp, 'Expédition');
