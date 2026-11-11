@@ -1763,6 +1763,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🕯️</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.hcal_title"></strong><small data-i18n="tools.hcal_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" id="tool-card-zmanim" onclick="openTool('zmanim', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">🕰️</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.zm_title"></strong><small data-i18n="tools.zm_desc"></small></span>
+            </button>
             <button type="button" class="arcade-card" onclick="openTool('mishkan', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">⛺</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.mkn_title"></strong><small data-i18n="tools.mkn_desc"></small></span>
@@ -2859,6 +2863,15 @@
                 <span class="arcade-card-icon" aria-hidden="true">🎡</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.hcal_wheel_title"></strong><small data-i18n="tools.hcal_wheel_desc"></small></span>
             </button>
+        </div>
+    </div>
+
+    <div id="screen-tool-zmanim" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('zmanim')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.zm_title">Zmanim : horaires du jour</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.zm_intro"></p>
+        <div class="tool-panel zm-panel">
+            <div id="tool-zmanim-body" class="zm-body"></div>
         </div>
     </div>
 
@@ -4842,6 +4855,7 @@
     <script src="js/geoQuizSessionCore.js"></script>
     <script src="js/calendarYearCore.js"></script>
     <script src="js/hebrewCalendarCore.js"></script>
+    <script src="js/zmanimCore.js"></script>
     <script src="js/app/tools.js"></script>
     <script src="js/app/dictionnaire.js"></script>
     <script src="js/app/citations.js"></script>
@@ -4884,6 +4898,7 @@
     <script src="js/measuresCore.js"></script>
     <script src="js/app/biblical-measures.js"></script>
     <script src="js/app/hebrew-calendar.js"></script>
+    <script src="js/app/zmanim.js"></script>
     <script src="js/mishkanCore.js"></script>
     <script src="js/app/mishkan.js"></script>
     <script src="js/physicalMapsCore.js"></script>
