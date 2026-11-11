@@ -205,6 +205,7 @@ const APP_SHELL_FILES = [
     './js/app/onthisday.js',
     './assets/onthisday/fr.json',
     './js/genealogyCore.js',
+    './js/genealogyChronology.js',
     './js/app/genealogy.js',
     './js/hassidoutData.js',
     './js/transmissionCore.js',

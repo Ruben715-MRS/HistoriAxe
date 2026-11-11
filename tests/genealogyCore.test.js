@@ -78,9 +78,32 @@ test('les rôles : juges, rois et prophètes sont des personnes de l\'arbre, san
     // Un roi de Juda est le fils du précédent (sauf Athalie et Joas, et les fils de Josias qui se succèdent).
     ['abijam', 'asa_roi', 'josaphat', 'joram_roi', 'achazia'].forEach((id, i, list) => assert.equal(G.byId(id).father, i === 0 ? 'rehoboam' : list[i - 1], id));
 });
-test('chaque rôle a son nom et sa note dans ui/fr.json, et l\'écran est branché', () => {
+test('les catégories : douze, deux groupes, une couleur chacune, des personnes de l\'arbre', () => {
+    const ids = G.CATEGORIES.map((c) => c.id);
+    assert.deepEqual(ids, ['ten', 'patriarchs', 'tribes', 'nations', 'judges', 'united', 'judah', 'israel', 'prophets', 'prophetesses', 'prophets48', 'chrono']);
+    assert.equal(new Set(G.CATEGORIES.map((c) => c.color)).size, 12, 'douze couleurs différentes');
+    assert.deepEqual([...new Set(G.CATEGORIES.map((c) => c.group))], ['origins', 'time']);
+    G.CATEGORIES.filter((c) => !c.special).forEach((c) => {
+        assert.equal(new Set(c.ids).size, c.ids.length, c.id + ' : doublon');
+        c.ids.forEach((id) => assert.ok(G.byId(id), c.id + ' : ' + id));
+    });
+    assert.equal(G.category('ten').ids.length, 10);
+    assert.deepEqual(G.category('ten').ids.slice(0, 2), ['adam', 'seth']);
+    assert.equal(G.category('ten').ids[9], 'noe');
+    assert.equal(G.category('patriarchs').ids.length, 7);
+    assert.equal(G.category('tribes').ids.length, 12);
+    // Les soixante-dix nations : numérotées de 1 à 70, dans l'ordre.
+    const nations = G.category('nations');
+    assert.equal(nations.ids.length, 70);
+    nations.ids.forEach((id, i) => assert.equal(G.byId(id).nation, i + 1));
+    assert.equal(G.category('inconnue'), null);
+});
+test('chaque catégorie a son nom et sa note dans ui/fr.json, et l\'écran est branché', () => {
     const fr = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'ui/fr.json'), 'utf8')).tools;
-    G.ROLE_ORDER.forEach((role) => { assert.ok(fr['genealogy_role_' + role], role); assert.ok(fr['genealogy_role_note_' + role].length > 40, role); });
+    G.CATEGORIES.forEach((c) => { assert.ok(fr['genealogy_cat_' + c.id], c.id); assert.ok(fr['genealogy_cat_note_' + c.id].length > 40, c.id); });
+    ['origins', 'time'].forEach((g) => assert.ok(fr['genealogy_cat_group_' + g], g));
     const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
-    ['gen-roles', 'gen-role-note', 'gen-role-list'].forEach((id) => assert.ok(html.includes('id="' + id + '"'), id));
+    ['gen-cat-toggle', 'gen-cat-menu', 'gen-cat-panel'].forEach((id) => assert.ok(html.includes('id="' + id + '"'), id));
+    assert.ok(html.indexOf('js/genealogyCore.js') < html.indexOf('js/genealogyChronology.js') && html.indexOf('js/genealogyChronology.js') < html.indexOf('js/app/genealogy.js'));
+    assert.ok(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'sw.js'), 'utf8').includes("'./js/genealogyChronology.js'"));
 });

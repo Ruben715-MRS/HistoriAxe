@@ -14831,13 +14831,47 @@ body[data-view-profile="religieux"] .league-btn {
 .gen-bar { display: flex; flex-direction: column; align-items: center; margin: 0 auto; }
 .gen-bar #gen-search { width: 100%; max-width: 420px; box-sizing: border-box; }
 .gen-results { width: 100%; justify-content: center; }
-.gen-roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 0 4px; }
-.gen-role-btn { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 13px; cursor: pointer; }
-.gen-role-btn[aria-pressed="true"] { border-color: var(--text-dark); background: var(--surface-2); font-weight: 700; }
-.gen-role-note { margin: 4px 0; font-size: 12px; color: var(--muted-text); text-align: center; }
-.gen-role-list { list-style: decimal inside; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.gen-role-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .gen-role-list li { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted-text); }
-.gen-role-list.hidden, .gen-role-note.hidden { display: none; }
+/* Le menu « Catégories » (js/app/genealogy.js) */
+.gen-legend { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; }
+.gen-cat-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.gen-cat-toggle[aria-expanded="true"] { border-color: var(--text-dark); background: var(--surface-2); }
+.gen-cat-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+.gen-cat-dot.hidden { display: none; }
+.gen-cat-menu { margin: 6px 0; padding: 8px 10px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); text-align: left; }
+.gen-cat-menu.hidden, .gen-cat-panel.hidden { display: none; }
+.gen-cat-group { margin: 4px 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-text); }
+.gen-cat-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.gen-cat-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 10px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 12.5px; cursor: pointer; }
+.gen-cat-btn[aria-pressed="true"] { border-color: var(--text-dark); background: var(--surface-2); font-weight: 700; }
+.gen-cat-panel { margin: 6px 0; padding: 8px 10px; border: 1px solid var(--border-soft); border-left: 4px solid var(--cat-color, var(--border-soft)); border-radius: 12px; background: var(--surface); text-align: left; }
+.gen-cat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gen-cat-head strong { font-size: 14px; color: var(--text-dark); }
+.gen-cat-close { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--text-dark); font-size: 18px; cursor: pointer; }
+.gen-cat-note { margin: 4px 0; font-size: 12px; color: var(--muted-text); }
+.gen-cat-body { max-height: 34vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.gen-card.is-cat { box-shadow: 0 0 0 3px var(--cat-color); }
+.gen-p48 { list-style: none; margin: 4px 0; padding: 0; }
+.gen-p48-row { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border-soft); }
+.gen-p48-n { flex: 0 0 34px; font-size: 12px; font-weight: 700; color: var(--muted-text); text-align: right; }
+.gen-p48-main { flex: 1; min-width: 0; }
+.gen-p48-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 14px; color: var(--text-dark); }
+.gen-p48-he { font-size: 15px; color: var(--muted-text); }
+.gen-p48-ref { font-size: 12px; color: var(--muted-text); font-style: italic; }
+.gen-p48-note { font-size: 12px; color: var(--muted-text); }
+.gen-p48-row.is-unknown { opacity: .85; }
+.gen-chrono-h { margin: 10px 0 4px; font-size: 13px; color: var(--text-dark); }
+.gen-chrono-anchors { display: grid; grid-template-columns: 1.4fr 1.3fr 1fr; gap: 1px; font-size: 12px; background: var(--border-soft); border: 1px solid var(--border-soft); border-radius: 8px; overflow: hidden; }
+.gen-chrono-th, .gen-chrono-td { padding: 5px 7px; background: var(--surface); color: var(--text-dark); }
+.gen-chrono-th { background: var(--surface-2); font-weight: 700; font-size: 11px; }
+.gen-chrono-field { display: block; margin: 8px 0 2px; font-size: 13px; }
+.gen-chrono-field select { width: auto; min-height: 36px; }
+.gen-chrono-table { font-size: 13px; }
+.gen-chrono-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 6px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--border-soft); }
+.gen-chrono-len { color: var(--muted-text); font-size: 12px; }
+.gen-chrono-dates { font-variant-numeric: tabular-nums; color: var(--text-dark); font-weight: 700; }
+
 .gen-actions { justify-content: center; }
 .gen-legend { text-align: center; }
 .gen-view { text-align: left; }
