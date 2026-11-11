@@ -41,7 +41,7 @@
     e('rav_achi', 'savoraim', 'maitre', 'Lettre de Rav Chérira Gaon');
     ['ahai_gaon', 'amram_gaon', 'saadia_gaon', 'chmouel_hofni', 'sherira_gaon'].forEach(function (id) { e('gueonim', id, 'maitre', 'Chef de l’académie de Soura ou de Poumbedita'); });
     e('sherira_gaon', 'hai_gaon', 'pere', 'Iguéret Rav Chérira Gaon ; Séder haDorot');
-    e('chmouel_hofni', 'hai_gaon', 'beaupere', 'Rav Haï était le gendre de Rav Chmouel ben Hofni', true);
+    e('chmouel_hofni', 'hai_gaon', 'beaupere', 'Rav Haï a épousé la fille de Rav Chmouel ben Hofni (fait bien attesté)');
 
     // --- Richonim : Afrique du Nord et Espagne ---------------------------------------------------------
     p('hananel', 'Rabbénou Hananel ben Houchiel', 'רבנו חננאל בן חושיאל', 'richonim', 28, 990, 1055, true, 'Kairouan', [['Commentaire sur le Talmud', 'פירוש רבנו חננאל']], 'Son commentaire est cité par Rachi et par les Tossafistes.');
@@ -55,17 +55,18 @@
         ['Michné Torah (Yad HaHazaka : tout le droit juif)', 'משנה תורה'], ['Moré Névoukhim (Le Guide des égarés)', 'מורה נבוכים'],
         ['Commentaire sur la Michna (Perouch HaMichna)', 'פירוש המשנה'], ['Séfer HaMitsvot (les 613 commandements)', 'ספר המצוות'], ['Iguéret Teiman', 'אגרת תימן']], 'Médecin du sultan et chef de la communauté du Caire.');
     p('avraham_rambam', 'Rabbi Avraham, fils du Rambam', 'רבי אברהם בן הרמב״ם', 'richonim', 33, 1186, 1237, false, 'Le Caire', [['Milhamot HaChem (défense de son père)', ''], ['Hamaspik léOvdei HaChem', 'המספיק לעובדי השם']]);
-    e('hai_gaon', 'hananel', 'maitre', 'Tradition : Rabbénou Hananel aurait reçu des Guéonim ; lien discuté', true);
-    e('hai_gaon', 'nissim_gaon', 'maitre', 'Tradition : Rabbénou Nissim aurait correspondu avec Rav Haï ; lien discuté', true);
+    e('hai_gaon', 'hananel', 'maitre', 'Transmission indirecte, surtout par correspondance : Rav Haï n’est pas son maître en personne');
+    e('hai_gaon', 'nissim_gaon', 'maitre', 'Transmission indirecte, par correspondance ; le père de Rabbénou Nissim avait étudié auprès de Rav Haï');
     e('hananel', 'rif', 'maitre', 'Notices usuelles : le Rif a eu pour maîtres Rabbénou Nissim et Rabbénou Hananel');
     e('nissim_gaon', 'rif', 'maitre', 'Notices usuelles');
     e('rif', 'ri_migash', 'maitre', 'Notices usuelles : le Ri Migach fut l’élève du Rif douze ans');
-    e('rif', 'yehouda_halevi', 'maitre', 'Tradition : le Rif aurait été son maître à Lucena', true);
+    e('rif', 'yehouda_halevi', 'maitre', 'Le Rif dirigeait l’académie de Lucena, où Rabbi Yéhouda HaLévi fut son élève');
     e('ri_migash', 'maimon_dayan', 'maitre', 'Notices usuelles : Rabbi Maïmon, élève du Ri Migach');
     e('maimon_dayan', 'rambam', 'pere', 'Notices usuelles : le Rambam a étudié d’abord auprès de son père');
     e('rambam', 'avraham_rambam', 'pere', 'Notices usuelles');
 
     // --- Richonim : France et Allemagne (Rachi, les Tossafistes) ---------------------------------------
+    p('yehouda_leontin', 'Rabbi Yéhouda ben Méïr HaCohen (Léontin)', 'רבי יהודה בן מאיר הכהן (לאונטין)', 'richonim', 26, null, 1000, true, 'Mayence', [], 'Maître principal de Rabbénou Guershom à Mayence.');
     p('guershom', 'Rabbénou Guershom Méor HaGola', 'רבנו גרשום מאור הגולה', 'richonim', 27, 960, 1040, true, 'Mayence', [['Commentaires sur le Talmud', ''], ['Takanot : interdiction de la polygamie et de lire le courrier d’autrui', 'תקנות רבנו גרשום']], 'La « lumière de l’exil » : il est à l’origine de l’école ashkénaze.');
     p('yaakov_yakar', 'Rabbi Yaakov ben Yakar', 'רבי יעקב בן יקר', 'richonim', 28, 990, 1064, true, 'Mayence', [], 'Maître de Rachi à Mayence.');
     p('yitzhak_yehouda', 'Rabbi Yitzhak ben Yéhouda', 'רבי יצחק בן יהודה', 'richonim', 28, 990, 1070, true, 'Mayence', [], 'Maître de Rachi à Mayence.');
@@ -77,12 +78,14 @@
     p('rabbenou_tam', 'Rabbi Yaakov ben Meïr (Rabbénou Tam)', 'רבי יעקב בן מאיר (רבנו תם)', 'richonim', 31, 1100, 1171, false, 'Ramerupt', [['Séfer HaYachar', 'ספר הישר'], ['Tossafot', 'תוספות']], 'Petit-fils de Rachi ; chef des Tossafistes.');
     p('ri_zaken', 'Rabbi Yitzhak ben Chmouel de Dampierre (le Ri HaZaken)', 'רבי יצחק בן שמואל (הריא״ז הזקן)', 'richonim', 32, 1115, 1184, true, 'Dampierre', [['Tossafot (de Dampierre)', 'תוספות הרי״ד']], 'Neveu de Rabbénou Tam.');
     p('rash_michants', 'Rabbi Chimchon de Sens (le Rach de Sens)', 'רבי שמשון משאנץ (הר״ש משאנץ)', 'richonim', 33, 1150, 1230, true, 'Sens, puis Terre d’Israël', [['Tossafot de Sens', 'תוספות שאנץ'], ['Commentaire sur la Michna (Zéraïm, Tohorot)', '']]);
+    p('yehouda_sir_leon', 'Rabbi Yéhouda Sir Léon de Paris', 'רבי יהודה שיר ליאון', 'richonim', 33, 1166, 1224, true, 'Paris', [['Tossafot de Paris (Sir Léon)', 'תוספות סיר ליאון']], 'Tossafiste de Paris ; maître de Rabbi Yehiel de Paris.');
     p('yehiel_paris', 'Rabbi Yehiel de Paris', 'רבי יחיאל מפריז', 'richonim', 34, 1200, 1268, true, 'Paris', [['Débat sur le Talmud (Paris, 1240)', '']], 'Il défend le Talmud lors de la dispute de Paris (1240).');
     p('maharam_rothenburg', 'Rabbi Meïr de Rothenbourg (le Maharam)', 'רבי מאיר מרוטנבורג (המהר״ם)', 'richonim', 35, 1215, 1293, false, 'Rothenbourg', [['Responsa (des milliers)', 'שו״ת מהר״ם מרוטנבורג'], ['Tossafot de Rothenbourg', '']], 'Mort en prison (Ensisheim) ; son corps ne fut racheté que 14 ans plus tard.');
     p('mordekhai', 'Rabbi Mordekhaï ben Hillel', 'רבי מרדכי בן הלל', 'richonim', 36, 1240, 1298, true, 'Nuremberg', [['Le Mordekhaï (commentaire halakhique sur le Talmud)', 'ספר מרדכי']]);
     p('rosh', 'Rabbénou Acher ben Yehiel (le Rosh)', 'רבנו אשר בן יחיאל (הרא״ש)', 'richonim', 36, 1250, 1327, true, 'Rothenbourg, puis Tolède', [['Piskei HaRosh (le Talmud mis en lois)', 'פסקי הרא״ש'], ['Réponses', 'שו״ת הרא״ש']], 'Il fuit l’Allemagne vers l’Espagne et devient rabbin de Tolède.');
     p('yaakov_acher', 'Rabbi Yaakov ben Acher (Baal HaTourim)', 'רבי יעקב בן אשר (בעל הטורים)', 'richonim', 37, 1269, 1343, true, 'Tolède', [['Arbaa Tourim (« les quatre rangées »)', 'ארבעה טורים'], ['Commentaire sur la Torah (Baal HaTourim)', 'פירוש הטורים']], 'Les quatre parties de son Tour ont donné leur plan au Choulhan Aroukh.');
-    e('gueonim', 'guershom', 'maitre', 'Tradition : l’école de Mayence prolonge la transmission de Babylonie ; lien discuté', true);
+    e('gueonim', 'guershom', 'maitre', 'Pas de continuité personnelle : la transmission de Babylonie vers l’Ashkenaz est diffuse (réponses, voyageurs) ; son maître principal est Rabbi Yéhouda ben Méïr Léontin', true);
+    e('yehouda_leontin', 'guershom', 'maitre', 'Notices usuelles : son maître principal à Mayence');
     e('guershom', 'yaakov_yakar', 'maitre', 'Notices usuelles');
     e('guershom', 'yitzhak_yehouda', 'maitre', 'Notices usuelles');
     e('guershom', 'yitzhak_halevi', 'maitre', 'Notices usuelles');
@@ -95,7 +98,7 @@
     e('rachi', 'rabbenou_tam', 'famille', 'Petit-fils de Rachi');
     e('rabbenou_tam', 'ri_zaken', 'maitre', 'Notices usuelles : neveu et élève de Rabbénou Tam');
     e('ri_zaken', 'rash_michants', 'maitre', 'Notices usuelles');
-    e('rash_michants', 'yehiel_paris', 'maitre', 'Notices usuelles : Rabbi Yehiel a étudié à l’école de Sens', true);
+    e('yehouda_sir_leon', 'yehiel_paris', 'maitre', 'Notices usuelles : Rabbi Yehiel de Paris fut surtout l’élève de Rabbi Yéhouda Sir Léon');
     e('yehiel_paris', 'maharam_rothenburg', 'maitre', 'Notices usuelles : le Maharam a étudié à Paris');
     e('maharam_rothenburg', 'mordekhai', 'maitre', 'Notices usuelles');
     e('maharam_rothenburg', 'rosh', 'maitre', 'Notices usuelles');
@@ -107,16 +110,16 @@
     p('yonah_gerondi', 'Rabbénou Yona de Gérone', 'רבנו יונה מגירונה', 'richonim', 33, 1200, 1263, true, 'Gérone, Barcelone', [['Chaaréi Téchouva (Les portes du repentir)', 'שערי תשובה'], ['Séfer HaYir’a', '']]);
     p('ramban', 'Rabbi Moché ben Nahman (Nahmanide, le Ramban)', 'רבי משה בן נחמן (הרמב״ן)', 'richonim', 33, 1194, 1270, false, 'Gérone, Barcelone, puis Akko', [['Commentaire sur la Torah', 'פירוש הרמב״ן על התורה'], ['Hidouchim sur le Talmud', 'חידושי הרמב״ן'], ['Milhamot HaChem', 'מלחמות ה׳'], ['Chaar HaGmoul', 'שער הגמול']], 'Il défend le judaïsme lors de la dispute de Barcelone (1263) ; il achève sa vie en Terre d’Israël.');
     p('rachba', 'Rabbi Chlomo ben Avraham Adret (le Rachba)', 'רבי שלמה בן אדרת (הרשב״א)', 'richonim', 34, 1235, 1310, false, 'Barcelone', [['Réponses (plus de 7000)', 'שו״ת הרשב״א'], ['Torat HaBayit', 'תורת הבית'], ['Hidouchim sur le Talmud', 'חידושי הרשב״א']], 'Chef de la communauté de Barcelone.');
-    p('raah', 'Rabbi Aharon HaLévi de Barcelone (le Raah)', 'רבי אהרן הלוי (הראב״ה)', 'richonim', 34, 1235, 1290, true, 'Barcelone', [['Séfer HaHinoukh (les 613 commandements)', 'ספר החינוך']], 'Le Séfer HaHinoukh lui est généralement attribué.');
+    p('raah', 'Rabbi Aharon HaLévi de Barcelone (le Raah)', 'רבי אהרן הלוי (הראב״ה)', 'richonim', 34, 1235, 1290, true, 'Barcelone', [['Hidouchim sur le Talmud (Hidouchei HaRaah)', 'חידושי הרא״ה']], 'On lui attribuait le Séfer HaHinoukh ; cette attribution est aujourd’hui largement écartée (voir la Bibliothèque).');
     p('ritva', 'Rabbi Yom Tov Achbili (le Ritva)', 'רבי יום טוב אשבילי (הריטב״א)', 'richonim', 35, 1250, 1330, true, 'Séville', [['Hidouchim sur le Talmud', 'חידושי הריטב״א']]);
     p('bahya_acher', 'Rabbi Bahya ben Acher', 'רבי בחיי בן אשר', 'richonim', 35, 1255, 1340, true, 'Saragosse', [['Commentaire sur la Torah (Rabbénou Bahya)', 'פירוש רבנו בחיי'], ['Kad HaKémah', 'כד הקמח']]);
     p('ran', 'Rabbénou Nissim Gérondi (le Ran)', 'רבנו נסים גירונדי (הר״ן)', 'richonim', 35, 1320, 1376, true, 'Barcelone', [['Commentaire sur le Rif', 'פירוש הר״ן על הרי״ף'], ['Drachot HaRan', 'דרשות הר״ן'], ['Réponses', 'שו״ת הר״ן']]);
     p('abarbanel', 'Don Yitzhak Abravanel', 'רבי יצחק אברבנאל', 'richonim', 36, 1437, 1508, false, 'Lisbonne, Tolède, Naples, Venise', [['Commentaire sur la Torah et les Prophètes', 'פירוש אברבנאל'], ['Roch Amana', 'ראש אמנה']], 'Ministre des finances des rois d’Espagne ; il quitte l’Espagne lors de l’expulsion de 1492.');
     e('raavad', 'yitzhak_aveugle', 'pere', 'Notices usuelles');
-    e('yitzhak_aveugle', 'ramban', 'maitre', 'Tradition kabbalistique : le Ramban reçoit de l’école de Gérone (Ezra et Azriel, élèves du Sagui Nahor) ; lien discuté', true);
+    e('yitzhak_aveugle', 'ramban', 'maitre', 'Transmission kabbalistique de Provence à Gérone (Ezra et Azriel), puis au Ramban : par l’école de Gérone, non en élève direct');
     e('ramban', 'rachba', 'maitre', 'Notices usuelles : le Rachba fut l’élève du Ramban et de Rabbénou Yona');
     e('yonah_gerondi', 'rachba', 'second', 'Notices usuelles');
-    e('ramban', 'raah', 'maitre', 'Notices usuelles', true);
+    e('ramban', 'raah', 'maitre', 'Notices usuelles : le Raah fut l’élève du Ramban');
     e('rachba', 'ritva', 'maitre', 'Notices usuelles : le Ritva fut l’élève du Rachba et du Raah');
     e('raah', 'ritva', 'second', 'Notices usuelles');
     e('rachba', 'bahya_acher', 'maitre', 'Notices usuelles');
@@ -129,8 +132,8 @@
     p('bartenura', 'Rabbi Ovadia de Bertinoro (Bartenura)', 'רבי עובדיה מברטנורא', 'richonim', 37, 1445, 1515, true, 'Bertinoro, puis Jérusalem', [['Commentaire sur la Michna', 'פירוש ברטנורא']]);
 
     // --- 'Aharonim : XVIe – XVIIIe siècle ----------------------------------------------------------------
-    p('yaakov_berav', 'Rabbi Yaakov Berav (le Maharav)', 'רבי יעקב בירב', 'aharonim', 38, 1474, 1546, true, 'Tsfat', [['Rétablissement de l’ordination (sémikha) à Tsfat, 1538', '']], 'Expulsé d’Espagne ; il tente de rétablir la sémikha à Tsfat.');
-    p('karo', 'Rabbi Yossef Karo (Maran)', 'רבי יוסף קארו (מרן)', 'aharonim', 39, 1488, 1575, false, 'Tolède, Nicopolis, puis Tsfat', [['Choulhan Aroukh', 'שולחן ערוך'], ['Beit Yossef (commentaire sur le Tour)', 'בית יוסף'], ['Késsef Michné', 'כסף משנה'], ['Maguid Méicharim', 'מגיד מישרים']], 'Le Choulhan Aroukh, d’après le Beit Yossef, devient le code de référence pour tout le monde juif.');
+    p('yaakov_berav', 'Rabbi Yaakov Berav (le Maharav)', 'רבי יעקב בירב', 'aharonim', 38, 1474, 1546, true, 'Tsfat', [['Rétablissement de l’ordination (sémikha) à Tsfat, 1538', '']], 'Expulsé d’Espagne ; il tente de rétablir la sémikha à Tsfat. Collègue de Rabbi Yossef Karo (même cercle).');
+    p('karo', 'Rabbi Yossef Karo (Maran)', 'רבי יוסף קארו (מרן)', 'aharonim', 39, 1488, 1575, false, 'Tolède, Nicopolis, puis Tsfat', [['Choulhan Aroukh', 'שולחן ערוך'], ['Beit Yossef (commentaire sur le Tour)', 'בית יוסף'], ['Késsef Michné', 'כסף משנה'], ['Maguid Méicharim', 'מגיד מישרים']], 'Collègue de Rabbi Yaakov Berav à Tsfat (même cercle, pas de lien de maître à élève). Le Choulhan Aroukh, d’après le Beit Yossef, devient le code de référence pour tout le monde juif.');
     p('alshich', 'Rabbi Moché Alshikh (l’Alshikh)', 'רבי משה אלשיך', 'aharonim', 40, 1508, 1593, true, 'Tsfat', [['Torat Moché (commentaire sur la Torah)', 'תורת משה']]);
     p('alkabetz', 'Rabbi Chlomo Alkabetz', 'רבי שלמה אלקבץ', 'aharonim', 38, 1505, 1584, true, 'Salonique, puis Tsfat', [['Lékha Dodi', 'לכה דודי'], ['Manot HaLévi', 'מנות הלוי']], 'L’auteur de Lékha Dodi, chanté le vendredi soir.');
     p('ramak', 'Rabbi Moché Cordovero (le Ramak)', 'רבי משה קורדוברו (הרמ״ק)', 'aharonim', 39, 1522, 1570, false, 'Tsfat', [['Pardès Rimonim', 'פרדס רימונים'], ['Or Néérav', 'אור נאהב']], 'Le grand systématisateur de la Kabbale avant le Ari.');
@@ -149,14 +152,14 @@
     p('ramhal', 'Rabbi Moché Haïm Luzzatto (le Ramhal)', 'רבי משה חיים לוצאטו (הרמח״ל)', 'aharonim', 44, 1707, 1746, false, 'Padoue, Amsterdam, Akko', [['Messilat Yécharim', 'מסילת ישרים'], ['Dérekh HaChem', 'דרך ה׳']]);
     p('or_hahaim', 'Rabbi Haïm ibn Attar (Or HaHaïm)', 'רבי חיים בן עטר', 'aharonim', 44, 1696, 1743, false, 'Maroc, Livourne, Jérusalem', [['Or HaHaïm (commentaire sur la Torah)', 'אור החיים']]);
     p('gra', 'Rabbi Éliyahou de Vilna (le Gaon de Vilna, le Gra)', 'רבי אליהו מווילנא (הגר״א)', 'aharonim', 45, 1720, 1797, false, 'Vilnius', [['Biour HaGra (sur le Choulhan Aroukh)', 'ביאור הגר״א'], ['Adéret Éliyahou', 'אדרת אליהו']], 'Chef des Mitnagdim ; il est considéré comme un génie de tous les domaines de la Torah.');
-    e('yaakov_berav', 'karo', 'maitre', 'Notices usuelles : Rabbi Yossef Karo, collègue et disciple de Rabbi Yaakov Berav à Tsfat', true);
+
     e('karo', 'alshich', 'maitre', 'Notices usuelles');
     e('alkabetz', 'ramak', 'beaupere', 'Rabbi Moché Cordovero épousa la sœur de la femme de Rabbi Chlomo Alkabetz ; il fut son élève');
     e('ramak', 'ari', 'maitre', 'Notices usuelles : le Ari a étudié auprès du Ramak peu de temps');
     e('ari', 'haim_vital', 'maitre', 'Notices usuelles : son élève principal');
     e('yaakov_pollak', 'chakhna', 'maitre', 'Notices usuelles');
     e('chakhna', 'rema', 'maitre', 'Notices usuelles : le Rema a étudié à Lublin et épousa la fille de Rabbi Chalom Chakhna');
-    e('chakhna', 'maharshal', 'maitre', 'Notices usuelles', true);
+    e('chakhna', 'maharshal', 'maitre', 'Notices usuelles : le Maharchal a succédé à Rabbi Chalom Chakhna à la tête de la yéchiva de Lublin');
     e('maharal', 'tosafot_yomtov', 'maitre', 'Notices usuelles');
     e('bach', 'taz', 'beaupere', 'Le Taz a épousé la fille du Bah et a étudié chez lui');
 
@@ -189,7 +192,7 @@
     e('haim_volozhin', 'zundel_salant', 'maitre', 'Notices usuelles');
     e('zundel_salant', 'salanter', 'maitre', 'Notices usuelles');
     e('salanter', 'alter_kelm', 'maitre', 'Notices usuelles');
-    e('yitzhak_volozhin', 'beit_halevi', 'maitre', 'Notices usuelles', true);
+    e('yitzhak_volozhin', 'beit_halevi', 'maitre', 'Continuité de lignée et d’institution (Volozhin → Brisk) plus que lien direct de maître à élève', true);
     e('yitzhak_volozhin', 'netziv', 'maitre', 'Notices usuelles : élève et gendre de Rabbi Yitzhak');
     e('netziv', 'kook', 'maitre', 'Notices usuelles : le Rav Kook a étudié à Volozhin sous la direction du Nétsiv');
     e('beit_halevi', 'haim_brisk', 'pere', 'Notices usuelles');

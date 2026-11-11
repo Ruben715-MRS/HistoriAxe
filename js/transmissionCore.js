@@ -273,8 +273,8 @@
     e('rav_yossef', 'rava', 'maitre', AM);
     e('abaye', 'rav_papa', 'maitre', AM);
     e('rava', 'rav_papa', 'maitre', AM);
-    e('rav_papa', 'rav_achi', 'maitre', 'Tradition : Rav Achi a étudié auprès de Rav Papa et de Rav Kahana');
-    e('rava', 'ravina', 'maitre', 'Tradition : Ravina, élève de Rava ; on distingue deux Ravina, le second étant l’éditeur de la Guémara', true);
+    e('rav_papa', 'rav_achi', 'maitre', 'Rav Achi et Rav Papa sont de la même génération d’amoraïm : pas de lien de maître à élève linéaire, la transmission passe par les académies de Babylonie', true);
+    e('rava', 'ravina', 'maitre', 'Plusieurs maîtres portent le nom de Ravina ; celui de la rédaction finale, avec Rav Achi, n’est pas élève direct de Rava', true);
 
     // --- Après la Guémara : savoraïm, guéonim, richonim, 'aharonim (js/transmissionMedievalData.js) ---------------------------------
     // Rang : donné par les données (24 et au-delà) ; `med` vrai, `more` vrai (hors Pirké Avot et hors Michna), dates, lieu et œuvres dans la fiche.
