@@ -6,16 +6,28 @@
 // tradition : Torah, Nevi'im, Ketouvim. Le rouleau (Tikkoun) a sa propre section.
 // Les livres en plusieurs parties (Samuel, Rois, les douze petits prophètes…) gardent leurs chapitres numérotés par partie.
 // Ketiv et qere : même convention que le rouleau (js/torahCore.js). Tout ce qui vient du texte passe par textContent.
-// Rachi (Torah seulement) : case à cocher « Rachi », commentaire sous chaque verset (data/tanakh/rashi-<livre>.json, produit par
-// scripts/build_rashi.js, chargé à la première coche). La traduction française (data/tanakh/rashi-fr-<livre>.json, scripts/rashi_fr.js)
-// n'est chargée que pour un livre terminé (`rashiFr` dans index.json) : « Hébreu » montre Rachi en hébreu, « Français » sa traduction,
-// « Hébreu et français » les deux ; sans traduction, Rachi reste en hébreu. La case disparaît pour les Prophètes et les Ketouvim.
+// Commentateurs : le panneau repliable « Commentateurs » liste les exégètes du registre TANAKH_COMMENTATORS, une case chacun ;
+// plusieurs peuvent être cochés ensemble, chacun sous le verset. Aujourd'hui : Rachi seul (Torah seulement).
+// Pour ajouter un exégète : une entrée du registre, ses fichiers data/tanakh/<préfixe><livre>.json (même format que Rachi :
+// chapters[chapitre][verset] = [commentaires]) et la clé qui le déclare dans index.json (`rashi` pour Rachi).
+// Rachi : data/tanakh/rashi-<livre>.json, produit par scripts/build_rashi.js, chargé à la première coche. La traduction française
+// (data/tanakh/rashi-fr-<livre>.json, scripts/rashi_fr.js) n'est chargée que pour un livre terminé (`rashiFr` dans index.json) :
+// « Hébreu » montre Rachi en hébreu, « Français » sa traduction, « Hébreu et français » les deux ; sans traduction, Rachi reste
+// en hébreu. Le panneau disparaît pour un livre qu'aucun exégète ne couvre (Prophètes et Ketouvim, pour l'instant).
 
 const TANAKH_GROUPS = [['torah', 'tools.tanakh_group_torah'], ['nevi', 'tools.tanakh_group_nevi'], ['ketouvim', 'tools.tanakh_group_ketouvim']];
+// Le registre des commentateurs, dans l'ordre chronologique d'affichage. `name` : nom français ; `he` : nom hébreu (étiquette) ;
+// `group` : les groupes de livres couverts ; `hasKey` : la clé d'index.json qui dit que son fichier existe pour le livre ;
+// `frKey` : celle qui dit que sa traduction est terminée (absente : pas de traduction) ; `file` / `frFile` : préfixes des fichiers ;
+// `source` : la clé i18n de sa mention de source ; `color` : la couleur de sa bordure.
+const TANAKH_COMMENTATORS = [
+    { id: 'rashi', name: 'Rachi', he: 'רש״י', group: ['torah'], hasKey: 'rashi', frKey: 'rashiFr', file: 'rashi-', frFile: 'rashi-fr-', source: 'tools.tanakh_rashi_source', color: '#7c8aa5' },
+];
 let tanakhIndex = null;   // data/tanakh/index.json
 const tanakhLoaded = {};  // id -> livre chargé
-const tanakhRashiLoaded = {};  // id -> { he, fr } : commentaire de Rachi chargé (fr : null sans traduction)
-let tanakhState = { book: null, chapter: 0, vowels: 'full', show: 'both', rashi: false };  // chapter : index dans le livre (0 = premier)
+const tanakhCommLoaded = {};   // commentateur -> livre -> { he, fr } : commentaire chargé (fr : null sans traduction)
+const tanakhCommPending = {};  // « commentateur/livre » -> promesse en cours, pour ne charger qu'une fois
+let tanakhState = { book: null, chapter: 0, vowels: 'full', show: 'both', comm: {} };  // chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés
 // show : 'both' (hébreu et français), 'he' (hébreu seul), 'fr' (français seul)
 
 function toolTanakhInit() {
@@ -39,10 +51,10 @@ function tanakhOpen(id) {
     const msg = toolEl('tool-tanakh-msg');
     const show = (book) => {
         tanakhLoaded[id] = book;
-        tanakhState = { book: id, chapter: 0, vowels: tanakhState.vowels, show: tanakhState.show, rashi: tanakhState.rashi };
+        tanakhState = { book: id, chapter: 0, vowels: tanakhState.vowels, show: tanakhState.show, comm: tanakhState.comm };
         msg.textContent = '';
         tanakhRender();
-        tanakhLoadRashi(id);
+        tanakhLoadComments(id);
     };
     if (tanakhLoaded[id]) { show(tanakhLoaded[id]); return; }
     msg.textContent = t('tools.torah_loading');
@@ -61,32 +73,50 @@ function tanakhCurrent() {
     return tanakhLoaded[tanakhState.book];
 }
 
-// Le livre ouvert a-t-il un commentaire de Rachi ? Oui pour les cinq livres de la Torah, non pour les autres.
-function tanakhHasRashi() {
+// Ce commentateur couvre-t-il le livre ? Le livre est dans l'un de ses groupes et l'index déclare son fichier.
+function tanakhCommCovers(comm, entry) {
+    return !!entry && comm.group.includes(entry.group) && !!entry[comm.hasKey];
+}
+
+// Les commentateurs du registre qui couvrent le livre ouvert.
+function tanakhCommAvailable() {
     const book = tanakhCurrent();
-    return !!book && book.group === 'torah';
+    const entry = book && tanakhIndex ? tanakhIndex.books.find(b => b.id === tanakhState.book) : null;
+    return TANAKH_COMMENTATORS.filter(c => tanakhCommCovers(c, entry));
 }
 
-// Charge le commentaire de Rachi du livre (une fois) quand la case est cochée ; puis réaffiche si on est toujours sur ce livre.
-function tanakhLoadRashi(id) {
-    if (!tanakhState.rashi || tanakhRashiLoaded[id] || !tanakhHasRashi() || tanakhState.book !== id) return;
-    const msg = toolEl('tool-tanakh-msg');
-    msg.textContent = t('tools.torah_loading');
+// Les commentateurs cochés qui couvrent le livre ouvert : ceux qu'on affiche.
+function tanakhCommActive() {
+    return tanakhCommAvailable().filter(c => tanakhState.comm[c.id]);
+}
+
+// Charge les commentaires cochés du livre (une fois chacun) ; puis réaffiche si on est toujours sur ce livre.
+function tanakhLoadComments(id) {
+    if (tanakhState.book !== id) return;
     const entry = tanakhIndex.books.find(b => b.id === id);
-    const get = (file) => fetch('data/tanakh/' + file + '.json').then(res => { if (!res.ok) throw new Error('rachi HTTP ' + res.status); return res.json(); });
-    Promise.all([get('rashi-' + id), entry && entry.rashiFr ? get('rashi-fr-' + id) : Promise.resolve(null)])
-        .then(([he, fr]) => {
-            tanakhRashiLoaded[id] = { he, fr };
-            msg.textContent = '';
-            if (tanakhState.book === id) tanakhRender();
-        })
-        .catch(() => { msg.textContent = t('tools.tanakh_rashi_error'); });
+    const msg = toolEl('tool-tanakh-msg');
+    tanakhCommActive().forEach(comm => {
+        const loaded = tanakhCommLoaded[comm.id] || (tanakhCommLoaded[comm.id] = {});
+        const key = comm.id + '/' + id;
+        if (loaded[id] || tanakhCommPending[key]) return;
+        msg.textContent = t('tools.torah_loading');
+        const get = (file) => fetch('data/tanakh/' + file + '.json').then(res => { if (!res.ok) throw new Error(comm.id + ' HTTP ' + res.status); return res.json(); });
+        const withFr = comm.frKey && entry && entry[comm.frKey];
+        tanakhCommPending[key] = Promise.all([get(comm.file + id), withFr ? get(comm.frFile + id) : Promise.resolve(null)])
+            .then(([he, fr]) => {
+                loaded[id] = { he, fr };
+                msg.textContent = '';
+                if (tanakhState.book === id) tanakhRender();
+            })
+            .catch(() => { msg.textContent = t('tools.tanakh_comm_error', { name: comm.name }); })
+            .finally(() => { delete tanakhCommPending[key]; });
+    });
 }
 
-function tanakhToggleRashi(checked) {
-    tanakhState.rashi = checked;
+function tanakhToggleComm(id, checked) {
+    tanakhState.comm[id] = checked;
     tanakhRender();
-    if (checked) tanakhLoadRashi(tanakhState.book);
+    if (checked) tanakhLoadComments(tanakhState.book);
 }
 
 function tanakhRender() {
@@ -96,10 +126,10 @@ function tanakhRender() {
     tanakhRenderChapters(book);
     tanakhRenderVowels();
     tanakhRenderShow();
-    tanakhRenderRashiToggle();
+    tanakhRenderCommPanel();
     tanakhRenderText(book);
     const source = t('tools.tanakh_source', { edition: book.edition });
-    toolEl('tool-tanakh-source').textContent = tanakhState.rashi && tanakhHasRashi() ? source + ' ' + t('tools.tanakh_rashi_source') : source;
+    toolEl('tool-tanakh-source').textContent = [source].concat(tanakhCommActive().map(c => t(c.source))).join(' ');
 }
 
 // Les 24 livres dans une liste déroulante, groupés par tradition (Torah, Nevi'im, Ketouvim). Un livre non généré est désactivé.
@@ -168,11 +198,45 @@ function tanakhRenderShow() {
     });
 }
 
-// La case « Rachi » : visible seulement pour un livre de la Torah.
-function tanakhRenderRashiToggle() {
-    const label = toolEl('tool-tanakh-rashi-label');
-    label.hidden = !tanakhHasRashi();
-    toolEl('tool-tanakh-rashi').checked = tanakhState.rashi;
+// Le panneau « Commentateurs » : une case par exégète du registre, construites une fois (le focus du clavier ne se perd pas à chaque
+// affichage). Le panneau disparaît si aucun exégète ne couvre le livre ; un exégète qui ne le couvre pas est grisé, sa case gardée.
+function tanakhRenderCommPanel() {
+    const panel = toolEl('tool-tanakh-comm');
+    const list = toolEl('tool-tanakh-comm-list');
+    const available = tanakhCommAvailable();
+    panel.hidden = available.length === 0;
+    if (!list.children.length) {
+        TANAKH_COMMENTATORS.forEach(comm => {
+            const label = document.createElement('label');
+            label.className = 'dict-toggle tanakh-comm-item';
+            label.dataset.comm = comm.id;
+            label.style.setProperty('--comm-color', comm.color);
+            const box = document.createElement('input');
+            box.type = 'checkbox';
+            box.id = 'tool-tanakh-comm-' + comm.id;
+            box.onchange = () => tanakhToggleComm(comm.id, box.checked);
+            label.appendChild(box);
+            const name = document.createElement('span');
+            name.textContent = ' ' + comm.name + ' ';
+            label.appendChild(name);
+            const he = document.createElement('span');
+            he.lang = 'he';
+            he.dir = 'rtl';
+            he.className = 'tanakh-comm-he';
+            he.textContent = comm.he;
+            label.appendChild(he);
+            list.appendChild(label);
+        });
+    }
+    TANAKH_COMMENTATORS.forEach(comm => {
+        const box = toolEl('tool-tanakh-comm-' + comm.id);
+        box.checked = !!tanakhState.comm[comm.id];
+        box.disabled = !available.includes(comm);
+    });
+    const active = tanakhCommActive();
+    toolEl('tool-tanakh-comm-summary').textContent = active.length
+        ? t('tools.tanakh_comm_title') + ' · ' + active.map(c => c.name).join(', ')
+        : t('tools.tanakh_comm_title');
 }
 
 function tanakhRenderVowels() {
@@ -199,7 +263,9 @@ function tanakhRenderText(book) {
     const frChapter = book.french ? book.french[tanakhState.chapter] : null;
     const showHe = tanakhState.show !== 'fr' || !frChapter;
     const showFr = tanakhState.show !== 'he' && !!frChapter;
-    const rashi = tanakhState.rashi && tanakhHasRashi() ? tanakhRashiLoaded[tanakhState.book] : null;
+    // Les commentateurs cochés dont le commentaire du livre est chargé ; l'étiquette de nom n'est utile qu'à partir de deux.
+    const comms = tanakhCommActive().filter(c => (tanakhCommLoaded[c.id] || {})[tanakhState.book]);
+    const tagged = comms.length > 1;
     verses.forEach((verse, i) => {
         const block = document.createElement('div');
         block.className = 'tanakh-block';
@@ -230,30 +296,39 @@ function tanakhRenderText(book) {
             f.appendChild(document.createTextNode(' ' + frChapter[i]));
             block.appendChild(f);
         }
-        if (rashi) tanakhRashiBlock(rashi, i).forEach(p => block.appendChild(p));
+        comms.forEach(comm => tanakhCommBlock(comm, tanakhCommLoaded[comm.id][tanakhState.book], i, tagged).forEach(p => block.appendChild(p)));
         box.appendChild(block);
     });
 }
 
-// Les commentaires de Rachi d'un verset, selon la langue choisie : l'hébreu, la traduction (l'hébreu quand elle manque), ou les
-// deux, commentaire par commentaire.
-function tanakhRashiBlock(rashi, verse) {
-    const he = rashi.he.chapters[tanakhState.chapter][verse] || [];
-    const fr = rashi.fr ? (rashi.fr.chapters[tanakhState.chapter] || [])[verse] || [] : [];
+// Les commentaires d'un exégète sur un verset, selon la langue choisie : l'hébreu, la traduction (l'hébreu quand elle manque), ou
+// les deux, commentaire par commentaire. `tagged` : le premier commentaire porte l'étiquette du nom hébreu de l'exégète.
+function tanakhCommBlock(comm, data, verse, tagged) {
+    const he = data.he.chapters[tanakhState.chapter][verse] || [];
+    const fr = data.fr ? (data.fr.chapters[tanakhState.chapter] || [])[verse] || [] : [];
     const out = [];
     he.forEach((raw, k) => {
         const french = fr[k];
-        if (tanakhState.show !== 'fr' || !french) out.push(tanakhRashiComment(raw, 'he'));
-        if (french && tanakhState.show !== 'he') out.push(tanakhRashiComment(french, 'fr'));
+        if (tanakhState.show !== 'fr' || !french) out.push(tanakhCommComment(comm, raw, 'he'));
+        if (french && tanakhState.show !== 'he') out.push(tanakhCommComment(comm, french, 'fr'));
     });
+    if (tagged && out.length) {
+        const tag = document.createElement('span');
+        tag.className = 'tanakh-comm-tag';
+        tag.lang = 'he';
+        tag.textContent = comm.he;
+        out[0].insertBefore(document.createTextNode(' '), out[0].firstChild);
+        out[0].insertBefore(tag, out[0].firstChild);
+    }
     return out;
 }
 
-// Un commentaire de Rachi : le texte avec <b> (mot commenté) et <small> (variante). Les balises deviennent des éléments
-// créés ici ; le reste passe par des nœuds texte, jamais par du HTML brut. « Sans voyelles » retire aussi les voyelles de Rachi.
-function tanakhRashiComment(raw, lang) {
+// Un commentaire : le texte avec <b> (mot commenté) et <small> (variante). Les balises deviennent des éléments créés ici ; le
+// reste passe par des nœuds texte, jamais par du HTML brut. « Sans voyelles » retire aussi les voyelles du commentaire.
+function tanakhCommComment(comm, raw, lang) {
     const p = document.createElement('p');
-    p.className = lang === 'fr' ? 'tanakh-rashi tanakh-rashi-fr' : 'tanakh-rashi';
+    p.className = 'tanakh-comm tanakh-comm-' + comm.id + (lang === 'fr' ? ' tanakh-comm-fr' : '');
+    p.style.setProperty('--comm-color', comm.color);
     p.lang = lang;
     p.dir = lang === 'fr' ? 'ltr' : 'rtl';
     let target = p;

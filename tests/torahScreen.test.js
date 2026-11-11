@@ -147,10 +147,10 @@ test('Tanakh : Rachi (hébreu) sur les cinq livres de la Torah, domaine public, 
     // Pas de fichier Rachi pour les Prophètes et les Ketouvim : la case n'y existe pas.
     assert.ok(!idx.books.filter((x) => x.group !== 'torah').some((x) => fs.existsSync(path.join(root, 'data/tanakh', 'rashi-' + x.id + '.json'))));
     const src = read('js/app/tanakh.js');
-    assert.match(src, /group === 'torah'/);
+    assert.match(src, /group: \['torah'\]/);
     assert.doesNotMatch(src, /innerHTML/);
-    assert.ok(html.includes('id="tool-tanakh-rashi"') && html.includes('id="tool-tanakh-rashi-label" hidden'));
-    for (const k of ['tanakh_rashi', 'tanakh_rashi_error', 'tanakh_rashi_source']) assert.ok(k in ui, k);
+    assert.ok(html.includes('id="tool-tanakh-comm"') && html.includes('id="tool-tanakh-comm-list"'));
+    for (const k of ['tanakh_comm_title', 'tanakh_comm_error', 'tanakh_rashi_source']) assert.ok(k in ui, k);
 });
 
 test('Rachi en français : chaque fichier est aligné sur l\'hébreu, et l\'index n\'active la traduction qu\'une fois le livre terminé', () => {
@@ -177,5 +177,5 @@ test('Rachi en français : chaque fichier est aligné sur l\'hébreu, et l\'inde
         assert.equal(fr.complete, all, b.id + ' : complete');
         assert.equal(b.rashiFr, fr.complete, b.id + ' : index.rashiFr');
     }
-    assert.match(read('js/app/tanakh.js'), /tanakhRashiBlock/);
+    assert.match(read('js/app/tanakh.js'), /tanakhCommBlock/);
 });

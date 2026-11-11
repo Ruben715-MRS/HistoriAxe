@@ -1777,7 +1777,7 @@ Suite possible : une Content-Security-Policy, écartée pour l'instant (scripts 
 
 ## Rachi sur la Torah (écran « Tanakh : les livres »)
 
-Une case « Rachi » (`js/app/tanakh.js`) apparaît pour les cinq livres de la Torah et disparaît pour les Prophètes et les Ketouvim. Le commentaire s'affiche sous chaque verset, avec le mot commenté en gras. « Hébreu » montre Rachi en hébreu, « Français » sa traduction, « Hébreu et français » les deux ; sans traduction, Rachi reste en hébreu. « Sans voyelles » s'applique aussi à Rachi.
+Un panneau repliable « Commentateurs » (`js/app/tanakh.js`, registre `TANAKH_COMMENTATORS`) liste les exégètes, une case chacun ; aujourd'hui Rachi seul, pour les cinq livres de la Torah. Le panneau disparaît pour un livre qu'aucun exégète ne couvre (Prophètes et Ketouvim), et plusieurs exégètes cochés s'affichent ensemble, chacun avec sa couleur et, à partir de deux, une étiquette hébraïque. Pour en ajouter un : une entrée du registre, ses fichiers `data/tanakh/<préfixe><livre>.json` (même format que Rachi) et la clé qui le déclare dans `index.json`. Le commentaire s'affiche sous chaque verset, avec le mot commenté en gras. « Hébreu » montre Rachi en hébreu, « Français » sa traduction, « Hébreu et français » les deux ; sans traduction, Rachi reste en hébreu. « Sans voyelles » s'applique aussi à Rachi.
 
 **Données.**
 - `data/tanakh/rashi-<livre>.json` : le texte hébreu vocalisé de Rachi, édition Rosenbaum et Silbermann (Londres, 1929-1934), récupéré chez Sefaria (`npm run build:rashi`, `scripts/build_rashi.js`). Sefaria l'indique « Public Domain » ; ce statut n'a pas été vérifié de façon indépendante, et il est moins évident pour les volumes les plus récents (1932-1934). À vérifier avant une diffusion large.

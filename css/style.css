@@ -16285,9 +16285,17 @@ body[data-view-profile="religieux"] .league-btn {
 .tanakh-block .tanakh-verse { margin: 0 0 4px; }
 .tanakh-fr { margin: 0 0 4px; font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: var(--muted-text); text-align: start; }
 .tanakh-fr .tanakh-num { font-family: system-ui, sans-serif; }
-.tanakh-rashi { margin: 6px 0 4px; padding-inline-start: 10px; border-inline-start: 3px solid var(--muted-text); font-size: 17px; line-height: 1.7; color: var(--muted-text); text-align: justify; }
+.tanakh-comm { margin: 6px 0 4px; padding-inline-start: 10px; border-inline-start: 3px solid var(--comm-color, var(--muted-text)); font-size: 17px; line-height: 1.7; color: var(--muted-text); text-align: justify; }
+.tanakh-comm b { color: var(--text-dark); }
+.tanakh-comm small { font-size: 0.8em; }
+.tanakh-comm.tanakh-comm-fr { font-family: system-ui, sans-serif; font-size: 15px; line-height: 1.6; text-align: start; }
+.tanakh-comm-tag { display: inline-block; padding: 0 6px; border-radius: 6px; font-size: 0.8em; font-weight: 700; color: #fff; background: var(--comm-color, var(--muted-text)); }
 .dict-toggle[hidden] { display: none; }
-.tanakh-rashi b { color: var(--text-dark); }
-.tanakh-rashi small { font-size: 0.8em; }
-.tanakh-rashi.tanakh-rashi-fr { font-family: system-ui, sans-serif; font-size: 15px; line-height: 1.6; text-align: start; }
+.tanakh-comm-panel { margin: 8px 0; }
+.tanakh-comm-panel[hidden] { display: none; }
+.tanakh-comm-panel summary { cursor: pointer; font-weight: 700; color: var(--text-dark); }
+.tanakh-comm-list { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; }
+.tanakh-comm-item { border-inline-start: 3px solid var(--comm-color, var(--muted-text)); padding-inline-start: 6px; }
+.tanakh-comm-item:has(input:disabled) { opacity: 0.5; }
+.tanakh-comm-he { font-family: var(--torah-font); }
 
