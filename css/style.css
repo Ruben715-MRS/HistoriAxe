@@ -1436,6 +1436,30 @@ textarea.form-input {
     text-align: center;
 }
 
+/* Onglet « Défis » : rang, pseudo, points, détail (temps ou bonnes réponses). Pas de colonne niveau : le pseudo prend la place
+   restante au lieu de se loger dans une colonne de 30 px (celle du niveau, dans les autres onglets). */
+#league-list-container .league-challenge-row {
+    grid-template-columns: 28px minmax(0, 1fr) auto auto;
+}
+
+#league-list-container .league-challenge-row .leaderboard-pseudo {
+    color: var(--text-dark);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#league-list-container .league-challenge-row .leaderboard-pseudo em {
+    color: var(--muted-text);
+    font-style: italic;
+    font-weight: 400;
+}
+
+#league-list-container .league-challenge-row .leaderboard-time {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
 /* Qualificatifs (mots-clés d'équipe, qualificatifs personnels) : puces cochables, plafonnées. */
 .qualifier-picker,
 .qualifier-list {
@@ -5701,6 +5725,12 @@ textarea.form-input {
     transform: rotate(35deg);
 }
 
+/* En sombre, le verre du bouton ⚙︎ est posé sur un fond plein : un lecteur de contraste (axe) lit le verre
+   translucide comme un aplat clair et signale à tort son icône. Le rendu reste le même, en plus franc. */
+:root[data-theme="dark"] .settings-btn {
+    background: #1B212B;
+}
+
 .settings-btn:active {
     transform: rotate(70deg);
 }
@@ -6915,6 +6945,83 @@ body::before {
     background: color-mix(in srgb, var(--bg-color) 75%, transparent);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
+}
+
+/* FOND D'ÉCRAN (Réglages › Fond d'écran) : un dégradé doux derrière toute l'appli.
+   Chaque teinte a sa variante sombre. Sans attribut, ou avec « none », rien ne change. */
+html[data-wallpaper="sand"] { --wp-from: #F6EFE0; --wp-to: #EEE2CD; }
+html[data-wallpaper="sky"] { --wp-from: #EAF3FB; --wp-to: #D6E5F3; }
+html[data-wallpaper="sage"] { --wp-from: #F0F5EA; --wp-to: #DCE7D4; }
+html[data-wallpaper="slate"] { --wp-from: #F0F2F5; --wp-to: #DFE4EA; }
+:root[data-theme="dark"][data-wallpaper="sand"] { --wp-from: #2B251C; --wp-to: #1C1812; }
+:root[data-theme="dark"][data-wallpaper="sky"] { --wp-from: #1A2636; --wp-to: #111A26; }
+:root[data-theme="dark"][data-wallpaper="sage"] { --wp-from: #1C2719; --wp-to: #131B11; }
+:root[data-theme="dark"][data-wallpaper="slate"] { --wp-from: #1F242C; --wp-to: #15181E; }
+
+html[data-wallpaper]:not([data-wallpaper="none"]) body {
+    background: linear-gradient(165deg, var(--wp-from), var(--wp-to));
+}
+
+/* Les surfaces qui posent leur propre fond uni laissent voir le dégradé. */
+html[data-wallpaper]:not([data-wallpaper="none"]) #screen-game,
+html[data-wallpaper]:not([data-wallpaper="none"]) .board,
+html[data-wallpaper]:not([data-wallpaper="none"]) .hand {
+    background: transparent !important;
+}
+
+/* Carte (Atlas) : la carte reste opaque, pour que sa géographie reste lisible ; seul le cadre suit le fond. */
+html[data-wallpaper]:not([data-wallpaper="none"]) #screen-atlas {
+    background: linear-gradient(165deg, var(--wp-from), var(--wp-to));
+}
+
+/* Barres fixes et collantes (bande d'état, barres du haut et du bas) : elles prennent une teinte pleine,
+   à mi-chemin du dégradé, au lieu du gris d'origine. Une teinte pleine, et non transparente, pour que la
+   bande du haut reste identique sur tous les navigateurs. */
+html[data-wallpaper]:not([data-wallpaper="none"]) {
+    --wp-bar: color-mix(in srgb, var(--wp-from) 50%, var(--wp-to));
+}
+
+html[data-wallpaper]:not([data-wallpaper="none"]) body::before,
+html[data-wallpaper]:not([data-wallpaper="none"]) .categories-topbar,
+html[data-wallpaper]:not([data-wallpaper="none"]) .axes-action-bar,
+html[data-wallpaper]:not([data-wallpaper="none"]) .dict-bar,
+html[data-wallpaper]:not([data-wallpaper="none"]) .cal-month-title,
+html[data-wallpaper]:not([data-wallpaper="none"]) .torah-picker {
+    background: var(--wp-bar) !important;
+}
+
+html[data-wallpaper]:not([data-wallpaper="none"]) .geo-actions {
+    background: linear-gradient(to bottom, transparent, var(--wp-bar) 45%);
+}
+
+/* MOTIF (Réglages › Motif) : un tracé répété sur un pseudo-élément fixe, sous le contenu.
+   Son opacité suit l'intensité ; la variante sombre est claire, pour rester visible. */
+html[data-motif="dots"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='1.2' fill='%23001a4b'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"][data-motif="dots"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='1.2' fill='%23F2F4F7'/%3E%3C/svg%3E"); }
+html[data-motif="grid"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0V32' fill='none' stroke='%23001a4b' stroke-width='1'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"][data-motif="grid"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0V32' fill='none' stroke='%23F2F4F7' stroke-width='1'/%3E%3C/svg%3E"); }
+html[data-motif="meander"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 36V4h32v24H14V16h12' fill='none' stroke='%23001a4b' stroke-width='2'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"][data-motif="meander"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 36V4h32v24H14V16h12' fill='none' stroke='%23F2F4F7' stroke-width='2'/%3E%3C/svg%3E"); }
+html { --wp-motif: none; --wp-motif-alpha: 0.6; }
+html[data-motif-intensity="low"] { --wp-motif-alpha: 0.25; }
+html[data-motif-intensity="medium"] { --wp-motif-alpha: 0.45; }
+html[data-motif-intensity="high"] { --wp-motif-alpha: 0.75; }
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--wp-motif);
+    opacity: var(--wp-motif-alpha);
+}
+
+/* Les mêmes surfaces unies laissent passer le motif, comme le fond. */
+html[data-motif]:not([data-motif="none"]) #screen-game,
+html[data-motif]:not([data-motif="none"]) .board,
+html[data-motif]:not([data-motif="none"]) .hand {
+    background: transparent !important;
 }
 
 input,
@@ -17083,3 +17190,12 @@ body[data-view-profile="religieux"] .league-btn {
 .zm-shabbat[dir="rtl"] .zm-shabbat-cell, .zm-study[dir="rtl"] .zm-study-card { text-align: right; }
 .zm-study-he-big { font-size: 20px; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; color: var(--text-dark); }
 #screen-tool-zmanim .header-title { padding: 0 92px; box-sizing: border-box; width: 100%; }
+/* --- Pur et impur : animaux et aliments --- */
+.food-card.is-pur { border-left: 4px solid #16a34a; }
+.food-card.is-impur { border-left: 4px solid #dc2626; }
+.food-tag-pur { background: #dcfce7; color: #14532d; }
+.food-tag-impur { background: #fee2e2; color: #7f1d1d; }
+.food-checks { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.food-check { display: flex; align-items: baseline; gap: 6px; }
+.food-verdict { margin: 8px 0; }
+.food-verdict.is-ok { border-left: 4px solid #16a34a; }

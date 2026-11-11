@@ -102,7 +102,7 @@ function renderLeagueDailyRow(entry, isMe, detail) {
     else if (entry.rank === 2) medal = '🥈';
     else if (entry.rank === 3) medal = '🥉';
     return `
-        <div class="leaderboard-row${isMe ? ' leaderboard-row-me' : ''}">
+        <div class="leaderboard-row league-challenge-row${isMe ? ' leaderboard-row-me' : ''}">
             <span class="leaderboard-rank">${medal}</span>
             <span class="leaderboard-pseudo">${escapeHtml(entry.pseudo)}${isMe ? ' <em>' + t('league.you_suffix') + '</em>' : ''}</span>
             <span class="leaderboard-score">${entry.score} pts</span>

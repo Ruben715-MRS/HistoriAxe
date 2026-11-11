@@ -1,0 +1,89 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const D = require('../js/foodLawsData.js');
+const C = require('../js/foodLawsCore.js');
+const fs = require('node:fs');
+
+const strip = s => s.replace(/[֑-ׇ]/g, '');
+
+test('animaux : identifiants uniques, catégories et statuts connus, hébreu et références', () => {
+    const ids = D.ANIMALS.map(a => a.id);
+    assert.strictEqual(new Set(ids).size, ids.length);
+    D.ANIMALS.forEach(a => {
+        assert.ok(D.CATEGORIES[a.cat] && D.STATUS[a.status] && D.SIGNS[a.signs], a.id);
+        assert.ok(/[א-ת]/.test(a.he) && a.fr && a.ref, a.id);
+    });
+    assert.strictEqual(C.filterAnimals({ cat: 'terre', status: 'pur' }).length, 10);
+    // Quatre animaux à un seul signe : le chameau, le chafan, le lièvre ruminent sans pied fendu ; le porc a le pied fendu sans ruminer.
+    assert.deepStrictEqual(C.filterAnimals({ cat: 'terre', status: 'impur' }).map(a => a.id), ['gamal', 'chafan', 'arnevet', 'hazir']);
+    assert.strictEqual(C.filterAnimals({ signs: 'hoof' }).length, 1);
+    assert.strictEqual(C.filterAnimals({ signs: 'cud', status: 'impur' }).length, 3);
+    D.ANIMALS.filter(a => a.cat === 'terre' && a.status === 'pur').forEach(a => assert.ok(a.hoof && a.cud, a.id));
+    D.ANIMALS.filter(a => a.cat === 'terre' && a.status === 'impur').forEach(a => assert.ok(a.hoof !== a.cud, a.id));
+    assert.strictEqual(C.filterAnimals({ cat: 'rampant' }).length, 9);
+    assert.ok(C.filterAnimals({ query: 'Lièvre' }).some(a => a.id === 'arnevet'));
+    assert.ok(C.filterAnimals({ query: 'חזיר' }).some(a => a.id === 'hazir'));
+    assert.strictEqual(C.filterAnimals({}).length, D.ANIMALS.length);
+});
+
+test('oiseaux : les listes du Lévitique 11:13-19 et du Deutéronome 14:12-18 sont celles du texte', () => {
+    const strip = s => s.replace(/[֑-ׇ]/g, '');
+    const lev = JSON.parse(fs.readFileSync(__dirname + '/../data/tanakh/levitique.json', 'utf8')).chapters[10];
+    const dt = JSON.parse(fs.readFileSync(__dirname + '/../data/tanakh/deuteronome.json', 'utf8')).chapters[13];
+    const unfinal = x => x.replace(/ם/g, 'מ').replace(/ן/g, 'נ').replace(/ך/g, 'כ').replace(/ף/g, 'פ').replace(/ץ/g, 'צ');
+    const verse = (chap, a, b) => unfinal(strip(chap.slice(a - 1, b).join(' ')).replace(/־/g, ''));
+    const levText = verse(lev, 13, 19), dtText = verse(dt, 12, 18);
+    D.BIRDS.forEach(b => {
+        const name = unfinal(b.he.replace(/ /g, ''));
+        if (b.lev) assert.ok(levText.replace(/ /g, '').includes(name), 'Lévitique : ' + b.he);
+        if (b.dt) assert.ok(dtText.replace(/ /g, '').includes(name), 'Deutéronome : ' + b.he);
+        assert.ok(b.lev || b.dt, b.id);
+    });
+    assert.strictEqual(D.BIRDS.filter(b => b.lev).length, 20);
+    assert.strictEqual(D.BIRDS.filter(b => b.dt).length, 21);
+    assert.deepStrictEqual(C.filterBirds({ source: 'lev' }).map(b => b.id), ['daa']);
+    assert.deepStrictEqual(C.filterBirds({ source: 'dt' }).map(b => b.id), ['raa', 'daya']);
+    assert.strictEqual(C.filterBirds({ source: 'both' }).length, 19);
+    assert.ok(C.filterBirds({ query: 'chauve' }).length === 1);
+    assert.strictEqual(D.BIRD_SIGNS.filter(s => s.pure).length, 3);
+});
+
+test('animaux : les dix animaux permis et les quatre impurs figurent dans le texte hébreu', () => {
+    const dt = JSON.parse(fs.readFileSync(__dirname + '/../data/tanakh/deuteronome.json', 'utf8')).chapters[13];
+    const text = strip(dt.slice(3, 5).join(' ')).replace(/־/g, ' ');
+    ['שור', 'כשבים', 'עזים', 'איל', 'צבי', 'יחמור', 'אקו', 'דישן', 'תאו', 'זמר'].forEach(w => assert.ok(text.includes(w), w));
+    const lev = JSON.parse(fs.readFileSync(__dirname + '/../data/tanakh/levitique.json', 'utf8')).chapters[10];
+    const l = strip(lev.slice(3, 7).join(' ')).replace(/־/g, '');
+    ['הגמל', 'השפן', 'הארנבת', 'החזיר'].forEach(w => assert.ok(l.includes(w), w));
+    const l2 = strip(lev.slice(28, 30).join(' ')).replace(/־/g, '');
+    ['החלד', 'והעכבר', 'והצב', 'והאנקה', 'והכח', 'והלטאה', 'והחמט', 'והתנשמת'].forEach(w => assert.ok(l2.includes(w), w));
+    const l3 = strip(lev[21]).replace(/־/g, '');
+    D.LOCUSTS.forEach(x => assert.ok(l3.includes(x.he), x.he));
+});
+
+test('sauterelles : les signes et le verdict', () => {
+    assert.strictEqual(D.LOCUSTS.length, 4);
+    assert.strictEqual(C.checkLocust([]).ok, false);
+    assert.strictEqual(C.checkLocust(['legs', 'jump', 'wings']).missing.join(), 'cover');
+    const all = C.checkLocust(['legs', 'jump', 'wings', 'cover']);
+    assert.ok(all.ok && !all.nameKnown);
+    assert.ok(C.checkLocust(['legs', 'jump', 'wings', 'cover', 'name']).nameKnown);
+});
+
+test('mélanges : catégories, filtres, sources', () => {
+    assert.strictEqual(D.MIXTURES.length, 6);
+    D.MIXTURES.forEach(m => assert.ok(D.MIXTURES_CATS[m.cat] && /[א-ת]/.test(m.he) && m.ref && m.sources && m.text, m.id));
+    assert.strictEqual(C.filterMixtures({ cat: 'animaux' }).length, 2);
+    assert.strictEqual(C.filterMixtures({ query: 'laine' }).length, 1);
+    assert.ok(C.filterMixtures({ query: 'cuire' }).some(m => m.id === 'basar-halav'));
+    assert.strictEqual(D.SIGN_CARDS.length, 5);
+});
+
+test('écran « Pur et impur » : branché (scripts, carte, écran, registre, textes)', () => {
+    const html = fs.readFileSync(__dirname + '/../index.html', 'utf8');
+    const tools = fs.readFileSync(__dirname + '/../js/app/tools.js', 'utf8');
+    const fr = JSON.parse(fs.readFileSync(__dirname + '/../ui/fr.json', 'utf8')).tools;
+    assert.ok(html.includes("openTool('foodlaws'") && html.includes('id="screen-tool-foodlaws"') && html.includes('js/app/foodlaws.js'));
+    assert.ok(tools.includes('foodlaws: toolFoodLawsInit'));
+    ['title', 'desc', 'intro', 'tab_signes', 'tab_animaux', 'tab_oiseaux', 'tab_sauterelles', 'tab_melanges', 'lead_signes', 'lead_melanges'].forEach(k => assert.ok(fr['food_' + k], k));
+});

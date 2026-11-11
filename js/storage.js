@@ -92,6 +92,11 @@ const DEFAULT_SETTINGS = {
     // Avec 'wrap' : une ligne par axe thématique (Découverte, thèmes à plusieurs axes).
     landscapeByAxis: false,
     appearance: 'auto',
+    // Fond d'écran derrière toute l'appli : 'none' (fond d'origine), 'sand', 'sky', 'sage' ou 'slate' (voir css/style.css).
+    wallpaper: 'none',
+    // Motif superposé au fond : 'none', 'dots', 'grid' ou 'meander' ; intensité 'low', 'medium' ou 'high'.
+    wallpaperMotif: 'none',
+    wallpaperIntensity: 'medium',
     axesLegendPinned: true,
     // Le nom de l'axe thématique sous chaque événement : toujours en Découverte, à la demande en partie
     // (le liseré de couleur de la carte suffit à le signaler).

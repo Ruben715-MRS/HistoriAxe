@@ -1735,6 +1735,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">📿</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.hassidout_title"></strong><small data-i18n="tools.hassidout_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('foodlaws', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">🥩</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.food_title"></strong><small data-i18n="tools.food_desc"></small></span>
+            </button>
             <button type="button" class="arcade-card" onclick="openTool('statuts', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">💍</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.statuts_title"></strong><small data-i18n="tools.statuts_desc"></small></span>
@@ -2783,6 +2787,15 @@
         </div>
     </div>
 
+    <div id="screen-tool-foodlaws" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('foodlaws')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.food_title">Pur et impur : animaux et aliments</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.food_intro"></p>
+        <div class="tool-panel kor-panel">
+            <div class="tool-history-chips" id="tool-food-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.food_tabs_aria"></div>
+            <div id="tool-food-body" class="kor-body"></div>
+        </div>
+    </div>
     <div id="screen-tool-statuts" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('statuts')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.statuts_title">Statuts et unions</h2>
@@ -4576,6 +4589,34 @@
             </div>
 
             <div class="settings-group">
+                <div class="settings-label" data-i18n="settings.wallpaper_label">Fond d'écran</div>
+                <div class="segmented" id="settings-wallpaper">
+                    <button type="button" data-value="none" data-i18n="settings.wallpaper_none">Aucun</button>
+                    <button type="button" data-value="sand" data-i18n="settings.wallpaper_sand">Sable</button>
+                    <button type="button" data-value="sky" data-i18n="settings.wallpaper_sky">Ciel</button>
+                    <button type="button" data-value="sage" data-i18n="settings.wallpaper_sage">Sauge</button>
+                    <button type="button" data-value="slate" data-i18n="settings.wallpaper_slate">Ardoise</button>
+                </div>
+                <p class="settings-hint" data-i18n="settings.wallpaper_hint">Un fond de couleur douce, visible derrière les écrans. Il s'adapte au mode clair ou sombre.</p>
+            </div>
+
+            <div class="settings-group">
+                <div class="settings-label" data-i18n="settings.motif_label">Motif</div>
+                <div class="segmented" id="settings-motif">
+                    <button type="button" data-value="none" data-i18n="settings.motif_none">Aucun</button>
+                    <button type="button" data-value="dots" data-i18n="settings.motif_dots">Points</button>
+                    <button type="button" data-value="grid" data-i18n="settings.motif_grid">Quadrillage</button>
+                    <button type="button" data-value="meander" data-i18n="settings.motif_meander">Frise</button>
+                </div>
+                <div class="segmented" id="settings-motif-intensity" role="group" aria-label="Intensité du motif">
+                    <button type="button" data-value="low" data-i18n="settings.motif_intensity_low">Discret</button>
+                    <button type="button" data-value="medium" data-i18n="settings.motif_intensity_medium">Moyen</button>
+                    <button type="button" data-value="high" data-i18n="settings.motif_intensity_high">Marqué</button>
+                </div>
+                <p class="settings-hint" data-i18n="settings.motif_hint">Un tracé discret répété sur le fond, sous les cartes et les frises.</p>
+            </div>
+
+            <div class="settings-group">
                 <div class="settings-label" data-i18n="settings.sound_label">Son immersif</div>
                 <div class="segmented" id="settings-sound">
                     <button type="button" data-value="on" data-i18n="settings.sound_on">Activé</button>
@@ -4917,6 +4958,9 @@
     <script src="js/app/korbanot.js"></script>
     <script src="js/korbanotRitualData.js"></script>
     <script src="js/app/korbanot-ritual.js"></script>
+    <script src="js/foodLawsData.js"></script>
+    <script src="js/foodLawsCore.js"></script>
+    <script src="js/app/foodlaws.js"></script>
     <script src="js/statutsData.js"></script>
     <script src="js/statutsCore.js"></script>
     <script src="js/app/statuts.js"></script>

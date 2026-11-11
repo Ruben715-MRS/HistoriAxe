@@ -71,6 +71,23 @@ function applyAppearance() {
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
 }
 
+// Fond d'écran (réglage « Fond ») : un dégradé de couleurs derrière toute l'appli.
+// Les teintes, claires et sombres, sont dans css/style.css (règles html[data-wallpaper]).
+// 'none' rend le fond d'origine.
+const WALLPAPERS = ['none', 'sand', 'sky', 'sage', 'slate'];
+// Motif superposé (réglage « Motif ») : un tracé répété, dessiné en CSS (css/style.css, html[data-motif]).
+const WALLPAPER_MOTIFS = ['none', 'dots', 'grid', 'meander'];
+const WALLPAPER_INTENSITIES = ['low', 'medium', 'high'];
+function applyWallpaper() {
+    const root = document.documentElement;
+    const value = WALLPAPERS.includes(appSettings.wallpaper) ? appSettings.wallpaper : 'none';
+    root.setAttribute('data-wallpaper', value);
+    const motif = WALLPAPER_MOTIFS.includes(appSettings.wallpaperMotif) ? appSettings.wallpaperMotif : 'none';
+    root.setAttribute('data-motif', motif);
+    const intensity = WALLPAPER_INTENSITIES.includes(appSettings.wallpaperIntensity) ? appSettings.wallpaperIntensity : 'medium';
+    root.setAttribute('data-motif-intensity', intensity);
+}
+
 // Tablette, ordinateur, téléphone pliant déplié : les écrans dont le côté le
 // plus court dépasse 600 px. Un téléphone ordinaire (16:9 ou 9:16) reste en
 // dessous dans les deux sens — 430 px de large en portrait, environ 430 px de
@@ -262,6 +279,18 @@ function renderSettingsUI() {
     document.querySelectorAll('#settings-appearance button').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.value === appSettings.appearance);
     });
+    document.querySelectorAll('#settings-wallpaper button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.value === (appSettings.wallpaper || 'none'));
+    });
+    document.querySelectorAll('#settings-motif button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.value === (appSettings.wallpaperMotif || 'none'));
+    });
+    document.querySelectorAll('#settings-motif-intensity button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.value === (appSettings.wallpaperIntensity || 'medium'));
+    });
+    // L'intensité ne sert qu'avec un motif.
+    const intensityGroup = document.getElementById('settings-motif-intensity');
+    if (intensityGroup) intensityGroup.classList.toggle('hidden', (appSettings.wallpaperMotif || 'none') === 'none');
     document.querySelectorAll('#settings-sound button').forEach(btn => {
         btn.classList.toggle('active', (btn.dataset.value === 'on') === appSettings.sound);
     });
@@ -353,6 +382,30 @@ function initSettingsControls() {
             appSettings.appearance = btn.dataset.value;
             settingsSave(appSettings);
             applyAppearance();
+            renderSettingsUI();
+        };
+    });
+    document.querySelectorAll('#settings-wallpaper button').forEach(btn => {
+        btn.onclick = () => {
+            appSettings.wallpaper = btn.dataset.value;
+            settingsSave(appSettings);
+            applyWallpaper();
+            renderSettingsUI();
+        };
+    });
+    document.querySelectorAll('#settings-motif button').forEach(btn => {
+        btn.onclick = () => {
+            appSettings.wallpaperMotif = btn.dataset.value;
+            settingsSave(appSettings);
+            applyWallpaper();
+            renderSettingsUI();
+        };
+    });
+    document.querySelectorAll('#settings-motif-intensity button').forEach(btn => {
+        btn.onclick = () => {
+            appSettings.wallpaperIntensity = btn.dataset.value;
+            settingsSave(appSettings);
+            applyWallpaper();
             renderSettingsUI();
         };
     });
