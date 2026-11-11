@@ -9203,6 +9203,123 @@ input:not([type="range"]), label, select, summary, textarea {
     color: var(--text-dark);
 }
 
+/* « Défis » (profils Tout public et Scolaire) : tant qu'un défi du moment reste à jouer, le rond devient un petit soleil — fond doré,
+   lueur qui respire, couronne de rayons qui tourne lentement — et une pastille dit combien il en reste. Tout joué : rond normal,
+   pastille verte ✓. Voir refreshHomeChallenges (js/app/categories.js). */
+.quick-action .quick-action-circle {
+    position: relative;
+}
+
+.quick-action-badge {
+    display: none;
+}
+
+#btn-daily .quick-action-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    z-index: 2;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 11px;
+    border: 2px solid var(--surface);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+#btn-daily.is-pending .quick-action-badge {
+    display: flex;
+    background: #e8590c;
+}
+
+#btn-daily.is-done .quick-action-badge {
+    display: flex;
+    background: #2f9e44;
+}
+
+#btn-daily.is-pending .quick-action-circle {
+    isolation: isolate;
+    background: radial-gradient(circle at 50% 38%, #fffbe8 0%, #ffe9a8 55%, #ffd56a 100%);
+    border-color: #f5b400;
+    animation: challengeGlow 2.6s ease-in-out infinite;
+}
+
+#btn-daily.is-pending .quick-action-circle::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    z-index: -1;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, rgba(255, 176, 0, 0.75) 0deg 7deg, transparent 7deg 30deg);
+    -webkit-mask: radial-gradient(closest-side, transparent 74%, #000 79%, #000 94%, transparent 100%);
+    mask: radial-gradient(closest-side, transparent 74%, #000 79%, #000 94%, transparent 100%);
+    animation: challengeRays 16s linear infinite;
+}
+
+#btn-daily.is-pending .quick-action-label {
+    color: #b45309;
+}
+
+:root[data-theme="dark"] #btn-daily.is-pending .quick-action-circle {
+    background: radial-gradient(circle at 50% 38%, #6b5317 0%, #4d3b0f 60%, #3a2c0a 100%);
+}
+
+:root[data-theme="dark"] #btn-daily.is-pending .quick-action-label {
+    color: #fbbf24;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) #btn-daily.is-pending .quick-action-circle {
+        background: radial-gradient(circle at 50% 38%, #6b5317 0%, #4d3b0f 60%, #3a2c0a 100%);
+    }
+
+    :root:not([data-theme="light"]) #btn-daily.is-pending .quick-action-label {
+        color: #fbbf24;
+    }
+}
+
+@keyframes challengeGlow {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(255, 190, 0, 0.25), 0 0 10px 2px rgba(255, 170, 0, 0.35); }
+    50% { box-shadow: 0 0 0 4px rgba(255, 190, 0, 0.35), 0 0 22px 6px rgba(255, 170, 0, 0.55); }
+}
+
+@keyframes challengeRays {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #btn-daily.is-pending .quick-action-circle,
+    #btn-daily.is-pending .quick-action-circle::before {
+        animation: none;
+    }
+
+    #btn-daily.is-pending .quick-action-circle {
+        box-shadow: 0 0 0 3px rgba(255, 190, 0, 0.3), 0 0 16px 4px rgba(255, 170, 0, 0.45);
+    }
+}
+
+/* Dans le volet des Défis : « À jouer · classement » (orange) ou « ✓ Joué » (discret), sous chaque défi qui compte. */
+.challenge-status {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #c2410c;
+}
+
+.challenge-status.is-done {
+    font-weight: 500;
+    color: var(--muted-text);
+}
+
+:root[data-theme="dark"] .challenge-status:not(.is-done) {
+    color: #fb923c;
+}
+
 /* « Reprendre » sans partie commencée : affiché, mais éteint (le clic explique pourquoi). */
 .quick-action.is-disabled .quick-action-circle {
     opacity: 0.55;
