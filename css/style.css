@@ -16567,6 +16567,7 @@ body[data-view-profile="religieux"] .league-btn {
 .torah-reader .back-btn { position: static; z-index: auto; flex: none; margin: 0; }
 .torah-reader-title { justify-self: center; min-height: 44px; min-width: 180px; padding: 6px 18px; border: 0; border-radius: 14px; background: var(--tk-accent); color: var(--tk-ink); font-size: 18px; font-weight: 600; cursor: pointer; }
 .torah-reader-msg { padding: 12px 16px; }
+.torah-reader-msg:empty { display: none; }  /* sans message, pas d'espace vide entre la barre et le texte */
 .torah-reader-retry { margin: 8px 16px; }
 
 /* Le corps : une page de la source après l'autre, comme tikkun.io (.tikkun-book) */
