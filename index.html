@@ -435,7 +435,7 @@
              cours) en un tap. Le reste est rangé par intention ; chaque groupe se replie. -->
         <div class="modes-play">
             <button type="button" class="modes-play-btn" id="btn-modes-play" onclick="startFavoritePlayMode()">
-                <span class="modes-play-icon" aria-hidden="true">▶</span>
+                <span class="modes-play-icon" aria-hidden="true">▶︎</span>
                 <span class="modes-play-text">
                     <strong data-i18n="modes.play">Jouer</strong>
                     <small id="modes-play-mode">Mode : Classique</small>
@@ -1001,9 +1001,9 @@
         </div>
         <div class="arcade-dpad" role="group" aria-label="Directions" data-i18n-attr="aria-label:snake.dpad_aria">
             <button type="button" class="arcade-key arcade-key-up" onclick="snakeTurnTo('up')" aria-label="Haut" data-i18n-attr="aria-label:snake.up">▲</button>
-            <button type="button" class="arcade-key arcade-key-left" onclick="snakeTurnTo('left')" aria-label="Gauche" data-i18n-attr="aria-label:snake.left">◀</button>
+            <button type="button" class="arcade-key arcade-key-left" onclick="snakeTurnTo('left')" aria-label="Gauche" data-i18n-attr="aria-label:snake.left">◀︎</button>
             <button type="button" class="arcade-key arcade-key-down" onclick="snakeTurnTo('down')" aria-label="Bas" data-i18n-attr="aria-label:snake.down">▼</button>
-            <button type="button" class="arcade-key arcade-key-right" onclick="snakeTurnTo('right')" aria-label="Droite" data-i18n-attr="aria-label:snake.right">▶</button>
+            <button type="button" class="arcade-key arcade-key-right" onclick="snakeTurnTo('right')" aria-label="Droite" data-i18n-attr="aria-label:snake.right">▶︎</button>
         </div>
         <ol class="snake-legend" id="snake-legend"></ol>
         <div class="arcade-over hidden" id="snake-over">
@@ -1027,9 +1027,9 @@
             <button type="button" class="btn arcade-start" id="tetris-start" onclick="tetrisStart()" data-i18n="arcade.play">Jouer</button>
         </div>
         <div class="arcade-controls">
-            <button type="button" class="arcade-key" onclick="tetrisShift(-1)" aria-label="Colonne de gauche" data-i18n-attr="aria-label:tetris.left">◀</button>
+            <button type="button" class="arcade-key" onclick="tetrisShift(-1)" aria-label="Colonne de gauche" data-i18n-attr="aria-label:tetris.left">◀︎</button>
             <button type="button" class="arcade-key arcade-key-wide" onclick="tetrisDropNow()" data-i18n="tetris.drop">⏬ Lâcher</button>
-            <button type="button" class="arcade-key" onclick="tetrisShift(1)" aria-label="Colonne de droite" data-i18n-attr="aria-label:tetris.right">▶</button>
+            <button type="button" class="arcade-key" onclick="tetrisShift(1)" aria-label="Colonne de droite" data-i18n-attr="aria-label:tetris.right">▶︎</button>
         </div>
         <p class="wheel-hint" data-i18n="tetris.hint">Touchez une colonne (ou une période) pour y envoyer le bloc.</p>
         <div class="arcade-over hidden" id="tetris-over">
@@ -1054,9 +1054,9 @@
         </div>
         <div class="arcade-dpad" role="group" aria-label="Directions" data-i18n-attr="aria-label:snake.dpad_aria">
             <button type="button" class="arcade-key arcade-key-up" onclick="pacmanTurnTo('up')" aria-label="Haut" data-i18n-attr="aria-label:snake.up">▲</button>
-            <button type="button" class="arcade-key arcade-key-left" onclick="pacmanTurnTo('left')" aria-label="Gauche" data-i18n-attr="aria-label:snake.left">◀</button>
+            <button type="button" class="arcade-key arcade-key-left" onclick="pacmanTurnTo('left')" aria-label="Gauche" data-i18n-attr="aria-label:snake.left">◀︎</button>
             <button type="button" class="arcade-key arcade-key-down" onclick="pacmanTurnTo('down')" aria-label="Bas" data-i18n-attr="aria-label:snake.down">▼</button>
-            <button type="button" class="arcade-key arcade-key-right" onclick="pacmanTurnTo('right')" aria-label="Droite" data-i18n-attr="aria-label:snake.right">▶</button>
+            <button type="button" class="arcade-key arcade-key-right" onclick="pacmanTurnTo('right')" aria-label="Droite" data-i18n-attr="aria-label:snake.right">▶︎</button>
         </div>
         <p class="wheel-feedback hidden arcade-message" id="pacman-message" role="status"></p>
         <div class="arcade-over hidden" id="pacman-over">
@@ -1078,9 +1078,9 @@
             <button type="button" class="btn arcade-start" id="invaders-start" onclick="invadersStart()" data-i18n="arcade.play">Jouer</button>
         </div>
         <div class="arcade-controls">
-            <button type="button" class="arcade-key" onclick="invadersShift(-1)" aria-label="Voie de gauche" data-i18n-attr="aria-label:invaders.left">◀</button>
+            <button type="button" class="arcade-key" onclick="invadersShift(-1)" aria-label="Voie de gauche" data-i18n-attr="aria-label:invaders.left">◀︎</button>
             <button type="button" class="arcade-key arcade-key-wide" onclick="invadersFire()" data-i18n="invaders.fire">💥 Tirer</button>
-            <button type="button" class="arcade-key" onclick="invadersShift(1)" aria-label="Voie de droite" data-i18n-attr="aria-label:invaders.right">▶</button>
+            <button type="button" class="arcade-key" onclick="invadersShift(1)" aria-label="Voie de droite" data-i18n-attr="aria-label:invaders.right">▶︎</button>
         </div>
         <p class="wheel-feedback hidden arcade-message" id="invaders-message" role="status"></p>
         <p class="wheel-hint" data-i18n="invaders.hint">Touchez une voie pour y placer le vaisseau. Tirez sur les événements HORS de la période ; laissez passer les autres.</p>
@@ -1355,9 +1355,9 @@
             <button type="button" class="btn arcade-start" id="breakout-start" onclick="breakoutStart()" data-i18n="arcade.play">Jouer</button>
         </div>
         <div class="arcade-controls">
-            <button type="button" class="arcade-key" id="breakout-left" aria-label="Plateau vers la gauche" data-i18n-attr="aria-label:breakout.left">◀</button>
+            <button type="button" class="arcade-key" id="breakout-left" aria-label="Plateau vers la gauche" data-i18n-attr="aria-label:breakout.left">◀︎</button>
             <button type="button" class="arcade-key arcade-key-wide" onclick="breakoutLaunchNow()" data-i18n="breakout.launch">Lancer la balle</button>
-            <button type="button" class="arcade-key" id="breakout-right" aria-label="Plateau vers la droite" data-i18n-attr="aria-label:breakout.right">▶</button>
+            <button type="button" class="arcade-key" id="breakout-right" aria-label="Plateau vers la droite" data-i18n-attr="aria-label:breakout.right">▶︎</button>
         </div>
         <p class="wheel-feedback hidden arcade-message" id="breakout-message" role="status"></p>
         <p class="wheel-hint" data-i18n="breakout.hint">Glissez le doigt sur le plateau pour déplacer la raquette ; touchez pour lancer.</p>
