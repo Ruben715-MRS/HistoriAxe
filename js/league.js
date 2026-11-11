@@ -13,7 +13,25 @@ function openLeagueModal() {
     if (typeof triggerHaptic === 'function') triggerHaptic('light');
     const modal = document.getElementById('modal-league');
     if (modal) modal.classList.remove('hidden');
-    renderLeagueModal();
+    syncLeagueLevel().then(() => renderLeagueModal());
+}
+
+// Envoie le niveau affiché au serveur (sans toucher au pays) pour qu'il apparaisse
+// à côté du nom dans les trois onglets. Le niveau vient de l'XP local : même principe que les amis.
+function syncLeagueLevel() {
+    if (typeof HistoriAxeAPI === 'undefined' || !HistoriAxeAPI.isConfigured()) return Promise.resolve();
+    const level = getRankInfo(gamificationLoad().xp).currentRank.level;
+    return HistoriAxeAPI.setWeeklyLeagueCountry({
+        deviceId: getOrCreateDeviceId(),
+        isoWeek: getIsoWeekString(),
+        level: level
+    }).catch(() => {});
+}
+
+// Rond du niveau (chiffre seul, sans « Niv. ») : même couleur que la pastille du profil.
+function renderLeagueLevel(level) {
+    const lvl = (level == null) ? 1 : level;
+    return `<span class="leaderboard-level" aria-label="${escapeHtml(t('league.level_aria', { level: lvl }))}">${lvl}</span>`;
 }
 
 function closeLeagueModal() {
@@ -29,6 +47,7 @@ function renderLeagueRow(entry, isMe) {
     return `
         <div class="leaderboard-row${isMe ? ' leaderboard-row-me' : ''}">
             <span class="leaderboard-rank">${medal}</span>
+            ${renderLeagueLevel(entry.level)}
             <span class="leaderboard-pseudo">${escapeHtml(entry.pseudo)}${isMe ? ' <em>' + t('league.you_suffix') + '</em>' : ''}</span>
             <span class="leaderboard-score">${entry.xp} XP</span>
         </div>
@@ -77,8 +96,12 @@ function renderLeagueModal() {
     // XP affiché = celui des défis que le serveur a rejoués (voir api/league.js) ;
     // il s'affiche une fois la réponse reçue, sur chaque onglet.
     const hintEl = document.getElementById('league-week-hint');
-    const setHintXp = (xp, key) => {
-        if (hintEl) hintEl.innerHTML = t(key, { xp: `<strong id="league-my-xp">${xp}</strong>` });
+    // Le titre « Ta ligue de la semaine » n'a de sens que pour la ligue : les classements s'appellent déjà par leur onglet.
+    const titleEl = document.getElementById('league-title');
+    if (titleEl) titleEl.classList.toggle('hidden', leagueScope !== 'group');
+
+    const setHintXp = (xp, key, prefix) => {
+        if (hintEl) hintEl.innerHTML = (prefix || '') + t(key, { xp: `<strong id="league-my-xp">${xp}</strong>` });
     };
     setHintXp('–', leagueScope === 'group' ? 'league.week_hint' : 'league.week_hint_ranking');
 
@@ -106,7 +129,11 @@ function renderLeagueModal() {
             return;
         }
         const data = res.data;
-        setHintXp(data.me && data.me.xp != null ? data.me.xp : 0, scope === 'group' ? 'league.week_hint' : 'league.week_hint_ranking');
+        // Sur les classements : la position du joueur, quand le classement est affiché.
+        const position = (scope !== 'group' && data.ranked && data.me && data.me.rank != null)
+            ? t('league.my_position', { rank: data.me.rank, total: data.groupSize }) + ' '
+            : '';
+        setHintXp(data.me && data.me.xp != null ? data.me.xp : 0, scope === 'group' ? 'league.week_hint' : 'league.week_hint_ranking', position);
 
         let html = scope === 'country' ? renderLeagueCountryPicker(data.country) : '';
         if (scope === 'country' && !data.country) {

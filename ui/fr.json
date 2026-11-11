@@ -697,6 +697,8 @@
     "error": "Ligue momentanément indisponible.",
     "empty": "Personne dans ta ligue pour l'instant cette semaine — sois le premier à marquer des points !",
     "you_suffix": "(vous)",
+    "my_position": "Tu es #{rank} sur {total} joueurs.",
+    "level_aria": "Niveau {level}",
     "tab_group": "Ligue de la semaine",
     "tab_country": "Classement national",
     "tab_world": "Classement mondial",

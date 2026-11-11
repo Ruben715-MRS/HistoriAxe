@@ -668,6 +668,8 @@
     "error": "League temporarily unavailable.",
     "empty": "No one in your league yet this week — be the first to score points!",
     "you_suffix": "(you)",
+    "my_position": "You are #{rank} out of {total} players.",
+    "level_aria": "Level {level}",
     "tab_group": "Weekly league",
     "tab_country": "National ranking",
     "tab_world": "World ranking",
