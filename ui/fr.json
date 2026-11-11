@@ -561,7 +561,16 @@
     "wallpaper_sky": "Ciel",
     "wallpaper_sage": "Sauge",
     "wallpaper_slate": "Ardoise",
-    "wallpaper_hint": "Un fond de couleur douce, visible derrière les écrans. Il s'adapte au mode clair ou sombre."
+    "wallpaper_hint": "Un fond de couleur douce, visible derrière les écrans. Il s'adapte au mode clair ou sombre.",
+    "motif_label": "Motif",
+    "motif_none": "Aucun",
+    "motif_dots": "Points",
+    "motif_grid": "Quadrillage",
+    "motif_meander": "Frise",
+    "motif_intensity_low": "Discret",
+    "motif_intensity_medium": "Moyen",
+    "motif_intensity_high": "Marqué",
+    "motif_hint": "Un tracé discret répété sur le fond, sous les cartes et les frises."
   },
   "anecdote": {
     "did_you_know": "💡 Le Saviez-vous ?",

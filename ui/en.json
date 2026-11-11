@@ -531,7 +531,16 @@
     "wallpaper_sky": "Sky",
     "wallpaper_sage": "Sage",
     "wallpaper_slate": "Slate",
-    "wallpaper_hint": "A soft colour background, shown behind the screens. It adapts to light or dark mode."
+    "wallpaper_hint": "A soft colour background, shown behind the screens. It adapts to light or dark mode.",
+    "motif_label": "Pattern",
+    "motif_none": "None",
+    "motif_dots": "Dots",
+    "motif_grid": "Grid",
+    "motif_meander": "Frieze",
+    "motif_intensity_low": "Subtle",
+    "motif_intensity_medium": "Medium",
+    "motif_intensity_high": "Strong",
+    "motif_hint": "A subtle repeated line pattern on the background, behind cards and timelines."
   },
   "anecdote": {
     "did_you_know": "💡 Did You Know?",

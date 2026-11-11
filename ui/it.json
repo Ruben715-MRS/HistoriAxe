@@ -506,7 +506,16 @@
     "wallpaper_sky": "Cielo",
     "wallpaper_sage": "Salvia",
     "wallpaper_slate": "Ardesia",
-    "wallpaper_hint": "Uno sfondo di colore tenue, visibile dietro le schermate. Si adatta al tema chiaro o scuro."
+    "wallpaper_hint": "Uno sfondo di colore tenue, visibile dietro le schermate. Si adatta al tema chiaro o scuro.",
+    "motif_label": "Motivo",
+    "motif_none": "Nessuno",
+    "motif_dots": "Punti",
+    "motif_grid": "Quadrettatura",
+    "motif_meander": "Fregio",
+    "motif_intensity_low": "Discreto",
+    "motif_intensity_medium": "Medio",
+    "motif_intensity_high": "Marcato",
+    "motif_hint": "Un tratto discreto ripetuto sullo sfondo, sotto le schede e i fregi."
   },
   "anecdote": {
     "did_you_know": "💡 Lo sapevi che…?",

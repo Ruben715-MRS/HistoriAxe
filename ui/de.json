@@ -506,7 +506,16 @@
     "wallpaper_sky": "Himmel",
     "wallpaper_sage": "Salbei",
     "wallpaper_slate": "Schiefer",
-    "wallpaper_hint": "Ein sanfter Farbhintergrund hinter den Bildschirmen. Er passt sich dem hellen oder dunklen Modus an."
+    "wallpaper_hint": "Ein sanfter Farbhintergrund hinter den Bildschirmen. Er passt sich dem hellen oder dunklen Modus an.",
+    "motif_label": "Muster",
+    "motif_none": "Keines",
+    "motif_dots": "Punkte",
+    "motif_grid": "Raster",
+    "motif_meander": "Fries",
+    "motif_intensity_low": "Dezent",
+    "motif_intensity_medium": "Mittel",
+    "motif_intensity_high": "Deutlich",
+    "motif_hint": "Ein dezentes, sich wiederholendes Linienmuster im Hintergrund, hinter Karten und Zeitleisten."
   },
   "anecdote": {
     "did_you_know": "💡 Wussten Sie schon?",

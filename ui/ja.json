@@ -506,7 +506,16 @@
     "wallpaper_sky": "空",
     "wallpaper_sage": "セージ",
     "wallpaper_slate": "スレート",
-    "wallpaper_hint": "画面の背後に表示される、やわらかい色の背景です。ライト/ダークモードに合わせて変わります。"
+    "wallpaper_hint": "画面の背後に表示される、やわらかい色の背景です。ライト/ダークモードに合わせて変わります。",
+    "motif_label": "模様",
+    "motif_none": "なし",
+    "motif_dots": "ドット",
+    "motif_grid": "格子",
+    "motif_meander": "フリーズ",
+    "motif_intensity_low": "控えめ",
+    "motif_intensity_medium": "標準",
+    "motif_intensity_high": "くっきり",
+    "motif_hint": "背景に繰り返される控えめな線の模様です。カードや年表の後ろに表示されます。"
   },
   "anecdote": {
     "did_you_know": "💡 ご存知でしたか？",

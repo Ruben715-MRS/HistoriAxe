@@ -6967,6 +6967,36 @@ html[data-wallpaper]:not([data-wallpaper="none"]) body::before {
     background: color-mix(in srgb, var(--wp-from) 75%, transparent);
 }
 
+/* MOTIF (Réglages › Motif) : un tracé répété sur un pseudo-élément fixe, sous le contenu.
+   Son opacité suit l'intensité ; la variante sombre est claire, pour rester visible. */
+html[data-motif="dots"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23001a4b'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"][data-motif="dots"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23F2F4F7'/%3E%3C/svg%3E"); }
+html[data-motif="grid"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0V32' fill='none' stroke='%23001a4b' stroke-width='1'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"][data-motif="grid"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0V32' fill='none' stroke='%23F2F4F7' stroke-width='1'/%3E%3C/svg%3E"); }
+html[data-motif="meander"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 36V4h32v24H14V16h12' fill='none' stroke='%23001a4b' stroke-width='2'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"][data-motif="meander"] { --wp-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 36V4h32v24H14V16h12' fill='none' stroke='%23F2F4F7' stroke-width='2'/%3E%3C/svg%3E"); }
+html { --wp-motif: none; --wp-motif-alpha: 0.6; }
+html[data-motif-intensity="low"] { --wp-motif-alpha: 0.35; }
+html[data-motif-intensity="medium"] { --wp-motif-alpha: 0.6; }
+html[data-motif-intensity="high"] { --wp-motif-alpha: 0.9; }
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--wp-motif);
+    opacity: var(--wp-motif-alpha);
+}
+
+/* Les mêmes surfaces unies laissent passer le motif, comme le fond. */
+html[data-motif]:not([data-motif="none"]) #screen-game,
+html[data-motif]:not([data-motif="none"]) .board,
+html[data-motif]:not([data-motif="none"]) .hand {
+    background: transparent !important;
+}
+
 input,
 textarea {
     -webkit-user-select: auto;

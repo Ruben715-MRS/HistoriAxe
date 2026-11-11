@@ -506,7 +506,16 @@
     "wallpaper_sky": "Cielo",
     "wallpaper_sage": "Salvia",
     "wallpaper_slate": "Pizarra",
-    "wallpaper_hint": "Un fondo de color suave, visible detrás de las pantallas. Se adapta al modo claro u oscuro."
+    "wallpaper_hint": "Un fondo de color suave, visible detrás de las pantallas. Se adapta al modo claro u oscuro.",
+    "motif_label": "Patrón",
+    "motif_none": "Ninguno",
+    "motif_dots": "Puntos",
+    "motif_grid": "Cuadrícula",
+    "motif_meander": "Friso",
+    "motif_intensity_low": "Discreto",
+    "motif_intensity_medium": "Medio",
+    "motif_intensity_high": "Marcado",
+    "motif_hint": "Un trazo discreto que se repite en el fondo, detrás de las tarjetas y las frisas."
   },
   "anecdote": {
     "did_you_know": "💡 ¿Sabías que…?",

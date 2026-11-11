@@ -50,3 +50,33 @@ test('les traductions du réglage existent dans toutes les langues', () => {
         }
     }
 });
+
+// Étape 2 : motifs et intensités, mêmes vérifications que pour les fonds.
+const MOTIFS = ['none', 'dots', 'grid', 'meander'];
+const INTENSITIES = ['low', 'medium', 'high'];
+
+test('la liste des motifs et des intensités concorde entre JS, HTML et CSS', () => {
+    const js = read('js/app/settings.js');
+    const motifs = js.match(/const WALLPAPER_MOTIFS = \[([^\]]+)\]/)[1].split(',').map((v) => v.trim().replace(/'/g, ''));
+    const ints = js.match(/const WALLPAPER_INTENSITIES = \[([^\]]+)\]/)[1].split(',').map((v) => v.trim().replace(/'/g, ''));
+    assert.deepEqual(motifs, MOTIFS);
+    assert.deepEqual(ints, INTENSITIES);
+    const html = read('index.html');
+    for (const v of MOTIFS) assert.ok(html.includes(`id="settings-motif"`) && html.includes(`data-value="${v}"`) || v === 'none' && html.includes('data-value="none"'), `bouton motif manquant : ${v}`);
+    for (const v of INTENSITIES) assert.ok(html.includes(`data-value="${v}"`), `bouton intensité manquant : ${v}`);
+    const css = read('css/style.css');
+    for (const v of MOTIFS.slice(1)) {
+        assert.ok(css.includes(`html[data-motif="${v}"]`), `motif CSS manquant : ${v}`);
+        assert.ok(css.includes(`:root[data-theme="dark"][data-motif="${v}"]`), `motif sombre manquant : ${v}`);
+    }
+    for (const v of INTENSITIES) assert.ok(css.includes(`html[data-motif-intensity="${v}"]`), `intensité CSS manquante : ${v}`);
+});
+
+test('les traductions du motif existent dans toutes les langues', () => {
+    const keys = ['motif_label', 'motif_none', 'motif_dots', 'motif_grid', 'motif_meander',
+        'motif_intensity_low', 'motif_intensity_medium', 'motif_intensity_high', 'motif_hint'];
+    for (const lang of LANGS) {
+        const doc = JSON.parse(read(`ui/${lang}.json`));
+        for (const k of keys) assert.ok(typeof doc.settings[k] === 'string' && doc.settings[k].length > 0, `${lang}: settings.${k} manquant`);
+    }
+});
