@@ -8,7 +8,8 @@
 //        → { games: [...], total }           la plus récente d'abord
 // GET    /api/account?profile=1              (+ Authorization)
 //        → { pseudo, level, tags, records }  présentation du joueur (qualificatifs personnels, voir js/playerTags.js)
-//          records : { world, national } = meilleure position { rank, xp, week, country } (voir api/_lib/ranks.js)
+//          records : { world, national } = meilleure position { rank, xp, week, country } ;
+//                    topsWorld, topsNational = semaines passées dans le top 3 / 10 / 50 (voir api/_lib/ranks.js)
 // PUT    /api/account { tags: [...] }        (+ Authorization)
 //        → { tags }                          remplace les qualificatifs personnels (au plus 5, liste fermée)
 //
@@ -207,7 +208,7 @@ module.exports = async (req, res) => {
                     const { rows } = await query('select pseudo, level, tags from players where id = $1', [player.id]);
                     const row = rows[0];
                     // Records : meilleures positions passées. Un échec ici ne doit pas bloquer la fiche.
-                    let records = { world: null, national: null };
+                    let records = { world: null, national: null, topsWorld: { 3: 0, 10: 0, 50: 0 }, topsNational: { 3: 0, 10: 0, 50: 0 } };
                     try {
                         await Ranks.ensureWeeksComputed();
                         records = await Ranks.bestRecords(player.id);

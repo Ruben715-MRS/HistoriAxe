@@ -211,6 +211,27 @@ function renderPlayerRecords(records) {
     }
     if (world) host.appendChild(playerRecordRow(t('player_profile.record_world'), '#' + world.rank, recordWeekLabel(world.week)));
     if (national) host.appendChild(playerRecordRow(t('player_profile.record_national'), '#' + national.rank, teamCountryLabel(national.country) + ' · ' + recordWeekLabel(national.week)));
+    if (world) host.appendChild(playerTopsRow(t('player_profile.tops_world'), records.topsWorld));
+    if (national) host.appendChild(playerTopsRow(t('player_profile.tops_national'), records.topsNational));
+}
+
+// Semaines passées dans le top 3 / 10 / 50 (compteurs cumulés).
+function playerTopsRow(label, tops) {
+    const row = document.createElement('div');
+    row.className = 'player-profile-id-row player-profile-tops';
+    const name = document.createElement('span');
+    name.className = 'player-profile-id-label';
+    name.textContent = label;
+    const chips = document.createElement('div');
+    chips.className = 'qualifier-list';
+    [3, 10, 50].forEach(function (n) {
+        const chip = document.createElement('span');
+        chip.className = 'qualifier-chip is-static';
+        chip.textContent = t('player_profile.top_chip', { n: n, count: (tops && tops[n]) || 0 });
+        chips.appendChild(chip);
+    });
+    row.append(name, chips);
+    return row;
 }
 
 function closePlayerProfileModal() {

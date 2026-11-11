@@ -724,7 +724,10 @@
     "record_world": "Best world rank",
     "record_national": "Best national rank",
     "record_week": "week {week} · {month}",
-    "records_none": "No ranked week yet."
+    "records_none": "No ranked week yet.",
+    "tops_world": "Top-list appearances: world",
+    "tops_national": "Top-list appearances: national",
+    "top_chip": "Top {n} · {count}"
   },
   "public_profile": {
     "xp_week": "{xp} XP this week",

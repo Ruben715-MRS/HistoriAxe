@@ -113,7 +113,12 @@ async function ensureWeeksComputed(now = new Date()) {
     return computed;
 }
 
-// Meilleure position d'un joueur : mondiale, et nationale (dans le pays qu'il avait cette semaine-là).
+// Paliers de présence : compteurs cumulés (un top 3 compte aussi dans le top 10 et le top 50).
+// Top 3 / 10 / 50 et non Top 10 : avec beaucoup de joueurs, le top 10 ne serait accessible à presque personne.
+const TOP_LEVELS = [3, 10, 50];
+
+// Meilleure position d'un joueur (mondiale, et nationale dans le pays qu'il avait cette semaine-là),
+// et nombre de semaines passées dans chaque palier.
 async function bestRecords(playerId) {
     const { rows } = await query(
         `select scope, rank, xp, iso_week, country from player_week_ranks
@@ -124,8 +129,23 @@ async function bestRecords(playerId) {
     for (const r of rows) {
         if (!best[r.scope]) best[r.scope] = { rank: Number(r.rank), xp: r.xp, week: r.iso_week, country: r.country };
     }
+    const counts = (await query(
+        `select scope,
+                count(*) filter (where rank <= 3)::int  as t3,
+                count(*) filter (where rank <= 10)::int as t10,
+                count(*) filter (where rank <= 50)::int as t50
+           from player_week_ranks where player_id = $1 group by scope`,
+        [playerId]
+    )).rows;
+    const tops = (scope) => {
+        const c = counts.find((r) => r.scope === scope) || {};
+        return { 3: c.t3 || 0, 10: c.t10 || 0, 50: c.t50 || 0 };
+    };
     const pick = (b) => (b ? { rank: b.rank, xp: b.xp, week: b.week, country: b.country || null } : null);
-    return { world: pick(best.world), national: pick(best.country) };
+    return {
+        world: pick(best.world), national: pick(best.country),
+        topsWorld: tops('world'), topsNational: tops('country'),
+    };
 }
 
-module.exports = { MIN_RANKED_PLAYERS, CHALLENGE_XP_SQL, verifiedXpCte, isoWeekBounds, ensureWeeksComputed, bestRecords, lastCompletedWeek };
+module.exports = { MIN_RANKED_PLAYERS, TOP_LEVELS, CHALLENGE_XP_SQL, verifiedXpCte, isoWeekBounds, ensureWeeksComputed, bestRecords, lastCompletedWeek };
