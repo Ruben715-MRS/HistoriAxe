@@ -87,6 +87,7 @@ const APP_SHELL_FILES = [
     './assets/fonts/writing/tibetain.woff2',
     './assets/fonts/writing/tifinagh.woff2',
     './js/escape.js',
+    './js/reportError.js',
     './js/streakCore.js',
     './js/srs.js',
     './js/storage.js',
