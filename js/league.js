@@ -73,7 +73,7 @@ function renderLeagueCountryPicker(current) {
         .map(code => ({ code: code, label: names.of(code) || code }))
         .sort((a, b) => a.label.localeCompare(b.label, lang));
     const options = `<option value="">${escapeHtml(t('league.country_placeholder'))}</option>` + countries
-        .map(c => `<option value="${c.code}"${c.code === current ? ' selected' : ''}>${escapeHtml(c.label)}</option>`)
+        .map(c => `<option value="${c.code}"${c.code === current ? ' selected' : ''}>${escapeHtml((typeof isoToFlagEmoji === 'function' ? isoToFlagEmoji(c.code) + ' ' : '') + c.label)}</option>`)
         .join('');
     const prompt = current ? '' : `<div class="daily-leaderboard-empty">${t('league.country_prompt')}</div>`;
     return `
