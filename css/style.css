@@ -1624,6 +1624,12 @@ textarea.form-input {
     justify-content: flex-start;
 }
 
+.player-profile-team-row .player-profile-id-end {
+    margin-left: auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
 .player-profile-team-badge {
     width: 40px;
     height: 40px;

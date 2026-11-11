@@ -46,11 +46,14 @@ function renderPlayerIdentifiers() {
     });
 
     const team = typeof teamLoad === 'function' ? teamLoad() : null;
-    const row = document.getElementById('player-profile-team-row');
-    const none = document.getElementById('player-profile-no-team');
     const badgeEl = document.getElementById('player-profile-team-badge');
-    row.classList.toggle('hidden', !team);
+    const info = document.getElementById('player-profile-team-info');
+    const none = document.getElementById('player-profile-no-team');
+    const join = document.getElementById('player-profile-join');
+    info.classList.toggle('hidden', !team);
+    badgeEl.classList.toggle('hidden', !team);
     none.classList.toggle('hidden', !!team);
+    join.hidden = !!team;
     if (!team) { badgeEl.innerHTML = ''; return; }
     // Nom et blason viennent du serveur ; à défaut, le nom gardé localement et pas de blason.
     document.getElementById('player-profile-team-name').textContent = team.name || '';
@@ -148,6 +151,12 @@ function publicProfileAddFriend() {
 function closePublicProfileModal() {
     const modal = document.getElementById('modal-public-profile');
     if (modal) modal.classList.add('hidden');
+}
+
+// « Rejoindre l'équipe » : ouvre l'écran Équipe, sur son panneau « Rejoindre » (joueur sans équipe).
+function playerProfileJoinTeam() {
+    closePlayerProfileModal();
+    if (typeof openTeam === 'function') openTeam('screen-categories');
 }
 
 function closePlayerProfileModal() {

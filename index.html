@@ -4184,12 +4184,16 @@
                 </div>
                 <div class="player-profile-id-row player-profile-team-row" id="player-profile-team-row">
                     <span class="player-profile-team-badge" id="player-profile-team-badge" aria-hidden="true"></span>
-                    <span class="player-profile-team-info">
+                    <span class="player-profile-team-info" id="player-profile-team-info">
                         <b id="player-profile-team-name"></b>
                         <small class="player-profile-id-value" id="player-profile-team-code"></small>
                     </span>
+                    <span class="player-profile-id-end">
+                        <span class="player-profile-id-label" id="player-profile-no-team" data-i18n="player_profile.ids_no_team">Aucune équipe</span>
+                        <button type="button" class="team-copy" id="player-profile-join" onclick="playerProfileJoinTeam()" hidden
+                            data-i18n="player_profile.ids_join">Rejoindre l'équipe</button>
+                    </span>
                 </div>
-                <p class="settings-hint hidden" id="player-profile-no-team" data-i18n="player_profile.ids_no_team">Tu n'es dans aucune équipe pour le moment.</p>
             </div>
             <h3 class="player-profile-section" data-i18n="player_profile.tags_title">Mes qualificatifs</h3>
             <p class="settings-hint" data-i18n="player_profile.tags_hint">Choisis jusqu'à 5 qualificatifs qui te décrivent. Ils s'affichent sur ta fiche.</p>

@@ -709,11 +709,12 @@
     "xp_max": "{xp} XP · maximum level",
     "ids_title": "My identifiers",
     "ids_player": "Player identifier",
-    "ids_no_team": "You are not in a team yet.",
+    "ids_no_team": "No team",
     "ids_unavailable": "Unavailable for now.",
     "ids_copy": "Copy",
     "ids_copied": "Identifier copied.",
-    "tags_title_public": "Qualifiers"
+    "tags_title_public": "Qualifiers",
+    "ids_join": "Join team"
   },
   "public_profile": {
     "xp_week": "{xp} XP this week",
