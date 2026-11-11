@@ -27,16 +27,19 @@ test('la case « Rachi » affiche le commentaire sous les versets de la Torah, a
     await expect(page.locator('.tanakh-comm')).toHaveCount(0);
 });
 
-test('la case disparaît pour un livre des Prophètes ou des Ketouvim, et le choix revient avec un livre de la Torah', async ({ page }) => {
+test('un livre des Prophètes ou des Écrits garde le panneau, avec les seuls exégètes qui le couvrent ; le choix de Rachi revient d\'un livre à l\'autre', async ({ page }) => {
     await page.locator('#tool-tanakh-comm-rashi').check();
     await expect(page.locator('.tanakh-comm').first()).toBeVisible();
     await page.locator('#tool-tanakh-book').selectOption('isaie');
-    await expect(page.locator('#tool-tanakh-comm')).toBeHidden();
-    await expect(page.locator('.tanakh-comm')).toHaveCount(0);
-    await page.locator('#tool-tanakh-book').selectOption('psaumes');
-    await expect(page.locator('#tool-tanakh-comm')).toBeHidden();
-    await page.locator('#tool-tanakh-book').selectOption('exode');
     await expect(page.locator('#tool-tanakh-comm')).toBeVisible();
+    await expect(page.locator('#tool-tanakh-comm-ramban')).toBeDisabled();   // Ramban ne commente que la Torah
+    await expect(page.locator('#tool-tanakh-comm-ibnezra')).toBeEnabled();
+    await expect(page.locator('#tool-tanakh-comm-rashi')).toBeChecked();
+    await expect(page.locator('.tanakh-comm-rashi').first()).toBeVisible();   // Rachi sur Isaïe
+    await page.locator('#tool-tanakh-book').selectOption('psaumes');
+    await expect(page.locator('#tool-tanakh-comm-radak')).toBeEnabled();      // Radak : Genèse et Psaumes
+    await page.locator('#tool-tanakh-book').selectOption('exode');
+    await expect(page.locator('#tool-tanakh-comm-radak')).toBeDisabled();
     await expect(page.locator('#tool-tanakh-comm-rashi')).toBeChecked();
     await expect(page.locator('.tanakh-comm').first()).toBeVisible();
 });
@@ -100,9 +103,10 @@ test('la pastille d\'un verset donne le nombre d\'exégètes et déplie tous leu
     await expect(badge).toBeFocused();
     await badge.click();
     await expect(page.locator('.tanakh-comm')).toHaveCount(0);
-    // Un livre des Prophètes n'a ni exégète ni pastille.
+    // Isaïe : Rachi et Ibn Ezra seulement, donc au plus deux exégètes par pastille.
     await page.locator('#tool-tanakh-book').selectOption('isaie');
-    await expect(page.locator('.tanakh-comm-badge')).toHaveCount(0);
+    await expect(page.locator('.tanakh-comm-badge').first()).toBeVisible();
+    expect(['💬 1', '💬 2']).toContain(await page.locator('.tanakh-comm-badge').first().textContent());
 });
 
 test('Chné Mikra : chaque verset deux fois puis son Targoum en araméen, seulement pour la Torah', async ({ page }) => {

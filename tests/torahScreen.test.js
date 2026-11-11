@@ -144,13 +144,11 @@ test('Tanakh : Rachi (hébreu) sur les cinq livres de la Torah, domaine public, 
         assert.ok(all.length > 1000, b.id + ' : trop peu de commentaires');
         assert.ok(!all.some((s) => /<(?!\/?(?:b|small)>)[^>]*>/.test(s)), b.id + ' : balise inattendue');
     }
-    // Pas de fichier Rachi pour les Prophètes et les Ketouvim : la case n'y existe pas.
-    assert.ok(!idx.books.filter((x) => x.group !== 'torah').some((x) => fs.existsSync(path.join(root, 'data/tanakh', 'rashi-' + x.id + '.json'))));
     const src = read('js/app/tanakh.js');
-    assert.match(src, /group: \['torah'\]/);
+    assert.match(src, /hasKey: 'rashi'/);
     assert.doesNotMatch(src, /innerHTML/);
     assert.ok(html.includes('id="tool-tanakh-comm"') && html.includes('id="tool-tanakh-comm-list"'));
-    for (const k of ['tanakh_comm_title', 'tanakh_comm_error', 'tanakh_rashi_source']) assert.ok(k in ui, k);
+    for (const k of ['tanakh_comm_title', 'tanakh_comm_error', 'tanakh_rashi_source', 'tanakh_rashi_nach_source']) assert.ok(k in ui, k);
 });
 
 test('Rachi en français : chaque fichier est aligné sur l\'hébreu, et l\'index n\'active la traduction qu\'une fois le livre terminé', () => {
@@ -180,49 +178,68 @@ test('Rachi en français : chaque fichier est aligné sur l\'hébreu, et l\'inde
     assert.match(read('js/app/tanakh.js'), /tanakhCommBlock/);
 });
 
-test('Les exégètes de la Torah : chaque fichier est aligné sur le texte, sous licence libre, avec les seules balises connues', () => {
+// Qui couvre quoi : les cinq livres de la Torah, et les livres des Prophètes et des Écrits que Sefaria a en licence libre (domaine public ou CC0).
+// Radak n'a de commentaire sur la Torah que pour la Genèse, plus les Psaumes ; Malbim n'a pas Isaïe (licence inconnue), Lamentations ni Qohélet ; Rachi
+// n'a pas les Chroniques (le texte attribué à Rachi y est un pseudo-Rachi) ; ni Abarbanel ni Radak sur les Prophètes (licence inconnue).
+const TORAH_IDS = ['genesis', 'exode', 'levitique', 'nombres', 'deuteronome'];
+const COVERAGE = {
+    rashi: TORAH_IDS.concat(['josue', 'juges', 'samuel', 'rois', 'isaie', 'jeremie', 'ezechiel', 'douze', 'psaumes', 'proverbes', 'job', 'cantique', 'ruth', 'lamentations', 'qohelet', 'esther', 'daniel', 'esdras']),
+    ibnezra: TORAH_IDS.concat(['isaie', 'douze', 'psaumes', 'proverbes', 'job', 'cantique', 'ruth', 'lamentations', 'qohelet', 'esther', 'daniel', 'esdras']),
+    radak: ['genesis', 'psaumes'],
+    malbim: ['josue', 'juges', 'samuel', 'rois', 'jeremie', 'ezechiel', 'douze', 'psaumes', 'proverbes', 'job', 'cantique', 'ruth', 'esther', 'daniel', 'esdras', 'chroniques'],
+    ramban: TORAH_IDS, sforno: TORAH_IDS, rashbam: TORAH_IDS, daatzekenim: TORAH_IDS, abarbanel: TORAH_IDS, kliyakar: TORAH_IDS, orhachaim: TORAH_IDS, netziv: TORAH_IDS,
+};
+
+test('Les exégètes : chaque fichier est aligné sur le texte, sous licence libre, avec les seules balises connues, et l\'index dit qui couvre quoi', () => {
     const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh/index.json'), 'utf8'));
     const src = read('js/app/tanakh.js');
-    const covered = { radak: ['genesis'] };   // Radak n'a de commentaire sur la Torah que pour la Genèse ; les autres couvrent les cinq livres
-    for (const c of ['ramban', 'ibnezra', 'sforno', 'rashbam', 'radak', 'daatzekenim', 'abarbanel', 'kliyakar', 'orhachaim', 'netziv']) {
+    assert.equal(idx.books.length, 24);
+    for (const [c, books] of Object.entries(COVERAGE)) {
         assert.ok(src.includes("id: '" + c + "'"), c + ' : absent du registre');
-        for (const key of ['tanakh_' + c + '_source']) assert.ok(key in ui, key);
-        for (const b of idx.books.filter((x) => x.group === 'torah')) {
-            const has = !covered[c] || covered[c].includes(b.id);
+        assert.ok('tanakh_' + c + '_source' in ui, c + ' : source');
+        for (const b of idx.books) {
+            const has = books.includes(b.id);
             assert.equal(b[c], has, c + ' ' + b.id + ' : index');
-            if (!has) { assert.ok(!fs.existsSync(path.join(root, 'data/tanakh', c + '-' + b.id + '.json')), c + ' ' + b.id); continue; }
+            const file = path.join(root, 'data/tanakh', c + '-' + b.id + '.json');
+            if (!has) { assert.ok(!fs.existsSync(file), c + ' ' + b.id + ' : fichier inattendu'); continue; }
             const base = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', b.id + '.json'), 'utf8'));
-            const r = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', c + '-' + b.id + '.json'), 'utf8'));
-            assert.ok(['Public Domain', 'CC0'].includes(r.license), c + ' ' + b.id + ' : licence ' + r.license);
+            const r = JSON.parse(fs.readFileSync(file, 'utf8'));
+            // Pour les livres en plusieurs parties, la licence peut en réunir deux (« Public Domain / CC0 ») : chacune doit être libre.
+            r.license.split(' / ').forEach((l) => assert.ok(['Public Domain', 'CC0'].includes(l), c + ' ' + b.id + ' : licence ' + r.license));
             assert.equal(r.chapters.length, base.chapters.length, c + ' ' + b.id);
             r.chapters.forEach((ch, i) => assert.equal(ch.length, base.chapters[i].length, c + ' ' + b.id + ' ch ' + (i + 1)));
             const all = r.chapters.flat(2);
-            assert.ok(all.length > (c === 'radak' ? 1000 : 100), c + ' ' + b.id + ' : trop peu de commentaires');
+            assert.ok(all.length > (c === 'radak' ? 1000 : 50), c + ' ' + b.id + ' : trop peu de commentaires');
             assert.ok(all.every((x) => x && x === x.trim()), c + ' ' + b.id + ' : commentaire vide ou mal coupé');
             assert.ok(!all.some((x) => /<(?!\/?(?:b|i|small)>)[^>]*>/.test(x)), c + ' ' + b.id + ' : balise inattendue');
+            // De l'hébreu, pas une traduction rangée parmi les versions hébraïques.
+            const sample = all.slice(0, 200).join(' ').replace(/<[^>]*>/g, '');
+            assert.ok((sample.match(/[\u05d0-\u05ea]/g) || []).length > 5 * (sample.match(/[A-Za-z]/g) || []).length, c + ' ' + b.id + ' : pas de l\'hébreu');
         }
-        // Pas de fichier pour les Prophètes et les Ketouvim.
-        assert.ok(!idx.books.filter((x) => x.group !== 'torah').some((x) => fs.existsSync(path.join(root, 'data/tanakh', c + '-' + x.id + '.json'))));
     }
 });
 
 test('pastilles de commentateurs : chaque masque de counts-<livre>.json reflète les fichiers des exégètes, et rien ne pèse', () => {
     const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh/index.json'), 'utf8'));
-    for (const b of idx.books.filter((x) => x.group === 'torah')) {
+    for (const b of idx.books) {
         const file = path.join(root, 'data/tanakh', 'counts-' + b.id + '.json');
         assert.ok(fs.existsSync(file), b.id + ' : counts manquant');
-        assert.ok(fs.statSync(file).size < 30000, b.id + ' : counts trop lourd');
+        assert.ok(fs.statSync(file).size < 40000, b.id + ' : counts trop lourd');
         const counts = JSON.parse(fs.readFileSync(file, 'utf8'));
         // L'ordre des bits ne change plus : on n'ajoute qu'à la fin.
         assert.deepEqual(counts.order.slice(0, 4), ['rashi', 'ibnezra', 'ramban', 'sforno']);
-        assert.equal(counts.order.length, 11);
+        assert.equal(counts.order.length, 12);
+        assert.deepEqual(counts.order.slice().sort(), Object.keys(COVERAGE).sort());
+        const base = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', b.id + '.json'), 'utf8')).chapters;
+        assert.equal(counts.chapters.length, base.length, b.id);
         const data = counts.order.map((c) => {
             const f = path.join(root, 'data/tanakh', c + '-' + b.id + '.json');
-            return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).chapters : null;   // pas de fichier : bit à 0 (Radak hors Genèse)
+            return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).chapters : null;   // pas de fichier : bit à 0
         });
-        counts.chapters.forEach((ch, c) => ch.forEach((mask, v) => {
-            counts.order.forEach((_, k) => assert.equal((mask >> k) & 1, data[k] && data[k][c][v].length ? 1 : 0, `${b.id} ${c + 1}:${v + 1} bit ${k}`));
-        }));
+        counts.chapters.forEach((ch, c) => {
+            assert.equal(ch.length, base[c].length, `${b.id} ch ${c + 1}`);
+            ch.forEach((mask, v) => counts.order.forEach((_, k) => assert.equal((mask >> k) & 1, data[k] && data[k][c][v].length ? 1 : 0, `${b.id} ${c + 1}:${v + 1} bit ${k}`)));
+        });
     }
     const src = read('js/app/tanakh.js');
     assert.match(src, /tanakhBadge/);
