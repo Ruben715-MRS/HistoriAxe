@@ -4463,6 +4463,21 @@
         </div>
     </div>
 
+    <!-- INVITATION AUX NOTIFICATIONS « CE JOUR-LÀ » : posée une seule fois, à la première visite de l'écran (app native
+         seulement, voir js/app/onthisday.js: onThisDayMaybeAsk). Pas de fermeture par le fond : un appui égaré ne doit pas
+         décider à la place du joueur. Oui ou non, on ne la redemande jamais ; le choix se change dans Réglages. -->
+    <div id="modal-otd-notif" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="otd-notif-title">
+        <div class="modal-content" style="max-width:400px; text-align:center;">
+            <h2 class="modal-title" id="otd-notif-title" data-i18n="tools.onthisday_ask_title">Un fait d'histoire chaque jour ?</h2>
+            <p style="font-size:16px; color:var(--text-dark); margin-bottom:12px;" data-i18n="tools.onthisday_ask_body">Recevez chaque midi une notification pour découvrir ce qui s'est passé ce jour-là dans l'histoire.</p>
+            <p class="settings-hint" style="margin-bottom:22px;" data-i18n="tools.onthisday_ask_hint">Vous pourrez changer d'avis à tout moment dans les Réglages.</p>
+            <div style="display:flex; gap:15px; justify-content:center;">
+                <button type="button" class="btn btn-secondary" id="otd-notif-no" onclick="onThisDayAnswer(false)" data-i18n="tools.onthisday_ask_no">Non merci</button>
+                <button type="button" class="btn" id="otd-notif-yes" onclick="onThisDayAnswer(true)" data-i18n="tools.onthisday_ask_yes">Oui, je veux</button>
+            </div>
+        </div>
+    </div>
+
     <div id="modal-settings" class="modal-overlay hidden" onclick="if(event.target===this)closeSettings()">
         <div class="modal-content" style="max-width:420px;">
             <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
@@ -4571,6 +4586,7 @@
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_duel">Rappel de duel</span><input type="checkbox" data-notif-type="duel"></label>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_milestone">Palier de série atteignable demain</span><input type="checkbox" data-notif-type="milestone"></label>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_comeback">Retour après quelques jours d'absence</span><input type="checkbox" data-notif-type="comeback"></label>
+                <label class="notif-type-row"><span data-i18n="settings.notif_type_onthisday">Ce jour-là dans l'histoire (12 h 30)</span><input type="checkbox" data-notif-type="onthisday"></label>
                 <p class="settings-hint" data-i18n="settings.notif_types_hint">Décoche les rappels que tu ne veux pas recevoir.</p>
             </div>
 

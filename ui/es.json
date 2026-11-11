@@ -498,6 +498,7 @@
     "notif_type_duel": "Recordatorio de duelo",
     "notif_type_milestone": "Hito de racha al alcance mañana",
     "notif_type_comeback": "Vuelta tras unos días de ausencia",
+    "notif_type_onthisday": "Un día como hoy en la historia (12:30)",
     "notif_types_hint": "Desmarca los recordatorios que no quieras recibir."
   },
   "anecdote": {
@@ -705,6 +706,8 @@
     "comeback3_body": "Han pasado tres días. Una partida de cinco minutos basta para retomar el hilo.",
     "comeback7_title": "📜 Una semana sin ti",
     "comeback7_body": "Vuelve cuando quieras: tu progreso y tus repasos siguen ahí.",
+    "onthisday_title": "📜 El {date} en la historia",
+    "onthisday_body": "Descubre los grandes hechos ocurridos en este día.",
     "ask_body": "Mantén tu racha diaria, recibe aviso cuando un amigo te rete a un duelo y recibe tus recordatorios de repaso a tiempo. Puedes cambiarlo en cualquier momento en los ajustes.",
     "ask_ok": "Activar"
   },

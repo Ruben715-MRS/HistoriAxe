@@ -18,6 +18,19 @@ function toolOnThisDayInit() {
         if (!ok) { setOnThisDayStatus(t('tools.onthisday_error')); return; }
         onThisDayRender();
     });
+    onThisDayMaybeAsk();
+}
+
+// Première visite de l'écran : invite à recevoir « Ce jour-là » chaque jour par notification. Seulement dans l'app native (c'est
+// là que les rappels existent), et une seule fois : oui ou non, la réponse est définitive jusqu'aux Réglages.
+function onThisDayMaybeAsk() {
+    if (typeof HistoriAxeNotifications === 'undefined' || !HistoriAxeNotifications.shouldAskOnThisDay()) return;
+    document.getElementById('modal-otd-notif').classList.remove('hidden');
+}
+
+function onThisDayAnswer(accepted) {
+    document.getElementById('modal-otd-notif').classList.add('hidden');
+    if (typeof HistoriAxeNotifications !== 'undefined') HistoriAxeNotifications.answerOnThisDay(accepted);
 }
 
 // Les deux listes déroulantes : les mois, puis les jours (le nombre de jours dépend du mois).

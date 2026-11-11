@@ -498,6 +498,7 @@
     "notif_type_duel": "Promemoria del duello",
     "notif_type_milestone": "Traguardo di serie raggiungibile domani",
     "notif_type_comeback": "Ritorno dopo alcuni giorni di assenza",
+    "notif_type_onthisday": "Accadde oggi nella storia (12:30)",
     "notif_types_hint": "Deseleziona i promemoria che non vuoi ricevere."
   },
   "anecdote": {
@@ -705,6 +706,8 @@
     "comeback3_body": "Sono passati tre giorni. Una partita di cinque minuti basta per riprendere il filo.",
     "comeback7_title": "📜 Una settimana senza di te",
     "comeback7_body": "Torna quando vuoi: i tuoi progressi e i tuoi ripassi sono ancora qui.",
+    "onthisday_title": "📜 Il {date} nella storia",
+    "onthisday_body": "Scopri i grandi fatti accaduti in questo giorno.",
     "ask_body": "Mantieni la tua serie di giorni, ricevi un avviso quando un amico ti sfida a un duello e ricevi i promemoria di ripasso al momento giusto. Puoi cambiarlo in qualsiasi momento nelle impostazioni.",
     "ask_ok": "Attiva"
   },
