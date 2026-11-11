@@ -48,7 +48,9 @@ function showStreakCard(data) {
     const after = data.currentStreak || 1;
     const before = Math.max(0, after - 1);
 
-    const card = document.createElement('div');
+    // Un <aside> et non un <div> : showScreen() (js/app/navigation.js) masque tous les `body > div` à chaque changement
+    // d'écran, y compris l'écran de fin qui s'ouvre juste après la fin de partie, et ferait disparaître la carte aussitôt.
+    const card = document.createElement('aside');
     card.id = 'streak-card';
     card.className = 'streak-card' + (reduce ? ' streak-card-reduced' : '');
     card.setAttribute('role', 'status');

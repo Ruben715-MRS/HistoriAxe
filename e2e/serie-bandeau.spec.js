@@ -16,6 +16,9 @@ test('Défi du jour : le bandeau apparaît à la fin de la partie', async ({ pag
     await page.evaluate(() => { startDailyChallenge(); });
     await page.evaluate(() => { score = 100; endGame(true); });
     await expect(page.locator('#streak-card')).toHaveCount(1);
+    // L'écran de fin s'ouvre juste après : le bandeau doit rester visible (showScreen masque les `body > div`).
+    await page.waitForTimeout(500);
+    await expect(page.locator('#streak-card')).toBeVisible();
 });
 
 test('Fin d\'un jeu d\'arcade : le bandeau apparaît, une seule fois par jour', async ({ page }) => {
