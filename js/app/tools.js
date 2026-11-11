@@ -46,6 +46,8 @@ function toolBack(id) {
     const to = toolReturns[id] || 'screen-tools';
     showScreen(to, 'back');
     if (to === 'screen-path' && typeof renderPath === 'function') renderPath();
+    // Le bandeau « Aujourd'hui » de l'accueil (profil « Religieux ») : un lieu choisi dans Zmanim, ou l'heure qui a passé.
+    if (to === 'screen-categories' && typeof refreshHomeToday === 'function') refreshHomeToday();
 }
 
 function openToolEras(from) { openTool('eras', from); }
