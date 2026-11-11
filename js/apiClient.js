@@ -168,6 +168,13 @@ var HistoriAxeAPI = (function () {
         deleteAccount: function (accessToken) {
             return request('DELETE', '/api/account', undefined, accessToken);
         },
+        // Fiche du joueur connecté et qualificatifs personnels (api/account.js).
+        getAccountProfile: function (accessToken) {
+            return request('GET', '/api/account?profile=1', undefined, accessToken);
+        },
+        setPersonalTags: function (accessToken, tags) {
+            return request('PUT', '/api/account', { tags: tags }, accessToken);
+        },
         // Historique des parties d'un compte (api/account.js) : envoi par lot, relecture paginée.
         recordGames: function (accessToken, games) {
             return request('PUT', '/api/account', { games: games }, accessToken);

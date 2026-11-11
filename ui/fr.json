@@ -689,6 +689,54 @@
     "share_copied": "Récap copié dans le presse-papiers !",
     "share_text": "📊 HistoriAxe — {period} : {xp} XP, {games} parties gagnées, {days} jours actifs !"
   },
+  "tags": {
+    "team_label": "Mots-clés de l'équipe (5 max.)",
+    "team": {
+      "revision": "Révisions",
+      "quiz": "Quiz quotidiens",
+      "defis": "Défis",
+      "frise": "Frise chronologique",
+      "antiquite": "Antiquité",
+      "moyen_age": "Moyen Âge",
+      "temps_modernes": "Temps modernes",
+      "contemporain": "Époque contemporaine",
+      "competitif": "Compétitif",
+      "detendu": "Détendu",
+      "accueillant": "Accueillant",
+      "entraide": "Entraide",
+      "studieux": "Studieux",
+      "scolaire": "Scolaire",
+      "religion": "Histoire religieuse",
+      "international": "International"
+    },
+    "personal": {
+      "curieux": "Curieux",
+      "passionne": "Passionné",
+      "competiteur": "Compétiteur",
+      "regulier": "Régulier",
+      "studieux": "Studieux",
+      "perfectionniste": "Perfectionniste",
+      "archiviste": "Archiviste",
+      "explorateur": "Explorateur",
+      "bavard": "Bavard",
+      "discret": "Discret",
+      "drole": "Drôle",
+      "mentor": "Mentor"
+    }
+  },
+  "player_profile": {
+    "loading": "Chargement…",
+    "tags_title": "Mes qualificatifs",
+    "tags_hint": "Choisis jusqu'à 5 qualificatifs qui te décrivent. Ils s'affichent sur ta fiche.",
+    "tags_error": "Qualificatifs indisponibles pour le moment.",
+    "save": "Enregistrer",
+    "saved": "Qualificatifs enregistrés.",
+    "save_error": "Enregistrement impossible, réessaie.",
+    "settings": "Compte et réglages",
+    "level_label": "Niveau",
+    "xp_next": "{xp} XP · encore {next} XP pour le niveau suivant",
+    "xp_max": "{xp} XP · niveau maximum"
+  },
   "league": {
     "title": "🥇 Ta ligue de la semaine",
     "week_hint": "Ton XP de la semaine : {xp}. La ligue compte l'XP des parties du Défi du jour et du Défi hebdomadaire, rejouées et vérifiées par le serveur. Elle repart de zéro chaque lundi.",

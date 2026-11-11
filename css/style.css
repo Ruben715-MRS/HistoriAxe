@@ -1436,6 +1436,145 @@ textarea.form-input {
     text-align: center;
 }
 
+/* Qualificatifs (mots-clés d'équipe, qualificatifs personnels) : puces cochables, plafonnées. */
+.qualifier-picker,
+.qualifier-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 6px 0 12px;
+}
+
+.qualifier-chip {
+    border: 1px solid var(--border-soft);
+    background: var(--surface);
+    color: var(--text-dark);
+    border-radius: 9999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.qualifier-chip[aria-pressed="true"] {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: #fff;
+}
+
+.qualifier-chip:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.qualifier-chip.is-static {
+    cursor: default;
+    background: rgba(107, 142, 173, 0.12);
+    border-color: transparent;
+    color: var(--text-dark);
+}
+
+.qualifier-count {
+    color: var(--muted-text);
+    font-size: 12px;
+    margin-left: 4px;
+}
+
+/* Fiche du joueur connecté */
+.player-profile-card {
+    max-width: 420px;
+}
+
+.player-profile-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 36px;
+}
+
+.player-profile-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(107, 142, 173, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.player-profile-id {
+    flex: 1;
+    min-width: 0;
+}
+
+.player-profile-id h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--text-dark);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.player-profile-rank {
+    font-size: 13.5px;
+    color: var(--muted-text);
+    margin-top: 2px;
+}
+
+.player-profile-level {
+    flex-shrink: 0;
+    min-width: 40px;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0 8px;
+    border-radius: 9999px;
+    background: var(--primary-blue);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+:root[data-theme="dark"] .player-profile-level {
+    background: #2475ab;
+}
+
+.player-profile-xp {
+    margin: 14px 0 4px;
+}
+
+.player-profile-xp small {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted-text);
+    font-size: 12.5px;
+}
+
+.player-profile-section {
+    margin: 18px 0 2px;
+    font-size: 16px;
+    color: var(--text-dark);
+}
+
+.player-profile-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.player-profile-actions .btn {
+    flex: 1 1 140px;
+}
+
 /* Niveau : rond bleu marine, chiffre seul (même couleur que .player-rank-level-badge). */
 #league-list-container .leaderboard-level {
     justify-self: center;

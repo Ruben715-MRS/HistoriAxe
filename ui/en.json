@@ -660,6 +660,54 @@
     "share_copied": "Recap copied to clipboard!",
     "share_text": "📊 HistoriAxe — {period}: {xp} XP, {games} games won, {days} active days!"
   },
+  "tags": {
+    "team_label": "Team keywords (5 max.)",
+    "team": {
+      "revision": "Revision",
+      "quiz": "Daily quizzes",
+      "defis": "Challenges",
+      "frise": "Timeline",
+      "antiquite": "Antiquity",
+      "moyen_age": "Middle Ages",
+      "temps_modernes": "Early modern era",
+      "contemporain": "Contemporary era",
+      "competitif": "Competitive",
+      "detendu": "Relaxed",
+      "accueillant": "Welcoming",
+      "entraide": "Helpful",
+      "studieux": "Studious",
+      "scolaire": "School",
+      "religion": "Religious history",
+      "international": "International"
+    },
+    "personal": {
+      "curieux": "Curious",
+      "passionne": "Passionate",
+      "competiteur": "Competitive",
+      "regulier": "Regular",
+      "studieux": "Studious",
+      "perfectionniste": "Perfectionist",
+      "archiviste": "Archivist",
+      "explorateur": "Explorer",
+      "bavard": "Chatty",
+      "discret": "Discreet",
+      "drole": "Funny",
+      "mentor": "Mentor"
+    }
+  },
+  "player_profile": {
+    "loading": "Loading…",
+    "tags_title": "My qualifiers",
+    "tags_hint": "Pick up to 5 qualifiers that describe you. They appear on your profile.",
+    "tags_error": "Qualifiers unavailable for now.",
+    "save": "Save",
+    "saved": "Qualifiers saved.",
+    "save_error": "Could not save, please try again.",
+    "settings": "Account and settings",
+    "level_label": "Level",
+    "xp_next": "{xp} XP · {next} XP to the next level",
+    "xp_max": "{xp} XP · maximum level"
+  },
   "league": {
     "title": "🥇 Your weekly league",
     "week_hint": "Your total this week: {xp} XP. The leaderboard resets every week.",

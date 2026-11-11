@@ -117,8 +117,16 @@ function teamProfileEditor(host, values) {
     listedHint.textContent = t('team.listed_hint');
     listedText.append(listedTitle, listedHint);
     listedLabel.append(listed, listedText);
-    host.append(descLabel, desc, country.label, country.el, lang.label, lang.el, listedLabel);
-    return { get: () => ({ description: desc.value, country: country.el.value, lang: lang.el.value, listed: listed.checked }) };
+    // Mots-clés : au plus 5, choisis dans la liste fermée de js/playerTags.js.
+    const kwLabel = document.createElement('label');
+    kwLabel.className = 'class-label';
+    kwLabel.textContent = t('tags.team_label');
+    const kwHost = document.createElement('div');
+    const keywords = qualifierPicker(kwHost, {
+        catalog: PlayerTags.TEAM_KEYWORDS, max: PlayerTags.MAX_TEAM_KEYWORDS, selected: values.keywords || [], labelPrefix: 'tags.team.'
+    });
+    host.append(descLabel, desc, country.label, country.el, lang.label, lang.el, kwLabel, kwHost, listedLabel);
+    return { get: () => ({ description: desc.value, country: country.el.value, lang: lang.el.value, keywords: keywords.get(), listed: listed.checked }) };
 }
 
 // --- Recherche d'équipe (par nom ou par identifiant) -------------------------------------------------------------
@@ -207,6 +215,17 @@ function teamRenderHeader(state) {
     desc.textContent = state.description || (state.isTeacher ? t('team.desc_none_teacher') : '');
     desc.classList.toggle('hidden', !desc.textContent);
     desc.classList.toggle('is-placeholder', !state.description);
+    const kw = document.getElementById('team-keywords');
+    if (kw) {
+        kw.innerHTML = '';
+        (state.keywords || []).forEach(id => {
+            const chip = document.createElement('span');
+            chip.className = 'qualifier-chip is-static';
+            chip.textContent = t('tags.team.' + id);
+            kw.appendChild(chip);
+        });
+        kw.classList.toggle('hidden', !(state.keywords || []).length);
+    }
     document.getElementById('team-fact-country').textContent = teamCountryLabel(state.country);
     document.getElementById('team-fact-lang').textContent = teamLanguageLabel(state.lang);
     document.getElementById('team-fact-members').textContent = state.memberCount + '/' + state.maxMembers;
