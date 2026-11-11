@@ -17199,3 +17199,64 @@ body[data-view-profile="religieux"] .league-btn {
 .food-check { display: flex; align-items: baseline; gap: 6px; }
 .food-verdict { margin: 8px 0; }
 .food-verdict.is-ok { border-left: 4px solid #16a34a; }
+
+/* === Siddour séfarade (écran de l'Atelier, js/app/siddur.js) : le texte d'abord, la variante du jour mise en valeur, le reste estompé ou replié === */
+.sd-panel { padding: 12px; }
+.sd-body { display: flex; flex-direction: column; gap: 14px; }
+.sd-hero { padding: 18px 16px 16px; border-radius: 22px; color: #fff; background: radial-gradient(120% 90% at 85% 0%, #2a5db0 0%, rgba(42, 93, 176, 0) 60%), linear-gradient(165deg, #001a4b 0%, #0a2766 100%); box-shadow: var(--card-shadow-hover); }
+.sd-hero-he { margin: 0; font-size: 22px; color: #fed65b; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; text-align: right; }
+.sd-hero-title { margin: 2px 0 0; font-size: 24px; font-weight: 700; color: #fff; }
+.sd-hero-date { margin: 2px 0 10px; font-size: 13px; color: rgba(255, 255, 255, 0.85); }
+.sd-notes { display: flex; flex-wrap: wrap; gap: 6px; }
+.sd-note { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.14); color: #fff; }
+.sd-warning { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; font-size: 13px; line-height: 1.4; background: #fed65b; color: #241a00; }
+.sd-link { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: #001a4b; text-decoration: underline; cursor: pointer; min-height: 24px; }
+.sd-h { margin: 6px 0 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
+.sd-quick-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.sd-quick-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 84px; padding: 10px 6px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); color: var(--text-dark); font: inherit; cursor: pointer; box-shadow: var(--card-shadow); }
+.sd-quick-btn strong { font-size: 24px; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; }
+.sd-quick-btn span { font-size: 13px; }
+.sd-quick-btn small { font-size: 11px; font-weight: 700; color: var(--primary-blue); }
+.sd-quick-btn.is-now { border-color: var(--primary-blue); background: var(--selected-tint); }
+.sd-group-card { border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); padding: 0 14px; }
+.sd-group-card summary { min-height: 48px; display: flex; align-items: center; font-weight: 700; color: var(--text-dark); cursor: pointer; }
+.sd-group-card[open] { padding-bottom: 8px; }
+.sd-section { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 8px 0; border: 0; border-top: 1px solid var(--border-soft); background: none; color: var(--text-dark); font: inherit; text-align: left; cursor: pointer; }
+.sd-section-fr { flex: 1; min-width: 0; font-size: 15px; }
+.sd-section-he { flex: none; font-size: 18px; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; color: var(--muted-text); }
+.sd-section-all .sd-section-fr { font-weight: 700; color: var(--primary-blue); }
+.sd-foot { display: flex; flex-direction: column; gap: 8px; }
+.sd-foot .tool-history-chip { align-self: flex-start; }
+
+.sd-reader { display: flex; flex-direction: column; gap: 12px; }
+.sd-reader-title { margin: 0; font-size: 20px; color: var(--text-dark); }
+.sd-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.sd-jump { width: 100%; }
+.sd-content { --sd-size: 23px; display: flex; flex-direction: column; gap: 4px; }
+.sd-section-box { display: flex; flex-direction: column; gap: 2px; margin-bottom: 18px; }
+.sd-sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 18px 0 6px; padding: 8px 12px; border-radius: 12px; background: var(--selected-tint); color: var(--text-dark); font-size: 15px; scroll-margin-top: 72px; }
+.sd-sec-head-he { font-size: 20px; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; }
+.sd-seg, .sd-title { margin: 0; font-family: 'HX Torah', 'Noto Serif Hebrew', 'Times New Roman', serif; font-size: var(--sd-size); line-height: 1.85; text-align: right; color: var(--text-dark); padding: 2px 0; }
+.sd-title { font-size: calc(var(--sd-size) * 1.15); font-weight: 700; text-align: center; margin: 14px 0 6px; }
+.sd-big { font-size: 1.15em; }
+.sd-small { font-size: 0.68em; color: var(--muted-text); line-height: 1.5; }
+.sd-small.sd-v.is-on, .sd-v.is-on { color: var(--text-dark); }
+.sd-v.is-on { background: color-mix(in srgb, #fed65b 38%, transparent); border-radius: 6px; box-shadow: 0 2px 0 #d4a017; padding: 0 2px; }
+.sd-v.is-on.sd-small { font-size: 0.8em; }
+.sd-v.is-off { opacity: 0.42; }
+.sd-v.is-off.is-rubric { opacity: 0.6; }
+.sd-v.is-unknown { border-bottom: 1px dotted var(--muted-text); }
+.sd-group { margin: 6px 0; border-radius: 14px; }
+.sd-group.is-on { padding: 6px 10px; background: color-mix(in srgb, #fed65b 22%, transparent); border-inline-start: 4px solid #d4a017; }
+.sd-group.is-unknown { padding: 6px 10px; border: 1px dashed var(--muted-text); }
+.sd-group.is-off { border: 1px solid var(--border-soft); background: var(--surface); }
+.sd-group.is-off summary { min-height: 44px; display: flex; align-items: center; padding: 6px 12px; font-size: 13px; color: var(--muted-text); cursor: pointer; }
+.sd-group.is-off[open] { padding-bottom: 8px; }
+.sd-group.is-off[open] > .sd-seg { opacity: 0.55; padding-inline: 12px; }
+.sd-group-badge { margin: 0 0 4px; font-size: 12px; font-weight: 700; color: var(--text-dark); }
+.sd-omer-note { margin: 0 0 8px; padding: 8px 12px; border-radius: 12px; background: #fed65b; color: #241a00; font-size: 14px; font-weight: 600; }
+.sd-omer-today { background: color-mix(in srgb, #fed65b 45%, transparent); border-radius: 10px; box-shadow: 0 0 0 3px color-mix(in srgb, #fed65b 45%, transparent); scroll-margin-top: 120px; }
+.sd-nav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.sd-disclaimer { padding: 0 2px; }
+:root[data-theme="dark"] .sd-warning, :root[data-theme="dark"] .sd-omer-note { color: #241a00; }
+.sd-seg-small { line-height: 1.5; padding: 4px 0; }

@@ -1771,6 +1771,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🕰️</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.zm_title"></strong><small data-i18n="tools.zm_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" id="tool-card-siddur" onclick="openTool('siddur', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">📖</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.sd_title"></strong><small data-i18n="tools.sd_desc"></small></span>
+            </button>
             <button type="button" class="arcade-card" onclick="openTool('mishkan', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">⛺</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.mkn_title"></strong><small data-i18n="tools.mkn_desc"></small></span>
@@ -2889,6 +2893,15 @@
         <p class="modes-header-subtitle" data-i18n="tools.zm_intro"></p>
         <div class="tool-panel zm-panel">
             <div id="tool-zmanim-body" class="zm-body"></div>
+        </div>
+    </div>
+
+    <div id="screen-tool-siddur" class="list-screen hidden">
+        <button class="back-btn" onclick="sdBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.sd_title">Siddour séfarade</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.sd_intro"></p>
+        <div class="tool-panel sd-panel">
+            <div id="tool-siddur-body" class="sd-body"></div>
         </div>
     </div>
 
@@ -4901,6 +4914,7 @@
     <script src="js/calendarYearCore.js"></script>
     <script src="js/hebrewCalendarCore.js"></script>
     <script src="js/zmanimCore.js"></script>
+    <script src="js/siddurCore.js"></script>
     <script src="js/app/tools.js"></script>
     <script src="js/app/dictionnaire.js"></script>
     <script src="js/app/citations.js"></script>
@@ -4944,6 +4958,7 @@
     <script src="js/app/biblical-measures.js"></script>
     <script src="js/app/hebrew-calendar.js"></script>
     <script src="js/app/zmanim.js"></script>
+    <script src="js/app/siddur.js"></script>
     <script src="js/mishkanCore.js"></script>
     <script src="js/app/mishkan.js"></script>
     <script src="js/physicalMapsCore.js"></script>

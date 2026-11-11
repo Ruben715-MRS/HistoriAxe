@@ -245,6 +245,10 @@ function initCategories() {
                 <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">זמנים</span>
                 <span>${t('categories.texts_zmanim')}</span>
             </button>
+            <button type="button" class="challenge-picker-btn" id="btn-texts-siddur">
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">סדור</span>
+                <span>${t('categories.texts_siddur')}</span>
+            </button>
         </div>
         `,
     };
@@ -377,6 +381,7 @@ function initCategories() {
         gridSection.querySelector('#btn-texts-saints').onclick = () => openTool('commandments', 'screen-categories');
         gridSection.querySelector('#btn-texts-tanakh').onclick = () => openTool('tanakh', 'screen-categories');
         gridSection.querySelector('#btn-texts-zmanim').onclick = () => openTool('zmanim', 'screen-categories');
+        gridSection.querySelector('#btn-texts-siddur').onclick = () => openTool('siddur', 'screen-categories');
     }
     const btnReligious = gridSection.querySelector('#btn-religious-games');
     if (btnReligious) btnReligious.onclick = () => openReligiousGames('screen-categories');
