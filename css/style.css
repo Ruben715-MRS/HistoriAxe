@@ -15285,7 +15285,7 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-key.is-c-vizhnitz { background: #fbcfe8; }
 #screen-tool-hassidout .tr-bar { margin-top: 8px; }
 .tr-line.is-far { stroke-dasharray: 6 4; }
-.gen-screen .gen-view { cursor: grab; user-select: none; -webkit-user-select: none; }
+.gen-screen .gen-view { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
 .gen-screen .gen-view.is-dragging, .gen-screen .gen-view.is-dragging .gen-card, .gen-screen .gen-view.is-dragging .gen-toggle { cursor: grabbing; }
 .tr-help-btn { font-size: 20px; font-weight: bold; color: var(--text-dark); }
 .tr-help { position: fixed; left: 12px; right: 12px; top: calc(env(safe-area-inset-top, 0px) + 66px); bottom: 12px; z-index: 70; overflow: auto; box-sizing: border-box; max-width: 640px; margin: 0 auto; padding: 14px 16px 18px; border: 1px solid var(--glass-border); border-radius: 16px; background: var(--surface, #fff); color: var(--text-dark); box-shadow: var(--card-shadow); text-align: left; }

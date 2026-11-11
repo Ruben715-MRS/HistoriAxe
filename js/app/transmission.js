@@ -83,7 +83,7 @@ function trBindOnce() {
     if (trBoundPrefixes[trPrefix]) return;
     trBoundPrefixes[trPrefix] = true;
     trEl('search').addEventListener('input', trOnSearch);
-    enableMouseDragScroll(trEl('view'));
+    enableViewGestures(trEl('view'), trZoom);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') trToggleHelp(false); });
 }
 
@@ -294,11 +294,16 @@ function trClear() {
     trRenderInfo();
 }
 
-function trZoom(delta) {
+// Boutons − / + : la vue centre le maître choisi (s'il y en a un). Pincement (point = milieu des doigts) : le point reste sous les doigts.
+function trZoom(delta, clientX, clientY) {
     const next = Math.min(TR_ZOOMS.length - 1, Math.max(0, trZoomIdx + delta));
     if (next === trZoomIdx) return;
-    trZoomIdx = next;
-    trRender();
+    const apply = () => { trZoomIdx = next; trRender(); };
+    if (clientX !== undefined) {
+        zoomKeepingPoint(trEl('stage'), trEl('view'), clientX, clientY, apply);
+        return;
+    }
+    apply();
     if (trSelected) trScrollTo(trSelected);
 }
 
