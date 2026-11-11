@@ -75,6 +75,12 @@ const HALLOWEEN_KEY = 'historiaxe_halloween_v1';
 const APRILFOOL_KEY = 'historiaxe_aprilfool_v1';
 // Nouvel An chinois : { best, plays } (js/app/chinesenewyear.js), synchronisé de la même façon.
 const CHINESENEWYEAR_KEY = 'historiaxe_chinesenewyear_v1';
+// Récits (js/app/recits.js) : { etat: { <id du récit>: { ch, y, at } }, finis: { <id du récit>: date } } — le chapitre ouvert, la
+// part lue de ce chapitre et la date de la dernière lecture ; à part, la date de fin de lecture. Synchronisé : la fusion
+// générique garde, pour chaque récit, la position la plus récente (champ `at`), et un récit fini sur un appareil l'est partout.
+const RECITS_KEY = 'historiaxe_recits_v1';
+// Taille du texte des récits : propre à l'appareil, hors de SYNC_KEYS.
+const RECITS_PREFS_KEY = 'historiaxe_recits_prefs_v1';
 const GEOQUIZ_HISTORY_MAX = 50;
 // Ce que Clio sait du joueur ({ greetedDate, introSeen, last: { <événement>: <dernière phrase> } }) : propre à l'appareil,
 // hors de SYNC_KEYS — une salutation par jour et par appareil, pas par compte.
@@ -83,7 +89,7 @@ const CLIO_KEY = 'historiaxe_clio_v1';
 // Clés dont le contenu est envoyé/reçu par la synchronisation cloud
 // (api/sync.js) — progression de jeu uniquement, jamais les préférences
 // d'affichage (SETTINGS_KEY), qui restent propres à chaque appareil.
-const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, PHYSICAL_KEY, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY];
+const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, PHYSICAL_KEY, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY, RECITS_KEY];
 
 const DEFAULT_SETTINGS = {
     orientation: 'auto',
@@ -1100,6 +1106,8 @@ function resetAllGameData() {
     try { localStorage.removeItem(HALLOWEEN_KEY); } catch (e) {}
     try { localStorage.removeItem(APRILFOOL_KEY); } catch (e) {}
     try { localStorage.removeItem(CHINESENEWYEAR_KEY); } catch (e) {}
+    try { localStorage.removeItem(RECITS_KEY); } catch (e) {}
+    try { localStorage.removeItem(RECITS_PREFS_KEY); } catch (e) {}
     try { localStorage.removeItem(GAMIFICATION_KEY); } catch (e) {}
     try { localStorage.removeItem(LAST_THEME_KEY); } catch (e) {}
 }
@@ -1113,7 +1121,7 @@ if (typeof module === 'object' && typeof module.exports === 'object') {
         getIsoWeekString, getLocalDateString, getDaysDifference, getTodayStringUTC, getStreakDayString, streakRecordToday, streakLoad, getStreakCount,
         DEFAULT_SETTINGS, ROUND_LENGTH_CHOICES, resolveRoundLength, roundLengthChoicesFor,
         activeRoundLengthChoice, mergeSyncableStates, mergeValues, mergeStreaks,
-        STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY, GEOQUIZ_KEY, mergeGeoQuiz, PHYSICAL_KEY, mergePhysical, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY,
+        STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY, GEOQUIZ_KEY, mergeGeoQuiz, PHYSICAL_KEY, mergePhysical, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY, RECITS_KEY,
         historyOutboxWith, historyOutboxWithout, HISTORY_OUTBOX_MAX
     };
 }

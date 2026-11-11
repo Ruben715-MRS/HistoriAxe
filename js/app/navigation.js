@@ -179,7 +179,10 @@ function showScreen(screenId, direction) {
         // tout en bas, ou qu'un nombre se retrouve seul en fin de ligne,
         // coupé du mot qu'il qualifie (voir .modes-header-subtitle en CSS).
         let subtitle = '';
-        if (revisionMode) {
+        if (revisionMode && revisionKind === 'recit' && recitCurrent) {
+            titleEl.innerText = t('recits.quiz_title', { titre: recitCurrent.titre });
+            subtitle = t('recits.quiz_subtitle', { count: revisionEvents.length });
+        } else if (revisionMode) {
             titleEl.innerText = t('revision.targeted_title', { count: revisionEvents.length });
         } else if (essentialFilterActive) {
             const theme = getCurrentTheme();
@@ -222,6 +225,10 @@ function screenAfterGame() {
         // l'écran de navigation exact d'où il a été lancé (voir
         // js/geoMap.js: startGeoModeFromNode) plutôt qu'à screen-themes.
         target = geoReturnScreen || 'screen-themes';
+    } else if (revisionMode && revisionKind === 'recit') {
+        // Le quiz de fin d'un récit (js/app/recits.js) ramène au récit.
+        target = 'screen-recit';
+        revisionKind = 'weak';
     } else if (revisionMode) {
         target = 'screen-revision-hub';
     } else if (dailyChallengeMode || weeklyChallengeMode || isSimultaneityChallenge()) {
@@ -418,7 +425,10 @@ function replayCurrentGame() {
         return;
     }
     if (revisionMode) {
-        if (revisionKind === 'due') {
+        if (revisionKind === 'recit') {
+            // Le quiz d'un récit se rejoue sur les mêmes événements.
+            revisionEvents = shuffleArray(recitQuizEvents.slice());
+        } else if (revisionKind === 'due') {
             // Ce qui reste dû après la partie (les réussites ont repoussé les échéances) : on rejoue la suite.
             const due = getDueEvents().map(item => item.event);
             revisionEvents = shuffleArray(due.slice(0, revisionRequestedSize || due.length));

@@ -1686,6 +1686,15 @@
         <button class="back-btn" onclick="toolsHubBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.title">Atelier</h2>
         <p class="modes-header-subtitle" data-i18n="tools.subtitle">Convertisseurs, calendriers, repères et cartes pour les cours d'histoire.</p>
+        <section class="tools-group" aria-labelledby="tools-group-read">
+            <h3 class="modes-group-title modes-group-static" id="tools-group-read" data-i18n="recits.group_read">Lire</h3>
+            <div class="arcade-menu">
+            <button type="button" class="arcade-card" onclick="openRecits('screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">📖</span>
+                <span class="arcade-card-text"><strong data-i18n="recits.title">Récits</strong><small data-i18n="recits.tools_desc"></small></span>
+            </button>
+            </div>
+        </section>
         <section class="tools-group" aria-labelledby="tools-group-convert">
             <h3 class="modes-group-title modes-group-static" id="tools-group-convert" data-i18n="tools.group_convert"></h3>
             <div class="arcade-menu">
@@ -2048,6 +2057,32 @@
     <div id="screen-rapport" class="list-screen hidden">
         <button class="back-btn" onclick="closeRapport()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <iframe id="rapport-frame" class="rapport-frame" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" title=""></iframe>
+    </div>
+
+    <!-- ÉCRANS : RÉCITS (voir js/app/recits.js) : la liste, puis le lecteur, et la fiche d'un mot souligné -->
+    <div id="screen-recits" class="list-screen hidden">
+        <button class="back-btn" onclick="recitsListBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="recits.title">Récits</h2>
+        <p class="modes-header-subtitle" data-i18n="recits.subtitle">De longs récits d’histoire, à lire comme un livre, puis à tester.</p>
+        <div id="recits-list" class="recits-list"></div>
+    </div>
+    <div id="screen-recit" class="list-screen recit-screen hidden" onscroll="recitOnScroll()">
+        <div class="recit-bar">
+            <button type="button" class="recit-bar-btn" onclick="recitBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+            <div class="recit-bar-center">
+                <div id="recit-dots" class="recit-dots"></div>
+                <div id="recit-bar-title" class="recit-bar-title"></div>
+            </div>
+            <button type="button" class="recit-bar-btn recit-size-btn" onclick="recitCycleSize()" aria-label="Taille du texte" data-i18n-attr="aria-label:recits.text_size" title="Taille du texte">Aa</button>
+        </div>
+        <article id="recit-article" class="recit-article" lang="fr"></article>
+    </div>
+    <div id="recit-fiche" class="recit-fiche hidden" role="dialog" aria-modal="true" aria-labelledby="recit-fiche-title">
+        <div class="recit-fiche-backdrop"></div>
+        <div class="recit-fiche-sheet">
+            <button type="button" id="recit-fiche-close" class="recit-fiche-close" onclick="recitCloseFiche()" aria-label="Fermer" data-i18n-attr="aria-label:recits.close">×</button>
+            <div id="recit-fiche-body"></div>
+        </div>
     </div>
 
     <!-- ÉCRAN : VILLES DU MONDE (voir js/modes/cities.js) -->
@@ -4924,6 +4959,8 @@
     <script src="js/app/first-profile.js"></script>
     <script src="js/app/themes-screens.js"></script>
     <script src="js/app/rapports.js"></script>
+    <script src="js/recitsCore.js"></script>
+    <script src="js/app/recits.js"></script>
     <script src="js/app/game-start.js"></script>
     <script src="js/modes/quiz.js"></script>
     <script src="js/modes/simultaneity.js"></script>

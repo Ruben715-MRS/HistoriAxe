@@ -17548,3 +17548,284 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .zm-hil-part { display: flex; flex-direction: column; gap: 10px; }
 .zm-hil-part + .zm-hil-part { padding-top: 12px; border-top: 1px solid var(--border-soft); }
 .zm-hil-sub { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted-text); }
+
+/* =========================================================================
+   RÉCITS (js/app/recits.js) : la liste, la carte de l'accueil, le lecteur
+   et la fiche d'un mot souligné. Le lecteur imite une page de livre : police
+   à empattements, colonne étroite, texte justifié et césuré.
+   ========================================================================= */
+:root {
+    --recit-paper: #FBF8F2;
+    --recit-ink: #2A2420;
+    --recit-ink-soft: #6B5F55;
+    --recit-accent: #7A2E5C;
+    --recit-rule: #E4DCCD;
+    --recit-box: #F3ECDF;
+    --font-recit: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+}
+:root[data-theme="dark"] {
+    --recit-paper: #181B21;
+    --recit-ink: #E9E4DC;
+    --recit-ink-soft: #A79E93;
+    --recit-accent: #E39BC4;
+    --recit-rule: #2F3540;
+    --recit-box: #21262F;
+}
+
+/* --- La liste --- */
+.recits-list {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+    padding-bottom: 40px;
+}
+.recit-card {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    padding: 14px;
+    text-align: left;
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    background: var(--card-bg);
+    color: var(--text-dark);
+    box-shadow: var(--card-shadow);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.recit-card:hover { transform: translateY(-2px); box-shadow: var(--card-shadow-hover); }
+.recit-card-img {
+    width: 112px;
+    height: 140px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.recit-card-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.recit-card-title { font-family: var(--font-recit); font-size: 20px; font-weight: 700; color: var(--primary-blue); }
+:root[data-theme="dark"] .recit-card-title { color: var(--text-dark); }
+.recit-card-sub { font-family: var(--font-recit); font-style: italic; font-size: 15px; color: var(--muted-text); }
+.recit-card-resume { font-size: 14px; line-height: 1.45; margin-top: 4px; }
+.recit-card-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; font-size: 13px; color: var(--muted-text); }
+.recit-card-status { font-weight: 700; color: var(--recit-accent); }
+.recit-card-status.is-done { color: var(--success-text); }
+@media (max-width: 480px) {
+    .recit-card-img { width: 84px; height: 112px; }
+    .recit-card-resume { display: none; }
+}
+
+/* --- La carte de l'accueil --- */
+.recits-home { width: 100%; margin-top: 20px; }
+.recits-home-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px 12px 12px;
+    border: 1px solid var(--recit-rule);
+    border-radius: 24px;
+    background: var(--recit-paper);
+    color: var(--recit-ink);
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.recits-home-card:hover { transform: translateY(-2px); box-shadow: var(--card-shadow-hover); }
+.recits-home-img { width: 64px; height: 80px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
+.recits-home-text { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.recits-home-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--recit-accent); }
+.recits-home-title { font-family: var(--font-recit); font-size: 19px; font-weight: 700; }
+.recits-home-meta { font-size: 13px; color: var(--recit-ink-soft); }
+.recits-home-bar { display: block; height: 4px; margin-top: 6px; border-radius: 2px; background: var(--recit-rule); overflow: hidden; }
+.recits-home-bar-fill { display: block; height: 100%; background: var(--recit-accent); }
+.recits-home-card .gallery-launcher-chevron { color: var(--recit-ink-soft); }
+
+/* --- Le lecteur --- */
+.list-screen.recit-screen {
+    padding: 0;
+    align-items: stretch;
+    background: var(--recit-paper);
+    color: var(--recit-ink);
+}
+.recit-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 10px;
+    background: color-mix(in srgb, var(--recit-paper) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--recit-rule);
+}
+.recit-bar-btn {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid var(--recit-rule);
+    background: transparent;
+    color: var(--recit-ink);
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.recit-size-btn { font-family: var(--font-recit); font-size: 17px; }
+.recit-bar-center { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.recit-dots { display: flex; gap: 2px; }
+.recit-dot {
+    width: 26px;
+    height: 26px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+}
+.recit-dot::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    border: 1.5px solid var(--recit-ink-soft);
+}
+.recit-dot.is-current::after { background: var(--recit-accent); border-color: var(--recit-accent); }
+.recit-bar-title {
+    max-width: 100%;
+    font-family: var(--font-recit);
+    font-size: 14px;
+    color: var(--recit-ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.recit-article {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+    font-family: var(--font-recit);
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--recit-ink);
+}
+/* La règle universelle `*` impose Inter à chaque élément : dans le récit, tout hérite de la police du livre, sauf les
+   boutons de navigation et de fin, qui restent ceux de l'app. */
+.recit-article *,
+.recit-fiche-sheet * { font-family: inherit; }
+.recit-article .recit-nav *,
+.recit-article .recit-end * { font-family: var(--font-main); }
+.recit-article .recit-end .recit-end-title,
+.recit-article .recit-end .recit-sources-title { font-family: var(--font-recit); }
+.recit-article.recit-size-s { font-size: 16px; }
+.recit-article.recit-size-l { font-size: 20px; }
+.recit-article.recit-size-xl { font-size: 23px; }
+.recit-head { text-align: center; padding: 16px 0 8px; margin-bottom: 8px; border-bottom: 1px solid var(--recit-rule); }
+.recit-title { font-size: 1.9em; line-height: 1.15; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; color: var(--recit-ink); margin: 0; }
+.recit-subtitle { font-style: italic; font-size: 1.05em; color: var(--recit-ink-soft); margin: 10px 0 4px; }
+.recit-meta { font-size: 0.78em; color: var(--recit-ink-soft); margin: 0 0 12px; }
+.recit-chapter-title { text-align: center; font-size: 1.35em; font-weight: 400; margin: 28px 0 18px; outline: none; }
+.recit-chapter-title::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 1px;
+    margin: 14px auto 0;
+    background: var(--recit-accent);
+}
+.recit-h { font-size: 1.02em; font-weight: 700; margin: 30px 0 8px; color: var(--recit-accent); }
+.recit-p {
+    margin: 0 0 1em;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+.recit-link {
+    color: var(--recit-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.recit-figure { margin: 24px 0; }
+.recit-figure img { display: block; max-width: 100%; margin: 0 auto; border-radius: 6px; }
+.recit-figure:not(.is-map) img { max-height: 420px; }
+.recit-figure.is-map img { width: 100%; border: 1px solid var(--recit-rule); }
+.recit-figure figcaption { margin-top: 8px; font-size: 0.8em; line-height: 1.45; color: var(--recit-ink-soft); text-align: center; }
+.recit-credit { display: block; font-size: 0.9em; font-style: italic; opacity: 0.85; }
+.recit-encadre {
+    margin: 26px 0;
+    padding: 16px 18px 4px;
+    border-left: 3px solid var(--recit-accent);
+    border-radius: 0 10px 10px 0;
+    background: var(--recit-box);
+    font-size: 0.9em;
+}
+.recit-encadre-title { margin: 0 0 8px; font-size: 1.05em; }
+.recit-encadre-p { margin: 0 0 0.8em; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.recit-citation { margin: 26px 8px; text-align: center; }
+.recit-citation p { margin: 0; font-size: 1.12em; font-style: italic; }
+.recit-citation cite { display: block; margin-top: 8px; font-size: 0.75em; font-style: normal; color: var(--recit-ink-soft); }
+.recit-frise { list-style: none; margin: 24px 0; padding: 0 0 0 18px; border-left: 2px solid var(--recit-rule); font-size: 0.88em; }
+.recit-frise li { position: relative; display: flex; gap: 12px; padding: 5px 0; }
+.recit-frise li::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 0.85em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--recit-accent);
+}
+.recit-frise-date { flex-shrink: 0; width: 3.2em; font-weight: 700; color: var(--recit-accent); }
+.recit-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 36px; font-family: var(--font-main); }
+.recit-nav-btn { flex: 1 1 200px; font-size: 15px; }
+.recit-end { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--recit-rule); text-align: center; font-family: var(--font-main); }
+.recit-end-title { font-family: var(--font-recit); font-size: 1.3em; font-weight: 400; margin: 0 0 8px; }
+.recit-end-text { font-size: 15px; color: var(--recit-ink-soft); margin: 0 0 16px; }
+.recit-end-btn { display: block; width: 100%; max-width: 420px; margin: 0 auto 10px; font-size: 15px; }
+.recit-sources-title { margin: 28px 0 8px; font-family: var(--font-recit); font-weight: 400; }
+.recit-sources { text-align: left; font-size: 14px; color: var(--recit-ink-soft); padding-left: 18px; }
+
+/* --- La fiche d'un mot souligné --- */
+.recit-fiche { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.recit-fiche.hidden { display: none; }
+.recit-fiche-backdrop { position: absolute; inset: 0; background: var(--modal-overlay-bg); }
+.recit-fiche-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 22px 22px 12px;
+    border-radius: 18px;
+    background: var(--recit-paper);
+    color: var(--recit-ink);
+    font-family: var(--font-recit);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+.recit-fiche-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--recit-rule);
+    background: transparent;
+    color: var(--recit-ink);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+.recit-fiche-img { display: block; max-width: 100%; max-height: 240px; margin: 0 auto 12px; border-radius: 8px; }
+.recit-fiche-title { margin: 0 40px 10px 0; font-size: 21px; font-weight: 400; color: var(--recit-accent); }
+.recit-fiche-text { margin: 0 0 10px; font-size: 16px; line-height: 1.55; }

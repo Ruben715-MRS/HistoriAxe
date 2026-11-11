@@ -36,6 +36,8 @@
     const RELIGIEUX_ROW_2 = ['hebrewCalendar', 'biblical', 'genealogy', 'mishkan'];
     const RELIGIEUX_ROW_3 = ['korbanot', 'foodlaws', 'measures', 'religiousGames'];
 
+    // recitsCard : la carte « Récits » de l'accueil (js/app/recits.js), le récit à lire ou à reprendre. Sans elle (profil
+    // « Religieux »), les récits restent dans l'Atelier.
     const LAYOUTS = {
         // Accueil complet, tel qu'il était : aucun élément masqué. C'est aussi le profil des joueurs existants.
         culture: {
@@ -45,6 +47,7 @@
             today: false,
             rewardsBar: true,
             pathCard: true,
+            recitsCard: true,
             league: true,
             greeting: true,
             moreInProfile: [],
@@ -61,6 +64,7 @@
             today: false,
             rewardsBar: false,
             pathCard: false,
+            recitsCard: true,
             league: false,
             greeting: false,
             moreInProfile: ['path', 'shop', 'album', 'friends', 'team', 'league'],
@@ -78,6 +82,7 @@
             today: true,
             rewardsBar: false,
             pathCard: false,
+            recitsCard: false,
             league: false,
             greeting: false,
             moreInProfile: ['favoris', 'revision', 'resume', 'path', 'shop', 'album', 'friends', 'team', 'league', 'tools'],
@@ -91,6 +96,7 @@
             today: false,
             rewardsBar: true,
             pathCard: true,
+            recitsCard: true,
             league: true,
             greeting: true,
             moreInProfile: [],
