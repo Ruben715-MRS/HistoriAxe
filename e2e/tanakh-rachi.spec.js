@@ -89,14 +89,14 @@ test('plusieurs commentateurs cochés s\'affichent ensemble, chacun avec son ét
 
 test('la pastille d\'un verset donne le nombre d\'exégètes et déplie tous leurs commentaires, cochés ou non', async ({ page }) => {
     const badge = page.locator('.tanakh-comm-badge').first();
-    await expect(badge).toHaveText('💬 4');   // Genèse 1:1 : Rachi, Ibn Ezra, Ramban, Sforno
+    await expect(badge).toHaveText('💬 10');   // Genèse 1:1 : tous sauf Rashbam (onze exégètes, dont Radak pour la Genèse seulement)
     await expect(badge).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('.tanakh-comm')).toHaveCount(0);   // aucune case cochée : rien n'est affiché
     await badge.click();
     await expect(badge).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('.tanakh-comm-sforno').first()).toBeVisible();
     await expect(page.locator('.tanakh-comm-rashi').first()).toBeVisible();
-    await expect(page.locator('.tanakh-comm-tag')).toHaveCount(4);
+    await expect(page.locator('.tanakh-comm-tag')).toHaveCount(10);
     await expect(badge).toBeFocused();
     await badge.click();
     await expect(page.locator('.tanakh-comm')).toHaveCount(0);
@@ -150,4 +150,24 @@ test('choix par paracha : la paracha s\'affiche d\'un trait sur plusieurs chapit
     await page.locator('#tool-tanakh-book').selectOption('isaie');
     await expect(page.locator('#tool-tanakh-mode')).toBeHidden();
     await expect(page.locator('#tool-tanakh-chapter option').first()).toHaveText('Chapitre 1');
+});
+
+test('découpage par aliyah : une aliyah n\'affiche que ses versets, précédent et suivant parcourent les aliyot', async ({ page }) => {
+    await expect(page.locator('#tool-tanakh-aliyah')).toBeHidden();   // pas en mode chapitre
+    await page.locator('#tool-tanakh-mode button').nth(1).click();
+    const chips = page.locator('#tool-tanakh-aliyah button');
+    await expect(chips).toHaveText(['Toute la paracha', '1', '2', '3', '4', '5', '6', '7', 'Maftir']);
+    await expect(page.locator('.tanakh-aliyah-title')).toHaveCount(8);   // un repère par aliyah, et le maftir
+    await chips.nth(1).click();
+    await expect(page.locator('.tanakh-block')).toHaveCount(34);   // Genèse 1:1 à 2:3
+    await chips.nth(8).click();
+    await expect(page.locator('.tanakh-block')).toHaveCount(4);    // maftir : Genèse 6:5-8
+    await page.locator('#tool-tanakh-prev').click();
+    await expect(chips.nth(7)).toHaveAttribute('aria-pressed', 'true');   // la septième
+    await chips.nth(0).click();
+    await expect(page.locator('.tanakh-block')).toHaveCount(146);
+    // Une paracha sans maftir à part (Vézot Ha-Bérakha) n'a que sept aliyot.
+    await page.locator('#tool-tanakh-book').selectOption('deuteronome');
+    await page.locator('#tool-tanakh-chapter').selectOption('10');
+    await expect(chips).toHaveCount(8);
 });

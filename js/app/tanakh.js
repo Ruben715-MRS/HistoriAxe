@@ -9,11 +9,14 @@
 // Choix par paracha (Torah seulement) : deux boutons « Par chapitre / Par paracha » ; en mode paracha, la liste déroulante et les boutons
 // précédent / suivant parcourent les parachiot du livre (data/torah/parashot.json, partagé avec le lecteur de la Torah), et le texte
 // s'affiche d'un trait sur plusieurs chapitres, avec un titre à chaque début de chapitre. Les versets sont désignés par (chapitre, verset).
+// Découpage par aliyah (en mode paracha) : une rangée de boutons « Toute la paracha · 1 à 7 · Maftir » ; une aliyah choisie n'affiche que ses versets
+// (data/torah/aliyot.json, produit par scripts/build_aliyot.js : le premier verset de chaque aliyah, depuis les marqueurs du lecteur de la Torah). Toute la
+// paracha porte un repère à chaque début d'aliyah. Le maftir reprend la fin de la septième : il ne la prolonge pas. Précédent / suivant parcourent les aliyot.
 // Chné Mikra (Torah seulement) : case « Chné Mikra », chaque verset hébreu deux fois puis son Targoum Onkelos en araméen (data/tanakh/onkelos-<livre>.json,
 // produit par scripts/build_onkelos.js, chargé à la première coche). L'hébreu s'affiche alors même en mode « Français » ; la répétition est masquée aux
 // lecteurs d'écran. « Sans voyelles » s'applique aussi à l'araméen.
 // Commentateurs : le panneau repliable « Commentateurs » liste les exégètes du registre TANAKH_COMMENTATORS, une case chacun ;
-// plusieurs peuvent être cochés ensemble, chacun sous le verset. Aujourd'hui : Rachi, Ibn Ezra, Ramban et Sforno (Torah seulement), par ordre chronologique.
+// plusieurs peuvent être cochés ensemble, chacun sous le verset. Aujourd'hui, pour la Torah : Rachi, Rashbam, Ibn Ezra, Radak (Genèse seulement), Ramban, Daat Zekenim, Abarbanel, Sforno, Kli Yakar, Or HaChaim et Netziv, par ordre chronologique.
 // Pour ajouter un exégète : une entrée du registre, ses fichiers data/tanakh/<préfixe><livre>.json (même format que Rachi :
 // chapters[chapitre][verset] = [commentaires] ; scripts/build_commentary.js) et la clé qui le déclare dans index.json (`rashi` pour Rachi).
 // Rachi : data/tanakh/rashi-<livre>.json, produit par scripts/build_rashi.js, chargé à la première coche. La traduction française
@@ -29,9 +32,16 @@ const TANAKH_GROUPS = [['torah', 'tools.tanakh_group_torah'], ['nevi', 'tools.ta
 // `source` : la clé i18n de sa mention de source ; `color` : la couleur de sa bordure.
 const TANAKH_COMMENTATORS = [
     { id: 'rashi', name: 'Rachi', he: 'רש״י', group: ['torah'], hasKey: 'rashi', frKey: 'rashiFr', file: 'rashi-', frFile: 'rashi-fr-', source: 'tools.tanakh_rashi_source', color: '#7c8aa5' },
+    { id: 'rashbam', name: 'Rashbam', he: 'רשב״ם', group: ['torah'], hasKey: 'rashbam', file: 'rashbam-', source: 'tools.tanakh_rashbam_source', color: '#c0504d' },
     { id: 'ibnezra', name: 'Ibn Ezra', he: 'אבן עזרא', group: ['torah'], hasKey: 'ibnezra', file: 'ibnezra-', source: 'tools.tanakh_ibnezra_source', color: '#2f8f83' },
+    { id: 'radak', name: 'Radak', he: 'רד״ק', group: ['torah'], hasKey: 'radak', file: 'radak-', source: 'tools.tanakh_radak_source', color: '#5b8c2a' },
     { id: 'ramban', name: 'Ramban', he: 'רמב״ן', group: ['torah'], hasKey: 'ramban', file: 'ramban-', source: 'tools.tanakh_ramban_source', color: '#b5651d' },
+    { id: 'daatzekenim', name: 'Daat Zekenim', he: 'דעת זקנים', group: ['torah'], hasKey: 'daatzekenim', file: 'daatzekenim-', source: 'tools.tanakh_daatzekenim_source', color: '#a0522d' },
+    { id: 'abarbanel', name: 'Abarbanel', he: 'אברבנאל', group: ['torah'], hasKey: 'abarbanel', file: 'abarbanel-', source: 'tools.tanakh_abarbanel_source', color: '#3d6fb4' },
     { id: 'sforno', name: 'Sforno', he: 'ספורנו', group: ['torah'], hasKey: 'sforno', file: 'sforno-', source: 'tools.tanakh_sforno_source', color: '#8e5aa8' },
+    { id: 'kliyakar', name: 'Kli Yakar', he: 'כלי יקר', group: ['torah'], hasKey: 'kliyakar', file: 'kliyakar-', source: 'tools.tanakh_kliyakar_source', color: '#d08a00' },
+    { id: 'orhachaim', name: 'Or HaChaim', he: 'אור החיים', group: ['torah'], hasKey: 'orhachaim', file: 'orhachaim-', source: 'tools.tanakh_orhachaim_source', color: '#c2527a' },
+    { id: 'netziv', name: 'Netziv', he: 'נצי״ב', group: ['torah'], hasKey: 'netziv', file: 'netziv-', source: 'tools.tanakh_netziv_source', color: '#4a5568' },
 ];
 let tanakhIndex = null;   // data/tanakh/index.json
 const tanakhLoaded = {};  // id -> livre chargé
@@ -39,8 +49,9 @@ const tanakhCommLoaded = {};   // commentateur -> livre -> { he, fr } : commenta
 const tanakhCommPending = {};  // « commentateur/livre » -> promesse en cours, pour ne charger qu'une fois
 const tanakhOnkelosLoaded = {};  // livre -> onkelos-<livre>.json (le Targoum)
 const tanakhCounts = {};   // livre -> counts-<livre>.json : { order, chapters[c][v] = masque } (quels exégètes commentent le verset)
+let tanakhAliyot = null;     // data/torah/aliyot.json : { parashot[k] = [7 débuts [c, v], maftir ou null] } (null tant qu'il n'est pas chargé)
 let tanakhParashot = null;  // data/torah/parashot.json : { books, parashot[] } (null tant qu'il n'est pas chargé)
-let tanakhState = { book: null, chapter: 0, parasha: 0, mode: 'chapter', vowels: 'full', show: 'both', comm: {}, open: {}, chne: false };  // mode : 'chapter' ou 'parasha' ; parasha : rang dans les parachiot du livre ; chne : mode Chné Mikra ; chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés ; open : { 'chapitre:verset': true } dépliés par la pastille
+let tanakhState = { book: null, chapter: 0, parasha: 0, aliyah: 0, mode: 'chapter', vowels: 'full', show: 'both', comm: {}, open: {}, chne: false };  // mode : 'chapter' ou 'parasha' ; parasha : rang dans les parachiot du livre ; aliyah : 0 (toute la paracha), 1 à 7, 8 (maftir) ; chne : mode Chné Mikra ; chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés ; open : { 'chapitre:verset': true } dépliés par la pastille
 // show : 'both' (hébreu et français), 'he' (hébreu seul), 'fr' (français seul)
 
 function toolTanakhInit() {
@@ -64,7 +75,7 @@ function tanakhOpen(id) {
     const msg = toolEl('tool-tanakh-msg');
     const show = (book) => {
         tanakhLoaded[id] = book;
-        tanakhState = { book: id, chapter: 0, parasha: 0, mode: tanakhState.mode, vowels: tanakhState.vowels, show: tanakhState.show, comm: tanakhState.comm, open: {}, chne: tanakhState.chne };
+        tanakhState = { book: id, chapter: 0, parasha: 0, aliyah: 0, mode: tanakhState.mode, vowels: tanakhState.vowels, show: tanakhState.show, comm: tanakhState.comm, open: {}, chne: tanakhState.chne };
         msg.textContent = '';
         tanakhRender();
         tanakhLoadComments(id);
@@ -231,6 +242,7 @@ function tanakhRender() {
     if (!book) return;
     tanakhRenderMode();
     tanakhRenderChapters(book);
+    tanakhRenderAliyah();
     tanakhRenderVowels();
     tanakhRenderShow();
     tanakhRenderCommPanel();
@@ -257,7 +269,7 @@ function tanakhRenderBooks() {
             const opt = document.createElement('option');
             opt.value = entry.id;
             opt.lang = 'fr';
-            opt.textContent = `${entry.fr} / ${entry.he}`;
+            opt.textContent = `${entry.fr} · ${entry.he}`;
             opt.disabled = !entry.available;
             opt.selected = entry.id === tanakhState.book;
             og.appendChild(opt);
@@ -273,6 +285,11 @@ function tanakhLoadParashot() {
     torahReaderLoadParashot()
         .then(data => { tanakhParashot = data; tanakhRender(); })
         .catch(() => { /* pas de choix par paracha : le choix par chapitre reste */ });
+    // Les aliyot arrivent à part : sans elles, la paracha s'affiche entière, sans rangée de boutons.
+    fetch('data/torah/aliyot.json')
+        .then(res => { if (!res.ok) throw new Error('aliyot HTTP ' + res.status); return res.json(); })
+        .then(data => { tanakhAliyot = data; tanakhRender(); })
+        .catch(() => { /* pas de découpage par aliyah */ });
 }
 
 // Le livre ouvert est l'un des cinq de la Torah ? (`ignoreLoaded` : sans exiger que la liste soit chargée.)
@@ -288,25 +305,100 @@ function tanakhMode() {
 // Les parachiot du livre ouvert, dans l'ordre : [{ he, fr, c, v }] (premier verset de chacune ; la suivante lui met fin).
 function tanakhBookParashot() {
     const n = TANAKH_TORAH_IDS.indexOf(tanakhState.book) + 1;
-    return tanakhParashot ? tanakhParashot.parashot.filter(p => p.book === n) : [];
+    return tanakhParashot ? tanakhParashot.parashot.map((p, gi) => Object.assign({ gi }, p)).filter(p => p.book === n) : [];
 }
 
-// Les morceaux de texte à afficher : [{ c, from, to }] (chapitre depuis 0 ; versets de `from` à `to` exclu). Un chapitre en mode chapitre,
-// une paracha entière en mode paracha, de son premier verset à celui qui précède la paracha suivante (ou à la fin du livre).
-function tanakhSegments(book) {
-    if (tanakhMode() !== 'parasha') return [{ c: tanakhState.chapter, from: 0, to: (book.chapters[tanakhState.chapter] || []).length }];
+// Les débuts d'aliyot de la paracha affichée : [7 débuts [c, v] (chapitre, verset depuis 1), maftir ou null], ou null sans le fichier.
+function tanakhAliyahStarts() {
+    const here = tanakhBookParashot()[tanakhState.parasha];
+    return tanakhAliyot && here ? tanakhAliyot.parashot[here.gi] || null : null;
+}
+
+// Les débuts et la fin de ce qu'on affiche, en (chapitre, verset) depuis 1 : une paracha (fin : le début de la suivante, ou null jusqu'à la fin du
+// livre) ou, une aliyah étant choisie, de son début à celui de la suivante. La septième va jusqu'à la fin de la paracha, et le maftir (une reprise
+// de sa fin) aussi.
+function tanakhBounds() {
     const list = tanakhBookParashot();
     const here = list[tanakhState.parasha];
-    if (!here) return [];
+    if (!here) return null;
     const next = list[tanakhState.parasha + 1];
-    const lastC = next ? next.c - 1 : book.chapters.length - 1;
+    const end = next ? [next.c, next.v] : null;
+    const starts = tanakhAliyahStarts();
+    const n = tanakhState.aliyah;
+    if (!n || !starts || !starts[n - 1]) return { start: [here.c, here.v], end };
+    return { start: starts[n - 1], end: n < 7 ? starts[n] : end };
+}
+
+// Les morceaux de texte à afficher : [{ c, from, to }] (chapitre depuis 0 ; versets de `from` à `to` exclu). Un chapitre en mode chapitre, une paracha
+// ou une aliyah en mode paracha, d'un verset de départ à celui qui précède la fin (ou à la fin du livre).
+function tanakhSegments(book) {
+    if (tanakhMode() !== 'parasha') return [{ c: tanakhState.chapter, from: 0, to: (book.chapters[tanakhState.chapter] || []).length }];
+    const bounds = tanakhBounds();
+    if (!bounds) return [];
+    const [sc, sv] = bounds.start;
+    const lastC = bounds.end ? bounds.end[0] - 1 : book.chapters.length - 1;
     const out = [];
-    for (let c = here.c - 1; c <= lastC; c++) {
-        const from = c === here.c - 1 ? here.v - 1 : 0;
-        const to = next && c === next.c - 1 ? next.v - 1 : book.chapters[c].length;
+    for (let c = sc - 1; c <= lastC; c++) {
+        const from = c === sc - 1 ? sv - 1 : 0;
+        const to = bounds.end && c === bounds.end[0] - 1 ? bounds.end[1] - 1 : book.chapters[c].length;
         if (to > from) out.push({ c, from, to });
     }
     return out;
+}
+
+// Les repères d'aliyot de la paracha entière : { 'chapitre:verset' (depuis 0) : [numéros] }, y compris le maftir (8). Vide sans le fichier.
+function tanakhAliyahMarks() {
+    const starts = tanakhAliyahStarts();
+    const marks = {};
+    (starts || []).forEach((st, k) => {
+        if (!st) return;
+        const key = (st[0] - 1) + ':' + (st[1] - 1);
+        (marks[key] = marks[key] || []).push(k + 1);
+    });
+    return marks;
+}
+
+const TANAKH_ALIYAH_HE = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'ששי', 'שביעי', 'מפטיר'];
+
+// Le titre d'un repère d'aliyah, au début de son premier verset.
+function tanakhAliyahTitle(n) {
+    const h = document.createElement('div');
+    h.className = 'tanakh-aliyah-title';
+    h.lang = 'fr';
+    h.dir = 'ltr';
+    h.appendChild(document.createTextNode(n === 8 ? t('tools.tanakh_maftir_from') : t('tools.tanakh_aliyah_n', { n })));
+    const he = document.createElement('span');
+    he.lang = 'he';
+    he.dir = 'rtl';
+    he.textContent = ' · ' + TANAKH_ALIYAH_HE[n - 1];
+    h.appendChild(he);
+    return h;
+}
+
+// Les aliyot qu'on peut choisir : 1 à 7, et 8 (maftir) quand la paracha en a un.
+function tanakhAliyahChoices() {
+    const starts = tanakhAliyahStarts();
+    if (!starts) return [];
+    return [1, 2, 3, 4, 5, 6, 7].concat(starts[7] ? [8] : []);
+}
+
+// La rangée « Toute la paracha · 1 à 7 · Maftir » : visible en mode paracha, une fois le fichier des aliyot chargé.
+function tanakhRenderAliyah() {
+    const box = toolEl('tool-tanakh-aliyah');
+    toolClear(box);
+    const choices = tanakhMode() === 'parasha' ? tanakhAliyahChoices() : [];
+    box.hidden = !choices.length;
+    if (box.hidden) return;
+    [0].concat(choices).forEach(n => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-history-chip';
+        btn.setAttribute('aria-pressed', n === tanakhState.aliyah ? 'true' : 'false');
+        btn.textContent = n === 0 ? t('tools.tanakh_aliyah_all') : n === 8 ? t('tools.tanakh_maftir') : String(n);
+        btn.title = n === 0 ? '' : (n === 8 ? t('tools.tanakh_maftir') : t('tools.tanakh_aliyah_n', { n })) + ' · ' + TANAKH_ALIYAH_HE[n - 1];
+        btn.onclick = () => { tanakhState.aliyah = n; tanakhRender(); };
+        box.appendChild(btn);
+    });
 }
 
 // Une liste déroulante des chapitres ; un livre en parties affiche le nom de la partie devant le numéro.
@@ -324,8 +416,11 @@ function tanakhRenderChapters(book) {
             select.appendChild(opt);
         });
         select.setAttribute('aria-label', t('tools.tanakh_parasha_label'));
-        toolEl('tool-tanakh-prev').disabled = tanakhState.parasha <= 0;
-        toolEl('tool-tanakh-next').disabled = tanakhState.parasha >= list.length - 1;
+        const choices = tanakhAliyahChoices();
+        const first = tanakhState.parasha <= 0 && (!tanakhState.aliyah || tanakhState.aliyah <= 1);
+        const last = tanakhState.parasha >= list.length - 1 && (!tanakhState.aliyah || tanakhState.aliyah >= choices[choices.length - 1]);
+        toolEl('tool-tanakh-prev').disabled = first;
+        toolEl('tool-tanakh-next').disabled = last;
         return;
     }
     select.setAttribute('aria-label', t('tools.torah_chapter_label'));
@@ -374,6 +469,7 @@ function tanakhSetMode(mode) {
         let k = 0;
         list.forEach((p, i) => { if (p.c < tanakhState.chapter + 1 || (p.c === tanakhState.chapter + 1 && p.v <= 1)) k = i; });
         tanakhState.parasha = k;
+        tanakhState.aliyah = 0;
     } else if (list[tanakhState.parasha]) {
         tanakhState.chapter = list[tanakhState.parasha].c - 1;
     }
@@ -433,7 +529,7 @@ function tanakhRenderCommPanel() {
     });
     const active = tanakhCommActive();
     toolEl('tool-tanakh-comm-summary').textContent = active.length
-        ? t('tools.tanakh_comm_title') + ' · ' + active.map(c => c.name).join(', ')
+        ? t('tools.tanakh_comm_title') + ' · ' + (active.length <= 3 ? active.map(c => c.name).join(', ') : active.length)
         : t('tools.tanakh_comm_title');
 }
 
@@ -460,6 +556,7 @@ function tanakhRenderText(book) {
     toolClear(box);
     const chne = tanakhChneOn();
     const targum = chne ? tanakhOnkelosLoaded[tanakhState.book] : null;   // chargé : sinon le mode attend
+    const marks = tanakhMode() === 'parasha' ? tanakhAliyahMarks() : {};   // repères d'aliyot, en mode paracha
     tanakhSegments(book).forEach(({ c, from, to }) => {
         const verses = book.chapters[c] || [];
         const frChapter = book.french ? book.french[c] : null;
@@ -477,6 +574,7 @@ function tanakhRenderText(book) {
             const i = from + k;
             const block = document.createElement('div');
             block.className = 'tanakh-block';
+            (marks[c + ':' + i] || []).forEach(n => block.appendChild(tanakhAliyahTitle(n)));
             const inVerse = tanakhVerseComms(c, i);
             const lead = [];
             if (showHe) {
@@ -597,7 +695,7 @@ function tanakhCommComment(comm, raw, lang) {
 }
 
 function tanakhSelectChapter(value) {
-    if (tanakhMode() === 'parasha') tanakhState.parasha = Number(value);
+    if (tanakhMode() === 'parasha') { tanakhState.parasha = Number(value); tanakhState.aliyah = 0; }
     else tanakhState.chapter = Number(value);
     tanakhRender();
 }
@@ -606,9 +704,18 @@ function tanakhGoChapter(delta) {
     const book = tanakhCurrent();
     if (!book) return;
     if (tanakhMode() === 'parasha') {
-        const next = tanakhState.parasha + delta;
-        if (next < 0 || next >= tanakhBookParashot().length) return;
-        tanakhState.parasha = next;
+        const n = tanakhState.aliyah;
+        const choices = tanakhAliyahChoices();
+        const stepped = n ? choices.indexOf(n) + delta : -1;
+        if (n && stepped >= 0 && stepped < choices.length) {
+            tanakhState.aliyah = choices[stepped];   // une aliyah choisie : précédent / suivant parcourent les aliyot
+        } else {
+            const next = tanakhState.parasha + delta;
+            if (next < 0 || next >= tanakhBookParashot().length) return;
+            tanakhState.parasha = next;
+            // Au bout d'une aliyah, on passe à la première de la paracha suivante, ou à la dernière de la précédente (la septième : le maftir la reprend).
+            tanakhState.aliyah = n ? (delta > 0 ? 1 : 7) : 0;
+        }
     } else {
         const next = tanakhState.chapter + delta;
         if (next < 0 || next >= book.chapters.length) return;
