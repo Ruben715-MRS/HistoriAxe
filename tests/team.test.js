@@ -254,7 +254,7 @@ maybe('profil d\'équipe : description, pays, langue (enseignant seul), liste fe
     assert.equal((await call(h, 'POST', { action: 'profile', code, deviceId: TEACHER })).code, 400, 'rien à modifier');
     assert.equal((await call(h, 'POST', { action: 'profile', code, deviceId: TEACHER, country: 'QQ' })).code, 400);
     const r = await call(h, 'POST', { action: 'profile', code, deviceId: TEACHER, description: 'Nouvelle description', country: 'BE', lang: 'nl' });
-    assert.deepEqual(r.body, { description: 'Nouvelle description', country: 'BE', lang: 'nl', listed: false });
+    assert.deepEqual(r.body, { description: 'Nouvelle description', country: 'BE', lang: 'nl', listed: false, keywords: [] });
     s = (await call(h, 'GET', { code, deviceId: dev(1) })).body;
     assert.equal(s.country, 'BE');
     // Vider un champ est permis.
