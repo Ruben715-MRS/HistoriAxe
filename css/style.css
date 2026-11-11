@@ -1436,6 +1436,30 @@ textarea.form-input {
     text-align: center;
 }
 
+/* Onglet « Défis » : rang, pseudo, points, détail (temps ou bonnes réponses). Pas de colonne niveau : le pseudo prend la place
+   restante au lieu de se loger dans une colonne de 30 px (celle du niveau, dans les autres onglets). */
+#league-list-container .league-challenge-row {
+    grid-template-columns: 28px minmax(0, 1fr) auto auto;
+}
+
+#league-list-container .league-challenge-row .leaderboard-pseudo {
+    color: var(--text-dark);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#league-list-container .league-challenge-row .leaderboard-pseudo em {
+    color: var(--muted-text);
+    font-style: italic;
+    font-weight: 400;
+}
+
+#league-list-container .league-challenge-row .leaderboard-time {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
 /* Qualificatifs (mots-clés d'équipe, qualificatifs personnels) : puces cochables, plafonnées. */
 .qualifier-picker,
 .qualifier-list {
