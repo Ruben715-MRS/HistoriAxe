@@ -1,0 +1,572 @@
+#!/usr/bin/env python3
+"""Carte physique du monde : génère assets/geo/physical.json et assets/geo/relief.webp.
+
+Sources (toutes du DOMAINE PUBLIC — Natural Earth, https://www.naturalearthdata.com) :
+  - vecteurs 10 m : ne_10m_rivers_lake_centerlines, ne_10m_lakes, ne_10m_geography_marine_polys,
+    ne_10m_geography_regions_polys (GeoJSON, dépôt nvkelso/natural-earth-vector) ;
+  - raster : NE2_50M_SR_W (relief ombré naturel, sans aucun nom écrit), TIFF 10800 × 5400.
+
+Usage :
+    python3 scripts/geo/20_build_physical.py --ne-dir <dossier des GeoJSON> --raster <NE2_50M_SR_W.tif>
+        [--out assets/geo] [--no-relief]
+
+Ce qui est choisi, nommé et classé est écrit ICI, à la main (tables RIVERS, SEAS, …) : Natural Earth ne
+fournit pas de noms français pour les fleuves, et sa sélection est bien plus large que ce qu'on veut jouer.
+Ce qui est dessiné à la main : les canaux (CANALS) et les détroits que Natural Earth n'a pas (HAND_STRAITS,
+des disques dont on donne le centre et le rayon — une « zone » honnête plutôt qu'un faux tracé).
+Un élément demandé et introuvable fait échouer le script : on ne livre pas une carte à trous sans le savoir.
+
+Un élément : { id, k (type), s (sous-type affiché), n (nom français), t (niveau 1 = très connu … 3 = difficile),
+               c [lon, lat] (un point DANS l'élément, pour l'étiqueter), b [ouest, sud, est, nord],
+               g (géométrie GeoJSON : LineString/MultiLineString ou Polygon/MultiPolygon),
+               h: 1 si tracé à la main, d: 1 si la définition est discutable }
+"""
+import argparse
+import json
+import math
+import os
+import sys
+
+# ---------------------------------------------------------------------------------------------------
+# LA SÉLECTION : (nom Natural Earth [ou liste de noms à fusionner], nom français, niveau, sous-type, drapeaux)
+# ---------------------------------------------------------------------------------------------------
+RIVERS = [
+    (['Nile', 'El Bahr el Abyad', 'Bahr el Jebel', 'Albert Nile', 'Victoria Nile'], 'Nil', 1, 'fleuve'),
+    (['Amazonas'], 'Amazone', 1, 'fleuve'),
+    (['Chang Jiang', 'Yangtze'], 'Yangzi Jiang (fleuve Bleu)', 1, 'fleuve'),
+    (['Mississippi'], 'Mississippi', 1, 'fleuve'),
+    (['Missouri'], 'Missouri', 2, 'rivière'),
+    (['Congo', 'Lualaba'], 'Congo', 1, 'fleuve'),
+    (['Danube', 'Donau'], 'Danube', 1, 'fleuve'),
+    (['Rhein', 'Rhine'], 'Rhin', 1, 'fleuve'),
+    (['Volga'], 'Volga', 1, 'fleuve'),
+    (['Ganges'], 'Gange', 1, 'fleuve'),
+    (['Indus'], 'Indus', 2, 'fleuve'),
+    (['Mekong', 'Lancang'], 'Mékong', 2, 'fleuve'),
+    (['Huang'], 'Fleuve Jaune (Huang He)', 2, 'fleuve'),
+    (['Niger'], 'Niger', 2, 'fleuve'),
+    (['Zambezi'], 'Zambèze', 2, 'fleuve'),
+    (['Tigris'], 'Tigre', 1, 'fleuve'),
+    (['Euphrates', 'Al Furat', 'Firat'], 'Euphrate', 1, 'fleuve'),
+    (['Jordan'], 'Jourdain', 2, 'fleuve'),
+    (['Rhône'], 'Rhône', 1, 'fleuve'),
+    (['Loire'], 'Loire', 1, 'fleuve'),
+    (['Seine'], 'Seine', 1, 'fleuve'),
+    (['Garonne'], 'Garonne', 2, 'fleuve'),
+    (['Elbe'], 'Elbe', 2, 'fleuve'),
+    (['Oder'], 'Oder', 3, 'fleuve'),
+    (['Vistula'], 'Vistule', 3, 'fleuve'),
+    (['Dnipro'], 'Dniepr', 2, 'fleuve'),
+    (['Don'], 'Don', 3, 'fleuve'),
+    (['Ural'], 'Oural (fleuve)', 3, 'fleuve'),
+    (['Tajo'], 'Tage', 2, 'fleuve'),
+    (['Ebro'], 'Èbre', 3, 'fleuve'),
+    (['Po'], 'Pô', 2, 'fleuve'),
+    (['Ob'], 'Ob', 2, 'fleuve'),
+    (['Yenisey', 'Verkhniy Yenisey', 'Malyy Yenisey', 'Bol’shoy Yenisey'], 'Ienisseï', 2, 'fleuve'),
+    (['Lena'], 'Léna', 2, 'fleuve'),
+    (['Amur', 'Heilong Jiang', 'Argun’'], 'Amour', 2, 'fleuve'),
+    (['Brahmaputra', 'Yarlung', 'Dihang'], 'Brahmapoutre', 2, 'fleuve'),
+    (['Amu  Darya'], 'Amou-Daria', 3, 'fleuve'),
+    (['Syr  Darya'], 'Syr-Daria', 3, 'fleuve'),
+    (['Mackenzie'], 'Mackenzie', 3, 'fleuve'),
+    (['Yukon'], 'Yukon', 3, 'fleuve'),
+    (['St. Lawrence'], 'Saint-Laurent', 2, 'fleuve'),
+    (['Rio Grande'], 'Rio Grande', 3, 'fleuve'),
+    (['Orinoco'], 'Orénoque', 2, 'fleuve'),
+    (['Paraná'], 'Paraná', 2, 'fleuve'),
+    (['Uruguay'], 'Uruguay', 3, 'fleuve'),
+    (['Magdalena'], 'Magdalena', 3, 'fleuve'),
+    (['Murray'], 'Murray', 2, 'fleuve'),
+    (['Orange'], 'Orange', 3, 'fleuve'),
+    (['Limpopo'], 'Limpopo', 3, 'fleuve'),
+]
+
+# Natural Earth « marine polys » : (nom NE ou liste, français, niveau, sous-type, drapeaux)
+OCEANS = [
+    (['North Atlantic Ocean', 'South Atlantic Ocean'], 'océan Atlantique', 1, 'océan'),
+    (['North Pacific Ocean', 'South Pacific Ocean'], 'océan Pacifique', 1, 'océan'),
+    (['INDIAN OCEAN'], 'océan Indien', 1, 'océan'),
+    (['Arctic Ocean'], 'océan Arctique', 1, 'océan'),
+    (['SOUTHERN OCEAN'], 'océan Austral', 2, 'océan'),
+]
+SEAS = [
+    (['Mediterranean Sea'], 'mer Méditerranée', 1, 'mer'),
+    (['Black Sea'], 'mer Noire', 1, 'mer intérieure'),
+    (['Caspian Sea'], 'mer Caspienne', 1, 'mer intérieure', 'd'),
+    (['Red Sea'], 'mer Rouge', 1, 'mer'),
+    (['Baltic Sea'], 'mer Baltique', 1, 'mer intérieure'),
+    (['North Sea'], 'mer du Nord', 1, 'mer'),
+    (['Adriatic Sea'], 'mer Adriatique', 2, 'mer'),
+    (['Aegean Sea'], 'mer Égée', 2, 'mer'),
+    (['Ionian Sea'], 'mer Ionienne', 3, 'mer'),
+    (['Sea of Azov'], "mer d'Azov", 3, 'mer intérieure'),
+    (['Irish Sea'], "mer d'Irlande", 3, 'mer'),
+    (['Norwegian Sea'], 'mer de Norvège', 3, 'mer'),
+    (['Barents Sea'], 'mer de Barents', 3, 'mer'),
+    (['Arabian Sea'], "mer d'Arabie", 2, 'mer'),
+    (['Caribbean Sea'], 'mer des Caraïbes', 1, 'mer'),
+    (['South China Sea'], 'mer de Chine méridionale', 2, 'mer'),
+    (['East China Sea'], 'mer de Chine orientale', 3, 'mer'),
+    (['Sea of Japan'], 'mer du Japon', 2, 'mer'),
+    (['Yellow Sea'], 'mer Jaune', 3, 'mer'),
+    (['Coral Sea'], 'mer de Corail', 3, 'mer'),
+    (['Tasman Sea'], 'mer de Tasman', 3, 'mer'),
+    (['Bering Sea'], 'mer de Béring', 2, 'mer'),
+    (['Sea of Okhotsk'], "mer d'Okhotsk", 3, 'mer'),
+    (['Labrador Sea'], 'mer du Labrador', 3, 'mer'),
+    (['Sargasso Sea'], 'mer des Sargasses', 3, 'mer'),
+    (['Java Sea'], 'mer de Java', 3, 'mer'),
+    (['Philippine Sea'], 'mer des Philippines', 3, 'mer'),
+    (['Kattegat'], 'Cattégat', 3, 'mer'),
+    (['Persian Gulf'], 'golfe Persique', 1, 'golfe'),
+    (['Gulf of Mexico'], 'golfe du Mexique', 1, 'golfe'),
+    (['Gulf of Aden'], "golfe d'Aden", 3, 'golfe'),
+    (['Gulf of Guinea'], 'golfe de Guinée', 2, 'golfe'),
+    (['Bay of Bengal'], 'golfe du Bengale', 1, 'golfe'),
+    (['Gulf of Bothnia'], 'golfe de Botnie', 3, 'golfe'),
+    (['Gulf of Finland'], 'golfe de Finlande', 3, 'golfe'),
+    (['Hudson Bay'], "baie d'Hudson", 2, 'baie'),
+    (['Gulf of Oman'], "golfe d'Oman", 3, 'golfe'),
+    (['Bay of Biscay'], 'golfe de Gascogne', 2, 'golfe'),
+    (['Great Australian Bight'], 'Grande Baie australienne', 3, 'golfe'),
+    (['Golfo de California'], 'golfe de Californie', 3, 'golfe'),
+    (['Gulf of Saint Lawrence'], 'golfe du Saint-Laurent', 3, 'golfe'),
+    (['Gulf of Carpentaria'], 'golfe de Carpentarie', 3, 'golfe'),
+    (['Gulf of Suez'], 'golfe de Suez', 3, 'golfe'),
+    (['Gulf of Aqaba'], "golfe d'Aqaba", 3, 'golfe'),
+    (['Golfe du Lion'], 'golfe du Lion', 2, 'golfe'),
+    (['Gulf of Thailand'], 'golfe de Thaïlande', 3, 'golfe'),
+    (['Gulf of Tonkin'], 'golfe du Tonkin', 3, 'golfe'),
+    (['Baffin Bay'], 'baie de Baffin', 3, 'baie'),
+    (['Gulf of Sidra'], 'golfe de Syrte', 3, 'golfe'),
+]
+STRAITS = [
+    (['Strait of Gibraltar'], 'détroit de Gibraltar', 1, 'détroit'),
+    (['Bosporus'], 'Bosphore', 1, 'détroit'),
+    (['Dardanelles'], 'Dardanelles', 1, 'détroit'),
+    (['Strait of Malacca'], 'détroit de Malacca', 2, 'détroit'),
+    (['English Channel'], 'Manche', 1, 'bras de mer'),
+    (['Estrecho de Magellanes'], 'détroit de Magellan', 2, 'détroit'),
+    (['Mozambique Channel'], 'canal du Mozambique', 2, 'bras de mer'),
+    (['Torres Strait'], 'détroit de Torrès', 3, 'détroit'),
+    (['Bass Strait'], 'détroit de Bass', 3, 'détroit'),
+    (['Cook Strait'], 'détroit de Cook', 3, 'détroit'),
+    (['Taiwan Strait'], 'détroit de Taïwan', 2, 'détroit'),
+    (['Korea Strait'], 'détroit de Corée', 3, 'détroit'),
+    (['Palk Strait'], 'détroit de Palk', 3, 'détroit'),
+    (['Davis Strait'], 'détroit de Davis', 3, 'détroit'),
+    (['Denmark Strait'], 'détroit du Danemark', 3, 'détroit'),
+    (['Hudson Strait'], "détroit d'Hudson", 3, 'détroit'),
+    (['La Pérouse Strait'], 'détroit de La Pérouse', 3, 'détroit'),
+    (['Øresund'], 'Øresund (le Sund)', 2, 'détroit'),
+    (['Straits of Florida'], 'détroit de Floride', 3, 'détroit'),
+    (['Makassar Strait'], 'détroit de Macassar', 3, 'détroit'),
+]
+# Détroits que Natural Earth n'a pas : un disque (centre, rayon en km), dessiné à la main.
+HAND_STRAITS = [
+    ('Bering Strait', 'détroit de Béring', 1, [-168.9, 65.9], 130),
+    ('Strait of Hormuz', "détroit d'Ormuz", 1, [56.45, 26.55], 75),
+    ('Strait of Dover', 'Pas de Calais (détroit du Pas-de-Calais)', 1, [1.5, 50.95], 45),
+    # Natural Earth ne le livre que comme un trait sans surface : disque autour de l'étranglement (Perim).
+    ('Bab el Mandeb', 'Bab-el-Mandeb', 2, [43.35, 12.65], 50),
+    ('Yucatan Channel', 'canal du Yucatán', 3, [-85.9, 21.75], 90),
+    ('Strait of Messina', 'détroit de Messine', 3, [15.62, 38.2], 25),
+    ('Strait of Bonifacio', 'bouches de Bonifacio', 3, [9.2, 41.3], 30),
+    ('Kerch Strait', 'détroit de Kertch', 3, [36.6, 45.3], 30),
+    ('Sunda Strait', 'détroit de la Sonde', 3, [105.9, -5.95], 70),
+    ('Lombok Strait', 'détroit de Lombok', 3, [115.75, -8.75], 50),
+    # Natural Earth n'en livre qu'une poussière de polygones sans surface : disque approximatif.
+    ('Drake Passage', 'passage de Drake', 2, [-64.5, -59.0], 330),
+]
+# Les canaux : tracés à la main (point par point, [lon, lat]), du premier port au second.
+CANALS = [
+    ('Suez Canal', 'canal de Suez', 1, [[32.31, 31.27], [32.30, 30.95], [32.27, 30.59], [32.38, 30.40], [32.40, 30.28], [32.50, 30.10], [32.55, 29.93]]),
+    ('Panama Canal', 'canal de Panama', 1, [[-79.92, 9.36], [-79.89, 9.27], [-79.80, 9.20], [-79.72, 9.12], [-79.61, 9.02], [-79.57, 8.95]]),
+    ('Kiel Canal', 'canal de Kiel', 2, [[9.13, 53.90], [9.35, 54.01], [9.70, 54.28], [10.14, 54.37]]),
+    ('Corinth Canal', 'canal de Corinthe', 3, [[22.98, 37.94], [23.00, 37.91]]),
+    ('Canal du Midi', 'canal du Midi', 3, [[1.44, 43.60], [1.95, 43.32], [2.35, 43.21], [3.21, 43.34], [3.60, 43.40]]),
+]
+LAKES = [  # ne_10m_lakes
+    (['Lake Superior'], 'lac Supérieur', 1, 'lac'),
+    (['Lake Michigan'], 'lac Michigan', 2, 'lac'),
+    (['Lake Huron'], 'lac Huron', 2, 'lac'),
+    (['Lake Erie'], 'lac Érié', 2, 'lac'),
+    (['Lake Ontario'], 'lac Ontario', 2, 'lac'),
+    (['Lake Victoria'], 'lac Victoria', 1, 'lac'),
+    (['Lake Tanganyika'], 'lac Tanganyika', 2, 'lac'),
+    (['Lake Malawi'], 'lac Malawi (lac Nyassa)', 2, 'lac'),
+    (['Lake Baikal'], 'lac Baïkal', 1, 'lac'),
+    (['Lake Ladoga'], 'lac Ladoga', 3, 'lac'),
+    (['Lago Titicaca'], 'lac Titicaca', 1, 'lac'),
+    (['Great Bear Lake'], "Grand lac de l'Ours", 3, 'lac'),
+    (['Great Slave Lake'], 'Grand lac des Esclaves', 3, 'lac'),
+    (['Lake Chad'], 'lac Tchad', 2, 'lac'),
+    (['Lake Balkhash'], 'lac Balkhach', 3, 'lac'),
+    (['South Aral Sea', 'North Aral Sea'], "mer d'Aral", 2, 'mer intérieure', 'd'),
+    (['Dead Sea'], 'mer Morte', 1, 'mer intérieure', 'd'),
+    (['Lake Geneva'], 'lac Léman', 2, 'lac'),
+]
+DESERTS = [  # ne_10m_geography_regions_polys : classe Desert
+    (['SAHARA'], 'Sahara', 1, 'désert'),
+    (['GOBI DESERT'], 'désert de Gobi', 1, 'désert'),
+    (['KALAHARI DESERT'], 'désert du Kalahari', 2, 'désert'),
+    (['RUB’ AL KHALI'], 'Rub al-Khali (Quart vide)', 2, 'désert'),
+    (['NAMIB DESERT'], 'désert du Namib', 2, 'désert'),
+    (['DESIERTO DE ATACAMA'], "désert d'Atacama", 2, 'désert'),
+    (['TAKLIMAKAN DESERT'], 'désert du Taklamakan', 2, 'désert'),
+    (['THAR DESERT'], 'désert du Thar', 3, 'désert'),
+    (['GARAGUM DESERT'], 'désert du Karakoum', 3, 'désert'),
+    (['QIZILQUM DESERT'], 'désert du Kyzylkoum', 3, 'désert'),
+    (['LIBYAN DESERT'], 'désert de Libye', 3, 'désert'),
+    (['NUBIAN DESERT'], 'désert de Nubie', 3, 'désert'),
+    (['SYRIAN DESERT'], 'désert de Syrie', 3, 'désert'),
+    (['GREAT VICTORIA DESERT'], 'Grand désert de Victoria', 3, 'désert'),
+    (['GREAT SANDY DESERT'], 'Grand désert de sable', 3, 'désert'),
+    (['SONORAN DESERT'], 'désert de Sonora', 3, 'désert'),
+    (['CHIHUAHUAN DESERT'], 'désert de Chihuahua', 3, 'désert'),
+    (['Negev Desert'], 'désert du Néguev', 3, 'désert'),
+]
+MOUNTAINS = [  # classe Range/mtn (et un massif classé plateau)
+    (['ALPS'], 'Alpes', 1, 'chaîne de montagnes'),
+    (['PYRENEES'], 'Pyrénées', 1, 'chaîne de montagnes'),
+    (['HIMALAYAS'], 'Himalaya', 1, 'chaîne de montagnes'),
+    (['ANDES'], 'cordillère des Andes', 1, 'chaîne de montagnes'),
+    (['ROCKY MOUNTAINS'], 'montagnes Rocheuses', 1, 'chaîne de montagnes'),
+    (['URAL MOUNTAINS'], 'Oural', 1, 'chaîne de montagnes'),
+    (['CAUCASUS MTS.'], 'Caucase', 1, 'chaîne de montagnes'),
+    (['ATLAS MOUNTAINS'], 'Atlas', 2, 'chaîne de montagnes'),
+    (['APPALACHIAN MTS.'], 'Appalaches', 2, 'chaîne de montagnes'),
+    (['CARPATHIAN MOUNTAINS'], 'Carpates', 2, 'chaîne de montagnes'),
+    (['HINDU KUSH'], 'Hindou Kouch', 2, 'chaîne de montagnes'),
+    (['TIAN SHAN'], 'Tian Shan', 2, 'chaîne de montagnes'),
+    (['DRAKENSBERG'], 'Drakensberg', 2, 'chaîne de montagnes'),
+    (['GREAT DIVIDING RANGE'], 'Cordillère australienne (Grande Cordillère)', 2, 'chaîne de montagnes'),
+    (['APPENNINI'], 'Apennins', 2, 'chaîne de montagnes'),
+    (['KJØLEN MOUNTAINS'], 'Alpes scandinaves (monts Kjølen)', 2, 'chaîne de montagnes'),
+    (['ALTAY MOUNTAINS'], 'Altaï', 3, 'chaîne de montagnes'),
+    (['KARAKORAM RA.'], 'Karakoram', 3, 'chaîne de montagnes'),
+    (['PAMIRS'], 'Pamir', 3, 'chaîne de montagnes'),
+    (['ZAGROS MOUNTAINS'], 'monts Zagros', 3, 'chaîne de montagnes'),
+    (['WESTERN GHATS'], 'Ghâts occidentaux', 3, 'chaîne de montagnes'),
+    (['Taurus Mts.'], 'Taurus', 3, 'chaîne de montagnes'),
+    (['CASCADE RANGE'], 'chaîne des Cascades', 3, 'chaîne de montagnes'),
+    (['KUNLUN MOUNTAINS'], 'Kunlun', 3, 'chaîne de montagnes'),
+    (['AHAGGAR MTS.'], 'Hoggar (Ahaggar)', 3, 'massif'),
+    (['TIBESTI MTS.'], 'Tibesti', 3, 'massif'),
+    (['Balkan Mts.'], 'Balkans (Grand Balkan)', 3, 'chaîne de montagnes'),
+    (['Dinaric Alps'], 'Alpes dinariques', 3, 'chaîne de montagnes'),
+    (['SOUTHERN ALPS'], 'Alpes néo-zélandaises', 3, 'chaîne de montagnes'),
+    (['ALASKA RANGE'], "chaîne d'Alaska", 3, 'chaîne de montagnes'),
+    (['Massif Central'], 'Massif central', 2, 'massif'),
+]
+
+# Précision de la simplification (degrés) et de l'arrondi des coordonnées
+EPS = {'river': 0.012, 'canal': 0, 'sea': 0.04, 'lake': 0.01, 'desert': 0.06, 'mountain': 0.05, 'strait': 0.01}
+MIN_AREA = {'sea': 0.15, 'lake': 0.0, 'desert': 0.3, 'mountain': 0.25, 'strait': 0.0}
+
+
+def slug(text):
+    import re
+    import unicodedata
+    s = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+
+def rdp(points, eps):
+    """Douglas-Peucker itératif (pas de récursion : certaines lignes ont des milliers de points)."""
+    if eps <= 0 or len(points) < 3:
+        return points
+    keep = [False] * len(points)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(points) - 1)]
+    while stack:
+        a, b = stack.pop()
+        (ax, ay), (bx, by) = points[a], points[b]
+        dx, dy = bx - ax, by - ay
+        norm = dx * dx + dy * dy
+        far, far_i = 0.0, -1
+        for i in range(a + 1, b):
+            px, py = points[i]
+            if norm == 0:
+                d = math.hypot(px - ax, py - ay)
+            else:
+                u = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / norm))
+                d = math.hypot(px - (ax + u * dx), py - (ay + u * dy))
+            if d > far:
+                far, far_i = d, i
+        if far > eps:
+            keep[far_i] = True
+            stack.append((a, far_i))
+            stack.append((far_i, b))
+    return [p for p, k in zip(points, keep) if k]
+
+
+def rnd(points):
+    out = []
+    for lon, lat in points:
+        p = [round(lon, 2), round(lat, 2)]
+        if not out or out[-1] != p:
+            out.append(p)
+    return out
+
+
+def ring_area(ring):
+    s = 0.0
+    for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
+        s += x1 * y2 - x2 * y1
+    return abs(s) / 2
+
+
+def simplify_ring(ring, eps):
+    if ring[0] == ring[-1]:
+        ring = ring[:-1]
+    ring = rdp(ring + [ring[0]], eps)[:-1]
+    ring = rnd(ring)
+    if len(ring) < 3:
+        return None
+    return ring + [ring[0]]
+
+
+def polygons_of(geom):
+    if geom['type'] == 'Polygon':
+        return [geom['coordinates']]
+    if geom['type'] == 'MultiPolygon':
+        return geom['coordinates']
+    return []
+
+
+def lines_of(geom):
+    if geom['type'] == 'LineString':
+        return [geom['coordinates']]
+    if geom['type'] == 'MultiLineString':
+        return geom['coordinates']
+    return []
+
+
+def build_polygon_geom(feats, eps, min_area):
+    polys = []
+    for f in feats:
+        for rings in polygons_of(f['geometry']):
+            outer = simplify_ring(rings[0], eps)
+            if outer is None or ring_area(outer) < min_area:
+                continue
+            holes = [h for h in (simplify_ring(r, eps) for r in rings[1:]) if h and ring_area(h) >= max(min_area, 0.05)]
+            polys.append([outer] + holes)
+    if not polys:
+        return None
+    return {'type': 'Polygon', 'coordinates': polys[0]} if len(polys) == 1 else {'type': 'MultiPolygon', 'coordinates': polys}
+
+
+def build_line_geom(feats, eps):
+    lines = []
+    for f in feats:
+        for line in lines_of(f['geometry']):
+            line = rnd(rdp([tuple(p[:2]) for p in line], eps))
+            if len(line) >= 2:
+                lines.append(line)
+    if not lines:
+        return None
+    return {'type': 'LineString', 'coordinates': lines[0]} if len(lines) == 1 else {'type': 'MultiLineString', 'coordinates': lines}
+
+
+def all_points(geom):
+    if geom['type'] == 'LineString':
+        return geom['coordinates']
+    if geom['type'] == 'MultiLineString':
+        return [p for l in geom['coordinates'] for p in l]
+    if geom['type'] == 'Polygon':
+        return [p for r in geom['coordinates'] for p in r]
+    return [p for poly in geom['coordinates'] for r in poly for p in r]
+
+
+def bbox(geom):
+    pts = all_points(geom)
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return [round(min(xs), 2), round(min(ys), 2), round(max(xs), 2), round(max(ys), 2)]
+
+
+def in_ring(ring, x, y):
+    inside = False
+    j = len(ring) - 1
+    for i in range(len(ring)):
+        xi, yi = ring[i]
+        xj, yj = ring[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+            inside = not inside
+        j = i
+    return inside
+
+
+def dist_to_ring(ring, x, y):
+    best = 1e9
+    for (ax, ay), (bx, by) in zip(ring, ring[1:]):
+        dx, dy = bx - ax, by - ay
+        n = dx * dx + dy * dy
+        u = 0 if n == 0 else max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / n))
+        best = min(best, math.hypot(x - (ax + u * dx), y - (ay + u * dy)))
+    return best
+
+
+def anchor(geom):
+    """Un point DANS la forme : le milieu d'une ligne, ou le point d'un polygone le plus loin de ses bords."""
+    if geom['type'] in ('LineString', 'MultiLineString'):
+        lines = [geom['coordinates']] if geom['type'] == 'LineString' else geom['coordinates']
+        longest = max(lines, key=len)
+        return list(longest[len(longest) // 2])
+    polys = [geom['coordinates']] if geom['type'] == 'Polygon' else geom['coordinates']
+    biggest = max(polys, key=lambda p: ring_area(p[0]))
+    outer = biggest[0]
+    xs, ys = [p[0] for p in outer], [p[1] for p in outer]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    best, best_d = None, -1
+    # Une forme fine (un détroit) rate souvent la grille large : on affine jusqu'à trouver un point dedans.
+    for n in (22, 80, 240):
+        for i in range(n + 1):
+            for j in range(n + 1):
+                x, y = x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * j / n
+                if not in_ring(outer, x, y) or any(in_ring(h, x, y) for h in biggest[1:]):
+                    continue
+                d = dist_to_ring(outer, x, y)
+                if d > best_d:
+                    best, best_d = [round(x, 2), round(y, 2)], d
+        if best:
+            break
+    return best or list(outer[0])
+
+
+def disc(center, radius_km, n=40):
+    lon, lat = center
+    ring = []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        dlat = radius_km * math.sin(a) / 111.2
+        dlon = radius_km * math.cos(a) / (111.2 * math.cos(math.radians(lat)))
+        ring.append([round(lon + dlon, 3), round(lat + dlat, 3)])
+    return {'type': 'Polygon', 'coordinates': [ring + [ring[0]]]}
+
+
+def load(ne_dir, name):
+    with open(os.path.join(ne_dir, name + '.geojson'), encoding='utf-8') as fh:
+        return json.load(fh)['features']
+
+
+def by_name(features, key):
+    index = {}
+    for f in features:
+        n = f['properties'].get(key)
+        if n:
+            index.setdefault(n, []).append(f)
+    return index
+
+
+def build_items(ne_dir):
+    items, missing = [], []
+    seen = set()
+
+    def add(entry, kind, ne_names, fr, tier, sub, geom, hand=False, flags=()):
+        if geom is None:
+            missing.append(fr)
+            return
+        iid = kind + '-' + slug(fr.split(' (')[0])
+        if iid in seen:
+            iid += '-2'
+        seen.add(iid)
+        item = {'id': iid, 'k': kind, 's': sub, 'n': fr, 't': tier, 'c': anchor(geom), 'b': bbox(geom), 'g': geom}
+        if hand:
+            item['h'] = 1
+        if 'd' in flags:
+            item['d'] = 1
+        items.append(item)
+
+    rivers = by_name([f for f in load(ne_dir, 'ne_10m_rivers_lake_centerlines') if f['properties'].get('featurecla') == 'River'], 'name')
+    for names, fr, tier, sub in RIVERS:
+        feats = [f for n in names for f in rivers.get(n, [])]
+        add(None, 'river', names, fr, tier, sub, build_line_geom(feats, EPS['river']))
+
+    marine = by_name(load(ne_dir, 'ne_10m_geography_marine_polys'), 'name')
+    for table, kind in ((OCEANS, 'sea'), (SEAS, 'sea'), (STRAITS, 'strait')):
+        for row in table:
+            names, fr, tier, sub = row[:4]
+            feats = [f for n in names for f in marine.get(n, [])]
+            eps = 0.25 if sub == 'océan' else EPS[kind]
+            geom = build_polygon_geom(feats, eps, 0 if sub == 'océan' else MIN_AREA[kind])
+            add(None, kind, names, fr, tier, sub, geom, flags=row[4:])
+    lakes = by_name(load(ne_dir, 'ne_10m_lakes'), 'name')
+    for row in LAKES:
+        names, fr, tier, sub = row[:4]
+        feats = [f for n in names for f in lakes.get(n, [])]
+        add(None, 'lake', names, fr, tier, sub, build_polygon_geom(feats, EPS['lake'], 0), flags=row[4:])
+    regions = by_name(load(ne_dir, 'ne_10m_geography_regions_polys'), 'NAME')
+    for table, kind in ((DESERTS, 'desert'), (MOUNTAINS, 'mountain')):
+        for row in table:
+            names, fr, tier, sub = row[:4]
+            feats = [f for n in names for f in regions.get(n, [])]
+            add(None, kind, names, fr, tier, sub, build_polygon_geom(feats, EPS[kind], MIN_AREA[kind]), flags=row[4:])
+
+    for key, fr, tier, center, radius in HAND_STRAITS:
+        add(None, 'strait', [key], fr, tier, 'bras de mer' if key in ('Yucatan Channel', 'Drake Passage') else 'détroit', disc(center, radius), hand=True)
+    for key, fr, tier, pts in CANALS:
+        add(None, 'canal', [key], fr, tier, 'canal', {'type': 'LineString', 'coordinates': pts}, hand=True)
+
+    # Le nom d'un détroit dit « Pas de Calais (détroit du Pas-de-Calais) » : on garde le nom court à l'écran.
+    for item in items:
+        item['n'] = item['n'].replace('Pas de Calais (détroit du Pas-de-Calais)', 'Pas de Calais')
+    return items, missing
+
+
+def build_relief(raster, out_path, width=4096, lat_s=-60.0, lat_n=80.0, quality=82):
+    """Le relief, re-projeté en Mercator (MapLibre place l'image par ses quatre coins, en Mercator) : sans cela
+    le Groenland et la Sibérie seraient écrasés. Le TIFF fait 10800 × 5400 : on le réduit d'abord."""
+    import numpy as np
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None
+    src = Image.open(raster).convert('RGB')
+    w0 = width
+    src = src.resize((w0, w0 // 2), Image.LANCZOS)
+    a = np.asarray(src, dtype=np.float32)
+    merc = lambda lat: math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
+    y_n, y_s = merc(lat_n), merc(lat_s)
+    height = int(round(width * (y_n - y_s) / (2 * math.pi)))
+    out = np.empty((height, width, 3), dtype=np.float32)
+    for row in range(height):
+        y = y_n - (y_n - y_s) * (row + 0.5) / height
+        lat = math.degrees(2 * math.atan(math.exp(y)) - math.pi / 2)
+        r = (90 - lat) / 180 * a.shape[0] - 0.5
+        r0 = int(max(0, min(a.shape[0] - 2, math.floor(r))))
+        f = min(1.0, max(0.0, r - r0))
+        out[row] = a[r0] * (1 - f) + a[r0 + 1] * f
+    img = Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8))
+    img.save(out_path, 'WEBP', quality=quality, method=6)
+    return width, height
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--ne-dir', required=True)
+    ap.add_argument('--raster')
+    ap.add_argument('--out', default=os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'geo'))
+    ap.add_argument('--no-relief', action='store_true')
+    args = ap.parse_args()
+
+    items, missing = build_items(args.ne_dir)
+    if missing:
+        sys.exit('Introuvable dans Natural Earth : ' + ', '.join(missing))
+    out = os.path.abspath(args.out)
+    os.makedirs(out, exist_ok=True)
+    data = {'source': 'Natural Earth (domaine public) ; canaux et certains détroits tracés à la main', 'items': items}
+    path = os.path.join(out, 'physical.json')
+    with open(path, 'w', encoding='utf-8') as fh:
+        json.dump(data, fh, ensure_ascii=False, separators=(',', ':'))
+    print('physical.json : %d éléments, %.0f Ko' % (len(items), os.path.getsize(path) / 1024))
+    for kind in sorted({i['k'] for i in items}):
+        print('  %-8s %d' % (kind, sum(1 for i in items if i['k'] == kind)))
+    if not args.no_relief:
+        if not args.raster:
+            sys.exit('--raster est requis (ou --no-relief)')
+        w, h = build_relief(args.raster, os.path.join(out, 'relief.webp'))
+        print('relief.webp : %d × %d, %.0f Ko' % (w, h, os.path.getsize(os.path.join(out, 'relief.webp')) / 1024))
+
+
+if __name__ == '__main__':
+    main()

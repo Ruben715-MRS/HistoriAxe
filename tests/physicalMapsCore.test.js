@@ -1,0 +1,129 @@
+// La carte physique (js/physicalMapsCore.js + assets/geo/physical.json) : la géométrie sur de vrais repères, les points, le tirage, et l'intégrité des données.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const P = require('../js/physicalMapsCore.js');
+
+const root = path.join(__dirname, '..');
+const data = JSON.parse(fs.readFileSync(path.join(root, 'assets/geo/physical.json'), 'utf8'));
+const items = data.items;
+const byName = n => { const it = items.find(i => i.n.startsWith(n)); assert.ok(it, n + ' introuvable'); return it; };
+
+test('les données : identifiants uniques, genres connus, niveaux 1 à 3, cadre et ancre cohérents', () => {
+    assert.ok(items.length >= 150);
+    assert.equal(new Set(items.map(i => i.id)).size, items.length);
+    items.forEach(it => {
+        assert.ok(P.kindById(it.k), it.id + ' : genre inconnu');
+        assert.ok([1, 2, 3].includes(it.t), it.id + ' : niveau');
+        assert.ok(it.n && it.s, it.id + ' : nom et sous-type');
+        const [w, s, e, n] = it.b;
+        assert.ok(w <= e && s <= n && w >= -180 && e <= 180 && s >= -90 && n <= 90, it.id + ' : cadre');
+        assert.ok(it.c[0] >= w - 0.01 && it.c[0] <= e + 0.01 && it.c[1] >= s - 0.01 && it.c[1] <= n + 0.01, it.id + ' : ancre dans le cadre');
+        const polygon = it.g.type.endsWith('Polygon');
+        assert.equal(polygon, !['river', 'canal'].includes(it.k), it.id + ' : lignes pour fleuves et canaux, surfaces pour le reste');
+        // Une surface est étiquetée À L'INTÉRIEUR d'elle-même ; une ligne, sur un de ses sommets.
+        if (polygon) assert.ok(P.contains(it.g, it.c[0], it.c[1]), it.id + ' : ancre hors de la forme');
+        else assert.ok(P.distanceTo(it.g, it.c[0], it.c[1]).km < 1, it.id + ' : ancre loin de la ligne');
+    });
+});
+
+test('il y a de quoi jouer dans chaque genre, et les incontournables y sont', () => {
+    const min = { sea: 40, strait: 15, canal: 4, river: 30, lake: 10, desert: 10, mountain: 15 };
+    Object.keys(min).forEach(k => assert.ok(items.filter(i => i.k === k).length >= min[k], k));
+    ['Nil', 'Amazone', 'Danube', 'mer Méditerranée', 'mer Noire', 'mer Caspienne', 'Sahara', 'Himalaya', 'canal de Suez', 'canal de Panama', 'détroit de Gibraltar', 'détroit de Béring', "détroit d'Ormuz", 'Bosphore']
+        .forEach(n => byName(n));
+});
+
+test('les repères tombent où ils doivent : dedans = 0 km, 100 points', () => {
+    const inside = (name, lon, lat) => { const j = P.judge(byName(name), lon, lat); assert.equal(j.km, 0, name); assert.equal(j.points, 100); assert.equal(j.verdict, 'exact'); };
+    inside('Sahara', 15, 23);
+    inside('mer Méditerranée', 18, 35);
+    inside('mer Noire', 34, 43);
+    inside('mer Caspienne', 50.5, 41.5);
+    inside('golfe Persique', 51.5, 27);
+    inside('Himalaya', 85, 28);
+    inside('Alpes', 8, 46.4);
+    inside('lac Baïkal', 108, 53.5);
+    inside('désert de Gobi', 105, 42);
+    inside("détroit d'Ormuz", 56.4, 26.6);
+    inside('océan Indien', 80, -20);
+});
+
+test('un fleuve se touche à la tolérance près ; plus loin, les points baissent', () => {
+    const nil = byName('Nil');
+    const caire = P.judge(nil, 31.25, 30.05);
+    assert.ok(caire.km < 30, 'Le Caire est sur le Nil : ' + caire.km);
+    assert.equal(caire.verdict, 'exact');
+    assert.equal(caire.points, 100);
+    const alger = P.judge(nil, 3.06, 36.75);   // Alger : loin du Nil
+    assert.ok(alger.km > 1500 && alger.points < 5 && alger.verdict === 'far');
+    const mississippi = P.judge(byName('Mississippi'), -90.1, 29.95);   // La Nouvelle-Orléans
+    assert.equal(mississippi.verdict, 'exact');
+});
+
+test('le canal de Suez : Ismailia est dessus, Alexandrie à quelque 200 km', () => {
+    const suez = byName('canal de Suez');
+    assert.equal(P.judge(suez, 32.27, 30.59).verdict, 'exact');
+    const alex = P.judge(suez, 29.92, 31.2);
+    assert.ok(alex.km > 150 && alex.km < 300, 'Alexandrie : ' + alex.km);
+    assert.ok(alex.points < P.CLOSE_POINTS && alex.points > 10, 'points ' + alex.points);
+});
+
+test('hors de la forme : la distance est au bord le plus proche, le point proche est sur la forme', () => {
+    const sahara = byName('Sahara');
+    const j = P.judge(sahara, 15, 50);   // l'Allemagne
+    assert.ok(j.km > 1500 && j.km < 3000, 'km ' + j.km);
+    assert.ok(P.distanceTo(sahara.g, j.nearest[0], j.nearest[1]).km < 5, 'le point proche est sur le bord');
+    // Les points ne montent jamais quand on s'éloigne.
+    const near = P.judge(sahara, 15, 38).points, far = P.judge(sahara, 15, 50).points;
+    assert.ok(near > far);
+});
+
+test('un trou n\'est pas dedans', () => {
+    const donut = { type: 'Polygon', coordinates: [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]], [[4, 4], [6, 4], [6, 6], [4, 6], [4, 4]]] };
+    assert.equal(P.contains(donut, 1, 1), true);
+    assert.equal(P.contains(donut, 5, 5), false);
+    assert.ok(Math.abs(P.distanceTo(donut, 5, 5).km - 1 * 111.195) < 2, 'à 1° du bord du trou');
+});
+
+test('l\'océan a son barème, plus large ; la tolérance des fleuves et canaux est celle du genre', () => {
+    assert.equal(P.scaleKm({ k: 'sea', s: 'océan' }), P.OCEAN_SCALE_KM);
+    assert.ok(P.scaleKm({ k: 'sea', s: 'mer' }) < P.OCEAN_SCALE_KM);
+    assert.equal(P.toleranceKm({ k: 'river' }), 30);
+    assert.equal(P.toleranceKm({ k: 'desert' }), 0);
+});
+
+test('formatKm', () => {
+    assert.equal(P.formatKm(0.2), 'moins de 1 km');
+    assert.equal(P.formatKm(42.4), '42 km');
+    assert.equal(P.formatKm(1234), '1 230 km');
+});
+
+test('le tirage : des éléments distincts, du genre demandé, reproductible, plus de faciles que de difficiles', () => {
+    const rivers = P.pool(items, ['river']);
+    assert.ok(rivers.length > 30 && rivers.every(i => i.k === 'river'));
+    assert.equal(P.pool(items, []).length, items.length);
+    const seed = () => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+    const a = P.draw(rivers, 10, seed()), b = P.draw(rivers, 10, seed());
+    assert.deepEqual(a.map(i => i.id), b.map(i => i.id));
+    assert.equal(new Set(a.map(i => i.id)).size, 10);
+    assert.equal(P.draw(rivers.slice(0, 3), 10, seed()).length, 3, 'pas plus que le vivier');
+    const r = seed(); let easy = 0, hard = 0;
+    for (let i = 0; i < 300; i++) P.draw(items, 1, r).forEach(it => { if (it.t === 1) easy++; if (it.t === 3) hard++; });
+    assert.ok(easy > 0 && hard > 0);
+    const share = k => items.filter(i => i.t === k).length / items.length;
+    assert.ok(easy / 300 > share(1) * 1.2, 'les très connus sont favorisés');
+});
+
+test('au toucher : une ligne passe avant une surface, la plus petite surface avant la plus grande', () => {
+    const order = P.hitOrder([byName('Sahara'), byName('désert de Libye'), byName('Nil')]).map(i => i.n);
+    assert.equal(order[0], 'Nil');
+    assert.ok(order.indexOf('désert de Libye') < order.indexOf('Sahara'));
+});
+
+test('le fichier de relief existe, en WebP', () => {
+    const buf = fs.readFileSync(path.join(root, 'assets/geo/relief.webp'));
+    assert.equal(buf.slice(0, 4).toString(), 'RIFF');
+    assert.equal(buf.slice(8, 12).toString(), 'WEBP');
+});

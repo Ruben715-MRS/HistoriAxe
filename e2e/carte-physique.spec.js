@@ -1,0 +1,84 @@
+// La carte physique du monde (js/app/physical-maps.js, js/physicalMapsCore.js) : le relief se charge pour de bon (MapLibre, WebGL, image locale),
+// on explore par la liste ou au toucher, on joue (« où est… ? »), et la case « Frontières » ajoute les contours des pays.
+// Les placements du jeu passent par physPlaceGuess(lon, lat), comme geoSetGuess dans carte.spec.js.
+
+const { test, expect, visibleScreen } = require('./fixtures');
+
+async function ouvrir(page) {
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Carte physique du monde' }).click();
+    await expect(page.locator('#screen-tool-physical')).toBeVisible();
+    await page.waitForFunction(() => physMap && physMapReady, null, { timeout: 30_000 });
+}
+
+test('l\'écran s\'ouvre depuis l\'Atelier, sans texte non traduit, avec toutes les catégories', async ({ page }) => {
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Carte physique du monde' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-physical');
+    await page.waitForFunction(() => physMap && physMapReady, null, { timeout: 30_000 });
+    expect(await page.locator('#screen-tool-physical').innerText()).not.toContain('tools.');
+    await expect(page.locator('#tool-physical-kinds .tool-history-chip')).toHaveCount(7);
+    expect(await page.locator('#tool-physical-select option').count()).toBeGreaterThan(150);
+});
+
+test('explorer : choisir un élément dans la liste le nomme, le met en surbrillance et cadre la carte', async ({ page }) => {
+    await ouvrir(page);
+    await page.selectOption('#tool-physical-select', 'river-nil');
+    await expect(page.locator('#tool-physical-fiche')).toContainText('Nil');
+    await expect(page.locator('#tool-physical-fiche')).toContainText('Fleuve');
+    expect(await page.evaluate(() => physMap.getFilter('sel-line'))).toEqual(['==', ['get', 'id'], 'river-nil']);
+    // Décocher « Fleuves » retire les fleuves de la liste et efface la sélection.
+    await page.locator('#tool-physical-kinds .tool-history-chip', { hasText: 'Fleuves' }).click();
+    expect(await page.locator('#tool-physical-select option[value="river-nil"]').count()).toBe(0);
+    await expect(page.locator('#tool-physical-fiche')).toContainText('Touchez');
+});
+
+test('explorer : toucher le Nil sur la carte le sélectionne', async ({ page }) => {
+    await ouvrir(page);
+    await page.locator('#tool-physical-map').scrollIntoViewIfNeeded();
+    await page.evaluate(() => physMap.jumpTo({ center: [31.3, 27], zoom: 4 }));
+    await page.waitForFunction(() => physMap.loaded());
+    const pt = await page.evaluate(() => { const p = physMap.project([31.5, 26.2]); const r = physMap.getContainer().getBoundingClientRect(); return { x: r.left + p.x, y: r.top + p.y }; });
+    await page.mouse.click(pt.x, pt.y);
+    await expect(page.locator('#tool-physical-fiche')).toContainText('Nil');
+});
+
+test('les frontières : une case, une couche de traits, retirée quand on la décoche', async ({ page }) => {
+    await ouvrir(page);
+    expect(await page.evaluate(() => !!physMap.getLayer('borders'))).toBe(false);
+    await page.locator('#tool-physical-borders').check();
+    await page.waitForFunction(() => physMap.getLayer('borders') && physMap.getLayoutProperty('borders', 'visibility') === 'visible');
+    expect(await page.evaluate(() => physMap.getLayer('borders').type)).toBe('line');
+    await page.locator('#tool-physical-borders').uncheck();
+    await page.waitForFunction(() => physMap.getLayoutProperty('borders', 'visibility') === 'none');
+});
+
+test('le jeu : dix manches, la distance à la forme donne les points, rien n\'est affiché sur la carte avant la réponse', async ({ page }) => {
+    await ouvrir(page);
+    await page.locator('#tool-physical-mode-play').click();
+    await expect(page.locator('#tool-physical-prompt')).toContainText('Où se trouve');
+    await expect(page.locator('#tool-physical-validate')).toBeDisabled();
+    expect(await page.evaluate(() => physGame.rounds.length)).toBe(10);
+    // Aucun tracé visible : ce serait la réponse.
+    expect(await page.evaluate(() => physMap.getFilter('phys-line'))).toEqual(['all', ['==', ['geometry-type'], 'LineString'], ['==', ['get', 'id'], '']]);
+
+    for (let i = 0; i < 10; i++) {
+        const [lon, lat] = await page.evaluate(() => { const it = physRound(); return it.c; });
+        // Manche paire : en plein dans la réponse ; impaire : à l'autre bout du monde.
+        const tir = i % 2 === 0 ? [lon, lat] : [lon + 150 > 180 ? lon - 150 : lon + 150, -lat];
+        await page.evaluate(([x, y]) => physPlaceGuess(x, y), tir);
+        await expect(page.locator('#tool-physical-validate')).toBeEnabled();
+        await page.locator('#tool-physical-validate').click();
+        await expect(page.locator('.phys-result')).toBeVisible();
+        const points = await page.evaluate(() => physGame.results[physGame.results.length - 1].points);
+        if (i % 2 === 0) expect(points).toBe(100); else expect(points).toBeLessThan(30);
+        await page.locator('#tool-physical-next').click();
+    }
+    await expect(page.locator('#tool-physical-prompt')).toContainText('Partie terminée');
+    await expect(page.locator('#tool-physical-again')).toBeVisible();
+    await page.locator('#tool-physical-again').click();
+    await expect(page.locator('#tool-physical-prompt')).toContainText('Où se trouve');
+    // Revenir à « Explorer » rend la carte à la liste et efface la partie.
+    await page.locator('#tool-physical-mode-explore').click();
+    await expect(page.locator('#tool-physical-explore')).toBeVisible();
+});
