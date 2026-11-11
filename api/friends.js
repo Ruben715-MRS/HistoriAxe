@@ -19,7 +19,7 @@
 // réponse (404) : on ne peut pas deviner qui existe ni qui nous a bloqués.
 
 const { ensureSchema, query } = require('./_lib/db');
-const { isValidDeviceId } = require('./_lib/players');
+const { isValidDeviceId, applyPlayerLevelById } = require('./_lib/players');
 const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
 const F = require('./_lib/friends');
 const Profile = require('../js/teamProfile.js');
@@ -69,8 +69,8 @@ function readId(body) {
 
 async function overview(me, body) {
     const level = body.level === undefined ? null : Profile.sanitizeLevel(body.level);
-    // Le niveau ne baisse jamais (voir setPlayerLevel dans api/_lib/players.js).
-    if (level) await query('update players set level = greatest(level, $2) where id = $1', [me.id, level]);
+    // Niveau déclaré : encadré par le serveur (voir api/_lib/players.js).
+    if (level) await applyPlayerLevelById(me.id, level);
     const code = await ensureFriendCode(me);
     const rows = (await query(
         `select f.id, f.requester_id, f.addressee_id, f.status, p.pseudo, p.level

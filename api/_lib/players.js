@@ -9,6 +9,7 @@
 
 const crypto = require('crypto');
 const { query } = require('./db');
+const { acceptableLevel, LEVEL_DAILY_CAP_FROM } = require('./levelRules');
 
 function sanitizePseudo(raw) {
     if (typeof raw !== 'string') return null;
@@ -49,10 +50,30 @@ async function setPlayerCountry(deviceId, country) {
     await query('update players set country = $2 where device_id = $1', [deviceId, country]);
 }
 
-// Niveau affiché (rond à côté du nom dans la ligue et les classements). Validé par l'appelant.
-// Le niveau ne baisse jamais : un appareil avec des données locales plus anciennes ne peut pas le faire reculer.
-async function setPlayerLevel(deviceId, level) {
-    await query('update players set level = greatest(level, $2) where device_id = $1', [deviceId, level]);
+// Niveau affiché (rond à côté du nom dans la ligue, les amis et les classements) : déclaré par l'appareil, donc
+// encadré par le serveur. Règles :
+//  - il ne baisse jamais (un appareil aux données locales plus anciennes ne peut pas faire reculer le joueur) ;
+//  - jusqu'au niveau 10 : pas de limite de progression ;
+//  - à partir du niveau 10 : un seul niveau gagné par période de 24 heures.
+// Un niveau déclaré trop haut n'est pas refusé : il est ramené à la valeur autorisée, et le client le renverra.
+// Applique le niveau déclaré à un joueur (par son identifiant) ; renvoie le niveau retenu.
+async function applyPlayerLevelById(playerId, declared, now = Date.now()) {
+    const { rows } = await query('select level, level_updated_at from players where id = $1', [playerId]);
+    if (!rows[0]) return null;
+    const accepted = acceptableLevel(rows[0].level, declared, rows[0].level_updated_at, now);
+    if (accepted > rows[0].level) {
+        await query('update players set level = $2, level_updated_at = now() where id = $1', [playerId, accepted]);
+    }
+    return accepted;
 }
 
-module.exports = { upsertPlayer, findPlayerByDeviceId, setPlayerCountry, setPlayerLevel, sanitizePseudo, isValidDeviceId };
+async function setPlayerLevel(deviceId, declared, now = Date.now()) {
+    const { rows } = await query('select id from players where device_id = $1', [deviceId]);
+    if (!rows[0]) return null;
+    return applyPlayerLevelById(rows[0].id, declared, now);
+}
+
+module.exports = {
+    upsertPlayer, findPlayerByDeviceId, setPlayerCountry, setPlayerLevel, applyPlayerLevelById, acceptableLevel,
+    sanitizePseudo, isValidDeviceId, LEVEL_DAILY_CAP_FROM,
+};
