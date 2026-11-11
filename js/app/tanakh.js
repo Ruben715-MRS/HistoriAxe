@@ -366,11 +366,14 @@ function tanakhAliyahTitle(n) {
     h.className = 'tanakh-aliyah-title';
     h.lang = 'fr';
     h.dir = 'ltr';
-    h.appendChild(document.createTextNode(n === 8 ? t('tools.tanakh_maftir_from') : t('tools.tanakh_aliyah_n', { n })));
+    // Le français à gauche, l'hébreu à droite : deux éléments séparés (flex), pour que le sens de lecture de l'un ne déplace pas l'autre.
+    const fr = document.createElement('span');
+    fr.textContent = n === 8 ? t('tools.tanakh_maftir_from') : t('tools.tanakh_aliyah_n', { n });
+    h.appendChild(fr);
     const he = document.createElement('span');
     he.lang = 'he';
     he.dir = 'rtl';
-    he.textContent = ' · ' + TANAKH_ALIYAH_HE[n - 1];
+    he.textContent = TANAKH_ALIYAH_HE[n - 1];
     h.appendChild(he);
     return h;
 }
