@@ -4,16 +4,16 @@
 // Les règles sont dans js/dictionnaireGameCore.js (pur, testé) ; le contenu dans assets/dictionnaire/termes.json, chargé par js/app/dictionnaire.js
 // (`dictionaryLoad`, `dictData`). Ici : l'écran, les boutons de réponse et l'explication après chaque réponse. Le jeu se lance depuis la salle de
 // jeux (`screen-arcade`) ou depuis le dictionnaire (`screen-tool-dictionary`) et rend la main à l'écran d'où il vient.
-// PROTOTYPE : le meilleur score reste sur l'appareil (clé propre, hors des records de l'arcade) et la partie ne nourrit pas encore les points
-// faibles. Tout ce qui vient des données passe par textContent, jamais par du HTML. Contenu en français seulement ; **à relire par un enseignant**.
-
-const DICTGAME_PREFS_KEY = 'historiaxe_dictgame_prefs_v1';
-const DICTGAME_BEST_KEY = 'historiaxe_dictgame_best_v1';
+// La mémoire : chaque réponse est enregistrée aussitôt (js/storage.js, `dictgameRecord`, clé synchronisée avec le compte) dans les boîtes de
+// révision espacée ; à l'ouverture, un bilan (« 12 termes sur 805 maîtrisés », ce qui est à réviser, les points faibles) et un bouton « Réviser mes
+// points faibles » qui met en tête les termes déjà ratés. Le meilleur score reste sur l'appareil (clé propre, hors des records de l'arcade).
+// Tout ce qui vient des données passe par textContent, jamais par du HTML. Contenu en français seulement ; **à relire par un enseignant**.
 
 let dictgame = null;
 let dictgameReturn = 'screen-arcade';
 let dictgameMode = 'mix';
 let dictgameDomaine = 'all';
+let dictgameMasteredBefore = 0;
 
 function openDictionaryGame(fromScreen) {
     dictgameReturn = fromScreen || 'screen-arcade';
@@ -25,7 +25,7 @@ function openDictionaryGame(fromScreen) {
         if (document.getElementById('screen-dictgame').classList.contains('hidden')) return;
         document.getElementById('dictgame-loading').classList.toggle('hidden', ok);
         document.getElementById('dictgame-start').disabled = !ok;
-        if (ok) dictgameFillDomains();
+        if (ok) { dictgameFillDomains(); dictgameRenderSummary(); }
         if (!ok) document.getElementById('dictgame-loading').textContent = t('dictgame.load_error');
     });
 }
@@ -53,7 +53,7 @@ function dictgameBestLoad() {
 }
 
 // Compte pour la série quotidienne, comme toute fin de partie de la salle de jeux ; renvoie le meilleur score.
-function dictgameRecord(score) {
+function dictgameRecordBest(score) {
     if (typeof streakOnGameFinished === 'function') streakOnGameFinished();
     const best = Math.max(dictgameBestLoad(), score);
     try { localStorage.setItem(DICTGAME_BEST_KEY, String(best)); } catch (e) { /* stockage indisponible */ }
@@ -70,6 +70,32 @@ function dictgameSetMode(mode) {
 function dictgameSetDomaine(value) {
     dictgameDomaine = value;
     dictgameSavePrefs();
+    dictgameRenderSummary();
+}
+
+// Le bilan du domaine choisi : combien de termes maîtrisés, à réviser aujourd'hui, et les points faibles (avec le bouton qui les travaille).
+function dictgameSummary() {
+    return DictionnaireGameCore.summary(dictData, dictgameLoadProgress(), dictgameDomaine, Date.now(), 5);
+}
+
+function dictgameLoadProgress() {
+    return typeof dictgameLoad === 'function' ? dictgameLoad() : { v: 1, cards: {} };
+}
+
+function dictgameRenderSummary() {
+    if (!dictData) return;
+    const s = dictgameSummary();
+    document.getElementById('dictgame-progress-text').textContent = t(s.mastered < 2 ? 'dictgame.progress_one' : 'dictgame.progress', { mastered: s.mastered, total: s.total });
+    const bar = document.getElementById('dictgame-bar');
+    bar.setAttribute('aria-valuemax', String(s.total));
+    bar.setAttribute('aria-valuenow', String(s.mastered));
+    document.getElementById('dictgame-bar-fill').style.width = (s.total ? Math.round(100 * s.mastered / s.total) : 0) + '%';
+    document.getElementById('dictgame-today').textContent = t(s.due > 0 ? 'dictgame.today' : (s.unseen > 0 ? 'dictgame.today_none' : 'dictgame.today_done'), { due: s.due });
+    const weak = document.getElementById('dictgame-weak');
+    weak.classList.toggle('hidden', s.weak === 0);
+    if (s.weak > 0) {
+        document.getElementById('dictgame-weak-text').textContent = t(s.weak < 2 ? 'dictgame.weak_one' : 'dictgame.weak', { n: s.weak }) + ' ' + s.weakTerms.map(w => w.nom).join(' · ') + (s.weak > s.weakTerms.length ? '…' : '');
+    }
 }
 
 // Le choix du domaine, rempli quand le dictionnaire est chargé (le même que celui de la liste).
@@ -92,6 +118,7 @@ function dictgameFillDomains() {
 
 function dictgameSetup() {
     dictgame = null;
+    dictgameRenderSummary();
     document.getElementById('dictgame-status').textContent = '';
     document.getElementById('dictgame-play').classList.add('hidden');
     document.getElementById('dictgame-over').classList.add('hidden');
@@ -113,9 +140,11 @@ function dictgameSetup() {
     document.getElementById('dictgame-best').textContent = best > 0 ? t('arcade.best', { score: best }) : t('arcade.no_best');
 }
 
-function dictgameStart() {
+// Une partie : les termes à réviser aujourd'hui, des termes nouveaux, puis des termes à renforcer. `focus` vaut « weak » pour le bouton des points faibles.
+function dictgameStart(focus) {
     if (!dictData) return;
-    dictgame = DictionnaireGameCore.createGame({ data: dictData, mode: dictgameMode, domaine: dictgameDomaine });
+    dictgameMasteredBefore = dictgameSummary().mastered;
+    dictgame = DictionnaireGameCore.createGame({ data: dictData, mode: dictgameMode, domaine: dictgameDomaine, progress: dictgameLoadProgress(), focus: focus === 'weak' ? 'weak' : null });
     if (!dictgame.questions.length) {
         dictgame = null;
         document.getElementById('dictgame-status').textContent = t('dictgame.empty');
@@ -191,6 +220,8 @@ function dictgameAnswer(choice) {
     const right = g.resolved === 'right';
     arcadeSound(right ? 'good' : 'bad');
     dictgameStatus();
+    // Enregistrée aussitôt : une partie quittée en route n'est pas perdue.
+    DictionnaireGameCore.outcomes(q, choice).forEach(o => dictgameRecord(o.id, o.right));
     // La bonne réponse en vert, la réponse choisie à tort en rouge.
     document.querySelectorAll('#dictgame-options .lexgame-option').forEach(btn => {
         const i = Number(btn.dataset.choice);
@@ -218,10 +249,18 @@ function dictgameContinue() {
 
 function dictgameFinish() {
     const g = dictgame;
-    const best = dictgameRecord(g.score);
+    const best = dictgameRecordBest(g.score);
     document.getElementById('dictgame-play').classList.add('hidden');
     document.getElementById('dictgame-status').textContent = '';
     document.getElementById('dictgame-over-text').textContent =
         t('dictgame.found', { found: g.found, total: g.questions.length, score: g.score }) + ' ' + t('arcade.best', { score: best });
+    // Le bilan de la mémoire : ce que la partie a fait avancer.
+    const s = dictgameSummary();
+    const gain = Math.max(0, s.mastered - dictgameMasteredBefore);
+    document.getElementById('dictgame-over-progress').textContent = t(s.mastered < 2 ? 'dictgame.progress_one' : 'dictgame.progress', { mastered: s.mastered, total: s.total })
+        + (gain > 0 ? ' ' + t('dictgame.gain', { n: gain }) : '')
+        + (s.weak > 0 ? ' ' + t(s.weak < 2 ? 'dictgame.weak_left_one' : 'dictgame.weak_left', { n: s.weak }) : '');
     document.getElementById('dictgame-over').classList.remove('hidden');
+    // La progression part vers le compte (comme après chaque partie).
+    if (typeof syncPushProgress === 'function') syncPushProgress();
 }

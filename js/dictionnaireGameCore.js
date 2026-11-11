@@ -10,15 +10,17 @@
 //                 d'abord les autres termes de sa fiche (ceux qu'on confond avec lui), complétés au besoin par des termes du même domaine.
 //  - « intrus » : quatre termes, dont trois sont les termes proches d'une même fiche ; le quatrième vient d'une autre fiche du même
 //                 domaine. On trouve l'intrus.
+// La mémoire : chaque réponse alimente une répétition espacée par terme (`outcomes`, `recordResult`) ; une partie reprend d'abord les termes à
+// réviser aujourd'hui, puis des termes nouveaux ; « points faibles » (`focus: 'weak'`) met en tête les termes déjà ratés. Voir `summary` pour le bilan.
 // Après chaque réponse, `feedback` donne ce qui explique la bonne réponse : le titre de la fiche, son critère décisif et son piège.
 //
 // Les questions à réponse certaine : deux propositions qui portent le même nom (hors parenthèse) ne sont jamais proposées ensemble, et
 // un terme dont la définition, une fois le terme caché, ne dit presque plus rien n'est jamais interrogé.
 
 (function (root, factory) {
-    if (typeof module === 'object' && module.exports) module.exports = factory();
-    else root.DictionnaireGameCore = factory();
-}(typeof self !== 'undefined' ? self : this, function () {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./srs.js'));
+    else root.DictionnaireGameCore = factory(root.SRS);
+}(typeof self !== 'undefined' ? self : this, function (SRS) {
     'use strict';
 
     var ROUNDS = 10;           // questions par partie
@@ -30,6 +32,10 @@
     var SNIPPET_MIN = 90;      // on ajoute des phrases jusqu'à cette longueur…
     var SNIPPET_MAX = 240;     // …sans dépasser celle-ci (sinon on coupe)
     var MIN_CLUES = 30;        // lettres de définition qui doivent rester une fois le terme caché
+    var MASTERED_BOX = 4;      // boîte à partir de laquelle un terme est « maîtrisé » (intervalle de 14 jours atteint)
+    var WEAK_BOX = 2;          // un terme déjà raté reste un « point faible » tant qu'il n'a pas dépassé cette boîte
+    var NEW_PER_SESSION = 5;   // termes nouveaux au plus par partie…
+    var MIN_NEW = 2;           // …et au moins deux tant qu'il en reste
 
     // --- Les noms ------------------------------------------------------------------------------------------------------------
     // Une lettre sans accent, en minuscule ; l'apostrophe typographique devient droite. Renvoie la chaîne repliée et, pour chaque lettre
@@ -138,7 +144,17 @@
 
     // --- Les données ---------------------------------------------------------------------------------------------------------
     // Les termes jouables (une définition exploitable) et les index utiles, calculés une fois par jeu de données.
+    var PREPARED = typeof WeakMap === 'function' ? new WeakMap() : null;
+
     function prepare(data) {
+        var cached = PREPARED && data && typeof data === 'object' ? PREPARED.get(data) : null;
+        if (cached) return cached;
+        var ctx = prepareNow(data);
+        if (PREPARED && data && typeof data === 'object') PREPARED.set(data, ctx);
+        return ctx;
+    }
+
+    function prepareNow(data) {
         var snippets = {};
         var termes = (data.termes || []).filter(function (t) {
             var s = snippet(t);
@@ -168,6 +184,108 @@
             seen[k] = true;
             return true;
         });
+    }
+
+    // --- La progression (les points faibles) -----------------------------------------------------------------------------------
+    // { v: 1, cards: { <identifiant de terme>: { box, lastReviewed, failCount, successCount } } } : la répétition espacée de js/srs.js (un terme raté
+    // revient le lendemain ; réussi à l'échéance, il revient 3, 7, 14, puis 30 jours plus tard). Tout ce qui est abîmé est écarté.
+    function normalizeProgress(raw) {
+        var out = { v: 1, cards: {} };
+        var cards = raw && typeof raw === 'object' && raw.cards && typeof raw.cards === 'object' ? raw.cards : {};
+        Object.keys(cards).forEach(function (id) {
+            var e = cards[id];
+            if (!/^\d+-\d+$/.test(id) || !e || typeof e !== 'object') return;
+            out.cards[id] = {
+                box: Math.min(SRS.MAX_BOX, Math.max(1, Math.round(e.box) || 1)),
+                lastReviewed: e.lastReviewed > 0 ? e.lastReviewed : 0,
+                failCount: e.failCount > 0 ? Math.floor(e.failCount) : 0,
+                successCount: e.successCount > 0 ? Math.floor(e.successCount) : 0
+            };
+        });
+        return out;
+    }
+
+    function isMastered(entry) { return !!entry && entry.box >= MASTERED_BOX; }
+
+    // Un point faible : un terme déjà raté, qui n'a pas encore été retrouvé deux fois à des dates espacées.
+    function isWeak(entry) { return !!entry && entry.failCount > 0 && entry.box <= WEAK_BOX; }
+
+    // Une réponse sur un terme : la progression suivante (rien n'est écrit : voir `dictgameRecord` dans js/storage.js pour la version stockée).
+    function recordResult(progress, id, right, now) {
+        var next = normalizeProgress(progress);
+        next.cards[id] = SRS.applyResult(next.cards[id], !!right, now);
+        return next;
+    }
+
+    // Ce qu'une réponse apprend sur les termes : [{ id, right }].
+    //  - « def »    : le terme interrogé, juste ou faux.
+    //  - « intrus » : bonne réponse = les quatre termes sont bien placés (trois ensemble, un à part) ; mauvaise réponse = l'intrus n'a pas été
+    //                 reconnu et le terme pris pour lui a été mal placé ; les deux autres termes proches ne sont pas touchés.
+    function outcomes(q, choice) {
+        var right = choice === q.answer;
+        if (q.type === 'def') return [{ id: q.termId, right: right }];
+        if (right) return q.options.map(function (o) { return { id: o.id, right: true }; });
+        var out = [{ id: q.intrusId, right: false }];
+        var chosen = q.options[choice];
+        if (chosen && chosen.id !== q.intrusId) out.push({ id: chosen.id, right: false });
+        return out;
+    }
+
+    // Le bilan, sur les termes d'un domaine : { total, mastered, learning (vus, pas encore maîtrisés), unseen, due (vus et à réviser aujourd'hui),
+    // weak (points faibles), weakTerms (les plus fragiles d'abord, au plus `limit`, avec leur nom) }.
+    function summary(data, progress, domaine, now, limit) {
+        var ctx = prepare(data);
+        var p = normalizeProgress(progress);
+        var t = now || Date.now();
+        var out = { total: 0, mastered: 0, learning: 0, unseen: 0, due: 0, weak: 0, weakTerms: [] };
+        var weak = [];
+        ctx.all.forEach(function (term) {
+            if (!inDomaine(ctx, domaine, term.fiche)) return;
+            var entry = p.cards[term.id];
+            out.total += 1;
+            if (!entry) { out.unseen += 1; return; }
+            if (isMastered(entry)) out.mastered += 1; else out.learning += 1;
+            if (SRS.isDue(entry, t)) out.due += 1;
+            if (isWeak(entry)) weak.push({ term: term, entry: entry });
+        });
+        out.weak = weak.length;
+        out.weakTerms = weak.sort(function (a, b) { return SRS.compareUrgency(a, b); }).slice(0, limit > 0 ? limit : 5)
+            .map(function (w) { return { id: w.term.id, nom: w.term.nom }; });
+        return out;
+    }
+
+    // Les termes à poser en « def », dans l'ordre de priorité :
+    //  1. (si `focus` vaut « weak ») les points faibles, les plus fragiles d'abord ;
+    //  2. les termes à réviser aujourd'hui, les plus fragiles d'abord ;
+    //  3. des termes nouveaux (au moins deux tant qu'il en reste, au plus cinq) ;
+    //  4. des termes déjà vus et pas encore dus, pour renforcer ; puis les autres termes nouveaux.
+    function orderTerms(terms, progress, now, rng, count, focus) {
+        var seen = [], unseen = [];
+        terms.forEach(function (t) { (progress.cards[t.id] ? seen : unseen).push(t); });
+        function urgency(a, b) { return SRS.compareUrgency({ entry: progress.cards[a.id] }, { entry: progress.cards[b.id] }); }
+        var head = focus === 'weak' ? seen.filter(function (t) { return isWeak(progress.cards[t.id]); }).sort(urgency) : [];
+        var rest = seen.filter(function (t) { return head.indexOf(t) < 0; });
+        var due = rest.filter(function (t) { return SRS.isDue(progress.cards[t.id], now); }).sort(urgency);
+        var notDue = shuffled(rest.filter(function (t) { return due.indexOf(t) < 0; }), rng);
+        unseen = shuffled(unseen, rng);
+        var reserved = Math.min(MIN_NEW, unseen.length);
+        var keep = Math.max(0, count - head.length - reserved);
+        return head.concat(due.slice(0, keep), unseen.slice(0, NEW_PER_SESSION), due.slice(keep), notDue, unseen.slice(NEW_PER_SESSION));
+    }
+
+    // Les fiches à poser en « intrus » : celles dont un terme est un point faible (si `focus` vaut « weak »), puis celles dont un terme est dû,
+    // puis celles qui ont un terme nouveau, enfin les autres ; au hasard à l'intérieur de chaque groupe.
+    function orderFiches(ficheList, ctx, progress, now, rng, focus) {
+        var buckets = [[], [], [], []];
+        shuffled(ficheList, rng).forEach(function (f) {
+            var members = ctx.byFiche[f.id] || [];
+            var cls = 3;
+            if (focus === 'weak' && members.some(function (t) { return isWeak(progress.cards[t.id]); })) cls = 0;
+            else if (members.some(function (t) { return progress.cards[t.id] && SRS.isDue(progress.cards[t.id], now); })) cls = 1;
+            else if (members.some(function (t) { return !progress.cards[t.id]; })) cls = 2;
+            buckets[cls].push(f);
+        });
+        return buckets[0].concat(buckets[1], buckets[2], buckets[3]);
     }
 
     // --- Les questions -------------------------------------------------------------------------------------------------------
@@ -213,41 +331,51 @@
 
     // Les questions d'une partie. `mode` : « def », « intrus » ou « mix » (en alternance). Une question de plus est tentée quand une
     // autre échoue, jusqu'à épuisement des termes : une partie peut donc être plus courte que `count` dans un petit domaine.
-    function buildQuestions(ctx, mode, domaine, count, rng) {
-        var defPool = shuffled(ctx.termes.filter(function (t) { return inDomaine(ctx, domaine, t.fiche); }), rng);
-        var ficheIds = Object.keys(ctx.byFiche).filter(function (id) {
+    // `progress` (la mémoire du joueur) et `focus` règlent le choix des termes : voir `orderTerms` et `orderFiches`.
+    function buildQuestions(ctx, mode, domaine, count, rng, progress, now, focus) {
+        var pool = ctx.termes.filter(function (t) { return inDomaine(ctx, domaine, t.fiche); });
+        var defQueue = orderTerms(pool, progress, now, rng, count, focus);
+        var ficheList = Object.keys(ctx.byFiche).filter(function (id) {
             return (ctx.byFiche[id] || []).length >= GROUP && inDomaine(ctx, domaine, Number(id));
-        });
-        var ficheQueue = shuffled(ficheIds, rng).map(function (id) { return ctx.ficheById[Number(id)]; }).filter(Boolean);
+        }).map(function (id) { return ctx.ficheById[Number(id)]; }).filter(Boolean);
+        var ficheQueue = orderFiches(ficheList, ctx, progress, now, rng, focus);
         var questions = [];
-        var wantIntrus = mode === 'intrus';
         while (questions.length < count) {
             var q = null;
-            var kinds = mode === 'mix' ? (questions.length % 2 ? ['intrus', 'def'] : ['def', 'intrus']) : [wantIntrus ? 'intrus' : 'def'];
+            var kinds = mode === 'mix' ? (questions.length % 2 ? ['intrus', 'def'] : ['def', 'intrus']) : [mode === 'intrus' ? 'intrus' : 'def'];
             for (var k = 0; k < kinds.length && !q; k++) {
                 if (kinds[k] === 'def') {
-                    while (defPool.length && !q) q = buildDef(ctx, defPool.pop(), rng);
+                    while (defQueue.length && !q) q = buildDef(ctx, defQueue.shift(), rng);
                 } else {
-                    while (ficheQueue.length && !q) q = buildIntrus(ctx, ficheQueue.pop(), rng);
+                    while (ficheQueue.length && !q) q = buildIntrus(ctx, ficheQueue.shift(), rng);
                 }
             }
             if (!q) break;
             questions.push(q);
         }
+        // Les plus fragiles sont tirés en premier ; on les mélange entre eux, sans toucher à l'alternance des sortes.
+        ['def', 'intrus'].forEach(function (type) {
+            var slots = [];
+            questions.forEach(function (q, i) { if (q.type === type) slots.push(i); });
+            var picked = shuffled(slots.map(function (i) { return questions[i]; }), rng);
+            slots.forEach(function (i, n) { questions[i] = picked[n]; });
+        });
         return questions;
     }
 
     // --- La partie -----------------------------------------------------------------------------------------------------------
-    // options : { data (le contenu de termes.json), mode, domaine, count, rng }.
+    // options : { data (le contenu de termes.json), mode, domaine, count, rng, progress (la mémoire du joueur), now, focus (« weak » : les points
+    // faibles d'abord) }.
     function createGame(options) {
         var o = options || {};
         var rng = typeof o.rng === 'function' ? o.rng : Math.random;
         var mode = MODES.indexOf(o.mode) >= 0 ? o.mode : 'mix';
         var ctx = prepare(o.data || {});
         var count = o.count > 0 ? Math.floor(o.count) : ROUNDS;
+        var focus = o.focus === 'weak' ? 'weak' : null;
         var state = {
-            mode: mode, domaine: o.domaine == null ? 'all' : o.domaine,
-            questions: buildQuestions(ctx, mode, o.domaine, count, rng),
+            mode: mode, domaine: o.domaine == null ? 'all' : o.domaine, focus: focus,
+            questions: buildQuestions(ctx, mode, o.domaine, count, rng, normalizeProgress(o.progress), o.now || Date.now(), focus),
             index: 0, score: 0, found: 0, resolved: null
         };
         // Le contexte sert à expliquer les réponses ; il ne fait pas partie de l'état qu'on affiche.
@@ -298,7 +426,8 @@
     }
 
     return {
-        ROUNDS: ROUNDS, CHOICES: CHOICES, POINTS: POINTS, MODES: MODES, MASK: MASK,
+        ROUNDS: ROUNDS, CHOICES: CHOICES, POINTS: POINTS, MODES: MODES, MASK: MASK, MASTERED_BOX: MASTERED_BOX,
+        normalizeProgress: normalizeProgress, recordResult: recordResult, outcomes: outcomes, summary: summary, isMastered: isMastered, isWeak: isWeak,
         snippet: snippet, nameVariants: nameVariants, baseName: baseName, norm: norm,
         createGame: createGame, question: question, answer: answer, next: next, feedback: feedback
     };

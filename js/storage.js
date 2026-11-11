@@ -58,6 +58,12 @@ const LEXICON_KEY = 'historiaxe_lexicon_v1';
 const GEMARA_KEY = 'historiaxe_gemara_v1';
 // Le choix de la section jouée (tout, mots, abréviations, sages) : propre à l'appareil, hors de SYNC_KEYS.
 const GEMARA_PREFS_KEY = 'historiaxe_gemgame_prefs_v1';
+// La mémoire du jeu « Mots proches » (js/dictionnaireGameCore.js, dictionnaire d'histoire et de géographie) : { v: 1, cards: { <identifiant de terme, « 1-1 »>:
+// { box, lastReviewed, failCount, successCount } } } — mêmes boîtes que les autres jeux de vocabulaire. Synchronisée avec le compte (SYNC_KEYS).
+const DICTGAME_KEY = 'historiaxe_dictgame_v1';
+// Le choix de la sorte de questions et du domaine, et le meilleur score : propres à l'appareil, hors de SYNC_KEYS.
+const DICTGAME_PREFS_KEY = 'historiaxe_dictgame_prefs_v1';
+const DICTGAME_BEST_KEY = 'historiaxe_dictgame_best_v1';
 // Le choix de la section du jeu « Maîtres et élèves » (Pirké Avot, tannaïm, tout) : propre à l'appareil, hors de SYNC_KEYS.
 const TRANSMISSION_PREFS_KEY = 'historiaxe_trgame_prefs_v1';
 // Calendrier de l'Avent historique : { <année civile>: { <jour>: true | false } } (js/app/minigames.js). Synchronisé : une case ouverte
@@ -77,7 +83,7 @@ const CLIO_KEY = 'historiaxe_clio_v1';
 // Clés dont le contenu est envoyé/reçu par la synchronisation cloud
 // (api/sync.js) — progression de jeu uniquement, jamais les préférences
 // d'affichage (SETTINGS_KEY), qui restent propres à chaque appareil.
-const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, PHYSICAL_KEY, LEXICON_KEY, GEMARA_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY];
+const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, PHYSICAL_KEY, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY];
 
 const DEFAULT_SETTINGS = {
     orientation: 'auto',
@@ -299,6 +305,27 @@ function gemaraRecord(id, isSuccess) {
     const data = gemaraLoad();
     data.cards[id] = SRS.applyResult(data.cards[id], isSuccess, Date.now());
     gemaraSave(data);
+}
+
+// --- MÉMOIRE DU DICTIONNAIRE (jeu « Mots proches ») ---
+function dictgameLoad() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(DICTGAME_KEY));
+        if (raw && typeof raw === 'object' && raw.cards && typeof raw.cards === 'object') return raw;
+    } catch (e) { /* stockage absent ou illisible : aucune progression */ }
+    return { v: 1, cards: {} };
+}
+
+function dictgameSave(data) {
+    try { localStorage.setItem(DICTGAME_KEY, JSON.stringify(data)); } catch (e) {}
+}
+
+// Enregistre une réponse sur un terme (identifiant « 1-1 ») : mêmes boîtes que gemaraRecord.
+function dictgameRecord(id, isSuccess) {
+    if (!id) return;
+    const data = dictgameLoad();
+    data.cards[id] = SRS.applyResult(data.cards[id], isSuccess, Date.now());
+    dictgameSave(data);
 }
 
 // Note : getWeakEvents() (liste des événements « points faibles » du SRS,
@@ -1065,6 +1092,9 @@ function resetAllGameData() {
     try { localStorage.removeItem(LEXICON_KEY); } catch (e) {}
     try { localStorage.removeItem(GEMARA_KEY); } catch (e) {}
     try { localStorage.removeItem(GEMARA_PREFS_KEY); } catch (e) {}
+    try { localStorage.removeItem(DICTGAME_KEY); } catch (e) {}
+    try { localStorage.removeItem(DICTGAME_PREFS_KEY); } catch (e) {}
+    try { localStorage.removeItem(DICTGAME_BEST_KEY); } catch (e) {}
     try { localStorage.removeItem(TRANSMISSION_PREFS_KEY); } catch (e) {}
     try { localStorage.removeItem(ADVENT_KEY); } catch (e) {}
     try { localStorage.removeItem(HALLOWEEN_KEY); } catch (e) {}
@@ -1083,7 +1113,7 @@ if (typeof module === 'object' && typeof module.exports === 'object') {
         getIsoWeekString, getLocalDateString, getDaysDifference, getTodayStringUTC, getStreakDayString, streakRecordToday, streakLoad, getStreakCount,
         DEFAULT_SETTINGS, ROUND_LENGTH_CHOICES, resolveRoundLength, roundLengthChoicesFor,
         activeRoundLengthChoice, mergeSyncableStates, mergeValues, mergeStreaks,
-        STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY, GEOQUIZ_KEY, mergeGeoQuiz, PHYSICAL_KEY, mergePhysical, LEXICON_KEY, GEMARA_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY,
+        STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY, GEOQUIZ_KEY, mergeGeoQuiz, PHYSICAL_KEY, mergePhysical, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY,
         historyOutboxWith, historyOutboxWithout, HISTORY_OUTBOX_MAX
     };
 }

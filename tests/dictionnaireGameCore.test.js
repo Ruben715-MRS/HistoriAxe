@@ -5,6 +5,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const G = require('../js/dictionnaireGameCore.js');
+const SRS = require('../js/srs.js');
+const { mergeSyncableStates, DICTGAME_KEY } = require('../js/storage.js');
 
 const root = path.resolve(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
@@ -207,4 +209,167 @@ test('les textes du jeu existent tous dans ui/fr.json', () => {
     assert.ok(used.size > 20, used.size + ' clés');
     used.forEach(k => assert.ok(typeof ui.dictgame[k] === 'string' && ui.dictgame[k].length > 0, 'dictgame.' + k + ' manque dans ui/fr.json'));
     ['play', 'replay', 'best', 'no_best', 'over'].forEach(k => assert.ok(ui.arcade[k], 'arcade.' + k));
+});
+
+// --- La mémoire : les points faibles --------------------------------------------------------------------------------------
+
+const DAY = 24 * 3600 * 1000;
+const NOW = new Date(2026, 5, 15, 12).getTime();
+const entry = (box, daysAgo, fail, ok) => ({ box, lastReviewed: NOW - daysAgo * DAY, failCount: fail, successCount: ok });
+
+test('normalizeProgress : les identifiants et les valeurs abîmés sont écartés', () => {
+    const p = G.normalizeProgress({ v: 1, cards: { '1-1': { box: 9, lastReviewed: 5, failCount: 2.7, successCount: -1 }, 'x': { box: 1 }, 'w:אב': { box: 2 }, '2-3': null } });
+    assert.deepEqual(Object.keys(p.cards), ['1-1']);
+    assert.deepEqual(p.cards['1-1'], { box: SRS.MAX_BOX, lastReviewed: 5, failCount: 2, successCount: 0 });
+    assert.deepEqual(G.normalizeProgress(null), { v: 1, cards: {} });
+    assert.deepEqual(G.normalizeProgress('x'), { v: 1, cards: {} });
+});
+
+test('recordResult : un échec renvoie en boîte 1 et fait un point faible ; deux réussites espacées le font disparaître', () => {
+    let p = G.recordResult(null, '1-1', true, NOW - 10 * DAY);        // vu une fois, réussi : boîte 2
+    assert.equal(p.cards['1-1'].box, 2);
+    assert.equal(G.isWeak(p.cards['1-1']), false, 'jamais raté : pas un point faible');
+    p = G.recordResult(p, '1-1', false, NOW - 5 * DAY);               // raté : boîte 1
+    assert.equal(p.cards['1-1'].box, 1);
+    assert.ok(G.isWeak(p.cards['1-1']));
+    p = G.recordResult(p, '1-1', true, NOW - 3 * DAY);                // retrouvé : boîte 2, encore faible
+    assert.ok(G.isWeak(p.cards['1-1']));
+    p = G.recordResult(p, '1-1', true, NOW - 3 * DAY + 1000);         // le jour même : rien ne bouge
+    assert.equal(p.cards['1-1'].box, 2);
+    p = G.recordResult(p, '1-1', true, NOW);                          // à l'échéance : boîte 3
+    assert.equal(p.cards['1-1'].box, 3);
+    assert.equal(G.isWeak(p.cards['1-1']), false);
+    assert.equal(G.isMastered(p.cards['1-1']), false);
+    assert.ok(G.isMastered({ box: G.MASTERED_BOX }));
+});
+
+test('recordResult ne modifie pas la progression reçue', () => {
+    const before = { v: 1, cards: { '1-1': entry(2, 1, 0, 1) } };
+    const copy = JSON.parse(JSON.stringify(before));
+    G.recordResult(before, '1-1', false, NOW);
+    assert.deepEqual(before, copy);
+});
+
+test('outcomes : « def » touche le terme interrogé ; « intrus » juste = quatre termes bien placés, faux = l\'intrus et le terme pris pour lui', () => {
+    const d = G.question(game('def', 2));
+    assert.deepEqual(G.outcomes(d, d.answer), [{ id: d.termId, right: true }]);
+    assert.deepEqual(G.outcomes(d, (d.answer + 1) % 4), [{ id: d.termId, right: false }]);
+    const q = G.question(game('intrus', 2));
+    const ok = G.outcomes(q, q.answer);
+    assert.deepEqual(ok.map(o => o.id).sort(), q.options.map(o => o.id).sort());
+    assert.ok(ok.every(o => o.right));
+    const wrongChoice = (q.answer + 1) % 4;
+    assert.deepEqual(G.outcomes(q, wrongChoice), [{ id: q.intrusId, right: false }, { id: q.options[wrongChoice].id, right: false }]);
+});
+
+test('summary : maîtrisés, en cours, jamais vus, dus aujourd\'hui et points faibles, par domaine', () => {
+    const t = data.termes.filter(x => x.domaine === 1);
+    const progress = { v: 1, cards: {
+        [t[0].id]: entry(4, 1, 0, 3),    // maîtrisé, pas dû
+        [t[1].id]: entry(2, 5, 1, 2),    // en cours, dû (boîte 2 = 3 jours) et faible
+        [t[2].id]: entry(1, 0, 2, 0),    // en cours, pas dû (vu aujourd'hui), faible
+        [t[3].id]: entry(3, 1, 0, 2)     // en cours, pas dû
+    } };
+    const s = G.summary(data, progress, 1, NOW);
+    assert.equal(s.total, t.length);
+    assert.equal(s.mastered, 1);
+    assert.equal(s.learning, 3);
+    assert.equal(s.unseen, t.length - 4);
+    assert.equal(s.due, 1);
+    assert.equal(s.weak, 2);
+    assert.deepEqual(s.weakTerms.map(w => w.id), [t[2].id, t[1].id], 'le plus fragile d\'abord (boîte 1)');
+    // Un autre domaine ne voit rien de tout cela.
+    const other = G.summary(data, progress, 2, NOW);
+    assert.equal(other.mastered + other.learning + other.weak, 0);
+    assert.equal(G.summary(data, null, 'all', NOW).total, data.termes.length);
+});
+
+test('une partie reprend d\'abord les termes à réviser, puis des termes nouveaux (au plus cinq), puis des termes à renforcer', () => {
+    const playable = data.termes.filter(x => G.snippet(x));
+    const dueTerms = playable.slice(0, 20);
+    const progress = { v: 1, cards: {} };
+    dueTerms.forEach(x => { progress.cards[x.id] = entry(1, 3, 1, 0); });     // vus il y a 3 jours, boîte 1 : dus
+    const learned = playable.slice(20, 40);
+    learned.forEach(x => { progress.cards[x.id] = entry(4, 1, 0, 3); });      // maîtrisés, pas dus
+    for (let seed = 1; seed <= 5; seed++) {
+        const g = G.createGame({ data, mode: 'def', progress, now: NOW, rng: seeded(seed) });
+        const ids = g.questions.map(q => q.termId);
+        const nDue = ids.filter(id => progress.cards[id] && SRS.isDue(progress.cards[id], NOW)).length;
+        const nNew = ids.filter(id => !progress.cards[id]).length;
+        assert.equal(nDue, 8, 'huit termes dus (dix places moins les deux réservées aux nouveaux)');
+        assert.equal(nNew, 2);
+        assert.equal(ids.filter(id => progress.cards[id] && progress.cards[id].box === 4).length, 0);
+    }
+    // Sans rien à réviser : cinq nouveaux au plus, puis des termes à renforcer.
+    const quiet = { v: 1, cards: {} };
+    learned.forEach(x => { quiet.cards[x.id] = entry(4, 1, 0, 3); });
+    const g = G.createGame({ data, mode: 'def', progress: quiet, now: NOW, rng: seeded(9) });
+    const ids = g.questions.map(q => q.termId);
+    assert.equal(ids.filter(id => !quiet.cards[id]).length, 5, 'cinq termes nouveaux au plus…');
+    assert.equal(ids.filter(id => quiet.cards[id]).length, 5, '…puis des termes déjà vus, pour renforcer');
+});
+
+test('« Réviser mes points faibles » : les termes ratés passent en tête, même quand rien n\'est dû', () => {
+    const playable = data.termes.filter(x => G.snippet(x));
+    const weak = playable.slice(0, 6);
+    const progress = { v: 1, cards: {} };
+    weak.forEach(x => { progress.cards[x.id] = entry(1, 0, 1, 0); });          // ratés aujourd'hui : pas dus, mais faibles
+    const withFocus = G.createGame({ data, mode: 'def', progress, now: NOW, focus: 'weak', rng: seeded(4) });
+    assert.equal(withFocus.focus, 'weak');
+    const ids = withFocus.questions.map(q => q.termId);
+    weak.forEach(x => assert.ok(ids.includes(x.id), x.nom + ' est repris'));
+    assert.equal(ids.length, 10, 'la partie est complétée par d\'autres termes');
+    const without = G.createGame({ data, mode: 'def', progress, now: NOW, rng: seeded(4) });
+    assert.equal(without.focus, null);
+    assert.ok(weak.some(x => !without.questions.map(q => q.termId).includes(x.id)), 'sans le bouton, les points faibles ne sont pas forcément repris');
+});
+
+test('« intrus » : les fiches dont un terme est à réviser passent d\'abord', () => {
+    const f = data.fiches.filter(x => data.termes.filter(t => t.fiche === x.id).length >= 3)[7];
+    const members = data.termes.filter(t => t.fiche === f.id);
+    const progress = { v: 1, cards: {} };
+    data.termes.forEach(t => { progress.cards[t.id] = entry(4, 1, 0, 3); });  // tout est su…
+    progress.cards[members[0].id] = entry(1, 3, 2, 0);                         // …sauf un terme de cette fiche, raté et dû
+    for (let seed = 1; seed <= 5; seed++) {
+        const g = G.createGame({ data, mode: 'intrus', progress, now: NOW, rng: seeded(seed) });
+        assert.equal(g.questions[0].fiche === f.id || g.questions.some(q => q.fiche === f.id), true, 'la fiche à réviser est jouée');
+        const hasWeak = g.questions.filter(q => q.fiche === f.id).length;
+        assert.equal(hasWeak, 1);
+    }
+});
+
+test('les sorties de partie sont indépendantes : deux parties de même graine et même mémoire sont identiques', () => {
+    const progress = { v: 1, cards: { '1-1': entry(1, 2, 1, 0) } };
+    const a = G.createGame({ data, mode: 'mix', progress, now: NOW, rng: seeded(21) }).questions;
+    const b = G.createGame({ data, mode: 'mix', progress, now: NOW, rng: seeded(21) }).questions;
+    assert.deepEqual(a, b);
+});
+
+test('la mémoire du jeu part vers le compte : clé synchronisée, effacée à la réinitialisation, fusionnée terme par terme', () => {
+    assert.equal(DICTGAME_KEY, 'historiaxe_dictgame_v1');
+    const storage = read('js/storage.js');
+    assert.match(storage, /const SYNC_KEYS = \[[^\]]*DICTGAME_KEY/);
+    assert.match(storage, /localStorage\.removeItem\(DICTGAME_KEY\)/);
+    assert.match(storage, /localStorage\.removeItem\(DICTGAME_PREFS_KEY\)/);
+    assert.match(storage, /localStorage\.removeItem\(DICTGAME_BEST_KEY\)/);
+    assert.match(storage, /function dictgameRecord\(/);
+    const phone = { v: 1, cards: { '1-1': { box: 3, lastReviewed: 5000, failCount: 0, successCount: 2 }, '1-2': { box: 1, lastReviewed: 1000, failCount: 1, successCount: 0 } } };
+    const laptop = { v: 1, cards: { '1-1': { box: 1, lastReviewed: 2000, failCount: 1, successCount: 1 }, '2-1': { box: 2, lastReviewed: 3000, failCount: 0, successCount: 1 } } };
+    const merged = mergeSyncableStates({ [DICTGAME_KEY]: phone }, { [DICTGAME_KEY]: laptop })[DICTGAME_KEY];
+    assert.deepEqual(Object.keys(merged.cards).sort(), ['1-1', '1-2', '2-1']);
+    assert.equal(merged.cards['1-1'].lastReviewed, 5000, 'la révision la plus récente l\'emporte');
+    assert.deepEqual(mergeSyncableStates({ [DICTGAME_KEY]: laptop }, { [DICTGAME_KEY]: phone })[DICTGAME_KEY], merged, 'même fusion dans les deux sens');
+});
+
+test('l\'écran de la mémoire : bilan, points faibles et enregistrement de chaque réponse', () => {
+    const html = read('index.html');
+    ['dictgame-progress-text', 'dictgame-bar', 'dictgame-bar-fill', 'dictgame-today', 'dictgame-weak', 'dictgame-weak-text', 'dictgame-weak-btn', 'dictgame-over-progress']
+        .forEach(id => assert.ok(html.includes('id="' + id + '"'), id));
+    assert.ok(html.includes("dictgameStart('weak')"));
+    const app = read('js/app/dictionnaire-game.js');
+    assert.match(app, /DictionnaireGameCore\.outcomes\(q, choice\)\.forEach\(o => dictgameRecord\(o\.id, o\.right\)\)/);
+    assert.match(app, /syncPushProgress/);
+    // Un seul « dictgameRecord » : celui de js/storage.js (le meilleur score a son propre nom).
+    assert.equal((app.match(/^function dictgameRecord\(/gm) || []).length, 0);
+    assert.ok(read('js/storage.js').indexOf('function dictgameRecord(') > 0);
 });

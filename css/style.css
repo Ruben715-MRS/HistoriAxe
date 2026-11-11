@@ -16451,6 +16451,8 @@ body[data-view-profile="religieux"] .league-btn {
 
 /* « Mots proches » (js/app/dictionnaire-game.js) : le début de la définition à reconnaître, et l'explication après la réponse */
 .dictgame-prompt { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border-soft); font-size: 17px; line-height: 1.45; color: var(--text-dark); }
+.dictgame-weak { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.dictgame-weak.hidden { display: none; }
 #dictgame-domain { width: 100%; max-width: 100%; box-sizing: border-box; }
 #dictgame-play .wheel-feedback { margin-top: 12px; }
 #dictgame-feedback strong { display: block; margin-bottom: 4px; }

@@ -1534,11 +1534,19 @@
         <div id="dictgame-setup" class="lexgame-setup">
             <div class="lexgame-levels" id="dictgame-modes" role="group" aria-label="Sorte de questions" data-i18n-attr="aria-label:dictgame.modes_aria"></div>
             <p class="tool-small" id="dictgame-mode-desc"></p>
+            <p class="lexgame-progress-text" id="dictgame-progress-text"></p>
+            <div class="lexgame-bar" id="dictgame-bar" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-labelledby="dictgame-progress-text"><i id="dictgame-bar-fill"></i></div>
+            <p class="tool-small" id="dictgame-today"></p>
+            <div id="dictgame-weak" class="dictgame-weak hidden">
+                <p class="tool-small" id="dictgame-weak-text"></p>
+                <button type="button" class="btn lexgame-dict-btn" id="dictgame-weak-btn" onclick="dictgameStart('weak')" data-i18n="dictgame.weak_play">Réviser mes points faibles</button>
+            </div>
             <select id="dictgame-domain" class="tool-input" aria-label="Domaine joué" data-i18n-attr="aria-label:dictgame.domain_aria" onchange="dictgameSetDomaine(this.value)"></select>
             <p class="tool-msg" id="dictgame-loading" role="status"></p>
             <button type="button" class="btn" id="dictgame-start" onclick="dictgameStart()" data-i18n="arcade.play" disabled>Jouer</button>
             <p class="tool-small arcade-best" id="dictgame-best"></p>
             <p class="tool-small" data-i18n="dictgame.how"></p>
+            <p class="tool-small" data-i18n="dictgame.how_memory"></p>
         </div>
         <div id="dictgame-play" class="hidden">
             <p class="cause-question" id="dictgame-question"></p>
@@ -1555,6 +1563,7 @@
         <div class="arcade-over hidden" id="dictgame-over">
             <h3 data-i18n="arcade.over">Partie terminée</h3>
             <p id="dictgame-over-text"></p>
+            <p id="dictgame-over-progress"></p>
             <button type="button" class="btn" onclick="dictgameSetup()" data-i18n="arcade.replay">Rejouer</button>
         </div>
     </div>
