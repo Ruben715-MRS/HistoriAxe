@@ -502,7 +502,7 @@
   },
   "anecdote": {
     "did_you_know": "💡 Wussten Sie schon?",
-    "read_more_wiki": "Mehr auf Wikipedia erfahren ↗"
+    "read_more_wiki": "Mehr auf Wikipedia erfahren ↗︎"
   },
   "custom": {
     "create_theme_title": "Benutzerdefiniertes Thema erstellen",
@@ -573,7 +573,7 @@
   },
   "mastery": {
     "tested_meta": "{tested}/{total} Ereignisse getestet",
-    "weak_badge": "⚠ {count} Schwachstellen",
+    "weak_badge": "⚠︎ {count} Schwachstellen",
     "theme_count": "{count} Themen",
     "radar_untested": "nicht getestet",
     "radar_aria": "Beherrschungsradar nach Kategorie"
@@ -585,7 +585,7 @@
     "path_title": "🛤️ Der Pfad der Zeit",
     "path_text": "Der geführte Weg: 21 Welten, von der Urgeschichte bis heute, Level für Level. Jedes Level bringt bis zu 3 Sterne ★ und Münzen 🪙. Beginne mit Welt 0, die als Tutorial dient.",
     "rewards_title": "🪙 Münzen, Album und Freunde",
-    "rewards_text": "Deine Münzen 🪙 und deine Siegesserie ⚡; der Shop zum Ausgeben; das Album mit Sammelkarten; deine Freunde zum Herausfordern; und das Team, die gemeinsame Truhe einer Klasse.",
+    "rewards_text": "Deine Münzen 🪙 und deine Siegesserie ⚡︎; der Shop zum Ausgeben; das Album mit Sammelkarten; deine Freunde zum Herausfordern; und das Team, die gemeinsame Truhe einer Klasse.",
     "daily_title": "🎯 Die Herausforderungen",
     "daily_text": "Die Tagesherausforderung: 10 Ereignisse in 2 Minuten in die richtige Reihenfolge bringen. Sie ist der Startpunkt deiner täglichen Serie 🔥. Dazu gibt es eine Wochenherausforderung und eine Gleichzeitigkeits-Herausforderung, mit Rangliste.",
     "revise_title": "🧠 Wiederholen",
@@ -593,7 +593,7 @@
     "more_title": "🕹️ Und außerdem…",
     "more_text": "Der Spielsaal (Arcade: Tetris der Jahrhunderte, Snake, Pac-Man …), die Werkzeugkiste (Umrechner, Zeitspannenrechner, historische Karten) und der Atlas, der alle Ereignisse auf einer Karte zeigt.",
     "profile_title": "🏆 Dein Profil",
-    "profile_text": "Oben: deine Trophäen und dein Rang 🏆, die Liga der Woche 🥇 und die Einstellungen ⚙ (dort kannst du dieses Tutorial wiederholen). Suche ein Thema in der Suchleiste oder öffne unten eine Kategorie.",
+    "profile_text": "Oben: deine Trophäen und dein Rang 🏆, die Liga der Woche 🥇 und die Einstellungen ⚙︎ (dort kannst du dieses Tutorial wiederholen). Suche ein Thema in der Suchleiste oder öffne unten eine Kategorie.",
     "path_screen_title": "🗺️ Die Weltkarte",
     "path_screen_text": "Tippe auf eine Welt, um ihre Level zu öffnen. Ein Level verkettet mehrere Aufgaben; schaffe es, um das nächste freizuschalten. Welt 0 erklärt, wie Historiker die Zeit einteilen: Du kannst sie überspringen, wenn du das schon weißt.",
     "modes_play_title": "▶︎ Spielen",
@@ -719,7 +719,7 @@
     "proximity_desc": "Ein Fehler wird nicht mit 0 Punkten bestraft: Der Abstand in Jahren zum echten Datum wird mit der zeitlichen Spanne des Themas verglichen, um historische Relevanz zu belohnen.",
     "proximity_example": "Beispiel: Bei einem Thema über 100 Jahre bringt ein Fehler von 10 Jahren noch 90 Punkte (100 × (1 − 10/100)); ein Fehler von 80 Jahren bringt 20 Punkte.",
     "proximity_life_note": "Bei jedem Fehler geht ein Leben verloren (außer im Training), unabhängig von der Anzahl der vergebenen Punkte.",
-    "speed_title": "⚡ Geschwindigkeitsbonus (Chrono und Experte)",
+    "speed_title": "⚡︎ Geschwindigkeitsbonus (Chrono und Experte)",
     "speed_desc": "In den zeitbasierten Modi Chrono und Experte bringt eine richtige Antwort in unter 3 Sekunden bis zu +50 Zusatzpunkte (abnehmend bis 0 nach 15 Sekunden).",
     "quiz_title": "❓ Quiz-Modus (Multiple Choice)",
     "quiz_desc": "Das Näherungsprinzip gilt für die 4 vorgeschlagenen Daten. Der Einsatz des 50:50-Jokers (2 pro Partie) entfernt 2 falsche Antworten und halbiert die auf dieser Frage erzielbaren Punkte.",
@@ -892,7 +892,7 @@
     "continue": "Weiter ›",
     "daily_title": "Porträt des Tages",
     "daily_sub_new": "Jeden Tag ein Gesicht zu erraten",
-    "daily_sub_right": "✔ Heute erkannt",
+    "daily_sub_right": "✔︎ Heute erkannt",
     "daily_sub_wrong": "Das heutige Profil noch einmal ansehen",
     "daily_kicker": "Porträt des Tages · Wer ist das?",
     "daily_card": "Vollständiges Profil ansehen",
@@ -952,7 +952,7 @@
     "confirm_quit": "Expedition abbrechen? Der laufende Weg geht verloren.",
     "lives_aria": "Noch {count} Leben",
     "not_enough": "Für eine Expedition braucht das Thema mindestens {count} Ereignisse.",
-    "joker_skip": "⏭ Prüfung überspringen ({count})",
+    "joker_skip": "⏭︎ Prüfung überspringen ({count})",
     "joker_life": "❤️ Leben zurückgewinnen ({count})",
     "joker_earned_skip": "Joker verdient: Du kannst eine Prüfung ohne Abzug überspringen.",
     "joker_earned_life": "Joker verdient: Du kannst ein Leben zurückgewinnen.",
@@ -1388,7 +1388,7 @@
     "part_milestone": "Meilenstein: {n} Siege in Folge!",
     "part_duplicate": "Doppelte Karte",
     "part_album": "Album komplett!",
-    "streak_line": "⚡ Siegesserie: {n}",
+    "streak_line": "⚡︎ Siegesserie: {n}",
     "streak_broken": "Die Serie ist unterbrochen (Rekord: {best}). Eine neue beginnt beim nächsten Level.",
     "card_chip_aria": "Karte „{rarity}“: aufdecken",
     "rarity": {
@@ -2025,7 +2025,7 @@
     "result": "{found} / {total} Anachronismen gefunden · {wrong} zu Unrecht · +{points} Pkt.",
     "found_item": "✓ Gefunden: {text} — {why}",
     "missed_item": "✗ Verpasst: {text} — {why}",
-    "wrong_item": "⚠ Kein Anachronismus: {text} — {why}",
+    "wrong_item": "⚠︎ Kein Anachronismus: {text} — {why}",
     "next": "Nächste Szene",
     "finish": "Ergebnis ansehen",
     "over_text": "{found} von {total} Anachronismen gefunden, {score} Punkte.",

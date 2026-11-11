@@ -42,7 +42,7 @@ function showFirstProfileChooser() {
     overlay.innerHTML = `
         <div class="first-profile-card">
             <h2 id="first-profile-title" class="first-profile-title">${escapeHtml(firstProfileLabel('firstprofile.title', 'Quel accueil te convient ?'))}</h2>
-            <p class="first-profile-intro">${escapeHtml(firstProfileLabel('firstprofile.intro', "Choisis ce qui s'affiche en premier. Tu peux le changer à tout moment dans les réglages ⚙."))}</p>
+            <p class="first-profile-intro">${escapeHtml(firstProfileLabel('firstprofile.intro', "Choisis ce qui s'affiche en premier. Tu peux le changer à tout moment dans les réglages ⚙︎."))}</p>
             <div class="first-profile-choices">${choices}
             </div>
         </div>`;

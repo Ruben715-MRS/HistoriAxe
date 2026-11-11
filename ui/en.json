@@ -527,7 +527,7 @@
   },
   "anecdote": {
     "did_you_know": "💡 Did You Know?",
-    "read_more_wiki": "Read more on Wikipedia ↗"
+    "read_more_wiki": "Read more on Wikipedia ↗︎"
   },
   "custom": {
     "create_theme_title": "Create a Custom Theme",
@@ -598,7 +598,7 @@
   },
   "mastery": {
     "tested_meta": "{tested}/{total} events tested",
-    "weak_badge": "⚠ {count} weak spots",
+    "weak_badge": "⚠︎ {count} weak spots",
     "theme_count": "{count} themes",
     "radar_untested": "not tested",
     "radar_aria": "Mastery radar by category"
@@ -610,7 +610,7 @@
     "path_title": "🛤️ The Path of Time",
     "path_text": "The guided route: 21 worlds, from Prehistory to today, level after level. Each level earns up to 3 stars ★ and coins 🪙. Start with World 0, which doubles as the tutorial.",
     "rewards_title": "🪙 Coins, album and friends",
-    "rewards_text": "Your coins 🪙 and win streak ⚡; the Shop to spend them; the Album of cards to collect; your Friends, to challenge each other; and the Team, a class's shared chest.",
+    "rewards_text": "Your coins 🪙 and win streak ⚡︎; the Shop to spend them; the Album of cards to collect; your Friends, to challenge each other; and the Team, a class's shared chest.",
     "daily_title": "🎯 Challenges",
     "daily_text": "The Daily Challenge: 10 events to put in order in 2 minutes flat. It's the starting point of your daily streak 🔥. There is also a Weekly Challenge and a Simultaneity Challenge, with rankings.",
     "revise_title": "🧠 Review",
@@ -618,7 +618,7 @@
     "more_title": "🕹️ And more…",
     "more_text": "The Game Room (arcade: Tetris of the Centuries, Snake, Pac-Man…), the Toolbox (converters, duration calculator, historical maps) and the Atlas, which places every event on a map.",
     "profile_title": "🏆 Your profile",
-    "profile_text": "At the top: your trophies and rank 🏆, this week's league 🥇 and the settings ⚙ (where you can replay this tutorial). Search for a theme in the search bar, or open a category below.",
+    "profile_text": "At the top: your trophies and rank 🏆, this week's league 🥇 and the settings ⚙︎ (where you can replay this tutorial). Search for a theme in the search bar, or open a category below.",
     "path_screen_title": "🗺️ The world map",
     "path_screen_text": "Tap a world to open its levels. A level chains several challenges; pass it to unlock the next one. World 0 explains how historians divide time: you can skip it if you already know.",
     "modes_play_title": "▶︎ Play",
@@ -851,7 +851,7 @@
     "proximity_desc": "A mistake isn't punished with 0 points: the gap in years from the real date is compared to the theme's chronological span to reward historical relevance.",
     "proximity_example": "Example: on a 100-year theme, a 10-year mistake still earns 90 points (100 × (1 − 10/100)); an 80-year mistake earns 20 points.",
     "proximity_life_note": "A life is lost on every mistake (except in Training mode), regardless of the points awarded.",
-    "speed_title": "⚡ Speed bonus (Chrono and Expert)",
+    "speed_title": "⚡︎ Speed bonus (Chrono and Expert)",
     "speed_desc": "In the timed Chrono and Expert modes, a correct answer given in under 3 seconds grants up to +50 extra points (tapering off to 0 beyond 15 seconds).",
     "quiz_title": "❓ Quiz mode (multiple choice)",
     "quiz_desc": "The proximity principle applies to the 4 dates offered. Using the 50:50 joker (2 per game) removes 2 wrong answers and halves the points obtainable on that question.",
@@ -1024,7 +1024,7 @@
     "continue": "Continue ›",
     "daily_title": "Portrait of the day",
     "daily_sub_new": "One face to find every day",
-    "daily_sub_right": "✔ Found today",
+    "daily_sub_right": "✔︎ Found today",
     "daily_sub_wrong": "See today's profile again",
     "daily_kicker": "Portrait of the day · Who is it?",
     "daily_card": "See the full profile",
@@ -1084,7 +1084,7 @@
     "confirm_quit": "Abandon the expedition? The current run will be lost.",
     "lives_aria": "{count} lives left",
     "not_enough": "The theme needs at least {count} events to set off on an expedition.",
-    "joker_skip": "⏭ Skip the challenge ({count})",
+    "joker_skip": "⏭︎ Skip the challenge ({count})",
     "joker_life": "❤️ Regain a life ({count})",
     "joker_earned_skip": "Joker earned: you can skip one challenge without penalty.",
     "joker_earned_life": "Joker earned: you can regain a life.",
@@ -1520,7 +1520,7 @@
     "part_milestone": "Milestone: {n} wins in a row!",
     "part_duplicate": "Duplicate card",
     "part_album": "Album complete!",
-    "streak_line": "⚡ Winning streak: {n}",
+    "streak_line": "⚡︎ Winning streak: {n}",
     "streak_broken": "The streak is broken (record: {best}). A new one starts at the next level.",
     "card_chip_aria": "{rarity} card: reveal it",
     "rarity": {
@@ -2164,7 +2164,7 @@
     "result": "{found} / {total} anachronisms found · {wrong} wrongly · +{points} pts",
     "found_item": "✓ Found: {text} — {why}",
     "missed_item": "✗ Missed: {text} — {why}",
-    "wrong_item": "⚠ Not an anachronism: {text} — {why}",
+    "wrong_item": "⚠︎ Not an anachronism: {text} — {why}",
     "next": "Next scene",
     "finish": "See the result",
     "over_text": "{found} anachronisms found out of {total}, {score} points.",

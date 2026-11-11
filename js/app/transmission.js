@@ -195,7 +195,7 @@ function trBuildCard(p) {
     if (role) {
         const badge = document.createElement('span');
         badge.className = 'tr-role is-' + p.role;
-        badge.textContent = p.role === 'nassi' ? '♛' : '⚖';
+        badge.textContent = p.role === 'nassi' ? '♛' : '⚖︎';
         badge.title = role;
         card.appendChild(badge);
     }
@@ -487,7 +487,7 @@ function trRenderInfo() {
     box.appendChild(card);
 }
 
-// L'aide « ? » : ce que veulent dire les signes des cartes (♛ ⚖), les lignes et les groupes. `open` force l'état ; sans lui, elle bascule.
+// L'aide « ? » : ce que veulent dire les signes des cartes (♛ ⚖︎), les lignes et les groupes. `open` force l'état ; sans lui, elle bascule.
 function trToggleHelp(open) {
     const box = trEl('help');
     const show = typeof open === 'boolean' ? open : box.classList.contains('hidden');

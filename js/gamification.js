@@ -121,7 +121,7 @@ const BADGES_CONFIG = [
     {
         id: "eclair_temporel",
         name: "Éclair Temporel",
-        icon: "⚡",
+        icon: "⚡︎",
         desc: "Terminer un mode Chrono, Expert, Quiz historique du jour ou Défi hebdomadaire en moins de 30 secondes.",
         target: 1
     },

@@ -20,7 +20,7 @@ function arcadeWorldCanvas(canvasId, world) {
 }
 
 function arcadeHearts(lives) {
-    return '♥'.repeat(Math.max(0, lives));
+    return '♥︎'.repeat(Math.max(0, lives));
 }
 
 // =====================================================================================================

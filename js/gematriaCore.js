@@ -80,7 +80,7 @@
     }
     function miluiValue(base, gadol) { return spellingParts(base, gadol).reduce(function (a, b) { return a + b; }, 0); }
 
-    // La lettre en miroir : א ↔ ת, ב ↔ ש, ג ↔ ר…
+    // La lettre en miroir : א ↔︎ ת, ב ↔︎ ש, ג ↔︎ ר…
     function atbashLetter(base) { return LETTERS[LETTERS.length - 1 - BY_LETTER[base].index].letter; }
     function atbashValue(base) { return standardValue(atbashLetter(base)); }
 

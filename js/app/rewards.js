@@ -91,7 +91,7 @@ function renderRewardsBar(container, returnScreen) {
     bar.className = 'rewards-bar';
     bar.innerHTML = `
         <span class="rewards-chip rewards-coins" role="img"><span aria-hidden="true">🪙</span> <b class="rewards-coins-n"></b></span>
-        <span class="rewards-chip rewards-streak" role="img"><span aria-hidden="true">⚡</span> <b class="rewards-streak-n"></b></span>
+        <span class="rewards-chip rewards-streak" role="img"><span aria-hidden="true">⚡︎</span> <b class="rewards-streak-n"></b></span>
         <button type="button" class="rewards-btn rewards-shop-btn"><span aria-hidden="true">🛍️</span> <span class="rewards-btn-label"></span></button>
         <button type="button" class="rewards-btn rewards-album-btn"><span aria-hidden="true">🎴</span> <span class="rewards-btn-label"></span> <small></small></button>
         <button type="button" class="rewards-btn rewards-friends-btn"><span aria-hidden="true">🤝</span> <span class="rewards-btn-label"></span> <small></small></button>

@@ -489,7 +489,7 @@ function snakeTurnTo(name) {
 function snakeRenderStatus() {
     const g = snakeGame;
     document.getElementById('snake-status').textContent = t('snake.status', {
-        round: g.rounds + 1, lives: '♥'.repeat(Math.max(0, g.lives)), score: g.score
+        round: g.rounds + 1, lives: '♥︎'.repeat(Math.max(0, g.lives)), score: g.score
     });
 }
 
@@ -891,7 +891,7 @@ function pacmanTurnTo(name) {
 function pacmanRender() {
     const g = pacGame;
     document.getElementById('pacman-status').textContent = t('pacman.status', {
-        round: g.rounds + 1, lives: '♥'.repeat(Math.max(0, g.lives)), score: g.score
+        round: g.rounds + 1, lives: '♥︎'.repeat(Math.max(0, g.lives)), score: g.score
     });
     const target = ArcadeCore.pacTarget(g);
     document.getElementById('pacman-banner').textContent = target ? t('pacman.banner', { title: target.title }) : '';
@@ -1127,7 +1127,7 @@ function invadersShift(dx) {
 function invadersRender() {
     const g = invGame;
     document.getElementById('invaders-status').textContent = t('invaders.status', {
-        round: g.rounds + 1, lives: '♥'.repeat(Math.max(0, g.lives)), score: g.score
+        round: g.rounds + 1, lives: '♥︎'.repeat(Math.max(0, g.lives)), score: g.score
     });
     const period = ArcadeCore.PERIODS[g.period];
     // Le nom de la période, avec ses bornes sauf quand le nom les donne déjà (« 1789-1914 »).
