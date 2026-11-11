@@ -451,6 +451,18 @@
       "rafale_savant": {
         "name": "Rafale d'érudit",
         "desc": "Donner 20 bonnes réponses en une Rafale de 60 secondes."
+      },
+      "relief_explorateur": {
+        "name": "Explorateur du relief",
+        "desc": "Terminer 10 parties de « Relief : où est… ? »."
+      },
+      "relief_precis": {
+        "name": "Œil de géographe",
+        "desc": "Totaliser au moins 900 points sur une partie de dix manches de « Relief : où est… ? »."
+      },
+      "relief_complet": {
+        "name": "Du Nil à l'Himalaya",
+        "desc": "Totaliser au moins 700 points sur une partie de « Relief : où est… ? » portant sur toutes les catégories."
       }
     },
     "progress_fraction": "{current}/{target}",
@@ -3001,9 +3013,10 @@
     "physical_error": "Les données de la carte n'ont pas pu être chargées.",
     "physical_map_label": "Carte physique du monde",
     "physical_fiche_label": "Fiche de l'élément",
-    "physical_credit": "Relief et tracés : Natural Earth (domaine public), simplifiés. Les canaux et quelques détroits sont dessinés à la main, donc approximatifs. Les frontières viennent de la carte des pays.",
+    "physical_credit": "Relief et tracés : Natural Earth (domaine public), simplifiés. Les fiches sont rédigées à la main, en valeurs arrondies. Les canaux et quelques détroits sont dessinés à la main, donc approximatifs. Les frontières viennent de la carte des pays.",
     "physical_game_title": "Relief : où est… ?",
     "physical_game_desc": "Fleuves, mers, détroits, canaux, lacs, déserts et montagnes : on vous donne un nom, vous le placez sur le relief.",
+    "physical_remember": "À retenir :",
     "physical_hand": "Tracé à la main : approximatif.",
     "physical_doubt": "Définition discutable : certaines nomenclatures parlent de mer, d'autres de lac.",
     "physical_validate": "Valider",
@@ -3019,6 +3032,11 @@
     "physical_far": "Raté : à {km} de la bonne réponse. +{points} points.",
     "physical_empty": "Aucun élément dans les catégories choisies : activez-en au moins une.",
     "physical_end": "Partie terminée : {score} points sur {max}.",
+    "physical_record_first": "Premier score enregistré pour cette sélection : {score} points.",
+    "physical_record_new": "Nouveau record pour cette sélection ! L'ancien était de {previous} points.",
+    "physical_record_best": "Votre record pour cette sélection : {best} points.",
+    "physical_reward_xp": "+{n} XP",
+    "physical_end_exact": "{exact} placements en plein dans la cible sur {total}.",
     "physical_end_best": "Votre meilleur placement : {name} ({points} points).",
     "physical_end_worst": "À revoir : {name} ({points} points).",
     "history_title": "Cartes historiques",

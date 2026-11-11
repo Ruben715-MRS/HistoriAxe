@@ -167,9 +167,88 @@
         });
     }
 
+    // --- Fiches enrichies (assets/geo/physical-facts.json, rédigé à la main) ---------------------------------
+    // Les champs d'une fiche, dans l'ordre d'affichage, selon le genre : [clé, libellé]. `n` (« À retenir ») est un texte libre, à part.
+    var FACT_FIELDS = {
+        river: [['len', 'Longueur'], ['src', 'Source'], ['mouth', 'Embouchure'], ['cty', 'Pays traversés']],
+        sea: [['area', 'Superficie'], ['depth', 'Profondeur maximale'], ['cty', 'Pays riverains']],
+        strait: [['link', 'Relie'], ['w', 'Largeur'], ['cty', 'Pays riverains']],
+        canal: [['len', 'Longueur'], ['year', 'Ouverture'], ['link', 'Relie'], ['cty', 'Pays']],
+        lake: [['area', 'Superficie'], ['depth', 'Profondeur maximale'], ['cty', 'Pays riverains']],
+        desert: [['type', 'Type'], ['area', 'Superficie'], ['cty', 'Pays']],
+        mountain: [['top', 'Point culminant'], ['len', 'Longueur'], ['cty', 'Pays']]
+    };
+
+    // Les lignes { label, value } d'une fiche, dans l'ordre du genre, sans les champs absents. `fact` : l'entrée de physical-facts.json (ou rien).
+    function factRows(item, fact) {
+        if (!fact) return [];
+        return (FACT_FIELDS[item.k] || []).filter(function (f) { return fact[f[0]]; }).map(function (f) { return { label: f[1], value: fact[f[0]] }; });
+    }
+
+    // --- Récompenses : records, XP, trophées -----------------------------------------------------------------
+    // Même esprit que le Quiz des pays (js/geoQuizSessionCore.js) : le meilleur score de chaque SÉLECTION de catégories (dix manches sur les seuls
+    // fleuves ne se comparent pas à dix manches sur tout), les dernières parties, un cinquième des points en XP, des trophées.
+    var HISTORY_MAX = 30;
+
+    // La clé d'une sélection : « all » si tout (ou rien) est coché, sinon les genres triés, joints par « + ».
+    function configKey(kindIds) {
+        var ids = (kindIds || []).filter(function (id, i, all) { return kindById(id) && all.indexOf(id) === i; }).sort();
+        return ids.length === 0 || ids.length === KINDS.length ? 'all' : ids.join('+');
+    }
+
+    function emptyState() {
+        return { v: 1, best: {}, history: [], games: 0, exact: 0 };
+    }
+
+    function normalizeState(raw) {
+        var out = emptyState();
+        if (!raw || typeof raw !== 'object') return out;
+        if (raw.best && typeof raw.best === 'object') {
+            Object.keys(raw.best).forEach(function (k) {
+                var e = raw.best[k];
+                if (e && typeof e.score === 'number' && e.score > 0) out.best[k] = { score: Math.floor(e.score), at: typeof e.at === 'number' ? e.at : 0 };
+            });
+        }
+        if (Array.isArray(raw.history)) {
+            out.history = raw.history.filter(function (g) { return g && typeof g.at === 'number' && typeof g.score === 'number'; }).slice(0, HISTORY_MAX);
+        }
+        out.games = raw.games > 0 ? Math.floor(raw.games) : 0;
+        out.exact = raw.exact > 0 ? Math.floor(raw.exact) : 0;
+        return out;
+    }
+
+    // Enregistre une partie { at, key, score, exact, total }. Renvoie { state, isRecord, previous }.
+    function recordGame(state, game) {
+        var next = normalizeState(state);
+        var previous = next.best[game.key] || null;
+        var isRecord = game.score > 0 && (!previous || game.score > previous.score);
+        if (isRecord) next.best[game.key] = { score: game.score, at: game.at };
+        next.history.unshift({ at: game.at, key: game.key, score: game.score, exact: game.exact, total: game.total });
+        next.history = next.history.slice(0, HISTORY_MAX);
+        next.games += 1;
+        next.exact += game.exact || 0;
+        return { state: next, isRecord: isRecord, previous: previous };
+    }
+
+    // L'XP d'une partie : un cinquième des points, comme le Quiz des pays (200 au plus pour dix manches).
+    function xpFor(score) {
+        return Math.min(300, Math.max(0, Math.round(score / 5)));
+    }
+
+    // Les trophées qu'une partie fait gagner. `info` : { score, total, key, games } (games : parties jouées, celle-ci comprise).
+    function badgesEarned(info) {
+        var out = [];
+        if (info.games >= 10) out.push('relief_explorateur');
+        if (info.total >= ROUNDS && info.score >= 900) out.push('relief_precis');
+        if (info.total >= ROUNDS && info.key === 'all' && info.score >= 700) out.push('relief_complet');
+        return out;
+    }
+
     return {
         KINDS: KINDS, ROUNDS: ROUNDS, CLOSE_POINTS: CLOSE_POINTS, OCEAN_SCALE_KM: OCEAN_SCALE_KM,
         kindById: kindById, contains: contains, distanceTo: distanceTo, scaleKm: scaleKm, toleranceKm: toleranceKm, judge: judge,
-        formatKm: formatKm, pool: pool, draw: draw, capitalize: capitalize, hitOrder: hitOrder, boxArea: boxArea
+        formatKm: formatKm, pool: pool, draw: draw, capitalize: capitalize, hitOrder: hitOrder, boxArea: boxArea,
+        FACT_FIELDS: FACT_FIELDS, factRows: factRows,
+        HISTORY_MAX: HISTORY_MAX, configKey: configKey, emptyState: emptyState, normalizeState: normalizeState, recordGame: recordGame, xpFor: xpFor, badgesEarned: badgesEarned
     };
 }));

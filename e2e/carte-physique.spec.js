@@ -26,6 +26,10 @@ test('explorer : choisir un élément dans la liste le nomme, le met en surbrill
     await page.selectOption('#tool-physical-select', 'river-nil');
     await expect(page.locator('#tool-physical-fiche')).toContainText('Nil');
     await expect(page.locator('#tool-physical-fiche')).toContainText('Fleuve');
+    // La fiche enrichie : longueur, source, pays, et « À retenir ».
+    await expect(page.locator('#tool-physical-fiche .phys-facts')).toContainText('≈ 6 650 km');
+    await expect(page.locator('#tool-physical-fiche .phys-facts')).toContainText('Égypte');
+    await expect(page.locator('#tool-physical-fiche .phys-note')).toContainText('À retenir');
     expect(await page.evaluate(() => physMap.getFilter('sel-line'))).toEqual(['==', ['get', 'id'], 'river-nil']);
     // Décocher « Fleuves » retire les fleuves de la liste et efface la sélection.
     await page.locator('#tool-physical-kinds .tool-history-chip', { hasText: 'Fleuves' }).click();
@@ -70,12 +74,22 @@ test('le jeu : dix manches, la distance à la forme donne les points, rien n\'es
         await expect(page.locator('#tool-physical-validate')).toBeEnabled();
         await page.locator('#tool-physical-validate').click();
         await expect(page.locator('.phys-result')).toBeVisible();
+        // La fiche de la bonne réponse suit le résultat.
+        await expect(page.locator('#tool-physical-fiche .phys-note')).toBeVisible();
         const points = await page.evaluate(() => physGame.results[physGame.results.length - 1].points);
         if (i % 2 === 0) expect(points).toBe(100); else expect(points).toBeLessThan(30);
         await page.locator('#tool-physical-next').click();
     }
     await expect(page.locator('#tool-physical-prompt')).toContainText('Partie terminée');
     await expect(page.locator('#tool-physical-again')).toBeVisible();
+    // Les récompenses : XP (un cinquième des points), premier score enregistré et synchronisable, une partie comptée.
+    await expect(page.locator('#tool-physical-fiche')).toContainText('XP');
+    await expect(page.locator('#tool-physical-fiche')).toContainText('Premier score enregistré');
+    const state = await page.evaluate(() => JSON.parse(localStorage.getItem('historiaxe_physical_v1')));
+    expect(state.games).toBe(1);
+    expect(state.best.all.score).toBeGreaterThan(400);
+    expect(await page.evaluate(() => Object.keys(exportSyncableState()))).toContain('historiaxe_physical_v1');
+    expect(await page.evaluate(() => gamificationLoad().xp)).toBeGreaterThanOrEqual(80);
     await page.locator('#tool-physical-again').click();
     await expect(page.locator('#tool-physical-prompt')).toContainText('Où se trouve');
     // Revenir à « Explorer » rend la carte à la liste et efface la partie.

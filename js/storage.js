@@ -45,6 +45,9 @@ const TEAM_KEY = 'historiaxe_team_v1';
 // (zone, difficulté, longueur, chrono) sont propres à l'appareil, hors de SYNC_KEYS.
 const GEOQUIZ_KEY = 'historiaxe_geoquiz_v1';
 const GEOQUIZ_PREFS_KEY = 'historiaxe_geoquiz_prefs_v1';
+// Les records et les dernières parties du jeu « Relief : où est… ? » ({ v, best: { <sélection>: { score, at } }, history, games, exact },
+// js/physicalMapsCore.js) : synchronisés avec le compte, fusionnés par mergePhysical.
+const PHYSICAL_KEY = 'historiaxe_physical_v1';
 // Le vocabulaire hébreu du jeu « Mots essentiels » (js/lexiconGameCore.js) : { v: 1, words: { <numéro de Strong>: { box, lastReviewed,
 // failCount, successCount } } }, les mêmes boîtes à échéances que la révision des événements (js/srs.js). Synchronisé avec le compte :
 // la fusion entre appareils est la fusion générale (mergeValues), qui garde, mot par mot, la révision la plus récente.
@@ -74,7 +77,7 @@ const CLIO_KEY = 'historiaxe_clio_v1';
 // Clés dont le contenu est envoyé/reçu par la synchronisation cloud
 // (api/sync.js) — progression de jeu uniquement, jamais les préférences
 // d'affichage (SETTINGS_KEY), qui restent propres à chaque appareil.
-const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, LEXICON_KEY, GEMARA_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY];
+const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, PHYSICAL_KEY, LEXICON_KEY, GEMARA_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY];
 
 const DEFAULT_SETTINGS = {
     orientation: 'auto',
@@ -315,6 +318,17 @@ function geoQuizStateLoad() {
 
 function geoQuizStateSave(state) {
     try { localStorage.setItem(GEOQUIZ_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+// --- RELIEF : OÙ EST… ? (records, historique) ---
+function physicalStateLoad() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(PHYSICAL_KEY)); } catch (e) { raw = null; }
+    return typeof PhysicalMapsCore !== 'undefined' ? PhysicalMapsCore.normalizeState(raw) : (raw || {});
+}
+
+function physicalStateSave(state) {
+    try { localStorage.setItem(PHYSICAL_KEY, JSON.stringify(state)); } catch (e) {}
 }
 
 function geoQuizPrefsLoad() {
@@ -929,6 +943,33 @@ function mergeGeoQuiz(a, b) {
     return { v: 1, best, history, countries, daily, forms };
 }
 
+// Relief : pour chaque sélection, le meilleur score des deux appareils ; l'historique réuni sans doublon (le plus récent d'abord, 30 au plus) ;
+// les compteurs au maximum (une partie jouée sur les deux appareils n'est jamais comptée deux fois).
+function mergePhysical(a, b) {
+    if (!isPlainObject(a)) return b;
+    if (!isPlainObject(b)) return a;
+    const best = {};
+    [a.best, b.best].forEach(src => {
+        if (!isPlainObject(src)) return;
+        Object.keys(src).forEach(k => {
+            const e = src[k];
+            if (isPlainObject(e) && typeof e.score === 'number' && (!best[k] || e.score > best[k].score)) best[k] = e;
+        });
+    });
+    const seen = new Set();
+    const history = [].concat(Array.isArray(a.history) ? a.history : [], Array.isArray(b.history) ? b.history : [])
+        .filter(g => isPlainObject(g) && typeof g.at === 'number')
+        .filter(g => {
+            const id = g.at + '|' + g.key + '|' + g.score;
+            if (seen.has(id)) return false;
+            seen.add(id);
+            return true;
+        })
+        .sort((x, y) => y.at - x.at)
+        .slice(0, 30);
+    return { v: 1, best, history, games: Math.max(a.games || 0, b.games || 0), exact: Math.max(a.exact || 0, b.exact || 0) };
+}
+
 function mergeSyncableStates(local, cloud) {
     local = isPlainObject(local) ? local : {};
     cloud = isPlainObject(cloud) ? cloud : {};
@@ -937,6 +978,7 @@ function mergeSyncableStates(local, cloud) {
         if (key === STREAK_KEY) out[key] = mergeStreaks(local[key], cloud[key], 'lastPlayedDate');
         else if (key === WEEKLY_CHALLENGE_STREAK_KEY) out[key] = mergeStreaks(local[key], cloud[key], 'lastPlayedWeek');
         else if (key === GEOQUIZ_KEY) out[key] = mergeGeoQuiz(local[key], cloud[key]);
+        else if (key === PHYSICAL_KEY) out[key] = mergePhysical(local[key], cloud[key]);
         else out[key] = mergeValues(local[key], cloud[key]);
     });
     return out;
@@ -989,6 +1031,7 @@ function resetAllGameData() {
     try { localStorage.removeItem(CLIO_KEY); } catch (e) {}
     try { localStorage.removeItem(GEOQUIZ_KEY); } catch (e) {}
     try { localStorage.removeItem(GEOQUIZ_PREFS_KEY); } catch (e) {}
+    try { localStorage.removeItem(PHYSICAL_KEY); } catch (e) {}
     try { localStorage.removeItem(LEXICON_KEY); } catch (e) {}
     try { localStorage.removeItem(GEMARA_KEY); } catch (e) {}
     try { localStorage.removeItem(GEMARA_PREFS_KEY); } catch (e) {}
@@ -1010,7 +1053,7 @@ if (typeof module === 'object' && typeof module.exports === 'object') {
         getIsoWeekString, getLocalDateString, getDaysDifference, getTodayStringUTC, getStreakDayString, streakRecordToday, streakLoad, getStreakCount,
         DEFAULT_SETTINGS, ROUND_LENGTH_CHOICES, resolveRoundLength, roundLengthChoicesFor,
         activeRoundLengthChoice, mergeSyncableStates, mergeValues, mergeStreaks,
-        STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY, GEOQUIZ_KEY, mergeGeoQuiz, LEXICON_KEY, GEMARA_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY,
+        STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY, GEOQUIZ_KEY, mergeGeoQuiz, PHYSICAL_KEY, mergePhysical, LEXICON_KEY, GEMARA_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY,
         historyOutboxWith, historyOutboxWithout, HISTORY_OUTBOX_MAX
     };
 }

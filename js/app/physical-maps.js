@@ -10,13 +10,14 @@
 // (donc aucune police du réseau) : les noms sont dans la fiche et dans l'invite du jeu.
 
 const PHYS_DATA_URL = 'assets/geo/physical.json';
+const PHYS_FACTS_URL = 'assets/geo/physical-facts.json';
 const PHYS_RELIEF_URL = 'assets/geo/relief.webp';
 // L'image couvre toute la longitude, de 60° S à 80° N (voir build_relief).
 const PHYS_RELIEF_COORDS = [[-180, 80], [180, 80], [180, -60], [-180, -60]];
 const PHYS_SEA = { light: '#a9c9e3', dark: '#16283a' };
 const PHYS_BORDER = { light: '#5b4636', dark: '#e7d9c2' };
 
-let physData = null;          // { items, byId }
+let physData = null;          // { items, byId, facts } (facts : { <id>: fiche }, vide si le fichier des fiches n'est pas venu)
 let physDataPromise = null;
 let physMap = null;
 let physMapReady = false;
@@ -33,8 +34,11 @@ let physGame = null;          // { rounds, index, score, phase: 'place' | 'revea
 function physLoad() {
     if (physData) return Promise.resolve(true);
     if (physDataPromise) return physDataPromise;
-    physDataPromise = fetch(PHYS_DATA_URL).then(r => (r.ok ? r.json() : Promise.reject(r.status))).then(doc => {
-        physData = { items: doc.items, byId: new Map(doc.items.map(it => [it.id, it])) };
+    const get = url => fetch(url).then(r => (r.ok ? r.json() : Promise.reject(r.status)));
+    // Les fiches enrichies sont un plus : sans elles (hors-ligne, fichier manquant), la carte, la liste et le jeu marchent quand même.
+    const facts = get(PHYS_FACTS_URL).then(doc => doc.facts || {}).catch(() => ({}));
+    physDataPromise = Promise.all([get(PHYS_DATA_URL), facts]).then(([doc, factsDoc]) => {
+        physData = { items: doc.items, byId: new Map(doc.items.map(it => [it.id, it])), facts: factsDoc };
         return true;
     }).catch(() => {
         physDataPromise = null;   // on pourra réessayer au retour du réseau
@@ -194,16 +198,45 @@ function physShowItem(item) {
     title.className = 'tool-countries-name';
     title.textContent = kind.icon + ' ' + PhysicalMapsCore.capitalize(item.n);
     panel.appendChild(title);
+    physFactsInto(panel, item);
+}
+
+// Le sous-type, les lignes de la fiche (longueur, source, pays…), « À retenir », et les mises en garde (tracé à la main, définition discutable).
+function physFactsInto(panel, item) {
     const sub = document.createElement('p');
     sub.className = 'tool-small';
     sub.textContent = PhysicalMapsCore.capitalize(item.s);
     panel.appendChild(sub);
+    const fact = physData.facts[item.id];
+    const rows = PhysicalMapsCore.factRows(item, fact);
+    if (rows.length) {
+        const list = document.createElement('dl');
+        list.className = 'phys-facts';
+        rows.forEach(r => {
+            const dt = document.createElement('dt');
+            dt.textContent = r.label;
+            const dd = document.createElement('dd');
+            dd.textContent = r.value;
+            list.appendChild(dt);
+            list.appendChild(dd);
+        });
+        panel.appendChild(list);
+    }
+    if (fact && fact.n) {
+        const note = document.createElement('p');
+        note.className = 'phys-note';
+        const lead = document.createElement('strong');
+        lead.textContent = t('tools.physical_remember') + ' ';
+        note.appendChild(lead);
+        note.appendChild(document.createTextNode(fact.n));
+        panel.appendChild(note);
+    }
     [[item.h, 'tools.physical_hand'], [item.d, 'tools.physical_doubt']].forEach(([flag, key]) => {
         if (!flag) return;
-        const note = document.createElement('p');
-        note.className = 'tool-small';
-        note.textContent = t(key);
-        panel.appendChild(note);
+        const warn = document.createElement('p');
+        warn.className = 'tool-small';
+        warn.textContent = t(key);
+        panel.appendChild(warn);
     });
 }
 
@@ -381,7 +414,7 @@ function toolPhysicalStart() {
         physEl('tool-physical-progress').textContent = '';
         return;
     }
-    physGame = { rounds: PhysicalMapsCore.draw(items, PhysicalMapsCore.ROUNDS, Math.random), index: 0, score: 0, phase: 'place', guess: null, results: [] };
+    physGame = { kinds: Array.from(physKinds), rounds: PhysicalMapsCore.draw(items, PhysicalMapsCore.ROUNDS, Math.random), index: 0, score: 0, phase: 'place', guess: null, results: [] };
     physShowRound();
 }
 
@@ -440,7 +473,7 @@ function toolPhysicalValidate() {
     const verdict = PhysicalMapsCore.judge(item, physGame.guess[0], physGame.guess[1]);
     physGame.phase = 'reveal';
     physGame.score += verdict.points;
-    physGame.results.push({ item, points: verdict.points });
+    physGame.results.push({ item, points: verdict.points, verdict: verdict.verdict });
     physSetAnswer(item.id);
     if (physMapReady && verdict.km > 0) {
         physMap.getSource('link').setData({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [physGame.guess, verdict.nearest] } }] });
@@ -460,13 +493,14 @@ function toolPhysicalValidate() {
     physSetButtons(false, true, false);
 }
 
-// Les mêmes lignes que la fiche d'exploration, à la suite du résultat.
+// La fiche complète de l'élément, à la suite du résultat : c'est le moment où l'on retient.
 function physShowItemInto(panel, item) {
     const kind = PhysicalMapsCore.kindById(item.k);
-    const sub = document.createElement('p');
-    sub.className = 'tool-small';
-    sub.textContent = kind.icon + ' ' + PhysicalMapsCore.capitalize(item.n) + ' : ' + item.s + (item.h ? '. ' + t('tools.physical_hand') : '') + (item.d ? ' ' + t('tools.physical_doubt') : '');
-    panel.appendChild(sub);
+    const title = document.createElement('h3');
+    title.className = 'tool-countries-name';
+    title.textContent = kind.icon + ' ' + PhysicalMapsCore.capitalize(item.n);
+    panel.appendChild(title);
+    physFactsInto(panel, item);
 }
 
 function toolPhysicalNext() {
@@ -489,12 +523,49 @@ function physShowEnd() {
     const panel = physFiche();
     const sorted = physGame.results.slice().sort((a, b) => b.points - a.points);
     [[sorted[0], 'tools.physical_end_best'], [sorted[sorted.length - 1], 'tools.physical_end_worst']].forEach(([r, key]) => {
-        if (!r || (key === 'tools.physical_end_worst' && sorted.length < 2)) return;
+        // Rien à distinguer si toutes les manches valent autant (partie parfaite, ou toutes ratées) ; « à revoir » seulement s'il y a mieux.
+        if (!r || sorted[0].points === sorted[sorted.length - 1].points) return;
         const p = document.createElement('p');
         p.className = 'tool-small';
         p.textContent = t(key, { name: PhysicalMapsCore.capitalize(r.item.n), points: r.points });
         panel.appendChild(p);
     });
     physSetButtons(false, false, true);
+    physRewardLines(panel);
     if (physMapReady) physMap.fitBounds([[-180, -58], [180, 78]], { padding: 4, duration: 400 });
+}
+
+// Fin d'une partie menée à son terme : placements dans la cible, record de la sélection (enregistré et synchronisé), XP (un cinquième des points,
+// comme le Quiz des pays : elle nourrit aussi la ligue de la semaine), trophées, et la série du jour. Ajoute ses lignes à la fiche.
+function physRewardLines(panel) {
+    const core = PhysicalMapsCore;
+    const add = (text, strong) => {
+        const p = document.createElement('p');
+        p.className = strong ? 'phys-result is-exact' : 'tool-small';
+        p.textContent = text;
+        panel.appendChild(p);
+    };
+    const total = physGame.rounds.length;
+    const exact = physGame.results.filter(r => r.verdict === 'exact').length;
+    add(t('tools.physical_end_exact', { exact: exact, total: total }));
+    const key = core.configKey(physGame.kinds);
+    const rec = core.recordGame(physicalStateLoad(), { at: Date.now(), key: key, score: physGame.score, exact: exact, total: total });
+    physicalStateSave(rec.state);
+    if (typeof syncPushProgress === 'function') syncPushProgress();
+    if (!rec.previous) add(t('tools.physical_record_first', { score: physGame.score }));
+    else if (rec.isRecord) add(t('tools.physical_record_new', { previous: rec.previous.score }), true);
+    else add(t('tools.physical_record_best', { best: rec.previous.score }));
+    const xp = core.xpFor(physGame.score);
+    if (xp > 0 && typeof awardXP === 'function') {
+        const info = awardXP(xp, 'Relief : où est… ?');
+        const awarded = info ? info.xpAwarded : 0;
+        if (awarded > 0) {
+            if (typeof addRecapLogEntry === 'function') addRecapLogEntry(awarded, 0);
+            add(t('tools.physical_reward_xp', { n: awarded }), true);
+        }
+    }
+    if (typeof unlockBadge === 'function') {
+        core.badgesEarned({ score: physGame.score, total: total, key: key, games: rec.state.games }).forEach(unlockBadge);
+    }
+    if (typeof streakOnGameFinished === 'function') streakOnGameFinished();
 }

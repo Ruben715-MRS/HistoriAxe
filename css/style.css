@@ -16296,3 +16296,26 @@ body[data-view-profile="religieux"] .league-btn {
 
 :root[data-theme="dark"] .phys-result.is-exact { color: #4ade80; }
 :root[data-theme="dark"] .phys-result.is-far { color: #f87171; }
+
+.phys-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 12px;
+    margin: 6px 0;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.phys-facts dt {
+    font-weight: 700;
+}
+
+.phys-facts dd {
+    margin: 0;
+}
+
+.phys-note {
+    margin: 6px 0;
+    font-size: 14px;
+    color: var(--text-dark);
+}

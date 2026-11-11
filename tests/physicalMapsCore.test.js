@@ -127,3 +127,124 @@ test('le fichier de relief existe, en WebP', () => {
     assert.equal(buf.slice(0, 4).toString(), 'RIFF');
     assert.equal(buf.slice(8, 12).toString(), 'WEBP');
 });
+
+// --- Récompenses : records, XP, trophées, synchronisation -------------------------------------------------------
+test('la clé de sélection : « all » si tout ou rien, sinon les genres triés', () => {
+    assert.equal(P.configKey([]), 'all');
+    assert.equal(P.configKey(P.KINDS.map(k => k.id)), 'all');
+    assert.equal(P.configKey(['river', 'sea']), 'river+sea');
+    assert.equal(P.configKey(['sea', 'river', 'river', 'inconnu']), 'river+sea');
+});
+
+test('un record par sélection ; l\'historique est borné ; les compteurs montent', () => {
+    let state = P.emptyState();
+    let r = P.recordGame(state, { at: 1, key: 'all', score: 500, exact: 4, total: 10 });
+    assert.equal(r.isRecord, true); assert.equal(r.previous, null);
+    r = P.recordGame(r.state, { at: 2, key: 'all', score: 400, exact: 3, total: 10 });
+    assert.equal(r.isRecord, false); assert.equal(r.previous.score, 500);
+    r = P.recordGame(r.state, { at: 3, key: 'river', score: 400, exact: 2, total: 10 });
+    assert.equal(r.isRecord, true, 'une autre sélection a son propre record');
+    assert.equal(r.state.games, 3); assert.equal(r.state.exact, 9);
+    assert.deepEqual(Object.keys(r.state.best).sort(), ['all', 'river']);
+    for (let i = 0; i < 40; i++) r = P.recordGame(r.state, { at: 10 + i, key: 'all', score: 1, exact: 0, total: 10 });
+    assert.equal(r.state.history.length, P.HISTORY_MAX);
+    assert.equal(r.state.history[0].at, 49, 'le plus récent d\'abord');
+    assert.equal(P.recordGame(P.emptyState(), { at: 1, key: 'all', score: 0, exact: 0, total: 10 }).isRecord, false, 'zéro n\'est pas un record');
+});
+
+test('normalizeState rejette le bruit', () => {
+    assert.deepEqual(P.normalizeState(null), P.emptyState());
+    assert.deepEqual(P.normalizeState('x'), P.emptyState());
+    const s = P.normalizeState({ best: { all: { score: 'a' }, river: { score: 300.7, at: 5 } }, history: [{ at: 1 }, { at: 2, score: 3 }], games: -2, exact: 7.9 });
+    assert.deepEqual(s.best, { river: { score: 300, at: 5 } });
+    assert.equal(s.history.length, 1);
+    assert.equal(s.games, 0); assert.equal(s.exact, 7);
+});
+
+test('l\'XP : un cinquième des points, comme le Quiz des pays', () => {
+    assert.equal(P.xpFor(1000), 200);
+    assert.equal(P.xpFor(503), 101);
+    assert.equal(P.xpFor(0), 0);
+    assert.equal(P.xpFor(99999), 300);
+    assert.equal(P.xpFor(1000), require('../js/geoQuizSessionCore.js').xpFor(1000), 'même barème');
+});
+
+test('les trophées : dix parties, 900 points, 700 points sur tout', () => {
+    const earned = i => P.badgesEarned(Object.assign({ score: 0, total: 10, key: 'all', games: 1 }, i));
+    assert.deepEqual(earned({}), []);
+    assert.deepEqual(earned({ games: 10 }), ['relief_explorateur']);
+    assert.deepEqual(earned({ score: 900 }), ['relief_precis', 'relief_complet']);
+    assert.deepEqual(earned({ score: 900, key: 'river' }), ['relief_precis']);
+    assert.deepEqual(earned({ score: 750, key: 'all' }), ['relief_complet']);
+    assert.deepEqual(earned({ score: 1000, total: 5 }), [], 'une petite sélection (cinq manches) ne donne pas de trophée de score');
+    const gam = fs.readFileSync(path.join(root, 'js/gamification.js'), 'utf8');
+    ['relief_explorateur', 'relief_precis', 'relief_complet'].forEach(id => {
+        assert.ok(gam.includes(`id: "${id}"`), id + ' dans BADGES_CONFIG');
+        assert.ok(JSON.parse(fs.readFileSync(path.join(root, 'ui/fr.json'), 'utf8')).gamification.badges[id].name, id + ' dans ui/fr.json');
+    });
+});
+
+test('la synchronisation : clé dans SYNC_KEYS, fusion sans perte ni doublon', () => {
+    const S = require('../js/storage.js');
+    const storage = fs.readFileSync(path.join(root, 'js/storage.js'), 'utf8');
+    assert.match(storage, /const SYNC_KEYS = \[[^\]]*PHYSICAL_KEY/);
+    assert.match(storage, /removeItem\(PHYSICAL_KEY\)/, 'effacée à la réinitialisation');
+    const a = { v: 1, best: { all: { score: 500, at: 1 }, river: { score: 200, at: 2 } }, history: [{ at: 2, key: 'river', score: 200 }, { at: 1, key: 'all', score: 500 }], games: 2, exact: 5 };
+    const b = { v: 1, best: { all: { score: 700, at: 9 } }, history: [{ at: 9, key: 'all', score: 700 }, { at: 1, key: 'all', score: 500 }], games: 3, exact: 4 };
+    const m = S.mergePhysical(a, b);
+    assert.deepEqual(m.best, { all: { score: 700, at: 9 }, river: { score: 200, at: 2 } });
+    assert.deepEqual(m.history.map(g => g.at), [9, 2, 1], 'la partie jouée sur les deux n\'est comptée qu\'une fois');
+    assert.equal(m.games, 3); assert.equal(m.exact, 5);
+    assert.deepEqual(S.mergePhysical(b, a).best, m.best);
+    assert.deepEqual(S.mergePhysical(a, undefined), a);
+    assert.deepEqual(S.mergeSyncableStates({ [S.PHYSICAL_KEY]: a }, { [S.PHYSICAL_KEY]: b })[S.PHYSICAL_KEY].best, m.best);
+});
+
+// --- Fiches enrichies ------------------------------------------------------------------------------------------------
+const factsDoc = JSON.parse(fs.readFileSync(path.join(root, 'assets/geo/physical-facts.json'), 'utf8'));
+
+test('chaque élément a sa fiche, et rien que les champs de son genre', () => {
+    const ids = new Set(items.map(i => i.id));
+    assert.deepEqual(Object.keys(factsDoc.facts).filter(id => !ids.has(id)), [], 'fiche sans élément');
+    items.forEach(it => {
+        const f = factsDoc.facts[it.id];
+        assert.ok(f, it.id + ' : pas de fiche');
+        const allowed = new Set(P.FACT_FIELDS[it.k].map(x => x[0]).concat(['n']));
+        Object.keys(f).forEach(k => assert.ok(allowed.has(k), `${it.id} : champ « ${k} » hors du genre ${it.k}`));
+        Object.values(f).forEach(v => assert.ok(typeof v === 'string' && v.trim() === v && v.length > 1, it.id + ' : valeur vide ou mal formée'));
+        assert.ok(f.n && f.n.length >= 30, it.id + ' : « À retenir » manquant ou trop court');
+        assert.ok(f.n.endsWith('.'), it.id + ' : « À retenir » sans point final');
+        assert.ok(P.factRows(it, f).length >= 1, it.id + ' : aucune ligne');
+    });
+});
+
+test('les champs essentiels : un fleuve a une longueur et une embouchure, un canal une date, une montagne un sommet (sauf le Kunlun)', () => {
+    items.forEach(it => {
+        const f = factsDoc.facts[it.id];
+        if (it.k === 'river') { assert.ok(f.len && f.mouth && f.cty && f.src, it.id); assert.match(f.len, /^≈ [\d  ]+ km$/, it.id); }
+        if (it.k === 'canal') assert.ok(f.len && f.year && f.link && f.cty, it.id);
+        if (it.k === 'strait') assert.ok(f.link && f.cty, it.id);
+        if (it.k === 'mountain' && it.id !== 'mountain-kunlun') assert.match(f.top, /, [\d  ]+ m$/, it.id);
+        if (it.k === 'desert') assert.ok(f.type && f.area && f.cty, it.id);
+    });
+});
+
+test('quelques repères qu\'il ne faut pas déformer', () => {
+    const F = id => factsDoc.facts[id];
+    assert.match(F('mountain-himalaya').top, /Everest, 8 849 m/);
+    assert.match(F('mountain-alpes').top, /mont Blanc, 4 806 m/);
+    assert.match(F('river-nil').len, /6 650/);
+    assert.match(F('canal-canal-de-suez').year, /1869/);
+    assert.match(F('canal-canal-de-panama').year, /1914/);
+    assert.match(F('lake-lac-baikal').depth, /1 642 m/);
+    assert.match(F('desert-sahara').area, /9,2 millions/);
+    assert.match(F('river-danube').cty, /Allemagne.*Ukraine/);
+    assert.equal(F('river-danube').cty.split(', ').length, 10, 'dix pays');
+});
+
+test('factRows : l\'ordre du genre, sans les champs absents ; sans fiche, rien', () => {
+    const rows = P.factRows({ k: 'river' }, { mouth: 'mer', len: '≈ 1 km', n: 'x' });
+    assert.deepEqual(rows.map(r => r.label), ['Longueur', 'Embouchure']);
+    assert.deepEqual(P.factRows({ k: 'river' }, undefined), []);
+    assert.deepEqual(P.factRows({ k: 'inconnu' }, { len: 'x' }), []);
+});
