@@ -178,7 +178,8 @@ function renderPlayerCountry(current) {
     countries.forEach(function (c) {
         const opt = document.createElement('option');
         opt.value = c.code;
-        opt.textContent = c.label;
+        // Drapeau en emoji (isoToFlagEmoji, js/geoMap.js) devant le nom.
+        opt.textContent = (typeof isoToFlagEmoji === 'function' ? isoToFlagEmoji(c.code) + ' ' : '') + c.label;
         select.appendChild(opt);
     });
     select.value = current || '';
