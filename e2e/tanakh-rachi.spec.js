@@ -73,3 +73,16 @@ test('Rachi en français : « Français » montre la traduction, « Hébreu et f
     await expect(page.locator('.tanakh-comm').first()).toBeVisible();
     await expect(page.locator('.tanakh-comm-fr')).toHaveCount(0);
 });
+
+test('plusieurs commentateurs cochés s\'affichent ensemble, chacun avec son étiquette hébraïque', async ({ page }) => {
+    await page.locator('#tool-tanakh-comm-rashi').check();
+    await expect(page.locator('.tanakh-comm-rashi').first()).toBeVisible();
+    await expect(page.locator('.tanakh-comm-tag')).toHaveCount(0);   // un seul exégète : pas d'étiquette
+    await page.locator('#tool-tanakh-comm-ramban').check();
+    await expect(page.locator('.tanakh-comm-ramban').first()).toBeVisible();
+    await expect(page.locator('.tanakh-comm-tag').first()).toBeVisible();
+    await expect(page.locator('#tool-tanakh-comm-summary')).toContainText('Rachi, Ramban');
+    await page.locator('#tool-tanakh-comm-rashi').uncheck();
+    await expect(page.locator('.tanakh-comm-rashi')).toHaveCount(0);
+    await expect(page.locator('.tanakh-comm-ramban').first()).toBeVisible();
+});

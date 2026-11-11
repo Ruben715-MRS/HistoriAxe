@@ -7,9 +7,9 @@
 // Les livres en plusieurs parties (Samuel, Rois, les douze petits prophètes…) gardent leurs chapitres numérotés par partie.
 // Ketiv et qere : même convention que le rouleau (js/torahCore.js). Tout ce qui vient du texte passe par textContent.
 // Commentateurs : le panneau repliable « Commentateurs » liste les exégètes du registre TANAKH_COMMENTATORS, une case chacun ;
-// plusieurs peuvent être cochés ensemble, chacun sous le verset. Aujourd'hui : Rachi seul (Torah seulement).
+// plusieurs peuvent être cochés ensemble, chacun sous le verset. Aujourd'hui : Rachi, Ibn Ezra, Ramban et Sforno (Torah seulement), par ordre chronologique.
 // Pour ajouter un exégète : une entrée du registre, ses fichiers data/tanakh/<préfixe><livre>.json (même format que Rachi :
-// chapters[chapitre][verset] = [commentaires]) et la clé qui le déclare dans index.json (`rashi` pour Rachi).
+// chapters[chapitre][verset] = [commentaires] ; scripts/build_commentary.js) et la clé qui le déclare dans index.json (`rashi` pour Rachi).
 // Rachi : data/tanakh/rashi-<livre>.json, produit par scripts/build_rashi.js, chargé à la première coche. La traduction française
 // (data/tanakh/rashi-fr-<livre>.json, scripts/rashi_fr.js) n'est chargée que pour un livre terminé (`rashiFr` dans index.json) :
 // « Hébreu » montre Rachi en hébreu, « Français » sa traduction, « Hébreu et français » les deux ; sans traduction, Rachi reste
@@ -22,6 +22,9 @@ const TANAKH_GROUPS = [['torah', 'tools.tanakh_group_torah'], ['nevi', 'tools.ta
 // `source` : la clé i18n de sa mention de source ; `color` : la couleur de sa bordure.
 const TANAKH_COMMENTATORS = [
     { id: 'rashi', name: 'Rachi', he: 'רש״י', group: ['torah'], hasKey: 'rashi', frKey: 'rashiFr', file: 'rashi-', frFile: 'rashi-fr-', source: 'tools.tanakh_rashi_source', color: '#7c8aa5' },
+    { id: 'ibnezra', name: 'Ibn Ezra', he: 'אבן עזרא', group: ['torah'], hasKey: 'ibnezra', file: 'ibnezra-', source: 'tools.tanakh_ibnezra_source', color: '#2f8f83' },
+    { id: 'ramban', name: 'Ramban', he: 'רמב״ן', group: ['torah'], hasKey: 'ramban', file: 'ramban-', source: 'tools.tanakh_ramban_source', color: '#b5651d' },
+    { id: 'sforno', name: 'Sforno', he: 'ספורנו', group: ['torah'], hasKey: 'sforno', file: 'sforno-', source: 'tools.tanakh_sforno_source', color: '#8e5aa8' },
 ];
 let tanakhIndex = null;   // data/tanakh/index.json
 const tanakhLoaded = {};  // id -> livre chargé
@@ -323,7 +326,7 @@ function tanakhCommBlock(comm, data, verse, tagged) {
     return out;
 }
 
-// Un commentaire : le texte avec <b> (mot commenté) et <small> (variante). Les balises deviennent des éléments créés ici ; le
+// Un commentaire : le texte avec <b> (mot commenté), <i> (citation) et <small> (variante). Les balises deviennent des éléments créés ici ; le
 // reste passe par des nœuds texte, jamais par du HTML brut. « Sans voyelles » retire aussi les voyelles du commentaire.
 function tanakhCommComment(comm, raw, lang) {
     const p = document.createElement('p');
@@ -332,8 +335,8 @@ function tanakhCommComment(comm, raw, lang) {
     p.lang = lang;
     p.dir = lang === 'fr' ? 'ltr' : 'rtl';
     let target = p;
-    raw.split(/(<\/?(?:b|small)>)/).forEach(part => {
-        const tag = /^<(\/?)(b|small)>$/.exec(part);
+    raw.split(/(<\/?(?:b|i|small)>)/).forEach(part => {
+        const tag = /^<(\/?)(b|i|small)>$/.exec(part);
         if (!tag) {
             if (!part) return;
             const text = tanakhState.vowels === 'full' || lang === 'fr' ? part : TorahCore.stripMarks(part, 'consonants');
