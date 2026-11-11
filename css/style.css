@@ -16563,6 +16563,9 @@ body[data-view-profile="religieux"] .league-btn {
    (--torah-font sur .tk-book, ou la police en ligne des aperçus). Les règles plus précises placées après gardent leur valeur. */
 .torah-reader * { font-family: inherit; }
 .torah-reader.hidden { display: none; }
+/* body > [id^="screen-"] ajoute déjà la zone de sécurité haute à chaque écran ; la barre du rouleau la prend en charge
+   elle-même : sans cette règle, elle était appliquée deux fois, d'où l'espace vide au-dessus de « Retour - Béréchit - ? ». */
+#screen-torah-reader { padding-top: 0; }
 .torah-reader-bar { flex: none; display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; gap: 12px; padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px; touch-action: manipulation; background: var(--tk-paper); border-bottom: 1px solid var(--tk-heavy); }
 .torah-reader .back-btn { position: static; z-index: auto; flex: none; margin: 0; }
 .torah-reader-title { justify-self: center; min-height: 44px; min-width: 180px; padding: 6px 18px; border: 0; border-radius: 14px; background: var(--tk-accent); color: var(--tk-ink); font-size: 18px; font-weight: 600; cursor: pointer; }
