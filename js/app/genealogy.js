@@ -556,15 +556,20 @@ function genCatChrono(body) {
     });
     body.appendChild(anchors);
     body.appendChild(genEl('p', 'gen-cat-note', t('tools.genealogy_chrono_gap')));
-    // Le choix du chronologue.
+    // Le choix : la tradition (Seder Olam) ou l'un des quatre chronologues.
     const field = genEl('label', 'gen-chrono-field', t('tools.genealogy_chrono_scholar') + ' ');
     const select = genEl('select', 'tool-input');
     select.id = 'gen-chrono-scholar';
-    G.SCHOLARS.forEach(s => { const o = genEl('option', '', G.SCHOLAR_NAMES[s]); o.value = s; select.appendChild(o); });
+    const optTrad = genEl('option', '', t('tools.genealogy_chrono_tradition'));
+    optTrad.value = 'tradition';
+    select.appendChild(optTrad);
+    G.SCHOLARS.forEach(sc => { const o = genEl('option', '', G.SCHOLAR_NAMES[sc]); o.value = sc; select.appendChild(o); });
     select.value = genChronoScholar;
     select.onchange = () => { genChronoScholar = select.value; genCatRender(); };
     field.appendChild(select);
     body.appendChild(field);
+    const trad = genChronoScholar === 'tradition';
+    if (trad) body.appendChild(genEl('p', 'gen-cat-note', G.TRADITION_METHOD));
     [['judah', G.JUDAH], ['israel', G.ISRAEL]].forEach(([key, kings]) => {
         body.appendChild(genEl('h4', 'gen-chrono-h', t('tools.genealogy_cat_' + key)));
         const table = genEl('div', 'gen-chrono-table');
@@ -581,10 +586,30 @@ function genCatChrono(body) {
             }
             row.appendChild(name);
             row.appendChild(genEl('div', 'gen-chrono-len', king.length));
-            row.appendChild(genEl('div', 'gen-chrono-dates', G.dateOf(king, genChronoScholar)));
+            row.appendChild(trad ? genChronoTradCell(king) : genEl('div', 'gen-chrono-dates', G.dateOf(king, genChronoScholar)));
             table.appendChild(row);
         });
         body.appendChild(table);
     });
     body.appendChild(genEl('p', 'gen-cat-note', t('tools.genealogy_chrono_source', { src: G.CHRONOLOGY_SOURCE })));
+}
+
+// La case « Tradition » d'un roi : les années de la création (✓ ancré, ≈ ajusté) et en dessous les années avant J.-C. ; pour un roi d'Israël, l'année du roi de Juda.
+function genChronoTradCell(king) {
+    const G = GenealogyChronology;
+    const cell = genEl('div', 'gen-chrono-dates is-trad');
+    const tr = G.traditional(king);
+    if (!tr) { cell.textContent = '—'; return cell; }
+    if (tr.sync && tr.status === 'sync') {
+        cell.appendChild(genEl('span', 'gen-chrono-sync', t('tools.genealogy_chrono_sync', { year: tr.sync.year, king: t('tools.genealogy_chrono_king_' + tr.sync.of) })));
+        return cell;
+    }
+    const mark = tr.status === 'anchor' ? ' ✓' : (tr.status === 'approx' ? ' ≈' : '');
+    const am = tr.end !== undefined && tr.end !== tr.start ? tr.start + '–' + tr.end : String(tr.start);
+    const bc = tr.end !== undefined && tr.end !== tr.start ? tr.startBce + '–' + tr.endBce : String(tr.startBce);
+    cell.appendChild(genEl('span', 'gen-chrono-am', t('tools.genealogy_chrono_trad_am', { am: am }) + mark));
+    cell.appendChild(genEl('span', 'gen-chrono-bce', t('tools.genealogy_chrono_trad_bce', { bce: bc })));
+    if (tr.note) cell.title = tr.note;
+    if (tr.sync) cell.title = (cell.title ? cell.title + ' ' : '') + tr.sync.ref;
+    return cell;
 }

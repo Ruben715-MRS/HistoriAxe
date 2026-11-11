@@ -122,6 +122,67 @@
     ];
     var CHRONOLOGY_SOURCE = 'Durées : 1 et 2 Rois, 2 Chroniques. Dates : tableaux de Wikipédia (Kings of Judah ; Kings of Israel and Judah), d\'après Albright, Thiele, Galil et Kitchen.';
 
+    // --- La datation de la tradition, roi par roi ------------------------------------------------------------------------------------------
+    // Le Seder Olam ne donne pas de date par roi : il donne les durées, des synchronismes (« la n-ième année de tel roi ») et quatre totaux que j'ai lus dans
+    // le texte (Sefaria, Seder Olam Rabba 15 à 28) :
+    //  - Roboam règne 17 ans et Abija 3 : Asa commence la 20e année de Jéroboam (SO 16) ; Asa règne 41 ans ;
+    //  - 155 ans de la fondation du Temple (4e année de Salomon, 2928) à la réfection de Joas, en sa 23e année (SO 18) ;
+    //  - 218 ans de la réfection de Joas à celle de Josias, en sa 18e année (SO 24) ;
+    //  - le premier Temple tient 410 ans (Yoma 9a) : de 2928 à 3338.
+    // Les dates additionnent ces durées à partir de la division du royaume (2964). `status` : 'anchor' (ancré par un de ces totaux), 'chain' (déduit en
+    // ajoutant les durées), 'approx' (ajusté, à ± quelques années). L'année N de la création est 3761 − N av. J.-C. Les règnes se suivent (la fin de l'un est
+    // le début de l'autre), sauf deux chevauchements : les 16 ans de Jotham sont dans les 52 d'Ozias (SO 19 : Jotham juge le peuple pendant la maladie
+    // d'Ozias ; seul ce chevauchement rend exact l'écart de 218 ans) ; Josaphat et Joram se chevauchent de 4 ans (le texte dit 7 ans, SO 17, mais 7 ans donneraient 152 ans
+    // au lieu de 155 : on retient 4, qui retombe sur les 155 ans, sur la fin en 3338 et sur le tableau de Chabad à un an près).
+    var TRAD = {
+        rehoboam: [2964, 2981, 'anchor'], abijam: [2981, 2984, 'anchor'], asa_roi: [2984, 3025, 'anchor'], josaphat: [3025, 3050, 'anchor'],
+        joram_roi: [3046, 3054, 'approx'], achazia: [3054, 3055, 'approx'], athalie: [3055, 3061, 'approx'], joas: [3061, 3101, 'anchor'],
+        amatsia: [3101, 3130, 'chain'], azaria: [3130, 3182, 'chain'], jotham_roi: [3166, 3182, 'approx'], achaz: [3182, 3198, 'chain'],
+        ezechias: [3198, 3227, 'chain'], manasse_roi: [3227, 3282, 'chain'], amon_roi: [3282, 3284, 'chain'], josias: [3284, 3315, 'anchor'],
+        shallum_josias: [3315, 3315, 'chain'], jehoiakim: [3315, 3326, 'chain'], jeconiah: [3326, 3326, 'chain'], zedekiah: [3326, 3337, 'anchor']
+    };
+    var TRAD_NOTES = {
+        joram_roi: "Le Seder Olam le fait régner dès la 19e année de Josaphat (SO 17) ; les 155 ans de SO 18 n'en laissent que 4 de chevauchement.",
+        jotham_roi: "Ses 16 ans sont les derniers des 52 d'Ozias (SO 19).",
+        shallum_josias: "Trois mois (2 Rois 23:31).", jeconiah: "Trois mois et dix jours (2 Chroniques 36:9).",
+        zedekiah: "Sa 11e année s'achève avec la destruction du Temple, en 3338 (les deux règnes de trois mois font l'écart d'un an)."
+    };
+    // Les rois d'Israël : les Rois donnent à chacun l'année du roi de Juda où il commence. Pour ceux qui commencent sous Asa, Josaphat et Joas (dont la date est
+    // ancrée), on en tire l'année de la création ; au-delà, les synchronismes se contredisent (Zacharie, Challoum, Menahem, Pekahya et Pekah sont rattachés aux
+    // années d'Ozias, dont Jéroboam II enterre trois successeurs, SO 19) : on donne seulement le synchronisme.
+    var ISRAEL_SYNC = {
+        jeroboam: { of: null, year: 1, ref: '1 Rois 12 : à la division du royaume' },
+        nadab_jer: { of: 'asa_roi', year: 2, ref: '1 Rois 15:25' }, baasha: { of: 'asa_roi', year: 3, ref: '1 Rois 15:33' },
+        elah_israel: { of: 'asa_roi', year: 26, ref: '1 Rois 16:8' }, zimri: { of: 'asa_roi', year: 27, ref: '1 Rois 16:15' },
+        omri: { of: 'asa_roi', year: 31, ref: '1 Rois 16:23' }, achab: { of: 'asa_roi', year: 38, ref: '1 Rois 16:29' },
+        achazia_israel: { of: 'josaphat', year: 17, ref: '1 Rois 22:52' }, joram_israel: { of: 'josaphat', year: 18, ref: '2 Rois 3:1' },
+        jehu: { of: 'joas', year: -5, ref: '2 Rois 12:2 (Joas commence la 7e année de Jéhu)' },
+        jehoachaz_israel: { of: 'joas', year: 23, ref: '2 Rois 13:1' }, joas_israel: { of: 'joas', year: 37, ref: '2 Rois 13:10' },
+        jeroboam_ii: { of: 'amatsia', year: 15, ref: '2 Rois 14:23' },
+        zacharie: { of: 'azaria', year: 38, ref: '2 Rois 15:8', only: true }, challoum: { of: 'azaria', year: 39, ref: '2 Rois 15:13', only: true },
+        menahem: { of: 'azaria', year: 39, ref: '2 Rois 15:17', only: true }, pekahya: { of: 'azaria', year: 50, ref: '2 Rois 15:23', only: true },
+        pekah: { of: 'azaria', year: 52, ref: '2 Rois 15:27', only: true }, osee: { of: 'achaz', year: 12, ref: '2 Rois 17:1', only: true }
+    };
+    var ISRAEL_ID_BY_NAME = { 'Zacharie': 'zacharie', 'Challoum': 'challoum', 'Menahem': 'menahem', 'Pekahya': 'pekahya', 'Pekah': 'pekah', 'Osée': 'osee' };
+    function syncKey(king) { return king.id || ISRAEL_ID_BY_NAME[king.fr] || null; }
+    function judahStart(id) { return TRAD[id] ? TRAD[id][0] : null; }
+    // Les dates de la tradition d'un roi : { start, end (années de la création), startBce, endBce, status, note } ou, pour un roi d'Israël,
+    // { start, sync: { of, year, ref } } quand le synchronisme permet de dater, ou seulement { sync }.
+    function traditional(king) {
+        var t = king.id && TRAD[king.id];
+        if (t) {
+            return { start: t[0], end: t[1], startBce: bce(t[0]), endBce: bce(t[1]), status: t[2], note: TRAD_NOTES[king.id] || '' };
+        }
+        var key = syncKey(king), sy = key && ISRAEL_SYNC[key];
+        if (!sy) return null;
+        if (sy.of === null) return { start: 2964, startBce: bce(2964), status: 'anchor', sync: sy };
+        if (sy.only) return { sync: sy, status: 'sync' };
+        var base = judahStart(sy.of);
+        var start = base + sy.year - 1;
+        return { start: start, startBce: bce(start), status: 'chain', sync: sy };
+    }
+    var TRADITION_METHOD = "Datation du Seder Olam, en années depuis la création (AM) ; l'année N correspond à 3761 − N av. J.-C. Le Seder Olam ne donne pas de date par roi : il donne des durées, des synchronismes et quatre totaux (Asa commence la 20e année de Jéroboam, SO 16 ; 155 ans de la fondation du Temple à la réfection de Joas, SO 18 ; 218 ans de celle-ci à celle de Josias, SO 24 ; 410 ans de Temple, soit jusqu'en 3338, Yoma 9a). Ces dates les additionnent. ✓ : ancré par un de ces totaux ; ≈ : ajusté ; sans signe : déduit en ajoutant les durées. Ozias et Jotham : les 16 ans de Jotham sont dans les 52 d'Ozias (SO 19). Josaphat, Joram, Achazia et Athalie : le texte parle de 7 ans de chevauchement (SO 17) mais les 155 ans n'en laissent que 4 ; ces trois règnes sont donc à quelques années près. Un an d'écart est possible partout (comptage des années d'avènement) : le tableau de Chabad donne par exemple 3199 pour Ézéchias, ici 3198. Pour Israël, les Rois donnent seulement l'année du roi de Juda où chacun commence : on en tire la date quand elle est sûre, et le synchronisme sinon.";
+
     // --- Les repères des deux datations ---------------------------------------------------------------------------------------
     // La tradition rabbinique (Seder Olam) compte les années depuis la création, et place l'an 1 en 3761 av. J.-C. : l'année N de la création est donc
     // 3761 − N av. J.-C. (le début de l'année, à Tichri). Les historiens datent d'après les sources assyriennes et babyloniennes.
@@ -140,5 +201,5 @@
     function anchorBce(a) { return bce(a.am); }
 
     return { PROPHETS48: PROPHETS48, PROPHETS48_SOURCE: PROPHETS48_SOURCE, SCHOLARS: SCHOLARS, SCHOLAR_NAMES: SCHOLAR_NAMES, JUDAH: JUDAH, ISRAEL: ISRAEL,
-        CHRONOLOGY_SOURCE: CHRONOLOGY_SOURCE, ANCHORS: ANCHORS, CREATION_OFFSET: CREATION_OFFSET, bce: bce, dateOf: dateOf, anchorBce: anchorBce };
+        CHRONOLOGY_SOURCE: CHRONOLOGY_SOURCE, TRAD: TRAD, TRAD_NOTES: TRAD_NOTES, ISRAEL_SYNC: ISRAEL_SYNC, TRADITION_METHOD: TRADITION_METHOD, traditional: traditional, ANCHORS: ANCHORS, CREATION_OFFSET: CREATION_OFFSET, bce: bce, dateOf: dateOf, anchorBce: anchorBce };
 }));

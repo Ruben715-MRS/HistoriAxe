@@ -2325,6 +2325,16 @@ test('généalogie : le menu « Catégories » (origines et époques), les 48 pr
     await expect(page.locator('#gen-cat-panel .gen-chrono-row').first()).toContainText('931–913');
     await page.locator('#gen-chrono-scholar').selectOption('galil');
     await expect(page.locator('#gen-cat-panel .gen-chrono-row').first()).toContainText('931–914');
+    // La datation de la tradition, roi par roi : années de la création, ancrées sur les totaux du Seder Olam.
+    await page.locator('#gen-chrono-scholar').selectOption('tradition');
+    await expect(page.locator('#gen-cat-panel')).toContainText('155 ans');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row').first()).toContainText('2964–2981 AM');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row').first()).toContainText('797–780 av. J.-C.');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row', { hasText: 'Joas' }).first()).toContainText('3061–3101 AM');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row', { hasText: 'Sédécias' })).toContainText('3326–3337 AM');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row', { hasText: 'Pekah' }).last()).toContainText('en l\'an 52 d\'Ozias');
+    await page.locator('#gen-chrono-scholar').selectOption('galil');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row').first()).toContainText('931–914');
     // Fermer la catégorie.
     await page.locator('#gen-cat-panel .gen-cat-close').click();
     await expect(page.locator('#gen-cat-panel')).toBeHidden();
