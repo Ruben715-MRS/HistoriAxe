@@ -12,7 +12,7 @@
 // 'install' recharge tout depuis le réseau. Un pack de langue ou un texte
 // d'UI modifié qui ne s'affiche pas malgré un déploiement réussi est
 // généralement le signe que l'un de ces deux numéros n'a pas été incrémenté.
-const CACHE_VERSION = '1.4.561';
+const CACHE_VERSION = '1.4.562';
 const APP_SHELL_CACHE = `historiaxe-shell-v${CACHE_VERSION}`;
 const DATA_CACHE = 'historiaxe-data-v1.0.209';
 
@@ -27,6 +27,11 @@ const DATA_CACHE = 'historiaxe-data-v1.0.209';
 // resterait servi indéfiniment) ; un portrait remplacé reçoit un nouveau nom,
 // ou ce numéro monte. v1 → v2 : le portrait de Louis XIV a été recadré (corps entier au lieu du buste).
 const PORTRAIT_CACHE = 'historiaxe-portraits-v2';
+
+// Récits (assets/recits/ : le catalogue, chaque récit et ses cartes, voir js/app/recits.js). Un cache À PART, qui survit
+// aux mises à jour comme celui des portraits : un récit ouvert une fois reste lisible hors ligne. Contrairement aux
+// portraits, un récit peut être corrigé sous le même nom : on va donc au RÉSEAU d'abord, et le cache ne sert qu'hors ligne.
+const RECITS_CACHE = 'historiaxe-recits-v1';
 
 // Tailwind (css/tailwind.generated.css) et les polices Inter / Material
 // Symbols (css/fonts.css + assets/fonts/*) sont désormais compilées et
@@ -149,6 +154,8 @@ const APP_SHELL_FILES = [
     './js/app/first-profile.js',
     './js/app/themes-screens.js',
     './js/app/rapports.js',
+    './js/recitsCore.js',
+    './js/app/recits.js',
     './js/app/game-start.js',
     './js/modes/quiz.js',
     './js/modes/simultaneity.js',
@@ -360,7 +367,7 @@ self.addEventListener('activate', (event) => {
         caches.keys().then((keys) => {
             return Promise.all(
                 keys.map((key) => {
-                    if (key !== APP_SHELL_CACHE && key !== DATA_CACHE && key !== PORTRAIT_CACHE) {
+                    if (key !== APP_SHELL_CACHE && key !== DATA_CACHE && key !== PORTRAIT_CACHE && key !== RECITS_CACHE) {
                         console.log('[SW] Removing old cache:', key);
                         return caches.delete(key);
                     }
@@ -397,6 +404,21 @@ self.addEventListener('fetch', (event) => {
                         return networkResponse;
                     });
                 })
+            )
+        );
+        return;
+    }
+
+    // Récits : réseau d'abord (une correction arrive tout de suite), le cache dédié en secours hors ligne.
+    if (url.pathname.includes('/assets/recits/')) {
+        event.respondWith(
+            caches.open(RECITS_CACHE).then((cache) =>
+                fetch(event.request).then((networkResponse) => {
+                    if (networkResponse && networkResponse.status === 200) {
+                        cache.put(event.request, networkResponse.clone());
+                    }
+                    return networkResponse;
+                }).catch(() => cache.match(event.request).then((cached) => cached || Response.error()))
             )
         );
         return;

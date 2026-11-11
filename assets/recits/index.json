@@ -1,0 +1,17 @@
+{
+  "recits": [
+    {
+      "id": "constantinople-1453",
+      "fichier": "assets/recits/constantinople-1453.json",
+      "titre": "La chute de Constantinople",
+      "sousTitre": "Cinquante-trois jours pour la fin d’un empire (1451-1453)",
+      "resume": "En 1453, Constantinople n’est plus que l’ombre d’elle-même, mais ses murailles n’ont jamais été franchies de force. Face à elle, un sultan de vingt et un ans, des canons géants et une idée folle : faire passer des navires par-dessus une colline. Récit du siège qui a mis fin à onze siècles d’Empire romain d’Orient.",
+      "periode": "Moyen Âge",
+      "niveau": "moyen",
+      "minutes": [25, 35],
+      "image": "assets/portraits/pan_tr_mehmed2.jpg",
+      "imageLegende": "Mehmed II, par Gentile Bellini (1480)",
+      "publie": "2026-11-11"
+    }
+  ]
+}

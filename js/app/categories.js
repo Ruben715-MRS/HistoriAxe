@@ -482,6 +482,9 @@ function initCategories() {
     const btnRev = gridSection.querySelector('#btn-reviser');
     if (btnRev) btnRev.onclick = () => showScreen('screen-revision-hub');
 
+    // Le récit à lire ou à reprendre (js/app/recits.js), sous les boutons ronds.
+    if (layout.recitsCard && typeof renderRecitsHomeCard === 'function') renderRecitsHomeCard(container);
+
     // Le bandeau des mondes / niveaux, entre les boutons ronds et les catégories.
     if (layout.pathCard) renderPathBanner(container);
 

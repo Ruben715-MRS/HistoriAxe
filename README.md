@@ -9,7 +9,7 @@ Quiz chronologique d'Histoire — PWA & app iOS native (Capacitor).
 | `index.html`, `css/` | l'app (un seul HTML, ses écrans `#screen-*`) et ses styles |
 | `js/` | le code, chargé dans l'ordre d'`index.html` (voir `tests/scripts-shell.test.js`) : modules `js/*.js`, `js/app/*.js` (réglages, navigation, frise, fiche…) et `js/modes/*.js` (un fichier par mode de jeu) |
 | `data/fr.json` | **la source** du contenu français ; `data/pack/fr/` en est la version découpée que l'app télécharge (`npm run build:pack`) ; `data/<lang>.json` : packs de démonstration |
-| `assets/` | images de tuiles (WebP), portraits (JPEG), polices, cartes (`geo/`), MapLibre |
+| `assets/` | images de tuiles (WebP), portraits (JPEG), polices, cartes (`geo/`), MapLibre, Récits (`recits/`, charte : `docs/recits-charte.md`) |
 | `api/` | fonctions serverless Vercel (classement, défis, ligue, duels, synchronisation) |
 | `tests/`, `e2e/` | `npm test` (sans navigateur) et `npm run test:e2e` (Playwright) |
 | `scripts/` | outils de contenu et de build — voir `scripts/README.md` |
