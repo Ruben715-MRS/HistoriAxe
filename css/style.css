@@ -1639,6 +1639,7 @@ textarea.form-input {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-shrink: 0;
 }
 
 .player-profile-id-label {
@@ -1646,6 +1647,8 @@ textarea.form-input {
 }
 
 .player-profile-id-value {
+    white-space: nowrap;
+    flex-shrink: 0;
     font-weight: 700;
     letter-spacing: 0.06em;
     color: var(--primary-blue);
@@ -1656,6 +1659,54 @@ textarea.form-input {
     flex-direction: column;
     gap: 3px;
     min-width: 0;
+}
+
+.player-profile-fold {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: 18px 0 2px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text-dark);
+    cursor: pointer;
+    text-align: left;
+}
+
+.player-profile-fold-chevron {
+    font-size: 14px;
+    color: var(--muted-text);
+    transition: transform 0.2s;
+}
+
+.player-profile-fold.is-open .player-profile-fold-chevron {
+    transform: rotate(180deg);
+}
+
+.player-profile-kind {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(107, 142, 173, 0.10);
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.player-profile-kind .player-profile-id-row {
+    background: none;
+    padding: 4px 0;
+}
+
+.player-profile-kind-title {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: var(--text-dark);
 }
 
 .player-profile-tops {
@@ -16656,7 +16707,7 @@ body[data-view-profile="religieux"] .league-btn {
 /* Torah (écran de l'Atelier, js/app/torah.js) */
 .torah-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
 .torah-nav .tool-history-chip { min-width: 44px; min-height: 44px; font-size: 20px; }
-.tanakh-chips-sep { margin: 10px 0; border: 0; border-top: 1px solid var(--border-soft, #c9ced8); }
+.tanakh-chips-sep { margin: 10px 0; border: 0; border-top: 2px solid var(--border-soft, #c9ced8); }
 .tanakh-nav-bottom { margin: 18px 0 8px; }
 .tanakh-nav-bottom .tanakh-nav-label { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #screen-tool-tanakh .torah-nav { scroll-margin-top: 64px; }

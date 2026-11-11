@@ -215,7 +215,14 @@ module.exports = async (req, res) => {
                     } catch (err) {
                         console.error('[api/account] records', err);
                     }
-                    return res.status(200).json({ pseudo: row.pseudo, level: row.level, tags: row.tags || [], country: row.country || '', records });
+                    // Records des défis (quotidien, géographique, hebdomadaire) : même principe, calcul à la demande.
+                    let challenges = null;
+                    try {
+                        challenges = await Ranks.challengeRecords(player.id);
+                    } catch (err) {
+                        console.error('[api/account] challenge records', err);
+                    }
+                    return res.status(200).json({ pseudo: row.pseudo, level: row.level, tags: row.tags || [], country: row.country || '', records: Object.assign({}, records, { challenges }) });
                 }
                 return res.status(200).json(await listGames(player.id, pageParams(req.query || {})));
             }

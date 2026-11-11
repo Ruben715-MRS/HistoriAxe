@@ -6,10 +6,23 @@
 
 let playerProfilePicker = null;
 
+// « Mes records » est replié par défaut : il ne s'ouvre que sur appui.
+function setPlayerRecordsOpen(open) {
+    document.getElementById('player-profile-records').classList.toggle('hidden', !open);
+    const toggle = document.getElementById('player-profile-records-toggle');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.classList.toggle('is-open', open);
+}
+
+function togglePlayerRecords() {
+    setPlayerRecordsOpen(document.getElementById('player-profile-records').classList.contains('hidden'));
+}
+
 function openPlayerProfileModal() {
     if (typeof triggerHaptic === 'function') triggerHaptic('light');
     const modal = document.getElementById('modal-player-profile');
     if (!modal) return;
+    setPlayerRecordsOpen(false);
     renderPlayerProfileStatic();
     renderPlayerIdentifiers();
     modal.classList.remove('hidden');
@@ -382,12 +395,45 @@ function playerRecordRow(label, value, sub) {
     return row;
 }
 
+// Date d'une partie de défi : « 1 nov. 2026 » pour un défi du jour, « semaine 44 · … » pour le défi hebdomadaire.
+function challengeDateLabel(row) {
+    const lang = (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr';
+    const label = /^\d{4}-\d{2}-\d{2}$/.test(row.period)
+        ? new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(row.period + 'T12:00:00Z'))
+        : recordWeekLabel(row.period);
+    return row.lang ? label + ' · ' + String(row.lang).toUpperCase() : label;
+}
+
+// Records des défis : une carte par type (quotidien, géographique, hebdomadaire).
+function renderChallengeRecords(host, challenges) {
+    const kinds = [['daily', 'player_profile.challenge_daily'], ['geo', 'player_profile.challenge_geo'], ['weekly', 'player_profile.challenge_weekly']];
+    kinds.forEach(function (kind) {
+        const c = challenges[kind[0]];
+        if (!c || !c.played) return;
+        const card = document.createElement('div');
+        card.className = 'player-profile-kind';
+        const title = document.createElement('h4');
+        title.className = 'player-profile-kind-title';
+        title.textContent = t(kind[1]);
+        const sub = document.createElement('small');
+        sub.className = 'player-profile-record-sub';
+        sub.textContent = t('player_profile.challenge_played', { n: c.played });
+        card.append(title, sub);
+        if (c.bestRank) card.appendChild(playerRecordRow(t('player_profile.best_place'), '#' + c.bestRank.rank, challengeDateLabel(c.bestRank)));
+        if (c.best) card.appendChild(playerRecordRow(t('player_profile.best_score'), c.best.score + ' pts', challengeDateLabel(c.best)));
+        card.appendChild(playerTopsRow(t('player_profile.tops_label'), c.tops));
+        host.appendChild(card);
+    });
+}
+
 function renderPlayerRecords(records) {
     const host = document.getElementById('player-profile-records');
     host.innerHTML = '';
     const world = records && records.world;
     const national = records && records.national;
-    if (!world && !national) {
+    const challenges = records && records.challenges;
+    const hasChallenges = !!challenges && ['daily', 'geo', 'weekly'].some(function (k) { return challenges[k] && challenges[k].played; });
+    if (!world && !national && !hasChallenges) {
         const none = document.createElement('p');
         none.className = 'settings-hint';
         none.textContent = t('player_profile.records_none');
@@ -398,6 +444,7 @@ function renderPlayerRecords(records) {
     if (national) host.appendChild(playerRecordRow(t('player_profile.record_national'), '#' + national.rank, teamCountryLabel(national.country) + ' · ' + recordWeekLabel(national.week)));
     if (world) host.appendChild(playerTopsRow(t('player_profile.tops_world'), records.topsWorld));
     if (national) host.appendChild(playerTopsRow(t('player_profile.tops_national'), records.topsNational));
+    if (hasChallenges) renderChallengeRecords(host, challenges);
 }
 
 // Semaines passées dans le top 3 / 10 / 50 (compteurs cumulés).

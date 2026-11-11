@@ -148,4 +148,61 @@ async function bestRecords(playerId) {
     };
 }
 
-module.exports = { MIN_RANKED_PLAYERS, TOP_LEVELS, CHALLENGE_XP_SQL, verifiedXpCte, isoWeekBounds, ensureWeeksComputed, bestRecords, lastCompletedWeek };
+// --- Records des défis : meilleure place, meilleur score et présences dans le top, par type de défi ----------------
+// Le rang de chaque partie se calcule comme dans les classements (api/leaderboard.js, api/weeklyLeaderboard.js) :
+// même période et même langue (sauf le quiz géographique, sans langue), score décroissant puis temps (ou bonnes
+// réponses) croissant. Pas de table de cache : seules les parties du joueur sont classées, une par une.
+// Le quiz géographique est un score déclaré (api/scores.js) : il est compté, mais la fiche le signale.
+
+const CHALLENGE_KINDS = {
+    daily: {
+        sql: `select s.challenge_date::text as period, s.lang, s.score, s.time_seconds::float8 as tie_time, null::int as tie_correct,
+                     (select count(*)::int + 1 from daily_scores o
+                       where o.challenge_date = s.challenge_date and o.lang = s.lang
+                         and (o.score > s.score or (o.score = s.score and o.time_seconds < s.time_seconds))) as rank
+                from daily_scores s
+               where s.player_id = $1 and not s.suspicious`,
+    },
+    geo: {
+        sql: `select s.challenge_date::text as period, null::text as lang, s.score, null::float8 as tie_time, s.correct as tie_correct,
+                     (select count(*)::int + 1 from geo_daily_scores o
+                       where o.challenge_date = s.challenge_date
+                         and (o.score > s.score or (o.score = s.score and o.correct > s.correct))) as rank
+                from geo_daily_scores s
+               where s.player_id = $1`,
+    },
+    weekly: {
+        sql: `select s.challenge_week as period, s.lang, s.score, s.time_seconds::float8 as tie_time, null::int as tie_correct,
+                     (select count(*)::int + 1 from weekly_challenge_scores o
+                       where o.challenge_week = s.challenge_week and o.lang = s.lang
+                         and (o.score > s.score or (o.score = s.score and o.time_seconds < s.time_seconds))) as rank
+                from weekly_challenge_scores s
+               where s.player_id = $1 and not s.suspicious`,
+    },
+};
+
+async function challengeKindRecords(playerId, kind) {
+    const { rows } = await query(CHALLENGE_KINDS[kind].sql, [playerId]);
+    const tops = { 3: 0, 10: 0, 50: 0 };
+    let best = null;
+    let bestRank = null;
+    for (const r of rows) {
+        const rank = Number(r.rank);
+        for (const n of TOP_LEVELS) if (rank <= n) tops[n] += 1;
+        const row = { period: r.period, lang: r.lang || null, score: r.score, rank };
+        // Égalité : la période la plus récente l'emporte (les lignes sont triées par période décroissante).
+        if (!best || r.score > best.score || (r.score === best.score && r.period > best.period)) best = row;
+        if (!bestRank || rank < bestRank.rank || (rank === bestRank.rank && r.period > bestRank.period)) bestRank = row;
+    }
+    return { played: rows.length, best, bestRank, tops };
+}
+
+async function challengeRecords(playerId) {
+    return {
+        daily: await challengeKindRecords(playerId, 'daily'),
+        geo: await challengeKindRecords(playerId, 'geo'),
+        weekly: await challengeKindRecords(playerId, 'weekly'),
+    };
+}
+
+module.exports = { MIN_RANKED_PLAYERS, TOP_LEVELS, CHALLENGE_XP_SQL, verifiedXpCte, isoWeekBounds, ensureWeeksComputed, bestRecords, challengeRecords, lastCompletedWeek };

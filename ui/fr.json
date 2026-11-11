@@ -777,7 +777,14 @@
     "country_hint": "Ton pays détermine le classement national.",
     "country_saved": "Pays enregistré.",
     "country_error": "Enregistrement impossible, réessaie.",
-    "friends_btn": "Amis"
+    "friends_btn": "Amis",
+    "challenge_daily": "Quiz historique du jour",
+    "challenge_geo": "Quiz géographique du jour (score déclaré)",
+    "challenge_weekly": "Défi hebdomadaire",
+    "challenge_played": "{n} partie(s)",
+    "best_place": "Meilleure place",
+    "best_score": "Meilleur score",
+    "tops_label": "Présences au top"
   },
   "public_profile": {
     "xp_week": "{xp} XP cette semaine",
