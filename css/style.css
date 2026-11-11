@@ -1615,6 +1615,7 @@ textarea.form-input {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-shrink: 0;
 }
 
 .player-profile-id-label {
@@ -1622,6 +1623,8 @@ textarea.form-input {
 }
 
 .player-profile-id-value {
+    white-space: nowrap;
+    flex-shrink: 0;
     font-weight: 700;
     letter-spacing: 0.06em;
     color: var(--primary-blue);
@@ -1632,6 +1635,32 @@ textarea.form-input {
     flex-direction: column;
     gap: 3px;
     min-width: 0;
+}
+
+.player-profile-fold {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: 18px 0 2px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text-dark);
+    cursor: pointer;
+    text-align: left;
+}
+
+.player-profile-fold-chevron {
+    font-size: 14px;
+    color: var(--muted-text);
+    transition: transform 0.2s;
+}
+
+.player-profile-fold.is-open .player-profile-fold-chevron {
+    transform: rotate(180deg);
 }
 
 .player-profile-kind {

@@ -4233,8 +4233,12 @@
             <select class="form-input player-profile-country" id="player-profile-country" aria-label="Mon pays"
                 data-i18n-attr="aria-label:player_profile.country_title" onchange="savePlayerCountry(this.value)"></select>
             <p class="settings-hint" id="player-profile-country-status" role="status" aria-live="polite"></p>
-            <h3 class="player-profile-section" data-i18n="player_profile.records_title">Mes records</h3>
-            <div class="player-profile-ids" id="player-profile-records"></div>
+            <button type="button" class="player-profile-fold" id="player-profile-records-toggle" aria-expanded="false"
+                aria-controls="player-profile-records" onclick="togglePlayerRecords()">
+                <span data-i18n="player_profile.records_title">Mes records</span>
+                <span class="player-profile-fold-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="player-profile-ids hidden" id="player-profile-records"></div>
             <h3 class="player-profile-section" data-i18n="player_profile.tags_title">Mes qualificatifs</h3>
             <p class="settings-hint" data-i18n="player_profile.tags_hint">Choisis jusqu'à 5 qualificatifs qui te décrivent. Ils s'affichent sur ta fiche.</p>
             <div id="player-profile-tags"></div>

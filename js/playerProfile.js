@@ -6,10 +6,23 @@
 
 let playerProfilePicker = null;
 
+// « Mes records » est replié par défaut : il ne s'ouvre que sur appui.
+function setPlayerRecordsOpen(open) {
+    document.getElementById('player-profile-records').classList.toggle('hidden', !open);
+    const toggle = document.getElementById('player-profile-records-toggle');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.classList.toggle('is-open', open);
+}
+
+function togglePlayerRecords() {
+    setPlayerRecordsOpen(document.getElementById('player-profile-records').classList.contains('hidden'));
+}
+
 function openPlayerProfileModal() {
     if (typeof triggerHaptic === 'function') triggerHaptic('light');
     const modal = document.getElementById('modal-player-profile');
     if (!modal) return;
+    setPlayerRecordsOpen(false);
     renderPlayerProfileStatic();
     renderPlayerIdentifiers();
     modal.classList.remove('hidden');
