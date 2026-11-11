@@ -166,9 +166,9 @@ test('les mots-étiquettes d’une sous-branche sont rendus en pastilles', async
     await expect(page.locator('.mindmap-tags li')).toHaveCount(attendus);
 });
 
-test('les 22 sommaires CAPES & Agrégation s\'ouvrent, branche par branche, sans erreur', async ({ page }) => {
+test('les 26 sommaires (CAPES & Agrégation, Histoire des idées) s\'ouvrent, branche par branche, sans erreur', async ({ page }) => {
     const ids = await page.evaluate(() => getAllThemesWithPath().filter(x => x.theme.carteMentale).map(x => x.theme.id));
-    expect(ids).toHaveLength(22);
+    expect(ids).toHaveLength(26);
     for (const id of ids) {
         const rendu = await page.evaluate((themeId) => {
             const t = getAllThemesWithPath().find(x => x.theme.id === themeId);

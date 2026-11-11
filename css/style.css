@@ -15880,7 +15880,8 @@ body[data-view-profile="religieux"] .league-btn {
     border-radius: 999px;
     background: var(--glass-bg);
     color: var(--text-dark);
-    font-size: 15px;
+    /* 16 px au moins : en dessous, iOS zoome sur la page à l'ouverture de la liste. */
+    font-size: 16px;
     font-weight: bold;
     cursor: pointer;
     max-width: 100%;
