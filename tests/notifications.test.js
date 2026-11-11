@@ -6,25 +6,32 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const SRS = require('../js/srs.js');
+const OnThisDayCore = require('../js/onThisDayCore.js');
 const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'notifications.js'), 'utf8');
 
-function load({ entries = [], enabled = true, supported = true, settings = {}, streak = 0, playedToday = false, pending = [], permission = 'granted' }) {
-    const calls = { scheduled: [], cancelled: [], confirms: [] };
+function load({ entries = [], enabled = true, supported = true, settings = {}, streak = 0, playedToday = false, pending = [], permission = 'granted', requestResult = 'granted', lang = 'fr', otdData = null, hidden = ['screen-game', 'screen-quiz'] }) {
+    const calls = { scheduled: [], cancelled: [], confirms: [], listeners: {}, opened: [], saved: 0 };
     const sandbox = {
         window: supported ? { Capacitor: { isNativePlatform: () => true, Plugins: { LocalNotifications: {
             schedule: (o) => calls.scheduled.push(...o.notifications),
             cancel: (o) => calls.cancelled.push(...o.notifications.map((n) => n.id)),
             checkPermissions: async () => ({ display: permission }),
-            requestPermissions: async () => ({ display: 'granted' }),
-            getPending: async () => ({ notifications: pending.map((id) => ({ id })) })
+            requestPermissions: async () => ({ display: requestResult }),
+            getPending: async () => ({ notifications: pending.map((id) => ({ id })) }),
+            addListener: (name, fn) => { calls.listeners[name] = fn; }
         } } } } : {},
         SRS,
+        OnThisDayCore,
+        fetch: async () => ({ ok: !!otdData, json: async () => otdData }),
+        document: { getElementById: (id) => ({ classList: { contains: () => hidden.includes(id) } }) },
+        openTool: (id, from) => calls.opened.push([id, from]),
+        settingsSave: () => { calls.saved++; },
         getSrsEntries: () => entries,
-        appSettings: Object.assign({ notifications: enabled }, settings),
+        appSettings: Object.assign({ notifications: enabled, lang }, settings),
         getStreakCount: () => streak,
         streakLoad: () => ({ lastPlayedDate: playedToday ? '2026-01-01' : null }),
         getTodayStringUTC: () => '2026-01-01',
-        t: (key, params) => (params ? `${key}:${params.count}` : key),
+        t: (key, params) => (params ? `${key}:${params.count !== undefined ? params.count : Object.values(params).join('|')}` : key),
         showConfirm: (message, onOk, options) => calls.confirms.push({ message, onOk, options }),
         Date, Math, Promise, console, setTimeout
     };
@@ -156,4 +163,113 @@ test('un duel décoché ne programme rien, et annule ceux en attente', async () 
     await new Promise((r) => setTimeout(r, 10));
     assert.ok(!calls.scheduled.some((n) => n.id >= 2000));
     assert.ok(calls.cancelled.includes(2100));
+});
+
+// --- « Ce jour-là dans l'histoire » : sur option, un rappel par jour, tap qui ouvre l'écran ---------------------------------
+
+const otdData = { days: {} };
+for (const key of OnThisDayCore.allDayKeys()) {
+    otdData.days[key] = [
+        { annee: 1900, style: 'gregorien', titre: 'Fait ordinaire ' + key, explication: 'x' },
+        { annee: 1800, style: 'gregorien', titre: 'Fait phare ' + key, explication: 'x', phare: true }
+    ];
+}
+const settle = () => new Promise((r) => setImmediate(r));
+
+test('« Ce jour-là » est décoché par défaut : rien n\'est programmé tant que le joueur n\'a pas accepté', async () => {
+    const { N, calls } = load({ otdData });
+    await N.scheduleOnThisDay();
+    assert.equal(calls.scheduled.filter((n) => n.id >= 1030 && n.id <= 1043).length, 0);
+    N.scheduleAll();
+    await settle();
+    assert.equal(calls.scheduled.filter((n) => n.id >= 1030 && n.id <= 1043).length, 0);
+});
+
+test('accepté : un rappel par jour sur 14 jours, à 12 h 30, avec le fait phare et la route', async () => {
+    const { N, calls } = load({ otdData, settings: { notifOnThisDay: true } });
+    await N.scheduleOnThisDay();
+    const otd = calls.scheduled.filter((n) => n.id >= 1030 && n.id <= 1043);
+    assert.ok(otd.length >= 13 && otd.length <= 14, 'aujourd\'hui compte seulement si 12 h 30 n\'est pas passée');
+    for (const n of otd) {
+        assert.equal(n.schedule.at.getHours(), 12);
+        assert.equal(n.schedule.at.getMinutes(), 30);
+        assert.ok(n.schedule.at.getTime() > Date.now());
+        const key = OnThisDayCore.dayKey(n.schedule.at.getMonth() + 1, n.schedule.at.getDate());
+        assert.match(n.body, new RegExp('1800\\|Fait phare ' + key), 'le fait phare du jour, pas un autre');
+        assert.deepEqual({ ...n.extra }, { route: 'onthisday' });
+    }
+    assert.equal(new Set(otd.map((n) => n.id)).size, otd.length, 'un id par jour');
+});
+
+test('autre langue ou données indisponibles : la date seule, sans fait', async () => {
+    for (const opts of [{ otdData, lang: 'en' }, { otdData: null }]) {
+        const { N, calls } = load({ ...opts, settings: { notifOnThisDay: true } });
+        await N.scheduleOnThisDay();
+        const otd = calls.scheduled.filter((n) => n.id >= 1030 && n.id <= 1043);
+        assert.ok(otd.length >= 13);
+        for (const n of otd) assert.equal(n.body, 'notifications.onthisday_body:' + n.title.split(':')[1], JSON.stringify(opts.lang));
+    }
+});
+
+test('réglage général coupé : « Ce jour-là » aussi, et il est annulé', async () => {
+    const { N, calls } = load({ otdData, enabled: false, settings: { notifOnThisDay: true } });
+    await N.scheduleOnThisDay();
+    assert.equal(calls.scheduled.length, 0);
+    assert.ok(calls.cancelled.includes(1030) && calls.cancelled.includes(1043));
+});
+
+test('l\'invitation : seulement en natif, notifications actives, jamais après une réponse', () => {
+    assert.equal(load({}).N.shouldAskOnThisDay(), true);
+    assert.equal(load({ supported: false }).N.shouldAskOnThisDay(), false);
+    assert.equal(load({ enabled: false }).N.shouldAskOnThisDay(), false);
+    assert.equal(load({ settings: { onThisDayAsked: true } }).N.shouldAskOnThisDay(), false);
+    assert.equal(load({ settings: { notifOnThisDay: true } }).N.shouldAskOnThisDay(), false);
+});
+
+test('répondre oui : permission demandée, réglage enregistré, rappels programmés', async () => {
+    const { N, calls } = load({ otdData });
+    assert.equal(await N.answerOnThisDay(true), true);
+    await settle();
+    assert.ok(calls.saved >= 1);
+    assert.ok(calls.scheduled.some((n) => n.id >= 1030 && n.id <= 1043));
+    assert.equal(N.shouldAskOnThisDay(), false);
+});
+
+test('répondre non : aucun rappel, et on ne redemande plus', async () => {
+    const { N, calls } = load({ otdData });
+    assert.equal(await N.answerOnThisDay(false), false);
+    assert.equal(calls.scheduled.length, 0);
+    assert.equal(N.shouldAskOnThisDay(), false);
+});
+
+test('oui mais autorisation iOS refusée : le réglage retombe à faux, rien n\'est programmé', async () => {
+    const { N, calls } = load({ otdData, permission: 'prompt', requestResult: 'denied' });
+    assert.equal(await N.answerOnThisDay(true), false);
+    assert.equal(calls.scheduled.length, 0);
+    assert.equal(N.shouldAskOnThisDay(), false, 'la question a été posée : on ne la repose pas');
+});
+
+test('toucher la notification ouvre « Ce jour-là » — au démarrage à froid, une fois l\'accueil prêt', () => {
+    const { N, calls } = load({});
+    N.listenForTaps();
+    const tap = calls.listeners.localNotificationActionPerformed;
+    assert.equal(typeof tap, 'function');
+    tap({ notification: { extra: { route: 'onthisday' } } });
+    assert.deepEqual(calls.opened, [], 'l\'accueil n\'est pas encore affiché : on attend');
+    N.flushRoute();
+    assert.deepEqual(calls.opened, [['onthisday', 'screen-tools']]);
+    // App déjà ouverte : tap immédiat.
+    tap({ notification: { extra: { route: 'onthisday' } } });
+    assert.equal(calls.opened.length, 2);
+    // Une notification sans route (les autres rappels) n'ouvre rien.
+    tap({ notification: { extra: {} } });
+    assert.equal(calls.opened.length, 2);
+});
+
+test('une partie en cours n\'est pas interrompue par le tap', () => {
+    const { N, calls } = load({ hidden: ['screen-quiz'] });
+    N.listenForTaps();
+    N.flushRoute();
+    calls.listeners.localNotificationActionPerformed({ notification: { extra: { route: 'onthisday' } } });
+    assert.deepEqual(calls.opened, []);
 });

@@ -553,6 +553,7 @@
     "notif_type_duel": "Rappel de duel",
     "notif_type_milestone": "Palier de série atteignable demain",
     "notif_type_comeback": "Retour après quelques jours d'absence",
+    "notif_type_onthisday": "Ce jour-là dans l'histoire (12 h 30)",
     "notif_types_hint": "Décoche les rappels que tu ne veux pas recevoir."
   },
   "anecdote": {
@@ -784,6 +785,7 @@
     "error": "Ligue momentanément indisponible.",
     "empty": "Personne dans ta ligue pour l'instant cette semaine — sois le premier à marquer des points !",
     "you_suffix": "(vous)",
+    "friend_aria": "Ami",
     "my_position": "Tu es #{rank} sur {total} joueurs.",
     "level_aria": "Niveau {level}",
     "tab_group": "Ligue de la semaine",
@@ -867,6 +869,9 @@
     "comeback3_body": "Ça fait trois jours. Une partie de cinq minutes suffit pour reprendre le fil.",
     "comeback7_title": "📜 Une semaine sans toi",
     "comeback7_body": "Reviens quand tu veux : ta progression et tes révisions sont toujours là.",
+    "onthisday_title": "📜 Le {date} dans l'histoire",
+    "onthisday_body": "Découvrez les grands faits de ce jour, de l'Antiquité à nos jours.",
+    "onthisday_body_fact": "{year} : {fact}. Découvrez les autres faits de ce jour.",
     "ask_body": "Garde ta série de jours, sois prévenu quand un ami te lance un duel et reçois tes rappels de révision au bon moment. Tu peux changer ce choix à tout moment dans les réglages.",
     "ask_ok": "Activer"
   },
@@ -3460,6 +3465,11 @@
     "onthisday_years_ago": "il y a {n} ans",
     "onthisday_julian": "Date du calendrier julien, alors en usage.",
     "onthisday_wikipedia": "Lire sur Wikipédia",
+    "onthisday_ask_title": "Un fait d'histoire chaque jour ?",
+    "onthisday_ask_body": "Recevez chaque midi une notification pour découvrir ce qui s'est passé ce jour-là dans l'histoire.",
+    "onthisday_ask_hint": "Vous pourrez changer d'avis à tout moment dans les Réglages.",
+    "onthisday_ask_yes": "Oui, je veux",
+    "onthisday_ask_no": "Non merci",
     "leaders_mode_etat": "Chefs d’État",
     "leaders_mode_gouv": "Chefs du gouvernement",
     "leaders_modes_aria": "Type de liste",

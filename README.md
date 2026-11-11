@@ -206,7 +206,12 @@ qu'en partagé — les deux défis ne tournent jamais en même temps, mais des
   dans `FALLBACK`, et `onboarding.<id>_title` / `_text` dans les six langues.
 - **Notifications locales** (`js/notifications.js`, plugin
   `@capacitor/local-notifications`) : rappel de série en péril, Quiz historique du jour
-  disponible, récap hebdo prêt, nudge de duel. Actives uniquement dans l'app
+  disponible, récap hebdo prêt, nudge de duel, et « Ce jour-là dans l'histoire »
+  (un rappel à 12 h 30 sur les 14 prochains jours, avec le fait phare du jour ;
+  **sur option, décoché par défaut** : proposé une seule fois à la première
+  visite de l'écran, `onThisDayMaybeAsk` dans `js/app/onthisday.js`, puis
+  réglable dans Réglages ; toucher la notification ouvre l'écran, via
+  `extra.route` et `flushRoute()`). Actives uniquement dans l'app
   native iOS (no-op silencieux sur le web/PWA — aucune API de notification
   programmée fiable n'existe côté navigateur sans backend push). Après
   `npm install`, un `npx cap sync ios` est nécessaire pour que le projet Xcode

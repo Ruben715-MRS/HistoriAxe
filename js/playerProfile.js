@@ -118,9 +118,10 @@ function openPublicProfile(entry) {
     // Bouton « Demander en ami » : seulement si le joueur accepte les demandes (il a alors un identifiant).
     const isMe = !!(entry.isMe);
     const btn = document.getElementById('public-profile-friend-btn');
-    btn.hidden = !entry.friendCode || isMe;
-    btn.disabled = false;
-    btn.textContent = t('public_profile.add_friend');
+    btn.hidden = isMe || !(entry.friendCode || entry.isFriend);
+    // Déjà ami : bouton désactivé « Amis », même si le joueur ne reçoit plus de demandes.
+    btn.disabled = !!entry.isFriend;
+    btn.textContent = entry.isFriend ? t('public_profile.friends') : t('public_profile.add_friend');
     document.getElementById('public-profile-status').textContent = '';
     modal.classList.remove('hidden');
 }
