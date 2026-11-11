@@ -61,7 +61,7 @@ function renderLeagueRow(entry, isMe) {
         <div class="leaderboard-row${isMe ? ' leaderboard-row-me' : ''}">
             <span class="leaderboard-rank">${medal}</span>
             ${renderLeagueLevel(entry.level)}
-            <button type="button" class="leaderboard-pseudo" onclick="openLeagueEntryProfile(${idx})">${escapeHtml(entry.pseudo)}${isMe ? ' <em>' + t('league.you_suffix') + '</em>' : ''}</button>
+            <button type="button" class="leaderboard-pseudo" onclick="openLeagueEntryProfile(${idx})">${escapeHtml(entry.pseudo)}${entry.isFriend ? ' <span class="leaderboard-friend-mark" role="img" title="' + escapeHtml(t('league.friend_aria')) + '" aria-label="' + escapeHtml(t('league.friend_aria')) + '">🤝</span>' : ''}${isMe ? ' <em>' + t('league.you_suffix') + '</em>' : ''}</button>
             <span class="leaderboard-score">${entry.xp} XP</span>
         </div>
     `;

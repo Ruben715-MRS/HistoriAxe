@@ -755,6 +755,7 @@
     "error": "League temporarily unavailable.",
     "empty": "No one in your league yet this week — be the first to score points!",
     "you_suffix": "(you)",
+    "friend_aria": "Friend",
     "my_position": "You are #{rank} out of {total} players.",
     "level_aria": "Level {level}",
     "tab_group": "Weekly league",

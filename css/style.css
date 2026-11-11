@@ -1595,6 +1595,13 @@ textarea.form-input {
     text-underline-offset: 3px;
 }
 
+.leaderboard-friend-mark {
+    font-size: 12px;
+    margin-left: 3px;
+    text-decoration: none;
+    display: inline-block;
+}
+
 .public-profile-stats {
     display: flex;
     flex-wrap: wrap;

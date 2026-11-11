@@ -1,5 +1,5 @@
 // GET  /api/league?isoWeek=&deviceId=&limit=&scope=group|country|world  → classement de la semaine
-// GET /api/league → chaque entrée a aussi { tags, friendCode } (friendCode : null sauf joueur acceptant les demandes)
+// GET /api/league → chaque entrée a aussi { tags, friendCode, isFriend } (friendCode : null sauf joueur acceptant les demandes ; isFriend : ami du demandeur)
 // POST /api/league { deviceId, pseudo?, isoWeek, country?, level? }  → enregistre le joueur, son pays ('' = retiré) et son niveau affiché ; l'XP déclaré est ignoré
 //
 // Trois périmètres, un même classement (l'XP vérifié de la semaine) :
@@ -138,7 +138,13 @@ module.exports = async (req, res) => {
             // api/leaderboard.js), nécessaire pour classer les lignes du périmètre.
             const { rows } = await query(
                 `${VERIFIED_XP_CTE}
-                 select p.pseudo, p.level, p.tags, p.friend_code, p.friend_requests, w.xp, rank() over (order by w.xp desc) as rank
+                 select p.pseudo, p.level, p.tags, p.friend_code, p.friend_requests, w.xp, rank() over (order by w.xp desc) as rank,
+                        exists (
+                            select 1 from friendships f
+                             where f.status = 'accepted'
+                               and ((f.requester_id = $3::uuid and f.addressee_id = p.id)
+                                 or (f.requester_id = p.id and f.addressee_id = $3::uuid))
+                        ) as is_friend
                  ${pool}
                  where ${filter}
                  order by w.xp desc
@@ -150,6 +156,7 @@ module.exports = async (req, res) => {
             const entries = rows.map((r) => ({
                 rank: Number(r.rank), pseudo: r.pseudo, level: r.level, xp: r.xp,
                 tags: r.tags || [], friendCode: r.friend_requests && r.friend_code ? r.friend_code : null,
+                isFriend: r.is_friend === true,
             }));
 
             const mineResult = await query(
