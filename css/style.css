@@ -17285,3 +17285,13 @@ body[data-view-profile="religieux"] .league-btn {
 .zm-hil-day { align-self: flex-start; min-width: 28px; padding: 1px 8px; border-radius: 999px; background: var(--selected-tint); font-size: 12px; font-weight: 700; color: var(--text-dark); text-align: center; }
 .zm-hil-month { padding: 4px 14px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
 .zm-hil-month summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--text-dark); }
+
+/* La carte « Téhilim du jour » est un bouton, avec exactement l'apparence de la carte « Daf Yomi » (zm-study-card) : on ne neutralise que le style du bouton. */
+button.zm-study-link { appearance: none; -webkit-appearance: none; width: 100%; margin: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; align-items: flex-start; }
+button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
+.zm-hil > summary { list-style: none; min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.zm-hil > summary::-webkit-details-marker { display: none; }
+.zm-hil[open] > summary { margin-bottom: 4px; }
+.zm-hil:not([open]) { padding-top: 0; padding-bottom: 0; gap: 0; }
+.zm-hil-month:not([open]) { padding-bottom: 4px; gap: 0; }
+.zm-options:not([open]) { padding-bottom: 4px; gap: 0; }

@@ -410,6 +410,14 @@ function zmTehilimText(h) {
     return r[0] + '–' + r[1];
 }
 
+// Le premier psaume du jour (le 119e est coupé en deux : on arrive au 119e).
+function zmTehilimStart(h) {
+    const months = HebrewCalendarCore.monthsOf(h.year);
+    const month = months.filter(m => m.id === h.month)[0];
+    const r = ZmanimCore.tehilimOfDay(h.day, month ? month.days : 30);
+    return r ? r[0] : 1;
+}
+
 function zmParashaText(date) {
     if (!zmParasha) return null;
     const indices = TorahCore.parashaForDate(zmParasha.calendar, new Date(date.year, date.month - 1, date.day));
@@ -503,7 +511,12 @@ function zmDay(body) {
     }
     const tehilim = zmTehilimText(h);
     if (tehilim) {
-        const card = zmEl('div', 'zm-study-card');
+        // Même carte que le Daf Yomi, mais un bouton : il ouvre le premier psaume du jour dans Tanakh (Psaumes).
+        const card = zmEl('button', 'zm-study-card zm-study-link');
+        card.type = 'button';
+        card.id = 'zm-tehilim';
+        card.setAttribute('aria-label', t('tools.zm_tehilim_open', { range: tehilim }));
+        card.onclick = () => { toolReturns.tanakh = 'screen-tool-zmanim'; tanakhOpenAt('psaumes', zmTehilimStart(h) - 1); };
         card.appendChild(zmEl('small', '', zmL('tehilim')));
         const range = zmEl('strong', '', tehilim);
         range.dir = 'ltr';
@@ -583,10 +596,12 @@ function zmHilloulotCard(body, fixed, isToday) {
     const today = Z.hilloulotFor(zmHil, h);
     const tonight = isToday && zmSupported(zmShift(zmDate, 1)) ? Z.hilloulotFor(zmHil, C.hebrewFromFixed(fixed + 1)) : [];
     if (today.length || tonight.length) {
-        const card = zmEl('section', 'zm-hil');
+        // Repliée par défaut : une information moins importante que les horaires.
+        const card = zmEl('details', 'zm-hil');
         card.id = 'zm-hil';
         if (zmHe) card.dir = 'rtl';
-        card.appendChild(zmEl('h3', 'zm-hil-title', '🕯️ ' + (zmHe ? 'הילולא' : t('tools.zm_hil_title'))));
+        const count = today.length + tonight.length;
+        card.appendChild(zmEl('summary', 'zm-hil-title', '🕯️ ' + (zmHe ? 'הילולא' : t('tools.zm_hil_title')) + ' · ' + count));
         today.forEach(e => card.appendChild(zmHilItem(e)));
         if (tonight.length) {
             card.appendChild(zmEl('p', 'zm-hil-tonight', zmHe ? 'הערב מתחילה הילולת:' : t('tools.zm_hil_tonight')));

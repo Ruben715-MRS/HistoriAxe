@@ -60,7 +60,20 @@ let tanakhParashot = null;  // data/torah/parashot.json : { books, parashot[] } 
 let tanakhState = { haftara: null, book: null, chapter: 0, parasha: 0, aliyah: 0, mode: 'chapter', vowels: 'full', show: 'both', comm: {}, open: {}, chne: false };  // mode : 'chapter' ou 'parasha' ; parasha : rang dans les parachiot du livre ; aliyah : 0 (toute la paracha), 1 à 7, 8 (maftir) ; chne : mode Chné Mikra ; chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés ; open : { 'chapitre:verset': true } dépliés par la pastille
 // show : 'both' (hébreu et français), 'he' (hébreu seul), 'fr' (français seul)
 
+// Une ouverture demandée par un autre écran (les Téhilim du jour de l'écran Zmanim) : { book, chapter } (chapter : index, 0 = premier). Prise au prochain toolTanakhInit.
+let tanakhPending = null;
+function tanakhOpenAt(book, chapter) {
+    tanakhPending = { book: book, chapter: chapter };
+    openTool('tanakh', toolReturns.tanakh || 'screen-tools');
+}
+
 function toolTanakhInit() {
+    if (tanakhPending && tanakhIndex) {
+        const p = tanakhPending;
+        tanakhPending = null;
+        const entry = tanakhIndex.books.find(b => b.id === p.book && b.available);
+        if (entry) { tanakhOpen(entry.id, { chapter: p.chapter }); return; }
+    }
     if (tanakhIndex) { tanakhRender(); return; }
     const msg = toolEl('tool-tanakh-msg');
     msg.textContent = t('tools.torah_loading');
@@ -69,8 +82,11 @@ function toolTanakhInit() {
         .then(index => {
             tanakhIndex = index;
             msg.textContent = '';
-            const first = index.books.find(b => b.available);
-            if (first) tanakhOpen(first.id);
+            const p = tanakhPending;
+            tanakhPending = null;
+            const wanted = p && index.books.find(b => b.id === p.book && b.available);
+            const first = wanted || index.books.find(b => b.available);
+            if (first) tanakhOpen(first.id, wanted ? { chapter: p.chapter } : undefined);
             else tanakhRender();
         })
         .catch(() => { msg.textContent = t('tools.torah_error'); });

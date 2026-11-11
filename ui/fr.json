@@ -2931,6 +2931,7 @@
     "sd_atom_fastIndividual": "jeûne individuel",
     "sd_atom_noTachanun": "jour sans Tahanoun",
     "sd_atom_shabbat": "Chabbat",
+    "zm_tehilim_open": "Ouvrir les Psaumes du jour ({range}) dans Tanakh",
     "zm_hil_title": "Hilloulot du jour",
     "zm_hil_tonight": "Ce soir commence la hilloula de :",
     "zm_hil_year": "mort en {heb} ({greg})",

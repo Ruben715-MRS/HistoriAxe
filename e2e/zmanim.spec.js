@@ -220,6 +220,11 @@ test('hilloulot : le maître du jour (documenté), celui de tradition, la veille
     await page.locator('#zm-date').fill('2026-06-18');                     // 3 Tamouz 5786
     await page.locator('#zm-date').dispatchEvent('change');
     await expect(page.locator('#zm-hil')).toContainText('Mena\'hem Mendel Schneerson');
+    // repliée par défaut : le nom n'est pas affiché tant qu'on ne l'ouvre pas
+    expect(await page.locator('#zm-hil').evaluate((d) => d.open)).toBe(false);
+    await expect(page.locator('#zm-hil .zm-hil-item').first()).toBeHidden();
+    await page.locator('#zm-hil summary').click();
+    await expect(page.locator('#zm-hil .zm-hil-item').first()).toBeVisible();
     await expect(page.locator('#zm-hil')).toContainText('mort en 5754 (1994)');
     await page.locator('#zm-date').fill('2026-05-05');                     // 18 Iyar : Lag baOmer
     await page.locator('#zm-date').dispatchEvent('change');
@@ -238,4 +243,25 @@ test('hilloulot : le maître du jour (documenté), celui de tradition, la veille
     await page.locator('#zm-lang-he').click();
     await expect(page.locator('#zm-hil')).toContainText('הרבי מליובאוויטש');
     await expect(page.locator('#zm-hil .zm-hil-bio')).toHaveCount(0);
+});
+
+test('« Téhilim du jour » est un bouton : il ouvre Tanakh sur le premier psaume du jour, et « Retour » revient aux Zmanim', async ({ page }) => {
+    await ouvrirZmanim(page, MARSEILLE);
+    await page.waitForTimeout(900);
+    await page.locator('#zm-date').fill('2026-11-12');                     // 2 Kislev : Psaumes 10 à 17
+    await page.locator('#zm-date').dispatchEvent('change');
+    const carte = page.locator('#zm-tehilim');
+    await expect(carte).toContainText('10–17');
+    await expect(page.locator('#zm-tehilim')).toHaveJSProperty('tagName', 'BUTTON');
+    await carte.click();
+    expect(await visibleScreen(page)).toBe('screen-tool-tanakh');
+    await expect(page.locator('#screen-tool-tanakh')).toContainText('Psaumes');
+    await expect(page.locator('#screen-tool-tanakh')).toContainText('Chapitre 10');
+    await page.locator('#screen-tool-tanakh .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-zmanim');
+    // le 1er du mois : le Psaume 1, comme à l'ouverture habituelle du livre
+    await page.locator('#zm-date').fill('2026-11-11');
+    await page.locator('#zm-date').dispatchEvent('change');
+    await page.locator('#zm-tehilim').click();
+    await expect(page.locator('#screen-tool-tanakh')).toContainText('Chapitre 1');
 });
