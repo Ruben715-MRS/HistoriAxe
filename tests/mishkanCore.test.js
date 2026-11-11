@@ -190,3 +190,73 @@ test('les pierres se lisent de droite à gauche : la première de chaque rangée
     assert.equal(M.displayColumn(2), 0);   // la troisième à gauche
     assert.deepEqual([0, 1, 2].map(M.displayColumn).sort(), [0, 1, 2]);
 });
+
+test('les douze tribus du camp : trois par côté, au total 603 550 (Nombres 1:46) puis 601 730 (Nombres 26:51)', () => {
+    assert.equal(M.TRIBES.length, 12);
+    ['east', 'south', 'west', 'north'].forEach((side) => {
+        const tribes = M.tribesOf(side);
+        assert.equal(tribes.length, 3, side);
+        assert.deepEqual(tribes.map((t) => t.pos), [0, 1, 2], side);
+        assert.ok(M.tribe(M.CAMP_SIDES[side].head), 'bannière ' + side);
+        assert.equal(M.tribe(M.CAMP_SIDES[side].head).side, side);
+    });
+    assert.equal(M.TRIBES.reduce((n, t) => n + t.nb1, 0), 603550);
+    assert.equal(M.TRIBES.reduce((n, t) => n + t.nb26, 0), 601730);
+    // Les quatre camps (le chiffre de chaque bannière) : Juda 186 400, Ruben 151 450, Éphraïm 108 100, Dan 157 600 (Nombres 2:9, 16, 24, 31).
+    assert.equal(M.campTotal('east', 'nb1'), 186400);
+    assert.equal(M.campTotal('south', 'nb1'), 151450);
+    assert.equal(M.campTotal('west', 'nb1'), 108100);
+    assert.equal(M.campTotal('north', 'nb1'), 157600);
+    // Chaque tribu a une couleur, un signe et un nom hébreu ; les douze couleurs sont des codes valides.
+    M.TRIBES.forEach((t) => {
+        assert.match(t.color, /^#[0-9A-Fa-f]{6}$/, t.id);
+        ['fr', 'he', 'colorFr', 'sign'].forEach((k) => assert.ok(t[k], t.id + '.' + k));
+        assert.match(t.he, /[֐-׿]/);
+    });
+    assert.equal(new Set(M.TRIBES.map((t) => t.id)).size, 12);
+});
+
+test('les Lévites : un côté chacun, 22 300 mâles d\'un mois et plus (le texte donne 22 000), 8 580 de trente à cinquante ans (Nombres 3 et 4)', () => {
+    const families = M.LEVITES.filter((l) => l.month);
+    assert.equal(families.length, 3);
+    assert.equal(families.reduce((n, l) => n + l.month, 0), 22300);
+    assert.equal(M.LEVITES_TOTAL_TEXT, 22000);
+    assert.equal(families.reduce((n, l) => n + l.work, 0), 8580);
+    assert.deepEqual(M.LEVITES.map((l) => l.side).sort(), ['east', 'north', 'south', 'west']);
+    M.LEVITES.forEach((l) => ['fr', 'he', 'ref', 'duty'].forEach((k) => assert.ok(l[k], l.id + '.' + k)));
+});
+
+test('les vêtements de près : le tsits porte « קדש ליהוה » sur deux lignes ; les deux épaulettes portent douze noms, ceux des douze fils', () => {
+    assert.equal(M.TSITS.torah, 'קדש ליהוה');
+    assert.equal(M.TSITS.lines.join(' '), 'יהוה קדש ל');
+    assert.equal(M.TSITS.fingers, 2);
+    const names = M.EFOD_STONES.flat();
+    assert.equal(names.length, 12);
+    assert.deepEqual(new Set(names), new Set(M.HOSHEN_STONES.flat().map((st) => st.tribe.he)));
+    assert.deepEqual(M.EFOD_STONES.map((row) => row.length), [6, 6]);
+    M.ZOOM_GARMENTS.forEach((id) => assert.ok(M.GARMENTS.find((g) => g.id === id), id));
+    assert.deepEqual(M.ROBE_HEM, ['bell', 'pomegranate']);
+});
+
+test('les lieux du plus large au plus saint : onze, avec un nom hébreu, un nom français et la règle (Kélim 1:6-9)', () => {
+    assert.equal(M.HOLINESS.length, 11);
+    M.HOLINESS.forEach((h) => { ['he', 'fr', 'text'].forEach((k) => assert.ok(h[k], h.id + '.' + k)); assert.match(h.he, /[֐-׿]/); });
+    assert.equal(M.HOLINESS[0].id, 'israel');
+    assert.equal(M.HOLINESS[10].id, 'holies');
+    assert.equal(new Set(M.HOLINESS.map((h) => h.id)).size, 11);
+});
+
+test('le tsits : deux dispositions (deux lignes, le Nom en haut ; une ligne), la discussion de Soucca 5a et la synthèse', () => {
+    assert.deepEqual(M.TSITS.views, ['two', 'one']);
+    assert.deepEqual(M.TSITS.oneLine, [M.TSITS.torah]);
+    assert.equal(M.TSITS.lines[0], 'יהוה');           // le Nom en haut
+    assert.equal(M.TSITS.lines[1], 'קדש ל');
+    const T = M.TSITS.texts;
+    ['intro', 'halakha'].forEach((k) => assert.ok(T[k].length > 80, k));
+    ['two', 'one'].forEach((k) => { assert.ok(T[k].title && T[k].text.length > 80, k); });
+    assert.match(T.intro, /Soucca 5a/);
+    assert.match(T.two.text, /Raavad/);
+    assert.match(T.two.text, /Bekhor Shor/);
+    assert.match(T.one.text, /Rome/);
+    assert.match(T.halakha, /valables/);
+});

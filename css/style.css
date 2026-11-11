@@ -14831,6 +14831,13 @@ body[data-view-profile="religieux"] .league-btn {
 .gen-bar { display: flex; flex-direction: column; align-items: center; margin: 0 auto; }
 .gen-bar #gen-search { width: 100%; max-width: 420px; box-sizing: border-box; }
 .gen-results { width: 100%; justify-content: center; }
+.gen-roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 0 4px; }
+.gen-role-btn { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 13px; cursor: pointer; }
+.gen-role-btn[aria-pressed="true"] { border-color: var(--text-dark); background: var(--surface-2); font-weight: 700; }
+.gen-role-note { margin: 4px 0; font-size: 12px; color: var(--muted-text); text-align: center; }
+.gen-role-list { list-style: decimal inside; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.gen-role-list li { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted-text); }
+.gen-role-list.hidden, .gen-role-note.hidden { display: none; }
 .gen-actions { justify-content: center; }
 .gen-legend { text-align: center; }
 .gen-view { text-align: left; }
@@ -15519,8 +15526,8 @@ body[data-view-profile="religieux"] .league-btn {
 .mkn-curtain.is-parokhet { stroke: var(--mkn-purple); }
 .mkn-curtain.is-massakh { stroke: var(--mkn-scarlet); }
 .mkn-item { cursor: pointer; outline: none; }
-.mkn-item:focus-visible > *, .mkn-item:hover > * { stroke-width: 2px; }
-.mkn-item.is-selected > * { stroke: var(--primary-blue); stroke-width: 2.4px; }
+.mkn-item:focus-visible > :not(text), .mkn-item:hover > :not(text) { stroke-width: 2px; }
+.mkn-item.is-selected > :not(text) { stroke: var(--primary-blue); stroke-width: 2.4px; }
 .mkn-dim { stroke-width: 1px; stroke-opacity: .7; fill: none; }
 .mkn-dim-text, .mkn-compass, .mkn-room-name { fill: var(--muted-text); font-family: inherit; }
 .mkn-room-name { font-weight: 700; }
@@ -15567,6 +15574,64 @@ body[data-view-profile="religieux"] .league-btn {
 .mkn-row { margin-bottom: 10px; }
 .mkn-row-label { display: block; font-size: 13px; color: var(--text-dark); }
 .mkn-row .tool-small { margin: 2px 0 0; }
+/* Le camp d'Israël, les vêtements de près, l'échelle des lieux */
+.mkn-tribe { stroke-width: 1.2px; }
+.mkn-tribe.is-head { stroke-width: 2.4px; }
+.mkn-flag { fill: var(--mkn-gold); stroke-width: .8px; }
+.mkn-tribe-name { font-family: inherit; font-weight: 700; pointer-events: none; }
+.mkn-levite { fill: var(--mkn-linen); fill-opacity: .8; stroke-width: 1px; }
+.mkn-levite-name { fill: var(--text-dark); font-family: inherit; font-weight: 700; pointer-events: none; }
+.mkn-svg.is-zoom { max-width: 420px; margin-left: auto; margin-right: auto; }
+.mkn-zoom { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border-soft); }
+.mkn-plate { fill: var(--mkn-gold); stroke-width: 1.6px; }
+.mkn-engraving { fill: #5a3d00; font-weight: 700; }
+.mkn-cord { fill: none; stroke: var(--mkn-blue); stroke-width: 3px; }
+.mkn-crown { fill: none; stroke: var(--mkn-scarlet); stroke-width: 1.4px; }
+.mkn-strap { fill: var(--mkn-purple); stroke-width: 1px; }
+.mkn-setting { fill: var(--mkn-gold); stroke-width: 1.2px; }
+.mkn-onyx { fill: #353839; stroke-width: .8px; }
+.mkn-name { fill: #f3e6b0; font-family: var(--torah-font); font-weight: 700; }
+.mkn-weave { stroke: var(--mkn-gold); stroke-width: 1px; stroke-opacity: .75; fill: none; }
+.mkn-step { stroke-width: 1px; }
+.mkn-sheet-inline { margin-top: 10px; }
+.mkn-tsits-view { margin: 8px 0; padding-left: 10px; border-left: 3px solid var(--border-soft); }
+.mkn-tsits-view.is-current { border-left-color: var(--mkn-gold); }
+.mkn-tsits-view .tool-small { margin: 2px 0 0; }
+/* Korbanot : le rituel, où et comment (js/app/korbanot-ritual.js) */
+.kor-ritual-group { margin-bottom: 10px; }
+.kor-ritual-card { margin-top: 8px; }
+.kor-ritual-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.kor-ritual-badge { padding: 3px 10px; border: 1px solid var(--border-soft); border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--text-dark); background: var(--surface-2); }
+.kor-ritual-badge.is-kk { border-color: var(--mkn-gold); }
+.kor-ritual-badge.is-eaten { color: var(--muted-text); }
+.kor-ritual-row { margin-bottom: 8px; }
+.kor-ritual-label { display: block; font-size: 13px; color: var(--text-dark); }
+.kor-ritual-row .tool-small { margin: 2px 0 0; }
+.kor-ritual-h { margin: 12px 0 4px; font-size: 14px; }
+.kor-ritual-source { color: var(--muted-text); font-style: italic; }
+.kor-ritual-svg { display: block; width: 100%; max-width: 380px; height: auto; margin: 6px auto; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 12px; }
+.kor-ritual-svg * { vector-effect: non-scaling-stroke; stroke: var(--text-dark); stroke-width: 1px; stroke-linejoin: round; }
+.kor-ritual-svg text { stroke: none; vector-effect: none; fill: var(--muted-text); font-family: inherit; }
+.kor-ritual-svg text.is-blood { fill: var(--mkn-scarlet); font-weight: 700; }
+.kor-ritual-sanctuary { fill: var(--mkn-linen); fill-opacity: .8; }
+.kor-ritual-ramp { fill: var(--mkn-wood); fill-opacity: .55; stroke-dasharray: 4 3; }
+.kor-ritual-base { fill: var(--mkn-copper); fill-opacity: .45; }
+.kor-ritual-wall { fill: var(--mkn-copper); fill-opacity: .8; }
+.kor-ritual-top { fill: var(--mkn-copper-dark); fill-opacity: .55; }
+.kor-ritual-horn { fill: var(--mkn-copper-dark); }
+.kor-ritual-horn.is-blood { fill: var(--mkn-scarlet); }
+.kor-ritual-slaughter { fill: #f6d84a; fill-opacity: .55; stroke: none; }
+.kor-ritual-slaughter.is-court { fill: none; stroke: #c9a400; stroke-width: 2px; stroke-dasharray: 5 4; }
+.kor-ritual-slaughter-dot { fill: #f6d84a; stroke: none; }
+.kor-ritual-blood { fill: var(--mkn-scarlet); stroke: #fff; stroke-width: 1px; }
+.kor-ritual-lower { fill: none; stroke: var(--mkn-scarlet); stroke-width: 3px; stroke-dasharray: 6 3; }
+.kor-ritual-residual { stroke: var(--mkn-scarlet); stroke-width: 4px; stroke-linecap: round; }
+.kor-ritual-arrow { stroke: var(--mkn-scarlet); stroke-width: 2.4px; }
+.kor-ritual-arrow-head { fill: var(--mkn-scarlet); stroke: none; }
+.kor-ritual-day { fill: #f6e8a8; }
+.kor-ritual-night { fill: #2b3f6b; }
+.kor-ritual-eat { fill: #4caf6a; }
+.kor-ritual-tick { stroke: var(--mkn-scarlet); stroke-width: 2px; stroke-dasharray: 3 2; }
 .mkn-quote { margin: 0; padding: 4px 0 4px 12px; border-left: 3px solid var(--mkn-gold); font-size: 15px; font-style: italic; color: var(--text-dark); }
 
 /* --- COMMANDEMENTS BIBLIQUES (js/app/commandments.js) --- */
