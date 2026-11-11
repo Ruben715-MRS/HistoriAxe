@@ -11886,6 +11886,7 @@ body[data-view-profile="religieux"] .league-btn {
 
 .arcade-message {
     flex: 0 0 auto;
+    margin-top: 10px;
     width: min(100%, 360px);
     min-height: 0;
     font-size: 13px;

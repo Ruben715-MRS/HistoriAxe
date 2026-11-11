@@ -401,7 +401,41 @@ function snakeBack() {
 
 function snakeStop() {
     clearTimeout(snakeTimer);
-    snakeTimer = 0;
+    clearTimeout(snakeCountTimer);
+    clearTimeout(snakeCountHideTimer);
+    snakeTimer = snakeCountTimer = snakeCountHideTimer = 0;
+    const box = document.getElementById('snake-countdown');
+    if (box) box.classList.add('hidden');
+}
+
+// « 3, 2, 1, Go ! » sur le plateau : le serpent est figé, les événements de la légende restent lisibles pour qu'on ait le temps de les
+// replacer avant que ça démarre. `then` : ce qui reprend au « Go ! ».
+const SNAKE_COUNT_MS = 1000;
+let snakeCountTimer = 0;
+let snakeCountHideTimer = 0;
+function snakeCountdown(stepMs, then) {
+    const box = document.getElementById('snake-countdown');
+    const steps = ['3', '2', '1', t('arcade.go')];
+    let i = 0;
+    box.classList.remove('hidden');
+    const next = () => {
+        snakeCountTimer = 0;
+        if (!snakeGame || snakeGame.over || !arcadeScreenVisible('screen-snake')) { box.classList.add('hidden'); return; }
+        box.textContent = steps[i];
+        box.classList.toggle('is-go', i === steps.length - 1);
+        box.classList.remove('is-pop');
+        void box.offsetWidth;
+        box.classList.add('is-pop');
+        arcadeSfx(i === steps.length - 1 ? 'go' : 'count');
+        if (i === steps.length - 1) {
+            snakeCountHideTimer = setTimeout(() => { snakeCountHideTimer = 0; box.classList.add('hidden'); }, 700);
+            then();
+            return;
+        }
+        i += 1;
+        snakeCountTimer = setTimeout(next, stepMs);
+    };
+    next();
 }
 
 function snakeStart() {
@@ -416,7 +450,7 @@ function snakeStart() {
     snakeRenderLegend();
     snakeRenderStatus();
     snakeDraw();
-    snakeTimer = setTimeout(snakeLoop, ArcadeCore.snakeInterval(game));
+    snakeCountdown(SNAKE_COUNT_MS, () => { snakeTimer = setTimeout(snakeLoop, ArcadeCore.snakeInterval(snakeGame)); });
 }
 
 function snakeLoop() {
@@ -431,6 +465,11 @@ function snakeLoop() {
         if (events.length || snakeGame.rounds !== rounds) { snakeRenderLegend(); snakeRenderStatus(); }
         snakeDraw();
         if (snakeGame.over) { snakeFinish(); return; }
+        // Nouvelle manche : de nouveaux événements à lire, donc un nouveau compte à rebours.
+        if (events.includes('round')) {
+            snakeCountdown(SNAKE_COUNT_MS, () => { snakeTimer = setTimeout(snakeLoop, ArcadeCore.snakeInterval(snakeGame)); });
+            return;
+        }
     }
     snakeTimer = setTimeout(snakeLoop, ArcadeCore.snakeInterval(snakeGame));
 }

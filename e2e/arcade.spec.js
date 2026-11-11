@@ -37,7 +37,7 @@ test('Snake : trois pastilles lettrées (niveau moyen), un serpent qui avance, u
     await expect(page.locator('#snake-legend .snake-legend-item')).toHaveCount(3);
     await expect(page.locator('#snake-status')).toContainText('3 vies'.replace('3 vies', '♥♥♥'));
     const x0 = await page.evaluate(() => snakeGame.snake[0].x);
-    await expect.poll(() => page.evaluate(() => snakeGame.snake[0].x)).toBeGreaterThan(x0);
+    await expect.poll(() => page.evaluate(() => snakeGame.snake[0].x), { timeout: 12000 }).toBeGreaterThan(x0);
     // Tourner : la direction suivante est prise en compte.
     await page.locator('#screen-snake .arcade-key-down').click();
     expect(await page.evaluate(() => snakeGame.nextDir.y)).toBe(1);
