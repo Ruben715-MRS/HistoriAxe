@@ -19,6 +19,10 @@ let genCollapsed = {};
 let genBuilt = false;
 let genHeights = {};
 let genFocus = '';
+let genCat = '';              // la catégorie choisie dans le menu « Catégories » (vide : aucune)
+let genCatSet = {};           // ses personnes, entourées de sa couleur dans l'arbre
+let genCatColor = '';
+let genChronoScholar = 'thiele';
 
 // Un choix déjà fait par le joueur (bouton 🔄) est mémorisé ; sans choix, le sens dépend de l'écran : sur un téléphone
 // en portrait, l'arbre s'ouvre à l'horizontale (Adam à gauche, on lit de gauche à droite).
@@ -88,7 +92,7 @@ function toolGenealogyInit() {
     genDir = genDefaultDir();
     genApplyLangButtons();
     genApplyDirButton();
-    genRolesRender();
+    genCatInit();
     // À l'ouverture : Adam et ses trois fils, les autres branches repliées.
     genCollapseAll();
     genScrollTo('adam');
@@ -123,7 +127,7 @@ function genSetLang(lang) {
     try { localStorage.setItem('genealogyLang', genLang); } catch (e) { /* stockage indisponible */ }
     genApplyLangButtons();
     genRender();
-    genRolesRender();
+    genCatRender();
 }
 
 // Les mentions de la carte (mère, concubine…) suivent la langue choisie.
@@ -269,6 +273,7 @@ function genRender() {
         card.style.top = b.top + 'px';
         card.style.width = GEN_CARD_W + 'px';
         if (id === genFocus) card.classList.add('is-focus');
+        if (genCatSet[id]) { card.classList.add('is-cat'); card.style.setProperty('--cat-color', genCatColor); }
         const kids = GenealogyCore.childrenOf(id);
         if (kids.length) {
             const open = !genCollapsed[id];
@@ -379,40 +384,207 @@ function genGoTo(id) {
     genScrollTo(target);
 }
 
-// --- Les rôles : juges, rois et prophètes, dans l'ordre du texte ----------------------------------------------------------------------
-// Une rangée de boutons ; le choix affiche la liste numérotée, chaque nom menant à sa place dans l'arbre. Un second appui referme la liste.
-let genRole = '';
+// --- Les catégories ---------------------------------------------------------------------------------------------------------------------
+// Un menu, à droite des repères « Hommes » et « Femmes », qui range les personnes par catégorie (origines : dix générations, patriarches et matriarches,
+// douze fils de Jacob, soixante-dix nations ; époques : juges, rois, prophètes, les 48 prophètes de Rachi, la chronologie des règnes). Chaque catégorie a une
+// couleur : celle de son point dans le menu, de sa liste, et du contour des cartes de l'arbre. Les données sont dans js/genealogyCore.js (CATEGORIES)
+// et js/genealogyChronology.js.
+function genCatIds(c) {
+    if (!c.special) return c.ids;
+    if (c.id === 'prophets48') return GenealogyChronology.PROPHETS48.filter(p => p.id).map(p => p.id);
+    return GenealogyChronology.JUDAH.concat(GenealogyChronology.ISRAEL).filter(k => k.id).map(k => k.id);
+}
 
-function genRolesRender() {
-    const bar = document.getElementById('gen-roles');
-    if (!bar) return;
-    while (bar.firstChild) bar.removeChild(bar.firstChild);
-    GenealogyCore.ROLE_ORDER.forEach(role => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'gen-role-btn';
-        btn.id = 'gen-role-' + role;
-        btn.setAttribute('aria-pressed', genRole === role ? 'true' : 'false');
-        btn.textContent = t('tools.genealogy_role_' + role);
-        btn.onclick = () => { genRole = genRole === role ? '' : role; genRolesRender(); };
-        bar.appendChild(btn);
+function genCatInit() {
+    const menu = document.getElementById('gen-cat-menu');
+    if (!menu) return;
+    while (menu.firstChild) menu.removeChild(menu.firstChild);
+    ['origins', 'time'].forEach(group => {
+        const title = document.createElement('p');
+        title.className = 'gen-cat-group';
+        title.textContent = t('tools.genealogy_cat_group_' + group);
+        menu.appendChild(title);
+        const row = document.createElement('div');
+        row.className = 'gen-cat-row';
+        GenealogyCore.CATEGORIES.filter(c => c.group === group).forEach(c => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'gen-cat-btn';
+            btn.id = 'gen-cat-' + c.id;
+            btn.setAttribute('aria-pressed', genCat === c.id ? 'true' : 'false');
+            const dot = document.createElement('span');
+            dot.className = 'gen-cat-dot';
+            dot.style.background = c.color;
+            btn.appendChild(dot);
+            btn.appendChild(document.createTextNode(t('tools.genealogy_cat_' + c.id)));
+            btn.onclick = () => genCatPick(c.id);
+            row.appendChild(btn);
+        });
+        menu.appendChild(row);
     });
-    const list = document.getElementById('gen-role-list'), note = document.getElementById('gen-role-note');
-    while (list.firstChild) list.removeChild(list.firstChild);
-    list.classList.toggle('hidden', !genRole);
-    note.classList.toggle('hidden', !genRole);
-    if (!genRole) return;
-    note.textContent = t('tools.genealogy_role_note_' + genRole);
-    GenealogyCore.ROLES[genRole].forEach(id => {
+    genCatRender();
+}
+
+function genCatToggleMenu(force) {
+    const menu = document.getElementById('gen-cat-menu'), toggle = document.getElementById('gen-cat-toggle');
+    const open = typeof force === 'boolean' ? force : menu.classList.contains('hidden');
+    menu.classList.toggle('hidden', !open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+// Choisit une catégorie (un second appui sur la même la retire) : le menu se referme, la liste s'affiche, l'arbre entoure ses personnes.
+function genCatPick(id) {
+    genCat = genCat === id ? '' : id;
+    genCatToggleMenu(false);
+    genCatApply();
+}
+
+function genCatApply() {
+    const c = genCat ? GenealogyCore.category(genCat) : null;
+    genCatSet = {};
+    genCatColor = c ? c.color : '';
+    if (c) genCatIds(c).forEach(id => { genCatSet[id] = true; });
+    document.querySelectorAll('#gen-cat-menu .gen-cat-btn').forEach(b => b.setAttribute('aria-pressed', c && b.id === 'gen-cat-' + c.id ? 'true' : 'false'));
+    genCatRender();
+    genRender();
+}
+
+function genCatRender() {
+    const panel = document.getElementById('gen-cat-panel'), toggleDot = document.getElementById('gen-cat-dot'), label = document.getElementById('gen-cat-toggle-label');
+    if (!panel) return;
+    while (panel.firstChild) panel.removeChild(panel.firstChild);
+    const c = genCat ? GenealogyCore.category(genCat) : null;
+    panel.classList.toggle('hidden', !c);
+    toggleDot.classList.toggle('hidden', !c);
+    label.textContent = c ? t('tools.genealogy_cat_' + c.id) : t('tools.genealogy_cat_button');
+    if (!c) return;
+    toggleDot.style.background = c.color;
+    panel.style.setProperty('--cat-color', c.color);
+    const head = document.createElement('div');
+    head.className = 'gen-cat-head';
+    const title = document.createElement('strong');
+    title.textContent = t('tools.genealogy_cat_' + c.id);
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'gen-cat-close';
+    close.setAttribute('aria-label', t('tools.genealogy_cat_close'));
+    close.textContent = '×';
+    close.onclick = () => genCatPick(c.id);
+    head.appendChild(title);
+    head.appendChild(close);
+    panel.appendChild(head);
+    const note = document.createElement('p');
+    note.className = 'gen-cat-note';
+    note.textContent = t('tools.genealogy_cat_note_' + c.id);
+    panel.appendChild(note);
+    const body = document.createElement('div');
+    body.className = 'gen-cat-body';
+    panel.appendChild(body);
+    if (c.id === 'prophets48') genCatProphets48(body);
+    else if (c.id === 'chrono') genCatChrono(body);
+    else genCatList(body, c);
+}
+
+// Une liste de personnes (boutons) ; une catégorie numérotée (les soixante-dix nations) préfixe le numéro.
+function genCatList(body, c) {
+    const list = document.createElement('ol');
+    list.className = 'gen-role-list';
+    c.ids.forEach(id => {
         const p = GenealogyCore.byId(id);
         const li = document.createElement('li');
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'gen-result ' + (p.sex === 'f' ? 'is-woman' : 'is-man');
         b.dataset.id = id;
-        b.textContent = genName(p);
+        b.textContent = (c.numbered ? p.nation + ' · ' : '') + genName(p);
         b.onclick = () => genGoTo(id);
         li.appendChild(b);
         list.appendChild(li);
     });
+    body.appendChild(list);
+}
+
+function genEl(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+}
+
+// Les 48 prophètes de Rachi : un numéro, le nom (en hébreu et en français), le verset ; un bouton mène à la personne quand elle est dans l'arbre.
+function genCatProphets48(body) {
+    const G = GenealogyChronology;
+    const list = genEl('ol', 'gen-p48');
+    G.PROPHETS48.forEach(p => {
+        const li = genEl('li', 'gen-p48-row' + (p.unknown ? ' is-unknown' : ''));
+        li.appendChild(genEl('span', 'gen-p48-n', p.unknown ? p.n + '–' + (p.n + p.unknown - 1) : String(p.n)));
+        const main = genEl('div', 'gen-p48-main');
+        const name = genEl('div', 'gen-p48-name');
+        if (p.id && GenealogyCore.byId(p.id)) {
+            const b = genEl('button', 'gen-result is-man', p.fr);
+            b.type = 'button';
+            b.onclick = () => genGoTo(p.id);
+            name.appendChild(b);
+        } else {
+            name.appendChild(genEl('span', 'gen-p48-fr', p.fr));
+        }
+        const he = genEl('span', 'gen-p48-he', p.he);
+        he.lang = 'he';
+        he.dir = 'rtl';
+        name.appendChild(he);
+        main.appendChild(name);
+        if (p.ref) main.appendChild(genEl('div', 'gen-p48-ref', p.ref));
+        if (p.note) main.appendChild(genEl('div', 'gen-p48-note', p.note));
+        li.appendChild(main);
+        list.appendChild(li);
+    });
+    body.appendChild(list);
+    body.appendChild(genEl('p', 'gen-cat-note', t('tools.genealogy_p48_source', { src: G.PROPHETS48_SOURCE })));
+}
+
+// La chronologie des règnes : les repères des deux datations (tradition et historiens), puis les rois de Juda et d'Israël avec la durée du texte et les
+// dates du chronologue choisi.
+function genCatChrono(body) {
+    const G = GenealogyChronology;
+    body.appendChild(genEl('h4', 'gen-chrono-h', t('tools.genealogy_chrono_anchors')));
+    const anchors = genEl('div', 'gen-chrono-anchors');
+    [t('tools.genealogy_chrono_event'), t('tools.genealogy_chrono_tradition'), t('tools.genealogy_chrono_historians')].forEach((h, i) => anchors.appendChild(genEl('div', 'gen-chrono-th' + (i ? '' : ' is-first'), h)));
+    G.ANCHORS.forEach(a => {
+        anchors.appendChild(genEl('div', 'gen-chrono-td is-first', t('tools.genealogy_anchor_' + a.id)));
+        anchors.appendChild(genEl('div', 'gen-chrono-td', t('tools.genealogy_chrono_am', { am: a.am, bce: G.anchorBce(a) })));
+        anchors.appendChild(genEl('div', 'gen-chrono-td', a.historians));
+    });
+    body.appendChild(anchors);
+    body.appendChild(genEl('p', 'gen-cat-note', t('tools.genealogy_chrono_gap')));
+    // Le choix du chronologue.
+    const field = genEl('label', 'gen-chrono-field', t('tools.genealogy_chrono_scholar') + ' ');
+    const select = genEl('select', 'tool-input');
+    select.id = 'gen-chrono-scholar';
+    G.SCHOLARS.forEach(s => { const o = genEl('option', '', G.SCHOLAR_NAMES[s]); o.value = s; select.appendChild(o); });
+    select.value = genChronoScholar;
+    select.onchange = () => { genChronoScholar = select.value; genCatRender(); };
+    field.appendChild(select);
+    body.appendChild(field);
+    [['judah', G.JUDAH], ['israel', G.ISRAEL]].forEach(([key, kings]) => {
+        body.appendChild(genEl('h4', 'gen-chrono-h', t('tools.genealogy_cat_' + key)));
+        const table = genEl('div', 'gen-chrono-table');
+        kings.forEach(king => {
+            const row = genEl('div', 'gen-chrono-row');
+            const name = genEl('div', 'gen-chrono-name');
+            if (king.id && GenealogyCore.byId(king.id)) {
+                const b = genEl('button', 'gen-result is-man', king.fr);
+                b.type = 'button';
+                b.onclick = () => genGoTo(king.id);
+                name.appendChild(b);
+            } else {
+                name.appendChild(genEl('span', '', king.fr));
+            }
+            row.appendChild(name);
+            row.appendChild(genEl('div', 'gen-chrono-len', king.length));
+            row.appendChild(genEl('div', 'gen-chrono-dates', G.dateOf(king, genChronoScholar)));
+            table.appendChild(row);
+        });
+        body.appendChild(table);
+    });
+    body.appendChild(genEl('p', 'gen-cat-note', t('tools.genealogy_chrono_source', { src: G.CHRONOLOGY_SOURCE })));
 }

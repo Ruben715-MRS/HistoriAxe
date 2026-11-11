@@ -1,7 +1,7 @@
 // Construit data/tanakh/<exégète>-<livre>.json : le commentaire hébreu d'un exégète sur les cinq livres de la Torah, depuis l'API de
 // Sefaria. Même format que Rachi (voir build_rashi.js). Usage :
 //
-//   npm run build:commentary                                   génère tous les exégètes, tous les livres
+//   npm run build:commentary                                   génère tous les exégètes, tous les livres qu'ils couvrent
 //   npm run build:commentary -- --only ramban,sforno           seulement ces exégètes
 //   npm run build:commentary -- --books genesis,exode          seulement ces livres
 //
@@ -24,11 +24,20 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'data', 'tanakh');
 const LICENSES = ['Public Domain', 'CC0'];
 
-// id : préfixe des fichiers (identique à celui du registre de js/app/tanakh.js) ; ref(livre) : le titre chez Sefaria.
+// id : préfixe des fichiers (identique à celui du registre de js/app/tanakh.js) ; ref(livre) : le titre chez Sefaria ; `books` : les seuls livres
+// qui existent (Radak n'a de commentaire sur la Torah que pour la Genèse) ; `version` : { livre: titre } quand la version principale de Sefaria
+// n'est pas libre pour ce livre et qu'une autre l'est (Rashbam sur la Genèse : la principale est CC-BY-SA, « daat » est du domaine public).
 const COMMENTATORS = [
-    { id: 'ramban', ref: (en) => `Ramban on ${en}` },
+    { id: 'rashbam', ref: (en) => `Rashbam on ${en}`, version: { genesis: 'daat' } },
     { id: 'ibnezra', ref: (en) => `Ibn Ezra on ${en}` },
+    { id: 'radak', ref: (en) => `Radak on ${en}`, books: ['genesis'] },
+    { id: 'ramban', ref: (en) => `Ramban on ${en}` },
+    { id: 'daatzekenim', ref: (en) => `Daat Zkenim on ${en}` },
+    { id: 'abarbanel', ref: (en) => `Abarbanel on Torah, ${en}` },
     { id: 'sforno', ref: (en) => `Sforno on ${en}` },
+    { id: 'kliyakar', ref: (en) => `Kli Yakar on ${en}` },
+    { id: 'orhachaim', ref: (en) => `Or HaChaim on ${en}` },
+    { id: 'netziv', ref: (en) => `Haamek Davar on ${en}` },
 ];
 const BOOKS = [
     { id: 'genesis', en: 'Genesis' },
@@ -38,20 +47,22 @@ const BOOKS = [
     { id: 'deuteronome', en: 'Deuteronomy' },
 ];
 
-async function fetchCommentary(ref) {
-    const url = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(ref)}?version=hebrew&context=0&pad=0&wrapLinks=0`;
+async function fetchCommentary(ref, version) {
+    const url = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(ref)}?version=${encodeURIComponent(version ? 'hebrew|' + version : 'hebrew')}&context=0&pad=0&wrapLinks=0`;
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Sefaria : HTTP ${res.status} pour ${ref}`);
     const data = await res.json();
     const he = (data.versions || []).find((v) => v.language === 'he');
     if (!he) throw new Error(`${ref} : aucune version hébraïque`);
+    if (version && he.versionTitle !== version) throw new Error(`${ref} : version inattendue (${he.versionTitle}), attendue : ${version}`);
     if (!LICENSES.includes(he.license)) throw new Error(`${ref} : licence ${he.license}, attendue : ${LICENSES.join(' ou ')}`);
     return { text: he.text, title: he.versionTitle, license: he.license };
 }
 
 // Un commentaire nettoyé : <br> en espace, espaces rassemblés ; une balise autre que <b>, <i>, <small> arrête tout.
 function clean(s, where) {
-    const out = String(s).replace(/<br\s*\/?>/gi, ' ').replace(/<(?:b|i|small)\s*\/>/gi, '').replace(/<(b|i|small)(?:\s[^>]*)?>\s*<\/\1>/gi, '').replace(/\s+/g, ' ').trim();
+    const out = String(s).replace(/<br\s*\/?>/gi, ' ').replace(/<(?:b|i|small)\s*\/>/gi, '').replace(/<(b|i|small)(?:\s[^>]*)?>\s*<\/\1>/gi, '').replace(/\s+/g, ' ').trim()
+        .replace(/<([\u0590-\u05ff][^<>]*)>/g, '($1)');   // un mot hébreu entre chevrons (Or HaChaim, Deut. 20:1) n'est pas une balise
     const other = /<(?!\/?(?:b|i|small)>)[^>]*>/.exec(out);
     if (other) throw new Error(`${where} : balise inattendue ${other[0]}`);
     return out;
@@ -60,11 +71,12 @@ function clean(s, where) {
 async function buildBook(commentator, book) {
     const where = `${commentator.id} ${book.id}`;
     const base = JSON.parse(fs.readFileSync(path.join(OUT_DIR, `${book.id}.json`), 'utf8'));
-    const { text, title, license } = await fetchCommentary(commentator.ref(book.en));
+    const { text, title, license } = await fetchCommentary(commentator.ref(book.en), (commentator.version || {})[book.id]);
     if (text.length > base.chapters.length) throw new Error(`${where} : ${text.length} chapitres, ${base.chapters.length} dans le texte`);
     const chapters = base.chapters.map((verses, c) => {
         const chapter = text[c] || [];
-        if (chapter.length > verses.length) throw new Error(`${where} ${c + 1} : plus de versets que le texte`);
+        // Sefaria laisse parfois des versets vides en trop à la fin d'un chapitre : on les écarte ; un commentaire, lui, ne doit pas tomber hors du texte.
+        if (chapter.slice(verses.length).some((x) => [].concat(x).some((y) => String(y).trim()))) throw new Error(`${where} ${c + 1} : un commentaire hors du texte`);
         return verses.map((_, v) => {
             const one = chapter[v] || [];
             return (Array.isArray(one) ? one : [one]).map((s) => clean(s, `${where} ${c + 1}:${v + 1}`)).filter(Boolean);
@@ -86,7 +98,7 @@ async function build() {
     const onlyC = arg('--only');
     const onlyB = arg('--books');
     for (const commentator of COMMENTATORS.filter((c) => !onlyC || onlyC.includes(c.id))) {
-        for (const book of BOOKS.filter((b) => !onlyB || onlyB.includes(b.id))) {
+        for (const book of BOOKS.filter((b) => (!onlyB || onlyB.includes(b.id)) && (!commentator.books || commentator.books.includes(b.id)))) {
             const out = await buildBook(commentator, book);
             const comments = out.chapters.flat(2).length;
             if (!comments) throw new Error(`${commentator.id} ${book.id} : aucun commentaire`);

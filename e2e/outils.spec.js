@@ -2273,26 +2273,60 @@ test('offrandes et sacrifices : le rituel, où et comment (abattage, sang sur l\
     await expect(page.locator('#kor-ritual-card .kor-ritual-eat')).toHaveCount(0);
 });
 
-test('généalogie : les juges, les rois et les prophètes, dans l\'ordre du texte, avec accès à leur place dans l\'arbre', async ({ page }) => {
+test('généalogie : le menu « Catégories » (origines et époques), les 48 prophètes de Rachi et la chronologie des deux datations', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await ouvrir(page, 'Généalogie biblique');
     expect(await visibleScreen(page)).toBe('screen-tool-genealogy');
-    await expect(page.locator('#gen-roles button')).toHaveText(['Juges', 'Royaume uni', 'Rois de Juda', 'Rois d\'Israël', 'Prophètes', 'Prophétesses']);
-    await expect(page.locator('#gen-role-list')).toBeHidden();
-    await page.locator('#gen-role-judges').click();
-    await expect(page.locator('#gen-role-list button')).toHaveCount(15);
-    await expect(page.locator('#gen-role-list button').first()).toHaveText('Othniel');
-    await expect(page.locator('#gen-role-note')).toContainText('Shamgar');
-    await page.locator('#gen-role-judah').click();
-    await expect(page.locator('#gen-role-list button')).toHaveCount(20);
-    await expect(page.locator('#gen-role-list button').last()).toHaveText('Sédécias');
-    // Un nom mène à sa place dans l\'arbre : sa carte est mise en valeur.
-    await page.locator('#gen-role-list button', { hasText: 'Josaphat' }).click();
+    // Le menu est à droite des repères « Hommes » et « Femmes », et fermé.
+    await expect(page.locator('.gen-legend #gen-cat-toggle')).toBeVisible();
+    await expect(page.locator('#gen-cat-menu')).toBeHidden();
+    await page.locator('#gen-cat-toggle').click();
+    await expect(page.locator('#gen-cat-menu')).toBeVisible();
+    await expect(page.locator('#gen-cat-menu .gen-cat-btn')).toHaveCount(12);
+    await expect(page.locator('#gen-cat-menu .gen-cat-group')).toHaveText(['Origines', 'Époques']);
+    // Une catégorie d'origines : dix générations d'Adam à Noé.
+    await page.locator('#gen-cat-ten').click();
+    await expect(page.locator('#gen-cat-menu')).toBeHidden();
+    await expect(page.locator('#gen-cat-panel')).toBeVisible();
+    await expect(page.locator('#gen-cat-panel .gen-result')).toHaveCount(10);
+    await expect(page.locator('#gen-cat-toggle')).toContainText('Dix générations');
+    await expect(page.locator('#gen-cat-panel .gen-result').last()).toHaveText('Noé');
+    // Les soixante-dix nations, numérotées.
+    await page.locator('#gen-cat-toggle').click();
+    await page.locator('#gen-cat-nations').click();
+    await expect(page.locator('#gen-cat-panel .gen-result')).toHaveCount(70);
+    await expect(page.locator('#gen-cat-panel .gen-result').first()).toContainText('1 ·');
+    // Les rois de Juda : un nom mène à sa place, la carte est mise en valeur et entourée de la couleur de la catégorie.
+    await page.locator('#gen-cat-toggle').click();
+    await page.locator('#gen-cat-judah').click();
+    await expect(page.locator('#gen-cat-panel .gen-result')).toHaveCount(20);
+    await page.locator('#gen-cat-panel .gen-result', { hasText: 'Josaphat' }).click();
     await expect(page.locator('#gen-stage .gen-card.is-focus')).toContainText('Josaphat');
-    // Les prophétesses sont des femmes ; un second appui sur le bouton referme la liste.
-    await page.locator('#gen-role-prophetesses').click();
-    await expect(page.locator('#gen-role-list button')).toHaveCount(6);
-    await expect(page.locator('#gen-role-list button.is-woman')).toHaveCount(6);
-    await page.locator('#gen-role-prophetesses').click();
-    await expect(page.locator('#gen-role-list')).toBeHidden();
+    await expect(page.locator('#gen-stage .gen-card.is-cat').first()).toBeVisible();
+    // Les prophétesses sont des femmes.
+    await page.locator('#gen-cat-toggle').click();
+    await page.locator('#gen-cat-prophetesses').click();
+    await expect(page.locator('#gen-cat-panel .gen-result.is-woman')).toHaveCount(6);
+    // Les 48 prophètes : 46 noms numérotés puis la ligne des deux inconnus, avec le verset de chacun.
+    await page.locator('#gen-cat-toggle').click();
+    await page.locator('#gen-cat-prophets48').click();
+    await expect(page.locator('#gen-cat-panel .gen-p48-row')).toHaveCount(47);
+    await expect(page.locator('#gen-cat-panel .gen-p48-row').first()).toContainText('Abraham');
+    await expect(page.locator('#gen-cat-panel .gen-p48-row').first()).toContainText('Genèse 20:7');
+    await expect(page.locator('#gen-cat-panel .gen-p48-row.is-unknown')).toContainText('47–48');
+    await expect(page.locator('#gen-cat-panel')).toContainText('Rachi');
+    await expect(page.locator('#gen-cat-panel .gen-p48-row', { hasText: 'Chemaya' })).toContainText('Daniel');
+    // La chronologie : les repères des deux datations (423 contre 586), puis les règnes selon le chronologue choisi.
+    await page.locator('#gen-cat-toggle').click();
+    await page.locator('#gen-cat-chrono').click();
+    await expect(page.locator('#gen-cat-panel .gen-chrono-anchors')).toContainText('423 av. J.-C.');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-anchors')).toContainText('586 av. J.-C.');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row')).toHaveCount(39);
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row').first()).toContainText('931–913');
+    await page.locator('#gen-chrono-scholar').selectOption('galil');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row').first()).toContainText('931–914');
+    // Fermer la catégorie.
+    await page.locator('#gen-cat-panel .gen-cat-close').click();
+    await expect(page.locator('#gen-cat-panel')).toBeHidden();
+    await expect(page.locator('#gen-cat-toggle')).toContainText('Catégories');
 });

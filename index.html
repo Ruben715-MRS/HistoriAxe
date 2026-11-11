@@ -2407,10 +2407,9 @@
                 <button type="button" class="btn" onclick="genCollapseAll()" data-i18n="tools.genealogy_collapse_all">Tout replier</button>
                 <button type="button" class="btn" onclick="genExpandAll()" data-i18n="tools.genealogy_expand_all">Tout déplier</button>
             </div>
-            <p class="gen-legend"><span class="gen-key is-man" data-i18n="tools.genealogy_men">Hommes</span> <span class="gen-key is-woman" data-i18n="tools.genealogy_women">Femmes</span></p>
-            <div class="gen-roles" id="gen-roles" role="group" aria-label="Juges, rois et prophètes" data-i18n-attr="aria-label:tools.genealogy_roles_aria"></div>
-            <p class="gen-role-note hidden" id="gen-role-note"></p>
-            <ol class="gen-role-list hidden" id="gen-role-list"></ol>
+            <p class="gen-legend"><span class="gen-key is-man" data-i18n="tools.genealogy_men">Hommes</span> <span class="gen-key is-woman" data-i18n="tools.genealogy_women">Femmes</span><button type="button" class="gen-cat-toggle" id="gen-cat-toggle" aria-expanded="false" aria-controls="gen-cat-menu" onclick="genCatToggleMenu()"><span id="gen-cat-dot" class="gen-cat-dot hidden"></span><span id="gen-cat-toggle-label" data-i18n="tools.genealogy_cat_button">Catégories</span> ▾</button></p>
+            <div class="gen-cat-menu hidden" id="gen-cat-menu" role="group" aria-label="Catégories" data-i18n-attr="aria-label:tools.genealogy_cat_button"></div>
+            <section class="gen-cat-panel hidden" id="gen-cat-panel" aria-live="polite"></section>
         </div>
         <div class="gen-view" id="gen-view" tabindex="0" role="region" aria-label="Arbre généalogique" data-i18n-attr="aria-label:tools.genealogy_view_aria">
             <div class="gen-sizer" id="gen-sizer"><div class="gen-stage" id="gen-stage"></div></div>
@@ -2665,6 +2664,7 @@
                 <select id="tool-tanakh-chapter" class="tool-input torah-chapter" aria-label="Chapitre" data-i18n-attr="aria-label:tools.torah_chapter_label" onchange="tanakhSelectChapter(this.value)"></select>
                 <button type="button" class="tool-history-chip" id="tool-tanakh-next" onclick="tanakhGoChapter(1)" aria-label="Chapitre suivant" data-i18n-attr="aria-label:tools.torah_next">›</button>
             </div>
+            <div class="tool-history-chips" id="tool-tanakh-aliyah" role="group" aria-label="Aliyot" data-i18n-attr="aria-label:tools.tanakh_aliyah_label" hidden></div>
             <div class="tool-history-chips" id="tool-tanakh-show" role="group" aria-label="Langues affichées" data-i18n-attr="aria-label:tools.tanakh_show_label"></div>
             <div class="tool-history-chips" id="tool-tanakh-vowels" role="group" aria-label="Affichage du texte" data-i18n-attr="aria-label:tools.torah_vowels_label"></div>
             <details class="tanakh-comm-panel" id="tool-tanakh-comm" hidden>
@@ -4663,6 +4663,7 @@
     <script src="js/onThisDayCore.js"></script>
     <script src="js/app/onthisday.js"></script>
     <script src="js/genealogyCore.js"></script>
+    <script src="js/genealogyChronology.js"></script>
     <script src="js/app/genealogy.js"></script>
     <script src="js/hassidoutData.js"></script>
     <script src="js/transmissionCore.js"></script>
