@@ -88,7 +88,7 @@
                 <button class="profile-btn" onclick="openProfileModal()" aria-label="Profil et Trophées"
                     data-i18n-attr="aria-label:categories.profile_btn_aria">🏆</button>
                 <button class="settings-btn" onclick="openSettings()" aria-label="Réglages"
-                    data-i18n-attr="aria-label:categories.settings_btn_aria">⚙</button>
+                    data-i18n-attr="aria-label:categories.settings_btn_aria">⚙︎</button>
             </div>
         </div>
         <div class="search-bar-wrap">
@@ -910,6 +910,13 @@
             <h3 id="games-h-reflexion" data-i18n="games.reflexion_title">Jeux de réflexion</h3>
             <p class="games-section-desc" data-i18n="games.reflexion_desc"></p>
             <div class="arcade-menu">
+            <button type="button" class="arcade-card" id="arcade-card-simul-quiz" onclick="startSimultaneityChallenge()">
+                <span class="arcade-card-icon" aria-hidden="true">🌍</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="simultaneity.challenge_title">Quiz de simultanéité</strong>
+                    <small data-i18n="simultaneity.challenge_desc">Vos événements déjà rencontrés, remis dans l'histoire du monde.</small>
+                </span>
+            </button>
             <button type="button" class="arcade-card" onclick="openMemory('screen-arcade')">
                 <span class="arcade-card-icon" aria-hidden="true">🃏</span>
                 <span class="arcade-card-text">
@@ -1593,7 +1600,7 @@
             <p class="eras-question" id="eras-question"></p>
             <div class="eras-ruler" role="group" aria-label="Règle des années" data-i18n-attr="aria-label:eras.ruler_aria">
                 <div class="eras-row eras-greg" id="eras-greg"></div>
-                <div class="eras-link" aria-hidden="true">↕</div>
+                <div class="eras-link" aria-hidden="true">↕︎</div>
                 <div class="eras-row eras-era" id="eras-era-row"></div>
                 <p class="eras-era-name" id="eras-era-name"></p>
             </div>
@@ -2282,6 +2289,13 @@
             <p class="geoquiz-detail" id="geoquiz-detail"></p>
             <p class="geoquiz-record" id="geoquiz-record"></p>
             <p class="geoquiz-record" id="geoquiz-reward"></p>
+            <!-- Quiz géographique du jour : envoi du score au classement (score déclaré, voir api/_lib/geoDaily.js). -->
+            <div class="geoquiz-submit hidden" id="geoquiz-submit">
+                <label class="form-label" for="geoquiz-pseudo-input" data-i18n="geoquiz.submit_label">Ton pseudo pour le classement</label>
+                <input type="text" id="geoquiz-pseudo-input" class="form-input" maxlength="20" autocomplete="nickname">
+                <button type="button" class="btn" id="geoquiz-submit-btn" onclick="geoQuizSubmitFromEnd()" data-i18n="daily.submit_btn">Envoyer mon score</button>
+                <p class="tool-small" id="geoquiz-submit-feedback" role="status" aria-live="polite"></p>
+            </div>
             <h3 class="geoquiz-setting-title" id="geoquiz-errors-title"></h3>
             <ul class="geoquiz-list geoquiz-errors" id="geoquiz-errors"></ul>
             <button type="button" class="btn" onclick="geoQuizReplay()" data-i18n="geoquiz.replay">Rejouer</button>
@@ -2465,7 +2479,7 @@
             <h4 data-i18n="tools.transmission_help_marks_title">Les petits signes sur les cartes</h4>
             <ul class="tr-help-list">
                 <li><span class="tr-help-sample"><span class="tr-role is-nassi" aria-hidden="true">♛</span></span><span data-i18n="tools.transmission_help_nassi"></span></li>
-                <li><span class="tr-help-sample"><span class="tr-role is-avbeitdin" aria-hidden="true">⚖</span></span><span data-i18n="tools.transmission_help_avbeitdin"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-role is-avbeitdin" aria-hidden="true">⚖︎</span></span><span data-i18n="tools.transmission_help_avbeitdin"></span></li>
                 <li><span class="tr-help-sample"><span class="tr-help-card is-sinai is-group" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_group"></span></li>
             </ul>
             <h4 data-i18n="tools.transmission_help_lines_title">Les lignes</h4>
@@ -3317,7 +3331,7 @@
         </div>
     </div>
 
-    <!-- ÉCRAN 5 : MODE QUIZ (QCM à 4 réponses, événement ↔ année) -->
+    <!-- ÉCRAN 5 : MODE QUIZ (QCM à 4 réponses, événement ↔︎ année) -->
     <div id="screen-quiz" class="hidden">
         <div class="game-bar">
             <div class="bar-row">
@@ -3826,7 +3840,7 @@
                         événements ? Proposez un nombre, le jeu vous dira si c'est plus ou moins.</div>
                     <div class="ecart-pair">
                         <div class="ecart-pair-event" id="ecart-event-a" data-i18n="nav.loading">Chargement…</div>
-                        <div class="ecart-pair-sep">↕</div>
+                        <div class="ecart-pair-sep">↕︎</div>
                         <div class="ecart-pair-event" id="ecart-event-b" data-i18n="nav.loading">Chargement…</div>
                     </div>
                     <div class="ecart-pair-years">
@@ -3923,6 +3937,15 @@
             <div class="modal-desc" id="modal-desc">Description explicative.</div>
             <a href="#" target="_blank" class="modal-link" id="modal-wiki" data-i18n="modal.wiki_link">Voir sur
                 Wikipédia</a>
+            <!-- « Signaler une erreur » : discret, sous le lien Wikipédia ; rempli par renderModalReport (js/app/modal.js). -->
+            <div class="modal-report-row" id="modal-report-row">
+                <a href="#" class="modal-report-link" id="modal-report" data-i18n="modal.report_link">⚑ Signaler une erreur</a>
+                <span class="modal-report-hint hidden" id="modal-report-hint">
+                    <span data-i18n="modal.report_nothing">Rien ne s'est ouvert ?</span>
+                    <span style="white-space:nowrap"><a href="#" target="_blank" rel="noopener" id="modal-report-gmail">Gmail</a> ·
+                    <button type="button" id="modal-report-copy" data-i18n="modal.report_copy">Copier l'adresse</button></span>
+                </span>
+            </div>
             <!-- « Vu aussi dans… » : le même fait raconté par d'autres thèmes (voir js/linkedEvents.js),
                  posé par renderModalLinkedEvents. -->
             <div id="modal-linked-row" class="modal-linked-row hidden">
@@ -3950,7 +3973,7 @@
         <div class="modal-content" style="max-width:420px; text-align:center;">
             <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
                 data-i18n-attr="aria-label:nav.close" onclick="closeDailyResultsModal()">×</span>
-            <div class="modal-title" id="daily-results-title">🌍 Défi du jour terminé !</div>
+            <div class="modal-title" id="daily-results-title">🌍 Quiz historique du jour terminé !</div>
 
             <div class="daily-results-summary">
                 <div class="daily-results-stat">
@@ -4224,6 +4247,8 @@
                 <button type="button" data-value="group" data-i18n="league.tab_group">Ligue de la semaine</button>
                 <button type="button" data-value="country" data-i18n="league.tab_country">Classement national</button>
                 <button type="button" data-value="world" data-i18n="league.tab_world">Classement mondial</button>
+                <button type="button" data-value="daily" data-i18n="league.tab_daily">Défi du jour</button>
+                <button type="button" data-value="weekly" data-i18n="league.tab_weekly">Défi hebdo</button>
             </div>
             <h2 id="league-title" style="font-size:20px; margin-bottom:5px; color:var(--text-dark);" data-i18n="league.title">🥇 Ta ligue
                 de la semaine</h2>
@@ -4339,7 +4364,7 @@
                 <p data-i18n="scoring.proximity_life_note">Une vie est retirée à chaque erreur (sauf en Entraînement),
                     quel que soit le nombre de points accordés.</p>
 
-                <h3 data-i18n="scoring.speed_title">⚡ Bonus de rapidité (Chrono et Expert)</h3>
+                <h3 data-i18n="scoring.speed_title">⚡︎ Bonus de rapidité (Chrono et Expert)</h3>
                 <p data-i18n="scoring.speed_desc">Sur les modes chronométrés Chrono et Expert, une bonne réponse donnée
                     en moins de 3 secondes confère jusqu'à +50 points supplémentaires (dégressif jusqu'à 0 au-delà de 15
                     secondes).</p>
@@ -4549,13 +4574,13 @@
                     <button type="button" data-value="off" data-i18n="settings.notifications_off">Désactivées</button>
                 </div>
                 <p class="settings-hint" data-i18n="settings.notifications_hint">Rappels pour garder ta série et ne pas
-                    manquer le Défi du jour. Disponible dans l'app iOS (pas sur le web).</p>
+                    manquer le Quiz historique du jour. Disponible dans l'app iOS (pas sur le web).</p>
             </div>
 
             <div class="settings-group hidden" id="settings-group-notif-types">
                 <div class="settings-label" data-i18n="settings.notif_types_label">Quelles notifications ?</div>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_streak">Série en danger (20 h)</span><input type="checkbox" data-notif-type="streak"></label>
-                <label class="notif-type-row"><span data-i18n="settings.notif_type_daily">Défi du jour disponible (9 h)</span><input type="checkbox" data-notif-type="daily"></label>
+                <label class="notif-type-row"><span data-i18n="settings.notif_type_daily">Quiz historique du jour disponible (9 h)</span><input type="checkbox" data-notif-type="daily"></label>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_recap">Récap hebdomadaire (dimanche, 19 h)</span><input type="checkbox" data-notif-type="recap"></label>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_review">Événements à réviser</span><input type="checkbox" data-notif-type="review"></label>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_duel">Rappel de duel</span><input type="checkbox" data-notif-type="duel"></label>
@@ -4685,6 +4710,7 @@
 
     <!-- MODULES JAVASCRIPT MODULAIRES HISTORIAXE -->
     <script src="js/escape.js"></script>
+    <script src="js/reportError.js"></script>
     <script src="js/streakCore.js"></script>
     <script src="js/srs.js"></script>
     <script src="js/storage.js"></script>
@@ -4792,6 +4818,8 @@
     <script src="js/app/citations.js"></script>
     <script src="js/app/countries.js"></script>
     <script src="js/cityGameCore.js"></script>
+    <script src="js/geoDailyMixCore.js"></script>
+    <script src="js/geoWeeklyMixCore.js"></script>
     <script src="js/cityHistoryCore.js"></script>
     <script src="js/cityPhotoCore.js"></script>
     <script src="js/rankOrderCore.js"></script>

@@ -409,14 +409,14 @@ const quizState = page => page.evaluate(() => JSON.parse(localStorage.getItem('h
 
 test('défi du jour : dix questions identiques à chaque tirage, seule la première partie compte, XP et série', async ({ page }) => {
     await openQuiz(page);
-    await expect(page.locator('#geoquiz-daily-btn')).toContainText('Défi du jour');
+    await expect(page.locator('#geoquiz-daily-btn')).toContainText('Quiz géographique du jour');
     await page.locator('#geoquiz-daily-btn').click();
     await page.locator('#geoquiz-play').waitFor({ state: 'visible' });
     const first = await page.evaluate(() => geoQuizQuestions.map(q => q.kind + ':' + q.target));
     expect(first).toHaveLength(10);
     const xpBefore = await page.evaluate(() => gamificationLoad().xp);
     for (let i = 0; i < 10; i++) await playQuestion(page, true);
-    await expect(page.locator('#geoquiz-record')).toContainText('Défi du jour enregistré');
+    await expect(page.locator('#geoquiz-record')).toContainText('Quiz géographique du jour enregistré');
     await expect(page.locator('#geoquiz-record')).toContainText('1 jour');
     await expect(page.locator('#geoquiz-reward')).toContainText('XP');
     expect(await page.evaluate(() => gamificationLoad().xp)).toBeGreaterThan(xpBefore);

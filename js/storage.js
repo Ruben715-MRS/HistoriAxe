@@ -929,6 +929,14 @@ function mergeGeoQuiz(a, b) {
             if (isPlainObject(e) && typeof e.score === 'number' && (!daily[d] || e.score > daily[d].score)) daily[d] = e;
         });
     });
+    const weekly = {};
+    [a.weekly, b.weekly].forEach(src => {
+        if (!isPlainObject(src)) return;
+        Object.keys(src).forEach(w => {
+            const e = src[w];
+            if (isPlainObject(e) && typeof e.score === 'number' && (!weekly[w] || e.score > weekly[w].score)) weekly[w] = e;
+        });
+    });
     // Compteurs par forme : pris par champ au maximum (une partie jouée sur les deux appareils n'est jamais comptée deux fois, mais
     // une partie jouée seulement sur l'un des deux peut ne pas se retrouver dans le total de l'autre).
     const forms = {};
@@ -944,7 +952,7 @@ function mergeGeoQuiz(a, b) {
             };
         });
     });
-    return { v: 1, best, history, countries, daily, forms };
+    return { v: 1, best, history, countries, daily, weekly, forms };
 }
 
 // Relief : pour chaque sélection, le meilleur score des deux appareils ; l'historique réuni sans doublon (le plus récent d'abord, 30 au plus) ;

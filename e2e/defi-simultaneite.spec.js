@@ -1,5 +1,5 @@
-// Le Défi de simultanéité : la version globale du mode, lancée depuis
-// l'écran des catégories plutôt que depuis un thème.
+// Le Quiz de simultanéité : la version globale du mode, lancée depuis
+// la salle de jeux (carte « Jeux de réflexion ») plutôt que depuis un thème.
 //
 // Ce qui le distingue du mode par thème tient en une règle : ses ancres sont
 // tirées de ce que le joueur a DÉJÀ RENCONTRÉ (les fiches du SRS), jamais de
@@ -52,16 +52,16 @@ async function donnerUnHistorique(page, nombre) {
 
 async function ouvrirLeSelecteurDeDefis(page) {
     await attendreLePack(page);
-    await page.evaluate(() => showScreen('screen-categories'));
-    await expect(page.locator('#screen-categories')).toBeVisible();
-    await page.locator('#btn-daily').click();
-    await expect(page.locator('#challenge-picker')).toBeVisible();
+    await page.evaluate(() => openArcade('screen-categories'));
+    await expect(page.locator('#screen-arcade')).toBeVisible();
+    // La carte vit dans le dépliant « Voir les autres jeux » (transparent hors profil Religieux).
+    await expect(page.locator('#arcade-card-simul-quiz')).toBeVisible();
 }
 
 test('sans historique, le défi est visible mais verrouillé', async ({ page }) => {
     await ouvrirLeSelecteurDeDefis(page);
 
-    const bouton = page.locator('#btn-challenge-simul');
+    const bouton = page.locator('#arcade-card-simul-quiz');
     // Visible et non caché : un mode qu'on ne voit pas ne donne envie de rien.
     await expect(bouton).toBeVisible();
     await expect(bouton).toHaveClass(/locked/);
@@ -83,7 +83,7 @@ test('une fois l’historique fourni, le défi se déverrouille et se lance', as
     expect(ecrits).toBeGreaterThanOrEqual(20);
 
     await ouvrirLeSelecteurDeDefis(page);
-    const bouton = page.locator('#btn-challenge-simul');
+    const bouton = page.locator('#arcade-card-simul-quiz');
     await expect(bouton).not.toHaveClass(/locked/);
 
     await bouton.click();
@@ -99,7 +99,7 @@ test('une fois l’historique fourni, le défi se déverrouille et se lance', as
 test('toutes les ancres du défi sortent de l’historique du joueur', async ({ page }) => {
     await donnerUnHistorique(page, 40);
     await ouvrirLeSelecteurDeDefis(page);
-    await page.locator('#btn-challenge-simul').click();
+    await page.locator('#arcade-card-simul-quiz').click();
     await expect(page.locator('#screen-simultaneity')).toBeVisible();
 
     const inconnues = await page.evaluate(() => {
@@ -117,7 +117,7 @@ test('le tirage du jour est stable d’une partie à l’autre', async ({ page }
 
     async function tirage() {
         await ouvrirLeSelecteurDeDefis(page);
-        await page.locator('#btn-challenge-simul').click();
+        await page.locator('#arcade-card-simul-quiz').click();
         await expect(page.locator('#screen-simultaneity')).toBeVisible();
         const ids = await page.evaluate(() => simulQuestions.map(q => q.anchor.id + '>' + q.correct.id));
         await page.evaluate(() => showScreen('screen-categories'));
@@ -135,7 +135,7 @@ test('le défi ne rattache aucun score à un thème', async ({ page }) => {
     // rattacher le score, et en inventer un polluerait l'historique du thème.
     await donnerUnHistorique(page, 40);
     await ouvrirLeSelecteurDeDefis(page);
-    await page.locator('#btn-challenge-simul').click();
+    await page.locator('#arcade-card-simul-quiz').click();
     await expect(page.locator('#screen-simultaneity')).toBeVisible();
 
     const avant = await page.evaluate(() => localStorage.getItem('historiaxe_daily_leaderboard_v1'));

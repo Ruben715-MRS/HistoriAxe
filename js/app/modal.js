@@ -262,6 +262,40 @@ function ensureDescriptions(events) {
     return typeof Pack !== 'undefined' ? Pack.ensureDescriptions(events) : Promise.resolve();
 }
 
+// « Signaler une erreur » : courriel prérempli (thème, événement, date, identifiant, page). Le thème vient du
+// contexte d'ouverture, sinon on le cherche dans la base ; une fiche hors base (événement personnalisé) n'en a pas.
+// Si le client mail de l'appareil ne réagit pas, une ligne propose Gmail ou la copie de l'adresse.
+function renderModalReport(evt, context) {
+    const link = document.getElementById('modal-report');
+    const hint = document.getElementById('modal-report-hint');
+    if (!link || typeof ReportError === 'undefined') return;
+    hint.classList.add('hidden');
+    let themeName = context && context.theme ? context.theme.nom : '';
+    if (!themeName && typeof getAllEventsWithLocation === 'function') {
+        const found = getAllEventsWithLocation().find(entry => entry.event === evt);
+        themeName = found ? found.theme.nom : '';
+    }
+    const msg = ReportError.compose({
+        titre: evt.titre,
+        theme: themeName,
+        date: formatEventDate(evt),
+        id: evt.id,
+        page: typeof location !== 'undefined' ? location.origin + location.pathname : '',
+    }, {
+        subject: t('modal.report_subject'), theme: t('modal.report_theme'), event: t('modal.report_event'),
+        date: t('modal.report_date'), id: t('modal.report_id'), page: t('modal.report_page'),
+        question: t('modal.report_question'), source: t('modal.report_source'),
+    });
+    link.href = ReportError.mailtoUrl(msg);
+    link.onclick = () => { hint.classList.remove('hidden'); };
+    document.getElementById('modal-report-gmail').href = ReportError.gmailUrl(msg);
+    document.getElementById('modal-report-copy').onclick = () => {
+        const done = () => showToast(t('modal.report_copied'));
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ReportError.address()).then(done, () => {});
+        else done();
+    };
+}
+
 // MODAL
 // Le second paramètre (facultatif) n'est fourni que depuis « Découvrir un
 // événement au hasard » : il permet d'afficher un accès direct vers le thème
@@ -297,6 +331,7 @@ function openModal(evt, context = null, keepHistory = false) {
         });
     }
     document.getElementById('modal-wiki').href = safeHttpUrl(evt.wikipedia) || '#';
+    renderModalReport(evt, context);
     renderModalLinkedEvents(evt);
     if (typeof renderModalMapButton === 'function') renderModalMapButton(evt);
     renderModalPortrait(evt);

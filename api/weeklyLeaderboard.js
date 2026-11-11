@@ -1,4 +1,5 @@
 // GET /api/weeklyLeaderboard?scope=weekly|allTime&lang=fr&isoWeek=YYYY-Www&deviceId=&limit=10
+// GET /api/weeklyLeaderboard?kind=mix&lang=fr&isoWeek=YYYY-Www&deviceId=&limit=10 : classement du Défi hebdomadaire mixte (score déclaré).
 //
 // Miroir de api/leaderboard.js (Défi du jour) pour le Défi hebdomadaire.
 // scope=weekly (défaut) : classement du Défi hebdomadaire pour `isoWeek`
@@ -33,6 +34,42 @@ module.exports = async (req, res) => {
         const deviceId = typeof q.deviceId === 'string' && q.deviceId ? q.deviceId : null;
 
         await ensureSchema();
+
+        if (q.kind === 'mix') {
+            const isoWeek = typeof q.isoWeek === 'string' && /^\d{4}-W\d{2}$/.test(q.isoWeek) ? q.isoWeek : DailyEngine.getWeeklySeedString(new Date());
+            const { rows } = await query(
+                `select p.pseudo, s.score, s.correct, s.total,
+                        rank() over (order by s.score desc, s.correct desc) as rank
+                 from weekly_mix_scores s
+                 join players p on p.id = s.player_id
+                 where s.challenge_week = $1 and s.lang = $2
+                 order by s.score desc, s.correct desc
+                 limit $3`,
+                [isoWeek, lang, limit]
+            );
+            const entries = rows.map((r) => ({ rank: Number(r.rank), pseudo: r.pseudo, score: r.score, correct: r.correct, total: r.total }));
+            let me = null;
+            if (deviceId) {
+                const mine = await query(
+                    `select p.pseudo, s.score, s.correct, s.total
+                     from weekly_mix_scores s
+                     join players p on p.id = s.player_id
+                     where s.challenge_week = $1 and s.lang = $2 and p.device_id = $3`,
+                    [isoWeek, lang, deviceId]
+                );
+                if (mine.rows[0]) {
+                    const r = mine.rows[0];
+                    const rankResult = await query(
+                        `select count(*)::int + 1 as rank from weekly_mix_scores
+                         where challenge_week = $1 and lang = $2 and (score > $3 or (score = $3 and correct > $4))`,
+                        [isoWeek, lang, r.score, r.correct]
+                    );
+                    me = { rank: rankResult.rows[0].rank, pseudo: r.pseudo, score: r.score, correct: r.correct, total: r.total };
+                }
+            }
+            const totalResult = await query('select count(*)::int as total from weekly_mix_scores where challenge_week = $1 and lang = $2', [isoWeek, lang]);
+            return res.status(200).json({ kind: 'mix', scope: 'weekly', isoWeek, lang, entries, me, totalPlayers: totalResult.rows[0].total, verified: false });
+        }
 
         if (scope === 'weekly') {
             const isoWeek = typeof q.isoWeek === 'string' && /^\d{4}-W\d{2}$/.test(q.isoWeek)

@@ -89,6 +89,15 @@ var HistoriAxeAPI = (function () {
                 scope: 'daily', lang: opts.lang, date: opts.date, deviceId: opts.deviceId, limit: opts.limit
             }));
         },
+        // Quiz géographique du jour : score déclaré (non vérifié par le serveur, voir api/_lib/geoDaily.js).
+        submitGeoDailyScore: function (payload) {
+            // payload : { deviceId, pseudo, date, score, correct, total }
+            return request('POST', '/api/scores', Object.assign({ kind: 'geo' }, payload));
+        },
+        getGeoDailyLeaderboard: function (opts) {
+            opts = opts || {};
+            return request('GET', '/api/leaderboard' + qs({ kind: 'geo', date: opts.date, deviceId: opts.deviceId, limit: opts.limit }));
+        },
         getAllTimeLeaderboard: function (opts) {
             opts = opts || {};
             return request('GET', '/api/leaderboard' + qs({
@@ -107,6 +116,15 @@ var HistoriAxeAPI = (function () {
             return request('GET', '/api/weeklyLeaderboard' + qs({
                 scope: 'weekly', lang: opts.lang, isoWeek: opts.isoWeek, deviceId: opts.deviceId, limit: opts.limit
             }));
+        },
+        // Défi hebdomadaire mixte (15 questions d'histoire, 15 de géographie) : score déclaré, borné par le serveur (api/_lib/geoDaily.js).
+        submitWeeklyMixScore: function (payload) {
+            // payload : { deviceId, pseudo, lang, isoWeek, score, correct, total }
+            return request('POST', '/api/weeklyScores', Object.assign({ kind: 'mix' }, payload));
+        },
+        getWeeklyMixLeaderboard: function (opts) {
+            opts = opts || {};
+            return request('GET', '/api/weeklyLeaderboard' + qs({ kind: 'mix', lang: opts.lang, isoWeek: opts.isoWeek, deviceId: opts.deviceId, limit: opts.limit }));
         },
         // scope : 'group' (ligue), 'country' (classement national) ou 'world' (mondial) — voir api/league.js
         getWeeklyLeague: function (opts) {

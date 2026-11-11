@@ -1,4 +1,5 @@
 // GET /api/leaderboard?scope=daily|allTime&lang=fr&date=YYYY-MM-DD&deviceId=&limit=10
+// GET /api/leaderboard?kind=geo&date=YYYY-MM-DD&deviceId=&limit=10 : classement du Quiz géographique du jour (score déclaré).
 //
 // scope=daily (défaut)  : classement du Défi du jour pour `date` (défaut :
 //                          aujourd'hui, calculé côté serveur) et `lang`.
@@ -31,6 +32,44 @@ module.exports = async (req, res) => {
         const deviceId = typeof q.deviceId === 'string' && q.deviceId ? q.deviceId : null;
 
         await ensureSchema();
+
+        if (q.kind === 'geo') {
+            const date = typeof q.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(q.date)
+                ? q.date
+                : DailyEngine.getDailySeedString(new Date());
+            const { rows } = await query(
+                `select p.pseudo, s.score, s.correct, s.total,
+                        rank() over (order by s.score desc, s.correct desc) as rank
+                 from geo_daily_scores s
+                 join players p on p.id = s.player_id
+                 where s.challenge_date = $1
+                 order by s.score desc, s.correct desc
+                 limit $2`,
+                [date, limit]
+            );
+            const entries = rows.map((r) => ({ rank: Number(r.rank), pseudo: r.pseudo, score: r.score, correct: r.correct, total: r.total }));
+            let me = null;
+            if (deviceId) {
+                const mine = await query(
+                    `select p.pseudo, s.score, s.correct, s.total
+                     from geo_daily_scores s
+                     join players p on p.id = s.player_id
+                     where s.challenge_date = $1 and p.device_id = $2`,
+                    [date, deviceId]
+                );
+                if (mine.rows[0]) {
+                    const r = mine.rows[0];
+                    const rankResult = await query(
+                        `select count(*)::int + 1 as rank from geo_daily_scores
+                         where challenge_date = $1 and (score > $2 or (score = $2 and correct > $3))`,
+                        [date, r.score, r.correct]
+                    );
+                    me = { rank: rankResult.rows[0].rank, pseudo: r.pseudo, score: r.score, correct: r.correct, total: r.total };
+                }
+            }
+            const totalResult = await query('select count(*)::int as total from geo_daily_scores where challenge_date = $1', [date]);
+            return res.status(200).json({ kind: 'geo', scope: 'daily', date, entries, me, totalPlayers: totalResult.rows[0].total, verified: false });
+        }
 
         if (scope === 'daily') {
             const date = typeof q.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(q.date)
