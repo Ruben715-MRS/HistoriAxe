@@ -4498,7 +4498,7 @@ textarea.form-input {
     z-index: 60;
     align-self: stretch;
     margin: 0 -20px;
-    padding: calc(var(--sat, 0px) + 20px) 20px 0;
+    padding: calc(var(--sat, 0px) + 8px) 20px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
