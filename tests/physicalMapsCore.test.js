@@ -11,7 +11,7 @@ const items = data.items;
 const byName = n => { const it = items.find(i => i.n.startsWith(n)); assert.ok(it, n + ' introuvable'); return it; };
 
 test('les données : identifiants uniques, genres connus, niveaux 1 à 3, cadre et ancre cohérents', () => {
-    assert.ok(items.length >= 200);
+    assert.ok(items.length >= 250);
     assert.equal(new Set(items.map(i => i.id)).size, items.length);
     items.forEach(it => {
         assert.ok(P.kindById(it.k), it.id + ' : genre inconnu');
@@ -21,7 +21,7 @@ test('les données : identifiants uniques, genres connus, niveaux 1 à 3, cadre 
         assert.ok(w <= e && s <= n && w >= -180 && e <= 180 && s >= -90 && n <= 90, it.id + ' : cadre');
         assert.ok(it.c[0] >= w - 0.01 && it.c[0] <= e + 0.01 && it.c[1] >= s - 0.01 && it.c[1] <= n + 0.01, it.id + ' : ancre dans le cadre');
         const polygon = it.g.type.endsWith('Polygon');
-        const expected = ['river', 'canal'].includes(it.k) ? 'line' : it.k === 'peak' ? 'point' : 'polygon';
+        const expected = ['river', 'canal'].includes(it.k) ? 'line' : ['peak', 'volcano'].includes(it.k) ? 'point' : 'polygon';
         assert.equal(polygon ? 'polygon' : it.g.type === 'Point' ? 'point' : 'line', expected, it.id + ' : lignes pour fleuves et canaux, points pour les sommets, surfaces pour le reste');
         // Une surface est étiquetée À L'INTÉRIEUR d'elle-même ; une ligne, sur un de ses sommets ; un sommet, sur lui-même.
         if (polygon) assert.ok(P.contains(it.g, it.c[0], it.c[1]), it.id + ' : ancre hors de la forme');
@@ -30,7 +30,7 @@ test('les données : identifiants uniques, genres connus, niveaux 1 à 3, cadre 
 });
 
 test('il y a de quoi jouer dans chaque genre, et les incontournables y sont', () => {
-    const min = { sea: 40, strait: 15, canal: 4, river: 30, lake: 10, desert: 10, mountain: 15, plateau: 8, peak: 15, forest: 4 };
+    const min = { sea: 40, strait: 15, canal: 4, river: 30, lake: 10, desert: 10, mountain: 15, plateau: 8, peak: 15, forest: 4, volcano: 15 };
     Object.keys(min).forEach(k => assert.ok(items.filter(i => i.k === k).length >= min[k], k));
     ['Nil', 'Amazone', 'Danube', 'mer Méditerranée', 'mer Noire', 'mer Caspienne', 'Sahara', 'Himalaya', 'canal de Suez', 'canal de Panama', 'détroit de Gibraltar', 'détroit de Béring', "détroit d'Ormuz", 'Bosphore']
         .forEach(n => byName(n));
@@ -229,6 +229,7 @@ test('les champs essentiels : un fleuve a une longueur et une embouchure, un can
         if (it.k === 'desert') assert.ok(f.type && f.area && f.cty, it.id);
         if (it.k === 'peak') { assert.match(f.ele, /[\d  ]+ m/, it.id); assert.ok(f.rng && f.cty, it.id); }
         if (it.k === 'plateau') assert.ok(f.alt && f.cty, it.id);
+        if (it.k === 'volcano') assert.ok(f.type && f.cty && f.last, it.id);
         if (it.k === 'forest') assert.ok(f.type && f.cty, it.id);
     });
 });
@@ -340,4 +341,21 @@ test('la synchronisation fusionne aussi la maîtrise : le plus grand compte, les
     assert.deepEqual(m.items.x, { n: 5, ok: 4, last: 200, run: '111' });
     assert.deepEqual(Object.keys(m.items).sort(), ['x', 'y', 'z']);
     assert.deepEqual(S.mergePhysical(b, a).items.x, m.items.x);
+});
+
+test('les volcans : des points, pas de doublon avec les sommets, et les éruptions célèbres dans les fiches', () => {
+    const volcans = items.filter(i => i.k === 'volcano');
+    assert.ok(volcans.length >= 20 && volcans.every(v => v.g.type === 'Point' && v.s === 'volcan'));
+    const sommets = items.filter(i => i.k === 'peak').map(i => i.n);
+    volcans.forEach(v => assert.ok(!sommets.includes(v.n), v.n + ' est à la fois sommet et volcan'));
+    ['Etna', 'Vésuve', 'Krakatoa', 'montagne Pelée'].forEach(n => assert.ok(volcans.some(v => v.n === n), n));
+    const F = n => factsDoc.facts[volcans.find(v => v.n === n).id];
+    assert.match(F('Vésuve').last, /79/);
+    assert.match(F('Krakatoa').last, /1883/);
+    assert.match(F('Tambora').last, /1815/);
+    assert.match(F('montagne Pelée').last, /1902/);
+    assert.match(F('mont Saint Helens').last, /1980/);
+    assert.match(F('Pinatubo').last, /1991/);
+    assert.equal(P.judge(volcans.find(v => v.n === 'Vésuve'), 14.43, 40.82).verdict, 'exact');
+    assert.equal(P.judge(volcans.find(v => v.n === 'Etna'), 12.5, 41.9).verdict, 'far', 'Rome n\'est pas l\'Etna');
 });

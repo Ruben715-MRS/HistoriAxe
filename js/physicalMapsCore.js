@@ -30,6 +30,7 @@
         { id: 'desert', plural: 'Déserts', singular: 'désert', icon: '🏜️', color: '#c2410c', scale: 350, tol: 0 },
         { id: 'mountain', plural: 'Montagnes', singular: 'montagne', icon: '⛰️', color: '#7e22ce', scale: 280, tol: 0 },
         { id: 'plateau', plural: 'Plateaux', singular: 'plateau', icon: '🏔️', color: '#a16207', scale: 350, tol: 0 },
+        { id: 'volcano', plural: 'Volcans', singular: 'volcan', icon: '🌋', color: '#ea580c', scale: 200, tol: 30 },
         { id: 'peak', plural: 'Sommets', singular: 'sommet', icon: '🗻', color: '#be123c', scale: 200, tol: 30 },
         { id: 'forest', plural: 'Forêts', singular: 'forêt', icon: '🌲', color: '#15803d', scale: 400, tol: 0 }
     ];
@@ -200,6 +201,7 @@
         mountain: [['top', 'Point culminant'], ['len', 'Longueur'], ['cty', 'Pays']],
         plateau: [['alt', 'Altitude moyenne'], ['area', 'Superficie'], ['cty', 'Pays']],
         peak: [['ele', 'Altitude'], ['rng', 'Massif'], ['cty', 'Pays'], ['first', 'Première ascension']],
+        volcano: [['ele', 'Altitude'], ['type', 'Type'], ['cty', 'Pays'], ['last', 'Éruption marquante']],
         forest: [['type', 'Type'], ['area', 'Superficie'], ['cty', 'Pays']]
     };
 

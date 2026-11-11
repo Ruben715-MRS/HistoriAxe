@@ -17,7 +17,7 @@ test('l\'écran s\'ouvre depuis l\'Atelier, sans texte non traduit, avec toutes 
     expect(await visibleScreen(page)).toBe('screen-tool-physical');
     await page.waitForFunction(() => physMap && physMapReady, null, { timeout: 30_000 });
     expect(await page.locator('#screen-tool-physical').innerText()).not.toContain('tools.');
-    await expect(page.locator('#tool-physical-kinds .tool-history-chip')).toHaveCount(10);
+    await expect(page.locator('#tool-physical-kinds .tool-history-chip')).toHaveCount(11);
     expect(await page.locator('#tool-physical-select option').count()).toBeGreaterThan(150);
 });
 
@@ -120,7 +120,7 @@ test('explorer : un sommet se touche (point) et sa fiche donne altitude et premi
     await expect(page.locator('#tool-physical-fiche')).toContainText('Everest');
     await expect(page.locator('#tool-physical-fiche .phys-facts')).toContainText('8 849 m');
     await expect(page.locator('#tool-physical-fiche .phys-facts')).toContainText('Hillary');
-    for (const id of ['forest-foret-amazonienne', 'plateau-plateau-tibetain', 'peak-mont-blanc']) {
+    for (const id of ['forest-foret-amazonienne', 'plateau-plateau-tibetain', 'peak-mont-blanc', 'volcano-vesuve']) {
         expect(await page.locator(`#tool-physical-select option[value="${id}"]`).count()).toBe(1);
     }
 });

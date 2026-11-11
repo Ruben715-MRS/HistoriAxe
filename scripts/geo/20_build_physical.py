@@ -284,12 +284,9 @@ PEAKS = [
     ('Elbrus', 'Elbrouz', 2, [42.438, 43.355]),
     ('Ararat', 'mont Ararat', 2, [44.298, 39.702]),
     ('Olympus', 'mont Olympe', 2, [22.359, 40.086]),
-    ('Etna', 'Etna', 2, [14.993, 37.751]),
-    ('Vesuvius', 'Vésuve', 2, [14.429, 40.822]),
     ('Fuji', 'mont Fuji', 1, [138.727, 35.361]),
     ('Kilimanjaro', 'Kilimandjaro', 1, [37.356, -3.067]),
     ('Mount Kenya', 'mont Kenya', 3, [37.308, -0.152]),
-    ('Piton de la Fournaise', 'piton de la Fournaise', 3, [55.708, -21.244]),
     ('Aconcagua', 'Aconcagua', 1, [-70.011, -32.653]),
     ('Chimborazo', 'Chimborazo', 2, [-78.818, -1.469]),
     ('Denali', 'Denali (mont McKinley)', 1, [-151.007, 63.069]),
@@ -298,6 +295,30 @@ PEAKS = [
     ('Aoraki', 'Aoraki (mont Cook)', 2, [170.142, -43.595]),
     ('Puncak Jaya', 'Puncak Jaya', 3, [137.183, -4.083]),
     ('Kosciuszko', 'mont Kosciuszko', 3, [148.264, -36.456]),
+]
+# Les volcans : (clé, nom, niveau, [lon, lat]). Des points, comme les sommets ; un volcan connu surtout pour son altitude (le Fuji, le Kilimandjaro) reste dans les sommets.
+VOLCANOES = [
+    ('Etna', 'Etna', 1, [14.993, 37.751]),
+    ('Vesuvius', 'Vésuve', 1, [14.429, 40.822]),
+    ('Stromboli', 'Stromboli', 2, [15.213, 38.789]),
+    ('Santorini', 'Santorin', 2, [25.396, 36.404]),
+    ('Piton de la Fournaise', 'piton de la Fournaise', 2, [55.708, -21.244]),
+    ('Krakatoa', 'Krakatoa', 1, [105.423, -6.102]),
+    ('Tambora', 'Tambora', 2, [118.0, -8.25]),
+    ('Merapi', 'Merapi', 3, [110.446, -7.541]),
+    ('Pinatubo', 'Pinatubo', 2, [120.35, 15.13]),
+    ('Mount St. Helens', 'mont Saint Helens', 2, [-122.196, 46.191]),
+    ('Yellowstone', 'Yellowstone (supervolcan)', 1, [-110.67, 44.43]),
+    ('Kilauea', 'Kīlauea', 2, [-155.287, 19.421]),
+    ('Mauna Loa', 'Mauna Loa', 2, [-155.608, 19.475]),
+    ('Popocatepetl', 'Popocatépetl', 2, [-98.622, 19.023]),
+    ('Cotopaxi', 'Cotopaxi', 3, [-78.438, -0.684]),
+    ('Montagne Pelee', 'montagne Pelée', 1, [-61.165, 14.809]),
+    ('Eyjafjallajokull', 'Eyjafjöll (Eyjafjallajökull)', 2, [-19.633, 63.633]),
+    ('Nyiragongo', 'Nyiragongo', 3, [29.25, -1.52]),
+    ('Ol Doinyo Lengai', 'Ol Doinyo Lengai', 3, [35.914, -2.764]),
+    ('Erta Ale', 'Erta Ale', 3, [40.67, 13.6]),
+    ('Sakurajima', 'Sakurajima', 3, [130.657, 31.585]),
 ]
 # Les grandes forêts : des polygones grossiers dessinés à la main, [lon, lat] ; Natural Earth n'a pas de couverture forestière vectorielle.
 FORESTS = [
@@ -562,6 +583,8 @@ def build_items(ne_dir):
     # Les sommets (un point) et les forêts (un polygone grossier) : à la main.
     for key, fr, tier, lonlat in PEAKS:
         add(None, 'peak', [key], fr, tier, 'sommet', {'type': 'Point', 'coordinates': lonlat})
+    for key, fr, tier, lonlat in VOLCANOES:
+        add(None, 'volcano', [key], fr, tier, 'volcan', {'type': 'Point', 'coordinates': lonlat})
     for fr, tier, sub, ring in FORESTS:
         add(None, 'forest', [fr], fr, tier, sub, {'type': 'Polygon', 'coordinates': [ring + [ring[0]]]}, hand=True)
     for key, fr, tier, center, radius in HAND_STRAITS:
