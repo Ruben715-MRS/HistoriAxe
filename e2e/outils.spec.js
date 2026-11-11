@@ -26,7 +26,7 @@ async function ouvrir(page, texte) {
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(30);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(31);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);

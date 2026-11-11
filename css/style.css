@@ -16319,9 +16319,115 @@ body[data-view-profile="religieux"] .league-btn {
 .tanakh-block .tanakh-verse { margin: 0 0 4px; }
 .tanakh-fr { margin: 0 0 4px; font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: var(--muted-text); text-align: start; }
 .tanakh-fr .tanakh-num { font-family: system-ui, sans-serif; }
-.tanakh-rashi { margin: 6px 0 4px; padding-inline-start: 10px; border-inline-start: 3px solid var(--muted-text); font-size: 17px; line-height: 1.7; color: var(--muted-text); text-align: justify; }
+.tanakh-comm { margin: 6px 0 4px; padding-inline-start: 10px; border-inline-start: 3px solid var(--comm-color, var(--muted-text)); font-size: 17px; line-height: 1.7; color: var(--muted-text); text-align: justify; }
+.tanakh-comm b { color: var(--text-dark); }
+.tanakh-comm small { font-size: 0.8em; }
+.tanakh-comm i { font-style: italic; }
+.tanakh-comm.tanakh-comm-fr { font-family: system-ui, sans-serif; font-size: 15px; line-height: 1.6; text-align: start; }
+.tanakh-comm-tag { display: inline-block; padding: 0 6px; border-radius: 6px; font-size: 0.8em; font-weight: 700; color: #fff; background: var(--comm-color, var(--muted-text)); }
 .dict-toggle[hidden] { display: none; }
-.tanakh-rashi b { color: var(--text-dark); }
-.tanakh-rashi small { font-size: 0.8em; }
-.tanakh-rashi.tanakh-rashi-fr { font-family: system-ui, sans-serif; font-size: 15px; line-height: 1.6; text-align: start; }
+.tanakh-verse-repeat { opacity: 0.75; }
+.tanakh-targum { margin: 0 0 6px; padding-inline-start: 10px; border-inline-start: 3px solid #b8860b; font-family: var(--torah-font); font-size: 20px; line-height: 1.8; color: var(--muted-text); }
+.tanakh-comm-badge { margin-inline-start: 8px; padding: 0 8px; min-height: 24px; border: 1px solid var(--border-soft, #c9ced8); border-radius: 12px; background: transparent; color: var(--muted-text); font: 700 12px system-ui, sans-serif; cursor: pointer; vertical-align: middle; }
+.tanakh-comm-badge[aria-expanded="true"] { background: var(--muted-text); color: #fff; }
+.tanakh-comm-panel { margin: 8px 0; }
+.tanakh-comm-panel[hidden] { display: none; }
+.tanakh-comm-panel summary { cursor: pointer; font-weight: 700; color: var(--text-dark); }
+.tanakh-comm-list { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; }
+.tanakh-comm-item { border-inline-start: 3px solid var(--comm-color, var(--muted-text)); padding-inline-start: 6px; }
+.tanakh-comm-item:has(input:disabled) { opacity: 0.5; }
+.tanakh-comm-he { font-family: var(--torah-font); }
 
+
+/* --- LA CARTE PHYSIQUE DU MONDE (js/app/physical-maps.js) --- */
+.phys-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 15px;
+    color: var(--text-dark);
+    cursor: pointer;
+}
+
+.phys-check input {
+    width: 20px;
+    height: 20px;
+}
+
+.phys-play {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.phys-progress {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-soft, var(--text-dark));
+}
+
+.phys-prompt {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.phys-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.phys-actions .btn:disabled {
+    opacity: 0.5;
+}
+
+.phys-actions .btn.hidden {
+    display: none;
+}
+
+.phys-guess {
+    width: 18px;
+    height: 18px;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: #e11d48;
+    box-shadow: 0 0 0 1.5px #111827, 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.phys-result {
+    margin: 0 0 4px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.phys-result.is-exact { color: #15803d; }
+.phys-result.is-far { color: #b91c1c; }
+
+:root[data-theme="dark"] .phys-result.is-exact { color: #4ade80; }
+:root[data-theme="dark"] .phys-result.is-far { color: #f87171; }
+
+.phys-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 12px;
+    margin: 6px 0;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.phys-facts dt {
+    font-weight: 700;
+}
+
+.phys-facts dd {
+    margin: 0;
+}
+
+.phys-note {
+    margin: 6px 0;
+    font-size: 14px;
+    color: var(--text-dark);
+}

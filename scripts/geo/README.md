@@ -45,3 +45,23 @@ fait que celles dont le lien est l'article X la même année, mais `js/linkedEve
 l'identité du lien. Le script remplace ces recherches par l'article (seulement quand l'article est cité par un *autre*
 thème : deux fiches d'un même thème peuvent être deux événements distincts) puis donne à chaque fait lié un seul point.
 `REJETS` liste les rapprochements écartés après lecture, `OVERRIDES` les points choisis à la main.
+
+
+## 20 — la carte physique du monde
+
+`20_build_physical.py` génère `assets/geo/physical.json` (fleuves, mers, détroits, canaux, lacs, déserts, montagnes) et
+`assets/geo/relief.webp` (relief ombré, re-projeté en Mercator) pour l'écran « Carte physique du monde » de l'Atelier.
+Sources, toutes du **domaine public (Natural Earth)** : les GeoJSON `ne_10m_rivers_lake_centerlines`, `ne_10m_lakes`,
+`ne_10m_geography_marine_polys`, `ne_10m_geography_regions_polys` (dépôt `nvkelso/natural-earth-vector`) et le raster
+`NE2_50M_SR_W` (naciscdn.org). Aucun n'est dans le dépôt : on les télécharge dans un dossier de travail.
+
+```bash
+python3 scripts/geo/20_build_physical.py --ne-dir <dossier des GeoJSON> --raster <NE2_50M_SR_W.tif>
+```
+
+Exige Pillow et numpy (pour le relief seulement : `--no-relief` les évite). **La sélection est dans le script**, en tables
+(`RIVERS`, `SEAS`, `STRAITS`, `LAKES`, `DESERTS`, `MOUNTAINS`) : le nom Natural Earth (ou plusieurs, fusionnés), le nom
+français, le niveau (1 à 3) et le sous-type. Un nom introuvable fait échouer le script. À la main : `CANALS` (points), `HAND_STRAITS`
+(centre et rayon d'un disque — pour les détroits que Natural Earth n'a pas, ou réduit à des polygones sans surface :
+Bab-el-Mandeb, Yucatán, Drake). Un test (`tests/physicalMapsCore.test.js`) refuse une forme dont l'ancre sort de sa forme,
+ce qui attrape les polygones dégénérés après simplification.

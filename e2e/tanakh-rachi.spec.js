@@ -1,5 +1,5 @@
-// Tanakh : la case « Rachi » (js/app/tanakh.js). Elle n'existe que pour les cinq livres de la Torah ; cochée, elle affiche
-// le commentaire de Rachi en hébreu sous les versets.
+// Tanakh : le panneau « Commentateurs » et la case « Rachi » (js/app/tanakh.js). Le panneau n'existe que pour les cinq livres de
+// la Torah ; Rachi coché, le commentaire s'affiche en hébreu sous les versets.
 
 const { test, expect } = require('./fixtures');
 
@@ -11,40 +11,41 @@ test.beforeEach(async ({ page }) => {
         openTool('tanakh', 'screen-tools');
     });
     await expect(page.locator('#tool-tanakh-text .tanakh-block').first()).toBeVisible();
+    await page.locator('#tool-tanakh-comm summary').click();   // le panneau est replié au départ
 });
 
 test('la case « Rachi » affiche le commentaire sous les versets de la Torah, avec le mot commenté en gras', async ({ page }) => {
-    const rachi = page.locator('#tool-tanakh-rashi');
-    await expect(page.locator('#tool-tanakh-rashi-label')).toBeVisible();
+    const rachi = page.locator('#tool-tanakh-comm-rashi');
+    await expect(page.locator('#tool-tanakh-comm')).toBeVisible();
     await expect(rachi).not.toBeChecked();
-    await expect(page.locator('.tanakh-rashi')).toHaveCount(0);
+    await expect(page.locator('.tanakh-comm')).toHaveCount(0);
     await rachi.check();
-    await expect(page.locator('.tanakh-rashi').first()).toBeVisible();
-    await expect(page.locator('.tanakh-rashi b').first()).toBeVisible();
-    await expect(page.locator('.tanakh-rashi').first()).toHaveAttribute('lang', 'he');
+    await expect(page.locator('.tanakh-comm').first()).toBeVisible();
+    await expect(page.locator('.tanakh-comm b').first()).toBeVisible();
+    await expect(page.locator('.tanakh-comm').first()).toHaveAttribute('lang', 'he');
     await rachi.uncheck();
-    await expect(page.locator('.tanakh-rashi')).toHaveCount(0);
+    await expect(page.locator('.tanakh-comm')).toHaveCount(0);
 });
 
 test('la case disparaît pour un livre des Prophètes ou des Ketouvim, et le choix revient avec un livre de la Torah', async ({ page }) => {
-    await page.locator('#tool-tanakh-rashi').check();
-    await expect(page.locator('.tanakh-rashi').first()).toBeVisible();
+    await page.locator('#tool-tanakh-comm-rashi').check();
+    await expect(page.locator('.tanakh-comm').first()).toBeVisible();
     await page.locator('#tool-tanakh-book').selectOption('isaie');
-    await expect(page.locator('#tool-tanakh-rashi-label')).toBeHidden();
-    await expect(page.locator('.tanakh-rashi')).toHaveCount(0);
+    await expect(page.locator('#tool-tanakh-comm')).toBeHidden();
+    await expect(page.locator('.tanakh-comm')).toHaveCount(0);
     await page.locator('#tool-tanakh-book').selectOption('psaumes');
-    await expect(page.locator('#tool-tanakh-rashi-label')).toBeHidden();
+    await expect(page.locator('#tool-tanakh-comm')).toBeHidden();
     await page.locator('#tool-tanakh-book').selectOption('exode');
-    await expect(page.locator('#tool-tanakh-rashi-label')).toBeVisible();
-    await expect(page.locator('#tool-tanakh-rashi')).toBeChecked();
-    await expect(page.locator('.tanakh-rashi').first()).toBeVisible();
+    await expect(page.locator('#tool-tanakh-comm')).toBeVisible();
+    await expect(page.locator('#tool-tanakh-comm-rashi')).toBeChecked();
+    await expect(page.locator('.tanakh-comm').first()).toBeVisible();
 });
 
 test('« Sans voyelles » retire aussi les voyelles de Rachi', async ({ page }) => {
-    await page.locator('#tool-tanakh-rashi').check();
-    await expect(page.locator('.tanakh-rashi').first()).toBeVisible();
+    await page.locator('#tool-tanakh-comm-rashi').check();
+    await expect(page.locator('.tanakh-comm').first()).toBeVisible();
     await page.locator('#tool-tanakh-vowels button', { hasText: 'Sans voyelles' }).click();
-    const texte = await page.locator('.tanakh-rashi').first().textContent();
+    const texte = await page.locator('.tanakh-comm').first().textContent();
     expect(texte).not.toMatch(/[֑-ׇ]/);
 });
 
@@ -52,23 +53,79 @@ test('Rachi en français : « Français » montre la traduction, « Hébreu et f
     // Aucun livre n'est encore entièrement traduit : on active la traduction de la Genèse (chapitre 1 déjà traduit) pour ce test.
     await page.evaluate(() => {
         tanakhIndex.books.find(b => b.id === 'genesis').rashiFr = true;
-        delete tanakhRashiLoaded.genesis;
+        delete tanakhCommLoaded.rashi;
     });
-    await page.locator('#tool-tanakh-rashi').check();
-    await expect(page.locator('.tanakh-rashi-fr').first()).toBeVisible();
-    const fr = page.locator('.tanakh-rashi-fr').first();
+    await page.locator('#tool-tanakh-comm-rashi').check();
+    await expect(page.locator('.tanakh-comm-fr').first()).toBeVisible();
+    const fr = page.locator('.tanakh-comm-fr').first();
     await expect(fr).toHaveAttribute('lang', 'fr');
     await expect(fr.locator('b').first()).toHaveText('Au commencement.');
-    await expect(page.locator('.tanakh-rashi:not(.tanakh-rashi-fr)').first()).toBeVisible();   // « Hébreu et français » (par défaut) : les deux
+    await expect(page.locator('.tanakh-comm:not(.tanakh-comm-fr)').first()).toBeVisible();   // « Hébreu et français » (par défaut) : les deux
     await page.locator('#tool-tanakh-show button', { hasText: /^Français$/ }).click();
-    await expect(page.locator('.tanakh-rashi:not(.tanakh-rashi-fr)')).toHaveCount(0);
-    await expect(page.locator('.tanakh-rashi-fr').first()).toBeVisible();
+    await expect(page.locator('.tanakh-comm:not(.tanakh-comm-fr)')).toHaveCount(0);
+    await expect(page.locator('.tanakh-comm-fr').first()).toBeVisible();
     await page.locator('#tool-tanakh-show button', { hasText: /^Hébreu$/ }).click();
-    await expect(page.locator('.tanakh-rashi-fr')).toHaveCount(0);
-    await expect(page.locator('.tanakh-rashi').first()).toBeVisible();
+    await expect(page.locator('.tanakh-comm-fr')).toHaveCount(0);
+    await expect(page.locator('.tanakh-comm').first()).toBeVisible();
     // Un chapitre pas encore traduit retombe sur l'hébreu, même en mode « Français ».
     await page.locator('#tool-tanakh-show button', { hasText: /^Français$/ }).click();
     await page.locator('#tool-tanakh-next').click();
-    await expect(page.locator('.tanakh-rashi').first()).toBeVisible();
-    await expect(page.locator('.tanakh-rashi-fr')).toHaveCount(0);
+    await expect(page.locator('.tanakh-comm').first()).toBeVisible();
+    await expect(page.locator('.tanakh-comm-fr')).toHaveCount(0);
+});
+
+test('plusieurs commentateurs cochés s\'affichent ensemble, chacun avec son étiquette hébraïque', async ({ page }) => {
+    await page.locator('#tool-tanakh-comm-rashi').check();
+    await expect(page.locator('.tanakh-comm-rashi').first()).toBeVisible();
+    await expect(page.locator('.tanakh-comm-tag')).toHaveCount(0);   // un seul exégète : pas d'étiquette
+    await page.locator('#tool-tanakh-comm-ramban').check();
+    await expect(page.locator('.tanakh-comm-ramban').first()).toBeVisible();
+    await expect(page.locator('.tanakh-comm-tag').first()).toBeVisible();
+    await expect(page.locator('#tool-tanakh-comm-summary')).toContainText('Rachi, Ramban');
+    await page.locator('#tool-tanakh-comm-rashi').uncheck();
+    await expect(page.locator('.tanakh-comm-rashi')).toHaveCount(0);
+    await expect(page.locator('.tanakh-comm-ramban').first()).toBeVisible();
+});
+
+test('la pastille d\'un verset donne le nombre d\'exégètes et déplie tous leurs commentaires, cochés ou non', async ({ page }) => {
+    const badge = page.locator('.tanakh-comm-badge').first();
+    await expect(badge).toHaveText('💬 4');   // Genèse 1:1 : Rachi, Ibn Ezra, Ramban, Sforno
+    await expect(badge).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('.tanakh-comm')).toHaveCount(0);   // aucune case cochée : rien n'est affiché
+    await badge.click();
+    await expect(badge).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('.tanakh-comm-sforno').first()).toBeVisible();
+    await expect(page.locator('.tanakh-comm-rashi').first()).toBeVisible();
+    await expect(page.locator('.tanakh-comm-tag')).toHaveCount(4);
+    await expect(badge).toBeFocused();
+    await badge.click();
+    await expect(page.locator('.tanakh-comm')).toHaveCount(0);
+    // Un livre des Prophètes n'a ni exégète ni pastille.
+    await page.locator('#tool-tanakh-book').selectOption('isaie');
+    await expect(page.locator('.tanakh-comm-badge')).toHaveCount(0);
+});
+
+test('Chné Mikra : chaque verset deux fois puis son Targoum en araméen, seulement pour la Torah', async ({ page }) => {
+    const chne = page.locator('#tool-tanakh-chne');
+    await expect(page.locator('#tool-tanakh-chne-label')).toBeVisible();
+    await expect(page.locator('.tanakh-targum')).toHaveCount(0);
+    await chne.check();
+    await expect(page.locator('.tanakh-targum').first()).toBeVisible();
+    await expect(page.locator('.tanakh-targum').first()).toHaveAttribute('lang', 'arc');
+    await expect(page.locator('.tanakh-targum').first()).toContainText('בְּקַדְמִין');   // Genèse 1:1
+    const n = await page.locator('.tanakh-block').count();
+    await expect(page.locator('.tanakh-targum')).toHaveCount(n);
+    await expect(page.locator('.tanakh-verse-repeat')).toHaveCount(n);
+    await expect(page.locator('.tanakh-verse-repeat').first()).toHaveAttribute('aria-hidden', 'true');
+    // Même en mode « Français », l'hébreu reste (le mode en a besoin) ; « Sans voyelles » retire aussi celles de l'araméen.
+    await page.locator('#tool-tanakh-show button', { hasText: /^Français$/ }).click();
+    await expect(page.locator('.tanakh-verse-repeat').first()).toBeVisible();
+    await page.locator('#tool-tanakh-vowels button', { hasText: 'Sans voyelles' }).click();
+    expect(await page.locator('.tanakh-targum').first().textContent()).not.toMatch(/[֑-ׇ]/);
+    await chne.uncheck();
+    await expect(page.locator('.tanakh-targum')).toHaveCount(0);
+    await chne.check();
+    await page.locator('#tool-tanakh-book').selectOption('isaie');
+    await expect(page.locator('#tool-tanakh-chne-label')).toBeHidden();
+    await expect(page.locator('.tanakh-targum')).toHaveCount(0);
 });

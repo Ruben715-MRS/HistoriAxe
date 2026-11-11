@@ -147,10 +147,10 @@ test('Tanakh : Rachi (hébreu) sur les cinq livres de la Torah, domaine public, 
     // Pas de fichier Rachi pour les Prophètes et les Ketouvim : la case n'y existe pas.
     assert.ok(!idx.books.filter((x) => x.group !== 'torah').some((x) => fs.existsSync(path.join(root, 'data/tanakh', 'rashi-' + x.id + '.json'))));
     const src = read('js/app/tanakh.js');
-    assert.match(src, /group === 'torah'/);
+    assert.match(src, /group: \['torah'\]/);
     assert.doesNotMatch(src, /innerHTML/);
-    assert.ok(html.includes('id="tool-tanakh-rashi"') && html.includes('id="tool-tanakh-rashi-label" hidden'));
-    for (const k of ['tanakh_rashi', 'tanakh_rashi_error', 'tanakh_rashi_source']) assert.ok(k in ui, k);
+    assert.ok(html.includes('id="tool-tanakh-comm"') && html.includes('id="tool-tanakh-comm-list"'));
+    for (const k of ['tanakh_comm_title', 'tanakh_comm_error', 'tanakh_rashi_source']) assert.ok(k in ui, k);
 });
 
 test('Rachi en français : chaque fichier est aligné sur l\'hébreu, et l\'index n\'active la traduction qu\'une fois le livre terminé', () => {
@@ -177,5 +177,67 @@ test('Rachi en français : chaque fichier est aligné sur l\'hébreu, et l\'inde
         assert.equal(fr.complete, all, b.id + ' : complete');
         assert.equal(b.rashiFr, fr.complete, b.id + ' : index.rashiFr');
     }
-    assert.match(read('js/app/tanakh.js'), /tanakhRashiBlock/);
+    assert.match(read('js/app/tanakh.js'), /tanakhCommBlock/);
+});
+
+test('Ramban, Ibn Ezra et Sforno : chaque fichier est aligné sur le texte, sous licence libre, avec les seules balises connues', () => {
+    const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh/index.json'), 'utf8'));
+    const src = read('js/app/tanakh.js');
+    for (const c of ['ramban', 'ibnezra', 'sforno']) {
+        assert.ok(src.includes("id: '" + c + "'"), c + ' : absent du registre');
+        for (const key of ['tanakh_' + c + '_source']) assert.ok(key in ui, key);
+        for (const b of idx.books.filter((x) => x.group === 'torah')) {
+            assert.equal(b[c], true, c + ' ' + b.id + ' : index');
+            const base = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', b.id + '.json'), 'utf8'));
+            const r = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', c + '-' + b.id + '.json'), 'utf8'));
+            assert.ok(['Public Domain', 'CC0'].includes(r.license), c + ' ' + b.id + ' : licence ' + r.license);
+            assert.equal(r.chapters.length, base.chapters.length, c + ' ' + b.id);
+            r.chapters.forEach((ch, i) => assert.equal(ch.length, base.chapters[i].length, c + ' ' + b.id + ' ch ' + (i + 1)));
+            const all = r.chapters.flat(2);
+            assert.ok(all.length > 200, c + ' ' + b.id + ' : trop peu de commentaires');
+            assert.ok(all.every((x) => x && x === x.trim()), c + ' ' + b.id + ' : commentaire vide ou mal coupé');
+            assert.ok(!all.some((x) => /<(?!\/?(?:b|i|small)>)[^>]*>/.test(x)), c + ' ' + b.id + ' : balise inattendue');
+        }
+        // Pas de fichier pour les Prophètes et les Ketouvim.
+        assert.ok(!idx.books.filter((x) => x.group !== 'torah').some((x) => fs.existsSync(path.join(root, 'data/tanakh', c + '-' + x.id + '.json'))));
+    }
+});
+
+test('pastilles de commentateurs : chaque masque de counts-<livre>.json reflète les fichiers des exégètes, et rien ne pèse', () => {
+    const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh/index.json'), 'utf8'));
+    for (const b of idx.books.filter((x) => x.group === 'torah')) {
+        const file = path.join(root, 'data/tanakh', 'counts-' + b.id + '.json');
+        assert.ok(fs.existsSync(file), b.id + ' : counts manquant');
+        assert.ok(fs.statSync(file).size < 20000, b.id + ' : counts trop lourd');
+        const counts = JSON.parse(fs.readFileSync(file, 'utf8'));
+        assert.deepEqual(counts.order, ['rashi', 'ibnezra', 'ramban', 'sforno']);
+        const data = counts.order.map((c) => JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', c + '-' + b.id + '.json'), 'utf8')).chapters);
+        counts.chapters.forEach((ch, c) => ch.forEach((mask, v) => {
+            counts.order.forEach((_, k) => assert.equal((mask >> k) & 1, data[k][c][v].length ? 1 : 0, `${b.id} ${c + 1}:${v + 1} bit ${k}`));
+        }));
+    }
+    const src = read('js/app/tanakh.js');
+    assert.match(src, /tanakhBadge/);
+    for (const k of ['tanakh_comm_count', 'tanakh_comm_count_one']) assert.ok(k in ui, k);
+});
+
+test('Chné Mikra : le Targoum Onkelos est aligné verset par verset sur le texte, en domaine public, sans balise', () => {
+    const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh/index.json'), 'utf8'));
+    for (const b of idx.books) {
+        const file = path.join(root, 'data/tanakh', 'onkelos-' + b.id + '.json');
+        if (b.group !== 'torah') { assert.ok(!fs.existsSync(file) && !b.onkelos, b.id + ' : pas de Targoum Onkelos hors de la Torah'); continue; }
+        assert.equal(b.onkelos, true, b.id + ' : index');
+        const base = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', b.id + '.json'), 'utf8'));
+        const r = JSON.parse(fs.readFileSync(file, 'utf8'));
+        assert.equal(r.license, 'Public Domain', b.id);
+        assert.equal(r.chapters.length, base.chapters.length, b.id);
+        r.chapters.forEach((c, i) => {
+            assert.equal(c.length, base.chapters[i].length, b.id + ' ch ' + (i + 1));
+            c.forEach((s, v) => assert.ok(typeof s === 'string' && s.trim() && !/[<>]/.test(s), `${b.id} ${i + 1}:${v + 1} : vide ou balisé`));
+        });
+    }
+    const src = read('js/app/tanakh.js');
+    assert.match(src, /tanakh-verse-repeat/);
+    assert.ok(html.includes('id="tool-tanakh-chne"') && html.includes('id="tool-tanakh-chne-label" hidden'));
+    for (const k of ['tanakh_chne', 'tanakh_chne_help', 'tanakh_onkelos_error', 'tanakh_onkelos_source']) assert.ok(k in ui, k);
 });
