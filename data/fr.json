@@ -3,7 +3,7 @@
   "lang": "fr",
   "name": "Français (Intégral)",
   "totalThemes": 858,
-  "totalEvents": 26078,
+  "totalEvents": 26080,
   "categories": [
     {
       "nom": "Culture générale",
@@ -229427,6 +229427,22 @@
                           "titre": "Début de la Révolution française",
                           "description": "Marquée par l'ouverture des États généraux, la formation de l'Assemblée nationale puis la prise de la Bastille le 14 juillet, cette révolution fait s'effondrer en quelques semaines l'Ancien Régime français. La société d'ordres, fondée sur les privilèges héréditaires de la noblesse et du clergé, est abolie au profit d'une société d'individus égaux en droit. La Déclaration des droits de l'homme et du citoyen proclame des droits désormais considérés comme naturels et inaliénables, inspirant durablement les mouvements révolutionnaires du monde entier.",
                           "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9volution_fran%C3%A7aise"
+                        },
+                        {
+                          "id": "p1_14",
+                          "axe": "La Révolution française et la Première République",
+                          "date": 1789,
+                          "titre": "Déclaration des droits de l’homme et du citoyen",
+                          "description": "Adoptée par l'Assemblée nationale constituante le 26 août 1789, cette déclaration en dix-sept articles proclame que les hommes naissent et demeurent libres et égaux en droits, et que la propriété, la sûreté et la résistance à l'oppression sont des droits naturels et imprescriptibles. Elle affirme que le principe de toute souveraineté réside essentiellement dans la Nation, transférant ainsi explicitement la souveraineté du roi au peuple. Acte fondateur du nouvel ordre juridique, elle précède la Constitution de 1791 et inspire durablement les textes de droits fondamentaux dans le monde.",
+                          "wikipedia": "https://fr.wikipedia.org/wiki/D%C3%A9claration_des_droits_de_l%27homme_et_du_citoyen_de_1789"
+                        },
+                        {
+                          "id": "p1_15",
+                          "axe": "La Révolution française et la Première République",
+                          "date": 1791,
+                          "titre": "Fuite du roi à Varennes",
+                          "description": "Dans la nuit du 20 au 21 juin 1791, Louis XVI, déguisé, quitte secrètement Paris avec sa famille pour rejoindre les armées royalistes de l'est du royaume ; il est reconnu et arrêté à Varennes-en-Argonne, puis ramené sous escorte dans la capitale. Cette fuite, qui apparaît comme une trahison de la Nation, brise la confiance entre la population et la monarchie constitutionnelle, malgré la fiction d'un « enlèvement » que l'Assemblée tente de maintenir. Elle rend inéluctable le basculement vers la chute de la royauté et la proclamation de la République en 1792.",
+                          "wikipedia": "https://fr.wikipedia.org/wiki/Fuite_de_Varennes"
                         },
                         {
                           "id": "p1_2",
