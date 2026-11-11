@@ -1521,14 +1521,6 @@ textarea.form-input {
     white-space: nowrap;
 }
 
-.player-profile-code {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--primary-blue);
-    margin-top: 1px;
-}
-
 .player-profile-rank {
     font-size: 13.5px;
     color: var(--muted-text);
@@ -1570,6 +1562,62 @@ textarea.form-input {
     margin: 18px 0 2px;
     font-size: 16px;
     color: var(--text-dark);
+}
+
+.player-profile-ids {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.player-profile-id-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(107, 142, 173, 0.10);
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.player-profile-id-label {
+    color: var(--muted-text);
+}
+
+.player-profile-id-value {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--primary-blue);
+}
+
+.player-profile-team-row {
+    justify-content: flex-start;
+}
+
+.player-profile-team-badge {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.player-profile-team-badge svg {
+    width: 40px;
+    height: 40px;
+    display: block;
+}
+
+.player-profile-team-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.player-profile-team-info b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .player-profile-actions {

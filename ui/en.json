@@ -707,7 +707,10 @@
     "level_label": "Level",
     "xp_next": "{xp} XP · {next} XP to the next level",
     "xp_max": "{xp} XP · maximum level",
-    "team_code_title": "Your team's identifier"
+    "ids_title": "My identifiers",
+    "ids_player": "Player identifier",
+    "ids_no_team": "You are not in a team yet.",
+    "ids_unavailable": "Unavailable for now."
   },
   "league": {
     "title": "🥇 Your weekly league",

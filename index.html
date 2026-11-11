@@ -4164,7 +4164,6 @@
                 <div class="player-profile-icon" id="player-profile-icon" aria-hidden="true">📜</div>
                 <div class="player-profile-id">
                     <h2 id="player-profile-name"></h2>
-                    <div class="player-profile-code hidden" id="player-profile-code"></div>
                     <div class="player-profile-rank" id="player-profile-rank"></div>
                 </div>
                 <div class="player-profile-level" id="player-profile-level"></div>
@@ -4172,6 +4171,21 @@
             <div class="player-profile-xp">
                 <div class="player-rank-track"><div class="player-rank-fill" id="player-profile-fill" style="width: 0%;"></div></div>
                 <small id="player-profile-xp"></small>
+            </div>
+            <h3 class="player-profile-section" data-i18n="player_profile.ids_title">Mes identifiants</h3>
+            <div class="player-profile-ids">
+                <div class="player-profile-id-row">
+                    <span class="player-profile-id-label" data-i18n="player_profile.ids_player">Identifiant joueur</span>
+                    <b class="player-profile-id-value" id="player-profile-friend-code">—</b>
+                </div>
+                <div class="player-profile-id-row player-profile-team-row" id="player-profile-team-row">
+                    <span class="player-profile-team-badge" id="player-profile-team-badge" aria-hidden="true"></span>
+                    <span class="player-profile-team-info">
+                        <b id="player-profile-team-name"></b>
+                        <small class="player-profile-id-value" id="player-profile-team-code"></small>
+                    </span>
+                </div>
+                <p class="settings-hint hidden" id="player-profile-no-team" data-i18n="player_profile.ids_no_team">Tu n'es dans aucune équipe pour le moment.</p>
             </div>
             <h3 class="player-profile-section" data-i18n="player_profile.tags_title">Mes qualificatifs</h3>
             <p class="settings-hint" data-i18n="player_profile.tags_hint">Choisis jusqu'à 5 qualificatifs qui te décrivent. Ils s'affichent sur ta fiche.</p>

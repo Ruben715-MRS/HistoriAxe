@@ -11,6 +11,7 @@ function openPlayerProfileModal() {
     const modal = document.getElementById('modal-player-profile');
     if (!modal) return;
     renderPlayerProfileStatic();
+    renderPlayerIdentifiers();
     modal.classList.remove('hidden');
     const host = document.getElementById('player-profile-tags');
     const status = document.getElementById('player-profile-status');
@@ -31,6 +32,36 @@ function openPlayerProfileModal() {
     });
 }
 
+// Mes identifiants : l'identifiant joueur (8 caractères, celui des amis) et l'équipe (blason, nom, code à 6 caractères).
+function renderPlayerIdentifiers() {
+    const deviceId = getOrCreateDeviceId();
+    const friendEl = document.getElementById('player-profile-friend-code');
+    friendEl.textContent = '—';
+    HistoriAxeAPI.friends('list', { deviceId: deviceId }).then(function (res) {
+        friendEl.textContent = res.ok && res.data && res.data.code ? friendsFormatCode(res.data.code) : t('player_profile.ids_unavailable');
+    });
+
+    const team = typeof teamLoad === 'function' ? teamLoad() : null;
+    const row = document.getElementById('player-profile-team-row');
+    const none = document.getElementById('player-profile-no-team');
+    const badgeEl = document.getElementById('player-profile-team-badge');
+    row.classList.toggle('hidden', !team);
+    none.classList.toggle('hidden', !!team);
+    if (!team) { badgeEl.innerHTML = ''; return; }
+    // Nom et blason viennent du serveur ; à défaut, le nom gardé localement et pas de blason.
+    document.getElementById('player-profile-team-name').textContent = team.name || '';
+    document.getElementById('player-profile-team-code').textContent = '#' + team.code;
+    badgeEl.innerHTML = '';
+    HistoriAxeAPI.getTeam(team.code, deviceId).then(function (res) {
+        if (!res.ok || !res.data) return;
+        const state = res.data;
+        document.getElementById('player-profile-team-name').textContent = state.name || team.name || '';
+        if (state.badge) {
+            badgeEl.innerHTML = TeamBadge.render(state.badge, { level: TeamBadge.levelOf(state.chestIndex), uid: 'profile', label: t('team.badge_aria') });
+        }
+    });
+}
+
 function closePlayerProfileModal() {
     const modal = document.getElementById('modal-player-profile');
     if (modal) modal.classList.add('hidden');
@@ -41,12 +72,6 @@ function renderPlayerProfileStatic() {
     const data = gamificationLoad();
     const rankInfo = getRankInfo(data.xp);
     document.getElementById('player-profile-name').textContent = pseudoLoad() || Auth.email() || '';
-    // Identifiant à 6 caractères de l'équipe du joueur (code d'équipe, avec # devant), s'il en a une.
-    const team = typeof teamLoad === 'function' ? teamLoad() : null;
-    const codeEl = document.getElementById('player-profile-code');
-    codeEl.textContent = team ? '#' + team.code : '';
-    codeEl.title = t('player_profile.team_code_title');
-    codeEl.classList.toggle('hidden', !team);
     document.getElementById('player-profile-icon').textContent = rankInfo.currentRank.icon;
     document.getElementById('player-profile-rank').textContent = rankTitle(rankInfo.currentRank);
     document.getElementById('player-profile-level').textContent = String(rankInfo.currentRank.level);
