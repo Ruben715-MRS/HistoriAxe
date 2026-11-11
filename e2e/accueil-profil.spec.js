@@ -237,7 +237,7 @@ test('profil « Religieux » : « Textes » déplie trois choix sur une ligne ; 
     await choisirProfil(page, 'religieux');
     await page.locator('#btn-textes').click();
     const picker = page.locator('#texts-picker');
-    await expect(picker.locator('button > span:last-child')).toHaveText(['Essentiel', 'Tikkoun', 'Tanakh']);
+    await expect(picker.locator('button > span:last-child')).toHaveText(['Synthèse', 'Tikkoun', 'Tanakh']);
     const tops = await picker.locator('button').evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().top)));
     expect(new Set(tops).size).toBe(1);
     for (const [bouton, ecran] of [['library', 'library'], ['hebrewCalendar', 'hebrew-calendar'], ['mishkan', 'mishkan'], ['foodlaws', 'foodlaws']]) {

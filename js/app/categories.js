@@ -174,7 +174,7 @@ function initCategories() {
     // « Sainteté » (le mouton, ex-« Sacrifices ») déplie deux choix, « Sacrifices » (offrandes et sacrifices) et « Unions » (statuts et unions interdites).
     quick.korbanot = quickAction('btn-holiness', HOME_TOOL_BUTTONS.korbanot[0], quickLabel('viewprofile.qa_korbanot', HOME_TOOL_BUTTONS.korbanot[1]),
         `title="${escapeHtml(quickLabel('viewprofile.qa_korbanot', HOME_TOOL_BUTTONS.korbanot[1]))}" aria-expanded="false" aria-controls="holiness-picker"`);
-    // « Textes » (profil Religieux) déplie trois choix : « Essentiel » (les textes de référence), « Tikkoun » (le rouleau) et « Tanakh ».
+    // « Textes » (profil Religieux) déplie trois choix : « Synthèse » (résumés et synthèses des textes essentiels, et quelques textes courts en entier), « Tikkoun » (le rouleau) et « Tanakh ».
     quick.commandments = quickAction('btn-textes', HOME_TOOL_BUTTONS.commandments[0], quickLabel('viewprofile.qa_commandments', HOME_TOOL_BUTTONS.commandments[1]),
         `title="${escapeHtml(quickLabel('viewprofile.qa_commandments', HOME_TOOL_BUTTONS.commandments[1]))}" aria-expanded="false" aria-controls="texts-picker"`);
     const gridSection = document.createElement('section');
@@ -269,7 +269,7 @@ function initCategories() {
         commandments: `
         <div class="challenge-picker hidden" id="texts-picker">
             <button type="button" class="challenge-picker-btn" id="btn-texts-saints">
-                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">חיוני</span>
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">סיכום</span>
                 <span>${t('categories.texts_essentiel')}</span>
             </button>
             <button type="button" class="challenge-picker-btn" id="btn-texts-torah">
