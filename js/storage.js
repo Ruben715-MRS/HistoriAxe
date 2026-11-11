@@ -967,7 +967,20 @@ function mergePhysical(a, b) {
         })
         .sort((x, y) => y.at - x.at)
         .slice(0, 30);
-    return { v: 1, best, history, games: Math.max(a.games || 0, b.games || 0), exact: Math.max(a.exact || 0, b.exact || 0) };
+    // Maîtrise par élément : le plus grand compte des deux appareils (jamais de double comptage), les dernières manches de l'appareil le plus récent.
+    const items = {};
+    [a.items, b.items].forEach(src => {
+        if (!isPlainObject(src)) return;
+        Object.keys(src).forEach(id => {
+            const e = src[id];
+            if (!isPlainObject(e) || typeof e.n !== 'number') return;
+            const c = items[id];
+            if (!c) { items[id] = Object.assign({}, e); return; }
+            const newer = (e.last || 0) > (c.last || 0) ? e : c;
+            items[id] = { n: Math.max(c.n, e.n), ok: Math.max(c.ok || 0, e.ok || 0), last: Math.max(c.last || 0, e.last || 0), run: newer.run };
+        });
+    });
+    return { v: 1, best, history, games: Math.max(a.games || 0, b.games || 0), exact: Math.max(a.exact || 0, b.exact || 0), items };
 }
 
 function mergeSyncableStates(local, cloud) {

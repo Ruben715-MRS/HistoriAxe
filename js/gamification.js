@@ -142,6 +142,7 @@ const BADGES_CONFIG = [
     // Relief : où est… ? (js/app/physical-maps.js, js/physicalMapsCore.js : badgesEarned).
     { id: "relief_explorateur", name: "Explorateur du relief", icon: "🏔️", desc: "Terminer 10 parties de « Relief : où est… ? ».", target: 10 },
     { id: "relief_precis", name: "Œil de géographe", icon: "🔭", desc: "Totaliser au moins 900 points sur une partie de dix manches de « Relief : où est… ? ».", target: 1 },
+    { id: "relief_maitre", name: "Maître du relief", icon: "🏅", desc: "Maîtriser 50 éléments de « Relief : où est… ? » (fleuves, mers, montagnes…).", target: 50 },
     { id: "relief_complet", name: "Du Nil à l'Himalaya", icon: "🧭", desc: "Totaliser au moins 700 points sur une partie de « Relief : où est… ? » portant sur toutes les catégories.", target: 1 }
 ];
 
@@ -576,6 +577,9 @@ function renderProfileModal() {
             currentProg = Math.min(7, GeoQuizSessionCore.dailyStreak(geoQuizStateLoad(), DailyEngine.getDailySeedString()));
         } else if (badge.id === 'relief_explorateur' && typeof physicalStateLoad === 'function') {
             currentProg = Math.min(10, physicalStateLoad().games || 0);
+        } else if (badge.id === 'relief_maitre' && typeof physicalStateLoad === 'function') {
+            const st = physicalStateLoad();
+            currentProg = Math.min(50, Object.keys(st.items || {}).filter(id => PhysicalMapsCore.masteryOf(st.items[id]) === 'mastered').length);
         } else currentProg = isUnlocked ? badge.target : 0;
 
         const pct = Math.min(100, Math.round((currentProg / badge.target) * 100));

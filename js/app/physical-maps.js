@@ -106,6 +106,7 @@ function toolPhysicalKind(id) {
     if (physData) physRenderSelect();
     physApplyFilters();
     if (physSelectedId && !physKinds.has(physData.byId.get(physSelectedId).k)) physSelect(null);
+    if (physData) physUpdateMastery();
     // En jeu, changer de catégories ne change pas la partie en cours : elles comptent à la prochaine.
 }
 
@@ -121,6 +122,8 @@ function toolPhysicalMode(mode) {
         physClearGuess();
         physSetAnswer(null);
         physGame = null;
+        // Les marques de maîtrise (« ✓ », « ↻ ») de la liste ont pu changer pendant la partie.
+        if (physData) physRenderSelect();
         physShowHint();
     }
 }
@@ -163,13 +166,15 @@ function physRenderSelect() {
     first.value = '';
     first.textContent = t('tools.physical_select_placeholder');
     select.appendChild(first);
+    const state = physicalStateLoad();
     physSortedActive().forEach(group => {
         const og = document.createElement('optgroup');
         og.label = group.kind.icon + ' ' + group.kind.plural;
         group.items.forEach(it => {
             const option = document.createElement('option');
             option.value = it.id;
-            option.textContent = PhysicalMapsCore.capitalize(it.n);
+            const level = PhysicalMapsCore.masteryOf(state.items[it.id]);
+            option.textContent = (level === 'mastered' ? '✓ ' : level === 'weak' ? '↻ ' : '') + PhysicalMapsCore.capitalize(it.n);
             og.appendChild(option);
         });
         select.appendChild(og);
@@ -231,6 +236,7 @@ function physFactsInto(panel, item) {
         note.appendChild(document.createTextNode(fact.n));
         panel.appendChild(note);
     }
+    physMasteryInto(panel, item);
     [[item.h, 'tools.physical_hand'], [item.d, 'tools.physical_doubt']].forEach(([flag, key]) => {
         if (!flag) return;
         const warn = document.createElement('p');
@@ -238,6 +244,19 @@ function physFactsInto(panel, item) {
         warn.textContent = t(key);
         panel.appendChild(warn);
     });
+}
+
+// Où l'on en est avec cet élément (rien s'il n'a jamais été joué).
+function physMasteryInto(panel, item) {
+    const entry = physicalStateLoad().items[item.id];
+    const level = PhysicalMapsCore.masteryOf(entry);
+    if (level === 'new') return;
+    const p = document.createElement('p');
+    p.className = 'phys-mastery is-' + level;
+    p.textContent = level === 'mastered' ? t('tools.physical_status_mastered')
+        : level === 'weak' ? t('tools.physical_status_weak', { ok: entry.ok, n: entry.n })
+        : t('tools.physical_status_learning', { ok: entry.ok, n: entry.n });
+    panel.appendChild(p);
 }
 
 function toolPhysicalPick(id) {
@@ -327,6 +346,7 @@ function physAddLayers() {
     const color = physKindColorExpression();
     const polygon = ['==', ['geometry-type'], 'Polygon'];
     const line = ['==', ['geometry-type'], 'LineString'];
+    const point = ['==', ['geometry-type'], 'Point'];
     physMap.addSource('phys', { type: 'geojson', data: physFeatureCollection() });
     physMap.addSource('link', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     // Les tracés d'une catégorie, discrets : ils montrent ce qu'on peut toucher sans masquer le relief. Un océan est touchable mais invisible (0,01).
@@ -335,10 +355,14 @@ function physAddLayers() {
     physMap.addLayer({ id: 'phys-line', type: 'line', source: 'phys', filter: line, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], -1, 1.2, 5, 3], 'line-opacity': 0.85 } });
     // Une bande invisible plus large : un fleuve de 1 pixel ne se toucherait pas au doigt.
     physMap.addLayer({ id: 'phys-hit', type: 'line', source: 'phys', filter: line, layout: { 'line-cap': 'round' }, paint: { 'line-color': '#000000', 'line-width': 20, 'line-opacity': 0.01 } });
+    // Les sommets : des points, avec une zone de toucher large (un point de 4 pixels ne se toucherait pas au doigt).
+    physMap.addLayer({ id: 'phys-dot', type: 'circle', source: 'phys', filter: point, paint: { 'circle-color': color, 'circle-radius': 4.5, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.5 } });
+    physMap.addLayer({ id: 'phys-dot-hit', type: 'circle', source: 'phys', filter: point, paint: { 'circle-color': '#000000', 'circle-opacity': 0.01, 'circle-radius': 18 } });
     // L'élément choisi (explorer) ou la bonne réponse (jeu).
     physMap.addLayer({ id: 'sel-fill', type: 'fill', source: 'phys', filter: ['all', polygon, ['==', ['get', 'id'], '']], paint: { 'fill-color': color, 'fill-opacity': 0.38 } });
     physMap.addLayer({ id: 'sel-casing', type: 'line', source: 'phys', filter: ['==', ['get', 'id'], ''], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 6.5, 'line-opacity': 0.9 } });
     physMap.addLayer({ id: 'sel-line', type: 'line', source: 'phys', filter: ['==', ['get', 'id'], ''], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': 3.5 } });
+    physMap.addLayer({ id: 'sel-dot', type: 'circle', source: 'phys', filter: ['all', point, ['==', ['get', 'id'], '']], paint: { 'circle-color': color, 'circle-radius': 9, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 3 } });
     physMap.addLayer({ id: 'link-line', type: 'line', source: 'link', paint: { 'line-color': '#111827', 'line-width': 2, 'line-dasharray': [2, 2] } });
 }
 
@@ -371,6 +395,9 @@ function physApplyFilters() {
     physMap.setFilter('phys-outline', ['all', polygon, shown, ['!=', ['get', 'k'], 'sea']]);
     physMap.setFilter('phys-line', ['all', line, shown]);
     physMap.setFilter('phys-hit', ['all', line, play ? ['==', ['get', 'id'], ''] : inKinds]);
+    const point = ['==', ['geometry-type'], 'Point'];
+    physMap.setFilter('phys-dot', ['all', point, shown]);
+    physMap.setFilter('phys-dot-hit', ['all', point, shown]);
 }
 
 function physApplyHighlight(id) {
@@ -379,6 +406,7 @@ function physApplyHighlight(id) {
     physMap.setFilter('sel-fill', ['all', ['==', ['geometry-type'], 'Polygon'], same]);
     physMap.setFilter('sel-casing', same);
     physMap.setFilter('sel-line', same);
+    physMap.setFilter('sel-dot', ['all', ['==', ['geometry-type'], 'Point'], same]);
 }
 
 function physSetAnswer(id) {
@@ -392,7 +420,7 @@ function physClosePopup() {
 
 function physOnMapClick(e) {
     if (physMode === 'play') { physPlaceGuess(e.lngLat.lng, e.lngLat.lat); return; }
-    const hits = physMap.queryRenderedFeatures(e.point, { layers: ['phys-hit', 'phys-fill'] });
+    const hits = physMap.queryRenderedFeatures(e.point, { layers: ['phys-hit', 'phys-dot-hit', 'phys-fill'] });
     const ids = [];
     hits.forEach(f => { if (ids.indexOf(f.properties.id) === -1) ids.push(f.properties.id); });
     if (ids.length === 0) { physSelect(null); return; }
@@ -403,27 +431,48 @@ function physOnMapClick(e) {
 }
 
 // --- Le jeu « où est… ? » ------------------------------------------------------------------------------------
-function toolPhysicalStart() {
+// `review` vrai : « Réviser mes éléments faibles » — dix éléments choisis d'après la maîtrise (à revoir d'abord, puis en cours, puis jamais vus),
+// mélangés ; ni record ni trophée de score, moitié moins d'XP. (Appelée par un bouton sans argument : seul `true` compte.)
+function toolPhysicalStart(review) {
     const status = physEl('tool-physical-status');
     status.textContent = '';
     if (!physData) return;
-    const items = PhysicalMapsCore.pool(physData.items, Array.from(physKinds));
+    const core = PhysicalMapsCore;
+    const items = core.pool(physData.items, Array.from(physKinds));
     if (items.length === 0) {
         physFiche();
         physEl('tool-physical-prompt').textContent = t('tools.physical_empty');
         physEl('tool-physical-progress').textContent = '';
+        physUpdateMastery();
         return;
     }
-    physGame = { kinds: Array.from(physKinds), rounds: PhysicalMapsCore.draw(items, PhysicalMapsCore.ROUNDS, Math.random), index: 0, score: 0, phase: 'place', guess: null, results: [] };
+    const isReview = review === true;
+    const rounds = isReview
+        ? core.draw(core.weakTargets(physicalStateLoad(), items, core.ROUNDS, Math.random), core.ROUNDS, Math.random, true)
+        : core.draw(items, core.ROUNDS, Math.random);
+    physGame = { kinds: Array.from(physKinds), review: isReview, rounds: rounds, index: 0, score: 0, phase: 'place', guess: null, results: [] };
     physShowRound();
+}
+
+// La maîtrise des éléments des catégories choisies : combien de maîtrisés, à revoir, en cours, jamais vus.
+function physUpdateMastery() {
+    const line = physEl('tool-physical-mastery');
+    if (!physData) { line.textContent = ''; return; }
+    const c = PhysicalMapsCore.masteryCounts(physicalStateLoad(), PhysicalMapsCore.pool(physData.items, Array.from(physKinds)));
+    line.textContent = c.total === 0 ? '' : t('tools.physical_mastery', { mastered: c.mastered, weak: c.weak, learning: c.learning, new: c.new, total: c.total });
 }
 
 function physRound() { return physGame.rounds[physGame.index]; }
 
-function physSetButtons(validate, next, again) {
+function physSetButtons(validate, next, again, weak) {
     physEl('tool-physical-validate').classList.toggle('hidden', !validate);
     physEl('tool-physical-next').classList.toggle('hidden', !next);
     physEl('tool-physical-again').classList.toggle('hidden', !again);
+    physEl('tool-physical-weak').classList.toggle('hidden', !weak);
+}
+
+function physRoundLabel() {
+    return t(physGame.review ? 'tools.physical_round_review' : 'tools.physical_round', { n: physGame.index + 1, total: physGame.rounds.length, score: physGame.score });
 }
 
 function physShowRound() {
@@ -433,10 +482,12 @@ function physShowRound() {
     physGame.phase = 'place';
     physGame.guess = null;
     const item = physRound();
-    physEl('tool-physical-progress').textContent = t('tools.physical_round', { n: physGame.index + 1, total: physGame.rounds.length, score: physGame.score });
+    physEl('tool-physical-progress').textContent = physRoundLabel();
     physEl('tool-physical-prompt').textContent = t('tools.physical_prompt', { name: PhysicalMapsCore.capitalize(item.n), type: item.s });
     physEl('tool-physical-validate').disabled = true;
-    physSetButtons(true, false, false);
+    // Le choix de réviser n'est offert qu'avant la première réponse : après, il jetterait une partie commencée.
+    physSetButtons(true, false, false, physGame.index === 0 && !physGame.review);
+    physUpdateMastery();
     const panel = physFiche();
     const hint = document.createElement('p');
     hint.className = 'tool-small';
@@ -474,12 +525,14 @@ function toolPhysicalValidate() {
     physGame.phase = 'reveal';
     physGame.score += verdict.points;
     physGame.results.push({ item, points: verdict.points, verdict: verdict.verdict });
+    // La maîtrise est enregistrée à chaque manche : abandonner ensuite n'en efface rien.
+    physicalStateSave(PhysicalMapsCore.trackRound(physicalStateLoad(), item.id, verdict.points >= PhysicalMapsCore.CLOSE_POINTS));
     physSetAnswer(item.id);
     if (physMapReady && verdict.km > 0) {
         physMap.getSource('link').setData({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [physGame.guess, verdict.nearest] } }] });
     }
     physFit(item, physGame.guess);
-    physEl('tool-physical-progress').textContent = t('tools.physical_round', { n: physGame.index + 1, total: physGame.rounds.length, score: physGame.score });
+    physEl('tool-physical-progress').textContent = physRoundLabel();
     const panel = physFiche();
     const result = document.createElement('p');
     result.className = 'phys-result is-' + verdict.verdict;
@@ -530,8 +583,9 @@ function physShowEnd() {
         p.textContent = t(key, { name: PhysicalMapsCore.capitalize(r.item.n), points: r.points });
         panel.appendChild(p);
     });
-    physSetButtons(false, false, true);
+    physSetButtons(false, false, true, true);
     physRewardLines(panel);
+    physUpdateMastery();
     if (physMapReady) physMap.fitBounds([[-180, -58], [180, 78]], { padding: 4, duration: 400 });
 }
 
@@ -549,13 +603,20 @@ function physRewardLines(panel) {
     const exact = physGame.results.filter(r => r.verdict === 'exact').length;
     add(t('tools.physical_end_exact', { exact: exact, total: total }));
     const key = core.configKey(physGame.kinds);
-    const rec = core.recordGame(physicalStateLoad(), { at: Date.now(), key: key, score: physGame.score, exact: exact, total: total });
-    physicalStateSave(rec.state);
+    // Une révision n'entre ni dans les records ni dans le décompte des parties ; la maîtrise, elle, est déjà enregistrée manche par manche.
+    let state = physicalStateLoad();
+    if (physGame.review) {
+        add(t('tools.physical_review_note'));
+    } else {
+        const rec = core.recordGame(state, { at: Date.now(), key: key, score: physGame.score, exact: exact, total: total });
+        state = rec.state;
+        physicalStateSave(state);
+        if (!rec.previous) add(t('tools.physical_record_first', { score: physGame.score }));
+        else if (rec.isRecord) add(t('tools.physical_record_new', { previous: rec.previous.score }), true);
+        else add(t('tools.physical_record_best', { best: rec.previous.score }));
+    }
     if (typeof syncPushProgress === 'function') syncPushProgress();
-    if (!rec.previous) add(t('tools.physical_record_first', { score: physGame.score }));
-    else if (rec.isRecord) add(t('tools.physical_record_new', { previous: rec.previous.score }), true);
-    else add(t('tools.physical_record_best', { best: rec.previous.score }));
-    const xp = core.xpFor(physGame.score);
+    const xp = core.xpFor(physGame.score, { review: physGame.review });
     if (xp > 0 && typeof awardXP === 'function') {
         const info = awardXP(xp, 'Relief : où est… ?');
         const awarded = info ? info.xpAwarded : 0;
@@ -565,7 +626,10 @@ function physRewardLines(panel) {
         }
     }
     if (typeof unlockBadge === 'function') {
-        core.badgesEarned({ score: physGame.score, total: total, key: key, games: rec.state.games }).forEach(unlockBadge);
+        const mastered = Object.keys(state.items).filter(id => physData.byId.has(id) && core.masteryOf(state.items[id]) === 'mastered').length;
+        const info = { score: physGame.score, total: total, key: key, games: state.games, mastered: mastered };
+        // Les trophées de score et de nombre de parties ne se gagnent pas en révision.
+        core.badgesEarned(info).filter(id => !physGame.review || id === 'relief_maitre').forEach(unlockBadge);
     }
     if (typeof streakOnGameFinished === 'function') streakOnGameFinished();
 }

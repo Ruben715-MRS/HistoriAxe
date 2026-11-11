@@ -11,7 +11,7 @@ const items = data.items;
 const byName = n => { const it = items.find(i => i.n.startsWith(n)); assert.ok(it, n + ' introuvable'); return it; };
 
 test('les données : identifiants uniques, genres connus, niveaux 1 à 3, cadre et ancre cohérents', () => {
-    assert.ok(items.length >= 150);
+    assert.ok(items.length >= 200);
     assert.equal(new Set(items.map(i => i.id)).size, items.length);
     items.forEach(it => {
         assert.ok(P.kindById(it.k), it.id + ' : genre inconnu');
@@ -21,15 +21,16 @@ test('les données : identifiants uniques, genres connus, niveaux 1 à 3, cadre 
         assert.ok(w <= e && s <= n && w >= -180 && e <= 180 && s >= -90 && n <= 90, it.id + ' : cadre');
         assert.ok(it.c[0] >= w - 0.01 && it.c[0] <= e + 0.01 && it.c[1] >= s - 0.01 && it.c[1] <= n + 0.01, it.id + ' : ancre dans le cadre');
         const polygon = it.g.type.endsWith('Polygon');
-        assert.equal(polygon, !['river', 'canal'].includes(it.k), it.id + ' : lignes pour fleuves et canaux, surfaces pour le reste');
-        // Une surface est étiquetée À L'INTÉRIEUR d'elle-même ; une ligne, sur un de ses sommets.
+        const expected = ['river', 'canal'].includes(it.k) ? 'line' : it.k === 'peak' ? 'point' : 'polygon';
+        assert.equal(polygon ? 'polygon' : it.g.type === 'Point' ? 'point' : 'line', expected, it.id + ' : lignes pour fleuves et canaux, points pour les sommets, surfaces pour le reste');
+        // Une surface est étiquetée À L'INTÉRIEUR d'elle-même ; une ligne, sur un de ses sommets ; un sommet, sur lui-même.
         if (polygon) assert.ok(P.contains(it.g, it.c[0], it.c[1]), it.id + ' : ancre hors de la forme');
         else assert.ok(P.distanceTo(it.g, it.c[0], it.c[1]).km < 1, it.id + ' : ancre loin de la ligne');
     });
 });
 
 test('il y a de quoi jouer dans chaque genre, et les incontournables y sont', () => {
-    const min = { sea: 40, strait: 15, canal: 4, river: 30, lake: 10, desert: 10, mountain: 15 };
+    const min = { sea: 40, strait: 15, canal: 4, river: 30, lake: 10, desert: 10, mountain: 15, plateau: 8, peak: 15, forest: 4 };
     Object.keys(min).forEach(k => assert.ok(items.filter(i => i.k === k).length >= min[k], k));
     ['Nil', 'Amazone', 'Danube', 'mer Méditerranée', 'mer Noire', 'mer Caspienne', 'Sahara', 'Himalaya', 'canal de Suez', 'canal de Panama', 'détroit de Gibraltar', 'détroit de Béring', "détroit d'Ormuz", 'Bosphore']
         .forEach(n => byName(n));
@@ -226,12 +227,18 @@ test('les champs essentiels : un fleuve a une longueur et une embouchure, un can
         if (it.k === 'strait') assert.ok(f.link && f.cty, it.id);
         if (it.k === 'mountain' && it.id !== 'mountain-kunlun') assert.match(f.top, /, [\d  ]+ m$/, it.id);
         if (it.k === 'desert') assert.ok(f.type && f.area && f.cty, it.id);
+        if (it.k === 'peak') { assert.match(f.ele, /[\d  ]+ m/, it.id); assert.ok(f.rng && f.cty, it.id); }
+        if (it.k === 'plateau') assert.ok(f.alt && f.cty, it.id);
+        if (it.k === 'forest') assert.ok(f.type && f.cty, it.id);
     });
 });
 
 test('quelques repères qu\'il ne faut pas déformer', () => {
     const F = id => factsDoc.facts[id];
     assert.match(F('mountain-himalaya').top, /Everest, 8 849 m/);
+    assert.equal(F('peak-everest').ele, '8 849 m');
+    assert.equal(F('peak-mont-blanc').ele, '4 806 m');
+    assert.equal(F('peak-k2').ele, '8 611 m');
     assert.match(F('mountain-alpes').top, /mont Blanc, 4 806 m/);
     assert.match(F('river-nil').len, /6 650/);
     assert.match(F('canal-canal-de-suez').year, /1869/);
@@ -247,4 +254,90 @@ test('factRows : l\'ordre du genre, sans les champs absents ; sans fiche, rien',
     assert.deepEqual(rows.map(r => r.label), ['Longueur', 'Embouchure']);
     assert.deepEqual(P.factRows({ k: 'river' }, undefined), []);
     assert.deepEqual(P.factRows({ k: 'inconnu' }, { len: 'x' }), []);
+});
+
+// --- Nouveaux genres : sommets (points), plateaux, forêts ------------------------------------------------------------------
+test('un sommet est un point : à moins de la tolérance, c\'est dedans ; plus loin, la distance est à lui', () => {
+    const everest = byName('Everest');
+    assert.equal(everest.g.type, 'Point');
+    assert.equal(P.judge(everest, 86.925, 27.988).verdict, 'exact');
+    assert.equal(P.judge(everest, 86.9, 28.1).verdict, 'exact', 'à ~13 km : dans la tolérance de 30 km');
+    const katmandou = P.judge(everest, 85.32, 27.7);   // Katmandou, à environ 170 km
+    assert.ok(katmandou.km > 140 && katmandou.km < 210, 'km ' + katmandou.km);
+    assert.ok(katmandou.points > 40 && katmandou.points < P.CLOSE_POINTS && katmandou.verdict === 'far', 'points ' + katmandou.points);
+    assert.ok(P.judge(byName('mont Blanc'), 6.0, 46.0).km < 80);
+    // Au toucher, un sommet passe avant les surfaces (il est minuscule).
+    assert.equal(P.hitOrder([byName('Himalaya'), everest])[0].n, 'Everest');
+});
+
+test('plateaux et forêts : dedans = 0 km', () => {
+    assert.equal(P.judge(byName('plateau tibétain'), 88, 33).verdict, 'exact');
+    assert.equal(P.judge(byName('forêt amazonienne'), -62, -3).verdict, 'exact');
+    assert.equal(P.judge(byName('forêt du bassin du Congo'), 23, 0).verdict, 'exact');
+    assert.equal(P.judge(byName('forêt amazonienne'), 23, 0).verdict, 'far');
+});
+
+// --- Maîtrise par élément ---------------------------------------------------------------------------------------------
+test('la maîtrise : jamais vu, à revoir, en cours, maîtrisé (règle des pays du Quiz des pays)', () => {
+    const G = require('../js/geoQuizSessionCore.js');
+    assert.equal(P.masteryOf(undefined), 'new');
+    const run = r => ({ n: r.length, ok: r.split('').filter(c => c === '1').length, last: 1, run: r });
+    ['1', '11', '0', '10', '011', '1101', '11111', '11011', '01111', '00110', '110', '0000'].forEach(r => assert.equal(P.masteryOf(run(r)), G.masteryOf(run(r)), 'même règle que les pays : ' + r));
+    assert.equal(P.masteryOf(run('111')), 'mastered');
+    assert.equal(P.masteryOf(run('11')), 'learning', 'pas encore trois manches');
+    assert.equal(P.masteryOf(run('110')), 'weak', 'la dernière est ratée');
+});
+
+test('trackRound enregistre la manche, borne les dernières à cinq, et ne touche pas aux records', () => {
+    let st = P.emptyState();
+    for (let i = 0; i < 7; i++) st = P.trackRound(st, 'river-nil', i % 2 === 0, 100 + i);
+    assert.equal(st.items['river-nil'].n, 7);
+    assert.equal(st.items['river-nil'].ok, 4);
+    assert.equal(st.items['river-nil'].run, '10101', 'les cinq dernières manches');
+    assert.equal(st.items['river-nil'].run.length, P.RUN_MAX);
+    assert.equal(st.items['river-nil'].last, 106);
+    assert.deepEqual(st.best, {});
+    assert.deepEqual(P.normalizeState(st).items, st.items, 'normalizeState garde la maîtrise');
+    assert.deepEqual(P.normalizeState({ items: { a: { n: 'x' }, b: { n: 2, ok: 9, run: '1x' }, c: { n: 2, ok: 5, run: '11' } } }).items, { c: { n: 2, ok: 2, last: 0, run: '11' } }, 'le bruit est rejeté, ok est borné par n');
+});
+
+test('weakTargets : les éléments à revoir d\'abord (les plus ratés en tête), puis en cours, puis jamais vus (les plus connus), puis maîtrisés', () => {
+    const mk = (id, t) => ({ id, t });
+    const items = [mk('mastered', 1), mk('new3', 3), mk('new1', 1), mk('learning', 2), mk('weakA', 2), mk('weakB', 2)];
+    let st = P.emptyState();
+    ['111', '111'].forEach(() => {});
+    [true, true, true].forEach((ok, i) => { st = P.trackRound(st, 'mastered', ok, 10 + i); });
+    [true, true].forEach((ok, i) => { st = P.trackRound(st, 'learning', ok, 20 + i); });
+    [true, false].forEach((ok, i) => { st = P.trackRound(st, 'weakA', ok, 30 + i); });           // 1/2, dernière ratée
+    [false, false].forEach((ok, i) => { st = P.trackRound(st, 'weakB', ok, 40 + i); });           // 0/2
+    const order = P.weakTargets(st, items, 6, () => 0.5).map(i => i.id);
+    assert.deepEqual(order, ['weakB', 'weakA', 'learning', 'new1', 'new3', 'mastered']);
+    assert.deepEqual(P.weakTargets(st, items, 2, () => 0.5).map(i => i.id), ['weakB', 'weakA']);
+    const c = P.masteryCounts(st, items);
+    assert.deepEqual(c, { mastered: 1, learning: 1, weak: 2, new: 2, total: 6 });
+});
+
+test('la révision : mélange sans changer le choix ; XP réduite de moitié', () => {
+    const r = P.draw([1, 2, 3, 4, 5].map(i => ({ id: i })), 5, () => 0.3, true);
+    assert.deepEqual(r.map(x => x.id).sort(), [1, 2, 3, 4, 5]);
+    assert.equal(P.draw([1, 2, 3].map(i => ({ id: i })), 2, () => 0.3, true).length, 2);
+    assert.equal(P.xpFor(1000, { review: true }), 100);
+    assert.equal(P.xpFor(1000), 200);
+});
+
+test('trophée « Maître du relief » : 50 éléments maîtrisés', () => {
+    assert.deepEqual(P.badgesEarned({ score: 0, total: 10, key: 'all', games: 1, mastered: 49 }), []);
+    assert.deepEqual(P.badgesEarned({ score: 0, total: 10, key: 'all', games: 1, mastered: 50 }), ['relief_maitre']);
+    assert.ok(fs.readFileSync(path.join(root, 'js/gamification.js'), 'utf8').includes('id: "relief_maitre"'));
+    assert.ok(JSON.parse(fs.readFileSync(path.join(root, 'ui/fr.json'), 'utf8')).gamification.badges.relief_maitre.name);
+});
+
+test('la synchronisation fusionne aussi la maîtrise : le plus grand compte, les dernières manches de l\'appareil le plus récent', () => {
+    const S = require('../js/storage.js');
+    const a = { v: 1, best: {}, history: [], games: 0, exact: 0, items: { x: { n: 5, ok: 4, last: 100, run: '11011' }, y: { n: 2, ok: 1, last: 50, run: '01' } } };
+    const b = { v: 1, best: {}, history: [], games: 0, exact: 0, items: { x: { n: 3, ok: 3, last: 200, run: '111' }, z: { n: 1, ok: 1, last: 10, run: '1' } } };
+    const m = S.mergePhysical(a, b);
+    assert.deepEqual(m.items.x, { n: 5, ok: 4, last: 200, run: '111' });
+    assert.deepEqual(Object.keys(m.items).sort(), ['x', 'y', 'z']);
+    assert.deepEqual(S.mergePhysical(b, a).items.x, m.items.x);
 });
