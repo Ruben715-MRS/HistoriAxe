@@ -1,4 +1,4 @@
-// L'onglet « Défi du jour » de la ligue : les classements du Quiz historique du jour (score vérifié par le
+// L'onglet « Défis » de la ligue (quatre cases : ligue, défis, national, mondial) : les classements du Quiz historique du jour (score vérifié par le
 // serveur) et du Quiz géographique du jour (score déclaré) s'affichent ensemble. Le serveur est simulé.
 
 const { test, expect } = require('./fixtures');
@@ -15,7 +15,7 @@ async function simulerLeServeur(page) {
     });
 }
 
-test('l’onglet « Défi du jour » montre les deux classements du jour', async ({ page }) => {
+test('l’onglet « Défis » montre les deux classements du jour', async ({ page }) => {
     await page.goto('/');
     await simulerLeServeur(page);
     await page.evaluate(() => openLeagueModal());
@@ -25,6 +25,7 @@ test('l’onglet « Défi du jour » montre les deux classements du jour', async
     await expect(liste).toContainText('Quiz géographique du jour');
     await expect(liste).toContainText('Ana');
     await expect(liste).toContainText('Zed');
+    await expect(liste).toContainText('Défi hebdomadaire');
     // Le score géographique est déclaré, pas vérifié : l'écran le dit.
     await expect(liste).toContainText('Score déclaré');
 });
@@ -45,7 +46,7 @@ test('une partie géographique du jour déjà jouée peut être envoyée depuis 
     expect(envoye).toMatchObject({ pseudo: 'Moi', score: 640, correct: 6, total: 10 });
 });
 
-test('l’onglet « Défi hebdo » montre le classement de la semaine et permet d’envoyer sa partie', async ({ page }) => {
+test('l’onglet « Défis » montre aussi le classement de la semaine et permet d’envoyer sa partie', async ({ page }) => {
     await page.goto('/');
     await simulerLeServeur(page);
     await page.evaluate(() => {
@@ -54,7 +55,7 @@ test('l’onglet « Défi hebdo » montre le classement de la semaine et permet 
         geoQuizStateSave(st);
         openLeagueModal();
     });
-    await page.locator('#league-scope-tabs button[data-value="weekly"]').click();
+    await page.locator('#league-scope-tabs button[data-value="daily"]').click();
     await expect(page.locator('#league-list-container')).toContainText('Léa');
     await expect(page.locator('#league-list-container')).toContainText('27/30');
     await page.locator('#league-weekly-pseudo').fill('Moi');

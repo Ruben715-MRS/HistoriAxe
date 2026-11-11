@@ -1,13 +1,13 @@
 // =========================================================================
 // === HISTORIAXE — LIGUE HEBDOMADAIRE ET CLASSEMENTS (voir api/league.js) ===
 // =========================================================================
-// Cinq onglets. Les trois premiers portent sur le même XP vérifié de la semaine :
+// Quatre onglets. Les trois premiers portent sur le même XP vérifié de la semaine :
 //   - la ligue : un groupe d'une trentaine de joueurs, tiré au hasard, qui se réinitialise chaque lundi ;
 //   - le classement national : les joueurs qui ont déclaré le même pays (choisi ici, une fois) ;
 //   - le classement mondial : tous les joueurs.
 // Les deux derniers n'apparaissent qu'à partir d'un minimum de joueurs actifs (voir api/league.js).
-// Le quatrième, « Défi du jour », montre les deux classements du jour côte à côte : le Quiz historique du jour (score vérifié
-// par le serveur) et le Quiz géographique du jour (score déclaré, borné par le serveur — voir api/_lib/geoDaily.js).
+// Le quatrième, « Défis », montre les classements des défis l'un sous l'autre : le Quiz historique du jour (score vérifié par le
+// serveur), le Quiz géographique du jour et le Défi hebdomadaire (scores déclarés, bornés par le serveur — voir api/_lib/geoDaily.js).
 
 let leagueScope = 'group';
 
@@ -160,18 +160,6 @@ function leagueSubmitWeekly() {
     geoQuizSubmitWeeklyScore(pseudo).then(res => { if (res.ok) renderLeagueModal(); });
 }
 
-// Onglet « Défi hebdo » : le classement de la semaine (15 questions d'histoire, 15 de géographie ; score déclaré).
-function renderLeagueWeekly(container) {
-    const week = DailyEngine.getWeeklySeedString();
-    const played = typeof geoQuizStateLoad === 'function' && !!geoQuizStateLoad().weekly[week];
-    HistoriAxeAPI.getWeeklyMixLeaderboard({ lang: currentDailyLang(), isoWeek: week, deviceId: getOrCreateDeviceId(), limit: 20 }).then(res => {
-        if (leagueScope !== 'weekly') return; // l'utilisateur a changé d'onglet entre-temps
-        let html = renderLeagueDailySection(t('league.weekly_title'), res, e => e.correct + '/' + e.total, t('league.weekly_note'));
-        if (res && res.ok && !res.data.me && played) html += renderLeagueWeeklySubmit();
-        container.innerHTML = html;
-    });
-}
-
 function leagueSubmitGeoDaily() {
     const input = document.getElementById('league-geo-pseudo');
     const pseudo = input ? input.value.trim() : '';
@@ -181,16 +169,20 @@ function leagueSubmitGeoDaily() {
 
 function renderLeagueDaily(container) {
     const date = getDailySeedString();
+    const week = DailyEngine.getWeeklySeedString();
     const deviceId = getOrCreateDeviceId();
-    const played = typeof geoQuizStateLoad === 'function' && !!geoQuizStateLoad().daily[date];
+    const state = typeof geoQuizStateLoad === 'function' ? geoQuizStateLoad() : { daily: {}, weekly: {} };
     Promise.all([
         HistoriAxeAPI.getDailyLeaderboard({ lang: currentDailyLang(), date: date, deviceId: deviceId, limit: 10 }),
-        HistoriAxeAPI.getGeoDailyLeaderboard({ date: date, deviceId: deviceId, limit: 10 })
-    ]).then(([hist, geo]) => {
+        HistoriAxeAPI.getGeoDailyLeaderboard({ date: date, deviceId: deviceId, limit: 10 }),
+        HistoriAxeAPI.getWeeklyMixLeaderboard({ lang: currentDailyLang(), isoWeek: week, deviceId: deviceId, limit: 10 })
+    ]).then(([hist, geo, weekly]) => {
         if (leagueScope !== 'daily') return; // l'utilisateur a changé d'onglet entre-temps
         let html = renderLeagueDailySection(t('league.daily_history'), hist, e => e.timeSeconds + 's', '');
         html += renderLeagueDailySection(t('league.daily_geo'), geo, e => e.correct + '/' + e.total, t('league.daily_geo_note'));
-        if (geo && geo.ok && !geo.data.me && played) html += renderLeagueGeoSubmit();
+        if (geo && geo.ok && !geo.data.me && state.daily && state.daily[date]) html += renderLeagueGeoSubmit();
+        html += renderLeagueDailySection(t('league.weekly_title'), weekly, e => e.correct + '/' + e.total, t('league.weekly_note'));
+        if (weekly && weekly.ok && !weekly.data.me && state.weekly && state.weekly[week]) html += renderLeagueWeeklySubmit();
         container.innerHTML = html;
     });
 }
@@ -212,11 +204,10 @@ function renderLeagueModal() {
     if (titleEl) titleEl.classList.toggle('hidden', leagueScope !== 'group');
 
     if (leagueScope === 'daily' && hintEl) hintEl.textContent = t('league.daily_hint');
-    if (leagueScope === 'weekly' && hintEl) hintEl.textContent = t('league.weekly_hint');
     const setHintXp = (xp, key, prefix) => {
         if (hintEl) hintEl.innerHTML = (prefix || '') + t(key, { xp: `<strong id="league-my-xp">${xp}</strong>` });
     };
-    if (leagueScope !== 'daily' && leagueScope !== 'weekly') setHintXp('–', leagueScope === 'group' ? 'league.week_hint' : 'league.week_hint_ranking');
+    if (leagueScope !== 'daily') setHintXp('–', leagueScope === 'group' ? 'league.week_hint' : 'league.week_hint_ranking');
 
     const container = document.getElementById('league-list-container');
     if (!container) return;
@@ -229,7 +220,6 @@ function renderLeagueModal() {
     container.innerHTML = `<div class="daily-leaderboard-empty">${t('league.loading')}</div>`;
 
     if (leagueScope === 'daily') { renderLeagueDaily(container); return; }
-    if (leagueScope === 'weekly') { renderLeagueWeekly(container); return; }
 
     const scope = leagueScope;
     const deviceId = getOrCreateDeviceId();

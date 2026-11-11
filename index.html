@@ -4251,12 +4251,13 @@
         <div class="modal-content" style="max-width: 460px;">
             <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
                 data-i18n-attr="aria-label:nav.close" onclick="closeLeagueModal()">×</span>
-            <div class="segmented" id="league-scope-tabs" style="margin: 0 auto 16px;">
+            <!-- Quatre cases en rectangle, comme le choix du profil d'accueil (voir .profile-choices) : la ligue et les défis en haut,
+                 les classements national et mondial en bas. -->
+            <div class="profile-choices league-scope-choices" id="league-scope-tabs" style="margin: 0 0 16px;">
                 <button type="button" data-value="group" data-i18n="league.tab_group">Ligue de la semaine</button>
+                <button type="button" data-value="daily" data-i18n="league.tab_daily">Défis</button>
                 <button type="button" data-value="country" data-i18n="league.tab_country">Classement national</button>
                 <button type="button" data-value="world" data-i18n="league.tab_world">Classement mondial</button>
-                <button type="button" data-value="daily" data-i18n="league.tab_daily">Défi du jour</button>
-                <button type="button" data-value="weekly" data-i18n="league.tab_weekly">Défi hebdo</button>
             </div>
             <h2 id="league-title" style="font-size:20px; margin-bottom:5px; color:var(--text-dark);" data-i18n="league.title">🥇 Ta ligue
                 de la semaine</h2>
