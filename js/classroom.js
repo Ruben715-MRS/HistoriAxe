@@ -664,7 +664,7 @@ function classRenderRecap(recap) {
         const events = (r.ids || []).map(id => index.get(id));
         let title;
         if (events.length === 1) title = events[0] ? events[0].titre + ' (' + formatYear(events[0].date) + ')' : r.ids[0];
-        else title = events.map((e, i) => e ? e.titre : r.ids[i]).join(r.mode === 'ordre' ? ' · ' : ' ↔ ');
+        else title = events.map((e, i) => e ? e.titre : r.ids[i]).join(r.mode === 'ordre' ? ' · ' : ' ↔︎ ');
         const tag = classState.modes && classState.modes.length > 1 && r.mode ? '[' + t('classroom.mode_' + r.mode) + '] ' : '';
         li.querySelector('.class-recap-title').textContent = tag + title;
         li.querySelector('.class-recap-miss').innerText = t('classroom.recap_miss', { pct: Math.round(100 * r.wrong / r.answered), wrong: r.wrong, answered: r.answered });

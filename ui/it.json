@@ -502,7 +502,7 @@
   },
   "anecdote": {
     "did_you_know": "💡 Lo sapevi che…?",
-    "read_more_wiki": "Scopri di più su Wikipedia ↗"
+    "read_more_wiki": "Scopri di più su Wikipedia ↗︎"
   },
   "custom": {
     "create_theme_title": "Crea Tema Personalizzato",
@@ -573,7 +573,7 @@
   },
   "mastery": {
     "tested_meta": "{tested}/{total} eventi testati",
-    "weak_badge": "⚠ {count} punti deboli",
+    "weak_badge": "⚠︎ {count} punti deboli",
     "theme_count": "{count} temi",
     "radar_untested": "non testato",
     "radar_aria": "Radar di padronanza per categoria"
@@ -585,7 +585,7 @@
     "path_title": "🛤️ Il Sentiero del Tempo",
     "path_text": "Il percorso guidato: 21 mondi, dalla Preistoria a oggi, livello dopo livello. Ogni livello fa guadagnare fino a 3 stelle ★ e monete 🪙. Inizia dal Mondo 0, che fa da tutorial.",
     "rewards_title": "🪙 Monete, album e amici",
-    "rewards_text": "Le tue monete 🪙 e la tua serie di vittorie ⚡; il Negozio per spenderle; l'Album di carte da collezionare; i tuoi Amici, per sfidarvi; e la Squadra, il forziere comune di una classe.",
+    "rewards_text": "Le tue monete 🪙 e la tua serie di vittorie ⚡︎; il Negozio per spenderle; l'Album di carte da collezionare; i tuoi Amici, per sfidarvi; e la Squadra, il forziere comune di una classe.",
     "daily_title": "🎯 Le Sfide",
     "daily_text": "La Sfida del giorno: 10 eventi da mettere in ordine in 2 minuti. È il punto di partenza della tua serie quotidiana 🔥. C'è anche una Sfida settimanale e una Sfida di simultaneità, con classifica.",
     "revise_title": "🧠 Ripassare",
@@ -593,7 +593,7 @@
     "more_title": "🕹️ E inoltre…",
     "more_text": "La Sala giochi (arcade: Tetris dei secoli, Snake, Pac-Man…), la Cassetta degli attrezzi (convertitori, calcolatore di durate, mappe storiche) e l'Atlante, che colloca tutti gli eventi su una mappa.",
     "profile_title": "🏆 Il tuo profilo",
-    "profile_text": "In alto: i tuoi trofei e il tuo grado 🏆, la lega della settimana 🥇 e le impostazioni ⚙ (qui puoi rivedere questo tutorial). Cerca un tema nella barra di ricerca o apri una categoria più in basso.",
+    "profile_text": "In alto: i tuoi trofei e il tuo grado 🏆, la lega della settimana 🥇 e le impostazioni ⚙︎ (qui puoi rivedere questo tutorial). Cerca un tema nella barra di ricerca o apri una categoria più in basso.",
     "path_screen_title": "🗺️ La mappa dei mondi",
     "path_screen_text": "Tocca un mondo per aprirne i livelli. Un livello concatena più prove; superalo per sbloccare il successivo. Il Mondo 0 spiega come gli storici suddividono il tempo: puoi saltarlo se lo sai già.",
     "modes_play_title": "▶︎ Gioca",
@@ -719,7 +719,7 @@
     "proximity_desc": "Un errore non è penalizzato con 0 punti: lo scarto in anni rispetto alla data reale viene confrontato con l'estensione cronologica del tema per premiare la pertinenza storica.",
     "proximity_example": "Esempio: su un tema di 100 anni, un errore di 10 anni assegna comunque 90 punti (100 × (1 − 10/100)); un errore di 80 anni assegna 20 punti.",
     "proximity_life_note": "A ogni errore viene tolta una vita (tranne in Allenamento), indipendentemente dal numero di punti assegnati.",
-    "speed_title": "⚡ Bonus di rapidità (Cronometrata ed Esperto)",
+    "speed_title": "⚡︎ Bonus di rapidità (Cronometrata ed Esperto)",
     "speed_desc": "Nelle modalità cronometrate Cronometrata ed Esperto, una risposta corretta data in meno di 3 secondi conferisce fino a +50 punti supplementari (decrescente fino a 0 oltre i 15 secondi).",
     "quiz_title": "❓ Modalità Quiz (a scelta multipla)",
     "quiz_desc": "Il principio di prossimità si applica alle 4 date proposte. Usare il jolly 50:50 (2 per partita) rimuove 2 risposte errate e dimezza i punti ottenibili sulla domanda.",
@@ -880,7 +880,7 @@
     "continue": "Continua ›",
     "daily_title": "Ritratto del giorno",
     "daily_sub_new": "Un volto da trovare ogni giorno",
-    "daily_sub_right": "✔ Trovato oggi",
+    "daily_sub_right": "✔︎ Trovato oggi",
     "daily_sub_wrong": "Rivedi la scheda di oggi",
     "daily_kicker": "Ritratto del giorno · Chi è?",
     "daily_card": "Vedi la scheda completa",
@@ -940,7 +940,7 @@
     "confirm_quit": "Abbandonare la spedizione? Il percorso in corso andrà perso.",
     "lives_aria": "{count} vite rimaste",
     "not_enough": "Il tema ha bisogno di almeno {count} eventi per partire in spedizione.",
-    "joker_skip": "⏭ Salta la prova ({count})",
+    "joker_skip": "⏭︎ Salta la prova ({count})",
     "joker_life": "❤️ Recupera una vita ({count})",
     "joker_earned_skip": "Jolly guadagnato: puoi saltare una prova senza penalità.",
     "joker_earned_life": "Jolly guadagnato: puoi recuperare una vita.",
@@ -1376,7 +1376,7 @@
     "part_milestone": "Traguardo: {n} vittorie di fila!",
     "part_duplicate": "Carta doppia",
     "part_album": "Album completo!",
-    "streak_line": "⚡ Serie di vittorie: {n}",
+    "streak_line": "⚡︎ Serie di vittorie: {n}",
     "streak_broken": "La serie si è interrotta (record: {best}). Ne inizia una nuova al prossimo livello.",
     "card_chip_aria": "Carta {rarity}: rivelala",
     "rarity": {
@@ -2013,7 +2013,7 @@
     "result": "{found} / {total} anacronismi trovati · {wrong} per errore · +{points} pt",
     "found_item": "✓ Trovato: {text} — {why}",
     "missed_item": "✗ Mancato: {text} — {why}",
-    "wrong_item": "⚠ Non è un anacronismo: {text} — {why}",
+    "wrong_item": "⚠︎ Non è un anacronismo: {text} — {why}",
     "next": "Scena successiva",
     "finish": "Vedi il risultato",
     "over_text": "{found} anacronismi trovati su {total}, {score} punti.",

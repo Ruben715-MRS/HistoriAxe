@@ -616,7 +616,7 @@ function hangmanRenderStatus() {
 function hangmanRenderLives() {
     const g = hangmanGame;
     const el = document.getElementById('hangman-lives');
-    el.textContent = '♥'.repeat(g.lives) + '♡'.repeat(g.level.lives - g.lives);
+    el.textContent = '♥︎'.repeat(g.lives) + '♡'.repeat(g.level.lives - g.lives);
     el.setAttribute('aria-label', t('hangman.lives', { lives: g.lives }));
 }
 

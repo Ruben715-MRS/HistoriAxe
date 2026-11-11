@@ -5,7 +5,7 @@
 // (les écrans sont dans js/app/tools.js). Testé dans tests/toolsCore.test.js. Contenu en français seulement ;
 // **à relire par un enseignant**.
 //
-//  - CHIFFRES ROMAINS : nombre ↔ chiffres romains (de 1 à 3 999), forme canonique exigée (IIII n'est pas accepté, mais
+//  - CHIFFRES ROMAINS : nombre ↔︎ chiffres romains (de 1 à 3 999), forme canonique exigée (IIII n'est pas accepté, mais
 //    on dit que c'est IV), décomposition (1994 = M + CM + XC + IV) et table des lettres pour la leçon.
 //  - ÈRES : une année de notre calendrier dans les autres ères (js/eraConverter.js), avec les années où l'ère n'existe pas encore.
 //  - SIÈCLES : année → siècle et siècle → années (le piège : l'an 1700 est du XVIIe siècle).
