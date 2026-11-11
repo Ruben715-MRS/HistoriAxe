@@ -24,6 +24,7 @@ function openPlayerProfileModal() {
     }).then(function (res) {
         if (!res.ok) throw new Error(res.error || 'profile');
         renderPlayerRecords(res.data.records);
+        renderPlayerCountry(res.data.country || '');
         playerProfilePicker = qualifierPicker(host, {
             catalog: PlayerTags.PERSONAL_TAGS, max: PlayerTags.MAX_PERSONAL_TAGS,
             selected: res.data.tags || [], labelPrefix: 'tags.personal.'
@@ -158,6 +159,47 @@ function closePublicProfileModal() {
 function playerProfileJoinTeam() {
     closePlayerProfileModal();
     if (typeof openTeam === 'function') openTeam('screen-categories');
+}
+
+// --- Pays : même champ que le classement national de la ligue (voir js/league.js) ----------------------------
+
+function renderPlayerCountry(current) {
+    const select = document.getElementById('player-profile-country');
+    const lang = (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr';
+    const names = new Intl.DisplayNames([lang], { type: 'region' });
+    const countries = TeamProfile.COUNTRIES
+        .map(function (code) { return { code: code, label: names.of(code) || code }; })
+        .sort(function (a, b) { return a.label.localeCompare(b.label, lang); });
+    select.innerHTML = '';
+    const none = document.createElement('option');
+    none.value = '';
+    none.textContent = t('league.country_placeholder');
+    select.appendChild(none);
+    countries.forEach(function (c) {
+        const opt = document.createElement('option');
+        opt.value = c.code;
+        opt.textContent = c.label;
+        select.appendChild(opt);
+    });
+    select.value = current || '';
+    document.getElementById('player-profile-country-status').textContent = '';
+}
+
+function savePlayerCountry(country) {
+    const status = document.getElementById('player-profile-country-status');
+    const select = document.getElementById('player-profile-country');
+    select.disabled = true;
+    HistoriAxeAPI.setWeeklyLeagueCountry({
+        deviceId: getOrCreateDeviceId(),
+        isoWeek: getIsoWeekString(),
+        country: country
+    }).then(function (res) {
+        status.textContent = res.ok ? t('player_profile.country_saved') : t('player_profile.country_error');
+    }).catch(function () {
+        status.textContent = t('player_profile.country_error');
+    }).finally(function () {
+        select.disabled = false;
+    });
 }
 
 // --- Records : meilleures positions passées (api/_lib/ranks.js) ---------------------------------------------

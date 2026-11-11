@@ -7,7 +7,7 @@
 // GET    /api/account?limit=&offset=         (+ Authorization)
 //        → { games: [...], total }           la plus récente d'abord
 // GET    /api/account?profile=1              (+ Authorization)
-//        → { pseudo, level, tags, records }  présentation du joueur (qualificatifs personnels, voir js/playerTags.js)
+//        → { pseudo, level, tags, country, records }  présentation du joueur (qualificatifs personnels, voir js/playerTags.js ; pays : le même champ que le classement national de la ligue)
 //          records : { world, national } = meilleure position { rank, xp, week, country } ;
 //                    topsWorld, topsNational = semaines passées dans le top 3 / 10 / 50 (voir api/_lib/ranks.js)
 // PUT    /api/account { tags: [...] }        (+ Authorization)
@@ -205,7 +205,7 @@ module.exports = async (req, res) => {
             if (!player) return sendError(res, 404, 'Aucun joueur rattaché à ce compte.');
             if (req.method === 'GET') {
                 if ((req.query || {}).profile) {
-                    const { rows } = await query('select pseudo, level, tags from players where id = $1', [player.id]);
+                    const { rows } = await query('select pseudo, level, tags, country from players where id = $1', [player.id]);
                     const row = rows[0];
                     // Records : meilleures positions passées. Un échec ici ne doit pas bloquer la fiche.
                     let records = { world: null, national: null, topsWorld: { 3: 0, 10: 0, 50: 0 }, topsNational: { 3: 0, 10: 0, 50: 0 } };
@@ -215,7 +215,7 @@ module.exports = async (req, res) => {
                     } catch (err) {
                         console.error('[api/account] records', err);
                     }
-                    return res.status(200).json({ pseudo: row.pseudo, level: row.level, tags: row.tags || [], records });
+                    return res.status(200).json({ pseudo: row.pseudo, level: row.level, tags: row.tags || [], country: row.country || '', records });
                 }
                 return res.status(200).json(await listGames(player.id, pageParams(req.query || {})));
             }

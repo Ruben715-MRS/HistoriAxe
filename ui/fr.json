@@ -757,7 +757,11 @@
     "tops_world": "Présences au top mondial",
     "tops_national": "Présences au top national",
     "top_label": "Top {n}",
-    "top_count_aria": "Top {n} : {count} semaine(s)"
+    "top_count_aria": "Top {n} : {count} semaine(s)",
+    "country_title": "Mon pays",
+    "country_hint": "Ton pays détermine le classement national.",
+    "country_saved": "Pays enregistré.",
+    "country_error": "Enregistrement impossible, réessaie."
   },
   "public_profile": {
     "xp_week": "{xp} XP cette semaine",

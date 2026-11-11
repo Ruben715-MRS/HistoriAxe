@@ -728,7 +728,11 @@
     "tops_world": "Top-list appearances: world",
     "tops_national": "Top-list appearances: national",
     "top_label": "Top {n}",
-    "top_count_aria": "Top {n}: {count} week(s)"
+    "top_count_aria": "Top {n}: {count} week(s)",
+    "country_title": "My country",
+    "country_hint": "Your country sets the national ranking.",
+    "country_saved": "Country saved.",
+    "country_error": "Could not save, please try again."
   },
   "public_profile": {
     "xp_week": "{xp} XP this week",
