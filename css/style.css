@@ -1634,6 +1634,28 @@ textarea.form-input {
     min-width: 0;
 }
 
+.player-profile-kind {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(107, 142, 173, 0.10);
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.player-profile-kind .player-profile-id-row {
+    background: none;
+    padding: 4px 0;
+}
+
+.player-profile-kind-title {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: var(--text-dark);
+}
+
 .player-profile-tops {
     flex-direction: column;
     align-items: flex-start;

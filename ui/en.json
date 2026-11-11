@@ -747,7 +747,14 @@
     "country_hint": "Your country sets the national ranking.",
     "country_saved": "Country saved.",
     "country_error": "Could not save, please try again.",
-    "friends_btn": "Friends"
+    "friends_btn": "Friends",
+    "challenge_daily": "Historical quiz of the day",
+    "challenge_geo": "Geography quiz of the day (declared score)",
+    "challenge_weekly": "Weekly challenge",
+    "challenge_played": "{n} game(s)",
+    "best_place": "Best rank",
+    "best_score": "Best score",
+    "tops_label": "Top-list appearances"
   },
   "public_profile": {
     "xp_week": "{xp} XP this week",
