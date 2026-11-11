@@ -403,7 +403,15 @@ function zmParashaText(date) {
     if (!zmParasha) return null;
     const indices = TorahCore.parashaForDate(zmParasha.calendar, new Date(date.year, date.month - 1, date.day));
     if (!indices || !indices.length) return null;
-    return indices.map(k => zmParasha.parashot.parashot[k].fr).join(' – ');
+    return indices.map(k => zmParasha.parashot.parashot[k][zmHe ? 'he' : 'fr']).join(' – ');
+}
+
+// Un jour en hébreu : « יום שישי ד׳ כסלו » (le nom du jour, puis la date hébraïque en lettres).
+const ZM_WEEKDAYS_HE = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'שבת'];
+function zmHebrewDay(date) {
+    const fixed = zmFixed(date);
+    const h = HebrewCalendarCore.hebrewFromFixed(fixed);
+    return ZM_WEEKDAYS_HE[HebrewCalendarCore.weekdayOf(fixed)] + ' ' + HebrewCalendarCore.hebrewNumeral(h.day) + ' ' + HebrewCalendarCore.monthHebrew(h.year, h.month);
 }
 
 // Les horaires triés d'un jour pour la mise en avant du prochain : [{ key, ms }].
@@ -592,8 +600,12 @@ function zmShabbatCard(body, israel) {
     if (zmHe) card.dir = 'rtl';
     card.appendChild(zmEl('small', '', zmL('shabbat')));
     const parasha = zmParashaText(s.saturday);
-    if (parasha) card.appendChild(zmEl('strong', 'zm-shabbat-name', parasha));
-    const dayOf = (d) => hcalGregorianText(zmFixed(d), { weekday: 'long', day: 'numeric', month: 'long', year: undefined });
+    if (parasha) {
+        const name = zmEl('strong', 'zm-shabbat-name', parasha);
+        if (zmHe) { name.lang = 'he'; name.dir = 'rtl'; }
+        card.appendChild(name);
+    }
+    const dayOf = (d) => zmHe ? zmHebrewDay(d) : hcalGregorianText(zmFixed(d), { weekday: 'long', day: 'numeric', month: 'long', year: undefined });
     const grid = zmEl('div', 'zm-shabbat-grid');
     [['🕯️', zmHe ? ZM_HE.candles : t('tools.zm_candles', { n: Z.candleMinutes(zmPlace, zmOpts.candles || 'auto') }), s.candles, s.friday], ['✨', zmL('havdalah'), s.havdalah, s.saturday]].forEach(([icon, label, ms, date]) => {
         const cell = zmEl('div', 'zm-shabbat-cell');
@@ -602,7 +614,9 @@ function zmShabbatCard(body, israel) {
         const big = zmEl('strong', '', zmTime(ms));
         big.dir = 'ltr';
         cell.appendChild(big);
-        cell.appendChild(zmEl('small', '', dayOf(date)));
+        const when = zmEl('small', '', dayOf(date));
+        if (zmHe) { when.lang = 'he'; when.dir = 'rtl'; }
+        cell.appendChild(when);
         grid.appendChild(cell);
     });
     card.appendChild(grid);

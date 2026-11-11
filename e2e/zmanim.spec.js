@@ -195,3 +195,21 @@ test('le bouton « A / א » défile avec la page : visible à l\'ouverture, hor
     await expect(page.locator('#zm-lang-he')).not.toBeInViewport();
     await expect(page.locator('#screen-tool-zmanim .back-btn')).toBeInViewport();
 });
+
+test('en hébreu, la carte Chabbat donne la paracha et les jours en hébreu (pas « vendredi » / « samedi »)', async ({ page }) => {
+    await ouvrirZmanim(page, MARSEILLE);
+    await page.waitForTimeout(900);
+    await page.locator('#zm-date').fill('2026-11-12');
+    await page.locator('#zm-date').dispatchEvent('change');
+    await expect(page.locator('#zm-shabbat .zm-shabbat-name')).toHaveText('Toledot');
+    await page.locator('#zm-lang-he').click();
+    await expect(page.locator('#zm-shabbat .zm-shabbat-name')).toHaveText('תולדות');
+    const carte = page.locator('#zm-shabbat');
+    await expect(carte).toContainText('יום שישי');
+    await expect(carte).toContainText('שבת');
+    await expect(carte).toContainText('כסלו');
+    await expect(carte).not.toContainText('vendredi');
+    await expect(carte).not.toContainText('samedi');
+    await page.locator('#zm-lang-fr').click();
+    await expect(page.locator('#zm-shabbat')).toContainText('vendredi 13 novembre');
+});
