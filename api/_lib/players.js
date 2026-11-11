@@ -50,8 +50,9 @@ async function setPlayerCountry(deviceId, country) {
 }
 
 // Niveau affiché (rond à côté du nom dans la ligue et les classements). Validé par l'appelant.
+// Le niveau ne baisse jamais : un appareil avec des données locales plus anciennes ne peut pas le faire reculer.
 async function setPlayerLevel(deviceId, level) {
-    await query('update players set level = $2 where device_id = $1', [deviceId, level]);
+    await query('update players set level = greatest(level, $2) where device_id = $1', [deviceId, level]);
 }
 
 module.exports = { upsertPlayer, findPlayerByDeviceId, setPlayerCountry, setPlayerLevel, sanitizePseudo, isValidDeviceId };

@@ -69,7 +69,8 @@ function readId(body) {
 
 async function overview(me, body) {
     const level = body.level === undefined ? null : Profile.sanitizeLevel(body.level);
-    if (level) await query('update players set level = $2 where id = $1', [me.id, level]);
+    // Le niveau ne baisse jamais (voir setPlayerLevel dans api/_lib/players.js).
+    if (level) await query('update players set level = greatest(level, $2) where id = $1', [me.id, level]);
     const code = await ensureFriendCode(me);
     const rows = (await query(
         `select f.id, f.requester_id, f.addressee_id, f.status, p.pseudo, p.level
