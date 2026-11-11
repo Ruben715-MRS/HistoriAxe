@@ -56,7 +56,7 @@ var Onboarding = (function () {
         profile_religieux: ["🏆 Ton profil", "Le Chemin, les pièces, les amis, l'Atelier et Favoris sont dans Profil et Trophées, en haut. Les réglages ⚙ te permettent de changer de profil ou de revoir ce tutoriel."],
         profile: ["🏆 Ton profil", "En haut : tes trophées et ton grade 🏆, la ligue de la semaine 🥇 et les réglages ⚙ (c'est là que tu peux revoir ce tutoriel). Cherche un thème dans la barre de recherche, ou ouvre une catégorie plus bas."],
         path_screen: ["🗺️ La carte des mondes", "Touche un monde pour ouvrir ses niveaux. Un niveau enchaîne plusieurs épreuves ; réussis-le pour débloquer le suivant. Le Monde 0 explique comment les historiens découpent le temps : tu peux le passer si tu le connais déjà."],
-        modes_play: ["▶ Jouer", "Un seul tap pour lancer ta partie favorite (Classique au départ). Tu peux changer ce mode dans les Réglages."],
+        modes_play: ["▶︎ Jouer", "Un seul tap pour lancer ta partie favorite (Classique au départ). Tu peux changer ce mode dans les Réglages."],
         modes: ["🧭 Tous les modes", "En dessous : la frise (Entraînement, Classique…), des défis express (Quiz, Blitz, Curseur…) et des modes pour explorer. Pour débuter, essaie Découverte : la frise sans aucune pression, sans vie en jeu."],
         first_xp: ["🔥 Bravo, tu as gagné de l'XP !", "Reviens chaque jour jouer le Quiz historique du jour pour garder ta série : plus elle dure longtemps, plus l'XP que tu gagnes est multiplié (visible en haut du menu). Un seul jour manqué, et tout repart à zéro."]
     };

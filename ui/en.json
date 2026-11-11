@@ -621,7 +621,7 @@
     "profile_text": "At the top: your trophies and rank 🏆, this week's league 🥇 and the settings ⚙ (where you can replay this tutorial). Search for a theme in the search bar, or open a category below.",
     "path_screen_title": "🗺️ The world map",
     "path_screen_text": "Tap a world to open its levels. A level chains several challenges; pass it to unlock the next one. World 0 explains how historians divide time: you can skip it if you already know.",
-    "modes_play_title": "▶ Play",
+    "modes_play_title": "▶︎ Play",
     "modes_play_text": "One tap to start your favourite game (Classic to begin with). You can change this mode in the Settings.",
     "modes_title": "🧭 All the modes",
     "modes_text": "Below: the timeline (Training, Classic…), express challenges (Quiz, Blitz, Slider…) and modes to explore. To start, try Discovery: the timeline with no pressure and no lives at stake.",
@@ -719,7 +719,20 @@
     "ids_copied": "Identifier copied.",
     "tags_title_public": "Qualifiers",
     "ids_join": "Join",
-    "ids_join_aria": "Join team"
+    "ids_join_aria": "Join team",
+    "records_title": "My records",
+    "record_world": "Best world rank",
+    "record_national": "Best national rank",
+    "record_week": "week {week} · {month}",
+    "records_none": "No ranked week yet.",
+    "tops_world": "Top-list appearances: world",
+    "tops_national": "Top-list appearances: national",
+    "top_label": "Top {n}",
+    "top_count_aria": "Top {n}: {count} week(s)",
+    "country_title": "My country",
+    "country_hint": "Your country sets the national ranking.",
+    "country_saved": "Country saved.",
+    "country_error": "Could not save, please try again."
   },
   "public_profile": {
     "xp_week": "{xp} XP this week",
@@ -759,6 +772,8 @@
     "country_label": "Your country:",
     "country_placeholder": "— choose —",
     "country_prompt": "Pick your country to see the national ranking.",
+    "country_edit": "Edit",
+    "country_choose": "Choose my country",
     "not_ranked": "Not enough players in this ranking this week yet: at least {min} need to score points."
   },
   "duels": {

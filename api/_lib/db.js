@@ -288,6 +288,22 @@ async function ensureSchema() {
         await query(`alter table players add column if not exists country text not null default '';`);
         // Qualificatifs personnels (voir js/playerTags.js) : identifiants de la liste fermée, au plus 5.
         await query(`alter table players add column if not exists tags text[] not null default '{}';`);
+        // Dernier changement de niveau (règle d'un niveau par jour à partir du niveau 10, voir api/_lib/levelRules.js).
+        await query(`alter table players add column if not exists level_updated_at timestamptz;`);
+        // Records (api/_lib/ranks.js) : semaines terminées déjà calculées, et positions figées par semaine.
+        await query(`create table if not exists ranked_weeks (iso_week text primary key);`);
+        await query(`
+            create table if not exists player_week_ranks (
+                player_id uuid not null references players(id) on delete cascade,
+                iso_week  text not null,
+                scope     text not null,
+                country   text not null default '',
+                rank      integer not null,
+                xp        integer not null,
+                primary key (player_id, iso_week, scope)
+            );
+        `);
+        await query(`create index if not exists idx_player_week_ranks_player on player_week_ranks (player_id, scope, rank);`);
         // Mots-clés de l'équipe (voir js/playerTags.js), choisis par le chef d'équipe.
         await query(`alter table class_teams add column if not exists keywords text[] not null default '{}';`);
         await query(`

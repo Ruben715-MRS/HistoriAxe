@@ -67,34 +67,31 @@ function renderLeagueRow(entry, isMe) {
     `;
 }
 
-// Sélecteur de pays (liste fermée de TeamProfile, noms affichés dans la langue de l'app).
+// Pays du joueur, en texte (drapeau + nom). Il se modifie dans la fiche personnelle : une seule source (voir js/playerProfile.js).
 function renderLeagueCountryPicker(current) {
     const lang = (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr';
+    if (!current) {
+        return `
+        <div class="league-country-row">
+            <button type="button" class="btn" onclick="openCountryFromLeague()">${escapeHtml(t('league.country_choose'))}</button>
+        </div>
+        <div class="daily-leaderboard-empty">${escapeHtml(t('league.country_prompt'))}</div>
+    `;
+    }
     const names = new Intl.DisplayNames([lang], { type: 'region' });
-    const countries = TeamProfile.COUNTRIES
-        .map(code => ({ code: code, label: names.of(code) || code }))
-        .sort((a, b) => a.label.localeCompare(b.label, lang));
-    const options = `<option value="">${escapeHtml(t('league.country_placeholder'))}</option>` + countries
-        .map(c => `<option value="${c.code}"${c.code === current ? ' selected' : ''}>${escapeHtml(c.label)}</option>`)
-        .join('');
-    const prompt = current ? '' : `<div class="daily-leaderboard-empty">${t('league.country_prompt')}</div>`;
+    const flag = typeof isoToFlagEmoji === 'function' ? isoToFlagEmoji(current) + ' ' : '';
     return `
         <div class="league-country-row">
-            <label>${escapeHtml(t('league.country_label'))}
-                <select onchange="setLeagueCountry(this.value)">${options}</select>
-            </label>
+            <span>${escapeHtml(t('league.country_label'))} <b>${escapeHtml(flag + (names.of(current) || current))}</b></span>
+            <button type="button" class="team-copy" onclick="openCountryFromLeague()">${escapeHtml(t('league.country_edit'))}</button>
         </div>
-        ${prompt}
     `;
 }
 
-function setLeagueCountry(country) {
-    if (typeof HistoriAxeAPI === 'undefined' || !HistoriAxeAPI.isConfigured()) return;
-    HistoriAxeAPI.setWeeklyLeagueCountry({
-        deviceId: getOrCreateDeviceId(),
-        isoWeek: getIsoWeekString(),
-        country: country
-    }).then(() => renderLeagueModal());
+// Ouvre la fiche personnelle, où le pays se modifie (la ligue est fermée d'abord).
+function openCountryFromLeague() {
+    closeLeagueModal();
+    openPlayerProfileModal();
 }
 
 // --- Onglet « Défi du jour » : les deux classements du jour, affichés ensemble -------------------------------

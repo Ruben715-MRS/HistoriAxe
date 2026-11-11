@@ -227,6 +227,7 @@ alter table players add column if not exists friend_code text unique;
 alter table players add column if not exists friend_requests boolean not null default true;
 alter table players add column if not exists level smallint not null default 1;
 alter table players add column if not exists tags text[] not null default '{}';
+alter table players add column if not exists level_updated_at timestamptz;
 
 create table if not exists friendships (
     id           bigserial primary key,

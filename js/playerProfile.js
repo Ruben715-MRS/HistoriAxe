@@ -23,6 +23,8 @@ function openPlayerProfileModal() {
         return HistoriAxeAPI.getAccountProfile(token);
     }).then(function (res) {
         if (!res.ok) throw new Error(res.error || 'profile');
+        renderPlayerRecords(res.data.records);
+        renderPlayerCountry(res.data.country || '');
         playerProfilePicker = qualifierPicker(host, {
             catalog: PlayerTags.PERSONAL_TAGS, max: PlayerTags.MAX_PERSONAL_TAGS,
             selected: res.data.tags || [], labelPrefix: 'tags.personal.'
@@ -157,6 +159,129 @@ function closePublicProfileModal() {
 function playerProfileJoinTeam() {
     closePlayerProfileModal();
     if (typeof openTeam === 'function') openTeam('screen-categories');
+}
+
+// --- Pays : même champ que le classement national de la ligue (voir js/league.js) ----------------------------
+
+function renderPlayerCountry(current) {
+    const select = document.getElementById('player-profile-country');
+    const lang = (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr';
+    const names = new Intl.DisplayNames([lang], { type: 'region' });
+    const countries = TeamProfile.COUNTRIES
+        .map(function (code) { return { code: code, label: names.of(code) || code }; })
+        .sort(function (a, b) { return a.label.localeCompare(b.label, lang); });
+    select.innerHTML = '';
+    const none = document.createElement('option');
+    none.value = '';
+    none.textContent = t('league.country_placeholder');
+    select.appendChild(none);
+    countries.forEach(function (c) {
+        const opt = document.createElement('option');
+        opt.value = c.code;
+        // Drapeau en emoji (isoToFlagEmoji, js/geoMap.js) devant le nom.
+        opt.textContent = (typeof isoToFlagEmoji === 'function' ? isoToFlagEmoji(c.code) + ' ' : '') + c.label;
+        select.appendChild(opt);
+    });
+    select.value = current || '';
+    document.getElementById('player-profile-country-status').textContent = '';
+}
+
+function savePlayerCountry(country) {
+    const status = document.getElementById('player-profile-country-status');
+    const select = document.getElementById('player-profile-country');
+    select.disabled = true;
+    HistoriAxeAPI.setWeeklyLeagueCountry({
+        deviceId: getOrCreateDeviceId(),
+        isoWeek: getIsoWeekString(),
+        country: country
+    }).then(function (res) {
+        status.textContent = res.ok ? t('player_profile.country_saved') : t('player_profile.country_error');
+    }).catch(function () {
+        status.textContent = t('player_profile.country_error');
+    }).finally(function () {
+        select.disabled = false;
+    });
+}
+
+// --- Records : meilleures positions passées (api/_lib/ranks.js) ---------------------------------------------
+
+// Lundi d'une semaine ISO « YYYY-Www » (même calcul qu'au serveur).
+function isoWeekMonday(isoWeek) {
+    const parts = isoWeek.split('-W').map(Number);
+    const jan4 = new Date(Date.UTC(parts[0], 0, 4));
+    const mondayOfWeek1 = new Date(jan4.getTime() - ((jan4.getUTCDay() + 6) % 7) * 86400000);
+    return new Date(mondayOfWeek1.getTime() + (parts[1] - 1) * 7 * 86400000);
+}
+
+// « semaine 45 · novembre 2026 »
+function recordWeekLabel(isoWeek) {
+    const lang = (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr';
+    const week = Number(isoWeek.split('-W')[1]);
+    const month = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(isoWeekMonday(isoWeek));
+    return t('player_profile.record_week', { week: week, month: month });
+}
+
+function playerRecordRow(label, value, sub) {
+    const row = document.createElement('div');
+    row.className = 'player-profile-id-row';
+    const text = document.createElement('span');
+    text.className = 'player-profile-record-text';
+    const name = document.createElement('span');
+    name.className = 'player-profile-id-label';
+    name.textContent = label;
+    const detail = document.createElement('small');
+    detail.className = 'player-profile-record-sub';
+    detail.textContent = sub;
+    text.append(name, detail);
+    const val = document.createElement('b');
+    val.className = 'player-profile-id-value';
+    val.textContent = value;
+    row.append(text, val);
+    return row;
+}
+
+function renderPlayerRecords(records) {
+    const host = document.getElementById('player-profile-records');
+    host.innerHTML = '';
+    const world = records && records.world;
+    const national = records && records.national;
+    if (!world && !national) {
+        const none = document.createElement('p');
+        none.className = 'settings-hint';
+        none.textContent = t('player_profile.records_none');
+        host.appendChild(none);
+        return;
+    }
+    if (world) host.appendChild(playerRecordRow(t('player_profile.record_world'), '#' + world.rank, recordWeekLabel(world.week)));
+    if (national) host.appendChild(playerRecordRow(t('player_profile.record_national'), '#' + national.rank, teamCountryLabel(national.country) + ' · ' + recordWeekLabel(national.week)));
+    if (world) host.appendChild(playerTopsRow(t('player_profile.tops_world'), records.topsWorld));
+    if (national) host.appendChild(playerTopsRow(t('player_profile.tops_national'), records.topsNational));
+}
+
+// Semaines passées dans le top 3 / 10 / 50 (compteurs cumulés).
+function playerTopsRow(label, tops) {
+    const row = document.createElement('div');
+    row.className = 'player-profile-id-row player-profile-tops';
+    const name = document.createElement('span');
+    name.className = 'player-profile-id-label';
+    name.textContent = label;
+    const chips = document.createElement('div');
+    chips.className = 'qualifier-list';
+    [3, 10, 50].forEach(function (n) {
+        const chip = document.createElement('span');
+        chip.className = 'player-profile-top-chip tier-' + n;
+        const lbl = document.createElement('span');
+        lbl.className = 'player-profile-top-label';
+        lbl.textContent = t('player_profile.top_label', { n: n });
+        const count = document.createElement('b');
+        count.className = 'player-profile-top-count';
+        count.textContent = String((tops && tops[n]) || 0);
+        count.setAttribute('aria-label', t('player_profile.top_count_aria', { n: n, count: count.textContent }));
+        chip.append(lbl, count);
+        chips.appendChild(chip);
+    });
+    row.append(name, chips);
+    return row;
 }
 
 function closePlayerProfileModal() {
