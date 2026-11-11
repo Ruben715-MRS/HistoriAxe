@@ -23,6 +23,8 @@ let zmHe = false;            // vrai : les noms des horaires en hébreu (bouton 
 try { zmHe = localStorage.getItem('zmanimHebrew') === '1'; } catch (e) { /* stockage indisponible : français */ }
 let zmParasha = null;        // { calendar, parashot } une fois chargés
 let zmParashaLoading = false;
+let zmHil = null;            // les hilloulot (data/hilloulot/hilloulot.json), une fois chargés
+let zmHilLoading = false;
 
 // Les groupes d'horaires : [clé] pour une ligne simple, [clé Magen Avraham, clé Gra] pour une ligne à deux colonnes.
 const ZM_GROUPS = [
@@ -108,6 +110,7 @@ function toolZmanimInit() {
     zmEditing = !zmPlace;
     zmDate = zmPlace ? zmToday() : null;
     zmLoadParasha();
+    zmLoadHilloulot();
     zmRender();
     clearInterval(zmTimer);
     zmTimer = setInterval(() => {
@@ -126,6 +129,14 @@ function zmLoadParasha() {
     ]).then(([calendar, parashot]) => {
         if (calendar && parashot) { zmParasha = { calendar, parashot }; zmRender(true); }
     }).catch(() => { /* sans paracha : le reste fonctionne */ }).then(() => { zmParashaLoading = false; });
+}
+
+function zmLoadHilloulot() {
+    if (zmHil || zmHilLoading) return;
+    zmHilLoading = true;
+    fetch('data/hilloulot/hilloulot.json').then(r => (r.ok ? r.json() : null)).then(json => {
+        if (json && Array.isArray(json.entries)) { zmHil = json.entries; zmRender(true); }
+    }).catch(() => { /* sans les hilloulot : le reste fonctionne */ }).then(() => { zmHilLoading = false; });
 }
 
 function zmRender(keepScroll) {
@@ -502,6 +513,7 @@ function zmDay(body) {
         study.appendChild(card);
     }
     body.appendChild(study);
+    zmHilloulotCard(body, fixed, isToday);
 
     // — Les horaires —
     ZM_GROUPS.forEach(group => {
@@ -544,6 +556,61 @@ function zmDay(body) {
 
     zmShabbatCard(body, israel);
     zmLevanaCard(body, h);
+}
+
+// --- Les hilloulot ---------------------------------------------------------------------------------------------------------------------------
+// Un maître : son nom, l'année de son décès (hébraïque et grégorienne), une ligne de présentation ; une date « de tradition » (Moïse, le Rachbi…) est dite telle.
+function zmHilItem(e) {
+    const C = HebrewCalendarCore;
+    const item = zmEl('div', 'zm-hil-item');
+    const name = zmEl('strong', '', zmHe ? e.he : e.fr);
+    if (zmHe) { name.lang = 'he'; name.dir = 'rtl'; }
+    item.appendChild(name);
+    let meta;
+    if (e.kind === 'tradition') meta = zmHe ? 'מסורת' : t('tools.zm_hil_tradition');
+    else meta = zmHe ? 'נפטר ' + C.hebrewNumeral(e.year) : t('tools.zm_hil_year', { heb: e.year, greg: e.gregYear });
+    const sub = zmEl('small', e.kind === 'tradition' ? 'zm-hil-tradition' : '', meta);
+    if (zmHe) { sub.lang = 'he'; sub.dir = 'rtl'; }
+    item.appendChild(sub);
+    if (!zmHe) item.appendChild(zmEl('span', 'zm-hil-bio', e.bio));
+    return item;
+}
+
+function zmHilloulotCard(body, fixed, isToday) {
+    if (!zmHil) return;
+    const C = HebrewCalendarCore, Z = ZmanimCore;
+    const h = C.hebrewFromFixed(fixed);
+    const today = Z.hilloulotFor(zmHil, h);
+    const tonight = isToday && zmSupported(zmShift(zmDate, 1)) ? Z.hilloulotFor(zmHil, C.hebrewFromFixed(fixed + 1)) : [];
+    if (today.length || tonight.length) {
+        const card = zmEl('section', 'zm-hil');
+        card.id = 'zm-hil';
+        if (zmHe) card.dir = 'rtl';
+        card.appendChild(zmEl('h3', 'zm-hil-title', '🕯️ ' + (zmHe ? 'הילולא' : t('tools.zm_hil_title'))));
+        today.forEach(e => card.appendChild(zmHilItem(e)));
+        if (tonight.length) {
+            card.appendChild(zmEl('p', 'zm-hil-tonight', zmHe ? 'הערב מתחילה הילולת:' : t('tools.zm_hil_tonight')));
+            tonight.forEach(e => card.appendChild(zmHilItem(e)));
+        }
+        card.appendChild(zmEl('p', 'tool-small', zmHe ? '' : t('tools.zm_hil_note')));
+        body.appendChild(card);
+    }
+    // Tous les maîtres du mois hébraïque affiché
+    const month = [];
+    for (let d = 1; d <= 30; d++) Z.hilloulotFor(zmHil, { year: h.year, month: h.month, day: d }).forEach(e => month.push(e));
+    if (month.length) {
+        const details = zmEl('details', 'zm-hil-month');
+        details.id = 'zm-hil-month';
+        if (zmHe) details.dir = 'rtl';
+        details.appendChild(zmEl('summary', '', zmHe ? 'כל ההילולות בחודש ' + C.monthHebrew(h.year, h.month) : t('tools.zm_hil_month', { month: hcalMonthName(h.year, h.month) })));
+        month.forEach(e => {
+            const row = zmHilItem(e);
+            const day = zmEl('span', 'zm-hil-day', zmHe ? C.hebrewNumeral(e.day) : String(e.day));
+            row.insertBefore(day, row.firstChild);
+            details.appendChild(row);
+        });
+        body.appendChild(details);
+    }
 }
 
 function zmPassed(z, key, now) {

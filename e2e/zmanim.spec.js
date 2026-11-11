@@ -213,3 +213,29 @@ test('en hébreu, la carte Chabbat donne la paracha et les jours en hébreu (pas
     await page.locator('#zm-lang-fr').click();
     await expect(page.locator('#zm-shabbat')).toContainText('vendredi 13 novembre');
 });
+
+test('hilloulot : le maître du jour (documenté), celui de tradition, la veille au soir, et la liste du mois', async ({ page }) => {
+    await ouvrirZmanim(page, MARSEILLE);
+    await page.waitForTimeout(900);
+    await page.locator('#zm-date').fill('2026-06-18');                     // 3 Tamouz 5786
+    await page.locator('#zm-date').dispatchEvent('change');
+    await expect(page.locator('#zm-hil')).toContainText('Mena\'hem Mendel Schneerson');
+    await expect(page.locator('#zm-hil')).toContainText('mort en 5754 (1994)');
+    await page.locator('#zm-date').fill('2026-05-05');                     // 18 Iyar : Lag baOmer
+    await page.locator('#zm-date').dispatchEvent('change');
+    await expect(page.locator('#zm-hil')).toContainText('Chim\'on bar Yo\'haï');
+    await expect(page.locator('#zm-hil')).toContainText('date de tradition');
+    // un jour sans hilloula dans la liste : pas de carte, mais la liste du mois reste
+    await page.locator('#zm-date').fill('2026-11-12');
+    await page.locator('#zm-date').dispatchEvent('change');
+    await expect(page.locator('#zm-hil')).toHaveCount(0);
+    await expect(page.locator('#zm-hil-month')).toBeVisible();
+    await page.locator('#zm-hil-month summary').click();
+    await expect(page.locator('#zm-hil-month .zm-hil-item').first()).toBeVisible();
+    // en hébreu : le nom hébreu, et plus de présentation française
+    await page.locator('#zm-date').fill('2026-06-18');
+    await page.locator('#zm-date').dispatchEvent('change');
+    await page.locator('#zm-lang-he').click();
+    await expect(page.locator('#zm-hil')).toContainText('הרבי מליובאוויטש');
+    await expect(page.locator('#zm-hil .zm-hil-bio')).toHaveCount(0);
+});

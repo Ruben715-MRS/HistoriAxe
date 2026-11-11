@@ -1,0 +1,58 @@
+# id	fr	he	recherche Wikidata (anglais)	année grégorienne (approx.)	mois	jour	nature	présentation (français)
+# nature : « documente » (la date est vérifiée contre Wikidata par build.js, sinon l'entrée est écartée) ; « tradition » (date de tradition, sans source historique à vérifier : affichée comme telle)
+rashi	Rabbi Chlomo Yitshaki (Rachi)	רש"י	Rashi	1105	Tamuz	29	documente	Le grand commentateur de la Bible et du Talmud, à Troyes.
+rambam	Rabbi Moché ben Maïmon (Rambam, Maïmonide)	הרמב"ם	Maimonides	1204	Tevet	20	documente	Médecin, philosophe et codificateur : auteur du Michné Tora et du Guide des égarés.
+ramban	Rabbi Moché ben Na'hman (Ramban, Na'hmanide)	הרמב"ן	Nachmanides	1270	Nisan	11	documente	Commentateur de la Tora, talmudiste et kabbaliste de Gérone, mort en terre d'Israël.
+rabbenou-tam	Rabbénou Tam (Yaakov ben Méïr)	רבנו תם	Jacob ben Meir	1171	Tamuz	4	documente	Petit-fils de Rachi et chef des tossafistes en France.
+maharam	Rabbi Méïr de Rothenbourg (Maharam)	המהר"ם מרוטנבורג	Meir of Rothenburg	1293	Iyar	4	documente	Grand maître de l'Allemagne médiévale, mort en captivité.
+rav-saadia	Rav Saadia Gaon	רב סעדיה גאון	Saadia Gaon	942	Elul	17	documente	Chef de l'académie de Soura, traducteur de la Bible en arabe et philosophe.
+rav-hai	Rav Haï Gaon	רב האי גאון	Hai ben Sherira	1038	Nisan	28	documente	Dernier grand gaon de Poumbedita.
+mechaber	Rabbi Yossef Karo (le Mé'haber)	מרן רבי יוסף קארו	Joseph Karo	1575	Nisan	13	documente	Auteur du Choul'han Aroukh, à Safed.
+rema	Rabbi Moché Isserles (le Rema)	הרמ"א	Moses Isserles	1572	Iyar	18	documente	Auteur de la Mapa, les gloses ashkénazes du Choul'han Aroukh, à Cracovie.
+ari	Rabbi Its'hak Louria (le Ari haQadoch)	האר"י הקדוש	Isaac Luria	1572	Av	5	documente	Le maître de la kabbale de Safed.
+remak	Rabbi Moché Cordovéro (le Remak)	הרמ"ק	Moses Cordovero	1570	Tamuz	23	documente	Kabbaliste de Safed, auteur du Pardès Rimonim.
+haim-vital	Rabbi 'Haïm Vital	רבי חיים ויטאל	Haim Vital	1620	Iyar	5	documente	Principal disciple du Ari, qui a mis son enseignement par écrit.
+maharal	Rabbi Yéhouda Liwa (le Maharal de Prague)	המהר"ל מפראג	Judah Loew ben Bezalel	1609	Elul	18	documente	Penseur et talmudiste, rabbin de Prague.
+tosafot-yom-tov	Rabbi Yom Tov Lipmann Heller	רבי יום טוב ליפמן הלר	Yom-Tov Lipmann Heller	1654	Av	7	documente	Auteur du commentaire de la Michna Tossafot Yom Tov.
+ramhal	Rabbi Moché 'Haïm Luzzatto (le Ramha'l)	הרמח"ל	Moshe Chaim Luzzatto	1746	Iyar	26	documente	Kabbaliste et moraliste italien, auteur de Mesilat Yécharim.
+or-hahaim	Rabbi 'Haïm ben Attar (l'Or haHa'im)	האור החיים הקדוש	Chaim ibn Attar	1743	Tamuz	15	documente	Commentateur de la Tora, né au Maroc, mort à Jérusalem.
+baal-chem-tov	Rabbi Israël Baal Chem Tov	הבעל שם טוב	Baal Shem Tov	1760	Sivan	6	documente	Fondateur du 'hassidisme.
+maggid	Rabbi Dov Ber, le Maguid de Mézéritch	המגיד ממזריטש	Dov Ber of Mezeritch	1772	Kislev	19	documente	Successeur du Baal Chem Tov et maître de la deuxième génération 'hassidique.
+elimelekh	Rabbi Elimélekh de Lizhensk	רבי אלימלך מליז'נסק	Elimelech of Lizhensk	1787	Adar	21	documente	Grand maître 'hassidique, auteur du Noam Elimélekh.
+noda-biyehouda	Rabbi Yé'hezkel Landau (le Noda biYéhouda)	הנודע ביהודה	Yechezkel Landau	1793	Iyar	17	documente	Rabbin de Prague, grand décisionnaire.
+gaon-vilna	Rabbi Eliyahou de Vilna (le Gaon de Vilna)	הגר"א	Vilna Gaon	1797	Tishri	19	documente	Le Gaon de Vilna, maître de l'étude de la Tora en Lituanie.
+chida	Rabbi 'Haïm Yossef David Azoulaï (le 'Hida)	החיד"א	Chaim Yosef David Azulai	1806	Adar	11	documente	Kabbaliste, bibliographe et grand voyageur né à Jérusalem.
+levi-yitshak	Rabbi Lévi Yits'hak de Berditchev	רבי לוי יצחק מברדיטשוב	Levi Yitzchok of Berditchev	1809	Tishri	25	documente	Le « défenseur d'Israël », maître 'hassidique de Berditchev.
+rabbi-nahman	Rabbi Na'hman de Breslev	רבי נחמן מברסלב	Nachman of Breslov	1810	Tishri	18	documente	Arrière-petit-fils du Baal Chem Tov et fondateur du 'hassidisme de Breslev.
+baal-hatanya	Rabbi Chnéour Zalman de Liady (l'Admour Hazaken)	בעל התניא	Shneur Zalman of Liadi	1812	Tevet	24	documente	Fondateur du 'hassidisme 'Habad, auteur du Tanya.
+chaim-volozhin	Rabbi 'Haïm de Volozhin	רבי חיים מוולוז'ין	Chaim Volozhin	1821	Sivan	14	documente	Fondateur de la yéchiva de Volozhin.
+amitsi	Rabbi Dov Ber de Lubavitch (l'Admour haÉmtsaï)	האדמו"ר האמצעי	Dovber Schneuri	1827	Kislev	9	documente	Deuxième rebbe de 'Habad.
+akiva-eiger	Rabbi Akiva Eiger	רבי עקיבא איגר	Akiva Eger	1837	Tishri	13	documente	Rabbin de Posen, un des plus grands talmudistes de son temps.
+hatam-sofer	Rabbi Moché Sofer (le 'Hatam Sofer)	החתם סופר	Moses Sofer	1839	Tishri	25	documente	Rabbin de Presbourg, chef de file du judaïsme hongrois.
+tsemah-tsedek	Rabbi Mena'hem Mendel de Lubavitch (le Tséma'h Tsédek)	הצמח צדק	Menachem Mendel Schneersohn	1866	Nisan	13	documente	Troisième rebbe de 'Habad, auteur de responsa et d'ouvrages de 'hassidout.
+rabbi-menahem-mendel-kotzk	Rabbi Mena'hem Mendel de Kotzk	רבי מנחם מנדל מקוצק	Menachem Mendel of Kotzk	1859	Shevat	22	documente	Le Rebbe de Kotzk, maître de la vérité intransigeante.
+gour	Rabbi Its'hak Méïr Alter (le 'Hidouché haRim)	החידושי הרי"ם	Yitzchak Meir Alter	1866	Adar	23	documente	Premier rebbe de Gour.
+divrei-haim	Rabbi 'Haïm Halberstam de Sanz (le Divré 'Haïm)	הדברי חיים	Chaim Halberstam	1876	Nisan	25	documente	Fondateur de la dynastie 'hassidique de Sanz.
+maharach	Rabbi Chmouel de Lubavitch (le Maharach)	המהר"ש מליובאוויטש	Shmuel Schneersohn	1882	Tishri	13	documente	Quatrième rebbe de 'Habad.
+yisrael-salanter	Rabbi Israël Salanter	רבי ישראל סלנטר	Israel Salanter	1883	Shevat	25	documente	Fondateur du mouvement du Moussar.
+rachab	Rabbi Chalom Dov Ber de Lubavitch (le Rachab)	הרש"ב	Sholom Dovber Schneersohn	1920	Nisan	2	documente	Cinquième rebbe de 'Habad, fondateur de la yéchiva Tomkhei Tmimim.
+ben-ish-haï	Rabbi Yossef 'Haïm de Bagdad (le Ben Ich 'Haï)	הבן איש חי	Yosef Hayyim	1909	Elul	13	documente	Grand maître des Juifs d'Irak, auteur de Ben Ich 'Haï.
+haffetz-haim	Rabbi Israël Méïr Hacohen (le 'Hafets 'Haïm)	החפץ חיים	Israel Meir Kagan	1933	Elul	24	documente	Auteur de la Michna Beroura et des lois sur la médisance.
+rav-kook	Rabbi Avraham Its'hak Hacohen Kook	הרב קוק	Abraham Isaac Kook	1935	Elul	3	documente	Premier grand rabbin ashkénaze de la terre d'Israël avant la création de l'État.
+rabbi-yossef-yitshak	Rabbi Yossef Its'hak Schneersohn (le Rayats)	הרבי הריי"צ	Yosef Yitzchok Schneersohn	1950	Shevat	10	documente	Sixième rebbe de 'Habad.
+rav-kotler	Rabbi Aharon Kotler	רבי אהרן קוטלר	Aharon Kotler	1962	Kislev	20	documente	Fondateur de la yéchiva de Lakewood.
+satmar	Rabbi Yoël Teitelbaum (le Satmar Rav)	האדמו"ר מסאטמר	Joel Teitelbaum	1979	Av	26	documente	Rebbe de Satmar.
+rav-feinstein	Rabbi Moché Feinstein	הרב משה פיינשטיין	Moshe Feinstein	1986	AdarII	13	documente	Décisionnaire de référence du XXe siècle, auteur de Igrot Moché.
+rav-soloveitchik	Rabbi Yossef Dov Soloveitchik (le Rav)	הרב סולובייצ'יק	Joseph B. Soloveitchik	1993	Nisan	18	documente	Grand maître du judaïsme orthodoxe moderne.
+baba-sali	Rabbi Israël Abou'hatsira (le Baba Salé)	הבבא סאלי	Yisrael Abuhatzeira	1984	Shevat	4	documente	Maître marocain installé à Netivot.
+rabbi-yaakov-abouhatsira	Rabbi Yaakov Abou'hatsira	רבי יעקב אבוחצירא	Yaakov Abuhatzeira	1880	Tevet	20	documente	Grand maître marocain, mort en Égypte.
+rav-ovadia	Rabbi Ovadia Yossef	הרב עובדיה יוסף	Ovadia Yosef	2013	Heshvan	3	documente	Grand décisionnaire séfarade, fondateur du parti Chass.
+rebbe	Rabbi Mena'hem Mendel Schneerson (le Rebbe de Loubavitch)	הרבי מליובאוויטש	Menachem Mendel Schneerson	1994	Tamuz	3	documente	Septième rebbe de 'Habad.
+moche	Moché Rabbénou (Moïse)	משה רבנו	-	0	AdarII	7	tradition	Le maître des prophètes, qui a reçu la Tora au Sinaï ; sa mort est située au 7 Adar par la tradition (Talmud, Kidouchin 38a).
+aharon	Aharon haCohen	אהרן הכהן	-	0	Av	1	tradition	Premier grand prêtre ; la Tora indique qu'il est mort le 1er du cinquième mois (Nombres 33:38).
+myriam	Myriam la prophétesse	מרים הנביאה	-	0	Nisan	10	tradition	Sœur de Moïse et d'Aharon ; sa mort est située au 10 Nissan par la tradition.
+shmouel	Chmouel haNavi (Samuel)	שמואל הנביא	-	0	Iyar	28	tradition	Prophète et dernier juge, qui a oint David ; sa mort est située au 28 Iyar par la tradition.
+david	David haMélekh	דוד המלך	-	0	Sivan	6	tradition	Deuxième roi d'Israël et auteur des Psaumes ; la tradition le fait mourir à Chavouot.
+rachel	Ra'hel Iménou (Rachel)	רחל אמנו	-	0	Heshvan	11	tradition	Épouse de Jacob, enterrée sur la route de Bethléem ; sa mort est située au 11 'Hechvan par la tradition.
+rabbi-meir	Rabbi Méïr Baal haNès	רבי מאיר בעל הנס	-	0	Iyar	14	tradition	Sage de la Michna, enterré à Tibériade ; son hilloula est célébrée le 14 Iyar.
+rachbi	Rabbi Chim'on bar Yo'haï (le Rachbi)	רבי שמעון בר יוחאי	-	0	Iyar	18	tradition	Sage de la Michna, auquel la tradition attribue le Zohar ; son hilloula est célébrée à Lag baOmer, à Méron.

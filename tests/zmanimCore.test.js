@@ -2,6 +2,8 @@
 // et des cas limites (hémisphère sud, nuit blanche, ligne de changement de date, heure d'été).
 
 const test = require('node:test');
+const fs = require('node:fs');
+const path = require('node:path');
 const assert = require('node:assert/strict');
 const Z = require('../js/zmanimCore.js');
 const CY = require('../js/calendarYearCore.js');
@@ -281,4 +283,65 @@ test('géocodage : la réponse du service devient des lieux, et ignore les résu
     // le lieu trouvé donne des horaires
     assert.ok(Z.zmanim(out[1].place, 2026, 11, 11).netz > 0);
     assert.ok(Z.sameSpot(out[0].place, { lat: 53.951, lon: -1.081 }));
+});
+
+// --- Les hilloulot ----------------------------------------------------------------------------------------------------------------------
+const HILLOULOT = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'hilloulot', 'hilloulot.json'), 'utf8')).entries;
+
+test('hilloulot : les données sont complètes, uniques, et chaque date documentée a été vérifiée', () => {
+    const MONTHS = ['Tishri', 'Heshvan', 'Kislev', 'Tevet', 'Shevat', 'Adar', 'AdarII', 'Nisan', 'Iyar', 'Sivan', 'Tamuz', 'Av', 'Elul'];
+    const ids = new Set();
+    assert.ok(HILLOULOT.length >= 40);
+    HILLOULOT.forEach((e) => {
+        assert.ok(!ids.has(e.id), 'doublon ' + e.id);
+        ids.add(e.id);
+        assert.ok(MONTHS.includes(e.month), e.id);
+        assert.ok(e.day >= 1 && e.day <= 29, e.id + ' : jour');
+        assert.ok(/[א-ת]/.test(e.he) && e.fr && e.bio, e.id);
+        assert.ok(e.kind === 'documente' || e.kind === 'tradition', e.id);
+        if (e.kind === 'documente') {
+            assert.ok(/^Q\d+$/.test(e.qid), e.id + ' : Wikidata');
+            assert.ok(e.year > 4000 && e.gregYear > 900 && /Wikidata/.test(e.check), e.id);
+            // la date hébraïque annoncée existe bien dans l'année annoncée
+            const hy = CY.hebrewToFixed(e.year, e.month === 'AdarII' && !CY.hebrewLeap(e.year) ? 'Adar' : e.month, e.day);
+            assert.ok(Number.isFinite(hy), e.id);
+            if (e.month === 'AdarII') assert.ok(CY.hebrewLeap(e.year), e.id + ' : Adar II dans une année ordinaire');
+        } else {
+            assert.equal(e.year, null);
+            assert.equal(e.check, 'tradition');
+        }
+    });
+});
+
+test('hilloulot : des dates connues (année hébraïque, jour, mois) donnent bien le jour grégorien du décès', () => {
+    const by = (id) => HILLOULOT.find((e) => e.id === id);
+    // Le Rebbe de Loubavitch, mort le 12 juin 1994 : 3 Tamouz 5754 (grégorien)
+    assert.equal(CY.hebrewToFixed(by('rebbe').year, by('rebbe').month, by('rebbe').day), CY.gregorianToFixed(1994, 6, 12));
+    assert.equal(CY.hebrewToFixed(by('rav-ovadia').year, 'Heshvan', 3), CY.gregorianToFixed(2013, 10, 7));
+    assert.equal(CY.hebrewToFixed(by('gaon-vilna').year, 'Tishri', 19), CY.gregorianToFixed(1797, 10, 9));
+    assert.equal(by('rachbi').month + by('rachbi').day, 'Iyar18');
+});
+
+test('hilloulot : le jour hébraïque donne les maîtres du jour', () => {
+    const on = (y, m, d) => Z.hilloulotFor(HILLOULOT, HC.gregorianToHebrew(y, m, d)).map((e) => e.id);
+    // 3 Tamouz 5786 = 18 juin 2026
+    const hd = HC.gregorianToHebrew(2026, 6, 18);
+    assert.equal(hd.month + hd.day, 'Tamuz3');
+    assert.ok(on(2026, 6, 18).includes('rebbe'));
+    assert.ok(on(2026, 5, 5).includes('rachbi'));                // Lag baOmer 5786 : 18 Iyar
+    assert.ok(on(2026, 7, 14).includes('rashi'));                // 29 Tamouz 5786
+    assert.ok(!on(2026, 7, 15).includes('rashi'));
+    assert.deepEqual(on(2026, 11, 11), []);                      // 1 Kislev : aucun maître dans la liste
+    assert.deepEqual(Z.hilloulotFor(null, hd), []);
+});
+
+test('hilloulot : Adar et Adar II — une année embolismique commémore en Adar II, une année ordinaire en Adar', () => {
+    const entries = [{ id: 'a', month: 'Adar', day: 13 }, { id: 'b', month: 'AdarII', day: 13 }, { id: 'c', month: 'Nisan', day: 13 }];
+    const leapYear = 5787, plainYear = 5786;
+    assert.ok(HC.leap(leapYear) && !HC.leap(plainYear));
+    const ids = (h) => Z.hilloulotFor(entries, h).map((e) => e.id).join('');
+    assert.equal(ids({ year: leapYear, month: 'AdarII', day: 13 }), 'ab');
+    assert.equal(ids({ year: leapYear, month: 'Adar', day: 13 }), '');           // Adar I : rien
+    assert.equal(ids({ year: plainYear, month: 'Adar', day: 13 }), 'ab');
+    assert.equal(ids({ year: plainYear, month: 'Nisan', day: 13 }), 'c');
 });

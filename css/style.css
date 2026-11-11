@@ -17272,3 +17272,16 @@ body[data-view-profile="religieux"] .league-btn {
 .tanakh-week-result { margin: 6px 0; }
 .tanakh-week-parasha { margin: 2px 0; font-weight: 600; }
 .tanakh-week-why { font-style: italic; }
+
+/* Hilloulot (écran Zmanim) */
+.zm-hil { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--border-soft); border-radius: 18px; background: var(--surface); box-shadow: var(--card-shadow); }
+.zm-hil-title { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
+.zm-hil-item { display: flex; flex-direction: column; gap: 2px; }
+.zm-hil-item strong { font-size: 17px; color: var(--text-dark); }
+.zm-hil-item small { font-size: 12px; color: var(--muted-text); }
+.zm-hil-tradition { font-style: italic; }
+.zm-hil-bio { font-size: 14px; line-height: 1.4; color: var(--text-dark); }
+.zm-hil-tonight { margin: 4px 0 0; padding-top: 10px; border-top: 1px solid var(--border-soft); font-size: 13px; font-weight: 700; color: var(--text-dark); }
+.zm-hil-day { align-self: flex-start; min-width: 28px; padding: 1px 8px; border-radius: 999px; background: var(--selected-tint); font-size: 12px; font-weight: 700; color: var(--text-dark); text-align: center; }
+.zm-hil-month { padding: 4px 14px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
+.zm-hil-month summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--text-dark); }

@@ -386,6 +386,22 @@
         return best ? { first: best, last: last } : null;
     }
 
+    // --- Les hilloulot ---------------------------------------------------------------------------------------------------------------------
+    // La hilloula d'un maître est l'anniversaire de son décès selon le calendrier HÉBRAÏQUE (data/hilloulot/hilloulot.json, voir scripts/hilloulot/build.js :
+    // les dates « documentées » y sont vérifiées contre Wikidata). Les entrées d'Adar : celui qui est mort en Adar d'une année ordinaire est commémoré en
+    // Adar II d'une année embolismique ; celui qui est mort en Adar II l'est en Adar d'une année ordinaire. Un mois de 29 jours n'a pas de 30 : on
+    // ne déplace pas ces jours-là (aucune entrée ne tombe un 30).
+    function hilloulotFor(entries, hebrew) {
+        if (!Array.isArray(entries)) return [];
+        var leap = HC.leap(hebrew.year);
+        var adarLike = hebrew.month === 'Adar' || hebrew.month === 'AdarII';
+        return entries.filter(function (e) {
+            if (e.day !== hebrew.day) return false;
+            if (adarLike && (e.month === 'Adar' || e.month === 'AdarII')) return leap ? hebrew.month === 'AdarII' : hebrew.month === 'Adar';
+            return e.month === hebrew.month;
+        });
+    }
+
     // --- Les lieux -------------------------------------------------------------------------------------------------------------------------
     // Un lieu valide { name, lat, lon, elevation, tz }, ou null : une position enregistrée ou saisie ne doit jamais faire planter un calcul.
     function normalizePlace(p) {
@@ -426,6 +442,6 @@
         zmanim: zmanim, roundMinute: roundMinute, rounded: rounded, formatTime: formatTime, formatDuration: formatDuration,
         shabbatOf: shabbatOf, dafYomi: dafYomi, tehilimOfDay: tehilimOfDay, noTachanun: noTachanun,
         moladOf: moladOf, levanaWindow: levanaWindow, levanaEvenings: levanaEvenings,
-        normalizePlace: normalizePlace, parseGeocoding: parseGeocoding, sameSpot: sameSpot
+        hilloulotFor: hilloulotFor, normalizePlace: normalizePlace, parseGeocoding: parseGeocoding, sameSpot: sameSpot
     };
 }));
