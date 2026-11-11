@@ -668,6 +668,8 @@
     "error": "League temporarily unavailable.",
     "empty": "No one in your league yet this week — be the first to score points!",
     "you_suffix": "(you)",
+    "my_position": "You are #{rank} out of {total} players.",
+    "level_aria": "Level {level}",
     "tab_group": "Weekly league",
     "tab_country": "National ranking",
     "tab_world": "World ranking",
@@ -1703,6 +1705,7 @@
   "account": {
     "section": "Account",
     "open_btn": "Sign in or create an account",
+    "header_btn": "Sign in",
     "why_hint": "Keep your scores and streak on all your devices. Optional: you can keep playing without an account.",
     "signed_in_as": "Signed in:",
     "sign_out_btn": "Sign out",

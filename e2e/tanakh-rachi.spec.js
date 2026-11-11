@@ -27,16 +27,19 @@ test('la case « Rachi » affiche le commentaire sous les versets de la Torah, a
     await expect(page.locator('.tanakh-comm')).toHaveCount(0);
 });
 
-test('la case disparaît pour un livre des Prophètes ou des Ketouvim, et le choix revient avec un livre de la Torah', async ({ page }) => {
+test('un livre des Prophètes ou des Écrits garde le panneau, avec les seuls exégètes qui le couvrent ; le choix de Rachi revient d\'un livre à l\'autre', async ({ page }) => {
     await page.locator('#tool-tanakh-comm-rashi').check();
     await expect(page.locator('.tanakh-comm').first()).toBeVisible();
     await page.locator('#tool-tanakh-book').selectOption('isaie');
-    await expect(page.locator('#tool-tanakh-comm')).toBeHidden();
-    await expect(page.locator('.tanakh-comm')).toHaveCount(0);
-    await page.locator('#tool-tanakh-book').selectOption('psaumes');
-    await expect(page.locator('#tool-tanakh-comm')).toBeHidden();
-    await page.locator('#tool-tanakh-book').selectOption('exode');
     await expect(page.locator('#tool-tanakh-comm')).toBeVisible();
+    await expect(page.locator('#tool-tanakh-comm-ramban')).toBeDisabled();   // Ramban ne commente que la Torah
+    await expect(page.locator('#tool-tanakh-comm-ibnezra')).toBeEnabled();
+    await expect(page.locator('#tool-tanakh-comm-rashi')).toBeChecked();
+    await expect(page.locator('.tanakh-comm-rashi').first()).toBeVisible();   // Rachi sur Isaïe
+    await page.locator('#tool-tanakh-book').selectOption('psaumes');
+    await expect(page.locator('#tool-tanakh-comm-radak')).toBeEnabled();      // Radak : Genèse et Psaumes
+    await page.locator('#tool-tanakh-book').selectOption('exode');
+    await expect(page.locator('#tool-tanakh-comm-radak')).toBeDisabled();
     await expect(page.locator('#tool-tanakh-comm-rashi')).toBeChecked();
     await expect(page.locator('.tanakh-comm').first()).toBeVisible();
 });
@@ -89,20 +92,21 @@ test('plusieurs commentateurs cochés s\'affichent ensemble, chacun avec son ét
 
 test('la pastille d\'un verset donne le nombre d\'exégètes et déplie tous leurs commentaires, cochés ou non', async ({ page }) => {
     const badge = page.locator('.tanakh-comm-badge').first();
-    await expect(badge).toHaveText('💬 10');   // Genèse 1:1 : tous sauf Rashbam (onze exégètes, dont Radak pour la Genèse seulement)
+    await expect(badge).toHaveText('💬 11');   // Genèse 1:1 : tous sauf Rashbam et Malbim (Radak ne couvre que la Genèse et les Psaumes)
     await expect(badge).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('.tanakh-comm')).toHaveCount(0);   // aucune case cochée : rien n'est affiché
     await badge.click();
     await expect(badge).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('.tanakh-comm-sforno').first()).toBeVisible();
     await expect(page.locator('.tanakh-comm-rashi').first()).toBeVisible();
-    await expect(page.locator('.tanakh-comm-tag')).toHaveCount(10);
+    await expect(page.locator('.tanakh-comm-tag')).toHaveCount(11);
     await expect(badge).toBeFocused();
     await badge.click();
     await expect(page.locator('.tanakh-comm')).toHaveCount(0);
-    // Un livre des Prophètes n'a ni exégète ni pastille.
+    // Isaïe : Rachi et Ibn Ezra seulement, donc au plus deux exégètes par pastille.
     await page.locator('#tool-tanakh-book').selectOption('isaie');
-    await expect(page.locator('.tanakh-comm-badge')).toHaveCount(0);
+    await expect(page.locator('.tanakh-comm-badge').first()).toBeVisible();
+    expect(['💬 1', '💬 2']).toContain(await page.locator('.tanakh-comm-badge').first().textContent());
 });
 
 test('Chné Mikra : chaque verset deux fois puis son Targoum en araméen, seulement pour la Torah', async ({ page }) => {
@@ -170,4 +174,22 @@ test('découpage par aliyah : une aliyah n\'affiche que ses versets, précédent
     await page.locator('#tool-tanakh-book').selectOption('deuteronome');
     await page.locator('#tool-tanakh-chapter').selectOption('10');
     await expect(chips).toHaveCount(8);
+});
+
+test('rangée du bas : précédent / suivant changent de chapitre et remontent au choix du chapitre', async ({ page }) => {
+    const bottom = page.locator('#tool-tanakh-nav-bottom');
+    await expect(page.locator('#tool-tanakh-nav-label')).toHaveText('↑ Chapitre 1');
+    await expect(page.locator('#tool-tanakh-prev2')).toBeDisabled();
+    await bottom.scrollIntoViewIfNeeded();
+    await page.locator('#tool-tanakh-next2').click();
+    await expect(page.locator('#tool-tanakh-chapter option:checked')).toHaveText('Chapitre 2');
+    await expect(page.locator('#tool-tanakh-nav-label')).toHaveText('↑ Chapitre 2');
+    // Le défilement revient en haut : la rangée du haut est de nouveau visible à l'écran.
+    await expect(page.locator('#tool-tanakh-next')).toBeInViewport();
+    await expect(page.locator('#tool-tanakh-prev2')).toBeEnabled();
+    // Le nom au milieu remonte aussi, sans changer de chapitre.
+    await bottom.scrollIntoViewIfNeeded();
+    await page.locator('#tool-tanakh-nav-label').click();
+    await expect(page.locator('#tool-tanakh-next')).toBeInViewport();
+    await expect(page.locator('#tool-tanakh-chapter option:checked')).toHaveText('Chapitre 2');
 });

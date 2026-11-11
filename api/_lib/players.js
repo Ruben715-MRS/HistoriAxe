@@ -40,7 +40,7 @@ async function upsertPlayer(deviceId, pseudo) {
 }
 
 async function findPlayerByDeviceId(deviceId) {
-    const { rows } = await query('select id, pseudo, country from players where device_id = $1', [deviceId]);
+    const { rows } = await query('select id, pseudo, country, level from players where device_id = $1', [deviceId]);
     return rows[0] || null;
 }
 
@@ -49,4 +49,9 @@ async function setPlayerCountry(deviceId, country) {
     await query('update players set country = $2 where device_id = $1', [deviceId, country]);
 }
 
-module.exports = { upsertPlayer, findPlayerByDeviceId, setPlayerCountry, sanitizePseudo, isValidDeviceId };
+// Niveau affiché (rond à côté du nom dans la ligue et les classements). Validé par l'appelant.
+async function setPlayerLevel(deviceId, level) {
+    await query('update players set level = $2 where device_id = $1', [deviceId, level]);
+}
+
+module.exports = { upsertPlayer, findPlayerByDeviceId, setPlayerCountry, setPlayerLevel, sanitizePseudo, isValidDeviceId };

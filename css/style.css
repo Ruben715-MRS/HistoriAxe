@@ -1413,7 +1413,7 @@ textarea.form-input {
 
 #league-list-container .leaderboard-row {
     display: grid;
-    grid-template-columns: 28px 1fr auto;
+    grid-template-columns: 28px 30px 1fr auto;
     align-items: center;
     gap: 8px;
     padding: 9px 4px;
@@ -1434,6 +1434,28 @@ textarea.form-input {
 #league-list-container .leaderboard-rank {
     font-weight: 700;
     text-align: center;
+}
+
+/* Niveau : rond bleu marine, chiffre seul (même couleur que .player-rank-level-badge). */
+#league-list-container .leaderboard-level {
+    justify-self: center;
+    box-sizing: border-box;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--primary-blue);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+:root[data-theme="dark"] #league-list-container .leaderboard-level {
+    background: #2475ab;
 }
 
 #league-list-container .leaderboard-pseudo {
@@ -4238,6 +4260,83 @@ textarea.form-input {
     box-shadow: var(--card-shadow);
     z-index: 100;
     transition: transform 0.2s, background 0.2s;
+}
+
+/* Barre fixe en haut de l'accueil (sticky, dans l'écran qui défile) : compte à gauche,
+   raccourcis à droite. Remplace les anciens boutons en position fixed, qui pouvaient
+   suivre le défilement de l'écran selon le moteur de rendu. */
+#screen-categories {
+    padding-top: 0;
+}
+
+.categories-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    align-self: stretch;
+    margin: 0 -20px;
+    padding: calc(var(--sat, 0px) + 20px) 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-sizing: border-box;
+    background: color-mix(in srgb, var(--bg-color) 92%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.categories-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.categories-topbar .league-btn,
+.categories-topbar .profile-btn,
+.categories-topbar .settings-btn {
+    position: static;
+    top: auto;
+    right: auto;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+/* Espace du bouton « Connexion » : même pastille bleu marine que « Niv. N » du profil. */
+.account-header-btn {
+    height: 42px;
+    max-width: 55%;
+    min-width: 0;
+    padding: 0 18px;
+    border: none;
+    border-radius: 9999px;
+    background: var(--primary-blue);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: var(--card-shadow);
+    cursor: pointer;
+    flex-shrink: 1;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.account-header-btn:hover {
+    transform: scale(1.04);
+}
+
+:root[data-theme="dark"] .account-header-btn {
+    background: #2475ab;
+}
+
+/* Le bloc de recherche garde son espace d'avant (64px sous le haut de l'écran), la barre le remplace en partie. */
+#screen-categories .search-bar-wrap {
+    margin-top: 22px;
 }
 
 .league-btn:hover {
@@ -16192,6 +16291,11 @@ body[data-view-profile="religieux"] .league-btn {
 /* Torah (écran de l'Atelier, js/app/torah.js) */
 .torah-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
 .torah-nav .tool-history-chip { min-width: 44px; min-height: 44px; font-size: 20px; }
+.tanakh-nav-bottom { margin: 18px 0 8px; }
+.tanakh-nav-bottom .tanakh-nav-label { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#screen-tool-tanakh .torah-nav { scroll-margin-top: 64px; }
+.tanakh-nav-flash { animation: tanakhNavFlash 1s ease-out; border-radius: 28px; }
+@keyframes tanakhNavFlash { 0% { box-shadow: 0 0 0 0 rgba(47, 111, 237, 0.55); } 60% { box-shadow: 0 0 0 10px rgba(47, 111, 237, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 111, 237, 0); } }
 .torah-chapter { width: auto; min-width: 150px; }
 .torah-text { margin: 16px 0 8px; font-family: 'HX Torah', 'Times New Roman', serif; direction: rtl; text-align: right; color: var(--text-dark); }
 .torah-line { margin: 0 0 4px; font-size: 22px; line-height: 2.1; }
@@ -16341,7 +16445,7 @@ body[data-view-profile="religieux"] .league-btn {
 .tanakh-comm.tanakh-comm-fr { font-family: system-ui, sans-serif; font-size: 15px; line-height: 1.6; text-align: start; }
 .tanakh-comm-tag { display: inline-block; padding: 0 6px; border-radius: 6px; font-size: 0.8em; font-weight: 700; color: #fff; background: var(--comm-color, var(--muted-text)); }
 .dict-toggle[hidden] { display: none; }
-.tanakh-aliyah-title { margin: 14px 0 6px; padding: 2px 10px; border-radius: 8px; background: var(--surface, #eef1f6); font: 700 13px system-ui, sans-serif; color: var(--text-dark); text-align: start; }
+.tanakh-aliyah-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 14px 0 6px; padding: 2px 10px; border-radius: 8px; background: var(--surface, #eef1f6); font: 700 13px system-ui, sans-serif; color: var(--text-dark); text-align: start; }
 .tanakh-aliyah-title [lang="he"] { font-family: var(--torah-font); font-size: 16px; }
 .tanakh-chapter-title { margin: 18px 0 8px; font: 700 15px system-ui, sans-serif; text-align: start; color: var(--muted-text); border-bottom: 1px solid var(--border-soft, #c9ced8); padding-bottom: 4px; }
 .tanakh-chapter-title:first-child { margin-top: 0; }

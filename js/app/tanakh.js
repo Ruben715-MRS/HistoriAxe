@@ -16,32 +16,34 @@
 // produit par scripts/build_onkelos.js, chargé à la première coche). L'hébreu s'affiche alors même en mode « Français » ; la répétition est masquée aux
 // lecteurs d'écran. « Sans voyelles » s'applique aussi à l'araméen.
 // Commentateurs : le panneau repliable « Commentateurs » liste les exégètes du registre TANAKH_COMMENTATORS, une case chacun ;
-// plusieurs peuvent être cochés ensemble, chacun sous le verset. Aujourd'hui, pour la Torah : Rachi, Rashbam, Ibn Ezra, Radak (Genèse seulement), Ramban, Daat Zekenim, Abarbanel, Sforno, Kli Yakar, Or HaChaim et Netziv, par ordre chronologique.
+// plusieurs peuvent être cochés ensemble, chacun sous le verset. Aujourd'hui : Rachi, Rashbam, Ibn Ezra, Radak (Genèse et Psaumes), Ramban, Daat Zekenim, Abarbanel, Sforno, Kli Yakar, Or HaChaim et Netziv (Torah), Malbim, et Rachi, Ibn Ezra, Radak, Malbim sur les Prophètes et les Écrits quand ils les couvrent ; par ordre chronologique.
 // Pour ajouter un exégète : une entrée du registre, ses fichiers data/tanakh/<préfixe><livre>.json (même format que Rachi :
 // chapters[chapitre][verset] = [commentaires] ; scripts/build_commentary.js) et la clé qui le déclare dans index.json (`rashi` pour Rachi).
 // Rachi : data/tanakh/rashi-<livre>.json, produit par scripts/build_rashi.js, chargé à la première coche. La traduction française
 // (data/tanakh/rashi-fr-<livre>.json, scripts/rashi_fr.js) n'est chargée que pour un livre terminé (`rashiFr` dans index.json) :
 // « Hébreu » montre Rachi en hébreu, « Français » sa traduction, « Hébreu et français » les deux ; sans traduction, Rachi reste
-// en hébreu. Le panneau disparaît pour un livre qu'aucun exégète ne couvre (Prophètes et Ketouvim, pour l'instant).
+// en hébreu. Le panneau disparaît pour un livre qu'aucun exégète ne couvre (Lamentations et Qohélet n'ont que Rachi et Ibn Ezra ; Isaïe : Rachi et Ibn Ezra ; Chroniques : Malbim seul).
 
 const TANAKH_TORAH_IDS = ['genesis', 'exode', 'levitique', 'nombres', 'deuteronome'];  // dans l'ordre des numéros de livre de parashot.json
 const TANAKH_GROUPS = [['torah', 'tools.tanakh_group_torah'], ['nevi', 'tools.tanakh_group_nevi'], ['ketouvim', 'tools.tanakh_group_ketouvim']];
 // Le registre des commentateurs, dans l'ordre chronologique d'affichage. `name` : nom français ; `he` : nom hébreu (étiquette) ;
-// `group` : les groupes de livres couverts ; `hasKey` : la clé d'index.json qui dit que son fichier existe pour le livre ;
+// `hasKey` : la clé d'index.json qui dit que son fichier existe pour le livre ;
 // `frKey` : celle qui dit que sa traduction est terminée (absente : pas de traduction) ; `file` / `frFile` : préfixes des fichiers ;
 // `source` : la clé i18n de sa mention de source ; `color` : la couleur de sa bordure.
 const TANAKH_COMMENTATORS = [
-    { id: 'rashi', name: 'Rachi', he: 'רש״י', group: ['torah'], hasKey: 'rashi', frKey: 'rashiFr', file: 'rashi-', frFile: 'rashi-fr-', source: 'tools.tanakh_rashi_source', color: '#7c8aa5' },
-    { id: 'rashbam', name: 'Rashbam', he: 'רשב״ם', group: ['torah'], hasKey: 'rashbam', file: 'rashbam-', source: 'tools.tanakh_rashbam_source', color: '#c0504d' },
-    { id: 'ibnezra', name: 'Ibn Ezra', he: 'אבן עזרא', group: ['torah'], hasKey: 'ibnezra', file: 'ibnezra-', source: 'tools.tanakh_ibnezra_source', color: '#2f8f83' },
-    { id: 'radak', name: 'Radak', he: 'רד״ק', group: ['torah'], hasKey: 'radak', file: 'radak-', source: 'tools.tanakh_radak_source', color: '#5b8c2a' },
-    { id: 'ramban', name: 'Ramban', he: 'רמב״ן', group: ['torah'], hasKey: 'ramban', file: 'ramban-', source: 'tools.tanakh_ramban_source', color: '#b5651d' },
-    { id: 'daatzekenim', name: 'Daat Zekenim', he: 'דעת זקנים', group: ['torah'], hasKey: 'daatzekenim', file: 'daatzekenim-', source: 'tools.tanakh_daatzekenim_source', color: '#a0522d' },
-    { id: 'abarbanel', name: 'Abarbanel', he: 'אברבנאל', group: ['torah'], hasKey: 'abarbanel', file: 'abarbanel-', source: 'tools.tanakh_abarbanel_source', color: '#3d6fb4' },
-    { id: 'sforno', name: 'Sforno', he: 'ספורנו', group: ['torah'], hasKey: 'sforno', file: 'sforno-', source: 'tools.tanakh_sforno_source', color: '#8e5aa8' },
-    { id: 'kliyakar', name: 'Kli Yakar', he: 'כלי יקר', group: ['torah'], hasKey: 'kliyakar', file: 'kliyakar-', source: 'tools.tanakh_kliyakar_source', color: '#d08a00' },
-    { id: 'orhachaim', name: 'Or HaChaim', he: 'אור החיים', group: ['torah'], hasKey: 'orhachaim', file: 'orhachaim-', source: 'tools.tanakh_orhachaim_source', color: '#c2527a' },
-    { id: 'netziv', name: 'Netziv', he: 'נצי״ב', group: ['torah'], hasKey: 'netziv', file: 'netziv-', source: 'tools.tanakh_netziv_source', color: '#4a5568' },
+    { id: 'rashi', name: 'Rachi', he: 'רש״י', hasKey: 'rashi', frKey: 'rashiFr', file: 'rashi-', frFile: 'rashi-fr-', source: 'tools.tanakh_rashi_source', sourceNach: 'tools.tanakh_rashi_nach_source', color: '#7c8aa5' },
+    { id: 'rashbam', name: 'Rashbam', he: 'רשב״ם', hasKey: 'rashbam', file: 'rashbam-', source: 'tools.tanakh_rashbam_source', color: '#c0504d' },
+    { id: 'ibnezra', name: 'Ibn Ezra', he: 'אבן עזרא', hasKey: 'ibnezra', file: 'ibnezra-', source: 'tools.tanakh_ibnezra_source', color: '#2f8f83' },
+    { id: 'radak', name: 'Radak', he: 'רד״ק', hasKey: 'radak', file: 'radak-', source: 'tools.tanakh_radak_source', color: '#5b8c2a' },
+    { id: 'ramban', name: 'Ramban', he: 'רמב״ן', hasKey: 'ramban', file: 'ramban-', source: 'tools.tanakh_ramban_source', color: '#b5651d' },
+    { id: 'baalhaturim', name: 'Baal HaTurim (abrégé)', he: 'בעל הטורים', hasKey: 'baalhaturim', file: 'baalhaturim-', source: 'tools.tanakh_baalhaturim_source', color: '#7a6a2f' },
+    { id: 'daatzekenim', name: 'Daat Zekenim', he: 'דעת זקנים', hasKey: 'daatzekenim', file: 'daatzekenim-', source: 'tools.tanakh_daatzekenim_source', color: '#a0522d' },
+    { id: 'abarbanel', name: 'Abarbanel', he: 'אברבנאל', hasKey: 'abarbanel', file: 'abarbanel-', source: 'tools.tanakh_abarbanel_source', color: '#3d6fb4' },
+    { id: 'sforno', name: 'Sforno', he: 'ספורנו', hasKey: 'sforno', file: 'sforno-', source: 'tools.tanakh_sforno_source', color: '#8e5aa8' },
+    { id: 'kliyakar', name: 'Kli Yakar', he: 'כלי יקר', hasKey: 'kliyakar', file: 'kliyakar-', source: 'tools.tanakh_kliyakar_source', color: '#d08a00' },
+    { id: 'orhachaim', name: 'Or HaChaim', he: 'אור החיים', hasKey: 'orhachaim', file: 'orhachaim-', source: 'tools.tanakh_orhachaim_source', color: '#c2527a' },
+    { id: 'malbim', name: 'Malbim', he: 'מלבי״ם', hasKey: 'malbim', file: 'malbim-', source: 'tools.tanakh_malbim_source', color: '#2a7d9c' },
+    { id: 'netziv', name: 'Netziv', he: 'נצי״ב', hasKey: 'netziv', file: 'netziv-', source: 'tools.tanakh_netziv_source', color: '#4a5568' },
 ];
 let tanakhIndex = null;   // data/tanakh/index.json
 const tanakhLoaded = {};  // id -> livre chargé
@@ -138,9 +140,9 @@ function tanakhRenderChneToggle() {
     toolEl('tool-tanakh-chne').checked = tanakhState.chne;
 }
 
-// Ce commentateur couvre-t-il le livre ? Le livre est dans l'un de ses groupes et l'index déclare son fichier.
+// Ce commentateur couvre-t-il le livre ? L'index déclare son fichier pour ce livre.
 function tanakhCommCovers(comm, entry) {
-    return !!entry && comm.group.includes(entry.group) && !!entry[comm.hasKey];
+    return !!entry && !!entry[comm.hasKey];
 }
 
 // Les commentateurs du registre qui couvrent le livre ouvert.
@@ -148,6 +150,12 @@ function tanakhCommAvailable() {
     const book = tanakhCurrent();
     const entry = book && tanakhIndex ? tanakhIndex.books.find(b => b.id === tanakhState.book) : null;
     return TANAKH_COMMENTATORS.filter(c => tanakhCommCovers(c, entry));
+}
+
+// Les exégètes dont un commentaire est à l'écran, donc dont la source se mentionne : les cochés, et ceux qu'une pastille dépliée a fait charger.
+function tanakhCommSources() {
+    const opened = Object.keys(tanakhState.open).length > 0;
+    return tanakhCommAvailable().filter(c => tanakhState.comm[c.id] || (opened && (tanakhCommLoaded[c.id] || {})[tanakhState.book]));
 }
 
 // Les commentateurs cochés qui couvrent le livre ouvert : ceux qu'on affiche.
@@ -243,13 +251,14 @@ function tanakhRender() {
     tanakhRenderMode();
     tanakhRenderChapters(book);
     tanakhRenderAliyah();
+    tanakhRenderBottomNav();
     tanakhRenderVowels();
     tanakhRenderShow();
     tanakhRenderCommPanel();
     tanakhRenderChneToggle();
     tanakhRenderText(book);
     const source = t('tools.tanakh_source', { edition: book.edition });
-    toolEl('tool-tanakh-source').textContent = [source].concat(tanakhChneOn() ? [t('tools.tanakh_onkelos_source')] : [], tanakhCommActive().map(c => t(c.source))).join(' ');
+    toolEl('tool-tanakh-source').textContent = [source].concat(tanakhChneOn() ? [t('tools.tanakh_onkelos_source')] : [], tanakhCommSources().map(c => t(c.sourceNach && book.group !== 'torah' ? c.sourceNach : c.source))).join(' ');
 }
 
 // Les 24 livres dans une liste déroulante, groupés par tradition (Torah, Nevi'im, Ketouvim). Un livre non généré est désactivé.
@@ -366,11 +375,14 @@ function tanakhAliyahTitle(n) {
     h.className = 'tanakh-aliyah-title';
     h.lang = 'fr';
     h.dir = 'ltr';
-    h.appendChild(document.createTextNode(n === 8 ? t('tools.tanakh_maftir_from') : t('tools.tanakh_aliyah_n', { n })));
+    // Le français à gauche, l'hébreu à droite : deux éléments séparés (flex), pour que le sens de lecture de l'un ne déplace pas l'autre.
+    const fr = document.createElement('span');
+    fr.textContent = n === 8 ? t('tools.tanakh_maftir_from') : t('tools.tanakh_aliyah_n', { n });
+    h.appendChild(fr);
     const he = document.createElement('span');
     he.lang = 'he';
     he.dir = 'rtl';
-    he.textContent = ' · ' + TANAKH_ALIYAH_HE[n - 1];
+    he.textContent = TANAKH_ALIYAH_HE[n - 1];
     h.appendChild(he);
     return h;
 }
@@ -692,6 +704,37 @@ function tanakhCommComment(comm, raw, lang) {
         }
     });
     return p;
+}
+
+// La rangée du bas : les mêmes boutons précédent / suivant que celle du haut (mêmes états), et au milieu le nom de l'endroit lu (chapitre, ou
+// paracha et aliyah), qui remonte au début du texte.
+function tanakhRenderBottomNav() {
+    toolEl('tool-tanakh-prev2').disabled = toolEl('tool-tanakh-prev').disabled;
+    toolEl('tool-tanakh-next2').disabled = toolEl('tool-tanakh-next').disabled;
+    const chosen = toolEl('tool-tanakh-chapter').selectedOptions[0];
+    let label = chosen ? chosen.textContent : '';
+    const n = tanakhMode() === 'parasha' ? tanakhState.aliyah : 0;
+    if (n) label += ' · ' + (n === 8 ? t('tools.tanakh_maftir') : t('tools.tanakh_aliyah_n', { n }));
+    toolEl('tool-tanakh-nav-label').textContent = '↑ ' + label;
+}
+
+// Remonte en douceur à la rangée du haut (le choix du chapitre ou de la paracha), qui s'illumine un instant. Sans animation si l'appareil la
+// réduit (prefers-reduced-motion).
+function tanakhScrollTop() {
+    const row = toolEl('tool-tanakh-prev').parentElement;
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    row.classList.remove('tanakh-nav-flash');
+    if (calm) return;   // pas de halo non plus : la coupure est faite ici, car tests/motion.test.js exige que le dernier bloc prefers-reduced-motion du CSS soit celui de la section MOUVEMENT
+    void row.offsetWidth;   // relance l'animation si on enchaîne
+    row.classList.add('tanakh-nav-flash');
+    row.addEventListener('animationend', () => row.classList.remove('tanakh-nav-flash'), { once: true });
+}
+
+// Précédent / suivant du bas : change de chapitre (ou de paracha, ou d'aliyah), puis remonte au début du texte.
+function tanakhGoBottom(delta) {
+    tanakhGoChapter(delta);
+    tanakhScrollTop();
 }
 
 function tanakhSelectChapter(value) {

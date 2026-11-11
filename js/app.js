@@ -73,6 +73,7 @@ window.onload = async () => {
 
     // Retour d'une connexion (Google, lien reçu par e-mail) : Auth s'occupe de la synchronisation.
     const authRedirect = typeof Auth !== 'undefined' && Auth.init();
+    if (typeof renderAccountHeaderBtn === 'function') renderAccountHeaderBtn();
     if (!authRedirect) syncOnAppStart();
     // Parties jouées hors ligne (historique des comptes) : on tente de les envoyer à chaque ouverture.
     flushGameHistory();

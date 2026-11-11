@@ -78,12 +78,19 @@
 
     <!-- ÉCRAN 2 : CATÉGORIES (Grandes sections) -->
     <div id="screen-categories" class="list-screen hidden">
-        <button class="league-btn" onclick="openLeagueModal()" aria-label="Ligue hebdomadaire"
-            data-i18n-attr="aria-label:categories.league_btn_aria">🥇</button>
-        <button class="profile-btn" onclick="openProfileModal()" aria-label="Profil et Trophées"
-            data-i18n-attr="aria-label:categories.profile_btn_aria">🏆</button>
-        <button class="settings-btn" onclick="openSettings()" aria-label="Réglages"
-            data-i18n-attr="aria-label:categories.settings_btn_aria">⚙</button>
+        <!-- Barre fixée en haut de l'écran (sticky) : compte à gauche, raccourcis à droite. -->
+        <div class="categories-topbar">
+            <button type="button" class="account-header-btn" id="account-header-btn" onclick="onAccountHeaderBtn()"
+                aria-label="Connexion" data-i18n-attr="aria-label:account.header_btn">Connexion</button>
+            <div class="categories-topbar-actions">
+                <button class="league-btn" onclick="openLeagueModal()" aria-label="Ligue hebdomadaire"
+                    data-i18n-attr="aria-label:categories.league_btn_aria">🥇</button>
+                <button class="profile-btn" onclick="openProfileModal()" aria-label="Profil et Trophées"
+                    data-i18n-attr="aria-label:categories.profile_btn_aria">🏆</button>
+                <button class="settings-btn" onclick="openSettings()" aria-label="Réglages"
+                    data-i18n-attr="aria-label:categories.settings_btn_aria">⚙</button>
+            </div>
+        </div>
         <div class="search-bar-wrap">
             <div class="search-bar">
                 <span class="search-bar-icon" aria-hidden="true">🔍</span>
@@ -2684,6 +2691,11 @@
             <p class="tool-msg" id="tool-tanakh-msg" role="status"></p>
         </div>
         <div class="tanakh-text" id="tool-tanakh-text"></div>
+        <div class="torah-nav tanakh-nav-bottom" id="tool-tanakh-nav-bottom">
+            <button type="button" class="tool-history-chip" id="tool-tanakh-prev2" onclick="tanakhGoBottom(-1)" aria-label="Chapitre précédent" data-i18n-attr="aria-label:tools.torah_prev">‹</button>
+            <button type="button" class="tool-history-chip tanakh-nav-label" id="tool-tanakh-nav-label" onclick="tanakhScrollTop()" aria-label="Remonter au début du texte" data-i18n-attr="aria-label:tools.tanakh_top"></button>
+            <button type="button" class="tool-history-chip" id="tool-tanakh-next2" onclick="tanakhGoBottom(1)" aria-label="Chapitre suivant" data-i18n-attr="aria-label:tools.torah_next">›</button>
+        </div>
         <p class="tool-small" id="tool-tanakh-source"></p>
     </div>
     <div id="screen-tool-gemara" class="list-screen hidden">
@@ -4152,7 +4164,7 @@
                 <button type="button" data-value="country" data-i18n="league.tab_country">Classement national</button>
                 <button type="button" data-value="world" data-i18n="league.tab_world">Classement mondial</button>
             </div>
-            <h2 style="font-size:20px; margin-bottom:5px; color:var(--text-dark);" data-i18n="league.title">🥇 Ta ligue
+            <h2 id="league-title" style="font-size:20px; margin-bottom:5px; color:var(--text-dark);" data-i18n="league.title">🥇 Ta ligue
                 de la semaine</h2>
             <div class="league-week-hint" id="league-week-hint">Ton total cette semaine : <strong
                     id="league-my-xp">0</strong> XP. Le classement se réinitialise chaque semaine.</div>
