@@ -17,7 +17,7 @@ test('l\'écran s\'ouvre depuis l\'Atelier, sans texte non traduit, avec toutes 
     expect(await visibleScreen(page)).toBe('screen-tool-physical');
     await page.waitForFunction(() => physMap && physMapReady, null, { timeout: 30_000 });
     expect(await page.locator('#screen-tool-physical').innerText()).not.toContain('tools.');
-    await expect(page.locator('#tool-physical-kinds .tool-history-chip')).toHaveCount(7);
+    await expect(page.locator('#tool-physical-kinds .tool-history-chip')).toHaveCount(10);
     expect(await page.locator('#tool-physical-select option').count()).toBeGreaterThan(150);
 });
 
@@ -108,4 +108,57 @@ test('depuis la Salle de jeux : l\'écran s\'ouvre directement sur le jeu, et «
     // Ouvert depuis l'Atelier ensuite, il revient en exploration.
     await page.evaluate(() => openTool('physical', 'screen-tools'));
     await expect(page.locator('#tool-physical-explore')).toBeVisible();
+});
+
+test('explorer : un sommet se touche (point) et sa fiche donne altitude et première ascension ; forêts et plateaux sont dans la liste', async ({ page }) => {
+    await ouvrir(page);
+    await page.locator('#tool-physical-map').scrollIntoViewIfNeeded();
+    await page.evaluate(() => physMap.jumpTo({ center: [86.9, 28.0], zoom: 5 }));
+    await page.waitForFunction(() => physMap.loaded());
+    const pt = await page.evaluate(() => { const p = physMap.project([86.925, 27.988]); const r = physMap.getContainer().getBoundingClientRect(); return { x: r.left + p.x + 3, y: r.top + p.y + 2 }; });
+    await page.mouse.click(pt.x, pt.y);
+    await expect(page.locator('#tool-physical-fiche')).toContainText('Everest');
+    await expect(page.locator('#tool-physical-fiche .phys-facts')).toContainText('8 849 m');
+    await expect(page.locator('#tool-physical-fiche .phys-facts')).toContainText('Hillary');
+    for (const id of ['forest-foret-amazonienne', 'plateau-plateau-tibetain', 'peak-mont-blanc']) {
+        expect(await page.locator(`#tool-physical-select option[value="${id}"]`).count()).toBe(1);
+    }
+});
+
+test('maîtrise : les manches la nourrissent, la liste et la fiche la montrent, et « Réviser mes éléments faibles » reprend d\'abord les ratés', async ({ page }) => {
+    await ouvrir(page);
+    await page.locator('#tool-physical-mode-play').click();
+    await expect(page.locator('#tool-physical-mastery')).toContainText('Ma maîtrise : 0 maîtrisés · 0 à revoir');
+    await expect(page.locator('#tool-physical-weak')).toBeVisible();
+    // Un fleuve raté, un autre réussi : le raté devient « à revoir ».
+    const ids = await page.evaluate(() => { physGame.rounds[0] = physData.byId.get('river-nil'); physGame.rounds[1] = physData.byId.get('river-danube'); physShowRound(); return [physRound().id]; });
+    await page.evaluate(() => physPlaceGuess(-60, -60));
+    await page.locator('#tool-physical-validate').click();
+    await expect(page.locator('#tool-physical-fiche .phys-mastery')).toContainText('À revoir');
+    await page.locator('#tool-physical-next').click();
+    await page.evaluate(() => { const c = physRound().c; physPlaceGuess(c[0], c[1]); });
+    await page.locator('#tool-physical-validate').click();
+    const items = await page.evaluate(() => JSON.parse(localStorage.getItem('historiaxe_physical_v1')).items);
+    expect(items['river-nil'].run).toBe('0');
+    expect(items['river-danube'].run).toBe('1');
+    // Le choix de réviser n'est plus offert en cours de partie.
+    await expect(page.locator('#tool-physical-weak')).toBeHidden();
+    // Retour à l'exploration : « ↻ » devant le Nil dans la liste.
+    await page.locator('#tool-physical-mode-explore').click();
+    await expect(page.locator('#tool-physical-select option[value="river-nil"]')).toHaveText('↻ Nil');
+    // Une révision : le Nil y est, et elle ne compte pas comme une partie.
+    await page.locator('#tool-physical-mode-play').click();
+    await page.locator('#tool-physical-weak').click();
+    await expect(page.locator('#tool-physical-progress')).toContainText('Révision');
+    expect(await page.evaluate(() => physGame.review && physGame.rounds.some(r => r.id === 'river-nil'))).toBe(true);
+    for (let i = 0; i < 10; i++) {
+        await page.evaluate(() => { const c = physRound().c; physPlaceGuess(c[0], c[1]); });
+        await page.locator('#tool-physical-validate').click();
+        await page.locator('#tool-physical-next').click();
+    }
+    await expect(page.locator('#tool-physical-fiche')).toContainText('Partie de révision');
+    const state = await page.evaluate(() => JSON.parse(localStorage.getItem('historiaxe_physical_v1')));
+    expect(state.games).toBe(0);
+    expect(state.best).toEqual({});
+    expect(await page.evaluate(() => gamificationLoad().xp)).toBeGreaterThanOrEqual(40);
 });

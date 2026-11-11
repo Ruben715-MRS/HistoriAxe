@@ -16393,3 +16393,16 @@ body[data-view-profile="religieux"] .league-btn {
     font-size: 14px;
     color: var(--text-dark);
 }
+
+.phys-mastery {
+    margin: 6px 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.phys-mastery.is-mastered { color: #15803d; }
+.phys-mastery.is-weak { color: #b45309; }
+.phys-mastery.is-learning { color: var(--text-dark); }
+
+:root[data-theme="dark"] .phys-mastery.is-mastered { color: #4ade80; }
+:root[data-theme="dark"] .phys-mastery.is-weak { color: #fbbf24; }

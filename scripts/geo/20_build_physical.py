@@ -261,14 +261,62 @@ MOUNTAINS = [  # classe Range/mtn (et un massif classé plateau)
     (['Massif Central'], 'Massif central', 2, 'massif'),
 ]
 
+PLATEAUS = [  # classe Plateau de ne_10m_geography_regions_polys (et les hauts plateaux d'Éthiopie, classés montagne)
+    (['PLATEAU OF TIBET'], 'plateau tibétain', 1, 'plateau'),
+    (['ALTIPLANO'], 'Altiplano', 1, 'plateau'),
+    (['DECCAN PLATEAU'], 'Deccan', 2, 'plateau'),
+    (['COLORADO PLATEAU'], 'plateau du Colorado', 2, 'plateau'),
+    (['CENTRAL SIBERIAN PLATEAU'], 'plateau de Sibérie centrale', 2, 'plateau'),
+    (['MONGOLIAN PLATEAU'], 'plateau mongol', 2, 'plateau'),
+    (['BRAZILIAN HIGHLANDS'], 'plateau brésilien', 2, 'plateau'),
+    (['ALTI-PLANICIE MEXICANA'], 'plateau mexicain', 3, 'plateau'),
+    (['Loess Plateau'], 'plateau de Lœss', 3, 'plateau'),
+    (['YUNGUI PLATEAU'], 'plateau du Yunnan-Guizhou', 3, 'plateau'),
+    (['ETHIOPIAN HIGHLANDS'], "hauts plateaux d'Éthiopie", 2, 'plateau'),
+]
+# Les sommets : (clé, nom, niveau, [lon, lat]). Un point : la carte ne donne aucun contour.
+PEAKS = [
+    ('Everest', 'Everest', 1, [86.925, 27.988]),
+    ('K2', 'K2', 1, [76.513, 35.882]),
+    ('Kangchenjunga', 'Kangchenjunga', 3, [88.148, 27.703]),
+    ('Mont Blanc', 'mont Blanc', 1, [6.865, 45.833]),
+    ('Matterhorn', 'Cervin', 2, [7.659, 45.976]),
+    ('Elbrus', 'Elbrouz', 2, [42.438, 43.355]),
+    ('Ararat', 'mont Ararat', 2, [44.298, 39.702]),
+    ('Olympus', 'mont Olympe', 2, [22.359, 40.086]),
+    ('Etna', 'Etna', 2, [14.993, 37.751]),
+    ('Vesuvius', 'Vésuve', 2, [14.429, 40.822]),
+    ('Fuji', 'mont Fuji', 1, [138.727, 35.361]),
+    ('Kilimanjaro', 'Kilimandjaro', 1, [37.356, -3.067]),
+    ('Mount Kenya', 'mont Kenya', 3, [37.308, -0.152]),
+    ('Piton de la Fournaise', 'piton de la Fournaise', 3, [55.708, -21.244]),
+    ('Aconcagua', 'Aconcagua', 1, [-70.011, -32.653]),
+    ('Chimborazo', 'Chimborazo', 2, [-78.818, -1.469]),
+    ('Denali', 'Denali (mont McKinley)', 1, [-151.007, 63.069]),
+    ('Pico de Orizaba', "pic d'Orizaba", 3, [-97.27, 19.03]),
+    ('Mauna Kea', 'Mauna Kea', 2, [-155.468, 19.821]),
+    ('Aoraki', 'Aoraki (mont Cook)', 2, [170.142, -43.595]),
+    ('Puncak Jaya', 'Puncak Jaya', 3, [137.183, -4.083]),
+    ('Kosciuszko', 'mont Kosciuszko', 3, [148.264, -36.456]),
+]
+# Les grandes forêts : des polygones grossiers dessinés à la main, [lon, lat] ; Natural Earth n'a pas de couverture forestière vectorielle.
+FORESTS = [
+    ('forêt amazonienne', 1, 'forêt tropicale humide', [[-78.0, 0.5], [-76.0, 2.5], [-72.0, 2.0], [-67.0, 3.5], [-64.0, 4.0], [-60.0, 5.0], [-57.0, 4.5], [-54.0, 3.8], [-51.5, 4.2], [-50.0, 1.5], [-48.5, -1.0], [-46.0, -2.5], [-44.0, -3.0], [-46.5, -5.5], [-49.0, -7.5], [-50.0, -9.5], [-54.0, -11.5], [-58.0, -12.5], [-61.0, -13.5], [-64.0, -12.5], [-66.5, -14.0], [-69.0, -13.0], [-73.0, -11.0], [-75.0, -8.5], [-77.0, -6.0], [-78.0, -3.5], [-78.5, -1.0]]),
+    ('forêt du bassin du Congo', 1, 'forêt tropicale humide', [[9.0, -0.5], [9.5, 2.5], [12.0, 4.5], [15.5, 4.8], [18.5, 4.2], [22.0, 4.5], [26.0, 4.0], [28.5, 3.0], [30.0, 1.5], [29.0, -1.5], [27.5, -4.0], [25.0, -5.5], [22.0, -5.5], [19.0, -5.0], [15.0, -4.5], [13.0, -5.0], [12.0, -4.0], [11.0, -3.0], [10.0, -1.5]]),
+    ('taïga eurasiatique', 1, 'forêt boréale (conifères)', [[10.0, 64.0], [20.0, 68.0], [30.0, 68.5], [40.0, 67.0], [50.0, 67.0], [60.0, 67.5], [70.0, 67.0], [80.0, 69.0], [90.0, 70.0], [100.0, 70.5], [110.0, 70.0], [125.0, 71.0], [140.0, 70.0], [150.0, 68.0], [160.0, 65.0], [160.0, 59.0], [150.0, 59.0], [140.0, 57.0], [135.0, 54.0], [132.0, 47.0], [128.0, 50.0], [120.0, 53.0], [110.0, 52.0], [100.0, 52.0], [90.0, 53.0], [80.0, 55.0], [70.0, 56.0], [60.0, 56.0], [50.0, 56.0], [40.0, 57.0], [32.0, 58.0], [26.0, 59.0], [20.0, 59.5], [16.0, 58.0], [12.0, 59.5], [8.0, 62.0]]),
+    ('forêt boréale d\'Amérique du Nord', 1, 'forêt boréale (conifères)', [[-160.0, 68.0], [-150.0, 68.0], [-135.0, 69.0], [-125.0, 68.0], [-115.0, 66.0], [-105.0, 62.0], [-100.0, 60.0], [-94.0, 58.5], [-88.0, 56.0], [-80.0, 55.0], [-76.0, 57.0], [-70.0, 58.0], [-64.0, 58.5], [-60.0, 55.0], [-56.0, 52.0], [-58.0, 50.0], [-65.0, 49.0], [-70.0, 47.0], [-75.0, 46.0], [-80.0, 47.0], [-88.0, 48.0], [-95.0, 50.0], [-102.0, 52.0], [-110.0, 54.0], [-118.0, 55.0], [-125.0, 55.0], [-130.0, 56.0], [-135.0, 58.0], [-140.0, 60.0], [-148.0, 61.0], [-155.0, 60.0], [-160.0, 62.0], [-165.0, 64.0]]),
+    ('forêt de Bornéo', 2, 'forêt tropicale humide', [[109.5, 1.5], [111.0, 2.5], [114.0, 3.5], [116.5, 4.5], [117.5, 2.0], [117.0, 0.0], [116.5, -1.5], [114.0, -3.0], [111.0, -2.5], [110.0, -1.0], [109.0, 0.5]]),
+]
+
 # Précision de la simplification (degrés) et de l'arrondi des coordonnées
-EPS = {'river': 0.012, 'canal': 0, 'sea': 0.04, 'lake': 0.01, 'desert': 0.06, 'mountain': 0.05, 'strait': 0.01}
-MIN_AREA = {'sea': 0.15, 'lake': 0.0, 'desert': 0.3, 'mountain': 0.25, 'strait': 0.0}
+EPS = {'river': 0.012, 'canal': 0, 'sea': 0.04, 'lake': 0.01, 'desert': 0.06, 'mountain': 0.05, 'strait': 0.01, 'plateau': 0.06}
+MIN_AREA = {'sea': 0.15, 'lake': 0.0, 'desert': 0.3, 'mountain': 0.25, 'strait': 0.0, 'plateau': 0.3}
 
 
 def slug(text):
     import re
     import unicodedata
+    text = text.replace('œ', 'oe').replace('Œ', 'oe')
     s = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
 
@@ -371,6 +419,8 @@ def build_line_geom(feats, eps):
 
 
 def all_points(geom):
+    if geom['type'] == 'Point':
+        return [geom['coordinates']]
     if geom['type'] == 'LineString':
         return geom['coordinates']
     if geom['type'] == 'MultiLineString':
@@ -382,6 +432,9 @@ def all_points(geom):
 
 def bbox(geom):
     pts = all_points(geom)
+    if geom['type'] == 'Point':
+        x, y = pts[0]
+        return [round(x - 0.6, 2), round(y - 0.6, 2), round(x + 0.6, 2), round(y + 0.6, 2)]
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     return [round(min(xs), 2), round(min(ys), 2), round(max(xs), 2), round(max(ys), 2)]
 
@@ -410,6 +463,8 @@ def dist_to_ring(ring, x, y):
 
 def anchor(geom):
     """Un point DANS la forme : le milieu d'une ligne, ou le point d'un polygone le plus loin de ses bords."""
+    if geom['type'] == 'Point':
+        return list(geom['coordinates'])
     if geom['type'] in ('LineString', 'MultiLineString'):
         lines = [geom['coordinates']] if geom['type'] == 'LineString' else geom['coordinates']
         longest = max(lines, key=len)
@@ -498,12 +553,17 @@ def build_items(ne_dir):
         feats = [f for n in names for f in lakes.get(n, [])]
         add(None, 'lake', names, fr, tier, sub, build_polygon_geom(feats, EPS['lake'], 0), flags=row[4:])
     regions = by_name(load(ne_dir, 'ne_10m_geography_regions_polys'), 'NAME')
-    for table, kind in ((DESERTS, 'desert'), (MOUNTAINS, 'mountain')):
+    for table, kind in ((DESERTS, 'desert'), (MOUNTAINS, 'mountain'), (PLATEAUS, 'plateau')):
         for row in table:
             names, fr, tier, sub = row[:4]
             feats = [f for n in names for f in regions.get(n, [])]
             add(None, kind, names, fr, tier, sub, build_polygon_geom(feats, EPS[kind], MIN_AREA[kind]), flags=row[4:])
 
+    # Les sommets (un point) et les forêts (un polygone grossier) : à la main.
+    for key, fr, tier, lonlat in PEAKS:
+        add(None, 'peak', [key], fr, tier, 'sommet', {'type': 'Point', 'coordinates': lonlat})
+    for fr, tier, sub, ring in FORESTS:
+        add(None, 'forest', [fr], fr, tier, sub, {'type': 'Polygon', 'coordinates': [ring + [ring[0]]]}, hand=True)
     for key, fr, tier, center, radius in HAND_STRAITS:
         add(None, 'strait', [key], fr, tier, 'bras de mer' if key in ('Yucatan Channel', 'Drake Passage') else 'détroit', disc(center, radius), hand=True)
     for key, fr, tier, pts in CANALS:

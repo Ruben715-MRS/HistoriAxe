@@ -28,7 +28,10 @@
         { id: 'river', plural: 'Fleuves', singular: 'fleuve', icon: '🏞️', color: '#1d4ed8', scale: 250, tol: 30 },
         { id: 'lake', plural: 'Lacs', singular: 'lac', icon: '💧', color: '#0891b2', scale: 200, tol: 0 },
         { id: 'desert', plural: 'Déserts', singular: 'désert', icon: '🏜️', color: '#c2410c', scale: 350, tol: 0 },
-        { id: 'mountain', plural: 'Montagnes', singular: 'montagne', icon: '⛰️', color: '#7e22ce', scale: 280, tol: 0 }
+        { id: 'mountain', plural: 'Montagnes', singular: 'montagne', icon: '⛰️', color: '#7e22ce', scale: 280, tol: 0 },
+        { id: 'plateau', plural: 'Plateaux', singular: 'plateau', icon: '🏔️', color: '#a16207', scale: 350, tol: 0 },
+        { id: 'peak', plural: 'Sommets', singular: 'sommet', icon: '🗻', color: '#be123c', scale: 200, tol: 30 },
+        { id: 'forest', plural: 'Forêts', singular: 'forêt', icon: '🌲', color: '#15803d', scale: 400, tol: 0 }
     ];
     var OCEAN_SCALE_KM = 1500;     // un océan est si vaste que 450 km n'y suffisent pas
     var ROUNDS = 10;
@@ -55,6 +58,12 @@
     function polygonsOf(geometry) {
         if (geometry.type === 'Polygon') return [geometry.coordinates];
         if (geometry.type === 'MultiPolygon') return geometry.coordinates;
+        return [];
+    }
+
+    function pointsOf(geometry) {
+        if (geometry.type === 'Point') return [geometry.coordinates];
+        if (geometry.type === 'MultiPoint') return geometry.coordinates;
         return [];
     }
 
@@ -97,6 +106,8 @@
             rings.forEach(function (ring) { nearestOnPath(ring, lon, lat, best); });
         });
         linesOf(geometry).forEach(function (line) { nearestOnPath(line, lon, lat, best); });
+        // Un sommet : un point ; on le traite comme un segment de longueur nulle.
+        pointsOf(geometry).forEach(function (p) { nearestOnPath([p, p], lon, lat, best); });
         return best;
     }
 
@@ -135,7 +146,16 @@
     }
 
     // `count` éléments distincts, tirés avec le poids de leur niveau. `rng` : () => [0, 1[ (injectable, pour les tests).
-    function draw(items, count, rng) {
+    function draw(items, count, rng, shuffleOnly) {
+        if (shuffleOnly) {
+            // Les éléments sont déjà choisis (révision) : on les mélange seulement, pour que l'ordre ne trahisse pas leur niveau.
+            var all = items.slice(0, count);
+            for (var k = all.length - 1; k > 0; k--) {
+                var j = Math.floor(rng() * (k + 1));
+                var tmp = all[k]; all[k] = all[j]; all[j] = tmp;
+            }
+            return all;
+        }
         var rest = items.slice(), out = [];
         while (out.length < count && rest.length) {
             var total = rest.reduce(function (s, it) { return s + (TIER_WEIGHT[it.t] || 1); }, 0);
@@ -155,14 +175,15 @@
     }
 
     // Les éléments dont la forme contient le repère, du plus petit au plus grand : sert à choisir, au toucher, parmi des surfaces qui se
-    // recouvrent (le Sahara contient le désert de Libye). Les lignes (fleuves, canaux) passent devant : elles sont plus difficiles à toucher.
+    // recouvrent (le Sahara contient le désert de Libye). Les lignes et les points (fleuves, canaux, sommets) passent devant : elles sont plus difficiles à toucher.
     function boxArea(item) {
         return (item.b[2] - item.b[0]) * (item.b[3] - item.b[1]);
     }
 
     function hitOrder(items) {
         return items.slice().sort(function (a, b) {
-            var la = a.g.type.indexOf('Line') === 0 ? 0 : 1, lb = b.g.type.indexOf('Line') === 0 ? 0 : 1;
+            var thin = function (g) { return g.type.indexOf('Line') === 0 || g.type.indexOf('Point') === 0 ? 0 : 1; };
+            var la = thin(a.g), lb = thin(b.g);
             return la - lb || boxArea(a) - boxArea(b);
         });
     }
@@ -176,7 +197,10 @@
         canal: [['len', 'Longueur'], ['year', 'Ouverture'], ['link', 'Relie'], ['cty', 'Pays']],
         lake: [['area', 'Superficie'], ['depth', 'Profondeur maximale'], ['cty', 'Pays riverains']],
         desert: [['type', 'Type'], ['area', 'Superficie'], ['cty', 'Pays']],
-        mountain: [['top', 'Point culminant'], ['len', 'Longueur'], ['cty', 'Pays']]
+        mountain: [['top', 'Point culminant'], ['len', 'Longueur'], ['cty', 'Pays']],
+        plateau: [['alt', 'Altitude moyenne'], ['area', 'Superficie'], ['cty', 'Pays']],
+        peak: [['ele', 'Altitude'], ['rng', 'Massif'], ['cty', 'Pays'], ['first', 'Première ascension']],
+        forest: [['type', 'Type'], ['area', 'Superficie'], ['cty', 'Pays']]
     };
 
     // Les lignes { label, value } d'une fiche, dans l'ordre du genre, sans les champs absents. `fact` : l'entrée de physical-facts.json (ou rien).
@@ -197,7 +221,7 @@
     }
 
     function emptyState() {
-        return { v: 1, best: {}, history: [], games: 0, exact: 0 };
+        return { v: 1, best: {}, history: [], games: 0, exact: 0, items: {} };
     }
 
     function normalizeState(raw) {
@@ -211,6 +235,15 @@
         }
         if (Array.isArray(raw.history)) {
             out.history = raw.history.filter(function (g) { return g && typeof g.at === 'number' && typeof g.score === 'number'; }).slice(0, HISTORY_MAX);
+        }
+        // La maîtrise : par élément, le nombre de manches (n), de bien placées (ok), l'instant de la dernière et les RUN_MAX dernières (« 1 » bien placé).
+        if (raw.items && typeof raw.items === 'object') {
+            Object.keys(raw.items).forEach(function (id) {
+                var e = raw.items[id];
+                if (e && e.n > 0 && typeof e.run === 'string' && /^[01]+$/.test(e.run)) {
+                    out.items[id] = { n: Math.floor(e.n), ok: Math.max(0, Math.min(Math.floor(e.n), Math.floor(e.ok) || 0)), last: typeof e.last === 'number' ? e.last : 0, run: e.run.slice(-RUN_MAX) };
+                }
+            });
         }
         out.games = raw.games > 0 ? Math.floor(raw.games) : 0;
         out.exact = raw.exact > 0 ? Math.floor(raw.exact) : 0;
@@ -230,9 +263,57 @@
         return { state: next, isRecord: isRecord, previous: previous };
     }
 
-    // L'XP d'une partie : un cinquième des points, comme le Quiz des pays (200 au plus pour dix manches).
-    function xpFor(score) {
-        return Math.min(300, Math.max(0, Math.round(score / 5)));
+    // L'XP d'une partie : un cinquième des points, comme le Quiz des pays (200 au plus pour dix manches) ; moitié moins pour une révision.
+    function xpFor(score, opts) {
+        var base = Math.min(300, Math.max(0, Math.round(score / 5)));
+        return opts && opts.review ? Math.round(base / 2) : base;
+    }
+
+    // --- Maîtrise par élément (même règle que les pays du Quiz des pays) ------------------------------------
+    // Une manche est « réussie » à partir de CLOSE_POINTS : dans l'élément, sur son tracé, ou tout près. Un élément est :
+    // « new » (jamais vu), « weak » (à revoir : la dernière manche ratée, ou moins de la moitié de réussite sur les dernières),
+    // « mastered » (au moins 3 manches, 80 % de réussite et la dernière réussie) ou « learning » (en cours).
+    var RUN_MAX = 5;
+
+    function trackRound(state, id, ok, now) {
+        var next = normalizeState(state);
+        var c = next.items[id] || { n: 0, ok: 0, last: 0, run: '' };
+        next.items[id] = { n: c.n + 1, ok: c.ok + (ok ? 1 : 0), last: typeof now === 'number' ? now : Date.now(), run: (c.run + (ok ? '1' : '0')).slice(-RUN_MAX) };
+        return next;
+    }
+
+    function masteryOf(entry) {
+        if (!entry || !entry.run) return 'new';
+        var right = entry.run.split('').filter(function (r) { return r === '1'; }).length;
+        var share = right / entry.run.length;
+        var lastOk = entry.run.charAt(entry.run.length - 1) === '1';
+        if (!lastOk || share < 0.5) return 'weak';
+        if (entry.run.length >= 3 && share >= 0.8) return 'mastered';
+        return 'learning';
+    }
+
+    // Le nombre d'éléments de `items` par niveau de maîtrise.
+    function masteryCounts(state, items) {
+        var s = normalizeState(state);
+        var out = { mastered: 0, learning: 0, weak: 0, new: 0, total: items.length };
+        items.forEach(function (it) { out[masteryOf(s.items[it.id])]++; });
+        return out;
+    }
+
+    // Les `count` éléments à réviser en premier : à revoir (les plus ratés, puis les plus anciens), en cours (les plus anciens), nouveaux (les plus
+    // connus d'abord), puis maîtrisés (les plus anciens) pour compléter. `rng` départage les nouveaux de même niveau. Renvoie des éléments de `items`.
+    function weakTargets(state, items, count, rng) {
+        var s = normalizeState(state);
+        var order = { weak: 0, learning: 1, new: 2, mastered: 3 };
+        var rand = rng || Math.random;
+        var ranked = items.map(function (it) {
+            var e = s.items[it.id];
+            return { it: it, level: order[masteryOf(e)], share: e ? e.ok / e.n : 0, last: e ? e.last : 0, tie: rand() };
+        });
+        ranked.sort(function (a, b) {
+            return a.level - b.level || (a.level === 0 ? a.share - b.share : 0) || (a.level === 2 ? a.it.t - b.it.t : 0) || a.last - b.last || a.tie - b.tie;
+        });
+        return ranked.slice(0, count).map(function (r) { return r.it; });
     }
 
     // Les trophées qu'une partie fait gagner. `info` : { score, total, key, games } (games : parties jouées, celle-ci comprise).
@@ -241,6 +322,7 @@
         if (info.games >= 10) out.push('relief_explorateur');
         if (info.total >= ROUNDS && info.score >= 900) out.push('relief_precis');
         if (info.total >= ROUNDS && info.key === 'all' && info.score >= 700) out.push('relief_complet');
+        if (info.mastered >= 50) out.push('relief_maitre');
         return out;
     }
 
@@ -249,6 +331,7 @@
         kindById: kindById, contains: contains, distanceTo: distanceTo, scaleKm: scaleKm, toleranceKm: toleranceKm, judge: judge,
         formatKm: formatKm, pool: pool, draw: draw, capitalize: capitalize, hitOrder: hitOrder, boxArea: boxArea,
         FACT_FIELDS: FACT_FIELDS, factRows: factRows,
+        RUN_MAX: RUN_MAX, trackRound: trackRound, masteryOf: masteryOf, masteryCounts: masteryCounts, weakTargets: weakTargets, pointsOf: pointsOf,
         HISTORY_MAX: HISTORY_MAX, configKey: configKey, emptyState: emptyState, normalizeState: normalizeState, recordGame: recordGame, xpFor: xpFor, badgesEarned: badgesEarned
     };
 }));

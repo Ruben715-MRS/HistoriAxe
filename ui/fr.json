@@ -460,6 +460,10 @@
         "name": "Œil de géographe",
         "desc": "Totaliser au moins 900 points sur une partie de dix manches de « Relief : où est… ? »."
       },
+      "relief_maitre": {
+        "name": "Maître du relief",
+        "desc": "Maîtriser 50 éléments de « Relief : où est… ? » (fleuves, mers, montagnes…)."
+      },
       "relief_complet": {
         "name": "Du Nil à l'Himalaya",
         "desc": "Totaliser au moins 700 points sur une partie de « Relief : où est… ? » portant sur toutes les catégories."
@@ -3056,6 +3060,13 @@
     "physical_credit": "Relief et tracés : Natural Earth (domaine public), simplifiés. Les fiches sont rédigées à la main, en valeurs arrondies. Les canaux et quelques détroits sont dessinés à la main, donc approximatifs. Les frontières viennent de la carte des pays.",
     "physical_game_title": "Relief : où est… ?",
     "physical_game_desc": "Fleuves, mers, détroits, canaux, lacs, déserts et montagnes : on vous donne un nom, vous le placez sur le relief.",
+    "physical_mastery": "Ma maîtrise : {mastered} maîtrisés · {weak} à revoir · {learning} en cours · {new} jamais vus (sur {total})",
+    "physical_weak": "Réviser mes éléments faibles",
+    "physical_round_review": "Révision · manche {n}/{total} · {score} points",
+    "physical_review_note": "Partie de révision : pas de record, et moitié moins d'XP. Votre maîtrise est à jour.",
+    "physical_status_mastered": "✓ Maîtrisé",
+    "physical_status_weak": "↻ À revoir (réussi {ok} fois sur {n})",
+    "physical_status_learning": "En cours : réussi {ok} fois sur {n}",
     "physical_remember": "À retenir :",
     "physical_hand": "Tracé à la main : approximatif.",
     "physical_doubt": "Définition discutable : certaines nomenclatures parlent de mer, d'autres de lac.",

@@ -2824,11 +2824,13 @@
                 <select id="tool-physical-select" class="tool-input" onchange="toolPhysicalPick(this.value)"></select>
             </div>
             <div class="phys-play hidden" id="tool-physical-play">
+                <p class="phys-progress" id="tool-physical-mastery"></p>
                 <p class="phys-progress" id="tool-physical-progress"></p>
                 <p class="phys-prompt" id="tool-physical-prompt" aria-live="polite"></p>
                 <div class="phys-actions">
                     <button type="button" class="btn" id="tool-physical-validate" onclick="toolPhysicalValidate()" disabled data-i18n="tools.physical_validate">Valider</button>
                     <button type="button" class="btn hidden" id="tool-physical-next" onclick="toolPhysicalNext()" data-i18n="tools.physical_next">Suivant</button>
+                    <button type="button" class="btn hidden" id="tool-physical-weak" onclick="toolPhysicalStart(true)" data-i18n="tools.physical_weak">Réviser mes éléments faibles</button>
                     <button type="button" class="btn hidden" id="tool-physical-again" onclick="toolPhysicalStart()" data-i18n="tools.physical_again">Rejouer</button>
                 </div>
             </div>
