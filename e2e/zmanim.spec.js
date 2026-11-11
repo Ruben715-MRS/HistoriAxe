@@ -165,6 +165,9 @@ test('bouton « A / א » : les noms passent en hébreu et la mise en page s\'in
     await ouvrirZmanim(page, MARSEILLE);
     await page.waitForTimeout(900);
     await expect(page.locator('#zm-lang-fr')).toHaveAttribute('aria-pressed', 'true');
+    const haut = await page.evaluate(() => { const b = document.querySelector('#screen-tool-zmanim .back-btn').getBoundingClientRect(), l = document.querySelector('.zm-lang-corner').getBoundingClientRect(); return { dy: Math.abs(b.top - l.top), droite: window.innerWidth - l.right }; });
+    expect(haut.dy).toBeLessThanOrEqual(2);
+    expect(haut.droite).toBeLessThanOrEqual(20);
     const ligne = page.locator('.zm-row', { hasText: 'Hanetz haHama' });
     await page.locator('#zm-lang-he').click();
     await expect(page.locator('#zm-lang-he')).toHaveAttribute('aria-pressed', 'true');
@@ -181,4 +184,14 @@ test('bouton « A / א » : les noms passent en hébreu et la mise en page s\'in
     await page.locator('#zm-lang-fr').click();
     const fr = await page.locator('.zm-row', { hasText: 'Hanetz haHama' }).evaluate((row) => ({ nom: row.querySelector('.zm-row-label').getBoundingClientRect().left, heure: row.querySelector('.zm-time-value').getBoundingClientRect().left }));
     expect(fr.nom).toBeLessThan(fr.heure);
+});
+
+test('le bouton « A / א » défile avec la page : visible à l\'ouverture, hors de l\'écran après défilement, alors que « Retour » reste', async ({ page }) => {
+    await ouvrirZmanim(page, MARSEILLE);
+    await page.waitForTimeout(900);
+    await expect(page.locator('#zm-lang-he')).toBeInViewport();
+    await page.evaluate(() => { document.querySelector('#screen-tool-zmanim').scrollTop = 600; window.scrollTo(0, 600); });
+    await page.waitForTimeout(300);
+    await expect(page.locator('#zm-lang-he')).not.toBeInViewport();
+    await expect(page.locator('#screen-tool-zmanim .back-btn')).toBeInViewport();
 });

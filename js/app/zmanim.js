@@ -129,12 +129,12 @@ function zmLoadParasha() {
 }
 
 function zmRender(keepScroll) {
+    zmSyncLang();
     const body = toolEl('tool-zmanim-body');
     if (!body) return;
     const scroller = body.closest('.list-screen') || document.scrollingElement;
     const top = keepScroll && scroller ? scroller.scrollTop : 0;
     toolClear(body);
-    zmLangToggle(body);
     zmPlaceBar(body);
     if (zmEditing) zmPlaceEditor(body);
     if (zmPlace && zmDate) {
@@ -153,21 +153,12 @@ function zmSetLang(he) {
     zmRender(true);
 }
 
-// Le bouton « A / א », comme dans Poids et mesures : noms en français ou en hébreu.
-function zmLangToggle(body) {
-    const group = zmEl('div', 'gen-lang zm-lang');
-    group.setAttribute('role', 'group');
-    group.setAttribute('aria-label', t('tools.zm_he_toggle_aria'));
-    [['fr', 'A', false], ['he', 'א', true]].forEach(([lang, text, he]) => {
-        const b = zmEl('button', 'gen-lang-btn', text);
-        b.type = 'button';
-        b.id = 'zm-lang-' + lang;
-        b.lang = lang;
-        b.setAttribute('aria-pressed', zmHe === he ? 'true' : 'false');
-        b.onclick = () => zmSetLang(he);
-        group.appendChild(b);
+// Le bouton « A / א » est dans l'en-tête de l'écran (index.html), au niveau du bouton « Retour », et défile avec la page : il n'est visible qu'à l'ouverture.
+function zmSyncLang() {
+    [['fr', false], ['he', true]].forEach(([lang, he]) => {
+        const b = toolEl('zm-lang-' + lang);
+        if (b) b.setAttribute('aria-pressed', zmHe === he ? 'true' : 'false');
     });
-    body.appendChild(group);
 }
 
 // --- Le lieu --------------------------------------------------------------------------------------------------------------------------

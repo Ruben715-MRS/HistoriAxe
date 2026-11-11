@@ -2868,6 +2868,10 @@
 
     <div id="screen-tool-zmanim" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('zmanim')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <div class="gen-lang zm-lang-corner" role="group" aria-label="Noms des horaires en transcription ou en hébreu" data-i18n-attr="aria-label:tools.zm_he_toggle_aria">
+            <button type="button" class="gen-lang-btn" id="zm-lang-fr" aria-pressed="true" lang="fr" onclick="zmSetLang(false)">A</button>
+            <button type="button" class="gen-lang-btn" id="zm-lang-he" aria-pressed="false" lang="he" onclick="zmSetLang(true)">א</button>
+        </div>
         <h2 class="header-title" data-i18n="tools.zm_title">Zmanim : horaires du jour</h2>
         <p class="modes-header-subtitle" data-i18n="tools.zm_intro"></p>
         <div class="tool-panel zm-panel">

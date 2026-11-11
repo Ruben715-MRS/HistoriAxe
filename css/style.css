@@ -17071,7 +17071,10 @@ body[data-view-profile="religieux"] .league-btn {
 }
 
 /* Zmanim en hébreu (bouton « A / א ») : la mise en page s'inverse (dir="rtl") : le nom du moment à droite, l'heure à gauche. */
-.zm-lang { align-self: flex-start; }
+/* Le bouton « A / א » : en haut à droite, à la hauteur du bouton « Retour » (fixe), mais posé dans la page : il défile avec elle et disparaît. */
+#screen-tool-zmanim { position: relative; }
+.zm-lang-corner { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 20px); right: 16px; z-index: 5; height: 42px; }
+.zm-lang-corner .gen-lang-btn { height: 42px; min-width: 40px; }
 .zm-group.is-he .zm-row-label strong { font-size: 18px; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; }
 .zm-group.is-he .zm-group-title { letter-spacing: 0; font-size: 15px; }
 .zm-group.is-he .zm-time small { font-size: 12px; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; }
@@ -17079,3 +17082,4 @@ body[data-view-profile="religieux"] .league-btn {
 .zm-hero.is-he .zm-next-in { margin-left: 0; margin-right: auto; }
 .zm-shabbat[dir="rtl"] .zm-shabbat-cell, .zm-study[dir="rtl"] .zm-study-card { text-align: right; }
 .zm-study-he-big { font-size: 20px; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; color: var(--text-dark); }
+#screen-tool-zmanim .header-title { padding: 0 92px; box-sizing: border-box; width: 100%; }
