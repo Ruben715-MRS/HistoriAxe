@@ -957,6 +957,14 @@
                     <small class="arcade-best" id="arcade-best-hangman"></small>
                 </span>
             </button>
+            <button type="button" class="arcade-card" onclick="openDictionaryGame('screen-arcade')">
+                <span class="arcade-card-icon" aria-hidden="true">📖</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="dictgame.title"></strong>
+                    <small data-i18n="dictgame.desc"></small>
+                    <small class="arcade-best" id="arcade-best-dictgame"></small>
+                </span>
+            </button>
             </div>
         </section>
         </div>
@@ -1515,6 +1523,39 @@
             <h3 data-i18n="arcade.over">Partie terminée</h3>
             <p id="trgame-over-text"></p>
             <button type="button" class="btn" onclick="trgameStart()" data-i18n="arcade.replay">Rejouer</button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN : MOTS PROCHES, jeu sur le dictionnaire d'histoire et de géographie (js/app/dictionnaire-game.js, js/dictionnaireGameCore.js) -->
+    <div id="screen-dictgame" class="list-screen hidden">
+        <button class="back-btn" onclick="dictgameBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="dictgame.title">Mots proches</h2>
+        <p class="modes-header-subtitle" id="dictgame-status" role="status"></p>
+        <div id="dictgame-setup" class="lexgame-setup">
+            <div class="lexgame-levels" id="dictgame-modes" role="group" aria-label="Sorte de questions" data-i18n-attr="aria-label:dictgame.modes_aria"></div>
+            <p class="tool-small" id="dictgame-mode-desc"></p>
+            <select id="dictgame-domain" class="tool-input" aria-label="Domaine joué" data-i18n-attr="aria-label:dictgame.domain_aria" onchange="dictgameSetDomaine(this.value)"></select>
+            <p class="tool-msg" id="dictgame-loading" role="status"></p>
+            <button type="button" class="btn" id="dictgame-start" onclick="dictgameStart()" data-i18n="arcade.play" disabled>Jouer</button>
+            <p class="tool-small arcade-best" id="dictgame-best"></p>
+            <p class="tool-small" data-i18n="dictgame.how"></p>
+        </div>
+        <div id="dictgame-play" class="hidden">
+            <p class="cause-question" id="dictgame-question"></p>
+            <p class="dictgame-prompt" id="dictgame-prompt"></p>
+            <div class="cause-cards" id="dictgame-options"></div>
+            <div class="wheel-feedback hidden" id="dictgame-feedback" role="status">
+                <strong id="dictgame-feedback-title"></strong>
+                <div id="dictgame-feedback-body"></div>
+                <div class="lexgame-actions">
+                    <button type="button" class="btn" id="dictgame-next" onclick="dictgameContinue()"></button>
+                </div>
+            </div>
+        </div>
+        <div class="arcade-over hidden" id="dictgame-over">
+            <h3 data-i18n="arcade.over">Partie terminée</h3>
+            <p id="dictgame-over-text"></p>
+            <button type="button" class="btn" onclick="dictgameSetup()" data-i18n="arcade.replay">Rejouer</button>
         </div>
     </div>
 
@@ -2329,6 +2370,7 @@
             <select id="dict-domain" class="tool-input" aria-label="Domaine" onchange="dictionaryRender()"></select>
             <label class="dict-toggle"><input type="checkbox" id="dict-concours" onchange="dictionaryToggleConcours(this.checked)"> Mode concours</label>
         </div>
+        <button type="button" class="btn lex-train-btn" onclick="openDictionaryGame('screen-tool-dictionary')"><span data-i18n="dictgame.train">S'entraîner : Mots proches</span></button>
         <nav class="dict-letters" id="dict-letters" aria-label="Aller à une lettre"></nav>
         <p class="tool-msg" id="dict-status" role="status"></p>
         <div class="dict-list" id="dict-list"></div>
@@ -4908,6 +4950,7 @@
     <script src="js/periodSystems.js"></script>
     <script src="js/toolsCore.js"></script>
     <script src="js/dictionnaireCore.js"></script>
+    <script src="js/dictionnaireGameCore.js"></script>
     <script src="js/citationsCore.js"></script>
     <script src="js/countriesCore.js"></script>
     <script src="js/geoQuizCore.js"></script>
@@ -4918,6 +4961,7 @@
     <script src="js/siddurCore.js"></script>
     <script src="js/app/tools.js"></script>
     <script src="js/app/dictionnaire.js"></script>
+    <script src="js/app/dictionnaire-game.js"></script>
     <script src="js/app/citations.js"></script>
     <script src="js/app/countries.js"></script>
     <script src="js/cityGameCore.js"></script>
