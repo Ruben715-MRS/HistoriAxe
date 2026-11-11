@@ -746,7 +746,8 @@
     "country_title": "My country",
     "country_hint": "Your country sets the national ranking.",
     "country_saved": "Country saved.",
-    "country_error": "Could not save, please try again."
+    "country_error": "Could not save, please try again.",
+    "friends_btn": "Friends"
   },
   "public_profile": {
     "xp_week": "{xp} XP this week",
@@ -759,6 +760,12 @@
     "request_error": "Request not possible for now.",
     "sign_in_to_add": "Sign in with an account to add friends.",
     "no_tags": "No qualifiers yet."
+  },
+  "friends_hub": {
+    "title": "Friends",
+    "tab_friends": "My friends",
+    "tab_requests": "My friend requests",
+    "requests_none": "No pending requests."
   },
   "league": {
     "title": "🥇 Your weekly league",

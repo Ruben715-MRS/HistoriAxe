@@ -4239,6 +4239,7 @@
             <div id="player-profile-tags"></div>
             <div class="player-profile-actions">
                 <button type="button" class="btn" id="player-profile-save" onclick="savePlayerTags()" data-i18n="player_profile.save">Enregistrer</button>
+                <button type="button" class="btn btn-secondary" onclick="openFriendsHub()" data-i18n="player_profile.friends_btn">Amis</button>
                 <button type="button" class="btn btn-secondary" onclick="closePlayerProfileModal(); openSettings()" data-i18n="player_profile.settings">Compte et réglages</button>
             </div>
             <p class="settings-hint" id="player-profile-status" role="status" aria-live="polite"></p>
@@ -4262,6 +4263,21 @@
             <div class="league-week-hint" id="league-week-hint">Ton total cette semaine : <strong
                     id="league-my-xp">0</strong> XP. Le classement se réinitialise chaque semaine.</div>
             <div id="league-list-container" class="fx-cascade"></div>
+        </div>
+    </div>
+
+    <!-- AMIS : mes amis et mes demandes d'amis (voir js/playerProfile.js ; mêmes actions que l'écran Amis) -->
+    <div id="modal-friends" class="modal-overlay hidden" onclick="if(event.target===this)closeFriendsHub()">
+        <div class="modal-content player-profile-card">
+            <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
+                data-i18n-attr="aria-label:nav.close" onclick="closeFriendsHub()">×</span>
+            <h2 class="friends-hub-title" data-i18n="friends_hub.title">Amis</h2>
+            <div class="segmented friends-hub-tabs" id="friends-hub-tabs" role="tablist">
+                <button type="button" data-value="friends" onclick="setFriendsHubTab('friends')" data-i18n="friends_hub.tab_friends">Mes amis</button>
+                <button type="button" data-value="requests" onclick="setFriendsHubTab('requests')" data-i18n="friends_hub.tab_requests">Mes demandes d'amis</button>
+            </div>
+            <div id="friends-hub-list" class="friends-hub-list"></div>
+            <p class="settings-hint" id="friends-hub-status" role="status" aria-live="polite"></p>
         </div>
     </div>
 

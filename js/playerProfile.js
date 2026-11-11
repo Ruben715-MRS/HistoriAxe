@@ -162,6 +162,147 @@ function playerProfileJoinTeam() {
     if (typeof openTeam === 'function') openTeam('screen-categories');
 }
 
+// --- Amis : deux onglets (mes amis, mes demandes d'amis). Mêmes appels API que l'écran Amis (js/app/friends.js). ---
+
+let friendsHubTab = 'friends';
+let friendsHubData = null;
+
+function openFriendsHub() {
+    const modal = document.getElementById('modal-friends');
+    if (!modal) return;
+    friendsHubTab = 'friends';
+    friendsHubData = null;
+    document.getElementById('friends-hub-status').textContent = '';
+    renderFriendsHub();
+    modal.classList.remove('hidden');
+    loadFriendsHub();
+}
+
+function closeFriendsHub() {
+    const modal = document.getElementById('modal-friends');
+    if (modal) modal.classList.add('hidden');
+}
+
+function setFriendsHubTab(tab) {
+    friendsHubTab = tab;
+    renderFriendsHub();
+}
+
+function loadFriendsHub() {
+    if (typeof HistoriAxeAPI === 'undefined' || !HistoriAxeAPI.isConfigured()) {
+        document.getElementById('friends-hub-status').textContent = t('friends.err_generic');
+        return;
+    }
+    HistoriAxeAPI.friends('list', { deviceId: getOrCreateDeviceId() }).then(function (res) {
+        if (!res.ok) {
+            document.getElementById('friends-hub-status').textContent = t('friends.err_generic');
+            return;
+        }
+        friendsHubData = res.data;
+        renderFriendsHub();
+    });
+}
+
+// Une action (accepter, refuser, retirer...) puis rechargement. Les erreurs du serveur (ex. limite d'amis) sont affichées telles quelles.
+function friendsHubAct(action, payload) {
+    HistoriAxeAPI.friends(action, Object.assign({ deviceId: getOrCreateDeviceId() }, payload)).then(function (res) {
+        document.getElementById('friends-hub-status').textContent = res.ok ? '' : ((res.status === 409 && res.error) || t('friends.err_generic'));
+        loadFriendsHub();
+        if (typeof friendsRefresh === 'function') friendsRefresh();
+    });
+}
+
+function friendsHubRow(p, buttons) {
+    const li = document.createElement('li');
+    li.className = 'friends-person';
+    const name = document.createElement('b');
+    name.className = 'friends-person-name';
+    name.textContent = p.name;
+    li.appendChild(name);
+    if (p.level) {
+        const level = document.createElement('span');
+        level.className = 'team-member-level';
+        level.textContent = t('friends.level_short', { n: p.level });
+        li.appendChild(level);
+    }
+    const actions = document.createElement('span');
+    actions.className = 'friends-person-actions';
+    buttons.forEach(function (b) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'friends-btn' + (b.primary ? ' is-primary' : '');
+        btn.textContent = t(b.key);
+        btn.onclick = b.onClick;
+        actions.appendChild(btn);
+    });
+    li.appendChild(actions);
+    return li;
+}
+
+function renderFriendsHub() {
+    const d = friendsHubData || { friends: [], incoming: [], outgoing: [] };
+    const tabs = document.querySelectorAll('#friends-hub-tabs button');
+    tabs.forEach(function (btn) {
+        const on = btn.dataset.value === friendsHubTab;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelector('#friends-hub-tabs button[data-value="friends"]').textContent = t('friends_hub.tab_friends') + ' (' + d.friends.length + ')';
+    document.querySelector('#friends-hub-tabs button[data-value="requests"]').textContent = t('friends_hub.tab_requests') + ' (' + (d.incoming.length + d.outgoing.length) + ')';
+
+    const host = document.getElementById('friends-hub-list');
+    host.innerHTML = '';
+    const list = function (rows, build) {
+        const ul = document.createElement('ul');
+        ul.className = 'friends-list';
+        rows.forEach(function (r) { ul.appendChild(build(r)); });
+        host.appendChild(ul);
+    };
+    const empty = function (key) {
+        const p = document.createElement('p');
+        p.className = 'settings-hint';
+        p.textContent = t(key);
+        host.appendChild(p);
+    };
+
+    if (friendsHubTab === 'friends') {
+        if (!d.friends.length) return empty('friends.friends_none');
+        list(d.friends, function (p) {
+            return friendsHubRow(p, [
+                { key: 'friends.remove', onClick: function () { friendsConfirm('friends.confirm_remove', p, function () { friendsHubAct('remove', { id: p.id }); }); } },
+                { key: 'friends.block', onClick: function () { friendsConfirm('friends.confirm_block', p, function () { friendsHubAct('block', { id: p.id }); }); } }
+            ]);
+        });
+        return;
+    }
+
+    if (!d.incoming.length && !d.outgoing.length) return empty('friends_hub.requests_none');
+    if (d.incoming.length) {
+        const h = document.createElement('h3');
+        h.className = 'player-profile-section';
+        h.textContent = t('friends.incoming_title', { n: d.incoming.length });
+        host.appendChild(h);
+        list(d.incoming, function (p) {
+            return friendsHubRow(p, [
+                { key: 'friends.accept', primary: true, onClick: function () { friendsHubAct('respond', { id: p.id, accept: true }); } },
+                { key: 'friends.decline', onClick: function () { friendsHubAct('respond', { id: p.id, accept: false }); } },
+                { key: 'friends.block', onClick: function () { friendsConfirm('friends.confirm_block', p, function () { friendsHubAct('respond', { id: p.id, block: true }); }); } }
+            ]);
+        });
+    }
+    if (d.outgoing.length) {
+        const h = document.createElement('h3');
+        h.className = 'player-profile-section';
+        h.textContent = t('friends.outgoing_title', { n: d.outgoing.length });
+        host.appendChild(h);
+        list(d.outgoing, function (p) {
+            return friendsHubRow(p, [
+                { key: 'friends.cancel', onClick: function () { friendsHubAct('cancel', { id: p.id }); } }
+            ]);
+        });
+    }
+}
+
 // --- Pays : même champ que le classement national de la ligue (voir js/league.js) ----------------------------
 
 function renderPlayerCountry(current) {

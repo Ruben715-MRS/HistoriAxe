@@ -776,7 +776,8 @@
     "country_title": "Mon pays",
     "country_hint": "Ton pays détermine le classement national.",
     "country_saved": "Pays enregistré.",
-    "country_error": "Enregistrement impossible, réessaie."
+    "country_error": "Enregistrement impossible, réessaie.",
+    "friends_btn": "Amis"
   },
   "public_profile": {
     "xp_week": "{xp} XP cette semaine",
@@ -789,6 +790,12 @@
     "request_error": "Demande impossible pour le moment.",
     "sign_in_to_add": "Connecte-toi avec un compte pour ajouter des amis.",
     "no_tags": "Aucun qualificatif pour le moment."
+  },
+  "friends_hub": {
+    "title": "Amis",
+    "tab_friends": "Mes amis",
+    "tab_requests": "Mes demandes d'amis",
+    "requests_none": "Aucune demande en attente."
   },
   "league": {
     "title": "🥇 Ta ligue de la semaine",
