@@ -2538,7 +2538,8 @@ textarea.form-input {
 }
 
 .modal-report-hint {
-    margin-left: 8px;
+    display: block;
+    margin-bottom: 8px;
 }
 
 .modal-report-hint a,
