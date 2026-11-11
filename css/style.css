@@ -4752,6 +4752,7 @@ textarea.form-input {
 /* Le bloc de recherche garde son espace d'avant (64px sous le haut de l'écran), la barre le remplace en partie. */
 #screen-categories .search-bar-wrap {
     margin-top: 22px;
+    margin-bottom: 16px;
 }
 
 .league-btn:hover {
@@ -9114,6 +9115,26 @@ input:not([type="range"]), label, select, summary, textarea {
 
 /* Deux rangées de quatre boutons ronds en tête de l'écran des catégories. Sur les écrans les plus étroits
    (≤ 400 px), les pastilles rétrécissent un peu. */
+/* L'accueil : les boutons ronds (ou le bandeau « Aujourd'hui ») suivent la carte de niveau de près — 16 px sur téléphone, 32 px sur
+   grand écran —, sans le grand vide d'avant (marge du conteneur + marge de la grille, 56 à 72 px). */
+#categories-container {
+    margin-top: 0;
+}
+
+.home-quick-grid {
+    margin-top: 0;
+}
+
+.home-quick-grid > :first-child {
+    margin-top: 0;
+}
+
+@media (min-width: 768px) {
+    .home-quick-grid {
+        margin-top: 16px;
+    }
+}
+
 .quick-actions-row {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
