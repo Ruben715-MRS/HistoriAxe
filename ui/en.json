@@ -523,6 +523,7 @@
     "notif_type_duel": "Duel reminder",
     "notif_type_milestone": "Streak milestone within reach tomorrow",
     "notif_type_comeback": "Come back after a few days away",
+    "notif_type_onthisday": "On this day in history (12:30 pm)",
     "notif_types_hint": "Untick the reminders you don't want to receive."
   },
   "anecdote": {
@@ -828,6 +829,8 @@
     "comeback3_body": "It's been three days. A five-minute game is enough to pick up where you left off.",
     "comeback7_title": "📜 A week without you",
     "comeback7_body": "Come back whenever you like: your progress and your reviews are still here.",
+    "onthisday_title": "📜 {date} in history",
+    "onthisday_body": "Discover the great events that happened on this day.",
     "ask_body": "Keep your daily streak going, get notified when a friend challenges you to a duel, and receive your review reminders at the right time. You can change this at any time in Settings.",
     "ask_ok": "Turn on"
   },

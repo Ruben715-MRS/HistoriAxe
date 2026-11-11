@@ -107,6 +107,10 @@ const DEFAULT_SETTINGS = {
     notifDuel: true,
     notifMilestone: true,
     notifComeback: true,
+    // « Ce jour-là dans l'histoire » : sur option, décoché tant que le joueur n'a pas accepté (invitation à sa première visite
+    // de l'écran, voir js/app/onthisday.js). onThisDayAsked : l'invitation a été posée, on ne la redemande plus.
+    notifOnThisDay: false,
+    onThisDayAsked: false,
     lang: 'fr',
     // Longueur d'une manche : combien d'événements une partie retient du
     // thème. 0 = le thème entier.

@@ -498,6 +498,7 @@
     "notif_type_duel": "Duell-Erinnerung",
     "notif_type_milestone": "Serien-Meilenstein morgen erreichbar",
     "notif_type_comeback": "Rückkehr nach einigen Tagen Pause",
+    "notif_type_onthisday": "An diesem Tag in der Geschichte (12:30 Uhr)",
     "notif_types_hint": "Entferne den Haken bei Erinnerungen, die du nicht erhalten möchtest."
   },
   "anecdote": {
@@ -705,6 +706,8 @@
     "comeback3_body": "Es sind drei Tage vergangen. Eine Partie von fünf Minuten genügt, um wieder einzusteigen.",
     "comeback7_title": "📜 Eine Woche ohne dich",
     "comeback7_body": "Komm zurück, wann du möchtest: Dein Fortschritt und deine Wiederholungen sind noch da.",
+    "onthisday_title": "📜 Der {date} in der Geschichte",
+    "onthisday_body": "Entdecke die großen Ereignisse dieses Tages.",
     "ask_body": "Behalte deine Tagesserie, werde benachrichtigt, wenn dich ein Freund zu einem Duell herausfordert, und erhalte deine Wiederholungs-Erinnerungen zur richtigen Zeit. Du kannst das jederzeit in den Einstellungen ändern.",
     "ask_ok": "Aktivieren"
   },
