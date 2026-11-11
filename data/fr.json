@@ -3,7 +3,7 @@
   "lang": "fr",
   "name": "Français (Intégral)",
   "totalThemes": 858,
-  "totalEvents": 26080,
+  "totalEvents": 26081,
   "categories": [
     {
       "nom": "Culture générale",
@@ -229499,6 +229499,14 @@
                           "titre": "Napoléon empereur",
                           "description": "Après avoir fait adopter le Code civil, qui unifie et modernise durablement le droit français, Napoléon Bonaparte se fait sacrer empereur des Français à Notre-Dame de Paris, en présence du pape. Il conserve certains acquis fondamentaux de 1789, comme l'égalité juridique des citoyens, tout en installant un régime autoritaire et héréditaire qui rompt avec l'idéal républicain initial. Son règne relance également une intense expansion militaire, qui va bouleverser durablement la carte politique de l'Europe.",
                           "wikipedia": "https://fr.wikipedia.org/wiki/Sacre_de_Napol%C3%A9on_Ier"
+                        },
+                        {
+                          "id": "p1_16",
+                          "axe": "L'Empire napoléonien et l'ordre européen restauré",
+                          "date": 1812,
+                          "titre": "Campagne de Russie",
+                          "description": "Pour contraindre le tsar Alexandre Ier, qui ne respecte plus le Blocus continental contre l'Angleterre, Napoléon franchit le Niémen en juin 1812 à la tête de la Grande Armée, forte d'environ 600 000 hommes venus de toute l'Europe. Il entre à Moscou en septembre mais, faute d'une victoire décisive et d'une capitulation du tsar, doit ordonner la retraite : le froid, la faim, les maladies et le passage meurtrier de la Bérézina anéantissent presque entièrement l'armée. Ce désastre ruine le prestige de l'Empereur et encourage les puissances européennes à former contre lui une nouvelle coalition, qui conduira à sa chute.",
+                          "wikipedia": "https://fr.wikipedia.org/wiki/Campagne_de_Russie"
                         },
                         {
                           "id": "p1_5",
