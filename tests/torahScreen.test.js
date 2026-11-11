@@ -241,3 +241,30 @@ test('Chné Mikra : le Targoum Onkelos est aligné verset par verset sur le text
     assert.ok(html.includes('id="tool-tanakh-chne"') && html.includes('id="tool-tanakh-chne-label" hidden'));
     for (const k of ['tanakh_chne', 'tanakh_chne_help', 'tanakh_onkelos_error', 'tanakh_onkelos_source']) assert.ok(k in ui, k);
 });
+
+test('choix par paracha : chaque paracha commence à un verset qui existe, dans l\'ordre, et couvre un livre sans trou', () => {
+    const data = JSON.parse(fs.readFileSync(path.join(root, 'data/torah/parashot.json'), 'utf8'));
+    const ids = ['genesis', 'exode', 'levitique', 'nombres', 'deuteronome'];
+    assert.equal(data.parashot.length, 54);
+    ids.forEach((id, k) => {
+        const book = JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', id + '.json'), 'utf8'));
+        const list = data.parashot.filter((p) => p.book === k + 1);
+        assert.ok(list.length >= 10, id);
+        assert.deepEqual([list[0].c, list[0].v], [1, 1], id + ' : la première paracha commence au verset 1:1');
+        let prev = 0;
+        let total = 0;
+        list.forEach((p, i) => {
+            assert.ok(p.c >= 1 && p.c <= book.chapters.length && p.v >= 1 && p.v <= book.chapters[p.c - 1].length, `${id} ${p.fr} : verset ${p.c}:${p.v} introuvable`);
+            const pos = book.chapters.slice(0, p.c - 1).reduce((n, c) => n + c.length, 0) + p.v;   // rang du verset de départ dans le livre
+            assert.ok(pos > prev, `${id} ${p.fr} : parachiot dans le désordre`);
+            if (i) total += pos - prev;   // les versets de la paracha précédente
+            prev = pos;
+        });
+        total += book.chapters.reduce((n, c) => n + c.length, 0) - prev + 1;   // la dernière va jusqu'à la fin du livre
+        assert.equal(total, book.chapters.reduce((n, c) => n + c.length, 0), id + ' : les parachiot couvrent tout le livre');
+    });
+    const src = read('js/app/tanakh.js');
+    assert.match(src, /tanakhSegments/);
+    assert.ok(html.includes('id="tool-tanakh-mode"'));
+    for (const k of ['tanakh_mode_label', 'tanakh_mode_chapter', 'tanakh_mode_parasha', 'tanakh_parasha_label']) assert.ok(k in ui, k);
+});

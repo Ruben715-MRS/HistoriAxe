@@ -129,3 +129,25 @@ test('Chné Mikra : chaque verset deux fois puis son Targoum en araméen, seulem
     await expect(page.locator('#tool-tanakh-chne-label')).toBeHidden();
     await expect(page.locator('.tanakh-targum')).toHaveCount(0);
 });
+
+test('choix par paracha : la paracha s\'affiche d\'un trait sur plusieurs chapitres, avec un titre par chapitre', async ({ page }) => {
+    const modes = page.locator('#tool-tanakh-mode button');
+    await expect(modes).toHaveText(['Par chapitre', 'Par paracha']);
+    await modes.nth(1).click();
+    await expect(page.locator('#tool-tanakh-chapter option:checked')).toHaveText(/Béréchit/);
+    await expect(page.locator('.tanakh-block')).toHaveCount(146);   // Genèse 1:1 à 6:8
+    await expect(page.locator('.tanakh-chapter-title')).toHaveText(['Chapitre 1', 'Chapitre 2', 'Chapitre 3', 'Chapitre 4', 'Chapitre 5', 'Chapitre 6']);
+    await page.locator('#tool-tanakh-next').click();
+    await expect(page.locator('#tool-tanakh-chapter option:checked')).toHaveText(/Noa'h/);
+    await expect(page.locator('.tanakh-block')).toHaveCount(153);   // Genèse 6:9 à 11:32
+    await expect(page.locator('.tanakh-chapter-title').first()).toHaveText('Chapitre 6');
+    // Revenir au chapitre : on garde la place (Noa'h commence au chapitre 6).
+    await modes.nth(0).click();
+    await expect(page.locator('#tool-tanakh-chapter option:checked')).toHaveText('Chapitre 6');
+    await expect(page.locator('.tanakh-chapter-title')).toHaveCount(0);
+    // Les Prophètes n'ont pas ce choix.
+    await modes.nth(1).click();
+    await page.locator('#tool-tanakh-book').selectOption('isaie');
+    await expect(page.locator('#tool-tanakh-mode')).toBeHidden();
+    await expect(page.locator('#tool-tanakh-chapter option').first()).toHaveText('Chapitre 1');
+});
