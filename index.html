@@ -3937,6 +3937,15 @@
             <div class="modal-desc" id="modal-desc">Description explicative.</div>
             <a href="#" target="_blank" class="modal-link" id="modal-wiki" data-i18n="modal.wiki_link">Voir sur
                 Wikipédia</a>
+            <!-- « Signaler une erreur » : discret, sous le lien Wikipédia ; rempli par renderModalReport (js/app/modal.js). -->
+            <div class="modal-report-row" id="modal-report-row">
+                <a href="#" class="modal-report-link" id="modal-report" data-i18n="modal.report_link">⚑ Signaler une erreur</a>
+                <span class="modal-report-hint hidden" id="modal-report-hint">
+                    <span data-i18n="modal.report_nothing">Rien ne s'est ouvert ?</span>
+                    <a href="#" target="_blank" rel="noopener" id="modal-report-gmail">Gmail</a> ·
+                    <button type="button" id="modal-report-copy" data-i18n="modal.report_copy">Copier l'adresse</button>
+                </span>
+            </div>
             <!-- « Vu aussi dans… » : le même fait raconté par d'autres thèmes (voir js/linkedEvents.js),
                  posé par renderModalLinkedEvents. -->
             <div id="modal-linked-row" class="modal-linked-row hidden">
@@ -4685,6 +4694,7 @@
 
     <!-- MODULES JAVASCRIPT MODULAIRES HISTORIAXE -->
     <script src="js/escape.js"></script>
+    <script src="js/reportError.js"></script>
     <script src="js/streakCore.js"></script>
     <script src="js/srs.js"></script>
     <script src="js/storage.js"></script>
