@@ -17075,3 +17075,16 @@ body[data-view-profile="religieux"] .league-btn {
 .food-check { display: flex; align-items: baseline; gap: 6px; }
 .food-verdict { margin: 8px 0; }
 .food-verdict.is-ok { border-left: 4px solid #16a34a; }
+
+/* --- Tanakh : haftara et paracha par date --- */
+.tanakh-cycle { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--glass-border, #cbd5e1); border-radius: 12px; background: var(--glass-bg, #fff); }
+.tanakh-cycle.is-haftara { border-color: #4f46e5; }
+.tanakh-cycle-title { display: block; margin-bottom: 2px; }
+.tanakh-cycle-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.tanakh-haftara-chips { margin: 4px 0; }
+.tanakh-week { margin-top: 6px; }
+.tanakh-week summary { cursor: pointer; font-weight: 600; }
+.tanakh-week-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+.tanakh-week-result { margin: 6px 0; }
+.tanakh-week-parasha { margin: 2px 0; font-weight: 600; }
+.tanakh-week-why { font-style: italic; }
