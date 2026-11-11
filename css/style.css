@@ -15587,6 +15587,9 @@ body[data-view-profile="religieux"] .league-btn {
 .mkn-weave { stroke: var(--mkn-gold); stroke-width: 1px; stroke-opacity: .75; fill: none; }
 .mkn-step { stroke-width: 1px; }
 .mkn-sheet-inline { margin-top: 10px; }
+.mkn-tsits-view { margin: 8px 0; padding-left: 10px; border-left: 3px solid var(--border-soft); }
+.mkn-tsits-view.is-current { border-left-color: var(--mkn-gold); }
+.mkn-tsits-view .tool-small { margin: 2px 0 0; }
 /* Korbanot : le rituel, où et comment (js/app/korbanot-ritual.js) */
 .kor-ritual-group { margin-bottom: 10px; }
 .kor-ritual-card { margin-top: 8px; }

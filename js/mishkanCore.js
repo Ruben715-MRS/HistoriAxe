@@ -241,7 +241,16 @@
     var ZOOM_GARMENTS = ['hoshen', 'tsits', 'meil', 'efod', 'ketonet'];
     // La plaque d'or (Exode 28:36) : le texte écrit « קדש ליהוה » (sans vav : « Consacré à l'Éternel ») ; le Rambam la décrit en deux lignes, le Nom en haut et
     // « קדש ל » en dessous (Klei HaMikdash 9:1) ; les Sages la veulent large de deux doigts et posée sur le front, d'une oreille à l'autre (Chabbat 63b).
-    var TSITS = { torah: 'קדש ליהוה', lines: ['יהוה', 'קדש ל'], fingers: 2 };
+    var TSITS = { torah: 'קדש ליהוה', lines: ['יהוה', 'קדש ל'], fingers: 2,
+        // Les deux dispositions du Talmud (Soucca 5a ; Chabbat 63b) : sur deux lignes, le Nom en haut (les Sages, le Rambam), ou sur une seule ligne
+        // (le témoignage de Rabbi Éliézer fils de Rabbi Yossi, qui l'a vu à Rome).
+        views: ['two', 'one'], oneLine: ['קדש ליהוה'],
+        texts: {
+            intro: "L'ordre et la disposition des mots « קדש ליהוה » (Kodesh La-Hashem, « Consacré à l'Éternel ») font l'objet d'une discussion célèbre du Talmud (Soucca 5a ; voir aussi Chabbat 63b). Les mots se lisent toujours dans le même sens, « Kodesh » puis « La-Hashem » : c'est leur disposition graphique sur la lame d'or qui varie, selon deux traditions.",
+            two: { title: "Sur deux lignes (l'avis des Sages, retenu par le Rambam)", text: "L'inscription était gravée en relief sur deux lignes : en haut le Nom divin (יהוה), en bas les mots « קדש ל ». Le Talmud explique qu'il ne convenait pas que le mot Kodesh (« saint ») soit placé au-dessus du Nom : le Nom devait être tout en haut, comme un roi sur son trône. Selon certains commentateurs (le Raavad, Rabbi Yossef Bekhor Shor), pour que la lecture reste naturelle, « קדש ל » était à droite sur la ligne du bas et le Nom décalé vers la gauche sur la ligne du haut." },
+            one: { title: 'Sur une seule ligne (le témoignage de Rome)', text: "Dans le même passage, Rabbi Éliézer fils de Rabbi Yossi rapporte un témoignage direct : à Rome, où étaient conservés des objets saints emportés après la destruction du Second Temple, il a vu le véritable tsits, sur lequel « קדש ליהוה » était gravé sur une seule ligne, de droite à gauche." },
+            halakha: "Synthèse : l'idéal, selon le Rambam, est de le faire sur deux lignes, avec le Nom en haut ; en pratique, les deux dispositions sont valables, et il arrivait qu'on le grave sur une seule ligne à l'époque du Temple."
+        } };
     // Les deux pierres de choham des épaulettes de l'éphod : six noms sur chacune, dans l'ordre de naissance (Exode 28:9-12 ; Rachi ; Sotah 36a).
     var EFOD_STONES = [
         ['ראובן', 'שמעון', 'לוי', 'יהודה', 'דן', 'נפתלי'],

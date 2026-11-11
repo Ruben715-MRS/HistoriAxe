@@ -245,3 +245,18 @@ test('les lieux du plus large au plus saint : onze, avec un nom hébreu, un nom 
     assert.equal(M.HOLINESS[10].id, 'holies');
     assert.equal(new Set(M.HOLINESS.map((h) => h.id)).size, 11);
 });
+
+test('le tsits : deux dispositions (deux lignes, le Nom en haut ; une ligne), la discussion de Soucca 5a et la synthèse', () => {
+    assert.deepEqual(M.TSITS.views, ['two', 'one']);
+    assert.deepEqual(M.TSITS.oneLine, [M.TSITS.torah]);
+    assert.equal(M.TSITS.lines[0], 'יהוה');           // le Nom en haut
+    assert.equal(M.TSITS.lines[1], 'קדש ל');
+    const T = M.TSITS.texts;
+    ['intro', 'halakha'].forEach((k) => assert.ok(T[k].length > 80, k));
+    ['two', 'one'].forEach((k) => { assert.ok(T[k].title && T[k].text.length > 80, k); });
+    assert.match(T.intro, /Soucca 5a/);
+    assert.match(T.two.text, /Raavad/);
+    assert.match(T.two.text, /Bekhor Shor/);
+    assert.match(T.one.text, /Rome/);
+    assert.match(T.halakha, /valables/);
+});

@@ -2204,6 +2204,13 @@ test('Michkan et Mikdash : plan (cour et Tabernacle, fiches, mètres), ustensile
     await expect(page.locator('#tool-mkn-body .mkn-stone')).toHaveCount(0);
     await expect(page.locator('#tool-mkn-sheet')).toContainText('Consacré à l\'Éternel');
     await expect(page.locator('#tool-mkn-zoom .mkn-engraving')).toHaveCount(2);
+    await expect(page.locator('#tool-mkn-zoom')).toContainText('Soucca 5a');
+    await expect(page.locator('#tool-mkn-zoom')).toContainText('Raavad');
+    await page.locator('#tool-mkn-tsits-one').click();
+    await expect(page.locator('#tool-mkn-zoom .mkn-engraving')).toHaveCount(1);
+    await expect(page.locator('#tool-mkn-zoom')).toContainText('Rome');
+    await page.locator('#tool-mkn-tsits-two').click();
+    await expect(page.locator('#tool-mkn-zoom .mkn-engraving')).toHaveCount(2);
     await expect(page.locator('#tool-mkn-zoom')).toContainText('קדש ליהוה');
     await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'robe' }).click();
     await expect(page.locator('#tool-mkn-zoom')).toContainText('clochette');

@@ -9,6 +9,7 @@ let mknTab = 'plan';
 let mknView = 'court';
 let mknOpinion = 'nae';
 let mknSelected = null;
+let mknTsitsView = 'two';   // la disposition de l'inscription du tsits : 'two' (deux lignes) ou 'one' (une ligne)
 let mknHoliness = null;    // le lieu choisi dans l'échelle des degrés de sainteté (onglet Mikdash)
 let mknWho = 'high';       // le groupe de vêtements affiché : 'all' (prêtre), 'high' (grand prêtre), 'kippur' (lin blanc)
 const MKN_TABS = [
@@ -675,16 +676,44 @@ const MKN_ZOOMS = {
     // La plaque d'or : l'inscription en deux lignes, le ruban de bleu, la largeur de deux doigts.
     tsits() {
         const M = MishkanCore;
+        const wrap = mknEl('div', 'mkn-tsits');
+        // Le choix de la disposition : deux lignes (le Nom en haut) ou une seule ligne.
+        const views = mknEl('div', 'tool-history-chips');
+        views.setAttribute('role', 'group');
+        views.setAttribute('aria-label', t('tools.mkn_tsits_view_aria'));
+        M.TSITS.views.forEach(v => {
+            const btn = mknEl('button', 'tool-history-chip', t('tools.mkn_tsits_view_' + v));
+            btn.type = 'button';
+            btn.id = 'tool-mkn-tsits-' + v;
+            btn.setAttribute('aria-pressed', mknTsitsView === v ? 'true' : 'false');
+            btn.onclick = () => { mknTsitsView = v; mknSelectGarment('tsits'); };
+            views.appendChild(btn);
+        });
+        wrap.appendChild(views);
         const svg = mknRoot('0 0 236 104', t('tools.mkn_zoom_tsits_title'));
         svg.classList.add('is-zoom');
         mknSvg('path', { d: 'M24 44 C6 44 2 78 20 96 M196 44 C212 44 214 78 200 96', class: 'mkn-cord' }, svg);
-        mknSvg('rect', { x: 24, y: 10, width: 172, height: 68, rx: 5, class: 'mkn-plate' }, svg);
-        M.TSITS.lines.forEach((line, i) => {
-            const text = mknSvg('text', { x: 110, y: 44 + i * 26, 'font-size': 26, 'text-anchor': 'middle', class: 'mkn-engraving', lang: 'he', direction: 'rtl' }, svg, line);
+        const oneLine = mknTsitsView === 'one';
+        mknSvg('rect', { x: 24, y: 10, width: 172, height: oneLine ? 44 : 68, rx: 5, class: 'mkn-plate' }, svg);
+        const lines = oneLine ? M.TSITS.oneLine : M.TSITS.lines;
+        lines.forEach((line, i) => {
+            const text = mknSvg('text', { x: 110, y: oneLine ? 43 : 44 + i * 26, 'font-size': oneLine ? 28 : 26, 'text-anchor': 'middle', class: 'mkn-engraving', lang: 'he', direction: 'rtl' }, svg, line);
             text.setAttribute('style', 'font-family: var(--torah-font);');
         });
-        mknDim(svg, 222, 10, 222, 78, t('tools.mkn_two_fingers'), 7);
-        return svg;
+        mknDim(svg, 222, 10, 222, oneLine ? 54 : 78, t('tools.mkn_two_fingers'), 7);
+        wrap.appendChild(svg);
+        // Le texte de la discussion : l'introduction, les deux dispositions (celle qu'on regarde en premier), puis la synthèse.
+        const T = M.TSITS.texts;
+        mknPara(wrap, T.intro);
+        [mknTsitsView, mknTsitsView === 'two' ? 'one' : 'two'].forEach(v => {
+            const block = mknEl('div', 'mkn-tsits-view' + (v === mknTsitsView ? ' is-current' : ''));
+            block.appendChild(mknEl('strong', 'mkn-row-label', T[v].title));
+            block.appendChild(mknEl('p', 'tool-small', T[v].text));
+            wrap.appendChild(block);
+        });
+        mknPara(wrap, T.halakha);
+        mknPara(wrap, t('tools.mkn_source', { src: 'Soucca 5a ; Chabbat 63b ; Rambam, Klei HaMikdash 9:1' }), 'tool-small hcal-source');
+        return wrap;
     },
     // Le bord de la robe : clochettes d'or et grenades en alternance.
     meil() {
