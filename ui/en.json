@@ -727,7 +727,8 @@
     "records_none": "No ranked week yet.",
     "tops_world": "Top-list appearances: world",
     "tops_national": "Top-list appearances: national",
-    "top_chip": "Top {n} · {count}"
+    "top_label": "Top {n}",
+    "top_count_aria": "Top {n}: {count} week(s)"
   },
   "public_profile": {
     "xp_week": "{xp} XP this week",

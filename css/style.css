@@ -1636,6 +1636,38 @@ textarea.form-input {
     margin: 0;
 }
 
+/* Palier (Top 3, Top 10, Top 50) et nombre de semaines : deux couleurs distinctes, séparées. */
+.player-profile-top-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    border-radius: 9999px;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.player-profile-top-label {
+    padding: 7px 10px;
+    color: var(--muted-text);
+    font-weight: 600;
+}
+
+.player-profile-top-count {
+    min-width: 28px;
+    padding: 7px 10px;
+    text-align: center;
+    background: var(--primary-blue);
+    color: #fff;
+    font-weight: 800;
+}
+
+:root[data-theme="dark"] .player-profile-top-count {
+    background: #2475ab;
+}
+
 .player-profile-record-sub {
     display: block;
     font-size: 12.5px;
