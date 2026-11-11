@@ -18,6 +18,9 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'data', 'tanakh');
+// Les exégètes de la Torah : l'ordre des bits de counts-<livre>.json (on n'ajoute qu'à la fin, l'ordre d'affichage est celui du registre de js/app/tanakh.js) et les clés d'index.json.
+// Un fichier data/tanakh/<exégète>-<livre>.json par livre couvert (build_rashi.js, build_commentary.js).
+const COMMENTATORS = ['rashi', 'ibnezra', 'ramban', 'sforno', 'rashbam', 'radak', 'daatzekenim', 'abarbanel', 'kliyakar', 'orhachaim', 'netziv'];
 const EDITION = "Tanach with Ta'amei Hamikra";
 // Traduction française : Bible du Rabbinat 1899 (domaine public), récupérée verset par verset, comme l'hébreu.
 const FR_EDITION = 'Bible du Rabbinat 1899 [fr]';
@@ -154,17 +157,18 @@ async function build() {
             rashi: fs.existsSync(path.join(OUT_DIR, `rashi-${b.id}.json`)),
             rashiFr: isRashiFrComplete(b.id),
             onkelos: fs.existsSync(path.join(OUT_DIR, `onkelos-${b.id}.json`)),   // le Targoum, pour le mode « Chné Mikra » (build_onkelos.js)
-            ...Object.fromEntries(['ramban', 'ibnezra', 'sforno'].map((c) => [c, fs.existsSync(path.join(OUT_DIR, `${c}-${b.id}.json`))])),
+            ...Object.fromEntries(COMMENTATORS.filter((c) => c !== 'rashi').map((c) => [c, fs.existsSync(path.join(OUT_DIR, `${c}-${b.id}.json`))])),
         } : {}),
     }));
     // Torah : counts-<livre>.json, pour les pastilles « nombre de commentateurs » (js/app/tanakh.js) : un masque par verset, dont chaque bit
     // (dans l'ordre de `order`) dit si cet exégète a au moins un commentaire sur le verset. Léger : l'écran n'a pas à charger les commentaires.
-    const ORDER = ['rashi', 'ibnezra', 'ramban', 'sforno'];
+    const ORDER = COMMENTATORS;
     for (const b of BOOKS.filter((x) => x.group === 'torah')) {
-        const files = ORDER.map((c) => path.join(OUT_DIR, `${c}-${b.id}.json`));
-        if (!files.every((f) => fs.existsSync(f))) continue;
-        const data = files.map((f) => JSON.parse(fs.readFileSync(f, 'utf8')).chapters);
-        const chapters = data[0].map((ch, c) => ch.map((_, v) => data.reduce((mask, d, k) => mask | ((d[c][v] || []).length ? 1 << k : 0), 0)));
+        const file = (c) => path.join(OUT_DIR, `${c}-${b.id}.json`);
+        if (!fs.existsSync(file('rashi'))) continue;
+        // Un exégète sans fichier pour ce livre (Radak ne couvre que la Genèse) compte pour rien : son bit reste à 0.
+        const data = ORDER.map((c) => (fs.existsSync(file(c)) ? JSON.parse(fs.readFileSync(file(c), 'utf8')).chapters : null));
+        const chapters = data[0].map((ch, c) => ch.map((_, v) => data.reduce((mask, d, k) => mask | (d && (d[c][v] || []).length ? 1 << k : 0), 0)));
         fs.writeFileSync(path.join(OUT_DIR, `counts-${b.id}.json`), JSON.stringify({ v: 1, order: ORDER, chapters }));
     }
     fs.writeFileSync(path.join(OUT_DIR, 'index.json'), JSON.stringify({ v: 1, edition: EDITION, books: index }));

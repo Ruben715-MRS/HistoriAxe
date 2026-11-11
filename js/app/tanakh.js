@@ -16,7 +16,7 @@
 // produit par scripts/build_onkelos.js, chargé à la première coche). L'hébreu s'affiche alors même en mode « Français » ; la répétition est masquée aux
 // lecteurs d'écran. « Sans voyelles » s'applique aussi à l'araméen.
 // Commentateurs : le panneau repliable « Commentateurs » liste les exégètes du registre TANAKH_COMMENTATORS, une case chacun ;
-// plusieurs peuvent être cochés ensemble, chacun sous le verset. Aujourd'hui : Rachi, Ibn Ezra, Ramban et Sforno (Torah seulement), par ordre chronologique.
+// plusieurs peuvent être cochés ensemble, chacun sous le verset. Aujourd'hui, pour la Torah : Rachi, Rashbam, Ibn Ezra, Radak (Genèse seulement), Ramban, Daat Zekenim, Abarbanel, Sforno, Kli Yakar, Or HaChaim et Netziv, par ordre chronologique.
 // Pour ajouter un exégète : une entrée du registre, ses fichiers data/tanakh/<préfixe><livre>.json (même format que Rachi :
 // chapters[chapitre][verset] = [commentaires] ; scripts/build_commentary.js) et la clé qui le déclare dans index.json (`rashi` pour Rachi).
 // Rachi : data/tanakh/rashi-<livre>.json, produit par scripts/build_rashi.js, chargé à la première coche. La traduction française
@@ -32,9 +32,16 @@ const TANAKH_GROUPS = [['torah', 'tools.tanakh_group_torah'], ['nevi', 'tools.ta
 // `source` : la clé i18n de sa mention de source ; `color` : la couleur de sa bordure.
 const TANAKH_COMMENTATORS = [
     { id: 'rashi', name: 'Rachi', he: 'רש״י', group: ['torah'], hasKey: 'rashi', frKey: 'rashiFr', file: 'rashi-', frFile: 'rashi-fr-', source: 'tools.tanakh_rashi_source', color: '#7c8aa5' },
+    { id: 'rashbam', name: 'Rashbam', he: 'רשב״ם', group: ['torah'], hasKey: 'rashbam', file: 'rashbam-', source: 'tools.tanakh_rashbam_source', color: '#c0504d' },
     { id: 'ibnezra', name: 'Ibn Ezra', he: 'אבן עזרא', group: ['torah'], hasKey: 'ibnezra', file: 'ibnezra-', source: 'tools.tanakh_ibnezra_source', color: '#2f8f83' },
+    { id: 'radak', name: 'Radak', he: 'רד״ק', group: ['torah'], hasKey: 'radak', file: 'radak-', source: 'tools.tanakh_radak_source', color: '#5b8c2a' },
     { id: 'ramban', name: 'Ramban', he: 'רמב״ן', group: ['torah'], hasKey: 'ramban', file: 'ramban-', source: 'tools.tanakh_ramban_source', color: '#b5651d' },
+    { id: 'daatzekenim', name: 'Daat Zekenim', he: 'דעת זקנים', group: ['torah'], hasKey: 'daatzekenim', file: 'daatzekenim-', source: 'tools.tanakh_daatzekenim_source', color: '#a0522d' },
+    { id: 'abarbanel', name: 'Abarbanel', he: 'אברבנאל', group: ['torah'], hasKey: 'abarbanel', file: 'abarbanel-', source: 'tools.tanakh_abarbanel_source', color: '#3d6fb4' },
     { id: 'sforno', name: 'Sforno', he: 'ספורנו', group: ['torah'], hasKey: 'sforno', file: 'sforno-', source: 'tools.tanakh_sforno_source', color: '#8e5aa8' },
+    { id: 'kliyakar', name: 'Kli Yakar', he: 'כלי יקר', group: ['torah'], hasKey: 'kliyakar', file: 'kliyakar-', source: 'tools.tanakh_kliyakar_source', color: '#d08a00' },
+    { id: 'orhachaim', name: 'Or HaChaim', he: 'אור החיים', group: ['torah'], hasKey: 'orhachaim', file: 'orhachaim-', source: 'tools.tanakh_orhachaim_source', color: '#c2527a' },
+    { id: 'netziv', name: 'Netziv', he: 'נצי״ב', group: ['torah'], hasKey: 'netziv', file: 'netziv-', source: 'tools.tanakh_netziv_source', color: '#4a5568' },
 ];
 let tanakhIndex = null;   // data/tanakh/index.json
 const tanakhLoaded = {};  // id -> livre chargé
@@ -522,7 +529,7 @@ function tanakhRenderCommPanel() {
     });
     const active = tanakhCommActive();
     toolEl('tool-tanakh-comm-summary').textContent = active.length
-        ? t('tools.tanakh_comm_title') + ' · ' + active.map(c => c.name).join(', ')
+        ? t('tools.tanakh_comm_title') + ' · ' + (active.length <= 3 ? active.map(c => c.name).join(', ') : active.length)
         : t('tools.tanakh_comm_title');
 }
 
