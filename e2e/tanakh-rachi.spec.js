@@ -151,3 +151,23 @@ test('choix par paracha : la paracha s\'affiche d\'un trait sur plusieurs chapit
     await expect(page.locator('#tool-tanakh-mode')).toBeHidden();
     await expect(page.locator('#tool-tanakh-chapter option').first()).toHaveText('Chapitre 1');
 });
+
+test('découpage par aliyah : une aliyah n\'affiche que ses versets, précédent et suivant parcourent les aliyot', async ({ page }) => {
+    await expect(page.locator('#tool-tanakh-aliyah')).toBeHidden();   // pas en mode chapitre
+    await page.locator('#tool-tanakh-mode button').nth(1).click();
+    const chips = page.locator('#tool-tanakh-aliyah button');
+    await expect(chips).toHaveText(['Toute la paracha', '1', '2', '3', '4', '5', '6', '7', 'Maftir']);
+    await expect(page.locator('.tanakh-aliyah-title')).toHaveCount(8);   // un repère par aliyah, et le maftir
+    await chips.nth(1).click();
+    await expect(page.locator('.tanakh-block')).toHaveCount(34);   // Genèse 1:1 à 2:3
+    await chips.nth(8).click();
+    await expect(page.locator('.tanakh-block')).toHaveCount(4);    // maftir : Genèse 6:5-8
+    await page.locator('#tool-tanakh-prev').click();
+    await expect(chips.nth(7)).toHaveAttribute('aria-pressed', 'true');   // la septième
+    await chips.nth(0).click();
+    await expect(page.locator('.tanakh-block')).toHaveCount(146);
+    // Une paracha sans maftir à part (Vézot Ha-Bérakha) n'a que sept aliyot.
+    await page.locator('#tool-tanakh-book').selectOption('deuteronome');
+    await page.locator('#tool-tanakh-chapter').selectOption('10');
+    await expect(chips).toHaveCount(8);
+});

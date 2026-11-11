@@ -268,3 +268,34 @@ test('choix par paracha : chaque paracha commence à un verset qui existe, dans 
     assert.ok(html.includes('id="tool-tanakh-mode"'));
     for (const k of ['tanakh_mode_label', 'tanakh_mode_chapter', 'tanakh_mode_parasha', 'tanakh_parasha_label']) assert.ok(k in ui, k);
 });
+
+test('découpage par aliyah : sept aliyot croissantes par paracha, la première commence la paracha, le maftir reprend la fin de la septième', () => {
+    const data = JSON.parse(fs.readFileSync(path.join(root, 'data/torah/parashot.json'), 'utf8'));
+    const al = JSON.parse(fs.readFileSync(path.join(root, 'data/torah/aliyot.json'), 'utf8'));
+    const ids = ['genesis', 'exode', 'levitique', 'nombres', 'deuteronome'];
+    const books = ids.map((id) => JSON.parse(fs.readFileSync(path.join(root, 'data/tanakh', id + '.json'), 'utf8')).chapters);
+    assert.equal(al.parashot.length, 54);
+    const pos = (b, c, v) => books[b - 1].slice(0, c - 1).reduce((n, ch) => n + ch.length, 0) + v;   // rang du verset dans son livre
+    let sansMaftir = 0;
+    al.parashot.forEach((starts, k) => {
+        const p = data.parashot[k];
+        assert.equal(starts.length, 8, p.fr);
+        assert.deepEqual(starts[0], [p.c, p.v], p.fr + ' : la première aliyah commence la paracha');
+        const next = data.parashot[k + 1] && data.parashot[k + 1].book === p.book ? data.parashot[k + 1] : null;
+        const end = next ? pos(p.book, next.c, next.v) : books[p.book - 1].flat().length + 1;   // rang du premier verset qui n'est plus dans la paracha
+        let prev = 0;
+        starts.slice(0, 7).forEach((s, i) => {
+            assert.ok(Array.isArray(s) && books[p.book - 1][s[0] - 1] && s[1] >= 1 && s[1] <= books[p.book - 1][s[0] - 1].length, `${p.fr} aliyah ${i + 1} : verset introuvable`);
+            const r = pos(p.book, s[0], s[1]);
+            assert.ok(r > prev && r < end, `${p.fr} aliyah ${i + 1} : hors de la paracha ou dans le désordre`);
+            prev = r;
+        });
+        if (starts[7] === null) { sansMaftir++; return; }
+        const m = pos(p.book, starts[7][0], starts[7][1]);
+        assert.ok(m >= pos(p.book, starts[6][0], starts[6][1]) && m < end, p.fr + ' : le maftir est dans la septième aliyah');
+    });
+    assert.equal(sansMaftir, 3, 'Ékev, Nitsavim et Vézot Ha-Bérakha n\'ont pas de maftir à part');
+    assert.match(read('js/app/tanakh.js'), /tanakhAliyahMarks/);
+    assert.ok(html.includes('id="tool-tanakh-aliyah"'));
+    for (const k of ['tanakh_aliyah_label', 'tanakh_aliyah_all', 'tanakh_aliyah_n', 'tanakh_maftir', 'tanakh_maftir_from']) assert.ok(k in ui, k);
+});
