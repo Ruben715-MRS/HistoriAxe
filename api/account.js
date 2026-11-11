@@ -7,7 +7,8 @@
 // GET    /api/account?limit=&offset=         (+ Authorization)
 //        → { games: [...], total }           la plus récente d'abord
 // GET    /api/account?profile=1              (+ Authorization)
-//        → { pseudo, level, tags }           présentation du joueur (qualificatifs personnels, voir js/playerTags.js)
+//        → { pseudo, level, tags, records }  présentation du joueur (qualificatifs personnels, voir js/playerTags.js)
+//          records : { world, national } = meilleure position { rank, xp, week, country } (voir api/_lib/ranks.js)
 // PUT    /api/account { tags: [...] }        (+ Authorization)
 //        → { tags }                          remplace les qualificatifs personnels (au plus 5, liste fermée)
 //
@@ -33,6 +34,7 @@ const { getAuthUser, deleteAuthUser } = require('./_lib/auth');
 const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
 const { normalizeBatch, pageParams } = require('./_lib/history');
 const PlayerTags = require('../js/playerTags.js');
+const Ranks = require('./_lib/ranks');
 
 // Tables de scores « un par défi » : en cas de doublon, la meilleure ligne gagne.
 const SCORE_TABLES = [
@@ -204,7 +206,15 @@ module.exports = async (req, res) => {
                 if ((req.query || {}).profile) {
                     const { rows } = await query('select pseudo, level, tags from players where id = $1', [player.id]);
                     const row = rows[0];
-                    return res.status(200).json({ pseudo: row.pseudo, level: row.level, tags: row.tags || [] });
+                    // Records : meilleures positions passées. Un échec ici ne doit pas bloquer la fiche.
+                    let records = { world: null, national: null };
+                    try {
+                        await Ranks.ensureWeeksComputed();
+                        records = await Ranks.bestRecords(player.id);
+                    } catch (err) {
+                        console.error('[api/account] records', err);
+                    }
+                    return res.status(200).json({ pseudo: row.pseudo, level: row.level, tags: row.tags || [], records });
                 }
                 return res.status(200).json(await listGames(player.id, pageParams(req.query || {})));
             }

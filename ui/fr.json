@@ -748,7 +748,12 @@
     "ids_copied": "Identifiant copié.",
     "tags_title_public": "Qualificatifs",
     "ids_join": "Rejoindre",
-    "ids_join_aria": "Rejoindre l'équipe"
+    "ids_join_aria": "Rejoindre l'équipe",
+    "records_title": "Mes records",
+    "record_world": "Meilleure position mondiale",
+    "record_national": "Meilleure position nationale",
+    "record_week": "semaine {week} · {month}",
+    "records_none": "Pas encore de semaine classée."
   },
   "public_profile": {
     "xp_week": "{xp} XP cette semaine",

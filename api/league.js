@@ -62,37 +62,9 @@ function poolFilter(scope) {
     return GROUP_MATCH_SQL;
 }
 
-// XP d'une partie de défi vérifiée : même barème que la fin de partie du
-// client (js/app.js: endGame) SANS les éléments invérifiables côté serveur
-// (multiplicateur de série, bonus « sans faute »). Les parties jugées
-// suspectes (temps de réaction impossibles) ne comptent pas.
-const CHALLENGE_XP_SQL = 'round(score * 0.5)::int + case when won then 50 else 0 end + 100';
-
-// Table virtuelle `w` (player_id, xp) : XP vérifié de la semaine ISO $1 ;
-// $5 et $6 sont le lundi et le dimanche de cette semaine.
-const VERIFIED_XP_CTE = `
-    with w as (
-        select player_id, sum(x)::int as xp from (
-            select player_id, ${CHALLENGE_XP_SQL} as x
-              from daily_scores
-             where challenge_date between $5::date and $6::date and not suspicious
-            union all
-            select player_id, ${CHALLENGE_XP_SQL} as x
-              from weekly_challenge_scores
-             where challenge_week = $1 and not suspicious
-        ) u group by player_id
-    )`;
-
-// Lundi et dimanche (YYYY-MM-DD) d'une semaine ISO « YYYY-Www ».
-function isoWeekBounds(isoWeek) {
-    const [y, w] = isoWeek.split('-W').map(Number);
-    const jan4 = new Date(Date.UTC(y, 0, 4));
-    const mondayOfWeek1 = new Date(jan4.getTime() - ((jan4.getUTCDay() + 6) % 7) * 86400000);
-    const monday = new Date(mondayOfWeek1.getTime() + (w - 1) * 7 * 86400000);
-    const sunday = new Date(monday.getTime() + 6 * 86400000);
-    const f = (d) => d.toISOString().slice(0, 10);
-    return [f(monday), f(sunday)];
-}
+const { isoWeekBounds, verifiedXpCte } = require('./_lib/ranks');
+// Table virtuelle `w` (player_id, xp) : XP vérifié de la semaine ISO $1 ; $5 et $6 sont le lundi et le dimanche.
+const VERIFIED_XP_CTE = verifiedXpCte('$1', '$5', '$6');
 
 function resolveIsoWeek(raw) {
     return typeof raw === 'string' && ISO_WEEK_RE.test(raw) ? raw : getIsoWeekString(new Date());

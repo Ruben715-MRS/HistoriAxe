@@ -719,7 +719,12 @@
     "ids_copied": "Identifier copied.",
     "tags_title_public": "Qualifiers",
     "ids_join": "Join",
-    "ids_join_aria": "Join team"
+    "ids_join_aria": "Join team",
+    "records_title": "My records",
+    "record_world": "Best world rank",
+    "record_national": "Best national rank",
+    "record_week": "week {week} · {month}",
+    "records_none": "No ranked week yet."
   },
   "public_profile": {
     "xp_week": "{xp} XP this week",

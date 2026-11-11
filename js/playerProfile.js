@@ -23,6 +23,7 @@ function openPlayerProfileModal() {
         return HistoriAxeAPI.getAccountProfile(token);
     }).then(function (res) {
         if (!res.ok) throw new Error(res.error || 'profile');
+        renderPlayerRecords(res.data.records);
         playerProfilePicker = qualifierPicker(host, {
             catalog: PlayerTags.PERSONAL_TAGS, max: PlayerTags.MAX_PERSONAL_TAGS,
             selected: res.data.tags || [], labelPrefix: 'tags.personal.'
@@ -157,6 +158,59 @@ function closePublicProfileModal() {
 function playerProfileJoinTeam() {
     closePlayerProfileModal();
     if (typeof openTeam === 'function') openTeam('screen-categories');
+}
+
+// --- Records : meilleures positions passées (api/_lib/ranks.js) ---------------------------------------------
+
+// Lundi d'une semaine ISO « YYYY-Www » (même calcul qu'au serveur).
+function isoWeekMonday(isoWeek) {
+    const parts = isoWeek.split('-W').map(Number);
+    const jan4 = new Date(Date.UTC(parts[0], 0, 4));
+    const mondayOfWeek1 = new Date(jan4.getTime() - ((jan4.getUTCDay() + 6) % 7) * 86400000);
+    return new Date(mondayOfWeek1.getTime() + (parts[1] - 1) * 7 * 86400000);
+}
+
+// « semaine 45 · novembre 2026 »
+function recordWeekLabel(isoWeek) {
+    const lang = (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr';
+    const week = Number(isoWeek.split('-W')[1]);
+    const month = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(isoWeekMonday(isoWeek));
+    return t('player_profile.record_week', { week: week, month: month });
+}
+
+function playerRecordRow(label, value, sub) {
+    const row = document.createElement('div');
+    row.className = 'player-profile-id-row';
+    const text = document.createElement('span');
+    text.className = 'player-profile-record-text';
+    const name = document.createElement('span');
+    name.className = 'player-profile-id-label';
+    name.textContent = label;
+    const detail = document.createElement('small');
+    detail.className = 'player-profile-record-sub';
+    detail.textContent = sub;
+    text.append(name, detail);
+    const val = document.createElement('b');
+    val.className = 'player-profile-id-value';
+    val.textContent = value;
+    row.append(text, val);
+    return row;
+}
+
+function renderPlayerRecords(records) {
+    const host = document.getElementById('player-profile-records');
+    host.innerHTML = '';
+    const world = records && records.world;
+    const national = records && records.national;
+    if (!world && !national) {
+        const none = document.createElement('p');
+        none.className = 'settings-hint';
+        none.textContent = t('player_profile.records_none');
+        host.appendChild(none);
+        return;
+    }
+    if (world) host.appendChild(playerRecordRow(t('player_profile.record_world'), '#' + world.rank, recordWeekLabel(world.week)));
+    if (national) host.appendChild(playerRecordRow(t('player_profile.record_national'), '#' + national.rank, teamCountryLabel(national.country) + ' · ' + recordWeekLabel(national.week)));
 }
 
 function closePlayerProfileModal() {
