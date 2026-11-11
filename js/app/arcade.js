@@ -973,6 +973,7 @@ function invadersStop() {
 }
 
 function invadersStart() {
+    invBooms = [];
     const game = ArcadeCore.createInvaders(arcadePool());
     if (game.empty) { alert(t('arcade.empty')); return; }
     invadersStop();
@@ -1008,7 +1009,7 @@ function invadersAfter(events) {
     events.forEach(ev => {
         const c = ev.card;
         const base = c ? { title: c.event.title, year: formatYear(c.event.date), actual: invadersPeriodName(c.event), period: ArcadeCore.PERIODS[invGame.period].name } : null;
-        if (ev.type === 'hit') { arcadeSfx('explosion'); triggerHaptic('success'); arcadeMessage('invaders-message', t('invaders.hit', base), false); }
+        if (ev.type === 'hit') { invadersExplode(ev.card); arcadeSfx('explosion'); triggerHaptic('success'); arcadeMessage('invaders-message', t('invaders.hit', base), false); }
         else if (ev.type === 'saved') arcadeMessage('invaders-message', t('invaders.saved', base), false);
         else if (ev.type === 'friendly') { arcadeSound('bad'); arcadeMessage('invaders-message', t('invaders.friendly', base), true); }
         else if (ev.type === 'breach') { arcadeSound('bad'); arcadeMessage('invaders-message', t('invaders.breach', base), true); }
@@ -1016,6 +1017,52 @@ function invadersAfter(events) {
     });
     invadersRender();
     if (invGame.over) invadersFinish();
+}
+
+// Explosion visuelle d'un bloc touché : flash, onde de choc et étincelles, ~0,55 s. Dessinée par invadersDraw à chaque tick.
+const INVADERS_BOOM_MS = 550;
+let invBooms = [];
+
+function invadersExplode(card) {
+    if (!card) return;
+    const sparks = [];
+    for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * Math.PI * 2 + Math.random() * 0.3;
+        sparks.push({ a, speed: 0.5 + Math.random() * 0.9, size: 2 + Math.random() * 3, hue: i % 3 === 0 ? '#ffffff' : (i % 3 === 1 ? '#fde047' : '#fb923c') });
+    }
+    invBooms.push({ lane: card.lane, y: card.y, start: performance.now(), sparks });
+}
+
+function invadersDrawBooms(ctx, width, height, cellW) {
+    const now = performance.now();
+    invBooms = invBooms.filter(b => now - b.start < INVADERS_BOOM_MS);
+    invBooms.forEach(b => {
+        const p = (now - b.start) / INVADERS_BOOM_MS;       // 0 → 1
+        const cx = (b.lane + 0.5) * cellW, cy = b.y * height;
+        const reach = cellW * 0.75;
+        ctx.save();
+        // Flash blanc-jaune qui s'éteint vite, sur toute la largeur du bloc.
+        if (p < 0.35) {
+            ctx.globalAlpha = 1 - p / 0.35;
+            const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, reach * (0.6 + p));
+            g.addColorStop(0, '#ffffff'); g.addColorStop(0.5, '#fde047'); g.addColorStop(1, 'rgba(251,146,60,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(cx, cy, reach * (0.6 + p), 0, Math.PI * 2); ctx.fill();
+        }
+        // Onde de choc.
+        ctx.globalAlpha = Math.max(0, 1 - p);
+        ctx.strokeStyle = '#fb923c';
+        ctx.lineWidth = 4 * (1 - p) + 1;
+        ctx.beginPath(); ctx.arc(cx, cy, reach * (0.3 + p * 0.9), 0, Math.PI * 2); ctx.stroke();
+        // Étincelles.
+        b.sparks.forEach(s => {
+            const d = reach * s.speed * Math.sqrt(p) * 1.3;
+            ctx.fillStyle = s.hue;
+            const r = s.size * (1 - p * 0.7);
+            ctx.fillRect(cx + Math.cos(s.a) * d - r / 2, cy + Math.sin(s.a) * d + p * p * 14 - r / 2, r, r);
+        });
+        ctx.restore();
+    });
 }
 
 function invadersFire() {
@@ -1084,6 +1131,7 @@ function invadersDraw() {
         const lines = invadersWrap(ctx, c.event.title, w - 10);
         lines.forEach((line, i) => ctx.fillText(line, x + w / 2, top + h / 2 + (i - (lines.length - 1) / 2) * 13));
     });
+    invadersDrawBooms(ctx, width, height, cellW);
     // Le trait du tir, puis le vaisseau.
     if (invFx && performance.now() < invFx.until) {
         ctx.strokeStyle = '#fde047';

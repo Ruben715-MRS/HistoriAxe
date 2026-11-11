@@ -11511,7 +11511,7 @@ body[data-view-profile="religieux"] .league-btn {
 .flappy-choices {
     flex: 0 0 auto;
     width: min(100%, 360px);
-    margin: 0 0 8px;
+    margin: 8px 0 0;
 }
 
 .flappy-choices.hidden {
