@@ -1668,6 +1668,22 @@ textarea.form-input {
     background: #2475ab;
 }
 
+/* Médailles : or pour le top 3, argent pour le top 10, bronze pour le top 50 (fond du libellé). */
+.player-profile-top-chip.tier-3 .player-profile-top-label {
+    background: #f5c542;
+    color: #3d2e00;
+}
+
+.player-profile-top-chip.tier-10 .player-profile-top-label {
+    background: #d4d9de;
+    color: #2b3138;
+}
+
+.player-profile-top-chip.tier-50 .player-profile-top-label {
+    background: #d9a06b;
+    color: #3d2210;
+}
+
 .player-profile-record-sub {
     display: block;
     font-size: 12.5px;

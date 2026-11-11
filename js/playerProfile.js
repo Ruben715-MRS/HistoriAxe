@@ -226,7 +226,7 @@ function playerTopsRow(label, tops) {
     chips.className = 'qualifier-list';
     [3, 10, 50].forEach(function (n) {
         const chip = document.createElement('span');
-        chip.className = 'player-profile-top-chip';
+        chip.className = 'player-profile-top-chip tier-' + n;
         const lbl = document.createElement('span');
         lbl.className = 'player-profile-top-label';
         lbl.textContent = t('player_profile.top_label', { n: n });
