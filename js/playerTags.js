@@ -21,7 +21,8 @@
     // Qualificatifs personnels (un joueur en choisit au plus MAX_PERSONAL_TAGS).
     var PERSONAL_TAGS = [
         'curieux', 'passionne', 'competiteur', 'regulier', 'studieux', 'perfectionniste',
-        'archiviste', 'explorateur', 'bavard', 'discret', 'drole', 'mentor'
+        'archiviste', 'explorateur', 'bavard', 'discret', 'drole', 'mentor',
+        'ponctuel', 'bienveillant', 'erudit', 'observateur'
     ];
     var MAX_PERSONAL_TAGS = 5;
 

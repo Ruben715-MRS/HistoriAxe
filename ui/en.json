@@ -692,7 +692,11 @@
       "bavard": "Chatty",
       "discret": "Discreet",
       "drole": "Funny",
-      "mentor": "Mentor"
+      "mentor": "Mentor",
+      "ponctuel": "Punctual",
+      "bienveillant": "Kind",
+      "erudit": "Erudite",
+      "observateur": "Observant"
     }
   },
   "player_profile": {

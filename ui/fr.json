@@ -721,7 +721,11 @@
       "bavard": "Bavard",
       "discret": "Discret",
       "drole": "Drôle",
-      "mentor": "Mentor"
+      "mentor": "Mentor",
+      "ponctuel": "Ponctuel",
+      "bienveillant": "Bienveillant",
+      "erudit": "Érudit",
+      "observateur": "Observateur"
     }
   },
   "player_profile": {
