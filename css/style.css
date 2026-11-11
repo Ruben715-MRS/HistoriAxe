@@ -6974,8 +6974,24 @@ html[data-wallpaper]:not([data-wallpaper="none"]) #screen-atlas {
     background: linear-gradient(165deg, var(--wp-from), var(--wp-to));
 }
 
-html[data-wallpaper]:not([data-wallpaper="none"]) body::before {
-    background: color-mix(in srgb, var(--wp-from) 75%, transparent);
+/* Barres fixes et collantes (bande d'état, barres du haut et du bas) : elles prennent une teinte pleine,
+   à mi-chemin du dégradé, au lieu du gris d'origine. Une teinte pleine, et non transparente, pour que la
+   bande du haut reste identique sur tous les navigateurs. */
+html[data-wallpaper]:not([data-wallpaper="none"]) {
+    --wp-bar: color-mix(in srgb, var(--wp-from) 50%, var(--wp-to));
+}
+
+html[data-wallpaper]:not([data-wallpaper="none"]) body::before,
+html[data-wallpaper]:not([data-wallpaper="none"]) .categories-topbar,
+html[data-wallpaper]:not([data-wallpaper="none"]) .axes-action-bar,
+html[data-wallpaper]:not([data-wallpaper="none"]) .dict-bar,
+html[data-wallpaper]:not([data-wallpaper="none"]) .cal-month-title,
+html[data-wallpaper]:not([data-wallpaper="none"]) .torah-picker {
+    background: var(--wp-bar) !important;
+}
+
+html[data-wallpaper]:not([data-wallpaper="none"]) .geo-actions {
+    background: linear-gradient(to bottom, transparent, var(--wp-bar) 45%);
 }
 
 /* MOTIF (Réglages › Motif) : un tracé répété sur un pseudo-élément fixe, sous le contenu.
