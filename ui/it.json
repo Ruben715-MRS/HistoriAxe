@@ -499,7 +499,14 @@
     "notif_type_milestone": "Traguardo di serie raggiungibile domani",
     "notif_type_comeback": "Ritorno dopo alcuni giorni di assenza",
     "notif_type_onthisday": "Accadde oggi nella storia (12:30)",
-    "notif_types_hint": "Deseleziona i promemoria che non vuoi ricevere."
+    "notif_types_hint": "Deseleziona i promemoria che non vuoi ricevere.",
+    "wallpaper_label": "Sfondo",
+    "wallpaper_none": "Nessuno",
+    "wallpaper_sand": "Sabbia",
+    "wallpaper_sky": "Cielo",
+    "wallpaper_sage": "Salvia",
+    "wallpaper_slate": "Ardesia",
+    "wallpaper_hint": "Uno sfondo di colore tenue, visibile dietro le schermate. Si adatta al tema chiaro o scuro."
   },
   "anecdote": {
     "did_you_know": "💡 Lo sapevi che…?",

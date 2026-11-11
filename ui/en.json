@@ -524,7 +524,14 @@
     "notif_type_milestone": "Streak milestone within reach tomorrow",
     "notif_type_comeback": "Come back after a few days away",
     "notif_type_onthisday": "On this day in history (12:30 pm)",
-    "notif_types_hint": "Untick the reminders you don't want to receive."
+    "notif_types_hint": "Untick the reminders you don't want to receive.",
+    "wallpaper_label": "Background",
+    "wallpaper_none": "None",
+    "wallpaper_sand": "Sand",
+    "wallpaper_sky": "Sky",
+    "wallpaper_sage": "Sage",
+    "wallpaper_slate": "Slate",
+    "wallpaper_hint": "A soft colour background, shown behind the screens. It adapts to light or dark mode."
   },
   "anecdote": {
     "did_you_know": "💡 Did You Know?",

@@ -71,6 +71,15 @@ function applyAppearance() {
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
 }
 
+// Fond d'écran (réglage « Fond ») : un dégradé de couleurs derrière toute l'appli.
+// Les teintes, claires et sombres, sont dans css/style.css (règles html[data-wallpaper]).
+// 'none' rend le fond d'origine.
+const WALLPAPERS = ['none', 'sand', 'sky', 'sage', 'slate'];
+function applyWallpaper() {
+    const value = WALLPAPERS.includes(appSettings.wallpaper) ? appSettings.wallpaper : 'none';
+    document.documentElement.setAttribute('data-wallpaper', value);
+}
+
 // Tablette, ordinateur, téléphone pliant déplié : les écrans dont le côté le
 // plus court dépasse 600 px. Un téléphone ordinaire (16:9 ou 9:16) reste en
 // dessous dans les deux sens — 430 px de large en portrait, environ 430 px de
@@ -262,6 +271,9 @@ function renderSettingsUI() {
     document.querySelectorAll('#settings-appearance button').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.value === appSettings.appearance);
     });
+    document.querySelectorAll('#settings-wallpaper button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.value === (appSettings.wallpaper || 'none'));
+    });
     document.querySelectorAll('#settings-sound button').forEach(btn => {
         btn.classList.toggle('active', (btn.dataset.value === 'on') === appSettings.sound);
     });
@@ -353,6 +365,14 @@ function initSettingsControls() {
             appSettings.appearance = btn.dataset.value;
             settingsSave(appSettings);
             applyAppearance();
+            renderSettingsUI();
+        };
+    });
+    document.querySelectorAll('#settings-wallpaper button').forEach(btn => {
+        btn.onclick = () => {
+            appSettings.wallpaper = btn.dataset.value;
+            settingsSave(appSettings);
+            applyWallpaper();
             renderSettingsUI();
         };
     });
