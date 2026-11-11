@@ -336,4 +336,5 @@ test('rangée de navigation du bas : mêmes boutons que ceux du haut, et remont�
     assert.match(src, /scrollIntoView\(\{ behavior: calm \? 'auto' : 'smooth'/);   // sans animation si l'appareil la réduit
     assert.ok('tanakh_top' in ui);
     assert.match(read('css/style.css'), /@keyframes tanakhNavFlash/);
+    assert.match(src, /if \(calm\) return;/);   // le halo est coupé en JS : un second bloc prefers-reduced-motion en fin de CSS casserait tests/motion.test.js
 });

@@ -725,6 +725,7 @@ function tanakhScrollTop() {
     const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     row.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
     row.classList.remove('tanakh-nav-flash');
+    if (calm) return;   // pas de halo non plus : la coupure est faite ici, car tests/motion.test.js exige que le dernier bloc prefers-reduced-motion du CSS soit celui de la section MOUVEMENT
     void row.offsetWidth;   // relance l'animation si on enchaîne
     row.classList.add('tanakh-nav-flash');
     row.addEventListener('animationend', () => row.classList.remove('tanakh-nav-flash'), { once: true });

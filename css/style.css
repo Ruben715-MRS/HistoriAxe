@@ -16186,7 +16186,6 @@ body[data-view-profile="religieux"] .league-btn {
 #screen-tool-tanakh .torah-nav { scroll-margin-top: 64px; }
 .tanakh-nav-flash { animation: tanakhNavFlash 1s ease-out; border-radius: 28px; }
 @keyframes tanakhNavFlash { 0% { box-shadow: 0 0 0 0 rgba(47, 111, 237, 0.55); } 60% { box-shadow: 0 0 0 10px rgba(47, 111, 237, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 111, 237, 0); } }
-@media (prefers-reduced-motion: reduce) { .tanakh-nav-flash { animation: none; } }
 .torah-chapter { width: auto; min-width: 150px; }
 .torah-text { margin: 16px 0 8px; font-family: 'HX Torah', 'Times New Roman', serif; direction: rtl; text-align: right; color: var(--text-dark); }
 .torah-line { margin: 0 0 4px; font-size: 22px; line-height: 2.1; }
