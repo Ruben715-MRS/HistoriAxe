@@ -167,6 +167,10 @@ function geoQuizSetPref(key, value, groupId) {
 
 // --- Une partie ---------------------------------------------------------------------------------
 
+// Le Quiz géographique du jour lancé hors du menu du Quiz des pays (sélecteur « Défis » de l'accueil) :
+// « Retour » revient à l'écran d'où il a été lancé.
+function startGeoQuizDailyFrom(from) { geoQuizReturn = from || 'screen-tool-countries'; startGeoQuizForm('daily'); }
+
 function startGeoQuizForm(form) { geoQuizBegin(GeoQuizSessionCore.FORMS.indexOf(form) === -1 ? 'qcm' : form, null); }
 
 function geoQuizReplay() { geoQuizBegin(geoQuizForm, null); }

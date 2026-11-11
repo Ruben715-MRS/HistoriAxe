@@ -2450,10 +2450,11 @@ test('le portrait du jour s’ajoute aux défis, avec son état du jour', async 
     await expect(bouton).toBeVisible();
     await expect(bouton.locator('.portrait-day-title')).toHaveText('Portrait du jour');
     await expect(page.locator('#portrait-day-status')).toHaveText('Un visage à trouver chaque jour');
-    // Les trois défis existants sont intacts.
+    // Les défis existants sont intacts ; le Quiz de simultanéité a rejoint la salle de jeux.
     await expect(page.locator('#btn-challenge-daily')).toBeVisible();
+    await expect(page.locator('#btn-challenge-geo-daily')).toBeVisible();
     await expect(page.locator('#btn-challenge-weekly')).toBeVisible();
-    await expect(page.locator('#btn-challenge-simul')).toBeVisible();
+    await expect(page.locator('#btn-challenge-simul')).toHaveCount(0);
 });
 
 test('le portrait du jour est le même pour tous : même portrait, mêmes options, même ordre', async ({ page }) => {

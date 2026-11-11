@@ -196,15 +196,15 @@ function initCategories() {
         <div class="challenge-picker hidden" id="challenge-picker">
             <button type="button" class="challenge-picker-btn" id="btn-challenge-daily">
                 <span class="challenge-picker-icon">☀️</span>
-                <span>${(typeof t === 'function' ? t('categories.special_daily') : 'Défi du jour')}</span>
+                <span>${(typeof t === 'function' ? t('categories.special_daily') : 'Quiz historique du jour')}</span>
+            </button>
+            <button type="button" class="challenge-picker-btn" id="btn-challenge-geo-daily">
+                <span class="challenge-picker-icon" aria-hidden="true">🌍</span>
+                <span>${(typeof t === 'function' ? t('categories.special_geo_daily') : 'Quiz géographique du jour')}</span>
             </button>
             <button type="button" class="challenge-picker-btn" id="btn-challenge-weekly">
                 <span class="challenge-picker-icon">🗓️</span>
                 <span>${(typeof t === 'function' ? t('categories.special_weekly') : 'Défi hebdomadaire')}</span>
-            </button>
-            <button type="button" class="challenge-picker-btn" id="btn-challenge-simul">
-                <span class="challenge-picker-icon">🌍</span>
-                <span>${(typeof t === 'function' ? t('simultaneity.challenge_title') : 'Défi de simultanéité')}</span>
             </button>
             <button type="button" class="challenge-picker-btn portrait-day-btn hidden" id="btn-challenge-portrait">
                 <span class="challenge-picker-icon" aria-hidden="true">🖼️</span>
@@ -294,7 +294,7 @@ function initCategories() {
     }
     // Le bouton « Défis » ne lance plus directement le Défi du jour : il
     // déplie/replie un choix entre Défi du jour et Défi hebdomadaire, sous
-    // forme de deux boutons côte à côte sous la grille (voir #challenge-picker
+    // forme de boutons côte à côte sous la grille (voir #challenge-picker
     // en CSS).
     const btnDay = gridSection.querySelector('#btn-daily');
     const challengePicker = gridSection.querySelector('#challenge-picker');
@@ -309,19 +309,11 @@ function initCategories() {
     if (btnChallengeDaily) btnChallengeDaily.onclick = () => startDailyChallenge();
     const btnChallengeWeekly = gridSection.querySelector('#btn-challenge-weekly');
     if (btnChallengeWeekly) btnChallengeWeekly.onclick = () => startWeeklyChallenge();
-    // Le Défi de simultanéité reste VISIBLE tant qu'il est verrouillé, avec
-    // sa condition d'ouverture au clic, plutôt que caché : un mode qu'on ne
-    // voit pas ne donne envie de rien (même parti pris que les verrous
-    // Chrono/Expert, voir renderModeCard).
-    const btnChallengeSimul = gridSection.querySelector('#btn-challenge-simul');
-    if (btnChallengeSimul) {
-        const simulLocked = !getSimultaneityChallengeStatus().unlocked;
-        btnChallengeSimul.classList.toggle('locked', simulLocked);
-        // Toujours activable (le clic explique ce qui l'ouvrira), mais annoncé
-        // comme indisponible plutôt que comme un bouton ordinaire.
-        btnChallengeSimul.setAttribute('aria-disabled', String(simulLocked));
-        btnChallengeSimul.onclick = () => startSimultaneityChallenge();
-    }
+    // Quiz géographique du jour : le défi quotidien du Quiz des pays, lancé directement d'ici
+    // (le retour ramène à l'accueil, comme pour le Quiz historique du jour).
+    const btnChallengeGeoDaily = gridSection.querySelector('#btn-challenge-geo-daily');
+    if (btnChallengeGeoDaily) btnChallengeGeoDaily.onclick = () => startGeoQuizDailyFrom('screen-categories');
+    // Le Quiz de simultanéité vit désormais dans la salle de jeux (carte « Jeux de réflexion »).
     // Portrait du jour : un compagnon non classé du Défi du jour, qui n'apparaît que si la base a des portraits.
     const btnPortrait = gridSection.querySelector('#btn-challenge-portrait');
     if (btnPortrait) {

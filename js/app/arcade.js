@@ -294,6 +294,14 @@ function renderGamesHub() {
             ? t('arcade.best', { score: best[game] }) : t('arcade.no_best');
     });
     renderGamesScope();
+    // Quiz de simultanéité : visible tant qu'il est verrouillé, avec sa condition d'ouverture au clic
+    // (un mode qu'on ne voit pas ne donne envie de rien). Il reste activable, annoncé comme indisponible.
+    const simulCard = document.getElementById('arcade-card-simul-quiz');
+    if (simulCard) {
+        const simulLocked = !getSimultaneityChallengeStatus().unlocked;
+        simulCard.classList.toggle('locked', simulLocked);
+        simulCard.setAttribute('aria-disabled', String(simulLocked));
+    }
     const done = Object.keys(wheelProgress()).length;
     document.getElementById('arcade-best-wheel').textContent = done > 0
         ? t('arcade.wheel_progress', { done, total: CalendarWheel.CALENDARS.length }) : t('arcade.no_best');

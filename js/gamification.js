@@ -108,7 +108,7 @@ const BADGES_CONFIG = [
         id: "flamme_eternelle",
         name: "Flamme Éternelle",
         icon: "🔥",
-        desc: "Maintenir une série de 7 jours consécutifs au Défi du jour.",
+        desc: "Maintenir une série de 7 jours consécutifs au Quiz historique du jour.",
         target: 7
     },
     {
@@ -122,7 +122,7 @@ const BADGES_CONFIG = [
         id: "eclair_temporel",
         name: "Éclair Temporel",
         icon: "⚡",
-        desc: "Terminer un mode Chrono, Expert, Défi du jour ou Défi hebdomadaire en moins de 30 secondes.",
+        desc: "Terminer un mode Chrono, Expert, Quiz historique du jour ou Défi hebdomadaire en moins de 30 secondes.",
         target: 1
     },
     {
@@ -136,7 +136,7 @@ const BADGES_CONFIG = [
     { id: "globe_trotter", name: "Globe-trotter", icon: "🌍", desc: "Maîtriser 50 pays au Quiz des pays.", target: 50 },
     { id: "cartographe", name: "Cartographe", icon: "🗺️", desc: "Maîtriser tous les pays d'un continent au Quiz des pays.", target: 1 },
     { id: "sans_faute_geo", name: "Sans-faute géographe", icon: "🎯", desc: "Réussir sans faute une partie d'au moins 10 questions au Quiz des pays, en difficulté Difficile.", target: 1 },
-    { id: "assidu_geo", name: "Voyageur assidu", icon: "🧭", desc: "Faire le Défi du jour du Quiz des pays 7 jours de suite.", target: 7 },
+    { id: "assidu_geo", name: "Voyageur assidu", icon: "🧭", desc: "Faire le Quiz géographique du jour 7 jours de suite.", target: 7 },
     { id: "flair_detective", name: "Flair de détective", icon: "🔎", desc: "Trouver un pays mystère en 2 essais ou moins.", target: 1 },
     { id: "rafale_savant", name: "Rafale d'érudit", icon: "💨", desc: "Donner 20 bonnes réponses en une Rafale de 60 secondes.", target: 20 },
     // Relief : où est… ? (js/app/physical-maps.js, js/physicalMapsCore.js : badgesEarned).

@@ -43,7 +43,7 @@ var Onboarding = (function () {
         welcome: ["👋 Bienvenue dans HistoriAxe !", "Remets des événements dans l'ordre, retrouve des dates, explore des cartes et des portraits… Un tour rapide en quelques bulles, à passer quand tu veux."],
         path: ["🛤️ Le Chemin du Temps", "Le parcours guidé : 21 mondes, de la Préhistoire à nos jours, niveau après niveau. Chaque niveau rapporte jusqu'à 3 étoiles ★ et des pièces 🪙. Commence par le Monde 0, qui sert de tutoriel."],
         rewards: ["🪙 Pièces, album et amis", "Tes pièces 🪙 et ta série de victoires ⚡ ; la Boutique pour les dépenser ; l'Album de cartes à collectionner ; tes Amis, pour se défier ; et l'Équipe, le coffre commun d'une classe."],
-        daily: ["🎯 Les Défis", "Le Défi du jour : 10 événements à remettre dans l'ordre, en 2 minutes chrono. C'est le point de départ de ta série quotidienne 🔥. Il y a aussi un Défi hebdomadaire et un Défi de simultanéité, avec classement."],
+        daily: ["🎯 Les Défis", "Le Quiz historique du jour : 10 événements à remettre dans l'ordre, en 2 minutes chrono. C'est le point de départ de ta série quotidienne 🔥. Il y a aussi un Quiz géographique du jour, un Défi hebdomadaire et un Portrait du jour."],
         revise: ["🧠 Réviser", "Le jeu retient tes erreurs et te les repropose au bon moment (répétition espacée). Le chiffre entre parenthèses, c'est le nombre d'événements à revoir aujourd'hui."],
         more: ["🕹️ Et aussi…", "La Salle de jeux (arcade : Tetris des siècles, Snake, Pac-Man…), l'Atelier (convertisseurs, calendriers, repères, cartes historiques) et l'Atlas, qui place tous les événements sur une carte."],
         welcome_scolaire: ["👋 Bienvenue, profil Scolaire !", "Les programmes scolaires sont en tête des catégories, et l'accueil reste complet. Remets des événements dans l'ordre, retrouve des dates, explore des cartes… Un tour rapide, à passer quand tu veux."],
@@ -58,7 +58,7 @@ var Onboarding = (function () {
         path_screen: ["🗺️ La carte des mondes", "Touche un monde pour ouvrir ses niveaux. Un niveau enchaîne plusieurs épreuves ; réussis-le pour débloquer le suivant. Le Monde 0 explique comment les historiens découpent le temps : tu peux le passer si tu le connais déjà."],
         modes_play: ["▶ Jouer", "Un seul tap pour lancer ta partie favorite (Classique au départ). Tu peux changer ce mode dans les Réglages."],
         modes: ["🧭 Tous les modes", "En dessous : la frise (Entraînement, Classique…), des défis express (Quiz, Blitz, Curseur…) et des modes pour explorer. Pour débuter, essaie Découverte : la frise sans aucune pression, sans vie en jeu."],
-        first_xp: ["🔥 Bravo, tu as gagné de l'XP !", "Reviens chaque jour jouer le Défi du jour pour garder ta série : plus elle dure longtemps, plus l'XP que tu gagnes est multiplié (visible en haut du menu). Un seul jour manqué, et tout repart à zéro."]
+        first_xp: ["🔥 Bravo, tu as gagné de l'XP !", "Reviens chaque jour jouer le Quiz historique du jour pour garder ta série : plus elle dure longtemps, plus l'XP que tu gagnes est multiplié (visible en haut du menu). Un seul jour manqué, et tout repart à zéro."]
     };
     // Le Défi du jour garde ses clés historiques `onboarding.daily_*`.
     var KEY_PREFIX = { daily_or_categories: 'daily' };

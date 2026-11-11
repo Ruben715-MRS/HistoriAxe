@@ -910,6 +910,13 @@
             <h3 id="games-h-reflexion" data-i18n="games.reflexion_title">Jeux de réflexion</h3>
             <p class="games-section-desc" data-i18n="games.reflexion_desc"></p>
             <div class="arcade-menu">
+            <button type="button" class="arcade-card" id="arcade-card-simul-quiz" onclick="startSimultaneityChallenge()">
+                <span class="arcade-card-icon" aria-hidden="true">🌍</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="simultaneity.challenge_title">Quiz de simultanéité</strong>
+                    <small data-i18n="simultaneity.challenge_desc">Vos événements déjà rencontrés, remis dans l'histoire du monde.</small>
+                </span>
+            </button>
             <button type="button" class="arcade-card" onclick="openMemory('screen-arcade')">
                 <span class="arcade-card-icon" aria-hidden="true">🃏</span>
                 <span class="arcade-card-text">
@@ -3948,7 +3955,7 @@
         <div class="modal-content" style="max-width:420px; text-align:center;">
             <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
                 data-i18n-attr="aria-label:nav.close" onclick="closeDailyResultsModal()">×</span>
-            <div class="modal-title" id="daily-results-title">🌍 Défi du jour terminé !</div>
+            <div class="modal-title" id="daily-results-title">🌍 Quiz historique du jour terminé !</div>
 
             <div class="daily-results-summary">
                 <div class="daily-results-stat">
@@ -4525,13 +4532,13 @@
                     <button type="button" data-value="off" data-i18n="settings.notifications_off">Désactivées</button>
                 </div>
                 <p class="settings-hint" data-i18n="settings.notifications_hint">Rappels pour garder ta série et ne pas
-                    manquer le Défi du jour. Disponible dans l'app iOS (pas sur le web).</p>
+                    manquer le Quiz historique du jour. Disponible dans l'app iOS (pas sur le web).</p>
             </div>
 
             <div class="settings-group hidden" id="settings-group-notif-types">
                 <div class="settings-label" data-i18n="settings.notif_types_label">Quelles notifications ?</div>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_streak">Série en danger (20 h)</span><input type="checkbox" data-notif-type="streak"></label>
-                <label class="notif-type-row"><span data-i18n="settings.notif_type_daily">Défi du jour disponible (9 h)</span><input type="checkbox" data-notif-type="daily"></label>
+                <label class="notif-type-row"><span data-i18n="settings.notif_type_daily">Quiz historique du jour disponible (9 h)</span><input type="checkbox" data-notif-type="daily"></label>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_recap">Récap hebdomadaire (dimanche, 19 h)</span><input type="checkbox" data-notif-type="recap"></label>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_review">Événements à réviser</span><input type="checkbox" data-notif-type="review"></label>
                 <label class="notif-type-row"><span data-i18n="settings.notif_type_duel">Rappel de duel</span><input type="checkbox" data-notif-type="duel"></label>
