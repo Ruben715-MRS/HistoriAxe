@@ -193,7 +193,8 @@ function initCategories() {
         discover: quickAction('btn-discover', '🎲', quickLabel('categories.special_discover', 'Hasard'), 'aria-expanded="false" aria-controls="discover-picker"'),
         resume: quickAction('btn-resume', '▶️', quickLabel('categories.resume', 'Reprendre'), resumeAttrs, !resume),
         revision: quickAction('btn-reviser', '🧠', `${quickLabel('categories.special_revision', 'Réviser')} (${weakCount})`),
-        arcade: quickAction('btn-arcade', '🕹️', quickLabel('arcade.title', 'Salle de jeux')),
+        // « Jeux » (court, sur une ligne) : le titre complet « Salle de jeux » est dans l'infobulle.
+        arcade: quickAction('btn-arcade', '🕹️', quickLabel('categories.qa_arcade', 'Jeux'), `title="${escapeHtml(quickLabel('arcade.title', 'Salle de jeux'))}"`),
         tools: quickAction('btn-tools', '🛠️', quickLabel('tools.title', 'Atelier')),
         // « Réviser » du profil Religieux : pas les révisions, mais la Salle de jeux réduite à « Jeux religieux » (voir openReligiousGames).
         religiousGames: quickAction('btn-religious-games', '🧠', quickLabel('categories.special_revision', 'Réviser')),
@@ -352,6 +353,8 @@ function initCategories() {
                 ${strays}
             `;
     container.appendChild(gridSection);
+    // Boutique (avec les pièces), Album, Amis, Équipe : une ligne sous les boutons ronds.
+    if (layout.rewardsBar && typeof renderRewardsBar === 'function') renderRewardsBar(container, 'screen-categories', { compact: true, append: true });
     refreshHomeChallenges();
     if (layout.today) {
         refreshHomeToday();

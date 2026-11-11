@@ -23,8 +23,10 @@
     const DEFAULT_PROFILE = 'culture';
 
     // Les boutons ronds de l'accueil, par rangée. Les clés sont lues par js/app/categories.js.
-    const ALL_ROW_1 = ['favoris', 'daily', 'discover', 'resume'];
-    const ALL_ROW_2 = ['revision', 'arcade', 'tools', 'atlas'];
+    // Tout public et Scolaire : la première rangée, ce qu'on fait chaque jour (les Défis en tête, qui comptent dans les
+    // classements) ; la seconde, l'exploration.
+    const ALL_ROW_1 = ['daily', 'resume', 'revision', 'arcade'];
+    const ALL_ROW_2 = ['discover', 'tools', 'atlas', 'favoris'];
     // Profil « Religieux » : les outils de « Bible et tradition » de l'Atelier (clés = identifiants d'outil de js/app/tools.js),
     // en trois rangées thématiques : lire et étudier, le temps et l'espace, la loi et la pratique. Les vingt outils y sont
     // tous, directement ou dans le volet d'un bouton (trois choix au plus, sur une ligne) ; Siddour et Zmanim, d'usage
@@ -142,20 +144,20 @@
     const TOURS = {
         culture: [
             { id: 'welcome', target: null },
-            { id: 'path', target: '#btn-path' },
-            { id: 'rewards', target: '.rewards-bar' },
             { id: 'daily_or_categories', target: '#btn-daily' },
             { id: 'revise', target: '#btn-reviser' },
             { id: 'more', target: '#quick-actions-2' },
+            { id: 'rewards', target: '.rewards-bar' },
+            { id: 'path', target: '#btn-path' },
             { id: 'profile', target: '.profile-btn' }
         ],
         scolaire: [
             { id: 'welcome_scolaire', target: null },
-            { id: 'path', target: '#btn-path' },
-            { id: 'rewards', target: '.rewards-bar' },
             { id: 'daily_or_categories', target: '#btn-daily' },
             { id: 'revise', target: '#btn-reviser' },
             { id: 'more', target: '#quick-actions-2' },
+            { id: 'rewards', target: '.rewards-bar' },
+            { id: 'path', target: '#btn-path' },
             { id: 'profile', target: '.profile-btn' }
         ],
         concours: [
