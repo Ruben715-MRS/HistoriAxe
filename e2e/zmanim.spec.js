@@ -214,34 +214,41 @@ test('en hébreu, la carte Chabbat donne la paracha et les jours en hébreu (pas
     await expect(page.locator('#zm-shabbat')).toContainText('vendredi 13 novembre');
 });
 
-test('hilloulot : le maître du jour (documenté), celui de tradition, la veille au soir, et la liste du mois', async ({ page }) => {
+test('hilloulot : un seul volet « Hilloulot », replié, avec le maître du jour (documenté ou de tradition) et la liste du mois', async ({ page }) => {
     await ouvrirZmanim(page, MARSEILLE);
     await page.waitForTimeout(900);
     await page.locator('#zm-date').fill('2026-06-18');                     // 3 Tamouz 5786
     await page.locator('#zm-date').dispatchEvent('change');
-    await expect(page.locator('#zm-hil')).toContainText('Mena\'hem Mendel Schneerson');
-    // repliée par défaut : le nom n'est pas affiché tant qu'on ne l'ouvre pas
+    await expect(page.locator('#zm-hil')).toHaveCount(1);
+    await expect(page.locator('#zm-hil > summary')).toHaveText(/Hilloulot$/);
+    // repliée par défaut : rien n'est affiché tant qu'on ne l'ouvre pas
     expect(await page.locator('#zm-hil').evaluate((d) => d.open)).toBe(false);
-    await expect(page.locator('#zm-hil .zm-hil-item').first()).toBeHidden();
-    await page.locator('#zm-hil summary').click();
-    await expect(page.locator('#zm-hil .zm-hil-item').first()).toBeVisible();
-    await expect(page.locator('#zm-hil')).toContainText('mort en 5754 (1994)');
+    await expect(page.locator('#zm-hil-today')).toBeHidden();
+    await expect(page.locator('#zm-hil-month')).toBeHidden();
+    await page.locator('#zm-hil > summary').click();
+    // le jour d'abord, puis le mois
+    await expect(page.locator('#zm-hil-today')).toContainText('Mena\'hem Mendel Schneerson');
+    await expect(page.locator('#zm-hil-today')).toContainText('mort en 5754 (1994)');
+    await expect(page.locator('#zm-hil-month')).toContainText('Tous les hilloulot de Tamouz');
+    await expect(page.locator('#zm-hil-month')).toContainText('Rachi');
+    const ordre = await page.locator('#zm-hil').evaluate((d) => [...d.children].map((c) => c.id || c.tagName));
+    expect(ordre.slice(0, 3)).toEqual(['SUMMARY', 'zm-hil-today', 'zm-hil-month']);
+    // un maître de tradition
     await page.locator('#zm-date').fill('2026-05-05');                     // 18 Iyar : Lag baOmer
     await page.locator('#zm-date').dispatchEvent('change');
-    await expect(page.locator('#zm-hil')).toContainText('Chim\'on bar Yo\'haï');
-    await expect(page.locator('#zm-hil')).toContainText('date de tradition');
-    // un jour sans hilloula dans la liste : pas de carte, mais la liste du mois reste
+    await expect(page.locator('#zm-hil-today')).toContainText('Chim\'on bar Yo\'haï');
+    await expect(page.locator('#zm-hil-today')).toContainText('date de tradition');
+    // un jour sans hilloula dans la liste : le volet existe, avec le mois seulement
     await page.locator('#zm-date').fill('2026-11-12');
     await page.locator('#zm-date').dispatchEvent('change');
-    await expect(page.locator('#zm-hil')).toHaveCount(0);
-    await expect(page.locator('#zm-hil-month')).toBeVisible();
-    await page.locator('#zm-hil-month summary').click();
-    await expect(page.locator('#zm-hil-month .zm-hil-item').first()).toBeVisible();
+    await expect(page.locator('#zm-hil-today')).toHaveCount(0);
+    await expect(page.locator('#zm-hil-month')).toHaveCount(1);
     // en hébreu : le nom hébreu, et plus de présentation française
     await page.locator('#zm-date').fill('2026-06-18');
     await page.locator('#zm-date').dispatchEvent('change');
     await page.locator('#zm-lang-he').click();
-    await expect(page.locator('#zm-hil')).toContainText('הרבי מליובאוויטש');
+    await page.locator('#zm-hil > summary').click();
+    await expect(page.locator('#zm-hil-today')).toContainText('הרבי מליובאוויטש');
     await expect(page.locator('#zm-hil .zm-hil-bio')).toHaveCount(0);
 });
 

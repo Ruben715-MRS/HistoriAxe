@@ -17295,3 +17295,8 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .zm-hil:not([open]) { padding-top: 0; padding-bottom: 0; gap: 0; }
 .zm-hil-month:not([open]) { padding-bottom: 4px; gap: 0; }
 .zm-options:not([open]) { padding-bottom: 4px; gap: 0; }
+
+.zm-hil { gap: 12px; }
+.zm-hil-part { display: flex; flex-direction: column; gap: 10px; }
+.zm-hil-part + .zm-hil-part { padding-top: 12px; border-top: 1px solid var(--border-soft); }
+.zm-hil-sub { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted-text); }
