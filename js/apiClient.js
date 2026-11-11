@@ -117,6 +117,15 @@ var HistoriAxeAPI = (function () {
                 scope: 'weekly', lang: opts.lang, isoWeek: opts.isoWeek, deviceId: opts.deviceId, limit: opts.limit
             }));
         },
+        // Défi hebdomadaire mixte (15 questions d'histoire, 15 de géographie) : score déclaré, borné par le serveur (api/_lib/geoDaily.js).
+        submitWeeklyMixScore: function (payload) {
+            // payload : { deviceId, pseudo, lang, isoWeek, score, correct, total }
+            return request('POST', '/api/weeklyScores', Object.assign({ kind: 'mix' }, payload));
+        },
+        getWeeklyMixLeaderboard: function (opts) {
+            opts = opts || {};
+            return request('GET', '/api/weeklyLeaderboard' + qs({ kind: 'mix', lang: opts.lang, isoWeek: opts.isoWeek, deviceId: opts.deviceId, limit: opts.limit }));
+        },
         // scope : 'group' (ligue), 'country' (classement national) ou 'world' (mondial) — voir api/league.js
         getWeeklyLeague: function (opts) {
             opts = opts || {};

@@ -63,7 +63,7 @@
     var SPEED_BASE = 300;
     // Les formes de jeu. Chaque question porte sa forme (`kind`) ; le panaché les mélange, « Rafale » et « Survie » changent la règle
     // de la partie (60 secondes pour tout, ou trois vies) et piochent dans les formes rapides.
-    var FORMS = ['qcm', 'flag', 'map', 'mapname', 'typed', 'fete', 'who', 'mystery', 'burst', 'survival', 'mix', 'weak', 'daily', 'neighbor', 'more', 'leader', 'duel'];
+    var FORMS = ['qcm', 'flag', 'map', 'mapname', 'typed', 'fete', 'who', 'mystery', 'burst', 'survival', 'mix', 'weak', 'daily', 'weekly', 'neighbor', 'more', 'leader', 'duel'];
     var QUESTION_KINDS = ['qcm', 'flag', 'map', 'mapname', 'typed', 'fete', 'who', 'mystery', 'neighbor', 'more', 'leader'];
     var MIX_KINDS = ['qcm', 'flag', 'map', 'mapname', 'typed', 'fete', 'who', 'neighbor', 'more'];
     // Ce que le suivi par pays retient : les formes qui demandent de connaître le pays lui-même (pas « plus ou moins », ni les chefs d'État).
@@ -79,6 +79,7 @@
     // Le défi du jour ne se règle pas : le même pour tout le monde.
     var DAILY_PREFS = { zone: 'world', level: 'medium', length: 10, timer: 0 };
     var RUN_MAX = 5;                  // les dernières réponses gardées par pays
+    var WEEKLY_MAX = 20;              // les semaines gardées dans l'état
     var DAILY_MAX = 60;               // les jours gardés dans l'état
 
     var BASE_POINTS = 100;
@@ -235,13 +236,13 @@
     // Le chrono d'une question, en secondes (0 = aucun). Il ne s'applique ni à la Rafale (60 secondes pour tout), ni à la Survie,
     // ni au Pays mystère (six essais), ni à une partie de révision.
     function questionTimer(form, prefs, review) {
-        if (review || form === 'mystery' || form === 'weak' || form === 'daily' || rulesOf(form) !== 'standard') return 0;
+        if (review || form === 'mystery' || form === 'weak' || form === 'daily' || form === 'weekly' || rulesOf(form) !== 'standard') return 0;
         return normalizePrefs(prefs).timer;
     }
 
     // Les formes de question d'une partie : toutes celles permises par `allowed` (par défaut toutes) dans ce que la forme comprend.
     function kindsOf(form, allowed) {
-        var base = form === 'weak' ? MIX_KINDS.filter(function (k) { return k !== 'more'; }) : form === 'mix' || form === 'daily' || form === 'duel' ? MIX_KINDS : form === 'burst' ? BURST_KINDS : form === 'survival' ? SURVIVAL_KINDS : [form];
+        var base = form === 'weak' ? MIX_KINDS.filter(function (k) { return k !== 'more'; }) : form === 'mix' || form === 'daily' || form === 'weekly' || form === 'duel' ? MIX_KINDS : form === 'burst' ? BURST_KINDS : form === 'survival' ? SURVIVAL_KINDS : [form];
         var kinds = allowed ? base.filter(function (k) { return allowed.indexOf(k) !== -1; }) : base.slice();
         return kinds.length ? kinds : ['qcm'];
     }
@@ -249,7 +250,7 @@
     // Une partie : { questions, poolSize }. `form` : une des FORMS. `opts.kinds` : les formes de question permises en panaché, Rafale et
     // Survie (sans carte, on retire `map` et `mapname`). `opts.rng` : générateur aléatoire (les tests le fixent).
     function generateGame(facts, form, prefs, opts) {
-        var p = form === 'daily' ? normalizePrefs(DAILY_PREFS) : normalizePrefs(prefs);
+        var p = form === 'daily' || form === 'weekly' ? normalizePrefs(DAILY_PREFS) : normalizePrefs(prefs);
         var rng = (opts && opts.rng) || Math.random;
         // Les pays à revoir se cherchent dans toute la zone, quelle que soit la difficulté réglée.
         var pool = form === 'weak' ? zoneCountries(facts, p.zone) : quizPool(facts, p);
@@ -317,7 +318,7 @@
         return [form, p.zone, p.level, length, timer].join('|');
     }
 
-    function emptyState() { return { v: 1, best: {}, history: [], countries: {}, daily: {}, forms: {} }; }
+    function emptyState() { return { v: 1, best: {}, history: [], countries: {}, daily: {}, weekly: {}, forms: {} }; }
 
     // L'état des records tel qu'on peut le lire dans le stockage (ou après une fusion) : jamais d'erreur, jamais de valeur absurde.
     function normalizeState(raw) {
@@ -355,6 +356,15 @@
                 var g = raw.daily[d];
                 if (g && typeof g.score === 'number' && isFinite(g.score) && g.score >= 0) {
                     out.daily[d] = { score: Math.round(g.score), correct: Math.max(0, g.correct | 0), total: Math.max(0, g.total | 0) };
+                }
+            });
+        }
+        // Le Défi hebdomadaire : une partie par semaine ISO (« 2026-W46 »), la première compte.
+        if (raw.weekly && typeof raw.weekly === 'object' && !Array.isArray(raw.weekly)) {
+            Object.keys(raw.weekly).filter(function (w) { return /^\d{4}-W\d{2}$/.test(w); }).sort().slice(-WEEKLY_MAX).forEach(function (w) {
+                var g = raw.weekly[w];
+                if (g && typeof g.score === 'number' && isFinite(g.score) && g.score >= 0) {
+                    out.weekly[w] = { score: Math.round(g.score), correct: Math.max(0, g.correct | 0), total: Math.max(0, g.total | 0) };
                 }
             });
         }
@@ -485,6 +495,19 @@
         return n;
     }
 
+    // Enregistre la partie de la semaine. Seule la première compte. Renvoie { state, first }.
+    function recordWeekly(state, week, game) {
+        var next = normalizeState(state);
+        if (next.weekly[week]) return { state: next, first: false };
+        next.weekly[week] = { score: Math.round(game.score), correct: game.correct, total: game.total };
+        addFormStats(next.forms, 'weekly', game);
+        var keep = Object.keys(next.weekly).sort().slice(-WEEKLY_MAX);
+        var weekly = {};
+        keep.forEach(function (w) { weekly[w] = next.weekly[w]; });
+        next.weekly = weekly;
+        return { state: next, first: true };
+    }
+
     // Enregistre la partie du jour. Seule la première compte. Renvoie { state, first }.
     function recordDaily(state, date, game) {
         var next = normalizeState(state);
@@ -503,7 +526,7 @@
         var out = [];
         if (info.mastered >= 50) out.push('globe_trotter');
         if (info.zoneComplete) out.push('cartographe');
-        if (info.rules === 'standard' && info.level === 'hard' && info.total >= 10 && info.correct === info.total && info.form !== 'weak' && info.form !== 'daily') out.push('sans_faute_geo');
+        if (info.rules === 'standard' && info.level === 'hard' && info.total >= 10 && info.correct === info.total && info.form !== 'weak' && info.form !== 'daily' && info.form !== 'weekly') out.push('sans_faute_geo');
         if (info.streak >= 7) out.push('assidu_geo');
         if (info.form === 'mystery' && info.correct >= 1 && info.mysteryTries > 0 && info.mysteryTries <= 2) out.push('flair_detective');
         if (info.form === 'burst' && info.correct >= 20) out.push('rafale_savant');
@@ -516,7 +539,7 @@
         var o = opts || {};
         var base = Math.min(300, Math.round(score / 5));
         if (o.review) base = Math.round(base / 2);
-        return base + (o.newlyMastered || 0) * 10 + (o.dailyFirst ? 100 : 0);
+        return base + (o.newlyMastered || 0) * 10 + (o.dailyFirst || o.weeklyFirst ? 100 : 0);
     }
 
     // Les pays classés par réussite : `ids` (une liste d'identifiants) → les `limit` moins bien réussis (au moins MIN_SEEN fois vus), et les
@@ -552,6 +575,6 @@
         DEFAULT_PREFS: DEFAULT_PREFS, BASE_POINTS: BASE_POINTS, SPEED_BASE: SPEED_BASE, HISTORY_MAX: HISTORY_MAX,
         normalizePrefs: normalizePrefs, quizPool: quizPool, generateGame: generateGame, pointsFor: pointsFor, summarize: summarize,
         configKey: configKey, statsOf: statsOf, countryRanking: countryRanking, progressionOf: progressionOf, DAILY_PREFS: DAILY_PREFS, RUN_MAX: RUN_MAX, trackAnswer: trackAnswer, masteryOf: masteryOf, masteryCounts: masteryCounts,
-        weakTargets: weakTargets, dailyStreak: dailyStreak, recordDaily: recordDaily, badgesEarned: badgesEarned, xpFor: xpFor, emptyState: emptyState, normalizeState: normalizeState, recordGame: recordGame, bestList: bestList
+        weakTargets: weakTargets, dailyStreak: dailyStreak, recordDaily: recordDaily, recordWeekly: recordWeekly, badgesEarned: badgesEarned, xpFor: xpFor, emptyState: emptyState, normalizeState: normalizeState, recordGame: recordGame, bestList: bestList
     };
 });

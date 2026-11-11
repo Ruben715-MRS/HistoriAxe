@@ -1,7 +1,7 @@
 // =========================================================================
 // === HISTORIAXE — LIGUE HEBDOMADAIRE ET CLASSEMENTS (voir api/league.js) ===
 // =========================================================================
-// Quatre onglets. Les trois premiers portent sur le même XP vérifié de la semaine :
+// Cinq onglets. Les trois premiers portent sur le même XP vérifié de la semaine :
 //   - la ligue : un groupe d'une trentaine de joueurs, tiré au hasard, qui se réinitialise chaque lundi ;
 //   - le classement national : les joueurs qui ont déclaré le même pays (choisi ici, une fois) ;
 //   - le classement mondial : tous les joueurs.
@@ -144,6 +144,37 @@ function renderLeagueGeoSubmit() {
     `;
 }
 
+// Le formulaire d'envoi du score du Défi hebdomadaire, quand la partie est jouée mais pas encore classée.
+function renderLeagueWeeklySubmit() {
+    const pseudo = typeof pseudoLoad === 'function' ? pseudoLoad() : '';
+    return `
+        <div class="league-geo-submit">
+            <p class="tool-small">${t('geoquiz.submit_prompt')}</p>
+            <input type="text" id="league-weekly-pseudo" class="form-input" maxlength="20" autocomplete="nickname" value="${escapeHtml(pseudo)}" aria-label="${escapeHtml(t('geoquiz.submit_label'))}">
+            <button type="button" class="btn" onclick="leagueSubmitWeekly()">${t('daily.submit_btn')}</button>
+        </div>
+    `;
+}
+
+function leagueSubmitWeekly() {
+    const input = document.getElementById('league-weekly-pseudo');
+    const pseudo = input ? input.value.trim() : '';
+    if (!pseudo) { if (input) input.focus(); return; }
+    geoQuizSubmitWeeklyScore(pseudo).then(res => { if (res.ok) renderLeagueModal(); });
+}
+
+// Onglet « Défi hebdo » : le classement de la semaine (15 questions d'histoire, 15 de géographie ; score déclaré).
+function renderLeagueWeekly(container) {
+    const week = DailyEngine.getWeeklySeedString();
+    const played = typeof geoQuizStateLoad === 'function' && !!geoQuizStateLoad().weekly[week];
+    HistoriAxeAPI.getWeeklyMixLeaderboard({ lang: currentDailyLang(), isoWeek: week, deviceId: getOrCreateDeviceId(), limit: 20 }).then(res => {
+        if (leagueScope !== 'weekly') return; // l'utilisateur a changé d'onglet entre-temps
+        let html = renderLeagueDailySection(t('league.weekly_title'), res, e => e.correct + '/' + e.total, t('league.weekly_note'));
+        if (res && res.ok && !res.data.me && played) html += renderLeagueWeeklySubmit();
+        container.innerHTML = html;
+    });
+}
+
 function leagueSubmitGeoDaily() {
     const input = document.getElementById('league-geo-pseudo');
     const pseudo = input ? input.value.trim() : '';
@@ -184,10 +215,11 @@ function renderLeagueModal() {
     if (titleEl) titleEl.classList.toggle('hidden', leagueScope !== 'group');
 
     if (leagueScope === 'daily' && hintEl) hintEl.textContent = t('league.daily_hint');
+    if (leagueScope === 'weekly' && hintEl) hintEl.textContent = t('league.weekly_hint');
     const setHintXp = (xp, key, prefix) => {
         if (hintEl) hintEl.innerHTML = (prefix || '') + t(key, { xp: `<strong id="league-my-xp">${xp}</strong>` });
     };
-    if (leagueScope !== 'daily') setHintXp('–', leagueScope === 'group' ? 'league.week_hint' : 'league.week_hint_ranking');
+    if (leagueScope !== 'daily' && leagueScope !== 'weekly') setHintXp('–', leagueScope === 'group' ? 'league.week_hint' : 'league.week_hint_ranking');
 
     const container = document.getElementById('league-list-container');
     if (!container) return;
@@ -200,6 +232,7 @@ function renderLeagueModal() {
     container.innerHTML = `<div class="daily-leaderboard-empty">${t('league.loading')}</div>`;
 
     if (leagueScope === 'daily') { renderLeagueDaily(container); return; }
+    if (leagueScope === 'weekly') { renderLeagueWeekly(container); return; }
 
     const scope = leagueScope;
     const deviceId = getOrCreateDeviceId();

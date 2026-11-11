@@ -10,13 +10,15 @@
 // Le défi du jour n'a pas de chrono, donc pas de bonus de vitesse. Voir js/geoQuizSessionCore.js.
 const MAX_POINTS_PER_QUESTION = 100 + 5 * 10 + 7 * 20;
 const MAX_QUESTIONS = 10; // DAILY_PREFS.length
+const MAX_WEEKLY_QUESTIONS = 30; // le Défi hebdomadaire : 15 questions d'histoire, 15 de géographie (js/geoWeeklyMixCore.js)
 
 // Renvoie { score, correct, total } nettoyés, ou null si le corps n'est pas plausible.
-function sanitizeGeoDaily(body) {
+// `maxQuestions` : 10 pour le Quiz géographique du jour (défaut), 30 pour le Défi hebdomadaire.
+function sanitizeGeoDaily(body, maxQuestions) {
     if (!body || typeof body !== 'object') return null;
     const { score, correct, total } = body;
     if (![score, correct, total].every((n) => Number.isInteger(n))) return null;
-    if (total < 1 || total > MAX_QUESTIONS) return null;
+    if (total < 1 || total > (maxQuestions || MAX_QUESTIONS)) return null;
     if (correct < 0 || correct > total) return null;
     if (score < 0 || score > total * MAX_POINTS_PER_QUESTION) return null;
     // Sans aucune bonne réponse, aucun point ; une bonne réponse vaut au moins 100 points.
@@ -25,4 +27,4 @@ function sanitizeGeoDaily(body) {
     return { score, correct, total };
 }
 
-module.exports = { sanitizeGeoDaily, MAX_POINTS_PER_QUESTION, MAX_QUESTIONS };
+module.exports = { sanitizeGeoDaily, MAX_POINTS_PER_QUESTION, MAX_QUESTIONS, MAX_WEEKLY_QUESTIONS };

@@ -195,6 +195,7 @@ const APP_SHELL_FILES = [
     './js/app/countries.js',
     './js/cityGameCore.js',
     './js/geoDailyMixCore.js',
+    './js/geoWeeklyMixCore.js',
     './js/cityHistoryCore.js',
     './js/cityPhotoCore.js',
     './js/rankOrderCore.js',

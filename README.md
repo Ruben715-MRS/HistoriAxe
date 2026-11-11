@@ -1994,3 +1994,20 @@ classements du jour :
   L'envoi se fait depuis l'écran de fin de la partie ou depuis l'onglet (`geoQuizSubmitDailyScore`).
 
 Tests : `tests/geoDaily.test.js`, `e2e/classement-defi-du-jour.spec.js`.
+
+## Défi hebdomadaire mixte (15 questions d'histoire, 15 de géographie)
+
+Le Défi hebdomadaire n'est plus la frise de 30 événements. C'est une partie de **30 questions**, les mêmes pour tous (dans
+une même langue), jouée dans l'écran du Quiz des pays (`js/modes/geoquiz.js`, forme `weekly`) :
+
+- **15 d'histoire**, trois de chaque format : Quiz « événement → année », Quiz « année → événement », Avant / Après, Blitz
+  (vrai ou faux) et L'intrus. Ce sont les modes qui se jouent par choix multiple. Les modes à saisie ou à geste (Fil du temps,
+  Écart, Curseur, Remise en ordre) et Qui est-ce ? (portrait) ne sont pas repris.
+- **15 de géographie** : 10 du Quiz des pays, 3 des Villes du monde (capitales), 2 de relief.
+
+Le tirage (`js/geoWeeklyMixCore.js`, testé dans `tests/geoWeeklyMixCore.test.js`) a pour graine la semaine ISO. Le score est
+**déclaré** et borné par le serveur (`api/_lib/geoDaily.js`), comme celui du Quiz géographique du jour : un seul score par
+joueur, par semaine et par langue (table `weekly_mix_scores`, `kind: 'mix'` sur `/api/weeklyScores` et
+`/api/weeklyLeaderboard`). Classement dans l'onglet « Défi hebdo » de la ligue. Le jeu de la frise (`js/weekly.js`,
+`api/_lib/weeklyChallenge.js`) n'est plus proposé ; son code et ses tables restent. La ligue (XP vérifié) ne compte plus le
+Défi hebdomadaire.

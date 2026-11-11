@@ -308,7 +308,7 @@ function initCategories() {
     const btnChallengeDaily = gridSection.querySelector('#btn-challenge-daily');
     if (btnChallengeDaily) btnChallengeDaily.onclick = () => startDailyChallenge();
     const btnChallengeWeekly = gridSection.querySelector('#btn-challenge-weekly');
-    if (btnChallengeWeekly) btnChallengeWeekly.onclick = () => startWeeklyChallenge();
+    if (btnChallengeWeekly) btnChallengeWeekly.onclick = () => startGeoQuizWeeklyFrom('screen-categories');
     // Quiz géographique du jour : le défi quotidien du Quiz des pays, lancé directement d'ici
     // (le retour ramène à l'accueil, comme pour le Quiz historique du jour).
     const btnChallengeGeoDaily = gridSection.querySelector('#btn-challenge-geo-daily');

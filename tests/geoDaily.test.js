@@ -22,3 +22,9 @@ test('un corps mal formé est refusé', () => {
     assert.strictEqual(sanitizeGeoDaily({ score: '900', correct: 9, total: 10 }), null);
     assert.strictEqual(sanitizeGeoDaily({ score: 12.5, correct: 1, total: 10 }), null);
 });
+
+test('le Défi hebdomadaire admet jusqu’à 30 questions, le défi du jour 10', () => {
+    assert.deepStrictEqual(sanitizeGeoDaily({ score: 2000, correct: 20, total: 30 }, 30), { score: 2000, correct: 20, total: 30 });
+    assert.strictEqual(sanitizeGeoDaily({ score: 2000, correct: 20, total: 30 }), null);
+    assert.strictEqual(sanitizeGeoDaily({ score: 100, correct: 1, total: 31 }, 30), null);
+});

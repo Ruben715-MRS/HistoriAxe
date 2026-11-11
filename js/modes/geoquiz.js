@@ -37,6 +37,7 @@ let geoQuizStreak = 0;
 let geoQuizReview = false;         // partie de révision (« Rejouer mes erreurs ») : ni record ni historique
 let geoQuizNoRecord = false;       // révision, pays faibles ou défi du jour : la partie n'entre pas dans les records par réglage
 let geoQuizDailyDate = '';         // le jour du défi en cours
+let geoQuizWeekId = '';            // la semaine ISO du Défi hebdomadaire en cours (« 2026-W46 »)
 let geoQuizDuel = null;            // duel à deux : { names, scores, streaks } ; les joueurs se relaient, un par question
 let geoQuizMasteredBefore = null;  // les pays déjà maîtrisés au début de la partie
 let geoQuizRules = 'standard';     // 'standard' | 'burst' | 'survival'
@@ -169,6 +170,9 @@ function geoQuizSetPref(key, value, groupId) {
 
 // Le Quiz géographique du jour lancé hors du menu du Quiz des pays (sélecteur « Défis » de l'accueil) :
 // « Retour » revient à l'écran d'où il a été lancé.
+// Le Défi hebdomadaire (15 questions d'histoire, 15 de géographie), lancé de l'accueil.
+function startGeoQuizWeeklyFrom(from) { geoQuizReturn = from || 'screen-tool-countries'; startGeoQuizForm('weekly'); }
+
 function startGeoQuizDailyFrom(from) { geoQuizReturn = from || 'screen-tool-countries'; startGeoQuizForm('daily'); }
 
 function startGeoQuizForm(form) { geoQuizBegin(GeoQuizSessionCore.FORMS.indexOf(form) === -1 ? 'qcm' : form, null); }
@@ -189,10 +193,11 @@ function geoQuizBegin(form, review) {
     geoQuizClearAuto();
     geoQuizForm = form;
     geoQuizReview = !!review;
-    geoQuizNoRecord = !!review || form === 'weak' || form === 'daily' || form === 'duel';
+    geoQuizNoRecord = !!review || form === 'weak' || form === 'daily' || form === 'weekly' || form === 'duel';
     geoQuizDuel = form === 'duel' && !review ? geoQuizDuelStart() : null;
     geoQuizDailyDate = form === 'daily' ? geoQuizToday() : '';
-    geoQuizGamePrefs = Object.assign({}, form === 'daily' ? core.DAILY_PREFS : geoQuizPrefsNow());
+    geoQuizWeekId = form === 'weekly' ? DailyEngine.getWeeklySeedString() : '';
+    geoQuizGamePrefs = Object.assign({}, form === 'daily' || form === 'weekly' ? core.DAILY_PREFS : geoQuizPrefsNow());
     geoQuizMasteredBefore = geoQuizMasteredIds(geoQuizStateLoad());
     geoQuizRules = review ? 'standard' : core.rulesOf(form);
     geoQuizLives = core.LIVES;
@@ -205,7 +210,7 @@ function geoQuizBegin(form, review) {
     const library = needsMap ? atlasLoadLibrary() : Promise.resolve(true);
     // Le Quiz géographique du jour panache aussi des villes et du relief (voir js/geoDailyMixCore.js) : leurs données se chargent avec lui.
     // Hors ligne, elles manquent peut-être : les pays comblent alors.
-    const extras = form === 'daily' && !review
+    const extras = (form === 'daily' || form === 'weekly') && !review
         ? Promise.all([typeof cityGameLoad === 'function' ? cityGameLoad() : false, typeof physLoad === 'function' ? physLoad() : false])
         : Promise.resolve([false, false]);
     Promise.all([countriesLoad(), library, extras]).then(([ok, libOk, [citiesOk, physOk]]) => {
@@ -223,7 +228,14 @@ function geoQuizBegin(form, review) {
             if (form === 'leader' && typeof StateLeadersCore !== 'undefined') opts.leaders = GeoQuizCore.leadersFrom(StateLeadersCore);
             // Le défi du jour : un tirage fixé par la date, le même pour tous.
             if (form === 'daily') opts.rng = DailyEngine.mulberry32(DailyEngine.hashStringToSeed('historiaxe_geoquiz_' + geoQuizDailyDate));
-            if (form === 'daily' && typeof GeoDailyMixCore !== 'undefined') {
+            if (form === 'weekly') opts.rng = DailyEngine.mulberry32(DailyEngine.hashStringToSeed('historiaxe_geoquizweek_' + geoQuizWeekId));
+            if (form === 'weekly' && typeof GeoWeeklyMixCore !== 'undefined') {
+                questions = GeoWeeklyMixCore.generateWeekly({
+                    facts: countriesData.facts, kinds: opts.kinds, events: geoQuizWeeklyEvents(),
+                    cities: citiesOk ? cityGameData : null, physical: physOk ? { items: physData.items, facts: physData.facts } : null,
+                    text: (key, vars) => t(key, vars), formatYear: formatYear
+                }, opts.rng);
+            } else if (form === 'daily' && typeof GeoDailyMixCore !== 'undefined') {
                 questions = GeoDailyMixCore.generateDaily({
                     facts: countriesData.facts, kinds: opts.kinds,
                     cities: citiesOk ? cityGameData : null, physical: physOk ? { items: physData.items, facts: physData.facts } : null
@@ -354,6 +366,7 @@ function geoQuizLabel(ask, value) {
 // La question en une ligne, pour la liste des erreurs.
 // L'énoncé d'une question à choix multiple. Les villes et le relief du Quiz géographique du jour portent leur sujet (pays, nom du relief).
 function geoQuizAskText(q) {
+    if (q.kind === 'hist') return q.text;
     if (q.kind === 'city') {
         const country = countriesData.facts.find(f => f.iso2 === q.country);
         return t('geoquiz.ask_city', { country: country ? country.n : q.country });
@@ -363,7 +376,7 @@ function geoQuizAskText(q) {
 }
 
 function geoQuizSummary(q) {
-    if (q.kind === 'city' || q.kind === 'relief') return geoQuizAskText(q);
+    if (q.kind === 'city' || q.kind === 'relief' || q.kind === 'hist') return geoQuizAskText(q);
     if (q.kind === 'map') return t('geoquiz.summary_locate', { name: q.clues[0].value });
     if (q.kind === 'mapname') return t('geoquiz.summary_mapname');
     if (q.kind === 'mystery') return t('geoquiz.summary_mystery');
@@ -708,6 +721,10 @@ function geoQuizEnd() {
         const result = geoQuizSaveDaily(summary);
         dailyFirst = result.first;
         record = result.text;
+    } else if (geoQuizForm === 'weekly' && !geoQuizReview) {
+        const result = geoQuizSaveWeekly(summary);
+        dailyFirst = result.first;
+        record = result.text;
     } else if (geoQuizForm === 'weak' && !geoQuizReview) {
         record = t('geoquiz.weak_note');
     } else {
@@ -746,6 +763,7 @@ function geoQuizShowSubmit(show) {
     box.classList.toggle('hidden', !ok);
     if (!ok) return;
     geoQuizEl('geoquiz-pseudo-input').value = typeof pseudoLoad === 'function' ? pseudoLoad() : '';
+    geoQuizEl('geoquiz-pseudo-input').classList.remove('hidden');
     geoQuizEl('geoquiz-submit-btn').disabled = false;
     geoQuizEl('geoquiz-submit-btn').classList.remove('hidden');
     geoQuizEl('geoquiz-submit-feedback').textContent = '';
@@ -767,6 +785,23 @@ function geoQuizSubmitDailyScore(pseudo) {
     });
 }
 
+// Même chose pour le Défi hebdomadaire : le score du premier essai de la semaine, lu dans l'état local.
+function geoQuizSubmitWeeklyScore(pseudo) {
+    const week = DailyEngine.getWeeklySeedString();
+    const game = geoQuizStateLoad().weekly[week];
+    if (!game) return Promise.resolve({ ok: false, status: 0 });
+    if (typeof pseudoSave === 'function') pseudoSave(pseudo);
+    return HistoriAxeAPI.submitWeeklyMixScore({
+        deviceId: getOrCreateDeviceId(),
+        pseudo: pseudo || 'Anonyme',
+        lang: typeof currentDailyLang === 'function' ? currentDailyLang() : 'fr',
+        isoWeek: week,
+        score: game.score,
+        correct: game.correct,
+        total: game.total
+    });
+}
+
 function geoQuizSubmitFromEnd() {
     const input = geoQuizEl('geoquiz-pseudo-input');
     const btn = geoQuizEl('geoquiz-submit-btn');
@@ -774,7 +809,7 @@ function geoQuizSubmitFromEnd() {
     const pseudo = input.value.trim();
     if (!pseudo) { input.focus(); return; }
     btn.disabled = true;
-    geoQuizSubmitDailyScore(pseudo).then(res => {
+    (geoQuizForm === 'weekly' ? geoQuizSubmitWeeklyScore : geoQuizSubmitDailyScore)(pseudo).then(res => {
         if (!res.ok) {
             feedback.textContent = t('daily.submit_error');
             btn.disabled = false;
@@ -788,6 +823,25 @@ function geoQuizSubmitFromEnd() {
         input.classList.add('hidden');
         if (typeof triggerHaptic === 'function') triggerHaptic('success');
     });
+}
+
+// Le Défi hebdomadaire : seule la première partie de la semaine compte. Renvoie { first, text }.
+function geoQuizSaveWeekly(summary) {
+    const result = GeoQuizSessionCore.recordWeekly(geoQuizStateLoad(), geoQuizWeekId, summary);
+    if (!result.first) return { first: false, text: t('geoquiz.weekly_again') };
+    geoQuizStateSave(result.state);
+    if (typeof weeklyChallengeStreakRecordThisWeek === 'function') weeklyChallengeStreakRecordThisWeek();
+    if (typeof syncPushProgress === 'function') syncPushProgress();
+    return { first: true, text: t('geoquiz.weekly_saved', { n: typeof getWeeklyChallengeStreakCount === 'function' ? getWeeklyChallengeStreakCount() : 1 }) };
+}
+
+// Les événements d'où se tirent les 15 questions d'histoire : toute la base officielle, sans les thèmes ni les événements
+// personnalisés (propres à chaque joueur) ni les thèmes au calendrier non grégorien — les mêmes exclusions que le Quiz historique du jour.
+function geoQuizWeeklyEvents() {
+    return (typeof getAllEventsWithLocation === 'function' ? getAllEventsWithLocation() : [])
+        .filter(item => item && item.event && typeof item.event.date === 'number' && !item.event.isCustom
+            && !(item.theme && item.theme.isCustom) && !(item.theme && DailyEngine.EXCLUDED_THEME_IDS.includes(item.theme.id)))
+        .map(item => ({ id: item.event.id, titre: item.event.titre, date: item.event.date, axe: item.event.axe }));
 }
 
 // Le défi du jour : seule la première partie du jour compte. Renvoie { first, text }.
@@ -833,7 +887,7 @@ function geoQuizUnlockBadges(summary, masteredCount, dailyFirst) {
     core.badgesEarned({
         form: geoQuizForm, level: geoQuizGamePrefs.level, rules: geoQuizRules, correct: summary.correct, total: summary.total,
         mysteryTries: mystery.length ? Math.min.apply(null, mystery) : 0, mastered: masteredCount, zoneComplete: zoneComplete,
-        streak: dailyFirst ? core.dailyStreak(state, geoQuizDailyDate) : 0
+        streak: dailyFirst && geoQuizForm === 'daily' ? core.dailyStreak(state, geoQuizDailyDate) : 0
     }).forEach(unlockBadge);
 }
 

@@ -1,4 +1,6 @@
 // POST /api/weeklyScores — soumission du score du Défi hebdomadaire.
+// Défi hebdomadaire actuel (`kind: 'mix'`) : 15 questions d'histoire et 15 de géographie, score DÉCLARÉ et borné (voir api/_lib/geoDaily.js).
+// Le reste de ce fichier (rejeu serveur de la frise de 30 événements) sert l'ancien défi, qui n'est plus proposé.
 //
 // Miroir de api/scores.js (Défi du jour) pour le Défi hebdomadaire : le
 // corps ne contient JAMAIS de score, uniquement les actions brutes du
@@ -17,8 +19,48 @@ const { drawMatches, STALE_DRAW_MESSAGE } = require('./_lib/drawCheck');
 const { getWeeklyChallengeOrderedItems, resolveChallengeWeek, WEEKLY_CHALLENGE_EVENT_COUNT } = require('./_lib/weeklyChallenge');
 const DailyEngine = require('../js/dailyEngine.js');
 const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
+const { sanitizeGeoDaily, MAX_WEEKLY_QUESTIONS } = require('./_lib/geoDaily');
 
 const MAX_ROUNDS = WEEKLY_CHALLENGE_EVENT_COUNT - 1; // 30 événements tirés = 1 ancre gratuite + 29 manches
+
+// Défi hebdomadaire mixte : un seul score par joueur, par semaine et par langue, le premier.
+async function submitMix(res, body) {
+    if (!isValidDeviceId(body.deviceId)) return sendError(res, 400, 'deviceId invalide.');
+    if (typeof body.lang !== 'string' || !SUPPORTED_LANGS.includes(body.lang)) return sendError(res, 400, 'lang invalide.');
+    const clean = sanitizeGeoDaily(body, MAX_WEEKLY_QUESTIONS);
+    if (!clean) return sendError(res, 400, 'Score invalide.');
+    await ensureSchema();
+    const player = await upsertPlayer(body.deviceId, body.pseudo);
+    const week = resolveChallengeWeek(typeof body.isoWeek === 'string' ? body.isoWeek : '', new Date());
+    const inserted = await query(
+        `insert into weekly_mix_scores (player_id, challenge_week, lang, score, correct, total)
+         values ($1,$2,$3,$4,$5,$6)
+         on conflict (player_id, challenge_week, lang) do nothing
+         returning score`,
+        [player.id, week, body.lang, clean.score, clean.correct, clean.total]
+    );
+    const alreadyRanked = inserted.rows.length === 0;
+    let bestScore = clean.score;
+    let bestCorrect = clean.correct;
+    if (alreadyRanked) {
+        const kept = await query(
+            'select score, correct from weekly_mix_scores where player_id = $1 and challenge_week = $2 and lang = $3',
+            [player.id, week, body.lang]
+        );
+        bestScore = kept.rows[0].score;
+        bestCorrect = kept.rows[0].correct;
+    }
+    const rank = await query(
+        `select count(*)::int + 1 as rank from weekly_mix_scores
+         where challenge_week = $1 and lang = $2 and (score > $3 or (score = $3 and correct > $4))`,
+        [week, body.lang, bestScore, bestCorrect]
+    );
+    const total = await query('select count(*)::int as total from weekly_mix_scores where challenge_week = $1 and lang = $2', [week, body.lang]);
+    return res.status(200).json({
+        kind: 'mix', bestScore, alreadyRanked, rank: rank.rows[0].rank, totalPlayers: total.rows[0].total,
+        challengeWeek: week, pseudo: player.pseudo, verified: false,
+    });
+}
 
 module.exports = async (req, res) => {
     if (handlePreflight(req, res)) return;
@@ -29,6 +71,7 @@ module.exports = async (req, res) => {
 
     try {
         const body = await readJsonBody(req);
+        if (body && body.kind === 'mix') return await submitMix(res, body);
         const { deviceId, pseudo, lang, isoWeek } = body || {};
         let rounds = Array.isArray(body && body.rounds) ? body.rounds : [];
 
