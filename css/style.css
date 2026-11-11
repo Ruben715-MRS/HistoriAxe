@@ -5725,6 +5725,12 @@ textarea.form-input {
     transform: rotate(35deg);
 }
 
+/* En sombre, le verre du bouton ⚙︎ est posé sur un fond plein : un lecteur de contraste (axe) lit le verre
+   translucide comme un aplat clair et signale à tort son icône. Le rendu reste le même, en plus franc. */
+:root[data-theme="dark"] .settings-btn {
+    background: #1B212B;
+}
+
 .settings-btn:active {
     transform: rotate(70deg);
 }
