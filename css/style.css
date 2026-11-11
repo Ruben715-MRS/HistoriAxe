@@ -14831,6 +14831,13 @@ body[data-view-profile="religieux"] .league-btn {
 .gen-bar { display: flex; flex-direction: column; align-items: center; margin: 0 auto; }
 .gen-bar #gen-search { width: 100%; max-width: 420px; box-sizing: border-box; }
 .gen-results { width: 100%; justify-content: center; }
+.gen-roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 0 4px; }
+.gen-role-btn { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 13px; cursor: pointer; }
+.gen-role-btn[aria-pressed="true"] { border-color: var(--text-dark); background: var(--surface-2); font-weight: 700; }
+.gen-role-note { margin: 4px 0; font-size: 12px; color: var(--muted-text); text-align: center; }
+.gen-role-list { list-style: decimal inside; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.gen-role-list li { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted-text); }
+.gen-role-list.hidden, .gen-role-note.hidden { display: none; }
 .gen-actions { justify-content: center; }
 .gen-legend { text-align: center; }
 .gen-view { text-align: left; }

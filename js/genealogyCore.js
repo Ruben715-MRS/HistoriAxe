@@ -841,7 +841,24 @@
         return starts.concat(contains).slice(0, limit || 8);
     }
 
+    // --- Les rôles : juges, rois, prophètes, dans l'ordre où le texte les présente ---------------------------------------------------
+    // Des listes de personnes déjà dans l'arbre, pour retrouver d'un coup les juges, les rois ou les prophètes et aller à leur place. L'ordre est celui
+    // du livre (les Juges, puis les Rois) ; pour les prophètes, celui des livres du Tanakh. Ceux que le texte ne rattache à aucune famille ne sont pas
+    // dans l'arbre : ils sont nommés dans la note de chaque liste (ui/fr.json, `genealogy_role_note_*`).
+    var ROLES = {
+        judges: ['othniel', 'ehud', 'deborah', 'barak', 'gideon', 'abimelech_gideon', 'tola', 'jair', 'jephte', 'ibzan', 'elon_zebulon', 'abdon', 'samson', 'eli', 'samuel'],
+        united: ['saul_roi', 'david', 'salomon'],
+        judah: ['rehoboam', 'abijam', 'asa_roi', 'josaphat', 'joram_roi', 'achazia', 'athalie', 'joas', 'amatsia', 'azaria', 'jotham_roi', 'achaz', 'ezechias',
+            'manasse_roi', 'amon_roi', 'josias', 'shallum_josias', 'jehoiakim', 'jeconiah', 'zedekiah'],
+        israel: ['jeroboam', 'nadab_jer', 'baasha', 'elah_israel', 'zimri', 'omri', 'achab', 'achazia_israel', 'joram_israel', 'jehu', 'jehoachaz_israel', 'joas_israel', 'jeroboam_ii'],
+        prophets: ['samuel', 'nathan_prophete', 'elijah', 'elisha', 'isaiah', 'jeremiah', 'ezekiel', 'hosea', 'joel_prophete', 'amos', 'jonah', 'micah', 'nahum', 'habakkuk',
+            'zephaniah', 'haggai', 'zechariah', 'daniel_prophete'],
+        prophetesses: ['sara', 'miriam', 'deborah', 'hannah', 'abigail_carmel', 'esther']
+    };
+    var ROLE_ORDER = ['judges', 'united', 'judah', 'israel', 'prophets', 'prophetesses'];
+
     return {
+        ROLES: ROLES, ROLE_ORDER: ROLE_ORDER,
         PEOPLE: PEOPLE, byId: function (id) { return BY[id] || null; }, childrenOf: childrenOf, ancestorsOf: ancestorsOf,
         descendantsCount: descendantsCount, parentsIds: parentsIds, layout: layout, normalize: normalize, search: search
     };

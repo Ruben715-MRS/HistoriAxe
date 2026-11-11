@@ -2272,3 +2272,27 @@ test('offrandes et sacrifices : le rituel, où et comment (abattage, sang sur l\
     await expect(page.locator('#kor-ritual-card')).toContainText('Rien à manger');
     await expect(page.locator('#kor-ritual-card .kor-ritual-eat')).toHaveCount(0);
 });
+
+test('généalogie : les juges, les rois et les prophètes, dans l\'ordre du texte, avec accès à leur place dans l\'arbre', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Généalogie biblique');
+    expect(await visibleScreen(page)).toBe('screen-tool-genealogy');
+    await expect(page.locator('#gen-roles button')).toHaveText(['Juges', 'Royaume uni', 'Rois de Juda', 'Rois d\'Israël', 'Prophètes', 'Prophétesses']);
+    await expect(page.locator('#gen-role-list')).toBeHidden();
+    await page.locator('#gen-role-judges').click();
+    await expect(page.locator('#gen-role-list button')).toHaveCount(15);
+    await expect(page.locator('#gen-role-list button').first()).toHaveText('Othniel');
+    await expect(page.locator('#gen-role-note')).toContainText('Shamgar');
+    await page.locator('#gen-role-judah').click();
+    await expect(page.locator('#gen-role-list button')).toHaveCount(20);
+    await expect(page.locator('#gen-role-list button').last()).toHaveText('Sédécias');
+    // Un nom mène à sa place dans l\'arbre : sa carte est mise en valeur.
+    await page.locator('#gen-role-list button', { hasText: 'Josaphat' }).click();
+    await expect(page.locator('#gen-stage .gen-card.is-focus')).toContainText('Josaphat');
+    // Les prophétesses sont des femmes ; un second appui sur le bouton referme la liste.
+    await page.locator('#gen-role-prophetesses').click();
+    await expect(page.locator('#gen-role-list button')).toHaveCount(6);
+    await expect(page.locator('#gen-role-list button.is-woman')).toHaveCount(6);
+    await page.locator('#gen-role-prophetesses').click();
+    await expect(page.locator('#gen-role-list')).toBeHidden();
+});

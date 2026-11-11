@@ -55,3 +55,32 @@ test('généalogie : la recherche trouve en français (sans accent) et en hébre
     assert.strictEqual(G.search('אברהם')[0].id, 'abraham');
     assert.deepStrictEqual(G.search('zzzz'), []);
 });
+
+test('les rôles : juges, rois et prophètes sont des personnes de l\'arbre, sans doublon dans une liste', () => {
+    assert.deepEqual(G.ROLE_ORDER, ['judges', 'united', 'judah', 'israel', 'prophets', 'prophetesses']);
+    G.ROLE_ORDER.forEach((role) => {
+        const ids = G.ROLES[role];
+        assert.ok(ids.length >= 3, role);
+        assert.equal(new Set(ids).size, ids.length, role + ' : doublon');
+        ids.forEach((id) => assert.ok(G.byId(id), role + ' : ' + id + ' absent de l\'arbre'));
+    });
+    assert.equal(G.ROLES.judges.length, 15);       // les juges du livre des Juges (sans Shamgar, absent de l'arbre), puis Éli et Samuel
+    assert.deepEqual(G.ROLES.united.map((id) => G.byId(id).fr), ['Saül', 'David', 'Salomon']);
+    assert.equal(G.ROLES.judah[0], 'rehoboam');
+    assert.equal(G.ROLES.judah[G.ROLES.judah.length - 1], 'zedekiah');   // Roboam jusqu'à Sédécias
+    assert.equal(G.ROLES.judah.length, 20);
+    assert.equal(G.ROLES.israel[0], 'jeroboam');
+    assert.equal(G.ROLES.prophets[0], 'samuel');
+    assert.equal(G.ROLES.prophets[G.ROLES.prophets.length - 1], 'daniel_prophete');
+    // Les prophétesses sont des femmes ; les rois de Juda sont des hommes sauf Athalie.
+    G.ROLES.prophetesses.forEach((id) => assert.equal(G.byId(id).sex, 'f', id));
+    G.ROLES.judah.forEach((id) => assert.equal(G.byId(id).sex, id === 'athalie' ? 'f' : 'm', id));
+    // Un roi de Juda est le fils du précédent (sauf Athalie et Joas, et les fils de Josias qui se succèdent).
+    ['abijam', 'asa_roi', 'josaphat', 'joram_roi', 'achazia'].forEach((id, i, list) => assert.equal(G.byId(id).father, i === 0 ? 'rehoboam' : list[i - 1], id));
+});
+test('chaque rôle a son nom et sa note dans ui/fr.json, et l\'écran est branché', () => {
+    const fr = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'ui/fr.json'), 'utf8')).tools;
+    G.ROLE_ORDER.forEach((role) => { assert.ok(fr['genealogy_role_' + role], role); assert.ok(fr['genealogy_role_note_' + role].length > 40, role); });
+    const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
+    ['gen-roles', 'gen-role-note', 'gen-role-list'].forEach((id) => assert.ok(html.includes('id="' + id + '"'), id));
+});

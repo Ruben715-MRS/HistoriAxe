@@ -88,6 +88,7 @@ function toolGenealogyInit() {
     genDir = genDefaultDir();
     genApplyLangButtons();
     genApplyDirButton();
+    genRolesRender();
     // À l'ouverture : Adam et ses trois fils, les autres branches repliées.
     genCollapseAll();
     genScrollTo('adam');
@@ -122,6 +123,7 @@ function genSetLang(lang) {
     try { localStorage.setItem('genealogyLang', genLang); } catch (e) { /* stockage indisponible */ }
     genApplyLangButtons();
     genRender();
+    genRolesRender();
 }
 
 // Les mentions de la carte (mère, concubine…) suivent la langue choisie.
@@ -375,4 +377,42 @@ function genGoTo(id) {
     genOnSearch();
     genRender();
     genScrollTo(target);
+}
+
+// --- Les rôles : juges, rois et prophètes, dans l'ordre du texte ----------------------------------------------------------------------
+// Une rangée de boutons ; le choix affiche la liste numérotée, chaque nom menant à sa place dans l'arbre. Un second appui referme la liste.
+let genRole = '';
+
+function genRolesRender() {
+    const bar = document.getElementById('gen-roles');
+    if (!bar) return;
+    while (bar.firstChild) bar.removeChild(bar.firstChild);
+    GenealogyCore.ROLE_ORDER.forEach(role => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gen-role-btn';
+        btn.id = 'gen-role-' + role;
+        btn.setAttribute('aria-pressed', genRole === role ? 'true' : 'false');
+        btn.textContent = t('tools.genealogy_role_' + role);
+        btn.onclick = () => { genRole = genRole === role ? '' : role; genRolesRender(); };
+        bar.appendChild(btn);
+    });
+    const list = document.getElementById('gen-role-list'), note = document.getElementById('gen-role-note');
+    while (list.firstChild) list.removeChild(list.firstChild);
+    list.classList.toggle('hidden', !genRole);
+    note.classList.toggle('hidden', !genRole);
+    if (!genRole) return;
+    note.textContent = t('tools.genealogy_role_note_' + genRole);
+    GenealogyCore.ROLES[genRole].forEach(id => {
+        const p = GenealogyCore.byId(id);
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gen-result ' + (p.sex === 'f' ? 'is-woman' : 'is-man');
+        b.dataset.id = id;
+        b.textContent = genName(p);
+        b.onclick = () => genGoTo(id);
+        li.appendChild(b);
+        list.appendChild(li);
+    });
 }
