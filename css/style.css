@@ -16810,3 +16810,13 @@ body[data-view-profile="religieux"] .league-btn {
 .lib-he { font-family: 'Frank Ruhl Libre', 'SBL Hebrew', serif; font-size: 1.05em; opacity: 0.85; }
 .lib-body { padding: 0 12px 10px; }
 .lib-trad { font-style: italic; }
+
+/* --- Pur et impur : animaux et aliments --- */
+.food-card.is-pur { border-left: 4px solid #16a34a; }
+.food-card.is-impur { border-left: 4px solid #dc2626; }
+.food-tag-pur { background: #dcfce7; color: #14532d; }
+.food-tag-impur { background: #fee2e2; color: #7f1d1d; }
+.food-checks { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.food-check { display: flex; align-items: baseline; gap: 6px; }
+.food-verdict { margin: 8px 0; }
+.food-verdict.is-ok { border-left: 4px solid #16a34a; }

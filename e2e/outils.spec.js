@@ -26,14 +26,14 @@ async function ouvrir(page, texte) {
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(32);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(33);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
     await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(17);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(18);
     // L'ordre : les personnes, les lieux, les mesures, les offrandes (du concret), puis trois sections purement littéraires : les textes, le dictionnaire, la guématria (le dictionnaire avant la guématria, vers laquelle il renvoie).
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Bibliothèque juive', 'Hassidout', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Tsaraat : la plaie biblique', 'Textes essentiels', 'Calendrier hébraïque et fêtes', 'Michkan et Mikdash', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria', 'Torah : le rouleau', 'Tanakh : les livres']);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Bibliothèque juive', 'Hassidout', 'Pur et impur : animaux et aliments', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Tsaraat : la plaie biblique', 'Textes essentiels', 'Calendrier hébraïque et fêtes', 'Michkan et Mikdash', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria', 'Torah : le rouleau', 'Tanakh : les livres']);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
@@ -2384,4 +2384,43 @@ test('bibliothèque juive : œuvres par période ou par genre, recherche, fiche,
     await expect(page.locator('#tr-stage .tr-card.is-focus .tr-name')).toContainText('Moché de Léon');
     await page.locator('#screen-tool-transmission .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tool-library');
+});
+
+
+test('pur et impur : signes, tableau filtré, oiseaux, sauterelles, mélanges', async ({ page }) => {
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Pur et impur' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-foodlaws');
+    expect(await page.locator('#screen-tool-foodlaws').innerText()).not.toContain('tools.');
+    // Signes : cinq fiches ; la première parle du pied fendu et de la rumination.
+    await expect(page.locator('#tool-food-body [data-sign]')).toHaveCount(5);
+    await expect(page.locator('#tool-food-body [data-sign="terre"]')).toContainText('rumination');
+    // Animaux : filtrer les quadrupèdes interdits donne les quatre à un seul signe.
+    await page.locator('#tool-food-tab-animaux').click();
+    await expect(page.locator('#food-rows .kor-card')).toHaveCount(await page.evaluate(() => FoodLawsData.ANIMALS.length));
+    await page.locator('#food-f-cat').selectOption('terre');
+    await page.locator('#food-f-status').selectOption('impur');
+    await expect(page.locator('#food-rows .kor-card')).toHaveCount(4);
+    await expect(page.locator('#food-rows')).toContainText('Le porc');
+    await page.locator('#food-f-signs').selectOption('hoof');
+    await expect(page.locator('#food-rows .kor-card')).toHaveCount(1);
+    await page.locator('#food-reset').click();
+    await expect(page.locator('#food-rows .kor-card')).toHaveCount(await page.evaluate(() => FoodLawsData.ANIMALS.length));
+    // Oiseaux : 22 noms ; ceux du Deutéronome seul sont deux.
+    await page.locator('#tool-food-tab-oiseaux').click();
+    await expect(page.locator('#food-b-rows .kor-card')).toHaveCount(22);
+    await page.locator('#food-f-source').selectOption('dt');
+    await expect(page.locator('#food-b-rows .kor-card')).toHaveCount(2);
+    // Sauterelles : tous les signes cochés donnent un verdict positif.
+    await page.locator('#tool-food-tab-sauterelles').click();
+    await expect(page.locator('#food-locust-verdict')).toContainText('Il manque');
+    for (const id of ['legs', 'jump', 'wings', 'cover']) await page.locator('#food-locust-' + id).check();
+    await expect(page.locator('#food-locust-verdict')).toContainText('quatre signes sont réunis');
+    // Mélanges : viande et lait.
+    await page.locator('#tool-food-tab-melanges').click();
+    await page.locator('#food-f-mix').selectOption('viande');
+    await expect(page.locator('#food-m-rows .kor-card')).toHaveCount(1);
+    await expect(page.locator('#food-m-rows')).toContainText('trois');
+    await page.locator('#screen-tool-foodlaws .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tools');
 });

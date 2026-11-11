@@ -12,7 +12,7 @@
 // 'install' recharge tout depuis le réseau. Un pack de langue ou un texte
 // d'UI modifié qui ne s'affiche pas malgré un déploiement réussi est
 // généralement le signe que l'un de ces deux numéros n'a pas été incrémenté.
-const CACHE_VERSION = '1.4.523';
+const CACHE_VERSION = '1.4.524';
 const APP_SHELL_CACHE = `historiaxe-shell-v${CACHE_VERSION}`;
 const DATA_CACHE = 'historiaxe-data-v1.0.197';
 
@@ -244,6 +244,9 @@ const APP_SHELL_FILES = [
     './js/app/korbanot.js',
     './js/korbanotRitualData.js',
     './js/app/korbanot-ritual.js',
+    './js/foodLawsData.js',
+    './js/foodLawsCore.js',
+    './js/app/foodlaws.js',
     './js/statutsData.js',
     './js/statutsCore.js',
     './js/app/statuts.js',

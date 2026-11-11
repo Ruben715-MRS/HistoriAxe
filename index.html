@@ -1726,6 +1726,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">📿</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.hassidout_title"></strong><small data-i18n="tools.hassidout_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('foodlaws', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">🥩</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.food_title"></strong><small data-i18n="tools.food_desc"></small></span>
+            </button>
             <button type="button" class="arcade-card" onclick="openTool('statuts', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">💍</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.statuts_title"></strong><small data-i18n="tools.statuts_desc"></small></span>
@@ -2762,6 +2766,15 @@
         </div>
     </div>
 
+    <div id="screen-tool-foodlaws" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('foodlaws')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.food_title">Pur et impur : animaux et aliments</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.food_intro"></p>
+        <div class="tool-panel kor-panel">
+            <div class="tool-history-chips" id="tool-food-tabs" role="group" aria-label="Choisir une partie" data-i18n-attr="aria-label:tools.food_tabs_aria"></div>
+            <div id="tool-food-body" class="kor-body"></div>
+        </div>
+    </div>
     <div id="screen-tool-statuts" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('statuts')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.statuts_title">Statuts et unions</h2>
@@ -4816,6 +4829,9 @@
     <script src="js/app/korbanot.js"></script>
     <script src="js/korbanotRitualData.js"></script>
     <script src="js/app/korbanot-ritual.js"></script>
+    <script src="js/foodLawsData.js"></script>
+    <script src="js/foodLawsCore.js"></script>
+    <script src="js/app/foodlaws.js"></script>
     <script src="js/statutsData.js"></script>
     <script src="js/statutsCore.js"></script>
     <script src="js/app/statuts.js"></script>
