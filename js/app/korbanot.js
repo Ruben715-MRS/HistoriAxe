@@ -1,14 +1,14 @@
 // =========================================================================
 // === LES KORBANOT : OFFRANDES ET SACRIFICES (écran de l'Atelier, groupe « Bible et tradition ») ===
 // =========================================================================
-// Sept onglets, comme « Textes de référence » : (1) le tableau des offrandes, à filtrer ; (2) le moussaf, où l'on coche des jours pour obtenir les
+// Huit onglets, comme « Textes de référence » : (1) le tableau des offrandes, à filtrer ; (2) le moussaf, où l'on coche des jours pour obtenir les
 // totaux ; (3) les mena'hot et les libations : ce qui accompagne chaque animal (farine, huile, vin), à additionner, et les quatorze offrandes de farine,
 // à filtrer ; (4) les animaux, espèces et âges ; (5) les princes de l'inauguration de l'autel ; (6) les vingt-quatre dons au cohen, avec le calcul des
-// prélèvements et dîmes et celui du rachat des premiers-nés ; (7) les prémices, avec la procession pas à pas. Les données sont dans
+// prélèvements et dîmes et celui du rachat des premiers-nés ; (7) les prémices, avec la procession pas à pas ; (8) le rituel : où et comment (js/korbanotRitualData.js, js/app/korbanot-ritual.js). Les données sont dans
 // js/korbanotData.js, les calculs dans js/korbanotCore.js (testés), les textes de l'écran sous `tools.korbanot_*` de ui/fr.json. Les mots hébreux
 // qui ont une fiche dans le dictionnaire (js/app/lexicon.js) y renvoient ; le retour ramène ici. Tout passe par textContent, jamais par du HTML.
 
-const KOR_TABS = ['offrandes', 'moussaf', 'menahot', 'animaux', 'princes', 'dons', 'premices'];
+const KOR_TABS = ['offrandes', 'moussaf', 'menahot', 'animaux', 'princes', 'dons', 'premices', 'rituel'];
 let korTab = 'offrandes';
 const korState = {
     filters: { type: 'all', scope: 'all', species: 'all', sex: 'all', duty: 'all', holiness: 'all', query: '' },
@@ -95,7 +95,7 @@ function korRender() {
     const body = toolEl('tool-korbanot-body');
     toolClear(body);
     body.appendChild(korNode('p', 'tool-small', t('tools.korbanot_lead_' + korTab)));
-    ({ offrandes: korRenderOfferings, moussaf: korRenderMoussaf, menahot: korRenderMenahot, animaux: korRenderAnimals, princes: korRenderPrinces, dons: korRenderGifts, premices: korRenderFirstFruits })[korTab](body);
+    ({ offrandes: korRenderOfferings, moussaf: korRenderMoussaf, menahot: korRenderMenahot, animaux: korRenderAnimals, princes: korRenderPrinces, dons: korRenderGifts, premices: korRenderFirstFruits, rituel: korRenderRitual })[korTab](body);
 }
 
 // =====================================================================================================================================

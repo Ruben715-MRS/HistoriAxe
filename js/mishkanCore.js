@@ -236,6 +236,73 @@
     // Le lien avec l'année : trois fêtes de pèlerinage et deux jeûnes (Deutéronome 16:16 ; voir le calendrier hébraïque).
     var TEMPLE_CALENDAR = ['pessah', 'chavouot', 'souccot', 'tamouz17', 'tichabav'];
 
+    // --- Les vêtements vus de près -------------------------------------------------------------------------------------------
+    // Les vêtements dont on peut afficher un détail agrandi quand on les choisit (le pectoral, la plaque d'or, la robe, l'éphod, la tunique).
+    var ZOOM_GARMENTS = ['hoshen', 'tsits', 'meil', 'efod', 'ketonet'];
+    // La plaque d'or (Exode 28:36) : le texte écrit « קדש ליהוה » (sans vav : « Consacré à l'Éternel ») ; le Rambam la décrit en deux lignes, le Nom en haut et
+    // « קדש ל » en dessous (Klei HaMikdash 9:1) ; les Sages la veulent large de deux doigts et posée sur le front, d'une oreille à l'autre (Chabbat 63b).
+    var TSITS = { torah: 'קדש ליהוה', lines: ['יהוה', 'קדש ל'], fingers: 2 };
+    // Les deux pierres de choham des épaulettes de l'éphod : six noms sur chacune, dans l'ordre de naissance (Exode 28:9-12 ; Rachi ; Sotah 36a).
+    var EFOD_STONES = [
+        ['ראובן', 'שמעון', 'לוי', 'יהודה', 'דן', 'נפתלי'],
+        ['גד', 'אשר', 'יששכר', 'זבולון', 'יוסף', 'בנימין']
+    ];
+    // Le bord de la robe : une clochette d'or, puis une grenade, en alternance (Exode 28:33-34).
+    var ROBE_HEM = ['bell', 'pomegranate'];
+
+    // --- Le camp d'Israël (Nombres 1 à 4 ; 26) ----------------------------------------------------------------------------------
+    // Les douze tribus autour du Tabernacle, trois par côté, avec leur recensement (Nombres 1, puis 26) et leur bannière selon le Midrash
+    // (Bamidbar Rabba 2:7 : la couleur et le signe de chaque drapeau). `pos` : la place dans le bras du camp (0 = au nord ou à l'ouest du bras).
+    var TRIBES = [
+        { id: 'juda', fr: 'Juda', he: 'יהודה', side: 'east', pos: 0, nb1: 74600, nb26: 76500, color: '#5DADE2', colorFr: 'bleu ciel', sign: 'le lion' },
+        { id: 'issakhar', fr: 'Issakhar', he: 'יששכר', side: 'east', pos: 1, nb1: 54400, nb26: 64300, color: '#1B2A5C', colorFr: 'bleu nuit', sign: 'le soleil et la lune' },
+        { id: 'zabulon', fr: 'Zabulon', he: 'זבולון', side: 'east', pos: 2, nb1: 57400, nb26: 60500, color: '#F1F1F1', colorFr: 'blanc', sign: 'le navire' },
+        { id: 'gad', fr: 'Gad', he: 'גד', side: 'south', pos: 0, nb1: 45650, nb26: 40500, color: '#808080', colorFr: 'gris', sign: 'le bataillon' },
+        { id: 'simeon', fr: 'Siméon', he: 'שמעון', side: 'south', pos: 1, nb1: 59300, nb26: 22200, color: '#2E7D4F', colorFr: 'vert', sign: 'Chékhem' },
+        { id: 'ruben', fr: 'Ruben', he: 'ראובן', side: 'south', pos: 2, nb1: 46500, nb26: 43730, color: '#C0392B', colorFr: 'rouge', sign: 'les doudaïm (mandragores)' },
+        { id: 'ephraim', fr: 'Éphraïm', he: 'אפרים', side: 'west', pos: 0, nb1: 40500, nb26: 32500, color: '#1C1C1C', colorFr: 'noir comme le jais', sign: 'le taureau' },
+        { id: 'manasse', fr: 'Manassé', he: 'מנשה', side: 'west', pos: 1, nb1: 32200, nb26: 52700, color: '#2E2E2E', colorFr: 'noir comme le jais', sign: 'le réem' },
+        { id: 'benjamin', fr: 'Benjamin', he: 'בנימין', side: 'west', pos: 2, nb1: 35400, nb26: 45600, color: '#9B7E64', colorFr: 'mélange de couleurs', sign: 'le loup' },
+        { id: 'naphtali', fr: 'Naphtali', he: 'נפתלי', side: 'north', pos: 0, nb1: 53400, nb26: 45400, color: '#E8A0A8', colorFr: 'rouge pâle', sign: 'la gazelle' },
+        { id: 'acher', fr: 'Acher', he: 'אשר', side: 'north', pos: 1, nb1: 41500, nb26: 53400, color: '#D8B64A', colorFr: 'pierre précieuse', sign: "l'olivier" },
+        { id: 'dan', fr: 'Dan', he: 'דן', side: 'north', pos: 2, nb1: 62700, nb26: 64400, color: '#2D4B9A', colorFr: 'bleu saphir', sign: 'le serpent' }
+    ];
+    // Les quatre camps : la tribu qui porte la bannière (Nombres 2:3, 10, 18, 25).
+    var CAMP_SIDES = {
+        east: { head: 'juda', ref: 'Nombres 2:3-9' }, south: { head: 'ruben', ref: 'Nombres 2:10-16' },
+        west: { head: 'ephraim', ref: 'Nombres 2:18-24' }, north: { head: 'dan', ref: 'Nombres 2:25-31' }
+    };
+    // Les Lévites campent entre le Tabernacle et les tribus (Nombres 2:17 ; 3:21-39 ; 4:34-49). `month` : les mâles d'un mois et plus ; `work` : de trente à
+    // cinquante ans. Moïse, Aaron et ses fils campent à l'est, devant l'entrée (3:38).
+    var LEVITES = [
+        { id: 'merari', fr: 'Mérari', he: 'מררי', side: 'north', month: 6200, work: 3200, ref: 'Nombres 3:33-37 ; 4:42-45', duty: 'les planches, les barres, les piliers et les socles du Tabernacle, et les piliers de la cour' },
+        { id: 'guerchon', fr: 'Guerchon', he: 'גרשון', side: 'west', month: 7500, work: 2630, ref: 'Nombres 3:21-26 ; 4:38-41', duty: 'le Tabernacle et sa tente, les couvertures, les rideaux, et les toiles de la cour' },
+        { id: 'kehat', fr: 'Kéhat', he: 'קהת', side: 'south', month: 8600, work: 2750, ref: 'Nombres 3:27-32 ; 4:34-37', duty: "l'arche, la table, la ménorah, les autels et les ustensiles" },
+        { id: 'moise', fr: 'Moïse, Aaron et ses fils', he: 'משה ואהרן ובניו', side: 'east', ref: 'Nombres 3:38', duty: 'la garde du sanctuaire' }
+    ];
+    var LEVITES_TOTAL_TEXT = 22000;   // Nombres 3:39 ; les trois familles font 22 300 : les Sages écartent 300 premiers-nés lévites (Rachi sur 3:39)
+
+    function tribe(id) { for (var i = 0; i < TRIBES.length; i++) if (TRIBES[i].id === id) return TRIBES[i]; return null; }
+    function tribesOf(side) { return TRIBES.filter(function (t) { return t.side === side; }).sort(function (a, b) { return a.pos - b.pos; }); }
+    function sum(list, key) { return list.reduce(function (n, x) { return n + x[key]; }, 0); }
+    // Le total d'un camp, dans l'un des deux recensements (`key` : 'nb1' ou 'nb26').
+    function campTotal(side, key) { return sum(tribesOf(side), key); }
+
+    // --- Les lieux, du plus large au plus saint (Michna, Kélim 1:6-9) -------------------------------------------------------------
+    var HOLINESS = [
+        { id: 'israel', he: 'ארץ ישראל', fr: "La terre d'Israël", text: "Le Omer, les prémices et les deux pains de Chavouot ne s'offrent qu'à partir de ses récoltes." },
+        { id: 'walled', he: 'ערים מוקפות חומה', fr: 'Les villes fortifiées depuis Josué', text: "On en écarte le métsora, et on n'y fait pas entrer un mort." },
+        { id: 'jerusalem', he: 'ירושלים', fr: "L'intérieur des murailles de Jérusalem", text: "On y mange les kodachim kalim (sacrifices de moindre sainteté) et le maasser chéni." },
+        { id: 'mount', he: 'הר הבית', fr: 'Le mont du Temple', text: "Celui qui a un écoulement (zav), la femme nidda ou l'accouchée n'y pénètrent pas." },
+        { id: 'hel', he: 'חיל', fr: "Le 'hel", text: "Le non-juif et celui qui s'est rendu impur au contact d'un mort n'y entrent pas." },
+        { id: 'women', he: 'עזרת נשים', fr: 'Le parvis des femmes', text: "Le tevoul yom n'y pénètre pas. La personne impure qui y est entrée n'est pas tenue d'apporter un sacrifice." },
+        { id: 'israelites', he: 'עזרת ישראל', fr: "Le parvis d'Israël", text: "Le mé'houssar kippourim n'y entre pas. La personne impure qui y est entrée doit apporter un sacrifice." },
+        { id: 'priests', he: 'עזרת כהנים', fr: 'Le parvis des Cohanim', text: "Le simple juif n'y pénètre que pour les besoins de son offrande (semikha, abattage et balancement)." },
+        { id: 'between', he: 'בין האולם ולמזבח', fr: "Entre l'entrée du Tabernacle et l'autel", text: "Un cohen qui porte un défaut ou qui laisse pousser ses cheveux n'y entre pas." },
+        { id: 'sanctuary', he: 'היכל', fr: 'Le Tabernacle (Saint) et son entrée', text: "Un cohen n'y entre qu'après l'ablution de ses mains et de ses pieds." },
+        { id: 'holies', he: 'קדש הקדשים', fr: 'Le Saint des saints', text: "Seul le grand prêtre y pénètre, le jour de Yom Kippour, au cours du service." }
+    ];
+
     // --- La conversion en mètres --------------------------------------------------------------------------------------------
     // Trois avis sur la longueur de la coudée (voir js/measuresCore.js) : on lui demande la valeur plutôt que de la recopier.
     var CUBIT_OPINIONS = ['nae', 'feinstein', 'hazon'];
@@ -278,7 +345,8 @@
     return {
         COURT: COURT, TABERNACLE: TABERNACLE, ALTAR: ALTAR, GOLD_ALTAR: GOLD_ALTAR, ARK: ARK, TABLE: TABLE, MENORAH: MENORAH, HOSHEN: HOSHEN,
         PLAN: PLAN, SIZES: SIZES, HOSHEN_STONES: HOSHEN_STONES, displayColumn: displayColumn, readableOn: readableOn, CURTAINS: CURTAINS, ITEMS: ITEMS, UTENSIL_ORDER: UTENSIL_ORDER, STRUCTURE: STRUCTURE, STRUCTURE_ORDER: STRUCTURE_ORDER, LAYERS: LAYERS,
-        GARMENTS: GARMENTS, YOM_KIPPUR_GARMENTS: YOM_KIPPUR_GARMENTS,
+        GARMENTS: GARMENTS, YOM_KIPPUR_GARMENTS: YOM_KIPPUR_GARMENTS, ZOOM_GARMENTS: ZOOM_GARMENTS, TSITS: TSITS, EFOD_STONES: EFOD_STONES, ROBE_HEM: ROBE_HEM,
+        TRIBES: TRIBES, CAMP_SIDES: CAMP_SIDES, LEVITES: LEVITES, LEVITES_TOTAL_TEXT: LEVITES_TOTAL_TEXT, tribe: tribe, tribesOf: tribesOf, campTotal: campTotal, HOLINESS: HOLINESS,
         TEMPLE_COLUMNS: TEMPLE_COLUMNS, TEMPLE_ROWS: TEMPLE_ROWS, TEMPLE_QUOTE: TEMPLE_QUOTE, TEMPLE_CALENDAR: TEMPLE_CALENDAR,
         CUBIT_OPINIONS: CUBIT_OPINIONS, cubitMetres: cubitMetres, metres: metres, planItem: planItem, overlaps: overlaps,
         garmentsOf: garmentsOf, plankCount: plankCount, socketCount: socketCount
