@@ -2287,6 +2287,13 @@
             <p class="geoquiz-detail" id="geoquiz-detail"></p>
             <p class="geoquiz-record" id="geoquiz-record"></p>
             <p class="geoquiz-record" id="geoquiz-reward"></p>
+            <!-- Quiz géographique du jour : envoi du score au classement (score déclaré, voir api/_lib/geoDaily.js). -->
+            <div class="geoquiz-submit hidden" id="geoquiz-submit">
+                <label class="form-label" for="geoquiz-pseudo-input" data-i18n="geoquiz.submit_label">Ton pseudo pour le classement</label>
+                <input type="text" id="geoquiz-pseudo-input" class="form-input" maxlength="20" autocomplete="nickname">
+                <button type="button" class="btn" id="geoquiz-submit-btn" onclick="geoQuizSubmitFromEnd()" data-i18n="daily.submit_btn">Envoyer mon score</button>
+                <p class="tool-small" id="geoquiz-submit-feedback" role="status" aria-live="polite"></p>
+            </div>
             <h3 class="geoquiz-setting-title" id="geoquiz-errors-title"></h3>
             <ul class="geoquiz-list geoquiz-errors" id="geoquiz-errors"></ul>
             <button type="button" class="btn" onclick="geoQuizReplay()" data-i18n="geoquiz.replay">Rejouer</button>
@@ -4222,6 +4229,7 @@
                 <button type="button" data-value="group" data-i18n="league.tab_group">Ligue de la semaine</button>
                 <button type="button" data-value="country" data-i18n="league.tab_country">Classement national</button>
                 <button type="button" data-value="world" data-i18n="league.tab_world">Classement mondial</button>
+                <button type="button" data-value="daily" data-i18n="league.tab_daily">Défi du jour</button>
             </div>
             <h2 id="league-title" style="font-size:20px; margin-bottom:5px; color:var(--text-dark);" data-i18n="league.title">🥇 Ta ligue
                 de la semaine</h2>

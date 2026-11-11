@@ -692,6 +692,7 @@ function geoQuizEnd() {
     }
     geoQuizEl('geoquiz-record').textContent = record;
     geoQuizEl('geoquiz-reward').textContent = geoQuizReward(summary, dailyFirst);
+    geoQuizShowSubmit(dailyFirst);
     streakOnGameFinished();
     geoQuizRenderErrors();
     geoQuizEl('geoquiz-score').focus({ preventScroll: true });
@@ -711,6 +712,59 @@ function geoQuizEndDuel() {
     geoQuizEl('geoquiz-errors').replaceChildren();
     geoQuizEl('geoquiz-replay-errors').classList.add('hidden');
     geoQuizEl('geoquiz-score').focus({ preventScroll: true });
+}
+
+// --- Le classement du Quiz géographique du jour (score déclaré : le serveur le borne mais ne le rejoue pas) ---
+
+// Le formulaire d'envoi, montré après la première partie du jour quand le classement est joignable.
+function geoQuizShowSubmit(show) {
+    const box = geoQuizEl('geoquiz-submit');
+    const ok = show && typeof HistoriAxeAPI !== 'undefined' && HistoriAxeAPI.isConfigured();
+    box.classList.toggle('hidden', !ok);
+    if (!ok) return;
+    geoQuizEl('geoquiz-pseudo-input').value = typeof pseudoLoad === 'function' ? pseudoLoad() : '';
+    geoQuizEl('geoquiz-submit-btn').disabled = false;
+    geoQuizEl('geoquiz-submit-btn').classList.remove('hidden');
+    geoQuizEl('geoquiz-submit-feedback').textContent = '';
+}
+
+// Envoie au classement le score du PREMIER essai du jour, lu dans l'état local. Renvoie une promesse de { ok, data }.
+function geoQuizSubmitDailyScore(pseudo) {
+    const today = geoQuizToday();
+    const game = geoQuizStateLoad().daily[today];
+    if (!game) return Promise.resolve({ ok: false, status: 0 });
+    if (typeof pseudoSave === 'function') pseudoSave(pseudo);
+    return HistoriAxeAPI.submitGeoDailyScore({
+        deviceId: getOrCreateDeviceId(),
+        pseudo: pseudo || 'Anonyme',
+        date: today,
+        score: game.score,
+        correct: game.correct,
+        total: game.total
+    });
+}
+
+function geoQuizSubmitFromEnd() {
+    const input = geoQuizEl('geoquiz-pseudo-input');
+    const btn = geoQuizEl('geoquiz-submit-btn');
+    const feedback = geoQuizEl('geoquiz-submit-feedback');
+    const pseudo = input.value.trim();
+    if (!pseudo) { input.focus(); return; }
+    btn.disabled = true;
+    geoQuizSubmitDailyScore(pseudo).then(res => {
+        if (!res.ok) {
+            feedback.textContent = t('daily.submit_error');
+            btn.disabled = false;
+            return;
+        }
+        const d = res.data;
+        feedback.textContent = d.alreadyRanked
+            ? t('daily.submit_already', { rank: d.rank, total: d.totalPlayers, score: d.bestScore })
+            : t('daily.submit_success', { rank: d.rank, total: d.totalPlayers });
+        btn.classList.add('hidden');
+        input.classList.add('hidden');
+        if (typeof triggerHaptic === 'function') triggerHaptic('success');
+    });
 }
 
 // Le défi du jour : seule la première partie du jour compte. Renvoie { first, text }.

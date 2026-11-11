@@ -1978,3 +1978,19 @@ Tailwind dans `index.html`/`js/*.js` ou de `tailwind.config.js`, relancez
 Material Symbols sont pour la même raison auto-hébergées
 (`css/fonts.css` + `assets/fonts/`) plutôt que chargées depuis
 `fonts.googleapis.com`.
+
+## Classements du jour (onglet « Défi du jour » de la ligue)
+
+L'onglet « Défi du jour » de la fenêtre de la ligue (`js/league.js: renderLeagueDaily`) affiche ensemble les deux
+classements du jour :
+
+- **Quiz historique du jour** : score **vérifié** (le serveur rejoue la partie, `api/scores.js`,
+  `api/leaderboard.js`).
+- **Quiz géographique du jour** : score **déclaré**. Le serveur ne sait pas rejouer le Quiz des pays (neuf formes de
+  question, cartes, saisie libre) : il se contente de borner le score (`api/_lib/geoDaily.js: sanitizeGeoDaily`) et de
+  ne garder que le premier score du joueur chaque jour (table `geo_daily_scores`, un tirage commun donc sans langue).
+  Le classement l'indique (« Score déclaré »). Mêmes routes, avec `kind: 'geo'` (POST `/api/scores`,
+  GET `/api/leaderboard?kind=geo`) : le dossier `api/` compte déjà 12 fonctions, la limite du plan gratuit de Vercel.
+  L'envoi se fait depuis l'écran de fin de la partie ou depuis l'onglet (`geoQuizSubmitDailyScore`).
+
+Tests : `tests/geoDaily.test.js`, `e2e/classement-defi-du-jour.spec.js`.

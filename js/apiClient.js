@@ -89,6 +89,15 @@ var HistoriAxeAPI = (function () {
                 scope: 'daily', lang: opts.lang, date: opts.date, deviceId: opts.deviceId, limit: opts.limit
             }));
         },
+        // Quiz géographique du jour : score déclaré (non vérifié par le serveur, voir api/_lib/geoDaily.js).
+        submitGeoDailyScore: function (payload) {
+            // payload : { deviceId, pseudo, date, score, correct, total }
+            return request('POST', '/api/scores', Object.assign({ kind: 'geo' }, payload));
+        },
+        getGeoDailyLeaderboard: function (opts) {
+            opts = opts || {};
+            return request('GET', '/api/leaderboard' + qs({ kind: 'geo', date: opts.date, deviceId: opts.deviceId, limit: opts.limit }));
+        },
         getAllTimeLeaderboard: function (opts) {
             opts = opts || {};
             return request('GET', '/api/leaderboard' + qs({
