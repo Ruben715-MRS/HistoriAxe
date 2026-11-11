@@ -1,4 +1,5 @@
 // GET  /api/league?isoWeek=&deviceId=&limit=&scope=group|country|world  → classement de la semaine
+// GET /api/league → chaque entrée a aussi { tags, friendCode } (friendCode : null sauf joueur acceptant les demandes)
 // POST /api/league { deviceId, pseudo?, isoWeek, country?, level? }  → enregistre le joueur, son pays ('' = retiré) et son niveau affiché ; l'XP déclaré est ignoré
 //
 // Trois périmètres, un même classement (l'XP vérifié de la semaine) :
@@ -165,14 +166,19 @@ module.exports = async (req, res) => {
             // api/leaderboard.js), nécessaire pour classer les lignes du périmètre.
             const { rows } = await query(
                 `${VERIFIED_XP_CTE}
-                 select p.pseudo, p.level, w.xp, rank() over (order by w.xp desc) as rank
+                 select p.pseudo, p.level, p.tags, p.friend_code, p.friend_requests, w.xp, rank() over (order by w.xp desc) as rank
                  ${pool}
                  where ${filter}
                  order by w.xp desc
                  limit $4`,
                 params
             );
-            const entries = rows.map((r) => ({ rank: Number(r.rank), pseudo: r.pseudo, level: r.level, xp: r.xp }));
+            // Fiche du joueur (voir js/playerProfile.js) : qualificatifs personnels, et identifiant d'ami pour la demande
+            // « Demander en ami ». L'identifiant n'est donné que si le joueur accepte les demandes ; sinon, rien.
+            const entries = rows.map((r) => ({
+                rank: Number(r.rank), pseudo: r.pseudo, level: r.level, xp: r.xp,
+                tags: r.tags || [], friendCode: r.friend_requests && r.friend_code ? r.friend_code : null,
+            }));
 
             const mineResult = await query(
                 `${VERIFIED_XP_CTE}
@@ -183,7 +189,7 @@ module.exports = async (req, res) => {
                 params
             );
             const meEntry = mineResult.rows[0]
-                ? { rank: mineResult.rows[0].rank, pseudo: me.pseudo, level: me.level, xp: mineResult.rows[0].xp }
+                ? { rank: mineResult.rows[0].rank, pseudo: me.pseudo, level: me.level, xp: mineResult.rows[0].xp, tags: me.tags || [], friendCode: null }
                 : null;
 
             const groupSizeResult = await query(

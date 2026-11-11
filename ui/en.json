@@ -712,7 +712,20 @@
     "ids_no_team": "You are not in a team yet.",
     "ids_unavailable": "Unavailable for now.",
     "ids_copy": "Copy",
-    "ids_copied": "Identifier copied."
+    "ids_copied": "Identifier copied.",
+    "tags_title_public": "Qualifiers"
+  },
+  "public_profile": {
+    "xp_week": "{xp} XP this week",
+    "rank": "Rank: #{rank}",
+    "add_friend": "Send friend request",
+    "request_sent": "Request sent",
+    "request_sent_msg": "Request sent. It will appear in your friends once accepted.",
+    "now_friends": "You are now friends.",
+    "friends": "Friends",
+    "request_error": "Request not possible for now.",
+    "sign_in_to_add": "Sign in with an account to add friends.",
+    "no_tags": "No qualifiers yet."
   },
   "league": {
     "title": "🥇 Your weekly league",

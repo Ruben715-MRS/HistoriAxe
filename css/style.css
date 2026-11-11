@@ -1582,6 +1582,28 @@ textarea.form-input {
     color: var(--text-dark);
 }
 
+/* Pseudo cliquable dans les classements : il garde l'apparence du texte. */
+#league-list-container .leaderboard-pseudo {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: rgba(107, 142, 173, 0.45);
+    text-underline-offset: 3px;
+}
+
+.public-profile-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin: 12px 0 0;
+    font-size: 13.5px;
+    color: var(--muted-text);
+}
+
 .player-profile-id-end {
     display: flex;
     align-items: center;

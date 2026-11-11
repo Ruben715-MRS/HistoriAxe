@@ -74,6 +74,82 @@ function copyPlayerFriendCode() {
     else done();
 }
 
+// --- Fiche publique : ce qu'un autre joueur voit en touchant son nom dans un classement ---------------------------
+
+let publicProfileEntry = null;
+
+// Grade d'après le niveau seul (un autre joueur n'a pas son XP total localement) : même barème que getRankInfo.
+function rankForLevel(level) {
+    const idx = Math.min(Math.max(1, Math.round(level) || 1), RANKS.length) - 1;
+    return RANKS[idx];
+}
+
+function openPublicProfile(entry) {
+    const modal = document.getElementById('modal-public-profile');
+    if (!modal || !entry) return;
+    publicProfileEntry = entry;
+    const rank = rankForLevel(entry.level);
+    document.getElementById('public-profile-icon').textContent = rank.icon;
+    document.getElementById('public-profile-name').textContent = entry.pseudo || '';
+    document.getElementById('public-profile-rank').textContent = rankTitle({ level: rank.level, titleLevel: rank.level });
+    document.getElementById('public-profile-level').textContent = String(entry.level || 1);
+    document.getElementById('public-profile-xp').textContent = t('public_profile.xp_week', { xp: entry.xp });
+    document.getElementById('public-profile-position').textContent = entry.rank != null ? t('public_profile.rank', { rank: entry.rank }) : '';
+
+    const tagsHost = document.getElementById('public-profile-tags');
+    tagsHost.innerHTML = '';
+    const tags = (entry.tags || []).filter(id => PlayerTags.PERSONAL_TAGS.indexOf(id) >= 0);
+    if (!tags.length) {
+        tagsHost.textContent = t('public_profile.no_tags');
+    } else {
+        tags.forEach(id => {
+            const chip = document.createElement('span');
+            chip.className = 'qualifier-chip is-static';
+            chip.textContent = t('tags.personal.' + id);
+            tagsHost.appendChild(chip);
+        });
+    }
+
+    // Bouton « Demander en ami » : seulement si le joueur accepte les demandes (il a alors un identifiant).
+    const isMe = !!(entry.isMe);
+    const btn = document.getElementById('public-profile-friend-btn');
+    btn.hidden = !entry.friendCode || isMe;
+    btn.disabled = false;
+    btn.textContent = t('public_profile.add_friend');
+    document.getElementById('public-profile-status').textContent = '';
+    modal.classList.remove('hidden');
+}
+
+function publicProfileAddFriend() {
+    const entry = publicProfileEntry;
+    if (!entry || !entry.friendCode) return;
+    if (!Auth.isSignedIn()) {
+        closePublicProfileModal();
+        openAccountModal();
+        return;
+    }
+    const btn = document.getElementById('public-profile-friend-btn');
+    const status = document.getElementById('public-profile-status');
+    btn.disabled = true;
+    HistoriAxeAPI.friends('request', { deviceId: getOrCreateDeviceId(), code: entry.friendCode }).then(function (res) {
+        if (res.ok) {
+            const accepted = res.data && res.data.status === 'accepted';
+            btn.textContent = accepted ? t('public_profile.friends') : t('public_profile.request_sent');
+            status.textContent = accepted ? t('public_profile.now_friends') : t('public_profile.request_sent_msg');
+            return;
+        }
+        btn.disabled = false;
+        if (res.status === 403) status.textContent = t('public_profile.sign_in_to_add');
+        else if (res.status === 409 && res.error) status.textContent = res.error;
+        else status.textContent = t('public_profile.request_error');
+    });
+}
+
+function closePublicProfileModal() {
+    const modal = document.getElementById('modal-public-profile');
+    if (modal) modal.classList.add('hidden');
+}
+
 function closePlayerProfileModal() {
     const modal = document.getElementById('modal-player-profile');
     if (modal) modal.classList.add('hidden');

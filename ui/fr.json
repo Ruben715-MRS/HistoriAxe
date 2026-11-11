@@ -741,7 +741,20 @@
     "ids_no_team": "Tu n'es dans aucune équipe pour le moment.",
     "ids_unavailable": "Indisponible pour le moment.",
     "ids_copy": "Copier",
-    "ids_copied": "Identifiant copié."
+    "ids_copied": "Identifiant copié.",
+    "tags_title_public": "Qualificatifs"
+  },
+  "public_profile": {
+    "xp_week": "{xp} XP cette semaine",
+    "rank": "Rang : #{rank}",
+    "add_friend": "Demander en ami",
+    "request_sent": "Demande envoyée",
+    "request_sent_msg": "Demande envoyée. Elle apparaîtra dans tes amis une fois acceptée.",
+    "now_friends": "Vous êtes maintenant amis.",
+    "friends": "Amis",
+    "request_error": "Demande impossible pour le moment.",
+    "sign_in_to_add": "Connecte-toi avec un compte pour ajouter des amis.",
+    "no_tags": "Aucun qualificatif pour le moment."
   },
   "league": {
     "title": "🥇 Ta ligue de la semaine",

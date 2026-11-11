@@ -39,7 +39,18 @@ function closeLeagueModal() {
     if (modal) modal.classList.add('hidden');
 }
 
+// Lignes affichées du classement en cours : le nom de chaque ligne ouvre la fiche de ce joueur (voir openLeagueEntryProfile).
+let leagueShownEntries = [];
+
+function openLeagueEntryProfile(idx) {
+    const shown = leagueShownEntries[idx];
+    if (!shown) return;
+    if (shown.isMe) openPlayerProfileModal();
+    else openPublicProfile(shown.entry);
+}
+
 function renderLeagueRow(entry, isMe) {
+    const idx = leagueShownEntries.push({ entry: entry, isMe: isMe }) - 1;
     let medal = '#' + entry.rank;
     if (entry.rank === 1) medal = '🥇';
     else if (entry.rank === 2) medal = '🥈';
@@ -48,7 +59,7 @@ function renderLeagueRow(entry, isMe) {
         <div class="leaderboard-row${isMe ? ' leaderboard-row-me' : ''}">
             <span class="leaderboard-rank">${medal}</span>
             ${renderLeagueLevel(entry.level)}
-            <span class="leaderboard-pseudo">${escapeHtml(entry.pseudo)}${isMe ? ' <em>' + t('league.you_suffix') + '</em>' : ''}</span>
+            <button type="button" class="leaderboard-pseudo" onclick="openLeagueEntryProfile(${idx})">${escapeHtml(entry.pseudo)}${isMe ? ' <em>' + t('league.you_suffix') + '</em>' : ''}</button>
             <span class="leaderboard-score">${entry.xp} XP</span>
         </div>
     `;
@@ -135,6 +146,7 @@ function renderLeagueModal() {
             : '';
         setHintXp(data.me && data.me.xp != null ? data.me.xp : 0, scope === 'group' ? 'league.week_hint' : 'league.week_hint_ranking', position);
 
+        leagueShownEntries = [];
         let html = scope === 'country' ? renderLeagueCountryPicker(data.country) : '';
         if (scope === 'country' && !data.country) {
             container.innerHTML = html;
