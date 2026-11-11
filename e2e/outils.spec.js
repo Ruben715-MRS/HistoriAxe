@@ -1201,12 +1201,12 @@ test('dictionnaire araméen : un verbe courant a sa grille de conjugaison, repli
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
-test('offrandes et sacrifices : sept onglets à filtrer, additionner et parcourir', async ({ page }) => {
+test('offrandes et sacrifices : huit onglets à filtrer, additionner et parcourir', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await ouvrir(page, 'Offrandes et sacrifices');
     expect(await visibleScreen(page)).toBe('screen-tool-korbanot');
     expect(await page.locator('#screen-tool-korbanot').innerText()).not.toContain('tools.');
-    await expect(page.locator('#tool-korbanot-tabs button')).toHaveText(['Les offrandes', 'Moussaf', 'Mena\'hot', 'Animaux', 'Les princes', 'Dons au cohen', 'Prémices']);
+    await expect(page.locator('#tool-korbanot-tabs button')).toHaveText(['Les offrandes', 'Moussaf', 'Mena\'hot', 'Animaux', 'Les princes', 'Dons au cohen', 'Prémices', 'Rituel']);
 
     // 1. Le tableau : 31 lignes, filtrées par type, par collectif ou individuel, par sexe et par recherche.
     await expect(page.locator('#kor-msg')).toHaveText('31 offrandes sur 31.');
@@ -2157,6 +2157,19 @@ test('Michkan et Mikdash : plan (cour et Tabernacle, fiches, mètres), ustensile
     await expect(page.locator('#tool-mkn-sheet')).toContainText('18 palmes');
     await expect(page.locator('#tool-mkn-sheet')).toContainText('7 lampes');
 
+    // Le camp : douze tribus, quatre côtés des Lévites, le Tabernacle ; une tribu en fiche, avec ses deux recensements.
+    await page.locator('#tool-mkn-view-camp').click();
+    await expect(page.locator('#tool-mkn-body .mkn-legend-btn')).toHaveCount(16);
+    await expect(page.locator('#tool-mkn-body .mkn-svg .mkn-item')).toHaveCount(17);
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'Juda' }).click();
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('74 600');
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('76 500');
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('porte la bannière du camp');
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('bleu ciel');
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'Kéhat' }).click();
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('8 600');
+    await expect(page.locator('#tool-mkn-sheet')).toContainText("l'arche");
+
     // Ustensiles : six fiches, avec un dessin chacune.
     await page.locator('#tool-mkn-tab-utensils').click();
     await expect(page.locator('#tool-mkn-body .mkn-card')).toHaveCount(6);
@@ -2175,7 +2188,12 @@ test('Michkan et Mikdash : plan (cour et Tabernacle, fiches, mètres), ustensile
     await page.locator('#tool-mkn-tab-cohen').click();
     await expect(page.locator('#tool-mkn-body .mkn-legend-btn')).toHaveCount(8);
     await expect(page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'mitsnefet' })).toHaveCount(1);
+    // Le pectoral détaillé n'apparaît que dans la section du pectoral ; la plaque d'or a le sien.
+    await expect(page.locator('#tool-mkn-body .mkn-stone')).toHaveCount(0);
+    await expect(page.locator('#tool-mkn-zoom')).toHaveCount(0);
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'pectoral' }).click();
     await expect(page.locator('#tool-mkn-body .mkn-stone')).toHaveCount(12);
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'pectoral' }).click();
     // Les pierres se lisent de droite à gauche : Odem (la première) est à droite de Pitda, qui est à droite de Bareket ; chaque tuile porte sa tribu.
     const stoneX = async (name) => (await page.locator('#tool-mkn-body .mkn-stone', { hasText: name }).boundingBox()).x;
     expect(await stoneX('Odem')).toBeGreaterThan(await stoneX('Pitda'));
@@ -2183,7 +2201,16 @@ test('Michkan et Mikdash : plan (cour et Tabernacle, fiches, mètres), ustensile
     await expect(page.locator('#tool-mkn-body .mkn-stone', { hasText: 'Odem' })).toContainText('Ruben');
     await expect(page.locator('#tool-mkn-body .mkn-stone', { hasText: 'Yachpé' })).toContainText('Benjamin');
     await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'plaque frontale' }).click();
+    await expect(page.locator('#tool-mkn-body .mkn-stone')).toHaveCount(0);
     await expect(page.locator('#tool-mkn-sheet')).toContainText('Consacré à l\'Éternel');
+    await expect(page.locator('#tool-mkn-zoom .mkn-engraving')).toHaveCount(2);
+    await expect(page.locator('#tool-mkn-zoom')).toContainText('קדש ליהוה');
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'robe' }).click();
+    await expect(page.locator('#tool-mkn-zoom')).toContainText('clochette');
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'éphod' }).click();
+    await expect(page.locator('#tool-mkn-zoom .mkn-name')).toHaveCount(12);
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'ceinture' }).click();
+    await expect(page.locator('#tool-mkn-zoom')).toHaveCount(0);
     await page.locator('#tool-mkn-who-all').click();
     await expect(page.locator('#tool-mkn-body .mkn-legend-btn')).toHaveCount(4);
     await page.locator('#tool-mkn-who-kippur').click();
@@ -2198,6 +2225,13 @@ test('Michkan et Mikdash : plan (cour et Tabernacle, fiches, mètres), ustensile
     await expect(page.locator('#mkn-temple-first .mkn-row')).toHaveCount(6);
     await expect(page.locator('#mkn-temple-first')).toContainText('60 × 20 × 30 coudées');
 
+    // Les lieux, du plus large au plus saint : onze marches, une règle par lieu.
+    await expect(page.locator('#tool-mkn-holiness .mkn-step')).toHaveCount(11);
+    await page.locator('#tool-mkn-holiness .mkn-legend-btn', { hasText: 'parvis des femmes' }).click();
+    await expect(page.locator('#tool-mkn-holiness')).toContainText('tevoul yom');
+    await page.locator('#tool-mkn-holiness .mkn-legend-btn', { hasText: 'Saint des saints' }).click();
+    await expect(page.locator('#tool-mkn-holiness')).toContainText('Yom Kippour');
+
     // Liens vers les cartes voisines, et retour ici.
     await page.locator('#tool-mkn-link-calendar').click();
     expect(await visibleScreen(page)).toBe('screen-tool-hebrew-calendar');
@@ -2205,4 +2239,29 @@ test('Michkan et Mikdash : plan (cour et Tabernacle, fiches, mètres), ustensile
     expect(await visibleScreen(page)).toBe('screen-tool-mishkan');
     await page.locator('#screen-tool-mishkan .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
+});
+
+test('offrandes et sacrifices : le rituel, où et comment (abattage, sang sur l\'autel, viande, délai)', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Offrandes et sacrifices');
+    await page.locator('#tool-korbanot-tab-rituel').click();
+    expect(await page.locator('#screen-tool-korbanot').innerText()).not.toContain('tools.');
+    await expect(page.locator('#tool-korbanot-body .kor-chips button')).toHaveCount(11);
+    await expect(page.locator('#kor-ritual-card')).toContainText('Ola de bétail');
+    await expect(page.locator('#kor-ritual-card')).toContainText('au côté nord de l\'autel');
+    await expect(page.locator('#kor-ritual-card .kor-ritual-blood')).toHaveCount(2);        // angles nord-est et sud-ouest
+    // La \'hatat extérieure : les quatre cornes, la viande mangée dans la cour, jusqu'à minuit.
+    await page.locator('#kor-ritual-hatatOut').click();
+    await expect(page.locator('#kor-ritual-card .kor-ritual-horn.is-blood')).toHaveCount(4);
+    await expect(page.locator('#kor-ritual-card')).toContainText('cohanim mâles');
+    await expect(page.locator('#kor-ritual-card .kor-ritual-eat')).toHaveCount(1);
+    // Les chelamim : abattus partout dans la cour, mangés pendant deux jours et une nuit.
+    await page.locator('#kor-ritual-shelamim').click();
+    await expect(page.locator('#kor-ritual-card')).toContainText('Deux jours et la nuit');
+    await expect(page.locator('#kor-ritual-card .kor-ritual-slaughter.is-court')).toHaveCount(1);
+    // La \'hatat intérieure : pas de sang sur l'autel extérieur, rien à manger.
+    await page.locator('#kor-ritual-hatatIn').click();
+    await expect(page.locator('#kor-ritual-card .kor-ritual-blood')).toHaveCount(0);
+    await expect(page.locator('#kor-ritual-card')).toContainText('Rien à manger');
+    await expect(page.locator('#kor-ritual-card .kor-ritual-eat')).toHaveCount(0);
 });

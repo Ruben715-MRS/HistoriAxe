@@ -236,6 +236,8 @@ const APP_SHELL_FILES = [
     './js/korbanotData.js',
     './js/korbanotCore.js',
     './js/app/korbanot.js',
+    './js/korbanotRitualData.js',
+    './js/app/korbanot-ritual.js',
     './js/statutsData.js',
     './js/statutsCore.js',
     './js/app/statuts.js',
