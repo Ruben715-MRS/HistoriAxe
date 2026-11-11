@@ -25,9 +25,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>HistoriAxe utilise votre position uniquement pour vous placer sur la carte de l'Atlas. Elle n'est ni enregistrée ni partagée.</string>
+	<string>HistoriAxe utilise votre position pour vous placer sur la carte de l'Atlas et calculer les horaires juifs du jour (Zmanim) là où vous êtes. Elle reste sur votre appareil : elle n'est ni enregistrée ni partagée.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>HistoriAxe utilise votre position uniquement pour vous placer sur la carte de l'Atlas. Elle n'est ni enregistrée ni partagée.</string>
+	<string>HistoriAxe utilise votre position pour vous placer sur la carte de l'Atlas et calculer les horaires juifs du jour (Zmanim) là où vous êtes. Elle reste sur votre appareil : elle n'est ni enregistrée ni partagée.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

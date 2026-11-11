@@ -6974,8 +6974,24 @@ html[data-wallpaper]:not([data-wallpaper="none"]) #screen-atlas {
     background: linear-gradient(165deg, var(--wp-from), var(--wp-to));
 }
 
-html[data-wallpaper]:not([data-wallpaper="none"]) body::before {
-    background: color-mix(in srgb, var(--wp-from) 75%, transparent);
+/* Barres fixes et collantes (bande d'état, barres du haut et du bas) : elles prennent une teinte pleine,
+   à mi-chemin du dégradé, au lieu du gris d'origine. Une teinte pleine, et non transparente, pour que la
+   bande du haut reste identique sur tous les navigateurs. */
+html[data-wallpaper]:not([data-wallpaper="none"]) {
+    --wp-bar: color-mix(in srgb, var(--wp-from) 50%, var(--wp-to));
+}
+
+html[data-wallpaper]:not([data-wallpaper="none"]) body::before,
+html[data-wallpaper]:not([data-wallpaper="none"]) .categories-topbar,
+html[data-wallpaper]:not([data-wallpaper="none"]) .axes-action-bar,
+html[data-wallpaper]:not([data-wallpaper="none"]) .dict-bar,
+html[data-wallpaper]:not([data-wallpaper="none"]) .cal-month-title,
+html[data-wallpaper]:not([data-wallpaper="none"]) .torah-picker {
+    background: var(--wp-bar) !important;
+}
+
+html[data-wallpaper]:not([data-wallpaper="none"]) .geo-actions {
+    background: linear-gradient(to bottom, transparent, var(--wp-bar) 45%);
 }
 
 /* MOTIF (Réglages › Motif) : un tracé répété sur un pseudo-élément fixe, sous le contenu.
@@ -17066,6 +17082,114 @@ body[data-view-profile="religieux"] .league-btn {
 .lib-body { padding: 0 12px 10px; }
 .lib-trad { font-style: italic; }
 
+/* === Zmanim (écran de l'Atelier, js/app/zmanim.js) : une carte « ciel » en tête, puis les horaires par moment de la journée ===
+   Fond marine et or du design « Tailored Executive » (ui/tailored_executive/DESIGN.md) ; les autres surfaces suivent le thème (jetons). */
+.zm-panel { padding: 12px; }
+.zm-body { display: flex; flex-direction: column; gap: 14px; }
+.zm-placebar { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); color: var(--text-dark); font: inherit; text-align: left; cursor: pointer; box-shadow: var(--card-shadow); }
+.zm-placebar-icon { font-size: 22px; }
+.zm-placebar-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.zm-placebar-text strong { font-size: 16px; overflow-wrap: anywhere; }
+.zm-placebar-text small { font-size: 12px; color: var(--muted-text); overflow-wrap: anywhere; }
+.zm-placebar-chevron { color: var(--muted-text); font-size: 14px; }
+.zm-editor { display: flex; flex-direction: column; gap: 10px; }
+.zm-results { display: flex; flex-direction: column; gap: 6px; }
+.zm-result { display: flex; flex-direction: column; gap: 2px; width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--text-dark); font: inherit; text-align: left; cursor: pointer; }
+.zm-result small { font-size: 12px; color: var(--muted-text); overflow-wrap: anywhere; }
+.zm-result:hover, .zm-result:focus-visible { border-color: var(--primary-blue); background: var(--surface-2); }
+.zm-fav { display: flex; gap: 6px; align-items: stretch; }
+.zm-fav .zm-result { flex: 1; }
+.zm-fav-del { flex: none; width: 44px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--muted-text); font: inherit; cursor: pointer; }
+.zm-gps { align-self: flex-start; }
+.zm-manual summary, .zm-options summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--text-dark); }
+.zm-manual, .zm-options { display: flex; flex-direction: column; gap: 10px; }
+.zm-manual[open], .zm-options[open] { gap: 10px; }
+.zm-options { padding: 4px 14px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); }
+.zm-datenav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.zm-nav-btn { flex: none; width: 44px; height: 44px; border: 1px solid var(--border-soft); border-radius: 50%; background: var(--surface); color: var(--text-dark); font-size: 22px; line-height: 1; cursor: pointer; }
+.zm-datepick { flex: 1 1 150px; min-width: 150px; text-align: center; }
+.zm-today[disabled] { opacity: 0.45; cursor: default; }
+
+.zm-hero { padding: 18px 16px 16px; border-radius: 22px; color: #fff; background: radial-gradient(120% 90% at 85% 0%, #2a5db0 0%, rgba(42, 93, 176, 0) 60%), linear-gradient(165deg, #001a4b 0%, #0a2766 100%); box-shadow: var(--card-shadow-hover); }
+.zm-hero-greg { margin: 0; font-size: 13px; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.82); text-transform: capitalize; }
+.zm-hero-date { margin: 2px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
+.zm-hero-he { margin: 2px 0 10px; font-size: 20px; color: #fed65b; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; text-align: left; }
+.zm-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.zm-badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.14); color: #fff; }
+.zm-badge.is-feast { background: #fed65b; color: #241a00; }
+.zm-hero-note { margin: 10px 0 0; font-size: 13px; color: rgba(255, 255, 255, 0.88); }
+.zm-arc { margin-top: 8px; }
+.zm-arc svg { display: block; width: 100%; height: auto; max-height: 150px; }
+.zm-arc-horizon { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1; }
+.zm-arc-path { fill: none; stroke: #fed65b; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 5; }
+.zm-arc-dot { fill: rgba(255, 255, 255, 0.75); }
+.zm-arc-dot.is-noon { fill: #fed65b; }
+.zm-arc-sun { fill: #fed65b; }
+.zm-arc-sun-halo { fill: rgba(254, 214, 91, 0.3); }
+.zm-arc-label { fill: rgba(255, 255, 255, 0.9); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.zm-next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 6px 0 0; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 14px; }
+.zm-next-label { color: rgba(255, 255, 255, 0.78); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.zm-next strong { color: #fff; font-variant-numeric: tabular-nums; }
+.zm-next-in { margin-left: auto; color: #fed65b; font-weight: 600; }
+
+.zm-study { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.zm-study-card { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); }
+.zm-study-card small { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
+.zm-study-card strong { font-size: 18px; color: var(--text-dark); }
+.zm-study-he { font-size: 16px; color: var(--text-dark); font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; text-align: left; }
+.zm-study-sub { font-size: 12px; color: var(--muted-text); }
+
+.zm-group { padding: 6px 14px 8px; border: 1px solid var(--border-soft); border-radius: 18px; background: var(--surface); box-shadow: var(--card-shadow); }
+.zm-group-title { margin: 8px 0 2px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
+.zm-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border-soft); }
+.zm-group-title + .zm-row { border-top: 0; }
+.zm-row-label { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.zm-row-label strong { font-size: 15px; color: var(--text-dark); }
+.zm-row-label small { font-size: 12px; line-height: 1.35; color: var(--muted-text); }
+.zm-times { display: flex; gap: 14px; flex: none; }
+.zm-time { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.zm-time small { font-size: 10px; color: var(--muted-text); }
+.zm-time-value { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-dark); }
+.zm-time.is-past .zm-time-value { color: var(--muted-text); font-weight: 500; }
+.zm-time.is-next .zm-time-value { color: var(--primary-blue); }
+.zm-row.is-next { margin: 0 -8px; padding-left: 8px; padding-right: 8px; border-radius: 12px; background: var(--selected-tint); }
+.zm-hours { text-align: center; }
+
+.zm-shabbat { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 18px; color: #241a00; background: linear-gradient(160deg, #ffe088 0%, #fed65b 100%); box-shadow: var(--card-shadow); }
+.zm-shabbat > small { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.zm-shabbat-name { font-size: 22px; }
+.zm-shabbat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.zm-shabbat-cell { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.5); }
+.zm-shabbat-cell small { font-size: 12px; color: #4a3a00; }
+.zm-shabbat-cell strong { font-size: 24px; font-variant-numeric: tabular-nums; }
+.zm-shabbat-icon { font-size: 18px; }
+.zm-levana { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); }
+.zm-levana > small { font-size: 12px; font-weight: 700; color: var(--muted-text); }
+.zm-levana strong { color: var(--text-dark); }
+.zm-disclaimer { padding: 0 4px; }
+@media (max-width: 380px) {
+    .zm-row.is-pair { flex-direction: column; align-items: flex-start; }
+    .zm-row.is-pair .zm-times { align-self: stretch; justify-content: space-between; }
+    .zm-time-value { font-size: 18px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .zm-arc-sun-halo { animation: zm-pulse 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+    @keyframes zm-pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+}
+
+/* Zmanim en hébreu (bouton « A / א ») : la mise en page s'inverse (dir="rtl") : le nom du moment à droite, l'heure à gauche. */
+/* Le bouton « A / א » : en haut à droite, à la hauteur du bouton « Retour » (fixe), mais posé dans la page : il défile avec elle et disparaît. */
+#screen-tool-zmanim { position: relative; }
+.zm-lang-corner { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 20px); right: 16px; z-index: 5; height: 42px; }
+.zm-lang-corner .gen-lang-btn { height: 42px; min-width: 40px; }
+.zm-group.is-he .zm-row-label strong { font-size: 18px; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; }
+.zm-group.is-he .zm-group-title { letter-spacing: 0; font-size: 15px; }
+.zm-group.is-he .zm-time small { font-size: 12px; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; }
+.zm-hero.is-he .zm-next { direction: rtl; }
+.zm-hero.is-he .zm-next-in { margin-left: 0; margin-right: auto; }
+.zm-shabbat[dir="rtl"] .zm-shabbat-cell, .zm-study[dir="rtl"] .zm-study-card { text-align: right; }
+.zm-study-he-big { font-size: 20px; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; color: var(--text-dark); }
+#screen-tool-zmanim .header-title { padding: 0 92px; box-sizing: border-box; width: 100%; }
 /* --- Pur et impur : animaux et aliments --- */
 .food-card.is-pur { border-left: 4px solid #16a34a; }
 .food-card.is-impur { border-left: 4px solid #dc2626; }
