@@ -70,15 +70,21 @@ test('les quatre profils, dans l\'ordre de la grille des réglages (haut gauche,
     assert.equal(ViewProfile.normalize('religieux'), 'religieux');
 });
 
-test('« religieux » : Textes, Dictionnaires, Guématria et Réviser en première rangée, les outils Cartes, Généalogie, Mesures et Sainteté en seconde, aucun élément de jeu', () => {
+test('« religieux » : le bandeau « Aujourd\'hui », puis trois rangées (lire et étudier, le temps et l\'espace, la loi et la pratique), aucun élément de jeu', () => {
     const l = ViewProfile.layout('religieux');
-    assert.deepEqual(l.row1, ['commandments', 'dictionaries', 'gematria', 'religiousGames']);
-    assert.deepEqual(l.row2, ['biblical', 'genealogy', 'measures', 'korbanot']);
+    assert.equal(l.today, true);
+    assert.deepEqual(l.row1, ['commandments', 'library', 'dictionaries', 'gematria']);
+    assert.deepEqual(l.row2, ['hebrewCalendar', 'biblical', 'genealogy', 'mishkan']);
+    assert.deepEqual(l.row3, ['korbanot', 'foodlaws', 'measures', 'religiousGames']);
+    for (const p of ['culture', 'scolaire', 'concours']) {
+        assert.deepEqual(ViewProfile.layout(p).row3, [], p);
+        assert.equal(ViewProfile.layout(p).today, false, p);
+    }
     // L'Atelier n'est plus sur l'accueil : il reste dans « Profil et Trophées ».
     assert.ok(ViewProfile.layout('religieux').moreInProfile.indexOf('tools') !== -1);
     assert.equal(l.rewardsBar || l.pathCard || l.league || l.greeting, false);
     for (const jeu of ['daily', 'discover', 'arcade', 'atlas']) {
-        assert.ok(l.row1.concat(l.row2).indexOf(jeu) === -1, jeu + ' ne doit pas être sur l\'accueil religieux');
+        assert.ok(l.row1.concat(l.row2, l.row3).indexOf(jeu) === -1, jeu + ' ne doit pas être sur l\'accueil religieux');
     }
 });
 
@@ -156,14 +162,16 @@ test('tutoriel par profil : chaque bulle éclaire un élément qui existe sur l\
         for (const step of ViewProfile.tour(p).menu) {
             if (step.target === '#quick-actions-1') assert.ok(l.row1.length > 0, p + ' : ' + step.id + ' vise une rangée absente');
             if (step.target === '#quick-actions-2') assert.ok(l.row2.length > 0, p + ' : ' + step.id + ' vise une rangée absente');
+            if (step.target === '#quick-actions-3') assert.ok(l.row3.length > 0, p + ' : ' + step.id + ' vise une rangée absente');
+            if (step.target === '#home-today') assert.equal(l.today, true, p + ' : ' + step.id);
             if (step.target === '.rewards-bar') assert.equal(l.rewardsBar, true, p + ' : ' + step.id);
         }
     }
 });
 
-test('tutoriel « Religieux » : les deux rangées des outils, puis le profil ; pas de pas Défis ni Chemin', () => {
+test('tutoriel « Religieux » : le bandeau « Aujourd\'hui », les trois rangées des outils, puis le profil ; pas de pas Défis ni Chemin', () => {
     const ids = ViewProfile.tour('religieux').menu.map((s) => s.id);
-    assert.deepEqual(ids, ['welcome_religieux', 'religieux_textes', 'religieux_cartes', 'profile_religieux']);
+    assert.deepEqual(ids, ['welcome_religieux', 'religieux_today', 'religieux_textes', 'religieux_cartes', 'religieux_pratique', 'profile_religieux']);
 });
 
 test('tutoriel « Concours » : la rangée Favoris, Réviser, Atelier, Reprendre, puis le profil', () => {
