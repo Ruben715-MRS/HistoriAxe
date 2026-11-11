@@ -78,12 +78,19 @@
 
     <!-- ÉCRAN 2 : CATÉGORIES (Grandes sections) -->
     <div id="screen-categories" class="list-screen hidden">
-        <button class="league-btn" onclick="openLeagueModal()" aria-label="Ligue hebdomadaire"
-            data-i18n-attr="aria-label:categories.league_btn_aria">🥇</button>
-        <button class="profile-btn" onclick="openProfileModal()" aria-label="Profil et Trophées"
-            data-i18n-attr="aria-label:categories.profile_btn_aria">🏆</button>
-        <button class="settings-btn" onclick="openSettings()" aria-label="Réglages"
-            data-i18n-attr="aria-label:categories.settings_btn_aria">⚙</button>
+        <!-- Barre fixée en haut de l'écran (sticky) : compte à gauche, raccourcis à droite. -->
+        <div class="categories-topbar">
+            <button type="button" class="account-header-btn" id="account-header-btn" onclick="onAccountHeaderBtn()"
+                aria-label="Connexion" data-i18n-attr="aria-label:account.header_btn">Connexion</button>
+            <div class="categories-topbar-actions">
+                <button class="league-btn" onclick="openLeagueModal()" aria-label="Ligue hebdomadaire"
+                    data-i18n-attr="aria-label:categories.league_btn_aria">🥇</button>
+                <button class="profile-btn" onclick="openProfileModal()" aria-label="Profil et Trophées"
+                    data-i18n-attr="aria-label:categories.profile_btn_aria">🏆</button>
+                <button class="settings-btn" onclick="openSettings()" aria-label="Réglages"
+                    data-i18n-attr="aria-label:categories.settings_btn_aria">⚙</button>
+            </div>
+        </div>
         <div class="search-bar-wrap">
             <div class="search-bar">
                 <span class="search-bar-icon" aria-hidden="true">🔍</span>

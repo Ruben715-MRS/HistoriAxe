@@ -1738,6 +1738,7 @@
   "account": {
     "section": "Compte",
     "open_btn": "Se connecter ou créer un compte",
+    "header_btn": "Connexion",
     "why_hint": "Retrouvez vos scores et votre série sur tous vos appareils. Facultatif : vous pouvez continuer à jouer sans compte.",
     "signed_in_as": "Connecté :",
     "sign_out_btn": "Se déconnecter",
