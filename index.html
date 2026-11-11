@@ -78,12 +78,19 @@
 
     <!-- ÉCRAN 2 : CATÉGORIES (Grandes sections) -->
     <div id="screen-categories" class="list-screen hidden">
-        <button class="league-btn" onclick="openLeagueModal()" aria-label="Ligue hebdomadaire"
-            data-i18n-attr="aria-label:categories.league_btn_aria">🥇</button>
-        <button class="profile-btn" onclick="openProfileModal()" aria-label="Profil et Trophées"
-            data-i18n-attr="aria-label:categories.profile_btn_aria">🏆</button>
-        <button class="settings-btn" onclick="openSettings()" aria-label="Réglages"
-            data-i18n-attr="aria-label:categories.settings_btn_aria">⚙</button>
+        <!-- Barre fixée en haut de l'écran (sticky) : compte à gauche, raccourcis à droite. -->
+        <div class="categories-topbar">
+            <button type="button" class="account-header-btn" id="account-header-btn" onclick="onAccountHeaderBtn()"
+                aria-label="Connexion" data-i18n-attr="aria-label:account.header_btn">Connexion</button>
+            <div class="categories-topbar-actions">
+                <button class="league-btn" onclick="openLeagueModal()" aria-label="Ligue hebdomadaire"
+                    data-i18n-attr="aria-label:categories.league_btn_aria">🥇</button>
+                <button class="profile-btn" onclick="openProfileModal()" aria-label="Profil et Trophées"
+                    data-i18n-attr="aria-label:categories.profile_btn_aria">🏆</button>
+                <button class="settings-btn" onclick="openSettings()" aria-label="Réglages"
+                    data-i18n-attr="aria-label:categories.settings_btn_aria">⚙</button>
+            </div>
+        </div>
         <div class="search-bar-wrap">
             <div class="search-bar">
                 <span class="search-bar-icon" aria-hidden="true">🔍</span>
@@ -780,6 +787,13 @@
                     <span class="arcade-card-text">
                         <strong data-i18n="cities.card_title"></strong>
                         <small data-i18n="cities.card_desc"></small>
+                    </span>
+                </button>
+                <button type="button" class="arcade-card" onclick="openPhysicalGame('screen-arcade')">
+                    <span class="arcade-card-icon" aria-hidden="true">⛰️</span>
+                    <span class="arcade-card-text">
+                        <strong data-i18n="tools.physical_game_title"></strong>
+                        <small data-i18n="tools.physical_game_desc"></small>
                     </span>
                 </button>
                 <button type="button" class="arcade-card" onclick="openWritingQuizMenu('screen-arcade')">
@@ -1679,6 +1693,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🌍</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.countries_title"></strong><small data-i18n="tools.countries_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" onclick="openTool('physical', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">⛰️</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.physical_title"></strong><small data-i18n="tools.physical_desc"></small></span>
+            </button>
             <button type="button" class="arcade-card" onclick="openTool('history', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">🗺️</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.history_title"></strong><small data-i18n="tools.history_desc"></small></span>
@@ -1699,6 +1717,10 @@
             <button type="button" class="arcade-card" onclick="openTool('transmission', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">🔗</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.transmission_title"></strong><small data-i18n="tools.transmission_desc"></small></span>
+            </button>
+            <button type="button" class="arcade-card" onclick="openTool('library', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">📚</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.library_title"></strong><small data-i18n="tools.library_desc"></small></span>
             </button>
             <button type="button" class="arcade-card" onclick="openTool('hassidout', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">📿</span>
@@ -2396,7 +2418,9 @@
                 <button type="button" class="btn" onclick="genCollapseAll()" data-i18n="tools.genealogy_collapse_all">Tout replier</button>
                 <button type="button" class="btn" onclick="genExpandAll()" data-i18n="tools.genealogy_expand_all">Tout déplier</button>
             </div>
-            <p class="gen-legend"><span class="gen-key is-man" data-i18n="tools.genealogy_men">Hommes</span> <span class="gen-key is-woman" data-i18n="tools.genealogy_women">Femmes</span></p>
+            <p class="gen-legend"><span class="gen-key is-man" data-i18n="tools.genealogy_men">Hommes</span> <span class="gen-key is-woman" data-i18n="tools.genealogy_women">Femmes</span><button type="button" class="gen-cat-toggle" id="gen-cat-toggle" aria-expanded="false" aria-controls="gen-cat-menu" onclick="genCatToggleMenu()"><span id="gen-cat-dot" class="gen-cat-dot hidden"></span><span id="gen-cat-toggle-label" data-i18n="tools.genealogy_cat_button">Catégories</span> ▾</button></p>
+            <div class="gen-cat-menu hidden" id="gen-cat-menu" role="group" aria-label="Catégories" data-i18n-attr="aria-label:tools.genealogy_cat_button"></div>
+            <section class="gen-cat-panel hidden" id="gen-cat-panel" aria-live="polite"></section>
         </div>
         <div class="gen-view" id="gen-view" tabindex="0" role="region" aria-label="Arbre généalogique" data-i18n-attr="aria-label:tools.genealogy_view_aria">
             <div class="gen-sizer" id="gen-sizer"><div class="gen-stage" id="gen-stage"></div></div>
@@ -2426,9 +2450,11 @@
             <div class="gen-lang tr-scope" role="group" aria-label="Maîtres affichés" data-i18n-attr="aria-label:tools.transmission_scope_aria">
                 <button type="button" class="gen-lang-btn" id="tr-scope-avot" aria-pressed="false" onclick="trSetScope('avot')">Pirké Avot</button>
                 <button type="button" class="gen-lang-btn" id="tr-scope-tannaim" aria-pressed="false" onclick="trSetScope('tannaim')">Tannaïm</button>
-                <button type="button" class="gen-lang-btn" id="tr-scope-all" aria-pressed="true" onclick="trSetScope('all')">Avec les amoraïm</button>
+                <button type="button" class="gen-lang-btn" id="tr-scope-amoraim" aria-pressed="false" onclick="trSetScope('amoraim')">Amoraïm</button>
+                <button type="button" class="gen-lang-btn" id="tr-scope-moyenage" aria-pressed="false" onclick="trSetScope('moyenage')">Moyen Âge</button>
+                <button type="button" class="gen-lang-btn" id="tr-scope-all" aria-pressed="true" onclick="trSetScope('all')">Jusqu'à nos jours</button>
             </div>
-            <p class="gen-legend tr-legend" id="tr-legend"><span class="gen-key tr-key is-sinai" data-i18n="tools.transmission_grp_sinai">Du Sinaï</span> <span class="gen-key tr-key is-zougot" data-i18n="tools.transmission_grp_zougot">Zougot</span> <span class="gen-key tr-key is-tannaim" data-i18n="tools.transmission_grp_tannaim">Tannaïm</span> <span class="gen-key tr-key is-amoraim_israel" data-i18n="tools.transmission_grp_amoraim_israel">Amoraïm d'Israël</span> <span class="gen-key tr-key is-amoraim_babylonie" data-i18n="tools.transmission_grp_amoraim_babylonie">Amoraïm de Babylonie</span></p>
+            <p class="gen-legend tr-legend" id="tr-legend"><span class="gen-key tr-key is-sinai" data-i18n="tools.transmission_grp_sinai">Du Sinaï</span> <span class="gen-key tr-key is-zougot" data-i18n="tools.transmission_grp_zougot">Zougot</span> <span class="gen-key tr-key is-tannaim" data-i18n="tools.transmission_grp_tannaim">Tannaïm</span> <span class="gen-key tr-key is-amoraim_israel" data-i18n="tools.transmission_grp_amoraim_israel">Amoraïm d'Israël</span> <span class="gen-key tr-key is-amoraim_babylonie" data-i18n="tools.transmission_grp_amoraim_babylonie">Amoraïm de Babylonie</span> <span class="gen-key tr-key is-gueonim" data-i18n="tools.transmission_grp_gueonim">Guéonim</span> <span class="gen-key tr-key is-richonim" data-i18n="tools.transmission_grp_richonim">Richonim</span> <span class="gen-key tr-key is-aharonim" data-i18n="tools.transmission_grp_aharonim">'Aharonim</span></p>
         </div>
         <section class="tr-help hidden" id="tr-help" role="region" aria-label="Comment lire la carte" data-i18n-attr="aria-label:tools.transmission_help_aria">
             <button type="button" class="tr-help-close" onclick="trToggleHelp(false)" aria-label="Fermer" data-i18n-attr="aria-label:tools.transmission_help_close">×</button>
@@ -2457,6 +2483,9 @@
                 <li><span class="tr-help-sample"><span class="tr-help-card is-tannaim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_tannaim"></span></li>
                 <li><span class="tr-help-sample"><span class="tr-help-card is-amoraim_israel" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_amoraim_israel"></span></li>
                 <li><span class="tr-help-sample"><span class="tr-help-card is-amoraim_babylonie" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_amoraim_babylonie"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-gueonim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_gueonim"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-richonim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_richonim"></span></li>
+                <li><span class="tr-help-sample"><span class="tr-help-card is-aharonim" aria-hidden="true"></span></span><span data-i18n="tools.transmission_help_grp_aharonim"></span></li>
             </ul>
         </section>
         <div class="gen-view" id="tr-view" tabindex="0" role="region" aria-label="Chaîne de transmission" data-i18n-attr="aria-label:tools.transmission_view_aria">
@@ -2645,17 +2674,28 @@
         <p class="modes-header-subtitle" data-i18n="tools.tanakh_intro"></p>
         <div class="tool-panel">
             <div id="tool-tanakh-books" aria-label="Livres" data-i18n-attr="aria-label:tools.torah_book_label"></div>
+            <div class="tool-history-chips" id="tool-tanakh-mode" role="group" aria-label="Choix par chapitre ou par paracha" data-i18n-attr="aria-label:tools.tanakh_mode_label" hidden></div>
             <div class="torah-nav">
                 <button type="button" class="tool-history-chip" id="tool-tanakh-prev" onclick="tanakhGoChapter(-1)" aria-label="Chapitre précédent" data-i18n-attr="aria-label:tools.torah_prev">‹</button>
                 <select id="tool-tanakh-chapter" class="tool-input torah-chapter" aria-label="Chapitre" data-i18n-attr="aria-label:tools.torah_chapter_label" onchange="tanakhSelectChapter(this.value)"></select>
                 <button type="button" class="tool-history-chip" id="tool-tanakh-next" onclick="tanakhGoChapter(1)" aria-label="Chapitre suivant" data-i18n-attr="aria-label:tools.torah_next">›</button>
             </div>
+            <div class="tool-history-chips" id="tool-tanakh-aliyah" role="group" aria-label="Aliyot" data-i18n-attr="aria-label:tools.tanakh_aliyah_label" hidden></div>
             <div class="tool-history-chips" id="tool-tanakh-show" role="group" aria-label="Langues affichées" data-i18n-attr="aria-label:tools.tanakh_show_label"></div>
             <div class="tool-history-chips" id="tool-tanakh-vowels" role="group" aria-label="Affichage du texte" data-i18n-attr="aria-label:tools.torah_vowels_label"></div>
-            <label class="dict-toggle" id="tool-tanakh-rashi-label" hidden><input type="checkbox" id="tool-tanakh-rashi" onchange="tanakhToggleRashi(this.checked)"> <span data-i18n="tools.tanakh_rashi">Rachi</span></label>
+            <details class="tanakh-comm-panel" id="tool-tanakh-comm" hidden>
+                <summary id="tool-tanakh-comm-summary" data-i18n="tools.tanakh_comm_title">Commentateurs</summary>
+                <div class="tanakh-comm-list" id="tool-tanakh-comm-list" role="group" aria-label="Commentateurs" data-i18n-attr="aria-label:tools.tanakh_comm_title"></div>
+            </details>
+            <label class="dict-toggle" id="tool-tanakh-chne-label" hidden data-i18n-attr="title:tools.tanakh_chne_help" title="Chaque verset deux fois, puis sa traduction araméenne (Targoum Onkelos)"><input type="checkbox" id="tool-tanakh-chne" onchange="tanakhToggleChne(this.checked)"> <span data-i18n="tools.tanakh_chne">Chné Mikra</span></label>
             <p class="tool-msg" id="tool-tanakh-msg" role="status"></p>
         </div>
         <div class="tanakh-text" id="tool-tanakh-text"></div>
+        <div class="torah-nav tanakh-nav-bottom" id="tool-tanakh-nav-bottom">
+            <button type="button" class="tool-history-chip" id="tool-tanakh-prev2" onclick="tanakhGoBottom(-1)" aria-label="Chapitre précédent" data-i18n-attr="aria-label:tools.torah_prev">‹</button>
+            <button type="button" class="tool-history-chip tanakh-nav-label" id="tool-tanakh-nav-label" onclick="tanakhScrollTop()" aria-label="Remonter au début du texte" data-i18n-attr="aria-label:tools.tanakh_top"></button>
+            <button type="button" class="tool-history-chip" id="tool-tanakh-next2" onclick="tanakhGoBottom(1)" aria-label="Chapitre suivant" data-i18n-attr="aria-label:tools.torah_next">›</button>
+        </div>
         <p class="tool-small" id="tool-tanakh-source"></p>
     </div>
     <div id="screen-tool-gemara" class="list-screen hidden">
@@ -2775,6 +2815,20 @@
         </div>
     </div>
 
+    <div id="screen-tool-library" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('library')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.library_title">Bibliothèque juive</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.library_intro"></p>
+        <div class="tool-panel">
+            <input type="search" id="tool-lib-search" class="tool-input" autocomplete="off" placeholder="Chercher une œuvre ou un auteur" aria-label="Chercher une œuvre ou un auteur" data-i18n-attr="placeholder:tools.library_search;aria-label:tools.library_search">
+            <div class="tool-history-chips" id="tool-lib-modes" role="group" aria-label="Classer par" data-i18n-attr="aria-label:tools.library_modes_aria"></div>
+            <div class="tool-history-chips is-scroll" id="tool-lib-filters" role="group" aria-label="Filtrer" data-i18n-attr="aria-label:tools.library_filters_aria"></div>
+            <div class="tool-history-chips hidden" id="tool-lib-author"></div>
+            <p class="tool-small" id="tool-lib-count" aria-live="polite"></p>
+            <div id="tool-lib-list" class="lib-list"></div>
+        </div>
+    </div>
+
     <div id="screen-tool-hebrew-calendar" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('hebrewCalendar')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.hcal_title">Calendrier hébraïque et fêtes</h2>
@@ -2788,6 +2842,39 @@
                 <span class="arcade-card-icon" aria-hidden="true">🎡</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.hcal_wheel_title"></strong><small data-i18n="tools.hcal_wheel_desc"></small></span>
             </button>
+        </div>
+    </div>
+
+    <div id="screen-tool-physical" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('physical')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.physical_title">Carte physique du monde</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.physical_intro"></p>
+        <div class="tool-panel">
+            <div class="tool-history-modes" role="group" aria-label="Façon de regarder" data-i18n-attr="aria-label:tools.physical_modes_label">
+                <button type="button" class="tool-history-chip" id="tool-physical-mode-explore" aria-pressed="true" onclick="toolPhysicalMode('explore')" data-i18n="tools.physical_mode_explore">Explorer</button>
+                <button type="button" class="tool-history-chip" id="tool-physical-mode-play" aria-pressed="false" onclick="toolPhysicalMode('play')" data-i18n="tools.physical_mode_play">Jeu : où est… ?</button>
+            </div>
+            <div class="tool-history-chips is-scroll" id="tool-physical-kinds" role="group" aria-label="Catégories" data-i18n-attr="aria-label:tools.physical_kinds_label"></div>
+            <label class="phys-check"><input type="checkbox" id="tool-physical-borders" onchange="toolPhysicalBorders(this.checked)"> <span data-i18n="tools.physical_borders">Frontières</span></label>
+            <div class="tool-field" id="tool-physical-explore">
+                <label for="tool-physical-select" data-i18n="tools.physical_select_label">Un élément de la carte</label>
+                <select id="tool-physical-select" class="tool-input" onchange="toolPhysicalPick(this.value)"></select>
+            </div>
+            <div class="phys-play hidden" id="tool-physical-play">
+                <p class="phys-progress" id="tool-physical-mastery"></p>
+                <p class="phys-progress" id="tool-physical-progress"></p>
+                <p class="phys-prompt" id="tool-physical-prompt" aria-live="polite"></p>
+                <div class="phys-actions">
+                    <button type="button" class="btn" id="tool-physical-validate" onclick="toolPhysicalValidate()" disabled data-i18n="tools.physical_validate">Valider</button>
+                    <button type="button" class="btn hidden" id="tool-physical-next" onclick="toolPhysicalNext()" data-i18n="tools.physical_next">Suivant</button>
+                    <button type="button" class="btn hidden" id="tool-physical-weak" onclick="toolPhysicalStart(true)" data-i18n="tools.physical_weak">Réviser mes éléments faibles</button>
+                    <button type="button" class="btn hidden" id="tool-physical-again" onclick="toolPhysicalStart()" data-i18n="tools.physical_again">Rejouer</button>
+                </div>
+            </div>
+            <p class="tool-msg" id="tool-physical-status" role="status"></p>
+            <div id="tool-physical-map" class="tool-countries-map phys-map" role="application" aria-label="Carte physique du monde" data-i18n-attr="aria-label:tools.physical_map_label"></div>
+            <p class="tool-small tool-countries-credit" data-i18n="tools.physical_credit"></p>
+            <div class="tool-result tool-countries-fiche" id="tool-physical-fiche" role="region" aria-live="polite" aria-label="Fiche de l'élément" data-i18n-attr="aria-label:tools.physical_fiche_label"></div>
         </div>
     </div>
 
@@ -2925,6 +3012,7 @@
                         <button type="button" class="team-copy" onclick="teamCopyId()" data-i18n="team.id_copy">Copier</button>
                     </div>
                     <p class="team-card-desc hidden" id="team-desc"></p>
+                    <div class="qualifier-list hidden" id="team-keywords"></div>
                     <dl class="team-facts">
                         <div><dt data-i18n="team.country_label">Pays</dt><dd id="team-fact-country"></dd></div>
                         <div><dt data-i18n="team.lang_label">Langue parlée</dt><dd id="team-fact-lang"></dd></div>
@@ -4067,6 +4155,57 @@
         </div>
     </div>
 
+    <!-- FICHE DU JOUEUR CONNECTÉ (voir js/playerProfile.js) -->
+    <div id="modal-player-profile" class="modal-overlay hidden" onclick="if(event.target===this)closePlayerProfileModal()">
+        <div class="modal-content player-profile-card">
+            <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
+                data-i18n-attr="aria-label:nav.close" onclick="closePlayerProfileModal()">×</span>
+            <div class="player-profile-head">
+                <div class="player-profile-icon" id="player-profile-icon" aria-hidden="true">📜</div>
+                <div class="player-profile-id">
+                    <h2 id="player-profile-name"></h2>
+                    <div class="player-profile-rank" id="player-profile-rank"></div>
+                </div>
+                <div class="player-profile-level" id="player-profile-level"></div>
+            </div>
+            <div class="player-profile-xp">
+                <div class="player-rank-track"><div class="player-rank-fill" id="player-profile-fill" style="width: 0%;"></div></div>
+                <small id="player-profile-xp"></small>
+            </div>
+            <h3 class="player-profile-section" data-i18n="player_profile.ids_title">Mes identifiants</h3>
+            <div class="player-profile-ids">
+                <div class="player-profile-id-row">
+                    <span class="player-profile-id-label" data-i18n="player_profile.ids_player">Identifiant joueur</span>
+                    <span class="player-profile-id-end">
+                        <b class="player-profile-id-value" id="player-profile-friend-code">—</b>
+                        <button type="button" class="team-copy" id="player-profile-copy" onclick="copyPlayerFriendCode()" hidden
+                            data-i18n="player_profile.ids_copy">Copier</button>
+                    </span>
+                </div>
+                <div class="player-profile-id-row player-profile-team-row" id="player-profile-team-row">
+                    <span class="player-profile-team-badge" id="player-profile-team-badge" aria-hidden="true"></span>
+                    <span class="player-profile-team-info" id="player-profile-team-info">
+                        <b id="player-profile-team-name"></b>
+                        <small class="player-profile-id-value" id="player-profile-team-code"></small>
+                    </span>
+                    <span class="player-profile-id-end">
+                        <span class="player-profile-id-label" id="player-profile-no-team" data-i18n="player_profile.ids_no_team">Aucune équipe</span>
+                        <button type="button" class="team-copy" id="player-profile-join" onclick="playerProfileJoinTeam()" hidden
+                            aria-label="Rejoindre l'équipe" data-i18n-attr="aria-label:player_profile.ids_join_aria" data-i18n="player_profile.ids_join">Rejoindre</button>
+                    </span>
+                </div>
+            </div>
+            <h3 class="player-profile-section" data-i18n="player_profile.tags_title">Mes qualificatifs</h3>
+            <p class="settings-hint" data-i18n="player_profile.tags_hint">Choisis jusqu'à 5 qualificatifs qui te décrivent. Ils s'affichent sur ta fiche.</p>
+            <div id="player-profile-tags"></div>
+            <div class="player-profile-actions">
+                <button type="button" class="btn" id="player-profile-save" onclick="savePlayerTags()" data-i18n="player_profile.save">Enregistrer</button>
+                <button type="button" class="btn btn-secondary" onclick="closePlayerProfileModal(); openSettings()" data-i18n="player_profile.settings">Compte et réglages</button>
+            </div>
+            <p class="settings-hint" id="player-profile-status" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+
     <!-- MODAL LIGUE HEBDOMADAIRE (voir js/league.js + api/league.js) -->
     <div id="modal-league" class="modal-overlay hidden" onclick="if(event.target===this)closeLeagueModal()">
         <div class="modal-content" style="max-width: 460px;">
@@ -4077,11 +4216,38 @@
                 <button type="button" data-value="country" data-i18n="league.tab_country">Classement national</button>
                 <button type="button" data-value="world" data-i18n="league.tab_world">Classement mondial</button>
             </div>
-            <h2 style="font-size:20px; margin-bottom:5px; color:var(--text-dark);" data-i18n="league.title">🥇 Ta ligue
+            <h2 id="league-title" style="font-size:20px; margin-bottom:5px; color:var(--text-dark);" data-i18n="league.title">🥇 Ta ligue
                 de la semaine</h2>
             <div class="league-week-hint" id="league-week-hint">Ton total cette semaine : <strong
                     id="league-my-xp">0</strong> XP. Le classement se réinitialise chaque semaine.</div>
             <div id="league-list-container" class="fx-cascade"></div>
+        </div>
+    </div>
+
+    <!-- FICHE PUBLIQUE D'UN JOUEUR (touché dans un classement, voir js/playerProfile.js) -->
+    <div id="modal-public-profile" class="modal-overlay hidden" onclick="if(event.target===this)closePublicProfileModal()">
+        <div class="modal-content player-profile-card">
+            <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
+                data-i18n-attr="aria-label:nav.close" onclick="closePublicProfileModal()">×</span>
+            <div class="player-profile-head">
+                <div class="player-profile-icon" id="public-profile-icon" aria-hidden="true">📜</div>
+                <div class="player-profile-id">
+                    <h2 id="public-profile-name"></h2>
+                    <div class="player-profile-rank" id="public-profile-rank"></div>
+                </div>
+                <div class="player-profile-level" id="public-profile-level"></div>
+            </div>
+            <p class="public-profile-stats">
+                <span id="public-profile-xp"></span>
+                <span id="public-profile-position"></span>
+            </p>
+            <h3 class="player-profile-section" data-i18n="player_profile.tags_title_public">Qualificatifs</h3>
+            <div class="qualifier-list" id="public-profile-tags"></div>
+            <div class="player-profile-actions">
+                <button type="button" class="btn" id="public-profile-friend-btn" onclick="publicProfileAddFriend()" hidden
+                    data-i18n="public_profile.add_friend">Demander en ami</button>
+            </div>
+            <p class="settings-hint" id="public-profile-status" role="status" aria-live="polite"></p>
         </div>
     </div>
 
@@ -4611,10 +4777,14 @@
     <script src="js/onThisDayCore.js"></script>
     <script src="js/app/onthisday.js"></script>
     <script src="js/genealogyCore.js"></script>
+    <script src="js/genealogyChronology.js"></script>
     <script src="js/app/genealogy.js"></script>
     <script src="js/hassidoutData.js"></script>
+    <script src="js/transmissionMedievalData.js"></script>
     <script src="js/transmissionCore.js"></script>
+    <script src="js/libraryCore.js"></script>
     <script src="js/app/transmission.js"></script>
+    <script src="js/app/library.js"></script>
     <script src="js/transmissionGameCore.js"></script>
     <script src="js/app/transmission-game.js"></script>
     <script src="js/stateLeadersData.js"></script>
@@ -4634,6 +4804,8 @@
     <script src="js/app/hebrew-calendar.js"></script>
     <script src="js/mishkanCore.js"></script>
     <script src="js/app/mishkan.js"></script>
+    <script src="js/physicalMapsCore.js"></script>
+    <script src="js/app/physical-maps.js"></script>
     <script src="js/biblicalMapsCore.js"></script>
     <script src="js/app/biblical-maps.js"></script>
     <script src="js/commandments613Data.js"></script>
@@ -4642,6 +4814,8 @@
     <script src="js/korbanotData.js"></script>
     <script src="js/korbanotCore.js"></script>
     <script src="js/app/korbanot.js"></script>
+    <script src="js/korbanotRitualData.js"></script>
+    <script src="js/app/korbanot-ritual.js"></script>
     <script src="js/statutsData.js"></script>
     <script src="js/statutsCore.js"></script>
     <script src="js/app/statuts.js"></script>
@@ -4668,6 +4842,9 @@
     <script src="js/app/streak-card.js"></script>
     <script src="js/teamBadge.js"></script>
     <script src="js/teamProfile.js"></script>
+    <script src="js/playerTags.js"></script>
+    <script src="js/app/qualifiers.js"></script>
+    <script src="js/playerProfile.js"></script>
     <script src="js/app/team.js"></script>
     <script src="js/app/team-social.js"></script>
     <script src="js/app/friends.js"></script>

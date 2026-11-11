@@ -249,6 +249,10 @@ async function ensureSchema() {
         await query(`alter table players add column if not exists level smallint not null default 1;`);
         // Classement national (api/league.js, scope=country) : pays déclaré par le joueur, code ISO ou '' si non renseigné.
         await query(`alter table players add column if not exists country text not null default '';`);
+        // Qualificatifs personnels (voir js/playerTags.js) : identifiants de la liste fermée, au plus 5.
+        await query(`alter table players add column if not exists tags text[] not null default '{}';`);
+        // Mots-clés de l'équipe (voir js/playerTags.js), choisis par le chef d'équipe.
+        await query(`alter table class_teams add column if not exists keywords text[] not null default '{}';`);
         await query(`
             create table if not exists friendships (
                 id           bigserial primary key,

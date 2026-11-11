@@ -210,12 +210,12 @@ test('Space Invaders : une période, des cartes qui descendent, un tir sur un an
     await expect(page.locator('#invaders-over')).toBeVisible();
 });
 
-test('la salle de jeux : cinq sections, vingt-deux jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
+test('la salle de jeux : cinq sections, vingt-trois jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     await expect(page.locator('#screen-arcade h2')).toHaveText('Salle de jeux');
     await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Jeux géographiques', 'Mini-jeux', "Jeux d'arcade", 'Jeux de réflexion', 'Jeux religieux']);
     // Seize jeux d'origine, le quiz des pays, la carte « Villes du monde », le Quiz des écritures (la section des jeux géographiques, en tête) ; le calendrier de l'Avent et le Quiz d'Halloween sont rangés dans la carte « Quiz des fêtes ».
-    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(22);
+    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(23);
     // Les cartes du menu disent où l'on en est.
     await expect(page.locator('#arcade-best-wheel')).toContainText('Pas encore joué');
     await page.evaluate(() => {

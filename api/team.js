@@ -6,7 +6,7 @@
 // Une équipe est créée par n'importe quel joueur — enseignant, club, groupe d'amis : son créateur en est le chef.
 // POST /api/team { action: 'create',     deviceId, pseudo?, name, badge?, description?, country?, lang?, level?, listed? } → { code }
 // POST /api/team { action: 'badge',      code, deviceId, badge }  (enseignant)        → { badge }
-// POST /api/team { action: 'profile',    code, deviceId, description?, country?, lang?, listed? } (chef d'équipe) → { description, country, lang, listed }
+// POST /api/team { action: 'profile',    code, deviceId, description?, country?, lang?, listed?, keywords? } (chef d'équipe) → { description, country, lang, listed, keywords }
 // POST /api/team { action: 'level',      code, deviceId, level }                      → { ok }   (niveau du joueur, pour le classement des membres)
 // POST /api/team { action: 'search',     q }                                          → { teams: [{ code, name, badge, country, lang, memberCount }] }
 // POST /api/team { action: 'challenge',  code, deviceId, target }  (enseignant)       → { id }   (défier l'équipe `target`)
@@ -36,6 +36,7 @@ const T = require('./_lib/team');
 const { creditTeam } = require('./_lib/teamStore');
 const TeamBadge = require('../js/teamBadge.js');
 const Profile = require('../js/teamProfile.js');
+const PlayerTags = require('../js/playerTags.js');
 
 const MAX_CREATE_RETRIES = 6;
 const RETENTION_SQL = "now() - interval '1 year'";
@@ -56,7 +57,7 @@ async function playerOf(deviceId) {
 
 async function loadTeam(code) {
     const { rows } = await query(
-        'select code, teacher_id, name, progress, chest_index, cards, badge, description, country, lang, leader_level, points_total, listed from class_teams where code = $1', [code]
+        'select code, teacher_id, name, progress, chest_index, cards, badge, description, country, lang, leader_level, points_total, listed, keywords from class_teams where code = $1', [code]
     );
     if (!rows[0]) throw httpError(404, 'Équipe introuvable : vérifiez le code.');
     return rows[0];
@@ -80,6 +81,11 @@ function readProfile(body) {
     if (body.lang !== undefined) {
         out.lang = Profile.sanitizeLanguage(body.lang);
         if (out.lang === null) throw httpError(400, 'Langue invalide.');
+    }
+    // Mots-clés : liste fermée (js/playerTags.js), au plus 5.
+    if (body.keywords !== undefined) {
+        out.keywords = PlayerTags.sanitizeTeamKeywords(body.keywords);
+        if (out.keywords === null) throw httpError(400, 'Mots-clés invalides.');
     }
     // Visible dans la recherche : décidé par le créateur ; faux par défaut à la création (voir createTeam).
     if (body.listed !== undefined) {
@@ -219,7 +225,7 @@ async function setProfile(body) {
 
 async function loadTeamProfile(code) {
     const team = await loadTeam(code);
-    return { description: team.description, country: team.country, lang: team.lang, listed: team.listed };
+    return { description: team.description, country: team.country, lang: team.lang, listed: team.listed, keywords: team.keywords || [] };
 }
 
 // Une fiche d'équipe pour les résultats de recherche et l'adversaire d'un défi : rien de personnel.
@@ -388,6 +394,7 @@ async function buildState(code, deviceId) {
         country: team.country,
         lang: team.lang,
         listed: team.listed,
+        keywords: team.keywords || [],
         maxMembers: T.MAX_MEMBERS,
         totalPoints: team.points_total,
         leader: { name: leader ? leader.pseudo : '', level: team.leader_level },

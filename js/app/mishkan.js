@@ -9,6 +9,8 @@ let mknTab = 'plan';
 let mknView = 'court';
 let mknOpinion = 'nae';
 let mknSelected = null;
+let mknTsitsView = 'two';   // la disposition de l'inscription du tsits : 'two' (deux lignes) ou 'one' (une ligne)
+let mknHoliness = null;    // le lieu choisi dans l'échelle des degrés de sainteté (onglet Mikdash)
 let mknWho = 'high';       // le groupe de vêtements affiché : 'all' (prêtre), 'high' (grand prêtre), 'kippur' (lin blanc)
 const MKN_TABS = [
     { id: 'plan', icon: '🗺️' }, { id: 'utensils', icon: '🕯️' }, { id: 'structure', icon: '🏕️' },
@@ -142,7 +144,7 @@ function mknPlanTab(body) {
     const views = mknEl('div', 'tool-history-chips');
     views.setAttribute('role', 'group');
     views.setAttribute('aria-label', t('tools.mkn_view_aria'));
-    ['court', 'tabernacle'].forEach(v => {
+    ['court', 'tabernacle', 'camp'].forEach(v => {
         const btn = mknEl('button', 'tool-history-chip', t('tools.mkn_view_' + v));
         btn.type = 'button';
         btn.id = 'tool-mkn-view-' + v;
@@ -155,8 +157,10 @@ function mknPlanTab(body) {
     panel.appendChild(mknPlanSvg(mknView));
     // La légende : des boutons (accessibles au clavier et assez grands au doigt) qui doublent les éléments du dessin.
     const legend = mknEl('div', 'mkn-legend');
-    MKN_NUMBERS[mknView].forEach((id, i) => {
-        const btn = mknEl('button', 'mkn-legend-btn', (i + 1) + ' · ' + MishkanCore.ITEMS[id].fr);
+    const legendIds = mknView === 'camp' ? MKN_CAMP_ORDER : MKN_NUMBERS[mknView];
+    legendIds.forEach((id, i) => {
+        const label = mknView === 'camp' ? mknCampName(id) : MishkanCore.ITEMS[id].fr;
+        const btn = mknEl('button', 'mkn-legend-btn', (mknView === 'camp' ? '' : (i + 1) + ' · ') + label);
         btn.type = 'button';
         btn.dataset.id = id;
         btn.setAttribute('aria-pressed', mknSelected === id ? 'true' : 'false');
@@ -164,13 +168,21 @@ function mknPlanTab(body) {
         legend.appendChild(btn);
     });
     panel.appendChild(legend);
-    mknOpinionControl(panel, () => { mknRender(); });
+    if (mknView === 'camp') mknPara(panel, t('tools.mkn_camp_levites_note'));
+    else mknOpinionControl(panel, () => { mknRender(); });
     body.appendChild(panel);
 
     const sheet = mknEl('section', 'tool-panel mkn-sheet');
     sheet.id = 'tool-mkn-sheet';
     body.appendChild(sheet);
-    mknFillSheet(sheet, mknSelected ? MishkanCore.ITEMS[mknSelected] : null, mknSelected);
+    mknFillPlanSheet(sheet, mknSelected);
+}
+
+// La fiche de l'élément choisi sur le plan (la cour, le Tabernacle ou le camp).
+function mknFillPlanSheet(box, id) {
+    if (!id) { mknFillSheet(box, null); return; }
+    if (mknView === 'camp') mknFillCampSheet(box, id);
+    else mknFillSheet(box, MishkanCore.ITEMS[id], id);
 }
 
 function mknSelect(id) {
@@ -178,16 +190,16 @@ function mknSelect(id) {
     document.querySelectorAll('#tool-mkn-body .mkn-item').forEach(g => g.classList.toggle('is-selected', g.dataset.id === id));
     document.querySelectorAll('#tool-mkn-body .mkn-legend-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id ? 'true' : 'false'));
     const sheet = toolEl('tool-mkn-sheet');
-    if (sheet) mknFillSheet(sheet, MishkanCore.ITEMS[id], id);
+    if (sheet) mknFillPlanSheet(sheet, id);
 }
 
-// Rend un élément du dessin sélectionnable (souris, doigt, clavier).
-function mknMakeItem(g, id) {
+// Rend un élément du dessin sélectionnable (souris, doigt, clavier). `label` : le nom lu par les lecteurs d'écran (par défaut celui de la fiche).
+function mknMakeItem(g, id, label) {
     g.setAttribute('class', 'mkn-item' + (mknSelected === id ? ' is-selected' : ''));
     g.dataset.id = id;
     g.setAttribute('tabindex', '0');
     g.setAttribute('role', 'button');
-    g.setAttribute('aria-label', MishkanCore.ITEMS[id].fr);
+    g.setAttribute('aria-label', label || MishkanCore.ITEMS[id].fr);
     g.addEventListener('click', () => mknSelect(id));
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mknSelect(id); } });
     return g;
@@ -213,6 +225,7 @@ function mknBadge(parent, n, cx, cy, r) {
 
 function mknPlanSvg(view) {
     const M = MishkanCore;
+    if (view === 'camp') return mknCampSvg();
     const num = id => MKN_NUMBERS[view].indexOf(id) + 1;
     if (view === 'court') {
         const svg = mknRoot('-9 -10 124 77', t('tools.mkn_view_court'));
@@ -298,6 +311,89 @@ function mknPlanSvg(view) {
     mknSvg('text', { x: 35, y: 12.6, class: 'mkn-compass', 'font-size': 1.5, 'text-anchor': 'middle' }, svg, t('tools.mkn_north'));
     mknSvg('text', { x: 58.2, y: 12.6, class: 'mkn-compass', 'font-size': 1.5, 'text-anchor': 'end' }, svg, t('tools.mkn_east'));
     return svg;
+}
+
+// =========================================================================
+// Le camp d'Israël (Nombres 1 à 4) : le Tabernacle au centre, les Lévites autour, puis les douze tribus, trois par côté
+// =========================================================================
+const MKN_CAMP_ORDER = ['juda', 'issakhar', 'zabulon', 'ruben', 'simeon', 'gad', 'ephraim', 'manasse', 'benjamin', 'dan', 'acher', 'naphtali',
+    'merari', 'guerchon', 'kehat', 'moise'];
+
+function mknCampName(id) {
+    const M = MishkanCore;
+    const tribe = M.tribe(id);
+    if (tribe) return tribe.fr;
+    const lev = M.LEVITES.find(l => l.id === id);
+    return lev ? lev.fr : id;
+}
+
+function mknCampSvg() {
+    const M = MishkanCore;
+    const svg = mknRoot('0 0 170 170', t('tools.mkn_view_camp'));
+    // Les bras du camp : trois tuiles de 20 de large, sur 40 de profondeur, contre les quatre côtés du carré des Lévites (de 55 à 115).
+    const tileBox = (side, pos) => ({
+        north: { x: 55 + 20 * pos, y: 15, w: 20, h: 40 }, south: { x: 55 + 20 * pos, y: 115, w: 20, h: 40 },
+        west: { x: 15, y: 55 + 20 * pos, w: 40, h: 20 }, east: { x: 115, y: 55 + 20 * pos, w: 40, h: 20 }
+    })[side];
+    M.TRIBES.forEach(tr => {
+        const b = tileBox(tr.side, tr.pos);
+        const head = M.CAMP_SIDES[tr.side].head === tr.id;
+        const g = mknMakeItem(mknSvg('g', {}, svg), tr.id, tr.fr);
+        mknSvg('rect', { x: b.x, y: b.y, width: b.w, height: b.h, fill: tr.color, class: 'mkn-tribe' + (head ? ' is-head' : '') }, g);
+        // Le nom, couché dans les tuiles hautes (nord et sud) pour qu'il tienne.
+        const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+        const text = mknSvg('text', { x: cx, y: cy + 1.5, 'font-size': tr.fr.length > 7 ? 4.4 : 5, 'text-anchor': 'middle', fill: M.readableOn(tr.color), class: 'mkn-tribe-name' }, g, tr.fr);
+        if (tr.side === 'north' || tr.side === 'south') text.setAttribute('transform', 'rotate(-90 ' + cx + ' ' + cy + ')');
+        if (head) mknSvg('polygon', { points: (b.x + 1.5) + ',' + (b.y + 1.5) + ' ' + (b.x + 8) + ',' + (b.y + 4.2) + ' ' + (b.x + 1.5) + ',' + (b.y + 7) , class: 'mkn-flag' }, g);
+    });
+    // Le carré des Lévites : le Tabernacle au milieu, les familles de Mérari (nord), Guerchon (ouest), Kéhat (sud) et Moïse et Aaron (est).
+    const strip = { merari: [55, 55, 60, 15], kehat: [55, 100, 60, 15], guerchon: [55, 70, 15, 30], moise: [100, 70, 15, 30] };
+    M.LEVITES.forEach(l => {
+        const r = strip[l.id];
+        const g = mknMakeItem(mknSvg('g', {}, svg), l.id, l.fr);
+        mknSvg('rect', { x: r[0], y: r[1], width: r[2], height: r[3], class: 'mkn-levite' }, g);
+        const cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2;
+        const text = mknSvg('text', { x: cx, y: cy + 1.6, 'font-size': l.id === 'moise' ? 3.4 : 4.4, 'text-anchor': 'middle', class: 'mkn-levite-name' }, g, l.id === 'moise' ? 'Moïse · Aaron' : l.fr);
+        if (l.side === 'west') text.setAttribute('transform', 'rotate(-90 ' + cx + ' ' + cy + ')');
+        if (l.side === 'east') text.setAttribute('transform', 'rotate(90 ' + cx + ' ' + cy + ')');
+    });
+    const tab = mknMakeItem(mknSvg('g', {}, svg), 'tabernacle', MishkanCore.ITEMS.tabernacle.fr);
+    mknSvg('rect', { x: 70, y: 70, width: 30, height: 30, class: 'mkn-room' }, tab);
+    mknSvg('rect', { x: 77, y: 80, width: 16, height: 8, class: 'mkn-gold' }, tab);
+    mknSvg('text', { x: 85, y: 95, 'font-size': 3.4, 'text-anchor': 'middle', class: 'mkn-levite-name' }, tab, t('tools.mkn_tabernacle_short'));
+    // Orientation.
+    [['N', 85, 9], ['S', 85, 166], ['O', 6, 88], ['E', 164, 88]].forEach(c => mknSvg('text', { x: c[1], y: c[2], 'font-size': 6, 'text-anchor': 'middle', class: 'mkn-compass' }, svg, c[0]));
+    return svg;
+}
+
+function mknFmtInt(n) { return n.toLocaleString('fr-FR').replace(/ | /g, ' '); }
+
+function mknFillCampSheet(box, id) {
+    const M = MishkanCore;
+    if (id === 'tabernacle') { mknFillSheet(box, M.ITEMS.tabernacle, 'tabernacle'); return; }
+    const tribe = M.tribe(id);
+    if (tribe) {
+        const side = M.CAMP_SIDES[tribe.side];
+        const headTribe = M.tribe(side.head);
+        const diff = tribe.nb26 - tribe.nb1;
+        const facts = [
+            t('tools.mkn_tribe_nb1', { n: mknFmtInt(tribe.nb1) }),
+            t('tools.mkn_tribe_nb26', { n: mknFmtInt(tribe.nb26), diff: (diff > 0 ? '+' : '−') + mknFmtInt(Math.abs(diff)) }),
+            t('tools.mkn_tribe_camp', { head: headTribe.fr, n: mknFmtInt(M.campTotal(tribe.side, 'nb1')) })
+        ];
+        mknFillSheet(box, {
+            fr: tribe.fr, he: tribe.he, ref: side.ref + ' ; Nombres 1:20-46 ; 26:5-51',
+            dims: t('tools.mkn_camp_' + tribe.side) + (side.head === tribe.id ? ' · ' + t('tools.mkn_banner_head') : ''),
+            text: t('tools.mkn_tribe_text', { color: tribe.colorFr, sign: tribe.sign }), facts: facts
+        });
+        return;
+    }
+    const lev = M.LEVITES.find(l => l.id === id);
+    const facts = lev.month ? [t('tools.mkn_levite_counts', { month: mknFmtInt(lev.month), work: mknFmtInt(lev.work) })] : [];
+    mknFillSheet(box, {
+        fr: lev.fr, he: lev.he, ref: lev.ref, dims: t('tools.mkn_camp_' + lev.side),
+        text: t('tools.mkn_levite_text', { at: t('tools.mkn_at_' + lev.side), duty: lev.duty }), facts: facts
+    });
 }
 
 // =========================================================================
@@ -523,28 +619,6 @@ function mknCohenTab(body) {
     sheet.id = 'tool-mkn-sheet';
     body.appendChild(sheet);
     mknFillGarmentSheet(sheet, mknSelected);
-
-    const stones = mknEl('section', 'tool-panel');
-    stones.appendChild(mknEl('h3', 'tool-h', t('tools.mkn_stones_title')));
-    mknPara(stones, t('tools.mkn_stones_intro'));
-    const grid = mknEl('div', 'mkn-stones');
-    M.HOSHEN_STONES.forEach((row, r) => row.forEach((st, c) => {
-        const cell = mknEl('div', 'mkn-stone');
-        cell.style.background = st.color;
-        cell.style.color = M.readableOn(st.color);
-        const he = mknEl('span', 'mkn-stone-he', st.he);
-        he.lang = 'he';
-        he.dir = 'rtl';
-        cell.appendChild(he);
-        cell.appendChild(mknEl('span', 'mkn-stone-fr', st.fr));
-        const tribe = mknEl('span', 'mkn-stone-tribe', st.tribe.fr);
-        cell.appendChild(tribe);
-        cell.title = st.fr + ' · ' + st.tribe.fr + ' · ' + st.hint;
-        grid.appendChild(cell);
-    }));
-    stones.appendChild(grid);
-    mknPara(stones, t('tools.mkn_stones_note'));
-    body.appendChild(stones);
 }
 
 // Les vêtements d'un groupe, dans l'ordre d'affichage.
@@ -563,7 +637,135 @@ function mknFillGarmentSheet(box, id) {
     if (!id) { mknFillSheet(box, null); return; }
     const g = MishkanCore.GARMENTS.find(x => x.id === id);
     mknFillSheet(box, { fr: mknGarmentName(g), he: mknGarmentHe(g), ref: g.ref, text: g.text, material: mknWho === 'kippur' ? t('tools.mkn_linen_white') : g.material });
+    // Le détail agrandi : seulement pour le vêtement choisi (le pectoral et ses pierres n'apparaissent que dans sa section).
+    if (MishkanCore.ZOOM_GARMENTS.indexOf(id) >= 0 && !(id === 'tsits' && mknWho === 'kippur')) box.appendChild(mknZoom(id));
 }
+
+// --- Les vêtements vus de près -----------------------------------------------------------------------------------------------
+function mknZoom(id) {
+    const M = MishkanCore;
+    const box = mknEl('div', 'mkn-zoom');
+    box.id = 'tool-mkn-zoom';
+    box.dataset.id = id;
+    box.appendChild(mknEl('h3', 'tool-h', t('tools.mkn_zoom_' + id + '_title')));
+    mknPara(box, t('tools.mkn_zoom_' + id));
+    if (id === 'hoshen') {
+        const grid = mknEl('div', 'mkn-stones');
+        M.HOSHEN_STONES.forEach(row => row.forEach(st => {
+            const cell = mknEl('div', 'mkn-stone');
+            cell.style.background = st.color;
+            cell.style.color = M.readableOn(st.color);
+            const he = mknEl('span', 'mkn-stone-he', st.he);
+            he.lang = 'he';
+            he.dir = 'rtl';
+            cell.appendChild(he);
+            cell.appendChild(mknEl('span', 'mkn-stone-fr', st.fr));
+            cell.appendChild(mknEl('span', 'mkn-stone-tribe', st.tribe.fr));
+            cell.title = st.fr + ' · ' + st.tribe.fr + ' · ' + st.hint;
+            grid.appendChild(cell);
+        }));
+        box.appendChild(grid);
+        mknPara(box, t('tools.mkn_stones_note'));
+        return box;
+    }
+    box.appendChild(MKN_ZOOMS[id]());
+    return box;
+}
+
+const MKN_ZOOMS = {
+    // La plaque d'or : l'inscription en deux lignes, le ruban de bleu, la largeur de deux doigts.
+    tsits() {
+        const M = MishkanCore;
+        const wrap = mknEl('div', 'mkn-tsits');
+        // Le choix de la disposition : deux lignes (le Nom en haut) ou une seule ligne.
+        const views = mknEl('div', 'tool-history-chips');
+        views.setAttribute('role', 'group');
+        views.setAttribute('aria-label', t('tools.mkn_tsits_view_aria'));
+        M.TSITS.views.forEach(v => {
+            const btn = mknEl('button', 'tool-history-chip', t('tools.mkn_tsits_view_' + v));
+            btn.type = 'button';
+            btn.id = 'tool-mkn-tsits-' + v;
+            btn.setAttribute('aria-pressed', mknTsitsView === v ? 'true' : 'false');
+            btn.onclick = () => { mknTsitsView = v; mknSelectGarment('tsits'); };
+            views.appendChild(btn);
+        });
+        wrap.appendChild(views);
+        const svg = mknRoot('0 0 236 104', t('tools.mkn_zoom_tsits_title'));
+        svg.classList.add('is-zoom');
+        mknSvg('path', { d: 'M24 44 C6 44 2 78 20 96 M196 44 C212 44 214 78 200 96', class: 'mkn-cord' }, svg);
+        const oneLine = mknTsitsView === 'one';
+        mknSvg('rect', { x: 24, y: 10, width: 172, height: oneLine ? 44 : 68, rx: 5, class: 'mkn-plate' }, svg);
+        const lines = oneLine ? M.TSITS.oneLine : M.TSITS.lines;
+        lines.forEach((line, i) => {
+            const text = mknSvg('text', { x: 110, y: oneLine ? 43 : 44 + i * 26, 'font-size': oneLine ? 28 : 26, 'text-anchor': 'middle', class: 'mkn-engraving', lang: 'he', direction: 'rtl' }, svg, line);
+            text.setAttribute('style', 'font-family: var(--torah-font);');
+        });
+        mknDim(svg, 222, 10, 222, oneLine ? 54 : 78, t('tools.mkn_two_fingers'), 7);
+        wrap.appendChild(svg);
+        // Le texte de la discussion : l'introduction, les deux dispositions (celle qu'on regarde en premier), puis la synthèse.
+        const T = M.TSITS.texts;
+        mknPara(wrap, T.intro);
+        [mknTsitsView, mknTsitsView === 'two' ? 'one' : 'two'].forEach(v => {
+            const block = mknEl('div', 'mkn-tsits-view' + (v === mknTsitsView ? ' is-current' : ''));
+            block.appendChild(mknEl('strong', 'mkn-row-label', T[v].title));
+            block.appendChild(mknEl('p', 'tool-small', T[v].text));
+            wrap.appendChild(block);
+        });
+        mknPara(wrap, T.halakha);
+        mknPara(wrap, t('tools.mkn_source', { src: 'Soucca 5a ; Chabbat 63b ; Rambam, Klei HaMikdash 9:1' }), 'tool-small hcal-source');
+        return wrap;
+    },
+    // Le bord de la robe : clochettes d'or et grenades en alternance.
+    meil() {
+        const M = MishkanCore;
+        const svg = mknRoot('0 0 220 70', t('tools.mkn_zoom_meil_title'));
+        svg.classList.add('is-zoom');
+        mknSvg('rect', { x: 0, y: 0, width: 220, height: 36, class: 'mkn-blue' }, svg);
+        for (let i = 0; i < 8; i++) {
+            const kind = M.ROBE_HEM[i % 2], x = 16 + i * 26;
+            if (kind === 'bell') {
+                mknSvg('path', { d: 'M' + (x - 8) + ' 56 Q' + (x - 8) + ' 40 ' + x + ' 40 Q' + (x + 8) + ' 40 ' + (x + 8) + ' 56 Z', class: 'mkn-bell' }, svg);
+                mknSvg('circle', { cx: x, cy: 60, r: 2.6, class: 'mkn-bell' }, svg);
+            } else {
+                mknSvg('ellipse', { cx: x, cy: 54, rx: 8, ry: 10, class: 'mkn-pomegranate' }, svg);
+                mknSvg('path', { d: 'M' + (x - 4) + ' 44 L' + (x - 2) + ' 40 L' + x + ' 43 L' + (x + 2) + ' 40 L' + (x + 4) + ' 44', class: 'mkn-crown' }, svg);
+            }
+        }
+        return svg;
+    },
+    // Les deux épaulettes : une pierre de choham sertie dans l'or, six noms de tribus sur chacune.
+    efod() {
+        const M = MishkanCore;
+        const svg = mknRoot('0 0 220 100', t('tools.mkn_zoom_efod_title'));
+        svg.classList.add('is-zoom');
+        [[60, 0], [160, 1]].forEach(([cx, k]) => {
+            mknSvg('rect', { x: cx - 16, y: 0, width: 32, height: 18, class: 'mkn-strap' }, svg);
+            mknSvg('ellipse', { cx: cx, cy: 54, rx: 44, ry: 40, class: 'mkn-setting' }, svg);
+            mknSvg('ellipse', { cx: cx, cy: 54, rx: 38, ry: 34, class: 'mkn-onyx' }, svg);
+            M.EFOD_STONES[k].forEach((name, i) => {
+                const col = i % 2, row = Math.floor(i / 2);
+                // Lu de droite à gauche : le premier nom de chaque ligne est à droite.
+                mknSvg('text', { x: cx + (col === 0 ? 17 : -17), y: 40 + row * 15, 'font-size': 11, 'text-anchor': 'middle', class: 'mkn-name', lang: 'he', direction: 'rtl' }, svg, name);
+            });
+        });
+        return svg;
+    },
+    // La tunique « à mailles » : un tissage en alvéoles.
+    ketonet() {
+        const svg = mknRoot('0 0 220 80', t('tools.mkn_zoom_ketonet_title'));
+        svg.classList.add('is-zoom');
+        const defs = mknSvg('defs', {}, svg);
+        const clip = mknSvg('clipPath', { id: 'mkn-clip-ketonet' }, defs);
+        mknSvg('rect', { x: 10, y: 8, width: 200, height: 64, rx: 4 }, clip);
+        mknSvg('rect', { x: 10, y: 8, width: 200, height: 64, rx: 4, class: 'mkn-linen' }, svg);
+        const g = mknSvg('g', { 'clip-path': 'url(#mkn-clip-ketonet)' }, svg);
+        for (let i = -6; i < 24; i++) {
+            mknSvg('line', { x1: 10 + i * 12, y1: 8, x2: 10 + i * 12 + 64, y2: 72, class: 'mkn-weave' }, g);
+            mknSvg('line', { x1: 10 + i * 12 + 64, y1: 8, x2: 10 + i * 12, y2: 72, class: 'mkn-weave' }, g);
+        }
+        return svg;
+    }
+};
 
 function mknSelectGarment(id) {
     mknSelected = id;
@@ -680,6 +882,7 @@ function mknMikdashTab(body) {
         list.appendChild(details);
     });
     body.appendChild(list);
+    body.appendChild(mknHolinessPanel());
     const quote = mknEl('section', 'tool-panel');
     const q = mknEl('blockquote', 'mkn-quote', '« ' + M.TEMPLE_QUOTE.text + ' »');
     quote.appendChild(q);
@@ -696,3 +899,47 @@ function mknMikdashTab(body) {
 
 // Les liens vers les cartes voisines : on y va depuis ici, « Retour » ramène ici.
 function mknOpen(toolId) { openTool(toolId, 'screen-tool-mishkan'); }
+
+
+// =========================================================================
+// Les lieux, du plus large au plus saint (Michna, Kélim 1:6-9) : une échelle, pas un plan à l'échelle
+// =========================================================================
+function mknHolinessPanel() {
+    const M = MishkanCore;
+    const panel = mknEl('section', 'tool-panel');
+    panel.id = 'tool-mkn-holiness';
+    panel.appendChild(mknEl('h3', 'tool-h', t('tools.mkn_holy_title')));
+    mknPara(panel, t('tools.mkn_holy_intro'));
+    // Onze marches de plus en plus hautes, du plus clair (la terre d'Israël) au plus doré (le Saint des saints).
+    const svg = mknRoot('0 0 220 112', t('tools.mkn_holy_title'));
+    const list = mknEl('div', 'mkn-legend');
+    const sheet = mknEl('div', 'mkn-sheet-inline');
+    const pick = id => {
+        mknHoliness = id;
+        panel.querySelectorAll('.mkn-item').forEach(g => g.classList.toggle('is-selected', g.dataset.id === id));
+        list.querySelectorAll('.mkn-legend-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id ? 'true' : 'false'));
+        const h = M.HOLINESS.find(x => x.id === id);
+        mknFillSheet(sheet, { fr: h.fr, he: h.he, ref: t('tools.mkn_holy_ref'), text: h.text });
+    };
+    M.HOLINESS.forEach((h, i) => {
+        const w = 18, x = 6 + i * w, height = 14 + i * 8.4, y = 104 - height;
+        const g = mknSvg('g', { 'class': 'mkn-item' + (mknHoliness === h.id ? ' is-selected' : ''), 'data-id': h.id, tabindex: '0', role: 'button', 'aria-label': h.fr }, svg);
+        mknSvg('rect', { x: x, y: y, width: w - 1, height: height, fill: 'hsl(' + (48 - i) + ', ' + (30 + i * 5) + '%, ' + (90 - i * 4.6) + '%)', class: 'mkn-step' }, g);
+        mknSvg('text', { x: x + (w - 1) / 2, y: y + 8, 'font-size': 7, 'text-anchor': 'middle', class: 'mkn-badge-text' }, g, String(i + 1));
+        g.addEventListener('click', () => pick(h.id));
+        g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(h.id); } });
+    });
+    panel.appendChild(svg);
+    M.HOLINESS.forEach((h, i) => {
+        const btn = mknEl('button', 'mkn-legend-btn', (i + 1) + ' · ' + h.fr);
+        btn.type = 'button';
+        btn.dataset.id = h.id;
+        btn.setAttribute('aria-pressed', mknHoliness === h.id ? 'true' : 'false');
+        btn.onclick = () => pick(h.id);
+        list.appendChild(btn);
+    });
+    panel.appendChild(list);
+    panel.appendChild(sheet);
+    if (mknHoliness) pick(mknHoliness); else mknFillSheet(sheet, null);
+    return panel;
+}

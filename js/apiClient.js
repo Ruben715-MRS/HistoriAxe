@@ -118,7 +118,7 @@ var HistoriAxeAPI = (function () {
         // country : code ISO de la liste fermée, '' pour retirer le pays
         setWeeklyLeagueCountry: function (opts) {
             return request('POST', '/api/league', {
-                deviceId: opts.deviceId, isoWeek: opts.isoWeek, country: opts.country
+                deviceId: opts.deviceId, isoWeek: opts.isoWeek, country: opts.country, level: opts.level
             });
         },
         createDuel: function (deviceId, pseudo, lang, date) {
@@ -167,6 +167,13 @@ var HistoriAxeAPI = (function () {
         },
         deleteAccount: function (accessToken) {
             return request('DELETE', '/api/account', undefined, accessToken);
+        },
+        // Fiche du joueur connecté et qualificatifs personnels (api/account.js).
+        getAccountProfile: function (accessToken) {
+            return request('GET', '/api/account?profile=1', undefined, accessToken);
+        },
+        setPersonalTags: function (accessToken, tags) {
+            return request('PUT', '/api/account', { tags: tags }, accessToken);
         },
         // Historique des parties d'un compte (api/account.js) : envoi par lot, relecture paginée.
         recordGames: function (accessToken, games) {

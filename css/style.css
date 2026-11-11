@@ -1413,7 +1413,7 @@ textarea.form-input {
 
 #league-list-container .leaderboard-row {
     display: grid;
-    grid-template-columns: 28px 1fr auto;
+    grid-template-columns: 28px 30px 1fr auto;
     align-items: center;
     gap: 8px;
     padding: 9px 4px;
@@ -1434,6 +1434,257 @@ textarea.form-input {
 #league-list-container .leaderboard-rank {
     font-weight: 700;
     text-align: center;
+}
+
+/* Qualificatifs (mots-clés d'équipe, qualificatifs personnels) : puces cochables, plafonnées. */
+.qualifier-picker,
+.qualifier-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 6px 0 12px;
+}
+
+.qualifier-chip {
+    border: 1px solid var(--border-soft);
+    background: var(--surface);
+    color: var(--text-dark);
+    border-radius: 9999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.qualifier-chip[aria-pressed="true"] {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: #fff;
+}
+
+.qualifier-chip:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.qualifier-chip.is-static {
+    cursor: default;
+    background: rgba(107, 142, 173, 0.12);
+    border-color: transparent;
+    color: var(--text-dark);
+}
+
+.qualifier-count {
+    color: var(--muted-text);
+    font-size: 12px;
+    margin-left: 4px;
+}
+
+/* Fiche du joueur connecté */
+.player-profile-card {
+    max-width: 420px;
+}
+
+.player-profile-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 36px;
+}
+
+.player-profile-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(107, 142, 173, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.player-profile-id {
+    flex: 1;
+    min-width: 0;
+}
+
+.player-profile-id h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--text-dark);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.player-profile-rank {
+    font-size: 13.5px;
+    color: var(--muted-text);
+    margin-top: 2px;
+}
+
+.player-profile-level {
+    flex-shrink: 0;
+    min-width: 40px;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0 8px;
+    border-radius: 9999px;
+    background: var(--primary-blue);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+:root[data-theme="dark"] .player-profile-level {
+    background: #2475ab;
+}
+
+.player-profile-xp {
+    margin: 14px 0 4px;
+}
+
+.player-profile-xp small {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted-text);
+    font-size: 12.5px;
+}
+
+.player-profile-section {
+    margin: 18px 0 2px;
+    font-size: 16px;
+    color: var(--text-dark);
+}
+
+.player-profile-ids {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.player-profile-id-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(107, 142, 173, 0.10);
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+/* Pseudo cliquable dans les classements : il garde l'apparence du texte. */
+#league-list-container .leaderboard-pseudo {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: rgba(107, 142, 173, 0.45);
+    text-underline-offset: 3px;
+}
+
+.public-profile-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin: 12px 0 0;
+    font-size: 13.5px;
+    color: var(--muted-text);
+}
+
+.player-profile-id-end {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-profile-id-label {
+    color: var(--muted-text);
+}
+
+.player-profile-id-value {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--primary-blue);
+}
+
+.player-profile-team-row {
+    justify-content: flex-start;
+}
+
+.player-profile-team-row .player-profile-id-end {
+    margin-left: auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.player-profile-team-badge {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.player-profile-team-badge svg {
+    width: 40px;
+    height: 40px;
+    display: block;
+}
+
+.player-profile-team-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.player-profile-team-info b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.player-profile-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.player-profile-actions .btn {
+    flex: 1 1 140px;
+}
+
+/* Niveau : rond bleu marine, chiffre seul (même couleur que .player-rank-level-badge). */
+#league-list-container .leaderboard-level {
+    justify-self: center;
+    box-sizing: border-box;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--primary-blue);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+:root[data-theme="dark"] #league-list-container .leaderboard-level {
+    background: #2475ab;
 }
 
 #league-list-container .leaderboard-pseudo {
@@ -4238,6 +4489,83 @@ textarea.form-input {
     box-shadow: var(--card-shadow);
     z-index: 100;
     transition: transform 0.2s, background 0.2s;
+}
+
+/* Barre fixe en haut de l'accueil (sticky, dans l'écran qui défile) : compte à gauche,
+   raccourcis à droite. Remplace les anciens boutons en position fixed, qui pouvaient
+   suivre le défilement de l'écran selon le moteur de rendu. */
+#screen-categories {
+    padding-top: 0;
+}
+
+.categories-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    align-self: stretch;
+    margin: 0 -20px;
+    padding: calc(var(--sat, 0px) + 8px) 20px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-sizing: border-box;
+    background: color-mix(in srgb, var(--bg-color) 92%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.categories-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.categories-topbar .league-btn,
+.categories-topbar .profile-btn,
+.categories-topbar .settings-btn {
+    position: static;
+    top: auto;
+    right: auto;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+/* Espace du bouton « Connexion » : même pastille bleu marine que « Niv. N » du profil. */
+.account-header-btn {
+    height: 42px;
+    max-width: 55%;
+    min-width: 0;
+    padding: 0 18px;
+    border: none;
+    border-radius: 9999px;
+    background: var(--primary-blue);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: var(--card-shadow);
+    cursor: pointer;
+    flex-shrink: 1;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.account-header-btn:hover {
+    transform: scale(1.04);
+}
+
+:root[data-theme="dark"] .account-header-btn {
+    background: #2475ab;
+}
+
+/* Le bloc de recherche garde son espace d'avant (64px sous le haut de l'écran), la barre le remplace en partie. */
+#screen-categories .search-bar-wrap {
+    margin-top: 22px;
 }
 
 .league-btn:hover {
@@ -14831,6 +15159,51 @@ body[data-view-profile="religieux"] .league-btn {
 .gen-bar { display: flex; flex-direction: column; align-items: center; margin: 0 auto; }
 .gen-bar #gen-search { width: 100%; max-width: 420px; box-sizing: border-box; }
 .gen-results { width: 100%; justify-content: center; }
+.gen-role-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.gen-role-list li { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted-text); }
+/* Le menu « Catégories » (js/app/genealogy.js) */
+.gen-legend { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; }
+.gen-cat-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.gen-cat-toggle[aria-expanded="true"] { border-color: var(--text-dark); background: var(--surface-2); }
+.gen-cat-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+.gen-cat-dot.hidden { display: none; }
+.gen-cat-menu { margin: 6px 0; padding: 8px 10px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); text-align: left; }
+.gen-cat-menu.hidden, .gen-cat-panel.hidden { display: none; }
+.gen-cat-group { margin: 4px 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-text); }
+.gen-cat-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.gen-cat-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 10px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 12.5px; cursor: pointer; }
+.gen-cat-btn[aria-pressed="true"] { border-color: var(--text-dark); background: var(--surface-2); font-weight: 700; }
+.gen-cat-panel { margin: 6px 0; padding: 8px 10px; border: 1px solid var(--border-soft); border-left: 4px solid var(--cat-color, var(--border-soft)); border-radius: 12px; background: var(--surface); text-align: left; }
+.gen-cat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gen-cat-head strong { font-size: 14px; color: var(--text-dark); }
+.gen-cat-close { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--text-dark); font-size: 18px; cursor: pointer; }
+.gen-cat-note { margin: 4px 0; font-size: 12px; color: var(--muted-text); }
+.gen-cat-body { max-height: 34vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.gen-card.is-cat { box-shadow: 0 0 0 3px var(--cat-color); }
+.gen-p48 { list-style: none; margin: 4px 0; padding: 0; }
+.gen-p48-row { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border-soft); }
+.gen-p48-n { flex: 0 0 34px; font-size: 12px; font-weight: 700; color: var(--muted-text); text-align: right; }
+.gen-p48-main { flex: 1; min-width: 0; }
+.gen-p48-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 14px; color: var(--text-dark); }
+.gen-p48-he { font-size: 15px; color: var(--muted-text); }
+.gen-p48-ref { font-size: 12px; color: var(--muted-text); font-style: italic; }
+.gen-p48-note { font-size: 12px; color: var(--muted-text); }
+.gen-p48-row.is-unknown { opacity: .85; }
+.gen-chrono-h { margin: 10px 0 4px; font-size: 13px; color: var(--text-dark); }
+.gen-chrono-anchors { display: grid; grid-template-columns: 1.4fr 1.3fr 1fr; gap: 1px; font-size: 12px; background: var(--border-soft); border: 1px solid var(--border-soft); border-radius: 8px; overflow: hidden; }
+.gen-chrono-th, .gen-chrono-td { padding: 5px 7px; background: var(--surface); color: var(--text-dark); }
+.gen-chrono-th { background: var(--surface-2); font-weight: 700; font-size: 11px; }
+.gen-chrono-field { display: block; margin: 8px 0 2px; font-size: 13px; }
+.gen-chrono-field select { width: auto; min-height: 36px; }
+.gen-chrono-table { font-size: 13px; }
+.gen-chrono-row { display: grid; grid-template-columns: 1.2fr .75fr 1.45fr; gap: 6px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--border-soft); }
+.gen-chrono-len { color: var(--muted-text); font-size: 12px; }
+.gen-chrono-dates { font-variant-numeric: tabular-nums; color: var(--text-dark); font-weight: 700; }
+.gen-chrono-dates.is-trad { display: flex; flex-direction: column; line-height: 1.25; }
+.gen-chrono-am, .gen-chrono-bce { white-space: nowrap; }
+.gen-chrono-bce { font-weight: 400; font-size: 11px; color: var(--muted-text); }
+.gen-chrono-sync { font-weight: 400; font-size: 12px; color: var(--muted-text); }
+
 .gen-actions { justify-content: center; }
 .gen-legend { text-align: center; }
 .gen-view { text-align: left; }
@@ -14848,6 +15221,14 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-card.is-tannaim { background: #dbeafe; border-color: #3b82f6; }
 .tr-card.is-amoraim_israel { background: #dcfce7; border-color: #22c55e; }
 .tr-card.is-amoraim_babylonie { background: #ffedd5; border-color: #f97316; }
+.tr-card.is-gueonim { background: #fce7f3; border-color: #db2777; }
+.tr-card.is-richonim { background: #fef9c3; border-color: #a16207; }
+.tr-card.is-aharonim { background: #e0e7ff; border-color: #4f46e5; }
+.tr-key.is-gueonim { background: #fce7f3; }
+.tr-key.is-richonim { background: #fef9c3; }
+.tr-key.is-aharonim { background: #e0e7ff; }
+.tr-works { margin: 2px 0 6px; padding-left: 18px; font-size: 13px; }
+.tr-work-he { font-family: 'Frank Ruhl Libre', 'SBL Hebrew', serif; }
 .tr-card.is-hassidout { background: #ccfbf1; border-color: #14b8a6; }
 .tr-line.is-succession { stroke: #0f766e; stroke-width: 2; stroke-dasharray: 8 3 2 3; }
 .tr-card.is-group { border-style: double; border-width: 3px; }
@@ -14923,6 +15304,9 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-help-card.is-tannaim { background: #dbeafe; border-color: #3b82f6; }
 .tr-help-card.is-amoraim_israel { background: #dcfce7; border-color: #22c55e; }
 .tr-help-card.is-amoraim_babylonie { background: #ffedd5; border-color: #f97316; }
+.tr-help-card.is-gueonim { background: #fce7f3; border-color: #db2777; }
+.tr-help-card.is-richonim { background: #fef9c3; border-color: #a16207; }
+.tr-help-card.is-aharonim { background: #e0e7ff; border-color: #4f46e5; }
 .tr-help-card.is-group { border-style: double; border-width: 3px; }
 /* Écran de la chaîne : la carte prend tout ce que la barre d'outils lui laisse (trois quarts de l'écran d'un téléphone et plus), sans marge en bas ;
    la fiche d'un maître est une feuille flottante, qui n'existe que pour un maître choisi (rien de fixé en bas sinon). */
@@ -14932,8 +15316,8 @@ body[data-view-profile="religieux"] .league-btn {
 .tr-row { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 420px; }
 .tr-row #tr-search { flex: 1 1 auto; min-width: 0; width: auto; height: 40px; margin: 0; }
 .tr-mini-btn { flex: none; width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; font-size: 18px; line-height: 1; margin: 0; }
-.tr-scope { width: 100%; max-width: 420px; margin: 0; display: flex; }
-.tr-scope .gen-lang-btn { flex: 1 1 0; min-width: 0; width: auto; padding: 7px 4px; font-size: 12px; white-space: nowrap; }
+.tr-scope { width: 100%; max-width: 520px; margin: 0; display: flex; flex-wrap: wrap; height: auto; min-height: 42px; border-radius: 18px; }
+.tr-scope .gen-lang-btn { flex: 1 1 auto; min-width: 0; width: auto; padding: 7px 8px; font-size: 12px; white-space: nowrap; }
 .tr-screen .tr-legend { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .tr-screen .tr-legend .gen-key { padding: 1px 8px; font-size: 11px; }
 .tr-legend.hidden { display: none; }
@@ -15519,8 +15903,8 @@ body[data-view-profile="religieux"] .league-btn {
 .mkn-curtain.is-parokhet { stroke: var(--mkn-purple); }
 .mkn-curtain.is-massakh { stroke: var(--mkn-scarlet); }
 .mkn-item { cursor: pointer; outline: none; }
-.mkn-item:focus-visible > *, .mkn-item:hover > * { stroke-width: 2px; }
-.mkn-item.is-selected > * { stroke: var(--primary-blue); stroke-width: 2.4px; }
+.mkn-item:focus-visible > :not(text), .mkn-item:hover > :not(text) { stroke-width: 2px; }
+.mkn-item.is-selected > :not(text) { stroke: var(--primary-blue); stroke-width: 2.4px; }
 .mkn-dim { stroke-width: 1px; stroke-opacity: .7; fill: none; }
 .mkn-dim-text, .mkn-compass, .mkn-room-name { fill: var(--muted-text); font-family: inherit; }
 .mkn-room-name { font-weight: 700; }
@@ -15567,6 +15951,64 @@ body[data-view-profile="religieux"] .league-btn {
 .mkn-row { margin-bottom: 10px; }
 .mkn-row-label { display: block; font-size: 13px; color: var(--text-dark); }
 .mkn-row .tool-small { margin: 2px 0 0; }
+/* Le camp d'Israël, les vêtements de près, l'échelle des lieux */
+.mkn-tribe { stroke-width: 1.2px; }
+.mkn-tribe.is-head { stroke-width: 2.4px; }
+.mkn-flag { fill: var(--mkn-gold); stroke-width: .8px; }
+.mkn-tribe-name { font-family: inherit; font-weight: 700; pointer-events: none; }
+.mkn-levite { fill: var(--mkn-linen); fill-opacity: .8; stroke-width: 1px; }
+.mkn-levite-name { fill: var(--text-dark); font-family: inherit; font-weight: 700; pointer-events: none; }
+.mkn-svg.is-zoom { max-width: 420px; margin-left: auto; margin-right: auto; }
+.mkn-zoom { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border-soft); }
+.mkn-plate { fill: var(--mkn-gold); stroke-width: 1.6px; }
+.mkn-engraving { fill: #5a3d00; font-weight: 700; }
+.mkn-cord { fill: none; stroke: var(--mkn-blue); stroke-width: 3px; }
+.mkn-crown { fill: none; stroke: var(--mkn-scarlet); stroke-width: 1.4px; }
+.mkn-strap { fill: var(--mkn-purple); stroke-width: 1px; }
+.mkn-setting { fill: var(--mkn-gold); stroke-width: 1.2px; }
+.mkn-onyx { fill: #353839; stroke-width: .8px; }
+.mkn-name { fill: #f3e6b0; font-family: var(--torah-font); font-weight: 700; }
+.mkn-weave { stroke: var(--mkn-gold); stroke-width: 1px; stroke-opacity: .75; fill: none; }
+.mkn-step { stroke-width: 1px; }
+.mkn-sheet-inline { margin-top: 10px; }
+.mkn-tsits-view { margin: 8px 0; padding-left: 10px; border-left: 3px solid var(--border-soft); }
+.mkn-tsits-view.is-current { border-left-color: var(--mkn-gold); }
+.mkn-tsits-view .tool-small { margin: 2px 0 0; }
+/* Korbanot : le rituel, où et comment (js/app/korbanot-ritual.js) */
+.kor-ritual-group { margin-bottom: 10px; }
+.kor-ritual-card { margin-top: 8px; }
+.kor-ritual-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.kor-ritual-badge { padding: 3px 10px; border: 1px solid var(--border-soft); border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--text-dark); background: var(--surface-2); }
+.kor-ritual-badge.is-kk { border-color: var(--mkn-gold); }
+.kor-ritual-badge.is-eaten { color: var(--muted-text); }
+.kor-ritual-row { margin-bottom: 8px; }
+.kor-ritual-label { display: block; font-size: 13px; color: var(--text-dark); }
+.kor-ritual-row .tool-small { margin: 2px 0 0; }
+.kor-ritual-h { margin: 12px 0 4px; font-size: 14px; }
+.kor-ritual-source { color: var(--muted-text); font-style: italic; }
+.kor-ritual-svg { display: block; width: 100%; max-width: 380px; height: auto; margin: 6px auto; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 12px; }
+.kor-ritual-svg * { vector-effect: non-scaling-stroke; stroke: var(--text-dark); stroke-width: 1px; stroke-linejoin: round; }
+.kor-ritual-svg text { stroke: none; vector-effect: none; fill: var(--muted-text); font-family: inherit; }
+.kor-ritual-svg text.is-blood { fill: var(--mkn-scarlet); font-weight: 700; }
+.kor-ritual-sanctuary { fill: var(--mkn-linen); fill-opacity: .8; }
+.kor-ritual-ramp { fill: var(--mkn-wood); fill-opacity: .55; stroke-dasharray: 4 3; }
+.kor-ritual-base { fill: var(--mkn-copper); fill-opacity: .45; }
+.kor-ritual-wall { fill: var(--mkn-copper); fill-opacity: .8; }
+.kor-ritual-top { fill: var(--mkn-copper-dark); fill-opacity: .55; }
+.kor-ritual-horn { fill: var(--mkn-copper-dark); }
+.kor-ritual-horn.is-blood { fill: var(--mkn-scarlet); }
+.kor-ritual-slaughter { fill: #f6d84a; fill-opacity: .55; stroke: none; }
+.kor-ritual-slaughter.is-court { fill: none; stroke: #c9a400; stroke-width: 2px; stroke-dasharray: 5 4; }
+.kor-ritual-slaughter-dot { fill: #f6d84a; stroke: none; }
+.kor-ritual-blood { fill: var(--mkn-scarlet); stroke: #fff; stroke-width: 1px; }
+.kor-ritual-lower { fill: none; stroke: var(--mkn-scarlet); stroke-width: 3px; stroke-dasharray: 6 3; }
+.kor-ritual-residual { stroke: var(--mkn-scarlet); stroke-width: 4px; stroke-linecap: round; }
+.kor-ritual-arrow { stroke: var(--mkn-scarlet); stroke-width: 2.4px; }
+.kor-ritual-arrow-head { fill: var(--mkn-scarlet); stroke: none; }
+.kor-ritual-day { fill: #f6e8a8; }
+.kor-ritual-night { fill: #2b3f6b; }
+.kor-ritual-eat { fill: #4caf6a; }
+.kor-ritual-tick { stroke: var(--mkn-scarlet); stroke-width: 2px; stroke-dasharray: 3 2; }
 .mkn-quote { margin: 0; padding: 4px 0 4px 12px; border-left: 3px solid var(--mkn-gold); font-size: 15px; font-style: italic; color: var(--text-dark); }
 
 /* --- COMMANDEMENTS BIBLIQUES (js/app/commandments.js) --- */
@@ -16078,6 +16520,11 @@ body[data-view-profile="religieux"] .league-btn {
 /* Torah (écran de l'Atelier, js/app/torah.js) */
 .torah-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
 .torah-nav .tool-history-chip { min-width: 44px; min-height: 44px; font-size: 20px; }
+.tanakh-nav-bottom { margin: 18px 0 8px; }
+.tanakh-nav-bottom .tanakh-nav-label { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#screen-tool-tanakh .torah-nav { scroll-margin-top: 64px; }
+.tanakh-nav-flash { animation: tanakhNavFlash 1s ease-out; border-radius: 28px; }
+@keyframes tanakhNavFlash { 0% { box-shadow: 0 0 0 0 rgba(47, 111, 237, 0.55); } 60% { box-shadow: 0 0 0 10px rgba(47, 111, 237, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 111, 237, 0); } }
 .torah-chapter { width: auto; min-width: 150px; }
 .torah-text { margin: 16px 0 8px; font-family: 'HX Torah', 'Times New Roman', serif; direction: rtl; text-align: right; color: var(--text-dark); }
 .torah-line { margin: 0 0 4px; font-size: 22px; line-height: 2.1; }
@@ -16116,10 +16563,14 @@ body[data-view-profile="religieux"] .league-btn {
    (--torah-font sur .tk-book, ou la police en ligne des aperçus). Les règles plus précises placées après gardent leur valeur. */
 .torah-reader * { font-family: inherit; }
 .torah-reader.hidden { display: none; }
+/* body > [id^="screen-"] ajoute déjà la zone de sécurité haute à chaque écran ; la barre du rouleau la prend en charge
+   elle-même : sans cette règle, elle était appliquée deux fois, d'où l'espace vide au-dessus de « Retour - Béréchit - ? ». */
+#screen-torah-reader { padding-top: 0; }
 .torah-reader-bar { flex: none; display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; gap: 12px; padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px; touch-action: manipulation; background: var(--tk-paper); border-bottom: 1px solid var(--tk-heavy); }
 .torah-reader .back-btn { position: static; z-index: auto; flex: none; margin: 0; }
 .torah-reader-title { justify-self: center; min-height: 44px; min-width: 180px; padding: 6px 18px; border: 0; border-radius: 14px; background: var(--tk-accent); color: var(--tk-ink); font-size: 18px; font-weight: 600; cursor: pointer; }
 .torah-reader-msg { padding: 12px 16px; }
+.torah-reader-msg:empty { display: none; }  /* sans message, pas d'espace vide entre la barre et le texte */
 .torah-reader-retry { margin: 8px 16px; }
 
 /* Le corps : une page de la source après l'autre, comme tikkun.io (.tikkun-book) */
@@ -16220,9 +16671,142 @@ body[data-view-profile="religieux"] .league-btn {
 .tanakh-block .tanakh-verse { margin: 0 0 4px; }
 .tanakh-fr { margin: 0 0 4px; font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: var(--muted-text); text-align: start; }
 .tanakh-fr .tanakh-num { font-family: system-ui, sans-serif; }
-.tanakh-rashi { margin: 6px 0 4px; padding-inline-start: 10px; border-inline-start: 3px solid var(--muted-text); font-size: 17px; line-height: 1.7; color: var(--muted-text); text-align: justify; }
+.tanakh-comm { margin: 6px 0 4px; padding-inline-start: 10px; border-inline-start: 3px solid var(--comm-color, var(--muted-text)); font-size: 17px; line-height: 1.7; color: var(--muted-text); text-align: justify; }
+.tanakh-comm b { color: var(--text-dark); }
+.tanakh-comm small { font-size: 0.8em; }
+.tanakh-comm i { font-style: italic; }
+.tanakh-comm.tanakh-comm-fr { font-family: system-ui, sans-serif; font-size: 15px; line-height: 1.6; text-align: start; }
+.tanakh-comm-tag { display: inline-block; padding: 0 6px; border-radius: 6px; font-size: 0.8em; font-weight: 700; color: #fff; background: var(--comm-color, var(--muted-text)); }
 .dict-toggle[hidden] { display: none; }
-.tanakh-rashi b { color: var(--text-dark); }
-.tanakh-rashi small { font-size: 0.8em; }
-.tanakh-rashi.tanakh-rashi-fr { font-family: system-ui, sans-serif; font-size: 15px; line-height: 1.6; text-align: start; }
+.tanakh-aliyah-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 14px 0 6px; padding: 2px 10px; border-radius: 8px; background: var(--surface, #eef1f6); font: 700 13px system-ui, sans-serif; color: var(--text-dark); text-align: start; }
+.tanakh-aliyah-title [lang="he"] { font-family: var(--torah-font); font-size: 16px; }
+.tanakh-chapter-title { margin: 18px 0 8px; font: 700 15px system-ui, sans-serif; text-align: start; color: var(--muted-text); border-bottom: 1px solid var(--border-soft, #c9ced8); padding-bottom: 4px; }
+.tanakh-chapter-title:first-child { margin-top: 0; }
+.tanakh-verse-repeat { opacity: 0.75; }
+.tanakh-targum { margin: 0 0 6px; padding-inline-start: 10px; border-inline-start: 3px solid #b8860b; font-family: var(--torah-font); font-size: 20px; line-height: 1.8; color: var(--muted-text); }
+.tanakh-comm-badge { margin-inline-start: 8px; padding: 0 8px; min-height: 24px; border: 1px solid var(--border-soft, #c9ced8); border-radius: 12px; background: transparent; color: var(--muted-text); font: 700 12px system-ui, sans-serif; cursor: pointer; vertical-align: middle; }
+.tanakh-comm-badge[aria-expanded="true"] { background: var(--muted-text); color: #fff; }
+.tanakh-comm-panel { margin: 8px 0; }
+.tanakh-comm-panel[hidden] { display: none; }
+.tanakh-comm-panel summary { cursor: pointer; font-weight: 700; color: var(--text-dark); }
+.tanakh-comm-list { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; }
+.tanakh-comm-item { border-inline-start: 3px solid var(--comm-color, var(--muted-text)); padding-inline-start: 6px; }
+.tanakh-comm-item:has(input:disabled) { opacity: 0.5; }
+.tanakh-comm-he { font-family: var(--torah-font); }
 
+
+/* --- LA CARTE PHYSIQUE DU MONDE (js/app/physical-maps.js) --- */
+.phys-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 15px;
+    color: var(--text-dark);
+    cursor: pointer;
+}
+
+.phys-check input {
+    width: 20px;
+    height: 20px;
+}
+
+.phys-play {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.phys-progress {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-soft, var(--text-dark));
+}
+
+.phys-prompt {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.phys-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.phys-actions .btn:disabled {
+    opacity: 0.5;
+}
+
+.phys-actions .btn.hidden {
+    display: none;
+}
+
+.phys-guess {
+    width: 18px;
+    height: 18px;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: #e11d48;
+    box-shadow: 0 0 0 1.5px #111827, 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.phys-result {
+    margin: 0 0 4px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.phys-result.is-exact { color: #15803d; }
+.phys-result.is-far { color: #b91c1c; }
+
+:root[data-theme="dark"] .phys-result.is-exact { color: #4ade80; }
+:root[data-theme="dark"] .phys-result.is-far { color: #f87171; }
+
+.phys-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 12px;
+    margin: 6px 0;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.phys-facts dt {
+    font-weight: 700;
+}
+
+.phys-facts dd {
+    margin: 0;
+}
+
+.phys-note {
+    margin: 6px 0;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.phys-mastery {
+    margin: 6px 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.phys-mastery.is-mastered { color: #15803d; }
+.phys-mastery.is-weak { color: #b45309; }
+.phys-mastery.is-learning { color: var(--text-dark); }
+
+:root[data-theme="dark"] .phys-mastery.is-mastered { color: #4ade80; }
+:root[data-theme="dark"] .phys-mastery.is-weak { color: #fbbf24; }
+
+/* --- Bibliothèque juive --- */
+.lib-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.lib-item { border: 1px solid var(--border, #cbd5e1); border-radius: 10px; background: var(--card-bg, #fff); overflow: hidden; }
+.lib-item.is-open { border-color: #4f46e5; }
+.lib-head { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 8px 12px; background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.lib-names { display: flex; justify-content: space-between; gap: 8px; width: 100%; align-items: baseline; }
+.lib-he { font-family: 'Frank Ruhl Libre', 'SBL Hebrew', serif; font-size: 1.05em; opacity: 0.85; }
+.lib-body { padding: 0 12px 10px; }
+.lib-trad { font-style: italic; }

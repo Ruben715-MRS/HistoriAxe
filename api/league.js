@@ -1,5 +1,6 @@
 // GET  /api/league?isoWeek=&deviceId=&limit=&scope=group|country|world  → classement de la semaine
-// POST /api/league { deviceId, pseudo?, isoWeek, country? }  → enregistre le joueur et son pays ('' = retiré) ; l'XP déclaré est ignoré
+// GET /api/league → chaque entrée a aussi { tags, friendCode } (friendCode : null sauf joueur acceptant les demandes)
+// POST /api/league { deviceId, pseudo?, isoWeek, country?, level? }  → enregistre le joueur, son pays ('' = retiré) et son niveau affiché ; l'XP déclaré est ignoré
 //
 // Trois périmètres, un même classement (l'XP vérifié de la semaine) :
 //   - group   (défaut) : la ligue hebdomadaire, un groupe d'une trentaine de joueurs ;
@@ -34,7 +35,7 @@
 // api/_lib/schema.sql).
 
 const { ensureSchema, query } = require('./_lib/db');
-const { upsertPlayer, findPlayerByDeviceId, setPlayerCountry, isValidDeviceId } = require('./_lib/players');
+const { upsertPlayer, findPlayerByDeviceId, setPlayerCountry, setPlayerLevel, isValidDeviceId } = require('./_lib/players');
 const { getIsoWeekString } = require('../js/storage.js');
 const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
 const TeamProfile = require('../js/teamProfile.js');
@@ -124,6 +125,13 @@ module.exports = async (req, res) => {
             if (country !== undefined) {
                 await setPlayerCountry(deviceId, country);
             }
+            // Niveau affiché à côté du nom (même champ que pour les amis). Absent = inchangé.
+            if (body && body.level !== undefined) {
+                const level = TeamProfile.sanitizeLevel(body.level);
+                if (level !== null) {
+                    await setPlayerLevel(deviceId, level);
+                }
+            }
             return res.status(200).json({ isoWeek, xp: null, verified: true });
         }
 
@@ -158,14 +166,19 @@ module.exports = async (req, res) => {
             // api/leaderboard.js), nécessaire pour classer les lignes du périmètre.
             const { rows } = await query(
                 `${VERIFIED_XP_CTE}
-                 select p.pseudo, w.xp, rank() over (order by w.xp desc) as rank
+                 select p.pseudo, p.level, p.tags, p.friend_code, p.friend_requests, w.xp, rank() over (order by w.xp desc) as rank
                  ${pool}
                  where ${filter}
                  order by w.xp desc
                  limit $4`,
                 params
             );
-            const entries = rows.map((r) => ({ rank: Number(r.rank), pseudo: r.pseudo, xp: r.xp }));
+            // Fiche du joueur (voir js/playerProfile.js) : qualificatifs personnels, et identifiant d'ami pour la demande
+            // « Demander en ami ». L'identifiant n'est donné que si le joueur accepte les demandes ; sinon, rien.
+            const entries = rows.map((r) => ({
+                rank: Number(r.rank), pseudo: r.pseudo, level: r.level, xp: r.xp,
+                tags: r.tags || [], friendCode: r.friend_requests && r.friend_code ? r.friend_code : null,
+            }));
 
             const mineResult = await query(
                 `${VERIFIED_XP_CTE}
@@ -176,7 +189,7 @@ module.exports = async (req, res) => {
                 params
             );
             const meEntry = mineResult.rows[0]
-                ? { rank: mineResult.rows[0].rank, pseudo: me.pseudo, xp: mineResult.rows[0].xp }
+                ? { rank: mineResult.rows[0].rank, pseudo: me.pseudo, level: me.level, xp: mineResult.rows[0].xp, tags: me.tags || [], friendCode: null }
                 : null;
 
             const groupSizeResult = await query(

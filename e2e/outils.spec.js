@@ -26,14 +26,14 @@ async function ouvrir(page, texte) {
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(30);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(32);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
     await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
     await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
     await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(16);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(17);
     // L'ordre : les personnes, les lieux, les mesures, les offrandes (du concret), puis trois sections purement littéraires : les textes, le dictionnaire, la guématria (le dictionnaire avant la guématria, vers laquelle il renvoie).
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Hassidout', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Tsaraat : la plaie biblique', 'Textes essentiels', 'Calendrier hébraïque et fêtes', 'Michkan et Mikdash', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria', 'Torah : le rouleau', 'Tanakh : les livres']);
+    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Bibliothèque juive', 'Hassidout', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Tsaraat : la plaie biblique', 'Textes essentiels', 'Calendrier hébraïque et fêtes', 'Michkan et Mikdash', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria', 'Torah : le rouleau', 'Tanakh : les livres']);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
@@ -574,7 +574,7 @@ test('chaîne de transmission (Pirké Avot) : de Moïse à Rabbi Yehouda HaNasi,
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chaîne de transmission' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-transmission');
     expect(await page.locator('#screen-tool-transmission').innerText()).not.toContain('tools.');
-    await expect(page.locator('#tr-stage .tr-card')).toHaveCount(await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.hass).length));
+    await expect(page.locator('#tr-stage .tr-card')).toHaveCount(await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.hass && !p.med).length));
     await expect(page.locator('#tr-stage .tr-card[data-id="moche"] .tr-name')).toHaveText('Moïse');
     // Rien n'est collé en bas de l'écran tant qu'aucun maître n'est choisi : la fiche est une feuille flottante.
     await expect(page.locator('#tr-info')).toBeHidden();
@@ -627,12 +627,29 @@ test('chaîne de transmission (Pirké Avot) : de Moïse à Rabbi Yehouda HaNasi,
     expect(await visibleScreen(page)).toBe('screen-tool-transmission');
     // « Pirké Avot » masque les tannaïm ajoutés de la Michna ; chercher l'un d'eux ramène à « Tous les tannaïm ».
     const avotOnly = await page.evaluate(() => TransmissionCore.SAGES.filter(p => !p.more).length);
-    const sansAmoraim = await page.evaluate(() => TransmissionCore.SAGES.filter(p => p.grp.indexOf('amoraim') !== 0 && !p.hass).length);
+    const sansAmoraim = await page.evaluate(() => TransmissionCore.SAGES.filter(p => p.grp.indexOf('amoraim') !== 0 && !p.hass && !p.med).length);
     await page.locator('#tr-scope-tannaim').click();
     await expect(page.locator('#tr-stage .tr-card')).toHaveCount(sansAmoraim);
     await expect(page.locator('#tr-stage .tr-card[data-id="rav_papa"]')).toHaveCount(0);
-    await page.locator('#tr-scope-all').click();
+    await page.locator('#tr-scope-amoraim').click();
     await expect(page.locator('#tr-stage .tr-card[data-id="rav_papa"]')).toHaveCount(1);
+    await expect(page.locator('#tr-stage .tr-card[data-id="rachi"]')).toHaveCount(0);
+    // « Moyen Âge » ajoute les Guéonim et les Richonim (Rachi, le Rambam), mais pas encore les 'Aharonim ; « Jusqu'à nos jours » les montre tous.
+    await page.locator('#tr-scope-moyenage').click();
+    await expect(page.locator('#tr-stage .tr-card[data-id="rambam"]')).toHaveCount(1);
+    await expect(page.locator('#tr-stage .tr-card[data-id="karo"]')).toHaveCount(0);
+    await page.locator('#tr-scope-all').click();
+    await expect(page.locator('#tr-stage .tr-card[data-id="karo"]')).toHaveCount(1);
+    // La fiche d'un Richon donne ses dates, son lieu, ses œuvres, et mène à la Bibliothèque juive.
+    await page.locator('#tr-search').fill('maimonide');
+    await page.locator('#tr-results .gen-result').first().click();
+    await expect(page.locator('#tr-info')).toContainText('1138–1204');
+    await expect(page.locator('#tr-info')).toContainText('Michné Torah');
+    await page.locator('#tr-info .btn', { hasText: 'Bibliothèque juive' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-library');
+    await expect(page.locator('#tool-lib-list .lib-item')).toHaveCount(await page.evaluate(() => LibraryCore.worksOf('rambam').length));
+    await page.locator('#screen-tool-library .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
     await page.locator('#tr-scope-avot').click();
     await expect(page.locator('#tr-stage .tr-card')).toHaveCount(avotOnly);
     await expect(page.locator('#tr-scope-avot')).toHaveAttribute('aria-pressed', 'true');
@@ -1201,12 +1218,12 @@ test('dictionnaire araméen : un verbe courant a sa grille de conjugaison, repli
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
-test('offrandes et sacrifices : sept onglets à filtrer, additionner et parcourir', async ({ page }) => {
+test('offrandes et sacrifices : huit onglets à filtrer, additionner et parcourir', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await ouvrir(page, 'Offrandes et sacrifices');
     expect(await visibleScreen(page)).toBe('screen-tool-korbanot');
     expect(await page.locator('#screen-tool-korbanot').innerText()).not.toContain('tools.');
-    await expect(page.locator('#tool-korbanot-tabs button')).toHaveText(['Les offrandes', 'Moussaf', 'Mena\'hot', 'Animaux', 'Les princes', 'Dons au cohen', 'Prémices']);
+    await expect(page.locator('#tool-korbanot-tabs button')).toHaveText(['Les offrandes', 'Moussaf', 'Mena\'hot', 'Animaux', 'Les princes', 'Dons au cohen', 'Prémices', 'Rituel']);
 
     // 1. Le tableau : 31 lignes, filtrées par type, par collectif ou individuel, par sexe et par recherche.
     await expect(page.locator('#kor-msg')).toHaveText('31 offrandes sur 31.');
@@ -2157,6 +2174,19 @@ test('Michkan et Mikdash : plan (cour et Tabernacle, fiches, mètres), ustensile
     await expect(page.locator('#tool-mkn-sheet')).toContainText('18 palmes');
     await expect(page.locator('#tool-mkn-sheet')).toContainText('7 lampes');
 
+    // Le camp : douze tribus, quatre côtés des Lévites, le Tabernacle ; une tribu en fiche, avec ses deux recensements.
+    await page.locator('#tool-mkn-view-camp').click();
+    await expect(page.locator('#tool-mkn-body .mkn-legend-btn')).toHaveCount(16);
+    await expect(page.locator('#tool-mkn-body .mkn-svg .mkn-item')).toHaveCount(17);
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'Juda' }).click();
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('74 600');
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('76 500');
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('porte la bannière du camp');
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('bleu ciel');
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'Kéhat' }).click();
+    await expect(page.locator('#tool-mkn-sheet')).toContainText('8 600');
+    await expect(page.locator('#tool-mkn-sheet')).toContainText("l'arche");
+
     // Ustensiles : six fiches, avec un dessin chacune.
     await page.locator('#tool-mkn-tab-utensils').click();
     await expect(page.locator('#tool-mkn-body .mkn-card')).toHaveCount(6);
@@ -2175,7 +2205,12 @@ test('Michkan et Mikdash : plan (cour et Tabernacle, fiches, mètres), ustensile
     await page.locator('#tool-mkn-tab-cohen').click();
     await expect(page.locator('#tool-mkn-body .mkn-legend-btn')).toHaveCount(8);
     await expect(page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'mitsnefet' })).toHaveCount(1);
+    // Le pectoral détaillé n'apparaît que dans la section du pectoral ; la plaque d'or a le sien.
+    await expect(page.locator('#tool-mkn-body .mkn-stone')).toHaveCount(0);
+    await expect(page.locator('#tool-mkn-zoom')).toHaveCount(0);
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'pectoral' }).click();
     await expect(page.locator('#tool-mkn-body .mkn-stone')).toHaveCount(12);
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'pectoral' }).click();
     // Les pierres se lisent de droite à gauche : Odem (la première) est à droite de Pitda, qui est à droite de Bareket ; chaque tuile porte sa tribu.
     const stoneX = async (name) => (await page.locator('#tool-mkn-body .mkn-stone', { hasText: name }).boundingBox()).x;
     expect(await stoneX('Odem')).toBeGreaterThan(await stoneX('Pitda'));
@@ -2183,7 +2218,23 @@ test('Michkan et Mikdash : plan (cour et Tabernacle, fiches, mètres), ustensile
     await expect(page.locator('#tool-mkn-body .mkn-stone', { hasText: 'Odem' })).toContainText('Ruben');
     await expect(page.locator('#tool-mkn-body .mkn-stone', { hasText: 'Yachpé' })).toContainText('Benjamin');
     await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'plaque frontale' }).click();
+    await expect(page.locator('#tool-mkn-body .mkn-stone')).toHaveCount(0);
     await expect(page.locator('#tool-mkn-sheet')).toContainText('Consacré à l\'Éternel');
+    await expect(page.locator('#tool-mkn-zoom .mkn-engraving')).toHaveCount(2);
+    await expect(page.locator('#tool-mkn-zoom')).toContainText('Soucca 5a');
+    await expect(page.locator('#tool-mkn-zoom')).toContainText('Raavad');
+    await page.locator('#tool-mkn-tsits-one').click();
+    await expect(page.locator('#tool-mkn-zoom .mkn-engraving')).toHaveCount(1);
+    await expect(page.locator('#tool-mkn-zoom')).toContainText('Rome');
+    await page.locator('#tool-mkn-tsits-two').click();
+    await expect(page.locator('#tool-mkn-zoom .mkn-engraving')).toHaveCount(2);
+    await expect(page.locator('#tool-mkn-zoom')).toContainText('קדש ליהוה');
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'robe' }).click();
+    await expect(page.locator('#tool-mkn-zoom')).toContainText('clochette');
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'éphod' }).click();
+    await expect(page.locator('#tool-mkn-zoom .mkn-name')).toHaveCount(12);
+    await page.locator('#tool-mkn-body .mkn-legend-btn', { hasText: 'ceinture' }).click();
+    await expect(page.locator('#tool-mkn-zoom')).toHaveCount(0);
     await page.locator('#tool-mkn-who-all').click();
     await expect(page.locator('#tool-mkn-body .mkn-legend-btn')).toHaveCount(4);
     await page.locator('#tool-mkn-who-kippur').click();
@@ -2198,6 +2249,13 @@ test('Michkan et Mikdash : plan (cour et Tabernacle, fiches, mètres), ustensile
     await expect(page.locator('#mkn-temple-first .mkn-row')).toHaveCount(6);
     await expect(page.locator('#mkn-temple-first')).toContainText('60 × 20 × 30 coudées');
 
+    // Les lieux, du plus large au plus saint : onze marches, une règle par lieu.
+    await expect(page.locator('#tool-mkn-holiness .mkn-step')).toHaveCount(11);
+    await page.locator('#tool-mkn-holiness .mkn-legend-btn', { hasText: 'parvis des femmes' }).click();
+    await expect(page.locator('#tool-mkn-holiness')).toContainText('tevoul yom');
+    await page.locator('#tool-mkn-holiness .mkn-legend-btn', { hasText: 'Saint des saints' }).click();
+    await expect(page.locator('#tool-mkn-holiness')).toContainText('Yom Kippour');
+
     // Liens vers les cartes voisines, et retour ici.
     await page.locator('#tool-mkn-link-calendar').click();
     expect(await visibleScreen(page)).toBe('screen-tool-hebrew-calendar');
@@ -2205,4 +2263,125 @@ test('Michkan et Mikdash : plan (cour et Tabernacle, fiches, mètres), ustensile
     expect(await visibleScreen(page)).toBe('screen-tool-mishkan');
     await page.locator('#screen-tool-mishkan .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
+});
+
+test('offrandes et sacrifices : le rituel, où et comment (abattage, sang sur l\'autel, viande, délai)', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Offrandes et sacrifices');
+    await page.locator('#tool-korbanot-tab-rituel').click();
+    expect(await page.locator('#screen-tool-korbanot').innerText()).not.toContain('tools.');
+    await expect(page.locator('#tool-korbanot-body .kor-chips button')).toHaveCount(11);
+    await expect(page.locator('#kor-ritual-card')).toContainText('Ola de bétail');
+    await expect(page.locator('#kor-ritual-card')).toContainText('au côté nord de l\'autel');
+    await expect(page.locator('#kor-ritual-card .kor-ritual-blood')).toHaveCount(2);        // angles nord-est et sud-ouest
+    // La \'hatat extérieure : les quatre cornes, la viande mangée dans la cour, jusqu'à minuit.
+    await page.locator('#kor-ritual-hatatOut').click();
+    await expect(page.locator('#kor-ritual-card .kor-ritual-horn.is-blood')).toHaveCount(4);
+    await expect(page.locator('#kor-ritual-card')).toContainText('cohanim mâles');
+    await expect(page.locator('#kor-ritual-card .kor-ritual-eat')).toHaveCount(1);
+    // Les chelamim : abattus partout dans la cour, mangés pendant deux jours et une nuit.
+    await page.locator('#kor-ritual-shelamim').click();
+    await expect(page.locator('#kor-ritual-card')).toContainText('Deux jours et la nuit');
+    await expect(page.locator('#kor-ritual-card .kor-ritual-slaughter.is-court')).toHaveCount(1);
+    // La \'hatat intérieure : pas de sang sur l'autel extérieur, rien à manger.
+    await page.locator('#kor-ritual-hatatIn').click();
+    await expect(page.locator('#kor-ritual-card .kor-ritual-blood')).toHaveCount(0);
+    await expect(page.locator('#kor-ritual-card')).toContainText('Rien à manger');
+    await expect(page.locator('#kor-ritual-card .kor-ritual-eat')).toHaveCount(0);
+});
+
+test('généalogie : le menu « Catégories » (origines et époques), les 48 prophètes de Rachi et la chronologie des deux datations', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await ouvrir(page, 'Généalogie biblique');
+    expect(await visibleScreen(page)).toBe('screen-tool-genealogy');
+    // Le menu est à droite des repères « Hommes » et « Femmes », et fermé.
+    await expect(page.locator('.gen-legend #gen-cat-toggle')).toBeVisible();
+    await expect(page.locator('#gen-cat-menu')).toBeHidden();
+    await page.locator('#gen-cat-toggle').click();
+    await expect(page.locator('#gen-cat-menu')).toBeVisible();
+    await expect(page.locator('#gen-cat-menu .gen-cat-btn')).toHaveCount(12);
+    await expect(page.locator('#gen-cat-menu .gen-cat-group')).toHaveText(['Origines', 'Époques']);
+    // Une catégorie d'origines : dix générations d'Adam à Noé.
+    await page.locator('#gen-cat-ten').click();
+    await expect(page.locator('#gen-cat-menu')).toBeHidden();
+    await expect(page.locator('#gen-cat-panel')).toBeVisible();
+    await expect(page.locator('#gen-cat-panel .gen-result')).toHaveCount(10);
+    await expect(page.locator('#gen-cat-toggle')).toContainText('Dix générations');
+    await expect(page.locator('#gen-cat-panel .gen-result').last()).toHaveText('Noé');
+    // Les soixante-dix nations, numérotées.
+    await page.locator('#gen-cat-toggle').click();
+    await page.locator('#gen-cat-nations').click();
+    await expect(page.locator('#gen-cat-panel .gen-result')).toHaveCount(70);
+    await expect(page.locator('#gen-cat-panel .gen-result').first()).toContainText('1 ·');
+    // Les rois de Juda : un nom mène à sa place, la carte est mise en valeur et entourée de la couleur de la catégorie.
+    await page.locator('#gen-cat-toggle').click();
+    await page.locator('#gen-cat-judah').click();
+    await expect(page.locator('#gen-cat-panel .gen-result')).toHaveCount(20);
+    await page.locator('#gen-cat-panel .gen-result', { hasText: 'Josaphat' }).click();
+    await expect(page.locator('#gen-stage .gen-card.is-focus')).toContainText('Josaphat');
+    await expect(page.locator('#gen-stage .gen-card.is-cat').first()).toBeVisible();
+    // Les prophétesses sont des femmes.
+    await page.locator('#gen-cat-toggle').click();
+    await page.locator('#gen-cat-prophetesses').click();
+    await expect(page.locator('#gen-cat-panel .gen-result.is-woman')).toHaveCount(6);
+    // Les 48 prophètes : 46 noms numérotés puis la ligne des deux inconnus, avec le verset de chacun.
+    await page.locator('#gen-cat-toggle').click();
+    await page.locator('#gen-cat-prophets48').click();
+    await expect(page.locator('#gen-cat-panel .gen-p48-row')).toHaveCount(47);
+    await expect(page.locator('#gen-cat-panel .gen-p48-row').first()).toContainText('Abraham');
+    await expect(page.locator('#gen-cat-panel .gen-p48-row').first()).toContainText('Genèse 20:7');
+    await expect(page.locator('#gen-cat-panel .gen-p48-row.is-unknown')).toContainText('47–48');
+    await expect(page.locator('#gen-cat-panel')).toContainText('Rachi');
+    await expect(page.locator('#gen-cat-panel .gen-p48-row', { hasText: 'Chemaya' })).toContainText('Daniel');
+    // La chronologie : les repères des deux datations (423 contre 586), puis les règnes selon le chronologue choisi.
+    await page.locator('#gen-cat-toggle').click();
+    await page.locator('#gen-cat-chrono').click();
+    await expect(page.locator('#gen-cat-panel .gen-chrono-anchors')).toContainText('423 av. J.-C.');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-anchors')).toContainText('586 av. J.-C.');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row')).toHaveCount(39);
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row').first()).toContainText('931–913');
+    await page.locator('#gen-chrono-scholar').selectOption('galil');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row').first()).toContainText('931–914');
+    // La datation de la tradition, roi par roi : années de la création, ancrées sur les totaux du Seder Olam.
+    await page.locator('#gen-chrono-scholar').selectOption('tradition');
+    await expect(page.locator('#gen-cat-panel')).toContainText('155 ans');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row').first()).toContainText('2964–2981 AM');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row').first()).toContainText('797–780 av. J.-C.');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row', { hasText: 'Joas' }).first()).toContainText('3061–3101 AM');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row', { hasText: 'Sédécias' })).toContainText('3326–3337 AM');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row', { hasText: 'Pekah' }).last()).toContainText('en l\'an 52 d\'Ozias');
+    await page.locator('#gen-chrono-scholar').selectOption('galil');
+    await expect(page.locator('#gen-cat-panel .gen-chrono-row').first()).toContainText('931–914');
+    // Fermer la catégorie.
+    await page.locator('#gen-cat-panel .gen-cat-close').click();
+    await expect(page.locator('#gen-cat-panel')).toBeHidden();
+    await expect(page.locator('#gen-cat-toggle')).toContainText('Catégories');
+});
+
+
+test('bibliothèque juive : œuvres par période ou par genre, recherche, fiche, lien vers l’auteur dans la chaîne', async ({ page }) => {
+    await page.locator('#btn-tools').click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Bibliothèque juive' }).click();
+    expect(await visibleScreen(page)).toBe('screen-tool-library');
+    expect(await page.locator('#screen-tool-library').innerText()).not.toContain('tools.');
+    const total = await page.evaluate(() => LibraryCore.WORKS.length);
+    await expect(page.locator('#tool-lib-list .lib-item')).toHaveCount(total);
+    // Par période : les œuvres des Richonim seulement.
+    await page.locator('#tool-lib-filters .tool-history-chip', { hasText: 'Richonim' }).click();
+    await expect(page.locator('#tool-lib-list .lib-item')).toHaveCount(await page.evaluate(() => LibraryCore.ofEra('richonim').length));
+    // Par genre : la Kabbale.
+    await page.locator('#tool-lib-modes .tool-history-chip', { hasText: 'Par genre' }).click();
+    await page.locator('#tool-lib-filters .tool-history-chip', { hasText: 'Kabbale' }).click();
+    await expect(page.locator('#tool-lib-list .lib-item')).toHaveCount(await page.evaluate(() => LibraryCore.ofGenre('kabbale').length));
+    // Recherche, puis fiche d'une œuvre : l'attribution traditionnelle et le lien vers l'auteur.
+    await page.locator('#tool-lib-filters .tool-history-chip', { hasText: 'Tout' }).click();
+    await page.locator('#tool-lib-search').fill('zohar');
+    await expect(page.locator('#tool-lib-list .lib-item')).toHaveCount(1);
+    await page.locator('#tool-lib-list .lib-head').click();
+    await expect(page.locator('#tool-lib-list .lib-body')).toContainText('Chimon bar Yohaï');
+    await page.locator('#tool-lib-list .lib-body .btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-transmission');
+    await expect(page.locator('#tr-stage .tr-card.is-focus .tr-name')).toContainText('Moché de Léon');
+    await page.locator('#screen-tool-transmission .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-library');
 });

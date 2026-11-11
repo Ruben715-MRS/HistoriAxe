@@ -18,6 +18,9 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'data', 'tanakh');
+// Les exégètes (Torah, Prophètes, Écrits) : l'ordre des bits de counts-<livre>.json (on n'ajoute qu'à la fin, l'ordre d'affichage est celui du registre de js/app/tanakh.js) et les clés d'index.json.
+// Un fichier data/tanakh/<exégète>-<livre>.json par livre couvert (build_rashi.js, build_commentary.js).
+const COMMENTATORS = ['rashi', 'ibnezra', 'ramban', 'sforno', 'rashbam', 'radak', 'daatzekenim', 'abarbanel', 'kliyakar', 'orhachaim', 'netziv', 'malbim', 'baalhaturim'];
 const EDITION = "Tanach with Ta'amei Hamikra";
 // Traduction française : Bible du Rabbinat 1899 (domaine public), récupérée verset par verset, comme l'hébreu.
 const FR_EDITION = 'Bible du Rabbinat 1899 [fr]';
@@ -148,9 +151,25 @@ async function build() {
         he: b.he,
         fr: b.fr,
         available: fs.existsSync(path.join(OUT_DIR, `${b.id}.json`)),
-        // Torah : Rachi en hébreu (build_rashi.js) ; rashiFr : sa traduction française, seulement une fois le livre terminé (rashi_fr.js)
-        ...(b.group === 'torah' ? { rashi: fs.existsSync(path.join(OUT_DIR, `rashi-${b.id}.json`)), rashiFr: isRashiFrComplete(b.id) } : {}),
+        // Torah : rashiFr, la traduction française de Rachi, seulement une fois le livre terminé (rashi_fr.js)
+        ...(b.group === 'torah' ? { rashiFr: isRashiFrComplete(b.id) } : {}),
+        // Une clé par exégète, vraie si son fichier existe pour ce livre (Rachi sur la Torah : build_rashi.js ; les autres : build_commentary.js)
+        ...Object.fromEntries(COMMENTATORS.map((c) => [c, fs.existsSync(path.join(OUT_DIR, `${c}-${b.id}.json`))])),
+        // Torah : le Targoum Onkelos, pour le mode « Chné Mikra » (build_onkelos.js)
+        ...(b.group === 'torah' ? { onkelos: fs.existsSync(path.join(OUT_DIR, `onkelos-${b.id}.json`)) } : {}),
     }));
+    // Torah : counts-<livre>.json, pour les pastilles « nombre de commentateurs » (js/app/tanakh.js) : un masque par verset, dont chaque bit
+    // (dans l'ordre de `order`) dit si cet exégète a au moins un commentaire sur le verset. Léger : l'écran n'a pas à charger les commentaires.
+    const ORDER = COMMENTATORS;
+    for (const b of BOOKS) {
+        const file = (c) => path.join(OUT_DIR, `${c}-${b.id}.json`);
+        if (!COMMENTATORS.some((c) => fs.existsSync(file(c)))) continue;
+        // Un exégète sans fichier pour ce livre compte pour rien : son bit reste à 0.
+        const base = JSON.parse(fs.readFileSync(path.join(OUT_DIR, `${b.id}.json`), 'utf8')).chapters;
+        const data = COMMENTATORS.map((c) => (fs.existsSync(file(c)) ? JSON.parse(fs.readFileSync(file(c), 'utf8')).chapters : null));
+        const chapters = base.map((ch, c) => ch.map((_, v) => data.reduce((mask, d, k) => mask | (d && (d[c][v] || []).length ? 1 << k : 0), 0)));
+        fs.writeFileSync(path.join(OUT_DIR, `counts-${b.id}.json`), JSON.stringify({ v: 1, order: COMMENTATORS, chapters }));
+    }
     fs.writeFileSync(path.join(OUT_DIR, 'index.json'), JSON.stringify({ v: 1, edition: EDITION, books: index }));
     console.log(`index : ${index.length} livres, ${index.filter((b) => b.available).length} disponibles.`);
 }

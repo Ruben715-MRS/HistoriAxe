@@ -6,7 +6,7 @@
 // « maître → élève », rangé par rangs de transmission (le rang d'un élève est toujours plus bas que celui de ses maîtres).
 // Pur, sans DOM : testé dans tests/transmissionCore.test.js.
 //
-// Un maître : { id, fr, he (sans voyelles), grp ('sinai' | 'zougot' | 'tannaim' | 'amoraim_israel' | 'amoraim_babylonie'), row (rang), role ('nassi' | 'avbeitdin' | null), avot (référence
+// Un maître : { id, fr, he (sans voyelles), grp ('sinai' | 'zougot' | 'tannaim' | 'amoraim_israel' | 'amoraim_babylonie' | 'gueonim' | 'richonim' | 'aharonim'), row (rang), role ('nassi' | 'avbeitdin' | null), avot (référence
 //   dans Pirké Avot, texte libre, ou null si le maître n'y est pas cité), dict (nom français de sa fiche du dictionnaire araméen, ou null),
 //   group (true pour un ensemble : les Anciens, les Prophètes, la Grande Assemblée), more (true pour un maître ajouté au-delà de Pirké Avot : les autres
 //   tannaïm de la Michna ; le mode « Pirké Avot » de l'écran les masque) }.
@@ -19,9 +19,9 @@
 // portent `doubt`. À relire par une personne compétente.
 
 (function (root, factory) {
-    if (typeof module === 'object' && module.exports) module.exports = factory(require('./hassidoutData.js'));
-    else root.TransmissionCore = factory(root.HassidoutData || null);
-}(typeof self !== 'undefined' ? self : this, function (HD) {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./hassidoutData.js'), require('./transmissionMedievalData.js'));
+    else root.TransmissionCore = factory(root.HassidoutData || null, root.TransmissionMedievalData || null);
+}(typeof self !== 'undefined' ? self : this, function (HD, MD) {
     'use strict';
 
     var SAGES = [];
@@ -273,6 +273,24 @@
     e('rav_yossef', 'rava', 'maitre', AM);
     e('abaye', 'rav_papa', 'maitre', AM);
     e('rava', 'rav_papa', 'maitre', AM);
+    e('rav_papa', 'rav_achi', 'maitre', 'Tradition : Rav Achi a étudié auprès de Rav Papa et de Rav Kahana');
+    e('rava', 'ravina', 'maitre', 'Tradition : Ravina, élève de Rava ; on distingue deux Ravina, le second étant l’éditeur de la Guémara', true);
+
+    // --- Après la Guémara : savoraïm, guéonim, richonim, 'aharonim (js/transmissionMedievalData.js) ---------------------------------
+    // Rang : donné par les données (24 et au-delà) ; `med` vrai, `more` vrai (hors Pirké Avot et hors Michna), dates, lieu et œuvres dans la fiche.
+    if (MD && MD.PEOPLE) {
+        MD.PEOPLE.forEach(function (q) {
+            var p = s(q.id, q.fr, q.he, q.grp, q.row, { more: true, group: q.group });
+            p.med = true;
+            p.born = q.born;
+            p.died = q.died;
+            p.approx = q.approx;
+            p.place = q.place;
+            p.works = q.works;
+            p.note = q.note;
+        });
+        MD.EDGES.forEach(function (x) { e(x[0], x[1], x[2], x[3], x[4]); });
+    }
 
     // --- La hassidout (js/hassidoutData.js, généré depuis scripts/hassidout) --------------------------------
     // Personnes hors Pirké Avot et hors Guémara : `hass` vrai, grp « hassidout », courant précis (Habad, Breslev, Ger…), conjoint et statut.

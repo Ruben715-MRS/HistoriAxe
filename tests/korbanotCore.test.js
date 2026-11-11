@@ -420,7 +420,7 @@ test('chaque texte de l\'écran existe dans ui/fr.json', () => {
     const keys = new Set();
     // Les préfixes construits (`korbanot_tab_` + identifiant, `korbanot_lead_` + identifiant) se terminent par « _ » : leurs clés complètes sont ajoutées plus bas.
     for (const m of code.matchAll(/'tools\.(korbanot_[a-z0-9_]+)'/g)) if (!m[1].endsWith('_')) keys.add(m[1]);
-    ['offrandes', 'moussaf', 'menahot', 'animaux', 'princes', 'dons', 'premices'].forEach(tab => { keys.add('korbanot_tab_' + tab); keys.add('korbanot_lead_' + tab); });
+    ['offrandes', 'moussaf', 'menahot', 'animaux', 'princes', 'dons', 'premices', 'rituel'].forEach(tab => { keys.add('korbanot_tab_' + tab); keys.add('korbanot_lead_' + tab); });
     ['title', 'desc', 'intro', 'tabs_aria'].forEach(k => keys.add('korbanot_' + k));
     ['prince_ola', 'prince_hatat', 'prince_chelamim'].forEach(k => keys.add('korbanot_' + k));
     assert.ok(keys.size >= 80, 'clés relevées : ' + keys.size);
@@ -443,8 +443,8 @@ test('l\'outil est branché : écran, carte de l\'Atelier, scripts, cache hors l
     // Les données avant le calcul, le calcul avant l'écran.
     const order = ['js/korbanotData.js', 'js/korbanotCore.js', 'js/app/korbanot.js'].map(f => html.indexOf(`<script src="${f}">`));
     assert.ok(order[0] < order[1] && order[1] < order[2]);
-    // Sept onglets, dans l'ordre : le tableau, le moussaf, les mena'hot, les animaux, les princes, les dons, les prémices.
-    assert.match(read('js/app/korbanot.js'), /const KOR_TABS = \['offrandes', 'moussaf', 'menahot', 'animaux', 'princes', 'dons', 'premices'\];/);
+    // Huit onglets, dans l'ordre : le tableau, le moussaf, les mena'hot, les animaux, les princes, les dons, les prémices, le rituel.
+    assert.match(read('js/app/korbanot.js'), /const KOR_TABS = \['offrandes', 'moussaf', 'menahot', 'animaux', 'princes', 'dons', 'premices', 'rituel'\];/);
     const tools = read('js/app/tools.js');
     assert.match(tools, /korbanot: 'screen-tool-korbanot'/);
     assert.match(tools, /korbanot: toolKorbanotInit/);

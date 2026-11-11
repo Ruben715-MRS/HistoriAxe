@@ -174,6 +174,7 @@ alter table class_teams add column if not exists leader_level smallint not null 
 alter table class_teams add column if not exists points_total integer not null default 0;
 alter table class_teams add column if not exists listed boolean not null default true;
 alter table team_members add column if not exists level smallint not null default 1;
+alter table class_teams add column if not exists keywords text[] not null default '{}';
 
 create table if not exists team_challenges (
     id         bigserial primary key,
@@ -192,6 +193,7 @@ create table if not exists team_challenges (
 alter table players add column if not exists friend_code text unique;
 alter table players add column if not exists friend_requests boolean not null default true;
 alter table players add column if not exists level smallint not null default 1;
+alter table players add column if not exists tags text[] not null default '{}';
 
 create table if not exists friendships (
     id           bigserial primary key,

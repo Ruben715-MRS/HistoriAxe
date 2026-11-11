@@ -368,6 +368,28 @@ function openAccountModal() {
     if (modal) modal.classList.remove('hidden');
 }
 
+// Bouton « Connexion » de la barre d'accueil : « Connexion » hors ligne de compte,
+// pseudo du joueur une fois connecté. Connecté, il ouvre la fiche du joueur (js/playerProfile.js).
+function renderAccountHeaderBtn() {
+    var btn = document.getElementById('account-header-btn');
+    if (!btn) return;
+    var signedIn = Auth.isSignedIn();
+    var label = signedIn
+        ? ((typeof pseudoLoad === 'function' && pseudoLoad()) || Auth.email() || t('account.header_btn'))
+        : t('account.header_btn');
+    btn.textContent = label;
+    btn.title = label;
+    btn.setAttribute('aria-label', signedIn ? label : t('account.header_btn'));
+}
+
+function onAccountHeaderBtn() {
+    if (Auth.isSignedIn()) {
+        openPlayerProfileModal();
+    } else {
+        openAccountModal();
+    }
+}
+
 function closeAccountModal() {
     var modal = document.getElementById('modal-account');
     if (modal) modal.classList.add('hidden');

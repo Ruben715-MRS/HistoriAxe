@@ -841,7 +841,49 @@
         return starts.concat(contains).slice(0, limit || 8);
     }
 
+    // --- Les rôles : juges, rois, prophètes, dans l'ordre où le texte les présente ---------------------------------------------------
+    // Des listes de personnes déjà dans l'arbre, pour retrouver d'un coup les juges, les rois ou les prophètes et aller à leur place. L'ordre est celui
+    // du livre (les Juges, puis les Rois) ; pour les prophètes, celui des livres du Tanakh. Ceux que le texte ne rattache à aucune famille ne sont pas
+    // dans l'arbre : ils sont nommés dans la note de chaque liste (ui/fr.json, `genealogy_role_note_*`).
+    var ROLES = {
+        judges: ['othniel', 'ehud', 'deborah', 'barak', 'gideon', 'abimelech_gideon', 'tola', 'jair', 'jephte', 'ibzan', 'elon_zebulon', 'abdon', 'samson', 'eli', 'samuel'],
+        united: ['saul_roi', 'david', 'salomon'],
+        judah: ['rehoboam', 'abijam', 'asa_roi', 'josaphat', 'joram_roi', 'achazia', 'athalie', 'joas', 'amatsia', 'azaria', 'jotham_roi', 'achaz', 'ezechias',
+            'manasse_roi', 'amon_roi', 'josias', 'shallum_josias', 'jehoiakim', 'jeconiah', 'zedekiah'],
+        israel: ['jeroboam', 'nadab_jer', 'baasha', 'elah_israel', 'zimri', 'omri', 'achab', 'achazia_israel', 'joram_israel', 'jehu', 'jehoachaz_israel', 'joas_israel', 'jeroboam_ii'],
+        prophets: ['samuel', 'nathan_prophete', 'elijah', 'elisha', 'isaiah', 'jeremiah', 'ezekiel', 'hosea', 'joel_prophete', 'amos', 'jonah', 'micah', 'nahum', 'habakkuk',
+            'zephaniah', 'haggai', 'zechariah', 'daniel_prophete'],
+        prophetesses: ['sara', 'miriam', 'deborah', 'hannah', 'abigail_carmel', 'esther']
+    };
+    var ROLE_ORDER = ['judges', 'united', 'judah', 'israel', 'prophets', 'prophetesses'];
+
+    // --- Les catégories (le menu « Catégories » de l'écran) -----------------------------------------------------------------------
+    // Chaque catégorie a une couleur (la même dans le menu, dans la liste et autour des cartes de l'arbre) et un groupe : « origins » (les origines, d'Adam
+    // aux tribus) ou « time » (les époques : juges, rois, prophètes). Deux catégories sont spéciales : `prophets48` (la liste de Rachi, avec ses versets)
+    // et `chrono` (la chronologie des règnes), dont les données sont dans js/genealogyChronology.js.
+    var NATION_IDS = PEOPLE.filter(function (p) { return p.nation; }).sort(function (a, b) { return a.nation - b.nation; }).map(function (p) { return p.id; });
+    var CATEGORY_DEFS = [
+        { id: 'ten', group: 'origins', ids: ['adam', 'seth', 'enosh', 'kenan', 'mahalaleel', 'jered', 'henoch_seth', 'metuschelah', 'lemec_seth', 'noe'] },
+        { id: 'patriarchs', group: 'origins', ids: ['abraham', 'isaac', 'jacob', 'sara', 'rebecca', 'rachel', 'lea'] },
+        { id: 'tribes', group: 'origins', ids: ['ruben', 'simeon', 'levi', 'juda', 'dan', 'naphtali', 'gad', 'acher', 'issakhar', 'zebulon', 'joseph', 'benjamin'] },
+        { id: 'nations', group: 'origins', ids: NATION_IDS, numbered: true },
+        { id: 'judges', group: 'time', ids: ROLES.judges },
+        { id: 'united', group: 'time', ids: ROLES.united },
+        { id: 'judah', group: 'time', ids: ROLES.judah },
+        { id: 'israel', group: 'time', ids: ROLES.israel },
+        { id: 'prophets', group: 'time', ids: ROLES.prophets },
+        { id: 'prophetesses', group: 'time', ids: ROLES.prophetesses },
+        { id: 'prophets48', group: 'time', special: true },
+        { id: 'chrono', group: 'time', special: true }
+    ];
+    var CATEGORIES = CATEGORY_DEFS.map(function (c, i) {
+        c.color = 'hsl(' + ((i * 360 / CATEGORY_DEFS.length + 8) % 360).toFixed(0) + ', 62%, 46%)';
+        return c;
+    });
+    function category(id) { return CATEGORIES.filter(function (c) { return c.id === id; })[0] || null; }
+
     return {
+        ROLES: ROLES, ROLE_ORDER: ROLE_ORDER, CATEGORIES: CATEGORIES, category: category,
         PEOPLE: PEOPLE, byId: function (id) { return BY[id] || null; }, childrenOf: childrenOf, ancestorsOf: ancestorsOf,
         descendantsCount: descendantsCount, parentsIds: parentsIds, layout: layout, normalize: normalize, search: search
     };
