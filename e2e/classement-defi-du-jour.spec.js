@@ -17,6 +17,8 @@ async function simulerLeServeur(page) {
 
 test('l’onglet « Défis » montre les deux classements du jour', async ({ page }) => {
     await page.goto('/');
+    // L'app doit avoir fini de démarrer : son premier affichage de l'accueil refermerait la fenêtre des classements.
+    await page.locator('#screen-categories').waitFor({ state: 'visible', timeout: 45_000 });
     await simulerLeServeur(page);
     await page.evaluate(() => openLeagueModal());
     await page.locator('#league-scope-tabs button[data-value="daily"]').click();
@@ -32,6 +34,8 @@ test('l’onglet « Défis » montre les deux classements du jour', async ({ pag
 
 test('une partie géographique du jour déjà jouée peut être envoyée depuis l’onglet', async ({ page }) => {
     await page.goto('/');
+    // L'app doit avoir fini de démarrer : son premier affichage de l'accueil refermerait la fenêtre des classements.
+    await page.locator('#screen-categories').waitFor({ state: 'visible', timeout: 45_000 });
     await simulerLeServeur(page);
     await page.evaluate(() => {
         const st = geoQuizStateLoad();
@@ -48,6 +52,8 @@ test('une partie géographique du jour déjà jouée peut être envoyée depuis 
 
 test('l’onglet « Défis » montre aussi le classement de la semaine et permet d’envoyer sa partie', async ({ page }) => {
     await page.goto('/');
+    // L'app doit avoir fini de démarrer : son premier affichage de l'accueil refermerait la fenêtre des classements.
+    await page.locator('#screen-categories').waitFor({ state: 'visible', timeout: 45_000 });
     await simulerLeServeur(page);
     await page.evaluate(() => {
         const st = geoQuizStateLoad();

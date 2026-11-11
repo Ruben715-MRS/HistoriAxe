@@ -17,18 +17,18 @@ const marquerVus = (page, ids) => page.evaluate(ids => {
     localStorage.setItem('historiaxe_onboarding_v1', JSON.stringify({ completed: false, shownSteps: ids }));
 }, ids);
 
-const TOUR_MENU = ['welcome', 'path', 'rewards', 'daily_or_categories', 'revise', 'more', 'profile'];
+const TOUR_MENU = ['welcome', 'daily_or_categories', 'revise', 'more', 'rewards', 'path', 'profile'];
 
 test('le tour du menu enchaîne sept bulles, chacune sur son bouton, puis s’arrête', async ({ page }) => {
     await page.evaluate(() => restartOnboarding());
 
     const attendus = [
         { titre: /Bienvenue/, cible: null },
-        { titre: /Chemin du Temps/, cible: '#btn-path' },
-        { titre: /Pièces, album/, cible: '.rewards-bar' },
         { titre: /Défis/, cible: '#btn-daily' },
         { titre: /Réviser/, cible: '#btn-reviser' },
         { titre: /Et aussi/, cible: '#quick-actions-2' },
+        { titre: /Boutique, album/, cible: '.rewards-bar' },
+        { titre: /Chemin du Temps/, cible: '#btn-path' },
         { titre: /profil/, cible: '.profile-btn' }
     ];
 
@@ -68,9 +68,9 @@ test('« Passer le tutoriel » arrête tout, et rien ne revient', async ({ page 
 });
 
 test('un tour interrompu reprend à la bulle suivante', async ({ page }) => {
-    await marquerVus(page, ['welcome', 'path']);
+    await marquerVus(page, ['welcome', 'daily_or_categories']);
     await page.evaluate(() => showScreen('screen-categories'));
-    await expect(titre(page)).toHaveText(/Pièces, album/);
+    await expect(titre(page)).toHaveText(/Réviser/);
 });
 
 test('la carte des mondes explique ses niveaux à la première visite seulement', async ({ page }) => {

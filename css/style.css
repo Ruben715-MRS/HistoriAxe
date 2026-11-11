@@ -10890,6 +10890,58 @@ body[data-view-profile="religieux"] .league-btn {
 
 .rewards-bar .rewards-shop-btn { margin-left: auto; }
 
+/* Accueil (Tout public, Scolaire) : une seule ligne de quatre tuiles égales sous les boutons ronds — Boutique (avec les pièces
+   dessous), Album, Amis, Équipe —, sur téléphone comme sur grand écran. Pas de pastilles pièces ni série ici : la série est sur
+   la carte du Chemin (.path-card-streak). */
+.rewards-bar.is-compact {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.rewards-bar.is-compact .rewards-shop-btn { margin-left: 0; }
+
+.rewards-bar.is-compact .rewards-btn {
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 2px;
+    border-radius: 16px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.rewards-bar.is-compact .rewards-btn > span[aria-hidden],
+.rewards-bar.is-compact .rewards-team-badge {
+    font-size: 20px;
+    line-height: 1.1;
+}
+
+.rewards-bar.is-compact .rewards-btn small {
+    display: block;
+    font-size: 11px;
+    line-height: 1;
+}
+
+.rewards-bar.is-compact .rewards-btn small:empty { display: none; }
+
+.rewards-bar.is-compact .rewards-coins {
+    color: var(--text-dark);
+}
+
+/* La série de victoires sur la carte du Chemin (accueil) : « ⚡︎ 3 », dorée dès deux niveaux d'affilée. */
+.path-card-streak {
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.path-card-streak.is-hot {
+    color: #d97706;
+}
+
 /* Téléphone : pièces et série se partagent la première ligne, puis quatre tuiles égales (icône au-dessus du libellé). */
 @media (max-width: 600px) {
     .rewards-bar {
@@ -15828,7 +15880,8 @@ body[data-view-profile="religieux"] .league-btn {
     border-radius: 999px;
     background: var(--glass-bg);
     color: var(--text-dark);
-    font-size: 15px;
+    /* 16 px au moins : en dessous, iOS zoome sur la page à l'ouverture de la liste. */
+    font-size: 16px;
     font-weight: bold;
     cursor: pointer;
     max-width: 100%;

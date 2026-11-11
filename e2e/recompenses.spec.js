@@ -46,13 +46,24 @@ async function jouerNiveau(page, { gagne = true, vies = 3 } = {}) {
     }
 }
 
-test('la barre des récompenses : pièces, série, boutique et album, sur les catégories comme sur la carte', async ({ page }) => {
-    await expect(page.locator('#screen-categories .rewards-bar')).toBeVisible();
-    await expect(page.locator('#screen-categories .rewards-coins-n')).toHaveText('0');
-    await expect(page.locator('#screen-categories .rewards-streak-n')).toHaveText('0');
+test('la barre des récompenses : sur l\'accueil, une ligne sous les boutons ronds (pièces sous « Boutique », sans série) ; sur la carte, pièces et série', async ({ page }) => {
+    const bar = page.locator('#screen-categories .rewards-bar');
+    await expect(bar).toBeVisible();
+    await expect(bar).toHaveClass(/is-compact/);
+    await expect(bar.locator('.rewards-btn')).toHaveCount(4);
+    await expect(bar.locator('.rewards-shop-btn .rewards-coins-n')).toHaveText('0');
+    await expect(bar.locator('.rewards-streak-n')).toHaveCount(0);
     await expect(page.locator('#screen-categories .rewards-album-btn small')).toHaveText(/^0\/\d+$/);
+    // Une seule ligne, sous les boutons ronds.
+    const tops = await bar.locator('.rewards-btn').evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().top)));
+    expect(new Set(tops).size).toBe(1);
+    const grille = await page.locator('#quick-actions-2').boundingBox();
+    expect((await bar.boundingBox()).y).toBeGreaterThan(grille.y + grille.height - 1);
+    // Pas de série en cours : rien sur la carte du Chemin.
+    await expect(page.locator('#btn-path .path-card-streak')).toHaveCount(0);
     await page.locator('#btn-path').click();
     await expect(page.locator('#path-rewards .rewards-bar')).toBeVisible();
+    await expect(page.locator('#path-rewards .rewards-streak-n')).toHaveText('0');
 });
 
 test('réussir un niveau du premier coup à trois étoiles : 30 pièces, qui montent et s\'enregistrent', async ({ page }) => {
@@ -239,4 +250,16 @@ test('une expédition libre rapporte aussi des pièces', async ({ page }) => {
     }
     await expect(page.locator('.rewards-summary')).toBeVisible();
     await expect(page.locator('#rewards-final-gain')).toHaveText('+52 🪙', { timeout: 8000 });
+});
+
+test('une série de victoires en cours s\'affiche sur la carte du Chemin de l\'accueil (⚡︎ n)', async ({ page }) => {
+    await page.evaluate(() => {
+        const s = rewardsState();
+        s.streak = { current: 3, best: 3 };
+        rewardsCommit(s);
+        initCategories();
+    });
+    const streak = page.locator('#btn-path .path-card-streak');
+    await expect(streak).toHaveText('⚡︎ 3');
+    await expect(streak).toHaveClass(/is-hot/);
 });

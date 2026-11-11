@@ -13,8 +13,9 @@ test('un profil inconnu ou absent tombe sur « culture » : les joueurs existant
 
 test('« culture » : l\'accueil complet, rien de masqué', () => {
     const l = ViewProfile.layout('culture');
-    assert.deepEqual(l.row1, ['favoris', 'daily', 'discover', 'resume']);
-    assert.deepEqual(l.row2, ['revision', 'arcade', 'tools', 'atlas']);
+    // Rangée 1 : ce qu'on fait chaque jour, les Défis en tête ; rangée 2 : l'exploration.
+    assert.deepEqual(l.row1, ['daily', 'resume', 'revision', 'arcade']);
+    assert.deepEqual(l.row2, ['discover', 'tools', 'atlas', 'favoris']);
     assert.equal(l.rewardsBar && l.pathCard && l.league && l.greeting, true);
     assert.deepEqual(l.moreInProfile, []);
 });
@@ -60,8 +61,9 @@ test('atelier : « culture » et « scolaire » masquent « Jeux et exploration 
     assert.deepEqual(ViewProfile.layout('concours').atelierHidden, []);
     // Les jeux et l'Atlas sont bien sur l'accueil de ces deux profils.
     for (const p of ['culture', 'scolaire']) {
-        assert.ok(ViewProfile.layout(p).row2.indexOf('arcade') !== -1);
-        assert.ok(ViewProfile.layout(p).row2.indexOf('atlas') !== -1);
+        const l = ViewProfile.layout(p);
+        assert.ok(l.row1.concat(l.row2).indexOf('arcade') !== -1);
+        assert.ok(l.row1.concat(l.row2).indexOf('atlas') !== -1);
     }
 });
 
@@ -179,7 +181,14 @@ test('tutoriel « Concours » : la rangée Favoris, Réviser, Atelier, Reprendre
     assert.deepEqual(ids, ['welcome_concours', 'concours_rows', 'profile_concours']);
 });
 
-test('tutoriel « Tout public » : inchangé (mêmes pas qu\'avant, sauf le pas d\'accueil qui reste « welcome »)', () => {
+test('tutoriel « Tout public » : les bulles suivent l\'ordre de l\'écran (Défis, Réviser, seconde rangée, récompenses, Chemin)', () => {
     const ids = ViewProfile.tour('culture').menu.map((s) => s.id);
-    assert.deepEqual(ids, ['welcome', 'path', 'rewards', 'daily_or_categories', 'revise', 'more', 'profile']);
+    assert.deepEqual(ids, ['welcome', 'daily_or_categories', 'revise', 'more', 'rewards', 'path', 'profile']);
+});
+
+test('« scolaire » : le même accueil que « Tout public » (boutons, récompenses, Chemin, tutoriel) ; seule la tête des catégories change', () => {
+    assert.deepEqual(ViewProfile.layout('scolaire'), ViewProfile.layout('culture'));
+    const pas = (p) => ViewProfile.tour(p).menu.map((s) => s.id).slice(1);
+    assert.deepEqual(pas('scolaire'), pas('culture'));
+    assert.deepEqual(ViewProfile.categoryOrder('scolaire', ['Culture générale', 'Personnages illustres', 'Programmes scolaires']), [2, 0, 1]);
 });

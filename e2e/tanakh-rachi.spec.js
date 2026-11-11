@@ -106,7 +106,8 @@ test('la pastille d\'un verset donne le nombre d\'exégètes et déplie tous leu
     // Isaïe : Rachi et Ibn Ezra seulement, donc au plus deux exégètes par pastille.
     await page.locator('#tool-tanakh-book').selectOption('isaie');
     await expect(page.locator('.tanakh-comm-badge').first()).toBeVisible();
-    expect(['💬 1', '💬 2']).toContain(await page.locator('.tanakh-comm-badge').first().textContent());
+    // On attend le nouveau rendu (la pastille de la Genèse, « 💬 11 », est encore là juste après le changement de livre).
+    await expect(page.locator('.tanakh-comm-badge').first()).toHaveText(/^💬 [12]$/);
 });
 
 test('Chné Mikra : chaque verset deux fois puis son Targoum en araméen, seulement pour la Torah', async ({ page }) => {
@@ -116,7 +117,8 @@ test('Chné Mikra : chaque verset deux fois puis son Targoum en araméen, seulem
     await chne.check();
     await expect(page.locator('.tanakh-targum').first()).toBeVisible();
     await expect(page.locator('.tanakh-targum').first()).toHaveAttribute('lang', 'arc');
-    await expect(page.locator('.tanakh-targum').first()).toContainText('בְּקַדְמִין');   // Genèse 1:1
+    // Genèse 1:1. Le texte d'Onkelos place le daguech avant le chva (בּ + ְ) : la chaîne attendue suit le même ordre.
+    await expect(page.locator('.tanakh-targum').first()).toContainText('\u05d1\u05bc\u05b0\u05e7\u05b7\u05d3\u05b0\u05de\u05b4\u05d9\u05df');
     const n = await page.locator('.tanakh-block').count();
     await expect(page.locator('.tanakh-targum')).toHaveCount(n);
     await expect(page.locator('.tanakh-verse-repeat')).toHaveCount(n);
@@ -172,6 +174,8 @@ test('découpage par aliyah : une aliyah n\'affiche que ses versets, précédent
     await expect(page.locator('.tanakh-block')).toHaveCount(146);
     // Une paracha sans maftir à part (Vézot Ha-Bérakha) n'a que sept aliyot.
     await page.locator('#tool-tanakh-book').selectOption('deuteronome');
+    // La liste des parachiot du Deutéronome doit être chargée avant le choix (sinon « 10 » désigne Vayigach, dans la Genèse).
+    await expect(page.locator('#tool-tanakh-chapter option[value="10"]')).toContainText('Vézot');
     await page.locator('#tool-tanakh-chapter').selectOption('10');
     await expect(chips).toHaveCount(8);
 });

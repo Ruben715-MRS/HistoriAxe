@@ -35,7 +35,7 @@ test('Snake : trois pastilles lettrées (niveau moyen), un serpent qui avance, u
     await expect(page.locator('#snake-difficulty .is-active')).toHaveText('Moyen');
     await page.locator('#snake-start').click();
     await expect(page.locator('#snake-legend .snake-legend-item')).toHaveCount(3);
-    await expect(page.locator('#snake-status')).toContainText('3 vies'.replace('3 vies', '♥♥♥'));
+    await expect(page.locator('#snake-status')).toContainText('♥︎♥︎♥︎');
     const x0 = await page.evaluate(() => snakeGame.snake[0].x);
     await expect.poll(() => page.evaluate(() => snakeGame.snake[0].x), { timeout: 12000 }).toBeGreaterThan(x0);
     // Tourner : la direction suivante est prise en compte.
@@ -129,7 +129,7 @@ test('Pac-Man : un labyrinthe, une consigne, un bon et un mauvais bonbon, une pa
     await expect(page.locator('#pacman-difficulty .is-active')).toHaveText('Moyen');
     await page.locator('#pacman-start').click();
     await expect(page.locator('#pacman-banner')).toContainText('Où est la date de');
-    await expect(page.locator('#pacman-status')).toContainText('♥♥♥');
+    await expect(page.locator('#pacman-status')).toContainText('♥︎♥︎♥︎');
     // La consigne est lisible pendant le compte à rebours, et Pac-Man ne bouge pas avant le « Go ! ».
     await expect(page.locator('#pacman-countdown')).toBeVisible();
     const frozenAt = await page.evaluate(() => JSON.stringify(pacGame.player));
@@ -210,12 +210,17 @@ test('Space Invaders : une période, des cartes qui descendent, un tir sur un an
     await expect(page.locator('#invaders-over')).toBeVisible();
 });
 
-test('la salle de jeux : cinq sections, vingt-trois jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
+test('la salle de jeux : cinq sections, vingt-cinq jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
     await page.locator('#btn-arcade').click();
     await expect(page.locator('#screen-arcade h2')).toHaveText('Salle de jeux');
     await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Jeux géographiques', 'Mini-jeux', "Jeux d'arcade", 'Jeux de réflexion', 'Jeux religieux']);
-    // Seize jeux d'origine, le quiz des pays, la carte « Villes du monde », le Quiz des écritures (la section des jeux géographiques, en tête) ; le calendrier de l'Avent et le Quiz d'Halloween sont rangés dans la carte « Quiz des fêtes ».
-    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(23);
+    // Jeux géographiques (4, en tête : Quiz des pays, Villes du monde, Relief, Quiz des écritures), Mini-jeux (4), Jeux d'arcade (7),
+    // Jeux de réflexion (7, dont « Mots proches ») et Jeux religieux (3). Le calendrier de l'Avent et le Quiz d'Halloween sont rangés
+    // dans la carte « Quiz des fêtes ».
+    await expect(page.locator('#screen-arcade .games-section')).toHaveCount(5);
+    const parSection = await page.locator('#screen-arcade .games-section').evaluateAll(els => els.map(s => s.querySelectorAll('.arcade-card').length));
+    expect(parSection).toEqual([4, 4, 7, 7, 3]);
+    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(25);
     // Les cartes du menu disent où l'on en est.
     await expect(page.locator('#arcade-best-wheel')).toContainText('Pas encore joué');
     await page.evaluate(() => {
@@ -223,13 +228,13 @@ test('la salle de jeux : cinq sections, vingt-trois jeux, des mini-jeux qui revi
         localStorage.setItem('historiaxe_eras_v1', JSON.stringify({ stars: 2, errors: 3 }));
     });
     // Un mini-jeu : la roue s'ouvre depuis le menu et y revient, avec sa progression à jour.
-    await page.locator('.arcade-card', { hasText: 'La roue des fêtes' }).click();
+    await page.locator('#screen-arcade .arcade-card', { hasText: 'La roue des fêtes' }).click();
     expect(await visibleScreen(page)).toBe('screen-wheel');
     await page.locator('#screen-wheel .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-arcade');
     await expect(page.locator('#arcade-best-wheel')).toContainText('2 / 38 calendriers terminés');
     await expect(page.locator('#arcade-best-eras')).toContainText('★★☆');
-    await page.locator('.arcade-card', { hasText: "convertisseur d'ères" }).click();
+    await page.locator('#screen-arcade .arcade-card', { hasText: "convertisseur d'ères" }).click();
     expect(await visibleScreen(page)).toBe('screen-eras');
     await page.locator('#screen-eras .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-arcade');
@@ -1100,7 +1105,7 @@ test('Casse-briques : cinq briques, la balle part au lancer, la plus ancienne se
     expect(await visibleScreen(page)).toBe('screen-breakout');
     await expect(page.locator('#breakout-difficulty .is-active')).toHaveText('Moyen');
     await page.locator('#breakout-start').click();
-    await expect(page.locator('#breakout-status')).toContainText('♥♥♥');
+    await expect(page.locator('#breakout-status')).toContainText('♥︎♥︎♥︎');
     expect(await page.evaluate(() => boGame.bricks.length)).toBe(5);
     expect(await page.evaluate(() => boGame.ball.stuck)).toBe(true);
     await page.locator('#screen-breakout .arcade-key-wide').click();
@@ -1121,7 +1126,7 @@ test('Casse-briques : cinq briques, la balle part au lancer, la plus ancienne se
         breakoutAfter(ArcadeExtraCore.breakoutStep(boGame, 0.05));
     });
     await expect(page.locator('#breakout-message')).toContainText('Pas celle-ci');
-    await expect(page.locator('#breakout-status')).toContainText('♥♥ ');
+    await expect(page.locator('#breakout-status')).toContainText('♥︎♥︎ ');
     await page.evaluate(() => { boGame.lives = 0; boGame.over = true; breakoutFinish(); });
     await expect(page.locator('#breakout-over')).toBeVisible();
     await expect(page.locator('#breakout-over-list li').first()).toContainText('avant');
