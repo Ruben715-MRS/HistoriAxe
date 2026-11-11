@@ -146,7 +146,85 @@ function loadCustomEventsIntoBdd() {
 loadCustomThemesIntoBdd();
 loadCustomEventsIntoBdd();
 
+// --- AXES THÉMATIQUES D'UN ÉVÉNEMENT PERSONNALISÉ ---
+// Axes proposés d'office (clés de ui/<lang>.json), en plus de ceux que le thème utilise déjà.
+const CUSTOM_AXIS_SUGGESTION_KEYS = [
+    'custom.axis_politics', 'custom.axis_war', 'custom.axis_science', 'custom.axis_arts',
+    'custom.axis_society', 'custom.axis_religion', 'custom.axis_economy', 'custom.axis_people'
+];
+const CUSTOM_AXIS_MAX_LENGTH = 60;
+const CUSTOM_AXIS_NEW_VALUE = '__new__';
+
+function customAxisDefault() {
+    const label = typeof t === 'function' ? t('custom.axis_default') : '';
+    return label && label !== 'custom.axis_default' ? label : 'Événements personnalisés';
+}
+
+// Nettoie un axe saisi à la main : espaces compactés, longueur bornée. '' si rien d'exploitable.
+function normalizeCustomAxis(raw) {
+    return String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim().slice(0, CUSTOM_AXIS_MAX_LENGTH);
+}
+
+// Liste (sans doublon, casse ignorée) des axes à proposer pour ce thème : ceux qu'il utilise déjà,
+// du plus fréquent au moins fréquent, puis les suggestions, puis l'axe par défaut.
+function customAxisChoices(theme, suggestions) {
+    const counts = new Map();
+    ((theme && theme.events) || []).forEach(e => {
+        const a = normalizeCustomAxis(e && e.axe);
+        if (a) counts.set(a, (counts.get(a) || 0) + 1);
+    });
+    const used = [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a));
+    const seen = new Set();
+    const out = [];
+    [...used, ...(suggestions || []), customAxisDefault()].forEach(a => {
+        const norm = normalizeCustomAxis(a);
+        const key = norm.toLowerCase();
+        if (norm && !seen.has(key)) { seen.add(key); out.push(norm); }
+    });
+    return out;
+}
+
+function populateCustomAxisSelect(theme) {
+    const select = document.getElementById('custom-event-axe');
+    const newInput = document.getElementById('custom-event-axe-new');
+    if (!select) return;
+    const suggestions = CUSTOM_AXIS_SUGGESTION_KEYS.map(k => t(k)).filter((label, i) => label !== CUSTOM_AXIS_SUGGESTION_KEYS[i]);
+    const choices = customAxisChoices(theme, suggestions);
+    select.innerHTML = '';
+    choices.forEach(a => {
+        const opt = document.createElement('option');
+        opt.value = a;
+        opt.textContent = a;
+        select.appendChild(opt);
+    });
+    const add = document.createElement('option');
+    add.value = CUSTOM_AXIS_NEW_VALUE;
+    add.textContent = t('custom.axis_new_option');
+    select.appendChild(add);
+    select.value = choices[0];
+    if (newInput) { newInput.value = ''; newInput.classList.add('hidden'); }
+}
+
+function onCustomAxisChange() {
+    const select = document.getElementById('custom-event-axe');
+    const newInput = document.getElementById('custom-event-axe-new');
+    if (!select || !newInput) return;
+    const isNew = select.value === CUSTOM_AXIS_NEW_VALUE;
+    newInput.classList.toggle('hidden', !isNew);
+    if (isNew) newInput.focus();
+}
+
+// L'axe choisi dans la modale ('' si « nouvel axe » est resté vide).
+function readCustomEventAxis() {
+    const select = document.getElementById('custom-event-axe');
+    if (!select) return customAxisDefault();
+    if (select.value !== CUSTOM_AXIS_NEW_VALUE) return normalizeCustomAxis(select.value) || customAxisDefault();
+    const input = document.getElementById('custom-event-axe-new');
+    return normalizeCustomAxis(input && input.value);
+}
+
 function openAddEventModal() {
+    populateCustomAxisSelect(getCurrentTheme());
     document.getElementById('custom-event-year').value = '';
     document.getElementById('custom-event-era').value = '1';
     document.getElementById('custom-event-title').value = '';
@@ -168,12 +246,17 @@ function saveCustomEvent() {
         alert(t('custom.event_fields_required'));
         return;
     }
+    const axe = readCustomEventAxis();
+    if (!axe) {
+        alert(t('custom.axis_required'));
+        return;
+    }
 
     const date = parseInt(yearInput, 10) * era;
     const theme = getCurrentTheme();
     const newEvent = {
         id: 'custom_evt_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-        axe: "Événements personnalisés",
+        axe: axe,
         date: date,
         titre: title,
         description: desc,

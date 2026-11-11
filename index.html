@@ -4101,6 +4101,13 @@
                     required data-i18n-attr="placeholder:custom.event_title_placeholder">
             </div>
             <div class="form-group">
+                <label class="form-label" for="custom-event-axe" data-i18n="custom.axis_label">Axe thématique</label>
+                <select id="custom-event-axe" class="form-input" onchange="onCustomAxisChange()"></select>
+                <input type="text" id="custom-event-axe-new" class="form-input hidden" maxlength="60"
+                    style="margin-top:8px;" placeholder="Ex: Vie quotidienne"
+                    data-i18n-attr="placeholder:custom.axis_new_placeholder,aria-label:custom.axis_new_placeholder">
+            </div>
+            <div class="form-group">
                 <label class="form-label" data-i18n="custom.event_desc_label">Description (facultatif)</label>
                 <textarea id="custom-event-desc" class="form-input" rows="3" placeholder="Quelques détails..."
                     data-i18n-attr="placeholder:custom.event_desc_placeholder"></textarea>
