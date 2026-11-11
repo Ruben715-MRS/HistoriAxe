@@ -114,8 +114,12 @@ test('Tanakh : tous les livres s\'affichent verset par verset, la Torah comprise
     assert.doesNotMatch(src, /inRouleau/);
 });
 
-test('Tanakh : changer de chapitre ne fait pas défiler la page', () => {
-    assert.doesNotMatch(read('js/app/tanakh.js'), /scrollIntoView|scrollTo|scrollTop/);
+test('Tanakh : changer de chapitre avec les boutons du haut ne fait pas défiler la page ; seule la rangée du bas remonte', () => {
+    const src = read('js/app/tanakh.js');
+    const body = (name) => src.slice(src.indexOf('function ' + name), src.indexOf('\n}\n', src.indexOf('function ' + name)));
+    for (const f of ['tanakhGoChapter', 'tanakhSelectChapter', 'tanakhRender']) assert.doesNotMatch(body(f), /scrollIntoView|scrollTo|scrollTop|tanakhScrollTop/, f);
+    assert.match(body('tanakhGoBottom'), /tanakhScrollTop\(\)/);
+    assert.equal((src.match(/scrollIntoView/g) || []).length, 1);   // un seul endroit défile : tanakhScrollTop
 });
 
 test('Tanakh : traduction française verset par verset pour les 24 livres, domaine public, sans balises', () => {
@@ -323,4 +327,13 @@ test('découpage par aliyah : sept aliyot croissantes par paracha, la première 
     assert.match(read('js/app/tanakh.js'), /tanakhAliyahMarks/);
     assert.ok(html.includes('id="tool-tanakh-aliyah"'));
     for (const k of ['tanakh_aliyah_label', 'tanakh_aliyah_all', 'tanakh_aliyah_n', 'tanakh_maftir', 'tanakh_maftir_from']) assert.ok(k in ui, k);
+});
+
+test('rangée de navigation du bas : mêmes boutons que ceux du haut, et remontée animée au choix du chapitre', () => {
+    assert.ok(html.includes('id="tool-tanakh-nav-bottom"') && html.includes('id="tool-tanakh-prev2"') && html.includes('id="tool-tanakh-next2"'));
+    const src = read('js/app/tanakh.js');
+    assert.match(src, /function tanakhGoBottom/);
+    assert.match(src, /scrollIntoView\(\{ behavior: calm \? 'auto' : 'smooth'/);   // sans animation si l'appareil la réduit
+    assert.ok('tanakh_top' in ui);
+    assert.match(read('css/style.css'), /@keyframes tanakhNavFlash/);
 });

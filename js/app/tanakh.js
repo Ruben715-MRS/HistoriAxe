@@ -250,6 +250,7 @@ function tanakhRender() {
     tanakhRenderMode();
     tanakhRenderChapters(book);
     tanakhRenderAliyah();
+    tanakhRenderBottomNav();
     tanakhRenderVowels();
     tanakhRenderShow();
     tanakhRenderCommPanel();
@@ -702,6 +703,36 @@ function tanakhCommComment(comm, raw, lang) {
         }
     });
     return p;
+}
+
+// La rangée du bas : les mêmes boutons précédent / suivant que celle du haut (mêmes états), et au milieu le nom de l'endroit lu (chapitre, ou
+// paracha et aliyah), qui remonte au début du texte.
+function tanakhRenderBottomNav() {
+    toolEl('tool-tanakh-prev2').disabled = toolEl('tool-tanakh-prev').disabled;
+    toolEl('tool-tanakh-next2').disabled = toolEl('tool-tanakh-next').disabled;
+    const chosen = toolEl('tool-tanakh-chapter').selectedOptions[0];
+    let label = chosen ? chosen.textContent : '';
+    const n = tanakhMode() === 'parasha' ? tanakhState.aliyah : 0;
+    if (n) label += ' · ' + (n === 8 ? t('tools.tanakh_maftir') : t('tools.tanakh_aliyah_n', { n }));
+    toolEl('tool-tanakh-nav-label').textContent = '↑ ' + label;
+}
+
+// Remonte en douceur à la rangée du haut (le choix du chapitre ou de la paracha), qui s'illumine un instant. Sans animation si l'appareil la
+// réduit (prefers-reduced-motion).
+function tanakhScrollTop() {
+    const row = toolEl('tool-tanakh-prev').parentElement;
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    row.classList.remove('tanakh-nav-flash');
+    void row.offsetWidth;   // relance l'animation si on enchaîne
+    row.classList.add('tanakh-nav-flash');
+    row.addEventListener('animationend', () => row.classList.remove('tanakh-nav-flash'), { once: true });
+}
+
+// Précédent / suivant du bas : change de chapitre (ou de paracha, ou d'aliyah), puis remonte au début du texte.
+function tanakhGoBottom(delta) {
+    tanakhGoChapter(delta);
+    tanakhScrollTop();
 }
 
 function tanakhSelectChapter(value) {

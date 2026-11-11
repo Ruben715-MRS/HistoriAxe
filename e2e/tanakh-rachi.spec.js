@@ -175,3 +175,21 @@ test('découpage par aliyah : une aliyah n\'affiche que ses versets, précédent
     await page.locator('#tool-tanakh-chapter').selectOption('10');
     await expect(chips).toHaveCount(8);
 });
+
+test('rangée du bas : précédent / suivant changent de chapitre et remontent au choix du chapitre', async ({ page }) => {
+    const bottom = page.locator('#tool-tanakh-nav-bottom');
+    await expect(page.locator('#tool-tanakh-nav-label')).toHaveText('↑ Chapitre 1');
+    await expect(page.locator('#tool-tanakh-prev2')).toBeDisabled();
+    await bottom.scrollIntoViewIfNeeded();
+    await page.locator('#tool-tanakh-next2').click();
+    await expect(page.locator('#tool-tanakh-chapter option:checked')).toHaveText('Chapitre 2');
+    await expect(page.locator('#tool-tanakh-nav-label')).toHaveText('↑ Chapitre 2');
+    // Le défilement revient en haut : la rangée du haut est de nouveau visible à l'écran.
+    await expect(page.locator('#tool-tanakh-next')).toBeInViewport();
+    await expect(page.locator('#tool-tanakh-prev2')).toBeEnabled();
+    // Le nom au milieu remonte aussi, sans changer de chapitre.
+    await bottom.scrollIntoViewIfNeeded();
+    await page.locator('#tool-tanakh-nav-label').click();
+    await expect(page.locator('#tool-tanakh-next')).toBeInViewport();
+    await expect(page.locator('#tool-tanakh-chapter option:checked')).toHaveText('Chapitre 2');
+});

@@ -2675,6 +2675,11 @@
             <p class="tool-msg" id="tool-tanakh-msg" role="status"></p>
         </div>
         <div class="tanakh-text" id="tool-tanakh-text"></div>
+        <div class="torah-nav tanakh-nav-bottom" id="tool-tanakh-nav-bottom">
+            <button type="button" class="tool-history-chip" id="tool-tanakh-prev2" onclick="tanakhGoBottom(-1)" aria-label="Chapitre précédent" data-i18n-attr="aria-label:tools.torah_prev">‹</button>
+            <button type="button" class="tool-history-chip tanakh-nav-label" id="tool-tanakh-nav-label" onclick="tanakhScrollTop()" aria-label="Remonter au début du texte" data-i18n-attr="aria-label:tools.tanakh_top"></button>
+            <button type="button" class="tool-history-chip" id="tool-tanakh-next2" onclick="tanakhGoBottom(1)" aria-label="Chapitre suivant" data-i18n-attr="aria-label:tools.torah_next">›</button>
+        </div>
         <p class="tool-small" id="tool-tanakh-source"></p>
     </div>
     <div id="screen-tool-gemara" class="list-screen hidden">
