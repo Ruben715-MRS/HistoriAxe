@@ -1582,6 +1582,12 @@ textarea.form-input {
     color: var(--text-dark);
 }
 
+.player-profile-id-end {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
 .player-profile-id-label {
     color: var(--muted-text);
 }

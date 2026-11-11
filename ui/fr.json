@@ -739,7 +739,9 @@
     "ids_title": "Mes identifiants",
     "ids_player": "Identifiant joueur",
     "ids_no_team": "Tu n'es dans aucune équipe pour le moment.",
-    "ids_unavailable": "Indisponible pour le moment."
+    "ids_unavailable": "Indisponible pour le moment.",
+    "ids_copy": "Copier",
+    "ids_copied": "Identifiant copié."
   },
   "league": {
     "title": "🥇 Ta ligue de la semaine",

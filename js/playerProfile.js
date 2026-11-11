@@ -37,8 +37,12 @@ function renderPlayerIdentifiers() {
     const deviceId = getOrCreateDeviceId();
     const friendEl = document.getElementById('player-profile-friend-code');
     friendEl.textContent = '—';
+    const copyBtn = document.getElementById('player-profile-copy');
+    copyBtn.hidden = true;
     HistoriAxeAPI.friends('list', { deviceId: deviceId }).then(function (res) {
-        friendEl.textContent = res.ok && res.data && res.data.code ? friendsFormatCode(res.data.code) : t('player_profile.ids_unavailable');
+        const ok = res.ok && res.data && res.data.code;
+        friendEl.textContent = ok ? friendsFormatCode(res.data.code) : t('player_profile.ids_unavailable');
+        copyBtn.hidden = !ok;
     });
 
     const team = typeof teamLoad === 'function' ? teamLoad() : null;
@@ -60,6 +64,14 @@ function renderPlayerIdentifiers() {
             badgeEl.innerHTML = TeamBadge.render(state.badge, { level: TeamBadge.levelOf(state.chestIndex), uid: 'profile', label: t('team.badge_aria') });
         }
     });
+}
+
+// Copie l'identifiant joueur affiché (ABCD-2345) dans le presse-papiers.
+function copyPlayerFriendCode() {
+    const text = document.getElementById('player-profile-friend-code').textContent;
+    const done = () => showToast(t('player_profile.ids_copied'));
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => {});
+    else done();
 }
 
 function closePlayerProfileModal() {

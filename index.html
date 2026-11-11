@@ -4176,7 +4176,11 @@
             <div class="player-profile-ids">
                 <div class="player-profile-id-row">
                     <span class="player-profile-id-label" data-i18n="player_profile.ids_player">Identifiant joueur</span>
-                    <b class="player-profile-id-value" id="player-profile-friend-code">—</b>
+                    <span class="player-profile-id-end">
+                        <b class="player-profile-id-value" id="player-profile-friend-code">—</b>
+                        <button type="button" class="team-copy" id="player-profile-copy" onclick="copyPlayerFriendCode()" hidden
+                            data-i18n="player_profile.ids_copy">Copier</button>
+                    </span>
                 </div>
                 <div class="player-profile-id-row player-profile-team-row" id="player-profile-team-row">
                     <span class="player-profile-team-badge" id="player-profile-team-badge" aria-hidden="true"></span>

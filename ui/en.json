@@ -710,7 +710,9 @@
     "ids_title": "My identifiers",
     "ids_player": "Player identifier",
     "ids_no_team": "You are not in a team yet.",
-    "ids_unavailable": "Unavailable for now."
+    "ids_unavailable": "Unavailable for now.",
+    "ids_copy": "Copy",
+    "ids_copied": "Identifier copied."
   },
   "league": {
     "title": "🥇 Your weekly league",
