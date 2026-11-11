@@ -608,6 +608,9 @@
   },
   "recap": {
     "title_week": "📊 Il tuo riepilogo settimanale",
+    "title_last_week": "📊 Il tuo riepilogo della settimana scorsa",
+    "period_last_week": "Settimana scorsa",
+    "prev_last_week": "la settimana precedente",
     "title_month": "📊 Il tuo riepilogo mensile",
     "period_week": "Questa settimana",
     "period_month": "Questo mese",

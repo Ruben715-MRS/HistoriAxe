@@ -633,6 +633,9 @@
   },
   "recap": {
     "title_week": "📊 Your weekly recap",
+    "title_last_week": "📊 Your recap for last week",
+    "period_last_week": "Last week",
+    "prev_last_week": "the week before",
     "title_month": "📊 Your monthly recap",
     "period_week": "This week",
     "period_month": "This month",

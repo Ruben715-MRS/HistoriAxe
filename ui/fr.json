@@ -646,6 +646,9 @@
   },
   "recap": {
     "title_week": "📊 Ton récap de la semaine",
+    "title_last_week": "📊 Ton récap de la semaine dernière",
+    "period_last_week": "Semaine dernière",
+    "prev_last_week": "la semaine précédente",
     "title_month": "📊 Ton récap du mois",
     "period_week": "Cette semaine",
     "period_month": "Ce mois-ci",

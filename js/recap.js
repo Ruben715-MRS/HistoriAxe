@@ -8,6 +8,8 @@
 // local, aucun backend nécessaire.
 
 var currentRecapPeriod = 'week';
+// 0 = semaine en cours ; 1 = semaine écoulée (récap automatique du lundi).
+var currentRecapWeekOffset = 0;
 
 // Regroupe recapLogLoad() par semaine ISO ou par mois calendaire, puis
 // additionne xp/themesWon/jours actifs pour la période demandée et la
@@ -41,9 +43,11 @@ function aggregateRecapLog(keyOfEntry, currentKey, previousKey) {
     };
 }
 
-function computeWeeklyRecap() {
-    const currentWeek = getIsoWeekString();
-    const previousWeek = getIsoWeekString(new Date(Date.now() - 7 * 24 * 3600 * 1000));
+function computeWeeklyRecap(offset) {
+    offset = offset || 0;
+    const DAY = 24 * 3600 * 1000;
+    const currentWeek = getIsoWeekString(new Date(Date.now() - offset * 7 * DAY));
+    const previousWeek = getIsoWeekString(new Date(Date.now() - (offset + 1) * 7 * DAY));
     const result = aggregateRecapLog(
         entry => getIsoWeekString(new Date(entry.date + 'T00:00:00')),
         currentWeek,
@@ -64,12 +68,13 @@ function computeMonthlyRecap() {
 }
 
 function computeRecap(period) {
-    return period === 'month' ? computeMonthlyRecap() : computeWeeklyRecap();
+    return period === 'month' ? computeMonthlyRecap() : computeWeeklyRecap(currentRecapWeekOffset);
 }
 
-function openRecapModal() {
+function openRecapModal(weekOffset) {
     if (typeof triggerHaptic === 'function') triggerHaptic('light');
     currentRecapPeriod = 'week';
+    currentRecapWeekOffset = weekOffset === 1 ? 1 : 0;
     renderRecapModal();
     const modal = document.getElementById('modal-recap');
     if (modal) modal.classList.remove('hidden');
@@ -88,9 +93,10 @@ function renderRecapModal() {
 
     const recap = computeRecap(currentRecapPeriod);
     const isMonth = currentRecapPeriod === 'month';
+    const isLastWeek = !isMonth && currentRecapWeekOffset === 1;
 
     const titleEl = document.getElementById('recap-title');
-    if (titleEl) titleEl.innerText = isMonth ? t('recap.title_month') : t('recap.title_week');
+    if (titleEl) titleEl.innerText = isMonth ? t('recap.title_month') : t(isLastWeek ? 'recap.title_last_week' : 'recap.title_week');
 
     const xpEl = document.getElementById('recap-stat-xp');
     const themesEl = document.getElementById('recap-stat-themes');
@@ -104,7 +110,7 @@ function renderRecapModal() {
     if (streakEl) streakEl.innerText = `${recap.streak} 🔥`;
 
     if (deltaEl) {
-        const prevLabel = isMonth ? t('recap.prev_month') : t('recap.prev_week');
+        const prevLabel = isMonth ? t('recap.prev_month') : t(isLastWeek ? 'recap.prev_last_week' : 'recap.prev_week');
         if (recap.daysPlayed === 0) {
             deltaEl.innerText = isMonth ? t('recap.no_activity_month') : t('recap.no_activity_week');
         } else if (recap.xpDeltaPct === null) {
@@ -131,7 +137,8 @@ function initRecapControls() {
 // copie presse-papiers.
 function shareRecapResults() {
     const recap = computeRecap(currentRecapPeriod);
-    const periodLabel = currentRecapPeriod === 'month' ? t('recap.period_month') : t('recap.period_week');
+    const periodLabel = currentRecapPeriod === 'month' ? t('recap.period_month')
+        : t(currentRecapWeekOffset === 1 ? 'recap.period_last_week' : 'recap.period_week');
     const text = t('recap.share_text', { period: periodLabel, xp: recap.xp, games: recap.themesWon, days: recap.daysPlayed });
 
     if (navigator.share) {
@@ -164,6 +171,10 @@ function maybeShowAutoRecap() {
         if (log.length === 0) { markRecapShownThisWeek(); return; }
         if (typeof Onboarding !== 'undefined' && !Onboarding.isDone()) return;
 
-        openRecapModal();
+        // À l'ouverture d'une nouvelle semaine (typiquement le lundi), la
+        // semaine en cours est vide : on récapitule la semaine écoulée.
+        const lastWeek = computeWeeklyRecap(1);
+        const current = computeWeeklyRecap(0);
+        openRecapModal(lastWeek.daysPlayed > 0 && current.daysPlayed === 0 ? 1 : 0);
     } catch (e) {}
 }

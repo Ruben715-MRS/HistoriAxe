@@ -608,6 +608,9 @@
   },
   "recap": {
     "title_week": "📊 Tu resumen semanal",
+    "title_last_week": "📊 Tu resumen de la semana pasada",
+    "period_last_week": "La semana pasada",
+    "prev_last_week": "la semana anterior",
     "title_month": "📊 Tu resumen mensual",
     "period_week": "Esta semana",
     "period_month": "Este mes",

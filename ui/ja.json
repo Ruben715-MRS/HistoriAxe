@@ -608,6 +608,9 @@
   },
   "recap": {
     "title_week": "📊 今週のまとめ",
+    "title_last_week": "📊 先週のまとめ",
+    "period_last_week": "先週",
+    "prev_last_week": "先々週",
     "title_month": "📊 今月のまとめ",
     "period_week": "今週",
     "period_month": "今月",
