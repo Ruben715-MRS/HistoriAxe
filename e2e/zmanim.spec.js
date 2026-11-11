@@ -160,3 +160,25 @@ test('l\'écran tient dans la largeur d\'un petit téléphone, sans défilement 
     const debord = await page.evaluate(() => document.scrollingElement.scrollWidth - document.documentElement.clientWidth);
     expect(debord).toBeLessThanOrEqual(0);
 });
+
+test('bouton « A / א » : les noms passent en hébreu et la mise en page s\'inverse (nom à droite, heure à gauche), choix mémorisé', async ({ page }) => {
+    await ouvrirZmanim(page, MARSEILLE);
+    await page.waitForTimeout(900);
+    await expect(page.locator('#zm-lang-fr')).toHaveAttribute('aria-pressed', 'true');
+    const ligne = page.locator('.zm-row', { hasText: 'Hanetz haHama' });
+    await page.locator('#zm-lang-he').click();
+    await expect(page.locator('#zm-lang-he')).toHaveAttribute('aria-pressed', 'true');
+    const hebreu = page.locator('.zm-row', { hasText: 'הנץ החמה' });
+    await expect(hebreu).toHaveCount(1);
+    await expect(ligne).toHaveCount(0);
+    await expect(page.locator('.zm-group-title').first()).toContainText('בוקר');
+    await expect(page.locator('.zm-row', { hasText: 'סוף זמן קריאת שמע' }).locator('.zm-time small')).toHaveText(['מג״א', 'גר״א']);
+    // le nom à droite de l'heure
+    const boites = await hebreu.evaluate((row) => ({ nom: row.querySelector('.zm-row-label').getBoundingClientRect().left, heure: row.querySelector('.zm-time-value').getBoundingClientRect().left }));
+    expect(boites.nom).toBeGreaterThan(boites.heure);
+    expect(await page.evaluate(() => localStorage.getItem('zmanimHebrew'))).toBe('1');
+    // retour au français : l'ordre habituel (nom à gauche)
+    await page.locator('#zm-lang-fr').click();
+    const fr = await page.locator('.zm-row', { hasText: 'Hanetz haHama' }).evaluate((row) => ({ nom: row.querySelector('.zm-row-label').getBoundingClientRect().left, heure: row.querySelector('.zm-time-value').getBoundingClientRect().left }));
+    expect(fr.nom).toBeLessThan(fr.heure);
+});
