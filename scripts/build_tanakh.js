@@ -156,6 +156,16 @@ async function build() {
             ...Object.fromEntries(['ramban', 'ibnezra', 'sforno'].map((c) => [c, fs.existsSync(path.join(OUT_DIR, `${c}-${b.id}.json`))])),
         } : {}),
     }));
+    // Torah : counts-<livre>.json, pour les pastilles « nombre de commentateurs » (js/app/tanakh.js) : un masque par verset, dont chaque bit
+    // (dans l'ordre de `order`) dit si cet exégète a au moins un commentaire sur le verset. Léger : l'écran n'a pas à charger les commentaires.
+    const ORDER = ['rashi', 'ibnezra', 'ramban', 'sforno'];
+    for (const b of BOOKS.filter((x) => x.group === 'torah')) {
+        const files = ORDER.map((c) => path.join(OUT_DIR, `${c}-${b.id}.json`));
+        if (!files.every((f) => fs.existsSync(f))) continue;
+        const data = files.map((f) => JSON.parse(fs.readFileSync(f, 'utf8')).chapters);
+        const chapters = data[0].map((ch, c) => ch.map((_, v) => data.reduce((mask, d, k) => mask | ((d[c][v] || []).length ? 1 << k : 0), 0)));
+        fs.writeFileSync(path.join(OUT_DIR, `counts-${b.id}.json`), JSON.stringify({ v: 1, order: ORDER, chapters }));
+    }
     fs.writeFileSync(path.join(OUT_DIR, 'index.json'), JSON.stringify({ v: 1, edition: EDITION, books: index }));
     console.log(`index : ${index.length} livres, ${index.filter((b) => b.available).length} disponibles.`);
 }

@@ -86,3 +86,21 @@ test('plusieurs commentateurs cochés s\'affichent ensemble, chacun avec son ét
     await expect(page.locator('.tanakh-comm-rashi')).toHaveCount(0);
     await expect(page.locator('.tanakh-comm-ramban').first()).toBeVisible();
 });
+
+test('la pastille d\'un verset donne le nombre d\'exégètes et déplie tous leurs commentaires, cochés ou non', async ({ page }) => {
+    const badge = page.locator('.tanakh-comm-badge').first();
+    await expect(badge).toHaveText('💬 4');   // Genèse 1:1 : Rachi, Ibn Ezra, Ramban, Sforno
+    await expect(badge).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('.tanakh-comm')).toHaveCount(0);   // aucune case cochée : rien n'est affiché
+    await badge.click();
+    await expect(badge).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('.tanakh-comm-sforno').first()).toBeVisible();
+    await expect(page.locator('.tanakh-comm-rashi').first()).toBeVisible();
+    await expect(page.locator('.tanakh-comm-tag')).toHaveCount(4);
+    await expect(badge).toBeFocused();
+    await badge.click();
+    await expect(page.locator('.tanakh-comm')).toHaveCount(0);
+    // Un livre des Prophètes n'a ni exégète ni pastille.
+    await page.locator('#tool-tanakh-book').selectOption('isaie');
+    await expect(page.locator('.tanakh-comm-badge')).toHaveCount(0);
+});

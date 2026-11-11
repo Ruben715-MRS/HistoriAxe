@@ -30,7 +30,8 @@ let tanakhIndex = null;   // data/tanakh/index.json
 const tanakhLoaded = {};  // id -> livre chargé
 const tanakhCommLoaded = {};   // commentateur -> livre -> { he, fr } : commentaire chargé (fr : null sans traduction)
 const tanakhCommPending = {};  // « commentateur/livre » -> promesse en cours, pour ne charger qu'une fois
-let tanakhState = { book: null, chapter: 0, vowels: 'full', show: 'both', comm: {} };  // chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés
+const tanakhCounts = {};   // livre -> counts-<livre>.json : { order, chapters[c][v] = masque } (quels exégètes commentent le verset)
+let tanakhState = { book: null, chapter: 0, vowels: 'full', show: 'both', comm: {}, open: {} };  // chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés ; open : { 'chapitre:verset': true } dépliés par la pastille
 // show : 'both' (hébreu et français), 'he' (hébreu seul), 'fr' (français seul)
 
 function toolTanakhInit() {
@@ -54,10 +55,11 @@ function tanakhOpen(id) {
     const msg = toolEl('tool-tanakh-msg');
     const show = (book) => {
         tanakhLoaded[id] = book;
-        tanakhState = { book: id, chapter: 0, vowels: tanakhState.vowels, show: tanakhState.show, comm: tanakhState.comm };
+        tanakhState = { book: id, chapter: 0, vowels: tanakhState.vowels, show: tanakhState.show, comm: tanakhState.comm, open: {} };
         msg.textContent = '';
         tanakhRender();
         tanakhLoadComments(id);
+        tanakhLoadCounts(id);
     };
     if (tanakhLoaded[id]) { show(tanakhLoaded[id]); return; }
     msg.textContent = t('tools.torah_loading');
@@ -93,12 +95,12 @@ function tanakhCommActive() {
     return tanakhCommAvailable().filter(c => tanakhState.comm[c.id]);
 }
 
-// Charge les commentaires cochés du livre (une fois chacun) ; puis réaffiche si on est toujours sur ce livre.
-function tanakhLoadComments(id) {
+// Charge les commentaires de ces exégètes pour le livre `id` (une fois chacun) ; puis réaffiche si on est toujours sur ce livre.
+function tanakhLoadComm(list, id) {
     if (tanakhState.book !== id) return;
     const entry = tanakhIndex.books.find(b => b.id === id);
     const msg = toolEl('tool-tanakh-msg');
-    tanakhCommActive().forEach(comm => {
+    list.forEach(comm => {
         const loaded = tanakhCommLoaded[comm.id] || (tanakhCommLoaded[comm.id] = {});
         const key = comm.id + '/' + id;
         if (loaded[id] || tanakhCommPending[key]) return;
@@ -114,6 +116,58 @@ function tanakhLoadComments(id) {
             .catch(() => { msg.textContent = t('tools.tanakh_comm_error', { name: comm.name }); })
             .finally(() => { delete tanakhCommPending[key]; });
     });
+}
+
+// Charge les commentaires cochés du livre.
+function tanakhLoadComments(id) {
+    tanakhLoadComm(tanakhCommActive(), id);
+}
+
+// Charge (une fois) les masques de pastilles du livre, s'il a des exégètes ; puis réaffiche le texte si on est toujours sur ce livre.
+// Sans ce fichier, le livre s'affiche sans pastilles.
+function tanakhLoadCounts(id) {
+    if (tanakhCounts[id] || !tanakhCommAvailable().length) return;
+    fetch('data/tanakh/counts-' + id + '.json')
+        .then(res => { if (!res.ok) throw new Error('counts HTTP ' + res.status); return res.json(); })
+        .then(counts => {
+            tanakhCounts[id] = counts;
+            if (tanakhState.book === id) tanakhRenderText(tanakhCurrent());
+        })
+        .catch(() => { /* pas de pastilles : le reste de l'écran fonctionne */ });
+}
+
+// Les exégètes du registre qui commentent le verset (chapitre en cours, verset `v`, depuis 0), selon le masque du livre ; seulement ceux
+// que le livre déclare. Vide tant que le masque n'est pas chargé.
+function tanakhVerseComms(v) {
+    const counts = tanakhCounts[tanakhState.book];
+    const mask = counts && counts.chapters[tanakhState.chapter] ? counts.chapters[tanakhState.chapter][v] : 0;
+    if (!mask) return [];
+    const available = tanakhCommAvailable();
+    return counts.order.map((id, k) => (mask >> k) & 1 ? available.find(c => c.id === id) : null).filter(Boolean);
+}
+
+// La pastille d'un verset : « 💬 n », n exégètes le commentent ; au toucher, elle déplie (ou replie) tous leurs commentaires sur ce verset,
+// cochés ou non. Le nom des exégètes est dans l'infobulle et l'étiquette d'accessibilité.
+function tanakhBadge(v, list) {
+    const key = tanakhState.chapter + ':' + v;
+    const names = list.map(c => c.name).join(', ');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tanakh-comm-badge';
+    btn.dataset.badge = key;
+    btn.textContent = '💬 ' + list.length;
+    btn.title = names;
+    btn.setAttribute('aria-label', t(list.length === 1 ? 'tools.tanakh_comm_count_one' : 'tools.tanakh_comm_count', { n: list.length, names }));
+    btn.setAttribute('aria-expanded', tanakhState.open[key] ? 'true' : 'false');
+    btn.onclick = () => tanakhToggleVerse(v);
+    return btn;
+}
+
+function tanakhToggleVerse(v) {
+    const key = tanakhState.chapter + ':' + v;
+    if (tanakhState.open[key]) delete tanakhState.open[key]; else tanakhState.open[key] = true;
+    tanakhRenderText(tanakhCurrent());
+    if (tanakhState.open[key]) tanakhLoadComm(tanakhVerseComms(v), tanakhState.book);
 }
 
 function tanakhToggleComm(id, checked) {
@@ -260,18 +314,19 @@ function tanakhRenderVowels() {
 // Le qere est lu ; « sans voyelles » garde les consonnes du ketiv. `show` choisit ce qui s'affiche.
 function tanakhRenderText(book) {
     const box = toolEl('tool-tanakh-text');
+    // Le focus du clavier reste sur la pastille touchée quand le texte est reconstruit.
+    const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.badge : null;
     toolClear(box);
     const verses = book.chapters[tanakhState.chapter];
     if (!verses) return;
     const frChapter = book.french ? book.french[tanakhState.chapter] : null;
     const showHe = tanakhState.show !== 'fr' || !frChapter;
     const showFr = tanakhState.show !== 'he' && !!frChapter;
-    // Les commentateurs cochés dont le commentaire du livre est chargé ; l'étiquette de nom n'est utile qu'à partir de deux.
-    const comms = tanakhCommActive().filter(c => (tanakhCommLoaded[c.id] || {})[tanakhState.book]);
-    const tagged = comms.length > 1;
     verses.forEach((verse, i) => {
         const block = document.createElement('div');
         block.className = 'tanakh-block';
+        const inVerse = tanakhVerseComms(i);
+        const lead = [];
         if (showHe) {
             const p = document.createElement('p');
             p.className = 'tanakh-verse';
@@ -286,6 +341,7 @@ function tanakhRenderText(book) {
                 : TorahCore.kriText(verse);
             p.appendChild(document.createTextNode(' ' + text));
             block.appendChild(p);
+            lead.push(p);
         }
         if (showFr) {
             const f = document.createElement('p');
@@ -298,15 +354,32 @@ function tanakhRenderText(book) {
             f.appendChild(num);
             f.appendChild(document.createTextNode(' ' + frChapter[i]));
             block.appendChild(f);
+            lead.push(f);
         }
-        comms.forEach(comm => tanakhCommBlock(comm, tanakhCommLoaded[comm.id][tanakhState.book], i, tagged).forEach(p => block.appendChild(p)));
+        if (inVerse.length && lead.length) lead[0].appendChild(tanakhBadge(i, inVerse));
+        // Les commentaires affichés : les exégètes cochés, plus tous ceux du verset si sa pastille est dépliée ; seulement ceux dont le
+        // livre est chargé et qui ont quelque chose à dire ici. L'étiquette de nom n'est utile qu'à partir de deux exégètes.
+        const open = !!tanakhState.open[tanakhState.chapter + ':' + i];
+        const blocks = tanakhCommAvailable()
+            .filter(c => tanakhState.comm[c.id] || (open && inVerse.includes(c)))
+            .filter(c => (tanakhCommLoaded[c.id] || {})[tanakhState.book])
+            .map(c => [c, tanakhCommBlock(c, tanakhCommLoaded[c.id][tanakhState.book], i)])
+            .filter(([, list]) => list.length);
+        blocks.forEach(([comm, list]) => {
+            if (blocks.length > 1) tanakhCommTag(comm, list[0]);
+            list.forEach(p => block.appendChild(p));
+        });
         box.appendChild(block);
     });
+    if (focused) {
+        const again = box.querySelector('[data-badge="' + focused + '"]');
+        if (again) again.focus();
+    }
 }
 
 // Les commentaires d'un exégète sur un verset, selon la langue choisie : l'hébreu, la traduction (l'hébreu quand elle manque), ou
-// les deux, commentaire par commentaire. `tagged` : le premier commentaire porte l'étiquette du nom hébreu de l'exégète.
-function tanakhCommBlock(comm, data, verse, tagged) {
+// les deux, commentaire par commentaire.
+function tanakhCommBlock(comm, data, verse) {
     const he = data.he.chapters[tanakhState.chapter][verse] || [];
     const fr = data.fr ? (data.fr.chapters[tanakhState.chapter] || [])[verse] || [] : [];
     const out = [];
@@ -315,15 +388,17 @@ function tanakhCommBlock(comm, data, verse, tagged) {
         if (tanakhState.show !== 'fr' || !french) out.push(tanakhCommComment(comm, raw, 'he'));
         if (french && tanakhState.show !== 'he') out.push(tanakhCommComment(comm, french, 'fr'));
     });
-    if (tagged && out.length) {
-        const tag = document.createElement('span');
-        tag.className = 'tanakh-comm-tag';
-        tag.lang = 'he';
-        tag.textContent = comm.he;
-        out[0].insertBefore(document.createTextNode(' '), out[0].firstChild);
-        out[0].insertBefore(tag, out[0].firstChild);
-    }
     return out;
+}
+
+// L'étiquette du nom hébreu de l'exégète, en tête de son premier commentaire du verset.
+function tanakhCommTag(comm, p) {
+    const tag = document.createElement('span');
+    tag.className = 'tanakh-comm-tag';
+    tag.lang = 'he';
+    tag.textContent = comm.he;
+    p.insertBefore(document.createTextNode(' '), p.firstChild);
+    p.insertBefore(tag, p.firstChild);
 }
 
 // Un commentaire : le texte avec <b> (mot commenté), <i> (citation) et <small> (variante). Les balises deviennent des éléments créés ici ; le

@@ -3350,6 +3350,8 @@
     "tanakh_show_he": "Hébreu",
     "tanakh_show_fr": "Français",
     "tanakh_comm_title": "Commentateurs",
+    "tanakh_comm_count_one": "1 commentateur sur ce verset : {names}. Afficher ou masquer son commentaire.",
+    "tanakh_comm_count": "{n} commentateurs sur ce verset : {names}. Afficher ou masquer leurs commentaires.",
     "tanakh_comm_error": "Le commentaire de {name} n'a pas pu être chargé.",
     "tanakh_rashi_source": "Rachi : Sefaria, édition Rosenbaum et Silbermann, 1929-1934 (domaine public).",
     "tanakh_ibnezra_source": "Ibn Ezra : Sefaria (domaine public).",
