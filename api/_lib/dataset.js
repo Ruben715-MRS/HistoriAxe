@@ -18,10 +18,6 @@ const DailyEngine = require('../../js/dailyEngine.js');
 const DATASETS = {
     fr: require('../../data/fr.json'),
     en: require('../../data/en.json'),
-    es: require('../../data/es.json'),
-    de: require('../../data/de.json'),
-    it: require('../../data/it.json'),
-    ja: require('../../data/ja.json'),
 };
 
 const SUPPORTED_LANGS = Object.keys(DATASETS);

@@ -24,7 +24,7 @@ test('i18n.js et sw.js partagent le même nom de cache de données', () => {
 test('AVAILABLE_LANGUAGES annonce les vrais compteurs et la vraie taille des packs', () => {
     const src = read('js/i18n.js');
     const rows = [...src.matchAll(/\{ code: '(\w+)'[^}]*?sizeVal: '([\d.]+)', sizeUnit: '(kb|mb)'[^}]*?themeCount: (\d+), eventCount: (\d+) \}/g)];
-    assert.ok(rows.length >= 6, 'langues non détectées');
+    assert.ok(rows.length === 2, 'langues non détectées (fr et en attendues)');
     for (const [, code, sizeVal, unit, themes, events] of rows) {
         const file = path.join(root, 'data', code + '.json');
         const doc = JSON.parse(fs.readFileSync(file, 'utf8'));

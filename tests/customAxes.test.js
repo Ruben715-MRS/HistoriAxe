@@ -82,7 +82,7 @@ test('chaque langue de ui/ traduit les textes de l\'atelier et ne garde plus la 
         'axes_new_placeholder', 'axes_add_aria', 'axis_rename', 'axis_delete', 'axis_rename_prompt', 'confirm_delete_axis',
         'axis_exists', 'play_with', 'play_empty', 'empty_events', 'rename_theme_title', 'rename_btn', 'delete_theme_btn',
         'edit_theme_tile_title', 'edit_theme_tile_desc', 'era_aria'];
-    for (const lang of ['fr', 'en', 'de', 'es', 'it', 'ja']) {
+    for (const lang of ['fr', 'en']) {
         const custom = JSON.parse(fs.readFileSync(path.join(root, `ui/${lang}.json`), 'utf8')).custom;
         for (const k of keys) assert.ok(custom[k] && custom[k].trim(), `ui/${lang}.json : custom.${k} manquant`);
         for (const k of ['theme_diff_label', 'theme_diff_placeholder', 'difficulty_all_levels']) assert.ok(!(k in custom), `ui/${lang}.json : custom.${k} devrait avoir disparu`);
