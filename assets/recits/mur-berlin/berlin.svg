@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Georgia, 'Times New Roman', serif" role="img" aria-label="Schéma de Berlin divisé : le Mur, Berlin-Ouest et Berlin-Est">
+<rect width="900" height="640" fill="#E7E2D6"/>
+<path d="M470 120 L560 70 L720 90 L820 200 L830 360 L760 500 L620 570 L470 520 L520 420 L470 360 L480 300 L455 210 Z" fill="#F3D9D2" stroke="none"/>
+<path d="M90 150 L230 70 L400 60 L470 120 L455 210 L480 300 L470 360 L520 420 L470 520 L330 585 L170 560 L80 440 L60 300 Z" fill="#D7E1EF" stroke="#3A3A3A" stroke-width="7" stroke-linejoin="round"/>
+<path d="M90 150 L230 70 L400 60 L470 120 L455 210 L480 300 L470 360 L520 420 L470 520 L330 585 L170 560 L80 440 L60 300 Z" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 6"/>
+<path d="M60 330 C 200 300, 330 280, 430 250 S 600 260, 700 330 S 800 420, 840 470" fill="none" stroke="#9FB9C9" stroke-width="10" stroke-linecap="round"/>
+<text x="560.0" y="238.0" font-size="15" fill="#3F6475" text-anchor="middle" font-weight="normal" font-style="italic" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">la Spree</text>
+<text x="250.0" y="400.0" font-size="26" fill="#2F5D9A" text-anchor="middle" font-weight="bold" font-style="normal" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">BERLIN-OUEST</text>
+<text x="250.0" y="428.0" font-size="14" fill="#2F5D9A" text-anchor="middle" font-weight="normal" font-style="italic" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">secteurs américain, britannique et français</text>
+<text x="660.0" y="430.0" font-size="26" fill="#B3362B" text-anchor="middle" font-weight="bold" font-style="normal" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">BERLIN-EST</text>
+<text x="660.0" y="458.0" font-size="14" fill="#B3362B" text-anchor="middle" font-weight="normal" font-style="italic" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">capitale de la RDA</text>
+<text x="840.0" y="60.0" font-size="20" fill="#B3362B" text-anchor="end" font-weight="bold" font-style="normal">RDA</text>
+<text x="30.0" y="610.0" font-size="20" fill="#B3362B" text-anchor="start" font-weight="bold" font-style="normal">RDA</text>
+<circle cx="462" cy="160" r="7" fill="#B3362B" stroke="#fff" stroke-width="1.5"/>
+<text x="476.0" y="148.0" font-size="16" fill="#2B2420" text-anchor="start" font-weight="bold" font-style="normal" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Bornholmer Straße</text>
+<text x="476.0" y="165.0" font-size="13" fill="#6B5F55" text-anchor="start" font-weight="normal" font-style="italic" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">premier passage ouvert, 23 h 30</text>
+<circle cx="450" cy="205" r="6" fill="#2B2420" stroke="#fff" stroke-width="1.5"/>
+<text x="436.0" y="209.0" font-size="16" fill="#2B2420" text-anchor="end" font-weight="bold" font-style="normal" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Bernauer Straße</text>
+<circle cx="455" cy="270" r="6" fill="#B3362B" stroke="#fff" stroke-width="1.5"/>
+<text x="469.0" y="276.0" font-size="16" fill="#2B2420" text-anchor="start" font-weight="bold" font-style="normal" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">porte de Brandebourg</text>
+<circle cx="425" cy="262" r="6" fill="#2F5D9A" stroke="#fff" stroke-width="1.5"/>
+<text x="411.0" y="256.0" font-size="16" fill="#2B2420" text-anchor="end" font-weight="bold" font-style="normal" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Reichstag</text>
+<circle cx="480" cy="320" r="6" fill="#2F5D9A" stroke="#fff" stroke-width="1.5"/>
+<text x="494.0" y="326.0" font-size="16" fill="#2B2420" text-anchor="start" font-weight="bold" font-style="normal" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Checkpoint Charlie</text>
+<circle cx="590" cy="245" r="6" fill="#B3362B" stroke="#fff" stroke-width="1.5"/>
+<text x="604.0" y="235.0" font-size="16" fill="#2B2420" text-anchor="start" font-weight="bold" font-style="normal" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Alexanderplatz</text>
+<text x="604.0" y="252.0" font-size="13" fill="#6B5F55" text-anchor="start" font-weight="normal" font-style="italic" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">4 novembre</text>
+<circle cx="300" cy="470" r="6" fill="#2F5D9A" stroke="#fff" stroke-width="1.5"/>
+<text x="314.0" y="476.0" font-size="16" fill="#2B2420" text-anchor="start" font-weight="bold" font-style="normal" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Tempelhof</text>
+<text x="314.0" y="493.0" font-size="13" fill="#6B5F55" text-anchor="start" font-weight="normal" font-style="italic" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">aéroport du pont aérien</text>
+<rect x="14" y="14" width="250" height="40" rx="6" fill="#FBF7EF" stroke="#B9AD98"/>
+<line x1="26" y1="34" x2="56" y2="34" stroke="#3A3A3A" stroke-width="6"/>
+<text x="66.0" y="39.0" font-size="14" fill="#2B2420" text-anchor="start" font-weight="normal" font-style="normal">le Mur (environ 155 km)</text>
+<text x="890.0" y="630.0" font-size="13" fill="#6B5F55" text-anchor="end" font-weight="normal" font-style="italic">Schéma : positions relatives, pas à l’échelle</text>
+</svg>

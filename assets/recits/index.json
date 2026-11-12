@@ -95,6 +95,22 @@
       "image": "assets/portraits/pan_jp_yamauchi.jpg",
       "imageLegende": "Hiroshi Yamauchi",
       "publie": "2026-11-12"
+    },
+    {
+      "id": "mur-berlin",
+      "fichier": "assets/recits/mur-berlin.json",
+      "titre": "La chute du mur de Berlin",
+      "sousTitre": "La nuit où tout a basculé (1961-1990)",
+      "resume": "Le 9 novembre 1989, un dirigeant est-allemand lit maladroitement un papier devant les caméras. Quelques heures plus tard, le Mur qui coupait Berlin depuis vingt-huit ans s’ouvre sans un coup de feu. Récit d’une année extraordinaire, où des millions de gens ordinaires ont cessé d’avoir peur.",
+      "periode": "Époque contemporaine",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_ru_gorbatchev.jpg",
+      "imageLegende": "Mikhaïl Gorbatchev",
+      "publie": "2026-11-12"
     }
   ]
 }
