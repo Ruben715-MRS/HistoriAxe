@@ -31,10 +31,22 @@ test('windowFor : aujourd\'hui coché une fois la partie finie, un jour manqué 
 });
 
 test('windowFor : passe un changement de mois et d\'année, avec le bon jour de la semaine', () => {
-    const w = S.windowFor('2027-01-02', []);
+    const w = S.windowFor('2027-01-02', ['2026-12-28', '2027-01-01']);
     assert.equal(w[0].date, '2026-12-28');
     assert.equal(w[6].date, '2027-01-03');
     assert.equal(w[5].weekday, 6); // samedi 2 janvier 2027
+});
+
+test('windowFor : un joueur neuf n\'a pas « manqué » les jours d\'avant son inscription : aujourd\'hui est la première pastille', () => {
+    const w = S.windowFor('2026-10-30', ['2026-10-30']);
+    assert.deepEqual(w.map((s) => s.date), ['2026-10-30', '2026-10-31', '2026-11-01', '2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05']);
+    assert.deepEqual(w.map((s) => s.state), ['todayDone', 'future', 'future', 'future', 'future', 'future', 'future']);
+    assert.deepEqual(S.windowFor('2026-10-30', []).map((s) => s.state)[0], 'today');
+});
+
+test('windowFor : avec trois jours d\'historique, aujourd\'hui est la quatrième pastille et seuls les jours sautés depuis le début comptent', () => {
+    const w = S.windowFor('2026-10-30', ['2026-10-27', '2026-10-29', '2026-10-30']);
+    assert.deepEqual(w.map((s) => s.state), ['done', 'missed', 'done', 'todayDone', 'future', 'future', 'future']);
 });
 
 test('normalizeDays / addDay : sans doublon, trié, borné, dates invalides écartées', () => {

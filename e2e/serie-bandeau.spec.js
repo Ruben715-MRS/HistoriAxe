@@ -27,3 +27,13 @@ test('Fin d\'un jeu d\'arcade : le bandeau apparaît, une seule fois par jour', 
     const second = await page.evaluate(() => { streakCardClear(); arcadeRecord('snake', 20); return !!document.getElementById('streak-card'); });
     expect(second).toBe(false);
 });
+
+test('Compte neuf : aujourd\'hui est la première pastille, aucun jour « manqué » avant l\'inscription', async ({ page }) => {
+    await page.evaluate(() => { arcadeRecord('snake', 10); });
+    await expect(page.locator('#streak-card')).toHaveCount(1);
+    const dots = await page.evaluate(() => Array.from(document.querySelectorAll('#streak-card .streak-card-dot')).map(d => d.className.replace('streak-card-dot ', '')));
+    expect(dots).toHaveLength(7);
+    expect(dots[0]).toMatch(/is-today/);
+    expect(dots.slice(1).every(c => c === 'is-future')).toBe(true);
+    expect(dots.some(c => /missed/.test(c))).toBe(false);
+});

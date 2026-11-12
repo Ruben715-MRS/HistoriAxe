@@ -2,8 +2,8 @@
 // === HISTORIAXE — SÉRIE QUOTIDIENNE : JOURS JOUÉS ET CARTE DES 7 JOURS (logique pure) ===
 // =========================================================================
 // La série garde la liste des jours (dates locales YYYY-MM-DD) où le joueur a fini une partie. La carte qui s'affiche
-// une fois par jour, juste après la première partie terminée, montre sept pastilles : les cinq jours d'avant, aujourd'hui
-// (toujours la sixième) et demain (la septième, toujours vide).
+// une fois par jour, juste après la première partie terminée, montre sept pastilles : jusqu'à cinq jours d'avant (pas avant
+// le premier jour joué), aujourd'hui, puis des jours à venir toujours vides. Pour un joueur installé, aujourd'hui est la sixième.
 //
 // Module UMD testé hors navigateur (tests/streakCore.test.js) ; js/app/streak-card.js en fait la carte à l'écran.
 
@@ -63,17 +63,28 @@
         return normalizeDays((Array.isArray(a) ? a : []).concat(Array.isArray(b) ? b : []));
     }
 
+    // Nombre de jours entre deux dates 'YYYY-MM-DD' (b - a), calculé en UTC.
+    function daysBetween(a, b) {
+        return Math.round((new Date(b + 'T00:00:00Z') - new Date(a + 'T00:00:00Z')) / 86400000);
+    }
+
     // Les sept pastilles de la carte autour d'aujourd'hui. Chaque pastille : { date, weekday, state } avec state =
     //   'done'    un jour d'avant où une partie a été finie
     //   'missed'  un jour d'avant sans partie
     //   'today'   aujourd'hui, partie pas encore finie
     //   'todayDone' aujourd'hui, partie finie
-    //   'future'  demain (toujours vide)
+    //   'future'  un jour à venir (toujours vide)
+    // La fenêtre commence cinq jours avant aujourd'hui, mais jamais avant le premier jour joué : un joueur neuf n'a pas
+    // « manqué » des jours qui précèdent son inscription. Aujourd'hui est alors la première pastille (ou la deuxième,
+    // la troisième… selon le nombre de jours d'historique, jusqu'à la sixième), et les suivantes sont des jours à venir.
     function windowFor(today, days) {
+        var list = normalizeDays(days);
         var played = {};
-        normalizeDays(days).forEach(function (d) { played[d] = true; });
+        list.forEach(function (d) { played[d] = true; });
+        var first = list.length && list[0] < today ? list[0] : today;
+        var back = Math.min(5, Math.max(0, daysBetween(first, today)));
         var out = [];
-        for (var offset = -5; offset <= 1; offset++) {
+        for (var offset = -back; offset <= 6 - back; offset++) {
             var date = shiftDay(today, offset);
             var state;
             if (offset < 0) state = played[date] ? 'done' : 'missed';
