@@ -68,6 +68,10 @@ def carte_etau():
     moree_box = Polygon([(21.0, 36.3), (23.6, 36.3), (23.6, 37.75), (23.0, 37.92), (22.85, 38.0), (21.0, 38.4)])
     moree = grc.intersection(moree_box)
     moree = unary_union([g for g in (moree.geoms if hasattr(moree, 'geoms') else [moree]) if g.area > 0.05])
+    # Venise tient encore en 1450 plusieurs places de la Morée : on les retire de la zone byzantine (cercles d'environ 20 km).
+    VENISE = [(21.96, 36.80, 'Coron'), (21.71, 36.82, 'Modon'), (22.80, 37.57, 'Nauplie'), (22.73, 37.63, 'Argos')]
+    from shapely.geometry import Point
+    moree = moree.difference(unary_union([Point(lon, lat).buffer(0.2) for lon, lat, _ in VENISE]))
 
     W, H = P.w, P.h
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" font-family="{FONT}" role="img" '
@@ -88,7 +92,7 @@ def carte_etau():
     steps = [
         (29.06, 40.19, 'Brousse', '1326', (8, 18)),
         (26.67, 40.41, 'Gallipoli', '1354', (-10, 20, 'end')),
-        (26.56, 41.68, 'Andrinople', 'v. 1369', (-10, -8, 'end')),
+        (26.56, 41.68, 'Andrinople', 'v. 1369', (-10, -8, 'end')),  # date discutée (1361-1371) ; 1369, comme dans data/fr.json (ott4)
         (21.10, 42.65, 'Kosovo', '1389', (10, 5)),
         (24.90, 43.70, 'Nicopolis', '1396', (10, -6)),
         (22.94, 40.64, 'Thessalonique', '1430', (-10, -10, 'end')),
@@ -100,6 +104,12 @@ def carte_etau():
         s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="{OTT}" stroke="#fff" stroke-width="1.5"/>')
         s.append(label(x + off[0], y + off[1], name, 15, INK, anchor, 'bold'))
         s.append(label(x + off[0], y + off[1] + 16, year, 13, OTT, anchor))
+    # Les places vénitiennes de Morée.
+    for lon, lat, name in VENISE:
+        x, y = pt(lon, lat)
+        s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="#2F6D8F" stroke="#fff" stroke-width="1"/>')
+    x, y = pt(23.05, 37.25)
+    s.append(label(x + 6, y + 4, 'places vénitiennes', 12, '#2F6D8F', 'start', 'normal', 'italic'))
     # Ankara : la défaite ottomane face à Tamerlan (cercle vide).
     x, y = pt(32.85, 39.93)
     s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="#fff" stroke="{OTT}" stroke-width="2.5"/>')
@@ -120,11 +130,13 @@ def carte_etau():
 
     # Légende.
     lx, ly = 18, 18
-    s.append(f'<rect x="{lx}" y="{ly}" width="330" height="106" rx="6" fill="#FBF7EF" stroke="#B9AD98"/>')
+    s.append(f'<rect x="{lx}" y="{ly}" width="330" height="126" rx="6" fill="#FBF7EF" stroke="#B9AD98"/>')
     s.append(f'<circle cx="{lx+18}" cy="{ly+22}" r="5" fill="{OTT}"/>')
     s.append(label(lx + 32, ly + 27, 'conquête ou victoire ottomane', 14, INK, halo=False))
     s.append(f'<rect x="{lx+12}" y="{ly+44}" width="12" height="12" fill="{BYZ}" transform="rotate(45 {lx+18} {ly+50})"/>')
     s.append(label(lx + 32, ly + 55, 'possessions byzantines en 1450', 14, INK, halo=False))
+    s.append(f'<circle cx="{lx+18}" cy="{ly+104}" r="4" fill="#2F6D8F"/>')
+    s.append(label(lx + 32, ly + 109, 'places tenues par Venise', 14, INK, halo=False))
     s.append(f'<circle cx="{lx+18}" cy="{ly+78}" r="5" fill="#fff" stroke="{OTT}" stroke-width="2.5"/>')
     s.append(label(lx + 32, ly + 83, 'défaite ottomane (face à Tamerlan)', 14, INK, halo=False))
     s.append('</svg>')
