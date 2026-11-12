@@ -839,14 +839,18 @@ function tanakhParashaTarget(gi) {
     return { id: TANAKH_TORAH_IDS[p.book - 1], rank: rank, p: p };
 }
 
-function tanakhGoParasha(gi) {
+// Montée lue chaque jour de la semaine (Date.getDay() : 0 = dimanche). Seuls les jours renseignés affichent « Lecture du jour ».
+const TANAKH_DAY_ALIYAH = { 4: 5 };  // jeudi : 5e montée
+
+// Ouvre la paracha `gi` ; `aliyah` (0 : toute la paracha, 1 à 7, 8 : maftir) choisit la montée affichée.
+function tanakhGoParasha(gi, aliyah = 0) {
     const target = tanakhParashaTarget(gi);
     if (tanakhState.book === target.id && !tanakhState.haftara) {
-        Object.assign(tanakhState, { mode: 'parasha', parasha: target.rank, aliyah: 0 });
+        Object.assign(tanakhState, { mode: 'parasha', parasha: target.rank, aliyah });
         tanakhRender();
         tanakhScrollTop();
     } else {
-        tanakhOpen(target.id, { mode: 'parasha', parasha: target.rank, aliyah: 0 });
+        tanakhOpen(target.id, { mode: 'parasha', parasha: target.rank, aliyah });
     }
 }
 
@@ -972,6 +976,14 @@ function tanakhRenderWeek() {
         open.id = 'tool-tanakh-week-open';
         open.onclick = () => tanakhGoParasha(info.indices[0]);
         result.appendChild(open);
+        const dayAliyah = TANAKH_DAY_ALIYAH[new Date().getDay()];
+        if (dayAliyah) {
+            const day = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_week_day'));
+            day.type = 'button';
+            day.id = 'tool-tanakh-week-day';
+            day.onclick = () => tanakhGoParasha(info.indices[0], dayAliyah);
+            result.appendChild(day);
+        }
         if (info.haftara) {
             result.appendChild(tanakhCycleNode('strong', 'tanakh-week-haftara', t('tools.tanakh_haftara') + ' '));
             const target = tanakhParashaTarget(info.indices[0]);
