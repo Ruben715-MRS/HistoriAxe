@@ -133,8 +133,14 @@ class I18nManager {
                 console.error('Could not load data pack ' + lang + ':', err);
             }
 
-            if (typeof ensureCustomCategoryInBdd === 'function') ensureCustomCategoryInBdd();
-            else if (typeof bdd !== 'undefined') bdd = window.bdd;
+            // Dans un try/catch : une erreur ici (données locales anciennes ou inattendues) ne doit
+            // jamais empêcher applyTranslations() plus bas, sans quoi les textes statiques restent vides.
+            try {
+                if (typeof ensureCustomCategoryInBdd === 'function') ensureCustomCategoryInBdd();
+                else if (typeof bdd !== 'undefined') bdd = window.bdd;
+            } catch (err) {
+                console.error('ensureCustomCategoryInBdd failed:', err);
+            }
 
             this.currentLang = lang;
             try { localStorage.setItem(LANG_KEY, lang); } catch (e) { }

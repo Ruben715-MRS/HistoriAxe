@@ -127,6 +127,33 @@ function applyLandscapeFlow() {
     return flow;
 }
 
+// Verrouillage de l'orientation de l'appareil : le paysage n'est permis que sur la frise (screen-game),
+// partout ailleurs l'appli reste en portrait. Sur iPhone / iPad (Capacitor), via le plugin
+// @capacitor/screen-orientation ; sur le web, via screen.orientation.lock quand le navigateur l'autorise
+// (souvent seulement en plein écran), sinon sans effet. Ne touche pas à la disposition de la frise
+// elle-même (réglage « orientation » ci-dessus).
+let orientationLockState = null;
+
+function syncOrientationLock(screenId) {
+    const landscapeAllowed = screenId === 'screen-game';
+    const wanted = landscapeAllowed ? 'any' : 'portrait';
+    if (orientationLockState === wanted) return;
+    orientationLockState = wanted;
+    try {
+        const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.ScreenOrientation;
+        if (plugin) {
+            const done = landscapeAllowed ? plugin.unlock() : plugin.lock({ orientation: 'portrait' });
+            if (done && done.catch) done.catch(() => { });
+        } else if (window.screen && screen.orientation) {
+            if (landscapeAllowed) { if (screen.orientation.unlock) screen.orientation.unlock(); }
+            else if (screen.orientation.lock) {
+                const r = screen.orientation.lock('portrait');
+                if (r && r.catch) r.catch(() => { });
+            }
+        }
+    } catch (e) { }
+}
+
 // Empreinte de la disposition appliquée à la dernière frise dessinée : la frise
 // n'est reconstruite que si elle change (la rotation ou le redimensionnement
 // d'une fenêtre déclenchent de nombreux événements, qui ne changent rien).

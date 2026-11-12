@@ -132,6 +132,7 @@ function showScreen(screenId, direction) {
     document.querySelectorAll('.onboarding-overlay').forEach(el => el.remove());
     const targetScreen = document.getElementById(screenId);
     targetScreen.classList.remove('hidden');
+    if (typeof syncOrientationLock === 'function') syncOrientationLock(screenId);
 
     // Glissement vers la droite quand on ouvre (catégorie → sous-catégories/thèmes),
     // vers la gauche quand on revient en arrière. On retire d'abord les classes pour
