@@ -79,6 +79,22 @@
       "image": "assets/portraits/pan_fr_jeannedarc.jpg",
       "imageLegende": "Jeanne d’Arc, enluminure du XVe siècle",
       "publie": "2026-11-12"
+    },
+    {
+      "id": "debuts-nintendo",
+      "fichier": "assets/recits/debuts-nintendo.json",
+      "titre": "Les débuts de Nintendo",
+      "sousTitre": "Des cartes à jouer de Kyoto à la conquête du monde (1889-1989)",
+      "resume": "En 1889, un artisan de Kyoto fabrique des cartes à jouer décorées de fleurs. Un siècle plus tard, son entreprise domine le jeu vidéo mondial. Entre les deux : un patron autoritaire, un ingénieur bricoleur, un jeune dessinateur, un gorille, un plombier, et un jeu venu de Moscou. Récit d’une aventure industrielle hors du commun.",
+      "periode": "Époque contemporaine",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/recits/debuts-nintendo/game-and-watch.svg",
+      "imageLegende": "Une console Game & Watch",
+      "publie": "2026-11-12"
     }
   ]
 }
