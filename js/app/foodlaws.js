@@ -7,13 +7,14 @@
 // js/foodLawsCore.js (testés), les textes de l'écran sous `tools.food_*` de ui/fr.json. Outil d'étude, pas une décision de halakha. Tout passe par
 // textContent, jamais par du HTML.
 
-const FOOD_TABS = ['signes', 'animaux', 'oiseaux', 'sauterelles', 'melanges'];
+const FOOD_TABS = ['signes', 'animaux', 'oiseaux', 'sauterelles', 'melanges', 'poissons'];
 let foodTab = 'signes';
 const foodState = {
     animals: { cat: 'all', status: 'all', signs: 'all', query: '' },
     birds: { source: 'all', query: '' },
     locust: [],
-    mixtures: { cat: 'all', query: '' }
+    mixtures: { cat: 'all', query: '' },
+    fish: { query: '' }
 };
 
 function toolFoodLawsInit() {
@@ -98,7 +99,7 @@ function foodRender() {
     const body = toolEl('tool-food-body');
     toolClear(body);
     body.appendChild(foodNode('p', 'tool-small', t('tools.food_lead_' + foodTab)));
-    ({ signes: foodRenderSigns, animaux: foodRenderAnimals, oiseaux: foodRenderBirds, sauterelles: foodRenderLocusts, melanges: foodRenderMixtures }[foodTab])(body);
+    ({ signes: foodRenderSigns, animaux: foodRenderAnimals, oiseaux: foodRenderBirds, sauterelles: foodRenderLocusts, melanges: foodRenderMixtures, poissons: foodRenderFish }[foodTab])(body);
 }
 
 // --- 1. Les signes -----------------------------------------------------------------------------------------------------------------
@@ -295,4 +296,37 @@ function foodRenderMixtureRows() {
         list.appendChild(card);
     });
     toolEl('food-m-msg').textContent = rows.length ? t('tools.food_mix_count', { n: rows.length, total: D.MIXTURES.length }) : t('tools.food_none');
+}
+
+// --- 6. Les poissons autorisés aujourd'hui (liste du Consistoire, séparée du texte biblique) ------------------------------------------
+function foodRenderFish(body) {
+    const f = foodState.fish;
+    body.appendChild(foodNode('p', 'tool-small food-fish-note', t('tools.food_fish_note')));
+    body.appendChild(foodSearch('food-p-query', f.query, v => { f.query = v; foodRenderFishRows(); }));
+    body.appendChild(foodResetButton('food-p-reset', () => { Object.assign(f, { query: '' }); foodRender(); }));
+    const msg = foodNode('p', 'tool-msg', '');
+    msg.id = 'food-p-msg';
+    msg.setAttribute('role', 'status');
+    body.appendChild(msg);
+    const list = foodNode('div', 'kor-list');
+    list.id = 'food-p-rows';
+    body.appendChild(list);
+    foodRenderFishRows();
+}
+
+function foodRenderFishRows() {
+    const rows = FoodLawsCore.filterFish(foodState.fish);
+    const list = toolEl('food-p-rows');
+    toolClear(list);
+    rows.forEach(p => {
+        const card = foodNode('article', 'tool-result kor-card food-card is-pur');
+        const head = foodNode('div', 'kor-card-head');
+        head.appendChild(foodNode('span', 'kor-situation', p.fr));
+        card.appendChild(head);
+        if (p.alias) card.appendChild(foodNode('p', 'tool-small', t('tools.food_fish_alias', { alias: p.alias })));
+        if (p.excl) card.appendChild(foodNode('p', 'tool-small food-fish-excl', t('tools.food_fish_excl', { excl: p.excl })));
+        if (p.note) card.appendChild(foodNode('p', 'tool-small', p.note));
+        list.appendChild(card);
+    });
+    toolEl('food-p-msg').textContent = rows.length ? t('tools.food_fish_count', { n: rows.length, total: FoodLawsData.CONSISTOIRE_POISSONS.length }) : t('tools.food_none');
 }

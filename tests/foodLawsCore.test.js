@@ -85,5 +85,18 @@ test('écran « Pur et impur » : branché (scripts, carte, écran, registre, te
     const fr = JSON.parse(fs.readFileSync(__dirname + '/../ui/fr.json', 'utf8')).tools;
     assert.ok(html.includes("openTool('foodlaws'") && html.includes('id="screen-tool-foodlaws"') && html.includes('js/app/foodlaws.js'));
     assert.ok(tools.includes('foodlaws: toolFoodLawsInit'));
-    ['title', 'desc', 'intro', 'tab_signes', 'tab_animaux', 'tab_oiseaux', 'tab_sauterelles', 'tab_melanges', 'lead_signes', 'lead_melanges'].forEach(k => assert.ok(fr['food_' + k], k));
+    ['title', 'desc', 'intro', 'tab_signes', 'tab_animaux', 'tab_oiseaux', 'tab_sauterelles', 'tab_melanges', 'tab_poissons', 'lead_signes', 'lead_melanges', 'lead_poissons', 'fish_note', 'fish_alias', 'fish_excl', 'fish_count'].forEach(k => assert.ok(fr['food_' + k], k));
+});
+
+test('poissons du Consistoire : 80 entrées, noms uniques, exceptions, filtre', () => {
+    const P = D.CONSISTOIRE_POISSONS;
+    assert.strictEqual(P.length, 80);
+    const names = P.map(p => p.fr);
+    assert.strictEqual(new Set(names).size, names.length, 'doublon de nom');
+    P.forEach(p => assert.ok(p.fr && p.fr.trim() && (p.alias === undefined || p.alias.trim()) && (p.excl === undefined || p.excl.trim()), p.fr));
+    // Les exceptions écrites sur la page (Barbue, Carpe, Loup, Saumon) restent dans leur champ.
+    assert.deepStrictEqual(P.filter(p => p.excl).map(p => p.fr), ['Barbue', 'Carpe', 'Loup', 'Saumon']);
+    assert.strictEqual(C.filterFish({ query: 'cabilleau' }).length, 1);
+    assert.strictEqual(C.filterFish({ query: 'turbot' })[0].fr, 'Barbue');
+    assert.strictEqual(C.filterFish({ query: '' }).length, 80);
 });

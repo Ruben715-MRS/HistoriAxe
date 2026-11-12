@@ -67,5 +67,15 @@
         });
     }
 
-    return { normalize: normalize, stripNiqqud: stripNiqqud, filterAnimals: filterAnimals, filterBirds: filterBirds, checkLocust: checkLocust, filterMixtures: filterMixtures };
+    // `f` : { query } ; la liste des poissons du Consistoire, filtrée par nom, alias, exception ou mention.
+    function filterFish(f) {
+        f = f || {};
+        var q = active(f.query) ? normalize(f.query) : '';
+        return Data.CONSISTOIRE_POISSONS.filter(function (p) {
+            if (q && normalize(p.fr + ' ' + (p.alias || '') + ' ' + (p.excl || '') + ' ' + (p.note || '')).indexOf(q) === -1) return false;
+            return true;
+        });
+    }
+
+    return { normalize: normalize, stripNiqqud: stripNiqqud, filterAnimals: filterAnimals, filterBirds: filterBirds, checkLocust: checkLocust, filterMixtures: filterMixtures, filterFish: filterFish };
 }));
