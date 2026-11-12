@@ -756,6 +756,13 @@
     }
   },
   "player_profile": {
+    "pseudo_edit": "Change",
+    "pseudo_edit_aria": "Change my nickname",
+    "pseudo_label": "My nickname",
+    "pseudo_cancel": "Cancel",
+    "pseudo_saved": "Nickname saved.",
+    "pseudo_empty": "The nickname can't be empty.",
+    "pseudo_error": "Couldn't save, please try again.",
     "loading": "Loading…",
     "tags_title": "My qualifiers",
     "tags_hint": "Pick up to 5 qualifiers that describe you. They appear on your profile.",
@@ -1810,6 +1817,18 @@
     "next": "Next question",
     "finish": "Finish the lesson",
     "end_lives": "No lives left — finish"
+  },
+  "recap": {
+    "open": "📖 Review what we covered",
+    "kicker": "Level {n} · {world}",
+    "kicker_boss": "World review · {world}",
+    "thread": "The big picture",
+    "keys": "Key points",
+    "review": "To review",
+    "review_hint": "These landmarks gave you trouble during the level: read them again at your own pace.",
+    "timeline": "The level's landmarks",
+    "essential_aria": "Essential landmark",
+    "empty": "This lesson has no content yet."
   },
   "classroom": {
     "title": "Classroom mode",

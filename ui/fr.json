@@ -792,6 +792,13 @@
     }
   },
   "player_profile": {
+    "pseudo_edit": "Modifier",
+    "pseudo_edit_aria": "Modifier mon pseudo",
+    "pseudo_label": "Mon pseudo",
+    "pseudo_cancel": "Annuler",
+    "pseudo_saved": "Pseudo enregistré.",
+    "pseudo_empty": "Le pseudo ne peut pas être vide.",
+    "pseudo_error": "Modification impossible, réessaie.",
     "loading": "Chargement…",
     "tags_title": "Mes qualificatifs",
     "tags_hint": "Choisis jusqu'à 5 qualificatifs qui te décrivent. Ils s'affichent sur ta fiche.",
@@ -1852,6 +1859,18 @@
     "next": "Question suivante",
     "finish": "Terminer la leçon",
     "end_lives": "Plus de vies — terminer"
+  },
+  "recap": {
+    "open": "📖 Revoir ce qu'on a vu",
+    "kicker": "Niveau {n} · {world}",
+    "kicker_boss": "Bilan du monde · {world}",
+    "thread": "Le fil conducteur",
+    "keys": "À retenir",
+    "review": "À revoir",
+    "review_hint": "Ces repères t'ont posé problème pendant le niveau : relis-les tranquillement.",
+    "timeline": "Les repères du niveau",
+    "essential_aria": "Repère incontournable",
+    "empty": "Cette leçon n'a pas encore de contenu."
   },
   "classroom": {
     "title": "Mode Classe",

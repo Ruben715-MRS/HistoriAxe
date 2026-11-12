@@ -463,6 +463,11 @@ function pathOpenSheet(levelId) {
         }
     });
 
+    // La leçon de fin de niveau se relit depuis la fiche, une fois le niveau réussi.
+    const recapBtn = document.getElementById('path-sheet-recap');
+    recapBtn.classList.toggle('hidden', !(stars > 0 && typeof openLevelRecap === 'function'));
+    recapBtn.onclick = () => openLevelRecap(level.id, 'screen-path', []);
+
     const sheet = document.getElementById('path-sheet');
     sheet.classList.remove('hidden');
     (unlocked ? play : document.getElementById('path-sheet-close')).focus();
