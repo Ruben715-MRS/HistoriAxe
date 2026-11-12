@@ -199,11 +199,11 @@ qu'en partagé — les deux défis ne tournent jamais en même temps, mais des
   de la carte des mondes ; **deux** sur l'écran des modes (« Jouer », puis les
   groupes de modes) ; **une** à la fin de la première partie. Chaque pas a un
   identifiant dans `STEPS` ; le tutoriel est terminé quand tous sont vus. Textes
-  dans `ui/*.json` (`onboarding.*`, six langues), repli français dans le code.
+  dans `ui/*.json` (`onboarding.*`, français et anglais ; es, de, it, ja archivées dans la branche `archive/langues-es-de-it-ja`), repli français dans le code.
   Purement local, aucun réglage requis. Rejouable depuis Réglages → « Revoir le
   tutoriel ». `e2e/tutoriel.spec.js` le déroule. **Pour ajouter une fonction au
   tour** : une entrée dans `MENU_TOUR` (cible CSS) et `STEPS`, un texte de repli
-  dans `FALLBACK`, et `onboarding.<id>_title` / `_text` dans les six langues.
+  dans `FALLBACK`, et `onboarding.<id>_title` / `_text` en français et en anglais.
 - **Notifications locales** (`js/notifications.js`, plugin
   `@capacitor/local-notifications`) : rappel de série en péril, Quiz historique du jour
   disponible, récap hebdo prêt, nudge de duel, et « Ce jour-là dans l'histoire »

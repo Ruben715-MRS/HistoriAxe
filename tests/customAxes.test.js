@@ -42,7 +42,7 @@ test('customAxisChoices tolère un thème vide ou absent', () => {
 test('chaque langue de ui/ traduit les textes des axes personnalisés', () => {
     const keys = api.CUSTOM_AXIS_SUGGESTION_KEYS.map((k) => k.split('.')[1])
         .concat(['axis_label', 'axis_default', 'axis_new_option', 'axis_new_placeholder', 'axis_required']);
-    for (const lang of ['fr', 'en', 'de', 'es', 'it', 'ja']) {
+    for (const lang of ['fr', 'en']) {
         const custom = JSON.parse(fs.readFileSync(path.join(root, `ui/${lang}.json`), 'utf8')).custom;
         for (const k of keys) assert.ok(custom[k] && custom[k].trim(), `ui/${lang}.json : custom.${k} manquant`);
     }
