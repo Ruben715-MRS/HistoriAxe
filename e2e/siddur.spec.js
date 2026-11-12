@@ -220,3 +220,21 @@ test('la boussole du Kotel est à droite de « Prier maintenant » ; plus de bou
     await expect(page.locator('#screen-tool-siddur')).not.toContainText('Télécharger');
     await page.waitForFunction(() => localStorage.getItem('siddurOffline') === '1', null, { timeout: 30000 });
 });
+
+test('police du siddour : le gras garde la police du texte ; le bouton « Aא » propose les polices du Tikkoun et mémorise le choix', async ({ page }) => {
+    await ouvrir(page, '2026-11-11T10:00:00Z');
+    await lire(page, { groupe: 'chacharit', id: 'chacharit-chema' });
+    // le premier mot (gras du livre) et le reste d'un paragraphe : même famille de police, pas de gras synthétique ni de police de remplacement
+    const police = await page.locator('.sd-seg').first().evaluate((p) => {
+        const strong = p.querySelector('strong');
+        return strong ? [getComputedStyle(strong).fontFamily, getComputedStyle(p).fontFamily, getComputedStyle(strong).fontWeight] : null;
+    });
+    if (police) { expect(police[0]).toBe(police[1]); expect(police[2]).toBe('400'); }
+    await expect(page.locator('#sd-fonts')).toHaveCount(0);
+    await page.locator('#sd-font').click();
+    await expect(page.locator('.sd-font-option')).toHaveCount(6);
+    await page.locator('.sd-font-option[data-font="frank"]').click();
+    expect(await page.locator('.sd-content').evaluate((e) => e.style.getPropertyValue('--sd-font'))).toContain('HX Frank');
+    expect((await page.evaluate(() => JSON.parse(localStorage.getItem('siddurPrefs')))).font).toBe('frank');
+    await expect(page.locator('.sd-font-option[data-font="frank"]')).toHaveAttribute('aria-checked', 'true');
+});

@@ -17538,7 +17538,7 @@ body[data-view-profile="religieux"] .league-btn {
 .sd-section-box { display: flex; flex-direction: column; gap: 2px; margin-bottom: 18px; }
 .sd-sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 18px 0 6px; padding: 8px 12px; border-radius: 12px; background: var(--selected-tint); color: var(--text-dark); font-size: 15px; scroll-margin-top: 72px; }
 .sd-sec-head-he { font-size: 20px; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; }
-.sd-seg, .sd-title { margin: 0; font-family: 'HX Torah', 'Noto Serif Hebrew', 'Times New Roman', serif; font-size: var(--sd-size); line-height: 1.85; text-align: right; color: var(--text-dark); padding: 2px 0; }
+.sd-seg, .sd-title { margin: 0; font-family: var(--sd-font, 'HX Torah', 'Noto Serif Hebrew', serif); font-size: var(--sd-size); line-height: 1.85; text-align: right; color: var(--text-dark); padding: 2px 0; }
 .sd-title { font-size: calc(var(--sd-size) * 1.15); font-weight: 700; text-align: center; margin: 14px 0 6px; }
 .sd-big { font-size: 1.15em; }
 .sd-small { font-size: 0.68em; color: var(--muted-text); line-height: 1.5; }
@@ -18072,3 +18072,13 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .player-profile-pseudo-form { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 8px; align-items: center; }
 .player-profile-pseudo-form[hidden] { display: none; }
 .player-profile-pseudo-form input { flex: 1 1 140px; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-soft); background: var(--surface); color: var(--text-dark); font: inherit; }
+
+/* Siddour : les polices n'ont qu'une graisse (400). Le gras du livre (premiers mots, titres) est donc dessiné par un léger contour de la MÊME police,
+   au lieu de laisser le navigateur choisir une autre police pour le gras. */
+.sd-seg strong, .sd-title, .sd-title strong, .sd-big strong { font-family: inherit; font-weight: 400; font-synthesis: none; text-shadow: 0.35px 0 0 currentColor, -0.35px 0 0 currentColor, 0 0.2px 0 currentColor; }
+.sd-font-list { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 4px; }
+.sd-font-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 8px 14px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--text-dark); cursor: pointer; text-align: start; font: inherit; }
+.sd-font-option[aria-checked="true"] { border-color: var(--primary-blue); background: var(--selected-tint); }
+.sd-font-option[aria-checked="true"] .sd-font-name::before { content: "✓ "; }
+.sd-font-sample { font-size: 22px; line-height: 1.6; }
+.sd-font-name { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted-text); white-space: nowrap; }

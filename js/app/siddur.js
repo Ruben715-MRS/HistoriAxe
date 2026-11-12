@@ -15,7 +15,8 @@ const SD_DATA = 'data/siddur/';
 
 let sdIndex = null;
 const sdCache = {};
-let sdPrefs = { size: 2, niqqud: true, all: false, fr: false };
+let sdPrefs = { size: 2, niqqud: true, all: false, fr: false, font: 'noto-serif' };
+let sdFontsOpen = false;
 let sdView = { mode: 'home', ids: [], title: '' };
 let sdPlace = null;
 let sdCtx = null;
@@ -24,6 +25,15 @@ const SD_SIZES = [18, 20, 23, 27, 32];
 // Les groupes du parcours rapide (le texte du jour), dans l'ordre de la journée.
 const SD_PRAYERS = ['chacharit', 'minha', 'arvit'];
 
+// Les polices sont celles du Tikkoun (TORAH_READER_FONTS, js/app/torah-reader.js) : un seul registre, une seule liste.
+function sdFontById(id) {
+    return typeof TORAH_READER_FONTS !== 'undefined' ? TORAH_READER_FONTS.find(f => f.id === id) || null : null;
+}
+function sdFontStack() {
+    const f = sdFontById(sdPrefs.font);
+    return f ? f.stack : "'HX Torah', 'Noto Serif Hebrew', serif";
+}
+
 function sdLoadPrefs() {
     try {
         const p = JSON.parse(localStorage.getItem(SD_PREFS_KEY) || '{}');
@@ -31,6 +41,7 @@ function sdLoadPrefs() {
         if (typeof p.niqqud === 'boolean') sdPrefs.niqqud = p.niqqud;
         if (typeof p.all === 'boolean') sdPrefs.all = p.all;
         if (typeof p.fr === 'boolean') sdPrefs.fr = p.fr;
+        if (typeof p.font === 'string' && sdFontById(p.font)) sdPrefs.font = p.font;
     } catch (e) { /* stockage indisponible : réglages par défaut */ }
 }
 function sdSavePrefs() {
@@ -288,8 +299,31 @@ function sdControls(parent) {
     const nq = mk('sd-niqqud', 'ניקוד', t('tools.sd_niqqud'), () => { sdPrefs.niqqud = !sdPrefs.niqqud; sdSavePrefs(); sdRerender(); }, sdPrefs.niqqud);
     nq.lang = 'he';
     mk('sd-fr', 'FR', t('tools.sd_fr_aria'), () => { sdPrefs.fr = !sdPrefs.fr; sdSavePrefs(); sdRerender(); }, sdPrefs.fr);
+    const fb = mk('sd-font', 'Aא', t('tools.sd_font_aria'), () => { sdFontsOpen = !sdFontsOpen; sdRerender(); }, sdFontsOpen);
+    fb.lang = 'he';
     mk('sd-all', t('tools.sd_show_all'), t('tools.sd_show_all_aria'), () => { sdPrefs.all = !sdPrefs.all; sdSavePrefs(); sdRerender(); }, sdPrefs.all);
     parent.appendChild(bar);
+    if (sdFontsOpen) {
+        const list = sdEl('div', 'sd-font-list');
+        list.id = 'sd-fonts';
+        list.setAttribute('role', 'radiogroup');
+        list.setAttribute('aria-label', t('tools.sd_font_aria'));
+        TORAH_READER_FONTS.forEach(font => {
+            const b = sdEl('button', 'sd-font-option');
+            b.type = 'button';
+            b.dataset.font = font.id;
+            b.setAttribute('role', 'radio');
+            b.setAttribute('aria-checked', font.id === sdPrefs.font ? 'true' : 'false');
+            b.style.fontFamily = font.stack;
+            const sample = sdEl('span', 'sd-font-sample', 'שְׁמַע יִשְׂרָאֵל');
+            sample.lang = 'he'; sample.dir = 'rtl';
+            b.appendChild(sample);
+            b.appendChild(sdEl('small', 'sd-font-name', font.label));
+            b.onclick = () => { sdPrefs.font = font.id; sdSavePrefs(); sdRerender(); };
+            list.appendChild(b);
+        });
+        parent.appendChild(list);
+    }
 }
 
 // Redessine la lecture sans perdre la place.
@@ -323,6 +357,7 @@ function sdRenderReader(body) {
     }
     const content = sdEl('div', 'sd-content');
     content.style.setProperty('--sd-size', SD_SIZES[sdPrefs.size] + 'px');
+    content.style.setProperty('--sd-font', sdFontStack());
     wrap.appendChild(content);
     body.appendChild(wrap);
     content.appendChild(sdEl('p', 'tool-small', t('tools.sd_loading')));

@@ -2987,6 +2987,7 @@
     "sd_source": "Texte : Siddur Edot HaMizrach, édition « {edition} » (domaine public), via Sefaria. Les titres français sont de l'application.",
     "sd_disclaimer": "Pour la halakha de la prière, suis l'usage de ta communauté ou demande à ton rabbin. Les variantes du jour sont calculées d'après le calendrier : en cas de doute, le texte imprimé fait foi (bouton « Tout afficher »). Contenu à faire relire par une personne compétente.",
     "sd_controls": "Réglages de lecture",
+    "sd_font_aria": "Choisir la police de l'hébreu",
     "sd_fr_aria": "Afficher ou masquer la traduction française",
     "sd_fr_note": "Traduction française facultative, en cours : seuls les passages traduits (sous le texte hébreu) l'affichent. Elle est à relire par une personne compétente et ne remplace pas le texte hébreu.",
     "sd_fr_missing": "Pas encore de traduction française pour cette section.",
