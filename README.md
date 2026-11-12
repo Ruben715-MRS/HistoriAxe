@@ -935,8 +935,11 @@ plus ratées** de la classe — ce que l'enseignant va reprendre en cours.
   carte) : mêmes règles que la frise, mais **sans élimination** — trois vies feraient sortir
   des élèves en pleine séance. C'est aussi ce qui donne, carte par carte, qui a juste.
 - **Le paquet** est fixé par l'enseignant (ids dans l'ordre de jeu, le premier est l'ancre) ;
-  le serveur vérifie qu'ils existent. Un élève dont le pack ne les connaît pas est invité à
-  mettre l'app à jour plutôt que de jouer un autre paquet.
+  le serveur vérifie qu'ils existent, et **joint les fiches complètes** à la réponse de `join`
+  (`cards`). Le contenu change presque chaque jour : un élève dont l'app embarque un pack plus
+  ancien (app de l'App Store, onglet ouvert depuis des jours) joue avec la fiche du serveur
+  quand la carte lui manque ou que sa date a été corrigée depuis (`classCard`). Le message
+  « application pas à jour » ne reste que pour une carte que personne ne fournit.
 - **Pas de compte, pas de donnée durable.** L'enseignant est reconnu à l'identifiant de son
   appareil ; les élèves ne sont que des prénoms libres (nettoyés, 20 caractères, affichés comme du
   texte et jamais comme du HTML), jamais renvoyés avec un identifiant ; une séance ne vit que

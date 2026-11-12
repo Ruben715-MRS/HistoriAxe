@@ -70,4 +70,23 @@ function loadLangEvents(lang) {
     return events;
 }
 
-module.exports = { SUPPORTED_LANGS, loadLangEvents, flattenCategories };
+// Les fiches COMPLÈTES (titre, texte, lien…) par id, pour le Mode Classe : le serveur les joint au paquet, afin
+// qu'un élève dont l'app embarque un contenu plus ancien que celui de l'enseignant puisse quand même jouer.
+const cardsCache = new Map();
+function loadLangCards(lang) {
+    if (cardsCache.has(lang)) return cardsCache.get(lang);
+    const wanted = new Set(loadLangEvents(lang).map((e) => e.id));
+    const cards = new Map();
+    (function walk(node) {
+        if (!node) return;
+        (node.subcategories || []).forEach(walk);
+        (node.themes || []).forEach((thm) => ((thm && thm.events) || []).forEach((evt) => {
+            const id = evt && evt.id != null ? String(evt.id) : null;
+            if (id && wanted.has(id) && !cards.has(id)) cards.set(id, Object.assign({}, evt, { id }));
+        }));
+    })({ subcategories: DATASETS[lang].categories });
+    cardsCache.set(lang, cards);
+    return cards;
+}
+
+module.exports = { SUPPORTED_LANGS, loadLangEvents, loadLangCards, flattenCategories };

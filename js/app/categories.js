@@ -113,6 +113,10 @@ if (typeof document !== 'undefined') {
         if (document.hidden) return;
         refreshHomeToday();
         refreshHomeChallenges();
+        // Un défi a pu être joué sur un autre appareil du compte pendant ce temps.
+        if (typeof syncProgress === 'function') {
+            syncProgress().then(changed => { if (changed) refreshHomeChallenges(); }).catch(() => {});
+        }
     });
 }
 
