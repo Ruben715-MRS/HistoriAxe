@@ -2422,6 +2422,15 @@ test('pur et impur : signes, tableau filtré, oiseaux, sauterelles, mélanges', 
     await page.locator('#food-f-mix').selectOption('viande');
     await expect(page.locator('#food-m-rows .kor-card')).toHaveCount(1);
     await expect(page.locator('#food-m-rows')).toContainText('trois');
+    // Aujourd'hui : une seule entrée dans la rangée principale ; elle ouvre trois liens sur une ligne (Quadrupèdes | Poissons | Oiseaux).
+    await expect(page.locator('#tool-food-today')).toBeHidden();
+    await page.locator('#tool-food-tab-today').click();
+    await expect(page.locator('#tool-food-today .final-link')).toHaveText(['Quadrupèdes', 'Poissons', 'Oiseaux']);
+    await page.locator('#tool-food-tab-poissons').click();
+    await expect(page.locator('#tool-food-tab-poissons')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-food-tab-today')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('#tool-food-tab-signes').click();
+    await expect(page.locator('#tool-food-today')).toBeHidden();
     await page.locator('#screen-tool-foodlaws .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
 });

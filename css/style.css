@@ -10019,6 +10019,24 @@ input:not([type="range"]), label, select, summary, textarea {
 
 .final-link:hover { color: var(--text-dark); text-decoration: underline; }
 
+/* « Aujourd'hui » (Pur et impur) : la sous-rangée reprend la barre de fin de niveau — trois liens, séparés par des barres. */
+.food-today-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin: 0 0 4px;
+}
+
+.food-today-row.hidden { display: none; }
+
+.food-today-row .final-link[aria-pressed="true"] {
+    color: var(--text-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 .final-link:not(.hidden) ~ .final-link:not(.hidden)::before {
     content: '';
     position: absolute;
