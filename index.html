@@ -571,9 +571,13 @@
                     <h3 data-i18n="modes.selection.title">Sélection</h3>
                     <p data-i18n="modes.selection.desc">Choisissez les événements à conserver dans la partie.</p>
                 </div>
-                <div role="button" tabindex="0" class="mode-card" style="background-color: #34495e;" onclick="openAddEventModal()">
+                <div role="button" tabindex="0" class="mode-card" id="mode-card-add-event" style="background-color: #34495e;" onclick="openAddEventModal()">
                     <h3 data-i18n="modes.add_event.title">Ajouter un événement</h3>
                     <p data-i18n="modes.add_event.desc">Créez vos événements pour ce thème.</p>
+                </div>
+                <div role="button" tabindex="0" class="mode-card hidden" id="mode-card-edit-theme" style="background-color: #34495e;" onclick="openCustomWorkshop()">
+                    <h3 data-i18n="custom.edit_theme_tile_title">Modifier ce thème</h3>
+                    <p data-i18n="custom.edit_theme_tile_desc">Ajoutez ou modifiez vos événements et vos axes.</p>
                 </div>
                 <div role="button" tabindex="0" class="mode-card multi-card" onclick="showMultiplayerSetup()">
                     <h3 data-i18n="modes.multi.title">Multijoueurs</h3>
@@ -3456,6 +3460,45 @@
     </div>
 
     <!-- ÉCRAN : SÉLECTION -->
+    <!-- ÉCRAN : ATELIER D'UN THÈME PERSONNALISÉ (événements + axes ; voir js/app/custom-workshop.js) -->
+    <div id="screen-custom-theme" class="list-screen hidden">
+        <button class="back-btn" onclick="showScreen('screen-themes', 'back')" aria-label="Retour"
+            data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title workshop-title">
+            <span id="workshop-title"></span>
+            <button type="button" class="workshop-rename" id="workshop-rename-btn" onclick="renameWorkshopTheme()"
+                aria-label="Renommer le thème" data-i18n-attr="aria-label:custom.rename_theme_title">✎</button>
+        </h2>
+        <p class="modes-header-subtitle" id="workshop-subtitle"></p>
+
+        <div class="workshop-tabs" role="tablist">
+            <button type="button" role="tab" id="workshop-tab-events" class="workshop-tab" onclick="setWorkshopTab('events')"></button>
+            <button type="button" role="tab" id="workshop-tab-axes" class="workshop-tab" onclick="setWorkshopTab('axes')"></button>
+        </div>
+
+        <div id="workshop-panel-events" role="tabpanel" aria-labelledby="workshop-tab-events">
+            <button type="button" class="btn workshop-add" onclick="openEventEditor(null)"
+                data-i18n="custom.add_event_btn">＋ Ajouter un événement</button>
+            <div id="workshop-events-list" class="workshop-list"></div>
+        </div>
+
+        <div id="workshop-panel-axes" role="tabpanel" aria-labelledby="workshop-tab-axes" class="hidden">
+            <p class="workshop-hint" data-i18n="custom.axes_intro">Les axes regroupent vos événements (Famille, Études…). Ils sont facultatifs : ils permettent de jouer sur une partie du thème seulement.</p>
+            <div id="workshop-axes-list" class="workshop-list"></div>
+            <form class="workshop-axis-add" onsubmit="addWorkshopAxis(event)">
+                <input type="text" id="workshop-axis-input" class="form-input" maxlength="60"
+                    placeholder="Nom du nouvel axe…" data-i18n-attr="placeholder:custom.axes_new_placeholder,aria-label:custom.axes_new_placeholder">
+                <button type="submit" class="btn" data-i18n-attr="aria-label:custom.axes_add_aria" aria-label="Ajouter l'axe">＋</button>
+            </form>
+        </div>
+
+        <button type="button" class="workshop-delete-theme" id="workshop-delete-theme" onclick="deleteWorkshopTheme()"></button>
+
+        <div class="axes-action-bar" id="workshop-action-bar">
+            <button class="btn" id="workshop-play-btn" onclick="playWorkshopTheme()"></button>
+        </div>
+    </div>
+
     <div id="screen-selection" class="list-screen hidden">
         <button class="back-btn" onclick="showScreen('screen-modes')" aria-label="Retour"
             data-i18n-attr="aria-label:nav.back">‹</button>
@@ -4201,21 +4244,17 @@
         <div class="modal-content" style="max-width:420px;">
             <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
                 data-i18n-attr="aria-label:nav.close" onclick="closeAddThemeModal()">×</span>
-            <h2 style="font-size:20px; margin-bottom:20px; color:var(--text-dark);"
+            <h2 id="custom-theme-modal-title" style="font-size:20px; margin-bottom:20px; color:var(--text-dark);"
                 data-i18n="custom.create_theme_title">Créer un thème personnalisé</h2>
 
             <div class="form-group">
-                <label class="form-label" data-i18n="custom.theme_name_label">Nom du thème *</label>
+                <label class="form-label" for="custom-theme-name" data-i18n="custom.theme_name_label">Nom du thème *</label>
                 <input type="text" id="custom-theme-name" class="form-input" placeholder="Ex: Histoire de l'Aviation"
-                    required data-i18n-attr="placeholder:custom.theme_name_placeholder">
-            </div>
-            <div class="form-group">
-                <label class="form-label" data-i18n="custom.theme_diff_label">Difficulté / Niveau (facultatif)</label>
-                <input type="text" id="custom-theme-diff" class="form-input" placeholder="Ex: Tous niveaux, Expert..."
-                    data-i18n-attr="placeholder:custom.theme_diff_placeholder">
+                    required maxlength="80" data-i18n-attr="placeholder:custom.theme_name_placeholder"
+                    onkeydown="if(event.key==='Enter')saveCustomTheme()">
             </div>
 
-            <button class="btn" style="width:100%; margin-top:10px;" onclick="saveCustomTheme()"
+            <button class="btn" id="custom-theme-save-btn" style="width:100%; margin-top:10px;" onclick="saveCustomTheme()"
                 data-i18n="custom.create_theme_btn">Créer le thème</button>
         </div>
     </div>
@@ -4225,40 +4264,47 @@
         <div class="modal-content" style="max-width:400px;">
             <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
                 data-i18n-attr="aria-label:nav.close" onclick="closeAddEventModal()">×</span>
-            <h2 style="font-size:20px; margin-bottom:20px; color:var(--text-dark);"
+            <h2 id="custom-event-modal-title" style="font-size:20px; margin-bottom:20px; color:var(--text-dark);"
                 data-i18n="custom.create_event_title">Ajouter un événement</h2>
 
             <div class="form-group">
-                <label class="form-label" data-i18n="custom.event_year_label">Année *</label>
+                <label class="form-label" for="custom-event-year" data-i18n="custom.event_year_label">Année *</label>
                 <div class="form-row">
                     <input type="number" id="custom-event-year" class="form-input" placeholder="Ex: 1789"
                         style="flex:1;" required data-i18n-attr="placeholder:custom.event_year_placeholder">
-                    <select id="custom-event-era" class="form-input" style="width:110px;">
+                    <select id="custom-event-era" class="form-input" style="width:110px;"
+                        data-i18n-attr="aria-label:custom.era_aria" aria-label="Ère">
                         <option value="1" data-i18n="game.era_ad">apr. J.-C.</option>
                         <option value="-1" data-i18n="game.era_bc">av. J.-C.</option>
                     </select>
                 </div>
             </div>
             <div class="form-group">
-                <label class="form-label" data-i18n="custom.event_title_label">Titre de l'événement *</label>
+                <label class="form-label" for="custom-event-title" data-i18n="custom.event_title_label">Titre de l'événement *</label>
                 <input type="text" id="custom-event-title" class="form-input" placeholder="Ex: Prise de la Bastille"
                     required data-i18n-attr="placeholder:custom.event_title_placeholder">
             </div>
             <div class="form-group">
-                <label class="form-label" for="custom-event-axe" data-i18n="custom.axis_label">Axe thématique</label>
-                <select id="custom-event-axe" class="form-input" onchange="onCustomAxisChange()"></select>
+                <span class="form-label" data-i18n="custom.axis_label_optional">Axe thématique (facultatif)</span>
+                <div class="axis-chips" id="custom-event-axes" role="group" data-i18n-attr="aria-label:custom.axis_label" aria-label="Axe thématique"></div>
                 <input type="text" id="custom-event-axe-new" class="form-input hidden" maxlength="60"
                     style="margin-top:8px;" placeholder="Ex: Vie quotidienne"
                     data-i18n-attr="placeholder:custom.axis_new_placeholder,aria-label:custom.axis_new_placeholder">
             </div>
             <div class="form-group">
-                <label class="form-label" data-i18n="custom.event_desc_label">Description (facultatif)</label>
-                <textarea id="custom-event-desc" class="form-input" rows="3" placeholder="Quelques détails..."
+                <label class="form-label" for="custom-event-desc" data-i18n="custom.event_desc_label">Description (facultatif)</label>
+                <textarea id="custom-event-desc" class="form-input" rows="4" placeholder="Quelques détails..."
                     data-i18n-attr="placeholder:custom.event_desc_placeholder"></textarea>
             </div>
 
-            <button class="btn" style="width:100%; margin-top:10px;" onclick="saveCustomEvent()"
-                data-i18n="custom.create_event_btn">Créer l'événement</button>
+            <div class="custom-event-actions">
+                <button type="button" class="btn btn-secondary hidden" id="custom-event-delete-btn" onclick="deleteEditedEvent()"
+                    data-i18n-attr="aria-label:custom.delete_event,title:custom.delete_event" aria-label="Supprimer l'événement" title="Supprimer l'événement">🗑️</button>
+                <button type="button" class="btn btn-secondary" id="custom-event-save-more-btn" onclick="saveCustomEvent(true)"
+                    data-i18n="custom.save_and_add">Enregistrer et en ajouter un autre</button>
+                <button type="button" class="btn" id="custom-event-save-btn" onclick="saveCustomEvent(false)"
+                    data-i18n="custom.create_event_btn">Créer l'événement</button>
+            </div>
         </div>
     </div>
 
@@ -4964,6 +5010,7 @@
     <script src="js/app/settings.js"></script>
     <script src="js/app/dates.js"></script>
     <script src="js/app/custom-content.js"></script>
+    <script src="js/app/custom-workshop.js"></script>
     <script src="js/app/selection-revision.js"></script>
     <script src="js/app/state.js"></script>
     <script src="js/app/navigation.js"></script>

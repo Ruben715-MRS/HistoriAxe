@@ -17903,3 +17903,70 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
         color: #fff;
     }
 }
+
+/* === ATELIER D'UN THÈME PERSONNALISÉ (js/app/custom-workshop.js) === */
+.data-card-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.data-card-meta { font-size: 12px; font-weight: 500; opacity: 0.88; }
+.data-card-play {
+    flex-shrink: 0; background: rgba(255, 255, 255, 0.22); color: #fff; font-weight: 700; font-size: 13px;
+    border-radius: 999px; padding: 9px 14px; white-space: nowrap; cursor: pointer;
+}
+.data-card-play:hover { background: rgba(255, 255, 255, 0.34); }
+.data-card-play.is-disabled { opacity: 0.45; cursor: not-allowed; }
+
+.workshop-title { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.workshop-rename {
+    background: var(--card-bg); color: var(--text-dark); border: 1px solid var(--border-soft);
+    border-radius: 50%; width: 32px; height: 32px; font-size: 15px; cursor: pointer; flex-shrink: 0;
+}
+.workshop-tabs {
+    display: flex; gap: 4px; background: var(--card-bg); border: 1px solid var(--border-soft);
+    border-radius: 999px; padding: 3px; margin: 0 auto 14px; max-width: 520px; width: 100%;
+}
+.workshop-tab {
+    flex: 1; white-space: nowrap; border: none; background: none; color: var(--muted-text); font: inherit; font-weight: 600;
+    font-size: 14px; padding: 9px 0; border-radius: 999px; cursor: pointer;
+}
+.workshop-tab.active { background: var(--primary-blue); color: #fff; }
+#screen-custom-theme { padding-bottom: 110px; }
+#screen-custom-theme > div[role="tabpanel"] { max-width: 640px; margin: 0 auto; width: 100%; }
+.workshop-add { width: 100%; margin-bottom: 10px; background: var(--progress-green); }
+.workshop-hint, .workshop-empty { font-size: 13px; color: var(--muted-text); line-height: 1.45; margin: 0 0 12px; }
+.workshop-empty { text-align: center; padding: 24px 10px; font-style: italic; }
+.workshop-list { display: flex; flex-direction: column; }
+.workshop-event {
+    display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; background: none; border: none;
+    border-bottom: 1px solid var(--border-soft); padding: 11px 4px; color: var(--text-dark); font: inherit; cursor: pointer;
+}
+.workshop-event:hover { background: var(--surface-2); }
+.workshop-event-year { width: 74px; flex-shrink: 0; font-family: var(--font-year); font-weight: 700; font-size: 14px; }
+.workshop-event-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.workshop-event-title { font-size: 14.5px; font-weight: 600; line-height: 1.25; }
+.workshop-event-body small { color: var(--muted-text); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.axis-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.axis-chip {
+    --chip-color: var(--muted-text);
+    font: inherit; font-size: 12.5px; font-weight: 700; color: var(--chip-color); background: none;
+    border: 1.5px solid var(--chip-color); border-radius: 999px; padding: 5px 11px; cursor: pointer; white-space: nowrap;
+}
+.axis-chip.active { background: var(--chip-color); color: #fff; }
+.axis-chip.static { cursor: inherit; font-size: 11px; padding: 3px 8px; flex-shrink: 0; max-width: 40%; overflow: hidden; text-overflow: ellipsis; }
+.workshop-axis {
+    display: flex; align-items: center; gap: 12px; background: var(--card-bg); border: 1px solid var(--border-soft);
+    border-radius: 14px; padding: 12px 14px; margin-bottom: 8px;
+}
+.workshop-axis.none { background: none; border-style: dashed; }
+.workshop-axis-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; background: var(--muted-text); }
+.workshop-axis-name { flex: 1; font-weight: 600; font-size: 14.5px; color: var(--text-dark); display: flex; flex-direction: column; }
+.workshop-axis-name small { font-weight: 500; font-size: 12px; color: var(--muted-text); }
+.workshop-icon-btn { background: none; border: none; font-size: 17px; padding: 6px 8px; cursor: pointer; color: var(--text-dark); border-radius: 8px; }
+.workshop-icon-btn:hover { background: var(--surface-2); }
+.workshop-axis-add { display: flex; gap: 8px; margin-top: 10px; }
+.workshop-axis-add .form-input { flex: 1; }
+.workshop-delete-theme {
+    display: block; margin: 28px auto 0; background: none; border: none; color: var(--danger-red-text);
+    font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline;
+}
+.custom-event-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.custom-event-actions .btn { flex: 1 1 auto; }
+.custom-event-actions #custom-event-delete-btn { flex: 0 0 auto; }
