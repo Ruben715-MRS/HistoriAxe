@@ -31,6 +31,22 @@
       "image": "assets/portraits/pan_hispam_atahualpa.jpg",
       "imageLegende": "Atahualpa, portrait du XIXe siècle",
       "publie": "2026-11-12"
+    },
+    {
+      "id": "crise-cuba",
+      "fichier": "assets/recits/crise-cuba.json",
+      "titre": "La crise des missiles de Cuba",
+      "sousTitre": "Treize jours au bord de la guerre nucléaire (octobre 1962)",
+      "resume": "En octobre 1962, un avion espion américain photographie à Cuba des missiles nucléaires soviétiques braqués sur les États-Unis. Pendant treize jours, Kennedy et Khrouchtchev jouent la plus dangereuse partie de la guerre froide, sous l’œil d’un Fidel Castro prêt au pire. Récit d’une crise dont on n’a mesuré la vraie gravité que trente ans plus tard.",
+      "periode": "Époque contemporaine",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_us_kennedy.jpg",
+      "imageLegende": "John F. Kennedy en 1963",
+      "publie": "2026-11-12"
     }
   ]
 }

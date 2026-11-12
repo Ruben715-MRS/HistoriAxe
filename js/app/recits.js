@@ -154,7 +154,7 @@ function renderRecitsList() {
             return;
         }
         const states = recitsAllStates();
-        list.slice().sort((a, b) => String(b.publie).localeCompare(String(a.publie))).forEach(entry => {
+        RecitsCore.byNewest(list).forEach(entry => {
             box.appendChild(recitCard(entry, states[entry.id] || {}));
         });
     });

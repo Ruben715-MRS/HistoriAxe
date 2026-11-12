@@ -1,0 +1,652 @@
+{
+  "id": "crise-cuba",
+  "titre": "La crise des missiles de Cuba",
+  "sousTitre": "Treize jours au bord de la guerre nucléaire (octobre 1962)",
+  "auteur": "Rédaction HistoriAxe",
+  "niveau": "moyen",
+  "themes": [
+    "thm_cu",
+    "thm_urss",
+    "thm_usa"
+  ],
+  "evenements": [
+    "us115",
+    "trt46",
+    "kr30",
+    "cu12",
+    "cu13",
+    "cu14",
+    "esp1",
+    "cu15",
+    "ae168",
+    "cu16",
+    "us124",
+    "us126",
+    "trt49",
+    "us141",
+    "cu18"
+  ],
+  "chapitres": [
+    {
+      "titre": "Introduction",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Washington, le mardi 16 octobre 1962, un peu avant neuf heures du matin. Dans ses appartements de la Maison-Blanche, le président John F. Kennedy lit les journaux en robe de chambre. On frappe. C’est McGeorge Bundy, son conseiller pour la sécurité nationale. Il porte une mauvaise nouvelle, si grave qu’il a attendu le matin pour la lui annoncer, afin que le président ait au moins dormi une nuit de plus."
+        },
+        {
+          "type": "p",
+          "texte": "« Monsieur le Président, nous avons maintenant la preuve photographique que les Russes ont des missiles offensifs à Cuba. »"
+        },
+        {
+          "type": "p",
+          "texte": "Deux jours plus tôt, un avion espion américain a survolé l’ouest de l’île. Sur ses photographies, des spécialistes ont reconnu des camions, des tentes, des remorques allongées : les installations de lancement de missiles nucléaires soviétiques capables d’atteindre Washington en quelques minutes. À cent cinquante kilomètres à peine des côtes de la Floride."
+        },
+        {
+          "type": "p",
+          "texte": "Pendant les treize jours qui suivent, le monde va vivre la crise la plus dangereuse de son histoire. Des navires soviétiques font route vers une ligne de bateaux de guerre américains. Des bombardiers chargés de bombes atomiques tournent dans le ciel, prêts à partir vers Moscou. Sous la mer, des sous-marins soviétiques transportent des torpilles nucléaires dont les Américains ignorent tout. À plusieurs reprises, un geste mal compris, une initiative locale ou un simple accident aurait pu tout faire basculer."
+        },
+        {
+          "type": "p",
+          "texte": "Comment en est-on arrivé là ? Pourquoi le dirigeant soviétique Nikita Khrouchtchev a-t-il pris un risque aussi énorme ? Et comment, finalement, les deux hommes les plus puissants du monde ont-ils réussi à reculer avant le gouffre ?"
+        },
+        {
+          "type": "p",
+          "texte": "Pour le comprendre, il faut d’abord regarder cette petite île des Caraïbes que les Américains considéraient depuis plus d’un demi-siècle comme leur arrière-cour."
+        }
+      ]
+    },
+    {
+      "titre": "I – L’île à 150 kilomètres",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Une indépendance sous surveillance"
+        },
+        {
+          "type": "p",
+          "texte": "Cuba a été pendant près de quatre siècles une colonie espagnole, la plus riche des Caraïbes, grâce au sucre et au tabac. En 1898, alors que les Cubains se battent depuis des années pour leur indépendance, les États-Unis entrent en guerre contre l’Espagne et l’emportent en quelques mois. Cuba devient indépendante en 1902, mais sous conditions."
+        },
+        {
+          "type": "p",
+          "texte": "L’étincelle de cette guerre éclate dans le port de La Havane : en février 1898, le cuirassé américain *Maine*, venu protéger les intérêts américains, explose et coule, tuant plus de deux cent cinquante marins. La presse américaine accuse aussitôt l’Espagne, sans preuve. On pense aujourd’hui qu’il s’agissait plus probablement d’un accident à bord. « Souvenez-vous du *Maine* ! » devient le cri de ralliement d’une guerre qui fait des États-Unis une puissance mondiale."
+        },
+        {
+          "type": "p",
+          "texte": "Un texte imposé par Washington, l’[[amendement Platt|fiche:platt]], autorise les États-Unis à intervenir dans l’île quand ils le jugent nécessaire. Il leur accorde aussi la baie de [[Guantánamo|fiche:guantanamo]], où ils installent une base navale qui existe toujours. Pendant des décennies, les capitaux américains contrôlent les plantations de canne à sucre, les banques, les chemins de fer, l’électricité. La Havane devient le terrain de jeu des touristes américains, avec ses casinos, ses hôtels de luxe et ses cabarets, en partie tenus par la mafia."
+        },
+        {
+          "type": "p",
+          "texte": "En 1952, un ancien sergent devenu général, Fulgencio Batista, [[s’empare du pouvoir par un coup d’État|evt:cu12]]. Son régime est corrompu et brutal, mais il est un allié fidèle de Washington. Pour une partie de la jeunesse cubaine, il incarne tout ce qu’il faut abattre."
+        },
+        {
+          "type": "h",
+          "texte": "Les barbudos"
+        },
+        {
+          "type": "p",
+          "texte": "Parmi ces jeunes gens en colère, un avocat de vingt-six ans, fils d’un riche planteur : [[Fidel Castro|evt:pan_hispam_castro]]. Le 26 juillet 1953, il [[lance l’attaque de la caserne de la Moncada|evt:cu13]], à Santiago de Cuba, avec une centaine de compagnons. C’est un échec sanglant. Castro est capturé, jugé, condamné. Il termine sa plaidoirie par une phrase restée célèbre : « Condamnez-moi, peu importe. L’Histoire m’absoudra. »"
+        },
+        {
+          "type": "p",
+          "texte": "Amnistié en 1955, il part pour le Mexique, où il rencontre un jeune médecin argentin, Ernesto Guevara, que tout le monde appellera bientôt le Che. En décembre 1956, quatre-vingt-deux hommes entassés sur un petit yacht, le *Granma*, [[débarquent sur la côte est de Cuba|evt:cu14]]. L’armée de Batista les attend. Une poignée seulement survit et se réfugie dans les montagnes de la Sierra Maestra."
+        },
+        {
+          "type": "p",
+          "texte": "Contre toute attente, la guérilla grandit. Les paysans la ravitaillent, la jeunesse des villes la rejoint, l’armée de Batista se décompose. Le 1er janvier 1959, le dictateur s’enfuit. Une semaine plus tard, Castro [[entre en triomphe à La Havane|evt:cu15]], entouré de ses guérilleros barbus, les *barbudos*. Il a trente-deux ans."
+        },
+        {
+          "type": "figure",
+          "src": "assets/portraits/pan_hispam_castro.jpg",
+          "legende": "Fidel Castro lors de sa visite à Washington, en avril 1959. Les relations avec les États-Unis sont alors encore cordiales.",
+          "credit": "Collection U.S. News & World Report, domaine public (Wikimedia Commons)"
+        },
+        {
+          "type": "h",
+          "texte": "La rupture"
+        },
+        {
+          "type": "p",
+          "texte": "Au début, beaucoup d’Américains voient Castro d’un œil plutôt favorable. En avril 1959, il est reçu à Washington et donne des conférences dans les universités. Mais la révolution se radicalise vite. Les partisans de Batista sont jugés et fusillés par centaines. Une réforme agraire exproprie les grandes propriétés, dont celles des compagnies américaines. La presse est muselée, les élections promises sont repoussées."
+        },
+        {
+          "type": "p",
+          "texte": "Chaque mesure appelle une riposte. En 1960, Cuba signe un accord commercial avec l’Union soviétique, qui s’engage à acheter son sucre. Les États-Unis réduisent leurs achats de sucre cubain ; Castro nationalise toutes les entreprises américaines ; Washington décrète un embargo sur ses exportations vers l’île. En janvier 1961, les deux pays rompent leurs relations diplomatiques. En février 1962, l’embargo deviendra presque total. La veille de signer le décret, raconte son porte-parole, Kennedy lui avait demandé de lui trouver d’urgence mille deux cents cigares cubains."
+        },
+        {
+          "type": "h",
+          "texte": "Le fiasco de la baie des Cochons"
+        },
+        {
+          "type": "p",
+          "texte": "Dès 1960, le président Eisenhower a chargé la CIA de préparer le renversement de Castro. Le plan est simple : des exilés cubains, entraînés en secret au Guatemala, débarqueront sur l’île, et la population se soulèvera pour les rejoindre. Quand John F. Kennedy entre à la Maison-Blanche, en janvier 1961, il hérite du projet. Il a quarante-trois ans. Il est le plus jeune président élu de l’histoire américaine, et il ne veut pas paraître faible face au communisme."
+        },
+        {
+          "type": "p",
+          "texte": "Le 17 avril 1961, environ 1 400 exilés [[débarquent dans la baie des Cochons|evt:cu16]], sur la côte sud de Cuba. Tout tourne mal. Le débarquement n’est pas une surprise, la population ne bouge pas, l’armée cubaine contre-attaque avec vigueur. Kennedy refuse d’engager l’aviation américaine, pour ne pas révéler le rôle des États-Unis, que tout le monde connaît pourtant. En trois jours, l’affaire est terminée. Plus de mille exilés sont faits prisonniers."
+        },
+        {
+          "type": "p",
+          "texte": "Pour Kennedy, c’est une humiliation publique. Pour Castro, un triomphe : la veille du débarquement, il a proclamé pour la première fois le caractère « socialiste » de sa révolution. Il est désormais persuadé que les Américains reviendront, et cette fois avec leur propre armée."
+        },
+        {
+          "type": "p",
+          "texte": "Il n’a pas tout à fait tort. À la fin de 1961, Washington lance en secret l’[[opération Mongoose|fiche:mongoose]] : sabotages, infiltrations d’agents, projets d’assassinat de Castro, dont certains sont rocambolesques. Les militaires américains préparent aussi des plans d’invasion, et organisent dans les Caraïbes des manœuvres de débarquement qui ne passent pas inaperçues à La Havane. À Moscou non plus."
+        }
+      ]
+    },
+    {
+      "titre": "II – Le pari de Khrouchtchev",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Le paysan du Kremlin"
+        },
+        {
+          "type": "p",
+          "texte": "À Moscou règne un homme qui ne ressemble à aucun autre dirigeant soviétique. [[Nikita Khrouchtchev|evt:pan_ru_khrouchtchev]] est né en 1894 dans une famille de paysans pauvres, près de la frontière ukrainienne. Il a été berger, puis ouvrier métallurgiste, avant de gravir un à un les échelons du Parti communiste. Il a survécu aux purges de Staline en le servant fidèlement. À la mort du dictateur, en 1953, il a éliminé ses rivaux et pris le pouvoir."
+        },
+        {
+          "type": "p",
+          "texte": "En 1956, il a stupéfié le monde communiste en dénonçant les crimes de Staline dans un discours secret. Quelques mois plus tard, il a fait écraser par les chars la révolte de la Hongrie. Khrouchtchev est ainsi : chaleureux et brutal, rusé et impulsif, capable de plaisanter avec un ambassadeur occidental puis de le menacer d’anéantir son pays. Il aime le risque, et il est convaincu que l’histoire donnera la victoire au communisme."
+        },
+        {
+          "type": "figure",
+          "src": "assets/portraits/pan_ru_khrouchtchev.jpg",
+          "legende": "Nikita Khrouchtchev en 1959.",
+          "credit": "Archives néerlandaises, domaine public (Wikimedia Commons)"
+        },
+        {
+          "type": "h",
+          "texte": "Vienne et Berlin"
+        },
+        {
+          "type": "p",
+          "texte": "En juin 1961, deux mois après la baie des Cochons, Khrouchtchev rencontre Kennedy à Vienne. Il le juge jeune, inexpérimenté, indécis. Pendant deux jours, il le malmène, l’interrompt, le menace à propos de Berlin, la ville divisée au cœur de l’Allemagne de l’Est. Kennedy sort de la rencontre ébranlé. « C’est la pire chose de ma vie. Il m’a sauvagement malmené », confie-t-il à un journaliste."
+        },
+        {
+          "type": "p",
+          "texte": "En août 1961, les Soviétiques et les Allemands de l’Est élèvent le mur de Berlin. Kennedy proteste, mais ne fait rien pour l’empêcher. À Moscou, on en conclut que le jeune président reculera devant le fait accompli."
+        },
+        {
+          "type": "h",
+          "texte": "Le retard soviétique"
+        },
+        {
+          "type": "p",
+          "texte": "Khrouchtchev a pourtant un problème grave, que le monde ignore. Depuis le lancement de [[Spoutnik|evt:esp1]], en 1957, il se vante de produire des missiles « comme des saucisses ». Les Américains ont cru à un « fossé des missiles » en faveur de l’URSS. C’est l’inverse qui est vrai. En octobre 1961, un responsable du Pentagone l’annonce publiquement : les États-Unis savent, grâce à leurs avions espions et à leurs premiers satellites, que l’Union soviétique est loin derrière."
+        },
+        {
+          "type": "encadre",
+          "titre": "Un rapport de force très inégal",
+          "texte": "En 1962, les États-Unis possèdent environ 25 000 armes nucléaires, l’Union soviétique sans doute moins de 3 500. Surtout, les Américains disposent de près de deux cents missiles intercontinentaux capables de frapper l’URSS depuis leur territoire, et de sous-marins lance-missiles. Les Soviétiques n’ont qu’une vingtaine ou une quarantaine de missiles intercontinentaux, peu fiables, et des bombardiers à long rayon d’action en nombre limité.\n\nEn revanche, l’URSS possède des centaines de missiles de moyenne portée, capables de frapper l’Europe, mais pas l’Amérique. Les installer à Cuba, c’était transformer d’un coup ces armes régionales en menace directe contre les États-Unis."
+        },
+        {
+          "type": "p",
+          "texte": "Pire encore, les Américains ont installé en Italie et en Turquie des missiles nucléaires de moyenne portée, les [[Jupiter|fiche:jupiter]], braqués sur l’Union soviétique. Ceux de Turquie sont à quelques minutes de vol de Moscou. Khrouchtchev, qui passe ses vacances sur la mer Noire, aime montrer l’horizon à ses visiteurs en leur tendant des jumelles : « Que voyez-vous ? Moi, je vois des missiles américains en Turquie, braqués sur ma datcha. »"
+        },
+        {
+          "type": "h",
+          "texte": "Un hérisson dans le pantalon"
+        },
+        {
+          "type": "p",
+          "texte": "En mai 1962, au cours d’une visite en Bulgarie, au bord de la mer Noire, Khrouchtchev a une idée. Pourquoi ne pas installer à Cuba, en secret, des missiles nucléaires soviétiques ? D’un seul coup, il protégerait Castro d’une invasion américaine, il rattraperait une partie du retard nucléaire de l’URSS, et il ferait goûter aux Américains ce que ressentent les Soviétiques face aux missiles de Turquie. Selon un de ses proches, il résume l’idée d’une formule imagée : il s’agit de « mettre un hérisson dans le pantalon de l’Oncle Sam »."
+        },
+        {
+          "type": "p",
+          "texte": "Plusieurs de ses conseillers sont sceptiques. Comment cacher aux Américains une opération pareille, sous le nez de leurs avions espions ? Khrouchtchev balaie les objections. Les missiles seront installés en secret, et il ne révélera leur présence qu’une fois qu’ils seront opérationnels, après les élections américaines de novembre. Placé devant le fait accompli, Kennedy n’osera pas réagir, comme à Berlin."
+        },
+        {
+          "type": "p",
+          "texte": "Le maréchal Birioukov, chef des forces de missiles, revient d’une mission d’inspection à Cuba avec une conclusion rassurante : les missiles pourront être dissimulés sous les palmiers. C’est une erreur grave. Les palmiers ne cachent pas grand-chose, et les bases de missiles soviétiques ont une forme caractéristique que les spécialistes américains connaissent par cœur, pour les avoir photographiées en URSS."
+        },
+        {
+          "type": "p",
+          "texte": "Fin mai, une délégation soviétique s’envole pour La Havane. Castro accepte, après une brève hésitation. Il ne croit pas que les missiles soient nécessaires à la défense de Cuba, mais il y voit un geste de solidarité envers le camp socialiste, et une garantie contre une nouvelle invasion. Il aurait préféré que l’accord soit rendu public. Khrouchtchev s’y refuse."
+        },
+        {
+          "type": "h",
+          "texte": "L’opération Anadyr"
+        },
+        {
+          "type": "p",
+          "texte": "L’opération reçoit un nom trompeur : [[Anadyr|fiche:anadyr]], celui d’un fleuve de l’extrême nord-est de la Sibérie. Pour mieux égarer les espions, on distribue aux soldats des skis et des manteaux en peau de mouton. Beaucoup ne découvrent leur destination qu’en pleine mer, en ouvrant une enveloppe scellée."
+        },
+        {
+          "type": "p",
+          "texte": "À partir de juillet 1962, plus de quatre-vingts navires font la navette entre les ports soviétiques et Cuba. Plus de 40 000 soldats voyagent entassés dans les cales, dans une chaleur étouffante, interdits de monter sur le pont pendant la journée. Les cargos transportent des avions de chasse, des batteries de missiles antiaériens, des bombardiers, des vedettes lance-missiles, et l’essentiel : des missiles R-12, d’une portée d’environ 2 000 kilomètres, et des rampes pour des R-14, deux fois plus puissants."
+        },
+        {
+          "type": "p",
+          "texte": "Ce que personne, à Washington, ne soupçonne alors, c’est que les Soviétiques acheminent aussi à Cuba des armes nucléaires tactiques : des ogives pour des missiles de courte portée et pour des missiles de croisière, destinées à repousser un débarquement sur les plages. Au total, environ cent soixante charges nucléaires arrivent sur l’île. Les Américains ne l’apprendront que trente ans plus tard."
+        },
+        {
+          "type": "p",
+          "texte": "En septembre, la presse américaine commence à parler d’activités soviétiques suspectes à Cuba. Kennedy avertit publiquement Moscou : les États-Unis ne toléreront pas d’armes offensives dans l’île. Les Soviétiques jurent qu’ils n’envoient que des armes défensives. L’ambassadeur soviétique à Washington, Anatoli Dobrynine, le répète en toute bonne foi : son propre gouvernement ne l’a pas mis dans la confidence."
+        },
+        {
+          "type": "p",
+          "texte": "Pendant plusieurs semaines, le mauvais temps et la prudence empêchent les avions espions américains de survoler l’ouest de l’île. Le 14 octobre, enfin, le ciel se dégage."
+        },
+        {
+          "type": "p",
+          "texte": "Car à Washington, quelqu’un se méfie. Le directeur de la CIA, John McCone, est persuadé que les Soviétiques n’installeraient pas à Cuba des batteries de missiles antiaériens aussi sophistiquées s’ils n’avaient rien de précieux à protéger. Depuis son voyage de noces en France, où il est parti à la fin de l’été, il bombarde ses services de télégrammes pour réclamer de nouveaux survols. Personne ne l’écoute vraiment. Après qu’un U-2 piloté par un Taïwanais a été abattu au-dessus de la Chine, début septembre, la Maison-Blanche préfère limiter les vols au-dessus des zones dangereuses de l’île."
+        }
+      ]
+    },
+    {
+      "titre": "III – Treize jours : la découverte",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Les photos du dimanche"
+        },
+        {
+          "type": "p",
+          "texte": "Le dimanche 14 octobre 1962, à l’aube, un [[U-2|fiche:u2]] piloté par le commandant Richard Heyser survole l’ouest de Cuba à plus de 20 000 mètres d’altitude. Le vol dure quelques minutes. Ses caméras prennent plus de neuf cents photographies."
+        },
+        {
+          "type": "p",
+          "texte": "Le lendemain, à Washington, les spécialistes du centre d’interprétation photographique de la CIA les examinent à la loupe. Près de San Cristóbal, ils reconnaissent la disposition caractéristique d’une base de missiles soviétiques, identique à celles qu’ils ont étudiées en URSS : des remorques de missiles, des engins d’érection, des tentes, des véhicules de carburant. Il s’agit de missiles de moyenne portée. Le soir même, l’information remonte jusqu’à McGeorge Bundy. Le matin du 16, il la porte au président."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/crise-cuba/ile.svg",
+          "legende": "Cuba en octobre 1962 : les sites de missiles soviétiques repérés par les avions espions américains et les principaux lieux de la crise.",
+          "credit": "Carte HistoriAxe"
+        },
+        {
+          "type": "h",
+          "texte": "Le comité de crise"
+        },
+        {
+          "type": "p",
+          "texte": "Kennedy réunit aussitôt une quinzaine de responsables : le vice-président Lyndon Johnson, le secrétaire d’État Dean Rusk, le secrétaire à la Défense Robert McNamara, le chef d’état-major Maxwell Taylor, le directeur de la CIA John McCone, et surtout son frère cadet, [[Robert Kennedy|fiche:rfk]], ministre de la Justice et son plus proche confident. Ce groupe prendra le nom d’[[ExComm|fiche:excomm]], le comité exécutif. Il va se réunir presque sans interruption pendant deux semaines."
+        },
+        {
+          "type": "p",
+          "texte": "Ce que ses membres ignorent, à l’exception de Robert Kennedy, c’est que le président a fait installer un système d’enregistrement secret. Des dizaines d’heures de leurs discussions ont ainsi été conservées. Elles permettent aujourd’hui de suivre presque minute par minute la manière dont la crise a été gérée, avec ses hésitations, ses erreurs et ses changements d’avis."
+        },
+        {
+          "type": "p",
+          "texte": "Kennedy pose d’emblée deux règles. D’abord, le secret absolu : il faut décider avant que les Soviétiques sachent que leurs missiles ont été découverts. Le président maintient donc son emploi du temps, ses déplacements et ses discours de campagne électorale, comme si de rien n’était. Ensuite, les missiles doivent partir. Reste à savoir comment."
+        },
+        {
+          "type": "h",
+          "texte": "Bombarder, envahir ou bloquer ?"
+        },
+        {
+          "type": "p",
+          "texte": "Les militaires sont presque unanimes : il faut frapper. Une attaque aérienne massive détruirait les bases de missiles, les avions et les défenses antiaériennes, et elle serait suivie d’une invasion de l’île. Le général Curtis LeMay, chef de l’armée de l’air, ancien commandant des bombardements sur le Japon, compare toute autre solution à la capitulation de Munich face à Hitler, en 1938."
+        },
+        {
+          "type": "p",
+          "texte": "Kennedy hésite. Personne ne peut lui garantir que tous les missiles seront détruits. Une attaque surprise tuerait des centaines de soldats soviétiques. Khrouchtchev ne pourrait pas rester sans réagir : il frapperait peut-être ailleurs, à Berlin ou en Turquie, et l’engrenage mènerait à la guerre nucléaire. Le président vient de lire un livre sur les débuts de la Première Guerre mondiale, *Les Canons d’août*. Il en a retenu que les dirigeants de 1914 s’étaient laissé entraîner dans une guerre que personne ne voulait, faute d’avoir compris l’adversaire."
+        },
+        {
+          "type": "p",
+          "texte": "Robert Kennedy apporte au débat un argument moral. Une attaque surprise contre un petit pays, sans avertissement, ce serait, dit-il, « un Pearl Harbor à l’envers ». Les États-Unis, qui célèbrent chaque année la mémoire de l’attaque japonaise de 1941, ne peuvent pas se comporter comme le Japon d’alors. L’argument touche le président."
+        },
+        {
+          "type": "p",
+          "texte": "Peu à peu, une autre option prend forme, défendue notamment par McNamara : un blocus naval. La marine américaine encerclerait Cuba et empêcherait l’arrivée de nouvelles armes. Ce serait une démonstration de force, mais qui laisserait du temps à Khrouchtchev pour reculer. Le problème est qu’en droit international, un blocus est un acte de guerre. On l’appellera donc « [[quarantaine|fiche:quarantaine]] »."
+        },
+        {
+          "type": "p",
+          "texte": "Pendant ce temps, les avions espions multiplient les survols. Ils découvrent d’autres sites, à Sagua la Grande, puis à Guanajay et Remedios, où l’on construit des installations pour des missiles encore plus puissants. Le travail avance jour et nuit. Les premiers missiles seront peut-être opérationnels en quelques jours."
+        },
+        {
+          "type": "h",
+          "texte": "Le mensonge du ministre"
+        },
+        {
+          "type": "p",
+          "texte": "Le jeudi 18 octobre, Kennedy reçoit à la Maison-Blanche le ministre soviétique des Affaires étrangères, Andreï Gromyko. La rencontre, prévue de longue date, dure plus de deux heures. Dans le tiroir du bureau présidentiel se trouvent les photographies des bases de missiles. Kennedy ne les sort pas. Il rappelle simplement qu’il ne tolérera pas d’armes offensives à Cuba. Gromyko, impassible, assure que l’aide soviétique est purement défensive. Les deux hommes savent-ils que l’autre ment ou se tait ? Gromyko, en tout cas, rapporte à Moscou que la situation est « tout à fait satisfaisante »."
+        },
+        {
+          "type": "p",
+          "texte": "Le samedi 20 octobre, Kennedy interrompt sa tournée électorale à Chicago, sous prétexte d’un rhume. Le lendemain, il tranche : ce sera la quarantaine. Il faut maintenant l’annoncer au monde."
+        },
+        {
+          "type": "h",
+          "texte": "Le discours"
+        },
+        {
+          "type": "p",
+          "texte": "Le lundi 22 octobre, à sept heures du soir, Kennedy apparaît sur toutes les chaînes de télévision américaines. Le visage grave, il révèle la présence des missiles soviétiques à Cuba, accuse Moscou de mensonge délibéré et annonce la quarantaine. Tout navire transportant des armes offensives vers Cuba sera arrêté et refoulé. Il ajoute une menace explicite : tout missile lancé depuis Cuba contre un pays du continent américain sera considéré comme une attaque de l’Union soviétique contre les États-Unis, et entraînera une riposte totale contre l’URSS."
+        },
+        {
+          "type": "p",
+          "texte": "Ce soir-là, des dizaines de millions d’Américains se demandent s’ils verront la fin de la semaine. Dans les supermarchés, on fait des provisions de conserves et d’eau. Les forces armées américaines passent au niveau d’alerte [[DEFCON 3|fiche:defcon]]. En Floride, les troupes, les avions et les navires se rassemblent pour une éventuelle invasion de Cuba."
+        },
+        {
+          "type": "p",
+          "texte": "Les alliés des États-Unis ont été prévenus quelques heures avant le discours. À Paris, l’ancien secrétaire d’État Dean Acheson, envoyé en émissaire, propose au général de Gaulle de lui montrer les photographies des missiles. De Gaulle refuse d’un geste : la parole du président des États-Unis lui suffit. Le lendemain, l’Organisation des États américains approuve la quarantaine à l’unanimité, ce qui lui donne une base juridique."
+        },
+        {
+          "type": "p",
+          "texte": "À Moscou, où il est déjà plus de deux heures du matin, Khrouchtchev a réuni la direction du parti. Il s’attendait au pire, peut-être à un débarquement. Il découvre un blocus. C’est d’abord un soulagement : Kennedy n’attaque pas, il lui laisse le temps de répondre. Mais Khrouchtchev sait que la partie ne fait que commencer."
+        }
+      ]
+    },
+    {
+      "titre": "IV – Treize jours : la ligne",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Face à face en mer"
+        },
+        {
+          "type": "p",
+          "texte": "La quarantaine entre en vigueur le mercredi 24 octobre, à dix heures du matin. Une ligne de navires de guerre américains barre la route des Caraïbes, à plusieurs centaines de kilomètres des côtes cubaines. Kennedy a demandé qu’on la rapproche de l’île, pour laisser aux Soviétiques plus de temps pour réfléchir. Une vingtaine de navires soviétiques font route vers Cuba. Certains sont escortés par des sous-marins."
+        },
+        {
+          "type": "p",
+          "texte": "La quarantaine provoque aussi des tensions à l’intérieur même du camp américain. Robert McNamara veut contrôler chaque détail : quel navire sera arrêté, comment, par qui. Il se rend en pleine nuit au centre de commandement de la marine et presse de questions l’amiral George Anderson, qui finit par lui répondre sèchement que la marine sait faire respecter un blocus depuis l’époque de la guerre d’Indépendance. McNamara s’agace : il ne s’agit pas d’un blocus, mais d’un message adressé à Khrouchtchev, et chaque geste compte."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/crise-cuba/portee.svg",
+          "legende": "La menace vue de Washington : la portée des missiles soviétiques depuis l’ouest de Cuba, et la ligne de quarantaine tendue par la marine américaine.",
+          "credit": "Carte HistoriAxe"
+        },
+        {
+          "type": "p",
+          "texte": "Le même jour, pour la première et la seule fois de son histoire, le commandement aérien stratégique américain passe au niveau d’alerte DEFCON 2, le dernier avant la guerre. Des bombardiers B-52 chargés de bombes nucléaires se relaient en vol, jour et nuit, prêts à se diriger vers leurs cibles en Union soviétique. Le général qui les commande envoie l’ordre d’alerte en clair, et non en code : il veut que les Soviétiques l’entendent."
+        },
+        {
+          "type": "p",
+          "texte": "Dans la salle de réunion de la Maison-Blanche, l’attente est insoutenable. Deux navires soviétiques approchent de la ligne. Un sous-marin les accompagne. Robert Kennedy observe son frère : il a la main devant la bouche, le poing serré, les yeux presque gris de tension. Puis un message arrive : les navires soviétiques se sont arrêtés en pleine mer. Certains font demi-tour. Le secrétaire d’État Dean Rusk glisse à l’oreille d’un collègue : « Nous étions les yeux dans les yeux, et je crois que l’autre a cligné. »"
+        },
+        {
+          "type": "p",
+          "texte": "Khrouchtchev a en effet ordonné aux navires qui transportaient les armes les plus sensibles de rentrer. Mais il n’a pas cédé pour autant. Les missiles déjà débarqués restent à Cuba, et sur l’île les Soviétiques accélèrent le travail sur les bases de lancement."
+        },
+        {
+          "type": "h",
+          "texte": "Jusqu’à ce que l’enfer gèle"
+        },
+        {
+          "type": "p",
+          "texte": "La bataille se déplace aussi sur le terrain de l’opinion. Le 25 octobre, au Conseil de sécurité des Nations unies, à New York, l’ambassadeur américain Adlai Stevenson interpelle son homologue soviétique, Valerian Zorine. L’URSS a-t-elle, oui ou non, installé des missiles à Cuba ? Zorine refuse de répondre : il n’est pas dans un tribunal américain."
+        },
+        {
+          "type": "citation",
+          "texte": "Je suis prêt à attendre ma réponse jusqu’à ce que l’enfer gèle, si c’est votre décision.",
+          "source": "Adlai Stevenson à Valerian Zorine, au Conseil de sécurité de l’ONU, le 25 octobre 1962."
+        },
+        {
+          "type": "p",
+          "texte": "Puis Stevenson fait installer des chevalets et montre au monde entier, en direct à la télévision, les agrandissements des photographies prises par les U-2. Les sites de lancement apparaissent, avec leurs missiles et leurs véhicules. Le mensonge soviétique est exposé."
+        },
+        {
+          "type": "p",
+          "texte": "Le même jour, la marine américaine laisse passer un pétrolier soviétique, le *Bucarest*, après s’être assurée par radio qu’il ne transporte que du carburant. Le lendemain, elle arraisonne pour la première fois un cargo, le *Marucla*, battant pavillon libanais mais affrété par les Soviétiques. Les marins américains montent à bord, inspectent la cargaison, ne trouvent que des pièces de camions et du papier, et laissent repartir le navire. Kennedy a choisi ce bateau avec soin : il fallait montrer que la quarantaine était sérieuse, sans humilier les Soviétiques."
+        },
+        {
+          "type": "h",
+          "texte": "La tentation de l’attaque"
+        },
+        {
+          "type": "p",
+          "texte": "Mais le temps presse. Les photographies montrent que les travaux continuent à Cuba. Bientôt, tous les missiles seront prêts à tirer. Les militaires américains réclament de plus en plus fort une frappe aérienne. Les préparatifs d’invasion sont presque achevés : plus de 100 000 hommes sont prêts à débarquer, et les hôpitaux de Floride se préparent à recevoir des milliers de blessés."
+        },
+        {
+          "type": "p",
+          "texte": "Depuis le 23 octobre, aux U-2 qui volent très haut se sont ajoutés des avions de reconnaissance de la marine, qui rasent les cimes des palmiers à près de mille kilomètres à l’heure. Leurs photographies, d’une netteté saisissante, montrent les missiles, les camions, les tentes et même les soldats soviétiques qui lèvent la tête au passage des appareils. Chaque jour, elles confirment que les bases de lancement approchent de leur achèvement."
+        },
+        {
+          "type": "p",
+          "texte": "Kennedy a fixé une limite : si les Soviétiques ne commencent pas à démonter leurs missiles dans les jours qui viennent, il faudra agir. Le même vendredi 26 octobre, Fidel Castro, persuadé que l’attaque américaine est imminente, ordonne à sa défense antiaérienne de tirer sur les avions américains qui survolent l’île à basse altitude."
+        },
+        {
+          "type": "h",
+          "texte": "Le nœud de la guerre"
+        },
+        {
+          "type": "p",
+          "texte": "Dans la soirée du 26 octobre, un long message de Khrouchtchev arrive à la Maison-Blanche. Il a mis des heures à être transmis, déchiffré et traduit. C’est une lettre étrange, personnelle, émouvante, très différente du ton habituel de la diplomatie soviétique. Le dirigeant soviétique y parle de la guerre, qu’il a connue, et des millions de morts qu’elle a coûtés à son pays. Il propose un marché : l’URSS retirera ses armes de Cuba si les États-Unis s’engagent à ne pas envahir l’île."
+        },
+        {
+          "type": "citation",
+          "texte": "Nous et vous ne devrions pas tirer maintenant sur les extrémités de la corde dans laquelle vous avez fait le nœud de la guerre, car plus nous tirerons tous les deux, plus ce nœud se resserrera.",
+          "source": "Nikita Khrouchtchev, lettre à John F. Kennedy, 26 octobre 1962."
+        },
+        {
+          "type": "p",
+          "texte": "Le même jour, un diplomate soviétique en poste à Washington, en réalité un agent des services secrets, a déjeuné avec un journaliste de la télévision américaine, John Scali, et lui a suggéré une proposition semblable. Les historiens discutent encore de savoir s’il agissait sur ordre ou de sa propre initiative. À la Maison-Blanche, on y voit en tout cas le signe que Moscou cherche une porte de sortie."
+        },
+        {
+          "type": "p",
+          "texte": "Ce soir-là, pour la première fois depuis dix jours, les membres de l’ExComm se couchent avec un peu d’espoir. Ils ne savent pas que le lendemain sera la journée la plus dangereuse de la crise."
+        }
+      ]
+    },
+    {
+      "titre": "V – Le samedi noir",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "La deuxième lettre"
+        },
+        {
+          "type": "p",
+          "texte": "Le samedi 27 octobre au matin, la radio de Moscou diffuse un nouveau message de Khrouchtchev. Le ton est différent, plus froid, plus officiel. Et les conditions ont changé : l’URSS retirera ses missiles de Cuba si les États-Unis retirent les leurs de Turquie."
+        },
+        {
+          "type": "p",
+          "texte": "À Washington, c’est la consternation. Pourquoi ce durcissement ? Khrouchtchev a-t-il été renversé par les militaires ? En réalité, il a simplement jugé, au vu de renseignements selon lesquels l’invasion américaine n’était pas aussi imminente qu’il le craignait, qu’il pouvait obtenir davantage. La proposition est d’ailleurs loin d’être absurde : les missiles Jupiter de Turquie sont démodés, et Kennedy lui-même avait souhaité leur retrait. Mais accepter publiquement l’échange, sous la menace, ce serait désavouer l’allié turc et l’OTAN tout entière."
+        },
+        {
+          "type": "p",
+          "texte": "Kennedy, pourtant, est tenté. Dans la salle de réunion, il fait remarquer à ses conseillers, presque tous hostiles à l’échange, que beaucoup de gens dans le monde trouveront la proposition soviétique raisonnable. Comment expliquer qu’on bombarde Cuba, au risque d’une guerre mondiale, alors qu’on aurait pu obtenir le départ des missiles en retirant de Turquie des engins que les Américains eux-mêmes jugent inutiles ? Le président refuse de se laisser enfermer dans le choix entre l’humiliation et la guerre."
+        },
+        {
+          "type": "h",
+          "texte": "Un pilote abattu"
+        },
+        {
+          "type": "p",
+          "texte": "Vers midi, une nouvelle tombe. Un avion espion U-2 a été abattu au-dessus de l’est de Cuba, près de Banes, par un missile antiaérien soviétique. Son pilote, le commandant Rudolf Anderson, est tué. Ce sera la seule victime d’un tir ennemi pendant toute la crise."
+        },
+        {
+          "type": "p",
+          "texte": "Ce que l’on saura plus tard, c’est que ni Khrouchtchev ni Castro n’ont donné l’ordre de tirer. Deux officiers soviétiques sur place, croyant l’attaque américaine imminente et ne parvenant pas à joindre leur commandant, ont pris la décision eux-mêmes. À Moscou, Khrouchtchev découvre avec effroi que la situation est en train de lui échapper."
+        },
+        {
+          "type": "p",
+          "texte": "À Washington, les militaires réclament une riposte immédiate contre les batteries antiaériennes cubaines, comme cela avait été prévu en cas d’attaque contre un avion américain. Kennedy refuse. Il veut d’abord tenter une dernière démarche diplomatique."
+        },
+        {
+          "type": "p",
+          "texte": "Le même jour, un autre U-2, en mission de routine près du pôle Nord pour récolter des échantillons d’air radioactif, s’égare à cause d’une aurore boréale et pénètre dans l’espace aérien soviétique, au-dessus de la Sibérie orientale. Des chasseurs soviétiques décollent pour l’intercepter. Des chasseurs américains, armés de missiles à tête nucléaire, décollent de l’Alaska pour le protéger. Le U-2 finit par regagner sa base sans incident. En l’apprenant, Kennedy aurait eu ce commentaire désabusé : « Il y a toujours un abruti qui ne comprend pas le message. »"
+        },
+        {
+          "type": "h",
+          "texte": "Sous la mer"
+        },
+        {
+          "type": "p",
+          "texte": "Le danger le plus grand, pourtant, se trouve sous la surface. Quatre sous-marins soviétiques ont été envoyés vers Cuba. Chacun porte, en plus de ses armes ordinaires, une torpille à charge nucléaire, capable de détruire un groupe de navires. Les Américains l’ignorent. Ce samedi-là, des destroyers américains repèrent l’un d’eux, le *B-59*, et larguent de petites grenades sous-marines d’exercice pour l’obliger à remonter à la surface."
+        },
+        {
+          "type": "p",
+          "texte": "À bord, la situation est terrible. Le sous-marin est en plongée depuis des heures. Ses batteries s’épuisent, l’air devient irrespirable, la température dépasse quarante degrés. Les marins n’ont plus de contact avec Moscou. Pour ce qu’ils en savent, la guerre a peut-être déjà commencé."
+        },
+        {
+          "type": "encadre",
+          "titre": "Vassili Arkhipov, l’homme qui a dit non ?",
+          "texte": "Selon le témoignage d’un officier de transmission présent à bord, publié quarante ans plus tard, le commandant du *B-59*, Valentin Savitski, épuisé et furieux, aurait ordonné de préparer la torpille nucléaire. Pour la lancer, il fallait l’accord de plusieurs officiers. L’un d’eux, Vassili Arkhipov, commandant en second de la flottille de sous-marins, aurait refusé et convaincu Savitski de faire surface.\n\nCe récit a fait d’Arkhipov « l’homme qui a sauvé le monde ». Il est pourtant discuté : d’autres témoins de l’équipage le contestent ou le nuancent, et l’on ne sait pas exactement jusqu’où est allée la menace. Mais l’épisode montre une réalité inquiétante : pendant la crise, des armes nucléaires se trouvaient entre les mains d’officiers isolés, coupés de leurs dirigeants, et soumis à une pression extrême."
+        },
+        {
+          "type": "h",
+          "texte": "La nuit de Robert Kennedy"
+        },
+        {
+          "type": "p",
+          "texte": "À la Maison-Blanche, l’ExComm cherche une issue. Une idée émerge, sans doute proposée par Robert Kennedy et quelques autres : faire comme si la deuxième lettre n’existait pas, et répondre à la première, celle du 26, en acceptant son marché. Les États-Unis promettront de ne pas envahir Cuba si les missiles sont retirés."
+        },
+        {
+          "type": "p",
+          "texte": "Mais le président sait que cela ne suffira peut-être pas. Le soir du 27 octobre, il envoie son frère rencontrer en secret l’ambassadeur soviétique Dobrynine, au ministère de la Justice. Robert Kennedy lui tient un double langage. D’un côté, un ultimatum : si les missiles ne sont pas retirés, les États-Unis les détruiront eux-mêmes, très vite. De l’autre, une concession secrète : les missiles Jupiter quitteront la Turquie dans les quatre ou cinq mois, mais il ne doit y avoir aucun accord écrit, et si les Soviétiques le révèlent, la promesse sera nulle."
+        },
+        {
+          "type": "p",
+          "texte": "Ce soir-là, en quittant la Maison-Blanche, Robert McNamara se demande, racontera-t-il plus tard, s’il vivra assez pour voir un autre samedi soir. Kennedy, lui, a préparé une ultime porte de sortie, connue seulement de quelques personnes : si Khrouchtchev refuse, il fera proposer publiquement l’échange des missiles de Turquie par le secrétaire général des Nations unies, comme si l’idée venait de l’ONU."
+        },
+        {
+          "type": "p",
+          "texte": "La nuit précédente, à La Havane, Fidel Castro l’avait passée à l’ambassade soviétique. Convaincu que l’invasion aurait lieu dans les jours suivants, il y avait écrit à Khrouchtchev une lettre stupéfiante : si les Américains envahissent Cuba, l’Union soviétique ne devra pas attendre de subir une première frappe nucléaire, mais éliminer ce danger pour toujours. À Moscou, Khrouchtchev, qui la reçoit ce samedi, la comprend comme un appel à déclencher la guerre nucléaire. Elle le convainc qu’il faut en finir au plus vite."
+        },
+        {
+          "type": "h",
+          "texte": "Le dimanche matin"
+        },
+        {
+          "type": "p",
+          "texte": "Le dimanche 28 octobre, vers neuf heures du matin à Washington, la radio de Moscou interrompt ses programmes. Khrouchtchev a choisi de répondre par la radio plutôt que par la voie diplomatique, trop lente : il faut que Kennedy entende la réponse avant de lancer son attaque. L’URSS accepte de démonter et de rapporter chez elle les armes « que vous qualifiez d’offensives », en échange de la promesse américaine de ne pas envahir Cuba."
+        },
+        {
+          "type": "p",
+          "texte": "À la Maison-Blanche, c’est un immense soulagement. Kennedy interdit pourtant à ses collaborateurs tout triomphalisme : il ne faut pas humilier Khrouchtchev. Le général LeMay, lui, n’est pas de cet avis. Il qualifie le dénouement de « plus grande défaite de notre histoire » et réclame qu’on attaque Cuba malgré tout dès le lendemain."
+        },
+        {
+          "type": "p",
+          "texte": "Le monde a échappé à la guerre nucléaire. Il n’en saura la vraie gravité que trente ans plus tard."
+        }
+      ]
+    },
+    {
+      "titre": "Épilogue – Après le gouffre",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Le grand oublié"
+        },
+        {
+          "type": "p",
+          "texte": "Fidel Castro apprend l’accord par la radio, comme tout le monde. Personne ne l’a consulté. Il est fou de rage. Il refuse que des inspecteurs de l’ONU vérifient le démontage sur le sol cubain, et pose ses propres conditions, dont la restitution de la base de Guantánamo. Pour l’apaiser, Khrouchtchev envoie à La Havane son plus fin diplomate, Anastase Mikoyan. Pendant ce séjour, Mikoyan apprend la mort de sa femme ; il reste malgré tout, pour ne pas laisser la négociation échouer."
+        },
+        {
+          "type": "p",
+          "texte": "Les missiles de moyenne portée quittent Cuba début novembre, à bord de cargos dont les bâches sont soulevées pour permettre aux avions américains de les photographier. Les bombardiers soviétiques, que Washington considérait aussi comme offensifs, suivent quelques semaines plus tard. Le 20 novembre, Kennedy lève la quarantaine. Les armes nucléaires tactiques, dont les Américains ignorent toujours l’existence, sont rapatriées en décembre. Castro aurait voulu les garder."
+        },
+        {
+          "type": "p",
+          "texte": "Kennedy tient aussi à régler une affaire en suspens. Les 1 100 exilés capturés lors du débarquement de la baie des Cochons sont toujours dans les prisons cubaines. En décembre 1962, après des mois de négociations, Castro accepte de les libérer en échange de 53 millions de dollars de médicaments et de nourriture pour bébés. Le 29 décembre, Kennedy les accueille au stade de Miami."
+        },
+        {
+          "type": "p",
+          "texte": "En avril 1963, comme promis en secret, les derniers missiles Jupiter quittent la Turquie. Le marché restera caché pendant des années. L’opinion publique mondiale retiendra seulement que Khrouchtchev a reculé."
+        },
+        {
+          "type": "p",
+          "texte": "À Pékin, les dirigeants chinois, déjà brouillés avec Moscou, ne manquent pas l’occasion de se moquer de Khrouchtchev : il a fait preuve, disent-ils, d’« aventurisme » en envoyant les missiles, puis de « capitulation » en les retirant. La crise accélère la rupture entre les deux grands pays communistes."
+        },
+        {
+          "type": "h",
+          "texte": "Le téléphone rouge"
+        },
+        {
+          "type": "p",
+          "texte": "La crise a montré que les deux grandes puissances pouvaient glisser vers la guerre par malentendu, faute de pouvoir se parler à temps. Il avait fallu des heures pour transmettre les lettres de Khrouchtchev, et il avait dû passer par la radio pour se faire entendre. En juin 1963, Américains et Soviétiques décident d’établir une liaison directe entre la Maison-Blanche et le Kremlin. Elle entre en service à la fin d’août 1963."
+        },
+        {
+          "type": "encadre",
+          "titre": "Le téléphone rouge n’était pas un téléphone",
+          "texte": "Le fameux « téléphone rouge » des films n’a jamais existé. La liaison directe de 1963 était une ligne de téléscripteurs : on y tapait des messages écrits, aussitôt traduits à l’arrivée. Les deux pays préféraient l’écrit à la voix, pour éviter les malentendus d’une conversation improvisée et laisser à chacun le temps de réfléchir à sa réponse. Elle a été modernisée depuis, mais elle n’a jamais été un téléphone posé sur le bureau du président."
+        },
+        {
+          "type": "p",
+          "texte": "En août 1963, les États-Unis, l’URSS et le Royaume-Uni signent à Moscou un traité qui interdit les essais nucléaires dans l’atmosphère, dans l’espace et sous l’eau. C’est le premier accord de limitation des armes nucléaires. Il sera suivi, en 1968, du [[traité de non-prolifération|evt:trt49]]. Pour la première fois, les deux adversaires admettent qu’ils ont un intérêt commun : ne pas se détruire."
+        },
+        {
+          "type": "p",
+          "texte": "Mais la crise a aussi une conséquence opposée. Les dirigeants soviétiques ont été humiliés, et ils en tirent une leçon : plus jamais ils ne devront se trouver en position d’infériorité. « Vous ne nous referez jamais ça », lance un diplomate soviétique à son homologue américain. Dans les années qui suivent, l’URSS se lance dans une course aux armements gigantesque, qui lui permettra, au début des années 1970, d’atteindre la parité nucléaire avec les États-Unis."
+        },
+        {
+          "type": "h",
+          "texte": "Le destin des protagonistes"
+        },
+        {
+          "type": "p",
+          "texte": "Les deux hommes qui ont fait reculer le monde ne survivent pas longtemps au pouvoir. Le 22 novembre 1963, à Dallas, John F. Kennedy est [[assassiné|evt:us126]]. Il avait quarante-six ans. Un an plus tard, en octobre 1964, Nikita Khrouchtchev est renversé par ses collègues du Parti, qui lui reprochent entre autres son « aventurisme ». Il vivra ses dernières années en retraité surveillé, à dicter ses mémoires."
+        },
+        {
+          "type": "p",
+          "texte": "Fidel Castro, lui, restera au pouvoir près d’un demi-siècle. Cuba demeurera sous embargo américain, et dépendra de l’aide soviétique jusqu’à l’effondrement de l’URSS, qui la plongera en 1991 dans une terrible [[crise économique|evt:cu18]]. La promesse américaine de ne pas envahir l’île sera respectée."
+        },
+        {
+          "type": "h",
+          "texte": "Ce qu’on a appris trente ans après"
+        },
+        {
+          "type": "p",
+          "texte": "En janvier 1992, à La Havane, d’anciens acteurs américains, soviétiques et cubains de la crise se réunissent pour en parler ensemble. Robert McNamara, l’ancien secrétaire à la Défense, a soixante-quinze ans. Il entend alors un général soviétique révéler que des armes nucléaires tactiques se trouvaient à Cuba en octobre 1962, prêtes à être utilisées contre un débarquement. Castro confirme qu’il aurait été favorable à leur emploi, même si cela devait entraîner la destruction de Cuba."
+        },
+        {
+          "type": "p",
+          "texte": "McNamara est bouleversé. Si les Américains avaient envahi l’île, comme le réclamaient les militaires, leurs troupes auraient peut-être été accueillies par des armes nucléaires, et les États-Unis auraient riposté de la même façon. Il en tirera une conclusion qu’il répétera jusqu’à la fin de sa vie : on ne s’en est pas sorti seulement grâce à la sagesse des dirigeants, mais aussi grâce à beaucoup de chance."
+        },
+        {
+          "type": "encadre",
+          "titre": "Comment sait-on tout cela ?",
+          "texte": "La crise de Cuba est l’un des épisodes les mieux documentés de l’histoire. Côté américain, les enregistrements secrets des réunions de l’ExComm, rendus publics dans les années 1990, permettent d’entendre les débats presque en direct. Robert Kennedy a laissé un récit, *Treize jours*, publié après sa mort en 1969, qui donne le beau rôle à son frère et à lui-même.\n\nCôté soviétique, les mémoires de Khrouchtchev, puis l’ouverture partielle des archives après 1991 et les témoignages des militaires présents à Cuba ont révélé ce que les Américains ignoraient, comme les armes tactiques ou le tir sur le U-2 sans ordre de Moscou. Les conférences réunissant les anciens adversaires, à la fin des années 1980 et en 1992, ont permis de confronter les souvenirs. Certains épisodes, comme celui du sous-marin *B-59*, reposent encore sur peu de témoignages."
+        },
+        {
+          "type": "p",
+          "texte": "La crise des missiles a duré treize jours. Elle reste le moment où l’humanité s’est approchée le plus près de sa propre destruction. Elle a aussi montré qu’au bord du gouffre, deux adversaires qui se haïssaient pouvaient encore choisir de se parler, et de se laisser à chacun une porte de sortie."
+        }
+      ]
+    }
+  ],
+  "fiches": {
+    "platt": {
+      "titre": "L’amendement Platt",
+      "texte": "Texte voté par le Congrès américain en 1901 et imposé à la Constitution cubaine. Il autorise les États-Unis à intervenir militairement à Cuba pour y maintenir l’ordre ou défendre l’indépendance de l’île, limite sa liberté de signer des traités, et lui impose de céder des terrains pour des bases navales. Les Américains interviennent plusieurs fois dans l’île en vertu de ce texte, abrogé en 1934, sauf pour Guantánamo."
+    },
+    "guantanamo": {
+      "titre": "Guantánamo",
+      "texte": "Base navale américaine installée en 1903 dans une baie du sud-est de Cuba, louée pour une somme symbolique en vertu d’un traité que seuls les deux pays ensemble peuvent annuler. Après la révolution, Castro refuse d’encaisser le loyer et réclame la restitution de la base, que les États-Unis conservent. Pendant la crise de 1962, les familles des militaires y sont évacuées et la garnison renforcée."
+    },
+    "mongoose": {
+      "titre": "L’opération Mongoose",
+      "texte": "Programme secret lancé par l’administration Kennedy à la fin de 1961 pour renverser Fidel Castro, sous la direction du général Edward Lansdale et avec la participation de la CIA : sabotages, infiltrations d’agents, propagande, et plusieurs projets d’assassinat de Castro. Révélée par une commission d’enquête du Sénat américain dans les années 1970, l’opération n’a jamais atteint son but."
+    },
+    "jupiter": {
+      "titre": "Les missiles Jupiter",
+      "texte": "Missiles nucléaires américains de moyenne portée, d’environ 2 400 kilomètres, déployés en Italie et en Turquie à partir de 1961. Ceux de Turquie, au nombre de quinze, pouvaient atteindre Moscou. Déjà dépassés en 1962, car lents à préparer et vulnérables, ils sont retirés en avril 1963, conformément à l’accord secret conclu pendant la crise de Cuba."
+    },
+    "anadyr": {
+      "titre": "L’opération Anadyr",
+      "texte": "Nom de code de l’envoi secret de troupes et d’armes soviétiques à Cuba, de juillet à octobre 1962. Le nom, celui d’un fleuve de Sibérie, devait faire croire à une opération dans le Grand Nord. Plus de 40 000 militaires soviétiques sont transportés à Cuba, avec des avions, des batteries antiaériennes, des missiles de moyenne portée et des armes nucléaires tactiques."
+    },
+    "u2": {
+      "titre": "Le U-2",
+      "texte": "Avion espion américain conçu dans les années 1950, capable de voler à plus de 20 000 mètres d’altitude, hors de portée des chasseurs de l’époque, avec des caméras capables de distinguer des objets de quelques dizaines de centimètres. En 1960, l’un d’eux, piloté par Francis Gary Powers, est abattu au-dessus de l’URSS, ce qui provoque une grave crise diplomatique. Des U-2 modernisés volent encore aujourd’hui."
+    },
+    "rfk": {
+      "titre": "Robert Kennedy",
+      "texte": "Frère cadet de John F. Kennedy, né en 1925, il est son directeur de campagne puis son ministre de la Justice. Pendant la crise, il est l’un des membres les plus influents de l’ExComm et le négociateur secret avec l’ambassadeur soviétique. Devenu sénateur, il est assassiné en juin 1968, alors qu’il est candidat à l’élection présidentielle."
+    },
+    "excomm": {
+      "titre": "L’ExComm",
+      "texte": "Le Comité exécutif du Conseil de sécurité nationale, réuni par Kennedy le 16 octobre 1962 pour gérer la crise. Il rassemble une quinzaine de responsables politiques, militaires et diplomates, plus quelques conseillers extérieurs. Ses débats, enregistrés en secret par le président, ont été rendus publics dans les années 1990."
+    },
+    "quarantaine": {
+      "titre": "La quarantaine",
+      "texte": "Le nom choisi par Kennedy pour le blocus naval de Cuba, car un « blocus » est un acte de guerre en droit international. La quarantaine ne visait que les armes offensives : les navires transportant du pétrole ou de la nourriture pouvaient passer. Elle est approuvée à l’unanimité par l’Organisation des États américains, ce qui lui donne une base juridique, et levée le 20 novembre 1962."
+    },
+    "defcon": {
+      "titre": "DEFCON",
+      "texte": "Abréviation de *Defense Readiness Condition*, l’échelle d’alerte des forces armées américaines, de DEFCON 5, le temps de paix ordinaire, à DEFCON 1, la guerre nucléaire imminente. Pendant la crise de Cuba, l’ensemble des forces passe en DEFCON 3, et le commandement aérien stratégique en DEFCON 2, la seule fois de l’histoire où ce niveau a été atteint."
+    }
+  },
+  "sources": [
+    "Michael Dobbs, Une minute avant minuit. Kennedy, Khrouchtchev, Castro au bord de la guerre nucléaire, Perrin, 2009.",
+    "Aleksandr Fursenko et Timothy Naftali, « One Hell of a Gamble ». Khrushchev, Castro and Kennedy, 1958-1964, Norton, 1997.",
+    "Robert Kennedy, Treize jours. La crise des missiles de Cuba (1969), rééd. Grasset.",
+    "Maurice Vaïsse (dir.), L’Europe et la crise de Cuba, Armand Colin, 1993."
+  ]
+}

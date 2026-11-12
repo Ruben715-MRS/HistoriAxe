@@ -66,6 +66,10 @@ test('featured : reprendre, sinon le dernier paru non lu, sinon relire', () => {
     assert.deepEqual(RecitsCore.featured(cat, { a: { at: 5 } }), { recit: cat[0], status: 'reprendre' });
     assert.deepEqual(RecitsCore.featured(cat, { b: { fini: 3 } }), { recit: cat[0], status: 'nouveau' });
     assert.deepEqual(RecitsCore.featured(cat, { a: { fini: 1 }, b: { fini: 2 } }), { recit: cat[1], status: 'relire' });
+    // Le même jour, le dernier ajouté au catalogue passe en premier.
+    const memeJour = [{ id: 'x', publie: '2026-01-01' }, { id: 'y', publie: '2026-02-01' }, { id: 'z', publie: '2026-02-01' }];
+    assert.deepEqual(RecitsCore.byNewest(memeJour).map((r) => r.id), ['z', 'y', 'x']);
+    assert.equal(RecitsCore.featured(memeJour, {}).recit.id, 'z');
 });
 
 // --- Les récits publiés -----------------------------------------------------------------------------------------

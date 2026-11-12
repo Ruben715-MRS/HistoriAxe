@@ -173,6 +173,14 @@
         return Math.min(1, done / total);
     }
 
+    // Le catalogue du plus récent au plus ancien : par date de publication, puis, le même jour, le dernier ajouté au
+    // catalogue en premier.
+    function byNewest(catalog) {
+        return catalog.map(function (r, i) { return { r: r, i: i }; })
+            .sort(function (a, b) { return String(b.r.publie).localeCompare(String(a.r.publie)) || b.i - a.i; })
+            .map(function (x) { return x.r; });
+    }
+
     // Le récit à mettre en avant sur l'accueil : celui qu'on a commencé le plus récemment sans le finir, sinon le plus récent
     // qu'on n'a pas lu, sinon le plus récent tout court. `catalog` : les entrées d'index.json (champ `publie`, AAAA-MM-JJ).
     function featured(catalog, states) {
@@ -181,7 +189,7 @@
         var started = catalog.filter(function (r) { var s = states[r.id]; return s && !s.fini && s.at; })
             .sort(function (a, b) { return states[b.id].at - states[a.id].at; });
         if (started.length) return { recit: started[0], status: 'reprendre' };
-        var byDate = catalog.slice().sort(function (a, b) { return String(b.publie).localeCompare(String(a.publie)); });
+        var byDate = byNewest(catalog);
         var unread = byDate.filter(function (r) { var s = states[r.id]; return !s || !s.fini; });
         if (unread.length) return { recit: unread[0], status: 'nouveau' };
         return { recit: byDate[0], status: 'relire' };
@@ -191,6 +199,6 @@
         WORDS_PER_MINUTE: WORDS_PER_MINUTE, NIVEAUX: NIVEAUX,
         parseInline: parseInline, plainText: plainText, countWords: countWords,
         wordCount: wordCount, chapterWords: chapterWords, readingMinutes: readingMinutes, readingRange: readingRange,
-        links: links, validate: validate, progress: progress, featured: featured
+        links: links, validate: validate, progress: progress, featured: featured, byNewest: byNewest
     };
 }));
