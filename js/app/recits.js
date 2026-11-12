@@ -177,9 +177,9 @@ function recitCard(entry, state) {
     body.appendChild(recitEl('span', 'recit-card-sub', entry.sousTitre));
     body.appendChild(recitEl('span', 'recit-card-resume', entry.resume));
     const meta = recitEl('span', 'recit-card-meta');
-    meta.appendChild(recitEl('span', null, t('recits.niveau_' + entry.niveau)));
-    meta.appendChild(recitEl('span', null, recitMinutesLabel(entry)));
+    // La période puis la durée. Le niveau n'est pas affiché : tous les récits s'adressent au même lecteur.
     if (entry.periode) meta.appendChild(recitEl('span', null, entry.periode));
+    meta.appendChild(recitEl('span', null, recitMinutesLabel(entry)));
     const status = recitStatusLabel(state);
     if (status) meta.appendChild(recitEl('span', 'recit-card-status' + (state.fini ? ' is-done' : ''), status));
     body.appendChild(meta);
@@ -290,7 +290,7 @@ function renderRecitChapter(scrollRatio) {
         const head = recitEl('header', 'recit-head');
         head.appendChild(recitEl('h1', 'recit-title', recit.titre));
         head.appendChild(recitEl('p', 'recit-subtitle', recit.sousTitre));
-        const meta = [t('recits.niveau_' + recit.niveau), t('recits.reading_time', { min: RecitsCore.readingMinutes(recit) }), recit.auteur];
+        const meta = [t('recits.reading_time', { min: RecitsCore.readingMinutes(recit) }), recit.auteur];
         head.appendChild(recitEl('p', 'recit-meta', meta.join(' · ')));
         article.appendChild(head);
     }
