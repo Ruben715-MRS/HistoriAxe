@@ -272,3 +272,28 @@ test('« Téhilim du jour » est un bouton : il ouvre Tanakh sur le premier psau
     await page.locator('#zm-tehilim').click();
     await expect(page.locator('#screen-tool-tanakh')).toContainText('Chapitre 1');
 });
+
+test('les réglages de Rav Ovadia Yossef (minutes proportionnelles) : aube, Chéma de Magen Avraham, étoiles ; l\'altitude ; Minha Guedola lahumra', async ({ page }) => {
+    await ouvrirZmanim(page, MARSEILLE);
+    await page.waitForTimeout(900);
+    await page.locator('#zm-date').fill('2026-11-11');
+    await page.locator('#zm-date').dispatchEvent('change');
+    const heure = (nom) => page.locator('.zm-row', { hasText: nom }).locator('.zm-time-value').first();
+    await expect(heure('Alot haShahar')).toHaveText('05:59');
+    await page.locator('#zm-options summary').click();
+    // les réglages proposés sont ceux de CalJ
+    for (const id of ['elevation', 'dawn', 'misheyakir', 'maBasis', 'guedola', 'tzeit', 'rabbenuTam', 'chatzotLayla']) await expect(page.locator('#zm-s-' + id)).toHaveCount(1);
+    await expect(page.locator('#zm-s-dawn option')).toContainText(['16,1° sous l\'horizon (Rav Posen, défaut)', '72 min. proportionnelles avant le lever (Rav Ovadia Yossef)']);
+    await page.locator('#zm-s-dawn').selectOption('prop72');
+    await expect(page.locator('#zm-options')).toHaveJSProperty('open', true);
+    await expect(heure('Alot haShahar')).toHaveText('06:27');                     // 72 minutes zmaniyot : 1,2 heure de 49 min. avant le lever
+    await page.locator('#zm-s-tzeit').selectOption('zm135');
+    await expect(heure('Tzeit haCokhavim')).toHaveText('17:30');
+    await page.locator('#zm-s-guedola').selectOption('halfHour');
+    await expect(heure('Minha Guedola')).toHaveText('12:47');
+    const memo = await page.evaluate(() => JSON.parse(localStorage.getItem('zmanimOpts')));
+    expect(memo).toMatchObject({ dawn: 'prop72', tzeit: 'zm135', guedola: 'halfHour' });
+    // retour aux défauts : plus rien de mémorisé
+    for (const [id, v] of [['dawn', 'deg161'], ['tzeit', 'deg7083'], ['guedola', 'lahumra']]) await page.locator('#zm-s-' + id).selectOption(v);
+    expect(await page.evaluate(() => localStorage.getItem('zmanimOpts'))).toBe('{}');
+});

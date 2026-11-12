@@ -52,12 +52,15 @@ function zmL(id, frKey, params) {
 
 // Les réglages proposés : [clé de ZmanimCore.DEFAULTS, valeurs].
 const ZM_SETTINGS = [
-    ['dawn', ['deg161', 'deg19', 'deg18', 'min72', 'min90']],
-    ['misheyakir', ['deg11', 'deg102']],
-    ['tzeit', ['deg7083', 'deg85', 'min30', 'min40', 'min42']],
+    ['elevation', ['yes', 'no']],
+    ['dawn', ['deg161', 'prop72', 'min72', 'min90', 'deg19', 'deg18']],
+    ['misheyakir', ['deg11', 'alot6', 'deg102']],
+    ['maBasis', ['deg161', 'prop72', 'min72', 'min90', 'deg19', 'deg18']],
+    ['guedola', ['lahumra', 'halfHour', 'fixed30']],
+    ['tzeit', ['deg7083', 'deg85', 'zm135', 'min30', 'min40', 'min42']],
     ['havdalah', ['deg85', 'deg7083', 'min42', 'min50', 'min72']],
-    ['rabbenuTam', ['deg161', 'min72']],
-    ['guedola', ['fixed30', 'halfHour']],
+    ['rabbenuTam', ['deg161', 'prop72', 'min72']],
+    ['chatzotLayla', ['chatzot12', 'night']],
     ['candles', ['auto', 15, 18, 20, 22, 30, 40]]
 ];
 

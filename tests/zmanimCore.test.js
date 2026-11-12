@@ -345,3 +345,67 @@ test('hilloulot : Adar et Adar II — une année embolismique commémore en Adar
     assert.equal(ids({ year: plainYear, month: 'Adar', day: 13 }), 'ab');
     assert.equal(ids({ year: plainYear, month: 'Nisan', day: 13 }), 'c');
 });
+
+// --- Les opinions de CalJ (Rav Posen / Rav Ovadia Yossef / Otsrot Yérouchalayim) -----------------------------------------------------
+test('opinions de Rav Ovadia Yossef : les minutes « proportionnelles » sont des minutes zmaniyot (1,2 heure zmanit = 72 min)', () => {
+    const base = Z.zmanim(MARSEILLE, 2026, 11, 11);
+    const gra = base.shaaGra * 60000;                                  // une heure zmanit, en ms
+    const ov = Z.zmanim(MARSEILLE, 2026, 11, 11, { dawn: 'prop72', rabbenuTam: 'prop72', tzeit: 'zm135', misheyakir: 'alot6', maBasis: 'prop72' });
+    assert.ok(Math.abs((base.netz - ov.alot) - 1.2 * gra) < 1000, 'aube : 72 minutes zmaniyot avant le lever');
+    assert.ok(Math.abs((ov.rabbenuTam - base.shkia) - 1.2 * gra) < 1000, 'Rabénou Tam : 72 minutes zmaniyot après le coucher');
+    assert.ok(Math.abs((ov.tzeit - base.shkia) - 13.5 / 60 * gra) < 1000, 'étoiles : 13,5 minutes zmaniyot après le coucher');
+    assert.ok(Math.abs((ov.misheyakir - ov.alot) - 6 / 60 * gra) < 1000, 'téfilin : 6 minutes zmaniyot après l\'aube');
+    // en hiver, une minute zmaniyot est plus courte qu'une minute fixe : l'aube est plus tard que 72 minutes fixes avant le lever
+    const fixed = Z.zmanim(MARSEILLE, 2026, 11, 11, { dawn: 'min72' });
+    assert.ok(ov.alot > fixed.alot);
+    // en été, c'est l'inverse
+    const juin = Z.zmanim(MARSEILLE, 2026, 6, 21, { dawn: 'prop72' }), juinFixe = Z.zmanim(MARSEILLE, 2026, 6, 21, { dawn: 'min72' });
+    assert.ok(juin.alot < juinFixe.alot);
+    // Chéma de Magen Avraham : avec l'aube de Rav Ovadia, 3 heures de 1,2 fois le jour du Gra : lever + 2,4 heures zmaniyot
+    assert.ok(Math.abs(ov.shemaMa - (base.netz + 2.4 * gra)) < 1500);
+});
+
+test('la base de Magen Avraham est indépendante de l\'aube affichée', () => {
+    const a = Z.zmanim(MARSEILLE, 2026, 11, 11, { dawn: 'prop72' });          // aube affichée de Rav Ovadia, Chéma de Magen Avraham selon Rav Posen
+    const b = Z.zmanim(MARSEILLE, 2026, 11, 11);
+    assert.equal(a.shemaMa, b.shemaMa);
+    assert.notEqual(a.alot, b.alot);
+    const c = Z.zmanim(MARSEILLE, 2026, 11, 11, { maBasis: 'prop72' });
+    assert.notEqual(c.shemaMa, b.shemaMa);
+    assert.equal(c.alot, b.alot);
+});
+
+test('Minha Guedola « lahumra » : le plus tardif de 30 minutes fixes et d\'une demi-heure zmanit', () => {
+    const winter = Z.zmanim(MARSEILLE, 2026, 11, 11);                          // demi-heure zmanit = 24,7 min : 30 min
+    assert.equal(Math.round((winter.minchaGedola - winter.chatzot) / 60000), 30);
+    const summer = Z.zmanim(MARSEILLE, 2026, 6, 21);                           // demi-heure zmanit = 38 min : 38 min
+    assert.ok(Math.round((summer.minchaGedola - summer.chatzot) / 60000) > 30);
+    assert.equal(summer.minchaGedola, Z.zmanim(MARSEILLE, 2026, 6, 21, { guedola: 'halfHour' }).minchaGedola);
+    assert.equal(Math.round((Z.zmanim(MARSEILLE, 2026, 6, 21, { guedola: 'fixed30' }).minchaGedola - summer.chatzot) / 60000), 30);
+});
+
+test('altitude : « non » donne le lever et le coucher du niveau de la mer', () => {
+    const jerusalem = { lat: 31.778, lon: 35.235, elevation: 754, tz: 'Asia/Jerusalem' };
+    const yes = Z.zmanim(jerusalem, 2026, 3, 20), no = Z.zmanim(jerusalem, 2026, 3, 20, { elevation: 'no' });
+    const sea = Z.zmanim(Object.assign({}, jerusalem, { elevation: 0 }), 2026, 3, 20);
+    assert.ok(yes.netz < no.netz && yes.shkia > no.shkia);
+    assert.equal(no.netz, sea.netz);
+    assert.equal(no.shkia, sea.shkia);
+});
+
+test('minuit de la nuit : 12 heures après midi, ou le milieu du coucher au lever du lendemain', () => {
+    const a = Z.zmanim(MARSEILLE, 2026, 11, 11), b = Z.zmanim(MARSEILLE, 2026, 11, 11, { chatzotLayla: 'night' });
+    assert.equal(a.chatzotLayla, a.chatzot + 12 * 3600000);
+    const next = Z.zmanim(MARSEILLE, 2026, 11, 12);
+    assert.ok(Math.abs(b.chatzotLayla - (b.shkia + next.netz) / 2) < 60000);
+    assert.ok(Math.abs(a.chatzotLayla - b.chatzotLayla) < 5 * 60000, 'les deux définitions diffèrent de quelques minutes');
+});
+
+test('les réglages par défaut restent ceux de CalJ à Marseille (aucune régression sur les valeurs de référence)', () => {
+    const z = Z.zmanim(MARSEILLE, 2026, 11, 11);
+    assert.equal(hhmm(Z.rounded(z, 'alot'), MARSEILLE.tz), '05:59');
+    assert.equal(hhmm(Z.rounded(z, 'minchaGedola'), MARSEILLE.tz), '12:53');
+    assert.equal(hhmm(Z.rounded(z, 'rabbenuTam'), MARSEILLE.tz), '18:46');
+    assert.equal(Z.DEFAULTS.guedola, 'lahumra');
+    assert.equal(Z.DEFAULTS.elevation, 'yes');
+});
