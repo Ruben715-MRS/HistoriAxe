@@ -1779,6 +1779,24 @@
         "auteur": "プレジデント社 撮影者不明"
       },
       "etoiles": 1
+    },
+    {
+      "slug": "yamauchi",
+      "nom": "Yamauchi Hiroshi",
+      "classement": "Yamauchi Hiroshi",
+      "titre": "Naissance de Yamauchi Hiroshi",
+      "axe": "Économie et entreprise",
+      "naissance": 1927,
+      "description": "Yamauchi Hiroshi (1927-2013) est un homme d'affaires japonais, qui dirige Nintendo de 1949 à 2002. Il oriente l'entreprise, fabricant de cartes à jouer depuis la fin du XIXe siècle, vers le jeu vidéo à partir des années 1970, avec la Famicom lancée en 1983. Première fortune du Japon selon Forbes à la fin des années 2000, il incarne la réussite de Nintendo.",
+      "wikipedia": "Hiroshi_Yamauchi",
+      "portrait": {
+        "fichier": "Hiroshi Yamauchi.jpg",
+        "legende": "Hiroshi Yamauchi, photographie (auteur inconnu)",
+        "licence": "Image non libre",
+        "auteur": "Inconnu",
+        "source": "https://en.wikipedia.org/wiki/File:Hiroshi_Yamauchi.jpg"
+      },
+      "etoiles": 1
     }
   ]
 }

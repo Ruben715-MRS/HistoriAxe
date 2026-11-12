@@ -2133,7 +2133,7 @@
     "mini_title": "Mini-games",
     "mini_desc": "Short and tied to the lesson: calendars, eras, periods.",
     "arcade_title": "Arcade games",
-    "arcade_desc": "Skill and reflexes, with a score to beat.",
+    "arcade_desc": "Skill and reflexes, with a score to beat. These games use the game's essential events only, one per fact. To play on chosen events, open a theme, tick thematic axes, then tap “Mini-games”.",
     "reflexion_title": "Brain games",
     "reflexion_desc": "No timer: take your time to think.",
     "geo_title": "Geography games",

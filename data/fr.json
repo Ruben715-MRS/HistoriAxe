@@ -3,7 +3,7 @@
   "lang": "fr",
   "name": "Français (Intégral)",
   "totalThemes": 858,
-  "totalEvents": 26080,
+  "totalEvents": 26081,
   "categories": [
     {
       "nom": "Culture générale",
@@ -59013,7 +59013,7 @@
                       "axe": "Déclin et fin de carrière",
                       "date": 1431,
                       "titre": "Condamnation comme relapse et bûcher",
-                      "description": "Après avoir repris ses habits d'homme en prison pour se protéger des agressions de ses geôliers, elle est déclarée relapse par le tribunal. Le 30 mai 1431 sur la place du Vieux-Marché de Rouen, elle est brûlée vive à l'âge de dix-neuf ans en invoquant le nom de Jésus jusqu'à son dernier souffle. Ses cendres sont jetées dans la Seine pour empêcher tout culte populaire.",
+                      "description": "Quelques jours après avoir abjuré, elle reprend ses habits d'homme en prison : ses gardiens lui auraient retiré ses vêtements de femme, elle cherchait peut-être à se protéger de leurs violences, et elle dit elle-même que ses voix lui ont reproché d'avoir abjuré par peur du feu. Elle est déclarée relapse par le tribunal. Le 30 mai 1431 sur la place du Vieux-Marché de Rouen, elle est brûlée vive à l'âge de dix-neuf ans en invoquant le nom de Jésus jusqu'à son dernier souffle. Ses cendres sont jetées dans la Seine pour empêcher tout culte populaire.",
                       "wikipedia": "https://fr.wikipedia.org/wiki/Proc%C3%A8s_de_Jeanne_d%27Arc"
                     },
                     {
@@ -59029,7 +59029,7 @@
                       "axe": "Mort et postérité",
                       "date": 1456,
                       "titre": "Procès en réhabilitation et annulation",
-                      "description": "À la demande de la mère de Jeanne et avec l'accord du pape Calixte III, un procès en nullité se tient à Paris et Rouen après une enquête rigoureuse. Le tribunal ecclésiastique casse le verdict inique de Cauchon et proclame solennellement l'innocence totale et la sainteté martyre de Jeanne. Sa mémoire est pleinement réhabilitée devant l'histoire.",
+                      "description": "À la demande de la mère de Jeanne et avec l'accord du pape Calixte III, un procès en nullité se tient à Paris et Rouen après une enquête rigoureuse. Le 7 juillet 1456, à Rouen, le tribunal ecclésiastique déclare le procès de Cauchon nul et sans valeur, entaché de fraude et d'irrégularités. Jeanne est ainsi lavée de la condamnation pour hérésie. Elle ne sera proclamée sainte que bien plus tard : béatifiée en 1909, elle est canonisée en 1920.",
                       "wikipedia": "https://fr.wikipedia.org/wiki/Proc%C3%A8s_en_nullit%C3%A9_de_la_condamnation_de_Jeanne_d%27Arc"
                     },
                     {
@@ -151214,6 +151214,23 @@
                     "auteur": "Ken Domon (1909–1990)",
                     "licence": "Domaine public",
                     "source": "https://commons.wikimedia.org/wiki/File:Yukio_Mishima,_1955_(cropped).jpg"
+                  }
+                },
+                {
+                  "id": "pan_jp_yamauchi",
+                  "axe": "Économie et entreprise",
+                  "date": 1927,
+                  "titre": "Naissance de Yamauchi Hiroshi",
+                  "description": "Yamauchi Hiroshi (1927-2013) est un homme d'affaires japonais, qui dirige Nintendo de 1949 à 2002. Il oriente l'entreprise, fabricant de cartes à jouer depuis la fin du XIXe siècle, vers le jeu vidéo à partir des années 1970, avec la Famicom lancée en 1983. Première fortune du Japon selon Forbes à la fin des années 2000, il incarne la réussite de Nintendo.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Hiroshi_Yamauchi",
+                  "classement": "Yamauchi Hiroshi",
+                  "etoiles": 1,
+                  "image": {
+                    "src": "assets/portraits/pan_jp_yamauchi.jpg",
+                    "legende": "Hiroshi Yamauchi, photographie (auteur inconnu)",
+                    "auteur": "Inconnu",
+                    "licence": "Image non libre",
+                    "source": "https://en.wikipedia.org/wiki/File:Hiroshi_Yamauchi.jpg"
                   }
                 },
                 {

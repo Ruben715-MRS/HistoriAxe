@@ -1,0 +1,633 @@
+{
+  "id": "debuts-nintendo",
+  "titre": "Les débuts de Nintendo",
+  "sousTitre": "Des cartes à jouer de Kyoto à la conquête du monde (1889-1989)",
+  "auteur": "Rédaction HistoriAxe",
+  "niveau": "moyen",
+  "themes": [
+    "thm_jv"
+  ],
+  "evenements": [
+    "jv1",
+    "jv2",
+    "jv3",
+    "jv5",
+    "jv6",
+    "jv7",
+    "jv9",
+    "jv10",
+    "jv13",
+    "jv14",
+    "jv15",
+    "jv16",
+    "jv19",
+    "jv20",
+    "jv29",
+    "jv40",
+    "jv48"
+  ],
+  "chapitres": [
+    {
+      "titre": "Introduction",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "New York, à l’automne 1985. Dans les grands magasins de jouets de la ville, une poignée d’employés d’une entreprise japonaise presque inconnue tentent de convaincre les vendeurs de prendre leur nouvelle machine. Ils se heurtent à un mur. Les jeux vidéo ? Personne n’en veut plus. Deux ans plus tôt, le marché américain s’est effondré. Les rayons sont encombrés de cartouches invendues, bradées pour quelques dollars. Les marques les plus célèbres ont fait faillite ou abandonné la partie. Pour les acheteurs des magasins, les jeux vidéo sont une mode passée, comme le hula-hoop."
+        },
+        {
+          "type": "p",
+          "texte": "Les Japonais ont pourtant tout prévu. Leur machine ne s’appelle pas « console de jeux », mais « système de divertissement ». Elle ressemble à un magnétoscope. Elle est livrée avec un petit robot en plastique, pour faire croire aux vendeurs qu’il s’agit d’un jouet d’un genre nouveau. Et ils promettent aux magasins de reprendre les invendus, sans frais."
+        },
+        {
+          "type": "p",
+          "texte": "Quelques années plus tard, cette machine se trouvera dans un foyer américain sur trois. Un petit plombier moustachu sera plus connu des enfants américains que Mickey Mouse. Et le nom de l’entreprise sera devenu, pour toute une génération, synonyme de jeu vidéo : Nintendo."
+        },
+        {
+          "type": "p",
+          "texte": "Pourtant, à l’époque, Nintendo n’est pas une jeune entreprise d’informatique. Elle a près d’un siècle. Elle a commencé en fabriquant des cartes à jouer à la main, dans une boutique de Kyoto. Elle a vendu du riz instantané, exploité des taxis, fabriqué des jouets, frôlé la faillite. Comment un fabricant de cartes est-il devenu le roi du jeu vidéo ? C’est l’histoire de quelques hommes : un patron autoritaire, un ingénieur bricoleur et un jeune dessinateur qui rêvait de faire des dessins animés."
+        }
+      ]
+    },
+    {
+      "titre": "I – Des cartes à jouer",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Les cartes à fleurs"
+        },
+        {
+          "type": "p",
+          "texte": "En 1889, à Kyoto, l’ancienne capitale impériale du Japon, un artisan nommé Fusajiro Yamauchi ouvre une petite boutique. Il y fabrique à la main des [[hanafuda|fiche:hanafuda]], des « cartes à fleurs ». Ce sont de petites cartes épaisses, décorées des fleurs et des animaux des douze mois de l’année : les pins de janvier, les cerisiers de mars, la pleine lune d’août, les érables d’octobre. On s’en sert pour jouer à divers jeux, et souvent pour parier de l’argent."
+        },
+        {
+          "type": "p",
+          "texte": "Fabriquer une hanafuda est un travail d’artisan. On colle plusieurs couches de papier pour obtenir un carton épais et rigide. On imprime les motifs par pochoir, puis on les colorie à la main. Les cartes doivent être assez solides pour être jetées sur un tapis, des milliers de fois, d’un geste sec qui claque. Fusajiro et ses ouvriers en produisent des milliers."
+        },
+        {
+          "type": "p",
+          "texte": "Pendant des siècles, les autorités japonaises ont interdit les jeux de cartes, trop liés au jeu d’argent. Les hanafuda sont nées en partie pour contourner ces interdictions : sans chiffres, avec leurs jolis dessins de fleurs, elles ressemblent moins à des cartes à jouer. À la fin du XIXe siècle, le Japon s’ouvre au monde et s’assouplit. Les hanafuda redeviennent légales. Le moment est bien choisi."
+        },
+        {
+          "type": "p",
+          "texte": "Fusajiro donne à son entreprise un nom qui a fait couler beaucoup d’encre : [[Nintendo|fiche:nom]]. On le traduit souvent par « laisser la chance au ciel ». Le nom convient bien à un marchand de cartes à jouer."
+        },
+        {
+          "type": "p",
+          "texte": "Ses cartes ont du succès, notamment auprès des tripots de la ville. Certains joueurs exigent un jeu neuf à chaque partie, pour être sûrs qu’il n’a pas été truqué : la demande ne faiblit jamais. Fusajiro embauche des ouvriers, ouvre des magasins à Osaka. En 1902, Nintendo devient la première entreprise japonaise à fabriquer des cartes à jouer occidentales, avec leurs rois, leurs dames et leurs valets."
+        },
+        {
+          "type": "p",
+          "texte": "L’époque est favorable. Depuis 1868, le Japon de l’ère Meiji se modernise à marche forcée et s’ouvre aux modes occidentales. On y découvre les vêtements européens, le chemin de fer, le télégraphe, et aussi les jeux de cartes venus d’Occident. Une petite entreprise de Kyoto peut tirer profit de ce goût nouveau, tout en restant fidèle à une tradition japonaise. Ce mélange de tradition et de nouveauté deviendra, un siècle plus tard, la marque de Nintendo."
+        },
+        {
+          "type": "h",
+          "texte": "Une affaire de famille"
+        },
+        {
+          "type": "p",
+          "texte": "Au Japon, les entreprises familiales se transmettent souvent à un gendre, quand il n’y a pas de fils pour reprendre l’affaire. C’est ce qui se passe chez Nintendo. En 1929, Fusajiro cède la direction au mari de sa fille, Sekiryo, qui prend le nom de Yamauchi. Celui-ci modernise l’entreprise, construit une véritable usine et crée un réseau de distribution dans tout le pays."
+        },
+        {
+          "type": "p",
+          "texte": "En 1933, Nintendo s’installe dans un bel immeuble de style occidental, au bord d’un canal de Kyoto. Sur la façade, une plaque porte encore les caractères de son nom. Le bâtiment a servi de siège pendant des décennies. Il a été transformé en hôtel en 2022, et l’on peut aujourd’hui y dormir, là où l’on fabriquait autrefois des cartes à jouer."
+        },
+        {
+          "type": "p",
+          "texte": "L’entreprise traverse la guerre sans trop de dommages : Kyoto, ville de temples et de trésors historiques, n’a pas été bombardée. En 1949, Sekiryo est victime d’une attaque cérébrale. Son fils a abandonné sa famille depuis longtemps. C’est donc le petit-fils, Hiroshi, qui doit prendre la direction de l’entreprise. Il a vingt-deux ans. Il est étudiant en droit à Tokyo, et il n’a aucune expérience."
+        }
+      ]
+    },
+    {
+      "titre": "II – Le patron et le bricoleur",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Hiroshi Yamauchi"
+        },
+        {
+          "type": "p",
+          "texte": "[[Hiroshi Yamauchi|evt:pan_jp_yamauchi]] a été élevé par ses grands-parents, après le départ de son père. Il a grandi dans une famille aisée, et il a une personnalité de fer. Avant de céder sa place, son grand-père lui a posé une condition : être le seul membre de la famille à travailler dans l’entreprise. Le jeune homme n’hésite pas. Il renvoie son propre cousin. Les employés, qui le prennent pour un fils à papa, se mettent en grève. Il licencie les meneurs."
+        },
+        {
+          "type": "p",
+          "texte": "Pendant plus de cinquante ans, Yamauchi va diriger Nintendo seul, en maître absolu. Il est réputé pour son caractère glacial, ses colères, son intuition. Il ne joue pas aux jeux vidéo, et il le dira souvent. Mais il a un talent rare : il sait reconnaître les idées et les hommes qui peuvent rapporter gros. Et il est prêt à tout risquer sur eux."
+        },
+        {
+          "type": "p",
+          "texte": "Au début, il continue à vendre des cartes. En 1953, Nintendo est la première entreprise japonaise à fabriquer en série des cartes à jouer en plastique, plus solides que le carton. En 1959, il obtient le droit d’imprimer les personnages de Walt Disney sur ses cartes. Le succès est énorme : les cartes, jusque-là réservées aux adultes et aux tripots, entrent dans les chambres d’enfants. Nintendo entre en Bourse en 1962."
+        },
+        {
+          "type": "h",
+          "texte": "Le taxi et le riz instantané"
+        },
+        {
+          "type": "p",
+          "texte": "Mais Yamauchi a compris que les cartes à jouer ne suffiront pas. Au cours d’un voyage aux États-Unis, il a visité le siège du plus grand fabricant de cartes à jouer du monde, à Cincinnati. Il s’attendait à découvrir une entreprise géante. Il trouve de petits bureaux et une usine modeste. Si le numéro un mondial des cartes est si petit, se dit-il, c’est que ce marché n’a pas d’avenir. Il faut trouver autre chose."
+        },
+        {
+          "type": "p",
+          "texte": "Les années 1960 sont celles des essais tous azimuts. Nintendo crée une compagnie de taxis. Elle vend du riz instantané, des soupes en sachet. Elle aurait même investi, selon le journaliste américain David Sheff, dans des « love hotels », ces hôtels japonais que l’on loue à l’heure ; mais aucun document n’est jamais venu confirmer cette rumeur. Presque tout échoue. Les comptes plongent. L’entreprise a besoin d’un succès."
+        },
+        {
+          "type": "h",
+          "texte": "La main extensible"
+        },
+        {
+          "type": "p",
+          "texte": "Il va venir d’un endroit inattendu. En 1965, Nintendo a embauché un jeune ingénieur en électronique, [[Gunpei Yokoi|fiche:yokoi]], pour entretenir les machines de l’usine de cartes. Le travail n’est pas passionnant. Pour s’occuper, Yokoi bricole. Il fabrique pour lui-même un bras extensible en croisillons de bois, qui s’allonge pour attraper des objets à distance."
+        },
+        {
+          "type": "p",
+          "texte": "Un jour, Yamauchi visite l’usine et voit l’engin. Il convoque Yokoi dans son bureau. Le jeune homme s’attend à être réprimandé pour avoir perdu son temps. Yamauchi lui ordonne au contraire d’en faire un jouet, pour Noël. L’« Ultra Hand », la main extensible, se vend à plus d’un million d’exemplaires. Yokoi est nommé à la tête d’un service chargé d’inventer de nouveaux jouets."
+        },
+        {
+          "type": "p",
+          "texte": "Les idées s’enchaînent. Un « testeur d’amour », qui mesure le courant électrique passant entre deux amoureux qui se tiennent la main et prétend évaluer la force de leur sentiment. Une machine à lancer les balles de base-ball. Des pistolets à rayon lumineux, conçus avec l’aide de l’entreprise d’électronique Sharp, qui permettent de tirer sur des cibles qui réagissent. Nintendo est devenu un fabricant de jouets, et elle commence à s’intéresser à l’électronique."
+        },
+        {
+          "type": "p",
+          "texte": "De 1968 à 1972, Nintendo vend aussi un jeu de construction, les N&B Block, des petites briques en plastique à emboîter, avec des publicités qui les comparent ouvertement à celles du danois Lego. Lego porte l’affaire devant la justice. Nintendo l’emporte, grâce à des différences techniques entre les briques, mais arrête bientôt la production. Yamauchi en retient une leçon : il vaut mieux inventer que copier. Et il laisse à Yokoi et à ses équipes une grande liberté pour chercher des idées vraiment nouvelles."
+        },
+        {
+          "type": "h",
+          "texte": "La crise du pétrole"
+        },
+        {
+          "type": "p",
+          "texte": "En 1973, Yamauchi tente un pari gigantesque. Au Japon, les bowlings, très à la mode dans les années 1960, ferment les uns après les autres. Nintendo propose de les transformer en stands de tir au pigeon d’argile électroniques : des pigeons projetés sur un écran, qu’on abat avec des fusils à rayon lumineux. Les commandes affluent."
+        },
+        {
+          "type": "p",
+          "texte": "Puis, à l’automne 1973, éclate le premier choc pétrolier. Le prix du pétrole quadruple, l’économie japonaise s’effondre, les clients annulent leurs commandes. Nintendo se retrouve avec des dettes énormes. L’entreprise passe tout près de la faillite. Il lui faudra des années pour s’en remettre."
+        },
+        {
+          "type": "encadre",
+          "titre": "La pensée latérale des technologies dépassées",
+          "texte": "Gunpei Yokoi avait une philosophie qu’il résumait par une formule : la « pensée latérale des technologies dépassées ». Plutôt que d’utiliser les techniques les plus récentes, coûteuses et fragiles, il préférait prendre des techniques anciennes, bon marché, éprouvées, et les utiliser de manière nouvelle.\n\nCette philosophie a guidé Nintendo pendant des décennies. La Game & Watch utilise la technologie des calculatrices de poche, la Game Boy un écran en noir et blanc alors que la couleur existe déjà, la Wii des capteurs de mouvement ordinaires. Chaque fois, Nintendo mise sur le plaisir du jeu plutôt que sur la puissance de la machine."
+        }
+      ]
+    },
+    {
+      "titre": "III – Les années électroniques",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Pong"
+        },
+        {
+          "type": "p",
+          "texte": "Pendant ce temps, aux États-Unis, une révolution est en marche. En 1972, un jeune ingénieur californien, Nolan Bushnell, installe dans un bar de Sunnyvale une borne d’un genre nouveau : [[Pong|evt:jv5]], une sorte de ping-pong électronique, deux raquettes et une balle sur un écran noir. Quelques jours plus tard, le patron du bar l’appelle : la machine est en panne. Elle est en réalité bloquée par les pièces de monnaie qui débordent du monnayeur."
+        },
+        {
+          "type": "p",
+          "texte": "La société de Bushnell, Atari, connaît un succès foudroyant. La même année, aux États-Unis, une autre entreprise commercialise la première console de jeux à brancher sur un téléviseur, l’Odyssey de Magnavox, conçue par l’ingénieur Ralph Baer. Bientôt, des dizaines d’imitations de *Pong* envahissent le monde. En 1977, Atari lance la [[2600|evt:jv6]], une console qui fonctionne avec des cartouches interchangeables : on peut jouer à des dizaines de jeux différents sur la même machine."
+        },
+        {
+          "type": "p",
+          "texte": "Atari est une entreprise à l’image de la Californie des années 1970 : des ingénieurs en jean, des fêtes, une ambiance décontractée. En 1974, un jeune homme aux cheveux longs, qui revient d’un voyage spirituel en Inde, y travaille quelques mois comme technicien : il s’appelle [[Steve Jobs|evt:job_03]]. Deux ans plus tard, il fondera Apple avec son ami Steve Wozniak, qui l’a aidé à concevoir pour Atari le jeu de casse-briques *Breakout*."
+        },
+        {
+          "type": "p",
+          "texte": "Au Japon, en 1978, la société Taito sort [[*Space Invaders*|evt:jv7]], où le joueur doit abattre des vagues d’extraterrestres. Le succès est tel que les machines engloutissent des montagnes de pièces de cent yens. On a même raconté que le pays entier en avait manqué : c’est une légende, mais elle dit bien la folie de l’époque. Les salles de jeux d’arcade se multiplient. Yamauchi a compris que l’avenir était là."
+        },
+        {
+          "type": "h",
+          "texte": "La console couleur"
+        },
+        {
+          "type": "p",
+          "texte": "En 1977, Nintendo s’associe au géant de l’électronique Mitsubishi pour sortir ses premières consoles de salon, les « Color TV-Game ». Ce sont des machines simples, qui contiennent quelques variantes de *Pong* ou d’un jeu de course. Mais elles se vendent bien, à plusieurs millions d’exemplaires au total. Nintendo commence aussi à fabriquer des bornes d’arcade."
+        },
+        {
+          "type": "p",
+          "texte": "Cette même année, Yamauchi reçoit un jeune homme de vingt-quatre ans, fils d’un ami de la famille. Il s’appelle [[Shigeru Miyamoto|fiche:miyamoto]]. Il sort d’une école de design industriel et voudrait dessiner. Il n’a aucune formation technique, il rêve de devenir dessinateur de bandes dessinées ou de dessins animés. Il apporte quelques jouets qu’il a imaginés, dont des portemanteaux pour enfants en forme d’animaux. Yamauchi l’embauche comme graphiste. C’est le premier artiste de l’entreprise."
+        },
+        {
+          "type": "p",
+          "texte": "Yamauchi organise ses créateurs d’une manière bien à lui. Il crée plusieurs équipes de recherche et de développement, chacune avec son chef : celle de Yokoi, celle de l’ingénieur Masayuki Uemura, spécialiste des consoles de salon, puis, plus tard, celle de Miyamoto. Il les met en concurrence. Et c’est lui seul, sans jamais jouer, qui décide quels projets seront lancés, en se fiant à son instinct."
+        },
+        {
+          "type": "h",
+          "texte": "Le voyageur du Shinkansen"
+        },
+        {
+          "type": "p",
+          "texte": "Un jour, raconte la légende maison, Gunpei Yokoi voyage dans le Shinkansen, le train à grande vitesse japonais. Il observe un homme d’affaires qui s’ennuie et tue le temps en tapotant sur sa calculatrice de poche. Il lui vient une idée : une petite machine de jeu, de la taille d’une calculatrice, avec un écran à cristaux liquides, que l’on pourrait emporter partout."
+        },
+        {
+          "type": "p",
+          "texte": "Il lui reste à convaincre son patron. L’occasion se présente peu après : le chauffeur de Yamauchi étant malade, Yokoi le remplace au volant. Il profite du trajet pour exposer son idée. Yamauchi l’écoute d’une oreille distraite, semble-t-il. Mais quelques jours plus tard, il en parle à un responsable de Sharp, qui fabrique les écrans à cristaux liquides des calculatrices. Le projet est lancé."
+        },
+        {
+          "type": "p",
+          "texte": "En 1980, Nintendo lance la [[Game & Watch|evt:jv9]]. Chaque petite console ne contient qu’un seul jeu, très simple, et sert aussi de réveil, d’où son nom : « jeu et montre ». La technologie est celle des calculatrices, que Sharp produit en masse et à bas prix. Le succès est mondial. Nintendo en vendra plus de quarante millions en dix ans."
+        },
+        {
+          "type": "p",
+          "texte": "Les premiers modèles portent des noms simples : *Ball*, où un jongleur doit rattraper des balles, *Fire*, où deux pompiers rattrapent des gens qui sautent d’un immeuble en flammes, *Octopus*, où un plongeur échappe aux tentacules d’une pieuvre. Les écrans ne peuvent afficher que des dessins fixes, qui s’allument et s’éteignent : chaque position d’un personnage est dessinée à l’avance. Mais la simplicité est le secret du succès."
+        },
+        {
+          "type": "p",
+          "texte": "En 1982, pour un modèle à deux écrans tiré du jeu *Donkey Kong*, Yokoi invente une commande nouvelle : une petite croix en plastique qu’on presse avec le pouce, pour diriger le personnage dans les quatre directions. Plus compacte et plus solide que le levier des bornes d’arcade, la croix directionnelle sera reprise sur presque toutes les manettes de jeux vidéo du monde."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/debuts-nintendo/game-and-watch.svg",
+          "legende": "Une console Game & Watch à deux écrans, comme celles de 1982 : deux écrans à cristaux liquides, et à gauche la croix directionnelle inventée par Gunpei Yokoi.",
+          "credit": "Schéma HistoriAxe"
+        },
+        {
+          "type": "h",
+          "texte": "L’échec de Radar Scope"
+        },
+        {
+          "type": "p",
+          "texte": "Yamauchi veut aussi conquérir l’Amérique. En 1980, il charge son gendre, Minoru Arakawa, un ingénieur qui a fait ses études aux États-Unis, d’y créer une filiale : Nintendo of America. Arakawa s’installe dans un petit bureau à New York, puis près de Seattle, sur la côte ouest, plus proche du Japon."
+        },
+        {
+          "type": "p",
+          "texte": "Son premier pari est un désastre. *Radar Scope*, un jeu de tir spatial qui a bien marché au Japon, est commandé à trois mille exemplaires. Le temps que les bornes traversent l’océan, la mode est passée, et le jeu est jugé trop proche de ses concurrents. Arakawa n’en vend qu’un millier. Les deux mille autres s’entassent dans un entrepôt. La jeune filiale est au bord de la ruine."
+        },
+        {
+          "type": "p",
+          "texte": "Arakawa supplie Kyoto de lui envoyer un nouveau jeu, qui puisse être installé dans les bornes invendues de *Radar Scope*. Les ingénieurs vedettes de Nintendo sont tous occupés. Yamauchi confie alors la mission au jeune graphiste qui n’a encore jamais conçu de jeu : Shigeru Miyamoto."
+        }
+      ]
+    },
+    {
+      "titre": "IV – Un gorille et un charpentier",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Une histoire avant tout"
+        },
+        {
+          "type": "p",
+          "texte": "Miyamoto aborde le problème à l’envers. À l’époque, les jeux vidéo sont conçus par des ingénieurs, qui partent de ce que la machine sait faire. Lui part d’une histoire. Il veut d’abord utiliser les personnages du dessin animé *Popeye* : Popeye, Olive et la brute Brutus. Nintendo n’obtient pas les droits."
+        },
+        {
+          "type": "p",
+          "texte": "Miyamoto invente alors ses propres personnages. Un gorille, animal de compagnie d’un charpentier, s’est échappé avec la fiancée de son maître et grimpe au sommet d’un immeuble en construction. Le charpentier doit l’escalader pour la délivrer, en sautant par-dessus les tonneaux que le gorille lui lance. C’est la première fois qu’un jeu vidéo raconte une véritable histoire, avec un début, des personnages et une fin, en plusieurs écrans successifs."
+        },
+        {
+          "type": "p",
+          "texte": "Il faut un nom au gorille. Miyamoto choisit *[[Donkey Kong|evt:jv10]]* : « Kong » pour évoquer King Kong, et « donkey », l’âne en anglais, parce qu’il voulait, dit-il, suggérer un animal têtu et un peu stupide. Aux États-Unis, l’équipe d’Arakawa trouve le nom ridicule. Mais il est trop tard pour le changer."
+        },
+        {
+          "type": "p",
+          "texte": "La fiancée enlevée, elle, porte d’abord le simple nom de « Lady ». Aux États-Unis, l’équipe d’Arakawa la rebaptise Pauline, en hommage à l’épouse de l’un des employés de l’entrepôt. Miyamoto compose lui-même les petites mélodies du jeu, sur un clavier électronique. Il conçoit chaque niveau comme une scène de théâtre : le gorille apparaît, grimpe, frappe sa poitrine, et le joueur comprend sans un mot ce qu’il doit faire."
+        },
+        {
+          "type": "p",
+          "texte": "Le charpentier, lui, n’a pas de nom. Dans le jeu, on l’appelle simplement « Jumpman », l’homme qui saute. Miyamoto l’a dessiné avec les contraintes de l’époque : l’image ne compte que quelques points, en peu de couleurs. Il lui donne une casquette, parce que les cheveux sont trop difficiles à dessiner et à animer ; une grosse moustache, parce qu’on ne peut pas dessiner une bouche ; une salopette de couleur, pour qu’on voie bouger ses bras."
+        },
+        {
+          "type": "h",
+          "texte": "Monsieur Segale"
+        },
+        {
+          "type": "p",
+          "texte": "En 1981, les premiers circuits de *Donkey Kong* arrivent dans l’entrepôt de Nintendo of America, près de Seattle. Une poignée d’employés, dont la femme d’Arakawa, transforment à la main les bornes de *Radar Scope*. Arakawa installe deux bornes de test dans des bars. Les résultats sont spectaculaires : les joueurs font la queue."
+        },
+        {
+          "type": "p",
+          "texte": "Selon une histoire que Nintendo a confirmée, le propriétaire de l’entrepôt, un certain Mario Segale, vient un jour réclamer avec véhémence un loyer en retard. Après son départ, les employés décident en riant de donner son nom au petit charpentier. Jumpman devient Mario."
+        },
+        {
+          "type": "p",
+          "texte": "*Donkey Kong* est un triomphe. Nintendo of America en vend plus de soixante mille bornes en deux ans. La filiale est sauvée, et Nintendo devient l’un des grands noms du jeu d’arcade. Miyamoto, lui, est désormais concepteur de jeux. En 1983, dans *Mario Bros.*, il fait de Mario un plombier, et lui donne un frère, Luigi."
+        },
+        {
+          "type": "p",
+          "texte": "Le jeu est porté sur toutes les consoles de l’époque. Le fabricant américain Coleco obtient le droit de le vendre avec sa nouvelle console, la ColecoVision, en 1982 : c’est grâce à *Donkey Kong* qu’elle se vend. Des joueurs s’affrontent pour établir des records, mesurés au point près, et la course au meilleur score de *Donkey Kong* deviendra, des décennies plus tard, le sujet de films documentaires."
+        },
+        {
+          "type": "h",
+          "texte": "King Kong au tribunal"
+        },
+        {
+          "type": "p",
+          "texte": "Le succès attire les ennuis. En 1982, le grand studio de cinéma hollywoodien Universal menace Nintendo : *Donkey Kong*, affirme-t-il, est une copie de *King Kong*, dont il prétend détenir les droits. Plusieurs fabricants de jouets qui vendent des produits *Donkey Kong* préfèrent payer Universal pour éviter un procès. Yamauchi, lui, refuse de céder."
+        },
+        {
+          "type": "p",
+          "texte": "Nintendo engage un avocat de New York, John Kirby. Celui-ci découvre un argument décisif : quelques années plus tôt, dans un autre procès, Universal avait elle-même fait juger que l’histoire de *King Kong* appartenait au domaine public. En 1983, le juge donne raison à Nintendo et condamne Universal. Selon une tradition, Nintendo rendra plus tard hommage à son avocat en donnant son nom à l’un de ses personnages : Kirby, une petite boule rose."
+        },
+        {
+          "type": "h",
+          "texte": "La Famicom"
+        },
+        {
+          "type": "p",
+          "texte": "Les Game & Watch et les bornes d’arcade ont enrichi Nintendo. Yamauchi lance alors le projet le plus ambitieux de son histoire : une console de salon à cartouches, comme l’Atari 2600, mais beaucoup plus puissante, capable de faire tourner des jeux d’arcade comme *Donkey Kong* à la maison. Il en confie la conception à l’ingénieur Masayuki Uemura."
+        },
+        {
+          "type": "p",
+          "texte": "Ses exigences sont impitoyables. La console doit avoir au moins un an d’avance technique sur la concurrence, et coûter moins de dix mille yens. Pour y parvenir, Nintendo commande au fabricant Ricoh des millions de puces électroniques à l’avance, ce qui lui permet d’obtenir un prix très bas. Les ingénieurs n’en reviennent pas : c’est un pari colossal sur le succès de la machine."
+        },
+        {
+          "type": "p",
+          "texte": "Le 15 juillet 1983, la [[Family Computer|evt:jv13]], qu’on appelle vite la Famicom, sort au Japon. Elle est rouge et blanche, avec deux manettes reliées par un fil, munies de la croix directionnelle de Yokoi. Elle coûte 14 800 yens, plus que prévu, mais moitié moins cher que ses concurrentes. Les débuts sont difficiles : un défaut dans une puce fait planter certains jeux, et Nintendo doit rappeler les machines déjà vendues, au risque de ruiner sa réputation. Puis les ventes décollent."
+        },
+        {
+          "type": "p",
+          "texte": "Pourquoi rouge et blanc ? Selon Masayuki Uemura lui-même, c’est Yamauchi qui a imposé ce rouge foncé : c’était la couleur d’une écharpe qu’il portait souvent. L’explication qu’on lit parfois, celle d’un plastique moins cher, est une légende que le concepteur a démentie. Les manettes, elles, reprennent directement celles des Game & Watch : la croix à gauche, les boutons à droite."
+        },
+        {
+          "type": "p",
+          "texte": "En 1986, Nintendo ajoute à la Famicom un lecteur de disquettes, qui permet d’enregistrer sa progression dans les jeux et de faire réécrire de nouveaux jeux sur les disquettes, pour un prix modique, dans des bornes installées chez les marchands de jouets. Au Japon, la Famicom est devenue un phénomène de société. En 1988, la sortie du troisième épisode de la série de jeux de rôle *Dragon Quest* provoque des files d’attente de plusieurs centaines de mètres devant les magasins ; la presse rapporte que des écoliers ont séché les cours pour se le procurer."
+        }
+      ]
+    },
+    {
+      "titre": "V – Reconquérir l’Amérique",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Le grand krach"
+        },
+        {
+          "type": "p",
+          "texte": "Pendant que la Famicom triomphe au Japon, le marché américain s’écroule. En quelques années, des dizaines d’entreprises se sont lancées dans le jeu vidéo pour profiter de la vague. N’importe qui peut fabriquer des cartouches pour l’Atari 2600, sans autorisation. Les magasins sont inondés de jeux médiocres, bâclés en quelques semaines."
+        },
+        {
+          "type": "p",
+          "texte": "Le symbole de cette chute est un jeu tiré du film *E.T. l’extraterrestre*, de Steven Spielberg. Atari a payé une fortune pour les droits et exige que le jeu soit prêt pour Noël 1982. Son unique programmeur dispose de cinq semaines. Le résultat est si mauvais que des millions de cartouches restent invendues. En 1983, des camions en déversent des centaines de milliers dans une décharge du désert du Nouveau-Mexique, près d’Alamogordo, où elles sont enfouies. La légende sera longtemps tenue pour une rumeur, jusqu’à ce que des fouilles les mettent au jour en 2014."
+        },
+        {
+          "type": "p",
+          "texte": "En 1983 et 1984, le [[marché américain du jeu vidéo s’effondre|evt:jv12]]. Les ventes chutent de plus des trois quarts. Atari perd des centaines de millions de dollars et est démantelé. Les magasins jurent qu’on ne les y reprendra plus."
+        },
+        {
+          "type": "encadre",
+          "titre": "Pourquoi le krach n’a-t-il pas touché le Japon ?",
+          "texte": "Le krach de 1983 est d’abord une crise américaine. Au Japon, le marché est dominé par quelques entreprises solides, et la Famicom, sortie la même année, est bien meilleure que les consoles de l’époque. Les ordinateurs personnels, qui font concurrence aux consoles aux États-Unis, sont aussi moins répandus.\n\nNintendo tire surtout une leçon de la catastrophe américaine : le danger, ce sont les mauvais jeux. Elle décide de contrôler étroitement tous les jeux qui pourront sortir sur ses machines."
+        },
+        {
+          "type": "h",
+          "texte": "Un cheval de Troie"
+        },
+        {
+          "type": "p",
+          "texte": "Arakawa et son équipe de Seattle sont pourtant convaincus que l’Amérique est prête pour une console de qualité. Il faut seulement que personne ne s’en rende compte. La Famicom est entièrement redessinée pour le marché américain. Fini le plastique rouge et blanc, qui fait jouet japonais : la nouvelle machine est grise, rectangulaire, et l’on y insère les cartouches par l’avant, comme une cassette dans un magnétoscope. On la baptise *Nintendo Entertainment System*, la NES. On évite soigneusement le mot « jeu vidéo »."
+        },
+        {
+          "type": "p",
+          "texte": "On ajoute surtout un accessoire : R.O.B., un petit robot qui bouge en réagissant à ce qui se passe à l’écran. Il ne fonctionne qu’avec deux jeux et il est assez lent. Mais il permet de présenter la NES comme un jouet électronique, et de la faire placer au rayon des jouets plutôt qu’à celui des jeux vidéo, devenu maudit."
+        },
+        {
+          "type": "p",
+          "texte": "En octobre 1985, Nintendo lance la NES à New York seulement, dans quelques centaines de magasins. Pour convaincre les vendeurs, Arakawa leur propose des conditions incroyables : Nintendo installe elle-même les présentoirs, et les magasins ne paieront que les consoles vendues. Les invendus seront repris. Les employés de Nintendo passent les fêtes de fin d’année dans les magasins à faire des démonstrations. À Noël, environ la moitié des consoles a été vendue. C’est suffisant pour continuer : Los Angeles, puis Chicago, puis tout le pays."
+        },
+        {
+          "type": "p",
+          "texte": "En Europe, la NES arrive en 1986 et 1987, en ordre dispersé, pays par pays. Le succès y est plus lent : les jeunes Européens jouent surtout sur des micro-ordinateurs, comme l’Amstrad, le Commodore 64 ou l’Atari ST, sur lesquels on peut copier facilement les jeux. Il faudra attendre la fin des années 1980 pour que les consoles japonaises s’imposent vraiment sur le Vieux Continent."
+        },
+        {
+          "type": "h",
+          "texte": "Le sceau de qualité"
+        },
+        {
+          "type": "p",
+          "texte": "Pour éviter de reproduire le désastre d’Atari, Nintendo verrouille tout. Chaque NES contient une puce de sécurité qui empêche de jouer à des cartouches non autorisées. Les éditeurs qui veulent publier un jeu doivent obtenir une licence, faire fabriquer leurs cartouches par Nintendo, les payer d’avance, et ne pas sortir plus de quelques jeux par an. Chaque jeu autorisé porte un [[sceau officiel de qualité|fiche:sceau]]."
+        },
+        {
+          "type": "p",
+          "texte": "Ces règles très strictes font grincer des dents. Certains éditeurs les contournent, d’autres attaquent Nintendo en justice, et l’entreprise sera même poursuivie aux États-Unis pour ses pratiques commerciales. Mais elles fonctionnent : les mauvais jeux sont rares, les magasins reprennent confiance. À la fin des années 1980, Nintendo contrôle près de 90 % du marché américain des consoles."
+        },
+        {
+          "type": "p",
+          "texte": "Le succès est tel que, dans les foyers américains, le mot « Nintendo » finit par désigner n’importe quelle console de jeux, comme on dit « frigidaire » pour un réfrigérateur. Selon un sondage réalisé en 1990, Mario est alors mieux reconnu par les enfants américains que Mickey Mouse. Nintendo multiplie les produits dérivés : dessins animés, céréales pour le petit-déjeuner, figurines, et même un film, quelques années plus tard, qui sera un échec retentissant."
+        },
+        {
+          "type": "h",
+          "texte": "Super Mario Bros."
+        },
+        {
+          "type": "p",
+          "texte": "Il fallait un jeu pour porter la machine. Le 13 septembre 1985, au Japon, sort [[*Super Mario Bros.*|evt:jv15]]. Miyamoto et son collègue Takashi Tezuka y ont mis tout ce qu’ils savent. Mario ne reste plus enfermé dans un seul écran : il avance dans un monde qui défile, plein de tuyaux, de champignons, de briques et de secrets, du Royaume Champignon jusqu’au château de Bowser, le roi des Koopa, qui retient la princesse."
+        },
+        {
+          "type": "p",
+          "texte": "Le premier niveau est une leçon de conception. Sans aucune explication écrite, il apprend au joueur tout ce qu’il doit savoir : avancer vers la droite, sauter, éviter le premier ennemi, découvrir qu’un champignon fait grandir. Le jeu, vendu avec la NES dans de nombreux pays, s’écoulera à plus de quarante millions d’exemplaires. Pendant plus de vingt ans, il sera le jeu vidéo le plus vendu de l’histoire."
+        },
+        {
+          "type": "p",
+          "texte": "La musique joue un rôle essentiel. Le compositeur Koji Kondo crée de petits airs entraînants, qui s’accélèrent quand le temps manque et changent dans les souterrains ou sous l’eau. Le thème principal de *Super Mario Bros.* devient l’une des mélodies les plus connues au monde."
+        },
+        {
+          "type": "h",
+          "texte": "La légende de Zelda"
+        },
+        {
+          "type": "p",
+          "texte": "En 1986, Miyamoto sort au Japon un autre jeu fondateur : [[*The Legend of Zelda*|evt:jv16]]. Il s’inspire de ses souvenirs d’enfance, dans la campagne autour de Kyoto, quand il explorait seul les forêts, les lacs et les grottes, avec une lanterne. Le joueur y incarne un jeune héros, Link, lâché dans un vaste monde qu’il doit explorer librement pour retrouver les morceaux d’un trésor magique et délivrer la princesse Zelda."
+        },
+        {
+          "type": "p",
+          "texte": "Au Japon, le jeu sort sur une disquette, qui permet d’enregistrer sa progression. Aux États-Unis, en 1987, il est vendu dans une cartouche dorée qui contient une petite pile : c’est l’un des premiers jeux de console où l’on peut sauvegarder sa partie, s’arrêter et reprendre son aventure le lendemain. Nintendo crée aussi un magazine, *Nintendo Power*, et un service téléphonique où des conseillers aident les joueurs bloqués. Une communauté de joueurs est en train de naître autour de la marque."
+        }
+      ]
+    },
+    {
+      "titre": "VI – Le jeu qui venait du froid",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Un chercheur de Moscou"
+        },
+        {
+          "type": "p",
+          "texte": "À Moscou, en 1984, un jeune chercheur de l’Académie des sciences soviétique, Alexeï Pajitnov, s’amuse à programmer des petits jeux sur l’ordinateur de son laboratoire. Il adore les pentaminos, un casse-tête fait de pièces formées de cinq carrés. Il en simplifie le principe, avec des pièces de quatre carrés, et imagine de les faire tomber, une à une, dans un puits. Le joueur doit les faire pivoter pour former des lignes complètes, qui disparaissent."
+        },
+        {
+          "type": "p",
+          "texte": "Il appelle son jeu *[[Tetris|evt:jv14]]*, d’après le mot grec *tetra*, « quatre », et le tennis, son sport préféré. Ses collègues ne peuvent plus s’arrêter d’y jouer. Le jeu est copié sur des disquettes, passe de main en main dans toute l’Union soviétique, puis franchit le rideau de fer jusqu’en Hongrie, et de là vers l’Occident."
+        },
+        {
+          "type": "p",
+          "texte": "Pajitnov ne touche pas un kopeck. Dans l’Union soviétique communiste, un programme écrit par un chercheur dans un laboratoire d’État appartient à l’État. C’est un organisme officiel chargé du commerce extérieur des logiciels, l’Elorg, qui gère les droits du jeu."
+        },
+        {
+          "type": "h",
+          "texte": "La course aux droits"
+        },
+        {
+          "type": "p",
+          "texte": "Ce qui suit ressemble à un roman d’espionnage. Un marchand de logiciels britannique, qui a découvert le jeu en Hongrie, vend les droits de *Tetris* à plusieurs éditeurs occidentaux, alors qu’il ne les a pas encore obtenus des Soviétiques. Des contrats se superposent, se contredisent, des versions sortent sur ordinateur aux États-Unis et en Europe. Personne ne sait plus très bien qui a le droit de vendre quoi."
+        },
+        {
+          "type": "p",
+          "texte": "Pendant ce temps, Nintendo prépare dans le plus grand secret une nouvelle console portable. Un homme d’affaires néerlandais installé au Japon, Henk Rogers, découvre *Tetris* et comprend qu’il serait parfait pour cette machine : un jeu simple, que tout le monde comprend, qu’on peut jouer cinq minutes dans le métro. En février 1989, il s’envole pour Moscou avec un visa de touriste, pour négocier directement avec les Soviétiques."
+        },
+        {
+          "type": "p",
+          "texte": "Il se présente à l’Elorg sans rendez-vous. Les fonctionnaires soviétiques découvrent, stupéfaits, que *Tetris* est déjà vendu dans le monde entier sur des supports pour lesquels ils n’ont jamais signé de contrat. Rogers, lui, se montre franc, et se lie d’amitié avec Pajitnov. Il repart avec les droits du jeu pour les consoles portables. D’autres négociations, très disputées, donneront à Nintendo les droits pour les consoles de salon."
+        },
+        {
+          "type": "p",
+          "texte": "La bataille juridique ne fait que commencer. Atari, par l’intermédiaire de sa filiale Tengen, avait déjà commercialisé sa propre version de *Tetris* pour la NES, en se croyant titulaire des droits. Nintendo l’attaque en justice et l’emporte en 1989. Tengen doit retirer son jeu des magasins après quelques semaines seulement, et des centaines de milliers de cartouches sont détruites. Les rares exemplaires qui ont survécu sont aujourd’hui recherchés par les collectionneurs."
+        },
+        {
+          "type": "h",
+          "texte": "La Game Boy"
+        },
+        {
+          "type": "p",
+          "texte": "Le 21 avril 1989, Nintendo lance au Japon la [[Game Boy|evt:jv19]], conçue par l’équipe de Gunpei Yokoi. Fidèle à sa philosophie, Yokoi a choisi un écran en noir et blanc, ou plutôt en nuances de vert, alors que des concurrents préparent des consoles portables en couleur. Son écran est moins beau, mais la machine est légère, solide, bon marché, et elle fonctionne une trentaine d’heures avec quatre piles ordinaires. Les consoles couleur des concurrents en dévorent six en quelques heures."
+        },
+        {
+          "type": "p",
+          "texte": "Un petit câble permet de relier deux Game Boy pour jouer à deux à *Tetris*, chacun sur son écran. Et la musique du jeu, inspirée d’une vieille chanson populaire russe, *Korobeiniki*, « les colporteurs », devient l’une des mélodies les plus célèbres de l’histoire du jeu vidéo. Pour beaucoup d’Occidentaux de l’époque, c’est la seule chanson russe qu’ils connaissent."
+        },
+        {
+          "type": "p",
+          "texte": "Aux États-Unis puis en Europe, la Game Boy est vendue avec *Tetris*. C’est un coup de génie. Le jeu séduit des gens qui n’ont jamais joué aux jeux vidéo : des adultes, des parents, des employés de bureau. La Game Boy devient l’une des machines les plus vendues de l’histoire, avec plus de cent dix millions d’exemplaires en comptant ses versions successives."
+        },
+        {
+          "type": "p",
+          "texte": "Les concurrents ne tardent pas. En 1989, Atari lance la Lynx, puis Sega, en 1990, la Game Gear, deux consoles portables en couleur, plus puissantes. Toutes deux échouent face à la Game Boy : trop chères, trop lourdes, et surtout trop gourmandes en piles. La victoire de la Game Boy est celle de la philosophie de Yokoi."
+        },
+        {
+          "type": "p",
+          "texte": "Sa solidité est devenue légendaire. Une Game Boy retrouvée parmi les décombres d’une caserne bombardée pendant la guerre du Golfe, en 1991, la coque fondue et noircie, fonctionnait encore. Elle a longtemps été exposée dans le magasin de Nintendo à New York, toujours allumée sur *Tetris*."
+        },
+        {
+          "type": "p",
+          "texte": "Alexeï Pajitnov, lui, ne gagnera rien grâce à son jeu pendant plus de dix ans. Il émigre aux États-Unis en 1991, et ce n’est qu’en 1996, après la chute de l’Union soviétique, qu’il récupère une partie des droits, en fondant avec Henk Rogers une société chargée de gérer la marque *Tetris*."
+        }
+      ]
+    },
+    {
+      "titre": "Épilogue – Le roi du jeu",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "La guerre des consoles"
+        },
+        {
+          "type": "p",
+          "texte": "À la fin des années 1980, Nintendo domine le jeu vidéo mondial. La NES, sous ses deux noms, se vend à plus de soixante millions d’exemplaires. Mais la concurrence s’organise. Le japonais Sega lance en 1988 la Megadrive, plus puissante, et oppose bientôt à Mario un hérisson bleu ultra-rapide, Sonic. Nintendo réplique en 1990 avec la [[Super Nintendo|evt:jv20]] et *Super Mario World*. La « guerre des consoles » durera toute la décennie."
+        },
+        {
+          "type": "p",
+          "texte": "En 1996, une petite équipe de développeurs, Game Freak, sort sur Game Boy un jeu où l’on attrape, collectionne et échange des créatures : [[*Pokémon*|evt:jv29]]. Son créateur, Satoshi Tajiri, s’est inspiré de son enfance, quand il collectionnait les insectes. Pokémon devient la franchise de divertissement la plus rentable au monde, devant Mickey et *Star Wars*."
+        },
+        {
+          "type": "p",
+          "texte": "L’idée de génie de *Pokémon* tient au petit câble de la Game Boy. Le jeu sort en deux versions, la rouge et la verte, qui ne contiennent pas exactement les mêmes créatures. Pour compléter sa collection, il faut échanger avec un ami, en reliant les deux consoles. Sept ans après sa sortie, la vieille Game Boy en noir et blanc de Yokoi connaît ainsi une seconde jeunesse."
+        },
+        {
+          "type": "h",
+          "texte": "Les hommes de Nintendo"
+        },
+        {
+          "type": "p",
+          "texte": "Gunpei Yokoi connaît un dernier échec. En 1995, sa console de réalité virtuelle, le Virtual Boy, un casque qui affiche des images rouges sur fond noir, est un fiasco. Il quitte Nintendo l’année suivante pour fonder sa propre entreprise. En 1997, il meurt dans un accident de la route, à cinquante-six ans. Ses inventions, la Game & Watch, la croix directionnelle, la Game Boy, ont changé le jeu vidéo."
+        },
+        {
+          "type": "p",
+          "texte": "Hiroshi Yamauchi dirige Nintendo jusqu’en 2002, plus d’un demi-siècle après avoir pris les rênes. Il a fait d’une fabrique de cartes l’une des entreprises les plus riches du Japon. Il a même acheté, en 1992, l’équipe de base-ball de Seattle, les Mariners, sans jamais assister à un seul de leurs matchs. Il choisit pour lui succéder un programmeur de génie, Satoru Iwata. Yamauchi meurt en 2013."
+        },
+        {
+          "type": "p",
+          "texte": "Shigeru Miyamoto, lui, est toujours chez Nintendo. Ses créations, Mario, Zelda, Donkey Kong, sont devenues des figures aussi célèbres que les héros de Walt Disney. On le surnomme souvent le « Walt Disney du jeu vidéo ». Lui répète qu’il n’a jamais voulu faire autre chose que des jeux qui donnent envie de jouer."
+        },
+        {
+          "type": "p",
+          "texte": "Les grandes idées de cette époque sont toujours là. La croix directionnelle de Yokoi est sur presque toutes les manettes. Les mondes de Miyamoto, qui se découvrent en jouant, sans long mode d’emploi, sont devenus un modèle. Et la règle imposée par Nintendo en 1985, contrôler soigneusement les jeux qui sortent sur ses machines, est aujourd’hui celle de tous les fabricants de consoles."
+        },
+        {
+          "type": "frise",
+          "items": [
+            {
+              "date": "1889",
+              "texte": "Fusajiro Yamauchi fabrique des cartes hanafuda à Kyoto."
+            },
+            {
+              "date": "1949",
+              "texte": "Hiroshi Yamauchi prend la tête de l’entreprise."
+            },
+            {
+              "date": "1966",
+              "texte": "L’Ultra Hand de Gunpei Yokoi."
+            },
+            {
+              "date": "1977",
+              "texte": "Les Color TV-Game ; Miyamoto est embauché."
+            },
+            {
+              "date": "1980",
+              "texte": "La Game & Watch ; Nintendo of America."
+            },
+            {
+              "date": "1981",
+              "texte": "Donkey Kong et Jumpman, futur Mario."
+            },
+            {
+              "date": "1983",
+              "texte": "La Famicom au Japon ; krach du jeu vidéo aux États-Unis."
+            },
+            {
+              "date": "1985",
+              "texte": "La NES à New York ; Super Mario Bros."
+            },
+            {
+              "date": "1989",
+              "texte": "La Game Boy et Tetris."
+            }
+          ]
+        },
+        {
+          "type": "encadre",
+          "titre": "Comment sait-on tout cela ?",
+          "texte": "L’histoire des débuts de Nintendo repose sur des sources inégales. L’entreprise, très discrète, a longtemps peu ouvert ses archives. On connaît son histoire surtout par les témoignages de ses dirigeants et de ses créateurs, recueillis par des journalistes, comme l’Américain David Sheff au début des années 1990, ou par des spécialistes comme le Français Florent Gorges, qui a interrogé de nombreux anciens employés au Japon.\n\nBeaucoup d’anecdotes célèbres, comme le voyageur du Shinkansen ou le propriétaire de l’entrepôt qui a donné son nom à Mario, ont été racontées par leurs acteurs eux-mêmes, des années après les faits, et ont pu être embellies au fil des récits. Les historiens du jeu vidéo les confrontent aux documents de l’époque, aux brevets et aux archives judiciaires des procès, qui sont parfois les sources les plus précises."
+        },
+        {
+          "type": "h",
+          "texte": "La fidélité aux origines"
+        },
+        {
+          "type": "p",
+          "texte": "Nintendo n’a jamais cessé de suivre son propre chemin. Quand ses concurrents se sont lancés dans la course à la puissance, elle a souvent choisi d’autres voies : en 2006, avec la [[Wii|evt:jv40]], une console qu’on dirige en bougeant les bras, qui a fait jouer des grands-parents ; en 2017, avec la [[Switch|evt:jv48]], qu’on emporte partout et qu’on branche sur la télévision en rentrant chez soi. Deux idées qui doivent beaucoup à la pensée de Gunpei Yokoi."
+        },
+        {
+          "type": "p",
+          "texte": "La Game & Watch à deux écrans, elle, a eu une descendante directe : en 2004, Nintendo lance la DS, une console portable qui se replie comme un livre, avec deux écrans, dont l’un est tactile. Elle deviendra l’une des consoles les plus vendues de l’histoire."
+        },
+        {
+          "type": "p",
+          "texte": "Et l’entreprise n’a jamais oublié d’où elle venait. Son siège est toujours à Kyoto. Et l’on peut toujours y acheter des hanafuda, des cartes à fleurs fabriquées par Nintendo, comme au temps de Fusajiro Yamauchi, il y a plus de cent trente ans."
+        }
+      ]
+    }
+  ],
+  "fiches": {
+    "hanafuda": {
+      "titre": "Les hanafuda",
+      "texte": "Les « cartes à fleurs », un jeu de 48 cartes japonais apparu à l’époque d’Edo. Elles sont réparties en douze familles de quatre cartes, une par mois de l’année, chacune associée à une plante : pin, prunier, cerisier, glycine, iris, pivoine, lespédèze, herbe de la pampa, chrysanthème, érable, saule et paulownia. On s’en sert pour plusieurs jeux, dont le plus connu, le *koi-koi*, consiste à réunir des combinaisons de cartes. Nintendo en fabrique toujours."
+    },
+    "nom": {
+      "titre": "Le nom « Nintendo »",
+      "texte": "Le nom s’écrit en japonais avec trois caractères : *nin*, qui signifie « confier », « laisser », *ten*, « le ciel », et *dō*, la « maison », le « magasin ». On le traduit le plus souvent par « laisser la chance au ciel », ou « la maison où l’on s’en remet au ciel ». Mais personne ne sait exactement ce que Fusajiro Yamauchi voulait dire, et d’autres interprétations existent."
+    },
+    "yokoi": {
+      "titre": "Gunpei Yokoi",
+      "texte": "Ingénieur japonais né en 1941 à Kyoto, entré chez Nintendo en 1965 pour entretenir les machines de l’usine de cartes. Inventeur de l’Ultra Hand, des pistolets à rayon lumineux, de la Game & Watch, de la croix directionnelle et de la Game Boy, il dirige le principal service de recherche et développement de Nintendo. Il quitte l’entreprise en 1996, après l’échec du Virtual Boy, et meurt l’année suivante dans un accident de la route."
+    },
+    "miyamoto": {
+      "titre": "Shigeru Miyamoto",
+      "texte": "Né en 1952 près de Kyoto, diplômé d’une école de design industriel, il entre chez Nintendo en 1977 comme graphiste. Créateur de Donkey Kong, de Mario, de The Legend of Zelda et de nombreuses autres séries, il est considéré comme l’un des plus grands concepteurs de jeux vidéo de l’histoire. Il a reçu de nombreuses distinctions, dont, en France, le titre de chevalier de l’ordre des Arts et des Lettres."
+    },
+    "sceau": {
+      "titre": "Le sceau de qualité Nintendo",
+      "texte": "Un logo apposé sur les boîtes des jeux et accessoires autorisés par Nintendo, à partir de la NES. Il garantissait que le produit avait été approuvé par Nintendo, à une époque où le public se méfiait des jeux médiocres qui avaient provoqué le krach de 1983. Il signifiait surtout que l’éditeur avait payé sa licence, et non que le jeu était forcément bon."
+    }
+  },
+  "sources": [
+    "David Sheff, Game Over. How Nintendo Conquered the World, Random House, 1993.",
+    "Florent Gorges, L’Histoire de Nintendo, vol. 1 à 4, Pix’n Love, 2008-2011.",
+    "Steven L. Kent, The Ultimate History of Video Games, Three Rivers Press, 2001.",
+    "Jeff Ryan, Super Mario. How Nintendo Conquered America, Portfolio, 2011."
+  ]
+}
