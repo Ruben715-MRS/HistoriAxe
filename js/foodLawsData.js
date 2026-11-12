@@ -279,32 +279,40 @@
         { group: 'autre', fr: 'Pronghorn (antilope d’Amérique)', lat: 'Antilocapra americana', note: 'Rumine et a des sabots fendus.' }
     ];
 
-    // Oiseaux contemporains réputés casher : compilation de plusieurs sources (Torah, Talmud Houlin, Choulhan Aroukh Yoré Déa 82, Peninei Halakha,
-    // Chabad, OU, Star-K), non officielle et non exhaustive. La Torah ne donne pas de signe positif : on ne mange que les oiseaux dont une tradition
-    // (mesorah) continue existe. L'oiseau doit aussi être abattu selon la shehita. `status` : 'courant' | 'communautes' | 'refuse'. Relevé tel quel.
-    var BIRDS_CASHER_STATUS = { courant: 'Accepté couramment', communautes: 'Selon certaines communautés', refuse: 'Non accepté ou sans tradition claire' };
+    // Oiseaux contemporains réputés casher : compilation de plusieurs sources (Torah, Talmud Houllin 59a-63b, Choulhan Aroukh Yoré Déa 82 et Rema,
+    // Peninei Halakha, Orthodox Union, Star-K, travaux de R. Zivotofsky et R. Loike), non officielle et non exhaustive. La Torah ne donne pas de signe
+    // positif : on ne mange que les oiseaux dont une tradition (mesorah) continue existe, et l'oiseau doit être abattu selon la shehita. Les communautés
+    // (ashkénazes, séfarades, yéménites) et l'OU ne s'accordent pas sur tous les cas. `status` : 'courant' | 'communautes' | 'litigieux' | 'sauvage' | 'refuse'.
+    var BIRDS_CASHER_STATUS = {
+        courant: 'Mesorah forte et universelle',
+        communautes: 'Mesorah dans certaines communautés',
+        litigieux: 'Cas litigieux',
+        sauvage: 'Tradition locale (oiseaux sauvages)',
+        refuse: 'Non accepté ou sans tradition'
+    };
     var BIRDS_CASHER = [
-        { status: 'courant', fr: 'Poulet / coq', lat: 'Gallus gallus domesticus', note: 'Le plus répandu.' },
-        { status: 'courant', fr: 'Dinde / dindon', lat: 'Meleagris gallopavo', note: 'Originaire d’Amérique, mais acceptée par la grande majorité des communautés. Quelques communautés très strictes s’en abstiennent.' },
-        { status: 'courant', fr: 'Canard domestique', lat: 'Anas platyrhynchos domesticus', note: 'Et races dérivées, notamment le canard de Pékin.' },
-        { status: 'courant', fr: 'Oie domestique', lat: 'Anser anser domesticus', note: 'Et races dérivées.' },
-        { status: 'courant', fr: 'Pigeon / colombe domestique', lat: 'Columba livia domestica' },
-        { status: 'courant', fr: 'Tourterelle', lat: 'Streptopelia turtur', note: 'Et espèces proches traditionnellement consommées.' },
-        { status: 'communautes', fr: 'Certaines espèces de pigeons sauvages', note: 'Selon une tradition.' },
-        { status: 'communautes', fr: 'Caille', lat: 'Coturnix coturnix', note: 'Mentionnée dans la Torah (slav) comme ayant nourri le peuple dans le désert.' },
-        { status: 'communautes', fr: 'Moineau', lat: 'Passer domesticus', note: 'Et certaines espèces proches : tradition dans certaines communautés.' },
-        { status: 'communautes', fr: 'Certaines oies et canards sauvages', lat: 'ex. oie cendrée, canard colvert', note: 'Selon les communautés.' },
-        { status: 'communautes', fr: 'Cygne muet', lat: 'Cygnus olor', note: 'Mentionné dans Peninei Halakha.' },
-        { status: 'communautes', fr: 'Faisan', lat: 'Phasianus colchicus', note: 'Notamment chez les communautés yéménites ou orientales.' },
-        { status: 'communautes', fr: 'Perdrix (grise ou rouge)', note: 'Tradition dans certaines communautés.' },
-        { status: 'communautes', fr: 'Pintade', lat: 'Numida meleagris', note: 'Acceptée dans certaines communautés.' },
-        { status: 'refuse', fr: 'Canard de Barbarie (muscovy)', lat: 'Cairina moschata', note: 'Sujet à débat ; non accepté par toutes les autorités.' },
+        { status: 'courant', fr: 'Poulet / coq', lat: 'Gallus gallus domesticus', note: 'Toutes les races domestiques courantes.' },
+        { status: 'courant', fr: 'Dinde / dindon', lat: 'Meleagris gallopavo', note: 'Acceptée par la très grande majorité. Origine américaine, mais acceptée depuis des siècles. Quelques individus très stricts s’en abstiennent.' },
+        { status: 'courant', fr: 'Canard domestique (canard de Pékin)', lat: 'Anas platyrhynchos domesticus', note: 'Mesorah claire en Europe et ailleurs.' },
+        { status: 'courant', fr: 'Oie domestique', lat: 'Anser anser domesticus', note: 'Très largement acceptée.' },
+        { status: 'courant', fr: 'Pigeon / colombe, et tourterelles', lat: 'Columba livia domestica ; Streptopelia turtur', note: 'Ce sont les oiseaux des sacrifices (torim et bnei yonah).' },
+        { status: 'courant', fr: 'Caille', lat: 'Coturnix coturnix et Coturnix japonica', note: 'Mentionnée dans la Torah (slav) comme ayant nourri le peuple dans le désert.' },
+        { status: 'communautes', fr: 'Moineau domestique', lat: 'Passer domesticus', note: 'Tradition dans plusieurs communautés européennes et orientales.' },
+        { status: 'communautes', fr: 'Faisan', lat: 'Phasianus colchicus', note: 'Tradition dans certaines communautés européennes et orientales. L’OU ne le certifie généralement pas ; certaines communautés yéménites ou orientales l’acceptent.' },
+        { status: 'communautes', fr: 'Perdrix grise européenne', lat: 'Perdix perdix', note: 'Mesorah européenne attestée. Les autres espèces de perdrix (américaines, etc.) n’ont pas de mesorah.' },
+        { status: 'communautes', fr: 'Pintade', lat: 'Numida meleagris', note: 'Tradition dans certaines communautés (notamment orientales et yéménites). L’OU la classe généralement comme non acceptable.' },
+        { status: 'communautes', fr: 'Cygne muet', lat: 'Cygnus olor', note: 'Accepté dans certaines communautés (mentionné dans Peninei Halakha).' },
+        { status: 'communautes', fr: 'Certaines oies et canards sauvages européens', note: 'Oie cendrée, canard colvert sauvage, etc., selon les traditions locales.' },
+        { status: 'litigieux', fr: 'Canard de Barbarie (muscovy)', lat: 'Cairina moschata', note: 'Accepté en Israël depuis le début du XXe siècle et dans de nombreuses communautés séfarades, sud-américaines et françaises. Non accepté par la majorité des autorités américaines et de nombreuses communautés ashkénazes : absence de mesorah claire, doutes sur le comportement « dores ».' },
+        { status: 'litigieux', fr: 'Mulard (hybride muscovy × pékin)', note: 'Accepté en Israël pour le foie gras ; plus contesté ailleurs.' },
+        { status: 'litigieux', fr: 'Dinde sauvage', note: 'Généralement considérée comme de la même espèce que la dinde domestique : acceptée par ceux qui acceptent la dinde.' },
+        { status: 'litigieux', fr: 'Paon', lat: 'Pavo cristatus', note: 'Témoignages historiques de consommation, mais la mesorah n’est plus vivante pour la plupart des autorités : non consommé.' },
+        { status: 'sauvage', fr: 'Oiseaux sauvages à tradition locale', note: 'Pigeons et tourterelles sauvages traditionnels, certaines cailles et perdrix européennes, moineaux dans certaines régions, oies et canards sauvages chez les communautés qui les chassaient. Rarement consommés hors de filières certifiées, la shehita et le contrôle étant difficiles.' },
+        { status: 'refuse', fr: 'Rapaces et charognards (aigles, faucons, buses, vautours, hiboux, etc.)', note: 'Interdits.' },
+        { status: 'refuse', fr: 'Corvidés (corbeaux, corneilles, pies)', note: 'Interdits.' },
+        { status: 'refuse', fr: 'Goélands, mouettes, cormorans, pélicans, cigognes, hérons, huppes', note: 'Interdits.' },
         { status: 'refuse', fr: 'Autruche', lat: 'Struthio camelus', note: 'Explicitement interdite dans la Torah.' },
-        { status: 'refuse', fr: 'Rapaces (aigles, faucons, buses, vautours, hiboux, etc.)', note: 'Interdits.' },
-        { status: 'refuse', fr: 'Corvidés (corbeaux, corneilles, pies…)', note: 'Interdits.' },
-        { status: 'refuse', fr: 'Goélands, mouettes, cormorans, pélicans, cigognes, hérons, huppes, etc.', note: 'Interdits.' },
-        { status: 'refuse', fr: 'La plupart des oiseaux sauvages non domestiqués', note: 'Sans tradition solide, même s’ils peuvent présenter les signes anatomiques.' },
-        { status: 'refuse', fr: 'Oiseaux du Nouveau Monde sans tradition', note: 'Sauf la dinde.' }
+        { status: 'refuse', fr: 'Oiseaux sans aucune tradition', note: 'La quasi-totalité des oiseaux sans tradition, y compris les oiseaux du Nouveau Monde (sauf la dinde).' }
     ];
 
     return { SIGN_CARDS: SIGN_CARDS, CATEGORIES: CATEGORIES, STATUS: STATUS, SIGNS: SIGNS, ANIMALS: ANIMALS, BIRDS: BIRDS, BIRD_SIGNS: BIRD_SIGNS, LOCUSTS: LOCUSTS, LOCUST_SIGNS: LOCUST_SIGNS, MIXTURES_CATS: MIXTURES_CATS, MIXTURES: MIXTURES, CONSISTOIRE_POISSONS: CONSISTOIRE_POISSONS, LAND_GROUPS: LAND_GROUPS, LAND_CONTEMPORARY: LAND_CONTEMPORARY, BIRDS_CASHER_STATUS: BIRDS_CASHER_STATUS, BIRDS_CASHER: BIRDS_CASHER };

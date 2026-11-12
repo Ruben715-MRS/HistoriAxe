@@ -116,10 +116,12 @@ test('animaux terrestres contemporains : groupes connus, noms uniques, filtre', 
 
 test('oiseaux contemporains réputés casher : statuts connus, noms uniques, filtre', () => {
     const B = D.BIRDS_CASHER;
-    assert.strictEqual(B.length, 21);
+    assert.strictEqual(B.length, 22);
     B.forEach(b => assert.ok(D.BIRDS_CASHER_STATUS[b.status] && b.fr && b.fr.trim(), b.fr));
     assert.strictEqual(B.filter(b => b.status === 'courant').length, 6);
-    assert.strictEqual(C.filterCasherBirds({ query: '' }).length, 21);
+    assert.strictEqual(B.filter(b => b.status === 'litigieux').length, 4);
+    assert.strictEqual(C.filterCasherBirds({ query: '' }).length, 22);
+    assert.strictEqual(C.filterCasherBirds({ query: 'barbarie' })[0].status, 'litigieux');
     assert.ok(C.filterCasherBirds({ query: 'dinde' }).some(b => b.fr.startsWith('Dinde')));
     assert.strictEqual(C.filterCasherBirds({ query: 'autruche' })[0].status, 'refuse');
     assert.strictEqual(C.filterCasherBirds({ query: 'Gallus' }).length, 1);

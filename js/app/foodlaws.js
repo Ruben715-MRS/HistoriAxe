@@ -391,13 +391,14 @@ function foodRenderCasherBirdRows() {
     const list = toolEl('food-c-rows');
     toolClear(list);
     rows.forEach(b => {
-        const ok = b.status !== 'refuse';
-        const card = foodNode('article', 'tool-result kor-card food-card ' + (ok ? 'is-pur' : 'is-impur'));
+        // Vert pour les oiseaux acceptés, rouge pour les interdits, neutre pour les cas litigieux.
+        const cls = b.status === 'refuse' ? 'impur' : (b.status === 'litigieux' ? '' : 'pur');
+        const card = foodNode('article', 'tool-result kor-card food-card' + (cls ? ' is-' + cls : ''));
         const head = foodNode('div', 'kor-card-head');
         head.appendChild(foodNode('span', 'kor-situation', b.fr));
         card.appendChild(head);
         const tags = foodNode('div', 'kor-tags');
-        tags.appendChild(foodNode('span', 'kor-tag food-tag-' + (ok ? 'pur' : 'impur'), D.BIRDS_CASHER_STATUS[b.status]));
+        tags.appendChild(foodNode('span', 'kor-tag' + (cls ? ' food-tag-' + cls : ''), D.BIRDS_CASHER_STATUS[b.status]));
         card.appendChild(tags);
         if (b.lat) card.appendChild(foodNode('p', 'tool-small kor-ref', t('tools.food_land_lat', { lat: b.lat })));
         if (b.note) card.appendChild(foodNode('p', 'tool-small', b.note));
