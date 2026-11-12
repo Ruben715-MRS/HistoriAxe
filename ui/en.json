@@ -714,7 +714,17 @@
     "prev_month": "last month",
     "share_btn": "Share my recap",
     "share_copied": "Recap copied to clipboard!",
-    "share_text": "📊 HistoriAxe — {period}: {xp} XP, {games} games won, {days} active days!"
+    "share_text": "📊 HistoriAxe — {period}: {xp} XP, {games} games won, {days} active days!",
+    "open": "📖 Review what we covered",
+    "kicker": "Level {n} · {world}",
+    "kicker_boss": "World review · {world}",
+    "thread": "The big picture",
+    "keys": "Key points",
+    "review": "To review",
+    "review_hint": "These landmarks gave you trouble during the level: read them again at your own pace.",
+    "timeline": "The level's landmarks",
+    "essential_aria": "Essential landmark",
+    "empty": "This lesson has no content yet."
   },
   "tags": {
     "team_label": "Team keywords (5 max.)",
@@ -1817,18 +1827,6 @@
     "next": "Next question",
     "finish": "Finish the lesson",
     "end_lives": "No lives left — finish"
-  },
-  "recap": {
-    "open": "📖 Review what we covered",
-    "kicker": "Level {n} · {world}",
-    "kicker_boss": "World review · {world}",
-    "thread": "The big picture",
-    "keys": "Key points",
-    "review": "To review",
-    "review_hint": "These landmarks gave you trouble during the level: read them again at your own pace.",
-    "timeline": "The level's landmarks",
-    "essential_aria": "Essential landmark",
-    "empty": "This lesson has no content yet."
   },
   "classroom": {
     "title": "Classroom mode",

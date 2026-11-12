@@ -750,7 +750,17 @@
     "prev_month": "le mois dernier",
     "share_btn": "Partager mon récap",
     "share_copied": "Récap copié dans le presse-papiers !",
-    "share_text": "📊 HistoriAxe — {period} : {xp} XP, {games} parties gagnées, {days} jours actifs !"
+    "share_text": "📊 HistoriAxe — {period} : {xp} XP, {games} parties gagnées, {days} jours actifs !",
+    "open": "📖 Revoir ce qu'on a vu",
+    "kicker": "Niveau {n} · {world}",
+    "kicker_boss": "Bilan du monde · {world}",
+    "thread": "Le fil conducteur",
+    "keys": "À retenir",
+    "review": "À revoir",
+    "review_hint": "Ces repères t'ont posé problème pendant le niveau : relis-les tranquillement.",
+    "timeline": "Les repères du niveau",
+    "essential_aria": "Repère incontournable",
+    "empty": "Cette leçon n'a pas encore de contenu."
   },
   "tags": {
     "team_label": "Mots-clés de l'équipe (5 max.)",
@@ -1859,18 +1869,6 @@
     "next": "Question suivante",
     "finish": "Terminer la leçon",
     "end_lives": "Plus de vies — terminer"
-  },
-  "recap": {
-    "open": "📖 Revoir ce qu'on a vu",
-    "kicker": "Niveau {n} · {world}",
-    "kicker_boss": "Bilan du monde · {world}",
-    "thread": "Le fil conducteur",
-    "keys": "À retenir",
-    "review": "À revoir",
-    "review_hint": "Ces repères t'ont posé problème pendant le niveau : relis-les tranquillement.",
-    "timeline": "Les repères du niveau",
-    "essential_aria": "Repère incontournable",
-    "empty": "Cette leçon n'a pas encore de contenu."
   },
   "classroom": {
     "title": "Mode Classe",
