@@ -339,7 +339,7 @@ function initCategories() {
     const todayHtml = layout.today ? `
         <div class="home-today" id="home-today" role="group" aria-label="${escapeHtml(quickLabel('categories.today_title', "Aujourd'hui"))}">
             <button type="button" class="challenge-picker-btn home-today-btn" id="btn-today-siddur">
-                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">סדור</span>
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">סידור</span>
                 <span>${quickLabel('categories.today_siddur', 'Siddour')}</span>
                 <small class="home-today-live" id="home-today-siddur-live"></small>
             </button>

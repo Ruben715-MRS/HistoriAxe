@@ -167,7 +167,7 @@ function sdRenderHome(body) {
     const ctx = sdCtx;
     const hero = sdEl('section', 'sd-hero');
     hero.id = 'sd-hero';
-    const heTitle = sdEl('p', 'sd-hero-he', 'סדור עדות המזרח');
+    const heTitle = sdEl('p', 'sd-hero-he', 'סידור עדות המזרח');
     heTitle.lang = 'he'; heTitle.dir = 'rtl';
     hero.appendChild(heTitle);
     hero.appendChild(sdEl('h3', 'sd-hero-title', t('tools.sd_hero_title')));
