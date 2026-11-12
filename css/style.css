@@ -17474,7 +17474,6 @@ body[data-view-profile="religieux"] .league-btn {
 .sd-section-he { flex: none; font-size: 18px; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; color: var(--muted-text); }
 .sd-section-all .sd-section-fr { font-weight: 700; color: var(--primary-blue); }
 .sd-foot { display: flex; flex-direction: column; gap: 8px; }
-.sd-foot .tool-history-chip { align-self: flex-start; }
 
 .sd-reader { display: flex; flex-direction: column; gap: 12px; }
 .sd-reader-title { margin: 0; font-size: 20px; color: var(--text-dark); }
@@ -17842,7 +17841,6 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .zm-rem-days { margin-top: 4px; }
 
 /* Le 'hamets, la veille de Pessa'h (écran Zmanim) */
-.zm-kotel-link { align-self: flex-start; }
 .zm-hamets { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; background: linear-gradient(160deg, #e8f1ff 0%, #d7e6ff 100%); border: 1px solid #b8d0f5; color: #0b1f4d; }
 .zm-hamets-title { margin: 0; font-size: 15px; font-weight: 700; color: #0b1f4d; }
 .zm-hamets-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 8px 10px; align-items: center; }
@@ -17903,3 +17901,6 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
         color: #fff;
     }
 }
+
+.sd-quick-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.sd-kotel-link { margin: 6px 0 0; padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--muted-text); background: var(--surface-soft, rgba(128,128,128,.12)); border-color: transparent; box-shadow: none; }

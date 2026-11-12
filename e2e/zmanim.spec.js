@@ -34,6 +34,20 @@ async function ouvrirZmanim(page, lieu) {
     expect(await visibleScreen(page)).toBe('screen-tool-zmanim');
 }
 
+// La boussole du Kotel s'ouvre depuis l'écran du Siddour (à droite de « Prier maintenant »).
+async function ouvrirKotel(page, lieu) {
+    await page.evaluate((p) => {
+        localStorage.setItem('zmanimPlace', JSON.stringify(p));
+        showScreen('screen-categories');
+        initCategories();
+    }, lieu);
+    await page.locator('#btn-tools').click();
+    await page.locator('#tool-card-siddur').click();
+    await page.locator('#sd-kotel-link').click();
+    expect(await visibleScreen(page)).toBe('screen-tool-kotel');
+    await page.waitForTimeout(900);
+}
+
 test('sans lieu enregistré : le volet « lieu » est ouvert et aucun horaire n\'est inventé', async ({ page }) => {
     await ouvrirZmanim(page, null);
     await expect(page.locator('#zm-editor')).toBeVisible();
@@ -440,9 +454,7 @@ test('rappels : un décalage « après » (comme le +20 min de CalJ) est propos�
 });
 
 test('boussole du Kotel : cap, distance, déclinaison, choix du calcul, capteur simulé, face au Kotel', async ({ page }) => {
-    await ouvrirZmanim(page, MARSEILLE);
-    await page.waitForTimeout(900);
-    await page.locator('#zm-kotel-link').click();
+    await ouvrirKotel(page, MARSEILLE);
     expect(await visibleScreen(page)).toBe('screen-tool-kotel');
     await page.waitForTimeout(900);
     await expect(page.locator('#screen-tool-kotel')).toContainText('Marseille');
@@ -459,6 +471,8 @@ test('boussole du Kotel : cap, distance, déclinaison, choix du calcul, capteur 
     await page.locator('#kotel-method-great').click();
     await expect(page.locator('#kotel-bearing strong')).toHaveText('106°');
     // le capteur (simulé) : cap magnétique 100° + déclinaison ≈ 2° est = cap vrai ≈ 102° → il faut tourner d'environ 4° à droite
+    // comme sur iPhone : l'autorisation est demandée, et accordée (selon la version de Chromium, la méthode existe et refuse sans geste réel)
+    await page.evaluate(() => { DeviceOrientationEvent.requestPermission = () => Promise.resolve('granted'); });
     await page.locator('#kotel-sensor').click();
     await expect(page.locator('#kotel-sensor')).toHaveCount(0);                // l'autorisation est asynchrone : le bouton disparaît quand le capteur tourne
     await page.evaluate(() => { const e = new Event('deviceorientation'); e.webkitCompassHeading = 100; window.dispatchEvent(e); });
@@ -475,13 +489,12 @@ test('boussole du Kotel : cap, distance, déclinaison, choix du calcul, capteur 
     await expect(page.locator('#kotel-declination')).not.toBeChecked();
     // retour : les capteurs sont arrêtés
     await page.locator('#screen-tool-kotel .back-btn').click();
-    expect(await visibleScreen(page)).toBe('screen-tool-zmanim');
+    expect(await visibleScreen(page)).toBe('screen-tool-siddur');
     expect(await page.evaluate(() => kotelSensor)).toBe('off');
 });
 
 test('boussole du Kotel : à New York, le calcul au grand cercle (54°) et la ligne droite (96°) diffèrent de plus de 40° ; la déclinaison est à l\'ouest', async ({ page }) => {
-    await ouvrirZmanim(page, { name: 'New York', lat: 40.7128, lon: -74.006, elevation: 10, tz: 'America/New_York' });
-    await page.locator('#zm-kotel-link').click();
+    await ouvrirKotel(page, { name: 'New York', lat: 40.7128, lon: -74.006, elevation: 10, tz: 'America/New_York' });
     await page.waitForTimeout(900);
     await expect(page.locator('#kotel-bearing strong')).toHaveText('54°');
     await expect(page.locator('.kt-decl')).toContainText('ouest');

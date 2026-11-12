@@ -101,25 +101,20 @@ function sdFindSection(id) {
     return null;
 }
 
-// Télécharge tout le siddour (le service worker garde les fichiers) : prier sans réseau.
-function sdPrefetch(button, status) {
-    button.disabled = true;
+// Garde tout le siddour (et ses traductions) pour prier sans réseau, sans rien demander : au premier affichage, en arrière-plan, une seule fois
+// (le service worker garde les fichiers lus). Un échec est sans conséquence : on réessaiera à la prochaine ouverture.
+function sdPrecache() {
+    try { if (localStorage.getItem('siddurOffline') === '1') return; } catch (e) { /* stockage indisponible : on essaie quand même */ }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
     const ids = [];
     sdIndex.groups.forEach(g => g.sections.forEach(s => ids.push(s.id)));
-    let done = 0;
-    const step = () => {
-        if (!ids.length) {
-            try { localStorage.setItem('siddurOffline', '1'); } catch (e) { /* idem */ }
-            status.textContent = t('tools.sd_offline_ready');
-            button.disabled = false;
-            return Promise.resolve();
-        }
-        return sdLoadSection(ids.shift()).then(() => {
-            done++;
-            status.textContent = t('tools.sd_offline_progress', { n: done, total: done + ids.length });
-        }).then(step);
+    const next = () => {
+        if (!ids.length) return sdFetchJson(SD_DATA + 'fr/index.json').then(idx => Promise.all(Object.keys(idx.sections || {}).map(sdLoadFr)));
+        return sdLoadSection(ids.shift()).then(next);
     };
-    step().catch(() => { status.textContent = t('tools.sd_offline_failed'); button.disabled = false; });
+    next().then(() => {
+        try { localStorage.setItem('siddurOffline', '1'); } catch (e) { /* idem */ }
+    }).catch(() => { /* hors réseau ou interrompu : à la prochaine ouverture */ });
 }
 
 // --- Entrée de l'écran ---------------------------------------------------------------------------------------------------------------------
@@ -129,7 +124,7 @@ function toolSiddurInit() {
     const body = toolEl('tool-siddur-body');
     toolClear(body);
     body.appendChild(sdEl('p', 'tool-small', t('tools.sd_loading')));
-    sdLoadIndex().then(() => sdRender()).catch(() => {
+    sdLoadIndex().then(() => { sdRender(); setTimeout(sdPrecache, 1500); }).catch(() => {
         toolClear(body);
         body.appendChild(sdEl('p', 'tool-msg', t('tools.sd_load_failed')));
     });
@@ -189,7 +184,15 @@ function sdRenderHome(body) {
     // Le parcours du jour : les trois prières, celle de l'heure en tête
     const current = sdCurrentPrayer();
     const quick = sdEl('section', 'sd-quick');
-    quick.appendChild(sdEl('h3', 'sd-h', t('tools.sd_quick')));
+    const quickHead = sdEl('div', 'sd-quick-head');
+    quickHead.appendChild(sdEl('h3', 'sd-h', t('tools.sd_quick')));
+    // La direction du Kotel : un petit bouton discret à droite du titre (c'est un outil, pas une prière : pas de grande carte)
+    const kotel = sdEl('button', 'tool-history-chip sd-kotel-link', '🧭 ' + t('tools.kotel_link'));
+    kotel.type = 'button';
+    kotel.id = 'sd-kotel-link';
+    kotel.onclick = () => openTool('kotel', 'screen-tool-siddur');
+    quickHead.appendChild(kotel);
+    quick.appendChild(quickHead);
     const row = sdEl('div', 'sd-quick-row');
     SD_PRAYERS.forEach(gid => {
         const group = sdIndex.groups.filter(g => g.id === gid)[0];
@@ -250,20 +253,8 @@ function sdRenderHome(body) {
         body.appendChild(d);
     });
 
-    // Hors-ligne et source
+    // Source
     const foot = sdEl('section', 'sd-foot');
-    const offline = sdEl('button', 'tool-history-chip');
-    offline.type = 'button';
-    offline.id = 'sd-offline';
-    offline.textContent = '⬇️ ' + t('tools.sd_offline');
-    const status = sdEl('p', 'tool-small', '');
-    status.setAttribute('aria-live', 'polite');
-    let ready = false;
-    try { ready = localStorage.getItem('siddurOffline') === '1'; } catch (e) { /* idem */ }
-    if (ready) status.textContent = t('tools.sd_offline_ready');
-    offline.onclick = () => sdPrefetch(offline, status);
-    foot.appendChild(offline);
-    foot.appendChild(status);
     foot.appendChild(sdEl('p', 'tool-small', t('tools.sd_source', { edition: sdIndex.edition })));
     foot.appendChild(sdEl('p', 'tool-small sd-disclaimer', t('tools.sd_disclaimer')));
     body.appendChild(foot);

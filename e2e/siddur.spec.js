@@ -212,3 +212,11 @@ test('\'Hol haMoed : un bouton de l\'accueil ouvre le Hallel et le Moussaf', asy
     await page.locator('#sd-quick-hol-hamoed').click();
     await expect(page.locator('.sd-sec-head')).toHaveCount(2);
 });
+
+test('la boussole du Kotel est à droite de « Prier maintenant » ; plus de bouton de téléchargement (le siddour se garde seul)', async ({ page }) => {
+    await ouvrir(page, '2026-11-11T10:00:00Z');
+    await expect(page.locator('.sd-quick-head #sd-kotel-link')).toContainText('Direction du Kotel');
+    await expect(page.locator('#sd-offline')).toHaveCount(0);
+    await expect(page.locator('#screen-tool-siddur')).not.toContainText('Télécharger');
+    await page.waitForFunction(() => localStorage.getItem('siddurOffline') === '1', null, { timeout: 30000 });
+});

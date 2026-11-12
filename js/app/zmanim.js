@@ -198,14 +198,6 @@ function zmPlaceBar(body) {
     btn.appendChild(zmEl('span', 'zm-placebar-chevron', zmEditing ? '▴' : '▾'));
     btn.onclick = () => { if (!zmPlace) return; zmEditing = !zmEditing; zmRender(); };
     body.appendChild(btn);
-    if (zmPlace && !zmEditing) {
-        // La direction du Kotel : une boussole, à partir du même lieu.
-        const link = zmEl('button', 'tool-history-chip zm-kotel-link', '🧭 ' + t('tools.kotel_link'));
-        link.type = 'button';
-        link.id = 'zm-kotel-link';
-        link.onclick = () => openTool('kotel', 'screen-tool-zmanim');
-        body.appendChild(link);
-    }
 }
 
 function zmUsePlace(place) {
