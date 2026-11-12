@@ -619,6 +619,7 @@
             <div class="expedition-final-actions" id="expedition-final-actions">
                 <button type="button" class="btn expedition-primary hidden" id="expedition-next-level" onclick="expeditionNextLevel()" data-i18n="path.next_level">Niveau suivant</button>
                 <div class="expedition-final-links" id="expedition-final-links">
+                    <button type="button" class="final-link hidden" id="expedition-recap" onclick="expeditionOpenRecap()" data-i18n="recap.open">📖 Revoir ce qu'on a vu</button>
                     <button type="button" class="final-link" id="expedition-share" onclick="expeditionShare()" data-i18n="expedition.share_btn">Partager</button>
                     <button type="button" class="final-link" id="expedition-replay" onclick="expeditionReplay()">Nouvelle expédition</button>
                     <button type="button" class="final-link" id="expedition-leave" onclick="expeditionQuit()">Retour</button>
@@ -653,6 +654,13 @@
                 <button type="button" class="btn" id="lesson-next" onclick="lessonContinue()"></button>
             </div>
         </div>
+    </div>
+
+    <!-- ÉCRAN : LEÇON DE FIN DE NIVEAU du Chemin du Temps (synthèse du niveau — js/app/levelRecap.js, js/pathRecapCore.js, js/pathRecaps.js) -->
+    <div id="screen-level-recap" class="list-screen hidden">
+        <button class="back-btn" onclick="levelRecapBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" id="level-recap-title"></h2>
+        <div class="level-recap" id="level-recap-body" data-focus-target tabindex="-1"></div>
     </div>
 
     <!-- ÉCRAN : BOUTIQUE DE CLIO (costumes de la mascotte, achetés avec les pièces — js/app/rewards.js) -->
@@ -714,6 +722,7 @@
             <p class="path-sheet-best hidden" id="path-sheet-best"></p>
             <p class="path-sheet-lock hidden" id="path-sheet-lock"></p>
             <button type="button" class="btn path-sheet-play" id="path-sheet-play"></button>
+            <button type="button" class="path-sheet-side hidden" id="path-sheet-recap" data-i18n="recap.open">📖 Revoir ce qu'on a vu</button>
             <button type="button" class="path-sheet-side hidden" id="path-sheet-wheel" onclick="openWheel('screen-path')" data-i18n="wheel.entry">🎡 Mini-jeu : la roue des fêtes</button>
             <button type="button" class="path-sheet-side hidden" id="path-sheet-game"></button>
             <button type="button" class="path-sheet-side hidden" id="path-sheet-game-2"></button>
@@ -4928,6 +4937,12 @@
     <script src="js/pathSprites.js"></script>
     <script src="js/pathScenery.js"></script>
     <script src="js/pathLessons.js"></script>
+    <script src="js/pathRecapCore.js"></script>
+    <script src="js/pathRecapsAntiquite.js"></script>
+    <script src="js/pathRecapsMoyenAge.js"></script>
+    <script src="js/pathRecapsModernes.js"></script>
+    <script src="js/pathRecapsIles.js"></script>
+    <script src="js/pathRecaps.js"></script>
     <script src="js/calendarWheel.js"></script>
     <script src="js/eraConverter.js"></script>
     <script src="js/arcadeCore.js"></script>
@@ -4994,6 +5009,7 @@
     <script src="js/app/play-mode.js"></script>
     <script src="js/app/expedition.js"></script>
     <script src="js/app/lesson.js"></script>
+    <script src="js/app/levelRecap.js"></script>
     <script src="js/app/path.js"></script>
     <script src="js/app/wheel.js"></script>
     <script src="js/app/eras.js"></script>

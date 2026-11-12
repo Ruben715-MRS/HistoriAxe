@@ -1832,6 +1832,18 @@
     "finish": "Terminer la leçon",
     "end_lives": "Plus de vies — terminer"
   },
+  "recap": {
+    "open": "📖 Revoir ce qu'on a vu",
+    "kicker": "Niveau {n} · {world}",
+    "kicker_boss": "Bilan du monde · {world}",
+    "thread": "Le fil conducteur",
+    "keys": "À retenir",
+    "review": "À revoir",
+    "review_hint": "Ces repères t'ont posé problème pendant le niveau : relis-les tranquillement.",
+    "timeline": "Les repères du niveau",
+    "essential_aria": "Repère incontournable",
+    "empty": "Cette leçon n'a pas encore de contenu."
+  },
   "classroom": {
     "title": "Mode Classe",
     "desc": "Enseignant : ouvrez une séance, les élèves placent les mêmes cartes en même temps sur leur téléphone.",

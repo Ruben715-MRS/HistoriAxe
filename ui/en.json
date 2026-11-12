@@ -1790,6 +1790,18 @@
     "finish": "Finish the lesson",
     "end_lives": "No lives left — finish"
   },
+  "recap": {
+    "open": "📖 Review what we covered",
+    "kicker": "Level {n} · {world}",
+    "kicker_boss": "World review · {world}",
+    "thread": "The big picture",
+    "keys": "Key points",
+    "review": "To review",
+    "review_hint": "These landmarks gave you trouble during the level: read them again at your own pace.",
+    "timeline": "The level's landmarks",
+    "essential_aria": "Essential landmark",
+    "empty": "This lesson has no content yet."
+  },
   "classroom": {
     "title": "Classroom mode",
     "desc": "Teachers: open a session, students place the same cards at the same time on their phones.",

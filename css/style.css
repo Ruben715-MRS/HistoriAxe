@@ -17887,3 +17887,43 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .kt-settings { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); }
 .kt-check { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--text-dark); }
 .kt-check input { width: 22px; height: 22px; }
+
+/* Chemin du Temps : la leçon de fin de niveau (js/app/levelRecap.js). */
+.level-recap {
+    width: 100%;
+    max-width: 640px;
+    padding-bottom: 32px;
+    outline: none;
+}
+.level-recap-kicker {
+    margin: 0 0 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted, var(--text-dark));
+}
+.level-recap-section {
+    margin: 0 0 14px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid var(--border-soft);
+    background: var(--surface);
+    color: var(--text-dark);
+    box-shadow: var(--card-shadow);
+}
+.level-recap-thread { border-left: 5px solid var(--progress-green); }
+.level-recap-review { border-left: 5px solid var(--danger-red); }
+.level-recap-heading { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+.level-recap-text, .level-recap-hint, .level-recap-empty { margin: 0; font-size: 15px; line-height: 1.55; }
+.level-recap-hint { margin-bottom: 10px; font-size: 14px; }
+.level-recap-list { margin: 0; padding-left: 20px; list-style: disc; font-size: 15px; line-height: 1.5; }
+.level-recap-list li + li { margin-top: 4px; }
+.level-recap-timeline { list-style: none; margin: 0; padding: 0; }
+.level-recap-item { padding: 10px 0; border-top: 1px solid var(--border-soft); }
+.level-recap-item:first-child { border-top: 0; padding-top: 0; }
+.level-recap-item-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.level-recap-year { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 5.5em; }
+.level-recap-name { font-size: 15px; }
+.level-recap-line { margin: 4px 0 0; font-size: 14px; line-height: 1.45; }
