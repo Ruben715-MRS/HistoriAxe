@@ -41,7 +41,7 @@
         },
         {
           "type": "p",
-          "texte": "Au loin, un cortège s’avance lentement. Des centaines de serviteurs balaient le chemin devant lui. Des chanteurs et des danseurs l’accompagnent. Au centre, porté sur une litière couverte d’or et de plumes de perroquet, voici l’homme qu’ils attendent : Atahualpa, le souverain de l’Empire inca, le fils du Soleil, maître de plus de dix millions de sujets. Il vient de gagner une guerre civile. Il ne se méfie pas de cette poignée d’étrangers barbus."
+          "texte": "Au loin, un cortège s’avance lentement. Des centaines de serviteurs balaient le chemin devant lui. Des chanteurs et des danseurs l’accompagnent. Au centre, porté sur une litière couverte d’or et de plumes de perroquet, voici l’homme qu’ils attendent : Atahualpa, le souverain de l’Empire inca, le fils du Soleil, maître de plusieurs millions de sujets. Il vient de gagner une guerre civile. Il ne se méfie pas de cette poignée d’étrangers barbus."
         },
         {
           "type": "p",
@@ -74,7 +74,7 @@
         },
         {
           "type": "p",
-          "texte": "Le nom est bien choisi. En trois générations, Pachacútec, son fils [[Túpac Inca Yupanqui|evt:inca12]] puis son petit-fils [[Huayna Cápac|evt:inca15]] conquièrent un territoire immense. Vers 1525, l’empire s’étire sur plus de 4 000 kilomètres du nord au sud, du sud de la Colombie actuelle jusqu’au centre du Chili, en passant par l’Équateur, le Pérou et la Bolivie. Il compte peut-être dix ou douze millions d’habitants, qui parlent des dizaines de langues différentes."
+          "texte": "Le nom est bien choisi. En trois générations, Pachacútec, son fils [[Túpac Inca Yupanqui|evt:inca12]] puis son petit-fils [[Huayna Cápac|evt:inca15]] conquièrent un territoire immense. Vers 1525, l’empire s’étire sur plus de 4 000 kilomètres du nord au sud, du sud de la Colombie actuelle jusqu’au centre du Chili, en passant par l’Équateur, le Pérou et la Bolivie. Il compte, selon les estimations des historiens, entre six et douze millions d’habitants, qui parlent des dizaines de langues différentes."
         },
         {
           "type": "p",
@@ -154,7 +154,7 @@
         },
         {
           "type": "p",
-          "texte": "La rivalité tourne à la [[guerre civile|evt:inca27]]. Elle dure plusieurs années et elle est atroce. Les armées d’Atahualpa, commandées par trois généraux redoutables, Quizquiz, Chalcuchímac et Rumiñahui, descendent vers le sud de victoire en victoire. En 1532, elles écrasent l’armée de Huáscar près de Cuzco et capturent le souverain. Les vainqueurs massacrent sa famille et ses partisans. Même la momie de l’un des anciens Incas, protecteur du camp adverse, est brûlée."
+          "texte": "La rivalité tourne à la [[guerre civile|evt:inca27]]. Elle dure plusieurs années et elle est atroce. Les armées d’Atahualpa, commandées par deux généraux redoutables, Quizquiz et Chalcuchímac, descendent vers le sud de victoire en victoire, tandis qu’un troisième, Rumiñahui, tient le nord. En 1532, elles écrasent l’armée de Huáscar près de Cuzco et capturent le souverain. Les vainqueurs massacrent sa famille et ses partisans. Même la momie de l’un des anciens Incas, protecteur du camp adverse, est brûlée."
         },
         {
           "type": "p",
@@ -172,11 +172,11 @@
         },
         {
           "type": "p",
-          "texte": "Ces étrangers ont un chef : [[Francisco Pizarro|evt:pan_es_pizarro]]. Il est né vers 1478 à Trujillo, dans l’Estrémadure, une région pauvre de l’Espagne, fils illégitime d’un officier et d’une servante. Il n’a pas fait d’études, il ne sait ni lire ni écrire. Une tradition, peut-être malveillante, raconte qu’il a gardé des porcs dans son enfance."
+          "texte": "Ces étrangers ont un chef : [[Francisco Pizarro|evt:pan_es_pizarro]]. Il est né vers 1475 à Trujillo, dans l’Estrémadure, une région pauvre de l’Espagne, fils illégitime d’un officier et d’une servante. Il n’a pas fait d’études, il ne sait ni lire ni écrire. Une tradition, peut-être malveillante, raconte qu’il a gardé des porcs dans son enfance."
         },
         {
           "type": "p",
-          "texte": "Comme des milliers de jeunes Espagnols sans fortune, il part chercher la richesse dans le Nouveau Monde. Il y arrive en 1502. Il a participé à des dizaines d’expéditions, il était aux côtés de Balboa quand celui-ci a découvert l’océan Pacifique, en 1513. Il s’est installé à Panama, où il est devenu un colon aisé. Mais à plus de quarante-cinq ans, il n’a toujours rien accompli d’éclatant."
+          "texte": "Comme des milliers de jeunes Espagnols sans fortune, il part chercher la richesse dans le Nouveau Monde. Il y arrive en 1502. Il a participé à des dizaines d’expéditions, il était aux côtés de Balboa quand celui-ci a découvert l’océan Pacifique, en 1513. Il s’est installé à Panama, où il est devenu un colon aisé. Mais à près de cinquante ans, il n’a toujours rien accompli d’éclatant."
         },
         {
           "type": "p",
@@ -184,7 +184,7 @@
         },
         {
           "type": "p",
-          "texte": "En 1524, Pizarro s’associe avec un autre aventurier, Diego de Almagro, et un prêtre, Hernando de Luque, qui fournit l’argent. Les deux premières expéditions sont des désastres : marécages, faim, maladies, flèches empoisonnées. Almagro y perd un œil."
+          "texte": "En 1524, Pizarro s’associe avec un autre aventurier, Diego de Almagro, et un prêtre, Hernando de Luque, derrière qui se cache le véritable financier de l’expédition, le juge Gaspar de Espinosa. Les deux premières expéditions sont des désastres : marécages, faim, maladies, flèches empoisonnées. Almagro y perd un œil."
         },
         {
           "type": "h",
@@ -273,7 +273,7 @@
         },
         {
           "type": "p",
-          "texte": "Qu’a donc en tête Atahualpa ? Les sources inca, plus tardives, laissent penser qu’il comptait lui aussi tendre un piège : capturer les étrangers vivants, les sacrifier peut-être, et garder pour lui leurs chevaux. Les deux camps préparent donc, chacun de son côté, la capture de l’autre. Mais un seul des deux s’attend vraiment au combat."
+          "texte": "Qu’a donc en tête Atahualpa ? Des témoins espagnols affirment, d’après ce que l’Inca leur aurait dit en captivité, qu’il comptait lui aussi tendre un piège : capturer les étrangers vivants, en faire des serviteurs ou les sacrifier, et garder leurs chevaux pour l’élevage. Les sources andines, plus tardives, insistent plutôt sur son mépris pour cette poignée d’étrangers. Les deux camps préparent donc, chacun de son côté, la capture de l’autre. Mais un seul des deux s’attend vraiment au combat."
         },
         {
           "type": "p",
