@@ -25,13 +25,11 @@ const root = path.resolve(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 
 const PENDING_SCREENS = new Set([
-    'screen-arcade',
     'screen-fetes',
     'screen-lexgame',
     'screen-trgame',
     'screen-dictgame',
     'screen-gemgame',
-    'screen-tools',
     'screen-tool-eras',
     'screen-tool-roman',
     'screen-tool-centuries',

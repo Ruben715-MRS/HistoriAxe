@@ -995,7 +995,8 @@
     "not_enough": "This theme covers a period still too thinly represented elsewhere in the database for this mode. Try a theme from another period.",
     "challenge_title": "Simultaneity Challenge",
     "challenge_locked": "The Simultaneity Challenge draws on what you have already studied: you are still {missing} event(s) short. Play a game or two and it will unlock by itself.",
-    "challenge_thin": "The events you have met so far cover periods still too thinly represented elsewhere in the database. Explore a few more themes and come back!"
+    "challenge_thin": "The events you have met so far cover periods still too thinly represented elsewhere in the database. Explore a few more themes and come back!",
+    "challenge_desc": "Events you have already met, put back into the history of the world."
   },
   "rounds": {
     "label": "Round length",
@@ -2175,7 +2176,9 @@
     "reflexion_title": "Brain games",
     "reflexion_desc": "No timer: take your time to think.",
     "geo_title": "Geography games",
-    "geo_desc": "The world’s countries and big cities: capitals, flags, maps and figures."
+    "geo_desc": "The world’s countries and big cities: capitals, flags, maps and figures.",
+    "religious_title": "Religious games",
+    "religious_desc": "Hebrew and Aramaic vocabulary, and the chain of the masters of the tradition."
   },
   "memory": {
     "title": "Chronological Memory",
@@ -2654,7 +2657,63 @@
     "history_active_one": "In {year}: one empire or civilisation",
     "history_entity_label": "Empire or civilisation",
     "leaders_mode_pm": "Prime ministers",
-    "leaders_mode_chancelier": "Chancellors"
+    "leaders_mode_chancelier": "Chancellors",
+    "dictionary_title": "Dictionary",
+    "dictionary_desc": "Commonly confused terms, defined precisely. Competition mode.",
+    "citations_title": "Quotations",
+    "citations_desc": "The sentences that marked history: context, source, and what is truly attested.",
+    "calendar_title": "Yearly calendar",
+    "calendar_desc": "The whole year: national holidays and fixed-date Christian feasts.",
+    "onthisday_title": "On this day in history",
+    "onthisday_desc": "The major events of each date, from Antiquity to today.",
+    "leaders_title": "Timeline of heads of state",
+    "leaders_desc": "From Clovis to today: kings, emperors and presidents, by dynasty and by regime.",
+    "physical_title": "Physical map of the world",
+    "physical_desc": "Relief, rivers, seas, straits, canals, lakes, deserts and mountains, and a “Where is…?” game.",
+    "writing_title": "Atlas of writing systems",
+    "writing_desc": "The world's alphabets and writing systems: where they are written, since when, with a text in each script.",
+    "genealogy_title": "Biblical genealogy",
+    "genealogy_desc": "A single tree, from Adam to Jesus: the seventy nations, Abraham, Esau, Moses and Aaron, the judges, the kings and the prophets.",
+    "transmission_title": "Chain of transmission",
+    "transmission_desc": "From Moses to today, through the Mishnah, the Talmud, the Geonim, the Rishonim and the Acharonim: who received the Torah from whom.",
+    "library_title": "Jewish library",
+    "library_desc": "Who wrote what, when and where: Mishnah, Talmud, Midrash, codes, commentaries, Kabbalah.",
+    "hassidout_title": "Hasidism",
+    "hassidout_desc": "From the Baal Shem Tov to today: the masters, the dynasties and their successions.",
+    "food_title": "Pure and impure: animals and foods",
+    "food_desc": "The signs of pure animals, the forbidden birds, the four locusts, the forbidden mixtures.",
+    "statuts_title": "Statuses and unions",
+    "statuts_desc": "Kohen, Levi, challal, mamzer, ger…: the statuses according to Maimonides, and a father · mother · child triangle that tells whether the union is permitted and what status the child receives.",
+    "biblical_title": "Biblical maps",
+    "biblical_desc": "Six maps of the Levant: Abraham, the war of the kings, Jacob, the forty-two stages in the desert, Gerizim and Ebal, the division by tribe.",
+    "korbanot_title": "Offerings and sacrifices",
+    "korbanot_desc": "The korbanot: who offers what, when and how much. Tables to filter and calculate.",
+    "tsaraat_title": "Tzaraat: the biblical affliction",
+    "tsaraat_desc": "The “leprosy” of the Torah, step by step: skin, nethek, garments, houses, purification, and a “kohen” mode.",
+    "commandments_title": "Essential texts: summaries",
+    "commandments_desc": "The Torah, the Mishnah and the commandments, with their sources.",
+    "hcal_title": "Hebrew calendar and holidays",
+    "hcal_desc": "Convert a date, find the holidays of the year (Israel or diaspora), the months and the rule of the lunisolar calendar.",
+    "zm_title": "Zmanim: times of the day",
+    "zm_desc": "Jewish times of the day for any place on Earth: dawn, Shema, midday, Mincha, sunset, candle lighting, end of Shabbat, Daf Yomi.",
+    "kotel_title": "Kotel compass",
+    "kotel_desc": "The direction of the Kotel (Jerusalem) from where you are, using the iPhone compass corrected for magnetic declination.",
+    "sd_title": "Sephardic siddur",
+    "sd_desc": "The weekday siddur, nusach Edot HaMizrach, in vocalized Hebrew: Shacharit, Mincha, Arvit, Birkat HaMazon, Omer… with the day's variant highlighted.",
+    "mkn_title": "Mishkan and Mikdash",
+    "mkn_desc": "The Tabernacle, its court, its utensils, the priestly garments and the Temples: diagrams to touch, with their sources.",
+    "lexicon_title": "French – Hebrew dictionary",
+    "lexicon_desc": "The 2,000 most frequent words of the Bible, in both directions, with their root.",
+    "gemara_title": "French – Aramaic dictionary (Gemara)",
+    "gemara_desc": "The vocabulary of the Gemara, its abbreviations and its sages: questions, sources, reasoning.",
+    "gematria_title": "Gematria",
+    "gematria_desc": "The value of the Hebrew letters of a word, in four calculation modes.",
+    "torah_reader_title": "Torah: the scroll",
+    "torah_reader_desc": "The complete text, parasha after parasha, as on a scroll.",
+    "tanakh_title": "Tanakh: the books",
+    "tanakh_desc": "The 24 books of the Tanakh, verse by verse, with vowels and cantillation marks. Rashi on the Torah.",
+    "physical_game_title": "Relief: where is…?",
+    "physical_game_desc": "Rivers, seas, straits, canals, lakes, deserts and mountains: you are given a name, and you place it on the relief map."
   },
   "geoquiz": {
     "title": "Country quiz",
@@ -3090,5 +3149,25 @@
     "perfect_won": "Perfect score! Clio won her Chinese New Year outfit and is already wearing it.",
     "perfect_owned": "Perfect score! Clio already has her Chinese New Year outfit.",
     "gift_won": "Chinese New Year outfit won! Clio is already wearing it."
+  },
+  "writingquiz": {
+    "card_title": "Writing systems quiz",
+    "card_desc": "Find the origin, the name or the map of the world's alphabets and scripts."
+  },
+  "dictgame": {
+    "title": "Close terms",
+    "desc": "Find the right history or geography term among those that get confused."
+  },
+  "lexgame": {
+    "title": "Words of the Tanakh",
+    "desc": "The Bible's Hebrew vocabulary, from the most frequent to the rarest, and the words absent from the Torah, in vocalized Hebrew."
+  },
+  "gemgame": {
+    "title": "Words of the Gemara",
+    "desc": "Practice the words, abbreviations and sages of the Gemara."
+  },
+  "trgame": {
+    "title": "Masters and students",
+    "desc": "Who received the Torah from whom? Find a sage's teacher, or the odd one out among his students."
   }
 }

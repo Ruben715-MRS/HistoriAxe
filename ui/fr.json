@@ -6389,7 +6389,11 @@
     "cmd_principes_m13_name": "Venaqué : qui absout",
     "cmd_principes_m13_ref": "Exode 34:6-7",
     "cmd_principes_m13_text": "Il absout celui qui revient. Sans repentir, la faute n'est pas effacée.",
-    "cmd_principes_m13_he": "ונקה"
+    "cmd_principes_m13_he": "ונקה",
+    "dictionary_title": "Dictionnaire",
+    "dictionary_desc": "Les termes qu'on confond, définis avec précision. Mode concours.",
+    "citations_title": "Citations",
+    "citations_desc": "Les phrases qui ont marqué l'histoire : contexte, source, et ce qui est vraiment attesté."
   },
   "geoquiz": {
     "title": "Quiz des pays",
