@@ -221,11 +221,7 @@
             out.minchaKetana = seaRise + 9.5 * gra;
             out.plag = seaRise + 10.75 * gra;
             out.chatzotLayla = out.chatzot + 12 * HOUR;
-            if (o.chatzotLayla === 'night') {                                  // le milieu de la nuit : du coucher au lever du lendemain
-                var next = new Date(Date.UTC(y, m - 1, d) + DAY);
-                var riseNext = solarEvent(place, next.getUTCFullYear(), next.getUTCMonth() + 1, next.getUTCDate(), SUNRISE_ALTITUDE, true);
-                out.chatzotLayla = riseNext === null ? null : (seaSet + riseNext) / 2;
-            }
+            if (o.chatzotLayla === 'stars6') out.chatzotLayla = out.tzeit === null ? null : out.tzeit + 6 * HOUR;   // Breslev : 6 heures après la sortie des étoiles
         } else {
             ['shemaGra', 'tefilaGra', 'chatzot', 'minchaGedola', 'minchaKetana', 'plag', 'chatzotLayla'].forEach(function (k) { out[k] = null; });
         }

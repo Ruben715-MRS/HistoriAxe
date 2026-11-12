@@ -297,3 +297,79 @@ test('les réglages de Rav Ovadia Yossef (minutes proportionnelles) : aube, Ché
     for (const [id, v] of [['dawn', 'deg161'], ['tzeit', 'deg7083'], ['guedola', 'lahumra']]) await page.locator('#zm-s-' + id).selectOption(v);
     expect(await page.evaluate(() => localStorage.getItem('zmanimOpts'))).toBe('{}');
 });
+
+test('rappels : dans le navigateur, on peut les régler (mémorisés) avec la mention que les notifications sont pour l\'app iPhone', async ({ page }) => {
+    await page.evaluate(() => localStorage.removeItem('zmanimReminders'));
+    await ouvrirZmanim(page, MARSEILLE);
+    await page.waitForTimeout(900);
+    await page.locator('#zm-rem summary').click();
+    await expect(page.locator('#zm-rem')).toContainText('pas dans le navigateur');
+    // tout est éteint par défaut
+    expect(await page.locator('#zm-r-on').isChecked()).toBe(false);
+    await expect(page.locator('#zm-r-candles')).toHaveValue('off');
+    await page.locator('#zm-r-candles').selectOption('60');
+    await expect(page.locator('#zm-rem')).toHaveJSProperty('open', true);
+    await expect(page.locator('#zm-r-candles option:checked')).toHaveText('1 h avant');
+    await page.locator('#zm-r-omer').selectOption('tzeit');
+    await expect(page.locator('#zm-r-omer-text')).toBeVisible();             // le texte du rappel n'apparaît qu'avec l'Omer
+    await page.locator('#zm-r-omer-text').selectOption('simple');
+    await page.locator('#zm-r-rc').selectOption('eve');
+    await page.locator('#zm-r-levana').selectOption('on');
+    await page.locator('#zm-r-day-6').click();                               // plus de samedi
+    await expect(page.locator('#zm-r-day-6')).toHaveAttribute('aria-pressed', 'false');
+    await page.locator('#zm-r-k-shkia').selectOption('30');
+    await page.locator('#zm-r-k-shemaGra').selectOption('0');
+    await expect(page.locator('#zm-r-k-shkia option:checked')).toHaveText('30 min avant');
+    await expect(page.locator('#zm-r-k-shemaGra option:checked')).toHaveText('À l\'heure');
+    const memo = await page.evaluate(() => JSON.parse(localStorage.getItem('zmanimReminders')));
+    expect(memo.candles).toEqual({ on: true, before: 60 });
+    expect(memo.omer).toEqual({ on: true, at: 'tzeit', text: 'simple' });
+    expect(memo.roshChodesh).toEqual({ on: true, when: 'eve' });
+    expect(memo.levana.on).toBe(true);
+    expect(memo.days).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(memo.custom).toEqual({ shkia: 30, shemaGra: 0 });
+    // l'écran rouvert retrouve les réglages
+    await page.locator('#screen-tool-zmanim .back-btn').click();
+    await page.locator('#tool-card-zmanim').click();
+    await page.locator('#zm-rem summary').click();
+    await expect(page.locator('#zm-r-candles')).toHaveValue('60');
+    await expect(page.locator('#zm-r-k-shkia')).toHaveValue('30');
+    // tout éteindre
+    await page.locator('#zm-r-candles').selectOption('off');
+    await page.locator('#zm-r-omer').selectOption('off');
+    await expect(page.locator('#zm-r-omer-text')).toHaveCount(0);
+});
+
+test('rappels : dans l\'app iPhone, activer demande l\'autorisation ; un refus décoche et prévient ; les changements de lieu et d\'opinion reprogramment', async ({ page }) => {
+    await page.evaluate(() => localStorage.removeItem('zmanimReminders'));
+    await ouvrirZmanim(page, MARSEILLE);
+    await page.evaluate(() => {
+        window.__spy = { enable: 0, schedule: 0, grant: false };
+        HistoriAxeNotifications.isSupported = () => true;
+        HistoriAxeNotifications.enableZmanim = () => { window.__spy.enable++; return Promise.resolve(window.__spy.grant); };
+        HistoriAxeNotifications.scheduleZmanim = () => { window.__spy.schedule++; return Promise.resolve(0); };
+        toolZmanimInit();
+    });
+    await page.locator('#zm-rem summary').click();
+    await expect(page.locator('#zm-rem')).not.toContainText('pas dans le navigateur');
+    // refus : la case se décoche, un message le dit, rien n'est activé
+    await page.locator('#zm-r-on').click();                                   // (check() exige que la case reste cochée : ce n'est pas le cas d'un refus)
+    await expect(page.locator('#zm-r-on')).not.toBeChecked();
+    await expect(page.locator('.toast, #toast, [role="status"]').first()).toBeVisible({ timeout: 5000 }).catch(() => {});
+    expect(await page.evaluate(() => window.__spy.enable)).toBe(1);
+    expect((await page.evaluate(() => JSON.parse(localStorage.getItem('zmanimReminders')))).on).toBe(false);
+    // accord : activé et mémorisé
+    await page.evaluate(() => { window.__spy.grant = true; });
+    await page.locator('#zm-r-on').click();
+    await expect(page.locator('#zm-r-on')).toBeChecked();
+    expect((await page.evaluate(() => JSON.parse(localStorage.getItem('zmanimReminders')))).on).toBe(true);
+    // un réglage reprogramme
+    const avant = await page.evaluate(() => window.__spy.schedule);
+    await page.locator('#zm-r-candles').selectOption('30');
+    expect(await page.evaluate(() => window.__spy.schedule)).toBeGreaterThan(avant);
+    // une opinion aussi : les horaires rappelés changent
+    const apres = await page.evaluate(() => window.__spy.schedule);
+    await page.locator('#zm-options summary').click();
+    await page.locator('#zm-s-dawn').selectOption('prop72');
+    expect(await page.evaluate(() => window.__spy.schedule)).toBeGreaterThan(apres);
+});

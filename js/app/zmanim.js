@@ -23,6 +23,7 @@ let zmHe = false;            // vrai : les noms des horaires en hébreu (bouton 
 try { zmHe = localStorage.getItem('zmanimHebrew') === '1'; } catch (e) { /* stockage indisponible : français */ }
 let zmParasha = null;        // { calendar, parashot } une fois chargés
 let zmParashaLoading = false;
+let zmRem = null;            // les réglages des rappels (voir js/zmanimReminderCore.js)
 let zmHil = null;            // les hilloulot (data/hilloulot/hilloulot.json), une fois chargés
 let zmHilLoading = false;
 
@@ -60,7 +61,7 @@ const ZM_SETTINGS = [
     ['tzeit', ['deg7083', 'deg85', 'zm135', 'min30', 'min40', 'min42']],
     ['havdalah', ['deg85', 'deg7083', 'min42', 'min50', 'min72']],
     ['rabbenuTam', ['deg161', 'prop72', 'min72']],
-    ['chatzotLayla', ['chatzot12', 'night']],
+    ['chatzotLayla', ['chatzot12', 'stars6']],
     ['candles', ['auto', 15, 18, 20, 22, 30, 40]]
 ];
 
@@ -109,6 +110,7 @@ function zmIn(ms) {
 // --- Entrée de l'écran ----------------------------------------------------------------------------------------------------------------
 function toolZmanimInit() {
     zmLoad();
+    zmRemLoad();
     zmFound = null;
     zmEditing = !zmPlace;
     zmDate = zmPlace ? zmToday() : null;
@@ -156,6 +158,7 @@ function zmRender(keepScroll) {
         if (!zmSupported(zmDate)) body.appendChild(zmEl('p', 'tool-msg', t('tools.zm_out_of_range', { min: HebrewCalendarCore.GREGORIAN_MIN, max: HebrewCalendarCore.GREGORIAN_MAX })));
         else zmDay(body);
         zmOptions(body);
+        zmReminders(body);
     }
     body.appendChild(zmEl('p', 'tool-small zm-disclaimer', t('tools.zm_disclaimer')));
     if (keepScroll && scroller) scroller.scrollTop = top;
@@ -205,6 +208,7 @@ function zmUsePlace(place) {
     zmEditing = false;
     zmFound = null;
     zmDate = zmToday();
+    zmResched();
     zmRender();
     window.scrollTo && window.scrollTo(0, 0);
 }
@@ -739,6 +743,128 @@ function zmLevanaCard(body, h) {
 }
 
 // --- Les opinions ---------------------------------------------------------------------------------------------------------------------------------
+// --- Les rappels (notifications de l'iPhone) ------------------------------------------------------------------------------------------------------
+function zmRemLoad() {
+    try { zmRem = ZmanimReminderCore.normalize(JSON.parse(localStorage.getItem('zmanimReminders') || 'null')); } catch (e) { zmRem = ZmanimReminderCore.defaults(); }
+}
+// Enregistre les réglages et reprogramme les notifications (annule les anciennes) : sans effet hors de l'app iPhone.
+function zmRemSave() {
+    zmWrite('zmanimReminders', zmRem);
+    zmResched();
+}
+function zmResched() {
+    try { if (typeof HistoriAxeNotifications !== 'undefined' && HistoriAxeNotifications.scheduleZmanim) HistoriAxeNotifications.scheduleZmanim(); } catch (e) { /* sans rappels : le reste fonctionne */ }
+}
+function zmRemRerender() {
+    zmRender(true);
+    const d = toolEl('zm-rem');
+    if (d) d.open = true;
+}
+
+function zmRemSelect(parent, id, labelText, options, current, onChange) {
+    const wrap = zmEl('div', 'tool-field');
+    const label = zmEl('label', '', labelText);
+    const select = zmEl('select', 'tool-input');
+    select.id = id;
+    label.htmlFor = id;
+    options.forEach(([value, text]) => {
+        const o = document.createElement('option');
+        o.value = String(value);
+        o.textContent = text;
+        select.appendChild(o);
+    });
+    select.value = String(current);
+    select.onchange = () => { onChange(select.value); zmRemSave(); zmRemRerender(); };
+    wrap.appendChild(label);
+    wrap.appendChild(select);
+    parent.appendChild(wrap);
+}
+
+function zmReminders(body) {
+    if (!zmRem) zmRemLoad();
+    const R = ZmanimReminderCore;
+    const details = zmEl('details', 'zm-options zm-rem');
+    details.id = 'zm-rem';
+    details.appendChild(zmEl('summary', '', '🔔 ' + t('tools.zm_rem_title')));
+    const native = typeof HistoriAxeNotifications !== 'undefined' && HistoriAxeNotifications.isSupported && HistoriAxeNotifications.isSupported();
+    details.appendChild(zmEl('p', 'tool-small', t(native ? 'tools.zm_rem_note' : 'tools.zm_rem_note_web')));
+
+    const master = zmEl('label', 'zm-rem-master');
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.id = 'zm-r-on';
+    box.checked = zmRem.on;
+    box.onchange = () => {
+        if (box.checked && native) {
+            HistoriAxeNotifications.enableZmanim().then(ok => {
+                zmRem.on = ok;
+                if (!ok) showToast(t('tools.zm_rem_denied'));
+                zmRemSave();
+                zmRemRerender();
+            });
+            return;
+        }
+        zmRem.on = box.checked;
+        zmRemSave();
+        zmRemRerender();
+    };
+    master.appendChild(box);
+    master.appendChild(document.createTextNode(' ' + t('tools.zm_rem_master')));
+    details.appendChild(master);
+
+    // Bougies
+    zmRemSelect(details, 'zm-r-candles', t('tools.zm_rem_candles'),
+        [['off', t('tools.zm_rem_off')]].concat(R.CANDLE_BEFORE.map(n => [n, n === 60 ? t('tools.zm_rem_before_h') : t('tools.zm_rem_before_n', { n: n })])),
+        zmRem.candles.on ? zmRem.candles.before : 'off',
+        v => { if (v === 'off') zmRem.candles.on = false; else { zmRem.candles.on = true; zmRem.candles.before = Number(v); } });
+    // Omer
+    zmRemSelect(details, 'zm-r-omer', t('tools.zm_rem_omer'),
+        [['off', t('tools.zm_rem_off')], ['tzeit', t('tools.zm_rem_omer_tzeit')], ['shkia', t('tools.zm_rem_omer_shkia')]],
+        zmRem.omer.on ? zmRem.omer.at : 'off',
+        v => { if (v === 'off') zmRem.omer.on = false; else { zmRem.omer.on = true; zmRem.omer.at = v; } });
+    if (zmRem.omer.on) {
+        zmRemSelect(details, 'zm-r-omer-text', t('tools.zm_rem_omer_text'),
+            [['count', t('tools.zm_rem_omer_text_count')], ['simple', t('tools.zm_rem_omer_text_simple')]],
+            zmRem.omer.text, v => { zmRem.omer.text = v; });
+    }
+    // Roch 'Hodesh
+    zmRemSelect(details, 'zm-r-rc', t('tools.zm_rem_rc'),
+        [['off', t('tools.zm_rem_off')], ['eve', t('tools.zm_rem_rc_eve')], ['morning', t('tools.zm_rem_rc_morning')]],
+        zmRem.roshChodesh.on ? zmRem.roshChodesh.when : 'off',
+        v => { if (v === 'off') zmRem.roshChodesh.on = false; else { zmRem.roshChodesh.on = true; zmRem.roshChodesh.when = v; } });
+    // Birkat haLévana
+    zmRemSelect(details, 'zm-r-levana', t('tools.zm_rem_levana'),
+        [['off', t('tools.zm_rem_no')], ['on', t('tools.zm_rem_yes')]],
+        zmRem.levana.on ? 'on' : 'off', v => { zmRem.levana.on = v === 'on'; });
+
+    // Rappels personnalisés : les jours de la semaine, puis chaque horaire avec son décalage
+    details.appendChild(zmEl('h3', 'tool-h', t('tools.zm_rem_custom_title')));
+    details.appendChild(zmEl('p', 'tool-small', t('tools.zm_rem_custom_note')));
+    const days = zmEl('div', 'tool-history-chips zm-rem-days');
+    days.setAttribute('role', 'group');
+    days.setAttribute('aria-label', t('tools.zm_rem_days'));
+    for (let d = 0; d < 7; d++) {
+        const b = zmEl('button', 'tool-history-chip', t('tools.zm_rem_day_' + d));
+        b.type = 'button';
+        b.id = 'zm-r-day-' + d;
+        b.setAttribute('aria-pressed', zmRem.days.indexOf(d) !== -1 ? 'true' : 'false');
+        b.onclick = () => {
+            zmRem.days = zmRem.days.indexOf(d) !== -1 ? zmRem.days.filter(x => x !== d) : zmRem.days.concat([d]).sort();
+            zmRemSave();
+            zmRemRerender();
+        };
+        days.appendChild(b);
+    }
+    details.appendChild(days);
+    R.CUSTOM_KEYS.forEach(key => {
+        zmRemSelect(details, 'zm-r-k-' + key, zmZmanName(key),
+            [['off', t('tools.zm_rem_off')]].concat(R.OFFSETS.map(n => [n, n === 0 ? t('tools.zm_rem_now') : t('tools.zm_rem_before_n', { n: n })])),
+            zmRem.custom[key] === undefined ? 'off' : zmRem.custom[key],
+            v => { if (v === 'off') delete zmRem.custom[key]; else zmRem.custom[key] = Number(v); });
+    });
+    body.appendChild(details);
+}
+
 function zmOptions(body) {
     const details = zmEl('details', 'zm-options');
     details.id = 'zm-options';
@@ -762,6 +888,7 @@ function zmOptions(body) {
             const v = values.find(x => String(x) === select.value);
             if (v === ZmanimCore.DEFAULTS[key]) delete zmOpts[key]; else zmOpts[key] = v;
             zmWrite(ZM_KEYS.opts, zmOpts);
+            zmResched();
             zmRender(true);
             const reopened = toolEl('zm-options');
             if (reopened) reopened.open = true;

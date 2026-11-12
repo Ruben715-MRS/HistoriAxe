@@ -17836,3 +17836,7 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .recit-fiche.is-zoom .recit-fiche-sheet { max-width: none; max-height: 92vh; height: 92vh; padding: 0; overflow: auto; }
 .recit-zoom-img { display: block; width: max(100%, min(1400px, 200vw)); max-width: none; }
 .recit-fiche.is-zoom .recit-fiche-close { position: sticky; float: right; top: 8px; margin: 8px 8px -44px 0; z-index: 2; background: var(--recit-paper); }
+.zm-options .tool-field { margin-top: 8px; }
+.zm-rem-master { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: var(--text-dark); cursor: pointer; }
+.zm-rem-master input { width: 22px; height: 22px; }
+.zm-rem-days { margin-top: 4px; }

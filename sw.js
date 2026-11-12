@@ -12,9 +12,9 @@
 // 'install' recharge tout depuis le réseau. Un pack de langue ou un texte
 // d'UI modifié qui ne s'affiche pas malgré un déploiement réussi est
 // généralement le signe que l'un de ces deux numéros n'a pas été incrémenté.
-const CACHE_VERSION = '1.4.566';
+const CACHE_VERSION = '1.4.567';
 const APP_SHELL_CACHE = `historiaxe-shell-v${CACHE_VERSION}`;
-const DATA_CACHE = 'historiaxe-data-v1.0.211';
+const DATA_CACHE = 'historiaxe-data-v1.0.212';
 
 // Portraits des personnages (assets/portraits/*.jpg, champ `image` des
 // événements). Un cache À PART, et c'est tout l'objet : 'activate' purge tout
@@ -200,6 +200,7 @@ const APP_SHELL_FILES = [
     './js/hebrewCalendarCore.js',
     './js/zmanimCore.js',
     './js/siddurCore.js',
+    './js/zmanimReminderCore.js',
     './js/app/tools.js',
     './js/app/dictionnaire.js',
     './js/app/dictionnaire-game.js',

@@ -414,6 +414,61 @@ var HistoriAxeNotifications = (function () {
         });
     }
 
+    // --- Rappels des Zmanim (bougies, Omer, Roch 'Hodesh, Birkat haLévana, horaires personnalisés) : js/zmanimReminderCore.js dit quoi rappeler et quand,
+    // à partir des réglages de l'écran Zmanim (localStorage : zmanimReminders, zmanimPlace, zmanimOpts). Les rappels des 7 prochains jours (40 au plus : iOS
+    // garde 64 notifications en attente, partagées avec le reste de l'app) sont reprogrammés à chaque ouverture de l'app et à chaque changement de réglage ;
+    // un utilisateur qui ne revient plus n'en reçoit donc plus au bout d'une semaine. Ids 300000 à 300039. Toucher le rappel ouvre l'écran Zmanim.
+    var ZMANIM_BASE_ID = 300000;
+    var ZMANIM_SLOTS = 40;
+    var ZMANIM_ROUTE = 'zmanim';
+
+    function cancelZmanim() {
+        if (!isSupported()) return;
+        try {
+            var ids = [];
+            for (var i = 0; i < ZMANIM_SLOTS; i++) ids.push({ id: ZMANIM_BASE_ID + i });
+            plugin().cancel({ notifications: ids });
+        } catch (e) {}
+    }
+
+    function readJson(key) {
+        try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+    }
+
+    // Reprogramme les rappels des Zmanim (annule d'abord les anciens). Résout vers le nombre de rappels programmés.
+    function scheduleZmanim() {
+        if (!isSupported()) return Promise.resolve(0);
+        cancelZmanim();
+        if (!userEnabled()) return Promise.resolve(0);
+        if (typeof ZmanimReminderCore === 'undefined' || typeof ZmanimCore === 'undefined') return Promise.resolve(0);
+        try {
+            var settings = ZmanimReminderCore.normalize(readJson('zmanimReminders'));
+            var place = ZmanimCore.normalizePlace(readJson('zmanimPlace'));
+            if (!place || !ZmanimReminderCore.anyEnabled(settings)) return Promise.resolve(0);
+            var tFn = (typeof t === 'function') ? t : function (key) { return key; };
+            var lang = currentLang();
+            var list = ZmanimReminderCore.plan(settings, place, readJson('zmanimOpts') || {}, Date.now(), 7);
+            var notifications = list.map(function (item, i) {
+                var d = ZmanimReminderCore.describe(item, tFn, place, lang);
+                return { id: ZMANIM_BASE_ID + i, title: d.title, body: d.body, schedule: { at: new Date(item.at) }, extra: { route: ZMANIM_ROUTE } };
+            });
+            if (!notifications.length) return Promise.resolve(0);
+            plugin().schedule({ notifications: notifications });
+            return Promise.resolve(notifications.length);
+        } catch (e) {
+            return Promise.resolve(0);
+        }
+    }
+
+    // Activation depuis l'écran Zmanim : demande l'autorisation d'iOS (une fenêtre système), puis programme. Résout vers vrai si elle est accordée.
+    function enableZmanim() {
+        if (!isSupported()) return Promise.resolve(false);
+        return requestPermission().then(function (granted) {
+            if (granted) return scheduleZmanim().then(function () { return true; });
+            return false;
+        });
+    }
+
     // --- Toucher une notification : ouvre l'écran voulu. Au démarrage à froid, l'écran d'accueil s'affiche après
     // l'enregistrement de l'écouteur : la route est donc mise en attente, puis appliquée par flushRoute() une fois l'app prête.
     var pendingRoute = null;
@@ -446,6 +501,7 @@ var HistoriAxeNotifications = (function () {
         try {
             if (visible('screen-game') || visible('screen-quiz')) return;
             if (route === ONTHISDAY_ROUTE && typeof openTool === 'function') openTool('onthisday', 'screen-tools');
+            if (route === ZMANIM_ROUTE && typeof openTool === 'function') openTool('zmanim', 'screen-categories');
         } catch (e) {}
     }
 
@@ -484,6 +540,7 @@ var HistoriAxeNotifications = (function () {
         scheduleStreakMilestone();
         scheduleComeback();
         scheduleOnThisDay();
+        scheduleZmanim();
         if (!typeEnabled('duel')) cancelDuelNudges();
     }
 
@@ -542,6 +599,7 @@ var HistoriAxeNotifications = (function () {
         cancel(IDS.STREAK_MILESTONE);
         cancelComeback();
         cancelOnThisDay();
+        cancelZmanim();
         cancelDuelNudges();
     }
 
@@ -556,6 +614,9 @@ var HistoriAxeNotifications = (function () {
         scheduleReviewReminders: scheduleReviewReminders,
         scheduleDuelNudge: scheduleDuelNudge,
         scheduleOnThisDay: scheduleOnThisDay,
+        scheduleZmanim: scheduleZmanim,
+        enableZmanim: enableZmanim,
+        cancelZmanim: cancelZmanim,
         shouldAskOnThisDay: shouldAskOnThisDay,
         answerOnThisDay: answerOnThisDay,
         listenForTaps: listenForTaps,

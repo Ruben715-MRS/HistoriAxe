@@ -393,12 +393,22 @@ test('altitude : « non » donne le lever et le coucher du niveau de la mer', ()
     assert.equal(no.shkia, sea.shkia);
 });
 
-test('minuit de la nuit : 12 heures après midi, ou le milieu du coucher au lever du lendemain', () => {
-    const a = Z.zmanim(MARSEILLE, 2026, 11, 11), b = Z.zmanim(MARSEILLE, 2026, 11, 11, { chatzotLayla: 'night' });
+test('minuit de la nuit : 12 heures après midi (Michna Beroura), ou 6 heures après les étoiles (Breslev)', () => {
+    const a = Z.zmanim(MARSEILLE, 2026, 6, 21), b = Z.zmanim(MARSEILLE, 2026, 6, 21, { chatzotLayla: 'stars6' });
     assert.equal(a.chatzotLayla, a.chatzot + 12 * 3600000);
-    const next = Z.zmanim(MARSEILLE, 2026, 11, 12);
-    assert.ok(Math.abs(b.chatzotLayla - (b.shkia + next.netz) / 2) < 60000);
-    assert.ok(Math.abs(a.chatzotLayla - b.chatzotLayla) < 5 * 60000, 'les deux définitions diffèrent de quelques minutes');
+    assert.equal(b.chatzotLayla, b.tzeit + 6 * 3600000);
+    assert.equal(hhmm(Z.rounded(a, 'chatzotLayla'), MARSEILLE.tz), '01:40');         // CalJ, 21 juin 2026
+});
+
+test('CalJ, Marseille, dimanche 21 juin 2026 : les horaires de référence à une minute près (Rabénou Tam en minutes proportionnelles)', () => {
+    const ref = { alot: '03:59', misheyakir: '04:44', netz: '05:58', shemaMa: '08:49', shemaGra: '09:49', tefilaMa: '10:26', tefilaGra: '11:06', chatzot: '13:40', minchaGedola: '14:19', minchaKetana: '18:10', plag: '19:46', shkia: '21:22', tzeit: '22:06', rabbenuTam: '22:54', chatzotLayla: '01:40' };
+    const z = Z.zmanim(MARSEILLE, 2026, 6, 21, { rabbenuTam: 'prop72' });
+    Object.keys(ref).forEach((key) => near(hhmm(Z.rounded(z, key), MARSEILLE.tz), ref[key], 1, key + ' le 21 juin'));
+    assert.equal(Z.formatDuration(z.shaaGra), '1:16');
+    assert.equal(Z.formatDuration(z.shaaMa), '1:36');
+    // 16,1° et 72 minutes fixes sont loin de CalJ : « prop. » veut bien dire minutes zmaniyot (1,2 heure zmanit)
+    near(hhmm(Z.rounded(Z.zmanim(MARSEILLE, 2026, 6, 21, { rabbenuTam: 'deg161' }), 'rabbenuTam'), MARSEILLE.tz), '23:22', 1, '16,1°');
+    assert.ok(Math.abs(minutes(hhmm(Z.rounded(Z.zmanim(MARSEILLE, 2026, 6, 21, { rabbenuTam: 'min72' }), 'rabbenuTam'), MARSEILLE.tz)) - minutes('22:54')) > 15);
 });
 
 test('les réglages par défaut restent ceux de CalJ à Marseille (aucune régression sur les valeurs de référence)', () => {
