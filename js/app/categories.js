@@ -795,7 +795,12 @@ function createThemeCard(theme, onOpen, opts = {}) {
     card.className = 'data-card';
     const fav = isFavorite(theme.id);
     const badgeHtml = opts.badge != null ? `<span class="data-card-badge">${opts.badge}</span>` : '';
-    const deleteHtml = theme.isCustom ? `<span class="data-card-delete" role="button" tabindex="0" title="${t('themes.delete_theme_title')}">🗑️</span>` : '';
+    // Carte d'un thème personnalisé dans « Mes thèmes personnalisés » (opts.onPlay) : un résumé du contenu et un bouton
+    // « Jouer » direct ; toucher la carte ouvre l'atelier, où l'on supprime le thème.
+    const workshopCard = theme.isCustom && typeof opts.onPlay === 'function';
+    const deleteHtml = theme.isCustom && !workshopCard ? `<span class="data-card-delete" role="button" tabindex="0" title="${t('themes.delete_theme_title')}">🗑️</span>` : '';
+    const metaHtml = workshopCard ? `<small class="data-card-meta">${escapeHtml(customThemeSummary(theme))}</small>` : '';
+    const playHtml = workshopCard ? `<span class="data-card-play${(theme.events || []).length ? '' : ' is-disabled'}" role="button" tabindex="0" ${(theme.events || []).length ? '' : 'aria-disabled="true"'}>${t('custom.play')}</span>` : '';
     // Trois contrôles FRÈRES, et non une carte focalisable qui en contiendrait
     // deux autres : un rôle `button` ne doit pas en contenir un second, les
     // lecteurs d'écran n'exposent alors pas l'intérieur. Le titre est le
@@ -803,10 +808,11 @@ function createThemeCard(theme, onOpen, opts = {}) {
     // et la corbeille les secondaires. La carte garde son clic à la souris et
     // se déclare `data-kbd-proxy` : son équivalent clavier est son titre.
     card.innerHTML = `
-                <span class="data-card-title" role="button" tabindex="0">${escapeHtml(theme.nom)}</span>
+                <span class="data-card-main"><span class="data-card-title" role="button" tabindex="0">${escapeHtml(theme.nom)}</span>${metaHtml}</span>
                 ${badgeHtml}
                 ${deleteHtml}
                 <span class="data-card-fav ${fav ? 'is-fav' : ''}" role="button" tabindex="0" aria-pressed="${fav}" title="${fav ? t('themes.remove_favorite') : t('themes.add_favorite')}">${fav ? '★' : '☆'}</span>
+                ${playHtml}
                 <span class="data-card-icon" aria-hidden="true">›</span>
             `;
     card.dataset.kbdProxy = 'title';
@@ -828,6 +834,14 @@ function createThemeCard(theme, onOpen, opts = {}) {
                 deleteCustomTheme(theme.id);
             };
         }
+    }
+    const playBtn = card.querySelector('.data-card-play');
+    if (playBtn) {
+        playBtn.setAttribute('aria-label', `${t('custom.play')} — ${theme.nom}`);
+        playBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (!playBtn.classList.contains('is-disabled')) opts.onPlay();
+        };
     }
     const favBtn = card.querySelector('.data-card-fav');
     favBtn.onclick = (e) => {

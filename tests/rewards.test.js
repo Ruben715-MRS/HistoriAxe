@@ -231,7 +231,7 @@ test('les costumes de fête : jamais en vente, offerts une fois et enfilés, nom
         assert.equal(R.findItem(c.id).id, c.id);
         assert.ok(!R.costumes().some((w) => w.id === c.id), 'ils ne sont pas parmi les costumes des mondes');
         assert.deepEqual(R.canBuy({ coins: 99999 }, c.id, true), { ok: false, reason: 'special' });
-        for (const lang of ['fr', 'en', 'de', 'es', 'it', 'ja']) {
+        for (const lang of ['fr', 'en']) {
             const ui = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ui', lang + '.json'), 'utf8'));
             assert.ok(ui.rewards.costumes[c.world], `${lang} : nom de ${c.world}`);
         }

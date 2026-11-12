@@ -13,8 +13,16 @@ const AXIS_PALETTE = [
     { name: 'pink', border: '#d81b60' }
 ];
 
+// Pseudo-axe des événements qui n'ont pas d'axe, dans un thème personnalisé qui en a (voir axesScreenList).
+const NO_AXIS = '__none__';
+
 function getAxisColor(axeName) {
     if (!axeName) return null;
+    // Thème personnalisé : la couleur suit la place de l'axe parmi ceux que le joueur a créés, comme dans l'atelier.
+    const current = getCurrentTheme();
+    if (current && current.isCustom && typeof customThemeAxes === 'function' && customThemeAxes(current).includes(axeName)) {
+        return customAxisColor(current, axeName);
+    }
     let axesList = currentThemeAxes;
     if (!axesList || axesList.length === 0) {
         const theme = getCurrentTheme();
@@ -115,7 +123,7 @@ function applyRoundLength(events) {
 function getCurrentThemeEventsForMode() {
     const theme = getCurrentTheme();
     let sourceEvents = (axisFilterActive && selectedAxes.size > 0)
-        ? theme.events.filter(e => selectedAxes.has(e.axe))
+        ? theme.events.filter(e => selectedAxes.has(e.axe || NO_AXIS))
         : theme.events;
     if (essentialFilterActive && theme.essentiel) {
         const essentialIds = new Set(theme.essentiel);
@@ -144,10 +152,18 @@ function initAxes() {
     const sameTheme = selectedAxesThemeId === theme.id;
     currentThemeAxes = axes;
     if (!sameTheme || selectedAxes.size === 0) {
-        selectedAxes = new Set(axes); // nouveau thème (ou état vide) : tout sélectionné par défaut
+        selectedAxes = new Set(axesScreenList(theme)); // nouveau thème (ou état vide) : tout sélectionné par défaut
     }
     selectedAxesThemeId = theme.id;
     renderAxesScreen();
+}
+
+// Les axes proposés à l'écran : ceux du thème, plus « Sans axe » pour un thème personnalisé dont certains
+// événements n'en ont pas — sans quoi « Continuer avec ces axes » les écarterait en silence.
+function axesScreenList(theme) {
+    const list = currentThemeAxes.slice();
+    if (theme.isCustom && list.length && theme.events.some(e => !e.axe)) list.push(NO_AXIS);
+    return list;
 }
 
 function renderAxesScreen() {
@@ -169,20 +185,21 @@ function renderAxesScreen() {
         A11y.activatable(essentialCard);
         essentialZone.appendChild(essentialCard);
     }
-    currentThemeAxes.forEach(axe => {
-        const count = theme.events.filter(e => e.axe === axe).length;
+    const axesList = axesScreenList(theme);
+    axesList.forEach(axe => {
+        const count = theme.events.filter(e => (e.axe || NO_AXIS) === axe).length;
         const essentialCount = theme.essentiel
             ? theme.essentiel.filter(id => theme.events.some(e => e.id === id && e.axe === axe)).length
             : 0;
         const card = document.createElement('div');
         const isSelected = selectedAxes.has(axe);
-        const color = getAxisColor(axe);
+        const color = axe === NO_AXIS ? null : getAxisColor(axe);
         card.className = 'axis-card' + (isSelected ? ' selected' : '');
         if (color) {
             card.dataset.axis = color.name;
         }
         const essentialBadge = theme.essentiel ? `<span class="axis-essentiel-badge">⭐ ${essentialCount}</span>` : '';
-        card.innerHTML = `<h3>${escapeHtml(axe)}</h3><p>${t('categories.events_count', { count })} ${essentialBadge}</p>`;
+        card.innerHTML = `<h3>${escapeHtml(axe === NO_AXIS ? t('custom.axis_none_label') : axe)}</h3><p>${t('categories.events_count', { count })} ${essentialBadge}</p>`;
         card.onclick = () => {
             if (selectedAxes.has(axe)) { selectedAxes.delete(axe); }
             else { selectedAxes.add(axe); }
@@ -196,7 +213,7 @@ function renderAxesScreen() {
         A11y.activatable(card, { role: 'checkbox', checked: isSelected });
         container.appendChild(card);
     });
-    const totalCount = theme.events.filter(e => selectedAxes.has(e.axe)).length;
+    const totalCount = theme.events.filter(e => selectedAxes.has(e.axe || NO_AXIS)).length;
     // Note du thème (renvoi vers un autre panthéon, par exemple) : le premier écran qu'on voit en l'ouvrant.
     const noteBox = document.getElementById('axes-theme-note');
     if (noteBox) {
@@ -213,9 +230,9 @@ function renderAxesScreen() {
 
     // « Tout sélectionner » / « Tout désélectionner » : l'état courant est
     // celui du bouton enfoncé, comme pour le sélecteur de longueur de manche.
-    const allSelected = selectedAxes.size === currentThemeAxes.length;
+    const allSelected = selectedAxes.size === axesList.length;
     const noneSelected = selectedAxes.size === 0;
-    [['axes-select-all', allSelected, () => new Set(currentThemeAxes)],
+    [['axes-select-all', allSelected, () => new Set(axesList)],
      ['axes-select-none', noneSelected, () => new Set()]].forEach(([id, active, next]) => {
         const btn = document.getElementById(id);
         btn.classList.toggle('active', active);

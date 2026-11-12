@@ -34,7 +34,7 @@ function levelRecapItem(item) {
     if (item.essential) {
         const star = levelRecapEl('span', 'level-recap-essential', '⭐');
         star.setAttribute('role', 'img');
-        star.setAttribute('aria-label', t('recap.essential_aria'));
+        star.setAttribute('aria-label', t('levelrecap.essential_aria'));
         head.appendChild(star);
     }
     li.appendChild(head);
@@ -55,37 +55,37 @@ function renderLevelRecap(located, recap) {
     body.innerHTML = '';
 
     body.appendChild(levelRecapEl('p', 'level-recap-kicker',
-        level.boss ? t('recap.kicker_boss', { world: pathWorldTitle(world) }) : t('recap.kicker', { n: level.n, world: pathWorldTitle(world) })));
+        level.boss ? t('levelrecap.kicker_boss', { world: pathWorldTitle(world) }) : t('levelrecap.kicker', { n: level.n, world: pathWorldTitle(world) })));
 
     if (recap.text) {
-        const thread = levelRecapSection(t('recap.thread'), 'level-recap-thread');
+        const thread = levelRecapSection(t('levelrecap.thread'), 'level-recap-thread');
         thread.appendChild(levelRecapEl('p', 'level-recap-text', recap.text));
         body.appendChild(thread);
     }
     if (recap.keys.length) {
-        const keys = levelRecapSection(t('recap.keys'), 'level-recap-keys');
+        const keys = levelRecapSection(t('levelrecap.keys'), 'level-recap-keys');
         const ul = levelRecapEl('ul', 'level-recap-list');
         recap.keys.forEach(k => ul.appendChild(levelRecapEl('li', '', k)));
         keys.appendChild(ul);
         body.appendChild(keys);
     }
     if (recap.review.length) {
-        const review = levelRecapSection(t('recap.review'), 'level-recap-review');
-        review.appendChild(levelRecapEl('p', 'level-recap-hint', t('recap.review_hint')));
+        const review = levelRecapSection(t('levelrecap.review'), 'level-recap-review');
+        review.appendChild(levelRecapEl('p', 'level-recap-hint', t('levelrecap.review_hint')));
         const ul = levelRecapEl('ul', 'level-recap-timeline');
         recap.review.forEach(item => ul.appendChild(levelRecapItem(item)));
         review.appendChild(ul);
         body.appendChild(review);
     }
     if (recap.timeline.length) {
-        const frise = levelRecapSection(t('recap.timeline'), 'level-recap-frise');
+        const frise = levelRecapSection(t('levelrecap.timeline'), 'level-recap-frise');
         const ul = levelRecapEl('ul', 'level-recap-timeline');
         recap.timeline.forEach(item => ul.appendChild(levelRecapItem(item)));
         frise.appendChild(ul);
         body.appendChild(frise);
     }
     if (!recap.text && !recap.timeline.length) {
-        body.appendChild(levelRecapEl('p', 'level-recap-empty', t('recap.empty')));
+        body.appendChild(levelRecapEl('p', 'level-recap-empty', t('levelrecap.empty')));
     }
     body.scrollTop = 0;
 }

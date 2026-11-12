@@ -9,7 +9,7 @@
 // pack de langue explicitement téléchargé avant une mise à jour de
 // ui/<lang>.json resterait bloqué sur son ancien contenu indéfiniment (ce
 // cache n'est jamais revalidé contre le réseau une fois rempli).
-const I18N_DATA_CACHE = 'historiaxe-data-v1.0.216';
+const I18N_DATA_CACHE = 'historiaxe-data-v1.0.220';
 
 // Le nom de chaque langue reste dans sa propre langue (autonyme) — convention
 // standard des sélecteurs de langue, ne dépend jamais de la langue active.
@@ -20,10 +20,6 @@ const I18N_DATA_CACHE = 'historiaxe-data-v1.0.216';
 const AVAILABLE_LANGUAGES = [
     { code: 'fr', name: 'Français', flag: '🇫🇷', version: '1.0.0', sizeVal: '18.8', sizeUnit: 'mb', isDemo: false, isDefault: true, themeCount: 858, eventCount: 26081 },
     { code: 'en', name: 'English', flag: '🇬🇧', version: '1.0.0', sizeVal: '9.3', sizeUnit: 'kb', isDemo: true, isDefault: false, themeCount: 2, eventCount: 20 },
-    { code: 'es', name: 'Español', flag: '🇪🇸', version: '1.0.0', sizeVal: '5.1', sizeUnit: 'kb', isDemo: true, isDefault: false, themeCount: 2, eventCount: 10 },
-    { code: 'de', name: 'Deutsch', flag: '🇩🇪', version: '1.0.0', sizeVal: '6.6', sizeUnit: 'kb', isDemo: true, isDefault: false, themeCount: 2, eventCount: 14 },
-    { code: 'it', name: 'Italiano', flag: '🇮🇹', version: '1.0.0', sizeVal: '5.5', sizeUnit: 'kb', isDemo: true, isDefault: false, themeCount: 2, eventCount: 11 },
-    { code: 'ja', name: '日本語', flag: '🇯🇵', version: '1.0.0', sizeVal: '6.0', sizeUnit: 'kb', isDemo: true, isDefault: false, themeCount: 2, eventCount: 11 }
 ];
 
 // Dictionnaire de secours intégré pour garantir un affichage parfait même hors-ligne
@@ -68,8 +64,10 @@ class I18nManager {
         try {
             const savedLang = localStorage.getItem(LANG_KEY);
             const savedInstalled = JSON.parse(localStorage.getItem(INSTALLED_LANGS_KEY));
+            // Ignore les packs retirés (es, de, it, ja…) restés dans le stockage local.
+            const known = AVAILABLE_LANGUAGES.map(l => l.code);
             if (Array.isArray(savedInstalled) && savedInstalled.includes('fr')) {
-                this.installedLanguages = savedInstalled;
+                this.installedLanguages = savedInstalled.filter(c => known.includes(c));
             } else {
                 this.installedLanguages = ['fr'];
                 localStorage.setItem(INSTALLED_LANGS_KEY, JSON.stringify(this.installedLanguages));
@@ -135,8 +133,14 @@ class I18nManager {
                 console.error('Could not load data pack ' + lang + ':', err);
             }
 
-            if (typeof ensureCustomCategoryInBdd === 'function') ensureCustomCategoryInBdd();
-            else if (typeof bdd !== 'undefined') bdd = window.bdd;
+            // Dans un try/catch : une erreur ici (données locales anciennes ou inattendues) ne doit
+            // jamais empêcher applyTranslations() plus bas, sans quoi les textes statiques restent vides.
+            try {
+                if (typeof ensureCustomCategoryInBdd === 'function') ensureCustomCategoryInBdd();
+                else if (typeof bdd !== 'undefined') bdd = window.bdd;
+            } catch (err) {
+                console.error('ensureCustomCategoryInBdd failed:', err);
+            }
 
             this.currentLang = lang;
             try { localStorage.setItem(LANG_KEY, lang); } catch (e) { }

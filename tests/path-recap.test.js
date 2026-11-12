@@ -88,5 +88,5 @@ test('l\'écran et les scripts de la leçon sont câblés (index.html, service w
     });
     assert.ok(html.includes('id="screen-level-recap"'));
     const fr = JSON.parse(fs.readFileSync(path.join(root, 'ui/fr.json'), 'utf8'));
-    ['open', 'kicker', 'kicker_boss', 'thread', 'keys', 'review', 'review_hint', 'timeline', 'essential_aria', 'empty'].forEach(k => assert.ok(fr.recap[k], 'recap.' + k));
+    ['open', 'kicker', 'kicker_boss', 'thread', 'keys', 'review', 'review_hint', 'timeline', 'essential_aria', 'empty'].forEach(k => assert.ok(fr.levelrecap[k], 'levelrecap.' + k));
 });

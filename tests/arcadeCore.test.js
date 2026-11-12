@@ -555,7 +555,7 @@ test('Difficulté : chaque langue a les textes du sélecteur et la description d
     const fs = require('node:fs');
     const path = require('node:path');
     const games = ['pacman', 'snake', 'tetris', 'hangman', 'scene', 'memory', 'breakout', 'flappy', 'who'];
-    ['fr', 'en', 'de', 'es', 'it', 'ja'].forEach((lang) => {
+    ['fr', 'en'].forEach((lang) => {
         const ui = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ui', lang + '.json'), 'utf8'));
         ['difficulty_label', 'difficulty_easy', 'difficulty_normal', 'difficulty_hard', 'difficulty_hint', 'weighted', 'go'].forEach((k) => {
             assert.ok(ui.arcade && typeof ui.arcade[k] === 'string' && ui.arcade[k], `${lang}: arcade.${k}`);

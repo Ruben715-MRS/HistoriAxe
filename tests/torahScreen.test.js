@@ -64,7 +64,7 @@ test('le rouleau : écran, scripts, registre, précache et textes', () => {
     const reader = read('js/app/torah-reader.js');
     assert.doesNotMatch(reader, /innerHTML/);
     const keys = [...reader.matchAll(/t\('(tools\.torah_reader_[a-z_]+)'/g)].map((m) => m[1].replace(/^tools\./, ''))
-        .concat([...html.matchAll(/data-i18n(?:-attr)?="([^"]*)"/g)].flatMap((m) => m[1].split(',')).map((x) => x.replace(/^[^:]*:/, ''))
+        .concat([...html.matchAll(/data-i18n(?:-attr)?="([^"]*)"/g)].flatMap((m) => m[1].split(/[;,]/)).map((x) => x.replace(/^[^:]*:/, ''))
             .filter((k) => k.startsWith('tools.torah_reader_')).map((k) => k.replace(/^tools\./, '')));
     // Les libellés du bouton voyelles sont choisis par une condition : listés à part.
     const expected = ['torah_reader_title', 'torah_reader_desc', 'torah_reader_vowels_on', 'torah_reader_vowels_off',
