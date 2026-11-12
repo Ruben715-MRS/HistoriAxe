@@ -7,14 +7,15 @@
 // js/foodLawsCore.js (testés), les textes de l'écran sous `tools.food_*` de ui/fr.json. Outil d'étude, pas une décision de halakha. Tout passe par
 // textContent, jamais par du HTML.
 
-const FOOD_TABS = ['signes', 'animaux', 'oiseaux', 'sauterelles', 'melanges', 'poissons'];
+const FOOD_TABS = ['signes', 'animaux', 'oiseaux', 'sauterelles', 'melanges', 'poissons', 'terrestres'];
 let foodTab = 'signes';
 const foodState = {
     animals: { cat: 'all', status: 'all', signs: 'all', query: '' },
     birds: { source: 'all', query: '' },
     locust: [],
     mixtures: { cat: 'all', query: '' },
-    fish: { query: '' }
+    fish: { query: '' },
+    land: { query: '' }
 };
 
 function toolFoodLawsInit() {
@@ -99,7 +100,7 @@ function foodRender() {
     const body = toolEl('tool-food-body');
     toolClear(body);
     body.appendChild(foodNode('p', 'tool-small', t('tools.food_lead_' + foodTab)));
-    ({ signes: foodRenderSigns, animaux: foodRenderAnimals, oiseaux: foodRenderBirds, sauterelles: foodRenderLocusts, melanges: foodRenderMixtures, poissons: foodRenderFish }[foodTab])(body);
+    ({ signes: foodRenderSigns, animaux: foodRenderAnimals, oiseaux: foodRenderBirds, sauterelles: foodRenderLocusts, melanges: foodRenderMixtures, poissons: foodRenderFish, terrestres: foodRenderLand }[foodTab])(body);
 }
 
 // --- 1. Les signes -----------------------------------------------------------------------------------------------------------------
@@ -329,4 +330,40 @@ function foodRenderFishRows() {
         list.appendChild(card);
     });
     toolEl('food-p-msg').textContent = rows.length ? t('tools.food_fish_count', { n: rows.length, total: FoodLawsData.CONSISTOIRE_POISSONS.length }) : t('tools.food_none');
+}
+
+// --- 7. Les animaux terrestres aujourd'hui (compilation de sources, séparée du texte biblique) ---------------------------------------
+function foodRenderLand(body) {
+    const f = foodState.land;
+    body.appendChild(foodNode('p', 'tool-small food-fish-note', t('tools.food_land_note')));
+    body.appendChild(foodSearch('food-t-query', f.query, v => { f.query = v; foodRenderLandRows(); }));
+    body.appendChild(foodResetButton('food-t-reset', () => { Object.assign(f, { query: '' }); foodRender(); }));
+    const msg = foodNode('p', 'tool-msg', '');
+    msg.id = 'food-t-msg';
+    msg.setAttribute('role', 'status');
+    body.appendChild(msg);
+    const list = foodNode('div', 'kor-list');
+    list.id = 'food-t-rows';
+    body.appendChild(list);
+    foodRenderLandRows();
+}
+
+function foodRenderLandRows() {
+    const D = FoodLawsData;
+    const rows = FoodLawsCore.filterLand(foodState.land);
+    const list = toolEl('food-t-rows');
+    toolClear(list);
+    rows.forEach(a => {
+        const card = foodNode('article', 'tool-result kor-card food-card is-pur');
+        const head = foodNode('div', 'kor-card-head');
+        head.appendChild(foodNode('span', 'kor-situation', a.fr));
+        card.appendChild(head);
+        const tags = foodNode('div', 'kor-tags');
+        tags.appendChild(foodNode('span', 'kor-tag', D.LAND_GROUPS[a.group]));
+        card.appendChild(tags);
+        if (a.lat) card.appendChild(foodNode('p', 'tool-small kor-ref', t('tools.food_land_lat', { lat: a.lat })));
+        if (a.note) card.appendChild(foodNode('p', 'tool-small', a.note));
+        list.appendChild(card);
+    });
+    toolEl('food-t-msg').textContent = rows.length ? t('tools.food_land_count', { n: rows.length, total: D.LAND_CONTEMPORARY.length }) : t('tools.food_none');
 }

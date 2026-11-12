@@ -221,5 +221,63 @@
         { fr: 'Vive' }
     ];
 
-    return { SIGN_CARDS: SIGN_CARDS, CATEGORIES: CATEGORIES, STATUS: STATUS, SIGNS: SIGNS, ANIMALS: ANIMALS, BIRDS: BIRDS, BIRD_SIGNS: BIRD_SIGNS, LOCUSTS: LOCUSTS, LOCUST_SIGNS: LOCUST_SIGNS, MIXTURES_CATS: MIXTURES_CATS, MIXTURES: MIXTURES, CONSISTOIRE_POISSONS: CONSISTOIRE_POISSONS };
+    // Animaux terrestres contemporains réputés casher : compilation de plusieurs sources (Torah, Wikipedia, My Jewish Learning, Peninei Halakha,
+    // Chabad, OU, JewFAQ), non officielle et non exhaustive. Les deux signes (rumination et pied fendu) sont requis ; l'espèce ne suffit pas pour la viande
+    // (shehita, bedika, certification). `lat` : nom latin tel que cité ; `note` : précision de la compilation. Relevé tel quel, ordre des groupes conservé.
+    var LAND_GROUPS = { domestique: 'Domestiques', bovides: 'Bovidés sauvages', antilopes: 'Antilopes et gazelles', caprins: 'Chèvres et moutons sauvages', cervides: 'Cervidés', giraffides: 'Giraffidés', autre: 'Autre' };
+    var LAND_CONTEMPORARY = [
+        { group: 'domestique', fr: 'Bœuf / vache', lat: 'Bos taurus', note: 'Toutes les races bovines domestiques.' },
+        { group: 'domestique', fr: 'Zébu', lat: 'Bos indicus' },
+        { group: 'domestique', fr: 'Yak', lat: 'Bos grunniens' },
+        { group: 'domestique', fr: 'Buffle d’eau (buffle asiatique)', lat: 'Bubalus bubalis' },
+        { group: 'domestique', fr: 'Mouton', lat: 'Ovis aries', note: 'Toutes les races ovines.' },
+        { group: 'domestique', fr: 'Chèvre', lat: 'Capra hircus', note: 'Toutes les races caprines.' },
+        { group: 'bovides', fr: 'Bison d’Amérique', lat: 'Bison bison' },
+        { group: 'bovides', fr: 'Bison d’Europe', lat: 'Bison bonasus' },
+        { group: 'bovides', fr: 'Gaur', lat: 'Bos gaurus' },
+        { group: 'bovides', fr: 'Banteng', lat: 'Bos javanicus' },
+        { group: 'bovides', fr: 'Buffle d’Afrique', lat: 'Syncerus caffer' },
+        { group: 'bovides', fr: 'Anoas', lat: 'Bubalus spp.' },
+        { group: 'antilopes', fr: 'Gazelle de montagne', lat: 'Gazella gazella' },
+        { group: 'antilopes', fr: 'Gazelle de Thomson, gazelle de Grant, etc.', note: 'Plusieurs espèces.' },
+        { group: 'antilopes', fr: 'Impala', lat: 'Aepyceros melampus' },
+        { group: 'antilopes', fr: 'Springbok', lat: 'Antidorcas marsupialis' },
+        { group: 'antilopes', fr: 'Oryx', lat: 'Oryx spp.' },
+        { group: 'antilopes', fr: 'Addax', lat: 'Addax nasomaculatus' },
+        { group: 'antilopes', fr: 'Éland', lat: 'Taurotragus oryx' },
+        { group: 'antilopes', fr: 'Koudou', lat: 'Tragelaphus strepsiceros' },
+        { group: 'antilopes', fr: 'Bongo', lat: 'Tragelaphus eurycerus' },
+        { group: 'antilopes', fr: 'Nilgaut', lat: 'Boselaphus tragocamelus' },
+        { group: 'antilopes', fr: 'Antilope quatre cornes', lat: 'Tetracerus quadricornis' },
+        { group: 'antilopes', fr: 'Gnou', lat: 'Connochaetes spp.' },
+        { group: 'antilopes', fr: 'Hartebeest / bubale', lat: 'Alcelaphus buselaphus' },
+        { group: 'antilopes', fr: 'Topi / tsessebe', lat: 'Damaliscus lunatus' },
+        { group: 'antilopes', fr: 'Cobes, waterbuck, lechwe, etc.', lat: 'Kobus spp.' },
+        { group: 'antilopes', fr: 'Dik-dik, oribi, steenbok, etc.', note: 'Petites antilopes ; plusieurs espèces.' },
+        { group: 'antilopes', fr: 'Saïga', lat: 'Saiga tatarica' },
+        { group: 'caprins', fr: 'Bouquetin (ibex)', lat: 'Capra ibex et espèces proches' },
+        { group: 'caprins', fr: 'Chèvre de montagne', lat: 'Oreamnos americanus' },
+        { group: 'caprins', fr: 'Mouflon', lat: 'Ovis orientalis / Ovis gmelini' },
+        { group: 'caprins', fr: 'Argali', lat: 'Ovis ammon' },
+        { group: 'caprins', fr: 'Mouton de Barbarie', lat: 'Ammotragus lervia' },
+        { group: 'caprins', fr: 'Markhor', lat: 'Capra falconeri' },
+        { group: 'caprins', fr: 'Chamois', lat: 'Rupicapra rupicapra' },
+        { group: 'caprins', fr: 'Isard', lat: 'Rupicapra pyrenaica' },
+        { group: 'caprins', fr: 'Takin', lat: 'Budorcas taxicolor' },
+        { group: 'caprins', fr: 'Bœuf musqué', lat: 'Ovibos moschatus' },
+        { group: 'cervides', fr: 'Cerf élaphe', lat: 'Cervus elaphus' },
+        { group: 'cervides', fr: 'Cerf de Virginie', lat: 'Odocoileus virginianus' },
+        { group: 'cervides', fr: 'Cerf mulet', lat: 'Odocoileus hemionus' },
+        { group: 'cervides', fr: 'Daim', lat: 'Dama dama' },
+        { group: 'cervides', fr: 'Chevreuil', lat: 'Capreolus capreolus' },
+        { group: 'cervides', fr: 'Élan', lat: 'Alces alces' },
+        { group: 'cervides', fr: 'Wapiti', lat: 'Cervus canadensis' },
+        { group: 'cervides', fr: 'Renne (caribou)', lat: 'Rangifer tarandus' },
+        { group: 'cervides', fr: 'Cerf sika, cerf axis, muntjacs, etc.', note: 'Nombreuses espèces asiatiques.' },
+        { group: 'giraffides', fr: 'Girafe', lat: 'Giraffa camelopardalis', note: 'Généralement considérée comme casher ; identifiée par certains commentateurs au « zemer ». Très rarement abattue.' },
+        { group: 'giraffides', fr: 'Okapi', lat: 'Okapia johnstoni', note: 'Possède les deux signes.' },
+        { group: 'autre', fr: 'Pronghorn (antilope d’Amérique)', lat: 'Antilocapra americana', note: 'Rumine et a des sabots fendus.' }
+    ];
+
+    return { SIGN_CARDS: SIGN_CARDS, CATEGORIES: CATEGORIES, STATUS: STATUS, SIGNS: SIGNS, ANIMALS: ANIMALS, BIRDS: BIRDS, BIRD_SIGNS: BIRD_SIGNS, LOCUSTS: LOCUSTS, LOCUST_SIGNS: LOCUST_SIGNS, MIXTURES_CATS: MIXTURES_CATS, MIXTURES: MIXTURES, CONSISTOIRE_POISSONS: CONSISTOIRE_POISSONS, LAND_GROUPS: LAND_GROUPS, LAND_CONTEMPORARY: LAND_CONTEMPORARY };
 }));

@@ -100,3 +100,16 @@ test('poissons du Consistoire : 80 entrées, noms uniques, exceptions, filtre', 
     assert.strictEqual(C.filterFish({ query: 'turbot' })[0].fr, 'Barbue');
     assert.strictEqual(C.filterFish({ query: '' }).length, 80);
 });
+
+test('animaux terrestres contemporains : groupes connus, noms uniques, filtre', () => {
+    const L = D.LAND_CONTEMPORARY;
+    assert.strictEqual(L.length, 51);
+    L.forEach(a => assert.ok(D.LAND_GROUPS[a.group] && a.fr && a.fr.trim(), a.fr));
+    assert.strictEqual(L.filter(a => a.group === 'domestique').length, 6);
+    assert.strictEqual(C.filterLand({ query: '' }).length, 51);
+    assert.strictEqual(C.filterLand({ query: 'girafe' }).length, 1);
+    assert.strictEqual(C.filterLand({ query: 'bison' }).length, 2);
+    assert.strictEqual(C.filterLand({ query: 'Bos taurus' }).length, 1);
+    // Aucun camélidé ni cheval dans la liste casher.
+    assert.strictEqual(C.filterLand({ query: 'chameau' }).length, 0);
+});

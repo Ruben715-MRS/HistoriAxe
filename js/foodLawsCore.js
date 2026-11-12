@@ -77,5 +77,15 @@
         });
     }
 
-    return { normalize: normalize, stripNiqqud: stripNiqqud, filterAnimals: filterAnimals, filterBirds: filterBirds, checkLocust: checkLocust, filterMixtures: filterMixtures, filterFish: filterFish };
+    // `f` : { query } ; les animaux terrestres contemporains, filtrés par nom, nom latin, groupe ou mention.
+    function filterLand(f) {
+        f = f || {};
+        var q = active(f.query) ? normalize(f.query) : '';
+        return Data.LAND_CONTEMPORARY.filter(function (a) {
+            if (q && normalize(a.fr + ' ' + (a.lat || '') + ' ' + (Data.LAND_GROUPS[a.group] || '') + ' ' + (a.note || '')).indexOf(q) === -1) return false;
+            return true;
+        });
+    }
+
+    return { normalize: normalize, stripNiqqud: stripNiqqud, filterAnimals: filterAnimals, filterBirds: filterBirds, checkLocust: checkLocust, filterMixtures: filterMixtures, filterFish: filterFish, filterLand: filterLand };
 }));
