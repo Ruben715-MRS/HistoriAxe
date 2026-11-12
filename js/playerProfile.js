@@ -23,6 +23,7 @@ function openPlayerProfileModal() {
     const modal = document.getElementById('modal-player-profile');
     if (!modal) return;
     setPlayerRecordsOpen(false);
+    playerProfileEditPseudo(false);
     renderPlayerProfileStatic();
     renderPlayerIdentifiers();
     modal.classList.remove('hidden');
@@ -471,6 +472,45 @@ function playerTopsRow(label, tops) {
     });
     row.append(name, chips);
     return row;
+}
+
+// Changer de pseudo : l'identifiant joueur et l'équipe ne changent jamais, seul le nom affiché change. Le serveur le met à jour
+// (api/register) ; le classement et les amis affichent alors le nouveau nom.
+function playerProfileEditPseudo(open) {
+    const form = document.getElementById('player-profile-pseudo-form');
+    const btn = document.getElementById('player-profile-pseudo-edit');
+    const status = document.getElementById('player-profile-pseudo-status');
+    if (!form || !btn) return;
+    status.textContent = '';
+    form.hidden = !open;
+    btn.hidden = !!open;
+    if (open) {
+        const input = document.getElementById('player-profile-pseudo-input');
+        const current = pseudoLoad();
+        input.value = current && current !== 'Anonyme' ? current : '';
+        input.focus();
+    }
+}
+
+function playerProfileSavePseudo(event) {
+    if (event) event.preventDefault();
+    const input = document.getElementById('player-profile-pseudo-input');
+    const status = document.getElementById('player-profile-pseudo-status');
+    const name = (input.value || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    if (!name) { status.textContent = t('player_profile.pseudo_empty'); return false; }
+    status.textContent = '';
+    HistoriAxeAPI.register(getOrCreateDeviceId(), name).then(function (res) {
+        if (!res.ok) throw new Error('register');
+        pseudoSave(res.data && res.data.pseudo ? res.data.pseudo : name);
+        document.getElementById('player-profile-name').textContent = pseudoLoad();
+        playerProfileEditPseudo(false);
+        status.textContent = t('player_profile.pseudo_saved');
+        if (typeof renderAccountHeaderBtn === 'function') renderAccountHeaderBtn();
+        if (typeof syncPushProgress === 'function') syncPushProgress();
+    }).catch(function () {
+        status.textContent = t('player_profile.pseudo_error');
+    });
+    return false;
 }
 
 function closePlayerProfileModal() {

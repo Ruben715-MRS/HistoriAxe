@@ -4353,6 +4353,17 @@
                 </div>
                 <div class="player-profile-level" id="player-profile-level"></div>
             </div>
+            <div class="player-profile-pseudo">
+                <button type="button" class="team-copy" id="player-profile-pseudo-edit" onclick="playerProfileEditPseudo(true)"
+                    aria-label="Modifier mon pseudo" data-i18n-attr="aria-label:player_profile.pseudo_edit_aria" data-i18n="player_profile.pseudo_edit">Modifier</button>
+                <form class="player-profile-pseudo-form" id="player-profile-pseudo-form" hidden onsubmit="return playerProfileSavePseudo(event)">
+                    <input type="text" id="player-profile-pseudo-input" maxlength="20" autocomplete="nickname"
+                        aria-label="Mon pseudo" data-i18n-attr="aria-label:player_profile.pseudo_label">
+                    <button type="submit" class="btn" data-i18n="player_profile.save">Enregistrer</button>
+                    <button type="button" class="team-copy" onclick="playerProfileEditPseudo(false)" data-i18n="player_profile.pseudo_cancel">Annuler</button>
+                </form>
+                <small class="settings-hint" id="player-profile-pseudo-status" role="status"></small>
+            </div>
             <div class="player-profile-xp">
                 <div class="player-rank-track"><div class="player-rank-fill" id="player-profile-fill" style="width: 0%;"></div></div>
                 <small id="player-profile-xp"></small>
