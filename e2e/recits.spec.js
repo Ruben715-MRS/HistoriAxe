@@ -5,10 +5,10 @@ test('accueil : la carte « Récits » propose le dernier récit paru et l’ouv
     const carte = page.locator('.recits-home-card');
     await expect(carte).toBeVisible();
     await expect(carte).toContainText('Nouveau récit');
-    await expect(carte).toContainText('La Peste noire');
+    await expect(carte).toContainText('Le procès de Jeanne d’Arc');
     await carte.click();
     await expect(page.locator('#screen-recit')).toBeVisible();
-    await expect(page.locator('#recit-article .recit-title')).toHaveText('La Peste noire');
+    await expect(page.locator('#recit-article .recit-title')).toHaveText('Le procès de Jeanne d’Arc');
 
     // « Retour » ramène à l'accueil, où la carte propose de reprendre la lecture.
     await page.locator('#screen-recit .recit-bar-btn').first().click();
@@ -50,7 +50,7 @@ test('fin du récit : le quiz porte sur les événements du récit et « Retour 
     await expect(page.locator('#recit-bar-title')).toHaveText(/Épilogue/);
     await page.locator('#recit-article .recit-end-btn', { hasText: 'Testez-vous' }).click();
     await expect(page.locator('#screen-modes')).toBeVisible();
-    await expect(page.locator('#modes-header-title')).toHaveText('Récit : La Peste noire');
+    await expect(page.locator('#modes-header-title')).toHaveText('Récit : Le procès de Jeanne d’Arc');
     await page.locator('#screen-modes .back-btn').click();
     await expect(page.locator('#screen-recit')).toBeVisible();
 });
@@ -59,9 +59,9 @@ test('Atelier : le groupe « Lire » mène à la liste des récits', async ({ pa
     await page.locator('#btn-tools').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Récits' }).click();
     await expect(page.locator('#screen-recits')).toBeVisible();
-    await expect(page.locator('#recits-list .recit-card')).toHaveCount(4);
+    await expect(page.locator('#recits-list .recit-card')).toHaveCount(5);
     // Le plus récent en premier.
-    await expect(page.locator('#recits-list .recit-card').first()).toContainText('Peste noire');
+    await expect(page.locator('#recits-list .recit-card').first()).toContainText('Jeanne d’Arc');
     await page.locator('#screen-recits .back-btn').click();
     await expect(page.locator('#screen-tools')).toBeVisible();
 });

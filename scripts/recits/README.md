@@ -8,3 +8,4 @@
 - `cartes_incas.py` : refait les deux cartes de « La conquête de l’Empire inca ».
 - `cartes_cuba.py` : refait les deux cartes de « La crise des missiles de Cuba ».
 - `cartes_peste.py` : refait les deux cartes de « La Peste noire ».
+- `cartes_jeanne.py` : refait les deux cartes du « Procès de Jeanne d’Arc ».

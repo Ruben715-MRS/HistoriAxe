@@ -63,6 +63,22 @@
       "image": "assets/portraits/pan_it_boccace.jpg",
       "imageLegende": "Boccace",
       "publie": "2026-11-12"
+    },
+    {
+      "id": "proces-jeanne",
+      "fichier": "assets/recits/proces-jeanne.json",
+      "titre": "Le procès de Jeanne d’Arc",
+      "sousTitre": "Une jeune fille face à ses juges (Rouen, 1431)",
+      "resume": "En 1431, à Rouen, une jeune fille de dix-neuf ans qui ne sait ni lire ni écrire répond seule, pendant trois mois, aux questions de dizaines de théologiens. Elle a délivré Orléans et fait sacrer Charles VII ; les Anglais veulent la faire condamner comme hérétique. Récit d’un procès dont on connaît presque chaque mot.",
+      "periode": "Moyen Âge",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_fr_jeannedarc.jpg",
+      "imageLegende": "Jeanne d’Arc, enluminure du XVe siècle",
+      "publie": "2026-11-12"
     }
   ]
 }
