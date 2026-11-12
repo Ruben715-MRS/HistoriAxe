@@ -25,7 +25,7 @@
     // Les horaires qu'on peut rappeler (les clés de ZmanimCore.zmanim), dans l'ordre de la journée.
     var CUSTOM_KEYS = ['alot', 'misheyakir', 'netz', 'shemaMa', 'shemaGra', 'tefilaMa', 'tefilaGra', 'chatzot', 'minchaGedola', 'minchaKetana', 'plag', 'shkia', 'tzeit', 'rabbenuTam', 'chatzotLayla'];
     var CANDLE_BEFORE = [15, 20, 30, 45, 60, 90];                 // minutes avant l'allumage
-    var OFFSETS = [0, 5, 10, 15, 20, 30, 45, 60];                 // minutes avant l'horaire (0 : à l'heure)
+    var OFFSETS = [-30, -20, -15, -10, -5, 0, 5, 10, 15, 20, 30, 45, 60];   // minutes AVANT l'horaire (0 : à l'heure ; négatif : APRÈS, comme le « +20 min » de CalJ)
     var MAX_PENDING = 40;                                         // iOS : 64 notifications en attente au plus, partagées avec le reste de l'app
 
     function defaults() {
@@ -203,7 +203,7 @@
         var name = tr('tools.zmr_n_' + item.key);
         return {
             title: name,
-            body: item.offset === 0 ? tr('tools.zmr_custom_now', { time: time }) : tr('tools.zmr_custom_before', { n: item.offset, time: time })
+            body: item.offset === 0 ? tr('tools.zmr_custom_now', { time: time }) : item.offset > 0 ? tr('tools.zmr_custom_before', { n: item.offset, time: time }) : tr('tools.zmr_custom_after', { n: -item.offset, time: time })
         };
     }
 

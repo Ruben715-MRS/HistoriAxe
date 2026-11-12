@@ -419,3 +419,37 @@ test('les réglages par défaut restent ceux de CalJ à Marseille (aucune régre
     assert.equal(Z.DEFAULTS.guedola, 'lahumra');
     assert.equal(Z.DEFAULTS.elevation, 'yes');
 });
+
+// --- Le 'hamets, la veille de Pessa'h (relevés de CalJ : Marseille 2026 et 2027, New York 2027) ---------------------------------------------------
+const NEW_YORK = { lat: 40.7128, lon: -74.006, elevation: 0, tz: 'America/New_York' };
+const HAMETS_REFS = [
+    { place: MARSEILLE, d: [2026, 4, 1], posen: ['10:48', '12:02'], ovadia: ['11:16', '12:34'], habad: ['11:34', '12:38'] },
+    { place: MARSEILLE, d: [2027, 4, 21], posen: ['10:30', '11:49'], ovadia: ['11:00', '12:24'], habad: ['11:20', '12:28'] },
+    { place: NEW_YORK, d: [2027, 4, 21], posen: ['09:52', '11:10'], ovadia: ['10:17', '11:39'], habad: ['10:39', '11:47'] }
+];
+
+test('\'hamets : manger puis brûler, selon Rav Posen, Rav Ovadia Yossef et \'Habad — les 18 horaires relevés dans CalJ, à une minute près', () => {
+    HAMETS_REFS.forEach((r) => {
+        const h = Z.hametsTimes(r.place, ...r.d);
+        ['posen', 'ovadia', 'habad'].forEach((k) => {
+            near(hhmm(h[k].eat, r.place.tz), r[k][0], 1, `${r.place.tz} ${r.d.join('-')} ${k} manger`);
+            near(hhmm(h[k].burn, r.place.tz), r[k][1], 1, `${r.place.tz} ${r.d.join('-')} ${k} brûler`);
+        });
+    });
+});
+
+test('\'hamets : l\'ordre des heures, et \'Habad = 4e et 5e heures zmaniyot du Gra', () => {
+    HAMETS_REFS.forEach((r) => {
+        const h = Z.hametsTimes(r.place, ...r.d), z = Z.zmanim(r.place, ...r.d);
+        ['posen', 'ovadia', 'habad'].forEach((k) => { assert.ok(h[k].eat < h[k].burn, k); assert.ok(h[k].eat > z.netz, k); assert.ok(h[k].burn < z.chatzot, k); });
+        // 'Habad : la 4e heure du Gra est « Heure max Tefila Gra »
+        assert.ok(Math.abs(h.habad.eat - Z.rounded(z, 'tefilaGra')) <= 60000);
+        // ce sont des limites : arrondies vers le bas
+        assert.equal(h.habad.eat % 60000, 0);
+    });
+});
+
+test('\'hamets : sans lever (nuit polaire), rien d\'inventé', () => {
+    const h = Z.hametsTimes({ lat: 69.65, lon: 18.96, elevation: 0, tz: 'Europe/Oslo' }, 2026, 12, 21);
+    assert.deepEqual([h.habad.eat, h.habad.burn, h.posen.eat, h.ovadia.burn], [null, null, null, null]);
+});

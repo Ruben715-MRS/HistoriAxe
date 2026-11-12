@@ -238,6 +238,33 @@
         return out;
     }
 
+    // --- Le 'hamets, la veille de Pessa'h (14 Nisan) ---------------------------------------------------------------------------------------------
+    // Les dernières heures pour MANGER le 'hamets et pour le BRÛLER, selon trois usages, calculés comme dans CalJ (formules retrouvées sur des relevés de
+    // trois lieux et saisons : Marseille 2026 et 2027, New York 2027 ; 36 valeurs à une minute près) :
+    //  - Habad : la fin de la 4e (manger) et de la 5e (brûler) heure zmanit du Gra, à partir du lever ;
+    //  - Rav Posen : les heures dont la durée est celle d'un douzième du temps qui va de l'aube (16,1°) à la sortie des étoiles (7,083°), comptées depuis l'aube ;
+    //  - Rav Ovadia Yossef : depuis l'aube de 72 minutes proportionnelles, avec l'heure de Magen Avraham à 16,1° (un douzième du temps de l'aube à la nuit de 16,1°).
+    // Des limites (« avant lesquelles »), donc arrondies vers le bas. Fixes : elles ne suivent pas les opinions réglées pour les autres horaires.
+    // Retourne { habad, posen, ovadia } : chacun { eat, burn } (instants UTC, ou null).
+    function hametsTimes(place, y, m, d) {
+        var rise = solarEvent(place, y, m, d, SUNRISE_ALTITUDE, true), set = solarEvent(place, y, m, d, SUNRISE_ALTITUDE, false);
+        var none = { eat: null, burn: null };
+        if (rise === null || set === null) return { habad: none, posen: none, ovadia: none };
+        var gra = (set - rise) / 12;
+        var alot161 = solarEvent(place, y, m, d, -16.1, true), dusk161 = solarEvent(place, y, m, d, -16.1, false), stars = solarEvent(place, y, m, d, -7.083, false);
+        var out = { habad: { eat: rise + 4 * gra, burn: rise + 5 * gra }, posen: none, ovadia: none };
+        if (alot161 !== null && stars !== null) {
+            var posenHour = (stars - alot161) / 12;
+            out.posen = { eat: alot161 + 4 * posenHour, burn: alot161 + 5 * posenHour };
+        }
+        if (alot161 !== null && dusk161 !== null) {
+            var maHour = (dusk161 - alot161) / 12, alot72 = rise - 1.2 * gra;
+            out.ovadia = { eat: alot72 + 4 * maHour, burn: alot72 + 5 * maHour };
+        }
+        ['habad', 'posen', 'ovadia'].forEach(function (k) { out[k] = { eat: roundMinute(out[k].eat, 'floor'), burn: roundMinute(out[k].burn, 'floor') }; });
+        return out;
+    }
+
     // Arrondi à la minute (un instant → un instant). 'floor' : vers le bas, 'ceil' : vers le haut, 'round' : au plus proche.
     function roundMinute(ms, mode) {
         if (ms === null || ms === undefined) return null;
@@ -453,7 +480,7 @@
         MASECHTOT: MASECHTOT, DAF_CYCLE_LENGTH: DAF_CYCLE_LENGTH, TEHILIM_DAYS: TEHILIM_DAYS,
         isValidTimeZone: isValidTimeZone, tzOffsetMs: tzOffsetMs, localToUtc: localToUtc, civilDateOf: civilDateOf,
         solarEvent: solarEvent, solarNoon: solarNoon, inIsrael: inIsrael, candleMinutes: candleMinutes,
-        zmanim: zmanim, roundMinute: roundMinute, rounded: rounded, formatTime: formatTime, formatDuration: formatDuration,
+        zmanim: zmanim, hametsTimes: hametsTimes, roundMinute: roundMinute, rounded: rounded, formatTime: formatTime, formatDuration: formatDuration,
         shabbatOf: shabbatOf, dafYomi: dafYomi, tehilimOfDay: tehilimOfDay, noTachanun: noTachanun,
         moladOf: moladOf, levanaWindow: levanaWindow, levanaEvenings: levanaEvenings,
         hilloulotFor: hilloulotFor, normalizePlace: normalizePlace, parseGeocoding: parseGeocoding, sameSpot: sameSpot

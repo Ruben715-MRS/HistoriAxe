@@ -198,6 +198,14 @@ function zmPlaceBar(body) {
     btn.appendChild(zmEl('span', 'zm-placebar-chevron', zmEditing ? '▴' : '▾'));
     btn.onclick = () => { if (!zmPlace) return; zmEditing = !zmEditing; zmRender(); };
     body.appendChild(btn);
+    if (zmPlace && !zmEditing) {
+        // La direction du Kotel : une boussole, à partir du même lieu.
+        const link = zmEl('button', 'tool-history-chip zm-kotel-link', '🧭 ' + t('tools.kotel_link'));
+        link.type = 'button';
+        link.id = 'zm-kotel-link';
+        link.onclick = () => openTool('kotel', 'screen-tool-zmanim');
+        body.appendChild(link);
+    }
 }
 
 function zmUsePlace(place) {
@@ -574,6 +582,7 @@ function zmDay(body) {
     if (zmHe) { hours.dir = 'rtl'; hours.lang = 'he'; }
     body.appendChild(hours);
 
+    zmHametsCard(body, fixed, h, israel);
     zmShabbatCard(body, israel);
     zmLevanaCard(body, h);
 }
@@ -633,6 +642,55 @@ function zmHilloulotCard(body, fixed, isToday) {
         card.appendChild(list);
     }
     if (!zmHe) card.appendChild(zmEl('p', 'tool-small', t('tools.zm_hil_note')));
+    body.appendChild(card);
+}
+
+// --- Le 'hamets, la veille de Pessa'h -----------------------------------------------------------------------------------------------------------
+// Le 14 Nisan : jusqu'à quelle heure manger puis brûler le 'hamets, selon trois usages (ZmanimCore.hametsTimes). Si le 14 tombe un Chabbat, on brûle le vendredi.
+// La veille au soir : bédikat 'hamets (jeudi soir si le 14 tombe un Chabbat).
+function zmHametsCard(body, fixed, h, israel) {
+    const C = HebrewCalendarCore, Z = ZmanimCore;
+    const weekday = C.weekdayOf(fixed);
+    const tomorrow = zmSupported(zmShift(zmDate, 1)) ? C.hebrewFromFixed(fixed + 1) : null;
+    const isEve = h.month === 'Nisan' && h.day === 14;
+    const fridayBeforeShabbatEve = !!tomorrow && tomorrow.month === 'Nisan' && tomorrow.day === 14 && weekday === 5;
+    const bedikaTonight = !!tomorrow && tomorrow.month === 'Nisan' && ((tomorrow.day === 14 && C.weekdayOf(fixed + 1) !== 6) || (tomorrow.day === 13 && C.weekdayOf(fixed + 1) === 5));
+    if (bedikaTonight) {
+        const z = Z.zmanim(zmPlace, zmDate.year, zmDate.month, zmDate.day, zmOpts);
+        const thursday = tomorrow.day === 13;
+        const note = zmEl('section', 'zm-hamets-note');
+        note.id = 'zm-bedika';
+        const time = zmTime(Z.rounded(z, 'tzeit'));
+        const text = zmEl('p', '', '🕯️ ' + (zmHe ? 'בדיקת חמץ הערב, מצאת הכוכבים (' + time + ')' : t(thursday ? 'tools.zm_hamets_bedika_thursday' : 'tools.zm_hamets_bedika', { time: time })));
+        if (zmHe) { text.lang = 'he'; text.dir = 'rtl'; }
+        note.appendChild(text);
+        body.appendChild(note);
+    }
+    if (!isEve && !fridayBeforeShabbatEve) return;
+    const times = Z.hametsTimes(zmPlace, zmDate.year, zmDate.month, zmDate.day);
+    const shabbat = isEve && weekday === 6;
+    const burnOnly = fridayBeforeShabbatEve;
+    const card = zmEl('section', 'zm-hamets');
+    card.id = 'zm-hamets';
+    if (zmHe) card.dir = 'rtl';
+    card.appendChild(zmEl('h3', 'zm-hamets-title', '🫓 ' + (zmHe ? 'ערב פסח: חמץ' : t(burnOnly ? 'tools.zm_hamets_burn_title' : 'tools.zm_hamets_title'))));
+    const grid = zmEl('div', 'zm-hamets-grid');
+    const head = (text) => { const e = zmEl('span', 'zm-hamets-head', text); if (zmHe) e.lang = 'he'; return e; };
+    grid.appendChild(zmEl('span', 'zm-hamets-head', ''));
+    if (!burnOnly) grid.appendChild(head(zmHe ? 'אכילת חמץ' : t('tools.zm_hamets_eat')));
+    if (!shabbat) grid.appendChild(head(zmHe ? 'ביעור חמץ' : t('tools.zm_hamets_burn')));
+    [['posen', 'הרב פוזן'], ['ovadia', 'הרב עובדיה יוסף'], ['habad', 'חב״ד']].forEach(([id, he]) => {
+        const name = zmEl('strong', 'zm-hamets-name', zmHe ? he : t('tools.zm_hamets_' + id));
+        if (zmHe) { name.lang = 'he'; name.dir = 'rtl'; }
+        grid.appendChild(name);
+        const time = (ms) => { const e = zmEl('span', 'zm-hamets-time', zmTime(ms)); e.dir = 'ltr'; return e; };
+        if (!burnOnly) grid.appendChild(time(times[id].eat));
+        if (!shabbat) grid.appendChild(time(times[id].burn));
+    });
+    grid.style.setProperty('--cols', String(1 + (burnOnly || shabbat ? 1 : 2)));
+    card.appendChild(grid);
+    if (shabbat && !zmHe) card.appendChild(zmEl('p', 'tool-small', t('tools.zm_hamets_shabbat')));
+    else if (!zmHe) card.appendChild(zmEl('p', 'tool-small', t('tools.zm_hamets_note')));
     body.appendChild(card);
 }
 
@@ -858,7 +916,7 @@ function zmReminders(body) {
     details.appendChild(days);
     R.CUSTOM_KEYS.forEach(key => {
         zmRemSelect(details, 'zm-r-k-' + key, zmZmanName(key),
-            [['off', t('tools.zm_rem_off')]].concat(R.OFFSETS.map(n => [n, n === 0 ? t('tools.zm_rem_now') : t('tools.zm_rem_before_n', { n: n })])),
+            [['off', t('tools.zm_rem_off')]].concat(R.OFFSETS.map(n => [n, n === 0 ? t('tools.zm_rem_now') : n > 0 ? t('tools.zm_rem_before_n', { n: n }) : t('tools.zm_rem_after_n', { n: -n })])),
             zmRem.custom[key] === undefined ? 'off' : zmRem.custom[key],
             v => { if (v === 'off') delete zmRem.custom[key]; else zmRem.custom[key] = Number(v); });
     });

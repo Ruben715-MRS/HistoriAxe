@@ -1830,6 +1830,10 @@
                 <span class="arcade-card-icon" aria-hidden="true">🌅</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.zm_title"></strong><small data-i18n="tools.zm_desc"></small></span>
             </button>
+            <button type="button" class="arcade-card" id="tool-card-kotel" onclick="openTool('kotel', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">🧭</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.kotel_title"></strong><small data-i18n="tools.kotel_desc"></small></span>
+            </button>
             <button type="button" class="arcade-card" id="tool-card-siddur" onclick="openTool('siddur', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">📖</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.sd_title"></strong><small data-i18n="tools.sd_desc"></small></span>
@@ -2989,6 +2993,15 @@
         <p class="modes-header-subtitle" data-i18n="tools.sd_intro"></p>
         <div class="tool-panel sd-panel">
             <div id="tool-siddur-body" class="sd-body"></div>
+        </div>
+    </div>
+
+    <div id="screen-tool-kotel" class="list-screen hidden">
+        <button class="back-btn" onclick="kotelBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="tools.kotel_title">Boussole du Kotel</h2>
+        <p class="modes-header-subtitle" data-i18n="tools.kotel_intro"></p>
+        <div class="tool-panel kt-panel">
+            <div id="tool-kotel-body" class="kt-body"></div>
         </div>
     </div>
 
@@ -5006,6 +5019,8 @@
     <script src="js/zmanimCore.js"></script>
     <script src="js/siddurCore.js"></script>
     <script src="js/zmanimReminderCore.js"></script>
+    <script src="js/compassCore.js"></script>
+    <script src="js/geomagCore.js"></script>
     <script src="js/app/tools.js"></script>
     <script src="js/app/dictionnaire.js"></script>
     <script src="js/app/dictionnaire-game.js"></script>
@@ -5051,6 +5066,7 @@
     <script src="js/app/hebrew-calendar.js"></script>
     <script src="js/app/zmanim.js"></script>
     <script src="js/app/siddur.js"></script>
+    <script src="js/app/kotel.js"></script>
     <script src="js/mishkanCore.js"></script>
     <script src="js/app/mishkan.js"></script>
     <script src="js/physicalMapsCore.js"></script>

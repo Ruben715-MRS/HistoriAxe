@@ -146,3 +146,17 @@ test('Omer : le texte du rappel — le compte, ou un simple rappel', () => {
     assert.equal(R.describe(simple, tr, MARSEILLE).body, 'tools.zmr_omer_simple');
     assert.match(R.describe(simple, tr, MARSEILLE).title, /zmr_omer_title.*"n":1/);
 });
+
+test('rappels après l\'horaire (le « +20 min » de CalJ) : un décalage négatif, et son texte', () => {
+    assert.ok(R.OFFSETS.includes(-20) && R.OFFSETS.includes(60) && R.OFFSETS.includes(0));
+    assert.equal(R.normalize({ on: true, custom: { shkia: -20 } }).custom.shkia, -20);
+    assert.equal(R.normalize({ on: true, custom: { shkia: -17 } }).custom.shkia, undefined);
+    const list = R.plan(on({ custom: { shkia: -20 } }), MARSEILLE, {}, at(2026, 11, 11, 0), 0);
+    assert.equal(list.length, 1);
+    assert.equal(list[0].at, list[0].time + 20 * 60000, '20 minutes APRÈS le coucher');
+    const tr = (k, p) => k + (p ? JSON.stringify(p) : '');
+    assert.match(R.describe(list[0], tr, MARSEILLE).body, /zmr_custom_after.*"n":20/);
+    // avant : inchangé
+    const before = R.plan(on({ custom: { shkia: 30 } }), MARSEILLE, {}, at(2026, 11, 11, 0), 0);
+    assert.equal(before[0].at, before[0].time - 30 * 60000);
+});
