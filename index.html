@@ -957,6 +957,14 @@
                     <small class="arcade-best" id="arcade-best-hangman"></small>
                 </span>
             </button>
+            <button type="button" class="arcade-card" onclick="openDictionaryGame('screen-arcade')">
+                <span class="arcade-card-icon" aria-hidden="true">📖</span>
+                <span class="arcade-card-text">
+                    <strong data-i18n="dictgame.title"></strong>
+                    <small data-i18n="dictgame.desc"></small>
+                    <small class="arcade-best" id="arcade-best-dictgame"></small>
+                </span>
+            </button>
             </div>
         </section>
         </div>
@@ -1518,6 +1526,48 @@
         </div>
     </div>
 
+    <!-- ÉCRAN : MOTS PROCHES, jeu sur le dictionnaire d'histoire et de géographie (js/app/dictionnaire-game.js, js/dictionnaireGameCore.js) -->
+    <div id="screen-dictgame" class="list-screen hidden">
+        <button class="back-btn" onclick="dictgameBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="dictgame.title">Mots proches</h2>
+        <p class="modes-header-subtitle" id="dictgame-status" role="status"></p>
+        <div id="dictgame-setup" class="lexgame-setup">
+            <div class="lexgame-levels" id="dictgame-modes" role="group" aria-label="Sorte de questions" data-i18n-attr="aria-label:dictgame.modes_aria"></div>
+            <p class="tool-small" id="dictgame-mode-desc"></p>
+            <p class="lexgame-progress-text" id="dictgame-progress-text"></p>
+            <div class="lexgame-bar" id="dictgame-bar" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-labelledby="dictgame-progress-text"><i id="dictgame-bar-fill"></i></div>
+            <p class="tool-small" id="dictgame-today"></p>
+            <div id="dictgame-weak" class="dictgame-weak hidden">
+                <p class="tool-small" id="dictgame-weak-text"></p>
+                <button type="button" class="btn lexgame-dict-btn" id="dictgame-weak-btn" onclick="dictgameStart('weak')" data-i18n="dictgame.weak_play">Réviser mes points faibles</button>
+            </div>
+            <select id="dictgame-domain" class="tool-input" aria-label="Domaine joué" data-i18n-attr="aria-label:dictgame.domain_aria" onchange="dictgameSetDomaine(this.value)"></select>
+            <p class="tool-msg" id="dictgame-loading" role="status"></p>
+            <button type="button" class="btn" id="dictgame-start" onclick="dictgameStart()" data-i18n="arcade.play" disabled>Jouer</button>
+            <p class="tool-small arcade-best" id="dictgame-best"></p>
+            <p class="tool-small" data-i18n="dictgame.how"></p>
+            <p class="tool-small" data-i18n="dictgame.how_memory"></p>
+        </div>
+        <div id="dictgame-play" class="hidden">
+            <p class="cause-question" id="dictgame-question"></p>
+            <p class="dictgame-prompt" id="dictgame-prompt"></p>
+            <div class="cause-cards" id="dictgame-options"></div>
+            <div class="wheel-feedback hidden" id="dictgame-feedback" role="status">
+                <strong id="dictgame-feedback-title"></strong>
+                <div id="dictgame-feedback-body"></div>
+                <div class="lexgame-actions">
+                    <button type="button" class="btn" id="dictgame-next" onclick="dictgameContinue()"></button>
+                </div>
+            </div>
+        </div>
+        <div class="arcade-over hidden" id="dictgame-over">
+            <h3 data-i18n="arcade.over">Partie terminée</h3>
+            <p id="dictgame-over-text"></p>
+            <p id="dictgame-over-progress"></p>
+            <button type="button" class="btn" onclick="dictgameSetup()" data-i18n="arcade.replay">Rejouer</button>
+        </div>
+    </div>
+
     <!-- ÉCRAN : MOTS DE LA GUÉMARA, jeu d'entraînement sur le dictionnaire araméen (js/app/gemara-game.js, js/gemaraGameCore.js) -->
     <div id="screen-gemgame" class="list-screen hidden">
         <button class="back-btn" onclick="gemgameBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
@@ -1636,6 +1686,15 @@
         <button class="back-btn" onclick="toolsHubBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.title">Atelier</h2>
         <p class="modes-header-subtitle" data-i18n="tools.subtitle">Convertisseurs, calendriers, repères et cartes pour les cours d'histoire.</p>
+        <section class="tools-group" aria-labelledby="tools-group-read">
+            <h3 class="modes-group-title modes-group-static" id="tools-group-read" data-i18n="recits.group_read">Lire</h3>
+            <div class="arcade-menu">
+            <button type="button" class="arcade-card" onclick="openRecits('screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">📖</span>
+                <span class="arcade-card-text"><strong data-i18n="recits.title">Récits</strong><small data-i18n="recits.tools_desc"></small></span>
+            </button>
+            </div>
+        </section>
         <section class="tools-group" aria-labelledby="tools-group-convert">
             <h3 class="modes-group-title modes-group-static" id="tools-group-convert" data-i18n="tools.group_convert"></h3>
             <div class="arcade-menu">
@@ -1732,7 +1791,7 @@
                 <span class="arcade-card-text"><strong data-i18n="tools.library_title"></strong><small data-i18n="tools.library_desc"></small></span>
             </button>
             <button type="button" class="arcade-card" onclick="openTool('hassidout', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">📿</span>
+                <span class="arcade-card-icon" aria-hidden="true">🎶</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.hassidout_title"></strong><small data-i18n="tools.hassidout_desc"></small></span>
             </button>
             <button type="button" class="arcade-card" onclick="openTool('foodlaws', 'screen-tools')">
@@ -1744,7 +1803,7 @@
                 <span class="arcade-card-text"><strong data-i18n="tools.statuts_title"></strong><small data-i18n="tools.statuts_desc"></small></span>
             </button>
             <button type="button" class="arcade-card" onclick="openTool('biblical', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">📜</span>
+                <span class="arcade-card-icon" aria-hidden="true">🗺️</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.biblical_title"></strong><small data-i18n="tools.biblical_desc"></small></span>
             </button>
             <button type="button" class="arcade-card" onclick="openTool('measures', 'screen-tools')">
@@ -1764,11 +1823,11 @@
                 <span class="arcade-card-text"><strong data-i18n="tools.commandments_title"></strong><small data-i18n="tools.commandments_desc"></small></span>
             </button>
             <button type="button" class="arcade-card" onclick="openTool('hebrewCalendar', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">🕯️</span>
+                <span class="arcade-card-icon" aria-hidden="true">🗓️</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.hcal_title"></strong><small data-i18n="tools.hcal_desc"></small></span>
             </button>
             <button type="button" class="arcade-card" id="tool-card-zmanim" onclick="openTool('zmanim', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">🕰️</span>
+                <span class="arcade-card-icon" aria-hidden="true">🌅</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.zm_title"></strong><small data-i18n="tools.zm_desc"></small></span>
             </button>
             <button type="button" class="arcade-card" id="tool-card-siddur" onclick="openTool('siddur', 'screen-tools')">
@@ -1780,11 +1839,11 @@
                 <span class="arcade-card-text"><strong data-i18n="tools.mkn_title"></strong><small data-i18n="tools.mkn_desc"></small></span>
             </button>
             <button type="button" class="arcade-card" onclick="openTool('lexicon', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">📖</span>
+                <span class="arcade-card-icon" aria-hidden="true">🔤</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.lexicon_title"></strong><small data-i18n="tools.lexicon_desc"></small></span>
             </button>
             <button type="button" class="arcade-card" onclick="openTool('gemara', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">📚</span>
+                <span class="arcade-card-icon" aria-hidden="true">🗣️</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.gemara_title"></strong><small data-i18n="tools.gemara_desc"></small></span>
             </button>
             <button type="button" class="arcade-card" onclick="openTool('gematria', 'screen-tools')">
@@ -1998,6 +2057,32 @@
     <div id="screen-rapport" class="list-screen hidden">
         <button class="back-btn" onclick="closeRapport()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <iframe id="rapport-frame" class="rapport-frame" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" title=""></iframe>
+    </div>
+
+    <!-- ÉCRANS : RÉCITS (voir js/app/recits.js) : la liste, puis le lecteur, et la fiche d'un mot souligné -->
+    <div id="screen-recits" class="list-screen hidden">
+        <button class="back-btn" onclick="recitsListBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="recits.title">Récits</h2>
+        <p class="modes-header-subtitle" data-i18n="recits.subtitle">De longs récits d’histoire, à lire comme un livre, puis à tester.</p>
+        <div id="recits-list" class="recits-list"></div>
+    </div>
+    <div id="screen-recit" class="list-screen recit-screen hidden" onscroll="recitOnScroll()">
+        <div class="recit-bar">
+            <button type="button" class="recit-bar-btn" onclick="recitBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+            <div class="recit-bar-center">
+                <div id="recit-dots" class="recit-dots"></div>
+                <div id="recit-bar-title" class="recit-bar-title"></div>
+            </div>
+            <button type="button" class="recit-bar-btn recit-size-btn" onclick="recitCycleSize()" aria-label="Taille du texte" data-i18n-attr="aria-label:recits.text_size" title="Taille du texte">Aa</button>
+        </div>
+        <article id="recit-article" class="recit-article" lang="fr"></article>
+    </div>
+    <div id="recit-fiche" class="recit-fiche hidden" role="dialog" aria-modal="true" aria-labelledby="recit-fiche-title">
+        <div class="recit-fiche-backdrop"></div>
+        <div class="recit-fiche-sheet">
+            <button type="button" id="recit-fiche-close" class="recit-fiche-close" onclick="recitCloseFiche()" aria-label="Fermer" data-i18n-attr="aria-label:recits.close">×</button>
+            <div id="recit-fiche-body"></div>
+        </div>
     </div>
 
     <!-- ÉCRAN : VILLES DU MONDE (voir js/modes/cities.js) -->
@@ -2329,6 +2414,7 @@
             <select id="dict-domain" class="tool-input" aria-label="Domaine" onchange="dictionaryRender()"></select>
             <label class="dict-toggle"><input type="checkbox" id="dict-concours" onchange="dictionaryToggleConcours(this.checked)"> Mode concours</label>
         </div>
+        <button type="button" class="btn lex-train-btn" onclick="openDictionaryGame('screen-tool-dictionary')"><span data-i18n="dictgame.train">S'entraîner : Mots proches</span></button>
         <nav class="dict-letters" id="dict-letters" aria-label="Aller à une lettre"></nav>
         <p class="tool-msg" id="dict-status" role="status"></p>
         <div class="dict-list" id="dict-list"></div>
@@ -2601,7 +2687,7 @@
 
     <div id="screen-tool-commandments" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('commandments')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="tools.commandments_title">Textes essentiels</h2>
+        <h2 class="header-title" data-i18n="tools.commandments_title">Textes essentiels : synthèses</h2>
         <p class="modes-header-subtitle" data-i18n="tools.commandments_intro"></p>
         <div class="tool-panel cmd-panel">
             <div class="cmd-toolbar">
@@ -4873,6 +4959,8 @@
     <script src="js/app/first-profile.js"></script>
     <script src="js/app/themes-screens.js"></script>
     <script src="js/app/rapports.js"></script>
+    <script src="js/recitsCore.js"></script>
+    <script src="js/app/recits.js"></script>
     <script src="js/app/game-start.js"></script>
     <script src="js/modes/quiz.js"></script>
     <script src="js/modes/simultaneity.js"></script>
@@ -4908,6 +4996,7 @@
     <script src="js/periodSystems.js"></script>
     <script src="js/toolsCore.js"></script>
     <script src="js/dictionnaireCore.js"></script>
+    <script src="js/dictionnaireGameCore.js"></script>
     <script src="js/citationsCore.js"></script>
     <script src="js/countriesCore.js"></script>
     <script src="js/geoQuizCore.js"></script>
@@ -4918,6 +5007,7 @@
     <script src="js/siddurCore.js"></script>
     <script src="js/app/tools.js"></script>
     <script src="js/app/dictionnaire.js"></script>
+    <script src="js/app/dictionnaire-game.js"></script>
     <script src="js/app/citations.js"></script>
     <script src="js/app/countries.js"></script>
     <script src="js/cityGameCore.js"></script>

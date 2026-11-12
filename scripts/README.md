@@ -15,6 +15,7 @@ Outils du projet. Ce qui est là sert encore ; le reste a été retiré (voir pl
 | `prix/` + `build_prix.py` | sources des thèmes de « Prix et récompenses » hors Nobel (Oscars, festivals, prix littéraires, scientifiques, sportifs, musicaux), un JSON par thème, et leur écriture dans `data/fr.json` : `python3 scripts/build_prix.py` (`--check` valide, `--verify` compare) |
 | `capes/` + `build_capes.py` | sources des événements des 23 thèmes de « CAPES & Agrégation » (un JSON par thème, voir `capes/README.md`) et leur écriture dans `data/fr.json` : `python3 scripts/build_capes.py` (`--check` valide, `--verify` compare, `--export` réécrit les sources depuis le JSON) |
 | `fetch_portraits.py`, `search_portraits.py` | collecte des portraits (Wikimedia) |
+| `recits/` | outils des « Récits » (voir `recits/README.md`) : les cartes de chaque récit (`cartes_*.py`, dépendent de `shapely`) |
 | `geo/` | chaîne de géolocalisation des événements → `assets/geo/events-geo.json` (voir `geo/README.md`) |
 | `transport/` | génération du thème « Grandes catastrophes de transport » |
 | `veille/` | veille d'actualité, lecture seule : `dirigeants.js` (chefs d'État et de gouvernement), `prix.py` (lauréats des prix suivis, calendrier dans `calendrier_prix.json`), `transport.py` (couverture des catastrophes de transport). Rapports datés dans `veille/rapports/`. Aucune donnée modifiée : les ajouts se font après validation |

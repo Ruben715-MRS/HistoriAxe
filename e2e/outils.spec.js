@@ -26,16 +26,17 @@ async function ouvrir(page, texte) {
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
     await page.locator('#btn-tools').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(35);
+    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(36);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
-    await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(5);
-    await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
-    await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card')).toHaveCount(20);
+    await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(6);
+    await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Lire', 'Convertir et calculer', 'Calendriers', 'Repères', 'Cartes', 'Bible et tradition']);
+    await expect(page.locator('#screen-tools .tools-group').nth(0).locator('.arcade-card')).toHaveCount(1);
+    await expect(page.locator('#screen-tools .tools-group').nth(1).locator('.arcade-card')).toHaveCount(4);
+    await expect(page.locator('#screen-tools .tools-group').nth(5).locator('.arcade-card')).toHaveCount(20);
     // L'ordre : les personnes, les lieux, les mesures, les offrandes (du concret), puis trois sections purement littéraires : les textes, le dictionnaire, la guématria (le dictionnaire avant la guématria, vers laquelle il renvoie).
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Bibliothèque juive', 'Hassidout', 'Pur et impur : animaux et aliments', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Tsaraat : la plaie biblique', 'Textes essentiels', 'Calendrier hébraïque et fêtes', 'Zmanim : horaires du jour', 'Siddour séfarade', 'Michkan et Mikdash', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria', 'Torah : le rouleau', 'Tanakh : les livres']);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
-    await expect(page.locator('#screen-tools .tools-group').nth(4).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
+    await expect(page.locator('#screen-tools .tools-group').nth(5).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Bibliothèque juive', 'Hassidout', 'Pur et impur : animaux et aliments', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Tsaraat : la plaie biblique', 'Textes essentiels : synthèses', 'Calendrier hébraïque et fêtes', 'Zmanim : horaires du jour', 'Siddour séfarade', 'Michkan et Mikdash', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria', 'Torah : le rouleau', 'Tanakh : les livres']);
+    await expect(page.locator('#screen-tools .tools-group').nth(5).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
+    await expect(page.locator('#screen-tools .tools-group').nth(5).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-roman');
     await page.locator('#screen-tool-roman .back-btn').click();
@@ -2457,9 +2458,9 @@ test('arbres (généalogie, chaîne de transmission) : deux doigts qui s\'écart
     const gen2 = await echelle('gen-stage');
     await page.locator('#screen-tool-genealogy .btn[aria-label="Rétrécir"]').click();
     expect(await echelle('gen-stage')).toBeLessThan(gen2);
+    // « Retour » ramène à l'Atelier, d'où l'outil a été ouvert.
     await page.locator('#screen-tool-genealogy .back-btn').click();
-
-    await page.locator('#btn-tools').click();
+    await expect(page.locator('#screen-tools')).toBeVisible();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chaîne de transmission' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-transmission');
     const tr0 = await echelle('tr-stage');

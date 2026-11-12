@@ -1,0 +1,84 @@
+{
+  "recits": [
+    {
+      "id": "constantinople-1453",
+      "fichier": "assets/recits/constantinople-1453.json",
+      "titre": "La chute de Constantinople",
+      "sousTitre": "Cinquante-trois jours pour la fin d’un empire (1451-1453)",
+      "resume": "En 1453, Constantinople n’est plus que l’ombre d’elle-même, mais ses murailles n’ont jamais été franchies de force. Face à elle, un sultan de vingt et un ans, des canons géants et une idée folle : faire passer des navires par-dessus une colline. Récit du siège qui a mis fin à onze siècles d’Empire romain d’Orient.",
+      "periode": "Moyen Âge",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_tr_mehmed2.jpg",
+      "imageLegende": "Mehmed II, par Gentile Bellini (1480)",
+      "publie": "2026-11-11"
+    },
+    {
+      "id": "empire-inca",
+      "fichier": "assets/recits/empire-inca.json",
+      "titre": "La conquête de l’Empire inca",
+      "sousTitre": "Cent soixante-huit hommes contre un empire (1527-1572)",
+      "resume": "En 1532, une poignée d’aventuriers espagnols s’enfonce dans les Andes à la rencontre d’Atahualpa, maître d’un empire de plusieurs millions d’habitants qui vient de sortir d’une guerre civile. À Cajamarca, en une heure, tout bascule. Récit d’une conquête bien plus longue et plus complexe qu’on ne le croit.",
+      "periode": "Temps modernes",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_hispam_atahualpa.jpg",
+      "imageLegende": "Atahualpa, portrait du XIXe siècle",
+      "publie": "2026-11-12"
+    },
+    {
+      "id": "crise-cuba",
+      "fichier": "assets/recits/crise-cuba.json",
+      "titre": "La crise des missiles de Cuba",
+      "sousTitre": "Treize jours au bord de la guerre nucléaire (octobre 1962)",
+      "resume": "En octobre 1962, un avion espion américain photographie à Cuba des missiles nucléaires soviétiques braqués sur les États-Unis. Pendant treize jours, Kennedy et Khrouchtchev jouent la plus dangereuse partie de la guerre froide, sous l’œil d’un Fidel Castro prêt au pire. Récit d’une crise dont on n’a mesuré la vraie gravité que trente ans plus tard.",
+      "periode": "Époque contemporaine",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_us_kennedy.jpg",
+      "imageLegende": "John F. Kennedy en 1963",
+      "publie": "2026-11-12"
+    },
+    {
+      "id": "peste-noire",
+      "fichier": "assets/recits/peste-noire.json",
+      "titre": "La Peste noire",
+      "sousTitre": "La grande mortalité qui a changé le visage de l’Europe (1347-1353)",
+      "resume": "En octobre 1347, des galères génoises venues de la mer Noire accostent à Messine avec des marins mourants. En cinq ans, la peste tue un tiers, peut-être la moitié des Européens. D’où venait-elle ? Comment les hommes du Moyen Âge ont-ils tenté de la comprendre ? Récit d’une catastrophe que l’ADN des victimes éclaire aujourd’hui d’un jour nouveau.",
+      "periode": "Moyen Âge",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_it_boccace.jpg",
+      "imageLegende": "Boccace",
+      "publie": "2026-11-12"
+    },
+    {
+      "id": "proces-jeanne",
+      "fichier": "assets/recits/proces-jeanne.json",
+      "titre": "Le procès de Jeanne d’Arc",
+      "sousTitre": "Une jeune fille face à ses juges (Rouen, 1431)",
+      "resume": "En 1431, à Rouen, une jeune fille de dix-neuf ans qui ne sait ni lire ni écrire répond seule, pendant trois mois, aux questions de dizaines de théologiens. Elle a délivré Orléans et fait sacrer Charles VII ; les Anglais veulent la faire condamner comme hérétique. Récit d’un procès dont on connaît presque chaque mot.",
+      "periode": "Moyen Âge",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_fr_jeannedarc.jpg",
+      "imageLegende": "Jeanne d’Arc, enluminure du XVe siècle",
+      "publie": "2026-11-12"
+    }
+  ]
+}

@@ -78,8 +78,14 @@ test('profil « Religieux » : les outils de « Bible et tradition » puis l\'At
     await choisirProfil(page, 'religieux');
     const rangee1 = await page.locator('#quick-actions-1 > .quick-action').evaluateAll(els => els.map(e => e.id));
     const rangee2 = await page.locator('#quick-actions-2 > .quick-action').evaluateAll(els => els.map(e => e.id));
-    expect(rangee1).toEqual(['btn-textes', 'btn-dictionaries', 'btn-tool-gematria', 'btn-religious-games']);
-    expect(rangee2).toEqual(['btn-tool-biblical', 'btn-genealogy', 'btn-tool-measures', 'btn-holiness']);
+    const rangee3 = await page.locator('#quick-actions-3 > .quick-action').evaluateAll(els => els.map(e => e.id));
+    expect(rangee1).toEqual(['btn-textes', 'btn-tool-library', 'btn-dictionaries', 'btn-tool-gematria']);
+    expect(rangee2).toEqual(['btn-tool-hebrewCalendar', 'btn-tool-biblical', 'btn-genealogy', 'btn-tool-mishkan']);
+    expect(rangee3).toEqual(['btn-holiness', 'btn-tool-foodlaws', 'btn-tool-measures', 'btn-religious-games']);
+    // Le bandeau « Aujourd'hui » est au-dessus des boutons ronds.
+    const bandeau = await page.locator('#home-today').boundingBox();
+    const grille = await page.locator('#quick-actions-1').boundingBox();
+    expect(bandeau.y + bandeau.height).toBeLessThanOrEqual(grille.y);
     for (const id of ['#btn-daily', '#btn-discover', '#btn-arcade', '#btn-atlas', '#btn-path']) await expect(page.locator(id)).toHaveCount(0);
     await expect(page.locator('.league-btn')).toBeHidden();
 });
@@ -135,8 +141,8 @@ test('profil « Religieux » : « Sainteté » (mouton) déplie « Sacrifices »
     await expect(bouton).toHaveAttribute('aria-expanded', 'true');
     await expect(picker.locator('button > span:last-child')).toHaveText(['Sacrifices', 'Plaies', 'Unions']);
     await expect(picker.locator('.challenge-picker-icon')).toHaveText(['קרבנות', 'צרעת', 'עריות']);
-    // Le volet est sous la seconde rangée (où se trouve « Sainteté ») ; ouvrir « Généalogie » referme « Sainteté » (un seul volet à la fois).
-    const rangee = await page.locator('#quick-actions-2').boundingBox();
+    // Le volet est sous la troisième rangée (où se trouve « Sainteté ») ; ouvrir « Généalogie » referme « Sainteté » (un seul volet à la fois).
+    const rangee = await page.locator('#quick-actions-3').boundingBox();
     const volet = await picker.boundingBox();
     expect(volet.y).toBeGreaterThan(rangee.y + rangee.height - 1);
     await page.locator('#btn-genealogy').click();
@@ -205,6 +211,41 @@ test('profil « Religieux » : « Réviser » ouvre la Salle de jeux réduite à
     await page.locator('#screen-arcade .back-btn').click();
     await expect(page.locator('#screen-categories')).toBeVisible();
     expect(await page.evaluate(() => document.querySelector('#screen-arcade .arcade-card[onclick="openWheel(\'screen-arcade\')"]').closest('.games-section').getAttribute('aria-labelledby'))).toBe('games-h-mini');
+});
+
+test('profil « Religieux » : le bandeau « Aujourd\'hui » ouvre le Siddour et les Zmanim en un appui, « Retour » ramène à l\'accueil', async ({ page }) => {
+    await page.evaluate(() => localStorage.removeItem('zmanimPlace'));
+    await choisirProfil(page, 'religieux');
+    // Sans lieu : une invitation.
+    await expect(page.locator('#btn-today-siddur')).toContainText('Siddour');
+    await expect(page.locator('#home-today-zmanim-live')).toHaveText('Choisir mon lieu');
+    await page.locator('#btn-today-siddur').click();
+    await expect(page.locator('#screen-tool-siddur')).toBeVisible();
+    await page.locator('#screen-tool-siddur .back-btn').click();
+    await expect(page.locator('#screen-categories')).toBeVisible();
+    await page.locator('#btn-today-zmanim').click();
+    await expect(page.locator('#screen-tool-zmanim')).toBeVisible();
+    // Un lieu enregistré : au retour, la prière de l'heure et le prochain horaire (ou le lieu, la nuit après 'Hatsot laïla).
+    await page.evaluate(() => localStorage.setItem('zmanimPlace', JSON.stringify({ name: 'Jérusalem', lat: 31.7683, lon: 35.2137, elevation: 754, tz: 'Asia/Jerusalem' })));
+    await page.evaluate(() => toolBack('zmanim'));
+    await expect(page.locator('#screen-categories')).toBeVisible();
+    await expect(page.locator('#home-today-siddur-live')).toHaveText(/À cette heure : (Chaharit|Minha|Arvit)/);
+    await expect(page.locator('#home-today-zmanim-live')).toHaveText(/\d{1,2}[:h]\d{2}|Jérusalem/);
+});
+
+test('profil « Religieux » : « Textes » déplie trois choix sur une ligne ; Bibliothèque, Calendrier, Temple et Cacherout s\'ouvrent depuis l\'accueil', async ({ page }) => {
+    await choisirProfil(page, 'religieux');
+    await page.locator('#btn-textes').click();
+    const picker = page.locator('#texts-picker');
+    await expect(picker.locator('button > span:last-child')).toHaveText(['Synthèse', 'Tikkoun', 'Tanakh']);
+    const tops = await picker.locator('button').evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().top)));
+    expect(new Set(tops).size).toBe(1);
+    for (const [bouton, ecran] of [['library', 'library'], ['hebrewCalendar', 'hebrew-calendar'], ['mishkan', 'mishkan'], ['foodlaws', 'foodlaws']]) {
+        await page.locator('#btn-tool-' + bouton).click();
+        await expect(page.locator('#screen-tool-' + ecran)).toBeVisible();
+        await page.locator('#screen-tool-' + ecran + ' .back-btn').first().click();
+        await expect(page.locator('#screen-categories')).toBeVisible();
+    }
 });
 
 test('profil « Religieux » : un seul volet ouvert à la fois, entre « Généalogie » et « Dictionnaires »', async ({ page }) => {

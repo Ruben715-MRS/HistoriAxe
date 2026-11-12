@@ -64,7 +64,7 @@ function sdComputeContext() {
     return sdCtx;
 }
 
-// La prière à dire maintenant : avant Minha Guedola Chacharit, jusqu'à la sortie des étoiles Minha, ensuite Arvit (après minuit jusqu'à l'aube : Arvit).
+// La prière à dire maintenant : avant Minha Guedola Chaharit, jusqu'à la sortie des étoiles Minha, ensuite Arvit (après minuit jusqu'à l'aube : Arvit).
 function sdCurrentPrayer() {
     if (!sdPlace) return null;
     const now = Date.now();

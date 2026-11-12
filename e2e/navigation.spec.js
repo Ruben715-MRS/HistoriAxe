@@ -147,3 +147,38 @@ test('« Défis » déplie le choix entre les deux défis', async ({ page }) => 
     await page.locator('#btn-daily').click();
     await expect(page.locator('#challenge-picker')).toBeHidden();
 });
+
+test('« Défis » brille et compte les défis restants tant qu\'il en reste à jouer ; tout joué, il s\'éteint avec un ✓', async ({ page }) => {
+    await page.evaluate(() => {
+        localStorage.removeItem('historiaxe_daily_first_attempt_v1');
+        localStorage.removeItem('historiaxe_geoquiz_v1');
+        initCategories();
+    });
+    const btn = page.locator('#btn-daily');
+    await expect(btn).toHaveClass(/is-pending/);
+    await expect(btn.locator('.quick-action-badge')).toHaveText('3');
+    await expect(btn).toHaveAttribute('aria-label', 'Défis : 3 à jouer');
+    await btn.click();
+    await expect(page.locator('#btn-challenge-daily .challenge-status')).toHaveText('À jouer · classement');
+
+    // Le Quiz historique du jour joué : plus que deux.
+    await page.evaluate(() => {
+        localStorage.setItem('historiaxe_daily_first_attempt_v1', JSON.stringify({ date: DailyEngine.getDailySeedString(), lang: currentDailyLang(), rounds: [], eventIds: [], score: 0, time: 0 }));
+        showScreen('screen-categories');
+    });
+    await expect(btn.locator('.quick-action-badge')).toHaveText('2');
+    await expect(page.locator('#btn-challenge-daily .challenge-status')).toHaveText('✓ Joué');
+
+    // Les trois joués : le rond redevient normal, pastille ✓.
+    await page.evaluate(() => {
+        const s = geoQuizStateLoad();
+        s.daily[DailyEngine.getDailySeedString()] = { score: 10, correct: 1, total: 1 };
+        s.weekly[DailyEngine.getWeeklySeedString()] = { score: 10, correct: 1, total: 1 };
+        geoQuizStateSave(s);
+        showScreen('screen-categories');
+    });
+    await expect(btn).toHaveClass(/is-done/);
+    await expect(btn).not.toHaveClass(/is-pending/);
+    await expect(btn.locator('.quick-action-badge')).toHaveText('✓');
+    await expect(btn).toHaveAttribute('aria-label', 'Défis : tous joués');
+});

@@ -4752,6 +4752,7 @@ textarea.form-input {
 /* Le bloc de recherche garde son espace d'avant (64px sous le haut de l'écran), la barre le remplace en partie. */
 #screen-categories .search-bar-wrap {
     margin-top: 22px;
+    margin-bottom: 16px;
 }
 
 .league-btn:hover {
@@ -8478,6 +8479,26 @@ input:not([type="range"]), label, select, summary, textarea {
     text-align: center;
 }
 
+/* Les volets du profil « Religieux » (trois choix au plus) tiennent toujours sur une ligne, même sur les écrans les plus étroits :
+   les trois boutons se partagent la largeur au lieu de passer à la ligne. */
+#texts-picker,
+#dictionaries-picker,
+#genealogy-picker,
+#holiness-picker {
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+#texts-picker .challenge-picker-btn,
+#dictionaries-picker .challenge-picker-btn,
+#genealogy-picker .challenge-picker-btn,
+#holiness-picker .challenge-picker-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 12px 6px;
+    text-align: center;
+}
+
 .portrait-day-title {
     font-size: 14px;
 }
@@ -9094,6 +9115,26 @@ input:not([type="range"]), label, select, summary, textarea {
 
 /* Deux rangées de quatre boutons ronds en tête de l'écran des catégories. Sur les écrans les plus étroits
    (≤ 400 px), les pastilles rétrécissent un peu. */
+/* L'accueil : les boutons ronds (ou le bandeau « Aujourd'hui ») suivent la carte de niveau de près — 16 px sur téléphone, 32 px sur
+   grand écran —, sans le grand vide d'avant (marge du conteneur + marge de la grille, 56 à 72 px). */
+#categories-container {
+    margin-top: 0;
+}
+
+.home-quick-grid {
+    margin-top: 0;
+}
+
+.home-quick-grid > :first-child {
+    margin-top: 0;
+}
+
+@media (min-width: 768px) {
+    .home-quick-grid {
+        margin-top: 16px;
+    }
+}
+
 .quick-actions-row {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -9120,6 +9161,33 @@ input:not([type="range"]), label, select, summary, textarea {
     #quick-actions-1 {
         margin-top: 0;
     }
+}
+
+/* Le bandeau « Aujourd'hui » (profil « Religieux ») : Siddour et Zmanim côte à côte, au-dessus des boutons ronds. Les cartes
+   reprennent le style des volets (mot hébreu, libellé), avec une troisième ligne vivante : la prière de l'heure, le prochain horaire. */
+.home-today {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.home-today .home-today-btn {
+    min-width: 0;
+    padding: 12px 10px;
+}
+
+.home-today-live {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--muted-text);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.home-today-live:empty {
+    display: none;
 }
 
 .quick-action {
@@ -9154,6 +9222,123 @@ input:not([type="range"]), label, select, summary, textarea {
     line-height: 1.25;
     margin-top: 8px;
     color: var(--text-dark);
+}
+
+/* « Défis » (profils Tout public et Scolaire) : tant qu'un défi du moment reste à jouer, le rond devient un petit soleil — fond doré,
+   lueur qui respire, couronne de rayons qui tourne lentement — et une pastille dit combien il en reste. Tout joué : rond normal,
+   pastille verte ✓. Voir refreshHomeChallenges (js/app/categories.js). */
+.quick-action .quick-action-circle {
+    position: relative;
+}
+
+.quick-action-badge {
+    display: none;
+}
+
+#btn-daily .quick-action-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    z-index: 2;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 11px;
+    border: 2px solid var(--surface);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+#btn-daily.is-pending .quick-action-badge {
+    display: flex;
+    background: #e8590c;
+}
+
+#btn-daily.is-done .quick-action-badge {
+    display: flex;
+    background: #2f9e44;
+}
+
+#btn-daily.is-pending .quick-action-circle {
+    isolation: isolate;
+    background: radial-gradient(circle at 50% 38%, #fffbe8 0%, #ffe9a8 55%, #ffd56a 100%);
+    border-color: #f5b400;
+    animation: challengeGlow 2.6s ease-in-out infinite;
+}
+
+#btn-daily.is-pending .quick-action-circle::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    z-index: -1;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, rgba(255, 176, 0, 0.75) 0deg 7deg, transparent 7deg 30deg);
+    -webkit-mask: radial-gradient(closest-side, transparent 74%, #000 79%, #000 94%, transparent 100%);
+    mask: radial-gradient(closest-side, transparent 74%, #000 79%, #000 94%, transparent 100%);
+    animation: challengeRays 16s linear infinite;
+}
+
+#btn-daily.is-pending .quick-action-label {
+    color: #b45309;
+}
+
+:root[data-theme="dark"] #btn-daily.is-pending .quick-action-circle {
+    background: radial-gradient(circle at 50% 38%, #6b5317 0%, #4d3b0f 60%, #3a2c0a 100%);
+}
+
+:root[data-theme="dark"] #btn-daily.is-pending .quick-action-label {
+    color: #fbbf24;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) #btn-daily.is-pending .quick-action-circle {
+        background: radial-gradient(circle at 50% 38%, #6b5317 0%, #4d3b0f 60%, #3a2c0a 100%);
+    }
+
+    :root:not([data-theme="light"]) #btn-daily.is-pending .quick-action-label {
+        color: #fbbf24;
+    }
+}
+
+@keyframes challengeGlow {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(255, 190, 0, 0.25), 0 0 10px 2px rgba(255, 170, 0, 0.35); }
+    50% { box-shadow: 0 0 0 4px rgba(255, 190, 0, 0.35), 0 0 22px 6px rgba(255, 170, 0, 0.55); }
+}
+
+@keyframes challengeRays {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #btn-daily.is-pending .quick-action-circle,
+    #btn-daily.is-pending .quick-action-circle::before {
+        animation: none;
+    }
+
+    #btn-daily.is-pending .quick-action-circle {
+        box-shadow: 0 0 0 3px rgba(255, 190, 0, 0.3), 0 0 16px 4px rgba(255, 170, 0, 0.45);
+    }
+}
+
+/* Dans le volet des Défis : « À jouer · classement » (orange) ou « ✓ Joué » (discret), sous chaque défi qui compte. */
+.challenge-status {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #c2410c;
+}
+
+.challenge-status.is-done {
+    font-weight: 500;
+    color: var(--muted-text);
+}
+
+:root[data-theme="dark"] .challenge-status:not(.is-done) {
+    color: #fb923c;
 }
 
 /* « Reprendre » sans partie commencée : affiché, mais éteint (le clic explique pourquoi). */
@@ -10725,6 +10910,58 @@ body[data-view-profile="religieux"] .league-btn {
 }
 
 .rewards-bar .rewards-shop-btn { margin-left: auto; }
+
+/* Accueil (Tout public, Scolaire) : une seule ligne de quatre tuiles égales sous les boutons ronds — Boutique (avec les pièces
+   dessous), Album, Amis, Équipe —, sur téléphone comme sur grand écran. Pas de pastilles pièces ni série ici : la série est sur
+   la carte du Chemin (.path-card-streak). */
+.rewards-bar.is-compact {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.rewards-bar.is-compact .rewards-shop-btn { margin-left: 0; }
+
+.rewards-bar.is-compact .rewards-btn {
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 2px;
+    border-radius: 16px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.rewards-bar.is-compact .rewards-btn > span[aria-hidden],
+.rewards-bar.is-compact .rewards-team-badge {
+    font-size: 20px;
+    line-height: 1.1;
+}
+
+.rewards-bar.is-compact .rewards-btn small {
+    display: block;
+    font-size: 11px;
+    line-height: 1;
+}
+
+.rewards-bar.is-compact .rewards-btn small:empty { display: none; }
+
+.rewards-bar.is-compact .rewards-coins {
+    color: var(--text-dark);
+}
+
+/* La série de victoires sur la carte du Chemin (accueil) : « ⚡︎ 3 », dorée dès deux niveaux d'affilée. */
+.path-card-streak {
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.path-card-streak.is-hot {
+    color: #d97706;
+}
 
 /* Téléphone : pièces et série se partagent la première ligne, puis quatre tuiles égales (icône au-dessus du libellé). */
 @media (max-width: 600px) {
@@ -15664,7 +15901,8 @@ body[data-view-profile="religieux"] .league-btn {
     border-radius: 999px;
     background: var(--glass-bg);
     color: var(--text-dark);
-    font-size: 15px;
+    /* 16 px au moins : en dessous, iOS zoome sur la page à l'ouverture de la liste. */
+    font-size: 16px;
     font-weight: bold;
     cursor: pointer;
     max-width: 100%;
@@ -16448,6 +16686,16 @@ body[data-view-profile="religieux"] .league-btn {
 .lexgame-levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .lexgame-word.is-french { font-size: 30px; font-weight: 700; }
 .lexgame-option-he { font-size: 28px; }
+
+/* « Mots proches » (js/app/dictionnaire-game.js) : le début de la définition à reconnaître, et l'explication après la réponse */
+.dictgame-prompt { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border-soft); font-size: 17px; line-height: 1.45; color: var(--text-dark); }
+.dictgame-weak { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.dictgame-weak.hidden { display: none; }
+#dictgame-domain { width: 100%; max-width: 100%; box-sizing: border-box; }
+#dictgame-play .wheel-feedback { margin-top: 12px; }
+#dictgame-feedback strong { display: block; margin-bottom: 4px; }
+#dictgame-feedback-body p { margin: 0 0 8px; }
+#dictgame-feedback-body strong { display: inline; }
 .lexgame-option-num { font-size: 22px; font-variant-numeric: tabular-nums; }
 #lexgame-feedback-extra,
 #gemgame-feedback-note { color: var(--text-dark); }
@@ -17300,3 +17548,291 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .zm-hil-part { display: flex; flex-direction: column; gap: 10px; }
 .zm-hil-part + .zm-hil-part { padding-top: 12px; border-top: 1px solid var(--border-soft); }
 .zm-hil-sub { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted-text); }
+
+/* =========================================================================
+   RÉCITS (js/app/recits.js) : la liste, la carte de l'accueil, le lecteur
+   et la fiche d'un mot souligné. Le lecteur imite une page de livre : police
+   à empattements, colonne étroite, texte justifié et césuré.
+   ========================================================================= */
+:root {
+    --recit-paper: #FBF8F2;
+    --recit-ink: #2A2420;
+    --recit-ink-soft: #6B5F55;
+    --recit-accent: #7A2E5C;
+    --recit-rule: #E4DCCD;
+    --recit-box: #F3ECDF;
+    --font-recit: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+}
+:root[data-theme="dark"] {
+    --recit-paper: #181B21;
+    --recit-ink: #E9E4DC;
+    --recit-ink-soft: #A79E93;
+    --recit-accent: #E39BC4;
+    --recit-rule: #2F3540;
+    --recit-box: #21262F;
+}
+
+/* --- La liste --- */
+.recits-list {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+    padding-bottom: 40px;
+}
+.recit-card {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    padding: 14px;
+    text-align: left;
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    background: var(--card-bg);
+    color: var(--text-dark);
+    box-shadow: var(--card-shadow);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.recit-card:hover { transform: translateY(-2px); box-shadow: var(--card-shadow-hover); }
+.recit-card-img {
+    width: 112px;
+    height: 140px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.recit-card-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.recit-card-title { font-family: var(--font-recit); font-size: 20px; font-weight: 700; color: var(--primary-blue); }
+:root[data-theme="dark"] .recit-card-title { color: var(--text-dark); }
+.recit-card-sub { font-family: var(--font-recit); font-style: italic; font-size: 15px; color: var(--muted-text); }
+.recit-card-resume { font-size: 14px; line-height: 1.45; margin-top: 4px; }
+.recit-card-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; font-size: 13px; color: var(--muted-text); }
+.recit-card-status { font-weight: 700; color: var(--recit-accent); }
+.recit-card-status.is-done { color: var(--success-text); }
+@media (max-width: 480px) {
+    .recit-card-img { width: 84px; height: 112px; }
+    .recit-card-resume { display: none; }
+}
+
+/* --- La carte de l'accueil --- */
+.recits-home { width: 100%; margin-top: 20px; }
+.recits-home-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px 12px 12px;
+    border: 1px solid var(--recit-rule);
+    border-radius: 24px;
+    background: var(--recit-paper);
+    color: var(--recit-ink);
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.recits-home-card:hover { transform: translateY(-2px); box-shadow: var(--card-shadow-hover); }
+.recits-home-img { width: 64px; height: 80px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
+.recits-home-text { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.recits-home-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--recit-accent); }
+.recits-home-title { font-family: var(--font-recit); font-size: 19px; font-weight: 700; }
+.recits-home-meta { font-size: 13px; color: var(--recit-ink-soft); }
+.recits-home-bar { display: block; height: 4px; margin-top: 6px; border-radius: 2px; background: var(--recit-rule); overflow: hidden; }
+.recits-home-bar-fill { display: block; height: 100%; background: var(--recit-accent); }
+.recits-home-card .gallery-launcher-chevron { color: var(--recit-ink-soft); }
+
+/* --- Le lecteur --- */
+.list-screen.recit-screen {
+    padding: 0;
+    align-items: stretch;
+    background: var(--recit-paper);
+    color: var(--recit-ink);
+}
+.recit-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 10px;
+    background: color-mix(in srgb, var(--recit-paper) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--recit-rule);
+}
+.recit-bar-btn {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid var(--recit-rule);
+    background: transparent;
+    color: var(--recit-ink);
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.recit-size-btn { font-family: var(--font-recit); font-size: 17px; }
+.recit-bar-center { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.recit-dots { display: flex; gap: 2px; }
+.recit-dot {
+    width: 26px;
+    height: 26px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+}
+.recit-dot::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    border: 1.5px solid var(--recit-ink-soft);
+}
+.recit-dot.is-current::after { background: var(--recit-accent); border-color: var(--recit-accent); }
+.recit-bar-title {
+    max-width: 100%;
+    font-family: var(--font-recit);
+    font-size: 14px;
+    color: var(--recit-ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.recit-article {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+    font-family: var(--font-recit);
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--recit-ink);
+}
+/* La règle universelle `*` impose Inter à chaque élément : dans le récit, tout hérite de la police du livre, sauf les
+   boutons de navigation et de fin, qui restent ceux de l'app. */
+.recit-article *,
+.recit-fiche-sheet * { font-family: inherit; }
+.recit-article .recit-nav *,
+.recit-article .recit-end * { font-family: var(--font-main); }
+.recit-article .recit-end .recit-end-title,
+.recit-article .recit-end .recit-sources-title { font-family: var(--font-recit); }
+.recit-article.recit-size-s { font-size: 16px; }
+.recit-article.recit-size-l { font-size: 20px; }
+.recit-article.recit-size-xl { font-size: 23px; }
+.recit-head { text-align: center; padding: 16px 0 8px; margin-bottom: 8px; border-bottom: 1px solid var(--recit-rule); }
+.recit-title { font-size: 1.9em; line-height: 1.15; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; color: var(--recit-ink); margin: 0; }
+.recit-subtitle { font-style: italic; font-size: 1.05em; color: var(--recit-ink-soft); margin: 10px 0 4px; }
+.recit-meta { font-size: 0.78em; color: var(--recit-ink-soft); margin: 0 0 12px; }
+.recit-chapter-title { text-align: center; font-size: 1.35em; font-weight: 400; margin: 28px 0 18px; outline: none; }
+.recit-chapter-title::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 1px;
+    margin: 14px auto 0;
+    background: var(--recit-accent);
+}
+.recit-h { font-size: 1.02em; font-weight: 700; margin: 30px 0 8px; color: var(--recit-accent); }
+.recit-p {
+    margin: 0 0 1em;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+.recit-link {
+    color: var(--recit-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.recit-figure { margin: 24px 0; }
+.recit-figure img { display: block; max-width: 100%; margin: 0 auto; border-radius: 6px; }
+.recit-figure:not(.is-map) img { max-height: 420px; }
+.recit-figure.is-map img { width: 100%; border: 1px solid var(--recit-rule); }
+.recit-figure figcaption { margin-top: 8px; font-size: 0.8em; line-height: 1.45; color: var(--recit-ink-soft); text-align: center; }
+.recit-credit { display: block; font-size: 0.9em; font-style: italic; opacity: 0.85; }
+.recit-encadre {
+    margin: 26px 0;
+    padding: 16px 18px 4px;
+    border-left: 3px solid var(--recit-accent);
+    border-radius: 0 10px 10px 0;
+    background: var(--recit-box);
+    font-size: 0.9em;
+}
+.recit-encadre-title { margin: 0 0 8px; font-size: 1.05em; }
+.recit-encadre-p { margin: 0 0 0.8em; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.recit-citation { margin: 26px 8px; text-align: center; }
+.recit-citation p { margin: 0; font-size: 1.12em; font-style: italic; }
+.recit-citation cite { display: block; margin-top: 8px; font-size: 0.75em; font-style: normal; color: var(--recit-ink-soft); }
+.recit-frise { list-style: none; margin: 24px 0; padding: 0 0 0 18px; border-left: 2px solid var(--recit-rule); font-size: 0.88em; }
+.recit-frise li { position: relative; display: flex; gap: 12px; padding: 5px 0; }
+.recit-frise li::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 0.85em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--recit-accent);
+}
+.recit-frise-date { flex-shrink: 0; width: 3.2em; font-weight: 700; color: var(--recit-accent); }
+.recit-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 36px; font-family: var(--font-main); }
+.recit-nav-btn { flex: 1 1 200px; font-size: 15px; }
+.recit-end { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--recit-rule); text-align: center; font-family: var(--font-main); }
+.recit-end-title { font-family: var(--font-recit); font-size: 1.3em; font-weight: 400; margin: 0 0 8px; }
+.recit-end-text { font-size: 15px; color: var(--recit-ink-soft); margin: 0 0 16px; }
+.recit-end-btn { display: block; width: 100%; max-width: 420px; margin: 0 auto 10px; font-size: 15px; }
+.recit-sources-title { margin: 28px 0 8px; font-family: var(--font-recit); font-weight: 400; }
+.recit-sources { text-align: left; font-size: 14px; color: var(--recit-ink-soft); padding-left: 18px; }
+
+/* --- La fiche d'un mot souligné --- */
+.recit-fiche { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.recit-fiche.hidden { display: none; }
+.recit-fiche-backdrop { position: absolute; inset: 0; background: var(--modal-overlay-bg); }
+.recit-fiche-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 22px 22px 12px;
+    border-radius: 18px;
+    background: var(--recit-paper);
+    color: var(--recit-ink);
+    font-family: var(--font-recit);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+.recit-fiche-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--recit-rule);
+    background: transparent;
+    color: var(--recit-ink);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+.recit-fiche-img { display: block; max-width: 100%; max-height: 240px; margin: 0 auto 12px; border-radius: 8px; }
+.recit-fiche-title { margin: 0 40px 10px 0; font-size: 21px; font-weight: 400; color: var(--recit-accent); }
+.recit-fiche-text { margin: 0 0 10px; font-size: 16px; line-height: 1.55; }
+.recit-zoom-btn { display: block; width: 100%; padding: 0; border: none; background: none; cursor: zoom-in; }
+.recit-zoom-hint { display: block; margin-bottom: 2px; font-size: 0.9em; font-style: italic; }
+/* La carte agrandie : deux fois la largeur de l'écran au plus, à faire défiler dans les deux sens. */
+.recit-fiche.is-zoom { padding: 8px; }
+.recit-fiche.is-zoom .recit-fiche-sheet { max-width: none; max-height: 92vh; height: 92vh; padding: 0; overflow: auto; }
+.recit-zoom-img { display: block; width: max(100%, min(1400px, 200vw)); max-width: none; }
+.recit-fiche.is-zoom .recit-fiche-close { position: sticky; float: right; top: 8px; margin: 8px 8px -44px 0; z-index: 2; background: var(--recit-paper); }
