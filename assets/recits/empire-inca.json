@@ -1,0 +1,603 @@
+{
+  "id": "empire-inca",
+  "titre": "La conquête de l’Empire inca",
+  "sousTitre": "Cent soixante-huit hommes contre un empire (1527-1572)",
+  "auteur": "Rédaction HistoriAxe",
+  "niveau": "moyen",
+  "themes": [
+    "thm_inca",
+    "thm_pe"
+  ],
+  "evenements": [
+    "inca6",
+    "inca9",
+    "inca12",
+    "inca15",
+    "inca18",
+    "inca27",
+    "inca30",
+    "inca33",
+    "pe7",
+    "inca35",
+    "inca36",
+    "inca37",
+    "bo2",
+    "idp_22",
+    "inca39",
+    "inca40",
+    "inca41"
+  ],
+  "chapitres": [
+    {
+      "titre": "Introduction",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Cajamarca, dans les Andes du nord du Pérou, le samedi 16 novembre 1532, en fin d’après-midi. Sur la grande place de la ville, il n’y a personne. Dans les longs bâtiments qui la bordent, cent soixante-huit Espagnols attendent, cachés dans la pénombre. Les cavaliers sont en selle depuis le matin, la lance à la main. Les fantassins serrent leurs épées. Au sommet d’une petite tour, un Grec nommé Pedro de Candia veille sur quelques canons légers."
+        },
+        {
+          "type": "p",
+          "texte": "Ils ont peur. Depuis la veille, ils voient s’étendre dans la vallée les tentes d’une armée de plusieurs dizaines de milliers d’hommes. « Beaucoup d’Espagnols se sont oubliés de peur, sans même s’en rendre compte », écrira plus tard l’un d’eux. Ils sont à des centaines de kilomètres de la mer, au cœur d’un pays dont ils ne parlent pas la langue. Si leur plan échoue, aucun ne reviendra."
+        },
+        {
+          "type": "p",
+          "texte": "Au loin, un cortège s’avance lentement. Des centaines de serviteurs balaient le chemin devant lui. Des chanteurs et des danseurs l’accompagnent. Au centre, porté sur une litière couverte d’or et de plumes de perroquet, voici l’homme qu’ils attendent : Atahualpa, le souverain de l’Empire inca, le fils du Soleil, maître de plus de dix millions de sujets. Il vient de gagner une guerre civile. Il ne se méfie pas de cette poignée d’étrangers barbus."
+        },
+        {
+          "type": "p",
+          "texte": "Une heure plus tard, des milliers de ses hommes seront morts, et lui sera prisonnier. En moins d’un an, le plus grand empire de l’Amérique aura perdu son souverain, son or et sa capitale."
+        },
+        {
+          "type": "p",
+          "texte": "Pourtant, l’histoire ne s’arrête pas là. Ce qui commence à Cajamarca n’est pas une victoire éclair, mais une guerre de quarante ans : des révoltes, des sièges, un royaume inca réfugié dans la forêt, et des conquérants qui finissent par s’entretuer pour le butin. Le dernier Inca ne mourra qu’en 1572."
+        },
+        {
+          "type": "p",
+          "texte": "Comment une troupe aussi minuscule a-t-elle pu abattre un tel empire ? La réponse habituelle tient en trois mots : les fusils, les chevaux, l’acier. Elle est vraie, mais très incomplète. Pour comprendre ce qui s’est passé à Cajamarca, il faut d’abord découvrir l’empire qu’ont rencontré les Espagnols, et le moment très particulier où ils sont arrivés."
+        }
+      ]
+    },
+    {
+      "titre": "I – L’empire des quatre quartiers",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Un empire tout jeune"
+        },
+        {
+          "type": "p",
+          "texte": "Quand les Espagnols débarquent, l’Empire inca n’existe que depuis moins d’un siècle. Pendant longtemps, les Incas n’ont été qu’un petit peuple parmi d’autres, installé autour de la ville de [[Cuzco|fiche:cuzco]], dans une haute vallée des Andes du sud du Pérou actuel. Leurs récits faisaient remonter leur origine à Manco Cápac, un héros sorti des eaux du lac Titicaca, fils du Soleil."
+        },
+        {
+          "type": "p",
+          "texte": "Tout bascule vers 1438. Un peuple voisin et rival, les Chancas, marche sur Cuzco. Le vieux souverain s’enfuit. Un de ses fils, Cusi Yupanqui, refuse d’abandonner la ville, rassemble ses défenseurs et écrase les assaillants. Auréolé de cette victoire, il prend le pouvoir et un nouveau nom : [[Pachacútec|evt:pan_hispam_pachacutec]], « celui qui bouleverse le monde » [[(1438)|evt:inca6]]."
+        },
+        {
+          "type": "p",
+          "texte": "Le nom est bien choisi. En trois générations, Pachacútec, son fils [[Túpac Inca Yupanqui|evt:inca12]] puis son petit-fils [[Huayna Cápac|evt:inca15]] conquièrent un territoire immense. Vers 1525, l’empire s’étire sur plus de 4 000 kilomètres du nord au sud, du sud de la Colombie actuelle jusqu’au centre du Chili, en passant par l’Équateur, le Pérou et la Bolivie. Il compte peut-être dix ou douze millions d’habitants, qui parlent des dizaines de langues différentes."
+        },
+        {
+          "type": "p",
+          "texte": "Les Incas l’appellent le [[Tawantinsuyu|fiche:tawantinsuyu]], « les quatre parties réunies ». Quatre grandes provinces partent de Cuzco vers les quatre directions. Au centre de la capitale, une place marque le point où elles se rejoignent : pour les Incas, c’est le nombril du monde."
+        },
+        {
+          "type": "p",
+          "texte": "Pour tenir ensemble des peuples aussi différents, les Incas mêlent la force et l’habileté. Les vaincus qui se soumettent gardent leurs chefs, à condition d’adorer le Soleil à côté de leurs propres dieux et d’envoyer à Cuzco les statues sacrées de leurs ancêtres, qui y deviennent des otages. Les fils des chefs locaux sont élevés dans la capitale, où ils apprennent le quechua, la langue de l’empire. Les peuples rebelles, eux, sont déplacés en masse à l’autre bout du territoire et remplacés par des colons fidèles, les *mitimaes*. Ces déportations laissent des rancunes tenaces. Les Espagnols sauront s’en servir."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/empire-inca/tawantinsuyu.svg",
+          "legende": "L’Empire inca vers 1525 et la route suivie par Pizarro, de Tumbes à Cuzco (1532-1533).",
+          "credit": "Carte HistoriAxe"
+        },
+        {
+          "type": "h",
+          "texte": "Un empire sans argent ni écriture"
+        },
+        {
+          "type": "p",
+          "texte": "Les Espagnols qui le découvriront seront stupéfaits par son organisation. Tout repose sur un principe simple : les sujets ne paient pas d’impôt en monnaie, puisque la monnaie n’existe pas, mais en travail. C’est la [[mit’a|fiche:mita]]. À tour de rôle, chaque communauté envoie des hommes cultiver les champs de l’État et des temples, construire des routes, servir dans l’armée ou tisser des étoffes. En échange, l’État nourrit les travailleurs, organise des fêtes et redistribue des vivres en cas de disette."
+        },
+        {
+          "type": "p",
+          "texte": "Pour stocker ces richesses, des milliers d’entrepôts s’alignent sur les flancs des montagnes, remplis de maïs, de pommes de terre séchées, de laine, d’armes et de vêtements. Pour les relier, les Incas ont construit le [[Qhapaq Ñan|fiche:qhapaq-nan]], un réseau de routes de plus de 30 000 kilomètres, avec ses escaliers taillés dans la roche et ses ponts suspendus en fibres tressées au-dessus des gorges. Des coureurs, les *chasquis*, s’y relaient tous les deux ou trois kilomètres : un message peut parcourir plus de 200 kilomètres en une journée."
+        },
+        {
+          "type": "p",
+          "texte": "Ce message n’est pas écrit. Les Incas ne connaissent pas l’écriture. Ils tiennent pourtant une comptabilité d’une précision remarquable grâce aux [[quipus|fiche:quipu]], des faisceaux de cordelettes colorées dont les nœuds enregistrent des nombres : les habitants d’un village, les sacs d’un entrepôt, les hommes d’une armée."
+        },
+        {
+          "type": "p",
+          "texte": "Au sommet de cette pyramide trône le Sapa Inca, l’« Inca unique ». Il est le fils du Soleil, un être sacré qu’on ne regarde pas en face. Il ne touche pas le sol : il se déplace en litière. Même mort, il reste présent : sa momie est conservée dans son palais, servie par ses descendants, consultée lors des grandes décisions. Cette organisation très centralisée fait la force de l’empire. Elle fera aussi sa faiblesse."
+        },
+        {
+          "type": "p",
+          "texte": "Le dernier grand conquérant, Huayna Cápac, passe la plus grande partie de son règne dans le nord, à soumettre les peuples de l’Équateur actuel. Il y fait bâtir une seconde capitale, Tumipampa, et réside souvent à Quito. L’empire a désormais deux centres de gravité : Cuzco, la ville sainte des ancêtres, et le nord, où se trouvent l’armée et l’empereur. Cette fracture va bientôt s’ouvrir."
+        },
+        {
+          "type": "p",
+          "texte": "C’est d’ailleurs dans le nord, vers 1525, que Huayna Cápac reçoit une nouvelle étrange : des hommes inconnus, venus de la mer sur de grandes maisons flottantes, auraient été aperçus sur la côte. Il s’agit sans doute de l’une des premières expéditions espagnoles. L’Inca n’y prête guère attention. Il a d’autres soucis."
+        },
+        {
+          "type": "encadre",
+          "titre": "Les Incas ne connaissaient-ils vraiment pas la roue ?",
+          "texte": "On répète souvent que les Incas ignoraient la roue. En réalité, la roue n’aurait pas servi à grand-chose dans un pays de montagnes aux pentes vertigineuses, où les routes sont souvent des escaliers, et sans grands animaux de trait. Le lama porte au mieux une trentaine de kilogrammes. Les Incas ne connaissaient pas non plus le fer.\n\nCela ne les a pas empêchés de bâtir des murs d’une perfection inégalée, comme ceux de Cuzco ou de la forteresse de Sacsayhuamán, faits de blocs de plusieurs tonnes ajustés si exactement qu’on ne peut glisser une lame de couteau entre eux. Ni des cités suspendues comme [[le Machu Picchu|evt:inca9]], que les Espagnols ne découvriront jamais."
+        },
+        {
+          "type": "h",
+          "texte": "Le mal venu d’ailleurs"
+        },
+        {
+          "type": "p",
+          "texte": "Les premiers Européens qui frappent l’Empire inca ne sont pas des soldats. Ce sont des microbes. Depuis l’arrivée de Christophe Colomb, en 1492, les épidémies venues d’Europe ravagent l’Amérique. Les Amérindiens n’ont jamais rencontré la variole, la rougeole ou la grippe : leur organisme n’a aucune défense."
+        },
+        {
+          "type": "p",
+          "texte": "Vers 1525, [[une épidémie, probablement la variole|evt:inca18]], atteint les Andes en passant de village en village, bien avant les Espagnols eux-mêmes. Elle tue peut-être des centaines de milliers de personnes. Dans le nord de l’empire, à Quito, elle emporte le souverain Huayna Cápac, vers 1527. Elle tue aussi, presque en même temps, le fils qu’il avait choisi pour lui succéder."
+        },
+        {
+          "type": "p",
+          "texte": "L’Inca est mort sans héritier incontestable. Deux de ses fils vont se disputer l’empire."
+        }
+      ]
+    },
+    {
+      "titre": "II – Les frères ennemis et les hommes de Panama",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Huáscar contre Atahualpa"
+        },
+        {
+          "type": "p",
+          "texte": "Le premier, Huáscar, est à Cuzco. Il a pour lui la capitale, la noblesse et les momies des ancêtres. Le second, Atahualpa, est à Quito, à plus de 1 500 kilomètres au nord. Il a passé des années aux côtés de son père dans les campagnes militaires du nord, et il a pour lui l’essentiel de l’armée et ses meilleurs généraux."
+        },
+        {
+          "type": "p",
+          "texte": "La rivalité tourne à la [[guerre civile|evt:inca27]]. Elle dure plusieurs années et elle est atroce. Les armées d’Atahualpa, commandées par trois généraux redoutables, Quizquiz, Chalcuchímac et Rumiñahui, descendent vers le sud de victoire en victoire. En 1532, elles écrasent l’armée de Huáscar près de Cuzco et capturent le souverain. Les vainqueurs massacrent sa famille et ses partisans. Même la momie de l’un des anciens Incas, protecteur du camp adverse, est brûlée."
+        },
+        {
+          "type": "p",
+          "texte": "Atahualpa n’a pas encore pris possession de Cuzco. Il attend la nouvelle de sa victoire plus au nord, dans la ville de Cajamarca, où il prend les eaux d’une source chaude. Il a une trentaine d’années, il est le maître incontesté de l’empire, et il savoure son triomphe. C’est à ce moment précis qu’on vient lui annoncer l’arrivée de quelques étrangers venus de la mer."
+        },
+        {
+          "type": "figure",
+          "src": "assets/portraits/pan_hispam_atahualpa.jpg",
+          "legende": "Atahualpa. Aucun portrait de lui n’a été fait de son vivant : celui-ci a été peint au XIXe siècle.",
+          "credit": "Anonyme, domaine public (Wikimedia Commons)"
+        },
+        {
+          "type": "h",
+          "texte": "Un porcher devenu capitaine"
+        },
+        {
+          "type": "p",
+          "texte": "Ces étrangers ont un chef : [[Francisco Pizarro|evt:pan_es_pizarro]]. Il est né vers 1478 à Trujillo, dans l’Estrémadure, une région pauvre de l’Espagne, fils illégitime d’un officier et d’une servante. Il n’a pas fait d’études, il ne sait ni lire ni écrire. Une tradition, peut-être malveillante, raconte qu’il a gardé des porcs dans son enfance."
+        },
+        {
+          "type": "p",
+          "texte": "Comme des milliers de jeunes Espagnols sans fortune, il part chercher la richesse dans le Nouveau Monde. Il y arrive en 1502. Il a participé à des dizaines d’expéditions, il était aux côtés de Balboa quand celui-ci a découvert l’océan Pacifique, en 1513. Il s’est installé à Panama, où il est devenu un colon aisé. Mais à plus de quarante-cinq ans, il n’a toujours rien accompli d’éclatant."
+        },
+        {
+          "type": "p",
+          "texte": "Or depuis quelques années, une rumeur court à Panama : quelque part au sud, le long de la côte du Pacifique, existerait un royaume fabuleux, plein d’or, que les Indiens appellent le Pirú. En 1521, Hernán Cortés a conquis l’empire aztèque, au Mexique, avec quelques centaines d’hommes. Pourquoi ne pas recommencer plus au sud ?"
+        },
+        {
+          "type": "p",
+          "texte": "En 1524, Pizarro s’associe avec un autre aventurier, Diego de Almagro, et un prêtre, Hernando de Luque, qui fournit l’argent. Les deux premières expéditions sont des désastres : marécages, faim, maladies, flèches empoisonnées. Almagro y perd un œil."
+        },
+        {
+          "type": "h",
+          "texte": "Les Treize de l’île du Gallo"
+        },
+        {
+          "type": "p",
+          "texte": "En 1527, les hommes de Pizarro sont bloqués depuis des mois sur l’île du Gallo, au large de la Colombie actuelle, affamés et épuisés. Le gouverneur de Panama envoie un navire pour les rapatrier. C’est la fin de l’aventure. Selon un récit devenu légendaire, Pizarro trace alors une ligne dans le sable avec son épée. D’un côté, Panama et la pauvreté ; de l’autre, le Pérou et la richesse. « Que chaque bon Castillan choisisse ce qui lui convient le mieux. » Treize hommes seulement franchissent la ligne. Les autres rembarquent."
+        },
+        {
+          "type": "p",
+          "texte": "Les Treize de l’île du Gallo tiennent bon jusqu’à l’arrivée d’un navire de ravitaillement. Ensemble, ils poussent vers le sud, et en 1528 ils atteignent Tumbes, une ville inca de la côte nord du Pérou. Ce qu’ils y voient dépasse leurs rêves : des temples, des entrepôts, des vases d’or et d’argent, des lamas, des champs irrigués, et des habitants vêtus de fines étoffes de laine. Le royaume du Pirú existe bien."
+        },
+        {
+          "type": "p",
+          "texte": "Pizarro ne repart pas les mains vides. Il ramène à Panama des lamas, des vases d’or et quelques jeunes Indiens de la côte, pour en faire des interprètes. L’un d’eux, que les Espagnols appellent Felipillo, apprendra l’espagnol. C’est par sa bouche, maladroite et peut-être partiale, que passeront plus tard les échanges entre Pizarro et Atahualpa. Bien des malentendus de la conquête viendront de là."
+        },
+        {
+          "type": "p",
+          "texte": "Pizarro rentre en Espagne pour obtenir l’autorisation de le conquérir. En juillet 1529, à Tolède, la couronne lui accorde le titre de gouverneur de la « Nouvelle-Castille », ce territoire qu’aucun Espagnol n’a encore parcouru. Almagro, qui n’obtient qu’un titre bien moindre, ne le lui pardonnera jamais. Pizarro repart pour Panama avec ses quatre frères, Hernando, Juan, Gonzalo et Francisco Martín de Alcántara. Ils sont pauvres, ambitieux et soudés comme les doigts de la main."
+        },
+        {
+          "type": "p",
+          "texte": "À la cour, Pizarro croise peut-être un homme qui sait mieux que personne comment on abat un empire : Hernán Cortés, le conquérant du Mexique, alors lui aussi en Espagne. Les deux hommes seraient même de lointains cousins. Rien ne prouve qu’ils aient longuement parlé ensemble, mais Pizarro connaît par cœur la méthode de Cortés. Il va l’appliquer à la lettre."
+        },
+        {
+          "type": "h",
+          "texte": "Retour à Tumbes"
+        },
+        {
+          "type": "p",
+          "texte": "Au début de l’année 1531, l’expédition quitte Panama : environ 180 hommes et une trentaine de chevaux. Ils débarquent sur la côte de l’Équateur actuel et descendent lentement vers le sud, en pillant les villages. Au printemps 1532, ils atteignent enfin [[Tumbes|evt:inca29]]. Ils ne reconnaissent pas la ville de 1528 : elle est en ruines, dévastée par la guerre civile et par l’épidémie."
+        },
+        {
+          "type": "p",
+          "texte": "Avant d’y parvenir, les Espagnols ont passé des mois sur l’île de Puná, dans le golfe de Guayaquil, où ils ont combattu les habitants. Ils y ont déjà joué des haines locales : les gens de Tumbes, ennemis jurés de ceux de Puná, les ont aidés. Ils y ont aussi reçu des renforts, menés par un cavalier promis à un grand avenir, Hernando de Soto, le futur explorateur du Mississippi."
+        },
+        {
+          "type": "p",
+          "texte": "Les Espagnols comprennent peu à peu ce qui se passe dans l’empire : deux frères se font la guerre, et l’un d’eux, Atahualpa, est en train de l’emporter. Pizarro, qui a étudié les méthodes de Cortés, sait ce qu’il doit faire. Au Mexique, Cortés avait profité des haines entre les peuples soumis aux Aztèques, et il s’était emparé de leur souverain. Il faut trouver Atahualpa."
+        },
+        {
+          "type": "p",
+          "texte": "Pizarro fonde sur la côte une petite ville, San Miguel, pour y laisser une garnison. Puis, le 24 septembre 1532, il se met en route vers l’intérieur des terres, avec 62 cavaliers et 106 fantassins. Devant eux se dressent les Andes."
+        }
+      ]
+    },
+    {
+      "titre": "III – Cajamarca",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "La montée vers l’Inca"
+        },
+        {
+          "type": "p",
+          "texte": "Atahualpa sait tout de leur progression. Ses espions les suivent depuis leur débarquement. Il leur a même envoyé un émissaire, porteur de cadeaux, chargé de les observer de près. Celui-ci a rapporté que ces étrangers étaient peu nombreux, qu’ils montaient des sortes de grands lamas, et que ces animaux ne semblaient pas si redoutables."
+        },
+        {
+          "type": "p",
+          "texte": "Pourquoi l’Inca ne fait-il pas écraser cette petite troupe en chemin ? Les Espagnols doivent franchir des cols à plus de 3 000 mètres, suivre des sentiers étroits où une poignée de guerriers postés en hauteur suffirait à les anéantir. Atahualpa les laisse venir. Peut-être est-il curieux de voir ces êtres étranges. Peut-être compte-t-il les capturer, garder leurs chevaux pour l’élevage et faire de certains d’entre eux des serviteurs. Il n’a aucune raison de les craindre : il commande la plus puissante armée de l’Amérique du Sud."
+        },
+        {
+          "type": "p",
+          "texte": "De leur côté, les Espagnols avancent sur le Qhapaq Ñan, la grande route royale. Ils traversent des villages vidés de leurs habitants, découvrent des entrepôts remplis de vivres, des forteresses abandonnées. Partout, ils mesurent la puissance de l’empire, et leur propre fragilité. Quelques hommes, effrayés, ont déjà fait demi-tour vers San Miguel. Pizarro les a laissés partir : il ne veut avec lui que des volontaires."
+        },
+        {
+          "type": "p",
+          "texte": "Le 15 novembre 1532, les Espagnols descendent dans la vallée de Cajamarca. La ville est vide : ses habitants l’ont quittée sur ordre. En face, à quelques kilomètres, s’étale le camp d’Atahualpa. Un témoin, Miguel de Estete, raconte que les tentes étaient si nombreuses qu’elles ressemblaient à une ville. « Cela nous remplit tous de confusion et de peur », avoue-t-il."
+        },
+        {
+          "type": "p",
+          "texte": "Pizarro envoie deux de ses capitaines au camp inca : son frère Hernando et un cavalier hardi, Hernando de Soto. Ils trouvent Atahualpa assis sur un petit siège, les yeux baissés. Pour l’impressionner, Soto lance son cheval au galop et s’arrête si près de l’Inca que l’écume de l’animal éclabousse son vêtement. Atahualpa ne cille pas. Plus tard, il fera exécuter ceux de ses hommes qui ont reculé de peur. Puis il annonce qu’il viendra rendre visite aux étrangers le lendemain, sur la place de Cajamarca."
+        },
+        {
+          "type": "h",
+          "texte": "La nuit de la peur"
+        },
+        {
+          "type": "p",
+          "texte": "Cette nuit-là, personne ne dort chez les Espagnols. Depuis la ville, ils voient les feux du camp inca, si nombreux qu’ils couvrent la montagne comme un ciel étoilé. Pizarro réunit ses capitaines. Ils n’ont plus le choix. Fuir, c’est être poursuivis et massacrés dans les montagnes. Combattre en rase campagne, c’est être submergés. Il ne reste qu’une solution, celle de Cortés : s’emparer de l’Inca par surprise, au milieu des siens."
+        },
+        {
+          "type": "p",
+          "texte": "Pizarro passe la nuit à parcourir le camp. Il parle à chacun, rappelle que Dieu combat avec eux, que la fortune sourit aux audacieux, que l’Inca sera à leur merci s’ils frappent ensemble et au bon moment. Les prêtres confessent les soldats. Personne ne se fait d’illusion : si l’Inca se méfie, s’il entre avec ses guerriers en armes ou s’il ne vient pas, ils sont perdus."
+        },
+        {
+          "type": "p",
+          "texte": "Qu’a donc en tête Atahualpa ? Les sources inca, plus tardives, laissent penser qu’il comptait lui aussi tendre un piège : capturer les étrangers vivants, les sacrifier peut-être, et garder pour lui leurs chevaux. Les deux camps préparent donc, chacun de son côté, la capture de l’autre. Mais un seul des deux s’attend vraiment au combat."
+        },
+        {
+          "type": "p",
+          "texte": "La place de Cajamarca s’y prête. Elle est vaste, bordée sur trois côtés de longs bâtiments percés de nombreuses portes. Pizarro y cache ses hommes. Trois groupes de cavaliers se placent dans les bâtiments, prêts à jaillir. Lui-même reste avec une vingtaine de fantassins. Pedro de Candia installe ses petits canons dans une tour qui domine la place. Le signal de l’attaque sera un coup de canon et le cri de guerre des Espagnols : « Santiago ! »"
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/empire-inca/cajamarca.svg",
+          "legende": "La place de Cajamarca le 16 novembre 1532 : les Espagnols cachés dans les bâtiments, et l’Inca entré avec sa suite.",
+          "credit": "Schéma HistoriAxe"
+        },
+        {
+          "type": "h",
+          "texte": "Le livre et le cri"
+        },
+        {
+          "type": "p",
+          "texte": "Le 16 novembre, les Espagnols attendent toute la journée. Atahualpa prend son temps. Ce n’est qu’en fin d’après-midi que son cortège entre enfin sur la place : peut-être cinq ou six mille hommes, en vêtements de fête. Ils n’ont pas d’armes de guerre, ou seulement de petites massues et des frondes cachées sous leurs tuniques. On ne vient pas en armes rendre visite à des hôtes, et le souverain n’imagine pas qu’on puisse le toucher."
+        },
+        {
+          "type": "p",
+          "texte": "La place est vide. Atahualpa s’étonne : « Où sont-ils ? » Un religieux dominicain s’avance alors, seul, accompagné d’un interprète indien. C’est le frère [[Vicente de Valverde|fiche:valverde]]. Il tient une croix d’une main et un livre de l’autre, une Bible ou un bréviaire. Il explique à l’Inca, par le truchement de l’interprète qui comprend mal, qu’il doit se soumettre au Dieu des chrétiens, au pape et à l’empereur Charles Quint."
+        },
+        {
+          "type": "p",
+          "texte": "Atahualpa demande le livre. Il le feuillette, l’examine, n’y entend rien. Selon certains récits, il le porte à son oreille, et comme le livre ne lui parle pas, il le jette à terre avec mépris. Valverde court vers Pizarro en criant à l’offense. Les témoins ne racontent pas tous la scène de la même manière, et l’on soupçonne les chroniqueurs espagnols de l’avoir arrangée pour justifier ce qui suit. Car ce qui suit était décidé d’avance."
+        },
+        {
+          "type": "p",
+          "texte": "Pizarro agite un linge blanc. Le canon de Candia tonne. Les trompettes sonnent. « Santiago ! » Les cavaliers jaillissent des bâtiments, couverts de grelots pour effrayer davantage, et chargent dans la foule. Les fantassins frappent à l’épée. Les Indiens, qui n’ont jamais vu de chevaux charger ni entendu le fracas des armes à feu, sont pris de panique. Ils tentent de fuir, mais la place n’a que d’étroites issues. Sous la pression de la foule, un mur s’effondre."
+        },
+        {
+          "type": "p",
+          "texte": "Autour de la litière d’Atahualpa, les porteurs se font tuer les uns après les autres. Quand l’un tombe, un autre prend sa place. Ils ne se défendent pas : leur seule pensée est de soutenir le fils du Soleil. Pizarro s’ouvre un passage jusqu’à l’Inca, le saisit par le bras et le tire à bas de sa litière. Il est légèrement blessé à la main en détournant le coup d’un de ses propres soldats qui voulait tuer le souverain. Atahualpa vivant vaut bien plus qu’Atahualpa mort."
+        },
+        {
+          "type": "p",
+          "texte": "Le massacre se poursuit jusqu’à la nuit, dans la plaine où les cavaliers poursuivent les fuyards. Les chroniqueurs parlent de deux mille à sept mille morts. Du côté espagnol, pas un seul homme n’a été tué. L’armée inca, campée à quelques kilomètres, n’a pas bougé. Sans ordre de son souverain, elle ne sait pas quoi faire. Elle se disperse."
+        },
+        {
+          "type": "encadre",
+          "titre": "Les Espagnols pris pour des dieux ?",
+          "texte": "On lit souvent que les Incas auraient pris les Espagnols pour des dieux, des envoyés du dieu créateur Viracocha, ce qui expliquerait leur passivité. Cette idée vient de textes écrits des décennies après la conquête, souvent par des Espagnols qui avaient intérêt à présenter les Indiens comme naïfs.\n\nLes témoins de 1532 racontent autre chose. Atahualpa et ses espions ont observé les étrangers, compté leurs hommes, jugé leurs chevaux. Ils les ont sous-estimés, non divinisés. Le surnom de *viracochas* donné aux Espagnols a pu servir, mais ce n’était pas une croyance qui paralysait les Incas."
+        }
+      ]
+    },
+    {
+      "titre": "IV – La rançon et le garrot",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Un prisonnier qui gouverne"
+        },
+        {
+          "type": "p",
+          "texte": "Le lendemain, les Espagnols découvrent le camp inca abandonné, avec ses richesses. Atahualpa, lui, est traité avec égards. On le loge dans un bâtiment de la ville, ses femmes et ses serviteurs restent auprès de lui, et il continue de recevoir ses sujets, qui lui obéissent comme avant. Il gouverne l’empire depuis sa prison."
+        },
+        {
+          "type": "p",
+          "texte": "Il observe ses geôliers et comprend vite ce qu’ils veulent : de l’or. Il fait alors une offre stupéfiante. En échange de sa liberté, il remplira d’or, jusqu’à la hauteur d’une main levée, la pièce où il se trouve, longue de près de sept mètres et large de plus de cinq. Et il remplira deux fois de plus une pièce voisine avec de l’argent. Pizarro accepte aussitôt. Un notaire consigne la promesse."
+        },
+        {
+          "type": "p",
+          "texte": "Pendant des mois, de longues files de porteurs convergent vers Cajamarca depuis tout l’empire, chargées de vases, de statues, d’idoles, de bijoux, de plaques arrachées aux murs des temples. À Cuzco, trois Espagnols envoyés en éclaireurs font détacher les plaques d’or qui couvrent les murs du [[Coricancha|fiche:coricancha]], le grand temple du Soleil. Ils ont été accueillis comme des envoyés de l’Inca. Leur comportement odieux laissera aux habitants un souvenir terrible."
+        },
+        {
+          "type": "p",
+          "texte": "La [[rançon de Cajamarca|evt:inca31]] dépasse tout ce que les Européens ont jamais vu. Au total, environ six tonnes d’or et douze tonnes d’argent. Pour pouvoir la partager, les Espagnols font fondre presque tout. Pendant des semaines, les fours engloutissent des chefs-d’œuvre d’orfèvrerie qu’aucun œil ne reverra. Chaque cavalier reçoit près de 9 000 pesos d’or, chaque fantassin la moitié : de quoi vivre richement en Espagne jusqu’à la fin de ses jours. La part du roi, le « quint », part pour l’Espagne."
+        },
+        {
+          "type": "p",
+          "texte": "Pour accélérer la collecte, Pizarro envoie son frère Hernando vers le sud, jusqu’au grand sanctuaire de Pachacamac, sur la côte, l’un des oracles les plus vénérés des Andes. Les Espagnols pénètrent dans la chambre sacrée de l’idole, la détruisent devant les prêtres terrifiés et emportent l’or du temple. Sur le chemin du retour, Hernando réussit un coup de maître : il convainc le général Chalcuchímac, l’un des vainqueurs de la guerre civile, de venir rendre hommage à son maître captif à Cajamarca. Le général tombe ainsi, lui aussi, aux mains des Espagnols."
+        },
+        {
+          "type": "p",
+          "texte": "Pendant ce temps, Atahualpa et les Espagnols apprennent à se connaître. L’Inca impressionne ses geôliers par son intelligence. Il apprend quelques mots d’espagnol. Selon l’écrivain [[Inca Garcilaso de la Vega|evt:pan_hispam_garcilaso]], il apprend même à jouer aux échecs avec ses gardiens. Il noue une sorte d’amitié avec Hernando de Soto et avec Hernando Pizarro."
+        },
+        {
+          "type": "p",
+          "texte": "Les deux hommes partent pourtant. En juin 1533, Hernando Pizarro quitte Cajamarca pour l’Espagne, chargé de porter au roi sa part de la rançon et le récit de la victoire. Hernando de Soto, lui, sera bientôt envoyé en reconnaissance. Selon plusieurs chroniqueurs, Atahualpa vit le départ d’Hernando comme un mauvais présage : ceux qui le protégeaient s’en vont, et ceux qui veulent sa mort restent."
+        },
+        {
+          "type": "h",
+          "texte": "La mort de Huáscar"
+        },
+        {
+          "type": "p",
+          "texte": "Mais un danger inquiète Atahualpa : son frère Huáscar, toujours prisonnier de ses généraux. Il apprend que Huáscar a promis aux Espagnols une rançon plus forte encore que la sienne s’ils le rétablissaient sur le trône. Les Espagnols pourraient changer de camp. Peu après, Huáscar est mis à mort par ses gardiens, noyé dans une rivière selon la plupart des récits. Atahualpa a-t-il donné l’ordre ? C’est très probable. Les Espagnols, en tout cas, en sont persuadés."
+        },
+        {
+          "type": "p",
+          "texte": "En avril 1533, Diego de Almagro arrive à Cajamarca avec 150 hommes de renfort. Ses soldats n’ont pas droit à la rançon, qui revient à ceux qui ont capturé l’Inca. Ils ont hâte de poursuivre la conquête, de marcher sur Cuzco et de trouver leur propre butin. Pour eux, Atahualpa est devenu un fardeau."
+        },
+        {
+          "type": "h",
+          "texte": "Le procès"
+        },
+        {
+          "type": "p",
+          "texte": "La rançon est entièrement payée, mais Pizarro ne libère pas l’Inca. Libre, Atahualpa pourrait soulever l’empire contre une troupe de quelques centaines d’hommes. Gardé prisonnier, il oblige les Espagnols à immobiliser une partie de leurs forces."
+        },
+        {
+          "type": "p",
+          "texte": "En juillet 1533, une rumeur se répand : le général Rumiñahui approcherait de Cajamarca avec une immense armée pour délivrer son maître. Rien ne le prouve, mais la panique gagne le camp. Pizarro envoie Hernando de Soto vérifier, avec quelques cavaliers. En son absence, un tribunal improvisé juge Atahualpa. On l’accuse d’avoir fait tuer son frère, de préparer une révolte, d’adorer des idoles, d’avoir plusieurs épouses."
+        },
+        {
+          "type": "p",
+          "texte": "Il est condamné à être brûlé vif. Pour les Incas, c’est la pire des morts : un corps détruit ne peut pas être conservé, et l’âme ne peut pas rejoindre ses ancêtres. Au dernier moment, le frère Valverde propose un marché : s’il accepte le baptême, il sera seulement étranglé. Atahualpa accepte et reçoit le nom de Francisco. Le 26 juillet 1533, au soir, sur la place de Cajamarca, il est [[exécuté au garrot|evt:inca33]]. Il a environ trente ans."
+        },
+        {
+          "type": "p",
+          "texte": "Quelques jours plus tard, Soto revient. Il n’a trouvé aucune armée. Furieux, il reproche à Pizarro d’avoir tué l’Inca sur une fausse rumeur. En Espagne, l’empereur Charles Quint lui-même fera savoir son mécontentement : on n’exécute pas un roi, même païen. Mais l’or du Pérou fera vite oublier les scrupules."
+        },
+        {
+          "type": "encadre",
+          "titre": "Comment sait-on tout cela ?",
+          "texte": "La conquête du Pérou est surtout connue par des récits espagnols. Plusieurs témoins de Cajamarca ont écrit : Francisco de Xerez, le secrétaire de Pizarro, dont le récit paraît dès 1534 ; Miguel de Estete ; Pedro Pizarro, un cousin du conquérant, qui avait une quinzaine d’années en 1532. Tous ont intérêt à présenter la conquête comme juste et glorieuse.\n\nLe point de vue des vaincus est plus difficile à saisir. Il passe par des textes plus tardifs : le récit dicté vers 1570 par Titu Cusi, un fils de Manco Inca, la chronique illustrée de Guamán Poma de Ayala, ou les *Commentaires royaux* de l’Inca Garcilaso. Les historiens confrontent ces témoignages, qui se contredisent souvent, pour reconstituer ce qui s’est passé."
+        },
+        {
+          "type": "citation",
+          "texte": "Nous sommes venus ici pour servir Dieu et le roi, et aussi pour nous enrichir.",
+          "source": "Bernal Díaz del Castillo, compagnon de Cortés, à propos de la conquête du Mexique. La phrase est souvent citée pour résumer l’état d’esprit de tous les conquistadors."
+        }
+      ]
+    },
+    {
+      "titre": "V – Une conquête inachevée",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Cuzco"
+        },
+        {
+          "type": "p",
+          "texte": "La mort d’Atahualpa ne livre pas l’empire aux Espagnols. Elle le plonge dans le chaos. Les généraux d’Atahualpa tiennent toujours une partie du pays. Pour gouverner, Pizarro a besoin d’un Inca. Il en installe un, un jeune frère d’Atahualpa, qui meurt quelques mois plus tard."
+        },
+        {
+          "type": "p",
+          "texte": "Les Espagnols marchent alors sur Cuzco. En chemin, ils découvrent un allié inattendu : les partisans de Huáscar, et les nombreux peuples que les Incas avaient soumis par la force, comme les Cañaris ou les Huancas. Pour eux, ces étrangers sont les libérateurs qui les débarrassent des armées d’Atahualpa. Des milliers de guerriers indiens rejoignent les Espagnols, leur servent de porteurs, de guides et de combattants. Sans eux, la conquête aurait été impossible."
+        },
+        {
+          "type": "p",
+          "texte": "La route est rude. Les généraux d’Atahualpa harcèlent la colonne espagnole, détruisent les ponts, livrent plusieurs batailles. Persuadé que Chalcuchímac, toujours prisonnier, dirige en secret la résistance, Pizarro le fait brûler vif en novembre 1533, à quelques jours de Cuzco. Le général refuse le baptême jusqu’au bout et meurt en invoquant ses dieux. Son compagnon Quizquiz continuera la lutte dans le nord pendant des mois, avant d’être tué par ses propres officiers, lassés de la guerre."
+        },
+        {
+          "type": "p",
+          "texte": "Le 15 novembre 1533, un an jour pour jour après leur arrivée à Cajamarca, les Espagnols [[entrent dans Cuzco|evt:inca34]]. La ville les éblouit, avec ses palais aux murs de pierre parfaitement ajustés et ses temples. Ils la pillent méthodiquement. Pizarro installe sur le trône un autre fils de Huayna Cápac, un jeune homme d’une vingtaine d’années, qui a fui les généraux d’Atahualpa et s’est rallié aux Espagnols : [[Manco Inca|fiche:manco]]."
+        },
+        {
+          "type": "p",
+          "texte": "Pizarro préfère pourtant une capitale tournée vers la mer, par où arrivent les renforts et les marchandises de Panama. Le 18 janvier 1535, il fonde sur la côte la « Cité des Rois », qu’on appellera bientôt [[Lima|evt:pe7]]. Cuzco, perchée à 3 400 mètres d’altitude, ne sera plus jamais la capitale du pays."
+        },
+        {
+          "type": "h",
+          "texte": "La révolte de Manco Inca"
+        },
+        {
+          "type": "p",
+          "texte": "Manco Inca croyait avoir trouvé des alliés. Il découvre des maîtres. Les Espagnols, et surtout les deux plus jeunes frères Pizarro, Juan et Gonzalo, l’humilient, l’enchaînent, lui extorquent de l’or et lui prennent son épouse. En 1536, il parvient à s’échapper de Cuzco et appelle tout l’empire à la révolte."
+        },
+        {
+          "type": "p",
+          "texte": "En mai 1536, une immense armée, peut-être cent mille hommes, encercle Cuzco, où sont enfermés moins de deux cents Espagnols et quelques centaines d’alliés indiens. Les assaillants lancent des pierres brûlantes sur les toits de chaume : la ville presque entière s’embrase. Les Espagnols, réfugiés dans deux bâtiments, tiennent bon. Dans une contre-attaque désespérée, ils reprennent la grande forteresse de Sacsayhuamán, qui domine la ville. Juan Pizarro y est tué d’une pierre de fronde à la tête. Le [[siège de Cuzco|evt:inca35]] dure près de dix mois."
+        },
+        {
+          "type": "p",
+          "texte": "Pendant ce temps, une autre armée inca attaque Lima, sans succès. Manco remporte une belle victoire près d’Ollantaytambo, où il inonde la plaine pour bloquer les cavaliers espagnols. Mais il ne parvient pas à reprendre Cuzco. Ses soldats sont des paysans, qui doivent rentrer chez eux pour les semailles. Et des renforts espagnols arrivent sans cesse."
+        },
+        {
+          "type": "p",
+          "texte": "En 1537, Manco se retire dans les forêts montagneuses de [[Vilcabamba|evt:inca36]], au nord-ouest de Cuzco. Il y fonde un petit royaume inca indépendant, d’où ses guerriers lancent des raids contre les Espagnols. Il y vivra jusqu’en 1544, [[assassiné par des Espagnols|evt:inca37]] réfugiés auprès de lui, à qui il avait offert l’hospitalité."
+        },
+        {
+          "type": "h",
+          "texte": "Les conquérants s’entretuent"
+        },
+        {
+          "type": "p",
+          "texte": "Pendant ce temps, les vainqueurs se déchirent. La couronne a partagé le Pérou entre Pizarro, au nord, et Almagro, au sud, sans préciser où passe la limite. Chacun revendique Cuzco. Almagro, parti chercher fortune au Chili, n’y a trouvé que la faim et le froid. À son retour, en 1537, il s’empare de Cuzco. La guerre éclate entre les deux anciens associés."
+        },
+        {
+          "type": "p",
+          "texte": "L’expédition d’Almagro vers le sud, partie en 1535, est un calvaire. Pour atteindre le Chili, ses hommes doivent franchir les cols enneigés des Andes, où des dizaines d’Espagnols et des milliers de porteurs indiens meurent de froid, puis traverser au retour le désert d’Atacama, l’un des plus arides du monde. Ils ne trouvent ni or ni ville riche. Ils reviennent ruinés, amers, et persuadés que Pizarro a gardé pour lui le meilleur."
+        },
+        {
+          "type": "p",
+          "texte": "Les rêves d’or ne s’éteignent pas pour autant. En 1541, Gonzalo Pizarro part de Quito à la recherche du « pays de la Cannelle » et d’un roi couvert de poudre d’or, l’Eldorado. L’expédition tourne au désastre dans la forêt amazonienne. Un de ses lieutenants, Francisco de Orellana, parti chercher des vivres en bateau, se laisse emporter par le courant et [[descend l’Amazone|evt:exp19]] jusqu’à l’océan Atlantique : c’est la première traversée de l’Amérique du Sud par le fleuve. L’Eldorado, lui, ne sera jamais trouvé."
+        },
+        {
+          "type": "p",
+          "texte": "En avril 1538, Almagro est vaincu à la bataille de Las Salinas par Hernando Pizarro. Il est jugé et exécuté. Mais ses partisans n’oublient pas. Le 26 juin 1541, une vingtaine d’entre eux font irruption dans le palais de Pizarro à Lima. Le vieux conquistador, qui a plus de soixante ans, se défend l’épée à la main. Il s’effondre, frappé de toutes parts. Selon la légende, il trace sur le sol une croix avec son propre sang avant de mourir."
+        },
+        {
+          "type": "p",
+          "texte": "Les guerres civiles entre Espagnols durent encore des années. En 1542, l’empereur Charles Quint, alerté par le dominicain [[Bartolomé de las Casas|evt:pan_es_lascasas]] sur le sort des Indiens, promulgue des « Lois nouvelles » qui limitent le pouvoir des conquérants sur les indigènes. Gonzalo Pizarro, le dernier des frères au Pérou, prend la tête d’une révolte contre le roi. Il est vaincu et décapité en 1548. Des cinq frères Pizarro, un seul, Hernando, meurt dans son lit, en Espagne, après plus de vingt ans de prison."
+        },
+        {
+          "type": "h",
+          "texte": "Le dernier Inca"
+        },
+        {
+          "type": "p",
+          "texte": "À Vilcabamba, les fils de Manco maintiennent pendant près de trente ans un petit État inca. En 1569 arrive au Pérou un nouveau vice-roi, Francisco de Toledo, bien décidé à en finir. En 1572, ses troupes s’emparent de Vilcabamba. Le dernier souverain, Túpac Amaru, est capturé dans la forêt et ramené à Cuzco."
+        },
+        {
+          "type": "p",
+          "texte": "Toledo ne veut pas seulement abattre le dernier Inca : il veut effacer jusqu’au souvenir de l’empire. Il réorganise tout le pays. Des centaines de milliers d’Indiens sont regroupés de force dans de nouveaux villages, les « réductions », bâtis sur un plan en damier autour d’une église, où il est plus facile de les compter, de les convertir et de leur faire payer le tribut. Le vice-roi fait aussi interroger les vieillards sur l’histoire des Incas, pour démontrer que ceux-ci n’étaient que des tyrans usurpateurs, et que le roi d’Espagne était donc en droit de les remplacer."
+        },
+        {
+          "type": "p",
+          "texte": "Le 24 septembre 1572, sur la grande place de Cuzco, devant une foule immense d’Indiens en larmes, Túpac Amaru est [[décapité|evt:inca39]]. Quarante ans après Cajamarca, la conquête de l’Empire inca est achevée."
+        }
+      ]
+    },
+    {
+      "titre": "Épilogue – Pourquoi, et après ?",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Pourquoi si peu ont vaincu tant"
+        },
+        {
+          "type": "p",
+          "texte": "Les armes ont compté. Les épées d’acier et les armures des Espagnols, contre des massues de pierre et des tuniques de coton matelassé, rendaient les combats terriblement inégaux. Les chevaux donnaient une vitesse et une puissance de choc inconnues dans les Andes. Les armes à feu, peu nombreuses et lentes à recharger, impressionnaient plus qu’elles ne tuaient."
+        },
+        {
+          "type": "p",
+          "texte": "Mais les armes n’expliquent pas tout. L’empire a été frappé au pire moment : décimé par l’épidémie, déchiré par la guerre civile, dirigé par un souverain qui n’avait pas encore établi son pouvoir sur tout le pays. Sa force, une organisation entièrement tournée vers un seul homme, est devenue sa faiblesse : en capturant l’Inca, les Espagnols ont paralysé l’empire. Et surtout, les conquérants n’ont pas été seuls. Des dizaines de milliers d’Indiens, peuples soumis ou partisans de Huáscar, se sont battus à leurs côtés. Pour beaucoup d’entre eux, l’ennemi n’était pas l’Espagnol, c’était l’Inca."
+        },
+        {
+          "type": "p",
+          "texte": "Les Espagnols, enfin, savaient ce qu’ils faisaient. Ils avaient l’expérience de la conquête des Antilles et du Mexique, et ils jouaient leur vie sur un coup de dés : pour ces hommes partis sans rien, échouer, c’était mourir ; réussir, c’était devenir immensément riches."
+        },
+        {
+          "type": "h",
+          "texte": "Un monde qui s’effondre"
+        },
+        {
+          "type": "p",
+          "texte": "Pour les peuples des Andes, la conquête est une catastrophe. Les épidémies se succèdent, la guerre, la famine et le travail forcé font le reste. Les historiens estiment que la population de la région a été divisée par cinq, voire davantage, en moins d’un siècle."
+        },
+        {
+          "type": "p",
+          "texte": "Sur les ruines de l’empire naît une société nouvelle. Le Pérou devient en 1542 une vice-royauté, gouvernée depuis Lima au nom du roi d’Espagne. Les conquérants reçoivent des *encomiendas* : des villages entiers d’Indiens qui leur doivent tribut et travail, en échange, en théorie, de leur protection et de leur conversion au christianisme. Les anciennes élites incas qui se sont ralliées gardent quelques privilèges. Très vite, Espagnols et Indiennes ont des enfants : les métis, qui forment peu à peu une part importante de la population."
+        },
+        {
+          "type": "p",
+          "texte": "En 1545, un Indien découvre dans le sud de l’empire une montagne d’argent : [[le Cerro Rico de Potosí|evt:bo2]]. Les Espagnols reprennent à leur profit la vieille mit’a inca, transformée en travail forcé dans les mines. Chaque année, des milliers d’Indiens y sont envoyés, et beaucoup n’en reviennent pas. L’argent du Pérou enrichit l’Espagne et inonde l’Europe pendant plus d’un siècle."
+        },
+        {
+          "type": "p",
+          "texte": "En Espagne même, des voix s’élèvent. En 1550, à Valladolid, le dominicain Bartolomé de las Casas affronte le savant Juan Ginés de Sepúlveda dans une célèbre [[controverse|evt:idp_22]] : les Indiens sont-ils des hommes à part entière, qu’on n’a pas le droit d’asservir ? Las Casas défend leur humanité et dénonce les crimes des conquérants. Le débat ne change pas grand-chose sur le terrain, mais il marque un moment important dans l’histoire des droits humains."
+        },
+        {
+          "type": "p",
+          "texte": "La conquête bouleverse aussi le reste du monde. Les plantes cultivées dans les Andes depuis des millénaires traversent l’océan. La pomme de terre, que les paysans andins savent conserver en la faisant geler et sécher, arrive en Espagne dans la seconde moitié du XVIe siècle. Il lui faudra plus de deux siècles pour conquérir l’Europe, mais elle finira par y nourrir des millions de personnes et par chasser les famines. Dans l’autre sens, les Espagnols apportent dans les Andes le blé, les bœufs, les moutons, les chevaux et la langue castillane."
+        },
+        {
+          "type": "figure",
+          "src": "assets/portraits/pan_es_pizarro.jpg",
+          "legende": "Francisco Pizarro, dans un portrait peint bien après sa mort.",
+          "credit": "Auteur inconnu, domaine public (Wikimedia Commons)"
+        },
+        {
+          "type": "h",
+          "texte": "Ce qui demeure"
+        },
+        {
+          "type": "p",
+          "texte": "La culture andine, pourtant, n’a pas disparu. Un fils de conquistador et d’une princesse inca, l’[[Inca Garcilaso de la Vega|evt:pan_hispam_garcilaso]], publie en 1609 ses *Commentaires royaux*, une histoire des Incas pleine de nostalgie. Un noble indien, [[Guamán Poma de Ayala|fiche:guaman-poma]], adresse au roi d’Espagne, vers 1615, une immense chronique illustrée de près de quatre cents dessins, qui décrit la vie des Incas et dénonce les abus des colons."
+        },
+        {
+          "type": "p",
+          "texte": "Le souvenir des Incas nourrit aussi les révoltes. En 1780, un descendant des derniers souverains prend le nom de Túpac Amaru II et [[soulève les Andes|evt:inca40]] contre la domination espagnole. Il est vaincu et exécuté à son tour, mais il devient un héros des indépendances sud-américaines."
+        },
+        {
+          "type": "p",
+          "texte": "Aujourd’hui, le quechua, la langue des Incas, est encore parlé par plus de huit millions de personnes au Pérou, en Bolivie et en Équateur. Et une cité que les conquistadors n’ont jamais trouvée, cachée dans les montagnes au-dessus de la vallée de l’Urubamba, [[a été révélée au monde en 1911|evt:inca41]] : le Machu Picchu, devenu le symbole d’un empire qui n’a duré qu’un siècle, mais que l’on n’a jamais oublié."
+        }
+      ]
+    }
+  ],
+  "fiches": {
+    "cuzco": {
+      "titre": "Cuzco",
+      "texte": "Capitale de l’Empire inca, à 3 400 mètres d’altitude, dans les Andes du sud du Pérou. Son nom signifierait « nombril » en quechua. La ville, réaménagée par Pachacútec, aurait eu la forme d’un puma, dont la forteresse de Sacsayhuamán formait la tête. Les Espagnols ont bâti leurs églises et leurs palais sur les fondations incas, dont les murs de pierre parfaitement ajustés sont encore visibles. Elle est inscrite au patrimoine mondial de l’Unesco."
+    },
+    "tawantinsuyu": {
+      "titre": "Tawantinsuyu",
+      "texte": "Le nom que les Incas donnaient à leur empire : « les quatre parties réunies », en quechua. Les quatre provinces (*suyus*) partaient de Cuzco : le Chinchaysuyu au nord-ouest, le plus peuplé, l’Antisuyu au nord-est, vers la forêt amazonienne, le Collasuyu au sud-est, autour du lac Titicaca, et le Cuntisuyu au sud-ouest, vers la côte."
+    },
+    "mita": {
+      "titre": "La mit’a",
+      "texte": "Le travail dû à l’État inca par chaque communauté, à tour de rôle : cultiver les terres de l’Inca et du Soleil, bâtir, entretenir les routes, porter des charges, servir dans l’armée. Le mot signifie « tour » en quechua. Après la conquête, les Espagnols ont repris ce système pour envoyer de force des travailleurs indiens dans les mines, notamment à Potosí, où il est devenu synonyme de souffrance et de mort."
+    },
+    "qhapaq-nan": {
+      "titre": "Le Qhapaq Ñan",
+      "texte": "Le « grand chemin » des Incas, un réseau de routes d’environ 30 000 kilomètres qui reliait tout l’empire, de la côte aux sommets de plus de 5 000 mètres. Pavées, en escaliers ou creusées dans la roche, ces routes étaient jalonnées de relais et d’entrepôts. Les ponts suspendus, faits de cordes d’herbe tressée, étaient refaits chaque année par les villages voisins. Le réseau est inscrit au patrimoine mondial de l’Unesco depuis 2014."
+    },
+    "quipu": {
+      "titre": "Les quipus",
+      "texte": "Des faisceaux de cordelettes de coton ou de laine, de couleurs différentes, sur lesquelles des nœuds enregistraient des nombres selon un système décimal. Des spécialistes, les *quipucamayocs*, savaient les lire. Ils servaient à compter les habitants, les récoltes, les tributs. Certains historiens pensent que les quipus pouvaient aussi conserver des récits, mais personne ne sait plus les déchiffrer."
+    },
+    "valverde": {
+      "titre": "Vicente de Valverde",
+      "texte": "Religieux dominicain espagnol, aumônier de l’expédition de Pizarro. C’est lui qui s’avance vers Atahualpa à Cajamarca, et lui qui obtient, en 1533, que l’Inca soit baptisé avant son exécution. Devenu le premier évêque de Cuzco, il est tué en 1541 par des Indiens de l’île de Puná, au large de l’Équateur actuel, alors qu’il fuyait les partisans d’Almagro."
+    },
+    "coricancha": {
+      "titre": "Le Coricancha",
+      "texte": "Le « temple d’or », le grand sanctuaire du Soleil à Cuzco. Ses murs étaient couverts de plaques d’or, et l’on y voyait, raconte-t-on, un jardin entièrement en or et en argent, avec ses épis de maïs, ses lamas et ses bergers. Les Espagnols l’ont pillé, puis ont construit sur ses murs l’église et le couvent de Saint-Dominique, où l’on peut encore voir la maçonnerie inca."
+    },
+    "manco": {
+      "titre": "Manco Inca",
+      "texte": "Fils de Huayna Cápac, né vers 1516. Allié des Espagnols contre les généraux d’Atahualpa, il est couronné Inca à Cuzco en 1533. Maltraité par les frères Pizarro, il s’échappe en 1536 et mène la plus grande révolte contre les conquérants, avant de fonder le royaume de Vilcabamba. Il est assassiné en 1544 par des Espagnols à qui il avait donné refuge."
+    },
+    "guaman-poma": {
+      "titre": "Guamán Poma de Ayala",
+      "texte": "Noble indien des Andes, né vers 1535, qui a parcouru le Pérou pendant des décennies. Vers 1615, il achève une lettre au roi d’Espagne de près de 1 200 pages, la *Nouvelle Chronique et bon gouvernement*, illustrée de près de 400 dessins à la plume. Il y raconte l’histoire des Incas, décrit la vie quotidienne et dénonce les abus des colons et des prêtres. Le manuscrit, qui n’a jamais atteint le roi, a été retrouvé à Copenhague en 1908."
+    }
+  },
+  "sources": [
+    "Carmen Bernand, Les Incas, peuple du Soleil, Gallimard, Découvertes, 1988.",
+    "Nathan Wachtel, La Vision des vaincus. Les Indiens du Pérou devant la conquête espagnole, Gallimard, 1971.",
+    "Kim MacQuarrie, Les Derniers Jours des Incas, Albin Michel, 2011.",
+    "Francisco de Xerez, Relation véridique de la conquête du Pérou (1534) ; Inca Garcilaso de la Vega, Commentaires royaux sur le Pérou des Incas (1609)."
+  ]
+}

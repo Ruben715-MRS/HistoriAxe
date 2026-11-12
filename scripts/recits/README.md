@@ -5,3 +5,4 @@
 - `npm test` vérifie chaque récit publié (`tests/recitsCore.test.js`) : forme, liens vers des fiches et des événements qui
   existent, durée annoncée cohérente avec le nombre de mots, images présentes.
 - `cartes_constantinople.py` : refait les deux cartes de « La chute de Constantinople » (dépend de `shapely`).
+- `cartes_incas.py` : refait les deux cartes de « La conquête de l’Empire inca ».

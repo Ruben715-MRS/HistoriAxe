@@ -2948,7 +2948,9 @@
     "back_list": "All stories",
     "sources": "Further reading",
     "offline": "This story is not available offline yet: open it once with a connection.",
-    "unavailable": "This note is not available right now."
+    "unavailable": "This note is not available right now.",
+    "zoom": "Enlarge the map",
+    "zoom_hint": "Tap the map to enlarge it."
   },
   "viewprofile": {
     "group_play": "Games and exploration",

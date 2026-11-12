@@ -353,13 +353,25 @@ function recitBlock(b) {
         return p;
     }
     if (b.type === 'figure') {
-        const fig = recitEl('figure', 'recit-figure' + (/\.svg$/.test(b.src) ? ' is-map' : ''));
+        const isMap = /\.svg$/.test(b.src);
+        const fig = recitEl('figure', 'recit-figure' + (isMap ? ' is-map' : ''));
         const img = recitEl('img');
         img.src = b.src;
         img.alt = b.legende;
         img.loading = 'lazy';
-        fig.appendChild(img);
+        // Une carte se lit mal sur un téléphone : la toucher l'ouvre en grand, à faire défiler.
+        if (isMap) {
+            const zoom = recitEl('button', 'recit-zoom-btn');
+            zoom.type = 'button';
+            zoom.setAttribute('aria-label', t('recits.zoom') + ' : ' + b.legende);
+            zoom.onclick = () => recitZoomFigure(b.src, b.legende, zoom);
+            zoom.appendChild(img);
+            fig.appendChild(zoom);
+        } else {
+            fig.appendChild(img);
+        }
         const cap = recitEl('figcaption');
+        if (isMap) cap.appendChild(recitEl('span', 'recit-zoom-hint', '🔍 ' + t('recits.zoom_hint')));
         recitAppendInline(cap, b.legende);
         cap.appendChild(recitEl('span', 'recit-credit', b.credit));
         fig.appendChild(cap);
@@ -458,7 +470,22 @@ function recitOpenFiche(id, opener) {
     document.getElementById('recit-fiche-close').focus();
 }
 
+function recitZoomFigure(src, legende, opener) {
+    recitFicheOpener = opener || null;
+    const box = document.getElementById('recit-fiche');
+    const body = document.getElementById('recit-fiche-body');
+    body.replaceChildren();
+    const img = recitEl('img', 'recit-zoom-img');
+    img.src = src;
+    img.alt = legende;
+    body.appendChild(img);
+    box.classList.add('is-zoom');
+    box.classList.remove('hidden');
+    document.getElementById('recit-fiche-close').focus();
+}
+
 function recitCloseFiche() {
+    document.getElementById('recit-fiche').classList.remove('is-zoom');
     document.getElementById('recit-fiche').classList.add('hidden');
     if (recitFicheOpener && recitFicheOpener.isConnected) recitFicheOpener.focus();
     recitFicheOpener = null;

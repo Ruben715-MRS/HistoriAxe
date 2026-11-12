@@ -6548,7 +6548,9 @@
     "back_list": "Tous les récits",
     "sources": "Pour aller plus loin",
     "offline": "Ce récit n’est pas encore disponible hors ligne : ouvrez-le une première fois avec une connexion.",
-    "unavailable": "Cette fiche n’est pas disponible pour l’instant."
+    "unavailable": "Cette fiche n’est pas disponible pour l’instant.",
+    "zoom": "Agrandir la carte",
+    "zoom_hint": "Touchez la carte pour l’agrandir."
   },
   "viewprofile": {
     "group_play": "Jeux et exploration",
