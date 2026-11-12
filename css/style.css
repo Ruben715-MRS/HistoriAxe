@@ -17890,3 +17890,16 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 
 .sd-fr-seg { margin: -2px 0 12px; padding: 6px 10px; font-size: 0.82em; line-height: 1.5; color: var(--text-secondary, inherit); border-inline-start: 3px solid var(--border, rgba(128,128,128,.35)); direction: ltr; text-align: start; }
 .sd-fr-note, .sd-fr-missing { font-size: 0.8rem; opacity: 0.8; margin: 4px 0 10px; }
+
+/* Profil, mode sombre : identifiant joueur et code d'équipe en blanc (le bleu marine y était illisible). */
+:root[data-theme="dark"] .player-profile-id-value,
+:root[data-theme="dark"] #player-profile-team-code {
+    color: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .player-profile-id-value,
+    :root:not([data-theme="light"]) #player-profile-team-code {
+        color: #fff;
+    }
+}
