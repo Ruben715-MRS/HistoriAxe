@@ -24,8 +24,10 @@ test('profil « Religieux » : chaque outil de « Bible et tradition » s\'ouvre
     const direct = l.row1.concat(l.row2, l.row3).filter((k) => new RegExp('^\\s+' + k + ": \\['", 'm').test(cat));
     direct.forEach((k) => fromHome.add(k));
     const tools = bibleTools();
-    assert.equal(tools.length, 20);
-    const missing = tools.filter((tool) => !fromHome.has(tool));
+    assert.equal(tools.length, 21);
+    // La boussole du Kotel s'ouvre depuis l'écran Zmanim (le bandeau « Aujourd'hui » porte Zmanim).
+    const viaZmanim = new Set(['kotel']);
+    const missing = tools.filter((tool) => !fromHome.has(tool) && !viaZmanim.has(tool));
     assert.deepEqual(missing, [], 'outils sans accès depuis l\'accueil religieux');
 });
 
@@ -44,6 +46,6 @@ test('Atelier « Bible et tradition » : un émoji par outil, sans doublon', () 
     const start = html.indexOf('data-tools-group="bible"');
     const seg = html.slice(start, html.indexOf('data-tools-group="play"'));
     const emojis = [...seg.matchAll(/arcade-card-icon[^>]*>([^<]+)</g)].map((m) => m[1].trim());
-    assert.equal(emojis.length, 20, 'une icône par carte');
+    assert.equal(emojis.length, 21, 'une icône par carte');
     assert.equal(new Set(emojis).size, emojis.length, 'émojis en double : ' + emojis.join(' '));
 });

@@ -43,7 +43,7 @@ test('l\'accueil : le jour hébraïque, les consignes du jour, les trois prière
     await expect(page.locator('#sd-hero')).toContainText('1 Kislev 5787');
     await expect(page.locator('.sd-note')).toContainText(['Machiv haRouah', 'Barekh alénou : véten bérakha', 'Roch \'Hodesh', 'Sans Tahanoun']);
     await expect(page.locator('.sd-quick-btn')).toHaveCount(3);
-    await expect(page.locator('.sd-group-card')).toHaveCount(11);
+    await expect(page.locator('.sd-group-card')).toHaveCount(12);
     // à 11 h (heure de Paris), c'est l'heure de Chaharit
     await expect(page.locator('#sd-quick-chacharit')).toHaveClass(/is-now/);
 });
@@ -189,4 +189,26 @@ test('le texte du livre est inséré sans HTML : aucune balise de la source ne r
     const texte = await page.locator('.sd-content').evaluate((e) => e.textContent);
     expect(texte).not.toMatch(/<\/?(b|small|big|br)>/);
     expect(texte).not.toContain('&lt;');
+});
+
+test('traduction française facultative : le bouton FR affiche le français sous l\'hébreu, et le choix est mémorisé', async ({ page }) => {
+    await ouvrir(page, '2026-11-11T10:00:00Z');
+    await page.locator('#sd-card-divers').evaluate((d) => { d.open = true; });
+    await page.locator('[data-section="mezouza"]').click();
+    await expect(page.locator('.sd-fr-seg')).toHaveCount(0);
+    await page.locator('#sd-fr').click();
+    await expect(page.locator('.sd-fr-seg').first()).toContainText('mézouza');
+    await expect(page.locator('.sd-fr-note')).toBeVisible();
+    expect((await page.evaluate(() => JSON.parse(localStorage.getItem('siddurPrefs')))).fr).toBe(true);
+    await page.locator('#sd-fr').click();
+    await expect(page.locator('.sd-fr-seg')).toHaveCount(0);
+});
+
+test('\'Hol haMoed : un bouton de l\'accueil ouvre le Hallel et le Moussaf', async ({ page }) => {
+    // 30 septembre 2026 : 'Hol haMoed Souccot
+    await ouvrir(page, '2026-09-30T09:00:00Z');
+    await page.waitForTimeout(900);
+    await expect(page.locator('#sd-quick-hol-hamoed')).toBeVisible();
+    await page.locator('#sd-quick-hol-hamoed').click();
+    await expect(page.locator('.sd-sec-head')).toHaveCount(2);
 });

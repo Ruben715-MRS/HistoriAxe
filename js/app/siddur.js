@@ -15,7 +15,7 @@ const SD_DATA = 'data/siddur/';
 
 let sdIndex = null;
 const sdCache = {};
-let sdPrefs = { size: 2, niqqud: true, all: false };
+let sdPrefs = { size: 2, niqqud: true, all: false, fr: false };
 let sdView = { mode: 'home', ids: [], title: '' };
 let sdPlace = null;
 let sdCtx = null;
@@ -30,6 +30,7 @@ function sdLoadPrefs() {
         if (Number.isInteger(p.size) && p.size >= 0 && p.size < SD_SIZES.length) sdPrefs.size = p.size;
         if (typeof p.niqqud === 'boolean') sdPrefs.niqqud = p.niqqud;
         if (typeof p.all === 'boolean') sdPrefs.all = p.all;
+        if (typeof p.fr === 'boolean') sdPrefs.fr = p.fr;
     } catch (e) { /* stockage indisponible : réglages par défaut */ }
 }
 function sdSavePrefs() {
@@ -88,6 +89,12 @@ function sdLoadIndex() {
 function sdLoadSection(id) {
     if (sdCache[id]) return Promise.resolve(sdCache[id]);
     return sdFetchJson(SD_DATA + id + '.json').then(section => { sdCache[id] = section; return section; });
+}
+// La traduction française d'une section (facultative) : { indice : [empreinte, texte] }, ou null s'il n'y en a pas.
+const sdFrCache = {};
+function sdLoadFr(id) {
+    if (id in sdFrCache) return Promise.resolve(sdFrCache[id]);
+    return sdFetchJson(SD_DATA + 'fr/' + id + '.json').then(d => d.t || null).catch(() => null).then(t => { sdFrCache[id] = t; return t; });
 }
 function sdFindSection(id) {
     for (const g of sdIndex.groups) for (const s of g.sections) if (s.id === id) return { group: g, section: s };
@@ -198,6 +205,20 @@ function sdRenderHome(body) {
         b.onclick = () => sdOpen(group.sections.map(s => s.id), group.fr);
         row.appendChild(b);
     });
+    if (ctx.flags.ch) {
+        const hm = sdIndex.groups.filter(g => g.id === 'hol-hamoed')[0];
+        if (hm) {
+            const b = sdEl('button', 'sd-quick-btn');
+            b.type = 'button';
+            b.id = 'sd-quick-hol-hamoed';
+            const he = sdEl('strong', '', 'חול המועד');
+            he.lang = 'he';
+            b.appendChild(he);
+            b.appendChild(sdEl('span', '', t('tools.sd_p_hol_hamoed')));
+            b.onclick = () => sdOpen(hm.sections.slice(0, 2).map(s => s.id), hm.fr);
+            row.appendChild(b);
+        }
+    }
     quick.appendChild(row);
     body.appendChild(quick);
 
@@ -275,6 +296,7 @@ function sdControls(parent) {
     mk('sd-bigger', 'A+', t('tools.sd_bigger'), () => { sdPrefs.size = Math.min(SD_SIZES.length - 1, sdPrefs.size + 1); sdSavePrefs(); sdRerender(); });
     const nq = mk('sd-niqqud', 'ניקוד', t('tools.sd_niqqud'), () => { sdPrefs.niqqud = !sdPrefs.niqqud; sdSavePrefs(); sdRerender(); }, sdPrefs.niqqud);
     nq.lang = 'he';
+    mk('sd-fr', 'FR', t('tools.sd_fr_aria'), () => { sdPrefs.fr = !sdPrefs.fr; sdSavePrefs(); sdRerender(); }, sdPrefs.fr);
     mk('sd-all', t('tools.sd_show_all'), t('tools.sd_show_all_aria'), () => { sdPrefs.all = !sdPrefs.all; sdSavePrefs(); sdRerender(); }, sdPrefs.all);
     parent.appendChild(bar);
 }
@@ -313,9 +335,10 @@ function sdRenderReader(body) {
     wrap.appendChild(content);
     body.appendChild(wrap);
     content.appendChild(sdEl('p', 'tool-small', t('tools.sd_loading')));
-    Promise.all(sdView.ids.map(sdLoadSection)).then(sections => {
+    Promise.all(sdView.ids.map(id => Promise.all([sdLoadSection(id), sdPrefs.fr ? sdLoadFr(id) : null]).then(r => { r[0].fr_t = r[1]; return r[0]; }))).then(sections => {
         if (sdView.mode !== 'reader') return;
         toolClear(content);
+        if (sdPrefs.fr) content.appendChild(sdEl('p', 'sd-fr-note', t('tools.sd_fr_note')));
         sections.forEach(section => content.appendChild(sdRenderSection(section)));
         const mark = content.querySelector('.sd-omer-today');
         if (mark) mark.scrollIntoView({ block: 'center' });
@@ -417,10 +440,21 @@ function sdRenderSection(section) {
     let omerAt = -1;
     if (section.id === 'omer' && sdCtx.omer > 0) omerAt = SiddurCore.omerSegment(section.segments, sdCtx.omer);
     if (section.id === 'omer' && sdCtx.omer > 0) box.appendChild(sdEl('p', 'sd-omer-note', t('tools.sd_omer_today', { n: sdCtx.omer })));
+    const frT = sdPrefs.fr ? section.fr_t : null;
+    if (sdPrefs.fr && !frT) box.appendChild(sdEl('p', 'sd-fr-missing', t('tools.sd_fr_missing')));
     const seg = (i) => {
         const el = sdRenderSegment(trees[i], i);
         if (i === omerAt) el.classList.add('sd-omer-today');
-        return el;
+        const tr = frT && frT[i];
+        if (!tr || tr[0] !== SiddurCore.fingerprint(section.segments[i])) {
+            return el;
+        }
+        const wrap = document.createDocumentFragment();
+        wrap.appendChild(el);
+        const fr = sdEl('p', 'sd-fr-seg', tr[1]);
+        fr.lang = 'fr';
+        wrap.appendChild(fr);
+        return wrap;
     };
     let i = 0;
     while (i < trees.length) {
