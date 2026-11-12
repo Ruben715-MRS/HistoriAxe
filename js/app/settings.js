@@ -127,15 +127,22 @@ function applyLandscapeFlow() {
     return flow;
 }
 
-// Verrouillage de l'orientation de l'appareil : le paysage n'est permis que sur la frise (screen-game),
-// partout ailleurs l'appli reste en portrait. Sur iPhone / iPad (Capacitor), via le plugin
+// Verrouillage de l'orientation de l'appareil, sur téléphone seulement : le paysage n'est permis que sur la frise
+// (screen-game), partout ailleurs l'appli reste en portrait. Les tablettes ne sont jamais verrouillées. Sur iPhone / iPad (Capacitor), via le plugin
 // @capacitor/screen-orientation ; sur le web, via screen.orientation.lock quand le navigateur l'autorise
 // (souvent seulement en plein écran), sinon sans effet. Ne touche pas à la disposition de la frise
 // elle-même (réglage « orientation » ci-dessus).
 let orientationLockState = null;
 
+// Téléphone = le petit côté de l'écran fait moins de 600 px (même seuil que largeScreenQuery) ; les tablettes
+// ne sont jamais verrouillées. screen.width/height ne dépendent pas de la rotation, contrairement à la fenêtre.
+function isPhoneDevice() {
+    const side = Math.min(window.screen ? screen.width : 0, window.screen ? screen.height : 0);
+    return side > 0 && side < 600;
+}
+
 function syncOrientationLock(screenId) {
-    const landscapeAllowed = screenId === 'screen-game';
+    const landscapeAllowed = screenId === 'screen-game' || !isPhoneDevice();
     const wanted = landscapeAllowed ? 'any' : 'portrait';
     if (orientationLockState === wanted) return;
     orientationLockState = wanted;
