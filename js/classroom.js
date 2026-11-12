@@ -34,10 +34,19 @@ function classEventsById() {
     return classEventIndex.map;
 }
 
-// Le paquet de la séance, en événements de CE pack (startActualGame('class') s'en sert).
+// Une carte de la séance : celle de CE pack, sinon celle que le serveur a jointe au paquet (`classState.cards`).
+// Le contenu change souvent : un élève dont l'app embarque un pack plus ancien que celui de l'enseignant n'a pas
+// toutes les cartes, ou les a avec une date corrigée depuis — or le serveur note avec SES dates.
+function classCard(id) {
+    const local = classEventsById().get(id);
+    const sent = classState && classState.cards ? classState.cards.get(id) : null;
+    if (local && (!sent || sent.date === local.date)) return local;
+    return sent || local;
+}
+
+// Le paquet de la séance (startActualGame('class') s'en sert).
 function classDeckEvents() {
-    const index = classEventsById();
-    return classState.eventIds.map(id => index.get(id));
+    return classState.eventIds.map(classCard);
 }
 
 function classShowPanel(name) {
@@ -242,9 +251,11 @@ function classJoin() {
         classState.modes = ClassModes.sanitizeModes(res.data.modes);
         classState.themeName = res.data.themeName;
         classState.status = res.data.status;
-        // Un paquet dont un événement manque à CE pack n'est pas jouable : mieux vaut le dire que bloquer en cours de route.
-        const index = classEventsById();
-        if (classState.eventIds.some(id => !index.has(id))) {
+        classState.cards = new Map((Array.isArray(res.data.cards) ? res.data.cards : [])
+            .filter(c => c && typeof c.id === 'string' && typeof c.date === 'number' && typeof c.titre === 'string')
+            .map(c => [c.id, c]));
+        // Une carte que ni ce pack ni le serveur ne fournit n'est pas jouable : mieux vaut le dire que bloquer en cours de route.
+        if (classState.eventIds.some(id => !classCard(id))) {
             classSetError('class-join-error', t('classroom.outdated'));
             classLeave(true);
             return;
@@ -645,7 +656,6 @@ function classMyStatus(state) {
 
 // Les cartes les plus ratées : celles où le plus d'élèves se sont trompés, avec leur part d'erreurs.
 function classRenderRecap(recap) {
-    const index = classEventsById();
     const hardest = recap
         .filter(r => r.answered > 0 && r.wrong > 0)
         .sort((a, b) => (b.wrong / b.answered) - (a.wrong / a.answered) || b.wrong - a.wrong)
@@ -661,7 +671,7 @@ function classRenderRecap(recap) {
     hardest.forEach(r => {
         const li = document.createElement('li');
         li.innerHTML = '<span class="class-recap-title"></span><span class="class-recap-miss"></span>';
-        const events = (r.ids || []).map(id => index.get(id));
+        const events = (r.ids || []).map(classCard);
         let title;
         if (events.length === 1) title = events[0] ? events[0].titre + ' (' + formatYear(events[0].date) + ')' : r.ids[0];
         else title = events.map((e, i) => e ? e.titre : r.ids[i]).join(r.mode === 'ordre' ? ' · ' : ' ↔︎ ');

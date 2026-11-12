@@ -198,6 +198,34 @@ test('un paquet qui contient un événement inconnu de ce pack n\'est pas joué'
     expect(await visibleScreen(page)).toBe('screen-class');
 });
 
+test('une carte absente de ce pack, ou dont la date a changé, se joue avec la fiche jointe par le serveur', async ({ page }) => {
+    await openThemeModes(page, 'thm_be');
+    const ids = await paquetDe8(page);
+    // Ce que l'app d'un élève en retard d'une version ne connaît pas : une carte ajoutée depuis, une date corrigée.
+    const nouvelle = { id: 'carte-ajoutee-depuis', date: 1999, titre: 'Carte ajoutée depuis', description: 'Texte de la fiche.', wikipedia: '' };
+    const corrigee = await page.evaluate((id) => {
+        const e = getCurrentTheme().events.find(x => x.id === id);
+        return { id: e.id, date: e.date + 1000, titre: e.titre, description: 'Date corrigée.', wikipedia: '' };
+    }, ids[1]);
+    const paquet = [nouvelle.id, ...ids.slice(1, 7)];
+    const etat = { courant: { code: 'ABC234', status: 'running', total: 6, isTeacher: false, players: [] },
+        reponses: { join: { body: { status: 'running', lang: 'fr', themeName: 'Belgique', eventIds: paquet, cards: [nouvelle, corrigee] } }, submit: { body: {} } } };
+    await fauxServeur(page, etat);
+    await page.evaluate(() => openClassJoin());
+    await page.locator('#class-code-input').fill('ABC234');
+    await page.locator('#class-name-input').fill('Léa');
+    await page.locator('#class-join-btn').click();
+    await expect(page.locator('#screen-game')).toBeVisible({ timeout: 8000 });
+    await expect(page.locator('#class-join-error')).toBeHidden();
+    // L'ancre est la carte inconnue du pack ; la suivante porte la date du serveur, celle qui sert à noter.
+    expect(await page.evaluate(() => ({ ancre: placedEvents[0].titre, date: eventToPlace.date }))).toEqual({ ancre: nouvelle.titre, date: corrigee.date });
+    await expect(page.locator('#timeline')).toContainText(nouvelle.titre);
+    // Elle se place comme les autres.
+    await page.locator('#timeline button.slot').nth(await page.evaluate(() => (placedEvents[0].date < eventToPlace.date ? 1 : 0))).click();
+    await page.waitForFunction(() => classRoundLog.length === 1 && !isAnimating, null, { timeout: 6000 });
+    expect(await page.evaluate(() => placedEvents.length)).toBe(2);
+});
+
 test('enseignant : les modes se cochent un par ligne, la frise d\'abord ; le dernier coché ne se décoche pas ; l\'ordre peut être aléatoire', async ({ page }) => {
     await openThemeModes(page, 'thm_be');
     const etat = { courant: { code: 'ABC234', status: 'lobby', total: 7, isTeacher: true, players: [] }, reponses: { create: { body: { code: 'ABC234' } } } };

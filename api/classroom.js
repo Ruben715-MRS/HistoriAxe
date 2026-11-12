@@ -2,7 +2,7 @@
 // et placent les MÊMES cartes dans le même ordre.
 //
 // POST /api/classroom { action: 'create', deviceId, pseudo?, lang, themeName, eventIds, modes? } → { code }
-// POST /api/classroom { action: 'join',   code, deviceId, name }                           → { status, lang, themeName, eventIds, modes }
+// POST /api/classroom { action: 'join',   code, deviceId, name }                           → { status, lang, themeName, eventIds, modes, cards }
 // POST /api/classroom { action: 'start',  code, deviceId }     (enseignant)                → { status }
 // POST /api/classroom { action: 'end',    code, deviceId }     (enseignant)                → { status }
 // POST /api/classroom { action: 'submit', code, deviceId, logs: { frise: [...], fil: [...], ... } } → { score, answered, finished, rank }
@@ -20,7 +20,7 @@
 
 const { ensureSchema, query } = require('./_lib/db');
 const { upsertPlayer, isValidDeviceId } = require('./_lib/players');
-const { SUPPORTED_LANGS, loadLangEvents } = require('./_lib/dataset');
+const { SUPPORTED_LANGS, loadLangEvents, loadLangCards } = require('./_lib/dataset');
 const ClassModes = require('../js/classModes.js');
 const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
 const C = require('./_lib/classroom');
@@ -116,7 +116,11 @@ async function joinSession(body) {
          on conflict (code, player_id) do update set name = excluded.name, updated_at = now()`,
         [code, player.id, name]
     );
-    return { status: session.status, lang: session.lang, themeName: session.theme_name, eventIds: session.event_ids, modes: session.modes };
+    // Les fiches du paquet voyagent avec la réponse : le contenu de l'app change souvent, et un élève resté sur une
+    // version plus ancienne (app de l'App Store, onglet ouvert depuis des jours) n'a pas forcément ces cartes.
+    const all = loadLangCards(session.lang);
+    const cards = session.event_ids.map((id) => all.get(id)).filter(Boolean);
+    return { status: session.status, lang: session.lang, themeName: session.theme_name, eventIds: session.event_ids, modes: session.modes, cards };
 }
 
 async function control(body, status) {
