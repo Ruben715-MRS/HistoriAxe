@@ -69,7 +69,7 @@
         },
         {
           "type": "p",
-          "texte": "L’étincelle de cette guerre éclate dans le port de La Havane : en février 1898, le cuirassé américain *Maine*, venu protéger les intérêts américains, explose et coule, tuant plus de deux cent cinquante marins. La presse américaine accuse aussitôt l’Espagne, sans preuve. On pense aujourd’hui qu’il s’agissait plus probablement d’un accident à bord. « Souvenez-vous du *Maine* ! » devient le cri de ralliement d’une guerre qui fait des États-Unis une puissance mondiale."
+          "texte": "L’étincelle de cette guerre éclate dans le port de La Havane : en février 1898, le cuirassé américain *Maine*, venu protéger les intérêts américains, explose et coule, tuant 266 marins. La presse américaine accuse aussitôt l’Espagne, sans preuve. On pense aujourd’hui qu’il s’agissait plus probablement d’un accident à bord. « Souvenez-vous du *Maine* ! » devient le cri de ralliement d’une guerre qui fait des États-Unis une puissance mondiale."
         },
         {
           "type": "p",
@@ -348,7 +348,7 @@
         {
           "type": "figure",
           "src": "assets/recits/crise-cuba/portee.svg",
-          "legende": "La menace vue de Washington : la portée des missiles soviétiques depuis l’ouest de Cuba, et la ligne de quarantaine tendue par la marine américaine.",
+          "legende": "La menace vue de Washington : la portée des missiles soviétiques depuis l’ouest de Cuba, et la ligne de quarantaine tendue par la marine américaine (tracé indicatif, à 500 milles nautiques de l’île : la position réelle des navires a varié pendant la crise).",
           "credit": "Carte HistoriAxe"
         },
         {
@@ -361,7 +361,7 @@
         },
         {
           "type": "p",
-          "texte": "Khrouchtchev a en effet ordonné aux navires qui transportaient les armes les plus sensibles de rentrer. Mais il n’a pas cédé pour autant. Les missiles déjà débarqués restent à Cuba, et sur l’île les Soviétiques accélèrent le travail sur les bases de lancement."
+          "texte": "En réalité, la scène a été quelque peu dramatisée par la suite : Khrouchtchev avait ordonné dès la veille aux navires qui transportaient les armes les plus sensibles de rentrer, et la plupart avaient déjà fait demi-tour, loin de la ligne. Mais il n’a pas cédé pour autant. Les missiles déjà débarqués restent à Cuba, et sur l’île les Soviétiques accélèrent le travail sur les bases de lancement."
         },
         {
           "type": "h",
@@ -460,7 +460,7 @@
         },
         {
           "type": "p",
-          "texte": "Le même jour, un autre U-2, en mission de routine près du pôle Nord pour récolter des échantillons d’air radioactif, s’égare à cause d’une aurore boréale et pénètre dans l’espace aérien soviétique, au-dessus de la Sibérie orientale. Des chasseurs soviétiques décollent pour l’intercepter. Des chasseurs américains, armés de missiles à tête nucléaire, décollent de l’Alaska pour le protéger. Le U-2 finit par regagner sa base sans incident. En l’apprenant, Kennedy aurait eu ce commentaire désabusé : « Il y a toujours un abruti qui ne comprend pas le message. »"
+          "texte": "Le même jour, un autre U-2, en mission de routine près du pôle Nord pour récolter des échantillons d’air radioactif, s’égare à cause d’une aurore boréale et pénètre dans l’espace aérien soviétique, au-dessus de la Sibérie orientale. Des chasseurs soviétiques décollent pour l’intercepter. Des chasseurs américains, armés de missiles à tête nucléaire, décollent de l’Alaska pour le protéger. Le U-2 finit par regagner sa base sans incident. En l’apprenant, Kennedy aurait eu ce commentaire désabusé : « Il y a toujours un salaud qui ne comprend pas le message. »"
         },
         {
           "type": "h",
