@@ -51,7 +51,10 @@ function syncPushProgress() {
 }
 
 function syncOnAppStart() {
-    syncProgress();
+    // L'accueil est déjà affiché : si la sauvegarde cloud a apporté du nouveau (un défi joué sur un autre appareil), on le met à jour.
+    syncProgress().then(changed => {
+        if (changed && typeof refreshHomeChallenges === 'function') refreshHomeChallenges();
+    });
 }
 
 window.onload = async () => {
