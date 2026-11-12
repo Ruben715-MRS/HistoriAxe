@@ -237,7 +237,8 @@
     "erase_btn": "Effacer",
     "avap_vs": "avant · après",
     "attempts_badge": "🎯 {n} essais",
-    "years_unit": "ans"
+    "years_unit": "ans",
+    "pts_unit": "pts"
   },
   "end": {
     "game_over": "Game Over !",
@@ -342,7 +343,8 @@
     "progress_legend_none": "Pas encore testé",
     "progress_empty": "Aucune donnée pour l'instant. Jouez quelques parties pour voir votre progression.",
     "targeted_title": "Révision ciblée ({count} événements)",
-    "weak_count_subtitle": "{count} événements à retravailler, dans {themeCount} thèmes"
+    "weak_count_subtitle": "{count} événements à retravailler, dans {themeCount} thèmes",
+    "progress_note": "Maîtrise calculée à partir de votre historique de jeu (boîtes de mémorisation), tous modes et toutes parties confondus : elle tient compte à la fois de la qualité de vos réponses et de la part du thème déjà couverte (un thème à peine entamé ne peut donc pas afficher un score élevé, même si le peu que vous avez tenté est réussi). Les thèmes et catégories les moins maîtrisés apparaissent en premier : c'est par là qu'il est le plus utile de commencer à réviser."
   },
   "gamification": {
     "rank_badge": "Niv. {level}",
@@ -1975,7 +1977,8 @@
     "err_generic": "Une erreur est survenue. Réessayez.",
     "sign_out_confirm": "Se déconnecter ? Votre progression reste sauvegardée dans votre compte ; cet appareil repartira de zéro jusqu'à votre prochaine connexion.",
     "delete_confirm": "Supprimer définitivement votre compte, vos scores et votre progression sauvegardée ? Cette action est irréversible.",
-    "err_delete": "La suppression a échoué. Vérifiez votre connexion et réessayez, ou écrivez à historiaxe.app@gmail.com."
+    "err_delete": "La suppression a échoué. Vérifiez votre connexion et réessayez, ou écrivez à historiaxe.app@gmail.com.",
+    "apple_btn": "Se connecter avec Apple"
   },
   "team": {
     "title": "Équipe",
@@ -6393,7 +6396,23 @@
     "dictionary_title": "Dictionnaire",
     "dictionary_desc": "Les termes qu'on confond, définis avec précision. Mode concours.",
     "citations_title": "Citations",
-    "citations_desc": "Les phrases qui ont marqué l'histoire : contexte, source, et ce qui est vraiment attesté."
+    "citations_desc": "Les phrases qui ont marqué l'histoire : contexte, source, et ce qui est vraiment attesté.",
+    "dictionary_page_title": "Dictionnaire d'histoire et de géographie",
+    "dictionary_page_desc": "Les termes qu'on confond souvent, définis avec précision.",
+    "citations_page_desc": "Les phrases qui ont marqué l'histoire, avec leur contexte et leur source. Certaines n'ont jamais été dites : la fiche le précise.",
+    "dictionary_concours": "Mode concours",
+    "citations_repere": "Incontournables",
+    "citations_by_author": "Par auteur",
+    "hassidout_help_select": "Touchez une carte : sa chaîne jusqu'au Baal Chem Tov s'allume en orange, ses élèves directs en vert, et le reste s'estompe.",
+    "hassidout_help_fiche": "Elle indique le courant, le conjoint, le statut des sources : « sûr » lorsque les dates, les liens et l'épouse sont confirmés, sinon la liste de ce qui reste à vérifier (une date, un lien avec un maître, une épouse). Et la source de chaque lien.",
+    "hassidout_help_colors": "Une couleur par courant (Habad, Breslev, Ger, Karlin…), à lire dans la légende en haut de l'écran. Les personnes d'un même courant ont la même couleur, même quand elles ne sont pas de la même génération.",
+    "hassidout_help_intro": "Chaque carte est une personne de la Hassidout. Les plus hautes sont les plus anciennes de la lignée (le Baal Chem Tov, puis ses premiers disciples) ; plus une carte est basse, plus elle vient tard dans la transmission. La hauteur montre la filiation, pas l'âge ni le nombre d'années entre les personnes.",
+    "hassidout_help_line_chain": "Trait orange épais : la chaîne qui relie la carte touchée à son point de départ, le Baal Chem Tov.",
+    "hassidout_help_line_doubt": "Trait discontinu, avec un « ? » dans la fiche : un lien à vérifier, que les sources consultées ne confirment pas encore.",
+    "hassidout_help_line_succession": "Tirets et points : succession à la tête d'un courant (le rebbe qui suit un autre), à distinguer de la transmission d'un maître à son disciple.",
+    "hassidout_help_line_maitre": "Trait continu : l'élève a reçu la transmission de ce maître (disciple, successeur direct).",
+    "hassidout_help_colors_title": "Les couleurs",
+    "hassidout_help_fiche_title": "La fiche"
   },
   "geoquiz": {
     "title": "Quiz des pays",

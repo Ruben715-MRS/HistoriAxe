@@ -11,10 +11,9 @@
 //
 // Pour corriger 1 : `node scripts/sync-i18n-html.js` remplit les textes vides à partir de ui/fr.json.
 //
-// Migration par écran : PENDING_SCREENS liste les écrans (éléments de premier niveau du <body>) pas encore convertis ;
-// les contrôles 1, 2 et 4 les ignorent. Un écran converti en est retiré, et le test garantit qu'il ne régresse plus.
-// Un écran de cette liste qui n'a plus aucun écart fait échouer le test : il faut alors le retirer. Quand la liste
-// est vide, la règle vaut pour tout index.html (supprimer alors la constante).
+// Exception : data-i18n-ignore="raison" sur un élément dont le texte n'est volontairement pas traduit depuis le HTML
+// (rempli par le JS au chargement — appliquer data-i18n l'écraserait au changement de langue —, nom de marque, symbole).
+// La raison est obligatoire et lisible ; l'élément ne doit pas porter aussi data-i18n.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -23,56 +22,6 @@ const { analyse, parseElements, topLevelOf, parseAttrPairs, resolveKey } = requi
 
 const root = path.resolve(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
-
-const PENDING_SCREENS = new Set([
-    'screen-fetes',
-    'screen-lexgame',
-    'screen-trgame',
-    'screen-dictgame',
-    'screen-gemgame',
-    'screen-tool-eras',
-    'screen-tool-roman',
-    'screen-tool-centuries',
-    'screen-tool-duration',
-    'screen-tool-dates',
-    'screen-tool-periods',
-    'screen-cities',
-    'screen-writingquiz',
-    'screen-geoquiz',
-    'screen-tool-countries',
-    'screen-tool-genealogy',
-    'screen-tool-transmission',
-    'screen-tool-measures',
-    'screen-tool-commandments',
-    'screen-tool-gematria',
-    'screen-torah-reader',
-    'screen-tool-tanakh',
-    'screen-tool-gemara',
-    'screen-tool-lexicon',
-    'screen-tool-foodlaws',
-    'screen-tool-statuts',
-    'screen-tool-tsaraat',
-    'screen-tool-korbanot',
-    'screen-tool-mishkan',
-    'screen-tool-library',
-    'screen-tool-hebrew-calendar',
-    'screen-tool-zmanim',
-    'screen-tool-siddur',
-    'screen-tool-kotel',
-    'screen-tool-physical',
-    'screen-tool-biblical',
-    'screen-tool-history',
-    'screen-tool-writing',
-    'screen-custom-theme',
-    'modal-add-event',
-    'screen-tool-dictionary',
-    'screen-tool-calendar',
-    'screen-tool-onthisday',
-    'screen-tool-hassidout',
-    'screen-tool-leaders',
-    'modal-profile',
-    'modal-otd-notif',
-]);
 
 const html = read('index.html');
 const fr = JSON.parse(read('ui/fr.json'));
@@ -84,7 +33,6 @@ function screenOf(el) {
     const top = topLevelOf(el);
     return top ? (top.attrs.id || '<' + top.tag + '>') : '(racine)';
 }
-const isPending = (el) => PENDING_SCREENS.has(screenOf(el));
 
 // Regroupe des écarts { el, msg } par écran, pour un message lisible.
 function report(items) {
@@ -102,8 +50,8 @@ const emptyIssues = result.issues
     .filter((i) => i.type === 'empty' || i.type === 'empty-attr')
     .map((i) => ({ el: i.el, msg: '<' + i.tag + ' data-i18n' + (i.type === 'empty-attr' ? '-attr' : '') + '="' + i.key + '"> ' + i.detail }));
 
-test('aucun élément data-i18n vide dans index.html (hors écrans en cours de migration)', () => {
-    const bad = emptyIssues.filter((i) => !isPending(i.el));
+test('aucun élément data-i18n vide dans index.html', () => {
+    const bad = emptyIssues;
     assert.equal(bad.length, 0, 'Texte par défaut manquant — lancer `node scripts/sync-i18n-html.js` :\n' + report(bad));
 });
 
@@ -121,9 +69,9 @@ function usedKeys() {
 }
 
 for (const [name, dict] of [['fr', fr], ['en', en]]) {
-    test('toute clé utilisée dans index.html existe dans ui/' + name + '.json (hors écrans en cours de migration)', () => {
+    test('toute clé utilisée dans index.html existe dans ui/' + name + '.json', () => {
         const bad = usedKeys()
-            .filter(({ el, key }) => !isPending(el) && typeof resolveKey(dict, key) !== 'string')
+            .filter(({ el, key }) => typeof resolveKey(dict, key) !== 'string')
             .map(({ el, key }) => ({ el, msg: key }));
         assert.equal(bad.length, 0, 'Clés absentes de ui/' + name + '.json :\n' + report(bad));
     });
@@ -218,10 +166,10 @@ function hardcodedIn(root) {
     for (const el of inside) {
         if (el.tag === 'script' || el.tag === 'style') continue;
         const text = ownText(el, inside).replace(/<!--[\s\S]*?-->/g, '').replace(/&[a-z#0-9]+;/gi, ' ');
-        if (!/\p{L}{2,}/u.test(text)) continue; // vide, ou icône (emoji, symbole)
+        if (!/[A-Za-zÀ-ÖØ-öø-ÿŒœ]{2,}/.test(text)) continue; // vide, icône (emoji, symbole) ou autre écriture (hébreu…)
         let covered = false;
         for (let cur = el; cur; cur = cur.parent) {
-            if (cur.attrs['data-i18n'] !== undefined) { covered = true; break; }
+            if (cur.attrs['data-i18n'] !== undefined || (cur.attrs['data-i18n-ignore'] || '').trim()) { covered = true; break; }
             if (cur === root.parent) break;
         }
         if (!covered) bad.push({ el, msg: '<' + el.tag + '> « ' + text.trim().replace(/\s+/g, ' ').slice(0, 60) + ' » sans data-i18n' });
@@ -229,25 +177,30 @@ function hardcodedIn(root) {
     return bad;
 }
 
-test('cartes et titres de groupe : aucun texte écrit en dur sans data-i18n (hors écrans en cours de migration)', () => {
+test('cartes et titres de groupe : aucun texte écrit en dur sans data-i18n', () => {
     const bad = [];
     for (const el of result.elements.filter((e) => isCard(e) || isGroupTitle(e))) {
-        if (isPending(el)) continue;
         bad.push(...hardcodedIn(el));
     }
     assert.equal(bad.length, 0, 'Texte en dur — lui donner une clé data-i18n (ui/fr.json et ui/en.json) :\n' + report(bad));
 });
 
-// --- Cohérence de la liste de migration ---
-test('PENDING_SCREENS ne contient que des écrans qui ont encore des écarts', () => {
-    const screensWithIssues = new Set();
-    for (const i of emptyIssues) screensWithIssues.add(screenOf(i.el));
-    for (const dict of [fr, en]) {
-        for (const { el, key } of usedKeys()) if (typeof resolveKey(dict, key) !== 'string') screensWithIssues.add(screenOf(el));
+// --- Exceptions data-i18n-ignore ---
+test('data-i18n-ignore : raison renseignée, jamais combiné avec data-i18n', () => {
+    const bad = [];
+    for (const el of result.elements) {
+        if (el.attrs['data-i18n-ignore'] === undefined) continue;
+        if (!el.attrs['data-i18n-ignore'].trim()) bad.push({ el, msg: 'data-i18n-ignore sans raison' });
+        if (el.attrs['data-i18n'] !== undefined) bad.push({ el, msg: 'data-i18n-ignore et data-i18n sur le même élément' });
     }
-    for (const el of result.elements.filter((e) => isCard(e) || isGroupTitle(e))) {
-        if (hardcodedIn(el).length) screensWithIssues.add(screenOf(el));
+    assert.equal(bad.length, 0, report(bad));
+});
+
+// Même contrôle étendu à tout le <body> : aucun texte visible en dur, nulle part dans index.html.
+test('aucun texte visible écrit en dur sans data-i18n (ni data-i18n-ignore) dans tout index.html', () => {
+    const bad = [];
+    for (const el of result.elements.filter((e) => e.parent && e.parent.tag === 'body' && e.tag !== 'script' && e.tag !== 'style')) {
+        bad.push(...hardcodedIn(el));
     }
-    const stale = [...PENDING_SCREENS].filter((s) => !screensWithIssues.has(s));
-    assert.deepEqual(stale, [], 'Ces écrans sont conformes : les retirer de PENDING_SCREENS : ' + stale.join(', '));
+    assert.equal(bad.length, 0, 'Texte en dur — data-i18n (ui/fr.json et ui/en.json), ou data-i18n-ignore="raison" si le JS le remplit :\n' + report(bad));
 });
