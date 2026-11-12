@@ -2792,7 +2792,7 @@
             </div>
             <div class="torah-picker-body">
                 <div class="torah-picker-searchrow">
-                    <input type="search" id="torah-reader-search" class="tool-input torah-picker-search" placeholder="Rechercher une paracha" aria-label="Rechercher une paracha" data-i18n-attr="placeholder:tools.torah_reader_search,aria-label:tools.torah_reader_search" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="torahReaderSearch(this.value)">
+                    <input type="search" id="torah-reader-search" class="tool-input torah-picker-search" placeholder="Rechercher une paracha" aria-label="Rechercher une paracha" data-i18n-attr="placeholder:tools.torah_reader_search;aria-label:tools.torah_reader_search" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="torahReaderSearch(this.value)">
                     <button type="button" class="torah-week-btn hidden" id="torah-reader-week"></button>
                 </div>
                 <div id="torah-reader-list"></div>
@@ -3496,7 +3496,7 @@
             <div id="workshop-axes-list" class="workshop-list"></div>
             <form class="workshop-axis-add" onsubmit="addWorkshopAxis(event)">
                 <input type="text" id="workshop-axis-input" class="form-input" maxlength="60"
-                    placeholder="Nom du nouvel axe…" data-i18n-attr="placeholder:custom.axes_new_placeholder,aria-label:custom.axes_new_placeholder">
+                    placeholder="Nom du nouvel axe…" data-i18n-attr="placeholder:custom.axes_new_placeholder;aria-label:custom.axes_new_placeholder">
                 <button type="submit" class="btn" data-i18n-attr="aria-label:custom.axes_add_aria" aria-label="Ajouter l'axe">＋</button>
             </form>
         </div>
@@ -4298,7 +4298,7 @@
                 <div class="axis-chips" id="custom-event-axes" role="group" data-i18n-attr="aria-label:custom.axis_label" aria-label="Axe thématique"></div>
                 <input type="text" id="custom-event-axe-new" class="form-input hidden" maxlength="60"
                     style="margin-top:8px;" placeholder="Ex: Vie quotidienne"
-                    data-i18n-attr="placeholder:custom.axis_new_placeholder,aria-label:custom.axis_new_placeholder">
+                    data-i18n-attr="placeholder:custom.axis_new_placeholder;aria-label:custom.axis_new_placeholder">
             </div>
             <div class="form-group">
                 <label class="form-label" for="custom-event-desc" data-i18n="custom.event_desc_label">Description (facultatif)</label>
@@ -4308,7 +4308,7 @@
 
             <div class="custom-event-actions">
                 <button type="button" class="btn btn-secondary hidden" id="custom-event-delete-btn" onclick="deleteEditedEvent()"
-                    data-i18n-attr="aria-label:custom.delete_event,title:custom.delete_event" aria-label="Supprimer l'événement" title="Supprimer l'événement">🗑️</button>
+                    data-i18n-attr="aria-label:custom.delete_event;title:custom.delete_event" aria-label="Supprimer l'événement" title="Supprimer l'événement">🗑️</button>
                 <button type="button" class="btn btn-secondary" id="custom-event-save-more-btn" onclick="saveCustomEvent(true)"
                     data-i18n="custom.save_and_add">Enregistrer et en ajouter un autre</button>
                 <button type="button" class="btn" id="custom-event-save-btn" onclick="saveCustomEvent(false)"
