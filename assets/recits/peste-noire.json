@@ -1,0 +1,551 @@
+{
+  "id": "peste-noire",
+  "titre": "La Peste noire",
+  "sousTitre": "La grande mortalité qui a changé le visage de l’Europe (1347-1353)",
+  "auteur": "Rédaction HistoriAxe",
+  "niveau": "moyen",
+  "themes": [
+    "thm_feod",
+    "thm_med"
+  ],
+  "evenements": [
+    "med39",
+    "feod76",
+    "feod32",
+    "b20",
+    "med60",
+    "fr85",
+    "feod80",
+    "littx60",
+    "feod36",
+    "med61",
+    "feod38",
+    "feod84",
+    "med88",
+    "med108",
+    "med198"
+  ],
+  "chapitres": [
+    {
+      "titre": "Introduction",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Messine, en Sicile, au début du mois d’octobre 1347. Douze galères génoises entrent dans le port. Elles reviennent de la mer Noire, chargées d’épices, de soieries et de céréales. Sur les quais, les habitants s’approchent, comme toujours, pour voir les marchandises. Ils découvrent un spectacle effrayant : à bord, de nombreux marins sont morts ou mourants."
+        },
+        {
+          "type": "p",
+          "texte": "Les malades ont de la fièvre, ils vomissent du sang, et sur leur corps sont apparues de grosses boules noires et douloureuses, à l’aine, sous les bras ou dans le cou. Ils meurent en quelques jours, parfois en quelques heures. Les autorités de la ville chassent les galères du port. Trop tard. En quelques semaines, Messine se vide de ses habitants, qui meurent ou s’enfuient, emportant le mal avec eux."
+        },
+        {
+          "type": "p",
+          "texte": "Ce que les Siciliens ne savent pas, c’est que cette maladie a déjà parcouru des milliers de kilomètres, à travers l’Asie, pour arriver jusqu’à eux. Et qu’elle va traverser toute l’Europe en moins de cinq ans, tuant au passage un tiers, peut-être la moitié de la population. Jamais, avant ni depuis, une catastrophe n’a tué une telle proportion d’Européens."
+        },
+        {
+          "type": "p",
+          "texte": "Les contemporains l’appellent simplement la « grande mortalité », ou la « pestilence ». Nous l’appelons la Peste noire. D’où venait-elle ? Comment les hommes du Moyen Âge ont-ils tenté de la comprendre et de lui résister ? Quelles traces a-t-elle laissées dans les sociétés qui lui ont survécu ? Les réponses à ces questions ont beaucoup changé ces dernières années, grâce à une source inattendue : l’ADN retrouvé dans les squelettes des victimes."
+        }
+      ]
+    },
+    {
+      "titre": "I – Le long voyage du mal",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Une bactérie des steppes"
+        },
+        {
+          "type": "p",
+          "texte": "La peste est une maladie causée par une bactérie, *[[Yersinia pestis|fiche:yersinia]]*. Elle vit à l’état naturel chez les petits rongeurs sauvages de certaines régions du monde, notamment les marmottes et les gerbilles des steppes d’Asie centrale. Elle passe d’un animal à l’autre par les piqûres de leurs puces. De temps en temps, elle franchit la barrière et contamine les humains."
+        },
+        {
+          "type": "p",
+          "texte": "Ce n’est pas la première fois qu’elle frappe l’Europe. Huit siècles plus tôt, en 541, sous le règne de l’empereur Justinien, une [[première grande épidémie de peste|evt:med39]] avait ravagé Constantinople et tout le bassin méditerranéen, revenant par vagues pendant deux siècles. Puis la maladie avait disparu de l’Europe, et l’on avait fini par l’oublier."
+        },
+        {
+          "type": "p",
+          "texte": "Où et quand la seconde grande vague a-t-elle commencé ? Pendant longtemps, on l’a ignoré. La réponse est venue en 2022. Des chercheurs ont analysé l’ADN de squelettes provenant de deux cimetières chrétiens du nord du Kirghizistan, près du lac Issyk-Koul, en Asie centrale. Sur plusieurs tombes datées de 1338 et 1339, des inscriptions en langue syriaque indiquaient que les défunts étaient morts d’une « pestilence ». Dans leurs dents, les chercheurs ont retrouvé la bactérie de la peste, sous une forme qui semble être l’ancêtre de celle qui allait ravager l’Europe dix ans plus tard."
+        },
+        {
+          "type": "p",
+          "texte": "Et la Chine ? Les chroniques chinoises mentionnent de terribles épidémies dans les années 1330, puis en 1353-1354, à la fin de la dynastie mongole des Yuan. On a longtemps pensé que la Peste noire était partie de là. Mais rien ne prouve qu’il s’agissait de la peste, et les historiens sont aujourd’hui très prudents. Ce qui est certain, c’est que l’Asie centrale, au carrefour des grandes routes du continent, a été l’un des points de départ de la catastrophe."
+        },
+        {
+          "type": "h",
+          "texte": "Les routes de l’empire mongol"
+        },
+        {
+          "type": "p",
+          "texte": "Pour comprendre comment la maladie a pu voyager si loin, il faut regarder une carte de l’Asie au XIVe siècle. Un siècle plus tôt, les Mongols de Gengis Khan et de ses descendants ont conquis le plus grand empire terrestre de l’histoire, de la Chine à la Russie. Cet empire s’est divisé en plusieurs royaumes rivaux, mais il a laissé en héritage un immense réseau de routes, sûres et fréquentées, qui relient l’Asie orientale à la mer Noire. On les appelle aujourd’hui les routes de la soie."
+        },
+        {
+          "type": "p",
+          "texte": "Sur ces routes circulent des caravanes de marchands, des armées, des ambassadeurs, des missionnaires. Le voyageur marocain Ibn Battuta les a parcourues. Le Vénitien Marco Polo aussi, un demi-siècle plus tôt. Et avec les hommes voyagent les marchandises : les soieries, les fourrures, les épices, mais aussi le grain, dans lequel se cachent les rongeurs et leurs puces."
+        },
+        {
+          "type": "p",
+          "texte": "Les contemporains eux-mêmes savaient que le mal venait de l’est. À Alep, en Syrie, un savant et poète, Ibn al-Wardi, écrit en 1348 que la peste a commencé « dans le pays des ténèbres », quelque part au-delà de la Chine, il y a une quinzaine d’années, et qu’elle a traversé l’Asie avant d’atteindre la Syrie. Il en meurt l’année suivante."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/peste-noire/routes.svg",
+          "legende": "Le chemin probable de la peste, des steppes d’Asie centrale aux comptoirs italiens de la mer Noire, vers 1338-1347.",
+          "credit": "Carte HistoriAxe"
+        },
+        {
+          "type": "p",
+          "texte": "Au bout de ces routes, sur les rives de la mer Noire et de la mer d’Azov, les marchands italiens ont installé des comptoirs. Les Vénitiens commercent à La Tana, à l’embouchure du Don. Les Génois ont fait de Caffa, en Crimée, une ville prospère de peut-être plusieurs dizaines de milliers d’habitants, entourée de murailles. Ces comptoirs dépendent du bon vouloir du khan de la Horde d’Or, le royaume mongol qui domine les steppes de Russie."
+        },
+        {
+          "type": "p",
+          "texte": "De ces comptoirs partent vers l’Occident des cargaisons de grain, de fourrures, de cire, de sel, et aussi des esclaves. Car Caffa est l’un des grands marchés d’esclaves de la Méditerranée : les Génois y achètent de jeunes captifs des steppes, qu’ils revendent en Italie ou au sultan mamelouk d’Égypte, dont l’armée est formée d’anciens esclaves. Les navires génois font donc régulièrement la route de la mer Noire à Alexandrie. La peste n’aura qu’à les suivre."
+        },
+        {
+          "type": "h",
+          "texte": "Le siège de Caffa"
+        },
+        {
+          "type": "p",
+          "texte": "En 1343, une rixe entre Italiens et Mongols à La Tana dégénère. Le khan Djanibeg chasse les marchands occidentaux et vient assiéger Caffa. Le siège dure, s’interrompt, reprend. En 1346, une maladie terrible se déclare dans l’armée mongole. Les soldats meurent par milliers."
+        },
+        {
+          "type": "p",
+          "texte": "C’est ici que se place l’un des épisodes les plus célèbres de l’histoire de la peste. Selon un notaire de Plaisance, Gabriele de’ Mussi, les assiégeants, avant de lever le siège, auraient lancé par-dessus les murailles, avec leurs catapultes, les cadavres de leurs morts, pour empoisonner la ville. « Bientôt, l’air fut infecté, et l’eau aussi », écrit-il. Les chrétiens de Caffa n’auraient pu ni s’enfuir ni se débarrasser des corps."
+        },
+        {
+          "type": "encadre",
+          "titre": "La première guerre bactériologique ?",
+          "texte": "Le récit des cadavres catapultés à Caffa est souvent présenté comme le premier exemple de guerre biologique. Il faut pourtant le prendre avec prudence. Son auteur, Gabriele de’ Mussi, n’était pas à Caffa : il écrivait en Italie, peu après les faits, à partir de récits qu’il avait entendus.\n\nSurtout, la maladie n’avait sans doute pas besoin de cadavres pour franchir les murailles. Les rats, leurs puces et les échanges entre les assiégés et l’extérieur suffisaient. Et Caffa n’est certainement pas le seul port par lequel la peste a quitté la mer Noire : elle a pu s’embarquer à La Tana, ou dans d’autres ports, sur des navires partis vers Constantinople."
+        },
+        {
+          "type": "p",
+          "texte": "Ce qui est sûr, c’est qu’au printemps et à l’été 1347, des navires partis de la mer Noire font escale à [[Constantinople|evt:byz76]], où l’épidémie éclate. Parmi les victimes se trouve un fils de l’empereur byzantin. Puis les bateaux poursuivent leur route vers l’Égypte, la Grèce, la Sicile. À l’automne 1347, la peste touche Alexandrie et Messine. Elle est entrée dans la Méditerranée."
+        }
+      ]
+    },
+    {
+      "titre": "II – La grande mortalité",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Un monde trop plein"
+        },
+        {
+          "type": "p",
+          "texte": "L’Europe que la peste s’apprête à frapper n’a jamais été aussi peuplée. Après trois siècles de croissance, elle compte peut-être soixante-quinze à quatre-vingts millions d’habitants. Les campagnes sont pleines, on a défriché jusqu’aux terres les plus médiocres. Les villes ont grandi : Paris dépasse sans doute les deux cent mille habitants, Florence, Venise et Milan en comptent plus de cent mille."
+        },
+        {
+          "type": "p",
+          "texte": "Mais ce monde est fragile. Au début du siècle, une série d’étés pourris a provoqué la [[Grande Famine de 1315-1317|evt:feod76]], qui a tué des centaines de milliers de personnes, peut-être des millions, en Europe du Nord. Depuis 1337, la France et l’Angleterre sont entrées dans un conflit qu’on appellera plus tard la [[guerre de Cent Ans|evt:feod32]]. En août 1346, la chevalerie française a été écrasée à [[Crécy|evt:b20]]. Les paysans, souvent mal nourris, vivent à la merci d’une mauvaise récolte."
+        },
+        {
+          "type": "h",
+          "texte": "D’un port à l’autre"
+        },
+        {
+          "type": "p",
+          "texte": "La peste suit d’abord les routes maritimes, car les navires vont plus vite que les voyageurs à pied. En novembre 1347, elle débarque à Marseille. En janvier 1348, elle atteint Gênes, Pise et Venise. Puis elle s’enfonce dans les terres, en suivant les fleuves, les routes, les marchands, les pèlerins, les soldats. Partout, les villes sont touchées les premières, puis les campagnes qui les entourent."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/peste-noire/progression.svg",
+          "legende": "La progression de la Peste noire en Europe et en Méditerranée, de Caffa (1346) à Moscou (1353). Les dates d’arrivée varient selon les sources.",
+          "credit": "Carte HistoriAxe"
+        },
+        {
+          "type": "p",
+          "texte": "Au printemps 1348, l’épidémie gagne l’Italie centrale, le sud de la France et l’Espagne. En juin, elle est à Paris, et elle débarque en Angleterre par le petit port de Weymouth, sur la Manche. À l’automne, elle atteint Londres. En 1349, elle traverse l’Allemagne, l’Europe centrale et les Pays-Bas. Un navire anglais l’apporte à Bergen, en Norvège : selon la tradition, il dérive jusqu’au port avec son équipage mort à bord. En 1350, elle frappe la Suède, puis la Pologne et les pays baltes. En 1352 et 1353, elle atteint Novgorod et Moscou, où elle emporte le grand-prince."
+        },
+        {
+          "type": "p",
+          "texte": "Rien ne semble pouvoir l’arrêter. Quelques régions sont pourtant moins touchées, ou épargnées par la première vague : une partie de la Pologne, de la Bohême, des Pyrénées, l’Islande. Milan est relativement préservée : ses seigneurs, les Visconti, ont fait murer, dit-on, les maisons des premiers malades avec leurs habitants à l’intérieur. Mais ces exceptions restent rares, et la plupart ne seront que retardées."
+        },
+        {
+          "type": "h",
+          "texte": "Florence, au printemps 1348"
+        },
+        {
+          "type": "p",
+          "texte": "Nous savons ce qu’ont vécu les habitants des villes touchées grâce à quelques témoins exceptionnels. Le plus célèbre est l’écrivain florentin [[Boccace|evt:pan_it_boccace]]. Il avait trente-cinq ans quand la peste a frappé Florence, au printemps 1348. Quelques années plus tard, il a ouvert son grand livre, le [[*Décaméron*|evt:littx60]], par une description saisissante de l’épidémie."
+        },
+        {
+          "type": "p",
+          "texte": "Il raconte comment les malades étaient abandonnés de tous. Les voisins fuyaient les voisins, les parents leurs enfants, les maris leurs femmes. Les morts étaient si nombreux qu’on ne pouvait plus les enterrer dans les cimetières. On creusait de grandes fosses où l’on empilait les cadavres par centaines, « comme les marchandises dans les navires », couche après couche, avec un peu de terre entre chaque rang. Les uns s’enfermaient chez eux, vivant sobrement en attendant la fin. D’autres, au contraire, buvaient et festoyaient jour et nuit, puisque tout était perdu."
+        },
+        {
+          "type": "citation",
+          "texte": "Combien de vaillants hommes, combien de belles dames, combien de jeunes gens charmants […] déjeunèrent le matin avec leurs parents, leurs compagnons et leurs amis, et le soir venu soupèrent dans l’autre monde avec leurs ancêtres !",
+          "source": "Boccace, introduction du *Décaméron* (vers 1349-1353)."
+        },
+        {
+          "type": "p",
+          "texte": "Florence aurait perdu plus de la moitié de ses habitants. Les chiffres donnés par les chroniqueurs sont souvent exagérés, mais les historiens estiment aujourd’hui que la ville est passée de plus de cent mille habitants à moins de cinquante mille."
+        },
+        {
+          "type": "p",
+          "texte": "Un autre Florentin, le grand chroniqueur Giovanni Villani, était en train de rédiger l’histoire de sa ville quand l’épidémie l’a frappé. Sa dernière phrase est restée inachevée : « Et cette peste dura jusqu’au… ». Il est mort avant d’avoir pu indiquer la date. C’est son frère Matteo qui a repris la plume, avant de mourir à son tour, lors d’une épidémie suivante."
+        },
+        {
+          "type": "p",
+          "texte": "À Sienne, toute proche, un chroniqueur, Agnolo di Tura, laisse un témoignage déchirant. « Et moi, Agnolo di Tura, dit le Gros, j’ai enterré de mes propres mains mes cinq enfants. » Personne ne pleurait plus aucun mort, écrit-il, car chacun attendait la sienne. « Et il en mourut tant que tous pensaient que c’était la fin du monde. » Les Siennois avaient entrepris d’agrandir leur cathédrale pour en faire l’une des plus grandes d’Italie. Le chantier est abandonné. On voit encore aujourd’hui, dressé dans le ciel, le mur inachevé de la nef qui ne fut jamais construite."
+        },
+        {
+          "type": "h",
+          "texte": "Avignon, Paris, Londres"
+        },
+        {
+          "type": "p",
+          "texte": "En 1348, le pape ne vit pas à Rome, mais à Avignon, où ses prédécesseurs se sont installés au début du siècle. La peste y arrive en janvier. Le poète [[Pétrarque|evt:pan_it_petrarque]], qui vit dans la région, y perd Laure, la femme qu’il aime depuis vingt ans et qu’il a chantée dans ses poèmes. Elle meurt le 6 avril 1348. Sur la page de garde de son exemplaire de Virgile, il note la date et l’heure de sa mort."
+        },
+        {
+          "type": "p",
+          "texte": "Les cimetières de la ville débordent. Selon un chroniqueur, le pape Clément VI aurait béni les eaux du Rhône pour qu’on puisse y jeter les corps. Lui-même ne quitte pas son palais, sur les conseils de son médecin, Guy de Chauliac. Il passe ses journées assis entre deux grands feux, censés purifier l’air. Le remède était peut-être moins absurde qu’il n’y paraît : la chaleur éloigne les puces."
+        },
+        {
+          "type": "p",
+          "texte": "Un musicien flamand de la cour pontificale, Louis Heyligen, écrit à ses amis de Bruges que, dans un seul cimetière acheté en hâte par le pape, onze mille personnes ont été enterrées en six semaines. Le chiffre est sans doute exagéré, mais il dit l’effroi des témoins. Heyligen lui-même mourra de la peste l’année suivante, à son retour en Flandre."
+        },
+        {
+          "type": "p",
+          "texte": "À Paris, l’épidémie dure près d’un an et demi. Le chroniqueur Jean de Venette, un moine carme, rapporte qu’à l’hôpital de l’Hôtel-Dieu, on transportait chaque jour au cimetière plus de cinq cents corps. Les religieuses qui soignaient les malades moururent en grand nombre, et furent sans cesse remplacées par d’autres. La reine de France, Jeanne de Bourgogne, meurt en 1349, comme la belle-fille du roi, Bonne de Luxembourg."
+        },
+        {
+          "type": "p",
+          "texte": "Les puissants ne sont pas épargnés. La fille du roi d’Angleterre Édouard III, Jeanne, meurt de la peste à Bordeaux, à la fin de l’été 1348, alors qu’elle se rendait en Castille pour épouser l’héritier du trône. Le roi de Castille Alphonse XI meurt en 1350, pendant le siège de Gibraltar : c’est le seul souverain régnant d’Europe emporté par l’épidémie. À Canterbury, trois archevêques successifs meurent en moins de deux ans, de la peste ou pendant l’épidémie."
+        },
+        {
+          "type": "p",
+          "texte": "En Irlande, dans un couvent de Kilkenny, un moine franciscain, frère John Clyn, tient le registre des événements de son pays. À la fin de 1348, alors que la peste ravage la ville, il écrit qu’il laisse du parchemin pour que son œuvre soit poursuivie, « au cas où un homme survivrait, ou quelqu’un de la race d’Adam échapperait à cette pestilence ». Quelques lignes plus bas, une autre main a simplement ajouté : « Il semble que l’auteur soit mort ici. »"
+        },
+        {
+          "type": "h",
+          "texte": "Le monde musulman aussi"
+        },
+        {
+          "type": "p",
+          "texte": "La Peste noire n’est pas seulement une catastrophe européenne. Elle frappe tout aussi durement le monde musulman. En Égypte, peut-être le pays le plus touché de tous, Le Caire perd une grande partie de sa population, et les campagnes du Nil se vident. Ibn Battuta, revenu d’un voyage de près de vingt-cinq ans en Asie, traverse en 1348 la Syrie ravagée. À Damas, il rapporte que plus de deux mille personnes mouraient chaque jour."
+        },
+        {
+          "type": "p",
+          "texte": "À Tunis, un adolescent de seize ans perd ses deux parents et plusieurs de ses maîtres. Il s’appelle Ibn Khaldoun. Devenu l’un des plus grands penseurs de l’islam, il écrira plus tard que la peste avait « englouti beaucoup des bonnes choses de la civilisation et les avait anéanties », comme si le monde entier avait été appelé à l’oubli. Elle atteint même La Mecque en 1349."
+        },
+        {
+          "type": "encadre",
+          "titre": "Combien de morts ?",
+          "texte": "Aucun recensement n’existait au XIVe siècle, et les chroniqueurs exagèrent souvent les chiffres. Les historiens ont donc reconstitué les pertes à partir de sources indirectes : registres de paroisses ou de notaires, listes de contribuables, comptes des seigneurs, nombre de prêtres remplacés dans les paroisses.\n\nLes résultats varient selon les régions, mais ils sont effrayants. On estime généralement que la Peste noire a tué entre 30 et 50 % de la population de l’Europe, soit vingt à vingt-cinq millions de personnes au moins, en quatre ou cinq ans. Certains historiens avancent même le chiffre de 60 %. Il faudra attendre le XVIe siècle pour que l’Europe retrouve sa population d’avant 1348."
+        }
+      ]
+    },
+    {
+      "titre": "III – Comprendre l’incompréhensible",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Ce que voyaient les médecins"
+        },
+        {
+          "type": "p",
+          "texte": "Les médecins de l’époque ont décrit la maladie avec une grande précision. Guy de Chauliac, le médecin du pape, a vu les deux formes de l’épidémie qui ravageait Avignon. La première, au début de l’hiver 1348, s’attaquait aux poumons : les malades crachaient du sang, avaient une forte fièvre et mouraient en trois jours au plus. La seconde, qui lui a succédé, provoquait des bubons, ces grosseurs à l’aine et sous les aisselles, et tuait en cinq jours."
+        },
+        {
+          "type": "p",
+          "texte": "Ces observations correspondent à ce que la médecine sait aujourd’hui. La [[peste bubonique|fiche:formes]], transmise par les piqûres de puces, provoque le gonflement douloureux des ganglions lymphatiques : les bubons. Sans traitement, elle tue plus de la moitié des malades. La peste pulmonaire, qui se transmet directement d’homme à homme par la toux, est presque toujours mortelle. Guy de Chauliac attrape lui-même la peste, sous sa forme bubonique. Il survit, et il racontera son expérience dans son grand traité de chirurgie."
+        },
+        {
+          "type": "p",
+          "texte": "Guy de Chauliac ne cache pas l’impuissance de ses collègues. La maladie, écrit-il, fut « honteuse pour les médecins », qui ne pouvaient presque rien, d’autant que beaucoup n’osaient même pas visiter les malades, de peur d’être contaminés. Lui-même dit être resté à son poste « pour éviter le déshonneur ». Beaucoup de médecins, de prêtres et de notaires sont morts pour avoir fait de même."
+        },
+        {
+          "type": "h",
+          "texte": "La conjonction des planètes"
+        },
+        {
+          "type": "p",
+          "texte": "Mais comprendre d’où vient le mal est une autre affaire. En octobre 1348, le roi de France Philippe VI demande aux maîtres de la faculté de médecine de Paris, les plus prestigieux d’Europe, d’en expliquer la cause. Leur rapport est un monument de science médiévale."
+        },
+        {
+          "type": "p",
+          "texte": "La cause lointaine, expliquent-ils, se trouve dans le ciel. Le 20 mars 1345, à une heure de l’après-midi, trois planètes, Saturne, Jupiter et Mars, se sont trouvées réunies dans le signe du Verseau. Cette conjonction a attiré vers le haut des vapeurs chaudes et humides de la terre et de l’eau, qui ont corrompu l’air. La cause proche, c’est donc cet air empoisonné, ce « miasme », que les gens respirent et qui pourrit leurs organes."
+        },
+        {
+          "type": "p",
+          "texte": "De cette théorie découlent les conseils pratiques. Il faut éviter les lieux humides et les vents du sud, brûler des herbes odorantes pour purifier l’air, éviter les bains qui ouvrent les pores de la peau, manger léger, ne pas se mettre en colère. Les médecins pratiquent des saignées, posent des emplâtres sur les bubons, les incisent. Rien de tout cela ne sert à grand-chose."
+        },
+        {
+          "type": "p",
+          "texte": "Les plus riches achètent à prix d’or de la thériaque, un remède légendaire hérité de l’Antiquité, composé de plusieurs dizaines d’ingrédients, dont de la chair de vipère, ou des poudres de pierres précieuses. Les plus pauvres se contentent de vinaigre, d’ail ou d’oignons, censés chasser le mauvais air. Aucun de ces remèdes n’a d’effet sur la maladie."
+        },
+        {
+          "type": "p",
+          "texte": "Les médecins n’ont pas tort sur tout. Ils remarquent que la maladie se transmet par le contact avec les malades et leurs affaires, et ils conseillent de les fuir. Le meilleur remède, répète-t-on alors en latin, se résume en trois mots : *cito, longe, tarde*, « pars vite, va loin, reviens tard ». Les riches, qui peuvent se réfugier dans leurs maisons de campagne, le suivent volontiers. C’est d’ailleurs le point de départ du *Décaméron* : dix jeunes Florentins s’isolent dans une villa à la campagne et, pour passer le temps, se racontent chaque jour des histoires."
+        },
+        {
+          "type": "p",
+          "texte": "Dans le monde musulman, la question de la contagion est délicate. Une tradition attribuée au Prophète affirme qu’il n’y a pas de contagion, et que seul Dieu décide de qui tombe malade. Pourtant, à Grenade, le médecin et homme d’État Ibn al-Khatib ose écrire que la contagion est un fait démontré par l’expérience : ceux qui fréquentent les malades tombent malades, ceux qui s’isolent sont épargnés. Un autre médecin andalou, Ibn Khatima, fait les mêmes observations à Almería. Ce sont parmi les textes les plus lucides écrits sur la Peste noire."
+        },
+        {
+          "type": "encadre",
+          "titre": "Le médecin au masque d’oiseau : une idée reçue",
+          "texte": "L’image la plus célèbre de la peste est celle d’un médecin vêtu d’un long manteau noir, la tête couverte d’un masque à long bec d’oiseau. Ce costume n’existait pas en 1348. Il a été inventé au XVIIe siècle, en France puis en Italie, trois siècles après la Peste noire.\n\nLe bec était rempli d’herbes aromatiques, censées filtrer l’air empoisonné. L’idée correspond bien aux théories médicales du Moyen Âge, mais les médecins qui ont soigné les malades de 1348 portaient leurs vêtements ordinaires."
+        },
+        {
+          "type": "h",
+          "texte": "Le châtiment de Dieu"
+        },
+        {
+          "type": "p",
+          "texte": "Pour la plupart des hommes du XIVe siècle, chrétiens comme musulmans, une explication l’emporte sur toutes les autres : la peste vient de Dieu. Mais pourquoi ? Pour les chrétiens, elle est un châtiment envoyé pour punir les péchés des hommes, comme les plaies d’Égypte dans la Bible. Pour beaucoup de savants musulmans, elle est une épreuve et, pour le croyant qui en meurt, une forme de martyre."
+        },
+        {
+          "type": "p",
+          "texte": "Les chrétiens multiplient donc les prières, les messes, les processions, les pèlerinages. On invoque saint Sébastien, le martyr percé de flèches : depuis l’Antiquité, on compare les épidémies à des flèches lancées par la colère divine. Plus tard, on priera aussi saint Roch, qui, selon sa légende, aurait été lui-même atteint de la peste et guéri par un ange. Dans de nombreuses villes, les habitants font le vœu de construire une église ou d’organiser une fête si l’épidémie les épargne."
+        },
+        {
+          "type": "h",
+          "texte": "Ce que l’on sait aujourd’hui"
+        },
+        {
+          "type": "p",
+          "texte": "Il a fallu plus de cinq siècles pour découvrir la vraie cause de la peste. En 1894, à Hong Kong, le médecin franco-suisse [[Alexandre Yersin|evt:med198]] identifie la bactérie qui portera son nom. Quatre ans plus tard, un autre Français, Paul-Louis Simond, montre que la maladie se transmet aux humains par les puces des rats."
+        },
+        {
+          "type": "p",
+          "texte": "Pendant tout le XXe siècle, on a donc raconté la Peste noire comme une histoire de rats et de puces. Mais un doute est apparu : comment expliquer une propagation aussi rapide, y compris dans des régions où les rats étaient peu nombreux ? Certains chercheurs ont même affirmé que la Peste noire n’était pas la peste, mais une autre maladie."
+        },
+        {
+          "type": "p",
+          "texte": "Le mécanisme classique est pourtant bien connu. Quand une puce de rat pique un animal malade, la bactérie se multiplie dans son tube digestif et finit par le bloquer. La puce, affamée, pique alors sans cesse, et à chaque piqûre elle rejette une partie du sang contaminé dans la plaie. Lorsque les rats meurent en masse, leurs puces cherchent d’autres hôtes : les humains qui vivent près d’eux, dans les maisons, les greniers, les cales des navires."
+        },
+        {
+          "type": "p",
+          "texte": "L’ADN a mis fin à ce débat. Depuis 2011, des chercheurs ont retrouvé la bactérie *Yersinia pestis* dans les dents de victimes enterrées dans des fosses communes de 1348-1349, à Londres et dans de nombreuses autres villes d’Europe. La Peste noire était bien la peste. Mais le rôle exact des rats reste discuté. Des études récentes suggèrent que les puces et les poux des humains eux-mêmes, qui pullulaient dans les vêtements et les maisons, ont pu transmettre la maladie directement d’une personne à l’autre."
+        }
+      ]
+    },
+    {
+      "titre": "IV – La peur et les boucs émissaires",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Les flagellants"
+        },
+        {
+          "type": "p",
+          "texte": "Face à une colère divine aussi terrible, certains estiment que les prières ordinaires ne suffisent plus. Au printemps 1349, des processions étranges parcourent l’Allemagne, les Pays-Bas et le nord de la France. Ce sont les [[flagellants|fiche:flagellants]]. Des centaines d’hommes, parfois des milliers, marchent en colonnes de ville en ville, vêtus de manteaux marqués d’une croix rouge, en chantant des cantiques."
+        },
+        {
+          "type": "p",
+          "texte": "Arrivés sur la place d’une ville, ils se mettent torse nu, forment un cercle et se fouettent jusqu’au sang avec des lanières garnies de pointes de fer, pour expier les péchés du monde et apaiser la colère de Dieu. Leur pèlerinage dure trente-trois jours et demi, en souvenir des trente-trois années et demie que le Christ, selon la tradition, a vécu sur terre. Les foules les accueillent avec ferveur. On recueille leur sang comme une relique."
+        },
+        {
+          "type": "p",
+          "texte": "Mais le mouvement inquiète vite l’Église. Les flagellants se passent de prêtres, se confessent entre eux, prétendent remettre les péchés. Certains s’en prennent au clergé, d’autres aux juifs. En octobre 1349, le pape Clément VI les condamne. Les autorités les dispersent, et le mouvement disparaît presque aussi vite qu’il était né."
+        },
+        {
+          "type": "h",
+          "texte": "Le mensonge des puits empoisonnés"
+        },
+        {
+          "type": "p",
+          "texte": "La peur cherche des coupables. Dès le printemps 1348, une rumeur se répand dans le sud de la France : la maladie serait le fruit d’un complot. Des gens auraient empoisonné les puits et les fontaines. Les premiers soupçonnés sont des étrangers, des mendiants, des lépreux. Mais très vite, les accusations se concentrent sur une seule communauté : les juifs."
+        },
+        {
+          "type": "p",
+          "texte": "L’accusation n’est pas nouvelle. En 1321 déjà, en France, une rumeur avait accusé les lépreux, puis les juifs, d’avoir voulu empoisonner les puits du royaume. Des lépreux avaient été brûlés, des juifs massacrés ou expulsés. En 1348, la vieille calomnie ressurgit, avec une violence décuplée par la terreur."
+        },
+        {
+          "type": "p",
+          "texte": "En avril 1348, à Toulon, la foule envahit le quartier juif, pille les maisons et massacre une quarantaine de personnes. D’autres massacres suivent en Provence et en Catalogne. En septembre, dans la région du lac Léman, des juifs arrêtés sont torturés jusqu’à ce qu’ils « avouent » avoir répandu du poison, sur ordre de rabbins venus d’Espagne. Leurs aveux, obtenus sous la torture, sont recopiés et envoyés de ville en ville, comme une preuve."
+        },
+        {
+          "type": "p",
+          "texte": "Alors commence la plus grande vague de violences antijuives qu’ait connue l’Europe avant le XXe siècle. Dans des dizaines de villes d’Allemagne, de Suisse et d’Alsace, des communautés juives entières sont [[exterminées|evt:feod80]] en 1348 et 1349. À Bâle, en janvier 1349, les juifs de la ville sont enfermés dans une maison de bois construite sur une île du Rhin et brûlés vifs."
+        },
+        {
+          "type": "p",
+          "texte": "À Strasbourg, le 14 février 1349, le conseil de la ville, qui avait tenté de protéger les juifs, est renversé. Ses successeurs font arrêter toute la communauté. Selon un chroniqueur, près de deux mille personnes sont conduites au cimetière juif et brûlées sur un immense bûcher ; les historiens d’aujourd’hui pensent que les victimes furent sans doute moins nombreuses, mais se comptaient par centaines. Seuls ceux qui acceptent le baptême sont épargnés. Les dettes que les chrétiens devaient aux juifs sont annulées, leurs biens partagés. « Leur argent fut la chose qui les tua », écrira un chroniqueur alsacien."
+        },
+        {
+          "type": "p",
+          "texte": "À Mayence, Cologne, Erfurt, Francfort et dans bien d’autres villes, les massacres se répètent. Souvent, ils précèdent l’arrivée de la peste elle-même : la rumeur va plus vite que l’épidémie. Et la peste frappe ensuite ces villes comme les autres, ce qui aurait dû suffire à démontrer l’innocence des victimes."
+        },
+        {
+          "type": "p",
+          "texte": "À Erfurt, en Thuringe, la communauté juive est anéantie en mars 1349. En 1998, lors de travaux dans l’ancien quartier juif de la ville, des ouvriers ont découvert, cachés sous un mur, des centaines de pièces d’argent, des lingots, des bijoux et une magnifique bague de mariage juive en or. Ce trésor avait sans doute été enfoui par un riche marchand juif, Kalman de Wiehe, juste avant le massacre. Personne n’est jamais revenu le chercher. Il est aujourd’hui exposé dans l’ancienne synagogue de la ville."
+        },
+        {
+          "type": "p",
+          "texte": "Quelques voix s’élèvent pourtant. À Avignon, le pape Clément VI publie en 1348 deux bulles qui interdisent de tuer ou de baptiser de force les juifs. L’argument est simple : les juifs meurent de la peste comme les chrétiens, et la maladie frappe aussi des régions où il n’y a pas de juifs. Les accusations sont donc absurdes. Mais l’autorité du pape ne suffit pas à arrêter la violence."
+        },
+        {
+          "type": "p",
+          "texte": "Quelques villes, rares, font de même. À Ratisbonne, en Bavière, les autorités municipales et plusieurs centaines de bourgeois s’engagent publiquement à protéger les juifs de la ville, et tiennent parole. Mais la plupart des seigneurs et des conseils urbains laissent faire, quand ils n’organisent pas eux-mêmes les massacres, et se partagent ensuite les biens des victimes."
+        },
+        {
+          "type": "encadre",
+          "titre": "La Pologne, terre de refuge ?",
+          "texte": "Une tradition veut que le roi de Pologne Casimir III le Grand ait accueilli à cette époque les juifs chassés d’Allemagne, et que cet accueil soit à l’origine de l’importante communauté juive de Pologne. La réalité est plus complexe. Casimir III a bien confirmé et étendu les privilèges accordés aux juifs de son royaume, et la Pologne a été une terre d’immigration juive pendant les siècles suivants.\n\nMais le mouvement a été progressif, étalé sur plusieurs générations, et la Pologne n’a pas été totalement épargnée par les violences. L’image d’une fuite massive en 1349 vers un royaume protecteur relève en partie de la légende."
+        }
+      ]
+    },
+    {
+      "titre": "V – Le monde d’après",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Des villages vides"
+        },
+        {
+          "type": "p",
+          "texte": "Quand l’épidémie s’éloigne, au début des années 1350, les survivants découvrent un monde dévasté. Des familles entières ont disparu. Des maisons restent vides, des champs ne sont plus cultivés. En Angleterre, en Allemagne, en Italie, des centaines de villages sont peu à peu abandonnés. Certains n’ont laissé pour toute trace que des bosses dans les prés, que les archéologues fouillent aujourd’hui."
+        },
+        {
+          "type": "p",
+          "texte": "Même la guerre marque une pause. Après la prise de Calais par les Anglais, en 1347, la France et l’Angleterre signent une trêve, prolongée à plusieurs reprises pendant l’épidémie : ni l’un ni l’autre des deux rois n’a plus les moyens de lever des armées. Les combats ne reprendront vraiment qu’au milieu des années 1350, avec la chevauchée du Prince noir et la défaite française de Poitiers, en 1356."
+        },
+        {
+          "type": "p",
+          "texte": "Les testaments se multiplient. Les héritages tombent, parfois de très loin, sur des cousins qui n’en espéraient rien. Les mariages aussi : dans les mois qui suivent l’épidémie, veufs et veuves se remarient en grand nombre, et les naissances repartent."
+        },
+        {
+          "type": "p",
+          "texte": "Beaucoup de mourants, pour sauver leur âme, lèguent leurs biens aux pauvres et aux œuvres de charité. À Florence, selon le chroniqueur Matteo Villani, une seule confrérie religieuse reçoit en quelques mois des legs pour une somme immense. Les hôpitaux, les confréries et les couvents qui ont survécu se retrouvent, après l’épidémie, beaucoup plus riches qu’avant."
+        },
+        {
+          "type": "h",
+          "texte": "Le temps des salaires"
+        },
+        {
+          "type": "p",
+          "texte": "La catastrophe a une conséquence paradoxale. Les terres et les outils n’ont pas disparu, mais il y a beaucoup moins de bras pour les faire travailler. Les survivants, paysans, ouvriers, artisans, valent désormais plus cher. Ils réclament des salaires plus élevés, de meilleures conditions, et vont voir ailleurs si on les leur refuse."
+        },
+        {
+          "type": "p",
+          "texte": "Les seigneurs et les rois tentent de s’y opposer. En Angleterre, le roi Édouard III publie dès 1349 une ordonnance, confirmée en 1351 par le [[Statut des travailleurs|fiche:statut]], qui interdit de payer des salaires supérieurs à ceux d’avant la peste et oblige chacun à accepter le travail qu’on lui propose. En France, le roi Jean le Bon prend des mesures semblables en 1351. Ces lois sont très difficiles à faire appliquer. Les salaires montent malgré tout."
+        },
+        {
+          "type": "p",
+          "texte": "Pour beaucoup d’historiens, la Peste noire a ainsi contribué, en Europe de l’Ouest, à améliorer durablement la condition des survivants et à affaiblir le servage. Les paysans mangent mieux, plus de viande et de pain blanc. Mais la tension entre ceux qui veulent profiter de la situation nouvelle et ceux qui veulent revenir à l’ordre ancien nourrit de violentes révoltes."
+        },
+        {
+          "type": "p",
+          "texte": "Certains historiens vont plus loin. Le manque de bras aurait poussé à économiser le travail humain : à remplacer les champs de céréales par des pâturages à moutons, qui demandent peu de main-d’œuvre, ou à chercher des techniques nouvelles. Cette thèse reste discutée. Elle rappelle en tout cas que la catastrophe n’a pas seulement détruit : elle a aussi transformé."
+        },
+        {
+          "type": "p",
+          "texte": "En France, en 1358, c’est la [[Jacquerie|evt:feod36]], le soulèvement des paysans d’Île-de-France et de Picardie, exaspérés par les impôts, les pillages des soldats et les défaites de la guerre de Cent Ans. Elle est écrasée dans le sang. À Florence, en 1378, les ouvriers de la laine, les *Ciompi*, prennent un moment le pouvoir. En Angleterre, en 1381, une [[immense révolte paysanne|evt:feod84]] marche sur Londres pour protester contre un nouvel impôt. Un prêtre, John Ball, y prêche une question restée célèbre : « Quand Adam bêchait et qu’Ève filait, qui donc était le gentilhomme ? »"
+        },
+        {
+          "type": "h",
+          "texte": "La mort omniprésente"
+        },
+        {
+          "type": "p",
+          "texte": "La peste n’est pas partie pour toujours. Elle revient en 1361, en frappant surtout les enfants, qui n’avaient pas connu la première vague. Elle revient encore en 1369, en 1374, et ensuite tous les dix ou quinze ans environ, ici ou là, pendant plus de trois siècles. Chaque génération connaît son épidémie. Pour les Européens de la fin du Moyen Âge, la mort brutale fait partie de la vie."
+        },
+        {
+          "type": "p",
+          "texte": "L’art en garde la trace. On voit se multiplier, au XVe siècle, les images de la mort : les *danses macabres*, où des squelettes entraînent dans leur ronde le pape, le roi, le marchand et le paysan, tous égaux devant elle ; les tombeaux où le défunt est sculpté sous la forme d’un cadavre décomposé ; les livres qui enseignent l’« art de bien mourir ». Les historiens discutent pour savoir si la peste en est la seule cause, mais elle y a sans aucun doute contribué."
+        },
+        {
+          "type": "p",
+          "texte": "L’Église elle-même sort ébranlée. Beaucoup de prêtres sont morts, souvent parce qu’ils avaient assisté les malades jusqu’au bout, et ils sont remplacés à la hâte par des clercs moins instruits. La papauté, revenue à Rome en 1377, se divise l’année suivante dans le [[Grand Schisme d’Occident|evt:feod38]], qui voit deux, puis trois papes se disputer la chrétienté. La peste n’en est pas la cause directe, mais elle a affaibli un peu plus l’autorité religieuse."
+        },
+        {
+          "type": "p",
+          "texte": "Les registres des évêques anglais, qui notent chaque nomination de curé, permettent de mesurer l’hécatombe. Dans certains diocèses, comme ceux d’York ou de Lincoln, près de quatre paroisses sur dix ont dû recevoir un nouveau prêtre en 1349, parce que le précédent était mort. Les évêques ordonnent des jeunes gens à la hâte, et autorisent même, faute de prêtres, les mourants à se confesser à un laïc, voire à une femme."
+        },
+        {
+          "type": "h",
+          "texte": "L’invention de la quarantaine"
+        },
+        {
+          "type": "p",
+          "texte": "Peu à peu, les hommes apprennent à se défendre, même sans comprendre la cause du mal. En 1377, la république de Raguse, l’actuelle Dubrovnik, sur la côte adriatique, décide que les navires et les voyageurs venant de régions infectées devront rester isolés pendant trente jours avant d’entrer dans la ville. C’est la [[première quarantaine connue|evt:med61]]. La durée est bientôt portée à quarante jours, *quaranta* en italien, d’où le nom."
+        },
+        {
+          "type": "p",
+          "texte": "Venise ouvre en 1423 le premier lazaret, un hôpital installé sur une île de la lagune, où l’on isole les malades. Les villes italiennes créent des bureaux de santé permanents, qui surveillent les épidémies, délivrent des certificats aux voyageurs et ferment les frontières en cas d’alerte. Ce sont les ancêtres de nos politiques de santé publique."
+        }
+      ]
+    },
+    {
+      "titre": "Épilogue – La fin de la peste ?",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Les dernières grandes épidémies"
+        },
+        {
+          "type": "p",
+          "texte": "La peste reste pendant des siècles l’une des grandes peurs de l’Europe. En 1665, la [[grande peste de Londres|evt:med88]] tue peut-être un habitant sur cinq. Le jeune Isaac Newton, réfugié à la campagne pendant la fermeture de son université, y fait quelques-unes de ses plus grandes découvertes. En 1720, un navire venu du Levant, le *Grand-Saint-Antoine*, apporte la maladie à [[Marseille|evt:med108]], qui perd près de la moitié de sa population. Pour la contenir, on élève en Provence un mur de pierre sèche de plusieurs dizaines de kilomètres : le mur de la peste."
+        },
+        {
+          "type": "p",
+          "texte": "Ce sera la dernière grande épidémie de peste en Europe de l’Ouest. Pourquoi la maladie recule-t-elle ? Les historiens hésitent encore : les quarantaines et les cordons sanitaires de plus en plus efficaces, les changements dans l’habitat et l’hygiène, peut-être aussi des changements chez les rongeurs. Aucune explication ne suffit à elle seule."
+        },
+        {
+          "type": "p",
+          "texte": "Ailleurs dans le monde, la peste n’a pas dit son dernier mot. À la fin du XIXe siècle, une troisième grande pandémie part du sud de la Chine, gagne Hong Kong en 1894, puis l’Inde, où elle tue plus de dix millions de personnes en quelques décennies. C’est à cette occasion, à Hong Kong, que la bactérie est enfin identifiée. Et c’est encore la peste qu’Albert Camus choisit, en 1947, pour raconter dans un roman une ville assiégée par le mal, image d’une Europe sortant de la guerre."
+        },
+        {
+          "type": "p",
+          "texte": "L’archéologie apporte aujourd’hui un autre regard sur la Peste noire. À Londres, dans le quartier d’East Smithfield, près de la Tour, les fouilles ont mis au jour un cimetière ouvert d’urgence en 1348-1349, où furent enterrées environ deux mille quatre cents personnes, alignées dans de longues tranchées. C’est dans les dents de ces victimes que l’ADN de la peste a été identifié pour la première fois avec certitude. En 2016, en Angleterre, des archéologues ont découvert à l’abbaye de Thornton une fosse commune de quarante-huit corps, dont de nombreux enfants : un village entier, sans doute, frappé en quelques jours."
+        },
+        {
+          "type": "h",
+          "texte": "Une maladie qui n’a pas disparu"
+        },
+        {
+          "type": "p",
+          "texte": "La peste existe toujours. La bactérie vit encore chez les rongeurs sauvages de nombreuses régions du monde, en Asie, en Afrique, en Amérique. Chaque année, quelques centaines de cas humains sont signalés, notamment à Madagascar, en République démocratique du Congo ou au Pérou. Mais depuis le milieu du XXe siècle, on sait la soigner : des antibiotiques simples guérissent la plupart des malades, à condition de les traiter tôt."
+        },
+        {
+          "type": "encadre",
+          "titre": "Pourquoi « noire » ?",
+          "texte": "Les contemporains n’ont jamais parlé de « peste noire ». Ils disaient la « grande mortalité », la « pestilence », la « mort ». L’expression latine *atra mors*, la « mort noire », existait, mais *atra* y signifiait plutôt « terrible », « funeste ».\n\nLe nom de « Peste noire » ou de « Mort noire » s’est imposé bien plus tard, à partir des XVIe et XVIIe siècles en Scandinavie, puis au XIXe siècle dans le reste de l’Europe. Il ne vient donc pas, comme on le croit souvent, des taches noires qui apparaissaient sur la peau des malades."
+        },
+        {
+          "type": "h",
+          "texte": "Les leçons d’une catastrophe"
+        },
+        {
+          "type": "p",
+          "texte": "La Peste noire a longtemps été racontée comme une catastrophe venue de nulle part, frappant des populations ignorantes et impuissantes. Les recherches récentes en donnent une image plus riche. Elle est le fruit d’un monde déjà mondialisé, où des routes commerciales reliaient l’Asie centrale à l’Atlantique. Les hommes du Moyen Âge ont observé, réfléchi, inventé des mesures dont certaines, comme la quarantaine, nous servent encore."
+        },
+        {
+          "type": "p",
+          "texte": "Elle montre aussi ce que la peur peut faire d’une société : les boucs émissaires, les rumeurs, les massacres d’innocents accusés d’avoir répandu le mal. Et ce que des hommes et des femmes ont été capables de faire malgré tout : soigner les malades au péril de leur vie, enterrer les morts, écrire pour que l’on se souvienne."
+        },
+        {
+          "type": "p",
+          "texte": "Agnolo di Tura, le chroniqueur de Sienne qui avait enterré ses cinq enfants, a continué à écrire sa chronique. Boccace a choisi d’ouvrir son livre par l’horreur de l’épidémie, puis de lui faire succéder cent histoires pleines de rire, d’amour et de vie. C’est peut-être la plus belle réponse que l’on puisse faire à la Peste noire."
+        }
+      ]
+    }
+  ],
+  "fiches": {
+    "yersinia": {
+      "titre": "Yersinia pestis",
+      "texte": "La bactérie responsable de la peste, identifiée en 1894 à Hong Kong par Alexandre Yersin, dont elle porte le nom. Elle vit chez de nombreuses espèces de rongeurs sauvages et se transmet par les piqûres de leurs puces. Chez l’humain, elle provoque trois formes de maladie : bubonique, pulmonaire et septicémique. Son ADN, retrouvé dans des squelettes anciens, a permis de confirmer qu’elle était responsable de la Peste noire comme de la peste de Justinien."
+    },
+    "formes": {
+      "titre": "Les formes de la peste",
+      "texte": "La peste bubonique, la plus fréquente, est transmise par une piqûre de puce : la bactérie gagne les ganglions lymphatiques, qui enflent et forment les bubons, à l’aine, sous les aisselles ou au cou. Sans traitement, elle tue plus de la moitié des malades. La peste pulmonaire atteint les poumons et se transmet d’homme à homme par la toux ; elle est presque toujours mortelle sans traitement. La peste septicémique, quand la bactérie envahit le sang, tue en quelques heures ou quelques jours."
+    },
+    "flagellants": {
+      "titre": "Les flagellants",
+      "texte": "Des pénitents qui se fouettaient en public pour expier les péchés des hommes. Le mouvement existait avant la Peste noire, notamment en Italie au XIIIe siècle, mais il prend une ampleur sans précédent en 1348-1349, surtout dans l’Empire germanique. Organisés en confréries avec leurs règles et leurs chants, ils échappent au contrôle du clergé. Le pape Clément VI les condamne en octobre 1349."
+    },
+    "statut": {
+      "titre": "Le Statut des travailleurs",
+      "texte": "Loi anglaise de 1351, qui confirme une ordonnance royale de 1349. Elle oblige tout homme et toute femme valides de moins de soixante ans à travailler pour quiconque le leur demande, aux salaires pratiqués avant la peste, et punit ceux qui quittent leur employeur ou exigent davantage. Mal appliquée, elle est très impopulaire et figure parmi les causes lointaines de la grande révolte paysanne de 1381."
+    }
+  },
+  "sources": [
+    "Jean-Noël Biraben, Les Hommes et la peste en France et dans les pays européens et méditerranéens, Mouton, 1975-1976.",
+    "Élisabeth Carpentier, Une ville devant la peste. Orvieto et la Peste noire de 1348, De Boeck, 1993.",
+    "Philip Ziegler, The Black Death, Collins, 1969 ; Ole J. Benedictow, The Black Death, 1346-1353. The Complete History, Boydell, 2004.",
+    "Boccace, Le Décaméron, introduction de la Première Journée (traductions disponibles en poche)."
+  ]
+}

@@ -7,3 +7,4 @@
 - `cartes_constantinople.py` : refait les deux cartes de « La chute de Constantinople » (dépend de `shapely`).
 - `cartes_incas.py` : refait les deux cartes de « La conquête de l’Empire inca ».
 - `cartes_cuba.py` : refait les deux cartes de « La crise des missiles de Cuba ».
+- `cartes_peste.py` : refait les deux cartes de « La Peste noire ».

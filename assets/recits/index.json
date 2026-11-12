@@ -47,6 +47,22 @@
       "image": "assets/portraits/pan_us_kennedy.jpg",
       "imageLegende": "John F. Kennedy en 1963",
       "publie": "2026-11-12"
+    },
+    {
+      "id": "peste-noire",
+      "fichier": "assets/recits/peste-noire.json",
+      "titre": "La Peste noire",
+      "sousTitre": "La grande mortalité qui a changé le visage de l’Europe (1347-1353)",
+      "resume": "En octobre 1347, des galères génoises venues de la mer Noire accostent à Messine avec des marins mourants. En cinq ans, la peste tue un tiers, peut-être la moitié des Européens. D’où venait-elle ? Comment les hommes du Moyen Âge ont-ils tenté de la comprendre ? Récit d’une catastrophe que l’ADN des victimes éclaire aujourd’hui d’un jour nouveau.",
+      "periode": "Moyen Âge",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_it_boccace.jpg",
+      "imageLegende": "Boccace",
+      "publie": "2026-11-12"
     }
   ]
 }
