@@ -514,3 +514,21 @@ test('boussole du Kotel : sans lieu, un message et les moyens d\'en choisir un ;
     await page.locator('#kotel-choose').click();
     expect(await visibleScreen(page)).toBe('screen-tool-zmanim');
 });
+
+test('boussole du Kotel : elle démarre seule quand le système n\'a pas de fenêtre d\'autorisation ; boutons discrets sur une ligne', async ({ page }) => {
+    // Android et navigateurs : pas de requestPermission, le capteur démarre sans bouton
+    await page.addInitScript(() => { try { delete DeviceOrientationEvent.requestPermission; } catch (e) { /* ignoré */ } });
+    await page.goto(page.url());
+    await ouvrirKotel(page, MARSEILLE);
+    await expect(page.locator('#kotel-sensor')).toHaveCount(0);
+    await page.evaluate(() => { const e = new Event('deviceorientation'); e.webkitCompassHeading = 100; window.dispatchEvent(e); });
+    await expect(page.locator('#kotel-status')).toContainText('vers la droite');
+    // lieu et calcul : du texte sans cadre, sur une seule ligne chacun
+    const place = await page.locator('.kt-place').boundingBox();
+    const gps = await page.locator('#kotel-gps').boundingBox();
+    const choose = await page.locator('#kotel-choose').boundingBox();
+    expect(Math.abs(gps.y - choose.y)).toBeLessThan(4);
+    expect(place.height).toBeLessThan(70);
+    const methods = await Promise.all([page.locator('#kotel-method-great').boundingBox(), page.locator('#kotel-method-rhumb').boundingBox()]);
+    expect(Math.abs(methods[0].y - methods[1].y)).toBeLessThan(4);
+});

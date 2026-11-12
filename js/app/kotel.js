@@ -57,6 +57,7 @@ function toolKotelInit() {
     kotelRawHeading = null;
     kotelWasFacing = false;
     kotelRender();
+    if (kotelPlace) kotelStartSensor(true);
 }
 
 function kotelBack() {
@@ -85,7 +86,11 @@ function kotelOnOrientation(e) {
     if (!kotelRaf) kotelRaf = requestAnimationFrame(() => { kotelRaf = 0; kotelUpdateNeedle(); });
 }
 
-function kotelStartSensor() {
+// La boussole démarre d'elle-même partout où le système le permet (Android, navigateurs) et, sur iPhone, dès que l'autorisation a déjà été
+// accordée. Sinon (« auto » vrai, aucun geste de l'utilisateur) iOS refuse de poser la question : le bouton « Activer la boussole » reste
+// alors le seul moyen, car la fenêtre d'autorisation d'Apple ne peut s'ouvrir que sur un toucher.
+let kotelAutoTimer = 0;
+function kotelStartSensor(auto) {
     const DOE = window.DeviceOrientationEvent;
     if (!DOE) { kotelSensor = 'none'; kotelRender(); return; }
     const start = () => {
@@ -93,16 +98,26 @@ function kotelStartSensor() {
         window.addEventListener('deviceorientation', kotelOnOrientation, true);
         kotelSensor = 'on';
         kotelRender();
+        // Un appareil sans capteur (ordinateur) n'envoie jamais de cap : on le dit au lieu d'attendre indéfiniment.
+        if (auto === true) {
+            clearTimeout(kotelAutoTimer);
+            kotelAutoTimer = setTimeout(() => {
+                if (kotelSensor === 'on' && kotelHeading === null) { kotelStopSensor(); kotelSensor = 'none'; kotelRender(); }
+            }, 2500);
+        }
     };
     if (typeof DOE.requestPermission === 'function') {
-        DOE.requestPermission().then(r => { if (r === 'granted') start(); else { kotelSensor = 'denied'; kotelRender(); } })
-            .catch(() => { kotelSensor = 'denied'; kotelRender(); });
+        DOE.requestPermission().then(r => {
+            if (r === 'granted') start();
+            else if (auto !== true) { kotelSensor = 'denied'; kotelRender(); }
+        }).catch(() => { if (auto !== true) { kotelSensor = 'denied'; kotelRender(); } });
     } else {
         start();
     }
 }
 
 function kotelStopSensor() {
+    clearTimeout(kotelAutoTimer);
     window.removeEventListener('deviceorientationabsolute', kotelOnOrientation, true);
     window.removeEventListener('deviceorientation', kotelOnOrientation, true);
     if (kotelRaf) { cancelAnimationFrame(kotelRaf); kotelRaf = 0; }
@@ -117,6 +132,7 @@ function kotelLocate() {
         if (!pos) { showToast(t('tools.zm_gps_failed')); return; }
         kotelPlace = { name: t('tools.zm_my_position'), lat: pos.lat, lon: pos.lon };
         kotelRender();
+        if (kotelSensor === 'off') kotelStartSensor(true);
     });
 }
 
@@ -189,21 +205,25 @@ function kotelRender() {
 
     // Le lieu
     const placeBox = kotelEl('section', 'kt-place');
+    const where = kotelEl('div', 'kt-where');
     if (kotelPlace) {
-        placeBox.appendChild(kotelEl('strong', '', kotelPlace.name || t('tools.zm_place_unnamed')));
-        placeBox.appendChild(kotelEl('small', '', Math.abs(kotelPlace.lat).toFixed(2) + '°' + (kotelPlace.lat >= 0 ? 'N' : 'S') + ' · ' + Math.abs(kotelPlace.lon).toFixed(2) + '°' + (kotelPlace.lon >= 0 ? 'E' : 'O')));
+        where.appendChild(kotelEl('strong', '', kotelPlace.name || t('tools.zm_place_unnamed')));
+        where.appendChild(kotelEl('small', '', Math.abs(kotelPlace.lat).toFixed(2) + '°' + (kotelPlace.lat >= 0 ? 'N' : 'S') + ' · ' + Math.abs(kotelPlace.lon).toFixed(2) + '°' + (kotelPlace.lon >= 0 ? 'E' : 'O')));
     } else {
-        placeBox.appendChild(kotelEl('strong', '', t('tools.kotel_no_place')));
+        where.appendChild(kotelEl('strong', '', t('tools.kotel_no_place')));
     }
+    placeBox.appendChild(where);
     const actions = kotelEl('div', 'kt-actions');
-    const gps = kotelEl('button', 'tool-history-chip', '📡 ' + t('tools.zm_gps'));
+    const gps = kotelEl('button', 'kt-ghost', '📡 ' + t('tools.kotel_gps_short'));
     gps.type = 'button';
     gps.id = 'kotel-gps';
+    gps.setAttribute('aria-label', t('tools.zm_gps'));
     gps.onclick = kotelLocate;
     actions.appendChild(gps);
-    const choose = kotelEl('button', 'tool-history-chip', '📍 ' + t('tools.kotel_choose'));
+    const choose = kotelEl('button', 'kt-ghost', '📍 ' + t('tools.kotel_choose_short'));
     choose.type = 'button';
     choose.id = 'kotel-choose';
+    choose.setAttribute('aria-label', t('tools.kotel_choose'));
     choose.onclick = () => { kotelStopSensor(); openTool('zmanim', 'screen-tool-kotel'); };
     actions.appendChild(choose);
     placeBox.appendChild(actions);
@@ -241,31 +261,34 @@ function kotelRender() {
     body.appendChild(info);
 
     // La boussole de l'appareil
-    if (kotelSensor !== 'on') {
-        const btn = kotelEl('button', 'btn kt-sensor', '🧭 ' + t('tools.kotel_sensor_on'));
+    if (kotelSensor === 'off' || kotelSensor === 'denied') {
+        const btn = kotelEl('button', 'tool-history-chip kt-sensor', '🧭 ' + t('tools.kotel_sensor_on'));
         btn.type = 'button';
         btn.id = 'kotel-sensor';
-        btn.onclick = kotelStartSensor;
+        btn.onclick = () => kotelStartSensor();
         body.appendChild(btn);
         if (kotelSensor === 'denied') body.appendChild(kotelEl('p', 'tool-msg', t('tools.kotel_sensor_denied')));
-        if (kotelSensor === 'none') body.appendChild(kotelEl('p', 'tool-msg', t('tools.kotel_sensor_none')));
     }
+    if (kotelSensor === 'none') body.appendChild(kotelEl('p', 'tool-msg', t('tools.kotel_sensor_none')));
 
     // Le calcul de la direction (grand cercle ou ligne droite) et la déclinaison
     const settings = kotelEl('section', 'kt-settings');
-    settings.appendChild(kotelEl('h3', 'tool-h', t('tools.kotel_method_title')));
-    const chips = kotelEl('div', 'tool-history-chips');
+    const line = kotelEl('div', 'kt-method-line');
+    line.appendChild(kotelEl('span', 'kt-method-label', t('tools.kotel_method_label')));
+    const chips = kotelEl('div', 'kt-method');
     chips.setAttribute('role', 'group');
     chips.setAttribute('aria-label', t('tools.kotel_method_title'));
-    [['great', 'tools.kotel_method_great'], ['rhumb', 'tools.kotel_method_rhumb']].forEach(([id, key]) => {
-        const b = kotelEl('button', 'tool-history-chip', t(key));
+    [['great', 'tools.kotel_method_great', 'tools.kotel_method_great'], ['rhumb', 'tools.kotel_method_rhumb_short', 'tools.kotel_method_rhumb']].forEach(([id, key, full]) => {
+        const b = kotelEl('button', 'kt-ghost kt-method-btn', t(key));
         b.type = 'button';
         b.id = 'kotel-method-' + id;
+        b.setAttribute('aria-label', t(full));
         b.setAttribute('aria-pressed', kotelPrefs.method === id ? 'true' : 'false');
         b.onclick = () => { kotelPrefs.method = id; kotelSavePrefs(); kotelRender(); kotelUpdateNeedle(); };
         chips.appendChild(b);
     });
-    settings.appendChild(chips);
+    line.appendChild(chips);
+    settings.appendChild(line);
     settings.appendChild(kotelEl('p', 'tool-small', t(kotelPrefs.method === 'great' ? 'tools.kotel_method_great_note' : 'tools.kotel_method_rhumb_note')));
     const label = kotelEl('label', 'kt-check');
     const box = document.createElement('input');

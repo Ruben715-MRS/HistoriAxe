@@ -17912,10 +17912,18 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 /* Boussole du Kotel (js/app/kotel.js) */
 .kt-panel { padding: 12px; }
 .kt-body { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
-.kt-place { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); }
+.kt-place { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 2px 2px 0; }
+.kt-where { display: flex; flex-direction: column; min-width: 0; }
 .kt-place strong { font-size: 16px; color: var(--text-dark); }
 .kt-place small { font-size: 12px; color: var(--muted-text); }
-.kt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.kt-actions { display: flex; flex-wrap: nowrap; gap: 2px; }
+/* Boutons discrets : du texte seul, sans cadre, alignés sur une ligne */
+.kt-ghost { padding: 6px 8px; border: 0; border-radius: 10px; background: none; color: var(--muted-text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.kt-ghost:active { background: var(--selected-tint); }
+.kt-ghost[aria-pressed="true"] { color: var(--text-dark); box-shadow: inset 0 -2px 0 var(--primary-blue); border-radius: 0; }
+.kt-method-line { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 4px 8px; }
+.kt-method-label { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+.kt-method { display: flex; gap: 2px; }
 .kt-stage { display: flex; justify-content: center; padding: 8px 0; }
 .kt-dial { width: min(86vw, 340px); height: auto; overflow: visible; }
 .kt-ring { fill: #0a2766; stroke: #fed65b; stroke-width: 3; }
@@ -17936,7 +17944,7 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .kt-bearing { margin: 0; font-size: 28px; color: var(--text-dark); }
 .kt-bearing span { font-size: 16px; color: var(--muted-text); }
 .kt-distance, .kt-decl { margin: 0; font-size: 14px; color: var(--muted-text); }
-.kt-sensor { align-self: center; }
+.kt-sensor { align-self: center; font-size: 13px; }
 .kt-settings { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); }
 .kt-check { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--text-dark); }
 .kt-check input { width: 22px; height: 22px; }
