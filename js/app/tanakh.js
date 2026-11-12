@@ -839,8 +839,8 @@ function tanakhParashaTarget(gi) {
     return { id: TANAKH_TORAH_IDS[p.book - 1], rank: rank, p: p };
 }
 
-// Montée lue chaque jour de la semaine (Date.getDay() : 0 = dimanche). Seuls les jours renseignés affichent « Lecture du jour ».
-const TANAKH_DAY_ALIYAH = { 4: 5 };  // jeudi : 5e montée
+// Montée lue chaque jour de la semaine (Date.getDay() : 0 = dimanche, 6 = samedi).
+const TANAKH_DAY_ALIYAH = { 0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7 };
 
 // Ouvre la paracha `gi` ; `aliyah` (0 : toute la paracha, 1 à 7, 8 : maftir) choisit la montée affichée.
 function tanakhGoParasha(gi, aliyah = 0) {
@@ -977,13 +977,11 @@ function tanakhRenderWeek() {
         open.onclick = () => tanakhGoParasha(info.indices[0]);
         result.appendChild(open);
         const dayAliyah = TANAKH_DAY_ALIYAH[new Date().getDay()];
-        if (dayAliyah) {
-            const day = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_week_day'));
-            day.type = 'button';
-            day.id = 'tool-tanakh-week-day';
-            day.onclick = () => tanakhGoParasha(info.indices[0], dayAliyah);
-            result.appendChild(day);
-        }
+        const day = tanakhCycleNode('button', 'tool-history-chip', t('tools.tanakh_week_day'));
+        day.type = 'button';
+        day.id = 'tool-tanakh-week-day';
+        day.onclick = () => tanakhGoParasha(info.indices[0], dayAliyah);
+        result.appendChild(day);
         if (info.haftara) {
             result.appendChild(tanakhCycleNode('strong', 'tanakh-week-haftara', t('tools.tanakh_haftara') + ' '));
             const target = tanakhParashaTarget(info.indices[0]);
