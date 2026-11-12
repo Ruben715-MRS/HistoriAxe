@@ -152,6 +152,9 @@ maybe('une séance de bout en bout : création, élèves, départ, rejeu, classe
     assert.equal(joinA.code, 200);
     assert.deepEqual(joinA.body.eventIds, ids, 'le paquet est celui de l\'enseignant, dans son ordre');
     assert.equal(joinA.body.status, 'lobby');
+    // Les fiches voyagent avec le paquet : un élève resté sur un contenu plus ancien joue quand même.
+    assert.deepEqual(joinA.body.cards.map((c) => c.id), ids, 'une fiche par carte, dans l\'ordre du paquet');
+    assert.ok(joinA.body.cards.every((c) => typeof c.titre === 'string' && c.titre && typeof c.date === 'number'));
     assert.equal((await call(handler, 'POST', { action: 'join', code, deviceId: dev(2), name: 'Hugo' })).code, 200);
     assert.equal((await call(handler, 'POST', { action: 'join', code, deviceId: dev(3), name: '   ' })).code, 400);
     assert.equal((await call(handler, 'POST', { action: 'join', code: 'ZZZZZZ', deviceId: dev(3), name: 'X' })).code, 404);

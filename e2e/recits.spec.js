@@ -5,10 +5,10 @@ test('accueil : la carte « Récits » propose le dernier récit paru et l’ouv
     const carte = page.locator('.recits-home-card');
     await expect(carte).toBeVisible();
     await expect(carte).toContainText('Nouveau récit');
-    await expect(carte).toContainText('Les débuts de Nintendo');
+    await expect(carte).toContainText('La chute du mur de Berlin');
     await carte.click();
     await expect(page.locator('#screen-recit')).toBeVisible();
-    await expect(page.locator('#recit-article .recit-title')).toHaveText('Les débuts de Nintendo');
+    await expect(page.locator('#recit-article .recit-title')).toHaveText('La chute du mur de Berlin');
 
     // « Retour » ramène à l'accueil, où la carte propose de reprendre la lecture.
     await page.locator('#screen-recit .recit-bar-btn').first().click();
@@ -50,7 +50,7 @@ test('fin du récit : le quiz porte sur les événements du récit et « Retour 
     await expect(page.locator('#recit-bar-title')).toHaveText(/Épilogue/);
     await page.locator('#recit-article .recit-end-btn', { hasText: 'Testez-vous' }).click();
     await expect(page.locator('#screen-modes')).toBeVisible();
-    await expect(page.locator('#modes-header-title')).toHaveText('Récit : Les débuts de Nintendo');
+    await expect(page.locator('#modes-header-title')).toHaveText('Récit : La chute du mur de Berlin');
     await page.locator('#screen-modes .back-btn').click();
     await expect(page.locator('#screen-recit')).toBeVisible();
 });
@@ -59,9 +59,9 @@ test('Atelier : le groupe « Lire » mène à la liste des récits', async ({ pa
     await page.locator('#btn-tools').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Récits' }).click();
     await expect(page.locator('#screen-recits')).toBeVisible();
-    await expect(page.locator('#recits-list .recit-card')).toHaveCount(6);
+    await expect(page.locator('#recits-list .recit-card')).toHaveCount(7);
     // Le plus récent en premier.
-    await expect(page.locator('#recits-list .recit-card').first()).toContainText('Nintendo');
+    await expect(page.locator('#recits-list .recit-card').first()).toContainText('mur de Berlin');
     await page.locator('#screen-recits .back-btn').click();
     await expect(page.locator('#screen-tools')).toBeVisible();
 });

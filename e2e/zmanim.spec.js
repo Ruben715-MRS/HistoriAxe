@@ -271,6 +271,9 @@ test('« Téhilim du jour » est un bouton : il ouvre Tanakh sur le premier psau
     await page.locator('#zm-date').dispatchEvent('change');
     await page.locator('#zm-tehilim').click();
     await expect(page.locator('#screen-tool-tanakh')).toContainText('Chapitre 1');
+    // les Téhilim du jour s'ouvrent en hébreu seul ; « Hébreu et français » ou « Français » restent au choix
+    await expect(page.locator('#tool-tanakh-show button[aria-pressed="true"]')).toHaveCount(1);
+    await expect(page.locator('#tool-tanakh-show button[aria-pressed="true"]')).toHaveText(/^Hébreu$|^Hébreu seul$/i);
 });
 
 test('les réglages de Rav Ovadia Yossef (minutes proportionnelles) : aube, Chéma de Magen Avraham, étoiles ; l\'altitude ; Minha Guedola lahumra', async ({ page }) => {

@@ -38,7 +38,7 @@ function generateDailyEvents() {
 // qui est envoyé au classement (le serveur ne garde d'ailleurs que le premier
 // envoi). Sans cela, on rejouerait le défi en connaissant déjà les dix dates
 // et l'on enverrait le meilleur essai.
-const DAILY_FIRST_ATTEMPT_KEY = 'historiaxe_daily_first_attempt_v1';
+// (clé définie dans js/storage.js, où elle est synchronisée avec le compte)
 
 function dailyAttemptLoad() {
     try {
@@ -66,6 +66,7 @@ function registerDailyAttempt() {
         time: totalTimePlayed
     };
     try { localStorage.setItem(DAILY_FIRST_ATTEMPT_KEY, JSON.stringify(record)); } catch (e) { }
+    if (typeof syncPushProgress === 'function') syncPushProgress();
     return { record, isReplay: false };
 }
 

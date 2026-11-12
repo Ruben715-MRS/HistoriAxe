@@ -302,8 +302,16 @@
         return -1;
     }
 
+    // Empreinte du texte d'un segment sans voyelles : lie une traduction à son texte source.
+    function fingerprint(html) {
+        var text = stripNiqqud(plain(parse(html))).replace(/\s+/g, ' ').trim();
+        var h = 5381;
+        for (var i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
+        return h.toString(36);
+    }
+
     return {
-        parse: parse, plain: plain, stripNiqqud: stripNiqqud, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,
+        fingerprint: fingerprint, parse: parse, plain: plain, stripNiqqud: stripNiqqud, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,
         contextFor: contextFor, evaluate: evaluate, hebrewDayFixed: hebrewDayFixed, notesFor: notesFor, omerSegment: omerSegment, decemberStart: decemberStart
     };
 }));

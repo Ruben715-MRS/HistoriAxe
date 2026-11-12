@@ -96,6 +96,12 @@ const GROUPS = [
         ['rh-ketoret', 'Rosh Hodesh, Incense Offering', 'Pitoum haQétoret'],
         ['rh-alenou', 'Rosh Hodesh, Alenu', 'Alénou']
     ] },
+    { id: 'hol-hamoed', fr: '\'Hol haMoed (Pessah, Souccot)', sections: [
+        ['hm-hallel', 'Rosh Hodesh, Hallel', 'Hallel (demi-Hallel à Pessah, Hallel complet à Souccot)'],
+        ['hm-moussaf', 'Prayers for Three Festivals, Mussaf', 'Moussaf des trois fêtes (pour mémoire)'],
+        ['hm-chir-pessah', 'Prayers for Three Festivals, Song for Passover', 'Cantique de Pessah (Chir haChirim)'],
+        ['hm-chir-souccot', 'Prayers for Three Festivals, Song for Sukkot', 'Cantique de Souccot (Qohélet)']
+    ] },
     { id: 'temps', fr: 'Hanouka, Pourim, Nissan', sections: [
         ['hanouka-allumage', 'Hanukkah, Menorah Lighting', 'Hanouka : l\'allumage'],
         ['hanouka-chacharit', 'Hanukkah, Shacharit', 'Hanouka : Chaharit'],

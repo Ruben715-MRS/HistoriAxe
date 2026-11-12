@@ -21,6 +21,9 @@ const WEEKLY_XP_KEY = 'historiaxe_weekly_xp_v1';
 // Portrait du jour (voir js/app.js: startPortraitOfTheDay) : la réponse du joueur à celui d'aujourd'hui,
 // { date, chosenId, correct }. Propre à l'appareil et volontairement hors de SYNC_KEYS : c'est une
 // habitude du jour, pas une progression, et elle ne vaut que pour la date qu'elle porte.
+// Premier essai du Quiz historique du jour (voir js/daily.js) : synchronisé avec le compte, pour qu'un défi joué sur un
+// appareil apparaisse comme joué sur les autres (fusion : mergeDailyAttempt).
+const DAILY_FIRST_ATTEMPT_KEY = 'historiaxe_daily_first_attempt_v1';
 const PORTRAIT_DAY_KEY = 'historiaxe_portrait_day_v1';
 // Série de semaines consécutives au Défi hebdomadaire (voir
 // weeklyChallengeStreakRecordToday ci-dessous) — sans rapport avec
@@ -89,7 +92,7 @@ const CLIO_KEY = 'historiaxe_clio_v1';
 // Clés dont le contenu est envoyé/reçu par la synchronisation cloud
 // (api/sync.js) — progression de jeu uniquement, jamais les préférences
 // d'affichage (SETTINGS_KEY), qui restent propres à chaque appareil.
-const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, PHYSICAL_KEY, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY, RECITS_KEY];
+const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, PHYSICAL_KEY, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY, RECITS_KEY, DAILY_FIRST_ATTEMPT_KEY];
 
 const DEFAULT_SETTINGS = {
     orientation: 'auto',
@@ -1033,6 +1036,15 @@ function mergePhysical(a, b) {
     return { v: 1, best, history, games: Math.max(a.games || 0, b.games || 0), exact: Math.max(a.exact || 0, b.exact || 0), items };
 }
 
+// Premier essai du jour : le plus récent des deux jours l'emporte ; à date égale on garde l'essai local
+// (jamais de fusion champ à champ, qui mélangerait les manches de deux essais).
+function mergeDailyAttempt(a, b) {
+    if (!isPlainObject(a)) return b;
+    if (!isPlainObject(b)) return a;
+    const da = String(a.date || ''), db = String(b.date || '');
+    return db > da ? b : a;
+}
+
 function mergeSyncableStates(local, cloud) {
     local = isPlainObject(local) ? local : {};
     cloud = isPlainObject(cloud) ? cloud : {};
@@ -1040,6 +1052,7 @@ function mergeSyncableStates(local, cloud) {
     new Set([...Object.keys(local), ...Object.keys(cloud)]).forEach(key => {
         if (key === STREAK_KEY) out[key] = mergeStreaks(local[key], cloud[key], 'lastPlayedDate');
         else if (key === WEEKLY_CHALLENGE_STREAK_KEY) out[key] = mergeStreaks(local[key], cloud[key], 'lastPlayedWeek');
+        else if (key === DAILY_FIRST_ATTEMPT_KEY) out[key] = mergeDailyAttempt(local[key], cloud[key]);
         else if (key === GEOQUIZ_KEY) out[key] = mergeGeoQuiz(local[key], cloud[key]);
         else if (key === PHYSICAL_KEY) out[key] = mergePhysical(local[key], cloud[key]);
         else out[key] = mergeValues(local[key], cloud[key]);
@@ -1107,6 +1120,7 @@ function resetAllGameData() {
     try { localStorage.removeItem(APRILFOOL_KEY); } catch (e) {}
     try { localStorage.removeItem(CHINESENEWYEAR_KEY); } catch (e) {}
     try { localStorage.removeItem(RECITS_KEY); } catch (e) {}
+    try { localStorage.removeItem(DAILY_FIRST_ATTEMPT_KEY); } catch (e) {}
     try { localStorage.removeItem(RECITS_PREFS_KEY); } catch (e) {}
     try { localStorage.removeItem(GAMIFICATION_KEY); } catch (e) {}
     try { localStorage.removeItem(LAST_THEME_KEY); } catch (e) {}
@@ -1121,7 +1135,7 @@ if (typeof module === 'object' && typeof module.exports === 'object') {
         getIsoWeekString, getLocalDateString, getDaysDifference, getTodayStringUTC, getStreakDayString, streakRecordToday, streakLoad, getStreakCount,
         DEFAULT_SETTINGS, ROUND_LENGTH_CHOICES, resolveRoundLength, roundLengthChoicesFor,
         activeRoundLengthChoice, mergeSyncableStates, mergeValues, mergeStreaks,
-        STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY, GEOQUIZ_KEY, mergeGeoQuiz, PHYSICAL_KEY, mergePhysical, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY, RECITS_KEY,
+        STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY, DAILY_FIRST_ATTEMPT_KEY, mergeDailyAttempt, GEOQUIZ_KEY, mergeGeoQuiz, PHYSICAL_KEY, mergePhysical, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY, RECITS_KEY,
         historyOutboxWith, historyOutboxWithout, HISTORY_OUTBOX_MAX
     };
 }

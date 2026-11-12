@@ -231,7 +231,7 @@ test('données : l\'index et les fichiers concordent, édition et licence vérif
             assert.ok(s.fr.length > 2);
         });
     });
-    const files = fs.readdirSync(DATA).filter((f) => f !== 'index.json');
+    const files = fs.readdirSync(DATA).filter((f) => f.endsWith('.json') && f !== 'index.json');
     assert.equal(files.length, ids.size, 'un fichier de plus ou de moins que l\'index');
     assert.ok(ids.size >= 70);
 });
@@ -263,4 +263,23 @@ test('données : la prière du matin et le Birkat haMazon contiennent les textes
     assert.ok(S.stripNiqqud(text('chacharit-amida')).includes('מגן אברהם'));
     assert.ok(S.stripNiqqud(text('tefilat-haderekh')).includes('יהי רצון'));
     assert.ok(S.stripNiqqud(text('chema-coucher')).includes('שמע ישראל'));
+});
+
+test('traduction française : chaque traduction est liée au texte hébreu de son segment, et le groupe Hol haMoed existe', () => {
+    const dir = path.join(__dirname, '..', 'data', 'siddur', 'fr');
+    const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
+    assert.ok(Object.keys(index.sections).length >= 30);
+    for (const id of Object.keys(index.sections)) {
+        const fr = JSON.parse(fs.readFileSync(path.join(dir, id + '.json'), 'utf8'));
+        const section = readSection(id);
+        const entries = Object.entries(fr.t);
+        assert.equal(entries.length, index.sections[id]);
+        entries.forEach(([i, [h, text]]) => {
+            assert.equal(h, S.fingerprint(section.segments[i]), `${id}[${i}] : empreinte`);
+            assert.ok(text.trim().length > 3 && !/[<>]/.test(text), `${id}[${i}] : texte`);
+        });
+    }
+    const idx = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'siddur', 'index.json'), 'utf8'));
+    const hm = idx.groups.find((g) => g.id === 'hol-hamoed');
+    assert.ok(hm && hm.sections.map((s) => s.id).includes('hm-hallel') && hm.sections.map((s) => s.id).includes('hm-moussaf'));
 });
