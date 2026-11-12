@@ -2175,7 +2175,7 @@
     "mini_title": "Mini-jeux",
     "mini_desc": "Courts et liés au cours : calendriers, ères, périodes.",
     "arcade_title": "Jeux d'arcade",
-    "arcade_desc": "De l'adresse et des réflexes, avec un score à battre.",
+    "arcade_desc": "De l'adresse et des réflexes, avec un score à battre. Ces jeux utilisent les événements incontournables du jeu, un seul par fait. Pour jouer sur des événements choisis, ouvrez un thème, cochez des axes thématiques, puis appuyez sur « Mini-jeux ».",
     "reflexion_title": "Jeux de réflexion",
     "reflexion_desc": "Sans minuteur : on prend le temps de réfléchir.",
     "religious_title": "Jeux religieux",
