@@ -71,6 +71,7 @@ function parseElements(html) {
         const raw = m[3] || '';
         const el = { tag: name, rawAttrs: raw, openStart: m.index, openEnd: m.index + m[0].length, closeStart: null, closeEnd: null, selfClosed: /\/\s*$/.test(raw) };
         el.attrs = parseAttrs(raw);
+        el.parent = stack.length ? stack[stack.length - 1] : null;
         elements.push(el);
         if (VOID.has(name) || el.selfClosed) continue;
         if (RAW.has(name)) {
@@ -87,6 +88,16 @@ function parseElements(html) {
         stack.push(el);
     }
     return elements;
+}
+
+// Élément de premier niveau du <body> qui contient `el` (un écran, une fenêtre modale…), ou null.
+function topLevelOf(el) {
+    let cur = el;
+    while (cur && cur.parent) {
+        if (cur.parent.tag === 'body') return cur;
+        cur = cur.parent;
+    }
+    return null;
 }
 
 function parseAttrs(raw) {
@@ -139,13 +150,13 @@ function analyse(html, fr, only) {
             }
             const base = resolveKey(fr, key);
             if (typeof base !== 'string') {
-                issues.push({ type: 'missing-key', line: lineAt(el.openStart), tag: el.tag, key, detail: 'clé absente de ui/fr.json (ou non textuelle)' });
+                issues.push({ el, type: 'missing-key', line: lineAt(el.openStart), tag: el.tag, key, detail: 'clé absente de ui/fr.json (ou non textuelle)' });
             } else if (el.closeStart !== null) {
                 const inner = html.slice(el.openEnd, el.closeStart);
                 if (inner.trim() === '') {
                     const text = applyParams(base, params);
                     edits.push({ start: el.openEnd, end: el.closeStart, text: escText(text) });
-                    issues.push({ type: 'empty', line: lineAt(el.openStart), tag: el.tag, key, detail: 'élément vide' });
+                    issues.push({ el, type: 'empty', line: lineAt(el.openStart), tag: el.tag, key, detail: 'élément vide' });
                 } else if (!/<[a-z]/i.test(inner)) {
                     const current = unescapeHtml(inner.replace(/\s+/g, ' ').trim());
                     const expected = applyParams(base, params).replace(/\s+/g, ' ').trim();
@@ -157,13 +168,13 @@ function analyse(html, fr, only) {
             for (const { attr, key, raw } of parseAttrPairs(a['data-i18n-attr'])) {
                 const base = resolveKey(fr, key);
                 if (typeof base !== 'string') {
-                    issues.push({ type: 'missing-key', line: lineAt(el.openStart), tag: el.tag, key, detail: 'clé absente de ui/fr.json (attribut « ' + attr + ' », paire « ' + raw.trim() + ' »)' });
+                    issues.push({ el, type: 'missing-key', line: lineAt(el.openStart), tag: el.tag, key, detail: 'clé absente de ui/fr.json (attribut « ' + attr + ' », paire « ' + raw.trim() + ' »)' });
                     continue;
                 }
                 const cur = a[attr];
                 if (cur === undefined || cur.trim() === '') {
                     attrEdits.push({ el, attr, value: base });
-                    issues.push({ type: 'empty-attr', line: lineAt(el.openStart), tag: el.tag, key, detail: 'attribut « ' + attr + ' » ' + (cur === undefined ? 'absent' : 'vide') });
+                    issues.push({ el, type: 'empty-attr', line: lineAt(el.openStart), tag: el.tag, key, detail: 'attribut « ' + attr + ' » ' + (cur === undefined ? 'absent' : 'vide') });
                 } else if (unescapeHtml(cur) !== base) {
                     diverging.push({ line: lineAt(el.openStart), key, current: unescapeHtml(cur), expected: base, attr });
                 }
@@ -228,4 +239,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { analyse, applyEdits, parseElements, parseAttrPairs, resolveKey, applyParams };
+module.exports = { analyse, applyEdits, parseElements, topLevelOf, parseAttrPairs, resolveKey, applyParams };
