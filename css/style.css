@@ -9970,6 +9970,33 @@ input:not([type="range"]), label, select, summary, textarea {
     box-shadow: 0 6px 16px rgba(0, 26, 75, 0.25);
 }
 
+/* La ligne des gestes principaux : « Niveau suivant » et, à sa droite, la « Leçon » (verte, à peine plus discrète). */
+.expedition-primary-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.expedition-primary-row .expedition-primary {
+    min-width: 0;
+    padding: 14px 24px;
+    font-size: 18px;
+}
+
+.expedition-final-actions .expedition-lesson {
+    padding: 14px 22px;
+    background: var(--progress-green);
+    border-color: var(--progress-green);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(30, 142, 62, 0.3);
+}
+
+@media (max-width: 420px) {
+    .expedition-final-links .final-link { padding: 10px 9px; font-size: 13px; }
+}
+
 /* Les autres : de simples liens, séparés par une barre verticale. */
 .expedition-final-links {
     display: flex;

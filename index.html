@@ -617,9 +617,11 @@
             <div class="expedition-final-extra hidden" id="expedition-final-extra" role="status"></div>
             <!-- Un seul geste mis en avant (le niveau suivant, ou rejouer s'il n'y en a pas) ; le reste, discret. -->
             <div class="expedition-final-actions" id="expedition-final-actions">
-                <button type="button" class="btn expedition-primary hidden" id="expedition-next-level" onclick="expeditionNextLevel()" data-i18n="path.next_level">Niveau suivant</button>
+                <div class="expedition-primary-row" id="expedition-primary-row">
+                    <button type="button" class="btn expedition-primary hidden" id="expedition-next-level" onclick="expeditionNextLevel()" data-i18n="path.next_level">Niveau suivant</button>
+                    <button type="button" class="btn expedition-primary expedition-lesson hidden" id="expedition-recap" onclick="expeditionOpenRecap()" data-i18n="recap.button">Leçon</button>
+                </div>
                 <div class="expedition-final-links" id="expedition-final-links">
-                    <button type="button" class="final-link hidden" id="expedition-recap" onclick="expeditionOpenRecap()" data-i18n="recap.open">📖 Revoir ce qu'on a vu</button>
                     <button type="button" class="final-link" id="expedition-share" onclick="expeditionShare()" data-i18n="expedition.share_btn">Partager</button>
                     <button type="button" class="final-link" id="expedition-replay" onclick="expeditionReplay()">Nouvelle expédition</button>
                     <button type="button" class="final-link" id="expedition-leave" onclick="expeditionQuit()">Retour</button>

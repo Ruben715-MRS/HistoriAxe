@@ -363,13 +363,12 @@ function renderExpedition() {
         // Le geste principal : « Niveau suivant » quand il existe, sinon « Rejouer » passe au premier plan.
         const hasNext = !!(plan && expedition.finished.won && expedition.finished.nextId);
         const replayBtn = document.getElementById('expedition-replay');
-        const actions = document.getElementById('expedition-final-actions');
         const links = document.getElementById('expedition-final-links');
         replayBtn.classList.toggle('expedition-primary', !hasNext);
         replayBtn.classList.toggle('final-link', hasNext);
         replayBtn.classList.toggle('btn', !hasNext);
         if (hasNext) links.insertBefore(replayBtn, document.getElementById('expedition-leave'));
-        else actions.insertBefore(replayBtn, links);
+        else document.getElementById('expedition-primary-row').insertBefore(replayBtn, document.getElementById('expedition-primary-row').firstChild);
         (hasNext ? document.getElementById('expedition-next-level') : replayBtn).focus();
         if (f.rewards && typeof rewardsPlayFinal === 'function') rewardsPlayFinal(f.rewards);
         return;

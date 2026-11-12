@@ -1792,6 +1792,7 @@
   },
   "recap": {
     "open": "📖 Review what we covered",
+    "button": "Lesson",
     "kicker": "Level {n} · {world}",
     "kicker_boss": "World review · {world}",
     "thread": "The big picture",
