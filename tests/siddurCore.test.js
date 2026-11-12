@@ -268,7 +268,7 @@ test('données : la prière du matin et le Birkat haMazon contiennent les textes
 test('traduction française : chaque traduction est liée au texte hébreu de son segment, et le groupe Hol haMoed existe', () => {
     const dir = path.join(__dirname, '..', 'data', 'siddur', 'fr');
     const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
-    assert.ok(Object.keys(index.sections).length >= 10);
+    assert.ok(Object.keys(index.sections).length >= 30);
     for (const id of Object.keys(index.sections)) {
         const fr = JSON.parse(fs.readFileSync(path.join(dir, id + '.json'), 'utf8'));
         const section = readSection(id);

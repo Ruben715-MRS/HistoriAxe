@@ -13,13 +13,37 @@ const OUT = path.join(DATA, 'fr');
 
 const fingerprint = SiddurCore.fingerprint;
 
-function build() {
-    fs.mkdirSync(OUT, { recursive: true });
-    const index = { v: 1, sections: {} };
+// Les segments identiques d'une section à l'autre (Chéma, Qaddich, Amida des trois prières…) : on traduit une fois, la traduction est reprise partout.
+function sharedTranslations() {
+    const shared = {};
     for (const file of fs.readdirSync(SRC).filter((f) => f.endsWith('.json')).sort()) {
         const id = file.replace(/\.json$/, '');
         const section = JSON.parse(fs.readFileSync(path.join(DATA, id + '.json'), 'utf8'));
         const src = JSON.parse(fs.readFileSync(path.join(SRC, file), 'utf8'));
+        for (const [i, fr] of Object.entries(src)) {
+            const seg = section.segments[Number(i)];
+            if (seg === undefined) continue;
+            const text = SiddurCore.stripNiqqud(SiddurCore.plain(SiddurCore.parse(seg))).replace(/\s+/g, ' ').trim();
+            if (text.split(' ').length >= 5 && !shared[fingerprint(seg)]) shared[fingerprint(seg)] = fr;
+        }
+    }
+    return shared;
+}
+
+function build() {
+    fs.mkdirSync(OUT, { recursive: true });
+    const shared = sharedTranslations();
+    const index = { v: 1, sections: {} };
+    const sections = fs.readdirSync(DATA).filter((f) => f.endsWith('.json') && f !== 'index.json').map((f) => f.replace(/\.json$/, '')).sort();
+    for (const id of sections) {
+        const section = JSON.parse(fs.readFileSync(path.join(DATA, id + '.json'), 'utf8'));
+        const file = id + '.json';
+        const src = fs.existsSync(path.join(SRC, file)) ? JSON.parse(fs.readFileSync(path.join(SRC, file), 'utf8')) : {};
+        section.segments.forEach((seg, k) => {
+            const h = fingerprint(seg);
+            if (src[k] === undefined && shared[h]) src[k] = shared[h];
+        });
+        if (!Object.keys(src).length) continue;
         const t = {};
         let n = 0;
         for (const [i, fr] of Object.entries(src)) {
