@@ -26455,7 +26455,7 @@
                       "axe": "Crise hésychaste, chute de Constantinople et résistance sous l'Empire ottoman (XIVe-XVIIe s.)",
                       "date": 1453,
                       "titre": "Chute de Constantinople aux mains des Ottomans",
-                      "description": "Le sultan ottoman Mehmed II s'empare de Constantinople après un siège héroïque où meurt le dernier empereur Constantin XI. Mehmed II nomme le philosophe Gennadios Scholarios patriarche et institue le système du « Millet-i Rum », conférant au patriarche orthodoxe l'autorité civile et religieuse sur l'ensemble des chrétiens orthodoxes de l'Empire ottoman. Les Ottomans permettent à l'Église orthodoxe de poursuivre ses activités. Le patriarche devient le chef civil de la communauté orthodoxe.",
+                      "description": "Le sultan ottoman Mehmed II s'empare de Constantinople après un siège héroïque où meurt le dernier empereur Constantin XI. Mehmed II nomme le philosophe Gennadios Scholarios patriarche et le reconnaît comme chef de la communauté orthodoxe de l'empire. Les Ottomans permettent à l'Église orthodoxe de poursuivre ses activités, et le patriarche voit son autorité s'étendre peu à peu au-delà de la seule religion.",
                       "wikipedia": "https://fr.wikipedia.org/wiki/Chute_de_Constantinople"
                     },
                     {
@@ -222728,8 +222728,8 @@
                   "id": "byz85",
                   "axe": "Héritage et postérité byzantine (1453-1472)",
                   "date": 1454,
-                  "titre": "Fondation du \"Millet-i Rum\"",
-                  "description": "Le sultan Mehmed II rétablit le patriarcat œcuménique de Constantinople et lui confère l'autorité civile et religieuse sur l'ensemble de la communauté orthodoxe de l'empire ottoman, organisée en \"millet\" (nation religieuse). Cette décision pragmatique assure une continuité institutionnelle inattendue à l'Église orthodoxe sous domination musulmane. Ce système perdurera, sous des formes évolutives, jusqu'à la fin de l'Empire ottoman au XXe siècle.",
+                  "titre": "Rétablissement du patriarcat de Constantinople",
+                  "description": "En janvier 1454, le sultan Mehmed II fait élire patriarche de Constantinople le moine Georges Scholarios (Gennade II), adversaire de l'union avec Rome, et le reconnaît comme chef de la communauté orthodoxe de l'empire, avec des pouvoirs qui débordent la seule religion. Cette décision pragmatique assure une continuité inattendue à l'Église orthodoxe sous domination musulmane. Le système des « millets », qui organisera les communautés religieuses de l'empire, ne se mettra en place que progressivement, et le terme lui-même ne se fixera que bien plus tard.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Patriarcat_%C5%93cum%C3%A9nique_de_Constantinople"
                 },
                 {
@@ -224102,7 +224102,7 @@
                   "axe": "Apogée impériale : de Mehmed II à Soliman (1453-1566)",
                   "date": 1454,
                   "titre": "Réorganisation du patriarcat œcuménique",
-                  "description": "Mehmed II rétablit officiellement le patriarcat œcuménique de Constantinople et lui confère l'autorité civile et religieuse sur l'ensemble de la communauté orthodoxe de l'empire, organisée comme \"nation\" religieuse distincte, ou \"millet\". Cette décision pragmatique assure une continuité institutionnelle inattendue à l'Église orthodoxe sous domination musulmane, en échange d'une loyauté politique garantie par le patriarche envers le sultan. Ce système de gestion communautaire par la religion structurera durablement l'organisation sociale de l'ensemble de l'empire ottoman jusqu'à son démantèlement au XXe siècle.",
+                  "description": "Mehmed II rétablit officiellement le patriarcat œcuménique de Constantinople et reconnaît le patriarche comme chef de la communauté orthodoxe de l'empire, avec des pouvoirs qui débordent la seule religion. Cette décision pragmatique assure une continuité institutionnelle inattendue à l'Église orthodoxe sous domination musulmane, en échange d'une loyauté politique garantie par le patriarche envers le sultan. L'organisation des communautés religieuses de l'empire, qu'on appellera plus tard le système des « millets », ne se mettra en place que progressivement, et structurera durablement la société ottomane jusqu'au XXe siècle.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Patriarcat_%C5%93cum%C3%A9nique_de_Constantinople"
                 },
                 {
