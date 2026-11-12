@@ -531,7 +531,7 @@ function zmDay(body) {
         card.type = 'button';
         card.id = 'zm-tehilim';
         card.setAttribute('aria-label', t('tools.zm_tehilim_open', { range: tehilim }));
-        card.onclick = () => { toolReturns.tanakh = 'screen-tool-zmanim'; tanakhOpenAt('psaumes', zmTehilimStart(h) - 1); };
+        card.onclick = () => { toolReturns.tanakh = 'screen-tool-zmanim'; tanakhOpenAt('psaumes', zmTehilimStart(h) - 1, 'he'); };
         card.appendChild(zmEl('small', '', zmL('tehilim')));
         const range = zmEl('strong', '', tehilim);
         range.dir = 'ltr';
