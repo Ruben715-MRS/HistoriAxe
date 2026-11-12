@@ -116,7 +116,7 @@
         },
         {
           "type": "p",
-          "texte": "C’est d’ailleurs dans le nord, vers 1525, que Huayna Cápac reçoit une nouvelle étrange : des hommes inconnus, venus de la mer sur de grandes maisons flottantes, auraient été aperçus sur la côte. Il s’agit sans doute de l’une des premières expéditions espagnoles. L’Inca n’y prête guère attention. Il a d’autres soucis."
+          "texte": "Des chroniques écrites bien après la conquête racontent même que, dans ses dernières années, Huayna Cápac aurait reçu une nouvelle étrange : des hommes barbus, venus de la mer sur de grandes maisons flottantes, auraient été aperçus sur la côte. Cette tradition est tardive et invérifiable, mais elle n’a rien d’impossible : des navires espagnols longent alors les côtes du Pacifique. Si l’Inca en a entendu parler, il n’y a guère prêté attention. Il a d’autres soucis."
         },
         {
           "type": "encadre",
@@ -133,7 +133,7 @@
         },
         {
           "type": "p",
-          "texte": "Vers 1525, [[une épidémie, probablement la variole|evt:inca18]], atteint les Andes en passant de village en village, bien avant les Espagnols eux-mêmes. Elle tue peut-être des centaines de milliers de personnes. Dans le nord de l’empire, à Quito, elle emporte le souverain Huayna Cápac, vers 1527. Elle tue aussi, presque en même temps, le fils qu’il avait choisi pour lui succéder."
+          "texte": "Vers 1525, [[une épidémie|evt:inca18]], qu’on identifie traditionnellement à la variole, atteint les Andes en passant de village en village, bien avant les Espagnols eux-mêmes. La maladie exacte reste discutée par les historiens. Elle tue peut-être des centaines de milliers de personnes. Dans le nord de l’empire, à Quito, elle emporte le souverain Huayna Cápac, vers 1527. Elle tue aussi, presque en même temps, le fils qu’il avait choisi pour lui succéder."
         },
         {
           "type": "p",
@@ -228,7 +228,7 @@
         },
         {
           "type": "p",
-          "texte": "Pizarro fonde sur la côte une petite ville, San Miguel, pour y laisser une garnison. Puis, le 24 septembre 1532, il se met en route vers l’intérieur des terres, avec 62 cavaliers et 106 fantassins. Devant eux se dressent les Andes."
+          "texte": "Pizarro fonde près de la côte, dans la vallée du Chira, une petite ville, San Miguel, pour y laisser une garnison. Déplacée quelques années plus tard, elle deviendra l’actuelle Piura. Puis, le 24 septembre 1532, il se met en route vers l’intérieur des terres, avec 62 cavaliers et 106 fantassins. Devant eux se dressent les Andes."
         }
       ]
     },
@@ -468,7 +468,7 @@
         },
         {
           "type": "p",
-          "texte": "Les guerres civiles entre Espagnols durent encore des années. En 1542, l’empereur Charles Quint, alerté par le dominicain [[Bartolomé de las Casas|evt:pan_es_lascasas]] sur le sort des Indiens, promulgue des « Lois nouvelles » qui limitent le pouvoir des conquérants sur les indigènes. Gonzalo Pizarro, le dernier des frères au Pérou, prend la tête d’une révolte contre le roi. Il est vaincu et décapité en 1548. Des cinq frères Pizarro, un seul, Hernando, meurt dans son lit, en Espagne, après plus de vingt ans de prison."
+          "texte": "Les guerres civiles entre Espagnols durent encore des années. En 1542, l’empereur Charles Quint, en grande partie sous l’influence du dominicain [[Bartolomé de las Casas|evt:pan_es_lascasas]], qui dénonce le sort des Indiens, et soucieux de tenir en bride les conquérants, promulgue des « Lois nouvelles » qui limitent le pouvoir des conquérants sur les indigènes. Gonzalo Pizarro, le dernier des frères au Pérou, prend la tête d’une révolte contre le roi. Il est vaincu et décapité en 1548. Des cinq frères Pizarro, un seul, Hernando, meurt dans son lit, en Espagne, après plus de vingt ans de prison."
         },
         {
           "type": "h",

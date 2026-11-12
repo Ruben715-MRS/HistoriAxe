@@ -21,8 +21,8 @@
 <text x="72.6" y="229.9" font-size="14" fill="#2B2420" text-anchor="end" font-weight="bold" font-style="normal" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Tumbes</text>
 <text x="72.6" y="244.9" font-size="12" fill="#B3362B" text-anchor="end" font-weight="normal" font-style="italic" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">1528, 1532</text>
 <circle cx="78.4" cy="274.8" r="4.5" fill="#B3362B" stroke="#fff" stroke-width="1.5"/>
-<text x="69.4" y="278.8" font-size="14" fill="#2B2420" text-anchor="end" font-weight="bold" font-style="normal" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">San Miguel</text>
-<text x="69.4" y="293.8" font-size="12" fill="#B3362B" text-anchor="end" font-weight="normal" font-style="italic" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">sept. 1532</text>
+<text x="88.4" y="270.8" font-size="14" fill="#2B2420" text-anchor="start" font-weight="bold" font-style="normal" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">San Miguel</text>
+<text x="88.4" y="285.8" font-size="12" fill="#B3362B" text-anchor="start" font-weight="normal" font-style="italic" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Tangarará, 1532</text>
 <circle cx="143.4" cy="346.7" r="4.5" fill="#B3362B" stroke="#fff" stroke-width="1.5"/>
 <text x="152.4" y="350.7" font-size="14" fill="#2B2420" text-anchor="start" font-weight="bold" font-style="normal" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Cajamarca</text>
 <text x="152.4" y="365.7" font-size="12" fill="#B3362B" text-anchor="start" font-weight="normal" font-style="italic" stroke="#F2EADB" stroke-width="4" paint-order="stroke" stroke-linejoin="round">16 nov. 1532</text>

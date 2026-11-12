@@ -53,7 +53,7 @@ def carte_empire():
         (-78.51, -0.22, 'Quito', 'capitale d’Atahualpa', 9, 4, 'start', INK),
         (-79.00, -2.90, 'Tumipampa', '', 9, 4, 'start', INK),
         (-80.45, -3.57, 'Tumbes', '1528, 1532', -9, 0, 'end', ESP),
-        (-80.55, -4.95, 'San Miguel', 'sept. 1532', -9, 4, 'end', ESP),
+        (-80.55, -4.95, 'San Miguel', 'Tangarará, 1532', 10, -4, 'start', ESP),
         (-78.52, -7.16, 'Cajamarca', '16 nov. 1532', 9, 4, 'start', ESP),
         (-75.50, -11.77, 'Jauja', '1533', 9, 0, 'start', INK),
         (-77.04, -12.05, 'Lima', 'fondée en 1535', -9, 4, 'end', INK),
