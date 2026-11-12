@@ -48,8 +48,8 @@ test('le contour s\'affiche par défaut ; le réglage se retient, et sans stocka
     assert.equal(Renown.shown(), true, 'sans stockage du tout : affiché');
 });
 
-test('les textes de la renommée existent dans les six langues, et ne disent jamais « peu connu » : ils décrivent, ils ne classent pas', () => {
-    ['fr', 'en', 'de', 'es', 'it', 'ja'].forEach((lang) => {
+test('les textes de la renommée existent dans les deux langues, et ne disent jamais « peu connu » : ils décrivent, ils ne classent pas', () => {
+    ['fr', 'en'].forEach((lang) => {
         const ui = JSON.parse(fs.readFileSync(path.join(root, 'ui', lang + '.json'), 'utf8'));
         ['title', 'local', 'regional', 'world', 'local_short', 'regional_short', 'world_short'].forEach((k) => {
             assert.ok(ui.renown && typeof ui.renown[k] === 'string' && ui.renown[k], `${lang}: renown.${k}`);

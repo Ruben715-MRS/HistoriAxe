@@ -85,5 +85,46 @@ test('écran « Pur et impur » : branché (scripts, carte, écran, registre, te
     const fr = JSON.parse(fs.readFileSync(__dirname + '/../ui/fr.json', 'utf8')).tools;
     assert.ok(html.includes("openTool('foodlaws'") && html.includes('id="screen-tool-foodlaws"') && html.includes('js/app/foodlaws.js'));
     assert.ok(tools.includes('foodlaws: toolFoodLawsInit'));
-    ['title', 'desc', 'intro', 'tab_signes', 'tab_animaux', 'tab_oiseaux', 'tab_sauterelles', 'tab_melanges', 'lead_signes', 'lead_melanges'].forEach(k => assert.ok(fr['food_' + k], k));
+    ['title', 'desc', 'intro', 'tab_signes', 'tab_animaux', 'tab_oiseaux', 'tab_sauterelles', 'tab_melanges', 'tab_poissons', 'lead_signes', 'lead_melanges', 'lead_poissons', 'fish_note', 'fish_alias', 'fish_excl', 'fish_count'].forEach(k => assert.ok(fr['food_' + k], k));
+});
+
+test('poissons du Consistoire : 80 entrées, noms uniques, exceptions, filtre', () => {
+    const P = D.CONSISTOIRE_POISSONS;
+    assert.strictEqual(P.length, 80);
+    const names = P.map(p => p.fr);
+    assert.strictEqual(new Set(names).size, names.length, 'doublon de nom');
+    P.forEach(p => assert.ok(p.fr && p.fr.trim() && (p.alias === undefined || p.alias.trim()) && (p.excl === undefined || p.excl.trim()), p.fr));
+    // Les exceptions écrites sur la page (Barbue, Carpe, Loup, Saumon) restent dans leur champ.
+    assert.deepStrictEqual(P.filter(p => p.excl).map(p => p.fr), ['Barbue', 'Carpe', 'Loup', 'Saumon']);
+    assert.strictEqual(C.filterFish({ query: 'cabilleau' }).length, 1);
+    assert.strictEqual(C.filterFish({ query: 'turbot' })[0].fr, 'Barbue');
+    assert.strictEqual(C.filterFish({ query: '' }).length, 80);
+});
+
+test('animaux terrestres contemporains : groupes connus, noms uniques, filtre', () => {
+    const L = D.LAND_CONTEMPORARY;
+    assert.strictEqual(L.length, 51);
+    L.forEach(a => assert.ok(D.LAND_GROUPS[a.group] && a.fr && a.fr.trim(), a.fr));
+    assert.strictEqual(L.filter(a => a.group === 'domestique').length, 6);
+    assert.strictEqual(C.filterLand({ query: '' }).length, 51);
+    assert.strictEqual(C.filterLand({ query: 'girafe' }).length, 1);
+    assert.strictEqual(C.filterLand({ query: 'bison' }).length, 2);
+    assert.strictEqual(C.filterLand({ query: 'Bos taurus' }).length, 1);
+    // Aucun camélidé ni cheval dans la liste casher.
+    assert.strictEqual(C.filterLand({ query: 'chameau' }).length, 0);
+});
+
+test('oiseaux contemporains réputés casher : statuts connus, noms uniques, filtre', () => {
+    const B = D.BIRDS_CASHER;
+    assert.strictEqual(B.length, 22);
+    B.forEach(b => assert.ok(D.BIRDS_CASHER_STATUS[b.status] && b.fr && b.fr.trim(), b.fr));
+    assert.strictEqual(B.filter(b => b.status === 'courant').length, 6);
+    assert.strictEqual(B.filter(b => b.status === 'litigieux').length, 4);
+    assert.strictEqual(C.filterCasherBirds({ query: '' }).length, 22);
+    assert.strictEqual(C.filterCasherBirds({ query: 'barbarie' })[0].status, 'litigieux');
+    assert.ok(C.filterCasherBirds({ query: 'dinde' }).some(b => b.fr.startsWith('Dinde')));
+    assert.strictEqual(C.filterCasherBirds({ query: 'autruche' })[0].status, 'refuse');
+    assert.strictEqual(C.filterCasherBirds({ query: 'Gallus' }).length, 1);
+    const html = fs.readFileSync(__dirname + '/../ui/fr.json', 'utf8');
+    assert.ok(JSON.parse(html).tools.food_tab_oiseaux_casher && JSON.parse(html).tools.food_lead_oiseaux_casher);
 });

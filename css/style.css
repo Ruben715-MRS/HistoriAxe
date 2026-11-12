@@ -9970,6 +9970,43 @@ input:not([type="range"]), label, select, summary, textarea {
     box-shadow: 0 6px 16px rgba(0, 26, 75, 0.25);
 }
 
+/* La ligne des gestes principaux : « Niveau suivant » et, à sa droite, la « Leçon » (verte, à peine plus discrète). */
+.expedition-primary-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.expedition-primary-row .expedition-primary {
+    min-width: 0;
+    padding: 14px 24px;
+    font-size: 18px;
+}
+
+.expedition-final-actions .expedition-lesson {
+    padding: 14px 22px;
+    background: var(--progress-green);
+    border-color: var(--progress-green);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(30, 142, 62, 0.3);
+}
+
+/* Sur téléphone, les trois liens restent sur une seule ligne (jamais coupés en deux). */
+@media (max-width: 480px) {
+    .expedition-final-links { flex-wrap: nowrap; max-width: 100%; }
+    .expedition-final-links .final-link { padding: 10px 7px; font-size: 13px; white-space: nowrap; }
+}
+@media (max-width: 380px) {
+    .expedition-final-links .final-link { padding: 10px 4px; font-size: 12px; }
+    .expedition-primary-row { gap: 8px; }
+    .expedition-primary-row .expedition-primary { padding: 14px 16px; font-size: 16px; }
+}
+@media (max-width: 350px) {
+    .expedition-final-links .final-link { padding: 10px 2px; font-size: 11.5px; }
+}
+
 /* Les autres : de simples liens, séparés par une barre verticale. */
 .expedition-final-links {
     display: flex;
@@ -9991,6 +10028,24 @@ input:not([type="range"]), label, select, summary, textarea {
 }
 
 .final-link:hover { color: var(--text-dark); text-decoration: underline; }
+
+/* « Aujourd'hui » (Pur et impur) : la sous-rangée reprend la barre de fin de niveau — trois liens, séparés par des barres. */
+.food-today-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin: 0 0 4px;
+}
+
+.food-today-row.hidden { display: none; }
+
+.food-today-row .final-link[aria-pressed="true"] {
+    color: var(--text-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
 
 .final-link:not(.hidden) ~ .final-link:not(.hidden)::before {
     content: '';
@@ -17886,6 +17941,46 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .kt-check { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--text-dark); }
 .kt-check input { width: 22px; height: 22px; }
 
+/* Chemin du Temps : la leçon de fin de niveau (js/app/levelRecap.js). */
+.level-recap {
+    width: 100%;
+    max-width: 640px;
+    padding-bottom: 32px;
+    outline: none;
+}
+.level-recap-kicker {
+    margin: 0 0 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted, var(--text-dark));
+}
+.level-recap-section {
+    margin: 0 0 14px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid var(--border-soft);
+    background: var(--surface);
+    color: var(--text-dark);
+    box-shadow: var(--card-shadow);
+}
+.level-recap-thread { border-left: 5px solid var(--progress-green); }
+.level-recap-review { border-left: 5px solid var(--danger-red); }
+.level-recap-heading { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+.level-recap-text, .level-recap-hint, .level-recap-empty { margin: 0; font-size: 15px; line-height: 1.55; }
+.level-recap-hint { margin-bottom: 10px; font-size: 14px; }
+.level-recap-list { margin: 0; padding-left: 20px; list-style: disc; font-size: 15px; line-height: 1.5; }
+.level-recap-list li + li { margin-top: 4px; }
+.level-recap-timeline { list-style: none; margin: 0; padding: 0; }
+.level-recap-item { padding: 10px 0; border-top: 1px solid var(--border-soft); }
+.level-recap-item:first-child { border-top: 0; padding-top: 0; }
+.level-recap-item-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.level-recap-year { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 5.5em; }
+.level-recap-name { font-size: 15px; }
+.level-recap-line { margin: 4px 0 0; font-size: 14px; line-height: 1.45; }
+
 .sd-fr-seg { margin: -2px 0 12px; padding: 6px 10px; font-size: 0.82em; line-height: 1.5; color: var(--text-secondary, inherit); border-inline-start: 3px solid var(--border, rgba(128,128,128,.35)); direction: ltr; text-align: start; }
 .sd-fr-note, .sd-fr-missing { font-size: 0.8rem; opacity: 0.8; margin: 4px 0 10px; }
 
@@ -17902,5 +17997,78 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
     }
 }
 
+
 .sd-quick-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .sd-kotel-link { margin: 6px 0 0; padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--muted-text); background: var(--surface-soft, rgba(128,128,128,.12)); border-color: transparent; box-shadow: none; }
+/* === ATELIER D'UN THÈME PERSONNALISÉ (js/app/custom-workshop.js) === */
+.data-card-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.data-card-meta { font-size: 12px; font-weight: 500; opacity: 0.88; }
+.data-card-play {
+    flex-shrink: 0; background: rgba(255, 255, 255, 0.22); color: #fff; font-weight: 700; font-size: 13px;
+    border-radius: 999px; padding: 9px 14px; white-space: nowrap; cursor: pointer;
+}
+.data-card-play:hover { background: rgba(255, 255, 255, 0.34); }
+.data-card-play.is-disabled { opacity: 0.45; cursor: not-allowed; }
+
+.workshop-title { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.workshop-rename {
+    background: var(--card-bg); color: var(--text-dark); border: 1px solid var(--border-soft);
+    border-radius: 50%; width: 32px; height: 32px; font-size: 15px; cursor: pointer; flex-shrink: 0;
+}
+.workshop-tabs {
+    display: flex; gap: 4px; background: var(--card-bg); border: 1px solid var(--border-soft);
+    border-radius: 999px; padding: 3px; margin: 0 auto 14px; max-width: 520px; width: 100%;
+}
+.workshop-tab {
+    flex: 1; white-space: nowrap; border: none; background: none; color: var(--muted-text); font: inherit; font-weight: 600;
+    font-size: 14px; padding: 9px 0; border-radius: 999px; cursor: pointer;
+}
+.workshop-tab.active { background: var(--primary-blue); color: #fff; }
+#screen-custom-theme { padding-bottom: 110px; }
+#screen-custom-theme > div[role="tabpanel"] { max-width: 640px; margin: 0 auto; width: 100%; }
+.workshop-add { width: 100%; margin-bottom: 10px; background: var(--progress-green); }
+.workshop-hint, .workshop-empty { font-size: 13px; color: var(--muted-text); line-height: 1.45; margin: 0 0 12px; }
+.workshop-empty { text-align: center; padding: 24px 10px; font-style: italic; }
+.workshop-list { display: flex; flex-direction: column; }
+.workshop-event {
+    display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; background: none; border: none;
+    border-bottom: 1px solid var(--border-soft); padding: 11px 4px; color: var(--text-dark); font: inherit; cursor: pointer;
+}
+.workshop-event:hover { background: var(--surface-2); }
+.workshop-event-year { width: 74px; flex-shrink: 0; font-family: var(--font-year); font-weight: 700; font-size: 14px; }
+.workshop-event-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.workshop-event-title { font-size: 14.5px; font-weight: 600; line-height: 1.25; }
+.workshop-event-body small { color: var(--muted-text); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.axis-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.axis-chip {
+    --chip-color: var(--muted-text);
+    font: inherit; font-size: 12.5px; font-weight: 700; color: var(--chip-color); background: none;
+    border: 1.5px solid var(--chip-color); border-radius: 999px; padding: 5px 11px; cursor: pointer; white-space: nowrap;
+}
+.axis-chip.active { background: var(--chip-color); color: #fff; }
+.axis-chip.static { cursor: inherit; font-size: 11px; padding: 3px 8px; flex-shrink: 0; max-width: 40%; overflow: hidden; text-overflow: ellipsis; }
+.workshop-axis {
+    display: flex; align-items: center; gap: 12px; background: var(--card-bg); border: 1px solid var(--border-soft);
+    border-radius: 14px; padding: 12px 14px; margin-bottom: 8px;
+}
+.workshop-axis.none { background: none; border-style: dashed; }
+.workshop-axis-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; background: var(--muted-text); }
+.workshop-axis-name { flex: 1; font-weight: 600; font-size: 14.5px; color: var(--text-dark); display: flex; flex-direction: column; }
+.workshop-axis-name small { font-weight: 500; font-size: 12px; color: var(--muted-text); }
+.workshop-icon-btn { background: none; border: none; font-size: 17px; padding: 6px 8px; cursor: pointer; color: var(--text-dark); border-radius: 8px; }
+.workshop-icon-btn:hover { background: var(--surface-2); }
+.workshop-axis-add { display: flex; gap: 8px; margin-top: 10px; }
+.workshop-axis-add .form-input { flex: 1; }
+.workshop-delete-theme {
+    display: block; margin: 28px auto 0; background: none; border: none; color: var(--danger-red-text);
+    font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline;
+}
+.custom-event-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.custom-event-actions .btn { flex: 1 1 auto; }
+.custom-event-actions #custom-event-delete-btn { flex: 0 0 auto; }
+
+/* Profil : changer de pseudo. */
+.player-profile-pseudo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.player-profile-pseudo-form { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 8px; align-items: center; }
+.player-profile-pseudo-form[hidden] { display: none; }
+.player-profile-pseudo-form input { flex: 1 1 140px; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-soft); background: var(--surface); color: var(--text-dark); font: inherit; }

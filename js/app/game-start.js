@@ -39,6 +39,7 @@ function startMultiplayerGame() {
 function resumeMultiplayerTurn() {
     document.getElementById('screen-multi-turn').classList.add('hidden');
     document.getElementById('screen-game').classList.remove('hidden');
+    if (typeof syncOrientationLock === 'function') syncOrientationLock('screen-game');
     pickNextEvent();
     updateHUD();
 }

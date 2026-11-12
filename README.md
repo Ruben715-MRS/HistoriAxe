@@ -199,11 +199,11 @@ qu'en partagé — les deux défis ne tournent jamais en même temps, mais des
   de la carte des mondes ; **deux** sur l'écran des modes (« Jouer », puis les
   groupes de modes) ; **une** à la fin de la première partie. Chaque pas a un
   identifiant dans `STEPS` ; le tutoriel est terminé quand tous sont vus. Textes
-  dans `ui/*.json` (`onboarding.*`, six langues), repli français dans le code.
+  dans `ui/*.json` (`onboarding.*`, français et anglais ; es, de, it, ja archivées dans la branche `archive/langues-es-de-it-ja`), repli français dans le code.
   Purement local, aucun réglage requis. Rejouable depuis Réglages → « Revoir le
   tutoriel ». `e2e/tutoriel.spec.js` le déroule. **Pour ajouter une fonction au
   tour** : une entrée dans `MENU_TOUR` (cible CSS) et `STEPS`, un texte de repli
-  dans `FALLBACK`, et `onboarding.<id>_title` / `_text` dans les six langues.
+  dans `FALLBACK`, et `onboarding.<id>_title` / `_text` en français et en anglais.
 - **Notifications locales** (`js/notifications.js`, plugin
   `@capacitor/local-notifications`) : rappel de série en péril, Quiz historique du jour
   disponible, récap hebdo prêt, nudge de duel, et « Ce jour-là dans l'histoire »
@@ -459,6 +459,25 @@ libre, il ne le remplace pas (carte « Chemin du Temps » en tête de l'écran d
 - **Les bornes des niveaux sont figées** dans `js/pathWorlds.js` (généré par `scripts/path_plan.js --write`) :
   l'identifiant d'un niveau (`grece-3`) et les étoiles gagnées dessus en dépendent, un ajout de contenu ne
   doit donc pas les déplacer.
+
+### La leçon de fin de niveau
+
+Quand un niveau est **gagné**, l'écran de fin propose (sans l'imposer) un bouton « 📖 Revoir ce qu'on a vu » ; la
+même leçon se relit depuis la fiche du niveau sur la carte, dès qu'il a une étoile. Un niveau perdu n'en propose pas.
+L'écran (`#screen-level-recap`, `js/app/levelRecap.js`) a deux couches :
+
+- **automatique, pour les 203 niveaux** (`js/pathRecapCore.js`, pur, testé) : les repères du niveau dans l'ordre du
+  temps avec une phrase de leur fiche (`firstSentence`), les incontournables marqués ⭐, et un bloc **« À revoir »**
+  en tête avec les repères sur lesquels le joueur s'est trompé (`expedition.missed`, alimenté à la fin de chaque
+  épreuve depuis l'historique de session) ;
+- **rédigée** (`js/pathRecaps.js`, qui réunit `pathRecapsAntiquite.js`, `pathRecapsMoyenAge.js`,
+  `pathRecapsModernes.js`, `pathRecapsIles.js`) : une entrée par niveau, `{ text, keys }` — le fil conducteur
+  (3 à 5 phrases) et 2 à 3 idées à retenir. Le texte raconte la **période** du niveau et ne promet aucun repère
+  précis (les repères dépendent du pack) ; au boss, il fait le bilan du monde. Un niveau sans entrée n'a que la
+  couche automatique ; un test (`tests/path-recap.test.js`) vérifie que **tous** les niveaux en ont une. Monde 0
+  compris : ses niveaux 3, 4 et 6 n'ont pas de repères, leur leçon n'est que du texte.
+
+Contenu en français seulement (comme les leçons du Monde 0). **Tout ce contenu est à relire par un enseignant.**
 
 ### Les dates sont des années : « tiers » pour les périodes denses
 
@@ -884,6 +903,7 @@ La boucle qui donne envie de « jouer encore un niveau » (modèle : Royal Match
 | `js/pathWorlds.js` | **généré** (`node scripts/path_plan.js --write`) et figé : groupes de thèmes, mondes, tranches de temps |
 | `js/pathCore.js` | moteur **pur**, testé hors navigateur (`tests/path.test.js`) : construction des mondes, composition d'un niveau, doublons, étoiles, déblocage des niveaux, des mondes et des îles, XP |
 | `js/pathLessons.js`, `js/app/lesson.js` | les questions des leçons (pur, testé) et l'écran qui les pose |
+| `js/pathRecapCore.js`, `js/pathRecaps*.js`, `js/app/levelRecap.js` | la leçon de fin de niveau : logique pure, textes rédigés (un par niveau) et écran |
 | `scripts/path_plan.js` | la liste des mondes, mesurée sur `data/fr.json` → `docs/chemin-du-temps-mondes.md` ; `--write` fige les tranches dans `js/pathWorlds.js` ; `--titles` aide à écrire les titres |
 | `js/app/path.js` | l'écran `#screen-path` (carte SVG + pastilles, fiche d'un niveau), le lancement d'un niveau, la récompense (`pathOnLevelFinish`) |
 | `js/app/expedition.js` | réutilisé tel quel ; `startExpedition(plan)` lance un niveau (vivier imposé via `revisionMode`, comme la révision) |

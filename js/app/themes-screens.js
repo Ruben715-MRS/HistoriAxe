@@ -248,9 +248,12 @@ function initThemes() {
     }
 
     themeList.forEach((theme, index) => {
-        const card = createThemeCard(theme, () => {
-            openThemeAt(selectedCategoryIndex, selectedSubcategoryIndex, index);
-        });
+        // « Mes thèmes personnalisés » : la carte ouvre l'atelier du thème, son bouton « Jouer » lance la partie.
+        const opts = category.isCustomCategory ? { onPlay: () => openThemeAt(selectedCategoryIndex, selectedSubcategoryIndex, index) } : {};
+        const open = category.isCustomCategory
+            ? () => openCustomWorkshopAt(index)
+            : () => openThemeAt(selectedCategoryIndex, selectedSubcategoryIndex, index);
+        const card = createThemeCard(theme, open, opts);
         container.appendChild(card);
     });
     applyStagger(container);

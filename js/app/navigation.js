@@ -132,6 +132,7 @@ function showScreen(screenId, direction) {
     document.querySelectorAll('.onboarding-overlay').forEach(el => el.remove());
     const targetScreen = document.getElementById(screenId);
     targetScreen.classList.remove('hidden');
+    if (typeof syncOrientationLock === 'function') syncOrientationLock(screenId);
 
     // Glissement vers la droite quand on ouvre (catégorie → sous-catégories/thèmes),
     // vers la gauche quand on revient en arrière. On retire d'abord les classes pour
@@ -158,6 +159,7 @@ function showScreen(screenId, direction) {
     if (screenId === 'screen-subcategories') initSubcategories();
     if (screenId === 'screen-themes') initThemes();
     if (screenId === 'screen-axes') initAxes();
+    if (screenId === 'screen-custom-theme') renderCustomWorkshop();
     if (screenId === 'screen-revision-hub') initRevisionHub();
     if (screenId === 'screen-gallery') initGallery();
     if (screenId === 'screen-atlas') initAtlas();
@@ -190,7 +192,7 @@ function showScreen(screenId, direction) {
             subtitle = t('modes.essential_summary_subtitle', { count: theme.essentiel.length });
         } else if (axisFilterActive) {
             const theme = getCurrentTheme();
-            const count = theme.events.filter(e => selectedAxes.has(e.axe)).length;
+            const count = theme.events.filter(e => selectedAxes.has(e.axe || NO_AXIS)).length;
             titleEl.innerText = theme.nom;
             subtitle = t('modes.axis_summary_subtitle', { axesCount: selectedAxes.size, eventsCount: count });
         } else {
@@ -200,6 +202,12 @@ function showScreen(screenId, direction) {
             subtitleEl.innerText = subtitle;
             subtitleEl.classList.toggle('hidden', !subtitle);
         }
+        // Thème personnalisé : l'atelier remplace la tuile « Ajouter un événement ».
+        const inCustomTheme = !revisionMode && !!(getCurrentTheme() && getCurrentTheme().isCustom);
+        const addTile = document.getElementById('mode-card-add-event');
+        const editTile = document.getElementById('mode-card-edit-theme');
+        if (addTile) addTile.classList.toggle('hidden', inCustomTheme);
+        if (editTile) editTile.classList.toggle('hidden', !inCustomTheme);
         renderRoundLengthPicker();
         updateModeLocks();
         updateWhoisCard();

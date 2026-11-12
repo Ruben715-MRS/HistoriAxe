@@ -11,7 +11,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 const VALUES = ['none', 'sand', 'sky', 'sage', 'slate'];
-const LANGS = ['fr', 'en', 'es', 'de', 'it', 'ja'];
+const LANGS = ['fr', 'en'];
 
 test("le réglage par défaut est « none »", () => {
     assert.match(read('js/storage.js'), /wallpaper: 'none'/);
