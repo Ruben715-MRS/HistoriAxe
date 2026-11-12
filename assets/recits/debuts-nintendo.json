@@ -335,7 +335,7 @@
         },
         {
           "type": "p",
-          "texte": "En 1986, Nintendo ajoute à la Famicom un lecteur de disquettes, qui permet d’enregistrer sa progression dans les jeux et de faire réécrire de nouveaux jeux sur les disquettes, pour un prix modique, dans des bornes installées chez les marchands de jouets. Au Japon, la Famicom est devenue un phénomène de société. En 1988, la sortie du troisième épisode de la série de jeux de rôle *Dragon Quest* provoque des files d’attente de plusieurs centaines de mètres devant les magasins ; la presse rapporte que des écoliers ont séché les cours pour se le procurer."
+          "texte": "En 1986, Nintendo ajoute à la Famicom un lecteur de disquettes, qui permet d’enregistrer sa progression dans les jeux et de faire réécrire de nouveaux jeux sur les disquettes, pour un prix modique, dans des bornes installées chez les marchands de jouets. Au Japon, la Famicom est devenue un phénomène de société. En 1988, la sortie du troisième épisode de la série de jeux de rôle *Dragon Quest* provoque des files d’attente de plusieurs centaines de mètres devant les magasins ; la presse rapporte que des écoliers ont séché les cours pour se le procurer. Pour éviter que cela se reproduise, l’éditeur décide de sortir les épisodes suivants le week-end. On a dit ensuite qu’une loi l’y obligeait : c’est une légende, il s’agissait d’un choix de l’entreprise."
         }
       ]
     },
@@ -617,7 +617,7 @@
     },
     "miyamoto": {
       "titre": "Shigeru Miyamoto",
-      "texte": "Né en 1952 près de Kyoto, diplômé d’une école de design industriel, il entre chez Nintendo en 1977 comme graphiste. Créateur de Donkey Kong, de Mario, de The Legend of Zelda et de nombreuses autres séries, il est considéré comme l’un des plus grands concepteurs de jeux vidéo de l’histoire. Il a reçu de nombreuses distinctions, dont, en France, le titre de chevalier de l’ordre des Arts et des Lettres."
+      "texte": "Né en 1952 près de Kyoto, diplômé d’une école de design industriel, il entre chez Nintendo en 1977 comme graphiste. Créateur de Donkey Kong, de Mario, de The Legend of Zelda et de nombreuses autres séries, il est considéré comme l’un des plus grands concepteurs de jeux vidéo de l’histoire. Il a reçu de nombreuses distinctions, dont, en France, le titre de chevalier de l’ordre des Arts et des Lettres, en 2006."
     },
     "sceau": {
       "titre": "Le sceau de qualité Nintendo",
