@@ -7,7 +7,10 @@
 // js/foodLawsCore.js (testés), les textes de l'écran sous `tools.food_*` de ui/fr.json. Outil d'étude, pas une décision de halakha. Tout passe par
 // textContent, jamais par du HTML.
 
-const FOOD_TABS = ['signes', 'animaux', 'oiseaux', 'sauterelles', 'melanges', 'poissons', 'terrestres', 'oiseaux_casher'];
+// Onglets de la rangée principale, puis les trois de « Aujourd'hui » (une sous-rangée, séparée par des barres, comme la fin d'un niveau).
+const FOOD_TOP_TABS = ['signes', 'animaux', 'oiseaux', 'sauterelles', 'melanges'];
+const FOOD_TODAY_TABS = ['terrestres', 'poissons', 'oiseaux_casher'];
+const FOOD_TABS = FOOD_TOP_TABS.concat(FOOD_TODAY_TABS);
 let foodTab = 'signes';
 const foodState = {
     animals: { cat: 'all', status: 'all', signs: 'all', query: '' },
@@ -88,9 +91,10 @@ function foodResetButton(id, onReset) {
 }
 
 function foodRender() {
+    const inToday = FOOD_TODAY_TABS.indexOf(foodTab) >= 0;
     const tabs = toolEl('tool-food-tabs');
     toolClear(tabs);
-    FOOD_TABS.forEach(id => {
+    FOOD_TOP_TABS.forEach(id => {
         const btn = foodNode('button', 'tool-history-chip', t('tools.food_tab_' + id));
         btn.type = 'button';
         btn.id = 'tool-food-tab-' + id;
@@ -98,6 +102,27 @@ function foodRender() {
         btn.onclick = () => foodPick(id);
         tabs.appendChild(btn);
     });
+    // « Aujourd'hui » ouvre la sous-rangée (premier choix par défaut) ; elle reste ouverte tant qu'un de ses trois onglets est choisi.
+    const todayBtn = foodNode('button', 'tool-history-chip', t('tools.food_tab_today'));
+    todayBtn.type = 'button';
+    todayBtn.id = 'tool-food-tab-today';
+    todayBtn.setAttribute('aria-pressed', inToday ? 'true' : 'false');
+    todayBtn.onclick = () => { if (!inToday) foodPick(FOOD_TODAY_TABS[0]); };
+    tabs.appendChild(todayBtn);
+
+    const todayRow = toolEl('tool-food-today');
+    toolClear(todayRow);
+    todayRow.classList.toggle('hidden', !inToday);
+    if (inToday) {
+        FOOD_TODAY_TABS.forEach(id => {
+            const link = foodNode('button', 'final-link', t('tools.food_tab_' + id));
+            link.type = 'button';
+            link.id = 'tool-food-tab-' + id;
+            link.setAttribute('aria-pressed', id === foodTab ? 'true' : 'false');
+            link.onclick = () => foodPick(id);
+            todayRow.appendChild(link);
+        });
+    }
     const body = toolEl('tool-food-body');
     toolClear(body);
     body.appendChild(foodNode('p', 'tool-small', t('tools.food_lead_' + foodTab)));
