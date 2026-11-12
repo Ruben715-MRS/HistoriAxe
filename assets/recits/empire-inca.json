@@ -37,7 +37,7 @@
         },
         {
           "type": "p",
-          "texte": "Ils ont peur. Depuis la veille, ils voient s’étendre dans la vallée les tentes d’une armée de plusieurs dizaines de milliers d’hommes. « Beaucoup d’Espagnols se sont oubliés de peur, sans même s’en rendre compte », écrira plus tard l’un d’eux. Ils sont à des centaines de kilomètres de la mer, au cœur d’un pays dont ils ne parlent pas la langue. Si leur plan échoue, aucun ne reviendra."
+          "texte": "Ils ont peur. Depuis la veille, ils voient s’étendre dans la vallée les tentes d’une armée de plusieurs dizaines de milliers d’hommes. « Beaucoup d’Espagnols se sont oubliés de peur, sans même s’en rendre compte », écrira plus tard l’un d’eux, Pedro Pizarro, un cousin du conquistador. Ils sont à des centaines de kilomètres de la mer, au cœur d’un pays dont ils ne parlent pas la langue. Si leur plan échoue, aucun ne reviendra."
         },
         {
           "type": "p",
@@ -100,7 +100,7 @@
         },
         {
           "type": "p",
-          "texte": "Pour stocker ces richesses, des milliers d’entrepôts s’alignent sur les flancs des montagnes, remplis de maïs, de pommes de terre séchées, de laine, d’armes et de vêtements. Pour les relier, les Incas ont construit le [[Qhapaq Ñan|fiche:qhapaq-nan]], un réseau de routes de plus de 30 000 kilomètres, avec ses escaliers taillés dans la roche et ses ponts suspendus en fibres tressées au-dessus des gorges. Des coureurs, les *chasquis*, s’y relaient tous les deux ou trois kilomètres : un message peut parcourir plus de 200 kilomètres en une journée."
+          "texte": "Pour stocker ces richesses, des milliers d’entrepôts s’alignent sur les flancs des montagnes, remplis de maïs, de pommes de terre séchées, de laine, d’armes et de vêtements. Pour les relier, les Incas ont construit le [[Qhapaq Ñan|fiche:qhapaq-nan]], un réseau de routes de 30 000 à 40 000 kilomètres, avec ses escaliers taillés dans la roche et ses ponts suspendus en fibres tressées au-dessus des gorges. Des coureurs, les *chasquis*, s’y relaient de poste en poste, à quelques kilomètres d’intervalle : un message peut parcourir plus de 200 kilomètres en une journée."
         },
         {
           "type": "p",
@@ -208,7 +208,7 @@
         },
         {
           "type": "p",
-          "texte": "À la cour, Pizarro croise peut-être un homme qui sait mieux que personne comment on abat un empire : Hernán Cortés, le conquérant du Mexique, alors lui aussi en Espagne. Les deux hommes seraient même de lointains cousins. Rien ne prouve qu’ils aient longuement parlé ensemble, mais Pizarro connaît par cœur la méthode de Cortés. Il va l’appliquer à la lettre."
+          "texte": "À la cour, Pizarro croise peut-être un homme qui sait mieux que personne comment on abat un empire : Hernán Cortés, le conquérant du Mexique, alors lui aussi en Espagne. Les deux hommes sont d’ailleurs de lointains cousins, par la mère de Cortés, Catalina Pizarro. Rien ne prouve qu’ils aient longuement parlé ensemble, mais Pizarro connaît par cœur la méthode de Cortés. Il va l’appliquer à la lettre."
         },
         {
           "type": "h",
@@ -257,7 +257,7 @@
         },
         {
           "type": "p",
-          "texte": "Pizarro envoie deux de ses capitaines au camp inca : son frère Hernando et un cavalier hardi, Hernando de Soto. Ils trouvent Atahualpa assis sur un petit siège, les yeux baissés. Pour l’impressionner, Soto lance son cheval au galop et s’arrête si près de l’Inca que l’écume de l’animal éclabousse son vêtement. Atahualpa ne cille pas. Plus tard, il fera exécuter ceux de ses hommes qui ont reculé de peur. Puis il annonce qu’il viendra rendre visite aux étrangers le lendemain, sur la place de Cajamarca."
+          "texte": "Pizarro envoie deux de ses capitaines au camp inca : son frère Hernando et un cavalier hardi, Hernando de Soto. Ils trouvent Atahualpa assis sur un petit siège, les yeux baissés. Pour l’impressionner, Soto lance son cheval au galop et l’arrête si près de l’Inca que, selon certains témoins, le souffle de l’animal fait bouger la frange royale qui pend sur son front. Atahualpa ne cille pas. Puis il annonce qu’il viendra rendre visite aux étrangers le lendemain, sur la place de Cajamarca. Une fois les cavaliers repartis, il aurait fait exécuter ceux de ses hommes qui avaient reculé de peur."
         },
         {
           "type": "h",
@@ -381,7 +381,7 @@
         },
         {
           "type": "p",
-          "texte": "Il est condamné à être brûlé vif. Pour les Incas, c’est la pire des morts : un corps détruit ne peut pas être conservé, et l’âme ne peut pas rejoindre ses ancêtres. Au dernier moment, le frère Valverde propose un marché : s’il accepte le baptême, il sera seulement étranglé. Atahualpa accepte et reçoit le nom de Francisco. Le 26 juillet 1533, au soir, sur la place de Cajamarca, il est [[exécuté au garrot|evt:inca33]]. Il a environ trente ans."
+          "texte": "Il est condamné à être brûlé vif. Pour les Incas, c’est la pire des morts : un corps détruit ne peut pas être conservé, et l’âme ne peut pas rejoindre ses ancêtres. Au dernier moment, le frère Valverde propose un marché : s’il accepte le baptême, il sera seulement étranglé. Atahualpa accepte et reçoit le nom de Francisco. Le 26 juillet 1533, au soir, sur la place de Cajamarca, il est [[exécuté au garrot|evt:inca33]]. On a longtemps daté sa mort du 29 août ; les historiens retiennent aujourd’hui la date de juillet. Il a environ trente ans."
         },
         {
           "type": "p",
@@ -394,7 +394,7 @@
         },
         {
           "type": "citation",
-          "texte": "Nous sommes venus ici pour servir Dieu et le roi, et aussi pour nous enrichir.",
+          "texte": "Nous sommes venus pour servir Dieu et Sa Majesté, pour donner la lumière à ceux qui étaient dans les ténèbres, et aussi pour acquérir des richesses, que nous désirons tous.",
           "source": "Bernal Díaz del Castillo, compagnon de Cortés, à propos de la conquête du Mexique. La phrase est souvent citée pour résumer l’état d’esprit de tous les conquistadors."
         }
       ]
@@ -436,7 +436,7 @@
         },
         {
           "type": "p",
-          "texte": "En mai 1536, une immense armée, peut-être cent mille hommes, encercle Cuzco, où sont enfermés moins de deux cents Espagnols et quelques centaines d’alliés indiens. Les assaillants lancent des pierres brûlantes sur les toits de chaume : la ville presque entière s’embrase. Les Espagnols, réfugiés dans deux bâtiments, tiennent bon. Dans une contre-attaque désespérée, ils reprennent la grande forteresse de Sacsayhuamán, qui domine la ville. Juan Pizarro y est tué d’une pierre de fronde à la tête. Le [[siège de Cuzco|evt:inca35]] dure près de dix mois."
+          "texte": "En mai 1536, une immense armée, peut-être cent mille hommes, encercle Cuzco, où sont enfermés moins de deux cents Espagnols et un millier ou davantage d’alliés indiens. Les assaillants lancent des pierres brûlantes sur les toits de chaume : la ville presque entière s’embrase. Les Espagnols, réfugiés dans deux bâtiments, tiennent bon. Dans une contre-attaque désespérée, ils reprennent la grande forteresse de Sacsayhuamán, qui domine la ville. Juan Pizarro y est tué d’une pierre de fronde à la tête. Le [[siège de Cuzco|evt:inca35]] dure près de dix mois."
         },
         {
           "type": "p",
@@ -571,7 +571,7 @@
     },
     "qhapaq-nan": {
       "titre": "Le Qhapaq Ñan",
-      "texte": "Le « grand chemin » des Incas, un réseau de routes d’environ 30 000 kilomètres qui reliait tout l’empire, de la côte aux sommets de plus de 5 000 mètres. Pavées, en escaliers ou creusées dans la roche, ces routes étaient jalonnées de relais et d’entrepôts. Les ponts suspendus, faits de cordes d’herbe tressée, étaient refaits chaque année par les villages voisins. Le réseau est inscrit au patrimoine mondial de l’Unesco depuis 2014."
+      "texte": "Le « grand chemin » des Incas, un réseau de routes de 30 000 à 40 000 kilomètres qui reliait tout l’empire, de la côte aux sommets de plus de 5 000 mètres. Pavées, en escaliers ou creusées dans la roche, ces routes étaient jalonnées de relais et d’entrepôts. Les ponts suspendus, faits de cordes d’herbe tressée, étaient refaits chaque année par les villages voisins. Le réseau est inscrit au patrimoine mondial de l’Unesco depuis 2014."
     },
     "quipu": {
       "titre": "Les quipus",
