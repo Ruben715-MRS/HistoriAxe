@@ -314,7 +314,7 @@
     }
 
     // --- Tahanoun ------------------------------------------------------------------------------------------------------------------------
-    // Vrai si l'on ne dit pas Tahanoun ce jour-là (Chacharit et Minha). `israel` : jours de fête d'Israël (un jour de moins en Tishri).
+    // Vrai si l'on ne dit pas Tahanoun ce jour-là (Chaharit et Minha). `israel` : jours de fête d'Israël (un jour de moins en Tishri).
     // La liste est celle des jours où tous s'accordent ; les coutumes qui diffèrent (par exemple la fin de la période de Roch Hachana à Souccot
     // chez les ashkénazes) ne sont pas prises en compte. Contenu à relire par une personne compétente.
     function noTachanun(fixed, israel) {

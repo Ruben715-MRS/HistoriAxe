@@ -229,7 +229,7 @@ test('profil « Religieux » : le bandeau « Aujourd\'hui » ouvre le Siddour et
     await page.evaluate(() => localStorage.setItem('zmanimPlace', JSON.stringify({ name: 'Jérusalem', lat: 31.7683, lon: 35.2137, elevation: 754, tz: 'Asia/Jerusalem' })));
     await page.evaluate(() => toolBack('zmanim'));
     await expect(page.locator('#screen-categories')).toBeVisible();
-    await expect(page.locator('#home-today-siddur-live')).toHaveText(/À cette heure : (Chacharit|Minha|Arvit)/);
+    await expect(page.locator('#home-today-siddur-live')).toHaveText(/À cette heure : (Chaharit|Minha|Arvit)/);
     await expect(page.locator('#home-today-zmanim-live')).toHaveText(/\d{1,2}[:h]\d{2}|Jérusalem/);
 });
 

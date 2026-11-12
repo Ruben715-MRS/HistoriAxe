@@ -7,9 +7,9 @@
 // le titre et la licence de chaque section ; sinon la génération s'arrête (la version principale de Sefaria pour ce livre est une autre
 // édition, sous une autre licence). Les fichiers produits sont COMMITÉS : l'application les lit sans réseau vers Sefaria.
 //
-// Périmètre : tout le siddour des jours de semaine (réveil, Chacharit, Minha, Arvit, Omer, Birkat haLévana, Chéma du coucher, Birkat
+// Périmètre : tout le siddour des jours de semaine (réveil, Chaharit, Minha, Arvit, Omer, Birkat haLévana, Chéma du coucher, Birkat
 // haMazon et bénédictions, Roch 'Hodesh, Hanouka, Pourim, Nissan, jeûnes et deuil, prières diverses), SANS les sections de Chabbat
-// (Kabbalat Chabbat, Arvit, Chacharit, Moussaf, Minha, repas, Havdala, mishnayot de Chabbat) et SANS celles des fêtes (les trois fêtes
+// (Kabbalat Chabbat, Arvit, Chaharit, Moussaf, Minha, repas, Havdala, mishnayot de Chabbat) et SANS celles des fêtes (les trois fêtes
 // de pèlerinage, Chabbat Zakhor). Les consignes du texte qui évoquent Chabbat ou les fêtes (« בשבת », « בפסח ») restent, telles quelles,
 // dans les sections de semaine : on ne retouche pas le texte.
 //
@@ -41,7 +41,7 @@ const GROUPS = [
         ['tikoun-rahel', 'The Midnight Rite, Tikkun Rachel', 'Tikoun Ra\'hel'],
         ['tikoun-lea', 'The Midnight Rite, Tikkun Leah', 'Tikoun Léa']
     ] },
-    { id: 'chacharit', fr: 'Chacharit (jours de semaine)', sections: [
+    { id: 'chacharit', fr: 'Chaharit (jours de semaine)', sections: [
         ['chacharit-petihat-eliyahou', 'Weekday Shacharit, Petichat Eliyahu', 'Pethi\'hat Eliyahou'],
         ['chacharit-talit', 'Weekday Shacharit, Order of Talit', 'Mise du talit'],
         ['chacharit-tefilin', 'Weekday Shacharit, Order of Tefillin', 'Mise des téfilin'],
@@ -98,7 +98,7 @@ const GROUPS = [
     ] },
     { id: 'temps', fr: 'Hanouka, Pourim, Nissan', sections: [
         ['hanouka-allumage', 'Hanukkah, Menorah Lighting', 'Hanouka : l\'allumage'],
-        ['hanouka-chacharit', 'Hanukkah, Shacharit', 'Hanouka : Chacharit'],
+        ['hanouka-chacharit', 'Hanukkah, Shacharit', 'Hanouka : Chaharit'],
         ['pourim-meguila', 'Purim, Megillah Reading', 'Pourim : lecture de la Méguila'],
         ['pourim-jour', 'Purim, Purim Day', 'Pourim : le jour'],
         ['nissan-ilanot', 'Nissan, Blessing of the Trees', 'Nissan : Birkat haIlanot (les arbres en fleurs)'],

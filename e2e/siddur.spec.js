@@ -44,7 +44,7 @@ test('l\'accueil : le jour hébraïque, les consignes du jour, les trois prière
     await expect(page.locator('.sd-note')).toContainText(['Machiv haRouah', 'Barekh alénou : véten bérakha', 'Roch \'Hodesh', 'Sans Tahanoun']);
     await expect(page.locator('.sd-quick-btn')).toHaveCount(3);
     await expect(page.locator('.sd-group-card')).toHaveCount(11);
-    // à 11 h (heure de Paris), c'est l'heure de Chacharit
+    // à 11 h (heure de Paris), c'est l'heure de Chaharit
     await expect(page.locator('#sd-quick-chacharit')).toHaveClass(/is-now/);
 });
 
@@ -59,7 +59,7 @@ test('la prière de l\'heure change avec la journée, et le jour hébraïque ave
     await expect(page.locator('.sd-note')).toContainText(['Avec Tahanoun']);
 });
 
-test('Amida de Chacharit à Roch \'Hodesh : Yaalé véyavo et « Barékhénou » en valeur ; Anénou, Al hanissim, Avinou Malkénou repliés ; hiver en valeur, été estompé', async ({ page }) => {
+test('Amida de Chaharit à Roch \'Hodesh : Yaalé véyavo et « Barékhénou » en valeur ; Anénou, Al hanissim, Avinou Malkénou repliés ; hiver en valeur, été estompé', async ({ page }) => {
     await ouvrir(page, '2026-11-11T10:00:00Z');
     await lire(page, { groupe: 'chacharit', id: 'chacharit-amida' });
     await expect(page.locator('.sd-group.is-on')).toHaveCount(2);

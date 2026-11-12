@@ -80,7 +80,7 @@ test('un segment : « été / hiver » en ligne, et un mot remplacé en dix jour
     assert.deepEqual(fest.map((v) => v.role + ':' + v.atoms), ['marker:pesach', 'body:pesach', 'self:yomTov']);
 });
 
-test('blocs : l\'Amida de Chacharit a ses six ajouts, aux bons segments', () => {
+test('blocs : l\'Amida de Chaharit a ses six ajouts, aux bons segments', () => {
     const seg = readSection('chacharit-amida').segments;
     const g = S.groups(seg);
     assert.deepEqual(g.map((x) => [x.header, x.from, x.to, x.atoms.join('+')]), [
