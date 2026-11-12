@@ -279,5 +279,33 @@
         { group: 'autre', fr: 'Pronghorn (antilope d’Amérique)', lat: 'Antilocapra americana', note: 'Rumine et a des sabots fendus.' }
     ];
 
-    return { SIGN_CARDS: SIGN_CARDS, CATEGORIES: CATEGORIES, STATUS: STATUS, SIGNS: SIGNS, ANIMALS: ANIMALS, BIRDS: BIRDS, BIRD_SIGNS: BIRD_SIGNS, LOCUSTS: LOCUSTS, LOCUST_SIGNS: LOCUST_SIGNS, MIXTURES_CATS: MIXTURES_CATS, MIXTURES: MIXTURES, CONSISTOIRE_POISSONS: CONSISTOIRE_POISSONS, LAND_GROUPS: LAND_GROUPS, LAND_CONTEMPORARY: LAND_CONTEMPORARY };
+    // Oiseaux contemporains réputés casher : compilation de plusieurs sources (Torah, Talmud Houlin, Choulhan Aroukh Yoré Déa 82, Peninei Halakha,
+    // Chabad, OU, Star-K), non officielle et non exhaustive. La Torah ne donne pas de signe positif : on ne mange que les oiseaux dont une tradition
+    // (mesorah) continue existe. L'oiseau doit aussi être abattu selon la shehita. `status` : 'courant' | 'communautes' | 'refuse'. Relevé tel quel.
+    var BIRDS_CASHER_STATUS = { courant: 'Accepté couramment', communautes: 'Selon certaines communautés', refuse: 'Non accepté ou sans tradition claire' };
+    var BIRDS_CASHER = [
+        { status: 'courant', fr: 'Poulet / coq', lat: 'Gallus gallus domesticus', note: 'Le plus répandu.' },
+        { status: 'courant', fr: 'Dinde / dindon', lat: 'Meleagris gallopavo', note: 'Originaire d’Amérique, mais acceptée par la grande majorité des communautés. Quelques communautés très strictes s’en abstiennent.' },
+        { status: 'courant', fr: 'Canard domestique', lat: 'Anas platyrhynchos domesticus', note: 'Et races dérivées, notamment le canard de Pékin.' },
+        { status: 'courant', fr: 'Oie domestique', lat: 'Anser anser domesticus', note: 'Et races dérivées.' },
+        { status: 'courant', fr: 'Pigeon / colombe domestique', lat: 'Columba livia domestica' },
+        { status: 'courant', fr: 'Tourterelle', lat: 'Streptopelia turtur', note: 'Et espèces proches traditionnellement consommées.' },
+        { status: 'communautes', fr: 'Certaines espèces de pigeons sauvages', note: 'Selon une tradition.' },
+        { status: 'communautes', fr: 'Caille', lat: 'Coturnix coturnix', note: 'Mentionnée dans la Torah (slav) comme ayant nourri le peuple dans le désert.' },
+        { status: 'communautes', fr: 'Moineau', lat: 'Passer domesticus', note: 'Et certaines espèces proches : tradition dans certaines communautés.' },
+        { status: 'communautes', fr: 'Certaines oies et canards sauvages', lat: 'ex. oie cendrée, canard colvert', note: 'Selon les communautés.' },
+        { status: 'communautes', fr: 'Cygne muet', lat: 'Cygnus olor', note: 'Mentionné dans Peninei Halakha.' },
+        { status: 'communautes', fr: 'Faisan', lat: 'Phasianus colchicus', note: 'Notamment chez les communautés yéménites ou orientales.' },
+        { status: 'communautes', fr: 'Perdrix (grise ou rouge)', note: 'Tradition dans certaines communautés.' },
+        { status: 'communautes', fr: 'Pintade', lat: 'Numida meleagris', note: 'Acceptée dans certaines communautés.' },
+        { status: 'refuse', fr: 'Canard de Barbarie (muscovy)', lat: 'Cairina moschata', note: 'Sujet à débat ; non accepté par toutes les autorités.' },
+        { status: 'refuse', fr: 'Autruche', lat: 'Struthio camelus', note: 'Explicitement interdite dans la Torah.' },
+        { status: 'refuse', fr: 'Rapaces (aigles, faucons, buses, vautours, hiboux, etc.)', note: 'Interdits.' },
+        { status: 'refuse', fr: 'Corvidés (corbeaux, corneilles, pies…)', note: 'Interdits.' },
+        { status: 'refuse', fr: 'Goélands, mouettes, cormorans, pélicans, cigognes, hérons, huppes, etc.', note: 'Interdits.' },
+        { status: 'refuse', fr: 'La plupart des oiseaux sauvages non domestiqués', note: 'Sans tradition solide, même s’ils peuvent présenter les signes anatomiques.' },
+        { status: 'refuse', fr: 'Oiseaux du Nouveau Monde sans tradition', note: 'Sauf la dinde.' }
+    ];
+
+    return { SIGN_CARDS: SIGN_CARDS, CATEGORIES: CATEGORIES, STATUS: STATUS, SIGNS: SIGNS, ANIMALS: ANIMALS, BIRDS: BIRDS, BIRD_SIGNS: BIRD_SIGNS, LOCUSTS: LOCUSTS, LOCUST_SIGNS: LOCUST_SIGNS, MIXTURES_CATS: MIXTURES_CATS, MIXTURES: MIXTURES, CONSISTOIRE_POISSONS: CONSISTOIRE_POISSONS, LAND_GROUPS: LAND_GROUPS, LAND_CONTEMPORARY: LAND_CONTEMPORARY, BIRDS_CASHER_STATUS: BIRDS_CASHER_STATUS, BIRDS_CASHER: BIRDS_CASHER };
 }));

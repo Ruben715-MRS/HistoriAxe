@@ -7,7 +7,7 @@
 // js/foodLawsCore.js (testés), les textes de l'écran sous `tools.food_*` de ui/fr.json. Outil d'étude, pas une décision de halakha. Tout passe par
 // textContent, jamais par du HTML.
 
-const FOOD_TABS = ['signes', 'animaux', 'oiseaux', 'sauterelles', 'melanges', 'poissons', 'terrestres'];
+const FOOD_TABS = ['signes', 'animaux', 'oiseaux', 'sauterelles', 'melanges', 'poissons', 'terrestres', 'oiseaux_casher'];
 let foodTab = 'signes';
 const foodState = {
     animals: { cat: 'all', status: 'all', signs: 'all', query: '' },
@@ -15,7 +15,8 @@ const foodState = {
     locust: [],
     mixtures: { cat: 'all', query: '' },
     fish: { query: '' },
-    land: { query: '' }
+    land: { query: '' },
+    casherBirds: { query: '' }
 };
 
 function toolFoodLawsInit() {
@@ -100,7 +101,7 @@ function foodRender() {
     const body = toolEl('tool-food-body');
     toolClear(body);
     body.appendChild(foodNode('p', 'tool-small', t('tools.food_lead_' + foodTab)));
-    ({ signes: foodRenderSigns, animaux: foodRenderAnimals, oiseaux: foodRenderBirds, sauterelles: foodRenderLocusts, melanges: foodRenderMixtures, poissons: foodRenderFish, terrestres: foodRenderLand }[foodTab])(body);
+    ({ signes: foodRenderSigns, animaux: foodRenderAnimals, oiseaux: foodRenderBirds, sauterelles: foodRenderLocusts, melanges: foodRenderMixtures, poissons: foodRenderFish, terrestres: foodRenderLand, oiseaux_casher: foodRenderCasherBirds }[foodTab])(body);
 }
 
 // --- 1. Les signes -----------------------------------------------------------------------------------------------------------------
@@ -366,4 +367,41 @@ function foodRenderLandRows() {
         list.appendChild(card);
     });
     toolEl('food-t-msg').textContent = rows.length ? t('tools.food_land_count', { n: rows.length, total: D.LAND_CONTEMPORARY.length }) : t('tools.food_none');
+}
+
+// --- 8. Les oiseaux réputés casher aujourd'hui (compilation de sources, séparée des noms bibliques) ----------------------------------
+function foodRenderCasherBirds(body) {
+    const f = foodState.casherBirds;
+    body.appendChild(foodNode('p', 'tool-small food-fish-note', t('tools.food_casher_birds_note')));
+    body.appendChild(foodSearch('food-c-query', f.query, v => { f.query = v; foodRenderCasherBirdRows(); }));
+    body.appendChild(foodResetButton('food-c-reset', () => { Object.assign(f, { query: '' }); foodRender(); }));
+    const msg = foodNode('p', 'tool-msg', '');
+    msg.id = 'food-c-msg';
+    msg.setAttribute('role', 'status');
+    body.appendChild(msg);
+    const list = foodNode('div', 'kor-list');
+    list.id = 'food-c-rows';
+    body.appendChild(list);
+    foodRenderCasherBirdRows();
+}
+
+function foodRenderCasherBirdRows() {
+    const D = FoodLawsData;
+    const rows = FoodLawsCore.filterCasherBirds(foodState.casherBirds);
+    const list = toolEl('food-c-rows');
+    toolClear(list);
+    rows.forEach(b => {
+        const ok = b.status !== 'refuse';
+        const card = foodNode('article', 'tool-result kor-card food-card ' + (ok ? 'is-pur' : 'is-impur'));
+        const head = foodNode('div', 'kor-card-head');
+        head.appendChild(foodNode('span', 'kor-situation', b.fr));
+        card.appendChild(head);
+        const tags = foodNode('div', 'kor-tags');
+        tags.appendChild(foodNode('span', 'kor-tag food-tag-' + (ok ? 'pur' : 'impur'), D.BIRDS_CASHER_STATUS[b.status]));
+        card.appendChild(tags);
+        if (b.lat) card.appendChild(foodNode('p', 'tool-small kor-ref', t('tools.food_land_lat', { lat: b.lat })));
+        if (b.note) card.appendChild(foodNode('p', 'tool-small', b.note));
+        list.appendChild(card);
+    });
+    toolEl('food-c-msg').textContent = rows.length ? t('tools.food_casher_birds_count', { n: rows.length, total: D.BIRDS_CASHER.length }) : t('tools.food_none');
 }

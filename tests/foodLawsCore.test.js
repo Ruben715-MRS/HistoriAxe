@@ -113,3 +113,16 @@ test('animaux terrestres contemporains : groupes connus, noms uniques, filtre', 
     // Aucun camélidé ni cheval dans la liste casher.
     assert.strictEqual(C.filterLand({ query: 'chameau' }).length, 0);
 });
+
+test('oiseaux contemporains réputés casher : statuts connus, noms uniques, filtre', () => {
+    const B = D.BIRDS_CASHER;
+    assert.strictEqual(B.length, 21);
+    B.forEach(b => assert.ok(D.BIRDS_CASHER_STATUS[b.status] && b.fr && b.fr.trim(), b.fr));
+    assert.strictEqual(B.filter(b => b.status === 'courant').length, 6);
+    assert.strictEqual(C.filterCasherBirds({ query: '' }).length, 21);
+    assert.ok(C.filterCasherBirds({ query: 'dinde' }).some(b => b.fr.startsWith('Dinde')));
+    assert.strictEqual(C.filterCasherBirds({ query: 'autruche' })[0].status, 'refuse');
+    assert.strictEqual(C.filterCasherBirds({ query: 'Gallus' }).length, 1);
+    const html = fs.readFileSync(__dirname + '/../ui/fr.json', 'utf8');
+    assert.ok(JSON.parse(html).tools.food_tab_oiseaux_casher && JSON.parse(html).tools.food_lead_oiseaux_casher);
+});
