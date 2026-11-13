@@ -2078,6 +2078,12 @@
         <iframe id="rapport-frame" class="rapport-frame" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" title=""></iframe>
     </div>
 
+    <!-- ÉCRAN : MÉTHODOLOGIE (voir js/app/methodologie.js) : la fiche s'ouvre directement dans un cadre isolé -->
+    <div id="screen-methodologie" class="list-screen hidden">
+        <button class="back-btn" onclick="closeMethodologie()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <iframe id="methodologie-frame" class="methodologie-frame" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" title=""></iframe>
+    </div>
+
     <!-- ÉCRANS : RÉCITS (voir js/app/recits.js) : la liste, puis le lecteur, et la fiche d'un mot souligné -->
     <div id="screen-recits" class="list-screen hidden">
         <button class="back-btn" onclick="recitsListBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
@@ -5073,6 +5079,7 @@
     <script src="js/app/first-profile.js"></script>
     <script src="js/app/themes-screens.js"></script>
     <script src="js/app/rapports.js"></script>
+    <script src="js/app/methodologie.js"></script>
     <script src="js/recitsCore.js"></script>
     <script src="js/app/recits.js"></script>
     <script src="js/app/game-start.js"></script>

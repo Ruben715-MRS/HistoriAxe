@@ -673,9 +673,13 @@ function initSubcategories() {
     // La galerie des portraits (voir plus bas) rejoint cette rangée quand elle existe.
     const pantheon = typeof findPantheonNode === 'function' ? findPantheonNode(node) : null;
     const launcher = pantheon ? buildGalleryLauncher(pantheon) : null;
+    // La fiche « Méthodologie » (voir js/app/methodologie.js) rejoint cette rangée, à l'écran
+    // « Programmes du lycée » lui-même seulement (pas sur chaque classe, qui a déjà « Année entière »).
+    const methodologie = typeof buildMethodologieCard === 'function' && node.nom === LYCEE_PROGRAMS_NAME
+        ? buildMethodologieCard() : null;
     const geoEligible = typeof isGeoEligible === 'function' && isGeoEligible(node);
     if (geoEligible) {
-        gridSection.appendChild(buildGeoModeRow(node, node.nom, launcher ? [launcher] : []));
+        gridSection.appendChild(buildGeoModeRow(node, node.nom, [launcher, methodologie].filter(Boolean)));
     }
 
     node.subcategories.forEach((sub, index) => {

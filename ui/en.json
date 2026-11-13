@@ -3272,6 +3272,11 @@
     "title": "Jury reports",
     "empty": "No report yet."
   },
+  "methodologie": {
+    "mode_title": "📐 Methodology",
+    "mode_subtitle": "Essay, document analysis, sketch map: method and grading rubrics.",
+    "title": "Methodology"
+  },
   "recits": {
     "title": "Stories",
     "subtitle": "Long history stories, to read like a book, then to test yourself on.",

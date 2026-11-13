@@ -6784,6 +6784,11 @@
     "title": "Rapports du jury",
     "empty": "Aucun rapport pour l’instant."
   },
+  "methodologie": {
+    "mode_title": "📐 Méthodologie",
+    "mode_subtitle": "Question problématisée, analyse de documents, croquis : méthode et grilles d’évaluation.",
+    "title": "Méthodologie"
+  },
   "recits": {
     "title": "Récits",
     "subtitle": "De longs récits d’histoire, à lire comme un livre, puis à tester.",

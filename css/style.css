@@ -3526,8 +3526,9 @@ textarea.form-input {
     margin-top: 0;
 }
 
-/* « Année entière » occupe toute la largeur sur téléphone, comme la galerie. */
-.geo-mode-row .year-mode-card {
+/* « Année entière » et « Méthodologie » occupent toute la largeur sur téléphone, comme la galerie. */
+.geo-mode-row .year-mode-card,
+.geo-mode-row .methodo-mode-card {
     grid-column: 1 / -1;
 }
 
@@ -3545,7 +3546,8 @@ textarea.form-input {
         grid-column: auto;
     }
 
-    .geo-mode-row .year-mode-card {
+    .geo-mode-row .year-mode-card,
+    .geo-mode-row .methodo-mode-card {
         grid-column: auto;
     }
 
@@ -16412,6 +16414,27 @@ body[data-view-profile="religieux"] .league-btn {
     flex-direction: column;
     gap: 8px;
     padding: 0 16px;
+}
+
+/* Méthodologie (voir js/app/methodologie.js) : même traitement plein écran que #screen-rapport,
+   un seul document donc pas de liste intermédiaire. */
+#screen-methodologie {
+    padding: 0;
+    overflow: hidden;
+}
+
+.methodologie-frame {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
 }
 
 /* --- POIDS ET MESURES BIBLIQUES (js/app/biblical-measures.js) --- */
