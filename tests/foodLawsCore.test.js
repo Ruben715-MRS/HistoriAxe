@@ -101,7 +101,7 @@ test('poissons du Consistoire : 80 entrées, noms uniques, exceptions, filtre', 
     assert.strictEqual(C.filterFish({ query: '' }).length, 80);
     // Nom latin : chaîne non vide quand il est renseigné ; recherche par nom latin.
     P.filter(p => p.lat !== undefined).forEach(p => assert.ok(typeof p.lat === 'string' && p.lat.trim(), p.fr));
-    assert.strictEqual(P.filter(p => p.lat).length, 73);
+    assert.strictEqual(P.filter(p => p.lat).length, 77);
     assert.strictEqual(C.filterFish({ query: 'gadus morhua' }).length, 2);
 });
 
