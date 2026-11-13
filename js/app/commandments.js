@@ -6,7 +6,7 @@
 // « à savoir ». La structure est dans js/commandmentsCore.js, les textes dans ui/fr.json (`tools.cmd_*`). Les 613 (js/commandments613Data.js) ont
 // deux sous-listes, positifs et négatifs, regroupées par thème, et une recherche. Tout passe par textContent, jamais par du HTML.
 
-let commandmentsSet = 'parachiot';
+let commandmentsSet = 'noah';
 let commandments613Kind = 'all';
 let commandments613Query = '';
 // Le bouton « A / א » (comme sur la généalogie) : les noms hébreux en transcription (« A », par défaut) ou en lettres hébraïques (« א »).
@@ -78,6 +78,22 @@ function renderCommandments() {
     lead.textContent = cmdText('cmd_' + set.id + '_lead');
     head.append(h, sub, lead);
     body.appendChild(head);
+
+    // Ce qui a quitté cet écran (parachiot, méguilot, Michna, Pirkei Avot) a sa place ailleurs : des renvois, pas des doublons.
+    const also = document.createElement('div');
+    also.className = 'tool-history-chips';
+    also.setAttribute('role', 'group');
+    also.setAttribute('aria-label', cmdText('cmd_see_also'));
+    [['tanakh', '📘'], ['library', '📚'], ['transmission', '🔗']].forEach(([tool, icon]) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'tool-history-chip';
+        chip.id = 'tool-commandments-see-' + tool;
+        chip.textContent = icon + ' ' + cmdText('cmd_see_' + tool);
+        chip.onclick = () => openTool(tool, 'screen-tool-commandments');
+        also.appendChild(chip);
+    });
+    body.appendChild(also);
 
     if (set.themeMenu) body.appendChild(sectionThemeMenu(set));
 

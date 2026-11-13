@@ -390,6 +390,12 @@ function toolDatesUpdate() {
     if (!result) { msg.textContent = t('tools.date_bad', { min: ToolsCore.DATE_YEAR_MIN, max: ToolsCore.DATE_YEAR_MAX }); return; }
     msg.textContent = t('tools.date_result');
     result.forEach(row => toolRow(rows, Object.assign({ offText: t('tools.date_off') }, row)));
+    const link = document.createElement('button');
+    link.type = 'button';
+    link.className = 'tool-history-chip';
+    link.textContent = '🗓️ ' + t('tools.date_see_hebrew') + ' ›';
+    link.onclick = () => openTool('hebrewCalendar', 'screen-tool-dates');
+    rows.appendChild(link);
 }
 
 // =====================================================================================================

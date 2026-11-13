@@ -273,6 +273,7 @@ function tanakhRender() {
     tanakhRenderChapters(book);
     tanakhRenderAliyah();
     tanakhRenderCycle();
+    tanakhRenderSummary();
     tanakhRenderBottomNav();
     tanakhRenderVowels();
     tanakhRenderShow();
@@ -424,6 +425,39 @@ function tanakhAliyahChoices() {
     const starts = tanakhAliyahStarts();
     if (!starts) return [];
     return [1, 2, 3, 4, 5, 6, 7].concat(starts[7] ? [8] : []);
+}
+
+// Le résumé de ce qu'on lit : celui de la paracha affichée (mode « Par paracha », livres de la Torah), ou, pour les cinq méguilot, celui du livre et du
+// chapitre ouvert. Les textes sont ceux de « Commandements et principes » (`tools.cmd_parachiot_*` et `tools.cmd_megilot_*`, ui/fr.json) : une seule
+// rédaction, lue ici. Une clé absente donne un encadré masqué.
+const TANAKH_MEGILOT = { cantique: ['shir', 'sh'], ruth: ['ruth', 'ru'], lamentations: ['eikha', 'ei'], qohelet: ['kohelet', 'ko'], esther: ['esther', 'es'] };
+function tanakhSummaryLines() {
+    const lines = [];
+    const get = (key) => { const v = t(key); return v && v !== key ? v : ''; };
+    const torah = TANAKH_TORAH_IDS.indexOf(tanakhState.book);
+    if (torah >= 0) {
+        if (tanakhMode() !== 'parasha') return lines;
+        lines.push([t('tools.tanakh_summary_parasha'), get('tools.cmd_parachiot_' + ['g', 'e', 'l', 'n', 'd'][torah] + (tanakhState.parasha + 1) + '_text')]);
+    } else if (TANAKH_MEGILOT[tanakhState.book]) {
+        const [group, prefix] = TANAKH_MEGILOT[tanakhState.book];
+        lines.push([t('tools.tanakh_summary_book'), get('tools.cmd_megilot_group_' + group + '_summary')]);
+        lines.push([t('tools.tanakh_summary_chapter', { n: tanakhState.chapter + 1 }), get('tools.cmd_megilot_' + prefix + (tanakhState.chapter + 1) + '_text')]);
+    }
+    return lines.filter(l => l[1]);
+}
+
+function tanakhRenderSummary() {
+    const box = toolEl('tool-tanakh-summary');
+    if (!box) return;
+    toolClear(box);
+    const lines = tanakhSummaryLines();
+    box.hidden = !lines.length;
+    lines.forEach(([label, text]) => {
+        const row = tanakhCycleNode('div', 'tanakh-cycle-row');
+        row.appendChild(tanakhCycleNode('strong', '', label + ' '));
+        row.appendChild(tanakhCycleNode('span', 'tool-small', text));
+        box.appendChild(row);
+    });
 }
 
 // La rangée « Toute la paracha · 1 à 7 · Maftir » : visible en mode paracha, une fois le fichier des aliyot chargé.

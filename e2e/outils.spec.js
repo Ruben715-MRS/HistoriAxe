@@ -34,7 +34,7 @@ test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes 
     await expect(page.locator('#screen-tools .tools-group').nth(1).locator('.arcade-card')).toHaveCount(4);
     await expect(page.locator('#screen-tools .tools-group').nth(5).locator('.arcade-card')).toHaveCount(21);
     // L'ordre : les personnes, les lieux, les mesures, les offrandes (du concret), puis trois sections purement littéraires : les textes, le dictionnaire, la guématria (le dictionnaire avant la guématria, vers laquelle il renvoie).
-    await expect(page.locator('#screen-tools .tools-group').nth(5).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Bibliothèque juive', 'Hassidout', 'Pur et impur : animaux et aliments', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Tsaraat : la plaie biblique', 'Textes essentiels : synthèses', 'Calendrier hébraïque et fêtes', 'Zmanim : horaires du jour', 'Boussole du Kotel', 'Siddour séfarade', 'Michkan et Mikdash', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria', 'Torah : le rouleau', 'Tanakh : les livres']);
+    await expect(page.locator('#screen-tools .tools-group').nth(5).locator('.arcade-card strong')).toHaveText(['Généalogie biblique', 'Chaîne de transmission', 'Bibliothèque juive', 'Hassidout', 'Pur et impur : animaux et aliments', 'Statuts et unions', 'Cartes bibliques', 'Poids et mesures bibliques', 'Offrandes et sacrifices', 'Tsaraat : la plaie biblique', 'Commandements et principes', 'Calendrier hébraïque et fêtes', 'Zmanim : horaires du jour', 'Boussole du Kotel', 'Siddour séfarade', 'Michkan et Mikdash', 'Dictionnaire français – hébreu', 'Dictionnaire français – araméen (Guémara)', 'Guématria', 'Torah : le rouleau', 'Tanakh : les livres']);
     await expect(page.locator('#screen-tools .tools-group').nth(5).locator('.arcade-card', { hasText: 'Poids et mesures bibliques' })).toHaveCount(1);
     await expect(page.locator('#screen-tools .tools-group').nth(5).locator('.arcade-card', { hasText: 'Généalogie biblique' })).toHaveCount(1);
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
@@ -1371,19 +1371,17 @@ test('guématria : les quatre modes, la valeur sous chaque lettre et la réducti
 test('textes de référence : navigation entre les sections, par les onglets', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.locator('#btn-tools').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Textes essentiels' }).click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Commandements et principes' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-commandments');
     expect(await page.locator('#screen-tool-commandments').innerText()).not.toContain('tools.');
 
-    // La section s'ouvre sur les 54 parachiot.
-    await expect(page.locator('#tool-commandments-tab-parachiot')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(54);
-
-    // Puis les lois de Noé : sept, avec leur source.
-    await page.locator('#tool-commandments-tab-noah').click();
+    // La section s'ouvre sur les lois de Noé : sept, avec leur source. Les parachiot, les méguilot, la Michna et Pirkei Avot n'y sont plus (ils sont dans le Tanakh,
+    // la Bibliothèque juive et la Chaîne de transmission, où trois renvois mènent).
     await expect(page.locator('#tool-commandments-tab-noah')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(7);
     await expect(page.locator('#tool-commandments-body')).toContainText('Genèse 9:6');
+    for (const id of ['parachiot', 'megilot', 'michna', 'avot']) await expect(page.locator('#tool-commandments-tab-' + id)).toHaveCount(0);
+    await expect(page.locator('#tool-commandments-see-tanakh, #tool-commandments-see-library, #tool-commandments-see-transmission')).toHaveCount(3);
 
     // Le bouton « suivant » ouvre le Décalogue : dix paroles, deux tables.
     await page.locator('#tool-commandments-tab-decalogue').click();
@@ -1471,15 +1469,6 @@ test('textes de référence : navigation entre les sections, par les onglets', a
     await page.locator('#tool-commandments-theme-principes').selectOption({ label: 'Les treize attributs de miséricorde' });
     await expect(page.locator('#cmd-group-principes-mercy')).toBeInViewport();
     await expect(page.locator('#cmd-group-principes-mercy .cmd-item').first()).toContainText('Adonaï');
-
-    // Enfin « Pirkei Avot » : trois thèmes, 65 textes ; le menu mène à la qualité voulue sans cacher les autres.
-    await page.locator('#tool-commandments-tab-avot').click();
-    await expect(page.locator('#tool-commandments-tab-avot')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(65);
-    await expect(page.locator('#tool-commandments-theme-avot option')).toHaveCount(4); // 3 thèmes + l'invite
-    await page.locator('#tool-commandments-theme-avot').selectOption({ label: 'Les 48 qualités pour acquérir la Torah (6:6)' });
-    await expect(page.locator('#cmd-group-avot-qualites')).toBeInViewport();
-    await expect(page.locator('#cmd-group-avot-qualites .cmd-item').first()).toContainText("L'étude");
 
     // Les onglets font aussi revenir en arrière ; avec le choix « א » (repris à la main), les lois de Noé s'affichent avec leur nom hébreu.
     await page.locator('#tool-commandments-tab-noah').click();
@@ -1630,41 +1619,10 @@ test('citations : une phrase apocryphe le dit sur sa fiche, sans lien quand l\'a
     await expect(page.locator('#cit-card-body .cit-links')).toHaveCount(0);
 });
 
-test('54 parachiot : les cinq livres dans le menu, et la numérotation continue jusqu\'à 54', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 900 });
-    await page.locator('#btn-tools').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Textes essentiels' }).click();
-    await page.locator('#tool-commandments-tab-parachiot').click();
-    await expect(page.locator('#tool-commandments-tab-parachiot')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(54);
-    await expect(page.locator('#tool-commandments-theme-parachiot option')).toHaveCount(6); // 5 livres + l'invite
-    await page.locator('#tool-commandments-theme-parachiot').selectOption({ label: 'Lévitique' });
-    await expect(page.locator('#cmd-group-parachiot-levitique')).toBeInViewport();
-    await expect(page.locator('#cmd-group-parachiot-levitique .cmd-item').first()).toContainText('Vayikra');
-    // Le numéro est dessiné par CSS (counter(list-item)) à partir du début de la liste : la liste du Lévitique commence à 24.
-    await expect(page.locator('#cmd-group-parachiot-levitique ol.cmd-list')).toHaveJSProperty('start', 24);
-    await expect(page.locator('.cmd-nav-btn')).toHaveCount(1); // « précédent » seulement : c'est la dernière section
-});
-
-test('La Michna : les six ordres dans le menu, et la numérotation continue jusqu\'à 63', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 900 });
-    await page.locator('#btn-tools').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Textes essentiels' }).click();
-    await page.locator('#tool-commandments-tab-michna').click();
-    await expect(page.locator('#tool-commandments-tab-michna')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(63);
-    await expect(page.locator('#tool-commandments-body .cmd-group-summary').first()).toContainText('Les lois agricoles');
-    await expect(page.locator('#tool-commandments-theme-michna option')).toHaveCount(7); // 6 ordres + l'invite
-    await page.locator('#tool-commandments-theme-michna').selectOption({ label: 'Taharot (Pureté)' });
-    await expect(page.locator('#cmd-group-michna-tahorot')).toBeInViewport();
-    await expect(page.locator('#cmd-group-michna-tahorot .cmd-item').first()).toContainText('Kélim');
-    await expect(page.locator('.cmd-nav-btn')).toHaveCount(1); // « précédent » seulement : dernière section
-});
-
 test('Les dix épreuves d\'Abraham : les deux avis dans le menu, chacun numéroté de 1 à 10', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.locator('#btn-tools').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Textes essentiels' }).click();
+    await page.locator('#screen-tools .arcade-card', { hasText: 'Commandements et principes' }).click();
     await page.locator('#tool-commandments-tab-epreuves').click();
     await expect(page.locator('#tool-commandments-tab-epreuves')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(20);
@@ -1673,20 +1631,6 @@ test('Les dix épreuves d\'Abraham : les deux avis dans le menu, chacun numérot
     await expect(page.locator('#cmd-group-epreuves-arn')).toBeInViewport();
     await expect(page.locator('#cmd-group-epreuves-arn .cmd-item').first()).toContainText('Lekh lekha, première épreuve');
     await expect(page.locator('.cmd-nav-btn')).toHaveCount(2); // « précédent » et « 5 méguilot »
-});
-
-test('5 méguilot : les cinq livres dans le menu, et les chapitres numérotés dans chaque livre', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 900 });
-    await page.locator('#btn-tools').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Textes essentiels' }).click();
-    await page.locator('#tool-commandments-tab-megilot').click();
-    await expect(page.locator('#tool-commandments-tab-megilot')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#tool-commandments-body .cmd-item')).toHaveCount(39);
-    await expect(page.locator('#tool-commandments-theme-megilot option')).toHaveCount(6); // 5 livres + l'invite
-    await page.locator('#tool-commandments-theme-megilot').selectOption({ label: 'Ruth' });
-    await expect(page.locator('#cmd-group-megilot-ruth')).toBeInViewport();
-    await expect(page.locator('#cmd-group-megilot-ruth .cmd-item').first()).toContainText('retour de Naomi');
-    await expect(page.locator('.cmd-nav-btn')).toHaveCount(2); // « précédent » et « suivant » : le Chabbat
 });
 
 test('mesures : le bouton A / א passe les noms d\'unités et des avis en hébreu, dans les trois domaines', async ({ page }) => {
