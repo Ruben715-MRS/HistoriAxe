@@ -106,7 +106,7 @@ test('profil « Religieux » : « Généalogie » déplie « Tanakh » (généal
     await page.locator('#btn-genealogy').click();
     await expect(picker).toBeVisible();
     await expect(page.locator('#btn-genealogy')).toHaveAttribute('aria-expanded', 'true');
-    await expect(picker.locator('button > span:last-child')).toHaveText(['Tanakh', 'Sages', 'Hassidout']);
+    await expect(picker.locator('button > span:last-child')).toHaveText(['Bible', 'Sages', 'Hassidout']);
     await expect(picker.locator('.challenge-picker-icon')).toHaveText(['תנ״ך', 'חכמים', 'חסידות']);
     // Le volet est sous la seconde rangée (où se trouve « Généalogie »), et un second appui le replie.
     const rangee = await page.locator('#quick-actions-2').boundingBox();
@@ -237,7 +237,7 @@ test('profil « Religieux » : « Textes » déplie trois choix sur une ligne ; 
     await choisirProfil(page, 'religieux');
     await page.locator('#btn-textes').click();
     const picker = page.locator('#texts-picker');
-    await expect(picker.locator('button > span:last-child')).toHaveText(['Synthèse', 'Tikkoun', 'Tanakh']);
+    await expect(picker.locator('button > span:last-child')).toHaveText(['Mitsvot', 'Tikkoun', 'Tanakh']);
     const tops = await picker.locator('button').evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().top)));
     expect(new Set(tops).size).toBe(1);
     for (const [bouton, ecran] of [['library', 'library'], ['hebrewCalendar', 'hebrew-calendar'], ['mishkan', 'mishkan'], ['foodlaws', 'foodlaws']]) {
