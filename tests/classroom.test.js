@@ -232,6 +232,29 @@ maybe('une séance de bout en bout : création, élèves, départ, rejeu, classe
     assert.ok(!JSON.stringify(after.body).includes(dev(1)));
 });
 
+maybe('les arrivées en cours de séance : ouvertes par défaut, fermées par l\'enseignant seul, un inscrit revient toujours', async () => {
+    const { handler } = loadHandler();
+    const { loadLangEvents } = require('../api/_lib/dataset.js');
+    const seen = new Set();
+    const ids = [];
+    for (const e of loadLangEvents('fr')) { if (!seen.has(e.date)) { seen.add(e.date); ids.push(e.id); } if (ids.length === 6) break; }
+    const { body: { code } } = await call(handler, 'POST', { action: 'create', deviceId: TEACHER, lang: 'fr', themeName: 'Arrivées', eventIds: ids });
+    assert.equal((await call(handler, 'POST', { action: 'join', code, deviceId: dev(1), name: 'Léa' })).code, 200);
+    await call(handler, 'POST', { action: 'start', code, deviceId: TEACHER });
+    assert.equal((await call(handler, 'GET', { code, deviceId: TEACHER })).body.locked, false);
+    assert.equal((await call(handler, 'POST', { action: 'lock', code, deviceId: dev(1), locked: true })).code, 403, 'un élève ne ferme rien');
+    assert.equal((await call(handler, 'POST', { action: 'lock', code, deviceId: TEACHER, locked: 'oui' })).code, 400);
+    assert.equal((await call(handler, 'POST', { action: 'join', code, deviceId: dev(7), name: 'Retardataire' })).code, 200, 'arrivée en cours de séance');
+    assert.equal((await call(handler, 'POST', { action: 'lock', code, deviceId: TEACHER, locked: true })).body.locked, true);
+    assert.equal((await call(handler, 'GET', { code, deviceId: TEACHER })).body.locked, true);
+    assert.equal((await call(handler, 'POST', { action: 'join', code, deviceId: dev(8), name: 'Trop tard' })).code, 409, 'fermé : personne de nouveau n\'entre');
+    assert.equal((await call(handler, 'POST', { action: 'join', code, deviceId: dev(1), name: 'Léa' })).code, 200, 'mais un inscrit se reconnecte');
+    assert.equal((await call(handler, 'POST', { action: 'lock', code, deviceId: TEACHER, locked: false })).body.locked, false);
+    assert.equal((await call(handler, 'POST', { action: 'join', code, deviceId: dev(8), name: 'Trop tard' })).code, 200, 'rouvert');
+    await call(handler, 'POST', { action: 'end', code, deviceId: TEACHER });
+    assert.equal((await call(handler, 'POST', { action: 'lock', code, deviceId: TEACHER, locked: true })).code, 409, 'séance terminée');
+});
+
 maybe('une séance de plus de deux jours est purgée à la création suivante, et la classe est plafonnée', async () => {
     const { handler, query } = loadHandler();
     const { loadLangEvents } = require('../api/_lib/dataset.js');

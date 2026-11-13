@@ -598,14 +598,50 @@ function classRenderShare(code) {
     block.classList.toggle('hidden', !code);
     if (!code || block.dataset.code === code) return; // le salon se redessine toutes les 2,5 s
     block.dataset.code = code;
+    document.getElementById('class-link').value = classQrInto('class-qr', code);
+}
+
+// Dessine le QR code de la séance dans l'élément donné et renvoie le lien qu'il porte.
+function classQrInto(elementId, code) {
     const origin = /^https?:$/.test(location.protocol) ? location.origin : CLASS_WEB_ORIGIN;
     const link = ClassLink.joinLink(origin, code);
     const qr = qrcode(0, 'M');
     qr.addData(link);
     qr.make();
     // Le SVG ne contient que la matrice du QR code : rien de saisi par un élève n'y entre.
-    document.getElementById('class-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
-    document.getElementById('class-link').value = link;
+    document.getElementById(elementId).innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    return link;
+}
+
+// Le bandeau de l'enseignant pendant la séance : code, QR code, et le bouton qui ferme ou rouvre les arrivées.
+function classRenderLiveJoin(state) {
+    const box = document.getElementById('class-live-join');
+    const show = classState.role === 'teacher' && state.status === 'running' && !!classState.code;
+    box.classList.toggle('hidden', !show);
+    if (!show) return;
+    classState.locked = !!state.locked;
+    const codeEl = document.getElementById('class-live-code');
+    codeEl.innerText = classState.code;
+    codeEl.setAttribute('aria-label', t('classroom.code_aria', { code: classState.code.split('').join(' ') }));
+    if (box.dataset.code !== classState.code) {
+        box.dataset.code = classState.code;
+        classQrInto('class-live-qr', classState.code);
+    }
+    box.classList.toggle('is-locked', classState.locked);
+    document.getElementById('class-live-join-kicker').innerText = t(classState.locked ? 'classroom.locked_notice' : 'classroom.live_code_kicker');
+    document.getElementById('class-lock-btn').innerText = t(classState.locked ? 'classroom.lock_open' : 'classroom.lock_close');
+}
+
+function classToggleLock() {
+    if (!classState || classState.role !== 'teacher') return;
+    const btn = document.getElementById('class-lock-btn');
+    btn.disabled = true;
+    HistoriAxeAPI.classroom('lock', { code: classState.code, deviceId: getOrCreateDeviceId(), locked: !classState.locked }).then(res => {
+        btn.disabled = false;
+        if (!res.ok) { classSetError('class-live-error', t('classroom.error')); return; }
+        classSetError('class-live-error', '');
+        classPollOnce();
+    });
 }
 
 function classCopyLink() {
@@ -692,6 +728,7 @@ function classRenderBoard(state) {
         board.appendChild(li);
     });
 
+    classRenderLiveJoin(state);
     classRenderMeter(state);
     classRenderPodium(state);
 

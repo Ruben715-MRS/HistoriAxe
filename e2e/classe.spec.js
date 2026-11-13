@@ -273,6 +273,41 @@ test('reconnexion : l\'enseignant dont la page a été rechargée retrouve son t
     await expect(page.locator('#class-end-btn')).toBeVisible();
 });
 
+test('enseignant : le code reste affiché pendant la séance, et le bouton ferme puis rouvre les arrivées', async ({ page }) => {
+    await openThemeModes(page, 'thm_be');
+    const etat = { courant: {}, reponses: { create: { body: { code: 'ABC234' } }, start: { body: { status: 'running' } } } };
+    const appels = await fauxServeur(page, etat);
+    await page.locator('#mode-card-class').click();
+    etat.courant = { code: 'ABC234', status: 'lobby', total: 9, isTeacher: true, players: [{ rank: 1, name: 'Léa', score: 0, answered: 0, correct: 0, finished: false }] };
+    await page.locator('#class-create-btn').click();
+    await expect(page.locator('#class-panel-lobby')).toBeVisible();
+    // Au salon, le grand code suffit : pas de bandeau.
+    await expect(page.locator('#class-live-join')).toBeHidden();
+
+    etat.courant = { code: 'ABC234', status: 'running', locked: false, modes: ['frise'], total: 9, isTeacher: true, playerCount: 2,
+        players: [{ rank: 1, name: 'Léa', score: 540, answered: 6, correct: 6, finished: false }, { rank: 2, name: 'Hugo', score: 210, answered: 9, correct: 4, finished: true }],
+        totals: { correct: 10, wrong: 5 }, recap: [] };
+    await page.locator('#class-start-btn').click();
+    await expect(page.locator('#class-panel-live')).toBeVisible({ timeout: 8000 });
+    await expect(page.locator('#class-live-join')).toBeVisible();
+    await expect(page.locator('#class-live-code')).toHaveText('ABC234');
+    await expect(page.locator('#class-live-qr svg')).toHaveCount(1);
+    await expect(page.locator('#class-lock-btn')).toHaveText('Fermer les arrivées');
+    await page.screenshot({ path: process.env.CLASSE_CAPTURE_OUVERT || 'test-results/bandeau-ouvert.png' });
+
+    etat.reponses.lock = { body: { locked: true } };
+    etat.courant = { ...etat.courant, locked: true };
+    await page.locator('#class-lock-btn').click();
+    await expect(page.locator('#class-lock-btn')).toHaveText('Rouvrir les arrivées', { timeout: 8000 });
+    expect(appels.filter(a => a.action === 'lock').pop()).toMatchObject({ code: 'ABC234', locked: true });
+    await expect(page.locator('#class-live-join')).toHaveClass(/is-locked/);
+    await page.screenshot({ path: process.env.CLASSE_CAPTURE_FERME || 'test-results/bandeau-ferme.png' });
+
+    // Séance terminée : le bandeau disparaît.
+    etat.courant = { ...etat.courant, status: 'ended' };
+    await expect(page.locator('#class-live-join')).toBeHidden({ timeout: 8000 });
+});
+
 test('enseignant : les modes se cochent un par ligne, la frise d\'abord ; le dernier coché ne se décoche pas ; l\'ordre peut être aléatoire', async ({ page }) => {
     await openThemeModes(page, 'thm_be');
     const etat = { courant: { code: 'ABC234', status: 'lobby', total: 7, isTeacher: true, players: [] }, reponses: { create: { body: { code: 'ABC234' } } } };

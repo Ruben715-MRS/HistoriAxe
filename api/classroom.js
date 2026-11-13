@@ -5,6 +5,7 @@
 // POST /api/classroom { action: 'join',   code, deviceId, name }                           → { status, lang, themeName, eventIds, modes, cards, resume? }
 // POST /api/classroom { action: 'start',  code, deviceId }     (enseignant)                → { status }
 // POST /api/classroom { action: 'end',    code, deviceId }     (enseignant)                → { status }
+// POST /api/classroom { action: 'lock',  code, deviceId, locked }  (enseignant)                → { locked }   (ferme ou rouvre les arrivées)
 // POST /api/classroom { action: 'submit', code, deviceId, logs: { frise: [...], fil: [...], ... } } → { score, answered, finished, rank }
 // GET  /api/classroom?code=&deviceId=                          → l'état de la séance, à interroger toutes les 2-3 s
 //
@@ -50,7 +51,7 @@ function httpError(status, message) {
 
 async function loadSession(code) {
     const { rows } = await query(
-        'select code, teacher_id, lang, theme_name, event_ids, status, team_code, modes from class_sessions where code = $1', [code]
+        'select code, teacher_id, lang, theme_name, event_ids, status, team_code, modes, locked from class_sessions where code = $1', [code]
     );
     if (!rows[0]) throw httpError(404, 'Séance introuvable : vérifiez le code.');
     return rows[0];
@@ -110,6 +111,8 @@ async function joinSession(body) {
     const player = await upsertPlayer(body.deviceId, null);
     const count = await query('select count(*)::int as n from class_players where code = $1', [code]);
     const already = await query('select answered, score, results, logs from class_players where code = $1 and player_id = $2', [code, player.id]);
+    // Arrivées fermées par l'enseignant : seuls les élèves déjà inscrits (qui se reconnectent) passent.
+    if (!already.rows[0] && session.locked) throw httpError(409, 'L\'enseignant a fermé les arrivées de cette séance.');
     if (!already.rows[0] && count.rows[0].n >= C.MAX_PLAYERS) throw httpError(409, 'La classe est complète.');
     await query(
         `insert into class_players (code, player_id, name, joined_at, updated_at)
@@ -142,6 +145,18 @@ async function control(body, status) {
         await query("update class_sessions set status = 'ended', ended_at = now() where code = $1", [code]);
     }
     return { status: status === 'ended' ? 'ended' : (session.status === 'ended' ? 'ended' : 'running') };
+}
+
+// Ouvre ou ferme les arrivées (enseignant) : { locked: true | false }.
+async function setLocked(body) {
+    const code = C.normalizeCode(body.code);
+    if (!code || !isValidDeviceId(body.deviceId) || typeof body.locked !== 'boolean') throw httpError(400, 'Requête invalide.');
+    const session = await loadSession(code);
+    const me = await playerOf(body.deviceId);
+    if (!me || me.id !== session.teacher_id) throw httpError(403, 'Seul l\'enseignant peut faire cela.');
+    if (session.status === 'ended') throw httpError(409, 'Cette séance est terminée.');
+    await query('update class_sessions set locked = $2 where code = $1', [code, body.locked]);
+    return { locked: body.locked };
 }
 
 async function submitProgress(body) {
@@ -208,6 +223,7 @@ async function buildState(code, deviceId) {
         themeName: session.theme_name,
         modes: session.modes,
         cardCount: session.event_ids.length,
+        locked: !!session.locked,
         total: ClassModes.totalRounds(session.modes, deckOf(session)),
         isTeacher,
         playerCount: ranked.length,
@@ -240,6 +256,7 @@ module.exports = async (req, res) => {
             case 'join': return res.status(200).json(await joinSession(body));
             case 'start': return res.status(200).json(await control(body, 'running'));
             case 'end': return res.status(200).json(await control(body, 'ended'));
+            case 'lock': return res.status(200).json(await setLocked(body));
             case 'submit': return res.status(200).json(await submitProgress(body));
             default: return sendError(res, 400, 'action inconnue.');
         }
