@@ -19,6 +19,8 @@ var Auth = (function () {
     var MIN_PASSWORD = 8;
     // Identifiant de l'app iOS (Client ID « natif » côté Apple, voir capacitor.config.ts).
     var APPLE_BUNDLE_ID = 'com.historiaxe.app';
+    // Schéma d'URL de l'app iPhone (Info.plist) : ouvre HistoriAxe depuis le navigateur.
+    var APP_SCHEME = 'historiaxe://auth';
 
     function isNative() {
         try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
@@ -31,7 +33,8 @@ var Auth = (function () {
     function redirectUrl() {
         if (isNative()) {
             var base = (typeof HistoriAxeAPI !== 'undefined' && HistoriAxeAPI.getApiBase()) || '';
-            return base ? base + '/' : '';
+            // ?app=1 : la page web qui reçoit la connexion renvoie alors vers l'app (voir bounceToApp).
+            return base ? base + '/?app=1' : '';
         }
         return window.location.origin + window.location.pathname;
     }
@@ -130,9 +133,43 @@ var Auth = (function () {
     // Google, lien magique, confirmation d'inscription, mot de passe oublié)
     // ou #error=…&error_description=…. Renvoie true si une connexion est en cours.
     function handleRedirect() {
+        if (bounceToApp()) return true;
+        return processHash(window.location.hash || '');
+    }
+
+    // Connexion lancée depuis l'app iPhone : Google s'ouvre dans le navigateur (Chrome,
+    // Safari…), puis revient sur le site avec ?app=1 et les jetons dans le fragment.
+    // On renvoie alors automatiquement vers l'app (historiaxe://auth#jetons), avec un
+    // bouton de secours si le navigateur demande confirmation ou bloque la redirection.
+    function bounceToApp() {
+        if (isNative()) return false;
         var hash = window.location.hash || '';
+        if (!/[?&]app=1(&|$)/.test(window.location.search)) return false;
         if (hash.indexOf('access_token=') === -1 && hash.indexOf('error=') === -1) return false;
-        var params = new URLSearchParams(hash.slice(1));
+        var target = APP_SCHEME + hash;
+        try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+        var box = document.createElement('div');
+        box.setAttribute('role', 'alert');
+        box.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#001a4b;color:#fff;font-family:system-ui,sans-serif';
+        var h = document.createElement('h1');
+        h.style.cssText = 'font-size:22px;margin:0';
+        h.textContent = t('account.return_title');
+        var p = document.createElement('p');
+        p.style.cssText = 'margin:0;opacity:.85';
+        p.textContent = t('account.return_text');
+        var a = document.createElement('a');
+        a.href = target;
+        a.textContent = t('account.return_btn');
+        a.style.cssText = 'padding:12px 24px;border-radius:12px;background:#d4a017;color:#001a4b;font-weight:700;text-decoration:none';
+        box.appendChild(h); box.appendChild(p); box.appendChild(a);
+        document.body.appendChild(box);
+        window.location.href = target;
+        return true;
+    }
+
+    function processHash(hash) {
+        if (hash.indexOf('access_token=') === -1 && hash.indexOf('error=') === -1) return false;
+        var params = new URLSearchParams(hash.charAt(0) === '#' ? hash.slice(1) : hash);
         try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
 
         if (params.get('error')) {
@@ -155,6 +192,20 @@ var Auth = (function () {
         openAccountModal();
         completeSignIn(session);
         return true;
+    }
+
+    // App iPhone : le retour du navigateur arrive sous la forme historiaxe://auth#jetons.
+    function listenForAppUrl() {
+        try {
+            var appPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+            if (!isNative() || !appPlugin) return;
+            appPlugin.addListener('appUrlOpen', function (ev) {
+                var url = (ev && ev.url) || '';
+                if (url.indexOf(APP_SCHEME) !== 0) return;
+                var i = url.indexOf('#');
+                if (i !== -1) processHash(url.slice(i));
+            });
+        } catch (e) {}
     }
 
     // --- Interface ---
@@ -221,6 +272,7 @@ var Auth = (function () {
         getAccessToken: getAccessToken,
 
         init: function () {
+            listenForAppUrl();
             var handling = handleRedirect();
             // Garde la session vivante (et détecte un compte supprimé ailleurs).
             if (!handling && loadSession()) getAccessToken();
@@ -305,8 +357,11 @@ var Auth = (function () {
 
         google: function () {
             var url = redirectUrl();
-            window.location.href = SUPABASE_URL + '/auth/v1/authorize?provider=google' +
+            var authUrl = SUPABASE_URL + '/auth/v1/authorize?provider=google' +
                 (url ? '&redirect_to=' + encodeURIComponent(url) : '');
+            // App iPhone : navigateur externe ; il renvoie ensuite vers l'app (historiaxe://auth).
+            if (isNative()) window.open(authUrl, '_blank');
+            else window.location.href = authUrl;
         },
 
         // Déconnexion : la progression reste sauvegardée dans le compte ; cet
