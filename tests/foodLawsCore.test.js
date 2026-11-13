@@ -99,6 +99,10 @@ test('poissons du Consistoire : 80 entrées, noms uniques, exceptions, filtre', 
     assert.strictEqual(C.filterFish({ query: 'cabilleau' }).length, 1);
     assert.strictEqual(C.filterFish({ query: 'turbot' })[0].fr, 'Barbue');
     assert.strictEqual(C.filterFish({ query: '' }).length, 80);
+    // Nom latin : chaîne non vide quand il est renseigné ; recherche par nom latin.
+    P.filter(p => p.lat !== undefined).forEach(p => assert.ok(typeof p.lat === 'string' && p.lat.trim(), p.fr));
+    assert.strictEqual(P.filter(p => p.lat).length, 67);
+    assert.strictEqual(C.filterFish({ query: 'gadus morhua' }).length, 2);
 });
 
 test('animaux terrestres contemporains : groupes connus, noms uniques, filtre', () => {
