@@ -960,6 +960,14 @@ plus ratées** de la classe — ce que l'enseignant va reprendre en cours.
   ancien (app de l'App Store, onglet ouvert depuis des jours) joue avec la fiche du serveur
   quand la carte lui manque ou que sa date a été corrigée depuis (`classCard`). Le message
   « application pas à jour » ne reste que pour une carte que personne ne fournit.
+- **Reconnexion.** Une page rechargée (iPhone verrouillé, onglet remis au premier plan, appli rouverte)
+  ne sort plus personne de la séance. L'appareil garde une trace (`historiaxe.classSession`, effacée à
+  la sortie voulue, à la fin ou à la disparition de la séance) et `classResumeSaved()` y retourne au
+  lancement : l'élève redit `join` (idempotent) et le serveur lui rend son journal et les manches déjà
+  notées (`resume`, colonne `class_players.logs`) — il reprend à la manche suivante de chaque mode ;
+  l'enseignant retrouve son tableau. Rejoindre à la main avec le même code et le même appareil fait de
+  même. La mise à jour automatique du service worker ne recharge plus la page pendant une séance
+  (`window.__reloadAfterClass`), et un envoi du journal perdu est repris.
 - **Pas de compte, pas de donnée durable.** L'enseignant est reconnu à l'identifiant de son
   appareil ; les élèves ne sont que des prénoms libres (nettoyés, 20 caractères, affichés comme du
   texte et jamais comme du HTML), jamais renvoyés avec un identifiant ; une séance ne vit que

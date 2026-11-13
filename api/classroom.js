@@ -2,7 +2,7 @@
 // et placent les MÊMES cartes dans le même ordre.
 //
 // POST /api/classroom { action: 'create', deviceId, pseudo?, lang, themeName, eventIds, modes? } → { code }
-// POST /api/classroom { action: 'join',   code, deviceId, name }                           → { status, lang, themeName, eventIds, modes, cards }
+// POST /api/classroom { action: 'join',   code, deviceId, name }                           → { status, lang, themeName, eventIds, modes, cards, resume? }
 // POST /api/classroom { action: 'start',  code, deviceId }     (enseignant)                → { status }
 // POST /api/classroom { action: 'end',    code, deviceId }     (enseignant)                → { status }
 // POST /api/classroom { action: 'submit', code, deviceId, logs: { frise: [...], fil: [...], ... } } → { score, answered, finished, rank }
@@ -27,6 +27,7 @@ const C = require('./_lib/classroom');
 const { creditTeam } = require('./_lib/teamStore');
 
 const MAX_CREATE_RETRIES = 6;
+const MAX_LOGS_BYTES = 60000;
 const RETENTION_SQL = "now() - interval '2 days'";
 
 const cardIndexes = new Map(); // lang → Map(id → { id, date, axe? }), construit une fois par instance chaude
@@ -108,7 +109,7 @@ async function joinSession(body) {
 
     const player = await upsertPlayer(body.deviceId, null);
     const count = await query('select count(*)::int as n from class_players where code = $1', [code]);
-    const already = await query('select 1 from class_players where code = $1 and player_id = $2', [code, player.id]);
+    const already = await query('select answered, score, results, logs from class_players where code = $1 and player_id = $2', [code, player.id]);
     if (!already.rows[0] && count.rows[0].n >= C.MAX_PLAYERS) throw httpError(409, 'La classe est complète.');
     await query(
         `insert into class_players (code, player_id, name, joined_at, updated_at)
@@ -120,7 +121,11 @@ async function joinSession(body) {
     // version plus ancienne (app de l'App Store, onglet ouvert depuis des jours) n'a pas forcément ces cartes.
     const all = loadLangCards(session.lang);
     const cards = session.event_ids.map((id) => all.get(id)).filter(Boolean);
-    return { status: session.status, lang: session.lang, themeName: session.theme_name, eventIds: session.event_ids, modes: session.modes, cards };
+    // Un élève qui revient (page rechargée, appli rouverte, téléphone verrouillé) reprend là où il s'était arrêté :
+    // son journal et ce que le serveur en a déjà noté (le nombre de manches finies par mode).
+    const back = already.rows[0];
+    const resume = back && back.answered > 0 ? { logs: back.logs, results: back.results, score: back.score, answered: back.answered } : null;
+    return { status: session.status, lang: session.lang, themeName: session.theme_name, eventIds: session.event_ids, modes: session.modes, cards, resume };
 }
 
 async function control(body, status) {
@@ -156,11 +161,15 @@ async function submitProgress(body) {
     const correct = replay.correct;
     const finished = replay.finished;
     // Une requête arrivée en retard (moins de manches que déjà reçues) ne fait pas reculer l'élève.
+    // Le journal est gardé tel quel (borné) : l'élève le retrouve à sa reconnexion.
+    const rawLogs = JSON.stringify(body.logs && typeof body.logs === 'object' ? body.logs : {});
+    const keptLogs = rawLogs.length <= MAX_LOGS_BYTES ? rawLogs : null;
     await query(
         `update class_players
-            set score = $3, answered = $4, correct = $5, finished = $6, results = $7::jsonb, updated_at = now()
+            set score = $3, answered = $4, correct = $5, finished = $6, results = $7::jsonb,
+                logs = coalesce($8::jsonb, logs), updated_at = now()
           where code = $1 and player_id = $2 and answered <= $4`,
-        [code, me.id, replay.points, replay.answered, correct, finished, JSON.stringify(results)]
+        [code, me.id, replay.points, replay.answered, correct, finished, JSON.stringify(results), keptLogs]
     );
     // Séance liée à une équipe : chaque bonne réponse verse un point au coffre, une seule fois (on ne verse que
     // ce qui dépasse les points déjà crédités — le journal est cumulatif et renvoyé à chaque carte).
@@ -198,6 +207,7 @@ async function buildState(code, deviceId) {
         lang: session.lang,
         themeName: session.theme_name,
         modes: session.modes,
+        cardCount: session.event_ids.length,
         total: ClassModes.totalRounds(session.modes, deckOf(session)),
         isTeacher,
         playerCount: ranked.length,

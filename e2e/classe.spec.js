@@ -226,6 +226,53 @@ test('une carte absente de ce pack, ou dont la date a changé, se joue avec la f
     expect(await page.evaluate(() => placedEvents.length)).toBe(2);
 });
 
+test('reconnexion : une page rechargée en pleine séance ramène l\'élève à la manche où il s\'était arrêté', async ({ page }) => {
+    await openThemeModes(page, 'thm_be');
+    const ids = await paquetDe8(page);
+    const trois = [0, 1, 2].map(() => ({ slotIndex: 0, elapsedMs: 3000 }));
+    const etat = { courant: { code: 'ABC234', status: 'running', total: 7, isTeacher: false, players: [] }, reponses: {
+        submit: { body: {} },
+        join: { body: { status: 'running', lang: 'fr', themeName: 'Belgique', eventIds: ids, modes: ['frise'],
+            resume: { answered: 3, score: 120, results: { frise: [true, false, true] }, logs: { frise: trois } } } } } };
+    const appels = await fauxServeur(page, etat);
+    // L'appareil se souvient de la séance (écrite à l'entrée de l'élève) ; la page est ensuite rechargée de force.
+    await page.evaluate(() => localStorage.setItem('historiaxe.classSession', JSON.stringify({ role: 'student', code: 'ABC234', name: 'Léa', at: Date.now() })));
+    await page.reload();
+    await expect(page.locator('#screen-game')).toBeVisible({ timeout: 15000 });
+    expect(appels.find(a => a.action === 'join')).toMatchObject({ code: 'ABC234', name: 'Léa' });
+    // Les trois cartes déjà jouées sont dans la frise avec l'ancre ; la quatrième est en main ; le journal est retrouvé.
+    const etatJeu = await page.evaluate(() => ({ placees: placedEvents.length, enMain: eventToPlace.id, journal: classRoundLog.length, mode: currentMode }));
+    expect(etatJeu).toEqual({ placees: 4, enMain: ids[4], journal: 3, mode: 'class' });
+    // La manche suivante s'envoie avec le journal complet (4 entrées), pas seulement la nouvelle.
+    await page.locator('#timeline button.slot').first().click();
+    await page.waitForFunction(() => classRoundLog.length === 4, null, { timeout: 6000 });
+    const dernier = appels.filter(a => a.action === 'submit').pop();
+    expect(dernier.logs.frise).toHaveLength(4);
+});
+
+test('reconnexion : une séance terminée n\'est pas rouverte, et la trace est effacée', async ({ page }) => {
+    await openThemeModes(page, 'thm_be');
+    const etat = { courant: { code: 'ABC234', status: 'ended', modes: ['frise'], total: 7, isTeacher: true, players: [] }, reponses: {} };
+    await fauxServeur(page, etat);
+    await page.evaluate(() => localStorage.setItem('historiaxe.classSession', JSON.stringify({ role: 'teacher', code: 'ABC234', name: '', at: Date.now() })));
+    await page.reload();
+    await expect(page.locator('#screen-categories')).toBeVisible({ timeout: 15000 });
+    await page.waitForFunction(() => !localStorage.getItem('historiaxe.classSession'), null, { timeout: 8000 });
+    expect(await visibleScreen(page)).toBe('screen-categories');
+});
+
+test('reconnexion : l\'enseignant dont la page a été rechargée retrouve son tableau', async ({ page }) => {
+    await openThemeModes(page, 'thm_be');
+    const etat = { courant: { code: 'ABC234', status: 'running', lang: 'fr', themeName: 'Belgique', modes: ['frise'], cardCount: 8, total: 7, isTeacher: true, playerCount: 1,
+        players: [{ rank: 1, name: 'Léa', score: 300, answered: 3, correct: 3, finished: false }], totals: { correct: 3, wrong: 0 }, recap: [] }, reponses: {} };
+    await fauxServeur(page, etat);
+    await page.evaluate(() => localStorage.setItem('historiaxe.classSession', JSON.stringify({ role: 'teacher', code: 'ABC234', name: '', at: Date.now() })));
+    await page.reload();
+    await expect(page.locator('#class-panel-live')).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('#class-board .class-row')).toContainText('Léa');
+    await expect(page.locator('#class-end-btn')).toBeVisible();
+});
+
 test('enseignant : les modes se cochent un par ligne, la frise d\'abord ; le dernier coché ne se décoche pas ; l\'ordre peut être aléatoire', async ({ page }) => {
     await openThemeModes(page, 'thm_be');
     const etat = { courant: { code: 'ABC234', status: 'lobby', total: 7, isTeacher: true, players: [] }, reponses: { create: { body: { code: 'ABC234' } } } };

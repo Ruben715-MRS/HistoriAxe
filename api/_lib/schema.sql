@@ -242,6 +242,8 @@ alter table class_sessions add column if not exists team_code text;
 -- Les modes enchaînés pendant la séance, dans l'ordre de jeu (js/classModes.js).
 alter table class_sessions add column if not exists modes jsonb not null default '["frise"]'::jsonb;
 alter table class_players add column if not exists credited smallint not null default 0;
+-- Le journal cumulatif de l'élève, gardé tel qu'il l'a envoyé : il le retrouve s'il se reconnecte en cours de séance.
+alter table class_players add column if not exists logs jsonb not null default '{}'::jsonb;
 
 -- Historique des parties d'un compte (voir api/account.js, api/_lib/history.js). Une ligne par partie ;
 -- client_id (fourni par l'appareil) rend l'envoi idempotent.
