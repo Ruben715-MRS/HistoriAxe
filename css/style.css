@@ -10160,6 +10160,58 @@ body[data-view-profile="religieux"] .league-btn {
     font-size: 16px; /* sous 16 px, iOS zoome à la saisie */
 }
 
+/* Le bandeau de l'enseignant pendant la séance : collé en haut, le code se lit de loin et reste à portée de scan. */
+.class-live-join {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--card-shadow);
+}
+
+.class-live-join .class-live-qr {
+    flex: 0 0 auto;
+    width: 84px;
+    padding: 5px;
+}
+
+.class-live-join-text {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.class-live-join .class-live-code {
+    font-size: clamp(26px, 9vw, 44px);
+}
+
+.class-live-join.is-locked .class-live-qr {
+    opacity: 0.25;
+}
+
+.class-live-join.is-locked .class-live-code {
+    opacity: 0.35;
+    text-decoration: line-through;
+}
+
+.class-live-lock {
+    flex: 0 0 auto;
+    max-width: 130px;
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+@media (max-width: 420px) {
+    .class-live-join { flex-wrap: wrap; justify-content: center; }
+    .class-live-join .class-live-lock { max-width: none; width: 100%; }
+}
+
 .class-code-kicker {
     font-size: 12px;
     font-weight: 700;

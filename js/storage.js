@@ -783,6 +783,7 @@ function onboardingSave(data) {
 // Identifiant d'appareil généré une seule fois, au tout premier lancement :
 // c'est l'identité utilisée par le backend (voir api/_lib/players.js) pour
 // retrouver/mettre à jour un joueur, sans compte ni mot de passe.
+var fallbackDeviceId = null;
 function getOrCreateDeviceId() {
     try {
         var existing = localStorage.getItem(DEVICE_ID_KEY);
@@ -799,7 +800,10 @@ function getOrCreateDeviceId() {
     } catch (e) {
         // localStorage indisponible (navigation privée stricte...) : on
         // retombe sur un identifiant de session, non persistant.
-        return 'anon-' + Date.now() + '-' + Math.floor(Math.random() * 1e6);
+        // Le MÊME à chaque appel : sinon chaque requête arrive sous une identité différente (en classe, l'élève
+        // rejoint la séance sous un identifiant puis joue sous d'autres, et le serveur ne le reconnaît plus).
+        if (!fallbackDeviceId) fallbackDeviceId = 'anon-' + Date.now() + '-' + Math.floor(Math.random() * 1e6);
+        return fallbackDeviceId;
     }
 }
 

@@ -24,6 +24,28 @@ let classRoundLog = [];  // journal cumulatif des placements de la frise (voir c
 let classLogs = {};      // les journaux de tous les modes : { frise: classRoundLog, fil: [...], ... }
 let classEventIndex = null;
 
+// --- La séance en cours, gardée sur l'appareil -------------------------------------
+// Une page rechargée (mise à jour de l'app, iPhone verrouillé, onglet remis au premier plan) perd tout ce qui est en
+// mémoire : sans cette trace, l'élève se retrouvait dehors, sans moyen de revenir. Elle ne vit que le temps d'une séance.
+const CLASS_SAVED_KEY = 'historiaxe.classSession';
+const CLASS_SAVED_MAX_AGE_MS = 2 * 24 * 3600 * 1000; // une séance est purgée du serveur après deux jours
+let classResumeTries = 0;
+
+function classSavedLoad() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(CLASS_SAVED_KEY));
+        if (!saved || typeof saved.code !== 'string' || (saved.role !== 'student' && saved.role !== 'teacher')) return null;
+        if (!(Date.now() - saved.at < CLASS_SAVED_MAX_AGE_MS)) return null;
+        return saved;
+    } catch (e) { return null; }
+}
+function classSavedSet(role, code, name) {
+    try { localStorage.setItem(CLASS_SAVED_KEY, JSON.stringify({ role, code, name: name || '', at: Date.now() })); } catch (e) { /* stockage indisponible : pas de reprise, c'est tout */ }
+}
+function classSavedClear() {
+    try { localStorage.removeItem(CLASS_SAVED_KEY); } catch (e) { }
+}
+
 // --- Aides -------------------------------------------------------------------
 function classEventsById() {
     if (!classEventIndex || classEventIndex.source !== window.bdd) {
@@ -187,6 +209,7 @@ function classCreate() {
         btn.disabled = false;
         if (!res.ok) { classSetError('class-setup-error', res.status === 400 && res.error ? res.error : t('classroom.error')); return; }
         classState.code = res.data.code;
+        classSavedSet('teacher', res.data.code);
         classState.eventIds = deck.map(e => e.id);
         classState.modes = modes;
         classState.themeName = theme ? theme.nom : '';
@@ -246,37 +269,109 @@ function classJoin() {
         btn.disabled = false;
         if (!res.ok) { classSetError('class-join-error', res.status && res.error ? res.error : t('classroom.error')); return; }
         if (typeof pseudoSave === 'function') pseudoSave(name);
-        classState.code = code.toUpperCase().replace(/[\s-]+/g, '');
-        classState.eventIds = res.data.eventIds;
-        classState.modes = ClassModes.sanitizeModes(res.data.modes);
-        classState.themeName = res.data.themeName;
-        classState.status = res.data.status;
-        classState.cards = new Map((Array.isArray(res.data.cards) ? res.data.cards : [])
-            .filter(c => c && typeof c.id === 'string' && typeof c.date === 'number' && typeof c.titre === 'string')
-            .map(c => [c.id, c]));
-        // Une carte que ni ce pack ni le serveur ne fournit n'est pas jouable : mieux vaut le dire que bloquer en cours de route.
-        if (classState.eventIds.some(id => !classCard(id))) {
-            classSetError('class-join-error', t('classroom.outdated'));
-            classLeave(true);
-            return;
-        }
-        document.getElementById('class-title').innerText = classState.themeName;
-        document.getElementById('class-subtitle').innerText = t('classroom.lobby_student');
-        if (res.data.status === 'running') { classBeginPlay(); return; }
-        classRenderLobby({ players: [], total: classState.eventIds.length - 1 });
-        classShowPanel('lobby');
-        classStartPolling();
+        if (!classEnterAsStudent(code.toUpperCase().replace(/[\s-]+/g, ''), name, res.data)) classSetError('class-join-error', t('classroom.outdated'));
     });
 }
 
-function classBeginPlay() {
+// L'élève est accepté : on installe la séance et on l'envoie au salon, ou dans la partie si elle a déjà commencé
+// (avec ce qu'il y avait déjà joué, s'il revient). Faux si le paquet n'est pas jouable ici.
+function classEnterAsStudent(code, name, data) {
+    classState.code = code;
+    classState.eventIds = data.eventIds;
+    classState.modes = ClassModes.sanitizeModes(data.modes);
+    classState.themeName = data.themeName;
+    classState.status = data.status;
+    classState.cards = new Map((Array.isArray(data.cards) ? data.cards : [])
+        .filter(c => c && typeof c.id === 'string' && typeof c.date === 'number' && typeof c.titre === 'string')
+        .map(c => [c.id, c]));
+    // Une carte que ni ce pack ni le serveur ne fournit n'est pas jouable : mieux vaut le dire que bloquer en cours de route.
+    if (classState.eventIds.some(id => !classCard(id))) {
+        classSavedClear();
+        classLeave(true);
+        return false;
+    }
+    classSavedSet('student', code, name);
+    document.getElementById('class-title').innerText = classState.themeName;
+    document.getElementById('class-subtitle').innerText = t('classroom.lobby_student');
+    if (data.status === 'running') { classBeginPlay(data.resume); return true; }
+    classRenderLobby({ players: [], total: classState.eventIds.length - 1 });
+    classShowPanel('lobby');
+    classStartPolling();
+    return true;
+}
+
+// --- Reconnexion ---------------------------------------------------------------------
+// Au lancement de l'app : si une séance était en cours sur cet appareil, on y retourne. L'élève reprend à la manche
+// où il s'était arrêté ; l'enseignant retrouve son tableau.
+function classResumeSaved() {
+    const saved = classSavedLoad();
+    if (!saved || classState) return false;
+    if (typeof HistoriAxeAPI === 'undefined' || !HistoriAxeAPI.isConfigured()) return false;
+    const again = () => { if (++classResumeTries <= 6 && !classState) setTimeout(classResumeSaved, 3000); };
+    const deviceId = getOrCreateDeviceId();
+    if (saved.role === 'teacher') {
+        HistoriAxeAPI.getClassroom(saved.code, deviceId).then(res => {
+            if (classState) return;
+            if (!res.ok) { if (res.status === 404) classSavedClear(); else again(); return; }
+            const state = res.data;
+            if (state.status === 'ended' || !state.isTeacher) { classSavedClear(); return; }
+            classLeave(true);
+            classState = { role: 'teacher', code: saved.code, status: state.status, timer: null, modeSel: state.modes, modes: state.modes, themeName: state.themeName, eventIds: null };
+            document.getElementById('class-title').innerText = state.themeName || t('classroom.title');
+            classShowPanel(state.status === 'lobby' ? 'lobby' : 'live');
+            showScreen('screen-class', 'fade');
+            classApplyState(state);
+            classStartPolling();
+            showToast(t('classroom.resumed_teacher'), 3000);
+        });
+        return true;
+    }
+    HistoriAxeAPI.classroom('join', { code: saved.code, deviceId, name: saved.name || pseudoLoad() || '?' }).then(res => {
+        if (classState) return;
+        if (!res.ok) {
+            // Terminée, introuvable : on n'y revient pas. Réseau coupé ou serveur occupé : on réessaie quelques fois.
+            if (res.status === 404 || res.status === 409 || res.status === 400) classSavedClear(); else again();
+            return;
+        }
+        classState = { role: 'student', code: null, status: 'join', timer: null, playing: false, eventIds: null };
+        showScreen('screen-class', 'fade');
+        if (classEnterAsStudent(saved.code, saved.name, res.data)) {
+            showToast(t('classroom.resumed'), 3000);
+        } else {
+            classShowPanel('join');
+            classSetError('class-join-error', t('classroom.outdated'));
+        }
+    });
+    return true;
+}
+
+// `resume` (élève qui revient) : { logs, results } renvoyés par le serveur. `classState.done[mode]` = les manches déjà
+// jouées de chaque mode (les résultats que le serveur a notés), `classState.doneResults[mode]` = leur réussite.
+function classBeginPlay(resume) {
     if (!classState || classState.playing) return;
     classState.playing = true;
     classStopPolling();
-    classRoundLog = [];
-    classLogs = { frise: classRoundLog };
+    const logs = resume && resume.logs && typeof resume.logs === 'object' ? resume.logs : {};
+    const results = resume && resume.results && typeof resume.results === 'object' ? resume.results : {};
+    classState.done = {};
+    classState.doneResults = {};
+    classLogs = {};
+    (classState.modes || []).forEach(mode => {
+        const played = Array.isArray(results[mode]) ? results[mode] : [];
+        classState.done[mode] = played.length;
+        classState.doneResults[mode] = played;
+        // Le journal repart de ce que le serveur a compté : une réponse à moitié donnée (écart) est rejouée.
+        classLogs[mode] = (Array.isArray(logs[mode]) ? logs[mode] : []).slice(0, played.length);
+    });
+    classRoundLog = classLogs.frise || [];
+    classLogs.frise = classRoundLog;
     classState.modeIdx = -1;
     classNextMode();
+}
+
+// La manche où reprendre dans un mode : 0 pour un élève qui n'a rien joué.
+function classResumeRound(mode) {
+    return (classState && classState.done && classState.done[mode]) || 0;
 }
 
 // L'élève est en train de jouer un des modes de la séance (et n'a pas fini).
@@ -289,7 +384,13 @@ function classNextMode() {
     classState.modeIdx++;
     // Un mode qui ne peut bâtir aucune manche sur ce paquet (« L'intrus » sur trop peu de cartes) est passé.
     const cards = classDeckEvents();
-    while (classState.modeIdx < classState.modes.length && !ClassModes.roundsFor(classState.modes[classState.modeIdx], cards)) classState.modeIdx++;
+    // (ou déjà joué en entier : l'élève qui se reconnecte ne refait pas ce que le serveur a noté).
+    while (classState.modeIdx < classState.modes.length) {
+        const m = classState.modes[classState.modeIdx];
+        const total = ClassModes.roundsFor(m, cards);
+        if (total && classResumeRound(m) < total) break;
+        classState.modeIdx++;
+    }
     if (classState.modeIdx >= classState.modes.length) { classFinishPlay(); return; }
     const mode = classState.modes[classState.modeIdx];
     classState.activeMode = mode;
@@ -311,7 +412,8 @@ function classStartMode(mode) {
     comboMultiplier = 1.0;
     const dates = cards.map(e => e.date);
     currentGameSpan = Math.max(1, Math.max(...dates) - Math.min(...dates));
-    classLogs[mode] = [];
+    const from = classResumeRound(mode);
+    classLogs[mode] = (classLogs[mode] || []).slice(0, from);
     // Les aides propres à la partie libre (indice du fil, 50/50 du quiz) n'existent pas en classe.
     ['screen-fil', 'screen-quiz'].forEach(id => {
         const screen = document.getElementById(id);
@@ -320,7 +422,7 @@ function classStartMode(mode) {
     if (mode === 'fil') {
         currentMode = 'fil';
         filEvents = cards.slice(1);
-        filIndex = 0;
+        filIndex = from;
         showScreen('screen-fil');
         renderFilQuestion();
     } else if (mode === 'ecart') {
@@ -331,7 +433,7 @@ function classStartMode(mode) {
             const eventB = cards[2 * r + 1];
             ecartQuestions.push({ eventA, eventB, gap: Math.abs(eventA.date - eventB.date) });
         }
-        ecartIndex = 0;
+        ecartIndex = from;
         showScreen('screen-ecart');
         renderEcartQuestion();
     } else if (mode === 'avap') {
@@ -341,13 +443,13 @@ function classStartMode(mode) {
             const right = get(q.rightId);
             return { left, right, correctEvt: left.date < right.date ? left : right };
         });
-        avapIndex = 0;
+        avapIndex = from;
         showScreen('screen-avant-apres');
         renderAvapQuestion();
     } else if (mode === 'quiz') {
         currentMode = 'quiz';
         quizQuestions = rounds.map(q => ({ type: q.type, correct: get(q.correctId), distractorEvents: q.distractorIds.map(get) }));
-        quizIndex = 0;
+        quizIndex = from;
         quizFiftyLeft = 0;
         document.getElementById('quiz-fifty-count').innerText = '(0)';
         showScreen('screen-quiz');
@@ -355,7 +457,7 @@ function classStartMode(mode) {
     } else if (mode === 'ordre') {
         currentMode = 'ordre';
         ordreRounds = rounds.map(q => ({ cards: q.cardIds.map(get), solution: q.solution }));
-        ordreIndex = 0;
+        ordreIndex = from;
         ordreAttempt = [];
         currentRoundSize = ordreRounds.length;
         currentGameSpan = 1;
@@ -364,7 +466,7 @@ function classStartMode(mode) {
     } else if (mode === 'curseur') {
         currentMode = 'curseur';
         curseurRounds = rounds.map(q => ({ event: get(q.eventId), min: q.min, max: q.max, tolerance: q.tolerance }));
-        curseurIndex = 0;
+        curseurIndex = from;
         currentRoundSize = curseurRounds.length;
         currentGameSpan = Math.max(1, curseurRounds[0].tolerance * 3);
         const range = document.getElementById('curseur-range');
@@ -375,10 +477,11 @@ function classStartMode(mode) {
         // Sans chronomètre en classe : une série fixe d'énoncés « vrai ou faux », la même pour tous.
         currentMode = 'blitz';
         blitzPool = cards;
-        blitzQueue = rounds.map(q => ({ left: get(q.leftId), right: get(q.rightId), answer: q.answer, pairKey: '' }));
+        blitzQueue = rounds.map(q => ({ left: get(q.leftId), right: get(q.rightId), answer: q.answer, pairKey: '' })).slice(from);
         blitzCurrent = null;
-        blitzRight = 0;
-        blitzWrong = 0;
+        // Les énoncés déjà joués comptent : le journal du blitz est indexé par blitzRight + blitzWrong.
+        blitzRight = ((classState.doneResults && classState.doneResults.blitz) || []).filter(Boolean).length;
+        blitzWrong = from - blitzRight;
         currentRoundSize = 0;
         currentGameSpan = 1;
         blitzDeadline = Date.now() + 24 * 3600 * 1000;
@@ -393,7 +496,7 @@ function classStartMode(mode) {
             kind: q.kind, axis: q.axis, options: q.optionIds.map(get), intruderId: q.intruderId,
             groupIds: q.optionIds.filter(id => id !== q.intruderId)
         }));
-        intrusIndex = 0;
+        intrusIndex = from;
         currentRoundSize = intrusQuestions.length;
         currentGameSpan = 1;
         showScreen('screen-intrus');
@@ -417,10 +520,17 @@ function classOnEcartGuess(index, value) {
 }
 
 // Envoie les journaux cumulatifs ; le serveur les rejoue.
-function classSubmitProgress() {
+// Un envoi perdu (réseau, serveur occupé) est repris peu après : le journal étant cumulatif, le renvoyer est sans danger.
+function classSubmitProgress(attempt) {
     if (!classState || typeof HistoriAxeAPI === 'undefined') return;
+    const code = classState.code;
     HistoriAxeAPI.classroom('submit', {
-        code: classState.code, deviceId: getOrCreateDeviceId(), logs: classLogs
+        code, deviceId: getOrCreateDeviceId(), logs: classLogs
+    }).then(res => {
+        const transient = !res.ok && (!res.status || res.status >= 500);
+        if (transient && (attempt || 0) < 4 && classState && classState.code === code) {
+            setTimeout(() => { if (classState && classState.code === code) classSubmitProgress((attempt || 0) + 1); }, 3000);
+        }
     });
 }
 
@@ -455,7 +565,7 @@ function classPollOnce() {
         if (!classState || classState.code !== code) return; // on a quitté entre-temps
         if (!res.ok) {
             // Séance purgée ou introuvable : on arrête de l'interroger.
-            if (res.status === 404) { classStopPolling(); classSetError('class-live-error', t('classroom.gone')); }
+            if (res.status === 404) { classStopPolling(); classSavedClear(); classSetError('class-live-error', t('classroom.gone')); }
             return;
         }
         classApplyState(res.data);
@@ -474,7 +584,9 @@ function classApplyState(state) {
         classShowPanel('live');
         classRenderBoard(state);
     }
-    if (state.status === 'ended') classStopPolling();
+    // L'élève a fini mais le serveur n'a pas reçu sa dernière manche (envoi perdu) : on la renvoie.
+    if (classState.role === 'student' && classState.finished && state.me && !state.me.finished && state.status === 'running') classSubmitProgress();
+    if (state.status === 'ended') { classStopPolling(); classSavedClear(); }
 }
 
 // --- Lien et QR code (enseignant) ------------------------------------------------
@@ -486,14 +598,50 @@ function classRenderShare(code) {
     block.classList.toggle('hidden', !code);
     if (!code || block.dataset.code === code) return; // le salon se redessine toutes les 2,5 s
     block.dataset.code = code;
+    document.getElementById('class-link').value = classQrInto('class-qr', code);
+}
+
+// Dessine le QR code de la séance dans l'élément donné et renvoie le lien qu'il porte.
+function classQrInto(elementId, code) {
     const origin = /^https?:$/.test(location.protocol) ? location.origin : CLASS_WEB_ORIGIN;
     const link = ClassLink.joinLink(origin, code);
     const qr = qrcode(0, 'M');
     qr.addData(link);
     qr.make();
     // Le SVG ne contient que la matrice du QR code : rien de saisi par un élève n'y entre.
-    document.getElementById('class-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
-    document.getElementById('class-link').value = link;
+    document.getElementById(elementId).innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    return link;
+}
+
+// Le bandeau de l'enseignant pendant la séance : code, QR code, et le bouton qui ferme ou rouvre les arrivées.
+function classRenderLiveJoin(state) {
+    const box = document.getElementById('class-live-join');
+    const show = classState.role === 'teacher' && state.status === 'running' && !!classState.code;
+    box.classList.toggle('hidden', !show);
+    if (!show) return;
+    classState.locked = !!state.locked;
+    const codeEl = document.getElementById('class-live-code');
+    codeEl.innerText = classState.code;
+    codeEl.setAttribute('aria-label', t('classroom.code_aria', { code: classState.code.split('').join(' ') }));
+    if (box.dataset.code !== classState.code) {
+        box.dataset.code = classState.code;
+        classQrInto('class-live-qr', classState.code);
+    }
+    box.classList.toggle('is-locked', classState.locked);
+    document.getElementById('class-live-join-kicker').innerText = t(classState.locked ? 'classroom.locked_notice' : 'classroom.live_code_kicker');
+    document.getElementById('class-lock-btn').innerText = t(classState.locked ? 'classroom.lock_open' : 'classroom.lock_close');
+}
+
+function classToggleLock() {
+    if (!classState || classState.role !== 'teacher') return;
+    const btn = document.getElementById('class-lock-btn');
+    btn.disabled = true;
+    HistoriAxeAPI.classroom('lock', { code: classState.code, deviceId: getOrCreateDeviceId(), locked: !classState.locked }).then(res => {
+        btn.disabled = false;
+        if (!res.ok) { classSetError('class-live-error', t('classroom.error')); return; }
+        classSetError('class-live-error', '');
+        classPollOnce();
+    });
 }
 
 function classCopyLink() {
@@ -515,10 +663,11 @@ function classCopyLink() {
 // ne rouvre pas le salon sans raison.
 function classOpenFromLink() {
     const code = ClassLink.codeFromSearch(location.search);
-    if (!code) return;
+    if (!code) return false;
     history.replaceState(null, '', location.pathname);
     openClassJoin();
     document.getElementById('class-code-input').value = code;
+    return true;
 }
 
 function classRenderLobby(state) {
@@ -542,7 +691,8 @@ function classRenderLobby(state) {
     document.getElementById('class-start-btn').disabled = !(state.players || []).length;
     if (teacher) {
         document.getElementById('class-title').innerText = classState.themeName || t('classroom.title');
-        document.getElementById('class-subtitle').innerText = t('classroom.total_cards', { count: classState.eventIds ? classState.eventIds.length : 0 });
+        const cardCount = state.cardCount || (classState.eventIds ? classState.eventIds.length : 0);
+        document.getElementById('class-subtitle').innerText = t('classroom.total_cards', { count: cardCount });
     }
 }
 
@@ -578,6 +728,7 @@ function classRenderBoard(state) {
         board.appendChild(li);
     });
 
+    classRenderLiveJoin(state);
     classRenderMeter(state);
     classRenderPodium(state);
 
@@ -696,7 +847,10 @@ function classLeave(quiet) {
         if (screen) screen.classList.remove('is-class');
     });
     if (quiet === true) return;
+    classSavedClear(); // sortie voulue : on ne ramènera pas l'élève de force
     if (wasPlaying || currentMode === 'class') { resetPlacementAnimationState(); stopTimer(); }
     // L'enseignant revient à l'écran des modes d'où il est parti, l'élève aux catégories.
     showScreen(teacher ? 'screen-modes' : 'screen-categories', 'back');
+    // Une nouvelle version de l'app est arrivée pendant la séance (voir index.html) : on la prend maintenant.
+    if (window.__reloadAfterClass) { window.__reloadAfterClass = false; setTimeout(() => window.location.reload(), 400); }
 }

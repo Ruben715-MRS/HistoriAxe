@@ -72,7 +72,7 @@
         f = f || {};
         var q = active(f.query) ? normalize(f.query) : '';
         return Data.CONSISTOIRE_POISSONS.filter(function (p) {
-            if (q && normalize(p.fr + ' ' + (p.alias || '') + ' ' + (p.excl || '') + ' ' + (p.note || '')).indexOf(q) === -1) return false;
+            if (q && normalize(p.fr + ' ' + (p.lat || '') + ' ' + (p.alias || '') + ' ' + (p.excl || '') + ' ' + (p.note || '')).indexOf(q) === -1) return false;
             return true;
         });
     }

@@ -3340,6 +3340,15 @@
         </section>
 
         <section id="class-panel-live" class="class-panel hidden">
+            <!-- Enseignant : le code reste affiché pendant la séance, pour que d'autres élèves puissent la rejoindre. -->
+            <div class="class-live-join hidden" id="class-live-join">
+                <div class="class-qr class-live-qr" id="class-live-qr" role="img" data-i18n-attr="aria-label:classroom.qr_aria" aria-label="QR code pour rejoindre la séance"></div>
+                <div class="class-live-join-text">
+                    <div class="class-code-kicker" id="class-live-join-kicker" data-i18n="classroom.live_code_kicker">Rejoindre en cours de route</div>
+                    <div class="class-code class-live-code" id="class-live-code" role="img"></div>
+                </div>
+                <button type="button" class="btn class-live-lock" id="class-lock-btn" onclick="classToggleLock()" data-i18n="classroom.lock_close">Fermer les arrivées</button>
+            </div>
             <p class="class-status" id="class-live-status" role="status"></p>
             <div class="class-meter hidden" id="class-meter" role="img">
                 <span class="class-meter-bar"><span class="class-meter-good"></span><span class="class-meter-bad"></span></span>
@@ -5217,6 +5226,9 @@
                         let refreshing = false;
                         navigator.serviceWorker.addEventListener('controllerchange', () => {
                             if (refreshing) return;
+                            // Pas en pleine séance de classe : recharger la page sortait l'élève (ou l'enseignant) de la
+                            // séance au beau milieu de la partie. On attend qu'il la quitte (voir classLeave).
+                            if (typeof classState !== 'undefined' && classState) { window.__reloadAfterClass = true; return; }
                             refreshing = true;
                             window.location.reload();
                         });

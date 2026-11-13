@@ -350,6 +350,7 @@ function foodRenderFishRows() {
         const head = foodNode('div', 'kor-card-head');
         head.appendChild(foodNode('span', 'kor-situation', p.fr));
         card.appendChild(head);
+        if (p.lat) card.appendChild(foodNode('p', 'tool-small kor-ref', t('tools.food_land_lat', { lat: p.lat })));
         if (p.alias) card.appendChild(foodNode('p', 'tool-small', t('tools.food_fish_alias', { alias: p.alias })));
         if (p.excl) card.appendChild(foodNode('p', 'tool-small food-fish-excl', t('tools.food_fish_excl', { excl: p.excl })));
         if (p.note) card.appendChild(foodNode('p', 'tool-small', p.note));
