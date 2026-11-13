@@ -110,7 +110,8 @@ window.onload = async () => {
     // Premier lancement : le choix du profil d'accueil, avant le tutoriel (js/app/first-profile.js).
     if (typeof profileChoiceNeeded === 'function' && profileChoiceNeeded()) showFirstProfileChooser();
     // Lien ou QR code d'une classe (?classe=CODE) : on ouvre directement le salon des élèves.
-    if (typeof classOpenFromLink === 'function') classOpenFromLink();
+    // Sinon, une séance de classe laissée en cours (page rechargée, appli rouverte) : on la reprend.
+    if (typeof classOpenFromLink === 'function' && !classOpenFromLink() && typeof classResumeSaved === 'function') classResumeSaved();
 
     // Hors-ligne : les fiches d'un pack découpé (js/pack.js) arrivent à la demande ; on réchauffe
     // le cache en arrière-plan pour qu'elles restent lisibles sans réseau. Jamais sur données

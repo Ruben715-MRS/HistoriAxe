@@ -1897,6 +1897,8 @@
     "error": "Impossible de joindre la séance pour le moment. Réessayez.",
     "outdated": "Votre application n'est pas à jour : relancez-la pour rejoindre cette séance.",
     "gone": "Cette séance n'existe plus.",
+    "resumed": "Séance retrouvée : vous reprenez là où vous en étiez.",
+    "resumed_teacher": "Séance retrouvée : voici votre tableau.",
     "share_help": "Les élèves scannent ce code ou ouvrent ce lien : leur code est déjà saisi.",
     "qr_aria": "QR code pour rejoindre la séance",
     "link_aria": "Lien pour rejoindre la séance",

@@ -1855,6 +1855,8 @@
     "error": "Can't reach the session right now. Try again.",
     "outdated": "Your app is out of date: restart it to join this session.",
     "gone": "This session no longer exists.",
+    "resumed": "Session found: you pick up where you left off.",
+    "resumed_teacher": "Session found: here is your board.",
     "share_help": "Students scan this code or open this link: their code is already filled in.",
     "qr_aria": "QR code to join the session",
     "link_aria": "Link to join the session",

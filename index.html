@@ -5140,6 +5140,9 @@
                         let refreshing = false;
                         navigator.serviceWorker.addEventListener('controllerchange', () => {
                             if (refreshing) return;
+                            // Pas en pleine séance de classe : recharger la page sortait l'élève (ou l'enseignant) de la
+                            // séance au beau milieu de la partie. On attend qu'il la quitte (voir classLeave).
+                            if (typeof classState !== 'undefined' && classState) { window.__reloadAfterClass = true; return; }
                             refreshing = true;
                             window.location.reload();
                         });

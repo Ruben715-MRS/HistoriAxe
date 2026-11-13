@@ -181,6 +181,17 @@ maybe('une séance de bout en bout : création, élèves, départ, rejeu, classe
     const partial = await call(handler, 'POST', { action: 'submit', code, deviceId: dev(1), logs: { frise: lea.slice(0, 3) } });
     assert.equal(partial.body.answered, 3);
     assert.equal(partial.body.finished, false);
+    // Léa perd sa connexion (page rechargée, téléphone verrouillé) : en rejoignant, elle retrouve sa progression et son journal.
+    const retour = await call(handler, 'POST', { action: 'join', code, deviceId: dev(1), name: 'Léa' });
+    assert.equal(retour.code, 200);
+    assert.equal(retour.body.resume.answered, 3);
+    assert.equal(retour.body.resume.results.frise.length, 3, 'manches déjà jouées, par mode');
+    assert.deepEqual(retour.body.resume.logs.frise, lea.slice(0, 3), 'le journal revient tel qu\'envoyé');
+    assert.equal(retour.body.status, 'running');
+    // Hugo, lui, n'a encore rien joué : rien à reprendre.
+    assert.equal((await call(handler, 'POST', { action: 'join', code, deviceId: dev(2), name: 'Hugo' })).body.resume, null);
+    // L'enseignant qui revient retrouve le nombre de cartes de la séance.
+    assert.equal((await call(handler, 'GET', { code, deviceId: TEACHER })).body.cardCount, deck.length);
     const full = await call(handler, 'POST', { action: 'submit', code, deviceId: dev(1), logs: { frise: lea } });
     assert.equal(full.body.finished, true);
     assert.ok(full.body.score > 0);
