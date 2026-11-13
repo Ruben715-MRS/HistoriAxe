@@ -532,3 +532,37 @@ test('boussole du Kotel : elle démarre seule quand le système n\'a pas de fen�
     const methods = await Promise.all([page.locator('#kotel-method-great').boundingBox(), page.locator('#kotel-method-rhumb').boundingBox()]);
     expect(Math.abs(methods[0].y - methods[1].y)).toBeLessThan(4);
 });
+
+test('barre de date sur une ligne ; calendrier avec les dates hébraïques ; l\'encadré du \'hamets entre « matin » et « journée »', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await ouvrirZmanim(page, MARSEILLE);
+    await page.waitForTimeout(900);
+    await page.locator('#zm-date').fill('2026-11-13');
+    await page.locator('#zm-date').dispatchEvent('change');
+    // précédent, date, suivant et « Aujourd'hui » : une seule ligne
+    const boxes = await Promise.all(['#zm-prev', '#zm-datebtn', '#zm-next', '#zm-today'].map((s) => page.locator(s).boundingBox()));
+    boxes.forEach((b) => expect(Math.abs(b.y + b.height / 2 - (boxes[1].y + boxes[1].height / 2))).toBeLessThan(10));
+    await expect(page.locator('#zm-datebtn')).toContainText('13 nov. 2026');
+    await expect(page.locator('#zm-datebtn')).toContainText('Kislev 5787');
+    // le calendrier : jour civil et jour hébraïque, mois hébraïques couverts
+    await page.locator('#zm-datebtn').click();
+    await expect(page.locator('#zm-cal')).toBeVisible();
+    await expect(page.locator('.zm-cal-title')).toContainText(/novembre 2026/i);
+    await expect(page.locator('.zm-cal-title')).toContainText('Kislev');
+    await expect(page.locator('.zm-cal-day[data-date="2026-11-13"]')).toContainText('13');
+    await expect(page.locator('.zm-cal-day[data-date="2026-11-13"]')).toContainText('ג׳');
+    await expect(page.locator('.zm-cal-day.is-selected')).toHaveCount(1);
+    await page.locator('#zm-cal-next').click();
+    await expect(page.locator('.zm-cal-title')).toContainText(/décembre 2026/i);
+    await page.locator('.zm-cal-day[data-date="2026-12-05"]').click();
+    await expect(page.locator('#zm-cal')).toHaveCount(0);
+    await expect(page.locator('#zm-datebtn')).toContainText('5 déc. 2026');
+    // veille de Pessa'h : l'encadré est entre le matin et la journée
+    await page.locator('#zm-date').fill('2027-04-21');
+    await page.locator('#zm-date').dispatchEvent('change');
+    const ordre = await page.locator('.zm-group, #zm-hamets').evaluateAll((els) => els.map((e) => e.id === 'zm-hamets' ? 'hamets' : e.querySelector('.zm-group-title').textContent));
+    expect(ordre.length).toBe(4);
+    expect(ordre[1]).toBe('hamets');
+    expect(ordre[0]).toContain('Matin');
+    expect(ordre[2]).toContain('Journée');
+});

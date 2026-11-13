@@ -372,6 +372,28 @@ function zmPlaceEditor(body) {
 }
 
 // --- Navigation de date -----------------------------------------------------------------------------------------------------------------
+let zmCalOpen = false;       // le calendrier (grégorien et hébraïque) est déplié
+let zmCalMonth = null;       // le mois affiché { year, month }
+
+function zmHebrewOfCivil(d) {
+    return HebrewCalendarCore.hebrewFromFixed(HebrewCalendarCore.fixedOfGregorian(d.year, d.month, d.day));
+}
+function zmHebrewMonthName(h) { return zmHe ? HebrewCalendarCore.monthHebrew(h.year, h.month) : hcalMonthName(h.year, h.month); }
+
+// « 13 nov. 2026 » et, dessous, « 4 Kislev 5787 »
+function zmDateButtonTexts() {
+    const lang = zmLocale();
+    const dt = new Date(Date.UTC(zmDate.year, zmDate.month - 1, zmDate.day));
+    let civil = zmIso(zmDate);
+    try { civil = new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(dt); } catch (e) { /* format par défaut */ }
+    let hebrew = '';
+    if (zmSupported(zmDate)) {
+        const h = zmHebrewOfCivil(zmDate);
+        hebrew = zmHe ? HebrewCalendarCore.hebrewNumeral(h.day) + ' ' + zmHebrewMonthName(h) + ' ' + HebrewCalendarCore.hebrewNumeral(h.year) : h.day + ' ' + zmHebrewMonthName(h) + ' ' + h.year;
+    }
+    return { civil: civil, hebrew: hebrew };
+}
+
 function zmDateNav(body) {
     const nav = zmEl('div', 'zm-datenav');
     const prev = zmEl('button', 'zm-nav-btn', '‹');
@@ -384,27 +406,113 @@ function zmDateNav(body) {
     next.id = 'zm-next';
     next.setAttribute('aria-label', t('tools.zm_next_day'));
     next.onclick = () => { zmDate = zmShift(zmDate, 1); zmRender(true); };
-    const pick = zmEl('input', 'tool-input zm-datepick');
+    // Le champ « date » natif reste dans la page (invisible) : il garde la valeur et sert de point d'entrée programmatique ; l'affichage et le choix
+    // passent par le bouton ci-dessous et le calendrier de l'application, qui montre aussi les dates hébraïques (le sélecteur du système ne le peut pas).
+    const pick = zmEl('input', 'zm-datepick-hidden');
     pick.type = 'date';
     pick.id = 'zm-date';
     pick.value = zmIso(zmDate);
     pick.min = HebrewCalendarCore.GREGORIAN_MIN + '-01-01';
     pick.max = HebrewCalendarCore.GREGORIAN_MAX + '-12-31';
-    pick.setAttribute('aria-label', t('tools.zm_pick_date'));
+    pick.tabIndex = -1;
+    pick.setAttribute('aria-hidden', 'true');
     pick.onchange = () => {
         const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(pick.value);
-        if (m) { zmDate = { year: +m[1], month: +m[2], day: +m[3] }; zmRender(true); }
+        if (m) { zmDate = { year: +m[1], month: +m[2], day: +m[3] }; zmCalOpen = false; zmRender(true); }
     };
-    const today = zmEl('button', 'tool-history-chip zm-today', zmHe ? ZM_HE.today : t('tools.zm_today'));
+    const texts = zmDateButtonTexts();
+    const open = zmEl('button', 'zm-datebtn');
+    open.type = 'button';
+    open.id = 'zm-datebtn';
+    open.setAttribute('aria-label', t('tools.zm_pick_date'));
+    open.setAttribute('aria-expanded', zmCalOpen ? 'true' : 'false');
+    open.appendChild(zmEl('strong', '', texts.civil));
+    if (texts.hebrew) { const he = zmEl('small', '', texts.hebrew); if (zmHe) he.lang = 'he'; open.appendChild(he); }
+    open.onclick = () => {
+        zmCalOpen = !zmCalOpen;
+        zmCalMonth = { year: zmDate.year, month: zmDate.month };
+        zmRender(true);
+    };
+    const today = zmEl('button', 'zm-today', zmHe ? ZM_HE.today : t('tools.zm_today'));
     today.type = 'button';
     today.id = 'zm-today';
     today.disabled = zmSameDay(zmDate, zmToday());
-    today.onclick = () => { zmDate = zmToday(); zmRender(true); };
+    today.onclick = () => { zmDate = zmToday(); zmCalOpen = false; zmRender(true); };
     nav.appendChild(prev);
-    nav.appendChild(pick);
+    nav.appendChild(open);
     nav.appendChild(next);
     nav.appendChild(today);
+    nav.appendChild(pick);
     body.appendChild(nav);
+    if (zmCalOpen && zmSupported(zmDate)) zmCalendar(body);
+}
+
+// Le calendrier d'un mois : le jour civil en grand, le jour hébraïque en petit dessous ; un point marque Roch 'Hodesh et les fêtes.
+function zmCalendar(body) {
+    const C = HebrewCalendarCore;
+    if (!zmCalMonth) zmCalMonth = { year: zmDate.year, month: zmDate.month };
+    const { year, month } = zmCalMonth;
+    const israel = ZmanimCore.inIsrael(zmPlace);
+    const panel = zmEl('section', 'zm-cal');
+    panel.id = 'zm-cal';
+    const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    const shiftMonth = (delta) => {
+        let y = year, m = month + delta;
+        if (m < 1) { m = 12; y--; } else if (m > 12) { m = 1; y++; }
+        if (y < C.GREGORIAN_MIN || y > C.GREGORIAN_MAX) return;
+        zmCalMonth = { year: y, month: m };
+        zmRender(true);
+    };
+    // l'en-tête : « novembre 2026 » et les mois hébraïques couverts
+    const head = zmEl('div', 'zm-cal-head');
+    const mk = (id, label, aria, delta) => { const b = zmEl('button', 'zm-cal-nav', label); b.type = 'button'; b.id = id; b.setAttribute('aria-label', aria); b.onclick = () => shiftMonth(delta); return b; };
+    head.appendChild(mk('zm-cal-prev', '‹', t('tools.zm_cal_prev'), -1));
+    const title = zmEl('div', 'zm-cal-title');
+    let monthName = year + '-' + String(month).padStart(2, '0');
+    try { monthName = new Intl.DateTimeFormat(zmLocale(), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, 1))); } catch (e) { /* format par défaut */ }
+    title.appendChild(zmEl('strong', '', monthName));
+    const hFirst = C.hebrewFromFixed(C.fixedOfGregorian(year, month, 1));
+    const hLast = C.hebrewFromFixed(C.fixedOfGregorian(year, month, daysInMonth));
+    const yearText = (h) => zmHe ? C.hebrewNumeral(h.year) : String(h.year);
+    let range = zmHebrewMonthName(hFirst);
+    if (hFirst.month !== hLast.month || hFirst.year !== hLast.year) range = (hFirst.year !== hLast.year ? zmHebrewMonthName(hFirst) + ' ' + yearText(hFirst) : zmHebrewMonthName(hFirst)) + ' – ' + zmHebrewMonthName(hLast) + ' ' + yearText(hLast);
+    else range += ' ' + yearText(hFirst);
+    const sub = zmEl('small', '', range);
+    if (zmHe) sub.lang = 'he';
+    title.appendChild(sub);
+    head.appendChild(title);
+    head.appendChild(mk('zm-cal-next', '›', t('tools.zm_cal_next'), 1));
+    panel.appendChild(head);
+    // les jours de la semaine, du dimanche au samedi (la semaine hébraïque : Chabbat est la dernière colonne)
+    const grid = zmEl('div', 'zm-cal-grid');
+    const dayLetters = zmHe ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'] : [0, 1, 2, 3, 4, 5, 6].map(d => {
+        try { return new Intl.DateTimeFormat(zmLocale(), { weekday: 'narrow', timeZone: 'UTC' }).format(new Date(Date.UTC(2023, 0, 1 + d))); } catch (e) { return ''; }
+    });
+    dayLetters.forEach((l, i) => { const e = zmEl('span', 'zm-cal-dow' + (i === 6 ? ' is-shabbat' : ''), l); grid.appendChild(e); });
+    const offset = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+    for (let i = 0; i < offset; i++) grid.appendChild(zmEl('span', 'zm-cal-empty', ''));
+    const today = zmToday();
+    for (let d = 1; d <= daysInMonth; d++) {
+        const fixed = C.fixedOfGregorian(year, month, d);
+        const info = C.dayInfo(fixed, israel);
+        const h = info.hebrew;
+        const cell = zmEl('button', 'zm-cal-day');
+        cell.type = 'button';
+        cell.dataset.date = zmIso({ year: year, month: month, day: d });
+        if (C.weekdayOf(fixed) === 6) cell.classList.add('is-shabbat');
+        if (zmSameDay({ year: year, month: month, day: d }, today)) cell.classList.add('is-today');
+        if (zmSameDay({ year: year, month: month, day: d }, zmDate)) { cell.classList.add('is-selected'); cell.setAttribute('aria-current', 'date'); }
+        if (info.feasts.length || info.roshChodesh) cell.classList.add('is-feast');
+        cell.appendChild(zmEl('span', 'zm-cal-civil', String(d)));
+        const he = zmEl('span', 'zm-cal-he', h.day === 1 ? zmHebrewMonthName(h) : C.hebrewNumeral(h.day));
+        he.lang = 'he';
+        cell.appendChild(he);
+        cell.setAttribute('aria-label', zmIso({ year: year, month: month, day: d }) + ' · ' + h.day + ' ' + hcalMonthName(h.year, h.month) + ' ' + h.year);
+        cell.onclick = () => { zmDate = { year: year, month: month, day: d }; zmCalOpen = false; zmRender(true); };
+        grid.appendChild(cell);
+    }
+    panel.appendChild(grid);
+    body.appendChild(panel);
 }
 
 // --- Les informations du jour ---------------------------------------------------------------------------------------------------------------
@@ -537,6 +645,8 @@ function zmDay(body) {
 
     // — Les horaires —
     ZM_GROUPS.forEach(group => {
+        // la veille de Pessa'h : l'encadré du 'hamets s'insère entre le matin et la journée, là où ses horaires comptent
+        if (group.id === 'day') zmHametsCard(body, fixed, h, israel);
         const card = zmEl('section', 'zm-group' + (zmHe ? ' is-he' : ''));
         if (zmHe) card.dir = 'rtl';
         card.appendChild(zmEl('h3', 'zm-group-title', group.icon + ' ' + zmL(group.id, 'zm_g_' + group.id)));
@@ -574,7 +684,6 @@ function zmDay(body) {
     if (zmHe) { hours.dir = 'rtl'; hours.lang = 'he'; }
     body.appendChild(hours);
 
-    zmHametsCard(body, fixed, h, israel);
     zmShabbatCard(body, israel);
     zmLevanaCard(body, h);
 }

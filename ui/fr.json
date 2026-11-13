@@ -3234,6 +3234,8 @@
     "zm_prev_day": "Jour précédent",
     "zm_next_day": "Jour suivant",
     "zm_pick_date": "Choisir une date",
+    "zm_cal_prev": "Mois précédent",
+    "zm_cal_next": "Mois suivant",
     "zm_today": "Aujourd'hui",
     "zm_out_of_range": "Les dates vont de {min} à {max}.",
     "zm_none_title": "Cet horaire n'existe pas à cette latitude ce jour-là",

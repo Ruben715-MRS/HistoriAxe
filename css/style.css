@@ -17408,10 +17408,32 @@ body[data-view-profile="religieux"] .league-btn {
 .zm-manual, .zm-options { display: flex; flex-direction: column; gap: 10px; }
 .zm-manual[open], .zm-options[open] { gap: 10px; }
 .zm-options { padding: 4px 14px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); }
-.zm-datenav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.zm-nav-btn { flex: none; width: 44px; height: 44px; border: 1px solid var(--border-soft); border-radius: 50%; background: var(--surface); color: var(--text-dark); font-size: 22px; line-height: 1; cursor: pointer; }
-.zm-datepick { flex: 1 1 150px; min-width: 150px; text-align: center; }
-.zm-today[disabled] { opacity: 0.45; cursor: default; }
+.zm-datenav { position: relative; display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; }
+.zm-nav-btn { flex: none; width: 30px; height: 40px; border: 0; background: none; color: var(--muted-text); font-size: 26px; line-height: 1; cursor: pointer; }
+.zm-datebtn { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 5px 8px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--text-dark); font: inherit; cursor: pointer; }
+.zm-datebtn strong { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.zm-datebtn small { font-size: 12px; color: var(--muted-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.zm-today { flex: none; padding: 7px 10px; border: 0; border-radius: 999px; background: var(--selected-tint); color: var(--primary-blue); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.zm-today[disabled] { opacity: 0.4; cursor: default; }
+.zm-datepick-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+/* Le calendrier : jour civil en grand, jour hébraïque en petit */
+.zm-cal { padding: 10px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); }
+.zm-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.zm-cal-title { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.zm-cal-title strong { font-size: 16px; text-transform: capitalize; color: var(--text-dark); }
+.zm-cal-title small { font-size: 12px; color: var(--muted-text); }
+.zm-cal-nav { flex: none; width: 36px; height: 36px; border: 0; background: none; color: var(--muted-text); font-size: 24px; line-height: 1; cursor: pointer; }
+.zm-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.zm-cal-dow { padding: 2px 0 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted-text); }
+.zm-cal-dow.is-shabbat { color: #b8860b; }
+.zm-cal-day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-height: 46px; padding: 2px 0; border: 0; border-radius: 10px; background: none; color: var(--text-dark); font: inherit; cursor: pointer; }
+.zm-cal-day.is-shabbat { background: rgba(254, 214, 91, 0.16); }
+.zm-cal-civil { font-size: 16px; font-weight: 600; line-height: 1.2; }
+.zm-cal-he { font-size: 11px; color: var(--muted-text); line-height: 1.2; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; }
+.zm-cal-day.is-feast::after { content: ''; position: absolute; top: 4px; inset-inline-end: 6px; width: 5px; height: 5px; border-radius: 50%; background: #d4a017; }
+.zm-cal-day.is-today { box-shadow: inset 0 0 0 1.5px var(--primary-blue); }
+.zm-cal-day.is-selected { background: var(--primary-blue); color: #fff; }
+.zm-cal-day.is-selected .zm-cal-he { color: rgba(255, 255, 255, 0.85); }
 
 .zm-hero { padding: 18px 16px 16px; border-radius: 22px; color: #fff; background: radial-gradient(120% 90% at 85% 0%, #2a5db0 0%, rgba(42, 93, 176, 0) 60%), linear-gradient(165deg, #001a4b 0%, #0a2766 100%); box-shadow: var(--card-shadow-hover); }
 .zm-hero-greg { margin: 0; font-size: 13px; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.82); text-transform: capitalize; }
