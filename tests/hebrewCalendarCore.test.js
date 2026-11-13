@@ -224,6 +224,44 @@ test('dayInfo : les fêtes du jour, le numéro de l\'Omer et Roch Hodesh', () =>
     assert.ok(first.feasts.some((f) => f.id === 'hanouka'));
 });
 
+test('yomTovEve : Roch Hachana (toujours deux jours), Yom Kippour (un jour), et le passage d\'Elloul à Tichri', () => {
+    // 29 Elloul 5786 (11 septembre 2026) : la veille de Roch Hachana 5787, qui dure deux jours en Israël comme en diaspora.
+    const erevRH = H.fixedOfGregorian(2026, 9, 11);
+    assert.equal(H.hebrewFromFixed(erevRH).day, 29);
+    assert.equal(H.hebrewFromFixed(erevRH).month, 'Elul');
+    const rhIsrael = H.yomTovEve(erevRH, true), rhDiaspora = H.yomTovEve(erevRH, false);
+    assert.equal(rhIsrael.id, 'rosh');
+    assert.equal(rhIsrael.end - rhIsrael.start, 1);   // deux jours
+    assert.deepEqual(rhIsrael, rhDiaspora);
+    // Yom Kippour : un seul jour, en Israël comme en diaspora.
+    const erevYK = H.fixedOfGregorian(2026, 9, 20);
+    const yk = H.yomTovEve(erevYK, true);
+    assert.equal(yk.id, 'kippour');
+    assert.equal(yk.start, yk.end);
+    // Un jour sans fête le lendemain : aucun segment.
+    assert.equal(H.yomTovEve(H.fixedOfGregorian(2026, 1, 20), false), null);
+});
+
+test('yomTovEve : Souccot et Pessa\'h ont du \'Hol HaMoed (un jour de Yom Tov de plus en diaspora, au début et, pour Pessa\'h, à la fin)', () => {
+    // Souccot (15 Tichri) : un jour de Yom Tov en Israël, deux en diaspora ; le reste (jusqu'au 21) est du 'Hol HaMoed, sans case.
+    const erevSouccot = H.fixedOfGregorian(2026, 9, 25);
+    const sIsrael = H.yomTovEve(erevSouccot, true), sDiaspora = H.yomTovEve(erevSouccot, false);
+    assert.equal(sIsrael.end - sIsrael.start, 0);
+    assert.equal(sDiaspora.end - sDiaspora.start, 1);
+    assert.equal(H.yomTovEve(erevSouccot + 1, true), null);   // le 2e jour (Hol HaMoed en Israël) n'est pas une veille de Yom Tov
+    // Pessa'h (5786) : deux segments de Yom Tov, au début et à la fin de la fête, séparés par le 'Hol HaMoed.
+    const segmentsIsrael = H.yomTovOfYear(5786, true).filter((s) => s.id === 'pessah');
+    const segmentsDiaspora = H.yomTovOfYear(5786, false).filter((s) => s.id === 'pessah');
+    assert.equal(segmentsIsrael.length, 2);
+    assert.equal(segmentsDiaspora.length, 2);
+    assert.equal(segmentsIsrael[0].end - segmentsIsrael[0].start, 0);
+    assert.equal(segmentsIsrael[1].end - segmentsIsrael[1].start, 0);
+    assert.equal(segmentsDiaspora[0].end - segmentsDiaspora[0].start, 1);
+    assert.equal(segmentsDiaspora[1].end - segmentsDiaspora[1].start, 1);
+    assert.equal(segmentsIsrael[1].start - segmentsIsrael[0].start, 6);     // 1er puis 7e jour
+    assert.equal(segmentsDiaspora[1].start - segmentsDiaspora[0].start, 6); // 1er-2e puis 7e-8e jour
+});
+
 test('les nombres en lettres hébraïques : 5787 → תשפ״ז, 25 → כ״ה, 15 → ט״ו, 16 → ט״ז, 30 → ל׳, 1 → א׳, 400 → ת׳', () => {
     assert.equal(H.hebrewNumeral(5787), 'תשפ״ז');
     assert.equal(H.hebrewNumeral(5784), 'תשפ״ד');

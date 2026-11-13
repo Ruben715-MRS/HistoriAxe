@@ -17487,6 +17487,18 @@ body[data-view-profile="religieux"] .league-btn {
 .zm-cal-day.is-selected { background: var(--primary-blue); color: #fff; }
 .zm-cal-day.is-selected .zm-cal-he { color: rgba(255, 255, 255, 0.85); }
 
+/* La case fine de l'entrée de Chabbat ou d'une fête : seulement sa veille, entre la date et la carte du jour (une seconde ligne pour une
+   fête de deux jours, en diaspora : l'allumage du second soir et la sortie complète de la fête). */
+.zm-eve { display: flex; flex-direction: column; gap: 4px; padding: 8px 14px; border-radius: 14px; color: #241a00; background: linear-gradient(160deg, #ffe088 0%, #fed65b 100%); box-shadow: var(--card-shadow); }
+.zm-eve-head { display: flex; align-items: baseline; gap: 6px; }
+.zm-eve-head strong { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+.zm-eve-name { font-size: 13px; color: #4a3a00; }
+.zm-eve-row { display: flex; align-items: center; gap: 8px; }
+.zm-eve-icon { flex: none; font-size: 14px; }
+.zm-eve-time { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.zm-eve-arrow { flex: 1 1 auto; text-align: center; color: #4a3a00; font-size: 13px; }
+.zm-eve[dir="rtl"] { text-align: right; }
+
 .zm-hero { padding: 18px 16px 16px; border-radius: 22px; color: #fff; background: radial-gradient(120% 90% at 85% 0%, #2a5db0 0%, rgba(42, 93, 176, 0) 60%), linear-gradient(165deg, #001a4b 0%, #0a2766 100%); box-shadow: var(--card-shadow-hover); }
 .zm-hero-greg { margin: 0; font-size: 13px; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.82); text-transform: capitalize; }
 .zm-hero-date { margin: 2px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
