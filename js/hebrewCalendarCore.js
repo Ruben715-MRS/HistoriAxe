@@ -228,12 +228,53 @@
 
     function feastIds() { return FEASTS.map(function (f) { return f.id; }); }
 
+    // --- Les Yom Tov (jours où le travail est interdit, à l'intérieur d'une fête) ----------------------------------------------------------
+    // Une fête à plusieurs jours (Souccot, Pessa'h) a des jours de 'Hol HaMoed (intermédiaires) qui ne sont pas des Yom Tov : seuls son
+    // début et, pour Pessa'h, sa fin, le sont. Renvoie les segments de Yom Tov d'une fête (kind 'moed', depuis feastsOf) : [[début, fin]]
+    // (jours fixes), de 1 ou 2 jours chacun selon `israel`. Les autres fêtes 'moed' (Roch Hachana, Yom Kippour, Chemini Atséret, Chavouot)
+    // n'ont pas de 'Hol HaMoed : toute la fête est un seul segment de Yom Tov.
+    function yomTovSegments(f, israel) {
+        if (f.id === 'souccot') return israel ? [[f.fixed, f.fixed]] : [[f.fixed, f.fixed + 1]];
+        if (f.id === 'pessah') return israel ? [[f.fixed, f.fixed], [f.last, f.last]] : [[f.fixed, f.fixed + 1], [f.last - 1, f.last]];
+        return [[f.fixed, f.last]];
+    }
+
+    // Tous les segments de Yom Tov d'une année hébraïque, triés : [{ id, start, end }] (jours fixes).
+    function yomTovOfYear(year, israel) {
+        var out = [];
+        feastsOf(year, israel).forEach(function (f) {
+            if (f.kind !== 'moed') return;
+            yomTovSegments(f, israel).forEach(function (seg) { out.push({ id: f.id, start: seg[0], end: seg[1] }); });
+        });
+        out.sort(function (a, b) { return a.start - b.start; });
+        return out;
+    }
+
+    // Vrai si le jour fixe donné est du 'Hol HaMoed (un jour intermédiaire, sans interdit de travail) à l'intérieur de la fête `f` (un
+    // élément de feastsOf, kind 'moed') : il appartient à la fête mais à aucun de ses segments de Yom Tov.
+    function isCholHamoed(f, israel, fixed) {
+        if (f.kind !== 'moed') return false;
+        return !yomTovSegments(f, israel).some(function (s) { return fixed >= s[0] && fixed <= s[1]; });
+    }
+
+    // Le segment de Yom Tov qui commence le lendemain du jour fixe donné (`fixed` est donc sa veille), ou null. Regarde aussi l'année
+    // hébraïque suivante en Elloul, pour la veille de Roch Hachana (qui commence une nouvelle année).
+    function yomTovEve(fixed, israel) {
+        var h = hebrewFromFixed(fixed);
+        var segments = yomTovOfYear(h.year, israel);
+        if (h.month === 'Elul') segments = segments.concat(yomTovOfYear(h.year + 1, israel));
+        var match = null;
+        segments.forEach(function (s) { if (s.start === fixed + 1) match = s; });
+        return match;
+    }
+
     return {
         GREGORIAN_MIN: GREGORIAN_MIN, GREGORIAN_MAX: GREGORIAN_MAX, HEBREW_MIN: HEBREW_MIN, HEBREW_MAX: HEBREW_MAX,
         MONTHS: MONTHS, LEAP_CYCLE_YEARS: LEAP_CYCLE_YEARS, FEASTS: FEASTS,
         monthData: monthData, leap: leap, cycleYear: cycleYear, monthsOf: monthsOf, monthLabelId: monthLabelId, monthHebrew: monthHebrew, yearInfo: yearInfo,
         hebrewFromFixed: hebrewFromFixed, gregorianToHebrew: gregorianToHebrew, hebrewToGregorian: hebrewToGregorian,
         isSupportedGregorian: isSupportedGregorian, fixedOfGregorian: fixedOfGregorian, weekdayOf: weekdayOf,
-        hebrewNumeral: hebrewNumeral, feastsOf: feastsOf, dayInfo: dayInfo, feastIds: feastIds
+        hebrewNumeral: hebrewNumeral, feastsOf: feastsOf, dayInfo: dayInfo, feastIds: feastIds,
+        yomTovOfYear: yomTovOfYear, yomTovEve: yomTovEve, isCholHamoed: isCholHamoed
     };
 }));

@@ -37,6 +37,20 @@ test('Chabbat Toldot à Marseille : bougies 16:58 (18 min), fin 18:01', () => {
     assert.deepEqual(Z.shabbatOf(MARSEILLE, 2026, 11, 14).friday, s.friday);
 });
 
+test('yomTovTimes : un jour (Yom Kippour) et deux jours (Roch Hachana, diaspora)', () => {
+    const yk = HC.yomTovEve(HC.fixedOfGregorian(2026, 9, 20), true);
+    const ykTimes = Z.yomTovTimes(MARSEILLE, yk.start, yk.end);
+    assert.equal(ykTimes.days, 1);
+    assert.equal(ykTimes.exit1, undefined);
+    assert.ok(ykTimes.candles1 < ykTimes.exit);
+    const rh = HC.yomTovEve(HC.fixedOfGregorian(2026, 9, 11), false);
+    const rhTimes = Z.yomTovTimes(MARSEILLE, rh.start, rh.end);
+    assert.equal(rhTimes.days, 2);
+    // le 2e allumage, depuis une flamme existante, a lieu au même instant que la sortie intermédiaire du 1er jour.
+    assert.equal(rhTimes.candles2, rhTimes.exit1);
+    assert.ok(rhTimes.candles1 < rhTimes.exit1 && rhTimes.exit1 < rhTimes.exit);
+});
+
 test('les horaires d\'un jour sont dans l\'ordre de la journée, en hiver comme en été, sous plusieurs latitudes', () => {
     const places = [
         MARSEILLE, { lat: 31.778, lon: 35.235, elevation: 754, tz: 'Asia/Jerusalem' }, { lat: 40.713, lon: -74.006, elevation: 10, tz: 'America/New_York' },

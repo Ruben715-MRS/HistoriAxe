@@ -156,7 +156,12 @@ function zmRender(keepScroll) {
     if (zmPlace && zmDate) {
         zmDateNav(body);
         if (!zmSupported(zmDate)) body.appendChild(zmEl('p', 'tool-msg', t('tools.zm_out_of_range', { min: HebrewCalendarCore.GREGORIAN_MIN, max: HebrewCalendarCore.GREGORIAN_MAX })));
-        else zmDay(body);
+        else {
+            const fixed = zmFixed(zmDate);
+            const isFriday = HebrewCalendarCore.weekdayOf(fixed) === 5;
+            zmEveCard(body, fixed, ZmanimCore.inIsrael(zmPlace));
+            zmDay(body, isFriday);
+        }
         zmOptions(body);
         zmReminders(body);
     }
@@ -561,7 +566,70 @@ function zmZmanName(key, short) {
     return name;
 }
 
-function zmDay(body) {
+// --- La veille de Chabbat ou d'une fête : une case fine, tout en haut (entre la date et la carte du jour) -----------------------------------
+// N'apparaît que le jour même de la veille (donc, pour Chabbat, seulement le vendredi) : les autres jours, la case de Chabbat pleine
+// (zmShabbatCard) garde sa place habituelle, en bas, comme avant. Une fête qui commence le vendredi soir (Yom Tov et Chabbat à la fois)
+// l'emporte sur la case de Chabbat : ses horaires couvrent déjà cette même entrée.
+function zmEveCard(body, fixed, israel) {
+    const C = HebrewCalendarCore;
+    const yomtov = C.yomTovEve(fixed, israel);
+    if (yomtov) { zmFeastEveCard(body, yomtov); return; }
+    if (C.weekdayOf(fixed) === 5) zmShabbatEveCard(body);
+}
+
+function zmEveRow(icon1, ms1, icon2, ms2) {
+    const row = zmEl('div', 'zm-eve-row');
+    row.appendChild(zmEl('span', 'zm-eve-icon', icon1));
+    const t1 = zmEl('span', 'zm-eve-time', zmTime(ms1));
+    t1.dir = 'ltr';
+    row.appendChild(t1);
+    row.appendChild(zmEl('span', 'zm-eve-arrow', zmHe ? '←' : '→'));
+    row.appendChild(zmEl('span', 'zm-eve-icon', icon2));
+    const t2 = zmEl('span', 'zm-eve-time', zmTime(ms2));
+    t2.dir = 'ltr';
+    row.appendChild(t2);
+    return row;
+}
+
+function zmShabbatEveCard(body) {
+    const s = ZmanimCore.shabbatOf(zmPlace, zmDate.year, zmDate.month, zmDate.day, zmOpts);
+    if (s.candles === null || s.havdalah === null) return;
+    const card = zmEl('section', 'zm-eve');
+    card.id = 'zm-eve';
+    if (zmHe) card.dir = 'rtl';
+    const head = zmEl('div', 'zm-eve-head');
+    head.appendChild(zmEl('strong', '', zmL('shabbat')));
+    const parasha = zmParashaText(s.saturday);
+    if (parasha) {
+        const name = zmEl('span', 'zm-eve-name', parasha);
+        if (zmHe) { name.lang = 'he'; name.dir = 'rtl'; }
+        head.appendChild(name);
+    }
+    card.appendChild(head);
+    card.appendChild(zmEveRow('🕯️', s.candles, '✨', s.havdalah));
+    body.appendChild(card);
+}
+
+// `seg` : { id, start, end } (HebrewCalendarCore.yomTovEve), `end` au-delà de `start` pour une fête de deux jours (diaspora).
+function zmFeastEveCard(body, seg) {
+    const times = ZmanimCore.yomTovTimes(zmPlace, seg.start, seg.end, zmOpts);
+    if (times.candles1 === null || times.exit === null) return;
+    const card = zmEl('section', 'zm-eve');
+    card.id = 'zm-eve';
+    if (zmHe) card.dir = 'rtl';
+    const head = zmEl('div', 'zm-eve-head');
+    head.appendChild(zmEl('strong', '', t('tools.hcal_f_' + seg.id + '_name')));
+    card.appendChild(head);
+    if (times.days > 1) {
+        card.appendChild(zmEveRow('🕯️', times.candles1, '✨', times.exit1));
+        card.appendChild(zmEveRow('🕯️', times.candles2, '✨', times.exit));
+    } else {
+        card.appendChild(zmEveRow('🕯️', times.candles1, '✨', times.exit));
+    }
+    body.appendChild(card);
+}
+
+function zmDay(body, hideShabbat) {
     const C = HebrewCalendarCore, Z = ZmanimCore;
     const israel = Z.inIsrael(zmPlace);
     const fixed = zmFixed(zmDate);
@@ -583,7 +651,10 @@ function zmDay(body) {
     he.lang = 'he'; he.dir = 'rtl';
     hero.appendChild(he);
     const badges = zmEl('div', 'zm-badges');
-    info.feasts.forEach(f => badges.appendChild(zmEl('span', 'zm-badge is-feast', '🕯️ ' + t('tools.hcal_f_' + f.id + '_name'))));
+    info.feasts.forEach(f => {
+        const key = C.isCholHamoed(f, israel, fixed) ? 'tools.hcal_f_' + f.id + '_cholhamoed' : 'tools.hcal_f_' + f.id + '_name';
+        badges.appendChild(zmEl('span', 'zm-badge is-feast', '🕯️ ' + t(key)));
+    });
     if (info.roshChodesh) badges.appendChild(zmEl('span', 'zm-badge is-feast', '🌙 ' + (zmHe ? ZM_HE.rosh_chodesh : t('tools.hcal_roch_hodesh'))));
     if (info.omer) badges.appendChild(zmEl('span', 'zm-badge', '🔢 ' + (info.omer === 1 ? t('tools.hcal_omer_day_1') : t('tools.hcal_omer_day', { n: info.omer }))));
     if (C.weekdayOf(fixed) === 6) badges.appendChild(zmEl('span', 'zm-badge is-feast', '✡️ ' + zmL('shabbat')));
@@ -684,7 +755,7 @@ function zmDay(body) {
     if (zmHe) { hours.dir = 'rtl'; hours.lang = 'he'; }
     body.appendChild(hours);
 
-    zmShabbatCard(body, israel);
+    if (!hideShabbat) zmShabbatCard(body, israel);
     zmLevanaCard(body, h);
 }
 

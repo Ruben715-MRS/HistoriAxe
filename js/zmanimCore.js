@@ -475,13 +475,29 @@
     // Distance (km) entre deux lieux : sert à repérer un lieu déjà enregistré.
     function sameSpot(a, b) { return distanceKm(a.lat, a.lon, b.lat, b.lon) < 1; }
 
+    // --- Un segment de Yom Tov (HebrewCalendarCore.yomTovEve) ------------------------------------------------------------------------------
+    // Ses horaires : l'allumage avant son premier jour (candles1) et la sortie après son dernier jour (exit). S'il dure deux jours (une
+    // fête de diaspora) : la sortie intermédiaire du premier jour (exit1) et l'allumage du second soir, qui a lieu au même instant, depuis
+    // une flamme déjà allumée (candles2 === exit1). `start`/`end` sont des jours fixes (CalendarYearCore).
+    function yomTovTimes(place, start, end, opts) {
+        var o = Object.assign({}, DEFAULTS, opts || {});
+        var eve = CY.fixedToGregorian(start - 1), day1 = CY.fixedToGregorian(start);
+        var zEve = zmanim(place, eve.year, eve.month, eve.day, o);
+        var zDay1 = zmanim(place, day1.year, day1.month, day1.day, o);
+        var zLast = zDay1;
+        if (end > start) { var last = CY.fixedToGregorian(end); zLast = zmanim(place, last.year, last.month, last.day, o); }
+        var out = { days: end - start + 1, candles1: rounded(zEve, 'candles'), exit: rounded(zLast, 'havdalah') };
+        if (end > start) { out.exit1 = rounded(zDay1, 'havdalah'); out.candles2 = out.exit1; }
+        return out;
+    }
+
     return {
         DEFAULTS: DEFAULTS, DAWN_OPINIONS: DAWN_OPINIONS, NIGHT_OPINIONS: NIGHT_OPINIONS, GUEDOLA_OPINIONS: GUEDOLA_OPINIONS, MISHEYAKIR_OPINIONS: MISHEYAKIR_OPINIONS,
         MASECHTOT: MASECHTOT, DAF_CYCLE_LENGTH: DAF_CYCLE_LENGTH, TEHILIM_DAYS: TEHILIM_DAYS,
         isValidTimeZone: isValidTimeZone, tzOffsetMs: tzOffsetMs, localToUtc: localToUtc, civilDateOf: civilDateOf,
         solarEvent: solarEvent, solarNoon: solarNoon, inIsrael: inIsrael, candleMinutes: candleMinutes,
         zmanim: zmanim, hametsTimes: hametsTimes, roundMinute: roundMinute, rounded: rounded, formatTime: formatTime, formatDuration: formatDuration,
-        shabbatOf: shabbatOf, dafYomi: dafYomi, tehilimOfDay: tehilimOfDay, noTachanun: noTachanun,
+        shabbatOf: shabbatOf, yomTovTimes: yomTovTimes, dafYomi: dafYomi, tehilimOfDay: tehilimOfDay, noTachanun: noTachanun,
         moladOf: moladOf, levanaWindow: levanaWindow, levanaEvenings: levanaEvenings,
         hilloulotFor: hilloulotFor, normalizePlace: normalizePlace, parseGeocoding: parseGeocoding, sameSpot: sameSpot
     };
