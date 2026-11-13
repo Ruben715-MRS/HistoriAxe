@@ -651,7 +651,10 @@ function zmDay(body, hideShabbat) {
     he.lang = 'he'; he.dir = 'rtl';
     hero.appendChild(he);
     const badges = zmEl('div', 'zm-badges');
-    info.feasts.forEach(f => badges.appendChild(zmEl('span', 'zm-badge is-feast', '🕯️ ' + t('tools.hcal_f_' + f.id + '_name'))));
+    info.feasts.forEach(f => {
+        const key = C.isCholHamoed(f, israel, fixed) ? 'tools.hcal_f_' + f.id + '_cholhamoed' : 'tools.hcal_f_' + f.id + '_name';
+        badges.appendChild(zmEl('span', 'zm-badge is-feast', '🕯️ ' + t(key)));
+    });
     if (info.roshChodesh) badges.appendChild(zmEl('span', 'zm-badge is-feast', '🌙 ' + (zmHe ? ZM_HE.rosh_chodesh : t('tools.hcal_roch_hodesh'))));
     if (info.omer) badges.appendChild(zmEl('span', 'zm-badge', '🔢 ' + (info.omer === 1 ? t('tools.hcal_omer_day_1') : t('tools.hcal_omer_day', { n: info.omer }))));
     if (C.weekdayOf(fixed) === 6) badges.appendChild(zmEl('span', 'zm-badge is-feast', '✡️ ' + zmL('shabbat')));

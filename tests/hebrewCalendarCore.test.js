@@ -262,6 +262,28 @@ test('yomTovEve : Souccot et Pessa\'h ont du \'Hol HaMoed (un jour de Yom Tov de
     assert.equal(segmentsDiaspora[1].start - segmentsDiaspora[0].start, 6); // 1er-2e puis 7e-8e jour
 });
 
+test('isCholHamoed : Yom Tov et \'Hol HaMoed, jour par jour, pour Souccot (diaspora) et Pessa\'h (Israël)', () => {
+    // Souccot 5787, en diaspora : 15-16 Tichri Yom Tov, 17-21 'Hol HaMoed, 22 (Chemini Atséret) de nouveau Yom Tov (une autre fête).
+    const souccot = feast(5787, 'souccot', false);
+    for (let d = souccot.fixed; d <= souccot.last; d++) {
+        const expected = d > souccot.fixed + 1;   // Yom Tov les deux premiers jours seulement
+        assert.equal(H.isCholHamoed(souccot, false, d), expected, 'Souccot, jour ' + (d - souccot.fixed + 1));
+    }
+    // Pessa'h 5786, en Israël : 1er jour Yom Tov, 2-6 'Hol HaMoed, 7e jour de nouveau Yom Tov.
+    const pessah = feast(5786, 'pessah', true);
+    for (let d = pessah.fixed; d <= pessah.last; d++) {
+        const expected = d !== pessah.fixed && d !== pessah.last;
+        assert.equal(H.isCholHamoed(pessah, true, d), expected, 'Pessa\'h, jour ' + (d - pessah.fixed + 1));
+    }
+    // Une fête sans 'Hol HaMoed (Roch Hachana) : jamais du 'Hol HaMoed.
+    const rosh = feast(5787, 'rosh', false);
+    assert.equal(H.isCholHamoed(rosh, false, rosh.fixed), false);
+    assert.equal(H.isCholHamoed(rosh, false, rosh.last), false);
+    // Une fête qui n'est pas 'moed' (Hanouka) : jamais du 'Hol HaMoed, par définition.
+    const hanouka = feast(5787, 'hanouka', false);
+    assert.equal(H.isCholHamoed(hanouka, false, hanouka.fixed), false);
+});
+
 test('les nombres en lettres hébraïques : 5787 → תשפ״ז, 25 → כ״ה, 15 → ט״ו, 16 → ט״ז, 30 → ל׳, 1 → א׳, 400 → ת׳', () => {
     assert.equal(H.hebrewNumeral(5787), 'תשפ״ז');
     assert.equal(H.hebrewNumeral(5784), 'תשפ״ד');
