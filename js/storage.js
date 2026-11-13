@@ -131,6 +131,10 @@ const DEFAULT_SETTINGS = {
     // de l'écran, voir js/app/onthisday.js). onThisDayAsked : l'invitation a été posée, on ne la redemande plus.
     notifOnThisDay: false,
     onThisDayAsked: false,
+    // Invitation à créer un compte, posée une seule fois au premier événement d'un thème personnalisé (voir
+    // js/app/custom-content.js : customThemeAccountNudgeDue). Sans compte, ces créations ne vivent que sur cet
+    // appareil ; un compte les sauvegarde dans le cloud (voir SYNC_KEYS) et les retrouve après réinstallation.
+    customThemeAccountAsked: false,
     lang: 'fr',
     // Longueur d'une manche : combien d'événements une partie retient du
     // thème. 0 = le thème entier.

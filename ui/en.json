@@ -605,13 +605,19 @@
     "axis_exists": "This axis already exists.",
     "play_with": "▶ Play with these {count} events",
     "play_empty": "Add an event to play",
+    "play_need_more": "Add one more event to play",
     "empty_events": "No events yet. Add the first one!",
     "rename_theme_title": "Rename theme",
     "rename_btn": "Rename",
     "delete_theme_btn": "Delete this theme",
     "edit_theme_tile_title": "Edit this theme",
     "edit_theme_tile_desc": "Add or edit your events and axes.",
-    "era_aria": "Era"
+    "era_aria": "Era",
+    "account_nudge_title": "Back up your custom themes?",
+    "account_nudge_body": "Without an account, your themes and events only live on this device: they're lost if you reinstall the app or switch devices.",
+    "account_nudge_hint": "A free account (email, Apple or Google) backs them up and brings them back everywhere.",
+    "account_nudge_later": "Later",
+    "account_nudge_create": "Create an account"
   },
   "periodes": {
     "era_axis_label": "Era / Theme axis",

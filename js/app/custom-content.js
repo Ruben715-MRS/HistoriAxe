@@ -378,6 +378,7 @@ function saveCustomEvent(keepOpen) {
     // Un axe créé à la volée rejoint la liste du thème (personnalisé : il y reste même si l'événement change d'axe).
     if (axe && theme.isCustom) axe = customAxisAdd(theme, axe);
 
+    const isNewEvent = !editingEventId;
     let evt = editingEventId ? theme.events.find(e => e.id === editingEventId) : null;
     if (evt) {
         evt.date = date;
@@ -421,8 +422,36 @@ function saveCustomEvent(keepOpen) {
     } else {
         closeAddEventModal();
         if (!theme.isCustom) alert(t('custom.event_added_success'));
+        else if (isNewEvent) maybeAskCustomThemeAccount();
     }
     if (typeof renderCustomWorkshop === 'function') renderCustomWorkshop();
+}
+
+// --- INVITATION À CRÉER UN COMPTE (sauvegarde cloud des thèmes personnalisés) ---
+// Sans compte, un thème personnalisé ne vit que sur cet appareil : le réinstaller ou changer d'appareil le
+// perd. Un compte (email/Apple/Google) le sauvegarde dans le cloud (CUSTOM_THEMES_KEY est dans SYNC_KEYS) et
+// le retrouve ensuite automatiquement à la connexion. Posée une seule fois, au premier événement créé dans un
+// thème personnalisé — même principe que l'invitation « Ce jour-là » (js/app/onthisday.js).
+function customThemeTotalEvents() {
+    return customCategory.themes.reduce((n, th) => n + ((th.events || []).length), 0);
+}
+
+function maybeAskCustomThemeAccount() {
+    if (typeof Auth !== 'undefined' && Auth.isSignedIn()) return;
+    if (typeof appSettings === 'undefined' || !appSettings || appSettings.customThemeAccountAsked) return;
+    if (customThemeTotalEvents() !== 1) return;
+    const modal = document.getElementById('modal-custom-account-nudge');
+    if (modal) modal.classList.remove('hidden');
+}
+
+function answerCustomThemeAccountNudge(openAccount) {
+    const modal = document.getElementById('modal-custom-account-nudge');
+    if (modal) modal.classList.add('hidden');
+    if (typeof appSettings !== 'undefined' && appSettings) {
+        appSettings.customThemeAccountAsked = true;
+        if (typeof settingsSave === 'function') settingsSave(appSettings);
+    }
+    if (openAccount && typeof openAccountModal === 'function') openAccountModal();
 }
 
 function deleteEditedEvent() {

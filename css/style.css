@@ -18106,7 +18106,9 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
     font-size: 14px; padding: 9px 0; border-radius: 999px; cursor: pointer;
 }
 .workshop-tab.active { background: var(--primary-blue); color: #fff; }
-#screen-custom-theme { padding-bottom: 110px; }
+/* Comme #screen-axes : la barre d'action, sticky en bas, porte déjà sa propre marge de sécurité
+   (voir .axes-action-bar) — une marge fixe ici laisserait un vide sous le bouton quand la liste est courte. */
+#screen-custom-theme { padding-bottom: 0; }
 #screen-custom-theme > div[role="tabpanel"] { max-width: 640px; margin: 0 auto; width: 100%; }
 .workshop-add { width: 100%; margin-bottom: 10px; background: var(--progress-green); }
 .workshop-hint, .workshop-empty { font-size: 13px; color: var(--muted-text); line-height: 1.45; margin: 0 0 12px; }

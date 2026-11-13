@@ -641,13 +641,19 @@
     "axis_exists": "Cet axe existe déjà.",
     "play_with": "▶ Jouer avec ces {count} événements",
     "play_empty": "Ajoutez un événement pour jouer",
+    "play_need_more": "Ajoutez encore un événement pour jouer",
     "empty_events": "Aucun événement pour l'instant. Ajoutez le premier !",
     "rename_theme_title": "Renommer le thème",
     "rename_btn": "Renommer",
     "delete_theme_btn": "Supprimer ce thème",
     "edit_theme_tile_title": "Modifier ce thème",
     "edit_theme_tile_desc": "Ajoutez ou modifiez vos événements et vos axes.",
-    "era_aria": "Ère"
+    "era_aria": "Ère",
+    "account_nudge_title": "Sauvegarder vos thèmes personnalisés ?",
+    "account_nudge_body": "Sans compte, vos thèmes et événements ne vivent que sur cet appareil : ils disparaissent si vous réinstallez l'app ou en changez.",
+    "account_nudge_hint": "Un compte gratuit (e-mail, Apple ou Google) les sauvegarde et vous les retrouvez partout.",
+    "account_nudge_later": "Plus tard",
+    "account_nudge_create": "Créer un compte"
   },
   "periodes": {
     "era_axis_label": "Ère / Axe thématique",

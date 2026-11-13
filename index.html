@@ -4729,6 +4729,21 @@
         </div>
     </div>
 
+    <!-- INVITATION À CRÉER UN COMPTE : posée une seule fois, au premier événement créé dans un thème personnalisé
+         (voir js/app/custom-content.js: maybeAskCustomThemeAccount). Sans compte, ces créations ne vivent que sur cet
+         appareil. Pas de fermeture par le fond, même principe que modal-otd-notif ci-dessus. -->
+    <div id="modal-custom-account-nudge" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="custom-account-nudge-title">
+        <div class="modal-content" style="max-width:400px; text-align:center;">
+            <h2 class="modal-title" id="custom-account-nudge-title" data-i18n="custom.account_nudge_title">Sauvegarder vos thèmes personnalisés ?</h2>
+            <p style="font-size:16px; color:var(--text-dark); margin-bottom:12px;" data-i18n="custom.account_nudge_body">Sans compte, vos thèmes et événements ne vivent que sur cet appareil : ils disparaissent si vous réinstallez l'app ou en changez.</p>
+            <p class="settings-hint" style="margin-bottom:22px;" data-i18n="custom.account_nudge_hint">Un compte gratuit (e-mail, Apple ou Google) les sauvegarde et vous les retrouvez partout.</p>
+            <div style="display:flex; gap:15px; justify-content:center;">
+                <button type="button" class="btn btn-secondary" id="custom-account-nudge-no" onclick="answerCustomThemeAccountNudge(false)" data-i18n="custom.account_nudge_later">Plus tard</button>
+                <button type="button" class="btn" id="custom-account-nudge-yes" onclick="answerCustomThemeAccountNudge(true)" data-i18n="custom.account_nudge_create">Créer un compte</button>
+            </div>
+        </div>
+    </div>
+
     <div id="modal-settings" class="modal-overlay hidden" onclick="if(event.target===this)closeSettings()">
         <div class="modal-content" style="max-width:420px;">
             <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"

@@ -39,7 +39,7 @@ function renameWorkshopTheme() {
 
 function playWorkshopTheme() {
     const theme = getCurrentTheme();
-    if (!theme || !(theme.events || []).length) return;
+    if (!theme || (theme.events || []).length < 2) return;
     startTheme(theme);
 }
 
@@ -105,9 +105,12 @@ function renderCustomWorkshop() {
     renderWorkshopAxes(theme, axes);
     document.getElementById('workshop-delete-theme').textContent = '🗑️ ' + t('custom.delete_theme_btn');
 
+    // Il faut au moins 2 événements pour qu'une partie ait un sens (comparer, situer dans le temps...).
     const playBtn = document.getElementById('workshop-play-btn');
-    playBtn.disabled = events.length === 0;
-    playBtn.textContent = events.length ? t('custom.play_with', { count: events.length }) : t('custom.play_empty');
+    playBtn.disabled = events.length < 2;
+    playBtn.textContent = events.length === 0 ? t('custom.play_empty')
+        : events.length === 1 ? t('custom.play_need_more')
+        : t('custom.play_with', { count: events.length });
 }
 
 function renderWorkshopEvents(theme, events) {

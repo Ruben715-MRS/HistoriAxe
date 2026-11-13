@@ -800,7 +800,9 @@ function createThemeCard(theme, onOpen, opts = {}) {
     const workshopCard = theme.isCustom && typeof opts.onPlay === 'function';
     const deleteHtml = theme.isCustom && !workshopCard ? `<span class="data-card-delete" role="button" tabindex="0" title="${t('themes.delete_theme_title')}">🗑️</span>` : '';
     const metaHtml = workshopCard ? `<small class="data-card-meta">${escapeHtml(customThemeSummary(theme))}</small>` : '';
-    const playHtml = workshopCard ? `<span class="data-card-play${(theme.events || []).length ? '' : ' is-disabled'}" role="button" tabindex="0" ${(theme.events || []).length ? '' : 'aria-disabled="true"'}>${t('custom.play')}</span>` : '';
+    // Un thème ne se joue qu'à partir de 2 événements (voir custom-workshop.js: playWorkshopTheme).
+    const canPlay = workshopCard && (theme.events || []).length > 1;
+    const playHtml = workshopCard ? `<span class="data-card-play${canPlay ? '' : ' is-disabled'}" role="button" tabindex="0" ${canPlay ? '' : 'aria-disabled="true"'}>${t('custom.play')}</span>` : '';
     // Trois contrôles FRÈRES, et non une carte focalisable qui en contiendrait
     // deux autres : un rôle `button` ne doit pas en contenir un second, les
     // lecteurs d'écran n'exposent alors pas l'intérieur. Le titre est le
