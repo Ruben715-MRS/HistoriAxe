@@ -172,9 +172,8 @@ function tanakhToggleChne(checked) {
 
 // La case « Chné Mikra » : visible seulement pour un livre qui a son Targoum.
 function tanakhRenderChneToggle() {
-    toolEl('tool-tanakh-chne-label').hidden = !tanakhHasOnkelos();
+    toolEl('tool-tanakh-chne-label').hidden = !tanakhHasOnkelos() || tanakhFlowOn();   // en texte continu, la case disparaît (elle reste cochée et revient en « Verset par verset »)
     toolEl('tool-tanakh-chne').checked = tanakhState.chne;
-    toolEl('tool-tanakh-chne').disabled = tanakhFlowOn();
 }
 
 // Ce commentateur couvre-t-il le livre ? L'index déclare son fichier pour ce livre.

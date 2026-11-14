@@ -5,6 +5,9 @@
 // rebours au bas du texte) sont dans js/autoScrollCore.js ; ici : la barre collée au bas de l'écran (pause, vitesse, fermer), la boucle
 // requestAnimationFrame, et ce que chaque écran fait pour passer au chapitre suivant.
 //
+// - La barre est un bandeau opaque collé au bord bas de l'écran (au-dessus de la zone de l'indicateur d'accueil), ajouté à <body> : le pouce l'atteint, et
+//   aucun texte ne se voit en dessous. Pendant qu'il est ouvert, l'écran reçoit la classe `has-autoscroll` (marge en bas : le dernier texte peut
+//   remonter au-dessus du bandeau). Il se ferme dès que l'écran est masqué.
 // - Jamais lancé tout seul : un bouton de l'écran le démarre. Un geste de l'utilisateur sur le texte (toucher, molette, clavier) le met en pause ;
 //   la barre reste, ▶ reprend, ✕ ferme.
 // - Au bas du texte, s'il y a un chapitre suivant : « Chapitre suivant dans 5 s » ; ⏸ annule et laisse dans ce chapitre. Sinon : « Fin du texte ».
@@ -33,6 +36,7 @@ function autoScrollNativeKeepAwake() {
 }
 
 // Un défilement automatique pour un écran. `host` :
+//   key        : nom court (id du bandeau) ;
 //   screenId   : l'écran qui défile (id) ;
 //   launcher   : id du bouton qui le lance (son aria-pressed suit l'état), facultatif ;
 //   label()    : le nom de l'endroit lu (chapitre) ;
@@ -65,6 +69,7 @@ function autoScrollCreate(host) {
     function build() {
         if (els.bar) return;
         const bar = document.createElement('div');
+        bar.id = 'autoscroll-bar-' + host.key;
         bar.className = 'autoscroll-bar' + (host.theme ? ' ' + host.theme : '');
         bar.setAttribute('role', 'group');
         bar.setAttribute('aria-label', t('autoscroll.title'));
@@ -80,7 +85,7 @@ function autoScrollCreate(host) {
         status.appendChild(count);
         const row = document.createElement('div');
         row.className = 'autoscroll-row';
-        els.play = button('autoscroll-play', t('autoscroll.pause'), '⏸');
+        els.play = button('autoscroll-play', t('autoscroll.pause'), '⏸︎');
         els.slower = button('', t('autoscroll.slower'), '−');
         els.level = document.createElement('span');
         els.level.className = 'autoscroll-level';
@@ -96,7 +101,10 @@ function autoScrollCreate(host) {
         els.bar = bar;
         els.place = place;
         els.count = count;
-        screen().appendChild(bar);
+        document.body.appendChild(bar);
+        // L'écran masqué (retour, autre écran) ferme le bandeau, qui n'est plus dans l'écran.
+        new MutationObserver(() => { if (open && screen().classList.contains('hidden')) close(); })
+            .observe(screen(), { attributes: true, attributeFilter: ['class'] });
         // Un geste de l'utilisateur sur l'écran (hors de la barre) met en pause : il reprend la main.
         const grab = (e) => { if (open && !bar.contains(e.target)) pauseByUser(); };
         const scr = screen();
@@ -137,7 +145,7 @@ function autoScrollCreate(host) {
         }
         if (els.place.textContent !== place) els.place.textContent = place;
         if (els.count.textContent !== count) els.count.textContent = count;
-        els.play.textContent = playing ? '⏸' : '▶';
+        els.play.textContent = playing ? '⏸︎' : '▶︎';
         const playLabel = playing ? t('autoscroll.pause') : t('autoscroll.play');
         els.play.setAttribute('aria-label', playLabel);
         els.play.title = playLabel;
@@ -217,6 +225,7 @@ function autoScrollCreate(host) {
         open = true;
         shown = '';
         els.bar.hidden = false;
+        screen().classList.add('has-autoscroll');
     }
 
     function close() {
@@ -226,6 +235,8 @@ function autoScrollCreate(host) {
         stopLoop();
         releaseLock();
         if (els.bar) els.bar.hidden = true;
+        const scr = screen();
+        if (scr) scr.classList.remove('has-autoscroll');
         if (host.launcher) {
             const l = document.getElementById(host.launcher);
             if (l) l.setAttribute('aria-pressed', 'false');
@@ -252,6 +263,7 @@ function autoScrollCreate(host) {
 // Les deux écrans. Créés au premier appel, quand leur écran existe.
 const autoScrollHosts = {
     tanakh: {
+        key: 'tanakh',
         screenId: 'screen-tool-tanakh',
         launcher: 'tool-tanakh-auto',
         label: () => (document.getElementById('tool-tanakh-nav-label').textContent || '').replace(/^↑\s*/, ''),
@@ -261,6 +273,7 @@ const autoScrollHosts = {
         toStart: () => { document.getElementById('tool-tanakh-text').scrollIntoView({ behavior: 'auto', block: 'start' }); }
     },
     recit: {
+        key: 'recit',
         screenId: 'screen-recit',
         launcher: 'recit-auto-btn',
         theme: 'autoscroll-recit',

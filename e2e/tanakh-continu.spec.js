@@ -27,12 +27,24 @@ test('texte continu : plusieurs versets dans un même paragraphe, et le choix es
     const fr = page.locator('#tool-tanakh-text .tanakh-fr.tanakh-flow').first();
     expect(await fr.locator('.tanakh-num').count()).toBe(await first.locator('.tanakh-num').count());
     await expect(page.locator('#tool-tanakh-flow-note')).toBeVisible();
+    await expect(page.locator('#tool-tanakh-chne-label')).toBeHidden();   // pas de Chné Mikra en texte continu
     await expect(page.locator('#tool-tanakh-text .tanakh-comm-badge')).toHaveCount(0);
     expect(await page.evaluate(() => localStorage.getItem('tanakhFlow'))).toBe('text');
     // retour au verset par verset
     await flowChip(page, 'Verset par verset').click();
     await expect(page.locator('#tool-tanakh-text .tanakh-verse')).toHaveCount(verses);
     await expect(page.locator('#tool-tanakh-flow-note')).toBeHidden();
+    await expect(page.locator('#tool-tanakh-chne-label')).toBeVisible();
+});
+
+test('une barre grise sépare les langues, les voyelles et la mise en page', async ({ page }) => {
+    const seps = page.locator('#screen-tool-tanakh .tanakh-chips-sep');
+    await expect(seps).toHaveCount(2);
+    const y = (sel) => page.locator(sel).evaluate(el => el.getBoundingClientRect().top);
+    expect(await y('#tool-tanakh-show')).toBeLessThan(await seps.nth(0).evaluate(el => el.getBoundingClientRect().top));
+    expect(await seps.nth(0).evaluate(el => el.getBoundingClientRect().top)).toBeLessThan(await y('#tool-tanakh-vowels'));
+    expect(await y('#tool-tanakh-vowels')).toBeLessThan(await seps.nth(1).evaluate(el => el.getBoundingClientRect().top));
+    expect(await seps.nth(1).evaluate(el => el.getBoundingClientRect().top)).toBeLessThan(await y('#tool-tanakh-flow'));
 });
 
 test('texte continu : hébreu seul, coupé aux marques du texte', async ({ page }) => {

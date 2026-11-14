@@ -3283,7 +3283,7 @@
   },
   "autoscroll": {
     "title": "Auto-scroll",
-    "start": "▶ Auto-scroll",
+    "start": "▶︎ Auto-scroll",
     "help": "The text scrolls by itself; you set the speed",
     "play": "Resume scrolling",
     "pause": "Pause",

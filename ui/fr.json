@@ -6797,7 +6797,7 @@
   },
   "autoscroll": {
     "title": "Défilement automatique",
-    "start": "▶ Défilement automatique",
+    "start": "▶︎ Défilement automatique",
     "help": "Le texte défile tout seul ; vous réglez la vitesse",
     "play": "Reprendre le défilement",
     "pause": "Mettre en pause",
