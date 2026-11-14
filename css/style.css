@@ -18281,8 +18281,10 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .list-screen.has-autoscroll { padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)); }
 /* La flèche de retour (fixe, en haut à gauche) recouvrirait le texte qui défile : elle disparaît tant que le bandeau est ouvert, et revient à sa fermeture. */
 .list-screen.has-autoscroll > .back-btn { visibility: hidden; pointer-events: none; }
-/* Le début d'un chapitre (placé par le défilement automatique) se pose sous la barre d'état et l'îlot dynamique, pas contre le bord haut de l'écran : sinon la première ligne est cachée. */
-#tool-tanakh-text { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 72px); }
+/* Le début d'un chapitre (placé par le défilement automatique) se pose sous la barre d'état et l'îlot dynamique, pas contre le bord haut de l'écran : sinon la première
+   ligne est cachée. Mais pas trop bas non plus : le bouton « Défilement automatique », une quarantaine de pixels au-dessus du texte, doit disparaître tout entier
+   sous la barre d'état au lieu d'apparaître coupé en haut de l'écran (16 px de marge : mesuré sur un iPhone avec l'îlot dynamique, et l'écart entre le bouton et le texte). */
+#tool-tanakh-text { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 16px); }
 .autoscroll-status { margin: 0 0 6px; min-height: 18px; font-size: 13px; font-weight: 700; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .autoscroll-count { font-variant-numeric: tabular-nums; }
 .autoscroll-row { display: flex; align-items: center; justify-content: center; gap: 8px; }

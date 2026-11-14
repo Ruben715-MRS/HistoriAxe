@@ -80,10 +80,15 @@ test('Tanakh : au bas du chapitre, un compte à rebours puis le chapitre suivant
     await expect(bar.locator('.autoscroll-count')).toHaveText('');
     const y = await scrollTop(page, 'screen-tool-tanakh');
     expect(y).toBeGreaterThan(0);
-    // le premier verset est visible, posé un peu sous le bord haut (sous la barre d'état de l'iPhone), pas contre lui
-    const first = await page.evaluate(() => document.querySelector('#tool-tanakh-text .tanakh-block').getBoundingClientRect().top);
-    expect(first).toBeGreaterThanOrEqual(40);   // ici sans encoche (zone de sécurité nulle) ; sur iPhone, la zone de l'îlot dynamique s'y ajoute
-    expect(first).toBeLessThan(150);
+    // le premier verset est visible, pas collé au bord haut ; et le bouton « Défilement automatique » n'apparaît pas coupé en haut de l'écran : il est tout entier
+    // au-dessus (ici sans encoche, la zone de sécurité est nulle ; sur iPhone, la zone de l'îlot dynamique s'y ajoute des deux côtés)
+    const geometry = await page.evaluate(() => ({
+        first: document.querySelector('#tool-tanakh-text .tanakh-block').getBoundingClientRect().top,
+        launcherBottom: document.getElementById('tool-tanakh-auto').getBoundingClientRect().bottom
+    }));
+    expect(geometry.first).toBeGreaterThanOrEqual(-10);
+    expect(geometry.first).toBeLessThan(100);
+    expect(geometry.launcherBottom).toBeLessThanOrEqual(0);   // jamais un bouton coupé en haut : soit tout entier visible, soit tout entier caché
     // la flèche de retour ne recouvre pas le texte tant que le bandeau est ouvert, et revient à sa fermeture
     await expect(page.locator('#screen-tool-tanakh > .back-btn')).toBeHidden();
     await bar.getByRole('button', { name: 'Fermer le défilement automatique' }).click();
