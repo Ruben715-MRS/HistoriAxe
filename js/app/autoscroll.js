@@ -11,6 +11,8 @@
 // - Jamais lancé tout seul : un bouton de l'écran le démarre. Un geste de l'utilisateur sur le texte (toucher, molette, clavier) le met en pause ;
 //   la barre reste, ▶ reprend, ✕ ferme.
 // - Au bas du texte, s'il y a un chapitre suivant : « Chapitre suivant dans 5 s » ; ⏸ annule et laisse dans ce chapitre. Sinon : « Fin du texte ».
+//   Le chapitre suivant apparaît, puis reste immobile 4 s (« reprise dans 4 s ») pour qu'on en lise le début avant que le défilement reprenne ;
+//   ⏸ pendant cette attente laisse la main, ▶ reprend tout de suite.
 // - L'écran ne doit pas se verrouiller pendant la lecture. Dans l'app iOS : le plugin Capacitor `@capacitor-community/keep-awake` (il coupe la minuterie
 //   de verrouillage de l'iPhone, `isIdleTimerDisabled`, tant que ça défile ; `Capacitor.Plugins.KeepAwake`, sans import car la page n'a pas de bundler).
 //   Dans un navigateur : Screen Wake Lock (navigator.wakeLock) quand il existe. Sans l'un ni l'autre, l'écran se verrouille à sa minuterie habituelle
@@ -118,24 +120,27 @@ function autoScrollCreate(host) {
     }
 
     function pauseByUser() {
-        if (state.mode === 'running' || state.mode === 'countdown') setState(AutoScrollCore.pause(state));
+        if (AutoScrollCore.isActive(state)) setState(AutoScrollCore.pause(state));
     }
 
     function setState(next) {
         state = next;
         render();
-        if (state.mode === 'running' || state.mode === 'countdown') { wantLock(); startLoop(); } else { releaseLock(); stopLoop(); }
+        if (AutoScrollCore.isActive(state)) { wantLock(); startLoop(); } else { releaseLock(); stopLoop(); }
     }
 
     // Ce que dit la barre : l'endroit lu, ou la pause, ou le passage au chapitre suivant, ou la fin.
     function render() {
         if (!els.bar) return;
-        const playing = state.mode === 'running' || state.mode === 'countdown';
+        const playing = AutoScrollCore.isActive(state);
         let place;
         let count = '';
         if (state.mode === 'countdown') {
             place = t('autoscroll.next_chapter');
             count = ' ' + t('autoscroll.seconds', { n: AutoScrollCore.countdownSeconds(state) });
+        } else if (state.mode === 'lead') {
+            place = host.label();   // le chapitre qui vient d'apparaître, immobile quelques secondes
+            count = ' · ' + t('autoscroll.resume_in', { n: AutoScrollCore.countdownSeconds(state) });
         } else if (state.mode === 'idle' && open && shown === 'finished') {
             place = t('autoscroll.finished');
         } else if (state.mode === 'paused') {
@@ -176,7 +181,7 @@ function autoScrollCreate(host) {
         }
         if (r.action === 'finished') shown = 'finished';
         if (before !== state.mode || second !== AutoScrollCore.countdownSeconds(state) || r.action) render();
-        if (state.mode === 'running' || state.mode === 'countdown') raf = requestAnimationFrame(frame);
+        if (AutoScrollCore.isActive(state)) raf = requestAnimationFrame(frame);
         else setState(state);   // fin du texte : on arrête la boucle et le verrou d'écran
     }
 
@@ -203,7 +208,7 @@ function autoScrollCreate(host) {
         }
         if (lock || !navigator.wakeLock || document.hidden) return;
         navigator.wakeLock.request('screen').then(sentinel => {
-            if (state.mode !== 'running' && state.mode !== 'countdown') { sentinel.release(); return; }
+            if (!AutoScrollCore.isActive(state)) { sentinel.release(); return; }
             lock = sentinel;
             sentinel.addEventListener('release', () => { if (lock === sentinel) lock = null; });
         }).catch(() => { /* refusé (économie d'énergie…) : tant pis */ });

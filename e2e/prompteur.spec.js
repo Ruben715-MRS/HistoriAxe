@@ -70,6 +70,14 @@ test('Tanakh : au bas du chapitre, un compte à rebours puis le chapitre suivant
     await bar.getByRole('button', { name: 'Reprendre le défilement' }).click();
     await expect(page.locator('#tool-tanakh-chapter')).not.toHaveValue(chapterBefore, { timeout: 9000 });
     await expect(bar.locator('.autoscroll-status')).not.toContainText('Passage');
+    // le début du nouveau chapitre reste immobile quelques secondes, avec un minuteur, avant que le défilement reprenne
+    await expect(bar.locator('.autoscroll-status')).toContainText('Chapitre');
+    await expect(bar.locator('.autoscroll-count')).toContainText(/reprise dans [1-4] s/);
+    const still = await scrollTop(page, 'screen-tool-tanakh');
+    await page.waitForTimeout(1500);
+    expect(await scrollTop(page, 'screen-tool-tanakh')).toBe(still);
+    await expect.poll(() => scrollTop(page, 'screen-tool-tanakh'), { timeout: 10000 }).toBeGreaterThan(still);
+    await expect(bar.locator('.autoscroll-count')).toHaveText('');
     const y = await scrollTop(page, 'screen-tool-tanakh');
     const info = await page.evaluate(() => ({ top: document.getElementById('tool-tanakh-text').getBoundingClientRect().top, h: document.getElementById('screen-tool-tanakh').getBoundingClientRect().top }));
     expect(y).toBeGreaterThan(0);

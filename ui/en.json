@@ -3306,6 +3306,7 @@
     "paused": "Paused",
     "next_chapter": "Moving on to the next chapter",
     "seconds": "in {n} s",
+    "resume_in": "resuming in {n} s",
     "finished": "End of the text"
   },
   "recits": {

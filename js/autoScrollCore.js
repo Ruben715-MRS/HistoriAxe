@@ -5,14 +5,14 @@
 // suivant. Ici : la machine à états et le calcul du mouvement, sans rien toucher à la page (js/app/autoscroll.js s'en sert). Testé dans
 // tests/autoScrollCore.test.js.
 //
-// États : 'idle' (rien ne défile, ou le texte est fini), 'running', 'paused', 'countdown' (au bas du texte, avant le chapitre suivant).
-// Un état est un objet { mode, speed, carry, remaining, settle } qu'on ne modifie pas : chaque fonction en rend un nouveau.
+// États : 'idle' (rien ne défile, ou le texte est fini), 'running', 'paused', 'countdown' (au bas du texte, avant le chapitre suivant), 'lead' (le
+// chapitre suivant vient d'apparaître : le texte reste immobile quelques secondes, le temps d'en lire le début, puis le défilement reprend).
+// Un état est un objet { mode, speed, carry, remaining } qu'on ne modifie pas : chaque fonction en rend un nouveau.
 //   speed     : rang dans SPEEDS ;
 //   carry     : la fraction de pixel pas encore appliquée (le défilement du système ne prend que des pixels entiers : à vitesse lente, sans ce reste, le texte
 //               ne bougerait pas) ;
-//   remaining : millisecondes restantes du compte à rebours ;
-//   settle    : millisecondes pendant lesquelles on laisse le nouveau chapitre s'installer (il se remet en haut de l'écran un instant après) sans
-//               regarder si l'on est au bas du texte.
+//   remaining : millisecondes restantes du compte à rebours (countdown) ou de l'attente au début du chapitre (lead) ; pendant 'lead' on ne regarde
+//               pas si l'on est au bas du texte : le nouveau chapitre a le temps de s'installer (il se remet en haut de l'écran un instant après).
 
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -24,7 +24,7 @@
     var SPEEDS = [8, 14, 22, 32, 46, 64, 90];
     var DEFAULT_SPEED = 2;
     var COUNTDOWN_MS = 5000;
-    var SETTLE_MS = 400;
+    var LEAD_MS = 4000;        // immobilité au début d'un chapitre atteint par le compte à rebours
     var MAX_FRAME_MS = 100;   // une image très en retard (onglet en arrière-plan) ne fait pas sauter le texte
     var END_TOLERANCE = 2;    // pixels : « au bas » tolère l'arrondi du défilement
 
@@ -35,7 +35,7 @@
     }
 
     function create(speed) {
-        return { mode: 'idle', speed: clampSpeed(speed === undefined ? DEFAULT_SPEED : speed), carry: 0, remaining: 0, settle: 0 };
+        return { mode: 'idle', speed: clampSpeed(speed === undefined ? DEFAULT_SPEED : speed), carry: 0, remaining: 0 };
     }
 
     function with_(state, changes) {
@@ -58,28 +58,33 @@
         return scrollHeight - clientHeight - scrollTop <= END_TOLERANCE;
     }
 
+    // Quelque chose se passe-t-il : le texte défile, ou on attend (compte à rebours, début de chapitre) ?
+    function isActive(state) {
+        return state.mode === 'running' || state.mode === 'countdown' || state.mode === 'lead';
+    }
+
     function start(state) {
-        if (state.mode === 'running' || state.mode === 'countdown') return state;
+        if (isActive(state)) return state;
         return with_(state, { mode: 'running', carry: 0, remaining: 0 });
     }
 
     function pause(state) {
-        if (state.mode !== 'running' && state.mode !== 'countdown') return state;
-        return with_(state, { mode: 'paused', carry: 0, remaining: 0 });   // pendant le compte à rebours, pause = on reste dans ce chapitre
+        if (!isActive(state)) return state;
+        return with_(state, { mode: 'paused', carry: 0, remaining: 0 });   // pendant le compte à rebours, pause = on reste dans ce chapitre ; pendant l'attente du début, on garde la main
     }
 
     function stop(state) {
-        return with_(state, { mode: 'idle', carry: 0, remaining: 0, settle: 0 });
+        return with_(state, { mode: 'idle', carry: 0, remaining: 0 });
     }
 
     function toggle(state) {
-        return state.mode === 'running' || state.mode === 'countdown' ? pause(state) : start(state);
+        return isActive(state) ? pause(state) : start(state);
     }
 
     function faster(state) { return with_(state, { speed: clampSpeed(state.speed + 1) }); }
     function slower(state) { return with_(state, { speed: clampSpeed(state.speed - 1) }); }
 
-    // Les secondes entières affichées par le compte à rebours (5, 4, 3, 2, 1).
+    // Les secondes entières affichées par le compte à rebours ou par l'attente du début de chapitre (5, 4, 3, 2, 1).
     function countdownSeconds(state) {
         return Math.max(0, Math.ceil(state.remaining / 1000));
     }
@@ -92,10 +97,14 @@
         if (state.mode === 'countdown') {
             var left = state.remaining - dt;
             if (left > 0) return { state: with_(state, { remaining: left }), scroll: 0, action: null };
-            return { state: with_(state, { mode: 'running', carry: 0, remaining: 0, settle: SETTLE_MS }), scroll: 0, action: 'next' };
+            return { state: with_(state, { mode: 'lead', carry: 0, remaining: LEAD_MS }), scroll: 0, action: 'next' };
+        }
+        if (state.mode === 'lead') {
+            var wait = state.remaining - dt;
+            if (wait > 0) return { state: with_(state, { remaining: wait }), scroll: 0, action: null };
+            return { state: with_(state, { mode: 'running', carry: 0, remaining: 0 }), scroll: 0, action: null };
         }
         if (state.mode !== 'running') return { state: state, scroll: 0, action: null };
-        if (state.settle > 0) return { state: with_(state, { settle: Math.max(0, state.settle - dt) }), scroll: 0, action: null };
         if (atEnd(metrics.top, metrics.height, metrics.client)) {
             if (hasNext) return { state: with_(state, { mode: 'countdown', carry: 0, remaining: COUNTDOWN_MS }), scroll: 0, action: null };
             return { state: stop(state), scroll: 0, action: 'finished' };
@@ -105,8 +114,8 @@
     }
 
     return {
-        SPEEDS: SPEEDS, DEFAULT_SPEED: DEFAULT_SPEED, COUNTDOWN_MS: COUNTDOWN_MS, SETTLE_MS: SETTLE_MS, MAX_FRAME_MS: MAX_FRAME_MS,
-        clampSpeed: clampSpeed, create: create, advance: advance, atEnd: atEnd, start: start, pause: pause, stop: stop, toggle: toggle,
+        SPEEDS: SPEEDS, DEFAULT_SPEED: DEFAULT_SPEED, COUNTDOWN_MS: COUNTDOWN_MS, LEAD_MS: LEAD_MS, MAX_FRAME_MS: MAX_FRAME_MS,
+        clampSpeed: clampSpeed, create: create, advance: advance, atEnd: atEnd, isActive: isActive, start: start, pause: pause, stop: stop, toggle: toggle,
         faster: faster, slower: slower, countdownSeconds: countdownSeconds, frame: frame
     };
 }));

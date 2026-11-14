@@ -6824,6 +6824,7 @@
     "paused": "Pause",
     "next_chapter": "Passage au chapitre suivant",
     "seconds": "dans {n} s",
+    "resume_in": "reprise dans {n} s",
     "finished": "Fin du texte"
   },
   "recits": {

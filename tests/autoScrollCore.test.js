@@ -70,20 +70,47 @@ test('au bas du texte avec un chapitre suivant : compte à rebours de 5 s, puis 
     assert.deepEqual(r.actions, []);
     r = run(r.state, 0.55, 60, bottom, true);
     assert.deepEqual(r.actions, ['next']);
-    assert.equal(r.state.mode, 'running');
+    assert.equal(r.state.mode, 'lead');
 });
 
-test('après « next », le nouveau chapitre s\'installe : le bas de l\'ancien texte ne relance pas un compte à rebours', () => {
-    let state = A.frame(A.start(A.create()), 16, bottom, true).state;
-    let r = { state, actions: [] };
-    while (!r.actions.length) r = run(r.state, 1 / 60, 60, bottom, true);   // image par image, jusqu'au « next »
-    assert.deepEqual(r.actions, ['next']);
-    // le texte n'est pas encore remis en haut : les métriques sont encore celles du bas
-    const early = A.frame(r.state, 16, bottom, true);
-    assert.equal(early.state.mode, 'running');
+// Fait tourner jusqu'au « next » (image par image) et rend l'état juste après.
+function untilNext(metrics) {
+    let r = { state: A.frame(A.start(A.create()), 16, metrics, true).state, actions: [] };
+    while (!r.actions.length) r = run(r.state, 1 / 60, 60, metrics, true);
+    return r.state;
+}
+
+test('après « next », le début du chapitre reste immobile 4 s, avec un minuteur, puis le défilement reprend', () => {
+    const lead = untilNext(bottom);
+    assert.equal(lead.mode, 'lead');
+    assert.equal(A.isActive(lead), true);
+    assert.equal(A.countdownSeconds(lead), 4);
+    // pendant l'attente : aucun pixel, même vitesse maximale, et même si les mesures sont encore celles du bas de l'ancien chapitre
+    let r = run(A.faster(A.faster(A.faster(lead))), 3.5, 60, bottom, true);
+    assert.equal(r.px, 0);
+    assert.deepEqual(r.actions, []);
+    assert.equal(r.state.mode, 'lead');
+    assert.equal(A.countdownSeconds(r.state), 1);
+    // l'attente finie : le texte défile sur le nouveau chapitre
+    r = run(r.state, 1.5, 60, mid, true);
+    assert.equal(r.state.mode, 'running');
+    assert.ok(r.px > 0);
+});
+
+test('pendant l\'attente du début, un bas de texte encore mesuré ne relance pas de compte à rebours', () => {
+    const lead = untilNext(bottom);
+    const early = A.frame(lead, 16, bottom, true);
+    assert.equal(early.state.mode, 'lead');
     assert.equal(early.action, null);
-    const later = run(r.state, 1, 60, mid, true);
-    assert.ok(later.px > 0, 'le défilement reprend sur le nouveau chapitre');
+});
+
+test('pause pendant l\'attente du début : le texte reste immobile, ▶ reprend tout de suite', () => {
+    const paused = A.pause(untilNext(bottom));
+    assert.equal(paused.mode, 'paused');
+    assert.equal(run(paused, 6, 60, mid, true).px, 0);
+    const resumed = A.toggle(paused);
+    assert.equal(resumed.mode, 'running');
+    assert.ok(run(resumed, 1, 60, mid, true).px > 0);
 });
 
 test('pause pendant le compte à rebours : on reste dans le chapitre', () => {
