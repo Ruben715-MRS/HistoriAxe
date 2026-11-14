@@ -957,7 +957,7 @@ function mergeGeoQuiz(a, b) {
         .sort((x, y) => y.at - x.at)
         .slice(0, GEOQUIZ_HISTORY_MAX);
     // Maîtrise des pays : pour chaque pays, le plus grand compte des deux appareils (jamais de double comptage), les dernières réponses
-    // de l'appareil le plus récent. Défi du jour : par jour, le meilleur des deux scores.
+    // de l'appareil le plus récent. Défis du jour et de la semaine : la première partie des deux (voir mergeFirstChallengeGames).
     const countries = {};
     [a.countries, b.countries].forEach(src => {
         if (!isPlainObject(src)) return;
@@ -970,22 +970,8 @@ function mergeGeoQuiz(a, b) {
             countries[id] = { n: Math.max(c.n, e.n), ok: Math.max(c.ok || 0, e.ok || 0), last: Math.max(c.last || 0, e.last || 0), run: newer.run };
         });
     });
-    const daily = {};
-    [a.daily, b.daily].forEach(src => {
-        if (!isPlainObject(src)) return;
-        Object.keys(src).forEach(d => {
-            const e = src[d];
-            if (isPlainObject(e) && typeof e.score === 'number' && (!daily[d] || e.score > daily[d].score)) daily[d] = e;
-        });
-    });
-    const weekly = {};
-    [a.weekly, b.weekly].forEach(src => {
-        if (!isPlainObject(src)) return;
-        Object.keys(src).forEach(w => {
-            const e = src[w];
-            if (isPlainObject(e) && typeof e.score === 'number' && (!weekly[w] || e.score > weekly[w].score)) weekly[w] = e;
-        });
-    });
+    const daily = mergeFirstChallengeGames(a.daily, b.daily);
+    const weekly = mergeFirstChallengeGames(a.weekly, b.weekly);
     // Compteurs par forme : pris par champ au maximum (une partie jouée sur les deux appareils n'est jamais comptée deux fois, mais
     // une partie jouée seulement sur l'un des deux peut ne pas se retrouver dans le total de l'autre).
     const forms = {};
@@ -1002,6 +988,27 @@ function mergeGeoQuiz(a, b) {
         });
     });
     return { v: 1, best, history, countries, daily, weekly, forms };
+}
+
+// Parties des défis (une par jour ou par semaine) de deux appareils : seule la PREMIÈRE partie compte, jamais la meilleure
+// (sinon rejouer sur un autre appareil changerait le score classé). La première est celle dont `at` est le plus petit ; une partie
+// sans `at` (état d'avant ce champ) cède devant une partie datée, et, faute de date des deux côtés, le score le plus bas est gardé.
+function mergeFirstChallengeGames(a, b) {
+    const out = {};
+    const older = (x, y) => {
+        const hx = typeof x.at === 'number', hy = typeof y.at === 'number';
+        if (hx && hy) return x.at <= y.at;
+        if (hx !== hy) return hx;
+        return x.score <= y.score;
+    };
+    [a, b].forEach(src => {
+        if (!isPlainObject(src)) return;
+        Object.keys(src).forEach(k => {
+            const e = src[k];
+            if (isPlainObject(e) && typeof e.score === 'number' && (!out[k] || (!older(out[k], e)))) out[k] = e;
+        });
+    });
+    return out;
 }
 
 // Relief : pour chaque sélection, le meilleur score des deux appareils ; l'historique réuni sans doublon (le plus récent d'abord, 30 au plus) ;
@@ -1044,13 +1051,15 @@ function mergePhysical(a, b) {
     return { v: 1, best, history, games: Math.max(a.games || 0, b.games || 0), exact: Math.max(a.exact || 0, b.exact || 0), items };
 }
 
-// Premier essai du jour : le plus récent des deux jours l'emporte ; à date égale on garde l'essai local
+// Premier essai du jour : le plus récent des deux jours l'emporte ; à date égale on garde l'essai le plus ancien (`at`), à défaut le local
 // (jamais de fusion champ à champ, qui mélangerait les manches de deux essais).
 function mergeDailyAttempt(a, b) {
     if (!isPlainObject(a)) return b;
     if (!isPlainObject(b)) return a;
     const da = String(a.date || ''), db = String(b.date || '');
-    return db > da ? b : a;
+    if (db !== da) return db > da ? b : a;
+    // Même jour : le premier essai (le plus ancien) reste, c'est le seul qui compte au classement.
+    return typeof b.at === 'number' && (typeof a.at !== 'number' || b.at < a.at) ? b : a;
 }
 
 function mergeSyncableStates(local, cloud) {

@@ -8,9 +8,12 @@
 // Réutilise les fonctions de date de js/app/hebrew-calendar.js (hcalGregorianText, hcalHebrewText, hcalHebrewLetters). Tout ce qui vient de
 // la saisie ou du réseau passe par textContent, jamais par du HTML. Contenu halakhique écrit à la main : à relire par une personne compétente.
 
-const ZM_KEYS = { place: 'zmanimPlace', favs: 'zmanimFavs', opts: 'zmanimOpts' };
+const ZM_KEYS = { place: 'zmanimPlace', favs: 'zmanimFavs', opts: 'zmanimOpts', auto: 'zmanimAuto' };
 const ZM_GEOCODER = 'https://geocoding-api.open-meteo.com/v1/search';
 const ZM_DAY_MS = 86400000;
+const ZM_CITIES = 'assets/geo/cities.json';   // les grandes villes, pour nommer la position (calcul sur l'appareil, rien n'est envoyé)
+const ZM_MOVE_KM = 5;        // mode automatique : les horaires ne se recalculent qu'après un déplacement d'au moins 5 km
+const ZM_NEAR_KM = 25;       // au-delà, le nom devient « Près de … »
 
 let zmPlace = null;          // le lieu courant { name, lat, lon, elevation, tz }
 let zmFavs = [];             // les lieux favoris
@@ -26,6 +29,10 @@ let zmParashaLoading = false;
 let zmRem = null;            // les réglages des rappels (voir js/zmanimReminderCore.js)
 let zmHil = null;            // les hilloulot (data/hilloulot/hilloulot.json), une fois chargés
 let zmHilLoading = false;
+let zmAuto = true;           // position automatique : les horaires suivent l'appareil (recalcul à l'ouverture de l'écran)
+let zmCities = null;         // les villes (assets/geo/cities.json), une fois chargées
+let zmCitiesLoading = null;
+let zmLocSeq = 0;            // numéro de la dernière demande de position : une réponse plus ancienne est ignorée
 
 // Les groupes d'horaires : [clé] pour une ligne simple, [clé Magen Avraham, clé Gra] pour une ligne à deux colonnes.
 const ZM_GROUPS = [
@@ -76,6 +83,7 @@ function zmLoad() {
     zmPlace = ZmanimCore.normalizePlace(zmRead(ZM_KEYS.place, null));
     const favs = zmRead(ZM_KEYS.favs, []);
     zmFavs = (Array.isArray(favs) ? favs : []).map(ZmanimCore.normalizePlace).filter(Boolean).slice(0, 30);
+    zmAuto = zmRead(ZM_KEYS.auto, true) !== false;
     const opts = zmRead(ZM_KEYS.opts, {});
     zmOpts = {};
     ZM_SETTINGS.forEach(([key, values]) => {
@@ -117,6 +125,7 @@ function toolZmanimInit() {
     zmLoadParasha();
     zmLoadHilloulot();
     zmRender();
+    zmLocateOnOpen();
     clearInterval(zmTimer);
     zmTimer = setInterval(() => {
         const screen = toolEl('screen-tool-zmanim');
@@ -205,17 +214,26 @@ function zmPlaceBar(body) {
     body.appendChild(btn);
 }
 
+// Un lieu choisi à la main (recherche, favori, coordonnées) : le mode automatique s'arrête, le lieu reste.
 function zmUsePlace(place) {
+    if (!zmSetPlace(place)) return;
+    zmAuto = false;
+    zmWrite(ZM_KEYS.auto, false);
+    zmRender();
+    window.scrollTo && window.scrollTo(0, 0);
+}
+
+// Enregistre le lieu courant. Renvoie faux si le lieu n'est pas valable.
+function zmSetPlace(place) {
     const normalized = ZmanimCore.normalizePlace(place);
-    if (!normalized) { showToast(t('tools.zm_place_invalid')); return; }
+    if (!normalized) { showToast(t('tools.zm_place_invalid')); return false; }
     zmPlace = normalized;
     zmWrite(ZM_KEYS.place, normalized);
     zmEditing = false;
     zmFound = null;
     zmDate = zmToday();
     zmResched();
-    zmRender();
-    window.scrollTo && window.scrollTo(0, 0);
+    return true;
 }
 
 function zmIsFavorite(place) { return zmFavs.some(f => ZmanimCore.sameSpot(f, place)); }
@@ -231,14 +249,74 @@ function zmDeviceTimeZone() {
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; }
 }
 
+// Bouton « Utiliser ma position » : active le mode automatique et localise tout de suite.
 function zmLocate() {
     if (typeof HistoriAxeLocation === 'undefined' || !HistoriAxeLocation.isSupported()) { showToast(t('tools.zm_gps_unavailable')); return; }
+    zmAuto = true;
+    zmWrite(ZM_KEYS.auto, true);
     zmFound = { loading: true };
     zmRender(true);
+    zmLocateNow(false);
+}
+
+// Interrupteur « Position automatique ».
+function zmToggleAuto() {
+    if (!zmAuto) { zmLocate(); return; }
+    zmAuto = false;
+    zmWrite(ZM_KEYS.auto, false);
+    zmRender(true);
+}
+
+// À l'ouverture de l'écran, en mode automatique : on relocalise sans rien demander (sauf si l'accès est refusé : alors on garde le lieu).
+function zmLocateOnOpen() {
+    if (!zmAuto || typeof HistoriAxeLocation === 'undefined' || !HistoriAxeLocation.isSupported()) return;
+    HistoriAxeLocation.status().then(s => { if (zmAuto && s !== 'denied') zmLocateNow(true); });
+}
+
+function zmLocateNow(silent) {
+    const seq = ++zmLocSeq;
     HistoriAxeLocation.locate().then(pos => {
-        if (!pos) { zmFound = { error: t('tools.zm_gps_failed') }; zmRender(true); return; }
-        zmUsePlace({ name: t('tools.zm_my_position'), lat: pos.lat, lon: pos.lon, elevation: 0, tz: zmDeviceTimeZone() });
+        if (seq !== zmLocSeq) return;
+        if (!pos) {
+            if (!silent) { zmFound = { error: t('tools.zm_gps_failed') }; zmRender(true); }
+            return;
+        }
+        zmApplyPosition(pos);
     });
+}
+
+// Une position reçue : si l'on n'a pas quitté le lieu courant (moins de ZM_MOVE_KM), rien ne change ; sinon le lieu devient cette position.
+function zmApplyPosition(pos) {
+    zmLoadCities().then(cities => {
+        if (zmPlace && !ZmanimCore.farFrom(zmPlace, pos, ZM_MOVE_KM)) {
+            zmFound = null;
+            zmDate = zmToday();
+            zmRender(true);
+            return;
+        }
+        const near = ZmanimCore.nearestCity(pos.lat, pos.lon, cities);
+        zmSetPlace({ name: zmAutoName(near), lat: pos.lat, lon: pos.lon, elevation: 0, tz: zmDeviceTimeZone() });
+        zmRender(true);
+    });
+}
+
+// « Lyon, France », ou « Près de Lyon, France » si la grande ville la plus proche est loin ; « Ma position » si la liste est vide.
+function zmAutoName(near) {
+    if (!near || !near.name) return t('tools.zm_my_position');
+    const where = near.country ? near.name + ', ' + near.country : near.name;
+    return near.km <= ZM_NEAR_KM ? where : t('tools.zm_near', { name: where });
+}
+
+// Les villes se chargent une seule fois. Sans liste, le lieu s'appelle « Ma position » : les horaires restent corrects.
+function zmLoadCities() {
+    if (zmCities) return Promise.resolve(zmCities);
+    if (!zmCitiesLoading) {
+        zmCitiesLoading = fetch(ZM_CITIES)
+            .then(res => { if (!res.ok) throw new Error('http ' + res.status); return res.json(); })
+            .then(json => { zmCities = Array.isArray(json.cities) ? json.cities : []; return zmCities; })
+            .catch(() => { zmCitiesLoading = null; return []; });
+    }
+    return zmCitiesLoading;
 }
 
 function zmSearch(query) {
@@ -295,6 +373,15 @@ function zmPlaceEditor(body) {
         });
     }
     panel.appendChild(results);
+
+    // Position automatique : les horaires suivent l'appareil, sans bouton à presser
+    const auto = zmEl('button', 'tool-history-chip zm-auto', (zmAuto ? '✅ ' : '⬜ ') + t('tools.zm_auto'));
+    auto.type = 'button';
+    auto.id = 'zm-auto';
+    auto.setAttribute('aria-pressed', zmAuto ? 'true' : 'false');
+    auto.onclick = zmToggleAuto;
+    panel.appendChild(auto);
+    panel.appendChild(zmEl('p', 'tool-small', t(zmAuto ? 'tools.zm_auto_on' : 'tools.zm_auto_off', { km: ZM_MOVE_KM })));
 
     // Position de l'appareil
     const gps = zmEl('button', 'tool-history-chip zm-gps', '🛰️ ' + t('tools.zm_gps'));

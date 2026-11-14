@@ -475,6 +475,22 @@
     // Distance (km) entre deux lieux : sert à repérer un lieu déjà enregistré.
     function sameSpot(a, b) { return distanceKm(a.lat, a.lon, b.lat, b.lon) < 1; }
 
+    // Vrai si le point `b` est à au moins `km` kilomètres de `a` : sert au mode « position automatique », pour ne recalculer les horaires
+    // que lorsque l'on a vraiment changé de lieu (et non à chaque variation du GPS).
+    function farFrom(a, b, km) { return distanceKm(a.lat, a.lon, b.lat, b.lon) >= km; }
+
+    // La ville connue la plus proche de (lat, lon), dans une liste { n, country, lat, lon } (assets/geo/cities.json). Calcul sur l'appareil :
+    // la position ne part nulle part. Renvoie { name, country, km }, ou null si la liste est vide.
+    function nearestCity(lat, lon, cities) {
+        var best = null;
+        (Array.isArray(cities) ? cities : []).forEach(function (c) {
+            if (!c || !isFinite(c.lat) || !isFinite(c.lon)) return;
+            var km = distanceKm(lat, lon, c.lat, c.lon);
+            if (!best || km < best.km) best = { name: String(c.n || ''), country: String(c.country || ''), km: km };
+        });
+        return best;
+    }
+
     // --- Un segment de Yom Tov (HebrewCalendarCore.yomTovEve) ------------------------------------------------------------------------------
     // Ses horaires : l'allumage avant son premier jour (candles1) et la sortie après son dernier jour (exit). S'il dure deux jours (une
     // fête de diaspora) : la sortie intermédiaire du premier jour (exit1) et l'allumage du second soir, qui a lieu au même instant, depuis
@@ -499,6 +515,7 @@
         zmanim: zmanim, hametsTimes: hametsTimes, roundMinute: roundMinute, rounded: rounded, formatTime: formatTime, formatDuration: formatDuration,
         shabbatOf: shabbatOf, yomTovTimes: yomTovTimes, dafYomi: dafYomi, tehilimOfDay: tehilimOfDay, noTachanun: noTachanun,
         moladOf: moladOf, levanaWindow: levanaWindow, levanaEvenings: levanaEvenings,
-        hilloulotFor: hilloulotFor, normalizePlace: normalizePlace, parseGeocoding: parseGeocoding, sameSpot: sameSpot
+        hilloulotFor: hilloulotFor, normalizePlace: normalizePlace, parseGeocoding: parseGeocoding, sameSpot: sameSpot,
+        farFrom: farFrom, nearestCity: nearestCity
     };
 }));

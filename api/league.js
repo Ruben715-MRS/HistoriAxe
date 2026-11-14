@@ -1,6 +1,7 @@
 // GET  /api/league?isoWeek=&deviceId=&limit=&scope=group|country|world  → classement de la semaine
 // GET /api/league → chaque entrée a aussi { tags, friendCode, isFriend } (friendCode : null sauf joueur acceptant les demandes ; isFriend : ami du demandeur)
-// POST /api/league { deviceId, pseudo?, isoWeek, country?, level? }  → enregistre le joueur, son pays ('' = retiré) et son niveau affiché ; l'XP déclaré est ignoré
+// GET /api/league?profile=<pid>&deviceId= → { records, team, streak } : records d'un joueur (voir api/_lib/ranks.js) et son équipe visible { code, name, badge, leader }, pour sa fiche publique
+// POST /api/league { deviceId, pseudo?, isoWeek, country?, level?, streak?, streakDate? }  → enregistre le joueur, son pays ('' = retiré), son niveau et sa série affichés ; l'XP déclaré est ignoré
 //
 // Trois périmètres, un même classement (l'XP vérifié de la semaine) :
 //   - group   (défaut) : la ligue hebdomadaire, un groupe d'une trentaine de joueurs ;
@@ -35,7 +36,10 @@
 // api/_lib/schema.sql).
 
 const { ensureSchema, query } = require('./_lib/db');
-const { upsertPlayer, findPlayerByDeviceId, setPlayerCountry, setPlayerLevel, isValidDeviceId } = require('./_lib/players');
+const { liveStreak, upsertPlayer, findPlayerByDeviceId, setPlayerCountry, setPlayerLevel, setPlayerStreak, isValidDeviceId } = require('./_lib/players');
+const { profileOf } = require('./_lib/publicProfile');
+const Ranks = require('./_lib/ranks');
+const TeamBadge = require('../js/teamBadge.js');
 const { getIsoWeekString } = require('../js/storage.js');
 const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
 const TeamProfile = require('../js/teamProfile.js');
@@ -46,6 +50,61 @@ const MAX_LIMIT = 50;
 const MIN_RANKED_PLAYERS = 5;
 const SCOPES = ['group', 'country', 'world'];
 const ISO_WEEK_RE = /^\d{4}-W\d{2}$/;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// L'équipe à montrer sur la fiche d'un joueur : celle qu'il dirige, sinon celle qu'il a rejointe — seulement si elle est « visible dans la
+// recherche » (listed) : une équipe privée ne se retrouve que par son identifiant, que la fiche ne doit pas divulguer.
+async function publicTeamOf(playerId) {
+    const { rows } = await query(
+        `select c.code, c.name, c.badge, (c.teacher_id = $1) as leader
+           from class_teams c
+          where c.listed and (c.teacher_id = $1 or exists (select 1 from team_members m where m.code = c.code and m.player_id = $1))
+          order by (c.teacher_id = $1) desc, c.points_total desc limit 1`,
+        [playerId]
+    );
+    const r = rows[0];
+    return r ? { code: r.code, name: r.name, badge: TeamBadge.normalize(r.badge), leader: r.leader === true } : null;
+}
+
+// Série de jours d'un joueur, tirée de ses défis joués (jours UTC consécutifs, jusqu'à aujourd'hui ou hier) : un plancher vérifiable,
+// utile tant que son appareil n'a pas déclaré sa série (le chiffre déclaré, plus complet, l'emporte quand il est plus grand).
+async function challengeStreak(playerId, now = Date.now()) {
+    const { rows } = await query(
+        `select d::text as d from (
+            select challenge_date as d from daily_scores where player_id = $1
+            union select challenge_date from geo_daily_scores where player_id = $1
+         ) u order by d desc limit 400`, [playerId]
+    );
+    const day = (s) => Math.floor(Date.parse(s + 'T00:00:00Z') / 86400000);
+    const today = Math.floor(now / 86400000);
+    let n = 0;
+    let expect = null;
+    for (const r of rows) {
+        const dn = day(r.d);
+        if (expect === null) { if (today - dn > 1 || today - dn < -1) break; expect = dn; }
+        if (dn !== expect) break;
+        n += 1; expect = dn - 1;
+    }
+    return n;
+}
+
+// Records d'un joueur (meilleures positions, présences dans le top, défis) : un échec partiel ne bloque pas la fiche.
+async function publicRecords(playerId) {
+    let records = { world: null, national: null, topsWorld: { 3: 0, 10: 0, 50: 0 }, topsNational: { 3: 0, 10: 0, 50: 0 } };
+    try {
+        await Ranks.ensureWeeksComputed();
+        records = await Ranks.bestRecords(playerId);
+    } catch (err) {
+        console.error('[api/league] records', err);
+    }
+    let challenges = null;
+    try {
+        challenges = await Ranks.challengeRecords(playerId);
+    } catch (err) {
+        console.error('[api/league] challenge records', err);
+    }
+    return Object.assign({}, records, { challenges });
+}
 
 // Fragment SQL réutilisé pour le calcul du groupe : "w" doit être l'alias de
 // la ligne weekly_xp courante dans la requête où ce fragment est inséré.
@@ -62,7 +121,7 @@ function poolFilter(scope) {
     return GROUP_MATCH_SQL;
 }
 
-const { isoWeekBounds, verifiedXpCte } = require('./_lib/ranks');
+const { isoWeekBounds, verifiedXpCte } = Ranks;
 // Table virtuelle `w` (player_id, xp) : XP vérifié de la semaine ISO $1 ; $5 et $6 sont le lundi et le dimanche.
 const VERIFIED_XP_CTE = verifiedXpCte('$1', '$5', '$6');
 
@@ -97,6 +156,10 @@ module.exports = async (req, res) => {
             if (country !== undefined) {
                 await setPlayerCountry(deviceId, country);
             }
+            // Série de jours d'affilée (fiche du joueur) : déclarée, encadrée par le serveur.
+            if (body && body.streak !== undefined) {
+                await setPlayerStreak(deviceId, { streak: body.streak, date: body.streakDate });
+            }
             // Niveau affiché à côté du nom (même champ que pour les amis). Absent = inchangé.
             if (body && body.level !== undefined) {
                 const level = TeamProfile.sanitizeLevel(body.level);
@@ -109,6 +172,19 @@ module.exports = async (req, res) => {
 
         if (req.method === 'GET') {
             const q = req.query || {};
+            // Fiche publique : les records du joueur `profile` (les mêmes que sa fiche personnelle, voir api/account.js).
+            if (q.profile !== undefined) {
+                if (typeof q.profile !== 'string' || !UUID_RE.test(q.profile)) return sendError(res, 400, 'Joueur invalide.');
+                if (!isValidDeviceId(typeof q.deviceId === 'string' ? q.deviceId : '')) return sendError(res, 400, 'deviceId invalide.');
+                let team = null;
+                try { team = await publicTeamOf(q.profile); } catch (err) { console.error('[api/league] team', err); }
+                let streak = 0;
+                try {
+                    const declared = (await query('select streak, streak_date::text as streak_date from players where id = $1', [q.profile])).rows[0];
+                    streak = Math.max(declared ? liveStreak(declared.streak, declared.streak_date) : 0, await challengeStreak(q.profile));
+                } catch (err) { console.error('[api/league] streak', err); }
+                return res.status(200).json({ records: await publicRecords(q.profile), team, streak });
+            }
             const isoWeek = resolveIsoWeek(q.isoWeek);
             const scope = SCOPES.includes(q.scope) ? q.scope : 'group';
             const limit = Math.max(1, Math.min(MAX_LIMIT, parseInt(q.limit, 10) || DEFAULT_LIMIT));
@@ -138,7 +214,9 @@ module.exports = async (req, res) => {
             // api/leaderboard.js), nécessaire pour classer les lignes du périmètre.
             const { rows } = await query(
                 `${VERIFIED_XP_CTE}
-                 select p.pseudo, p.level, p.tags, p.friend_code, p.friend_requests, w.xp, rank() over (order by w.xp desc) as rank,
+                 select p.id as pid, p.pseudo, p.level, p.tags, p.country, p.streak, p.streak_date::text as streak_date,
+                        p.friend_code, p.friend_requests, w.xp, rank() over (order by w.xp desc) as rank,
+                        (p.id = $3::uuid) as is_me,
                         exists (
                             select 1 from friendships f
                              where f.status = 'accepted'
@@ -151,12 +229,10 @@ module.exports = async (req, res) => {
                  limit $4`,
                 params
             );
-            // Fiche du joueur (voir js/playerProfile.js) : qualificatifs personnels, et identifiant d'ami pour la demande
-            // « Demander en ami ». L'identifiant n'est donné que si le joueur accepte les demandes ; sinon, rien.
+            // Fiche du joueur (voir js/playerProfile.js et api/_lib/publicProfile.js) : qualificatifs, pays, série, et identifiant d'ami
+            // pour « Demander en ami » (donné seulement si le joueur accepte les demandes). `isMe` : la ligne du demandeur.
             const entries = rows.map((r) => ({
-                rank: Number(r.rank), pseudo: r.pseudo, level: r.level, xp: r.xp,
-                tags: r.tags || [], friendCode: r.friend_requests && r.friend_code ? r.friend_code : null,
-                isFriend: r.is_friend === true,
+                rank: Number(r.rank), pseudo: r.pseudo, xp: r.xp, ...profileOf(r),
             }));
 
             const mineResult = await query(
@@ -168,7 +244,10 @@ module.exports = async (req, res) => {
                 params
             );
             const meEntry = mineResult.rows[0]
-                ? { rank: mineResult.rows[0].rank, pseudo: me.pseudo, level: me.level, xp: mineResult.rows[0].xp, tags: me.tags || [], friendCode: null }
+                ? {
+                    rank: mineResult.rows[0].rank, pseudo: me.pseudo, xp: mineResult.rows[0].xp,
+                    ...profileOf({ pid: me.id, level: me.level, tags: me.tags, country: me.country, streak: me.streak, streak_date: me.streak_date, is_me: true }),
+                }
                 : null;
 
             const groupSizeResult = await query(

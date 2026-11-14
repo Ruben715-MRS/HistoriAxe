@@ -86,14 +86,14 @@ test('quiz des pays : l\'historique est limité à 50 parties', () => {
     assert.equal(merged.history[0].at, 1060);
 });
 
-test('quiz des pays : la maîtrise garde le plus grand compte, sans double comptage ; le défi du jour garde le meilleur score du jour', () => {
+test('quiz des pays : la maîtrise garde le plus grand compte, sans double comptage ; le défi du jour garde le premier score du jour (le plus bas, faute de date)', () => {
     const a = { v: 1, best: {}, history: [], countries: { FRA: { n: 5, ok: 4, last: 10, run: '11101' }, DEU: { n: 1, ok: 0, last: 3, run: '0' } }, daily: { '2026-05-01': { score: 700, correct: 7, total: 10 } } };
     const b = { v: 1, best: {}, history: [], countries: { FRA: { n: 6, ok: 4, last: 20, run: '11010' }, ITA: { n: 2, ok: 2, last: 4, run: '11' } }, daily: { '2026-05-01': { score: 900, correct: 9, total: 10 }, '2026-05-02': { score: 100, correct: 1, total: 10 } } };
     const merged = mergeGeoQuiz(a, b);
     assert.deepEqual(merged.countries.FRA, { n: 6, ok: 4, last: 20, run: '11010' }, 'les dernières réponses de l\'appareil le plus récent');
     assert.equal(merged.countries.DEU.n, 1);
     assert.equal(merged.countries.ITA.n, 2);
-    assert.equal(merged.daily['2026-05-01'].score, 900);
+    assert.equal(merged.daily['2026-05-01'].score, 700, 'sans date, le score le plus bas : jamais de gain par fusion');
     assert.equal(merged.daily['2026-05-02'].score, 100);
     assert.deepEqual(mergeGeoQuiz(b, a).countries, merged.countries, 'dans les deux sens');
     assert.deepEqual(mergeGeoQuiz(merged, a).countries, merged.countries, 'fusionner deux fois ne change rien');
@@ -142,4 +142,24 @@ test('Nouvel An chinois : le meilleur score est synchronisé comme les autres je
     assert.match(storageSource, /removeItem\(CHINESENEWYEAR_KEY\)/);
     const merged = mergeSyncableStates({ [CHINESENEWYEAR_KEY]: { best: 3, plays: 5 } }, { [CHINESENEWYEAR_KEY]: { best: 9, plays: 2 } })[CHINESENEWYEAR_KEY];
     assert.deepEqual(merged, { best: 9, plays: 5 });
+});
+
+test('défis du jour et de la semaine : la première partie reste à la fusion, jamais la meilleure', () => {
+    const { mergeDailyAttempt } = require('../js/storage.js');
+    const a = { v: 1, daily: { '2026-05-01': { score: 1500, correct: 9, total: 10, at: 2000 } }, weekly: { '2026-W18': { score: 900, correct: 9, total: 30, at: 5000 } } };
+    const b = { v: 1, daily: { '2026-05-01': { score: 700, correct: 5, total: 10, at: 1000 }, '2026-05-02': { score: 300, correct: 3, total: 10, at: 3000 } },
+        weekly: { '2026-W18': { score: 2000, correct: 25, total: 30, at: 6000 } } };
+    [mergeGeoQuiz(a, b), mergeGeoQuiz(b, a)].forEach(m => {
+        assert.equal(m.daily['2026-05-01'].score, 700, 'le plus ancien gagne, même moins bon');
+        assert.equal(m.daily['2026-05-02'].score, 300);
+        assert.equal(m.weekly['2026-W18'].score, 900);
+    });
+    // Un état d'avant le champ `at` cède devant une partie datée.
+    const old = { v: 1, daily: { '2026-05-01': { score: 100, correct: 1, total: 10 } } };
+    assert.equal(mergeGeoQuiz(old, a).daily['2026-05-01'].score, 1500);
+    // Premier essai de l'histoire : le plus ancien du même jour.
+    const x = { date: '2026-05-01', lang: 'fr', score: 10, at: 200 }, y = { date: '2026-05-01', lang: 'fr', score: 99, at: 100 };
+    assert.equal(mergeDailyAttempt(x, y), y);
+    assert.equal(mergeDailyAttempt(y, x), y);
+    assert.equal(mergeDailyAttempt(x, { date: '2026-05-02', at: 1 }).date, '2026-05-02', 'un jour plus récent l\'emporte');
 });

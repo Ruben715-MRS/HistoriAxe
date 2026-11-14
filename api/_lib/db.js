@@ -288,6 +288,9 @@ async function ensureSchema() {
         await query(`alter table players add column if not exists country text not null default '';`);
         // Qualificatifs personnels (voir js/playerTags.js) : identifiants de la liste fermée, au plus 5.
         await query(`alter table players add column if not exists tags text[] not null default '{}';`);
+        // Série de jours d'affilée affichée sur la fiche (déclarée par l'appareil, voir api/_lib/players.js) : sa valeur et le dernier jour joué.
+        await query(`alter table players add column if not exists streak integer not null default 0;`);
+        await query(`alter table players add column if not exists streak_date date;`);
         // Dernier changement de niveau (règle d'un niveau par jour à partir du niveau 10, voir api/_lib/levelRules.js).
         await query(`alter table players add column if not exists level_updated_at timestamptz;`);
         // Records (api/_lib/ranks.js) : semaines terminées déjà calculées, et positions figées par semaine.

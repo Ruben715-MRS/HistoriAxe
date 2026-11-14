@@ -79,6 +79,8 @@ window.onload = async () => {
     const authRedirect = typeof Auth !== 'undefined' && Auth.init();
     if (typeof renderAccountHeaderBtn === 'function') renderAccountHeaderBtn();
     if (!authRedirect) syncOnAppStart();
+    // Fiche publique : la série et le niveau du joueur, à jour dès l'ouverture de l'app.
+    if (typeof syncLeagueLevel === 'function') syncLeagueLevel();
     // Parties jouées hors ligne (historique des comptes) : on tente de les envoyer à chaque ouverture.
     flushGameHistory();
 

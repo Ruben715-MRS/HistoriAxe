@@ -126,6 +126,10 @@ var HistoriAxeAPI = (function () {
             opts = opts || {};
             return request('GET', '/api/weeklyLeaderboard' + qs({ kind: 'mix', lang: opts.lang, isoWeek: opts.isoWeek, deviceId: opts.deviceId, limit: opts.limit }));
         },
+        // Records d'un joueur (fiche publique) : `pid` vient d'une ligne de classement.
+        getPlayerRecords: function (opts) {
+            return request('GET', '/api/league' + qs({ profile: opts.pid, deviceId: opts.deviceId }));
+        },
         // scope : 'group' (ligue), 'country' (classement national) ou 'world' (mondial) — voir api/league.js
         getWeeklyLeague: function (opts) {
             opts = opts || {};
@@ -136,7 +140,7 @@ var HistoriAxeAPI = (function () {
         // country : code ISO de la liste fermée, '' pour retirer le pays
         setWeeklyLeagueCountry: function (opts) {
             return request('POST', '/api/league', {
-                deviceId: opts.deviceId, isoWeek: opts.isoWeek, country: opts.country, level: opts.level
+                deviceId: opts.deviceId, isoWeek: opts.isoWeek, country: opts.country, level: opts.level, streak: opts.streak, streakDate: opts.streakDate
             });
         },
         createDuel: function (deviceId, pseudo, lang, date) {

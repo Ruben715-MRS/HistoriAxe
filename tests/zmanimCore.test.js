@@ -467,3 +467,31 @@ test('\'hamets : sans lever (nuit polaire), rien d\'inventé', () => {
     const h = Z.hametsTimes({ lat: 69.65, lon: 18.96, elevation: 0, tz: 'Europe/Oslo' }, 2026, 12, 21);
     assert.deepEqual([h.habad.eat, h.habad.burn, h.posen.eat, h.ovadia.burn], [null, null, null, null]);
 });
+
+// --- Position automatique : ville la plus proche, distance de déplacement (calcul sur l'appareil) ---
+test('nearestCity : la ville la plus proche, avec sa distance', () => {
+    const cities = [
+        { n: 'Paris', country: 'France', lat: 48.8566, lon: 2.3522 },
+        { n: 'Lyon', country: 'France', lat: 45.764, lon: 4.8357 },
+        { n: 'Marseille', country: 'France', lat: 43.2965, lon: 5.3698 }
+    ];
+    const near = Z.nearestCity(45.75, 4.85, cities);
+    assert.equal(near.name, 'Lyon');
+    assert.equal(near.country, 'France');
+    assert.ok(near.km < 2);
+});
+
+test('nearestCity : liste vide ou entrées invalides', () => {
+    assert.equal(Z.nearestCity(45, 4, []), null);
+    assert.equal(Z.nearestCity(45, 4, null), null);
+    const near = Z.nearestCity(45, 4, [{ n: 'X', lat: 'pas un nombre', lon: 4 }, { n: 'Lyon', country: 'France', lat: 45.764, lon: 4.8357 }]);
+    assert.equal(near.name, 'Lyon');
+});
+
+test('farFrom : seuil de déplacement', () => {
+    const lyon = { lat: 45.764, lon: 4.8357 };
+    const tout = { lat: 45.7645, lon: 4.8360 };     // quelques dizaines de mètres : même lieu
+    const voisine = { lat: 45.9, lon: 4.9 };   // une quinzaine de km
+    assert.equal(Z.farFrom(lyon, tout, 5), false);
+    assert.equal(Z.farFrom(lyon, voisine, 5), true);
+});

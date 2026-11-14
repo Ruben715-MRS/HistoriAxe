@@ -114,7 +114,7 @@ hebdomadaire), qui :
    premier envoi compte** (`on conflict do nothing`) ; le client mémorise son
    premier essai du jour (`js/daily.js: registerDailyAttempt`) et c'est
    toujours celui-là qui est envoyé, même après avoir rejoué. Défi hebdomadaire :
-   le meilleur par joueur/semaine ISO/langue.
+   idem, seul le premier envoi par joueur/semaine ISO/langue compte.
 
 Le client joint aussi les **ids du tirage** qu'il a joué (`eventIds`) ; si le
 serveur, avec son propre pack, en tire d'autres, il répond 409 plutôt que de
@@ -2074,3 +2074,26 @@ joueur, par semaine et par langue (table `weekly_mix_scores`, `kind: 'mix'` sur 
 `/api/weeklyLeaderboard`). Classement dans l'onglet « Défi hebdo » de la ligue. Le jeu de la frise (`js/weekly.js`,
 `api/_lib/weeklyChallenge.js`) n'est plus proposé ; son code et ses tables restent. La ligue (XP vérifié) ne compte plus le
 Défi hebdomadaire.
+
+
+## Défis : premier essai, fiche des joueurs, flamme de série
+
+- **Seul le premier essai compte**, pour les quatre défis (quiz historique du jour, quiz géographique du jour, défi hebdomadaire
+  mixte, ancienne frise hebdomadaire) : `on conflict do nothing` côté serveur, et le premier essai est **envoyé tout de suite** à
+  la fin de la partie quand le joueur a déjà un pseudo (`js/daily.js`, `geoQuizAutoSubmit` dans `js/modes/geoquiz.js`) — il est
+  donc verrouillé avant toute nouvelle tentative, même sur un autre appareil. À la fusion de deux appareils
+  (`mergeFirstChallengeGames`, `mergeDailyAttempt` dans `js/storage.js`, `mergePlayerInto` dans `api/account.js`), c'est la
+  partie la plus **ancienne** (`at` / `created_at`) qui reste, jamais la meilleure.
+- **Quiz géographique du jour chronométré** : 20 s par question (`DAILY_TIMER` dans `js/geoQuizSessionCore.js`), bonus de vitesse
+  de 0 à 100 points proportionnel au temps restant ; le tirage reste de 7 pays, 2 villes, 1 relief.
+- **Fiche publique d'un joueur** (`openPublicProfile`, `js/playerProfile.js`) : niveau, **flamme de série** (jours joués d'affilée,
+  à gauche du rond du niveau — aussi sur la fiche personnelle), pays, identifiant d'ami (si le joueur accepte les demandes),
+  qualificatifs et records (appel à part : `GET /api/league?profile=<pid>`). Toutes les lignes des classements (ligue, national,
+  mondial, trois classements des défis) portent ces champs (`api/_lib/publicProfile.js`) ; la série est déclarée par l'appareil
+  (`/api/league` POST et progression synchronisée), colonnes `players.streak` / `players.streak_date`, et n'est affichée que
+  tant que le dernier jour joué est aujourd'hui ou hier. `isMe` vient du serveur : la ligne du joueur est en évidence avec
+  « (vous) » et son nom ouvre sa fiche complète, jamais « Demander en ami ».
+- **Équipe sur la fiche d'un joueur** : `GET /api/league?profile=<pid>` renvoie aussi son équipe (celle qu'il dirige, sinon la
+  sienne), **seulement si elle est visible dans la recherche** (`listed`) — une équipe privée ne se retrouve que par son
+  identifiant. Le bouton « Voir l'équipe » ouvre sa fiche (`openTeamView`, `js/app/team-social.js`) : écusson, description écrite
+  par le chef, mots-clés, pays, langue, membres, et, pour qui n'en a pas déjà une, un champ prénom et « Rejoindre l'équipe ».
