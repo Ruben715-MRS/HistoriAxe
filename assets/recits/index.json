@@ -111,6 +111,22 @@
       "image": "assets/portraits/pan_ru_gorbatchev.jpg",
       "imageLegende": "Mikhaïl Gorbatchev",
       "publie": "2026-11-12"
+    },
+    {
+      "id": "bar-kokhba",
+      "fichier": "assets/recits/bar-kokhba.json",
+      "titre": "La révolte de Bar Kokhba",
+      "sousTitre": "La dernière guerre des Juifs contre Rome (132-135)",
+      "resume": "En 1960, dans une grotte du désert de Judée, des archéologues découvrent des lettres signées « Shimon ben Kosiba ». Leur auteur a mené, dix-huit siècles plus tôt, la dernière grande révolte des Juifs contre Rome, face à l’empereur Hadrien. Messie pour les uns, « fils du mensonge » pour les autres : récit d’une guerre dont on ignore encore beaucoup, et qui a changé le visage du judaïsme.",
+      "periode": "Antiquité",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_es_hadrien.jpg",
+      "imageLegende": "Hadrien, tête colossale en marbre (IIe siècle)",
+      "publie": "2026-11-14"
     }
   ]
 }
