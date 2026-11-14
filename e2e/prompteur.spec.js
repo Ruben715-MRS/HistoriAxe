@@ -79,9 +79,15 @@ test('Tanakh : au bas du chapitre, un compte à rebours puis le chapitre suivant
     await expect.poll(() => scrollTop(page, 'screen-tool-tanakh'), { timeout: 10000 }).toBeGreaterThan(still);
     await expect(bar.locator('.autoscroll-count')).toHaveText('');
     const y = await scrollTop(page, 'screen-tool-tanakh');
-    const info = await page.evaluate(() => ({ top: document.getElementById('tool-tanakh-text').getBoundingClientRect().top, h: document.getElementById('screen-tool-tanakh').getBoundingClientRect().top }));
     expect(y).toBeGreaterThan(0);
-    expect(Math.abs(info.top - info.h)).toBeLessThan(120);
+    // le premier verset est visible, posé un peu sous le bord haut (sous la barre d'état de l'iPhone), pas contre lui
+    const first = await page.evaluate(() => document.querySelector('#tool-tanakh-text .tanakh-block').getBoundingClientRect().top);
+    expect(first).toBeGreaterThanOrEqual(40);   // ici sans encoche (zone de sécurité nulle) ; sur iPhone, la zone de l'îlot dynamique s'y ajoute
+    expect(first).toBeLessThan(150);
+    // la flèche de retour ne recouvre pas le texte tant que le bandeau est ouvert, et revient à sa fermeture
+    await expect(page.locator('#screen-tool-tanakh > .back-btn')).toBeHidden();
+    await bar.getByRole('button', { name: 'Fermer le défilement automatique' }).click();
+    await expect(page.locator('#screen-tool-tanakh > .back-btn')).toBeVisible();
 });
 
 test('Tanakh : au dernier chapitre du livre, « Fin du texte »', async ({ page }) => {

@@ -18279,6 +18279,10 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .autoscroll-recit { border-top-color: var(--recit-rule); background: var(--recit-paper); color: var(--recit-ink); }
 /* Le dernier texte peut remonter au-dessus du bandeau (environ 120 px de haut, plus la zone de l'indicateur d'accueil). */
 .list-screen.has-autoscroll { padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)); }
+/* La flèche de retour (fixe, en haut à gauche) recouvrirait le texte qui défile : elle disparaît tant que le bandeau est ouvert, et revient à sa fermeture. */
+.list-screen.has-autoscroll > .back-btn { visibility: hidden; pointer-events: none; }
+/* Le début d'un chapitre (placé par le défilement automatique) se pose sous la barre d'état et l'îlot dynamique, pas contre le bord haut de l'écran : sinon la première ligne est cachée. */
+#tool-tanakh-text { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 72px); }
 .autoscroll-status { margin: 0 0 6px; min-height: 18px; font-size: 13px; font-weight: 700; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .autoscroll-count { font-variant-numeric: tabular-nums; }
 .autoscroll-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
