@@ -1,6 +1,6 @@
 // GET  /api/league?isoWeek=&deviceId=&limit=&scope=group|country|world  → classement de la semaine
 // GET /api/league → chaque entrée a aussi { tags, friendCode, isFriend } (friendCode : null sauf joueur acceptant les demandes ; isFriend : ami du demandeur)
-// GET /api/league?profile=<pid>&deviceId= → { records } : records d'un joueur (voir api/_lib/ranks.js), pour sa fiche publique
+// GET /api/league?profile=<pid>&deviceId= → { records, team } : records d'un joueur (voir api/_lib/ranks.js) et son équipe visible { code, name, badge, leader }, pour sa fiche publique
 // POST /api/league { deviceId, pseudo?, isoWeek, country?, level?, streak?, streakDate? }  → enregistre le joueur, son pays ('' = retiré), son niveau et sa série affichés ; l'XP déclaré est ignoré
 //
 // Trois périmètres, un même classement (l'XP vérifié de la semaine) :
@@ -39,6 +39,7 @@ const { ensureSchema, query } = require('./_lib/db');
 const { upsertPlayer, findPlayerByDeviceId, setPlayerCountry, setPlayerLevel, setPlayerStreak, isValidDeviceId } = require('./_lib/players');
 const { profileOf } = require('./_lib/publicProfile');
 const Ranks = require('./_lib/ranks');
+const TeamBadge = require('../js/teamBadge.js');
 const { getIsoWeekString } = require('../js/storage.js');
 const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
 const TeamProfile = require('../js/teamProfile.js');
@@ -50,6 +51,20 @@ const MIN_RANKED_PLAYERS = 5;
 const SCOPES = ['group', 'country', 'world'];
 const ISO_WEEK_RE = /^\d{4}-W\d{2}$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// L'équipe à montrer sur la fiche d'un joueur : celle qu'il dirige, sinon celle qu'il a rejointe — seulement si elle est « visible dans la
+// recherche » (listed) : une équipe privée ne se retrouve que par son identifiant, que la fiche ne doit pas divulguer.
+async function publicTeamOf(playerId) {
+    const { rows } = await query(
+        `select c.code, c.name, c.badge, (c.teacher_id = $1) as leader
+           from class_teams c
+          where c.listed and (c.teacher_id = $1 or exists (select 1 from team_members m where m.code = c.code and m.player_id = $1))
+          order by (c.teacher_id = $1) desc, c.points_total desc limit 1`,
+        [playerId]
+    );
+    const r = rows[0];
+    return r ? { code: r.code, name: r.name, badge: TeamBadge.normalize(r.badge), leader: r.leader === true } : null;
+}
 
 // Records d'un joueur (meilleures positions, présences dans le top, défis) : un échec partiel ne bloque pas la fiche.
 async function publicRecords(playerId) {
@@ -139,7 +154,9 @@ module.exports = async (req, res) => {
             if (q.profile !== undefined) {
                 if (typeof q.profile !== 'string' || !UUID_RE.test(q.profile)) return sendError(res, 400, 'Joueur invalide.');
                 if (!isValidDeviceId(typeof q.deviceId === 'string' ? q.deviceId : '')) return sendError(res, 400, 'deviceId invalide.');
-                return res.status(200).json({ records: await publicRecords(q.profile) });
+                let team = null;
+                try { team = await publicTeamOf(q.profile); } catch (err) { console.error('[api/league] team', err); }
+                return res.status(200).json({ records: await publicRecords(q.profile), team });
             }
             const isoWeek = resolveIsoWeek(q.isoWeek);
             const scope = SCOPES.includes(q.scope) ? q.scope : 'group';

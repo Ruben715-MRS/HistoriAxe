@@ -434,3 +434,132 @@ function teamCopyId() {
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id).then(done, () => {});
     else done();
 }
+
+// --- Fiche publique d'une équipe : ouverte depuis la fiche d'un joueur (js/playerProfile.js) -----------------------------
+// Le même état que l'écran Équipe (GET /api/team) : écusson, description écrite par le chef, mots-clés, pays, langue, membres.
+// Pour qui n'est pas dans l'équipe, un champ « prénom » et un bouton pour la rejoindre.
+
+let teamViewCode = '';
+
+function closeTeamView() {
+    const modal = document.getElementById('modal-team-view');
+    if (modal) modal.classList.add('hidden');
+}
+
+function openTeamView(team) {
+    const modal = document.getElementById('modal-team-view');
+    if (!modal || !team || !team.code) return;
+    teamViewCode = team.code;
+    document.getElementById('team-view-name').textContent = team.name || '';
+    document.getElementById('team-view-code').textContent = '#' + team.code;
+    document.getElementById('team-view-badge').innerHTML = TeamBadge.render(team.badge, { uid: 'view', label: t('team.badge_aria') });
+    ['team-view-desc', 'team-view-keywords', 'team-view-join'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    document.getElementById('team-view-facts').innerHTML = '';
+    document.getElementById('team-view-members').innerHTML = '';
+    document.getElementById('team-view-members-title').textContent = '';
+    const status = document.getElementById('team-view-status');
+    status.textContent = typeof HistoriAxeAPI !== 'undefined' && HistoriAxeAPI.isConfigured() ? t('league.loading') : t('public_profile.team_load_error');
+    modal.classList.remove('hidden');
+    if (status.textContent === t('public_profile.team_load_error')) return;
+    HistoriAxeAPI.getTeam(team.code, getOrCreateDeviceId()).then(res => {
+        if (teamViewCode !== team.code) return; // une autre équipe s'est ouverte entre-temps
+        if (!res.ok || !res.data) { status.textContent = t('public_profile.team_load_error'); return; }
+        status.textContent = '';
+        teamViewRender(res.data);
+    });
+}
+
+function teamViewRender(state) {
+    document.getElementById('team-view-name').textContent = state.name || '';
+    document.getElementById('team-view-badge').innerHTML = TeamBadge.render(state.badge, { uid: 'view', label: t('team.badge_aria') });
+    const desc = document.getElementById('team-view-desc');
+    desc.textContent = state.description || '';
+    desc.classList.toggle('hidden', !state.description);
+    const kw = document.getElementById('team-view-keywords');
+    kw.innerHTML = '';
+    (state.keywords || []).forEach(id => {
+        const chip = document.createElement('span');
+        chip.className = 'qualifier-chip is-static';
+        chip.textContent = t('tags.team.' + id);
+        kw.appendChild(chip);
+    });
+    kw.classList.toggle('hidden', !(state.keywords || []).length);
+    const facts = document.getElementById('team-view-facts');
+    facts.innerHTML = '';
+    [['team.country_label', teamCountryLabel(state.country)], ['team.lang_label', teamLanguageLabel(state.lang)],
+        ['team.fact_members', state.memberCount + '/' + state.maxMembers], ['team.fact_points', String(state.totalPoints || 0)]].forEach(([key, value]) => {
+        const box = document.createElement('div');
+        const dt = document.createElement('dt');
+        dt.textContent = t(key);
+        const dd = document.createElement('dd');
+        dd.textContent = value;
+        box.append(dt, dd);
+        facts.appendChild(box);
+    });
+    // Membres : le chef d'abord, puis du plus haut niveau au plus bas (comme sur l'écran Équipe).
+    document.getElementById('team-view-members-title').textContent = `${t('team.members_title')} ${state.memberCount}/${state.maxMembers}`;
+    const list = document.getElementById('team-view-members');
+    list.innerHTML = '';
+    const row = (name, level, tag, cls) => {
+        const li = document.createElement('li');
+        li.className = 'team-member' + (cls ? ' ' + cls : '');
+        const icon = document.createElement('span');
+        icon.className = 'team-member-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = teamRankIcon(level);
+        const who = document.createElement('span');
+        who.className = 'team-member-name';
+        const b = document.createElement('b');
+        b.textContent = name;
+        who.appendChild(b);
+        if (tag) { const small = document.createElement('small'); small.textContent = tag; who.appendChild(small); }
+        const lvl = document.createElement('span');
+        lvl.className = 'team-member-level';
+        lvl.textContent = t('team.level_short', { n: level });
+        li.append(icon, who, lvl);
+        return li;
+    };
+    const leaderName = state.leader && state.leader.name && state.leader.name !== 'Anonyme' ? state.leader.name : t('team.leader');
+    list.appendChild(row(leaderName, (state.leader && state.leader.level) || 1, leaderName !== t('team.leader') ? t('team.leader') : '', 'is-leader'));
+    (state.members || []).forEach(m => list.appendChild(row(m.name, m.level || 1, '', m.me ? 'is-me' : '')));
+    teamViewRenderJoin(state);
+}
+
+// Le champ « prénom » et le bouton « Rejoindre » : pas pour un membre ou le chef, ni pour une équipe complète ; un joueur déjà dans une autre équipe
+// doit d'abord la quitter (un joueur n'a qu'une équipe sur l'écran Équipe).
+function teamViewRenderJoin(state) {
+    const box = document.getElementById('team-view-join');
+    const status = document.getElementById('team-view-status');
+    const saved = teamLoad();
+    const mine = state.isMember || state.isTeacher || (saved && saved.code === state.code);
+    const full = state.memberCount >= state.maxMembers;
+    const other = !!saved && saved.code !== state.code;
+    box.classList.toggle('hidden', mine || full || other);
+    if (other && !mine) status.textContent = t('public_profile.team_join_other');
+    else if (full && !mine) status.textContent = t('team.full');
+    if (!box.classList.contains('hidden')) {
+        const input = document.getElementById('team-view-name-input');
+        if (!input.value) input.value = (typeof pseudoLoad === 'function' ? pseudoLoad() : '') || '';
+        document.getElementById('team-view-join-btn').disabled = false;
+    }
+}
+
+function teamViewJoin() {
+    const code = teamViewCode;
+    const name = (document.getElementById('team-view-name-input').value || '').trim();
+    const status = document.getElementById('team-view-status');
+    if (!name) { status.textContent = t('team.need_name'); return; }
+    const btn = document.getElementById('team-view-join-btn');
+    btn.disabled = true;
+    status.textContent = '';
+    HistoriAxeAPI.team('join', { code, deviceId: getOrCreateDeviceId(), name, level: teamMyLevel() }).then(res => {
+        if (!res.ok) {
+            btn.disabled = false;
+            status.textContent = res.status === 404 ? t('team.not_found') : (res.status === 409 ? t('team.full') : t('team.error'));
+            return;
+        }
+        teamSave({ code: res.data.code, role: 'member', name: '', pending: 0, levelSent: teamMyLevel() });
+        status.textContent = t('public_profile.team_joined');
+        HistoriAxeAPI.getTeam(code, getOrCreateDeviceId()).then(r => { if (r.ok && teamViewCode === code) teamViewRender(r.data); });
+    });
+}

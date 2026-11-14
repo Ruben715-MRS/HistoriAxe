@@ -870,12 +870,19 @@
     "request_error": "Demande impossible pour le moment.",
     "sign_in_to_add": "Connecte-toi avec un compte pour ajouter des amis.",
     "no_tags": "Aucun qualificatif pour le moment.",
+    "team_join_other": "Vous êtes déjà dans une équipe : quittez-la d'abord (écran Équipe) pour en rejoindre une autre.",
+    "team_joined": "Vous avez rejoint l'équipe.",
+    "team_load_error": "Équipe indisponible pour le moment.",
     "country": "Pays",
     "friend_id": "Identifiant joueur",
     "records_title": "Records",
     "records_loading": "Chargement des records…",
     "records_error": "Records indisponibles pour le moment.",
-    "streak_aria": "Série de {n} jour(s) d'affilée"
+    "streak_aria": "Série de {n} jour(s) d'affilée",
+    "team_title": "Équipe",
+    "team_leader": "Chef d'équipe",
+    "team_member": "Membre",
+    "team_view": "Voir l'équipe"
   },
   "friends_hub": {
     "title": "Amis",

@@ -4549,6 +4549,7 @@
                 <span id="public-profile-position"></span>
             </p>
             <div class="player-profile-ids" id="public-profile-details"></div>
+            <div class="player-profile-ids hidden" id="public-profile-team"></div>
             <h3 class="player-profile-section" data-i18n="player_profile.tags_title_public">Qualificatifs</h3>
             <div class="qualifier-list" id="public-profile-tags"></div>
             <h3 class="player-profile-section" data-i18n="public_profile.records_title">Records</h3>
@@ -4558,6 +4559,32 @@
                     data-i18n="public_profile.add_friend">Demander en ami</button>
             </div>
             <p class="settings-hint" id="public-profile-status" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <!-- FICHE PUBLIQUE D'UNE ÉQUIPE (ouverte depuis la fiche d'un joueur, voir js/app/team-social.js) : description, membres, rejoindre -->
+    <div id="modal-team-view" class="modal-overlay hidden" onclick="if(event.target===this)closeTeamView()">
+        <div class="modal-content player-profile-card">
+            <span class="close-btn" role="button" tabindex="0" aria-label="Fermer"
+                data-i18n-attr="aria-label:nav.close" onclick="closeTeamView()">×</span>
+            <div class="team-view-head">
+                <span class="team-view-badge" id="team-view-badge" aria-hidden="true"></span>
+                <div class="team-view-id">
+                    <h2 id="team-view-name"></h2>
+                    <small id="team-view-code"></small>
+                </div>
+            </div>
+            <p class="team-card-desc hidden" id="team-view-desc"></p>
+            <div class="qualifier-list hidden" id="team-view-keywords"></div>
+            <dl class="team-facts" id="team-view-facts"></dl>
+            <h3 class="player-profile-section" id="team-view-members-title"></h3>
+            <ul class="team-members" id="team-view-members"></ul>
+            <div class="team-view-join hidden" id="team-view-join">
+                <label class="class-label" for="team-view-name-input" data-i18n="classroom.name_label">Votre prénom</label>
+                <input type="text" id="team-view-name-input" class="form-input" maxlength="20" autocomplete="given-name">
+                <button type="button" class="btn" id="team-view-join-btn" onclick="teamViewJoin()" data-i18n="team.join">Rejoindre l'équipe</button>
+            </div>
+            <p class="settings-hint" id="team-view-status" role="status" aria-live="polite"></p>
         </div>
     </div>
 

@@ -2093,3 +2093,7 @@ Défi hebdomadaire.
   (`/api/league` POST et progression synchronisée), colonnes `players.streak` / `players.streak_date`, et n'est affichée que
   tant que le dernier jour joué est aujourd'hui ou hier. `isMe` vient du serveur : la ligne du joueur est en évidence avec
   « (vous) » et son nom ouvre sa fiche complète, jamais « Demander en ami ».
+- **Équipe sur la fiche d'un joueur** : `GET /api/league?profile=<pid>` renvoie aussi son équipe (celle qu'il dirige, sinon la
+  sienne), **seulement si elle est visible dans la recherche** (`listed`) — une équipe privée ne se retrouve que par son
+  identifiant. Le bouton « Voir l'équipe » ouvre sa fiche (`openTeamView`, `js/app/team-social.js`) : écusson, description écrite
+  par le chef, mots-clés, pays, langue, membres, et, pour qui n'en a pas déjà une, un champ prénom et « Rejoindre l'équipe ».

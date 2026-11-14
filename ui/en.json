@@ -834,12 +834,19 @@
     "request_error": "Request not possible for now.",
     "sign_in_to_add": "Sign in with an account to add friends.",
     "no_tags": "No qualifiers yet.",
+    "team_join_other": "You are already in a team: leave it first (Team screen) to join another.",
+    "team_joined": "You joined the team.",
+    "team_load_error": "Team unavailable for now.",
     "country": "Country",
     "friend_id": "Player ID",
     "records_title": "Records",
     "records_loading": "Loading records…",
     "records_error": "Records unavailable for now.",
-    "streak_aria": "{n}-day streak"
+    "streak_aria": "{n}-day streak",
+    "team_title": "Team",
+    "team_leader": "Team leader",
+    "team_member": "Member",
+    "team_view": "View team"
   },
   "friends_hub": {
     "title": "Friends",

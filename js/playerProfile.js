@@ -175,10 +175,40 @@ function openPublicProfile(entry) {
     loadPublicProfileRecords(entry);
 }
 
+// L'équipe du joueur (si elle est visible dans la recherche) : écusson, nom, et un bouton pour voir sa fiche (description, membres, rejoindre).
+function renderPublicProfileTeam(team) {
+    const host = document.getElementById('public-profile-team');
+    host.innerHTML = '';
+    host.classList.toggle('hidden', !team);
+    if (!team) return;
+    const row = document.createElement('div');
+    row.className = 'player-profile-id-row player-profile-team-row';
+    const badge = document.createElement('span');
+    badge.className = 'player-profile-team-badge';
+    badge.setAttribute('aria-hidden', 'true');
+    badge.innerHTML = TeamBadge.render(team.badge, { uid: 'pubprofile' });
+    const info = document.createElement('span');
+    info.className = 'player-profile-team-info';
+    const name = document.createElement('b');
+    name.textContent = team.name;
+    const role = document.createElement('small');
+    role.className = 'player-profile-id-value';
+    role.textContent = t(team.leader ? 'public_profile.team_leader' : 'public_profile.team_member');
+    info.append(name, role);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'team-copy';
+    btn.textContent = t('public_profile.team_view');
+    btn.onclick = function () { openTeamView(team); };
+    row.append(badge, info, btn);
+    host.appendChild(row);
+}
+
 // Les records du joueur (meilleures places, présences dans le top, défis) : un appel à part, la fiche s'ouvre sans l'attendre.
 function loadPublicProfileRecords(entry) {
     const host = document.getElementById('public-profile-records');
     host.innerHTML = '';
+    renderPublicProfileTeam(null);
     const msg = document.createElement('p');
     msg.className = 'settings-hint';
     host.appendChild(msg);
@@ -188,6 +218,7 @@ function loadPublicProfileRecords(entry) {
         if (publicProfileEntry !== entry) return; // une autre fiche s'est ouverte entre-temps
         if (!res.ok || !res.data) { msg.textContent = t('public_profile.records_error'); return; }
         renderPlayerRecords(res.data.records, host);
+        renderPublicProfileTeam(res.data.team);
     });
 }
 
