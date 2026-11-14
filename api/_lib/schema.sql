@@ -23,6 +23,10 @@ alter table players add column if not exists auth_user_id uuid unique;
 -- Pays déclaré par le joueur (classement national, voir api/league.js) : code ISO, '' si non renseigné.
 alter table players add column if not exists country text not null default '';
 
+-- Série de jours d'affilée affichée sur la fiche (déclarée par l'appareil) : sa valeur et le dernier jour joué.
+alter table players add column if not exists streak integer not null default 0;
+alter table players add column if not exists streak_date date;
+
 create table if not exists daily_scores (
     id             bigserial primary key,
     player_id      uuid not null references players(id) on delete cascade,

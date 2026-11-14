@@ -869,7 +869,13 @@
     "friends": "Amis",
     "request_error": "Demande impossible pour le moment.",
     "sign_in_to_add": "Connecte-toi avec un compte pour ajouter des amis.",
-    "no_tags": "Aucun qualificatif pour le moment."
+    "no_tags": "Aucun qualificatif pour le moment.",
+    "country": "Pays",
+    "friend_id": "Identifiant joueur",
+    "records_title": "Records",
+    "records_loading": "Chargement des records…",
+    "records_error": "Records indisponibles pour le moment.",
+    "streak_aria": "Série de {n} jour(s) d'affilée"
   },
   "friends_hub": {
     "title": "Amis",
@@ -6622,7 +6628,7 @@
     "ask_relief": "{name} ({kind}) : dans quel pays se trouve-t-il ?",
     "submit_label": "Ton pseudo pour le classement",
     "submit_prompt": "Envoie ton score du jour pour apparaître dans le classement.",
-    "menu_daily": "Quiz géographique du jour : 10 questions, les mêmes pour tous",
+    "menu_daily": "Quiz géographique du jour : 10 questions chronométrées (20 s), les mêmes pour tous",
     "daily_done": "Quiz géographique du jour : fait, {score} pts ({correct}/{total}) · rejouer pour s'entraîner",
     "daily_hint": "Une seule partie compte par jour. Les jours de suite forment une série.",
     "daily_streak": "Série : {n} jour(s) de suite.",

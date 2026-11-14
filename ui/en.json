@@ -833,7 +833,13 @@
     "friends": "Friends",
     "request_error": "Request not possible for now.",
     "sign_in_to_add": "Sign in with an account to add friends.",
-    "no_tags": "No qualifiers yet."
+    "no_tags": "No qualifiers yet.",
+    "country": "Country",
+    "friend_id": "Player ID",
+    "records_title": "Records",
+    "records_loading": "Loading records…",
+    "records_error": "Records unavailable for now.",
+    "streak_aria": "{n}-day streak"
   },
   "friends_hub": {
     "title": "Friends",
@@ -3140,7 +3146,7 @@
     "ask_relief": "{name} ({kind}): which country is it in?",
     "submit_label": "Your nickname for the ranking",
     "submit_prompt": "Send today's score to appear in the ranking.",
-    "menu_daily": "Daily challenge: 10 questions, the same for everyone",
+    "menu_daily": "Daily challenge: 10 timed questions (20 s), the same for everyone",
     "daily_done": "Daily challenge: done, {score} pts ({correct}/{total}) · replay to practise",
     "daily_hint": "Only one game a day counts. Days in a row make a streak.",
     "daily_streak": "Streak: {n} day(s) in a row.",

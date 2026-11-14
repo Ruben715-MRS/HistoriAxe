@@ -63,7 +63,8 @@ function registerDailyAttempt() {
         rounds: (typeof dailyRoundLog !== 'undefined' && Array.isArray(dailyRoundLog)) ? dailyRoundLog.slice() : [],
         eventIds: dailyDrawIds(),
         score: Math.round(score),
-        time: totalTimePlayed
+        time: totalTimePlayed,
+        at: Date.now()
     };
     try { localStorage.setItem(DAILY_FIRST_ATTEMPT_KEY, JSON.stringify(record)); } catch (e) { }
     if (typeof syncPushProgress === 'function') syncPushProgress();
@@ -103,6 +104,10 @@ function openDailyResultsModal(isWin) {
         pseudoInput.classList.remove('hidden');
         pseudoInput.value = (typeof pseudoLoad === 'function' ? pseudoLoad() : '') || '';
     }
+
+    // Le premier essai est envoyé tout de suite si le joueur a déjà un pseudo : il est ainsi verrouillé au classement
+    // (le serveur ne garde que le premier envoi) avant toute nouvelle tentative, même sur un autre appareil.
+    if (!attempt.isReplay && typeof pseudoLoad === 'function' && pseudoLoad()) submitDailyScoreToServer(pseudoLoad());
 
     updateDailyCountdown();
     if (dailyCountdownInterval) clearInterval(dailyCountdownInterval);

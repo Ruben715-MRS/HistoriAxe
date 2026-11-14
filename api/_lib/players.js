@@ -41,7 +41,7 @@ async function upsertPlayer(deviceId, pseudo) {
 }
 
 async function findPlayerByDeviceId(deviceId) {
-    const { rows } = await query('select id, pseudo, country, level, tags from players where device_id = $1', [deviceId]);
+    const { rows } = await query('select id, pseudo, country, level, tags, streak, streak_date::text as streak_date, friend_code, friend_requests from players where device_id = $1', [deviceId]);
     return rows[0] || null;
 }
 
@@ -73,7 +73,40 @@ async function setPlayerLevel(deviceId, declared, now = Date.now()) {
     return applyPlayerLevelById(rows[0].id, declared, now);
 }
 
+// Série de jours jouée d'affilée, déclarée par l'appareil (comme le niveau, elle n'est pas vérifiable) : un entier raisonnable et
+// le dernier jour joué (YYYY-MM-DD). Renvoie { streak, date } ou null si le corps n'est pas plausible.
+const MAX_STREAK = 5000;
+function sanitizeStreak(streak, date) {
+    if (!Number.isInteger(streak) || streak < 0 || streak > MAX_STREAK) return null;
+    if (streak === 0) return { streak: 0, date: null };
+    if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date + 'T00:00:00Z'))) return null;
+    return { streak, date };
+}
+
+// La série à afficher : celle qui a été déclarée, tant que le dernier jour joué est aujourd'hui ou hier (à un jour près pour les
+// fuseaux horaires) ; sinon elle est rompue.
+function liveStreak(streak, date, now = Date.now()) {
+    if (!streak || !date) return 0;
+    const last = Date.parse(String(date).slice(0, 10) + 'T00:00:00Z');
+    if (Number.isNaN(last)) return 0;
+    const days = Math.floor(now / 86400000) - Math.floor(last / 86400000);
+    return days >= -1 && days <= 1 ? streak : 0;
+}
+
+async function setPlayerStreakById(playerId, declared) {
+    const clean = declared && sanitizeStreak(declared.streak, declared.date);
+    if (!clean) return;
+    await query('update players set streak = $2, streak_date = $3 where id = $1', [playerId, clean.streak, clean.date]);
+}
+
+async function setPlayerStreak(deviceId, declared) {
+    const clean = declared && sanitizeStreak(declared.streak, declared.date);
+    if (!clean) return;
+    await query('update players set streak = $2, streak_date = $3 where device_id = $1', [deviceId, clean.streak, clean.date]);
+}
+
 module.exports = {
+    sanitizeStreak, liveStreak, setPlayerStreak, setPlayerStreakById,
     upsertPlayer, findPlayerByDeviceId, setPlayerCountry, setPlayerLevel, applyPlayerLevelById, acceptableLevel,
     sanitizePseudo, isValidDeviceId, LEVEL_DAILY_CAP_FROM,
 };

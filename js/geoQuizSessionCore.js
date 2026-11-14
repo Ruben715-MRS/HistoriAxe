@@ -61,6 +61,9 @@
     var TIMERS = [0, 3, 7, 15];
     // Le bonus de vitesse maximal est SPEED_BASE / secondes accordées : 100 points à 3 secondes, 43 à 7 secondes, 20 à 15 secondes.
     var SPEED_BASE = 300;
+    // Le défi du jour est chronométré : 20 secondes par question, et le bonus de vitesse y va jusqu'à 100 points (proportionnel au temps restant).
+    var DAILY_TIMER = 20;
+    var DAILY_SPEED_MAX = 100;
     // Les formes de jeu. Chaque question porte sa forme (`kind`) ; le panaché les mélange, « Rafale » et « Survie » changent la règle
     // de la partie (60 secondes pour tout, ou trois vies) et piochent dans les formes rapides.
     var FORMS = ['qcm', 'flag', 'map', 'mapname', 'typed', 'fete', 'who', 'mystery', 'burst', 'survival', 'mix', 'weak', 'daily', 'weekly', 'neighbor', 'more', 'leader', 'duel'];
@@ -236,7 +239,8 @@
     // Le chrono d'une question, en secondes (0 = aucun). Il ne s'applique ni à la Rafale (60 secondes pour tout), ni à la Survie,
     // ni au Pays mystère (six essais), ni à une partie de révision.
     function questionTimer(form, prefs, review) {
-        if (review || form === 'mystery' || form === 'weak' || form === 'daily' || form === 'weekly' || rulesOf(form) !== 'standard') return 0;
+        if (form === 'daily' && !review) return DAILY_TIMER;
+        if (review || form === 'mystery' || form === 'weak' || form === 'weekly' || rulesOf(form) !== 'standard') return 0;
         return normalizePrefs(prefs).timer;
     }
 
@@ -279,7 +283,8 @@
     function pointsFor(correct, streak, remaining, seconds) {
         if (!correct) return 0;
         var bonus = Math.min(Math.max(streak || 0, 0), STREAK_MAX) * STREAK_STEP;
-        var speed = remaining == null || !seconds ? 0 : Math.round((SPEED_BASE / seconds) * Math.min(Math.max(remaining, 0), 1));
+        var speedMax = seconds === DAILY_TIMER ? DAILY_SPEED_MAX : SPEED_BASE / seconds;
+        var speed = remaining == null || !seconds ? 0 : Math.round(speedMax * Math.min(Math.max(remaining, 0), 1));
         return BASE_POINTS + bonus + speed;
     }
 
@@ -355,7 +360,7 @@
             Object.keys(raw.daily).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }).sort().slice(-DAILY_MAX).forEach(function (d) {
                 var g = raw.daily[d];
                 if (g && typeof g.score === 'number' && isFinite(g.score) && g.score >= 0) {
-                    out.daily[d] = { score: Math.round(g.score), correct: Math.max(0, g.correct | 0), total: Math.max(0, g.total | 0) };
+                    out.daily[d] = challengeEntry(g);
                 }
             });
         }
@@ -364,11 +369,19 @@
             Object.keys(raw.weekly).filter(function (w) { return /^\d{4}-W\d{2}$/.test(w); }).sort().slice(-WEEKLY_MAX).forEach(function (w) {
                 var g = raw.weekly[w];
                 if (g && typeof g.score === 'number' && isFinite(g.score) && g.score >= 0) {
-                    out.weekly[w] = { score: Math.round(g.score), correct: Math.max(0, g.correct | 0), total: Math.max(0, g.total | 0) };
+                    out.weekly[w] = challengeEntry(g);
                 }
             });
         }
         return out;
+    }
+
+    // La partie d'un défi (jour ou semaine), avec l'instant où elle a été jouée (`at`) : c'est lui qui désigne la PREMIÈRE partie
+    // quand deux appareils fusionnent leur état (voir mergeGeoQuiz dans js/storage.js).
+    function challengeEntry(g) {
+        var e = { score: Math.round(g.score), correct: Math.max(0, g.correct | 0), total: Math.max(0, g.total | 0) };
+        if (typeof g.at === 'number' && isFinite(g.at) && g.at > 0) e.at = Math.round(g.at);
+        return e;
     }
 
     // Les compteurs d'une forme : parties, bonnes réponses sur le total, meilleur score, plus longue série. Jamais tronqués.
@@ -499,7 +512,7 @@
     function recordWeekly(state, week, game) {
         var next = normalizeState(state);
         if (next.weekly[week]) return { state: next, first: false };
-        next.weekly[week] = { score: Math.round(game.score), correct: game.correct, total: game.total };
+        next.weekly[week] = challengeEntry({ score: game.score, correct: game.correct, total: game.total, at: Date.now() });
         addFormStats(next.forms, 'weekly', game);
         var keep = Object.keys(next.weekly).sort().slice(-WEEKLY_MAX);
         var weekly = {};
@@ -512,7 +525,7 @@
     function recordDaily(state, date, game) {
         var next = normalizeState(state);
         if (next.daily[date]) return { state: next, first: false };
-        next.daily[date] = { score: Math.round(game.score), correct: game.correct, total: game.total };
+        next.daily[date] = challengeEntry({ score: game.score, correct: game.correct, total: game.total, at: Date.now() });
         addFormStats(next.forms, 'daily', game);
         var keep = Object.keys(next.daily).sort().slice(-DAILY_MAX);
         var daily = {};
@@ -574,7 +587,7 @@
         whoPoints: whoPoints, mysteryPoints: mysteryPoints,
         DEFAULT_PREFS: DEFAULT_PREFS, BASE_POINTS: BASE_POINTS, SPEED_BASE: SPEED_BASE, HISTORY_MAX: HISTORY_MAX,
         normalizePrefs: normalizePrefs, quizPool: quizPool, generateGame: generateGame, pointsFor: pointsFor, summarize: summarize,
-        configKey: configKey, statsOf: statsOf, countryRanking: countryRanking, progressionOf: progressionOf, DAILY_PREFS: DAILY_PREFS, RUN_MAX: RUN_MAX, trackAnswer: trackAnswer, masteryOf: masteryOf, masteryCounts: masteryCounts,
+        configKey: configKey, statsOf: statsOf, countryRanking: countryRanking, progressionOf: progressionOf, DAILY_PREFS: DAILY_PREFS, DAILY_TIMER: DAILY_TIMER, DAILY_SPEED_MAX: DAILY_SPEED_MAX, RUN_MAX: RUN_MAX, trackAnswer: trackAnswer, masteryOf: masteryOf, masteryCounts: masteryCounts,
         weakTargets: weakTargets, dailyStreak: dailyStreak, recordDaily: recordDaily, recordWeekly: recordWeekly, badgesEarned: badgesEarned, xpFor: xpFor, emptyState: emptyState, normalizeState: normalizeState, recordGame: recordGame, bestList: bestList
     };
 });

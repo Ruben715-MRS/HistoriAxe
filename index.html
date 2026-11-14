@@ -4420,7 +4420,13 @@
                     <h2 id="player-profile-name"></h2>
                     <div class="player-profile-rank" id="player-profile-rank"></div>
                 </div>
-                <div class="player-profile-level" id="player-profile-level"></div>
+                <div class="player-profile-badges">
+                    <div class="player-profile-streak hidden" id="player-profile-streak" role="img">
+                        <span class="player-profile-streak-flame" aria-hidden="true">🔥</span>
+                        <b class="player-profile-streak-n" id="player-profile-streak-n"></b>
+                    </div>
+                    <div class="player-profile-level" id="player-profile-level"></div>
+                </div>
             </div>
             <div class="player-profile-pseudo">
                 <button type="button" class="team-copy" id="player-profile-pseudo-edit" onclick="playerProfileEditPseudo(true)"
@@ -4530,14 +4536,23 @@
                     <h2 id="public-profile-name"></h2>
                     <div class="player-profile-rank" id="public-profile-rank"></div>
                 </div>
-                <div class="player-profile-level" id="public-profile-level"></div>
+                <div class="player-profile-badges">
+                    <div class="player-profile-streak hidden" id="public-profile-streak" role="img">
+                        <span class="player-profile-streak-flame" aria-hidden="true">🔥</span>
+                        <b class="player-profile-streak-n" id="public-profile-streak-n"></b>
+                    </div>
+                    <div class="player-profile-level" id="public-profile-level"></div>
+                </div>
             </div>
             <p class="public-profile-stats">
                 <span id="public-profile-xp"></span>
                 <span id="public-profile-position"></span>
             </p>
+            <div class="player-profile-ids" id="public-profile-details"></div>
             <h3 class="player-profile-section" data-i18n="player_profile.tags_title_public">Qualificatifs</h3>
             <div class="qualifier-list" id="public-profile-tags"></div>
+            <h3 class="player-profile-section" data-i18n="public_profile.records_title">Records</h3>
+            <div class="player-profile-ids" id="public-profile-records"></div>
             <div class="player-profile-actions">
                 <button type="button" class="btn" id="public-profile-friend-btn" onclick="publicProfileAddFriend()" hidden
                     data-i18n="public_profile.add_friend">Demander en ami</button>

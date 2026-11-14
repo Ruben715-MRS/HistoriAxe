@@ -15,6 +15,7 @@ const { ensureSchema, query } = require('./_lib/db');
 const { SUPPORTED_LANGS } = require('./_lib/dataset');
 const DailyEngine = require('../js/dailyEngine.js');
 const { handlePreflight, sendError } = require('./_lib/http');
+const { profileSelect, profileOf } = require('./_lib/publicProfile');
 
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;
@@ -38,20 +39,20 @@ module.exports = async (req, res) => {
         if (q.kind === 'mix') {
             const isoWeek = typeof q.isoWeek === 'string' && /^\d{4}-W\d{2}$/.test(q.isoWeek) ? q.isoWeek : DailyEngine.getWeeklySeedString(new Date());
             const { rows } = await query(
-                `select p.pseudo, s.score, s.correct, s.total,
+                `select p.pseudo, s.score, s.correct, s.total, ${profileSelect('p', '$4')},
                         rank() over (order by s.score desc, s.correct desc) as rank
                  from weekly_mix_scores s
                  join players p on p.id = s.player_id
                  where s.challenge_week = $1 and s.lang = $2
                  order by s.score desc, s.correct desc
                  limit $3`,
-                [isoWeek, lang, limit]
+                [isoWeek, lang, limit, deviceId]
             );
-            const entries = rows.map((r) => ({ rank: Number(r.rank), pseudo: r.pseudo, score: r.score, correct: r.correct, total: r.total }));
+            const entries = rows.map((r) => ({ rank: Number(r.rank), pseudo: r.pseudo, score: r.score, correct: r.correct, total: r.total, ...profileOf(r) }));
             let me = null;
             if (deviceId) {
                 const mine = await query(
-                    `select p.pseudo, s.score, s.correct, s.total
+                    `select p.pseudo, s.score, s.correct, s.total, ${profileSelect('p', '$3')}
                      from weekly_mix_scores s
                      join players p on p.id = s.player_id
                      where s.challenge_week = $1 and s.lang = $2 and p.device_id = $3`,
@@ -64,7 +65,7 @@ module.exports = async (req, res) => {
                          where challenge_week = $1 and lang = $2 and (score > $3 or (score = $3 and correct > $4))`,
                         [isoWeek, lang, r.score, r.correct]
                     );
-                    me = { rank: rankResult.rows[0].rank, pseudo: r.pseudo, score: r.score, correct: r.correct, total: r.total };
+                    me = { rank: rankResult.rows[0].rank, pseudo: r.pseudo, score: r.score, correct: r.correct, total: r.total, ...profileOf(r) };
                 }
             }
             const totalResult = await query('select count(*)::int as total from weekly_mix_scores where challenge_week = $1 and lang = $2', [isoWeek, lang]);

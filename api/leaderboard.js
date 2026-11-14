@@ -13,6 +13,7 @@ const { ensureSchema, query } = require('./_lib/db');
 const { SUPPORTED_LANGS } = require('./_lib/dataset');
 const DailyEngine = require('../js/dailyEngine.js');
 const { handlePreflight, sendError } = require('./_lib/http');
+const { profileSelect, profileOf } = require('./_lib/publicProfile');
 
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;
@@ -38,20 +39,20 @@ module.exports = async (req, res) => {
                 ? q.date
                 : DailyEngine.getDailySeedString(new Date());
             const { rows } = await query(
-                `select p.pseudo, s.score, s.correct, s.total,
+                `select p.pseudo, s.score, s.correct, s.total, ${profileSelect('p', '$3')},
                         rank() over (order by s.score desc, s.correct desc) as rank
                  from geo_daily_scores s
                  join players p on p.id = s.player_id
                  where s.challenge_date = $1
                  order by s.score desc, s.correct desc
                  limit $2`,
-                [date, limit]
+                [date, limit, deviceId]
             );
-            const entries = rows.map((r) => ({ rank: Number(r.rank), pseudo: r.pseudo, score: r.score, correct: r.correct, total: r.total }));
+            const entries = rows.map((r) => ({ rank: Number(r.rank), pseudo: r.pseudo, score: r.score, correct: r.correct, total: r.total, ...profileOf(r) }));
             let me = null;
             if (deviceId) {
                 const mine = await query(
-                    `select p.pseudo, s.score, s.correct, s.total
+                    `select p.pseudo, s.score, s.correct, s.total, ${profileSelect('p', '$2')}
                      from geo_daily_scores s
                      join players p on p.id = s.player_id
                      where s.challenge_date = $1 and p.device_id = $2`,
@@ -64,7 +65,7 @@ module.exports = async (req, res) => {
                          where challenge_date = $1 and (score > $2 or (score = $2 and correct > $3))`,
                         [date, r.score, r.correct]
                     );
-                    me = { rank: rankResult.rows[0].rank, pseudo: r.pseudo, score: r.score, correct: r.correct, total: r.total };
+                    me = { rank: rankResult.rows[0].rank, pseudo: r.pseudo, score: r.score, correct: r.correct, total: r.total, ...profileOf(r) };
                 }
             }
             const totalResult = await query('select count(*)::int as total from geo_daily_scores where challenge_date = $1', [date]);
@@ -82,14 +83,14 @@ module.exports = async (req, res) => {
             // ($n) comme pour /me ci-dessous, faute de pouvoir y référencer les
             // colonnes s.score/s.time_seconds de la ligne courante.
             const { rows } = await query(
-                `select p.pseudo, s.score, s.time_seconds, s.won,
+                `select p.pseudo, s.score, s.time_seconds, s.won, ${profileSelect('p', '$4')},
                         rank() over (order by s.score desc, s.time_seconds asc) as rank
                  from daily_scores s
                  join players p on p.id = s.player_id
                  where s.challenge_date = $1 and s.lang = $2
                  order by s.score desc, s.time_seconds asc
                  limit $3`,
-                [date, lang, limit]
+                [date, lang, limit, deviceId]
             );
 
             const entries = rows.map((r) => ({
@@ -98,12 +99,13 @@ module.exports = async (req, res) => {
                 score: r.score,
                 timeSeconds: Number(r.time_seconds),
                 won: r.won,
+                ...profileOf(r),
             }));
 
             let me = null;
             if (deviceId) {
                 const mine = await query(
-                    `select p.pseudo, s.score, s.time_seconds, s.won
+                    `select p.pseudo, s.score, s.time_seconds, s.won, ${profileSelect('p', '$3')}
                      from daily_scores s
                      join players p on p.id = s.player_id
                      where s.challenge_date = $1 and s.lang = $2 and p.device_id = $3`,
@@ -117,7 +119,7 @@ module.exports = async (req, res) => {
                            and (score > $3 or (score = $3 and time_seconds < $4))`,
                         [date, lang, r.score, r.time_seconds]
                     );
-                    me = { rank: rankResult.rows[0].rank, pseudo: r.pseudo, score: r.score, timeSeconds: Number(r.time_seconds), won: r.won };
+                    me = { rank: rankResult.rows[0].rank, pseudo: r.pseudo, score: r.score, timeSeconds: Number(r.time_seconds), won: r.won, ...profileOf(r) };
                 }
             }
 

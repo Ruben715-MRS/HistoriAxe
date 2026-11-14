@@ -733,6 +733,7 @@ function geoQuizEnd() {
     geoQuizEl('geoquiz-record').textContent = record;
     geoQuizEl('geoquiz-reward').textContent = geoQuizReward(summary, dailyFirst);
     geoQuizShowSubmit(dailyFirst);
+    geoQuizAutoSubmit(dailyFirst);
     streakOnGameFinished();
     geoQuizRenderErrors();
     geoQuizEl('geoquiz-score').focus({ preventScroll: true });
@@ -800,6 +801,15 @@ function geoQuizSubmitWeeklyScore(pseudo) {
         correct: game.correct,
         total: game.total
     });
+}
+
+// Le premier essai du jour (ou de la semaine) est envoyé tout de suite si le joueur a déjà un pseudo : le serveur le verrouille
+// ainsi au classement avant toute nouvelle tentative, même sur un autre appareil. Sans pseudo, le formulaire reste à remplir.
+function geoQuizAutoSubmit(first) {
+    if (!first || typeof HistoriAxeAPI === 'undefined' || !HistoriAxeAPI.isConfigured()) return;
+    const pseudo = typeof pseudoLoad === 'function' ? pseudoLoad() : '';
+    if (!pseudo) return;
+    geoQuizSubmitFromEnd();
 }
 
 function geoQuizSubmitFromEnd() {
