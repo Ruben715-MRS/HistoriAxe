@@ -5,10 +5,10 @@ test('accueil : la carte « Récits » propose le dernier récit paru et l’ouv
     const carte = page.locator('.recits-home-card');
     await expect(carte).toBeVisible();
     await expect(carte).toContainText('Nouveau récit');
-    await expect(carte).toContainText('La révolte de Bar Kokhba');
+    await expect(carte).toContainText('La création de l’État d’Israël');
     await carte.click();
     await expect(page.locator('#screen-recit')).toBeVisible();
-    await expect(page.locator('#recit-article .recit-title')).toHaveText('La révolte de Bar Kokhba');
+    await expect(page.locator('#recit-article .recit-title')).toHaveText('La création de l’État d’Israël');
 
     // « Retour » ramène à l'accueil, où la carte propose de reprendre la lecture.
     await page.locator('#screen-recit .recit-bar-btn').first().click();
@@ -50,7 +50,7 @@ test('fin du récit : le quiz porte sur les événements du récit et « Retour 
     await expect(page.locator('#recit-bar-title')).toHaveText(/Épilogue/);
     await page.locator('#recit-article .recit-end-btn', { hasText: 'Testez-vous' }).click();
     await expect(page.locator('#screen-modes')).toBeVisible();
-    await expect(page.locator('#modes-header-title')).toHaveText('Récit : La révolte de Bar Kokhba');
+    await expect(page.locator('#modes-header-title')).toHaveText('Récit : La création de l’État d’Israël');
     await page.locator('#screen-modes .back-btn').click();
     await expect(page.locator('#screen-recit')).toBeVisible();
 });
@@ -59,9 +59,9 @@ test('Atelier : le groupe « Lire » mène à la liste des récits', async ({ pa
     await page.locator('#btn-tools').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Récits' }).click();
     await expect(page.locator('#screen-recits')).toBeVisible();
-    await expect(page.locator('#recits-list .recit-card')).toHaveCount(8);
+    await expect(page.locator('#recits-list .recit-card')).toHaveCount(9);
     // Le plus récent en premier.
-    await expect(page.locator('#recits-list .recit-card').first()).toContainText('Bar Kokhba');
+    await expect(page.locator('#recits-list .recit-card').first()).toContainText('État d’Israël');
     await page.locator('#screen-recits .back-btn').click();
     await expect(page.locator('#screen-tools')).toBeVisible();
 });

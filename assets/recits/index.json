@@ -127,6 +127,22 @@
       "image": "assets/portraits/pan_es_hadrien.jpg",
       "imageLegende": "Hadrien, tête colossale en marbre (IIe siècle)",
       "publie": "2026-11-14"
+    },
+    {
+      "id": "israel-1948",
+      "fichier": "assets/recits/israel-1948.json",
+      "titre": "La création de l’État d’Israël",
+      "sousTitre": "Deux peuples, une terre, une guerre (1881-1949)",
+      "resume": "Le 14 mai 1948, à Tel-Aviv, David Ben Gourion proclame l’État d’Israël. Pour les Juifs, c’est l’aboutissement d’un rêve né cinquante ans plus tôt et une renaissance après la Shoah ; pour les Arabes de Palestine, c’est la Nakba, la catastrophe. Récit des cinquante années et de la guerre qui ont fait naître un État et des centaines de milliers de réfugiés.",
+      "periode": "Époque contemporaine",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_il_bengourion.jpg",
+      "imageLegende": "David Ben Gourion",
+      "publie": "2026-11-14"
     }
   ]
 }
