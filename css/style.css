@@ -17332,6 +17332,10 @@ body[data-view-profile="religieux"] .league-btn {
 .tanakh-chapter-title { margin: 18px 0 8px; font: 700 15px system-ui, sans-serif; text-align: start; color: var(--muted-text); border-bottom: 1px solid var(--border-soft, #c9ced8); padding-bottom: 4px; }
 .tanakh-chapter-title:first-child { margin-top: 0; }
 .tanakh-verse-repeat { opacity: 0.75; }
+/* Texte continu : les versets se suivent dans un même paragraphe, chacun précédé de son petit numéro. */
+.tanakh-block .tanakh-flow { margin: 0 0 12px; }
+.tanakh-verse.tanakh-flow { line-height: 2; }
+.tanakh-fr.tanakh-flow { line-height: 1.7; text-align: justify; hyphens: auto; }
 .tanakh-targum { margin: 0 0 6px; padding-inline-start: 10px; border-inline-start: 3px solid #b8860b; font-family: var(--torah-font); font-size: 20px; line-height: 1.8; color: var(--muted-text); }
 .tanakh-comm-badge { margin-inline-start: 8px; padding: 0 8px; min-height: 24px; border: 1px solid var(--border-soft, #c9ced8); border-radius: 12px; background: transparent; color: var(--muted-text); font: 700 12px system-ui, sans-serif; cursor: pointer; vertical-align: middle; }
 .tanakh-comm-badge[aria-expanded="true"] { background: var(--muted-text); color: #fff; }

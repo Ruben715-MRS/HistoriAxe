@@ -57,8 +57,22 @@ let tanakhCalendar = null;   // data/torah/calendar.json : { sabbaths } (le cale
 let tanakhWeekDate = null;   // la date choisie pour « Paracha et haftara par date » (null : aujourd'hui)
 let tanakhWeekOpen = false;
 let tanakhParashot = null;  // data/torah/parashot.json : { books, parashot[] } (null tant qu'il n'est pas chargé)
-let tanakhState = { haftara: null, book: null, chapter: 0, parasha: 0, aliyah: 0, mode: 'chapter', vowels: 'full', show: 'both', comm: {}, open: {}, chne: false };  // mode : 'chapter' ou 'parasha' ; parasha : rang dans les parachiot du livre ; aliyah : 0 (toute la paracha), 1 à 7, 8 (maftir) ; chne : mode Chné Mikra ; chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés ; open : { 'chapitre:verset': true } dépliés par la pastille
+const TANAKH_FLOW_KEY = 'tanakhFlow';
+const TANAKH_FLOW_CHUNK = 8;   // en texte continu, hébreu et français ensemble : un paragraphe de 8 versets au plus, pour que le français reste en face de son hébreu
+
+function tanakhStoredFlow() {
+    try { return localStorage.getItem(TANAKH_FLOW_KEY) === 'text' ? 'text' : 'verses'; } catch (e) { return 'verses'; }
+}
+
+// Le texte continu est-il choisi ?
+function tanakhFlowOn() {
+    return tanakhState.flow === 'text';
+}
+
+let tanakhState = { haftara: null, book: null, chapter: 0, parasha: 0, aliyah: 0, mode: 'chapter', vowels: 'full', show: 'both', flow: tanakhStoredFlow(), comm: {}, open: {}, chne: false };  // mode : 'chapter' ou 'parasha' ; parasha : rang dans les parachiot du livre ; aliyah : 0 (toute la paracha), 1 à 7, 8 (maftir) ; chne : mode Chné Mikra ; chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés ; open : { 'chapitre:verset': true } dépliés par la pastille
 // show : 'both' (hébreu et français), 'he' (hébreu seul), 'fr' (français seul)
+// flow : 'verses' (un verset par bloc, avec commentaires et Chné Mikra) ou 'text' (texte continu : les versets se suivent dans un même paragraphe, sans
+// retour à la ligne ; c'est une lecture, sans commentaires ni Chné Mikra). Mémorisé sur l'appareil.
 
 // Une ouverture demandée par un autre écran (les Téhilim du jour de l'écran Zmanim) : { book, chapter, show } (chapter : index, 0 = premier ; show : 'he', 'fr' ou 'both', facultatif). Prise au prochain toolTanakhInit.
 let tanakhPending = null;
@@ -97,7 +111,7 @@ function tanakhOpen(id, extra) {
     const msg = toolEl('tool-tanakh-msg');
     const show = (book) => {
         tanakhLoaded[id] = book;
-        tanakhState = { book: id, chapter: 0, parasha: 0, aliyah: 0, mode: tanakhState.mode, vowels: tanakhState.vowels, show: tanakhState.show, comm: tanakhState.comm, open: {}, chne: tanakhState.chne, haftara: null };
+        tanakhState = { book: id, chapter: 0, parasha: 0, aliyah: 0, mode: tanakhState.mode, vowels: tanakhState.vowels, show: tanakhState.show, flow: tanakhState.flow, comm: tanakhState.comm, open: {}, chne: tanakhState.chne, haftara: null };
         Object.assign(tanakhState, extra || {});
         msg.textContent = '';
         tanakhRender();
@@ -131,7 +145,7 @@ function tanakhHasOnkelos() {
 
 // Le mode Chné Mikra est-il en marche ici ? Coché, et le livre a son Targoum.
 function tanakhChneOn() {
-    return tanakhState.chne && tanakhHasOnkelos();
+    return tanakhState.chne && tanakhHasOnkelos() && !tanakhFlowOn();
 }
 
 // Charge le Targoum du livre (une fois) quand le mode est coché ; puis réaffiche si on est toujours sur ce livre.
@@ -159,6 +173,7 @@ function tanakhToggleChne(checked) {
 function tanakhRenderChneToggle() {
     toolEl('tool-tanakh-chne-label').hidden = !tanakhHasOnkelos();
     toolEl('tool-tanakh-chne').checked = tanakhState.chne;
+    toolEl('tool-tanakh-chne').disabled = tanakhFlowOn();
 }
 
 // Ce commentateur couvre-t-il le livre ? L'index déclare son fichier pour ce livre.
@@ -175,6 +190,7 @@ function tanakhCommAvailable() {
 
 // Les exégètes dont un commentaire est à l'écran, donc dont la source se mentionne : les cochés, et ceux qu'une pastille dépliée a fait charger.
 function tanakhCommSources() {
+    if (tanakhFlowOn()) return [];   // en texte continu, aucun commentaire n'est à l'écran
     const opened = Object.keys(tanakhState.open).length > 0;
     return tanakhCommAvailable().filter(c => tanakhState.comm[c.id] || (opened && (tanakhCommLoaded[c.id] || {})[tanakhState.book]));
 }
@@ -277,6 +293,7 @@ function tanakhRender() {
     tanakhRenderBottomNav();
     tanakhRenderVowels();
     tanakhRenderShow();
+    tanakhRenderFlow();
     tanakhRenderCommPanel();
     tanakhRenderChneToggle();
     tanakhRenderText(book);
@@ -570,13 +587,41 @@ function tanakhRenderShow() {
     });
 }
 
+// Verset par verset, ou texte continu. La préférence est gardée sur l'appareil ; une note rappelle ce que le texte continu ne montre pas.
+function tanakhRenderFlow() {
+    const box = toolEl('tool-tanakh-flow');
+    toolClear(box);
+    [['verses', 'tools.tanakh_flow_verses'], ['text', 'tools.tanakh_flow_text']].forEach(([mode, key]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-history-chip';
+        btn.setAttribute('aria-pressed', mode === tanakhState.flow ? 'true' : 'false');
+        btn.textContent = t(key);
+        btn.onclick = () => tanakhSetFlow(mode);
+        box.appendChild(btn);
+    });
+    const note = toolEl('tool-tanakh-flow-note');
+    note.hidden = !tanakhFlowOn();
+    note.textContent = t('tools.tanakh_flow_note');
+}
+
+function tanakhSetFlow(mode) {
+    tanakhState.flow = mode;
+    try { localStorage.setItem(TANAKH_FLOW_KEY, mode); } catch (e) {}
+    tanakhRender();
+    if (mode === 'verses') {   // les commentaires et le Targoum cochés reviennent : on les charge s'ils manquent
+        tanakhLoadComments(tanakhState.book);
+        tanakhLoadOnkelos(tanakhState.book);
+    }
+}
+
 // Le panneau « Commentateurs » : une case par exégète du registre, construites une fois (le focus du clavier ne se perd pas à chaque
 // affichage). Le panneau disparaît si aucun exégète ne couvre le livre ; un exégète qui ne le couvre pas est grisé, sa case gardée.
 function tanakhRenderCommPanel() {
     const panel = toolEl('tool-tanakh-comm');
     const list = toolEl('tool-tanakh-comm-list');
     const available = tanakhCommAvailable();
-    panel.hidden = available.length === 0;
+    panel.hidden = available.length === 0 || tanakhFlowOn();   // en texte continu, les commentaires ne s'affichent pas : le panneau se cache, ses cases restent cochées
     if (!list.children.length) {
         TANAKH_COMMENTATORS.forEach(comm => {
             const label = document.createElement('label');
@@ -625,6 +670,51 @@ function tanakhRenderVowels() {
     });
 }
 
+// Le texte hébreu d'un verset : le qere est lu ; « sans voyelles » garde les consonnes du ketiv.
+function tanakhHebrewVerse(verse) {
+    return tanakhState.vowels === 'full'
+        ? TorahCore.ketivText(verse).replace(/[{}]/g, '')
+        : TorahCore.kriText(verse);
+}
+
+// Texte continu d'un morceau de chapitre (versets de `from` à `to` exclu) : les versets d'une même langue se suivent dans un paragraphe, chacun
+// précédé de son petit numéro. Le paragraphe est coupé là où le texte le coupe (les marques (פ) et (ס) de la fin d'un verset) et à un repère
+// d'aliyah ; avec l'hébreu et le français ensemble, un paragraphe compte aussi au plus TANAKH_FLOW_CHUNK versets, et le français suit
+// l'hébreu de la même tranche.
+function tanakhRenderFlowText(box, c, from, to, verses, frChapter, marks, showHe, showFr) {
+    const groups = [];
+    for (let i = from; i < to; i++) {
+        const last = groups[groups.length - 1];
+        const mark = marks[c + ':' + i];
+        const parashah = i > from && /\((?:פ|ס)\)/.test(verses[i - 1]);   // le verset d'avant finit une parasha ouverte (פ) ou fermée (ס) : nouveau paragraphe
+        if (!last || mark || parashah || (showHe && showFr && i - last.from >= TANAKH_FLOW_CHUNK)) groups.push({ from: i, to: i + 1, marks: mark || [] });
+        else last.to = i + 1;
+    }
+    const paragraph = (lang, className, group, text, number) => {
+        const p = document.createElement('p');
+        p.className = className + ' tanakh-flow';
+        p.lang = lang;
+        p.dir = lang === 'he' ? 'rtl' : 'ltr';
+        for (let i = group.from; i < group.to; i++) {
+            const num = document.createElement('span');
+            num.className = 'tanakh-num';
+            num.textContent = number(i);
+            if (i > group.from) p.appendChild(document.createTextNode(' '));
+            p.appendChild(num);
+            p.appendChild(document.createTextNode(' ' + text(i)));
+        }
+        return p;
+    };
+    groups.forEach(group => {
+        const block = document.createElement('div');
+        block.className = 'tanakh-block';
+        group.marks.forEach(n => block.appendChild(tanakhAliyahTitle(n)));
+        if (showHe) block.appendChild(paragraph('he', 'tanakh-verse', group, i => tanakhHebrewVerse(verses[i]), i => TorahCore.hebrewNumeral(i + 1)));
+        if (showFr) block.appendChild(paragraph('fr', 'tanakh-fr', group, i => frChapter[i], i => String(i + 1)));
+        box.appendChild(block);
+    });
+}
+
 // Un verset par bloc, numéroté dans son chapitre : l'hébreu (voyelles ou consonnes) et, dessous, la traduction française.
 // Le qere est lu ; « sans voyelles » garde les consonnes du ketiv. `show` choisit ce qui s'affiche.
 function tanakhRenderText(book) {
@@ -649,6 +739,10 @@ function tanakhRenderText(book) {
             title.textContent = part ? t('tools.tanakh_part_chapter', { part: part.fr, n: c - part.first + 1 }) : t('tools.tanakh_chapter_option', { n: c + 1 });
             box.appendChild(title);
         }
+        if (tanakhFlowOn()) {
+            tanakhRenderFlowText(box, c, from, Math.min(to, verses.length), verses, frChapter, marks, showHe, showFr);
+            return;
+        }
         verses.slice(from, to).forEach((verse, k) => {
             const i = from + k;
             const block = document.createElement('div');
@@ -665,9 +759,7 @@ function tanakhRenderText(book) {
                 num.className = 'tanakh-num';
                 num.textContent = TorahCore.hebrewNumeral(i + 1);
                 p.appendChild(num);
-                const text = tanakhState.vowels === 'full'
-                    ? TorahCore.ketivText(verse).replace(/[{}]/g, '')
-                    : TorahCore.kriText(verse);
+                const text = tanakhHebrewVerse(verse);
                 p.appendChild(document.createTextNode(' ' + text));
                 block.appendChild(p);
                 lead.push(p);

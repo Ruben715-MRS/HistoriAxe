@@ -338,3 +338,17 @@ test('rangée de navigation du bas : mêmes boutons que ceux du haut, et remont�
     assert.match(read('css/style.css'), /@keyframes tanakhNavFlash/);
     assert.match(src, /if \(calm\) return;/);   // le halo est coupé en JS : un second bloc prefers-reduced-motion en fin de CSS casserait tests/motion.test.js
 });
+
+test('Tanakh : texte continu (versets à la suite), clés en français et en anglais, préférence mémorisée, rien n\'est inséré par innerHTML', () => {
+    const en = JSON.parse(read('ui/en.json')).tools;
+    for (const k of ['tanakh_flow_label', 'tanakh_flow_verses', 'tanakh_flow_text', 'tanakh_flow_note']) {
+        assert.ok(k in ui, 'clé absente en français : tools.' + k);
+        assert.ok(k in en, 'clé absente en anglais : tools.' + k);
+    }
+    const src = read('js/app/tanakh.js');
+    assert.match(src, /localStorage\.setItem\(TANAKH_FLOW_KEY/);
+    assert.match(read('index.html'), /id="tool-tanakh-flow"/);
+    // les commentaires et le Chné Mikra ne s'affichent pas en texte continu : l'état coché est gardé, pas effacé
+    assert.match(src, /function tanakhChneOn\(\) \{\s*return [^;]*!tanakhFlowOn\(\)/);
+    assert.doesNotMatch(src, /delete tanakhState\.comm|tanakhState\.chne = false/);
+});
