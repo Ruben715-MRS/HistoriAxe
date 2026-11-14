@@ -143,6 +143,22 @@
       "image": "assets/portraits/pan_il_bengourion.jpg",
       "imageLegende": "David Ben Gourion",
       "publie": "2026-11-14"
+    },
+    {
+      "id": "affaire-dreyfus",
+      "fichier": "assets/recits/affaire-dreyfus.json",
+      "titre": "L’affaire Dreyfus",
+      "sousTitre": "Douze ans pour la vérité (1894-1906)",
+      "resume": "En 1894, un capitaine juif est condamné pour trahison sur la foi d’une ressemblance d’écriture, puis déporté sur un rocher au large de la Guyane. Le vrai traître est un autre, et l’armée le sait. Entre un officier qui refuse de se taire, un faux grossier et un article de Zola, récit de l’affaire qui a coupé la France en deux.",
+      "periode": "Époque contemporaine",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_fr_dreyfus.jpg",
+      "imageLegende": "Alfred Dreyfus en uniforme d’officier",
+      "publie": "2026-11-14"
     }
   ]
 }
