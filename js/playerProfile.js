@@ -219,6 +219,8 @@ function loadPublicProfileRecords(entry) {
         if (!res.ok || !res.data) { msg.textContent = t('public_profile.records_error'); return; }
         renderPlayerRecords(res.data.records, host);
         renderPublicProfileTeam(res.data.team);
+        // La série vue par le serveur (au moins celle de ses défis joués) complète celle de la ligne du classement.
+        if (res.data.streak > (Number(entry.streak) || 0)) renderProfileStreak('public-profile', res.data.streak);
     });
 }
 

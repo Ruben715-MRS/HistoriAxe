@@ -34,6 +34,8 @@ function streakOnGameFinished() {
     if (typeof streakRecordToday !== 'function') return null;
     const data = streakRecordToday();
     showStreakCard(data);
+    // La série (et le niveau) s'affichent sur la fiche publique : on les envoie à chaque fin de partie, pas seulement à l'ouverture de la ligue.
+    if (typeof syncLeagueLevel === 'function') syncLeagueLevel();
     return data;
 }
 
