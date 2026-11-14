@@ -17389,6 +17389,13 @@ body[data-view-profile="religieux"] .league-btn {
 .tanakh-block .tanakh-flow { margin: 0 0 12px; }
 .tanakh-verse.tanakh-flow { line-height: 2; }
 .tanakh-fr.tanakh-flow { line-height: 1.7; text-align: justify; hyphens: auto; }
+/* Le numéro d'un verset commenté est un bouton (pastille discrète) ; ouvert, il se remplit comme la pastille « 💬 n » du verset par verset. */
+.tanakh-num-btn { padding: 0 6px; min-height: 22px; border: 1px solid var(--border-soft, #c9ced8); border-radius: 10px; background: transparent; cursor: pointer; position: relative; }
+.tanakh-num-btn::after { content: ""; position: absolute; inset: -8px -4px; }   /* zone de toucher plus large que la pastille */
+.tanakh-num-btn[aria-expanded="true"] { background: var(--muted-text); border-color: var(--muted-text); color: #fff; }
+.tanakh-flow-comm { margin: 0 0 14px; padding: 6px 0 2px; border-top: 1px solid var(--border-soft, #c9ced8); border-bottom: 1px solid var(--border-soft, #c9ced8); direction: ltr; }
+.tanakh-flow-comm-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 700 13px system-ui, sans-serif; color: var(--muted-text); text-align: start; }
+.tanakh-flow-comm-hide { min-height: 32px; padding: 0 10px; border: 0; background: transparent; color: var(--muted-text); font: 700 13px system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
 .tanakh-targum { margin: 0 0 6px; padding-inline-start: 10px; border-inline-start: 3px solid #b8860b; font-family: var(--torah-font); font-size: 20px; line-height: 1.8; color: var(--muted-text); }
 .tanakh-comm-badge { margin-inline-start: 8px; padding: 0 8px; min-height: 24px; border: 1px solid var(--border-soft, #c9ced8); border-radius: 12px; background: transparent; color: var(--muted-text); font: 700 12px system-ui, sans-serif; cursor: pointer; vertical-align: middle; }
 .tanakh-comm-badge[aria-expanded="true"] { background: var(--muted-text); color: #fff; }
