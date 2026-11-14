@@ -8,8 +8,10 @@
 // - Jamais lancé tout seul : un bouton de l'écran le démarre. Un geste de l'utilisateur sur le texte (toucher, molette, clavier) le met en pause ;
 //   la barre reste, ▶ reprend, ✕ ferme.
 // - Au bas du texte, s'il y a un chapitre suivant : « Chapitre suivant dans 5 s » ; ⏸ annule et laisse dans ce chapitre. Sinon : « Fin du texte ».
-// - L'écran ne doit pas se verrouiller pendant la lecture : Screen Wake Lock (navigator.wakeLock) quand le navigateur le propose. Sans lui, l'iPhone
-//   verrouille l'écran au bout de sa minuterie habituelle et le défilement s'arrête avec lui.
+// - L'écran ne doit pas se verrouiller pendant la lecture. Dans l'app iOS : le plugin Capacitor `@capacitor-community/keep-awake` (il coupe la minuterie
+//   de verrouillage de l'iPhone, `isIdleTimerDisabled`, tant que ça défile ; `Capacitor.Plugins.KeepAwake`, sans import car la page n'a pas de bundler).
+//   Dans un navigateur : Screen Wake Lock (navigator.wakeLock) quand il existe. Sans l'un ni l'autre, l'écran se verrouille à sa minuterie habituelle
+//   et le défilement s'arrête avec lui. Le verrou est rendu à la pause, à la fermeture, à la fin du texte, et quand l'app passe en arrière-plan.
 // - La vitesse choisie est mémorisée sur l'appareil (localStorage, `autoScrollSpeed`).
 // - Rien n'est inséré par innerHTML.
 
@@ -20,6 +22,14 @@ function autoScrollStoredSpeed() {
         const raw = localStorage.getItem(AUTOSCROLL_SPEED_KEY);
         return raw === null ? AutoScrollCore.DEFAULT_SPEED : AutoScrollCore.clampSpeed(raw);
     } catch (e) { return AutoScrollCore.DEFAULT_SPEED; }
+}
+
+// Le plugin natif qui garde l'écran de l'iPhone allumé, s'il est dans l'app (jamais dans un navigateur).
+function autoScrollNativeKeepAwake() {
+    try {
+        const p = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.KeepAwake;
+        return p && typeof p.keepAwake === 'function' && typeof p.allowSleep === 'function' ? p : null;
+    } catch (e) { return null; }
 }
 
 // Un défilement automatique pour un écran. `host` :
@@ -35,7 +45,8 @@ function autoScrollCreate(host) {
     let open = false;
     let raf = 0;
     let last = 0;
-    let lock = null;
+    let lock = null;           // Screen Wake Lock du navigateur
+    let nativeAwake = false;   // le plugin natif garde l'écran allumé
     let shown = '';   // ce que la barre affiche, pour ne réécrire que ce qui change
     const els = {};
 
@@ -172,8 +183,16 @@ function autoScrollCreate(host) {
         raf = 0;
     }
 
-    // Empêche l'écran de se verrouiller tant que ça défile ; sans l'API, on ne fait rien (l'écran suit sa minuterie).
+    // Empêche l'écran de se verrouiller tant que ça défile : le plugin natif de l'app iOS d'abord, sinon l'API du navigateur ; sans l'un ni l'autre, on ne
+    // fait rien (l'écran suit sa minuterie).
     function wantLock() {
+        const native = autoScrollNativeKeepAwake();
+        if (native) {
+            if (nativeAwake) return;
+            nativeAwake = true;
+            Promise.resolve().then(() => native.keepAwake()).catch(() => { nativeAwake = false; });
+            return;
+        }
         if (lock || !navigator.wakeLock || document.hidden) return;
         navigator.wakeLock.request('screen').then(sentinel => {
             if (state.mode !== 'running' && state.mode !== 'countdown') { sentinel.release(); return; }
@@ -183,6 +202,11 @@ function autoScrollCreate(host) {
     }
 
     function releaseLock() {
+        if (nativeAwake) {
+            nativeAwake = false;
+            const native = autoScrollNativeKeepAwake();
+            if (native) Promise.resolve().then(() => native.allowSleep()).catch(() => {});
+        }
         const s = lock;
         lock = null;
         if (s) s.release().catch(() => {});

@@ -104,3 +104,31 @@ test('Récits : le bouton ▶ de la barre fait défiler le récit, et le quitter
     await page.evaluate(() => recitBack());
     await expect(bar).toBeHidden();
 });
+
+test('écran gardé allumé : le plugin natif (app iOS) est sollicité au départ et rendu à la pause, à la fermeture et en arrière-plan', async ({ page }) => {
+    await openTanakh(page);
+    // Un faux plugin, comme celui que Capacitor expose dans l'app : Capacitor.Plugins.KeepAwake
+    await page.evaluate(() => {
+        window.__awake = [];
+        window.Capacitor = window.Capacitor || {};
+        window.Capacitor.Plugins = Object.assign(window.Capacitor.Plugins || {}, {
+            KeepAwake: { keepAwake: async () => { window.__awake.push('on'); }, allowSleep: async () => { window.__awake.push('off'); } }
+        });
+    });
+    const calls = () => page.evaluate(() => window.__awake.join(','));
+    await page.evaluate(() => autoScrollToggle('tanakh'));
+    await expect.poll(calls).toBe('on');
+    const bar = page.locator('#screen-tool-tanakh .autoscroll-bar');
+    await bar.getByRole('button', { name: 'Mettre en pause' }).click();
+    await expect.poll(calls).toBe('on,off');
+    await bar.getByRole('button', { name: 'Reprendre le défilement' }).click();
+    await expect.poll(calls).toBe('on,off,on');
+    await bar.getByRole('button', { name: 'Fermer le défilement automatique' }).click();
+    await expect.poll(calls).toBe('on,off,on,off');
+    // l'app passe en arrière-plan pendant la lecture : pause, donc l'écran peut se verrouiller
+    await page.evaluate(() => autoScrollToggle('tanakh'));
+    await expect.poll(calls).toBe('on,off,on,off,on');
+    await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+    await expect.poll(calls).toBe('on,off,on,off,on,off');
+    await expect(bar.getByRole('button', { name: 'Reprendre le défilement' })).toBeVisible();
+});
