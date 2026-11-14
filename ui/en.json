@@ -2781,6 +2781,8 @@
     "tanakh_summary_parasha": "Summary:",
     "tanakh_summary_book": "The book:",
     "tanakh_summary_chapter": "Chapter {n}:",
+    "tanakh_summary_toggle": "Summary",
+    "tanakh_summary_help": "One sentence for the book and one for each chapter (in French)",
     "physical_game_title": "Relief: where is…?",
     "physical_game_desc": "Rivers, seas, straits, canals, lakes, deserts and mountains: you are given a name, and you place it on the relief map.",
     "countries_another": "Another country",

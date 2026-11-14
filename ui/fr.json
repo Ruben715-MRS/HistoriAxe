@@ -4097,6 +4097,8 @@
     "tanakh_summary_parasha": "Résumé :",
     "tanakh_summary_book": "Le livre :",
     "tanakh_summary_chapter": "Chapitre {n} :",
+    "tanakh_summary_toggle": "Résumé",
+    "tanakh_summary_help": "Une phrase pour le livre et une pour chaque chapitre",
     "tanakh_desc": "Les 24 livres, verset par verset, avec voyelles, accents et commentateurs. Par paracha : le résumé, les aliyot et la haftara. Les méguilot ont leur résumé.",
     "tanakh_intro": "Les livres de la Bible hébraïque. Un verset par paragraphe, numéroté, ou en texte continu.",
     "tanakh_chapter_option": "Chapitre {n}",

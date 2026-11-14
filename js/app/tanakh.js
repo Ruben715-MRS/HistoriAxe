@@ -50,6 +50,7 @@ const tanakhLoaded = {};  // id -> livre chargé
 const tanakhCommLoaded = {};   // commentateur -> livre -> { he, fr } : commentaire chargé (fr : null sans traduction)
 const tanakhCommPending = {};  // « commentateur/livre » -> promesse en cours, pour ne charger qu'une fois
 const tanakhOnkelosLoaded = {};  // livre -> onkelos-<livre>.json (le Targoum)
+const tanakhSummaries = {};   // livre -> resume-<livre>.json : { book, parts?, chapters[c] } (un résumé d'une phrase par chapitre)
 const tanakhCounts = {};   // livre -> counts-<livre>.json : { order, chapters[c][v] = masque } (quels exégètes commentent le verset)
 let tanakhAliyot = null;     // data/torah/aliyot.json : { parashot[k] = [7 débuts [c, v], maftir ou null] } (null tant qu'il n'est pas chargé)
 let tanakhHaftarot = null;   // data/torah/haftarot.json : { regular, combined, sabbaths } (null tant qu'il n'est pas chargé)
@@ -60,6 +61,13 @@ let tanakhParashot = null;  // data/torah/parashot.json : { books, parashot[] } 
 const TANAKH_FLOW_KEY = 'tanakhFlow';
 const TANAKH_FLOW_CHUNK = 8;   // en texte continu, hébreu et français ensemble : un paragraphe de 8 versets au plus, pour que le français reste en face de son hébreu
 
+const TANAKH_SUMMARY_KEY = 'tanakhSummary';
+
+// La case « Résumé » est cochée par défaut ; le choix est gardé sur l'appareil.
+function tanakhStoredSummary() {
+    try { return localStorage.getItem(TANAKH_SUMMARY_KEY) !== '0'; } catch (e) { return true; }
+}
+
 function tanakhStoredFlow() {
     try { return localStorage.getItem(TANAKH_FLOW_KEY) === 'text' ? 'text' : 'verses'; } catch (e) { return 'verses'; }
 }
@@ -69,7 +77,7 @@ function tanakhFlowOn() {
     return tanakhState.flow === 'text';
 }
 
-let tanakhState = { haftara: null, book: null, chapter: 0, parasha: 0, aliyah: 0, mode: 'chapter', vowels: 'full', show: 'both', flow: tanakhStoredFlow(), comm: {}, open: {}, chne: false };  // mode : 'chapter' ou 'parasha' ; parasha : rang dans les parachiot du livre ; aliyah : 0 (toute la paracha), 1 à 7, 8 (maftir) ; chne : mode Chné Mikra ; chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés ; open : { 'chapitre:verset': true } dépliés par la pastille
+let tanakhState = { haftara: null, book: null, chapter: 0, parasha: 0, aliyah: 0, mode: 'chapter', vowels: 'full', show: 'both', flow: tanakhStoredFlow(), summary: tanakhStoredSummary(), comm: {}, open: {}, chne: false };  // mode : 'chapter' ou 'parasha' ; parasha : rang dans les parachiot du livre ; aliyah : 0 (toute la paracha), 1 à 7, 8 (maftir) ; chne : mode Chné Mikra ; chapter : index dans le livre (0 = premier) ; comm : { id: true } cochés ; open : { 'chapitre:verset': true } dépliés par la pastille
 // show : 'both' (hébreu et français), 'he' (hébreu seul), 'fr' (français seul)
 // flow : 'verses' (un verset par bloc, avec commentaires et Chné Mikra) ou 'text' (texte continu : les versets se suivent dans un même paragraphe, sans
 // retour à la ligne ; les commentaires s'ouvrent au toucher du numéro d'un verset, pas de Chné Mikra). Mémorisé sur l'appareil.
@@ -112,12 +120,13 @@ function tanakhOpen(id, extra) {
     const msg = toolEl('tool-tanakh-msg');
     const show = (book) => {
         tanakhLoaded[id] = book;
-        tanakhState = { book: id, chapter: 0, parasha: 0, aliyah: 0, mode: tanakhState.mode, vowels: tanakhState.vowels, show: tanakhState.show, flow: tanakhState.flow, comm: tanakhState.comm, open: {}, chne: tanakhState.chne, haftara: null };
+        tanakhState = { book: id, chapter: 0, parasha: 0, aliyah: 0, mode: tanakhState.mode, vowels: tanakhState.vowels, show: tanakhState.show, flow: tanakhState.flow, summary: tanakhState.summary, comm: tanakhState.comm, open: {}, chne: tanakhState.chne, haftara: null };
         Object.assign(tanakhState, extra || {});
         msg.textContent = '';
         tanakhRender();
         tanakhLoadComments(id);
         tanakhLoadCounts(id);
+        tanakhLoadSummaries(id);
         tanakhLoadOnkelos(id);
         tanakhLoadParashot();
     };
@@ -290,6 +299,7 @@ function tanakhRender() {
     tanakhRenderAliyah();
     tanakhRenderCycle();
     tanakhRenderSummary();
+    tanakhRenderSummaryToggle();
     tanakhRenderBottomNav();
     tanakhRenderVowels();
     tanakhRenderShow();
@@ -444,23 +454,65 @@ function tanakhAliyahChoices() {
     return [1, 2, 3, 4, 5, 6, 7].concat(starts[7] ? [8] : []);
 }
 
-// Le résumé de ce qu'on lit : celui de la paracha affichée (mode « Par paracha », livres de la Torah), ou, pour les cinq méguilot, celui du livre et du
-// chapitre ouvert. Les textes sont ceux de « Commandements et principes » (`tools.cmd_parachiot_*` et `tools.cmd_megilot_*`, ui/fr.json) : une seule
-// rédaction, lue ici. Une clé absente donne un encadré masqué.
-const TANAKH_MEGILOT = { cantique: ['shir', 'sh'], ruth: ['ruth', 'ru'], lamentations: ['eikha', 'ei'], qohelet: ['kohelet', 'ko'], esther: ['esther', 'es'] };
+// Les résumés (case « Résumé ») : une phrase par chapitre pour les 929 chapitres des 24 livres, et une phrase par livre (ou par partie : I et II Samuel, les
+// douze prophètes…), dans `data/tanakh/resume-<livre>.json` (chapters : même ordre que les chapitres du livre ; parts : une phrase par partie du livre, quand il
+// en a). Texte écrit pour l'application, en français, à relire par une personne compétente. Chargés une fois par livre ; sans le fichier, rien ne s'affiche.
+function tanakhLoadSummaries(id) {
+    if (tanakhSummaries[id]) return;
+    fetch('data/tanakh/resume-' + id + '.json')
+        .then(res => { if (!res.ok) throw new Error('resume HTTP ' + res.status); return res.json(); })
+        .then(data => {
+            tanakhSummaries[id] = data;
+            if (tanakhState.book === id) tanakhRender();
+        })
+        .catch(() => { /* pas de résumé : le reste de l'écran fonctionne */ });
+}
+
+// Le résumé du chapitre `c` (depuis 0) du livre ouvert, ou ''.
+function tanakhChapterSummary(c) {
+    const data = tanakhSummaries[tanakhState.book];
+    return data && data.chapters && data.chapters[c] ? data.chapters[c] : '';
+}
+
+// Le nom d'un chapitre pour l'étiquette d'un résumé : « Chapitre 3 », ou « I Samuel 3 » pour un livre en parties.
+function tanakhChapterName(book, c) {
+    const part = book.parts ? tanakhPartOf(book, c) : null;
+    return part ? t('tools.tanakh_part_chapter', { part: part.fr, n: c - part.first + 1 }) : t('tools.tanakh_chapter_option', { n: c + 1 });
+}
+
+// Ce qu'on lit, résumé : la ligne du livre (ou de sa partie) et celle du chapitre ouvert (mode « Par chapitre ») ; en mode « Par paracha », la paracha
+// affichée (texte de « Commandements et principes », `tools.cmd_parachiot_*`, ui/fr.json : une seule rédaction, lue ici), les résumés de chapitre se
+// plaçant sous le titre de chaque chapitre (tanakhRenderText). Rien pour une haftara, ni quand la case « Résumé » est décochée.
 function tanakhSummaryLines() {
     const lines = [];
+    if (!tanakhState.summary || tanakhState.haftara) return lines;
     const get = (key) => { const v = t(key); return v && v !== key ? v : ''; };
+    const book = tanakhCurrent();
     const torah = TANAKH_TORAH_IDS.indexOf(tanakhState.book);
-    if (torah >= 0) {
-        if (tanakhMode() !== 'parasha') return lines;
+    if (torah >= 0 && tanakhMode() === 'parasha') {
         lines.push([t('tools.tanakh_summary_parasha'), get('tools.cmd_parachiot_' + ['g', 'e', 'l', 'n', 'd'][torah] + (tanakhState.parasha + 1) + '_text')]);
-    } else if (TANAKH_MEGILOT[tanakhState.book]) {
-        const [group, prefix] = TANAKH_MEGILOT[tanakhState.book];
-        lines.push([t('tools.tanakh_summary_book'), get('tools.cmd_megilot_group_' + group + '_summary')]);
-        lines.push([t('tools.tanakh_summary_chapter', { n: tanakhState.chapter + 1 }), get('tools.cmd_megilot_' + prefix + (tanakhState.chapter + 1) + '_text')]);
+        return lines.filter(l => l[1]);
     }
+    const data = tanakhSummaries[tanakhState.book];
+    if (!data || !book) return lines;
+    const c = tanakhState.chapter;
+    const part = book.parts ? book.parts.indexOf(tanakhPartOf(book, c)) : -1;
+    lines.push([t('tools.tanakh_summary_book'), part >= 0 && data.parts ? data.parts[part] : data.book]);
+    lines.push([tanakhChapterName(book, c) + ' :', tanakhChapterSummary(c)]);
     return lines.filter(l => l[1]);
+}
+
+// La case « Résumé » : à droite de « Chné Mikra » sur la même ligne, ou à sa place quand ce mode n'est pas proposé (texte continu, ou livre sans Targoum).
+// Pour une haftara (qui montre des morceaux de chapitres), pas de résumé : la case disparaît.
+function tanakhRenderSummaryToggle() {
+    toolEl('tool-tanakh-summary-label').hidden = !!tanakhState.haftara;
+    toolEl('tool-tanakh-summary-on').checked = !!tanakhState.summary;
+}
+
+function tanakhToggleSummary(checked) {
+    tanakhState.summary = checked;
+    try { localStorage.setItem(TANAKH_SUMMARY_KEY, checked ? '1' : '0'); } catch (e) {}
+    tanakhRender();
 }
 
 function tanakhRenderSummary() {
@@ -811,6 +863,16 @@ function tanakhRenderText(book) {
             const part = book.parts ? tanakhPartOf(book, c) : null;
             title.textContent = part ? t('tools.tanakh_part_chapter', { part: part.fr, n: c - part.first + 1 }) : t('tools.tanakh_chapter_option', { n: c + 1 });
             box.appendChild(title);
+            // Le résumé du chapitre, sous son titre (mode « Par paracha » : plusieurs chapitres à la suite ; pas pour une haftara).
+            const summary = tanakhState.summary && !tanakhState.haftara ? tanakhChapterSummary(c) : '';
+            if (summary) {
+                const line = document.createElement('p');
+                line.className = 'tanakh-chapter-summary';
+                line.lang = 'fr';
+                line.dir = 'ltr';
+                line.textContent = summary;
+                box.appendChild(line);
+            }
         }
         if (tanakhFlowOn()) {
             tanakhRenderFlowText(box, c, from, Math.min(to, verses.length), verses, frChapter, marks, showHe, showFr);
