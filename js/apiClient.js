@@ -140,7 +140,7 @@ var HistoriAxeAPI = (function () {
         // country : code ISO de la liste fermée, '' pour retirer le pays
         setWeeklyLeagueCountry: function (opts) {
             return request('POST', '/api/league', {
-                deviceId: opts.deviceId, isoWeek: opts.isoWeek, country: opts.country, level: opts.level, streak: opts.streak, streakDate: opts.streakDate
+                deviceId: opts.deviceId, isoWeek: opts.isoWeek, country: opts.country, level: opts.level, streak: opts.streak, streakDate: opts.streakDate, streakGrace: opts.streakGrace
             });
         },
         createDuel: function (deviceId, pseudo, lang, date) {

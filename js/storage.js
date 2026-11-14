@@ -10,6 +10,8 @@ const CUSTOM_THEMES_KEY = 'historiaxe_custom_themes';
 const CUSTOM_EVENTS_KEY = 'historiaxe_custom_events';
 const LEADERBOARD_KEY = 'historiaxe_daily_leaderboard_v1';
 const STREAK_KEY = 'historiaxe_streak_v1';
+// Jours de repos de la série (js/streakCore.js) : jours fixes, préréglage « calendrier juif », congés. Synchronisé avec le compte.
+const STREAK_REST_KEY = 'historiaxe_streak_rest_v1';
 const GAMIFICATION_KEY = 'historiaxe_gamification_v1';
 const LANG_KEY = 'historiaxe_language_v1';
 const INSTALLED_LANGS_KEY = 'historiaxe_installed_languages_v1';
@@ -92,7 +94,7 @@ const CLIO_KEY = 'historiaxe_clio_v1';
 // Clés dont le contenu est envoyé/reçu par la synchronisation cloud
 // (api/sync.js) — progression de jeu uniquement, jamais les préférences
 // d'affichage (SETTINGS_KEY), qui restent propres à chaque appareil.
-const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, PHYSICAL_KEY, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY, RECITS_KEY, DAILY_FIRST_ATTEMPT_KEY];
+const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, STREAK_REST_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, PHYSICAL_KEY, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY, RECITS_KEY, DAILY_FIRST_ATTEMPT_KEY];
 
 const DEFAULT_SETTINGS = {
     orientation: 'auto',
@@ -578,6 +580,34 @@ function streakDays(data) {
     return Array.isArray(data.days) ? core.normalizeDays(data.days) : core.backfillDays(data);
 }
 
+// --- Jours de repos (voir js/streakCore.js) ---
+function streakRestLoad() {
+    try { return streakCore().normalizeRest(JSON.parse(localStorage.getItem(STREAK_REST_KEY))); }
+    catch (e) { return streakCore().emptyRest(); }
+}
+
+function streakRestSave(rest) {
+    try { localStorage.setItem(STREAK_REST_KEY, JSON.stringify(streakCore().normalizeRest(rest))); } catch (e) {}
+}
+
+// Vrai si le jour 'YYYY-MM-DD' est un jour de Yom Tov (jour de fête où le travail est interdit) : Israël (un jour de moins) ou diaspora.
+const yomTovDaysCache = {};
+function isYomTovDay(day, israel) {
+    const H = (typeof HebrewCalendarCore !== 'undefined') ? HebrewCalendarCore : (typeof require === 'function' ? require('./hebrewCalendarCore.js') : null);
+    if (!H) return false;
+    const y = +day.slice(0, 4), m = +day.slice(5, 7), d = +day.slice(8, 10);
+    if (!H.isSupportedGregorian(y, m, d)) return false;
+    const fixed = H.fixedOfGregorian(y, m, d);
+    const year = H.hebrewFromFixed(fixed).year;
+    const key = year + (israel ? 'i' : 'd');
+    if (!yomTovDaysCache[key]) yomTovDaysCache[key] = H.yomTovOfYear(year, israel);
+    return yomTovDaysCache[key].some(seg => fixed >= seg.start && fixed <= seg.end);
+}
+
+function isStreakRestDay(day, rest) {
+    return streakCore().isRestDay(rest || streakRestLoad(), day, isYomTovDay);
+}
+
 // Enregistre une partie finie aujourd'hui. Renvoie la série à jour, avec `isNewDay` (non enregistré) à vrai quand c'est la
 // première partie du jour : c'est ce qui déclenche la carte des 7 jours (js/app/streak-card.js).
 function streakRecordToday() {
@@ -599,6 +629,9 @@ function streakRecordToday() {
     if (diff === null) {
         data.currentStreak = 1;
     } else if (diff === 1) {
+        data.currentStreak += 1;
+    } else if (streakCore().gapCovered(streakRestLoad(), data.lastPlayedDate, today, isYomTovDay)) {
+        // Les jours sautés étaient tous des jours de repos : la flamme n'est pas éteinte.
         data.currentStreak += 1;
     } else {
         data.currentStreak = 1;
@@ -646,6 +679,8 @@ function getStreakCount() {
     if (diff === 0 || diff === 1) {
         return data.currentStreak;
     }
+    // Plus d'un jour sans jouer : la flamme tient si tous les jours sautés (sans aujourd'hui, pas fini) sont des jours de repos.
+    if (diff > 1 && streakCore().gapCovered(streakRestLoad(), data.lastPlayedDate, today, isYomTovDay)) return data.currentStreak;
     return 0;
 }
 
@@ -1068,6 +1103,7 @@ function mergeSyncableStates(local, cloud) {
     const out = {};
     new Set([...Object.keys(local), ...Object.keys(cloud)]).forEach(key => {
         if (key === STREAK_KEY) out[key] = mergeStreaks(local[key], cloud[key], 'lastPlayedDate');
+        else if (key === STREAK_REST_KEY) out[key] = streakCore().mergeRest(local[key], cloud[key]);
         else if (key === WEEKLY_CHALLENGE_STREAK_KEY) out[key] = mergeStreaks(local[key], cloud[key], 'lastPlayedWeek');
         else if (key === DAILY_FIRST_ATTEMPT_KEY) out[key] = mergeDailyAttempt(local[key], cloud[key]);
         else if (key === GEOQUIZ_KEY) out[key] = mergeGeoQuiz(local[key], cloud[key]);
@@ -1117,6 +1153,7 @@ function resetAllGameData() {
     try { localStorage.removeItem(CUSTOM_EVENTS_KEY); } catch (e) {}
     try { localStorage.removeItem(LEADERBOARD_KEY); } catch (e) {}
     try { localStorage.removeItem(STREAK_KEY); } catch (e) {}
+    try { localStorage.removeItem(STREAK_REST_KEY); } catch (e) {}
     try { localStorage.removeItem(WEEKLY_CHALLENGE_STREAK_KEY); } catch (e) {}
     try { localStorage.removeItem(PATH_PROGRESS_KEY); } catch (e) {}
     try { localStorage.removeItem(REWARDS_KEY); } catch (e) {}
@@ -1149,6 +1186,7 @@ function resetAllGameData() {
 // exposées ici.
 if (typeof module === 'object' && typeof module.exports === 'object') {
     module.exports = {
+        STREAK_REST_KEY, streakRestLoad, streakRestSave, isYomTovDay, isStreakRestDay,
         getIsoWeekString, getLocalDateString, getDaysDifference, getTodayStringUTC, getStreakDayString, streakRecordToday, streakLoad, getStreakCount,
         DEFAULT_SETTINGS, ROUND_LENGTH_CHOICES, resolveRoundLength, roundLengthChoicesFor,
         activeRoundLengthChoice, mergeSyncableStates, mergeValues, mergeStreaks,

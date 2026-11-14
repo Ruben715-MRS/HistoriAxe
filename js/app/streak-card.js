@@ -46,7 +46,7 @@ function showStreakCard(data) {
 
     const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const today = getStreakDayString();
-    const slots = StreakCore.windowFor(today, data.days);
+    const slots = StreakCore.windowFor(today, data.days, typeof isStreakRestDay === 'function' ? (d) => isStreakRestDay(d) : null);
     const after = data.currentStreak || 1;
     const before = Math.max(0, after - 1);
 

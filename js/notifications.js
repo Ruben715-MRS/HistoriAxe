@@ -164,6 +164,8 @@ var HistoriAxeNotifications = (function () {
             var today = typeof getStreakDayString === 'function' ? getStreakDayString() : (typeof getTodayStringUTC === 'function' ? getTodayStringUTC() : null);
             var alreadyPlayedToday = !!(streakData && streakData.lastPlayedDate === today);
             if (alreadyPlayedToday) return;
+            // Un jour de repos (Chabbat, Yom Tov, congé : voir js/streakCore.js) ne met pas la flamme en danger : pas de rappel.
+            if (today && typeof isStreakRestDay === 'function' && isStreakRestDay(today)) return;
 
             var target = new Date();
             target.setHours(20, 0, 0, 0);

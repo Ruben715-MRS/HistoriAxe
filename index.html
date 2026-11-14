@@ -4937,6 +4937,29 @@
                 <p class="settings-hint" data-i18n="settings.notif_types_hint">Décoche les rappels que tu ne veux pas recevoir.</p>
             </div>
 
+            <div class="settings-group" id="settings-group-rest">
+                <div class="settings-label" data-i18n="streak_rest.title">Jours de repos de ta série 🔥</div>
+                <p class="settings-hint" data-i18n="streak_rest.hint">Un jour de repos ne casse pas ta flamme et garde ton bonus d'XP. Il ne la fait pas grandir non plus. Les changements valent pour les jours à venir, pas pour le passé.</p>
+                <div class="settings-sublabel" data-i18n="streak_rest.weekdays_label">Un ou deux jours fixes par semaine</div>
+                <div class="rest-weekdays" id="settings-rest-weekdays" role="group" aria-label="Jours fixes de repos" data-i18n-attr="aria-label:streak_rest.weekdays_label"></div>
+                <div class="settings-sublabel" data-i18n="streak_rest.calendar_label">Calendrier juif : Chabbat et jours de Yom Tov</div>
+                <div class="segmented" id="settings-rest-calendar">
+                    <button type="button" data-value="" data-i18n="streak_rest.calendar_none">Aucun</button>
+                    <button type="button" data-value="diaspora" data-i18n="streak_rest.calendar_diaspora">Diaspora</button>
+                    <button type="button" data-value="israel" data-i18n="streak_rest.calendar_israel">Israël</button>
+                </div>
+                <p class="settings-hint" data-i18n="streak_rest.calendar_hint">Préréglage facultatif : les samedis et les jours de fête (deux jours en diaspora, un en Israël) sont des jours de repos, sans rien à faire le jour même.</p>
+                <div class="settings-sublabel" data-i18n="streak_rest.leave_label">Congé exceptionnel</div>
+                <div class="rest-leave-form">
+                    <label><span data-i18n="streak_rest.leave_from">Du</span> <input type="date" id="settings-rest-from" class="form-input"></label>
+                    <label><span data-i18n="streak_rest.leave_to">au</span> <input type="date" id="settings-rest-to" class="form-input"></label>
+                    <button type="button" class="btn" onclick="streakRestAddLeave()" data-i18n="streak_rest.leave_add">Ajouter</button>
+                </div>
+                <p class="settings-hint" data-i18n="streak_rest.leave_hint">À déclarer à l'avance. Trois jours de congé au plus sur toute période de 30 jours.</p>
+                <ul class="rest-leaves" id="settings-rest-leaves"></ul>
+                <p class="settings-hint" id="settings-rest-status" role="status" aria-live="polite"></p>
+            </div>
+
             <div class="settings-group">
                 <div class="settings-label" data-i18n="settings.language_label">Langue & Packs de contenu</div>
                 <div id="settings-lang-packs-container" class="lang-packs-list">

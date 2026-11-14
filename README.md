@@ -2099,3 +2099,20 @@ Défi hebdomadaire.
   sienne), **seulement si elle est visible dans la recherche** (`listed`) — une équipe privée ne se retrouve que par son
   identifiant. Le bouton « Voir l'équipe » ouvre sa fiche (`openTeamView`, `js/app/team-social.js`) : écusson, description écrite
   par le chef, mots-clés, pays, langue, membres, et, pour qui n'en a pas déjà une, un champ prénom et « Rejoindre l'équipe ».
+
+## Jours de repos de la série (flamme qui ne s'éteint pas)
+
+Un **jour de repos** n'est ni joué ni manqué : la série ne grandit pas ce jour-là, mais elle ne casse pas, et son bonus d'XP reste.
+La règle est la même pour tous ; chaque joueur déclare lui-même ses jours (Réglages → « Jours de repos de ta série ») :
+
+- **un ou deux jours fixes par semaine** ;
+- **le préréglage « calendrier juif »** (Diaspora ou Israël) : les samedis et les jours de **Yom Tov** (deux jours en diaspora, un en
+  Israël ; `isYomTovDay` dans `js/storage.js`, d'après `js/hebrewCalendarCore.js`) — rien à faire le jour même ;
+- **un congé exceptionnel**, déclaré à l'avance (jamais dans le passé) : **trois jours au plus sur toute période de 30 jours**.
+
+Les réglages gardent leur historique (une version par changement) : un changement ne vaut que pour les jours à venir, on ne rattrape
+pas un jour déjà manqué. Logique pure et testée : `js/streakCore.js` (`isRestDay`, `checkLeave`, `gapCovered`, `mergeRest`),
+`tests/streakRest.test.js`. Clé synchronisée avec le compte : `STREAK_REST_KEY`. `getStreakCount` et `streakRecordToday` comptent la
+flamme comme vivante quand tous les jours sautés sont des jours de repos. La fiche publique (flamme) reste inchangée ; le serveur
+reçoit le nombre de jours de repos qui suivent le dernier jour joué (`players.streak_grace`) pour ne pas éteindre la flamme d'un joueur
+en repos. Pas de rappel « série en danger » un jour de repos ; la carte des 7 jours montre ces jours en pointillés.

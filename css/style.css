@@ -15008,6 +15008,13 @@ body[data-view-profile="religieux"] .league-btn {
     content: '\2713';
 }
 
+.streak-card-dot.is-rest,
+.streak-card-dot.is-futureRest {
+    border-style: dashed;
+    border-color: #1A6E3A;
+    opacity: 0.55;
+}
+
 .streak-card-dot.is-today {
     border-color: #1A6E3A;
 }
@@ -18282,3 +18289,17 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .autoscroll-level { min-width: 44px; text-align: center; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .tanakh-auto-btn { margin: 6px 0; }
 .tanakh-auto-btn[aria-pressed="true"] { background: var(--tk-accent, #eaf1ff); border-color: var(--tk-toggle-active, currentColor); }
+
+
+/* Réglages : jours de repos de la série */
+.settings-sublabel { margin: 12px 0 6px; font-size: 13.5px; font-weight: 700; color: var(--text-dark); }
+.rest-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.rest-weekday {
+    padding: 9px 0; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--card-bg, #fff);
+    font: inherit; font-size: 13px; font-weight: 700; color: var(--text-dark); cursor: pointer;
+}
+.rest-weekday.active { background: var(--primary-blue); border-color: var(--primary-blue); color: #fff; }
+.rest-leave-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.rest-leave-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted-text); flex: 1 1 130px; }
+.rest-leaves { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rest-leaves li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 12px; background: rgba(107, 142, 173, 0.10); font-size: 14px; color: var(--text-dark); }

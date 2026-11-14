@@ -12,7 +12,7 @@ const { liveStreak } = require('./players');
 // porte le device_id du demandeur (peut être nul : isMe et isFriend sont alors faux).
 function profileSelect(alias, devParam) {
     const d = `${devParam}::text`;
-    return `${alias}.id as pid, ${alias}.level, ${alias}.tags, ${alias}.country, ${alias}.streak, ${alias}.streak_date::text as streak_date,
+    return `${alias}.id as pid, ${alias}.level, ${alias}.tags, ${alias}.country, ${alias}.streak, ${alias}.streak_date::text as streak_date, ${alias}.streak_grace,
             ${alias}.friend_code, ${alias}.friend_requests,
             (${alias}.device_id = ${d}) as is_me,
             exists (
@@ -30,7 +30,7 @@ function profileOf(row, now) {
         level: row.level,
         tags: row.tags || [],
         country: row.country || '',
-        streak: liveStreak(row.streak, row.streak_date, now),
+        streak: liveStreak(row.streak, row.streak_date, now, row.streak_grace),
         friendCode: row.friend_requests && row.friend_code ? row.friend_code : null,
         isFriend: row.is_friend === true,
         isMe: row.is_me === true,

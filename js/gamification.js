@@ -31,7 +31,9 @@ function rankTitle(rank) {
 // au combo intra-partie (comboMultiplier dans js/app.js, remis à 1.0 à chaque
 // erreur DANS une partie), ce multiplicateur porte sur TOUT l'XP gagné et
 // retombe à ×1.0 dès qu'un jour est manqué (streak cassée) — c'est le vrai
-// risque de perte demandé : pas de « gel de série » pour l'amortir.
+// risque de perte demandé. Seuls les jours de repos que le joueur a lui-même
+// déclarés (jours fixes, calendrier juif, congé borné : js/streakCore.js) ne
+// cassent pas la série, et le bonus est alors conservé.
 const STREAK_XP_MULTIPLIER_TIERS = [
     { minDays: 0, multiplier: 1.0 },
     { minDays: 3, multiplier: 1.1 },

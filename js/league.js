@@ -31,7 +31,9 @@ function syncLeagueLevel() {
         isoWeek: getIsoWeekString(),
         level: level,
         streak: streak,
-        streakDate: streak > 0 && last ? last : undefined
+        streakDate: streak > 0 && last ? last : undefined,
+        // Les jours de repos qui suivent le dernier jour joué : la flamme ne s'éteint pas pendant ce temps (js/streakCore.js).
+        streakGrace: streak > 0 && last && typeof streakRestLoad === 'function' ? StreakCore.graceAfter(streakRestLoad(), last, isYomTovDay) : 0
     }).catch(() => {});
 }
 
