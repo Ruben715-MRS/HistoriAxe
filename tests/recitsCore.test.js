@@ -168,3 +168,25 @@ test('la progression des récits est synchronisée, la taille du texte ne l’es
     assert.deepEqual(merged.etat.r, b.etat.r, 'la position la plus récente');
     assert.equal(merged.finis.r, 50, 'un récit fini le reste');
 });
+
+test('chapterPxEstimate : croît avec les mots et les figures, corrige l\'ouverture et la fin, 0 hors récit', () => {
+    const para = (n) => ({ type: 'p', texte: Array(n).fill('mot').join(' ') });
+    const recit = { chapitres: [
+        { titre: 'A', blocs: [para(300)] },
+        { titre: 'B', blocs: [para(300)] },
+        { titre: 'C', blocs: [para(600)] },
+        { titre: 'D', blocs: [para(300), { type: 'figure', src: 'x.svg', legende: 'carte' }] },
+        { titre: 'E', blocs: [para(300)] }
+    ] };
+    const px = (i) => RecitsCore.chapterPxEstimate(recit, i);
+    assert.ok(px(2) > px(1), 'plus de mots, plus haut');
+    assert.ok(px(3) > px(1), 'une figure ajoute de la hauteur');
+    assert.ok(px(0) < px(1), 'le chapitre d\'ouverture est plus court (son en-tête compense la base)');
+    assert.ok(px(4) > px(1), 'le dernier chapitre ajoute le bloc de fin');
+    assert.equal(RecitsCore.chapterPxEstimate(recit, 9), 0);
+    assert.equal(RecitsCore.chapterPxEstimate(null, 0), 0);
+    // un récit entier : de l'ordre de 4 px par mot (téléphone de 390 px)
+    const total = [0, 1, 2, 3, 4].reduce((n, i) => n + px(i), 0);
+    const words = RecitsCore.wordCount(recit);
+    assert.ok(total / words > 3.5 && total / words < 9, String(total / words));
+});

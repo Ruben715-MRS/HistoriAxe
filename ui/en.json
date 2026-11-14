@@ -3310,6 +3310,13 @@
     "next_chapter": "Moving on to the next chapter",
     "seconds": "in {n} s",
     "resume_in": "resuming in {n} s",
+    "mode_speed": "Speed {n}/{max}",
+    "mode_time": "Time {n} min",
+    "to_time": "Tap to choose how many minutes to finish this story in",
+    "to_speed": "Tap to go back to the speed setting",
+    "shorter": "Finish sooner: 5 minutes less",
+    "longer": "Take longer: 5 minutes more",
+    "ends_in": "ends in {n} min",
     "finished": "End of the text"
   },
   "recits": {

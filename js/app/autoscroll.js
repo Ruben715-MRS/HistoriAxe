@@ -18,9 +18,23 @@
 //   Dans un navigateur : Screen Wake Lock (navigator.wakeLock) quand il existe. Sans l'un ni l'autre, l'écran se verrouille à sa minuterie habituelle
 //   et le défilement s'arrête avec lui. Le verrou est rendu à la pause, à la fermeture, à la fin du texte, et quand l'app passe en arrière-plan.
 // - La vitesse choisie est mémorisée sur l'appareil (localStorage, `autoScrollSpeed`).
+// - « Finir en X minutes » (Récits seulement : l'écran fournit `pacing`) : la pastille « Vitesse 3/7 » du bandeau passe, au toucher, à « Durée 30 min » ;
+//   − et + règlent alors la durée par pas de 5 minutes (5 à 120), et la vitesse est recalculée en continu (AutoScrollCore.paceSpeed) pour atteindre la fin du
+//   récit à l'heure : elle tient compte de ce qui reste à parcourir, des chapitres suivants (estimés d'après leur nombre de mots et de figures, à l'échelle du
+//   chapitre déjà affiché), et du coût de chaque passage de chapitre. Une pause ne consomme pas le temps ; la durée choisie est mémorisée (`autoScrollMinutes`).
 // - Rien n'est inséré par innerHTML.
 
 const AUTOSCROLL_SPEED_KEY = 'autoScrollSpeed';
+
+const AUTOSCROLL_MINUTES_KEY = 'autoScrollMinutes';
+
+// La durée « finir en X minutes » gardée sur l'appareil, ou null.
+function autoScrollStoredMinutes() {
+    try {
+        const raw = localStorage.getItem(AUTOSCROLL_MINUTES_KEY);
+        return raw === null ? null : AutoScrollCore.clampMinutes(raw);
+    } catch (e) { return null; }
+}
 
 function autoScrollStoredSpeed() {
     try {
@@ -45,7 +59,9 @@ function autoScrollNativeKeepAwake() {
 //   hasNext()  : y a-t-il un chapitre après celui-ci ?
 //   next()     : passe au chapitre suivant ;
 //   toStart()  : replace le texte au début du nouveau chapitre, facultatif (quand next() ne le fait pas déjà) ;
-//   theme      : classe ajoutée à la barre, facultatif.
+//   theme      : classe ajoutée à la barre, facultatif ;
+//   pacing     : facultatif, active « finir en X minutes » : { minutes() : durée proposée la première fois, remaining() : { px : pixels estimés des
+//                chapitres suivants, transitions : leur nombre } }.
 function autoScrollCreate(host) {
     let state = AutoScrollCore.create(autoScrollStoredSpeed());
     let open = false;
@@ -54,7 +70,12 @@ function autoScrollCreate(host) {
     let lock = null;           // Screen Wake Lock du navigateur
     let nativeAwake = false;   // le plugin natif garde l'écran allumé
     let shown = '';   // ce que la barre affiche, pour ne réécrire que ce qui change
+    let pace = 0;      // la vitesse calculée pour tenir la durée choisie (px/s), recalculée quelques fois par seconde
+    let paceAt = 0;
+    let minuteShown = null;
     const els = {};
+    const pacing = host.pacing || null;
+    const timeMode = () => state.budget != null;
 
     const screen = () => document.getElementById(host.screenId);
 
@@ -89,13 +110,20 @@ function autoScrollCreate(host) {
         row.className = 'autoscroll-row';
         els.play = button('autoscroll-play', t('autoscroll.pause'), '⏸︎');
         els.slower = button('', t('autoscroll.slower'), '−');
-        els.level = document.createElement('span');
-        els.level.className = 'autoscroll-level';
+        if (pacing) {   // une pastille qui change de réglage : vitesse ou durée
+            els.level = document.createElement('button');
+            els.level.type = 'button';
+            els.level.className = 'autoscroll-level autoscroll-mode';
+            els.level.onclick = () => toggleMode();
+        } else {
+            els.level = document.createElement('span');
+            els.level.className = 'autoscroll-level';
+        }
         els.faster = button('', t('autoscroll.faster'), '+');
         els.close = button('autoscroll-close', t('autoscroll.close'), '✕');
         els.play.onclick = () => { setState(AutoScrollCore.toggle(state)); };
-        els.slower.onclick = () => { setState(AutoScrollCore.slower(state)); saveSpeed(); };
-        els.faster.onclick = () => { setState(AutoScrollCore.faster(state)); saveSpeed(); };
+        els.slower.onclick = () => { if (timeMode()) changeMinutes(-1); else { setState(AutoScrollCore.slower(state)); saveSpeed(); } };
+        els.faster.onclick = () => { if (timeMode()) changeMinutes(1); else { setState(AutoScrollCore.faster(state)); saveSpeed(); } };
         els.close.onclick = () => close();
         [els.play, els.slower, els.level, els.faster, els.close].forEach(x => row.appendChild(x));
         bar.appendChild(status);
@@ -117,6 +145,29 @@ function autoScrollCreate(host) {
 
     function saveSpeed() {
         try { localStorage.setItem(AUTOSCROLL_SPEED_KEY, String(state.speed)); } catch (e) {}
+    }
+
+    // « Finir en X minutes » : la pastille passe de la vitesse à la durée (la dernière choisie, ou celle d'une lecture normale du récit), et inversement.
+    function toggleMode() {
+        if (!pacing) return;
+        if (timeMode()) setState(AutoScrollCore.clearBudget(state));
+        else setState(AutoScrollCore.setBudget(state, autoScrollStoredMinutes() || pacing.minutes()));
+        paceAt = 0;
+    }
+
+    // − / + en mode durée : 5 minutes de moins ou de plus ; le temps restant repart de la nouvelle durée.
+    function changeMinutes(dir) {
+        const next = AutoScrollCore.clampMinutes((state.minutes || 30) + dir * AutoScrollCore.MINUTES_STEP);
+        setState(AutoScrollCore.setBudget(state, next));
+        try { localStorage.setItem(AUTOSCROLL_MINUTES_KEY, String(next)); } catch (e) {}
+        paceAt = 0;
+    }
+
+    // La vitesse (px/s) qui mène à la fin à l'heure : ce qui reste de cet écran, plus les chapitres suivants estimés.
+    function computePace(scr) {
+        const rest = pacing.remaining();
+        const remainingPx = Math.max(0, scr.scrollHeight - scr.clientHeight - scr.scrollTop) + rest.px;
+        return AutoScrollCore.paceSpeed({ remainingPx: remainingPx, remainingMs: state.budget, transitions: rest.transitions });
     }
 
     function pauseByUser() {
@@ -147,6 +198,7 @@ function autoScrollCreate(host) {
             place = t('autoscroll.paused') + ' · ' + host.label();
         } else {
             place = host.label();
+            if (timeMode() && state.mode === 'running') count = ' · ' + t('autoscroll.ends_in', { n: AutoScrollCore.budgetMinutes(state) });
         }
         if (els.place.textContent !== place) els.place.textContent = place;
         if (els.count.textContent !== count) els.count.textContent = count;
@@ -154,9 +206,28 @@ function autoScrollCreate(host) {
         const playLabel = playing ? t('autoscroll.pause') : t('autoscroll.play');
         els.play.setAttribute('aria-label', playLabel);
         els.play.title = playLabel;
-        els.level.textContent = (state.speed + 1) + '/' + AutoScrollCore.SPEEDS.length;
-        els.slower.disabled = state.speed === 0;
-        els.faster.disabled = state.speed === AutoScrollCore.SPEEDS.length - 1;
+        if (timeMode()) {
+            els.level.textContent = t('autoscroll.mode_time', { n: state.minutes });
+            els.slower.disabled = state.minutes <= AutoScrollCore.MIN_MINUTES;
+            els.faster.disabled = state.minutes >= AutoScrollCore.MAX_MINUTES;
+            els.slower.setAttribute('aria-label', t('autoscroll.shorter'));
+            els.slower.title = t('autoscroll.shorter');
+            els.faster.setAttribute('aria-label', t('autoscroll.longer'));
+            els.faster.title = t('autoscroll.longer');
+        } else {
+            els.level.textContent = pacing ? t('autoscroll.mode_speed', { n: state.speed + 1, max: AutoScrollCore.SPEEDS.length }) : (state.speed + 1) + '/' + AutoScrollCore.SPEEDS.length;
+            els.slower.disabled = state.speed === 0;
+            els.faster.disabled = state.speed === AutoScrollCore.SPEEDS.length - 1;
+            els.slower.setAttribute('aria-label', t('autoscroll.slower'));
+            els.slower.title = t('autoscroll.slower');
+            els.faster.setAttribute('aria-label', t('autoscroll.faster'));
+            els.faster.title = t('autoscroll.faster');
+        }
+        if (pacing) {
+            const hint = timeMode() ? t('autoscroll.to_speed') : t('autoscroll.to_time');
+            els.level.setAttribute('aria-label', (timeMode() ? t('autoscroll.mode_time', { n: state.minutes }) : t('autoscroll.mode_speed', { n: state.speed + 1, max: AutoScrollCore.SPEEDS.length })) + '. ' + hint);
+            els.level.title = hint;
+        }
         if (host.launcher) {
             const l = document.getElementById(host.launcher);
             if (l) l.setAttribute('aria-pressed', open ? 'true' : 'false');
@@ -170,17 +241,24 @@ function autoScrollCreate(host) {
         if (!scr || scr.classList.contains('hidden') || !scr.isConnected) { close(); return; }
         const dt = last ? ts - last : 0;
         last = ts;
-        const r = AutoScrollCore.frame(state, dt, { top: scr.scrollTop, height: scr.scrollHeight, client: scr.clientHeight }, !!host.hasNext());
+        let pxPerSec = 0;
+        if (pacing && timeMode() && state.mode === 'running') {   // une durée est choisie : la vitesse se recalcule quatre fois par seconde
+            if (!paceAt || ts - paceAt > 250) { pace = computePace(scr); paceAt = ts; }
+            pxPerSec = pace;
+        }
+        const r = AutoScrollCore.frame(state, dt, { top: scr.scrollTop, height: scr.scrollHeight, client: scr.clientHeight }, !!host.hasNext(), pxPerSec);
         const before = state.mode;
         const second = AutoScrollCore.countdownSeconds(state);
+        const minuteBefore = AutoScrollCore.budgetMinutes(state);
         state = r.state;
         if (r.scroll) scr.scrollTop += r.scroll;
         if (r.action === 'next') {
             host.next();
             if (host.toStart) host.toStart();
+            paceAt = 0;   // le chapitre a changé : on remesure
         }
         if (r.action === 'finished') shown = 'finished';
-        if (before !== state.mode || second !== AutoScrollCore.countdownSeconds(state) || r.action) render();
+        if (before !== state.mode || second !== AutoScrollCore.countdownSeconds(state) || minuteBefore !== AutoScrollCore.budgetMinutes(state) || r.action) render();
         if (AutoScrollCore.isActive(state)) raf = requestAnimationFrame(frame);
         else setState(state);   // fin du texte : on arrête la boucle et le verrou d'écran
     }
@@ -236,7 +314,7 @@ function autoScrollCreate(host) {
     function close() {
         open = false;
         shown = '';
-        state = AutoScrollCore.stop(state);
+        state = AutoScrollCore.clearBudget(AutoScrollCore.stop(state));   // la prochaine ouverture repart du réglage par vitesse
         stopLoop();
         releaseLock();
         if (els.bar) els.bar.hidden = true;
@@ -284,7 +362,30 @@ const autoScrollHosts = {
         theme: 'autoscroll-recit',
         label: () => (recitCurrent && recitCurrent.chapitres[recitChapter] ? recitCurrent.chapitres[recitChapter].titre : ''),
         hasNext: () => !!recitCurrent && recitChapter < recitCurrent.chapitres.length - 1,
-        next: () => recitGoChapter(recitChapter + 1)   // le récit se remet lui-même en haut de l'écran
+        next: () => recitGoChapter(recitChapter + 1),   // le récit se remet lui-même en haut de l'écran
+        // « Finir en X minutes » : la durée proposée est celle d'une lecture normale du récit ; ce qui reste à parcourir après ce chapitre est estimé
+        // (RecitsCore.chapterPxEstimate), puis corrigé pour moitié par l'écart entre l'estimation et la hauteur réellement mesurée des chapitres déjà
+        // affichés (largeur de l'écran, taille du texte). Le dernier chapitre n'a plus rien à estimer : la vitesse y est exacte.
+        pacing: (() => {
+            const seen = {};   // récit -> { chapitre : hauteur mesurée / hauteur estimée }
+            return {
+                minutes: () => AutoScrollCore.clampMinutes(recitCurrent ? RecitsCore.readingMinutes(recitCurrent) : 30),
+                remaining: () => {
+                    if (!recitCurrent) return { px: 0, transitions: 0 };
+                    const chapters = recitCurrent.chapitres;
+                    const screen = document.getElementById('screen-recit');
+                    const pad = parseFloat(getComputedStyle(screen).paddingBottom) || 0;   // la marge du bandeau n'est pas du texte
+                    const measured = Math.max(1, screen.scrollHeight - pad - screen.clientHeight);
+                    const ratios = seen[recitCurrent.id] || (seen[recitCurrent.id] = {});
+                    ratios[recitChapter] = measured / Math.max(1, RecitsCore.chapterPxEstimate(recitCurrent, recitChapter));
+                    const values = Object.keys(ratios).map(k => ratios[k]);
+                    const scale = 0.5 + 0.5 * (values.reduce((a, b) => a + b, 0) / values.length);
+                    let later = 0;
+                    for (let i = recitChapter + 1; i < chapters.length; i++) later += RecitsCore.chapterPxEstimate(recitCurrent, i);
+                    return { px: later * scale, transitions: chapters.length - 1 - recitChapter };
+                }
+            };
+        })()
     }
 };
 const autoScrollInstances = {};

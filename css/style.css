@@ -18274,10 +18274,11 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .list-screen.has-autoscroll { padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)); }
 .autoscroll-status { margin: 0 0 6px; min-height: 18px; font-size: 13px; font-weight: 700; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .autoscroll-count { font-variant-numeric: tabular-nums; }
-.autoscroll-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.autoscroll-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .autoscroll-btn { flex: none; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; }
 .autoscroll-btn:disabled { opacity: 0.35; cursor: default; }
 .autoscroll-play { width: 52px; height: 52px; }
+.autoscroll-mode { min-width: 112px; height: 44px; padding: 0 10px; font: 700 14px system-ui, sans-serif; border: 1px solid currentColor; border-radius: 22px; background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
 .autoscroll-level { min-width: 44px; text-align: center; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .tanakh-auto-btn { margin: 6px 0; }
 .tanakh-auto-btn[aria-pressed="true"] { background: var(--tk-accent, #eaf1ff); border-color: var(--tk-toggle-active, currentColor); }

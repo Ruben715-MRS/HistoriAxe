@@ -137,3 +137,74 @@ test('les états ne sont jamais modifiés en place', () => {
     const frozen = Object.freeze(Object.assign({}, s));
     assert.doesNotThrow(() => { A.start(frozen); A.pause(A.start(frozen)); A.faster(frozen); A.frame(A.start(frozen), 16, mid, true); });
 });
+
+test('« finir en X minutes » : la vitesse mène à la fin à l\'heure, compte à rebours et attentes déduits', () => {
+    // 6 000 px en 10 minutes : 10 px/s
+    assert.equal(A.paceSpeed({ remainingPx: 6000, remainingMs: 600000, transitions: 0 }), 10);
+    // trois passages de chapitre à venir : 3 × 9 s de moins pour défiler
+    const withTransitions = A.paceSpeed({ remainingPx: 6000, remainingMs: 600000, transitions: 3 });
+    assert.ok(Math.abs(withTransitions - 6000 / (600 - 27)) < 1e-9);
+    // bornes
+    assert.equal(A.paceSpeed({ remainingPx: 10, remainingMs: 600000, transitions: 0 }), A.MIN_PACE);
+    assert.equal(A.paceSpeed({ remainingPx: 1e7, remainingMs: 60000, transitions: 0 }), A.MAX_PACE);
+    // plus de temps utile : vitesse maximale, jamais une division par zéro
+    assert.equal(A.paceSpeed({ remainingPx: 500, remainingMs: 5000, transitions: 2 }), A.MAX_PACE);
+    assert.equal(A.paceSpeed({ remainingPx: 500, remainingMs: 0, transitions: 0 }), A.MAX_PACE);
+});
+
+test('la durée choisie est un multiple de 5 minutes entre 5 et 120', () => {
+    assert.equal(A.clampMinutes(29), 30);
+    assert.equal(A.clampMinutes(2), 5);
+    assert.equal(A.clampMinutes(500), 120);
+    assert.equal(A.clampMinutes('abc'), 30);
+    const s = A.setBudget(A.create(), 25);
+    assert.equal(s.minutes, 25);
+    assert.equal(s.budget, 25 * 60000);
+    assert.equal(A.budgetMinutes(s), 25);
+    assert.equal(A.clearBudget(s).budget, null);
+    assert.equal(A.clearBudget(s).minutes, 25);   // la durée choisie est gardée
+    assert.equal(A.budgetMinutes(A.create()), null);
+});
+
+test('le temps restant ne baisse que pendant que ça défile : une pause ne le consomme pas', () => {
+    const start = A.start(A.setBudget(A.create(), 10));
+    let r = run(start, 10, 60, mid, true);
+    assert.ok(Math.abs(r.state.budget - (600000 - 10000)) <= 20, String(r.state.budget));
+    const paused = A.pause(r.state);
+    const idle = run(paused, 30, 60, mid, true);
+    assert.equal(idle.state.budget, r.state.budget);
+    // le compte à rebours et l'attente du début de chapitre comptent (ils sont déduits dans paceSpeed)
+    const counting = A.frame(A.start(A.setBudget(A.create(), 10)), 16, bottom, true).state;
+    const after = run(counting, 2, 60, bottom, true);
+    assert.ok(after.state.budget < counting.budget - 1900);
+});
+
+test('avec une vitesse calculée, elle remplace le rang choisi ; sans durée, le rang reste', () => {
+    const s = A.start(A.create(0));   // rang 0 : 8 px/s
+    const slow = run(s, 5, 60, mid, true);
+    const fast = (() => { let st = s, px = 0; for (let i = 0; i < 300; i++) { const r = A.frame(st, 1000 / 60, mid, true, 80); st = r.state; px += r.scroll; } return px; })();
+    assert.ok(Math.abs(slow.px - 40) <= 1);
+    assert.ok(Math.abs(fast - 400) <= 2);
+});
+
+test('la durée choisie mène vraiment à la fin dans le temps annoncé (simulation avec trois chapitres)', () => {
+    // 3 chapitres de 3 000 px (écran de 800 px) ; 6 minutes demandées ; la vitesse est recalculée à chaque image
+    const chapterPx = 3000, client = 800;
+    let state = A.start(A.setBudget(A.create(), 5));   // 5 minutes
+    let chapter = 0, top = 0, elapsed = 0, finished = false;
+    const dt = 1000 / 30;
+    for (let i = 0; i < 30 * 60 * 20 && !finished; i++) {
+        const left = 2 - chapter;
+        const remainingPx = (chapterPx - top) + left * chapterPx;
+        const pace = A.paceSpeed({ remainingPx, remainingMs: state.budget, transitions: left });
+        const r = A.frame(state, dt, { top, height: chapterPx + client, client }, chapter < 2, pace);
+        state = r.state;
+        top += r.scroll;
+        if (r.action === 'next') { chapter++; top = 0; }
+        if (r.action === 'finished') finished = true;
+        elapsed += dt;
+    }
+    assert.ok(finished);
+    // 5 minutes à quelques secondes près
+    assert.ok(Math.abs(elapsed - 300000) < 6000, 'durée réelle : ' + Math.round(elapsed / 1000) + ' s');
+});

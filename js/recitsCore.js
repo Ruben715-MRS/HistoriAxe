@@ -88,6 +88,20 @@
         return (recit.chapitres || []).reduce(function (n, ch) { return n + chapterWords(ch); }, 0);
     }
 
+    // La hauteur estimée d'un chapitre affiché (en pixels, sur un téléphone de 390 px de large, texte à la taille normale) : sert au défilement automatique
+    // « finir en X minutes » à prévoir ce qu'il reste à parcourir dans les chapitres pas encore affichés. Les coefficients viennent d'un ajustement aux
+    // hauteurs réellement mesurées de 71 chapitres (10 récits) : une base par chapitre, 3,9 px par mot, 263 px par figure, et deux corrections : le chapitre
+    // d'ouverture n'a pas de base (son en-tête la compense) et le dernier ajoute le bloc de fin (la suite du récit, le quiz). Erreur moyenne : 4 à 6 %
+    // sur ce qu'il reste à parcourir ; test e2e/prompteur.spec.js, qui la remesure. À refaire si la mise en page des récits change.
+    var PX_BASE = 325, PX_PER_WORD = 3.9, PX_PER_FIGURE = 263, PX_OPENING = -334, PX_ENDING = 584;
+    function chapterPxEstimate(recit, index) {
+        var chapters = (recit && recit.chapitres) || [];
+        var ch = chapters[index];
+        if (!ch) return 0;
+        var figures = (ch.blocs || []).filter(function (b) { return b.type === 'figure'; }).length;
+        return PX_BASE + (index === 0 ? PX_OPENING : 0) + (index === chapters.length - 1 ? PX_ENDING : 0) + PX_PER_WORD * chapterWords(ch) + PX_PER_FIGURE * figures;
+    }
+
     // La durée annoncée : un intervalle de dix minutes autour du temps de lecture, arrondi à 5 minutes (« 25-35 min »).
     function readingMinutes(recit) {
         return Math.max(1, Math.round(wordCount(recit) / WORDS_PER_MINUTE));
@@ -198,7 +212,7 @@
     return {
         WORDS_PER_MINUTE: WORDS_PER_MINUTE, NIVEAUX: NIVEAUX,
         parseInline: parseInline, plainText: plainText, countWords: countWords,
-        wordCount: wordCount, chapterWords: chapterWords, readingMinutes: readingMinutes, readingRange: readingRange,
+        wordCount: wordCount, chapterWords: chapterWords, chapterPxEstimate: chapterPxEstimate, readingMinutes: readingMinutes, readingRange: readingRange,
         links: links, validate: validate, progress: progress, featured: featured, byNewest: byNewest
     };
 }));

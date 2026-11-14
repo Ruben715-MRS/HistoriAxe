@@ -6828,6 +6828,13 @@
     "next_chapter": "Passage au chapitre suivant",
     "seconds": "dans {n} s",
     "resume_in": "reprise dans {n} s",
+    "mode_speed": "Vitesse {n}/{max}",
+    "mode_time": "Durée {n} min",
+    "to_time": "Toucher pour choisir en combien de minutes finir ce récit",
+    "to_speed": "Toucher pour revenir au réglage de la vitesse",
+    "shorter": "Finir plus tôt : 5 minutes de moins",
+    "longer": "Prendre plus de temps : 5 minutes de plus",
+    "ends_in": "fin dans {n} min",
     "finished": "Fin du texte"
   },
   "recits": {
