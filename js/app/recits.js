@@ -234,6 +234,7 @@ function renderRecitsHomeCard(container) {
 let recitReaderReturn = 'screen-recits';
 
 function openRecit(id, from) {
+    autoScrollClose('recit');
     recitReaderReturn = from || 'screen-recits';
     recitsLoadCatalog().then(list => {
         const entry = list.find(r => r.id === id);
@@ -252,6 +253,7 @@ function openRecit(id, from) {
 }
 
 function recitBack() {
+    autoScrollClose('recit');
     const screen = document.getElementById('screen-recit');
     if (screen) recitSavePosition(recitScrollRatio(screen));
     const to = recitReaderReturn;

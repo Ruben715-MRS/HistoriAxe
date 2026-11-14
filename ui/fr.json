@@ -6795,6 +6795,20 @@
     "mode_subtitle": "Question problématisée, analyse de documents, croquis : méthode et grilles d’évaluation.",
     "title": "Méthodologie"
   },
+  "autoscroll": {
+    "title": "Défilement automatique",
+    "start": "▶ Défilement automatique",
+    "help": "Le texte défile tout seul ; vous réglez la vitesse",
+    "play": "Reprendre le défilement",
+    "pause": "Mettre en pause",
+    "slower": "Défiler plus lentement",
+    "faster": "Défiler plus vite",
+    "close": "Fermer le défilement automatique",
+    "paused": "Pause",
+    "next_chapter": "Passage au chapitre suivant",
+    "seconds": "dans {n} s",
+    "finished": "Fin du texte"
+  },
   "recits": {
     "title": "Récits",
     "subtitle": "De longs récits d’histoire, à lire comme un livre, puis à tester.",

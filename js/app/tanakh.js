@@ -82,6 +82,7 @@ function tanakhOpenAt(book, chapter, show) {
 }
 
 function toolTanakhInit() {
+    autoScrollClose('tanakh');
     if (tanakhPending && tanakhIndex) {
         const p = tanakhPending;
         tanakhPending = null;

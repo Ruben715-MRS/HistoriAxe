@@ -18205,3 +18205,17 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .sd-font-option[aria-checked="true"] .sd-font-name::before { content: "✓ "; }
 .sd-font-sample { font-size: 22px; line-height: 1.6; }
 .sd-font-name { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted-text); white-space: nowrap; }
+
+/* Défilement automatique (js/app/autoscroll.js) : une barre collée au bas de l'écran qui défile. */
+.autoscroll-bar { position: sticky; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); z-index: 30; align-self: center; box-sizing: border-box; width: min(100%, 420px); margin-top: 12px; padding: 8px 10px 10px; border: 1px solid var(--border-soft, #c9ced8); border-radius: 18px; background: var(--surface, #fff); color: var(--text-dark, #1c2333); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22); font-family: system-ui, sans-serif; }
+.autoscroll-bar[hidden] { display: none; }
+.autoscroll-recit { border-color: var(--recit-rule); background: var(--recit-paper); color: var(--recit-ink); }
+.autoscroll-status { margin: 0 0 6px; min-height: 18px; font-size: 13px; font-weight: 700; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.autoscroll-count { font-variant-numeric: tabular-nums; }
+.autoscroll-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.autoscroll-btn { flex: none; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; }
+.autoscroll-btn:disabled { opacity: 0.35; cursor: default; }
+.autoscroll-play { width: 52px; height: 52px; }
+.autoscroll-level { min-width: 44px; text-align: center; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tanakh-auto-btn { margin: 6px 0; }
+.tanakh-auto-btn[aria-pressed="true"] { background: var(--tk-accent, #eaf1ff); border-color: var(--tk-toggle-active, currentColor); }

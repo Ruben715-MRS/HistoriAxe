@@ -3281,6 +3281,20 @@
     "mode_subtitle": "Essay, document analysis, sketch map: method and grading rubrics.",
     "title": "Methodology"
   },
+  "autoscroll": {
+    "title": "Auto-scroll",
+    "start": "▶ Auto-scroll",
+    "help": "The text scrolls by itself; you set the speed",
+    "play": "Resume scrolling",
+    "pause": "Pause",
+    "slower": "Scroll slower",
+    "faster": "Scroll faster",
+    "close": "Close auto-scroll",
+    "paused": "Paused",
+    "next_chapter": "Moving on to the next chapter",
+    "seconds": "in {n} s",
+    "finished": "End of the text"
+  },
   "recits": {
     "title": "Stories",
     "subtitle": "Long history stories, to read like a book, then to test yourself on.",
