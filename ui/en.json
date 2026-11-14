@@ -455,6 +455,27 @@
     "recap_btn": "📊 View my weekly/monthly recap",
     "hero_level_line": "Level {level} • {xp} XP"
   },
+  "streak_rest": {
+    "title": "Rest days for your streak 🔥",
+    "hint": "A rest day doesn't break your flame and keeps your XP bonus. It doesn't make it grow either. Changes apply to upcoming days, not the past.",
+    "weekdays_label": "One or two fixed days a week",
+    "weekdays_max": "Two fixed days at most.",
+    "calendar_label": "Jewish calendar: Shabbat and Yom Tov days",
+    "calendar_none": "None",
+    "calendar_diaspora": "Diaspora",
+    "calendar_israel": "Israel",
+    "calendar_hint": "Optional preset: Saturdays and festival days (two days in the diaspora, one in Israel) are rest days, with nothing to do on the day itself.",
+    "leave_label": "Exceptional leave",
+    "leave_from": "From",
+    "leave_to": "to",
+    "leave_add": "Add",
+    "leave_hint": "To be declared in advance. Three days of leave at most in any 30-day period.",
+    "leave_remove": "Remove",
+    "leave_saved": "Leave saved.",
+    "leave_err_invalid": "Pick a start date (and an end date if needed).",
+    "leave_err_past": "Leave is declared in advance: it can't start before today.",
+    "leave_err_limit": "Three days of leave at most in any 30-day period."
+  },
   "settings": {
     "play_mode_label": "“Play” button mode",
     "play_mode_hint": "The “Play” button on the modes screen launches this mode. If it isn't available on a theme (Chrono or Expert still locked, for instance), Classic mode starts instead.",

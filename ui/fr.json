@@ -491,6 +491,27 @@
     "recap_btn": "📊 Voir mon récap hebdo/mensuel",
     "hero_level_line": "Niveau {level} • {xp} XP"
   },
+  "streak_rest": {
+    "title": "Jours de repos de ta série 🔥",
+    "hint": "Un jour de repos ne casse pas ta flamme et garde ton bonus d'XP. Il ne la fait pas grandir non plus. Les changements valent pour les jours à venir, pas pour le passé.",
+    "weekdays_label": "Un ou deux jours fixes par semaine",
+    "weekdays_max": "Deux jours fixes au plus.",
+    "calendar_label": "Calendrier juif : Chabbat et jours de Yom Tov",
+    "calendar_none": "Aucun",
+    "calendar_diaspora": "Diaspora",
+    "calendar_israel": "Israël",
+    "calendar_hint": "Préréglage facultatif : les samedis et les jours de fête (deux jours en diaspora, un en Israël) sont des jours de repos, sans rien à faire le jour même.",
+    "leave_label": "Congé exceptionnel",
+    "leave_from": "Du",
+    "leave_to": "au",
+    "leave_add": "Ajouter",
+    "leave_hint": "À déclarer à l'avance. Trois jours de congé au plus sur toute période de 30 jours.",
+    "leave_remove": "Retirer",
+    "leave_saved": "Congé enregistré.",
+    "leave_err_invalid": "Choisis une date de début (et, si besoin, de fin).",
+    "leave_err_past": "Un congé se déclare à l'avance : il ne peut pas commencer avant aujourd'hui.",
+    "leave_err_limit": "Trois jours de congé au plus sur toute période de 30 jours."
+  },
   "settings": {
     "play_mode_label": "Mode du bouton « Jouer »",
     "play_mode_hint": "Le bouton « Jouer » de l'écran des modes lance ce mode. Si le mode choisi n'est pas disponible sur un thème (Chrono ou Expert verrouillés, par exemple), c'est le mode Classique qui se lance.",

@@ -1,7 +1,7 @@
 // GET  /api/league?isoWeek=&deviceId=&limit=&scope=group|country|world  → classement de la semaine
 // GET /api/league → chaque entrée a aussi { tags, friendCode, isFriend } (friendCode : null sauf joueur acceptant les demandes ; isFriend : ami du demandeur)
 // GET /api/league?profile=<pid>&deviceId= → { records, team, streak } : records d'un joueur (voir api/_lib/ranks.js) et son équipe visible { code, name, badge, leader }, pour sa fiche publique
-// POST /api/league { deviceId, pseudo?, isoWeek, country?, level?, streak?, streakDate? }  → enregistre le joueur, son pays ('' = retiré), son niveau et sa série affichés ; l'XP déclaré est ignoré
+// POST /api/league { deviceId, pseudo?, isoWeek, country?, level?, streak?, streakDate?, streakGrace? }  → enregistre le joueur, son pays ('' = retiré), son niveau et sa série affichés ; l'XP déclaré est ignoré
 //
 // Trois périmètres, un même classement (l'XP vérifié de la semaine) :
 //   - group   (défaut) : la ligue hebdomadaire, un groupe d'une trentaine de joueurs ;
@@ -158,7 +158,7 @@ module.exports = async (req, res) => {
             }
             // Série de jours d'affilée (fiche du joueur) : déclarée, encadrée par le serveur.
             if (body && body.streak !== undefined) {
-                await setPlayerStreak(deviceId, { streak: body.streak, date: body.streakDate });
+                await setPlayerStreak(deviceId, { streak: body.streak, date: body.streakDate, grace: body.streakGrace });
             }
             // Niveau affiché à côté du nom (même champ que pour les amis). Absent = inchangé.
             if (body && body.level !== undefined) {
@@ -180,8 +180,8 @@ module.exports = async (req, res) => {
                 try { team = await publicTeamOf(q.profile); } catch (err) { console.error('[api/league] team', err); }
                 let streak = 0;
                 try {
-                    const declared = (await query('select streak, streak_date::text as streak_date from players where id = $1', [q.profile])).rows[0];
-                    streak = Math.max(declared ? liveStreak(declared.streak, declared.streak_date) : 0, await challengeStreak(q.profile));
+                    const declared = (await query('select streak, streak_date::text as streak_date, streak_grace from players where id = $1', [q.profile])).rows[0];
+                    streak = Math.max(declared ? liveStreak(declared.streak, declared.streak_date, Date.now(), declared.streak_grace) : 0, await challengeStreak(q.profile));
                 } catch (err) { console.error('[api/league] streak', err); }
                 return res.status(200).json({ records: await publicRecords(q.profile), team, streak });
             }
@@ -246,7 +246,7 @@ module.exports = async (req, res) => {
             const meEntry = mineResult.rows[0]
                 ? {
                     rank: mineResult.rows[0].rank, pseudo: me.pseudo, xp: mineResult.rows[0].xp,
-                    ...profileOf({ pid: me.id, level: me.level, tags: me.tags, country: me.country, streak: me.streak, streak_date: me.streak_date, is_me: true }),
+                    ...profileOf({ pid: me.id, level: me.level, tags: me.tags, country: me.country, streak: me.streak, streak_date: me.streak_date, streak_grace: me.streak_grace, is_me: true }),
                 }
                 : null;
 

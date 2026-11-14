@@ -26,6 +26,7 @@ alter table players add column if not exists country text not null default '';
 -- Série de jours d'affilée affichée sur la fiche (déclarée par l'appareil) : sa valeur et le dernier jour joué.
 alter table players add column if not exists streak integer not null default 0;
 alter table players add column if not exists streak_date date;
+alter table players add column if not exists streak_grace smallint not null default 0;
 
 create table if not exists daily_scores (
     id             bigserial primary key,
