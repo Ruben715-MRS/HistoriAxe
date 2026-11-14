@@ -134,6 +134,7 @@ var HistoriAxeLocation = (function () {
 
     return {
         isSupported: isSupported,
+        status: status,
         locate: locate,
         askOnce: askOnce,
         locateControl: locateControl
