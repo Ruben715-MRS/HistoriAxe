@@ -122,6 +122,7 @@ function startExpedition(plan) {
         jokers: { skip: 0, life: 0 },
         earned: null,
         running: false,
+        missed: [],
         finished: null
     };
     showScreen('screen-expedition', 'forward');
@@ -157,6 +158,10 @@ function expeditionGo() {
 function expeditionOnStageEnd(isWin) {
     if (!expedition || !expedition.running) return false;
     expedition.running = false;
+    // Les repères ratés de l'épreuve, pour la leçon de fin de niveau (l'historique de session repart à zéro à l'épreuve suivante).
+    (sessionHistory || []).forEach(item => {
+        if (item && !item.isCorrect && item.event && !expedition.missed.includes(item.event.id)) expedition.missed.push(item.event.id);
+    });
     const stage = currentExpeditionStage();
     const points = Math.max(0, Math.round(score));
     expedition.total += points;
@@ -351,18 +356,19 @@ function renderExpedition() {
         if (f.rewards && typeof rewardsRenderFinal === 'function') rewardsRenderFinal(extra, f.rewards);
         document.getElementById('expedition-next-level').classList.toggle('hidden', !(plan && expedition.finished.won && expedition.finished.nextId));
         document.getElementById('expedition-share').classList.toggle('hidden', !!plan && !expedition.finished.won);
+        // La leçon de fin de niveau : proposée (jamais imposée), seulement quand le niveau est gagné.
+        document.getElementById('expedition-recap').classList.toggle('hidden', !(plan && expedition.finished.won));
         document.getElementById('expedition-replay').innerText = t(plan ? 'path.replay' : 'expedition.replay');
         document.getElementById('expedition-leave').innerText = t(plan ? 'path.back_to_map' : 'expedition.leave');
         // Le geste principal : « Niveau suivant » quand il existe, sinon « Rejouer » passe au premier plan.
         const hasNext = !!(plan && expedition.finished.won && expedition.finished.nextId);
         const replayBtn = document.getElementById('expedition-replay');
-        const actions = document.getElementById('expedition-final-actions');
         const links = document.getElementById('expedition-final-links');
         replayBtn.classList.toggle('expedition-primary', !hasNext);
         replayBtn.classList.toggle('final-link', hasNext);
         replayBtn.classList.toggle('btn', !hasNext);
         if (hasNext) links.insertBefore(replayBtn, document.getElementById('expedition-leave'));
-        else actions.insertBefore(replayBtn, links);
+        else document.getElementById('expedition-primary-row').insertBefore(replayBtn, document.getElementById('expedition-primary-row').firstChild);
         (hasNext ? document.getElementById('expedition-next-level') : replayBtn).focus();
         if (f.rewards && typeof rewardsPlayFinal === 'function') rewardsPlayFinal(f.rewards);
         return;
@@ -430,6 +436,12 @@ async function expeditionShare() {
 }
 
 // « Nouvelle expédition » ou, pour un niveau, « Rejouer le niveau » : même plan, même vivier.
+// Ouvre la leçon de fin de niveau (js/app/levelRecap.js) et revient ici ensuite.
+function expeditionOpenRecap() {
+    if (!expedition || !expedition.plan || typeof openLevelRecap !== 'function') return;
+    openLevelRecap(expedition.plan.levelId, 'screen-expedition', expedition.missed);
+}
+
 function expeditionReplay() {
     const plan = expedition && expedition.plan;
     if (plan && typeof pathStartLevel === 'function') { expedition = null; pathStartLevel(plan.levelId); return; }

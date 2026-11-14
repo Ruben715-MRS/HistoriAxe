@@ -357,7 +357,12 @@ test('défi du jour : le même tirage pour la même graine, un autre pour un aut
     assert.notDeepEqual(a.map(q => q.target), c.map(q => q.target));
     const pool = new Set(S.quizPool(facts, S.DAILY_PREFS).map(x => x.id));
     a.forEach(q => assert.ok(pool.has(q.target), 'monde, niveau moyen'));
-    assert.equal(S.questionTimer('daily', { timer: 30 }, false), 0);
+    assert.equal(S.questionTimer('daily', { timer: 0 }, false), S.DAILY_TIMER, 'le défi du jour est chronométré, quels que soient les réglages');
+    assert.equal(S.questionTimer('daily', {}, true), 0, 'pas de chrono en révision');
+    assert.equal(S.questionTimer('weekly', { timer: 7 }, false), 0);
+    assert.equal(S.pointsFor(true, 0, 1, S.DAILY_TIMER), 100 + S.DAILY_SPEED_MAX, 'réponse instantanée : bonus maximal');
+    assert.equal(S.pointsFor(true, 0, 0.5, S.DAILY_TIMER), 100 + S.DAILY_SPEED_MAX / 2, 'moitié du temps : moitié du bonus');
+    assert.equal(S.pointsFor(true, 0, 0, S.DAILY_TIMER), 100, 'à la dernière seconde : pas de bonus');
 });
 
 test('défi du jour : seule la première partie compte ; la série compte les jours de suite', () => {

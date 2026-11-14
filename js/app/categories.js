@@ -7,16 +7,17 @@ function quickLabel(key, fallback) {
     return typeof t === 'function' ? t(key) : fallback;
 }
 
-function quickAction(id, emoji, label, attrs = '', disabled = false) {
+function quickAction(id, emoji, label, attrs = '', disabled = false, badge = false) {
     return `<div class="quick-action${disabled ? ' is-disabled' : ''}" id="${id}" role="button" tabindex="0"${disabled ? ' aria-disabled="true"' : ''} ${attrs}>
-                        <div class="quick-action-circle"><span class="quick-action-emoji" aria-hidden="true">${emoji}</span></div>
+                        <div class="quick-action-circle"><span class="quick-action-emoji" aria-hidden="true">${emoji}</span>${badge ? '<span class="quick-action-badge" aria-hidden="true"></span>' : ''}</div>
                         <span class="quick-action-label">${label}</span>
                     </div>`;
 }
 
 // Les outils de « Bible et tradition » en boutons ronds de l'accueil (profil « Religieux », voir js/viewProfileCore.js) :
-// clé = identifiant d'outil de js/app/tools.js ; [emoji, libellé court de repli]. Le libellé court tient sous un rond de
-// 64 px ; le titre complet de l'outil est dans l'infobulle.
+// clé = identifiant d'outil de js/app/tools.js ; [emoji, libellé court de repli, clé du titre complet (tools.*) si elle ne
+// suit pas le modèle « <outil>_title »]. Le libellé court tient sous un rond de 64 px ; le titre complet est dans l'infobulle.
+// Un outil = un émoji, le même ici et sur sa carte de l'Atelier (index.html).
 // Les volets dépliés sous la grille (Défis, Hasard, Dictionnaires, Généalogie, Sainteté) : un seul ouvert à la fois. `keepPicker` : le volet qu'on ouvre.
 const HOME_PICKERS = [['#discover-picker', '#btn-discover'], ['#challenge-picker', '#btn-daily'], ['#dictionaries-picker', '#btn-dictionaries'], ['#genealogy-picker', '#btn-genealogy'], ['#holiness-picker', '#btn-holiness'], ['#texts-picker', '#btn-textes']];
 function closePickersExcept(root, keepPicker) {
@@ -30,13 +31,94 @@ function closePickersExcept(root, keepPicker) {
 }
 
 const HOME_TOOL_BUTTONS = {
+    commandments: ['🕎', 'Textes'],
+    library: ['📚', 'Bibliothèque'],
+    gematria: ['🔢', 'Guématria'],
+    hebrewCalendar: ['🗓️', 'Calendrier', 'hcal_title'],
+    biblical: ['🗺️', 'Cartes'],
     genealogy: ['🌳', 'Généalogie'],
-    biblical: ['📜', 'Cartes'],
-    measures: ['⚖️', 'Mesures'],
+    mishkan: ['⛺', 'Temple', 'mkn_title'],
     korbanot: ['🐑', 'Sainteté'],
-    commandments: ['✡️', 'Textes'],
-    gematria: ['🔢', 'Guématria']
+    foodlaws: ['🥩', 'Cacherout', 'food_title'],
+    measures: ['⚖️', 'Mesures']
 };
+
+// Le bandeau « Aujourd'hui » du profil « Religieux » : Siddour et Zmanim, d'usage quotidien, toujours visibles au-dessus des
+// boutons ronds. Avec un lieu enregistré dans Zmanim, chaque carte dit ce qui vient : la prière de l'heure (comme l'accueil
+// du siddour, sdCurrentPrayer) et le prochain horaire du jour (comme l'écran Zmanim, zmTimeline). Sans lieu : une invitation.
+function homeTodayLines() {
+    const lines = { siddur: quickLabel('categories.today_siddur_hint', 'Prier maintenant'), zmanim: quickLabel('categories.today_zmanim_hint', 'Choisir mon lieu') };
+    try {
+        if (typeof zmLoad !== 'function' || typeof sdReadPlace !== 'function') return lines;
+        zmLoad();
+        if (!zmPlace) return lines;
+        sdPlace = sdReadPlace();
+        const prayer = sdCurrentPrayer();
+        if (prayer) lines.siddur = t('categories.today_siddur_now', { prayer: t('tools.sd_p_' + prayer) });
+        const d = zmToday();
+        const z = ZmanimCore.zmanim(zmPlace, d.year, d.month, d.day, zmOpts);
+        const now = Date.now();
+        const next = zmTimeline(z).filter((e) => e.ms > now)[0];
+        lines.zmanim = next ? zmZmanName(next.key, false) + ' · ' + zmTime(next.ms) : zmPlace.name;
+    } catch (e) { /* un lieu illisible ou un calcul impossible : on garde l'invitation */ }
+    return lines;
+}
+
+function refreshHomeToday() {
+    const box = document.getElementById('home-today');
+    if (!box) return;
+    const lines = homeTodayLines();
+    box.querySelector('#home-today-siddur-live').textContent = lines.siddur;
+    box.querySelector('#home-today-zmanim-live').textContent = lines.zmanim;
+}
+
+// Les défis du moment, joués ou non sur cet appareil : le Quiz historique du jour (premier essai enregistré, js/daily.js), le
+// Quiz géographique du jour et le Défi hebdomadaire (état du Quiz des pays, js/geoQuizSessionCore.js). Ce sont eux qui comptent
+// dans les classements : le bouton « Défis » brille tant qu'il en reste un à jouer (voir refreshHomeChallenges).
+function homeChallengesStatus() {
+    const status = { daily: false, geo: false, weekly: false };
+    try {
+        if (typeof dailyAttemptLoad === 'function') status.daily = !!dailyAttemptLoad();
+        if (typeof geoQuizStateLoad === 'function' && typeof DailyEngine !== 'undefined') {
+            const geo = geoQuizStateLoad();
+            status.geo = !!(geo.daily && geo.daily[DailyEngine.getDailySeedString()]);
+            status.weekly = !!(geo.weekly && geo.weekly[DailyEngine.getWeeklySeedString()]);
+        }
+    } catch (e) { /* état illisible : on considère les défis comme à jouer */ }
+    return status;
+}
+
+function refreshHomeChallenges() {
+    const btn = document.getElementById('btn-daily');
+    if (!btn) return;
+    const status = homeChallengesStatus();
+    const left = ['daily', 'geo', 'weekly'].filter((k) => !status[k]).length;
+    btn.classList.toggle('is-pending', left > 0);
+    btn.classList.toggle('is-done', left === 0);
+    const badge = btn.querySelector('.quick-action-badge');
+    if (badge) badge.textContent = left > 0 ? String(left) : '✓';
+    const label = quickLabel('categories.special_challenges', 'Défis');
+    btn.setAttribute('aria-label', left > 0 ? t('categories.challenges_left_aria', { label, n: left }) : t('categories.challenges_done_aria', { label }));
+    [['daily', '#btn-challenge-daily'], ['geo', '#btn-challenge-geo-daily'], ['weekly', '#btn-challenge-weekly']].forEach(([k, sel]) => {
+        const el = document.querySelector(sel + ' .challenge-status');
+        if (!el) return;
+        el.textContent = status[k] ? t('categories.challenge_done') : t('categories.challenge_todo');
+        el.classList.toggle('is-done', status[k]);
+    });
+}
+
+// Revenir sur l'application (téléphone sorti de veille, onglet retrouvé) : l'heure a changé, le bandeau et les défis suivent.
+if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) return;
+        refreshHomeToday();
+        refreshHomeChallenges();
+        // Un défi a pu être joué sur un autre appareil du compte pendant ce temps.
+        if (typeof syncProgress === 'function') {
+            syncProgress().then(changed => { if (changed) refreshHomeChallenges(); }).catch(() => {});
+        }
+    });
+}
 
 // Notes « Note importante » (sous-catégories, thèmes, axes) : repliées par défaut, le titre sert de bouton.
 function toggleImportantNote(titleBtn) {
@@ -110,22 +192,24 @@ function initCategories() {
     // Chaque bouton rond, par clé ; la disposition de chaque profil choisit lesquels s'affichent, et dans quel ordre.
     const quick = {
         favoris: quickAction('btn-favoris', '⭐', `${quickLabel('categories.special_favorites', 'Favoris')} (${favCount})`),
-        daily: quickAction('btn-daily', '🎯', quickLabel('categories.special_challenges', 'Défis'), 'aria-expanded="false" aria-controls="challenge-picker"'),
+        // « Défis » brille et porte le nombre de défis restants tant qu'il en reste à jouer (voir refreshHomeChallenges).
+        daily: quickAction('btn-daily', '🎯', quickLabel('categories.special_challenges', 'Défis'), 'aria-expanded="false" aria-controls="challenge-picker"', false, true),
         discover: quickAction('btn-discover', '🎲', quickLabel('categories.special_discover', 'Hasard'), 'aria-expanded="false" aria-controls="discover-picker"'),
         resume: quickAction('btn-resume', '▶️', quickLabel('categories.resume', 'Reprendre'), resumeAttrs, !resume),
         revision: quickAction('btn-reviser', '🧠', `${quickLabel('categories.special_revision', 'Réviser')} (${weakCount})`),
-        arcade: quickAction('btn-arcade', '🕹️', quickLabel('arcade.title', 'Salle de jeux')),
+        // « Jeux » (court, sur une ligne) : le titre complet « Salle de jeux » est dans l'infobulle.
+        arcade: quickAction('btn-arcade', '🕹️', quickLabel('categories.qa_arcade', 'Jeux'), `title="${escapeHtml(quickLabel('arcade.title', 'Salle de jeux'))}"`),
         tools: quickAction('btn-tools', '🛠️', quickLabel('tools.title', 'Atelier')),
         // « Réviser » du profil Religieux : pas les révisions, mais la Salle de jeux réduite à « Jeux religieux » (voir openReligiousGames).
         religiousGames: quickAction('btn-religious-games', '🧠', quickLabel('categories.special_revision', 'Réviser')),
         atlas: quickAction('btn-atlas', '🗺️', quickLabel('categories.special_atlas', 'Atlas')),
         // Un seul bouton pour les deux dictionnaires : il déplie « Hébreu » et « Araméen » sous la grille (comme « Défis » et « Hasard »).
-        dictionaries: quickAction('btn-dictionaries', '📖', quickLabel('viewprofile.qa_dictionaries', 'Dictionnaires'),
+        dictionaries: quickAction('btn-dictionaries', '🔤', quickLabel('viewprofile.qa_dictionaries', 'Dictionnaires'),
             `title="${escapeHtml(quickLabel('tools.dictionaries_title', 'Dictionnaires'))}" aria-expanded="false" aria-controls="dictionaries-picker"`)
     };
     Object.keys(HOME_TOOL_BUTTONS).forEach((tool) => {
-        const [emoji, fallback] = HOME_TOOL_BUTTONS[tool];
-        const full = quickLabel('tools.' + tool + '_title', fallback);
+        const [emoji, fallback, titleKey] = HOME_TOOL_BUTTONS[tool];
+        const full = quickLabel('tools.' + (titleKey || tool + '_title'), fallback);
         quick[tool] = quickAction('btn-tool-' + tool, emoji, quickLabel('viewprofile.qa_' + tool, fallback),
             `title="${escapeHtml(full)}" aria-label="${escapeHtml(full)}"`);
     });
@@ -135,12 +219,12 @@ function initCategories() {
     // « Sainteté » (le mouton, ex-« Sacrifices ») déplie deux choix, « Sacrifices » (offrandes et sacrifices) et « Unions » (statuts et unions interdites).
     quick.korbanot = quickAction('btn-holiness', HOME_TOOL_BUTTONS.korbanot[0], quickLabel('viewprofile.qa_korbanot', HOME_TOOL_BUTTONS.korbanot[1]),
         `title="${escapeHtml(quickLabel('viewprofile.qa_korbanot', HOME_TOOL_BUTTONS.korbanot[1]))}" aria-expanded="false" aria-controls="holiness-picker"`);
-    // « Textes » (profil Religieux) déplie deux choix, « Torah » (le texte intégral) et « Textes saints » (les textes de référence).
+    // « Textes » (profil Religieux) déplie trois choix : « Mitsvot » (commandements et principes, avec leurs sources), « Tikkoun » (le rouleau) et « Tanakh ».
     quick.commandments = quickAction('btn-textes', HOME_TOOL_BUTTONS.commandments[0], quickLabel('viewprofile.qa_commandments', HOME_TOOL_BUTTONS.commandments[1]),
         `title="${escapeHtml(quickLabel('viewprofile.qa_commandments', HOME_TOOL_BUTTONS.commandments[1]))}" aria-expanded="false" aria-controls="texts-picker"`);
     const gridSection = document.createElement('section');
-    gridSection.className = 'w-full';
-    gridSection.style.marginTop = '24px';
+    // Pas de marge propre sur téléphone : la grille suit la carte de niveau de près (voir .home-quick-grid).
+    gridSection.className = 'w-full home-quick-grid';
     // Les volets dépliés sous une rangée (un seul ouvert à la fois, voir HOME_PICKERS) : chacun suit le bouton
     // qui l'ouvre, où que la disposition du profil place ce bouton (clé = bouton rond).
     const PICKERS = {
@@ -195,16 +279,19 @@ function initCategories() {
         daily: `
         <div class="challenge-picker hidden" id="challenge-picker">
             <button type="button" class="challenge-picker-btn" id="btn-challenge-daily">
-                <span class="challenge-picker-icon">☀️</span>
+                <span class="challenge-picker-icon" aria-hidden="true">⏳</span>
                 <span>${(typeof t === 'function' ? t('categories.special_daily') : 'Quiz historique du jour')}</span>
+                <small class="challenge-status"></small>
             </button>
             <button type="button" class="challenge-picker-btn" id="btn-challenge-geo-daily">
                 <span class="challenge-picker-icon" aria-hidden="true">🌍</span>
                 <span>${(typeof t === 'function' ? t('categories.special_geo_daily') : 'Quiz géographique du jour')}</span>
+                <small class="challenge-status"></small>
             </button>
             <button type="button" class="challenge-picker-btn" id="btn-challenge-weekly">
                 <span class="challenge-picker-icon">🗓️</span>
                 <span>${(typeof t === 'function' ? t('categories.special_weekly') : 'Défi hebdomadaire')}</span>
+                <small class="challenge-status"></small>
             </button>
             <button type="button" class="challenge-picker-btn portrait-day-btn hidden" id="btn-challenge-portrait">
                 <span class="challenge-picker-icon" aria-hidden="true">🖼️</span>
@@ -230,7 +317,7 @@ function initCategories() {
         commandments: `
         <div class="challenge-picker hidden" id="texts-picker">
             <button type="button" class="challenge-picker-btn" id="btn-texts-saints">
-                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">חיוני</span>
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">מצוות</span>
                 <span>${t('categories.texts_essentiel')}</span>
             </button>
             <button type="button" class="challenge-picker-btn" id="btn-texts-torah">
@@ -241,27 +328,43 @@ function initCategories() {
                 <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">תנ״ך</span>
                 <span>${t('categories.texts_tanakh')}</span>
             </button>
-            <button type="button" class="challenge-picker-btn" id="btn-texts-zmanim">
-                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">זמנים</span>
-                <span>${t('categories.texts_zmanim')}</span>
-            </button>
-            <button type="button" class="challenge-picker-btn" id="btn-texts-siddur">
-                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">סדור</span>
-                <span>${t('categories.texts_siddur')}</span>
-            </button>
         </div>
         `,
     };
     const rowHtml = (keys, id) => `<div class="quick-actions-row" id="${id}">${keys.map((k) => quick[k]).join('')}</div>${keys.map((k) => PICKERS[k] || '').join('')}`;
     // Un volet dont le bouton n'est pas sur cette disposition (ex. « Défis » hors du profil « Religieux ») reste dans le DOM, à la fin.
-    const placed = layout.row1.concat(layout.row2);
+    const placed = layout.row1.concat(layout.row2, layout.row3);
     const strays = Object.keys(PICKERS).filter((k) => placed.indexOf(k) === -1).map((k) => PICKERS[k]).join('');
+    // Le bandeau « Aujourd'hui » (profil « Religieux ») : deux cartes au-dessus des boutons ronds, ouvertes en un appui.
+    const todayHtml = layout.today ? `
+        <div class="home-today" id="home-today" role="group" aria-label="${escapeHtml(quickLabel('categories.today_title', "Aujourd'hui"))}">
+            <button type="button" class="challenge-picker-btn home-today-btn" id="btn-today-siddur">
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">סידור</span>
+                <span>${quickLabel('categories.today_siddur', 'Siddour')}</span>
+                <small class="home-today-live" id="home-today-siddur-live"></small>
+            </button>
+            <button type="button" class="challenge-picker-btn home-today-btn" id="btn-today-zmanim">
+                <span class="challenge-picker-icon" lang="he" dir="rtl" aria-hidden="true">זמנים</span>
+                <span>${quickLabel('categories.today_zmanim', 'Zmanim')}</span>
+                <small class="home-today-live" id="home-today-zmanim-live"></small>
+            </button>
+        </div>` : '';
     gridSection.innerHTML = `
+                ${todayHtml}
                 ${rowHtml(layout.row1, 'quick-actions-1')}
                 ${layout.row2.length ? rowHtml(layout.row2, 'quick-actions-2') : ''}
+                ${layout.row3.length ? rowHtml(layout.row3, 'quick-actions-3') : ''}
                 ${strays}
             `;
     container.appendChild(gridSection);
+    // Boutique (avec les pièces), Album, Amis, Équipe : une ligne sous les boutons ronds.
+    if (layout.rewardsBar && typeof renderRewardsBar === 'function') renderRewardsBar(container, 'screen-categories', { compact: true, append: true });
+    refreshHomeChallenges();
+    if (layout.today) {
+        refreshHomeToday();
+        gridSection.querySelector('#btn-today-siddur').onclick = () => openTool('siddur', 'screen-categories');
+        gridSection.querySelector('#btn-today-zmanim').onclick = () => openTool('zmanim', 'screen-categories');
+    }
 
     const btnResume = gridSection.querySelector('#btn-resume');
     if (btnResume) {
@@ -380,13 +483,14 @@ function initCategories() {
         gridSection.querySelector('#btn-texts-torah').onclick = () => openTool('torahReader', 'screen-categories');
         gridSection.querySelector('#btn-texts-saints').onclick = () => openTool('commandments', 'screen-categories');
         gridSection.querySelector('#btn-texts-tanakh').onclick = () => openTool('tanakh', 'screen-categories');
-        gridSection.querySelector('#btn-texts-zmanim').onclick = () => openTool('zmanim', 'screen-categories');
-        gridSection.querySelector('#btn-texts-siddur').onclick = () => openTool('siddur', 'screen-categories');
     }
     const btnReligious = gridSection.querySelector('#btn-religious-games');
     if (btnReligious) btnReligious.onclick = () => openReligiousGames('screen-categories');
     const btnRev = gridSection.querySelector('#btn-reviser');
     if (btnRev) btnRev.onclick = () => showScreen('screen-revision-hub');
+
+    // Le récit à lire ou à reprendre (js/app/recits.js), sous les boutons ronds.
+    if (layout.recitsCard && typeof renderRecitsHomeCard === 'function') renderRecitsHomeCard(container);
 
     // Le bandeau des mondes / niveaux, entre les boutons ronds et les catégories.
     if (layout.pathCard) renderPathBanner(container);
@@ -569,9 +673,13 @@ function initSubcategories() {
     // La galerie des portraits (voir plus bas) rejoint cette rangée quand elle existe.
     const pantheon = typeof findPantheonNode === 'function' ? findPantheonNode(node) : null;
     const launcher = pantheon ? buildGalleryLauncher(pantheon) : null;
+    // La fiche « Méthodologie » (voir js/app/methodologie.js) rejoint cette rangée, à l'écran
+    // « Programmes du lycée » lui-même seulement (pas sur chaque classe, qui a déjà « Année entière »).
+    const methodologie = typeof buildMethodologieCard === 'function' && node.nom === LYCEE_PROGRAMS_NAME
+        ? buildMethodologieCard() : null;
     const geoEligible = typeof isGeoEligible === 'function' && isGeoEligible(node);
     if (geoEligible) {
-        gridSection.appendChild(buildGeoModeRow(node, node.nom, launcher ? [launcher] : []));
+        gridSection.appendChild(buildGeoModeRow(node, node.nom, [launcher, methodologie].filter(Boolean)));
     }
 
     node.subcategories.forEach((sub, index) => {
@@ -691,7 +799,14 @@ function createThemeCard(theme, onOpen, opts = {}) {
     card.className = 'data-card';
     const fav = isFavorite(theme.id);
     const badgeHtml = opts.badge != null ? `<span class="data-card-badge">${opts.badge}</span>` : '';
-    const deleteHtml = theme.isCustom ? `<span class="data-card-delete" role="button" tabindex="0" title="${t('themes.delete_theme_title')}">🗑️</span>` : '';
+    // Carte d'un thème personnalisé dans « Mes thèmes personnalisés » (opts.onPlay) : un résumé du contenu et un bouton
+    // « Jouer » direct ; toucher la carte ouvre l'atelier, où l'on supprime le thème.
+    const workshopCard = theme.isCustom && typeof opts.onPlay === 'function';
+    const deleteHtml = theme.isCustom && !workshopCard ? `<span class="data-card-delete" role="button" tabindex="0" title="${t('themes.delete_theme_title')}">🗑️</span>` : '';
+    const metaHtml = workshopCard ? `<small class="data-card-meta">${escapeHtml(customThemeSummary(theme))}</small>` : '';
+    // Un thème ne se joue qu'à partir de 2 événements (voir custom-workshop.js: playWorkshopTheme).
+    const canPlay = workshopCard && (theme.events || []).length > 1;
+    const playHtml = workshopCard ? `<span class="data-card-play${canPlay ? '' : ' is-disabled'}" role="button" tabindex="0" ${canPlay ? '' : 'aria-disabled="true"'}>${t('custom.play')}</span>` : '';
     // Trois contrôles FRÈRES, et non une carte focalisable qui en contiendrait
     // deux autres : un rôle `button` ne doit pas en contenir un second, les
     // lecteurs d'écran n'exposent alors pas l'intérieur. Le titre est le
@@ -699,10 +814,11 @@ function createThemeCard(theme, onOpen, opts = {}) {
     // et la corbeille les secondaires. La carte garde son clic à la souris et
     // se déclare `data-kbd-proxy` : son équivalent clavier est son titre.
     card.innerHTML = `
-                <span class="data-card-title" role="button" tabindex="0">${escapeHtml(theme.nom)}</span>
+                <span class="data-card-main"><span class="data-card-title" role="button" tabindex="0">${escapeHtml(theme.nom)}</span>${metaHtml}</span>
                 ${badgeHtml}
                 ${deleteHtml}
                 <span class="data-card-fav ${fav ? 'is-fav' : ''}" role="button" tabindex="0" aria-pressed="${fav}" title="${fav ? t('themes.remove_favorite') : t('themes.add_favorite')}">${fav ? '★' : '☆'}</span>
+                ${playHtml}
                 <span class="data-card-icon" aria-hidden="true">›</span>
             `;
     card.dataset.kbdProxy = 'title';
@@ -724,6 +840,14 @@ function createThemeCard(theme, onOpen, opts = {}) {
                 deleteCustomTheme(theme.id);
             };
         }
+    }
+    const playBtn = card.querySelector('.data-card-play');
+    if (playBtn) {
+        playBtn.setAttribute('aria-label', `${t('custom.play')} — ${theme.nom}`);
+        playBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (!playBtn.classList.contains('is-disabled')) opts.onPlay();
+        };
     }
     const favBtn = card.querySelector('.data-card-fav');
     favBtn.onclick = (e) => {

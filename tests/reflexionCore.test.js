@@ -271,8 +271,8 @@ test('la salle de jeux : textes, scripts et écrans des jeux de réflexion', () 
     // Les cartes de la salle de jeux seulement (la boîte à outils réutilise la même classe, dans son propre écran).
     const hub = html.slice(html.indexOf('id="screen-arcade"'), html.indexOf('<div id="screen-', html.indexOf('id="screen-arcade"') + 10));
     // 17 + le quiz des pays (js/modes/geoquiz.js) + la carte « Villes du monde » (js/modes/cities.js) + le Quiz des écritures (js/modes/writingquiz.js)
-    // - le calendrier de l'Avent (rangé dans l'écran du Quiz des fêtes avec le Quiz d'Halloween, js/app/halloween.js) + la carte « Quiz des fêtes » + « Mots de la Guémara » + « Maîtres et élèves » + « Relief : où est… ? » (js/app/physical-maps.js) + le Quiz de simultanéité (js/modes/simultaneity.js).
-    assert.equal((hub.match(/class="arcade-card"/g) || []).length, 24);
+    // - le calendrier de l'Avent (rangé dans l'écran du Quiz des fêtes avec le Quiz d'Halloween, js/app/halloween.js) + la carte « Quiz des fêtes » + « Mots de la Guémara » + « Maîtres et élèves » + « Relief : où est… ? » (js/app/physical-maps.js) + le Quiz de simultanéité (js/modes/simultaneity.js) + « Mots proches » (js/app/dictionnaire-game.js).
+    assert.equal((hub.match(/class="arcade-card"/g) || []).length, 25);
 });
 
 // --- Contenu rédigé à la main ---------------------------------------------------------------------------

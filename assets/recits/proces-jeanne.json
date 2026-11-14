@@ -1,0 +1,587 @@
+{
+  "id": "proces-jeanne",
+  "titre": "Le procès de Jeanne d’Arc",
+  "sousTitre": "Une jeune fille face à ses juges (Rouen, 1431)",
+  "auteur": "Rédaction HistoriAxe",
+  "niveau": "moyen",
+  "themes": [
+    "bio_jeannedarc",
+    "thm_feod",
+    "thm_fr"
+  ],
+  "evenements": [
+    "feod41",
+    "jda_01",
+    "b21",
+    "feod86",
+    "feod43",
+    "feod44",
+    "jda_12",
+    "feod45",
+    "feod46",
+    "feod47",
+    "feod89",
+    "feod90",
+    "feod91"
+  ],
+  "chapitres": [
+    {
+      "titre": "Introduction",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Rouen, le mercredi 21 février 1431, vers huit heures du matin. Dans la chapelle du château, une quarantaine d’hommes d’Église ont pris place : des docteurs en théologie, des chanoines, des abbés, des juristes. Au centre siège un évêque à la carrure massive, Pierre Cauchon. Des soldats anglais gardent les portes. On fait entrer l’accusée."
+        },
+        {
+          "type": "p",
+          "texte": "C’est une jeune fille d’environ dix-neuf ans, aux cheveux coupés court, vêtue d’habits d’homme. Elle sort d’une cellule où elle vit enchaînée depuis deux mois, gardée jour et nuit par des soldats. Elle ne sait ni lire ni écrire. Elle n’a pas d’avocat. Face à elle se trouvent quelques-uns des plus grands savants de l’Université de Paris."
+        },
+        {
+          "type": "p",
+          "texte": "L’évêque lui ordonne de jurer, la main sur les Évangiles, de dire la vérité sur tout ce qu’on lui demandera. Elle refuse. « Je ne sais sur quoi vous voulez m’interroger. Peut-être me pourriez-vous demander telles choses que je ne vous dirai pas. » Elle accepte de parler de sa famille, de sa vie, de ce qu’elle a fait. Mais ses « révélations », ce que lui ont dit les voix qu’elle entend depuis l’enfance, elle ne les a confiées qu’à son roi, et elle ne les dira pas, dût-on lui couper la tête."
+        },
+        {
+          "type": "p",
+          "texte": "Ainsi commence l’un des procès les plus célèbres de l’histoire. Pendant trois mois, la Pucelle d’Orléans, qui deux ans plus tôt délivrait une ville assiégée et conduisait le roi Charles VII à son sacre, va répondre seule aux questions de ses juges. Elle sera condamnée comme hérétique et brûlée vive sur la place du Vieux-Marché, le 30 mai 1431."
+        },
+        {
+          "type": "p",
+          "texte": "Pourquoi l’a-t-on jugée ? Qui étaient ses juges, et que lui reprochaient-ils vraiment ? Comment une paysanne sans instruction a-t-elle pu tenir tête pendant des semaines à des théologiens chevronnés ? Et comment cette condamnée pour hérésie est-elle devenue, cinq siècles plus tard, une sainte de l’Église et une héroïne nationale ? Pour le comprendre, il faut d’abord plonger dans un royaume de France au bord de l’effondrement."
+        }
+      ]
+    },
+    {
+      "titre": "I – Un royaume déchiré",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Le roi fou"
+        },
+        {
+          "type": "p",
+          "texte": "En 1392, le roi de France Charles VI, vingt-trois ans, traverse une forêt près du Mans à la tête de ses troupes. Soudain, il tire l’épée et se jette sur ses propres compagnons, en tuant plusieurs. Le roi est devenu fou. Jusqu’à sa mort, trente ans plus tard, il alternera crises de démence et périodes de lucidité. Certains jours, il se croit fait de verre et refuse qu’on le touche, de peur de se briser."
+        },
+        {
+          "type": "p",
+          "texte": "Un royaume dont le roi est fou devient une proie. Les princes de sa famille se disputent le pouvoir. Deux d’entre eux s’opposent violemment : le frère du roi, Louis d’Orléans, et son cousin, le puissant duc de Bourgogne, qui possède aussi la Flandre et une grande partie des Pays-Bas. En novembre 1407, Louis d’Orléans est [[assassiné en pleine rue à Paris|evt:feod41]] par des hommes du nouveau duc de Bourgogne, Jean sans Peur. C’est le début d’une guerre civile entre deux partis : les [[Armagnacs|fiche:armagnacs]], fidèles à la maison d’Orléans, et les Bourguignons."
+        },
+        {
+          "type": "p",
+          "texte": "La haine entre les deux camps devient féroce. En 1418, les Bourguignons s’emparent de Paris par surprise. Pendant plusieurs semaines, la population parisienne, largement favorable au duc de Bourgogne, massacre les partisans des Armagnacs dans les rues et dans les prisons. Des centaines de personnes sont tuées. Le dauphin Charles, quinze ans, réussit de justesse à s’enfuir. Selon un récit sans doute embelli, on l’aurait emporté hors de la ville enveloppé dans une couverture."
+        },
+        {
+          "type": "h",
+          "texte": "Azincourt"
+        },
+        {
+          "type": "p",
+          "texte": "Le roi d’Angleterre profite de ces divisions. Depuis 1337, les rois anglais revendiquent la couronne de France : c’est la guerre que l’on appellera plus tard la guerre de Cent Ans. En 1415, le jeune roi [[Henri V|evt:pan_gb_henri5]] débarque en Normandie. Le 25 octobre, à [[Azincourt|evt:b21]], son armée épuisée et inférieure en nombre écrase la chevalerie française. Des milliers de nobles français sont tués ou capturés."
+        },
+        {
+          "type": "p",
+          "texte": "Quatre ans plus tard, un nouveau drame achève de diviser les Français. Le 10 septembre 1419, sur le pont de Montereau, le dauphin Charles, fils du roi fou, rencontre le duc de Bourgogne Jean sans Peur pour une réconciliation. Au cours de l’entrevue, des compagnons du dauphin [[assassinent le duc|evt:feod86]] à coups de hache. Le nouveau duc, Philippe le Bon, jure de venger son père. Il s’allie aux Anglais."
+        },
+        {
+          "type": "h",
+          "texte": "Le roi de Bourges"
+        },
+        {
+          "type": "p",
+          "texte": "En mai 1420, le [[traité de Troyes|evt:feod43]] scelle cette alliance. Le pauvre Charles VI, sous l’influence de sa femme, la reine Isabeau de Bavière, et du duc de Bourgogne, déshérite son propre fils. Henri V épouse sa fille Catherine et devient l’héritier du royaume de France. À la mort de Charles VI, les deux couronnes, anglaise et française, seront réunies sur une seule tête."
+        },
+        {
+          "type": "p",
+          "texte": "Le destin en décide un peu autrement. Henri V meurt en août 1422, à trente-cinq ans ; Charles VI le suit dans la tombe deux mois plus tard. Le nouveau roi de France et d’Angleterre, Henri VI, est un bébé de neuf mois. Son oncle, le duc de Bedford, gouverne en son nom le nord du royaume, avec Paris et la Normandie. Le dauphin Charles, lui, se proclame roi sous le nom de Charles VII. Mais il n’a pas été sacré à Reims, comme le veut la tradition, et il ne tient que le sud de la Loire. Ses ennemis le surnomment par dérision le « roi de Bourges »."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/proces-jeanne/france1429.svg",
+          "legende": "La France vers 1429, partagée entre Charles VII, les Anglais et les Bourguignons, et l’itinéraire de Jeanne d’Arc, de Domrémy à Rouen.",
+          "credit": "Carte HistoriAxe"
+        },
+        {
+          "type": "p",
+          "texte": "Charles VII est un homme de vingt-six ans, peu sûr de lui, méfiant, entouré de favoris qui se disputent son oreille. Des rumeurs courent même sur sa naissance : sa mère aurait-elle eu un amant ? Est-il vraiment le fils du roi ? Lui-même, dit-on, en doute."
+        },
+        {
+          "type": "p",
+          "texte": "En octobre 1428, les Anglais mettent le siège devant Orléans, la grande ville qui commande le passage de la Loire. Si elle tombe, la route du sud leur sera ouverte, et le royaume de Charles VII risque de s’effondrer. Au début de 1429, la situation semble désespérée."
+        },
+        {
+          "type": "p",
+          "texte": "Dans ce royaume en perdition circule une prophétie. Une femme, dit-on, a perdu la France, une vierge la sauvera. La femme qui l’a perdue, c’est la reine Isabeau, qui a signé le traité de Troyes. Quant à la vierge, on dit qu’elle viendra des marches de la Lorraine. Jeanne connaît cette prophétie, et elle la rappellera elle-même à ceux qui doutent d’elle."
+        },
+        {
+          "type": "p",
+          "texte": "C’est le moment que choisit une jeune paysanne de Lorraine pour se mettre en route."
+        }
+      ]
+    },
+    {
+      "titre": "II – La Pucelle",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Les voix de Domrémy"
+        },
+        {
+          "type": "p",
+          "texte": "Jeanne [[est née vers 1412|evt:jda_01]] à Domrémy, un village de la vallée de la Meuse, aux confins du royaume, du duché de Lorraine et de l’Empire. Son père, Jacques d’Arc, est un paysan aisé, qui joue un rôle dans la communauté du village. Sa mère, Isabelle, lui apprend ses prières. Elle file la laine, garde parfois les bêtes, aide aux champs. Comme tout le monde au village, elle connaît la guerre : des bandes armées passent régulièrement, et sa famille a dû fuir un jour avec le bétail jusqu’à la ville voisine."
+        },
+        {
+          "type": "p",
+          "texte": "Vers l’âge de treize ans, raconte-t-elle à ses juges, elle entend pour la première fois une voix, un jour d’été, à midi, dans le jardin de son père. Elle a très peur. Puis les voix reviennent, souvent accompagnées d’une grande lumière. Elle reconnaît l’archange saint Michel, puis sainte Catherine et sainte Marguerite. Elles lui disent d’être sage et d’aller à l’église. Puis, avec le temps, elles lui demandent autre chose : partir, aller trouver le dauphin, faire lever le siège d’Orléans et le conduire à Reims pour y être sacré."
+        },
+        {
+          "type": "p",
+          "texte": "En mai 1428, puis au début de 1429, elle se rend à Vaucouleurs, la forteresse voisine restée fidèle à Charles VII, et demande au capitaine, Robert de Baudricourt, de l’envoyer auprès du dauphin. La première fois, il conseille à son oncle de la ramener chez son père et de lui donner une bonne gifle. Mais Jeanne insiste, et sa ferveur impressionne. En février 1429, Baudricourt cède. Vêtue d’habits d’homme, les cheveux coupés, Jeanne part avec six compagnons. Ils traversent en onze jours, souvent de nuit, des régions tenues par l’ennemi."
+        },
+        {
+          "type": "h",
+          "texte": "Chinon, Poitiers, Orléans"
+        },
+        {
+          "type": "p",
+          "texte": "À la fin de février ou au début de mars 1429, au château de Chinon, Jeanne est reçue par Charles VII. Selon une tradition, le roi se serait caché parmi ses courtisans pour l’éprouver, et elle l’aurait reconnu aussitôt. Elle lui parle en tête-à-tête. Personne ne sait ce qu’elle lui dit. Mais le roi en sort, raconte-t-on, visiblement réconforté."
+        },
+        {
+          "type": "p",
+          "texte": "Charles VII reste prudent. Une jeune fille qui dit entendre des voix peut être une envoyée de Dieu, mais aussi une folle, ou une sorcière. Il la fait examiner pendant trois semaines, à Poitiers, par des théologiens de son parti. Des dames de la cour vérifient qu’elle est bien vierge, comme elle le dit : la Pucelle. Les examinateurs ne trouvent en elle rien de mauvais, seulement de l’humilité, de la dévotion et de la simplicité. Ils conseillent au roi de l’éprouver à Orléans."
+        },
+        {
+          "type": "p",
+          "texte": "Avant de partir pour Orléans, Jeanne fait écrire une lettre au roi d’Angleterre, au duc de Bedford et aux capitaines anglais. Elle les somme, au nom de Dieu, de rendre à la Pucelle les clés de toutes les bonnes villes qu’ils ont prises en France, et de rentrer chez eux. Sinon, ajoute-t-elle, ils auront bientôt de ses nouvelles, « à leurs bien grands dommages ». Les Anglais répondent par des insultes : ils la traitent de vachère et de ribaude, et menacent de la brûler s’ils la prennent."
+        },
+        {
+          "type": "p",
+          "texte": "Le 29 avril 1429, Jeanne entre dans Orléans assiégée, à cheval, armée, son étendard à la main. La foule l’acclame. Elle redonne courage aux défenseurs. Le 7 mai, à l’assaut de la forteresse des Tourelles, elle est blessée d’une flèche à l’épaule, revient au combat, et le fort tombe. Le lendemain, [[les Anglais lèvent le siège|evt:feod44]]. La nouvelle se répand dans tout le royaume, et jusqu’en Angleterre : une jeune fille envoyée par Dieu a vaincu les Anglais."
+        },
+        {
+          "type": "p",
+          "texte": "Elle combat aux côtés des plus fameux capitaines du roi : le bâtard d’Orléans, Jean, futur comte de Dunois, qui défend la ville ; Étienne de Vignolles, dit La Hire, un rude soldat gascon célèbre pour ses jurons, que Jeanne tente de faire jurer moins ; ou encore Gilles de Rais, un jeune seigneur breton, qui sera condamné et exécuté dix ans plus tard pour des crimes atroces commis sur des enfants. Jeanne ne commande pas l’armée, mais elle en est l’âme."
+        },
+        {
+          "type": "p",
+          "texte": "Elle impose aussi à cette armée une discipline inhabituelle. Elle exige que les soldats se confessent, chasse du camp les femmes de mauvaise vie, interdit le pillage et les jurons. Les vieux capitaines s’en amusent ou s’en agacent, mais les hommes la suivent. Pour beaucoup d’entre eux, sa présence est la preuve que Dieu a changé de camp."
+        },
+        {
+          "type": "h",
+          "texte": "Le sacre"
+        },
+        {
+          "type": "p",
+          "texte": "La suite est une chevauchée triomphale. En juin, l’armée royale balaie les garnisons anglaises le long de la Loire et écrase une armée anglaise à Patay. Puis Jeanne convainc le roi, hésitant, de marcher sur Reims, au cœur du territoire ennemi. Les villes ouvrent leurs portes les unes après les autres. Le 17 juillet 1429, dans la cathédrale de Reims, Charles VII est sacré roi de France. Jeanne se tient près de l’autel, son étendard à la main."
+        },
+        {
+          "type": "p",
+          "texte": "Ce sacre change tout. Charles n’est plus le « roi de Bourges », mais le roi légitime, oint de l’huile sainte comme ses ancêtres. Pour ses adversaires, il faut désormais détruire la réputation de celle qui l’a conduit à Reims. Si elle est une sorcière, alors le sacre est souillé."
+        },
+        {
+          "type": "figure",
+          "src": "assets/portraits/pan_fr_jeannedarc.jpg",
+          "legende": "Jeanne d’Arc dans une enluminure du XVe siècle. Aucun portrait d’elle n’a été fait de son vivant.",
+          "credit": "Enlumineur anonyme, Bibliothèque nationale de France, domaine public (Wikimedia Commons)"
+        },
+        {
+          "type": "h",
+          "texte": "Le déclin"
+        },
+        {
+          "type": "p",
+          "texte": "Après le sacre, la chance tourne. Le roi préfère négocier avec le duc de Bourgogne plutôt que de poursuivre la guerre. En septembre 1429, Jeanne lance un assaut contre Paris. Elle est blessée à la cuisse par un carreau d’arbalète, et le roi ordonne la retraite. En décembre, il l’anoblit, avec toute sa famille. Mais elle est désormais tenue à l’écart des grandes décisions."
+        },
+        {
+          "type": "p",
+          "texte": "Au printemps 1430, elle repart combattre avec une petite troupe. Le 23 mai, elle se porte au secours de Compiègne, assiégée par les Bourguignons. Lors d’une sortie, elle couvre la retraite de ses hommes. Quand elle veut rentrer à son tour dans la ville, le pont-levis est relevé. Un archer bourguignon la tire de son cheval par sa huque de drap d’or. Jeanne [[est prisonnière|evt:jda_12]]."
+        }
+      ]
+    },
+    {
+      "titre": "III – Prisonnière",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Vendue"
+        },
+        {
+          "type": "p",
+          "texte": "Jeanne appartient à celui qui l’a capturée, Jean de Luxembourg, un seigneur au service du duc de Bourgogne. Comme pour tout prisonnier de marque, la coutume prévoit une rançon. Pendant plusieurs mois, elle est détenue dans ses châteaux, notamment à Beaurevoir, en Picardie. Elle y est plutôt bien traitée par les dames de la famille."
+        },
+        {
+          "type": "p",
+          "texte": "Mais elle apprend que les Anglais veulent l’acheter, et que Compiègne est en danger. Un jour, elle saute du haut d’une tour du château, à une vingtaine de mètres du sol. On la retrouve au pied du mur, inconsciente, mais sans blessure grave. Ses juges y verront plus tard une tentative de suicide, un péché mortel. Elle leur répondra qu’elle préférait mourir plutôt que d’être livrée aux Anglais, et qu’elle voulait secourir les gens de Compiègne."
+        },
+        {
+          "type": "p",
+          "texte": "Les Anglais, eux, sont pressés. Pour eux, Jeanne est l’ennemie la plus dangereuse : elle a brisé le moral de leurs soldats, qui la croient sorcière, et elle a fait sacrer leur adversaire. En novembre 1430, ils l’achètent pour dix mille livres tournois, une somme énorme, la rançon d’un prince, levée par un impôt spécial sur la Normandie. Charles VII, lui, ne fait aucune tentative connue pour la racheter ou la délivrer."
+        },
+        {
+          "type": "p",
+          "texte": "Jeanne est conduite à Arras, puis au Crotoy, sur la baie de Somme, et enfin à Rouen, capitale de la Normandie anglaise, où elle arrive vers la fin de décembre 1430. Le jeune roi Henri VI, neuf ans, réside alors dans la ville. Les Anglais auraient pu la juger eux-mêmes comme prisonnière de guerre. Ils choisissent une autre voie : la livrer à un tribunal d’Église, pour qu’elle soit condamnée non comme ennemie, mais comme hérétique."
+        },
+        {
+          "type": "p",
+          "texte": "Rouen est anglaise depuis douze ans. En 1418-1419, Henri V l’a assiégée pendant six mois. Affamée, la ville avait expulsé ses habitants les plus pauvres, des milliers de femmes, d’enfants et de vieillards, que les assiégeants avaient refusé de laisser passer : ils étaient morts de faim et de froid dans les fossés, entre les murailles et le camp anglais. Depuis, la capitale normande est le cœur du pouvoir anglais en France, avec son administration, sa garnison et ses marchands. C’est là que le gouvernement d’Henri VI veut juger la Pucelle, loin de toute tentative de délivrance."
+        },
+        {
+          "type": "h",
+          "texte": "L’évêque Cauchon"
+        },
+        {
+          "type": "p",
+          "texte": "L’homme qui va diriger le procès s’appelle [[Pierre Cauchon|fiche:cauchon]]. Il a une soixantaine d’années. Né à Reims, ancien recteur de l’Université de Paris, il est depuis toujours un partisan du duc de Bourgogne, puis des Anglais. Il a participé à la rédaction du traité de Troyes. Il siège au conseil du roi d’Angleterre, qui lui verse une pension."
+        },
+        {
+          "type": "p",
+          "texte": "Il est évêque de Beauvais. Or Compiègne, où Jeanne a été capturée, se trouve dans son diocèse : c’est ce qui lui permet de se dire compétent pour la juger. Mais il ne peut même plus entrer dans sa ville épiscopale : à l’été 1429, dans l’élan qui a suivi le sacre, les habitants de Beauvais se sont ralliés à Charles VII et l’ont chassé. Il a donc une revanche à prendre, et une carrière à servir. Il convoite le siège d’archevêque de Rouen, alors vacant."
+        },
+        {
+          "type": "encadre",
+          "titre": "Un procès d’Église, voulu par les Anglais",
+          "texte": "Le procès de Jeanne est un « procès en matière de foi », selon la procédure de l’Inquisition. Il a deux juges : l’évêque du lieu, Cauchon, et un représentant de l’inquisiteur de France, le dominicain Jean Le Maistre, qui ne siège qu’à contrecœur, à partir de la mi-mars. Un « promoteur », Jean d’Estivet, tient le rôle de l’accusation. Des notaires rédigent le compte rendu. Et des dizaines d’« assesseurs », théologiens et juristes, donnent leur avis, sans voter la sentence : plus d’une centaine au total, dont beaucoup viennent de l’Université de Paris.\n\nDans ce type de procès, l’accusé n’a pas d’avocat, et le but est d’obtenir son aveu et son repentir. Mais celui-ci a une particularité : il est entièrement organisé et payé par le gouvernement anglais, qui garde la prisonnière dans un château royal, sous la surveillance de ses soldats, au lieu de la confier à une prison d’Église, comme le voulait la règle."
+        },
+        {
+          "type": "h",
+          "texte": "La cellule"
+        },
+        {
+          "type": "p",
+          "texte": "Jeanne est enfermée dans une tour du château de Rouen. Le jour, des fers aux pieds ; la nuit, une chaîne qui l’attache à son lit. Trois soldats anglais restent en permanence dans sa cellule, deux autres devant la porte. Ce sont des hommes grossiers, qui l’insultent et la tourmentent. Le gouverneur du château, le comte de Warwick, est responsable de sa garde."
+        },
+        {
+          "type": "p",
+          "texte": "Pendant ce temps, Cauchon prépare l’accusation. Il fait enquêter à Domrémy et dans les environs sur la jeunesse de Jeanne, dans l’espoir d’y trouver des pratiques de sorcellerie. L’enquête ne rapporte rien d’utile, et ses résultats ne figurent pas au dossier. Il fait vérifier une nouvelle fois sa virginité, sous l’autorité de la duchesse de Bedford : elle est confirmée. On ne pourra donc pas l’accuser d’avoir eu commerce avec le diable, comme on le disait des sorcières."
+        },
+        {
+          "type": "p",
+          "texte": "Selon des témoignages recueillis bien plus tard, Cauchon aurait même introduit auprès d’elle un faux compagnon d’infortune, un prêtre nommé Nicolas Loiseleur, qui se faisait passer pour un prisonnier originaire de Lorraine. Il recevait ses confidences et la conseillait, pendant que des notaires, cachés, écoutaient."
+        },
+        {
+          "type": "p",
+          "texte": "Le 9 janvier 1431, le procès s’ouvre officiellement. Six semaines plus tard, le 21 février, Jeanne comparaît pour la première fois."
+        },
+        {
+          "type": "encadre",
+          "titre": "Jeanne savait-elle lire et écrire ?",
+          "texte": "Devant ses juges, Jeanne affirme ne savoir « ni A ni B ». Elle ne savait donc pas lire, comme la quasi-totalité des paysans de son temps. Ses lettres, elle les dictait à des clercs.\n\nPourtant, trois lettres conservées, envoyées aux habitants de Riom et de Reims en 1429 et 1430, portent une signature : « Jehanne », d’une écriture malhabile. Il est probable qu’elle avait appris, pendant ses mois de campagne, à tracer son nom. Certains historiens pensent qu’elle avait aussi commencé à apprendre à lire, mais rien ne permet de l’affirmer."
+        }
+      ]
+    },
+    {
+      "titre": "IV – Les interrogatoires",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Seule contre tous"
+        },
+        {
+          "type": "p",
+          "texte": "Pendant six séances publiques, du 21 février au 3 mars 1431, Jeanne est interrogée devant quarante à soixante assesseurs. Les questions fusent de tous côtés, à tel point qu’elle doit leur demander de parler l’un après l’autre. On passe sans transition de son enfance à ses voix, de ses habits à son étendard, de la guerre aux fées. On revient sur une question déjà posée, des jours plus tard, pour la prendre en défaut. Elle répond avec une assurance, une mémoire et parfois un humour qui stupéfient les témoins."
+        },
+        {
+          "type": "p",
+          "texte": "Les juges lui demandent son nom. Au village, répond-elle, on l’appelait Jeannette ; depuis qu’elle est venue en France, on l’appelle Jeanne. Son âge ? Environ dix-neuf ans. Elle sait son Notre Père et son Je vous salue Marie, qu’elle a appris de sa mère, mais elle refuse de les réciter devant l’évêque, sauf s’il l’entend en confession. C’est sa façon de lui rappeler qu’il est d’abord un prêtre. Elle demande aussi à pouvoir entendre la messe. On le lui refuse, à cause de ses habits d’homme."
+        },
+        {
+          "type": "p",
+          "texte": "Plus tard, plusieurs de ses juges eux-mêmes reconnaîtront qu’ils n’auraient pas su répondre aussi bien à certaines questions. Jeanne réclame d’ailleurs souvent un délai : « Donnez-moi jusqu’à demain », « Passez outre », « Cela ne touche point votre procès ». Elle rappelle à l’évêque qu’il prend un grand risque en la jugeant."
+        },
+        {
+          "type": "citation",
+          "texte": "Vous dites que vous êtes mon juge ; avisez bien de ce que vous faites, car en vérité je suis envoyée de par Dieu, et vous vous mettez en grand danger.",
+          "source": "Jeanne à Pierre Cauchon, procès de condamnation (février 1431)."
+        },
+        {
+          "type": "h",
+          "texte": "Le piège de la grâce"
+        },
+        {
+          "type": "p",
+          "texte": "Le 24 février, un théologien, Jean Beaupère, lui pose une question redoutable : « Savez-vous si vous êtes en la grâce de Dieu ? » C’est un piège. Si elle répond oui, elle prétend connaître ce que seul Dieu sait, et c’est de l’orgueil, peut-être de l’hérésie. Si elle répond non, elle avoue qu’elle n’est pas en état de grâce, et donc que ses voix ne viennent pas de Dieu. Un assesseur proteste : la question est trop difficile pour l’accusée. Jeanne répond :"
+        },
+        {
+          "type": "citation",
+          "texte": "Si je n’y suis, Dieu m’y veuille mettre ; et si j’y suis, Dieu m’y veuille tenir.",
+          "source": "Jeanne, procès de condamnation, 24 février 1431."
+        },
+        {
+          "type": "p",
+          "texte": "Selon le témoignage du principal notaire, [[Guillaume Manchon|fiche:manchon]], ceux qui l’interrogeaient restèrent « bien stupéfaits »."
+        },
+        {
+          "type": "h",
+          "texte": "Les voix, les fées et l’étendard"
+        },
+        {
+          "type": "p",
+          "texte": "Ses juges veulent avant tout savoir d’où viennent ses voix. Comment sont faits les saints qui lui apparaissent ? Saint Michel était-il nu ? « Pensez-vous que Dieu n’ait pas de quoi le vêtir ? » Avait-il des cheveux ? « Pourquoi les lui aurait-on coupés ? » Sainte Catherine et sainte Marguerite parlent-elles anglais ? « Pourquoi parleraient-elles anglais, puisqu’elles ne sont pas du parti des Anglais ? »"
+        },
+        {
+          "type": "p",
+          "texte": "On l’interroge longuement sur un vieil arbre, près de Domrémy, qu’on appelle l’arbre des Dames ou l’arbre des fées, où les enfants du village dansaient et suspendaient des guirlandes de fleurs au printemps. Les juges espèrent y trouver la trace d’un culte païen. Jeanne raconte qu’elle y est allée avec les autres filles, mais qu’elle n’y a jamais vu de fées. On lui demande si elle a porté sur elle une mandragore, une racine utilisée par les sorcières. Elle répond qu’elle n’en a jamais eu."
+        },
+        {
+          "type": "p",
+          "texte": "Pourquoi son étendard était-il porté près de l’autel, à Reims, plutôt que ceux des autres capitaines ? « Il avait été à la peine, c’était bien raison qu’il fût à l’honneur. » Dieu hait-il les Anglais ? « De l’amour ou de la haine que Dieu a pour les Anglais, je ne sais rien ; mais je sais bien qu’ils seront boutés hors de France, excepté ceux qui y mourront. »"
+        },
+        {
+          "type": "p",
+          "texte": "On l’interroge aussi sur ses anneaux. Elle en avait deux. L’un, donné par son frère, lui a été pris par l’évêque. L’autre, offert par ses parents, porte les mots « Jhesus Maria ». Les juges soupçonnent un objet magique, qu’elle aurait utilisé pour guérir des malades. Jeanne répond qu’elle n’a jamais guéri personne avec ses anneaux, et demande qu’on lui rende celui de son frère, ou qu’on le donne à l’Église."
+        },
+        {
+          "type": "p",
+          "texte": "Les juges reviennent aussi sur sa capture. Ses voix l’avaient-elles prévenue ? Oui, répond Jeanne : pendant la semaine de Pâques 1430, sur les fossés de Melun, elles lui ont annoncé qu’elle serait prise avant la Saint-Jean d’été, qu’il devait en être ainsi, et qu’elle ne devait pas s’en effrayer. Mais elles ne lui ont dit ni le jour ni l’heure. Si elle l’avait su, dit-elle, elle ne serait pas sortie de Compiègne ce jour-là."
+        },
+        {
+          "type": "encadre",
+          "titre": "Pourquoi l’habit d’homme ?",
+          "texte": "Aucun reproche ne revient aussi souvent dans le procès que celui de porter des vêtements d’homme. Pour les juges, c’est une faute grave : la Bible, dans le Deutéronome, interdit à la femme de porter des habits d’homme. Jeanne refuse pourtant de le quitter, sauf si Dieu le lui commande.\n\nSes raisons sont sans doute à la fois religieuses et pratiques. Elle dit avoir pris cet habit sur l’ordre de ses voix, pour accomplir sa mission. Pour une jeune fille qui vit au milieu des soldats, les chausses solidement attachées au pourpoint étaient aussi une protection contre les violences. En prison, enfermée avec des gardiens hostiles, elle avait les mêmes raisons de les garder. Les témoignages recueillis plus tard évoqueront des tentatives de viol."
+        },
+        {
+          "type": "h",
+          "texte": "L’Église militante"
+        },
+        {
+          "type": "p",
+          "texte": "Après le 3 mars, Cauchon décide de poursuivre à huis clos, dans la cellule de Jeanne, devant quelques assesseurs seulement. Les questions se concentrent alors sur un point décisif. Les juges distinguent l’Église triomphante, celle de Dieu et des saints au ciel, et l’Église militante, celle du pape, des évêques et des docteurs sur terre. Jeanne accepte-t-elle de soumettre ses actes et ses paroles au jugement de l’Église militante, c’est-à-dire, ici, au leur ?"
+        },
+        {
+          "type": "p",
+          "texte": "Jeanne répond qu’elle aime l’Église et veut la soutenir de tout son pouvoir. Mais pour ce qui est de ses voix et de ce qu’elle a fait sur leur ordre, elle s’en rapporte à Dieu, qui l’a envoyée. Elle demande à être conduite devant le pape. On ne lui répond pas. Pour ses juges, ce refus de se soumettre est la preuve qu’elle place sa propre révélation au-dessus de l’autorité de l’Église : c’est le cœur de l’hérésie."
+        }
+      ]
+    },
+    {
+      "titre": "V – L’abjuration",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Soixante-dix articles, puis douze"
+        },
+        {
+          "type": "p",
+          "texte": "Fin mars, le promoteur Jean d’Estivet lit devant Jeanne un acte d’accusation de soixante-dix articles. On y trouve de tout : la sorcellerie, les fées, la mandragore, les habits d’homme, le saut de Beaurevoir, la violence de la guerre, l’orgueil, le refus de se soumettre à l’Église. Jeanne répond article par article, niant la plupart des accusations."
+        },
+        {
+          "type": "p",
+          "texte": "Ce texte interminable est ensuite résumé en douze articles, beaucoup plus courts, qui déforment souvent ses réponses. Ces douze articles sont envoyés pour avis aux assesseurs, puis à l’Université de Paris. En mai, la réponse de l’Université est accablante : les voix de Jeanne sont des « inventions mensongères » ou viennent d’esprits malins, et elle est schismatique, apostate, menteuse et devineresse. Jeanne, elle, n’a jamais eu connaissance du texte exact qu’on a soumis à l’Université."
+        },
+        {
+          "type": "p",
+          "texte": "Tous les clercs ne sont pas d’accord. Un juriste normand réputé, Jean Lohier, déclare que le procès ne vaut rien : il se déroule à huis clos, dans un château, les assesseurs ne sont pas libres, et l’on juge à travers Jeanne l’honneur du roi de France sans l’avoir entendu. Cauchon s’emporte. Lohier quitte Rouen, et le royaume, pour ne pas y laisser la vie. Un autre clerc, Nicolas de Houppeville, qui conteste la compétence de l’évêque, est jeté quelque temps en prison. Les autres ont compris la leçon."
+        },
+        {
+          "type": "p",
+          "texte": "En avril, Jeanne tombe gravement malade, après avoir mangé, dit-elle, une carpe envoyée par l’évêque. Elle a de la fièvre et des vomissements. Les Anglais s’inquiètent : le comte de Warwick fait venir des médecins et leur ordonne de la soigner à tout prix, car le roi ne veut pas qu’elle meure de mort naturelle. Il l’a achetée cher, et il entend qu’elle soit brûlée."
+        },
+        {
+          "type": "h",
+          "texte": "La salle de torture"
+        },
+        {
+          "type": "p",
+          "texte": "Le 9 mai, on conduit Jeanne dans la grosse tour du château, le donjon. Les instruments de torture sont là, et le bourreau aussi. On la menace de les employer si elle ne dit pas la vérité. Elle ne cède pas."
+        },
+        {
+          "type": "citation",
+          "texte": "Vraiment, si vous me deviez faire arracher les membres et faire partir l’âme hors du corps, je ne vous dirais autre chose ; et si je vous en disais quelque chose, après je dirais toujours que vous me l’auriez fait dire par force.",
+          "source": "Jeanne, procès de condamnation, 9 mai 1431."
+        },
+        {
+          "type": "p",
+          "texte": "Quelques jours plus tard, Cauchon consulte une douzaine d’assesseurs. La plupart jugent la torture inutile : elle n’apporterait rien de plus et risquerait de discréditer le procès. Seuls trois votent pour. Le donjon où s’est déroulée la scène existe toujours à Rouen : c’est la seule partie du château qui subsiste, et on l’appelle aujourd’hui la tour Jeanne-d’Arc."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/proces-jeanne/rouen.svg",
+          "legende": "Rouen en 1431 : les lieux du procès, de l’emprisonnement et de la mort de Jeanne d’Arc.",
+          "credit": "Schéma HistoriAxe"
+        },
+        {
+          "type": "h",
+          "texte": "Le cimetière Saint-Ouen"
+        },
+        {
+          "type": "p",
+          "texte": "Le jeudi 24 mai 1431, on conduit Jeanne au cimetière de l’abbaye de Saint-Ouen. Deux estrades ont été dressées. Sur l’une siègent les juges, des prélats, le cardinal de Winchester, oncle du roi d’Angleterre. Sur l’autre, Jeanne, face à une grande foule. Plus loin attend la charrette du bourreau. Un prédicateur, Guillaume Érard, prononce un long sermon contre elle. Quand il s’en prend à Charles VII, qu’il traite d’hérétique pour s’être appuyé sur elle, Jeanne l’interrompt : « Parlez de moi, mais ne parlez pas du roi ! Il est bon chrétien. »"
+        },
+        {
+          "type": "p",
+          "texte": "Puis on la somme une dernière fois de se soumettre à l’Église. Cauchon commence à lire la sentence qui la condamne et la livre au bras séculier, c’est-à-dire au bûcher. Au milieu de la lecture, épuisée, terrifiée, pressée de toutes parts, Jeanne cède. Elle accepte de signer une « cédule d’abjuration » par laquelle elle reconnaît ses erreurs et promet de quitter l’habit d’homme. Elle trace son signe au bas du document."
+        },
+        {
+          "type": "p",
+          "texte": "Ce qu’elle a réellement signé est l’un des mystères du procès. Selon plusieurs témoins entendus plus tard, la cédule qu’on lui a lue était courte, à peu près de la longueur d’un Notre Père. Celle qui figure dans le compte rendu officiel est un long texte où elle reconnaît avoir inventé ses visions et blasphémé Dieu. Lui a-t-on fait signer un texte, puis en a-t-on substitué un autre ? Les historiens en débattent encore."
+        },
+        {
+          "type": "p",
+          "texte": "Cauchon lit alors une autre sentence. Jeanne échappe à la mort, mais elle est condamnée à la prison perpétuelle, « au pain de douleur et à l’eau d’angoisse ». Elle demande à être conduite dans une prison d’Église, gardée par des femmes. On la ramène au château, dans sa cellule, avec ses gardes anglais."
+        },
+        {
+          "type": "p",
+          "texte": "Dans le camp anglais, c’est la fureur. Des pierres volent vers les juges. Selon un témoin, le comte de Warwick se serait plaint que le roi était mal servi, puisque Jeanne échappait au feu. Et l’un des proches de Cauchon lui aurait répondu : « Ne vous inquiétez pas, nous la rattraperons bien. »"
+        }
+      ]
+    },
+    {
+      "titre": "VI – Le bûcher du Vieux-Marché",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Relapse"
+        },
+        {
+          "type": "p",
+          "texte": "Quatre jours plus tard, le dimanche 27 mai, Jeanne a repris ses habits d’homme. Pourquoi ? Les explications divergent. Selon un témoignage recueilli lors du procès en réhabilitation, ses gardiens lui auraient retiré pendant la nuit ses vêtements de femme et laissé seulement le sac contenant l’habit d’homme. D’autres témoins parleront de tentatives de viol de la part des gardes, voire d’un lord anglais. Jeanne elle-même donne une autre raison."
+        },
+        {
+          "type": "p",
+          "texte": "Le lundi 28 mai, Cauchon vient l’interroger dans sa cellule. Elle explique qu’on ne lui a pas tenu les promesses faites : elle devait aller à la messe et être délivrée de ses fers. Et surtout, elle dit que ses voix lui ont reproché sa trahison : en abjurant pour sauver sa vie, elle s’était damnée. « Ce que j’ai fait, je l’ai fait de peur du feu », dit-elle. Elle préfère mourir que de rester en prison dans ces conditions."
+        },
+        {
+          "type": "p",
+          "texte": "Pour les juges, l’affaire est entendue. Jeanne est [[relapse|fiche:relapse]] : elle est retombée dans l’hérésie qu’elle avait abjurée. Or le droit de l’Église est sans pitié pour les relapses : ils ne peuvent être pardonnés une seconde fois, et doivent être livrés au bras séculier. En sortant du château, Cauchon aurait lancé au comte de Warwick et aux Anglais qui l’attendaient, selon un témoin : « Faites bonne chère, c’en est fait ! »"
+        },
+        {
+          "type": "h",
+          "texte": "Le dernier matin"
+        },
+        {
+          "type": "p",
+          "texte": "Le mercredi 30 mai 1431, au petit matin, deux dominicains, Martin Ladvenu et Jean Toutmouillé, viennent annoncer à Jeanne qu’elle va mourir le jour même. Elle pleure, s’arrache les cheveux, s’écrie qu’elle aimerait mieux être décapitée sept fois que brûlée. Puis elle se confesse. Chose étonnante pour une hérétique condamnée, Cauchon l’autorise à communier."
+        },
+        {
+          "type": "p",
+          "texte": "Vers neuf heures, on la conduit en charrette jusqu’à la place du Vieux-Marché, escortée par plusieurs centaines de soldats anglais. Une foule immense s’y presse. Trois estrades ont été dressées : une pour les juges et les prélats, une pour le prédicateur, et une troisième, de plâtre, très haute, pour le bûcher. Sur un écriteau, on peut lire : « Jeanne, qui s’est fait nommer la Pucelle, menteresse, pernicieuse, abuseresse du peuple, devineresse, superstitieuse, blasphémeresse de Dieu… »"
+        },
+        {
+          "type": "p",
+          "texte": "Un théologien, Nicolas Midi, prêche un dernier sermon. Puis Cauchon lit la sentence qui la déclare relapse et hérétique, la rejette de l’Église et l’abandonne au bras séculier. On lui pose sur la tête une mitre de papier portant les mots « hérétique, relapse, apostate, idolâtre »."
+        },
+        {
+          "type": "p",
+          "texte": "Jeanne demande une croix. Un soldat anglais lui en fabrique une petite avec deux bouts de bois, qu’elle glisse sous ses vêtements, contre sa poitrine. Un dominicain, Isambart de La Pierre, va chercher le crucifix de l’église voisine et le tient devant ses yeux pendant qu’on l’attache au poteau. Le bourreau met le feu. Elle prie, appelle les saints. Ses derniers mots sont le nom de Jésus, qu’elle répète à grands cris."
+        },
+        {
+          "type": "p",
+          "texte": "Selon plusieurs témoins, beaucoup de gens pleurent dans la foule, et même parmi les juges et les Anglais. Avant de mourir, Jeanne a demandé à tous les prêtres présents de dire une messe pour son âme, et elle a pardonné à ceux qui lui avaient fait du mal."
+        },
+        {
+          "type": "p",
+          "texte": "Selon le témoignage du bourreau, Geoffroy Thérage, rapporté plus tard, son cœur ne voulut pas brûler. Ce qui restait de son corps fut jeté dans la Seine, pour que personne ne puisse en faire des reliques. Elle avait dix-neuf ans."
+        },
+        {
+          "type": "citation",
+          "texte": "Nous sommes tous perdus, car nous avons brûlé une sainte personne.",
+          "source": "Mot attribué à Jean Tressart, secrétaire du roi d’Angleterre, par un témoin du procès en réhabilitation."
+        },
+        {
+          "type": "p",
+          "texte": "Le gouvernement anglais fait aussitôt envoyer des lettres aux souverains et aux villes de la chrétienté pour annoncer la condamnation de la sorcière. Le jeune Henri VI sera sacré roi de France à Paris, en décembre 1431, à Notre-Dame. Mais personne n’y prête vraiment attention : le roi de France, aux yeux de la plupart des Français, a été sacré à Reims deux ans plus tôt."
+        }
+      ]
+    },
+    {
+      "titre": "Épilogue – De la sorcière à la sainte",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "La victoire de Charles VII"
+        },
+        {
+          "type": "p",
+          "texte": "La mort de Jeanne n’arrête pas le redressement de Charles VII. En 1435, par le [[traité d’Arras|evt:feod46]], le duc de Bourgogne se réconcilie avec lui. L’année suivante, le roi reprend Paris. Il réorganise l’État, crée un impôt permanent et une armée permanente, et affirme son autorité sur l’Église de France par la [[Pragmatique Sanction de Bourges|evt:feod47]], en 1438."
+        },
+        {
+          "type": "p",
+          "texte": "En 1449, ses troupes reprennent Rouen. L’année suivante, elles écrasent les Anglais à [[Formigny|evt:feod89]] et reconquièrent toute la Normandie. En 1453, la victoire de [[Castillon|evt:feod90]], en Guyenne, met fin à la guerre de Cent Ans. Les Anglais ne gardent plus que Calais. La prophétie de Jeanne s’est réalisée : ils ont été « boutés hors de France »."
+        },
+        {
+          "type": "h",
+          "texte": "Le procès en nullité"
+        },
+        {
+          "type": "p",
+          "texte": "Un problème demeure pourtant pour Charles VII : il doit son sacre à une jeune fille condamnée par l’Église comme hérétique et sorcière. Dès qu’il entre dans Rouen, il fait rechercher les documents du procès et ordonne, en 1450, une première enquête. Elle est suivie d’une seconde, conduite par un légat du pape, puis d’une [[procédure en bonne et due forme|fiche:nullite]]."
+        },
+        {
+          "type": "p",
+          "texte": "Pour ne pas paraître agir dans son propre intérêt, le roi laisse la famille de Jeanne prendre l’initiative. Le 7 novembre 1455, dans la cathédrale Notre-Dame de Paris, la mère de Jeanne, Isabelle, désormais une vieille femme, s’avance devant les juges désignés par le pape Calixte III et réclame justice pour sa fille. La scène est déchirante."
+        },
+        {
+          "type": "p",
+          "texte": "Les enquêteurs entendent environ cent quinze témoins : des amis d’enfance de Domrémy, des compagnons d’armes comme le bâtard d’Orléans, Dunois, des habitants d’Orléans, et surtout plusieurs anciens assesseurs et notaires du procès de Rouen. Ce sont leurs souvenirs, vingt-cinq ans plus tard, qui nous font connaître bien des scènes de ce récit : les conditions de détention, les pressions, l’abjuration, les derniers instants."
+        },
+        {
+          "type": "p",
+          "texte": "Le 7 juillet 1456, dans la grande salle du palais de l’archevêque de Rouen, les juges déclarent le [[procès de 1431 nul et sans valeur|evt:feod91]], pour fraude, calomnie et vices de procédure. Un exemplaire des douze articles d’accusation est lacéré publiquement. Des processions solennelles ont lieu à Rouen, et une croix est érigée sur la place du Vieux-Marché."
+        },
+        {
+          "type": "encadre",
+          "titre": "Comment sait-on tout cela ?",
+          "texte": "Le procès de Jeanne est l’un des mieux connus du Moyen Âge, grâce à deux sources exceptionnelles. La première est le compte rendu du procès de condamnation, rédigé par les notaires au fil des séances, d’abord en français, puis traduit en latin et mis en forme quelques années plus tard. On y lit les questions des juges et les réponses de Jeanne, souvent presque mot pour mot. Une partie de la minute française a été conservée, et plusieurs copies officielles du texte latin, établies quelques années après le procès, sont parvenues jusqu’à nous.\n\nLa seconde est le procès en nullité de 1455-1456, avec ses dizaines de témoignages. Ces deux sources doivent être lues avec prudence. La première a été rédigée sous le contrôle de Cauchon. La seconde a été réunie pour réhabiliter Jeanne, et ses témoins, dont certains avaient participé au premier procès, avaient tout intérêt à charger les morts, Cauchon en tête, et à minimiser leur propre rôle."
+        },
+        {
+          "type": "h",
+          "texte": "Les juges"
+        },
+        {
+          "type": "p",
+          "texte": "Pierre Cauchon n’a pas obtenu l’archevêché de Rouen, mais il est devenu évêque de Lisieux. Il est mort en 1442, subitement, pendant qu’on lui faisait la barbe. Le promoteur Jean d’Estivet aurait été retrouvé mort dans un fossé, peu après le procès. Ces fins ont longtemps été présentées comme des châtiments divins."
+        },
+        {
+          "type": "p",
+          "texte": "En 1436, une certaine Claude, épouse d’un chevalier, Robert des Armoises, se présente comme la Pucelle, échappée au bûcher. Les deux frères de Jeanne, semble-t-il, la reconnaissent, et la ville d’Orléans lui offre même des cadeaux. Il faut plusieurs années pour que l’imposture soit démasquée. C’est la preuve que beaucoup refusaient de croire Jeanne morte."
+        },
+        {
+          "type": "h",
+          "texte": "Une héroïne disputée"
+        },
+        {
+          "type": "p",
+          "texte": "Pendant des siècles, Jeanne reste surtout une héroïne locale, célébrée à Orléans chaque 8 mai. C’est au XIXe siècle qu’elle devient une figure nationale. L’historien Jules Michelet en fait l’incarnation du peuple de France. Un jeune chartiste, Jules Quicherat, publie de 1841 à 1849 l’intégralité des textes des deux procès, ce qui permet enfin de la connaître par ses propres mots."
+        },
+        {
+          "type": "p",
+          "texte": "Chacun alors revendique Jeanne. Les catholiques voient en elle une sainte, envoyée de Dieu. Les républicains, une fille du peuple trahie par son roi et brûlée par l’Église. Après la défaite de 1870 et la perte de l’Alsace-Lorraine, elle devient le symbole de la revanche, la Lorraine qui chasse l’envahisseur. L’Église la béatifie en 1909 et la canonise en 1920. La même année, la République instaure une fête nationale en son honneur, le deuxième dimanche de mai."
+        },
+        {
+          "type": "p",
+          "texte": "Les artistes, eux, n’ont jamais cessé de la représenter, et chacun à sa manière. Shakespeare en a fait une sorcière, dans une pièce consacrée au roi Henri VI. Voltaire s’en est moqué dans un poème satirique. Le poète allemand Schiller en a fait une héroïne romantique. Et en 1928, le cinéaste danois Carl Theodor Dreyer a tourné *La Passion de Jeanne d’Arc*, presque entièrement composé de gros plans sur les visages, en reprenant mot pour mot certaines répliques du procès."
+        },
+        {
+          "type": "p",
+          "texte": "Aujourd’hui encore, Jeanne d’Arc est l’une des figures les plus étudiées, les plus représentées et les plus disputées de l’histoire de France. Mais derrière les statues et les drapeaux, les textes du procès de Rouen nous laissent entendre une autre voix : celle d’une jeune fille de dix-neuf ans, seule devant ses juges, qui répondait sans se troubler à des docteurs en théologie, et qui n’a jamais renié, sinon un seul jour de terreur, ce qu’elle croyait vrai."
+        }
+      ]
+    }
+  ],
+  "fiches": {
+    "cauchon": {
+      "titre": "Pierre Cauchon",
+      "texte": "Né vers 1371 près de Reims, docteur en théologie, recteur de l’Université de Paris en 1403. Partisan du duc de Bourgogne, il participe aux négociations du traité de Troyes et devient évêque de Beauvais en 1420, puis conseiller du roi d’Angleterre Henri VI. Chassé de Beauvais en 1429, il préside en 1431 le procès de Jeanne d’Arc. Nommé évêque de Lisieux, il meurt en 1442. Son nom est resté synonyme de juge inique."
+    },
+    "armagnacs": {
+      "titre": "Armagnacs et Bourguignons",
+      "texte": "Les deux partis qui se déchirent en France au début du XVe siècle. Les Armagnacs tirent leur nom du comte Bernard VII d’Armagnac, beau-père du jeune duc d’Orléans, dont le père a été assassiné en 1407. Ils soutiennent ensuite le dauphin Charles, futur Charles VII. Les Bourguignons suivent le duc de Bourgogne, allié aux Anglais à partir de 1419. Leur réconciliation, au traité d’Arras en 1435, ouvre la voie à la victoire française."
+    },
+    "relapse": {
+      "titre": "Relapse",
+      "texte": "Dans le droit de l’Église, un hérétique qui a abjuré ses erreurs puis y est retombé. L’Église pardonnait une première fois à l’hérétique repentant, en lui imposant une pénitence, souvent la prison. Mais le relapse ne pouvait pas être pardonné une seconde fois : il était livré au « bras séculier », c’est-à-dire aux autorités laïques, qui le faisaient exécuter, généralement sur le bûcher."
+    },
+    "manchon": {
+      "titre": "Guillaume Manchon",
+      "texte": "Prêtre et notaire de l’officialité de Rouen, principal greffier du procès de 1431. Il rédige au jour le jour la minute en français des interrogatoires, puis participe à sa traduction en latin. Témoin clé du procès en nullité de 1456, il raconte les pressions subies par les notaires, et affirme avoir refusé d’écrire ce que Jeanne n’avait pas dit. Avec l’argent reçu pour son travail, dira-t-il, il s’est acheté un missel, pour prier pour elle."
+    },
+    "nullite": {
+      "titre": "Le procès en nullité",
+      "texte": "La procédure qui, de 1450 à 1456, réexamine le procès de 1431, à la demande de la famille de Jeanne et avec l’accord du pape Calixte III. Elle ne la proclame pas sainte : elle déclare seulement que le premier procès était nul, entaché de fraude et d’irrégularités. On l’appelle souvent « procès de réhabilitation ». Jeanne ne sera béatifiée qu’en 1909 et canonisée qu’en 1920."
+    }
+  },
+  "sources": [
+    "Procès de condamnation de Jeanne d’Arc, texte traduit et présenté par Pierre Champion, rééd. ; Régine Pernoud, Jeanne d’Arc par elle-même et par ses témoins, Seuil, 1962.",
+    "Colette Beaune, Jeanne d’Arc, Perrin, 2004.",
+    "Philippe Contamine, Olivier Bouzy et Xavier Hélary, Jeanne d’Arc. Histoire et dictionnaire, Robert Laffont, Bouquins, 2012.",
+    "Jules Michelet, Jeanne d’Arc (1841), rééd. Folio."
+  ]
+}

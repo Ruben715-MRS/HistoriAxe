@@ -1,0 +1,164 @@
+{
+  "recits": [
+    {
+      "id": "constantinople-1453",
+      "fichier": "assets/recits/constantinople-1453.json",
+      "titre": "La chute de Constantinople",
+      "sousTitre": "Cinquante-trois jours pour la fin d’un empire (1451-1453)",
+      "resume": "En 1453, Constantinople n’est plus que l’ombre d’elle-même, mais ses murailles n’ont jamais été franchies de force. Face à elle, un sultan de vingt et un ans, des canons géants et une idée folle : faire passer des navires par-dessus une colline. Récit du siège qui a mis fin à onze siècles d’Empire romain d’Orient.",
+      "periode": "Moyen Âge",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_tr_mehmed2.jpg",
+      "imageLegende": "Mehmed II, par Gentile Bellini (1480)",
+      "publie": "2026-11-11"
+    },
+    {
+      "id": "empire-inca",
+      "fichier": "assets/recits/empire-inca.json",
+      "titre": "La conquête de l’Empire inca",
+      "sousTitre": "Cent soixante-huit hommes contre un empire (1527-1572)",
+      "resume": "En 1532, une poignée d’aventuriers espagnols s’enfonce dans les Andes à la rencontre d’Atahualpa, maître d’un empire de plusieurs millions d’habitants qui vient de sortir d’une guerre civile. À Cajamarca, en une heure, tout bascule. Récit d’une conquête bien plus longue et plus complexe qu’on ne le croit.",
+      "periode": "Temps modernes",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_hispam_atahualpa.jpg",
+      "imageLegende": "Atahualpa, portrait du XIXe siècle",
+      "publie": "2026-11-12"
+    },
+    {
+      "id": "crise-cuba",
+      "fichier": "assets/recits/crise-cuba.json",
+      "titre": "La crise des missiles de Cuba",
+      "sousTitre": "Treize jours au bord de la guerre nucléaire (octobre 1962)",
+      "resume": "En octobre 1962, un avion espion américain photographie à Cuba des missiles nucléaires soviétiques braqués sur les États-Unis. Pendant treize jours, Kennedy et Khrouchtchev jouent la plus dangereuse partie de la guerre froide, sous l’œil d’un Fidel Castro prêt au pire. Récit d’une crise dont on n’a mesuré la vraie gravité que trente ans plus tard.",
+      "periode": "Époque contemporaine",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_us_kennedy.jpg",
+      "imageLegende": "John F. Kennedy en 1963",
+      "publie": "2026-11-12"
+    },
+    {
+      "id": "peste-noire",
+      "fichier": "assets/recits/peste-noire.json",
+      "titre": "La Peste noire",
+      "sousTitre": "La grande mortalité qui a changé le visage de l’Europe (1347-1353)",
+      "resume": "En octobre 1347, des galères génoises venues de la mer Noire accostent à Messine avec des marins mourants. En cinq ans, la peste tue un tiers, peut-être la moitié des Européens. D’où venait-elle ? Comment les hommes du Moyen Âge ont-ils tenté de la comprendre ? Récit d’une catastrophe que l’ADN des victimes éclaire aujourd’hui d’un jour nouveau.",
+      "periode": "Moyen Âge",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_it_boccace.jpg",
+      "imageLegende": "Boccace",
+      "publie": "2026-11-12"
+    },
+    {
+      "id": "proces-jeanne",
+      "fichier": "assets/recits/proces-jeanne.json",
+      "titre": "Le procès de Jeanne d’Arc",
+      "sousTitre": "Une jeune fille face à ses juges (Rouen, 1431)",
+      "resume": "En 1431, à Rouen, une jeune fille de dix-neuf ans qui ne sait ni lire ni écrire répond seule, pendant trois mois, aux questions de dizaines de théologiens. Elle a délivré Orléans et fait sacrer Charles VII ; les Anglais veulent la faire condamner comme hérétique. Récit d’un procès dont on connaît presque chaque mot.",
+      "periode": "Moyen Âge",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_fr_jeannedarc.jpg",
+      "imageLegende": "Jeanne d’Arc, enluminure du XVe siècle",
+      "publie": "2026-11-12"
+    },
+    {
+      "id": "debuts-nintendo",
+      "fichier": "assets/recits/debuts-nintendo.json",
+      "titre": "Les débuts de Nintendo",
+      "sousTitre": "Des cartes à jouer de Kyoto à la conquête du monde (1889-1989)",
+      "resume": "En 1889, un artisan de Kyoto fabrique des cartes à jouer décorées de fleurs. Un siècle plus tard, son entreprise domine le jeu vidéo mondial. Entre les deux : un patron autoritaire, un ingénieur bricoleur, un jeune dessinateur, un gorille, un plombier, et un jeu venu de Moscou. Récit d’une aventure industrielle hors du commun.",
+      "periode": "Époque contemporaine",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_jp_yamauchi.jpg",
+      "imageLegende": "Hiroshi Yamauchi",
+      "publie": "2026-11-12"
+    },
+    {
+      "id": "mur-berlin",
+      "fichier": "assets/recits/mur-berlin.json",
+      "titre": "La chute du mur de Berlin",
+      "sousTitre": "La nuit où tout a basculé (1961-1990)",
+      "resume": "Le 9 novembre 1989, un dirigeant est-allemand lit maladroitement un papier devant les caméras. Quelques heures plus tard, le Mur qui coupait Berlin depuis vingt-huit ans s’ouvre sans un coup de feu. Récit d’une année extraordinaire, où des millions de gens ordinaires ont cessé d’avoir peur.",
+      "periode": "Époque contemporaine",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_ru_gorbatchev.jpg",
+      "imageLegende": "Mikhaïl Gorbatchev",
+      "publie": "2026-11-12"
+    },
+    {
+      "id": "bar-kokhba",
+      "fichier": "assets/recits/bar-kokhba.json",
+      "titre": "La révolte de Bar Kokhba",
+      "sousTitre": "La dernière guerre des Juifs contre Rome (132-135)",
+      "resume": "En 1960, dans une grotte du désert de Judée, des archéologues découvrent des lettres signées « Shimon ben Kosiba ». Leur auteur a mené, dix-huit siècles plus tôt, la dernière grande révolte des Juifs contre Rome, face à l’empereur Hadrien. Messie pour les uns, « fils du mensonge » pour les autres : récit d’une guerre dont on ignore encore beaucoup, et qui a changé le visage du judaïsme.",
+      "periode": "Antiquité",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_es_hadrien.jpg",
+      "imageLegende": "Hadrien, tête colossale en marbre (IIe siècle)",
+      "publie": "2026-11-14"
+    },
+    {
+      "id": "israel-1948",
+      "fichier": "assets/recits/israel-1948.json",
+      "titre": "La création de l’État d’Israël",
+      "sousTitre": "Deux peuples, une terre, une guerre (1881-1949)",
+      "resume": "Le 14 mai 1948, à Tel-Aviv, David Ben Gourion proclame l’État d’Israël. Pour les Juifs, c’est l’aboutissement d’un rêve né cinquante ans plus tôt et une renaissance après la Shoah ; pour les Arabes de Palestine, c’est la Nakba, la catastrophe. Récit des cinquante années et de la guerre qui ont fait naître un État et des centaines de milliers de réfugiés.",
+      "periode": "Époque contemporaine",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_il_bengourion.jpg",
+      "imageLegende": "David Ben Gourion",
+      "publie": "2026-11-14"
+    },
+    {
+      "id": "affaire-dreyfus",
+      "fichier": "assets/recits/affaire-dreyfus.json",
+      "titre": "L’affaire Dreyfus",
+      "sousTitre": "Douze ans pour la vérité (1894-1906)",
+      "resume": "En 1894, un capitaine juif est condamné pour trahison sur la foi d’une ressemblance d’écriture, puis déporté sur un rocher au large de la Guyane. Le vrai traître est un autre, et l’armée le sait. Entre un officier qui refuse de se taire, un faux grossier et un article de Zola, récit de l’affaire qui a coupé la France en deux.",
+      "periode": "Époque contemporaine",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_fr_dreyfus.jpg",
+      "imageLegende": "Alfred Dreyfus en uniforme d’officier",
+      "publie": "2026-11-14"
+    }
+  ]
+}

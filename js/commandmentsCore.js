@@ -33,20 +33,6 @@
     }
 
     var SETS = [
-        // Les 54 parachiot, lues une par Chabbat sur l'année : classées par livre. Numérotation continue, de 1 à 54.
-        {
-            id: 'parachiot',
-            icon: '📑',
-            count: 54,
-            themeMenu: true,
-            groups: [
-                { id: 'genese', items: ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10', 'g11', 'g12'] },
-                { id: 'exode', items: ['e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'e8', 'e9', 'e10', 'e11'] },
-                { id: 'levitique', items: ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9', 'l10'] },
-                { id: 'nombres', items: ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n9', 'n10'] },
-                { id: 'deuteronome', items: ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9', 'd10', 'd11'] }
-            ]
-        },
         {
             id: 'noah',
             icon: '🌈',
@@ -72,21 +58,6 @@
             groups: [
                 { id: 'god', items: ['d1', 'd2', 'd3', 'd4', 'd5'] },       // la première table : entre l'homme et Dieu
                 { id: 'neighbor', items: ['d6', 'd7', 'd8', 'd9', 'd10'] }  // la seconde : entre l'homme et son prochain
-            ]
-        },
-        // Les cinq Méguilot : un livre par thème, un chapitre par élément. Chaque chapitre est numéroté dans son livre.
-        {
-            id: 'megilot',
-            icon: '📕',
-            count: 39,
-            themeMenu: true,
-            restartPerGroup: true,
-            groups: [
-                { id: 'shir', items: ['sh1', 'sh2', 'sh3', 'sh4', 'sh5', 'sh6', 'sh7', 'sh8'] },
-                { id: 'ruth', items: ['ru1', 'ru2', 'ru3', 'ru4'] },
-                { id: 'eikha', items: ['ei1', 'ei2', 'ei3', 'ei4', 'ei5'] },
-                { id: 'kohelet', items: ['ko1', 'ko2', 'ko3', 'ko4', 'ko5', 'ko6', 'ko7', 'ko8', 'ko9', 'ko10', 'ko11', 'ko12'] },
-                { id: 'esther', items: ['es1', 'es2', 'es3', 'es4', 'es5', 'es6', 'es7', 'es8', 'es9', 'es10'] }
             ]
         },
         {
@@ -135,37 +106,6 @@
                 { id: 'psoukim', items: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12'] }
             ]
         },
-        // Pirkei Avot : trois thèmes (les trois piliers, les qualités de 6:6, une sélection de maximes), chacun numéroté à partir de 1.
-        {
-            id: 'avot',
-            icon: '📚',
-            count: 65,
-            themeMenu: true,
-            restartPerGroup: true,
-            groups: [
-                // La référence est dans le titre du thème : elle n'est pas répétée sous chaque élément (hideRefs).
-                { id: 'piliers', items: ['p1', 'p2', 'p3'], hideRefs: true },
-                { id: 'qualites', hideRefs: true, items: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18', 'q19', 'q20', 'q21', 'q22', 'q23', 'q24', 'q25', 'q26', 'q27', 'q28', 'q29', 'q30', 'q31', 'q32', 'q33', 'q34', 'q35', 'q36', 'q37', 'q38', 'q39', 'q40', 'q41', 'q42', 'q43', 'q44', 'q45', 'q46', 'q47', 'q48'] },
-                // Les trois compléments de la formulation classique (49 à 51) : présentés à part, sans entrée de menu, numérotés à la suite.
-                { id: 'complements', items: ['q49', 'q50', 'q51'], continues: true, menu: false, hideRefs: true },
-                { id: 'maximes', items: ['x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'x7', 'x8', 'x9', 'x10', 'x11'] }
-            ]
-        },
-        // La Michna : six ordres, soixante-trois traités, numérotés de 1 à 63 dans l'ordre traditionnel. Chaque ordre a son résumé.
-        {
-            id: 'michna',
-            icon: '📘',
-            count: 63,
-            themeMenu: true,
-            groups: [
-                { id: 'zeraim', items: ['ber', 'peah', 'dem', 'kil', 'shv', 'ter', 'maa', 'mas', 'hal', 'org', 'bik'] },
-                { id: 'moed', items: ['sha', 'eru', 'pes', 'shk', 'yom', 'suk', 'bei', 'rhs', 'tan', 'meg', 'mkt', 'hag'] },
-                { id: 'nashim', items: ['yev', 'ket', 'ned', 'naz', 'sot', 'git', 'kid'] },
-                { id: 'nezikin', items: ['bkm', 'bmt', 'bba', 'san', 'mak', 'shu', 'edu', 'avz', 'avo', 'hor'] },
-                { id: 'kodashim', items: ['zev', 'men', 'hul', 'bek', 'ara', 'tem', 'ker', 'mei', 'tmd', 'mid', 'kin'] },
-                { id: 'tahorot', items: ['kel', 'oha', 'neg', 'par', 'toh', 'miq', 'nid', 'mac', 'zab', 'tvy', 'yad', 'ukz'] }
-            ]
-        }
     ];
 
     // Les 613 commandements : deux listes, les positifs (de 1 à 248) et les négatifs (de 1 à 365), regroupées par thème. Chaque regroupement

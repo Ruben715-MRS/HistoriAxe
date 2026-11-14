@@ -127,6 +127,40 @@ function applyLandscapeFlow() {
     return flow;
 }
 
+// Verrouillage de l'orientation de l'appareil, sur téléphone seulement : le paysage n'est permis que sur la frise
+// (screen-game), partout ailleurs l'appli reste en portrait. Les tablettes ne sont jamais verrouillées. Sur iPhone / iPad (Capacitor), via le plugin
+// @capacitor/screen-orientation ; sur le web, via screen.orientation.lock quand le navigateur l'autorise
+// (souvent seulement en plein écran), sinon sans effet. Ne touche pas à la disposition de la frise
+// elle-même (réglage « orientation » ci-dessus).
+let orientationLockState = null;
+
+// Téléphone = le petit côté de l'écran fait moins de 600 px (même seuil que largeScreenQuery) ; les tablettes
+// ne sont jamais verrouillées. screen.width/height ne dépendent pas de la rotation, contrairement à la fenêtre.
+function isPhoneDevice() {
+    const side = Math.min(window.screen ? screen.width : 0, window.screen ? screen.height : 0);
+    return side > 0 && side < 600;
+}
+
+function syncOrientationLock(screenId) {
+    const landscapeAllowed = screenId === 'screen-game' || !isPhoneDevice();
+    const wanted = landscapeAllowed ? 'any' : 'portrait';
+    if (orientationLockState === wanted) return;
+    orientationLockState = wanted;
+    try {
+        const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.ScreenOrientation;
+        if (plugin) {
+            const done = landscapeAllowed ? plugin.unlock() : plugin.lock({ orientation: 'portrait' });
+            if (done && done.catch) done.catch(() => { });
+        } else if (window.screen && screen.orientation) {
+            if (landscapeAllowed) { if (screen.orientation.unlock) screen.orientation.unlock(); }
+            else if (screen.orientation.lock) {
+                const r = screen.orientation.lock('portrait');
+                if (r && r.catch) r.catch(() => { });
+            }
+        }
+    } catch (e) { }
+}
+
 // Empreinte de la disposition appliquée à la dernière frise dessinée : la frise
 // n'est reconstruite que si elle change (la rotation ou le redimensionnement
 // d'une fenêtre déclenchent de nombreux événements, qui ne changent rien).
@@ -254,6 +288,7 @@ function markTimelineRows() {
 }
 
 function renderSettingsUI() {
+    if (typeof renderStreakRestSettings === 'function') renderStreakRestSettings();
     document.querySelectorAll('#settings-view-profile button').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.value === currentViewProfile());
     });
@@ -463,3 +498,107 @@ function initSettingsControls() {
     });
 }
 
+
+
+// --- Jours de repos de la série (voir js/streakCore.js) ---------------------------------------------------------------
+
+function streakRestWeekdayName(wd) {
+    const lang = (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr';
+    // 2026-11-01 est un dimanche : on en tire le nom abrégé de chaque jour de la semaine.
+    return new Intl.DateTimeFormat(lang, { weekday: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 10, 1 + wd)));
+}
+
+function streakRestCurrentRule() {
+    const rest = streakRestLoad();
+    const rule = StreakCore.ruleAt(rest, getStreakDayString());
+    return { weekdays: rule ? rule.weekdays : [], calendar: rule ? rule.calendar : '' };
+}
+
+function streakRestSetRule(weekdays, calendar) {
+    streakRestSave(StreakCore.setRule(streakRestLoad(), getStreakDayString(), weekdays, calendar));
+    streakRestAfterChange();
+}
+
+// Une modification des jours de repos : sauvegarde cloud, fiche publique à jour, écran de réglages redessiné.
+function streakRestAfterChange() {
+    if (typeof syncPushProgress === 'function') syncPushProgress();
+    if (typeof syncLeagueLevel === 'function') syncLeagueLevel();
+    renderStreakRestSettings();
+}
+
+function streakRestToggleWeekday(wd) {
+    const rule = streakRestCurrentRule();
+    const set = rule.weekdays.slice();
+    const i = set.indexOf(wd);
+    const status = document.getElementById('settings-rest-status');
+    status.textContent = '';
+    if (i >= 0) set.splice(i, 1);
+    else if (set.length >= StreakCore.MAX_WEEKDAYS) { status.textContent = t('streak_rest.weekdays_max', { n: StreakCore.MAX_WEEKDAYS }); return; }
+    else set.push(wd);
+    streakRestSetRule(set, rule.calendar);
+}
+
+function streakRestSetCalendar(calendar) {
+    streakRestSetRule(streakRestCurrentRule().weekdays, calendar);
+}
+
+function streakRestDateLabel(day) {
+    const lang = (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr';
+    return new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(day + 'T12:00:00Z'));
+}
+
+function streakRestAddLeave() {
+    const from = document.getElementById('settings-rest-from').value;
+    const to = document.getElementById('settings-rest-to').value || from;
+    const status = document.getElementById('settings-rest-status');
+    const res = StreakCore.addLeave(streakRestLoad(), from, to, getStreakDayString());
+    if (!res.ok) { status.textContent = t('streak_rest.leave_err_' + res.reason); return; }
+    streakRestSave(res.rest);
+    document.getElementById('settings-rest-from').value = '';
+    document.getElementById('settings-rest-to').value = '';
+    streakRestAfterChange();
+    document.getElementById('settings-rest-status').textContent = t('streak_rest.leave_saved');
+}
+
+function streakRestRemoveLeave(from, to) {
+    streakRestSave(StreakCore.removeLeave(streakRestLoad(), from, to));
+    streakRestAfterChange();
+}
+
+function renderStreakRestSettings() {
+    const host = document.getElementById('settings-rest-weekdays');
+    if (!host || typeof StreakCore === 'undefined') return;
+    const rule = streakRestCurrentRule();
+    host.innerHTML = '';
+    [1, 2, 3, 4, 5, 6, 0].forEach(wd => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const on = rule.weekdays.indexOf(wd) >= 0;
+        btn.className = 'rest-weekday' + (on ? ' active' : '');
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.textContent = streakRestWeekdayName(wd);
+        btn.onclick = () => streakRestToggleWeekday(wd);
+        host.appendChild(btn);
+    });
+    document.querySelectorAll('#settings-rest-calendar button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.value === rule.calendar);
+        btn.onclick = () => streakRestSetCalendar(btn.dataset.value);
+    });
+    const today = getStreakDayString();
+    document.getElementById('settings-rest-from').min = today;
+    document.getElementById('settings-rest-to').min = today;
+    const list = document.getElementById('settings-rest-leaves');
+    list.innerHTML = '';
+    streakRestLoad().leaves.filter(l => l.to >= today).forEach(l => {
+        const li = document.createElement('li');
+        const label = document.createElement('span');
+        label.textContent = l.from === l.to ? streakRestDateLabel(l.from) : streakRestDateLabel(l.from) + ' → ' + streakRestDateLabel(l.to);
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'team-copy';
+        del.textContent = t('streak_rest.leave_remove');
+        del.onclick = () => streakRestRemoveLeave(l.from, l.to);
+        li.append(label, del);
+        list.appendChild(li);
+    });
+}

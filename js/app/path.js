@@ -113,8 +113,8 @@ function pathWorldTitle(world) {
 // Barre de récompenses et salut de Clio, en tête de l'écran des catégories.
 // `layout` : la disposition du profil d'accueil (js/viewProfileCore.js) ; le bandeau des pièces et la phrase de Clio
 // n'apparaissent que dans les profils qui les gardent.
+// La barre des récompenses n'est plus en tête : elle suit les boutons ronds, en une ligne (voir initCategories).
 function renderHomeHeader(container, layout) {
-    if (layout.rewardsBar && typeof renderRewardsBar === 'function') renderRewardsBar(container, 'screen-categories');
     const greeting = layout.greeting && typeof clioHomeGreeting === 'function' ? clioHomeGreeting() : null;
     if (greeting) container.appendChild(greeting);
 }
@@ -127,6 +127,11 @@ function renderPathCard(container) {
     card.className = 'resume-card path-card';
     card.id = 'btn-path';
     const stars = pathTotalStars(target.progress);
+    // La série de victoires (niveaux du Chemin réussis d'affilée) : sur la carte du Chemin, dès qu'une série est en cours.
+    const streak = typeof rewardsState === 'function' ? rewardsState().streak.current : 0;
+    const streakHtml = streak > 0
+        ? ` · <span class="path-card-streak${streak >= 2 ? ' is-hot' : ''}" title="${escapeHtml(t('rewards.streak_tip'))}" aria-label="${escapeHtml(t('rewards.streak_aria', { count: streak }))}">⚡︎ ${streak}</span>`
+        : '';
     const sub = target.level
         ? (target.level.boss
             ? pathLevelTitle(target.world, target.level)
@@ -135,7 +140,7 @@ function renderPathCard(container) {
     card.innerHTML = `
         <span class="resume-card-icon" aria-hidden="true">🛤️</span>
         <span class="resume-card-text">
-            <small class="resume-card-kicker">${escapeHtml(target.world ? pathWorldTitle(target.world) : t('path.title'))} · ★ ${stars}/${pathTotalMaxStars()}</small>
+            <small class="resume-card-kicker">${escapeHtml(target.world ? pathWorldTitle(target.world) : t('path.title'))} · ★ ${stars}/${pathTotalMaxStars()}${streakHtml}</small>
             <strong class="resume-card-title"></strong>
         </span>`;
     card.querySelector('.resume-card-title').textContent = sub;
@@ -457,6 +462,11 @@ function pathOpenSheet(levelId) {
             btn.onclick = () => window[side.open]('screen-path');
         }
     });
+
+    // La leçon de fin de niveau se relit depuis la fiche, une fois le niveau réussi.
+    const recapBtn = document.getElementById('path-sheet-recap');
+    recapBtn.classList.toggle('hidden', !(stars > 0 && typeof openLevelRecap === 'function'));
+    recapBtn.onclick = () => openLevelRecap(level.id, 'screen-path', []);
 
     const sheet = document.getElementById('path-sheet');
     sheet.classList.remove('hidden');

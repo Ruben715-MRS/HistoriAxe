@@ -93,6 +93,11 @@ function showScreen(screenId, direction) {
         arcadeScope = null;
         if (typeof arcadeFocusLeave === 'function') arcadeFocusLeave();
     }
+    // Retour à l'accueil (après un défi, un outil…) : l'éclat du bouton « Défis » et le bandeau « Aujourd'hui » se mettent à jour.
+    if (screenId === 'screen-categories') {
+        if (typeof refreshHomeChallenges === 'function') refreshHomeChallenges();
+        if (typeof refreshHomeToday === 'function') refreshHomeToday();
+    }
     if (pendingFadeSwitch) {
         clearTimeout(pendingFadeSwitch);
         pendingFadeSwitch = null;
@@ -127,6 +132,7 @@ function showScreen(screenId, direction) {
     document.querySelectorAll('.onboarding-overlay').forEach(el => el.remove());
     const targetScreen = document.getElementById(screenId);
     targetScreen.classList.remove('hidden');
+    if (typeof syncOrientationLock === 'function') syncOrientationLock(screenId);
 
     // Glissement vers la droite quand on ouvre (catégorie → sous-catégories/thèmes),
     // vers la gauche quand on revient en arrière. On retire d'abord les classes pour
@@ -153,6 +159,7 @@ function showScreen(screenId, direction) {
     if (screenId === 'screen-subcategories') initSubcategories();
     if (screenId === 'screen-themes') initThemes();
     if (screenId === 'screen-axes') initAxes();
+    if (screenId === 'screen-custom-theme') renderCustomWorkshop();
     if (screenId === 'screen-revision-hub') initRevisionHub();
     if (screenId === 'screen-gallery') initGallery();
     if (screenId === 'screen-atlas') initAtlas();
@@ -174,7 +181,10 @@ function showScreen(screenId, direction) {
         // tout en bas, ou qu'un nombre se retrouve seul en fin de ligne,
         // coupé du mot qu'il qualifie (voir .modes-header-subtitle en CSS).
         let subtitle = '';
-        if (revisionMode) {
+        if (revisionMode && revisionKind === 'recit' && recitCurrent) {
+            titleEl.innerText = t('recits.quiz_title', { titre: recitCurrent.titre });
+            subtitle = t('recits.quiz_subtitle', { count: revisionEvents.length });
+        } else if (revisionMode) {
             titleEl.innerText = t('revision.targeted_title', { count: revisionEvents.length });
         } else if (essentialFilterActive) {
             const theme = getCurrentTheme();
@@ -182,7 +192,7 @@ function showScreen(screenId, direction) {
             subtitle = t('modes.essential_summary_subtitle', { count: theme.essentiel.length });
         } else if (axisFilterActive) {
             const theme = getCurrentTheme();
-            const count = theme.events.filter(e => selectedAxes.has(e.axe)).length;
+            const count = theme.events.filter(e => selectedAxes.has(e.axe || NO_AXIS)).length;
             titleEl.innerText = theme.nom;
             subtitle = t('modes.axis_summary_subtitle', { axesCount: selectedAxes.size, eventsCount: count });
         } else {
@@ -192,6 +202,12 @@ function showScreen(screenId, direction) {
             subtitleEl.innerText = subtitle;
             subtitleEl.classList.toggle('hidden', !subtitle);
         }
+        // Thème personnalisé : l'atelier remplace la tuile « Ajouter un événement ».
+        const inCustomTheme = !revisionMode && !!(getCurrentTheme() && getCurrentTheme().isCustom);
+        const addTile = document.getElementById('mode-card-add-event');
+        const editTile = document.getElementById('mode-card-edit-theme');
+        if (addTile) addTile.classList.toggle('hidden', inCustomTheme);
+        if (editTile) editTile.classList.toggle('hidden', !inCustomTheme);
         renderRoundLengthPicker();
         updateModeLocks();
         updateWhoisCard();
@@ -217,6 +233,10 @@ function screenAfterGame() {
         // l'écran de navigation exact d'où il a été lancé (voir
         // js/geoMap.js: startGeoModeFromNode) plutôt qu'à screen-themes.
         target = geoReturnScreen || 'screen-themes';
+    } else if (revisionMode && revisionKind === 'recit') {
+        // Le quiz de fin d'un récit (js/app/recits.js) ramène au récit.
+        target = 'screen-recit';
+        revisionKind = 'weak';
     } else if (revisionMode) {
         target = 'screen-revision-hub';
     } else if (dailyChallengeMode || weeklyChallengeMode || isSimultaneityChallenge()) {
@@ -413,7 +433,10 @@ function replayCurrentGame() {
         return;
     }
     if (revisionMode) {
-        if (revisionKind === 'due') {
+        if (revisionKind === 'recit') {
+            // Le quiz d'un récit se rejoue sur les mêmes événements.
+            revisionEvents = shuffleArray(recitQuizEvents.slice());
+        } else if (revisionKind === 'due') {
             // Ce qui reste dû après la partie (les réussites ont repoussé les échéances) : on rejoue la suite.
             const due = getDueEvents().map(item => item.event);
             revisionEvents = shuffleArray(due.slice(0, revisionRequestedSize || due.length));

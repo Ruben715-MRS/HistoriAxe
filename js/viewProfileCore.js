@@ -23,21 +23,31 @@
     const DEFAULT_PROFILE = 'culture';
 
     // Les boutons ronds de l'accueil, par rangée. Les clés sont lues par js/app/categories.js.
-    const ALL_ROW_1 = ['favoris', 'daily', 'discover', 'resume'];
-    const ALL_ROW_2 = ['revision', 'arcade', 'tools', 'atlas'];
-    // Profil « Religieux » : les sections de « Bible et tradition » de l'Atelier (clés = identifiants d'outil de
-    // js/app/tools.js), puis l'Atelier lui-même en dernier. « dictionaries » n'est pas un outil : c'est un bouton qui déplie
-    // le choix entre les deux dictionnaires, hébreu (outil `lexicon`) et araméen (outil `gemara`), comme « Défis » (voir js/app/categories.js).
-    const RELIGIEUX_ROW_1 = ['commandments', 'dictionaries', 'gematria', 'religiousGames'];
-    const RELIGIEUX_ROW_2 = ['biblical', 'genealogy', 'measures', 'korbanot'];
+    // Tout public et Scolaire : la première rangée, ce qu'on fait chaque jour (les Défis en tête, qui comptent dans les
+    // classements) ; la seconde, l'exploration.
+    const ALL_ROW_1 = ['daily', 'resume', 'revision', 'arcade'];
+    const ALL_ROW_2 = ['discover', 'tools', 'atlas', 'favoris'];
+    // Profil « Religieux » : les outils de « Bible et tradition » de l'Atelier (clés = identifiants d'outil de js/app/tools.js),
+    // en trois rangées thématiques : lire et étudier, le temps et l'espace, la loi et la pratique. Les vingt outils y sont
+    // tous, directement ou dans le volet d'un bouton (trois choix au plus, sur une ligne) ; Siddour et Zmanim, d'usage
+    // quotidien, sont à part, dans le bandeau « Aujourd'hui » au-dessus (`today`). « dictionaries » n'est pas un outil : c'est
+    // un bouton qui déplie le choix entre les deux dictionnaires, hébreu (`lexicon`) et araméen (`gemara`), comme « Défis ».
+    const RELIGIEUX_ROW_1 = ['commandments', 'library', 'dictionaries', 'gematria'];
+    const RELIGIEUX_ROW_2 = ['hebrewCalendar', 'biblical', 'genealogy', 'mishkan'];
+    const RELIGIEUX_ROW_3 = ['korbanot', 'foodlaws', 'measures', 'religiousGames'];
 
+    // recitsCard : la carte « Récits » de l'accueil (js/app/recits.js), le récit à lire ou à reprendre. Sans elle (profil
+    // « Religieux »), les récits restent dans l'Atelier.
     const LAYOUTS = {
         // Accueil complet, tel qu'il était : aucun élément masqué. C'est aussi le profil des joueurs existants.
         culture: {
             row1: ALL_ROW_1,
             row2: ALL_ROW_2,
+            row3: [],
+            today: false,
             rewardsBar: true,
             pathCard: true,
+            recitsCard: true,
             league: true,
             greeting: true,
             moreInProfile: [],
@@ -50,23 +60,29 @@
         concours: {
             row1: ['favoris', 'revision', 'tools', 'resume'],
             row2: [],
+            row3: [],
+            today: false,
             rewardsBar: false,
             pathCard: false,
+            recitsCard: true,
             league: false,
             greeting: false,
             moreInProfile: ['path', 'shop', 'album', 'friends', 'team', 'league'],
             // Ici, la Salle de jeux et l'Atlas ne sont pas sur l'accueil : ils restent dans l'Atelier.
             atelierHidden: []
         },
-        // Étude religieuse : aucun élément de jeu sur l'accueil, les sept outils de « Bible et tradition » en boutons
-        // ronds, et les catégories dans un autre ordre (voir CATEGORY_HEAD). Ces outils ne se répètent pas dans
+        // Étude religieuse : aucun élément de jeu sur l'accueil, le bandeau « Aujourd'hui » (Siddour, Zmanim), puis les
+        // outils de « Bible et tradition » en trois rangées de boutons ronds, et les catégories dans un autre ordre (voir CATEGORY_HEAD). Ces outils ne se répètent pas dans
         // l'Atelier, qui reprend à la place « Jeux et exploration ». Ce que l'accueil ne montre plus (Favoris,
         // Réviser, Reprendre, le Chemin, les pièces…) est dans « Profil et Trophées ».
         religieux: {
             row1: RELIGIEUX_ROW_1,
             row2: RELIGIEUX_ROW_2,
+            row3: RELIGIEUX_ROW_3,
+            today: true,
             rewardsBar: false,
             pathCard: false,
+            recitsCard: false,
             league: false,
             greeting: false,
             moreInProfile: ['favoris', 'revision', 'resume', 'path', 'shop', 'album', 'friends', 'team', 'league', 'tools'],
@@ -76,8 +92,11 @@
         scolaire: {
             row1: ALL_ROW_1,
             row2: ALL_ROW_2,
+            row3: [],
+            today: false,
             rewardsBar: true,
             pathCard: true,
+            recitsCard: true,
             league: true,
             greeting: true,
             moreInProfile: [],
@@ -131,20 +150,20 @@
     const TOURS = {
         culture: [
             { id: 'welcome', target: null },
-            { id: 'path', target: '#btn-path' },
-            { id: 'rewards', target: '.rewards-bar' },
             { id: 'daily_or_categories', target: '#btn-daily' },
             { id: 'revise', target: '#btn-reviser' },
             { id: 'more', target: '#quick-actions-2' },
+            { id: 'rewards', target: '.rewards-bar' },
+            { id: 'path', target: '#btn-path' },
             { id: 'profile', target: '.profile-btn' }
         ],
         scolaire: [
             { id: 'welcome_scolaire', target: null },
-            { id: 'path', target: '#btn-path' },
-            { id: 'rewards', target: '.rewards-bar' },
             { id: 'daily_or_categories', target: '#btn-daily' },
             { id: 'revise', target: '#btn-reviser' },
             { id: 'more', target: '#quick-actions-2' },
+            { id: 'rewards', target: '.rewards-bar' },
+            { id: 'path', target: '#btn-path' },
             { id: 'profile', target: '.profile-btn' }
         ],
         concours: [
@@ -154,8 +173,10 @@
         ],
         religieux: [
             { id: 'welcome_religieux', target: null },
+            { id: 'religieux_today', target: '#home-today' },
             { id: 'religieux_textes', target: '#quick-actions-1' },
             { id: 'religieux_cartes', target: '#quick-actions-2' },
+            { id: 'religieux_pratique', target: '#quick-actions-3' },
             { id: 'profile_religieux', target: '.profile-btn' }
         ]
     };

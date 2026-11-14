@@ -81,33 +81,41 @@ function rewardsAttachTip(chip, text) {
 }
 document.addEventListener('click', rewardsCloseTips);
 
-function renderRewardsBar(container, returnScreen) {
+// `opts.compact` (accueil) : une seule ligne de quatre tuiles, sans les pastilles pièces et série ; les pièces s'affichent
+// sous « Boutique », là où elles se dépensent, et la série (une affaire du Chemin) sur la carte du Chemin (renderPathCard).
+// `opts.append` : la barre se pose à la fin du conteneur (sous les boutons ronds) au lieu d'en tête.
+function renderRewardsBar(container, returnScreen, opts = {}) {
     if (!container) return;
     const old = container.querySelector(':scope > .rewards-bar');
     if (old) old.remove();
     const state = rewardsState();
     const totals = rewardsAlbumTotals(state);
     const bar = document.createElement('div');
-    bar.className = 'rewards-bar';
-    bar.innerHTML = `
+    bar.className = 'rewards-bar' + (opts.compact ? ' is-compact' : '');
+    bar.innerHTML = (opts.compact ? `
+        <button type="button" class="rewards-btn rewards-shop-btn"><span aria-hidden="true">🛍️</span> <span class="rewards-btn-label"></span> <small class="rewards-coins"><b class="rewards-coins-n"></b> 🪙</small></button>` : `
         <span class="rewards-chip rewards-coins" role="img"><span aria-hidden="true">🪙</span> <b class="rewards-coins-n"></b></span>
         <span class="rewards-chip rewards-streak" role="img"><span aria-hidden="true">⚡︎</span> <b class="rewards-streak-n"></b></span>
-        <button type="button" class="rewards-btn rewards-shop-btn"><span aria-hidden="true">🛍️</span> <span class="rewards-btn-label"></span></button>
+        <button type="button" class="rewards-btn rewards-shop-btn"><span aria-hidden="true">🛍️</span> <span class="rewards-btn-label"></span></button>`) + `
         <button type="button" class="rewards-btn rewards-album-btn"><span aria-hidden="true">🎴</span> <span class="rewards-btn-label"></span> <small></small></button>
         <button type="button" class="rewards-btn rewards-friends-btn"><span aria-hidden="true">🤝</span> <span class="rewards-btn-label"></span> <small></small></button>
         <button type="button" class="rewards-btn rewards-team-btn"><span aria-hidden="true">👥</span> <span class="rewards-btn-label"></span> <small></small></button>`;
     bar.querySelector('.rewards-coins-n').innerText = state.coins;
-    bar.querySelector('.rewards-coins').setAttribute('aria-label', t('rewards.coins_aria', { count: state.coins }));
-    bar.querySelector('.rewards-streak-n').innerText = state.streak.current;
-    bar.querySelector('.rewards-streak').setAttribute('aria-label', t('rewards.streak_aria', { count: state.streak.current }));
-    bar.querySelector('.rewards-streak').classList.toggle('is-hot', state.streak.current >= 2);
+    if (opts.compact) {
+        bar.querySelector('.rewards-shop-btn').setAttribute('aria-label', t('rewards.shop') + ' — ' + t('rewards.coins_aria', { count: state.coins }));
+    } else {
+        bar.querySelector('.rewards-coins').setAttribute('aria-label', t('rewards.coins_aria', { count: state.coins }));
+        bar.querySelector('.rewards-streak-n').innerText = state.streak.current;
+        bar.querySelector('.rewards-streak').setAttribute('aria-label', t('rewards.streak_aria', { count: state.streak.current }));
+        bar.querySelector('.rewards-streak').classList.toggle('is-hot', state.streak.current >= 2);
+        rewardsAttachTip(bar.querySelector('.rewards-coins'), t('rewards.coins_tip'));
+        rewardsAttachTip(bar.querySelector('.rewards-streak'), t('rewards.streak_tip'));
+    }
     bar.querySelector('.rewards-shop-btn .rewards-btn-label').innerText = t('rewards.shop');
     bar.querySelector('.rewards-album-btn .rewards-btn-label').innerText = t('rewards.album');
     bar.querySelector('.rewards-album-btn small').innerText = totals.have + '/' + totals.total;
     bar.querySelector('.rewards-team-btn .rewards-btn-label').innerText = t('team.short');
     bar.querySelector('.rewards-team-btn small').innerText = typeof teamChipText === 'function' ? teamChipText() : '';
-    rewardsAttachTip(bar.querySelector('.rewards-coins'), t('rewards.coins_tip'));
-    rewardsAttachTip(bar.querySelector('.rewards-streak'), t('rewards.streak_tip'));
     // Une équipe déjà consultée : son écusson remplace l'emoji de la pastille.
     if (typeof teamCache !== 'undefined' && teamCache && teamCache.badge && typeof TeamBadge !== 'undefined') {
         const icon = bar.querySelector('.rewards-team-btn > span[aria-hidden]');
@@ -122,7 +130,8 @@ function renderRewardsBar(container, returnScreen) {
     bar.querySelector('.rewards-team-btn').onclick = () => openTeam(returnScreen);
     bar.querySelector('.rewards-shop-btn').onclick = () => openShop(returnScreen);
     bar.querySelector('.rewards-album-btn').onclick = () => openAlbum(returnScreen);
-    container.insertBefore(bar, container.firstChild);
+    if (opts.append) container.appendChild(bar);
+    else container.insertBefore(bar, container.firstChild);
 }
 
 // --- Fin d'un niveau du Chemin --------------------------------------------------------------------------

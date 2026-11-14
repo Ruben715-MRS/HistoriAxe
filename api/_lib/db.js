@@ -288,6 +288,11 @@ async function ensureSchema() {
         await query(`alter table players add column if not exists country text not null default '';`);
         // Qualificatifs personnels (voir js/playerTags.js) : identifiants de la liste fermée, au plus 5.
         await query(`alter table players add column if not exists tags text[] not null default '{}';`);
+        // Série de jours d'affilée affichée sur la fiche (déclarée par l'appareil, voir api/_lib/players.js) : sa valeur et le dernier jour joué.
+        await query(`alter table players add column if not exists streak integer not null default 0;`);
+        await query(`alter table players add column if not exists streak_date date;`);
+        // Jours de repos qui suivent le dernier jour joué (la flamme ne s'éteint pas pendant ce temps) : voir js/streakCore.js.
+        await query(`alter table players add column if not exists streak_grace smallint not null default 0;`);
         // Dernier changement de niveau (règle d'un niveau par jour à partir du niveau 10, voir api/_lib/levelRules.js).
         await query(`alter table players add column if not exists level_updated_at timestamptz;`);
         // Records (api/_lib/ranks.js) : semaines terminées déjà calculées, et positions figées par semaine.
@@ -320,6 +325,10 @@ async function ensureSchema() {
         // Les modes enchaînés pendant la séance, dans l'ordre de jeu (js/classModes.js).
         await query(`alter table class_sessions add column if not exists modes jsonb not null default '["frise"]'::jsonb;`);
         await query(`alter table class_players add column if not exists credited smallint not null default 0;`);
+        // Le journal cumulatif de l'élève, gardé tel qu'il l'a envoyé : il le retrouve s'il se reconnecte en cours de séance.
+        // L'enseignant peut fermer les arrivées en cours de séance : les inscrits reviennent, personne de nouveau n'entre.
+        await query(`alter table class_sessions add column if not exists locked boolean not null default false;`);
+        await query(`alter table class_players add column if not exists logs jsonb not null default '{}'::jsonb;`);
         // Historique des parties d'un compte (voir api/account.js, api/_lib/history.js). Une ligne par partie ;
         // client_id (fourni par l'appareil) rend l'envoi idempotent : renvoyer un lot ne crée pas de doublon.
         await query(`

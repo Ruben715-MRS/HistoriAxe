@@ -3,7 +3,7 @@
   "lang": "fr",
   "name": "Français (Intégral)",
   "totalThemes": 858,
-  "totalEvents": 26080,
+  "totalEvents": 26081,
   "categories": [
     {
       "nom": "Culture générale",
@@ -22448,8 +22448,8 @@
                       "id": "hjc_35",
                       "axe": "Histoire antique",
                       "date": 135,
-                      "titre": "Bar Kokhba vaincu, expulsion des Juifs de Judée",
-                      "description": "L'empereur Hadrien écrase la révolte de Shimon Bar Kokhba, transforme Jérusalem en Aelia Capitolina et rebaptise la province Syria Palaestina. Hadrien interdit la circoncision et l'accès des Juifs à Jérusalem. La révolte de Bar Kokhba est la dernière grande insurrection juive de l'Antiquité.",
+                      "titre": "Bar Kokhba vaincu, Jérusalem interdite aux Juifs",
+                      "description": "L'empereur Hadrien écrase la révolte de Shimon Bar Kokhba, dont le dernier bastion, Betar, tombe en 135. Jérusalem devient la colonie romaine d'Aelia Capitolina, interdite aux Juifs, et la province prend le nom de Syria Palaestina ; la Judée est dévastée et le centre de la vie juive passe en Galilée. La révolte de Bar Kokhba est la dernière grande insurrection juive de l'Antiquité.",
                       "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9volte_de_Bar_Kokhba"
                     },
                     {
@@ -23804,8 +23804,8 @@
                       "id": "hjh_35",
                       "axe": "Histoire antique",
                       "date": 3895,
-                      "titre": "Bar Kokhba vaincu, expulsion des Juifs de Judée",
-                      "description": "En l'an 3895, l'empereur Hadrien écrase la révolte de Shimon Bar Kokhba, que Rabbi Akiva avait un temps salué comme messie. Jérusalem est refondée en colonie romaine sous le nom d'Aelia Capitolina et la province est rebaptisée Syria Palaestina pour effacer le nom de Judée. L'interdiction faite aux Juifs d'y résider et l'exécution des dix martyrs marquent le basculement définitif du centre de gravité juif vers la Galilée puis la diaspora.",
+                      "titre": "Bar Kokhba vaincu, Jérusalem interdite aux Juifs",
+                      "description": "En l'an 3895, l'empereur Hadrien écrase la révolte de Shimon Bar Kokhba, que Rabbi Akiva avait, selon la tradition, salué comme messie. Jérusalem devient la colonie romaine d'Aelia Capitolina, interdite aux Juifs, et la province prend le nom de Syria Palaestina. La Judée est dévastée, des sages comme Rabbi Akiva sont mis à mort, et le centre de la vie juive passe en Galilée, où sera rédigée la Mishna.",
                       "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9volte_de_Bar_Kokhba"
                     },
                     {
@@ -23965,7 +23965,7 @@
                       "axe": "Exils, Persécutions et Émancipation",
                       "date": 5655,
                       "titre": "Début de l’Affaire Dreyfus en France",
-                      "description": "En l'an 5655, le capitaine Alfred Dreyfus, officier juif alsacien, est condamné pour haute trahison sur la foi de faux documents. L'affaire déchaîne une vague d'antisémitisme dans le pays qui avait pourtant émancipé les Juifs le premier. Theodor Herzl, qui la couvre comme journaliste, en tire la conviction que seule une souveraineté juive protégera durablement le peuple juif.",
+                      "description": "En l'an 5655, le capitaine Alfred Dreyfus, officier juif alsacien, est condamné pour haute trahison sur la foi d'une ressemblance d'écriture et de pièces secrètes cachées à la défense ; le vrai coupable est un autre officier, Esterhazy. L'affaire déchaîne une vague d'antisémitisme dans le pays qui avait pourtant émancipé les Juifs le premier. Theodor Herzl, qui la couvre comme journaliste, affirmera plus tard qu'elle l'a convaincu que seule une souveraineté juive protégerait durablement le peuple juif.",
                       "wikipedia": "https://fr.wikipedia.org/wiki/Affaire_Dreyfus"
                     },
                     {
@@ -26455,7 +26455,7 @@
                       "axe": "Crise hésychaste, chute de Constantinople et résistance sous l'Empire ottoman (XIVe-XVIIe s.)",
                       "date": 1453,
                       "titre": "Chute de Constantinople aux mains des Ottomans",
-                      "description": "Le sultan ottoman Mehmed II s'empare de Constantinople après un siège héroïque où meurt le dernier empereur Constantin XI. Mehmed II nomme le philosophe Gennadios Scholarios patriarche et institue le système du « Millet-i Rum », conférant au patriarche orthodoxe l'autorité civile et religieuse sur l'ensemble des chrétiens orthodoxes de l'Empire ottoman. Les Ottomans permettent à l'Église orthodoxe de poursuivre ses activités. Le patriarche devient le chef civil de la communauté orthodoxe.",
+                      "description": "Le sultan ottoman Mehmed II s'empare de Constantinople après un siège héroïque où meurt le dernier empereur Constantin XI. Mehmed II nomme le philosophe Gennadios Scholarios patriarche et le reconnaît comme chef de la communauté orthodoxe de l'empire. Les Ottomans permettent à l'Église orthodoxe de poursuivre ses activités, et le patriarche voit son autorité s'étendre peu à peu au-delà de la seule religion.",
                       "wikipedia": "https://fr.wikipedia.org/wiki/Chute_de_Constantinople"
                     },
                     {
@@ -59013,7 +59013,7 @@
                       "axe": "Déclin et fin de carrière",
                       "date": 1431,
                       "titre": "Condamnation comme relapse et bûcher",
-                      "description": "Après avoir repris ses habits d'homme en prison pour se protéger des agressions de ses geôliers, elle est déclarée relapse par le tribunal. Le 30 mai 1431 sur la place du Vieux-Marché de Rouen, elle est brûlée vive à l'âge de dix-neuf ans en invoquant le nom de Jésus jusqu'à son dernier souffle. Ses cendres sont jetées dans la Seine pour empêcher tout culte populaire.",
+                      "description": "Quelques jours après avoir abjuré, elle reprend ses habits d'homme en prison : ses gardiens lui auraient retiré ses vêtements de femme, elle cherchait peut-être à se protéger de leurs violences, et elle dit elle-même que ses voix lui ont reproché d'avoir abjuré par peur du feu. Elle est déclarée relapse par le tribunal. Le 30 mai 1431 sur la place du Vieux-Marché de Rouen, elle est brûlée vive à l'âge de dix-neuf ans en invoquant le nom de Jésus jusqu'à son dernier souffle. Ses cendres sont jetées dans la Seine pour empêcher tout culte populaire.",
                       "wikipedia": "https://fr.wikipedia.org/wiki/Proc%C3%A8s_de_Jeanne_d%27Arc"
                     },
                     {
@@ -59029,7 +59029,7 @@
                       "axe": "Mort et postérité",
                       "date": 1456,
                       "titre": "Procès en réhabilitation et annulation",
-                      "description": "À la demande de la mère de Jeanne et avec l'accord du pape Calixte III, un procès en nullité se tient à Paris et Rouen après une enquête rigoureuse. Le tribunal ecclésiastique casse le verdict inique de Cauchon et proclame solennellement l'innocence totale et la sainteté martyre de Jeanne. Sa mémoire est pleinement réhabilitée devant l'histoire.",
+                      "description": "À la demande de la mère de Jeanne et avec l'accord du pape Calixte III, un procès en nullité se tient à Paris et Rouen après une enquête rigoureuse. Le 7 juillet 1456, à Rouen, le tribunal ecclésiastique déclare le procès de Cauchon nul et sans valeur, entaché de fraude et d'irrégularités. Jeanne est ainsi lavée de la condamnation pour hérésie. Elle ne sera proclamée sainte que bien plus tard : béatifiée en 1909, elle est canonisée en 1920.",
                       "wikipedia": "https://fr.wikipedia.org/wiki/Proc%C3%A8s_en_nullit%C3%A9_de_la_condamnation_de_Jeanne_d%27Arc"
                     },
                     {
@@ -151217,6 +151217,23 @@
                   }
                 },
                 {
+                  "id": "pan_jp_yamauchi",
+                  "axe": "Économie et entreprise",
+                  "date": 1927,
+                  "titre": "Naissance de Yamauchi Hiroshi",
+                  "description": "Yamauchi Hiroshi (1927-2013) est un homme d'affaires japonais, qui dirige Nintendo de 1949 à 2002. Il oriente l'entreprise, fabricant de cartes à jouer depuis la fin du XIXe siècle, vers le jeu vidéo à partir des années 1970, avec la Famicom lancée en 1983. Première fortune du Japon selon Forbes à la fin des années 2000, il incarne la réussite de Nintendo.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Hiroshi_Yamauchi",
+                  "classement": "Yamauchi Hiroshi",
+                  "etoiles": 1,
+                  "image": {
+                    "src": "assets/portraits/pan_jp_yamauchi.jpg",
+                    "legende": "Hiroshi Yamauchi, photographie (auteur inconnu)",
+                    "auteur": "Inconnu",
+                    "licence": "Image non libre",
+                    "source": "https://en.wikipedia.org/wiki/File:Hiroshi_Yamauchi.jpg"
+                  }
+                },
+                {
                   "id": "pan_jp_tezuka",
                   "axe": "Musique, spectacle et sport",
                   "date": 1928,
@@ -180056,7 +180073,7 @@
                       "axe": "Le XIXe siècle : Monarchies, Républiques et essor industriel (1815 à 1914)",
                       "date": 1898,
                       "titre": "« J'accuse… ! » d'Émile Zola",
-                      "description": "Le romancier Émile Zola publie en une du journal L'Aurore de Georges Clemenceau une lettre ouverte retentissante au président Félix Faure pour dénoncer l'erreur judiciaire antisémite frappant le capitaine Alfred Dreyfus. Condamné au bagne de l'île du Diable pour une trahison forgée de toutes pièces, Dreyfus divise la France en deux camps passionnés (dreyfusards et antidreyfusards). La réhabilitation de Dreyfus en 1906 consacre la victoire des valeurs de justice et de vérité républicaine.",
+                      "description": "Le romancier Émile Zola publie en une du journal L'Aurore, où écrit Georges Clemenceau, une lettre ouverte retentissante au président Félix Faure pour dénoncer l'erreur judiciaire, nourrie d'antisémitisme, qui frappe le capitaine Alfred Dreyfus. Dreyfus a été condamné au bagne de l'île du Diable pour une trahison commise par un autre officier, Esterhazy, que l'armée vient d'acquitter ; l'affaire divise la France en deux camps passionnés (dreyfusards et antidreyfusards). La réhabilitation de Dreyfus en 1906 consacre la victoire des valeurs de justice et de vérité républicaine.",
                       "wikipedia": "https://fr.wikipedia.org/wiki/J%27accuse%E2%80%A6_!"
                     },
                     {
@@ -207973,7 +207990,7 @@
                   "axe": "Origines antiques et Terre d'Israël (jusqu'en 1897)",
                   "date": 132,
                   "titre": "Révolte de Bar Kokhba contre Rome",
-                  "description": "En 132, Simon bar Kokhba mène une ultime révolte juive de grande ampleur contre la domination romaine en Judée, brièvement victorieuse avant d'être écrasée dans le sang par l'empereur Hadrien. Cette défaite entraîne l'expulsion massive des Juifs de Jérusalem et le renommage de la province en Syrie-Palestine. Elle marque la fin de toute présence politique juive organisée en Terre sainte pour près de dix-huit siècles.",
+                  "description": "En 132, Shimon bar Kosiba, surnommé Bar Kokhba, prend la tête d'une ultime révolte juive de grande ampleur contre Rome en Judée et dirige pendant trois ans un véritable État, avec ses monnaies et son administration. L'empereur Hadrien l'écrase en 135 au terme d'une guerre d'usure dévastatrice ; Jérusalem, devenue Aelia Capitolina, est interdite aux Juifs, et la province est rebaptisée Syrie-Palestine. Le centre de la vie juive passe en Galilée, où les sages et le patriarche, reconnu par Rome jusqu'au début du Ve siècle, reconstruisent les institutions du judaïsme.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9volte_de_Bar_Kokhba"
                 },
                 {
@@ -208061,7 +208078,7 @@
                   "axe": "Mouvement sioniste et Mandat britannique (1897–1948)",
                   "date": 1947,
                   "titre": "Plan de partage de l'ONU",
-                  "description": "Le 29 novembre 1947, l'Assemblée générale des Nations unies adopte à New York la résolution 181 recommandant le partage de la Palestine mandataire en deux États indépendants, un État juif et un État arabe, avec Jérusalem sous régime international. Accepté avec liesse par les dirigeants juifs et rejeté par les pays arabes, ce vote historique accorde une légitimité internationale incontestable à la création d'Israël. Il déclenche immédiatement des affrontements armés.",
+                  "description": "Le 29 novembre 1947, l'Assemblée générale des Nations unies adopte à New York la résolution 181 recommandant le partage de la Palestine mandataire en deux États indépendants, un État juif et un État arabe, avec Jérusalem sous régime international. Accepté avec liesse par les dirigeants juifs et rejeté par les dirigeants arabes de Palestine et les États arabes, ce vote donne au projet d'État juif une légitimité internationale que ces derniers contestent. Il déclenche immédiatement des affrontements armés.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Plan_de_partage_de_la_Palestine"
                 },
                 {
@@ -208069,7 +208086,7 @@
                   "axe": "Fondation, guerres et construction nationale (1948–1967)",
                   "date": 1948,
                   "titre": "Proclamation de l'État d'Israël",
-                  "description": "Le 14 mai 1948 (5 Iyar 5708) au musée d'art de Tel-Aviv, David Ben Gourion lit solennellement la Déclaration d'indépendance proclamant la création d'un État juif en Terre d'Israël sous le nom d'État d'Israël. Les États-Unis de Harry Truman et l'Union soviétique reconnaissent immédiatement le nouvel État. Dès le lendemain, les armées régulières de cinq nations arabes voisines envahissent le pays naissant.",
+                  "description": "Le 14 mai 1948 (5 Iyar 5708) au musée d'art de Tel-Aviv, David Ben Gourion lit solennellement la Déclaration d'indépendance proclamant la création d'un État juif en Terre d'Israël sous le nom d'État d'Israël. Les États-Unis de Harry Truman le reconnaissent de fait le soir même, et l'Union soviétique le reconnaît officiellement trois jours plus tard. Dès le lendemain, les armées de plusieurs pays arabes voisins entrent en Palestine.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/D%C3%A9claration_d%27ind%C3%A9pendance_de_l%27%C3%89tat_d%27Isra%C3%ABl"
                 },
                 {
@@ -208077,7 +208094,7 @@
                   "axe": "Fondation, guerres et construction nationale (1948–1967)",
                   "date": 1948,
                   "titre": "Création de l'armée Tsahal",
-                  "description": "Le Premier ministre et ministre de la Défense David Ben Gourion promulgue l'ordonnance créant officiellement les Forces de défense d'Israël (Tsahal / IDF) en fusionnant la Haganah, l'Irgoun et le Lehi sous une autorité militaire étatique unique. L'armée israélienne repousse les armées arabes sur tous les fronts lors de la guerre d'indépendance de 1948-1949. Tsahal s'impose comme le bouclier militaire et le creuset de l'intégration nationale.",
+                  "description": "Le 26 mai 1948, le Premier ministre et ministre de la Défense David Ben Gourion promulgue l'ordonnance créant les Forces de défense d'Israël (Tsahal), formées autour de la Haganah ; l'Irgoun et le Lehi y sont intégrés progressivement entre juin et septembre 1948. Après des débuts difficiles, marqués par la perte de la vieille ville de Jérusalem et les échecs devant Latrun, l'armée israélienne prend l'avantage à partir de l'été et l'emporte lors de la guerre de 1948-1949. Tsahal s'impose comme une institution centrale et un creuset de l'intégration nationale.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Arm%C3%A9e_de_d%C3%A9fense_d%27Isra%C3%ABl"
                 },
                 {
@@ -221116,7 +221133,7 @@
                   "axe": "Le Haut-Empire romain : Du principat d'Auguste aux Sévères (-27 à 235)",
                   "date": 132,
                   "titre": "Révolte de Bar-Kokhba et Aelia Capitolina",
-                  "description": "La décision d'Hadrien d'interdire la circoncision et de rebâtir Jérusalem sous la forme d'une colonie païenne déclenche la grande insurrection juive menée par Simon Bar-Kokhba. La guerre menée par le général Julius Severus est impitoyable, entraînant la destruction de centaines de bourgs et la mort de plus de 500 000 insurgés. Hadrien rebaptise la province en Syrie-Palestine et interdit l'accès d'Aelia Capitolina aux Juifs.",
+                  "description": "La décision d'Hadrien de rebâtir Jérusalem sous la forme d'une colonie païenne, Aelia Capitolina, et peut-être une interdiction de la circoncision, dont la date est discutée, déclenchent la grande insurrection juive menée par Simon Bar-Kokhba. Le général Julius Severus mène une guerre d'usure impitoyable : l'historien Dion Cassius parle de 985 villages détruits et de 580 000 morts au combat, des chiffres invérifiables qui traduisent une dévastation bien réelle. Hadrien rebaptise la province en Syrie-Palestine et interdit l'accès d'Aelia Capitolina aux Juifs.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9volte_de_Bar_Kokhba"
                 },
                 {
@@ -222305,7 +222322,7 @@
                   "axe": "Crise existentielle et sursaut militaire (610-717)",
                   "date": 674,
                   "titre": "Premier siège arabe de Constantinople",
-                  "description": "Le califat omeyyade lance un siège naval prolongé de plusieurs années contre Constantinople, cherchant à porter le coup de grâce à l'empire chrétien. Les Byzantins repoussent les assaillants grâce à une arme secrète, le feu grégeois, une substance incendiaire projetée par des tubes et capable de brûler sur l'eau. Cette victoire défensive préserve l'existence même de l'empire et empêche, pour l'heure, l'expansion musulmane vers l'Europe par cette voie.",
+                  "description": "Selon la tradition, le califat omeyyade assiège Constantinople de 674 à 678 par un long blocus naval, cherchant à porter le coup de grâce à l'empire chrétien. Les historiens récents doutent de ce siège continu : il s'agirait plutôt d'une série de blocus et de raids au cours des années 670, avec peut-être une attaque plus concentrée vers 668-669. Les Byzantins repoussent leurs adversaires notamment grâce au feu grégeois, une substance incendiaire projetée par des tubes et capable de brûler sur l'eau. Cet échec préserve l'existence même de l'empire.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Premier_si%C3%A8ge_de_Constantinople_par_les_Arabes"
                 },
                 {
@@ -222728,8 +222745,8 @@
                   "id": "byz85",
                   "axe": "Héritage et postérité byzantine (1453-1472)",
                   "date": 1454,
-                  "titre": "Fondation du \"Millet-i Rum\"",
-                  "description": "Le sultan Mehmed II rétablit le patriarcat œcuménique de Constantinople et lui confère l'autorité civile et religieuse sur l'ensemble de la communauté orthodoxe de l'empire ottoman, organisée en \"millet\" (nation religieuse). Cette décision pragmatique assure une continuité institutionnelle inattendue à l'Église orthodoxe sous domination musulmane. Ce système perdurera, sous des formes évolutives, jusqu'à la fin de l'Empire ottoman au XXe siècle.",
+                  "titre": "Rétablissement du patriarcat de Constantinople",
+                  "description": "En janvier 1454, le sultan Mehmed II fait élire patriarche de Constantinople le moine Georges Scholarios (Gennade II), adversaire de l'union avec Rome, et le reconnaît comme chef de la communauté orthodoxe de l'empire, avec des pouvoirs qui débordent la seule religion. Cette décision pragmatique assure une continuité inattendue à l'Église orthodoxe sous domination musulmane. Le système des « millets », qui organisera les communautés religieuses de l'empire, ne se mettra en place que progressivement, et le terme lui-même ne se fixera que bien plus tard.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Patriarcat_%C5%93cum%C3%A9nique_de_Constantinople"
                 },
                 {
@@ -224020,9 +224037,9 @@
                 {
                   "id": "ott4",
                   "axe": "Fondation et expansion du beylicat (1299-1402)",
-                  "date": 1361,
+                  "date": 1369,
                   "titre": "Prise d'Andrinople",
-                  "description": "Mourad Ier s'empare de la grande cité byzantine d'Andrinople (aujourd'hui Edirne), qu'il fait rapidement de la nouvelle capitale du beylicat ottoman, plus proche que Bursa des théâtres d'opérations balkaniques. Cette conquête isole encore davantage Constantinople, désormais entourée de territoires ottomans sur son flanc européen comme sur son flanc asiatique. Andrinople conservera son statut de seconde capitale impériale, notamment religieuse et cérémonielle, bien après la prise de Constantinople en 1453.",
+                  "description": "Vers 1369 (la date varie selon les sources, de 1361 à 1371), Mourad Ier s'empare de la grande cité byzantine d'Andrinople (aujourd'hui Edirne), qu'il fait rapidement de la nouvelle capitale du beylicat ottoman, plus proche que Bursa des théâtres d'opérations balkaniques. Cette conquête isole encore davantage Constantinople, désormais entourée de territoires ottomans sur son flanc européen comme sur son flanc asiatique. Andrinople conservera son statut de seconde capitale impériale, notamment religieuse et cérémonielle, bien après la prise de Constantinople en 1453.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Edirne"
                 },
                 {
@@ -224102,7 +224119,7 @@
                   "axe": "Apogée impériale : de Mehmed II à Soliman (1453-1566)",
                   "date": 1454,
                   "titre": "Réorganisation du patriarcat œcuménique",
-                  "description": "Mehmed II rétablit officiellement le patriarcat œcuménique de Constantinople et lui confère l'autorité civile et religieuse sur l'ensemble de la communauté orthodoxe de l'empire, organisée comme \"nation\" religieuse distincte, ou \"millet\". Cette décision pragmatique assure une continuité institutionnelle inattendue à l'Église orthodoxe sous domination musulmane, en échange d'une loyauté politique garantie par le patriarche envers le sultan. Ce système de gestion communautaire par la religion structurera durablement l'organisation sociale de l'ensemble de l'empire ottoman jusqu'à son démantèlement au XXe siècle.",
+                  "description": "Mehmed II rétablit officiellement le patriarcat œcuménique de Constantinople et reconnaît le patriarche comme chef de la communauté orthodoxe de l'empire, avec des pouvoirs qui débordent la seule religion. Cette décision pragmatique assure une continuité institutionnelle inattendue à l'Église orthodoxe sous domination musulmane, en échange d'une loyauté politique garantie par le patriarche envers le sultan. L'organisation des communautés religieuses de l'empire, qu'on appellera plus tard le système des « millets », ne se mettra en place que progressivement, et structurera durablement la société ottomane jusqu'au XXe siècle.",
                   "wikipedia": "https://fr.wikipedia.org/wiki/Patriarcat_%C5%93cum%C3%A9nique_de_Constantinople"
                 },
                 {
@@ -249610,7 +249627,7 @@
               "axe": "L'apogée administratif du Haut-Empire (Trajan aux Antonins)",
               "date": 132,
               "titre": "Révolte de Bar Kokhba",
-              "description": "En 132, la fondation d’une colonie romaine, Aelia Capitolina, à Jérusalem et l’interdiction de la circoncision déclenchent en Judée la révolte de Simon Bar Kokhba. Elle ne sera écrasée qu’en 135 au prix de lourdes pertes pour l’armée romaine. L’épisode montre les limites de la politique d’hellénisation et la brutalité de la répression.",
+              "description": "En 132, la fondation d’une colonie romaine, Aelia Capitolina, à Jérusalem déclenche en Judée la révolte de Simon Bar Kokhba ; une interdiction de la circoncision, mentionnée par une source tardive, a pu y contribuer. Elle ne sera écrasée qu’en 135 au prix de lourdes pertes pour l’armée romaine. L’épisode montre les limites de la politique d’hellénisation et la brutalité de la répression.",
               "wikipedia": "https://fr.wikipedia.org/w/index.php?search=R%C3%A9volte+de+Bar+Kokhba"
             },
             {
@@ -250830,7 +250847,7 @@
               "axe": "L'expansion de l'Islam en Méditerranée (VIIe-VIIIe siècle)",
               "date": 674,
               "titre": "Premier siège arabe de Constantinople",
-              "description": "De 674 à 678 selon la tradition, une flotte omeyyade s’installe devant Constantinople et la bloque pendant plusieurs étés, sans parvenir à la prendre. Les défenseurs emploient le feu grégeois, mélange incendiaire projeté sur les navires. L’échec préserve l’existence de Byzance et arrête pour un temps l’expansion musulmane aux dépens du monde chrétien.",
+              "description": "De 674 à 678 selon la tradition, une flotte omeyyade s’installe devant Constantinople et la bloque pendant plusieurs étés, sans parvenir à la prendre. Les historiens récents y voient plutôt une série de blocus et de raids au cours des années 670 qu’un siège continu. Les défenseurs emploient le feu grégeois, mélange incendiaire projeté sur les navires. L’échec préserve l’existence de Byzance et arrête pour un temps l’expansion musulmane aux dépens du monde chrétien.",
               "wikipedia": "https://fr.wikipedia.org/wiki/Premier_si%C3%A8ge_de_Constantinople_par_les_Arabes"
             },
             {

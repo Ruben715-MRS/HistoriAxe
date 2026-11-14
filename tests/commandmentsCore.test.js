@@ -9,8 +9,8 @@ const C = require('../js/commandmentsCore.js');
 const fr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ui', 'fr.json'), 'utf8'));
 const text = key => fr.tools[key.replace(/^tools\./, '')];
 
-test('les listes sont dans l\'ordre : lois de Noé, dix commandements, travaux du Chabbat, 613 commandements', () => {
-    assert.deepEqual(C.SETS.map(s => s.id), ['parachiot', 'noah', 'epreuves', 'decalogue', 'megilot', 'shabbat', 'mitzvot', 'pratiques', 'principes', 'avot', 'michna']);
+test('les listes sont dans l\'ordre : lois de Noé, épreuves, dix commandements, travaux du Chabbat, 613 commandements, pratiques, principes (les parachiot, méguilot, Avot et Michna ont quitté cet écran)', () => {
+    assert.deepEqual(C.SETS.map(s => s.id), ['noah', 'epreuves', 'decalogue', 'shabbat', 'mitzvot', 'pratiques', 'principes']);
 });
 
 test('effectifs de la tradition : 7 lois de Noé, 10 commandements, 39 travaux (11 + 13 + 9 + 6)', () => {
@@ -44,8 +44,7 @@ test('chaque élément a son nom, son explication et sa source dans ui/fr.json (
             C.fieldsOf(s.id).forEach(field => {
                 const value = text(C.itemKey(s.id, item.id, field));
                 assert.equal(typeof value, 'string', `${s.id}/${item.id}/${field} manque`);
-                // Pas de source sous chaque traité de la Michna : l'ordre, affiché au-dessus, la donne déjà.
-                const sansSource = (field === 'ref' && (s.id === 'shabbat' || s.id === 'michna' || s.id === 'megilot'));
+                const sansSource = (field === 'ref' && s.id === 'shabbat');
                 if (!sansSource) assert.ok(value.trim().length > 0, `${s.id}/${item.id}/${field} est vide`);
             });
         });
@@ -69,8 +68,8 @@ test('on passe d\'une liste à la suivante, et il n\'y a rien avant la première
     const ids = C.SETS.map(s => s.id);
     ids.slice(0, -1).forEach((id, i) => assert.equal(C.neighbor(id, 1).id, ids[i + 1]));
     ids.slice(1).forEach((id, i) => assert.equal(C.neighbor(id, -1).id, ids[i]));
-    assert.equal(C.neighbor('parachiot', -1), null);
-    assert.equal(C.neighbor('michna', 1), null);
+    assert.equal(C.neighbor('noah', -1), null);
+    assert.equal(C.neighbor('principes', 1), null);
 });
 
 test('les travaux du Chabbat suivent l\'ordre de la Michna : le premier est « semer », le dernier « transporter »', () => {
@@ -153,7 +152,7 @@ test('613 : la recherche ignore les accents, les majuscules, les apostrophes et 
 test('bouton « A / א » : chaque liste et chaque élément ont leur nom en lettres hébraïques, et ce sont bien des lettres hébraïques', () => {
     const hebreu = /^[\u05D0-\u05EA\u05F3\u05F4\u05BE\s׳״]+$/;
     C.SETS.forEach(s => assert.match(text('cmd_' + s.id + '_he'), hebreu, 'liste ' + s.id));
-    ['noah', 'decalogue', 'shabbat', 'pratiques', 'principes', 'avot', 'parachiot', 'michna', 'epreuves', 'megilot'].forEach(id => C.itemsOf(id).forEach(item => {
+    ['noah', 'decalogue', 'shabbat', 'pratiques', 'principes', 'epreuves'].forEach(id => C.itemsOf(id).forEach(item => {
         const value = text(C.itemKey(id, item.id, 'he'));
         assert.match(value, hebreu, `${id}/${item.id}`);
     }));
@@ -227,44 +226,8 @@ test('les douze Psoukim ont leur passage hébreu complet, en lettres hébraïque
     ['p6', 'p11', 'p12'].forEach(id => assert.doesNotMatch(text(C.itemKey('principes', id, 'ref')), /à compléter/));
 });
 
-test('Pirkei Avot : trois thèmes (3 piliers, 48 qualités de 6:6 + 3 compléments, 11 maximes), numérotés à partir de 1, compléments dans la suite des qualités, hors menu', () => {
-    const set = C.getSet('avot');
-    assert.equal(set.themeMenu, true);
-    assert.equal(set.restartPerGroup, true);
-    assert.deepEqual(set.groups.map(g => g.items.length), [3, 48, 3, 11]);
-    assert.equal(C.itemsOf('avot').length, 65);
-    const n = [].concat(Array.from({ length: 3 }, (_, i) => i + 1), Array.from({ length: 51 }, (_, i) => i + 1), Array.from({ length: 11 }, (_, i) => i + 1));
-    assert.deepEqual(C.itemsOf('avot').map(i => i.n), n);
-    assert.deepEqual(set.groups.filter(g => g.menu !== false).map(g => g.id), ['piliers', 'qualites', 'maximes']);
-    assert.equal(set.groups[2].continues, true);
-    ['piliers', 'qualites', 'complements', 'maximes'].forEach(g => assert.ok(text('cmd_avot_group_' + g), 'titre ' + g));
-    assert.ok(text('cmd_avot_group_complements_summary'));
-    // La règle de Hillel n'est pas une maxime de Pirkei Avot : elle figure en « à savoir », avec sa source talmudique.
-    assert.match(text('cmd_avot_know_1'), /Chabbat 31a/);
-    assert.ok(!C.itemsOf('avot').some(i => /haïssable/.test(text(C.itemKey('avot', i.id, 'text')))));
-});
 
-test('54 parachiot : cinq livres (12, 11, 10, 10, 11), numérotées de 1 à 54 sans recommencer, chacune avec son premier verset', () => {
-    const set = C.getSet('parachiot');
-    assert.equal(set.themeMenu, true);
-    assert.deepEqual(set.groups.map(g => g.items.length), [12, 11, 10, 10, 11]);
-    assert.equal(C.itemsOf('parachiot').length, 54);
-    assert.deepEqual(C.itemsOf('parachiot').map(i => i.n), Array.from({ length: 54 }, (_, i) => i + 1));
-    C.itemsOf('parachiot').forEach(i => assert.match(text(C.itemKey('parachiot', i.id, 'ref')), /^(Genèse|Exode|Lévitique|Nombres|Deutéronome) \d+:\d+/, i.id));
-    ['genese', 'exode', 'levitique', 'nombres', 'deuteronome'].forEach(g => assert.ok(text('cmd_parachiot_group_' + g), 'titre ' + g));
-});
 
-test('La Michna : six ordres (11, 12, 7, 10, 11, 12), soixante-trois traités numérotés de 1 à 63, chaque ordre avec son résumé', () => {
-    const set = C.getSet('michna');
-    assert.equal(set.themeMenu, true);
-    assert.deepEqual(set.groups.map(g => g.items.length), [11, 12, 7, 10, 11, 12]);
-    assert.equal(C.itemsOf('michna').length, 63);
-    assert.deepEqual(C.itemsOf('michna').map(i => i.n), Array.from({ length: 63 }, (_, i) => i + 1));
-    set.groups.forEach(g => {
-        assert.ok(text('cmd_michna_group_' + g.id), 'titre ' + g.id);
-        assert.ok(text('cmd_michna_group_' + g.id + '_summary'), 'résumé ' + g.id);
-    });
-});
 
 test('Les dix épreuves d\'Abraham : deux avis, chacun de dix épreuves numérotées de 1 à 10, et aucun texte de prière dans la section', () => {
     const set = C.getSet('epreuves');
@@ -279,14 +242,17 @@ test('Les dix épreuves d\'Abraham : deux avis, chacun de dix épreuves numérot
     C.itemsOf('epreuves').forEach(i => assert.doesNotMatch(text(C.itemKey('epreuves', i.id, 'text')), /Béni|Seigneur, Dieu|Tu es béni|Amen/));
 });
 
-test('Les cinq Méguilot : un livre par thème (8, 4, 5, 12, 10 chapitres), chaque chapitre numéroté dans son livre, chaque livre avec son résumé', () => {
-    const set = C.getSet('megilot');
-    assert.equal(set.restartPerGroup, true);
-    assert.deepEqual(set.groups.map(g => g.items.length), [8, 4, 5, 12, 10]);
-    assert.equal(C.itemsOf('megilot').length, 39);
-    set.groups.forEach(g => {
-        assert.ok(text('cmd_megilot_group_' + g.id), 'titre ' + g.id);
-        assert.ok(text('cmd_megilot_group_' + g.id + '_summary'), 'résumé ' + g.id);
+
+// Les résumés des 54 parachiot et des cinq méguilot ne sont plus une liste de cet écran : le Tanakh les lit (js/app/tanakh.js, tanakhRenderSummary),
+// sous les clés `tools.cmd_parachiot_<g|e|l|n|d><rang>_text` et `tools.cmd_megilot_<groupe>_summary` / `tools.cmd_megilot_<préfixe><chapitre>_text`.
+test('Tanakh : un résumé pour chacune des 54 parachiot (12, 11, 10, 10, 11) et pour les cinq méguilot (livre et chapitres : 8, 4, 5, 12, 10)', () => {
+    [['g', 12], ['e', 11], ['l', 10], ['n', 10], ['d', 11]].forEach(([letter, count]) => {
+        for (let i = 1; i <= count; i++) assert.ok((text('cmd_parachiot_' + letter + i + '_text') || '').trim(), 'paracha ' + letter + i);
+        assert.equal(text('cmd_parachiot_' + letter + (count + 1) + '_text'), undefined, 'pas de paracha ' + letter + (count + 1));
     });
-    assert.deepEqual(C.itemsOf('megilot').filter(i => i.group === 'ruth').map(i => i.n), [1, 2, 3, 4]);
+    [['shir', 'sh', 8], ['ruth', 'ru', 4], ['eikha', 'ei', 5], ['kohelet', 'ko', 12], ['esther', 'es', 10]].forEach(([group, prefix, count]) => {
+        assert.ok((text('cmd_megilot_group_' + group + '_summary') || '').trim(), 'livre ' + group);
+        for (let i = 1; i <= count; i++) assert.ok((text('cmd_megilot_' + prefix + i + '_text') || '').trim(), group + ' ' + i);
+        assert.equal(text('cmd_megilot_' + prefix + (count + 1) + '_text'), undefined, 'pas de chapitre ' + (count + 1) + ' : ' + group);
+    });
 });

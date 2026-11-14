@@ -293,6 +293,12 @@ function renderGamesHub() {
         document.getElementById('arcade-best-' + game).textContent = best[game] > 0
             ? t('arcade.best', { score: best[game] }) : t('arcade.no_best');
     });
+    // « Mots proches » (js/app/dictionnaire-game.js) garde son record à part, hors de ceux de l'arcade.
+    const dictBest = document.getElementById('arcade-best-dictgame');
+    if (dictBest && typeof dictgameBestLoad === 'function') {
+        const n = dictgameBestLoad();
+        dictBest.textContent = n > 0 ? t('arcade.best', { score: n }) : t('arcade.no_best');
+    }
     renderGamesScope();
     // Quiz de simultanéité : visible tant qu'il est verrouillé, avec sa condition d'ouverture au clic
     // (un mode qu'on ne voit pas ne donne envie de rien). Il reste activable, annoncé comme indisponible.

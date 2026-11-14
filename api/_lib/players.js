@@ -41,7 +41,7 @@ async function upsertPlayer(deviceId, pseudo) {
 }
 
 async function findPlayerByDeviceId(deviceId) {
-    const { rows } = await query('select id, pseudo, country, level, tags from players where device_id = $1', [deviceId]);
+    const { rows } = await query('select id, pseudo, country, level, tags, streak, streak_date::text as streak_date, streak_grace, friend_code, friend_requests from players where device_id = $1', [deviceId]);
     return rows[0] || null;
 }
 
@@ -73,7 +73,49 @@ async function setPlayerLevel(deviceId, declared, now = Date.now()) {
     return applyPlayerLevelById(rows[0].id, declared, now);
 }
 
+// Série de jours d'affilée, déclarée par l'appareil (comme le niveau, elle n'est pas vérifiable) : un entier raisonnable, le dernier jour
+// joué (YYYY-MM-DD) et le nombre de jours de repos qui le suivent (`grace`, voir js/streakCore.js : la flamme ne s'éteint pas pendant ce
+// temps). Renvoie { streak, date, grace } ou null si le corps n'est pas plausible.
+const MAX_STREAK = 5000;
+const MAX_GRACE = 10;
+function sanitizeStreak(streak, date, grace) {
+    if (!Number.isInteger(streak) || streak < 0 || streak > MAX_STREAK) return null;
+    if (streak === 0) return { streak: 0, date: null, grace: 0 };
+    if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date + 'T00:00:00Z'))) return null;
+    const g = Number.isInteger(grace) && grace >= 0 ? Math.min(grace, MAX_GRACE) : 0;
+    return { streak, date, grace: g };
+}
+
+// La série à afficher : celle qui a été déclarée, tant que le dernier jour joué est aujourd'hui ou hier (à un jour près pour les
+// fuseaux horaires), allongé des jours de repos qui le suivent ; sinon elle est rompue.
+function liveStreak(streak, date, now = Date.now(), grace = 0) {
+    if (!streak || !date) return 0;
+    const last = Date.parse(String(date).slice(0, 10) + 'T00:00:00Z');
+    if (Number.isNaN(last)) return 0;
+    const days = Math.floor(now / 86400000) - Math.floor(last / 86400000);
+    return days >= -1 && days <= 1 + Math.max(0, Math.min(MAX_GRACE, Number(grace) || 0)) ? streak : 0;
+}
+
+// `declared` : { streak, date, grace? }. Sans `grace` (progression synchronisée, qui ne le connaît pas), la grâce déjà connue est gardée
+// tant que le dernier jour joué est le même.
+async function setPlayerStreakById(playerId, declared) {
+    const clean = declared && sanitizeStreak(declared.streak, declared.date, declared.grace);
+    if (!clean) return;
+    const keep = declared.grace === undefined;
+    await query(
+        `update players set streak = $2, streak_grace = case when $4::boolean and streak_date is not distinct from $3::date then streak_grace else $5 end,
+                streak_date = $3 where id = $1`,
+        [playerId, clean.streak, clean.date, keep, clean.grace]
+    );
+}
+
+async function setPlayerStreak(deviceId, declared) {
+    const { rows } = await query('select id from players where device_id = $1', [deviceId]);
+    if (rows[0]) await setPlayerStreakById(rows[0].id, declared);
+}
+
 module.exports = {
+    sanitizeStreak, liveStreak, setPlayerStreak, setPlayerStreakById,
     upsertPlayer, findPlayerByDeviceId, setPlayerCountry, setPlayerLevel, applyPlayerLevelById, acceptableLevel,
     sanitizePseudo, isValidDeviceId, LEVEL_DAILY_CAP_FROM,
 };

@@ -15,7 +15,8 @@ const SD_DATA = 'data/siddur/';
 
 let sdIndex = null;
 const sdCache = {};
-let sdPrefs = { size: 2, niqqud: true, all: false };
+let sdPrefs = { size: 2, niqqud: true, all: false, fr: false, font: 'noto-serif' };
+let sdFontsOpen = false;
 let sdView = { mode: 'home', ids: [], title: '' };
 let sdPlace = null;
 let sdCtx = null;
@@ -24,12 +25,23 @@ const SD_SIZES = [18, 20, 23, 27, 32];
 // Les groupes du parcours rapide (le texte du jour), dans l'ordre de la journée.
 const SD_PRAYERS = ['chacharit', 'minha', 'arvit'];
 
+// Les polices sont celles du Tikkoun (TORAH_READER_FONTS, js/app/torah-reader.js) : un seul registre, une seule liste.
+function sdFontById(id) {
+    return typeof TORAH_READER_FONTS !== 'undefined' ? TORAH_READER_FONTS.find(f => f.id === id) || null : null;
+}
+function sdFontStack() {
+    const f = sdFontById(sdPrefs.font);
+    return f ? f.stack : "'HX Torah', 'Noto Serif Hebrew', serif";
+}
+
 function sdLoadPrefs() {
     try {
         const p = JSON.parse(localStorage.getItem(SD_PREFS_KEY) || '{}');
         if (Number.isInteger(p.size) && p.size >= 0 && p.size < SD_SIZES.length) sdPrefs.size = p.size;
         if (typeof p.niqqud === 'boolean') sdPrefs.niqqud = p.niqqud;
         if (typeof p.all === 'boolean') sdPrefs.all = p.all;
+        if (typeof p.fr === 'boolean') sdPrefs.fr = p.fr;
+        if (typeof p.font === 'string' && sdFontById(p.font)) sdPrefs.font = p.font;
     } catch (e) { /* stockage indisponible : réglages par défaut */ }
 }
 function sdSavePrefs() {
@@ -64,7 +76,7 @@ function sdComputeContext() {
     return sdCtx;
 }
 
-// La prière à dire maintenant : avant Minha Guedola Chacharit, jusqu'à la sortie des étoiles Minha, ensuite Arvit (après minuit jusqu'à l'aube : Arvit).
+// La prière à dire maintenant : avant Minha Guedola Chaharit, jusqu'à la sortie des étoiles Minha, ensuite Arvit (après minuit jusqu'à l'aube : Arvit).
 function sdCurrentPrayer() {
     if (!sdPlace) return null;
     const now = Date.now();
@@ -89,30 +101,31 @@ function sdLoadSection(id) {
     if (sdCache[id]) return Promise.resolve(sdCache[id]);
     return sdFetchJson(SD_DATA + id + '.json').then(section => { sdCache[id] = section; return section; });
 }
+// La traduction française d'une section (facultative) : { indice : [empreinte, texte] }, ou null s'il n'y en a pas.
+const sdFrCache = {};
+function sdLoadFr(id) {
+    if (id in sdFrCache) return Promise.resolve(sdFrCache[id]);
+    return sdFetchJson(SD_DATA + 'fr/' + id + '.json').then(d => d.t || null).catch(() => null).then(t => { sdFrCache[id] = t; return t; });
+}
 function sdFindSection(id) {
     for (const g of sdIndex.groups) for (const s of g.sections) if (s.id === id) return { group: g, section: s };
     return null;
 }
 
-// Télécharge tout le siddour (le service worker garde les fichiers) : prier sans réseau.
-function sdPrefetch(button, status) {
-    button.disabled = true;
+// Garde tout le siddour (et ses traductions) pour prier sans réseau, sans rien demander : au premier affichage, en arrière-plan, une seule fois
+// (le service worker garde les fichiers lus). Un échec est sans conséquence : on réessaiera à la prochaine ouverture.
+function sdPrecache() {
+    try { if (localStorage.getItem('siddurOffline') === '1') return; } catch (e) { /* stockage indisponible : on essaie quand même */ }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
     const ids = [];
     sdIndex.groups.forEach(g => g.sections.forEach(s => ids.push(s.id)));
-    let done = 0;
-    const step = () => {
-        if (!ids.length) {
-            try { localStorage.setItem('siddurOffline', '1'); } catch (e) { /* idem */ }
-            status.textContent = t('tools.sd_offline_ready');
-            button.disabled = false;
-            return Promise.resolve();
-        }
-        return sdLoadSection(ids.shift()).then(() => {
-            done++;
-            status.textContent = t('tools.sd_offline_progress', { n: done, total: done + ids.length });
-        }).then(step);
+    const next = () => {
+        if (!ids.length) return sdFetchJson(SD_DATA + 'fr/index.json').then(idx => Promise.all(Object.keys(idx.sections || {}).map(sdLoadFr)));
+        return sdLoadSection(ids.shift()).then(next);
     };
-    step().catch(() => { status.textContent = t('tools.sd_offline_failed'); button.disabled = false; });
+    next().then(() => {
+        try { localStorage.setItem('siddurOffline', '1'); } catch (e) { /* idem */ }
+    }).catch(() => { /* hors réseau ou interrompu : à la prochaine ouverture */ });
 }
 
 // --- Entrée de l'écran ---------------------------------------------------------------------------------------------------------------------
@@ -122,7 +135,7 @@ function toolSiddurInit() {
     const body = toolEl('tool-siddur-body');
     toolClear(body);
     body.appendChild(sdEl('p', 'tool-small', t('tools.sd_loading')));
-    sdLoadIndex().then(() => sdRender()).catch(() => {
+    sdLoadIndex().then(() => { sdRender(); setTimeout(sdPrecache, 1500); }).catch(() => {
         toolClear(body);
         body.appendChild(sdEl('p', 'tool-msg', t('tools.sd_load_failed')));
     });
@@ -154,7 +167,7 @@ function sdRenderHome(body) {
     const ctx = sdCtx;
     const hero = sdEl('section', 'sd-hero');
     hero.id = 'sd-hero';
-    const heTitle = sdEl('p', 'sd-hero-he', 'סדור עדות המזרח');
+    const heTitle = sdEl('p', 'sd-hero-he', 'סידור עדות המזרח');
     heTitle.lang = 'he'; heTitle.dir = 'rtl';
     hero.appendChild(heTitle);
     hero.appendChild(sdEl('h3', 'sd-hero-title', t('tools.sd_hero_title')));
@@ -182,7 +195,15 @@ function sdRenderHome(body) {
     // Le parcours du jour : les trois prières, celle de l'heure en tête
     const current = sdCurrentPrayer();
     const quick = sdEl('section', 'sd-quick');
-    quick.appendChild(sdEl('h3', 'sd-h', t('tools.sd_quick')));
+    const quickHead = sdEl('div', 'sd-quick-head');
+    quickHead.appendChild(sdEl('h3', 'sd-h', t('tools.sd_quick')));
+    // La direction du Kotel : un petit bouton discret à droite du titre (c'est un outil, pas une prière : pas de grande carte)
+    const kotel = sdEl('button', 'tool-history-chip sd-kotel-link', '🧭 ' + t('tools.kotel_link'));
+    kotel.type = 'button';
+    kotel.id = 'sd-kotel-link';
+    kotel.onclick = () => openTool('kotel', 'screen-tool-siddur');
+    quickHead.appendChild(kotel);
+    quick.appendChild(quickHead);
     const row = sdEl('div', 'sd-quick-row');
     SD_PRAYERS.forEach(gid => {
         const group = sdIndex.groups.filter(g => g.id === gid)[0];
@@ -198,6 +219,20 @@ function sdRenderHome(body) {
         b.onclick = () => sdOpen(group.sections.map(s => s.id), group.fr);
         row.appendChild(b);
     });
+    if (ctx.flags.ch) {
+        const hm = sdIndex.groups.filter(g => g.id === 'hol-hamoed')[0];
+        if (hm) {
+            const b = sdEl('button', 'sd-quick-btn');
+            b.type = 'button';
+            b.id = 'sd-quick-hol-hamoed';
+            const he = sdEl('strong', '', 'חול המועד');
+            he.lang = 'he';
+            b.appendChild(he);
+            b.appendChild(sdEl('span', '', t('tools.sd_p_hol_hamoed')));
+            b.onclick = () => sdOpen(hm.sections.slice(0, 2).map(s => s.id), hm.fr);
+            row.appendChild(b);
+        }
+    }
     quick.appendChild(row);
     body.appendChild(quick);
 
@@ -229,20 +264,8 @@ function sdRenderHome(body) {
         body.appendChild(d);
     });
 
-    // Hors-ligne et source
+    // Source
     const foot = sdEl('section', 'sd-foot');
-    const offline = sdEl('button', 'tool-history-chip');
-    offline.type = 'button';
-    offline.id = 'sd-offline';
-    offline.textContent = '⬇️ ' + t('tools.sd_offline');
-    const status = sdEl('p', 'tool-small', '');
-    status.setAttribute('aria-live', 'polite');
-    let ready = false;
-    try { ready = localStorage.getItem('siddurOffline') === '1'; } catch (e) { /* idem */ }
-    if (ready) status.textContent = t('tools.sd_offline_ready');
-    offline.onclick = () => sdPrefetch(offline, status);
-    foot.appendChild(offline);
-    foot.appendChild(status);
     foot.appendChild(sdEl('p', 'tool-small', t('tools.sd_source', { edition: sdIndex.edition })));
     foot.appendChild(sdEl('p', 'tool-small sd-disclaimer', t('tools.sd_disclaimer')));
     body.appendChild(foot);
@@ -275,8 +298,32 @@ function sdControls(parent) {
     mk('sd-bigger', 'A+', t('tools.sd_bigger'), () => { sdPrefs.size = Math.min(SD_SIZES.length - 1, sdPrefs.size + 1); sdSavePrefs(); sdRerender(); });
     const nq = mk('sd-niqqud', 'ניקוד', t('tools.sd_niqqud'), () => { sdPrefs.niqqud = !sdPrefs.niqqud; sdSavePrefs(); sdRerender(); }, sdPrefs.niqqud);
     nq.lang = 'he';
+    mk('sd-fr', 'FR', t('tools.sd_fr_aria'), () => { sdPrefs.fr = !sdPrefs.fr; sdSavePrefs(); sdRerender(); }, sdPrefs.fr);
+    const fb = mk('sd-font', 'Aא', t('tools.sd_font_aria'), () => { sdFontsOpen = !sdFontsOpen; sdRerender(); }, sdFontsOpen);
+    fb.lang = 'he';
     mk('sd-all', t('tools.sd_show_all'), t('tools.sd_show_all_aria'), () => { sdPrefs.all = !sdPrefs.all; sdSavePrefs(); sdRerender(); }, sdPrefs.all);
     parent.appendChild(bar);
+    if (sdFontsOpen) {
+        const list = sdEl('div', 'sd-font-list');
+        list.id = 'sd-fonts';
+        list.setAttribute('role', 'radiogroup');
+        list.setAttribute('aria-label', t('tools.sd_font_aria'));
+        TORAH_READER_FONTS.forEach(font => {
+            const b = sdEl('button', 'sd-font-option');
+            b.type = 'button';
+            b.dataset.font = font.id;
+            b.setAttribute('role', 'radio');
+            b.setAttribute('aria-checked', font.id === sdPrefs.font ? 'true' : 'false');
+            b.style.fontFamily = font.stack;
+            const sample = sdEl('span', 'sd-font-sample', 'שְׁמַע יִשְׂרָאֵל');
+            sample.lang = 'he'; sample.dir = 'rtl';
+            b.appendChild(sample);
+            b.appendChild(sdEl('small', 'sd-font-name', font.label));
+            b.onclick = () => { sdPrefs.font = font.id; sdSavePrefs(); sdRerender(); };
+            list.appendChild(b);
+        });
+        parent.appendChild(list);
+    }
 }
 
 // Redessine la lecture sans perdre la place.
@@ -310,12 +357,14 @@ function sdRenderReader(body) {
     }
     const content = sdEl('div', 'sd-content');
     content.style.setProperty('--sd-size', SD_SIZES[sdPrefs.size] + 'px');
+    content.style.setProperty('--sd-font', sdFontStack());
     wrap.appendChild(content);
     body.appendChild(wrap);
     content.appendChild(sdEl('p', 'tool-small', t('tools.sd_loading')));
-    Promise.all(sdView.ids.map(sdLoadSection)).then(sections => {
+    Promise.all(sdView.ids.map(id => Promise.all([sdLoadSection(id), sdPrefs.fr ? sdLoadFr(id) : null]).then(r => { r[0].fr_t = r[1]; return r[0]; }))).then(sections => {
         if (sdView.mode !== 'reader') return;
         toolClear(content);
+        if (sdPrefs.fr) content.appendChild(sdEl('p', 'sd-fr-note', t('tools.sd_fr_note')));
         sections.forEach(section => content.appendChild(sdRenderSection(section)));
         const mark = content.querySelector('.sd-omer-today');
         if (mark) mark.scrollIntoView({ block: 'center' });
@@ -417,10 +466,21 @@ function sdRenderSection(section) {
     let omerAt = -1;
     if (section.id === 'omer' && sdCtx.omer > 0) omerAt = SiddurCore.omerSegment(section.segments, sdCtx.omer);
     if (section.id === 'omer' && sdCtx.omer > 0) box.appendChild(sdEl('p', 'sd-omer-note', t('tools.sd_omer_today', { n: sdCtx.omer })));
+    const frT = sdPrefs.fr ? section.fr_t : null;
+    if (sdPrefs.fr && !frT) box.appendChild(sdEl('p', 'sd-fr-missing', t('tools.sd_fr_missing')));
     const seg = (i) => {
         const el = sdRenderSegment(trees[i], i);
         if (i === omerAt) el.classList.add('sd-omer-today');
-        return el;
+        const tr = frT && frT[i];
+        if (!tr || tr[0] !== SiddurCore.fingerprint(section.segments[i])) {
+            return el;
+        }
+        const wrap = document.createDocumentFragment();
+        wrap.appendChild(el);
+        const fr = sdEl('p', 'sd-fr-seg', tr[1]);
+        fr.lang = 'fr';
+        wrap.appendChild(fr);
+        return wrap;
     };
     let i = 0;
     while (i < trees.length) {

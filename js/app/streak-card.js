@@ -2,7 +2,7 @@
 // === CARTE DE LA SÉRIE : LES 7 JOURS, UNE FOIS PAR JOUR ===
 // =========================================================================
 // Juste après la première partie terminée du jour, une carte descend du haut de l'écran : la flamme s'allume, le compteur
-// passe de N à N+1 et la pastille d'aujourd'hui (la sixième) se coche. Elle reste quatre à cinq secondes, puis disparaît ;
+// passe de N à N+1 et la pastille d'aujourd'hui (la première pour un joueur neuf, la sixième pour un joueur installé) se coche. Elle reste quatre à cinq secondes, puis disparaît ;
 // on ne la revoit pas avant le lendemain. Le reste du temps, seul le badge « 🔥 N » de l'en-tête rappelle la série.
 // Les jours viennent de StreakCore (js/streakCore.js) ; la carte ne bloque jamais le jeu (aucun clic capté).
 
@@ -34,6 +34,8 @@ function streakOnGameFinished() {
     if (typeof streakRecordToday !== 'function') return null;
     const data = streakRecordToday();
     showStreakCard(data);
+    // La série (et le niveau) s'affichent sur la fiche publique : on les envoie à chaque fin de partie, pas seulement à l'ouverture de la ligue.
+    if (typeof syncLeagueLevel === 'function') syncLeagueLevel();
     return data;
 }
 
@@ -44,7 +46,7 @@ function showStreakCard(data) {
 
     const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const today = getStreakDayString();
-    const slots = StreakCore.windowFor(today, data.days);
+    const slots = StreakCore.windowFor(today, data.days, typeof isStreakRestDay === 'function' ? (d) => isStreakRestDay(d) : null);
     const after = data.currentStreak || 1;
     const before = Math.max(0, after - 1);
 

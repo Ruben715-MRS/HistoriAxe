@@ -42,15 +42,15 @@ test('profil Religieux : « Textes » déplie « Torah » et « Textes saints »
     assert.match(cat, /aria-controls="texts-picker"/);
     assert.ok(cat.includes("['#texts-picker', '#btn-textes']"));
     assert.ok(cat.includes('id="texts-picker"') && cat.includes('id="btn-texts-torah"') && cat.includes('id="btn-texts-saints"') && cat.includes('id="btn-texts-tanakh"'));
-    assert.ok(cat.indexOf('id="btn-texts-saints"') < cat.indexOf('id="btn-texts-torah"') && cat.indexOf('id="btn-texts-torah"') < cat.indexOf('id="btn-texts-tanakh"'), 'ordre : Essentiel, Tikkoun, Tanakh');
+    assert.ok(cat.indexOf('id="btn-texts-saints"') < cat.indexOf('id="btn-texts-torah"') && cat.indexOf('id="btn-texts-torah"') < cat.indexOf('id="btn-texts-tanakh"'), 'ordre : Mitsvot, Tikkoun, Tanakh');
     assert.ok(cat.includes("openTool('torahReader', 'screen-categories')"));
     assert.ok(cat.includes("openTool('tanakh', 'screen-categories')"));
     assert.ok(cat.includes("openTool('commandments', 'screen-categories')"));
     const fr = JSON.parse(read('ui/fr.json')).categories;
     assert.equal(fr.texts_torah, 'Tikkoun');
-    assert.equal(fr.texts_essentiel, 'Essentiel');
+    assert.equal(fr.texts_essentiel, 'Mitsvot');
     assert.equal(fr.texts_tanakh, 'Tanakh');
-    assert.ok(cat.includes('>חיוני<') && cat.includes('>תיקון<') && cat.includes('>תנ״ך<'), 'textes hébreux des cartes');
+    assert.ok(cat.includes('>מצוות<') && cat.includes('>תיקון<') && cat.includes('>תנ״ך<'), 'textes hébreux des cartes');
 });
 
 test('le rouleau : écran, scripts, registre, précache et textes', () => {
@@ -64,7 +64,7 @@ test('le rouleau : écran, scripts, registre, précache et textes', () => {
     const reader = read('js/app/torah-reader.js');
     assert.doesNotMatch(reader, /innerHTML/);
     const keys = [...reader.matchAll(/t\('(tools\.torah_reader_[a-z_]+)'/g)].map((m) => m[1].replace(/^tools\./, ''))
-        .concat([...html.matchAll(/data-i18n(?:-attr)?="([^"]*)"/g)].flatMap((m) => m[1].split(',')).map((x) => x.replace(/^[^:]*:/, ''))
+        .concat([...html.matchAll(/data-i18n(?:-attr)?="([^"]*)"/g)].flatMap((m) => m[1].split(/[;,]/)).map((x) => x.replace(/^[^:]*:/, ''))
             .filter((k) => k.startsWith('tools.torah_reader_')).map((k) => k.replace(/^tools\./, '')));
     // Les libellés du bouton voyelles sont choisis par une condition : listés à part.
     const expected = ['torah_reader_title', 'torah_reader_desc', 'torah_reader_vowels_on', 'torah_reader_vowels_off',
@@ -337,4 +337,18 @@ test('rangée de navigation du bas : mêmes boutons que ceux du haut, et remont�
     assert.ok('tanakh_top' in ui);
     assert.match(read('css/style.css'), /@keyframes tanakhNavFlash/);
     assert.match(src, /if \(calm\) return;/);   // le halo est coupé en JS : un second bloc prefers-reduced-motion en fin de CSS casserait tests/motion.test.js
+});
+
+test('Tanakh : texte continu (versets à la suite), clés en français et en anglais, préférence mémorisée, rien n\'est inséré par innerHTML', () => {
+    const en = JSON.parse(read('ui/en.json')).tools;
+    for (const k of ['tanakh_flow_label', 'tanakh_flow_verses', 'tanakh_flow_text', 'tanakh_flow_note']) {
+        assert.ok(k in ui, 'clé absente en français : tools.' + k);
+        assert.ok(k in en, 'clé absente en anglais : tools.' + k);
+    }
+    const src = read('js/app/tanakh.js');
+    assert.match(src, /localStorage\.setItem\(TANAKH_FLOW_KEY/);
+    assert.match(read('index.html'), /id="tool-tanakh-flow"/);
+    // les commentaires et le Chné Mikra ne s'affichent pas en texte continu : l'état coché est gardé, pas effacé
+    assert.match(src, /function tanakhChneOn\(\) \{\s*return [^;]*!tanakhFlowOn\(\)/);
+    assert.doesNotMatch(src, /delete tanakhState\.comm|tanakhState\.chne = false/);
 });

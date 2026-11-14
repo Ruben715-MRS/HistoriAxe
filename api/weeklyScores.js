@@ -103,36 +103,28 @@ module.exports = async (req, res) => {
 
         const replay = DailyEngine.replayDailyGame(orderedDates, rounds);
 
-        const existing = await query(
-            'select score, time_seconds from weekly_challenge_scores where player_id = $1 and challenge_week = $2 and lang = $3',
-            [player.id, challengeWeek, lang]
-        );
-        const previousBest = existing.rows[0] || null;
-        const isNewBest = !previousBest
-            || replay.score > previousBest.score
-            || (replay.score === previousBest.score && replay.timeSeconds < Number(previousBest.time_seconds));
-
-        await query(
+        // Seul le PREMIER essai de la semaine est classé (comme le Quiz historique du jour) : `do nothing` rend l'envoi
+        // idempotent, et un essai ultérieur — même meilleur — ne remplace jamais le premier.
+        const inserted = await query(
             `insert into weekly_challenge_scores
                 (player_id, challenge_week, lang, score, time_seconds, rounds_played, rounds_total, won, suspicious, created_at, updated_at)
              values ($1,$2,$3,$4,$5,$6,$7,$8,$9, now(), now())
-             on conflict (player_id, challenge_week, lang) do update
-               set score = excluded.score,
-                   time_seconds = excluded.time_seconds,
-                   rounds_played = excluded.rounds_played,
-                   rounds_total = excluded.rounds_total,
-                   won = excluded.won,
-                   suspicious = excluded.suspicious,
-                   updated_at = now()
-               where excluded.score > weekly_challenge_scores.score
-                  or (excluded.score = weekly_challenge_scores.score and excluded.time_seconds < weekly_challenge_scores.time_seconds)`,
+             on conflict (player_id, challenge_week, lang) do nothing
+             returning score`,
             [player.id, challengeWeek, lang, replay.score, replay.timeSeconds, replay.roundsPlayed, replay.roundsTotal, replay.won, replay.suspicious]
         );
-
-        // Score effectivement conservé en base (le meilleur des deux), pour un
-        // rang toujours cohérent avec ce qui sera affiché dans le classement.
-        const bestScore = isNewBest ? replay.score : previousBest.score;
-        const bestTime = isNewBest ? replay.timeSeconds : Number(previousBest.time_seconds);
+        const alreadyRanked = inserted.rows.length === 0;
+        let bestScore = replay.score;
+        let bestTime = replay.timeSeconds;
+        if (alreadyRanked) {
+            const kept = await query(
+                'select score, time_seconds from weekly_challenge_scores where player_id = $1 and challenge_week = $2 and lang = $3',
+                [player.id, challengeWeek, lang]
+            );
+            bestScore = kept.rows[0].score;
+            bestTime = Number(kept.rows[0].time_seconds);
+        }
+        const isNewBest = !alreadyRanked;
 
         const rankResult = await query(
             `select count(*)::int + 1 as rank
@@ -155,6 +147,7 @@ module.exports = async (req, res) => {
             bestScore,
             bestTimeSeconds: bestTime,
             isNewBest,
+            alreadyRanked,
             rank: rankResult.rows[0].rank,
             totalPlayers: totalResult.rows[0].total,
             suspicious: replay.suspicious,

@@ -23,10 +23,17 @@ function openLeagueModal() {
 function syncLeagueLevel() {
     if (typeof HistoriAxeAPI === 'undefined' || !HistoriAxeAPI.isConfigured()) return Promise.resolve();
     const level = getRankInfo(gamificationLoad().xp).currentRank.level;
+    // La série de jours d'affilée s'envoie avec le niveau : elle s'affiche sur la fiche publique (la flamme).
+    const streak = typeof getStreakCount === 'function' ? getStreakCount() : 0;
+    const last = typeof streakLoad === 'function' ? streakLoad().lastPlayedDate : null;
     return HistoriAxeAPI.setWeeklyLeagueCountry({
         deviceId: getOrCreateDeviceId(),
         isoWeek: getIsoWeekString(),
-        level: level
+        level: level,
+        streak: streak,
+        streakDate: streak > 0 && last ? last : undefined,
+        // Les jours de repos qui suivent le dernier jour joué : la flamme ne s'éteint pas pendant ce temps (js/streakCore.js).
+        streakGrace: streak > 0 && last && typeof streakRestLoad === 'function' ? StreakCore.graceAfter(streakRestLoad(), last, isYomTovDay) : 0
     }).catch(() => {});
 }
 
@@ -47,11 +54,14 @@ let leagueShownEntries = [];
 function openLeagueEntryProfile(idx) {
     const shown = leagueShownEntries[idx];
     if (!shown) return;
-    if (shown.isMe) openPlayerProfileModal();
-    else openPublicProfile(shown.entry);
+    // Son propre nom ouvre sa fiche complète (identifiants, pays, records, qualificatifs à modifier) ; sans compte, cette fiche
+    // n'existe pas : on montre alors la fiche publique, sans bouton « Demander en ami ».
+    if (shown.isMe && typeof Auth !== 'undefined' && Auth.isSignedIn()) openPlayerProfileModal();
+    else openPublicProfile(Object.assign({}, shown.entry, shown.isMe ? { isMe: true } : {}));
 }
 
 function renderLeagueRow(entry, isMe) {
+    isMe = !!(isMe || entry.isMe);
     const idx = leagueShownEntries.push({ entry: entry, isMe: isMe }) - 1;
     let medal = '#' + entry.rank;
     if (entry.rank === 1) medal = '🥇';
@@ -97,6 +107,9 @@ function openCountryFromLeague() {
 // --- Onglet « Défi du jour » : les deux classements du jour, affichés ensemble -------------------------------
 
 function renderLeagueDailyRow(entry, isMe, detail) {
+    isMe = !!(isMe || entry.isMe);
+    // Le nom ouvre la fiche du joueur, comme dans la ligue et les classements (voir openLeagueEntryProfile).
+    const idx = leagueShownEntries.push({ entry: entry, isMe: isMe }) - 1;
     let medal = '#' + entry.rank;
     if (entry.rank === 1) medal = '🥇';
     else if (entry.rank === 2) medal = '🥈';
@@ -104,7 +117,7 @@ function renderLeagueDailyRow(entry, isMe, detail) {
     return `
         <div class="leaderboard-row league-challenge-row${isMe ? ' leaderboard-row-me' : ''}">
             <span class="leaderboard-rank">${medal}</span>
-            <span class="leaderboard-pseudo">${escapeHtml(entry.pseudo)}${isMe ? ' <em>' + t('league.you_suffix') + '</em>' : ''}</span>
+            <button type="button" class="leaderboard-pseudo" onclick="openLeagueEntryProfile(${idx})">${escapeHtml(entry.pseudo)}${entry.isFriend ? ' <span class="leaderboard-friend-mark" role="img" title="' + escapeHtml(t('league.friend_aria')) + '" aria-label="' + escapeHtml(t('league.friend_aria')) + '">🤝</span>' : ''}${isMe ? ' <em>' + t('league.you_suffix') + '</em>' : ''}</button>
             <span class="leaderboard-score">${entry.score} pts</span>
             <span class="leaderboard-time">${detail}</span>
         </div>
@@ -123,7 +136,7 @@ function renderLeagueDailySection(title, res, detailOf, note) {
         } else {
             body = entries.map(e => renderLeagueDailyRow(e, !!(res.data.me && res.data.me.rank === e.rank && res.data.me.pseudo === e.pseudo), detailOf(e))).join('');
             const me = res.data.me;
-            if (me && !entries.some(e => e.rank === me.rank && e.pseudo === me.pseudo)) body += renderLeagueDailyRow(me, true, detailOf(me));
+            if (me && !entries.some(e => e.isMe || (e.rank === me.rank && e.pseudo === me.pseudo))) body += renderLeagueDailyRow(me, true, detailOf(me));
         }
     }
     return `<section class="league-daily-section"><h3 class="daily-leaderboard-title">${title}</h3>${body}${note ? `<p class="tool-small">${note}</p>` : ''}</section>`;
@@ -178,6 +191,7 @@ function renderLeagueDaily(container) {
         HistoriAxeAPI.getWeeklyMixLeaderboard({ lang: currentDailyLang(), isoWeek: week, deviceId: deviceId, limit: 10 })
     ]).then(([hist, geo, weekly]) => {
         if (leagueScope !== 'daily') return; // l'utilisateur a changé d'onglet entre-temps
+        leagueShownEntries = [];
         let html = renderLeagueDailySection(t('league.daily_history'), hist, e => e.timeSeconds + 's', '');
         html += renderLeagueDailySection(t('league.daily_geo'), geo, e => e.correct + '/' + e.total, t('league.daily_geo_note'));
         if (geo && geo.ok && !geo.data.me && state.daily && state.daily[date]) html += renderLeagueGeoSubmit();
@@ -259,7 +273,7 @@ function renderLeagueModal() {
         }
         html += entries.map(entry => renderLeagueRow(entry, false)).join('');
         const me = data.me;
-        if (me && me.rank != null && !entries.some(e => e.rank === me.rank)) {
+        if (me && me.rank != null && !entries.some(e => e.isMe || e.rank === me.rank)) {
             html += renderLeagueRow(me, true);
         }
         container.innerHTML = html;

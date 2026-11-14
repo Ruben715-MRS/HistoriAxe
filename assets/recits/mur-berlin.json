@@ -1,0 +1,580 @@
+{
+  "id": "mur-berlin",
+  "titre": "La chute du mur de Berlin",
+  "sousTitre": "La nuit où tout a basculé (1961-1990)",
+  "auteur": "Rédaction HistoriAxe",
+  "niveau": "moyen",
+  "themes": [
+    "thm_de",
+    "psn_de_t4",
+    "thm_20s"
+  ],
+  "evenements": [
+    "de37",
+    "de39",
+    "de40",
+    "de41",
+    "xxs26",
+    "xxs87",
+    "de42",
+    "xxs91",
+    "de43",
+    "xxs92",
+    "pl39",
+    "urss59",
+    "xxs105",
+    "de44",
+    "de45",
+    "urss63"
+  ],
+  "chapitres": [
+    {
+      "titre": "Introduction",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Berlin-Est, le jeudi 9 novembre 1989, un peu avant sept heures du soir. Dans une salle du centre de presse international, des dizaines de journalistes est-allemands et étrangers écoutent, en s’ennuyant ferme, la conférence de presse quotidienne d’un dirigeant communiste. Il s’appelle Günter Schabowski. Depuis près d’une heure, il égrène d’une voix monotone les décisions de la direction du parti. Les caméras de la télévision est-allemande retransmettent la séance en direct."
+        },
+        {
+          "type": "p",
+          "texte": "À 18 h 53, un journaliste italien l’interroge sur la nouvelle loi sur les voyages. Schabowski fouille dans ses papiers, chausse ses lunettes, et lit un texte qu’on lui a remis juste avant la séance, et qu’il découvre presque. Désormais, les citoyens de la République démocratique allemande pourront se rendre à l’étranger sans conditions particulières. Les sorties définitives pourront se faire par tous les points de passage de la frontière, y compris vers Berlin-Ouest."
+        },
+        {
+          "type": "p",
+          "texte": "Les journalistes se redressent. Une voix lance : « À partir de quand ? » Schabowski hésite, regarde son papier, se gratte la tête. Puis il répond : « D’après ce que je sais, cela entre en vigueur… immédiatement. Sans délai. »"
+        },
+        {
+          "type": "p",
+          "texte": "C’est une erreur. Le texte ne devait s’appliquer que le lendemain, et selon des modalités précises. Mais les mots sont prononcés. Quelques heures plus tard, des dizaines de milliers d’Allemands de l’Est se pressent devant les postes-frontières. Avant minuit, le mur de Berlin, qui coupait la ville en deux depuis vingt-huit ans, s’ouvre sans qu’un coup de feu soit tiré."
+        },
+        {
+          "type": "p",
+          "texte": "Comment une simple phrase a-t-elle pu faire tomber le symbole le plus célèbre de la guerre froide ? En réalité, le Mur ne s’est pas effondré par hasard. Il a cédé sous la pression d’une année extraordinaire, où des peuples entiers ont perdu la peur. Pour le comprendre, il faut revenir au moment où on l’a construit, et à la raison pour laquelle il existait."
+        }
+      ]
+    },
+    {
+      "titre": "I – Une ville coupée en deux",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Les vainqueurs se partagent Berlin"
+        },
+        {
+          "type": "p",
+          "texte": "En mai 1945, l’Allemagne nazie [[capitule|evt:de37]]. Les vainqueurs, les États-Unis, l’Union soviétique, le Royaume-Uni et la France, se partagent le pays en quatre zones d’occupation. Berlin, l’ancienne capitale, se trouve au milieu de la zone soviétique. Elle est elle-même divisée en quatre secteurs. Les trois secteurs occidentaux forment une île, enclavée à cent cinquante kilomètres à l’intérieur du territoire contrôlé par les Soviétiques."
+        },
+        {
+          "type": "p",
+          "texte": "Très vite, les anciens alliés deviennent des adversaires. L’Union soviétique de Staline impose le communisme dans les pays d’Europe de l’Est que son armée a libérés. Les Occidentaux s’y opposent. L’Europe est coupée en deux par ce que l’ancien Premier ministre britannique Winston Churchill appelle, dès 1946, un « rideau de fer ». C’est le début de la guerre froide."
+        },
+        {
+          "type": "p",
+          "texte": "En 1948, Staline tente de chasser les Occidentaux de Berlin. Il fait couper toutes les routes et les voies ferrées qui relient la ville à l’Ouest : c’est le [[blocus de Berlin|evt:de39]]. Les Américains et les Britanniques répliquent par un pont aérien gigantesque. Pendant près d’un an, des avions atterrissent toutes les quelques minutes à l’aéroport de Tempelhof, chargés de nourriture, de charbon, de médicaments. Staline finit par renoncer. Berlin-Ouest est devenu un symbole de liberté."
+        },
+        {
+          "type": "p",
+          "texte": "Le pont aérien est une prouesse. En près d’un an, plus de deux cent mille vols apportent plus de deux millions de tonnes de marchandises. Un pilote américain, Gail Halvorsen, prend l’habitude de lâcher, avant d’atterrir, des friandises accrochées à de petits parachutes en mouchoir, pour les enfants qui guettent les avions au bout de la piste. Les Berlinois surnomment les appareils les « bombardiers à raisins secs ». Les anciens ennemis de 1945 sont devenus des protecteurs."
+        },
+        {
+          "type": "p",
+          "texte": "En 1949, l’Allemagne est [[officiellement coupée en deux États|evt:de40]]. À l’ouest, la République fédérale d’Allemagne, la RFA, démocratique, alliée des États-Unis, avec Bonn pour capitale. À l’est, la République démocratique allemande, la RDA, communiste, alliée de l’URSS, avec Berlin-Est pour capitale. Berlin-Ouest reste une enclave occidentale au milieu de la RDA."
+        },
+        {
+          "type": "h",
+          "texte": "La grande fuite"
+        },
+        {
+          "type": "p",
+          "texte": "Le régime est-allemand est imposé par les Soviétiques et n’a jamais été choisi par la population. Le 17 juin 1953, une [[grève des ouvriers de Berlin-Est|evt:de41]] contre l’augmentation des cadences se transforme en soulèvement dans tout le pays. Les chars soviétiques l’écrasent. Des dizaines de personnes sont tuées."
+        },
+        {
+          "type": "p",
+          "texte": "Faute de pouvoir changer le régime, des millions d’Allemands de l’Est choisissent de partir. Entre 1949 et 1961, environ 2,7 millions de personnes quittent la RDA pour la RFA, sur une population de dix-sept millions. Ce sont souvent les plus jeunes et les plus qualifiés : des médecins, des ingénieurs, des enseignants, des ouvriers spécialisés. Le pays se vide de ses forces vives."
+        },
+        {
+          "type": "p",
+          "texte": "La frontière entre les deux Allemagnes est fermée et gardée depuis 1952. Mais à Berlin, il reste une porte. On peut encore passer d’un secteur à l’autre en prenant le métro ou en traversant une rue. Une fois à Berlin-Ouest, il suffit de prendre un avion pour la RFA. En 1961, des milliers de personnes passent ainsi chaque semaine."
+        },
+        {
+          "type": "p",
+          "texte": "Le long de cette frontière, le régime crée une zone interdite de plusieurs kilomètres de large. Les habitants jugés peu sûrs sont expulsés de leurs villages en quelques heures, sans pouvoir emporter grand-chose, et réinstallés à l’intérieur du pays. Des maisons sont rasées, des villages entiers disparaissent. Mais tant que Berlin reste ouverte, cette frontière fortifiée ne sert à rien."
+        },
+        {
+          "type": "h",
+          "texte": "Personne n’a l’intention de construire un mur"
+        },
+        {
+          "type": "p",
+          "texte": "Le 15 juin 1961, lors d’une conférence de presse, une journaliste interroge le dirigeant de la RDA, Walter Ulbricht, sur les rumeurs de fermeture de la frontière à Berlin. Il répond par une phrase qui restera célèbre : « Personne n’a l’intention de construire un mur. » Personne ne lui avait pourtant parlé de mur."
+        },
+        {
+          "type": "p",
+          "texte": "Deux mois plus tard, dans la nuit du samedi 12 au dimanche 13 août 1961, des soldats et des policiers est-allemands déroulent des barbelés tout autour de Berlin-Ouest. Les rues sont dépavées, les lignes de métro et de tramway coupées. Au matin, les Berlinois découvrent [[leur ville coupée en deux|evt:de42]]. Des familles sont séparées du jour au lendemain, des enfants ne peuvent plus rejoindre leurs grands-parents, des fiancés ne peuvent plus se voir."
+        },
+        {
+          "type": "p",
+          "texte": "L’opération a été préparée dans le plus grand secret, avec l’accord du dirigeant soviétique Nikita Khrouchtchev. Elle est organisée par un responsable du parti communiste est-allemand de quarante-huit ans, chargé des questions de sécurité : Erich Honecker. Les Occidentaux protestent, mais ne bougent pas. Le président américain John F. Kennedy aurait confié en privé qu’un mur valait mieux qu’une guerre : en enfermant les Allemands de l’Est chez eux, Khrouchtchev renonçait à s’emparer de Berlin-Ouest."
+        },
+        {
+          "type": "p",
+          "texte": "Dans les jours qui suivent, les barbelés sont remplacés par des blocs de béton. Le 15 août, un jeune garde-frontière est-allemand de dix-neuf ans, Conrad Schumann, saute par-dessus les barbelés, son fusil à l’épaule, et passe à l’Ouest. Un photographe saisit l’instant. L’image fait le tour du monde."
+        },
+        {
+          "type": "p",
+          "texte": "Dans la Bernauer Straße, la frontière passe exactement au pied des façades : les immeubles sont à l’Est, mais le trottoir est à l’Ouest. Des habitants sautent par les fenêtres, parfois du troisième ou du quatrième étage, dans les draps tendus par les pompiers de Berlin-Ouest. Certains en meurent. Les autorités murent les portes, puis les fenêtres, puis font évacuer et raser les immeubles."
+        },
+        {
+          "type": "p",
+          "texte": "Le 22 août 1961, une femme de cinquante-huit ans, Ida Siekmann, saute de la fenêtre de son appartement du troisième étage, dans la Bernauer Straße, et se tue en tombant sur le trottoir. Elle est la première victime du Mur. En octobre, à Checkpoint Charlie, le poste-frontière réservé aux étrangers et aux militaires alliés, une querelle sur le droit de passage des diplomates américains dégénère. Pendant seize heures, des chars américains et des chars soviétiques se font face à quelques dizaines de mètres, canons pointés. Puis ils se retirent, l’un après l’autre. La division de Berlin est désormais acceptée par les deux camps."
+        }
+      ]
+    },
+    {
+      "titre": "II – Vivre avec le Mur",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Une frontière de béton"
+        },
+        {
+          "type": "p",
+          "texte": "Au fil des années, le Mur devient un système de plus en plus perfectionné. Il fait environ 155 kilomètres de long, tout autour de Berlin-Ouest, dont 43 kilomètres à travers la ville, entre l’Est et l’Ouest. Les Berlinois de l’Ouest peuvent le toucher, y peindre des graffitis. Mais du côté est, il est inaccessible."
+        },
+        {
+          "type": "p",
+          "texte": "Sous la ville, le Mur coupe aussi le métro. Plusieurs lignes de Berlin-Ouest passent sous le territoire de Berlin-Est. Les rames continuent d’y rouler, mais ne s’arrêtent plus dans les stations, devenues des « stations fantômes » : des quais déserts, faiblement éclairés, surveillés par des gardes armés. Pendant vingt-huit ans, les voyageurs de l’Ouest les traversent au ralenti, sans pouvoir y descendre."
+        },
+        {
+          "type": "encadre",
+          "titre": "Comment fonctionnait le Mur",
+          "texte": "Ce qu’on appelle « le Mur » est en réalité une succession d’obstacles. Du côté est, un premier mur, puis une clôture électrique qui déclenche l’alarme au moindre contact. Ensuite, une large bande de terrain ratissé, éclairée la nuit comme en plein jour, surveillée par des miradors : la « bande de la mort ». On y trouve des obstacles antichars, des chiens, un chemin pour les patrouilles. Enfin, du côté ouest, le mur proprement dit : à partir de 1975, des éléments de béton de 3,60 mètres de haut, surmontés d’un gros tuyau rond qui empêche de s’y agripper.\n\nLes gardes-frontières ont l’ordre d’empêcher toute fuite, par tous les moyens. En clair, ils peuvent tirer pour tuer."
+        },
+        {
+          "type": "p",
+          "texte": "Le 17 août 1962, un an après la construction du Mur, un ouvrier de dix-huit ans, Peter Fechter, tente de l’escalader avec un ami. L’ami réussit. Fechter est touché par les balles des gardes et retombe au pied du Mur, du côté est. Pendant près d’une heure, sous les yeux de centaines de Berlinois de l’Ouest impuissants et de soldats américains qui n’interviennent pas, il appelle à l’aide, puis se tait. Il meurt vidé de son sang. Sa mort soulève une immense indignation."
+        },
+        {
+          "type": "p",
+          "texte": "Les historiens ont recensé au moins 140 personnes tuées au mur de Berlin entre 1961 et 1989 : des fugitifs abattus, noyés, électrocutés, mais aussi des gardes-frontières tués par des fugitifs ou par erreur. Des centaines d’autres sont mortes le long de la frontière entre les deux Allemagnes."
+        },
+        {
+          "type": "h",
+          "texte": "Les évasions"
+        },
+        {
+          "type": "p",
+          "texte": "Malgré tout, environ cinq mille personnes réussissent à franchir le mur de Berlin. Les méthodes sont parfois d’une ingéniosité folle. Des étudiants de l’Ouest creusent des tunnels sous la frontière : en 1964, l’un d’eux, long de près de cent cinquante mètres, permet à cinquante-sept personnes de s’échapper en deux nuits. D’autres se cachent dans des voitures modifiées, dans des valises, derrière les sièges. Certains passent en tyrolienne, d’un toit à l’autre."
+        },
+        {
+          "type": "p",
+          "texte": "La plus spectaculaire de ces évasions a lieu en 1979, ailleurs sur la frontière. Deux familles de Thuringe fabriquent en secret, à partir de rideaux et de draps cousus ensemble, une montgolfière. Une nuit de septembre, huit personnes, dont quatre enfants, s’envolent et atterrissent en Bavière, à l’Ouest. Après cette évasion, la RDA soumet l’achat de tissu en grande quantité à des contrôles."
+        },
+        {
+          "type": "h",
+          "texte": "Ich bin ein Berliner"
+        },
+        {
+          "type": "p",
+          "texte": "Pour l’Occident, Berlin-Ouest est devenue une vitrine. Le 26 juin 1963, le président américain [[John F. Kennedy|evt:pan_us_kennedy]] vient y prononcer un discours devant des centaines de milliers de personnes. Il termine par une phrase en allemand, « Ich bin ein Berliner », « Je suis un Berlinois », qui signifie que tous les hommes libres sont solidaires de la ville assiégée. La foule exulte."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/mur-berlin/berlin.svg",
+          "legende": "Berlin divisé : Berlin-Ouest, enclavé en RDA et entouré par le Mur, et les principaux lieux du récit.",
+          "credit": "Schéma HistoriAxe"
+        },
+        {
+          "type": "p",
+          "texte": "Peu à peu, pourtant, chacun s’habitue au Mur. À partir de la fin des années 1960, le chancelier ouest-allemand [[Willy Brandt|evt:pan_dach_brandt]], ancien maire de Berlin-Ouest, mène une politique de rapprochement avec l’Est, l’*[[Ostpolitik|evt:de43]]*. En 1972, les deux Allemagnes se reconnaissent mutuellement. Les Berlinois de l’Ouest peuvent de nouveau rendre visite à leur famille de l’Est, à certaines dates, avec un permis. Les retraités de l’Est, eux, peuvent aller à l’Ouest : le régime ne craint pas qu’ils y restent."
+        },
+        {
+          "type": "p",
+          "texte": "Pour les visiteurs de l’Ouest, passer à l’Est reste une épreuve. Il faut changer obligatoirement une somme fixe en marks de l’Est, présenter ses papiers, subir des fouilles. À la gare de la Friedrichstraße, le pavillon où les visiteurs se séparent de leurs proches de l’Est, au moment de repartir, a reçu un surnom : le « palais des larmes »."
+        },
+        {
+          "type": "h",
+          "texte": "Le pays de la Stasi"
+        },
+        {
+          "type": "p",
+          "texte": "La RDA est l’un des États les plus surveillés du monde. Sa police politique, la [[Stasi|fiche:stasi]], emploie à la fin des années 1980 environ 91 000 personnes, et s’appuie sur près de 190 000 informateurs officieux : des voisins, des collègues, des amis, parfois des membres de la famille, qui rapportent ce que disent et font les gens qui les entourent. Elle accumule des dossiers sur des millions de personnes."
+        },
+        {
+          "type": "p",
+          "texte": "La vie en RDA n’est pas seulement faite de peur. Le logement est bon marché, le travail garanti, la garde des enfants assurée. Les femmes travaillent bien plus souvent qu’à l’Ouest. Mais on attend plus de dix ans pour acheter une voiture, la petite Trabant au moteur pétaradant. Les fruits exotiques sont rares. Surtout, on ne peut ni critiquer le régime, ni voyager librement à l’Ouest, alors qu’on regarde chaque soir, sur les chaînes de télévision ouest-allemandes, la vie de l’autre côté du Mur."
+        },
+        {
+          "type": "p",
+          "texte": "En 1976, le régime prive de sa nationalité le chanteur Wolf Biermann, connu pour ses chansons critiques, alors qu’il est en tournée à l’Ouest. Plusieurs écrivains et artistes protestent. Certains sont arrêtés, d’autres partent. Dans les années 1980, de petits groupes pacifistes, écologistes ou de défense des droits de l’homme se forment, souvent à l’abri des églises protestantes, les seuls lieux où l’on peut encore se réunir sans autorisation."
+        },
+        {
+          "type": "p",
+          "texte": "La RDA a aussi trouvé un étrange moyen de se débarrasser de ses opposants, tout en gagnant des devises. Elle vend ses prisonniers politiques à la RFA. Pendant plus de vingt-cinq ans, le gouvernement ouest-allemand paie en secret, en argent ou en marchandises, la libération de plus de trente mille détenus, qui sont ensuite autorisés à passer à l’Ouest. Ce commerce rapporte au régime des milliards de marks."
+        }
+      ]
+    },
+    {
+      "titre": "III – Le vent de l’Est",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Gorbatchev"
+        },
+        {
+          "type": "p",
+          "texte": "En mars 1985, un homme de cinquante-quatre ans [[prend la tête de l’Union soviétique|evt:urss59]] : [[Mikhaïl Gorbatchev|evt:pan_ru_gorbatchev]]. Il est jeune pour un dirigeant soviétique, énergique, souriant. Il hérite d’un pays épuisé par la course aux armements, la guerre en Afghanistan et une économie à bout de souffle."
+        },
+        {
+          "type": "p",
+          "texte": "Gorbatchev lance deux politiques nouvelles. La *perestroïka*, la « restructuration », doit moderniser l’économie. La *glasnost*, la « transparence », autorise une liberté de parole inédite : on peut enfin parler des crimes de Staline, des échecs du système, de la catastrophe de Tchernobyl. Gorbatchev ne veut pas abattre le communisme. Il veut le réformer pour le sauver."
+        },
+        {
+          "type": "p",
+          "texte": "En Occident, il devient très populaire. Quand il se rend en visite officielle en RFA, en juin 1989, des foules l’acclament dans les rues de Bonn et de Stuttgart. Les journaux parlent de « Gorbymania ». En RDA, en revanche, les dirigeants le regardent avec une inquiétude croissante."
+        },
+        {
+          "type": "figure",
+          "src": "assets/portraits/pan_ru_gorbatchev.jpg",
+          "legende": "Mikhaïl Gorbatchev en 1991.",
+          "credit": "Lev Medvedev, CC BY-SA 4.0 (Wikimedia Commons)"
+        },
+        {
+          "type": "p",
+          "texte": "Surtout, il fait savoir aux dirigeants des pays de l’Est que l’Union soviétique n’interviendra plus militairement pour les maintenir au pouvoir, comme elle l’avait fait à [[Budapest en 1956|evt:xxs87]] et à [[Prague en 1968|evt:xxs91]]. Chacun devra désormais trouver sa propre voie. Un porte-parole soviétique résumera plus tard la chose avec humour en parlant de « doctrine Sinatra », d’après la chanson *My Way* : chaque pays fera à sa manière."
+        },
+        {
+          "type": "h",
+          "texte": "Changer le papier peint"
+        },
+        {
+          "type": "p",
+          "texte": "À Berlin-Est, le vieux dirigeant Erich Honecker, au pouvoir depuis 1971, n’en veut pas. Lui qui avait organisé en 1961 la construction du Mur considère les réformes de Gorbatchev avec méfiance. Un de ses idéologues, Kurt Hager, résume la position du régime en 1987 : « Si votre voisin refait la tapisserie de son appartement, vous sentiriez-vous obligé de refaire la vôtre ? » En 1988, la RDA va jusqu’à interdire un magazine soviétique en langue allemande, devenu trop libre."
+        },
+        {
+          "type": "p",
+          "texte": "Le 12 juin 1987, devant la porte de Brandebourg, à Berlin-Ouest, le président américain [[Ronald Reagan|evt:pan_us_reagan]] interpelle directement le dirigeant soviétique : « Monsieur Gorbatchev, abattez ce mur ! » Sur le moment, la phrase passe presque inaperçue. Elle deviendra célèbre après coup."
+        },
+        {
+          "type": "p",
+          "texte": "En janvier 1989, Honecker affirme que le Mur existera encore « dans cinquante ans, et même dans cent ans », tant que les raisons de son existence n’auront pas disparu. Quelques jours plus tard, dans la nuit du 5 au 6 février 1989, un jeune homme de vingt ans, Chris Gueffroy, est abattu en tentant de franchir le Mur. Il sera le dernier fugitif tué par balle à Berlin."
+        },
+        {
+          "type": "p",
+          "texte": "En avril 1989, sans que cela soit rendu public, l’ordre de tirer sur les fugitifs est suspendu, pour ne pas ternir l’image de la RDA au moment où elle négocie des crédits avec l’Ouest. Le 7 mai 1989, des élections locales ont lieu, comme toujours avec une liste unique. Mais cette fois, des militants de l’opposition se rendent dans les bureaux de vote pour assister au dépouillement. Ils constatent que le nombre de votes contre est bien supérieur à ce qu’annonce le gouvernement, qui proclame près de 99 % d’approbation. La fraude est prouvée. Chaque mois, désormais, des petits groupes manifestent pour la dénoncer."
+        },
+        {
+          "type": "h",
+          "texte": "La Pologne et la Hongrie"
+        },
+        {
+          "type": "p",
+          "texte": "Les premières brèches s’ouvrent ailleurs. En Pologne, le syndicat indépendant [[Solidarność|evt:pl39]], né des grandes grèves de Gdańsk en 1980, puis interdit, revient sur le devant de la scène. Au printemps 1989, le gouvernement communiste accepte de négocier avec lui autour d’une « table ronde ». En juin, des élections en partie libres sont organisées : Solidarność remporte presque tous les sièges qu’elle peut disputer. En août, un catholique non communiste, Tadeusz Mazowiecki, devient chef du gouvernement polonais. C’est une première dans le bloc soviétique."
+        },
+        {
+          "type": "p",
+          "texte": "En Hongrie, des communistes réformateurs ont pris le pouvoir. Le 2 mai 1989, ils commencent à démanteler la clôture de barbelés qui sépare leur pays de l’Autriche. Le 27 juin, les ministres des Affaires étrangères hongrois et autrichien coupent ensemble, devant les photographes, un morceau de la clôture. Le rideau de fer vient de se déchirer."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/mur-berlin/europe1989.svg",
+          "legende": "L’Europe centrale en 1989 : le rideau de fer et les routes de fuite des Allemands de l’Est pendant l’été.",
+          "credit": "Carte HistoriAxe"
+        },
+        {
+          "type": "h",
+          "texte": "Le pique-nique"
+        },
+        {
+          "type": "p",
+          "texte": "La nouvelle se répand en RDA. Pendant l’été, des milliers d’Allemands de l’Est, qui ont le droit de passer leurs vacances en Hongrie, pays frère, partent vers le lac Balaton avec leur Trabant. Beaucoup ne reviendront pas. Ils campent près de la frontière autrichienne, en attendant une occasion."
+        },
+        {
+          "type": "p",
+          "texte": "Le 19 août 1989, des opposants hongrois organisent, près de la ville de Sopron, un « pique-nique paneuropéen » : une fête à la frontière, où l’on doit ouvrir symboliquement, pendant quelques heures, une vieille porte de la clôture. Le bruit a couru dans les campings. Quand la porte s’ouvre, plusieurs centaines d’Allemands de l’Est se précipitent et passent en Autriche en courant. Les gardes hongrois, qui ont reçu l’ordre de ne pas tirer, les laissent faire."
+        },
+        {
+          "type": "p",
+          "texte": "Le 11 septembre, le gouvernement hongrois ouvre officiellement sa frontière aux Allemands de l’Est. En trois jours, plus de quinze mille d’entre eux passent à l’Ouest. Le Mur de Berlin existe toujours, mais il est désormais possible de le contourner."
+        },
+        {
+          "type": "p",
+          "texte": "Le gouvernement hongrois a pris sa décision après des négociations secrètes avec la RFA, qui lui accorde peu après un important prêt. Le Premier ministre, Miklós Németh, a aussi pris soin de prévenir Gorbatchev. Celui-ci n’a pas protesté. Pour Berlin-Est, c’est une trahison : un pays frère a choisi de laisser partir ses citoyens vers l’Ouest."
+        },
+        {
+          "type": "h",
+          "texte": "Le jardin de l’ambassade"
+        },
+        {
+          "type": "p",
+          "texte": "La RDA réagit en interdisant les voyages vers la Hongrie. Les candidats au départ se tournent alors vers la Tchécoslovaquie voisine, où l’on peut encore se rendre sans visa. À Prague, ils escaladent les grilles de l’ambassade de RFA et s’installent dans son jardin, en espérant obtenir le droit de partir. À la fin de septembre, ils sont plusieurs milliers, entassés sous des tentes, dans la boue, avec des enfants en bas âge."
+        },
+        {
+          "type": "p",
+          "texte": "Le 30 septembre au soir, le ministre ouest-allemand des Affaires étrangères, Hans-Dietrich Genscher, apparaît au balcon de l’ambassade. « Nous sommes venus vous dire qu’aujourd’hui votre départ… » Il ne peut pas finir sa phrase : une immense clameur de joie couvre sa voix. Les réfugiés partent pour l’Ouest dans des trains spéciaux. Pour sauver la face, Honecker a exigé que ces trains traversent la RDA, afin de pouvoir dire qu’il les a expulsés. À Dresde, des milliers de personnes tentent de prendre d’assaut la gare pour monter dans les wagons."
+        }
+      ]
+    },
+    {
+      "titre": "IV – L’automne des peuples",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Nous restons ici !"
+        },
+        {
+          "type": "p",
+          "texte": "Tout le monde ne veut pas partir. En septembre 1989, des opposants fondent le Nouveau Forum, un mouvement qui demande un dialogue sur l’avenir du pays. Il est aussitôt déclaré illégal. Mais des milliers de personnes signent son appel. Face à ceux qui fuient, un nouveau slogan apparaît : « Nous restons ici ! » Ceux-là veulent changer la RDA, pas la quitter."
+        },
+        {
+          "type": "p",
+          "texte": "À Leipzig, chaque lundi soir, une prière pour la paix se tient depuis des années à l’église Saint-Nicolas. À l’automne, elle se prolonge par une manifestation dans les rues. Chaque semaine, la foule est plus nombreuse. On y entend un slogan simple, que les historiens considèrent comme l’un des plus forts de l’époque : « [[Nous sommes le peuple !|evt:psn_de_t4_17]] » Le peuple, au nom duquel le régime prétend gouverner, lui demande des comptes."
+        },
+        {
+          "type": "h",
+          "texte": "L’anniversaire"
+        },
+        {
+          "type": "p",
+          "texte": "Le 7 octobre 1989, la RDA célèbre son quarantième anniversaire. Gorbatchev est l’invité d’honneur. La veille, lors d’un défilé aux flambeaux des jeunesses communistes devant la tribune officielle, des jeunes gens soigneusement sélectionnés se mettent à scander « Gorbi ! Gorbi ! », sous les yeux de Honecker. Le dirigeant soviétique comprend que le régime est-allemand est à bout de souffle."
+        },
+        {
+          "type": "p",
+          "texte": "On lui prête une phrase restée célèbre : « Celui qui arrive trop tard, la vie le punit. » Il n’a pas prononcé exactement ces mots, qui résument une déclaration plus longue faite aux journalistes. Mais le message est clair : l’URSS ne sauvera pas Honecker. Le soir même, à Berlin-Est, la police disperse brutalement des manifestants et arrête des centaines de personnes."
+        },
+        {
+          "type": "h",
+          "texte": "Le 9 octobre à Leipzig"
+        },
+        {
+          "type": "p",
+          "texte": "Le lundi suivant, 9 octobre, tout le monde redoute un bain de sang à Leipzig. Le régime a massé des policiers, des soldats, des milices ouvrières. Les hôpitaux ont reçu l’ordre de préparer des lits et des réserves de sang. Quelques mois plus tôt, en juin, le gouvernement chinois a fait tirer sur les étudiants de la place Tiananmen, à Pékin, et la direction est-allemande a publiquement approuvé ce massacre."
+        },
+        {
+          "type": "p",
+          "texte": "Ce soir-là, environ soixante-dix mille personnes défilent pacifiquement dans le centre de Leipzig, des bougies à la main, en scandant « Pas de violence ! » Un appel au calme, signé notamment par le chef d’orchestre Kurt Masur et par trois responsables locaux du parti, est diffusé par haut-parleurs. Les forces de l’ordre, sans ordre clair de Berlin, n’interviennent pas. Personne n’ose donner l’ordre de tirer. À partir de cette nuit-là, le régime a perdu la partie : il n’ose plus employer la force."
+        },
+        {
+          "type": "p",
+          "texte": "Les lundis suivants, la foule grossit encore : plus de cent mille personnes le 16 octobre, peut-être trois cent mille le 23. Des images tournées en cachette à Leipzig le 9 octobre, depuis le clocher d’une église, sont transmises à l’Ouest et diffusées par la télévision ouest-allemande. Tous les Allemands de l’Est peuvent voir que le régime a reculé."
+        },
+        {
+          "type": "h",
+          "texte": "La chute de Honecker"
+        },
+        {
+          "type": "p",
+          "texte": "Le 18 octobre, Erich Honecker est [[contraint à la démission|evt:psn_de_t4_18]] par ses propres collègues du bureau politique. Il est remplacé par Egon Krenz, un homme plus jeune mais connu pour avoir défendu la répression de Tiananmen et le trucage des élections locales de mai. Personne ne croit qu’il puisse réformer le pays. Les manifestations s’étendent à toute la RDA."
+        },
+        {
+          "type": "p",
+          "texte": "Le 4 novembre, à Berlin-Est, sur l’Alexanderplatz, une immense manifestation autorisée réunit peut-être un demi-million de personnes. Des écrivains, des acteurs, des pasteurs prennent la parole devant la foule. Günter Schabowski, le membre du bureau politique chargé de Berlin, tente lui aussi de parler. Il est sifflé. Les pancartes réclament la liberté de la presse, la liberté de voyager, des élections libres."
+        },
+        {
+          "type": "p",
+          "texte": "Pendant ce temps, l’exode reprend. La Tchécoslovaquie, sous la pression, laisse désormais les Allemands de l’Est traverser son territoire vers la RFA. Des dizaines de milliers de personnes partent ainsi en quelques jours. Le 7 novembre, le gouvernement de la RDA démissionne. Le lendemain, c’est au tour du bureau politique. La direction du parti décide d’urgence de préparer une nouvelle réglementation des voyages, pour tenter de reprendre le contrôle de la situation."
+        },
+        {
+          "type": "p",
+          "texte": "Le 6 novembre, le gouvernement publie un projet de loi sur les voyages. Il prévoit que chaque citoyen pourra voyager trente jours par an, après en avoir fait la demande, et sans garantie d’obtenir les devises nécessaires. La population le rejette avec colère : ce n’est pas la liberté, c’est une autorisation de plus. Les manifestants le font savoir dans la rue le soir même."
+        },
+        {
+          "type": "encadre",
+          "titre": "La Stasi face à l’automne 1989",
+          "texte": "Pendant tout l’automne, la Stasi continue de surveiller, d’écouter et de rédiger des rapports. Elle sait mieux que quiconque que le pays est au bord de l’effondrement : ses notes internes décrivent une population exaspérée et des militants du parti découragés. Mais elle ne reçoit pas l’ordre de réprimer massivement.\n\nEn décembre 1989 et en janvier 1990, quand les citoyens commencent à occuper ses bureaux, ses agents s’empressent de détruire des tonnes de documents, au point de faire tomber en panne les broyeurs. On retrouvera des millions de pages déchirées à la main, que des spécialistes tentent encore aujourd’hui de reconstituer."
+        }
+      ]
+    },
+    {
+      "titre": "V – La nuit du 9 novembre",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Un papier mal lu"
+        },
+        {
+          "type": "p",
+          "texte": "Le 9 novembre 1989, des fonctionnaires rédigent en hâte la nouvelle réglementation. Elle doit permettre aux Allemands de l’Est de demander un visa pour voyager ou émigrer, sans conditions particulières, avec une réponse rapide. Elle doit entrer en vigueur le lendemain, 10 novembre, à quatre heures du matin, pour laisser le temps de prévenir les gardes-frontières. Le texte est approuvé dans l’après-midi par la direction du parti."
+        },
+        {
+          "type": "p",
+          "texte": "Günter Schabowski n’a pas assisté à la discussion. Juste avant sa conférence de presse de 18 heures, Egon Krenz lui remet une feuille, en lui disant que c’est une bonne nouvelle à annoncer. Schabowski ne prend pas le temps de la lire attentivement. Personne ne lui précise que la mesure est réservée au lendemain."
+        },
+        {
+          "type": "p",
+          "texte": "Schabowski n’est pas un réformateur de la première heure. Ancien journaliste, rédacteur en chef du grand quotidien du parti, il a longtemps été un fidèle de Honecker. Depuis quelques semaines, il s’est rallié à Krenz et a été chargé de parler aux journalistes : c’est une nouveauté dans un régime où les dirigeants ne répondaient jamais aux questions. Il n’a guère d’expérience de l’exercice."
+        },
+        {
+          "type": "p",
+          "texte": "C’est donc en découvrant le texte devant les caméras qu’il annonce, à 18 h 53, que les voyages sont désormais possibles par tous les points de passage, y compris vers Berlin-Ouest. Et quand on lui demande à partir de quand, il répond, après quelques secondes d’hésitation : « Immédiatement. Sans délai. »"
+        },
+        {
+          "type": "encadre",
+          "titre": "Pourquoi Schabowski s’est-il trompé ?",
+          "texte": "On a longtemps cherché un complot derrière l’erreur de Schabowski : aurait-il ouvert le Mur volontairement ? Les historiens pensent plutôt qu’il s’agit d’une confusion, dans un régime à bout de souffle où plus personne ne maîtrisait vraiment la situation. Schabowski n’avait pas participé à la discussion du texte, on ne lui avait pas dit qu’il devait attendre le lendemain, et le document ne mentionnait pas clairement de date.\n\nMais l’erreur n’a été possible que parce que le pays était déjà en train de basculer. Si les Berlinois de l’Est n’avaient pas perdu la peur depuis des semaines, ils ne se seraient pas précipités aux postes-frontières le soir même."
+        },
+        {
+          "type": "h",
+          "texte": "Les portes sont grandes ouvertes"
+        },
+        {
+          "type": "p",
+          "texte": "La télévision ouest-allemande, que presque tous les Allemands de l’Est regardent, reprend l’information dans ses journaux du soir. À 22 h 42, le présentateur vedette du journal de la première chaîne, Hanns Joachim Friedrichs, annonce, la voix légèrement émue : « Ce 9 novembre est un jour historique. La RDA a annoncé que ses frontières étaient ouvertes à tous, immédiatement. Les portes du Mur sont grandes ouvertes. »"
+        },
+        {
+          "type": "p",
+          "texte": "C’est encore faux : à cette heure-là, les postes-frontières sont toujours fermés. Mais des milliers de Berlinois de l’Est, en manteau sur leur pyjama pour certains, se dirigent vers les points de passage. Les gardes-frontières, eux, n’ont reçu aucune instruction. Ils ont seulement entendu, comme tout le monde, la conférence de presse à la radio."
+        },
+        {
+          "type": "h",
+          "texte": "Bornholmer Straße"
+        },
+        {
+          "type": "p",
+          "texte": "C’est au poste-frontière de la Bornholmer Straße, au nord de la ville, que la pression est la plus forte. Le lieutenant-colonel de la Stasi qui commande les contrôles, Harald Jäger, voit la foule grossir d’heure en heure : des milliers, puis des dizaines de milliers de personnes, qui scandent « Ouvrez la porte ! ». Il téléphone à ses supérieurs, qui ne savent rien et lui disent d’attendre."
+        },
+        {
+          "type": "p",
+          "texte": "Pour faire baisser la pression, ses chefs lui ordonnent de laisser passer les plus agités, en tamponnant leur passeport sur la photo : sans qu’ils le sachent, ce tampon signifie qu’ils sont expulsés et ne pourront pas revenir. Mais la foule ne cesse de grandir. Jäger craint qu’il y ait des morts, écrasés contre les grilles. Vers 23 h 30, sans ordre de ses supérieurs, il prend la décision seul. « On ouvre ! » Les barrières se lèvent. Des milliers de personnes passent à l’Ouest, en pleurant, en riant, sans qu’on contrôle leurs papiers."
+        },
+        {
+          "type": "p",
+          "texte": "Dans l’heure qui suit, les autres points de passage s’ouvrent à leur tour, à Checkpoint Charlie, à la Invalidenstraße, à la Sonnenallee. Personne n’a donné d’ordre. Aucun coup de feu n’est tiré."
+        },
+        {
+          "type": "h",
+          "texte": "La plus grande fête du monde"
+        },
+        {
+          "type": "p",
+          "texte": "À Berlin-Ouest, c’est une explosion de joie. Les Berlinois de l’Ouest accueillent ceux de l’Est avec du mousseux, des fleurs, des embrassades. Des inconnus tombent dans les bras les uns des autres. Les Trabant défilent sur le Kurfürstendamm, la grande avenue commerçante, sous les applaudissements. Les bars offrent à boire. Dans la nuit, des milliers de personnes escaladent le Mur devant la [[porte de Brandebourg|evt:de44]] et s’y installent, dansant au sommet, sous les yeux des gardes-frontières impuissants."
+        },
+        {
+          "type": "p",
+          "texte": "Le chancelier ouest-allemand, [[Helmut Kohl|evt:pan_dach_kohl]], est en visite officielle en Pologne. Il interrompt son voyage et rentre précipitamment le lendemain. Les avions ouest-allemands n’ayant pas le droit de survoler la RDA pour rejoindre Berlin, il doit passer par Hambourg et emprunter un avion américain."
+        },
+        {
+          "type": "p",
+          "texte": "Le 10 novembre au soir, devant l’hôtel de ville de Schöneberg, à Berlin-Ouest, Kohl prend la parole devant une foule immense, qui le siffle en partie. Mais c’est un autre orateur qui trouve les mots justes : l’ancien chancelier Willy Brandt, soixante-quinze ans, qui était maire de Berlin-Ouest quand le Mur a été construit. « Maintenant, ce qui va ensemble va grandir ensemble », dit-il. La phrase devient le mot d’ordre des mois suivants."
+        },
+        {
+          "type": "p",
+          "texte": "Le lendemain et les jours suivants, des centaines de milliers d’Allemands de l’Est visitent Berlin-Ouest et la RFA. Ils font la queue devant les banques pour toucher l’« argent de bienvenue », cent marks offerts par la RFA à chaque visiteur. Beaucoup les dépensent en bananes, en café, en jouets pour les enfants. Puis la plupart rentrent chez eux, le soir, en RDA. Ils voulaient voir, et savoir qu’ils pouvaient revenir."
+        },
+        {
+          "type": "p",
+          "texte": "Pour absorber la foule, les autorités est-allemandes font elles-mêmes ouvrir de nouveaux passages. Des grues soulèvent des éléments de béton du Mur, et de nouvelles brèches s’ouvrent, comme le 12 novembre sur la Potsdamer Platz, l’ancien carrefour le plus animé de Berlin, devenu depuis 1961 un terrain vague. Des soldats de l’Est et des policiers de l’Ouest se serrent la main au milieu de la brèche."
+        },
+        {
+          "type": "p",
+          "texte": "Le 11 novembre, le violoncelliste russe Mstislav Rostropovitch, exilé depuis des années, arrive à Berlin, s’assoit sur une chaise devant le Mur, près de Checkpoint Charlie, et joue du Bach pour les passants. Partout, des gens armés de marteaux et de burins commencent à arracher des morceaux du Mur pour les garder en souvenir. On les appelle les « piverts du Mur »."
+        },
+        {
+          "type": "p",
+          "texte": "Les télévisions du monde entier sont là. Le présentateur vedette de la chaîne américaine NBC, Tom Brokaw, commente en direct, devant la porte de Brandebourg, les premières heures de la nuit. Le 31 décembre 1989, le chanteur et acteur américain David Hasselhoff, très populaire en Allemagne, chante devant des centaines de milliers de personnes, perché sur une nacelle au-dessus du Mur, vêtu d’une veste couverte de petites lampes. Berlin n’en finit plus de fêter sa liberté."
+        }
+      ]
+    },
+    {
+      "titre": "Épilogue – Une seule Allemagne",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Vers la réunification"
+        },
+        {
+          "type": "p",
+          "texte": "La chute du Mur ne signifie pas encore la fin de la RDA. Pendant quelques semaines, beaucoup d’opposants est-allemands rêvent d’un autre pays, démocratique mais différent de la RFA. Les événements vont les dépasser. Dans les manifestations, le slogan change : « Nous sommes le peuple » devient « Nous sommes un peuple ». Les Allemands de l’Est veulent l’unité, et le mark ouest-allemand."
+        },
+        {
+          "type": "p",
+          "texte": "Le 28 novembre, Helmut Kohl présente un plan en dix points qui ouvre la voie à une confédération entre les deux États. Le 22 décembre, la porte de Brandebourg est rouverte à la circulation. Le jour de Noël, le chef d’orchestre américain Leonard Bernstein dirige à Berlin la Neuvième Symphonie de Beethoven, en remplaçant dans l’« Ode à la joie » le mot *Freude*, la joie, par *Freiheit*, la liberté."
+        },
+        {
+          "type": "p",
+          "texte": "Le 15 janvier 1990, des manifestants envahissent le siège de la Stasi, à Berlin-Est. Le 18 mars 1990, les Allemands de l’Est votent lors des premières élections libres de leur histoire : la coalition favorable à une réunification rapide l’emporte largement. Le 1er juillet, le mark ouest-allemand devient la monnaie de la RDA. En juin, les bulldozers ont commencé à démolir officiellement le Mur."
+        },
+        {
+          "type": "p",
+          "texte": "Reste à convaincre les vainqueurs de 1945, qui ont toujours des droits sur l’Allemagne. Le président français François Mitterrand et surtout la Première ministre britannique Margaret Thatcher s’inquiètent de voir renaître une grande Allemagne de quatre-vingts millions d’habitants au cœur de l’Europe. Gorbatchev hésite. Après de longues négociations, le traité « Deux plus Quatre », signé à Moscou le 12 septembre 1990 par les deux Allemagnes et les quatre puissances, rend à l’Allemagne unie sa pleine souveraineté. L’Allemagne s’engage à reconnaître définitivement sa frontière avec la Pologne et à réduire son armée."
+        },
+        {
+          "type": "p",
+          "texte": "Le 3 octobre 1990, à minuit, la RDA cesse d’exister. Ses territoires rejoignent la République fédérale. L’Allemagne est [[réunifiée|evt:de45]], quarante-cinq ans après la fin de la guerre. Berlin redevient sa capitale."
+        },
+        {
+          "type": "p",
+          "texte": "Les dernières troupes soviétiques quittent l’ancienne RDA en 1994. Gorbatchev, lui, a reçu le prix Nobel de la paix en 1990, pour son rôle dans la fin de la guerre froide. Mais dans son propre pays, beaucoup lui reprochent d’avoir laissé s’effondrer l’empire soviétique."
+        },
+        {
+          "type": "encadre",
+          "titre": "Pourquoi la fête nationale n’est-elle pas le 9 novembre ?",
+          "texte": "Le 9 novembre aurait pu devenir la fête nationale de l’Allemagne réunifiée. Mais c’est une date lourde dans l’histoire allemande. Le 9 novembre 1918, la république a été proclamée après la défaite de la Première Guerre mondiale. Le 9 novembre 1923, Hitler a tenté un coup d’État à Munich. Et le 9 novembre 1938, les nazis ont organisé dans toute l’Allemagne un immense pogrom contre les juifs, la « Nuit de cristal ».\n\nOn a donc choisi le 3 octobre, jour de la réunification, comme fête nationale. Le 9 novembre est devenu un jour de mémoire, où l’on se souvient à la fois de la joie de 1989 et de l’horreur de 1938."
+        },
+        {
+          "type": "h",
+          "texte": "La fin d’un monde"
+        },
+        {
+          "type": "p",
+          "texte": "La chute du Mur entraîne celle de tous les régimes communistes d’Europe de l’Est. En novembre 1989, la « révolution de velours » chasse sans violence les communistes du pouvoir en Tchécoslovaquie, et l’écrivain dissident [[Václav Havel|evt:pan_europecentrale_havel]] devient président. En Bulgarie, le dirigeant communiste est écarté. En Roumanie, en décembre, la révolution est sanglante, et le dictateur Nicolae Ceaușescu est exécuté avec sa femme le jour de Noël. En décembre 1991, l’Union soviétique elle-même [[disparaît|evt:urss63]]. La guerre froide est terminée."
+        },
+        {
+          "type": "figure",
+          "src": "assets/portraits/pan_dach_kohl.jpg",
+          "legende": "Helmut Kohl, le chancelier de la réunification, en 1996.",
+          "credit": "Christian Lambiotte, CC BY 4.0 (Wikimedia Commons)"
+        },
+        {
+          "type": "h",
+          "texte": "Les comptes du passé"
+        },
+        {
+          "type": "p",
+          "texte": "Après la réunification, l’Allemagne entreprend de juger les crimes commis à la frontière. Des gardes-frontières qui avaient tiré sur des fugitifs sont jugés, ainsi que plusieurs dirigeants de la RDA. Egon Krenz et Günter Schabowski sont condamnés à des peines de prison pour leur responsabilité dans les morts du Mur. Erich Honecker, malade, voit son procès interrompu ; il meurt au Chili en 1994."
+        },
+        {
+          "type": "p",
+          "texte": "Les dossiers de la Stasi sont ouverts au public en 1992. Des millions d’Allemands peuvent consulter le dossier qu’on avait constitué sur eux. Beaucoup découvrent qu’ils ont été espionnés par des amis, des collègues, parfois par leur conjoint."
+        },
+        {
+          "type": "encadre",
+          "titre": "Comment sait-on tout cela ?",
+          "texte": "La chute du Mur est l’un des événements les mieux documentés du XXe siècle. La conférence de presse de Schabowski a été filmée en entier, et l’on peut toujours la revoir. Les télévisions du monde entier ont filmé la nuit du 9 novembre et les jours suivants.\n\nAprès 1990, l’ouverture des archives de la RDA, du parti et de la Stasi a permis aux historiens de reconstituer ce qui se passait dans les coulisses du pouvoir : les hésitations des dirigeants, la rédaction de la loi sur les voyages, les coups de téléphone affolés des gardes-frontières. Les témoins, comme Schabowski ou Harald Jäger, ont aussi raconté leur nuit, souvent bien des années plus tard, avec les embellissements et les oublis que cela suppose."
+        },
+        {
+          "type": "p",
+          "texte": "La réunification n’est pas une réussite sans nuages. Dans l’ancienne RDA, beaucoup d’usines, incapables de résister à la concurrence, ferment. Des millions de personnes perdent leur emploi, beaucoup de jeunes partent vers l’Ouest. Certains éprouvent une nostalgie de la vie d’avant, qu’on surnomme l’*Ostalgie*. Trente ans plus tard, des différences de revenus et de votes subsistent encore entre l’Est et l’Ouest du pays."
+        },
+        {
+          "type": "p",
+          "texte": "Un organisme public, la Treuhand, est chargé de privatiser les milliers d’entreprises d’État de l’ancienne RDA. Elle en vend beaucoup, souvent à des entreprises de l’Ouest, et en ferme un grand nombre. Pour beaucoup d’Allemands de l’Est, la Treuhand reste le symbole d’une réunification vécue comme une annexion."
+        },
+        {
+          "type": "h",
+          "texte": "Ce qui reste du Mur"
+        },
+        {
+          "type": "p",
+          "texte": "Du Mur lui-même, il ne reste presque rien. Une double rangée de pavés, encastrée dans la chaussée, marque son tracé dans le centre de Berlin. Dans la Bernauer Straße, un mémorial conserve une portion de la frontière avec sa bande de la mort et un mirador. Le long de la Spree, sur plus d’un kilomètre, l’East Side Gallery présente un morceau de mur couvert de fresques peintes par des artistes du monde entier. Et des fragments de béton, distribués ou vendus, se trouvent aujourd’hui sur tous les continents."
+        },
+        {
+          "type": "p",
+          "texte": "En 1989, le Mur avait existé pendant vingt-huit ans. En 2018, il a disparu depuis plus longtemps qu’il n’a existé. Pour une génération de Berlinois, il n’est plus qu’une ligne de pavés sur le sol. Mais il reste, dans le monde entier, le symbole d’une division que l’on croyait éternelle, et qui est tombée en une nuit, parce que des millions de gens ordinaires avaient cessé d’avoir peur."
+        }
+      ]
+    }
+  ],
+  "fiches": {
+    "stasi": {
+      "titre": "La Stasi",
+      "texte": "Le ministère de la Sécurité d’État de la RDA, créé en 1950, à la fois police politique et service d’espionnage. Dirigée pendant plus de trente ans par Erich Mielke, elle surveille la population par les écoutes, l’ouverture du courrier et un immense réseau d’informateurs. Elle est dissoute en 1990. Ses archives, qui représentent plus de cent kilomètres de dossiers, sont ouvertes au public depuis 1992."
+    }
+  },
+  "sources": [
+    "Mary Elise Sarotte, The Collapse. The Accidental Opening of the Berlin Wall, Basic Books, 2014.",
+    "Frederick Taylor, Le Mur de Berlin, 1961-1989, Lattès, 2009.",
+    "Étienne François et Hagen Schulze (dir.), Mémoires allemandes, Gallimard, 2007.",
+    "Fondation du mur de Berlin, mémorial de la Bernauer Straße (berliner-mauer-gedenkstaette.de)."
+  ]
+}

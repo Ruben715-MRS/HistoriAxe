@@ -119,9 +119,10 @@
     var SUNRISE_ALTITUDE = -0.8333;
     function horizonAltitude(elevation) { return SUNRISE_ALTITUDE - (elevation > 0 ? 0.02933 * Math.sqrt(elevation) : 0); }
 
-    // L'aube : en degrés sous l'horizon, ou en minutes fixes avant le lever. Le même choix sert, symétrique, au soir de Magen Avraham.
+    // L'aube : en degrés sous l'horizon, en minutes fixes, ou en minutes zmaniyot avant le lever. Sert aussi, symétrique, à la base de Magen Avraham.
     var DAWN_OPINIONS = {
-        deg161: { deg: 16.1 },   // Magen Avraham selon le Rav Tukachinsky (défaut)
+        deg161: { deg: 16.1 },   // Rav Posen (défaut)
+        prop72: { zm: 72 },      // 72 minutes zmaniyot (« proportionnelles »), Rav Ovadia Yossef
         deg19: { deg: 19.75 },   // 'Hazon Ich
         deg18: { deg: 18 },      // crépuscule astronomique
         min72: { min: 72 },      // minutes fixes
@@ -137,15 +138,17 @@
         min40: { min: 40 },
         min42: { min: 42 },
         min50: { min: 50 },
-        min72: { min: 72 }       // Rabénou Tam, en minutes fixes
+        min72: { min: 72 },      // Rabénou Tam, en minutes fixes
+        prop72: { zm: 72 },      // 72 minutes zmaniyot (« proportionnelles »), Rav Ovadia Yossef
+        zm135: { zm: 13.5 }      // 13,5 minutes zmaniyot après le coucher, Rav Ovadia Yossef
     };
-    // Minha Guedola : une demi-heure zmanit après midi, ou une demi-heure fixe.
-    var GUEDOLA_OPINIONS = { halfHour: 'halfHour', fixed30: 'fixed30' };
-    // Misheyakir (début des téfilin et de la Chéma) : 11° (défaut) ou 10,2°.
-    var MISHEYAKIR_OPINIONS = { deg11: 11, deg102: 10.2 };
+    // Minha Guedola : « lahumra » (le plus tardif de 30 minutes fixes et d'une demi-heure zmanit, défaut), une demi-heure zmanit, ou 30 minutes fixes.
+    var GUEDOLA_OPINIONS = { lahumra: 'lahumra', halfHour: 'halfHour', fixed30: 'fixed30' };
+    // Misheyakir (début des téfilin et de la Chéma) : 11° (défaut), 10,2° (Otsrot Yérouchalayim), ou 6 minutes zmaniyot après l'aube (Rav Ovadia Yossef).
+    var MISHEYAKIR_OPINIONS = { deg11: 11, deg102: 10.2, alot6: 0 };   // alot6 : 6 minutes zmaniyot après l'aube (voir zmanim)
 
     // tzeit : la sortie des étoiles ; havdalah : la fin de Chabbat et des fêtes ; rabbenuTam : la nuit de Rabénou Tam.
-    var DEFAULTS = { dawn: 'deg161', tzeit: 'deg7083', havdalah: 'deg85', rabbenuTam: 'deg161', misheyakir: 'deg11', guedola: 'fixed30', candles: 'auto' };
+    var DEFAULTS = { elevation: 'yes', dawn: 'deg161', maBasis: 'deg161', tzeit: 'deg7083', havdalah: 'deg85', rabbenuTam: 'deg161', misheyakir: 'deg11', guedola: 'lahumra', chatzotLayla: 'chatzot12', candles: 'auto' };
 
     // Un lieu en Israël (cadre grossier) : sert aux défauts (bougies, jours de fête, Tahanoun), jamais à un calcul d'horaire.
     function inIsrael(place) {
@@ -167,9 +170,13 @@
     }
 
     // --- Les horaires d'un jour ----------------------------------------------------------------------------------------------------------
+    // Un moment défini par une règle : { deg } degrés sous l'horizon ; { min } minutes fixes ; { zm } minutes ZMANIYOT (« proportionnelles » : 1/60
+    // d'une heure zmanit du Gra, donc 72 minutes zmaniyot = 1,2 heure zmanit, ce que prend le calendrier de Rav Ovadia Yossef).
     function at(place, y, m, d, rule, rising, sunrise, sunset) {
         if (rule.deg !== undefined) return solarEvent(place, y, m, d, -rule.deg, rising);
-        return rising ? (sunrise === null ? null : sunrise - rule.min * MIN) : (sunset === null ? null : sunset + rule.min * MIN);
+        if (sunrise === null || sunset === null) return null;
+        var offset = rule.zm !== undefined ? rule.zm * (sunset - sunrise) / 12 / 60 : rule.min * MIN;
+        return rising ? sunrise - offset : sunset + offset;
     }
     function add(base, ms) { return base === null ? null : base + ms; }
 
@@ -183,7 +190,9 @@
         var havdalahRule = NIGHT_OPINIONS[o.havdalah] || NIGHT_OPINIONS[DEFAULTS.havdalah];
         var tam = NIGHT_OPINIONS[o.rabbenuTam] || NIGHT_OPINIONS[DEFAULTS.rabbenuTam];
         var misheyakirDeg = MISHEYAKIR_OPINIONS[o.misheyakir] || MISHEYAKIR_OPINIONS[DEFAULTS.misheyakir];
-        var elevation = place.elevation > 0 ? place.elevation : 0;
+        var maRule = DAWN_OPINIONS[o.maBasis] || DAWN_OPINIONS[DEFAULTS.maBasis];
+        // « Utiliser l'altitude » : non → le lever et le coucher sont ceux du niveau de la mer.
+        var elevation = o.elevation !== 'no' && place.elevation > 0 ? place.elevation : 0;
 
         var seaRise = solarEvent(place, y, m, d, SUNRISE_ALTITUDE, true);
         var seaSet = solarEvent(place, y, m, d, SUNRISE_ALTITUDE, false);
@@ -192,9 +201,12 @@
         var out = { netz: netz, shkia: shkia, shaaGra: null, shaaMa: null };
 
         var alot = at(place, y, m, d, dawn, true, seaRise, seaSet);
-        var dusk = at(place, y, m, d, dawn, false, seaRise, seaSet);       // le soir de Magen Avraham : même opinion que l'aube
+        // Magen Avraham : l'aube et le soir d'une MÊME opinion (réglage « maBasis », indépendant de l'aube affichée).
+        var maDawn = at(place, y, m, d, maRule, true, seaRise, seaSet);
+        var maDusk = at(place, y, m, d, maRule, false, seaRise, seaSet);
         out.alot = alot;
-        out.misheyakir = solarEvent(place, y, m, d, -misheyakirDeg, true);
+        if (o.misheyakir === 'alot6') out.misheyakir = alot === null || seaRise === null || seaSet === null ? null : alot + 6 * (seaSet - seaRise) / 12 / 60;   // 6 minutes zmaniyot après l'aube
+        else out.misheyakir = solarEvent(place, y, m, d, -misheyakirDeg, true);
         out.tzeit = at(place, y, m, d, starsRule, false, seaRise, seaSet);
         out.rabbenuTam = at(place, y, m, d, tam, false, seaRise, seaSet);
 
@@ -204,23 +216,52 @@
             out.chatzot = seaRise + 6 * gra;
             out.shemaGra = seaRise + 3 * gra;
             out.tefilaGra = seaRise + 4 * gra;
-            out.minchaGedola = o.guedola === 'halfHour' ? out.chatzot + gra / 2 : out.chatzot + 30 * MIN;
+            // « lahumra » (par rigueur) : le plus tardif de 30 minutes fixes et d'une demi-heure zmanit.
+            out.minchaGedola = o.guedola === 'halfHour' ? out.chatzot + gra / 2 : o.guedola === 'fixed30' ? out.chatzot + 30 * MIN : out.chatzot + Math.max(30 * MIN, gra / 2);
             out.minchaKetana = seaRise + 9.5 * gra;
             out.plag = seaRise + 10.75 * gra;
             out.chatzotLayla = out.chatzot + 12 * HOUR;
+            if (o.chatzotLayla === 'stars6') out.chatzotLayla = out.tzeit === null ? null : out.tzeit + 6 * HOUR;   // Breslev : 6 heures après la sortie des étoiles
         } else {
             ['shemaGra', 'tefilaGra', 'chatzot', 'minchaGedola', 'minchaKetana', 'plag', 'chatzotLayla'].forEach(function (k) { out[k] = null; });
         }
-        if (alot !== null && dusk !== null) {
-            var ma = (dusk - alot) / 12;
+        if (maDawn !== null && maDusk !== null) {
+            var ma = (maDusk - maDawn) / 12;
             out.shaaMa = ma / MIN;
-            out.shemaMa = alot + 3 * ma;
-            out.tefilaMa = alot + 4 * ma;
+            out.shemaMa = maDawn + 3 * ma;
+            out.tefilaMa = maDawn + 4 * ma;
         } else {
             out.shemaMa = null; out.tefilaMa = null;
         }
         out.candles = shkia === null ? null : shkia - candleMinutes(place, o.candles) * MIN;
         out.havdalah = at(place, y, m, d, havdalahRule, false, seaRise, seaSet);
+        return out;
+    }
+
+    // --- Le 'hamets, la veille de Pessa'h (14 Nisan) ---------------------------------------------------------------------------------------------
+    // Les dernières heures pour MANGER le 'hamets et pour le BRÛLER, selon trois usages, calculés comme dans CalJ (formules retrouvées sur des relevés de
+    // trois lieux et saisons : Marseille 2026 et 2027, New York 2027 ; 36 valeurs à une minute près) :
+    //  - Habad : la fin de la 4e (manger) et de la 5e (brûler) heure zmanit du Gra, à partir du lever ;
+    //  - Rav Posen : les heures dont la durée est celle d'un douzième du temps qui va de l'aube (16,1°) à la sortie des étoiles (7,083°), comptées depuis l'aube ;
+    //  - Rav Ovadia Yossef : depuis l'aube de 72 minutes proportionnelles, avec l'heure de Magen Avraham à 16,1° (un douzième du temps de l'aube à la nuit de 16,1°).
+    // Des limites (« avant lesquelles »), donc arrondies vers le bas. Fixes : elles ne suivent pas les opinions réglées pour les autres horaires.
+    // Retourne { habad, posen, ovadia } : chacun { eat, burn } (instants UTC, ou null).
+    function hametsTimes(place, y, m, d) {
+        var rise = solarEvent(place, y, m, d, SUNRISE_ALTITUDE, true), set = solarEvent(place, y, m, d, SUNRISE_ALTITUDE, false);
+        var none = { eat: null, burn: null };
+        if (rise === null || set === null) return { habad: none, posen: none, ovadia: none };
+        var gra = (set - rise) / 12;
+        var alot161 = solarEvent(place, y, m, d, -16.1, true), dusk161 = solarEvent(place, y, m, d, -16.1, false), stars = solarEvent(place, y, m, d, -7.083, false);
+        var out = { habad: { eat: rise + 4 * gra, burn: rise + 5 * gra }, posen: none, ovadia: none };
+        if (alot161 !== null && stars !== null) {
+            var posenHour = (stars - alot161) / 12;
+            out.posen = { eat: alot161 + 4 * posenHour, burn: alot161 + 5 * posenHour };
+        }
+        if (alot161 !== null && dusk161 !== null) {
+            var maHour = (dusk161 - alot161) / 12, alot72 = rise - 1.2 * gra;
+            out.ovadia = { eat: alot72 + 4 * maHour, burn: alot72 + 5 * maHour };
+        }
+        ['habad', 'posen', 'ovadia'].forEach(function (k) { out[k] = { eat: roundMinute(out[k].eat, 'floor'), burn: roundMinute(out[k].burn, 'floor') }; });
         return out;
     }
 
@@ -314,7 +355,7 @@
     }
 
     // --- Tahanoun ------------------------------------------------------------------------------------------------------------------------
-    // Vrai si l'on ne dit pas Tahanoun ce jour-là (Chacharit et Minha). `israel` : jours de fête d'Israël (un jour de moins en Tishri).
+    // Vrai si l'on ne dit pas Tahanoun ce jour-là (Chaharit et Minha). `israel` : jours de fête d'Israël (un jour de moins en Tishri).
     // La liste est celle des jours où tous s'accordent ; les coutumes qui diffèrent (par exemple la fin de la période de Roch Hachana à Souccot
     // chez les ashkénazes) ne sont pas prises en compte. Contenu à relire par une personne compétente.
     function noTachanun(fixed, israel) {
@@ -434,14 +475,47 @@
     // Distance (km) entre deux lieux : sert à repérer un lieu déjà enregistré.
     function sameSpot(a, b) { return distanceKm(a.lat, a.lon, b.lat, b.lon) < 1; }
 
+    // Vrai si le point `b` est à au moins `km` kilomètres de `a` : sert au mode « position automatique », pour ne recalculer les horaires
+    // que lorsque l'on a vraiment changé de lieu (et non à chaque variation du GPS).
+    function farFrom(a, b, km) { return distanceKm(a.lat, a.lon, b.lat, b.lon) >= km; }
+
+    // La ville connue la plus proche de (lat, lon), dans une liste { n, country, lat, lon } (assets/geo/cities.json). Calcul sur l'appareil :
+    // la position ne part nulle part. Renvoie { name, country, km }, ou null si la liste est vide.
+    function nearestCity(lat, lon, cities) {
+        var best = null;
+        (Array.isArray(cities) ? cities : []).forEach(function (c) {
+            if (!c || !isFinite(c.lat) || !isFinite(c.lon)) return;
+            var km = distanceKm(lat, lon, c.lat, c.lon);
+            if (!best || km < best.km) best = { name: String(c.n || ''), country: String(c.country || ''), km: km };
+        });
+        return best;
+    }
+
+    // --- Un segment de Yom Tov (HebrewCalendarCore.yomTovEve) ------------------------------------------------------------------------------
+    // Ses horaires : l'allumage avant son premier jour (candles1) et la sortie après son dernier jour (exit). S'il dure deux jours (une
+    // fête de diaspora) : la sortie intermédiaire du premier jour (exit1) et l'allumage du second soir, qui a lieu au même instant, depuis
+    // une flamme déjà allumée (candles2 === exit1). `start`/`end` sont des jours fixes (CalendarYearCore).
+    function yomTovTimes(place, start, end, opts) {
+        var o = Object.assign({}, DEFAULTS, opts || {});
+        var eve = CY.fixedToGregorian(start - 1), day1 = CY.fixedToGregorian(start);
+        var zEve = zmanim(place, eve.year, eve.month, eve.day, o);
+        var zDay1 = zmanim(place, day1.year, day1.month, day1.day, o);
+        var zLast = zDay1;
+        if (end > start) { var last = CY.fixedToGregorian(end); zLast = zmanim(place, last.year, last.month, last.day, o); }
+        var out = { days: end - start + 1, candles1: rounded(zEve, 'candles'), exit: rounded(zLast, 'havdalah') };
+        if (end > start) { out.exit1 = rounded(zDay1, 'havdalah'); out.candles2 = out.exit1; }
+        return out;
+    }
+
     return {
         DEFAULTS: DEFAULTS, DAWN_OPINIONS: DAWN_OPINIONS, NIGHT_OPINIONS: NIGHT_OPINIONS, GUEDOLA_OPINIONS: GUEDOLA_OPINIONS, MISHEYAKIR_OPINIONS: MISHEYAKIR_OPINIONS,
         MASECHTOT: MASECHTOT, DAF_CYCLE_LENGTH: DAF_CYCLE_LENGTH, TEHILIM_DAYS: TEHILIM_DAYS,
         isValidTimeZone: isValidTimeZone, tzOffsetMs: tzOffsetMs, localToUtc: localToUtc, civilDateOf: civilDateOf,
         solarEvent: solarEvent, solarNoon: solarNoon, inIsrael: inIsrael, candleMinutes: candleMinutes,
-        zmanim: zmanim, roundMinute: roundMinute, rounded: rounded, formatTime: formatTime, formatDuration: formatDuration,
-        shabbatOf: shabbatOf, dafYomi: dafYomi, tehilimOfDay: tehilimOfDay, noTachanun: noTachanun,
+        zmanim: zmanim, hametsTimes: hametsTimes, roundMinute: roundMinute, rounded: rounded, formatTime: formatTime, formatDuration: formatDuration,
+        shabbatOf: shabbatOf, yomTovTimes: yomTovTimes, dafYomi: dafYomi, tehilimOfDay: tehilimOfDay, noTachanun: noTachanun,
         moladOf: moladOf, levanaWindow: levanaWindow, levanaEvenings: levanaEvenings,
-        hilloulotFor: hilloulotFor, normalizePlace: normalizePlace, parseGeocoding: parseGeocoding, sameSpot: sameSpot
+        hilloulotFor: hilloulotFor, normalizePlace: normalizePlace, parseGeocoding: parseGeocoding, sameSpot: sameSpot,
+        farFrom: farFrom, nearestCity: nearestCity
     };
 }));

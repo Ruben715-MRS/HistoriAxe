@@ -1,0 +1,587 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Méthodologie : question problématisée, analyse de documents, croquis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F3EC; --surface:#FFFFFF; --ink:#221E1A; --muted:#645D54; --rule:#D6CFC2;
+  --contour:#A8802F; --corr:#A5322B; --corr-soft:#F6E5E3;
+  --gre:#A65F0E; --imp:#5B3A9E; --ame:#0B6E4F;
+  --gre-soft:#F3E6D4; --imp-soft:#ECE6F6; --ame-soft:#DDEFEC;
+  --serif:"Literata","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#171512; --surface:#211E19; --ink:#EAE5DC; --muted:#ADA597; --rule:#3A352D;
+    --contour:#C2A25C; --corr:#E6847A; --corr-soft:#3A201D;
+    --gre:#E0A563; --imp:#B7A0E8; --ame:#5CC2B4;
+    --gre-soft:#3A2B18; --imp-soft:#261E3A; --ame-soft:#12302C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#171512; --surface:#211E19; --ink:#EAE5DC; --muted:#ADA597; --rule:#3A352D;
+  --contour:#C2A25C; --corr:#E6847A; --corr-soft:#3A201D;
+  --gre:#E0A563; --imp:#B7A0E8; --ame:#5CC2B4;
+  --gre-soft:#3A2B18; --imp-soft:#261E3A; --ame-soft:#12302C;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.64;font-optical-sizing:auto;overflow-wrap:break-word}
+svg,img{max-width:100%}
+a{color:inherit;text-decoration-thickness:1px;text-decoration-color:var(--muted);text-underline-offset:.18em}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--gre);outline-offset:2px}
+strong{font-weight:600}
+
+.hero{position:relative;overflow:hidden;background:var(--surface);border-bottom:1px solid var(--rule)}
+.hero .frise{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .frise path{fill:none;stroke:var(--contour);stroke-width:1.2;opacity:.3}
+.hero .frise path.index{stroke-width:2.2;opacity:.55}
+.hero-inner{position:relative;max-width:74rem;margin:0 auto;padding-block:3.25rem 2.25rem;padding-left:max(1.25rem,env(safe-area-inset-left,0px));padding-right:max(1.25rem,env(safe-area-inset-right,0px))}
+.hero .meta{font-family:var(--sans);font-size:.92rem;color:var(--muted);margin:0 0 .75rem}
+h1{font-weight:600;font-size:clamp(2rem,6vw,3.35rem);line-height:1.08;letter-spacing:-.012em;margin:0 0 1rem;max-width:22ch;text-wrap:balance}
+.lede{font-size:1.14rem;line-height:1.55;max-width:42rem;margin:0}
+.legend{margin-top:1.75rem;display:grid;gap:.9rem;font-family:var(--sans);font-size:.93rem;max-width:56rem}
+.legend p{margin:0;color:var(--muted);font-size:.88rem}
+.legend ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.45rem 1.35rem}
+.legend li{display:inline-flex;align-items:center;gap:.5rem;margin:0}
+.fig{display:inline-block;flex:none;width:1.1rem;height:.82rem;border:2px solid currentColor;background:currentColor;vertical-align:-.08em}
+.c-gre{color:var(--gre)} .c-imp{color:var(--imp)} .c-ame{color:var(--ame)}
+.legend .lbl{color:var(--ink)}
+
+.layout{max-width:74rem;margin:0 auto;padding-top:0;padding-bottom:5rem;padding-left:max(1.25rem,env(safe-area-inset-left,0px));padding-right:max(1.25rem,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media (min-width:64rem){.layout{grid-template-columns:15rem minmax(0,1fr);gap:3.25rem}}
+.toc{font-family:var(--sans);font-size:.95rem;line-height:1.35}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:.42rem 0 .42rem .75rem;text-decoration:none;color:var(--muted);border-left:3px solid transparent}
+.toc a:hover{color:var(--ink);border-left-color:var(--rule)}
+.toc a.t-gre{border-left-color:var(--gre);color:var(--ink)}
+.toc a.t-imp{border-left-color:var(--imp);color:var(--ink)}
+.toc a.t-ame{border-left-color:var(--ame);color:var(--ink)}
+.toc-mobile{margin:1.25rem 0 .5rem;border:1px solid var(--rule);background:var(--surface);border-radius:6px}
+.toc-mobile summary{cursor:pointer;padding:.8rem 1rem;font-weight:700;font-family:var(--sans);list-style-position:inside}
+.toc-mobile ol{padding:0 1rem .8rem}
+.toc-desktop{display:none}
+@media (min-width:64rem){
+  .toc-mobile{display:none}
+  .toc-desktop{display:block;position:sticky;top:0;max-height:100vh;overflow:auto;padding:2.5rem 0 2rem}
+  .toc-desktop p{margin:0 0 .6rem;font-weight:700;color:var(--ink)}
+}
+main{min-width:0}
+section{padding:2.6rem 0 .6rem;border-top:1px solid var(--rule);scroll-margin-top:.75rem}
+main > section:first-child,.toc-mobile + section{border-top:0}
+h2{font-size:clamp(1.55rem,3.8vw,2.05rem);line-height:1.18;font-weight:600;letter-spacing:-.005em;margin:0 0 .9rem;max-width:32ch;text-wrap:balance}
+.qsec h2{padding-left:.9rem;border-left:5px solid var(--qc)}
+.gre{--qc:var(--gre);--qs:var(--gre-soft)}
+.imp{--qc:var(--imp);--qs:var(--imp-soft)}
+.ame{--qc:var(--ame);--qs:var(--ame-soft)}
+.standfirst{font-family:var(--sans);color:var(--muted);font-size:.95rem;margin:-.3rem 0 1.2rem}
+h3{font-size:1.24rem;line-height:1.3;font-weight:600;margin:2.1rem 0 .6rem;max-width:40ch;text-wrap:balance}
+h4{font-family:var(--sans);font-size:1.02rem;font-weight:700;margin:1.5rem 0 .45rem}
+p,ul,ol,dl{max-width:68ch}
+p{margin:.6rem 0}
+ul,ol{padding-left:1.2rem;margin:.6rem 0}
+li{margin:.38rem 0}
+li::marker{color:var(--muted)}
+.qsec li::marker{color:var(--qc)}
+
+.essentials{list-style:none;padding:0;display:grid;gap:.85rem;max-width:none}
+@media (min-width:48rem){.essentials{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}}
+.essentials li{margin:0;padding:.1rem 0 .1rem .9rem;border-left:3px solid var(--k,var(--rule))}
+.essentials li.k-gre{--k:var(--gre)} .essentials li.k-imp{--k:var(--imp)} .essentials li.k-ame{--k:var(--ame)}
+
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0 1.25rem;border:1px solid var(--rule);background:var(--surface);border-radius:6px;max-width:100%}
+table{border-collapse:collapse;width:100%;min-width:38rem;font-family:var(--sans);font-size:.92rem;line-height:1.45}
+table.narrow{min-width:28rem}
+table.wide{min-width:52rem}
+caption{caption-side:top;text-align:left;padding:.75rem .85rem .2rem;font-weight:700;color:var(--ink)}
+th,td{padding:.62rem .85rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+thead th{background:var(--paper);font-weight:700}
+tbody th{font-weight:700}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+tfoot th,tfoot td{font-weight:700;border-top:2px solid var(--rule)}
+.gap{font-weight:700}
+
+/* Étapes chronométrées */
+ol.steps{counter-reset:s;list-style:none;padding:0}
+ol.steps > li{counter-increment:s;position:relative;padding-left:2.2rem;margin:1rem 0}
+ol.steps > li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.55rem;height:1.55rem;border:1.5px solid var(--ink);border-radius:50%;font-family:var(--sans);font-size:.85rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.steps .dur{font-family:var(--sans);font-weight:700;color:var(--muted);font-size:.9rem}
+
+.aside{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:.9rem 1.1rem;margin:1.2rem 0;max-width:68ch}
+.aside p:first-child{margin-top:0}.aside p:last-child{margin-bottom:0}
+.qsec .aside{background:var(--qs);border-color:transparent}
+
+/* Notions (NASDI, AJE) */
+dl.notions{max-width:none;display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:.8rem 0 1.2rem;border-top:1px solid var(--rule)}
+dl.notions > div{padding:.6rem 0;border-bottom:1px solid var(--rule);display:grid;gap:.2rem}
+@media (min-width:48rem){dl.notions > div{grid-template-columns:7rem minmax(0,1fr);gap:1.25rem}}
+dl.notions dt{font-weight:700;font-family:var(--sans)}
+dl.notions dd{margin:0}
+
+/* Cartes "types de documents" */
+.doccards{list-style:none;padding:0;max-width:none;display:grid;gap:.85rem}
+@media (min-width:48rem){.doccards{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.5rem}}
+.doccards li{margin:0;background:var(--surface);border:1px solid var(--rule);border-top:4px solid var(--qc,var(--rule));border-radius:6px;padding:.9rem 1.05rem;display:grid;gap:.3rem;min-width:0}
+.doccards li .t{font-weight:700;font-family:var(--sans);font-size:.95rem}
+.doccards li .o,.doccards li .c{font-size:.95rem;line-height:1.5}
+.doccards li .o b,.doccards li .c b{font-family:var(--sans);font-weight:700;font-size:.82rem;color:var(--muted);display:block;margin-bottom:.15rem}
+
+/* Pièges / à éviter */
+.pitfalls{list-style:none;padding:0;max-width:none;display:grid;gap:.75rem}
+.pitfalls li{margin:0;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--corr);border-radius:6px;padding:.75rem 1rem}
+.pitfalls .was{font-family:var(--sans);font-size:.9rem;color:var(--muted);display:block;margin-bottom:.2rem}
+
+/* Valorisé / pénalisé */
+.vp{display:grid;grid-template-columns:1fr;gap:.9rem;margin:1rem 0 1.25rem}
+@media (min-width:40rem){.vp{grid-template-columns:1fr 1fr}}
+.vp > div{border-radius:6px;padding:.85rem 1rem;border:1px solid var(--rule)}
+.vp .ok{background:var(--ame-soft)}
+.vp .ko{background:var(--corr-soft)}
+.vp h4{margin:0 0 .5rem;font-size:.92rem}
+.vp ul{margin:0;padding-left:1.1rem}
+.vp li{margin:.3rem 0;font-size:.95rem}
+
+.figures{list-style:none;padding:0;display:grid;gap:.6rem;max-width:none}
+@media (min-width:40rem){.figures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.figures li{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:.7rem .9rem;font-size:.95rem}
+.figures li b{font-family:var(--sans);font-size:.86rem;display:block;color:var(--muted);margin-bottom:.15rem}
+
+.to-top{position:fixed;right:calc(.9rem + env(safe-area-inset-right,0px));bottom:calc(.9rem + env(safe-area-inset-bottom,0px));z-index:5;font-family:var(--sans);font-size:.85rem;font-weight:700;text-decoration:none;background:var(--ink);color:var(--surface);padding:.42rem .8rem;border-radius:999px;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+.to-top.show{visibility:visible;opacity:1}
+@media (prefers-reduced-motion: reduce){.to-top{transition:none}}
+@media (max-width:47.99rem){
+  .hero .frise path{opacity:.22}
+  .hero .frise path.index{opacity:.3}
+}
+@media (min-width:64rem){.to-top{display:none}}
+.foot{font-family:var(--sans);font-size:.88rem;color:var(--muted);margin-top:2.5rem}
+
+@media print{
+  .toc,.to-top{display:none!important}
+  .layout{display:block}
+  body{background:#fff;color:#000}
+}
+</style>
+
+<header class="hero" id="haut">
+  <svg class="frise" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g transform="translate(0,95)">
+    <path class="index" d="M-40 360 H1260"/>
+    <path d="M40 360 v-34 M100 360 v-14 M160 360 v-14 M220 360 v-34 M280 360 v-14 M340 360 v-14 M400 360 v-34 M460 360 v-14 M520 360 v-14 M580 360 v-34 M640 360 v-14 M700 360 v-14 M760 360 v-34 M820 360 v-14 M880 360 v-14 M940 360 v-34 M1000 360 v-14 M1060 360 v-14 M1120 360 v-34 M1180 360 v-14"/>
+    <path d="M220 360 A 90 90 0 0 1 400 360"/>
+    <path class="index" d="M400 360 A 90 90 0 0 1 580 360"/>
+    <path d="M580 360 A 90 90 0 0 1 760 360"/>
+    <path d="M250 360 A 60 60 0 0 1 370 360"/>
+    <path d="M430 360 A 60 60 0 0 1 550 360"/>
+    <path d="M610 360 A 60 60 0 0 1 730 360"/>
+  </g></svg>
+  <div class="hero-inner">
+    <p class="meta">Méthodologie du lycée — à garder sous la main pour chaque devoir</p>
+    <h1>Question problématisée, analyse de documents, croquis</h1>
+    <p class="lede">Les mêmes méthodes, pas à pas, que celles distribuées en classe : le déroulé minuté de chaque exercice, les grilles d'évaluation sur 20 points, et ce qui distingue une copie qui progresse d'une copie qui plafonne.</p>
+    <div class="legend" aria-label="Légende des couleurs">
+      <ul>
+        <li class="c-gre"><i class="fig"></i><span class="lbl">La question problématisée</span></li>
+        <li class="c-imp"><i class="fig"></i><span class="lbl">L'analyse de documents</span></li>
+        <li class="c-ame"><i class="fig"></i><span class="lbl">Le croquis (document géographique)</span></li>
+      </ul>
+      <p>Chaque méthode est suivie de sa grille d'évaluation sur 20 points, dans la même couleur.</p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc toc-desktop" aria-label="Sommaire">
+    <p>Sommaire</p>
+    <ol>
+      <li><a href="#essentiel">L'essentiel</a></li>
+      <li><a href="#attendus">Ce qu'on attend, selon ta classe</a></li>
+      <li><a class="t-gre" href="#qp-methode">La question problématisée</a></li>
+      <li><a class="t-gre" href="#qp-grille">— sa grille (/20)</a></li>
+      <li><a class="t-imp" href="#doc-methode">L'analyse de documents</a></li>
+      <li><a class="t-imp" href="#doc-grille">— sa grille (/20)</a></li>
+      <li><a class="t-imp" href="#aje">— préciser la méthode AJE</a></li>
+      <li><a class="t-imp" href="#types-textes">Documents textes</a></li>
+      <li><a class="t-imp" href="#types-images">Documents iconographiques</a></li>
+      <li><a class="t-imp" href="#types-stats">Documents statistiques</a></li>
+      <li><a class="t-ame" href="#croquis">Le croquis de géographie</a></li>
+      <li><a href="#erreurs">Pièges fréquents, tous exercices</a></li>
+      <li><a href="#sources">Origine de cette fiche</a></li>
+    </ol>
+  </nav>
+  <main>
+    <details class="toc-mobile">
+      <summary>Sommaire</summary>
+      <ol style="list-style:none;margin:0">
+        <li><a href="#essentiel">L'essentiel</a></li>
+        <li><a href="#attendus">Ce qu'on attend, selon ta classe</a></li>
+        <li><a href="#qp-methode">La question problématisée</a></li>
+        <li><a href="#qp-grille">— sa grille (/20)</a></li>
+        <li><a href="#doc-methode">L'analyse de documents</a></li>
+        <li><a href="#doc-grille">— sa grille (/20)</a></li>
+        <li><a href="#aje">— préciser la méthode AJE</a></li>
+        <li><a href="#types-textes">Documents textes</a></li>
+        <li><a href="#types-images">Documents iconographiques</a></li>
+        <li><a href="#types-stats">Documents statistiques</a></li>
+        <li><a href="#croquis">Le croquis de géographie</a></li>
+        <li><a href="#erreurs">Pièges fréquents, tous exercices</a></li>
+        <li><a href="#sources">Origine de cette fiche</a></li>
+      </ol>
+    </details>
+
+<section id="essentiel">
+  <h2>L'essentiel</h2>
+  <p class="standfirst">Les deux exercices rédigés (question problématisée, analyse de documents) et le croquis se préparent de la même façon : un brouillon qui trie avant d'écrire, une méthode qui impose l'ordre des idées, une relecture qui traque la forme autant que le fond.</p>
+  <ul class="essentials">
+    <li class="k-gre"><strong>La problématique est déjà donnée.</strong> Dans les deux exercices rédigés, tu n'inventes pas la problématique : le sujet ou la consigne te la donne, parfois à reformuler. Ton travail est d'y répondre avec ordre et preuves, pas de la deviner.</li>
+    <li class="k-imp"><strong>Citer avant d'expliquer, expliquer avant de conclure.</strong> C'est la méthode AJE (Argument → Justification → Explication) pour l'analyse de documents : elle protège des deux pièges inverses, la paraphrase et le hors-sujet.</li>
+    <li class="k-ame"><strong>Un croquis n'est jamais neutre.</strong> Choisir ses figurés, ses couleurs, son échelle, c'est déjà prendre position sur ce qui compte dans l'espace étudié. Un bon croquis l'assume et l'explique dans sa légende.</li>
+    <li class="k-gre"><strong>La copie se lit avant de se noter.</strong> Alinéa en début de paragraphe, saut de ligne entre les grandes parties, aucune couleur ni signe distinctif : la présentation aérée fait partie de la note, dans les deux exercices rédigés.</li>
+    <li class="k-imp"><strong>Le style reste impersonnel.</strong> On écrit « on » ou à la 3e personne, jamais « je », sauf dans l'ouverture d'un croquis qui reste, elle aussi, rédigée au style impersonnel.</li>
+    <li class="k-ame"><strong>Chronométrer le brouillon.</strong> Sur une heure, 10 minutes de brouillon ne sont jamais du temps perdu : c'est ce qui évite un plan bancal ou un hors-sujet découvert à la relecture.</li>
+  </ul>
+</section>
+
+<section id="attendus">
+  <h2>Ce qu'on attend, selon ta classe</h2>
+  <p class="standfirst">Les compétences générales (connaissances, capacité à les organiser, à analyser, langue française) comptent à tous les niveaux. Ce qui change avec la classe, ce sont les exigences précises sur chaque partie du devoir.</p>
+  <div class="table-wrap"><table>
+    <caption>Attendus progressifs de la question problématisée</caption>
+    <thead><tr><th></th><th>Seconde + Première + Terminale</th><th>Première + Terminale, en plus</th><th>Terminale, en plus</th></tr></thead>
+    <tbody>
+      <tr><th>Introduction</th><td>Explication du sujet, définition du vocabulaire si nécessaire, formulation de la problématique, annonce du plan.</td><td>Délimitation des bornes chronologiques et du cadre géographique.</td><td>Justification de ces bornes et de ce cadre. Accroche valorisée.</td></tr>
+      <tr><th>Développement</th><td>Argumentation : énoncer une idée, la démontrer, la justifier, l'illustrer par des exemples.</td><td>Lisibilité du devoir : copie aérée, sauts de ligne, parties et sous-parties identifiables.</td><td>Qualité des connecteurs logiques dans la logique argumentative.</td></tr>
+      <tr><th>Conclusion</th><td>Réponse claire à la problématique.</td><td>…en faisant la synthèse des analyses.</td><td>…et en proposant une ouverture.</td></tr>
+    </tbody>
+  </table></div>
+  <p>En Seconde, cet exercice n'est pas encore une épreuve officielle mais un entraînement à la méthode : le plan est généralement donné en intégralité par les indications du sujet, et l'absence d'ouverture n'est pas pénalisée. En Première, le sujet est accompagné d'indications qui aident à construire le plan. En Terminale, ces indications disparaissent : tu construis seul ton plan.</p>
+</section>
+
+<section id="qp-methode" class="qsec gre">
+  <h2>La question problématisée</h2>
+  <p class="standfirst">Une réponse rédigée et construite à une question déjà posée. Épreuve d'une heure.</p>
+
+  <h3>1. Le brouillon — 10 minutes</h3>
+  <p><strong>Analyser le sujet :</strong> surligne les mots-clés et définis-les brièvement ; repère les bornes (de quelle époque, de quel espace parle-t-on ? Quoi ? Qui ? Où ? Quand ?).</p>
+  <p><strong>Comprendre la consigne :</strong> la problématique est déjà donnée par le sujet, repère-la clairement. S'il y a des indications, identifie les parties qu'elles suggèrent (attention aux virgules, aux verbes : « après avoir… vous montrerez… »).</p>
+  <p><strong>Choisir un plan (si non donné) et trier tes connaissances :</strong> note en vrac toutes les connaissances utiles (dates, acteurs, lieux, exemples), puis élimine tout ce qui n'a pas de lien direct avec le sujet, même si c'est dans le cours.</p>
+  <div class="table-wrap"><table class="narrow">
+    <caption>Quel plan pour quel sujet ?</caption>
+    <thead><tr><th>Type de sujet</th><th>Plan à privilégier</th><th>Remarque</th></tr></thead>
+    <tbody>
+      <tr><td>Évolution avec une rupture nette (date charnière)</td><td>Chronologique</td><td>Une période = une partie.</td></tr>
+      <tr><td>Situation à décrire à un moment donné (période courte)</td><td>Thématique</td><td>Seulement si les thèmes s'articulent pour construire une démonstration, pas s'ils se succèdent simplement.</td></tr>
+      <tr><td>Sujet qui compare deux éléments</td><td>Comparatif</td><td>Points communs / différences, ou plan croisé si possible (convergences / divergences dans chaque axe).</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2. Rédiger l'introduction — <span class="dur">10 minutes</span></h3>
+  <ol class="steps">
+    <li><strong>Accroche</strong> (facultative mais valorisée) : une phrase brève et pertinente en lien direct avec le sujet — événement marquant, chiffre, anecdote, actualité.</li>
+    <li><strong>Présentation du sujet :</strong> replace la question dans son contexte historique et/ou spatial, définis les notions avec fluidité (pas une liste de définitions collées les unes aux autres).</li>
+    <li><strong>Problématique :</strong> reformule-la avec cohérence, sauf si l'énoncé est déjà suffisamment clair pour être repris tel quel.</li>
+    <li><strong>Annonce du plan :</strong> avec des connecteurs logiques (« Tout d'abord », « En premier lieu », « Puis »), toujours au style impersonnel (on, nous — jamais « je »).</li>
+  </ol>
+  <p>Un seul bloc, pas de saut de ligne à l'intérieur. Il est possible de revenir à la ligne après chaque étape.</p>
+
+  <h3>3. Rédiger le développement (2 ou 3 parties) — <span class="dur">30 minutes</span></h3>
+  <p>Chaque partie repose sur une <strong>idée directrice</strong>, présentée en une phrase, puis développée en un ou plusieurs paragraphes construits (méthode AEI : <strong>A</strong>ffirmer – <strong>E</strong>xpliquer – <strong>I</strong>llustrer) :</p>
+  <div class="aside"><p>Idée → explication / connaissances précises → 1 ou 2 exemples, dont au moins un développé (daté, localisé, avec un acteur identifié).</p></div>
+  <ul>
+    <li>Une <strong>phrase de transition</strong> entre les parties montre comment elles s'articulent.</li>
+    <li><strong>Présentation aérée :</strong> alinéa en début de paragraphe, saut de ligne entre chaque grande partie. Le plan ne s'écrit pas (pas de I/, A/, pas de titres) mais doit se voir à la mise en page.</li>
+    <li><strong>Pas de couleurs ni de signes distinctifs</strong> dans la copie (réservés au brouillon).</li>
+  </ul>
+
+  <h3>4. Rédiger la conclusion — <span class="dur">5 minutes</span></h3>
+  <ol class="steps">
+    <li><strong>Bilan</strong> de chaque partie en une ou deux phrases.</li>
+    <li><strong>Réponse ferme et explicite</strong> à la problématique — introduite par une formule (« Par conséquent », « Ainsi », « Pour conclure »…).</li>
+    <li><strong>Ouverture pertinente :</strong> une question nouvelle, un enjeu contemporain, un autre territoire ou une autre période, en lien direct avec le sujet.</li>
+  </ol>
+  <div class="aside"><p>⚠️ Deux pièges à éviter dans l'ouverture : s'interroger sur quelque chose que tu ne maîtrises pas ; ouvrir sur un sujet sans rapport avec le devoir.</p></div>
+
+  <h3>5. Relecture — <span class="dur">5 minutes</span></h3>
+  <p>Relis comme si le texte avait été écrit par quelqu'un d'autre.</p>
+  <ul>
+    <li>Orthographe, accords, conjugaisons.</li>
+    <li>Temps : présent partout, sauf pour des effets très contrôlés avec des temps du passé (imparfait de description, passé composé pour un bilan). Jamais de futur.</li>
+    <li>Style impersonnel dans toute la copie, pas seulement en introduction.</li>
+    <li>Ancrage factuel : en histoire, y a-t-il au moins quelques dates précises ? En géographie, y a-t-il des noms de lieux (pays, région, ville) ?</li>
+  </ul>
+
+  <h4>Ce qui est valorisé / ce qui est pénalisé</h4>
+  <div class="vp">
+    <div class="ok"><h4>✅ Valorisé</h4><ul>
+      <li>Vocabulaire précis, spécifique à la discipline.</li>
+      <li>Exemples développés (pas seulement cités).</li>
+      <li>Plan équilibré et logique.</li>
+      <li>Accroche pertinente, ouverture bien choisie.</li>
+      <li>Production graphique expliquée (schéma).</li>
+    </ul></div>
+    <div class="ko"><h4>❌ Pénalisé</h4><ul>
+      <li>Hors-sujet.</li>
+      <li>Récitation de cours sans lien avec la question.</li>
+      <li>Listes, titres, tirets.</li>
+      <li>Emploi du « je », du futur.</li>
+      <li>Couleurs sur le texte, signes distinctifs sur la copie.</li>
+      <li>Jugements de valeur, avis personnels.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="qp-grille" class="qsec gre">
+  <h2>Grille d'évaluation de la question problématisée</h2>
+  <div class="table-wrap"><table>
+    <caption>Note finale sur 20 points</caption>
+    <thead><tr><th>Critères</th><th>Compétences</th><th>Points</th></tr></thead>
+    <tbody>
+      <tr><th rowspan="3">Rédaction d'une réponse construite et organisée<br><span class="gap">(6 points)</span></th><td><strong>En introduction</strong>, la question est replacée dans son contexte (histoire) et/ou son cadre spatial (géographie). Les notions sont définies avec fluidité. La problématique est explicitement posée, reformulée ou reprise. On annonce le plan avec des connecteurs logiques et au style impersonnel. Une accroche pertinente est valorisée.</td><td class="num">/ 2</td></tr>
+      <tr><td><strong>Le devoir est parfaitement structuré :</strong> présence de sous-parties logiques et identifiables. Les idées des parties et sous-parties sont clairement annoncées. Transitions présentes entre les parties. Présentation aérée : alinéa en début de paragraphe, saut de ligne entre les parties, copie sans couleurs ni signes distinctifs.</td><td class="num">/ 2</td></tr>
+      <tr><td><strong>La conclusion</strong> répond clairement à la problématique. Elle s'ouvre par une formule d'introduction (« Par conséquent », « Pour conclure », « En résumé »). Elle propose, en lien avec le sujet, une ouverture pertinente sous la forme d'une question nouvelle, d'un enjeu contemporain, d'un autre territoire ou d'une autre période.</td><td class="num">/ 2</td></tr>
+      <tr><th rowspan="3">Argumentation et mobilisation des connaissances<br><span class="gap">(10 points)</span></th><td><strong>La question est traitée dans l'ensemble de ses aspects :</strong> les principaux enjeux sont tous abordés, de façon équilibrée. <em>Question à se poser : ai-je oublié un pan du sujet ?</em></td><td class="num">/ 3</td></tr>
+      <tr><td><strong>L'argumentation est pertinente :</strong> le devoir ne juxtapose pas de simples connaissances, il construit une véritable démonstration, avec un raisonnement personnel cohérent du début à la fin. <em>Question à se poser : ai-je vraiment démontré, ou seulement récité ?</em></td><td class="num">/ 3</td></tr>
+      <tr><td><strong>Les connaissances</strong> attendues sont présentes et précises (notions, acteurs, lieux, événements, chiffres…). Les idées énoncées sont systématiquement accompagnées d'exemples développés. <em>Question à se poser : ai-je été suffisamment précis et factuel ?</em></td><td class="num">/ 4</td></tr>
+      <tr><th rowspan="4">Maîtrise de la langue française<br><span class="gap">(4 points)</span></th><td>Rédaction au style impersonnel ou à la 3e personne du singulier.</td><td class="num">/ 1</td></tr>
+      <tr><td>Temps maîtrisés et cohérents : la chronologie relative est rendue lisible.</td><td class="num">/ 1</td></tr>
+      <tr><td>Registre adapté, syntaxe correcte.</td><td class="num">/ 1</td></tr>
+      <tr><td>Presque pas de fautes d'orthographe ou de conjugaison.</td><td class="num">/ 1</td></tr>
+    </tbody>
+    <tfoot><tr><th colspan="2">Note finale</th><td class="num">/ 20</td></tr></tfoot>
+  </table></div>
+  <div class="aside"><p><strong>Hors-sujet :</strong> une copie hors-sujet, même rédigée et structurée avec soin, ne peut excéder 7/20.</p></div>
+</section>
+
+<section id="doc-methode" class="qsec imp">
+  <h2>L'analyse de documents</h2>
+  <p class="standfirst">Analyser un document, ce n'est ni le recopier (paraphrase), ni l'ignorer pour réciter son cours (hors-sujet). C'est l'expliquer avec tes propres mots, puis le confronter à tes connaissances pour en dégager le sens et les limites. La consigne oriente vers une problématique et suggère les grandes lignes du plan.</p>
+
+  <h3>1. Le brouillon — <span class="dur">10 minutes</span></h3>
+  <h4>A) Présenter précisément chaque document : méthode NASDI</h4>
+  <dl class="notions">
+    <div><dt>Nature</dt><dd>Type précis de document (pas juste « texte » : discours, article, lettre, carte, affiche…).</dd></div>
+    <div><dt>Auteur</dt><dd>Identité, fonction au moment de la création, point de vue éventuel.</dd></div>
+    <div><dt>Source</dt><dd>Origine du document (revue, site, musée…) et éventuelle ligne éditoriale.</dd></div>
+    <div><dt>Date</dt><dd>Date de création + contexte historique ; rédigé « à chaud » ou avec du recul ?</dd></div>
+    <div><dt>Idée principale</dt><dd>Résumé personnel et intention de l'auteur (informer, convaincre, critiquer…).</dd></div>
+  </dl>
+  <p>Cette présentation peut tenir en une seule phrase pour un document simple, ou se développer sur deux ou trois phrases pour un document plus complexe. Tu peux omettre un élément s'il n'est pas indiqué et n'apporte rien à la compréhension.</p>
+  <h4>B) Lire activement le document</h4>
+  <ul>
+    <li>Numérote les lignes de 5 en 5 : indispensable pour citer précisément ensuite.</li>
+    <li>Surligne les passages importants (une couleur par idée ou par partie du plan).</li>
+  </ul>
+  <h4>C) Repérer la problématique</h4>
+  <p>Elle est suggérée par la consigne. Il est parfois nécessaire de la reformuler pour faire apparaître un plan sous-entendu. Le titre du document n'est jamais une problématique, seulement une indication.</p>
+  <h4>D) Construire le plan</h4>
+  <p>En général, 2 parties, chacune avec 2 sous-parties. S'il y a deux documents, ne les traite jamais séparément : cherche d'abord s'ils sont complémentaires ou contradictoires, puis construis un plan qui les confronte à l'intérieur de chaque partie.</p>
+  <div class="aside"><p><em>Exemple :</em> « À l'aide du document et de vos connaissances, montrez comment le maréchal Pétain fonde un nouveau régime autoritaire en France (I), tout en justifiant l'engagement du pays dans la collaboration avec l'Allemagne nazie (II). »</p></div>
+
+  <h3>2. Rédiger l'introduction — <span class="dur">10 minutes</span></h3>
+  <ol class="steps">
+    <li><strong>Accroche</strong> (facultative, valorisée) : un fait marquant, une actualité ou une donnée en lien avec le sujet.</li>
+    <li><strong>Présentation du ou des documents</strong> (méthode NASDI), rédigée avec fluidité — pas une liste de mots-clés.</li>
+    <li><strong>Lien entre les documents</strong> s'il y en a deux : pourquoi est-il pertinent de les analyser ensemble ?</li>
+    <li><strong>Problématique</strong>, éventuellement reformulée.</li>
+    <li><strong>Annonce du plan</strong>, avec des connecteurs logiques, au style impersonnel.</li>
+  </ol>
+
+  <h3>3. Rédiger le développement : méthode AJE — <span class="dur">30 minutes</span></h3>
+  <p>Chaque sous-partie suit ces trois temps :</p>
+  <div class="aside"><p><strong>A</strong>rgument → <strong>J</strong>ustification → <strong>E</strong>xplication (avec nuance critique)</p></div>
+  <ul>
+    <li><strong>Argument :</strong> une phrase qui annonce l'idée que cette sous-partie va démontrer.</li>
+    <li><strong>Justification :</strong> un élément précis du document, cité avec méthode selon sa nature — <u>texte</u> : passage court entre guillemets avec le numéro de ligne (« … » l. 8), ou coupé avec des crochets si besoin, sans en trahir le sens ; <u>image</u> : décris précisément ce qui est représenté (personnages, objets, composition, symboles, couleurs) et leur emplacement ; <u>carte ou tableau statistique</u> : relève les tendances ou chiffres essentiels, les zones remarquables.</li>
+    <li><strong>Explication (avec nuance critique) :</strong> explique le sens de cet élément à l'aide de tes connaissances, en te posant des questions critiques : le document est-il neutre, ou orienté ? A-t-il été écrit à chaud ou avec le recul ? Omet-il quelque chose d'important ? Contredit-il ce que je sais par ailleurs ?</li>
+  </ul>
+  <div class="aside"><p>⚠️ <strong>Ne jamais expliquer un document par des événements qui lui sont postérieurs</strong> (anachronisme) : l'auteur ne pouvait pas les connaître au moment où il écrivait. Ce n'est qu'en conclusion que l'on peut évoquer ce qui vient après, pour évaluer la portée du document.</p></div>
+  <p>Règles de forme, comme pour tout devoir rédigé : une phrase de transition entre les parties, alinéa en début de paragraphe, saut de ligne entre les parties, sans couleurs ni signes distinctifs dans la copie (réservés au brouillon).</p>
+
+  <h3>4. Rédiger la conclusion — <span class="dur">5 minutes</span></h3>
+  <ol class="steps">
+    <li><strong>Réponse explicite</strong> à la problématique, en synthétisant les arguments — sans répéter le développement.</li>
+    <li><strong>Limites du document :</strong> vision partielle, subjectivité de l'auteur, contexte de production, silences, nature même du document. On critique ainsi le document dans son ensemble, en tant que source historique.</li>
+    <li><strong>Ouverture</strong> (facultative, valorisée) : vers un autre document, un autre contexte, une comparaison plus large.</li>
+  </ol>
+
+  <h3>5. Relecture — <span class="dur">5 minutes</span></h3>
+  <ul>
+    <li>Orthographe, accords, conjugaisons.</li>
+    <li>Présent pour analyser, passé pour le contexte ; style formel et non personnel (on / nous) dans toute la copie.</li>
+    <li>Chaque citation est-elle bien référencée ? Les titres d'ouvrages sont-ils soulignés ?</li>
+  </ul>
+
+  <h4>Ce qui est valorisé / ce qui est pénalisé</h4>
+  <div class="vp">
+    <div class="ok"><h4>✅ Valorisé</h4><ul>
+      <li>Citations précises et bien référencées.</li>
+      <li>Confrontation des documents entre eux.</li>
+      <li>Esprit critique (limites, point de vue de l'auteur).</li>
+      <li>Accroche et ouverture pertinentes.</li>
+      <li>Vocabulaire précis, connecteurs logiques.</li>
+    </ul></div>
+    <div class="ko"><h4>❌ Pénalisé</h4><ul>
+      <li>Hors-sujet : réciter le cours sans lien avec le document.</li>
+      <li>Paraphrase : redire le document sans l'expliquer.</li>
+      <li>Traiter deux documents dans des parties séparées.</li>
+      <li>Jugement moral ou avis personnel sur un sujet sensible.</li>
+      <li>Couleurs ou signes distinctifs sur la copie, emploi du « je ».</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="doc-grille" class="qsec imp">
+  <h2>Grille d'évaluation de l'analyse de documents</h2>
+  <div class="table-wrap"><table>
+    <caption>Note finale sur 20 points</caption>
+    <thead><tr><th>Critères</th><th>Compétences</th><th>Points</th></tr></thead>
+    <tbody>
+      <tr><th rowspan="3">Argumentation et organisation du devoir<br><span class="gap">(8 points)</span></th><td><strong>En introduction</strong>, le document est bien présenté, avec précision (méthode NASDI), puis résumé de façon personnelle, fidèle et synthétique. Problématique cohérente, découlant du sujet. Annonce du plan. S'il y a deux documents, réflexion sur leurs liens (complémentaires ou contradictoires). Une accroche est valorisée.</td><td class="num">/ 3</td></tr>
+      <tr><td><strong>L'analyse est structurée</strong> en parties (axes) et en sous-parties claires et cohérentes, dans leurs contenus et de tailles similaires. Chaque partie et sous-partie commence par un alinéa et une phrase exposant un argument. Des transitions sont présentes entre les parties.</td><td class="num">/ 3</td></tr>
+      <tr><td><strong>La conclusion répond à la problématique</strong> (synthèse des arguments développés, informations essentielles des documents sans reprendre le développement) et synthétise les limites (vision partielle ou incomplète, subjectivité ou partialité de l'auteur, contexte de production, absence d'informations importantes, nature du document).</td><td class="num">/ 2</td></tr>
+      <tr><th rowspan="3">Utilisation des documents et éclairage par les connaissances<br><span class="gap">(8 points)</span></th><td><strong>Document cité avec méthode</strong>, éléments pertinents tous prélevés : texte (passages courts entre guillemets ou coupés avec des crochets, numéros de ligne), image (personnages, objets, lieu, action, symboles, composition), tableau statistique ou carte (tendances, chiffres essentiels, zones remarquables).</td><td class="num">/ 2</td></tr>
+      <tr><td><strong>Le sens global du document est éclairé</strong> sans le paraphraser. Analyse faisant preuve d'esprit critique au regard de la consigne. S'il y a deux documents, confrontation dans l'analyse.</td><td class="num">/ 3</td></tr>
+      <tr><td><strong>Apport de connaissances</strong> pertinentes, précises, et clairement reliées au document. Toutes les connaissances nécessaires sont apportées. Concepts et notions spécifiques au sujet utilisés et définis de manière concise et adaptée.</td><td class="num">/ 3</td></tr>
+      <tr><th rowspan="4">Maîtrise de la langue française<br><span class="gap">(4 points)</span></th><td>Rédaction au style impersonnel ou à la 3e personne du singulier.</td><td class="num">/ 1</td></tr>
+      <tr><td>Temps maîtrisés et cohérents : présent et temps du passé.</td><td class="num">/ 1</td></tr>
+      <tr><td>Phrases courtes et bien construites / niveau de langage soutenu.</td><td class="num">/ 1</td></tr>
+      <tr><td>Presque pas de fautes d'orthographe ou de conjugaison.</td><td class="num">/ 1</td></tr>
+    </tbody>
+    <tfoot><tr><th colspan="2">Note finale</th><td class="num">/ 20</td></tr></tfoot>
+  </table></div>
+  <div class="aside"><p><strong>Hors-sujet :</strong> une analyse qui récite le cours sans l'articuler au document ne peut excéder 7/20.</p></div>
+</section>
+
+<section id="aje" class="qsec imp">
+  <h2>Préciser la méthode AJE</h2>
+  <p class="standfirst">Face à un document historique, l'erreur la plus fréquente n'est pas le manque de connaissances : c'est de se contenter de raconter ce que le document dit, sans jamais l'expliquer ni le questionner. Cette erreur porte un nom : la <strong>paraphrase</strong>. À l'inverse, réciter son cours sans jamais revenir au document produit un devoir <strong>hors-sujet</strong>, aussi savant soit-il. Entre ces deux écueils, une méthode rigoureuse, appliquée pas à pas, protège : elle impose de citer avant d'expliquer, et d'expliquer avant de conclure.</p>
+  <h4>Pourquoi « AJE » plutôt que « AEI » ?</h4>
+  <p>La méthode AEI (Affirmer, Expliquer, Illustrer) sert à construire un paragraphe argumentatif en français, en SES ou en philosophie : on affirme une idée, on l'explique à partir de ses connaissances, puis on l'illustre par un exemple choisi librement. Ici, le document n'est pas un exemple parmi d'autres : il est la <strong>matière première</strong> de l'analyse. C'est pourquoi, dans AJE, la citation du document (le <strong>J</strong>, pour Justification) vient avant l'explication, et non après. Respecter l'ordre Argument → Justification → Explication, c'est donc déjà, en soi, une garantie méthodologique contre la paraphrase (rester collé au document sans jamais l'éclairer par ses connaissances) et le hors-sujet (parler de ses connaissances sans jamais revenir au document).</p>
+  <div class="aside">
+    <p><strong>Exemple annoté.</strong> <em>Argument :</em> en juin 1940, le général de Gaulle refuse la défaite militaire de la France et appelle à poursuivre le combat depuis Londres. <em>Justification :</em> il affirme que « cette guerre n'est pas tranchée par la bataille de France » (l. 6) et que « la flamme de la résistance française ne doit pas s'éteindre » (l. 14). <em>Explication :</em> en juin 1940, de Gaulle n'est qu'un général de brigade sans légitimité politique, à l'inverse du maréchal Pétain, chef du gouvernement, qui vient de demander l'armistice ; son appel, diffusé sur une radio britannique, n'est entendu que par une minorité de Français à l'époque. Le document surestime donc la portée immédiate de cet appel, dont l'importance historique ne sera vraiment reconnue que rétrospectivement, après la Libération.</p>
+  </div>
+  <h4>Critiquer un document : deux moments, deux échelles</h4>
+  <p>Le document se critique à deux moments du devoir : dans le <strong>E</strong> de chaque paragraphe (méthode AJE), et dans la <strong>conclusion</strong>. Beaucoup d'élèves répètent en conclusion une critique déjà faite dans le développement — c'est une erreur de méthode, car ce ne sont pas les mêmes critiques : elles ne portent pas sur le même objet.</p>
+  <div class="table-wrap"><table class="narrow">
+    <thead><tr><th></th><th>Ce qu'on critique</th><th>La question à se poser</th></tr></thead>
+    <tbody>
+      <tr><th>Le « E » d'AJE (développement)</th><td>Un détail précis, celui qu'on vient de citer dans le J juste avant.</td><td>Ce détail que je viens de citer, dit-il vraiment ce qu'il semble dire ? Faut-il le nuancer à la lumière de mes connaissances ?</td></tr>
+      <tr><th>La conclusion</th><td>Le document dans son ensemble, en tant que source historique.</td><td>Si je n'avais que ce document pour comprendre le sujet, que me manquerait-il ? Qu'est-ce que ce type de document, par nature, ne peut structurellement pas me dire ?</td></tr>
+    </tbody>
+  </table></div>
+  <p>La critique du E est <strong>locale</strong> : elle sert à faire avancer un argument précis, à ce moment précis du raisonnement. Celle de la conclusion est <strong>globale</strong> : elle porte sur la nature même du document, indépendamment de tel ou tel passage cité.</p>
+  <div class="aside"><p><strong>Le signal d'alerte.</strong> Si tu te surprends à répéter en conclusion une critique déjà faite dans un « E », c'est le signe que tu n'as pas changé d'échelle : tu refais du « E », pas de la synthèse. Avant d'écrire ta conclusion, pose-toi cette question, qu'aucun « E » pris isolément ne pose : quel genre de document est-ce, et quelle est la limite structurelle de ce genre ?</p></div>
+</section>
+
+<section id="types-textes" class="qsec imp">
+  <h2>Les documents textes</h2>
+  <p class="standfirst">En introduction, indique bien qu'il s'agit d'un texte (un discours peut ainsi être vidéo, audio, etc.), mais précise aussi sa nature plus précise (article de presse, extrait d'ouvrage scientifique, texte de loi, etc.). Pour citer, relève les extraits les plus pertinents entre guillemets en indiquant les lignes (l. XX-XX) — coupe avec des crochets […] si besoin, sans que la citation soit ni trop longue (2 lignes maximum), ni trop courte (au moins 3 mots). Pour critiquer, montre les intérêts et les limites du texte pour le sujet, en ajustant ta lecture critique à sa nature précise.</p>
+  <ul class="doccards">
+    <li><span class="t">Discours, allocution, programme politique…</span><span class="o"><b>Objectif</b>Convaincre le public visé, exposer un point de vue.</span><span class="c"><b>Lecture critique</b>L'auteur voulant remporter l'adhésion du public, aucun choix de mot ou de référence n'est laissé au hasard : le document n'est pas neutre mais orienté.</span></li>
+    <li><span class="t">Traité, déclaration de principe, texte de loi</span><span class="o"><b>Objectif</b>Texte à valeur juridique ou institutionnelle, à usage national ou international, destiné à être connu de tous.</span><span class="c"><b>Lecture critique</b>Rechercher les intentions implicites et explicites, et confronter ces intentions avec leurs applications concrètes.</span></li>
+    <li><span class="t">Lettre, journal intime</span><span class="o"><b>Objectif</b>Texte à destination privée, l'auteur réfléchit à ce qu'il vit et se livre en général avec franchise.</span><span class="c"><b>Lecture critique</b>Réflexion à chaud, auteur énormément marqué par les enjeux de l'instant présent.</span></li>
+    <li><span class="t">Article de presse / rapport d'enquête</span><span class="o"><b>Objectif</b>Informer, analyser une situation (exprimer une opinion dans la presse politique).</span><span class="c"><b>Lecture critique</b>Relate un événement d'actualité dans son contexte. L'exposition de la situation dépend des choix des journalistes et des attentes des lecteurs et/ou des actionnaires du média, ou de la position de l'enquêteur dans le cadre d'un rapport administratif.</span></li>
+    <li><span class="t">Mémoires (témoignage a posteriori)</span><span class="o"><b>Objectif</b>Récit sur des faits vécus antérieurement par l'auteur.</span><span class="c"><b>Lecture critique</b>Contrairement à la lettre ou au journal intime, les mémoires ne sont pas écrites à chaud. L'auteur revient sur le passé et tente en général de justifier ses actions et ses choix.</span></li>
+    <li><span class="t">Pamphlet, satire</span><span class="o"><b>Objectif</b>Recherche de la polémique, exagération des faits, présentation d'une actualité sous forme humoristique.</span><span class="c"><b>Lecture critique</b>L'auteur déforme volontairement la réalité. Il faut chercher à trouver le but de cette déformation.</span></li>
+    <li><span class="t">Texte d'historien, d'essayiste</span><span class="o"><b>Objectif</b>Informer, fournir avec du recul une lecture objective d'un événement, d'une situation.</span><span class="c"><b>Lecture critique</b>Malgré son souci d'objectivité, l'auteur est toujours marqué par son époque : son analyse dépend des sources dont il dispose, de la « grille de lecture » scientifique du moment, de ses propres références — il peut déformer des événements à la lumière de leurs conséquences, qu'il connaît.</span></li>
+  </ul>
+</section>
+
+<section id="types-images" class="qsec imp">
+  <h2>Les documents iconographiques</h2>
+  <p class="standfirst">En introduction, indique la nature précise du document (dessin de presse, peinture, caricature, etc.). En guise de « résumé », indique ce qu'il représente (lieu, personnages, action), dans les grandes lignes : tu détailleras plus tard. Pour citer, décris des éléments de l'image en indiquant leur position (premier plan, arrière-plan) et des mots adaptés — concentre-toi sur les détails, souvent symboliques. Pour critiquer, intéresse-toi au contexte de production de l'image et à son commanditaire éventuel : pour qui a-t-elle été produite, et dans quel but ? Quel a été son contexte de production ?</p>
+  <ul class="doccards">
+    <li><span class="t">Caricature, dessin humoristique, dessin de presse</span><span class="o"><b>Objectif</b>Exagération des faits, présentation d'une actualité sous forme humoristique.</span><span class="c"><b>Lecture critique</b>L'auteur déforme volontairement la réalité : chercher le but de cette déformation et les moyens employés, en étant attentif aux références et aux symboles (voire détournés). Quel est le parti pris de l'auteur, et comment s'y prend-il ? Utilise tes connaissances pour mettre en perspective le point de vue du dessin : la situation dénoncée existe-t-elle vraiment ? Existe-t-elle toujours ?</span></li>
+    <li><span class="t">Photographie</span><span class="o"><b>Objectif</b>Témoigner d'un événement, représentation fidèle et instantanée de la réalité.</span><span class="c"><b>Lecture critique</b>Mettre en avant l'information transmise par l'image, mais aussi sa valeur symbolique. Prêter attention au cadrage et à l'angle de vue choisis, qui orientent le « point de vue » du spectateur — il y a parfois de la mise en scène : réfléchis à ce qui n'est pas montré.</span></li>
+    <li><span class="t">Affiche (politique, publicité, etc.)</span><span class="o"><b>Objectif</b>Valoriser une idée, un homme, un parti, un produit.</span><span class="c"><b>Lecture critique</b>Analyser les moyens graphiques utilisés pour persuader (construction de l'image, couleurs, slogan, détails symboliques, position des éléments les uns par rapport aux autres). Repérer les symboles et les références employés ; pour une affiche politique, considérer le contexte historique, les biais potentiels (propagande, manipulation) et les éléments visuels récurrents (patriotisme, unité, promesse d'un avenir meilleur).</span></li>
+    <li><span class="t">Œuvre d'art (peinture, sculpture, etc.)</span><span class="o"><b>Objectif</b>Représenter librement un sujet, une idée, un événement.</span><span class="c"><b>Lecture critique</b>Quel est l'intérêt de cette œuvre pour comprendre une société à un moment donné ? Tenir compte des intentions du commanditaire éventuel, s'interroger sur l'engagement politique possible de l'artiste. Citer les éléments, groupes, personnages, en précisant leur position (1er plan, etc.) et repérer les éléments symboliques ou allégoriques. Observer les couleurs, la lumière : qu'est-ce qui est mis en valeur ?</span></li>
+  </ul>
+</section>
+
+<section id="types-stats" class="qsec imp">
+  <h2>Les documents statistiques</h2>
+  <p class="standfirst">En introduction, en plus des éléments habituels (auteur, source, date), indique la nature précise du document (tableau statistique, graphique en courbe, en bâtons, circulaire, etc.). En guise de « résumé », présente les données du document en prêtant attention aux unités de mesure utilisées, à la période couverte, à l'espace étudié.</p>
+  <div class="aside"><p><em>Exemple de présentation :</em> « Ce graphique statistique en courbe, publié en 2025 sur google.com/publicdata à partir de données de la Banque mondiale, présente l'évolution du PIB de la France, en milliards de dollars, entre 1960 et 2025. »</p></div>
+  <ul class="doccards">
+    <li><span class="t">Tableau statistique</span><span class="o"><b>Objectif</b>Donner des informations numériques sur un phénomène, à un ou plusieurs moments donnés (= tableau d'évolution), pour un ou plusieurs espaces (= tableau de comparaison). Un tableau mêlant les deux aspects est dit « mixte ».</span><span class="c"><b>Lecture critique</b>Être attentif à la valeur employée (brute ou relative). Avec des valeurs absolues, faire les calculs qui mesurent les évolutions et les interpréter. Procéder à une lecture horizontale ET verticale. Mettre en évidence les limites du document (aspects absents, etc.).</span></li>
+    <li><span class="t">Graphique statistique</span><span class="o"><b>Objectif</b>En courbe, circulaire, en barres, etc. : « voir » des données statistiques (répartition, comparaison, etc.).</span><span class="c"><b>Lecture critique</b>Être attentif à l'unité employée (valeur brute ou relative) ainsi qu'à l'échelle du graphique. Repérer les grandes tendances avant d'entrer dans les détails. Mettre en évidence les limites du document.</span></li>
+  </ul>
+  <p>Pour citer, cite des chiffres complets (la valeur qui t'intéresse, localisée, datée, avec son unité de mesure). Prête attention aux valeurs les plus fortes, aux plus faibles. Observe-t-on des ruptures ? Identifie les périodes de comparaison, des grandes évolutions. Pour critiquer, explique les évolutions observées à l'aide de tes connaissances. Montre l'intérêt des données du document pour répondre au sujet, mais aussi ses limites (valeurs absolues ou relatives ne fournissent pas la même lecture d'une situation, etc.).</p>
+</section>
+
+<section id="croquis" class="qsec ame">
+  <h2>Le croquis de géographie</h2>
+  <p class="standfirst">Le document géographique (croquis, carte) décrit ou présente une réalité historique et/ou géographique. Comme tout document, il se présente, se cite et se critique — avec ses propres réflexes de lecture et de réalisation.</p>
+  <h3>Lire un document géographique</h3>
+  <p>En introduction, en plus des éléments habituels (nature, auteur, source, date), indique l'échelle du croquis (planisphère ? national ?). En guise de « résumé », présente l'espace concerné, le thème de la carte (ou les thèmes, repris dans les titres des parties de la légende), ainsi que les éventuelles unités utilisées (PIB ? IDH ? en milliers d'habitants ? etc.).</p>
+  <p>Pour citer, cite des éléments du croquis en citant ses figurés et en les localisant (ex. : « d'après le figuré ponctuel rouge, les métropoles comptant plus de 100 000 habitants sont principalement localisées dans les vallées fluviales du nord et de l'est de la France »). Pour critiquer, mets en évidence des contrastes (zones vides, zones peuplées), des concentrations, des flux. À l'aide de tes connaissances, explique les facteurs (les causes) des éléments observés sur le croquis : facteurs économiques, naturels, historiques. Relève les éventuels manques (éléments absents mais utiles pour étudier telle ou telle dimension du sujet).</p>
+  <div class="aside"><p>Les croquis (cartes) ne sont jamais neutres. Ils découlent de la volonté de leurs auteurs de représenter les éléments d'une manière plutôt qu'une autre : ils sélectionnent telle information plutôt que telle autre, choisissent la manière de les représenter (figurés, couleurs), les unités des données utilisées (découpage des statistiques : IDH élevé &gt; 0,90 pour certains, &gt; 0,85 pour d'autres…). Il faut identifier les choix du cartographe, car ils impactent le message que véhicule le croquis.</p></div>
+
+  <h3>Réaliser un croquis</h3>
+  <p>Un croquis réussi choisit le bon type de figuré pour chaque information, et fait varier sa taille, sa couleur ou son épaisseur pour montrer une intensité.</p>
+  <ul class="figures">
+    <li><b>Figurés ponctuels</b>Pour cartographier des phénomènes dont la localisation est ponctuelle : des villes, des industries… (cercle, carré, triangle). L'intensité se montre par la taille du figuré (ex. : taille des agglomérations).</li>
+    <li><b>Figurés de surface</b>Pour cartographier des phénomènes qui s'étalent en surface : des régions agricoles ou industrielles, des densités de population… (plages colorées, ou hachures si les couleurs manquent). L'intensité se montre par la nuance de couleur (claire → foncée) ou par la combinaison taille + couleur.</li>
+    <li><b>Traits</b>Pour tracer des réseaux de transport, des limites de peuplement, de relief, de climats… (autoroute, voie ferrée, limite climatique). L'intensité se montre par l'épaisseur du trait (axe de communication important → moins important).</li>
+    <li><b>Flèches</b>Pour montrer des dynamiques, des flux : exportations, importations, flux migratoires, ouverture maritime. L'intensité se montre par la taille de la flèche (flux important → moins important).</li>
+  </ul>
+  <p>L'<strong>échelle</strong> fixe le niveau de zoom et donc ce qu'on peut représenter : à grande échelle (ex. : 1/5 000), on voit le détail d'un lieu précis (une plantation, une ville) ; à petite échelle (ex. : 1/100 000 000), on voit un ensemble très vaste (un continent, le monde), au prix du détail.</p>
+  <h4>Ce qui est valorisé / ce qui est pénalisé</h4>
+  <div class="vp">
+    <div class="ok"><h4>✅ Valorisé</h4><ul>
+      <li>Une légende organisée (figurés regroupés par thème, dans un ordre logique).</li>
+      <li>Un figuré dont le type correspond à la nature du phénomène (ponctuel, surface, ligne, flux).</li>
+      <li>Une intensité lisible (tailles, nuances ou épaisseurs clairement distinctes).</li>
+      <li>Un titre qui annonce le thème exact du croquis.</li>
+    </ul></div>
+    <div class="ko"><h4>❌ Pénalisé</h4><ul>
+      <li>Une carte sans titre ni légende organisée.</li>
+      <li>Un figuré mal choisi (une surface pour un phénomène ponctuel, par exemple).</li>
+      <li>Une légende qui ne respecte pas l'ordre du plan annoncé.</li>
+      <li>Des couleurs dont la gradation ne correspond à rien (claire pour une valeur forte, par exemple).</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="erreurs">
+  <h2>Pièges fréquents, tous exercices</h2>
+  <p class="standfirst">Des erreurs qui reviennent d'une copie à l'autre, dans la question problématisée comme dans l'analyse de documents.</p>
+  <ul class="pitfalls">
+    <li><span class="was">Hors-sujet</span>Mobiliser des connaissances réelles mais sans lien avec la question posée ou avec le document donné : cela plafonne la note, même si la copie est par ailleurs bien écrite.</li>
+    <li><span class="was">Paraphrase</span>Répéter ce que dit le document avec d'autres mots, sans jamais l'expliquer ni le questionner à l'aide de ses connaissances.</li>
+    <li><span class="was">Devoir sans plan visible</span>Des idées qui s'enchaînent sans alinéa ni saut de ligne : le correcteur ne peut pas suivre la structure, même si elle existe dans ta tête.</li>
+    <li><span class="was">« Je » et jugements de valeur</span>Le style reste impersonnel (on, nous, la 3e personne) et descriptif : on explique un document ou un sujet, on ne donne pas son avis dessus.</li>
+    <li><span class="was">Anachronisme</span>Expliquer un document ou un fait par des événements qui lui sont postérieurs, que ses auteurs ne pouvaient pas connaître au moment des faits.</li>
+    <li><span class="was">Ouverture ratée</span>S'interroger en conclusion sur un sujet qu'on ne maîtrise pas, ou totalement sans rapport avec le devoir : mieux vaut une ouverture modeste mais pertinente qu'une ouverture ambitieuse mais hors-sol.</li>
+    <li><span class="was">Deux documents traités séparément</span>Analyser un document puis l'autre, l'un après l'autre, au lieu de les confronter à l'intérieur de chaque partie : c'est l'erreur la plus pénalisée de l'analyse de documents à deux sources.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>Origine de cette fiche</h2>
+  <p>Cette fiche reprend la méthode et les grilles d'évaluation distribuées en classe pour la question problématisée, l'analyse de documents et le croquis, du niveau Seconde au niveau Terminale.</p>
+  <p class="foot">Document pédagogique interne, à utiliser comme aide-mémoire avant chaque devoir.</p>
+</section>
+  </main>
+</div>
+<a class="to-top" id="toTop" href="#haut" aria-label="Retour en haut">Haut</a>
+
+<script>
+(function(){
+  var mt=document.querySelector('.toc-mobile');
+  if(mt){ [].forEach.call(mt.querySelectorAll('a'),function(a){ a.addEventListener('click',function(){ mt.removeAttribute('open'); }); }); }
+  var top=document.getElementById('toTop');
+  function onScroll(){ if(top) top.classList.toggle('show',(window.scrollY||document.documentElement.scrollTop)>700); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body></html>

@@ -51,7 +51,10 @@ function syncPushProgress() {
 }
 
 function syncOnAppStart() {
-    syncProgress();
+    // L'accueil est déjà affiché : si la sauvegarde cloud a apporté du nouveau (un défi joué sur un autre appareil), on le met à jour.
+    syncProgress().then(changed => {
+        if (changed && typeof refreshHomeChallenges === 'function') refreshHomeChallenges();
+    });
 }
 
 window.onload = async () => {
@@ -76,6 +79,8 @@ window.onload = async () => {
     const authRedirect = typeof Auth !== 'undefined' && Auth.init();
     if (typeof renderAccountHeaderBtn === 'function') renderAccountHeaderBtn();
     if (!authRedirect) syncOnAppStart();
+    // Fiche publique : la série et le niveau du joueur, à jour dès l'ouverture de l'app.
+    if (typeof syncLeagueLevel === 'function') syncLeagueLevel();
     // Parties jouées hors ligne (historique des comptes) : on tente de les envoyer à chaque ouverture.
     flushGameHistory();
 
@@ -110,7 +115,8 @@ window.onload = async () => {
     // Premier lancement : le choix du profil d'accueil, avant le tutoriel (js/app/first-profile.js).
     if (typeof profileChoiceNeeded === 'function' && profileChoiceNeeded()) showFirstProfileChooser();
     // Lien ou QR code d'une classe (?classe=CODE) : on ouvre directement le salon des élèves.
-    if (typeof classOpenFromLink === 'function') classOpenFromLink();
+    // Sinon, une séance de classe laissée en cours (page rechargée, appli rouverte) : on la reprend.
+    if (typeof classOpenFromLink === 'function' && !classOpenFromLink() && typeof classResumeSaved === 'function') classResumeSaved();
 
     // Hors-ligne : les fiches d'un pack découpé (js/pack.js) arrivent à la demande ; on réchauffe
     // le cache en arrière-plan pour qu'elles restent lisibles sans réseau. Jamais sur données

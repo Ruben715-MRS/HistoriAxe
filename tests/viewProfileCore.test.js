@@ -13,8 +13,9 @@ test('un profil inconnu ou absent tombe sur « culture » : les joueurs existant
 
 test('« culture » : l\'accueil complet, rien de masqué', () => {
     const l = ViewProfile.layout('culture');
-    assert.deepEqual(l.row1, ['favoris', 'daily', 'discover', 'resume']);
-    assert.deepEqual(l.row2, ['revision', 'arcade', 'tools', 'atlas']);
+    // Rangée 1 : ce qu'on fait chaque jour, les Défis en tête ; rangée 2 : l'exploration.
+    assert.deepEqual(l.row1, ['daily', 'resume', 'revision', 'arcade']);
+    assert.deepEqual(l.row2, ['discover', 'tools', 'atlas', 'favoris']);
     assert.equal(l.rewardsBar && l.pathCard && l.league && l.greeting, true);
     assert.deepEqual(l.moreInProfile, []);
 });
@@ -60,8 +61,9 @@ test('atelier : « culture » et « scolaire » masquent « Jeux et exploration 
     assert.deepEqual(ViewProfile.layout('concours').atelierHidden, []);
     // Les jeux et l'Atlas sont bien sur l'accueil de ces deux profils.
     for (const p of ['culture', 'scolaire']) {
-        assert.ok(ViewProfile.layout(p).row2.indexOf('arcade') !== -1);
-        assert.ok(ViewProfile.layout(p).row2.indexOf('atlas') !== -1);
+        const l = ViewProfile.layout(p);
+        assert.ok(l.row1.concat(l.row2).indexOf('arcade') !== -1);
+        assert.ok(l.row1.concat(l.row2).indexOf('atlas') !== -1);
     }
 });
 
@@ -70,15 +72,21 @@ test('les quatre profils, dans l\'ordre de la grille des réglages (haut gauche,
     assert.equal(ViewProfile.normalize('religieux'), 'religieux');
 });
 
-test('« religieux » : Textes, Dictionnaires, Guématria et Réviser en première rangée, les outils Cartes, Généalogie, Mesures et Sainteté en seconde, aucun élément de jeu', () => {
+test('« religieux » : le bandeau « Aujourd\'hui », puis trois rangées (lire et étudier, le temps et l\'espace, la loi et la pratique), aucun élément de jeu', () => {
     const l = ViewProfile.layout('religieux');
-    assert.deepEqual(l.row1, ['commandments', 'dictionaries', 'gematria', 'religiousGames']);
-    assert.deepEqual(l.row2, ['biblical', 'genealogy', 'measures', 'korbanot']);
+    assert.equal(l.today, true);
+    assert.deepEqual(l.row1, ['commandments', 'library', 'dictionaries', 'gematria']);
+    assert.deepEqual(l.row2, ['hebrewCalendar', 'biblical', 'genealogy', 'mishkan']);
+    assert.deepEqual(l.row3, ['korbanot', 'foodlaws', 'measures', 'religiousGames']);
+    for (const p of ['culture', 'scolaire', 'concours']) {
+        assert.deepEqual(ViewProfile.layout(p).row3, [], p);
+        assert.equal(ViewProfile.layout(p).today, false, p);
+    }
     // L'Atelier n'est plus sur l'accueil : il reste dans « Profil et Trophées ».
     assert.ok(ViewProfile.layout('religieux').moreInProfile.indexOf('tools') !== -1);
     assert.equal(l.rewardsBar || l.pathCard || l.league || l.greeting, false);
     for (const jeu of ['daily', 'discover', 'arcade', 'atlas']) {
-        assert.ok(l.row1.concat(l.row2).indexOf(jeu) === -1, jeu + ' ne doit pas être sur l\'accueil religieux');
+        assert.ok(l.row1.concat(l.row2, l.row3).indexOf(jeu) === -1, jeu + ' ne doit pas être sur l\'accueil religieux');
     }
 });
 
@@ -156,14 +164,16 @@ test('tutoriel par profil : chaque bulle éclaire un élément qui existe sur l\
         for (const step of ViewProfile.tour(p).menu) {
             if (step.target === '#quick-actions-1') assert.ok(l.row1.length > 0, p + ' : ' + step.id + ' vise une rangée absente');
             if (step.target === '#quick-actions-2') assert.ok(l.row2.length > 0, p + ' : ' + step.id + ' vise une rangée absente');
+            if (step.target === '#quick-actions-3') assert.ok(l.row3.length > 0, p + ' : ' + step.id + ' vise une rangée absente');
+            if (step.target === '#home-today') assert.equal(l.today, true, p + ' : ' + step.id);
             if (step.target === '.rewards-bar') assert.equal(l.rewardsBar, true, p + ' : ' + step.id);
         }
     }
 });
 
-test('tutoriel « Religieux » : les deux rangées des outils, puis le profil ; pas de pas Défis ni Chemin', () => {
+test('tutoriel « Religieux » : le bandeau « Aujourd\'hui », les trois rangées des outils, puis le profil ; pas de pas Défis ni Chemin', () => {
     const ids = ViewProfile.tour('religieux').menu.map((s) => s.id);
-    assert.deepEqual(ids, ['welcome_religieux', 'religieux_textes', 'religieux_cartes', 'profile_religieux']);
+    assert.deepEqual(ids, ['welcome_religieux', 'religieux_today', 'religieux_textes', 'religieux_cartes', 'religieux_pratique', 'profile_religieux']);
 });
 
 test('tutoriel « Concours » : la rangée Favoris, Réviser, Atelier, Reprendre, puis le profil', () => {
@@ -171,7 +181,14 @@ test('tutoriel « Concours » : la rangée Favoris, Réviser, Atelier, Reprendre
     assert.deepEqual(ids, ['welcome_concours', 'concours_rows', 'profile_concours']);
 });
 
-test('tutoriel « Tout public » : inchangé (mêmes pas qu\'avant, sauf le pas d\'accueil qui reste « welcome »)', () => {
+test('tutoriel « Tout public » : les bulles suivent l\'ordre de l\'écran (Défis, Réviser, seconde rangée, récompenses, Chemin)', () => {
     const ids = ViewProfile.tour('culture').menu.map((s) => s.id);
-    assert.deepEqual(ids, ['welcome', 'path', 'rewards', 'daily_or_categories', 'revise', 'more', 'profile']);
+    assert.deepEqual(ids, ['welcome', 'daily_or_categories', 'revise', 'more', 'rewards', 'path', 'profile']);
+});
+
+test('« scolaire » : le même accueil que « Tout public » (boutons, récompenses, Chemin, tutoriel) ; seule la tête des catégories change', () => {
+    assert.deepEqual(ViewProfile.layout('scolaire'), ViewProfile.layout('culture'));
+    const pas = (p) => ViewProfile.tour(p).menu.map((s) => s.id).slice(1);
+    assert.deepEqual(pas('scolaire'), pas('culture'));
+    assert.deepEqual(ViewProfile.categoryOrder('scolaire', ['Culture générale', 'Personnages illustres', 'Programmes scolaires']), [2, 0, 1]);
 });

@@ -7,8 +7,8 @@
 // Le classement l'affiche comme « non vérifié ».
 
 // Une question vaut au plus 100 points + 5 × 10 de série + 20 par indice resté caché (« Qui suis-je ? », 7 indices au plus).
-// Le défi du jour n'a pas de chrono, donc pas de bonus de vitesse. Voir js/geoQuizSessionCore.js.
-const MAX_POINTS_PER_QUESTION = 100 + 5 * 10 + 7 * 20;
+// + au plus 100 points de bonus de vitesse (le défi du jour est chronométré, 20 s par question). Voir js/geoQuizSessionCore.js.
+const MAX_POINTS_PER_QUESTION = 100 + 5 * 10 + 7 * 20 + 100;
 const MAX_QUESTIONS = 10; // DAILY_PREFS.length
 const MAX_WEEKLY_QUESTIONS = 30; // le Défi hebdomadaire : 15 questions d'histoire, 15 de géographie (js/geoWeeklyMixCore.js)
 

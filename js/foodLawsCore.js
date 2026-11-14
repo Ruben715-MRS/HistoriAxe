@@ -67,5 +67,35 @@
         });
     }
 
-    return { normalize: normalize, stripNiqqud: stripNiqqud, filterAnimals: filterAnimals, filterBirds: filterBirds, checkLocust: checkLocust, filterMixtures: filterMixtures };
+    // `f` : { query } ; la liste des poissons du Consistoire, filtrée par nom, alias, exception ou mention.
+    function filterFish(f) {
+        f = f || {};
+        var q = active(f.query) ? normalize(f.query) : '';
+        return Data.CONSISTOIRE_POISSONS.filter(function (p) {
+            if (q && normalize(p.fr + ' ' + (p.lat || '') + ' ' + (p.alias || '') + ' ' + (p.excl || '') + ' ' + (p.note || '')).indexOf(q) === -1) return false;
+            return true;
+        });
+    }
+
+    // `f` : { query } ; les animaux terrestres contemporains, filtrés par nom, nom latin, groupe ou mention.
+    function filterLand(f) {
+        f = f || {};
+        var q = active(f.query) ? normalize(f.query) : '';
+        return Data.LAND_CONTEMPORARY.filter(function (a) {
+            if (q && normalize(a.fr + ' ' + (a.lat || '') + ' ' + (Data.LAND_GROUPS[a.group] || '') + ' ' + (a.note || '')).indexOf(q) === -1) return false;
+            return true;
+        });
+    }
+
+    // `f` : { query } ; les oiseaux contemporains réputés casher, filtrés par nom, nom latin, statut ou mention.
+    function filterCasherBirds(f) {
+        f = f || {};
+        var q = active(f.query) ? normalize(f.query) : '';
+        return Data.BIRDS_CASHER.filter(function (b) {
+            if (q && normalize(b.fr + ' ' + (b.lat || '') + ' ' + (Data.BIRDS_CASHER_STATUS[b.status] || '') + ' ' + (b.note || '')).indexOf(q) === -1) return false;
+            return true;
+        });
+    }
+
+    return { normalize: normalize, stripNiqqud: stripNiqqud, filterAnimals: filterAnimals, filterBirds: filterBirds, checkLocust: checkLocust, filterMixtures: filterMixtures, filterFish: filterFish, filterLand: filterLand, filterCasherBirds: filterCasherBirds };
 }));

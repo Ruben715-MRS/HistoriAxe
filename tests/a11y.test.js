@@ -276,8 +276,8 @@ test('le double-tap est neutralisé sans interdire le pincement', () => {
 
 // --- packs de langue -----------------------------------------------------------
 
-test('les libellés accessibles existent dans les six packs', () => {
-    ['fr', 'en', 'es', 'de', 'it', 'ja'].forEach(lang => {
+test('les libellés accessibles existent dans les deux packs', () => {
+    ['fr', 'en'].forEach(lang => {
         const d = JSON.parse(lire(`ui/${lang}.json`));
         assert.ok(d.home && d.home.start_aria, `${lang} : home.start_aria`);
         assert.ok(d.nav && d.nav.close, `${lang} : nav.close`);

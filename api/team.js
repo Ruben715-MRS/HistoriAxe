@@ -223,9 +223,15 @@ async function setProfile(body) {
     return (await loadTeamProfile(code));
 }
 
+// Une colonne text[] revient en tableau avec Postgres ; certains pilotes
+// (pg-mem, dans les tests) rendent la valeur par défaut '{}' telle quelle.
+function teamKeywords(team) {
+    return Array.isArray(team.keywords) ? team.keywords : [];
+}
+
 async function loadTeamProfile(code) {
     const team = await loadTeam(code);
-    return { description: team.description, country: team.country, lang: team.lang, listed: team.listed, keywords: team.keywords || [] };
+    return { description: team.description, country: team.country, lang: team.lang, listed: team.listed, keywords: teamKeywords(team) };
 }
 
 // Une fiche d'équipe pour les résultats de recherche et l'adversaire d'un défi : rien de personnel.
@@ -394,7 +400,7 @@ async function buildState(code, deviceId) {
         country: team.country,
         lang: team.lang,
         listed: team.listed,
-        keywords: team.keywords || [],
+        keywords: teamKeywords(team),
         maxMembers: T.MAX_MEMBERS,
         totalPoints: team.points_total,
         leader: { name: leader ? leader.pseudo : '', level: team.leader_level },

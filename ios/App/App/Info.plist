@@ -22,10 +22,23 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.historiaxe.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>historiaxe</string>
+			</array>
+		</dict>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>HistoriAxe uses your location to place you on the Atlas map and to calculate today's Jewish times (Zmanim) where you are. It stays on your device: it is neither stored nor shared.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>HistoriAxe uses the iPhone compass to show you the direction of the Kotel. No motion data is stored or shared.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>HistoriAxe uses your location to place you on the Atlas map and to calculate today's Jewish times (Zmanim) where you are. It stays on your device: it is neither stored nor shared.</string>
 	<key>UIApplicationSceneManifest</key>

@@ -39,6 +39,7 @@ function startMultiplayerGame() {
 function resumeMultiplayerTurn() {
     document.getElementById('screen-multi-turn').classList.add('hidden');
     document.getElementById('screen-game').classList.remove('hidden');
+    if (typeof syncOrientationLock === 'function') syncOrientationLock('screen-game');
     pickNextEvent();
     updateHUD();
 }
@@ -150,6 +151,15 @@ function startActualGame(mode) {
         // classement mondial.
         totalEvents = eventsCopy.length;
         placedEvents = [eventsCopy.pop()];
+        // Un élève qui se reconnecte en cours de séance : les cartes déjà jouées reprennent leur place dans la frise
+        // (bien ou mal posées, une carte jouée finit à sa vraie place), la suivante est celle où il s'était arrêté.
+        const alreadyPlayed = mode === 'class' && typeof classResumeRound === 'function' ? classResumeRound('frise') : 0;
+        for (let i = 0; i < alreadyPlayed && eventsCopy.length > 1; i++) {
+            const card = eventsCopy.pop();
+            let at = placedEvents.findIndex(e => card.date <= e.date);
+            if (at < 0) at = placedEvents.length;
+            placedEvents.splice(at, 0, card);
+        }
         currentPool = eventsCopy;
     } else {
         // Même mélange que partout ailleurs : l'ordre de pioche décide quelles

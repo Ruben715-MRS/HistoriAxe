@@ -8,7 +8,7 @@
 
 const TOOL_SCREENS = {
     eras: 'screen-tool-eras', roman: 'screen-tool-roman', centuries: 'screen-tool-centuries',
-    duration: 'screen-tool-duration', dates: 'screen-tool-dates', periods: 'screen-tool-periods', countries: 'screen-tool-countries', history: 'screen-tool-history', writing: 'screen-tool-writing', biblical: 'screen-tool-biblical', physical: 'screen-tool-physical', measures: 'screen-tool-measures', commandments: 'screen-tool-commandments', korbanot: 'screen-tool-korbanot', hebrewCalendar: 'screen-tool-hebrew-calendar', zmanim: 'screen-tool-zmanim', siddur: 'screen-tool-siddur', mishkan: 'screen-tool-mishkan', statuts: 'screen-tool-statuts', tsaraat: 'screen-tool-tsaraat', gematria: 'screen-tool-gematria', torahReader: 'screen-torah-reader', tanakh: 'screen-tool-tanakh', lexicon: 'screen-tool-lexicon', gemara: 'screen-tool-gemara',
+    duration: 'screen-tool-duration', dates: 'screen-tool-dates', periods: 'screen-tool-periods', countries: 'screen-tool-countries', history: 'screen-tool-history', writing: 'screen-tool-writing', biblical: 'screen-tool-biblical', physical: 'screen-tool-physical', measures: 'screen-tool-measures', commandments: 'screen-tool-commandments', korbanot: 'screen-tool-korbanot', hebrewCalendar: 'screen-tool-hebrew-calendar', zmanim: 'screen-tool-zmanim', siddur: 'screen-tool-siddur', kotel: 'screen-tool-kotel', mishkan: 'screen-tool-mishkan', statuts: 'screen-tool-statuts', tsaraat: 'screen-tool-tsaraat', gematria: 'screen-tool-gematria', torahReader: 'screen-torah-reader', tanakh: 'screen-tool-tanakh', lexicon: 'screen-tool-lexicon', gemara: 'screen-tool-gemara',
     calendar: 'screen-tool-calendar', onthisday: 'screen-tool-onthisday', genealogy: 'screen-tool-genealogy', transmission: 'screen-tool-transmission', hassidout: 'screen-tool-hassidout', library: 'screen-tool-library', foodlaws: 'screen-tool-foodlaws', leaders: 'screen-tool-leaders',
     dictionary: 'screen-tool-dictionary', citations: 'screen-tool-citations'
 };
@@ -36,7 +36,7 @@ function openTool(id, from) {
     showScreen(TOOL_SCREENS[id], 'forward');
     const init = {
         eras: toolErasInit, roman: toolRomanInit, centuries: toolCenturiesInit,
-        duration: toolDurationInit, dates: toolDatesInit, periods: toolPeriodsInit, countries: toolCountriesInit, history: toolHistoryInit, writing: toolWritingInit, biblical: toolBiblicalInit, physical: toolPhysicalInit, measures: toolMeasuresInit, commandments: toolCommandmentsInit, korbanot: toolKorbanotInit, hebrewCalendar: toolHebrewCalendarInit, zmanim: toolZmanimInit, siddur: toolSiddurInit, mishkan: toolMishkanInit, statuts: toolStatutsInit, tsaraat: toolTsaraatInit, gematria: toolGematriaInit, torahReader: toolTorahReaderInit, tanakh: toolTanakhInit, lexicon: toolLexiconInit, gemara: toolGemaraInit,
+        duration: toolDurationInit, dates: toolDatesInit, periods: toolPeriodsInit, countries: toolCountriesInit, history: toolHistoryInit, writing: toolWritingInit, biblical: toolBiblicalInit, physical: toolPhysicalInit, measures: toolMeasuresInit, commandments: toolCommandmentsInit, korbanot: toolKorbanotInit, hebrewCalendar: toolHebrewCalendarInit, zmanim: toolZmanimInit, siddur: toolSiddurInit, kotel: toolKotelInit, mishkan: toolMishkanInit, statuts: toolStatutsInit, tsaraat: toolTsaraatInit, gematria: toolGematriaInit, torahReader: toolTorahReaderInit, tanakh: toolTanakhInit, lexicon: toolLexiconInit, gemara: toolGemaraInit,
         calendar: toolCalendarInit, onthisday: toolOnThisDayInit, genealogy: toolGenealogyInit, transmission: toolTransmissionInit, hassidout: toolHassidoutInit, library: toolLibraryInit, foodlaws: toolFoodLawsInit, leaders: toolLeadersInit, dictionary: toolDictionaryInit, citations: toolCitationsInit
     }[id];
     if (init) init();
@@ -390,6 +390,12 @@ function toolDatesUpdate() {
     if (!result) { msg.textContent = t('tools.date_bad', { min: ToolsCore.DATE_YEAR_MIN, max: ToolsCore.DATE_YEAR_MAX }); return; }
     msg.textContent = t('tools.date_result');
     result.forEach(row => toolRow(rows, Object.assign({ offText: t('tools.date_off') }, row)));
+    const link = document.createElement('button');
+    link.type = 'button';
+    link.className = 'tool-history-chip';
+    link.textContent = '🗓️ ' + t('tools.date_see_hebrew') + ' ›';
+    link.onclick = () => openTool('hebrewCalendar', 'screen-tool-dates');
+    rows.appendChild(link);
 }
 
 // =====================================================================================================

@@ -18,11 +18,23 @@ function togglePlayerRecords() {
     setPlayerRecordsOpen(document.getElementById('player-profile-records').classList.contains('hidden'));
 }
 
+// La flamme de série (jours joués d'affilée) à côté du rond du niveau : cachée à 0. `prefix` : 'player-profile' ou 'public-profile'.
+function renderProfileStreak(prefix, days) {
+    const box = document.getElementById(prefix + '-streak');
+    if (!box) return;
+    const n = Math.max(0, Math.round(Number(days) || 0));
+    box.classList.toggle('hidden', n < 1);
+    document.getElementById(prefix + '-streak-n').textContent = String(n);
+    box.setAttribute('aria-label', t('public_profile.streak_aria', { n: n }));
+    box.title = t('public_profile.streak_aria', { n: n });
+}
+
 function openPlayerProfileModal() {
     if (typeof triggerHaptic === 'function') triggerHaptic('light');
     const modal = document.getElementById('modal-player-profile');
     if (!modal) return;
     setPlayerRecordsOpen(false);
+    playerProfileEditPseudo(false);
     renderPlayerProfileStatic();
     renderPlayerIdentifiers();
     modal.classList.remove('hidden');
@@ -102,6 +114,20 @@ function rankForLevel(level) {
     return RANKS[idx];
 }
 
+// Une ligne « libellé — valeur » de la fiche publique.
+function publicProfileRow(label, value) {
+    const row = document.createElement('div');
+    row.className = 'player-profile-id-row';
+    const name = document.createElement('span');
+    name.className = 'player-profile-id-label';
+    name.textContent = label;
+    const val = document.createElement('b');
+    val.className = 'player-profile-id-value';
+    val.textContent = value;
+    row.append(name, val);
+    return row;
+}
+
 function openPublicProfile(entry) {
     const modal = document.getElementById('modal-public-profile');
     if (!modal || !entry) return;
@@ -111,8 +137,17 @@ function openPublicProfile(entry) {
     document.getElementById('public-profile-name').textContent = entry.pseudo || '';
     document.getElementById('public-profile-rank').textContent = rankTitle({ level: rank.level, titleLevel: rank.level });
     document.getElementById('public-profile-level').textContent = String(entry.level || 1);
-    document.getElementById('public-profile-xp').textContent = t('public_profile.xp_week', { xp: entry.xp });
-    document.getElementById('public-profile-position').textContent = entry.rank != null ? t('public_profile.rank', { rank: entry.rank }) : '';
+    renderProfileStreak('public-profile', entry.streak);
+    // L'XP et le rang de la semaine n'existent que dans la ligue et les classements d'XP (pas dans les défis).
+    document.getElementById('public-profile-xp').textContent = entry.xp != null ? t('public_profile.xp_week', { xp: entry.xp }) : '';
+    document.getElementById('public-profile-position').textContent = entry.xp != null && entry.rank != null ? t('public_profile.rank', { rank: entry.rank }) : '';
+
+    // Identifiants : le pays (drapeau et nom) et l'identifiant d'ami, seulement si le joueur accepte les demandes.
+    const details = document.getElementById('public-profile-details');
+    details.innerHTML = '';
+    if (entry.country) details.appendChild(publicProfileRow(t('public_profile.country'), teamCountryLabel(entry.country)));
+    if (entry.friendCode) details.appendChild(publicProfileRow(t('public_profile.friend_id'), friendsFormatCode(entry.friendCode)));
+    details.classList.toggle('hidden', !details.children.length);
 
     const tagsHost = document.getElementById('public-profile-tags');
     tagsHost.innerHTML = '';
@@ -137,6 +172,56 @@ function openPublicProfile(entry) {
     btn.textContent = entry.isFriend ? t('public_profile.friends') : t('public_profile.add_friend');
     document.getElementById('public-profile-status').textContent = '';
     modal.classList.remove('hidden');
+    loadPublicProfileRecords(entry);
+}
+
+// L'équipe du joueur (si elle est visible dans la recherche) : écusson, nom, et un bouton pour voir sa fiche (description, membres, rejoindre).
+function renderPublicProfileTeam(team) {
+    const host = document.getElementById('public-profile-team');
+    host.innerHTML = '';
+    host.classList.toggle('hidden', !team);
+    if (!team) return;
+    const row = document.createElement('div');
+    row.className = 'player-profile-id-row player-profile-team-row';
+    const badge = document.createElement('span');
+    badge.className = 'player-profile-team-badge';
+    badge.setAttribute('aria-hidden', 'true');
+    badge.innerHTML = TeamBadge.render(team.badge, { uid: 'pubprofile' });
+    const info = document.createElement('span');
+    info.className = 'player-profile-team-info';
+    const name = document.createElement('b');
+    name.textContent = team.name;
+    const role = document.createElement('small');
+    role.className = 'player-profile-id-value';
+    role.textContent = t(team.leader ? 'public_profile.team_leader' : 'public_profile.team_member');
+    info.append(name, role);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'team-copy';
+    btn.textContent = t('public_profile.team_view');
+    btn.onclick = function () { openTeamView(team); };
+    row.append(badge, info, btn);
+    host.appendChild(row);
+}
+
+// Les records du joueur (meilleures places, présences dans le top, défis) : un appel à part, la fiche s'ouvre sans l'attendre.
+function loadPublicProfileRecords(entry) {
+    const host = document.getElementById('public-profile-records');
+    host.innerHTML = '';
+    renderPublicProfileTeam(null);
+    const msg = document.createElement('p');
+    msg.className = 'settings-hint';
+    host.appendChild(msg);
+    if (!entry.pid || typeof HistoriAxeAPI === 'undefined' || !HistoriAxeAPI.isConfigured()) { msg.textContent = t('public_profile.records_error'); return; }
+    msg.textContent = t('public_profile.records_loading');
+    HistoriAxeAPI.getPlayerRecords({ pid: entry.pid, deviceId: getOrCreateDeviceId() }).then(function (res) {
+        if (publicProfileEntry !== entry) return; // une autre fiche s'est ouverte entre-temps
+        if (!res.ok || !res.data) { msg.textContent = t('public_profile.records_error'); return; }
+        renderPlayerRecords(res.data.records, host);
+        renderPublicProfileTeam(res.data.team);
+        // La série vue par le serveur (au moins celle de ses défis joués) complète celle de la ligne du classement.
+        if (res.data.streak > (Number(entry.streak) || 0)) renderProfileStreak('public-profile', res.data.streak);
+    });
 }
 
 function publicProfileAddFriend() {
@@ -426,8 +511,8 @@ function renderChallengeRecords(host, challenges) {
     });
 }
 
-function renderPlayerRecords(records) {
-    const host = document.getElementById('player-profile-records');
+function renderPlayerRecords(records, hostEl) {
+    const host = hostEl || document.getElementById('player-profile-records');
     host.innerHTML = '';
     const world = records && records.world;
     const national = records && records.national;
@@ -473,6 +558,45 @@ function playerTopsRow(label, tops) {
     return row;
 }
 
+// Changer de pseudo : l'identifiant joueur et l'équipe ne changent jamais, seul le nom affiché change. Le serveur le met à jour
+// (api/register) ; le classement et les amis affichent alors le nouveau nom.
+function playerProfileEditPseudo(open) {
+    const form = document.getElementById('player-profile-pseudo-form');
+    const btn = document.getElementById('player-profile-pseudo-edit');
+    const status = document.getElementById('player-profile-pseudo-status');
+    if (!form || !btn) return;
+    status.textContent = '';
+    form.hidden = !open;
+    btn.hidden = !!open;
+    if (open) {
+        const input = document.getElementById('player-profile-pseudo-input');
+        const current = pseudoLoad();
+        input.value = current && current !== 'Anonyme' ? current : '';
+        input.focus();
+    }
+}
+
+function playerProfileSavePseudo(event) {
+    if (event) event.preventDefault();
+    const input = document.getElementById('player-profile-pseudo-input');
+    const status = document.getElementById('player-profile-pseudo-status');
+    const name = (input.value || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    if (!name) { status.textContent = t('player_profile.pseudo_empty'); return false; }
+    status.textContent = '';
+    HistoriAxeAPI.register(getOrCreateDeviceId(), name).then(function (res) {
+        if (!res.ok) throw new Error('register');
+        pseudoSave(res.data && res.data.pseudo ? res.data.pseudo : name);
+        document.getElementById('player-profile-name').textContent = pseudoLoad();
+        playerProfileEditPseudo(false);
+        status.textContent = t('player_profile.pseudo_saved');
+        if (typeof renderAccountHeaderBtn === 'function') renderAccountHeaderBtn();
+        if (typeof syncPushProgress === 'function') syncPushProgress();
+    }).catch(function () {
+        status.textContent = t('player_profile.pseudo_error');
+    });
+    return false;
+}
+
 function closePlayerProfileModal() {
     const modal = document.getElementById('modal-player-profile');
     if (modal) modal.classList.add('hidden');
@@ -487,6 +611,7 @@ function renderPlayerProfileStatic() {
     document.getElementById('player-profile-rank').textContent = rankTitle(rankInfo.currentRank);
     document.getElementById('player-profile-level').textContent = String(rankInfo.currentRank.level);
     document.getElementById('player-profile-level').setAttribute('aria-label', t('player_profile.level_label') + ' ' + rankInfo.currentRank.level);
+    renderProfileStreak('player-profile', typeof getStreakCount === 'function' ? getStreakCount() : 0);
     document.getElementById('player-profile-fill').style.width = rankInfo.progressPct + '%';
     document.getElementById('player-profile-xp').textContent = rankInfo.nextRank
         ? t('player_profile.xp_next', { xp: data.xp, next: rankInfo.xpToNext })

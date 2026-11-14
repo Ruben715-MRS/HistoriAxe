@@ -37,26 +37,28 @@ const { normalizeBatch, pageParams } = require('./_lib/history');
 const PlayerTags = require('../js/playerTags.js');
 const Ranks = require('./_lib/ranks');
 
-// Tables de scores « un par défi » : en cas de doublon, la meilleure ligne gagne.
+// Tables de scores « un par défi » : en cas de doublon (le même défi joué sur les deux joueurs fusionnés), le PREMIER essai
+// reste (le plus ancien), jamais le meilleur : sinon rejouer sur un autre appareil puis se connecter changerait le score classé.
+// `same` : ce qui identifie le même défi (la langue n'existe pas pour le quiz géographique du jour).
 const SCORE_TABLES = [
-    { table: 'daily_scores', key: 'challenge_date' },
-    { table: 'weekly_challenge_scores', key: 'challenge_week' },
+    { table: 'daily_scores', same: 'a.challenge_date = b.challenge_date and a.lang = b.lang' },
+    { table: 'weekly_challenge_scores', same: 'a.challenge_week = b.challenge_week and a.lang = b.lang' },
+    { table: 'geo_daily_scores', same: 'a.challenge_date = b.challenge_date' },
+    { table: 'weekly_mix_scores', same: 'a.challenge_week = b.challenge_week and a.lang = b.lang' },
 ];
 
 async function mergePlayerInto(client, fromId, toId) {
-    for (const { table, key } of SCORE_TABLES) {
-        // Le compte garde sa ligne si elle est au moins aussi bonne, sinon elle cède la place.
+    for (const { table, same } of SCORE_TABLES) {
+        // Le compte ($1 = toId) cède sa ligne seulement si celle de l'appareil ($2 = fromId) est strictement plus ancienne.
         await client.query(
             `delete from ${table} a using ${table} b
-             where a.player_id = $1 and b.player_id = $2
-               and a.${key} = b.${key} and a.lang = b.lang
-               and (b.score > a.score or (b.score = a.score and b.time_seconds < a.time_seconds))`,
+             where a.player_id = $1 and b.player_id = $2 and ${same}
+               and b.created_at < a.created_at`,
             [toId, fromId]
         );
         await client.query(
             `delete from ${table} b using ${table} a
-             where b.player_id = $2 and a.player_id = $1
-               and a.${key} = b.${key} and a.lang = b.lang`,
+             where b.player_id = $2 and a.player_id = $1 and ${same}`,
             [toId, fromId]
         );
         await client.query(`update ${table} set player_id = $1 where player_id = $2`, [toId, fromId]);

@@ -12,9 +12,9 @@
 // 'install' recharge tout depuis le réseau. Un pack de langue ou un texte
 // d'UI modifié qui ne s'affiche pas malgré un déploiement réussi est
 // généralement le signe que l'un de ces deux numéros n'a pas été incrémenté.
-const CACHE_VERSION = '1.4.556';
+const CACHE_VERSION = '1.4.620';
 const APP_SHELL_CACHE = `historiaxe-shell-v${CACHE_VERSION}`;
-const DATA_CACHE = 'historiaxe-data-v1.0.205';
+const DATA_CACHE = 'historiaxe-data-v1.0.224';
 
 // Portraits des personnages (assets/portraits/*.jpg, champ `image` des
 // événements). Un cache À PART, et c'est tout l'objet : 'activate' purge tout
@@ -27,6 +27,11 @@ const DATA_CACHE = 'historiaxe-data-v1.0.205';
 // resterait servi indéfiniment) ; un portrait remplacé reçoit un nouveau nom,
 // ou ce numéro monte. v1 → v2 : le portrait de Louis XIV a été recadré (corps entier au lieu du buste).
 const PORTRAIT_CACHE = 'historiaxe-portraits-v2';
+
+// Récits (assets/recits/ : le catalogue, chaque récit et ses cartes, voir js/app/recits.js). Un cache À PART, qui survit
+// aux mises à jour comme celui des portraits : un récit ouvert une fois reste lisible hors ligne. Contrairement aux
+// portraits, un récit peut être corrigé sous le même nom : on va donc au RÉSEAU d'abord, et le cache ne sert qu'hors ligne.
+const RECITS_CACHE = 'historiaxe-recits-v1';
 
 // Tailwind (css/tailwind.generated.css) et les polices Inter / Material
 // Symbols (css/fonts.css + assets/fonts/*) sont désormais compilées et
@@ -105,6 +110,12 @@ const APP_SHELL_FILES = [
     './js/pathSprites.js',
     './js/pathScenery.js',
     './js/pathLessons.js',
+    './js/pathRecapCore.js',
+    './js/pathRecapsAntiquite.js',
+    './js/pathRecapsMoyenAge.js',
+    './js/pathRecapsModernes.js',
+    './js/pathRecapsIles.js',
+    './js/pathRecaps.js',
     './js/calendarWheel.js',
     './js/eraConverter.js',
     './js/arcadeCore.js',
@@ -141,6 +152,7 @@ const APP_SHELL_FILES = [
     './js/app/settings.js',
     './js/app/dates.js',
     './js/app/custom-content.js',
+    './js/app/custom-workshop.js',
     './js/app/selection-revision.js',
     './js/app/state.js',
     './js/app/navigation.js',
@@ -149,6 +161,11 @@ const APP_SHELL_FILES = [
     './js/app/first-profile.js',
     './js/app/themes-screens.js',
     './js/app/rapports.js',
+    './js/app/methodologie.js',
+    './js/recitsCore.js',
+    './js/autoScrollCore.js',
+    './js/app/autoscroll.js',
+    './js/app/recits.js',
     './js/app/game-start.js',
     './js/modes/quiz.js',
     './js/modes/simultaneity.js',
@@ -169,6 +186,7 @@ const APP_SHELL_FILES = [
     './js/app/play-mode.js',
     './js/app/expedition.js',
     './js/app/lesson.js',
+    './js/app/levelRecap.js',
     './js/app/path.js',
     './js/app/wheel.js',
     './js/app/eras.js',
@@ -184,6 +202,7 @@ const APP_SHELL_FILES = [
     './js/periodSystems.js',
     './js/toolsCore.js',
     './js/dictionnaireCore.js',
+    './js/dictionnaireGameCore.js',
     './js/citationsCore.js',
     './js/countriesCore.js',
     './js/geoQuizCore.js',
@@ -192,8 +211,12 @@ const APP_SHELL_FILES = [
     './js/hebrewCalendarCore.js',
     './js/zmanimCore.js',
     './js/siddurCore.js',
+    './js/zmanimReminderCore.js',
+    './js/compassCore.js',
+    './js/geomagCore.js',
     './js/app/tools.js',
     './js/app/dictionnaire.js',
+    './js/app/dictionnaire-game.js',
     './js/app/citations.js',
     './js/app/countries.js',
     './js/cityGameCore.js',
@@ -237,6 +260,7 @@ const APP_SHELL_FILES = [
     './js/app/hebrew-calendar.js',
     './js/app/zmanim.js',
     './js/app/siddur.js',
+    './js/app/kotel.js',
     './js/mishkanCore.js',
     './js/app/mishkan.js',
     './js/physicalMapsCore.js',
@@ -358,7 +382,7 @@ self.addEventListener('activate', (event) => {
         caches.keys().then((keys) => {
             return Promise.all(
                 keys.map((key) => {
-                    if (key !== APP_SHELL_CACHE && key !== DATA_CACHE && key !== PORTRAIT_CACHE) {
+                    if (key !== APP_SHELL_CACHE && key !== DATA_CACHE && key !== PORTRAIT_CACHE && key !== RECITS_CACHE) {
                         console.log('[SW] Removing old cache:', key);
                         return caches.delete(key);
                     }
@@ -395,6 +419,21 @@ self.addEventListener('fetch', (event) => {
                         return networkResponse;
                     });
                 })
+            )
+        );
+        return;
+    }
+
+    // Récits : réseau d'abord (une correction arrive tout de suite), le cache dédié en secours hors ligne.
+    if (url.pathname.includes('/assets/recits/')) {
+        event.respondWith(
+            caches.open(RECITS_CACHE).then((cache) =>
+                fetch(event.request).then((networkResponse) => {
+                    if (networkResponse && networkResponse.status === 200) {
+                        cache.put(event.request, networkResponse.clone());
+                    }
+                    return networkResponse;
+                }).catch(() => cache.match(event.request).then((cached) => cached || Response.error()))
             )
         );
         return;

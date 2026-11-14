@@ -37,6 +37,20 @@ test('Chabbat Toldot à Marseille : bougies 16:58 (18 min), fin 18:01', () => {
     assert.deepEqual(Z.shabbatOf(MARSEILLE, 2026, 11, 14).friday, s.friday);
 });
 
+test('yomTovTimes : un jour (Yom Kippour) et deux jours (Roch Hachana, diaspora)', () => {
+    const yk = HC.yomTovEve(HC.fixedOfGregorian(2026, 9, 20), true);
+    const ykTimes = Z.yomTovTimes(MARSEILLE, yk.start, yk.end);
+    assert.equal(ykTimes.days, 1);
+    assert.equal(ykTimes.exit1, undefined);
+    assert.ok(ykTimes.candles1 < ykTimes.exit);
+    const rh = HC.yomTovEve(HC.fixedOfGregorian(2026, 9, 11), false);
+    const rhTimes = Z.yomTovTimes(MARSEILLE, rh.start, rh.end);
+    assert.equal(rhTimes.days, 2);
+    // le 2e allumage, depuis une flamme existante, a lieu au même instant que la sortie intermédiaire du 1er jour.
+    assert.equal(rhTimes.candles2, rhTimes.exit1);
+    assert.ok(rhTimes.candles1 < rhTimes.exit1 && rhTimes.exit1 < rhTimes.exit);
+});
+
 test('les horaires d\'un jour sont dans l\'ordre de la journée, en hiver comme en été, sous plusieurs latitudes', () => {
     const places = [
         MARSEILLE, { lat: 31.778, lon: 35.235, elevation: 754, tz: 'Asia/Jerusalem' }, { lat: 40.713, lon: -74.006, elevation: 10, tz: 'America/New_York' },
@@ -344,4 +358,140 @@ test('hilloulot : Adar et Adar II — une année embolismique commémore en Adar
     assert.equal(ids({ year: leapYear, month: 'Adar', day: 13 }), '');           // Adar I : rien
     assert.equal(ids({ year: plainYear, month: 'Adar', day: 13 }), 'ab');
     assert.equal(ids({ year: plainYear, month: 'Nisan', day: 13 }), 'c');
+});
+
+// --- Les opinions de CalJ (Rav Posen / Rav Ovadia Yossef / Otsrot Yérouchalayim) -----------------------------------------------------
+test('opinions de Rav Ovadia Yossef : les minutes « proportionnelles » sont des minutes zmaniyot (1,2 heure zmanit = 72 min)', () => {
+    const base = Z.zmanim(MARSEILLE, 2026, 11, 11);
+    const gra = base.shaaGra * 60000;                                  // une heure zmanit, en ms
+    const ov = Z.zmanim(MARSEILLE, 2026, 11, 11, { dawn: 'prop72', rabbenuTam: 'prop72', tzeit: 'zm135', misheyakir: 'alot6', maBasis: 'prop72' });
+    assert.ok(Math.abs((base.netz - ov.alot) - 1.2 * gra) < 1000, 'aube : 72 minutes zmaniyot avant le lever');
+    assert.ok(Math.abs((ov.rabbenuTam - base.shkia) - 1.2 * gra) < 1000, 'Rabénou Tam : 72 minutes zmaniyot après le coucher');
+    assert.ok(Math.abs((ov.tzeit - base.shkia) - 13.5 / 60 * gra) < 1000, 'étoiles : 13,5 minutes zmaniyot après le coucher');
+    assert.ok(Math.abs((ov.misheyakir - ov.alot) - 6 / 60 * gra) < 1000, 'téfilin : 6 minutes zmaniyot après l\'aube');
+    // en hiver, une minute zmaniyot est plus courte qu'une minute fixe : l'aube est plus tard que 72 minutes fixes avant le lever
+    const fixed = Z.zmanim(MARSEILLE, 2026, 11, 11, { dawn: 'min72' });
+    assert.ok(ov.alot > fixed.alot);
+    // en été, c'est l'inverse
+    const juin = Z.zmanim(MARSEILLE, 2026, 6, 21, { dawn: 'prop72' }), juinFixe = Z.zmanim(MARSEILLE, 2026, 6, 21, { dawn: 'min72' });
+    assert.ok(juin.alot < juinFixe.alot);
+    // Chéma de Magen Avraham : avec l'aube de Rav Ovadia, 3 heures de 1,2 fois le jour du Gra : lever + 2,4 heures zmaniyot
+    assert.ok(Math.abs(ov.shemaMa - (base.netz + 2.4 * gra)) < 1500);
+});
+
+test('la base de Magen Avraham est indépendante de l\'aube affichée', () => {
+    const a = Z.zmanim(MARSEILLE, 2026, 11, 11, { dawn: 'prop72' });          // aube affichée de Rav Ovadia, Chéma de Magen Avraham selon Rav Posen
+    const b = Z.zmanim(MARSEILLE, 2026, 11, 11);
+    assert.equal(a.shemaMa, b.shemaMa);
+    assert.notEqual(a.alot, b.alot);
+    const c = Z.zmanim(MARSEILLE, 2026, 11, 11, { maBasis: 'prop72' });
+    assert.notEqual(c.shemaMa, b.shemaMa);
+    assert.equal(c.alot, b.alot);
+});
+
+test('Minha Guedola « lahumra » : le plus tardif de 30 minutes fixes et d\'une demi-heure zmanit', () => {
+    const winter = Z.zmanim(MARSEILLE, 2026, 11, 11);                          // demi-heure zmanit = 24,7 min : 30 min
+    assert.equal(Math.round((winter.minchaGedola - winter.chatzot) / 60000), 30);
+    const summer = Z.zmanim(MARSEILLE, 2026, 6, 21);                           // demi-heure zmanit = 38 min : 38 min
+    assert.ok(Math.round((summer.minchaGedola - summer.chatzot) / 60000) > 30);
+    assert.equal(summer.minchaGedola, Z.zmanim(MARSEILLE, 2026, 6, 21, { guedola: 'halfHour' }).minchaGedola);
+    assert.equal(Math.round((Z.zmanim(MARSEILLE, 2026, 6, 21, { guedola: 'fixed30' }).minchaGedola - summer.chatzot) / 60000), 30);
+});
+
+test('altitude : « non » donne le lever et le coucher du niveau de la mer', () => {
+    const jerusalem = { lat: 31.778, lon: 35.235, elevation: 754, tz: 'Asia/Jerusalem' };
+    const yes = Z.zmanim(jerusalem, 2026, 3, 20), no = Z.zmanim(jerusalem, 2026, 3, 20, { elevation: 'no' });
+    const sea = Z.zmanim(Object.assign({}, jerusalem, { elevation: 0 }), 2026, 3, 20);
+    assert.ok(yes.netz < no.netz && yes.shkia > no.shkia);
+    assert.equal(no.netz, sea.netz);
+    assert.equal(no.shkia, sea.shkia);
+});
+
+test('minuit de la nuit : 12 heures après midi (Michna Beroura), ou 6 heures après les étoiles (Breslev)', () => {
+    const a = Z.zmanim(MARSEILLE, 2026, 6, 21), b = Z.zmanim(MARSEILLE, 2026, 6, 21, { chatzotLayla: 'stars6' });
+    assert.equal(a.chatzotLayla, a.chatzot + 12 * 3600000);
+    assert.equal(b.chatzotLayla, b.tzeit + 6 * 3600000);
+    assert.equal(hhmm(Z.rounded(a, 'chatzotLayla'), MARSEILLE.tz), '01:40');         // CalJ, 21 juin 2026
+});
+
+test('CalJ, Marseille, dimanche 21 juin 2026 : les horaires de référence à une minute près (Rabénou Tam en minutes proportionnelles)', () => {
+    const ref = { alot: '03:59', misheyakir: '04:44', netz: '05:58', shemaMa: '08:49', shemaGra: '09:49', tefilaMa: '10:26', tefilaGra: '11:06', chatzot: '13:40', minchaGedola: '14:19', minchaKetana: '18:10', plag: '19:46', shkia: '21:22', tzeit: '22:06', rabbenuTam: '22:54', chatzotLayla: '01:40' };
+    const z = Z.zmanim(MARSEILLE, 2026, 6, 21, { rabbenuTam: 'prop72' });
+    Object.keys(ref).forEach((key) => near(hhmm(Z.rounded(z, key), MARSEILLE.tz), ref[key], 1, key + ' le 21 juin'));
+    assert.equal(Z.formatDuration(z.shaaGra), '1:16');
+    assert.equal(Z.formatDuration(z.shaaMa), '1:36');
+    // 16,1° et 72 minutes fixes sont loin de CalJ : « prop. » veut bien dire minutes zmaniyot (1,2 heure zmanit)
+    near(hhmm(Z.rounded(Z.zmanim(MARSEILLE, 2026, 6, 21, { rabbenuTam: 'deg161' }), 'rabbenuTam'), MARSEILLE.tz), '23:22', 1, '16,1°');
+    assert.ok(Math.abs(minutes(hhmm(Z.rounded(Z.zmanim(MARSEILLE, 2026, 6, 21, { rabbenuTam: 'min72' }), 'rabbenuTam'), MARSEILLE.tz)) - minutes('22:54')) > 15);
+});
+
+test('les réglages par défaut restent ceux de CalJ à Marseille (aucune régression sur les valeurs de référence)', () => {
+    const z = Z.zmanim(MARSEILLE, 2026, 11, 11);
+    assert.equal(hhmm(Z.rounded(z, 'alot'), MARSEILLE.tz), '05:59');
+    assert.equal(hhmm(Z.rounded(z, 'minchaGedola'), MARSEILLE.tz), '12:53');
+    assert.equal(hhmm(Z.rounded(z, 'rabbenuTam'), MARSEILLE.tz), '18:46');
+    assert.equal(Z.DEFAULTS.guedola, 'lahumra');
+    assert.equal(Z.DEFAULTS.elevation, 'yes');
+});
+
+// --- Le 'hamets, la veille de Pessa'h (relevés de CalJ : Marseille 2026 et 2027, New York 2027) ---------------------------------------------------
+const NEW_YORK = { lat: 40.7128, lon: -74.006, elevation: 0, tz: 'America/New_York' };
+const HAMETS_REFS = [
+    { place: MARSEILLE, d: [2026, 4, 1], posen: ['10:48', '12:02'], ovadia: ['11:16', '12:34'], habad: ['11:34', '12:38'] },
+    { place: MARSEILLE, d: [2027, 4, 21], posen: ['10:30', '11:49'], ovadia: ['11:00', '12:24'], habad: ['11:20', '12:28'] },
+    { place: NEW_YORK, d: [2027, 4, 21], posen: ['09:52', '11:10'], ovadia: ['10:17', '11:39'], habad: ['10:39', '11:47'] }
+];
+
+test('\'hamets : manger puis brûler, selon Rav Posen, Rav Ovadia Yossef et \'Habad — les 18 horaires relevés dans CalJ, à une minute près', () => {
+    HAMETS_REFS.forEach((r) => {
+        const h = Z.hametsTimes(r.place, ...r.d);
+        ['posen', 'ovadia', 'habad'].forEach((k) => {
+            near(hhmm(h[k].eat, r.place.tz), r[k][0], 1, `${r.place.tz} ${r.d.join('-')} ${k} manger`);
+            near(hhmm(h[k].burn, r.place.tz), r[k][1], 1, `${r.place.tz} ${r.d.join('-')} ${k} brûler`);
+        });
+    });
+});
+
+test('\'hamets : l\'ordre des heures, et \'Habad = 4e et 5e heures zmaniyot du Gra', () => {
+    HAMETS_REFS.forEach((r) => {
+        const h = Z.hametsTimes(r.place, ...r.d), z = Z.zmanim(r.place, ...r.d);
+        ['posen', 'ovadia', 'habad'].forEach((k) => { assert.ok(h[k].eat < h[k].burn, k); assert.ok(h[k].eat > z.netz, k); assert.ok(h[k].burn < z.chatzot, k); });
+        // 'Habad : la 4e heure du Gra est « Heure max Tefila Gra »
+        assert.ok(Math.abs(h.habad.eat - Z.rounded(z, 'tefilaGra')) <= 60000);
+        // ce sont des limites : arrondies vers le bas
+        assert.equal(h.habad.eat % 60000, 0);
+    });
+});
+
+test('\'hamets : sans lever (nuit polaire), rien d\'inventé', () => {
+    const h = Z.hametsTimes({ lat: 69.65, lon: 18.96, elevation: 0, tz: 'Europe/Oslo' }, 2026, 12, 21);
+    assert.deepEqual([h.habad.eat, h.habad.burn, h.posen.eat, h.ovadia.burn], [null, null, null, null]);
+});
+
+// --- Position automatique : ville la plus proche, distance de déplacement (calcul sur l'appareil) ---
+test('nearestCity : la ville la plus proche, avec sa distance', () => {
+    const cities = [
+        { n: 'Paris', country: 'France', lat: 48.8566, lon: 2.3522 },
+        { n: 'Lyon', country: 'France', lat: 45.764, lon: 4.8357 },
+        { n: 'Marseille', country: 'France', lat: 43.2965, lon: 5.3698 }
+    ];
+    const near = Z.nearestCity(45.75, 4.85, cities);
+    assert.equal(near.name, 'Lyon');
+    assert.equal(near.country, 'France');
+    assert.ok(near.km < 2);
+});
+
+test('nearestCity : liste vide ou entrées invalides', () => {
+    assert.equal(Z.nearestCity(45, 4, []), null);
+    assert.equal(Z.nearestCity(45, 4, null), null);
+    const near = Z.nearestCity(45, 4, [{ n: 'X', lat: 'pas un nombre', lon: 4 }, { n: 'Lyon', country: 'France', lat: 45.764, lon: 4.8357 }]);
+    assert.equal(near.name, 'Lyon');
+});
+
+test('farFrom : seuil de déplacement', () => {
+    const lyon = { lat: 45.764, lon: 4.8357 };
+    const tout = { lat: 45.7645, lon: 4.8360 };     // quelques dizaines de mètres : même lieu
+    const voisine = { lat: 45.9, lon: 4.9 };   // une quinzaine de km
+    assert.equal(Z.farFrom(lyon, tout, 5), false);
+    assert.equal(Z.farFrom(lyon, voisine, 5), true);
 });

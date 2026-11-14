@@ -707,9 +707,9 @@ six axes sont ceux de l'Égypte et d'Israël ; la Turquie n'a pas d'axe « Écon
 
 ### Un pays à part : le Japon
 
-`pan_jp`, « Grandes figures du Japon » (code `jp`, pays) : **88 personnages**, de Kūkai (774) à Sakamoto
+`pan_jp`, « Grandes figures du Japon » (code `jp`, pays) : **89 personnages**, de Kūkai (774) à Sakamoto
 Ryūichi (1952). Par axe : 14 Chefs d'État et dirigeants, 11 Guerres et résistances, 25 Littérature et pensée,
-8 Beaux-arts, 13 Musique, spectacle et sport, 11 Sciences, techniques et innovation, 6 Économie et entreprise ;
+8 Beaux-arts, 13 Musique, spectacle et sport, 11 Sciences, techniques et innovation, 7 Économie et entreprise ;
 37 ⭐ et 3 biographies liées (Miyamoto Musashi, Murasaki Shikibu, Akio Morita). Les sept axes sont ceux de la France.
 
 - **Le nom de famille d'abord.** Oda Nobunaga, Natsume Sōseki, Kurosawa Akira : on range « par nom de famille »

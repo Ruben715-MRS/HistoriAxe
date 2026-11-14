@@ -9,7 +9,7 @@
 // appareils (comme les ligues évoquées à terme) est un chantier ultérieur.
 
 const { ensureSchema, query } = require('./_lib/db');
-const { upsertPlayer, isValidDeviceId } = require('./_lib/players');
+const { upsertPlayer, isValidDeviceId, setPlayerStreakById } = require('./_lib/players');
 const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
 
 const MAX_PAYLOAD_BYTES = 512 * 1024; // 512 Ko : largement suffisant pour SRS/badges/favoris/contenu perso
@@ -66,6 +66,12 @@ module.exports = async (req, res) => {
                  returning updated_at`,
                 [player.id, serialized]
             );
+
+            // La série de jours (clé de js/storage.js: STREAK_KEY) s'affiche sur la fiche du joueur : on en garde une copie lisible.
+            const streak = data['historiaxe_streak_v1'];
+            if (streak && typeof streak === 'object') {
+                await setPlayerStreakById(player.id, { streak: streak.currentStreak | 0, date: streak.lastPlayedDate });
+            }
 
             return res.status(200).json({ updatedAt: rows[0].updated_at });
         }
