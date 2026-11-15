@@ -11,7 +11,7 @@
 const ZM_KEYS = { place: 'zmanimPlace', favs: 'zmanimFavs', opts: 'zmanimOpts', auto: 'zmanimAuto' };
 const ZM_GEOCODER = 'https://geocoding-api.open-meteo.com/v1/search';
 const ZM_DAY_MS = 86400000;
-const ZM_CITIES = 'assets/geo/cities.json';   // les grandes villes, pour nommer la position (calcul sur l'appareil, rien n'est envoyé)
+const ZM_CITIES = 'assets/geo/places.json';   // les villes d'au moins 100 000 habitants, pour nommer la position (calcul sur l'appareil, rien n'est envoyé)
 const ZM_MOVE_KM = 5;        // mode automatique : les horaires ne se recalculent qu'après un déplacement d'au moins 5 km
 const ZM_NEAR_KM = 25;       // au-delà, le nom devient « Près de … »
 
@@ -30,7 +30,7 @@ let zmRem = null;            // les réglages des rappels (voir js/zmanimReminde
 let zmHil = null;            // les hilloulot (data/hilloulot/hilloulot.json), une fois chargés
 let zmHilLoading = false;
 let zmAuto = true;           // position automatique : les horaires suivent l'appareil (recalcul à l'ouverture de l'écran)
-let zmCities = null;         // les villes (assets/geo/cities.json), une fois chargées
+let zmCities = null;         // les villes (assets/geo/places.json), une fois chargées
 let zmCitiesLoading = null;
 let zmLocSeq = 0;            // numéro de la dernière demande de position : une réponse plus ancienne est ignorée
 
@@ -289,6 +289,9 @@ function zmLocateNow(silent) {
 function zmApplyPosition(pos) {
     zmLoadCities().then(cities => {
         if (zmPlace && !ZmanimCore.farFrom(zmPlace, pos, ZM_MOVE_KM)) {
+            // Même lieu : on ne le déplace pas, mais un lieu resté sans nom (« Ma position ») reçoit enfin celui de sa ville.
+            const near = ZmanimCore.nearestCity(pos.lat, pos.lon, cities);
+            if (near && zmPlace.name === t('tools.zm_my_position')) zmSetPlace(Object.assign({}, zmPlace, { name: zmAutoName(near) }));
             zmFound = null;
             zmDate = zmToday();
             zmRender(true);
@@ -307,16 +310,29 @@ function zmAutoName(near) {
     return near.km <= ZM_NEAR_KM ? where : t('tools.zm_near', { name: where });
 }
 
-// Les villes se chargent une seule fois. Sans liste, le lieu s'appelle « Ma position » : les horaires restent corrects.
+// Les villes se chargent une seule fois (un échec n'est pas retenu : on réessaie à la position suivante). Sans liste, le lieu s'appelle
+// « Ma position » : les horaires restent corrects. Chaque entrée de places.json est [nom, code pays, lat, lon].
 function zmLoadCities() {
     if (zmCities) return Promise.resolve(zmCities);
     if (!zmCitiesLoading) {
         zmCitiesLoading = fetch(ZM_CITIES)
             .then(res => { if (!res.ok) throw new Error('http ' + res.status); return res.json(); })
-            .then(json => { zmCities = Array.isArray(json.cities) ? json.cities : []; return zmCities; })
+            .then(json => {
+                const names = zmRegionNames();
+                zmCities = (Array.isArray(json.places) ? json.places : []).map(p => ({ n: p[0], country: zmCountryName(names, p[1]), lat: p[2], lon: p[3] }));
+                return zmCities;
+            })
             .catch(() => { zmCitiesLoading = null; return []; });
     }
     return zmCitiesLoading;
+}
+
+function zmRegionNames() {
+    try { return new Intl.DisplayNames([zmLocale()], { type: 'region' }); } catch (e) { return null; }
+}
+
+function zmCountryName(names, cc) {
+    try { return (names && names.of(cc)) || cc || ''; } catch (e) { return cc || ''; }
 }
 
 function zmSearch(query) {
