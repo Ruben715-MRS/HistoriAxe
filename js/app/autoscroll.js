@@ -343,18 +343,8 @@ function autoScrollCreate(host) {
     };
 }
 
-// Les deux écrans. Créés au premier appel, quand leur écran existe.
+// L'écran des récits. Créé au premier appel, quand l'écran existe.
 const autoScrollHosts = {
-    tanakh: {
-        key: 'tanakh',
-        screenId: 'screen-tool-tanakh',
-        launcher: 'tool-tanakh-auto',
-        label: () => (document.getElementById('tool-tanakh-nav-label').textContent || '').replace(/^↑\s*/, ''),
-        hasNext: () => !tanakhState.haftara && !document.getElementById('tool-tanakh-next').disabled,
-        next: () => tanakhGoChapter(1),
-        // Le nouveau chapitre commence au premier verset : sans cela, l'écran garderait la place du bas du chapitre d'avant.
-        toStart: () => { document.getElementById('tool-tanakh-text').scrollIntoView({ behavior: 'auto', block: 'start' }); }
-    },
     recit: {
         key: 'recit',
         screenId: 'screen-recit',

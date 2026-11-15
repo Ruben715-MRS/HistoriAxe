@@ -174,15 +174,17 @@ function endGame(isWin) {
 
     if (isWin && !revisionMode && !dailyChallengeMode && !weeklyChallengeMode && (currentMode === 'classic' || currentMode === 'chrono')) {
         const theme = getCurrentTheme();
-        progressRecordWin(theme.id, currentMode);
+        if (theme) progressRecordWin(theme.id, currentMode);
     }
 
     // Le Défi de simultanéité se lance depuis l'écran des catégories : ses
     // ancres viennent de thèmes divers et il n'y a aucun theme.id auquel
     // rattacher le score, exactement comme pour les deux autres défis.
     if (!revisionMode && !dailyChallengeMode && !weeklyChallengeMode && !isSimultaneityChallenge() && currentMode !== 'discovery' && currentMode !== 'training' && currentMode !== 'carte') {
+        // Sans thème courant (partie lancée hors de l'arbre des thèmes), il n'y a rien à quoi rattacher le score :
+        // la fin de partie doit s'afficher quand même, plutôt que de s'arrêter sur une erreur.
         const theme = getCurrentTheme();
-        saveScoreToLeaderboard(theme.id, currentMode, score);
+        if (theme) saveScoreToLeaderboard(theme.id, currentMode, score);
     }
     // Le Mode Carte pioche dans plusieurs thèmes à la fois (toute une
     // région) : il n'y a pas de theme.id unique à qui rattacher le score,

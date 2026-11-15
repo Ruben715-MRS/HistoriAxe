@@ -35,6 +35,7 @@ test('« Classe de Seconde » : pas de carte « Méthodologie » (elle a déjà 
     await ouvrirProgrammesDuLycee(page);
     await page.locator('h4', { hasText: 'Classe de Seconde' }).first().click();
     await expect(page.locator('#screen-themes')).toBeVisible();
-    await expect(page.locator('.methodo-mode-card')).toHaveCount(0);
-    await expect(page.locator('.year-mode-card')).toBeVisible();
+    // L'écran des sous-catégories, masqué, garde sa propre carte : on regarde l'écran de la classe.
+    await expect(page.locator('#screen-themes .methodo-mode-card')).toHaveCount(0);
+    await expect(page.locator('#screen-themes .year-mode-card')).toBeVisible();
 });

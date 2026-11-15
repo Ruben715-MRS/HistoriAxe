@@ -32,6 +32,8 @@ function toolEl(id) { return document.getElementById(id); }
 
 // Ouvre un outil. `from` : l'écran à retrouver au retour (le hub, ou le Chemin).
 function openTool(id, from) {
+    // Un outil inconnu (lien ou notification d'une ancienne version) : on ne quitte pas l'écran en cours.
+    if (!TOOL_SCREENS[id] || !document.getElementById(TOOL_SCREENS[id])) return;
     toolReturns[id] = from || 'screen-tools';
     showScreen(TOOL_SCREENS[id], 'forward');
     const init = {

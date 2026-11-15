@@ -11,6 +11,13 @@ if (typeof window.bdd === 'undefined') {
 }
 var bdd = window.bdd;
 
+// Combien d'événements la partie en cours retient. Renseigné au lancement
+// (voir getSessionPool / launchSimultaneitySession) et conservé dans
+// l'historique des scores, où deux parties de longueurs différentes ne se
+// comparent pas. Déclaré ici, au niveau du fichier et avant tout code exécuté au chargement : si une étape plus bas échouait, un `let`
+// resté non initialisé ferait planter chaque mode de thème.
+let currentRoundSize = 0;
+
 const customCategory = {
     // Nom de repli avant chargement du pack de langue — retraduit dynamiquement
     // dans ensureCustomCategoryInBdd() via custom.category_title (voir ui/<lang>.json).
@@ -58,13 +65,6 @@ function ensureCustomCategoryInBdd() {
     }
     if (!bdd.some(c => c && c.isCustomCategory)) {
         bdd.push(customCategory);
-
-// Combien d'événements la partie en cours retient. Renseigné au lancement
-// (voir getSessionPool / launchSimultaneitySession) et conservé dans
-// l'historique des scores, où deux parties de longueurs différentes ne se
-// comparent pas. Déclaré ici, avant tout code exécuté au chargement : si une étape plus bas échouait, un `let`
-// resté non initialisé ferait planter chaque mode de thème.
-let currentRoundSize = 0;
     }
     window.bdd = bdd;
     loadCustomThemesIntoBdd();
@@ -78,14 +78,6 @@ let currentRoundSize = 0;
 
 
 bdd.push(customCategory);
-
-function loadCustomThemesIntoBdd() {
-    customCategory.themes = customThemesLoad();
-}
-
-function saveCustomThemesToStorage() {
-    customThemesSave(customCategory.themes);
-}
 
 function loadCustomThemesIntoBdd() {
     const list = customThemesLoad();

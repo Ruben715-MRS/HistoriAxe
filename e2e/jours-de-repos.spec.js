@@ -41,5 +41,6 @@ test('réglages : jours fixes (deux au plus), préréglage calendrier, congé bo
     await page.fill('#settings-rest-to', await iso(-1));
     await groupe.getByRole('button', { name: 'Ajouter' }).click();
     await expect(page.locator('#settings-rest-status')).toContainText('à l\'avance');
-    await groupe.screenshot({ path: process.env.REST_SHOT || '/dev/null' });
+    // Capture facultative, pour relire l'écran à l'œil : seulement si un chemin d'image est donné.
+    if (process.env.REST_SHOT) await groupe.screenshot({ path: process.env.REST_SHOT });
 });

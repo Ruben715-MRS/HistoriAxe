@@ -9,9 +9,10 @@ const projectDir = path.resolve(__dirname, '..');
 const wwwDir = path.join(projectDir, 'www');
 
 console.log('Building web bundle into www/...');
-if (!fs.existsSync(wwwDir)) {
-    fs.mkdirSync(wwwDir, { recursive: true });
-}
+// www/ est reconstruit de zéro : sans cela, un fichier supprimé du dépôt (un script, un écran, un jeu de données retiré)
+// restait dans www/ d'un build à l'autre, puis partait dans le binaire iOS avec `npx cap sync`.
+fs.rmSync(wwwDir, { recursive: true, force: true });
+fs.mkdirSync(wwwDir, { recursive: true });
 
 // Fichiers de données que l'app n'a pas à embarquer : les packs découpés
 // (data/pack/, voir scripts/build_pack.js) remplacent le fichier unique des
@@ -21,6 +22,13 @@ const bundleSkip = new Set(
         ? fs.readdirSync(path.join(projectDir, 'data', 'pack')).map((lang) => path.join(projectDir, 'data', lang + '.json'))
         : []
 );
+// Les textes de l'ancien groupe « Bible et tradition » (parti dans TorahAxe) : plus aucun écran ne les lit, et ils
+// pèsent 67 Mo. Ils restent dans le dépôt comme source de travail, mais ne partent plus dans l'app.
+['tanakh', 'torah', 'siddur', 'hilloulot'].forEach((dir) => bundleSkip.add(path.join(projectDir, 'data', dir)));
+// Les maquettes de design rangées à côté des textes d'interface (ui/<maquette>/) : l'app ne lit que ui/<langue>.json.
+fs.readdirSync(path.join(projectDir, 'ui'), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .forEach((entry) => bundleSkip.add(path.join(projectDir, 'ui', entry.name)));
 
 function copyRecursiveSync(src, dest) {
     if (bundleSkip.has(src)) return;

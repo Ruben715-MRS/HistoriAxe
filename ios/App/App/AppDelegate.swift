@@ -53,8 +53,24 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 // Le SDK d'Xcode récent exige le cycle de vie « UIScene ». Sans cette classe, l'app
 // s'arrête au lancement (« UIScene life cycle is required »). La fenêtre est créée
 // à partir de Main.storyboard, déclaré dans Info.plist (UISceneStoryboardFile).
+//
+// Avec ce cycle de vie, iOS ne passe plus par `application(_:open:options:)` de l'AppDelegate : l'ouverture d'un lien
+// (retour de la connexion Google, historiaxe://auth) et les liens universels arrivent ICI. Ils sont transmis à
+// Capacitor (SceneDelegateProxy), comme dans son modèle de projet ; sans cela, `appUrlOpen` ne se déclenche jamais.
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
+
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        SceneDelegateProxy.shared.scene(scene, willConnectTo: session, options: connectionOptions)
+    }
+
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        SceneDelegateProxy.shared.scene(scene, openURLContexts: URLContexts)
+    }
+
+    func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+        SceneDelegateProxy.shared.scene(scene, continue: userActivity)
+    }
 
 }

@@ -18234,12 +18234,17 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .workshop-event-title { font-size: 14.5px; font-weight: 600; line-height: 1.25; }
 .workshop-event-body small { color: var(--muted-text); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .axis-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+/* La couleur de l'axe est portée par le contour (et le fond teinté de la pastille choisie), jamais par le texte :
+   la plupart des teintes de la palette n'atteignent pas 4,5:1 sur le fond, ni en clair ni en sombre. */
 .axis-chip {
     --chip-color: var(--muted-text);
-    font: inherit; font-size: 12.5px; font-weight: 700; color: var(--chip-color); background: none;
+    font: inherit; font-size: 12.5px; font-weight: 700; color: var(--text-dark); background: none;
     border: 1.5px solid var(--chip-color); border-radius: 999px; padding: 5px 11px; cursor: pointer; white-space: nowrap;
 }
-.axis-chip.active { background: var(--chip-color); color: #fff; }
+.axis-chip.active { background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--chip-color); }
+@supports (background: color-mix(in srgb, red 10%, white)) {
+    .axis-chip.active { background: color-mix(in srgb, var(--chip-color) 24%, var(--card-bg)); }
+}
 .axis-chip.static { cursor: inherit; font-size: 11px; padding: 3px 8px; flex-shrink: 0; max-width: 40%; overflow: hidden; text-overflow: ellipsis; }
 .workshop-axis {
     display: flex; align-items: center; gap: 12px; background: var(--card-bg); border: 1px solid var(--border-soft);
