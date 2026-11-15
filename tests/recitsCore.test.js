@@ -72,6 +72,16 @@ test('featured : reprendre, sinon le dernier paru non lu, sinon relire', () => {
     assert.equal(RecitsCore.featured(memeJour, {}).recit.id, 'z');
 });
 
+test('categoriesPresent et periodesPresent : seulement ce qui existe, dans l\'ordre canonique', () => {
+    const cat = [
+        { categorie: 'Sciences, techniques et économie', periode: 'Époque contemporaine' },
+        { categorie: 'Guerres et conflits', periode: 'Antiquité' },
+    ];
+    assert.deepEqual(RecitsCore.categoriesPresent(cat), ['Guerres et conflits', 'Sciences, techniques et économie']);
+    assert.deepEqual(RecitsCore.periodesPresent(cat), ['Antiquité', 'Époque contemporaine']);
+    assert.deepEqual(RecitsCore.categoriesPresent([]), []);
+});
+
 // --- Les récits publiés -----------------------------------------------------------------------------------------
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'assets/recits/index.json'), 'utf8')).recits;
 
@@ -102,11 +112,13 @@ test('le catalogue : des entrées complètes, des identifiants uniques', () => {
     assert.ok(catalog.length >= 1);
     assert.equal(new Set(catalog.map((r) => r.id)).size, catalog.length);
     for (const e of catalog) {
-        for (const k of ['id', 'fichier', 'titre', 'sousTitre', 'resume', 'periode', 'niveau', 'image', 'publie']) {
+        for (const k of ['id', 'fichier', 'titre', 'sousTitre', 'resume', 'periode', 'categorie', 'niveau', 'image', 'publie']) {
             assert.ok(typeof e[k] === 'string' && e[k], `${e.id} : champ ${k}`);
         }
         assert.match(e.publie, /^\d{4}-\d{2}-\d{2}$/);
         assert.ok(RecitsCore.NIVEAUX.includes(e.niveau));
+        assert.ok(RecitsCore.PERIODES.includes(e.periode), `${e.id} : période inconnue ${e.periode}`);
+        assert.ok(RecitsCore.CATEGORIES.includes(e.categorie), `${e.id} : catégorie inconnue ${e.categorie}`);
         assert.ok(fs.existsSync(path.join(root, e.fichier)), `${e.fichier} introuvable`);
         assert.ok(fs.existsSync(path.join(root, e.image)), `${e.image} introuvable`);
     }

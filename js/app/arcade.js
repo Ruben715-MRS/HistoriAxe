@@ -16,9 +16,6 @@ const ARCADE_MAX_BOARD = 360;
 let arcadePoolCache = null; // { bdd, size, pool }
 // Les mini-jeux sur des axes choisis (depuis l'écran des axes d'un thème) : { key, label, axes, pool }, ou null pour la salle entière.
 let arcadeScope = null;
-// Le mode « Jeux religieux » (bouton « Réviser » du profil Religieux) : seule la section religieuse reste, avec la roue des fêtes en tête.
-let arcadeFocus = false;
-let arcadeFocusRecord = null;
 const ARCADE_SCOPE_KEY = 'historiaxe_arcade_scope_v1';   // les records de chaque sélection d'axes : { [scopeKey]: best }
 // Les jeux qui tirent leur vivier (les autres ne dépendent pas des événements choisis, et restent à la salle entière).
 const ARCADE_POOL_GAMES = ['snake', 'tetris', 'pacman', 'invaders', 'breakout', 'flappy', 'race', 'memory', 'hangman'];
@@ -183,41 +180,7 @@ function arcadeBindSwipe(el, onDir) {
 // `from` : l'écran à retrouver au retour (l'accueil par défaut, l'Atelier depuis ses jeux).
 let arcadeReturnScreen = 'screen-categories';
 
-// Le bouton « Réviser » du profil Religieux : la Salle de jeux, réduite à « Jeux religieux » et à la roue des fêtes en tête.
-function openReligiousGames(from) {
-    arcadeScope = null;
-    arcadeFocus = true;
-    arcadeReturnScreen = from || 'screen-categories';
-    // Le dépliant « Voir les autres jeux » repart refermé à chaque arrivée.
-    const fold = document.getElementById('games-fold');
-    fold.classList.remove('is-open');
-    fold.querySelector('.games-fold-title').setAttribute('aria-expanded', 'false');
-    showScreen('screen-arcade', 'forward');
-    arcadeFocusEnter();
-    renderGamesHub();
-}
-
-// La roue des fêtes (carte de la section « Mini-jeux ») passe en tête de « Jeux religieux » ; sa place d'origine est gardée pour la restaurer.
-function arcadeFocusEnter() {
-    if (arcadeFocusRecord) return;
-    const wheel = document.querySelector('#screen-arcade .arcade-card[onclick="openWheel(\'screen-arcade\')"]');
-    const menu = document.querySelector('#screen-arcade .games-section[aria-labelledby="games-h-religious"] .arcade-menu');
-    if (!wheel || !menu) return;
-    arcadeFocusRecord = { node: wheel, parent: wheel.parentNode, next: wheel.nextSibling };
-    menu.insertBefore(wheel, menu.firstChild);
-}
-
-// Quitter le mode : la roue retrouve sa place, et la Salle de jeux entière reprend.
-function arcadeFocusLeave() {
-    arcadeFocus = false;
-    if (!arcadeFocusRecord) return;
-    const r = arcadeFocusRecord;
-    arcadeFocusRecord = null;
-    r.parent.insertBefore(r.node, r.next && r.next.parentNode === r.parent ? r.next : null);
-}
-
 function openArcade(from) {
-    arcadeFocusLeave();
     arcadeScope = null;
     arcadeReturnScreen = from || 'screen-categories';
     showScreen('screen-arcade', 'forward');
@@ -270,15 +233,6 @@ function renderGamesScope() {
     document.querySelectorAll('#screen-arcade .games-section').forEach(section => {
         section.classList.toggle('hidden', !section.querySelector('.arcade-card:not(.hidden)'));
     });
-    // Mode « Jeux religieux » : seule cette section reste visible. Les autres sections vivent dans le dépliant
-    // « Voir les autres jeux » (#games-fold), qui garde son propre filtre ci-dessus.
-    document.getElementById('games-fold').classList.toggle('is-focus', arcadeFocus);
-    if (arcadeFocus) {
-        document.querySelectorAll('#screen-arcade .games-section').forEach(section => {
-            if (section.closest('#games-fold')) return;
-            section.classList.toggle('hidden', section.getAttribute('aria-labelledby') !== 'games-h-religious');
-        });
-    }
 }
 
 // Le dépliant « Voir les autres jeux » : un clic ouvre ou referme la liste des autres sections.
@@ -289,7 +243,7 @@ function toggleGamesFold(btn) {
 
 function renderGamesHub() {
     const best = arcadeBest();
-    ['snake', 'tetris', 'pacman', 'invaders', 'memory', 'who', 'cause', 'scene', 'breakout', 'flappy', 'race', 'hangman', 'roman', 'lexicon', 'gemara', 'transmission'].forEach(game => {
+    ['snake', 'tetris', 'pacman', 'invaders', 'memory', 'who', 'cause', 'scene', 'breakout', 'flappy', 'race', 'hangman', 'roman'].forEach(game => {
         document.getElementById('arcade-best-' + game).textContent = best[game] > 0
             ? t('arcade.best', { score: best[game] }) : t('arcade.no_best');
     });

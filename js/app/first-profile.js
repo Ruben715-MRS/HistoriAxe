@@ -1,13 +1,12 @@
-// Premier lancement : le choix du profil d'accueil (« Tout public », « Scolaire », « Concours », « Religieux ») est
+// Premier lancement : le choix du profil d'accueil (« Tout public », « Scolaire », « Concours ») est
 // proposé avant le tutoriel. La décision est dans ViewProfile.needsChoice (js/viewProfileCore.js) : seul un appareil
 // sans tutoriel enregistré et sans profil choisi voit l'écran. Le choix se change ensuite dans les réglages.
 
-// Les quatre profils, dans l'ordre des réglages. Textes de repli français, comme le tutoriel (js/onboarding.js).
+// Les trois profils, dans l'ordre des réglages. Textes de repli français, comme le tutoriel (js/onboarding.js).
 const FIRST_PROFILE_CHOICES = [
     { value: 'culture', label: 'Tout public', desc: "L'expérience complète pour explorer l'Histoire en toute liberté ! Idéal pour les curieux et les passionnés." },
     { value: 'scolaire', label: 'Scolaire', desc: "Pensé pour les collégiens et lycéens : révise efficacement tes cours et maîtrise tes programmes !" },
-    { value: 'concours', label: 'Concours', desc: "Taillé pour les candidats au CAPES et à l'agrégation : un espace épuré, sans distraction pour aller à l'essentiel." },
-    { value: 'religieux', label: 'Religieux', desc: "Conçu pour l'étude biblique au quotidien : intègre et approfondis les textes fondamentaux ainsi que la tradition juive." }
+    { value: 'concours', label: 'Concours', desc: "Taillé pour les candidats au CAPES et à l'agrégation : un espace épuré, sans distraction pour aller à l'essentiel." }
 ];
 
 // Le texte de la langue si la clé existe, sinon le repli français (une clé absente de ui/*.json rend la clé elle-même).

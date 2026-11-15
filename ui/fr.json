@@ -1899,7 +1899,8 @@
     "done": "Roue du {calendar} terminée, avec {errors} erreurs. Touchez une pastille pour relire l'explication de la fête.",
     "next": "Calendrier suivant",
     "replay": "Rejouer cette roue",
-    "desc": "Rangez les fêtes d'un calendrier religieux ou civil dans le bon mois."
+    "desc": "Rangez les fêtes d'un calendrier religieux ou civil dans le bon mois.",
+    "torahaxe_promo": "Vous aimez le calendrier juif ? Découvrez TorahAxe, l'app dédiée à la vie juive au quotidien, sur torahaxe.vercel.app en attendant sa sortie sur l'App Store !"
   },
   "lesson": {
     "stage_title": "Leçon · {title}",
@@ -4247,7 +4248,7 @@
     "dictionaries_title": "Dictionnaires : hébreu ou araméen",
     "gemara_title": "Dictionnaire français – araméen (Guémara)",
     "gemara_desc": "Le vocabulaire de la Guémara, ses abréviations et ses sages : questions, sources, raisonnement.",
-    "gemara_intro": "Tapez un mot français (pourquoi) ou araméen (מאי, avec ou sans voyelles), éventuellement tel qu’il est écrit dans le texte (אמרינן, דהכא). Une racine de trois lettres donne toute sa famille. L’onglet « Sages » présente les maîtres cités, leur époque, leurs maîtres et leurs disciples. L’onglet « Abréviations » explique les sigles (\u2068מ״ט\u2069, \u2068ת״ר\u2069, \u2068ק״ו\u2069…).",
+    "gemara_intro": "Tapez un mot français (pourquoi) ou araméen (מאי, avec ou sans voyelles), éventuellement tel qu’il est écrit dans le texte (אמרינן, דהכא). Une racine de trois lettres donne toute sa famille. L’onglet « Sages » présente les maîtres cités, leur époque, leurs maîtres et leurs disciples. L’onglet « Abréviations » explique les sigles (⁨מ״ט⁩, ⁨ת״ר⁩, ⁨ק״ו⁩…).",
     "gemara_label": "Un mot français ou araméen",
     "gemara_placeholder": "pourquoi, מאי…",
     "gemara_tabs_aria": "Mots, abréviations ou sages",
@@ -6862,11 +6863,16 @@
   },
   "recits": {
     "title": "Récits",
-    "subtitle": "De longs récits d’histoire, à lire comme un livre, puis à tester.",
+    "subtitle": "De longs récits d’histoire (25 à 35 minutes), à lire comme un livre, puis à tester.",
+    "filters_aria": "Filtrer les récits",
+    "filter_categorie": "Catégories",
+    "filter_periode": "Périodes",
+    "filter_all_categorie": "Toutes les catégories",
+    "filter_all_periode": "Toutes les périodes",
     "group_read": "Lire",
     "tools_desc": "De longs récits d’histoire (25 à 35 minutes), avec cartes et fiches.",
     "empty": "Aucun récit pour l’instant.",
-    "minutes": "{min}-{max} min",
+    "empty_filtered": "Aucun récit ne correspond à ce filtre.",
     "reading_time": "environ {min} min de lecture",
     "niveau_decouverte": "Découverte",
     "niveau_moyen": "Niveau moyen",
@@ -6894,7 +6900,8 @@
     "offline": "Ce récit n’est pas encore disponible hors ligne : ouvrez-le une première fois avec une connexion.",
     "unavailable": "Cette fiche n’est pas disponible pour l’instant.",
     "zoom": "Agrandir la carte",
-    "zoom_hint": "Touchez la carte pour l’agrandir."
+    "zoom_hint": "Touchez la carte pour l’agrandir.",
+    "torahaxe_promo": "Cette histoire vous a plu ? Retrouvez-la, avec bien d'autres sur le judaïsme, dans TorahAxe : sur torahaxe.vercel.app en attendant sa sortie sur l'App Store."
   },
   "viewprofile": {
     "group_play": "Jeux et exploration",
@@ -6902,7 +6909,7 @@
     "atlas_title": "Atlas des événements",
     "atlas_desc": "Les événements sur une carte du monde.",
     "settings_label": "Mon profil d'accueil",
-    "settings_hint": "Ce choix change ce qui s'affiche en premier sur l'accueil. Toutes les parties et tous les modes restent accessibles avec chaque profil. Avec « Concours » ou « Religieux », Défis et Hasard se retrouvent avec « Tout public ».",
+    "settings_hint": "Ce choix change ce qui s'affiche en premier sur l'accueil. Toutes les parties et tous les modes restent accessibles avec chaque profil. Avec « Concours », Défis et Hasard se retrouvent avec « Tout public ».",
     "choice_concours": "Concours",
     "choice_scolaire": "Scolaire",
     "choice_culture": "Tout public",

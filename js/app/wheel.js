@@ -179,6 +179,9 @@ function wheelRenderKinds() {
     label.textContent = t('wheel.current', { name: current.icon + ' ' + current.title });
     const done = progress[current.id];
     if (done) label.textContent += ' · ' + '★'.repeat(done.stars);
+    // Calendrier juif : seul contenu religieux restant dans HistoriAxe depuis le départ de « Bible et
+    // tradition » vers TorahAxe (tâche #6) ; encadré réciproque vers l'app sœur (tâche #7).
+    document.getElementById('wheel-torahaxe-promo').classList.toggle('hidden', current.id !== 'juif');
 }
 
 function wheelToggleKind(kind) {

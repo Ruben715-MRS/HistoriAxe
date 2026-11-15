@@ -67,57 +67,11 @@ test('atelier : « culture » et « scolaire » masquent « Jeux et exploration 
     }
 });
 
-test('les quatre profils, dans l\'ordre de la grille des réglages (haut gauche, haut droit, bas gauche, bas droit)', () => {
-    assert.deepEqual(ViewProfile.PROFILES, ['culture', 'scolaire', 'concours', 'religieux']);
-    assert.equal(ViewProfile.normalize('religieux'), 'religieux');
+test('les trois profils, dans l\'ordre de la grille des réglages (haut gauche, haut droit, bas gauche)', () => {
+    assert.deepEqual(ViewProfile.PROFILES, ['culture', 'scolaire', 'concours']);
 });
 
-test('« religieux » : le bandeau « Aujourd\'hui », puis trois rangées (lire et étudier, le temps et l\'espace, la loi et la pratique), aucun élément de jeu', () => {
-    const l = ViewProfile.layout('religieux');
-    assert.equal(l.today, true);
-    assert.deepEqual(l.row1, ['commandments', 'library', 'dictionaries', 'gematria']);
-    assert.deepEqual(l.row2, ['hebrewCalendar', 'biblical', 'genealogy', 'mishkan']);
-    assert.deepEqual(l.row3, ['korbanot', 'foodlaws', 'measures', 'religiousGames']);
-    for (const p of ['culture', 'scolaire', 'concours']) {
-        assert.deepEqual(ViewProfile.layout(p).row3, [], p);
-        assert.equal(ViewProfile.layout(p).today, false, p);
-    }
-    // L'Atelier n'est plus sur l'accueil : il reste dans « Profil et Trophées ».
-    assert.ok(ViewProfile.layout('religieux').moreInProfile.indexOf('tools') !== -1);
-    assert.equal(l.rewardsBar || l.pathCard || l.league || l.greeting, false);
-    for (const jeu of ['daily', 'discover', 'arcade', 'atlas']) {
-        assert.ok(l.row1.concat(l.row2, l.row3).indexOf(jeu) === -1, jeu + ' ne doit pas être sur l\'accueil religieux');
-    }
-});
-
-test('« religieux » : l\'Atelier masque « Bible et tradition » (sur l\'accueil) mais garde « Jeux et exploration »', () => {
-    assert.deepEqual(ViewProfile.layout('religieux').atelierHidden, ['bible']);
-    for (const p of ['culture', 'scolaire', 'concours']) assert.ok(ViewProfile.layout(p).atelierHidden.indexOf('bible') === -1, p);
-});
-
-test('« religieux » : rien ne disparaît, Favoris, Réviser, Reprendre et le reste sont dans Profil et Trophées', () => {
-    const l = ViewProfile.layout('religieux');
-    for (const item of ['favoris', 'revision', 'resume', 'path', 'shop', 'album', 'friends', 'team', 'league']) {
-        assert.ok(l.moreInProfile.indexOf(item) !== -1, item);
-    }
-});
-
-test('« religieux » : catégories dans l\'ordre voulu (Religions et croyances, Personnages illustres, Histoires nationales, Culture générale, Programmes scolaires, Mes thèmes), CAPES masqué', () => {
-    const pack = [
-        { nom: 'Culture générale', subcategories: [{ nom: 'Arts' }, { nom: 'Religions, croyances et mythologies' }] },
-        { nom: 'Personnages illustres', subcategories: [] },
-        { nom: 'Histoires nationales', subcategories: [] },
-        { nom: 'Programmes scolaires', subcategories: [] },
-        { nom: 'CAPES & Agrégation', subcategories: [] },
-        { nom: '🎨 Mes thèmes personnalisés', isCustomCategory: true, themes: [] }
-    ];
-    const entries = ViewProfile.homeEntries('religieux', pack);
-    const noms = entries.map((e) => e.kind === 'sub' ? e.label : pack[e.ci].nom);
-    assert.deepEqual(noms, ['Religions et croyances', 'Personnages illustres', 'Histoires nationales', 'Culture générale', 'Programmes scolaires', '🎨 Mes thèmes personnalisés']);
-    assert.deepEqual(entries[0], { kind: 'sub', ci: 0, path: [1], label: 'Religions et croyances' });
-});
-
-test('les autres profils : mêmes catégories qu\'avant, aucune masquée ni promue', () => {
+test('les profils : mêmes catégories qu\'avant, aucune masquée ni promue', () => {
     const pack = [{ nom: 'Culture générale', subcategories: [] }, { nom: 'Personnages illustres' }, { nom: 'Programmes scolaires' }, { nom: 'CAPES & Agrégation' }];
     for (const p of ['culture', 'scolaire', 'concours']) {
         const entries = ViewProfile.homeEntries(p, pack);
@@ -126,10 +80,11 @@ test('les autres profils : mêmes catégories qu\'avant, aucune masquée ni prom
     }
 });
 
-test('« Religions, croyances et mythologies » ne s\'appelle « Religions et croyances » que pour le profil religieux', () => {
-    assert.equal(ViewProfile.displayName('religieux', 'Religions, croyances et mythologies'), 'Religions et croyances');
-    assert.equal(ViewProfile.displayName('culture', 'Religions, croyances et mythologies'), 'Religions, croyances et mythologies');
-    assert.equal(ViewProfile.displayName('religieux', 'Autre'), 'Autre');
+test('displayName : aucun profil ne renomme de sous-catégorie (aucune promotion définie)', () => {
+    for (const p of ['culture', 'scolaire', 'concours']) {
+        assert.equal(ViewProfile.displayName(p, 'Religions, croyances et mythologies'), 'Religions, croyances et mythologies');
+        assert.equal(ViewProfile.displayName(p, 'Autre'), 'Autre');
+    }
 });
 
 test('premier lancement : le choix du profil est proposé une fois, et jamais à un joueur existant', () => {
@@ -138,7 +93,7 @@ test('premier lancement : le choix du profil est proposé une fois, et jamais à
     // Des réglages sans profil (un joueur qui a déjà changé un autre réglage) : on propose aussi.
     assert.equal(ViewProfile.needsChoice({ portraitCollection: 'color' }, false), true);
     // Un profil déjà choisi : rien.
-    assert.equal(ViewProfile.needsChoice({ viewProfile: 'religieux' }, false), false);
+    assert.equal(ViewProfile.needsChoice({ viewProfile: 'concours' }, false), false);
     // Un tutoriel déjà enregistré (joueur existant) : rien, même sans profil.
     assert.equal(ViewProfile.needsChoice(null, true), false);
     // Un profil inconnu n'est pas un choix.
@@ -169,11 +124,6 @@ test('tutoriel par profil : chaque bulle éclaire un élément qui existe sur l\
             if (step.target === '.rewards-bar') assert.equal(l.rewardsBar, true, p + ' : ' + step.id);
         }
     }
-});
-
-test('tutoriel « Religieux » : le bandeau « Aujourd\'hui », les trois rangées des outils, puis le profil ; pas de pas Défis ni Chemin', () => {
-    const ids = ViewProfile.tour('religieux').menu.map((s) => s.id);
-    assert.deepEqual(ids, ['welcome_religieux', 'religieux_today', 'religieux_textes', 'religieux_cartes', 'religieux_pratique', 'profile_religieux']);
 });
 
 test('tutoriel « Concours » : la rangée Favoris, Réviser, Atelier, Reprendre, puis le profil', () => {
