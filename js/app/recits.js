@@ -11,6 +11,8 @@
 
 let recitsCatalog = null;
 const recitsFiles = {};
+// Les 3 récits sur le judaïsme, seuls dupliqués dans TorahAxe : voir recitTorahaxePromo().
+const RECIT_IDS_TORAHAXE = ['affaire-dreyfus', 'israel-1948', 'bar-kokhba'];
 let recitCurrent = null;       // le récit ouvert (objet complet)
 let recitCurrentEntry = null;  // son entrée du catalogue
 let recitChapter = 0;
@@ -435,7 +437,23 @@ function recitEnd(recit) {
         recit.sources.forEach(s => ul.appendChild(recitEl('li', null, s)));
         end.appendChild(ul);
     }
+    // Récits sur le judaïsme (seuls dupliqués dans TorahAxe) : encadré réciproque (tâche #7).
+    if (RECIT_IDS_TORAHAXE.includes(recit.id)) end.appendChild(recitTorahaxePromo());
     return end;
+}
+
+function recitTorahaxePromo() {
+    const card = recitEl('a', 'torahaxe-promo-card');
+    card.href = 'https://torahaxe.vercel.app';
+    card.target = '_blank';
+    card.rel = 'noopener';
+    const img = recitEl('img');
+    img.src = 'assets/images/torahaxe_icon.webp';
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    card.appendChild(img);
+    card.appendChild(recitEl('span', null, t('recits.torahaxe_promo')));
+    return card;
 }
 
 // --- Liens : fiches du récit et fiches d'événements -------------------------------------------------------------

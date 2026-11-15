@@ -18313,3 +18313,27 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .rest-leave-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted-text); flex: 1 1 130px; }
 .rest-leaves { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .rest-leaves li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 12px; background: rgba(107, 142, 173, 0.10); font-size: 14px; color: var(--text-dark); }
+
+.torahaxe-promo-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--primary-blue), #0a2d6e);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: var(--card-shadow);
+}
+.torahaxe-promo-card img {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+.torahaxe-promo-card span {
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 600;
+}
