@@ -19,7 +19,7 @@
     // Dans l'ordre d'affichage des réglages (grille de deux colonnes : haut gauche, haut droit, bas gauche, bas droit).
     // Les clés ne changent pas quand un libellé change : « culture » s'affiche « Tout public », et c'est le profil des
     // joueurs existants.
-    const PROFILES = ['culture', 'scolaire', 'concours', 'religieux'];
+    const PROFILES = ['culture', 'scolaire', 'concours'];
     const DEFAULT_PROFILE = 'culture';
 
     // Les boutons ronds de l'accueil, par rangée. Les clés sont lues par js/app/categories.js.
@@ -27,17 +27,8 @@
     // classements) ; la seconde, l'exploration.
     const ALL_ROW_1 = ['daily', 'resume', 'revision', 'arcade'];
     const ALL_ROW_2 = ['discover', 'tools', 'atlas', 'favoris'];
-    // Profil « Religieux » : les outils de « Bible et tradition » de l'Atelier (clés = identifiants d'outil de js/app/tools.js),
-    // en trois rangées thématiques : lire et étudier, le temps et l'espace, la loi et la pratique. Les vingt outils y sont
-    // tous, directement ou dans le volet d'un bouton (trois choix au plus, sur une ligne) ; Siddour et Zmanim, d'usage
-    // quotidien, sont à part, dans le bandeau « Aujourd'hui » au-dessus (`today`). « dictionaries » n'est pas un outil : c'est
-    // un bouton qui déplie le choix entre les deux dictionnaires, hébreu (`lexicon`) et araméen (`gemara`), comme « Défis ».
-    const RELIGIEUX_ROW_1 = ['commandments', 'library', 'dictionaries', 'gematria'];
-    const RELIGIEUX_ROW_2 = ['hebrewCalendar', 'biblical', 'genealogy', 'mishkan'];
-    const RELIGIEUX_ROW_3 = ['korbanot', 'foodlaws', 'measures', 'religiousGames'];
 
-    // recitsCard : la carte « Récits » de l'accueil (js/app/recits.js), le récit à lire ou à reprendre. Sans elle (profil
-    // « Religieux »), les récits restent dans l'Atelier.
+    // recitsCard : la carte « Récits » de l'accueil (js/app/recits.js), le récit à lire ou à reprendre.
     const LAYOUTS = {
         // Accueil complet, tel qu'il était : aucun élément masqué. C'est aussi le profil des joueurs existants.
         culture: {
@@ -71,23 +62,6 @@
             // Ici, la Salle de jeux et l'Atlas ne sont pas sur l'accueil : ils restent dans l'Atelier.
             atelierHidden: []
         },
-        // Étude religieuse : aucun élément de jeu sur l'accueil, le bandeau « Aujourd'hui » (Siddour, Zmanim), puis les
-        // outils de « Bible et tradition » en trois rangées de boutons ronds, et les catégories dans un autre ordre (voir CATEGORY_HEAD). Ces outils ne se répètent pas dans
-        // l'Atelier, qui reprend à la place « Jeux et exploration ». Ce que l'accueil ne montre plus (Favoris,
-        // Réviser, Reprendre, le Chemin, les pièces…) est dans « Profil et Trophées ».
-        religieux: {
-            row1: RELIGIEUX_ROW_1,
-            row2: RELIGIEUX_ROW_2,
-            row3: RELIGIEUX_ROW_3,
-            today: true,
-            rewardsBar: false,
-            pathCard: false,
-            recitsCard: false,
-            league: false,
-            greeting: false,
-            moreInProfile: ['favoris', 'revision', 'resume', 'path', 'shop', 'album', 'friends', 'team', 'league', 'tools'],
-            atelierHidden: ['bible']
-        },
         // Programmes scolaires : même accueil que « Culture générale », avec les programmes en tête des catégories.
         scolaire: {
             row1: ALL_ROW_1,
@@ -108,17 +82,14 @@
     const CATEGORY_HEAD = {
         culture: [],
         concours: ['CAPES & Agrégation', 'Programmes scolaires', 'Histoires nationales', 'Culture générale', 'Personnages illustres'],
-        scolaire: ['Programmes scolaires'],
-        // « @religions » : la sous-catégorie promue (voir PROMOTED).
-        religieux: ['@religions', 'Personnages illustres', 'Histoires nationales', 'Culture générale', 'Programmes scolaires', '@custom']
+        scolaire: ['Programmes scolaires']
     };
 
     // Catégories absentes de l'accueil du profil (elles restent accessibles avec les autres profils).
     const CATEGORY_HIDDEN = {
         culture: [],
         scolaire: [],
-        concours: [],
-        religieux: ['CAPES & Agrégation']
+        concours: []
     };
 
     // Sous-catégories montées au rang de catégorie sur l'accueil, avec le nom qu'elles y portent. `head` : la clé de
@@ -126,13 +97,7 @@
     const PROMOTED = {
         culture: [],
         scolaire: [],
-        concours: [],
-        religieux: [{
-            head: '@religions',
-            category: 'Culture générale',
-            sub: 'Religions, croyances et mythologies',
-            label: 'Religions et croyances'
-        }]
+        concours: []
     };
 
     // Premier lancement : le choix du profil est proposé une seule fois, avant le tutoriel. `stored` : les réglages
@@ -170,14 +135,6 @@
             { id: 'welcome_concours', target: null },
             { id: 'concours_rows', target: '#quick-actions-1' },
             { id: 'profile_concours', target: '.profile-btn' }
-        ],
-        religieux: [
-            { id: 'welcome_religieux', target: null },
-            { id: 'religieux_today', target: '#home-today' },
-            { id: 'religieux_textes', target: '#quick-actions-1' },
-            { id: 'religieux_cartes', target: '#quick-actions-2' },
-            { id: 'religieux_pratique', target: '#quick-actions-3' },
-            { id: 'profile_religieux', target: '.profile-btn' }
         ]
     };
 
@@ -205,8 +162,7 @@
         return names.map((_, i) => i).sort((a, b) => (rank(names[a]) - rank(names[b])) || (a - b));
     }
 
-    // Le nom d'une sous-catégorie pour ce profil (« Religions et croyances » au lieu de « Religions, croyances et
-    // mythologies » pour le profil religieux) ; le nom reçu sinon.
+    // Le nom d'une sous-catégorie pour ce profil, si une promotion lui en donne un autre ; le nom reçu sinon.
     function displayName(profile, name) {
         const hit = PROMOTED[normalize(profile)].find((p) => p.sub === name);
         return hit ? hit.label : name;

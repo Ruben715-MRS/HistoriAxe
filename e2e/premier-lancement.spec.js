@@ -12,39 +12,13 @@ async function appareilNeuf(page) {
     await page.reload();
 }
 
-test('premier lancement : les quatre profils sont proposés, et aucune bulle de tutoriel avant le choix', async ({ page }) => {
+test('premier lancement : les trois profils sont proposés, et aucune bulle de tutoriel avant le choix', async ({ page }) => {
     await appareilNeuf(page);
     await expect(page.locator('#first-profile-chooser')).toBeVisible();
     const noms = await page.locator('#first-profile-chooser .first-profile-name').allInnerTexts();
-    expect(noms).toEqual(['Tout public', 'Scolaire', 'Concours', 'Religieux']);
+    expect(noms).toEqual(['Tout public', 'Scolaire', 'Concours']);
     await page.waitForTimeout(800);
     await expect(page.locator('.onboarding-bubble')).toHaveCount(0);
-});
-
-test('choisir « Religieux » : accueil religieux, puis le tutoriel religieux, et le choix est gardé', async ({ page }) => {
-    await appareilNeuf(page);
-    await expect(page.locator('#first-profile-chooser')).toBeVisible();
-    await page.locator('#first-profile-chooser .first-profile-choice[data-value="religieux"]').click();
-    await expect(page.locator('#first-profile-chooser')).toHaveCount(0);
-    const rangee1 = await page.locator('#quick-actions-1 > .quick-action').evaluateAll(els => els.map(e => e.id));
-    expect(rangee1).toEqual(['btn-textes', 'btn-tool-library', 'btn-dictionaries', 'btn-tool-gematria']);
-    // Le tutoriel s'ouvre sur sa bienvenue religieuse, puis le bandeau « Aujourd'hui », ses trois rangées, puis le profil.
-    await expect(page.locator('.onboarding-bubble-title')).toHaveText('👋 Bienvenue, profil Religieux !');
-    await page.locator('.onboarding-next').click();
-    await expect(page.locator('.onboarding-bubble-title')).toHaveText('🌅 Aujourd\'hui');
-    await page.locator('.onboarding-next').click();
-    await expect(page.locator('.onboarding-bubble-title')).toHaveText('📜 Lire et étudier');
-    await page.locator('.onboarding-next').click();
-    await expect(page.locator('.onboarding-bubble-title')).toHaveText('🗺️ Le temps et l\'espace');
-    await page.locator('.onboarding-next').click();
-    await expect(page.locator('.onboarding-bubble-title')).toHaveText('⚖️ La loi et la pratique');
-    await page.locator('.onboarding-next').click();
-    await expect(page.locator('.onboarding-bubble-title')).toHaveText('🏆 Ton profil');
-    // Le réglage est enregistré : au lancement suivant, pas de nouveau choix.
-    const reglages = await page.evaluate(() => JSON.parse(localStorage.getItem('historiaxe_settings')));
-    expect(reglages.viewProfile).toBe('religieux');
-    await page.reload();
-    await expect(page.locator('#first-profile-chooser')).toHaveCount(0);
 });
 
 test('un joueur qui a déjà un tutoriel enregistré n\'est jamais interrompu par le choix', async ({ page }) => {
