@@ -514,8 +514,32 @@ function toggleFavoriteStorage(themeId) {
 }
 
 // --- CONTENU PERSONNALISÉ (THÈMES & ÉVÉNEMENTS) ---
+// Les thèmes personnalisés peuvent venir du compte (CUSTOM_THEMES_KEY est synchronisé) : une valeur mal formée
+// (pas une liste, entrée nulle, `events` qui n'est pas une liste…) ne doit jamais faire planter le chargement de
+// js/app/custom-content.js, qui emporterait avec lui tous les modes de jeu des thèmes. On ne garde que ce qui est
+// exploitable ; le reste est ignoré.
+function sanitizeCustomThemes(raw) {
+    if (!Array.isArray(raw)) return [];
+    return raw
+        .filter(th => th && typeof th === 'object' && !Array.isArray(th) && typeof th.id === 'string')
+        .map(th => {
+            th.events = Array.isArray(th.events) ? th.events.filter(e => e && typeof e === 'object') : [];
+            return th;
+        });
+}
+
+// Événements ajoutés par le joueur aux thèmes officiels : { idDuThème: [événement, …] }.
+function sanitizeCustomEvents(raw) {
+    const out = {};
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    Object.keys(raw).forEach(id => {
+        if (Array.isArray(raw[id])) out[id] = raw[id].filter(e => e && typeof e === 'object');
+    });
+    return out;
+}
+
 function customThemesLoad() {
-    try { return JSON.parse(localStorage.getItem(CUSTOM_THEMES_KEY)) || []; }
+    try { return sanitizeCustomThemes(JSON.parse(localStorage.getItem(CUSTOM_THEMES_KEY))); }
     catch (e) { return []; }
 }
 
@@ -524,7 +548,7 @@ function customThemesSave(list) {
 }
 
 function customEventsLoad() {
-    try { return JSON.parse(localStorage.getItem(CUSTOM_EVENTS_KEY)) || {}; }
+    try { return sanitizeCustomEvents(JSON.parse(localStorage.getItem(CUSTOM_EVENTS_KEY))); }
     catch (e) { return {}; }
 }
 
@@ -1186,6 +1210,7 @@ function resetAllGameData() {
 // exposées ici.
 if (typeof module === 'object' && typeof module.exports === 'object') {
     module.exports = {
+        sanitizeCustomThemes, sanitizeCustomEvents,
         STREAK_REST_KEY, streakRestLoad, streakRestSave, isYomTovDay, isStreakRestDay,
         getIsoWeekString, getLocalDateString, getDaysDifference, getTodayStringUTC, getStreakDayString, streakRecordToday, streakLoad, getStreakCount,
         DEFAULT_SETTINGS, ROUND_LENGTH_CHOICES, resolveRoundLength, roundLengthChoicesFor,
