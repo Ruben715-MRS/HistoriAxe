@@ -151,3 +151,30 @@ test('« Tout » ferme toujours la liste des choix', () => {
         assert.equal(choix[choix.length - 1], 0);
     });
 });
+
+// --- Thèmes et événements personnalisés venus du compte ---
+// Une valeur mal formée ne doit pas faire planter le chargement de custom-content.js (et, avec lui, tous les
+// modes de jeu des thèmes : `currentRoundSize` restait alors non initialisé).
+const { sanitizeCustomThemes, sanitizeCustomEvents } = require('../js/storage.js');
+
+test('sanitizeCustomThemes : tout ce qui n\'est pas une liste de thèmes devient une liste vide ou est écarté', () => {
+    assert.deepEqual(sanitizeCustomThemes({ a: 1 }), []);
+    assert.deepEqual(sanitizeCustomThemes('abc'), []);
+    assert.deepEqual(sanitizeCustomThemes(null), []);
+    assert.deepEqual(sanitizeCustomThemes([null, 3, [], { nom: 'sans id' }]), []);
+});
+
+test('sanitizeCustomThemes : `events` est toujours une liste d\'objets', () => {
+    const out = sanitizeCustomThemes([
+        { id: 'a', nom: 'A', events: { x: 1 } },
+        { id: 'b', nom: 'B' },
+        { id: 'c', nom: 'C', events: [null, { id: 'e', date: 1 }, 'x'] }
+    ]);
+    assert.deepEqual(out.map(t => t.events.length), [0, 0, 1]);
+});
+
+test('sanitizeCustomEvents : un objet { thème: [événements] }, le reste est écarté', () => {
+    assert.deepEqual(sanitizeCustomEvents([1]), {});
+    assert.deepEqual(sanitizeCustomEvents(null), {});
+    assert.deepEqual(sanitizeCustomEvents({ a: 'x', b: [null, { id: 1 }] }), { b: [{ id: 1 }] });
+});

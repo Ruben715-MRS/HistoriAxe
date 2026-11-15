@@ -58,6 +58,13 @@ function ensureCustomCategoryInBdd() {
     }
     if (!bdd.some(c => c && c.isCustomCategory)) {
         bdd.push(customCategory);
+
+// Combien d'événements la partie en cours retient. Renseigné au lancement
+// (voir getSessionPool / launchSimultaneitySession) et conservé dans
+// l'historique des scores, où deux parties de longueurs différentes ne se
+// comparent pas. Déclaré ici, avant tout code exécuté au chargement : si une étape plus bas échouait, un `let`
+// resté non initialisé ferait planter chaque mode de thème.
+let currentRoundSize = 0;
     }
     window.bdd = bdd;
     loadCustomThemesIntoBdd();
@@ -213,9 +220,9 @@ function loadCustomEventsIntoBdd() {
     } catch (e) { }
 }
 
-// Chargement initial
-loadCustomThemesIntoBdd();
-loadCustomEventsIntoBdd();
+// Chargement initial : des données personnalisées illisibles ne doivent jamais empêcher le reste de l'app de se charger.
+try { loadCustomThemesIntoBdd(); } catch (e) { customCategory.themes = []; }
+try { loadCustomEventsIntoBdd(); } catch (e) { }
 
 
 // --- AXES THÉMATIQUES D'UN THÈME PERSONNALISÉ ---
@@ -477,12 +484,6 @@ function deleteEditedEvent() {
 
 // === TABLEAU DES SCORES (LEADERBOARD) ===
 
-
-// Combien d'événements la partie en cours retient. Renseigné au lancement
-// (voir getSessionPool / launchSimultaneitySession) et conservé dans
-// l'historique des scores, où deux parties de longueurs différentes ne se
-// comparent pas.
-let currentRoundSize = 0;
 
 function saveScoreToLeaderboard(themeId, mode, score) {
     try {
