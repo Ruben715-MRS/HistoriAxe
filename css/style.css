@@ -19086,3 +19086,53 @@ body[data-view-profile="concours"] #me-league {
     align-items: center;
     justify-content: center;
 }
+
+/* --- Ce qui est fixé en bas de la fenêtre passe AU-DESSUS de la barre d'onglets ---
+   --tabbar-h : la hauteur de la barre quand elle est en bas ; 0 quand elle est en colonne ou en rail. */
+:root {
+    --tabbar-h: 0px;
+}
+
+body.has-tabbar {
+    --tabbar-h: calc(64px + var(--sab));
+}
+
+.app-tabbar {
+    height: calc(64px + var(--sab));
+    box-sizing: border-box;
+}
+
+@media (min-width: 1024px) {
+    body.has-tabbar {
+        --tabbar-h: 0px;
+    }
+
+    .app-tabbar {
+        height: auto;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    body.has-tabbar {
+        --tabbar-h: 0px;
+    }
+
+    .app-tabbar {
+        height: auto;
+    }
+}
+
+/* La fiche d'un niveau du Chemin : posée sur la barre, centrée dans l'écran (et non dans la fenêtre) quand la barre est à gauche. */
+body.has-tabbar .path-sheet {
+    bottom: var(--tabbar-h);
+    left: calc(50% + var(--tabbar-left) / 2);
+    padding-bottom: 20px;
+}
+
+body.has-tabbar .toast-notification {
+    bottom: calc(28px + var(--tabbar-h));
+}
+
+body.has-tabbar .clio-intro {
+    bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + var(--tabbar-h));
+}

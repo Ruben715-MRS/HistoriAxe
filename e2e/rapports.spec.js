@@ -11,6 +11,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('CAPES & Agrégation : la carte « Rapports du jury » ouvre la liste, puis le rapport dans un cadre isolé', async ({ page }) => {
+    await page.locator('#tab-explore').click();
     await page.getByRole("button", { name: /CAPES/ }).first().click();
     const card = page.locator('.rapports-launcher');
     await expect(card).toBeVisible();

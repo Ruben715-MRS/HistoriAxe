@@ -2640,7 +2640,7 @@ test('la pastille « biographie disponible » n’apparaît que sur les figures 
 
 // ---- « Découvrir » : un événement ou un personnage -----------------------------------------------------
 
-test('« Découvrir » propose trois boutons, « Événement », « Personnage » et « Pays », et un seul volet à la fois', async ({ page }) => {
+test('« Découvrir » propose trois boutons, « Événement », « Personnage » et « Pays », qu\'un second appui replie', async ({ page }) => {
     await quitterLAccueil(page);
     await page.evaluate(() => openHomeTab('explore'));
     const picker = page.locator('#discover-picker');
@@ -2649,18 +2649,7 @@ test('« Découvrir » propose trois boutons, « Événement », « Personnage �
     await expect(picker).toBeVisible();
     await expect(page.locator('#btn-discover')).toHaveAttribute('aria-expanded', 'true');
     await expect(picker.locator('button > span:last-child')).toHaveText(['Événement', 'Personnage', 'Pays']);
-    // Ouvrir « Défis » referme « Découvrir », et inversement.
-    await page.evaluate(() => openHomeTab('today'));
-    await expect(page.locator('#challenge-picker')).toBeVisible();
-    await expect(picker).toBeHidden();
-    await page.evaluate(() => openHomeTab('explore'));
-    await expect(page.locator('#btn-discover')).toHaveAttribute('aria-expanded', 'false');
-    await page.locator('#btn-discover').click();
-    await expect(picker).toBeVisible();
-    await page.evaluate(() => openHomeTab('today'));
-    await expect(page.locator('#challenge-picker')).toBeHidden();
     // Un second appui replie.
-    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#btn-discover').click();
     await expect(picker).toBeHidden();
 });

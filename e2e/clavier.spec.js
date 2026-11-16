@@ -107,6 +107,9 @@ test('du menu principal à une question de Quiz, sans toucher la souris', async 
     await attendreLePack(page);
     await expect(page.locator('#screen-categories')).toBeVisible();
 
+    // Les catégories sont dans l'onglet « Explorer » : la barre d'onglets s'atteint au clavier comme le reste.
+    await tabJusqua(page, `el.id === 'tab-explore'`);
+    await page.keyboard.press('Enter');
     // CAPES & Agrégation : ses thèmes sont rattachés directement à la catégorie.
     await tabJusqua(page, `el.getAttribute('role') === 'button' && el.innerText.includes('CAPES')`);
     await page.keyboard.press('Enter');
@@ -228,7 +231,10 @@ test('une modale piège le focus, se ferme à Échap et rend le focus', async ({
     await attendreLePack(page);
     await expect(page.locator('#screen-categories')).toBeVisible();
 
-    await tabJusqua(page, `el.classList.contains('settings-btn')`);
+    // Les réglages sont dans l'onglet « Moi ».
+    await tabJusqua(page, `el.id === 'tab-me'`);
+    await page.keyboard.press('Enter');
+    await tabJusqua(page, `el.id === 'me-settings'`);
     await page.keyboard.press('Enter');
     await expect(page.locator('#modal-settings')).toBeVisible();
 
@@ -247,12 +253,15 @@ test('une modale piège le focus, se ferme à Échap et rend le focus', async ({
     await page.keyboard.press('Escape');
     await expect(page.locator('#modal-settings')).toBeHidden();
     // Retour d'où l'on venait, et non <body>.
-    expect(await page.evaluate(() => document.activeElement.classList.contains('settings-btn'))).toBe(true);
+    expect(await page.evaluate(() => document.activeElement.id === 'me-settings')).toBe(true);
 });
 
 test('le croisillon d’une modale s’atteint et se nomme', async ({ page }) => {
     await attendreLePack(page);
-    await tabJusqua(page, `el.classList.contains('settings-btn')`);
+    // Les réglages sont dans l'onglet « Moi ».
+    await tabJusqua(page, `el.id === 'tab-me'`);
+    await page.keyboard.press('Enter');
+    await tabJusqua(page, `el.id === 'me-settings'`);
     await page.keyboard.press('Enter');
     await expect(page.locator('#modal-settings')).toBeVisible();
 

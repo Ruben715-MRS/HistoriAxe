@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
     });
 });
 
-test('la salle d\'arcade s\'ouvre depuis les catégories et mène aux deux jeux', async ({ page }) => {
+test('la salle d\'arcade s\'ouvre depuis l\'Atelier et mène aux deux jeux', async ({ page }) => {
     await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     expect(await visibleScreen(page)).toBe('screen-arcade');
     await expect(page.locator('#arcade-best-snake')).toContainText('Pas encore joué');
@@ -25,8 +25,9 @@ test('la salle d\'arcade s\'ouvre depuis les catégories et mène aux deux jeux'
     await page.locator('.arcade-card', { hasText: 'Tetris' }).click();
     expect(await visibleScreen(page)).toBe('screen-tetris');
     await page.locator('#screen-tetris .back-btn').click();
+    // La Salle de jeux vit dans l'Atelier : « Retour » y ramène.
     await page.locator('#screen-arcade .back-btn').click();
-    expect(await visibleScreen(page)).toBe('screen-categories');
+    expect(await visibleScreen(page)).toBe('screen-tools');
 });
 
 test('Snake : trois pastilles lettrées (niveau moyen), un serpent qui avance, une fin de partie qui garde le score', async ({ page }) => {

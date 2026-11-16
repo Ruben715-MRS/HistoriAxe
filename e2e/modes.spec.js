@@ -243,16 +243,14 @@ test('« Reprendre » ramène au dernier thème ouvert', async ({ page }) => {
     expect(await page.evaluate(() => getCurrentTheme().id)).toBe('thm_be');
 });
 
-test('« Reprendre » sans partie commencée reste affiché, éteint, et explique quoi faire', async ({ page }) => {
-    await page.evaluate(() => { showScreen('screen-categories'); localStorage.removeItem(LAST_THEME_KEY); initCategories(); });
-    await page.evaluate(() => openHomeTab('today'));
-    const reprendre = page.locator('#btn-resume');
-    await expect(reprendre).toBeVisible();
-    await expect(reprendre).toHaveAttribute('aria-disabled', 'true');
-    // aria-disabled : Playwright le tient pour inactif, un joueur peut pourtant le toucher.
-    await reprendre.click({ force: true });
-    await expect(page.locator('#app-toast')).toContainText('Commencez d\'abord une partie');
-    await expect(page.locator('#screen-categories')).toBeVisible();
+test('sans partie commencée, pas de « Reprendre » : le prochain niveau du Chemin est l\'action du jour', async ({ page }) => {
+    await page.evaluate(() => { localStorage.removeItem(LAST_THEME_KEY); openHomeTab('today'); });
+    await expect(page.locator('#btn-resume')).toHaveCount(0);
+    await expect(page.locator('#btn-path')).toHaveClass(/is-hero/);
+    // La carte mise en avant est la première de la vue.
+    expect(await page.evaluate(() => document.querySelector('#categories-container > button').id)).toBe('btn-path');
+    await page.locator('#btn-path').click();
+    await expect(page.locator('#screen-path')).toBeVisible();
 });
 
 // --- « La frise » : mêmes cases que les autres groupes ---------------------
