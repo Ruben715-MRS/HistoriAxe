@@ -1,5 +1,4 @@
 /* Chaînes localisées du fichier Info.plist (français) */
 
-"NSLocationWhenInUseUsageDescription" = "HistoriAxe utilise votre position pour vous placer sur la carte de l'Atlas et calculer les horaires juifs du jour (Zmanim) là où vous êtes. Elle reste sur votre appareil : elle n'est ni enregistrée ni partagée.";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "HistoriAxe utilise votre position pour vous placer sur la carte de l'Atlas et calculer les horaires juifs du jour (Zmanim) là où vous êtes. Elle reste sur votre appareil : elle n'est ni enregistrée ni partagée.";
-"NSMotionUsageDescription" = "HistoriAxe utilise la boussole de l'iPhone pour vous montrer la direction du Kotel. Aucune donnée de mouvement n'est enregistrée ni partagée.";
+"NSLocationWhenInUseUsageDescription" = "HistoriAxe utilise votre position pour vous placer sur la carte de l'Atlas. Elle reste sur votre appareil : elle n'est ni enregistrée ni partagée.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "HistoriAxe utilise votre position pour vous placer sur la carte de l'Atlas. Elle reste sur votre appareil : elle n'est ni enregistrée ni partagée.";
