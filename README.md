@@ -397,6 +397,15 @@ en **cinq lieux**, toujours visibles dans une barre d'onglets (`#app-tabbar`, `j
   (`refreshTabBadges`).
 - Les tuiles de catégories portent leur texte **sous** l'image (`.cat-tile`) : lisible sur toutes les photos.
 
+### Harmonisation visuelle
+
+- **Une couleur par famille de modes**, pas une par carte : bleu nuit (La frise), sarcelle (Explorer), terre cuite
+  (Défis), ardoise (Outils). Les jetons `--fam-*` et la variable `--fam` de chaque `.modes-group` portent la couleur ;
+  le même repère coloré précède le titre du groupe. Un mode verrouillé reste gris.
+- **Une pastille pour les icônes emoji** (`.arcade-card-icon`, 44 px) : les emojis changent de dessin d'un appareil à
+  l'autre, rangés dans la même pastille ils se lisent comme une famille.
+- **Le serif** (`--font-year`) pour les noms de thèmes, de catégories et l'action du jour ; Inter pour l'interface.
+
 ## L'écran des modes et « Reprendre »
 
 L'écran des modes d'un thème tenait 18 cartes sur 3 500 px : « Classique », le

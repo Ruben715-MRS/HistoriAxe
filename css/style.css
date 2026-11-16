@@ -6259,9 +6259,6 @@ textarea.form-input {
 }
 
 /* Mode Multijoueurs */
-.multi-card {
-    background-color: #8e44ad !important;
-}
 
 .multiplayer-setup-container {
     max-width: 500px;
@@ -17304,4 +17301,75 @@ body.has-tabbar .toast-notification {
 
 body.has-tabbar .clio-intro {
     bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + var(--tabbar-h));
+}
+
+/* =========================================================================
+   COULEUR DES MODES : une couleur par famille, pas une par carte.
+   La frise reste bleu nuit (la couleur de l'app) ; Explorer est sarcelle, Défis terre cuite, Outils ardoise.
+   Le même repère coloré précède le titre du groupe : la couleur dit à quelle famille appartient la carte.
+   ========================================================================= */
+:root {
+    --fam-frise: #001a4b;
+    --fam-explore: #0f5f6b;
+    --fam-defis: #9a3412;
+    --fam-tools: #3b4a5e;
+}
+
+.modes-group-frise { --fam: var(--fam-frise); }
+.modes-group[data-group="explore"] { --fam: var(--fam-explore); }
+.modes-group[data-group="express"] { --fam: var(--fam-defis); }
+.modes-group[data-group="tools"] { --fam: var(--fam-tools); }
+
+.modes-group[data-group] .mode-card:not(.locked),
+.modes-group-frise .mode-card:not(.locked) {
+    background: var(--fam);
+}
+
+.modes-group .modes-group-title::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--fam, var(--primary-blue));
+    vertical-align: baseline;
+}
+
+:root[data-theme="dark"] .modes-group .modes-group-title::before {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18);
+}
+
+/* =========================================================================
+   HARMONISATION : une pastille pour toutes les icônes, le serif pour ce qui est historique.
+   ========================================================================= */
+/* Les emojis changent de dessin d'un appareil à l'autre ; rangés dans la même pastille carrée, ils se lisent
+   comme une seule famille (Atelier, Salle de jeux, Moi). */
+.arcade-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.arcade-card-icon > img,
+.arcade-card-icon > svg {
+    max-width: 28px;
+    max-height: 28px;
+}
+
+/* Le serif des Récits et de la frise, pour les noms de thèmes, de catégories, de mondes et l'action du jour. */
+.cat-tile-title,
+.home-hero-title,
+.modes-header-title,
+#modes-header-title,
+.resume-card.path-card.is-hero .resume-card-title,
+.data-card-title {
+    font-family: var(--font-year);
+    letter-spacing: -0.005em;
 }
