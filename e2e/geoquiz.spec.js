@@ -38,8 +38,10 @@ async function playQuestion(page, right) {
         await page.evaluate(right => {
             const q = geoQuizQuestions[geoQuizIndex];
             const target = countriesData.byId.get(q.target);
-            // Une mauvaise réponse : le point opposé de la planète.
-            geoQuizTap(right ? target.c[0] : ((target.c[0] + 180) % 360) - 180, right ? target.c[1] : -target.c[1]);
+            // Une mauvaise réponse : le point opposé de la planète. La longitude bascule vraiment d'un demi-tour : en ne
+            // changeant que le signe de la latitude, un pays sur l'équateur était touché quand même, et comptait juste.
+            const antipodeLon = target.c[0] > 0 ? target.c[0] - 180 : target.c[0] + 180;
+            geoQuizTap(right ? target.c[0] : antipodeLon, right ? target.c[1] : -target.c[1]);
         }, right);
     } else if (kind === 'who' && !right) {
         // « Qui suis-je ? » : chaque erreur montre un indice de plus ; quand il ne reste que la bonne réponse, on la choisit.

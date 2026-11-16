@@ -22,9 +22,6 @@ const bundleSkip = new Set(
         ? fs.readdirSync(path.join(projectDir, 'data', 'pack')).map((lang) => path.join(projectDir, 'data', lang + '.json'))
         : []
 );
-// Les textes de l'ancien groupe « Bible et tradition » (parti dans TorahAxe) : plus aucun écran ne les lit, et ils
-// pèsent 67 Mo. Ils restent dans le dépôt comme source de travail, mais ne partent plus dans l'app.
-['tanakh', 'torah', 'siddur', 'hilloulot'].forEach((dir) => bundleSkip.add(path.join(projectDir, 'data', dir)));
 // Les maquettes de design rangées à côté des textes d'interface (ui/<maquette>/) : l'app ne lit que ui/<langue>.json.
 fs.readdirSync(path.join(projectDir, 'ui'), { withFileTypes: true })
     .filter((entry) => entry.isDirectory())

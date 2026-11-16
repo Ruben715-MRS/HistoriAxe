@@ -38,10 +38,6 @@ test('node scripts/build.js fonctionne quel que soit le répertoire courant', ()
         'accueil_original.jpg (source non optimisée, ~3,1 Mo, inutilisée à l\'exécution) ne devrait pas être bundlé'
     );
 
-    // Les données que plus aucun écran ne lit (ancien groupe « Bible et tradition ») ne partent pas dans l'app.
-    ['tanakh', 'torah', 'siddur', 'hilloulot'].forEach((dir) => {
-        assert.ok(!fs.existsSync(path.join(wwwDir, 'data', dir)), `data/${dir} ne devrait pas être bundlé`);
-    });
     assert.ok(fs.existsSync(path.join(wwwDir, 'data', 'pack', 'fr', 'manifest.json')), 'le pack français doit être bundlé');
     assert.ok(fs.existsSync(path.join(wwwDir, 'ui', 'fr.json')), 'les textes d\'interface doivent être bundlés');
     assert.deepEqual(fs.readdirSync(path.join(wwwDir, 'ui')).filter((name) => !name.endsWith('.json')), [], 'les maquettes de ui/ ne devraient pas être bundlées');

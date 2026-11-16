@@ -149,6 +149,8 @@ test('sur écran large le panneau est latéral ; le bouton le remet en bas et le
     await page.goto('/');
     await ouvrirAtlas(page);
     await expect(page.locator('#screen-atlas')).toHaveClass(/atlas-side/);
+    // L'écran arrive en glissant : mesurer en route, c'est mesurer une colonne encore décalée.
+    await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => null))));
     const colonne = await page.locator('.atlas-bottom').boundingBox();
     expect(colonne.x).toBe(0);
     expect(colonne.width).toBeLessThan(500);

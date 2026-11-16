@@ -142,7 +142,10 @@ test('retour après inactivité : exactement deux rappels, à J+3 et J+7', () =>
     N.scheduleAll();
     const back = calls.scheduled.filter((n) => n.id === 1020 || n.id === 1021);
     assert.equal(back.length, 2);
-    const days = back.map((n) => Math.round((n.schedule.at.getTime() - Date.now()) / 86400000));
+    // En jours de calendrier : le rappel part à heure fixe, donc l'écart en heures dépend de l'heure où tourne le test
+    // (lancé le matin, « J+3 à 19 h » est à plus de trois jours et demi, et un arrondi donnait 4).
+    const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const days = back.map((n) => Math.round((midnight(n.schedule.at) - midnight(new Date())) / 86400000));
     assert.deepEqual(days, [3, 7]);
     assert.ok(back[0].title.startsWith('notifications.comeback3_title'));
     assert.ok(back[1].title.startsWith('notifications.comeback7_title'));
