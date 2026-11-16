@@ -409,8 +409,8 @@ en **cinq lieux**, toujours visibles dans une barre d'onglets (`#app-tabbar`, `j
 ### Mises en page larges (iPad, site)
 
 - **Listes sur deux colonnes dès 720 px de large, trois dès 1 500 px** : `.arcade-menu` (Atelier, Salle de jeux, Moi),
-  la Boutique (`.shop-list`, titres de section sur toute la largeur) et les Récits (`.recits-list`). Les quatre modes de
-  la frise tiennent sur une ligne (`.grid-modes-square`). Sous 720 px, rien ne change.
+  la Boutique (`.shop-list`, titres de section sur toute la largeur) et les Récits (`.recits-list`). L'écran des modes
+  ne change pas : les cases de « La frise » gardent la largeur de celles des autres groupes. Sous 720 px, rien ne change.
 - **La partie grandit avec la fenêtre** : `--zoom-level` vaut `currentZoom × wideZoomBase()` (`js/app/modal.js`).
   `wideZoomBase()` est 1 sous 900 × 560 px (téléphone inchangé) puis monte jusqu'à 1,5 selon la largeur et la hauteur ;
   le réglage A− / A+ du joueur se multiplie à ce facteur. La largeur d'un repère de la frise horizontale, ses badges, la

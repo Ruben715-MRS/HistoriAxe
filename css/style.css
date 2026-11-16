@@ -17422,20 +17422,6 @@ body.has-tabbar .clio-intro {
         gap: 16px;
         align-items: stretch;
     }
-
-    /* L'écran des modes : les quatre modes de la frise sur une ligne. */
-    .grid-modes-square {
-        grid-template-columns: repeat(4, 1fr);
-        max-width: 800px;
-    }
-
-    .grid-modes-square .mode-card h3 {
-        font-size: 19px;
-    }
-
-    .grid-modes-square .mode-card p {
-        font-size: 12.5px;
-    }
 }
 
 @media (min-width: 1500px) {
