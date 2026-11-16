@@ -17373,3 +17373,125 @@ body.has-tabbar .clio-intro {
     font-family: var(--font-year);
     letter-spacing: -0.005em;
 }
+
+/* =========================================================================
+   MISES EN PAGE LARGES (iPad, site) : les listes passent sur deux colonnes (trois sur très grand écran),
+   la frise et la main de la partie grandissent avec la fenêtre (--zoom-level, voir js/app/modal.js).
+   Sous 720 px de large : rien ne change.
+   ========================================================================= */
+@media (min-width: 720px) {
+    .tools-group,
+    .games-section,
+    .album-list,
+    .shop-list,
+    .recits-list,
+    .tab-root-title,
+    .tab-root-subtitle,
+    .me-account,
+    #screen-me .player-rank-bar {
+        max-width: 1040px;
+    }
+
+    .arcade-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        max-width: 1040px;
+        align-items: stretch;
+    }
+
+    .arcade-menu > .arcade-card {
+        min-width: 0;
+    }
+
+    /* La boutique : les costumes sur deux colonnes, les titres de section sur toute la largeur. */
+    .shop-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 12px;
+        align-items: start;
+    }
+
+    .shop-list > .shop-section {
+        grid-column: 1 / -1;
+    }
+
+    .recits-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        align-items: stretch;
+    }
+
+    /* L'écran des modes : les quatre modes de la frise sur une ligne. */
+    .grid-modes-square {
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 800px;
+    }
+
+    .grid-modes-square .mode-card h3 {
+        font-size: 19px;
+    }
+
+    .grid-modes-square .mode-card p {
+        font-size: 12.5px;
+    }
+}
+
+@media (min-width: 1500px) {
+    .tools-group,
+    .games-section,
+    .album-list,
+    .shop-list,
+    .recits-list,
+    .tab-root-title,
+    .tab-root-subtitle,
+    .me-account,
+    #screen-me .player-rank-bar {
+        max-width: 1260px;
+    }
+
+    .arcade-menu {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 1260px;
+    }
+
+    .shop-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .recits-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* La partie : la frise et la main suivent le zoom (donc la fenêtre). */
+.chrono {
+    max-width: calc(720px * var(--zoom-level));
+}
+
+.hand-card {
+    max-width: calc(720px * var(--zoom-level));
+}
+
+.hand-title {
+    font-size: calc(18px * var(--zoom-level)) !important;
+}
+
+.hand-kicker {
+    font-size: calc(11px * var(--zoom-level)) !important;
+}
+
+/* Frise horizontale : la largeur d'un repère et son badge suivent le zoom. */
+[data-layout="horizontal"] .entry {
+    width: calc(170px * var(--zoom-level)) !important;
+}
+
+[data-layout="horizontal"] .entry-axe-badge {
+    font-size: calc(10px * var(--zoom-level));
+    padding: calc(2px * var(--zoom-level)) calc(5px * var(--zoom-level));
+}
+
+.hand-card {
+    max-width: min(100%, calc(560px * var(--zoom-level)));
+}

@@ -386,10 +386,25 @@ function closeModal() {
 }
 
 // ZOOM
+// `currentZoom` : le réglage du joueur (A− / A+). `--zoom-level` le multiplie par un facteur qui suit la fenêtre : sur
+// un grand écran (iPad, ordinateur), la frise et les cartes de la partie grandissent au lieu de rester à leur taille
+// de téléphone au milieu d'un écran vide. Sous 900 × 560 px, le facteur vaut 1 : le téléphone ne change pas.
 let currentZoom = 1;
+function wideZoomBase() {
+    const w = window.innerWidth, h = window.innerHeight;
+    if (w < 900 || h < 560) return 1;
+    return Math.min(1.5, Math.max(1, Math.min(w / 820, h / 600)));
+}
+function applyZoom() {
+    document.documentElement.style.setProperty('--zoom-level', (currentZoom * wideZoomBase()).toFixed(3));
+}
 // Réglage de la taille du texte de la colonne (A− / A+)
 function changeZoom(delta) {
     currentZoom = Math.min(1.6, Math.max(0.85, currentZoom + delta));
-    document.documentElement.style.setProperty('--zoom-level', currentZoom);
+    applyZoom();
+}
+if (typeof window !== 'undefined') {
+    applyZoom();
+    window.addEventListener('resize', applyZoom);
 }
 
