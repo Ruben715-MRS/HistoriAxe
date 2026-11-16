@@ -3222,5 +3222,25 @@
     "team_desc": "The shared chest of a class or a group.",
     "settings_title": "Settings",
     "settings_desc": "Home profile, appearance, language, notifications, tutorial."
+  },
+  "explore_eras": {
+    "aria": "Filter by era",
+    "all": "All",
+    "antiquite": "Antiquity",
+    "moyen-age": "Middle Ages",
+    "modernes": "Early modern",
+    "xix": "19th century",
+    "xx": "20th century",
+    "present": "Since 1991",
+    "range_antiquite": "Up to 476",
+    "range_moyen-age": "476 – 1492",
+    "range_modernes": "1492 – 1789",
+    "range_xix": "1789 – 1914",
+    "range_xx": "1914 – 1991",
+    "range_present": "Since 1991",
+    "result_count": "{count} themes",
+    "show_more": "Show the {count} others",
+    "show_less": "Show less",
+    "empty": "No theme for this era."
   }
 }

@@ -3361,5 +3361,25 @@
     "team_desc": "Le coffre commun d'une classe ou d'un groupe.",
     "settings_title": "Réglages",
     "settings_desc": "Profil d'accueil, apparence, langue, notifications, tutoriel."
+  },
+  "explore_eras": {
+    "aria": "Filtrer par époque",
+    "all": "Tout",
+    "antiquite": "Antiquité",
+    "moyen-age": "Moyen Âge",
+    "modernes": "Temps modernes",
+    "xix": "XIXᵉ siècle",
+    "xx": "XXᵉ siècle",
+    "present": "Depuis 1991",
+    "range_antiquite": "Jusqu'à 476",
+    "range_moyen-age": "476 – 1492",
+    "range_modernes": "1492 – 1789",
+    "range_xix": "1789 – 1914",
+    "range_xx": "1914 – 1991",
+    "range_present": "Depuis 1991",
+    "result_count": "{count} thèmes",
+    "show_more": "Voir les {count} autres",
+    "show_less": "Réduire",
+    "empty": "Aucun thème pour cette époque."
   }
 }

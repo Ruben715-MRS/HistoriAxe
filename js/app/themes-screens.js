@@ -43,11 +43,13 @@ function onThemeSearchInput(rawValue) {
     // `motsCles` : des mots que le nom du thème ne contient pas mais que l'on
     // tape pour le trouver — les pays d'un panthéon de région (« mexique » doit
     // mener à « Grandes figures d'Amérique hispanique »).
-    const matches = getAllThemesWithPath().filter(item =>
+    // Une époque choisie dans la frise d'Explorer (js/app/categories.js) filtre aussi la recherche.
+    const era = typeof exploreEra !== 'undefined' && typeof EraFilter !== 'undefined' && EraFilter.isEra(exploreEra) ? exploreEra : null;
+    const matches = getAllThemesWithPath().filter(item => (!era || EraFilter.themeEras(item.theme).indexOf(era) !== -1) && (
         normalizeSearchText(item.theme.nom).includes(query) ||
         normalizeSearchText(item.pathNames.join(' ')).includes(query) ||
         (item.theme.motsCles || []).some(mot => normalizeSearchText(mot).includes(query))
-    );
+    ));
     renderThemeSearchResults(matches);
 }
 

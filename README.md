@@ -406,6 +406,22 @@ en **cinq lieux**, toujours visibles dans une barre d'onglets (`#app-tabbar`, `j
   l'autre, rangés dans la même pastille ils se lisent comme une famille.
 - **Le serif** (`--font-year`) pour les noms de thèmes, de catégories et l'action du jour ; Inter pour l'interface.
 
+### La frise des époques d'Explorer (filtre)
+
+Sous les raccourcis d'Explorer, un axe à sept pastilles : **Tout**, Antiquité (jusqu'à 476, Préhistoire comprise),
+Moyen Âge, Temps modernes (1492-1789), XIXᵉ siècle (1789-1914), XXᵉ siècle (1914-1991), Depuis 1991. « Tout » montre les
+catégories ; une époque montre **les thèmes qui la traversent**, groupés par catégorie (huit par groupe, le reste se
+déplie), et filtre aussi la recherche.
+
+- **L'époque d'un thème se déduit des dates de ses événements** (`js/eraFilterCore.js`, module pur testé dans
+  `tests/eraFilterCore.test.js`), jamais d'un rattachement écrit à la main : il se périmerait à chaque ajout de contenu.
+  Un thème appartient à une époque quand elle porte au moins 15 % de ses événements ou au moins 5 d'entre eux ; un
+  thème qui traverse les siècles figure donc dans plusieurs époques, un thème court dans une seule. Dans une liste, les
+  thèmes dont l'époque est le cœur passent d'abord.
+- Sur le contenu actuel (858 thèmes, tous datés), chaque époque en retient de 100 à 570 ; la Préhistoire seule n'en
+  aurait que 3, d'où sa fusion avec l'Antiquité.
+- L'état (`exploreEra`) est retenu d'une visite à l'autre de l'onglet, pas d'une session à l'autre.
+
 ### Mises en page larges (iPad, site)
 
 - **Listes sur deux colonnes dès 720 px de large, trois dès 1 500 px** : `.arcade-menu` (Atelier, Salle de jeux, Moi),

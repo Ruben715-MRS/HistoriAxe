@@ -305,14 +305,120 @@ function renderHomeExplore(container, layout, profile, currentBdd) {
         gridSection.querySelector('#btn-discover-country').onclick = () => discoverCountry();
     }
 
-    // --- Les catégories ---
-    const catSection = document.createElement('section');
-    catSection.className = 'home-cats';
+    // --- La frise des époques, puis les résultats : les catégories, ou les thèmes de l'époque choisie ---
+    container.appendChild(buildEraFrise(container, profile, currentBdd));
+    const results = document.createElement('section');
+    results.className = 'home-cats';
+    results.id = 'explore-results';
+    container.appendChild(results);
+    renderExploreResults(results, profile, currentBdd);
+}
+
+// L'époque choisie dans la frise d'Explorer (null : toutes) ; retenue d'une visite à l'autre de l'onglet.
+let exploreEra = null;
+let exploreEraExpanded = {};
+
+// La frise : un axe, une pastille par époque. C'est un filtre : « Tout » montre les catégories, une époque montre
+// les thèmes qui la traversent (voir EraFilter, js/eraFilterCore.js).
+function buildEraFrise(container, profile, currentBdd) {
+    const wrap = document.createElement('nav');
+    wrap.className = 'era-frise';
+    wrap.id = 'explore-era-frise';
+    wrap.setAttribute('aria-label', t('explore_eras.aria'));
+    const stops = [{ id: null, label: t('explore_eras.all') }].concat(EraFilter.ERAS.map((e) => ({ id: e.id, label: t('explore_eras.' + e.id) })));
+    wrap.innerHTML = '<div class="era-track">' + stops.map((st) => `
+        <button type="button" class="era-stop" id="era-${st.id || 'all'}" data-era="${st.id || ''}" aria-pressed="${(exploreEra || null) === st.id}">
+            <span class="era-dot" aria-hidden="true"></span>
+            <span class="era-label">${escapeHtml(st.label)}</span>
+        </button>`).join('') + '</div>';
+    wrap.querySelectorAll('.era-stop').forEach((btn) => {
+        btn.onclick = () => {
+            exploreEra = btn.dataset.era || null;
+            exploreEraExpanded = {};
+            wrap.querySelectorAll('.era-stop').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+            // La pastille choisie se centre : sur un téléphone, la frise dépasse l'écran et se fait défiler.
+            if (btn.scrollIntoView) btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+            renderExploreResults(document.getElementById('explore-results'), profile, currentBdd);
+            // La recherche tapée suit le filtre.
+            const input = document.getElementById('theme-search-input');
+            if (input && input.value) onThemeSearchInput(input.value);
+        };
+    });
+    return wrap;
+}
+
+// Sous la frise : les catégories (« Tout »), ou les thèmes de l'époque, groupés par catégorie.
+function renderExploreResults(host, profile, currentBdd) {
+    if (!host) return;
+    host.innerHTML = '';
+    if (exploreEra && EraFilter.isEra(exploreEra)) renderEraThemes(host, exploreEra);
+    else renderExploreCategories(host, profile, currentBdd);
+}
+
+// Les thèmes qui traversent l'époque : un titre, puis un groupe par catégorie (les huit premiers, le reste se déplie).
+function renderEraThemes(host, eraId) {
+    host.innerHTML = '';
+    const items = EraFilter.filter(getAllThemesWithPath(), eraId);
+    const head = document.createElement('div');
+    head.className = 'era-head';
+    head.innerHTML = `<h3 class="era-head-title">${escapeHtml(t('explore_eras.' + eraId))}</h3>
+        <p class="era-head-sub">${escapeHtml(t('explore_eras.range_' + eraId))} · ${escapeHtml(t('explore_eras.result_count', { count: items.length }))}</p>`;
+    host.appendChild(head);
+    if (!items.length) {
+        const empty = document.createElement('p');
+        empty.className = 'era-empty';
+        empty.textContent = t('explore_eras.empty');
+        host.appendChild(empty);
+        return;
+    }
+    // Un groupe par catégorie, dans l'ordre des catégories ; dans chaque groupe, les thèmes dont l'époque est le cœur d'abord.
+    const byCategory = new Map();
+    items.forEach((item) => {
+        if (!byCategory.has(item.ci)) byCategory.set(item.ci, { name: item.pathNames[0], list: [] });
+        byCategory.get(item.ci).list.push(item);
+    });
+    const groups = new Map();
+    Array.from(byCategory.keys()).sort((x, y) => x - y).forEach((ci) => groups.set(byCategory.get(ci).name, byCategory.get(ci).list));
+    const LIMIT = 8;
+    groups.forEach((list, name) => {
+        const section = document.createElement('section');
+        section.className = 'era-group';
+        const expanded = !!exploreEraExpanded[name];
+        const shown = expanded ? list : list.slice(0, LIMIT);
+        section.innerHTML = `<div class="home-section-head"><h4 class="home-section-title">${escapeHtml(name)}</h4><span class="home-section-count era-group-count">${list.length}</span></div>
+            <div class="era-rows"></div>`;
+        const rows = section.querySelector('.era-rows');
+        shown.forEach(({ theme, ci, si, ti, pathNames }) => {
+            const span = EraFilter.span(theme, eraId);
+            const years = span ? (span.from === span.to ? formatYear(span.from) : formatYear(span.from) + ' – ' + formatYear(span.to)) : '';
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'era-row';
+            row.innerHTML = `<span class="era-row-title"></span><span class="era-row-meta"></span>`;
+            row.querySelector('.era-row-title').textContent = theme.nom;
+            row.querySelector('.era-row-meta').textContent = [pathNames.slice(1).join(' › '), years].filter(Boolean).join(' · ');
+            row.onclick = () => openThemeAt(ci, si, ti);
+            rows.appendChild(row);
+        });
+        if (list.length > LIMIT) {
+            const more = document.createElement('button');
+            more.type = 'button';
+            more.className = 'era-more';
+            more.textContent = expanded ? t('explore_eras.show_less') : t('explore_eras.show_more', { count: list.length - LIMIT });
+            more.setAttribute('aria-expanded', String(expanded));
+            more.onclick = () => { exploreEraExpanded[name] = !expanded; renderEraThemes(host, eraId); };
+            section.appendChild(more);
+        }
+        host.appendChild(section);
+    });
+}
+
+// Les catégories, en tuiles.
+function renderExploreCategories(host, profile, currentBdd) {
     const catGrid = document.createElement('div');
     catGrid.id = 'cat-grid';
     catGrid.className = 'cat-grid';
-    catSection.appendChild(catGrid);
-    container.appendChild(catSection);
+    host.appendChild(catGrid);
 
     // Catégories entières, et sous-catégories promues au rang de catégorie par le profil (voir ViewProfile.homeEntries).
     ViewProfile.homeEntries(profile, currentBdd)
