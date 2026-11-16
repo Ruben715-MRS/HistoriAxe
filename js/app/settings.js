@@ -29,7 +29,8 @@ function restartOnboarding() {
     if (typeof Onboarding === 'undefined') return;
     Onboarding.restart();
     closeSettings();
-    showScreen('screen-categories');
+    // Le tour commence par « Aujourd'hui » (ses premières bulles éclairent les défis, Réviser et le Chemin).
+    openHomeTab('today');
 }
 
 function openScoringInfo() {

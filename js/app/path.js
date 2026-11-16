@@ -297,6 +297,8 @@ function renderPath() {
     if (typeof renderRewardsBar === 'function') renderRewardsBar(document.getElementById('path-rewards'), 'screen-path');
     const back = document.getElementById('path-back');
     if (back) back.setAttribute('aria-label', t(pathView ? 'path.island_back' : 'nav.back'));
+    // La carte des mondes est la racine de l'onglet « Chemin » : pas de flèche de retour (voir style.css). Une île en garde une.
+    document.getElementById('screen-path').classList.toggle('is-island', !!pathView);
 
     if (pathView) {
         // Une île : sa seule piste. Son niveau « à jouer » est le premier qu'on n'a pas fini.

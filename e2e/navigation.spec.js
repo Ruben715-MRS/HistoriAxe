@@ -33,6 +33,7 @@ test('menu principal → sous-catégories → thèmes, et retour', async ({ page
     expect(index, 'au moins une catégorie doit porter des sous-catégories').toBeGreaterThanOrEqual(0);
     const nomCategorie = await page.evaluate(i => bdd[i].nom, index);
 
+    await page.evaluate(() => openHomeTab('explore'));
     await categories(page).nth(index).click();
     expect(await visibleScreen(page)).toBe('screen-subcategories');
     await expect(page.locator('#subcategory-screen-title')).toHaveText(nomCategorie);
@@ -55,6 +56,7 @@ test('menu principal → sous-catégories → thèmes, et retour', async ({ page
 
 test('la recherche mène droit au thème, quelle que soit sa profondeur', async ({ page }) => {
 
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#theme-search-input').fill('Vivre à la campagne');
     const resultats = page.locator('#theme-search-results .search-result-item');
     await expect(resultats.first()).toBeVisible();
@@ -67,6 +69,7 @@ test('la recherche mène droit au thème, quelle que soit sa profondeur', async 
 });
 
 test('une recherche sans résultat le dit, sans vider l’écran', async ({ page }) => {
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#theme-search-input').fill('zzzzzzz');
 
     await expect(page.locator('#theme-search-results .search-empty')).toBeVisible();
@@ -81,6 +84,7 @@ test('un thème mis en favori apparaît dans Favoris, et en sort', async ({ page
     const index = await page.evaluate(() =>
         bdd.findIndex(c => !c.isCustomCategory && Array.isArray(c.themes) && c.themes.length > 0));
     expect(index).toBeGreaterThanOrEqual(0);
+    await page.evaluate(() => openHomeTab('explore'));
     await categories(page).nth(index).click();
     expect(await visibleScreen(page)).toBe('screen-themes');
 
@@ -106,6 +110,7 @@ test('un thème mis en favori apparaît dans Favoris, et en sort', async ({ page
 });
 
 test('« Hasard » ouvre la fiche d’un événement et propose son thème', async ({ page }) => {
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#btn-discover').click();
     await page.locator('#btn-discover-event').click();
 
@@ -122,6 +127,7 @@ test('« Hasard » ouvre la fiche d’un événement et propose son thème', asy
 });
 
 test('« Réviser » explique qu’il n’y a rien à réviser sur un profil neuf', async ({ page }) => {
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-reviser').click();
 
     expect(await visibleScreen(page)).toBe('screen-revision-hub');
@@ -134,31 +140,26 @@ test('« Réviser » explique qu’il n’y a rien à réviser sur un profil neu
     await expect(page.locator('#revision-hub-content')).toBeHidden();
 });
 
-test('« Défis » déplie le choix entre les deux défis', async ({ page }) => {
-
-    await expect(page.locator('#challenge-picker')).toBeHidden();
-    await page.locator('#btn-daily').click();
+test('les défis du jour sont dépliés d\'emblée sur « Aujourd\'hui »', async ({ page }) => {
     await expect(page.locator('#challenge-picker')).toBeVisible();
     await expect(page.locator('#btn-challenge-daily')).toBeVisible();
     await expect(page.locator('#btn-challenge-geo-daily')).toBeVisible();
     await expect(page.locator('#btn-challenge-weekly')).toBeVisible();
-
-    // Replié par un second appui : c'est un dépliant, pas un aller simple.
-    await page.locator('#btn-daily').click();
-    await expect(page.locator('#challenge-picker')).toBeHidden();
+    // Ils ne sont pas sur « Explorer ».
+    await page.locator('#tab-explore').click();
+    await expect(page.locator('#challenge-picker')).toHaveCount(0);
 });
 
-test('« Défis » brille et compte les défis restants tant qu\'il en reste à jouer ; tout joué, il s\'éteint avec un ✓', async ({ page }) => {
+test('les défis restants sont comptés en tête de section et signalés sur l\'onglet ; tout joué, la pastille s\'éteint', async ({ page }) => {
     await page.evaluate(() => {
         localStorage.removeItem('historiaxe_daily_first_attempt_v1');
         localStorage.removeItem('historiaxe_geoquiz_v1');
         initCategories();
     });
-    const btn = page.locator('#btn-daily');
-    await expect(btn).toHaveClass(/is-pending/);
-    await expect(btn.locator('.quick-action-badge')).toHaveText('3');
-    await expect(btn).toHaveAttribute('aria-label', 'Défis : 3 à jouer');
-    await btn.click();
+    const compte = page.locator('#home-challenges-count');
+    const pastille = page.locator('#tab-today .app-tab-dot');
+    await expect(compte).toHaveText('3 à jouer');
+    await expect(pastille).toBeVisible();
     await expect(page.locator('#btn-challenge-daily .challenge-status')).toHaveText('À jouer · classement');
 
     // Le Quiz historique du jour joué : plus que deux.
@@ -166,10 +167,10 @@ test('« Défis » brille et compte les défis restants tant qu\'il en reste à 
         localStorage.setItem('historiaxe_daily_first_attempt_v1', JSON.stringify({ date: DailyEngine.getDailySeedString(), lang: currentDailyLang(), rounds: [], eventIds: [], score: 0, time: 0 }));
         showScreen('screen-categories');
     });
-    await expect(btn.locator('.quick-action-badge')).toHaveText('2');
+    await expect(compte).toHaveText('2 à jouer');
     await expect(page.locator('#btn-challenge-daily .challenge-status')).toHaveText('✓ Joué');
 
-    // Les trois joués : le rond redevient normal, pastille ✓.
+    // Les trois joués : plus de pastille sur l'onglet.
     await page.evaluate(() => {
         const s = geoQuizStateLoad();
         s.daily[DailyEngine.getDailySeedString()] = { score: 10, correct: 1, total: 1 };
@@ -177,8 +178,7 @@ test('« Défis » brille et compte les défis restants tant qu\'il en reste à 
         geoQuizStateSave(s);
         showScreen('screen-categories');
     });
-    await expect(btn).toHaveClass(/is-done/);
-    await expect(btn).not.toHaveClass(/is-pending/);
-    await expect(btn.locator('.quick-action-badge')).toHaveText('✓');
-    await expect(btn).toHaveAttribute('aria-label', 'Défis : tous joués');
+    await expect(compte).toHaveText('✓ Tous joués');
+    await expect(compte).toHaveClass(/is-done/);
+    await expect(pastille).toBeHidden();
 });

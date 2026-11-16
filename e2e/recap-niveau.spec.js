@@ -23,6 +23,7 @@ async function jouerNiveau(page, { gagne = true } = {}) {
 }
 
 test('un niveau gagné propose la leçon (bouton), qui s\'ouvre sur le fil conducteur, la frise, et ramène à la fin du niveau', async ({ page }) => {
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-path').click();
     await page.locator('.path-node[data-level="prehistoire-1"]').click();
     await page.locator('#path-sheet-play').click();
@@ -41,6 +42,7 @@ test('un niveau gagné propose la leçon (bouton), qui s\'ouvre sur le fil condu
 });
 
 test('un niveau perdu ne propose pas la leçon ; un niveau réussi la rouvre depuis sa fiche', async ({ page }) => {
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-path').click();
     await page.locator('.path-node[data-level="prehistoire-1"]').click();
     await page.locator('#path-sheet-play').click();
@@ -61,6 +63,7 @@ test('un niveau perdu ne propose pas la leçon ; un niveau réussi la rouvre dep
 });
 
 test('les repères ratés pendant le niveau sont rappelés en tête de la leçon', async ({ page }) => {
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-path').click();
     await page.locator('.path-node[data-level="prehistoire-1"]').click();
     await page.locator('#path-sheet-play').click();

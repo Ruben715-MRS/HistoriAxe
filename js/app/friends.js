@@ -85,6 +85,8 @@ function friendsRefresh() {
         friendsFetchedAt = Date.now();
         // La pastille « Amis » de l'accueil suit toujours l'état le plus récent, que l'écran soit ouvert ou non.
         document.querySelectorAll('.rewards-friends-btn small').forEach(el => { el.textContent = friendsChipText(); });
+        // … et l'onglet « Moi » (pastille sur l'onglet, nombre sur la ligne « Amis »).
+        if (typeof refreshTabBadges === 'function') refreshTabBadges();
         if (!document.getElementById('screen-friends').classList.contains('hidden')) friendsRender();
         return true;
     });

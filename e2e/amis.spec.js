@@ -30,8 +30,8 @@ async function fauxServeur(page, etat) {
 }
 
 async function ouvrirAmis(page) {
-    await page.evaluate(() => { showScreen('screen-categories'); initCategories(); });
-    await page.locator('.rewards-friends-btn').click();
+    await page.locator('#tab-me').click();
+    await page.locator('#me-friends').click();
     await expect(page.locator('#screen-friends')).toBeVisible();
 }
 
@@ -133,9 +133,11 @@ test('les listes : demandes reçues (accepter, refuser, bloquer), amis par nivea
     await expect.poll(() => appels.find(a => a.action === 'unblock')).toMatchObject({ id: 41 });
 });
 
-test('la pastille « Amis » de l\'accueil annonce les demandes en attente', async ({ page }) => {
+test('l\'onglet « Moi » annonce les demandes d\'ami en attente : pastille sur l\'onglet, nombre sur la ligne « Amis »', async ({ page }) => {
     const etat = { courant: vide({ incoming: [{ id: 1, name: 'A', level: 1 }, { id: 2, name: 'B', level: 1 }] }), reponses: {} };
     await fauxServeur(page, etat);
     await page.evaluate(() => { Auth.isSignedIn = () => true; friendsCache = null; friendsFetchedAt = 0; showScreen('screen-categories'); initCategories(); });
-    await expect(page.locator('.rewards-friends-btn small')).toHaveText('2');
+    await expect(page.locator('#tab-me .app-tab-dot')).toBeVisible();
+    await page.locator('#tab-me').click();
+    await expect(page.locator('#me-friends-count')).toHaveText('2');
 });

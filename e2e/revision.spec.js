@@ -18,6 +18,7 @@ test('« Réviser (n) » compte ce qui est dû aujourd’hui, et la session du j
         initCategories();
     }, { JOUR });
 
+    await page.evaluate(() => openHomeTab('today'));
     await expect(page.locator('#btn-reviser')).toContainText('(12)');
     await page.locator('#btn-reviser').click();
     expect(await visibleScreen(page)).toBe('screen-revision-hub');

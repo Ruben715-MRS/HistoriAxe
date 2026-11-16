@@ -5,14 +5,14 @@
 const { test, expect, visibleScreen } = require('./fixtures');
 
 async function ouvrir(page) {
-    await page.locator('#btn-tools').click();
+    await page.locator('#tab-atelier').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Carte physique du monde' }).click();
     await expect(page.locator('#screen-tool-physical')).toBeVisible();
     await page.waitForFunction(() => physMap && physMapReady, null, { timeout: 30_000 });
 }
 
 test('l\'écran s\'ouvre depuis l\'Atelier, sans texte non traduit, avec toutes les catégories', async ({ page }) => {
-    await page.locator('#btn-tools').click();
+    await page.locator('#tab-atelier').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Carte physique du monde' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-physical');
     await page.waitForFunction(() => physMap && physMapReady, null, { timeout: 30_000 });

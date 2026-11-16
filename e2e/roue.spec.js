@@ -21,6 +21,7 @@ async function choisir(page, famille, nom) {
 }
 
 async function ouvrirRoue(page) {
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-path').click();
     await expect(page.locator('#screen-path')).toBeVisible();
     // Niveau 4 du Monde 0, verrouillé pour un joueur tout neuf : le mini-jeu s'ouvre quand même.
@@ -31,6 +32,7 @@ async function ouvrirRoue(page) {
 }
 
 test('le bouton du mini-jeu n\'apparaît que sur le niveau 4 du Monde 0', async ({ page }) => {
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-path').click();
     await page.evaluate(() => pathOpenSheet('monde0-3'));
     await expect(page.locator('#path-sheet-wheel')).toBeHidden();

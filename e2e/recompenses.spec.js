@@ -46,24 +46,17 @@ async function jouerNiveau(page, { gagne = true, vies = 3 } = {}) {
     }
 }
 
-test('la barre des récompenses : sur l\'accueil, une ligne sous les boutons ronds (pièces sous « Boutique », sans série) ; sur la carte, pièces et série', async ({ page }) => {
-    const bar = page.locator('#screen-categories .rewards-bar');
-    await expect(bar).toBeVisible();
-    await expect(bar).toHaveClass(/is-compact/);
-    await expect(bar.locator('.rewards-btn')).toHaveCount(4);
-    await expect(bar.locator('.rewards-shop-btn .rewards-coins-n')).toHaveText('0');
-    await expect(bar.locator('.rewards-streak-n')).toHaveCount(0);
-    await expect(page.locator('#screen-categories .rewards-album-btn small')).toHaveText(/^0\/\d+$/);
-    // Une seule ligne, sous les boutons ronds.
-    const tops = await bar.locator('.rewards-btn').evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().top)));
-    expect(new Set(tops).size).toBe(1);
-    const grille = await page.locator('#quick-actions-2').boundingBox();
-    expect((await bar.boundingBox()).y).toBeGreaterThan(grille.y + grille.height - 1);
+test('la barre des récompenses vit sur la carte du Chemin (pièces, série, Boutique, Album) ; l\'accueil n\'en porte plus', async ({ page }) => {
+    await expect(page.locator('#screen-categories .rewards-bar')).toHaveCount(0);
     // Pas de série en cours : rien sur la carte du Chemin.
     await expect(page.locator('#btn-path .path-card-streak')).toHaveCount(0);
-    await page.locator('#btn-path').click();
-    await expect(page.locator('#path-rewards .rewards-bar')).toBeVisible();
+    await page.locator('#tab-path').click();
+    const bar = page.locator('#path-rewards .rewards-bar');
+    await expect(bar).toBeVisible();
+    await expect(bar.locator('.rewards-btn')).toHaveCount(4);
+    await expect(bar.locator('.rewards-coins-n')).toHaveText('0');
     await expect(page.locator('#path-rewards .rewards-streak-n')).toHaveText('0');
+    await expect(bar.locator('.rewards-album-btn small')).toHaveText(/^0\/\d+$/);
 });
 
 test('réussir un niveau du premier coup à trois étoiles : 30 pièces, qui montent et s\'enregistrent', async ({ page }) => {
@@ -169,7 +162,8 @@ test('« réduire les animations » : les valeurs finales et la carte apparaisse
 
 test('la boutique de Clio : un costume s\'achète avec les pièces, s\'enfile, et un monde pas atteint reste fermé', async ({ page }) => {
     await arrivee(page, 'orient', { coins: 130, earned: 130 });
-    await page.locator('#screen-categories .rewards-shop-btn').click();
+    await page.locator('#tab-path').click();
+    await page.locator('#path-rewards .rewards-shop-btn').click();
     expect(await visibleScreen(page)).toBe('screen-shop');
     await expect(page.locator('#shop-coins')).toHaveText('130');
     // 21 costumes de mondes, plus les 5 costumes de fête (Avent ×2, Halloween, poisson d'avril, Nouvel An chinois : offerts, jamais en vente).
@@ -200,8 +194,8 @@ test('la boutique de Clio : un costume s\'achète avec les pièces, s\'enfile, e
     expect(s.equipped.costume).toBe('costume-prehistoire');
     // Retour : la barre affiche le nouveau solde.
     await page.locator('#screen-shop .back-btn').click();
-    expect(await visibleScreen(page)).toBe('screen-categories');
-    await expect(page.locator('#screen-categories .rewards-coins-n')).toHaveText('30');
+    expect(await visibleScreen(page)).toBe('screen-path');
+    await expect(page.locator('#path-rewards .rewards-coins-n')).toHaveText('30');
 });
 
 test('un costume acheté se change à volonté', async ({ page }) => {

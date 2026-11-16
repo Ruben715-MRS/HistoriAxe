@@ -38,11 +38,15 @@ async function parcourirLesEcrans(page, surChaqueEcran) {
 
     await surChaqueEcran('accueil');
     await page.evaluate(() => showScreen('screen-categories')); await surChaqueEcran('catégories');
-    await page.locator('#btn-daily').click(); await surChaqueEcran('catégories + défis');
+    await page.evaluate(() => openHomeTab('explore')); await surChaqueEcran('explorer');
+    await page.locator('#tab-atelier').click(); await surChaqueEcran('atelier');
+    await page.locator('#tab-me').click(); await surChaqueEcran('moi');
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-challenge-portrait').click(); await surChaqueEcran('portrait du jour');
     await page.locator('#whois-options .whois-option').first().click();
     await revelationPosee(page); await surChaqueEcran('portrait du jour : révélé');
     await page.locator('#whois-continue').click();
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#theme-search-input').fill('rome');
     await page.waitForTimeout(400); await surChaqueEcran('résultats de recherche');
     await page.evaluate(() => clearThemeSearch());

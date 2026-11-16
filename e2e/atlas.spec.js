@@ -11,6 +11,7 @@ const { test, expect, visibleScreen } = require('./fixtures');
 async function ouvrirAtlas(page) {
     await page.waitForFunction(() => window.bdd && window.bdd.some(c => (c.themes || []).some(t => t.id === 'thm_aut')), null, { timeout: 45_000 });
     await page.evaluate(() => showScreen('screen-categories'));
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#btn-atlas').click();
     await page.waitForFunction(() => typeof atlasModel !== 'undefined' && atlasModel !== null, null, { timeout: 30_000 });
 }

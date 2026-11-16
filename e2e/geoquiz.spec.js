@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function openQuiz(page) {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Quiz des pays' }).click();
     expect(await visibleScreen(page)).toBe('screen-geoquiz');
 }

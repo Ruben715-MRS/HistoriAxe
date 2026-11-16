@@ -47,6 +47,7 @@ async function arrivee(page, worldId, extra = {}) {
 }
 
 async function ouvrirCarte(page) {
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-path').click();
     await expect(page.locator('#screen-path')).toBeVisible();
 }
@@ -67,6 +68,7 @@ async function jouerNiveau(page, { gagne = true, vies = 3 } = {}) {
 
 test('un joueur neuf commence par le Monde 0 ; les mondes suivants sont fermés, et seul le prochain est dessiné', async ({ page }) => {
     await progression(page, null);
+    await page.evaluate(() => openHomeTab('today'));
     await expect(page.locator('#btn-path')).toBeVisible();
     await expect(page.locator('#btn-path .resume-card-title')).toContainText('Premiers pas sur la frise');
     await ouvrirCarte(page);

@@ -2,6 +2,7 @@
 const { test, expect } = require('./fixtures');
 
 test('accueil : la carte « Récits » propose le dernier récit paru et l’ouvre', async ({ page }) => {
+    await page.evaluate(() => openHomeTab('today'));
     const carte = page.locator('.recits-home-card');
     await expect(carte).toBeVisible();
     await expect(carte).toContainText('Nouveau récit');
@@ -16,7 +17,7 @@ test('accueil : la carte « Récits » propose le dernier récit paru et l’ouv
 });
 
 test('lecteur : chapitres, fiches et cartes (La chute de Constantinople, depuis la liste)', async ({ page }) => {
-    await page.locator('#btn-tools').click();
+    await page.locator('#tab-atelier').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Récits' }).click();
     await page.locator('#recits-list .recit-card', { hasText: 'Constantinople' }).click();
     await expect(page.locator('#recit-article .recit-title')).toHaveText('La chute de Constantinople');
@@ -45,6 +46,7 @@ test('lecteur : chapitres, fiches et cartes (La chute de Constantinople, depuis 
 });
 
 test('fin du récit : le quiz porte sur les événements du récit et « Retour » ramène au récit', async ({ page }) => {
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('.recits-home-card').click();
     await page.locator('#recit-dots .recit-dot').last().click();
     await expect(page.locator('#recit-bar-title')).toHaveText(/Épilogue/);
@@ -56,7 +58,7 @@ test('fin du récit : le quiz porte sur les événements du récit et « Retour 
 });
 
 test('Atelier : le groupe « Lire » mène à la liste des récits', async ({ page }) => {
-    await page.locator('#btn-tools').click();
+    await page.locator('#tab-atelier').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Récits' }).click();
     await expect(page.locator('#screen-recits')).toBeVisible();
     await expect(page.locator('#recits-list .recit-card')).toHaveCount(10);

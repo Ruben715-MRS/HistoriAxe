@@ -102,7 +102,7 @@ test('élève : rejoint, attend, joue le paquet de l\'enseignant sans éliminati
 
     // Rejoindre une séance se fait depuis l'écran Équipe : il n'y a plus de bouton à part parmi les défis.
     await page.evaluate(() => { showScreen('screen-categories'); initCategories(); });
-    await page.locator('#btn-daily').click();
+    await page.evaluate(() => openHomeTab('today'));
     await expect(page.locator('#btn-challenge-class')).toHaveCount(0);
     await page.evaluate(() => openTeam('screen-categories'));
     await expect(page.locator('#team-class-form')).toBeVisible();

@@ -364,6 +364,39 @@ reçoit au plus trois rappels, pas une semaine de relances. Ids 1010-1012, annul
 les autres rappels quand le réglage Notifications est désactivé ; sans effet sur le web
 (voir « Rétention »). Le seuil, l'heure et l'horizon sont dans `SRS.planReminders`.
 
+## Navigation : cinq lieux et une barre d'onglets
+
+Tout partait d'un seul accueil (une vingtaine d'entrées de même poids) et y revenait. L'app se range maintenant
+en **cinq lieux**, toujours visibles dans une barre d'onglets (`#app-tabbar`, `js/app/tabs.js`) :
+
+| Onglet | Ce qu'on y fait | Ce qui s'y range |
+|---|---|---|
+| **Aujourd'hui** (`#tab-today`) | jouer tout de suite | Reprendre (`#btn-resume`), les défis du jour (`#home-challenges`), les révisions dues (`#btn-reviser`), le prochain niveau du Chemin (`#btn-path`), le récit à lire |
+| **Explorer** (`#tab-explore`) | choisir quoi apprendre | la recherche, les raccourcis Atlas, Favoris, Récits, Découvrir (`#home-chips`), les catégories (`#cat-grid`) |
+| **Chemin** (`#tab-path`) | progresser pas à pas | le Chemin du Temps, avec la Boutique, l'Album et les pièces (`#path-rewards`) |
+| **Atelier** (`#tab-atelier`) | s'amuser et s'outiller | la Salle de jeux en tête, puis les outils |
+| **Moi** (`#tab-me`, `#screen-me`) | suivre et régler | le compte, le grade, Profil et trophées, la ligue, la progression, les amis, l'équipe, les réglages |
+
+- **« Aujourd'hui » et « Explorer » sont deux vues du même écran** (`#screen-categories`, attribut `data-home-tab`,
+  variable `homeTab`). Tout le code qui « revient à l'accueil » par `showScreen('screen-categories')` retrouve ainsi
+  la vue d'où l'on venait : après un défi, « Aujourd'hui » ; après une liste de thèmes, « Explorer ».
+  `openHomeTab('today' | 'explore')` choisit la vue.
+- **La barre suit l'écran visible**, pas les appels à `showScreen` (un `MutationObserver` sur la classe des écrans) :
+  elle n'apparaît que sur les écrans listés dans `TAB_SCREENS`, et disparaît en partie, dans une leçon ou un outil.
+  Un écran partagé (Boutique, Amis, Récits…) garde allumé l'onglet d'où l'on vient.
+- **Trois dispositions, une seule barre** : en bas sur téléphone et tablette debout ; en colonne de 220 px à gauche
+  à partir de 1 024 px de large ; en rail d'icônes à gauche sur un téléphone couché. La variable CSS `--tabbar-left`
+  décale ce qui est fixé au bord gauche (le bouton retour).
+- **La racine d'un onglet n'a pas de flèche de retour** (Atelier, carte des mondes) : on en sort par la barre.
+- **Les profils** (`js/viewProfileCore.js`) choisissent les onglets (`tabs`), le contenu de « Aujourd'hui »
+  (`todayItems`) et les raccourcis d'« Explorer » (`exploreItems`). Le profil « Concours » remplace l'onglet Chemin
+  par **Réviser** et n'affiche ni défis ni Chemin.
+- **Une action mise en avant** en tête de « Aujourd'hui » (carte bleu nuit) : reprendre le dernier thème ; à défaut,
+  le prochain niveau du Chemin ; à défaut, « Choisissez un premier thème ».
+- Une pastille sur l'onglet « Aujourd'hui » reste allumée tant qu'un défi classé du jour reste à jouer
+  (`refreshTabBadges`).
+- Les tuiles de catégories portent leur texte **sous** l'image (`.cat-tile`) : lisible sur toutes les photos.
+
 ## L'écran des modes et « Reprendre »
 
 L'écran des modes d'un thème tenait 18 cartes sur 3 500 px : « Classique », le
@@ -384,7 +417,7 @@ Tout est déplié par défaut ; un groupe replié le reste d'une visite à l'aut
 (`MODES_GROUPS_KEY`, `initModesGroups`). Les identifiants `#mode-card-*` n'ont pas
 changé. Mesuré : 2 580 px au lieu de 3 540, « Classique » à 344 px.
 
-L'écran des catégories affiche une carte **Reprendre** vers le dernier thème
+L'onglet « Aujourd'hui » affiche en tête une carte **Reprendre** vers le dernier thème
 ouvert (`lastThemeSave` dans `openThemeAt`, clé `LAST_THEME_KEY`, propre à
 l'appareil et hors synchronisation). Elle ouvre le thème là où on l'avait
 laissé : choix des axes s'il en a, sinon écran des modes. L'écran d'accueil

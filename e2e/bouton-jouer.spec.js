@@ -3,7 +3,7 @@
 const { test, expect } = require('./fixtures');
 test('le bouton « Jouer » reste centré quand on l\'appuie (pas de saut vers le bas-droite) et lance la partie au premier clic', async ({ page }) => {
     await page.evaluate(() => { markRecapShownThisWeek(); showScreen('screen-categories'); initCategories(); });
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Snake' }).click();
     const btn = page.locator('#snake-start'); await page.waitForTimeout(1000);
     const before = await btn.boundingBox();

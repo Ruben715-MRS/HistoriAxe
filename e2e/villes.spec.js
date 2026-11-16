@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function openCities(page) {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Villes du monde' }).click();
     expect(await visibleScreen(page)).toBe('screen-cities');
 }
@@ -31,7 +31,7 @@ async function answer(page, right) {
 }
 
 test('« Villes du monde » est une carte de « Jeux géographiques », première section de la Salle de jeux', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     const sections = await page.locator('#screen-arcade .games-section h3').allTextContents();
     expect(sections[0]).toBe('Jeux géographiques');
     expect(sections).not.toContain('Villes du monde');

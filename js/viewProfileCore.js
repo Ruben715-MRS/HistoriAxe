@@ -22,59 +22,50 @@
     const PROFILES = ['culture', 'scolaire', 'concours'];
     const DEFAULT_PROFILE = 'culture';
 
-    // Les boutons ronds de l'accueil, par rangée. Les clés sont lues par js/app/categories.js.
-    // Tout public et Scolaire : la première rangée, ce qu'on fait chaque jour (les Défis en tête, qui comptent dans les
-    // classements) ; la seconde, l'exploration.
-    const ALL_ROW_1 = ['daily', 'resume', 'revision', 'arcade'];
-    const ALL_ROW_2 = ['discover', 'tools', 'atlas', 'favoris'];
+    // L'app se range en cinq lieux, les onglets de la barre de navigation (js/app/tabs.js). Le profil choisit le
+    // troisième : le Chemin du Temps, ou « Réviser » quand on prépare un concours.
+    const TABS = ['today', 'explore', 'path', 'atelier', 'me'];
+    const TABS_CONCOURS = ['today', 'explore', 'revision', 'atelier', 'me'];
 
-    // recitsCard : la carte « Récits » de l'accueil (js/app/recits.js), le récit à lire ou à reprendre.
+    // Ce que montre l'onglet « Aujourd'hui », de haut en bas (js/app/categories.js) : `resume` (le dernier thème
+    // ouvert), `challenges` (les défis du jour, qui comptent dans les classements), `revision` (les événements dus),
+    // `path` (le prochain niveau du Chemin), `recits` (le récit à lire ou à reprendre).
+    const TODAY_ALL = ['resume', 'challenges', 'revision', 'path', 'recits'];
+    // Les raccourcis de l'onglet « Explorer », sous la recherche : l'Atlas, les favoris, les récits, le tirage au hasard.
+    const EXPLORE_ALL = ['atlas', 'favoris', 'recits', 'discover'];
+
     const LAYOUTS = {
-        // Accueil complet, tel qu'il était : aucun élément masqué. C'est aussi le profil des joueurs existants.
+        // Tout public : tout est là. C'est aussi le profil des joueurs existants.
         culture: {
-            row1: ALL_ROW_1,
-            row2: ALL_ROW_2,
-            row3: [],
+            tabs: TABS,
+            todayItems: TODAY_ALL,
+            exploreItems: EXPLORE_ALL,
             today: false,
-            rewardsBar: true,
-            pathCard: true,
-            recitsCard: true,
             league: true,
             greeting: true,
-            moreInProfile: [],
-            // Salle de jeux et Atlas sont déjà sur l'accueil : le groupe ne se répète pas dans l'Atelier.
-            atelierHidden: ['play']
+            moreInProfile: []
         },
-        // Préparer un concours : quatre boutons, un accueil sans jeu. Défis et Hasard se retrouvent avec le profil
-        // « Culture générale » ; la Salle de jeux et l'Atlas sont dans l'Atelier ; le Chemin, les pièces et le reste
-        // sont dans « Profil et Trophées ».
+        // Préparer un concours : un « Aujourd'hui » sans jeu (ni défis ni Chemin), et « Réviser » en onglet à la place
+        // du Chemin. Défis et Hasard se retrouvent avec le profil « Tout public » ; la Salle de jeux et l'Atlas sont
+        // dans l'Atelier ; le Chemin, les pièces et le reste sont dans « Profil et trophées » (onglet Moi).
         concours: {
-            row1: ['favoris', 'revision', 'tools', 'resume'],
-            row2: [],
-            row3: [],
+            tabs: TABS_CONCOURS,
+            todayItems: ['resume', 'revision', 'recits'],
+            exploreItems: ['favoris', 'recits'],
             today: false,
-            rewardsBar: false,
-            pathCard: false,
-            recitsCard: true,
             league: false,
             greeting: false,
-            moreInProfile: ['path', 'shop', 'album', 'friends', 'team', 'league'],
-            // Ici, la Salle de jeux et l'Atlas ne sont pas sur l'accueil : ils restent dans l'Atelier.
-            atelierHidden: []
+            moreInProfile: ['path', 'shop', 'album', 'friends', 'team', 'league']
         },
-        // Programmes scolaires : même accueil que « Culture générale », avec les programmes en tête des catégories.
+        // Programmes scolaires : mêmes onglets que « Tout public », avec les programmes en tête des catégories.
         scolaire: {
-            row1: ALL_ROW_1,
-            row2: ALL_ROW_2,
-            row3: [],
+            tabs: TABS,
+            todayItems: TODAY_ALL,
+            exploreItems: EXPLORE_ALL,
             today: false,
-            rewardsBar: true,
-            pathCard: true,
-            recitsCard: true,
             league: true,
             greeting: true,
-            moreInProfile: [],
-            atelierHidden: ['play']
+            moreInProfile: []
         }
     };
 
@@ -115,26 +106,26 @@
     const TOURS = {
         culture: [
             { id: 'welcome', target: null },
-            { id: 'daily_or_categories', target: '#btn-daily' },
+            { id: 'daily_or_categories', target: '#home-challenges' },
             { id: 'revise', target: '#btn-reviser' },
-            { id: 'more', target: '#quick-actions-2' },
-            { id: 'rewards', target: '.rewards-bar' },
             { id: 'path', target: '#btn-path' },
-            { id: 'profile', target: '.profile-btn' }
+            { id: 'more', target: '#tab-explore' },
+            { id: 'rewards', target: '#tab-path' },
+            { id: 'profile', target: '#tab-me' }
         ],
         scolaire: [
             { id: 'welcome_scolaire', target: null },
-            { id: 'daily_or_categories', target: '#btn-daily' },
+            { id: 'daily_or_categories', target: '#home-challenges' },
             { id: 'revise', target: '#btn-reviser' },
-            { id: 'more', target: '#quick-actions-2' },
-            { id: 'rewards', target: '.rewards-bar' },
             { id: 'path', target: '#btn-path' },
-            { id: 'profile', target: '.profile-btn' }
+            { id: 'more', target: '#tab-explore' },
+            { id: 'rewards', target: '#tab-path' },
+            { id: 'profile', target: '#tab-me' }
         ],
         concours: [
             { id: 'welcome_concours', target: null },
-            { id: 'concours_rows', target: '#quick-actions-1' },
-            { id: 'profile_concours', target: '.profile-btn' }
+            { id: 'concours_rows', target: '#tab-explore' },
+            { id: 'profile_concours', target: '#tab-me' }
         ]
     };
 

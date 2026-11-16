@@ -18,13 +18,13 @@ async function choisirCategorie(page, valeur) {
 }
 
 async function ouvrir(page, texte) {
-    await page.locator('#btn-tools').click();
+    await page.locator('#tab-atelier').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
     await page.locator('#screen-tools .arcade-card', { hasText: texte }).click();
 }
 
 test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes (profil « Culture générale » : sans « Jeux et exploration ») et revient', async ({ page }) => {
-    await page.locator('#btn-tools').click();
+    await page.locator('#tab-atelier').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
     await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(37);
     await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
@@ -41,7 +41,9 @@ test('l\'Atelier s\'ouvre depuis les catégories, range ses entrées en groupes 
     expect(await visibleScreen(page)).toBe('screen-tool-roman');
     await page.locator('#screen-tool-roman .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tools');
-    await page.locator('#screen-tools .back-btn').click();
+    // L'Atelier est la racine d'un onglet : on en sort par la barre, pas par une flèche de retour.
+    await expect(page.locator('#screen-tools > .back-btn')).toBeHidden();
+    await page.locator('#tab-today').click();
     expect(await visibleScreen(page)).toBe('screen-categories');
 });
 
@@ -190,6 +192,7 @@ test('périodes : onze découpages au choix, et la même année vue dans chacun'
 });
 
 test('depuis le Chemin : le niveau 3 propose l\'outil des ères, le niveau 5 celui des chiffres romains, et rendent la main', async ({ page }) => {
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-path').click();
     await page.evaluate(() => pathOpenSheet('monde0-3'));
     await expect(page.locator('#path-sheet-game-2')).toContainText('convertir une année');
@@ -250,6 +253,7 @@ test('atlas des pays : un bouton « Jouer sur Histoire de … » entre la fiche 
 test('Découvrir › Pays : un pays au hasard dans l\'Atlas, « Un autre pays » en bas, et le retour aux catégories', async ({ page }) => {
     await page.waitForFunction(() => window.bdd && window.bdd.some(c => (c.themes || []).some(t => t.id === 'thm_aut')), null, { timeout: 45_000 });
     await page.evaluate(() => { markRecapShownThisWeek(); showScreen('screen-categories'); initCategories(); });
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#btn-discover').click();
     await page.locator('#btn-discover-country').click();
     await expect(page.locator('#screen-tool-countries')).toBeVisible();
@@ -281,6 +285,7 @@ test('Découvrir › Pays : le 14 juillet, la France d\'abord, avec la bannière
     await page.clock.setFixedTime(new Date('2026-07-14T10:00:00'));
     await page.waitForFunction(() => window.bdd && window.bdd.some(c => (c.themes || []).some(t => t.id === 'thm_aut')), null, { timeout: 45_000 });
     await page.evaluate(() => { markRecapShownThisWeek(); showScreen('screen-categories'); initCategories(); });
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#btn-discover').click();
     await page.locator('#btn-discover-country').click();
     await expect(page.locator('#tool-countries-fiche .tool-countries-name')).toContainText('France', { timeout: 30_000 });
@@ -462,7 +467,7 @@ test('cartes historiques : le curseur montre tout ce qui existe à une date', as
 test('chronologie des chefs d’État : de Clovis à Macron, barres de dynastie, recherche par nom', async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
-    await page.locator('#btn-tools').click();
+    await page.locator('#tab-atelier').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chronologie des chefs d’État' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-leaders');
     const rows = page.locator('#leaders-list .leader-row');
@@ -492,7 +497,7 @@ test('chronologie des chefs d’État : de Clovis à Macron, barres de dynastie,
 test('chronologie : un régime parlementaire propose les chefs du gouvernement, les chefs d’État restent par défaut', async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
-    await page.locator('#btn-tools').click();
+    await page.locator('#tab-atelier').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chronologie des chefs d’État' }).click();
     const rows = page.locator('#leaders-list .leader-row');
     await expect(page.locator('#leaders-mode-vice')).toBeHidden();
@@ -526,7 +531,7 @@ test('chronologie : un régime parlementaire propose les chefs du gouvernement, 
 test('chronologie : les États-Unis proposent les vice-présidents, en couleur selon le parti', async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
-    await page.locator('#btn-tools').click();
+    await page.locator('#tab-atelier').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chronologie des chefs d’État' }).click();
     const rows = page.locator('#leaders-list .leader-row');
     await page.locator('#leaders-country').selectOption('etats_unis');
@@ -550,7 +555,7 @@ test('chronologie : les États-Unis proposent les vice-présidents, en couleur s
 test('chronologie : la Chine propose les secrétaires généraux du Parti', async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
-    await page.locator('#btn-tools').click();
+    await page.locator('#tab-atelier').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Chronologie des chefs d’État' }).click();
     const rows = page.locator('#leaders-list .leader-row');
     await page.locator('#leaders-country').selectOption('chine');
@@ -565,7 +570,7 @@ test('chronologie : la Chine propose les secrétaires généraux du Parti', asyn
 
 test('généalogie biblique : déplier une branche qui dépasse l\'écran déplace la vue vers ses enfants ; « tout déplier » ne bouge pas la vue', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.locator('#btn-tools').click();
+    await page.locator('#tab-atelier').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Généalogie biblique' }).click();
     await page.locator('#gen-dir').click(); // vertical : les enfants descendent, la vue doit suivre vers le bas
     await page.locator('#gen-stage .gen-card[data-id="cain"] .gen-toggle').click();
@@ -587,7 +592,7 @@ test('généalogie biblique : déplier une branche qui dépasse l\'écran dépla
 
 test('généalogie biblique, à l\'horizontale : déplier une branche fait défiler vers la droite jusqu\'à ses enfants', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.locator('#btn-tools').click();
+    await page.locator('#tab-atelier').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Généalogie biblique' }).click();
     await expect(page.locator('#gen-stage.is-vertical')).toHaveCount(0);
     await page.locator('#gen-stage .gen-card[data-id="cain"] .gen-toggle').click();
@@ -896,7 +901,7 @@ test('citations : une phrase apocryphe le dit sur sa fiche, sans lien quand l\'a
 
 test('Les dix épreuves d\'Abraham : les deux avis dans le menu, chacun numéroté de 1 à 10', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
-    await page.locator('#btn-tools').click();
+    await page.locator('#tab-atelier').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Commandements et principes' }).click();
     await page.locator('#tool-commandments-tab-epreuves').click();
     await expect(page.locator('#tool-commandments-tab-epreuves')).toHaveAttribute('aria-pressed', 'true');
@@ -910,7 +915,7 @@ test('Les dix épreuves d\'Abraham : les deux avis dans le menu, chacun numérot
 
 test('mesures : le bouton A / א passe les noms d\'unités et des avis en hébreu, dans les trois domaines', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
-    await page.locator('#btn-tools').click();
+    await page.locator('#tab-atelier').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Poids et mesures bibliques' }).click();
     await page.locator('#measures-lang-he').click();
     await expect(page.locator('#measures-lang-he')).toHaveAttribute('aria-pressed', 'true');
@@ -932,7 +937,7 @@ test('mesures : le bouton A / א passe les noms d\'unités et des avis en hébre
 
 test('superficies : le beit seah vaut 576 m² avec Rav Naé, et l\'onglet propose les trois avis', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
-    await page.locator('#btn-tools').click();
+    await page.locator('#tab-atelier').click();
     await page.locator('#screen-tools .arcade-card', { hasText: 'Poids et mesures bibliques' }).click();
     await page.locator('#tool-measures-tab-surfaces').click();
     await expect(page.locator('#tool-measures-tab-surfaces')).toHaveAttribute('aria-pressed', 'true');

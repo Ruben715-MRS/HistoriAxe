@@ -1,29 +1,29 @@
 // Extrait de l'ancien js/app.js — Écrans des catégories et des sous-catégories.
 // Découpage mécanique : les fichiers se chargent dans l'ordre d'index.html, qui est celui du fichier d'origine
 // (tout reste global ; une fonction ou un `let` d'un fichier est visible des suivants).
-// Un bouton rond de la grille d'accueil : pastille, emoji, légende. Les identifiants (#btn-…) sont ceux
-// que visent les tests et le reste de l'app ; `attrs` ajoute les attributs propres à un bouton (aria-…).
 function quickLabel(key, fallback) {
     return typeof t === 'function' ? t(key) : fallback;
 }
 
-function quickAction(id, emoji, label, attrs = '', disabled = false, badge = false) {
-    return `<div class="quick-action${disabled ? ' is-disabled' : ''}" id="${id}" role="button" tabindex="0"${disabled ? ' aria-disabled="true"' : ''} ${attrs}>
-                        <div class="quick-action-circle"><span class="quick-action-emoji" aria-hidden="true">${emoji}</span>${badge ? '<span class="quick-action-badge" aria-hidden="true"></span>' : ''}</div>
-                        <span class="quick-action-label">${label}</span>
-                    </div>`;
+// Une ligne de l'accueil : pastille, titre, sous-titre, chevron. Les identifiants (#btn-…) sont ceux que visent
+// les tests et le reste de l'app.
+function homeLine(id, emoji, title, sub) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'home-line';
+    btn.id = id;
+    btn.innerHTML = `<span class="home-line-icon" aria-hidden="true">${emoji}</span>
+        <span class="home-line-text"><strong></strong><small></small></span>
+        <span class="home-line-chevron" aria-hidden="true">›</span>`;
+    btn.querySelector('strong').textContent = title;
+    btn.querySelector('small').textContent = sub || '';
+    if (!sub) btn.querySelector('small').remove();
+    return btn;
 }
 
-// Les volets dépliés sous la grille (Défis, Hasard) : un seul ouvert à la fois. `keepPicker` : le volet qu'on ouvre.
-const HOME_PICKERS = [['#discover-picker', '#btn-discover'], ['#challenge-picker', '#btn-daily']];
-function closePickersExcept(root, keepPicker) {
-    HOME_PICKERS.forEach(([pickerSel, btnSel]) => {
-        if (pickerSel === keepPicker) return;
-        const picker = root.querySelector(pickerSel);
-        if (picker) picker.classList.add('hidden');
-        const btn = root.querySelector(btnSel);
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-    });
+// Un raccourci de l'onglet « Explorer » (Atlas, Favoris, Récits, Au hasard) : une pastille sur une ligne qui passe à la suivante.
+function homeChip(id, emoji, label, attrs = '') {
+    return `<button type="button" class="home-chip" id="${id}" ${attrs}><span aria-hidden="true">${emoji}</span> <span>${escapeHtml(label)}</span></button>`;
 }
 
 // Les défis du moment, joués ou non sur cet appareil : le Quiz historique du jour (premier essai enregistré, js/daily.js), le
@@ -43,16 +43,13 @@ function homeChallengesStatus() {
 }
 
 function refreshHomeChallenges() {
-    const btn = document.getElementById('btn-daily');
-    if (!btn) return;
+    if (typeof refreshTabBadges === 'function') refreshTabBadges();
+    const count = document.getElementById('home-challenges-count');
+    if (!count) return;
     const status = homeChallengesStatus();
     const left = ['daily', 'geo', 'weekly'].filter((k) => !status[k]).length;
-    btn.classList.toggle('is-pending', left > 0);
-    btn.classList.toggle('is-done', left === 0);
-    const badge = btn.querySelector('.quick-action-badge');
-    if (badge) badge.textContent = left > 0 ? String(left) : '✓';
-    const label = quickLabel('categories.special_challenges', 'Défis');
-    btn.setAttribute('aria-label', left > 0 ? t('categories.challenges_left_aria', { label, n: left }) : t('categories.challenges_done_aria', { label }));
+    count.textContent = left > 0 ? t('categories.challenges_left', { n: left }) : t('categories.challenges_all_done');
+    count.classList.toggle('is-done', left === 0);
     [['daily', '#btn-challenge-daily'], ['geo', '#btn-challenge-geo-daily'], ['weekly', '#btn-challenge-weekly']].forEach(([k, sel]) => {
         const el = document.querySelector(sel + ' .challenge-status');
         if (!el) return;
@@ -103,14 +100,27 @@ function initCategories() {
     const profile = currentViewProfile();
     const layout = ViewProfile.layout(profile);
     document.body.dataset.viewProfile = profile;
-    // L'Atelier : les groupes déjà présents sur l'accueil du profil sont masqués (voir atelierHidden dans js/viewProfileCore.js).
-    document.querySelectorAll('[data-tools-group]').forEach((g) => {
-        g.classList.toggle('hidden', layout.atelierHidden.indexOf(g.dataset.toolsGroup) !== -1);
-    });
+    if (typeof renderTabBar === 'function') renderTabBar();
+    const screen = document.getElementById('screen-categories');
     const container = document.getElementById('categories-container');
-    if (!container) return;
+    if (!container || !screen) return;
+    const view = (typeof homeTab !== 'undefined' && homeTab === 'explore') ? 'explore' : 'today';
+    screen.dataset.homeTab = view;
     container.innerHTML = '';
-    container.className = 'w-full max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop space-y-lg md:space-y-xl mt-sm md:mt-xl pb-32';
+    container.className = 'home-view home-view-' + view;
+
+    // L'en-tête : le nom de la vue, et la date du jour au-dessus de « Aujourd'hui ».
+    const titleEl = document.getElementById('home-title');
+    if (titleEl) titleEl.textContent = t('tabs.' + view);
+    const dateEl = document.getElementById('home-date');
+    if (dateEl) {
+        const lang = (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr';
+        dateEl.textContent = view === 'today' ? new Date().toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+        dateEl.classList.toggle('hidden', view !== 'today');
+    }
+    const streakBadge = document.getElementById('header-streak-badge');
+    if (streakBadge) streakBadge.classList.toggle('home-head-off', view !== 'today');
+    document.getElementById('home-search').classList.toggle('hidden', view !== 'explore');
 
     const currentBdd = window.bdd || bdd || [];
     const nonCustomCategories = currentBdd.filter(c => c && !c.isCustomCategory);
@@ -130,38 +140,133 @@ function initCategories() {
         return;
     }
 
-    // « Réviser (n) » : n = ce qui est dû AUJOURD'HUI (js/srs.js), pas la liste des points faibles.
-    const weakCount = (typeof getDueSummary === 'function') ? getDueSummary().due : 0;
+    if (view === 'today') renderHomeToday(container, layout);
+    else renderHomeExplore(container, layout, profile, currentBdd);
+}
+
+// --- ONGLET « AUJOURD'HUI » ---
+// Une seule action mise en avant (reprendre le dernier thème ; à défaut, le prochain niveau du Chemin ; à défaut,
+// choisir un thème), puis ce qui est propre au jour : les défis, les révisions dues, le Chemin, le récit.
+function renderHomeToday(container, layout) {
+    const items = layout.todayItems;
+    const has = (k) => items.indexOf(k) !== -1;
+    renderHomeHeader(container, layout);
+
+    const resume = has('resume') ? resumeTarget() : null;
+    const pathOn = has('path') && typeof renderPathCard === 'function' && typeof PathCore !== 'undefined';
+    if (resume) {
+        const hero = document.createElement('button');
+        hero.type = 'button';
+        hero.className = 'home-hero';
+        hero.id = 'btn-resume';
+        hero.setAttribute('aria-label', t('categories.resume') + ' : ' + resume.theme.nom);
+        hero.innerHTML = `<small class="home-hero-kicker">${escapeHtml(t('categories.resume'))}</small>
+            <strong class="home-hero-title"></strong>
+            <span class="home-hero-cta"><span aria-hidden="true">▶</span> ${escapeHtml(t('categories.hero_continue'))}</span>`;
+        hero.querySelector('.home-hero-title').textContent = resume.theme.nom;
+        hero.onclick = () => openThemeAt(resume.ci, resume.si, resume.ti);
+        container.appendChild(hero);
+    } else if (!pathOn) {
+        // Ni thème à reprendre ni Chemin (profil « Concours », premier jour) : la première chose à faire est de choisir un thème.
+        const hero = document.createElement('button');
+        hero.type = 'button';
+        hero.className = 'home-hero';
+        hero.id = 'btn-start';
+        hero.innerHTML = `<small class="home-hero-kicker">${escapeHtml(t('categories.hero_start_kicker'))}</small>
+            <strong class="home-hero-title">${escapeHtml(t('categories.hero_start_title'))}</strong>
+            <span class="home-hero-cta">${escapeHtml(t('tabs.explore'))} <span aria-hidden="true">›</span></span>`;
+        hero.onclick = () => openHomeTab('explore', 'forward');
+        container.appendChild(hero);
+    }
+    // Sans thème à reprendre, le Chemin est l'action du jour : sa carte monte en tête, habillée comme telle.
+    if (pathOn && !resume) {
+        renderPathCard(container);
+        const card = container.querySelector('#btn-path');
+        if (card) card.classList.add('is-hero');
+    }
+
+    if (has('challenges')) {
+        const section = document.createElement('section');
+        section.className = 'home-challenges';
+        section.id = 'home-challenges';
+        section.setAttribute('aria-labelledby', 'home-challenges-title');
+        section.innerHTML = `
+        <div class="home-section-head">
+            <h2 class="home-section-title" id="home-challenges-title">${escapeHtml(t('categories.challenges_title'))}</h2>
+            <span class="home-section-count" id="home-challenges-count"></span>
+        </div>
+        <div class="challenge-picker" id="challenge-picker">
+            <button type="button" class="challenge-picker-btn" id="btn-challenge-daily">
+                <span class="challenge-picker-icon" aria-hidden="true">⏳</span>
+                <span>${t('categories.special_daily')}</span>
+                <small class="challenge-status"></small>
+            </button>
+            <button type="button" class="challenge-picker-btn" id="btn-challenge-geo-daily">
+                <span class="challenge-picker-icon" aria-hidden="true">🌍</span>
+                <span>${t('categories.special_geo_daily')}</span>
+                <small class="challenge-status"></small>
+            </button>
+            <button type="button" class="challenge-picker-btn" id="btn-challenge-weekly">
+                <span class="challenge-picker-icon" aria-hidden="true">🗓️</span>
+                <span>${t('categories.special_weekly')}</span>
+                <small class="challenge-status"></small>
+            </button>
+            <button type="button" class="challenge-picker-btn portrait-day-btn hidden" id="btn-challenge-portrait">
+                <span class="challenge-picker-icon" aria-hidden="true">🖼️</span>
+                <span class="portrait-day-text">
+                    <span class="portrait-day-title">${t('whois.daily_title')}</span>
+                    <small class="portrait-day-status" id="portrait-day-status"></small>
+                </span>
+            </button>
+        </div>`;
+        container.appendChild(section);
+        section.querySelector('#btn-challenge-daily').onclick = () => startDailyChallenge();
+        section.querySelector('#btn-challenge-weekly').onclick = () => startGeoQuizWeeklyFrom('screen-categories');
+        // Quiz géographique du jour : le défi quotidien du Quiz des pays, lancé directement d'ici
+        // (le retour ramène à l'accueil, comme pour le Quiz historique du jour).
+        section.querySelector('#btn-challenge-geo-daily').onclick = () => startGeoQuizDailyFrom('screen-categories');
+        // Portrait du jour : un compagnon non classé du Défi du jour, qui n'apparaît que si la base a des portraits.
+        const btnPortrait = section.querySelector('#btn-challenge-portrait');
+        btnPortrait.onclick = () => startPortraitOfTheDay();
+        refreshPortraitDayButton(btnPortrait);
+    }
+
+    if (has('revision')) {
+        // n = ce qui est dû AUJOURD'HUI (js/srs.js), pas la liste des points faibles.
+        const due = (typeof getDueSummary === 'function') ? getDueSummary().due : 0;
+        const line = homeLine('btn-reviser', '🧠', `${quickLabel('categories.special_revision', 'Réviser')} (${due})`,
+            due > 0 ? t('categories.revise_due', { n: due }) : t('categories.revise_none'));
+        line.classList.toggle('is-due', due > 0);
+        line.onclick = () => showScreen('screen-revision-hub');
+        container.appendChild(line);
+    }
+
+    // Le Chemin du Temps, quand il n'est pas déjà en tête.
+    if (pathOn && resume) renderPathCard(container);
+
+    // Le récit à lire ou à reprendre (js/app/recits.js).
+    if (has('recits') && typeof renderRecitsHomeCard === 'function') renderRecitsHomeCard(container);
+
+    refreshHomeChallenges();
+}
+
+// --- ONGLET « EXPLORER » ---
+// La recherche (dans la page, au-dessus), une ligne de raccourcis, puis les catégories.
+function renderHomeExplore(container, layout, profile, currentBdd) {
+    const items = layout.exploreItems;
+    const has = (k) => items.indexOf(k) !== -1;
     const favCount = (typeof favoritesLoad === 'function') ? favoritesLoad().length : 0;
 
-    renderHomeHeader(container, layout);
-    // « Reprendre » est un bouton rond permanent : sans dernier thème, il reste affiché mais renvoie un message.
-    const resume = resumeTarget();
-    const resumeAttrs = resume
-        ? `aria-label="${escapeHtml(t('categories.resume') + ' : ' + resume.theme.nom)}" title="${escapeHtml(resume.theme.nom)}"`
-        : '';
-
-    // --- QUICK ACTION GRID ---
-    // Chaque bouton rond, par clé ; la disposition de chaque profil choisit lesquels s'affichent, et dans quel ordre.
-    const quick = {
-        favoris: quickAction('btn-favoris', '⭐', `${quickLabel('categories.special_favorites', 'Favoris')} (${favCount})`),
-        // « Défis » brille et porte le nombre de défis restants tant qu'il en reste à jouer (voir refreshHomeChallenges).
-        daily: quickAction('btn-daily', '🎯', quickLabel('categories.special_challenges', 'Défis'), 'aria-expanded="false" aria-controls="challenge-picker"', false, true),
-        discover: quickAction('btn-discover', '🎲', quickLabel('categories.special_discover', 'Hasard'), 'aria-expanded="false" aria-controls="discover-picker"'),
-        resume: quickAction('btn-resume', '▶️', quickLabel('categories.resume', 'Reprendre'), resumeAttrs, !resume),
-        revision: quickAction('btn-reviser', '🧠', `${quickLabel('categories.special_revision', 'Réviser')} (${weakCount})`),
-        // « Jeux » (court, sur une ligne) : le titre complet « Salle de jeux » est dans l'infobulle.
-        arcade: quickAction('btn-arcade', '🕹️', quickLabel('categories.qa_arcade', 'Jeux'), `title="${escapeHtml(quickLabel('arcade.title', 'Salle de jeux'))}"`),
-        tools: quickAction('btn-tools', '🛠️', quickLabel('tools.title', 'Atelier')),
-        atlas: quickAction('btn-atlas', '🗺️', quickLabel('categories.special_atlas', 'Atlas'))
+    const chips = {
+        atlas: homeChip('btn-atlas', '🗺️', quickLabel('categories.special_atlas', 'Atlas')),
+        favoris: homeChip('btn-favoris', '⭐', `${quickLabel('categories.special_favorites', 'Favoris')} (${favCount})`),
+        recits: homeChip('btn-recits', '📖', quickLabel('recits.title', 'Récits')),
+        discover: homeChip('btn-discover', '🎲', quickLabel('categories.special_discover', 'Découvrir'), 'aria-expanded="false" aria-controls="discover-picker"')
     };
     const gridSection = document.createElement('section');
-    // Pas de marge propre sur téléphone : la grille suit la carte de niveau de près (voir .home-quick-grid).
-    gridSection.className = 'w-full home-quick-grid';
-    // Les volets dépliés sous une rangée (un seul ouvert à la fois, voir HOME_PICKERS) : chacun suit le bouton
-    // qui l'ouvre, où que la disposition du profil place ce bouton (clé = bouton rond).
-    const PICKERS = {
-        discover: `
+    gridSection.className = 'home-shortcuts';
+    gridSection.innerHTML = `
+        <div class="home-chips" id="home-chips">${items.map((k) => chips[k] || '').join('')}</div>
         <div class="challenge-picker hidden" id="discover-picker">
             <button type="button" class="challenge-picker-btn" id="btn-discover-event">
                 <span class="challenge-picker-icon" aria-hidden="true">🕰️</span>
@@ -175,129 +280,37 @@ function initCategories() {
                 <span class="challenge-picker-icon" aria-hidden="true">🚩</span>
                 <span>${t('categories.discover_country')}</span>
             </button>
-        </div>
-        `,
-        daily: `
-        <div class="challenge-picker hidden" id="challenge-picker">
-            <button type="button" class="challenge-picker-btn" id="btn-challenge-daily">
-                <span class="challenge-picker-icon" aria-hidden="true">⏳</span>
-                <span>${(typeof t === 'function' ? t('categories.special_daily') : 'Quiz historique du jour')}</span>
-                <small class="challenge-status"></small>
-            </button>
-            <button type="button" class="challenge-picker-btn" id="btn-challenge-geo-daily">
-                <span class="challenge-picker-icon" aria-hidden="true">🌍</span>
-                <span>${(typeof t === 'function' ? t('categories.special_geo_daily') : 'Quiz géographique du jour')}</span>
-                <small class="challenge-status"></small>
-            </button>
-            <button type="button" class="challenge-picker-btn" id="btn-challenge-weekly">
-                <span class="challenge-picker-icon">🗓️</span>
-                <span>${(typeof t === 'function' ? t('categories.special_weekly') : 'Défi hebdomadaire')}</span>
-                <small class="challenge-status"></small>
-            </button>
-            <button type="button" class="challenge-picker-btn portrait-day-btn hidden" id="btn-challenge-portrait">
-                <span class="challenge-picker-icon" aria-hidden="true">🖼️</span>
-                <span class="portrait-day-text">
-                    <span class="portrait-day-title">${t('whois.daily_title')}</span>
-                    <small class="portrait-day-status" id="portrait-day-status"></small>
-                </span>
-            </button>
-        </div>
-        `,
-    };
-    const rowHtml = (keys, id) => `<div class="quick-actions-row" id="${id}">${keys.map((k) => quick[k]).join('')}</div>${keys.map((k) => PICKERS[k] || '').join('')}`;
-    // Un volet dont le bouton n'est pas sur cette disposition (ex. « Défis » hors du profil « Concours ») reste dans le DOM, à la fin.
-    const placed = layout.row1.concat(layout.row2, layout.row3);
-    const strays = Object.keys(PICKERS).filter((k) => placed.indexOf(k) === -1).map((k) => PICKERS[k]).join('');
-    gridSection.innerHTML = `
-                ${rowHtml(layout.row1, 'quick-actions-1')}
-                ${layout.row2.length ? rowHtml(layout.row2, 'quick-actions-2') : ''}
-                ${layout.row3.length ? rowHtml(layout.row3, 'quick-actions-3') : ''}
-                ${strays}
-            `;
+        </div>`;
     container.appendChild(gridSection);
-    // Boutique (avec les pièces), Album, Amis, Équipe : une ligne sous les boutons ronds.
-    if (layout.rewardsBar && typeof renderRewardsBar === 'function') renderRewardsBar(container, 'screen-categories', { compact: true, append: true });
-    refreshHomeChallenges();
 
-    const btnResume = gridSection.querySelector('#btn-resume');
-    if (btnResume) {
-        btnResume.onclick = () => {
-            if (!resume) { showToast(t('categories.resume_none')); return; }
-            openThemeAt(resume.ci, resume.si, resume.ti);
-        };
-    }
-    const btnArcade = gridSection.querySelector('#btn-arcade');
-    if (btnArcade) btnArcade.onclick = () => openArcade();
-    const btnTools = gridSection.querySelector('#btn-tools');
-    if (btnTools) btnTools.onclick = () => openTools();
     const btnAtlas = gridSection.querySelector('#btn-atlas');
     if (btnAtlas) btnAtlas.onclick = () => { atlasReturnScreen = 'screen-categories'; showScreen('screen-atlas', 'forward'); };
     const btnFav = gridSection.querySelector('#btn-favoris');
     if (btnFav) btnFav.onclick = () => openFavorites();
+    const btnRecits = gridSection.querySelector('#btn-recits');
+    if (btnRecits) btnRecits.onclick = () => openRecits('screen-categories');
+    // « Découvrir » propose un événement, un personnage ou un pays, en trois boutons dépliés sous les raccourcis.
+    // Sans aucun portrait dans la base (pack sans panthéons), il n'y a pas de choix à offrir : il pioche un
+    // événement directement.
     const btnDisc = gridSection.querySelector('#btn-discover');
-    // « Découvrir » propose un événement ou un personnage, sous forme de deux boutons dépliés sous la grille
-    // (comme « Défis »). Sans aucun portrait dans la base (pack sans panthéons), il n'y a pas de choix à
-    // offrir : il pioche un événement directement, comme avant.
     const discoverPicker = gridSection.querySelector('#discover-picker');
-    if (btnDisc && discoverPicker) {
+    if (btnDisc) {
         btnDisc.onclick = () => {
             if (getDiscoverablePortraits().length === 0) { discoverRandomEvent(); return; }
             const nowOpen = discoverPicker.classList.toggle('hidden') === false;
             btnDisc.setAttribute('aria-expanded', String(nowOpen));
-            // Un seul volet à la fois.
-            if (nowOpen) closePickersExcept(gridSection, '#discover-picker');
         };
         gridSection.querySelector('#btn-discover-event').onclick = () => discoverRandomEvent();
         gridSection.querySelector('#btn-discover-person').onclick = () => discoverRandomPortrait();
         gridSection.querySelector('#btn-discover-country').onclick = () => discoverCountry();
     }
-    // Le bouton « Défis » ne lance plus directement le Défi du jour : il
-    // déplie/replie un choix entre Défi du jour et Défi hebdomadaire, sous
-    // forme de boutons côte à côte sous la grille (voir #challenge-picker
-    // en CSS).
-    const btnDay = gridSection.querySelector('#btn-daily');
-    const challengePicker = gridSection.querySelector('#challenge-picker');
-    if (btnDay && challengePicker) {
-        btnDay.onclick = () => {
-            const nowOpen = challengePicker.classList.toggle('hidden') === false;
-            btnDay.setAttribute('aria-expanded', String(nowOpen));
-            if (nowOpen) closePickersExcept(gridSection, '#challenge-picker');
-        };
-    }
-    const btnChallengeDaily = gridSection.querySelector('#btn-challenge-daily');
-    if (btnChallengeDaily) btnChallengeDaily.onclick = () => startDailyChallenge();
-    const btnChallengeWeekly = gridSection.querySelector('#btn-challenge-weekly');
-    if (btnChallengeWeekly) btnChallengeWeekly.onclick = () => startGeoQuizWeeklyFrom('screen-categories');
-    // Quiz géographique du jour : le défi quotidien du Quiz des pays, lancé directement d'ici
-    // (le retour ramène à l'accueil, comme pour le Quiz historique du jour).
-    const btnChallengeGeoDaily = gridSection.querySelector('#btn-challenge-geo-daily');
-    if (btnChallengeGeoDaily) btnChallengeGeoDaily.onclick = () => startGeoQuizDailyFrom('screen-categories');
-    // Le Quiz de simultanéité vit désormais dans la salle de jeux (carte « Jeux de réflexion »).
-    // Portrait du jour : un compagnon non classé du Défi du jour, qui n'apparaît que si la base a des portraits.
-    const btnPortrait = gridSection.querySelector('#btn-challenge-portrait');
-    if (btnPortrait) {
-        btnPortrait.onclick = () => startPortraitOfTheDay();
-        refreshPortraitDayButton(btnPortrait);
-    }
-    const btnRev = gridSection.querySelector('#btn-reviser');
-    if (btnRev) btnRev.onclick = () => showScreen('screen-revision-hub');
 
-    // Le récit à lire ou à reprendre (js/app/recits.js), sous les boutons ronds.
-    if (layout.recitsCard && typeof renderRecitsHomeCard === 'function') renderRecitsHomeCard(container);
-
-    // Le bandeau des mondes / niveaux, entre les boutons ronds et les catégories.
-    if (layout.pathCard) renderPathBanner(container);
-
-    // --- BROWSE ARCHIVES (Categories) ---
+    // --- Les catégories ---
     const catSection = document.createElement('section');
-    catSection.className = 'w-full pb-xl';
-    catSection.style.paddingBottom = '80px';
+    catSection.className = 'home-cats';
     const catGrid = document.createElement('div');
     catGrid.id = 'cat-grid';
-    catGrid.style.display = 'grid';
-    catGrid.style.gridTemplateColumns = (typeof window !== 'undefined' && window.innerWidth >= 768) ? 'repeat(3, minmax(0, 1fr))' : 'repeat(1, minmax(0, 1fr))';
-    catGrid.style.gap = '16px';
-    catGrid.style.marginTop = '32px';
+    catGrid.className = 'cat-grid';
     catSection.appendChild(catGrid);
     container.appendChild(catSection);
 
@@ -320,22 +333,14 @@ function initCategories() {
         if (entry.kind === 'sub') bgImg = 'assets/images/sub_religions_croyances.webp';
         const cardName = entry.kind === 'sub' ? entry.label : cat.nom;
 
+        // Le texte est SOUS l'image, sur le fond de la carte : lisible quelle que soit la photo, sans voile ni ombre.
         const card = document.createElement('div');
-        card.className = 'relative h-32 md:h-40 rounded-[24px] overflow-hidden group cursor-pointer shadow-executive';
-        card.style.height = '140px';
-        card.style.borderRadius = '24px';
-        card.style.overflow = 'hidden';
-        card.style.position = 'relative';
-        card.style.boxShadow = '0px 10px 30px rgba(0, 26, 75, 0.05)';
-        card.style.marginBottom = '12px';
-        card.style.cursor = 'pointer';
-
+        card.className = 'cat-tile';
         card.innerHTML = `
-                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style="background-image: url('${bgImg}'); background-color: var(--primary-blue, #001a4b); position: absolute; inset: 0;"></div>
-                    <div class="category-card-veil"></div>
-                    <div class="absolute bottom-0 left-0 p-md w-full" style="position: absolute; bottom: 0; left: 0; padding: 16px;">
-                        <h4 class="font-headline-md text-on-primary" style="color: white; font-weight: 700; font-size: 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">${escapeHtml(cardName)}</h4>
-                        <p class="font-label-sm text-primary-fixed-dim mt-xs" style="color: #fff; font-size: 12px; margin-top: 4px; text-shadow: 0 1px 4px rgba(0,0,0,0.7);">${cat.subcategories ? t('themes.subcategories_count', { count: cat.subcategories.length }) : (cat.isCustomCategory ? t('themes.your_themes') : t('themes.select_cta'))}</p>
+                    <div class="cat-tile-img" style="background-image: url('${bgImg}')"></div>
+                    <div class="cat-tile-text">
+                        <h4 class="cat-tile-title">${escapeHtml(cardName)}</h4>
+                        <p class="cat-tile-sub">${cat.subcategories ? t('themes.subcategories_count', { count: cat.subcategories.length }) : (cat.isCustomCategory ? t('themes.your_themes') : t('themes.select_cta'))}</p>
                     </div>
                 `;
         card.onclick = () => {

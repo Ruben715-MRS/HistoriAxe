@@ -17,19 +17,19 @@ const marquerVus = (page, ids) => page.evaluate(ids => {
     localStorage.setItem('historiaxe_onboarding_v1', JSON.stringify({ completed: false, shownSteps: ids }));
 }, ids);
 
-const TOUR_MENU = ['welcome', 'daily_or_categories', 'revise', 'more', 'rewards', 'path', 'profile'];
+const TOUR_MENU = ['welcome', 'daily_or_categories', 'revise', 'path', 'more', 'rewards', 'profile'];
 
-test('le tour du menu enchaîne sept bulles, chacune sur son bouton, puis s’arrête', async ({ page }) => {
+test('le tour du menu enchaîne sept bulles, chacune sur son élément ou son onglet, puis s’arrête', async ({ page }) => {
     await page.evaluate(() => restartOnboarding());
 
     const attendus = [
         { titre: /Bienvenue/, cible: null },
-        { titre: /Défis/, cible: '#btn-daily' },
+        { titre: /défis du jour/, cible: '#home-challenges' },
         { titre: /Réviser/, cible: '#btn-reviser' },
-        { titre: /Et aussi/, cible: '#quick-actions-2' },
-        { titre: /Boutique, album/, cible: '.rewards-bar' },
         { titre: /Chemin du Temps/, cible: '#btn-path' },
-        { titre: /profil/, cible: '.profile-btn' }
+        { titre: /Explorer/, cible: '#tab-explore' },
+        { titre: /la Boutique et l'Album/, cible: '#tab-path' },
+        { titre: /profil/, cible: '#tab-me' }
     ];
 
     for (const attendu of attendus) {

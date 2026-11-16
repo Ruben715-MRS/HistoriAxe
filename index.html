@@ -77,21 +77,19 @@
     </div>
 
     <!-- ÉCRAN 2 : CATÉGORIES (Grandes sections) -->
-    <div id="screen-categories" class="list-screen hidden">
-        <!-- Barre fixée en haut de l'écran (sticky) : compte à gauche, raccourcis à droite. -->
-        <div class="categories-topbar">
-            <button type="button" class="account-header-btn" id="account-header-btn" onclick="onAccountHeaderBtn()"
-                aria-label="Connexion" data-i18n-attr="aria-label:account.header_btn" data-i18n-ignore="rempli par js/auth.js">Connexion</button>
-            <div class="categories-topbar-actions">
-                <button class="league-btn" onclick="openLeagueModal()" aria-label="Ligue hebdomadaire"
-                    data-i18n-attr="aria-label:categories.league_btn_aria">🥇</button>
-                <button class="profile-btn" onclick="openProfileModal()" aria-label="Profil et Trophées"
-                    data-i18n-attr="aria-label:categories.profile_btn_aria">🏆</button>
-                <button class="settings-btn" onclick="openSettings()" aria-label="Réglages"
-                    data-i18n-attr="aria-label:categories.settings_btn_aria">⚙︎</button>
+    <div id="screen-categories" class="list-screen hidden" data-home-tab="today">
+        <!-- Deux vues du même écran (js/app/tabs.js: homeTab) : « Aujourd'hui » (ce qu'on fait maintenant) et
+             « Explorer » (choisir quoi apprendre). L'en-tête reste collé en haut ; son titre suit la vue. -->
+        <div class="categories-topbar home-head">
+            <div class="home-head-text">
+                <p class="home-date" id="home-date" data-i18n-ignore="rempli par js/app/categories.js"></p>
+                <h1 class="home-title" id="home-title" data-i18n="tabs.today">Aujourd'hui</h1>
             </div>
+            <span class="player-rank-streak-badge hidden" id="header-streak-badge"
+                title="Série quotidienne : plus elle est longue, plus l'XP gagné est multiplié"
+                data-i18n-attr="title:categories.streak_badge_title">🔥 0</span>
         </div>
-        <div class="search-bar-wrap">
+        <div class="search-bar-wrap hidden" id="home-search">
             <div class="search-bar">
                 <span class="search-bar-icon" aria-hidden="true">🔍</span>
                 <input type="text" id="theme-search-input" class="search-bar-input" placeholder="Rechercher un thème…"
@@ -103,28 +101,60 @@
                     data-i18n-attr="title:categories.search_clear_title;aria-label:categories.search_clear_title">✕</span>
             </div>
             <div id="theme-search-results" class="search-results hidden"></div>
-
-            <!-- Bannière de Grade & Progression XP -->
-            <div class="player-rank-bar" onclick="openProfileModal()" title="Voir mon profil et mes trophées"
-                role="button" tabindex="0" aria-label="Voir mon profil et mes trophées"
-                data-i18n-attr="title:categories.profile_btn_title;aria-label:categories.profile_btn_title">
-                <div class="player-rank-avatar" id="header-rank-avatar">📜</div>
-                <div class="player-rank-details">
-                    <div class="player-rank-row">
-                        <span class="player-rank-title" id="header-rank-title" data-i18n-ignore="rempli par js/gamification.js">Novice des Annales</span>
-                        <span class="player-rank-streak-badge hidden" id="header-streak-badge"
-                            title="Série quotidienne : plus elle est longue, plus l'XP gagné est multiplié"
-                            data-i18n-attr="title:categories.streak_badge_title">🔥 0</span>
-                        <span class="player-rank-level-badge" id="header-rank-level" data-i18n-ignore="rempli par js/gamification.js">Niv. 1</span>
-                    </div>
-                    <div class="player-rank-track">
-                        <div class="player-rank-fill" id="header-rank-fill" style="width: 0%;"></div>
-                    </div>
-                </div>
-                <div class="player-rank-xp-text" id="header-rank-xp" data-i18n-ignore="rempli par js/gamification.js">0 / 500 XP</div>
-            </div>
         </div>
         <div class="list-categories" id="categories-container"></div>
+    </div>
+
+    <!-- ÉCRAN : MOI (onglet) — compte, grade, trophées, ligue, progression, amis, équipe, réglages. Voir js/app/tabs.js. -->
+    <div id="screen-me" class="list-screen hidden">
+        <h2 class="header-title tab-root-title" data-i18n="tabs.me">Moi</h2>
+        <div class="me-account">
+            <button type="button" class="account-header-btn" id="account-header-btn" onclick="onAccountHeaderBtn()"
+                aria-label="Connexion" data-i18n-attr="aria-label:account.header_btn" data-i18n-ignore="rempli par js/auth.js">Connexion</button>
+        </div>
+        <!-- Bannière de Grade & Progression XP -->
+        <div class="player-rank-bar" onclick="openProfileModal()" title="Voir mon profil et mes trophées"
+            role="button" tabindex="0" aria-label="Voir mon profil et mes trophées"
+            data-i18n-attr="title:categories.profile_btn_title;aria-label:categories.profile_btn_title">
+            <div class="player-rank-avatar" id="header-rank-avatar">📜</div>
+            <div class="player-rank-details">
+                <div class="player-rank-row">
+                    <span class="player-rank-title" id="header-rank-title" data-i18n-ignore="rempli par js/gamification.js">Novice des Annales</span>
+                    <span class="player-rank-level-badge" id="header-rank-level" data-i18n-ignore="rempli par js/gamification.js">Niv. 1</span>
+                </div>
+                <div class="player-rank-track">
+                    <div class="player-rank-fill" id="header-rank-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+            <div class="player-rank-xp-text" id="header-rank-xp" data-i18n-ignore="rempli par js/gamification.js">0 / 500 XP</div>
+        </div>
+        <div class="arcade-menu me-menu">
+            <button type="button" class="arcade-card" id="me-profile" onclick="openProfileModal()">
+                <span class="arcade-card-icon" aria-hidden="true">🏆</span>
+                <span class="arcade-card-text"><strong data-i18n="me.profile_title">Profil et trophées</strong><small data-i18n="me.profile_desc">Votre grade, vos séries, vos trophées et votre bilan de la semaine.</small></span>
+            </button>
+            <button type="button" class="arcade-card" id="me-league" onclick="openLeagueModal()">
+                <span class="arcade-card-icon" aria-hidden="true">🥇</span>
+                <span class="arcade-card-text"><strong data-i18n="me.league_title">Ligue de la semaine</strong><small data-i18n="me.league_desc">Le classement hebdomadaire, remis à zéro chaque lundi.</small></span>
+            </button>
+            <button type="button" class="arcade-card" id="me-progress" onclick="meOpenProgress()">
+                <span class="arcade-card-icon" aria-hidden="true">📈</span>
+                <span class="arcade-card-text"><strong data-i18n="me.progress_title">Progression</strong><small data-i18n="me.progress_desc">Votre avancée thème par thème, et vos points faibles.</small></span>
+            </button>
+            <button type="button" class="arcade-card" id="me-friends" onclick="openFriends('screen-me')">
+                <span class="arcade-card-icon" aria-hidden="true">🤝</span>
+                <span class="arcade-card-text"><strong data-i18n="me.friends_title">Amis</strong><small data-i18n="me.friends_desc">Ajouter des amis, comparer les scores, se défier.</small></span>
+                <span class="me-count hidden" id="me-friends-count" data-i18n-ignore="rempli par js/app/tabs.js"></span>
+            </button>
+            <button type="button" class="arcade-card" id="me-team" onclick="openTeam('screen-me')">
+                <span class="arcade-card-icon" aria-hidden="true">👥</span>
+                <span class="arcade-card-text"><strong data-i18n="me.team_title">Équipe</strong><small data-i18n="me.team_desc">Le coffre commun d'une classe ou d'un groupe.</small></span>
+            </button>
+            <button type="button" class="arcade-card" id="me-settings" onclick="openSettings()">
+                <span class="arcade-card-icon" aria-hidden="true">⚙︎</span>
+                <span class="arcade-card-text"><strong data-i18n="me.settings_title">Réglages</strong><small data-i18n="me.settings_desc">Profil d'accueil, apparence, langue, notifications, tutoriel.</small></span>
+            </button>
+        </div>
     </div>
 
     <!-- ÉCRAN 2ter : RÉVISION DES POINTS FAIBLES (choix session mélangée / reprise d'un thème) + PROGRESSION PAR THÈME -->
@@ -1569,8 +1599,21 @@
     <!-- ÉCRANS : LA BOÎTE À OUTILS (js/app/tools.js, js/toolsCore.js) — des utilitaires, pas des jeux -->
     <div id="screen-tools" class="list-screen hidden">
         <button class="back-btn" onclick="toolsHubBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="tools.title">Atelier</h2>
-        <p class="modes-header-subtitle" data-i18n="tools.subtitle">Convertisseurs, calendriers, repères et cartes pour les cours d'histoire.</p>
+        <h2 class="header-title tab-root-title" data-i18n="tools.title">Atelier</h2>
+        <p class="modes-header-subtitle tab-root-subtitle" data-i18n="tools.subtitle">La Salle de jeux, et les outils du cours d'histoire : convertisseurs, calendriers, repères et cartes.</p>
+        <section class="tools-group" data-tools-group="play" aria-labelledby="tools-group-play">
+            <h3 class="modes-group-title modes-group-static" id="tools-group-play" data-i18n="viewprofile.group_play">Jeux et exploration</h3>
+            <div class="arcade-menu">
+            <button type="button" class="arcade-card" onclick="openArcade('screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">🕹️</span>
+                <span class="arcade-card-text"><strong data-i18n="arcade.title">Salle de jeux</strong><small data-i18n="viewprofile.arcade_desc">Tetris, Snake, Pac-Man et les autres jeux.</small></span>
+            </button>
+            <button type="button" class="arcade-card" onclick="openAtlasFrom('screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">📍</span>
+                <span class="arcade-card-text"><strong data-i18n="viewprofile.atlas_title">Atlas des événements</strong><small data-i18n="viewprofile.atlas_desc">Les événements sur une carte du monde.</small></span>
+            </button>
+            </div>
+        </section>
         <section class="tools-group" aria-labelledby="tools-group-read">
             <h3 class="modes-group-title modes-group-static" id="tools-group-read" data-i18n="recits.group_read">Lire</h3>
             <div class="arcade-menu">
@@ -1661,19 +1704,6 @@
             </div>
         </section>
         
-        <section class="tools-group" data-tools-group="play" aria-labelledby="tools-group-play">
-            <h3 class="modes-group-title modes-group-static" id="tools-group-play" data-i18n="viewprofile.group_play">Jeux et exploration</h3>
-            <div class="arcade-menu">
-            <button type="button" class="arcade-card" onclick="openArcade('screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">🕹️</span>
-                <span class="arcade-card-text"><strong data-i18n="arcade.title">Salle de jeux</strong><small data-i18n="viewprofile.arcade_desc">Tetris, Snake, Pac-Man et les autres jeux.</small></span>
-            </button>
-            <button type="button" class="arcade-card" onclick="openAtlasFrom('screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">📍</span>
-                <span class="arcade-card-text"><strong data-i18n="viewprofile.atlas_title">Atlas des événements</strong><small data-i18n="viewprofile.atlas_desc">Les événements sur une carte du monde.</small></span>
-            </button>
-            </div>
-        </section>
     </div>
 
     <div id="screen-tool-eras" class="list-screen hidden">
@@ -4405,6 +4435,10 @@
     <div id="app-toast" class="toast-notification hidden"></div>
 
     <!-- MODULES JAVASCRIPT MODULAIRES HISTORIAXE -->
+    <!-- BARRE D'ONGLETS : les cinq lieux de l'app (js/app/tabs.js). En bas sur téléphone, en colonne à gauche sur
+         grand écran. Un <nav>, pas un <div> : showScreen() masque tous les « body > div ». -->
+    <nav id="app-tabbar" class="app-tabbar hidden" aria-label="Navigation principale" data-i18n-attr="aria-label:tabs.nav_aria"></nav>
+
     <script src="js/escape.js"></script>
     <script src="js/reportError.js"></script>
     <script src="js/streakCore.js"></script>
@@ -4469,6 +4503,7 @@
     <script src="js/app/selection-revision.js"></script>
     <script src="js/app/state.js"></script>
     <script src="js/app/navigation.js"></script>
+    <script src="js/app/tabs.js"></script>
     <script src="js/app/axes-rounds.js"></script>
     <script src="js/app/categories.js"></script>
     <script src="js/app/first-profile.js"></script>

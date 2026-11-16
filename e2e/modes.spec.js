@@ -232,6 +232,7 @@ test('les groupes de modes se replient et le choix est retenu', async ({ page })
 
 test('« Reprendre » ramène au dernier thème ouvert', async ({ page }) => {
     await page.evaluate(() => { showScreen('screen-categories'); initCategories(); });
+    await page.evaluate(() => openHomeTab('today'));
     const reprendre = page.locator('#btn-resume');
     await expect(reprendre).toBeVisible();
     await expect(reprendre).toContainText('Reprendre');
@@ -244,6 +245,7 @@ test('« Reprendre » ramène au dernier thème ouvert', async ({ page }) => {
 
 test('« Reprendre » sans partie commencée reste affiché, éteint, et explique quoi faire', async ({ page }) => {
     await page.evaluate(() => { showScreen('screen-categories'); localStorage.removeItem(LAST_THEME_KEY); initCategories(); });
+    await page.evaluate(() => openHomeTab('today'));
     const reprendre = page.locator('#btn-resume');
     await expect(reprendre).toBeVisible();
     await expect(reprendre).toHaveAttribute('aria-disabled', 'true');

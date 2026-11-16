@@ -11,6 +11,7 @@ const { test, expect, visibleScreen, openThemeCard } = require('./fixtures');
 test('Prix et récompenses : la note explique la règle de datation et le thème propose six axes', async ({ page }) => {
     const index = await page.evaluate(() => bdd.findIndex(c => c.nom === 'Culture générale'));
     expect(index, 'la catégorie « Culture générale » doit exister').toBeGreaterThanOrEqual(0);
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#cat-grid > div').nth(index).click();
     expect(await visibleScreen(page)).toBe('screen-subcategories');
     await expect(page.locator('#subcategories-container h4', { hasText: 'Prix et récompenses' })).toBeVisible();

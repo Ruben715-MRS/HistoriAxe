@@ -53,6 +53,7 @@ test('Personnages illustres : deux sous-catégories, chacune avec sa note et son
     expect(index, 'la catégorie « Personnages illustres » doit exister').toBeGreaterThanOrEqual(0);
 
     // La tuile de la catégorie a son image propre (les sous-catégories gardent la leur, dont celle des anciennes Biographies).
+    await page.evaluate(() => openHomeTab('explore'));
     await expect(page.locator('#cat-grid > div').nth(index).locator('div[style*="background-image"]').first())
         .toHaveAttribute('style', /cat_personnages_illustres\.webp/);
 
@@ -294,6 +295,7 @@ test('la fiche d’une figure d’Amérique hispanique indique son pays, drapeau
 
 test('la recherche par nom de pays — sans accent — mène au panthéon de la région', async ({ page }) => {
     // « Équateur » n'est pas dans le nom du thème : il est dans ses mots-clés.
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#theme-search-input').fill('equateur');
     const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures d'Amérique hispanique" });
     await expect(resultat).toHaveCount(1);
@@ -491,6 +493,7 @@ test('l’Italie : chacune de ses figures a son portrait, de Jules César à Fed
 
 test('la recherche — « italie », « renaissance », « vatican » — mène au panthéon de l’Italie', async ({ page }) => {
     for (const mot of ['italie', 'renaissance', 'vatican']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures d'Italie" });
         await expect(resultat, `« ${mot} » doit mener à l'Italie`).toHaveCount(1);
@@ -500,6 +503,7 @@ test('la recherche — « italie », « renaissance », « vatican » — mène 
 
 test('la recherche — « etats-unis », « usa », « hollywood » — mène au panthéon des États-Unis', async ({ page }) => {
     for (const mot of ['etats-unis', 'usa', 'hollywood']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures des États-Unis' });
         await expect(resultat, `« ${mot} » doit mener aux États-Unis`).toHaveCount(1);
@@ -509,6 +513,7 @@ test('la recherche — « etats-unis », « usa », « hollywood » — mène au
 
 test('la recherche — « egypte », « pharaon », « nil » — mène au panthéon de l’Égypte', async ({ page }) => {
     for (const mot of ['egypte', 'pharaon', 'nil']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures d'Égypte" });
         await expect(resultat, `« ${mot} » doit mener à l'Égypte`).toHaveCount(1);
@@ -549,6 +554,7 @@ test('le Royaume-Uni : chacune de ses figures a son portrait, de Boudicca à Amy
 
 test('la recherche — « royaume-uni », « ecosse », « angleterre », « londres » — mène au panthéon du Royaume-Uni', async ({ page }) => {
     for (const mot of ['royaume-uni', 'ecosse', 'angleterre', 'londres']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures du Royaume-Uni' });
         await expect(resultat, `« ${mot} » doit mener au Royaume-Uni`).toHaveCount(1);
@@ -810,6 +816,7 @@ test('l\'Asie centrale : chacune de ses figures a son portrait et son pays, l\'A
 
 test('la recherche — « kazakhstan », « ouzbekistan », « tadjikistan », « afghanistan » — mène au panthéon d\'Asie centrale', async ({ page }) => {
     for (const mot of ['asie centrale', 'kazakhstan', 'ouzbekistan', 'kirghizistan', 'tadjikistan', 'turkmenistan', 'afghanistan']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures d\'Asie centrale' });
         await expect(resultat, `« ${mot} » doit mener au panthéon d'Asie centrale`).toHaveCount(1);
@@ -852,6 +859,7 @@ test('la Nouvelle-Zélande et le Pacifique : chacune de ses figures a son portra
 
 test('la recherche — « nouvelle-zélande », « maori », « hawaï », « tahiti », « samoa », « pitcairn » — mène au panthéon de Nouvelle-Zélande et du Pacifique', async ({ page }) => {
     for (const mot of ['nouvelle-zelande', 'maori', 'pacifique', 'oceanie', 'hawai', 'tahiti', 'nouvelle-caledonie', 'samoa', 'tonga', 'fidji', 'nauru', 'guam', 'pitcairn', 'ile de paques']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures de Nouvelle-Zélande et du Pacifique' });
         await expect(resultat, `« ${mot} » doit mener au panthéon de Nouvelle-Zélande et du Pacifique`).toHaveCount(1);
@@ -897,6 +905,7 @@ test('le Brésil : chacune de ses figures a son portrait, de Zumbi à Marielle F
 
 test('la recherche — « brésil », « brasilia », « samba », « amazonie », « canudos » — mène au panthéon du Brésil', async ({ page }) => {
     for (const mot of ['bresil', 'bresilien', 'brasilia', 'samba', 'bossa nova', 'amazonie', 'canudos', 'palmares', 'salvador de bahia']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures du Brésil' });
         await expect(resultat, `« ${mot} » doit mener au panthéon du Brésil`).toHaveCount(1);
@@ -934,6 +943,7 @@ test('l’Iran : chacune de ses figures a son portrait, de Cyrus le Grand à Mar
 
 test('la recherche — « iran », « perse », « persépolis », « ispahan », « chah » — mène au panthéon de l’Iran', async ({ page }) => {
     for (const mot of ['iran', 'iranien', 'perse', 'persan', 'persepolis', 'ispahan', 'chiraz', 'chah', 'safavide', 'qadjar']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures d'Iran" });
         await expect(resultat, `« ${mot} » doit mener au panthéon de l'Iran`).toHaveCount(1);
@@ -971,6 +981,7 @@ test('l’Indonésie : chacune de ses figures a son portrait, d’Airlangga à T
 
 test('la recherche — « indonésie », « java », « sumatra », « jakarta », « majapahit », « pancasila » — mène au panthéon de l’Indonésie', async ({ page }) => {
     for (const mot of ['indonesie', 'indonesien', 'java', 'bali', 'sumatra', 'jakarta', 'batavia', 'majapahit', 'pancasila', 'aceh']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures d'Indonésie" });
         await expect(resultat, `« ${mot} » doit mener au panthéon de l'Indonésie`).toHaveCount(1);
@@ -1008,6 +1019,7 @@ test('les Philippines : chacune de ses figures a son portrait, de Gabriela Silan
 
 test('la recherche — « philippines », « manille », « luçon », « katipunan », « edsa » — mène au panthéon des Philippines', async ({ page }) => {
     for (const mot of ['philippines', 'philippin', 'manille', 'lucon', 'cebu', 'mindanao', 'katipunan', 'edsa']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures des Philippines" });
         await expect(resultat, `« ${mot} » doit mener au panthéon des Philippines`).toHaveCount(1);
@@ -1048,6 +1060,7 @@ test('l’Afrique de l’Est et la Corne : chacune de ses figures a son portrait
 
 test('la recherche — « kenya », « tanzanie », « ouganda », « somalie », « soudan », « djibouti », « mau mau » — mène au panthéon de l’Afrique de l’Est et de la Corne', async ({ page }) => {
     for (const mot of ['kenya', 'tanzanie', 'zanzibar', 'ouganda', 'somalie', 'soudan', 'soudan du sud', 'djibouti', 'erythree', 'corne de l\'afrique', 'mau mau', 'mahdi']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures d'Afrique de l'Est et de la Corne" });
         await expect(resultat, `« ${mot} » doit mener au panthéon de l'Afrique de l'Est et de la Corne`).toHaveCount(1);
@@ -1088,6 +1101,7 @@ test('l’océan Indien occidental : chacune de ses figures a son portrait et so
 
 test('la recherche — « madagascar », « tananarive », « comores », « maurice », « seychelles », « mascareignes » — mène au panthéon de l’océan Indien occidental', async ({ page }) => {
     for (const mot of ['madagascar', 'malgache', 'tananarive', 'comores', 'anjouan', 'maurice', 'port-louis', 'seychelles', 'ocean indien', 'mascareignes', 'hira gasy']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures de l'océan Indien occidental" });
         await expect(resultat, `« ${mot} » doit mener au panthéon de l'océan Indien occidental`).toHaveCount(1);
@@ -1131,6 +1145,7 @@ test('la Caraïbe non hispanique : chacune de ses figures a son portrait et son 
 
 test('la recherche — « caraïbes », « antilles », « haïti », « jamaïque », « guyana », « suriname », « rastafari » — mène au panthéon de la Caraïbe non hispanique', async ({ page }) => {
     for (const mot of ['caraibes', 'antilles', 'haiti', 'jamaique', 'trinidad', 'barbade', 'belize', 'guyana', 'suriname', 'rastafari', 'calypso', 'caricom']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures de la Caraïbe non hispanique' });
         await expect(resultat, `« ${mot} » doit mener au panthéon de la Caraïbe non hispanique`).toHaveCount(1);
@@ -1171,6 +1186,7 @@ test('l’Afrique australe : chacune de ses figures a son portrait et son pays, 
 
 test('la recherche — « angola », « mozambique », « zimbabwe », « zambie », « namibie », « botswana », « lesotho », « eswatini » — mène au panthéon de l’Afrique australe', async ({ page }) => {
     for (const mot of ['angola', 'mozambique', 'zimbabwe', 'rhodesie', 'zambie', 'malawi', 'nyassaland', 'namibie', 'botswana', 'lesotho', 'eswatini', 'swaziland', 'afrique australe', 'frelimo', 'swapo']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures d'Afrique australe" });
         await expect(resultat, `« ${mot} » doit mener au panthéon de l'Afrique australe`).toHaveCount(1);
@@ -1210,6 +1226,7 @@ test('le Caucase : chacune de ses figures a son portrait et son pays, de Tigrane
 
 test('la recherche — « géorgie », « arménie », « azerbaïdjan », « caucase » — mène au panthéon du Caucase', async ({ page }) => {
     for (const mot of ['georgie', 'armenie', 'azerbaidjan', 'caucase', 'tbilissi', 'erevan', 'bakou', 'karabagh', 'transcaucasie']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures du Caucase" });
         await expect(resultat, `« ${mot} » doit mener au panthéon du Caucase`).toHaveCount(1);
@@ -1253,6 +1270,7 @@ test('l’Afrique centrale : chacune de ses figures a son portrait et son pays, 
 
 test('la recherche — « afrique centrale », « rdc », « zaire », « cameroun », « rwanda » — mène au panthéon de l’Afrique centrale', async ({ page }) => {
     for (const mot of ['afrique centrale', 'ceeac', 'rdc', 'zaire', 'brazzaville', 'cameroun', 'gabon', 'centrafrique', 'tchad', 'guinee equatoriale', 'sao tome', 'rwanda', 'burundi']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures d'Afrique centrale" });
         await expect(resultat, `« ${mot} » doit mener au panthéon de l'Afrique centrale`).toHaveCount(1);
@@ -1298,6 +1316,7 @@ test('les Balkans : chacune de ses figures a son portrait et son pays, d’Étie
 
 test('la recherche — « balkans », « yougoslavie », « roumanie », « serbie », « kosovo », « moldavie » — mène au panthéon des Balkans', async ({ page }) => {
     for (const mot of ['balkans', 'yougoslavie', 'roumanie', 'bulgarie', 'serbie', 'croatie', 'bosnie', 'montenegro', 'kosovo', 'albanie', 'macedoine du nord', 'moldavie', 'moldova', 'transylvanie', 'dracula', 'tito']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures des Balkans' });
         await expect(resultat, `« ${mot} » doit mener au panthéon des Balkans`).toHaveCount(1);
@@ -1341,6 +1360,7 @@ test('les pays baltes : chacune de leurs figures a son portrait et son pays, de 
 
 test('la recherche — « baltes », « estonie », « lettonie », « lituanie », « riga », « vilnius », « tallinn » — mène au panthéon des pays baltes', async ({ page }) => {
     for (const mot of ['pays baltes', 'baltique', 'estonie', 'lettonie', 'lituanie', 'tallinn', 'riga', 'vilnius', 'kaunas', 'livonie', 'courlande']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures des pays baltes' });
         await expect(resultat, `« ${mot} » doit mener au panthéon des pays baltes`).toHaveCount(1);
@@ -1382,6 +1402,7 @@ test('le monde malais : chacune de ses figures a son portrait et son pays, de Ra
 
 test('la recherche — « malaisie », « singapour », « brunei », « timor », « malacca », « raffles » — mène au panthéon du monde malais', async ({ page }) => {
     for (const mot of ['malaisie', 'malaisien', 'singapour', 'brunei', 'timor oriental', 'kuala lumpur', 'penang', 'malacca', 'sabah', 'sarawak', 'raffles', 'merdeka']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures du monde malais' });
         await expect(resultat, `« ${mot} » doit mener au panthéon du monde malais`).toHaveCount(1);
@@ -1422,6 +1443,7 @@ test('le Vietnam, le Cambodge et le Laos : chacune de leurs figures a son portra
 
 test('la recherche — « vietnam », « cambodge », « laos », « angkor », « hanoi », « indochine » — mène au panthéon de l’Indochine', async ({ page }) => {
     for (const mot of ['vietnam', 'vietnamien', 'cambodge', 'khmer', 'laos', 'laotien', 'angkor', 'hanoi', 'saigon', 'indochine', 'mekong', 'vientiane']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures d'Indochine" });
         await expect(resultat, `« ${mot} » doit mener au panthéon de l'Indochine`).toHaveCount(1);
@@ -1460,6 +1482,7 @@ test('la Thaïlande et la Birmanie : chacune de leurs figures a son portrait et 
 
 test('la recherche — « thaïlande », « siam », « bangkok », « birmanie », « rangoun » — mène au panthéon de la Thaïlande et de la Birmanie', async ({ page }) => {
     for (const mot of ['thailande', 'thailandais', 'siam', 'bangkok', 'ayutthaya', 'birmanie', 'birman', 'myanmar', 'rangoun', 'mandalay']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures de Thaïlande et de Birmanie' });
         await expect(resultat, `« ${mot} » doit mener au panthéon de la Thaïlande et de la Birmanie`).toHaveCount(1);
@@ -1499,6 +1522,7 @@ test('la Mongolie : chacune de ses figures a son portrait, de Gengis Khan à Rin
 
 test('la recherche — « mongolie », « mongol », « oulan-bator », « gobi », « karakorum », « naadam » — mène au panthéon de la Mongolie', async ({ page }) => {
     for (const mot of ['mongolie', 'mongol', 'oulan-bator', 'gobi', 'karakorum', 'khoural', 'khalkha', 'naadam']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures de Mongolie' });
         await expect(resultat, `« ${mot} » doit mener au panthéon de la Mongolie`).toHaveCount(1);
@@ -1537,6 +1561,7 @@ test('la Corée : chacune de ses figures a son portrait et son pays, de Gwanggae
 
 test('la recherche — « corée », « séoul », « pyongyang », « joseon », « hangeul » — mène au panthéon de la Corée', async ({ page }) => {
     for (const mot of ['coree', 'coreen', 'coree du sud', 'coree du nord', 'seoul', 'pyongyang', 'joseon', 'goryeo', 'silla', 'hangeul', 'juche']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures de Corée' });
         await expect(resultat, `« ${mot} » doit mener au panthéon de la Corée`).toHaveCount(1);
@@ -1570,6 +1595,7 @@ test('la Pologne : chacune de ses figures a son portrait, de Mieszko Ier à Jerz
 
 test('la recherche — « pologne », « polonais », « varsovie », « cracovie », « solidarnosc », « katyn » — mène au panthéon de la Pologne', async ({ page }) => {
     for (const mot of ['pologne', 'polonais', 'varsovie', 'cracovie', 'wroclaw', 'jagellon', 'solidarnosc', 'katyn', 'grunwald', 'ghetto de varsovie']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures de Pologne' });
         await expect(resultat, `« ${mot} » doit mener au panthéon de la Pologne`).toHaveCount(1);
@@ -1616,6 +1642,7 @@ test('l’Europe centrale : chacune de ses figures a son portrait et son pays, d
 
 test('la recherche — « europe centrale », « hongrie », « tchéquie », « slovaquie », « slovénie », « budapest », « prague », « habsbourg » — mène au panthéon de l’Europe centrale', async ({ page }) => {
     for (const mot of ['europe centrale', 'hongrie', 'hongrois', 'tchequie', 'tcheque', 'slovaquie', 'slovenie', 'budapest', 'prague', 'bratislava', 'ljubljana', 'habsbourg', 'boheme', 'moravie', 'printemps de prague', 'revolution de velours']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures d'Europe centrale" });
         await expect(resultat, `« ${mot} » doit mener au panthéon de l’Europe centrale`).toHaveCount(1);
@@ -1656,6 +1683,7 @@ test('l’Éthiopie : chacune de ses figures a son portrait, de Zara Yaqob à Ha
 
 test('la recherche — « éthiopie », « éthiopien », « addis-abeba », « adoua », « négus », « derg » — mène au panthéon de l’Éthiopie', async ({ page }) => {
     for (const mot of ['ethiopie', 'ethiopien', 'addis-abeba', 'adoua', 'negus', 'derg', 'abyssinie', 'oromo']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures d'Éthiopie" });
         await expect(resultat, `« ${mot} » doit mener au panthéon de l'Éthiopie`).toHaveCount(1);
@@ -1699,6 +1727,7 @@ test('l’Afrique du Sud : chacune de ses figures a son portrait, de Van Riebeec
 
 test('la recherche — « afrique du sud », « apartheid », « zoulou », « boers », « soweto » — mène au panthéon de l’Afrique du Sud', async ({ page }) => {
     for (const mot of ['afrique du sud', 'apartheid', 'zoulou', 'boers', 'soweto', 'robben island', 'sud-africain']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures d\'Afrique du Sud' });
         await expect(resultat, `« ${mot} » doit mener au panthéon de l'Afrique du Sud`).toHaveCount(1);
@@ -1708,6 +1737,7 @@ test('la recherche — « afrique du sud », « apartheid », « zoulou », « b
 
 test('la recherche — « espagne », « castille », « catalogne », « madrid » — mène au panthéon de l’Espagne', async ({ page }) => {
     for (const mot of ['espagne', 'castille', 'catalogne', 'madrid']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures d'Espagne" });
         await expect(resultat, `« ${mot} » doit mener à l'Espagne`).toHaveCount(1);
@@ -1751,6 +1781,7 @@ test('l’Allemagne, l’Autriche et la Suisse : chacune de ses figures a son po
 
 test('la recherche — « allemagne », « autriche », « suisse » — mène au panthéon de la sphère germanophone', async ({ page }) => {
     for (const mot of ['allemagne', 'autriche', 'suisse', 'habsbourg']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures d'Allemagne, d'Autriche et de Suisse" });
         await expect(resultat, `« ${mot} » doit mener au panthéon d'Allemagne, d'Autriche et de Suisse`).toHaveCount(1);
@@ -1793,6 +1824,7 @@ test('le Benelux : chacune de ses figures a son portrait et son pays, et la rech
 
 test('la recherche — « belgique », « pays-bas », « luxembourg », « flandre » — mène au panthéon du Benelux', async ({ page }) => {
     for (const mot of ['benelux', 'belgique', 'pays-bas', 'luxembourg', 'flandre']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures du Benelux' });
         await expect(resultat, `« ${mot} » doit mener au panthéon du Benelux`).toHaveCount(1);
@@ -1802,6 +1834,7 @@ test('la recherche — « belgique », « pays-bas », « luxembourg », « flan
 
 test('la recherche — « tunisie », « libye », « mauritanie » — mène au panthéon du Maghreb', async ({ page }) => {
     for (const mot of ['tunisie', 'libye', 'mauritanie']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         // Aucun de ces pays n'est dans le nom du thème : ils sont dans ses mots-clés.
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures du Maghreb' });
@@ -1812,6 +1845,7 @@ test('la recherche — « tunisie », « libye », « mauritanie » — mène au
 
 test('la recherche — « irak », « liban », « yémen » — mène au panthéon du Machrek', async ({ page }) => {
     for (const mot of ['irak', 'liban', 'yémen']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         // Aucun de ces pays n'est dans le nom du thème : ils sont dans ses mots-clés.
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures du Machrek' });
@@ -1856,6 +1890,7 @@ test('un thème sans portrait n’affiche ni vignette ni figure', async ({ page 
 // portrait ; une fiche qui mène à la biographie et au panthéon du pays.
 test('la galerie des portraits : deux ordres, une fiche, et ses deux accès au jeu', async ({ page }) => {
     const index = await page.evaluate(() => bdd.findIndex(c => c.nom === 'Personnages illustres'));
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#cat-grid > div').nth(index).click();
     expect(await visibleScreen(page)).toBe('screen-subcategories');
 
@@ -1913,6 +1948,7 @@ test('la galerie des portraits : deux ordres, une fiche, et ses deux accès au j
 
 test('le retour de la galerie ramène à « Personnages illustres », et la fiche ordinaire garde « Voir sa biographie »', async ({ page }) => {
     const index = await page.evaluate(() => bdd.findIndex(c => c.nom === 'Personnages illustres'));
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#cat-grid > div').nth(index).click();
     await page.locator('#btn-gallery').click();
     await page.locator('#gallery-order-picker button', { hasText: 'Ordre chronologique' }).click();
@@ -1947,6 +1983,7 @@ async function quitterLAccueil(page) {
 async function ouvrirLaGalerie(page, ordre = 'alpha') {
     await quitterLAccueil(page);
     const index = await page.evaluate(() => bdd.findIndex(c => c.nom === 'Personnages illustres'));
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#cat-grid > div').nth(index).click();
     await page.locator('#btn-gallery').click();
     await page.locator(`#gallery-order-picker [data-order="${ordre}"]`).click();
@@ -2147,6 +2184,7 @@ async function premiereVisite(page) {
 async function ouvrirPersonnagesIllustres(page) {
     await quitterLAccueil(page);
     const index = await page.evaluate(() => bdd.findIndex(c => c.nom === 'Personnages illustres'));
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#cat-grid > div').nth(index).click();
 }
 
@@ -2199,6 +2237,7 @@ test('la question n’est pas posée ailleurs que dans « Personnages illustres 
     await premiereVisite(page);
     const autre = await page.evaluate(() => bdd.findIndex(c => c.subcategories && !c.subcategories.some(s => s.nom === 'Panthéons')));
     expect(autre).toBeGreaterThanOrEqual(0);
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#cat-grid > div').nth(autre).click();
     await expect(page.locator('#modal-collection')).toBeHidden();
     expect(await reglage(page)).toBeNull();
@@ -2440,12 +2479,13 @@ test('« Qui est-ce ? » lancé depuis la galerie y ramène à la fin de la part
 
 async function ouvrirLesDefis(page) {
     await quitterLAccueil(page);
-    await page.locator('#btn-daily').click();
+    await page.evaluate(() => openHomeTab('today'));
     await expect(page.locator('#challenge-picker')).toBeVisible();
 }
 
 test('le portrait du jour s’ajoute aux défis, avec son état du jour', async ({ page }) => {
     await ouvrirLesDefis(page);
+    await page.evaluate(() => openHomeTab('today'));
     const bouton = page.locator('#btn-challenge-portrait');
     await expect(bouton).toBeVisible();
     await expect(bouton.locator('.portrait-day-title')).toHaveText('Portrait du jour');
@@ -2459,6 +2499,7 @@ test('le portrait du jour s’ajoute aux défis, avec son état du jour', async 
 
 test('le portrait du jour est le même pour tous : même portrait, mêmes options, même ordre', async ({ page }) => {
     await ouvrirLesDefis(page);
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-challenge-portrait').click();
     await expect(page.locator('#screen-whois')).toBeVisible();
     const premiere = await page.evaluate(() => ({ id: whoQuestions[0].correctId, options: whoQuestions[0].options.map(o => o.id) }));
@@ -2468,6 +2509,7 @@ test('le portrait du jour est le même pour tous : même portrait, mêmes option
     await page.reload();
     await page.waitForFunction(() => window.bdd && bdd.length > 0, null, { timeout: 45_000 });
     await ouvrirLesDefis(page);
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-challenge-portrait').click();
     const seconde = await page.evaluate(() => ({ id: whoQuestions[0].correctId, options: whoQuestions[0].options.map(o => o.id) }));
     expect(seconde).toEqual(premiere);
@@ -2475,6 +2517,7 @@ test('le portrait du jour est le même pour tous : même portrait, mêmes option
 
 test('le portrait du jour : une question, sans points ni vies ni écran de fin', async ({ page }) => {
     await ouvrirLesDefis(page);
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-challenge-portrait').click();
     await expect(page.locator('#whois-kicker')).toHaveText('Portrait du jour · Qui est-ce ?');
     await expect(page.locator('#whois-portrait-img')).toBeVisible();
@@ -2508,6 +2551,7 @@ test('le portrait du jour répondu défile : on atteint « Retour aux défis » 
     // révélée, plus haute que l'écran, restait coupée et l'on ne pouvait plus revenir au menu.
     await page.setViewportSize({ width: 390, height: 600 });
     await ouvrirLesDefis(page);
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-challenge-portrait').click();
     await repondre(page, true);
     const corps = page.locator('#screen-whois .quiz-body');
@@ -2521,12 +2565,12 @@ test('le portrait du jour répondu défile : on atteint « Retour aux défis » 
 
 test('le portrait du jour, une fois répondu, se rouvre tel qu’on l’a laissé et ne se rejoue pas', async ({ page }) => {
     await ouvrirLesDefis(page);
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-challenge-portrait').click();
     await repondre(page, true);
     const bonne = await bonneReponse(page);
     await page.locator('#whois-continue').click();
 
-    await page.locator('#btn-daily').click();
     await expect(page.locator('#portrait-day-status')).toHaveText('✔︎ Trouvé aujourd\'hui');
     await page.locator('#btn-challenge-portrait').click();
     // Déjà répondu : la fiche est là d'emblée, la bonne réponse marquée, plus rien à cliquer.
@@ -2539,19 +2583,19 @@ test('le portrait du jour, une fois répondu, se rouvre tel qu’on l’a laiss�
 
 test('le portrait du jour raté propose de revoir la fiche, et son état ne vaut que pour le jour', async ({ page }) => {
     await ouvrirLesDefis(page);
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-challenge-portrait').click();
     await repondre(page, false);
     await page.locator('#whois-continue').click();
-    await page.locator('#btn-daily').click();
     await expect(page.locator('#portrait-day-status')).toHaveText('Revoir la fiche du jour');
     // Hier : la réponse enregistrée ne compte plus.
     await page.evaluate(() => { const s = portraitDayLoad(); s.date = '2020-01-01'; portraitDaySave(s); initCategories(); });
-    await page.locator('#btn-daily').click();
     await expect(page.locator('#portrait-day-status')).toHaveText('Un visage à trouver chaque jour');
 });
 
 test('quitter le portrait du jour ne demande rien et ne l’enregistre pas', async ({ page }) => {
     await ouvrirLesDefis(page);
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-challenge-portrait').click();
     await page.locator('#screen-whois .quit-btn').click();
     await expect(page.locator('#screen-categories')).toBeVisible();
@@ -2598,6 +2642,7 @@ test('la pastille « biographie disponible » n’apparaît que sur les figures 
 
 test('« Découvrir » propose trois boutons, « Événement », « Personnage » et « Pays », et un seul volet à la fois', async ({ page }) => {
     await quitterLAccueil(page);
+    await page.evaluate(() => openHomeTab('explore'));
     const picker = page.locator('#discover-picker');
     await expect(picker).toBeHidden();
     await page.locator('#btn-discover').click();
@@ -2605,20 +2650,24 @@ test('« Découvrir » propose trois boutons, « Événement », « Personnage �
     await expect(page.locator('#btn-discover')).toHaveAttribute('aria-expanded', 'true');
     await expect(picker.locator('button > span:last-child')).toHaveText(['Événement', 'Personnage', 'Pays']);
     // Ouvrir « Défis » referme « Découvrir », et inversement.
-    await page.locator('#btn-daily').click();
+    await page.evaluate(() => openHomeTab('today'));
     await expect(page.locator('#challenge-picker')).toBeVisible();
     await expect(picker).toBeHidden();
+    await page.evaluate(() => openHomeTab('explore'));
     await expect(page.locator('#btn-discover')).toHaveAttribute('aria-expanded', 'false');
     await page.locator('#btn-discover').click();
     await expect(picker).toBeVisible();
+    await page.evaluate(() => openHomeTab('today'));
     await expect(page.locator('#challenge-picker')).toBeHidden();
     // Un second appui replie.
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#btn-discover').click();
     await expect(picker).toBeHidden();
 });
 
 test('« Découvrir » › « Personnage » ouvre la fiche d’une figure de la galerie, avec sa biographie et son panthéon', async ({ page }) => {
     await quitterLAccueil(page);
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#btn-discover').click();
     await page.locator('#btn-discover-person').click();
     await expect(page.locator('#modal-details')).toBeVisible();
@@ -2663,6 +2712,7 @@ test('« Découvrir » › « Personnage » ouvre la fiche d’une figure de la 
 test('« Découvrir » › « Personnage » : la biographie mène au jeu, quand le personnage en a une', async ({ page }) => {
     await quitterLAccueil(page);
     // On tire jusqu'à une figure qui a sa biographie (202 sur 2400).
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#btn-discover').click();
     await page.locator('#btn-discover-person').click();
     for (let i = 0; i < 40 && !(await page.locator('#modal-bio-btn').isVisible()); i++) {
@@ -2678,6 +2728,7 @@ test('« Découvrir » › « Personnage » : la biographie mène au jeu, quand 
 
 test('« Découvrir » › « Événement » garde son comportement, et son bouton repioche un événement', async ({ page }) => {
     await quitterLAccueil(page);
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#btn-discover').click();
     await page.locator('#btn-discover-event').click();
     await expect(page.locator('#modal-details')).toBeVisible();
@@ -2691,6 +2742,7 @@ test('« Découvrir » › « Événement » garde son comportement, et son bout
 test('sans aucun portrait dans la base, « Découvrir » pioche un événement directement', async ({ page }) => {
     await quitterLAccueil(page);
     await page.evaluate(() => { getDiscoverablePortraits = () => []; });
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#btn-discover').click();
     await expect(page.locator('#discover-picker')).toBeHidden();
     await expect(page.locator('#modal-details')).toBeVisible();
@@ -2744,6 +2796,7 @@ test('l’Irlande : chacune de ses figures a son portrait, de Patrick à Dolores
 
 test('la recherche — « irlande », « irlandais », « dublin », « ulster », « sinn fein », « pâques 1916 » — mène au panthéon de l’Irlande', async ({ page }) => {
     for (const mot of ['irlande', 'irlandais', 'dublin', 'ulster', 'sinn fein', 'home rule', 'celtic revival']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures d'Irlande" });
         await expect(resultat, `« ${mot} » doit mener au panthéon de l'Irlande`).toHaveCount(1);
@@ -2806,6 +2859,7 @@ test('Chypre : chacune de ses figures a son portrait, d’Épiphane de Salamine 
 
 test('la recherche — « malte », « maltais », « la valette », « grand siège », « gozo » — mène au panthéon de Malte', async ({ page }) => {
     for (const mot of ['malte', 'maltais', 'la valette', 'grand siege', 'gozo', 'hospitaliers']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures de Malte' });
         await expect(resultat, `« ${mot} » doit mener au panthéon de Malte`).toHaveCount(1);
@@ -2815,6 +2869,7 @@ test('la recherche — « malte », « maltais », « la valette », « grand si
 
 test('la recherche — « chypre », « chypriote », « nicosie », « eoka », « lusignan » — mène au panthéon de Chypre', async ({ page }) => {
     for (const mot of ['chypre', 'chypriote', 'nicosie', 'eoka', 'lusignan', 'famagouste']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: 'Grandes figures de Chypre' });
         await expect(resultat, `« ${mot} » doit mener au panthéon de Chypre`).toHaveCount(1);
@@ -2824,6 +2879,7 @@ test('la recherche — « chypre », « chypriote », « nicosie », « eoka »,
 
 test('la recherche — « ukraine », « ukrainien », « kiev », « cosaque », « hetman » — mène au panthéon de l’Ukraine', async ({ page }) => {
     for (const mot of ['ukraine', 'ukrainien', 'kiev', 'cosaque', 'hetman', 'zaporogue', 'galicie']) {
+        await page.evaluate(() => openHomeTab('explore'));
         await page.locator('#theme-search-input').fill(mot);
         const resultat = page.locator('#theme-search-results .search-result-item', { hasText: "Grandes figures d'Ukraine" });
         await expect(resultat, `« ${mot} » doit mener au panthéon de l'Ukraine`).toHaveCount(1);
@@ -2836,6 +2892,7 @@ test('la recherche — « ukraine », « ukrainien », « kiev », « cosaque »
 // Ouvre la galerie comme un joueur (catégorie, bouton, ordre).
 async function ouvrirGalerie(page) {
     const index = await page.evaluate(() => bdd.findIndex(c => c.nom === 'Personnages illustres'));
+    await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#cat-grid > div').nth(index).click();
     await page.locator('#btn-gallery').click();
     await page.locator('#gallery-order-picker button', { hasText: 'Ordre alphabétique' }).click();

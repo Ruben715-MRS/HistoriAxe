@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('la salle d\'arcade s\'ouvre depuis les catégories et mène aux deux jeux', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     expect(await visibleScreen(page)).toBe('screen-arcade');
     await expect(page.locator('#arcade-best-snake')).toContainText('Pas encore joué');
     await page.locator('.arcade-card', { hasText: 'Snake' }).click();
@@ -30,7 +30,7 @@ test('la salle d\'arcade s\'ouvre depuis les catégories et mène aux deux jeux'
 });
 
 test('Snake : trois pastilles lettrées (niveau moyen), un serpent qui avance, une fin de partie qui garde le score', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Snake' }).click();
     await expect(page.locator('#snake-difficulty .is-active')).toHaveText('Moyen');
     await page.locator('#snake-start').click();
@@ -57,7 +57,7 @@ test('Snake : trois pastilles lettrées (niveau moyen), un serpent qui avance, u
 });
 
 test('Tetris : un bloc bien rangé rapporte 10 points, un mauvais est rouge ; la partie se termine', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Tetris' }).click();
     await expect(page.locator('#tetris-heads .tetris-head')).toHaveCount(5);
     await page.locator('#tetris-start').click();
@@ -78,6 +78,7 @@ test('Tetris : un bloc bien rangé rapporte 10 points, un mauvais est rouge ; la
 });
 
 test('Convertisseur d\'ères : ouvert depuis la fiche du niveau 3, huit questions, des étoiles à la fin', async ({ page }) => {
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-path').click();
     await page.evaluate(() => pathOpenSheet('monde0-3'));
     await expect(page.locator('#path-sheet-game')).toContainText('convertisseur');
@@ -103,6 +104,7 @@ test('Convertisseur d\'ères : ouvert depuis la fiche du niveau 3, huit question
 });
 
 test('Le niveau 5 propose les siècles romains et le Tetris ; aucun mini-jeu sur le niveau 2', async ({ page }) => {
+    await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-path').click();
     await page.evaluate(() => pathOpenSheet('monde0-5'));
     await expect(page.locator('#path-sheet-game')).toContainText('chiffres romains');
@@ -121,7 +123,7 @@ test('Le niveau 5 propose les siècles romains et le Tetris ; aucun mini-jeu sur
 });
 
 test('Pac-Man : un labyrinthe, une consigne, un bon et un mauvais bonbon, une partie qui se termine', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Pac-Man' }).click();
     expect(await visibleScreen(page)).toBe('screen-pacman');
     // Trois niveaux au choix avant de jouer ; moyen par défaut.
@@ -175,7 +177,7 @@ test('Pac-Man : un labyrinthe, une consigne, un bon et un mauvais bonbon, une pa
 });
 
 test('Space Invaders : une période, des cartes qui descendent, un tir sur un anachronisme', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Space Invaders' }).click();
     expect(await visibleScreen(page)).toBe('screen-invaders');
     await page.locator('#invaders-start').click();
@@ -211,7 +213,7 @@ test('Space Invaders : une période, des cartes qui descendent, un tir sur un an
 });
 
 test('la salle de jeux : quatre sections, vingt-deux jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await expect(page.locator('#screen-arcade h2')).toHaveText('Salle de jeux');
     await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Jeux géographiques', 'Mini-jeux', "Jeux d'arcade", 'Jeux de réflexion']);
     // Jeux géographiques (4, en tête : Quiz des pays, Villes du monde, Relief, Quiz des écritures), Mini-jeux (4), Jeux d'arcade (7),
@@ -241,7 +243,7 @@ test('la salle de jeux : quatre sections, vingt-deux jeux, des mini-jeux qui rev
 });
 
 test('Memory : douze cartes, une erreur recachée, toutes les paires, un meilleur score au menu', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Memory' }).click();
     expect(await visibleScreen(page)).toBe('screen-memory');
     await expect(page.locator('#memory-difficulty .is-active')).toHaveText('Moyen');
@@ -271,7 +273,7 @@ test('Memory : douze cartes, une erreur recachée, toutes les paires, un meilleu
 });
 
 test('Qui suis-je ? : des indices un à un, une mauvaise réponse dévoile le suivant, six manches', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Qui suis-je' }).click();
     expect(await visibleScreen(page)).toBe('screen-who');
     await expect(page.locator('#who-difficulty .is-active')).toHaveText('Moyen');
@@ -304,7 +306,7 @@ test('Qui suis-je ? : des indices un à un, une mauvaise réponse dévoile le su
 });
 
 test('Cause ou conséquence ? : deux cartes, une explication à chaque réponse, huit questions', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Cause ou conséquence' }).click();
     expect(await visibleScreen(page)).toBe('screen-cause');
     await expect(page.locator('#cause-status')).toContainText('Question 1 / 8');
@@ -332,7 +334,7 @@ test('Cause ou conséquence ? : deux cartes, une explication à chaque réponse,
 });
 
 test('Chasse aux anachronismes : désigner, valider, voir pourquoi, cinq scènes', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Chasse aux anachronismes' }).click();
     expect(await visibleScreen(page)).toBe('screen-scene');
     await page.locator('#scene-setup .btn').click();
@@ -370,7 +372,7 @@ test('Chasse aux anachronismes : désigner, valider, voir pourquoi, cinq scènes
 });
 
 test('Siècles en chiffres romains : dix questions de quatre sortes, un siècle remis à l\'ordre, un meilleur score', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Siècles en chiffres romains' }).click();
     expect(await visibleScreen(page)).toBe('screen-roman');
     await expect(page.locator('#roman-status')).toContainText('Question 1 / 10');
@@ -466,7 +468,7 @@ test('Calendrier de l\'Avent : chaque jour de décembre a son affichage ; hors d
     for (const [month, day] of [[10, 30], [6, 4], [0, 1]]) {
         await page.evaluate(([m, d]) => { adventNow = () => new Date(2026, m, d); initCategories(); }, [month, day]);
         await expect(page.locator('#btn-advent')).toHaveCount(0);
-        await page.locator('#btn-arcade').click();
+        await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
         await page.locator('#arcade-card-fetes').click();
         expect(await visibleScreen(page)).toBe('screen-fetes');
         const entry = page.locator('#arcade-card-advent');
@@ -484,7 +486,7 @@ test('Calendrier de l\'Avent : chaque jour de décembre a son affichage ; hors d
         await page.locator('#screen-arcade .back-btn').click();
     }
     await page.evaluate(() => { adventNow = () => new Date(2026, 11, 3); });
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('#arcade-card-fetes').click();
     await expect(page.locator('#arcade-card-advent')).not.toHaveClass(/is-closed/);
     await page.locator('#arcade-card-advent').click();
@@ -539,7 +541,7 @@ test('Calendrier de l\'Avent : jouer toutes les cases offre le costume de Père 
 });
 
 test('Quiz des fêtes : le premier mini-jeu, avant la roue des fêtes, qui propose les jeux de fête de la plus proche à la plus lointaine', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     const mini = page.locator('section[aria-labelledby="games-h-mini"] .arcade-card');
     await expect(mini).toHaveCount(4);
     await expect(mini.nth(0)).toContainText('Quiz des fêtes');
@@ -804,7 +806,7 @@ test('Quiz d\'Halloween : dix questions, un faux pas n\'offre rien, dix sur dix 
 });
 
 test('Casse-briques : cinq briques, la balle part au lancer, la plus ancienne se casse, une autre coûte une vie', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Casse-briques' }).click();
     expect(await visibleScreen(page)).toBe('screen-breakout');
     await expect(page.locator('#breakout-difficulty .is-active')).toHaveText('Moyen');
@@ -839,7 +841,7 @@ test('Casse-briques : cinq briques, la balle part au lancer, la plus ancienne se
 });
 
 test('Flappy Clio : Clio attend le premier battement, vole, passe une porte et finit sa partie', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Flappy Clio' }).click();
     expect(await visibleScreen(page)).toBe('screen-flappy');
     await expect(page.locator('#flappy-difficulty .is-active')).toHaveText('Moyen');
@@ -871,7 +873,7 @@ test('Flappy Clio : Clio attend le premier battement, vole, passe une porte et f
 });
 
 test('Course de chars : pas de minuteur, l\'adversaire avance seul, départ à droite, récapitulatif ; puis à deux avec passage de l\'appareil', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Course de chars' }).click();
     expect(await visibleScreen(page)).toBe('screen-race');
     await expect(page.locator('#race-setup .btn')).toHaveCount(4);
@@ -940,7 +942,7 @@ test('Course de chars : pas de minuteur, l\'adversaire avance seul, départ à d
 });
 
 test('Course de chars : l\'adversaire qui franchit la ligne le premier met fin à la course, récapitulatif compris', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Course de chars' }).click();
     await page.locator('#race-setup .btn', { hasText: 'difficile' }).click();
     await page.evaluate(() => { raceGame.pos[1] = raceGame.length - 0.05; });
@@ -976,7 +978,7 @@ test('la salle de jeux ne tire que des événements ⭐ incontournables ; « Qui
 });
 
 test('Pendu des dates : des chiffres à proposer, une année entière avec « plus tôt / plus tard », cinq événements', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Pendu des dates' }).click();
     expect(await visibleScreen(page)).toBe('screen-hangman');
     await page.locator('#hangman-setup .btn').click();
@@ -1019,7 +1021,7 @@ test('Pendu des dates : des chiffres à proposer, une année entière avec « pl
 });
 
 test('Difficulté : le niveau choisi est retenu, change les règles (pendu, anachronismes) et pèse sur le score', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     // Pendu, facile : six vies et le premier chiffre offert.
     await page.locator('.arcade-card', { hasText: 'Pendu des dates' }).click();
     await page.locator('#hangman-difficulty .arcade-difficulty-btn', { hasText: 'Facile' }).click();
@@ -1051,7 +1053,7 @@ test('Difficulté : le niveau choisi est retenu, change les règles (pendu, anac
 });
 
 test('Memory : facile, le dos des cartes dit leur genre (couleur et symbole) ; difficile, dix-huit cartes', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Memory' }).click();
     await page.locator('#memory-difficulty .arcade-difficulty-btn', { hasText: 'Facile' }).click();
     await page.locator('#memory-setup .btn').click();
@@ -1083,7 +1085,7 @@ test('Memory : facile, le dos des cartes dit leur genre (couleur et symbole) ; d
 });
 
 test('Casse-briques : le niveau règle la raquette et la balle ; en facile, la brique à casser est entourée', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Casse-briques' }).click();
     await page.locator('#breakout-difficulty .arcade-difficulty-btn', { hasText: 'Facile' }).click();
     await expect(page.locator('#breakout-difficulty')).toContainText('Raquette large');
@@ -1099,7 +1101,7 @@ test('Casse-briques : le niveau règle la raquette et la balle ; en facile, la b
 });
 
 test('Flappy Clio : le bandeau donne les deux événements de la prochaine porte (↑ haut, ↓ bas), sans date sur les ouvertures ; le niveau règle la vitesse', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Flappy Clio' }).click();
     await page.locator('#flappy-difficulty .arcade-difficulty-btn', { hasText: 'Facile' }).click();
     await expect(page.locator('#flappy-difficulty')).toContainText('Défilement lent');
@@ -1138,7 +1140,7 @@ test('Flappy Clio : le bandeau donne les deux événements de la prochaine porte
 });
 
 test('Qui suis-je ? : le niveau choisit les figures (étoiles) et les indices montrés au départ', async ({ page }) => {
-    await page.locator('#btn-arcade').click();
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await page.locator('.arcade-card', { hasText: 'Qui suis-je' }).click();
     await page.locator('#who-difficulty .arcade-difficulty-btn', { hasText: 'Facile' }).click();
     await expect(page.locator('#who-difficulty')).toContainText('connues presque partout');

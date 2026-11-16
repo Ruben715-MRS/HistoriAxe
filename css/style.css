@@ -18417,3 +18417,672 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
     border-color: var(--primary-blue);
     background: var(--selected-tint);
 }
+
+/* =========================================================================
+   BARRE D'ONGLETS ET ACCUEIL EN DEUX VUES (js/app/tabs.js, js/app/categories.js)
+   Cinq lieux : Aujourd'hui, Explorer, Chemin (ou Réviser), Atelier, Moi.
+   Téléphone et tablette debout : barre en bas. Grand écran : colonne à gauche.
+   Téléphone couché : rail d'icônes à gauche (la hauteur est trop précieuse).
+   ========================================================================= */
+:root {
+    /* Largeur prise à gauche par la barre quand elle est en colonne : décale ce qui est fixé au bord (bouton retour). */
+    --tabbar-left: 0px;
+    --tab-active: var(--primary-blue);
+    --tab-active-bg: #e4ebf7;
+    --hero-bg: #001a4b;
+}
+
+:root[data-theme="dark"] {
+    --tab-active: #F2F4F7;
+    --tab-active-bg: rgba(127, 166, 201, 0.22);
+    --hero-bg: #1d3566;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --tab-active: #F2F4F7;
+        --tab-active-bg: rgba(127, 166, 201, 0.22);
+        --hero-bg: #1d3566;
+    }
+}
+
+.app-tabbar {
+    flex: none;
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+    gap: 2px;
+    padding: 6px max(8px, var(--sar)) calc(6px + var(--sab)) max(8px, var(--sal));
+    background: var(--surface);
+    border-top: 1px solid var(--border-soft);
+    z-index: 70;
+}
+
+.app-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 2px;
+    border: none;
+    border-radius: 12px;
+    background: none;
+    color: var(--muted-text);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app-tab-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 28px;
+    border-radius: 14px;
+    transition: background 0.2s;
+}
+
+.app-tab-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.app-tab-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.app-tab.is-active {
+    color: var(--tab-active);
+    font-weight: 700;
+}
+
+.app-tab.is-active .app-tab-icon {
+    background: var(--tab-active-bg);
+}
+
+.app-tab.is-active .app-tab-icon svg {
+    stroke-width: 2.3;
+}
+
+@media (hover: hover) {
+    .app-tab:hover .app-tab-icon {
+        background: var(--tab-active-bg);
+    }
+}
+
+/* Il reste un défi classé à jouer aujourd'hui. */
+.app-tab-dot {
+    position: absolute;
+    top: 1px;
+    right: 9px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #d9480f;
+    border: 2px solid var(--surface);
+}
+
+/* La barre porte la zone de sécurité du bas : l'écran au-dessus n'a plus à la réserver. */
+body.has-tabbar > .list-screen {
+    padding-bottom: 24px;
+}
+
+/* --- Grand écran : la barre devient une colonne à gauche --- */
+@media (min-width: 1024px) {
+    body.has-tabbar {
+        flex-direction: row;
+        --tabbar-left: 220px;
+    }
+
+    body.has-tabbar > [id^="screen-"] {
+        min-width: 0;
+    }
+
+    body.has-tabbar > .list-screen {
+        padding-bottom: calc(var(--sab) + 20px);
+    }
+
+    .app-tabbar {
+        order: -1;
+        width: 220px;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 4px;
+        padding: calc(var(--sat) + 20px) 12px 20px;
+        border-top: none;
+        border-right: 1px solid var(--border-soft);
+    }
+
+    .app-tabbar::before {
+        content: "HistoriAxe";
+        font-family: var(--font-year);
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--text-dark);
+        padding: 4px 12px 18px;
+    }
+
+    .app-tab {
+        flex: none;
+        max-width: none;
+        flex-direction: row;
+        gap: 12px;
+        padding: 6px 8px;
+        font-size: 15px;
+    }
+
+    .app-tab-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+    }
+
+    .app-tab.is-active {
+        background: var(--tab-active-bg);
+    }
+
+    .app-tab.is-active .app-tab-icon {
+        background: none;
+    }
+
+    .app-tab-dot {
+        top: 4px;
+        right: 4px;
+    }
+}
+
+/* --- Téléphone couché : un rail d'icônes à gauche --- */
+@media (orientation: landscape) and (max-height: 500px) {
+    body.has-tabbar {
+        flex-direction: row;
+        --tabbar-left: calc(64px + var(--sal));
+    }
+
+    body.has-tabbar > [id^="screen-"] {
+        min-width: 0;
+    }
+
+    body.has-tabbar > .list-screen {
+        padding-bottom: calc(var(--sab) + 20px);
+    }
+
+    .app-tabbar {
+        order: -1;
+        width: 64px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 6px;
+        border-top: none;
+        border-right: 1px solid var(--border-soft);
+    }
+
+    .app-tabbar::before {
+        content: none;
+    }
+
+    .app-tab {
+        flex: none;
+        flex-direction: column;
+        padding: 2px;
+        background: none;
+    }
+
+    .app-tab.is-active {
+        background: none;
+    }
+
+    .app-tab.is-active .app-tab-icon {
+        background: var(--tab-active-bg);
+    }
+
+    .app-tab-icon {
+        width: 48px;
+        height: 34px;
+    }
+
+    .app-tab-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+
+/* Ce qui est fixé au bord gauche de la fenêtre se décale de la largeur de la colonne. */
+body.has-tabbar .back-btn {
+    left: calc(16px + var(--tabbar-left));
+}
+
+/* La racine d'un onglet n'a pas de « retour » : on en sort par la barre. */
+body.has-tabbar #screen-tools > .back-btn,
+body.has-tabbar #screen-path:not(.is-island) > .back-btn {
+    display: none;
+}
+
+/* --- L'en-tête de l'accueil : la date, le nom de la vue, la série --- */
+.home-head {
+    align-items: flex-end;
+    max-width: 1100px;
+    align-self: center;
+    width: calc(100% + 40px);
+}
+
+.home-head-text {
+    min-width: 0;
+}
+
+.home-date {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-text);
+}
+
+.home-title {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--text-dark);
+}
+
+.home-head .player-rank-streak-badge {
+    flex: none;
+    margin-bottom: 4px;
+}
+
+.home-head-off {
+    display: none !important;
+}
+
+#home-search {
+    margin: 4px auto 0;
+    max-width: 1100px;
+}
+
+/* --- Les deux vues --- */
+.home-view {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 12px auto 0;
+    padding-bottom: 24px;
+}
+
+.home-view-today {
+    max-width: 680px;
+}
+
+.home-view-explore {
+    max-width: 1100px;
+}
+
+/* Les cartes déjà stylées ailleurs (Chemin, récit, Clio) : l'écart vient de la colonne, pas de chaque carte. */
+.home-view > .resume-card,
+.home-view > .recits-home,
+.home-view > .advent-card,
+.home-view > .clio-home {
+    margin-top: 0;
+}
+
+/* L'action du jour : une seule carte bleu nuit, tout en haut. */
+.home-hero {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 20px;
+    border: none;
+    border-radius: 20px;
+    background: var(--hero-bg);
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0, 26, 75, 0.22);
+    transition: transform 0.15s ease;
+}
+
+.home-hero:active {
+    transform: scale(0.985);
+}
+
+.home-hero-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #b2c5ff;
+}
+
+.home-hero-title {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.home-hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    background: #fed65b;
+    color: #241a00;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+/* Le Chemin en action du jour (aucun thème à reprendre) : même habit que .home-hero. */
+.resume-card.path-card.is-hero {
+    padding: 20px;
+    border: none;
+    border-radius: 20px;
+    background: var(--hero-bg);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(0, 26, 75, 0.22);
+}
+
+.resume-card.path-card.is-hero .resume-card-kicker {
+    color: #b2c5ff;
+}
+
+.resume-card.path-card.is-hero .resume-card-title {
+    font-size: 19px;
+}
+
+.resume-card.path-card.is-hero .resume-card-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 24px;
+    background: #fed65b;
+}
+
+.home-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 6px 2px 10px;
+}
+
+.home-section-title {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dark);
+}
+
+.home-section-count {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--danger-red-text);
+}
+
+.home-section-count.is-done {
+    color: var(--success-text);
+}
+
+/* Les défis du jour : toujours dépliés, deux par ligne sur téléphone, tous sur une ligne dès qu'il y a la place. */
+.home-challenges .challenge-picker {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 0;
+}
+
+.home-challenges .challenge-picker-btn {
+    min-width: 0;
+    width: 100%;
+}
+
+@media (min-width: 620px) {
+    .home-challenges .challenge-picker {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    }
+}
+
+/* Une ligne d'accueil (Réviser) : même gabarit que la carte du Chemin. */
+.home-line {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text-dark);
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+}
+
+.home-line-icon {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.home-line.is-due .home-line-icon {
+    background: #fff0c2;
+}
+
+.home-line-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.home-line-text strong {
+    font-size: 17px;
+}
+
+.home-line-text small {
+    font-size: 13px;
+    color: var(--muted-text);
+}
+
+.home-line-chevron {
+    flex: none;
+    font-size: 22px;
+    color: var(--muted-text);
+}
+
+/* Les raccourcis d'Explorer. */
+.home-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.home-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--border-soft);
+    border-radius: 9999px;
+    background: var(--surface);
+    color: var(--text-dark);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+}
+
+.home-chip[aria-expanded="true"] {
+    background: var(--selected-tint);
+}
+
+.home-shortcuts .challenge-picker {
+    margin-top: 12px;
+}
+
+/* Les catégories : l'image en haut, le texte dessous sur le fond de la carte (lisible sur toutes les photos). */
+.cat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (min-width: 700px) {
+    .cat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .cat-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.cat-tile {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+@media (hover: hover) {
+    .cat-tile:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--card-shadow-hover);
+    }
+}
+
+.cat-tile-img {
+    aspect-ratio: 16 / 9;
+    background-color: var(--primary-blue);
+    background-size: cover;
+    background-position: center;
+}
+
+.cat-tile-text {
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cat-tile-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text-dark);
+    overflow-wrap: anywhere;
+}
+
+.cat-tile-sub {
+    font-size: 12px;
+    color: var(--muted-text);
+}
+
+@media (min-width: 700px) {
+    .cat-tile-title {
+        font-size: 17px;
+    }
+
+    .cat-tile-sub {
+        font-size: 13px;
+    }
+}
+
+/* --- L'onglet « Moi » --- */
+.tab-root-title {
+    align-self: stretch;
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto 16px;
+    padding: 0;
+    text-align: left;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.me-account {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+}
+
+.me-account .account-header-btn {
+    max-width: 100%;
+}
+
+#screen-me .player-rank-bar {
+    max-width: 520px;
+    margin: 14px auto 20px;
+}
+
+body[data-view-profile="concours"] #me-league {
+    display: none;
+}
+
+.tab-root-subtitle {
+    align-self: stretch;
+    max-width: 520px;
+    width: 100%;
+    margin: -8px auto 20px;
+    text-align: left;
+}
+
+/* L'en-tête s'aligne sur la colonne de sa vue. */
+#screen-categories[data-home-tab="today"] .home-head {
+    max-width: 720px;
+}
+
+/* Le nombre de demandes d'ami en attente, au bout de la ligne « Amis ». */
+.me-count {
+    flex: none;
+    margin-left: auto;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 12px;
+    background: #d9480f;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
