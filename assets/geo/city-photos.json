@@ -2,7 +2,16 @@
   "licences": {
     "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
     "CC BY-SA 3.0 FR": "https://creativecommons.org/licenses/by-sa/3.0/fr/",
-    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+    "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/",
+    "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "CC BY-SA 3.0 DE": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "Domaine public": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "Licence Art Libre": "https://artlibre.org/licence/lal/fr/"
   },
   "photos": [
     {
@@ -132,6 +141,299 @@
         {
           "fichier": "White House lawn.jpg",
           "auteur": "Daniel Schwen"
+        }
+      ]
+    },
+    {
+      "city": "Q90",
+      "src": "assets/cities/photos/photo-5.jpg",
+      "legende": "Paris : la tour Eiffel, Notre-Dame, l’Arc de triomphe, le pont des Arts, une sculpture des catacombes, le Louvre",
+      "auteur": "AlexTref871 (assemblage)",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Paris_Montage_2017.png",
+      "montage": true,
+      "modifie": "Assemblage de six photos de Commons, redimensionné à 800 px de large.",
+      "composantes": [
+        {
+          "auteur": "Rüdiger Wölk",
+          "fichier": "Paris 06 Eiffelturm 4828.jpg",
+          "licence": "CC BY-SA 2.5"
+        },
+        {
+          "auteur": "Dietmar Rabich",
+          "fichier": "Paris, Notre Dame -- 2014 -- 1435.jpg"
+        },
+        {
+          "auteur": "Michael Meinecke",
+          "fichier": "Arcdetriomphe 2.jpg",
+          "licence": "CC BY-SA 3.0 DE"
+        },
+        {
+          "auteur": "Dietmar Rabich",
+          "fichier": "Paris, Pont des Arts -- 2014 -- 1404.jpg"
+        },
+        {
+          "auteur": "KoS",
+          "fichier": "Sculpture Decure catacombes Paris.JPG",
+          "licence": "Domaine public"
+        },
+        {
+          "auteur": "Benh LIEU SONG",
+          "fichier": "Louvre Museum Wikimedia Commons.jpg",
+          "licence": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    {
+      "city": "Q84",
+      "src": "assets/cities/photos/photo-6.jpg",
+      "legende": "Londres : Big Ben, la cathédrale Saint-Paul, Buckingham Palace, Tower Bridge, le London Eye, Trafalgar Square",
+      "auteur": "AlexTref871 (assemblage)",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:London_Montage_2016.png",
+      "montage": true,
+      "modifie": "Assemblage de six photos de Commons, redimensionné à 800 px de large.",
+      "composantes": [
+        {
+          "auteur": "Carlos Delgado",
+          "fichier": "Big Ben - 04.jpg",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "Jey Han",
+          "fichier": "St. Paul's Cathedra;.jpg",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "Diliff",
+          "fichier": "Buckingham Palace, London - April 2009.jpg",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "Diliff",
+          "fichier": "London Eye Twilight April 2006.jpg",
+          "licence": "CC BY 2.5"
+        },
+        {
+          "auteur": "Colin",
+          "fichier": "Tower Bridge from London City Hall 2015.jpg"
+        },
+        {
+          "auteur": "Diliff",
+          "fichier": "Trafalgar Square 360 Panorama Cropped Sky, London - Jun 2009.jpg",
+          "licence": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    {
+      "city": "Q220",
+      "src": "assets/cities/photos/photo-7.jpg",
+      "legende": "Rome : le Colisée, la basilique Saint-Pierre, le Panthéon, la fontaine de Trevi, le château Saint-Ange, le pont Saint-Ange au crépuscule",
+      "auteur": "AlexTref871 (assemblage)",
+      "licence": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Rome_Montage_2017.png",
+      "montage": true,
+      "modifie": "Assemblage de six photos de Commons, redimensionné à 800 px de large.",
+      "note": "Montage déclaré en CC BY-SA 2.5 sur Commons, dont une vignette (le Panthéon) est sous CC BY-SA 4.0 : compatibilité à vérifier.",
+      "composantes": [
+        {
+          "auteur": "Jebulon",
+          "fichier": "Saint Peter's Basilica facade, Rome, Italy.jpg",
+          "licence": "CC0"
+        },
+        {
+          "auteur": "Diliff",
+          "fichier": "Colosseum in Rome-April 2007-1- copie 2B.jpg"
+        },
+        {
+          "auteur": "Keith Yahl",
+          "fichier": "Pantheon Front.jpg",
+          "licence": "CC BY-SA 4.0"
+        },
+        {
+          "auteur": "Diliff",
+          "fichier": "Trevi Fountain, Rome, Italy 2 - May 2007.jpg",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "auteur": "Thomas Wolf",
+          "fichier": "Engelsburg und Engelsbrücke abends.jpg",
+          "licence": "CC BY-SA 3.0 DE"
+        },
+        {
+          "auteur": "Jebulon",
+          "fichier": "Sant'Angelo bridge, dusk, Rome, Italy.jpg",
+          "licence": "CC0"
+        }
+      ]
+    },
+    {
+      "city": "Q1085",
+      "src": "assets/cities/photos/photo-8.jpg",
+      "legende": "Prague : le château et le pont Charles, le quartier de Pankrác, une rue de Malá Strana, la place de la Vieille-Ville, la tour du pont Charles, le Théâtre national",
+      "auteur": "Concus Cretus (collage)",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Prague_collage_2018.jpg",
+      "montage": true,
+      "modifie": "Assemblage de six photos de Commons, redimensionné à 800 px de large.",
+      "composantes": [
+        {
+          "auteur": "Moyan Brenn",
+          "fichier": "Prague (6365119737).jpg",
+          "licence": "CC BY 2.0"
+        },
+        {
+          "auteur": "Jirka.h23",
+          "fichier": "Mrakodrapy v Praze 2018.jpg"
+        },
+        {
+          "auteur": "Massimo Catarinella",
+          "fichier": "PragueCzechRepublicMalaStranaMostecka.jpg",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "A.Savin",
+          "fichier": "Prague 07-2016 View from Old Town Hall Tower img3.jpg",
+          "licence": "Licence Art Libre"
+        },
+        {
+          "auteur": "Massimo Catarinella",
+          "fichier": "CharlesBridgeMalaStranaPragueCzechRepublic.jpg",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "VitVit",
+          "fichier": "Národní divadlo od jihu 4.jpg"
+        }
+      ]
+    },
+    {
+      "city": "Q597",
+      "src": "assets/cities/photos/photo-9.jpg",
+      "legende": "Lisbonne : la vue depuis le château Saint-Georges, l’arc de la rue Augusta, le parc Édouard-VII, la tour de Belém, la cathédrale, le parc des Nations avec le pont Vasco de Gama",
+      "auteur": "Allice Hunter (assemblage)",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lisbon_Montage_2020.jpg",
+      "montage": true,
+      "modifie": "Assemblage de six photos de Commons, redimensionné à 800 px de large.",
+      "composantes": [
+        {
+          "auteur": "Deensel",
+          "fichier": "Lisbon (36831596786) (cropped).jpg",
+          "licence": "CC BY 2.0"
+        },
+        {
+          "auteur": "Rehman Abubakr",
+          "fichier": "Rua Augusta Arch - April 2019 (cropped).jpg"
+        },
+        {
+          "auteur": "Jean-Michel Brunet",
+          "fichier": "Lisboa IMG 6805 (20499138133).jpg",
+          "licence": "CC BY 2.0"
+        },
+        {
+          "auteur": "Rehman Abubakr",
+          "fichier": "Belem Tower - April 2019 (2).jpg"
+        },
+        {
+          "auteur": "Shadowgate",
+          "fichier": "Se Cathedral (34242766515) (cropped).jpg",
+          "licence": "CC BY 2.0"
+        },
+        {
+          "auteur": "K.H.Reichert",
+          "fichier": "Parque das Nações Lisboa (cropped).jpg",
+          "licence": "CC BY 2.0"
+        }
+      ]
+    },
+    {
+      "city": "Q406",
+      "src": "assets/cities/photos/photo-10.jpg",
+      "legende": "Istanbul : Sainte-Sophie, la citerne Basilique, le palais de Topkapı (porte et vue depuis la mer), la gare de Haydarpaşa, la mosquée Süleymaniye",
+      "auteur": "AlexTref871 (assemblage)",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Istanbul_Montage_2016.png",
+      "montage": true,
+      "modifie": "Assemblage de six photos de Commons, redimensionné à 800 px de large.",
+      "composantes": [
+        {
+          "auteur": "Piotr Matyja",
+          "fichier": "Topkapi front.jpg",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "Alexxx1979",
+          "fichier": "Istanbul Hagia Sophia IMG 7406 1800.jpg",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "Moyan Brenn",
+          "fichier": "Istanul, basilica cistern (8082256722).jpg",
+          "licence": "CC BY 2.0"
+        },
+        {
+          "auteur": "Far-gh",
+          "fichier": "Haydarpaşa Terminal in Istanbul..JPG",
+          "note": "Retouche de la photo par Alborzagros."
+        },
+        {
+          "auteur": "İhsan Deniz Kılıçoğlu",
+          "fichier": "Süleymaniye Mosque exterior view.JPG",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "Carlos Delgado",
+          "fichier": "Topkapı - 01.jpg",
+          "licence": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    {
+      "city": "Q3130",
+      "src": "assets/cities/photos/photo-11.jpg",
+      "legende": "Sydney : la baie avec l’Opéra et le Harbour Bridge, l’UTS Business School, la cathédrale Saint-André, Fort Denison et un ferry, l’Opéra, la Sydney Tower, la station Museum",
+      "auteur": "Ashton 29 (assemblage)",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sydney_montage_2018.jpg",
+      "montage": true,
+      "modifie": "Assemblage de sept photos de Commons, redimensionné à 800 px de large.",
+      "composantes": [
+        {
+          "auteur": "Adrian Gigante",
+          "fichier": "Sydney skyline from the north August 2016 (29009142591).jpg",
+          "licence": "CC BY 2.0"
+        },
+        {
+          "auteur": "Tama Leaver",
+          "fichier": "Dr Chau Chak Wing, Sydney.jpg",
+          "licence": "CC BY 2.0"
+        },
+        {
+          "auteur": "TTaylor",
+          "fichier": "St Andrews Sydney 01 western towers.jpg",
+          "licence": "CC BY-SA 2.5"
+        },
+        {
+          "auteur": "Mertie",
+          "fichier": "Fort Denison and a Sydney Ferry.jpg",
+          "licence": "CC BY 2.0"
+        },
+        {
+          "auteur": "Roybb95",
+          "fichier": "Sydney Opera House Sails.jpg",
+          "licence": "CC BY-SA 3.0",
+          "note": "Auteur présumé sur Commons (aucun auteur lisible dans les métadonnées)."
+        },
+        {
+          "auteur": "Adam.J.W.C.",
+          "fichier": "Sydney tower sunset.jpg",
+          "licence": "CC BY-SA 2.5"
+        },
+        {
+          "auteur": "Alex Monckton",
+          "fichier": "Museum Station Sydney - panoramio.jpg",
+          "licence": "CC BY-SA 3.0"
         }
       ]
     }
