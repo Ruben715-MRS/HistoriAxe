@@ -11,7 +11,8 @@
     "CC BY-SA 3.0 DE": "https://creativecommons.org/licenses/by-sa/3.0/de/",
     "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
     "Domaine public": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "Licence Art Libre": "https://artlibre.org/licence/lal/fr/"
+    "Licence Art Libre": "https://artlibre.org/licence/lal/fr/",
+    "CC BY 2.5 CN": "https://creativecommons.org/licenses/by/2.5/cn/"
   },
   "photos": [
     {
@@ -434,6 +435,155 @@
           "auteur": "Alex Monckton",
           "fichier": "Museum Station Sydney - panoramio.jpg",
           "licence": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    {
+      "city": "Q5465",
+      "src": "assets/cities/photos/photo-12.jpg",
+      "legende": "Le Cap : le centre d’affaires au crépuscule, l’hôtel de ville, Strand et son golf, le port, la plage de Clifton, la montagne de la Table",
+      "auteur": "SkyPixels, Discott et Leo za1 (collage de leurs photos)",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cape_Town_Montage_2015.png",
+      "montage": true,
+      "modifie": "Assemblage de six photos de Commons, converti en JPEG (image d’origine de 800 px de large).",
+      "composantes": [
+        {
+          "auteur": "SkyPixels",
+          "fichier": "Cape Town Skyline of CBD at Dusk.jpg"
+        },
+        {
+          "auteur": "SkyPixels",
+          "fichier": "Strand Western Cape and Golf Club.jpg"
+        },
+        {
+          "auteur": "SkyPixels",
+          "fichier": "Clifton Beachs.jpg"
+        },
+        {
+          "auteur": "SkyPixels",
+          "fichier": "Port of Cape Town.jpg"
+        },
+        {
+          "auteur": "Discott",
+          "fichier": "City Hall, Darling Street, Cape Town WLM 2013 v3.JPG",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "Leo za1",
+          "fichier": "Table Mountain-010.jpg",
+          "licence": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    {
+      "city": "Q1489",
+      "src": "assets/cities/photos/photo-13.jpg",
+      "legende": "Mexico : l’Ange de l’Indépendance, la cathédrale métropolitaine, la tour Latino-américaine, le Palais national, le palais des Beaux-Arts, le monument à la Révolution, le château de Chapultepec, les trajineras de Xochimilco, les gratte-ciel de Reforma",
+      "auteur": "Gabomiranda (assemblage)",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mexico_City_Collage.png",
+      "montage": true,
+      "modifie": "Assemblage de onze photos de Commons, redimensionné à 800 px de large.",
+      "composantes": [
+        {
+          "auteur": "Thomas Ledl",
+          "fichier": "Monumento a la Independencia 2.JPG"
+        },
+        {
+          "auteur": "Sam Beebe / Ecotrust",
+          "fichier": "Mexico City Metropolitan Cathedral - panoramio.jpg",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "Chronus",
+          "fichier": "Ciudad.de.Mexico.City.- Paseo.Reforma.Skyline CDMX 2016 (cropped).jpg",
+          "licence": "CC BY 2.0"
+        },
+        {
+          "auteur": "Thomas Ledl",
+          "fichier": "Mexico df - Torre Latinoamerica.jpg"
+        },
+        {
+          "auteur": "Daniel Case",
+          "fichier": "Front facade of Palacio Nacional from southwest, Mexico City.jpg",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "A01025957",
+          "fichier": "Arquitectura del Parque la Mexicana.jpg",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "auteur": "Chavezar",
+          "fichier": "Castillo de Chapultepec (Museo Nacional de Historia).JPG",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "Cohete verde",
+          "fichier": "Bellas Artes 01.jpg",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "Thomas Ledl",
+          "fichier": "Mexico df Monumento a la Revolución (México).JPG"
+        },
+        {
+          "auteur": "Johnnysast",
+          "fichier": "Mexico City Reforma skyline.jpg"
+        },
+        {
+          "auteur": "Ralibreros112",
+          "fichier": "Trajineras en Xochimilco.jpg"
+        }
+      ]
+    },
+    {
+      "city": "Q956",
+      "src": "assets/cities/photos/photo-14.jpg",
+      "legende": "Pékin : la porte de Tian’anmen, le Stade national (le Nid d’oiseau), le temple du Ciel, le Grand Théâtre national",
+      "auteur": "ASDFGHJ (assemblage), améliorations de pontmarcheur",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Beijing_montage.png",
+      "montage": true,
+      "modifie": "Assemblage de quatre photos de Commons, redimensionné à 800 px de large.",
+      "composantes": [
+        {
+          "auteur": "Brian Jeffery Beggerly (beggs)",
+          "fichier": "Tiananmen Gate -- the Gate of Heavenly Peace, the most famous part of the Forbidden City. Complete with portrait of Chairman Mao and appropriate propaganda.jpg",
+          "licence": "CC BY 2.0"
+        },
+        {
+          "auteur": "老黄瓜",
+          "fichier": "Beijing National Stadium 1.jpg",
+          "licence": "CC BY 2.5 CN"
+        },
+        {
+          "auteur": "Saad Akhtar",
+          "fichier": "SA Temple of Heaven.jpg",
+          "licence": "CC BY 2.0"
+        },
+        {
+          "auteur": "Hui Lan (Azure Lan)",
+          "fichier": "National Grand Theatre.jpg",
+          "licence": "CC BY 2.0"
+        }
+      ]
+    },
+    {
+      "city": "Q172",
+      "src": "assets/cities/photos/photo-15.jpg",
+      "legende": "Toronto : la tour CN et les gratte-ciel, un tramway, l’ancienne Bourse, la nouvelle mairie",
+      "auteur": "Eelamstylez77",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Toronto_montage.png",
+      "montage": true,
+      "modifie": "Montage de photos, redimensionné à 800 px de large ; l’inscription « Toronto » gravée sur la façade de la Bourse est floutée.",
+      "note": "La page Commons présente ce montage comme un travail personnel de l’auteur, sans détailler les vignettes ; elle le publie sous CC BY-SA 3.0 et GFDL.",
+      "composantes": [
+        {
+          "auteur": "Eelamstylez77",
+          "fichier": "photos de l’auteur (travail personnel)"
         }
       ]
     }
