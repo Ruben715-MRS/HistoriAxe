@@ -43,6 +43,8 @@ function build() {
     lines.push('| Pays | Chef de l’État (depuis) | Chef du gouvernement (depuis) |');
     lines.push('|---|---|---|');
     Core.countryList().forEach(function (c) {
+        // Les empires disparus n'ont pas de chef « en fonction » : on ne les veille pas.
+        if (Core.isHistorique(c.key)) return;
         const etat = enFonction('etat', c.key);
         const gouv = Core.hasGovernment(c.key) ? enFonction('gouvernement', c.key) : [];
         const fmt = function (list) {

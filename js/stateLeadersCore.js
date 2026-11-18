@@ -150,6 +150,9 @@
     var DATA = typeof module === 'object' && module.exports ? require('./stateLeadersData.js') : GLOBAL.StateLeadersData;
     var GOVS = typeof module === 'object' && module.exports ? require('./stateLeadersGouvernements.js') : GLOBAL.StateLeadersGouvernements;
     Object.keys(DATA).forEach(function (k) { COUNTRIES[k] = DATA[k]; });
+    // Les empires et grandes puissances disparues : même forme, mais la liste s'arrête à leur fin (pas de chef « en fonction »).
+    var EMPIRES = typeof module === 'object' && module.exports ? require('./stateLeadersEmpires.js') : GLOBAL.StateLeadersEmpires;
+    Object.keys(EMPIRES).forEach(function (k) { COUNTRIES[k] = EMPIRES[k]; });
     // Les régimes parlementaires ont en plus la liste de leurs chefs du gouvernement.
     Object.keys(GOVS).forEach(function (k) { if (COUNTRIES[k]) COUNTRIES[k].gouvernement = GOVS[k]; });
     // Les vice-présidents (États-Unis) : un troisième mode.
@@ -184,6 +187,11 @@
         return c;
     }
 
+    // Vrai pour les empires et grandes puissances disparues (liste qui s'arrête à leur fin, pas de chef « en fonction »).
+    function isHistorique(country) {
+        return !!(COUNTRIES[country] && COUNTRIES[country].historique);
+    }
+
     function hasGovernment(country) {
         return !!(COUNTRIES[country] && COUNTRIES[country].gouvernement);
     }
@@ -215,7 +223,9 @@
     }
 
     // Les continents, dans l'ordre d'affichage du menu des pays, et le continent de chaque pays.
-    var CONTINENTS = ['Europe', 'Asie', 'Afrique', 'Amériques', 'Océanie'];
+    // La dernière section regroupe les empires disparus (voir js/stateLeadersEmpires.js), après les continents.
+    var HISTORIQUE = 'Empires et grandes puissances disparues';
+    var CONTINENTS = ['Europe', 'Asie', 'Afrique', 'Amériques', 'Océanie', HISTORIQUE];
     var CONTINENT_OF = {
         france: 'Europe', allemagne: 'Europe', royaume_uni: 'Europe', italie: 'Europe', espagne: 'Europe', belgique: 'Europe',
         pays_bas: 'Europe', suede: 'Europe', danemark: 'Europe', norvege: 'Europe', pologne: 'Europe', ukraine: 'Europe',
@@ -228,6 +238,7 @@
         maroc: 'Afrique', tunisie: 'Afrique', senegal: 'Afrique', cote_divoire: 'Afrique', rdc: 'Afrique',
         panama: 'Amériques'
     };
+    Object.keys(EMPIRES).forEach(function (k) { CONTINENT_OF[k] = HISTORIQUE; });
     // L'emoji du drapeau de chaque pays, affiché à côté de son nom dans la liste.
     var FLAG_OF = {
         france: '🇫🇷', allemagne: '🇩🇪', royaume_uni: '🇬🇧', italie: '🇮🇹', espagne: '🇪🇸', belgique: '🇧🇪',
@@ -239,7 +250,10 @@
         etats_unis: '🇺🇸', canada: '🇨🇦', mexique: '🇲🇽', bresil: '🇧🇷', argentine: '🇦🇷',
         australie: '🇦🇺',
         maroc: '🇲🇦', tunisie: '🇹🇳', senegal: '🇸🇳', cote_divoire: '🇨🇮', rdc: '🇨🇩',
-        panama: '🇵🇦'
+        panama: '🇵🇦',
+        // Les empires disparus : l'emoji de la carte des empires.
+        rome: '🏛️', empire_maya: '🌽', empire_chinois: '🐉', empire_byzantin: '☦️', empire_aztec: '🐍', empire_inca: '☀️',
+        empire_mongol: '🏹', empire_ottoman: '☪️'
     };
 
     // La liste des pays : { key, name, continent, flag }, groupée par continent (dans l'ordre ci-dessus), puis par ordre alphabétique.
@@ -275,6 +289,6 @@
     }
 
     return {
-        COUNTRIES: COUNTRIES, rowsOf: rowsOf, countryList: countryList, noteOf: noteOf, hasGovernment: hasGovernment, hasVice: hasVice, hasParti: hasParti, govModeKey: govModeKey, search: search, normalize: normalize
+        COUNTRIES: COUNTRIES, rowsOf: rowsOf, countryList: countryList, noteOf: noteOf, isHistorique: isHistorique, hasGovernment: hasGovernment, hasVice: hasVice, hasParti: hasParti, govModeKey: govModeKey, search: search, normalize: normalize
     };
 }));

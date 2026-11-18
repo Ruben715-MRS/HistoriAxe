@@ -39,7 +39,8 @@ test('chefs d’État : pour chaque pays, dates cohérentes, dans l’ordre du d
 test('chefs d’État : pour chaque pays, la dernière ligne est en fonction et chaque ligne a un nom, une fonction et un groupe connu', () => {
     S.countryList().forEach(c => {
         const items = S.rowsOf(c.key);
-        assert.strictEqual(items[items.length - 1].row.to, null, c.name + ' : pas de chef en fonction');
+        // Les empires disparus s'arrêtent à leur fin : ils n'ont pas de chef « en fonction ».
+        if (!S.isHistorique(c.key)) assert.strictEqual(items[items.length - 1].row.to, null, c.name + ' : pas de chef en fonction');
         items.forEach(it => {
             const r = it.row;
             assert.ok(r.name && r.title, c.name + ' : champ manquant');
@@ -232,15 +233,66 @@ test('chefs d’État : les papes légitimes ont chacun un numéro, et le nom de
 
 test('chefs d’État : chaque pays a un continent connu, et le menu est groupé par continent dans l’ordre prévu', () => {
     const list = S.countryList();
-    assert.strictEqual(list.length, 40, '40 pays, France comprise');
+    assert.strictEqual(list.filter(c => !S.isHistorique(c.key)).length, 40, '40 pays, France comprise');
     assert.ok(list.every(c => c.continent !== 'Autres'), 'aucun pays sans continent');
     const order = [];
     list.forEach(c => { if (order[order.length - 1] !== c.continent) order.push(c.continent); });
-    assert.deepStrictEqual(order, ['Europe', 'Asie', 'Afrique', 'Amériques', 'Océanie']);
+    assert.deepStrictEqual(order, ['Europe', 'Asie', 'Afrique', 'Amériques', 'Océanie', 'Empires et grandes puissances disparues']);
 });
 
 test('chefs d’État : chaque pays a son drapeau (emoji), affiché à côté de son nom', () => {
     const list = S.countryList();
     assert.ok(list.every(c => typeof c.flag === 'string' && c.flag.length > 0), 'un drapeau pour chaque pays');
     assert.strictEqual(list.find(c => c.key === 'japon').flag, '🇯🇵');
+});
+
+test('empires disparus : une section après les continents, avec les empires de la carte, triés par nom', () => {
+    const list = S.countryList();
+    const historiques = list.filter(c => c.continent === 'Empires et grandes puissances disparues');
+    assert.deepStrictEqual(historiques.map(c => c.name), [
+        'Empire aztèque', 'Empire byzantin', 'Empire chinois', 'Empire inca', 'Empire maya', 'Empire mongol', 'Empire ottoman', 'Rome antique'
+    ]);
+    // La section vient après tous les continents.
+    const ordre = list.map(c => c.continent);
+    const premier = ordre.indexOf('Empires et grandes puissances disparues');
+    assert.ok(ordre.slice(0, premier).every(c => c !== 'Empires et grandes puissances disparues'));
+    assert.ok(list.slice(premier).every(c => c.continent === 'Empires et grandes puissances disparues'));
+    assert.ok(list.slice(0, premier).some(c => c.continent === 'Océanie'));
+    historiques.forEach(c => assert.ok(S.isHistorique(c.key), c.name));
+    assert.ok(!S.isHistorique('france'));
+});
+
+test('empires disparus : Rome va de Romulus et Rémus (-753) à Romulus Augustule (476), sans chef en fonction', () => {
+    const rome = S.rowsOf('rome').map(it => it.row);
+    assert.strictEqual(rome[0].name, 'Romulus et Rémus');
+    assert.strictEqual(rome[0].from, -753);
+    const fin = rome[rome.length - 1];
+    assert.strictEqual(fin.name, 'Romulus Augustule');
+    assert.strictEqual(fin.to, 476);
+    assert.ok(rome.every(r => r.to !== null), 'aucune ligne sans fin');
+    assert.strictEqual(S.rowsOf('rome')[0].divider, S.COUNTRIES.rome.groups.royaute.label);
+});
+
+test('empires disparus : la liste de chaque empire commence et finit dans des dates cohérentes', () => {
+    ['empire_maya', 'empire_aztec', 'empire_inca', 'empire_mongol', 'empire_ottoman', 'empire_byzantin', 'empire_chinois'].forEach(k => {
+        const rows = S.rowsOf(k).map(it => it.row);
+        assert.ok(rows.length > 5, k);
+        rows.forEach((r, i) => {
+            assert.ok(r.to !== null && r.to >= r.from, k + ' / ' + r.name + ' : dates incohérentes');
+            if (i > 0) assert.ok(r.from >= rows[i - 1].from, k + ' / ' + r.name + ' : hors ordre');
+        });
+    });
+    const byz = S.rowsOf('empire_byzantin').map(it => it.row);
+    assert.strictEqual(byz[0].from, 395);
+    assert.strictEqual(byz[byz.length - 1].name, 'Constantin XI Paléologue');
+    assert.strictEqual(byz[byz.length - 1].to, 1453);
+    const ott = S.rowsOf('empire_ottoman').map(it => it.row);
+    assert.strictEqual(ott[ott.length - 1].to, 1922);
+    assert.strictEqual(S.rowsOf('empire_aztec').map(it => it.row).pop().to, 1521);
+});
+
+test('empires disparus : la note dit que la liste est indicative', () => {
+    S.countryList().filter(c => S.isHistorique(c.key)).forEach(c => {
+        assert.ok(S.noteOf(c.key).endsWith('Liste indicative.'), c.name);
+    });
 });
