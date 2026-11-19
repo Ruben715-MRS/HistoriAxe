@@ -18,7 +18,42 @@
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
 		A084ECDBA7D38E1E42DFC39D /* Pods_App.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF277DCFFFF123FFC6DF26C7 /* Pods_App.framework */; };
 		A1B2C3D41FED79650016851F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D51FED79650016851F /* PrivacyInfo.xcprivacy */; };
+		EA1AFE60ED046F1E5F2CC19C /* HistoriAxeWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 030220781307F4A71D15A6AB /* HistoriAxeWidgetsBundle.swift */; };
+		A54321518A6D489B0B68F1B1 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F45B1E78C6F29E396CCADA2 /* Theme.swift */; };
+		B142BAE98052E4FF10783088 /* OnThisDayData.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB3BD41BB22A136AC57E58BD /* OnThisDayData.swift */; };
+		AF1178D6C51A29D7B2C95F30 /* OnThisDayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1FDB66646B2E852EAB65E3 /* OnThisDayWidget.swift */; };
+		AF7B14D76F9A15C36AB1260F /* onthisday-fr.json in Resources */ = {isa = PBXBuildFile; fileRef = 4E1B7F6477A7A5B9F7601809 /* onthisday-fr.json */; };
+		4896DEE7D1237888C58C50CF /* HistoriAxeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CE58CA9432300D4E7CA2CB5B /* HistoriAxeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		942B0BDD01F90589AED6B20A /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65DEAD3574FF963E56D9D811 /* MainViewController.swift */; };
+		1FA5988F78768D1F030506EB /* WidgetBridgePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2A80CA5AD2C22BF28A31F04 /* WidgetBridgePlugin.swift */; };
+		4531E94207E8F09BA69F0E3A /* StreakWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C0FFCADEBEBFF1409FCA70A /* StreakWidget.swift */; };
+		38113DDC7360AB739D611A3D /* CitationWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6EC37BE97F80F17F5941DCC /* CitationWidget.swift */; };
+		9268B1FEAC284E78D1CF37E6 /* citations in Resources */ = {isa = PBXBuildFile; fileRef = E983BC56BD571E9C27B9AFB4 /* citations */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C60590A5257F296E0E53997B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 14909F609A94EFF981712567;
+			remoteInfo = HistoriAxeWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		EF5B54DC1F6E31FECC8D315B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				4896DEE7D1237888C58C50CF /* HistoriAxeWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
@@ -37,6 +72,19 @@
 		AF277DCFFFF123FFC6DF26C7 /* Pods_App.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_App.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		AF51FD2D460BCFE21FA515B2 /* Pods-App.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-App.release.xcconfig"; path = "Pods/Target Support Files/Pods-App/Pods-App.release.xcconfig"; sourceTree = "<group>"; };
 		FC68EB0AF532CFC21C3344DD /* Pods-App.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-App.debug.xcconfig"; path = "Pods/Target Support Files/Pods-App/Pods-App.debug.xcconfig"; sourceTree = "<group>"; };
+		CE58CA9432300D4E7CA2CB5B /* HistoriAxeWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HistoriAxeWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		030220781307F4A71D15A6AB /* HistoriAxeWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoriAxeWidgetsBundle.swift; sourceTree = "<group>"; };
+		2F45B1E78C6F29E396CCADA2 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		CB3BD41BB22A136AC57E58BD /* OnThisDayData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnThisDayData.swift; sourceTree = "<group>"; };
+		7A1FDB66646B2E852EAB65E3 /* OnThisDayWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnThisDayWidget.swift; sourceTree = "<group>"; };
+		2C6289873FE4B42239E04EFC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4E1B7F6477A7A5B9F7601809 /* onthisday-fr.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "onthisday-fr.json"; path = "../../assets/onthisday/fr.json"; sourceTree = SOURCE_ROOT; };
+		65DEAD3574FF963E56D9D811 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
+		A2A80CA5AD2C22BF28A31F04 /* WidgetBridgePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridgePlugin.swift; sourceTree = "<group>"; };
+		6C0FFCADEBEBFF1409FCA70A /* StreakWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakWidget.swift; sourceTree = "<group>"; };
+		E6EC37BE97F80F17F5941DCC /* CitationWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CitationWidget.swift; sourceTree = "<group>"; };
+		9E75EBB1887B933D6BD7EB50 /* HistoriAxeWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HistoriAxeWidgets.entitlements; sourceTree = "<group>"; };
+		E983BC56BD571E9C27B9AFB4 /* citations */ = {isa = PBXFileReference; lastKnownFileType = folder; name = citations; path = "../../assets/citations"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -45,6 +93,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				A084ECDBA7D38E1E42DFC39D /* Pods_App.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4FE12DDD7434FBDDF327C014 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -66,6 +121,7 @@
 				504EC3051FED79650016851F /* Products */,
 				7F8756D8B27F46E3366F6CEA /* Pods */,
 				27E2DDA53C4D2A4D1A88CE4A /* Frameworks */,
+				4591D4B5C72DF1843E00CBA7 /* HistoriAxeWidgets */,
 			);
 			sourceTree = "<group>";
 		};
@@ -73,6 +129,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				CE58CA9432300D4E7CA2CB5B /* HistoriAxeWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -92,6 +149,8 @@
 				504EC3131FED79650016851F /* Info.plist */,
 				2FAD9762203C412B000D30F8 /* config.xml */,
 				50B271D01FEDC1A000F3C39B /* public */,
+				65DEAD3574FF963E56D9D811 /* MainViewController.swift */,
+				A2A80CA5AD2C22BF28A31F04 /* WidgetBridgePlugin.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -105,6 +164,23 @@
 			name = Pods;
 			sourceTree = "<group>";
 		};
+		4591D4B5C72DF1843E00CBA7 /* HistoriAxeWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				030220781307F4A71D15A6AB /* HistoriAxeWidgetsBundle.swift */,
+				2F45B1E78C6F29E396CCADA2 /* Theme.swift */,
+				CB3BD41BB22A136AC57E58BD /* OnThisDayData.swift */,
+				7A1FDB66646B2E852EAB65E3 /* OnThisDayWidget.swift */,
+				4E1B7F6477A7A5B9F7601809 /* onthisday-fr.json */,
+				2C6289873FE4B42239E04EFC /* Info.plist */,
+				6C0FFCADEBEBFF1409FCA70A /* StreakWidget.swift */,
+				E6EC37BE97F80F17F5941DCC /* CitationWidget.swift */,
+				9E75EBB1887B933D6BD7EB50 /* HistoriAxeWidgets.entitlements */,
+				E983BC56BD571E9C27B9AFB4 /* citations */,
+			);
+			path = HistoriAxeWidgets;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -116,16 +192,35 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				EF5B54DC1F6E31FECC8D315B /* Embed Foundation Extensions */,
 				9592DBEFFC6D2A0C8D5DEB22 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				728E09B324E537C5D5552990 /* PBXTargetDependency */,
 			);
 			name = App;
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		14909F609A94EFF981712567 /* HistoriAxeWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 97C29FB6E556A9F5695CDF91 /* Build configuration list for PBXNativeTarget "HistoriAxeWidgets" */;
+			buildPhases = (
+				17C31CD64AD88AFFB886D230 /* Sources */,
+				4FE12DDD7434FBDDF327C014 /* Frameworks */,
+				63CF9EE644716AECDD3E613B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HistoriAxeWidgets;
+			productName = HistoriAxeWidgets;
+			productReference = CE58CA9432300D4E7CA2CB5B /* HistoriAxeWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -136,6 +231,9 @@
 				LastSwiftUpdateCheck = 0920;
 				LastUpgradeCheck = 0920;
 				TargetAttributes = {
+					14909F609A94EFF981712567 = {
+						CreatedOnToolsVersion = 15.0;
+					};
 					504EC3031FED79650016851F = {
 						CreatedOnToolsVersion = 9.2;
 						LastSwiftMigration = 1100;
@@ -160,6 +258,7 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				14909F609A94EFF981712567 /* HistoriAxeWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -178,6 +277,15 @@
 				504EC30D1FED79650016851F /* Main.storyboard in Resources */,
 				45FCC22530A50EA7000A425E /* InfoPlist.strings in Resources */,
 				2FAD9763203C412B000D30F8 /* config.xml in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63CF9EE644716AECDD3E613B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AF7B14D76F9A15C36AB1260F /* onthisday-fr.json in Resources */,
+				9268B1FEAC284E78D1CF37E6 /* citations in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -225,10 +333,33 @@
 			buildActionMask = 2147483647;
 			files = (
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
+				942B0BDD01F90589AED6B20A /* MainViewController.swift in Sources */,
+				1FA5988F78768D1F030506EB /* WidgetBridgePlugin.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		17C31CD64AD88AFFB886D230 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EA1AFE60ED046F1E5F2CC19C /* HistoriAxeWidgetsBundle.swift in Sources */,
+				A54321518A6D489B0B68F1B1 /* Theme.swift in Sources */,
+				B142BAE98052E4FF10783088 /* OnThisDayData.swift in Sources */,
+				AF1178D6C51A29D7B2C95F30 /* OnThisDayWidget.swift in Sources */,
+				4531E94207E8F09BA69F0E3A /* StreakWidget.swift in Sources */,
+				38113DDC7360AB739D611A3D /* CitationWidget.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		728E09B324E537C5D5552990 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 14909F609A94EFF981712567 /* HistoriAxeWidgets */;
+			targetProxy = C60590A5257F296E0E53997B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		45FCC22330A50EA7000A425E /* InfoPlist.strings */ = {
@@ -410,6 +541,62 @@
 			};
 			name = Release;
 		};
+		CA991A33AFAF33562C7BC150 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = HistoriAxeWidgets/HistoriAxeWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = M66ZW93F2K;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HistoriAxeWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HistoriAxe;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.historiaxe.app.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7513C697C816A5AFE7CD9B18 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = HistoriAxeWidgets/HistoriAxeWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = M66ZW93F2K;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HistoriAxeWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HistoriAxe;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.historiaxe.app.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -427,6 +614,15 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		97C29FB6E556A9F5695CDF91 /* Build configuration list for PBXNativeTarget "HistoriAxeWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA991A33AFAF33562C7BC150 /* Debug */,
+				7513C697C816A5AFE7CD9B18 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

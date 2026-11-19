@@ -90,6 +90,9 @@ window.onload = async () => {
     if (typeof checkIncomingDuelLink === 'function') checkIncomingDuelLink();
     if (typeof checkMyDuels === 'function') checkMyDuels();
 
+    // Les liens des widgets de l'iPhone : écoutés dès maintenant, appliqués une fois l'accueil affiché (flush plus bas).
+    if (typeof HistoriAxeWidgetLinks !== 'undefined') HistoriAxeWidgetLinks.listen();
+
     // Notifications locales (voir js/notifications.js) : reprogrammées à
     // chaque retour au premier plan (le plugin @capacitor/app est déjà
     // une dépendance native, jusqu'ici inutilisée). N'a d'effet que si la
@@ -112,6 +115,8 @@ window.onload = async () => {
     showScreen('screen-categories', 'fade');
     // Une notification touchée au démarrage : on ouvre son écran maintenant que l'accueil est là.
     if (typeof HistoriAxeNotifications !== 'undefined') HistoriAxeNotifications.flushRoute();
+    // De même pour un widget de l'iPhone touché (js/widgetLinks.js).
+    if (typeof HistoriAxeWidgetLinks !== 'undefined') HistoriAxeWidgetLinks.flush();
     // Premier lancement : le choix du profil d'accueil, avant le tutoriel (js/app/first-profile.js).
     if (typeof profileChoiceNeeded === 'function' && profileChoiceNeeded()) showFirstProfileChooser();
     // Lien ou QR code d'une classe (?classe=CODE) : on ouvre directement le salon des élèves.
