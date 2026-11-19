@@ -250,7 +250,7 @@ test('empires disparus : une section après les continents, avec les empires de 
     const list = S.countryList();
     const historiques = list.filter(c => c.continent === 'Empires et grandes puissances disparues');
     assert.deepStrictEqual(historiques.map(c => c.name), [
-        'Égypte antique', 'Empire aztèque', 'Empire byzantin', 'Empire chinois', 'Empire inca', 'Empire maya', 'Empire mongol', 'Empire ottoman', 'Empire perse', 'Rome antique'
+        'Babylonie', 'Égypte antique', 'Empire aztèque', 'Empire byzantin', 'Empire chinois', 'Empire inca', 'Empire maya', 'Empire mongol', 'Empire ottoman', 'Empire perse', 'Grèce antique', 'Rome antique'
     ]);
     // La section vient après tous les continents.
     const ordre = list.map(c => c.continent);
@@ -274,7 +274,7 @@ test('empires disparus : Rome va de Romulus et Rémus (-753) à Romulus Augustul
 });
 
 test('empires disparus : la liste de chaque empire commence et finit dans des dates cohérentes', () => {
-    ['empire_maya', 'empire_aztec', 'empire_inca', 'empire_mongol', 'empire_ottoman', 'empire_byzantin', 'empire_chinois', 'egypte_antique', 'empire_perse'].forEach(k => {
+    ['empire_maya', 'empire_aztec', 'empire_inca', 'empire_mongol', 'empire_ottoman', 'empire_byzantin', 'empire_chinois', 'egypte_antique', 'empire_perse', 'grece_antique', 'babylonie'].forEach(k => {
         const rows = S.rowsOf(k).map(it => it.row);
         assert.ok(rows.length > 5, k);
         rows.forEach((r, i) => {

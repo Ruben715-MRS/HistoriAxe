@@ -500,6 +500,46 @@
                 [590, 628, "Khosro II", "Roi des rois (guerres contre Byzance)", "sassanides"],
                 [632, 651, "Yazdgard III", "Dernier roi des rois (vaincu par les Arabes)", "sassanides"]
             ]
+        },
+
+        grece_antique: {
+            name: "Grèce antique", historique: true,
+            note: "Il n’y a jamais eu d’État grec unique : la liste donne les rois de Sparte et de Macédoine, et un stratège d’Athènes, de l’époque archaïque à la conquête romaine (168 av. J.-C.). Les dates des rois de Sparte sont approximatives. Liste indicative.",
+            groups: { grece: G("Cités et royaumes grecs", "#dbeafe") },
+            rows: [
+                [-519, -491, "Cléomène Ier", "Roi de Sparte", "grece"],
+                [-489, -480, "Léonidas Ier", "Roi de Sparte (Thermopyles, 480 av. J.-C.)", "grece"],
+                [-443, -429, "Périclès", "Stratège d’Athènes (chef de la démocratie athénienne)", "grece"],
+                [-400, -360, "Agésilas II", "Roi de Sparte", "grece"],
+                [-393, -370, "Amyntas III", "Roi de Macédoine", "grece"],
+                [-359, -336, "Philippe II de Macédoine", "Roi de Macédoine", "grece"],
+                [-336, -323, "Alexandre le Grand", "Roi de Macédoine (conquiert l’Empire perse)", "grece"],
+                [-305, -297, "Cassandre", "Roi de Macédoine", "grece"],
+                [-277, -239, "Antigone II Gonatas", "Roi de Macédoine", "grece"],
+                [-221, -179, "Philippe V", "Roi de Macédoine", "grece"],
+                [-179, -168, "Persée", "Dernier roi de Macédoine (vaincu à Pydna, 168 av. J.-C.)", "grece"]
+            ]
+        },
+
+        babylonie: {
+            name: "Babylonie", historique: true,
+            note: "Les rois de Babylone, de Sumu-abum (vers 1894 av. J.-C.) à Nabonide, vaincu par Cyrus en 539 av. J.-C. ; ensuite la Babylonie devient une province perse. Les rois de Sumer et d’Akkad, antérieurs, ne sont pas donnés. Liste indicative : les règnes intermédiaires sont omis.",
+            groups: {
+                amorrite: G("Dynastie amorrite (vers 1894–1595 av. J.-C.)", "#fef3c7"),
+                kassite: G("Dynastie kassite", "#e0e7ff"),
+                neo: G("Empire néo-babylonien (625–539 av. J.-C.)", "#fed7aa")
+            },
+            rows: [
+                [-1894, -1881, "Sumu-abum", "Roi de Babylone (fonde la dynastie amorrite)", "amorrite"],
+                [-1792, -1750, "Hammurabi", "Roi de Babylone (code de lois)", "amorrite"],
+                [-1749, -1712, "Samsu-iluna", "Roi de Babylone", "amorrite"],
+                [-1359, -1333, "Burna-Buriash II", "Roi de Babylone (dynastie kassite)", "kassite"],
+                [-625, -605, "Nabopolassar", "Roi de Babylone (fonde l’empire néo-babylonien)", "neo"],
+                [-604, -562, "Nabuchodonosor II", "Roi de Babylone (prend Jérusalem en 587)", "neo"],
+                [-561, -560, "Amel-Marduk", "Roi de Babylone", "neo"],
+                [-559, -556, "Neriglissar", "Roi de Babylone", "neo"],
+                [-555, -539, "Nabonide", "Dernier roi de Babylone (vaincu par Cyrus)", "neo"]
+            ]
         }
     };
 }));
