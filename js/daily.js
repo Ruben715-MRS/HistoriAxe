@@ -68,6 +68,8 @@ function registerDailyAttempt() {
     };
     try { localStorage.setItem(DAILY_FIRST_ATTEMPT_KEY, JSON.stringify(record)); } catch (e) { }
     if (typeof syncPushProgress === 'function') syncPushProgress();
+    // Le Défi du jour des widgets de l'iPhone (js/widgetData.js).
+    if (typeof HistoriAxeWidgetData !== 'undefined') HistoriAxeWidgetData.push();
     return { record, isReplay: false };
 }
 

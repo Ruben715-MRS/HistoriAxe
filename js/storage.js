@@ -665,6 +665,8 @@ function streakRecordToday() {
     data.lastPlayedDate = today;
     data.days = core.addDay(data.days, today);
     streakSave(data);
+    // La série des widgets de l'iPhone (js/widgetData.js).
+    if (typeof HistoriAxeWidgetData !== 'undefined') HistoriAxeWidgetData.push();
     return Object.assign({}, data, { isNewDay: true });
 }
 

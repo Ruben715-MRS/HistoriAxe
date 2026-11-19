@@ -2197,9 +2197,19 @@ en mode teinté ou transparent et sur l'écran verrouillé, iOS retire le fond e
   `assets/onthisday/fr.json`, **embarquées dans le widget** (le projet Xcode renvoie au fichier, sans copie) : le widget n'a pas besoin
   que l'app ait été ouverte. Le bouton ▸ (iOS 17, sans ouvrir l'app) fait défiler les faits du jour ; dans le moyen, la ligne
   « Aussi : … » change toutes les quatre heures.
-- **Toucher un widget** ouvre `historiaxe://widget/onthisday` : `js/widgetLinks.js` ouvre l'écran voulu, une fois l'accueil affiché
-  (jamais au milieu d'une partie).
+- **« Série et Défi du jour » (H2)** : petit, moyen, écran verrouillé (rond, rectangle, une ligne). L'app dépose l'état de la série et
+  du Défi (`js/widgetData.js`, testé) dans l'App Group `group.com.historiaxe.app` par le plugin natif `WidgetBridge`
+  (`ios/App/App/WidgetBridgePlugin.swift`, enregistré par `MainViewController.swift`), à l'ouverture, au retour au premier plan et après
+  chaque partie ; le widget en déduit seul l'état du jour (jours de repos compris) et le temps avant le prochain Défi (5 h UTC).
+- **« Citation du jour » (H4)** : petit, moyen, grand, écran verrouillé. Le dossier `assets/citations` est embarqué tel quel ; la citation
+  change à minuit (37 places plus loin dans le recueil chaque jour).
+- **Toucher un widget** ouvre `historiaxe://widget/<écran>` : `onthisday`, `daily` (lance le Défi), `today`, `citation/<id>`.
+  `js/widgetLinks.js` ouvre l'écran une fois l'accueil affiché (jamais au milieu d'une partie). Le lien arrive par deux chemins : le
+  chemin natif (`SceneDelegate` dans `AppDelegate.swift` le garde dans `WidgetBridge`, la page le reprend avec `takeRoute` sur
+  l'événement `axewidgetroute`) et le plugin App (`appUrlOpen`) ; l'écran ne s'ouvre qu'une fois.
 
-Première compilation dans Xcode : choisir l'équipe de signature de la cible **HistoriAxeWidgets** si Xcode la demande. La version et le
+Première compilation dans Xcode : choisir l'équipe de signature de la cible **HistoriAxeWidgets** si Xcode la demande. La capacité
+**App Groups** (`group.com.historiaxe.app`) est dans `App/App.entitlements` et `HistoriAxeWidgets/HistoriAxeWidgets.entitlements` ; la
+signature automatique l'enregistre auprès d'Apple. La version et le
 numéro de build de l'extension (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`) doivent rester **ceux de l'app** : les changer pour les
 deux cibles à chaque publication.
