@@ -2869,6 +2869,7 @@
     "progress": "Question {n} sur {total}",
     "right": "Bonne réponse !",
     "wrong": "Raté. La bonne réponse était : {answer}.",
+    "wrong_country": "Raté. La bonne réponse était : {answer} ({country}).",
     "next": "Question suivante",
     "finish": "Voir le score",
     "score": "Score : {score} sur {total}",
