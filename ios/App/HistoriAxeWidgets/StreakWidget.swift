@@ -36,6 +36,15 @@ struct StreakFile: Decodable {
               let data = try? Data(contentsOf: dir.appendingPathComponent(StreakShared.dataFile)) else { return nil }
         return try? JSONDecoder().decode(StreakFile.self, from: data)
     }
+
+    // Pourquoi il n'y a pas de données (affiché par le widget, pour le diagnostic) : l'espace partagé manque, ou l'app n'a rien envoyé.
+    static func missingReason() -> String {
+        guard let dir = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: StreakShared.appGroup) else {
+            return "Espace partagé inaccessible"
+        }
+        let exists = FileManager.default.fileExists(atPath: dir.appendingPathComponent(StreakShared.dataFile).path)
+        return exists ? "Données illisibles : ouvrez HistoriAxe" : "Ouvrez HistoriAxe (rien reçu)"
+    }
 }
 
 // Les jours au format « 2026-11-19 » : celui de la série (date locale) et celui du Défi (frontière à 5 h UTC, js/dailyEngine.js).
@@ -91,12 +100,14 @@ struct StreakEntry: TimelineEntry {
     let dailyDone: Bool
     let dailyScore: Int?
     let nextReset: Date
+    var note: String? = nil           // pourquoi il n'y a pas de données
 
     // La règle de getStreakCount (js/storage.js) : la flamme tient si l'on a joué hier, ou si tous les jours sautés sont des jours de repos.
     static func make(from file: StreakFile?, at date: Date) -> StreakEntry {
         let reset = StreakDays.nextDailyReset(after: date)
         guard let file else {
-            return StreakEntry(date: date, status: .noData, count: 0, best: 0, dailyDone: false, dailyScore: nil, nextReset: reset)
+            return StreakEntry(date: date, status: .noData, count: 0, best: 0, dailyDone: false, dailyScore: nil, nextReset: reset,
+                               note: StreakFile.missingReason())
         }
         let today = StreakDays.localKey(date)
         let s = file.streak
@@ -131,7 +142,7 @@ struct StreakEntry: TimelineEntry {
         case .pending: return "Jouez aujourd'hui pour la garder"
         case .resting: return "Jour de repos"
         case .inactive: return "Une partie lance la série"
-        case .noData: return "Ouvrez HistoriAxe"
+        case .noData: return note ?? "Ouvrez HistoriAxe"
         }
     }
 

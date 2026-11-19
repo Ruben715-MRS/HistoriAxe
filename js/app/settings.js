@@ -4,10 +4,21 @@
 
 // Les Réglages complets (menu principal). `quick` : seulement les trois réglages d'affichage, ouverts depuis la frise
 // (voir openLayoutSettings dans js/app/frise.js) ; les autres restent accessibles depuis le menu principal.
+// Une ligne de diagnostic des widgets de l'iPhone, en bas des Réglages (app native seulement, voir js/widgetLinks.js).
+function settingsRenderWidgetDiagnostic() {
+    const el = document.getElementById('settings-widgets-diag');
+    if (!el || typeof HistoriAxeWidgetLinks === 'undefined') return;
+    HistoriAxeWidgetLinks.diagnostic().then(text => {
+        el.textContent = text || '';
+        el.hidden = !text;
+    });
+}
+
 function openSettings(quick) {
     if (typeof triggerHaptic === 'function') triggerHaptic('light');
     renderSettingsUI();
     if (typeof renderAccountSettings === 'function') renderAccountSettings();
+    settingsRenderWidgetDiagnostic();
     const modal = document.getElementById('modal-settings');
     if (modal) {
         modal.classList.toggle('is-quick', quick === true);

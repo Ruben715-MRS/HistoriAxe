@@ -25,6 +25,7 @@
     var pending = null;
     var ready = false;
     var last = { route: null, at: 0 };
+    var received = null;   // le dernier lien reçu par la page : { route, via, at }, pour le diagnostic
 
     // « historiaxe://widget/onthisday » → « onthisday » ; « historiaxe://widget/citation/cit_x » → « citation/cit_x » ; tout autre lien → null.
     function routeOf(url) {
@@ -50,8 +51,9 @@
         }
     }
 
-    function open(route) {
+    function open(route, via) {
         if (!route) return;
+        received = { route: route, via: via || '?', at: Date.now(), ready: ready };
         if (!ready) { pending = route; return; }
         var now = Date.now();
         if (last.route === route && now - last.at < 3000) return;   // le même lien, arrivé par l'autre chemin
@@ -73,7 +75,7 @@
         var bridge = plugins && plugins.WidgetBridge;
         if (!bridge || !bridge.takeRoute) return;
         try {
-            bridge.takeRoute().then(function (res) { if (res && res.route) open(res.route); }).catch(function () {});
+            bridge.takeRoute().then(function (res) { if (res && res.route) open(res.route, 'natif'); }).catch(function () {});
         } catch (e) {}
     }
 
@@ -90,7 +92,7 @@
         var app = plugins.App;
         if (!app) return;
         try {
-            app.addListener('appUrlOpen', function (ev) { open(routeOf(ev && ev.url)); });
+            app.addListener('appUrlOpen', function (ev) { open(routeOf(ev && ev.url), 'App'); });
             app.addListener('appStateChange', function (state) { if (state && state.isActive) { takeRoute(); pushData(); } });
         } catch (e) {}
     }
@@ -105,5 +107,28 @@
         pushData();
     }
 
-    return { routeOf: routeOf, listen: listen, flush: flush };
+    function time(ms) {
+        var d = new Date(ms);
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0');
+    }
+
+    // Une ligne de diagnostic pour les Réglages (js/app/settings.js) : de quoi savoir, sans outil, où un lien ou un envoi se perd.
+    // Résout vers null hors de l'app native.
+    function diagnostic() {
+        var plugins = capacitor();
+        if (!plugins) return Promise.resolve(null);
+        var bridge = plugins.WidgetBridge;
+        var parts = ['Widgets v3', 'pont natif : ' + (bridge ? 'oui' : 'non')];
+        var push = typeof HistoriAxeWidgetData !== 'undefined' ? HistoriAxeWidgetData.lastPush() : null;
+        parts.push('données : ' + (!push ? 'pas encore envoyées' : push.ok ? 'envoyées à ' + time(push.at) + ' (série ' + push.count + ')' : 'erreur « ' + push.error + ' »'));
+        parts.push('lien reçu par la page : ' + (received ? received.route + ' (' + received.via + ') à ' + time(received.at) : 'aucun'));
+        if (!bridge || !bridge.diagnostic) return Promise.resolve(parts.join(' · '));
+        return bridge.diagnostic().then(function (d) {
+            parts.push('espace partagé : ' + (d && d.appGroup ? 'oui' : 'non'));
+            parts.push('lien reçu par l\'app : ' + (d && d.lastRoute ? d.lastRoute + ' à ' + time(d.lastRouteAt) : 'aucun'));
+            return parts.join(' · ');
+        }).catch(function () { return parts.join(' · '); });
+    }
+
+    return { routeOf: routeOf, listen: listen, flush: flush, diagnostic: diagnostic };
 }));

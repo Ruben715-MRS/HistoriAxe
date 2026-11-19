@@ -61,6 +61,8 @@
     }
 
     var timer = null;
+    // Le dernier envoi, pour le diagnostic des Réglages (js/widgetLinks.js) : { at, ok, error }.
+    var lastPush = null;
 
     // Envoie l'état de l'app aux widgets (regroupe les appels rapprochés). Sans effet hors de l'app native.
     function push() {
@@ -79,10 +81,15 @@
                     dailySeed: getDailySeedString(),
                     nowMs: Date.now()
                 });
-                p.setData({ json: JSON.stringify(data) }).catch(function () {});
-            } catch (e) { /* les widgets ne doivent jamais gêner le jeu */ }
+                p.setData({ json: JSON.stringify(data) })
+                    .then(function () { lastPush = { at: Date.now(), ok: true, count: data.streak.count }; })
+                    .catch(function (err) { lastPush = { at: Date.now(), ok: false, error: String((err && err.message) || err) }; });
+            } catch (e) {
+                // les widgets ne doivent jamais gêner le jeu
+                lastPush = { at: Date.now(), ok: false, error: String((e && e.message) || e) };
+            }
         }, 300);
     }
 
-    return { VERSION: VERSION, build: build, push: push, addDays: addDays };
+    return { VERSION: VERSION, build: build, push: push, addDays: addDays, lastPush: function () { return lastPush; } };
 }));

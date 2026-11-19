@@ -15,7 +15,8 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
     public let jsName = "WidgetBridge"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "setData", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "takeRoute", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "takeRoute", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "diagnostic", returnType: CAPPluginReturnPromise)
     ]
 
     // À garder identiques à HistoriAxeWidgets/StreakWidget.swift (StreakShared).
@@ -25,6 +26,8 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
 
     // L'écran du dernier lien de widget, en attente que la page le reprenne (lu et écrit sur le fil principal).
     private static var pendingRoute: String?
+    // Le dernier lien de widget reçu, pour le diagnostic des Réglages (js/widgetLinks.js).
+    private static var lastReceived: (route: String, at: Date)?
 
     // Pour chaque lien reçu par l'app : garde l'écran d'un lien de widget et prévient la page. Vrai si c'en était un.
     @discardableResult
@@ -34,6 +37,7 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
         let parts = url.pathComponents.filter { $0 != "/" }
         let route = parts.isEmpty ? "today" : parts.joined(separator: "/")
         pendingRoute = route
+        lastReceived = (route, Date())
         webView?.evaluateJavaScript("window.dispatchEvent(new Event('axewidgetroute'))", completionHandler: nil)
         return true
     }
@@ -53,6 +57,20 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
             call.resolve()
         } catch {
             call.reject("Écriture des données du widget impossible", nil, error)
+        }
+    }
+
+    // Pour le diagnostic des Réglages : l'espace partagé est-il accessible, et quel est le dernier lien de widget reçu par l'app native.
+    @objc func diagnostic(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            var out: [String: Any] = [
+                "appGroup": FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: Self.appGroup) != nil
+            ]
+            if let last = Self.lastReceived {
+                out["lastRoute"] = last.route
+                out["lastRouteAt"] = last.at.timeIntervalSince1970 * 1000
+            }
+            call.resolve(out)
         }
     }
 
