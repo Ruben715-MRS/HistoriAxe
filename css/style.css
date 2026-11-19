@@ -17085,14 +17085,25 @@ body.has-tabbar #screen-path:not(.is-island) > .back-btn {
     color: var(--muted-text);
 }
 
-/* Les raccourcis d'Explorer. */
+/* Les raccourcis d'Explorer : une seule ligne qui défile horizontalement, comme la frise des époques
+   juste en dessous (même barre de défilement masquée). */
 .home-chips {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+}
+
+.home-chips::-webkit-scrollbar {
+    display: none;
 }
 
 .home-chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 8px;
