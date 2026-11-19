@@ -32,7 +32,7 @@
     // `path` (le prochain niveau du Chemin), `recits` (le récit à lire ou à reprendre).
     const TODAY_ALL = ['resume', 'challenges', 'revision', 'path', 'recits'];
     // Les raccourcis de l'onglet « Explorer », sous la recherche : l'Atlas, les favoris, les récits, le tirage au hasard.
-    const EXPLORE_ALL = ['favoris', 'atlas', 'recits', 'discover'];
+    const EXPLORE_ALL = ['favoris', 'discover', 'atlas', 'recits'];
 
     const LAYOUTS = {
         // Tout public : tout est là. C'est aussi le profil des joueurs existants.

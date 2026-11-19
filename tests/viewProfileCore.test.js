@@ -16,7 +16,7 @@ test('« culture » : les cinq onglets, et rien de masqué', () => {
     assert.deepEqual(l.tabs, ['today', 'explore', 'path', 'atelier', 'me']);
     // « Aujourd'hui », de haut en bas : reprendre, les défis du jour, les révisions dues, le Chemin, le récit.
     assert.deepEqual(l.todayItems, ['resume', 'challenges', 'revision', 'path', 'recits']);
-    assert.deepEqual(l.exploreItems, ['favoris', 'atlas', 'recits', 'discover']);
+    assert.deepEqual(l.exploreItems, ['favoris', 'discover', 'atlas', 'recits']);
     assert.equal(l.league && l.greeting, true);
     assert.deepEqual(l.moreInProfile, []);
 });
@@ -35,7 +35,7 @@ test('« concours » : rien ne disparaît, chaque élément masqué a une porte 
     const complet = ViewProfile.layout('culture');
     // Défis et Hasard : retour au profil « culture » ; Salle de jeux et Atlas : Atelier (voir index.html, #screen-tools).
     assert.deepEqual(complet.todayItems.filter((k) => l.todayItems.indexOf(k) === -1), ['challenges', 'path']);
-    assert.deepEqual(complet.exploreItems.filter((k) => l.exploreItems.indexOf(k) === -1), ['atlas', 'discover']);
+    assert.deepEqual(complet.exploreItems.filter((k) => l.exploreItems.indexOf(k) === -1), ['discover', 'atlas']);
     for (const item of ['path', 'shop', 'album', 'friends', 'team', 'league']) {
         assert.ok(l.moreInProfile.indexOf(item) !== -1, item + ' doit être dans Profil et trophées');
     }
