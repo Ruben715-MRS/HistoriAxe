@@ -34,3 +34,41 @@ test('les jours de repos : depuis le dernier jour joué jusqu\'à deux semaines 
 test('sans app native, push ne fait rien', () => {
     assert.doesNotThrow(() => W.push());
 });
+
+function rngFrom(seed) {
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+test('les paires « Avant ou après ? » : dates uniques, écart de 3 à 150 ans, thèmes différents, sans doublon', () => {
+    const events = [];
+    for (let i = 0; i < 400; i++) events.push({ id: 'e' + i, titre: 'Événement ' + i, date: 1000 + (i * 7) % 900, theme: 't' + (i % 9) });
+    events.push({ id: 'x1', titre: 'Avec fin', date: 1500, dateFin: 1510, theme: 'z' });
+    events.push({ id: 'x2', titre: 'Date non entière', date: 1500.5, theme: 'z' });
+    const pairs = W.buildPairs(events, rngFrom(42), 40);
+    assert.equal(pairs.length, 40);
+    const seen = new Set();
+    for (const p of pairs) {
+        const gap = Math.abs(p.a.year - p.b.year);
+        assert.ok(gap >= 3 && gap <= 150, 'écart ' + gap);
+        assert.notEqual(p.a.title, p.b.title);
+        for (const t of [p.a.title, p.b.title]) { assert.ok(!seen.has(t)); seen.add(t); }
+        assert.ok(!['Avec fin', 'Date non entière'].includes(p.a.title) && !['Avec fin', 'Date non entière'].includes(p.b.title));
+    }
+    // même graine, mêmes paires
+    assert.deepEqual(W.buildPairs(events, rngFrom(42), 40), pairs);
+});
+
+test('les révisions : échéances groupées, les passées réunies', () => {
+    const now = 1000;
+    assert.deepEqual(W.revisionsOf([500, 200, 2000, 2000, 3000, 'x'], now), [[200, 2], [2000, 2], [3000, 1]]);
+    assert.deepEqual(W.revisionsOf([], now), []);
+});
+
+test('build porte les paires, le portrait et les révisions', () => {
+    const d = W.build({ streak: {}, today: '2026-11-20', dailySeed: 's', nowMs: 1000, pairs: [{ a: { title: 'A', year: 1 }, b: { title: 'B', year: 9 } }],
+        pairsSeed: 'p', portrait: { seed: 's', name: 'Victor Hugo' }, dueTimes: [10, 5000] });
+    assert.deepEqual(d.pairs, { seed: 'p', list: [{ a: { title: 'A', year: 1 }, b: { title: 'B', year: 9 } }] });
+    assert.equal(d.portrait.name, 'Victor Hugo');
+    assert.deepEqual(d.revisions, [[10, 1], [5000, 1]]);
+});

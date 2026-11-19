@@ -12,7 +12,7 @@
 //    renvoie le dernier lien reçu pendant toute la vie de l'app, et rouvrirait l'écran à chaque rechargement de la page.
 //
 // Écrans : « onthisday » (Ce jour-là), « daily » (lance le Défi du jour), « today » (l'accueil, vue Aujourd'hui), « citation/<id> » (la fiche
-// d'une citation). Un écran inconnu (widget d'une version future) laisse l'app sur l'accueil.
+// d'une citation), « portrait » (le portrait du jour), « revision » (les révisions). Un écran inconnu (widget d'une version future) laisse l'app sur l'accueil.
 // Les liens de connexion (historiaxe://auth…) restent l'affaire de js/auth.js. routeOf est testé dans tests/widgetLinks.test.js.
 
 (function (root, factory) {
@@ -43,6 +43,8 @@
         if (parts[0] === 'onthisday' && typeof openTool === 'function') openTool('onthisday', 'screen-tools');
         else if (parts[0] === 'daily' && typeof startDailyChallenge === 'function') startDailyChallenge();
         else if (parts[0] === 'today' && typeof openHomeTab === 'function') openHomeTab('today', 'back');
+        else if (parts[0] === 'portrait' && typeof startPortraitOfTheDay === 'function') startPortraitOfTheDay();
+        else if (parts[0] === 'revision') showScreen('screen-revision-hub', 'forward');
         else if (parts[0] === 'citation' && typeof openTool === 'function') {
             openTool('citations', 'screen-tools');
             if (parts[1] && typeof citationsLoad === 'function') {
@@ -118,7 +120,7 @@
         var plugins = capacitor();
         if (!plugins) return Promise.resolve(null);
         var bridge = plugins.WidgetBridge;
-        var parts = ['Widgets v3', 'pont natif : ' + (bridge ? 'oui' : 'non')];
+        var parts = ['Widgets v4', 'pont natif : ' + (bridge ? 'oui' : 'non')];
         var push = typeof HistoriAxeWidgetData !== 'undefined' ? HistoriAxeWidgetData.lastPush() : null;
         parts.push('données : ' + (!push ? 'pas encore envoyées' : push.ok ? 'envoyées à ' + time(push.at) + ' (série ' + push.count + ')' : 'erreur « ' + push.error + ' »'));
         parts.push('lien reçu par la page : ' + (received ? received.route + ' (' + received.via + ') à ' + time(received.at) : 'aucun'));

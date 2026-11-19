@@ -26,10 +26,54 @@ struct StreakFile: Decodable {
         let score: Int?
     }
 
+    // H3 « Avant ou après ? » : deux événements et leurs années.
+    struct PairEvent: Decodable, Hashable {
+        let title: String
+        let year: Int
+
+        // « 1789 », « 44 av. J.-C. »
+        var yearLabel: String { year < 0 ? "\(-year) av. J.-C." : String(year) }
+    }
+
+    struct Pair: Decodable, Hashable {
+        let a: PairEvent
+        let b: PairEvent
+    }
+
+    struct Pairs: Decodable {
+        let seed: String?
+        let list: [Pair]
+    }
+
+    // H5 : la question « Qui est-ce ? » du jour (js/modes/whois.js) et sa réponse si elle est donnée.
+    struct Portrait: Decodable {
+        let seed: String
+        let name: String
+        let dates: String
+        let options: [String]
+        let image: String
+        let answered: Bool
+        let correct: Bool?
+    }
+
     let v: Int
     let generatedAt: Double
     let streak: Streak
     let daily: Daily
+    let pairs: Pairs?
+    let portrait: Portrait?
+    let revisions: [[Double]]?        // H6 : [[échéance en ms, nombre d'événements], …]
+
+    // Le nombre de révisions dues à un instant, et celles qui le deviennent d'ici demain soir.
+    func revisionsDue(at date: Date) -> Int {
+        let ms = date.timeIntervalSince1970 * 1000
+        return (revisions ?? []).reduce(0) { $0 + ($1.count == 2 && $1[0] <= ms ? Int($1[1]) : 0) }
+    }
+
+    // Les instants où le nombre de révisions dues augmente.
+    var revisionDates: [Date] {
+        (revisions ?? []).compactMap { $0.first.map { Date(timeIntervalSince1970: $0 / 1000) } }
+    }
 
     static func load() -> StreakFile? {
         guard let dir = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: StreakShared.appGroup),

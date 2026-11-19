@@ -2203,7 +2203,15 @@ en mode teinté ou transparent et sur l'écran verrouillé, iOS retire le fond e
   chaque partie ; le widget en déduit seul l'état du jour (jours de repos compris) et le temps avant le prochain Défi (5 h UTC).
 - **« Citation du jour » (H4)** : petit, moyen, grand, écran verrouillé. Le dossier `assets/citations` est embarqué tel quel ; la citation
   change à minuit (37 places plus loin dans le recueil chaque jour).
-- **Toucher un widget** ouvre `historiaxe://widget/<écran>` : `onthisday`, `daily` (lance le Défi), `today`, `citation/<id>`.
+- **« Avant ou après ? » (H3)** : moyen, grand ; deux événements, on touche le plus ancien (bouton dans le widget, iOS 17), la réponse et le
+  score s'affichent, puis « Suivante ». 40 paires par jour, tirées par l'app d'après la date (`buildPairs`) ; la place et le score sont
+  gardés par le widget (`PairWidget.swift`, `PairState`).
+- **« Portrait du jour » (H5)** : petit, moyen, grand ; le visage de « Qui est-ce ? » du jour, les quatre noms proposés tant qu'on n'a pas
+  répondu dans l'app, puis le nom et le résultat. L'image est copiée dans l'App Group par `WidgetBridge.setImage`.
+- **« À réviser » (H6)** : petit, écran verrouillé ; les révisions dues (répétition espacée) et celles de demain. L'app envoie les
+  échéances groupées par jour (`revisionsOf`) : le compte monte seul à minuit.
+- **Toucher un widget** ouvre `historiaxe://widget/<écran>` : `onthisday`, `daily` (lance le Défi), `today`, `citation/<id>`, `portrait`,
+  `revision`.
   `js/widgetLinks.js` ouvre l'écran une fois l'accueil affiché (jamais au milieu d'une partie). Le lien arrive par deux chemins : le
   chemin natif (`SceneDelegate` dans `AppDelegate.swift` le garde dans `WidgetBridge`, la page le reprend avec `takeRoute` sur
   l'événement `axewidgetroute`) et le plugin App (`appUrlOpen`) ; l'écran ne s'ouvre qu'une fois.

@@ -108,6 +108,8 @@ function answerWho(chosenId) {
         // Ni points, ni vie, ni série : le portrait du jour n'est pas classé. On retient seulement
         // la réponse, pour que le bouton des défis dise où l'on en est aujourd'hui.
         portraitDaySave({ date: DailyEngine.getDailySeedString(), chosenId, correct });
+        // Le widget du portrait du jour montre maintenant la réponse (js/widgetData.js).
+        if (typeof HistoriAxeWidgetData !== 'undefined') HistoriAxeWidgetData.push();
     } else {
         awardPoints(correct ? 0 : 1, correct);
         checkBadgeProgressOnAction(correct);
