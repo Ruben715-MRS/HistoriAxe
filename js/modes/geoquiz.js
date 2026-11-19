@@ -386,6 +386,15 @@ function geoQuizSummary(q) {
     return t('geoquiz.ask_' + q.ask) + ' ' + clues.map(geoQuizClueText).join(' ; ');
 }
 
+// La correction d'une erreur. Sur « la population de ce pays ? », la bonne valeur seule ne dit pas de quel pays il s'agit :
+// on nomme le pays, sauf quand la question demandait déjà son nom.
+function geoQuizWrongText(q, answer) {
+    const country = q.ask !== 'name' && q.target ? countriesData.byId.get(q.target) : null;
+    return country
+        ? t('geoquiz.wrong_country', { answer: answer, country: country.n })
+        : t('geoquiz.wrong', { answer: answer });
+}
+
 // --- Le chrono ----------------------------------------------------------------------------------
 
 // Le chrono d'une question (en secondes, geoQuizTimerSeconds), ou en Rafale celui de toute la partie (60 secondes, lancé une fois).
@@ -531,7 +540,7 @@ function geoQuizAnswer(i) {
         feedback.textContent = t('geoquiz.right_pts', { n: points });
     } else {
         buttons[i].classList.add('wrong');
-        feedback.textContent = t('geoquiz.wrong', { answer: buttons[correct].textContent });
+        feedback.textContent = geoQuizWrongText(q, buttons[correct].textContent);
     }
     geoQuizShowNext();
 }
@@ -605,7 +614,7 @@ function geoQuizWhoAnswer(i) {
         feedback.textContent = t('geoquiz.right_pts', { n: points });
     } else {
         buttons[i].classList.add('wrong');
-        feedback.textContent = t('geoquiz.wrong', { answer: buttons[correct].textContent });
+        feedback.textContent = geoQuizWrongText(q, buttons[correct].textContent);
     }
     geoQuizShowNext();
 }
@@ -632,7 +641,7 @@ function geoQuizTypedSkip() {
 function geoQuizTypedSettle(ok, given) {
     const q = geoQuizQuestions[geoQuizIndex];
     const points = geoQuizSettle(ok, { summary: geoQuizSummary(q), correctText: q.answer, givenText: given });
-    geoQuizEl('geoquiz-feedback').textContent = ok ? t('geoquiz.right_pts', { n: points }) : t('geoquiz.wrong', { answer: q.answer });
+    geoQuizEl('geoquiz-feedback').textContent = ok ? t('geoquiz.right_pts', { n: points }) : geoQuizWrongText(q, q.answer);
     geoQuizShowNext();
 }
 
