@@ -78,7 +78,7 @@ test('profil « Tout public » (par défaut) : défis, Chemin et raccourcis d\'e
     await expect(page.locator('#home-challenges')).toBeVisible();
     await expect(page.locator('#btn-path')).toBeVisible();
     await page.locator('#tab-explore').click();
-    expect(await page.locator('#home-chips > button').evaluateAll(els => els.map(e => e.id))).toEqual(['btn-atlas', 'btn-favoris', 'btn-recits', 'btn-discover']);
+    expect(await page.locator('#home-chips > button').evaluateAll(els => els.map(e => e.id))).toEqual(['btn-favoris', 'btn-atlas', 'btn-recits', 'btn-discover']);
     await page.locator('#tab-me').click();
     await page.locator('#me-profile').click();
     await expect(page.locator('#profile-shortcuts')).toBeHidden();

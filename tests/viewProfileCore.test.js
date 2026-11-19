@@ -16,7 +16,7 @@ test('« culture » : les cinq onglets, et rien de masqué', () => {
     assert.deepEqual(l.tabs, ['today', 'explore', 'path', 'atelier', 'me']);
     // « Aujourd'hui », de haut en bas : reprendre, les défis du jour, les révisions dues, le Chemin, le récit.
     assert.deepEqual(l.todayItems, ['resume', 'challenges', 'revision', 'path', 'recits']);
-    assert.deepEqual(l.exploreItems, ['atlas', 'favoris', 'recits', 'discover']);
+    assert.deepEqual(l.exploreItems, ['favoris', 'atlas', 'recits', 'discover']);
     assert.equal(l.league && l.greeting, true);
     assert.deepEqual(l.moreInProfile, []);
 });
