@@ -2,8 +2,9 @@ import SwiftUI
 import UIKit
 import WidgetKit
 
-// H5 « Portrait du jour » (petit, moyen, grand) : le visage de la question « Qui est-ce ? » du jour (js/modes/whois.js). Tant qu'on n'a pas
-// répondu dans l'app, le nom reste caché (le moyen et le grand montrent les quatre noms proposés) ; ensuite, le nom, la date et le résultat.
+// H5 « Portrait du jour » (petit, moyen, grand) : le visage de la question « Qui est-ce ? » du jour (js/modes/whois.js). Le petit carré ne
+// montre que le portrait, sur toute sa surface. Le moyen et le grand montrent les quatre noms proposés tant qu'on n'a pas répondu dans l'app,
+// puis le nom, la date et le résultat.
 // Toucher ouvre le portrait du jour dans l'app. L'image est copiée par l'app dans l'espace partagé (WidgetBridge.setImage).
 struct PortraitEntry: TimelineEntry {
     let date: Date
@@ -62,9 +63,23 @@ struct PortraitView: View {
     let entry: PortraitEntry
 
     var body: some View {
-        content
-            .widgetURL(URL(string: "historiaxe://widget/portrait"))
-            .axeContainerBackground(for: family)
+        if family == .systemSmall, entry.current, entry.portrait != nil, let image = entry.image {
+            // Le petit carré : le portrait seul, d'un bord à l'autre, sans texte (on sait qu'il s'agit de deviner qui c'est). Calé en
+            // haut, pour garder le visage quand l'image est plus haute que large.
+            Color.clear
+                .widgetURL(URL(string: "historiaxe://widget/portrait"))
+                .containerBackground(for: .widget) {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .top)
+                        .clipped()
+                }
+        } else {
+            content
+                .widgetURL(URL(string: "historiaxe://widget/portrait"))
+                .axeContainerBackground(for: family)
+        }
     }
 
     private var answered: Bool { entry.current && entry.portrait?.answered == true }
@@ -74,14 +89,8 @@ struct PortraitView: View {
         if let p = entry.portrait, entry.current {
             switch family {
             case .systemSmall:
-                VStack(spacing: 4) {
-                    picture(maxHeight: .infinity)
-                    Text(answered ? p.name : "Qui est-ce ?")
-                        .font(.caption.weight(.semibold))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                        .axeGold()
-                }
+                // Sans image (pas encore copiée par l'app) : un cadre vide ; avec image, voir body.
+                picture(maxHeight: .infinity)
             case .systemLarge:
                 VStack(alignment: .leading, spacing: 10) {
                     title
