@@ -5928,12 +5928,6 @@ textarea.form-input {
     gap: 10px;
 }
 
-@media (min-width: 480px) {
-    .first-profile-choices {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
 .first-profile-choice {
     display: flex;
     flex-direction: column;
@@ -17221,6 +17215,35 @@ body.has-tabbar #screen-path:not(.is-island) > .back-btn {
     display: flex;
 }
 
+/* « Moi » et le bouton du compte partagent une seule ligne : le bouton est poussé à droite. */
+.me-head {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.me-head .tab-root-title {
+    flex: 0 1 auto;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    align-self: auto;
+}
+
+.me-head .me-account {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: 60%;
+    min-width: 0;
+    margin-left: auto;
+    justify-content: flex-end;
+}
+
 .me-account .account-header-btn {
     max-width: 100%;
 }
@@ -17398,7 +17421,7 @@ body.has-tabbar .clio-intro {
     .recits-list,
     .tab-root-title,
     .tab-root-subtitle,
-    .me-account,
+    .me-head,
     #screen-me .player-rank-bar {
         max-width: 1040px;
     }
@@ -17443,7 +17466,7 @@ body.has-tabbar .clio-intro {
     .recits-list,
     .tab-root-title,
     .tab-root-subtitle,
-    .me-account,
+    .me-head,
     #screen-me .player-rank-bar {
         max-width: 1260px;
     }

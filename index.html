@@ -119,10 +119,12 @@
 
     <!-- ÉCRAN : MOI (onglet) — compte, grade, trophées, ligue, progression, amis, équipe, réglages. Voir js/app/tabs.js. -->
     <div id="screen-me" class="list-screen hidden">
-        <h2 class="header-title tab-root-title" data-i18n="tabs.me">Moi</h2>
-        <div class="me-account">
-            <button type="button" class="account-header-btn" id="account-header-btn" onclick="onAccountHeaderBtn()"
-                aria-label="Connexion" data-i18n-attr="aria-label:account.header_btn" data-i18n-ignore="rempli par js/auth.js">Connexion</button>
+        <div class="me-head">
+            <h2 class="header-title tab-root-title" data-i18n="tabs.me">Moi</h2>
+            <div class="me-account">
+                <button type="button" class="account-header-btn" id="account-header-btn" onclick="onAccountHeaderBtn()"
+                    aria-label="Connexion" data-i18n-attr="aria-label:account.header_btn" data-i18n-ignore="rempli par js/auth.js">Connexion</button>
+            </div>
         </div>
         <!-- Bannière de Grade & Progression XP -->
         <div class="player-rank-bar" onclick="openProfileModal()" title="Voir mon profil et mes trophées"
