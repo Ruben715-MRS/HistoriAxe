@@ -253,7 +253,7 @@
         panama: '🇵🇦',
         // Les empires disparus : l'emoji de la carte des empires.
         rome: '🏛️', empire_maya: '🌽', empire_chinois: '🐉', empire_byzantin: '☦️', empire_aztec: '🐍', empire_inca: '☀️',
-        empire_mongol: '🏹', empire_ottoman: '☪️'
+        empire_mongol: '🏹', empire_ottoman: '☪️', egypte_antique: '🏺', empire_perse: '🦁'
     };
 
     // La liste des pays : { key, name, continent, flag }, groupée par continent (dans l'ordre ci-dessus), puis par ordre alphabétique.

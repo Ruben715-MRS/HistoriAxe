@@ -429,6 +429,77 @@
                 [1875, 1908, "Guangxu", "Empereur (réformes des Cent Jours, 1898)", "qing"],
                 [1908, 1912, "Puyi (Xuantong)", "Dernier empereur, abdique en 1912", "qing"]
             ]
+        },
+
+        egypte_antique: {
+            name: "Égypte antique", historique: true,
+            note: "Les pharaons, de l’unification de la vallée du Nil (vers 3100 av. J.-C.) à la mort de Cléopâtre VII (30 av. J.-C.), quand l’Égypte devient une province romaine. Les dates d’avant le Nouvel Empire sont approximatives. Liste indicative : seuls les pharaons principaux sont donnés, et les périodes intermédiaires ne sont pas détaillées.",
+            groups: {
+                archaique: G("Époque archaïque et Ancien Empire (vers 3100–2181 av. J.-C.)", "#fef3c7"),
+                moyen: G("Moyen Empire (2055–1650 av. J.-C.)", "#e0e7ff"),
+                nouvel: G("Nouvel Empire (1550–1069 av. J.-C.)", "#dbeafe"),
+                tardif: G("Basse Époque (1069–332 av. J.-C.)", "#fce7f3"),
+                ptolemees: G("Ptolémées (332–30 av. J.-C.)", "#fed7aa")
+            },
+            rows: [
+                [-3100, -3050, "Ménès (Narmer)", "Premier pharaon, unifie la Haute et la Basse-Égypte", "archaique"],
+                [-2686, -2667, "Djoser", "Pharaon (construit la pyramide à degrés de Saqqarah)", "archaique"],
+                [-2589, -2566, "Khéops", "Pharaon (grande pyramide de Gizeh)", "archaique"],
+                [-2558, -2532, "Khéphren", "Pharaon", "archaique"],
+                [-2532, -2504, "Mykérinos", "Pharaon", "archaique"],
+                [-2284, -2184, "Pépy II", "Pharaon (fin de la VIe dynastie, long règne)", "archaique"],
+                [-2055, -2004, "Mentouhotep II", "Pharaon (réunifie l’Égypte)", "moyen"],
+                [-1991, -1962, "Amenemhat Ier", "Pharaon (fonde la XIIe dynastie)", "moyen"],
+                [-1878, -1840, "Sésostris III", "Pharaon (conquiert la Nubie)", "moyen"],
+                [-1860, -1814, "Amenemhat III", "Pharaon", "moyen"],
+                [-1550, -1525, "Ahmosis Ier", "Pharaon (chasse les Hyksos)", "nouvel"],
+                [-1479, -1425, "Thoutmosis III", "Pharaon (grand conquérant)", "nouvel"],
+                [-1473, -1458, "Hatchepsout", "Pharaonne", "nouvel"],
+                [-1351, -1334, "Akhenaton", "Pharaon (culte d’Aton)", "nouvel"],
+                [-1332, -1323, "Toutankhamon", "Pharaon", "nouvel"],
+                [-1279, -1213, "Ramsès II", "Pharaon (bataille de Qadesh)", "nouvel"],
+                [-1184, -1153, "Ramsès III", "Pharaon (repousse les Peuples de la mer)", "nouvel"],
+                [-945, -924, "Chéchonq Ier", "Pharaon (fonde la XXIIe dynastie, libyenne)", "tardif"],
+                [-664, -610, "Psammétique Ier", "Pharaon (fonde la XXVIe dynastie)", "tardif"],
+                [-570, -526, "Amasis", "Pharaon", "tardif"],
+                [-525, -522, "Cambyse II", "Roi d’Égypte (conquise par les Perses)", "tardif"],
+                [-380, -362, "Nectanébo Ier", "Pharaon (dernière dynastie indigène)", "tardif"],
+                [-360, -343, "Nectanébo II", "Dernier pharaon indigène", "tardif"],
+                [-332, -323, "Alexandre le Grand", "Pharaon (conquiert l’Égypte en 332)", "ptolemees"],
+                [-305, -282, "Ptolémée Ier", "Pharaon (fonde la dynastie lagide)", "ptolemees"],
+                [-282, -246, "Ptolémée II", "Pharaon", "ptolemees"],
+                [-51, -30, "Cléopâtre VII", "Dernière reine lagide", "ptolemees"]
+            ]
+        },
+
+        empire_perse: {
+            name: "Empire perse", historique: true,
+            note: "Les rois des Perses : la dynastie achéménide (de Cyrus le Grand, vers 550 av. J.-C., à Darius III, vaincu par Alexandre en 330) puis la dynastie sassanide (224–651), jusqu’à la conquête arabe. La période parthe (vers 247 av.–224) n’est pas donnée. Dates des premiers souverains approximatives.",
+            groups: {
+                achemenides: G("Dynastie achéménide (vers 550–330 av. J.-C.)", "#fef3c7"),
+                sassanides: G("Dynastie sassanide (224–651)", "#e0e7ff")
+            },
+            rows: [
+                [-559, -530, "Cyrus II le Grand", "Roi des Perses (fonde l’Empire)", "achemenides"],
+                [-530, -522, "Cambyse II", "Roi des Perses (conquiert l’Égypte)", "achemenides"],
+                [-522, -486, "Darius Ier", "Roi des Perses (organise l’Empire, Persépolis)", "achemenides"],
+                [-486, -465, "Xerxès Ier", "Roi des Perses (guerres médiques)", "achemenides"],
+                [-465, -424, "Artaxerxès Ier", "Roi des Perses", "achemenides"],
+                [-423, -404, "Darius II", "Roi des Perses", "achemenides"],
+                [-404, -358, "Artaxerxès II", "Roi des Perses", "achemenides"],
+                [-358, -338, "Artaxerxès III", "Roi des Perses", "achemenides"],
+                [-336, -330, "Darius III", "Roi des Perses (vaincu par Alexandre le Grand)", "achemenides"],
+                [224, 242, "Ardachir Ier", "Roi des rois (fonde la dynastie sassanide)", "sassanides"],
+                [240, 270, "Chapour Ier", "Roi des rois", "sassanides"],
+                [293, 302, "Narsé", "Roi des rois", "sassanides"],
+                [309, 379, "Chapour II", "Roi des rois (long règne)", "sassanides"],
+                [379, 383, "Ardachir II", "Roi des rois", "sassanides"],
+                [420, 438, "Bahram V", "Roi des rois", "sassanides"],
+                [438, 457, "Yazdgard II", "Roi des rois", "sassanides"],
+                [531, 579, "Khosro Ier", "Roi des rois (réformes)", "sassanides"],
+                [590, 628, "Khosro II", "Roi des rois (guerres contre Byzance)", "sassanides"],
+                [632, 651, "Yazdgard III", "Dernier roi des rois (vaincu par les Arabes)", "sassanides"]
+            ]
         }
     };
 }));
