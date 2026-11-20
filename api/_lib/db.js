@@ -354,6 +354,40 @@ async function ensureSchema() {
             create index if not exists idx_game_history_player_played
                 on game_history (player_id, played_at desc);
         `);
+        // Propositions de la communauté (voir api/suggestions.js).
+        await query(`
+            create table if not exists suggestions (
+                id          bigserial primary key,
+                kind        text not null,
+                title       text not null,
+                norm        text not null,
+                author_id   uuid not null references players(id) on delete cascade,
+                status      text not null default 'open',
+                created_at  timestamptz not null default now()
+            );
+        `);
+        await query(`
+            create index if not exists idx_suggestions_kind_status on suggestions (kind, status, created_at desc);
+        `);
+        await query(`
+            create index if not exists idx_suggestions_norm on suggestions (kind, norm);
+        `);
+        await query(`
+            create table if not exists suggestion_votes (
+                suggestion_id bigint not null references suggestions(id) on delete cascade,
+                player_id     uuid not null references players(id) on delete cascade,
+                created_at    timestamptz not null default now(),
+                primary key (suggestion_id, player_id)
+            );
+        `);
+        await query(`
+            create table if not exists suggestion_reports (
+                suggestion_id bigint not null references suggestions(id) on delete cascade,
+                player_id     uuid not null references players(id) on delete cascade,
+                created_at    timestamptz not null default now(),
+                primary key (suggestion_id, player_id)
+            );
+        `);
     })().catch((err) => {
         // En cas d'échec (permissions restreintes, base non joignable...),
         // on ne met pas le résultat en cache : la prochaine requête réessaiera.

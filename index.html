@@ -1921,6 +1921,37 @@
         </div>
         <div class="recits-filter-choices hidden" id="recits-filter-choices" role="group"></div>
         <div id="recits-list" class="recits-list"></div>
+        <div class="recits-propose">
+            <button type="button" class="recits-propose-btn" onclick="openSuggestions('recit', 'screen-recits')" data-i18n="suggestions.propose_btn">Proposer un récit</button>
+        </div>
+    </div>
+    <!-- ÉCRAN : PROPOSITIONS DE LA COMMUNAUTÉ (noms de récits à venir : proposer, voter — voir js/app/suggestions.js et api/suggestions.js) -->
+    <div id="screen-suggestions" class="list-screen hidden">
+        <button class="back-btn" onclick="suggestionsBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="suggestions.title_recit">Proposer un récit</h2>
+        <p class="modes-header-subtitle" data-i18n="suggestions.subtitle_recit">Quel récit aimeriez-vous lire ensuite ? Proposez deux titres au plus et votez pour ceux des autres : les plus demandés seront écrits en priorité.</p>
+        <div class="segmented suggestions-tabs" id="suggestions-tabs" role="tablist">
+            <button type="button" role="tab" data-value="top" onclick="suggestionsSetTab('top')" data-i18n="suggestions.tab_top">Les plus demandés</button>
+            <button type="button" role="tab" data-value="recent" onclick="suggestionsSetTab('recent')" data-i18n="suggestions.tab_recent">Les plus récents</button>
+            <button type="button" role="tab" data-value="mine" onclick="suggestionsSetTab('mine')" data-i18n="suggestions.tab_mine">Mes propositions</button>
+        </div>
+        <section class="suggestions-form">
+            <div id="suggestions-account" class="suggestions-account hidden">
+                <p class="class-help" data-i18n="suggestions.need_account">Connectez-vous avec un compte pour proposer un récit et voter.</p>
+                <button type="button" class="btn class-primary" onclick="suggestionsOpenSettings()" data-i18n="friends.open_settings">Se connecter</button>
+            </div>
+            <form id="suggestions-add" class="suggestions-add hidden" onsubmit="suggestionsSubmit(event)">
+                <div class="suggestions-field">
+                    <input type="text" id="suggestions-input" maxlength="30" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" oninput="suggestionsUpdateCount()"
+                        placeholder="Titre du récit" aria-label="Titre du récit" data-i18n-attr="placeholder:suggestions.placeholder_recit;aria-label:suggestions.placeholder_recit">
+                    <span id="suggestions-count" class="suggestions-count" aria-hidden="true"></span>
+                </div>
+                <button type="submit" id="suggestions-submit" class="btn class-primary" data-i18n="suggestions.submit">Proposer</button>
+            </form>
+            <p id="suggestions-quota" class="class-help hidden"></p>
+        </section>
+        <p id="suggestions-msg" class="friends-msg hidden" role="status" aria-live="polite"></p>
+        <div id="suggestions-list" class="suggestions-list"></div>
     </div>
     <div id="screen-recit" class="list-screen recit-screen hidden" onscroll="recitOnScroll()">
         <div class="recit-bar">
@@ -4532,6 +4563,8 @@
     <script src="js/autoScrollCore.js"></script>
     <script src="js/app/autoscroll.js"></script>
     <script src="js/app/recits.js"></script>
+    <script src="js/suggestionsCore.js"></script>
+    <script src="js/app/suggestions.js"></script>
     <script src="js/app/game-start.js"></script>
     <script src="js/modes/quiz.js"></script>
     <script src="js/modes/simultaneity.js"></script>

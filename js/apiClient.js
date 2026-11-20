@@ -184,6 +184,10 @@ var HistoriAxeAPI = (function () {
         friends: function (action, payload) {
             return request('POST', '/api/friends', Object.assign({ action: action }, payload));
         },
+        // Propositions de la communauté (api/suggestions.js) : action ∈ list | propose | delete | vote | unvote | report.
+        suggestions: function (action, payload) {
+            return request('POST', '/api/suggestions', Object.assign({ action: action }, payload));
+        },
         linkAccount: function (accessToken, deviceId, pseudo) {
             return request('POST', '/api/account', { deviceId: deviceId, pseudo: pseudo }, accessToken);
         },

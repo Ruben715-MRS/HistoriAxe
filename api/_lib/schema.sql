@@ -274,3 +274,32 @@ create table if not exists game_history (
 
 create index if not exists idx_game_history_player_played
     on game_history (player_id, played_at desc);
+
+-- Propositions de la communauté (voir api/suggestions.js) : noms de récits (kind = 'recit') ou de thèmes ('theme') proposés
+-- par les joueurs avec un compte ; status : open | published | hidden. Un vote par joueur et par proposition.
+
+create table if not exists suggestions (
+    id          bigserial primary key,
+    kind        text not null,
+    title       text not null,
+    norm        text not null,
+    author_id   uuid not null references players(id) on delete cascade,
+    status      text not null default 'open',
+    created_at  timestamptz not null default now()
+);
+create index if not exists idx_suggestions_kind_status on suggestions (kind, status, created_at desc);
+create index if not exists idx_suggestions_norm on suggestions (kind, norm);
+
+create table if not exists suggestion_votes (
+    suggestion_id bigint not null references suggestions(id) on delete cascade,
+    player_id     uuid not null references players(id) on delete cascade,
+    created_at    timestamptz not null default now(),
+    primary key (suggestion_id, player_id)
+);
+
+create table if not exists suggestion_reports (
+    suggestion_id bigint not null references suggestions(id) on delete cascade,
+    player_id     uuid not null references players(id) on delete cascade,
+    created_at    timestamptz not null default now(),
+    primary key (suggestion_id, player_id)
+);
