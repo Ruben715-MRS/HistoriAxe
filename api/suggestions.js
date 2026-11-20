@@ -8,6 +8,15 @@
 // POST /api/suggestions { action: 'unvote',  deviceId, id }                                         → { ok }
 // POST /api/suggestions { action: 'report',  deviceId, id }                                         → { ok }
 //
+// Administration (page admin-propositions.html) : réservée à qui détient la clé SUGGESTIONS_ADMIN_KEY (variable Vercel,
+// secrète ; sans elle, l'outil est désactivé : 503). La clé voyage dans le corps de la requête, jamais dans l'adresse.
+// POST /api/suggestions { action: 'admin_list',   adminKey, kind?, status? }  → { items: [{ id, kind, title, status, votes, reports, createdAt }] }
+// POST /api/suggestions { action: 'admin_status', adminKey, id, status }      status ∈ open | published | hidden → { ok }
+// POST /api/suggestions { action: 'admin_delete', adminKey, id }                                              → { ok }
+// Publier (published) libère la place de l'auteur et sort la proposition des listes publiques ; masquer (hidden) la retire
+// des listes publiques en gardant la place de l'auteur ; remettre en vote (open) l'y fait revenir. Aucun nom d'auteur n'est
+// jamais renvoyé, même à l'administrateur.
+//
 // Lire est ouvert à tous (un visiteur sans compte voit les listes, sans pouvoir voter) ; proposer, voter, supprimer et
 // signaler demandent un compte (403 sinon). Une proposition : open (en cours) | published (le récit est paru) | hidden
 // (masquée : par signalements, ou à la main dans la base). Les places d'un joueur (2 par sorte) sont occupées par ses
@@ -15,12 +24,15 @@
 // Proposer un nom déjà proposé par quelqu'un d'autre ne crée rien : cela vaut un vote pour la proposition existante.
 // On ne vote pas pour sa propre proposition. Un auteur n'est jamais exposé : les propositions n'ont pas de nom d'auteur.
 
+const crypto = require('crypto');
 const { ensureSchema, query } = require('./_lib/db');
 const { isValidDeviceId } = require('./_lib/players');
 const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
 const S = require('../js/suggestionsCore.js');
 
 const LIST_LIMIT = 50;
+const ADMIN_LIMIT = 200;
+const STATUSES = ['open', 'published', 'hidden'];
 
 function httpError(status, message) {
     const err = new Error(message);
@@ -148,12 +160,76 @@ async function report(body, me) {
     return { ok: true };
 }
 
+// --- Administration ---------------------------------------------------------------------------------------------
+
+// Comparaison à temps constant (sur des empreintes, pour que la longueur de la clé ne se devine pas non plus).
+function checkAdmin(body) {
+    const expected = process.env.SUGGESTIONS_ADMIN_KEY;
+    if (!expected) throw httpError(503, 'Outil d\'administration désactivé : SUGGESTIONS_ADMIN_KEY n\'est pas configurée sur le serveur.');
+    const given = typeof body.adminKey === 'string' ? body.adminKey : '';
+    const hash = (x) => crypto.createHash('sha256').update(x).digest();
+    if (!crypto.timingSafeEqual(hash(given), hash(expected))) throw httpError(403, 'Clé d\'administration incorrecte.');
+}
+
+async function adminList(body) {
+    const params = [];
+    const where = [];
+    if (body.kind !== undefined && body.kind !== '') { params.push(readKind(body)); where.push('s.kind = $' + params.length); }
+    if (body.status !== undefined && body.status !== '') {
+        if (!STATUSES.includes(body.status)) throw httpError(400, 'État inconnu.');
+        params.push(body.status);
+        where.push('s.status = $' + params.length);
+    }
+    const votes = (await query('select suggestion_id, count(*)::int as n from suggestion_votes group by suggestion_id')).rows;
+    const reports = (await query('select suggestion_id, count(*)::int as n from suggestion_reports group by suggestion_id')).rows;
+    const nv = new Map(votes.map((r) => [Number(r.suggestion_id), r.n]));
+    const nr = new Map(reports.map((r) => [Number(r.suggestion_id), r.n]));
+    const { rows } = await query(
+        `select s.id, s.kind, s.title, s.status, s.created_at from suggestions s
+          ${where.length ? 'where ' + where.join(' and ') : ''}
+          order by s.created_at desc limit ${ADMIN_LIMIT}`, params
+    );
+    const items = rows.map((r) => ({
+        id: Number(r.id), kind: r.kind, title: r.title, status: r.status,
+        votes: nv.get(Number(r.id)) || 0, reports: nr.get(Number(r.id)) || 0,
+        createdAt: r.created_at instanceof Date ? r.created_at.toISOString() : r.created_at,
+    }));
+    // Les plus votés d'abord, puis les plus signalés : ce qui mérite l'attention en haut.
+    items.sort((a, b) => b.votes - a.votes || b.reports - a.reports || b.id - a.id);
+    return { items };
+}
+
+async function adminStatus(body) {
+    const id = readId(body);
+    if (!STATUSES.includes(body.status)) throw httpError(400, 'État inconnu.');
+    const { rows } = await query('update suggestions set status = $2 where id = $1 returning id', [id, body.status]);
+    if (!rows[0]) throw httpError(404, 'Proposition introuvable.');
+    // Une proposition remise en vote repart sans signalements : sinon le prochain la masquerait aussitôt.
+    if (body.status === 'open') await query('delete from suggestion_reports where suggestion_id = $1', [id]);
+    return { ok: true };
+}
+
+async function adminDelete(body) {
+    const { rows } = await query('delete from suggestions where id = $1 returning id', [readId(body)]);
+    if (!rows[0]) throw httpError(404, 'Proposition introuvable.');
+    return { ok: true };
+}
+
 module.exports = async (req, res) => {
     if (handlePreflight(req, res)) return;
     try {
         await ensureSchema();
         if (req.method !== 'POST') return sendError(res, 405, 'Méthode non autorisée.');
         const body = (await readJsonBody(req)) || {};
+        if (typeof body.action === 'string' && body.action.startsWith('admin_')) {
+            checkAdmin(body);
+            switch (body.action) {
+                case 'admin_list': return res.status(200).json(await adminList(body));
+                case 'admin_status': return res.status(200).json(await adminStatus(body));
+                case 'admin_delete': return res.status(200).json(await adminDelete(body));
+                default: return sendError(res, 400, 'action inconnue.');
+            }
+        }
         if (body.action === 'list') return res.status(200).json(await list(body, await findPlayer(body.deviceId)));
         const me = await accountPlayer(body.deviceId);
         switch (body.action) {

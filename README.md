@@ -67,6 +67,13 @@ compte : `SUPABASE_SECRET_KEY` (Supabase → Project Settings → API Keys →
 Secret keys). L'URL du projet et la clé « publishable », publiques, sont
 dans `js/auth.js` et `api/_lib/auth.js`.
 
+Variable Vercel **secrète** pour l'outil d'administration des propositions de
+la communauté : `SUGGESTIONS_ADMIN_KEY` (une longue phrase de passe au choix).
+Sans elle, l'outil est désactivé. Une fois la variable ajoutée (et le projet
+redéployé), ouvrir `https://histori-axe.vercel.app/admin-propositions.html`,
+saisir la clé : on y publie (le récit est paru), masque, remet en vote ou
+supprime les propositions des joueurs.
+
 Côté Supabase : Authentication → URL Configuration → Site URL
 `https://histori-axe.vercel.app`, Redirect URLs `https://histori-axe.vercel.app/**`.
 

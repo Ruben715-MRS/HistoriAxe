@@ -163,3 +163,50 @@ maybe('une proposition parue libère la place de son auteur', async () => {
     assert.equal((await act(ctx, dev(1), 'list', { tab: 'top' })).body.items.length, 1, 'une proposition parue ne figure plus dans les listes publiques');
     assert.equal((await act(ctx, dev(1), 'propose', { title: 'Mandela' })).body.status, 'created');
 });
+
+maybe('administration : réservée à la clé, publier / masquer / remettre en vote / supprimer, sans nom d\'auteur', async () => {
+    const ctx = loadHandlers();
+    await player(ctx, dev(1));
+    await player(ctx, dev(2));
+    const a = (await act(ctx, dev(1), 'propose', { title: 'Les Vikings' })).body.id;
+    const b = (await act(ctx, dev(1), 'propose', { title: 'Cléopâtre' })).body.id;
+    await act(ctx, dev(2), 'vote', { id: b });
+    await act(ctx, dev(2), 'report', { id: a });
+    const adm = (action, extra = {}, key = 'secret-admin') => call(ctx.handler, Object.assign({ action, adminKey: key }, extra));
+
+    delete process.env.SUGGESTIONS_ADMIN_KEY;
+    assert.equal((await adm('admin_list')).code, 503, 'sans clé configurée : désactivé');
+    process.env.SUGGESTIONS_ADMIN_KEY = 'secret-admin';
+    try {
+        assert.equal((await adm('admin_list', {}, 'mauvaise')).code, 403);
+        assert.equal((await call(ctx.handler, { action: 'admin_list' })).code, 403, 'sans clé');
+        assert.equal((await adm('admin_list', {}, 12345)).code, 403, 'clé non texte');
+
+        const all = (await adm('admin_list')).body.items;
+        assert.deepEqual(all.map((i) => [i.title, i.votes, i.reports, i.status]), [['Cléopâtre', 1, 0, 'open'], ['Les Vikings', 0, 1, 'open']]);
+        assert.ok(all.every((i) => !('author' in i) && !('author_id' in i)), 'jamais d\'auteur');
+        assert.equal((await adm('admin_list', { kind: 'theme' })).body.items.length, 0);
+        assert.equal((await adm('admin_list', { kind: 'zzz' })).code, 400);
+        assert.equal((await adm('admin_list', { status: 'zzz' })).code, 400);
+
+        assert.equal((await adm('admin_status', { id: b, status: 'published' })).code, 200);
+        assert.equal((await adm('admin_status', { id: b, status: 'bizarre' })).code, 400);
+        assert.equal((await adm('admin_status', { id: 9999, status: 'hidden' })).code, 404);
+        assert.deepEqual((await adm('admin_list', { status: 'published' })).body.items.map((i) => i.title), ['Cléopâtre']);
+        assert.equal((await act(ctx, dev(2), 'list', { tab: 'top' })).body.items.length, 1, 'parue : plus dans les listes publiques');
+        assert.equal((await act(ctx, dev(1), 'list', { tab: 'mine' })).body.used, 1, 'publier libère la place');
+
+        await adm('admin_status', { id: a, status: 'hidden' });
+        assert.equal((await act(ctx, dev(2), 'list', { tab: 'top' })).body.items.length, 0, 'masquée');
+        assert.equal((await act(ctx, dev(1), 'list', { tab: 'mine' })).body.used, 1, 'masquer garde la place');
+        await adm('admin_status', { id: a, status: 'open' });
+        assert.equal((await adm('admin_list')).body.items.find((i) => i.id === a).reports, 0, 'remise en vote : signalements effacés');
+        assert.equal((await act(ctx, dev(2), 'list', { tab: 'top' })).body.items.length, 1);
+
+        assert.equal((await adm('admin_delete', { id: a })).code, 200);
+        assert.equal((await adm('admin_delete', { id: a })).code, 404);
+        assert.equal((await adm('admin_nimporte')).code, 400);
+    } finally {
+        delete process.env.SUGGESTIONS_ADMIN_KEY;
+    }
+});

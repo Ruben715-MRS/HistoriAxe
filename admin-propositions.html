@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HistoriAxe — Propositions (admin)</title>
+<style>
+:root { --bg: #f2f4f8; --card: #fff; --ink: #14213d; --soft: #5b6475; --line: #d9dde6; --blue: #001a4b; --red: #b3261e; --green: #1b6e3c; }
+@media (prefers-color-scheme: dark) { :root { --bg: #10141c; --card: #1a2030; --ink: #eef1f7; --soft: #9aa3b5; --line: #2c3550; --blue: #5b8cff; --red: #ff8a80; --green: #6fd59a; } }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+p.hint { color: var(--soft); margin: 0 0 16px; font-size: 14px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+input, select, button { font: inherit; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 8px 12px; }
+input { flex: 1; min-width: 180px; }
+button { cursor: pointer; font-weight: 600; }
+button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.msg { min-height: 22px; margin: 0 0 12px; font-weight: 600; font-size: 14px; }
+.msg.err { color: var(--red); }
+.msg.ok { color: var(--green); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; }
+.card h2 { font-size: 18px; margin: 0 0 4px; overflow-wrap: anywhere; }
+.meta { color: var(--soft); font-size: 13px; margin-bottom: 8px; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; font-weight: 700; margin-right: 6px; }
+.badge.published { color: var(--green); border-color: var(--green); }
+.badge.hidden { color: var(--red); border-color: var(--red); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions button { min-height: 40px; padding: 6px 12px; font-size: 14px; }
+.actions .danger { color: var(--red); border-color: var(--red); }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Propositions de la communauté</h1>
+<p class="hint">Outil réservé à l’administration. Publier : le récit est paru (la place de l’auteur est libérée). Masquer : retiré des listes publiques. Remettre en vote : revient dans les listes.</p>
+
+<form id="login" class="bar">
+  <input type="password" id="key" placeholder="Clé d’administration" autocomplete="current-password" aria-label="Clé d’administration">
+  <button class="primary" type="submit">Se connecter</button>
+</form>
+
+<div id="tools" class="bar hidden">
+  <select id="kind" aria-label="Sorte">
+    <option value="recit">Récits</option>
+    <option value="theme">Thèmes</option>
+    <option value="">Toutes les sortes</option>
+  </select>
+  <select id="status" aria-label="État">
+    <option value="open">En vote</option>
+    <option value="hidden">Masquées</option>
+    <option value="published">Publiées</option>
+    <option value="">Tous les états</option>
+  </select>
+  <button id="refresh" type="button">Actualiser</button>
+  <button id="logout" type="button">Quitter</button>
+</div>
+
+<p id="msg" class="msg" role="status" aria-live="polite"></p>
+<div id="list"></div>
+</main>
+
+<script>
+(function () {
+    'use strict';
+    var KEY_STORE = 'historiaxe_admin_key';
+    var $ = function (id) { return document.getElementById(id); };
+    var adminKey = '';
+    try { adminKey = sessionStorage.getItem(KEY_STORE) || ''; } catch (e) { adminKey = ''; }
+
+    function say(text, kind) { var m = $('msg'); m.textContent = text || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
+
+    function api(action, extra) {
+        var body = Object.assign({ action: action, adminKey: adminKey }, extra || {});
+        return fetch('/api/suggestions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+            .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, data: d }; }); })
+            .catch(function () { return { ok: false, status: 0, data: { error: 'Réseau indisponible.' } }; });
+    }
+
+    function show(signedIn) {
+        $('login').classList.toggle('hidden', signedIn);
+        $('tools').classList.toggle('hidden', !signedIn);
+        if (!signedIn) $('list').replaceChildren();
+    }
+
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+    var LABELS = { open: 'En vote', published: 'Publiée', hidden: 'Masquée' };
+    var KINDS = { recit: 'Récit', theme: 'Thème' };
+
+    function act(label, cls, action, extra) {
+        var b = el('button', cls || '', label);
+        b.type = 'button';
+        b.onclick = function () {
+            if (action === 'admin_delete' && !confirm('Supprimer définitivement cette proposition ?')) return;
+            b.disabled = true;
+            api(action, extra).then(function (res) {
+                if (!res.ok) { b.disabled = false; return say(res.data.error || ('Erreur ' + res.status), 'err'); }
+                say('Fait.', 'ok');
+                load();
+            });
+        };
+        return b;
+    }
+
+    function card(it) {
+        var c = el('div', 'card');
+        c.appendChild(el('h2', '', it.title));
+        var meta = el('div', 'meta');
+        meta.appendChild(el('span', 'badge ' + it.status, LABELS[it.status] || it.status));
+        meta.appendChild(document.createTextNode((KINDS[it.kind] || it.kind) + ' · ' + it.votes + ' vote(s) · ' + it.reports + ' signalement(s) · ' + String(it.createdAt || '').slice(0, 10)));
+        c.appendChild(meta);
+        var a = el('div', 'actions');
+        if (it.status !== 'published') a.appendChild(act('Publier', 'primary', 'admin_status', { id: it.id, status: 'published' }));
+        if (it.status !== 'hidden') a.appendChild(act('Masquer', '', 'admin_status', { id: it.id, status: 'hidden' }));
+        if (it.status !== 'open') a.appendChild(act('Remettre en vote', '', 'admin_status', { id: it.id, status: 'open' }));
+        a.appendChild(act('Supprimer', 'danger', 'admin_delete', { id: it.id }));
+        c.appendChild(a);
+        return c;
+    }
+
+    function load() {
+        api('admin_list', { kind: $('kind').value, status: $('status').value }).then(function (res) {
+            if (res.status === 403 || res.status === 503) {
+                say(res.data.error || 'Accès refusé.', 'err');
+                if (res.status === 403) { try { sessionStorage.removeItem(KEY_STORE); } catch (e) {} adminKey = ''; show(false); }
+                return;
+            }
+            if (!res.ok) return say(res.data.error || ('Erreur ' + res.status), 'err');
+            show(true);
+            var box = $('list');
+            box.replaceChildren();
+            var items = res.data.items || [];
+            say(items.length + ' proposition(s).', '');
+            if (!items.length) box.appendChild(el('p', 'hint', 'Rien à afficher avec ces filtres.'));
+            items.forEach(function (it) { box.appendChild(card(it)); });
+        });
+    }
+
+    $('login').onsubmit = function (e) {
+        e.preventDefault();
+        adminKey = $('key').value;
+        $('key').value = '';
+        try { sessionStorage.setItem(KEY_STORE, adminKey); } catch (err) {}
+        load();
+    };
+    $('refresh').onclick = load;
+    $('kind').onchange = load;
+    $('status').onchange = load;
+    $('logout').onclick = function () { try { sessionStorage.removeItem(KEY_STORE); } catch (e) {} adminKey = ''; say(''); show(false); };
+
+    if (adminKey) load(); else show(false);
+}());
+</script>
+</body>
+</html>
