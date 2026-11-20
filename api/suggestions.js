@@ -13,6 +13,9 @@
 // POST /api/suggestions { action: 'admin_list',   adminKey, kind?, status? }  → { items: [{ id, kind, title, status, votes, reports, createdAt }] }
 // POST /api/suggestions { action: 'admin_status', adminKey, id, status }      status ∈ open | published | hidden → { ok }
 // POST /api/suggestions { action: 'admin_delete', adminKey, id }                                              → { ok }
+// POST /api/suggestions { action: 'admin_merge',  adminKey, id, into }   (deux quasi-doublons de même sorte)  → { ok, moved }
+// Fusionner : les voix de la proposition `id` (et celle de son auteur, qui la voulait) passent à `into` sans doublon ni voix de
+// l'auteur de `into` pour lui-même, puis `id` est supprimée (la place de son auteur est libérée).
 // Publier (published) libère la place de l'auteur et sort la proposition des listes publiques ; masquer (hidden) la retire
 // des listes publiques en gardant la place de l'auteur ; remettre en vote (open) l'y fait revenir. Aucun nom d'auteur n'est
 // jamais renvoyé, même à l'administrateur.
@@ -209,6 +212,27 @@ async function adminStatus(body) {
     return { ok: true };
 }
 
+async function adminMerge(body) {
+    const id = readId(body);
+    const into = readId({ id: body.into });
+    if (id === into) throw httpError(400, 'Choisissez deux propositions différentes.');
+    const rows = (await query('select id, kind, author_id from suggestions where id = $1 or id = $2', [id, into])).rows;
+    const from = rows.find((r) => Number(r.id) === id);
+    const to = rows.find((r) => Number(r.id) === into);
+    if (!from || !to) throw httpError(404, 'Proposition introuvable.');
+    if (from.kind !== to.kind) throw httpError(400, 'On ne fusionne pas un récit avec un thème.');
+    const voters = new Set((await query('select player_id from suggestion_votes where suggestion_id = $1', [id])).rows.map((r) => r.player_id));
+    voters.add(from.author_id);
+    voters.delete(to.author_id);
+    let moved = 0;
+    for (const playerId of voters) {
+        const ins = await query('insert into suggestion_votes (suggestion_id, player_id) values ($1, $2) on conflict do nothing returning player_id', [into, playerId]);
+        if (ins.rows[0]) moved++;
+    }
+    await query('delete from suggestions where id = $1', [id]);
+    return { ok: true, moved };
+}
+
 async function adminDelete(body) {
     const { rows } = await query('delete from suggestions where id = $1 returning id', [readId(body)]);
     if (!rows[0]) throw httpError(404, 'Proposition introuvable.');
@@ -226,6 +250,7 @@ module.exports = async (req, res) => {
             switch (body.action) {
                 case 'admin_list': return res.status(200).json(await adminList(body));
                 case 'admin_status': return res.status(200).json(await adminStatus(body));
+                case 'admin_merge': return res.status(200).json(await adminMerge(body));
                 case 'admin_delete': return res.status(200).json(await adminDelete(body));
                 default: return sendError(res, 400, 'action inconnue.');
             }

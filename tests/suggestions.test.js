@@ -210,3 +210,33 @@ maybe('administration : réservée à la clé, publier / masquer / remettre en v
         delete process.env.SUGGESTIONS_ADMIN_KEY;
     }
 });
+
+maybe('administration : fusionner deux quasi-doublons reporte les voix sans doublon ni auto-vote', async () => {
+    const ctx = loadHandlers();
+    for (let i = 1; i <= 5; i++) await player(ctx, dev(i));
+    process.env.SUGGESTIONS_ADMIN_KEY = 'secret-admin';
+    try {
+        const adm = (action, extra = {}) => call(ctx.handler, Object.assign({ action, adminKey: 'secret-admin' }, extra));
+        const vikings = (await act(ctx, dev(1), 'propose', { title: 'Les Vikings' })).body.id;     // cible, auteur 1
+        const viking = (await act(ctx, dev(2), 'propose', { title: 'Vikings' })).body.id;          // source, auteur 2
+        const theme = (await act(ctx, dev(2), 'propose', { title: 'Vikings', kind: 'theme' })).body.id;
+        await act(ctx, dev(1), 'vote', { id: viking });   // l'auteur de la cible avait voté pour la source : pas de voix pour soi-même
+        await act(ctx, dev(3), 'vote', { id: viking });
+        await act(ctx, dev(4), 'vote', { id: viking });
+        await act(ctx, dev(4), 'vote', { id: vikings });  // déjà pour la cible : pas de doublon
+        assert.equal((await adm('admin_merge', { id: viking, into: viking })).code, 400);
+        assert.equal((await adm('admin_merge', { id: viking, into: 9999 })).code, 404);
+        assert.equal((await adm('admin_merge', { id: viking, into: theme })).code, 400, 'autre sorte');
+        const done = await adm('admin_merge', { id: viking, into: vikings });
+        assert.equal(done.code, 200);
+        // Voix reportées : auteur 2 (il la voulait) et joueur 3 ; le joueur 4 y était déjà, le joueur 1 est l'auteur de la cible.
+        assert.equal(done.body.moved, 2);
+        const left = (await adm('admin_list', { kind: 'recit' })).body.items;
+        assert.deepEqual(left.map((i) => [i.title, i.votes]), [['Les Vikings', 3]]);
+        assert.equal((await act(ctx, dev(2), 'list', { tab: 'mine' })).body.items.filter((i) => i.title === 'Vikings').length, 0);
+        assert.equal((await act(ctx, dev(2), 'list', { tab: 'top' })).body.items[0].voted, true, 'l\'auteur de la source a gardé une voix pour la cible');
+        assert.equal((await adm('admin_merge', { id: viking, into: vikings })).code, 404, 'la source n\'existe plus');
+    } finally {
+        delete process.env.SUGGESTIONS_ADMIN_KEY;
+    }
+});

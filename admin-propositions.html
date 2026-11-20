@@ -36,7 +36,7 @@ button.primary { background: var(--blue); border-color: var(--blue); color: #fff
 <body>
 <main>
 <h1>Propositions de la communauté</h1>
-<p class="hint">Outil réservé à l’administration. Publier : le récit est paru (la place de l’auteur est libérée). Masquer : retiré des listes publiques. Remettre en vote : revient dans les listes.</p>
+<p class="hint">Outil réservé à l’administration. Publier : le récit est paru (la place de l’auteur est libérée). Masquer : retiré des listes publiques. Remettre en vote : revient dans les listes. Fusionner : deux titres presque identiques ; les voix de l’un passent à l’autre et il disparaît.</p>
 
 <form id="login" class="bar">
   <input type="password" id="key" placeholder="Clé d’administration" autocomplete="current-password" aria-label="Clé d’administration">
@@ -88,6 +88,7 @@ button.primary { background: var(--blue); border-color: var(--blue); color: #fff
 
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+    var current = [];
     var LABELS = { open: 'En vote', published: 'Publiée', hidden: 'Masquée' };
     var KINDS = { recit: 'Récit', theme: 'Thème' };
 
@@ -106,6 +107,37 @@ button.primary { background: var(--blue); border-color: var(--blue); color: #fff
         return b;
     }
 
+    // « Fusionner avec… » : on choisit, parmi les autres propositions de la même sorte affichées, celle qui garde les voix.
+    function mergeControl(it) {
+        var wrap = el('span', '');
+        var others = current.filter(function (o) { return o.id !== it.id && o.kind === it.kind; });
+        var open = el('button', '', 'Fusionner avec…');
+        open.type = 'button';
+        open.disabled = !others.length;
+        open.onclick = function () {
+            wrap.replaceChildren();
+            var sel = el('select', '');
+            sel.setAttribute('aria-label', 'Garder la proposition');
+            others.forEach(function (o) { var op = el('option', '', o.title + ' (' + o.votes + ')'); op.value = String(o.id); sel.appendChild(op); });
+            var go = el('button', 'primary', 'Fusionner');
+            go.type = 'button';
+            go.onclick = function () {
+                var target = others.filter(function (o) { return String(o.id) === sel.value; })[0];
+                if (!target || !confirm('Fusionner « ' + it.title + ' » dans « ' + target.title + ' » ? Les voix sont reportées, « ' + it.title + ' » disparaît.')) return;
+                go.disabled = true;
+                api('admin_merge', { id: it.id, into: target.id }).then(function (res) {
+                    if (!res.ok) { go.disabled = false; return say(res.data.error || ('Erreur ' + res.status), 'err'); }
+                    say('Fusionné : ' + res.data.moved + ' voix reportée(s).', 'ok');
+                    load();
+                });
+            };
+            wrap.appendChild(sel);
+            wrap.appendChild(go);
+        };
+        wrap.appendChild(open);
+        return wrap;
+    }
+
     function card(it) {
         var c = el('div', 'card');
         c.appendChild(el('h2', '', it.title));
@@ -117,6 +149,7 @@ button.primary { background: var(--blue); border-color: var(--blue); color: #fff
         if (it.status !== 'published') a.appendChild(act('Publier', 'primary', 'admin_status', { id: it.id, status: 'published' }));
         if (it.status !== 'hidden') a.appendChild(act('Masquer', '', 'admin_status', { id: it.id, status: 'hidden' }));
         if (it.status !== 'open') a.appendChild(act('Remettre en vote', '', 'admin_status', { id: it.id, status: 'open' }));
+        a.appendChild(mergeControl(it));
         a.appendChild(act('Supprimer', 'danger', 'admin_delete', { id: it.id }));
         c.appendChild(a);
         return c;
@@ -134,6 +167,7 @@ button.primary { background: var(--blue); border-color: var(--blue); color: #fff
             var box = $('list');
             box.replaceChildren();
             var items = res.data.items || [];
+            current = items;
             say(items.length + ' proposition(s).', '');
             if (!items.length) box.appendChild(el('p', 'hint', 'Rien à afficher avec ces filtres.'));
             items.forEach(function (it) { box.appendChild(card(it)); });
