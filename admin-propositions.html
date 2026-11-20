@@ -36,7 +36,7 @@ button.primary { background: var(--blue); border-color: var(--blue); color: #fff
 <body>
 <main>
 <h1>Propositions de la communauté</h1>
-<p class="hint">Outil réservé à l’administration. Publier : le récit est paru (la place de l’auteur est libérée). Masquer : retiré des listes publiques. Remettre en vote : revient dans les listes. Fusionner : deux titres presque identiques ; les voix de l’un passent à l’autre et il disparaît.</p>
+<p class="hint">Outil réservé à l’administration. Publier : c’est paru ; les votants et l’auteur sont prévenus à l’ouverture de l’app, et la place de l’auteur est libérée (pour un récit, donnez son identifiant, ex. empire-inca, pour afficher « Lire le récit »). Masquer : retiré des listes publiques. Remettre en vote : revient dans les listes. Fusionner : deux titres presque identiques ; les voix de l’un passent à l’autre et il disparaît.</p>
 
 <form id="login" class="bar">
   <input type="password" id="key" placeholder="Clé d’administration" autocomplete="current-password" aria-label="Clé d’administration">
@@ -138,6 +138,27 @@ button.primary { background: var(--blue); border-color: var(--blue); color: #fff
         return wrap;
     }
 
+    // Publier : pour un récit, on demande son identifiant (facultatif) pour offrir le lien « Lire le récit » dans l'avis.
+    function publishControl(it) {
+        var b = el('button', 'primary', 'Publier');
+        b.type = 'button';
+        b.onclick = function () {
+            var ref = '';
+            if (it.kind === 'recit') {
+                var typed = prompt('Identifiant du récit publié (ex. empire-inca), pour le lien « Lire le récit ». Laisser vide s’il n’est pas encore en ligne.', '');
+                if (typed === null) return;
+                ref = typed.trim();
+            }
+            b.disabled = true;
+            api('admin_status', { id: it.id, status: 'published', ref: ref }).then(function (res) {
+                if (!res.ok) { b.disabled = false; return say(res.data.error || ('Erreur ' + res.status), 'err'); }
+                say('Publiée : ' + res.data.notified + ' joueur(s) prévenu(s).', 'ok');
+                load();
+            });
+        };
+        return b;
+    }
+
     function card(it) {
         var c = el('div', 'card');
         c.appendChild(el('h2', '', it.title));
@@ -146,7 +167,7 @@ button.primary { background: var(--blue); border-color: var(--blue); color: #fff
         meta.appendChild(document.createTextNode((KINDS[it.kind] || it.kind) + ' · ' + it.votes + ' vote(s) · ' + it.reports + ' signalement(s) · ' + String(it.createdAt || '').slice(0, 10)));
         c.appendChild(meta);
         var a = el('div', 'actions');
-        if (it.status !== 'published') a.appendChild(act('Publier', 'primary', 'admin_status', { id: it.id, status: 'published' }));
+        if (it.status !== 'published') a.appendChild(publishControl(it));
         if (it.status !== 'hidden') a.appendChild(act('Masquer', '', 'admin_status', { id: it.id, status: 'hidden' }));
         if (it.status !== 'open') a.appendChild(act('Remettre en vote', '', 'admin_status', { id: it.id, status: 'open' }));
         a.appendChild(mergeControl(it));

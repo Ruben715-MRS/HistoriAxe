@@ -122,6 +122,7 @@ test('le catalogue : des entrées complètes, des identifiants uniques', () => {
             assert.ok(typeof e[k] === 'string' && e[k], `${e.id} : champ ${k}`);
         }
         assert.match(e.publie, /^\d{4}-\d{2}-\d{2}$/);
+        assert.ok(e.communaute === undefined || e.communaute === true, `${e.id} : « communaute » vaut true ou est absent`);
         assert.ok(RecitsCore.NIVEAUX.includes(e.niveau));
         assert.ok(RecitsCore.PERIODES.includes(e.periode), `${e.id} : période inconnue ${e.periode}`);
         assert.ok(RecitsCore.CATEGORIES.includes(e.categorie), `${e.id} : catégorie inconnue ${e.categorie}`);

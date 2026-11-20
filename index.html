@@ -4129,6 +4129,15 @@
         </div>
     </div>
 
+    <!-- AVIS DE PARUTION : un récit ou un thème que le joueur a proposé ou soutenu vient de paraître (voir js/app/suggestions.js) -->
+    <div id="modal-suggestion-news" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="suggestion-news-title">
+        <div class="modal-content" style="max-width:420px; text-align:center;">
+            <h2 id="suggestion-news-title" data-i18n="suggestions.news_title">Bonne nouvelle !</h2>
+            <div id="suggestion-news-list" class="suggestion-news-list"></div>
+            <button type="button" class="btn" onclick="suggestionsNewsClose()" data-i18n="suggestions.news_close">Super !</button>
+        </div>
+    </div>
+
     <!-- MODAL CONFIRMATION (remplace window.confirm, bloqué dans certains environnements) -->
     <div id="modal-confirm" class="modal-overlay hidden">
         <div class="modal-content" style="max-width:400px; text-align:center;">

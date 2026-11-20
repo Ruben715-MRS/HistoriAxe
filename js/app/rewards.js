@@ -127,6 +127,7 @@ function renderRewardsBar(container, returnScreen, opts = {}) {
     bar.querySelector('.rewards-friends-btn').onclick = () => openFriends(returnScreen);
     // Un relevé discret des demandes d'ami en attente (au plus toutes les cinq minutes).
     if (typeof friendsPrefetch === 'function') friendsPrefetch();
+    if (typeof suggestionsNewsCheck === 'function') suggestionsNewsCheck();
     bar.querySelector('.rewards-team-btn').onclick = () => openTeam(returnScreen);
     bar.querySelector('.rewards-shop-btn').onclick = () => openShop(returnScreen);
     bar.querySelector('.rewards-album-btn').onclick = () => openAlbum(returnScreen);

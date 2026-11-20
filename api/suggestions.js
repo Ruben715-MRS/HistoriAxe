@@ -7,16 +7,22 @@
 // POST /api/suggestions { action: 'vote',    deviceId, id }                                         → { ok }
 // POST /api/suggestions { action: 'unvote',  deviceId, id }                                         → { ok }
 // POST /api/suggestions { action: 'report',  deviceId, id }                                         → { ok }
+// POST /api/suggestions { action: 'news',    deviceId }                                             → { items: [{ id, kind, title, ref, mine }] }
+// POST /api/suggestions { action: 'ack',     deviceId, ids? }                                           → { ok }
+// news : les propositions publiées depuis la dernière fois, que ce joueur a soutenues (voté) ou faites (mine) ; ack les
+// efface pour lui. Les avis sont créés à la publication (voir admin_status) : pas de serveur de notifications, c'est
+// l'app qui les relève à l'ouverture. `ref` : l'identifiant du récit paru, si l'administrateur l'a donné.
 //
 // Administration (page admin-propositions.html) : réservée à qui détient la clé SUGGESTIONS_ADMIN_KEY (variable Vercel,
 // secrète ; sans elle, l'outil est désactivé : 503). La clé voyage dans le corps de la requête, jamais dans l'adresse.
 // POST /api/suggestions { action: 'admin_list',   adminKey, kind?, status? }  → { items: [{ id, kind, title, status, votes, reports, createdAt }] }
-// POST /api/suggestions { action: 'admin_status', adminKey, id, status }      status ∈ open | published | hidden → { ok }
+// POST /api/suggestions { action: 'admin_status', adminKey, id, status, ref? } status ∈ open | published | hidden → { ok, notified }
+// (ref : identifiant du récit paru, lettres minuscules, chiffres et tirets, avec status = published)
 // POST /api/suggestions { action: 'admin_delete', adminKey, id }                                              → { ok }
 // POST /api/suggestions { action: 'admin_merge',  adminKey, id, into }   (deux quasi-doublons de même sorte)  → { ok, moved }
 // Fusionner : les voix de la proposition `id` (et celle de son auteur, qui la voulait) passent à `into` sans doublon ni voix de
 // l'auteur de `into` pour lui-même, puis `id` est supprimée (la place de son auteur est libérée).
-// Publier (published) libère la place de l'auteur et sort la proposition des listes publiques ; masquer (hidden) la retire
+// Publier (published) crée un avis de parution pour chaque votant et pour l'auteur, libère la place de l'auteur et sort la proposition des listes publiques ; masquer (hidden) la retire
 // des listes publiques en gardant la place de l'auteur ; remettre en vote (open) l'y fait revenir. Aucun nom d'auteur n'est
 // jamais renvoyé, même à l'administrateur.
 //
@@ -36,6 +42,7 @@ const S = require('../js/suggestionsCore.js');
 const LIST_LIMIT = 50;
 const ADMIN_LIMIT = 200;
 const STATUSES = ['open', 'published', 'hidden'];
+const REF_RE = /^[a-z0-9][a-z0-9-]{0,59}$/;
 
 function httpError(status, message) {
     const err = new Error(message);
@@ -163,6 +170,31 @@ async function report(body, me) {
     return { ok: true };
 }
 
+// Les avis de parution d'un joueur : ce qui est paru parmi ce qu'il a soutenu ou proposé.
+async function news(me) {
+    if (!me) return { items: [] };
+    const { rows } = await query(
+        `select s.id, s.kind, s.title, s.published_ref, s.author_id
+           from suggestion_notices n join suggestions s on s.id = n.suggestion_id
+          where n.player_id = $1 and s.status = 'published'
+          order by n.created_at asc limit 20`, [me.id]
+    );
+    return { items: rows.map((r) => ({ id: Number(r.id), kind: r.kind, title: r.title, ref: r.published_ref || null, mine: r.author_id === me.id })) };
+}
+
+// Sans `ids`, tous les avis du joueur ; avec `ids`, seulement ceux-là (ce que l'app vient d'afficher : un avis arrivé entre-temps
+// n'est pas perdu).
+async function ack(body, me) {
+    if (Array.isArray(body.ids)) {
+        for (const id of body.ids.slice(0, 20)) {
+            if (Number.isInteger(id) && id > 0) await query('delete from suggestion_notices where player_id = $1 and suggestion_id = $2', [me.id, id]);
+        }
+    } else {
+        await query('delete from suggestion_notices where player_id = $1', [me.id]);
+    }
+    return { ok: true };
+}
+
 // --- Administration ---------------------------------------------------------------------------------------------
 
 // Comparaison à temps constant (sur des empreintes, pour que la longueur de la clé ne se devine pas non plus).
@@ -205,11 +237,28 @@ async function adminList(body) {
 async function adminStatus(body) {
     const id = readId(body);
     if (!STATUSES.includes(body.status)) throw httpError(400, 'État inconnu.');
-    const { rows } = await query('update suggestions set status = $2 where id = $1 returning id', [id, body.status]);
+    let ref = null;
+    if (body.status === 'published' && body.ref !== undefined && body.ref !== null && body.ref !== '') {
+        if (typeof body.ref !== 'string' || !REF_RE.test(body.ref)) throw httpError(400, 'Identifiant de récit invalide : minuscules, chiffres et tirets.');
+        ref = body.ref;
+    }
+    const { rows } = await query('update suggestions set status = $2, published_ref = $3 where id = $1 returning id, author_id', [id, body.status, ref]);
     if (!rows[0]) throw httpError(404, 'Proposition introuvable.');
     // Une proposition remise en vote repart sans signalements : sinon le prochain la masquerait aussitôt.
     if (body.status === 'open') await query('delete from suggestion_reports where suggestion_id = $1', [id]);
-    return { ok: true };
+    // Avis de parution : chaque votant et l'auteur, une seule fois ; retirés si la proposition cesse d'être publiée.
+    let notified = 0;
+    if (body.status === 'published') {
+        const players = new Set((await query('select player_id from suggestion_votes where suggestion_id = $1', [id])).rows.map((r) => r.player_id));
+        players.add(rows[0].author_id);
+        for (const playerId of players) {
+            const ins = await query('insert into suggestion_notices (suggestion_id, player_id) values ($1, $2) on conflict do nothing returning player_id', [id, playerId]);
+            if (ins.rows[0]) notified++;
+        }
+    } else {
+        await query('delete from suggestion_notices where suggestion_id = $1', [id]);
+    }
+    return { ok: true, notified };
 }
 
 async function adminMerge(body) {
@@ -255,6 +304,7 @@ module.exports = async (req, res) => {
                 default: return sendError(res, 400, 'action inconnue.');
             }
         }
+        if (body.action === 'news') return res.status(200).json(await news(await findPlayer(body.deviceId)));
         if (body.action === 'list') return res.status(200).json(await list(body, await findPlayer(body.deviceId)));
         const me = await accountPlayer(body.deviceId);
         switch (body.action) {
@@ -263,6 +313,7 @@ module.exports = async (req, res) => {
             case 'vote': return res.status(200).json(await vote(body, me));
             case 'unvote': return res.status(200).json(await unvote(body, me));
             case 'report': return res.status(200).json(await report(body, me));
+            case 'ack': return res.status(200).json(await ack(body, me));
             default: return sendError(res, 400, 'action inconnue.');
         }
     } catch (err) {

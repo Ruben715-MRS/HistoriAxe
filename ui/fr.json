@@ -3246,7 +3246,8 @@
     "unavailable": "Cette fiche n’est pas disponible pour l’instant.",
     "zoom": "Agrandir la carte",
     "zoom_hint": "Touchez la carte pour l’agrandir.",
-    "torahaxe_promo": "Cette histoire vous a plu ? Retrouvez-la, avec bien d'autres sur le judaïsme, dans TorahAxe : sur torahaxe.vercel.app en attendant sa sortie sur l'App Store."
+    "torahaxe_promo": "Cette histoire vous a plu ? Retrouvez-la, avec bien d'autres sur le judaïsme, dans TorahAxe : sur torahaxe.vercel.app en attendant sa sortie sur l'App Store.",
+    "community_badge": "Proposé par la communauté"
   },
   "suggestions": {
     "propose_btn": "Proposer un récit",
@@ -3291,7 +3292,14 @@
     "subtitle_theme": "Quel thème aimeriez-vous voir arriver dans HistoriAxe ? Proposez deux noms au plus et votez pour ceux des autres : les plus demandés seront créés en priorité.",
     "placeholder_theme": "Nom du thème",
     "propose_theme_btn": "Proposer un thème",
-    "propose_theme_sub": "Suggérez le nom d’un thème à ajouter à HistoriAxe"
+    "propose_theme_sub": "Suggérez le nom d’un thème à ajouter à HistoriAxe",
+    "news_title": "Bonne nouvelle !",
+    "news_recit_voted": "Un récit que vous avez soutenu vient de paraître : « {title} ».",
+    "news_recit_mine": "Votre proposition de récit vient de paraître : « {title} ». Merci !",
+    "news_theme_voted": "Un thème que vous avez soutenu vient d’arriver : « {title} ».",
+    "news_theme_mine": "Votre proposition de thème vient d’arriver : « {title} ». Merci !",
+    "news_read": "Lire le récit",
+    "news_close": "Super !"
   },
   "viewprofile": {
     "group_play": "Jeux et exploration",

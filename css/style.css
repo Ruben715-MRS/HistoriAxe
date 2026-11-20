@@ -17859,3 +17859,19 @@ body.has-tabbar .clio-intro {
     .suggestion-row { padding: 10px; gap: 8px; }
     .suggestions-add { flex-direction: column; }
 }
+
+/* === Avis de parution et badge « Proposé par la communauté » === */
+.suggestion-news-list { display: flex; flex-direction: column; gap: 14px; margin: 14px 0 20px; }
+.suggestion-news-item { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.suggestion-news-text { margin: 0; font-size: 17px; color: var(--text-dark); overflow-wrap: anywhere; }
+.recit-community-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+}
+p.recit-community-badge { margin: 8px 0 0; }

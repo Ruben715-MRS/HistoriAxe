@@ -388,6 +388,16 @@ async function ensureSchema() {
                 primary key (suggestion_id, player_id)
             );
         `);
+        // Avis de parution des propositions publiées (voir api/suggestions.js).
+        await query(`alter table suggestions add column if not exists published_ref text;`);
+        await query(`
+            create table if not exists suggestion_notices (
+                suggestion_id bigint not null references suggestions(id) on delete cascade,
+                player_id     uuid not null references players(id) on delete cascade,
+                created_at    timestamptz not null default now(),
+                primary key (suggestion_id, player_id)
+            );
+        `);
     })().catch((err) => {
         // En cas d'échec (permissions restreintes, base non joignable...),
         // on ne met pas le résultat en cache : la prochaine requête réessaiera.

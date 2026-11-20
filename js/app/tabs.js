@@ -88,6 +88,7 @@ function renderTabBar() {
     bar.querySelectorAll('.app-tab').forEach((btn) => { btn.onclick = () => openTab(btn.dataset.tab); });
     // Un relevé discret des demandes d'ami en attente (au plus toutes les cinq minutes), pour la pastille de « Moi ».
     if (typeof friendsPrefetch === 'function') friendsPrefetch();
+    if (typeof suggestionsNewsCheck === 'function') suggestionsNewsCheck();
     syncTabBar();
     refreshTabBadges();
 }

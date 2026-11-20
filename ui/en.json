@@ -3084,7 +3084,8 @@
     "unavailable": "This note is not available right now.",
     "zoom": "Enlarge the map",
     "zoom_hint": "Tap the map to enlarge it.",
-    "torahaxe_promo": "Enjoyed this story? Find it, and many more on Jewish history, in TorahAxe: at torahaxe.vercel.app while we get ready for the App Store."
+    "torahaxe_promo": "Enjoyed this story? Find it, and many more on Jewish history, in TorahAxe: at torahaxe.vercel.app while we get ready for the App Store.",
+    "community_badge": "Suggested by the community"
   },
   "suggestions": {
     "propose_btn": "Suggest a story",
@@ -3129,7 +3130,14 @@
     "subtitle_theme": "Which theme would you like to see in HistoriAxe? Suggest up to two names and vote for other people’s: the most requested will be created first.",
     "placeholder_theme": "Theme name",
     "propose_theme_btn": "Suggest a theme",
-    "propose_theme_sub": "Suggest the name of a theme to add to HistoriAxe"
+    "propose_theme_sub": "Suggest the name of a theme to add to HistoriAxe",
+    "news_title": "Good news!",
+    "news_recit_voted": "A story you supported has just been published: “{title}”.",
+    "news_recit_mine": "Your story suggestion has just been published: “{title}”. Thank you!",
+    "news_theme_voted": "A theme you supported has just arrived: “{title}”.",
+    "news_theme_mine": "Your theme suggestion has just arrived: “{title}”. Thank you!",
+    "news_read": "Read the story",
+    "news_close": "Great!"
   },
   "viewprofile": {
     "group_play": "Games and exploration",

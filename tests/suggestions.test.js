@@ -240,3 +240,38 @@ maybe('administration : fusionner deux quasi-doublons reporte les voix sans doub
         delete process.env.SUGGESTIONS_ADMIN_KEY;
     }
 });
+
+maybe('parution : un avis pour chaque votant et pour l\'auteur, lu une fois puis acquitté, retiré si on dépublie', async () => {
+    const ctx = loadHandlers();
+    for (let i = 1; i <= 4; i++) await player(ctx, dev(i));
+    process.env.SUGGESTIONS_ADMIN_KEY = 'secret-admin';
+    try {
+        const adm = (action, extra = {}) => call(ctx.handler, Object.assign({ action, adminKey: 'secret-admin' }, extra));
+        const news = (n) => call(ctx.handler, { action: 'news', deviceId: dev(n) });
+        const a = (await act(ctx, dev(1), 'propose', { title: 'Les Vikings' })).body.id;
+        await act(ctx, dev(2), 'vote', { id: a });
+        assert.deepEqual((await news(2)).body.items, [], 'rien tant que ce n\'est pas paru');
+
+        assert.equal((await adm('admin_status', { id: a, status: 'published', ref: 'Pas Valide' })).code, 400, 'identifiant de récit invalide');
+        const pub = await adm('admin_status', { id: a, status: 'published', ref: 'les-vikings' });
+        assert.deepEqual(pub.body, { ok: true, notified: 2 }, 'le votant et l\'auteur');
+        assert.equal((await adm('admin_status', { id: a, status: 'published', ref: 'les-vikings' })).body.notified, 0, 'republier ne prévient pas deux fois');
+
+        assert.deepEqual((await news(2)).body.items, [{ id: a, kind: 'recit', title: 'Les Vikings', ref: 'les-vikings', mine: false }]);
+        assert.deepEqual((await news(1)).body.items.map((i) => i.mine), [true]);
+        assert.deepEqual((await news(3)).body.items, [], 'qui n\'a pas voté n\'est pas prévenu');
+        assert.equal((await call(ctx.handler, { action: 'news' })).body.items.length, 0, 'visiteur : rien');
+
+        assert.equal((await call(ctx.handler, { action: 'ack', deviceId: dev(2) })).code, 200);
+        assert.deepEqual((await news(2)).body.items, [], 'acquitté');
+        assert.equal((await news(1)).body.items.length, 1, 'l\'avis d\'un autre reste');
+
+        await adm('admin_status', { id: a, status: 'hidden' });
+        assert.deepEqual((await news(1)).body.items, [], 'dépubliée : l\'avis disparaît');
+        const again = await adm('admin_status', { id: a, status: 'published' });
+        assert.equal(again.body.notified, 2, 'republiée : on prévient de nouveau (sans lien de récit)');
+        assert.equal((await news(1)).body.items[0].ref, null);
+    } finally {
+        delete process.env.SUGGESTIONS_ADMIN_KEY;
+    }
+});

@@ -303,3 +303,15 @@ create table if not exists suggestion_reports (
     created_at    timestamptz not null default now(),
     primary key (suggestion_id, player_id)
 );
+
+-- Avis de parution : à la publication d'une proposition, une ligne par votant et par auteur ; lue puis effacée par l'app
+-- (api/suggestions.js, actions news et ack). published_ref : identifiant du récit paru (facultatif), pour le lien « Le lire ».
+
+alter table suggestions add column if not exists published_ref text;
+
+create table if not exists suggestion_notices (
+    suggestion_id bigint not null references suggestions(id) on delete cascade,
+    player_id     uuid not null references players(id) on delete cascade,
+    created_at    timestamptz not null default now(),
+    primary key (suggestion_id, player_id)
+);

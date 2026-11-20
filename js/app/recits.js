@@ -241,6 +241,8 @@ function recitCard(entry, state) {
     // La période. Ni la durée (tous les récits font 25 à 35 min, annoncé une fois dans recits.subtitle) ni le
     // niveau (tous les récits s'adressent au même lecteur) ne sont répétés sur chaque carte.
     if (entry.periode) meta.appendChild(recitEl('span', null, entry.periode));
+    // Un récit né d'une proposition de la communauté (champ « communaute » du catalogue, voir docs/recits-charte.md).
+    if (entry.communaute) meta.appendChild(recitEl('span', 'recit-community-badge', '👥 ' + t('recits.community_badge')));
     const status = recitStatusLabel(state);
     if (status) meta.appendChild(recitEl('span', 'recit-card-status' + (state.fini ? ' is-done' : ''), status));
     body.appendChild(meta);
@@ -355,6 +357,7 @@ function renderRecitChapter(scrollRatio) {
         head.appendChild(recitEl('p', 'recit-subtitle', recit.sousTitre));
         const meta = [t('recits.reading_time', { min: RecitsCore.readingMinutes(recit) }), recit.auteur];
         head.appendChild(recitEl('p', 'recit-meta', meta.join(' · ')));
+        if (recitCurrentEntry && recitCurrentEntry.communaute) head.appendChild(recitEl('p', 'recit-community-badge', '👥 ' + t('recits.community_badge')));
         article.appendChild(head);
     }
     article.appendChild(recitEl('h2', 'recit-chapter-title', ch.titre));

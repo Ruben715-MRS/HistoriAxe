@@ -231,3 +231,52 @@ function suggestionReport(item) {
         suggestionsMessage(res.ok ? t('suggestions.msg_reported') : suggestionsErrorText(res), !res.ok);
     });
 }
+
+// --- Avis de parution -----------------------------------------------------------------------------------------
+// Pas de serveur de notifications : à l'ouverture de l'accueil (au plus toutes les 30 minutes), on demande au serveur si une
+// proposition que le joueur a faite ou soutenue vient d'être publiée (api/suggestions.js, action news). Une fenêtre l'annonce, avec
+// un lien vers le récit s'il est dans le catalogue ; la fermer acquitte les avis affichés (ils ne reviennent pas).
+const SUGGESTIONS_NEWS_EVERY_MS = 30 * 60 * 1000;
+let suggestionsNewsAt = 0;
+let suggestionsNewsIds = [];
+
+function suggestionsNewsCheck() {
+    if (!suggestionsApiReady() || !suggestionsSignedIn()) return;
+    if (Date.now() - suggestionsNewsAt < SUGGESTIONS_NEWS_EVERY_MS) return;
+    // Pas d'interruption au milieu d'une fenêtre déjà ouverte : on réessaiera à la prochaine ouverture de l'accueil.
+    if (document.querySelector('.modal-overlay:not(.hidden)')) return;
+    suggestionsNewsAt = Date.now();
+    HistoriAxeAPI.suggestions('news', { deviceId: getOrCreateDeviceId() }).then(res => {
+        if (!res.ok || !res.data || !res.data.items || !res.data.items.length) return;
+        recitsLoadCatalog().then(catalog => suggestionsNewsShow(res.data.items, catalog));
+    });
+}
+
+function suggestionsNewsShow(items, catalog) {
+    const modal = document.getElementById('modal-suggestion-news');
+    const box = document.getElementById('suggestion-news-list');
+    if (!modal || !box) return;
+    suggestionsNewsIds = items.map(i => i.id);
+    box.replaceChildren();
+    items.forEach(item => {
+        const row = recitEl('div', 'suggestion-news-item');
+        row.appendChild(recitEl('p', 'suggestion-news-text', t('suggestions.news_' + item.kind + '_' + (item.mine ? 'mine' : 'voted'), { title: item.title })));
+        if (item.kind === 'recit' && item.ref && (catalog || []).some(r => r.id === item.ref)) {
+            const read = recitEl('button', 'btn btn-secondary', t('suggestions.news_read'));
+            read.type = 'button';
+            read.onclick = () => { suggestionsNewsClose(); openRecit(item.ref, 'screen-categories'); };
+            row.appendChild(read);
+        }
+        box.appendChild(row);
+    });
+    modal.classList.remove('hidden');
+}
+
+function suggestionsNewsClose() {
+    const modal = document.getElementById('modal-suggestion-news');
+    if (modal) modal.classList.add('hidden');
+    const ids = suggestionsNewsIds;
+    suggestionsNewsIds = [];
+    // Acquittement : si le réseau lâche, l'avis reviendra à la prochaine ouverture plutôt que de se perdre.
+    if (ids.length && suggestionsApiReady() && suggestionsSignedIn()) HistoriAxeAPI.suggestions('ack', { deviceId: getOrCreateDeviceId(), ids: ids });
+}
