@@ -9,6 +9,9 @@
 // POST /api/suggestions { action: 'report',  deviceId, id }                                         → { ok }
 // POST /api/suggestions { action: 'news',    deviceId }                                             → { items: [{ id, kind, title, ref, mine }] }
 // POST /api/suggestions { action: 'ack',     deviceId, ids? }                                           → { ok }
+// POST /api/suggestions { action: 'community' }  (public)                                          → { refs: ['empire-inca', …] }
+// community : les identifiants des récits parus qui viennent d'une proposition (donnés à « Publier ») : l'app y accroche le badge
+// « Proposé par la communauté », sans que le catalogue ait à être modifié.
 // news : les propositions publiées depuis la dernière fois, que ce joueur a soutenues (voté) ou faites (mine) ; ack les
 // efface pour lui. Les avis sont créés à la publication (voir admin_status) : pas de serveur de notifications, c'est
 // l'app qui les relève à l'ouverture. `ref` : l'identifiant du récit paru, si l'administrateur l'a donné.
@@ -170,6 +173,11 @@ async function report(body, me) {
     return { ok: true };
 }
 
+async function community() {
+    const { rows } = await query("select published_ref from suggestions where kind = 'recit' and status = 'published' and published_ref is not null order by published_ref asc");
+    return { refs: rows.map((r) => r.published_ref) };
+}
+
 // Les avis de parution d'un joueur : ce qui est paru parmi ce qu'il a soutenu ou proposé.
 async function news(me) {
     if (!me) return { items: [] };
@@ -304,6 +312,7 @@ module.exports = async (req, res) => {
                 default: return sendError(res, 400, 'action inconnue.');
             }
         }
+        if (body.action === 'community') return res.status(200).json(await community());
         if (body.action === 'news') return res.status(200).json(await news(await findPlayer(body.deviceId)));
         if (body.action === 'list') return res.status(200).json(await list(body, await findPlayer(body.deviceId)));
         const me = await accountPlayer(body.deviceId);

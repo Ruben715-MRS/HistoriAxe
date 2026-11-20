@@ -63,10 +63,11 @@ Format technique : en tête de `js/recitsCore.js`. Vérification automatique : `
 
 1. Écrire `assets/recits/<id>.json`, et ses cartes dans `assets/recits/<id>/`.
 2. L'ajouter à `assets/recits/index.json`, avec `minutes` = la fourchette que donne `RecitsCore.readingRange` et `publie`
-   = la date de mise en ligne. Si le récit vient d'une proposition de la communauté, ajouter `"communaute": true` : la carte et
-   l'ouverture du récit affichent le badge « Proposé par la communauté ».
-   Puis, sur `/admin-propositions.html`, **Publier** la proposition en donnant l'`id` du récit : chaque joueur qui l'a soutenue
-   ou faite est prévenu à l'ouverture de l'app, avec un bouton « Lire le récit ». (Publier avant que le récit soit en ligne
-   enverrait le joueur vers un récit introuvable : le bouton n'apparaît que si l'`id` est dans le catalogue.)
+   = la date de mise en ligne.
+   Si le récit vient d'une proposition de la communauté : une fois le récit en ligne, sur `/admin-propositions.html`,
+   **Publier** la proposition en donnant l'`id` du récit. Cela (1) prévient à l'ouverture de l'app chaque joueur qui l'a soutenue
+   ou faite, avec un bouton « Lire le récit », et (2) ajoute **automatiquement** le badge « Proposé par la communauté » sur la
+   carte et à l'ouverture du récit (rien à écrire dans `index.json` ; dépublier retire le badge). `"communaute": true` dans
+   `index.json` reste possible pour un récit à badge permanent sans passer par une proposition.
 3. `npm test`, puis relecture humaine des faits avant publication.
 4. Rythme visé : un nouveau récit toutes les deux semaines. La régularité est ce que les lecteurs réclament le plus.

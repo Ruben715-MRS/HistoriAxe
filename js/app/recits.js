@@ -27,6 +27,40 @@ let recitScrollTimer = null;
 
 const RECITS_SIZES = ['s', 'm', 'l', 'xl'];
 
+// --- Badge « Proposé par la communauté » ------------------------------------------------------------------------
+// Un récit le porte si son entrée du catalogue a `communaute: true`, ou si le serveur le déclare (api/suggestions.js, action
+// community : les récits parus à partir d'une proposition, au moment où l'administrateur clique « Publier » avec leur
+// identifiant). La dernière réponse est gardée sur l'appareil : le badge reste affiché hors ligne.
+const RECITS_COMMUNITY_KEY = 'historiaxe_recits_community';
+let recitsCommunityRefs = null;
+let recitsCommunityChecked = false;   // une relève par session suffit
+
+function recitsCommunitySet() {
+    if (recitsCommunityRefs) return recitsCommunityRefs;
+    let list = [];
+    try { const d = JSON.parse(localStorage.getItem(RECITS_COMMUNITY_KEY)); if (Array.isArray(d)) list = d.filter(x => typeof x === 'string'); } catch (e) { list = []; }
+    recitsCommunityRefs = new Set(list);
+    return recitsCommunityRefs;
+}
+
+function recitIsCommunity(entry) {
+    return !!entry && (entry.communaute === true || recitsCommunitySet().has(entry.id));
+}
+
+// Relève la liste auprès du serveur ; résout vrai si elle a changé (l'appelant réaffiche alors).
+function recitsCommunityRefresh() {
+    if (typeof HistoriAxeAPI === 'undefined' || !HistoriAxeAPI.isConfigured()) return Promise.resolve(false);
+    return HistoriAxeAPI.suggestions('community', {}).then(res => {
+        if (!res.ok || !res.data || !Array.isArray(res.data.refs)) return false;
+        const next = new Set(res.data.refs.filter(x => typeof x === 'string'));
+        const prev = recitsCommunitySet();
+        const same = next.size === prev.size && [...next].every(x => prev.has(x));
+        recitsCommunityRefs = next;
+        try { localStorage.setItem(RECITS_COMMUNITY_KEY, JSON.stringify([...next])); } catch (e) {}
+        return !same;
+    });
+}
+
 // --- Données ---------------------------------------------------------------------------------------------------
 function recitsLoadCatalog() {
     if (recitsCatalog) return Promise.resolve(recitsCatalog);
@@ -165,6 +199,11 @@ function renderRecitsList() {
         RecitsCore.byNewest(filtered).forEach(entry => {
             box.appendChild(recitCard(entry, states[entry.id] || {}));
         });
+        // Les badges « communauté » à jour : on réaffiche une seule fois si le serveur en sait plus que l'appareil.
+        if (!recitsCommunityChecked) {
+            recitsCommunityChecked = true;
+            recitsCommunityRefresh().then(changed => { if (changed) renderRecitsList(); });
+        }
     });
 }
 
@@ -242,7 +281,7 @@ function recitCard(entry, state) {
     // niveau (tous les récits s'adressent au même lecteur) ne sont répétés sur chaque carte.
     if (entry.periode) meta.appendChild(recitEl('span', null, entry.periode));
     // Un récit né d'une proposition de la communauté (champ « communaute » du catalogue, voir docs/recits-charte.md).
-    if (entry.communaute) meta.appendChild(recitEl('span', 'recit-community-badge', '👥 ' + t('recits.community_badge')));
+    if (recitIsCommunity(entry)) meta.appendChild(recitEl('span', 'recit-community-badge', '👥 ' + t('recits.community_badge')));
     const status = recitStatusLabel(state);
     if (status) meta.appendChild(recitEl('span', 'recit-card-status' + (state.fini ? ' is-done' : ''), status));
     body.appendChild(meta);
@@ -357,7 +396,7 @@ function renderRecitChapter(scrollRatio) {
         head.appendChild(recitEl('p', 'recit-subtitle', recit.sousTitre));
         const meta = [t('recits.reading_time', { min: RecitsCore.readingMinutes(recit) }), recit.auteur];
         head.appendChild(recitEl('p', 'recit-meta', meta.join(' · ')));
-        if (recitCurrentEntry && recitCurrentEntry.communaute) head.appendChild(recitEl('p', 'recit-community-badge', '👥 ' + t('recits.community_badge')));
+        if (recitIsCommunity(recitCurrentEntry)) head.appendChild(recitEl('p', 'recit-community-badge', '👥 ' + t('recits.community_badge')));
         article.appendChild(head);
     }
     article.appendChild(recitEl('h2', 'recit-chapter-title', ch.titre));

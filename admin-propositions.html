@@ -36,7 +36,7 @@ button.primary { background: var(--blue); border-color: var(--blue); color: #fff
 <body>
 <main>
 <h1>Propositions de la communauté</h1>
-<p class="hint">Outil réservé à l’administration. Publier : c’est paru ; les votants et l’auteur sont prévenus à l’ouverture de l’app, et la place de l’auteur est libérée (pour un récit, donnez son identifiant, ex. empire-inca, pour afficher « Lire le récit »). Masquer : retiré des listes publiques. Remettre en vote : revient dans les listes. Fusionner : deux titres presque identiques ; les voix de l’un passent à l’autre et il disparaît.</p>
+<p class="hint">Outil réservé à l’administration. Publier : c’est paru ; les votants et l’auteur sont prévenus à l’ouverture de l’app, et la place de l’auteur est libérée (pour un récit, donnez son identifiant, ex. empire-inca : il reçoit alors le badge « Proposé par la communauté » et le bouton « Lire le récit »). Masquer : retiré des listes publiques. Remettre en vote : revient dans les listes. Fusionner : deux titres presque identiques ; les voix de l’un passent à l’autre et il disparaît.</p>
 
 <form id="login" class="bar">
   <input type="password" id="key" placeholder="Clé d’administration" autocomplete="current-password" aria-label="Clé d’administration">
@@ -145,7 +145,7 @@ button.primary { background: var(--blue); border-color: var(--blue); color: #fff
         b.onclick = function () {
             var ref = '';
             if (it.kind === 'recit') {
-                var typed = prompt('Identifiant du récit publié (ex. empire-inca), pour le lien « Lire le récit ». Laisser vide s’il n’est pas encore en ligne.', '');
+                var typed = prompt('Identifiant du récit publié (ex. empire-inca), pour le badge « Proposé par la communauté » et le lien « Lire le récit ». À donner une fois le récit en ligne ; vide : ni badge ni lien.', '');
                 if (typed === null) return;
                 ref = typed.trim();
             }

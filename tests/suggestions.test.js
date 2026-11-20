@@ -271,6 +271,17 @@ maybe('parution : un avis pour chaque votant et pour l\'auteur, lu une fois puis
         const again = await adm('admin_status', { id: a, status: 'published' });
         assert.equal(again.body.notified, 2, 'republiée : on prévient de nouveau (sans lien de récit)');
         assert.equal((await news(1)).body.items[0].ref, null);
+
+        // Badge « communauté » : les récits parus avec leur identifiant, en accès public.
+        assert.deepEqual((await call(ctx.handler, { action: 'community' })).body, { refs: [] }, 'publié sans identifiant : pas de badge');
+        await adm('admin_status', { id: a, status: 'published', ref: 'les-vikings' });
+        const b = (await act(ctx, dev(3), 'propose', { title: 'Cléopâtre' })).body.id;
+        const t = (await act(ctx, dev(3), 'propose', { title: 'Cléopâtre', kind: 'theme' })).body.id;
+        await adm('admin_status', { id: b, status: 'published', ref: 'cleopatre' });
+        await adm('admin_status', { id: t, status: 'published', ref: 'cleopatre-theme' });
+        assert.deepEqual((await call(ctx.handler, { action: 'community' })).body, { refs: ['cleopatre', 'les-vikings'] }, 'récits seulement, pas les thèmes');
+        await adm('admin_status', { id: a, status: 'hidden' });
+        assert.deepEqual((await call(ctx.handler, { action: 'community' })).body, { refs: ['cleopatre'] }, 'dépubliée : le badge part');
     } finally {
         delete process.env.SUGGESTIONS_ADMIN_KEY;
     }
