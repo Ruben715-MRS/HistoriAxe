@@ -82,6 +82,12 @@ test('categoriesPresent et periodesPresent : seulement ce qui existe, dans l\'or
     assert.deepEqual(RecitsCore.categoriesPresent([]), []);
 });
 
+test('Biographies : catégorie connue, en dernier, et masquée tant qu\'aucun récit ne la porte', () => {
+    assert.equal(RecitsCore.CATEGORIES[RecitsCore.CATEGORIES.length - 1], 'Biographies');
+    assert.deepEqual(RecitsCore.categoriesPresent([{ categorie: 'Guerres et conflits' }]), ['Guerres et conflits']);
+    assert.deepEqual(RecitsCore.categoriesPresent([{ categorie: 'Biographies' }, { categorie: 'Guerres et conflits' }]), ['Guerres et conflits', 'Biographies']);
+});
+
 // --- Les récits publiés -----------------------------------------------------------------------------------------
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'assets/recits/index.json'), 'utf8')).recits;
 

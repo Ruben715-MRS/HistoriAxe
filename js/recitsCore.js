@@ -30,8 +30,9 @@
     var PERIODES = ['Antiquité', 'Moyen Âge', 'Temps modernes', 'Époque contemporaine'];
     // Les catégories de récits (champ `categorie` du catalogue) : une liste volontairement courte, à
     // étendre ici au fil des récits à venir plutôt qu'en texte libre, pour que le filtre de l'accueil
-    // des récits reste cohérent (pas de doublons proches comme « Guerre » et « Guerres »).
-    var CATEGORIES = ['Guerres et conflits', 'Pouvoir et politique', 'Société et vie quotidienne', 'Sciences, techniques et économie'];
+    // des récits reste cohérent (pas de doublons proches comme « Guerre » et « Guerres »). Une catégorie sans récit n'apparaît
+    // pas dans le menu (voir categoriesPresent) : « Biographies » s'affichera dès le premier récit qui la porte.
+    var CATEGORIES = ['Guerres et conflits', 'Pouvoir et politique', 'Société et vie quotidienne', 'Sciences, techniques et économie', 'Biographies'];
 
     var LINK_RE = /\[\[([^\]|]+)\|([a-z]+):([A-Za-z0-9_\-]+)\]\]/g;
 
