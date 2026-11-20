@@ -215,6 +215,22 @@ function initThemes() {
         A11y.activatable(addCard);
         container.appendChild(addCard);
 
+        // Proposer le nom d'un thème à la communauté (js/app/suggestions.js) : même mécanique que pour les récits.
+        const proposeCard = document.createElement('div');
+        proposeCard.className = 'special-card';
+        proposeCard.style.background = 'linear-gradient(135deg, #1B4F9C, #3B82F6)';
+        proposeCard.style.gridColumn = '1 / -1';
+        proposeCard.style.maxWidth = '450px';
+        proposeCard.style.margin = '0 auto 10px auto';
+        proposeCard.style.width = '100%';
+        proposeCard.innerHTML = `
+                    <div class="special-card-title">${t('suggestions.propose_theme_btn')}</div>
+                    <div class="special-card-subtitle">${t('suggestions.propose_theme_sub')}</div>
+                `;
+        proposeCard.onclick = () => openSuggestions('theme', 'screen-themes');
+        A11y.activatable(proposeCard);
+        container.appendChild(proposeCard);
+
         if (themeList.length === 0) {
             const emptyMsg = document.createElement('div');
             emptyMsg.className = 'empty-msg';

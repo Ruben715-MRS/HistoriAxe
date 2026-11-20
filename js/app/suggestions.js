@@ -5,7 +5,8 @@
 // pour ceux des autres. Trois onglets : les plus demandés, les plus récents, mes propositions (où l'on peut supprimer la
 // sienne pour retrouver sa place). Les règles de nom sont dans js/suggestionsCore.js (partagé avec le serveur) ; les données
 // et les règles de vote dans api/suggestions.js. Lire est ouvert à tous ; proposer, voter et signaler demandent un compte.
-// L'écran est écrit pour une « sorte » (kind) : 'recit' aujourd'hui, 'theme' (noms de thèmes personnalisés) à venir.
+// Le même écran sert deux « sortes » (kind) : 'recit' (depuis la liste des récits) et 'theme' (depuis « Mes thèmes
+// personnalisés » : on propose seulement le nom d'un thème, pas son contenu).
 // Tout le texte d'une proposition passe par textContent.
 
 let suggestionsKind = 'recit';
@@ -49,8 +50,16 @@ function openSuggestions(kind, from) {
     suggestionsData = { items: [], used: 0, max: SuggestionsCore.MAX_PER_PLAYER };
     showScreen('screen-suggestions', 'forward');
     suggestionsMessage('');
+    // Titre, sous-titre et champ selon la sorte (récit ou thème).
+    document.getElementById('suggestions-title').textContent = t('suggestions.title_' + suggestionsKind);
+    document.getElementById('suggestions-subtitle').textContent = t('suggestions.subtitle_' + suggestionsKind);
     const input = document.getElementById('suggestions-input');
-    if (input) { input.value = ''; input.maxLength = SuggestionsCore.MAX_LENGTH; }
+    if (input) {
+        input.value = '';
+        input.maxLength = SuggestionsCore.MAX_LENGTH;
+        input.placeholder = t('suggestions.placeholder_' + suggestionsKind);
+        input.setAttribute('aria-label', t('suggestions.placeholder_' + suggestionsKind));
+    }
     suggestionsRender();
     suggestionsRefresh();
 }
