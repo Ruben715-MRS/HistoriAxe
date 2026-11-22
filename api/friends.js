@@ -1,3 +1,5 @@
+// (Cet endpoint porte aussi les propositions de la communauté : POST /api/friends?r=suggestions, voir api/_lib/suggestions.js.)
+//
 // Amis : un joueur avec un compte a un identifiant d'ami (généré, sans rapport avec son e-mail) ; on n'ajoute
 // quelqu'un qu'avec son identifiant exact, par une demande que l'autre accepte. Blocage possible.
 //
@@ -23,6 +25,7 @@ const { isValidDeviceId, applyPlayerLevelById } = require('./_lib/players');
 const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
 const F = require('./_lib/friends');
 const Profile = require('../js/teamProfile.js');
+const suggestions = require('./_lib/suggestions');
 
 function httpError(status, message) {
     const err = new Error(message);
@@ -190,7 +193,13 @@ async function settings(body, me) {
     return { requests: body.requests };
 }
 
+// Les propositions de la communauté (api/_lib/suggestions.js) passent ici : le dossier api/ ne peut pas compter une 13e fonction.
+function isSuggestionsRoute(req) {
+    try { return new URL(req.url || '', 'http://localhost').searchParams.get('r') === 'suggestions'; } catch (e) { return false; }
+}
+
 module.exports = async (req, res) => {
+    if (isSuggestionsRoute(req)) return suggestions(req, res);
     if (handlePreflight(req, res)) return;
     try {
         await ensureSchema();

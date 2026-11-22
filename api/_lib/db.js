@@ -354,7 +354,7 @@ async function ensureSchema() {
             create index if not exists idx_game_history_player_played
                 on game_history (player_id, played_at desc);
         `);
-        // Propositions de la communauté (voir api/suggestions.js).
+        // Propositions de la communauté (voir api/_lib/suggestions.js).
         await query(`
             create table if not exists suggestions (
                 id          bigserial primary key,
@@ -388,7 +388,7 @@ async function ensureSchema() {
                 primary key (suggestion_id, player_id)
             );
         `);
-        // Avis de parution des propositions publiées (voir api/suggestions.js).
+        // Avis de parution des propositions publiées (voir api/_lib/suggestions.js).
         await query(`alter table suggestions add column if not exists published_ref text;`);
         await query(`
             create table if not exists suggestion_notices (

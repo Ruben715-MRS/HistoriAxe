@@ -3,7 +3,7 @@
 // =========================================================================
 // Les joueurs connectés proposent le NOM d'un récit (ou, plus tard, d'un thème) qu'ils aimeraient voir paraître, et votent
 // pour ceux des autres. Ce module n'a aucune dépendance (ni DOM ni base) : il sert à la fois au navigateur
-// (js/app/suggestions.js) et au serveur (api/suggestions.js), pour que les deux appliquent exactement les mêmes règles.
+// (js/app/suggestions.js) et au serveur (api/_lib/suggestions.js), pour que les deux appliquent exactement les mêmes règles.
 // Testé dans tests/suggestions.test.js.
 
 (function (root, factory) {
@@ -12,7 +12,7 @@
 }(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    var MAX_LENGTH = 30;      // caractères d'un nom
+    var MAX_LENGTH = 35;      // caractères d'un nom
     var MIN_LENGTH = 3;
     var MAX_PER_PLAYER = 2;   // propositions ouvertes par joueur et par sorte
     var KINDS = ['recit', 'theme'];

@@ -28,7 +28,7 @@ let recitScrollTimer = null;
 const RECITS_SIZES = ['s', 'm', 'l', 'xl'];
 
 // --- Badge « Proposé par la communauté » ------------------------------------------------------------------------
-// Un récit le porte si son entrée du catalogue a `communaute: true`, ou si le serveur le déclare (api/suggestions.js, action
+// Un récit le porte si son entrée du catalogue a `communaute: true`, ou si le serveur le déclare (api/_lib/suggestions.js, action
 // community : les récits parus à partir d'une proposition, au moment où l'administrateur clique « Publier » avec leur
 // identifiant). La dernière réponse est gardée sur l'appareil : le badge reste affiché hors ligne.
 const RECITS_COMMUNITY_KEY = 'historiaxe_recits_community';

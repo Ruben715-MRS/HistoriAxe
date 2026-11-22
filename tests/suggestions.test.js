@@ -1,5 +1,5 @@
-// Les propositions de la communauté : les règles de nom (js/suggestionsCore.js), puis l'endpoint (api/suggestions.js)
-// sur un Postgres en mémoire (pg-mem) — 2 places par joueur, vote unique, doublons, suppression, signalements.
+// Les propositions de la communauté : les règles de nom (js/suggestionsCore.js), puis l'endpoint (api/_lib/suggestions.js)
+// (servi par api/friends.js, voir api/_lib/suggestions.js) sur un Postgres en mémoire (pg-mem) — 2 places par joueur, vote unique, doublons, suppression, signalements.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
@@ -8,10 +8,10 @@ const Module = require('node:module');
 
 const S = require('../js/suggestionsCore.js');
 
-test('nom : 30 caractères au plus, 3 au moins, sans lien ni gros mots', () => {
-    assert.equal(S.MAX_LENGTH, 30);
-    assert.equal(S.problem('x'.repeat(30)), null);
-    assert.equal(S.problem('x'.repeat(31)), 'too_long');
+test('nom : 35 caractères au plus, 3 au moins, sans lien ni gros mots', () => {
+    assert.equal(S.MAX_LENGTH, 35);
+    assert.equal(S.problem('x'.repeat(35)), null);
+    assert.equal(S.problem('x'.repeat(36)), 'too_long');
     assert.equal(S.problem('  ab  '), 'too_short');
     assert.equal(S.problem('   '), 'too_short');
     assert.equal(S.problem('123 456'), 'no_letters');
@@ -40,8 +40,8 @@ function loadHandlers() {
     const original = Module._load;
     Module._load = function (request, ...rest) { return request === 'pg' ? { Pool } : original.call(this, request, ...rest); };
     process.env.DATABASE_URL = 'postgres://test';
-    for (const f of ['_lib/db.js', 'suggestions.js', '_lib/players.js']) delete require.cache[require.resolve(path.join('..', 'api', f))];
-    const handler = require('../api/suggestions.js');
+    for (const f of ['_lib/db.js', '_lib/suggestions.js', 'friends.js', '_lib/players.js']) delete require.cache[require.resolve(path.join('..', 'api', f))];
+    const handler = require('../api/friends.js');   // les propositions passent par friends.js (limite de 12 fonctions)
     const dbModule = require('../api/_lib/db.js');
     Module._load = original;
     return { handler, query: dbModule.query, ensureSchema: dbModule.ensureSchema };
@@ -49,7 +49,7 @@ function loadHandlers() {
 
 async function call(handler, payload, method = 'POST') {
     const res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, status(n) { this.code = n; return this; }, json(o) { this.body = o; return this; }, end() { return this; } };
-    await handler({ method, body: payload }, res);
+    await handler({ method, body: payload, url: '/api/friends?r=suggestions' }, res);
     return res;
 }
 
@@ -71,7 +71,7 @@ maybe('proposer demande un compte, un nom valide, et occupe une des deux places'
     assert.equal((await act(ctx, dev(9), 'propose', { title: 'Les Vikings' })).code, 404, 'joueur inconnu');
     assert.equal((await act(ctx, 'x', 'propose', { title: 'Les Vikings' })).code, 400);
     assert.equal((await call(ctx.handler, { action: 'propose', deviceId: dev(2), kind: 'autre', title: 'Les Vikings' })).code, 400, 'sorte inconnue');
-    assert.equal((await act(ctx, dev(2), 'propose', { title: 'x'.repeat(31) })).code, 400, 'trop long');
+    assert.equal((await act(ctx, dev(2), 'propose', { title: 'x'.repeat(36) })).code, 400, 'trop long');
     assert.equal((await act(ctx, dev(2), 'propose', { title: 'ok' })).code, 400, 'trop court');
     assert.equal((await act(ctx, dev(2), 'propose', { title: 'Les Vikings' })).code, 200);
     assert.equal((await call(ctx.handler, { action: 'propose', deviceId: dev(2), kind: 'recit', title: 'Cléopâtre' }, 'GET')).code, 405);
@@ -285,4 +285,17 @@ maybe('parution : un avis pour chaque votant et pour l\'auteur, lu une fois puis
     } finally {
         delete process.env.SUGGESTIONS_ADMIN_KEY;
     }
+});
+
+maybe('les propositions passent par api/friends.js ; sans « r=suggestions », c\'est bien l\'endpoint des amis', async () => {
+    const ctx = loadHandlers();
+    await player(ctx, dev(1));
+    const res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, status(n) { this.code = n; return this; }, json(o) { this.body = o; return this; }, end() { return this; } };
+    await ctx.handler({ method: 'POST', body: { action: 'list', deviceId: dev(1) }, url: '/api/friends' }, res);
+    assert.match(res.body.code, /^[A-HJ-NP-Z2-9]{8}$/, 'répond comme les amis (identifiant d\'ami)');
+    const sugg = await call(ctx.handler, { action: 'list', kind: 'recit', tab: 'top' });
+    assert.deepEqual(sugg.body.items, []);
+    const pre = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, status(n) { this.code = n; return this; }, json() { return this; }, end() { return this; } };
+    await ctx.handler({ method: 'OPTIONS', url: '/api/friends?r=suggestions' }, pre);
+    assert.equal(pre.code, 204, 'préflight CORS');
 });

@@ -1,10 +1,10 @@
 // =========================================================================
 // === HISTORIAXE — PROPOSITIONS DE LA COMMUNAUTÉ (écran) ===
 // =========================================================================
-// Les joueurs connectés proposent le nom d'un récit qu'ils aimeraient voir paraître (deux au plus, 30 caractères) et votent
+// Les joueurs connectés proposent le nom d'un récit qu'ils aimeraient voir paraître (deux au plus, 35 caractères) et votent
 // pour ceux des autres. Trois onglets : les plus demandés, les plus récents, mes propositions (où l'on peut supprimer la
 // sienne pour retrouver sa place). Les règles de nom sont dans js/suggestionsCore.js (partagé avec le serveur) ; les données
-// et les règles de vote dans api/suggestions.js. Lire est ouvert à tous ; proposer, voter et signaler demandent un compte.
+// et les règles de vote dans api/_lib/suggestions.js. Lire est ouvert à tous ; proposer, voter et signaler demandent un compte.
 // Le même écran sert deux « sortes » (kind) : 'recit' (depuis la liste des récits) et 'theme' (depuis « Mes thèmes
 // personnalisés » : on propose seulement le nom d'un thème, pas son contenu).
 // Tout le texte d'une proposition passe par textContent.
@@ -234,7 +234,7 @@ function suggestionReport(item) {
 
 // --- Avis de parution -----------------------------------------------------------------------------------------
 // Pas de serveur de notifications : à l'ouverture de l'accueil (au plus toutes les 30 minutes), on demande au serveur si une
-// proposition que le joueur a faite ou soutenue vient d'être publiée (api/suggestions.js, action news). Une fenêtre l'annonce, avec
+// proposition que le joueur a faite ou soutenue vient d'être publiée (api/_lib/suggestions.js, action news). Une fenêtre l'annonce, avec
 // un lien vers le récit s'il est dans le catalogue ; la fermer acquitte les avis affichés (ils ne reviennent pas).
 const SUGGESTIONS_NEWS_EVERY_MS = 30 * 60 * 1000;
 let suggestionsNewsAt = 0;

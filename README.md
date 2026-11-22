@@ -1153,7 +1153,10 @@ Fichiers : `api/friends.js` (endpoint `POST /api/friends`, actions `list`, `requ
 défier directement, comparer les progressions.
 
 **Limite des fonctions serverless.** Avec `api/friends.js`, le dossier `api/` compte **12 fonctions** — le maximum de
-l'offre gratuite de Vercel : un nouvel endpoint demande de regrouper des routes existantes (ou de changer d'offre).
+l'offre gratuite de Vercel : un nouvel endpoint demande de regrouper des routes existantes (ou de changer d'offre). Les
+propositions de la communauté en sont l'exemple : leur code est dans `api/_lib/suggestions.js` (un sous-dossier `_lib/` ne compte
+pas) et `api/friends.js` les sert sur `POST /api/friends?r=suggestions`. Un 13e fichier dans `api/` fait échouer le déploiement
+du backend (l'app affiche alors « sans connexion ») : `tests/api-functions.test.js` y veille.
 
 ## Historique des parties (comptes)
 

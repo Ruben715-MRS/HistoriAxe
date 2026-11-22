@@ -75,7 +75,7 @@ button.primary { background: var(--blue); border-color: var(--blue); color: #fff
 
     function api(action, extra) {
         var body = Object.assign({ action: action, adminKey: adminKey }, extra || {});
-        return fetch('/api/suggestions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        return fetch('/api/friends?r=suggestions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
             .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, data: d }; }); })
             .catch(function () { return { ok: false, status: 0, data: { error: 'Réseau indisponible.' } }; });
     }

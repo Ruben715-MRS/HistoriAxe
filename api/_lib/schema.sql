@@ -275,7 +275,7 @@ create table if not exists game_history (
 create index if not exists idx_game_history_player_played
     on game_history (player_id, played_at desc);
 
--- Propositions de la communauté (voir api/suggestions.js) : noms de récits (kind = 'recit') ou de thèmes ('theme') proposés
+-- Propositions de la communauté (voir api/_lib/suggestions.js) : noms de récits (kind = 'recit') ou de thèmes ('theme') proposés
 -- par les joueurs avec un compte ; status : open | published | hidden. Un vote par joueur et par proposition.
 
 create table if not exists suggestions (
@@ -305,7 +305,7 @@ create table if not exists suggestion_reports (
 );
 
 -- Avis de parution : à la publication d'une proposition, une ligne par votant et par auteur ; lue puis effacée par l'app
--- (api/suggestions.js, actions news et ack). published_ref : identifiant du récit paru (facultatif), pour le lien « Le lire ».
+-- (api/_lib/suggestions.js, actions news et ack). published_ref : identifiant du récit paru (facultatif), pour le lien « Le lire ».
 
 alter table suggestions add column if not exists published_ref text;
 

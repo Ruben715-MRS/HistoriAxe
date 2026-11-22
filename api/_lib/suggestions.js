@@ -1,15 +1,19 @@
-// Propositions de la communauté : les joueurs avec un compte proposent le NOM d'un récit (ou d'un thème) qu'ils aimeraient
+// Propositions de la communauté. Ce fichier n'est PAS une fonction serverless (le dossier api/ est limité à 12 fonctions sur
+// l'offre gratuite de Vercel, déjà atteintes) : api/friends.js lui passe les requêtes envoyées à /api/friends?r=suggestions
+// (voir js/apiClient.js). Les adresses ci-dessous sont celles que voit l'app, sous ce préfixe.
+//
+// Les joueurs avec un compte proposent le NOM d'un récit (ou d'un thème) qu'ils aimeraient
 // voir paraître, et votent pour ceux des autres. Les règles de nom sont dans js/suggestionsCore.js (partagé avec l'app).
 //
-// POST /api/suggestions { action: 'list',   deviceId?, kind, tab }   tab ∈ top | recent | mine → { items, used, max }
-// POST /api/suggestions { action: 'propose', deviceId, kind, title } → { status: 'created' | 'voted', id }
-// POST /api/suggestions { action: 'delete',  deviceId, id }          (la sienne)                    → { ok }
-// POST /api/suggestions { action: 'vote',    deviceId, id }                                         → { ok }
-// POST /api/suggestions { action: 'unvote',  deviceId, id }                                         → { ok }
-// POST /api/suggestions { action: 'report',  deviceId, id }                                         → { ok }
-// POST /api/suggestions { action: 'news',    deviceId }                                             → { items: [{ id, kind, title, ref, mine }] }
-// POST /api/suggestions { action: 'ack',     deviceId, ids? }                                           → { ok }
-// POST /api/suggestions { action: 'community' }  (public)                                          → { refs: ['empire-inca', …] }
+// POST /api/friends?r=suggestions { action: 'list',   deviceId?, kind, tab }   tab ∈ top | recent | mine → { items, used, max }
+// POST /api/friends?r=suggestions { action: 'propose', deviceId, kind, title } → { status: 'created' | 'voted', id }
+// POST /api/friends?r=suggestions { action: 'delete',  deviceId, id }          (la sienne)                    → { ok }
+// POST /api/friends?r=suggestions { action: 'vote',    deviceId, id }                                         → { ok }
+// POST /api/friends?r=suggestions { action: 'unvote',  deviceId, id }                                         → { ok }
+// POST /api/friends?r=suggestions { action: 'report',  deviceId, id }                                         → { ok }
+// POST /api/friends?r=suggestions { action: 'news',    deviceId }                                             → { items: [{ id, kind, title, ref, mine }] }
+// POST /api/friends?r=suggestions { action: 'ack',     deviceId, ids? }                                           → { ok }
+// POST /api/friends?r=suggestions { action: 'community' }  (public)                                          → { refs: ['empire-inca', …] }
 // community : les identifiants des récits parus qui viennent d'une proposition (donnés à « Publier ») : l'app y accroche le badge
 // « Proposé par la communauté », sans que le catalogue ait à être modifié.
 // news : les propositions publiées depuis la dernière fois, que ce joueur a soutenues (voté) ou faites (mine) ; ack les
@@ -18,11 +22,11 @@
 //
 // Administration (page admin-propositions.html) : réservée à qui détient la clé SUGGESTIONS_ADMIN_KEY (variable Vercel,
 // secrète ; sans elle, l'outil est désactivé : 503). La clé voyage dans le corps de la requête, jamais dans l'adresse.
-// POST /api/suggestions { action: 'admin_list',   adminKey, kind?, status? }  → { items: [{ id, kind, title, status, votes, reports, createdAt }] }
-// POST /api/suggestions { action: 'admin_status', adminKey, id, status, ref? } status ∈ open | published | hidden → { ok, notified }
+// POST /api/friends?r=suggestions { action: 'admin_list',   adminKey, kind?, status? }  → { items: [{ id, kind, title, status, votes, reports, createdAt }] }
+// POST /api/friends?r=suggestions { action: 'admin_status', adminKey, id, status, ref? } status ∈ open | published | hidden → { ok, notified }
 // (ref : identifiant du récit paru, lettres minuscules, chiffres et tirets, avec status = published)
-// POST /api/suggestions { action: 'admin_delete', adminKey, id }                                              → { ok }
-// POST /api/suggestions { action: 'admin_merge',  adminKey, id, into }   (deux quasi-doublons de même sorte)  → { ok, moved }
+// POST /api/friends?r=suggestions { action: 'admin_delete', adminKey, id }                                              → { ok }
+// POST /api/friends?r=suggestions { action: 'admin_merge',  adminKey, id, into }   (deux quasi-doublons de même sorte)  → { ok, moved }
 // Fusionner : les voix de la proposition `id` (et celle de son auteur, qui la voulait) passent à `into` sans doublon ni voix de
 // l'auteur de `into` pour lui-même, puis `id` est supprimée (la place de son auteur est libérée).
 // Publier (published) crée un avis de parution pour chaque votant et pour l'auteur, libère la place de l'auteur et sort la proposition des listes publiques ; masquer (hidden) la retire
@@ -37,10 +41,10 @@
 // On ne vote pas pour sa propre proposition. Un auteur n'est jamais exposé : les propositions n'ont pas de nom d'auteur.
 
 const crypto = require('crypto');
-const { ensureSchema, query } = require('./_lib/db');
-const { isValidDeviceId } = require('./_lib/players');
-const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
-const S = require('../js/suggestionsCore.js');
+const { ensureSchema, query } = require('./db');
+const { isValidDeviceId } = require('./players');
+const { handlePreflight, readJsonBody, sendError } = require('./http');
+const S = require('../../js/suggestionsCore.js');
 
 const LIST_LIMIT = 50;
 const ADMIN_LIMIT = 200;
