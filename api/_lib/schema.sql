@@ -66,7 +66,7 @@ create table if not exists geo_daily_scores (
 create index if not exists idx_geo_daily_scores_leaderboard
     on geo_daily_scores (challenge_date, score desc, correct desc);
 
--- Défi hebdomadaire mixte, 15 questions d'histoire et 15 de géographie (voir api/weeklyScores.js, kind « mix », et
+-- Défi hebdomadaire mixte, 15 questions d'histoire et 15 de géographie (voir api/_lib/scoresWeekly.js, kind « mix », et
 -- api/_lib/geoDaily.js) : un score déclaré par joueur, semaine ISO et langue (la partie histoire dépend de la langue).
 create table if not exists weekly_mix_scores (
     id             bigserial primary key,
@@ -83,7 +83,7 @@ create table if not exists weekly_mix_scores (
 create index if not exists idx_weekly_mix_scores_leaderboard
     on weekly_mix_scores (challenge_week, lang, score desc, correct desc);
 
--- Défi hebdomadaire (voir api/weeklyScores.js, api/weeklyLeaderboard.js) :
+-- Défi hebdomadaire (voir api/_lib/scoresWeekly.js, api/_lib/leaderboardWeekly.js) :
 -- même structure que daily_scores ci-dessus, une ligne par joueur/semaine
 -- ISO/langue — nommée "weekly_challenge_scores" (et non "weekly_scores")
 -- pour ne pas se confondre avec weekly_xp (ligue hebdomadaire par XP

@@ -109,22 +109,22 @@ var HistoriAxeAPI = (function () {
         // ligue hebdomadaire par XP cumulé, une feature distincte.
         submitWeeklyChallengeScore: function (payload) {
             // payload : { deviceId, pseudo, lang, isoWeek, rounds }
-            return request('POST', '/api/weeklyScores', payload);
+            return request('POST', '/api/scores?period=weekly', payload);
         },
         getWeeklyChallengeLeaderboard: function (opts) {
             opts = opts || {};
-            return request('GET', '/api/weeklyLeaderboard' + qs({
-                scope: 'weekly', lang: opts.lang, isoWeek: opts.isoWeek, deviceId: opts.deviceId, limit: opts.limit
+            return request('GET', '/api/leaderboard' + qs({
+                period: 'weekly', scope: 'weekly', lang: opts.lang, isoWeek: opts.isoWeek, deviceId: opts.deviceId, limit: opts.limit
             }));
         },
         // Défi hebdomadaire mixte (15 questions d'histoire, 15 de géographie) : score déclaré, borné par le serveur (api/_lib/geoDaily.js).
         submitWeeklyMixScore: function (payload) {
             // payload : { deviceId, pseudo, lang, isoWeek, score, correct, total }
-            return request('POST', '/api/weeklyScores', Object.assign({ kind: 'mix' }, payload));
+            return request('POST', '/api/scores?period=weekly', Object.assign({ kind: 'mix' }, payload));
         },
         getWeeklyMixLeaderboard: function (opts) {
             opts = opts || {};
-            return request('GET', '/api/weeklyLeaderboard' + qs({ kind: 'mix', lang: opts.lang, isoWeek: opts.isoWeek, deviceId: opts.deviceId, limit: opts.limit }));
+            return request('GET', '/api/leaderboard' + qs({ period: 'weekly', kind: 'mix', lang: opts.lang, isoWeek: opts.isoWeek, deviceId: opts.deviceId, limit: opts.limit }));
         },
         // Records d'un joueur (fiche publique) : `pid` vient d'une ligne de classement.
         getPlayerRecords: function (opts) {

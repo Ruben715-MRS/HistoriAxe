@@ -110,7 +110,7 @@ Le score n'est **jamais** envoyé par le client. Pendant la partie, chaque
 placement de carte ({ intervalle choisi, temps de réponse }) est journalisé
 (`js/app.js: dailyRoundLog`/`weeklyChallengeRoundLog`, rempli dans
 `checkPlacement`). À l'envoi, seul ce journal brut est transmis à
-`POST /api/scores` (Quiz historique du jour) ou `POST /api/weeklyScores` (Défi
+`POST /api/scores` (Quiz historique du jour) ou `POST /api/scores?period=weekly` (Défi
 hebdomadaire), qui :
 
 1. retrouve les 10 (ou 30, pour l'hebdomadaire) événements du tirage pour la
@@ -133,7 +133,7 @@ Modifier le score en local (DevTools, JS altéré...) n'a donc aucun effet :
 le serveur ne fait jamais confiance à un score, seulement aux actions.
 
 Le Défi hebdomadaire (`js/weekly.js`, `api/_lib/weeklyChallenge.js`,
-`api/weeklyScores.js`, `api/weeklyLeaderboard.js`) est un miroir volontaire
+`api/_lib/scoresWeekly.js`, `api/_lib/leaderboardWeekly.js`) est un miroir volontaire
 du Quiz historique du jour plutôt qu'une généralisation des mêmes fichiers : plus
 difficile (30 événements au lieu de 10), tiré une fois par semaine ISO
 (`DailyEngine.getWeeklySeedString`, frontière UTC identique à
@@ -1158,6 +1158,13 @@ propositions de la communauté en sont l'exemple : leur code est dans `api/_lib/
 pas) et `api/friends.js` les sert sur `POST /api/friends?r=suggestions`. Un 13e fichier dans `api/` fait échouer le déploiement
 du backend (l'app affiche alors « sans connexion ») : `tests/api-functions.test.js` y veille.
 
+**Regroupement des scores et des classements.** `api/scores.js` et `api/leaderboard.js` sont de minces aiguillages (voir
+`api/_lib/period.js`) : sans paramètre, la période du jour (`api/_lib/scoresDaily.js`, `api/_lib/leaderboardDaily.js`) ; avec
+`?period=weekly`, le Défi hebdomadaire (`api/_lib/scoresWeekly.js`, `api/_lib/leaderboardWeekly.js`). Les anciennes adresses
+`/api/weeklyScores` et `/api/weeklyLeaderboard` sont **gardées** par des redirections dans `vercel.json` : les apps déjà installées
+sur les téléphones les appellent encore. Ne pas les retirer tant que d'anciennes versions de l'app circulent. Le dossier `api/` est
+ainsi passé de 12 à 10 fonctions.
+
 ## Historique des parties (comptes)
 
 Pour un joueur connecté (e-mail, Google), chaque partie terminée est enregistrée
@@ -2152,8 +2159,8 @@ une même langue), jouée dans l'écran du Quiz des pays (`js/modes/geoquiz.js`,
 
 Le tirage (`js/geoWeeklyMixCore.js`, testé dans `tests/geoWeeklyMixCore.test.js`) a pour graine la semaine ISO. Le score est
 **déclaré** et borné par le serveur (`api/_lib/geoDaily.js`), comme celui du Quiz géographique du jour : un seul score par
-joueur, par semaine et par langue (table `weekly_mix_scores`, `kind: 'mix'` sur `/api/weeklyScores` et
-`/api/weeklyLeaderboard`). Classement dans l'onglet « Défi hebdo » de la ligue. Le jeu de la frise (`js/weekly.js`,
+joueur, par semaine et par langue (table `weekly_mix_scores`, `kind: 'mix'` sur `/api/scores?period=weekly` et
+`/api/leaderboard?period=weekly`). Classement dans l'onglet « Défi hebdo » de la ligue. Le jeu de la frise (`js/weekly.js`,
 `api/_lib/weeklyChallenge.js`) n'est plus proposé ; son code et ses tables restent. La ligue (XP vérifié) ne compte plus le
 Défi hebdomadaire.
 

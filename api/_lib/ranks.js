@@ -149,7 +149,7 @@ async function bestRecords(playerId) {
 }
 
 // --- Records des défis : meilleure place, meilleur score et présences dans le top, par type de défi ----------------
-// Le rang de chaque partie se calcule comme dans les classements (api/leaderboard.js, api/weeklyLeaderboard.js) :
+// Le rang de chaque partie se calcule comme dans les classements (api/leaderboard.js, api/_lib/leaderboardWeekly.js) :
 // même période et même langue (sauf le quiz géographique, sans langue), score décroissant puis temps (ou bonnes
 // réponses) croissant. Pas de table de cache : seules les parties du joueur sont classées, une par une.
 // Le quiz géographique est un score déclaré (api/scores.js) : il est compté, mais la fiche le signale.

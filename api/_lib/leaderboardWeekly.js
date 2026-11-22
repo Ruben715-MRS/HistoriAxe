@@ -1,3 +1,6 @@
+// Cette route n'est PAS une fonction serverless : api/leaderboard.js la sert (voir api/_lib/period.js ; le dossier api/ est limité à 12 fonctions).
+// Elle répond à /api/leaderboard?period=weekly ; l'ancienne adresse /api/weeklyLeaderboard reste valable (redirection dans vercel.json) pour les apps déjà installées.
+//
 // GET /api/weeklyLeaderboard?scope=weekly|allTime&lang=fr&isoWeek=YYYY-Www&deviceId=&limit=10
 // GET /api/weeklyLeaderboard?kind=mix&lang=fr&isoWeek=YYYY-Www&deviceId=&limit=10 : classement du Défi hebdomadaire mixte (score déclaré).
 //
@@ -11,11 +14,11 @@
 // Si `deviceId` est fourni, la réponse inclut aussi `me` (le rang du joueur,
 // même s'il est hors du top affiché).
 
-const { ensureSchema, query } = require('./_lib/db');
-const { SUPPORTED_LANGS } = require('./_lib/dataset');
-const DailyEngine = require('../js/dailyEngine.js');
-const { handlePreflight, sendError } = require('./_lib/http');
-const { profileSelect, profileOf } = require('./_lib/publicProfile');
+const { ensureSchema, query } = require('./db');
+const { SUPPORTED_LANGS } = require('./dataset');
+const DailyEngine = require('../../js/dailyEngine.js');
+const { handlePreflight, sendError } = require('./http');
+const { profileSelect, profileOf } = require('./publicProfile');
 
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;

@@ -14,7 +14,7 @@
 // L'XP de la ligue n'est PAS déclaré par l'appareil : il est CALCULÉ ICI, à
 // partir des seules parties que le serveur a rejouées lui-même — le Défi du
 // jour et le Défi hebdomadaire de la semaine (voir api/scores.js,
-// api/weeklyScores.js). L'XP local (tous modes confondus) n'est pas
+// api/_lib/scoresWeekly.js). L'XP local (tous modes confondus) n'est pas
 // vérifiable : le laisser compter revenait à classer qui envoyait le plus
 // grand nombre, plafonné à un million. Le principe affiché pour les défis —
 // « le serveur ne fait jamais confiance à un score, seulement aux actions » —

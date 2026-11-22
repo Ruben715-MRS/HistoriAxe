@@ -4,7 +4,7 @@
 // Miroir de js/daily.js, en plus difficile : 30 événements (au lieu de 10)
 // tirés une fois par semaine ISO (au lieu d'une fois par jour). Le tirage et
 // le calcul du score font appel à js/dailyEngine.js (partagé avec le
-// backend, voir api/_lib/weeklyChallenge.js et api/weeklyScores.js) : ce
+// backend, voir api/_lib/weeklyChallenge.js et api/_lib/scoresWeekly.js) : ce
 // fichier ne fait que piloter l'UI et parler au backend via js/apiClient.js.
 // Le score envoyé au classement mondial n'est JAMAIS la variable locale
 // `score` : c'est le serveur qui le recalcule à partir du journal

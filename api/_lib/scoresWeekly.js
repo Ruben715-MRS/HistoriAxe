@@ -1,3 +1,6 @@
+// Cette route n'est PAS une fonction serverless : api/scores.js la sert (voir api/_lib/period.js ; le dossier api/ est limité à 12 fonctions).
+// Elle répond à /api/scores?period=weekly ; l'ancienne adresse /api/weeklyScores reste valable (redirection dans vercel.json) pour les apps déjà installées.
+//
 // POST /api/weeklyScores — soumission du score du Défi hebdomadaire.
 // Défi hebdomadaire actuel (`kind: 'mix'`) : 15 questions d'histoire et 15 de géographie, score DÉCLARÉ et borné (voir api/_lib/geoDaily.js).
 // Le reste de ce fichier (rejeu serveur de la frise de 30 événements) sert l'ancien défi, qui n'est plus proposé.
@@ -12,14 +15,14 @@
 // Réponse : { score, timeSeconds, won, roundsPlayed, roundsTotal, rank,
 //             totalPlayers, isNewBest, suspicious }
 
-const { ensureSchema, query } = require('./_lib/db');
-const { upsertPlayer, isValidDeviceId } = require('./_lib/players');
-const { SUPPORTED_LANGS } = require('./_lib/dataset');
-const { drawMatches, STALE_DRAW_MESSAGE } = require('./_lib/drawCheck');
-const { getWeeklyChallengeOrderedItems, resolveChallengeWeek, WEEKLY_CHALLENGE_EVENT_COUNT } = require('./_lib/weeklyChallenge');
-const DailyEngine = require('../js/dailyEngine.js');
-const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
-const { sanitizeGeoDaily, MAX_WEEKLY_QUESTIONS } = require('./_lib/geoDaily');
+const { ensureSchema, query } = require('./db');
+const { upsertPlayer, isValidDeviceId } = require('./players');
+const { SUPPORTED_LANGS } = require('./dataset');
+const { drawMatches, STALE_DRAW_MESSAGE } = require('./drawCheck');
+const { getWeeklyChallengeOrderedItems, resolveChallengeWeek, WEEKLY_CHALLENGE_EVENT_COUNT } = require('./weeklyChallenge');
+const DailyEngine = require('../../js/dailyEngine.js');
+const { handlePreflight, readJsonBody, sendError } = require('./http');
+const { sanitizeGeoDaily, MAX_WEEKLY_QUESTIONS } = require('./geoDaily');
 
 const MAX_ROUNDS = WEEKLY_CHALLENGE_EVENT_COUNT - 1; // 30 événements tirés = 1 ancre gratuite + 29 manches
 
