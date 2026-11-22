@@ -7,7 +7,7 @@
 // sont par nature cross-origin. L'API ne repose sur aucun cookie de session
 // (identité = device_id applicatif dans le corps de la requête), autoriser
 // toute origine n'expose donc pas plus que l'API elle-même. Les comptes
-// (api/account.js) passent leur jeton dans l'en-tête Authorization, jamais
+// (api/_lib/account.js) passent leur jeton dans l'en-tête Authorization, jamais
 // dans un cookie : même raisonnement.
 function setCors(res) {
     res.setHeader('Access-Control-Allow-Origin', '*');

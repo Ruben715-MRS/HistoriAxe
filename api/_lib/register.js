@@ -1,10 +1,13 @@
+// Cette route n'est PAS une fonction serverless : api/account.js la sert (voir api/_lib/route.js ; le dossier api/ est limité à 12 fonctions).
+// Elle répond à /api/account?r=register ; l'ancienne adresse /api/register reste valable (redirection dans vercel.json) pour les apps déjà installées.
+//
 // POST /api/register — { deviceId, pseudo? } → { playerId, pseudo }
 // Crée (ou retrouve) le joueur associé à cet appareil. Appelé au premier
 // lancement de l'app et à chaque changement de pseudo.
 
-const { ensureSchema } = require('./_lib/db');
-const { upsertPlayer, isValidDeviceId } = require('./_lib/players');
-const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
+const { ensureSchema } = require('./db');
+const { upsertPlayer, isValidDeviceId } = require('./players');
+const { handlePreflight, readJsonBody, sendError } = require('./http');
 
 module.exports = async (req, res) => {
     if (handlePreflight(req, res)) return;

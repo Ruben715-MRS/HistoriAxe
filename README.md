@@ -1165,6 +1165,12 @@ du backend (l'app affiche alors « sans connexion ») : `tests/api-functions.tes
 sur les téléphones les appellent encore. Ne pas les retirer tant que d'anciennes versions de l'app circulent. Le dossier `api/` est
 ainsi passé de 12 à 10 fonctions.
 
+**Regroupement du joueur.** `api/account.js` est aussi un aiguillage (voir `api/_lib/route.js`) : `/api/account` (le compte,
+`api/_lib/account.js`), `/api/account?r=register` (`api/_lib/register.js`) et `/api/account?r=sync` (`api/_lib/sync.js`). Le compte
+garde son adresse, car il reçoit des `DELETE` et des `PUT` avec jeton, qu'on ne redirige pas ; `/api/register` et `/api/sync`, encore
+appelées par les apps déjà installées, sont redirigées par `vercel.json` (à ne pas retirer tant que d'anciennes versions circulent).
+Le dossier `api/` compte désormais **8 fonctions** : `account`, `classroom`, `duels`, `friends`, `leaderboard`, `league`, `scores`, `team`.
+
 ## Historique des parties (comptes)
 
 Pour un joueur connecté (e-mail, Google), chaque partie terminée est enregistrée

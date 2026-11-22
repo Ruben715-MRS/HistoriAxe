@@ -3,7 +3,7 @@
 // =========================================================================
 // Listes fermées, comme les pays du profil d'équipe : le joueur ou le chef d'équipe ne choisit que parmi
 // ces identifiants (les libellés sont dans ui/<lang>.json, clés tags.team.<id> et tags.personal.<id>).
-// Pur : ni DOM ni base. Utilisé par api/team.js, api/account.js et le client.
+// Pur : ni DOM ni base. Utilisé par api/team.js, api/_lib/account.js et le client.
 
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();

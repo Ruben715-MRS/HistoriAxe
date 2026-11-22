@@ -5,7 +5,7 @@
 // Google (Apple viendra avec l'app iPhone). Appels directs à l'API REST de
 // Supabase Auth, sans bibliothèque : l'app reste légère et hors ligne.
 //
-// Une fois connecté, le serveur (api/account.js) renvoie le device_id du
+// Une fois connecté, le serveur (api/_lib/account.js) renvoie le device_id du
 // compte : il remplace celui de l'appareil, et tout le reste de l'app
 // (scores, classements, duels, sauvegarde) suit sans autre changement.
 // L'URL et la clé « publishable » ci-dessous sont publiques par nature.

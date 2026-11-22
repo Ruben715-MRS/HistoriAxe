@@ -9,7 +9,7 @@
 // L'URL et la clé « publishable » sont publiques par nature (elles figurent
 // aussi dans js/auth.js) ; les variables d'environnement permettent d'en
 // changer sans toucher au code. SUPABASE_SECRET_KEY, elle, est secrète et
-// ne sert qu'à supprimer un compte (api/account.js, DELETE).
+// ne sert qu'à supprimer un compte (api/_lib/account.js, DELETE).
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://mcdzwbrncawqsznhrcta.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_uTIev5ZkPi3GIM02Z-GURw_o4dpZvs_';

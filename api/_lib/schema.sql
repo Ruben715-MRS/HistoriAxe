@@ -17,7 +17,7 @@ create table if not exists players (
     last_seen_at  timestamptz not null default now()
 );
 
--- Comptes (voir api/account.js) : identifiant Supabase Auth du joueur connecté.
+-- Comptes (voir api/_lib/account.js) : identifiant Supabase Auth du joueur connecté.
 alter table players add column if not exists auth_user_id uuid unique;
 
 -- Pays déclaré par le joueur (classement national, voir api/league.js) : code ISO, '' si non renseigné.
@@ -252,7 +252,7 @@ alter table class_players add column if not exists credited smallint not null de
 alter table class_sessions add column if not exists locked boolean not null default false;
 alter table class_players add column if not exists logs jsonb not null default '{}'::jsonb;
 
--- Historique des parties d'un compte (voir api/account.js, api/_lib/history.js). Une ligne par partie ;
+-- Historique des parties d'un compte (voir api/_lib/account.js, api/_lib/history.js). Une ligne par partie ;
 -- client_id (fourni par l'appareil) rend l'envoi idempotent.
 create table if not exists game_history (
     id               bigserial primary key,

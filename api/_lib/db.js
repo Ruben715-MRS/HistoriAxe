@@ -58,7 +58,7 @@ async function ensureSchema() {
                 last_seen_at  timestamptz not null default now()
             );
         `);
-        // Comptes (voir api/account.js) : identifiant Supabase Auth du joueur connecté. Nul pour
+        // Comptes (voir api/_lib/account.js) : identifiant Supabase Auth du joueur connecté. Nul pour
         // un joueur sans compte ; un même compte partage un seul joueur sur tous ses appareils.
         await query(`alter table players add column if not exists auth_user_id uuid unique;`);
         await query(`
@@ -329,7 +329,7 @@ async function ensureSchema() {
         // L'enseignant peut fermer les arrivées en cours de séance : les inscrits reviennent, personne de nouveau n'entre.
         await query(`alter table class_sessions add column if not exists locked boolean not null default false;`);
         await query(`alter table class_players add column if not exists logs jsonb not null default '{}'::jsonb;`);
-        // Historique des parties d'un compte (voir api/account.js, api/_lib/history.js). Une ligne par partie ;
+        // Historique des parties d'un compte (voir api/_lib/account.js, api/_lib/history.js). Une ligne par partie ;
         // client_id (fourni par l'appareil) rend l'envoi idempotent : renvoyer un lot ne crée pas de doublon.
         await query(`
             create table if not exists game_history (

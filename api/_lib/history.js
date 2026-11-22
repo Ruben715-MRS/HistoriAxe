@@ -1,7 +1,7 @@
 // =========================================================================
 // === HISTORIAXE API — HISTORIQUE DES PARTIES (comptes uniquement) ===
 // =========================================================================
-// Normalisation des parties envoyées par le client (api/account.js). Les
+// Normalisation des parties envoyées par le client (api/_lib/account.js). Les
 // valeurs viennent de l'appareil : elles ne sont PAS rejouées par le serveur
 // (contrairement au Défi du jour, api/scores.js). Ce journal sert à relire
 // son propre historique ; il ne nourrit aucun classement.

@@ -9,6 +9,14 @@
     {
       "source": "/api/weeklyLeaderboard",
       "destination": "/api/leaderboard?period=weekly"
+    },
+    {
+      "source": "/api/register",
+      "destination": "/api/account?r=register"
+    },
+    {
+      "source": "/api/sync",
+      "destination": "/api/account?r=sync"
     }
   ]
 }

@@ -2,7 +2,7 @@
 // === FICHE DU JOUEUR CONNECTÉ (bouton « Connexion » de l'accueil une fois connecté) ===
 // =========================================================================
 // Présentation du joueur : pseudo, niveau et grade, progression d'XP, et ses qualificatifs personnels
-// (liste fermée, au plus 5 — voir js/playerTags.js et api/account.js).
+// (liste fermée, au plus 5 — voir js/playerTags.js et api/_lib/account.js).
 
 let playerProfilePicker = null;
 

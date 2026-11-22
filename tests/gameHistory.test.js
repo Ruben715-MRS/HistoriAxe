@@ -101,7 +101,7 @@ function loadAccount() {
     const original = Module._load;
     Module._load = function (request, ...rest) { return request === 'pg' ? { Pool } : original.call(this, request, ...rest); };
     process.env.DATABASE_URL = 'postgres://test';
-    for (const f of ['_lib/db.js', 'account.js', '_lib/players.js', '_lib/auth.js']) delete require.cache[require.resolve(path.join('..', 'api', f))];
+    for (const f of ['_lib/db.js', 'account.js', '_lib/account.js', '_lib/players.js', '_lib/auth.js']) delete require.cache[require.resolve(path.join('..', 'api', f))];
     const account = require('../api/account.js');
     const dbModule = require('../api/_lib/db.js');
     Module._load = original;

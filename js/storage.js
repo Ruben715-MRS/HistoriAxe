@@ -92,7 +92,7 @@ const GEOQUIZ_HISTORY_MAX = 50;
 const CLIO_KEY = 'historiaxe_clio_v1';
 
 // Clés dont le contenu est envoyé/reçu par la synchronisation cloud
-// (api/sync.js) — progression de jeu uniquement, jamais les préférences
+// (api/_lib/sync.js) — progression de jeu uniquement, jamais les préférences
 // d'affichage (SETTINGS_KEY), qui restent propres à chaque appareil.
 const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, STREAK_REST_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, PHYSICAL_KEY, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY, RECITS_KEY, DAILY_FIRST_ATTEMPT_KEY];
 
@@ -882,7 +882,7 @@ function pseudoSave(pseudo) {
 
 // --- SYNCHRONISATION CLOUD DE LA PROGRESSION ---
 // Sérialise/restaure le sous-ensemble "progression de jeu" du localStorage
-// (voir SYNC_KEYS) pour l'envoyer à / recevoir de api/sync.js. Best-effort :
+// (voir SYNC_KEYS) pour l'envoyer à / recevoir de api/_lib/sync.js. Best-effort :
 // la progression locale reste toujours la source de vérité immédiate, le
 // cloud n'est qu'une sauvegarde de secours (changement d'appareil,
 // réinstallation, ou appareils d'un même compte) — voir syncProgress dans js/app.js.
@@ -906,7 +906,7 @@ function importSyncableState(data) {
     });
 }
 
-// Date (updatedAt renvoyé par api/sync.js) de la dernière sauvegarde cloud que
+// Date (updatedAt renvoyé par api/_lib/sync.js) de la dernière sauvegarde cloud que
 // cet appareil a lue ou écrite. Si le cloud porte encore cette date, personne
 // d'autre ne l'a modifiée depuis : la progression locale peut l'écraser sans
 // fusion. Propre à l'appareil, hors de SYNC_KEYS.

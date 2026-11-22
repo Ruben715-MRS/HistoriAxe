@@ -77,7 +77,7 @@ var HistoriAxeAPI = (function () {
 
     return {
         register: function (deviceId, pseudo) {
-            return request('POST', '/api/register', { deviceId: deviceId, pseudo: pseudo });
+            return request('POST', '/api/account?r=register', { deviceId: deviceId, pseudo: pseudo });
         },
         submitDailyScore: function (payload) {
             // payload : { deviceId, pseudo, lang, date, rounds }
@@ -161,10 +161,10 @@ var HistoriAxeAPI = (function () {
         // d'origine https utilisable pour un lien, voir NATIVE_APP_API_BASE_URL).
         getApiBase: function () { return API_BASE; },
         pullProgress: function (deviceId) {
-            return request('GET', '/api/sync' + qs({ deviceId: deviceId }));
+            return request('GET', '/api/account' + qs({ r: 'sync', deviceId: deviceId }));
         },
         pushProgress: function (deviceId, pseudo, data) {
-            return request('POST', '/api/sync', { deviceId: deviceId, pseudo: pseudo, data: data });
+            return request('POST', '/api/account?r=sync', { deviceId: deviceId, pseudo: pseudo, data: data });
         },
         // Mode Classe (api/classroom.js) : action ∈ create | join | start | end | submit.
         classroom: function (action, payload) {

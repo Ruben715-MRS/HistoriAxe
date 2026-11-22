@@ -1,3 +1,6 @@
+// Cette route n'est PAS une fonction serverless : api/account.js la sert (voir api/_lib/route.js ; le dossier api/ est limité à 12 fonctions).
+// Elle répond à /api/account?r=sync ; l'ancienne adresse /api/sync reste valable (redirection dans vercel.json) pour les apps déjà installées.
+//
 // GET  /api/sync?deviceId=          → { data, updatedAt, pseudo }
 // POST /api/sync { deviceId, pseudo?, data } → { updatedAt }
 //
@@ -8,9 +11,9 @@
 // synchronisé écrase la sauvegarde précédente). Une vraie fusion multi-
 // appareils (comme les ligues évoquées à terme) est un chantier ultérieur.
 
-const { ensureSchema, query } = require('./_lib/db');
-const { upsertPlayer, isValidDeviceId, setPlayerStreakById } = require('./_lib/players');
-const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
+const { ensureSchema, query } = require('./db');
+const { upsertPlayer, isValidDeviceId, setPlayerStreakById } = require('./players');
+const { handlePreflight, readJsonBody, sendError } = require('./http');
 
 const MAX_PAYLOAD_BYTES = 512 * 1024; // 512 Ko : largement suffisant pour SRS/badges/favoris/contenu perso
 

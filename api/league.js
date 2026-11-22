@@ -172,7 +172,7 @@ module.exports = async (req, res) => {
 
         if (req.method === 'GET') {
             const q = req.query || {};
-            // Fiche publique : les records du joueur `profile` (les mêmes que sa fiche personnelle, voir api/account.js).
+            // Fiche publique : les records du joueur `profile` (les mêmes que sa fiche personnelle, voir api/_lib/account.js).
             if (q.profile !== undefined) {
                 if (typeof q.profile !== 'string' || !UUID_RE.test(q.profile)) return sendError(res, 400, 'Joueur invalide.');
                 if (!isValidDeviceId(typeof q.deviceId === 'string' ? q.deviceId : '')) return sendError(res, 400, 'deviceId invalide.');

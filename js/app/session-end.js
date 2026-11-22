@@ -373,7 +373,7 @@ function endGame(isWin) {
 
 // --- HISTORIQUE DES PARTIES (comptes uniquement) ---
 // Chaque partie terminée est rangée dans la file d'attente locale (storage.js), puis envoyée à
-// api/account.js. Sans compte, rien n'est gardé : l'historique est une fonctionnalité de compte.
+// api/_lib/account.js. Sans compte, rien n'est gardé : l'historique est une fonctionnalité de compte.
 // La Découverte n'a pas de score : elle n'entre pas dans l'historique.
 // Les épreuves d'Expédition et les manches de Mode Classe ont leur propre fin (voir endGame) : elles
 // ne sont pas encore historisées.

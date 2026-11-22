@@ -5,7 +5,7 @@
 // === SYNCHRONISATION CLOUD DE LA PROGRESSION (best-effort) ===
 // =========================================================================
 // La progression locale reste la source de vérité immédiate ; le cloud
-// (api/sync.js) sert de sauvegarde et de lien entre les appareils d'un même
+// (api/_lib/sync.js) sert de sauvegarde et de lien entre les appareils d'un même
 // compte (voir js/auth.js). À chaque synchronisation : on lit le cloud ; si
 // un autre appareil l'a modifié depuis notre dernier passage, on fusionne
 // (storage.js: mergeSyncableStates — rien ne se perd, la série la plus
