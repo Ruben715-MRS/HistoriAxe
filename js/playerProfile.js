@@ -315,8 +315,18 @@ function friendsHubRow(p, buttons) {
     li.className = 'friends-person';
     const name = document.createElement('b');
     name.className = 'friends-person-name';
-    name.textContent = p.name;
-    li.appendChild(name);
+    // Un ami : son nom ouvre sa fiche de profil (les demandes n'ont pas de fiche).
+    if (p.profile) {
+        const link = document.createElement('button');
+        link.type = 'button';
+        link.className = 'friends-person-name friends-person-link';
+        link.textContent = p.name;
+        link.onclick = function () { openPublicProfile(Object.assign({}, p.profile, { isFriend: true })); };
+        li.appendChild(link);
+    } else {
+        name.textContent = p.name;
+        li.appendChild(name);
+    }
     if (p.level) {
         const level = document.createElement('span');
         level.className = 'team-member-level';

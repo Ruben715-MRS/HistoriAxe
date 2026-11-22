@@ -25,6 +25,7 @@ const { isValidDeviceId, applyPlayerLevelById } = require('./_lib/players');
 const { handlePreflight, readJsonBody, sendError } = require('./_lib/http');
 const F = require('./_lib/friends');
 const Profile = require('../js/teamProfile.js');
+const { profileSelect, profileOf } = require('./_lib/publicProfile');
 const suggestions = require('./_lib/suggestions');
 
 function httpError(status, message) {
@@ -39,7 +40,7 @@ const NOT_FOUND = 'Aucun joueur avec cet identifiant.';
 async function accountPlayer(deviceId) {
     if (!isValidDeviceId(deviceId)) throw httpError(400, 'deviceId invalide.');
     const { rows } = await query(
-        'select id, pseudo, friend_code, friend_requests, auth_user_id is not null as account from players where device_id = $1', [deviceId]
+        'select id, device_id, pseudo, friend_code, friend_requests, auth_user_id is not null as account from players where device_id = $1', [deviceId]
     );
     const me = rows[0];
     if (!me) throw httpError(404, 'Joueur inconnu.');
@@ -76,17 +77,18 @@ async function overview(me, body) {
     if (level) await applyPlayerLevelById(me.id, level);
     const code = await ensureFriendCode(me);
     const rows = (await query(
-        `select f.id, f.requester_id, f.addressee_id, f.status, p.pseudo, p.level
+        `select f.id, f.requester_id, f.addressee_id, f.status, p.pseudo, ${profileSelect('p', '$2')}
            from friendships f
            join players p on p.id = case when f.requester_id = $1 then f.addressee_id else f.requester_id end
           where f.requester_id = $1 or f.addressee_id = $1
-          order by p.level desc, p.pseudo asc`, [me.id]
+          order by p.level desc, p.pseudo asc`, [me.id, me.device_id]
     )).rows;
     const out = { code, requests: me.friend_requests, friends: [], incoming: [], outgoing: [], blocked: [] };
     for (const r of rows) {
         const mine = r.requester_id === me.id;
         const row = { id: Number(r.id), name: r.pseudo, level: r.level };
-        if (r.status === 'accepted') out.friends.push(row);
+        // Un ami : de quoi ouvrir sa fiche (mêmes champs que les classements) sans nouvel appel.
+        if (r.status === 'accepted') out.friends.push(Object.assign(row, { profile: Object.assign(profileOf(r), { pseudo: r.pseudo }) }));
         else if (r.status === 'pending') (mine ? out.outgoing : out.incoming).push(row);
         else if (r.status === 'blocked' && mine) out.blocked.push({ id: row.id, name: row.name }); // un blocage n'est visible que de celui qui bloque
     }

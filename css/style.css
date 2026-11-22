@@ -5860,8 +5860,8 @@ textarea.form-input {
     color: #fff;
 }
 
-/* Le choix du profil d'accueil : quatre cases en rectangle, un profil par coin (haut gauche, haut droit, bas gauche,
-   bas droit). Même habillage que .segmented : la case active est en bleu. */
+/* Le choix du profil d'accueil (et des périmètres de la ligue) : quatre cases en rectangle. Même habillage que .segmented :
+   la case active est en bleu. */
 .profile-choices {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -5878,6 +5878,16 @@ textarea.form-input {
     color: var(--ink-soft);
     cursor: pointer;
     transition: background 0.15s, color 0.15s;
+}
+
+/* Dans les réglages : un profil par ligne (trois lignes). */
+#settings-view-profile {
+    grid-template-columns: 1fr;
+}
+
+#settings-view-profile button {
+    padding: 14px 16px;
+    text-align: left;
 }
 
 .profile-choices button.active {
@@ -14115,6 +14125,21 @@ body[data-view-profile="religieux"] .league-btn {
     padding: 8px 10px;
     border-radius: 14px;
     border: 1px solid var(--border-soft);
+}
+
+.friends-person-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.friends-hub-tabs {
+    margin-bottom: 16px;
 }
 
 .friends-person-icon {
