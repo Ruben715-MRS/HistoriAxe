@@ -12,7 +12,7 @@
 // 'install' recharge tout depuis le réseau. Un pack de langue ou un texte
 // d'UI modifié qui ne s'affiche pas malgré un déploiement réussi est
 // généralement le signe que l'un de ces deux numéros n'a pas été incrémenté.
-const CACHE_VERSION = '1.4.642';
+const CACHE_VERSION = '1.4.643';
 const APP_SHELL_CACHE = `historiaxe-shell-v${CACHE_VERSION}`;
 const DATA_CACHE = 'historiaxe-data-v1.0.224';
 
@@ -198,6 +198,8 @@ const APP_SHELL_FILES = [
     './js/app/flappy-backdrop.js',
     './js/app/arcade-extra.js',
     './js/periodSystems.js',
+    './js/friseMondeData.js',
+    './js/friseMondeCore.js',
     './js/toolsCore.js',
     './js/dictionnaireCore.js',
     './js/dictionnaireGameCore.js',
@@ -208,6 +210,7 @@ const APP_SHELL_FILES = [
     './js/calendarYearCore.js',
     './js/hebrewCalendarCore.js',
     './js/app/tools.js',
+    './js/app/frise-monde.js',
     './js/app/dictionnaire.js',
     './js/app/dictionnaire-game.js',
     './js/app/citations.js',

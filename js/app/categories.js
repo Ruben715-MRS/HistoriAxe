@@ -259,6 +259,7 @@ function renderHomeExplore(container, layout, profile, currentBdd) {
 
     const chips = {
         atlas: homeChip('btn-atlas', '🗺️', quickLabel('categories.special_atlas', 'Atlas')),
+        frise: homeChip('btn-frise', '🌐', quickLabel('grandefrise.chip', 'Grande Frise')),
         favoris: homeChip('btn-favoris', '⭐', `${quickLabel('categories.special_favorites', 'Favoris')} (${favCount})`),
         recits: homeChip('btn-recits', '📖', quickLabel('recits.title', 'Récits')),
         discover: homeChip('btn-discover', '🎲', quickLabel('categories.special_discover', 'Découvrir'), 'aria-expanded="false" aria-controls="discover-picker"')
@@ -285,6 +286,8 @@ function renderHomeExplore(container, layout, profile, currentBdd) {
 
     const btnAtlas = gridSection.querySelector('#btn-atlas');
     if (btnAtlas) btnAtlas.onclick = () => { atlasReturnScreen = 'screen-categories'; showScreen('screen-atlas', 'forward'); };
+    const btnFrise = gridSection.querySelector('#btn-frise');
+    if (btnFrise) btnFrise.onclick = () => openGrandeFrise('screen-categories');
     const btnFav = gridSection.querySelector('#btn-favoris');
     if (btnFav) btnFav.onclick = () => openFavorites();
     const btnRecits = gridSection.querySelector('#btn-recits');

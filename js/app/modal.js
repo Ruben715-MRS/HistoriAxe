@@ -334,6 +334,7 @@ function openModal(evt, context = null, keepHistory = false) {
     renderModalReport(evt, context);
     renderModalLinkedEvents(evt);
     if (typeof renderModalMapButton === 'function') renderModalMapButton(evt);
+    if (typeof renderModalFriseButton === 'function') renderModalFriseButton(evt);
     renderModalPortrait(evt);
     const fromGallery = !!(context && context.fromGallery);
     renderModalBiographyButton(evt, fromGallery);

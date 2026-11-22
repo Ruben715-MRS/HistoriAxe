@@ -31,8 +31,8 @@
     // ouvert), `challenges` (les défis du jour, qui comptent dans les classements), `revision` (les événements dus),
     // `path` (le prochain niveau du Chemin), `recits` (le récit à lire ou à reprendre).
     const TODAY_ALL = ['resume', 'challenges', 'revision', 'path', 'recits'];
-    // Les raccourcis de l'onglet « Explorer », sous la recherche : l'Atlas, les favoris, les récits, le tirage au hasard.
-    const EXPLORE_ALL = ['favoris', 'discover', 'atlas', 'recits'];
+    // Les raccourcis de l'onglet « Explorer », sous la recherche : l'Atlas, la Grande Frise, les favoris, les récits, le tirage au hasard.
+    const EXPLORE_ALL = ['favoris', 'discover', 'atlas', 'frise', 'recits'];
 
     const LAYOUTS = {
         // Tout public : tout est là. C'est aussi le profil des joueurs existants.
@@ -46,7 +46,7 @@
             moreInProfile: []
         },
         // Préparer un concours : un « Aujourd'hui » sans jeu (ni défis ni Chemin), et « Réviser » en onglet à la place
-        // du Chemin. Défis et Hasard se retrouvent avec le profil « Tout public » ; la Salle de jeux et l'Atlas sont
+        // du Chemin. Défis et Hasard se retrouvent avec le profil « Tout public » ; la Salle de jeux, l'Atlas et la Grande Frise sont
         // dans l'Atelier ; le Chemin, les pièces et le reste sont dans « Profil et trophées » (onglet Moi).
         concours: {
             tabs: TABS_CONCOURS,

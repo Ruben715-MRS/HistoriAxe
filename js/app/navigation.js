@@ -186,6 +186,9 @@ function showScreen(screenId, direction) {
         if (revisionMode && revisionKind === 'recit' && recitCurrent) {
             titleEl.innerText = t('recits.quiz_title', { titre: recitCurrent.titre });
             subtitle = t('recits.quiz_subtitle', { count: revisionEvents.length });
+        } else if (revisionMode && revisionKind === 'periode') {
+            titleEl.innerText = t('grandefrise.quiz_title', { titre: gfQuizTitle });
+            subtitle = t('grandefrise.quiz_subtitle', { count: revisionEvents.length });
         } else if (revisionMode) {
             titleEl.innerText = t('revision.targeted_title', { count: revisionEvents.length });
         } else if (essentialFilterActive) {
@@ -238,6 +241,10 @@ function screenAfterGame() {
     } else if (revisionMode && revisionKind === 'recit') {
         // Le quiz de fin d'un récit (js/app/recits.js) ramène au récit.
         target = 'screen-recit';
+        revisionKind = 'weak';
+    } else if (revisionMode && revisionKind === 'periode') {
+        // La partie d'une période de la Grande Frise (js/app/frise-monde.js) ramène à la frise.
+        target = 'screen-tool-grandefrise';
         revisionKind = 'weak';
     } else if (revisionMode) {
         target = 'screen-revision-hub';
@@ -438,6 +445,9 @@ function replayCurrentGame() {
         if (revisionKind === 'recit') {
             // Le quiz d'un récit se rejoue sur les mêmes événements.
             revisionEvents = shuffleArray(recitQuizEvents.slice());
+        } else if (revisionKind === 'periode') {
+            // Une partie sur une période se rejoue sur les mêmes événements.
+            revisionEvents = shuffleArray(gfQuizEvents.slice());
         } else if (revisionKind === 'due') {
             // Ce qui reste dû après la partie (les réussites ont repoussé les échéances) : on rejoue la suite.
             const due = getDueEvents().map(item => item.event);

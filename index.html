@@ -1678,6 +1678,10 @@
         <section class="tools-group" aria-labelledby="tools-group-landmarks">
             <h3 class="modes-group-title modes-group-static" id="tools-group-landmarks" data-i18n="tools.group_landmarks">Repères</h3>
             <div class="arcade-menu">
+            <button type="button" class="arcade-card" onclick="openTool('grandefrise', 'screen-tools')">
+                <span class="arcade-card-icon" aria-hidden="true">🌐</span>
+                <span class="arcade-card-text"><strong data-i18n="grandefrise.title">La Grande Frise</strong><small data-i18n="grandefrise.card_desc">Le monde sur une frise : les aires, les empires et leurs périodes, avec les événements du jeu.</small></span>
+            </button>
             <button type="button" class="arcade-card" onclick="openTool('periods', 'screen-tools')">
                 <span class="arcade-card-icon" aria-hidden="true">🗿</span>
                 <span class="arcade-card-text"><strong data-i18n="tools.periods_title">Repères de périodes</strong><small data-i18n="tools.periods_desc">Les grandes périodes de l'histoire selon la France, le monde anglophone, l'Allemagne, la Chine, le Japon, l'Inde et le monde arabo-musulman.</small></span>
@@ -1891,6 +1895,39 @@
             <div class="tool-compare" id="tool-per-compare"></div>
             <div class="tool-rows" id="tool-per-list"></div>
         </div>
+    </div>
+
+    <!-- ÉCRAN : LA GRANDE FRISE (js/app/frise-monde.js, js/friseMondeCore.js, js/friseMondeData.js) -->
+    <div id="screen-tool-grandefrise" class="list-screen gf-screen hidden">
+        <button class="back-btn" onclick="toolBack('grandefrise')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title sr-only" data-i18n="grandefrise.title">La Grande Frise</h2>
+        <p class="modes-header-subtitle sr-only" data-i18n="grandefrise.intro">Le monde sur une frise : ce qui se passe en même temps dans chaque aire. Faites-la défiler vers la droite ; touchez une période ou un point pour sa fiche, la règle pour tracer une coupe.</p>
+        <div class="gf-top">
+            <div class="gf-toolbar" id="gf-toolbar">
+                <button type="button" class="tool-history-chip gf-tb-search" onclick="gfOpenSearch()" aria-label="Chercher une période ou un événement" data-i18n-attr="aria-label:grandefrise.search">🔍</button>
+                <div class="gf-seg" id="gf-levels" role="group" aria-label="Niveau de détail" data-i18n-attr="aria-label:grandefrise.level_aria"></div>
+                <button type="button" class="tool-history-chip gf-tb-mastery" id="gf-mastery" aria-pressed="false" onclick="gfToggleMastery()" data-i18n="grandefrise.mastery">Ma progression</button>
+                <button type="button" class="tool-history-chip gf-tb-menu" id="gf-menu-btn" aria-expanded="false" aria-controls="gf-menu" onclick="gfToggleMenu()" data-i18n="grandefrise.menu">Aires ▾</button>
+            </div>
+            <div class="gf-searchrow hidden" id="gf-searchrow">
+                <input type="search" id="gf-search" class="tool-input" autocomplete="off" placeholder="Chercher une période ou un événement" aria-label="Chercher une période ou un événement" data-i18n-attr="placeholder:grandefrise.search;aria-label:grandefrise.search">
+                <button type="button" class="tool-history-chip" onclick="gfCloseSearch()" aria-label="Fermer la recherche" data-i18n-attr="aria-label:grandefrise.search_close">✕</button>
+            </div>
+            <div class="gf-drop hidden" id="gf-results" role="group" aria-label="Résultats" data-i18n-attr="aria-label:grandefrise.results_aria"></div>
+            <div class="gf-drop hidden" id="gf-menu">
+                <button type="button" class="tool-history-chip gf-menu-mastery" id="gf-mastery-menu" aria-pressed="false" onclick="gfToggleMastery()" data-i18n="grandefrise.mastery">Ma progression</button>
+                <p class="tool-small gf-menu-title" data-i18n="grandefrise.menu_aires">Aires affichées</p>
+                <div class="tool-history-chips" id="gf-aires" role="group" aria-label="Aires affichées" data-i18n-attr="aria-label:grandefrise.menu_aires"></div>
+                <p class="tool-small gf-menu-title" data-i18n="grandefrise.menu_jumps">Aller à</p>
+                <div class="tool-history-chips gf-jumps" id="gf-jumps" role="group" aria-label="Aller à" data-i18n-attr="aria-label:grandefrise.menu_jumps"></div>
+                <details class="gf-about">
+                    <summary data-i18n="grandefrise.about_summary">Sources et méthode</summary>
+                    <p data-i18n="grandefrise.about_text">Les périodes viennent de « Repères de périodes » (Chine, Japon, Corée, Inde, Italie, Espagne, Allemagne, Russie, monde arabo-musulman) et de périodes écrites pour la frise ; les empires qui enjambent plusieurs aires ont leur propre voie. Les points sont des événements du jeu, rangés par aire d'après leur thème national ou leur pays. La règle change de vitesse par paliers, et tout ce qui précède 3300 av. J.-C. tient dans un seul bloc.</p>
+                </details>
+            </div>
+        </div>
+        <div class="gf-view" id="gf-view" tabindex="0" role="region" aria-label="La Grande Frise" data-i18n-attr="aria-label:grandefrise.title"></div>
+        <div class="gf-sheet hidden" id="gf-sheet" aria-live="polite"></div>
     </div>
 
     <!-- ÉCRANS : RAPPORTS DU JURY (voir js/app/rapports.js) : la liste, puis un rapport dans son cadre isolé -->
@@ -3578,6 +3615,10 @@
                 <button type="button" class="btn btn-secondary" id="modal-map-btn"
                     data-i18n="atlas.see_on_map">📍 Voir sur la carte</button>
             </div>
+            <div id="modal-frise-row" class="modal-map-row hidden">
+                <button type="button" class="btn btn-secondary" id="modal-frise-btn"
+                    data-i18n="grandefrise.see_on_frise">🌐 Situer sur la Grande Frise</button>
+            </div>
             <div id="modal-bio-row" class="modal-bio-row hidden">
                 <button type="button" class="btn btn-secondary" id="modal-bio-btn"
                     data-i18n="modal.biography_btn">Voir sa biographie</button>
@@ -4608,6 +4649,8 @@
     <script src="js/app/flappy-backdrop.js"></script>
     <script src="js/app/arcade-extra.js"></script>
     <script src="js/periodSystems.js"></script>
+    <script src="js/friseMondeData.js"></script>
+    <script src="js/friseMondeCore.js"></script>
     <script src="js/toolsCore.js"></script>
     <script src="js/dictionnaireCore.js"></script>
     <script src="js/dictionnaireGameCore.js"></script>
@@ -4618,6 +4661,7 @@
     <script src="js/calendarYearCore.js"></script>
     <script src="js/hebrewCalendarCore.js"></script>
     <script src="js/app/tools.js"></script>
+    <script src="js/app/frise-monde.js"></script>
     <script src="js/app/dictionnaire.js"></script>
     <script src="js/app/dictionnaire-game.js"></script>
     <script src="js/app/citations.js"></script>

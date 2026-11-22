@@ -10,7 +10,7 @@ const TOOL_SCREENS = {
     eras: 'screen-tool-eras', roman: 'screen-tool-roman', centuries: 'screen-tool-centuries',
     duration: 'screen-tool-duration', dates: 'screen-tool-dates', periods: 'screen-tool-periods', countries: 'screen-tool-countries', history: 'screen-tool-history', writing: 'screen-tool-writing', physical: 'screen-tool-physical',
     calendar: 'screen-tool-calendar', onthisday: 'screen-tool-onthisday', leaders: 'screen-tool-leaders',
-    dictionary: 'screen-tool-dictionary', citations: 'screen-tool-citations'
+    dictionary: 'screen-tool-dictionary', citations: 'screen-tool-citations', grandefrise: 'screen-tool-grandefrise'
 };
 const toolReturns = {};
 
@@ -39,7 +39,8 @@ function openTool(id, from) {
     const init = {
         eras: toolErasInit, roman: toolRomanInit, centuries: toolCenturiesInit,
         duration: toolDurationInit, dates: toolDatesInit, periods: toolPeriodsInit, countries: toolCountriesInit, history: toolHistoryInit, writing: toolWritingInit, physical: toolPhysicalInit,
-        calendar: toolCalendarInit, onthisday: toolOnThisDayInit, leaders: toolLeadersInit, dictionary: toolDictionaryInit, citations: toolCitationsInit
+        calendar: toolCalendarInit, onthisday: toolOnThisDayInit, leaders: toolLeadersInit, dictionary: toolDictionaryInit, citations: toolCitationsInit,
+        grandefrise: toolGrandeFriseInit
     }[id];
     if (init) init();
 }

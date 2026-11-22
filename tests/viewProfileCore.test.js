@@ -16,7 +16,7 @@ test('« culture » : les cinq onglets, et rien de masqué', () => {
     assert.deepEqual(l.tabs, ['today', 'explore', 'path', 'atelier', 'me']);
     // « Aujourd'hui », de haut en bas : reprendre, les défis du jour, les révisions dues, le Chemin, le récit.
     assert.deepEqual(l.todayItems, ['resume', 'challenges', 'revision', 'path', 'recits']);
-    assert.deepEqual(l.exploreItems, ['favoris', 'discover', 'atlas', 'recits']);
+    assert.deepEqual(l.exploreItems, ['favoris', 'discover', 'atlas', 'frise', 'recits']);
     assert.equal(l.league && l.greeting, true);
     assert.deepEqual(l.moreInProfile, []);
 });
@@ -33,9 +33,9 @@ test('« concours » : « Réviser » remplace le Chemin dans la barre, et aucun
 test('« concours » : rien ne disparaît, chaque élément masqué a une porte d\'entrée (profil ou Atelier)', () => {
     const l = ViewProfile.layout('concours');
     const complet = ViewProfile.layout('culture');
-    // Défis et Hasard : retour au profil « culture » ; Salle de jeux et Atlas : Atelier (voir index.html, #screen-tools).
+    // Défis et Hasard : retour au profil « culture » ; Salle de jeux, Atlas et Grande Frise : Atelier (voir index.html, #screen-tools).
     assert.deepEqual(complet.todayItems.filter((k) => l.todayItems.indexOf(k) === -1), ['challenges', 'path']);
-    assert.deepEqual(complet.exploreItems.filter((k) => l.exploreItems.indexOf(k) === -1), ['discover', 'atlas']);
+    assert.deepEqual(complet.exploreItems.filter((k) => l.exploreItems.indexOf(k) === -1), ['discover', 'atlas', 'frise']);
     for (const item of ['path', 'shop', 'album', 'friends', 'team', 'league']) {
         assert.ok(l.moreInProfile.indexOf(item) !== -1, item + ' doit être dans Profil et trophées');
     }
