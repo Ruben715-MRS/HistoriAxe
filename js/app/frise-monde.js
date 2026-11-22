@@ -11,6 +11,9 @@ const GF_KEY = 'historiaxe_grandefrise_v1';
 const GF_GUT = 84;                 // largeur (px) de la gouttière des noms de rangées
 const GF_ROW_H = 24;
 const GF_ROW_GAP = 3;
+const GF_VGUT = 46;                // largeur (px) de la règle de la vue verticale
+const GF_VHDR = 66;                // hauteur (px) de l'en-tête des colonnes de la vue verticale
+const GF_VERTICAL_MAX = 600;       // sous cette largeur d'écran, la disposition « automatique » est verticale
 const GF_MIN_EVENTS = 6;           // en dessous, une période n'est pas jouable
 const GF_QUIZ_MAX = 30;
 let gfModel = null;
@@ -27,6 +30,10 @@ const gfFolded = new Set();        // aires repliées
 let gfQuizEvents = [];             // les événements de la période en cours de jeu (rejouer)
 let gfQuizTitle = '';
 let gfLoaded = false;
+let gfOrient = 'auto';             // 'auto' | 'h' | 'v' : la disposition de la frise
+let gfColumns = null;              // les trois colonnes de la vue verticale : [{ aire, row }]
+let gfLastVertical = false;
+let gfResizeTimer = 0;
 
 function gfNode(tag, className, text) {
     const el = document.createElement(tag);
@@ -36,9 +43,12 @@ function gfNode(tag, className, text) {
 }
 function gfView() { return toolEl('gf-view'); }
 function gfScale() { return FriseMonde.scale(FriseMonde.LEVELS[gfLevel].k); }
+function gfIsVertical() {
+    return gfOrient === 'v' || (gfOrient === 'auto' && window.innerWidth <= GF_VERTICAL_MAX);
+}
 function gfAireName(id) {
     const a = FriseMondeData.AIRES.find(x => x.id === id);
-    const fallback = a ? a.name : id;
+    const fallback = a ? a.name : (id === 'chemin' ? 'Le Chemin du Temps' : id);
     const key = 'grandefrise.aire_' + id.replace('-', '_');
     const label = t(key);
     return label && label !== key ? label : fallback;
@@ -47,7 +57,7 @@ function gfAireShort(id) {
     const a = FriseMondeData.AIRES.find(x => x.id === id);
     const key = 'grandefrise.aire_short_' + id.replace('-', '_');
     const label = t(key);
-    return label && label !== key ? label : (a ? a.short : id);
+    return label && label !== key ? label : (a ? a.short : (id === 'chemin' ? 'Chemin du Temps' : id));
 }
 
 // --- Préférences -----------------------------------------------------------------------------------------------------------------------
@@ -59,9 +69,13 @@ function gfLoadPrefs() {
     gfMastery = raw.mastery === true;
     gfHidden.clear(); (Array.isArray(raw.hidden) ? raw.hidden : []).forEach(id => gfHidden.add(String(id)));
     gfFolded.clear(); (Array.isArray(raw.folded) ? raw.folded : []).forEach(id => gfFolded.add(String(id)));
+    if (raw.orient === 'h' || raw.orient === 'v' || raw.orient === 'auto') gfOrient = raw.orient;
+    if (Array.isArray(raw.columns) && raw.columns.length === 3 && raw.columns.every(c => c && typeof c.aire === 'string')) {
+        gfColumns = raw.columns.map(c => ({ aire: c.aire, row: typeof c.row === 'string' ? c.row : null }));
+    }
 }
 function gfSavePrefs() {
-    try { localStorage.setItem(GF_KEY, JSON.stringify({ level: gfLevel, mastery: gfMastery, hidden: [...gfHidden], folded: [...gfFolded] })); } catch (e) { /* stockage indisponible */ }
+    try { localStorage.setItem(GF_KEY, JSON.stringify({ level: gfLevel, mastery: gfMastery, hidden: [...gfHidden], folded: [...gfFolded], orient: gfOrient, columns: gfColumns })); } catch (e) { /* stockage indisponible */ }
 }
 
 // --- Données ---------------------------------------------------------------------------------------------------------------------------
@@ -81,6 +95,21 @@ function gfEnsureData() {
         gfIndex = { byAire, byTheme, byId, byKey, heat: FriseMonde.heat(gfEvents) };
         gfPeriodCache = new Map();
     }
+    gfEnsureChemin();
+}
+// Les mondes du Chemin du Temps, en ruban : une période par monde, avec ses étoiles (js/pathCore.js). Recalculé à chaque ouverture : les étoiles bougent, et
+// les titres suivent la langue.
+function gfEnsureChemin() {
+    if (!gfModel) return;
+    if (typeof PathCore === 'undefined' || typeof pathWorldTitle !== 'function') { gfModel.chemin = []; return; }
+    const progress = typeof pathProgress === 'function' ? pathProgress() : null;
+    gfModel.chemin = FriseMonde.worldPeriods(PathCore.WORLDS, w => pathWorldTitle(w));
+    gfModel.chemin.forEach(p => {
+        const w = PathCore.WORLDS.find(x => x.id === p.world);
+        p.stars = w ? PathCore.worldStars(w, progress) : 0;
+        p.maxStars = w ? PathCore.worldMaxStars(w) : 0;
+        gfModel.byId[p.id] = p;
+    });
 }
 function gfPeriodEvents(period) {
     let list = gfPeriodCache.get(period.id);
@@ -142,11 +171,14 @@ function gfSetLevel(index) {
     if (index === gfLevel || index < 0 || index >= FriseMonde.LEVELS.length) return;
     const view = gfView();
     // On garde au centre de l'écran l'année qui y était.
-    const centerYear = gfScale().year(view.scrollLeft + view.clientWidth / 2 - GF_GUT);
+    const vertical = gfIsVertical();
+    const centerYear = vertical ? gfScale().year(view.scrollTop + view.clientHeight / 2 - GF_VHDR)
+        : gfScale().year(view.scrollLeft + view.clientWidth / 2 - GF_GUT);
     gfLevel = index;
     gfSavePrefs();
     gfRender(true);
-    view.scrollLeft = Math.max(0, GF_GUT + gfScale().x(centerYear) - view.clientWidth / 2);
+    if (vertical) view.scrollTop = Math.max(0, GF_VHDR + gfScale().x(centerYear) - view.clientHeight / 2);
+    else view.scrollLeft = Math.max(0, GF_GUT + gfScale().x(centerYear) - view.clientWidth / 2);
 }
 function gfToggleMastery() {
     gfMastery = !gfMastery;
@@ -155,6 +187,19 @@ function gfToggleMastery() {
 }
 function gfToggleAire(id) {
     if (gfHidden.has(id)) gfHidden.delete(id); else gfHidden.add(id);
+    gfSavePrefs();
+    gfRender(true);
+}
+function gfSetOrient(mode) {
+    if (mode !== 'auto' && mode !== 'h' && mode !== 'v') return;
+    gfOrient = mode;
+    gfSavePrefs();
+    gfRender(false);
+    gfScrollToYear(gfCut !== null ? gfCut : -800, false);
+}
+function gfSetColumn(i, aire, row) {
+    if (!gfColumns) gfColumns = FriseMonde.defaultColumns(gfModel);
+    gfColumns[i] = { aire, row };
     gfSavePrefs();
     gfRender(true);
 }
@@ -167,7 +212,9 @@ function gfScrollToYear(year, smooth) {
     const view = gfView();
     if (!view) return;
     const calm = typeof motionReduced === 'function' ? motionReduced() : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    view.scrollTo({ left: Math.max(0, GF_GUT + gfScale().x(year) - view.clientWidth / 3), top: 0, behavior: smooth && !calm ? 'smooth' : 'auto' });
+    const behavior = smooth && !calm ? 'smooth' : 'auto';
+    if (gfIsVertical()) view.scrollTo({ left: 0, top: Math.max(0, GF_VHDR + gfScale().x(year) - view.clientHeight / 3), behavior });
+    else view.scrollTo({ left: Math.max(0, GF_GUT + gfScale().x(year) - view.clientWidth / 3), top: 0, behavior });
 }
 function gfSelect(kind, id, scroll) {
     gfSelected = { kind, id };
@@ -257,9 +304,22 @@ function gfRenderControls() {
     });
     // Le même interrupteur dans la barre (écrans larges) et dans le menu (téléphone).
     ['gf-mastery', 'gf-mastery-menu'].forEach(id => toolEl(id).setAttribute('aria-pressed', gfMastery ? 'true' : 'false'));
+    const vertical = gfIsVertical();
+    const orient = toolEl('gf-orient');
+    toolClear(orient);
+    ['auto', 'h', 'v'].forEach(id => {
+        const b = gfNode('button', 'tool-history-chip', t('grandefrise.orient_' + id));
+        b.type = 'button';
+        b.setAttribute('aria-pressed', gfOrient === id ? 'true' : 'false');
+        b.onclick = () => gfSetOrient(id);
+        orient.appendChild(b);
+    });
+    // Les aires masquables n'ont de sens qu'en disposition horizontale : en vertical, on choisit trois colonnes.
+    toolEl('gf-aires-title').classList.toggle('hidden', vertical);
+    toolEl('gf-aires').classList.toggle('hidden', vertical);
     const aires = toolEl('gf-aires');
     toolClear(aires);
-    FriseMondeData.AIRES.forEach(a => {
+    [{ id: 'chemin' }].concat(FriseMondeData.AIRES).forEach(a => {
         const b = gfNode('button', 'tool-history-chip gf-aire-chip');
         b.type = 'button';
         b.style.setProperty('--gf-c', 'var(--gf-' + a.id + ')');
@@ -293,7 +353,16 @@ function gfBar(p, sc, mastery) {
     el.setAttribute('aria-label', p.name + ', ' + FriseMonde.spanLabel(p));
     el.title = p.name + ' (' + FriseMonde.spanLabel(p) + ')';
     el.appendChild(gfNode('span', 'gf-lb', p.name));
-    if (mastery) {
+    if (p.world) {
+        // Un monde du Chemin : le bas de la barre se remplit avec ses étoiles.
+        if (p.maxStars && p.stars) {
+            const fill = gfNode('span', 'gf-fill');
+            fill.style.width = Math.min(100, Math.round(p.stars / p.maxStars * 100)) + '%';
+            el.appendChild(fill);
+        }
+        if (p.icon) el.firstChild.textContent = p.icon + ' ' + p.name;
+        if (p.island) el.classList.add('is-island');
+    } else if (mastery) {
         const m = FriseMonde.mastery(gfPeriodEvents(p), mastery);
         if (m.pct !== null) {
             const fill = gfNode('span', 'gf-fill');
@@ -308,9 +377,20 @@ function gfBar(p, sc, mastery) {
 function gfRender(keepScroll) {
     const view = gfView();
     if (!view || !gfModel) return;
+    gfEnsureChemin();
     gfRenderControls();
+    const vertical = gfIsVertical();
+    gfLastVertical = vertical;
+    document.getElementById('screen-tool-grandefrise').classList.toggle('is-vertical', vertical);
     const left = view.scrollLeft, top = view.scrollTop;
     toolClear(view);
+    if (vertical) gfBuildVertical(view); else gfBuildHorizontal(view);
+    if (keepScroll) { view.scrollLeft = left; view.scrollTop = top; }
+    gfRenderSheet();
+}
+
+// La disposition horizontale : le temps vers la droite, une voie par aire.
+function gfBuildHorizontal(view) {
     const level = FriseMonde.LEVELS[gfLevel], sc = gfScale();
     const width = GF_GUT + sc.width + 220;
     const srs = gfMastery && typeof srsLoad === 'function' ? srsLoad() : null;
@@ -364,7 +444,9 @@ function gfRender(keepScroll) {
 
     // Les voies.
     const selectedPeriod = gfSelected && gfSelected.kind === 'period' ? gfModel.byId[gfSelected.id] : null;
-    gfModel.aires.forEach(aire => {
+    // Le ruban des mondes du Chemin du Temps ouvre la liste des voies.
+    const lanes = (gfModel.chemin && gfModel.chemin.length ? [{ id: 'chemin', transversal: true, rows: [{ periods: gfModel.chemin }] }] : []).concat(gfModel.aires);
+    lanes.forEach(aire => {
         if (gfHidden.has(aire.id)) return;
         const folded = gfFolded.has(aire.id);
         const lane = gfNode('div', 'gf-lane');
@@ -446,8 +528,133 @@ function gfRender(keepScroll) {
         stage.appendChild(cut);
     }
     view.appendChild(stage);
-    if (keepScroll) { view.scrollLeft = left; view.scrollTop = top; }
-    gfRenderSheet();
+}
+
+// La disposition verticale (téléphone) : le temps vers le bas, trois colonnes (une aire et une de ses rangées chacune) à comparer.
+function gfColumnHead(col, i) {
+    const { aire, row } = FriseMonde.columnRow(gfModel, col);
+    const wrap = gfNode('div', 'gf-vcolhead');
+    wrap.style.setProperty('--gf-c', 'var(--gf-' + aire.id + ')');
+    const selAire = gfNode('select', 'gf-vsel');
+    selAire.setAttribute('aria-label', t('grandefrise.col_aire_aria', { n: i + 1 }));
+    FriseMonde.columnChoices(gfModel).forEach(a => {
+        const o = gfNode('option', '', gfAireShort(a.id));
+        o.value = a.id;
+        o.selected = a.id === aire.id;
+        selAire.appendChild(o);
+    });
+    selAire.onchange = () => gfSetColumn(i, selAire.value, null);
+    const selRow = gfNode('select', 'gf-vsel gf-vsel-row');
+    selRow.setAttribute('aria-label', t('grandefrise.col_row_aria', { n: i + 1 }));
+    aire.rows.forEach(r => {
+        const o = gfNode('option', '', r.name);
+        o.value = r.id;
+        o.selected = r.id === row.id;
+        selRow.appendChild(o);
+    });
+    selRow.onchange = () => gfSetColumn(i, aire.id, selRow.value);
+    wrap.appendChild(selAire);
+    wrap.appendChild(selRow);
+    return wrap;
+}
+function gfVBar(p, sc, srs) {
+    const cutT = p.from === null || p.from < FriseMonde.START, cutB = p.to === null;
+    const top = cutT ? 0 : sc.x(p.f);
+    const bottom = p.to === null ? sc.x(FriseMonde.END) : sc.x(Math.min(p.t, FriseMonde.END));
+    const el = gfNode('button', 'gf-vbar' + (p.approx ? ' is-approx' : '') + (cutT ? ' is-cut-top' : '') + (cutB ? ' is-cut-bottom' : '')
+        + (gfSelected && gfSelected.kind === 'period' && gfSelected.id === p.id ? ' is-selected' : ''));
+    el.type = 'button';
+    el.dataset.period = p.id;
+    el.style.top = top + 'px';
+    el.style.height = Math.max(3, bottom - top) + 'px';
+    el.setAttribute('aria-label', p.name + ', ' + FriseMonde.spanLabel(p));
+    el.title = p.name + ' (' + FriseMonde.spanLabel(p) + ')';
+    el.appendChild(gfNode('span', 'gf-lb', p.name));
+    if (srs) {
+        const m = FriseMonde.mastery(gfPeriodEvents(p), srs);
+        if (m.pct !== null) {
+            const fill = gfNode('span', 'gf-fill');
+            fill.style.height = Math.min(100, m.pct) + '%';
+            el.appendChild(fill);
+        }
+    }
+    el.onclick = () => gfSelect('period', p.id);
+    return el;
+}
+function gfBuildVertical(view) {
+    const level = FriseMonde.LEVELS[gfLevel], sc = gfScale();
+    const srs = gfMastery && typeof srsLoad === 'function' ? srsLoad() : null;
+    if (!gfColumns) gfColumns = FriseMonde.defaultColumns(gfModel);
+    const stage = gfNode('div', 'gf-vstage' + (gfMastery ? ' is-mastery' : ''));
+    stage.style.height = (GF_VHDR + sc.width + 120) + 'px';
+    const stub = gfNode('div', 'gf-vstub');
+    stub.style.top = GF_VHDR + 'px';
+    stub.style.height = FriseMonde.STUB + 'px';
+    stub.appendChild(gfNode('b', '', t('grandefrise.before_writing')));
+    stage.appendChild(stub);
+    const hdr = gfNode('div', 'gf-vhdr');
+    hdr.appendChild(gfNode('span', 'gf-vcorner'));
+    gfColumns.forEach((col, i) => hdr.appendChild(gfColumnHead(col, i)));
+    stage.appendChild(hdr);
+    // La règle, à gauche : toucher une année y trace la coupe.
+    const ruler = gfNode('div', 'gf-vruler');
+    ruler.style.top = GF_VHDR + 'px';
+    ruler.style.height = sc.width + 'px';
+    FriseMonde.ticks(level.k).forEach(tk => {
+        const el = gfNode('div', 'gf-vtick' + (tk.major ? ' is-major' : ''));
+        el.style.top = tk.x + 'px';
+        el.appendChild(gfNode('span', '', tk.label));
+        ruler.appendChild(el);
+    });
+    ruler.onclick = ev => {
+        const y = ev.clientY - ruler.getBoundingClientRect().top;
+        if (y < FriseMonde.STUB) return;
+        gfSetCut(sc.year(y), false);
+    };
+    stage.appendChild(ruler);
+    gfColumns.forEach((col, i) => {
+        const { aire, row } = FriseMonde.columnRow(gfModel, col);
+        const c = gfNode('div', 'gf-vcol');
+        c.style.setProperty('--gf-i', String(i));
+        c.style.setProperty('--gf-c', 'var(--gf-' + aire.id + ')');
+        c.style.top = GF_VHDR + 'px';
+        c.style.height = sc.width + 'px';
+        const heat = gfNode('div', 'gf-vheat');
+        FriseMonde.heatCells(gfIndex.heat[aire.id], sc).forEach(cell => {
+            const el = gfNode('i');
+            el.style.top = cell.x + 'px';
+            el.style.height = (cell.w + 0.5) + 'px';
+            el.style.opacity = cell.v.toFixed(2);
+            heat.appendChild(el);
+        });
+        c.appendChild(heat);
+        row.periods.forEach(p => c.appendChild(gfVBar(p, sc, srs)));
+        if (level.rang > 0) {
+            const pool = FriseMonde.rowEvents(gfIndex.byAire[aire.id] || [], aire, row)
+                .filter(e => e.rang <= level.rang && e.date >= FriseMonde.START && e.date < FriseMonde.END)
+                .map(e => ({ id: e.id, year: e.date, e: e }));
+            FriseMonde.layoutStack(pool, sc, 26, 2).forEach(pl => {
+                const e = pl.item.e;
+                const dot = gfNode('button', 'gf-vdot' + (srs ? ' is-' + FriseMonde.eventState(e.id, srs) : '')
+                    + (gfSelected && gfSelected.kind === 'event' && gfSelected.id === e.id ? ' is-selected' : ''));
+                dot.type = 'button';
+                dot.style.top = (pl.y - 5) + 'px';
+                dot.setAttribute('aria-label', e.titre + ', ' + FriseMonde.yearLabel(e.date));
+                dot.title = e.titre + ' (' + FriseMonde.yearLabel(e.date) + ')';
+                dot.appendChild(gfNode('span', '', e.titre));
+                dot.onclick = () => gfSelect('event', e.id);
+                c.appendChild(dot);
+            });
+        }
+        stage.appendChild(c);
+    });
+    if (gfCut !== null) {
+        const cut = gfNode('div', 'gf-vcut');
+        cut.style.top = (GF_VHDR + sc.x(gfCut)) + 'px';
+        cut.appendChild(gfNode('b', '', FriseMonde.yearLabel(gfCut)));
+        stage.appendChild(cut);
+    }
+    view.appendChild(stage);
 }
 
 // --- La fiche ----------------------------------------------------------------------------------------------------------------------------
@@ -486,6 +693,7 @@ function gfRenderSheet() {
     if (gfSelected && gfSelected.kind === 'period') {
         const p = gfModel.byId[gfSelected.id];
         if (!p) { box.classList.add('hidden'); return; }
+        if (p.world) { gfWorldSheet(card, p, skip); box.appendChild(card); return; }
         card.appendChild(gfNode('h3', 'gf-title', p.name));
         const badges = gfNode('div', 'gf-badges');
         badges.appendChild(gfBadge(gfAireName(p.aire) + (p.row ? ' · ' + p.row : ''), p.aire));
@@ -561,6 +769,30 @@ function gfRenderSheet() {
     }
     box.appendChild(card);
 }
+// La fiche d'un monde du Chemin du Temps : ses bornes, ses étoiles, ce qui se passe ailleurs, et l'accès au Chemin.
+function gfWorldSheet(card, p, skip) {
+    card.appendChild(gfNode('h3', 'gf-title', p.name));
+    const badges = gfNode('div', 'gf-badges');
+    badges.appendChild(gfBadge(gfAireName('chemin'), 'chemin'));
+    badges.appendChild(gfBadge(FriseMonde.spanLabel(p)));
+    badges.appendChild(gfBadge(t('grandefrise.world_stars', { n: p.stars || 0, max: p.maxStars || 0 })));
+    card.appendChild(badges);
+    const near = FriseMonde.contemporains(gfModel, p, skip);
+    if (near.length) {
+        card.appendChild(gfNode('p', 'tool-small', t('grandefrise.same_time', { year: FriseMonde.yearLabel(FriseMonde.midYear(p)) })));
+        card.appendChild(gfChips(near));
+    }
+    const actions = gfNode('div', 'gen-actions gf-actions');
+    const open = gfNode('button', 'btn', t('grandefrise.open_path'));
+    open.type = 'button';
+    open.onclick = () => { if (typeof openPath === 'function') openPath(p.island ? p.world : undefined); };
+    actions.appendChild(open);
+    const cut = gfNode('button', 'btn btn-secondary', t('grandefrise.cut'));
+    cut.type = 'button';
+    cut.onclick = () => gfSetCut(FriseMonde.midYear(p), false);
+    actions.appendChild(cut);
+    card.appendChild(actions);
+}
 // Les périodes en cours une année donnée, une ou deux par aire.
 function gfElsewhere(year, skip) {
     const wrap = gfNode('div', 'gf-else');
@@ -607,3 +839,13 @@ function renderModalFriseButton(evt) {
         openGrandeFrise(from, { year: evt.date, event: evt });
     } : null;
 }
+
+// Tourner le téléphone (ou redimensionner la fenêtre) change la disposition « automatique » : on redessine quand elle bascule.
+window.addEventListener('resize', () => {
+    clearTimeout(gfResizeTimer);
+    gfResizeTimer = setTimeout(() => {
+        const screen = document.getElementById('screen-tool-grandefrise');
+        if (!screen || screen.classList.contains('hidden') || !gfModel) return;
+        if (gfIsVertical() !== gfLastVertical) { gfRender(false); gfScrollToYear(gfCut !== null ? gfCut : -800, false); }
+    }, 150);
+});

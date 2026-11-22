@@ -3354,6 +3354,17 @@
     "aire_short_asie_sud": "South Asia",
     "aire_short_asie_est": "East Asia",
     "aire_short_ameriques": "Americas",
-    "aire_short_oceanie": "Oceania"
+    "aire_short_oceanie": "Oceania",
+    "aire_chemin": "The Path of Time",
+    "aire_short_chemin": "Path of Time",
+    "orient_title": "Layout",
+    "orient_auto": "Automatic",
+    "orient_h": "Horizontal",
+    "orient_v": "Vertical",
+    "col_aire_aria": "Region of column {n}",
+    "col_row_aria": "Row of column {n}",
+    "world_stars": "{n} stars out of {max}",
+    "open_path": "Open on the Path",
+    "see_on_frise_short": "🌐 See on the Great Timeline"
   }
 }

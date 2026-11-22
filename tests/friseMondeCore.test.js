@@ -214,3 +214,49 @@ test('yearLabel et spanLabel', () => {
     assert.equal(FM.spanLabel({ from: -221, to: -206, approx: false }), '221 av. J.-C. – 206 av. J.-C.');
     assert.equal(FM.spanLabel({ from: 1947, to: null, approx: true }), '≈ 1947 – …');
 });
+
+test('layoutStack : une colonne, jamais deux étiquettes qui se chevauchent', () => {
+    const sc = FM.scale(1);
+    const items = [{ id: 'a', year: 1900 }, { id: 'b', year: 1901 }, { id: 'c', year: 1950 }, { id: 'd', year: -500 }];
+    const placed = FM.layoutStack(items, sc, 24, 2);
+    assert.deepEqual(placed.map((p) => p.item.id), ['d', 'a', 'c'], 'b chevauche a : écartée');
+    for (let i = 1; i < placed.length; i++) assert.ok(placed[i].y >= placed[i - 1].y + 24);
+});
+
+test('defaultColumns : trois colonnes qui existent, rangées comprises', () => {
+    const cols = FM.defaultColumns(model);
+    assert.deepEqual(cols, [{ aire: 'europe', row: 'occident' }, { aire: 'mo', row: 'islam' }, { aire: 'asie-est', row: 'chine' }]);
+    cols.forEach((c) => assert.ok(FM.columnRow(model, c).row.periods.length > 0));
+});
+
+test('columnRow : une rangée disparue devient la première de l\'aire, une aire inconnue la première aire', () => {
+    assert.equal(FM.columnRow(model, { aire: 'afrique', row: 'nulle-part' }).row.id, 'maghreb');
+    assert.equal(FM.columnRow(model, { aire: 'inconnue', row: 'x' }).aire.id, 'europe');
+    assert.equal(FM.columnRow(model, undefined).aire.id, 'europe');
+    assert.ok(FM.columnChoices(model).every((a) => !a.transversal), 'les empires ne sont pas une colonne');
+});
+
+test('rowEvents : les pays de la rangée, sinon toute l\'aire', () => {
+    const events = [{ id: '1', aire: 'asie-est', pays: 'jp' }, { id: '2', aire: 'asie-est', pays: 'cn' }, { id: '3', aire: 'asie-est', pays: null }, { id: '4', aire: 'europe', pays: 'fr' }];
+    const asie = model.aires.find((a) => a.id === 'asie-est');
+    assert.deepEqual(FM.rowEvents(events, asie, asie.rows.find((r) => r.id === 'japon')).map((e) => e.id), ['1']);
+    const occident = model.aires.find((a) => a.id === 'europe');
+    assert.deepEqual(FM.rowEvents(events, occident, occident.rows.find((r) => r.id === 'occident')).map((e) => e.id), ['4']);
+});
+
+test('worldPeriods : un monde du Chemin devient une période, recadrée sur la règle', () => {
+    const out = FM.worldPeriods([
+        { id: 'prehistoire', from: -3300000, to: -3300, icon: '🦣' },
+        { id: 'rome1', from: -753, to: -26 },
+        { id: 'depuis-1991', from: 1992, to: 2027 },
+        { id: 'ile-chine', from: -2000, to: 1912, island: true }
+    ], (w) => 'Monde ' + w.id);
+    assert.equal(out.length, 4);
+    assert.equal(out[0].from, null, 'avant l\'écriture : ouvert à gauche');
+    assert.equal(out[0].f, -Infinity);
+    assert.equal(out[1].name, 'Monde rome1');
+    assert.equal(out[2].to, null, 'après 2025 : ouvert à droite');
+    assert.equal(out[3].island, true);
+    assert.ok(out.every((p) => p.aire === 'chemin' && /^chemin\//.test(p.id) && p.world));
+    assert.equal(FM.contemporains({ aires: model.aires }, out[1]).length >= 4, true, 'les contemporains marchent sur ces périodes');
+});

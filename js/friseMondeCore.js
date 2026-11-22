@@ -203,6 +203,61 @@
         return placed;
     }
 
+    // Étiquettes empilées sur UNE colonne (la vue verticale : le temps descend, une étiquette tient sur `h` px) : une étiquette qui chevaucherait
+    // la précédente est écartée. items : [{ id, year }] ; renvoie [{ item, y }], y en px depuis le haut de la frise.
+    function layoutStack(items, sc, h, gap) {
+        var end = -Infinity, placed = [];
+        items.slice().sort(function (a, b) { return a.year - b.year; }).forEach(function (item) {
+            var y = sc.x(item.year);
+            if (y < end) return;
+            end = y + (h || 24) + (gap || 2);
+            placed.push({ item: item, y: y });
+        });
+        return placed;
+    }
+
+    // --- La vue verticale : trois colonnes, chacune une rangée d'une aire --------------------------------------------------------------------
+    // Les rangées qu'on peut mettre en colonne : celles des aires (pas la voie des empires, dont les barres se recouvrent).
+    function columnChoices(model) {
+        return model.aires.filter(function (a) { return !a.transversal && a.rows.length; });
+    }
+    // Les colonnes de départ : l'Occident, le monde arabo-musulman et la Chine.
+    function defaultColumns(model) {
+        var wanted = [['europe', 'occident'], ['mo', 'islam'], ['asie-est', 'chine']], choices = columnChoices(model);
+        return wanted.map(function (w, i) {
+            var a = choices.filter(function (x) { return x.id === w[0]; })[0] || choices[i % choices.length];
+            var r = a.rows.filter(function (x) { return x.id === w[1]; })[0] || a.rows[0];
+            return { aire: a.id, row: r.id };
+        });
+    }
+    // Une colonne { aire, row } → { aire, row } du modèle ; une rangée qui n'existe plus devient la première de l'aire, une aire inconnue la première.
+    function columnRow(model, col) {
+        var choices = columnChoices(model);
+        var a = choices.filter(function (x) { return x.id === (col && col.aire); })[0] || choices[0];
+        var r = a.rows.filter(function (x) { return x.id === (col && col.row); })[0] || a.rows[0];
+        return { aire: a, row: r };
+    }
+    // Les événements d'une rangée : ceux de son aire, restreints aux pays de la rangée quand elle en a.
+    function rowEvents(events, aire, row) {
+        return events.filter(function (e) {
+            if (e.aire !== aire.id) return false;
+            return !(row.pays && row.pays.length) || (!!e.pays && row.pays.indexOf(e.pays) >= 0);
+        });
+    }
+
+    // --- Les mondes du Chemin du Temps, en ruban ----------------------------------------------------------------------------------------------
+    // worlds : PathCore.WORLDS ({ id, from, to, island?, icon }) ; titleOf(world) donne le nom affiché. Une période par monde, sur la voie « chemin ».
+    function worldPeriods(worlds, titleOf) {
+        return worlds.map(function (w) {
+            var from = w.from < START ? null : w.from, to = w.to > END ? null : w.to;
+            return {
+                id: 'chemin/' + w.id, name: titleOf ? titleOf(w) : w.id, from: from, to: to,
+                f: from === null ? -Infinity : from, t: to === null ? Infinity : to, approx: false, note: '', st: 'ex', aire: 'chemin',
+                rowId: 'chemin', row: '', world: w.id, island: !!w.island, icon: w.icon || ''
+            };
+        });
+    }
+
     // --- L'aire d'un événement ------------------------------------------------------------------------------------------------------------------
     // Thème national, sinon code pays de l'événement ; null sans lieu (biographies, religions, arts… ne sont pas posés sur la frise).
     function countryOfTheme(themeId) {
@@ -333,7 +388,8 @@
         yearLabel: yearLabel, spanLabel: spanLabel, tickLabel: tickLabel,
         scale: scale, stepFor: stepFor, ticks: ticks, strips: strips,
         build: build, activeAt: activeAt, midYear: midYear, contemporains: contemporains,
-        packRows: packRows, layoutLabels: layoutLabels,
+        packRows: packRows, layoutLabels: layoutLabels, layoutStack: layoutStack,
+        columnChoices: columnChoices, defaultColumns: defaultColumns, columnRow: columnRow, rowEvents: rowEvents, worldPeriods: worldPeriods,
         countryOfTheme: countryOfTheme, aireOf: aireOf, factKey: factKey, reperesMap: reperesMap, indexEvents: indexEvents, eventsOfAire: eventsOfAire,
         heat: heat, heatCells: heatCells, periodEvents: periodEvents, mastery: mastery, eventState: eventState, search: search
     };

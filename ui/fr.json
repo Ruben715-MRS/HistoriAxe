@@ -3493,6 +3493,17 @@
     "aire_short_asie_sud": "Asie du Sud",
     "aire_short_asie_est": "Asie orientale",
     "aire_short_ameriques": "Amériques",
-    "aire_short_oceanie": "Océanie"
+    "aire_short_oceanie": "Océanie",
+    "aire_chemin": "Le Chemin du Temps",
+    "aire_short_chemin": "Chemin du Temps",
+    "orient_title": "Disposition",
+    "orient_auto": "Automatique",
+    "orient_h": "Horizontale",
+    "orient_v": "Verticale",
+    "col_aire_aria": "Aire de la colonne {n}",
+    "col_row_aria": "Rangée de la colonne {n}",
+    "world_stars": "{n} étoiles sur {max}",
+    "open_path": "Ouvrir sur le Chemin",
+    "see_on_frise_short": "🌐 Voir sur la Grande Frise"
   }
 }

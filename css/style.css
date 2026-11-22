@@ -17881,18 +17881,18 @@ p.recit-community-badge { margin: 8px 0 0; }
 :root {
     --gf-empires: #9a7608; --gf-europe: #3b6fb6; --gf-mo: #c0563c; --gf-afrique: #2f8f5b;
     --gf-asie-sud: #a86a0c; --gf-asie-est: #8350b0; --gf-ameriques: #1f8a8a; --gf-oceanie: #c2527f;
-    --gf-reperes: #9a7608;
+    --gf-reperes: #9a7608; --gf-chemin: #b3541e;
 }
 :root[data-theme="dark"] {
     --gf-empires: #e9c349; --gf-europe: #7fa8e6; --gf-mo: #e58a6d; --gf-afrique: #5fc08a;
     --gf-asie-sud: #e0b24a; --gf-asie-est: #b996dc; --gf-ameriques: #4fc1c1; --gf-oceanie: #e58ab0;
-    --gf-reperes: #e9c349;
+    --gf-reperes: #e9c349; --gf-chemin: #f0a35c;
 }
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
         --gf-empires: #e9c349; --gf-europe: #7fa8e6; --gf-mo: #e58a6d; --gf-afrique: #5fc08a;
         --gf-asie-sud: #e0b24a; --gf-asie-est: #b996dc; --gf-ameriques: #4fc1c1; --gf-oceanie: #e58ab0;
-        --gf-reperes: #e9c349;
+        --gf-reperes: #e9c349; --gf-chemin: #f0a35c;
     }
 }
 .list-screen.gf-screen { padding: 0; overflow: hidden; }
@@ -17993,3 +17993,48 @@ p.recit-community-badge { margin: 8px 0 0; }
 .gf-mbar i { display: block; height: 100%; background: var(--progress-green); }
 .gf-else { display: flex; flex-direction: column; gap: 6px; }
 .gf-else p { margin: 0; }
+
+/* La Grande Frise : mondes du Chemin du Temps et disposition verticale (téléphone) */
+.gf-bar.is-island { border-style: dashed; }
+.gf-screen.is-vertical .gf-view { overflow-x: hidden; }
+.gf-vstage { position: relative; --gf-vgut: 46px; }
+.gf-vhdr { position: sticky; top: 0; z-index: 7; display: grid; grid-template-columns: var(--gf-vgut) repeat(3, 1fr); height: 66px; padding: 4px 0 0; background: var(--surface); border-bottom: 1px solid var(--border-soft); }
+.gf-vcolhead { display: flex; flex-direction: column; gap: 2px; min-width: 0; margin-right: 4px; padding: 3px 4px; border-radius: 10px; background: color-mix(in srgb, var(--gf-c) 22%, var(--surface)); border: 1px solid color-mix(in srgb, var(--gf-c) 55%, var(--surface)); }
+.gf-vsel { width: 100%; min-width: 0; height: 26px; padding: 0 2px; border: 0; border-radius: 6px; background: transparent; color: var(--text-dark); font: inherit; font-size: 12px; font-weight: 700; text-overflow: ellipsis; }
+.gf-vsel-row { font-weight: 500; font-size: 11px; }
+.gf-vsel:focus-visible { outline: 3px solid #2563eb; }
+.gf-vstub { position: absolute; left: 0; right: 0; z-index: 0; background: repeating-linear-gradient(135deg, var(--surface-2) 0 6px, transparent 6px 12px); border-bottom: 2px solid var(--border-soft); }
+.gf-vstub b { position: absolute; left: 4px; top: 4px; width: var(--gf-vgut); font-size: 9px; line-height: 1.1; color: var(--muted-text); }
+.gf-vruler { position: absolute; left: 0; width: var(--gf-vgut); z-index: 3; cursor: crosshair; background: var(--surface); border-right: 1px solid var(--border-soft); }
+.gf-vtick { position: absolute; left: 0; right: 0; border-top: 1px solid var(--border-soft); }
+.gf-vtick span { position: absolute; right: 3px; top: 1px; font-size: 10px; color: var(--muted-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gf-vtick.is-major span { color: var(--text-dark); font-weight: 700; }
+.gf-vcol { position: absolute; left: calc(var(--gf-vgut) + (100% - var(--gf-vgut)) / 3 * var(--gf-i)); width: calc((100% - var(--gf-vgut)) / 3 - 4px); }
+.gf-vheat { position: absolute; right: 0; top: 0; bottom: 0; width: 4px; }
+.gf-vheat i { position: absolute; left: 0; right: 0; background: var(--gf-c); }
+.gf-vbar {
+    position: absolute; left: 0; width: 28px; box-sizing: border-box; padding: 5px 2px; overflow: clip; writing-mode: vertical-rl; white-space: nowrap; text-align: left; cursor: pointer;
+    border-radius: 7px; font: inherit; font-size: 11px; font-weight: 600; line-height: 1.1; color: var(--text-dark);
+    background: color-mix(in srgb, var(--gf-c) 24%, var(--surface)); border: 1px solid color-mix(in srgb, var(--gf-c) 75%, var(--surface));
+}
+.gf-vbar .gf-lb { position: static; }
+.gf-vbar.is-approx { border-bottom-style: dotted; }
+.gf-vbar.is-cut-top { border-top-left-radius: 0; border-top-right-radius: 0; border-top-style: dotted; }
+.gf-vbar.is-cut-bottom { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-style: dotted; }
+.gf-vbar.is-selected { outline: 3px solid var(--text-dark); outline-offset: 1px; z-index: 3; }
+.gf-vbar .gf-fill { position: absolute; left: 0; top: 0; bottom: auto; width: 4px; background: var(--gf-c); }
+.gf-vbar:focus-visible, .gf-vdot:focus-visible { outline: 3px solid #2563eb; outline-offset: 1px; z-index: 3; }
+.gf-vdot { position: absolute; left: 32px; right: 6px; display: flex; align-items: flex-start; gap: 4px; padding: 0; border: 0; background: none; font: inherit; font-size: 10.5px; line-height: 1.15; text-align: left; color: var(--text-dark); cursor: pointer; }
+.gf-vdot::before { content: ""; flex: 0 0 10px; width: 10px; height: 10px; margin-top: 1px; border-radius: 50%; background: var(--gf-c); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--gf-c); }
+.gf-vdot span { min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.gf-vdot.is-ok::before { background: var(--progress-green); box-shadow: 0 0 0 1px var(--progress-green); }
+.gf-vdot.is-todo::before { background: #d9822b; box-shadow: 0 0 0 1px #d9822b; }
+.gf-vdot.is-new::before { background: var(--surface); box-shadow: 0 0 0 1px var(--muted-text); }
+.gf-vdot.is-selected { font-weight: 700; }
+.gf-vdot.is-selected::before { box-shadow: 0 0 0 3px var(--text-dark); }
+.gf-vcut { position: absolute; left: 0; right: 0; z-index: 5; border-top: 2px solid var(--text-dark); pointer-events: none; }
+.gf-vcut b { position: absolute; left: 0; top: -10px; width: calc(var(--gf-vgut) - 2px); padding: 1px 0; border-radius: 999px; background: var(--text-dark); color: var(--surface); font-size: 10px; text-align: center; white-space: nowrap; overflow: hidden; }
+.simul-frise-btn { margin-top: 10px; width: 100%; }
+/* Sur téléphone, la fiche laisse plus de place à la frise verticale. */
+.gf-screen.is-vertical .gf-sheet { max-height: 34vh; }
+.gf-screen.is-vertical.has-sheet .gf-view { flex: 1 1 56%; }

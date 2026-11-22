@@ -42,12 +42,14 @@ async function parcourirLesEcrans(page, surChaqueEcran) {
     await page.locator('#tab-atelier').click(); await surChaqueEcran('atelier');
     // La Grande Frise : l'écran, puis la fiche d'une période d'empire (sa voie, ses aires surlignées).
     await page.evaluate(() => openTool('grandefrise', 'screen-tools'));
-    await page.waitForSelector('#gf-view .gf-stage'); await surChaqueEcran('grande frise');
+    await page.waitForSelector('#gf-view .gf-vstage'); await surChaqueEcran('grande frise : verticale (téléphone)');
     await page.evaluate(() => { gfScrollToYear(1450, false); gfSelect('period', gfModel.periods.find(p => p.name === 'Empire ottoman').id); });
     await surChaqueEcran('grande frise : fiche d’une période');
     await page.evaluate(() => { gfOpenSearch(); toolEl('gf-search').value = 'rome'; gfOnSearch(); });
     await surChaqueEcran('grande frise : recherche');
-    await page.evaluate(() => { gfCloseSearch(); showScreen('screen-tools'); });
+    await page.evaluate(() => { gfCloseSearch(); gfSetOrient('h'); gfSelect('period', gfModel.chemin[0].id); });
+    await surChaqueEcran('grande frise : horizontale, fiche d’un monde du Chemin');
+    await page.evaluate(() => { gfSetOrient('auto'); showScreen('screen-tools'); });
     await page.locator('#tab-me').click(); await surChaqueEcran('moi');
     await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-challenge-portrait').click(); await surChaqueEcran('portrait du jour');

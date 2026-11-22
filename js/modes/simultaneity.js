@@ -353,6 +353,16 @@ function renderSimultaneityReveal(q) {
         reveal.appendChild(row);
     });
 
+    // « Voir sur la Grande Frise » : la même date, vue de tout le monde (js/app/frise-monde.js). « Retour » rouvre la partie telle qu'elle était.
+    if (typeof openGrandeFrise === 'function' && typeof q.anchor.date === 'number') {
+        const frise = document.createElement('button');
+        frise.type = 'button';
+        frise.className = 'btn btn-secondary simul-frise-btn';
+        frise.innerText = t('grandefrise.see_on_frise_short');
+        frise.onclick = () => openGrandeFrise(gfCurrentScreenId(), { year: q.anchor.date, event: q.anchor });
+        reveal.appendChild(frise);
+    }
+
     reveal.classList.remove('hidden');
 }
 
