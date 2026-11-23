@@ -86,7 +86,7 @@ function franceRenderSettings() {
         const index = frIdx();
         if (!FranceCore.scopeValid(index, frScope)) frScope = 'metro';
         const options = [['metro', t('france.scope_metro')], ['all', t('france.scope_all')]]
-            .concat(index.regs.map(r => [r.code, t('france.scope_region', { name: r.n })]));
+            .concat(index.regs.filter(r => !r.drom).map(r => [r.code, t('france.scope_region', { name: r.n })]));
         select.replaceChildren(...options.map(([value, label]) => {
             const o = document.createElement('option');
             o.value = value;

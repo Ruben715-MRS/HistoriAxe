@@ -197,4 +197,10 @@ test('formes inconnues et index vide : rien, sans plantage', () => {
     assert.deepEqual(F.generate('nimporte', index, {}), []);
     assert.equal(F.scopeValid(index, '53'), true);
     assert.equal(F.scopeValid(index, 'xx'), false);
+    // Une région d'outre-mer n'a qu'un département : ce n'est pas une portée, on retombe sur la métropole.
+    data.regions.filter(r => r.drom).forEach(r => {
+        assert.equal(F.scopeValid(index, r.code), false, r.n);
+        assert.equal(F.pool(index, r.code, 'hard').length, 96, r.n);
+    });
+    data.regions.filter(r => !r.drom).forEach(r => assert.equal(F.scopeValid(index, r.code), true, r.n));
 });

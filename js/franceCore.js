@@ -68,8 +68,10 @@
         return { deps: data.departements, regs: data.regions, dep: function (c) { return depMap.get(c); }, reg: function (c) { return regMap.get(c); } };
     }
 
+    // Une portée valable : la métropole, tout, ou UNE région de métropole. Une région d'outre-mer n'est pas une portée : elle n'a qu'un département
+    // (« Métropole et outre-mer » les réunit).
     function scopeValid(index, scope) {
-        return scope === 'metro' || scope === 'all' || !!index.reg(scope);
+        return scope === 'metro' || scope === 'all' || (!!index.reg(scope) && !index.reg(scope).drom);
     }
 
     // Les départements d'une portée, bornés par la difficulté (sauf pour une région).
