@@ -18063,3 +18063,141 @@ p.recit-community-badge { margin: 8px 0 0; }
 /* Sur téléphone, la fiche laisse plus de place à la frise verticale. */
 .gf-screen.is-vertical .gf-sheet { max-height: 34vh; }
 .gf-screen.is-vertical.has-sheet .gf-view { flex: 1 1 56%; }
+
+/* =========================================================================
+   Défis cartes et repères (js/modes/geogames.js) : silhouettes, cartes muettes d'empires, curseur de distance.
+   Les couleurs suivent le thème (--gg-*) ; les dessins sont des SVG sans texte.
+   ========================================================================= */
+:root {
+    --gg-shape: #1f2933;
+    --gg-land: #dfe5ea;
+    --gg-sea: #cfe3f3;
+}
+
+:root[data-theme="dark"] {
+    --gg-shape: #e8eef5;
+    --gg-land: #27323f;
+    --gg-sea: #0f1a26;
+}
+
+.gg-visual:empty { display: none; }
+
+.gg-visual {
+    display: flex;
+    justify-content: center;
+    margin: 12px 0;
+}
+
+.gg-shape {
+    display: block;
+    width: min(100%, 320px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+.gg-shape-path { fill: var(--gg-shape); }
+
+.gg-map {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    border-radius: 12px;
+    border: 2px solid var(--border-soft);
+    background: var(--gg-land);
+}
+
+.gg-land { fill: var(--gg-land); }
+.gg-sea { fill: var(--gg-sea); stroke: none; }
+.gg-zone { fill-opacity: 0.72; stroke-width: 3; stroke-linejoin: round; }
+
+/* Deux silhouettes, ou trois ou quatre cartes, côte à côte : des cartes à toucher. */
+.geoquiz-options.gg-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.gg-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid var(--border-soft);
+    background: var(--surface);
+    color: var(--text-dark);
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+@media (hover: hover) {
+    .gg-card:hover:not(:disabled) { border-color: var(--primary-blue); }
+}
+
+.gg-card:disabled { cursor: default; }
+.gg-card.placed { border-color: var(--primary-blue); background: var(--selected-tint); }
+.gg-card.correct { background: rgba(44, 168, 90, 0.14); border-color: #2CA85A; }
+.gg-card.wrong { background: rgba(186, 26, 26, 0.1); border-color: var(--danger-red); }
+.gg-card .gg-shape { width: 100%; }
+.gg-card-map .gg-map { border: 0; border-radius: 8px; }
+
+.gg-caption {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.gg-rank {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    z-index: 1;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-year);
+    font-weight: 700;
+    font-size: 14px;
+    border: 1px dashed var(--muted-text);
+    background: var(--surface);
+    color: var(--muted-text);
+}
+
+.gg-card.placed .gg-rank {
+    border-style: solid;
+    border-color: var(--primary-blue);
+    background: var(--primary-blue);
+    color: var(--text-light);
+}
+
+/* Le curseur de distance. */
+.gg-slider {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.gg-slider-value {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-dark);
+}
+
+.gg-range {
+    width: 100%;
+    min-height: 44px;
+    accent-color: var(--primary-blue);
+}
+
+#gg-credit { margin-top: 16px; }

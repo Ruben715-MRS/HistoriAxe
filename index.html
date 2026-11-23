@@ -858,6 +858,13 @@
                         <small data-i18n="tools.physical_game_desc">Fleuves, mers, détroits, canaux, lacs, déserts et montagnes : on vous donne un nom, vous le placez sur le relief.</small>
                     </span>
                 </button>
+                <button type="button" class="arcade-card" onclick="openGeoGamesMenu('screen-arcade')">
+                    <span class="arcade-card-icon" aria-hidden="true">🧭</span>
+                    <span class="arcade-card-text">
+                        <strong data-i18n="geogames.card_title">Défis cartes et repères</strong>
+                        <small data-i18n="geogames.card_desc">Silhouettes de pays, distances à l'estime, fleuves, lacs et sommets, empires du passé.</small>
+                    </span>
+                </button>
                 <button type="button" class="arcade-card" onclick="openWritingQuizMenu('screen-arcade')">
                     <span class="arcade-card-icon" aria-hidden="true">✍️</span>
                     <span class="arcade-card-text">
@@ -2090,6 +2097,77 @@
             <button type="button" class="btn" onclick="openCitiesMenu()" data-i18n="cities.back">Autres jeux sur les villes</button>
         </div>
         <p class="tool-small" id="cities-credit" data-i18n="cities.credit">Villes et populations : Wikidata (CC0). Les populations sont des estimations d’années différentes ; elles ne servent qu’à départager les plus grandes villes. Rien n’est enregistré.</p>
+    </div>
+
+    <!-- ÉCRAN : DÉFIS CARTES ET REPÈRES (silhouettes, distances, fleuves/lacs/sommets, empires — voir js/modes/geogames.js) -->
+    <div id="screen-geogames" class="list-screen hidden">
+        <button class="back-btn" onclick="ggQuit()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="geogames.title">Défis cartes et repères</h2>
+        <p class="tool-msg" id="gg-status" role="status"></p>
+        <div id="gg-menu" class="geoquiz-menu">
+            <p class="modes-header-subtitle" data-i18n="geogames.menu_intro">Sept défis sur les cartes, les distances, le relief et l'histoire, avec les réglages du Quiz des pays.</p>
+            <div class="geoquiz-settings">
+                <div class="geoquiz-setting" role="group" aria-labelledby="gg-zone-title">
+                    <h3 class="geoquiz-setting-title" id="gg-zone-title" data-i18n="geoquiz.zone_title">Zone</h3>
+                    <div class="geoquiz-chips" id="gg-zone"></div>
+                    <p class="tool-small" data-i18n="geogames.zone_note">La zone ne concerne que les silhouettes et les distances.</p>
+                </div>
+                <div class="geoquiz-setting" role="group" aria-labelledby="gg-level-title">
+                    <h3 class="geoquiz-setting-title" id="gg-level-title" data-i18n="geoquiz.level_title">Difficulté</h3>
+                    <div class="geoquiz-chips" id="gg-level"></div>
+                    <p class="tool-small" id="gg-level-hint"></p>
+                </div>
+                <div class="geoquiz-setting" role="group" aria-labelledby="gg-timer-title">
+                    <h3 class="geoquiz-setting-title" id="gg-timer-title" data-i18n="geoquiz.timer_title">Chrono (temps accordé par question)</h3>
+                    <div class="geoquiz-chips" id="gg-timer-choice"></div>
+                    <p class="tool-small" data-i18n="geoquiz.timer_hint">Sans chrono, on prend son temps. Avec un chrono, chaque question a un temps limité ; répondre vite rapporte un bonus de vitesse, d'autant plus grand que le temps accordé est court. Il ne s'applique ni à la Rafale, ni à la Survie, ni au Pays mystère.</p>
+                </div>
+            </div>
+            <h3 class="geoquiz-setting-title" data-i18n="geogames.group_silhouette">Silhouettes</h3>
+            <button type="button" class="btn" onclick="openGeoGame('name')" data-i18n="geogames.menu_name">Quel est ce pays ? (le contour)</button>
+            <button type="button" class="btn" onclick="openGeoGame('bigger')" data-i18n="geogames.menu_bigger">Taille réelle : lequel est le plus étendu ?</button>
+            <h3 class="geoquiz-setting-title" data-i18n="geogames.group_distance">Distance à l'estime</h3>
+            <button type="button" class="btn" onclick="openGeoGame('km')" data-i18n="geogames.menu_km">Combien de kilomètres entre ces deux villes ?</button>
+            <button type="button" class="btn" onclick="openGeoGame('closest')" data-i18n="geogames.menu_closest">Laquelle de ces villes est la plus proche ?</button>
+            <h3 class="geoquiz-setting-title" data-i18n="geogames.group_relief">Fleuves, lacs et sommets</h3>
+            <button type="button" class="btn" onclick="openGeoGame('relief')" data-i18n="geogames.menu_relief">Embouchures, pays traversés, plus long, plus vaste, plus haut</button>
+            <h3 class="geoquiz-setting-title" data-i18n="geogames.group_history">Histoire</h3>
+            <button type="button" class="btn" onclick="openGeoGame('who')" data-i18n="geogames.menu_who">Devine l'empire : quelle est cette zone ?</button>
+            <button type="button" class="btn" onclick="openGeoGame('order')" data-i18n="geogames.menu_order">Remettre les cartes d'un empire dans l'ordre</button>
+        </div>
+        <div id="gg-play" class="geoquiz-play hidden">
+            <div class="cities-bar">
+                <p class="tool-small" id="gg-progress" aria-live="polite"></p>
+                <p class="tool-small" id="gg-score-now"></p>
+            </div>
+            <div class="geoquiz-timer hidden" id="gg-timer" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Temps restant" data-i18n-attr="aria-label:geoquiz.timer_label">
+                <span class="geoquiz-timer-fill" id="gg-timer-fill"></span>
+                <span class="geoquiz-timer-text" id="gg-timer-text"></span>
+            </div>
+            <div class="geoquiz-card">
+                <p class="geoquiz-ask" id="gg-ask"></p>
+                <p class="tool-small hidden" id="gg-sub"></p>
+            </div>
+            <div class="gg-visual" id="gg-visual"></div>
+            <div class="gg-slider hidden" id="gg-slider">
+                <p class="gg-slider-value" id="gg-range-value" aria-live="polite"></p>
+                <input type="range" class="gg-range" id="gg-range" min="0" max="1000" step="1" value="500" oninput="ggKmUpdate()" aria-label="Distance estimée en kilomètres" data-i18n-attr="aria-label:geogames.km_slider_label">
+                <p class="tool-small" data-i18n="geogames.km_hint">Le curseur est fin pour les courtes distances et large pour les longues. Au clavier : les flèches.</p>
+                <button type="button" class="btn" onclick="ggSubmitKm()" data-i18n="geogames.km_submit">Valider</button>
+            </div>
+            <div class="geoquiz-options" id="gg-options"></div>
+            <p class="tool-small hidden" id="gg-sequence" role="status" aria-live="polite"></p>
+            <button type="button" class="btn hidden" id="gg-reset" onclick="geoGamesResetOrder()" data-i18n="cities.order_reset">Recommencer</button>
+            <p class="geoquiz-feedback" id="gg-feedback" role="status" aria-live="polite"></p>
+            <div class="tool-writing-reveal hidden" id="gg-reveal"></div>
+            <button type="button" class="btn hidden" id="gg-next" onclick="geoGamesNext()"></button>
+        </div>
+        <div id="gg-end" class="geoquiz-end hidden">
+            <p class="geoquiz-score" id="gg-score" tabindex="-1" role="status"></p>
+            <button type="button" class="btn" onclick="geoGamesReplay()" data-i18n="geogames.replay">Rejouer</button>
+            <button type="button" class="btn geoquiz-secondary" onclick="openGeoGamesMenu()" data-i18n="geogames.back">Autres défis</button>
+        </div>
+        <p class="tool-small" id="gg-credit"></p>
     </div>
 
     <!-- ÉCRAN : QUIZ DES ÉCRITURES (voir js/modes/writingquiz.js ; lancé depuis la Salle de jeux ou la fiche de l'Atlas des écritures) -->
@@ -4669,6 +4747,10 @@
     <script src="js/app/citations.js"></script>
     <script src="js/app/countries.js"></script>
     <script src="js/cityGameCore.js"></script>
+    <script src="js/silhouetteCore.js"></script>
+    <script src="js/distanceGameCore.js"></script>
+    <script src="js/reliefQuizCore.js"></script>
+    <script src="js/empireGuessCore.js"></script>
     <script src="js/geoDailyMixCore.js"></script>
     <script src="js/geoWeeklyMixCore.js"></script>
     <script src="js/cityHistoryCore.js"></script>
@@ -4695,6 +4777,7 @@
     <script src="js/modes/writingquiz.js"></script>
     <script src="js/physicalMapsCore.js"></script>
     <script src="js/app/physical-maps.js"></script>
+    <script src="js/modes/geogames.js"></script>
     <script src="js/app/rewards.js"></script>
     <script src="js/app/clio.js"></script>
     <script src="js/app/streak-card.js"></script>

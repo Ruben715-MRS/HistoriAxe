@@ -131,7 +131,7 @@ function geoQuizRenderCommonSettings(prefix) {
             + (info.floored ? ' ' + t('geoquiz.level_floor', { min: core.MIN_POOL }) : '');
     } else {
         hint.textContent = '';
-        countriesLoad().then(ok => { if (ok) { geoQuizRenderSettings(); cityGameRenderSettings(); } });
+        countriesLoad().then(ok => { if (ok) { geoQuizRenderSettings(); cityGameRenderSettings(); geoGamesRenderSettings(); } });
     }
     geoQuizFillChips(prefix + '-timer-choice', core.TIMERS.map(s => ({ value: s, label: t('geoquiz.timer_' + s) })), 'timer', prefs.timer);
 }
@@ -161,6 +161,7 @@ function geoQuizSetPref(key, value, groupId) {
     geoQuizPrefsSave(geoQuizPrefs);
     geoQuizRenderSettings();
     cityGameRenderSettings();
+    geoGamesRenderSettings();
     if (typeof writingQuizRenderSettings === 'function') writingQuizRenderSettings();
     const kept = document.querySelector('#' + groupId + ' .geoquiz-chip[aria-pressed="true"]');
     if (kept) kept.focus({ preventScroll: true });
