@@ -1,0 +1,456 @@
+// =========================================================================
+// === RÉGIONS DU MONDE : ÉTATS AMÉRICAINS, LÄNDER, PROVINCES CANADIENNES, RÉGIONS D'ITALIE, PROVINCES DE CHINE ===
+// =========================================================================
+// Trois formes de dix questions tirées par AdminCore (js/adminCore.js) à partir de assets/geo/admin1-<cc>.json (un fichier par pays, chargé à la demande) :
+//   - « Touchez la zone sur la carte » : une carte muette (MapLibre) ; le clic est jugé par AdminCore (la géométrie de FranceCore) ;
+//   - « Quelle est cette zone ? » : un contour en couleur sur la carte du pays (SVG), quatre noms ;
+//   - « La capitale » : dans les deux sens (« Quelle est la capitale de cet État ? » / « De quel État cette ville est-elle la capitale ? »).
+// Le pays se choisit dans le menu (puces) ; la difficulté et le chrono sont ceux du Quiz des pays (mêmes choix, même enregistrement ; js/modes/geoquiz.js).
+// Même bonus de vitesse que les autres jeux de cartes (CityGameCore.withSpeed). Rien n'est enregistré, sauf le pays choisi. Les zones « far » (l'Alaska et Hawaï)
+// ne sont jamais demandées en « touchez » ; en contour, elles se dessinent seules. Tout ce qui vient des données passe par textContent ou setAttribute.
+
+const AD_ROUNDS = 10;
+const AD_SVG = 'http://www.w3.org/2000/svg';
+const AD_COUNTRY_KEY = 'historiaxe_admin_country';
+
+let adCountry = 'us';
+let adForm = 'locate';
+let adReturn = 'screen-arcade';
+let adIndexes = {};               // cc → index (AdminCore.makeIndex)
+let adLoading = {};
+let adQuestions = [];
+let adIdx = 0;
+let adScore = 0;
+let adAnswered = false;
+let adSeconds = 0;
+let adTimerId = null;
+let adTimerStart = 0;
+let adMap = null;
+let adMapReady = false;
+let adMapQueue = [];
+let adMapCountry = null;          // le pays dont les contours sont posés sur la carte
+let adFrames = {};
+let adPaths = {};
+
+function adEl(id) { return document.getElementById('ad-' + id); }
+function adIndex() { return adIndexes[adCountry]; }
+function adItem(id) { return adIndex().item(id); }
+function adFeature(id) { return adIndex().features.find(f => f.properties.id === id); }
+
+// --- Les données ------------------------------------------------------------------------------------
+
+function adLoad(cc) {
+    if (adIndexes[cc]) return Promise.resolve(true);
+    if (!adLoading[cc]) {
+        adLoading[cc] = fetch('assets/geo/admin1-' + cc + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(d => { adIndexes[cc] = AdminCore.makeIndex(d); return true; })
+            .catch(() => { adLoading[cc] = null; return false; });
+    }
+    return adLoading[cc];
+}
+
+// --- Le menu ----------------------------------------------------------------------------------------
+
+function openAdminMenu(from) {
+    if (from) adReturn = from;
+    try { const saved = localStorage.getItem(AD_COUNTRY_KEY); if (saved && AdminCore.COUNTRIES.includes(saved)) adCountry = saved; } catch (e) { /* stockage indisponible */ }
+    showScreen('screen-admin', 'forward');
+    adminRenderSettings();
+    adShowPanel('menu');
+    adLoad(adCountry).then(ok => { if (ok) adminRenderSettings(); });
+}
+
+// Le pays (puces), la difficulté et le chrono (puces du Quiz des pays).
+function adminRenderSettings() {
+    if (!adEl('level')) return;
+    const prefs = geoQuizPrefsNow();
+    const core = GeoQuizSessionCore;
+    geoQuizFillChips('ad-level', Object.keys(core.LEVELS).map(k => ({ value: k, label: t('geoquiz.level_' + k) })), 'level', prefs.level);
+    geoQuizFillChips('ad-timer-choice', core.TIMERS.map(s => ({ value: s, label: t('geoquiz.timer_' + s) })), 'timer', prefs.timer);
+    adEl('country').replaceChildren(...AdminCore.COUNTRIES.map(cc => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'geoquiz-chip';
+        btn.textContent = t('admin.country_' + cc);
+        btn.setAttribute('aria-pressed', cc === adCountry ? 'true' : 'false');
+        btn.onclick = () => adminSetCountry(cc);
+        return btn;
+    }));
+    adEl('country-hint').textContent = adIndexes[adCountry]
+        ? t('admin.country_hint', { n: adIndexes[adCountry].items.length, units: t('admin.units_' + adCountry) })
+        : '';
+}
+
+function adminSetCountry(cc) {
+    adCountry = cc;
+    try { localStorage.setItem(AD_COUNTRY_KEY, cc); } catch (e) { /* sans importance */ }
+    adminRenderSettings();
+    adLoad(cc).then(ok => { if (ok) adminRenderSettings(); });
+    const kept = document.querySelector('#ad-country .geoquiz-chip[aria-pressed="true"]');
+    if (kept) kept.focus({ preventScroll: true });
+}
+
+function adShowPanel(which) {
+    adStopTimer();
+    adEl('menu').classList.toggle('hidden', which !== 'menu');
+    adEl('status').classList.toggle('hidden', which !== 'status');
+    adEl('play').classList.toggle('hidden', which !== 'play');
+    adEl('end').classList.toggle('hidden', which !== 'end');
+}
+
+function adminQuit() {
+    adStopTimer();
+    if (!adEl('menu').classList.contains('hidden')) { showScreen(adReturn, 'back'); return; }
+    openAdminMenu();
+}
+
+// --- Le lancement -----------------------------------------------------------------------------------
+
+function openAdminGame(form) {
+    if (AdminCore.FORMS.indexOf(form) === -1) return;
+    adForm = form;
+    showScreen('screen-admin', 'forward');
+    adShowPanel('status');
+    const status = adEl('status');
+    status.textContent = t('tools.countries_loading');
+    const needsMap = form === 'locate';
+    Promise.all([adLoad(adCountry), needsMap ? atlasLoadLibrary() : Promise.resolve(true)]).then(([dataOk, libOk]) => {
+        if (!dataOk) { status.textContent = t('admin.error'); return; }
+        if (!libOk) { status.textContent = t('tools.countries_no_map'); return; }
+        if (needsMap && !adEnsureMap()) { status.textContent = t('tools.countries_no_webgl'); return; }
+        adStart();
+    });
+}
+
+function adStart() {
+    const prefs = GeoQuizSessionCore.normalizePrefs(geoQuizPrefsNow());
+    const questions = AdminCore.generate(adForm, adIndex(), { level: prefs.level, count: AD_ROUNDS });
+    if (!questions.length) { adEl('status').textContent = t('admin.none'); return; }
+    adQuestions = questions;
+    adSeconds = prefs.timer;
+    adIdx = 0;
+    adScore = 0;
+    adEl('status').textContent = '';
+    adEl('credit').textContent = t('admin.credit') + ' ' + t('admin.credit_' + adCountry);
+    adShowPanel('play');
+    adRender();
+}
+
+function adminReplay() { openAdminGame(adForm); }
+
+// --- Une question -----------------------------------------------------------------------------------
+
+function adTexts(q) {
+    const cc = adCountry;
+    if (q.ask === 'locate') return { ask: t('admin.ask_locate_' + cc), sub: t('admin.sub_' + cc, { name: adItem(q.target).n }) };
+    if (q.ask === 'shape') return { ask: t('admin.ask_shape_' + cc), sub: '' };
+    return q.sub === 'r2c'
+        ? { ask: t('admin.ask_r2c_' + cc), sub: t('admin.sub_' + cc, { name: adItem(q.target).n }) }
+        : { ask: t('admin.ask_c2r_' + cc), sub: t('admin.sub_city', { name: adItem(q.target).cap.n }) };
+}
+
+function adOptionLabel(q, id) {
+    return q.ask === 'capital' && q.sub === 'r2c' ? adItem(id).cap.n : adItem(id).n;
+}
+
+function adAnswerLabel(q) { return adOptionLabel(q, q.answer); }
+
+function adRender() {
+    const q = adQuestions[adIdx];
+    adAnswered = false;
+    adEl('progress').textContent = t('admin.progress', { n: adIdx + 1, total: adQuestions.length });
+    adEl('score-now').textContent = t('admin.score_now', { score: adScore });
+    const texts = adTexts(q);
+    adEl('ask').textContent = texts.ask;
+    adEl('sub').textContent = texts.sub;
+    adEl('sub').classList.toggle('hidden', !texts.sub);
+    adEl('feedback').textContent = '';
+    adEl('reveal').classList.add('hidden');
+    adEl('reveal').replaceChildren();
+    adEl('next').classList.add('hidden');
+    adEl('visual').replaceChildren();
+    adEl('options').replaceChildren();
+    const onMap = q.ask === 'locate';
+    adEl('map-wrap').classList.toggle('hidden', !onMap);
+    adEl('options').classList.toggle('hidden', onMap);
+    if (onMap) adResetMap();
+    else {
+        if (q.ask === 'shape') adEl('visual').replaceChildren(adShapeSvg(q));
+        adEl('options').replaceChildren(...q.options.map(id => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-option';
+            btn.dataset.key = id;
+            btn.textContent = adOptionLabel(q, id);
+            btn.onclick = () => adPick(q, id);
+            return btn;
+        }));
+    }
+    adStartTimer();
+}
+
+// --- Le contour en couleur --------------------------------------------------------------------------
+
+function adSvg(viewBox, label) {
+    const svg = document.createElementNS(AD_SVG, 'svg');
+    svg.setAttribute('viewBox', viewBox);
+    svg.setAttribute('focusable', 'false');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', label);
+    return svg;
+}
+
+function adPath(d, className) {
+    const path = document.createElementNS(AD_SVG, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('class', className);
+    path.setAttribute('fill-rule', 'evenodd');
+    return path;
+}
+
+// Le cadre du pays (toutes les zones qui ne sont pas « far »), calculé une fois.
+function adFrame() {
+    if (!adFrames[adCountry]) {
+        adFrames[adCountry] = AdminCore.frameOf(adIndex().items.filter(it => !it.far).map(it => adFeature(it.id).geometry), 0.04);
+    }
+    return adFrames[adCountry];
+}
+
+function adPathFor(id, frame, frameKey) {
+    const key = adCountry + ':' + id + ':' + frameKey;
+    if (!adPaths[key]) adPaths[key] = AdminCore.pathOf(adFeature(id).geometry, frame);
+    return adPaths[key];
+}
+
+// Une zone du pays : tout le pays en tons discrets, la zone demandée en couleur. Une zone « far » : elle seule.
+function adShapeSvg(q) {
+    const label = t('admin.shape_label');
+    const item = adItem(q.target);
+    if (item.far) {
+        const frame = AdminCore.frameOf([adFeature(q.target).geometry], 0.12);
+        const vb = AdminCore.viewBoxOf(frame);
+        const svg = adSvg('0 0 ' + vb.w + ' ' + vb.h, label);
+        svg.setAttribute('class', 'fr-svg fr-svg-alone');
+        svg.appendChild(adPath(AdminCore.pathOf(adFeature(q.target).geometry, frame), 'fr-hit'));
+        return svg;
+    }
+    const frame = adFrame();
+    const vb = AdminCore.viewBoxOf(frame);
+    const svg = adSvg('0 0 ' + vb.w + ' ' + vb.h, label);
+    svg.setAttribute('class', 'fr-svg');
+    adIndex().items.forEach(it => {
+        if (it.far || it.id === q.target) return;
+        svg.appendChild(adPath(adPathFor(it.id, frame, 'main'), 'fr-zone'));
+    });
+    svg.appendChild(adPath(adPathFor(q.target, frame, 'main'), 'fr-hit'));
+    return svg;
+}
+
+// --- Les réponses -----------------------------------------------------------------------------------
+
+function adAward(base, max) {
+    const points = CityGameCore.withSpeed(base, max, adRemaining(), adSeconds);
+    adScore += points;
+    return points;
+}
+
+function adPick(q, id) {
+    if (adAnswered) return;
+    const correct = id === q.answer;
+    const points = adAward(correct ? 100 : 0, 100);
+    Array.from(adEl('options').children).forEach(btn => {
+        btn.disabled = true;
+        if (btn.dataset.key === q.answer) btn.classList.add('correct');
+        else if (btn.dataset.key === id) btn.classList.add('wrong');
+    });
+    adEl('feedback').textContent = correct ? t('admin.right', { points: points }) : t('admin.wrong', { answer: adAnswerLabel(q) });
+    adReveal(q);
+    adShowNext();
+}
+
+function adTimeout() {
+    const q = adQuestions[adIdx];
+    Array.from(adEl('options').children).forEach(btn => { btn.disabled = true; });
+    adEl('feedback').textContent = t('admin.timeout', { answer: adAnswerLabel(q) });
+    if (q.ask === 'locate') adShowTarget(q, null);
+    adReveal(q);
+    adShowNext();
+}
+
+// La fiche de la zone : ce qu'on retient (nom, capitale, superficie).
+function adReveal(q) {
+    const item = adItem(q.target);
+    const box = adEl('reveal');
+    const heading = document.createElement('p');
+    heading.className = 'tool-small';
+    heading.textContent = item.n;
+    const list = document.createElement('ul');
+    list.className = 'tool-area-reveal-list';
+    [[t('admin.row_capital'), item.cap.n], [t('admin.row_area'), RankOrderCore.amountText('area', item.area)]].forEach(([label, value]) => {
+        const li = document.createElement('li');
+        const strong = document.createElement('strong');
+        strong.textContent = label;
+        li.append(strong, document.createTextNode(' — ' + value));
+        list.append(li);
+    });
+    box.replaceChildren(heading, list);
+    box.classList.remove('hidden');
+}
+
+function adShowNext() {
+    adAnswered = true;
+    adStopTimer();
+    const last = adIdx === adQuestions.length - 1;
+    const next = adEl('next');
+    next.textContent = t(last ? 'geoquiz.finish' : 'geoquiz.next');
+    next.classList.remove('hidden');
+    next.focus({ preventScroll: true });
+}
+
+function adminNext() {
+    adIdx++;
+    if (adIdx >= adQuestions.length) { adEnd(); return; }
+    adRender();
+}
+
+function adEnd() {
+    adShowPanel('end');
+    const max = adQuestions.length * 100;
+    adEl('score').textContent = adSeconds ? t('admin.score_timed', { score: adScore }) : t('admin.score_end', { score: adScore, max: max });
+    adEl('score').focus({ preventScroll: true });
+}
+
+// --- « Touchez la zone sur la carte » ---------------------------------------------------------------
+
+function adBounds() {
+    const b = adIndex().bounds;
+    return [[b[0], b[1]], [b[2], b[3]]];
+}
+
+// La carte, créée une seule fois. Renvoie null sans WebGL. Aucun nom n'y figure : pas de couche de texte.
+function adEnsureMap() {
+    if (adMap) return adMap;
+    const theme = countriesTheme();
+    try {
+        adMap = new maplibregl.Map({
+            container: 'ad-map',
+            style: { version: 8, sources: {}, layers: [{ id: 'ocean', type: 'background', paint: { 'background-color': COUNTRIES_OCEAN[theme] } }] },
+            bounds: adBounds(),
+            fitBoundsOptions: { padding: 6 },
+            minZoom: 1,
+            maxZoom: 11,
+            renderWorldCopies: false,
+            attributionControl: false,
+            dragRotate: false,
+            pitchWithRotate: false
+        });
+    } catch (e) {
+        adMap = null;
+        return null;
+    }
+    adMap.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    adMap.touchZoomRotate.disableRotation();
+    adMap.on('load', () => {
+        const empty = { type: 'FeatureCollection', features: [] };
+        adMap.addSource('ad-zones', { type: 'geojson', data: empty });
+        adMap.addLayer({ id: 'ad-fill', type: 'fill', source: 'ad-zones', paint: { 'fill-color': CITIES_FILL[theme], 'fill-opacity': 1 } });
+        adMap.addLayer({ id: 'ad-line', type: 'line', source: 'ad-zones', paint: { 'line-color': theme === 'dark' ? '#0f1a26' : '#ffffff', 'line-width': 0.8 } });
+        adMap.addSource('ad-good', { type: 'geojson', data: empty });
+        adMap.addLayer({ id: 'ad-good-fill', type: 'fill', source: 'ad-good', paint: { 'fill-color': '#15803d', 'fill-opacity': 0.75 } });
+        adMap.addSource('ad-bad', { type: 'geojson', data: empty });
+        adMap.addLayer({ id: 'ad-bad-fill', type: 'fill', source: 'ad-bad', paint: { 'fill-color': '#c2410c', 'fill-opacity': 0.6 } });
+        adMapReady = true;
+        adMapQueue.splice(0).forEach(fn => fn());
+    });
+    adMap.on('click', e => adTap(e.lngLat.lng, e.lngLat.lat));
+    adMap.on('error', () => {});
+    // Au clavier : Entrée ou Espace pose le repère au centre de la carte ; les flèches et +/− déplacent et zooment, nativement.
+    const container = adEl('map');
+    container.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target === container) {
+            e.preventDefault();
+            const c = adMap.getCenter();
+            adTap(c.lng, c.lat);
+        }
+    });
+    return adMap;
+}
+
+function adMapWhenReady(fn) {
+    if (adMapReady) fn(); else adMapQueue.push(fn);
+}
+
+// La carte au début d'une question : les contours du pays (hors zones « far »), vue sur le pays, rien de coloré.
+function adResetMap() {
+    adMapWhenReady(() => {
+        const empty = { type: 'FeatureCollection', features: [] };
+        adMap.resize();
+        if (adMapCountry !== adCountry) {
+            const near = adIndex().features.filter(f => !adItem(f.properties.id).far);
+            adMap.getSource('ad-zones').setData({ type: 'FeatureCollection', features: near });
+            adMapCountry = adCountry;
+        }
+        adMap.fitBounds(adBounds(), { padding: 6, duration: 0 });
+        adMap.getSource('ad-good').setData(empty);
+        adMap.getSource('ad-bad').setData(empty);
+    });
+}
+
+// La bonne zone en vert, la zone touchée en orange si elle est autre.
+function adShowTarget(q, tappedId) {
+    adMapWhenReady(() => {
+        const one = id => ({ type: 'FeatureCollection', features: id ? [adFeature(id)] : [] });
+        adMap.getSource('ad-good').setData(one(q.target));
+        adMap.getSource('ad-bad').setData(one(tappedId && tappedId !== q.target ? tappedId : null));
+    });
+}
+
+// Un clic : dans le bon contour, 100 points ; à côté, un peu selon la distance au contour.
+function adTap(lon, lat) {
+    if (adAnswered || adQuestions[adIdx].ask !== 'locate' || adEl('play').classList.contains('hidden')) return;
+    const q = adQuestions[adIdx];
+    const near = adIndex().features.filter(f => !adItem(f.properties.id).far);
+    const tapped = AdminCore.featureAt(near, lon, lat);
+    const km = AdminCore.distanceToGeometry(adFeature(q.target).geometry, lon, lat);
+    const points = adAward(AdminCore.touchPoints(km), 100);
+    adShowTarget(q, tapped);
+    let text;
+    if (tapped === q.target) text = t('admin.locate_right', { points: points });
+    else if (tapped) text = t('admin.locate_wrong', { name: adItem(tapped).n, km: Math.round(km), points: points });
+    else text = t('admin.locate_sea', { km: Math.round(km), points: points });
+    adEl('feedback').textContent = text;
+    adReveal(q);
+    adShowNext();
+}
+
+// --- Le chrono (celui du Quiz des pays) ---------------------------------------------------------------
+
+function adStartTimer() {
+    adStopTimer();
+    adEl('timer').classList.toggle('hidden', !adSeconds);
+    if (!adSeconds) return;
+    adTimerStart = performance.now();
+    adTimerTick();
+    adTimerId = setInterval(adTimerTick, 100);
+}
+
+function adStopTimer() {
+    if (adTimerId !== null) clearInterval(adTimerId);
+    adTimerId = null;
+}
+
+function adRemaining() {
+    if (!adSeconds) return null;
+    return Math.max(0, Math.min(1, 1 - (performance.now() - adTimerStart) / 1000 / adSeconds));
+}
+
+function adTimerTick() {
+    const remaining = adRemaining();
+    if (remaining === null) return;
+    const box = adEl('timer');
+    adEl('timer-fill').style.width = (remaining * 100).toFixed(1) + '%';
+    adEl('timer-text').textContent = t('geoquiz.timer_seconds', { n: Math.ceil(remaining * adSeconds) });
+    box.setAttribute('aria-valuenow', String(Math.round(remaining * 100)));
+    box.classList.toggle('is-low', remaining <= 0.25);
+    if (remaining <= 0 && !adAnswered) adTimeout();
+}

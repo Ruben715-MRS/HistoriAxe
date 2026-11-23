@@ -858,6 +858,13 @@
                         <small data-i18n="tools.physical_game_desc">Fleuves, mers, détroits, canaux, lacs, déserts et montagnes : on vous donne un nom, vous le placez sur le relief.</small>
                     </span>
                 </button>
+                <button type="button" class="arcade-card" onclick="openAdminMenu('screen-arcade')">
+                    <span class="arcade-card-icon" aria-hidden="true">🌍</span>
+                    <span class="arcade-card-text">
+                        <strong data-i18n="admin.card_title">Régions du monde</strong>
+                        <small data-i18n="admin.card_desc">États américains, Länder, provinces du Canada, régions d'Italie, provinces de Chine : cartes, contours et capitales.</small>
+                    </span>
+                </button>
                 <button type="button" class="arcade-card" onclick="openFranceMenu('screen-arcade')">
                     <span class="arcade-card-icon" aria-hidden="true">🇫🇷</span>
                     <span class="arcade-card-text">
@@ -2104,6 +2111,68 @@
             <button type="button" class="btn" onclick="openCitiesMenu()" data-i18n="cities.back">Autres jeux sur les villes</button>
         </div>
         <p class="tool-small" id="cities-credit" data-i18n="cities.credit">Villes et populations : Wikidata (CC0). Les populations sont des estimations d’années différentes ; elles ne servent qu’à départager les plus grandes villes. Rien n’est enregistré.</p>
+    </div>
+
+    <!-- ÉCRAN : RÉGIONS DU MONDE (États américains, Länder, provinces canadiennes, régions d'Italie, provinces de Chine — voir js/modes/admin.js) -->
+    <div id="screen-admin" class="list-screen hidden">
+        <button class="back-btn" onclick="adminQuit()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="admin.title">Régions du monde</h2>
+        <p class="tool-msg" id="ad-status" role="status"></p>
+        <div id="ad-menu" class="geoquiz-menu">
+            <p class="modes-header-subtitle" data-i18n="admin.menu_intro">Trois jeux sur les États, les Länder, les provinces et les régions de cinq pays.</p>
+            <div class="geoquiz-settings">
+                <div class="geoquiz-setting" role="group" aria-labelledby="ad-country-title">
+                    <h3 class="geoquiz-setting-title" id="ad-country-title" data-i18n="admin.country_title">Pays</h3>
+                    <div class="geoquiz-chips" id="ad-country"></div>
+                    <p class="tool-small" id="ad-country-hint"></p>
+                </div>
+                <div class="geoquiz-setting" role="group" aria-labelledby="ad-level-title">
+                    <h3 class="geoquiz-setting-title" id="ad-level-title" data-i18n="geoquiz.level_title">Difficulté</h3>
+                    <div class="geoquiz-chips" id="ad-level"></div>
+                    <p class="tool-small" data-i18n="admin.level_note">Toutes les zones du pays sont posées, quelle que soit la difficulté ; en difficile, les fausses réponses sont les zones voisines.</p>
+                </div>
+                <div class="geoquiz-setting" role="group" aria-labelledby="ad-timer-title">
+                    <h3 class="geoquiz-setting-title" id="ad-timer-title" data-i18n="geoquiz.timer_title">Chrono (temps accordé par question)</h3>
+                    <div class="geoquiz-chips" id="ad-timer-choice"></div>
+                    <p class="tool-small" data-i18n="geoquiz.timer_hint">Sans chrono, on prend son temps. Avec un chrono, chaque question a un temps limité ; répondre vite rapporte un bonus de vitesse, d'autant plus grand que le temps accordé est court. Il ne s'applique ni à la Rafale, ni à la Survie, ni au Pays mystère.</p>
+                </div>
+            </div>
+            <button type="button" class="btn" onclick="openAdminGame('locate')" data-i18n="admin.menu_locate">Touchez la zone sur la carte</button>
+            <button type="button" class="btn" onclick="openAdminGame('shape')" data-i18n="admin.menu_shape">Quelle est cette zone ? (le contour)</button>
+            <button type="button" class="btn" onclick="openAdminGame('capital')" data-i18n="admin.menu_capital">Les capitales</button>
+        </div>
+        <div id="ad-play" class="geoquiz-play hidden">
+            <div class="cities-bar">
+                <p class="tool-small" id="ad-progress" aria-live="polite"></p>
+                <p class="tool-small" id="ad-score-now"></p>
+            </div>
+            <div class="geoquiz-timer hidden" id="ad-timer" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Temps restant" data-i18n-attr="aria-label:geoquiz.timer_label">
+                <span class="geoquiz-timer-fill" id="ad-timer-fill"></span>
+                <span class="geoquiz-timer-text" id="ad-timer-text"></span>
+            </div>
+            <div class="geoquiz-card">
+                <p class="geoquiz-ask" id="ad-ask"></p>
+                <p class="gg-sub" id="ad-sub"></p>
+            </div>
+            <div class="gg-visual" id="ad-visual"></div>
+            <div id="ad-map-wrap" class="hidden">
+                <div class="cities-map-frame">
+                    <div id="ad-map" class="tool-countries-map geoquiz-map" tabindex="0" role="application" aria-label="Carte du pays : touchez la zone demandée" data-i18n-attr="aria-label:admin.map_label"></div>
+                    <div class="cities-crosshair" aria-hidden="true"></div>
+                </div>
+                <p class="tool-small" data-i18n="admin.map_hint">Zoomez avec + et − ou en pinçant. Au clavier : les flèches déplacent la carte, Entrée pose le repère au centre.</p>
+            </div>
+            <div class="geoquiz-options" id="ad-options"></div>
+            <p class="geoquiz-feedback" id="ad-feedback" role="status" aria-live="polite"></p>
+            <div class="tool-writing-reveal hidden" id="ad-reveal"></div>
+            <button type="button" class="btn hidden" id="ad-next" onclick="adminNext()"></button>
+        </div>
+        <div id="ad-end" class="geoquiz-end hidden">
+            <p class="geoquiz-score" id="ad-score" tabindex="-1" role="status"></p>
+            <button type="button" class="btn" onclick="adminReplay()" data-i18n="admin.replay">Rejouer</button>
+            <button type="button" class="btn geoquiz-secondary" onclick="openAdminMenu()" data-i18n="admin.back">Autres jeux sur les régions du monde</button>
+        </div>
+        <p class="tool-small" id="ad-credit"></p>
     </div>
 
     <!-- ÉCRAN : RÉGIONS ET DÉPARTEMENTS DE FRANCE (voir js/modes/france.js) -->
@@ -4854,8 +4923,10 @@
     <script src="js/physicalMapsCore.js"></script>
     <script src="js/app/physical-maps.js"></script>
     <script src="js/franceCore.js"></script>
+    <script src="js/adminCore.js"></script>
     <script src="js/modes/geogames.js"></script>
     <script src="js/modes/france.js"></script>
+    <script src="js/modes/admin.js"></script>
     <script src="js/app/rewards.js"></script>
     <script src="js/app/clio.js"></script>
     <script src="js/app/streak-card.js"></script>

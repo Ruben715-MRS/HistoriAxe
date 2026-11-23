@@ -163,6 +163,7 @@ function geoQuizSetPref(key, value, groupId) {
     cityGameRenderSettings();
     geoGamesRenderSettings();
     franceRenderSettings();
+    adminRenderSettings();
     if (typeof writingQuizRenderSettings === 'function') writingQuizRenderSettings();
     const kept = document.querySelector('#' + groupId + ' .geoquiz-chip[aria-pressed="true"]');
     if (kept) kept.focus({ preventScroll: true });
