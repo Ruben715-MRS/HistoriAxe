@@ -113,8 +113,7 @@ function wqAsk(q) {
 }
 
 function wqRender() {
-    // Chaque question repart du haut de l'écran : sinon, après « Question suivante », on reste en bas de la page et on voit mal le contour ou la carte.
-    document.getElementById('screen-writingquiz').scrollTop = 0;
+    scrollGameToProgress('screen-writingquiz', 'wq-progress');
     const q = wqQuestions[wqIndex];
     wqAnswered = false;
     wqSequence = [];

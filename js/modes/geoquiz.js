@@ -291,8 +291,7 @@ function geoQuizUpdateHead() {
 
 // Montre ce que la forme de la question demande, et cache le reste.
 function geoQuizRender() {
-    // Chaque question repart du haut de l'écran : sinon, après « Question suivante », on reste en bas de la page et on voit mal le contour ou la carte.
-    document.getElementById('screen-geoquiz').scrollTop = 0;
+    scrollGameToProgress('screen-geoquiz', 'geoquiz-progress');
     const q = geoQuizQuestions[geoQuizIndex];
     const kind = q.kind;
     const onMap = kind === 'map' || kind === 'mapname';

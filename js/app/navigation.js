@@ -87,6 +87,18 @@ function backFromSubcategories() {
 // parfois vers un écran resté vide (voir showScreen ci-dessous).
 let pendingFadeSwitch = null;
 
+// Une nouvelle question d'un jeu remonte l'écran à sa ligne « Question 2 sur 10 · points », juste sous le bouton retour : après une réponse, la page a défilé vers la
+// correction et le bouton « Question suivante », et la question (un contour, une carte) doit se voir entière. `progressId` : l'élément « Question n sur N ».
+function scrollGameToProgress(screenId, progressId) {
+    const screen = document.getElementById(screenId);
+    const progress = document.getElementById(progressId);
+    if (!screen) return;
+    if (!progress) { screen.scrollTop = 0; return; }
+    const BACK_BUTTON_ROOM = 64;   // le bouton retour flotte en haut à gauche : on laisse sa place
+    const top = progress.getBoundingClientRect().top - screen.getBoundingClientRect().top + screen.scrollTop - BACK_BUTTON_ROOM;
+    screen.scrollTop = Math.max(0, top);
+}
+
 function showScreen(screenId, direction) {
     // Un écran qui n'existe pas (ou plus) : on reste où l'on est, plutôt que de tout masquer et de laisser une page vide.
     if (!document.getElementById(screenId)) return;

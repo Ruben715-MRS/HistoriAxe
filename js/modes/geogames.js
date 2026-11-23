@@ -247,8 +247,7 @@ function ggMapSvg(entity, snapshot, frame, label) {
 function ggRowMode(on) { ggEl('options').classList.toggle('gg-row', on); }
 
 function ggRender() {
-    // Chaque question repart du haut de l'écran : sinon, après « Question suivante », on reste en bas de la page et on voit mal le contour ou la carte.
-    document.getElementById('screen-geogames').scrollTop = 0;
+    scrollGameToProgress('screen-geogames', 'gg-progress');
     const q = ggQuestions[ggIndex];
     ggAnswered = false;
     ggSequence = [];
