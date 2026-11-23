@@ -1,0 +1,921 @@
+{
+ "v": 1,
+ "source": "Rédigé à la main (contenu à relire par un enseignant) ; les pays sont ceux de assets/geo/countries-facts.json (codes ISO 3166-1 alpha-2).",
+ "cities": [
+  {
+   "old": "Byzance",
+   "new": "Istanbul",
+   "cc": "TR",
+   "era": "jusqu'en 330",
+   "tier": 2,
+   "note": "Colonie grecque fondée vers 660 av. J.-C. ; l'empereur Constantin en fait en 330 sa capitale, sous le nom de Constantinople. Istanbul est le nom officiel depuis 1930."
+  },
+  {
+   "old": "Constantinople",
+   "new": "Istanbul",
+   "cc": "TR",
+   "era": "330 – 1930",
+   "tier": 1,
+   "note": "Capitale de l'Empire romain d'Orient (byzantin), puis de l'Empire ottoman après la prise de la ville en 1453. Le nom officiel Istanbul date de 1930."
+  },
+  {
+   "old": "Smyrne",
+   "new": "Izmir",
+   "cc": "TR",
+   "era": "nom grec et français",
+   "tier": 2,
+   "note": "Grand port de la mer Égée, grecque dans l'Antiquité puis ottomane. Smyrne est le nom grec et français ; la ville s'appelle Izmir en turc, nom officialisé vers 1930."
+  },
+  {
+   "old": "Angora",
+   "new": "Ankara",
+   "cc": "TR",
+   "era": "jusqu'en 1930",
+   "tier": 3,
+   "note": "Nom européen d'Ankara, capitale de la Turquie depuis 1923 (le mot « angora » vient du nom de la ville)."
+  },
+  {
+   "old": "Andrinople",
+   "new": "Edirne",
+   "cc": "TR",
+   "era": "nom français",
+   "tier": 3,
+   "note": "Ville de Thrace, capitale de l'Empire ottoman de 1365 à 1453 ; Edirne en turc."
+  },
+  {
+   "old": "Salonique",
+   "new": "Thessalonique",
+   "cc": "GR",
+   "era": "nom français courant",
+   "tier": 2,
+   "note": "Deuxième ville de Grèce, ottomane jusqu'en 1912 ; Thessalonique (Thessaloníki) est le nom grec."
+  },
+  {
+   "old": "Christiania",
+   "new": "Oslo",
+   "cc": "NO",
+   "era": "1624 – 1925",
+   "tier": 2,
+   "note": "Après un incendie, le roi Christian IV refonde la ville en 1624 et lui donne son nom ; elle reprend le nom d'Oslo en 1925."
+  },
+  {
+   "old": "Leningrad",
+   "new": "Saint-Pétersbourg",
+   "cc": "RU",
+   "era": "1924 – 1991",
+   "tier": 1,
+   "note": "Fondée en 1703 par Pierre le Grand ; Petrograd en 1914, Leningrad de 1924 à 1991, puis de nouveau Saint-Pétersbourg après un référendum en 1991."
+  },
+  {
+   "old": "Petrograd",
+   "new": "Saint-Pétersbourg",
+   "cc": "RU",
+   "era": "1914 – 1924",
+   "tier": 2,
+   "note": "Nom russifié de Saint-Pétersbourg au début de la Première Guerre mondiale (le nom d'origine sonnait allemand). La révolution de 1917 s'y déroule."
+  },
+  {
+   "old": "Stalingrad",
+   "new": "Volgograd",
+   "cc": "RU",
+   "era": "1925 – 1961",
+   "tier": 1,
+   "note": "Nommée Tsaritsyne jusqu'en 1925. La bataille de Stalingrad (1942-1943) est le tournant de la guerre à l'Est ; la ville devient Volgograd en 1961, pendant la déstalinisation."
+  },
+  {
+   "old": "Königsberg",
+   "new": "Kaliningrad",
+   "cc": "RU",
+   "era": "jusqu'en 1946",
+   "tier": 1,
+   "note": "Capitale de la Prusse-Orientale, allemande jusqu'en 1945 ; annexée par l'URSS et renommée Kaliningrad en 1946. Aujourd'hui enclave russe entre la Pologne et la Lituanie."
+  },
+  {
+   "old": "Gorki",
+   "new": "Nijni Novgorod",
+   "cc": "RU",
+   "era": "1932 – 1990",
+   "tier": 2,
+   "note": "Rebaptisée en hommage à l'écrivain Maxime Gorki, né dans la ville."
+  },
+  {
+   "old": "Sverdlovsk",
+   "new": "Iekaterinbourg",
+   "cc": "RU",
+   "era": "1924 – 1991",
+   "tier": 3,
+   "note": "C'est à Iekaterinbourg que la famille du tsar Nicolas II est exécutée en 1918."
+  },
+  {
+   "old": "Kouïbychev",
+   "new": "Samara",
+   "cc": "RU",
+   "era": "1935 – 1991",
+   "tier": 3,
+   "note": "Nom soviétique de Samara, sur la Volga."
+  },
+  {
+   "old": "Dantzig",
+   "new": "Gdańsk",
+   "cc": "PL",
+   "era": "jusqu'en 1945",
+   "tier": 1,
+   "note": "Ville libre de Dantzig sous protection de la Société des Nations (1920-1939) ; polonaise sous le nom de Gdańsk depuis 1945. Berceau du syndicat Solidarność en 1980."
+  },
+  {
+   "old": "Breslau",
+   "new": "Wrocław",
+   "cc": "PL",
+   "era": "jusqu'en 1945",
+   "tier": 2,
+   "note": "Ville allemande de Silésie jusqu'en 1945 ; polonaise après le déplacement des frontières, sa population allemande étant expulsée."
+  },
+  {
+   "old": "Stettin",
+   "new": "Szczecin",
+   "cc": "PL",
+   "era": "jusqu'en 1945",
+   "tier": 2,
+   "note": "Port allemand de Poméranie, polonais depuis 1945."
+  },
+  {
+   "old": "Lemberg",
+   "new": "Lviv",
+   "cc": "UA",
+   "era": "sous l'Autriche-Hongrie",
+   "tier": 3,
+   "note": "Nom allemand de la capitale de Galicie sous les Habsbourg ; Lwów en polonais (jusqu'en 1939), Lviv en ukrainien."
+  },
+  {
+   "old": "Presbourg",
+   "new": "Bratislava",
+   "cc": "SK",
+   "era": "nom français",
+   "tier": 3,
+   "note": "Capitale de la Hongrie royale de 1536 à 1783, où se faisaient couronner les rois de Hongrie ; capitale de la Slovaquie depuis 1993."
+  },
+  {
+   "old": "Agram",
+   "new": "Zagreb",
+   "cc": "HR",
+   "era": "sous l'Autriche-Hongrie",
+   "tier": 3,
+   "note": "Nom allemand de la capitale de la Croatie."
+  },
+  {
+   "old": "Laibach",
+   "new": "Ljubljana",
+   "cc": "SI",
+   "era": "sous l'Autriche-Hongrie",
+   "tier": 3,
+   "note": "Nom allemand de la capitale de la Slovénie."
+  },
+  {
+   "old": "Tiflis",
+   "new": "Tbilissi",
+   "cc": "GE",
+   "era": "jusqu'en 1936",
+   "tier": 2,
+   "note": "Nom russe et persan de la capitale de la Géorgie ; Tbilissi est le nom géorgien, adopté à l'international en 1936."
+  },
+  {
+   "old": "Karl-Marx-Stadt",
+   "new": "Chemnitz",
+   "cc": "DE",
+   "era": "1953 – 1990",
+   "tier": 2,
+   "note": "Nom de Chemnitz en République démocratique allemande ; elle reprend son nom après la réunification."
+  },
+  {
+   "old": "Frounzé",
+   "new": "Bichkek",
+   "cc": "KG",
+   "era": "1926 – 1991",
+   "tier": 3,
+   "note": "Nommée d'après le chef bolchevik Mikhaïl Frounzé, capitale de la république soviétique de Kirghizie."
+  },
+  {
+   "old": "Alma-Ata",
+   "new": "Almaty",
+   "cc": "KZ",
+   "era": "1921 – 1993",
+   "tier": 2,
+   "note": "Capitale du Kazakhstan soviétique puis indépendant (jusqu'en 1997). Almaty est la forme kazakhe."
+  },
+  {
+   "old": "Nour-Soultan",
+   "new": "Astana",
+   "cc": "KZ",
+   "era": "2019 – 2022",
+   "tier": 2,
+   "note": "Capitale du Kazakhstan depuis 1997, renommée en hommage à l'ancien président Noursoultan Nazarbaïev en 2019, puis rebaptisée Astana en 2022."
+  },
+  {
+   "old": "Stalinabad",
+   "new": "Douchanbé",
+   "cc": "TJ",
+   "era": "1929 – 1961",
+   "tier": 3,
+   "note": "Nom de la capitale du Tadjikistan sous Staline."
+  },
+  {
+   "old": "Ciudad Trujillo",
+   "new": "Saint-Domingue",
+   "cc": "DO",
+   "era": "1936 – 1961",
+   "tier": 3,
+   "note": "Rebaptisée par le dictateur Rafael Trujillo en son honneur ; elle retrouve son nom après son assassinat."
+  },
+  {
+   "old": "Bytown",
+   "new": "Ottawa",
+   "cc": "CA",
+   "era": "jusqu'en 1855",
+   "tier": 3,
+   "note": "Du nom du colonel By, qui dirigea la construction du canal Rideau ; devenue Ottawa en 1855, capitale du Canada depuis 1866."
+  },
+  {
+   "old": "Nieuw Amsterdam",
+   "new": "New York",
+   "cc": "US",
+   "era": "1624 – 1664",
+   "tier": 1,
+   "note": "Comptoir de la Compagnie néerlandaise des Indes occidentales ; les Anglais le prennent en 1664 et le rebaptisent en l'honneur du duc d'York."
+  },
+  {
+   "old": "Ville-Marie",
+   "new": "Montréal",
+   "cc": "CA",
+   "era": "dès 1642",
+   "tier": 2,
+   "note": "Nom de la colonie fondée en 1642 par Paul de Chomedey de Maisonneuve."
+  },
+  {
+   "old": "Yerba Buena",
+   "new": "San Francisco",
+   "cc": "US",
+   "era": "jusqu'en 1847",
+   "tier": 3,
+   "note": "Petit village mexicain, devenu San Francisco en 1847, juste avant la ruée vers l'or."
+  },
+  {
+   "old": "Tenochtitlan",
+   "new": "Mexico",
+   "cc": "MX",
+   "era": "1325 – 1521",
+   "tier": 1,
+   "note": "Capitale de l'Empire aztèque, bâtie sur une île du lac Texcoco ; détruite par Cortés en 1521, la ville de Mexico est construite sur ses ruines."
+  },
+  {
+   "old": "Cap-Français",
+   "new": "Cap-Haïtien",
+   "cc": "HT",
+   "era": "jusqu'en 1804",
+   "tier": 3,
+   "note": "Capitale de la colonie française de Saint-Domingue, puis ville haïtienne après l'indépendance."
+  },
+  {
+   "old": "Edo",
+   "new": "Tokyo",
+   "cc": "JP",
+   "era": "jusqu'en 1868",
+   "tier": 1,
+   "note": "Siège du shogunat Tokugawa ; à la restauration de Meiji (1868), l'empereur s'y installe et la ville devient Tokyo, « capitale de l'Est »."
+  },
+  {
+   "old": "Bombay",
+   "new": "Mumbai",
+   "cc": "IN",
+   "era": "jusqu'en 1995",
+   "tier": 1,
+   "note": "Renommée Mumbai en 1995, d'après la déesse Mumbadevi."
+  },
+  {
+   "old": "Madras",
+   "new": "Chennai",
+   "cc": "IN",
+   "era": "jusqu'en 1996",
+   "tier": 1,
+   "note": "Capitale de l'État du Tamil Nadu, renommée Chennai en 1996."
+  },
+  {
+   "old": "Calcutta",
+   "new": "Kolkata",
+   "cc": "IN",
+   "era": "jusqu'en 2001",
+   "tier": 1,
+   "note": "Capitale de l'Inde britannique jusqu'en 1911 ; renommée Kolkata en 2001 (le nom bengali)."
+  },
+  {
+   "old": "Bangalore",
+   "new": "Bengaluru",
+   "cc": "IN",
+   "era": "jusqu'en 2014",
+   "tier": 2,
+   "note": "Capitale du Karnataka, rebaptisée Bengaluru en 2014."
+  },
+  {
+   "old": "Bénarès",
+   "new": "Varanasi",
+   "cc": "IN",
+   "era": "nom français",
+   "tier": 2,
+   "note": "Ville sainte de l'hindouisme sur le Gange ; Varanasi est son nom officiel en hindi."
+  },
+  {
+   "old": "Pondichéry",
+   "new": "Puducherry",
+   "cc": "IN",
+   "era": "jusqu'en 2006",
+   "tier": 2,
+   "note": "Ancien comptoir français, rendu à l'Inde en 1954 ; son nom officiel est Puducherry depuis 2006."
+  },
+  {
+   "old": "Allahabad",
+   "new": "Prayagraj",
+   "cc": "IN",
+   "era": "jusqu'en 2018",
+   "tier": 3,
+   "note": "Renommée Prayagraj en 2018, au confluent du Gange et de la Yamuna."
+  },
+  {
+   "old": "Dacca",
+   "new": "Dhaka",
+   "cc": "BD",
+   "era": "ancienne orthographe",
+   "tier": 3,
+   "note": "Capitale du Bangladesh, indépendant depuis 1971 (auparavant le Pakistan oriental)."
+  },
+  {
+   "old": "Rangoun",
+   "new": "Yangon",
+   "cc": "MM",
+   "era": "jusqu'en 1989",
+   "tier": 1,
+   "note": "Ancienne capitale de la Birmanie, renommée Yangon en 1989 par la junte militaire, qui rebaptise aussi le pays Myanmar."
+  },
+  {
+   "old": "Saïgon",
+   "new": "Hô Chi Minh-Ville",
+   "cc": "VN",
+   "era": "jusqu'en 1976",
+   "tier": 1,
+   "note": "Capitale du Sud-Vietnam ; après la réunification de 1976, elle prend le nom du dirigeant communiste Hô Chi Minh (« Saïgon » reste d'usage courant)."
+  },
+  {
+   "old": "Batavia",
+   "new": "Jakarta",
+   "cc": "ID",
+   "era": "1619 – 1942",
+   "tier": 1,
+   "note": "Fondée par la Compagnie néerlandaise des Indes orientales sur le site de Jayakarta ; renommée Jakarta pendant l'occupation japonaise (1942)."
+  },
+  {
+   "old": "Canton",
+   "new": "Guangzhou",
+   "cc": "CN",
+   "era": "nom français",
+   "tier": 2,
+   "note": "Grand port du sud de la Chine, longtemps le seul ouvert au commerce avec les Européens ; « Canton » est le nom français."
+  },
+  {
+   "old": "Moukden",
+   "new": "Shenyang",
+   "cc": "CN",
+   "era": "nom ancien",
+   "tier": 3,
+   "note": "Capitale de la Mandchourie, ancien site de la dynastie Qing avant Pékin."
+  },
+  {
+   "old": "Tsingtao",
+   "new": "Qingdao",
+   "cc": "CN",
+   "era": "nom ancien",
+   "tier": 3,
+   "note": "Concession allemande de 1898 à 1914 ; célèbre pour sa bière (Tsingtao)."
+  },
+  {
+   "old": "Hsinking",
+   "new": "Changchun",
+   "cc": "CN",
+   "era": "1932 – 1945",
+   "tier": 3,
+   "note": "Capitale du Mandchoukouo, État fantoche créé par le Japon en Mandchourie."
+  },
+  {
+   "old": "Keijō",
+   "new": "Séoul",
+   "cc": "KR",
+   "era": "1910 – 1945",
+   "tier": 3,
+   "note": "Nom japonais de Séoul pendant la colonisation japonaise de la Corée."
+  },
+  {
+   "old": "Léopoldville",
+   "new": "Kinshasa",
+   "cc": "CD",
+   "era": "jusqu'en 1966",
+   "tier": 1,
+   "note": "Fondée par Stanley en 1881 au nom du roi des Belges Léopold II ; capitale du Congo belge, puis du Congo indépendant. Kinshasa depuis 1966."
+  },
+  {
+   "old": "Stanleyville",
+   "new": "Kisangani",
+   "cc": "CD",
+   "era": "jusqu'en 1966",
+   "tier": 3,
+   "note": "Nommée d'après l'explorateur Henry Morton Stanley."
+  },
+  {
+   "old": "Élisabethville",
+   "new": "Lubumbashi",
+   "cc": "CD",
+   "era": "jusqu'en 1966",
+   "tier": 3,
+   "note": "Nommée d'après la reine Élisabeth de Belgique, au cœur de la région minière du Katanga."
+  },
+  {
+   "old": "Salisbury",
+   "new": "Harare",
+   "cc": "ZW",
+   "era": "jusqu'en 1982",
+   "tier": 2,
+   "note": "Capitale de la Rhodésie, nommée d'après le Premier ministre britannique Lord Salisbury ; renommée Harare en 1982, deux ans après l'indépendance du Zimbabwe."
+  },
+  {
+   "old": "Lourenço Marques",
+   "new": "Maputo",
+   "cc": "MZ",
+   "era": "jusqu'en 1976",
+   "tier": 2,
+   "note": "Capitale du Mozambique portugais ; renommée Maputo après l'indépendance de 1975."
+  },
+  {
+   "old": "Fort-Lamy",
+   "new": "N'Djamena",
+   "cc": "TD",
+   "era": "jusqu'en 1973",
+   "tier": 2,
+   "note": "Capitale du Tchad, rebaptisée N'Djamena en 1973."
+  },
+  {
+   "old": "Bathurst",
+   "new": "Banjul",
+   "cc": "GM",
+   "era": "jusqu'en 1973",
+   "tier": 3,
+   "note": "Capitale de la Gambie, nommée d'après un secrétaire d'État britannique aux Colonies."
+  },
+  {
+   "old": "Port-Étienne",
+   "new": "Nouadhibou",
+   "cc": "MR",
+   "era": "nom colonial",
+   "tier": 3,
+   "note": "Port de Mauritanie, au nom de l'ancien administrateur colonial Eugène Étienne."
+  },
+  {
+   "old": "Philippeville",
+   "new": "Skikda",
+   "cc": "DZ",
+   "era": "jusqu'en 1962",
+   "tier": 3,
+   "note": "Fondée en 1838 en l'honneur du roi Louis-Philippe ; Skikda après l'indépendance de l'Algérie."
+  },
+  {
+   "old": "Mogador",
+   "new": "Essaouira",
+   "cc": "MA",
+   "era": "nom européen",
+   "tier": 3,
+   "note": "Port fortifié du Maroc atlantique, dessiné au XVIIIe siècle par un architecte français."
+  },
+  {
+   "old": "Tananarive",
+   "new": "Antananarivo",
+   "cc": "MG",
+   "era": "ancienne orthographe française",
+   "tier": 3,
+   "note": "Capitale de Madagascar, ancien royaume merina."
+  },
+  {
+   "old": "Usumbura",
+   "new": "Bujumbura",
+   "cc": "BI",
+   "era": "jusqu'en 1962",
+   "tier": 3,
+   "note": "Capitale du Burundi, ancienne capitale du Ruanda-Urundi sous tutelle belge."
+  },
+  {
+   "old": "Lutèce",
+   "new": "Paris",
+   "cc": "FR",
+   "era": "Antiquité",
+   "tier": 1,
+   "note": "Ville gallo-romaine des Parisii, établie sur l'île de la Cité et sur la rive gauche ; elle prend le nom de ce peuple à la fin de l'Antiquité."
+  },
+  {
+   "old": "Londinium",
+   "new": "Londres",
+   "cc": "GB",
+   "era": "Antiquité",
+   "tier": 2,
+   "note": "Fondée par les Romains vers 43-50 apr. J.-C. sur la Tamise."
+  },
+  {
+   "old": "Lugdunum",
+   "new": "Lyon",
+   "cc": "FR",
+   "era": "Antiquité",
+   "tier": 2,
+   "note": "Capitale des Trois Gaules, fondée en 43 av. J.-C. ; c'est là que naît l'empereur Claude."
+  },
+  {
+   "old": "Massalia",
+   "new": "Marseille",
+   "cc": "FR",
+   "era": "Antiquité",
+   "tier": 1,
+   "note": "Colonie grecque fondée vers 600 av. J.-C. par des marins de Phocée : la plus ancienne ville de France."
+  },
+  {
+   "old": "Mediolanum",
+   "new": "Milan",
+   "cc": "IT",
+   "era": "Antiquité",
+   "tier": 3,
+   "note": "Capitale de l'Empire romain d'Occident de 286 à 402 ; l'édit de Milan (313) y reconnaît la liberté de culte aux chrétiens."
+  },
+  {
+   "old": "Vindobona",
+   "new": "Vienne",
+   "cc": "AT",
+   "era": "Antiquité",
+   "tier": 3,
+   "note": "Camp militaire romain sur le Danube, où meurt l'empereur Marc Aurèle en 180."
+  },
+  {
+   "old": "Eboracum",
+   "new": "York",
+   "cc": "GB",
+   "era": "Antiquité",
+   "tier": 3,
+   "note": "Forteresse romaine du nord de la Bretagne, où Constantin est proclamé empereur en 306."
+  },
+  {
+   "old": "Colonia Agrippina",
+   "new": "Cologne",
+   "cc": "DE",
+   "era": "Antiquité",
+   "tier": 3,
+   "note": "Colonia Claudia Ara Agrippinensium, fondée en 50 apr. J.-C. à la demande d'Agrippine, mère de Néron."
+  },
+  {
+   "old": "Augusta Treverorum",
+   "new": "Trèves",
+   "cc": "DE",
+   "era": "Antiquité",
+   "tier": 3,
+   "note": "Surnommée la « Rome du Nord », résidence impériale au IVe siècle."
+  },
+  {
+   "old": "Aquae Sextiae",
+   "new": "Aix-en-Provence",
+   "cc": "FR",
+   "era": "Antiquité",
+   "tier": 3,
+   "note": "Première ville romaine de la Gaule, fondée en 122 av. J.-C."
+  },
+  {
+   "old": "Burdigala",
+   "new": "Bordeaux",
+   "cc": "FR",
+   "era": "Antiquité",
+   "tier": 2,
+   "note": "Port de la Garonne, capitale de l'Aquitaine romaine."
+  },
+  {
+   "old": "Raguse",
+   "new": "Dubrovnik",
+   "cc": "HR",
+   "era": "jusqu'en 1918 environ",
+   "tier": 2,
+   "note": "Cité-État indépendante jusqu'en 1808, grande rivale maritime de Venise sur l'Adriatique."
+  },
+  {
+   "old": "Spalato",
+   "new": "Split",
+   "cc": "HR",
+   "era": "nom italien",
+   "tier": 3,
+   "note": "Ville bâtie autour du palais de l'empereur Dioclétien, vers 300."
+  },
+  {
+   "old": "Fiume",
+   "new": "Rijeka",
+   "cc": "HR",
+   "era": "nom italien",
+   "tier": 3,
+   "note": "Occupée par le poète Gabriele D'Annunzio en 1919, italienne jusqu'en 1947."
+  },
+  {
+   "old": "Reval",
+   "new": "Tallinn",
+   "cc": "EE",
+   "era": "nom allemand",
+   "tier": 3,
+   "note": "Ancienne ville hanséatique de la mer Baltique."
+  },
+  {
+   "old": "Dorpat",
+   "new": "Tartu",
+   "cc": "EE",
+   "era": "nom allemand",
+   "tier": 3,
+   "note": "Ville universitaire d'Estonie, fondée en 1632 par le roi de Suède Gustave II Adolphe."
+  },
+  {
+   "old": "Kovno",
+   "new": "Kaunas",
+   "cc": "LT",
+   "era": "nom russe et français",
+   "tier": 3,
+   "note": "Capitale provisoire de la Lituanie de 1920 à 1939."
+  },
+  {
+   "old": "Vilna",
+   "new": "Vilnius",
+   "cc": "LT",
+   "era": "nom français courant",
+   "tier": 3,
+   "note": "Capitale de la Lituanie ; Wilno en polonais (polonaise de 1920 à 1939)."
+  },
+  {
+   "old": "Memel",
+   "new": "Klaipėda",
+   "cc": "LT",
+   "era": "nom allemand",
+   "tier": 3,
+   "note": "Port de la Baltique, allemand avant 1919 ; rattaché à la Lituanie en 1923."
+  },
+  {
+   "old": "Philippopolis",
+   "new": "Plovdiv",
+   "cc": "BG",
+   "era": "Antiquité",
+   "tier": 3,
+   "note": "Fondée par Philippe II de Macédoine, père d'Alexandre le Grand."
+  },
+  {
+   "old": "Serdique",
+   "new": "Sofia",
+   "cc": "BG",
+   "era": "Antiquité",
+   "tier": 3,
+   "note": "Ville thrace puis romaine ; Sofia est capitale de la Bulgarie depuis 1879."
+  }
+ ],
+ "states": [
+  {
+   "n": "URSS",
+   "kind": "split",
+   "era": "1922 – 1991",
+   "tier": 1,
+   "succ": [
+    "RU",
+    "UA",
+    "BY",
+    "MD",
+    "GE",
+    "AM",
+    "AZ",
+    "KZ",
+    "UZ",
+    "TM",
+    "TJ",
+    "KG",
+    "LT",
+    "LV",
+    "EE"
+   ],
+   "note": "Union des républiques socialistes soviétiques, dissoute en décembre 1991 : ses quinze républiques deviennent des États indépendants."
+  },
+  {
+   "n": "Yougoslavie",
+   "kind": "split",
+   "era": "1918 – 1992",
+   "tier": 1,
+   "succ": [
+    "SI",
+    "HR",
+    "BA",
+    "RS",
+    "ME",
+    "MK"
+   ],
+   "note": "Royaume (1918) puis république fédérale (1945) ; son éclatement entraîne des guerres de 1991 à 1999. Ici les six républiques fédérées ; le Kosovo, province de Serbie, n'est pas compté."
+  },
+  {
+   "n": "Tchécoslovaquie",
+   "kind": "split",
+   "era": "1918 – 1992",
+   "tier": 1,
+   "succ": [
+    "CZ",
+    "SK"
+   ],
+   "note": "Fondée en 1918 ; le « divorce de velours » la sépare pacifiquement en deux États le 1er janvier 1993."
+  },
+  {
+   "n": "Serbie-et-Monténégro",
+   "kind": "split",
+   "era": "2003 – 2006",
+   "tier": 3,
+   "succ": [
+    "RS",
+    "ME"
+   ],
+   "note": "Dernier reste de la Yougoslavie ; le Monténégro devient indépendant en 2006 après un référendum."
+  },
+  {
+   "n": "RDA",
+   "kind": "merged",
+   "era": "1949 – 1990",
+   "tier": 1,
+   "succ": [
+    "DE"
+   ],
+   "note": "République démocratique allemande, à l'Est ; rattachée à la République fédérale d'Allemagne le 3 octobre 1990."
+  },
+  {
+   "n": "Yémen du Sud",
+   "kind": "merged",
+   "era": "1967 – 1990",
+   "tier": 3,
+   "succ": [
+    "YE"
+   ],
+   "note": "République démocratique populaire du Yémen, seul État arabe marxiste ; fusionne avec le Yémen du Nord en 1990."
+  },
+  {
+   "n": "Zaïre",
+   "kind": "renamed",
+   "era": "1971 – 1997",
+   "tier": 1,
+   "succ": [
+    "CD"
+   ],
+   "note": "Nom que Mobutu donne au Congo en 1971 ; le pays devient la République démocratique du Congo en 1997."
+  },
+  {
+   "n": "Ceylan",
+   "kind": "renamed",
+   "era": "jusqu'en 1972",
+   "tier": 1,
+   "succ": [
+    "LK"
+   ],
+   "note": "Colonie britannique, indépendante en 1948 ; le pays prend le nom de Sri Lanka en 1972."
+  },
+  {
+   "n": "Siam",
+   "kind": "renamed",
+   "era": "jusqu'en 1939",
+   "tier": 2,
+   "succ": [
+    "TH"
+   ],
+   "note": "Le royaume de Siam devient la Thaïlande en 1939 (« pays des hommes libres »)."
+  },
+  {
+   "n": "Perse",
+   "kind": "renamed",
+   "era": "jusqu'en 1935",
+   "tier": 2,
+   "succ": [
+    "IR"
+   ],
+   "note": "Le chah Reza Pahlavi demande en 1935 qu'on dise Iran (« pays des Aryens »)."
+  },
+  {
+   "n": "Haute-Volta",
+   "kind": "renamed",
+   "era": "1958 – 1984",
+   "tier": 2,
+   "succ": [
+    "BF"
+   ],
+   "note": "Rebaptisée Burkina Faso (« pays des hommes intègres ») en 1984 par Thomas Sankara."
+  },
+  {
+   "n": "Dahomey",
+   "kind": "renamed",
+   "era": "jusqu'en 1975",
+   "tier": 2,
+   "succ": [
+    "BJ"
+   ],
+   "note": "Ancien royaume puis colonie française ; devient le Bénin en 1975."
+  },
+  {
+   "n": "Rhodésie du Sud",
+   "kind": "renamed",
+   "era": "jusqu'en 1980",
+   "tier": 2,
+   "succ": [
+    "ZW"
+   ],
+   "note": "Colonie britannique d'Afrique australe, d'après Cecil Rhodes (qu'on appelle simplement Rhodésie à partir de 1964, quand la Rhodésie du Nord devient la Zambie) ; le Zimbabwe est indépendant en 1980."
+  },
+  {
+   "n": "Swaziland",
+   "kind": "renamed",
+   "era": "jusqu'en 2018",
+   "tier": 2,
+   "succ": [
+    "SZ"
+   ],
+   "note": "Le roi Mswati III rebaptise son pays eSwatini (« pays des Swazis ») en 2018."
+  },
+  {
+   "n": "Côte-de-l'Or",
+   "kind": "renamed",
+   "era": "jusqu'en 1957",
+   "tier": 2,
+   "succ": [
+    "GH"
+   ],
+   "note": "Colonie britannique (Gold Coast), première colonie d'Afrique noire à devenir indépendante en 1957 sous le nom de Ghana."
+  },
+  {
+   "n": "Nyassaland",
+   "kind": "renamed",
+   "era": "jusqu'en 1964",
+   "tier": 3,
+   "succ": [
+    "MW"
+   ],
+   "note": "Protectorat britannique d'Afrique australe, indépendant en 1964 sous le nom de Malawi."
+  },
+  {
+   "n": "Rhodésie du Nord",
+   "kind": "renamed",
+   "era": "jusqu'en 1964",
+   "tier": 3,
+   "succ": [
+    "ZM"
+   ],
+   "note": "Protectorat britannique devenu la Zambie en 1964."
+  },
+  {
+   "n": "Basutoland",
+   "kind": "renamed",
+   "era": "jusqu'en 1966",
+   "tier": 3,
+   "succ": [
+    "LS"
+   ],
+   "note": "Protectorat britannique devenu le Lesotho en 1966."
+  },
+  {
+   "n": "Bechuanaland",
+   "kind": "renamed",
+   "era": "jusqu'en 1966",
+   "tier": 3,
+   "succ": [
+    "BW"
+   ],
+   "note": "Protectorat britannique devenu le Botswana en 1966."
+  },
+  {
+   "n": "Soudan français",
+   "kind": "renamed",
+   "era": "jusqu'en 1960",
+   "tier": 3,
+   "succ": [
+    "ML"
+   ],
+   "note": "Colonie française de l'Afrique-Occidentale ; indépendante sous le nom de Mali en 1960."
+  },
+  {
+   "n": "Tanganyika",
+   "kind": "renamed",
+   "era": "jusqu'en 1964",
+   "tier": 3,
+   "succ": [
+    "TZ"
+   ],
+   "note": "S'unit en 1964 avec l'archipel de Zanzibar : la Tanzanie (« Tan » + « Zan »)."
+  },
+  {
+   "n": "Pakistan oriental",
+   "kind": "renamed",
+   "era": "1955 – 1971",
+   "tier": 3,
+   "succ": [
+    "BD"
+   ],
+   "note": "Séparé du Pakistan occidental par 1 600 km d'Inde ; l'indépendance du Bangladesh est proclamée en 1971, après une guerre."
+  }
+ ]
+}

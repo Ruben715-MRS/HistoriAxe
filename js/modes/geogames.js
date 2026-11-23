@@ -8,6 +8,8 @@
 //   - Distance à l'estime (DistanceGameCore, js/distanceGameCore.js) : « Combien de km entre ces deux villes ? » (un curseur) et « Laquelle de
 //     ces villes est la plus proche ? » ;
 //   - Fleuves, lacs et sommets (ReliefQuizCore, js/reliefQuizCore.js) : embouchure, pays traversés, plus long, plus vaste, plus haut ;
+//   - Noms d'hier (FormerNamesCore, js/formerNamesCore.js, données assets/geo/former-names.json) : « Noms d'hier, villes d'aujourd'hui » (Leningrad, Edo, Constantinople…)
+//     et « Pays qui n'existent plus » (URSS, Yougoslavie, Ceylan…), en QCM dans les deux sens ;
 //   - Histoire (EmpireGuessCore, js/empireGuessCore.js) : « Quel empire est-ce ? » (une zone sur une carte muette) et « Remettre les cartes d'un
 //     empire dans l'ordre ».
 // Les réglages (zone, difficulté, chrono) sont ceux du Quiz des pays (js/modes/geoquiz.js) : mêmes choix, même enregistrement. La zone ne
@@ -23,15 +25,26 @@ const GG_NEEDS = {
     name: ['countries'], bigger: ['countries'],
     km: ['countries', 'cities'], closest: ['countries', 'cities'],
     relief: ['countries', 'physical'],
-    who: ['sea'], order: ['sea']
+    who: ['sea'], order: ['sea'],
+    cities_past: ['countries', 'former'], states_past: ['countries', 'former']
 };
+let ggFormerData = null;           // assets/geo/former-names.json
+let ggFormerLoading = null;
 const GG_LOADERS = {
     countries: () => countriesLoad(),
     cities: () => cityGameLoad(),
     physical: () => physLoad(),
-    sea: () => historyLoadLand()
+    sea: () => historyLoadLand(),
+    former: () => {
+        if (ggFormerData) return Promise.resolve(true);
+        if (!ggFormerLoading) {
+            ggFormerLoading = fetch('assets/geo/former-names.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+                .then(d => { ggFormerData = d; return true; }).catch(() => { ggFormerLoading = null; return false; });
+        }
+        return ggFormerLoading;
+    }
 };
-const GG_CREDITS = { name: 'silhouette', bigger: 'silhouette', km: 'distance', closest: 'distance', relief: 'relief', who: 'history', order: 'history' };
+const GG_CREDITS = { name: 'silhouette', bigger: 'silhouette', km: 'distance', closest: 'distance', relief: 'relief', who: 'history', order: 'history', cities_past: 'past', states_past: 'past' };
 
 let ggForm = 'name';
 let ggReturn = 'screen-arcade';
@@ -124,6 +137,7 @@ function ggBuild(form) {
         return SilhouetteCore.generate(form, pool, { count: GG_ROUNDS, difficulty: GeoQuizSessionCore.LEVELS[prefs.level].distractors });
     }
     if (form === 'km' || form === 'closest') return DistanceGameCore.generate(form, cityGameCities(), opts);
+    if (form === 'cities_past' || form === 'states_past') return FormerNamesCore.generate(form, ggFormerData, countriesData.facts, opts);
     if (form === 'relief') return ReliefQuizCore.generate(physData.items, physData.facts, countriesData.facts, opts);
     return EmpireGuessCore.generate(form, HistoryMapsCore.ENTITIES, opts);
 }
@@ -232,6 +246,7 @@ function ggRender() {
     else if (q.ask === 'closest') ggRenderClosest(q);
     else if (q.ask === 'who') ggRenderWho(q);
     else if (q.ask === 'order') ggRenderOrder(q);
+    else if (/^(city_|state_)/.test(q.ask)) ggRenderPast(q);
     else ggRenderRelief(q);
     ggStartTimer();
 }
@@ -355,6 +370,14 @@ function ggRenderOrder(q) {
         return btn;
     }));
     ggEl('sequence').classList.remove('hidden');
+}
+
+// Noms d'hier : le nom (ancien ou actuel) sur sa ligne, la question au-dessus (pas d'article à accorder), puis un QCM.
+function ggRenderPast(q) {
+    ggEl('ask').textContent = t('geogames.ask_' + q.ask);
+    const sub = { city_o2n: 'old', city_n2o: 'now', state_renamed: 'old', state_part: 'state', state_which: 'country' }[q.ask];
+    ggSetSub(t('geogames.past_sub_' + sub, { name: q.subject, era: q.era }));
+    ggFillOptions(q.options, key => ggPickChoice(q, key, q.answer));
 }
 
 // Les fleuves, lacs et sommets : un nom (pour l'embouchure et les pays) ou une comparaison, puis un QCM.
@@ -498,6 +521,8 @@ function ggRevealFor(q) {
             const snapshot = HistoryMapsCore.snapshotOf(entity, id);
             return [EmpireGuessCore.formatYear(snapshot.year) + ' · ' + snapshot.label, snapshot.text];
         }));
+    } else if (/^(city_|state_)/.test(q.ask)) {
+        ggRevealList(q.old + ' → ' + q.current, q.place ? [[t('geogames.reveal_today'), q.place]] : [], q.note);
     } else if (q.ask === 'name') {
         const c = ggCountry(q.target);
         ggRevealList(c.n, [[t('geogames.reveal_capital'), c.cap], [t('geogames.reveal_area'), RankOrderCore.amountText('area', c.area)]]);
