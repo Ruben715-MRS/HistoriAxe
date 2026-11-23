@@ -338,6 +338,9 @@ function renderSettingsUI() {
     // L'intensité ne sert qu'avec un motif.
     const intensityGroup = document.getElementById('settings-motif-intensity');
     if (intensityGroup) intensityGroup.classList.toggle('hidden', (appSettings.wallpaperMotif || 'none') === 'none');
+    document.querySelectorAll('#settings-autonext button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.value === AutoNextCore.normalizeMode(appSettings.autoNext));
+    });
     document.querySelectorAll('#settings-sound button').forEach(btn => {
         btn.classList.toggle('active', (btn.dataset.value === 'on') === appSettings.sound);
     });
@@ -453,6 +456,12 @@ function initSettingsControls() {
             appSettings.wallpaperIntensity = btn.dataset.value;
             settingsSave(appSettings);
             applyWallpaper();
+            renderSettingsUI();
+        };
+    });
+    document.querySelectorAll('#settings-autonext button').forEach(btn => {
+        btn.onclick = () => {
+            autoNextSetMode(btn.dataset.value);
             renderSettingsUI();
         };
     });

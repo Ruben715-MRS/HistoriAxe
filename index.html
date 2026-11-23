@@ -4589,6 +4589,17 @@
             </div>
 
             <div class="settings-group">
+                <div class="settings-label" data-i18n="settings.autonext_label">Enchaîner les questions</div>
+                <div class="segmented" id="settings-autonext">
+                    <button type="button" data-value="off" data-i18n="settings.autonext_off">Désactivé</button>
+                    <button type="button" data-value="fast" data-i18n="settings.autonext_fast">Rapide</button>
+                    <button type="button" data-value="normal" data-i18n="settings.autonext_normal">Normal</button>
+                    <button type="button" data-value="slow" data-i18n="settings.autonext_slow">Lent</button>
+                </div>
+                <p class="settings-hint" data-i18n="settings.autonext_hint">La question suivante s'affiche toute seule après un temps de lecture, plus long quand la correction l'est. Vous pouvez l'arrêter avec la case au-dessus du bouton « Question suivante », avec Échap, ou en appuyant sur le bouton. Le dernier écran (le score) n'est jamais déclenché, ni les duels à deux.</p>
+            </div>
+
+            <div class="settings-group">
                 <div class="settings-label" data-i18n="settings.haptics_label">Vibrations & Haptique</div>
                 <div class="segmented" id="settings-haptics">
                     <button type="button" data-value="on" data-i18n="settings.haptics_on">Activé</button>
@@ -4861,6 +4872,7 @@
     <script src="js/app/methodologie.js"></script>
     <script src="js/recitsCore.js"></script>
     <script src="js/autoScrollCore.js"></script>
+    <script src="js/autoNextCore.js"></script>
     <script src="js/app/autoscroll.js"></script>
     <script src="js/app/recits.js"></script>
     <script src="js/suggestionsCore.js"></script>
@@ -4954,6 +4966,7 @@
     <script src="js/modes/geogames.js"></script>
     <script src="js/modes/france.js"></script>
     <script src="js/modes/admin.js"></script>
+    <script src="js/app/auto-next.js"></script>
     <script src="js/app/rewards.js"></script>
     <script src="js/app/clio.js"></script>
     <script src="js/app/streak-card.js"></script>

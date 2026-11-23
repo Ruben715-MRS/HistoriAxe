@@ -480,6 +480,9 @@
     "leave_err_past": "Leave is declared in advance: it can't start before today.",
     "leave_err_limit": "Three days of leave at most in any 30-day period."
   },
+  "autonext": {
+    "toggle": "Chain automatically"
+  },
   "settings": {
     "play_mode_label": "“Play” button mode",
     "play_mode_hint": "The “Play” button on the modes screen launches this mode. If it isn't available on a theme (Chrono or Expert still locked, for instance), Classic mode starts instead.",
@@ -572,7 +575,13 @@
     "motif_intensity_low": "Subtle",
     "motif_intensity_medium": "Medium",
     "motif_intensity_high": "Strong",
-    "motif_hint": "A subtle repeated line pattern on the background, behind cards and timelines."
+    "motif_hint": "A subtle repeated line pattern on the background, behind cards and timelines.",
+    "autonext_label": "Chain questions",
+    "autonext_off": "Off",
+    "autonext_fast": "Fast",
+    "autonext_normal": "Normal",
+    "autonext_slow": "Slow",
+    "autonext_hint": "The next question appears by itself after a reading time, longer when the correction is. You can stop it with the checkbox above the “Next question” button, with Esc, or by pressing the button. The last screen (the score) is never triggered, nor are two-player duels."
   },
   "anecdote": {
     "did_you_know": "💡 Did You Know?",

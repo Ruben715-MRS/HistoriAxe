@@ -498,6 +498,9 @@
     "leave_err_past": "Un congé se déclare à l'avance : il ne peut pas commencer avant aujourd'hui.",
     "leave_err_limit": "Trois jours de congé au plus sur toute période de 30 jours."
   },
+  "autonext": {
+    "toggle": "Enchaîner automatiquement"
+  },
   "settings": {
     "play_mode_label": "Mode du bouton « Jouer »",
     "play_mode_hint": "Le bouton « Jouer » de l'écran des modes lance ce mode. Si le mode choisi n'est pas disponible sur un thème (Chrono ou Expert verrouillés, par exemple), c'est le mode Classique qui se lance.",
@@ -590,7 +593,13 @@
     "motif_intensity_low": "Discret",
     "motif_intensity_medium": "Moyen",
     "motif_intensity_high": "Marqué",
-    "motif_hint": "Un tracé discret répété sur le fond, sous les cartes et les frises."
+    "motif_hint": "Un tracé discret répété sur le fond, sous les cartes et les frises.",
+    "autonext_label": "Enchaîner les questions",
+    "autonext_off": "Désactivé",
+    "autonext_fast": "Rapide",
+    "autonext_normal": "Normal",
+    "autonext_slow": "Lent",
+    "autonext_hint": "La question suivante s'affiche toute seule après un temps de lecture, plus long quand la correction l'est. Vous pouvez l'arrêter avec la case au-dessus du bouton « Question suivante », avec Échap, ou en appuyant sur le bouton. Le dernier écran (le score) n'est jamais déclenché, ni les duels à deux."
   },
   "anecdote": {
     "did_you_know": "💡 Le Saviez-vous ?",

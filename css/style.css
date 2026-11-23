@@ -14535,6 +14535,46 @@ body[data-view-profile="religieux"] .league-btn {
     }
 }
 
+/* Enchaîner les questions (js/app/auto-next.js) : la case au-dessus du bouton « Question suivante » et la barre qui se vide sur le bouton. */
+.auto-next-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 4px;
+    font-size: 14px;
+    color: var(--muted-text);
+    cursor: pointer;
+}
+
+.auto-next-toggle input { width: 18px; height: 18px; accent-color: var(--primary-blue); }
+
+.auto-next-pending {
+    position: relative;
+    overflow: hidden;
+}
+
+.auto-next-pending::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: currentColor;
+    opacity: 0.55;
+    transform-origin: left center;
+    animation: auto-next-drain var(--auto-next-ms, 3000ms) linear forwards;
+}
+
+@keyframes auto-next-drain {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auto-next-pending::after { animation: none; transform: scaleX(1); opacity: 0.3; }
+}
+
 /* =====================================================================
    MOUVEMENT — apparitions et transitions partagées (js/app/motion.js)
    Un seul tempérament pour toute l'app : les choses ne « surgissent » pas,

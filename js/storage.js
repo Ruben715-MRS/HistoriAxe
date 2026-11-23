@@ -109,6 +109,10 @@ const DEFAULT_SETTINGS = {
     // Avec 'wrap' : une ligne par axe thématique (Découverte, thèmes à plusieurs axes).
     landscapeByAxis: false,
     appearance: 'auto',
+    // Enchaîner les questions sans appuyer sur « Question suivante » (voir js/autoNextCore.js, js/app/auto-next.js) : 'off', 'fast', 'normal' ou 'slow'.
+    autoNext: 'off',
+    // La dernière vitesse choisie (pour la case des jeux, qui réactive le réglage à cette vitesse).
+    autoNextLast: 'normal',
     // Fond d'écran derrière toute l'appli : 'none' (fond d'origine), 'sand', 'sky', 'sage' ou 'slate' (voir css/style.css).
     wallpaper: 'none',
     // Motif superposé au fond : 'none', 'dots', 'grid' ou 'meander' ; intensité 'low', 'medium' ou 'high'.

@@ -1930,6 +1930,15 @@ section « MOUVEMENT ») : on voit où ça se passe, et l'app perd son côté m�
 et le délai de la dernière carte. `e2e/mouvement.spec.js` vérifie qu'il y a bien un mouvement là où il faut, et aucun avec ce réglage.
 Les tests de contraste tournent déjà dans ce mode, pour ne pas mesurer des couleurs à moitié transparentes.
 
+## Enchaîner les questions sans appuyer sur « Question suivante » (réglage facultatif)
+
+Un réglage **désactivé par défaut** (`appSettings.autoNext` : `off`, `fast`, `normal`, `slow` ; Réglages › « Enchaîner les questions ») fait enchaîner les jeux tout seuls : dès que le bouton « Question suivante » apparaît après une réponse, un minuteur le clique à la fin d'un **temps de lecture**, montré par une barre qui se vide sur le bouton. Règles pures et testées dans `js/autoNextCore.js` (`tests/autoNextCore.test.js`) ; le DOM, la liste des jeux et le minuteur dans `js/app/auto-next.js`.
+
+- **Le délai** : une base + le temps de lire la correction affichée (blocs `feedback`, `reveal`, `explain`, `detail`, `note` du jeu), à la vitesse choisie, borné. Rapide : 0,7 s + 5,5 mots/s (1,2 à 5 s) ; normal : 1,2 s + 3,5 mots/s (2 à 9 s) ; lent : 2,2 s + 2,4 mots/s (3,5 à 14 s). Après une réponse **juste**, on ne compte que la moitié du texte (la fiche est un bonus) : environ 4 s en normal sur un jeu à fiche, contre 7 s après une erreur.
+- **Un seul mécanisme pour tous les jeux** : un `MutationObserver` (actif seulement quand le réglage l'est) repère les boutons de la liste `AUTO_NEXT_TARGETS` dès qu'ils sont visibles. **Ajouter un jeu = ajouter une ligne à cette liste** (un sélecteur, et au besoin un `skip`). Couverts : Quiz des pays, Villes du monde, Classer par superficie, Quiz des écritures, Défis cartes et repères, Régions et départements, Régions du monde, Relief, Mode Carte, les jeux de réflexion (Qui suis-je, Cause ou conséquence, Scène, Pendu, Mots proches, Romains…), les quiz de fêtes, les modes à révélé (Simultanéité, Remise en ordre, Intrus : le bouton « Suivant » créé à la volée) et « Qui est-ce ? ».
+- **Jamais déclenchés** : le **dernier bouton** (« Voir le score » : les libellés viennent des clés `finish` de la langue ; on lit sa dernière réponse et l'écran de résultat se choisit), un **duel à deux** sur le même appareil (il faut passer l'appareil), une séance du **Mode Classe** (le rythme est celui de la classe), un bouton déjà cliqué qui reste affiché.
+- **Pour l'arrêter** : décocher la case « Enchaîner automatiquement » juste au-dessus du bouton (elle existe sur chaque jeu et modifie le même réglage ; la réactiver reprend la dernière vitesse choisie, `autoNextLast`), appuyer sur Échap, ou appuyer soi-même sur le bouton. Rien ne se déclenche onglet masqué (on attend son retour). Avec « réduire les animations », la barre ne s'anime pas.
+
 ## Échappement des textes insérés dans la page
 
 Presque tout l'affichage passe par des gabarits `innerHTML`. Tout texte qui peut venir d'un joueur — nom de thème ou titre d'événement personnalisés, prénom multijoueur, pseudo, lien Wikipédia d'un contenu importé — doit donc être **échappé** :
