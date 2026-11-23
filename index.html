@@ -858,6 +858,13 @@
                         <small data-i18n="tools.physical_game_desc">Fleuves, mers, détroits, canaux, lacs, déserts et montagnes : on vous donne un nom, vous le placez sur le relief.</small>
                     </span>
                 </button>
+                <button type="button" class="arcade-card" onclick="openFranceMenu('screen-arcade')">
+                    <span class="arcade-card-icon" aria-hidden="true">🇫🇷</span>
+                    <span class="arcade-card-text">
+                        <strong data-i18n="france.card_title">Régions et départements</strong>
+                        <small data-i18n="france.card_desc">Touchez, reconnaissez, numérotez : les départements, leurs préfectures et les régions de France.</small>
+                    </span>
+                </button>
                 <button type="button" class="arcade-card" onclick="openGeoGamesMenu('screen-arcade')">
                     <span class="arcade-card-icon" aria-hidden="true">🧭</span>
                     <span class="arcade-card-text">
@@ -2097,6 +2104,75 @@
             <button type="button" class="btn" onclick="openCitiesMenu()" data-i18n="cities.back">Autres jeux sur les villes</button>
         </div>
         <p class="tool-small" id="cities-credit" data-i18n="cities.credit">Villes et populations : Wikidata (CC0). Les populations sont des estimations d’années différentes ; elles ne servent qu’à départager les plus grandes villes. Rien n’est enregistré.</p>
+    </div>
+
+    <!-- ÉCRAN : RÉGIONS ET DÉPARTEMENTS DE FRANCE (voir js/modes/france.js) -->
+    <div id="screen-france" class="list-screen hidden">
+        <button class="back-btn" onclick="franceQuit()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="france.title">Régions et départements</h2>
+        <p class="tool-msg" id="fr-status" role="status"></p>
+        <div id="fr-menu" class="geoquiz-menu">
+            <p class="modes-header-subtitle" data-i18n="france.menu_intro">Sept jeux sur les départements, les préfectures et les régions de France.</p>
+            <div class="geoquiz-settings">
+                <div class="geoquiz-setting">
+                    <label class="geoquiz-setting-title" for="fr-scope" data-i18n="france.scope_title">Territoire</label>
+                    <select id="fr-scope" class="tool-input" onchange="franceSetScope(this.value)"></select>
+                    <p class="tool-small" data-i18n="france.scope_note">Les jeux « Touchez… » ne portent que sur la métropole : l'outre-mer est trop loin pour tenir sur la même carte.</p>
+                </div>
+                <div class="geoquiz-setting" role="group" aria-labelledby="fr-level-title">
+                    <h3 class="geoquiz-setting-title" id="fr-level-title" data-i18n="geoquiz.level_title">Difficulté</h3>
+                    <div class="geoquiz-chips" id="fr-level"></div>
+                    <p class="tool-small" id="fr-level-hint"></p>
+                    <p class="tool-small" data-i18n="france.level_note">La difficulté borne les départements aux plus peuplés ; en difficile, les fausses réponses sont les départements voisins.</p>
+                </div>
+                <div class="geoquiz-setting" role="group" aria-labelledby="fr-timer-title">
+                    <h3 class="geoquiz-setting-title" id="fr-timer-title" data-i18n="geoquiz.timer_title">Chrono (temps accordé par question)</h3>
+                    <div class="geoquiz-chips" id="fr-timer-choice"></div>
+                    <p class="tool-small" data-i18n="geoquiz.timer_hint">Sans chrono, on prend son temps. Avec un chrono, chaque question a un temps limité ; répondre vite rapporte un bonus de vitesse, d'autant plus grand que le temps accordé est court. Il ne s'applique ni à la Rafale, ni à la Survie, ni au Pays mystère.</p>
+                </div>
+            </div>
+            <h3 class="geoquiz-setting-title" data-i18n="france.group_deps">Les départements</h3>
+            <button type="button" class="btn" onclick="openFranceGame('dep_locate')" data-i18n="france.menu_dep_locate">Touchez le département sur la carte</button>
+            <button type="button" class="btn" onclick="openFranceGame('dep_shape')" data-i18n="france.menu_dep_shape">Quel est ce département ? (le contour)</button>
+            <button type="button" class="btn" onclick="openFranceGame('dep_code')" data-i18n="france.menu_dep_code">Les numéros : 56, 2A, 31…</button>
+            <button type="button" class="btn" onclick="openFranceGame('dep_pref')" data-i18n="france.menu_dep_pref">Les préfectures</button>
+            <button type="button" class="btn" onclick="openFranceGame('dep_region')" data-i18n="france.menu_dep_region">Dans quelle région ?</button>
+            <h3 class="geoquiz-setting-title" data-i18n="france.group_regs">Les régions</h3>
+            <button type="button" class="btn" onclick="openFranceGame('reg_locate')" data-i18n="france.menu_reg_locate">Touchez la région sur la carte</button>
+            <button type="button" class="btn" onclick="openFranceGame('reg_shape')" data-i18n="france.menu_reg_shape">Quelle est cette région ? (le contour)</button>
+        </div>
+        <div id="fr-play" class="geoquiz-play hidden">
+            <div class="cities-bar">
+                <p class="tool-small" id="fr-progress" aria-live="polite"></p>
+                <p class="tool-small" id="fr-score-now"></p>
+            </div>
+            <div class="geoquiz-timer hidden" id="fr-timer" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Temps restant" data-i18n-attr="aria-label:geoquiz.timer_label">
+                <span class="geoquiz-timer-fill" id="fr-timer-fill"></span>
+                <span class="geoquiz-timer-text" id="fr-timer-text"></span>
+            </div>
+            <div class="geoquiz-card">
+                <p class="geoquiz-ask" id="fr-ask"></p>
+                <p class="gg-sub" id="fr-sub"></p>
+            </div>
+            <div class="gg-visual" id="fr-visual"></div>
+            <div id="fr-map-wrap" class="hidden">
+                <div class="cities-map-frame">
+                    <div id="fr-map" class="tool-countries-map geoquiz-map" tabindex="0" role="application" aria-label="Carte de la France : touchez la zone demandée" data-i18n-attr="aria-label:france.map_label"></div>
+                    <div class="cities-crosshair" aria-hidden="true"></div>
+                </div>
+                <p class="tool-small" data-i18n="france.map_hint">Zoomez avec + et − ou en pinçant. Au clavier : les flèches déplacent la carte, Entrée pose le repère au centre.</p>
+            </div>
+            <div class="geoquiz-options" id="fr-options"></div>
+            <p class="geoquiz-feedback" id="fr-feedback" role="status" aria-live="polite"></p>
+            <div class="tool-writing-reveal hidden" id="fr-reveal"></div>
+            <button type="button" class="btn hidden" id="fr-next" onclick="franceNext()"></button>
+        </div>
+        <div id="fr-end" class="geoquiz-end hidden">
+            <p class="geoquiz-score" id="fr-score" tabindex="-1" role="status"></p>
+            <button type="button" class="btn" onclick="franceReplay()" data-i18n="france.replay">Rejouer</button>
+            <button type="button" class="btn geoquiz-secondary" onclick="openFranceMenu()" data-i18n="france.back">Autres jeux sur la France</button>
+        </div>
+        <p class="tool-small" data-i18n="france.credit">Contours : IGN Admin Express (2018), simplifiés ; noms, codes, populations et communes : INSEE, via geo.api.gouv.fr (Licence Ouverte Etalab). Les populations sont des estimations légales d'une même année, arrondies à l'unité. Contenu à relire par un enseignant.</p>
     </div>
 
     <!-- ÉCRAN : DÉFIS CARTES ET REPÈRES (silhouettes, distances, fleuves/lacs/sommets, empires — voir js/modes/geogames.js) -->
@@ -4777,7 +4853,9 @@
     <script src="js/modes/writingquiz.js"></script>
     <script src="js/physicalMapsCore.js"></script>
     <script src="js/app/physical-maps.js"></script>
+    <script src="js/franceCore.js"></script>
     <script src="js/modes/geogames.js"></script>
+    <script src="js/modes/france.js"></script>
     <script src="js/app/rewards.js"></script>
     <script src="js/app/clio.js"></script>
     <script src="js/app/streak-card.js"></script>
