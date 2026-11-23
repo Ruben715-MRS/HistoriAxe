@@ -152,3 +152,75 @@ test('les contours des zones d\'un pays ne se recouvrent pas (un clic désigne u
 test('forme inconnue : rien', () => {
     assert.deepEqual(A.generate('x', indexes.us, {}), []);
 });
+
+// --- Remplir la carte ---------------------------------------------------------------------------------
+
+test('remplir la carte : le budget d\'erreurs est proportionnel au nombre de zones', () => {
+    assert.equal(A.fillBudget('training', 50), null);
+    assert.equal(A.fillBudget('easy', 50), 25);
+    assert.equal(A.fillBudget('medium', 50), 13);
+    assert.equal(A.fillBudget('hard', 50), 5);
+    assert.equal(A.fillBudget('hard', 13), 2, 'au moins deux erreurs');
+    assert.equal(A.fillBudget('easy', 16), 8);
+    A.COUNTRIES.forEach(cc => {
+        const n = EXPECTED[cc];
+        const [e, m, h] = ['easy', 'medium', 'hard'].map(mode => A.fillBudget(mode, n));
+        assert.ok(e > m && m >= h && h >= 2 && e < n, cc + ' ' + [e, m, h]);
+    });
+});
+
+test('remplir la carte : la file contient chaque zone une fois, y compris l\'Alaska et Hawaï', () => {
+    A.COUNTRIES.forEach(cc => {
+        const q = A.fillQueue(indexes[cc], seeded(3));
+        assert.equal(q.length, EXPECTED[cc]);
+        assert.equal(new Set(q).size, EXPECTED[cc]);
+    });
+    const us = A.fillQueue(indexes.us, seeded(3));
+    assert.ok(us.includes('AK') && us.includes('HI'));
+    assert.notDeepEqual(A.fillQueue(indexes.us, seeded(1)), A.fillQueue(indexes.us, seeded(2)));
+});
+
+test('remplir la carte : la vue contient tout le pays, outre-mer compris', () => {
+    const b = A.boundsAll(indexes.us);
+    const hi = F.boxOf(indexes.us.features.find(f => f.properties.id === 'HI').geometry);
+    const ak = F.boxOf(indexes.us.features.find(f => f.properties.id === 'AK').geometry);
+    assert.ok(b[0] <= ak[0] && b[3] >= ak[3] && b[1] <= hi[1]);
+    assert.ok(b[0] < indexes.us.bounds[0] && b[3] > indexes.us.bounds[3], 'plus large que la vue des États contigus');
+    const de = A.boundsAll(indexes.de);
+    assert.ok(de[0] < indexes.de.bounds[0] + 0.5);
+});
+
+test('remplir la carte : le jugement d\'un clic', () => {
+    const tx = indexes.us.item('TX'), ok = indexes.us.item('OK');
+    const found = new Set(['OK']);
+    assert.equal(A.judgeFillTap(indexes.us, tx.c[0], tx.c[1], 'TX', found).kind, 'right');
+    assert.equal(A.judgeFillTap(indexes.us, ok.c[0], ok.c[1], 'TX', new Set()).kind, 'wrong');
+    const again = A.judgeFillTap(indexes.us, ok.c[0], ok.c[1], 'TX', found);
+    assert.equal(again.kind, 'again');
+    assert.equal(again.tapped, 'OK');
+    assert.equal(A.judgeFillTap(indexes.us, -140, 35, 'TX', found).kind, 'out', 'en mer');
+    assert.ok(A.judgeFillTap(indexes.us, ok.c[0], ok.c[1], 'TX', new Set()).km > 0);
+});
+
+test('remplir la carte : une petite zone accepte un clic tout près (Brême, Rhode Island)', () => {
+    assert.equal(A.fillTolerance(indexes.us.item('TX')), 0);
+    assert.ok(A.fillTolerance(indexes.de.item('HB')) > 0 && A.fillTolerance(indexes.de.item('HB')) <= 20);
+    assert.ok(A.fillTolerance(indexes.us.item('RI')) > 0);
+    const hb = indexes.de.item('HB');
+    // Un clic à 3 km de Brême, dans la Basse-Saxe : juste ; à 80 km : faux.
+    const near = A.judgeFillTap(indexes.de, hb.c[0] + 0.03, hb.c[1], 'HB', new Set());
+    assert.equal(near.kind, 'right');
+    assert.equal(A.judgeFillTap(indexes.de, hb.c[0] + 1.2, hb.c[1], 'HB', new Set()).kind, 'wrong');
+});
+
+test('remplir la carte : une couleur par zone, dans la palette, stable', () => {
+    A.COUNTRIES.forEach(cc => {
+        const colors = A.colorIndexes(indexes[cc]);
+        assert.equal(Object.keys(colors).length, EXPECTED[cc]);
+        Object.values(colors).forEach(c => assert.ok(Number.isInteger(c) && c >= 0 && c < A.FILL_PALETTE));
+        assert.deepEqual(colors, A.colorIndexes(indexes[cc]));
+    });
+    // Une couleur ne se répète pas pour deux zones dont les cadres se touchent, tant que la palette suffit (ici l'Italie, des régions voisines).
+    const it = A.colorIndexes(indexes.it);
+    assert.ok(new Set(Object.values(it)).size >= 3);
+});

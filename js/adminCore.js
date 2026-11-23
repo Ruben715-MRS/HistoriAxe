@@ -14,6 +14,11 @@
 //     grande ville (Sacramento, Albany, Ottawa… toutes les capitales sont contrôlées contre Natural Earth). Une zone dont la capitale porte son nom (Berlin,
 //     Hambourg, Brême, Pékin, Shanghai, Tianjin, Chongqing, Québec) n'est pas posée : le nom donnerait la réponse.
 // LES ZONES « FAR » (l'Alaska et Hawaï) sont posées en QCM, jamais en « touchez » : elles sont hors de la vue de la carte (les États contigus), et se dessinent seules.
+// LE MODE « REMPLIR LA CARTE » (fill*) : on donne le nom d'une zone, on la touche ; les zones trouvées restent colorées jusqu'à ce que toute la carte soit remplie.
+// Quatre niveaux : « training » (erreurs illimitées, un indice après trois essais ratés sur la même zone) et trois niveaux dotés d'un BUDGET D'ERREURS proportionnel au
+// nombre de zones (FILL_SHARE : facile 50 %, moyen 25 %, difficile 10 %, au moins FILL_MIN_BUDGET) — un budget fixe serait absurde d'un pays à l'autre (50 États, 13 provinces).
+// Ne coûtent rien : toucher une zone déjà trouvée ou la mer. Coûte une erreur : toucher une autre zone, ou passer son tour (hors entraînement). Toutes les zones sont posées,
+// y compris les zones « far » (la carte du mode les montre à leur vraie place). Un tap dans la tolérance d'une petite zone (Brême, Rhode Island : fillTolerance) compte juste.
 // LA DIFFICULTÉ ne borne pas les zones (aucune population fiable dans les données libres) : elle règle les fausses réponses, au hasard en facile et en moyen,
 // les plus proches (distance entre les centres) en difficile.
 
@@ -58,6 +63,80 @@
         return FranceCore.normalize(item.cap.n) === FranceCore.normalize(item.n);
     }
 
+    // --- Remplir la carte -----------------------------------------------------------------------------
+
+    var FILL_MODES = ['training', 'easy', 'medium', 'hard'];
+    var FILL_SHARE = { easy: 0.5, medium: 0.25, hard: 0.1 };
+    var FILL_MIN_BUDGET = 2;
+    var FILL_HINT_AFTER = 3;
+    var FILL_PALETTE = 8;
+
+    // Le nombre d'erreurs permises pour `n` zones : null (illimité) en entraînement.
+    function fillBudget(mode, n) {
+        if (!FILL_SHARE[mode]) return null;
+        return Math.max(FILL_MIN_BUDGET, Math.ceil(n * FILL_SHARE[mode]));
+    }
+
+    // Combien de km de marge pour une petite zone (moins de 12 000 km²), nulle pour les autres.
+    function fillTolerance(item) {
+        return item.area < 12000 ? Math.min(20, Math.round(Math.sqrt(item.area) * 0.15 * 10) / 10) : 0;
+    }
+
+    // Les zones à trouver, dans un ordre mélangé : une liste d'identifiants.
+    function fillQueue(index, rng) {
+        return shuffle(index.items.map(function (it) { return it.id; }), rng || Math.random);
+    }
+
+    // La vue qui contient tout le pays, zones « far » comprises : [ouest, sud, est, nord].
+    function boundsAll(index) {
+        var box = index.features.map(function (f) { return FranceCore.boxOf(f.geometry); }).reduce(function (u, b) {
+            return [Math.min(u[0], b[0]), Math.min(u[1], b[1]), Math.max(u[2], b[2]), Math.max(u[3], b[3])];
+        }, [Infinity, Infinity, -Infinity, -Infinity]);
+        var dx = (box[2] - box[0]) * 0.04, dy = (box[3] - box[1]) * 0.04;
+        return [box[0] - dx, box[1] - dy, box[2] + dx, box[3] + dy];
+    }
+
+    // Le jugement d'un clic : { kind: 'right' | 'wrong' | 'again' | 'out', tapped (identifiant ou null), km (distance au bon contour) }.
+    // `found` : l'ensemble des zones déjà trouvées.
+    function judgeFillTap(index, lon, lat, targetId, found) {
+        var tapped = FranceCore.featureAt(index.features, lon, lat);
+        var target = index.features.filter(function (f) { return f.properties.id === targetId; })[0];
+        var km = FranceCore.distanceToGeometry(target.geometry, lon, lat);
+        if (tapped === targetId) return { kind: 'right', tapped: tapped, km: 0 };
+        if (km <= fillTolerance(index.item(targetId))) return { kind: 'right', tapped: tapped, km: km };
+        if (tapped === null) return { kind: 'out', tapped: null, km: km };
+        if (found && found.has(tapped)) return { kind: 'again', tapped: tapped, km: km };
+        return { kind: 'wrong', tapped: tapped, km: km };
+    }
+
+    // Une couleur (0 à FILL_PALETTE − 1) par zone, pour que les zones voisines se distinguent : coloriage glouton, deux zones étant voisines si leurs cadres se touchent.
+    // Les cadres sont une approximation (ils se touchent parfois sans que les zones se touchent) : la couleur n'est qu'un confort, pas une donnée.
+    function colorIndexes(index) {
+        var boxes = index.items.map(function (it) {
+            var f = index.features.filter(function (x) { return x.properties.id === it.id; })[0];
+            return FranceCore.boxOf(f.geometry);
+        });
+        var order = index.items.map(function (_, i) { return i; }).sort(function (a, b) {
+            return (boxes[b][2] - boxes[b][0]) * (boxes[b][3] - boxes[b][1]) - (boxes[a][2] - boxes[a][0]) * (boxes[a][3] - boxes[a][1]);
+        });
+        var colors = {};
+        var used = new Array(FILL_PALETTE).fill(0);
+        order.forEach(function (i) {
+            var taken = new Set();
+            index.items.forEach(function (other, j) {
+                if (j === i || colors[other.id] === undefined) return;
+                var a = boxes[i], b = boxes[j];
+                if (a[0] <= b[2] + 0.05 && b[0] <= a[2] + 0.05 && a[1] <= b[3] + 0.05 && b[1] <= a[3] + 0.05) taken.add(colors[other.id]);
+            });
+            var choice = -1;
+            for (var c = 0; c < FILL_PALETTE && choice < 0; c++) if (!taken.has(c)) choice = c;
+            if (choice < 0) choice = used.indexOf(Math.min.apply(null, used));
+            colors[index.items[i].id] = choice;
+            used[choice]++;
+        });
+        return colors;
+    }
+
     // `opts` : { level, count, rng }. Renvoie au plus `count` questions de la forme.
     function generate(form, index, opts) {
         var o = opts || {};
@@ -91,6 +170,8 @@
 
     return {
         COUNTRIES: COUNTRIES, FORMS: FORMS, OPTIONS: OPTIONS, makeIndex: makeIndex, generate: generate,
+        FILL_MODES: FILL_MODES, FILL_SHARE: FILL_SHARE, FILL_MIN_BUDGET: FILL_MIN_BUDGET, FILL_HINT_AFTER: FILL_HINT_AFTER, FILL_PALETTE: FILL_PALETTE,
+        fillBudget: fillBudget, fillTolerance: fillTolerance, fillQueue: fillQueue, boundsAll: boundsAll, judgeFillTap: judgeFillTap, colorIndexes: colorIndexes,
         // La géométrie est celle de FranceCore.
         contains: FranceCore.contains, distanceToGeometry: FranceCore.distanceToGeometry, featureAt: FranceCore.featureAt, touchPoints: FranceCore.touchPoints,
         frameOf: FranceCore.frameOf, viewBoxOf: FranceCore.viewBoxOf, pathOf: FranceCore.pathOf, distanceKm: FranceCore.distanceKm

@@ -6,12 +6,22 @@
 //   - « Quelle est cette zone ? » : un contour en couleur sur la carte du pays (SVG), quatre noms ;
 //   - « La capitale » : dans les deux sens (« Quelle est la capitale de cet État ? » / « De quel État cette ville est-elle la capitale ? »).
 // Le pays se choisit dans le menu (puces) ; la difficulté et le chrono sont ceux du Quiz des pays (mêmes choix, même enregistrement ; js/modes/geoquiz.js).
+// Un quatrième jeu, « Remplir la carte » (adFill*) : on donne le nom d'une zone, on la touche ; les zones trouvées restent colorées jusqu'à ce que toute la carte soit
+// remplie. Niveaux : entraînement (erreurs illimitées) et facile / moyen / difficile (budget d'erreurs proportionnel au nombre de zones : AdminCore.fillBudget).
+// Le meilleur résultat de chaque pays et de chaque niveau est gardé dans le navigateur (AD_FILL_BEST_KEY).
 // Même bonus de vitesse que les autres jeux de cartes (CityGameCore.withSpeed). Rien n'est enregistré, sauf le pays choisi. Les zones « far » (l'Alaska et Hawaï)
 // ne sont jamais demandées en « touchez » ; en contour, elles se dessinent seules. Tout ce qui vient des données passe par textContent ou setAttribute.
 
 const AD_ROUNDS = 10;
 const AD_SVG = 'http://www.w3.org/2000/svg';
 const AD_COUNTRY_KEY = 'historiaxe_admin_country';
+const AD_FILL_MODE_KEY = 'historiaxe_admin_fill_mode';
+const AD_FILL_BEST_KEY = 'historiaxe_admin_fill_best';
+// Les couleurs des zones trouvées (huit, pour que les voisines se distinguent), par thème.
+const AD_FILL_COLORS = {
+    light: ['#8ecae6', '#ffd166', '#a7c957', '#f4a261', '#cdb4db', '#90be6d', '#e5989b', '#79b8a8'],
+    dark: ['#3a6f8a', '#9c7a1e', '#5d7d2c', '#a0622c', '#7a5f94', '#4f7f3f', '#a05a64', '#3d7c70']
+};
 
 let adCountry = 'us';
 let adForm = 'locate';
@@ -31,6 +41,9 @@ let adMapQueue = [];
 let adMapCountry = null;          // le pays dont les contours sont posés sur la carte
 let adFrames = {};
 let adPaths = {};
+let adFillMode = 'easy';
+let adFill = null;                // la partie « Remplir la carte » : { active, queue, target, found, mistakes, tries, budget, startedAt, clockId, found features }
+let adColors = {};
 
 function adEl(id) { return document.getElementById('ad-' + id); }
 function adIndex() { return adIndexes[adCountry]; }
@@ -53,7 +66,14 @@ function adLoad(cc) {
 
 function openAdminMenu(from) {
     if (from) adReturn = from;
-    try { const saved = localStorage.getItem(AD_COUNTRY_KEY); if (saved && AdminCore.COUNTRIES.includes(saved)) adCountry = saved; } catch (e) { /* stockage indisponible */ }
+    try {
+        const saved = localStorage.getItem(AD_COUNTRY_KEY);
+        if (saved && AdminCore.COUNTRIES.includes(saved)) adCountry = saved;
+        const mode = localStorage.getItem(AD_FILL_MODE_KEY);
+        if (mode && AdminCore.FILL_MODES.includes(mode)) adFillMode = mode;
+    } catch (e) { /* stockage indisponible */ }
+    adStopTimer();
+    adFill = null;
     showScreen('screen-admin', 'forward');
     adminRenderSettings();
     adShowPanel('menu');
@@ -76,9 +96,40 @@ function adminRenderSettings() {
         btn.onclick = () => adminSetCountry(cc);
         return btn;
     }));
+    adRenderFillSettings();
     adEl('country-hint').textContent = adIndexes[adCountry]
         ? t('admin.country_hint', { n: adIndexes[adCountry].items.length, units: t('admin.units_' + adCountry) })
         : '';
+}
+
+// Le niveau de « Remplir la carte » (puces), le nombre d'erreurs permises et le meilleur résultat du pays.
+function adRenderFillSettings() {
+    adEl('fillmode').replaceChildren(...AdminCore.FILL_MODES.map(mode => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'geoquiz-chip';
+        btn.textContent = t('admin.fillmode_' + mode);
+        btn.setAttribute('aria-pressed', mode === adFillMode ? 'true' : 'false');
+        btn.onclick = () => adminSetFillMode(mode);
+        return btn;
+    }));
+    const index = adIndexes[adCountry];
+    if (!index) { adEl('fillmode-hint').textContent = ''; adEl('fill-best').textContent = ''; return; }
+    const n = index.items.length;
+    const budget = AdminCore.fillBudget(adFillMode, n);
+    adEl('fillmode-hint').textContent = budget === null ? t('admin.fillmode_hint_training') : t('admin.fillmode_hint', { max: budget, n: n });
+    const best = adFillBestFor(adCountry, adFillMode);
+    adEl('fill-best').textContent = !best ? '' : best.complete
+        ? t('admin.fill_best_won', { time: adClock(best.seconds), n: best.mistakes })
+        : t('admin.fill_best_part', { found: best.found, total: best.total });
+}
+
+function adminSetFillMode(mode) {
+    adFillMode = mode;
+    try { localStorage.setItem(AD_FILL_MODE_KEY, mode); } catch (e) { /* sans importance */ }
+    adRenderFillSettings();
+    const kept = document.querySelector('#ad-fillmode .geoquiz-chip[aria-pressed="true"]');
+    if (kept) kept.focus({ preventScroll: true });
 }
 
 function adminSetCountry(cc) {
@@ -132,6 +183,7 @@ function adStart() {
     adScore = 0;
     adEl('status').textContent = '';
     adEl('credit').textContent = t('admin.credit') + ' ' + t('admin.credit_' + adCountry);
+    adFill = null;
     adShowPanel('play');
     adRender();
 }
@@ -158,6 +210,9 @@ function adAnswerLabel(q) { return adOptionLabel(q, q.answer); }
 function adRender() {
     const q = adQuestions[adIdx];
     adAnswered = false;
+    adFill = null;
+    adEl('fill-actions').classList.add('hidden');
+    adEl('fill-end').classList.add('hidden');
     adEl('progress').textContent = t('admin.progress', { n: adIdx + 1, total: adQuestions.length });
     adEl('score-now').textContent = t('admin.score_now', { score: adScore });
     const texts = adTexts(q);
@@ -322,8 +377,8 @@ function adEnd() {
 
 // --- « Touchez la zone sur la carte » ---------------------------------------------------------------
 
-function adBounds() {
-    const b = adIndex().bounds;
+function adBounds(all) {
+    const b = all ? AdminCore.boundsAll(adIndex()) : adIndex().bounds;
     return [[b[0], b[1]], [b[2], b[3]]];
 }
 
@@ -355,6 +410,9 @@ function adEnsureMap() {
         adMap.addSource('ad-zones', { type: 'geojson', data: empty });
         adMap.addLayer({ id: 'ad-fill', type: 'fill', source: 'ad-zones', paint: { 'fill-color': CITIES_FILL[theme], 'fill-opacity': 1 } });
         adMap.addLayer({ id: 'ad-line', type: 'line', source: 'ad-zones', paint: { 'line-color': theme === 'dark' ? '#0f1a26' : '#ffffff', 'line-width': 0.8 } });
+        adMap.addSource('ad-found', { type: 'geojson', data: empty });
+        adMap.addLayer({ id: 'ad-found-fill', type: 'fill', source: 'ad-found', paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0.92 } });
+        adMap.addLayer({ id: 'ad-found-line', type: 'line', source: 'ad-found', paint: { 'line-color': theme === 'dark' ? '#0f1a26' : '#ffffff', 'line-width': 1 } });
         adMap.addSource('ad-good', { type: 'geojson', data: empty });
         adMap.addLayer({ id: 'ad-good-fill', type: 'fill', source: 'ad-good', paint: { 'fill-color': '#15803d', 'fill-opacity': 0.75 } });
         adMap.addSource('ad-bad', { type: 'geojson', data: empty });
@@ -381,18 +439,21 @@ function adMapWhenReady(fn) {
 }
 
 // La carte au début d'une question : les contours du pays (hors zones « far »), vue sur le pays, rien de coloré.
-function adResetMap() {
+function adResetMap(all) {
     adMapWhenReady(() => {
         const empty = { type: 'FeatureCollection', features: [] };
         adMap.resize();
-        if (adMapCountry !== adCountry) {
-            const near = adIndex().features.filter(f => !adItem(f.properties.id).far);
-            adMap.getSource('ad-zones').setData({ type: 'FeatureCollection', features: near });
-            adMapCountry = adCountry;
+        // Les questions n'utilisent que les zones de la vue ; « Remplir la carte » pose aussi les zones « far » (l'Alaska et Hawaï), à leur vraie place.
+        const key = adCountry + (all ? ':all' : ':near');
+        if (adMapCountry !== key) {
+            const features = adIndex().features.filter(f => all || !adItem(f.properties.id).far);
+            adMap.getSource('ad-zones').setData({ type: 'FeatureCollection', features: features });
+            adMapCountry = key;
         }
-        adMap.fitBounds(adBounds(), { padding: 6, duration: 0 });
+        adMap.fitBounds(adBounds(all), { padding: 6, duration: 0 });
         adMap.getSource('ad-good').setData(empty);
         adMap.getSource('ad-bad').setData(empty);
+        adMap.getSource('ad-found').setData(empty);
     });
 }
 
@@ -407,7 +468,8 @@ function adShowTarget(q, tappedId) {
 
 // Un clic : dans le bon contour, 100 points ; à côté, un peu selon la distance au contour.
 function adTap(lon, lat) {
-    if (adAnswered || adQuestions[adIdx].ask !== 'locate' || adEl('play').classList.contains('hidden')) return;
+    if (adFill && adFill.active) { adFillTap(lon, lat); return; }
+    if (adFill || adAnswered || adQuestions[adIdx].ask !== 'locate' || adEl('play').classList.contains('hidden')) return;
     const q = adQuestions[adIdx];
     const near = adIndex().features.filter(f => !adItem(f.properties.id).far);
     const tapped = AdminCore.featureAt(near, lon, lat);
@@ -437,6 +499,7 @@ function adStartTimer() {
 function adStopTimer() {
     if (adTimerId !== null) clearInterval(adTimerId);
     adTimerId = null;
+    if (adFill && adFill.clockId !== null) { clearInterval(adFill.clockId); adFill.clockId = null; }
 }
 
 function adRemaining() {
@@ -453,4 +516,180 @@ function adTimerTick() {
     box.setAttribute('aria-valuenow', String(Math.round(remaining * 100)));
     box.classList.toggle('is-low', remaining <= 0.25);
     if (remaining <= 0 && !adAnswered) adTimeout();
+}
+
+// --- « Remplir la carte » ---------------------------------------------------------------------------
+
+function adClock(seconds) {
+    const s = Math.max(0, Math.round(seconds));
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+function adFillBestAll() {
+    try { return JSON.parse(localStorage.getItem(AD_FILL_BEST_KEY)) || {}; } catch (e) { return {}; }
+}
+
+function adFillBestFor(cc, mode) {
+    const all = adFillBestAll();
+    return all[cc] && all[cc][mode] ? all[cc][mode] : null;
+}
+
+// Garde le meilleur résultat : une carte complétée l'emporte sur une partielle, puis le moins d'erreurs et le plus rapide ; sinon le plus de zones.
+function adFillSaveBest(result) {
+    const all = adFillBestAll();
+    const old = all[adCountry] && all[adCountry][adFillMode];
+    const better = !old
+        || (result.complete && !old.complete)
+        || (result.complete && old.complete && (result.mistakes < old.mistakes || (result.mistakes === old.mistakes && result.seconds < old.seconds)))
+        || (!result.complete && !old.complete && result.found > old.found);
+    if (!better) return;
+    all[adCountry] = Object.assign(all[adCountry] || {}, { [adFillMode]: result });
+    try { localStorage.setItem(AD_FILL_BEST_KEY, JSON.stringify(all)); } catch (e) { /* sans importance */ }
+}
+
+function adFillColors() {
+    if (!adColors[adCountry]) adColors[adCountry] = AdminCore.colorIndexes(adIndex());
+    return adColors[adCountry];
+}
+
+function openAdminFill() {
+    showScreen('screen-admin', 'forward');
+    adShowPanel('status');
+    adFill = null;
+    const status = adEl('status');
+    status.textContent = t('tools.countries_loading');
+    Promise.all([adLoad(adCountry), atlasLoadLibrary()]).then(([dataOk, libOk]) => {
+        if (!dataOk) { status.textContent = t('admin.error'); return; }
+        if (!libOk) { status.textContent = t('tools.countries_no_map'); return; }
+        if (!adEnsureMap()) { status.textContent = t('tools.countries_no_webgl'); return; }
+        adFillStart();
+    });
+}
+
+function adFillStart() {
+    const n = adIndex().items.length;
+    const queue = AdminCore.fillQueue(adIndex());
+    adFill = {
+        active: true, queue: queue, target: queue.shift(), found: new Set(), foundFeatures: [], mistakes: 0, tries: 0, total: n,
+        budget: AdminCore.fillBudget(adFillMode, n), startedAt: performance.now(), clockId: null
+    };
+    adAnswered = false;
+    adEl('status').textContent = '';
+    adEl('credit').textContent = t('admin.credit') + ' ' + t('admin.credit_' + adCountry);
+    adShowPanel('play');
+    adEl('map-wrap').classList.remove('hidden');
+    adEl('options').classList.add('hidden');
+    adEl('timer').classList.add('hidden');
+    adEl('next').classList.add('hidden');
+    adEl('visual').replaceChildren();
+    adEl('reveal').classList.add('hidden');
+    adEl('reveal').replaceChildren();
+    adEl('fill-end').classList.add('hidden');
+    adEl('fill-actions').classList.remove('hidden');
+    adEl('feedback').textContent = '';
+    adResetMap(true);
+    adFillHud();
+    adFill.clockId = setInterval(adFillHud, 1000);
+}
+
+function adFillSeconds() { return (performance.now() - adFill.startedAt) / 1000; }
+
+// L'en-tête : zones trouvées, erreurs, la zone demandée et l'horloge.
+function adFillHud() {
+    if (!adFill) return;
+    const f = adFill;
+    adEl('progress').textContent = t('admin.fill_found', { n: f.found.size, total: f.total });
+    adEl('score-now').textContent = f.budget === null ? t('admin.fill_errors_free', { n: f.mistakes }) : t('admin.fill_errors', { n: f.mistakes, max: f.budget });
+    if (!f.active) return;
+    adEl('ask').textContent = t('admin.ask_locate_' + adCountry);
+    adEl('sub').textContent = t('admin.sub_' + adCountry, { name: adItem(f.target).n }) + ' · ⏱ ' + adClock(adFillSeconds());
+    adEl('sub').classList.remove('hidden');
+    adEl('fill-skip').disabled = f.queue.length === 0;
+}
+
+// Les zones trouvées, colorées, restent sur la carte.
+function adFillShowFound() {
+    const colors = adFillColors();
+    const palette = AD_FILL_COLORS[countriesTheme()];
+    const features = adFill.found.size ? adIndex().features.filter(x => adFill.found.has(x.properties.id)).map(x => ({
+        type: 'Feature', properties: { id: x.properties.id, color: palette[colors[x.properties.id]] }, geometry: x.geometry
+    })) : [];
+    adMapWhenReady(() => adMap.getSource('ad-found').setData({ type: 'FeatureCollection', features: features }));
+}
+
+function adFillHighlight(ids) {
+    adMapWhenReady(() => adMap.getSource('ad-bad').setData({ type: 'FeatureCollection', features: adIndex().features.filter(x => ids.includes(x.properties.id)) }));
+}
+
+function adFillTap(lon, lat) {
+    const f = adFill;
+    const verdict = AdminCore.judgeFillTap(adIndex(), lon, lat, f.target, f.found);
+    if (verdict.kind === 'right') {
+        const name = adItem(f.target).n;
+        f.found.add(f.target);
+        f.tries = 0;
+        adFillHighlight([]);
+        adFillShowFound();
+        adEl('feedback').textContent = t('admin.fill_right', { name: name });
+        if (!f.queue.length) { adFillFinish('won'); return; }
+        f.target = f.queue.shift();
+    } else if (verdict.kind === 'wrong') {
+        f.mistakes++;
+        f.tries++;
+        adEl('feedback').textContent = t('admin.fill_wrong', { name: adItem(verdict.tapped).n });
+        if (f.budget !== null && f.mistakes >= f.budget) { adFillFinish('lost'); return; }
+        // L'indice (entraînement seulement) : après trois essais ratés sur la même zone, elle clignote en orange.
+        if (f.budget === null && f.tries >= AdminCore.FILL_HINT_AFTER) {
+            adFillHighlight([f.target]);
+            adEl('feedback').textContent += ' ' + t('admin.fill_hint');
+        }
+    } else if (verdict.kind === 'again') {
+        adEl('feedback').textContent = t('admin.fill_again', { name: adItem(verdict.tapped).n });
+    } else {
+        adEl('feedback').textContent = t('admin.fill_out');
+    }
+    adFillHud();
+}
+
+// Passer son tour : la zone revient plus tard ; elle coûte une erreur hors entraînement.
+function adminFillSkip() {
+    const f = adFill;
+    if (!f || !f.active || !f.queue.length) return;
+    adFillHighlight([]);
+    f.queue.push(f.target);
+    f.target = f.queue.shift();
+    f.tries = 0;
+    if (f.budget !== null) {
+        f.mistakes++;
+        if (f.mistakes >= f.budget) { adFillFinish('lost'); return; }
+    }
+    adEl('feedback').textContent = '';
+    adFillHud();
+}
+
+function adminFillGiveUp() {
+    if (adFill && adFill.active) adFillFinish('gaveup');
+}
+
+// La fin : carte complétée, plus d'erreurs permises, ou abandon. Les zones restantes se montrent en orange ; la carte reste à l'écran.
+function adFillFinish(kind) {
+    const f = adFill;
+    f.active = false;
+    adStopTimer();
+    const seconds = adFillSeconds();
+    const remaining = [f.target].concat(f.queue);
+    const won = kind === 'won';
+    if (!won) adFillHighlight(remaining);
+    adFillSaveBest({ complete: won, found: f.found.size, total: f.total, mistakes: f.mistakes, seconds: Math.round(seconds) });
+    adEl('fill-actions').classList.add('hidden');
+    adEl('fill-end').classList.remove('hidden');
+    adEl('ask').textContent = t(won ? 'admin.fill_won_title' : 'admin.fill_lost_title');
+    adEl('sub').textContent = won
+        ? t('admin.fill_won', { total: f.total, time: adClock(seconds), n: f.mistakes })
+        : t(kind === 'lost' ? 'admin.fill_lost' : 'admin.fill_gaveup', { found: f.found.size, total: f.total });
+    adEl('sub').classList.remove('hidden');
+    adEl('feedback').textContent = '';
+    adFillHud();
+    adEl('sub').setAttribute('tabindex', '-1');
+    adEl('sub').focus({ preventScroll: true });
 }

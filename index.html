@@ -2137,6 +2137,16 @@
                     <p class="tool-small" data-i18n="geoquiz.timer_hint">Sans chrono, on prend son temps. Avec un chrono, chaque question a un temps limité ; répondre vite rapporte un bonus de vitesse, d'autant plus grand que le temps accordé est court. Il ne s'applique ni à la Rafale, ni à la Survie, ni au Pays mystère.</p>
                 </div>
             </div>
+            <h3 class="geoquiz-setting-title" data-i18n="admin.fill_group">Remplir la carte</h3>
+            <p class="tool-small" data-i18n="admin.fill_intro">Trouvez toutes les zones du pays, une par une : celles que vous trouvez restent colorées jusqu'à ce que la carte soit complète.</p>
+            <div class="geoquiz-setting" role="group" aria-labelledby="ad-fillmode-title">
+                <h3 class="geoquiz-setting-title" id="ad-fillmode-title" data-i18n="admin.fillmode_title">Niveau</h3>
+                <div class="geoquiz-chips" id="ad-fillmode"></div>
+                <p class="tool-small" id="ad-fillmode-hint"></p>
+                <p class="tool-small" id="ad-fill-best"></p>
+            </div>
+            <button type="button" class="btn" onclick="openAdminFill()" data-i18n="admin.menu_fill">Remplir la carte</button>
+            <h3 class="geoquiz-setting-title" data-i18n="admin.questions_group">Questions</h3>
             <button type="button" class="btn" onclick="openAdminGame('locate')" data-i18n="admin.menu_locate">Touchez la zone sur la carte</button>
             <button type="button" class="btn" onclick="openAdminGame('shape')" data-i18n="admin.menu_shape">Quelle est cette zone ? (le contour)</button>
             <button type="button" class="btn" onclick="openAdminGame('capital')" data-i18n="admin.menu_capital">Les capitales</button>
@@ -2166,6 +2176,14 @@
             <p class="geoquiz-feedback" id="ad-feedback" role="status" aria-live="polite"></p>
             <div class="tool-writing-reveal hidden" id="ad-reveal"></div>
             <button type="button" class="btn hidden" id="ad-next" onclick="adminNext()"></button>
+            <div id="ad-fill-actions" class="gg-fill-actions hidden">
+                <button type="button" class="btn geoquiz-secondary" id="ad-fill-skip" onclick="adminFillSkip()" data-i18n="admin.fill_skip">Passer cette zone</button>
+                <button type="button" class="btn geoquiz-secondary" onclick="adminFillGiveUp()" data-i18n="admin.fill_giveup">Abandonner</button>
+            </div>
+            <div id="ad-fill-end" class="gg-fill-actions hidden">
+                <button type="button" class="btn" onclick="openAdminFill()" data-i18n="admin.fill_replay">Rejouer</button>
+                <button type="button" class="btn geoquiz-secondary" onclick="openAdminMenu()" data-i18n="admin.fill_menu">Autres modes</button>
+            </div>
         </div>
         <div id="ad-end" class="geoquiz-end hidden">
             <p class="geoquiz-score" id="ad-score" tabindex="-1" role="status"></p>

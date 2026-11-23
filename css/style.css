@@ -18233,3 +18233,14 @@ p.recit-community-badge { margin: 8px 0 0; }
 }
 
 .gg-sub.hidden { display: none; }
+
+/* « Remplir la carte » (js/modes/admin.js) : les boutons sous la carte, côte à côte. */
+.gg-fill-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.gg-fill-actions .btn { flex: 1 1 140px; }
+.gg-fill-actions.hidden { display: none; }
