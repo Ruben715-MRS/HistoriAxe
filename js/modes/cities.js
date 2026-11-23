@@ -182,6 +182,8 @@ function cityGameAsk(q) {
 }
 
 function cityGameRender() {
+    // Chaque question repart du haut de l'écran : sinon, après « Question suivante », on reste en bas de la page et on voit mal le contour ou la carte.
+    document.getElementById('screen-cities').scrollTop = 0;
     const q = cityGameQuestions[cityGameIndex];
     cityGameAnswered = false;
     citySequence = [];

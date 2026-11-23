@@ -208,6 +208,8 @@ function adOptionLabel(q, id) {
 function adAnswerLabel(q) { return adOptionLabel(q, q.answer); }
 
 function adRender() {
+    // Chaque question repart du haut de l'écran : sinon, après « Question suivante », on reste en bas de la page et on voit mal le contour ou la carte.
+    document.getElementById('screen-admin').scrollTop = 0;
     const q = adQuestions[adIdx];
     adAnswered = false;
     adFill = null;
@@ -577,6 +579,7 @@ function adFillStart() {
     adEl('status').textContent = '';
     adEl('credit').textContent = t('admin.credit') + ' ' + t('admin.credit_' + adCountry);
     adShowPanel('play');
+    document.getElementById('screen-admin').scrollTop = 0;
     adEl('map-wrap').classList.remove('hidden');
     adEl('options').classList.add('hidden');
     adEl('timer').classList.add('hidden');

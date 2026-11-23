@@ -53,6 +53,8 @@ function roShowPanel(which) {
 }
 
 function roRender() {
+    // Chaque question repart du haut de l'écran : sinon, après « Question suivante », on reste en bas de la page et on voit mal le contour ou la carte.
+    document.getElementById('screen-rankorder').scrollTop = 0;
     const q = roQuestions[roIndex];
     roAnswered = false;
     roSequence = [];

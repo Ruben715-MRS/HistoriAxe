@@ -189,6 +189,8 @@ function frAnswerLabel(q) {
 }
 
 function frRender() {
+    // Chaque question repart du haut de l'écran : sinon, après « Question suivante », on reste en bas de la page et on voit mal le contour ou la carte.
+    document.getElementById('screen-france').scrollTop = 0;
     const q = frQuestions[frIndex];
     frAnswered = false;
     frEl('progress').textContent = t('france.progress', { n: frIndex + 1, total: frQuestions.length });
