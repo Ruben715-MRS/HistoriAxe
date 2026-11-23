@@ -2268,12 +2268,12 @@
         <h2 class="header-title" data-i18n="geogames.title">Défis cartes et repères</h2>
         <p class="tool-msg" id="gg-status" role="status"></p>
         <div id="gg-menu" class="geoquiz-menu">
-            <p class="modes-header-subtitle" data-i18n="geogames.menu_intro">Neuf défis sur les cartes, les distances, le relief, les noms d'hier et l'histoire, avec les réglages du Quiz des pays.</p>
+            <p class="modes-header-subtitle" data-i18n="geogames.menu_intro">Douze défis sur les cartes, les distances, les fuseaux horaires, le relief, les noms d'hier et l'histoire, avec les réglages du Quiz des pays.</p>
             <div class="geoquiz-settings">
                 <div class="geoquiz-setting" role="group" aria-labelledby="gg-zone-title">
                     <h3 class="geoquiz-setting-title" id="gg-zone-title" data-i18n="geoquiz.zone_title">Zone</h3>
                     <div class="geoquiz-chips" id="gg-zone"></div>
-                    <p class="tool-small" data-i18n="geogames.zone_note">La zone ne concerne que les silhouettes et les distances.</p>
+                    <p class="tool-small" data-i18n="geogames.zone_note">La zone ne concerne que les silhouettes, les distances et les fuseaux horaires.</p>
                 </div>
                 <div class="geoquiz-setting" role="group" aria-labelledby="gg-level-title">
                     <h3 class="geoquiz-setting-title" id="gg-level-title" data-i18n="geoquiz.level_title">Difficulté</h3>
@@ -2294,6 +2294,10 @@
             <button type="button" class="btn" onclick="openGeoGame('closest')" data-i18n="geogames.menu_closest">Laquelle de ces villes est la plus proche ?</button>
             <h3 class="geoquiz-setting-title" data-i18n="geogames.group_relief">Fleuves, lacs et sommets</h3>
             <button type="button" class="btn" onclick="openGeoGame('relief')" data-i18n="geogames.menu_relief">Embouchures, pays traversés, plus long, plus vaste, plus haut</button>
+            <h3 class="geoquiz-setting-title" data-i18n="geogames.group_tz">Fuseaux horaires</h3>
+            <button type="button" class="btn" onclick="openGeoGame('tz_time')" data-i18n="geogames.menu_tz_time">Quelle heure est-il là-bas ?</button>
+            <button type="button" class="btn" onclick="openGeoGame('tz_gap')" data-i18n="geogames.menu_tz_gap">Quel est le décalage horaire ?</button>
+            <button type="button" class="btn" onclick="openGeoGame('tz_same')" data-i18n="geogames.menu_tz_same">Quelle ville a la même heure ?</button>
             <h3 class="geoquiz-setting-title" data-i18n="geogames.group_past">Noms d'hier</h3>
             <button type="button" class="btn" onclick="openGeoGame('cities_past')" data-i18n="geogames.menu_cities_past">Noms d'hier, villes d'aujourd'hui</button>
             <button type="button" class="btn" onclick="openGeoGame('states_past')" data-i18n="geogames.menu_states_past">Pays qui n'existent plus</button>
@@ -4918,6 +4922,7 @@
     <script src="js/reliefQuizCore.js"></script>
     <script src="js/empireGuessCore.js"></script>
     <script src="js/formerNamesCore.js"></script>
+    <script src="js/timezoneGameCore.js"></script>
     <script src="js/geoDailyMixCore.js"></script>
     <script src="js/geoWeeklyMixCore.js"></script>
     <script src="js/cityHistoryCore.js"></script>

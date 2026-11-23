@@ -10,6 +10,8 @@
 //   - Fleuves, lacs et sommets (ReliefQuizCore, js/reliefQuizCore.js) : embouchure, pays traversés, plus long, plus vaste, plus haut ;
 //   - Noms d'hier (FormerNamesCore, js/formerNamesCore.js, données assets/geo/former-names.json) : « Noms d'hier, villes d'aujourd'hui » (Leningrad, Edo, Constantinople…)
 //     et « Pays qui n'existent plus » (URSS, Yougoslavie, Ceylan…), en QCM dans les deux sens ;
+//   - Fuseaux horaires (TimezoneGameCore, js/timezoneGameCore.js, données assets/geo/city-timezones.json) : quelle heure est-il là-bas, quel décalage, quelle ville a
+//     la même heure, au 15 janvier ou au 15 juillet (l'heure d'été change les décalages) ;
 //   - Histoire (EmpireGuessCore, js/empireGuessCore.js) : « Quel empire est-ce ? » (une zone sur une carte muette) et « Remettre les cartes d'un
 //     empire dans l'ordre ».
 // Les réglages (zone, difficulté, chrono) sont ceux du Quiz des pays (js/modes/geoquiz.js) : mêmes choix, même enregistrement. La zone ne
@@ -26,8 +28,12 @@ const GG_NEEDS = {
     km: ['countries', 'cities'], closest: ['countries', 'cities'],
     relief: ['countries', 'physical'],
     who: ['sea'], order: ['sea'],
-    cities_past: ['countries', 'former'], states_past: ['countries', 'former']
+    cities_past: ['countries', 'former'], states_past: ['countries', 'former'],
+    tz_time: ['countries', 'cities', 'timezones'], tz_gap: ['countries', 'cities', 'timezones'], tz_same: ['countries', 'cities', 'timezones']
 };
+let ggTzData = null;               // assets/geo/city-timezones.json
+let ggTzLoading = null;
+let ggTzAll = new Map();           // identifiant de ville → ville avec fuseau (TimezoneGameCore.makeCities)
 let ggFormerData = null;           // assets/geo/former-names.json
 let ggFormerLoading = null;
 const GG_LOADERS = {
@@ -35,6 +41,14 @@ const GG_LOADERS = {
     cities: () => cityGameLoad(),
     physical: () => physLoad(),
     sea: () => historyLoadLand(),
+    timezones: () => {
+        if (ggTzData) return Promise.resolve(true);
+        if (!ggTzLoading) {
+            ggTzLoading = fetch('assets/geo/city-timezones.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+                .then(d => { ggTzData = d; return true; }).catch(() => { ggTzLoading = null; return false; });
+        }
+        return ggTzLoading;
+    },
     former: () => {
         if (ggFormerData) return Promise.resolve(true);
         if (!ggFormerLoading) {
@@ -44,7 +58,7 @@ const GG_LOADERS = {
         return ggFormerLoading;
     }
 };
-const GG_CREDITS = { name: 'silhouette', bigger: 'silhouette', km: 'distance', closest: 'distance', relief: 'relief', who: 'history', order: 'history', cities_past: 'past', states_past: 'past' };
+const GG_CREDITS = { name: 'silhouette', bigger: 'silhouette', km: 'distance', closest: 'distance', relief: 'relief', who: 'history', order: 'history', cities_past: 'past', states_past: 'past', tz_time: 'timezones', tz_gap: 'timezones', tz_same: 'timezones' };
 
 let ggForm = 'name';
 let ggReturn = 'screen-arcade';
@@ -129,6 +143,15 @@ function ggGeometryMap() {
     return ggGeometries;
 }
 
+// Fuseaux horaires : les villes de la zone choisie (toutes les villes du jeu, quelle que soit la difficulté : elle règle ici les décalages et les fausses réponses).
+function ggBuildTimezones(form, prefs, opts) {
+    const codes = new Set(GeoQuizSessionCore.quizPool(countriesData.facts, Object.assign({}, prefs, { level: 'hard' })).map(c => c.iso2));
+    ggTzAll = new Map(TimezoneGameCore.makeCities(cityGameData, ggTzData).map(c => [c.id, c]));
+    const pool = Array.from(ggTzAll.values()).filter(c => codes.has(c.cc));
+    const paris = pool.find(c => c.cc === 'FR' && c.n === 'Paris');
+    return TimezoneGameCore.generate(form, pool, Object.assign({}, opts, { homeId: paris ? paris.id : null }));
+}
+
 function ggBuild(form) {
     const prefs = GeoQuizSessionCore.normalizePrefs(geoQuizPrefsNow());
     const opts = { count: GG_ROUNDS, level: prefs.level, difficulty: prefs.level };
@@ -137,6 +160,7 @@ function ggBuild(form) {
         return SilhouetteCore.generate(form, pool, { count: GG_ROUNDS, difficulty: GeoQuizSessionCore.LEVELS[prefs.level].distractors });
     }
     if (form === 'km' || form === 'closest') return DistanceGameCore.generate(form, cityGameCities(), opts);
+    if (form === 'tz_time' || form === 'tz_gap' || form === 'tz_same') return ggBuildTimezones(form, prefs, opts);
     if (form === 'cities_past' || form === 'states_past') return FormerNamesCore.generate(form, ggFormerData, countriesData.facts, opts);
     if (form === 'relief') return ReliefQuizCore.generate(physData.items, physData.facts, countriesData.facts, opts);
     return EmpireGuessCore.generate(form, HistoryMapsCore.ENTITIES, opts);
@@ -160,6 +184,7 @@ function ggAnswerLabel(q) {
     if (q.ask === 'closest') return ggCityLabel(q.answer);
     if (q.ask === 'who') return HistoryMapsCore.entityById(q.entity).name;
     if (q.ask === 'km') return DistanceGameCore.formatKm(q.km);
+    if (q.ask.indexOf('tz_') === 0) return ggTzOptionLabel(q, q.options.find(o => o.key === q.answer));
     return q.options.find(o => o.key === q.answer).label;
 }
 
@@ -232,6 +257,7 @@ function ggRender() {
     ggRowMode(false);
     ggEl('sub').textContent = '';
     ggEl('sub').classList.add('hidden');
+    ggEl('sub').classList.remove('gg-sub-strong');
     ggEl('slider').classList.add('hidden');
     ggEl('sequence').textContent = '';
     ggEl('sequence').classList.add('hidden');
@@ -247,6 +273,7 @@ function ggRender() {
     else if (q.ask === 'who') ggRenderWho(q);
     else if (q.ask === 'order') ggRenderOrder(q);
     else if (/^(city_|state_)/.test(q.ask)) ggRenderPast(q);
+    else if (q.ask.indexOf('tz_') === 0) ggRenderTz(q);
     else ggRenderRelief(q);
     ggStartTimer();
 }
@@ -370,6 +397,39 @@ function ggRenderOrder(q) {
         return btn;
     }));
     ggEl('sequence').classList.remove('hidden');
+}
+
+// --- Fuseaux horaires ---------------------------------------------------------------------------
+
+function ggTzOptionLabel(q, option) {
+    if (q.ask === 'tz_same') return option.label + ' (' + cityGameCountry(option.cc) + ')';
+    if (q.ask === 'tz_time') return option.label + (option.day === 1 ? ' ' + t('geogames.tz_next_day') : option.day === -1 ? ' ' + t('geogames.tz_prev_day') : '');
+    return option.label;
+}
+
+// Les noms de villes vont dans la ligne du dessous (« Le Caire », « La Havane » : pas de « à Le Caire »).
+function ggRenderTz(q) {
+    const from = ggTzAll.get(q.from);
+    const month = t('geogames.month_' + q.season);
+    ggEl('ask').textContent = t('geogames.ask_' + q.ask);
+    if (q.ask === 'tz_same') ggSetSub(t('geogames.tz_sub_same', { from: from.n, month: month }));
+    else {
+        const to = ggTzAll.get(q.to);
+        ggSetSub(t(q.ask === 'tz_time' ? 'geogames.tz_sub_time' : 'geogames.tz_sub_gap', { from: from.n, to: to.n, clock: q.clock, month: month }));
+    }
+    ggEl('sub').classList.add('gg-sub-strong');   // l'heure de départ est l'information qu'il faut lire
+    ggFillOptions(q.options.map(o => ({ key: o.key, label: ggTzOptionLabel(q, o) })), key => ggPickChoice(q, key, q.answer));
+}
+
+// La correction : le décalage de chaque ville par rapport à UTC, et à l'heure d'été quand il change.
+function ggRevealTz(q) {
+    const ids = q.ask === 'tz_same' ? [q.from].concat(q.options.map(o => o.key)) : [q.from, q.to];
+    const rows = ids.map(id => {
+        const c = ggTzAll.get(id);
+        const utc = TimezoneGameCore.formatUtc(TimezoneGameCore.offsetOf(c, q.season));
+        return [c.n, TimezoneGameCore.hasDst(c) ? t('geogames.tz_dst', { now: utc, jan: TimezoneGameCore.formatUtc(c.jan), jul: TimezoneGameCore.formatUtc(c.jul) }) : utc];
+    });
+    ggRevealList(t('geogames.tz_reveal_title', { month: t('geogames.month_' + q.season) }), rows, t('geogames.tz_note'));
 }
 
 // Noms d'hier : le nom (ancien ou actuel) sur sa ligne, la question au-dessus (pas d'article à accorder), puis un QCM.
@@ -521,6 +581,8 @@ function ggRevealFor(q) {
             const snapshot = HistoryMapsCore.snapshotOf(entity, id);
             return [EmpireGuessCore.formatYear(snapshot.year) + ' · ' + snapshot.label, snapshot.text];
         }));
+    } else if (q.ask.indexOf('tz_') === 0) {
+        ggRevealTz(q);
     } else if (/^(city_|state_)/.test(q.ask)) {
         ggRevealList(q.old + ' → ' + q.current, q.place ? [[t('geogames.reveal_today'), q.place]] : [], q.note);
     } else if (q.ask === 'name') {

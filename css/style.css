@@ -18244,3 +18244,10 @@ p.recit-community-badge { margin: 8px 0 0; }
 
 .gg-fill-actions .btn { flex: 1 1 140px; }
 .gg-fill-actions.hidden { display: none; }
+
+/* Fuseaux horaires : la ligne « Paris : 20:00 → Astana : ? » se lit avant tout. */
+.gg-sub-strong {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
