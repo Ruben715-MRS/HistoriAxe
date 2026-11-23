@@ -4,10 +4,11 @@
 //
 // Deux jeux sur les contours de assets/geo/countries.json (Natural Earth, domaine public), sans aucun nom ni aucune frontière voisine :
 //   - « name » : un contour noir, quel est ce pays ? (QCM à quatre réponses) ;
-//   - « bigger » : deux contours dessinés À LA MÊME ÉCHELLE, lequel est le plus étendu ? C'est le jeu de la « taille réelle » : sur une carte
-//     du monde, la projection étire les hautes latitudes (le Groenland paraît aussi grand que l'Afrique) ; ici, chaque pays est dessiné à plat,
-//     en kilomètres, et l'on compare des surfaces honnêtes. Deux pays ne sont opposés que si l'un a au moins MIN_RATIO fois la superficie de
-//     l'autre (champ `area` de assets/geo/countries-facts.json) : les chiffres divergent selon les sources, un écart faible ne se tranche pas.
+//   - « bigger » : deux contours, lequel est le plus étendu ? Chaque contour REMPLIT SA CASE : à la même échelle, la taille à l'écran donnerait la
+//     réponse à qui ne connaît rien à la géographie. L'écran ne montre l'échelle réelle (sharedSide : le même cadre pour les deux) qu'après la
+//     réponse, et corrige la fausse idée des cartes du monde, dont la projection étire les hautes latitudes (le Groenland paraît aussi grand
+//     que l'Afrique) : chaque pays est dessiné à plat, en kilomètres. Deux pays ne sont opposés que si l'un a au moins MIN_RATIO fois la
+//     superficie de l'autre (champ `area` de assets/geo/countries-facts.json) : les chiffres divergent selon les sources, un écart faible ne se tranche pas.
 //
 // LE CONTOUR. On ne dessine que la partie principale : un archipel lointain ou un territoire d'outre-mer (la Guyane pour la France, l'Alaska
 // pour les États-Unis) changerait la silhouette qu'on cherche à reconnaître. Un polygone est gardé s'il fait au moins KEEP_SHARE du plus grand
@@ -147,7 +148,7 @@
         return { d: d, w: round1(maxX - minX), h: round1(maxY - minY), fill: frame > 0 ? land / frame : 0 };
     }
 
-    // Le côté (en km) du cadre carré qui contient les dessins donnés : le même pour tous, donc la même échelle.
+    // Le côté (en km) du cadre carré qui contient les dessins donnés : avec un seul dessin, il le remplit ; avec deux, le même cadre pour les deux, donc la même échelle.
     function sharedSide(shapes) {
         var side = 0;
         shapes.forEach(function (s) { if (s) side = Math.max(side, s.w, s.h); });

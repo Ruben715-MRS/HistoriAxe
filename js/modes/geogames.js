@@ -2,8 +2,9 @@
 // === DÉFIS DE CARTES ET DE REPÈRES (écran de jeu, depuis la carte de la Salle de jeux « Jeux géographiques ») ===
 // =========================================================================
 // Quatre familles, sept formes, des parties de dix questions tirées par des modules purs (qui se testent, sans DOM) :
-//   - Silhouettes (SilhouetteCore, js/silhouetteCore.js) : « Quel est ce pays ? » (un contour noir, quatre noms) et « Taille réelle » (deux
-//     contours à la même échelle : lequel est le plus étendu ?) ;
+//   - Silhouettes (SilhouetteCore, js/silhouetteCore.js) : « Quel est ce pays ? » (un contour noir, quatre noms) et « Plus étendu » (deux
+//     contours qui remplissent chacun leur case, sans respecter l'échelle : lequel est le plus étendu ? L'échelle réelle n'apparaît qu'après la
+//     réponse) ;
 //   - Distance à l'estime (DistanceGameCore, js/distanceGameCore.js) : « Combien de km entre ces deux villes ? » (un curseur) et « Laquelle de
 //     ces villes est la plus proche ? » ;
 //   - Fleuves, lacs et sommets (ReliefQuizCore, js/reliefQuizCore.js) : embouchure, pays traversés, plus long, plus vaste, plus haut ;
@@ -264,12 +265,12 @@ function ggRenderName(q) {
     ggFillOptions(q.options.map(id => ({ key: id, label: ggCountry(id).n })), key => ggPickChoice(q, key, q.target));
 }
 
-// « Lequel est le plus étendu ? » : deux contours à la même échelle ; la superficie n'est dite qu'après la réponse.
+// « Lequel est le plus étendu ? » : chaque contour remplit sa case (à la même échelle, la taille à l'écran donnerait la réponse sans rien savoir) ;
+// la superficie, et l'échelle réelle, ne se montrent qu'après la réponse.
 function ggRenderBigger(q) {
     ggEl('ask').textContent = t('geogames.ask_bigger');
     ggSetSub(t('geogames.bigger_hint'));
     const shapes = q.options.map(id => SilhouetteCore.shapeOf(ggGeometryMap().get(id), id));
-    const side = SilhouetteCore.sharedSide(shapes);
     ggRowMode(true);
     ggEl('options').replaceChildren(...q.options.map((id, i) => {
         const btn = document.createElement('button');
@@ -279,7 +280,7 @@ function ggRenderBigger(q) {
         btn.setAttribute('aria-label', t('geogames.shape_option', { n: i + 1 }));
         const caption = document.createElement('span');
         caption.className = 'gg-caption hidden';
-        btn.append(ggShapeSvg(shapes[i], side, ''), caption);
+        btn.append(ggShapeSvg(shapes[i], SilhouetteCore.sharedSide([shapes[i]]), ''), caption);
         btn.onclick = () => ggPickChoice(q, id, q.answer);
         return btn;
     }));
@@ -473,6 +474,10 @@ function ggCaption(button, text) {
 
 function ggRevealFor(q) {
     if (q.ask === 'bigger') {
+        // Les deux contours passent à la même échelle : la vraie différence de taille se voit enfin.
+        const shapes = q.options.map(id => SilhouetteCore.shapeOf(ggGeometryMap().get(id), id));
+        const side = SilhouetteCore.sharedSide(shapes);
+        ggOptionButtons().forEach(b => b.querySelector('svg').setAttribute('viewBox', (-side / 2) + ' ' + (-side / 2) + ' ' + side + ' ' + side));
         ggOptionButtons().forEach(b => ggCaption(b, ggCountry(b.dataset.key).n + ' — ' + RankOrderCore.amountText('area', ggCountry(b.dataset.key).area)));
         ggRevealList(t('geogames.reveal_bigger'), q.options.slice().sort((a, b) => ggCountry(b).area - ggCountry(a).area)
             .map(id => [ggCountry(id).n, RankOrderCore.amountText('area', ggCountry(id).area)]), t('geogames.bigger_note'));
