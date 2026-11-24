@@ -118,6 +118,9 @@ function autoNextEnsureToggles() {
             box.type = 'checkbox';
             const text = document.createElement('span');
             text.className = 'auto-next-toggle-text';
+            // data-i18n : si ui/*.json n'est pas encore chargé à la création (DOMContentLoaded arrive avant),
+            // i18n.applyTranslations() remplit le texte dès que la langue est prête.
+            text.setAttribute('data-i18n', 'autonext.toggle');
             box.addEventListener('change', () => autoNextSetFromToggle(box.checked));
             label.append(box, text);
             button.insertAdjacentElement('beforebegin', label);
