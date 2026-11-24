@@ -147,7 +147,8 @@
 
     function gapQuestion(pair, season, random) {
         var gap = gapOf(pair.from, pair.to, season);
-        if (!gap) return null;
+        // Comme pour les mauvaises réponses : pas de décalage nul, ni de plus de 14 h (San Diego → Jining en été : 15 h).
+        if (!gap || Math.abs(gap) > 14 * 60) return null;
         var raw = [gap + 60, gap - 60, -gap, gap % 60 ? gap + 30 : gap + 120, gap % 60 ? gap - 30 : gap - 120, gap + 120, gap - 120, gap + 180, gap - 180];
         var wrong = distinct(String(gap), raw.filter(function (g) { return g !== 0 && Math.abs(g) <= 14 * 60; }), String, OPTIONS - 1);
         if (wrong.length < OPTIONS - 1) return null;
