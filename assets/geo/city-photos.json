@@ -12,7 +12,8 @@
     "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
     "Domaine public": "https://creativecommons.org/publicdomain/mark/1.0/",
     "Licence Art Libre": "https://artlibre.org/licence/lal/fr/",
-    "CC BY 2.5 CN": "https://creativecommons.org/licenses/by/2.5/cn/"
+    "CC BY 2.5 CN": "https://creativecommons.org/licenses/by/2.5/cn/",
+    "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/"
   },
   "photos": [
     {
@@ -662,6 +663,49 @@
           "auteur": "Tolivero",
           "fichier": "Le Stade Olympique 3.jpg",
           "licence": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    {
+      "city": "Q8686",
+      "src": "assets/cities/photos/photo-18.jpg",
+      "legende": "Shanghaï : les gratte-ciel de Pudong, le Bund de nuit, le jardin Yu, Nanjing Road, le pavillon de la Chine à l’Expo, un pont de la vieille ville de Qibao",
+      "auteur": "Foxy1219 (assemblage)",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Shanghai_montage_1.jpg",
+      "montage": true,
+      "modifie": "Assemblage de six photos de Commons, redimensionné à 800 px de large ; les caractères « 上海 » (Shanghaï) de deux enseignes de Nanjing Road sont floutés.",
+      "note": "La page Commons cite aussi « 2012 Pudong.jpg », photo d’une ancienne version du montage qui n’apparaît plus dans l’image actuelle : elle n’est pas créditée ici.",
+      "composantes": [
+        {
+          "auteur": "Simon Desmarais",
+          "fichier": "Shanghai Skyline, Dec2014.jpg",
+          "licence": "CC BY-SA 2.0"
+        },
+        {
+          "auteur": "Mr. Tickle",
+          "fichier": "Bund at night.jpg",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "Chakal",
+          "fichier": "Yu Garden 2.jpg",
+          "licence": "Domaine public"
+        },
+        {
+          "auteur": "http2007",
+          "fichier": "NanjingRoad1.jpg",
+          "licence": "CC BY 2.0"
+        },
+        {
+          "auteur": "foxmachia",
+          "fichier": "Expo Axis & China Pavilion.jpg",
+          "licence": "CC BY-SA 2.0"
+        },
+        {
+          "auteur": "Fanghong",
+          "fichier": "Bridge at Nanxi Street over Puhuitang River, Qibao.jpg",
+          "licence": "CC BY 2.5"
         }
       ]
     }
