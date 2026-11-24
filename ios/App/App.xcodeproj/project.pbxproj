@@ -515,7 +515,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = M66ZW93F2K;
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.trivia-games";
@@ -538,7 +538,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = M66ZW93F2K;
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.trivia-games";
@@ -558,7 +558,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = HistoriAxeWidgets/HistoriAxeWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = M66ZW93F2K;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HistoriAxeWidgets/Info.plist;
@@ -586,7 +586,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = HistoriAxeWidgets/HistoriAxeWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = M66ZW93F2K;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HistoriAxeWidgets/Info.plist;
