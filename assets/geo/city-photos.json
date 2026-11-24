@@ -586,6 +586,43 @@
           "fichier": "photos de l’auteur (travail personnel)"
         }
       ]
+    },
+    {
+      "city": "Q23482",
+      "src": "assets/cities/photos/photo-16.jpg",
+      "legende": "Marseille : la basilique Notre-Dame-de-la-Garde, les îles du Frioul, le Palais Longchamp, le Stade Vélodrome, le MuCEM près du Vieux-Port",
+      "auteur": "Benh LIEU SONG, Tiia Monto, Visions of Domino, Karmakolle et Celuici (photomontage de Wikipédia)",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://fr.wikipedia.org/wiki/Marseille",
+      "montage": true,
+      "modifie": "Photomontage de l’infobox de la page « Marseille » de Wikipédia en français (cinq photos de Commons assemblées avec le modèle Photomontage), redimensionné à 800 px de large.",
+      "note": "Ce montage n’est pas un fichier de Commons : c’est l’image de l’infobox de la page Marseille de Wikipédia en français (révision 241620847), faite de cinq photos qui gardent chacune leur licence. L’ensemble est redistribué sous CC BY-SA 4.0, compatible avec chacune.",
+      "composantes": [
+        {
+          "auteur": "Benh LIEU SONG",
+          "fichier": "Notre Dame de la Garde.jpg",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "Tiia Monto",
+          "fichier": "Marseille panorama.jpg",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "Visions of Domino",
+          "fichier": "France - Marseille (29881013814).jpg",
+          "licence": "CC BY 2.0"
+        },
+        {
+          "auteur": "Karmakolle",
+          "fichier": "Views of Marseille from the Cité radieuse 4.jpg",
+          "licence": "CC0"
+        },
+        {
+          "auteur": "Celuici",
+          "fichier": "Marseille panorama from Palais du Pharo.jpg"
+        }
+      ]
     }
   ]
 }

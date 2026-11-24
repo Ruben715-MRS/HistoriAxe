@@ -27,6 +27,18 @@ SELECT ?city ?cityLabel ?country ?countryLabel ?lon ?lat (MAX(?pop) AS ?maxPop) 
 }
 GROUP BY ?city ?cityLabel ?country ?countryLabel ?lon ?lat`;
 
+// Marseille (Q23482) n'est classée dans Wikidata que « commune de France » (Q484170), pas « ville » (Q515) : la requête ci-dessus
+// la manque. Cette requête ajoute les communes de France de plus de 500 000 habitants (Marseille ; Lyon et Toulouse sont déjà
+// prises, la déduplication par identifiant s'en charge).
+const QUERY_FRENCH_COMMUNES = `
+SELECT ?city ?cityLabel ?country ?countryLabel ?lon ?lat (MAX(?pop) AS ?maxPop) WHERE {
+  ?city wdt:P31/wdt:P279* wd:Q484170 ; wdt:P17 ?country ; p:P625/psv:P625 ?coordNode ; wdt:P1082 ?pop .
+  ?coordNode wikibase:geoLongitude ?lon ; wikibase:geoLatitude ?lat .
+  FILTER(?pop >= ${MIN_POP})
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". }
+}
+GROUP BY ?city ?cityLabel ?country ?countryLabel ?lon ?lat`;
+
 const QUERY_CAPITALS = `
 SELECT ?country ?countryLabel ?city ?cityLabel ?lon ?lat (MAX(?pop) AS ?maxPop) WHERE {
   ?country wdt:P31 wd:Q6256 ; wdt:P36 ?city .
@@ -115,6 +127,7 @@ function main() {
         });
     };
     sparql(QUERY_BIG_CITIES).forEach(r => add(r, 'city', 'cityLabel', 'country', 'countryLabel'));
+    sparql(QUERY_FRENCH_COMMUNES).forEach(r => add(r, 'city', 'cityLabel', 'country', 'countryLabel'));
     const capitalRows = sparql(QUERY_CAPITALS);
     capitalRows.forEach(r => {
         const id = qid(r.city.value);
