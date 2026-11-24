@@ -623,6 +623,47 @@
           "fichier": "Marseille panorama from Palais du Pharo.jpg"
         }
       ]
+    },
+    {
+      "city": "Q340",
+      "src": "assets/cities/photos/photo-17.jpg",
+      "legende": "Montréal : le centre-ville vu d’en haut, le Vieux-Montréal, la basilique Notre-Dame, le centre-ville depuis le Vieux-Port, l’oratoire Saint-Joseph, le Stade olympique",
+      "auteur": "Allice Hunter (assemblage)",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Montreal_Montage_2020.jpg",
+      "montage": true,
+      "modifie": "Assemblage de six photos de Commons, redimensionné à 800 px de large.",
+      "composantes": [
+        {
+          "auteur": "pxfuel.com",
+          "fichier": "Montreal-canada-parc-urban.jpg",
+          "licence": "CC0",
+          "note": "Source indiquée sur Commons : pxfuel.com ; image placée sous CC0."
+        },
+        {
+          "auteur": "Krish Dulal",
+          "fichier": "Old Montreal 2017.jpg"
+        },
+        {
+          "auteur": "Tango7174",
+          "fichier": "Montreal NDame1 tango7174.jpg"
+        },
+        {
+          "auteur": "Jiaqian AirplaneFan",
+          "fichier": "Montreal downtown - panoramio.jpg",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "auteur": "Paolo Costa Baldi",
+          "fichier": "Oratoire Saint-Joseph du Mont-Royal - Montreal.jpg",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "auteur": "Tolivero",
+          "fichier": "Le Stade Olympique 3.jpg",
+          "licence": "CC BY-SA 3.0"
+        }
+      ]
     }
   ]
 }
