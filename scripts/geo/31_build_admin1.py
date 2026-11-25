@@ -11,7 +11,7 @@ situé dans la zone (ou à moins de 25 km), sinon le script s'arrête.
 Choix éditoriaux (documentés dans le README) :
   - États-Unis : les 50 États, sans le district de Columbia (ce n'est pas un État) ; l'Alaska et Hawaï sont « far » (hors de la carte des jeux « Touchez… ») ;
     les Grands Lacs sont retranchés des contours (Natural Earth les laisse dans les polygones des États : sans cela le Michigan, le Wisconsin, etc.
-    débordent sur les lacs) ;
+    débordent sur les lacs) ; de même pour les provinces canadiennes ;
   - Italie : Natural Earth ne donne que les 110 provinces ; on les fusionne par région (shapely) ;
   - Chine : les 31 divisions de niveau provincial de la Chine continentale (provinces, régions autonomes, municipalités). Ni Taïwan, ni Hong Kong, ni Macao,
     ni les îles de la mer de Chine méridionale : on ne tranche pas là-dessus dans un jeu de géographie scolaire.
@@ -233,7 +233,7 @@ def units(cc, feats, lakes):
         pr = f['properties']
         code = pr['iso_3166_2'].split('-')[1]
         geom = make_valid(shape(f['geometry']))
-        if cc == 'us':
+        if cc in ('us', 'ca'):
             geom = geom.difference(lakes)
         if cc == 'us' and code in ('AK',):
             # La pointe occidentale des Aléoutiennes, de l'autre côté de l'antiméridien : on la retire (elle étirerait le cadre sur 360°).
