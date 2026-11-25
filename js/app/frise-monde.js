@@ -208,13 +208,29 @@ function gfToggleFold(id) {
     gfSavePrefs();
     gfRender(true);
 }
-function gfScrollToYear(year, smooth) {
+// `top` (horizontal seulement) : la position verticale à garder ; absente, la frise remonte en haut.
+function gfScrollToYear(year, smooth, top) {
     const view = gfView();
     if (!view) return;
     const calm = typeof motionReduced === 'function' ? motionReduced() : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const behavior = smooth && !calm ? 'smooth' : 'auto';
     if (gfIsVertical()) view.scrollTo({ left: 0, top: Math.max(0, GF_VHDR + gfScale().x(year) - view.clientHeight / 3), behavior });
-    else view.scrollTo({ left: Math.max(0, GF_GUT + gfScale().x(year) - view.clientWidth / 3), top: 0, behavior });
+    else view.scrollTo({ left: Math.max(0, GF_GUT + gfScale().x(year) - view.clientWidth / 3), top: top === undefined ? 0 : top, behavior });
+}
+// Horizontale : la position verticale qui met la rangée de la période au centre de la zone visible, c'est-à-dire
+// sous l'en-tête collé (la règle des siècles) et au-dessus de la fiche. Sans rangée trouvée, la position ne change pas.
+function gfCenteredTopFor(id) {
+    const view = gfView();
+    if (!view || gfIsVertical()) return undefined;
+    const bar = Array.from(view.querySelectorAll('[data-period]')).find(el => el.dataset.period === id);
+    if (!bar) return view.scrollTop;
+    const hdr = view.querySelector('.gf-hdr');
+    const headerH = hdr ? hdr.offsetHeight : 0;
+    const viewRect = view.getBoundingClientRect(), barRect = bar.getBoundingClientRect();
+    const barCentre = barRect.top - viewRect.top - view.clientTop + view.scrollTop + barRect.height / 2;
+    const bandCentre = headerH + (view.clientHeight - headerH) / 2;
+    const maxTop = Math.max(0, view.scrollHeight - view.clientHeight);
+    return Math.min(maxTop, Math.max(0, Math.round(barCentre - bandCentre)));
 }
 function gfSelect(kind, id, scroll) {
     gfSelected = { kind, id };
@@ -228,7 +244,7 @@ function gfSelect(kind, id, scroll) {
         if (p) year = FriseMonde.midYear(p);
     }
     gfRender(true);
-    if (scroll && year !== null) gfScrollToYear(year, true);
+    if (scroll && year !== null) gfScrollToYear(year, true, kind === 'period' ? gfCenteredTopFor(id) : undefined);
 }
 function gfSetCut(year, scroll) {
     gfSelected = null;

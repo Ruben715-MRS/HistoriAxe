@@ -41,6 +41,32 @@ test('l\'onglet « Explorer » propose aussi la frise, et son retour y ramène',
     await expect(page.locator('#btn-frise')).toBeVisible();
 });
 
+test('horizontale : une période choisie dans « Pendant ce temps » se centre entre l\'en-tête des siècles et la fiche', async ({ page }) => {
+    await ouvrirLaFrise(page, 'h');
+    // La fiche de Rome, puis le clic sur l'Antiquité proposée dans « Pendant ce temps » : la rangée est plus bas que l'écran.
+    await page.locator('.gf-bar', { hasText: /^Rome$/ }).first().click();
+    await page.locator('#gf-sheet .gf-mc', { hasText: 'Antiquité' }).first().click();
+    await expect(page.locator('#gf-view .gf-bar.is-selected')).toHaveText(/Antiquité/);
+    // Le défilement est doux : on attend que la rangée soit centrée (à quelques pixels près).
+    await expect.poll(() => page.evaluate(() => {
+        const view = document.getElementById('gf-view');
+        const bar = view.querySelector('.gf-bar.is-selected').getBoundingClientRect();
+        const hdr = view.querySelector('.gf-hdr').getBoundingClientRect();
+        const vue = view.getBoundingClientRect();
+        const centre = (bar.top + bar.bottom) / 2, milieu = (hdr.bottom + vue.bottom) / 2;
+        return Math.abs(centre - milieu);
+    })).toBeLessThan(12);
+    // Entièrement visible, sous l'en-tête et au-dessus de la fiche.
+    const visible = await page.evaluate(() => {
+        const view = document.getElementById('gf-view');
+        const bar = view.querySelector('.gf-bar.is-selected').getBoundingClientRect();
+        const hdr = view.querySelector('.gf-hdr').getBoundingClientRect();
+        const vue = view.getBoundingClientRect();
+        return bar.top >= hdr.bottom - 1 && bar.bottom <= vue.bottom + 1;
+    });
+    expect(visible).toBe(true);
+});
+
 test('un point du jeu trace la coupe à sa date et la fiche dit ce qui se passe ailleurs', async ({ page }) => {
     await ouvrirLaFrise(page);
     await page.evaluate(() => gfScrollToYear(1300, false));
