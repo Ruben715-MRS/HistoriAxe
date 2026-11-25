@@ -1499,9 +1499,11 @@ textarea.form-input {
 }
 
 /* La fiche personnelle s'ouvre aussi depuis les classements (clic sur son propre nom) : elle passe au-dessus de la ligue,
-   et les amis, ouverts depuis elle, au-dessus d'elle. */
+   les amis, ouverts depuis elle, au-dessus d'elle, et la fiche d'un ami, ouverte depuis la liste des amis, au-dessus de tout
+   (sous les confirmations, à 105). */
 #modal-player-profile { z-index: 101; }
 #modal-friends { z-index: 102; }
+#modal-public-profile { z-index: 104; }
 
 /* Fiche du joueur connecté */
 .player-profile-card {
