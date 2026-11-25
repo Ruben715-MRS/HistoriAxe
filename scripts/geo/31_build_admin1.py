@@ -10,6 +10,8 @@ Sources : contours et noms français : Natural Earth 1:10m, « Admin 1 – State
 situé dans la zone (ou à moins de 25 km), sinon le script s'arrête.
 Choix éditoriaux (documentés dans le README) :
   - États-Unis : les 50 États, sans le district de Columbia (ce n'est pas un État) ; l'Alaska et Hawaï sont « far » (hors de la carte des jeux « Touchez… ») ;
+    les Grands Lacs sont retranchés des contours (Natural Earth les laisse dans les polygones des États : sans cela le Michigan, le Wisconsin, etc.
+    débordent sur les lacs) ;
   - Italie : Natural Earth ne donne que les 110 provinces ; on les fusionne par région (shapely) ;
   - Chine : les 31 divisions de niveau provincial de la Chine continentale (provinces, régions autonomes, municipalités). Ni Taïwan, ni Hong Kong, ni Macao,
     ni les îles de la mer de Chine méridionale : on ne tranche pas là-dessus dans un jeu de géographie scolaire.
@@ -206,7 +208,15 @@ def find_capital(cc, code, geom, places, iso):
     return {'n': french, 'c': best[2], 'pop': int(best[1].get('pop_max') or 0)}
 
 
-def units(cc, feats):
+GREAT_LAKES = ('Lake Superior', 'Lake Michigan', 'Lake Huron', 'Lake Erie', 'Lake Ontario')
+
+
+def water(lakes):
+    """Les Grands Lacs, en une seule géométrie (à retrancher des contours des États américains)."""
+    return unary_union([make_valid(shape(f['geometry'])) for f in lakes['features'] if f['properties'].get('name') in GREAT_LAKES])
+
+
+def units(cc, feats, lakes):
     """Les zones d'un pays : liste de (code, nom français, géométrie shapely, surface km²)."""
     out = []
     if cc == 'it':
@@ -223,6 +233,8 @@ def units(cc, feats):
         pr = f['properties']
         code = pr['iso_3166_2'].split('-')[1]
         geom = make_valid(shape(f['geometry']))
+        if cc == 'us':
+            geom = geom.difference(lakes)
         if cc == 'us' and code in ('AK',):
             # La pointe occidentale des Aléoutiennes, de l'autre côté de l'antiméridien : on la retire (elle étirerait le cadre sur 360°).
             geom = MultiPolygon([p for p in polygons(geom) if p.bounds[0] < 0])
@@ -233,6 +245,7 @@ def units(cc, feats):
 def main():
     admin = fetch('ne_10m_admin_1_states_provinces.geojson')
     places = fetch('ne_10m_populated_places_simple.geojson')
+    lakes = water(fetch('ne_10m_lakes.geojson'))
     iso = {'us': 'US', 'de': 'DE', 'ca': 'CA', 'it': 'IT', 'cn': 'CN'}
     keep = {
         'us': lambda p: p['type_en'] == 'State',
@@ -243,7 +256,7 @@ def main():
     }
     for cc in ['us', 'de', 'ca', 'it', 'cn']:
         feats = [f for f in admin['features'] if f['properties']['iso_a2'] == iso[cc] and keep[cc](f['properties'])]
-        zones = units(cc, feats)
+        zones = units(cc, feats, lakes)
         expected = {'us': 50, 'de': 16, 'ca': 13, 'it': 20, 'cn': 31}[cc]
         if len(zones) != expected:
             sys.exit(cc + ' : ' + str(len(zones)) + ' zones au lieu de ' + str(expected))
