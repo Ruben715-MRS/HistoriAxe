@@ -32,6 +32,11 @@
     'use strict';
 
     var COUNTRIES = ['us', 'de', 'ca', 'it', 'cn'];
+    // Les cinq continents : leurs « zones » sont les États (assets/geo/admin1-eu|am|af|as|oc.json, scripts/geo/33_build_continents.py). Même format que les pays, avec en plus
+    // `continent` (la vue est un cadre fixe : les États d'un continent s'étendent hors de la vue, comme la Russie), `context` (les pays voisins, dessinés en gris et jamais
+    // demandés), `lonOffset` (l'Océanie traverse l'antiméridien : toutes ses longitudes sont décalées de −60°, voir le script), et pour chaque État `tol` (marge de clic, km), `dot` (point d'un micro-État).
+    var CONTINENTS = ['eu', 'am', 'af', 'as', 'oc'];
+    var AREAS = COUNTRIES.concat(CONTINENTS);
     var FORMS = ['locate', 'shape', 'capital'];
     var OPTIONS = 4;
 
@@ -47,7 +52,10 @@
     // `data` : le contenu d'un fichier admin1-<cc>.json. Renvoie { items, item(id), features, bounds, cc }.
     function makeIndex(data) {
         var map = new Map(data.items.map(function (it) { return [it.id, it]; }));
-        return { cc: data.cc, items: data.items, item: function (id) { return map.get(id); }, features: data.geo.features, bounds: data.bounds };
+        return {
+            cc: data.cc, items: data.items, item: function (id) { return map.get(id); }, features: data.geo.features, bounds: data.bounds,
+            continent: !!data.continent, context: data.context ? data.context.features : []
+        };
     }
 
     // `count` éléments parmi `candidates` (sans la bonne réponse) : au hasard, ou les plus proches de `answer` en difficile.
@@ -79,6 +87,7 @@
 
     // Combien de km de marge pour une petite zone (moins de 12 000 km²), nulle pour les autres.
     function fillTolerance(item) {
+        if (typeof item.tol === 'number') return item.tol;
         return item.area < 12000 ? Math.min(20, Math.round(Math.sqrt(item.area) * 0.15 * 10) / 10) : 0;
     }
 
@@ -89,6 +98,7 @@
 
     // La vue qui contient tout le pays, zones « far » comprises : [ouest, sud, est, nord].
     function boundsAll(index) {
+        if (index.continent) return index.bounds;
         var box = index.features.map(function (f) { return FranceCore.boxOf(f.geometry); }).reduce(function (u, b) {
             return [Math.min(u[0], b[0]), Math.min(u[1], b[1]), Math.max(u[2], b[2]), Math.max(u[3], b[3])];
         }, [Infinity, Infinity, -Infinity, -Infinity]);
@@ -96,15 +106,37 @@
         return [box[0] - dx, box[1] - dy, box[2] + dx, box[3] + dy];
     }
 
-    // Le jugement d'un clic : { kind: 'right' | 'wrong' | 'again' | 'out', tapped (identifiant ou null), km (distance au bon contour) }.
+    function contextName(index, id) {
+        var f = index.context.filter(function (x) { return x.properties.id === id; })[0];
+        return f ? f.properties.n : '';
+    }
+
+    // Le jugement d'un clic : { kind: 'right' | 'wrong' | 'again' | 'out' | 'context' (un pays ou territoire gris, hors liste : `name`), tapped (identifiant ou null), km (distance au bon contour) }.
     // `found` : l'ensemble des zones déjà trouvées.
-    function judgeFillTap(index, lon, lat, targetId, found) {
-        var tapped = FranceCore.featureAt(index.features, lon, lat);
+    // `reachKm` (facultatif) : le rayon, en km, dans lequel un clic tombe sur le point d'un micro-État (`dot`) tel qu'il est dessiné au zoom courant (js/modes/admin.js
+    // le calcule : rayon du point + marge, en pixels, fois les km par pixel ; 0 quand le contour se voit). Un point visible gagne sur ce qu'il y a dessous (la mer,
+    // l'Italie pour le Vatican) : on juge ce que le joueur voit. Si plusieurs points se touchent (les Antilles), le plus proche du clic.
+    function dotAt(index, lon, lat, reachKm) {
+        if (!reachKm || !index.continent) return null;
+        var best = null, bestKm = Infinity;
+        index.items.forEach(function (it) {
+            if (!it.dot) return;
+            var km = FranceCore.distanceKm(it.dot, [lon, lat]);
+            if (km <= reachKm && km < bestKm) { best = it.id; bestKm = km; }
+        });
+        return best;
+    }
+
+    function judgeFillTap(index, lon, lat, targetId, found, reachKm) {
+        var tapped = dotAt(index, lon, lat, reachKm) || FranceCore.featureAt(index.features, lon, lat);
         var target = index.features.filter(function (f) { return f.properties.id === targetId; })[0];
         var km = FranceCore.distanceToGeometry(target.geometry, lon, lat);
         if (tapped === targetId) return { kind: 'right', tapped: tapped, km: 0 };
         if (km <= fillTolerance(index.item(targetId))) return { kind: 'right', tapped: tapped, km: km };
-        if (tapped === null) return { kind: 'out', tapped: null, km: km };
+        if (tapped === null) {
+            var other = index.context.length ? FranceCore.featureAt(index.context, lon, lat) : null;
+            return other ? { kind: 'context', tapped: null, name: contextName(index, other), km: km } : { kind: 'out', tapped: null, km: km };
+        }
         if (found && found.has(tapped)) return { kind: 'again', tapped: tapped, km: km };
         return { kind: 'wrong', tapped: tapped, km: km };
     }
@@ -149,7 +181,8 @@
         }
         var out = [];
         if (form === 'shape') {
-            items.some(function (it) {
+            // Un micro-État (`dot`) n'a pas de contour qu'on puisse reconnaître à l'échelle d'un continent : il n'est pas posé en contour, mais reste une fausse réponse possible.
+            items.filter(function (it) { return !it.dot; }).some(function (it) {
                 var others = pick(it, index.items.filter(function (x) { return x.id !== it.id; }), OPTIONS - 1, hard, random);
                 if (others.length === OPTIONS - 1) out.push({ ask: 'shape', target: it.id, answer: it.id, options: shuffle([it].concat(others), random).map(function (x) { return x.id; }) });
                 return out.length >= count;
@@ -169,9 +202,9 @@
     }
 
     return {
-        COUNTRIES: COUNTRIES, FORMS: FORMS, OPTIONS: OPTIONS, makeIndex: makeIndex, generate: generate,
+        COUNTRIES: COUNTRIES, CONTINENTS: CONTINENTS, AREAS: AREAS, FORMS: FORMS, OPTIONS: OPTIONS, makeIndex: makeIndex, generate: generate,
         FILL_MODES: FILL_MODES, FILL_SHARE: FILL_SHARE, FILL_MIN_BUDGET: FILL_MIN_BUDGET, FILL_HINT_AFTER: FILL_HINT_AFTER, FILL_PALETTE: FILL_PALETTE,
-        fillBudget: fillBudget, fillTolerance: fillTolerance, fillQueue: fillQueue, boundsAll: boundsAll, judgeFillTap: judgeFillTap, colorIndexes: colorIndexes,
+        fillBudget: fillBudget, fillTolerance: fillTolerance, dotAt: dotAt, fillQueue: fillQueue, boundsAll: boundsAll, judgeFillTap: judgeFillTap, colorIndexes: colorIndexes,
         // La géométrie est celle de FranceCore.
         contains: FranceCore.contains, distanceToGeometry: FranceCore.distanceToGeometry, featureAt: FranceCore.featureAt, touchPoints: FranceCore.touchPoints,
         frameOf: FranceCore.frameOf, viewBoxOf: FranceCore.viewBoxOf, pathOf: FranceCore.pathOf, distanceKm: FranceCore.distanceKm

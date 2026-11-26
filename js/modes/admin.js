@@ -5,6 +5,9 @@
 //   - « Touchez la zone sur la carte » : une carte muette (MapLibre) ; le clic est jugé par AdminCore (la géométrie de FranceCore) ;
 //   - « Quelle est cette zone ? » : un contour en couleur sur la carte du pays (SVG), quatre noms ;
 //   - « La capitale » : dans les deux sens (« Quelle est la capitale de cet État ? » / « De quel État cette ville est-elle la capitale ? »).
+// Les cinq continents (Europe, Amérique, Afrique, Asie, Océanie) sont des « pays » de plus, dont les zones sont les États (assets/geo/admin1-eu|am|af|as|oc.json, faits par
+// scripts/geo/33_build_continents.py) : les quatre jeux s'y jouent tels quels. Différences : les pays voisins sont dessinés en gris (« contexte », jamais demandés) ;
+// les micro-États (Monaco, Nauru…) sont aussi un point sur la carte ; les longitudes de l'Océanie, qui passe l'antiméridien, sont décalées de −60° dans son fichier (même repère pour les contours et les clics).
 // Le pays se choisit dans le menu (puces) ; la difficulté et le chrono sont ceux du Quiz des pays (mêmes choix, même enregistrement ; js/modes/geoquiz.js).
 // Un quatrième jeu, « Remplir la carte » (adFill*) : on donne le nom d'une zone, on la touche ; les zones trouvées restent colorées jusqu'à ce que toute la carte soit
 // remplie. Niveaux : entraînement (erreurs illimitées) et facile / moyen / difficile (budget d'erreurs proportionnel au nombre de zones : AdminCore.fillBudget).
@@ -18,6 +21,8 @@ const AD_COUNTRY_KEY = 'historiaxe_admin_country';
 const AD_FILL_MODE_KEY = 'historiaxe_admin_fill_mode';
 const AD_FILL_BEST_KEY = 'historiaxe_admin_fill_best';
 // Les couleurs des zones trouvées (huit, pour que les voisines se distinguent), par thème.
+// Les pays voisins d'un continent (jamais demandés), en tons discrets.
+const AD_CONTEXT_FILL = { light: '#eef1f5', dark: '#1e2a38' };
 const AD_FILL_COLORS = {
     light: ['#8ecae6', '#ffd166', '#a7c957', '#f4a261', '#cdb4db', '#90be6d', '#e5989b', '#79b8a8'],
     dark: ['#3a6f8a', '#9c7a1e', '#5d7d2c', '#a0622c', '#7a5f94', '#4f7f3f', '#a05a64', '#3d7c70']
@@ -44,11 +49,17 @@ let adPaths = {};
 let adFillMode = 'easy';
 let adFill = null;                // la partie « Remplir la carte » : { active, queue, target, found, mistakes, tries, budget, startedAt, clockId, found features }
 let adColors = {};
+let adDotMarks = { found: {}, good: null, bad: [] };   // les micro-États (points) : les trouvés (id → couleur), la bonne zone, les mauvaises
 
+// Les crédits : ceux du pays (contours et capitales de Natural Earth), ou ceux d'un continent (fiches de l'Atlas des pays), puis ses choix éditoriaux.
+function adCredit() { return t(adIsContinent() ? 'admin.credit_ct' : 'admin.credit') + ' ' + t('admin.credit_' + adCountry); }
 function adEl(id) { return document.getElementById('ad-' + id); }
 function adIndex() { return adIndexes[adCountry]; }
 function adItem(id) { return adIndex().item(id); }
 function adFeature(id) { return adIndex().features.find(f => f.properties.id === id); }
+// Un continent (ses zones sont des États) a des textes communs, « ct » ; un pays a les siens.
+function adIsContinent(cc) { return AdminCore.CONTINENTS.includes(cc || adCountry); }
+function adKind() { return adIsContinent() ? 'ct' : adCountry; }
 
 // --- Les données ------------------------------------------------------------------------------------
 
@@ -68,7 +79,7 @@ function openAdminMenu(from) {
     if (from) adReturn = from;
     try {
         const saved = localStorage.getItem(AD_COUNTRY_KEY);
-        if (saved && AdminCore.COUNTRIES.includes(saved)) adCountry = saved;
+        if (saved && AdminCore.AREAS.includes(saved)) adCountry = saved;
         const mode = localStorage.getItem(AD_FILL_MODE_KEY);
         if (mode && AdminCore.FILL_MODES.includes(mode)) adFillMode = mode;
     } catch (e) { /* stockage indisponible */ }
@@ -87,7 +98,7 @@ function adminRenderSettings() {
     const core = GeoQuizSessionCore;
     geoQuizFillChips('ad-level', Object.keys(core.LEVELS).map(k => ({ value: k, label: t('geoquiz.level_' + k) })), 'level', prefs.level);
     geoQuizFillChips('ad-timer-choice', core.TIMERS.map(s => ({ value: s, label: t('geoquiz.timer_' + s) })), 'timer', prefs.timer);
-    adEl('country').replaceChildren(...AdminCore.COUNTRIES.map(cc => {
+    const areaChips = list => list.map(cc => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'geoquiz-chip';
@@ -95,7 +106,9 @@ function adminRenderSettings() {
         btn.setAttribute('aria-pressed', cc === adCountry ? 'true' : 'false');
         btn.onclick = () => adminSetCountry(cc);
         return btn;
-    }));
+    });
+    adEl('country').replaceChildren(...areaChips(AdminCore.COUNTRIES));
+    adEl('continent').replaceChildren(...areaChips(AdminCore.CONTINENTS));
     adRenderFillSettings();
     adEl('country-hint').textContent = adIndexes[adCountry]
         ? t('admin.country_hint', { n: adIndexes[adCountry].items.length, units: t('admin.units_' + adCountry) })
@@ -137,7 +150,7 @@ function adminSetCountry(cc) {
     try { localStorage.setItem(AD_COUNTRY_KEY, cc); } catch (e) { /* sans importance */ }
     adminRenderSettings();
     adLoad(cc).then(ok => { if (ok) adminRenderSettings(); });
-    const kept = document.querySelector('#ad-country .geoquiz-chip[aria-pressed="true"]');
+    const kept = document.querySelector('#ad-country .geoquiz-chip[aria-pressed="true"], #ad-continent .geoquiz-chip[aria-pressed="true"]');
     if (kept) kept.focus({ preventScroll: true });
 }
 
@@ -182,7 +195,7 @@ function adStart() {
     adIdx = 0;
     adScore = 0;
     adEl('status').textContent = '';
-    adEl('credit').textContent = t('admin.credit') + ' ' + t('admin.credit_' + adCountry);
+    adEl('credit').textContent = adCredit();
     adFill = null;
     adShowPanel('play');
     adRender();
@@ -193,7 +206,7 @@ function adminReplay() { openAdminGame(adForm); }
 // --- Une question -----------------------------------------------------------------------------------
 
 function adTexts(q) {
-    const cc = adCountry;
+    const cc = adKind();
     if (q.ask === 'locate') return { ask: t('admin.ask_locate_' + cc), sub: t('admin.sub_' + cc, { name: adItem(q.target).n }) };
     if (q.ask === 'shape') return { ask: t('admin.ask_shape_' + cc), sub: '' };
     return q.sub === 'r2c'
@@ -267,7 +280,11 @@ function adPath(d, className) {
 // Le cadre du pays (toutes les zones qui ne sont pas « far »), calculé une fois.
 function adFrame() {
     if (!adFrames[adCountry]) {
-        adFrames[adCountry] = AdminCore.frameOf(adIndex().items.filter(it => !it.far).map(it => adFeature(it.id).geometry), 0.04);
+        const b = adIndex().bounds;
+        // Un continent a une vue fixe (la Russie, l'Alaska ou Fidji s'étendent hors de la vue) ; un pays, le cadre de ses zones.
+        adFrames[adCountry] = adIndex().continent
+            ? { minLon: b[0], maxLon: b[2], minLat: b[1], maxLat: b[3] }
+            : AdminCore.frameOf(adIndex().items.filter(it => !it.far).map(it => adFeature(it.id).geometry), 0.04);
     }
     return adFrames[adCountry];
 }
@@ -294,6 +311,7 @@ function adShapeSvg(q) {
     const vb = AdminCore.viewBoxOf(frame);
     const svg = adSvg('0 0 ' + vb.w + ' ' + vb.h, label);
     svg.setAttribute('class', 'fr-svg');
+    adIndex().context.forEach(f => svg.appendChild(adPath(AdminCore.pathOf(f.geometry, frame), 'fr-zone fr-context')));
     adIndex().items.forEach(it => {
         if (it.far || it.id === q.target) return;
         svg.appendChild(adPath(adPathFor(it.id, frame, 'main'), 'fr-zone'));
@@ -393,7 +411,7 @@ function adEnsureMap() {
             style: { version: 8, sources: {}, layers: [{ id: 'ocean', type: 'background', paint: { 'background-color': COUNTRIES_OCEAN[theme] } }] },
             bounds: adBounds(),
             fitBoundsOptions: { padding: 6 },
-            minZoom: 1,
+            minZoom: 0.4,       // la vue de l'Amérique est haute : sur un écran étroit, elle ne tient qu'en dessous du zoom 1
             maxZoom: 11,
             renderWorldCopies: false,
             attributionControl: false,
@@ -408,6 +426,9 @@ function adEnsureMap() {
     adMap.touchZoomRotate.disableRotation();
     adMap.on('load', () => {
         const empty = { type: 'FeatureCollection', features: [] };
+        adMap.addSource('ad-context', { type: 'geojson', data: empty });
+        adMap.addLayer({ id: 'ad-context-fill', type: 'fill', source: 'ad-context', paint: { 'fill-color': AD_CONTEXT_FILL[theme], 'fill-opacity': 1 } });
+        adMap.addLayer({ id: 'ad-context-line', type: 'line', source: 'ad-context', paint: { 'line-color': theme === 'dark' ? '#0f1a26' : '#ffffff', 'line-width': 0.6 } });
         adMap.addSource('ad-zones', { type: 'geojson', data: empty });
         adMap.addLayer({ id: 'ad-fill', type: 'fill', source: 'ad-zones', paint: { 'fill-color': CITIES_FILL[theme], 'fill-opacity': 1 } });
         adMap.addLayer({ id: 'ad-line', type: 'line', source: 'ad-zones', paint: { 'line-color': theme === 'dark' ? '#0f1a26' : '#ffffff', 'line-width': 0.8 } });
@@ -418,6 +439,19 @@ function adEnsureMap() {
         adMap.addLayer({ id: 'ad-good-fill', type: 'fill', source: 'ad-good', paint: { 'fill-color': '#15803d', 'fill-opacity': 0.75 } });
         adMap.addSource('ad-bad', { type: 'geojson', data: empty });
         adMap.addLayer({ id: 'ad-bad-fill', type: 'fill', source: 'ad-bad', paint: { 'fill-color': '#c2410c', 'fill-opacity': 0.6 } });
+        // Les micro-États (Monaco, Nauru…) : un point, visible jusqu'au zoom où le contour se voit.
+        adMap.addSource('ad-dots', { type: 'geojson', data: empty });
+        adMap.addLayer({
+            id: 'ad-dots', type: 'circle', source: 'ad-dots',
+            paint: {
+                'circle-color': ['coalesce', ['get', 'color'], CITIES_FILL[theme]],
+                'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 3.5, 6, 6, 9, 9],
+                'circle-stroke-color': theme === 'dark' ? '#94a3b8' : '#64748b',
+                'circle-stroke-width': 1,
+                'circle-opacity': ['interpolate', ['linear'], ['zoom'], 8.5, 1, 10.5, 0],
+                'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 8.5, 1, 10.5, 0]
+            }
+        });
         adMapReady = true;
         adMapQueue.splice(0).forEach(fn => fn());
     });
@@ -439,6 +473,28 @@ function adMapWhenReady(fn) {
     if (adMapReady) fn(); else adMapQueue.push(fn);
 }
 
+// Le rayon, en km, d'un point de micro-État tel qu'il est dessiné au zoom courant (voir le style de la couche « ad-dots ») et une marge pour le doigt ; 0 quand les
+// points ont disparu (zoom 9,5 et plus : le contour se voit, et la marge de clic de la zone suffit).
+function adDotReachKm(lat) {
+    const zoom = adMap.getZoom();
+    if (zoom >= 9.5 || !adIndex().items.some(it => it.dot)) return 0;
+    const radiusPx = zoom <= 6 ? 3.5 + Math.max(0, zoom - 1) * 0.5 : Math.min(9, 6 + (zoom - 6));
+    const kmPerPx = 78.2715 * Math.cos(lat * Math.PI / 180) / Math.pow(2, zoom);   // tuiles de 512 px, Mercator
+    return (radiusPx + 6) * kmPerPx;
+}
+
+// Les points des micro-États : la couleur de base, ou celle de la zone trouvée, de la bonne réponse (vert) ou de la mauvaise (orange).
+function adDotsRender() {
+    adMapWhenReady(() => {
+        const marks = adDotMarks;
+        const features = adIndex().items.filter(it => it.dot).map(it => {
+            const color = marks.good === it.id ? '#15803d' : marks.bad.includes(it.id) ? '#c2410c' : marks.found[it.id];
+            return { type: 'Feature', properties: color ? { id: it.id, color: color } : { id: it.id }, geometry: { type: 'Point', coordinates: it.dot } };
+        });
+        adMap.getSource('ad-dots').setData({ type: 'FeatureCollection', features: features });
+    });
+}
+
 // La carte au début d'une question : les contours du pays (hors zones « far »), vue sur le pays, rien de coloré.
 function adResetMap(all) {
     adMapWhenReady(() => {
@@ -449,12 +505,15 @@ function adResetMap(all) {
         if (adMapCountry !== key) {
             const features = adIndex().features.filter(f => all || !adItem(f.properties.id).far);
             adMap.getSource('ad-zones').setData({ type: 'FeatureCollection', features: features });
+            adMap.getSource('ad-context').setData({ type: 'FeatureCollection', features: adIndex().context });
             adMapCountry = key;
         }
         adMap.fitBounds(adBounds(all), { padding: 6, duration: 0 });
         adMap.getSource('ad-good').setData(empty);
         adMap.getSource('ad-bad').setData(empty);
         adMap.getSource('ad-found').setData(empty);
+        adDotMarks = { found: {}, good: null, bad: [] };
+        adDotsRender();
     });
 }
 
@@ -464,6 +523,9 @@ function adShowTarget(q, tappedId) {
         const one = id => ({ type: 'FeatureCollection', features: id ? [adFeature(id)] : [] });
         adMap.getSource('ad-good').setData(one(q.target));
         adMap.getSource('ad-bad').setData(one(tappedId && tappedId !== q.target ? tappedId : null));
+        adDotMarks.good = q.target;
+        adDotMarks.bad = tappedId && tappedId !== q.target ? [tappedId] : [];
+        adDotsRender();
     });
 }
 
@@ -480,7 +542,7 @@ function adTap(lon, lat) {
     let text;
     if (tapped === q.target) text = t('admin.locate_right', { points: points });
     else if (tapped) text = t('admin.locate_wrong', { name: adItem(tapped).n, km: Math.round(km), points: points });
-    else text = t('admin.locate_sea', { km: Math.round(km), points: points });
+    else text = t(adIsContinent() ? 'admin.locate_sea_ct' : 'admin.locate_sea', { km: Math.round(km), points: points });
     adEl('feedback').textContent = text;
     adReveal(q);
     adShowNext();
@@ -576,7 +638,7 @@ function adFillStart() {
     };
     adAnswered = false;
     adEl('status').textContent = '';
-    adEl('credit').textContent = t('admin.credit') + ' ' + t('admin.credit_' + adCountry);
+    adEl('credit').textContent = adCredit();
     adShowPanel('play');
     scrollGameToProgress('screen-admin', 'ad-progress');
     adEl('map-wrap').classList.remove('hidden');
@@ -603,8 +665,8 @@ function adFillHud() {
     adEl('progress').textContent = t('admin.fill_found', { n: f.found.size, total: f.total });
     adEl('score-now').textContent = f.budget === null ? t('admin.fill_errors_free', { n: f.mistakes }) : t('admin.fill_errors', { n: f.mistakes, max: f.budget });
     if (!f.active) return;
-    adEl('ask').textContent = t('admin.ask_locate_' + adCountry);
-    adEl('sub').textContent = t('admin.sub_' + adCountry, { name: adItem(f.target).n }) + ' · ⏱ ' + adClock(adFillSeconds());
+    adEl('ask').textContent = t('admin.ask_locate_' + adKind());
+    adEl('sub').textContent = t('admin.sub_' + adKind(), { name: adItem(f.target).n }) + ' · ⏱ ' + adClock(adFillSeconds());
     adEl('sub').classList.remove('hidden');
     adEl('fill-skip').disabled = f.queue.length === 0;
 }
@@ -617,15 +679,20 @@ function adFillShowFound() {
         type: 'Feature', properties: { id: x.properties.id, color: palette[colors[x.properties.id]] }, geometry: x.geometry
     })) : [];
     adMapWhenReady(() => adMap.getSource('ad-found').setData({ type: 'FeatureCollection', features: features }));
+    adDotMarks.found = {};
+    features.forEach(x => { adDotMarks.found[x.properties.id] = x.properties.color; });
+    adDotsRender();
 }
 
 function adFillHighlight(ids) {
     adMapWhenReady(() => adMap.getSource('ad-bad').setData({ type: 'FeatureCollection', features: adIndex().features.filter(x => ids.includes(x.properties.id)) }));
+    adDotMarks.bad = ids.slice();
+    adDotsRender();
 }
 
 function adFillTap(lon, lat) {
     const f = adFill;
-    const verdict = AdminCore.judgeFillTap(adIndex(), lon, lat, f.target, f.found);
+    const verdict = AdminCore.judgeFillTap(adIndex(), lon, lat, f.target, f.found, adDotReachKm(lat));
     if (verdict.kind === 'right') {
         const name = adItem(f.target).n;
         f.found.add(f.target);
@@ -647,8 +714,10 @@ function adFillTap(lon, lat) {
         }
     } else if (verdict.kind === 'again') {
         adEl('feedback').textContent = t('admin.fill_again', { name: adItem(verdict.tapped).n });
+    } else if (verdict.kind === 'context') {
+        adEl('feedback').textContent = t('admin.fill_context', { name: verdict.name });
     } else {
-        adEl('feedback').textContent = t('admin.fill_out');
+        adEl('feedback').textContent = t(adIsContinent() ? 'admin.fill_out_ct' : 'admin.fill_out');
     }
     adFillHud();
 }

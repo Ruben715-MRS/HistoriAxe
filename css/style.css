@@ -18265,6 +18265,8 @@ p.recit-community-badge { margin: 8px 0 0; }
 .fr-svg-alone { max-width: 300px; }
 .fr-zone { fill: var(--gg-land); stroke: var(--surface); stroke-width: 1.2; stroke-linejoin: round; }
 .fr-hit { fill: var(--fr-hit); stroke: var(--text-dark); stroke-width: 1.4; stroke-linejoin: round; }
+/* Un continent (js/modes/admin.js) : les pays voisins, qui ne sont pas demandés, en tons plus discrets. */
+.fr-zone.fr-context { fill-opacity: 0.4; stroke-width: 0.8; }
 
 /* Le nom du lieu demandé, sous la question (« Département : Ain » : pas d'article à accorder). */
 .gg-sub {
