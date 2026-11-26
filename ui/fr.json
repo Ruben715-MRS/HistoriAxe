@@ -3238,7 +3238,7 @@
     "units_eu": "les États d'Europe",
     "units_am": "les États d'Amérique (du Nord, centrale, Caraïbes et du Sud)",
     "units_af": "les États d'Afrique",
-    "units_as": "les États d'Asie, la Palestine comprise",
+    "units_as": "les États d'Asie",
     "units_oc": "les États d'Océanie",
     "ask_locate_ct": "Touchez ce pays sur la carte.",
     "ask_shape_ct": "Quel est ce pays ?",
@@ -3252,7 +3252,7 @@
     "credit_eu": "Europe : 44 États, la Russie et le Vatican compris ; la Turquie, Chypre, la Géorgie, l'Arménie et l'Azerbaïdjan sont comptés en Asie, comme dans l'Atlas des pays. Le Kosovo (statut contesté) et les territoires dépendants (îles Féroé, Jersey, Guernesey, île de Man) sont en gris : ils ne sont pas demandés. Monaco, Saint-Marin, le Vatican, le Liechtenstein, Andorre et Malte sont des points : zoomez pour voir leur contour.",
     "credit_am": "Amérique : 35 États, de l'Amérique du Nord, centrale, des Caraïbes et du Sud. Les territoires dépendants (Groenland, Porto Rico, Bermudes, îles Caïmans, Aruba, Curaçao, îles Malouines) et la Guyane française sont en gris : ils ne sont pas demandés. Les petits États des Caraïbes sont des points : zoomez pour voir leur contour.",
     "credit_af": "Afrique : 54 États. Le Sahara occidental (statut contesté) est en gris : il n'est pas demandé. Les Comores, Maurice, Sao Tomé-et-Principe et les Seychelles sont des points : zoomez pour voir leur contour. L'Afrique du Sud a trois capitales : Pretoria est celle qu'on attend.",
-    "credit_as": "Asie : 48 États, la Palestine comprise (État observateur à l'ONU, que le Quiz des pays n'interroge pas). La Turquie, Chypre, la Géorgie, l'Arménie et l'Azerbaïdjan comptent en Asie, la Russie en Europe. Taïwan (statut contesté), Hong Kong et Macao (territoires de la Chine) sont en gris : ils ne sont pas demandés. Bahreïn, les Maldives et Singapour sont des points : zoomez pour voir leur contour.",
+    "credit_as": "Asie : 47 États. La Turquie, Chypre, la Géorgie, l'Arménie et l'Azerbaïdjan comptent en Asie, la Russie en Europe. Taïwan et la Palestine (statuts contestés), Hong Kong et Macao (territoires de la Chine) sont en gris : ils ne sont pas demandés. Bahreïn, les Maldives et Singapour sont des points : zoomez pour voir leur contour.",
     "credit_oc": "Océanie : 14 États. Les territoires (Nouvelle-Calédonie, Polynésie française, Guam…) sont en gris : ils ne sont pas demandés. La carte traverse la ligne de changement de date : Fidji, Kiribati, Tonga et Samoa sont à droite. Kiribati, Micronésie, Nauru, Palaos, Tonga, Tuvalu et les îles Marshall sont des points : zoomez pour voir leur contour."
   },
   "france": {

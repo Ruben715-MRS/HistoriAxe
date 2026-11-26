@@ -57,7 +57,7 @@ test('le menu propose cinq pays puis cinq continents ; le choix reste', async ({
 // Pour chaque continent : son nom, ses États, un État quelconque (pour une mauvaise réponse) et un point en mer (les longitudes de l'Océanie sont décalées de −60°).
 for (const [cc, name, count, first, sea] of [
     ['eu', 'Europe', 44, 'FRA', [-20, 45]], ['am', 'Amérique', 35, 'BRA', [-140, 0]], ['af', 'Afrique', 54, 'EGY', [-30, 0]],
-    ['as', 'Asie', 48, 'JPN', [80, -35]], ['oc', 'Océanie', 14, 'AUS', [105, -35]]
+    ['as', 'Asie', 47, 'JPN', [80, -35]], ['oc', 'Océanie', 14, 'AUS', [105, -35]]
 ]) {
     const sea_ = sea;
     test('Remplir la carte : ' + name + ', ' + count + ' États, la carte se charge et les clics sont jugés', async ({ page }) => {

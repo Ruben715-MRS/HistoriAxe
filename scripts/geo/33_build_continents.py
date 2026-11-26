@@ -14,11 +14,11 @@ Un fichier :
 
 CHOIX ÉDITORIAUX (documentés dans le README) :
   - Les États de chaque continent sont ceux de la fiche de l'Atlas (champ `cont`, sans statut particulier) : Europe 44 (la Russie compte ici, comme dans l'Atlas ; avec
-    le Vatican), Amérique 35 (Amérique du Nord, centrale, Caraïbes et du Sud), Afrique 54, Asie 47 + la Palestine = 48 (la Turquie, Chypre, la Géorgie, l'Arménie
-    et l'Azerbaïdjan comptent en Asie, comme dans l'Atlas), Océanie 14. Soit les 193 membres de l'ONU et ses deux observateurs (Vatican, Palestine).
-  - Le Kosovo, Taïwan et le Sahara occidental (statut contesté), et tous les territoires dépendants (Groenland, Porto Rico, Polynésie française…), ne sont pas
-    demandés : ils sont dessinés en gris (« contexte ») pour que la carte soit complète. La Palestine est posée, comme dans le décompte des 48 États d'Asie ; le Quiz
-    des pays, lui, ne l'interroge pas.
+    le Vatican), Amérique 35 (Amérique du Nord, centrale, Caraïbes et du Sud), Afrique 54, Asie 47 (la Turquie, Chypre, la Géorgie, l'Arménie
+    et l'Azerbaïdjan comptent en Asie, comme dans l'Atlas), Océanie 14. Soit les 193 membres de l'ONU et l'observateur Vatican (la Palestine, non membre, n'est pas demandée).
+  - Le Kosovo, Taïwan, la Palestine et le Sahara occidental (statut contesté ; la Palestine n'est pas membre de l'ONU et ses frontières sont incertaines, comme le Quiz
+    des pays l'exclut aussi), et tous les territoires dépendants (Groenland, Porto Rico, Polynésie française…), ne sont pas
+    demandés : ils sont dessinés en gris (« contexte ») pour que la carte soit complète.
   - Chaque État est limité à son continent : les territoires d'outre-mer d'un État d'un autre continent (la Guyane française, La Réunion, les Canaries) ne sont pas
     des polygones de cet État ici (`KEEP`) ; ils apparaissent en gris dans la carte où ils se trouvent.
   - L'Océanie traverse l'antiméridien (Fidji, Kiribati, Tonga, Samoa, les îles Chatham), que MapLibre ne laisse pas franchir (`renderWorldCopies: false`). Ses
@@ -46,7 +46,7 @@ CONTINENTS = {
     'as': {'cont': ['Asie'], 'bounds': [25, -12, 148, 58], 'keep': [25, -12, 150, 60]},
     'oc': {'cont': ['Océanie'], 'bounds': [108, -50, 214, 16], 'keep': [108, -50, 215, 20], 'offset': -60},
 }
-EXTRA = {'PSX'}                      # la Palestine : État observateur, comptée parmi les 48 États d'Asie
+EXTRA = set()                        # aucun ajout : la Palestine (non membre de l'ONU, frontières incertaines) est en gris, comme le Kosovo ou Taïwan
 NOT_PLAYED = {'ATA'}                 # l'Antarctique n'est pas dessiné
 TOL_BELOW = 5000                     # km² : au-dessous, un clic « à côté » compte juste
 DOT_BELOW = 2500                     # km² : au-dessous, l'État est un point sur la carte

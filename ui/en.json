@@ -3076,7 +3076,7 @@
     "units_eu": "the states of Europe",
     "units_am": "the states of the Americas (North, Central, Caribbean and South)",
     "units_af": "the states of Africa",
-    "units_as": "the states of Asia, Palestine included",
+    "units_as": "the states of Asia",
     "units_oc": "the states of Oceania",
     "ask_locate_ct": "Tap this country on the map.",
     "ask_shape_ct": "Which country is this?",
@@ -3090,7 +3090,7 @@
     "credit_eu": "Europe: 44 states, Russia and the Vatican included; Turkey, Cyprus, Georgia, Armenia and Azerbaijan are counted in Asia, as in the Countries Atlas. Kosovo (disputed status) and the dependent territories (Faroe Islands, Jersey, Guernsey, Isle of Man) are in grey: they are not asked. Monaco, San Marino, the Vatican, Liechtenstein, Andorra and Malta are dots: zoom in to see their outline.",
     "credit_am": "Americas: 35 states, from North and Central America, the Caribbean and South America. Dependent territories (Greenland, Puerto Rico, Bermuda, Cayman Islands, Aruba, Curaçao, Falkland Islands) and French Guiana are in grey: they are not asked. The small Caribbean states are dots: zoom in to see their outline.",
     "credit_af": "Africa: 54 states. Western Sahara (disputed status) is in grey: it is not asked. The Comoros, Mauritius, São Tomé and Príncipe and Seychelles are dots: zoom in to see their outline. South Africa has three capitals: Pretoria is the expected one.",
-    "credit_as": "Asia: 48 states, Palestine included (a UN observer state, which the Countries quiz does not ask). Turkey, Cyprus, Georgia, Armenia and Azerbaijan count in Asia, Russia in Europe. Taiwan (disputed status), Hong Kong and Macao (territories of China) are in grey: they are not asked. Bahrain, the Maldives and Singapore are dots: zoom in to see their outline.",
+    "credit_as": "Asia: 47 states. Turkey, Cyprus, Georgia, Armenia and Azerbaijan count in Asia, Russia in Europe. Taiwan and Palestine (disputed status), Hong Kong and Macao (territories of China) are in grey: they are not asked. Bahrain, the Maldives and Singapore are dots: zoom in to see their outline.",
     "credit_oc": "Oceania: 14 states. Territories (New Caledonia, French Polynesia, Guam…) are in grey: they are not asked. The map crosses the date line: Fiji, Kiribati, Tonga and Samoa are on the right. Kiribati, Micronesia, Nauru, Palau, Tonga, Tuvalu and the Marshall Islands are dots: zoom in to see their outline."
   },
   "france": {

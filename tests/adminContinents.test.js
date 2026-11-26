@@ -7,7 +7,7 @@ const A = require('../js/adminCore.js');
 const F = require('../js/franceCore.js');
 const facts = require('../assets/geo/countries-facts.json').countries;
 
-const EXPECTED = { eu: 44, am: 35, af: 54, as: 48, oc: 14 };
+const EXPECTED = { eu: 44, am: 35, af: 54, as: 47, oc: 14 };
 const CONT = { eu: ['Europe'], am: ['Amérique du Nord', 'Amérique du Sud'], af: ['Afrique'], as: ['Asie'], oc: ['Océanie'] };
 const datasets = {};
 const indexes = {};
@@ -27,7 +27,7 @@ test('les continents sont des zones de plus, à côté des cinq pays', () => {
     A.CONTINENTS.forEach(cc => assert.ok(!A.COUNTRIES.includes(cc)));
 });
 
-test('les effectifs : Europe 44, Amérique 35, Afrique 54, Asie 48, Océanie 14, soit les 195 États (193 de l\'ONU et deux observateurs)', () => {
+test('les effectifs : Europe 44, Amérique 35, Afrique 54, Asie 47, Océanie 14, soit 194 États (193 de l\'ONU et le Vatican)', () => {
     let total = 0;
     A.CONTINENTS.forEach(cc => {
         assert.equal(datasets[cc].cc, cc);
@@ -35,14 +35,14 @@ test('les effectifs : Europe 44, Amérique 35, Afrique 54, Asie 48, Océanie 14,
         assert.equal(datasets[cc].geo.features.length, EXPECTED[cc], cc + ' : contours');
         total += EXPECTED[cc];
     });
-    assert.equal(total, 195);
+    assert.equal(total, 194);
     const all = A.CONTINENTS.flatMap(cc => datasets[cc].items.map(i => i.id));
-    assert.equal(new Set(all).size, 195, 'un État n\'est que dans un continent');
+    assert.equal(new Set(all).size, 194, 'un État n\'est que dans un continent');
 });
 
-test('les États sont ceux de l\'Atlas : bon continent, aucun territoire ni statut contesté, la Palestine en plus', () => {
+test('les États sont ceux de l\'Atlas : bon continent, aucun territoire ni statut contesté, Palestine comprise', () => {
     A.CONTINENTS.forEach(cc => {
-        const expected = facts.filter(c => CONT[cc].includes(c.cont) && (!c.st || c.id === 'PSX')).map(c => c.id).sort();
+        const expected = facts.filter(c => CONT[cc].includes(c.cont) && !c.st).map(c => c.id).sort();
         assert.deepEqual(datasets[cc].items.map(i => i.id).sort(), expected, cc);
         datasets[cc].items.forEach(i => {
             const fact = facts.find(c => c.id === i.id);
@@ -55,8 +55,8 @@ test('les États sont ceux de l\'Atlas : bon continent, aucun territoire ni stat
         assert.equal(new Set(datasets[cc].items.map(i => i.n)).size, EXPECTED[cc], cc + ' : noms uniques');
     });
     const ids = cc => datasets[cc].items.map(i => i.id);
-    ['KOS', 'TWN', 'SAH', 'HKG', 'MAC', 'GRL', 'PRI', 'PYF', 'NCL', 'FRO'].forEach(id => A.CONTINENTS.forEach(cc => assert.ok(!ids(cc).includes(id), id + ' n\'est pas un État à trouver')));
-    assert.ok(ids('as').includes('PSX'), 'la Palestine compte parmi les 48 États d\'Asie');
+    ['KOS', 'TWN', 'PSX', 'SAH', 'HKG', 'MAC', 'GRL', 'PRI', 'PYF', 'NCL', 'FRO'].forEach(id => A.CONTINENTS.forEach(cc => assert.ok(!ids(cc).includes(id), id + ' n\'est pas un État à trouver')));
+    assert.ok(indexes.as.context.some(f => f.properties.id === 'PSX'), 'la Palestine est en gris sur la carte de l\'Asie');
     assert.ok(ids('eu').includes('RUS') && ids('eu').includes('VAT'), 'la Russie et le Vatican sont en Europe');
     ['TUR', 'CYP', 'GEO', 'ARM', 'AZE'].forEach(id => assert.ok(ids('as').includes(id), id + ' en Asie'));
     assert.ok(ids('am').includes('USA') && ids('am').includes('BRA') && ids('am').includes('CUB'));
@@ -72,7 +72,6 @@ test('faits connus : les capitales', () => {
     assert.equal(cap('af', 'MLI'), 'Bamako');
     assert.equal(cap('af', 'ZAF'), 'Pretoria');
     assert.equal(cap('as', 'JPN'), 'Tokyo');
-    assert.equal(cap('as', 'PSX'), 'Ramallah');
     assert.equal(cap('oc', 'AUS'), 'Canberra');
     assert.equal(cap('oc', 'NZL'), 'Wellington');
 });
