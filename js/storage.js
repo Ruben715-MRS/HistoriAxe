@@ -53,6 +53,9 @@ const GEOQUIZ_PREFS_KEY = 'historiaxe_geoquiz_prefs_v1';
 // Les records et les dernières parties du jeu « Relief : où est… ? » ({ v, best: { <sélection>: { score, at } }, history, games, exact },
 // js/physicalMapsCore.js) : synchronisés avec le compte, fusionnés par mergePhysical.
 const PHYSICAL_KEY = 'historiaxe_physical_v1';
+// Maîtrise des départements, des régions de France et des zones des cinq pays détaillés (js/geoMasteryCore.js) : synchronisée avec le
+// compte, fusionnée par mergeGeoMastery. Les pays ont la leur dans l'état du Quiz des pays.
+const GEOMASTERY_KEY = 'historiaxe_geomastery_v1';
 // Le vocabulaire hébreu du jeu « Mots essentiels » (js/lexiconGameCore.js) : { v: 1, words: { <numéro de Strong>: { box, lastReviewed,
 // failCount, successCount } } }, les mêmes boîtes à échéances que la révision des événements (js/srs.js). Synchronisé avec le compte :
 // la fusion entre appareils est la fusion générale (mergeValues), qui garde, mot par mot, la révision la plus récente.
@@ -94,7 +97,7 @@ const CLIO_KEY = 'historiaxe_clio_v1';
 // Clés dont le contenu est envoyé/reçu par la synchronisation cloud
 // (api/_lib/sync.js) — progression de jeu uniquement, jamais les préférences
 // d'affichage (SETTINGS_KEY), qui restent propres à chaque appareil.
-const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, STREAK_REST_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, PHYSICAL_KEY, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY, RECITS_KEY, DAILY_FIRST_ATTEMPT_KEY];
+const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, STREAK_REST_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, PHYSICAL_KEY, GEOMASTERY_KEY, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY, RECITS_KEY, DAILY_FIRST_ATTEMPT_KEY];
 
 const DEFAULT_SETTINGS = {
     orientation: 'auto',
@@ -384,6 +387,31 @@ function physicalStateLoad() {
 
 function physicalStateSave(state) {
     try { localStorage.setItem(PHYSICAL_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+// --- MAÎTRISE DES DÉPARTEMENTS, DES RÉGIONS ET DES ZONES ---
+function geoMasteryLoad() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(GEOMASTERY_KEY)); } catch (e) { raw = null; }
+    return typeof GeoMasteryCore !== 'undefined' ? GeoMasteryCore.normalizeState(raw) : (raw || { v: 1, layers: {} });
+}
+
+function geoMasterySave(state) {
+    try { localStorage.setItem(GEOMASTERY_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+// Une réponse de plus sur un département, une région ou une zone (`layer` : voir GeoMasteryCore.LAYERS).
+function geoMasteryTrack(layer, id, ok) {
+    if (typeof GeoMasteryCore === 'undefined') return;
+    geoMasterySave(GeoMasteryCore.track(geoMasteryLoad(), layer, id, ok));
+}
+
+// Deux appareils : voir GeoMasteryCore.merge (le plus grand compte, les dernières réponses de l'appareil le plus récent).
+function mergeGeoMastery(a, b) {
+    if (!isPlainObject(a)) return b;
+    if (!isPlainObject(b)) return a;
+    const core = typeof GeoMasteryCore !== 'undefined' ? GeoMasteryCore : require('./geoMasteryCore.js');
+    return core.merge(a, b);
 }
 
 function geoQuizPrefsLoad() {
@@ -1138,6 +1166,7 @@ function mergeSyncableStates(local, cloud) {
         else if (key === DAILY_FIRST_ATTEMPT_KEY) out[key] = mergeDailyAttempt(local[key], cloud[key]);
         else if (key === GEOQUIZ_KEY) out[key] = mergeGeoQuiz(local[key], cloud[key]);
         else if (key === PHYSICAL_KEY) out[key] = mergePhysical(local[key], cloud[key]);
+        else if (key === GEOMASTERY_KEY) out[key] = mergeGeoMastery(local[key], cloud[key]);
         else out[key] = mergeValues(local[key], cloud[key]);
     });
     return out;
@@ -1192,6 +1221,7 @@ function resetAllGameData() {
     try { localStorage.removeItem(GEOQUIZ_KEY); } catch (e) {}
     try { localStorage.removeItem(GEOQUIZ_PREFS_KEY); } catch (e) {}
     try { localStorage.removeItem(PHYSICAL_KEY); } catch (e) {}
+    try { localStorage.removeItem(GEOMASTERY_KEY); } catch (e) {}
     try { localStorage.removeItem(LEXICON_KEY); } catch (e) {}
     try { localStorage.removeItem(GEMARA_KEY); } catch (e) {}
     try { localStorage.removeItem(GEMARA_PREFS_KEY); } catch (e) {}
@@ -1221,7 +1251,7 @@ if (typeof module === 'object' && typeof module.exports === 'object') {
         getIsoWeekString, getLocalDateString, getDaysDifference, getTodayStringUTC, getStreakDayString, streakRecordToday, streakLoad, getStreakCount,
         DEFAULT_SETTINGS, ROUND_LENGTH_CHOICES, resolveRoundLength, roundLengthChoicesFor,
         activeRoundLengthChoice, mergeSyncableStates, mergeValues, mergeStreaks,
-        STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY, DAILY_FIRST_ATTEMPT_KEY, mergeDailyAttempt, GEOQUIZ_KEY, mergeGeoQuiz, PHYSICAL_KEY, mergePhysical, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY, RECITS_KEY,
+        STREAK_KEY, WEEKLY_CHALLENGE_STREAK_KEY, DAILY_FIRST_ATTEMPT_KEY, mergeDailyAttempt, GEOQUIZ_KEY, mergeGeoQuiz, PHYSICAL_KEY, mergePhysical, GEOMASTERY_KEY, mergeGeoMastery, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY, RECITS_KEY,
         historyOutboxWith, historyOutboxWithout, HISTORY_OUTBOX_MAX
     };
 }

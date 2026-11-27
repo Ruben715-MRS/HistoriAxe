@@ -45,6 +45,7 @@ const TAB_SCREENS = {
     'screen-arcade': 'explore',
     'screen-geo': 'geo',
     'screen-geo-area': 'geo',
+    'screen-geo-passport': 'geo',
     'screen-me': 'me',
     'screen-ranks': 'me',
     'screen-friends': '',

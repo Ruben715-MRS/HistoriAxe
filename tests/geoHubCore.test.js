@@ -87,11 +87,17 @@ test('les textes de chaque page, de chaque sujet et de chaque libellé, en fran�
 });
 
 test('les silhouettes des tuiles : les cinq continents et les cinq pays détaillés, chargées et mises en cache', () => {
-    ['af', 'am', 'as', 'eu', 'oc'].forEach(k => assert.match(SHAPES.continents[k], /^M-?\d/, k));
+    // Un pays par entrée (pour le colorer selon sa maîtrise), rangé par continent ; les cinq continents sont là.
+    const conts = new Set(Object.values(SHAPES.world).map(([c]) => c));
+    ['af', 'am', 'as', 'eu', 'oc'].forEach(k => assert.ok(conts.has(k), k));
+    ['FRA', 'BRA', 'NGA', 'JPN', 'AUS'].forEach(id => assert.match(SHAPES.world[id][1], /^M-?\d/, id));
+    // Les 96 départements de métropole, pour la carte de maîtrise de la France.
+    assert.equal(Object.keys(SHAPES.frdep).length, 96);
+    assert.ok(SHAPES.frdep['29'] && SHAPES.frdep['2A'] && !SHAPES.frdep['971']);
     ['USA', 'CAN', 'DEU', 'ITA', 'CHN'].forEach(k => assert.match(SHAPES.countries[k], /^M-?\d/, k));
     const html = read('index.html');
     const sw = read('sw.js');
-    ['js/geoHubCore.js', 'js/geoHubShapes.js', 'js/app/geo-hub.js'].forEach(f => {
+    ['js/geoHubCore.js', 'js/geoHubShapes.js', 'js/geoMasteryCore.js', 'js/app/geo-hub.js'].forEach(f => {
         assert.ok(html.includes('<script src="' + f + '">'), f + ' dans index.html');
         assert.ok(sw.includes("'./" + f + "'"), f + ' dans sw.js');
     });

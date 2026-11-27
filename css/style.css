@@ -14806,6 +14806,40 @@ body:not(.has-tabbar) .tabs-notice { display: none; }
 .history-tools-body { padding: 0 14px 6px; }
 .history-tools-body .tools-group { max-width: none; }
 
+/* La maîtrise sur les cartes (js/app/geo-hub.js) : quatre niveaux, les mêmes partout. */
+:root { --gm-mastered: #0b7a6e; --gm-learning: #5fbcae; --gm-weak: #e59a3a; --gm-new: #c9e6e0; }
+:root[data-theme="dark"] { --gm-mastered: #3fb3a3; --gm-learning: #2a7a70; --gm-weak: #c9822b; --gm-new: #23423e; }
+.geohub-land.geohub-m-mastered, .geoarea-legend .geohub-m-mastered { fill: var(--gm-mastered); background: var(--gm-mastered); }
+.geohub-land.geohub-m-learning, .geoarea-legend .geohub-m-learning { fill: var(--gm-learning); background: var(--gm-learning); }
+.geohub-land.geohub-m-weak, .geoarea-legend .geohub-m-weak { fill: var(--gm-weak); background: var(--gm-weak); }
+.geohub-land.geohub-m-new, .geoarea-legend .geohub-m-new { fill: var(--gm-new); background: var(--gm-new); }
+use.geohub-land.geohub-m-mastered { stroke: var(--gm-mastered); }
+use.geohub-land.geohub-m-learning { stroke: var(--gm-learning); }
+use.geohub-land.geohub-m-weak { stroke: var(--gm-weak); }
+use.geohub-land.geohub-m-new { stroke: var(--gm-new); }
+.geohub-zone { stroke: var(--geohub-tile-bg); stroke-width: 1.2; }
+.geoarea-map.geoarea-map-detail { height: 240px; }
+#geoarea-bar { display: flex; flex-direction: column; gap: 10px; }
+.geoarea-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted-text); }
+.geoarea-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.geoarea-legend-item i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; }
+
+/* Le passeport : un tampon par territoire. */
+.geopassport-stamps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
+.geopassport-stamp {
+    --stamp: var(--geohub-off); position: relative; width: 100%; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    padding: 10px; border: 2.5px dashed var(--geohub-off); border-radius: 50%; background: transparent; color: var(--muted-text); font: inherit; text-align: center; cursor: pointer;
+}
+.geopassport-stamp strong { font-size: 12.5px; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.04em; }
+.geopassport-stamp small { font-size: 11px; }
+.geopassport-pct { font-size: 12px; font-weight: 800; }
+.geopassport-stamp.is-earned { border-style: solid; color: var(--stamp); border-color: var(--stamp); background: color-mix(in srgb, var(--stamp) 9%, transparent); transform: rotate(-7deg); }
+.geopassport-stamp.is-earned::after { content: ""; position: absolute; inset: 5px; border: 1px dashed currentColor; border-radius: 50%; opacity: 0.55; }
+.geopassport-tint-0 { --stamp: #0b7a6e; } .geopassport-tint-1 { --stamp: #a8691a; } .geopassport-tint-2 { --stamp: #3d4fa8; }
+:root[data-theme="dark"] .geopassport-tint-0 { --stamp: #4fc7b6; } :root[data-theme="dark"] .geopassport-tint-1 { --stamp: #e0a85a; } :root[data-theme="dark"] .geopassport-tint-2 { --stamp: #8d9ef0; }
+.geopassport-tint-1.is-earned { transform: rotate(5deg); } .geopassport-tint-2.is-earned { transform: rotate(-2deg); }
+.geopassport-stamp:focus-visible { outline: 3px solid var(--gl-accent); outline-offset: 3px; }
+
 /* =====================================================================
    MOUVEMENT — apparitions et transitions partagées (js/app/motion.js)
    Un seul tempérament pour toute l'app : les choses ne « surgissent » pas,

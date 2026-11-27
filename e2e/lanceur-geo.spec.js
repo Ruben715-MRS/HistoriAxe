@@ -205,3 +205,59 @@ test('un nouveau joueur ne voit jamais la bulle : il n\'a pas connu l\'Atelier',
     await expect(page.locator('#tabs-notice')).toHaveCount(0);
     expect(await page.evaluate(() => localStorage.getItem('historiaxe_tabs_geo_notice_v1'))).toBe('1');
 });
+
+// --- La maîtrise des départements et des zones, les cartes, le passeport (js/geoMasteryCore.js) ------------------------------
+
+test('jouer les numéros de France colore les départements interrogés ; la page et le passeport le montrent', async ({ page }) => {
+    await page.evaluate(() => { localStorage.removeItem('historiaxe_geomastery_v1'); openGeoHub(); });
+    await page.locator('#geohub-detail [data-page="france"]').click();
+    await expect(page.locator('#geoarea-map path.geohub-m-new')).toHaveCount(96);
+    await page.locator('#geoarea-subjects .geoarea-pill', { hasText: 'Numéros' }).click();
+    await page.locator('#geolaunch-play').click();
+    await page.locator('#fr-play').waitFor({ state: 'visible' });
+    // Dix bonnes réponses : chaque département interrogé est vu une fois, juste.
+    const asked = [];
+    for (let i = 0; i < 10; i++) {
+        const q = await page.evaluate(() => { const q = frQuestions[frIndex]; return { answer: q.answer, target: q.target, reg: (q.ask === 'dep_region' && q.sub === 'r2d') || q.level === 'reg' }; });
+        asked.push(q);
+        await page.locator(`#fr-options .quiz-option[data-key="${q.answer}"]`).click();
+        const next = page.locator('#fr-next');
+        if (await next.isVisible()) await next.click();
+    }
+    const state = await page.evaluate(() => JSON.parse(localStorage.getItem('historiaxe_geomastery_v1')));
+    asked.filter(q => !q.reg).forEach(q => expect(state.layers['fr-dep'][q.target].run).toBe('1'));
+    await page.locator('#fr-end .btn', { hasText: 'Autres jeux sur la France' }).click();
+    // Une réponse juste : « en cours » (il en faut trois pour « maîtrisé »).
+    const metro = asked.filter(q => !q.reg && !q.target.startsWith('97')).map(q => q.target);
+    for (const code of metro) await expect(page.locator(`#geoarea-map path[data-code="${code}"]`)).toHaveClass(/geohub-m-learning/);
+    await expect(page.locator('#geoarea-bar .geoarea-legend')).toContainText('en cours · ' + new Set(asked.filter(q => !q.reg).map(q => q.target)).size);
+    // Le passeport : douze tampons, aucun encore obtenu.
+    await page.evaluate(() => { showScreen('screen-geo'); openGeoPassport(); });
+    await expect(page.locator('#geopassport-stamps .geopassport-stamp')).toHaveCount(12);
+    await expect(page.locator('#geopassport-stamps .is-earned')).toHaveCount(0);
+    await expect(page.locator('#geopassport-sub')).toHaveText('0 tampon(s) sur 12');
+});
+
+test('un tampon : 80 % des Länder maîtrisés ; la carte de l\'Allemagne se colore zone par zone', async ({ page }) => {
+    await page.evaluate(() => {
+        const ids = ['BW', 'BY', 'BE', 'BB', 'HB', 'HH', 'HE', 'MV', 'NI', 'NW', 'RP', 'SL', 'SN'];
+        return adLoad('de').then(() => {
+            const items = adIndexes.de.items.map(it => it.id).slice(0, 13);
+            const layer = {};
+            items.forEach(id => { layer[id] = { n: 3, ok: 3, last: 1, run: '111' }; });
+            localStorage.setItem('historiaxe_geomastery_v1', JSON.stringify({ v: 1, layers: { de: layer } }));
+            return ids;
+        });
+    });
+    await page.evaluate(() => openGeoHub());
+    await expect(page.locator('#geohub-detail [data-page="de"] small')).toHaveText('13 / 16 Länder maîtrisés');
+    await page.locator('#geohub-detail [data-page="de"]').click();
+    await expect(page.locator('#geoarea-map path.geohub-zone')).toHaveCount(16);
+    await expect(page.locator('#geoarea-map path.geohub-m-mastered')).toHaveCount(13);
+    await page.evaluate(() => { showScreen('screen-geo'); openGeoPassport(); });
+    await expect(page.locator('#geopassport-stamps [data-stamp="de"]')).toHaveClass(/is-earned/);
+    await expect(page.locator('#geopassport-sub')).toHaveText('1 tampon(s) sur 12');
+    // Toucher un tampon ouvre son territoire.
+    await page.locator('#geopassport-stamps [data-stamp="de"]').click();
+    await expect(page.locator('#geoarea-title')).toHaveText('Allemagne');
+});

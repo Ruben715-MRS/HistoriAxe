@@ -940,6 +940,7 @@
                 <button type="button" class="geoquiz-chip" onclick="geoHubWeak()" data-i18n="geohub.weak">Réviser mes pays faibles</button>
                 <button type="button" class="geoquiz-chip" onclick="geoHubQuizPanel('mastery')" data-i18n="geohub.mastery_btn">Ma maîtrise des pays</button>
                 <button type="button" class="geoquiz-chip" onclick="geoHubQuizPanel('scores')" data-i18n="geohub.scores_btn">Mes scores</button>
+                <button type="button" class="geoquiz-chip" id="geohub-passport-btn" onclick="openGeoPassport()" data-i18n="geohub.passport_btn">Mon passeport</button>
             </div>
             <section class="geohub-section" aria-labelledby="geohub-h-world">
                 <h3 id="geohub-h-world" data-i18n="geohub.sec_world">Le monde</h3>
@@ -976,6 +977,17 @@
         </div>
     </div>
 
+    <!-- ÉCRAN : LE PASSEPORT (js/app/geo-hub.js) — un tampon par territoire maîtrisé à 80 % -->
+    <div id="screen-geo-passport" class="list-screen hidden">
+        <button class="back-btn" onclick="geoPassportBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="geohub.passport_title">Passeport</h2>
+        <p class="modes-header-subtitle" id="geopassport-sub" data-i18n-ignore="rempli par js/app/geo-hub.js"></p>
+        <div class="geohub">
+            <ul class="geopassport-stamps" id="geopassport-stamps"></ul>
+            <p class="tool-small" data-i18n="geohub.passport_how">Un tampon s'obtient quand 80 % d'un territoire est maîtrisé : au moins trois réponses, 80 % de justes et la dernière juste, pour chaque pays, département, région ou zone.</p>
+        </div>
+    </div>
+
     <!-- ÉCRAN : UN TERRITOIRE OU UN THÈME DE L'ÉCRAN GÉOGRAPHIE (js/app/geo-hub.js) -->
     <div id="screen-geo-area" class="list-screen hidden">
         <button class="back-btn" onclick="geoAreaBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
@@ -983,7 +995,7 @@
         <p class="modes-header-subtitle" id="geoarea-sub" data-i18n-ignore="rempli par js/app/geo-hub.js"></p>
         <div class="geohub">
             <div class="geoarea-head">
-                <div class="geoarea-map" id="geoarea-map" aria-hidden="true"></div>
+                <div class="geoarea-map" id="geoarea-map"></div>
                 <div id="geoarea-bar"></div>
             </div>
             <h3 class="geoarea-ask" data-i18n="geohub.ask">Que voulez-vous apprendre ?</h3>
@@ -4770,6 +4782,7 @@
     <script src="js/geoQuizSessionCore.js"></script>
     <script src="js/geoLaunchCore.js"></script>
     <script src="js/geoHubCore.js"></script>
+    <script src="js/geoMasteryCore.js"></script>
     <script src="js/geoHubShapes.js"></script>
     <script src="js/calendarYearCore.js"></script>
     <script src="js/hebrewCalendarCore.js"></script>

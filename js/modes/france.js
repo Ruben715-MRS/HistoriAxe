@@ -268,9 +268,17 @@ function frAward(base, max) {
     return points;
 }
 
+// La maîtrise (js/geoMasteryCore.js) : chaque réponse compte pour le département ou la région interrogé, quelle que soit la forme.
+// « Dans quelle région ? » dans le sens région → département interroge la région.
+function frTrack(q, ok) {
+    const reg = (q.ask === 'dep_region' && q.sub === 'r2d') || q.level === 'reg';
+    if (typeof geoMasteryTrack === 'function') geoMasteryTrack(reg ? 'fr-reg' : 'fr-dep', q.target, ok);
+}
+
 function frPick(q, key) {
     if (frAnswered) return;
     const correct = key === q.answer;
+    frTrack(q, correct);
     const points = frAward(correct ? 100 : 0, 100);
     Array.from(frEl('options').children).forEach(btn => {
         btn.disabled = true;
@@ -284,6 +292,7 @@ function frPick(q, key) {
 
 function frTimeout() {
     const q = frQuestions[frIndex];
+    frTrack(q, false);
     Array.from(frEl('options').children).forEach(btn => { btn.disabled = true; });
     frEl('feedback').textContent = t('france.timeout', { answer: frAnswerLabel(q) });
     if (q.ask === 'locate') frShowTarget(q, null);
@@ -440,6 +449,7 @@ function frTap(lon, lat) {
     const tapped = FranceCore.featureAt(metroFeatures, lon, lat);
     const km = FranceCore.distanceToGeometry(frFeature(q.level, q.target).geometry, lon, lat);
     const points = frAward(FranceCore.touchPoints(km), FranceCore.POINTS);
+    frTrack(q, tapped === q.target);
     frShowTarget(q, tapped);
     let text;
     if (tapped === q.target) text = t('france.locate_right', { points: points });

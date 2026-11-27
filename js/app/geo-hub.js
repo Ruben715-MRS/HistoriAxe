@@ -27,7 +27,7 @@ const GEO_HUB_THEME_ICONS = {
 
 function geoHubEl(id) { return document.getElementById(id); }
 
-// Les silhouettes du monde, une fois pour toutes : les tuiles les reprennent par <use>.
+// Les silhouettes du monde, une fois pour toutes : les tuiles et les cartes les reprennent par <use>, pays par pays.
 function geoHubEnsureDefs() {
     if (geoHubEl('geohub-defs') || typeof GEO_HUB_SHAPES === 'undefined') return;
     const ns = 'http://www.w3.org/2000/svg';
@@ -37,57 +37,115 @@ function geoHubEnsureDefs() {
     svg.setAttribute('width', '0');
     svg.setAttribute('height', '0');
     svg.style.position = 'absolute';
-    const paths = Object.keys(GEO_HUB_SHAPES.continents).map(k => '<path id="geohub-c-' + k + '" d="' + GEO_HUB_SHAPES.continents[k] + '"/>')
+    const paths = Object.keys(GEO_HUB_SHAPES.world).map(k => '<path id="geohub-w-' + k + '" d="' + GEO_HUB_SHAPES.world[k][1] + '"/>')
         .concat(Object.keys(GEO_HUB_SHAPES.countries).map(k => '<path id="geohub-k-' + k + '" d="' + GEO_HUB_SHAPES.countries[k] + '"/>'));
     svg.innerHTML = '<defs>' + paths.join('') + '</defs>';
     document.body.appendChild(svg);
 }
 
-// La silhouette d'une page : le monde (son continent en couleur), un pays détaillé sur son voisinage, la France par régions, ou l'icône d'un thème.
-function geoHubShape(p) {
-    const open = vb => '<svg viewBox="' + vb + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">';
-    const all = cls => Object.keys(GEO_HUB_SHAPES.continents).map(k => '<use href="#geohub-c-' + k + '" class="' + cls(k) + '"/>').join('');
+// --- La maîtrise -------------------------------------------------------------------------------------------
+// Les pays : la maîtrise du Quiz des pays (nourrie aussi par les États des continents de Régions du monde). Les départements, les régions
+// et les zones des pays détaillés : js/geoMasteryCore.js. Les niveaux deviennent des classes de couleur (geohub-m-mastered…).
+
+function geoHubCountryLevel(state, id) {
+    return GeoQuizSessionCore.masteryOf(state.countries[id]);
+}
+
+// Les pays d'une zone du Quiz des pays ; null tant que les pays ne sont pas chargés.
+function geoHubZoneIds(zone) {
+    if (!countriesData || !zone) return null;
+    return GeoQuizSessionCore.zoneCountries(countriesData.facts, zone).map(c => c.id);
+}
+
+// { mastered, learning, weak, new, total } d'une page ; null si on ne peut pas encore compter.
+function geoHubCounts(p) {
+    if (p.group === 'world') {
+        const ids = geoHubZoneIds(p.ctx.zone);
+        if (!ids) return null;
+        const state = geoQuizStateLoad();
+        const out = { mastered: 0, learning: 0, weak: 0, new: 0, total: ids.length };
+        ids.forEach(id => { out[geoHubCountryLevel(state, id)]++; });
+        return out;
+    }
+    if (p.id === 'france') return GeoMasteryCore.counts(geoMasteryLoad(), 'fr-dep');
+    if (p.group === 'detail') return GeoMasteryCore.counts(geoMasteryLoad(), p.ctx.area);
+    return null;
+}
+
+function geoHubLine(p) {
+    if (p.group === 'theme') return t('geohub.sub_' + p.id);
+    const c = geoHubCounts(p);
+    if (!c) return '';
+    return t(p.group === 'world' ? 'geohub.mastery' : 'geohub.mastery_' + p.id, { m: c.mastered, n: c.total });
+}
+
+function geoHubBar(p) {
+    if (p.group === 'theme') return null;
+    const c = geoHubCounts(p);
+    const bar = document.createElement('span');
+    bar.className = 'geohub-bar';
+    const fill = document.createElement('i');
+    fill.style.width = c && c.total ? Math.round(100 * c.mastered / c.total) + '%' : '0%';
+    bar.appendChild(fill);
+    return bar;
+}
+
+// La carte d'une page, colorée selon la maîtrise : le monde ou un continent (ses pays, les autres en gris), la France par départements, un
+// pays détaillé sur son voisinage (ses zones se colorent sur la page du pays, une fois ses contours chargés : geoAreaDetailMap), l'icône d'un thème.
+function geoHubShape(p, opts) {
+    const plain = opts && opts.plain;
+    const label = opts && opts.label;
+    const open = vb => '<svg viewBox="' + vb + '" preserveAspectRatio="xMidYMid meet" ' + (label ? 'role="img" aria-label="' + escapeHtml(label) + '"' : 'aria-hidden="true"') + ' focusable="false">';
     if (p.group === 'world') {
         const own = GEO_HUB_CONT[p.id];
-        return open(GEO_HUB_VIEW[p.id]) + all(k => !own || k === own ? 'geohub-land is-on' : 'geohub-land') + '</svg>';
+        const state = plain ? null : geoQuizStateLoad();
+        return open(GEO_HUB_VIEW[p.id]) + Object.keys(GEO_HUB_SHAPES.world).map(id => {
+            const inside = !own || GEO_HUB_SHAPES.world[id][0] === own;
+            const cls = plain ? 'geohub-land is-on' : inside ? 'geohub-land geohub-m-' + geoHubCountryLevel(state, id) : 'geohub-land';
+            return '<use href="#geohub-w-' + id + '" class="' + cls + '"/>';
+        }).join('') + '</svg>';
     }
     if (p.id === 'france') {
-        return '<svg viewBox="-2 -2 104 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
-            + Object.keys(GL_FR).map(code => '<path d="' + GL_FR[code] + '" class="geohub-land is-on geohub-fr"/>').join('') + '</svg>';
+        const state = geoMasteryLoad();
+        return '<svg viewBox="-2 -2 104 100" preserveAspectRatio="xMidYMid meet" ' + (label ? 'role="img" aria-label="' + escapeHtml(label) + '"' : 'aria-hidden="true"') + ' focusable="false">'
+            + Object.keys(GEO_HUB_SHAPES.frdep).map(code => '<path d="' + GEO_HUB_SHAPES.frdep[code] + '" class="geohub-land geohub-fr geohub-m-'
+                + GeoMasteryCore.levelOf(state, 'fr-dep', code) + '" data-code="' + code + '"/>').join('') + '</svg>';
     }
     if (p.group === 'detail') {
-        return open(GEO_HUB_VIEW[p.id]) + all(() => 'geohub-land') + '<use href="#geohub-k-' + GEO_HUB_COUNTRY[p.id] + '" class="geohub-land is-on geohub-country"/></svg>';
+        return open(GEO_HUB_VIEW[p.id]) + Object.keys(GEO_HUB_SHAPES.world).map(id => '<use href="#geohub-w-' + id + '" class="geohub-land"/>').join('')
+            + '<use href="#geohub-k-' + GEO_HUB_COUNTRY[p.id] + '" class="geohub-land is-on geohub-country"/></svg>';
     }
     return '<svg viewBox="0 0 24 24" class="geohub-theme-icon" aria-hidden="true" focusable="false">' + GEO_HUB_THEME_ICONS[p.id] + '</svg>';
 }
 
-// La part maîtrisée des pays d'une zone (Quiz des pays : chaque réponse nourrit la maîtrise du pays) ; null tant que les pays ne sont pas chargés.
-function geoHubMastery(zone) {
-    if (!countriesData || !zone) return null;
-    const core = GeoQuizSessionCore;
-    const state = geoQuizStateLoad();
-    const ids = core.zoneCountries(countriesData.facts, zone).map(c => c.id);
-    const mastered = ids.filter(id => state.countries[id] && core.masteryOf(state.countries[id]) === 'mastered').length;
-    return { mastered: mastered, total: ids.length };
+// La page d'un pays détaillé : ses zones (États, Länder…) dessinées d'après les contours de Régions du monde, chargés à la demande.
+function geoAreaDetailMap(p, label) {
+    const index = adIndexes[p.ctx.area];
+    if (!index) return null;
+    const near = index.items.filter(it => !it.far);
+    const feature = id => index.features.find(f => f.properties.id === id);
+    const frame = AdminCore.frameOf(near.map(it => feature(it.id).geometry), 0.03);
+    const vb = AdminCore.viewBoxOf(frame);
+    const state = geoMasteryLoad();
+    return '<svg viewBox="0 0 ' + vb.w + ' ' + vb.h + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + escapeHtml(label) + '" focusable="false">'
+        + near.map(it => '<path d="' + AdminCore.pathOf(feature(it.id).geometry, frame) + '" fill-rule="evenodd" class="geohub-land geohub-zone geohub-m-'
+            + GeoMasteryCore.levelOf(state, p.ctx.area, it.id) + '" data-id="' + it.id + '"/>').join('') + '</svg>';
 }
 
-function geoHubLine(p) {
-    if (p.group === 'world') {
-        const m = geoHubMastery(p.ctx.zone);
-        return m ? t('geohub.mastery', { m: m.mastered, n: m.total }) : '';
-    }
-    return t('geohub.sub_' + p.id);
-}
-
-function geoHubBar(p) {
-    if (p.group !== 'world') return null;
-    const m = geoHubMastery(p.ctx.zone);
-    const bar = document.createElement('span');
-    bar.className = 'geohub-bar';
-    const fill = document.createElement('i');
-    fill.style.width = m && m.total ? Math.round(100 * m.mastered / m.total) + '%' : '0%';
-    bar.appendChild(fill);
-    return bar;
+// La légende : les quatre niveaux, avec leur nombre.
+function geoAreaLegend(c) {
+    const box = document.createElement('div');
+    box.className = 'geoarea-legend';
+    GeoMasteryCore.LEVELS.forEach(level => {
+        const item = document.createElement('span');
+        item.className = 'geoarea-legend-item';
+        const dot = document.createElement('i');
+        dot.className = 'geohub-m-' + level;
+        dot.setAttribute('aria-hidden', 'true');
+        item.append(dot, document.createTextNode(t('geohub.legend_' + level) + (c ? ' · ' + c[level] : '')));
+        box.appendChild(item);
+    });
+    return box;
 }
 
 // --- L'écran Géographie ------------------------------------------------------------------------------
@@ -141,7 +199,7 @@ function geoHubRenderDaily() {
     geoHubEl('geohub-daily-title').textContent = done ? t('geohub.daily_done', { score: done.score }) : t('geohub.daily_title');
     geoHubEl('geohub-daily-line').textContent = streak > 0 ? t('geoquiz.daily_streak', { n: streak }) : t('geohub.daily_line');
     const map = geoHubEl('geohub-daily-map');
-    if (map && !map.firstChild) map.innerHTML = geoHubShape(GeoHubCore.page('world'));
+    if (map && !map.firstChild) map.innerHTML = geoHubShape(GeoHubCore.page('world'), { plain: true });
 }
 
 // Le défi du jour, les pays faibles, la maîtrise et les scores du Quiz des pays : la partie finie, « Retour » ramène ici.
@@ -179,12 +237,27 @@ function geoAreaRender() {
     geoHubEnsureDefs();
     const name = t('geohub.page_' + p.id);
     geoHubEl('geoarea-title').textContent = name;
-    geoHubEl('geoarea-sub').textContent = p.group === 'world' ? (geoHubLine(p) || t('geohub.sub_world_loading')) : t('geohub.sub_' + p.id);
+    // Sous le titre : la part maîtrisée (pour la France, les départements puis les régions) ; un thème garde sa description.
+    let sub = p.group === 'theme' ? t('geohub.sub_' + p.id) : (geoHubLine(p) || t('geohub.sub_world_loading'));
+    if (p.id === 'france') {
+        const regs = GeoMasteryCore.counts(geoMasteryLoad(), 'fr-reg');
+        sub += ' · ' + t('geohub.mastery_france_regs', { m: regs.mastered, n: regs.total });
+    }
+    geoHubEl('geoarea-sub').textContent = sub;
     const map = geoHubEl('geoarea-map');
     map.className = 'geoarea-map geoarea-map-' + p.group;
-    map.innerHTML = geoHubShape(p);
+    const mapLabel = t('geohub.map_label', { name: name });
+    map.removeAttribute('aria-hidden');
+    if (p.group === 'theme') map.setAttribute('aria-hidden', 'true');
+    // Un pays détaillé (pas la France, dessinée par départements) : ses zones, d'après les contours de Régions du monde chargés à la demande.
+    const zones = p.group === 'detail' && p.ctx.area;
+    map.innerHTML = (zones && geoAreaDetailMap(p, mapLabel)) || geoHubShape(p, { label: mapLabel });
+    if (zones && !adIndexes[p.ctx.area]) adLoad(p.ctx.area).then(ok => { if (ok && geoAreaId === p.id) geoAreaRender(); });
     const bar = geoHubBar(p);
-    geoHubEl('geoarea-bar').replaceChildren(...(bar ? [bar] : []));
+    const head = [];
+    if (bar) head.push(bar);
+    if (p.group !== 'theme') head.push(geoAreaLegend(geoHubCounts(p)));
+    geoHubEl('geoarea-bar').replaceChildren(...head);
     const ctx = Object.assign({ from: 'screen-geo-area', where: name }, p.ctx);
     const cards = p.subjects.map(s => {
         const card = document.createElement('section');
@@ -226,4 +299,58 @@ function geoAreaPill(it, ctx) {
     if (it.open === 'physical') btn.onclick = () => openPhysicalGame('screen-geo-area');
     else btn.onclick = () => geoLaunchOpen(it.game, btn, ctx);
     return btn;
+}
+
+// --- Le passeport ---------------------------------------------------------------------------------------
+// Un tampon par territoire (les pays du monde et de chaque continent, les départements de France, les zones des cinq pays détaillés : douze)
+// quand 80 % en est maîtrisé (GeoMasteryCore.stampOf). Les autres tampons attendent, en pointillé, avec la part déjà maîtrisée.
+const GEO_PASSPORT = [
+    { id: 'world', page: 'world', kind: 'countries' }, { id: 'europe', page: 'europe', kind: 'countries' }, { id: 'africa', page: 'africa', kind: 'countries' },
+    { id: 'asia', page: 'asia', kind: 'countries' }, { id: 'americas', page: 'americas', kind: 'countries' }, { id: 'oceania', page: 'oceania', kind: 'countries' },
+    { id: 'fr-dep', page: 'france', kind: 'fr-dep' },
+    { id: 'us', page: 'us', kind: 'us' }, { id: 'ca', page: 'ca', kind: 'ca' }, { id: 'de', page: 'de', kind: 'de' }, { id: 'it', page: 'it', kind: 'it' }, { id: 'cn', page: 'cn', kind: 'cn' }
+];
+
+function geoPassportStamps() {
+    const mastery = geoMasteryLoad();
+    return GEO_PASSPORT.map(entry => {
+        let c;
+        if (entry.kind === 'countries') c = geoHubCounts(GeoHubCore.page(entry.page)) || { mastered: 0, total: 0 };
+        else c = GeoMasteryCore.counts(mastery, entry.kind);
+        return Object.assign({ entry: entry }, GeoMasteryCore.stampOf(c.mastered, c.total));
+    });
+}
+
+function openGeoPassport() {
+    showScreen('screen-geo-passport', 'forward');
+    geoPassportRender();
+    if (!countriesData && typeof countriesLoad === 'function') countriesLoad().then(ok => { if (ok) geoPassportRender(); });
+}
+
+function geoPassportBack() { showScreen('screen-geo', 'back'); geoHubRender(); }
+
+function geoPassportRender() {
+    const list = geoHubEl('geopassport-stamps');
+    if (!list) return;
+    const stamps = geoPassportStamps();
+    geoHubEl('geopassport-sub').textContent = t('geohub.passport_count', { n: stamps.filter(s => s.earned).length, total: stamps.length });
+    list.replaceChildren(...stamps.map((s, i) => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'geopassport-stamp' + (s.earned ? ' is-earned' : '') + ' geopassport-tint-' + (i % 3);
+        btn.dataset.stamp = s.entry.id;
+        const name = document.createElement('strong');
+        name.textContent = t('geohub.page_' + s.entry.page);
+        const kind = document.createElement('small');
+        kind.textContent = t('geohub.stamp_' + (s.entry.kind === 'countries' ? 'countries' : s.entry.kind));
+        const pct = document.createElement('span');
+        pct.className = 'geopassport-pct';
+        pct.textContent = s.earned ? t('geohub.stamp_earned') : Math.floor(s.share * 100) + ' %';
+        btn.append(name, kind, pct);
+        btn.setAttribute('aria-label', name.textContent + ', ' + kind.textContent + ' : ' + (s.earned ? t('geohub.stamp_earned') : t('geohub.stamp_progress', { m: s.mastered, n: s.total })));
+        btn.onclick = () => openGeoArea(s.entry.page);
+        li.appendChild(btn);
+        return li;
+    }));
 }

@@ -6,7 +6,11 @@ Aucune source nouvelle, aucun réseau : assets/geo/countries.json (contours de l
 chaque pays dans assets/geo/countries-facts.json. Projection équirectangulaire (x = longitude, y = −latitude), contours simplifiés
 (Douglas-Peucker) et petites îles écartées : une tuile fait 100 pixels de large, le détail n'y servirait à rien.
 
-  GEO_HUB_SHAPES = { continents: { eu|af|as|am|oc|other: d }, countries: { USA|CAN|DEU|ITA|CHN: d } }
+  GEO_HUB_SHAPES = {
+    world: { ISO3: [continent (eu|af|as|am|oc|other), d] },   un pays par entrée : les tuiles et les cartes du monde le colorent selon sa maîtrise ;
+    countries: { USA|CAN|DEU|ITA|CHN: d },                     les cinq pays détaillés, plus fins ;
+    frdep: { code: d }                                        les 96 départements de métropole (boîte de 100 de large, comme les régions des aperçus)
+  }
 
 Relancer : python3 scripts/geo/34_build_hub_shapes.py
 """
@@ -71,23 +75,49 @@ def path(geometry, tol, min_area):
     return ''.join(out)
 
 
+def france_departments():
+    """Les départements de métropole, dans la boîte des régions des aperçus (js/app/geo-launch.js : GL_FR) : 100 de large."""
+    k = math.cos(math.radians(46.5))
+    scale = 100 / ((9.6 + 5.2) * k)
+    with open(os.path.join(GEO, 'france-departements.json'), encoding='utf-8') as f:
+        features = json.load(f)['features']
+    out = {}
+    for feat in features:
+        code = feat['properties']['id']
+        if code.startswith('97'):
+            continue
+        polys = feat['geometry']['coordinates'] if feat['geometry']['type'] == 'MultiPolygon' else [feat['geometry']['coordinates']]
+        parts = []
+        for poly in polys:
+            ring = [((lon + 5.2) * k * scale, (51.15 - lat) * scale) for lon, lat in poly[0]]
+            if area(ring) < 0.3:
+                continue
+            s = simplify(ring, 0.35)
+            if len(s) >= 4:
+                parts.append('M' + 'L'.join(num(x) + ' ' + num(y) for x, y in s[:-1]) + 'Z')
+        out[code] = ''.join(parts)
+    return dict(sorted(out.items()))
+
+
 def main():
     with open(os.path.join(GEO, 'countries-facts.json'), encoding='utf-8') as f:
         cont = {c['id']: c.get('cont') for c in json.load(f)['countries']}
     with open(os.path.join(GEO, 'countries.json'), encoding='utf-8') as f:
         features = json.load(f)['features']
-    continents, countries = {}, {}
+    world, countries = {}, {}
     for feat in features:
         cid = feat['properties']['id']
         if cont.get(cid) == 'Antarctique':
             continue
         key = CONTINENTS.get(cont.get(cid), 'other')
-        continents[key] = continents.get(key, '') + path(feat['geometry'], 0.6, 0.6)
+        d = path(feat['geometry'], 0.6, 0.6)
+        if d:
+            world[cid] = [key, d]
         if cid in DETAIL:
             # Une tolérance à l'échelle du pays : la tuile le montre seul, sur environ 150 pixels.
             span = span_of(feat['geometry'])
             countries[cid] = path(feat['geometry'], span / 150, (span / 60) ** 2)
-    data = {'continents': dict(sorted(continents.items())), 'countries': {k: countries[k] for k in DETAIL}}
+    data = {'world': dict(sorted(world.items())), 'countries': {k: countries[k] for k in DETAIL}, 'frdep': france_departments()}
     body = json.dumps(data, separators=(',', ':'), ensure_ascii=False)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write('// Produit par scripts/geo/34_build_hub_shapes.py (ne pas modifier à la main) : les silhouettes des tuiles de l\'écran Géographie.\n')

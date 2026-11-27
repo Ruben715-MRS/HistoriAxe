@@ -280,9 +280,20 @@ function adAward(base, max) {
     return points;
 }
 
+// La maîtrise : les zones d'un pays détaillé nourrissent la couche de ce pays (js/geoMasteryCore.js) ; les États d'un continent sont des
+// pays, ils nourrissent la maîtrise des pays du Quiz des pays (la carte du continent, sur l'écran Géographie, la montre).
+function adTrack(id, ok) {
+    if (adIsContinent()) {
+        if (typeof geoQuizStateSave === 'function') geoQuizStateSave(GeoQuizSessionCore.trackAnswer(geoQuizStateLoad(), id, ok));
+    } else if (typeof geoMasteryTrack === 'function') {
+        geoMasteryTrack(adCountry, id, ok);
+    }
+}
+
 function adPick(q, id) {
     if (adAnswered) return;
     const correct = id === q.answer;
+    adTrack(q.target, correct);
     const points = adAward(correct ? 100 : 0, 100);
     Array.from(adEl('options').children).forEach(btn => {
         btn.disabled = true;
@@ -296,6 +307,7 @@ function adPick(q, id) {
 
 function adTimeout() {
     const q = adQuestions[adIdx];
+    adTrack(q.target, false);
     Array.from(adEl('options').children).forEach(btn => { btn.disabled = true; });
     adEl('feedback').textContent = t('admin.timeout', { answer: adAnswerLabel(q) });
     if (q.ask === 'locate') adShowTarget(q, null);
@@ -490,6 +502,7 @@ function adTap(lon, lat) {
     const tapped = AdminCore.featureAt(near, lon, lat);
     const km = AdminCore.distanceToGeometry(adFeature(q.target).geometry, lon, lat);
     const points = adAward(AdminCore.touchPoints(km), 100);
+    adTrack(q.target, tapped === q.target);
     adShowTarget(q, tapped);
     let text;
     if (tapped === q.target) text = t('admin.locate_right', { points: points });
@@ -646,6 +659,8 @@ function adFillTap(lon, lat) {
     const f = adFill;
     const verdict = AdminCore.judgeFillTap(adIndex(), lon, lat, f.target, f.found, adDotReachKm(lat));
     if (verdict.kind === 'right') {
+        // Trouvée du premier coup : su ; après des essais ratés : à revoir.
+        adTrack(f.target, f.tries === 0);
         const name = adItem(f.target).n;
         f.found.add(f.target);
         f.tries = 0;
@@ -679,6 +694,7 @@ function adminFillSkip() {
     const f = adFill;
     if (!f || !f.active || !f.queue.length) return;
     adFillHighlight([]);
+    adTrack(f.target, false);
     f.queue.push(f.target);
     f.target = f.queue.shift();
     f.tries = 0;
