@@ -734,7 +734,7 @@
     "more_title": "🧭 Explorer",
     "more_text": "Tout le contenu du jeu est ici : cherche un thème ou ouvre une catégorie. Tu y trouves aussi l'Atlas, qui place les événements sur une carte, tes Favoris, les Récits, et Découvrir, qui pioche un événement, un personnage ou un pays au hasard.",
     "profile_title": "🏆 Ton profil",
-    "profile_text": "L'onglet Moi réunit ton grade et tes trophées 🏆, la ligue de la semaine 🥇, tes amis, ton équipe et les réglages ⚙︎ (c'est là que tu peux revoir ce tutoriel). Juste à côté, l'Atelier regroupe la Salle de jeux et les outils : convertisseurs, calendriers, cartes.",
+    "profile_text": "L'onglet Moi réunit ton grade et tes trophées 🏆, la ligue de la semaine 🥇, tes amis, ton équipe et les réglages ⚙︎ (c'est là que tu peux revoir ce tutoriel). L'onglet Histoire range aussi la Salle de jeux et les outils (convertisseurs, calendriers, repères) ; l'onglet Géographie, tous les jeux et les cartes de géographie.",
     "path_screen_title": "🗺️ La carte des mondes",
     "path_screen_text": "Touche un monde pour ouvrir ses niveaux. Un niveau enchaîne plusieurs épreuves ; réussis-le pour débloquer le suivant. Le Monde 0 explique comment les historiens découpent le temps : tu peux le passer si tu le connais déjà.",
     "modes_play_title": "▶︎ Jouer",
@@ -1755,7 +1755,7 @@
   },
   "arcade": {
     "title": "Salle de jeux",
-    "subtitle": "Jeux géographiques, mini-jeux, jeux d'arcade et jeux de réflexion pour réviser les dates et les pays.",
+    "subtitle": "Mini-jeux, jeux d'arcade et jeux de réflexion pour réviser les dates. Les jeux de géographie ont leur onglet.",
     "card_kicker": "Mini-jeux · Arcade · Réflexion",
     "best": "Meilleur score : {score}",
     "no_best": "Pas encore joué",
@@ -3625,7 +3625,7 @@
     "sc_album": "Album",
     "sc_friends": "Amis",
     "sc_team": "Équipe",
-    "sc_tools": "Atelier",
+    "sc_tools": "Outils d'histoire",
     "sc_league": "Ligue"
   },
   "halloween": {
@@ -3698,12 +3698,15 @@
   },
   "tabs": {
     "today": "Aujourd'hui",
-    "explore": "Explorer",
+    "explore": "Histoire",
     "path": "Chemin",
     "revision": "Réviser",
     "atelier": "Atelier",
     "me": "Moi",
-    "nav_aria": "Navigation principale"
+    "nav_aria": "Navigation principale",
+    "geo": "Géographie",
+    "notice_geo": "Nouveau : la géographie a son onglet. La Salle de jeux et les outils d'histoire sont dans l'onglet Histoire.",
+    "notice_ok": "Compris"
   },
   "me": {
     "profile_title": "Profil et trophées",
@@ -4045,5 +4048,11 @@
     "pill_states_past": "Pays disparus",
     "pill_mix": "Toutes les formes à la suite",
     "pill_neighbors": "Les voisins"
+  },
+  "history": {
+    "group_play": "Jouer",
+    "group_read": "Lire et explorer",
+    "tools_title": "Outils d'histoire",
+    "tools_desc": "13 outils : convertir, calendriers, repères, cartes historiques…"
   }
 }

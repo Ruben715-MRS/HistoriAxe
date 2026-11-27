@@ -1,7 +1,7 @@
 // Le lanceur des jeux de géographie (js/app/geo-launch.js, js/geoLaunchCore.js) : dans les six écrans de jeux, les jeux sont rangés
 // par façon de jouer, et chacun s'ouvre sur le même panneau (aperçu, règle, réglages du jeu, « Jouer »).
 
-const { test, expect, visibleScreen, launchGeoGame, reglageChip } = require('./fixtures');
+const { test, expect, visibleScreen, launchGeoGame, reglageChip, openSalleDeJeux } = require('./fixtures');
 
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
@@ -85,9 +85,10 @@ test('Défis cartes et repères : « Où ? » seulement pour les silhouettes, le
 
 // --- L'écran Géographie (js/app/geo-hub.js, js/geoHubCore.js) ------------------------------------------
 
-test('écran Géographie : une seule carte dans la Salle de jeux ; le monde, les pays détaillés (la France en tête), les thèmes', async ({ page }) => {
-    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
-    await page.locator('#screen-arcade .arcade-card[onclick^="openGeoHub"]').click();
+test('onglet Géographie : le monde, les pays détaillés (la France en tête), les thèmes ; plus de jeux de géographie dans la Salle de jeux', async ({ page }) => {
+    await openSalleDeJeux(page);
+    await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Mini-jeux', "Jeux d'arcade", 'Jeux de réflexion']);
+    await page.locator('#tab-geo').click();
     expect(await visibleScreen(page)).toBe('screen-geo');
     await expect(page.locator('#geohub-world .geohub-tile strong')).toHaveText(['Monde', 'Europe', 'Afrique', 'Asie', 'Amériques', 'Océanie']);
     await expect(page.locator('#geohub-detail .geohub-tile strong')).toHaveText(['France', 'États-Unis', 'Canada', 'Allemagne', 'Italie', 'Chine']);
@@ -95,9 +96,9 @@ test('écran Géographie : une seule carte dans la Salle de jeux ; le monde, les
     // La part maîtrisée vient du Quiz des pays : rien au départ.
     await expect(page.locator('#geohub-world [data-page="africa"] small')).toHaveText(/^0 \/ \d+ pays maîtrisés$/);
     await expect(page.locator('#geohub-daily-title')).toHaveText('10 questions, tout mélangé');
-    // « Retour » ramène à la Salle de jeux.
-    await page.locator('#screen-geo .back-btn').click();
-    expect(await visibleScreen(page)).toBe('screen-arcade');
+    // La racine d'un onglet : on en sort par la barre.
+    await expect(page.locator('#screen-geo > .back-btn')).toHaveCount(0);
+    await expect(page.locator('#tab-geo')).toHaveAttribute('aria-current', 'page');
 });
 
 test('chaque façon de jouer de chaque territoire et de chaque thème ouvre son panneau, sans redemander le territoire', async ({ page }) => {
@@ -170,4 +171,37 @@ test('France : les numéros des départements, la fin de partie ramène à la Fr
     expect(await visibleScreen(page)).toBe('screen-geo-area');
     await page.locator('#screen-geo-area .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-geo');
+});
+
+// --- La barre d'onglets : Histoire et Géographie (js/app/tabs.js, js/viewProfileCore.js) ---------------------------
+
+test('la bulle « la géographie a son onglet » : une fois pour qui avait déjà l\'app, et plus jamais une fois comprise', async ({ page }) => {
+    await page.evaluate(() => {
+        localStorage.removeItem('historiaxe_tabs_geo_notice_v1');
+        sessionStorage.setItem('historiaxe_bulle_onglets', '1');
+    });
+    await page.reload();
+    const bulle = page.locator('#tabs-notice');
+    await expect(bulle).toBeVisible();
+    await expect(bulle).toContainText('la géographie a son onglet');
+    await bulle.locator('.tabs-notice-ok').click();
+    await expect(bulle).toHaveCount(0);
+    await page.reload();
+    await page.waitForFunction(() => typeof openGeoHub === 'function');
+    await expect(page.locator('#app-tabbar .app-tab')).toHaveCount(5);
+    await expect(page.locator('#tabs-notice')).toHaveCount(0);
+});
+
+test('un nouveau joueur ne voit jamais la bulle : il n\'a pas connu l\'Atelier', async ({ page }) => {
+    await page.evaluate(() => {
+        localStorage.removeItem('historiaxe_tabs_geo_notice_v1');
+        localStorage.removeItem('historiaxe_onboarding_v1');
+        sessionStorage.setItem('historiaxe_bulle_onglets', '1');
+        sessionStorage.setItem('historiaxe_premier_lancement', '1');
+    });
+    await page.reload();
+    await page.waitForFunction(() => typeof renderTabBar === 'function');
+    await page.evaluate(() => renderTabBar());
+    await expect(page.locator('#tabs-notice')).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem('historiaxe_tabs_geo_notice_v1'))).toBe('1');
 });

@@ -269,10 +269,9 @@ test('la salle de jeux : textes, scripts et écrans des jeux de réflexion', () 
     ['games-h-mini', 'games-h-arcade', 'games-h-reflexion'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
     // Les cartes de la salle de jeux seulement (la boîte à outils réutilise la même classe, dans son propre écran).
     const hub = html.slice(html.indexOf('id="screen-arcade"'), html.indexOf('<div id="screen-', html.indexOf('id="screen-arcade"') + 10));
-    // Mini-jeux (4), jeux d'arcade (7), jeux de réflexion (7) + une seule carte « Géographie » (js/app/geo-hub.js), qui remplace les sept
-    // cartes des jeux géographiques (Quiz des pays, Villes du monde, Relief, Régions du monde, Régions et départements, Défis, Écritures).
-    assert.equal((hub.match(/class="arcade-card"/g) || []).length, 19);
-    assert.match(hub, /onclick="openGeoHub\('screen-arcade'\)"/);
+    // Mini-jeux (4), jeux d'arcade (7), jeux de réflexion (7) : les jeux de géographie ont quitté la Salle de jeux pour leur onglet.
+    assert.equal((hub.match(/class="arcade-card"/g) || []).length, 18);
+    assert.ok(!hub.includes('games-h-geo'));
 });
 
 // --- Contenu rédigé à la main ---------------------------------------------------------------------------

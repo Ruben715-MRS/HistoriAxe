@@ -27,9 +27,9 @@ test('réglages : trois profils sur une seule ligne, comme le calendrier juif (b
 test('profil « Concours » : « Réviser » remplace le Chemin dans la barre, les concours en tête, pas d\'éléments de jeu', async ({ page }) => {
     await expect(page.locator('#home-challenges')).toBeVisible();
     const onglets = () => page.locator('#app-tabbar .app-tab').evaluateAll(els => els.map(e => e.id));
-    expect(await onglets()).toEqual(['tab-today', 'tab-explore', 'tab-path', 'tab-atelier', 'tab-me']);
+    expect(await onglets()).toEqual(['tab-today', 'tab-explore', 'tab-geo', 'tab-path', 'tab-me']);
     await choisirProfil(page, 'concours');
-    expect(await onglets()).toEqual(['tab-today', 'tab-explore', 'tab-revision', 'tab-atelier', 'tab-me']);
+    expect(await onglets()).toEqual(['tab-today', 'tab-explore', 'tab-geo', 'tab-revision', 'tab-me']);
     await expect(page.locator('#me-league')).toBeHidden();
 
     // « Aujourd'hui » : ni défis ni Chemin ; sans thème à reprendre, on propose d'en choisir un.
@@ -50,19 +50,22 @@ test('profil « Concours » : « Réviser » remplace le Chemin dans la barre, l
     await expect(page.locator('#tab-revision')).toHaveAttribute('aria-current', 'page');
 });
 
-test('la Salle de jeux se trouve dans l\'Atelier, en tête, et « Retour » ramène à l\'Atelier', async ({ page }) => {
+test('chaque profil : la Salle de jeux est sous les catégories de l\'onglet Histoire, « Retour » y ramène ; la Géographie a son onglet', async ({ page }) => {
     for (const profil of ['concours', 'culture']) {
         await choisirProfil(page, profil);
-        await page.locator('#tab-atelier').click();
-        await expect(page.locator('#screen-tools')).toBeVisible();
-        await expect(page.locator('#screen-tools .tools-group .modes-group-title').first()).toHaveText('Jeux et exploration');
-        // La racine d'un onglet n'a pas de flèche de retour.
-        await expect(page.locator('#screen-tools > .back-btn')).toBeHidden();
-        await page.locator('#screen-tools .arcade-card', { hasText: 'Salle de jeux' }).click();
+        await page.locator('#tab-explore').click();
+        await expect(page.locator('#history-more .modes-group-title').first()).toHaveText('Jouer');
+        await page.locator('#history-more .arcade-card', { hasText: 'Salle de jeux' }).click();
         await expect(page.locator('#screen-arcade')).toBeVisible();
-        await expect(page.locator('#tab-atelier')).toHaveAttribute('aria-current', 'page');
+        await expect(page.locator('#tab-explore')).toHaveAttribute('aria-current', 'page');
         await page.locator('#screen-arcade .back-btn').click();
-        await expect(page.locator('#screen-tools')).toBeVisible();
+        await expect(page.locator('#screen-categories')).toBeVisible();
+        await expect(page.locator('#history-more')).toBeVisible();
+        // L'onglet Géographie est la racine de son onglet : pas de flèche de retour.
+        await page.locator('#tab-geo').click();
+        await expect(page.locator('#screen-geo')).toBeVisible();
+        await expect(page.locator('#screen-geo > .back-btn')).toHaveCount(0);
+        await expect(page.locator('#tab-geo')).toHaveAttribute('aria-current', 'page');
     }
 });
 

@@ -1,7 +1,7 @@
 // Le quiz des pays (js/modes/geoquiz.js, js/geoQuizSessionCore.js) : réglages, partie, points, records, révision des erreurs, chrono,
 // panaché, scores. Le moteur de questions est testé dans tests/geoQuizCore.test.js et tests/geoQuizSessionCore.test.js.
 
-const { test, expect, visibleScreen, launchGeoGame, reglageChip, openGeoCollection } = require('./fixtures');
+const { test, expect, visibleScreen, launchGeoGame, reglageChip, openGeoCollection, openSalleDeJeux } = require('./fixtures');
 
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
@@ -13,7 +13,6 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function openQuiz(page) {
-    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await openGeoCollection(page, 'Quiz des pays');
     expect(await visibleScreen(page)).toBe('screen-geoquiz');
 }

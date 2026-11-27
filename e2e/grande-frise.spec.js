@@ -1,13 +1,12 @@
 // La Grande Frise (js/app/frise-monde.js, js/friseMondeCore.js, js/friseMondeData.js) : l'écran de l'Atelier et de l'onglet « Explorer », ses voies,
 // la coupe, la fiche d'une période, « Jouer cette période » et le bouton de la fiche d'un événement.
 
-const { test, expect, visibleScreen, openThemeModes } = require('./fixtures');
+const { test, expect, visibleScreen, openThemeModes, openHistoryCard } = require('./fixtures');
 
 // Ouvre la frise par la carte de l'Atelier. La disposition par défaut est l'horizontale, y compris sur téléphone (le viewport des tests) ;
 // `orient: 'v'` demande la verticale ; `orient: 'auto'` ne touche pas au réglage enregistré.
 async function ouvrirLaFrise(page, orient = 'h') {
-    await page.evaluate(() => showScreen('screen-tools'));
-    await page.locator('#screen-tools .arcade-card', { hasText: 'La Grande Frise' }).click();
+    await openHistoryCard(page, 'La Grande Frise');
     await page.waitForSelector('#gf-view .gf-stage, #gf-view .gf-vstage');
     if (orient !== 'auto') {
         await page.evaluate(o => gfSetOrient(o), orient);
@@ -28,7 +27,7 @@ test('l\'Atelier ouvre la frise : huit voies, des périodes sur chacune, la règ
     await expect(page.locator('.gf-lane-head .gf-pill').nth(1)).toContainText('Empires');
     // Retour à l'Atelier.
     await page.locator('#screen-tool-grandefrise .back-btn').click();
-    expect(await visibleScreen(page)).toBe('screen-tools');
+    expect(await visibleScreen(page)).toBe('screen-categories');
 });
 
 test('l\'onglet « Explorer » propose aussi la frise, et son retour y ramène', async ({ page }) => {
@@ -212,8 +211,7 @@ test('la disposition se choisit dans le menu : horizontale, verticale, automatiq
 
 test('la frise s\'ouvre en horizontale par défaut, même sur téléphone ; l\'ancien « automatique » est remplacé', async ({ page }) => {
     // Sans préférence enregistrée : l'horizontale, alors que « Automatique » donnerait la verticale sur ce téléphone.
-    await page.evaluate(() => showScreen('screen-tools'));
-    await page.locator('#screen-tools .arcade-card', { hasText: 'La Grande Frise' }).click();
+    await openHistoryCard(page, 'La Grande Frise');
     await page.waitForSelector('#gf-view .gf-stage, #gf-view .gf-vstage');
     expect(await page.evaluate(() => gfOrient)).toBe('h');
     await expect(page.locator('#gf-view .gf-stage')).toBeVisible();

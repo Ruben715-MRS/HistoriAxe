@@ -502,7 +502,7 @@ var HistoriAxeNotifications = (function () {
         if (!route) return;
         try {
             if (visible('screen-game') || visible('screen-quiz')) return;
-            if (route === ONTHISDAY_ROUTE && typeof openTool === 'function') openTool('onthisday', 'screen-tools');
+            if (route === ONTHISDAY_ROUTE && typeof openTool === 'function') openTool('onthisday', 'screen-categories');
             // Un ancien rappel des Zmanim (outil parti dans TorahAxe) resté dans le centre de notifications : l'app s'ouvre simplement sur l'accueil.
         } catch (e) {}
     }

@@ -5,15 +5,15 @@
 const { test, expect, visibleScreen } = require('./fixtures');
 
 async function ouvrir(page) {
-    await page.locator('#tab-atelier').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Carte physique du monde' }).click();
+    await page.locator('#tab-geo').click();
+    await page.locator('#screen-geo .geohub-links .geoquiz-chip', { hasText: 'Carte physique du monde' }).click();
     await expect(page.locator('#screen-tool-physical')).toBeVisible();
     await page.waitForFunction(() => physMap && physMapReady, null, { timeout: 30_000 });
 }
 
-test('l\'écran s\'ouvre depuis l\'Atelier, sans texte non traduit, avec toutes les catégories', async ({ page }) => {
-    await page.locator('#tab-atelier').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Carte physique du monde' }).click();
+test('l\'écran s\'ouvre depuis l\'atlas de l\'onglet Géographie, sans texte non traduit, avec toutes les catégories', async ({ page }) => {
+    await page.locator('#tab-geo').click();
+    await page.locator('#screen-geo .geohub-links .geoquiz-chip', { hasText: 'Carte physique du monde' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-physical');
     await page.waitForFunction(() => physMap && physMapReady, null, { timeout: 30_000 });
     expect(await page.locator('#screen-tool-physical').innerText()).not.toContain('tools.');
@@ -98,8 +98,7 @@ test('le jeu : dix manches, la distance à la forme donne les points, rien n\'es
 });
 
 test('depuis l\'écran Géographie (Relief et eaux) : l\'écran s\'ouvre directement sur le jeu, et « Retour » ramène au thème', async ({ page }) => {
-    await page.evaluate(() => { showScreen('screen-categories'); showScreen('screen-arcade'); });
-    await page.locator('#screen-arcade .arcade-card[onclick^="openGeoHub"]').click();
+    await page.locator('#tab-geo').click();
     await page.locator('#screen-geo [data-page="relief"]').click();
     await page.locator('#screen-geo-area .geoarea-pill', { hasText: 'Situer' }).click();
     await expect(page.locator('#screen-tool-physical')).toBeVisible();
@@ -107,8 +106,8 @@ test('depuis l\'écran Géographie (Relief et eaux) : l\'écran s\'ouvre directe
     await expect(page.locator('#tool-physical-explore')).toBeHidden();
     await page.locator('#screen-tool-physical .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-geo-area');
-    // Ouvert depuis l'Atelier ensuite, il revient en exploration.
-    await page.evaluate(() => openTool('physical', 'screen-tools'));
+    // Ouvert depuis l'atlas ensuite, il revient en exploration.
+    await page.evaluate(() => openTool('physical', 'screen-geo'));
     await expect(page.locator('#tool-physical-explore')).toBeVisible();
 });
 

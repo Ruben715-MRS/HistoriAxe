@@ -39,9 +39,10 @@ async function parcourirLesEcrans(page, surChaqueEcran) {
     await surChaqueEcran('accueil');
     await page.evaluate(() => showScreen('screen-categories')); await surChaqueEcran('catégories');
     await page.evaluate(() => openHomeTab('explore')); await surChaqueEcran('explorer');
-    await page.locator('#tab-atelier').click(); await surChaqueEcran('atelier');
+    await page.locator('#tab-geo').click(); await surChaqueEcran('géographie');
+    await page.evaluate(() => openGeoArea('france')); await surChaqueEcran('géographie : France');
     // La Grande Frise : l'écran, puis la fiche d'une période d'empire (sa voie, ses aires surlignées).
-    await page.evaluate(() => openTool('grandefrise', 'screen-tools'));
+    await page.evaluate(() => openTool('grandefrise', 'screen-categories'));
     await page.waitForSelector('#gf-view .gf-stage'); await surChaqueEcran('grande frise : horizontale (défaut, téléphone)');
     await page.evaluate(() => gfSetOrient('v')); await page.waitForSelector('#gf-view .gf-vstage'); await surChaqueEcran('grande frise : verticale (choix du menu)');
     await page.evaluate(() => gfSetOrient('h')); await page.waitForSelector('#gf-view .gf-stage');
@@ -51,7 +52,7 @@ async function parcourirLesEcrans(page, surChaqueEcran) {
     await surChaqueEcran('grande frise : recherche');
     await page.evaluate(() => { gfCloseSearch(); gfSetOrient('h'); gfSelect('period', gfModel.chemin[0].id); });
     await surChaqueEcran('grande frise : horizontale, fiche d’un monde du Chemin');
-    await page.evaluate(() => { gfSetOrient('auto'); showScreen('screen-tools'); });
+    await page.evaluate(() => { gfSetOrient('auto'); openHomeTab('explore'); });
     await page.locator('#tab-me').click(); await surChaqueEcran('moi');
     await page.evaluate(() => openHomeTab('today'));
     await page.locator('#btn-challenge-portrait').click(); await surChaqueEcran('portrait du jour');

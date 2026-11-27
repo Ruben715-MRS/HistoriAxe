@@ -1,7 +1,7 @@
 // Villes du monde (js/modes/cities.js) : la place dans la Salle de jeux, puis les cinq jeux. Le moteur de questions est testé dans
 // tests/cityGameCore.test.js et tests/cityHistoryCore.test.js ; ici, l'enchaînement des écrans, la carte, et les erreurs JavaScript.
 
-const { test, expect, visibleScreen, launchGeoGame, reglageChip, openGeoCollection } = require('./fixtures');
+const { test, expect, visibleScreen, launchGeoGame, reglageChip, openGeoCollection, openSalleDeJeux } = require('./fixtures');
 
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
@@ -12,7 +12,6 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function openCities(page) {
-    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await openGeoCollection(page, 'Villes du monde');
     expect(await visibleScreen(page)).toBe('screen-cities');
 }
@@ -35,12 +34,7 @@ async function answer(page, right) {
     await page.locator('#cities-options .quiz-option').nth(pick).click();
 }
 
-test('« Villes du monde » : la collection est en bas de l\'écran Géographie, ouvert par l\'unique carte « Géographie » de la Salle de jeux', async ({ page }) => {
-    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
-    const sections = await page.locator('#screen-arcade .games-section h3').allTextContents();
-    expect(sections[0]).toBe('Jeux géographiques');
-    const cards = await page.locator('#screen-arcade .games-section').first().locator('.arcade-card strong').allTextContents();
-    expect(cards).toEqual(['Géographie']);
+test('« Villes du monde » : la collection est en bas de l\'onglet Géographie', async ({ page }) => {
     await openGeoCollection(page, 'Villes du monde');
     // Les six jeux, rangés par façon de jouer.
     await expect(page.locator('#geolaunch-cities .gl-group-title')).toHaveText(['Situer', 'Reconnaître', 'Nommer', 'Comparer']);

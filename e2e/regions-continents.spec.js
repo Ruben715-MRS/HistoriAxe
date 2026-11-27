@@ -2,7 +2,7 @@
 // chacun d'eux : la carte se charge (les contours, les pays voisins en gris, les points des micro-États), les clics sont jugés, la partie se termine. Les règles
 // et les données sont testées dans tests/adminCore.test.js et tests/adminContinents.test.js ; ici, l'enchaînement des écrans, la carte WebGL et les erreurs JavaScript.
 
-const { test, expect, visibleScreen, launchGeoGame, reglageChip, openGeoCollection } = require('./fixtures');
+const { test, expect, visibleScreen, launchGeoGame, reglageChip, openGeoCollection, openSalleDeJeux } = require('./fixtures');
 
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
@@ -13,7 +13,6 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function openMenu(page) {
-    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await openGeoCollection(page, 'Régions du monde');
     expect(await visibleScreen(page)).toBe('screen-admin');
 }

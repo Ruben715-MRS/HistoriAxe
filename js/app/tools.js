@@ -2,9 +2,10 @@
 // === LA BOÎTE À OUTILS (écrans) ===
 // =========================================================================
 // Des utilitaires, pas des jeux : on saisit une valeur, le résultat s'affiche aussitôt, avec la règle qui l'explique. Pas d'étoiles, rien
-// n'est enregistré. Les calculs sont dans js/toolsCore.js (pur, testé). Le hub (`screen-tools`) s'ouvre depuis une carte de l'écran des
-// catégories (js/app/path.js) ; certains outils sont aussi proposés dans la fiche d'un niveau du Monde 0 (`openToolEras`, `openToolRoman`),
-// et rendent alors la main au Chemin. Tout ce qui vient de la saisie passe par textContent, jamais par du HTML.
+// n'est enregistré. Les calculs sont dans js/toolsCore.js (pur, testé). Les outils d'histoire sont rangés en bas de l'onglet Histoire
+// (#history-tools, repliés par défaut) ; ceux de géographie (Atlas des pays, carte physique, atlas des écritures) dans l'onglet Géographie ;
+// les cartes historiques dans les deux. Certains outils sont aussi proposés dans la fiche d'un niveau du Monde 0 (`openToolEras`,
+// `openToolRoman`), et rendent alors la main au Chemin. Tout ce qui vient de la saisie passe par textContent, jamais par du HTML.
 
 const TOOL_SCREENS = {
     eras: 'screen-tool-eras', roman: 'screen-tool-roman', centuries: 'screen-tool-centuries',
@@ -14,18 +15,20 @@ const TOOL_SCREENS = {
 };
 const toolReturns = {};
 
+// Les outils d'histoire (l'ancien « Atelier ») : l'onglet Histoire, ses outils dépliés et amenés à l'écran.
 function openTools() {
-    showScreen('screen-tools', 'forward');
+    if (typeof openHomeTab === 'function') openHomeTab('explore');
+    else showScreen('screen-categories', 'forward');
+    const fold = document.getElementById('history-tools');
+    if (!fold) return;
+    fold.open = true;
+    requestAnimationFrame(() => fold.scrollIntoView({ block: 'start', behavior: motionReduced() ? 'auto' : 'smooth' }));
 }
 
-// L'Atlas proposé dans l'Atelier : « Retour » ramène à l'Atelier (voir backFromAtlas, js/atlas.js).
+// L'Atlas proposé dans l'onglet Histoire : « Retour » y ramène (voir backFromAtlas, js/atlas.js).
 function openAtlasFrom(from) {
     atlasReturnScreen = from;
     showScreen('screen-atlas', 'forward');
-}
-
-function toolsHubBack() {
-    showScreen('screen-categories', 'back');
 }
 
 function toolEl(id) { return document.getElementById(id); }
@@ -34,7 +37,7 @@ function toolEl(id) { return document.getElementById(id); }
 function openTool(id, from) {
     // Un outil inconnu (lien ou notification d'une ancienne version) : on ne quitte pas l'écran en cours.
     if (!TOOL_SCREENS[id] || !document.getElementById(TOOL_SCREENS[id])) return;
-    toolReturns[id] = from || 'screen-tools';
+    toolReturns[id] = from || 'screen-categories';
     showScreen(TOOL_SCREENS[id], 'forward');
     const init = {
         eras: toolErasInit, roman: toolRomanInit, centuries: toolCenturiesInit,
@@ -46,7 +49,7 @@ function openTool(id, from) {
 }
 
 function toolBack(id) {
-    const to = toolReturns[id] || 'screen-tools';
+    const to = toolReturns[id] || 'screen-categories';
     showScreen(to, 'back');
     if (to === 'screen-path' && typeof renderPath === 'function') renderPath();
 }

@@ -1,9 +1,9 @@
 // Le bouton « Jouer » des jeux d'arcade : `.btn:active` pose `transform: scale(.96) !important`, qui écrasait le translate de centrage et faisait sauter
 // le bouton sous le doigt (le clic n'avait alors pas lieu).
-const { test, expect } = require('./fixtures');
+const { test, expect, openSalleDeJeux } = require('./fixtures');
 test('le bouton « Jouer » reste centré quand on l\'appuie (pas de saut vers le bas-droite) et lance la partie au premier clic', async ({ page }) => {
     await page.evaluate(() => { markRecapShownThisWeek(); showScreen('screen-categories'); initCategories(); });
-    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
+    await openSalleDeJeux(page);
     await page.locator('.arcade-card', { hasText: 'Snake' }).click();
     const btn = page.locator('#snake-start'); await page.waitForTimeout(1000);
     const before = await btn.boundingBox();

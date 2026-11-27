@@ -22,10 +22,12 @@
     const PROFILES = ['culture', 'scolaire', 'concours'];
     const DEFAULT_PROFILE = 'culture';
 
-    // L'app se range en cinq lieux, les onglets de la barre de navigation (js/app/tabs.js). Le profil choisit le
-    // troisième : le Chemin du Temps, ou « Réviser » quand on prépare un concours.
-    const TABS = ['today', 'explore', 'path', 'atelier', 'me'];
-    const TABS_CONCOURS = ['today', 'explore', 'revision', 'atelier', 'me'];
+    // L'app se range en cinq lieux, les onglets de la barre de navigation (js/app/tabs.js) : Aujourd'hui, les deux
+    // disciplines à égalité — Histoire (clé « explore », l'ancien Explorer, avec la Salle de jeux et les outils d'histoire)
+    // et Géographie (l'écran des territoires, js/app/geo-hub.js) —, puis un onglet propre au profil (le Chemin du Temps, ou
+    // « Réviser » quand on prépare un concours), et Moi. L'ancien onglet « Atelier » est réparti entre Histoire et Géographie.
+    const TABS = ['today', 'explore', 'geo', 'path', 'me'];
+    const TABS_CONCOURS = ['today', 'explore', 'geo', 'revision', 'me'];
 
     // Ce que montre l'onglet « Aujourd'hui », de haut en bas (js/app/categories.js) : `resume` (le dernier thème
     // ouvert), `challenges` (les défis du jour, qui comptent dans les classements), `revision` (les événements dus),

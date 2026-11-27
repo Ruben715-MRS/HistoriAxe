@@ -13,7 +13,7 @@ test('un profil inconnu ou absent tombe sur « culture » : les joueurs existant
 
 test('« culture » : les cinq onglets, et rien de masqué', () => {
     const l = ViewProfile.layout('culture');
-    assert.deepEqual(l.tabs, ['today', 'explore', 'path', 'atelier', 'me']);
+    assert.deepEqual(l.tabs, ['today', 'explore', 'geo', 'path', 'me']);
     // « Aujourd'hui », de haut en bas : reprendre, les défis du jour, les révisions dues, le Chemin, le récit.
     assert.deepEqual(l.todayItems, ['resume', 'challenges', 'revision', 'path', 'recits']);
     assert.deepEqual(l.exploreItems, ['favoris', 'discover', 'atlas', 'frise', 'recits']);
@@ -23,7 +23,7 @@ test('« culture » : les cinq onglets, et rien de masqué', () => {
 
 test('« concours » : « Réviser » remplace le Chemin dans la barre, et aucun élément de jeu dans « Aujourd\'hui »', () => {
     const l = ViewProfile.layout('concours');
-    assert.deepEqual(l.tabs, ['today', 'explore', 'revision', 'atelier', 'me']);
+    assert.deepEqual(l.tabs, ['today', 'explore', 'geo', 'revision', 'me']);
     assert.deepEqual(l.todayItems, ['resume', 'revision', 'recits']);
     assert.deepEqual(l.exploreItems, ['favoris', 'recits']);
     assert.equal(l.league, false);
@@ -33,7 +33,7 @@ test('« concours » : « Réviser » remplace le Chemin dans la barre, et aucun
 test('« concours » : rien ne disparaît, chaque élément masqué a une porte d\'entrée (profil ou Atelier)', () => {
     const l = ViewProfile.layout('concours');
     const complet = ViewProfile.layout('culture');
-    // Défis et Hasard : retour au profil « culture » ; Salle de jeux, Atlas et Grande Frise : Atelier (voir index.html, #screen-tools).
+    // Défis et Hasard : retour au profil « culture » ; Salle de jeux, Atlas et Grande Frise : onglet Histoire (voir index.html, #history-more).
     assert.deepEqual(complet.todayItems.filter((k) => l.todayItems.indexOf(k) === -1), ['challenges', 'path']);
     assert.deepEqual(complet.exploreItems.filter((k) => l.exploreItems.indexOf(k) === -1), ['discover', 'atlas', 'frise']);
     for (const item of ['path', 'shop', 'album', 'friends', 'team', 'league']) {
@@ -48,7 +48,7 @@ test('chaque profil a cinq onglets, « Aujourd\'hui » en premier et « Moi » e
         assert.equal(new Set(tabs).size, 5, p);
         assert.equal(tabs[0], 'today', p);
         assert.equal(tabs[4], 'me', p);
-        assert.ok(tabs.indexOf('explore') !== -1 && tabs.indexOf('atelier') !== -1, p);
+        assert.ok(tabs.indexOf('explore') !== -1 && tabs.indexOf('geo') !== -1, p);   // Histoire et Géographie, à égalité, pour chaque profil
     }
 });
 

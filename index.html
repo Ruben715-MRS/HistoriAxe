@@ -115,6 +115,110 @@
             <div id="theme-search-results" class="search-results hidden"></div>
         </div>
         <div class="list-categories" id="categories-container"></div>
+        <!-- Vue « Histoire » seulement (js/app/categories.js) : après les catégories, la Salle de jeux, « Lire et explorer » et les outils
+             d'histoire, repliés par défaut (ils viennent de l'ancien onglet « Atelier » ; les cartes de géographie sont dans l'onglet Géographie). -->
+        <div class="history-more hidden" id="history-more">
+            <section class="tools-group" aria-labelledby="history-h-play">
+                <h3 class="modes-group-title modes-group-static" id="history-h-play" data-i18n="history.group_play">Jouer</h3>
+                <div class="arcade-menu">
+                    <button type="button" class="arcade-card" onclick="openArcade('screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">🕹️</span>
+                <span class="arcade-card-text"><strong data-i18n="arcade.title">Salle de jeux</strong><small data-i18n="viewprofile.arcade_desc">Tetris, Snake, Pac-Man et les autres jeux.</small></span>
+            </button>
+                </div>
+            </section>
+            <section class="tools-group" aria-labelledby="history-h-read">
+                <h3 class="modes-group-title modes-group-static" id="history-h-read" data-i18n="history.group_read">Lire et explorer</h3>
+                <div class="arcade-menu">
+                    <button type="button" class="arcade-card" onclick="openRecits('screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">📖</span>
+                <span class="arcade-card-text"><strong data-i18n="recits.title">Récits</strong><small data-i18n="recits.tools_desc">De longs récits d’histoire (25 à 35 minutes), avec cartes et fiches.</small></span>
+            </button>
+                    <button type="button" class="arcade-card" onclick="openAtlasFrom('screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">📍</span>
+                <span class="arcade-card-text"><strong data-i18n="viewprofile.atlas_title">Atlas des événements</strong><small data-i18n="viewprofile.atlas_desc">Les événements sur une carte du monde.</small></span>
+            </button>
+                </div>
+            </section>
+            <details class="history-tools" id="history-tools">
+                <summary class="history-tools-summary">
+                    <span class="history-tools-text">
+                        <strong data-i18n="history.tools_title">Outils d'histoire</strong>
+                        <small data-i18n="history.tools_desc">13 outils : convertir, calendriers, repères, cartes historiques…</small>
+                    </span>
+                    <span class="history-tools-toggle" aria-hidden="true">+</span>
+                </summary>
+                <div class="history-tools-body">
+                <section class="tools-group" aria-labelledby="history-h-convert">
+                    <h4 class="modes-group-title modes-group-static" id="history-h-convert" data-i18n="tools.group_convert">Convertir et calculer</h4>
+                    <div class="arcade-menu">
+                    <button type="button" class="arcade-card" onclick="openTool('eras', 'screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">🔁</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.eras_title">Convertisseur d'années</strong><small data-i18n="tools.eras_desc">Une année de notre calendrier en ère juive, Hégire, républicaine, bouddhique, japonaise…</small></span>
+            </button>
+                    <button type="button" class="arcade-card" onclick="openTool('roman', 'screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">🏛️</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.roman_title">Chiffres romains</strong><small data-i18n="tools.roman_desc">N'importe quel nombre de 1 à 3 999, dans les deux sens, avec une petite leçon.</small></span>
+            </button>
+                    <button type="button" class="arcade-card" onclick="openTool('centuries', 'screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">💯</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.centuries_title">Siècles et années</strong><small data-i18n="tools.centuries_desc">L'année 1700 est-elle du XVIIe ou du XVIIIe siècle ? L'outil répond, dans les deux sens.</small></span>
+            </button>
+                    <button type="button" class="arcade-card" onclick="openTool('duration', 'screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">⏳</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.duration_title">Calculateur de durées</strong><small data-i18n="tools.duration_desc">Combien d'années entre deux dates, sans se tromper autour de l'an 1.</small></span>
+            </button>
+                    </div>
+                </section>
+                <section class="tools-group" aria-labelledby="history-h-calendars">
+                    <h4 class="modes-group-title modes-group-static" id="history-h-calendars" data-i18n="tools.group_calendars">Calendriers</h4>
+                    <div class="arcade-menu">
+                    <button type="button" class="arcade-card" onclick="openTool('dates', 'screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">📅</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.dates_title">Une date dans les autres calendriers</strong><small data-i18n="tools.dates_desc">Un jour du calendrier grégorien en julien, juif, musulman, persan, républicain…</small></span>
+            </button>
+                    <button type="button" class="arcade-card" onclick="openTool('calendar', 'screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">📆</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.calendar_title">Calendrier annuel</strong><small data-i18n="tools.calendar_desc">Toute l'année : les fêtes nationales et les fêtes chrétiennes à date fixe.</small></span>
+            </button>
+                    <button type="button" class="arcade-card" onclick="openTool('onthisday', 'screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">🕰️</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.onthisday_title">Ce jour-là dans l'histoire</strong><small data-i18n="tools.onthisday_desc">Les grands faits de chaque date, de l'Antiquité à nos jours.</small></span>
+            </button>
+                    </div>
+                </section>
+                <section class="tools-group" aria-labelledby="history-h-landmarks">
+                    <h4 class="modes-group-title modes-group-static" id="history-h-landmarks" data-i18n="tools.group_landmarks">Repères</h4>
+                    <div class="arcade-menu">
+                    <button type="button" class="arcade-card" onclick="openTool('grandefrise', 'screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">🌐</span>
+                <span class="arcade-card-text"><strong data-i18n="grandefrise.title">La Grande Frise</strong><small data-i18n="grandefrise.card_desc">Le monde sur une frise : les aires, les empires et leurs périodes, avec les événements du jeu.</small></span>
+            </button>
+                    <button type="button" class="arcade-card" onclick="openTool('periods', 'screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">🗿</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.periods_title">Repères de périodes</strong><small data-i18n="tools.periods_desc">Les grandes périodes de l'histoire selon la France, le monde anglophone, l'Allemagne, la Chine, le Japon, l'Inde et le monde arabo-musulman.</small></span>
+            </button>
+                    <button type="button" class="arcade-card" onclick="openTool('leaders', 'screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">👑</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.leaders_title">Chronologie des chefs d’État</strong><small data-i18n="tools.leaders_desc">De Clovis à aujourd’hui : rois, empereurs et présidents, par dynastie et par régime.</small></span>
+            </button>
+                    <button type="button" class="arcade-card" onclick="openTool('dictionary', 'screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">🗂️</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.dictionary_title">Dictionnaire</strong><small data-i18n="tools.dictionary_desc">Les termes qu'on confond, définis avec précision. Mode concours.</small></span>
+            </button>
+                    <button type="button" class="arcade-card" onclick="openTool('citations', 'screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">💬</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.citations_title">Citations</strong><small data-i18n="tools.citations_desc">Les phrases qui ont marqué l'histoire : contexte, source, et ce qui est vraiment attesté.</small></span>
+            </button>
+                    <button type="button" class="arcade-card" onclick="openTool('history', 'screen-categories')">
+                <span class="arcade-card-icon" aria-hidden="true">🏺</span>
+                <span class="arcade-card-text"><strong data-i18n="tools.history_title">Cartes historiques</strong><small data-i18n="tools.history_desc">Trente-six empires et civilisations, de la Mésopotamie à l'Empire britannique : par empire, ou à une date au curseur.</small></span>
+            </button>
+                    </div>
+                </section>
+                </div>
+            </details>
+        </div>
     </div>
 
     <!-- ÉCRAN : MOI (onglet) — compte, grade, trophées, ligue, progression, amis, équipe, réglages. Voir js/app/tabs.js. -->
@@ -821,9 +925,8 @@
 
     <!-- ÉCRAN : GÉOGRAPHIE (js/app/geo-hub.js) — les territoires, puis leurs sujets et leurs façons de jouer -->
     <div id="screen-geo" class="list-screen hidden">
-        <button class="back-btn" onclick="geoHubBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="geohub.title">Géographie</h2>
-        <p class="modes-header-subtitle" data-i18n="geohub.subtitle">Choisissez un territoire, puis ce que vous voulez apprendre.</p>
+        <h2 class="header-title tab-root-title" data-i18n="geohub.title">Géographie</h2>
+        <p class="modes-header-subtitle tab-root-subtitle" data-i18n="geohub.subtitle">Choisissez un territoire, puis ce que vous voulez apprendre.</p>
         <div class="geohub">
             <button type="button" class="geohub-daily" id="geohub-daily" onclick="geoHubDaily()">
                 <span class="geohub-daily-text">
@@ -892,7 +995,7 @@
     <div id="screen-arcade" class="list-screen hidden">
         <button class="back-btn" onclick="arcadeBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="arcade.title">Salle de jeux</h2>
-        <p class="modes-header-subtitle" data-i18n="arcade.subtitle">Jeux géographiques, mini-jeux, jeux d'arcade et jeux de réflexion pour réviser les dates et les pays.</p>
+        <p class="modes-header-subtitle" data-i18n="arcade.subtitle">Mini-jeux, jeux d'arcade et jeux de réflexion pour réviser les dates. Les jeux de géographie ont leur onglet.</p>
         <p class="modes-header-subtitle hidden" id="arcade-scope" role="status"></p>
         <!-- Dépliant « Voir les autres jeux » : toujours transparent (aucun profil ne replie plus les sections), les sections gardent leur place. -->
         <div class="games-fold" id="games-fold">
@@ -902,20 +1005,6 @@
         </button>
         <div class="games-fold-body">
         <div class="games-fold-inner">
-        <section class="games-section" aria-labelledby="games-h-geo">
-            <h3 id="games-h-geo" data-i18n="games.geo_title">Jeux géographiques</h3>
-            <p class="games-section-desc" data-i18n="games.geo_desc">Les pays et les grandes villes du monde : capitales, drapeaux, cartes et chiffres.</p>
-            <div class="arcade-menu">
-                <button type="button" class="arcade-card" onclick="openGeoHub('screen-arcade')">
-                    <span class="arcade-card-icon" aria-hidden="true">🌍</span>
-                    <span class="arcade-card-text">
-                        <strong data-i18n="geohub.card_title">Géographie</strong>
-                        <small data-i18n="geohub.card_desc">Le monde, les continents, la France et cinq pays en détail : choisissez un territoire, puis ce que vous voulez apprendre.</small>
-                    </span>
-                </button>
-            </div>
-        </section>
-
         <section class="games-section" aria-labelledby="games-h-mini">
             <h3 id="games-h-mini" data-i18n="games.mini_title">Mini-jeux</h3>
             <p class="games-section-desc" data-i18n="games.mini_desc">Courts et liés au cours : calendriers, ères, périodes.</p>
@@ -1659,119 +1748,6 @@
     </div>
 
     <!-- ÉCRANS : LA BOÎTE À OUTILS (js/app/tools.js, js/toolsCore.js) — des utilitaires, pas des jeux -->
-    <div id="screen-tools" class="list-screen hidden">
-        <button class="back-btn" onclick="toolsHubBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title tab-root-title" data-i18n="tools.title">Atelier</h2>
-        <p class="modes-header-subtitle tab-root-subtitle" data-i18n="tools.subtitle">La Salle de jeux, et les outils du cours d'histoire : convertisseurs, calendriers, repères et cartes.</p>
-        <section class="tools-group" data-tools-group="play" aria-labelledby="tools-group-play">
-            <h3 class="modes-group-title modes-group-static" id="tools-group-play" data-i18n="viewprofile.group_play">Jeux et exploration</h3>
-            <div class="arcade-menu">
-            <button type="button" class="arcade-card" onclick="openArcade('screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">🕹️</span>
-                <span class="arcade-card-text"><strong data-i18n="arcade.title">Salle de jeux</strong><small data-i18n="viewprofile.arcade_desc">Tetris, Snake, Pac-Man et les autres jeux.</small></span>
-            </button>
-            <button type="button" class="arcade-card" onclick="openAtlasFrom('screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">📍</span>
-                <span class="arcade-card-text"><strong data-i18n="viewprofile.atlas_title">Atlas des événements</strong><small data-i18n="viewprofile.atlas_desc">Les événements sur une carte du monde.</small></span>
-            </button>
-            </div>
-        </section>
-        <section class="tools-group" aria-labelledby="tools-group-read">
-            <h3 class="modes-group-title modes-group-static" id="tools-group-read" data-i18n="recits.group_read">Lire</h3>
-            <div class="arcade-menu">
-            <button type="button" class="arcade-card" onclick="openRecits('screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">📖</span>
-                <span class="arcade-card-text"><strong data-i18n="recits.title">Récits</strong><small data-i18n="recits.tools_desc">De longs récits d’histoire (25 à 35 minutes), avec cartes et fiches.</small></span>
-            </button>
-            </div>
-        </section>
-        <section class="tools-group" aria-labelledby="tools-group-convert">
-            <h3 class="modes-group-title modes-group-static" id="tools-group-convert" data-i18n="tools.group_convert">Convertir et calculer</h3>
-            <div class="arcade-menu">
-            <button type="button" class="arcade-card" onclick="openTool('eras', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">🔁</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.eras_title">Convertisseur d'années</strong><small data-i18n="tools.eras_desc">Une année de notre calendrier en ère juive, Hégire, républicaine, bouddhique, japonaise…</small></span>
-            </button>
-            <button type="button" class="arcade-card" onclick="openTool('roman', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">🏛️</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.roman_title">Chiffres romains</strong><small data-i18n="tools.roman_desc">N'importe quel nombre de 1 à 3 999, dans les deux sens, avec une petite leçon.</small></span>
-            </button>
-            <button type="button" class="arcade-card" onclick="openTool('centuries', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">💯</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.centuries_title">Siècles et années</strong><small data-i18n="tools.centuries_desc">L'année 1700 est-elle du XVIIe ou du XVIIIe siècle ? L'outil répond, dans les deux sens.</small></span>
-            </button>
-            <button type="button" class="arcade-card" onclick="openTool('duration', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">⏳</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.duration_title">Calculateur de durées</strong><small data-i18n="tools.duration_desc">Combien d'années entre deux dates, sans se tromper autour de l'an 1.</small></span>
-            </button>
-            </div>
-        </section>
-        <section class="tools-group" aria-labelledby="tools-group-calendars">
-            <h3 class="modes-group-title modes-group-static" id="tools-group-calendars" data-i18n="tools.group_calendars">Calendriers</h3>
-            <div class="arcade-menu">
-            <button type="button" class="arcade-card" onclick="openTool('dates', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">📅</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.dates_title">Une date dans les autres calendriers</strong><small data-i18n="tools.dates_desc">Un jour du calendrier grégorien en julien, juif, musulman, persan, républicain…</small></span>
-            </button>
-            <button type="button" class="arcade-card" onclick="openTool('calendar', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">📆</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.calendar_title">Calendrier annuel</strong><small data-i18n="tools.calendar_desc">Toute l'année : les fêtes nationales et les fêtes chrétiennes à date fixe.</small></span>
-            </button>
-            <button type="button" class="arcade-card" onclick="openTool('onthisday', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">🕰️</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.onthisday_title">Ce jour-là dans l'histoire</strong><small data-i18n="tools.onthisday_desc">Les grands faits de chaque date, de l'Antiquité à nos jours.</small></span>
-            </button>
-            </div>
-        </section>
-        <section class="tools-group" aria-labelledby="tools-group-landmarks">
-            <h3 class="modes-group-title modes-group-static" id="tools-group-landmarks" data-i18n="tools.group_landmarks">Repères</h3>
-            <div class="arcade-menu">
-            <button type="button" class="arcade-card" onclick="openTool('grandefrise', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">🌐</span>
-                <span class="arcade-card-text"><strong data-i18n="grandefrise.title">La Grande Frise</strong><small data-i18n="grandefrise.card_desc">Le monde sur une frise : les aires, les empires et leurs périodes, avec les événements du jeu.</small></span>
-            </button>
-            <button type="button" class="arcade-card" onclick="openTool('periods', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">🗿</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.periods_title">Repères de périodes</strong><small data-i18n="tools.periods_desc">Les grandes périodes de l'histoire selon la France, le monde anglophone, l'Allemagne, la Chine, le Japon, l'Inde et le monde arabo-musulman.</small></span>
-            </button>
-            <button type="button" class="arcade-card" onclick="openTool('leaders', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">👑</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.leaders_title">Chronologie des chefs d’État</strong><small data-i18n="tools.leaders_desc">De Clovis à aujourd’hui : rois, empereurs et présidents, par dynastie et par régime.</small></span>
-            </button>
-            <button type="button" class="arcade-card" onclick="openTool('dictionary', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">🗂️</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.dictionary_title">Dictionnaire</strong><small data-i18n="tools.dictionary_desc">Les termes qu'on confond, définis avec précision. Mode concours.</small></span>
-            </button>
-            <button type="button" class="arcade-card" onclick="openTool('citations', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">💬</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.citations_title">Citations</strong><small data-i18n="tools.citations_desc">Les phrases qui ont marqué l'histoire : contexte, source, et ce qui est vraiment attesté.</small></span>
-            </button>
-            </div>
-        </section>
-        <section class="tools-group" aria-labelledby="tools-group-maps">
-            <h3 class="modes-group-title modes-group-static" id="tools-group-maps" data-i18n="tools.group_maps">Cartes</h3>
-            <div class="arcade-menu">
-            <button type="button" class="arcade-card" onclick="openTool('countries', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">🌍</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.countries_title">Atlas des pays</strong><small data-i18n="tools.countries_desc">Touchez un pays : capitale, langues, monnaie, population, et les événements de l'app qui s'y sont passés.</small></span>
-            </button>
-            <button type="button" class="arcade-card" onclick="openTool('physical', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">⛰️</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.physical_title">Carte physique du monde</strong><small data-i18n="tools.physical_desc">Relief, fleuves, mers, détroits, canaux, lacs, déserts et montagnes, et un jeu « Où est… ? ».</small></span>
-            </button>
-            <button type="button" class="arcade-card" onclick="openTool('history', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">🏺</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.history_title">Cartes historiques</strong><small data-i18n="tools.history_desc">Trente-six empires et civilisations, de la Mésopotamie à l'Empire britannique : par empire, ou à une date au curseur.</small></span>
-            </button>
-            <button type="button" class="arcade-card" onclick="openTool('writing', 'screen-tools')">
-                <span class="arcade-card-icon" aria-hidden="true">✍️</span>
-                <span class="arcade-card-text"><strong data-i18n="tools.writing_title">Atlas des écritures</strong><small data-i18n="tools.writing_desc">Alphabets et systèmes d'écriture du monde : où on les écrit, depuis quand, avec un texte dans chaque graphie.</small></span>
-            </button>
-            </div>
-        </section>
-        
-    </div>
-
     <div id="screen-tool-eras" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('eras')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" data-i18n="tools.eras_title">Convertisseur d'années</h2>
@@ -3946,7 +3922,7 @@
                     <button type="button" class="btn btn-secondary" data-shortcut="friends" onclick="profileShortcut('friends')" data-i18n="viewprofile.sc_friends">Amis</button>
                     <button type="button" class="btn btn-secondary" data-shortcut="team" onclick="profileShortcut('team')" data-i18n="viewprofile.sc_team">Équipe</button>
                     <button type="button" class="btn btn-secondary" data-shortcut="league" onclick="profileShortcut('league')" data-i18n="viewprofile.sc_league">Ligue</button>
-                    <button type="button" class="btn btn-secondary" data-shortcut="tools" onclick="profileShortcut('tools')" data-i18n="viewprofile.sc_tools">Atelier</button>
+                    <button type="button" class="btn btn-secondary" data-shortcut="tools" onclick="profileShortcut('tools')" data-i18n="viewprofile.sc_tools">Outils d'histoire</button>
                 </div>
             </div>
 

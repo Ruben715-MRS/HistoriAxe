@@ -1,12 +1,14 @@
 // La barre d'onglets : les cinq lieux de l'app.
 //
 //   Aujourd'hui  — ce qu'on fait maintenant : reprendre, défis du jour, révisions dues, Chemin, récit ;
-//   Explorer     — choisir quoi apprendre : recherche, catégories, Atlas, favoris, récits, hasard ;
+//   Histoire     — choisir quoi apprendre : recherche, catégories, Atlas, favoris, récits, hasard ; puis la Salle de jeux,
+//                  « Lire et explorer » et les outils d'histoire (clé « explore » : c'était l'onglet Explorer) ;
+//   Géographie   — l'écran des territoires (js/app/geo-hub.js) : jeux, maîtrise et atlas de géographie ;
 //   Chemin       — le Chemin du Temps, avec la Boutique et l'Album (profil « Concours » : Réviser à la place) ;
-//   Atelier      — la Salle de jeux et les outils ;
 //   Moi          — compte, grade, trophées, ligue, progression, amis, équipe, réglages.
+// L'ancien onglet « Atelier » est réparti entre Histoire et Géographie ; un lien qui l'ouvre encore mène aux outils d'histoire.
 //
-// « Aujourd'hui » et « Explorer » sont deux vues du même écran (#screen-categories, voir initCategories) : tout
+// « Aujourd'hui » et « Histoire » sont deux vues du même écran (#screen-categories, voir initCategories) : tout
 // le code qui « revient à l'accueil » par showScreen('screen-categories') retrouve ainsi la vue d'où l'on venait.
 //
 // La barre n'apparaît que sur les écrans où l'on navigue (TAB_SCREENS) ; en partie, dans une leçon ou un outil,
@@ -21,7 +23,8 @@ let activeTab = 'today';
 // Icônes au trait, d'une seule couleur (currentColor) : une même famille pour toute la barre.
 const TAB_ICONS = {
     today: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
-    explore: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+    explore: '<path d="M6.5 3h11M6.5 21h11M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>',
+    geo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
     path: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
     revision: '<path d="M19 12a7 7 0 0 1-12.3 4.6M5 12a7 7 0 0 1 12.3-4.6"/><path d="M17.5 3.5v4h-4M6.5 20.5v-4h4"/>',
     atelier: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><circle cx="16.75" cy="16.75" r="3.25"/>',
@@ -39,10 +42,9 @@ const TAB_SCREENS = {
     'screen-shop': '',
     'screen-album': '',
     'screen-revision-hub': 'revision',
-    'screen-tools': 'atelier',
-    'screen-arcade': 'atelier',
-    'screen-geo': 'atelier',
-    'screen-geo-area': 'atelier',
+    'screen-arcade': 'explore',
+    'screen-geo': 'geo',
+    'screen-geo-area': 'geo',
     'screen-me': 'me',
     'screen-ranks': 'me',
     'screen-friends': '',
@@ -73,7 +75,8 @@ function openTab(key) {
     if (key === 'today' || key === 'explore') openHomeTab(key);
     else if (key === 'path') openPath();
     else if (key === 'revision') showScreen('screen-revision-hub');
-    else if (key === 'atelier') openTools();
+    else if (key === 'geo') openGeoHub();
+    else if (key === 'atelier') openTools();   // un ancien lien : les outils d'histoire, dans l'onglet Histoire
     else if (key === 'me') openMe();
 }
 
@@ -93,6 +96,42 @@ function renderTabBar() {
     if (typeof suggestionsNewsCheck === 'function') suggestionsNewsCheck();
     syncTabBar();
     refreshTabBadges();
+    tabsNoticeMaybe();
+}
+
+// --- La bulle « la géographie a son onglet » ------------------------------------------------------------
+// Une fois, pour qui avait déjà l'app avant la nouvelle barre (le tutoriel était fini AVANT ce lancement) : l'Atelier a disparu,
+// on dit où sont passées ses entrées. Un nouveau joueur ne l'a jamais connu : la bulle est marquée vue sans s'afficher.
+const TABS_NOTICE_KEY = 'historiaxe_tabs_geo_notice_v1';
+const TABS_NOTICE_EXISTING = (() => {
+    try { const o = JSON.parse(localStorage.getItem('historiaxe_onboarding_v1')); return !!(o && o.completed); } catch (e) { return false; }
+})();
+
+function tabsNoticeMaybe() {
+    let seen = true;
+    try { seen = !!localStorage.getItem(TABS_NOTICE_KEY); } catch (e) { /* stockage indisponible : pas de bulle */ }
+    if (seen || document.getElementById('tabs-notice')) return;
+    if (!TABS_NOTICE_EXISTING) { tabsNoticeDismiss(); return; }
+    // Un <aside>, pas un <div> : showScreen masque les <div> placés directement sous <body>.
+    const box = document.createElement('aside');
+    box.id = 'tabs-notice';
+    box.className = 'tabs-notice';
+    box.setAttribute('role', 'status');
+    const text = document.createElement('p');
+    text.textContent = t('tabs.notice_geo');
+    const ok = document.createElement('button');
+    ok.type = 'button';
+    ok.className = 'tabs-notice-ok';
+    ok.textContent = t('tabs.notice_ok');
+    ok.onclick = tabsNoticeDismiss;
+    box.append(text, ok);
+    document.body.appendChild(box);
+}
+
+function tabsNoticeDismiss() {
+    try { localStorage.setItem(TABS_NOTICE_KEY, '1'); } catch (e) { /* sans importance */ }
+    const box = document.getElementById('tabs-notice');
+    if (box) box.remove();
 }
 
 function visibleScreenId() {

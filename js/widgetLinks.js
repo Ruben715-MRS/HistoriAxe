@@ -40,13 +40,13 @@
 
     function go(route) {
         var parts = route.split('/');
-        if (parts[0] === 'onthisday' && typeof openTool === 'function') openTool('onthisday', 'screen-tools');
+        if (parts[0] === 'onthisday' && typeof openTool === 'function') openTool('onthisday', 'screen-categories');
         else if (parts[0] === 'daily' && typeof startDailyChallenge === 'function') startDailyChallenge();
         else if (parts[0] === 'today' && typeof openHomeTab === 'function') openHomeTab('today', 'back');
         else if (parts[0] === 'portrait' && typeof startPortraitOfTheDay === 'function') startPortraitOfTheDay();
         else if (parts[0] === 'revision') showScreen('screen-revision-hub', 'forward');
         else if (parts[0] === 'citation' && typeof openTool === 'function') {
-            openTool('citations', 'screen-tools');
+            openTool('citations', 'screen-categories');
             if (parts[1] && typeof citationsLoad === 'function') {
                 citationsLoad().then(function (ok) { if (ok && typeof citationOpen === 'function') citationOpen(parts[1]); });
             }

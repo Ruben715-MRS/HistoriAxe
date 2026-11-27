@@ -1,5 +1,5 @@
 // Récits (js/app/recits.js) : la carte de l'accueil, le lecteur, les fiches, le quiz de fin et le retour au récit.
-const { test, expect } = require('./fixtures');
+const { test, expect, visibleScreen, openHistoryCard } = require('./fixtures');
 
 test('accueil : la carte « Récits » propose le dernier récit paru et l’ouvre', async ({ page }) => {
     await page.evaluate(() => openHomeTab('today'));
@@ -17,8 +17,7 @@ test('accueil : la carte « Récits » propose le dernier récit paru et l’ouv
 });
 
 test('lecteur : chapitres, fiches et cartes (La chute de Constantinople, depuis la liste)', async ({ page }) => {
-    await page.locator('#tab-atelier').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Récits' }).click();
+    await openHistoryCard(page, 'Récits');
     await page.locator('#recits-list .recit-card', { hasText: 'Constantinople' }).click();
     await expect(page.locator('#recit-article .recit-title')).toHaveText('La chute de Constantinople');
     await expect(page.locator('#recit-dots .recit-dot')).toHaveCount(6);
@@ -57,13 +56,12 @@ test('fin du récit : le quiz porte sur les événements du récit et « Retour 
     await expect(page.locator('#screen-recit')).toBeVisible();
 });
 
-test('Atelier : le groupe « Lire » mène à la liste des récits', async ({ page }) => {
-    await page.locator('#tab-atelier').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Récits' }).click();
+test('onglet Histoire : « Lire et explorer » mène à la liste des récits', async ({ page }) => {
+    await openHistoryCard(page, 'Récits');
     await expect(page.locator('#screen-recits')).toBeVisible();
     await expect(page.locator('#recits-list .recit-card')).toHaveCount(10);
     // Le plus récent en premier.
     await expect(page.locator('#recits-list .recit-card').first()).toContainText('affaire Dreyfus');
     await page.locator('#screen-recits .back-btn').click();
-    await expect(page.locator('#screen-tools')).toBeVisible();
+    expect(await visibleScreen(page)).toBe('screen-categories');
 });

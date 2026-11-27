@@ -716,7 +716,7 @@
     "more_title": "🧭 Explore",
     "more_text": "Everything the game contains is here: search for a theme or open a category. You will also find the Atlas, which places events on a map, your Favorites, the Stories, and Discover, which picks a random event, figure or country.",
     "profile_title": "🏆 Your profile",
-    "profile_text": "The Me tab gathers your rank and trophies 🏆, this week's league 🥇, your friends, your team and the settings ⚙︎ (where you can replay this tutorial). Right next to it, the Workshop holds the Game Room and the tools: converters, calendars, maps.",
+    "profile_text": "The Me tab gathers your rank and trophies 🏆, this week's league 🥇, your friends, your team and the settings ⚙︎ (where you can replay this tutorial). The History tab also holds the Game Room and the tools (converters, calendars, landmarks); the Geography tab, all geography games and maps.",
     "path_screen_title": "🗺️ The world map",
     "path_screen_text": "Tap a world to open its levels. A level chains several challenges; pass it to unlock the next one. World 0 explains how historians divide time: you can skip it if you already know.",
     "modes_play_title": "▶︎ Play",
@@ -1732,7 +1732,7 @@
   },
   "arcade": {
     "title": "Game room",
-    "subtitle": "Geography games, mini-games, arcade games and thinking games to practise dates and countries.",
+    "subtitle": "Mini-games, arcade games and puzzle games to review dates. Geography games have their own tab.",
     "card_kicker": "Mini-games · Arcade · Brain games",
     "best": "Best score: {score}",
     "no_best": "Not played yet",
@@ -3464,7 +3464,7 @@
     "sc_friends": "Friends",
     "sc_team": "Team",
     "sc_league": "League",
-    "sc_tools": "Workshop"
+    "sc_tools": "History tools"
   },
   "halloween": {
     "title": "Halloween quiz",
@@ -3559,12 +3559,15 @@
   },
   "tabs": {
     "today": "Today",
-    "explore": "Explore",
+    "explore": "History",
     "path": "Path",
     "revision": "Review",
     "atelier": "Workshop",
     "me": "Me",
-    "nav_aria": "Main navigation"
+    "nav_aria": "Main navigation",
+    "geo": "Geography",
+    "notice_geo": "New: geography has its own tab. The Game room and the history tools are in the History tab.",
+    "notice_ok": "Got it"
   },
   "me": {
     "profile_title": "Profile and trophies",
@@ -3906,5 +3909,11 @@
     "pill_states_past": "Vanished countries",
     "pill_mix": "Every form in a row",
     "pill_neighbors": "Neighbours"
+  },
+  "history": {
+    "group_play": "Play",
+    "group_read": "Read and explore",
+    "tools_title": "History tools",
+    "tools_desc": "13 tools: convert, calendars, landmarks, historical maps…"
   }
 }

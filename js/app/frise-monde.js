@@ -144,12 +144,12 @@ function toolGrandeFriseInit() {
 // L'écran visible (hors fenêtres) : c'est là qu'on revient quand on a ouvert la frise depuis une fiche.
 function gfCurrentScreenId() {
     const open = Array.from(document.querySelectorAll('body > div')).find(d => d.id && d.id.startsWith('screen-') && !d.classList.contains('hidden'));
-    return open ? open.id : 'screen-tools';
+    return open ? open.id : 'screen-categories';
 }
 
 // Ouvre la frise depuis une autre fiche. `target` : { year, event } (l'événement de la fiche) ou { periodId }.
 function openGrandeFrise(from, target) {
-    openTool('grandefrise', from || 'screen-tools');
+    openTool('grandefrise', from || 'screen-categories');
     if (!target) return;
     gfEnsureData();
     if (target.periodId && gfModel.byId[target.periodId]) {

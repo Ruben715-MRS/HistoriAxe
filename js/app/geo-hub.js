@@ -9,7 +9,6 @@
 // Toucher une façon de jouer ouvre le panneau de lancement (js/app/geo-launch.js) avec le territoire déjà réglé ; la partie finie,
 // « Retour » ramène au territoire. Le catalogue est dans js/geoHubCore.js ; les silhouettes des tuiles dans js/geoHubShapes.js.
 
-let geoHubReturn = 'screen-arcade';
 let geoAreaId = 'world';
 
 // Le cadre (x = longitude, y = −latitude) de chaque tuile du monde et des pays détaillés.
@@ -93,14 +92,12 @@ function geoHubBar(p) {
 
 // --- L'écran Géographie ------------------------------------------------------------------------------
 
-function openGeoHub(from) {
-    if (from) geoHubReturn = from;
+// L'onglet Géographie (js/app/tabs.js).
+function openGeoHub() {
     showScreen('screen-geo', 'forward');
     geoHubRender();
     if (!countriesData && typeof countriesLoad === 'function') countriesLoad().then(ok => { if (ok) geoHubRender(); });
 }
-
-function geoHubBack() { showScreen(geoHubReturn, 'back'); }
 
 function geoHubRender() {
     geoHubEnsureDefs();

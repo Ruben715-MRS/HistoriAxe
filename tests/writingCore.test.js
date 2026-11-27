@@ -241,7 +241,7 @@ test('l\'écran et le service worker : fichiers présents, chargés dans l\'ordr
     assert.ok(html.indexOf('js/app/history-maps.js') < html.indexOf('js/app/writing-atlas.js'), 'writing-atlas.js utilise historyLoadLand');
     assert.match(sw, /\.\/js\/writingCore\.js/);
     assert.match(html, /id="screen-tool-writing"/);
-    assert.match(html, /openTool\('writing', 'screen-tools'\)/);
+    assert.match(html, /openTool\('writing', 'screen-geo'\)/);   // l'atlas de l'onglet Géographie
     assert.match(tools, /writing: 'screen-tool-writing'/);
     assert.match(tools, /writing: toolWritingInit/);
     // Toute clé tools.writing_* utilisée dans le HTML ou dans le JS existe dans ui/fr.json.

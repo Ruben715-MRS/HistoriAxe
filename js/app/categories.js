@@ -121,6 +121,9 @@ function initCategories() {
     const streakBadge = document.getElementById('header-streak-badge');
     if (streakBadge) streakBadge.classList.toggle('home-head-off', view !== 'today');
     document.getElementById('home-search').classList.toggle('hidden', view !== 'explore');
+    // Sous les catégories de l'onglet Histoire : la Salle de jeux, « Lire et explorer » et les outils d'histoire (index.html, #history-more).
+    const historyMore = document.getElementById('history-more');
+    if (historyMore) historyMore.classList.toggle('hidden', view !== 'explore');
 
     const currentBdd = window.bdd || bdd || [];
     const nonCustomCategories = currentBdd.filter(c => c && !c.isCustomCategory);

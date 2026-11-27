@@ -177,7 +177,7 @@ function arcadeBindSwipe(el, onDir) {
 // --- La salle de jeux : le menu ----------------------------------------------------------------------
 // L'écran garde son ancien identifiant (`screen-arcade`). Trois sections — mini-jeux, arcade, réflexion — et, sur
 // chaque carte, ce que le joueur y a fait : meilleur score, étoiles, calendriers terminés.
-// `from` : l'écran à retrouver au retour (l'accueil par défaut, l'Atelier depuis ses jeux).
+// `from` : l'écran à retrouver au retour (l'accueil, dont l'onglet Histoire où la Salle de jeux est rangée).
 let arcadeReturnScreen = 'screen-categories';
 
 function openArcade(from) {

@@ -260,7 +260,7 @@ test('toucher la notification ouvre « Ce jour-là » — au démarrage à froid
     tap({ notification: { extra: { route: 'onthisday' } } });
     assert.deepEqual(calls.opened, [], 'l\'accueil n\'est pas encore affiché : on attend');
     N.flushRoute();
-    assert.deepEqual(calls.opened, [['onthisday', 'screen-tools']]);
+    assert.deepEqual(calls.opened, [['onthisday', 'screen-categories']]);   // l'onglet Histoire, où sont les outils
     // App déjà ouverte : tap immédiat.
     tap({ notification: { extra: { route: 'onthisday' } } });
     assert.equal(calls.opened.length, 2);

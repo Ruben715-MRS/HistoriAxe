@@ -1,7 +1,7 @@
 // La boîte à outils (js/app/tools.js) : le parcours depuis l'écran des catégories et depuis le Chemin. Les calculs sont
 // testés dans tests/toolsCore.test.js.
 
-const { test, expect, visibleScreen, launchGeoGame } = require('./fixtures');
+const { test, expect, visibleScreen, launchGeoGame, openHistoryCard } = require('./fixtures');
 
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
@@ -12,30 +12,39 @@ test.beforeEach(async ({ page }) => {
     });
 });
 
+// Les outils d'histoire sont sous les catégories de l'onglet Histoire ; les atlas de géographie, dans l'onglet Géographie.
+const ATLAS_GEO = ['Atlas des pays', 'Carte physique du monde', 'Atlas des écritures'];
 async function ouvrir(page, texte) {
-    await page.locator('#tab-atelier').click();
-    expect(await visibleScreen(page)).toBe('screen-tools');
-    await page.locator('#screen-tools .arcade-card', { hasText: texte }).click();
+    if (!ATLAS_GEO.includes(texte)) { await openHistoryCard(page, texte); return; }
+    await page.locator('#tab-geo').click();
+    await page.locator('#screen-geo .geohub-links .geoquiz-chip', { hasText: texte }).click();
 }
 
-test('l\'Atelier s\'ouvre depuis la barre d\'onglets et range ses entrées en groupes, « Jeux et exploration » en tête', async ({ page }) => {
-    await page.locator('#tab-atelier').click();
-    expect(await visibleScreen(page)).toBe('screen-tools');
-    await expect(page.locator('#screen-tools .arcade-card:visible')).toHaveCount(18);
-    await expect(page.locator('#screen-tools .header-title')).toHaveText('Atelier');
-    await expect(page.locator('#screen-tools .tools-group:visible')).toHaveCount(6);
-    await expect(page.locator('#screen-tools .tools-group:visible .modes-group-title')).toHaveText(['Jeux et exploration', 'Lire', 'Convertir et calculer', 'Calendriers', 'Repères', 'Cartes']);
-    await expect(page.locator('#screen-tools .tools-group').nth(1).locator('.arcade-card')).toHaveCount(1);
-    await expect(page.locator('#screen-tools .tools-group').nth(2).locator('.arcade-card')).toHaveCount(4);
-    await expect(page.locator('#screen-tools .tools-group').nth(5).locator('.arcade-card strong')).toHaveText(['Atlas des pays', 'Carte physique du monde', 'Cartes historiques', 'Atlas des écritures']);
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
+test('l\'onglet Histoire range sous ses catégories la Salle de jeux, « Lire et explorer » et treize outils d\'histoire repliés', async ({ page }) => {
+    await page.locator('#tab-explore').click();
+    expect(await visibleScreen(page)).toBe('screen-categories');
+    await expect(page.locator('#history-more > .tools-group .modes-group-title')).toHaveText(['Jouer', 'Lire et explorer']);
+    await expect(page.locator('#history-more > .tools-group .arcade-card strong')).toHaveText(['Salle de jeux', 'Récits', 'Atlas des événements']);
+    // Les outils sont repliés : une ligne, qui se déplie.
+    await expect(page.locator('#history-tools')).not.toHaveAttribute('open', '');
+    await expect(page.locator('#history-tools .arcade-card').first()).toBeHidden();
+    await page.locator('#history-tools summary').click();
+    await expect(page.locator('#history-tools .modes-group-title')).toHaveText(['Convertir et calculer', 'Calendriers', 'Repères']);
+    await expect(page.locator('#history-tools .arcade-card')).toHaveCount(13);
+    // Les cartes historiques restent ici ; l'atlas des pays, la carte physique et l'atlas des écritures sont dans l'onglet Géographie.
+    await expect(page.locator('#history-tools .arcade-card', { hasText: 'Cartes historiques' })).toBeVisible();
+    await expect(page.locator('#history-tools .arcade-card', { hasText: 'Atlas des pays' })).toHaveCount(0);
+    await page.locator('#history-tools .arcade-card', { hasText: 'Chiffres romains' }).click();
     expect(await visibleScreen(page)).toBe('screen-tool-roman');
     await page.locator('#screen-tool-roman .back-btn').click();
-    expect(await visibleScreen(page)).toBe('screen-tools');
-    // L'Atelier est la racine d'un onglet : on en sort par la barre, pas par une flèche de retour.
-    await expect(page.locator('#screen-tools > .back-btn')).toBeHidden();
-    await page.locator('#tab-today').click();
     expect(await visibleScreen(page)).toBe('screen-categories');
+    await expect(page.locator('#tab-explore')).toHaveAttribute('aria-current', 'page');
+    // Un ancien lien vers l'Atelier (notification, raccourci) ouvre les outils d'histoire, dépliés.
+    await page.evaluate(() => { document.getElementById('history-tools').open = false; openTab('today'); openTab('atelier'); });
+    await expect(page.locator('#tab-explore')).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('#history-tools')).toHaveAttribute('open', '');
+    await page.locator('#tab-geo').click();
+    await expect(page.locator('#screen-geo .geohub-links .geoquiz-chip', { hasText: 'Atlas des pays' })).toBeVisible();
 });
 
 test('chiffres romains : dans les deux sens, forme refusée, leçon', async ({ page }) => {
@@ -135,7 +144,7 @@ test('dates : le même jour dans les autres calendriers', async ({ page }) => {
 test('périodes : la période d\'une année, et les bornes discutées', async ({ page }) => {
     await ouvrir(page, 'Repères de périodes');
     // pas de mention « à relire » dans la boîte à outils
-    await expect(page.locator('#screen-tools')).not.toContainText('relire');
+    await expect(page.locator('#history-more')).not.toContainText('relire');
     await expect(page.locator('#tool-per-list .tool-row')).toHaveCount(6);
     await page.locator('#tool-per-year').fill('1000');
     await expect(page.locator('#tool-per-result')).toContainText('Moyen Âge');
@@ -178,7 +187,7 @@ test('périodes : onze découpages au choix, et la même année vue dans chacun'
     await expect(page.locator('#tool-per-result')).toContainText('Qin');
     // le choix est gardé quand on revient
     await page.locator('#screen-tool-periods .back-btn').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Repères de périodes' }).click();
+    await ouvrir(page, 'Repères de périodes');
     await expect(page.locator('#tool-per-system')).toHaveValue('chine');
 });
 
@@ -458,8 +467,7 @@ test('cartes historiques : le curseur montre tout ce qui existe à une date', as
 test('chronologie des chefs d’État : de Clovis à Macron, barres de dynastie, recherche par nom', async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
-    await page.locator('#tab-atelier').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Chronologie des chefs d’État' }).click();
+    await openHistoryCard(page, 'Chronologie des chefs d’État');
     expect(await visibleScreen(page)).toBe('screen-tool-leaders');
     const rows = page.locator('#leaders-list .leader-row');
     await expect(rows.first()).toContainText('Clovis Ier');
@@ -481,15 +489,14 @@ test('chronologie des chefs d’État : de Clovis à Macron, barres de dynastie,
     await expect(rows.last()).toContainText('Naruhito');
     await expect(page.locator('#leaders-country-note')).toContainText('ère Meiji');
     await page.locator('#screen-tool-leaders .back-btn').click();
-    expect(await visibleScreen(page)).toBe('screen-tools');
+    expect(await visibleScreen(page)).toBe('screen-categories');
     expect(errors).toEqual([]);
 });
 
 test('chronologie : un régime parlementaire propose les chefs du gouvernement, les chefs d’État restent par défaut', async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
-    await page.locator('#tab-atelier').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Chronologie des chefs d’État' }).click();
+    await openHistoryCard(page, 'Chronologie des chefs d’État');
     const rows = page.locator('#leaders-list .leader-row');
     await expect(page.locator('#leaders-mode-vice')).toBeHidden();
     await page.locator('#leaders-country').selectOption('royaume_uni');
@@ -522,8 +529,7 @@ test('chronologie : un régime parlementaire propose les chefs du gouvernement, 
 test('chronologie : les États-Unis proposent les vice-présidents, en couleur selon le parti', async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
-    await page.locator('#tab-atelier').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Chronologie des chefs d’État' }).click();
+    await openHistoryCard(page, 'Chronologie des chefs d’État');
     const rows = page.locator('#leaders-list .leader-row');
     await page.locator('#leaders-country').selectOption('etats_unis');
     await expect(page.locator('#leaders-mode-vice')).toBeVisible();
@@ -546,8 +552,7 @@ test('chronologie : les États-Unis proposent les vice-présidents, en couleur s
 test('chronologie : la Chine propose les secrétaires généraux du Parti', async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
-    await page.locator('#tab-atelier').click();
-    await page.locator('#screen-tools .arcade-card', { hasText: 'Chronologie des chefs d’État' }).click();
+    await openHistoryCard(page, 'Chronologie des chefs d’État');
     const rows = page.locator('#leaders-list .leader-row');
     await page.locator('#leaders-country').selectOption('chine');
     await expect(page.locator('#leaders-mode-parti')).toBeVisible();
@@ -600,7 +605,7 @@ test('citations : recherche, filtre de fiabilité, tranches, fiche, lien vers la
     await page.locator('#screen-tool-citation .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-tool-citations');
     await page.locator('#screen-tool-citations .back-btn').click();
-    expect(await visibleScreen(page)).toBe('screen-tools');
+    expect(await visibleScreen(page)).toBe('screen-categories');
 });
 
 test('citations : une phrase apocryphe le dit sur sa fiche, sans lien quand l\'auteur n\'a pas de carte', async ({ page }) => {
@@ -625,7 +630,7 @@ test('« Ce jour-là dans l\'histoire » : dans le groupe Calendriers, un jour s
     await page.selectOption('#otd-day', '29');
     await expect(page.locator('#otd-list .onthisday-julian')).toHaveCount(1);
     await page.locator('#screen-tool-onthisday .back-btn').click();
-    expect(await visibleScreen(page)).toBe('screen-tools');
+    expect(await visibleScreen(page)).toBe('screen-categories');
 });
 
 test('atlas des écritures : la recherche par écriture, langue ou pays donne la fiche (texte dans sa graphie, sens d\'écriture, époque) et les événements de l\'app', async ({ page }) => {
@@ -696,7 +701,7 @@ test('atlas des écritures : la recherche par écriture, langue ou pays donne la
     await page.locator('#tool-writing-select').selectOption('lineaire_b');
     await expect(fiche.locator('.tool-countries-badge')).toContainText('Syllabaire · vers 1450 av. J.-C. – 1200 av. J.-C. · Historique');
     await page.locator('#screen-tool-writing .back-btn').click();
-    expect(await visibleScreen(page)).toBe('screen-tools');
+    expect(await visibleScreen(page)).toBe('screen-geo');
 });
 
 test('quiz des écritures : le bouton de la fiche ouvre le menu ; texte → nom, carte du berceau, classement par ancienneté ; retour à la fiche', async ({ page }) => {

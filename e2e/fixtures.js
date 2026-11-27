@@ -69,6 +69,9 @@ const test = base.test.extend({
             // parcours qui n'en parlent pas : elle est donc déjà vue. clio.spec.js la remet à zéro.
             try {
                 if (!localStorage.getItem('historiaxe_clio_v1')) localStorage.setItem('historiaxe_clio_v1', JSON.stringify({ introSeen: true }));
+                // La bulle « la géographie a son onglet » (pour qui avait l'app avant la nouvelle barre) couvrirait le bas de l'écran :
+                // déjà vue. lanceur-geo.spec.js la fait réapparaître pour la tester.
+                if (!sessionStorage.getItem('historiaxe_bulle_onglets')) localStorage.setItem('historiaxe_tabs_geo_notice_v1', '1');
             } catch (e) { /* stockage indisponible : la présentation s'affichera, tant pis */ }
             // La question « collectionner les portraits ? » est posée à la première ouverture de
             // « Personnages illustres » ; sa fenêtre intercepterait les clics des parcours qui n'en
@@ -196,11 +199,26 @@ async function launchGeoGame(page, gameId, reglages = [], { jouer = true } = {})
     if (jouer) await page.locator('#geolaunch-play').click();
 }
 
-// Une collection de jeux de géographie (Quiz des pays, Villes du monde…) : la carte « Géographie » de la Salle de jeux, puis la collection,
-// en bas de l'écran Géographie (js/app/geo-hub.js). Depuis l'écran Géographie, seulement la collection.
+// Une collection de jeux de géographie (Quiz des pays, Villes du monde…) : l'onglet Géographie, puis la collection, en bas de l'écran
+// (js/app/geo-hub.js).
 async function openGeoCollection(page, label) {
-    if (!(await page.locator('#screen-geo').isVisible())) await page.locator('#screen-arcade .arcade-card[onclick^="openGeoHub"]').click();
+    if (!(await page.locator('#screen-geo').isVisible())) await page.locator('#tab-geo').click();
     await page.locator('#screen-geo .geohub-links .geoquiz-chip', { hasText: label }).click();
 }
 
-module.exports = { test, expect, visibleScreen, openThemeCard, openThemeModes, launchGeoGame, reglageChip, openGeoCollection };
+// L'onglet Histoire range sous ses catégories la Salle de jeux, « Lire et explorer » et les outils d'histoire (repliés).
+async function openHistoryCard(page, label) {
+    await page.locator('#tab-explore').click();
+    const card = page.locator('#history-more .arcade-card', { hasText: label });
+    if (!(await card.isVisible())) {
+        const fold = page.locator('#history-tools');
+        if (!(await fold.evaluate(el => el.open))) await fold.locator('summary').click();
+    }
+    await card.click();
+}
+
+async function openSalleDeJeux(page) {
+    await openHistoryCard(page, 'Salle de jeux');
+}
+
+module.exports = { test, expect, visibleScreen, openThemeCard, openThemeModes, launchGeoGame, reglageChip, openGeoCollection, openHistoryCard, openSalleDeJeux };
