@@ -79,6 +79,8 @@ function ggEl(id) { return document.getElementById('gg-' + id); }
 
 // Le menu, ouvert depuis la Salle de jeux (`from` : l'écran à retrouver au retour).
 function openGeoGamesMenu(from) {
+    // Sans `from` : on revient au menu après une partie ; si elle venait de l'écran Géographie, on y retourne (js/app/geo-launch.js).
+    if (!from && geoLaunchHubBack('geogames')) return;
     if (from) ggReturn = from;
     showScreen('screen-geogames', 'forward');
     geoLaunchRenderMenu('geogames');

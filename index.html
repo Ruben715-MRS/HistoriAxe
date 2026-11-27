@@ -819,6 +819,75 @@
         <p class="wheel-intro" id="wheel-intro"></p>
     </div>
 
+    <!-- ÉCRAN : GÉOGRAPHIE (js/app/geo-hub.js) — les territoires, puis leurs sujets et leurs façons de jouer -->
+    <div id="screen-geo" class="list-screen hidden">
+        <button class="back-btn" onclick="geoHubBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" data-i18n="geohub.title">Géographie</h2>
+        <p class="modes-header-subtitle" data-i18n="geohub.subtitle">Choisissez un territoire, puis ce que vous voulez apprendre.</p>
+        <div class="geohub">
+            <button type="button" class="geohub-daily" id="geohub-daily" onclick="geoHubDaily()">
+                <span class="geohub-daily-text">
+                    <small data-i18n="geohub.daily_eyebrow">Défi géo du jour</small>
+                    <strong id="geohub-daily-title" data-i18n-ignore="rempli par js/app/geo-hub.js">10 questions, tout mélangé</strong>
+                    <span id="geohub-daily-line" data-i18n-ignore="rempli par js/app/geo-hub.js"></span>
+                </span>
+                <span class="geohub-daily-map" id="geohub-daily-map" aria-hidden="true"></span>
+            </button>
+            <div class="geohub-quick">
+                <button type="button" class="geoquiz-chip" onclick="geoHubWeak()" data-i18n="geohub.weak">Réviser mes pays faibles</button>
+                <button type="button" class="geoquiz-chip" onclick="geoHubQuizPanel('mastery')" data-i18n="geohub.mastery_btn">Ma maîtrise des pays</button>
+                <button type="button" class="geoquiz-chip" onclick="geoHubQuizPanel('scores')" data-i18n="geohub.scores_btn">Mes scores</button>
+            </div>
+            <section class="geohub-section" aria-labelledby="geohub-h-world">
+                <h3 id="geohub-h-world" data-i18n="geohub.sec_world">Le monde</h3>
+                <div class="geohub-grid geohub-grid-world" id="geohub-world"></div>
+            </section>
+            <section class="geohub-section" aria-labelledby="geohub-h-detail">
+                <h3 id="geohub-h-detail" data-i18n="geohub.sec_detail">Pays en détail</h3>
+                <div class="geohub-grid geohub-grid-detail" id="geohub-detail"></div>
+            </section>
+            <section class="geohub-section" aria-labelledby="geohub-h-theme">
+                <h3 id="geohub-h-theme" data-i18n="geohub.sec_theme">Thèmes sans frontières</h3>
+                <div class="geohub-grid geohub-grid-theme" id="geohub-theme"></div>
+            </section>
+            <section class="geohub-section" aria-labelledby="geohub-h-atlas">
+                <h3 id="geohub-h-atlas" data-i18n="geohub.sec_atlas">Atlas</h3>
+                <div class="geohub-links">
+                    <button type="button" class="geoquiz-chip" onclick="openTool('countries', 'screen-geo')" data-i18n="tools.countries_title">Atlas des pays</button>
+                    <button type="button" class="geoquiz-chip" onclick="openTool('physical', 'screen-geo')" data-i18n="tools.physical_title">Carte physique du monde</button>
+                    <button type="button" class="geoquiz-chip" onclick="openTool('history', 'screen-geo')" data-i18n="tools.history_title">Cartes historiques</button>
+                    <button type="button" class="geoquiz-chip" onclick="openTool('writing', 'screen-geo')" data-i18n="tools.writing_title">Atlas des écritures</button>
+                </div>
+            </section>
+            <section class="geohub-section" aria-labelledby="geohub-h-collections">
+                <h3 id="geohub-h-collections" data-i18n="geohub.sec_collections">Tous les jeux, par collection</h3>
+                <div class="geohub-links">
+                    <button type="button" class="geoquiz-chip" onclick="openGeoQuizMenu('screen-geo')" data-i18n="geoquiz.title">Quiz des pays</button>
+                    <button type="button" class="geoquiz-chip" onclick="openCitiesMenu('screen-geo')" data-i18n="cities.title">Villes du monde</button>
+                    <button type="button" class="geoquiz-chip" onclick="openAdminMenu('screen-geo')" data-i18n="admin.title">Régions du monde</button>
+                    <button type="button" class="geoquiz-chip" onclick="openFranceMenu('screen-geo')" data-i18n="france.title">Régions et départements</button>
+                    <button type="button" class="geoquiz-chip" onclick="openGeoGamesMenu('screen-geo')" data-i18n="geogames.title">Défis cartes et repères</button>
+                    <button type="button" class="geoquiz-chip" onclick="openWritingQuizMenu('screen-geo')" data-i18n="writingquiz.title">Quiz des écritures</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ÉCRAN : UN TERRITOIRE OU UN THÈME DE L'ÉCRAN GÉOGRAPHIE (js/app/geo-hub.js) -->
+    <div id="screen-geo-area" class="list-screen hidden">
+        <button class="back-btn" onclick="geoAreaBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" id="geoarea-title" data-i18n-ignore="rempli par js/app/geo-hub.js">Monde</h2>
+        <p class="modes-header-subtitle" id="geoarea-sub" data-i18n-ignore="rempli par js/app/geo-hub.js"></p>
+        <div class="geohub">
+            <div class="geoarea-head">
+                <div class="geoarea-map" id="geoarea-map" aria-hidden="true"></div>
+                <div id="geoarea-bar"></div>
+            </div>
+            <h3 class="geoarea-ask" data-i18n="geohub.ask">Que voulez-vous apprendre ?</h3>
+            <div class="geoarea-subjects" id="geoarea-subjects"></div>
+        </div>
+    </div>
+
     <!-- ÉCRAN : SALLE DE JEUX (mini-jeux, jeux d'arcade, jeux de réflexion — js/app/arcade.js ; l'identifiant garde l'ancien nom) -->
     <div id="screen-arcade" class="list-screen hidden">
         <button class="back-btn" onclick="arcadeBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
@@ -837,53 +906,11 @@
             <h3 id="games-h-geo" data-i18n="games.geo_title">Jeux géographiques</h3>
             <p class="games-section-desc" data-i18n="games.geo_desc">Les pays et les grandes villes du monde : capitales, drapeaux, cartes et chiffres.</p>
             <div class="arcade-menu">
-                <button type="button" class="arcade-card" onclick="openGeoQuizMenu('screen-arcade')">
-                    <span class="arcade-card-icon" aria-hidden="true">🗺️</span>
-                    <span class="arcade-card-text">
-                        <strong data-i18n="geoquiz.title">Quiz des pays</strong>
-                        <small data-i18n="geoquiz.arcade_desc">Capitales, monnaies, drapeaux et cartes des pays du monde.</small>
-                    </span>
-                </button>
-                <button type="button" class="arcade-card" onclick="openCitiesMenu('screen-arcade')">
-                    <span class="arcade-card-icon" aria-hidden="true">🏙️</span>
-                    <span class="arcade-card-text">
-                        <strong data-i18n="cities.card_title">Villes du monde</strong>
-                        <small data-i18n="cities.card_desc">Capitales, villes du nord ou du sud, carte et classements des plus grandes villes du monde.</small>
-                    </span>
-                </button>
-                <button type="button" class="arcade-card" onclick="openPhysicalGame('screen-arcade')">
-                    <span class="arcade-card-icon" aria-hidden="true">⛰️</span>
-                    <span class="arcade-card-text">
-                        <strong data-i18n="tools.physical_game_title">Relief : où est… ?</strong>
-                        <small data-i18n="tools.physical_game_desc">Fleuves, mers, détroits, canaux, lacs, déserts et montagnes : on vous donne un nom, vous le placez sur le relief.</small>
-                    </span>
-                </button>
-                <button type="button" class="arcade-card" onclick="openAdminMenu('screen-arcade')">
+                <button type="button" class="arcade-card" onclick="openGeoHub('screen-arcade')">
                     <span class="arcade-card-icon" aria-hidden="true">🌍</span>
                     <span class="arcade-card-text">
-                        <strong data-i18n="admin.card_title">Régions du monde</strong>
-                        <small data-i18n="admin.card_desc">Les régions de cinq pays et les États des cinq continents : remplir la carte, cartes, contours et capitales.</small>
-                    </span>
-                </button>
-                <button type="button" class="arcade-card" onclick="openFranceMenu('screen-arcade')">
-                    <span class="arcade-card-icon" aria-hidden="true">🇫🇷</span>
-                    <span class="arcade-card-text">
-                        <strong data-i18n="france.card_title">Régions et départements</strong>
-                        <small data-i18n="france.card_desc">Touchez, reconnaissez, numérotez : les départements, leurs préfectures et les régions de France.</small>
-                    </span>
-                </button>
-                <button type="button" class="arcade-card" onclick="openGeoGamesMenu('screen-arcade')">
-                    <span class="arcade-card-icon" aria-hidden="true">🧭</span>
-                    <span class="arcade-card-text">
-                        <strong data-i18n="geogames.card_title">Défis cartes et repères</strong>
-                        <small data-i18n="geogames.card_desc">Silhouettes de pays, distances à l'estime, fleuves, lacs et sommets, empires du passé.</small>
-                    </span>
-                </button>
-                <button type="button" class="arcade-card" onclick="openWritingQuizMenu('screen-arcade')">
-                    <span class="arcade-card-icon" aria-hidden="true">✍️</span>
-                    <span class="arcade-card-text">
-                        <strong data-i18n="writingquiz.card_title">Quiz des écritures</strong>
-                        <small data-i18n="writingquiz.card_desc">Retrouvez l'origine, le nom ou la carte des alphabets et écritures du monde.</small>
+                        <strong data-i18n="geohub.card_title">Géographie</strong>
+                        <small data-i18n="geohub.card_desc">Le monde, les continents, la France et cinq pays en détail : choisissez un territoire, puis ce que vous voulez apprendre.</small>
                     </span>
                 </button>
             </div>
@@ -4766,6 +4793,8 @@
     <script src="js/geoQuizCore.js"></script>
     <script src="js/geoQuizSessionCore.js"></script>
     <script src="js/geoLaunchCore.js"></script>
+    <script src="js/geoHubCore.js"></script>
+    <script src="js/geoHubShapes.js"></script>
     <script src="js/calendarYearCore.js"></script>
     <script src="js/hebrewCalendarCore.js"></script>
     <script src="js/app/tools.js"></script>
@@ -4813,6 +4842,7 @@
     <script src="js/modes/france.js"></script>
     <script src="js/modes/admin.js"></script>
     <script src="js/app/geo-launch.js"></script>
+    <script src="js/app/geo-hub.js"></script>
     <script src="js/app/auto-next.js"></script>
     <script src="js/app/rewards.js"></script>
     <script src="js/app/clio.js"></script>

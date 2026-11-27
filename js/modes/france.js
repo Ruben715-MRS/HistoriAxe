@@ -66,6 +66,8 @@ function frName(level, code) { return (level === 'reg' ? frIdx().reg(code) : frI
 // --- Le menu ----------------------------------------------------------------------------------------
 
 function openFranceMenu(from) {
+    // Sans `from` : on revient au menu après une partie ; si elle venait de l'écran Géographie, on y retourne (js/app/geo-launch.js).
+    if (!from && geoLaunchHubBack('france')) return;
     if (from) frReturn = from;
     try { const saved = localStorage.getItem(FR_SCOPE_KEY); if (saved) frScope = saved; } catch (e) { /* stockage indisponible : portée par défaut */ }
     showScreen('screen-france', 'forward');

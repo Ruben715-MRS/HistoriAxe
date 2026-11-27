@@ -61,6 +61,8 @@ function cityPhotoLoad() {
 
 // Le menu des jeux sur les villes, ouvert depuis la carte « Villes du monde » de la Salle de jeux (`from`).
 function openCitiesMenu(from) {
+    // Sans `from` : on revient au menu après une partie ; si elle venait de l'écran Géographie, on y retourne (js/app/geo-launch.js).
+    if (!from && geoLaunchHubBack('cities')) return;
     if (from) cityGameReturn = from;
     showScreen('screen-cities', 'forward');
     geoLaunchRenderMenu('cities');

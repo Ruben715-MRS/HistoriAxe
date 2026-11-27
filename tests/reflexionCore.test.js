@@ -269,9 +269,10 @@ test('la salle de jeux : textes, scripts et écrans des jeux de réflexion', () 
     ['games-h-mini', 'games-h-arcade', 'games-h-reflexion'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
     // Les cartes de la salle de jeux seulement (la boîte à outils réutilise la même classe, dans son propre écran).
     const hub = html.slice(html.indexOf('id="screen-arcade"'), html.indexOf('<div id="screen-', html.indexOf('id="screen-arcade"') + 10));
-    // 17 + le quiz des pays (js/modes/geoquiz.js) + la carte « Villes du monde » (js/modes/cities.js) + le Quiz des écritures (js/modes/writingquiz.js)
-    // - le calendrier de l'Avent (rangé dans l'écran du Quiz des fêtes avec le Quiz d'Halloween, js/app/halloween.js) + la carte « Quiz des fêtes » + « Relief : où est… ? » (js/app/physical-maps.js) + le Quiz de simultanéité (js/modes/simultaneity.js) + « Mots proches » (js/app/dictionnaire-game.js) + « Défis cartes et repères » (js/modes/geogames.js) + « Régions et départements » (js/modes/france.js) + « Régions du monde » (js/modes/admin.js).
-    assert.equal((hub.match(/class="arcade-card"/g) || []).length, 25);
+    // Mini-jeux (4), jeux d'arcade (7), jeux de réflexion (7) + une seule carte « Géographie » (js/app/geo-hub.js), qui remplace les sept
+    // cartes des jeux géographiques (Quiz des pays, Villes du monde, Relief, Régions du monde, Régions et départements, Défis, Écritures).
+    assert.equal((hub.match(/class="arcade-card"/g) || []).length, 19);
+    assert.match(hub, /onclick="openGeoHub\('screen-arcade'\)"/);
 });
 
 // --- Contenu rédigé à la main ---------------------------------------------------------------------------

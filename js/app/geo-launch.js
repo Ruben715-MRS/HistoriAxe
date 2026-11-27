@@ -18,6 +18,8 @@ let glGameId = null;             // le jeu dont le panneau est ouvert
 let glOpener = null;             // la carte qui l'a ouvert (le clavier y revient à la fermeture)
 let glChoice = null;             // { pace, answer, players } (GeoLaunchCore.normalizeChoice)
 let glDuelNames = ['', ''];
+let glCtx = {};                  // ouvert depuis un territoire de l'écran Géographie : { zone, area, from, where } (js/geoHubCore.js)
+let glHub = null;                // la dernière partie lancée depuis l'écran Géographie : { screen, page } — « Retour » y ramène
 
 // Icônes au trait des façons de jouer (même famille que la barre d'onglets).
 const GL_ICONS = {
@@ -55,6 +57,7 @@ function glSetChoice(key, value) {
 
 // Remplit le menu de l'écran (`#geolaunch-<screen>`) : un groupe par façon de jouer, une carte par jeu.
 function geoLaunchRenderMenu(screen) {
+    if (glHub && glHub.screen === screen) glHub = null;
     const box = document.getElementById('geolaunch-' + screen);
     if (!box) return;
     box.replaceChildren(...GeoLaunchCore.groupsOf(screen).map(group => {
@@ -105,21 +108,27 @@ function geoLaunchIsOpen() {
     return !!sheet && !sheet.classList.contains('hidden');
 }
 
-function geoLaunchOpen(id, opener) {
+// `ctx` (écran Géographie) : le territoire, déjà réglé — la zone du Quiz des pays, le pays ou continent de Régions du monde ;
+// leurs lignes « Où ? » ne sont pas répétées dans le panneau.
+function geoLaunchOpen(id, opener, ctx) {
     const game = GeoLaunchCore.game(id);
     const sheet = glSheet();
     if (!game || !sheet) return;
     glGameId = id;
     glOpener = opener || null;
+    glCtx = ctx || {};
+    if (glCtx.zone && geoQuizPrefsNow().zone !== glCtx.zone) geoQuizSetPref('zone', glCtx.zone);
+    if (glCtx.area && GeoLaunchCore.hasRow(game, 'area') && adCountry !== glCtx.area) adminSetCountry(glCtx.area);
     // En surtitre, la façon de jouer (avec son icône) ; en titre, le jeu. Le surtitre se tait quand il dirait la même chose.
     const verbName = t('geolaunch.verb_' + game.verb);
     const gameName = t('geolaunch.game_' + glKey(game));
     const eyebrow = document.getElementById('geolaunch-verb');
     eyebrow.innerHTML = glIcon(game.verb);
     const verbText = document.createElement('span');
-    verbText.textContent = verbName;
+    // Depuis un territoire, le surtitre le rappelle : « Situer · Europe ».
+    verbText.textContent = glCtx.where ? (verbName === gameName ? glCtx.where : verbName + ' · ' + glCtx.where) : verbName;
     eyebrow.appendChild(verbText);
-    eyebrow.classList.toggle('hidden', verbName === gameName);
+    eyebrow.classList.toggle('hidden', !glCtx.where && verbName === gameName);
     document.getElementById('geolaunch-title').textContent = gameName;
     document.getElementById('geolaunch-rule').textContent = t('geolaunch.game_' + glKey(game) + '_desc');
     document.getElementById('geolaunch-preview').innerHTML = glPreview(game.verb);
@@ -219,7 +228,8 @@ function glRenderRows() {
     const box = document.getElementById('geolaunch-rows');
     if (!game || !box) return;
     const choice = glChoiceNow();
-    box.replaceChildren(...GeoLaunchCore.rowsInEffect(game, choice).map(key => GL_ROWS[key](game, choice)).filter(Boolean));
+    const preset = GeoHubCore.presetRows(glCtx);
+    box.replaceChildren(...GeoLaunchCore.rowsInEffect(game, choice).filter(key => !preset.includes(key)).map(key => GL_ROWS[key](game, choice)).filter(Boolean));
 }
 
 // L'aide sous « Niveau » : ce que le niveau change pour ce jeu.
@@ -360,7 +370,37 @@ function geoLaunchPlay() {
     document.removeEventListener('keydown', glOnKey);
     glGameId = null;
     glOpener = null;
+    if (glCtx.from) geoLaunchSetHubReturn(game.screen, glCtx.from);
     if (typeof fn === 'function') fn(game.id === 'admin.fill' ? undefined : form);
+}
+
+// --- Le retour à l'écran Géographie ---------------------------------------------------------------------
+
+// Une partie lancée depuis l'écran Géographie : « Retour » (et « Autres jeux… » en fin de partie) ramène au territoire, pas au menu
+// de la collection. L'écran de la collection garde ce retour aussi, pour le cas où l'on y passe.
+const GL_RETURN_SETTERS = {
+    geoquiz: page => { geoQuizReturn = page; },
+    cities: page => { cityGameReturn = page; },
+    admin: page => { adReturn = page; },
+    france: page => { frReturn = page; },
+    geogames: page => { ggReturn = page; },
+    writingquiz: page => { wqReturn = page; }
+};
+
+function geoLaunchSetHubReturn(screen, page) {
+    glHub = { screen: screen, page: page };
+    if (GL_RETURN_SETTERS[screen]) GL_RETURN_SETTERS[screen](page);
+}
+
+// Appelé quand un écran de jeux veut revenir à son menu : vrai (et l'on est revenu à l'écran Géographie) si la partie venait de là.
+function geoLaunchHubBack(screen) {
+    if (!glHub || glHub.screen !== screen) return false;
+    const page = glHub.page;
+    glHub = null;
+    showScreen(page, 'back');
+    if (page === 'screen-geo-area' && typeof geoAreaRender === 'function') geoAreaRender();
+    if (page === 'screen-geo' && typeof geoHubRender === 'function') geoHubRender();
+    return true;
 }
 
 // --- Les aperçus animés (un par façon de jouer) -----------------------------------------------------------

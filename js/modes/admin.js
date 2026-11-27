@@ -76,6 +76,8 @@ function adLoad(cc) {
 // --- Le menu ----------------------------------------------------------------------------------------
 
 function openAdminMenu(from) {
+    // Sans `from` : on revient au menu après une partie ; si elle venait de l'écran Géographie, on y retourne (js/app/geo-launch.js).
+    if (!from && geoLaunchHubBack('admin')) { adStopTimer(); adFill = null; return; }
     if (from) adReturn = from;
     try {
         const saved = localStorage.getItem(AD_COUNTRY_KEY);

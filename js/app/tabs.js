@@ -41,6 +41,8 @@ const TAB_SCREENS = {
     'screen-revision-hub': 'revision',
     'screen-tools': 'atelier',
     'screen-arcade': 'atelier',
+    'screen-geo': 'atelier',
+    'screen-geo-area': 'atelier',
     'screen-me': 'me',
     'screen-ranks': 'me',
     'screen-friends': '',

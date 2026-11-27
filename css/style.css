@@ -14699,6 +14699,88 @@ body[data-view-profile="religieux"] .league-btn {
     .gl-pv-type { display: none; }
 }
 
+/* =========================================================================
+   ÉCRAN GÉOGRAPHIE (js/app/geo-hub.js) : territoires, thèmes, sujets
+   ========================================================================= */
+:root {
+    --geohub-off: #d6dde4;
+    --geohub-on: #5fbcae;
+    --geohub-tile-bg: #eef3f5;
+    --geohub-daily-bg: #0b3d39;
+}
+:root[data-theme="dark"] {
+    --geohub-off: #2c3a49;
+    --geohub-on: #3fa799;
+    --geohub-tile-bg: #18222e;
+    --geohub-daily-bg: #0f4a44;
+}
+.geohub { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 22px; margin: 4px 0 18px; }
+.geohub-daily {
+    display: grid; grid-template-columns: minmax(0, 1fr) 112px; align-items: center; gap: 10px; width: 100%;
+    padding: 14px 16px; border: none; border-radius: 18px; background: var(--geohub-daily-bg); color: #fff;
+    font: inherit; text-align: left; cursor: pointer; box-shadow: var(--card-shadow);
+}
+.geohub-daily:focus-visible, .geohub-tile:focus-visible, .geoarea-pill:focus-visible { outline: 3px solid var(--gl-accent); outline-offset: 2px; }
+.geohub-daily-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.geohub-daily-text small { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+.geohub-daily-text strong { font-size: 16px; line-height: 1.25; }
+.geohub-daily-text span { font-size: 12.5px; opacity: 0.85; line-height: 1.35; }
+.geohub-daily-map { height: 60px; }
+.geohub-daily-map svg { width: 100%; height: 100%; display: block; }
+.geohub-daily-map .geohub-land, .geohub-daily-map .geohub-land.is-on { fill: rgba(255, 255, 255, 0.42); }
+.geohub-quick, .geohub-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.geohub-section { display: flex; flex-direction: column; gap: 10px; }
+.geohub-section h3, .geoarea-ask { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-dark); }
+.geohub-grid { display: grid; gap: 8px; }
+.geohub-grid-world { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.geohub-grid-detail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.geohub-grid-theme { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.geohub-tile {
+    display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 7px 7px 9px;
+    border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); color: var(--text-dark);
+    font: inherit; text-align: left; cursor: pointer; box-shadow: var(--card-shadow);
+}
+.geohub-map { display: block; height: 54px; border-radius: 9px; background: var(--geohub-tile-bg); overflow: hidden; }
+.geohub-map svg { width: 100%; height: 100%; display: block; }
+.geohub-land { fill: var(--geohub-off); }
+.geohub-land.is-on { fill: var(--geohub-on); }
+/* Les contours simplifiés laissent de fins jours entre les pays : un trait de la couleur du continent les bouche. */
+use.geohub-land { stroke: var(--geohub-off); stroke-width: 0.5; stroke-linejoin: round; }
+use.geohub-land.is-on { stroke: var(--geohub-on); }
+use.geohub-country { stroke: none; }
+.geohub-fr { stroke: var(--geohub-tile-bg); stroke-width: 0.8; }
+.geohub-tile-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 0 2px; }
+.geohub-tile-text strong { font-size: 13.5px; line-height: 1.2; }
+.geohub-tile-text small { font-size: 11px; line-height: 1.3; color: var(--muted-text); }
+.geohub-bar { display: block; height: 4px; border-radius: 3px; background: var(--geohub-off); overflow: hidden; }
+.geohub-bar i { display: block; height: 100%; border-radius: 3px; background: var(--gl-accent); }
+.geohub-tile.is-france { grid-column: span 2; grid-row: span 2; }
+.geohub-tile.is-france .geohub-map { flex: 1; min-height: 120px; }
+.geohub-tile.is-france .geohub-tile-text strong { font-size: 16px; }
+.geohub-tile-theme { flex-direction: row; align-items: center; gap: 10px; padding: 10px; }
+.geohub-tile-theme .geohub-map { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: var(--gl-soft); }
+.geohub-theme-icon { width: 26px !important; height: 26px !important; fill: none; stroke: var(--gl-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.geoarea-head { display: flex; flex-direction: column; gap: 8px; }
+.geoarea-map { height: 170px; padding: 8px; box-sizing: border-box; border-radius: 16px; background: var(--geohub-tile-bg); border: 1px solid var(--border-soft); }
+.geoarea-map svg { width: 100%; height: 100%; display: block; }
+.geoarea-map-theme { height: 96px; display: grid; place-items: center; background: var(--gl-soft); }
+.geoarea-map-theme svg { width: 52px; height: 52px; }
+.geoarea-subjects { display: flex; flex-direction: column; gap: 10px; }
+.geoarea-subject {
+    display: flex; flex-direction: column; gap: 9px; padding: 12px 14px;
+    border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); box-shadow: var(--card-shadow);
+}
+.geoarea-subject h3 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--text-dark); }
+.geoarea-mix { border-style: dashed; box-shadow: none; }
+.geoarea-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.geoarea-pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px 7px 9px;
+    border: 1px solid transparent; border-radius: 999px; background: var(--gl-soft); color: var(--text-dark);
+    font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.geoarea-pill .gl-icon { width: 16px; height: 16px; }
+
 /* =====================================================================
    MOUVEMENT — apparitions et transitions partagées (js/app/motion.js)
    Un seul tempérament pour toute l'app : les choses ne « surgissent » pas,

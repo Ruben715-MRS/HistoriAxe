@@ -71,16 +71,18 @@ function geoQuizEveryCountry() {
 function openGeoQuizMenu(from) {
     geoQuizReturn = from || 'screen-tool-countries';
     showScreen('screen-geoquiz', 'forward');
-    geoQuizShowMenu();
+    geoQuizShowMenu(true);
 }
 
 function geoQuizShowPanel(id) {
     ['geoquiz-menu', 'geoquiz-scores', 'geoquiz-mastery', 'geoquiz-play', 'geoquiz-end'].forEach(p => geoQuizEl(p).classList.toggle('hidden', p !== id));
 }
 
-function geoQuizShowMenu() {
+// `force` : l'ouverture du menu lui-même. Sinon (« Retour », « Changer de réglage »), une partie lancée depuis l'écran Géographie y revient.
+function geoQuizShowMenu(force) {
     geoQuizStopTimer();
     geoQuizClearAuto();
+    if (!force && geoLaunchHubBack('geoquiz')) return;
     geoQuizEl('geoquiz-status').textContent = '';
     geoQuizShowPanel('geoquiz-menu');
     geoLaunchRenderMenu('geoquiz');

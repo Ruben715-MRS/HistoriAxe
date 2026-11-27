@@ -196,4 +196,11 @@ async function launchGeoGame(page, gameId, reglages = [], { jouer = true } = {})
     if (jouer) await page.locator('#geolaunch-play').click();
 }
 
-module.exports = { test, expect, visibleScreen, openThemeCard, openThemeModes, launchGeoGame, reglageChip };
+// Une collection de jeux de géographie (Quiz des pays, Villes du monde…) : la carte « Géographie » de la Salle de jeux, puis la collection,
+// en bas de l'écran Géographie (js/app/geo-hub.js). Depuis l'écran Géographie, seulement la collection.
+async function openGeoCollection(page, label) {
+    if (!(await page.locator('#screen-geo').isVisible())) await page.locator('#screen-arcade .arcade-card[onclick^="openGeoHub"]').click();
+    await page.locator('#screen-geo .geohub-links .geoquiz-chip', { hasText: label }).click();
+}
+
+module.exports = { test, expect, visibleScreen, openThemeCard, openThemeModes, launchGeoGame, reglageChip, openGeoCollection };

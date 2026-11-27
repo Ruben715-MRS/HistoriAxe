@@ -82,3 +82,92 @@ test('Défis cartes et repères : « Où ? » seulement pour les silhouettes, le
     await expect(page.locator('#gg-timer')).toBeVisible();
     expect(await page.evaluate(() => geoQuizPrefsNow().zone)).toBe('europe');
 });
+
+// --- L'écran Géographie (js/app/geo-hub.js, js/geoHubCore.js) ------------------------------------------
+
+test('écran Géographie : une seule carte dans la Salle de jeux ; le monde, les pays détaillés (la France en tête), les thèmes', async ({ page }) => {
+    await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
+    await page.locator('#screen-arcade .arcade-card[onclick^="openGeoHub"]').click();
+    expect(await visibleScreen(page)).toBe('screen-geo');
+    await expect(page.locator('#geohub-world .geohub-tile strong')).toHaveText(['Monde', 'Europe', 'Afrique', 'Asie', 'Amériques', 'Océanie']);
+    await expect(page.locator('#geohub-detail .geohub-tile strong')).toHaveText(['France', 'États-Unis', 'Canada', 'Allemagne', 'Italie', 'Chine']);
+    await expect(page.locator('#geohub-theme .geohub-tile strong')).toHaveText(['Relief et eaux', 'Heures et distances', 'Cartes du passé', 'Écritures du monde']);
+    // La part maîtrisée vient du Quiz des pays : rien au départ.
+    await expect(page.locator('#geohub-world [data-page="africa"] small')).toHaveText(/^0 \/ \d+ pays maîtrisés$/);
+    await expect(page.locator('#geohub-daily-title')).toHaveText('10 questions, tout mélangé');
+    // « Retour » ramène à la Salle de jeux.
+    await page.locator('#screen-geo .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-arcade');
+});
+
+test('chaque façon de jouer de chaque territoire et de chaque thème ouvre son panneau, sans redemander le territoire', async ({ page }) => {
+    await page.evaluate(() => openGeoHub('screen-arcade'));
+    const ids = await page.evaluate(() => GeoHubCore.PAGES.map(p => p.id));
+    for (const id of ids) {
+        await page.evaluate(i => openGeoArea(i), id);
+        const pills = page.locator('#geoarea-subjects .geoarea-pill[data-game]');
+        const count = await pills.count();
+        expect(count, id).toBeGreaterThan(0);
+        for (let i = 0; i < count; i++) {
+            await pills.nth(i).click();
+            await expect(page.locator('#geolaunch-sheet')).toBeVisible();
+            if (await page.evaluate(i => !!GeoHubCore.page(i).ctx.zone, id)) await expect(page.locator('#geolaunch-sheet [data-row="zone"]')).toHaveCount(0);
+            if (await page.evaluate(i => !!GeoHubCore.page(i).ctx.area, id)) await expect(page.locator('#geolaunch-sheet [data-row="area"]')).toHaveCount(0);
+            await page.keyboard.press('Escape');
+            await expect(page.locator('#geolaunch-sheet')).toBeHidden();
+        }
+    }
+});
+
+test('un continent règle la zone : drapeaux d\'Afrique, puis « Retour » ramène à l\'Afrique', async ({ page }) => {
+    await page.evaluate(() => openGeoHub('screen-arcade'));
+    await page.locator('#geohub-world [data-page="africa"]').click();
+    expect(await visibleScreen(page)).toBe('screen-geo-area');
+    await expect(page.locator('#geoarea-title')).toHaveText('Afrique');
+    await page.locator('#geoarea-subjects [data-game="geoquiz.flag"]').click();
+    await expect(page.locator('#geolaunch-verb')).toHaveText('Reconnaître · Afrique');
+    await expect(page.locator('#geolaunch-sheet [data-row="zone"]')).toHaveCount(0);
+    await reglageChip(page, 'length', '5').click();
+    await page.locator('#geolaunch-play').click();
+    await page.locator('#geoquiz-play').waitFor({ state: 'visible' });
+    const continents = await page.evaluate(() => [...new Set(geoQuizQuestions.map(q => countriesData.byId.get(q.target).cont))]);
+    expect(continents).toEqual(['Afrique']);
+    // En pleine partie, « Retour » revient au territoire, pas au menu du Quiz des pays.
+    await page.locator('#screen-geoquiz .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-geo-area');
+    await expect(page.locator('#geoarea-title')).toHaveText('Afrique');
+});
+
+test('un pays détaillé règle le pays de Régions du monde : l\'Italie, ses contours, et le retour à l\'Italie', async ({ page }) => {
+    await page.evaluate(() => openGeoHub('screen-arcade'));
+    await page.locator('#geohub-detail [data-page="it"]').click();
+    await expect(page.locator('#geoarea-subjects h3')).toHaveText(['Les régions', 'Les capitales']);
+    await page.locator('#geoarea-subjects [data-game="admin.shape"]').click();
+    await expect(page.locator('#geolaunch-sheet [data-row="area"]')).toHaveCount(0);
+    await page.locator('#geolaunch-play').click();
+    await page.locator('#ad-play').waitFor({ state: 'visible' });
+    expect(await page.evaluate(() => adCountry)).toBe('it');
+    await page.locator('#screen-admin .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-geo-area');
+    await expect(page.locator('#geoarea-title')).toHaveText('Italie');
+});
+
+test('France : les numéros des départements, la fin de partie ramène à la France ; « Retour » à l\'écran Géographie', async ({ page }) => {
+    await page.evaluate(() => openGeoHub('screen-arcade'));
+    await page.locator('#geohub-detail [data-page="france"]').click();
+    await expect(page.locator('#geoarea-subjects h3')).toHaveText(['Les départements', 'Les préfectures', 'Les régions']);
+    await page.locator('#geoarea-subjects .geoarea-pill', { hasText: 'Numéros' }).click();
+    await page.locator('#geolaunch-play').click();
+    await page.locator('#fr-play').waitFor({ state: 'visible' });
+    // « Autres jeux sur la France » en fin de partie : on y vient en jouant les dix questions.
+    for (let i = 0; i < 10; i++) {
+        await page.locator('#fr-options .quiz-option').first().click();
+        const next = page.locator('#fr-next');
+        if (await next.isVisible()) await next.click();
+    }
+    await expect(page.locator('#fr-end')).toBeVisible();
+    await page.locator('#fr-end .btn', { hasText: 'Autres jeux sur la France' }).click();
+    expect(await visibleScreen(page)).toBe('screen-geo-area');
+    await page.locator('#screen-geo-area .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-geo');
+});

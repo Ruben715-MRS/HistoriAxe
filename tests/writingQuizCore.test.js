@@ -94,7 +94,7 @@ test('l\'écran : la carte de la Salle de jeux, le bouton de la fiche de l\'Atla
     const fr = JSON.parse(fs.readFileSync(path.join(root, 'ui/fr.json'), 'utf8'));
     const mode = fs.readFileSync(path.join(root, 'js/modes/writingquiz.js'), 'utf8');
     const atlas = fs.readFileSync(path.join(root, 'js/app/writing-atlas.js'), 'utf8');
-    assert.match(html, /openWritingQuizMenu\('screen-arcade'\)/);
+    assert.match(html, /openWritingQuizMenu\('screen-geo'\)/);   // la collection, en bas de l'écran Géographie
     assert.match(atlas, /openWritingQuizMenu\('screen-tool-writing'\)/);
     ['wq-menu', 'wq-play', 'wq-end', 'wq-status', 'wq-map', 'wq-options', 'wq-feedback', 'wq-next'].forEach(id => assert.match(html, new RegExp('id="' + id + '"'), id));
     assert.ok(html.indexOf('js/writingCore.js') < html.indexOf('js/writingQuizCore.js'));

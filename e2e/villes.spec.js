@@ -1,7 +1,7 @@
 // Villes du monde (js/modes/cities.js) : la place dans la Salle de jeux, puis les cinq jeux. Le moteur de questions est testé dans
 // tests/cityGameCore.test.js et tests/cityHistoryCore.test.js ; ici, l'enchaînement des écrans, la carte, et les erreurs JavaScript.
 
-const { test, expect, visibleScreen, launchGeoGame, reglageChip } = require('./fixtures');
+const { test, expect, visibleScreen, launchGeoGame, reglageChip, openGeoCollection } = require('./fixtures');
 
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
 
 async function openCities(page) {
     await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
-    await page.locator('.arcade-card', { hasText: 'Villes du monde' }).click();
+    await openGeoCollection(page, 'Villes du monde');
     expect(await visibleScreen(page)).toBe('screen-cities');
 }
 
@@ -35,22 +35,21 @@ async function answer(page, right) {
     await page.locator('#cities-options .quiz-option').nth(pick).click();
 }
 
-test('« Villes du monde » est une carte de « Jeux géographiques », première section de la Salle de jeux', async ({ page }) => {
+test('« Villes du monde » : la collection est en bas de l\'écran Géographie, ouvert par l\'unique carte « Géographie » de la Salle de jeux', async ({ page }) => {
     await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     const sections = await page.locator('#screen-arcade .games-section h3').allTextContents();
     expect(sections[0]).toBe('Jeux géographiques');
-    expect(sections).not.toContain('Villes du monde');
     const cards = await page.locator('#screen-arcade .games-section').first().locator('.arcade-card strong').allTextContents();
-    expect(cards).toEqual(['Quiz des pays', 'Villes du monde', 'Relief : où est… ?', 'Régions du monde', 'Régions et départements', 'Défis cartes et repères', 'Quiz des écritures']);
-    await page.locator('.arcade-card', { hasText: 'Villes du monde' }).click();
+    expect(cards).toEqual(['Géographie']);
+    await openGeoCollection(page, 'Villes du monde');
     // Les six jeux, rangés par façon de jouer.
     await expect(page.locator('#geolaunch-cities .gl-group-title')).toHaveText(['Situer', 'Reconnaître', 'Nommer', 'Comparer']);
     await expect(page.locator('#geolaunch-cities .gl-card strong')).toHaveText([
         'Les villes', "Villes de l'histoire", 'Les villes en photo', 'Capitale ou plus grande ville ?', 'La plus au nord', 'Classer par population'
     ]);
-    // « Retour » ramène à la Salle de jeux.
+    // « Retour » ramène à l'écran Géographie.
     await page.locator('#screen-cities .back-btn').click();
-    expect(await visibleScreen(page)).toBe('screen-arcade');
+    expect(await visibleScreen(page)).toBe('screen-geo');
 });
 
 test('capitale ou plus grande ville : dix questions, 100 points chacune, une erreur est corrigée', async ({ page }) => {
@@ -91,14 +90,14 @@ test('réglages partagés avec le Quiz des pays : zone et chrono, bonus de vites
     await page.keyboard.press('Escape');
     // Le Quiz des pays a les mêmes réglages.
     await page.locator('#screen-cities .back-btn').click();
-    await page.locator('.arcade-card', { hasText: 'Quiz des pays' }).click();
+    await openGeoCollection(page, 'Quiz des pays');
     await launchGeoGame(page, 'geoquiz.flag', [], { jouer: false });
     await expect(reglageChip(page, 'zone', 'Afrique')).toHaveAttribute('aria-pressed', 'true');
     await expect(reglageChip(page, 'pace', '3 s')).toHaveAttribute('aria-pressed', 'true');
     await reglageChip(page, 'zone', 'Monde').click();
     await page.keyboard.press('Escape');
     await page.locator('#screen-geoquiz .back-btn').click();
-    await page.locator('.arcade-card', { hasText: 'Villes du monde' }).click();
+    await openGeoCollection(page, 'Villes du monde');
     expect(await visibleScreen(page)).toBe('screen-cities');
     await launchGeoGame(page, 'cities.capital', [], { jouer: false });
     await expect(reglageChip(page, 'zone', 'Monde')).toHaveAttribute('aria-pressed', 'true');
@@ -222,7 +221,7 @@ test('quelle est cette ville ? : une photo, quatre villes, la légende et la sou
     await openCities(page);
     await startGame(page, 'Quelle est cette ville');
     await expect(page.locator('#cities-photo-wrap')).toBeVisible();
-    await expect(page.locator('#cities-photo-img')).toHaveAttribute('src', /assets\/cities\/photos\/photo-\d\.jpg$/);
+    await expect(page.locator('#cities-photo-img')).toHaveAttribute('src', /assets\/cities\/photos\/photo-\d+\.jpg$/);
     await expect(page.locator('#cities-photo-credit')).toContainText('Photo :');
     // Pendant la question, rien ne nomme la ville.
     await expect(page.locator('#cities-photo-legend')).toBeHidden();

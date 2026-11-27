@@ -29,6 +29,8 @@ let wqTimerStart = 0;
 
 // Le menu, ouvert depuis la Salle de jeux ou la fiche de l'Atlas (`from` : l'écran à retrouver au retour).
 function openWritingQuizMenu(from) {
+    // Sans `from` : on revient au menu après une partie ; si elle venait de l'écran Géographie, on y retourne (js/app/geo-launch.js).
+    if (!from && geoLaunchHubBack('writingquiz')) return;
     if (from) wqReturn = from;
     showScreen('screen-writingquiz', 'forward');
     geoLaunchRenderMenu('writingquiz');

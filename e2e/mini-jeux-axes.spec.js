@@ -28,7 +28,7 @@ test('Mini-jeux sur les axes : le vivier, la bannière, les jeux grisés, le ret
     // Seuls les jeux à vivier restent sur la page : les autres (roue, ères, Avent…) sont cachés.
     await expect(card(page, 'wheel')).toBeHidden();
     await expect(card(page, 'who')).toBeHidden();
-    await expect(page.locator('.arcade-card', { hasText: 'Quiz des pays' })).toBeHidden();
+    await expect(page.locator('.arcade-card[onclick^="openGeoHub"]')).toBeHidden();
     await expect(card(page, 'snake')).toBeVisible();
 
     // Tetris et Space Invaders exigent des événements dans chaque période : ce thème n'en couvre pas assez, ils sont grisés.

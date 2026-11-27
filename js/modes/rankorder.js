@@ -220,5 +220,6 @@ function rankOrderReplay() {
 // « Retour » : au menu du Quiz des pays, d'où l'on est venu.
 function rankOrderQuit() {
     roStopTimer();
+    if (geoLaunchHubBack('geoquiz')) return;
     showScreen('screen-geoquiz', 'back');
 }

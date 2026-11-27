@@ -1,7 +1,7 @@
 // Le quiz des pays (js/modes/geoquiz.js, js/geoQuizSessionCore.js) : réglages, partie, points, records, révision des erreurs, chrono,
 // panaché, scores. Le moteur de questions est testé dans tests/geoQuizCore.test.js et tests/geoQuizSessionCore.test.js.
 
-const { test, expect, visibleScreen, launchGeoGame, reglageChip } = require('./fixtures');
+const { test, expect, visibleScreen, launchGeoGame, reglageChip, openGeoCollection } = require('./fixtures');
 
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
 
 async function openQuiz(page) {
     await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
-    await page.locator('.arcade-card', { hasText: 'Quiz des pays' }).click();
+    await openGeoCollection(page, 'Quiz des pays');
     expect(await visibleScreen(page)).toBe('screen-geoquiz');
 }
 
@@ -117,8 +117,8 @@ test('le menu range les jeux par façon de jouer ; le panneau propose les seuls 
     await page.locator('#geolaunch-sheet .gl-close').click();
     // Les réglages restent sur l'appareil : ils survivent à un retour au menu.
     await page.locator('#screen-geoquiz .back-btn').click();
-    expect(await visibleScreen(page)).toBe('screen-arcade');
-    await page.locator('.arcade-card', { hasText: 'Quiz des pays' }).click();
+    expect(await visibleScreen(page)).toBe('screen-geo');
+    await openGeoCollection(page, 'Quiz des pays');
     await launchGeoGame(page, 'geoquiz.flag', [], { jouer: false });
     await expect(reglageChip(page, 'level', 'Difficile')).toHaveAttribute('aria-pressed', 'true');
     await expect(reglageChip(page, 'pace', '7 s')).toHaveAttribute('aria-pressed', 'true');
