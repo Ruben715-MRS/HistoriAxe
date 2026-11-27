@@ -5882,16 +5882,6 @@ textarea.form-input {
     transition: background 0.15s, color 0.15s;
 }
 
-/* Dans les réglages : un profil par ligne (trois lignes). */
-#settings-view-profile {
-    grid-template-columns: 1fr;
-}
-
-#settings-view-profile button {
-    padding: 14px 16px;
-    text-align: left;
-}
-
 .profile-choices button.active {
     background: var(--primary-blue);
     border-color: var(--primary-blue);

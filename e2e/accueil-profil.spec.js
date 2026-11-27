@@ -13,15 +13,15 @@ async function choisirProfil(page, valeur) {
     await page.locator('#modal-settings .close-btn, #modal-settings [aria-label="Fermer"]').first().click();
 }
 
-test('réglages : trois profils en grille à deux colonnes, « Concours » seul sur la deuxième ligne', async ({ page }) => {
+test('réglages : trois profils sur une seule ligne, comme le calendrier juif (bouton segmenté)', async ({ page }) => {
     await ouvrirReglages(page);
     const boutons = page.locator('#settings-view-profile button');
     await expect(boutons).toHaveText(['Tout public', 'Scolaire', 'Concours']);
-    const [hg, hd, bg] = await boutons.evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top }; }));
-    expect(hg.y).toBeCloseTo(hd.y, 0);
-    expect(bg.y).toBeGreaterThan(hg.y);
-    expect(hd.x).toBeGreaterThan(hg.x);
-    expect(bg.x).toBeCloseTo(hg.x, 0);
+    const [g, m, d] = await boutons.evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top }; }));
+    expect(g.y).toBeCloseTo(m.y, 0);
+    expect(m.y).toBeCloseTo(d.y, 0);
+    expect(m.x).toBeGreaterThan(g.x);
+    expect(d.x).toBeGreaterThan(m.x);
 });
 
 test('profil « Concours » : « Réviser » remplace le Chemin dans la barre, les concours en tête, pas d\'éléments de jeu', async ({ page }) => {
