@@ -30,7 +30,7 @@ const gfFolded = new Set();        // aires repliées
 let gfQuizEvents = [];             // les événements de la période en cours de jeu (rejouer)
 let gfQuizTitle = '';
 let gfLoaded = false;
-let gfOrient = 'auto';             // 'auto' | 'h' | 'v' : la disposition de la frise
+let gfOrient = 'h';                // 'h' | 'v' | 'auto' : la disposition de la frise (horizontale par défaut, même sur téléphone)
 let gfColumns = null;              // les trois colonnes de la vue verticale : [{ aire, row }]
 let gfLastVertical = false;
 let gfResizeTimer = 0;
@@ -69,13 +69,16 @@ function gfLoadPrefs() {
     gfMastery = raw.mastery === true;
     gfHidden.clear(); (Array.isArray(raw.hidden) ? raw.hidden : []).forEach(id => gfHidden.add(String(id)));
     gfFolded.clear(); (Array.isArray(raw.folded) ? raw.folded : []).forEach(id => gfFolded.add(String(id)));
-    if (raw.orient === 'h' || raw.orient === 'v' || raw.orient === 'auto') gfOrient = raw.orient;
+    // « orientVer » marque les préférences écrites depuis que l'horizontale est le défaut. Avant, le défaut était « auto » (verticale sur téléphone) :
+    // un « auto » sans cette marque n'est donc pas un choix, il devient l'horizontale. Les « h » et « v » d'avant sont des choix, on les garde.
+    const orientOk = raw.orientVer === 2 ? ['h', 'v', 'auto'].includes(raw.orient) : ['h', 'v'].includes(raw.orient);
+    gfOrient = orientOk ? raw.orient : 'h';
     if (Array.isArray(raw.columns) && raw.columns.length === 3 && raw.columns.every(c => c && typeof c.aire === 'string')) {
         gfColumns = raw.columns.map(c => ({ aire: c.aire, row: typeof c.row === 'string' ? c.row : null }));
     }
 }
 function gfSavePrefs() {
-    try { localStorage.setItem(GF_KEY, JSON.stringify({ level: gfLevel, mastery: gfMastery, hidden: [...gfHidden], folded: [...gfFolded], orient: gfOrient, columns: gfColumns })); } catch (e) { /* stockage indisponible */ }
+    try { localStorage.setItem(GF_KEY, JSON.stringify({ level: gfLevel, mastery: gfMastery, hidden: [...gfHidden], folded: [...gfFolded], orient: gfOrient, orientVer: 2, columns: gfColumns })); } catch (e) { /* stockage indisponible */ }
 }
 
 // --- Données ---------------------------------------------------------------------------------------------------------------------------

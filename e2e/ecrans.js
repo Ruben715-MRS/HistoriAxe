@@ -42,7 +42,9 @@ async function parcourirLesEcrans(page, surChaqueEcran) {
     await page.locator('#tab-atelier').click(); await surChaqueEcran('atelier');
     // La Grande Frise : l'écran, puis la fiche d'une période d'empire (sa voie, ses aires surlignées).
     await page.evaluate(() => openTool('grandefrise', 'screen-tools'));
-    await page.waitForSelector('#gf-view .gf-vstage'); await surChaqueEcran('grande frise : verticale (téléphone)');
+    await page.waitForSelector('#gf-view .gf-stage'); await surChaqueEcran('grande frise : horizontale (défaut, téléphone)');
+    await page.evaluate(() => gfSetOrient('v')); await page.waitForSelector('#gf-view .gf-vstage'); await surChaqueEcran('grande frise : verticale (choix du menu)');
+    await page.evaluate(() => gfSetOrient('h')); await page.waitForSelector('#gf-view .gf-stage');
     await page.evaluate(() => { gfScrollToYear(1450, false); gfSelect('period', gfModel.periods.find(p => p.name === 'Empire ottoman').id); });
     await surChaqueEcran('grande frise : fiche d’une période');
     await page.evaluate(() => { gfOpenSearch(); toolEl('gf-search').value = 'rome'; gfOnSearch(); });

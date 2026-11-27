@@ -3,8 +3,8 @@
 
 const { test, expect, visibleScreen, openThemeModes } = require('./fixtures');
 
-// Ouvre la frise par la carte de l'Atelier. Sur téléphone (le viewport des tests), la disposition « automatique » est verticale : les parcours
-// de la disposition horizontale la demandent explicitement ; `orient: 'auto'` garde le choix de l'écran.
+// Ouvre la frise par la carte de l'Atelier. La disposition par défaut est l'horizontale, y compris sur téléphone (le viewport des tests) ;
+// `orient: 'v'` demande la verticale ; `orient: 'auto'` ne touche pas au réglage enregistré.
 async function ouvrirLaFrise(page, orient = 'h') {
     await page.evaluate(() => showScreen('screen-tools'));
     await page.locator('#screen-tools .arcade-card', { hasText: 'La Grande Frise' }).click();
@@ -156,7 +156,7 @@ test('masquer une aire la retire de la frise, et le choix est gardé', async ({ 
 });
 
 test('sur téléphone, la frise est verticale : trois colonnes, des périodes, des points et une coupe', async ({ page }) => {
-    await ouvrirLaFrise(page, 'auto');
+    await ouvrirLaFrise(page, 'v');
     await expect(page.locator('.gf-vstage')).toBeVisible();
     expect(await page.locator('.gf-vcol').count()).toBe(3);
     expect(await page.locator('.gf-vcolhead select').count()).toBe(6);
@@ -208,6 +208,27 @@ test('la disposition se choisit dans le menu : horizontale, verticale, automatiq
     // En vertical, on choisit trois colonnes : les aires masquables disparaissent du menu.
     await expect(page.locator('#gf-aires')).toBeHidden();
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('historiaxe_grandefrise_v1')).orient)).toBe('v');
+});
+
+test('la frise s\'ouvre en horizontale par défaut, même sur téléphone ; l\'ancien « automatique » est remplacé', async ({ page }) => {
+    // Sans préférence enregistrée : l'horizontale, alors que « Automatique » donnerait la verticale sur ce téléphone.
+    await page.evaluate(() => showScreen('screen-tools'));
+    await page.locator('#screen-tools .arcade-card', { hasText: 'La Grande Frise' }).click();
+    await page.waitForSelector('#gf-view .gf-stage, #gf-view .gf-vstage');
+    expect(await page.evaluate(() => gfOrient)).toBe('h');
+    await expect(page.locator('#gf-view .gf-stage')).toBeVisible();
+    // Une préférence « auto » écrite avant ce changement de défaut n'est pas un choix : elle devient l'horizontale.
+    // Le « v » d'avant, lui, est un choix : il reste.
+    await page.evaluate(() => localStorage.setItem('historiaxe_grandefrise_v1', JSON.stringify({ orient: 'auto' })));
+    await page.evaluate(() => { gfLoaded = false; gfLoadPrefs(); });
+    expect(await page.evaluate(() => gfOrient)).toBe('h');
+    await page.evaluate(() => localStorage.setItem('historiaxe_grandefrise_v1', JSON.stringify({ orient: 'v' })));
+    await page.evaluate(() => { gfLoaded = false; gfLoadPrefs(); });
+    expect(await page.evaluate(() => gfOrient)).toBe('v');
+    // Un « auto » choisi après ce changement se garde.
+    await page.evaluate(() => gfSetOrient('auto'));
+    await page.evaluate(() => { gfLoaded = false; gfLoadPrefs(); });
+    expect(await page.evaluate(() => gfOrient)).toBe('auto');
 });
 
 test('le ruban du Chemin du Temps : un monde par barre, ses étoiles, et l\'accès au Chemin', async ({ page }) => {
