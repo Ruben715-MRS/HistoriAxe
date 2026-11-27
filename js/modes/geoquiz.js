@@ -83,7 +83,7 @@ function geoQuizShowMenu() {
     geoQuizClearAuto();
     geoQuizEl('geoquiz-status').textContent = '';
     geoQuizShowPanel('geoquiz-menu');
-    geoQuizRenderSettings();
+    geoLaunchRenderMenu('geoquiz');
     geoQuizRenderToday();
 }
 
@@ -115,58 +115,12 @@ function geoQuizPrefsNow() {
     return geoQuizPrefs;
 }
 
-// Les réglages du Quiz des pays et des Villes du monde sont les mêmes (zone, difficulté, chrono) : ils se rendent dans les deux menus.
-// `prefix` : « geoquiz » ou « cities », le préfixe des identifiants des puces de chaque menu.
-function geoQuizRenderCommonSettings(prefix) {
-    const prefs = geoQuizPrefsNow();
-    const core = GeoQuizSessionCore;
-    geoQuizFillChips(prefix + '-zone', core.ZONES.map(z => ({ value: z.key, label: t('geoquiz.zone_' + z.key) })), 'zone', prefs.zone);
-    geoQuizFillChips(prefix + '-level', Object.keys(core.LEVELS).map(k => ({ value: k, label: t('geoquiz.level_' + k) })), 'level', prefs.level);
-    // L'aide donne le nombre de pays réel : il faut les données des pays, chargées à la demande si l'Atlas n'a pas été ouvert.
-    const hint = geoQuizEl(prefix + '-level-hint');
-    if (countriesData) {
-        const info = core.levelInfo(countriesData.facts, prefs);
-        const pct = Math.round(info.share * 100);
-        hint.textContent = t('geoquiz.level_' + prefs.level + '_hint', { pct: pct, n: info.size })
-            + (info.floored ? ' ' + t('geoquiz.level_floor', { min: core.MIN_POOL }) : '');
-    } else {
-        hint.textContent = '';
-        countriesLoad().then(ok => { if (ok) { geoQuizRenderSettings(); cityGameRenderSettings(); geoGamesRenderSettings(); } });
-    }
-    geoQuizFillChips(prefix + '-timer-choice', core.TIMERS.map(s => ({ value: s, label: t('geoquiz.timer_' + s) })), 'timer', prefs.timer);
-}
-
-function geoQuizRenderSettings() {
-    const core = GeoQuizSessionCore;
-    geoQuizRenderCommonSettings('geoquiz');
-    geoQuizFillChips('geoquiz-length', core.LENGTHS.map(n => ({ value: n, label: String(n) })), 'length', geoQuizPrefsNow().length);
-}
-
-function geoQuizFillChips(id, items, key, current) {
-    geoQuizEl(id).replaceChildren(...items.map(item => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'geoquiz-chip';
-        btn.dataset.pref = key;
-        btn.textContent = item.label;
-        btn.setAttribute('aria-pressed', item.value === current ? 'true' : 'false');
-        btn.onclick = () => geoQuizSetPref(key, item.value, id);
-        return btn;
-    }));
-}
-
-// Un réglage change dans les deux menus à la fois. Le clavier reste sur le choix qu'on vient de faire (`groupId` : sa liste de puces).
-function geoQuizSetPref(key, value, groupId) {
+// Les réglages partagés par tous les jeux de géographie (zone, niveau, chrono, longueur) se règlent dans le panneau de lancement
+// (js/app/geo-launch.js) : un changement s'enregistre et redessine le panneau ouvert.
+function geoQuizSetPref(key, value) {
     geoQuizPrefs = GeoQuizSessionCore.normalizePrefs(Object.assign({}, geoQuizPrefsNow(), { [key]: value }));
     geoQuizPrefsSave(geoQuizPrefs);
-    geoQuizRenderSettings();
-    cityGameRenderSettings();
-    geoGamesRenderSettings();
-    franceRenderSettings();
-    adminRenderSettings();
-    if (typeof writingQuizRenderSettings === 'function') writingQuizRenderSettings();
-    const kept = document.querySelector('#' + groupId + ' .geoquiz-chip[aria-pressed="true"]');
-    if (kept) kept.focus({ preventScroll: true });
+    geoLaunchRefresh();
 }
 
 // --- Une partie ---------------------------------------------------------------------------------

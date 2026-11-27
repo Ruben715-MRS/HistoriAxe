@@ -183,4 +183,17 @@ async function openThemeModes(page, themeId) {
     await expect(page.locator('#screen-modes')).toBeVisible();
 }
 
-module.exports = { test, expect, visibleScreen, openThemeCard, openThemeModes };
+
+// Les jeux de géographie se lancent par un panneau commun (js/app/geo-launch.js) : on touche la carte du jeu, on règle,
+// puis « Jouer ». `reglages` : [[ligne, libellé de la puce], …] — ligne : zone, level, pace, length, answer, players, area,
+// period, wqscope, fillmode. Le libellé est comparé en entier. `jouer: false` laisse le panneau ouvert.
+const reglageChip = (page, row, label) => page.locator(`#geolaunch-sheet [data-row="${row}"] .geoquiz-chip`, { hasText: new RegExp(`^${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) });
+
+async function launchGeoGame(page, gameId, reglages = [], { jouer = true } = {}) {
+    await page.locator(`[data-game="${gameId}"]:visible`).click();
+    await expect(page.locator('#geolaunch-sheet')).toBeVisible();
+    for (const [row, label] of reglages) await reglageChip(page, row, label).click();
+    if (jouer) await page.locator('#geolaunch-play').click();
+}
+
+module.exports = { test, expect, visibleScreen, openThemeCard, openThemeModes, launchGeoGame, reglageChip };

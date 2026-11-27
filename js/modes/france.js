@@ -69,42 +69,16 @@ function openFranceMenu(from) {
     if (from) frReturn = from;
     try { const saved = localStorage.getItem(FR_SCOPE_KEY); if (saved) frScope = saved; } catch (e) { /* stockage indisponible : portée par défaut */ }
     showScreen('screen-france', 'forward');
-    franceRenderSettings();
+    geoLaunchRenderMenu('france');
     frShowPanel('menu');
-    frLoadOne('facts').then(ok => { if (ok) franceRenderSettings(); });
+    frLoadOne('facts').then(ok => { if (ok) geoLaunchRefresh(); });
 }
 
-// La portée (liste déroulante), la difficulté et le chrono (puces du Quiz des pays).
-function franceRenderSettings() {
-    if (!frEl('level')) return;
-    const prefs = geoQuizPrefsNow();
-    const core = GeoQuizSessionCore;
-    geoQuizFillChips('fr-level', Object.keys(core.LEVELS).map(k => ({ value: k, label: t('geoquiz.level_' + k) })), 'level', prefs.level);
-    geoQuizFillChips('fr-timer-choice', core.TIMERS.map(s => ({ value: s, label: t('geoquiz.timer_' + s) })), 'timer', prefs.timer);
-    const select = frEl('scope');
-    if (frData.facts) {
-        const index = frIdx();
-        if (!FranceCore.scopeValid(index, frScope)) frScope = 'metro';
-        const options = [['metro', t('france.scope_metro')], ['all', t('france.scope_all')]]
-            .concat(index.regs.filter(r => !r.drom).map(r => [r.code, t('france.scope_region', { name: r.n })]));
-        select.replaceChildren(...options.map(([value, label]) => {
-            const o = document.createElement('option');
-            o.value = value;
-            o.textContent = label;
-            return o;
-        }));
-        select.value = frScope;
-        const n = FranceCore.pool(index, frScope, prefs.level).length;
-        frEl('level-hint').textContent = t('france.level_hint', { n: n });
-    } else {
-        frEl('level-hint').textContent = '';
-    }
-}
-
+// Le territoire, choisi dans le panneau de lancement (js/app/geo-launch.js), gardé dans le navigateur.
 function franceSetScope(value) {
     frScope = value;
     try { localStorage.setItem(FR_SCOPE_KEY, value); } catch (e) { /* sans importance */ }
-    franceRenderSettings();
+    geoLaunchRefresh();
 }
 
 function frShowPanel(which) {

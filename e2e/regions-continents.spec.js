@@ -2,7 +2,7 @@
 // chacun d'eux : la carte se charge (les contours, les pays voisins en gris, les points des micro-États), les clics sont jugés, la partie se termine. Les règles
 // et les données sont testées dans tests/adminCore.test.js et tests/adminContinents.test.js ; ici, l'enchaînement des écrans, la carte WebGL et les erreurs JavaScript.
 
-const { test, expect, visibleScreen } = require('./fixtures');
+const { test, expect, visibleScreen, launchGeoGame, reglageChip } = require('./fixtures');
 
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
@@ -39,19 +39,33 @@ async function tapInside(page, id) {
     }, id);
 }
 
-test('le menu propose cinq pays puis cinq continents ; le choix reste', async ({ page }) => {
+const countryChips = page => page.locator('#geolaunch-sheet [data-row="area"] .geoquiz-chips').nth(0).locator('.geoquiz-chip');
+const continentChips = page => page.locator('#geolaunch-sheet [data-row="area"] .geoquiz-chips').nth(1).locator('.geoquiz-chip');
+
+test('le menu range les quatre jeux ; le panneau propose cinq pays puis cinq continents, un seul niveau ; le choix reste', async ({ page }) => {
     await openMenu(page);
-    await expect(page.locator('#ad-country .geoquiz-chip')).toHaveCount(5);
-    await expect(page.locator('#ad-continent .geoquiz-chip')).toHaveText(['Europe', 'Amérique', 'Afrique', 'Asie', 'Océanie']);
-    await page.locator('#ad-continent .geoquiz-chip', { hasText: 'Afrique' }).click();
-    await expect(page.locator('#ad-continent .geoquiz-chip[aria-pressed="true"]')).toHaveText('Afrique');
-    await expect(page.locator('#ad-country .geoquiz-chip[aria-pressed="true"]')).toHaveCount(0);
-    await expect(page.locator('#ad-country-hint')).toHaveText('54 zones : les États d\'Afrique.');
-    await expect(page.locator('#ad-fillmode-hint')).toContainText('54 zones');
+    await expect(page.locator('#geolaunch-admin .gl-group-title')).toHaveText(['Situer', 'Reconnaître', 'Nommer', 'Remplir la carte']);
+    await launchGeoGame(page, 'admin.fill', [], { jouer: false });
+    await expect(countryChips(page)).toHaveCount(5);
+    await expect(continentChips(page)).toHaveText(['Europe', 'Amérique', 'Afrique', 'Asie', 'Océanie']);
+    // Remplir la carte : un seul niveau (Découverte, Facile, Moyen, Difficile), pas de chrono.
+    await expect(page.locator('#geolaunch-sheet [data-row="fillmode"] .geoquiz-chip')).toHaveText(['Découverte', 'Facile', 'Moyen', 'Difficile']);
+    await expect(page.locator('#geolaunch-sheet [data-row="level"]')).toHaveCount(0);
+    await expect(page.locator('#geolaunch-sheet [data-row="pace"]')).toHaveCount(0);
+    await continentChips(page).filter({ hasText: 'Afrique' }).click();
+    await expect(continentChips(page).and(page.locator('[aria-pressed="true"]'))).toHaveText('Afrique');
+    await expect(countryChips(page).and(page.locator('[aria-pressed="true"]'))).toHaveCount(0);
+    await expect(page.locator('#geolaunch-sheet [data-row="area"] .gl-row-hint')).toHaveText('54 zones : les États d\'Afrique.');
+    await expect(page.locator('#geolaunch-sheet [data-row="fillmode"] .gl-row-hint')).toContainText('54 zones');
     expect(await page.evaluate(() => localStorage.getItem('historiaxe_admin_country'))).toBe('af');
     // Le choix d'un pays reprend la main.
-    await page.locator('#ad-country .geoquiz-chip', { hasText: 'Italie' }).click();
-    await expect(page.locator('#ad-continent .geoquiz-chip[aria-pressed="true"]')).toHaveCount(0);
+    await countryChips(page).filter({ hasText: 'Italie' }).click();
+    await expect(continentChips(page).and(page.locator('[aria-pressed="true"]'))).toHaveCount(0);
+    // Les autres jeux ont le niveau et le rythme communs.
+    await page.keyboard.press('Escape');
+    await launchGeoGame(page, 'admin.shape', [], { jouer: false });
+    await expect(page.locator('#geolaunch-sheet [data-row="level"] .geoquiz-chip')).toHaveText(['Facile', 'Moyen', 'Difficile']);
+    await expect(page.locator('#geolaunch-sheet [data-row="fillmode"]')).toHaveCount(0);
 });
 
 // Pour chaque continent : son nom, ses États, un État quelconque (pour une mauvaise réponse) et un point en mer (les longitudes de l'Océanie sont décalées de −60°).
@@ -62,8 +76,9 @@ for (const [cc, name, count, first, sea] of [
     const sea_ = sea;
     test('Remplir la carte : ' + name + ', ' + count + ' États, la carte se charge et les clics sont jugés', async ({ page }) => {
         await openMenu(page);
-        await page.locator('#ad-continent .geoquiz-chip', { hasText: name }).click();
-        await page.locator('#ad-menu .btn', { hasText: 'Remplir la carte' }).click();
+        await launchGeoGame(page, 'admin.fill', [], { jouer: false });
+        await continentChips(page).filter({ hasText: name }).click();
+        await page.locator('#geolaunch-play').click();
         await page.locator('#ad-play').waitFor({ state: 'visible' });
         await page.waitForFunction(() => adFill && adFill.active && adMapReady);
         await expect(page.locator('#ad-progress')).toHaveText('Trouvées : 0 sur ' + count);
@@ -103,9 +118,9 @@ for (const [cc, name, count, first, sea] of [
 
 test('Remplir la carte : le continent entier, du premier au dernier pays, donne la carte complétée', async ({ page }) => {
     await openMenu(page);
-    await page.locator('#ad-continent .geoquiz-chip', { hasText: 'Océanie' }).click();
-    await page.locator('#ad-fillmode .geoquiz-chip', { hasText: 'Entraînement' }).click();
-    await page.locator('#ad-menu .btn', { hasText: 'Remplir la carte' }).click();
+    await launchGeoGame(page, 'admin.fill', [['fillmode', 'Découverte']], { jouer: false });
+    await continentChips(page).filter({ hasText: 'Océanie' }).click();
+    await page.locator('#geolaunch-play').click();
     await page.waitForFunction(() => adFill && adFill.active && adMapReady);
     // Chaque État est touché en son centre (un point à l'intérieur de son contour, ou son point pour un micro-État, avec le rayon du point au zoom d'ensemble).
     for (let i = 0; i < 14; i++) {
@@ -121,9 +136,10 @@ test('Remplir la carte : le continent entier, du premier au dernier pays, donne 
 
 test('les trois autres jeux se jouent sur un continent : contour, capitales, carte', async ({ page }) => {
     await openMenu(page);
-    await page.locator('#ad-continent .geoquiz-chip', { hasText: 'Europe' }).click();
     // Le contour : quatre pays, un seul bon.
-    await page.locator('#ad-menu .btn', { hasText: 'Quelle est cette zone' }).click();
+    await launchGeoGame(page, 'admin.shape', [], { jouer: false });
+    await continentChips(page).filter({ hasText: 'Europe' }).click();
+    await page.locator('#geolaunch-play').click();
     await page.locator('#ad-play').waitFor({ state: 'visible' });
     await expect(page.locator('#ad-ask')).toHaveText('Quel est ce pays ?');
     await expect(page.locator('#ad-options .quiz-option')).toHaveCount(4);
@@ -131,13 +147,13 @@ test('les trois autres jeux se jouent sur un continent : contour, capitales, car
     await expect(page.locator('#ad-visual svg path.fr-hit')).toHaveCount(1);
     // Les capitales.
     await page.evaluate(() => openAdminMenu());
-    await page.locator('#ad-menu .btn', { hasText: 'Les capitales' }).click();
+    await launchGeoGame(page, 'admin.capital');
     await page.locator('#ad-play').waitFor({ state: 'visible' });
     await expect(page.locator('#ad-ask')).toContainText(/capitale/);
     await expect(page.locator('#ad-options .quiz-option')).toHaveCount(4);
     // La carte : « Touchez ce pays » ; un clic en mer donne tout de même un résultat.
     await page.evaluate(() => openAdminMenu());
-    await page.locator('#ad-menu .btn', { hasText: 'Touchez la zone sur la carte' }).click();
+    await launchGeoGame(page, 'admin.locate');
     await page.waitForFunction(() => adMapReady && !adEl('map-wrap').classList.contains('hidden'));
     await expect(page.locator('#ad-ask')).toHaveText('Touchez ce pays sur la carte.');
     await page.evaluate(() => adTap(-20, 45));

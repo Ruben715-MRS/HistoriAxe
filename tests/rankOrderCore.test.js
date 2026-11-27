@@ -91,8 +91,12 @@ test('l\'écran : le bouton du menu du Quiz des pays, les scripts dans l\'ordre,
     const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
     const fr = JSON.parse(fs.readFileSync(path.join(root, 'ui/fr.json'), 'utf8'));
     const mode = fs.readFileSync(path.join(root, 'js/modes/rankorder.js'), 'utf8');
-    assert.match(html, /onclick="openRankOrder\('area'\)"/);
-    assert.match(html, /onclick="openRankOrder\('pop'\)"/);
+    // Les deux jeux se lancent depuis le panneau des jeux de géographie (js/geoLaunchCore.js).
+    const launch = require('../js/geoLaunchCore.js');
+    ['area', 'pop'].forEach(metric => {
+        const g = launch.game('geoquiz.' + metric);
+        assert.ok(g && g.start === 'openRankOrder' && g.form === metric, metric);
+    });
     ['ro-status', 'ro-play', 'ro-end', 'ro-options', 'ro-feedback', 'ro-reveal', 'ro-next', 'ro-reset', 'ro-sequence'].forEach(id => assert.match(html, new RegExp('id="' + id + '"'), id));
     assert.ok(html.indexOf('<script src="js/rankOrderCore.js">') < html.indexOf('<script src="js/modes/rankorder.js">'));
     assert.match(sw, /\.\/js\/rankOrderCore\.js/);

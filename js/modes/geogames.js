@@ -81,14 +81,8 @@ function ggEl(id) { return document.getElementById('gg-' + id); }
 function openGeoGamesMenu(from) {
     if (from) ggReturn = from;
     showScreen('screen-geogames', 'forward');
-    geoGamesRenderSettings();
+    geoLaunchRenderMenu('geogames');
     ggShowPanel('menu');
-}
-
-// Les réglages du menu : ceux du Quiz des pays, affichés ici aussi (zone, difficulté, chrono).
-function geoGamesRenderSettings() {
-    if (!ggEl('zone')) return;
-    geoQuizRenderCommonSettings('gg');
 }
 
 // Un seul panneau visible à la fois : le menu, l'état d'attente, la partie, ou le score.

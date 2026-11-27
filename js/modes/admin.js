@@ -86,72 +86,22 @@ function openAdminMenu(from) {
     adStopTimer();
     adFill = null;
     showScreen('screen-admin', 'forward');
-    adminRenderSettings();
+    geoLaunchRenderMenu('admin');
     adShowPanel('menu');
-    adLoad(adCountry).then(ok => { if (ok) adminRenderSettings(); });
-}
-
-// Le pays (puces), la difficulté et le chrono (puces du Quiz des pays).
-function adminRenderSettings() {
-    if (!adEl('level')) return;
-    const prefs = geoQuizPrefsNow();
-    const core = GeoQuizSessionCore;
-    geoQuizFillChips('ad-level', Object.keys(core.LEVELS).map(k => ({ value: k, label: t('geoquiz.level_' + k) })), 'level', prefs.level);
-    geoQuizFillChips('ad-timer-choice', core.TIMERS.map(s => ({ value: s, label: t('geoquiz.timer_' + s) })), 'timer', prefs.timer);
-    const areaChips = list => list.map(cc => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'geoquiz-chip';
-        btn.textContent = t('admin.country_' + cc);
-        btn.setAttribute('aria-pressed', cc === adCountry ? 'true' : 'false');
-        btn.onclick = () => adminSetCountry(cc);
-        return btn;
-    });
-    adEl('country').replaceChildren(...areaChips(AdminCore.COUNTRIES));
-    adEl('continent').replaceChildren(...areaChips(AdminCore.CONTINENTS));
-    adRenderFillSettings();
-    adEl('country-hint').textContent = adIndexes[adCountry]
-        ? t('admin.country_hint', { n: adIndexes[adCountry].items.length, units: t('admin.units_' + adCountry) })
-        : '';
-}
-
-// Le niveau de « Remplir la carte » (puces), le nombre d'erreurs permises et le meilleur résultat du pays.
-function adRenderFillSettings() {
-    adEl('fillmode').replaceChildren(...AdminCore.FILL_MODES.map(mode => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'geoquiz-chip';
-        btn.textContent = t('admin.fillmode_' + mode);
-        btn.setAttribute('aria-pressed', mode === adFillMode ? 'true' : 'false');
-        btn.onclick = () => adminSetFillMode(mode);
-        return btn;
-    }));
-    const index = adIndexes[adCountry];
-    if (!index) { adEl('fillmode-hint').textContent = ''; adEl('fill-best').textContent = ''; return; }
-    const n = index.items.length;
-    const budget = AdminCore.fillBudget(adFillMode, n);
-    adEl('fillmode-hint').textContent = budget === null ? t('admin.fillmode_hint_training') : t('admin.fillmode_hint', { max: budget, n: n });
-    const best = adFillBestFor(adCountry, adFillMode);
-    adEl('fill-best').textContent = !best ? '' : best.complete
-        ? t('admin.fill_best_won', { time: adClock(best.seconds), n: best.mistakes })
-        : t('admin.fill_best_part', { found: best.found, total: best.total });
+    adLoad(adCountry).then(ok => { if (ok) geoLaunchRefresh(); });
 }
 
 function adminSetFillMode(mode) {
     adFillMode = mode;
     try { localStorage.setItem(AD_FILL_MODE_KEY, mode); } catch (e) { /* sans importance */ }
-    adRenderFillSettings();
-    const kept = document.querySelector('#ad-fillmode .geoquiz-chip[aria-pressed="true"]');
-    if (kept) kept.focus({ preventScroll: true });
+    geoLaunchRefresh();
 }
 
 function adminSetCountry(cc) {
     adCountry = cc;
     try { localStorage.setItem(AD_COUNTRY_KEY, cc); } catch (e) { /* sans importance */ }
-    adminRenderSettings();
-    adLoad(cc).then(ok => { if (ok) adminRenderSettings(); });
-    const kept = document.querySelector('#ad-country .geoquiz-chip[aria-pressed="true"], #ad-continent .geoquiz-chip[aria-pressed="true"]');
-    if (kept) kept.focus({ preventScroll: true });
+    geoLaunchRefresh();
+    adLoad(cc).then(ok => { if (ok) geoLaunchRefresh(); });
 }
 
 function adShowPanel(which) {

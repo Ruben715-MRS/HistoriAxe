@@ -31,24 +31,8 @@ let wqTimerStart = 0;
 function openWritingQuizMenu(from) {
     if (from) wqReturn = from;
     showScreen('screen-writingquiz', 'forward');
-    writingQuizRenderSettings();
+    geoLaunchRenderMenu('writingquiz');
     wqShowPanel('menu');
-}
-
-function writingQuizRenderSettings() {
-    const scopes = WritingQuizCore.SCOPES.map(key => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'geoquiz-chip';
-        btn.dataset.pref = 'scope';
-        btn.textContent = t('writingquiz.scope_' + key);
-        btn.setAttribute('aria-pressed', key === wqScope ? 'true' : 'false');
-        btn.onclick = () => { wqScope = key; writingQuizRenderSettings(); const kept = document.querySelector('#wq-scope .geoquiz-chip[aria-pressed="true"]'); if (kept) kept.focus({ preventScroll: true }); };
-        return btn;
-    });
-    document.getElementById('wq-scope').replaceChildren(...scopes);
-    const prefs = geoQuizPrefsNow();
-    geoQuizFillChips('wq-timer-choice', GeoQuizSessionCore.TIMERS.map(s => ({ value: s, label: t('geoquiz.timer_' + s) })), 'timer', prefs.timer);
 }
 
 function openWritingQuizGame(form) {

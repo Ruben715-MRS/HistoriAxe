@@ -63,36 +63,14 @@ function cityPhotoLoad() {
 function openCitiesMenu(from) {
     if (from) cityGameReturn = from;
     showScreen('screen-cities', 'forward');
-    cityGameRenderSettings();
+    geoLaunchRenderMenu('cities');
     cityGameShowPanel('menu');
 }
 
-// Les réglages du menu : ceux du Quiz des pays, affichés ici aussi (zone, difficulté, chrono).
-function cityGameRenderSettings() {
-    geoQuizRenderCommonSettings('cities');
-    cityGameRenderPeriods();
-}
-
-// Les périodes de « Ville de l'histoire » : un choix, gardé pendant la session.
-function cityGameRenderPeriods() {
-    const chips = CityHistoryCore.PERIODS.map(p => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'geoquiz-chip';
-        btn.dataset.pref = 'period';
-        btn.textContent = t('cities.period_' + p.key);
-        btn.setAttribute('aria-pressed', p.key === cityGamePeriod ? 'true' : 'false');
-        btn.onclick = () => cityGameSetPeriod(p.key);
-        return btn;
-    });
-    document.getElementById('cities-period').replaceChildren(...chips);
-}
-
+// « Ville de l'histoire » : la période des faits, choisie dans le panneau de lancement et gardée pendant la session.
 function cityGameSetPeriod(key) {
     cityGamePeriod = key;
-    cityGameRenderPeriods();
-    const kept = document.querySelector('#cities-period .geoquiz-chip[aria-pressed="true"]');
-    if (kept) kept.focus({ preventScroll: true });
+    geoLaunchRefresh();
 }
 
 // Ouvre une partie de la forme donnée (depuis le menu des villes).

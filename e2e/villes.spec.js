@@ -1,7 +1,7 @@
 // Villes du monde (js/modes/cities.js) : la place dans la Salle de jeux, puis les cinq jeux. Le moteur de questions est testé dans
 // tests/cityGameCore.test.js et tests/cityHistoryCore.test.js ; ici, l'enchaînement des écrans, la carte, et les erreurs JavaScript.
 
-const { test, expect, visibleScreen } = require('./fixtures');
+const { test, expect, visibleScreen, launchGeoGame, reglageChip } = require('./fixtures');
 
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
@@ -17,8 +17,13 @@ async function openCities(page) {
     expect(await visibleScreen(page)).toBe('screen-cities');
 }
 
-async function startGame(page, label) {
-    await page.locator('#cities-menu .btn', { hasText: label }).click();
+// Les jeux se lancent par le panneau commun des jeux de géographie (js/app/geo-launch.js).
+const GAMES = {
+    'Capitale ou plus grande ville': 'cities.capital', 'Quelle ville est la plus au nord': 'cities.latitude', 'Touchez la ville': 'cities.touch',
+    'Classer les villes': 'cities.order', 'Quelle est cette ville': 'cities.photo', "Villes de l'histoire": 'cities.history'
+};
+async function startGame(page, label, reglages = []) {
+    await launchGeoGame(page, GAMES[label], reglages);
     await page.locator('#cities-play').waitFor({ state: 'visible' });
 }
 
@@ -36,11 +41,12 @@ test('« Villes du monde » est une carte de « Jeux géographiques », premièr
     expect(sections[0]).toBe('Jeux géographiques');
     expect(sections).not.toContain('Villes du monde');
     const cards = await page.locator('#screen-arcade .games-section').first().locator('.arcade-card strong').allTextContents();
-    expect(cards).toEqual(['Quiz des pays', 'Villes du monde', 'Relief : où est… ?', 'Quiz des écritures']);
+    expect(cards).toEqual(['Quiz des pays', 'Villes du monde', 'Relief : où est… ?', 'Régions du monde', 'Régions et départements', 'Défis cartes et repères', 'Quiz des écritures']);
     await page.locator('.arcade-card', { hasText: 'Villes du monde' }).click();
-    await expect(page.locator('#cities-menu .btn')).toHaveText([
-        'Capitale ou plus grande ville ?', 'Quelle ville est la plus au nord ?', 'Touchez la ville sur la carte',
-        'Classer les villes par population', 'Quelle est cette ville ? (photo)', "Villes de l'histoire"
+    // Les six jeux, rangés par façon de jouer.
+    await expect(page.locator('#geolaunch-cities .gl-group-title')).toHaveText(['Situer', 'Reconnaître', 'Nommer', 'Comparer']);
+    await expect(page.locator('#geolaunch-cities .gl-card strong')).toHaveText([
+        'Les villes', "Villes de l'histoire", 'Les villes en photo', 'Capitale ou plus grande ville ?', 'La plus au nord', 'Classer par population'
     ]);
     // « Retour » ramène à la Salle de jeux.
     await page.locator('#screen-cities .back-btn').click();
@@ -80,21 +86,25 @@ test('quelle ville est la plus au nord (ou au sud) : dix bonnes réponses, 1 000
 test('réglages partagés avec le Quiz des pays : zone et chrono, bonus de vitesse, temps écoulé = erreur', async ({ page }) => {
     await openCities(page);
     await expect(page.locator('#cities-timer')).toBeHidden();
-    await page.locator('#cities-zone .geoquiz-chip', { hasText: 'Afrique' }).click();
-    await page.locator('#cities-timer-choice .geoquiz-chip', { hasText: '3 s' }).click();
-    await expect(page.locator('#cities-zone .geoquiz-chip', { hasText: 'Afrique' })).toHaveAttribute('aria-pressed', 'true');
+    await launchGeoGame(page, 'cities.capital', [['zone', 'Afrique'], ['pace', '3 s']], { jouer: false });
+    await expect(reglageChip(page, 'zone', 'Afrique')).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('Escape');
     // Le Quiz des pays a les mêmes réglages.
     await page.locator('#screen-cities .back-btn').click();
     await page.locator('.arcade-card', { hasText: 'Quiz des pays' }).click();
-    await expect(page.locator('#geoquiz-zone .geoquiz-chip', { hasText: 'Afrique' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#geoquiz-timer-choice .geoquiz-chip', { hasText: '3 s' })).toHaveAttribute('aria-pressed', 'true');
-    await page.locator('#geoquiz-zone .geoquiz-chip', { hasText: 'Monde' }).click();
+    await launchGeoGame(page, 'geoquiz.flag', [], { jouer: false });
+    await expect(reglageChip(page, 'zone', 'Afrique')).toHaveAttribute('aria-pressed', 'true');
+    await expect(reglageChip(page, 'pace', '3 s')).toHaveAttribute('aria-pressed', 'true');
+    await reglageChip(page, 'zone', 'Monde').click();
+    await page.keyboard.press('Escape');
     await page.locator('#screen-geoquiz .back-btn').click();
     await page.locator('.arcade-card', { hasText: 'Villes du monde' }).click();
     expect(await visibleScreen(page)).toBe('screen-cities');
-    await expect(page.locator('#cities-zone .geoquiz-chip', { hasText: 'Monde' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#cities-timer-choice .geoquiz-chip', { hasText: '3 s' })).toHaveAttribute('aria-pressed', 'true');
-    await page.locator('#cities-zone .geoquiz-chip', { hasText: 'Afrique' }).click();
+    await launchGeoGame(page, 'cities.capital', [], { jouer: false });
+    await expect(reglageChip(page, 'zone', 'Monde')).toHaveAttribute('aria-pressed', 'true');
+    await expect(reglageChip(page, 'pace', '3 s')).toHaveAttribute('aria-pressed', 'true');
+    await reglageChip(page, 'zone', 'Afrique').click();
+    await page.keyboard.press('Escape');
     await startGame(page, 'Capitale ou plus grande ville');
     await expect(page.locator('#cities-timer')).toBeVisible();
     // Une réponse juste tout de suite : 100 pts plus un bonus de vitesse (3 secondes accordées).
@@ -194,10 +204,14 @@ test('ville de l’histoire : le titre ne nomme jamais la ville, la description 
 
 test('ville de l’histoire, période : le choix est gardé, et chaque fait tiré est de la période demandée', async ({ page }) => {
     await openCities(page);
-    await expect(page.locator('#cities-period .geoquiz-chip', { hasText: 'Toutes' })).toHaveAttribute('aria-pressed', 'true');
-    await page.locator('#cities-period .geoquiz-chip', { hasText: 'Antiquité' }).click();
-    await expect(page.locator('#cities-period .geoquiz-chip', { hasText: 'Antiquité' })).toHaveAttribute('aria-pressed', 'true');
-    await startGame(page, "Villes de l'histoire");
+    await launchGeoGame(page, 'cities.history', [], { jouer: false });
+    await expect(reglageChip(page, 'period', 'Toutes')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('#geolaunch-sheet [data-row="period"] .geoquiz-chip', { hasText: 'Antiquité' }).click();
+    await expect(page.locator('#geolaunch-sheet [data-row="period"] .geoquiz-chip', { hasText: 'Antiquité' })).toHaveAttribute('aria-pressed', 'true');
+    // La ligne « Où ? » n'a pas de sens ici : le fait tiré donne le lieu.
+    await expect(page.locator('#geolaunch-sheet [data-row="zone"]')).toHaveCount(0);
+    await page.locator('#geolaunch-play').click();
+    await page.locator('#cities-play').waitFor({ state: 'visible' });
     await page.waitForFunction(() => typeof cityMapReady !== 'undefined' && cityMapReady === true);
     const years = await page.evaluate(() => cityGameQuestions.map(q => q.year));
     expect(years.length).toBeGreaterThan(0);

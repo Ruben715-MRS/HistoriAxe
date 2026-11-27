@@ -14567,6 +14567,138 @@ body[data-view-profile="religieux"] .league-btn {
     .auto-next-pending::after { animation: none; transform: scaleX(1); opacity: 0.3; }
 }
 
+/* =========================================================================
+   LANCEUR DES JEUX DE GÉOGRAPHIE (js/app/geo-launch.js) : menus rangés par façon de jouer, panneau de lancement
+   ========================================================================= */
+:root {
+    --gl-accent: #0b7a6e;
+    --gl-soft: #e2f3f0;
+    --gl-land: #c4d8d3;
+    --gl-land-line: #ffffff;
+    --gl-chip: #ffffff;
+    --gl-line: #9fb5b0;
+    --gl-pin: #e04b3c;
+    --gl-button: #0b7a6e;
+}
+:root[data-theme="dark"] {
+    --gl-accent: #4fc7b6;
+    --gl-soft: #15312e;
+    --gl-land: #2e5450;
+    --gl-land-line: #15312e;
+    --gl-chip: #1e2a38;
+    --gl-line: #5d7f79;
+    --gl-pin: #ff7a6b;
+}
+.gl-menu { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 22px; margin: 6px 0 14px; }
+.gl-group { display: flex; flex-direction: column; gap: 6px; }
+.gl-group-title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 17px; font-weight: 800; color: var(--text-dark); }
+.gl-icon { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--gl-accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.gl-group-rule { margin: 0 0 4px; font-size: 13px; line-height: 1.4; color: var(--muted-text); }
+.gl-cards { display: flex; flex-direction: column; gap: 8px; }
+.gl-card {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    padding: 12px 14px; border: 1px solid var(--border-soft); border-radius: 14px;
+    background: var(--surface); color: var(--text-dark); font: inherit; text-align: left; cursor: pointer;
+    box-shadow: var(--card-shadow);
+}
+.gl-card:focus-visible { outline: 3px solid var(--gl-accent); outline-offset: 2px; }
+.gl-card-text { flex: 1; min-width: 0; }
+.gl-card-text strong { display: block; font-size: 15px; }
+.gl-card-text small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--muted-text); }
+.gl-card-go { flex: none; font-size: 24px; line-height: 1; color: var(--muted-text); }
+
+.gl-sheet { position: fixed; inset: 0; z-index: 10050; }
+.gl-sheet.hidden { display: none; }
+.gl-scrim { position: absolute; inset: 0; background: rgba(8, 14, 26, 0.5); }
+.gl-panel {
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: min(100%, 560px); max-height: 92vh; max-height: 92dvh; overflow-y: auto; box-sizing: border-box;
+    display: flex; flex-direction: column; gap: 12px;
+    padding: 16px max(18px, env(safe-area-inset-left, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-right, 0px));
+    border-radius: 22px 22px 0 0; background: var(--bg-color); color: var(--text-dark);
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+    animation: gl-up 0.22s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@keyframes gl-up { from { transform: translate(-50%, 40px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+.gl-head { display: flex; align-items: flex-start; gap: 10px; }
+.gl-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gl-eyebrow { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gl-accent); }
+.gl-eyebrow.hidden { display: none; }
+.gl-eyebrow .gl-icon { width: 16px; height: 16px; }
+.gl-title { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.2; }
+.gl-close { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-soft); background: var(--surface); color: var(--text-dark); font-size: 22px; line-height: 1; cursor: pointer; }
+.gl-preview { height: 116px; border-radius: 14px; background: var(--gl-soft); overflow: hidden; flex: none; }
+.gl-preview svg { width: 100%; height: 100%; display: block; }
+.gl-rule { margin: 0; font-size: 14px; line-height: 1.45; }
+.gl-rows { display: flex; flex-direction: column; gap: 12px; }
+.gl-row { display: flex; flex-direction: column; gap: 6px; }
+.gl-row-title { margin: 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-text); }
+.gl-row-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted-text); }
+.gl-row-hint { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted-text); }
+.gl-row .geoquiz-chip:disabled { opacity: 0.4; cursor: not-allowed; }
+.gl-play { position: sticky; bottom: 0; margin-top: 4px; background: var(--gl-button); color: #fff; box-shadow: 0 -8px 14px var(--bg-color); }
+
+/* Aperçus animés */
+.gl-pv-land { fill: var(--gl-land); stroke: var(--gl-land-line); stroke-width: 0.8; }
+.gl-pv-target { animation: gl-target 3.6s ease-in-out infinite; }
+@keyframes gl-target { 0%, 38% { fill: var(--gl-land); } 48%, 85% { fill: var(--gl-accent); } 100% { fill: var(--gl-land); } }
+.gl-pv-bubble { fill: var(--gl-chip); stroke: var(--gl-line); }
+.gl-pv-text { fill: var(--text-dark); font-family: var(--font-main); }
+.gl-pv-pinbody { fill: var(--gl-pin); }
+.gl-pv-pindot { fill: #fff; }
+.gl-pv-pin { animation: gl-pin 3.6s cubic-bezier(0.3, 1.4, 0.5, 1) infinite; }
+@keyframes gl-pin { 0% { transform: translateY(-50px); opacity: 0; } 20% { opacity: 1; } 35%, 85% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+.gl-pv-ring { fill: none; stroke: var(--gl-accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: gl-ring 3.6s ease-out infinite; }
+@keyframes gl-ring { 0%, 36% { transform: scale(0.2); opacity: 0; } 40% { opacity: 0.9; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+.gl-pv-shape { fill: var(--gl-accent); transform-box: fill-box; transform-origin: center; animation: gl-shape 4s ease-in-out infinite; }
+@keyframes gl-shape { 0% { transform: scale(0.6) rotate(-14deg); opacity: 0; } 18%, 100% { transform: none; opacity: 1; } }
+.gl-pv-opt rect:first-child { fill: var(--gl-chip); stroke: var(--gl-line); }
+.gl-pv-line { fill: var(--gl-line); }
+.gl-pv-opt { animation: gl-fade 4s ease infinite; }
+.gl-pv-ok rect:first-child { animation: gl-ok 4s ease infinite; }
+@keyframes gl-fade { 0%, 30% { opacity: 0; } 38%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes gl-ok { 0%, 55% { stroke: var(--gl-line); stroke-width: 1; } 62%, 92% { stroke: var(--gl-accent); stroke-width: 2.5; } 100% { stroke: var(--gl-line); } }
+.gl-pv-input { fill: var(--gl-chip); stroke: var(--gl-line); }
+.gl-pv-cover { fill: var(--gl-chip); }
+.gl-pv-caret { fill: var(--gl-accent); }
+.gl-pv-type { animation: gl-type 4s steps(8, end) infinite; }
+@keyframes gl-type { 0%, 15% { transform: translateX(0); } 70%, 100% { transform: translateX(72px); } }
+.gl-pv-check circle { fill: var(--gl-accent); }
+.gl-pv-check path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.gl-pv-check { animation: gl-check 4s ease infinite; }
+@keyframes gl-check { 0%, 72% { opacity: 0; } 78%, 95% { opacity: 1; } 100% { opacity: 0; } }
+.gl-pv-bar { fill: var(--gl-accent); }
+.gl-pv-bartext { fill: #fff; font-family: var(--font-main); }
+.gl-pv-b1 { animation: gl-b1 4.5s ease-in-out infinite; }
+.gl-pv-b2, .gl-pv-b3 { animation: gl-b2 4.5s ease-in-out infinite; }
+@keyframes gl-b1 { 0%, 30% { transform: none; } 50%, 90% { transform: translateY(74px); } 100% { transform: none; } }
+@keyframes gl-b2 { 0%, 30% { transform: none; } 50%, 90% { transform: translateY(-37px); } 100% { transform: none; } }
+.gl-pv-dot { fill: var(--gl-accent); }
+.gl-pv-clue { animation: gl-clue 5s ease infinite; }
+.gl-pv-c2 { animation-delay: 0.7s; }
+.gl-pv-c3 { animation-delay: 1.4s; }
+@keyframes gl-clue { 0%, 8% { opacity: 0; transform: translateX(-8px); } 15%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.gl-pv-glass { fill: var(--gl-chip); fill-opacity: 0.6; stroke: var(--text-dark); stroke-width: 4; }
+.gl-pv-handle { stroke: var(--text-dark); stroke-width: 6; stroke-linecap: round; }
+.gl-pv-lens { animation: gl-lens 5s ease-in-out infinite; }
+@keyframes gl-lens { 0%, 100% { transform: none; } 30% { transform: translate(-16px, 8px); } 60% { transform: translate(4px, 16px); } }
+.gl-pv-arc { fill: none; stroke: var(--text-dark); stroke-width: 2; stroke-dasharray: 5 4; }
+.gl-pv-track { fill: var(--gl-land); }
+.gl-pv-thumb circle { fill: var(--gl-accent); stroke: #fff; stroke-width: 2; }
+.gl-pv-thumb { animation: gl-thumb 4s ease-in-out infinite; }
+@keyframes gl-thumb { 0%, 30% { transform: none; } 75%, 100% { transform: translateX(70px); } }
+.gl-pv-fill { animation: gl-fill 6s ease infinite; animation-delay: calc(var(--i) * 0.28s); fill: var(--gl-accent); }
+@keyframes gl-fill { 0% { fill: var(--gl-land); } 6%, 85% { fill: var(--gl-accent); } 100% { fill: var(--gl-land); } }
+.gl-pv-mix rect { fill: var(--gl-chip); stroke: var(--gl-line); }
+.gl-pv-mixicon { fill: none; stroke: var(--gl-accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.gl-pv-mix { animation: gl-mix 4s ease infinite; animation-delay: calc(var(--i) * 1s); }
+@keyframes gl-mix { 0%, 25% { opacity: 1; } 30%, 100% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+    .gl-panel, .gl-preview * { animation: none !important; }
+    .gl-pv-target { fill: var(--gl-accent); }
+    .gl-pv-type { display: none; }
+}
+
 /* =====================================================================
    MOUVEMENT — apparitions et transitions partagées (js/app/motion.js)
    Un seul tempérament pour toute l'app : les choses ne « surgissent » pas,

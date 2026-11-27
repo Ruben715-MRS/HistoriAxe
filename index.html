@@ -2039,34 +2039,8 @@
         <h2 class="header-title" data-i18n="cities.title">Villes du monde</h2>
         <p class="tool-msg" id="cities-status" role="status"></p>
         <div id="cities-menu" class="geoquiz-menu">
-            <p class="modes-header-subtitle" data-i18n="cities.menu_intro">Cinq jeux sur les villes du monde, avec les réglages du Quiz des pays.</p>
-            <div class="geoquiz-settings">
-                <div class="geoquiz-setting" role="group" aria-labelledby="cities-zone-title">
-                    <h3 class="geoquiz-setting-title" id="cities-zone-title" data-i18n="geoquiz.zone_title">Zone</h3>
-                    <div class="geoquiz-chips" id="cities-zone"></div>
-                </div>
-                <div class="geoquiz-setting" role="group" aria-labelledby="cities-level-title">
-                    <h3 class="geoquiz-setting-title" id="cities-level-title" data-i18n="geoquiz.level_title">Difficulté</h3>
-                    <div class="geoquiz-chips" id="cities-level"></div>
-                    <p class="tool-small" id="cities-level-hint"></p>
-                </div>
-                <div class="geoquiz-setting" role="group" aria-labelledby="cities-timer-title">
-                    <h3 class="geoquiz-setting-title" id="cities-timer-title" data-i18n="geoquiz.timer_title">Chrono (temps accordé par question)</h3>
-                    <div class="geoquiz-chips" id="cities-timer-choice"></div>
-                    <p class="tool-small" data-i18n="geoquiz.timer_hint">Sans chrono, on prend son temps. Avec un chrono, chaque question a un temps limité ; répondre vite rapporte un bonus de vitesse, d'autant plus grand que le temps accordé est court. Il ne s'applique ni à la Rafale, ni à la Survie, ni au Pays mystère.</p>
-                </div>
-                <div class="geoquiz-setting" role="group" aria-labelledby="cities-period-title">
-                    <h3 class="geoquiz-setting-title" id="cities-period-title" data-i18n="cities.period_title">Période (Villes de l’histoire)</h3>
-                    <div class="geoquiz-chips" id="cities-period"></div>
-                    <p class="tool-small" data-i18n="cities.period_hint">Le fait tiré est pris dans cette période. Les périodes ont moins de faits que « Toutes » : une partie peut être plus courte.</p>
-                </div>
-            </div>
-            <button type="button" class="btn" onclick="openCityGame('capital')" data-i18n="cities.menu_capital">Capitale ou plus grande ville ?</button>
-            <button type="button" class="btn" onclick="openCityGame('latitude')" data-i18n="cities.menu_latitude">Quelle ville est la plus au nord ?</button>
-            <button type="button" class="btn" onclick="openCityGame('touch')" data-i18n="cities.menu_touch">Touchez la ville sur la carte</button>
-            <button type="button" class="btn" onclick="openCityGame('order')" data-i18n="cities.menu_order">Classer les villes par population</button>
-            <button type="button" class="btn" onclick="openCityGame('photo')" data-i18n="cities.menu_photo">Quelle est cette ville ? (photo)</button>
-            <button type="button" class="btn" onclick="openCityGame('history')" data-i18n="cities.menu_history">Villes de l'histoire</button>
+            <p class="modes-header-subtitle" data-i18n="cities.menu_intro">Six jeux sur les villes du monde, rangés par façon de jouer.</p>
+            <div class="gl-menu" id="geolaunch-cities"></div>
         </div>
         <div id="cities-play" class="geoquiz-play hidden">
             <div class="cities-bar">
@@ -2120,38 +2094,7 @@
         <p class="tool-msg" id="ad-status" role="status"></p>
         <div id="ad-menu" class="geoquiz-menu">
             <p class="modes-header-subtitle" data-i18n="admin.menu_intro">Quatre jeux sur les États, les Länder, les provinces et les régions de cinq pays, et sur les pays des cinq continents.</p>
-            <div class="geoquiz-settings">
-                <div class="geoquiz-setting" role="group" aria-labelledby="ad-country-title">
-                    <h3 class="geoquiz-setting-title" id="ad-country-title" data-i18n="admin.country_title">Régions d'un pays</h3>
-                    <div class="geoquiz-chips" id="ad-country"></div>
-                    <h3 class="geoquiz-setting-title" id="ad-continent-title" data-i18n="admin.continent_title">Pays d'un continent</h3>
-                    <div class="geoquiz-chips" id="ad-continent" role="group" aria-labelledby="ad-continent-title"></div>
-                    <p class="tool-small" id="ad-country-hint"></p>
-                </div>
-                <div class="geoquiz-setting" role="group" aria-labelledby="ad-level-title">
-                    <h3 class="geoquiz-setting-title" id="ad-level-title" data-i18n="geoquiz.level_title">Difficulté</h3>
-                    <div class="geoquiz-chips" id="ad-level"></div>
-                    <p class="tool-small" data-i18n="admin.level_note">Toutes les zones du pays sont posées, quelle que soit la difficulté ; en difficile, les fausses réponses sont les zones voisines.</p>
-                </div>
-                <div class="geoquiz-setting" role="group" aria-labelledby="ad-timer-title">
-                    <h3 class="geoquiz-setting-title" id="ad-timer-title" data-i18n="geoquiz.timer_title">Chrono (temps accordé par question)</h3>
-                    <div class="geoquiz-chips" id="ad-timer-choice"></div>
-                    <p class="tool-small" data-i18n="geoquiz.timer_hint">Sans chrono, on prend son temps. Avec un chrono, chaque question a un temps limité ; répondre vite rapporte un bonus de vitesse, d'autant plus grand que le temps accordé est court. Il ne s'applique ni à la Rafale, ni à la Survie, ni au Pays mystère.</p>
-                </div>
-            </div>
-            <h3 class="geoquiz-setting-title" data-i18n="admin.fill_group">Remplir la carte</h3>
-            <p class="tool-small" data-i18n="admin.fill_intro">Trouvez toutes les zones du pays, une par une : celles que vous trouvez restent colorées jusqu'à ce que la carte soit complète.</p>
-            <div class="geoquiz-setting" role="group" aria-labelledby="ad-fillmode-title">
-                <h3 class="geoquiz-setting-title" id="ad-fillmode-title" data-i18n="admin.fillmode_title">Niveau</h3>
-                <div class="geoquiz-chips" id="ad-fillmode"></div>
-                <p class="tool-small" id="ad-fillmode-hint"></p>
-                <p class="tool-small" id="ad-fill-best"></p>
-            </div>
-            <button type="button" class="btn" onclick="openAdminFill()" data-i18n="admin.menu_fill">Remplir la carte</button>
-            <h3 class="geoquiz-setting-title" data-i18n="admin.questions_group">Questions</h3>
-            <button type="button" class="btn" onclick="openAdminGame('locate')" data-i18n="admin.menu_locate">Touchez la zone sur la carte</button>
-            <button type="button" class="btn" onclick="openAdminGame('shape')" data-i18n="admin.menu_shape">Quelle est cette zone ? (le contour)</button>
-            <button type="button" class="btn" onclick="openAdminGame('capital')" data-i18n="admin.menu_capital">Les capitales</button>
+            <div class="gl-menu" id="geolaunch-admin"></div>
         </div>
         <div id="ad-play" class="geoquiz-play hidden">
             <div class="cities-bar">
@@ -2202,33 +2145,7 @@
         <p class="tool-msg" id="fr-status" role="status"></p>
         <div id="fr-menu" class="geoquiz-menu">
             <p class="modes-header-subtitle" data-i18n="france.menu_intro">Sept jeux sur les départements, les préfectures et les régions de France.</p>
-            <div class="geoquiz-settings">
-                <div class="geoquiz-setting">
-                    <label class="geoquiz-setting-title" for="fr-scope" data-i18n="france.scope_title">Territoire</label>
-                    <select id="fr-scope" class="tool-input" onchange="franceSetScope(this.value)"></select>
-                    <p class="tool-small" data-i18n="france.scope_note">Les jeux « Touchez… » ne portent que sur la métropole : l'outre-mer est trop loin pour tenir sur la même carte.</p>
-                </div>
-                <div class="geoquiz-setting" role="group" aria-labelledby="fr-level-title">
-                    <h3 class="geoquiz-setting-title" id="fr-level-title" data-i18n="geoquiz.level_title">Difficulté</h3>
-                    <div class="geoquiz-chips" id="fr-level"></div>
-                    <p class="tool-small" id="fr-level-hint"></p>
-                    <p class="tool-small" data-i18n="france.level_note">La difficulté borne les départements aux plus peuplés ; en difficile, les fausses réponses sont les départements voisins.</p>
-                </div>
-                <div class="geoquiz-setting" role="group" aria-labelledby="fr-timer-title">
-                    <h3 class="geoquiz-setting-title" id="fr-timer-title" data-i18n="geoquiz.timer_title">Chrono (temps accordé par question)</h3>
-                    <div class="geoquiz-chips" id="fr-timer-choice"></div>
-                    <p class="tool-small" data-i18n="geoquiz.timer_hint">Sans chrono, on prend son temps. Avec un chrono, chaque question a un temps limité ; répondre vite rapporte un bonus de vitesse, d'autant plus grand que le temps accordé est court. Il ne s'applique ni à la Rafale, ni à la Survie, ni au Pays mystère.</p>
-                </div>
-            </div>
-            <h3 class="geoquiz-setting-title" data-i18n="france.group_deps">Les départements</h3>
-            <button type="button" class="btn" onclick="openFranceGame('dep_locate')" data-i18n="france.menu_dep_locate">Touchez le département sur la carte</button>
-            <button type="button" class="btn" onclick="openFranceGame('dep_shape')" data-i18n="france.menu_dep_shape">Quel est ce département ? (le contour)</button>
-            <button type="button" class="btn" onclick="openFranceGame('dep_code')" data-i18n="france.menu_dep_code">Les numéros : 56, 2A, 31…</button>
-            <button type="button" class="btn" onclick="openFranceGame('dep_pref')" data-i18n="france.menu_dep_pref">Les préfectures</button>
-            <button type="button" class="btn" onclick="openFranceGame('dep_region')" data-i18n="france.menu_dep_region">Dans quelle région ?</button>
-            <h3 class="geoquiz-setting-title" data-i18n="france.group_regs">Les régions</h3>
-            <button type="button" class="btn" onclick="openFranceGame('reg_locate')" data-i18n="france.menu_reg_locate">Touchez la région sur la carte</button>
-            <button type="button" class="btn" onclick="openFranceGame('reg_shape')" data-i18n="france.menu_reg_shape">Quelle est cette région ? (le contour)</button>
+            <div class="gl-menu" id="geolaunch-france"></div>
         </div>
         <div id="fr-play" class="geoquiz-play hidden">
             <div class="cities-bar">
@@ -2270,42 +2187,8 @@
         <h2 class="header-title" data-i18n="geogames.title">Défis cartes et repères</h2>
         <p class="tool-msg" id="gg-status" role="status"></p>
         <div id="gg-menu" class="geoquiz-menu">
-            <p class="modes-header-subtitle" data-i18n="geogames.menu_intro">Douze défis sur les cartes, les distances, les fuseaux horaires, le relief, les noms d'hier et l'histoire, avec les réglages du Quiz des pays.</p>
-            <div class="geoquiz-settings">
-                <div class="geoquiz-setting" role="group" aria-labelledby="gg-zone-title">
-                    <h3 class="geoquiz-setting-title" id="gg-zone-title" data-i18n="geoquiz.zone_title">Zone</h3>
-                    <div class="geoquiz-chips" id="gg-zone"></div>
-                    <p class="tool-small" data-i18n="geogames.zone_note">La zone ne concerne que les silhouettes, les distances et les fuseaux horaires.</p>
-                </div>
-                <div class="geoquiz-setting" role="group" aria-labelledby="gg-level-title">
-                    <h3 class="geoquiz-setting-title" id="gg-level-title" data-i18n="geoquiz.level_title">Difficulté</h3>
-                    <div class="geoquiz-chips" id="gg-level"></div>
-                    <p class="tool-small" id="gg-level-hint"></p>
-                </div>
-                <div class="geoquiz-setting" role="group" aria-labelledby="gg-timer-title">
-                    <h3 class="geoquiz-setting-title" id="gg-timer-title" data-i18n="geoquiz.timer_title">Chrono (temps accordé par question)</h3>
-                    <div class="geoquiz-chips" id="gg-timer-choice"></div>
-                    <p class="tool-small" data-i18n="geoquiz.timer_hint">Sans chrono, on prend son temps. Avec un chrono, chaque question a un temps limité ; répondre vite rapporte un bonus de vitesse, d'autant plus grand que le temps accordé est court. Il ne s'applique ni à la Rafale, ni à la Survie, ni au Pays mystère.</p>
-                </div>
-            </div>
-            <h3 class="geoquiz-setting-title" data-i18n="geogames.group_silhouette">Silhouettes</h3>
-            <button type="button" class="btn" onclick="openGeoGame('name')" data-i18n="geogames.menu_name">Quel est ce pays ? (le contour)</button>
-            <button type="button" class="btn" onclick="openGeoGame('bigger')" data-i18n="geogames.menu_bigger">Plus étendu : lequel des deux pays ?</button>
-            <h3 class="geoquiz-setting-title" data-i18n="geogames.group_distance">Distance à l'estime</h3>
-            <button type="button" class="btn" onclick="openGeoGame('km')" data-i18n="geogames.menu_km">Combien de kilomètres entre ces deux villes ?</button>
-            <button type="button" class="btn" onclick="openGeoGame('closest')" data-i18n="geogames.menu_closest">Laquelle de ces villes est la plus proche ?</button>
-            <h3 class="geoquiz-setting-title" data-i18n="geogames.group_relief">Fleuves, lacs et sommets</h3>
-            <button type="button" class="btn" onclick="openGeoGame('relief')" data-i18n="geogames.menu_relief">Embouchures, pays traversés, plus long, plus vaste, plus haut</button>
-            <h3 class="geoquiz-setting-title" data-i18n="geogames.group_tz">Fuseaux horaires</h3>
-            <button type="button" class="btn" onclick="openGeoGame('tz_time')" data-i18n="geogames.menu_tz_time">Quelle heure est-il là-bas ?</button>
-            <button type="button" class="btn" onclick="openGeoGame('tz_gap')" data-i18n="geogames.menu_tz_gap">Quel est le décalage horaire ?</button>
-            <button type="button" class="btn" onclick="openGeoGame('tz_same')" data-i18n="geogames.menu_tz_same">Quelle ville a la même heure ?</button>
-            <h3 class="geoquiz-setting-title" data-i18n="geogames.group_past">Noms d'hier</h3>
-            <button type="button" class="btn" onclick="openGeoGame('cities_past')" data-i18n="geogames.menu_cities_past">Noms d'hier, villes d'aujourd'hui</button>
-            <button type="button" class="btn" onclick="openGeoGame('states_past')" data-i18n="geogames.menu_states_past">Pays qui n'existent plus</button>
-            <h3 class="geoquiz-setting-title" data-i18n="geogames.group_history">Histoire</h3>
-            <button type="button" class="btn" onclick="openGeoGame('who')" data-i18n="geogames.menu_who">Devine l'empire : quelle est cette zone ?</button>
-            <button type="button" class="btn" onclick="openGeoGame('order')" data-i18n="geogames.menu_order">Remettre les cartes d'un empire dans l'ordre</button>
+            <p class="modes-header-subtitle" data-i18n="geogames.menu_intro">Douze défis sur les silhouettes, les distances, les fuseaux horaires, le relief, les noms d'hier et les empires.</p>
+            <div class="gl-menu" id="geolaunch-geogames"></div>
         </div>
         <div id="gg-play" class="geoquiz-play hidden">
             <div class="cities-bar">
@@ -2349,20 +2232,7 @@
         <p class="tool-msg" id="wq-status" role="status"></p>
         <div id="wq-menu" class="geoquiz-menu">
             <p class="modes-header-subtitle" data-i18n="writingquiz.menu_intro">Trois jeux sur les alphabets et les écritures du monde.</p>
-            <div class="geoquiz-settings">
-                <div class="geoquiz-setting" role="group" aria-labelledby="wq-scope-title">
-                    <h3 class="geoquiz-setting-title" id="wq-scope-title" data-i18n="writingquiz.scope_title">Écritures</h3>
-                    <div class="geoquiz-chips" id="wq-scope"></div>
-                </div>
-                <div class="geoquiz-setting" role="group" aria-labelledby="wq-timer-title">
-                    <h3 class="geoquiz-setting-title" id="wq-timer-title" data-i18n="geoquiz.timer_title">Chrono (temps accordé par question)</h3>
-                    <div class="geoquiz-chips" id="wq-timer-choice"></div>
-                    <p class="tool-small" data-i18n="geoquiz.timer_hint">Sans chrono, on prend son temps. Avec un chrono, chaque question a un temps limité ; répondre vite rapporte un bonus de vitesse, d'autant plus grand que le temps accordé est court. Il ne s'applique ni à la Rafale, ni à la Survie, ni au Pays mystère.</p>
-                </div>
-            </div>
-            <button type="button" class="btn" onclick="openWritingQuizGame('name')" data-i18n="writingquiz.menu_name">Quelle est cette écriture ?</button>
-            <button type="button" class="btn" onclick="openWritingQuizGame('map')" data-i18n="writingquiz.menu_map">Où est née cette écriture ?</button>
-            <button type="button" class="btn" onclick="openWritingQuizGame('order')" data-i18n="writingquiz.menu_order">Classer par ancienneté</button>
+            <div class="gl-menu" id="geolaunch-writingquiz"></div>
         </div>
         <div id="wq-play" class="geoquiz-play hidden">
             <div class="cities-bar">
@@ -2436,59 +2306,14 @@
         <h2 class="header-title" data-i18n="geoquiz.title">Quiz des pays</h2>
         <p class="tool-msg" id="geoquiz-status" role="status"></p>
         <div id="geoquiz-menu" class="geoquiz-menu">
-            <p class="modes-header-subtitle" data-i18n="geoquiz.menu_intro">Réglez la partie, puis choisissez une forme de jeu.</p>
-            <div class="geoquiz-settings">
-                <div class="geoquiz-setting" role="group" aria-labelledby="geoquiz-zone-title">
-                    <h3 class="geoquiz-setting-title" id="geoquiz-zone-title" data-i18n="geoquiz.zone_title">Zone</h3>
-                    <div class="geoquiz-chips" id="geoquiz-zone"></div>
-                </div>
-                <div class="geoquiz-setting" role="group" aria-labelledby="geoquiz-level-title">
-                    <h3 class="geoquiz-setting-title" id="geoquiz-level-title" data-i18n="geoquiz.level_title">Difficulté</h3>
-                    <div class="geoquiz-chips" id="geoquiz-level"></div>
-                    <p class="tool-small" id="geoquiz-level-hint"></p>
-                </div>
-                <div class="geoquiz-setting" role="group" aria-labelledby="geoquiz-length-title">
-                    <h3 class="geoquiz-setting-title" id="geoquiz-length-title" data-i18n="geoquiz.length_title">Nombre de questions</h3>
-                    <div class="geoquiz-chips" id="geoquiz-length"></div>
-                </div>
-                <div class="geoquiz-setting" role="group" aria-labelledby="geoquiz-timer-title">
-                    <h3 class="geoquiz-setting-title" id="geoquiz-timer-title" data-i18n="geoquiz.timer_title">Chrono</h3>
-                    <div class="geoquiz-chips" id="geoquiz-timer-choice"></div>
-                    <p class="tool-small" data-i18n="geoquiz.timer_hint">Sans chrono, on prend son temps. Avec un chrono, chaque question a un temps limité ; répondre vite rapporte un bonus de vitesse, d'autant plus grand que le temps accordé est court. Il ne s'applique ni à la Rafale, ni à la Survie, ni au Pays mystère.</p>
-                </div>
-            </div>
+            <p class="modes-header-subtitle" data-i18n="geoquiz.menu_intro">Choisissez un jeu : ses réglages s'ouvrent avant la partie.</p>
             <h3 class="geoquiz-setting-title" data-i18n="geoquiz.forms_today">Aujourd'hui</h3>
             <button type="button" class="btn" id="geoquiz-daily-btn" onclick="startGeoQuizForm('daily')"></button>
             <p class="tool-small" id="geoquiz-daily-line"></p>
             <button type="button" class="btn" onclick="startGeoQuizForm('weak')" data-i18n="geoquiz.menu_weak">Réviser mes pays faibles</button>
             <p class="tool-small" id="geoquiz-weak-line"></p>
             <button type="button" class="btn geoquiz-secondary" onclick="geoQuizShowMastery()" data-i18n="geoquiz.mastery_btn">Ma maîtrise des pays</button>
-            <h3 class="geoquiz-setting-title" data-i18n="geoquiz.forms_classic">Les classiques</h3>
-            <button type="button" class="btn" onclick="startGeoQuizForm('qcm')" data-i18n="geoquiz.menu_qcm">QCM</button>
-            <button type="button" class="btn" onclick="startGeoQuizForm('flag')" data-i18n="geoquiz.menu_flag">Drapeau → pays</button>
-            <button type="button" class="btn" onclick="startGeoQuizForm('map')" data-i18n="geoquiz.menu_map">Touchez le pays sur la carte</button>
-            <button type="button" class="btn" onclick="startGeoQuizForm('mix')" data-i18n="geoquiz.menu_mix">Panaché : toutes les formes mélangées</button>
-            <h3 class="geoquiz-setting-title" data-i18n="geoquiz.forms_other">D'autres façons de jouer</h3>
-            <button type="button" class="btn" onclick="startGeoQuizForm('mapname')" data-i18n="geoquiz.menu_mapname">Carte → nom : quel est ce pays ?</button>
-            <button type="button" class="btn" onclick="startGeoQuizForm('typed')" data-i18n="geoquiz.menu_typed">Saisie libre : tapez la réponse</button>
-            <button type="button" class="btn" onclick="startGeoQuizForm('fete')" data-i18n="geoquiz.menu_fete">Fêtes nationales</button>
-            <button type="button" class="btn" onclick="startGeoQuizForm('who')" data-i18n="geoquiz.menu_who">Qui suis-je ? Des indices, un pays</button>
-            <button type="button" class="btn" onclick="startGeoQuizForm('mystery')" data-i18n="geoquiz.menu_mystery">Pays mystère : distance et direction</button>
-            <button type="button" class="btn" onclick="startGeoQuizForm('neighbor')" data-i18n="geoquiz.menu_neighbor">Voisins : qui a une frontière avec ?</button>
-            <button type="button" class="btn" onclick="startGeoQuizForm('more')" data-i18n="geoquiz.menu_more">Plus ou moins : lequel des deux ?</button>
-            <button type="button" class="btn" onclick="openRankOrder('area')" data-i18n="geoquiz.menu_area">Classer par superficie</button>
-            <button type="button" class="btn" onclick="openRankOrder('pop')" data-i18n="geoquiz.menu_pop">Classer par population</button>
-            <p class="tool-small" data-i18n="rankorder.menu_hint">Des noms de pays à remettre en ordre, du plus grand au plus petit (superficie) ou du plus peuplé au moins peuplé (population) : 3 pays en facile, 4 en moyen, 5 en difficile.</p>
-            <button type="button" class="btn" onclick="startGeoQuizForm('leader')" data-i18n="geoquiz.menu_leader">Chefs d'État : qui dirigeait en… ?</button>
-            <h3 class="geoquiz-setting-title" data-i18n="geoquiz.forms_challenge">Défis</h3>
-            <button type="button" class="btn" onclick="startGeoQuizForm('burst')" data-i18n="geoquiz.menu_burst">Rafale : 60 secondes, un maximum de réponses</button>
-            <button type="button" class="btn" onclick="startGeoQuizForm('survival')" data-i18n="geoquiz.menu_survival">Survie : 3 vies, jusqu'à la dernière</button>
-            <h3 class="geoquiz-setting-title" data-i18n="geoquiz.forms_duel">À deux, sur le même appareil</h3>
-            <div class="geoquiz-duel-names">
-                <input type="text" class="tool-input" id="geoquiz-duel-p1" maxlength="20" autocomplete="off" aria-label="Premier joueur" placeholder="Joueur 1" data-i18n-attr="aria-label:geoquiz.duel_p1_label;placeholder:geoquiz.duel_p1">
-                <input type="text" class="tool-input" id="geoquiz-duel-p2" maxlength="20" autocomplete="off" aria-label="Deuxième joueur" placeholder="Joueur 2" data-i18n-attr="aria-label:geoquiz.duel_p2_label;placeholder:geoquiz.duel_p2">
-            </div>
-            <button type="button" class="btn" onclick="startGeoQuizForm('duel')" data-i18n="geoquiz.menu_duel">Duel : chacun son tour, le même nombre de questions</button>
+            <div class="gl-menu" id="geolaunch-geoquiz"></div>
             <button type="button" class="btn geoquiz-secondary" onclick="geoQuizShowScores()" data-i18n="geoquiz.scores_btn">Mes scores</button>
         </div>
         <div id="geoquiz-scores" class="geoquiz-scores hidden">
@@ -4797,6 +4622,24 @@
     <!-- MODULES JAVASCRIPT MODULAIRES HISTORIAXE -->
     <!-- BARRE D'ONGLETS : les cinq lieux de l'app (js/app/tabs.js). En bas sur téléphone, en colonne à gauche sur
          grand écran. Un <nav>, pas un <div> : showScreen() masque tous les « body > div ». -->
+    <!-- PANNEAU DE LANCEMENT DES JEUX DE GÉOGRAPHIE (js/app/geo-launch.js) : aperçu animé, règle, réglages du jeu, « Jouer » -->
+    <div id="geolaunch-sheet" class="gl-sheet hidden">
+        <div class="gl-scrim"></div>
+        <div class="gl-panel" role="dialog" aria-modal="true" aria-labelledby="geolaunch-title" aria-describedby="geolaunch-rule">
+            <div class="gl-head">
+                <div class="gl-titles">
+                    <p class="gl-eyebrow" id="geolaunch-verb"></p>
+                    <h3 class="gl-title" id="geolaunch-title"></h3>
+                </div>
+                <button type="button" class="gl-close" onclick="geoLaunchClose()" aria-label="Fermer" data-i18n-attr="aria-label:geolaunch.close">×</button>
+            </div>
+            <div class="gl-preview" id="geolaunch-preview" aria-hidden="true"></div>
+            <p class="gl-rule" id="geolaunch-rule"></p>
+            <div class="gl-rows" id="geolaunch-rows"></div>
+            <button type="button" class="btn gl-play" id="geolaunch-play" onclick="geoLaunchPlay()" data-i18n="geolaunch.play">Jouer</button>
+        </div>
+    </div>
+
     <nav id="app-tabbar" class="app-tabbar hidden" aria-label="Navigation principale" data-i18n-attr="aria-label:tabs.nav_aria"></nav>
 
     <script src="js/escape.js"></script>
@@ -4922,6 +4765,7 @@
     <script src="js/countriesCore.js"></script>
     <script src="js/geoQuizCore.js"></script>
     <script src="js/geoQuizSessionCore.js"></script>
+    <script src="js/geoLaunchCore.js"></script>
     <script src="js/calendarYearCore.js"></script>
     <script src="js/hebrewCalendarCore.js"></script>
     <script src="js/app/tools.js"></script>
@@ -4968,6 +4812,7 @@
     <script src="js/modes/geogames.js"></script>
     <script src="js/modes/france.js"></script>
     <script src="js/modes/admin.js"></script>
+    <script src="js/app/geo-launch.js"></script>
     <script src="js/app/auto-next.js"></script>
     <script src="js/app/rewards.js"></script>
     <script src="js/app/clio.js"></script>

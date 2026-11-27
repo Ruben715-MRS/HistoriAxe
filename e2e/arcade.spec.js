@@ -213,17 +213,18 @@ test('Space Invaders : une période, des cartes qui descendent, un tir sur un an
     await expect(page.locator('#invaders-over')).toBeVisible();
 });
 
-test('la salle de jeux : quatre sections, vingt-deux jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
+test('la salle de jeux : quatre sections, vingt-cinq jeux, des mini-jeux qui reviennent au menu', async ({ page }) => {
     await page.locator('#tab-atelier').click(); await page.locator('#screen-tools .arcade-card').first().click();
     await expect(page.locator('#screen-arcade h2')).toHaveText('Salle de jeux');
     await expect(page.locator('#screen-arcade .games-section h3')).toHaveText(['Jeux géographiques', 'Mini-jeux', "Jeux d'arcade", 'Jeux de réflexion']);
-    // Jeux géographiques (4, en tête : Quiz des pays, Villes du monde, Relief, Quiz des écritures), Mini-jeux (4), Jeux d'arcade (7),
+    // Jeux géographiques (7, en tête : Quiz des pays, Villes du monde, Relief, Régions du monde, Régions et départements, Défis cartes
+    // et repères, Quiz des écritures), Mini-jeux (4), Jeux d'arcade (7),
     // Jeux de réflexion (7, dont « Mots proches »). Le calendrier de l'Avent et le Quiz d'Halloween sont rangés
     // dans la carte « Quiz des fêtes ».
     await expect(page.locator('#screen-arcade .games-section')).toHaveCount(4);
     const parSection = await page.locator('#screen-arcade .games-section').evaluateAll(els => els.map(s => s.querySelectorAll('.arcade-card').length));
-    expect(parSection).toEqual([4, 4, 7, 7]);
-    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(22);
+    expect(parSection).toEqual([7, 4, 7, 7]);
+    await expect(page.locator('#screen-arcade .arcade-card')).toHaveCount(25);
     // Les cartes du menu disent où l'on en est.
     await expect(page.locator('#arcade-best-wheel')).toContainText('Pas encore joué');
     await page.evaluate(() => {

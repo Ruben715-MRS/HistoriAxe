@@ -1,7 +1,7 @@
 // Le quiz des pays (js/modes/geoquiz.js, js/geoQuizSessionCore.js) : réglages, partie, points, records, révision des erreurs, chrono,
 // panaché, scores. Le moteur de questions est testé dans tests/geoQuizCore.test.js et tests/geoQuizSessionCore.test.js.
 
-const { test, expect, visibleScreen } = require('./fixtures');
+const { test, expect, visibleScreen, launchGeoGame, reglageChip } = require('./fixtures');
 
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
@@ -18,7 +18,33 @@ async function openQuiz(page) {
     expect(await visibleScreen(page)).toBe('screen-geoquiz');
 }
 
-const chip = (page, group, label) => page.locator(`#${group} .geoquiz-chip`, { hasText: new RegExp(`^${label}$`) });
+// Les jeux se lancent par le panneau commun des jeux de géographie (js/app/geo-launch.js). `regle` note un réglage, que le prochain
+// lancement (`play`) applique dans le panneau avant « Jouer ».
+const pending = new WeakMap();
+const regle = (page, row, label) => { pending.set(page, (pending.get(page) || []).concat([[row, label]])); };
+const GAME = {
+    'QCM': ['geoquiz.names', [['answer', 'Choisir']]],
+    'Saisie libre': ['geoquiz.names', [['answer', 'Taper']]],
+    'Drapeau': ['geoquiz.flag'],
+    'Panaché': ['geoquiz.mix', [['players', 'Seul'], ['pace', 'Sans chrono']]],
+    'Rafale': ['geoquiz.mix', [['players', 'Seul'], ['pace', 'Rafale 60 s']]],
+    'Survie': ['geoquiz.mix', [['players', 'Seul'], ['pace', 'Survie 3 vies']]],
+    'Fêtes nationales': ['geoquiz.fete'],
+    'Qui suis-je': ['geoquiz.who'],
+    'Pays mystère': ['geoquiz.mystery'],
+    'Carte → nom': ['geoquiz.mapname'],
+    'Voisins': ['geoquiz.neighbor'],
+    'Plus ou moins': ['geoquiz.more'],
+    'Chefs d': ['geoquiz.leader'],
+    'Classer par superficie': ['geoquiz.area'],
+    'Classer par population': ['geoquiz.pop']
+};
+async function play(page, label, opts) {
+    const [id, base = []] = GAME[label];
+    const reglages = (pending.get(page) || []).concat(base);
+    pending.delete(page);
+    await launchGeoGame(page, id, reglages, opts);
+}
 
 // L'indice de la bonne réponse de la question affichée (QCM et drapeau).
 const correctIndex = page => page.evaluate(() => {
@@ -59,33 +85,62 @@ async function playQuestion(page, right) {
     await page.locator('#geoquiz-next').click();
 }
 
-test('le menu propose les réglages (sans chrono par défaut), les formes et les scores, et retient le choix', async ({ page }) => {
+test('le menu range les jeux par façon de jouer ; le panneau propose les seuls réglages du jeu (sans chrono par défaut) et les retient', async ({ page }) => {
     await openQuiz(page);
-    for (const [group, label] of [['geoquiz-zone', 'Monde'], ['geoquiz-level', 'Facile'], ['geoquiz-length', '10'], ['geoquiz-timer-choice', 'Sans chrono']]) {
-        await expect(chip(page, group, label)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#geolaunch-geoquiz .gl-group-title')).toHaveText(['Situer', 'Reconnaître', 'Nommer', 'Comparer', 'Enquêter', 'Tout mélanger']);
+    await expect(page.locator('#geolaunch-geoquiz .gl-card')).toHaveCount(13);
+    await expect(page.locator('#geoquiz-menu > .btn')).toHaveCount(4);   // défi du jour, pays faibles, maîtrise, « Mes scores »
+    await launchGeoGame(page, 'geoquiz.names', [], { jouer: false });
+    await expect(page.locator('#geolaunch-title')).toHaveText('Capitales, monnaies, langues');
+    await expect(page.locator('#geolaunch-verb')).toHaveText('Nommer');
+    for (const [row, label] of [['zone', 'Monde'], ['level', 'Facile'], ['length', '10'], ['pace', 'Sans chrono'], ['answer', 'Choisir']]) {
+        await expect(reglageChip(page, row, label)).toHaveAttribute('aria-pressed', 'true');
     }
-    await expect(page.locator('#geoquiz-zone .geoquiz-chip')).toHaveCount(6);   // le monde, l'Afrique, les Amériques, l'Asie, l'Europe, l'Océanie
-    await expect(page.locator('#geoquiz-menu > .btn')).toHaveCount(21);   // défi du jour, pays faibles, maîtrise, 4 classiques, 10 autres façons, 2 défis, duel, « Mes scores »
-    await expect(page.locator('#geoquiz-level-hint')).toContainText(/20 %.*\d+ pays/);   // facile : 20 % des pays de la zone
-    await chip(page, 'geoquiz-level', 'Difficile').click();
-    await expect(page.locator('#geoquiz-level-hint')).toContainText(/Tous les \d+ pays/);   // difficile : tout le continent
-    await chip(page, 'geoquiz-timer-choice', '7 s').click();
-    await chip(page, 'geoquiz-zone', 'Europe').click();
-    await expect(chip(page, 'geoquiz-zone', 'Europe')).toHaveAttribute('aria-pressed', 'true');
-    await expect(chip(page, 'geoquiz-zone', 'Monde')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#geolaunch-sheet [data-row="zone"] .geoquiz-chip')).toHaveCount(6);   // le monde, l'Afrique, les Amériques, l'Asie, l'Europe, l'Océanie
+    // Rafale et Survie n'appartiennent qu'à « Tout mélanger » : ici, quatre valeurs de rythme.
+    await expect(page.locator('#geolaunch-sheet [data-row="pace"] .geoquiz-chip')).toHaveCount(4);
+    const levelHint = page.locator('#geolaunch-sheet [data-row="level"] .gl-row-hint');
+    await expect(levelHint).toContainText(/20 %.*\d+ pays/);   // facile : 20 % des pays de la zone
+    await reglageChip(page, 'level', 'Difficile').click();
+    await expect(levelHint).toContainText(/Tous les \d+ pays/);   // difficile : tout le continent
+    await reglageChip(page, 'pace', '7 s').click();
+    await reglageChip(page, 'zone', 'Europe').click();
+    await expect(reglageChip(page, 'zone', 'Europe')).toHaveAttribute('aria-pressed', 'true');
+    await expect(reglageChip(page, 'zone', 'Monde')).toHaveAttribute('aria-pressed', 'false');
+    await expect(reglageChip(page, 'zone', 'Europe')).toBeFocused();   // le clavier reste sur le choix qu'on vient de faire
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#geolaunch-sheet')).toBeHidden();
+    await expect(page.locator('[data-game="geoquiz.names"]')).toBeFocused();
+    // Le Pays mystère n'a pas de chrono : pas de ligne « Rythme ».
+    await launchGeoGame(page, 'geoquiz.mystery', [], { jouer: false });
+    await expect(page.locator('#geolaunch-sheet [data-row="pace"]')).toHaveCount(0);
+    await page.locator('#geolaunch-sheet .gl-close').click();
     // Les réglages restent sur l'appareil : ils survivent à un retour au menu.
     await page.locator('#screen-geoquiz .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-arcade');
     await page.locator('.arcade-card', { hasText: 'Quiz des pays' }).click();
-    await expect(chip(page, 'geoquiz-level', 'Difficile')).toHaveAttribute('aria-pressed', 'true');
+    await launchGeoGame(page, 'geoquiz.flag', [], { jouer: false });
+    await expect(reglageChip(page, 'level', 'Difficile')).toHaveAttribute('aria-pressed', 'true');
+    await expect(reglageChip(page, 'pace', '7 s')).toHaveAttribute('aria-pressed', 'true');
     const prefs = await page.evaluate(() => JSON.parse(localStorage.getItem('historiaxe_geoquiz_prefs_v1')));
     expect(prefs).toEqual({ zone: 'europe', level: 'hard', length: 10, timer: 7 });
 });
 
+test('« Tout mélanger » : Rafale et Survie se jouent seul ; à deux, elles se grisent', async ({ page }) => {
+    await openQuiz(page);
+    await launchGeoGame(page, 'geoquiz.mix', [['pace', 'Rafale 60 s']], { jouer: false });
+    await expect(page.locator('#geolaunch-sheet [data-row="length"]')).toHaveCount(0);   // la Rafale dure 60 secondes
+    await reglageChip(page, 'players', 'À deux').click();
+    await expect(reglageChip(page, 'pace', 'Rafale 60 s')).toBeDisabled();
+    await expect(reglageChip(page, 'pace', 'Survie 3 vies')).toBeDisabled();
+    await expect(page.locator('#geolaunch-sheet [data-row="length"]')).toHaveCount(1);
+    await expect(page.locator('#geoquiz-duel-p1')).toBeVisible();
+});
+
 test('QCM sans faute : points avec série, premier record enregistré, synchronisé avec le compte', async ({ page }) => {
     await openQuiz(page);
-    await chip(page, 'geoquiz-length', '5').click();
-    await page.locator('#geoquiz-menu .btn', { hasText: 'QCM' }).click();
+    regle(page, 'length', '5');
+    await play(page, 'QCM');
     await expect(page.locator('#geoquiz-progress')).toHaveText('Question 1 sur 5');
     await expect(page.locator('#geoquiz-timer')).toBeHidden();
     for (let i = 0; i < 5; i++) {
@@ -107,8 +162,8 @@ test('QCM sans faute : points avec série, premier record enregistré, synchroni
 
 test('les erreurs se listent et se rejouent, sans enregistrer la partie de révision ; le record ne baisse pas', async ({ page }) => {
     await openQuiz(page);
-    await chip(page, 'geoquiz-length', '5').click();
-    await page.locator('#geoquiz-menu .btn', { hasText: 'Drapeau' }).click();
+    regle(page, 'length', '5');
+    await play(page, 'Drapeau');
     for (let i = 0; i < 5; i++) await playQuestion(page, i >= 2);   // deux erreurs, puis trois bonnes réponses
     await expect(page.locator('#geoquiz-errors-title')).toHaveText('À revoir');
     await expect(page.locator('#geoquiz-errors li')).toHaveCount(2);
@@ -137,9 +192,9 @@ test('les erreurs se listent et se rejouent, sans enregistrer la partie de révi
 
 test('chrono : la barre s\'affiche, un temps écoulé compte comme une erreur sans réponse', async ({ page }) => {
     await openQuiz(page);
-    await chip(page, 'geoquiz-length', '5').click();
-    await chip(page, 'geoquiz-timer-choice', '15 s').click();
-    await page.locator('#geoquiz-menu .btn', { hasText: 'QCM' }).click();
+    regle(page, 'length', '5');
+    regle(page, 'pace', '15 s');
+    await play(page, 'QCM');
     await expect(page.locator('#geoquiz-timer')).toBeVisible();
     await expect(page.locator('#geoquiz-timer-text')).toHaveText(/^1[45] s$/);
     // On fait écouler le temps de la question affichée.
@@ -163,8 +218,8 @@ test('chrono : la barre s\'affiche, un temps écoulé compte comme une erreur sa
 
 test('panaché : plusieurs formes dans une partie, chacune jouable, puis le score est enregistré', async ({ page }) => {
     await openQuiz(page);
-    await chip(page, 'geoquiz-length', '20').click();
-    await page.locator('#geoquiz-menu .btn', { hasText: 'Panaché' }).click();
+    regle(page, 'length', '20');
+    await play(page, 'Panaché');
     await expect(page.locator('#geoquiz-progress')).toHaveText('Question 1 sur 20');
     const kinds = await page.evaluate(() => geoQuizQuestions.map(q => q.kind));
     expect(kinds).toHaveLength(20);
@@ -180,10 +235,10 @@ test('panaché : plusieurs formes dans une partie, chacune jouable, puis le scor
 
 test('la zone et la difficulté bornent les pays interrogés ; la Palestine n\'est jamais interrogée', async ({ page }) => {
     await openQuiz(page);
-    await chip(page, 'geoquiz-zone', 'Afrique').click();
-    await chip(page, 'geoquiz-level', 'Moyen').click();
-    await chip(page, 'geoquiz-length', '20').click();
-    await page.locator('#geoquiz-menu .btn', { hasText: 'QCM' }).click();
+    regle(page, 'zone', 'Afrique');
+    regle(page, 'level', 'Moyen');
+    regle(page, 'length', '20');
+    await play(page, 'QCM');
     await expect(page.locator('#geoquiz-progress')).toHaveText('Question 1 sur 20');
     const check = await page.evaluate(() => {
         const ids = geoQuizQuestions.map(q => q.target);
@@ -203,8 +258,8 @@ test('« Mes scores » : les records par réglage et les dernières parties ; vi
     await page.locator('#geoquiz-menu .btn', { hasText: 'Mes scores' }).click();
     await expect(page.locator('#geoquiz-scores-none')).toBeVisible();
     await page.locator('#geoquiz-scores .btn').click();
-    await chip(page, 'geoquiz-length', '5').click();
-    await page.locator('#geoquiz-menu .btn', { hasText: 'QCM' }).click();
+    regle(page, 'length', '5');
+    await play(page, 'QCM');
     for (let i = 0; i < 5; i++) await playQuestion(page, true);
     await page.locator('#geoquiz-end .btn', { hasText: 'Changer de réglage' }).click();
     await page.locator('#geoquiz-menu .btn', { hasText: 'Mes scores' }).click();
@@ -219,14 +274,14 @@ test('« Mes scores » : les records par réglage et les dernières parties ; vi
 
 // Lance une forme et attend que la partie soit affichée (sinon les questions ne sont pas encore tirées).
 const startForm = async (page, label) => {
-    await page.locator('#geoquiz-menu .btn', { hasText: label }).click();
+    await play(page, label);
     await page.locator('#geoquiz-play').waitFor({ state: 'visible' });
 };
 const strip = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 test('saisie libre : accents, majuscules et fautes légères tolérés ; « je ne sais pas » et mauvaise réponse listées', async ({ page }) => {
     await openQuiz(page);
-    await chip(page, 'geoquiz-length', '5').click();
+    regle(page, 'length', '5');
     await startForm(page, 'Saisie libre');
     await expect(page.locator('#geoquiz-typed')).toBeVisible();
     await expect(page.locator('#geoquiz-options')).toBeHidden();
@@ -256,7 +311,7 @@ test('saisie libre : accents, majuscules et fautes légères tolérés ; « je n
 
 test('fêtes nationales : une fête désigne le pays, ou un pays sa fête', async ({ page }) => {
     await openQuiz(page);
-    await chip(page, 'geoquiz-length', '5').click();
+    regle(page, 'length', '5');
     await startForm(page, 'Fêtes nationales');
     const kinds = await page.evaluate(() => geoQuizQuestions.map(q => [q.kind, q.ask]));
     expect(kinds).toHaveLength(5);
@@ -267,7 +322,7 @@ test('fêtes nationales : une fête désigne le pays, ou un pays sa fête', asyn
 
 test('qui suis-je ? : un indice de plus à chaque erreur ou à la demande ; chaque indice caché rapporte des points', async ({ page }) => {
     await openQuiz(page);
-    await chip(page, 'geoquiz-length', '5').click();
+    regle(page, 'length', '5');
     await startForm(page, 'Qui suis-je');
     await expect(page.locator('#geoquiz-clues li')).toHaveCount(1);
     const total = await page.evaluate(() => geoQuizQuestions[geoQuizIndex].clues.length);
@@ -297,7 +352,7 @@ test('qui suis-je ? : un indice de plus à chaque erreur ou à la demande ; chaq
 
 test('pays mystère : distance et direction à chaque proposition, nom inconnu ou déjà proposé refusés', async ({ page }) => {
     await openQuiz(page);
-    await chip(page, 'geoquiz-length', '5').click();
+    regle(page, 'length', '5');
     await startForm(page, 'Pays mystère');
     await expect(page.locator('#geoquiz-mystery')).toBeVisible();
     await expect(page.locator('#geoquiz-timer')).toBeHidden();
@@ -344,7 +399,7 @@ test('pays mystère : distance et direction à chaque proposition, nom inconnu o
 
 test('carte → nom : le pays est surligné sur la carte, sans nom écrit, quatre noms à choisir', async ({ page }) => {
     await openQuiz(page);
-    await chip(page, 'geoquiz-length', '5').click();
+    regle(page, 'length', '5');
     await startForm(page, 'Carte → nom');
     const started = await page.locator('#geoquiz-play').waitFor({ state: 'visible', timeout: 8000 }).then(() => true, () => false);
     test.skip(!started, 'la carte (WebGL) n\'est pas disponible dans ce navigateur');
@@ -361,8 +416,8 @@ test('carte → nom : le pays est surligné sur la carte, sans nom écrit, quatr
 
 test('rafale : 60 secondes pour tout, la question suivante arrive seule, la partie s\'arrête au bout du temps', async ({ page }) => {
     await openQuiz(page);
-    await chip(page, 'geoquiz-timer-choice', '15 s').click();   // sans effet en Rafale
-    await page.locator('#geoquiz-menu .btn', { hasText: 'Rafale' }).click();
+    regle(page, 'pace', '15 s');   // sans effet en Rafale
+    await play(page, 'Rafale');
     await expect(page.locator('#geoquiz-timer')).toBeVisible();
     await expect(page.locator('#geoquiz-timer-text')).toHaveText(/^(60|59) s$/);
     await expect(page.locator('#geoquiz-progress')).toHaveText('Question 1');
@@ -386,7 +441,7 @@ test('rafale : 60 secondes pour tout, la question suivante arrive seule, la part
 
 test('survie : trois vies, une par erreur ; la partie finit à la dernière', async ({ page }) => {
     await openQuiz(page);
-    await page.locator('#geoquiz-menu .btn', { hasText: 'Survie' }).click();
+    await play(page, 'Survie');
     await expect(page.locator('#geoquiz-lives')).toHaveAttribute('aria-label', 'Vies : 3');
     await playQuestion(page, true);
     await expect(page.locator('#geoquiz-lives')).toHaveAttribute('aria-label', 'Vies : 3');
@@ -442,8 +497,8 @@ test('défi du jour : dix questions identiques à chaque tirage, seule la premi�
 test('pays faibles : les erreurs sont retenues, la révision reprend ces pays, la carte de maîtrise les montre', async ({ page }) => {
     await openQuiz(page);
     await expect(page.locator('#geoquiz-weak-line')).toContainText('Jouez quelques parties');
-    await chip(page, 'geoquiz-length', '5').click();
-    await page.locator('#geoquiz-menu .btn', { hasText: 'QCM' }).click();
+    regle(page, 'length', '5');
+    await play(page, 'QCM');
     await page.locator('#geoquiz-play').waitFor({ state: 'visible' });
     const missed = await page.evaluate(() => geoQuizQuestions.map(q => q.target));
     for (let i = 0; i < 5; i++) await playQuestion(page, false);
@@ -474,7 +529,7 @@ test('pays faibles : les erreurs sont retenues, la révision reprend ces pays, l
 
 test('voisins, plus ou moins, chefs d’État : la bonne réponse est celle des données, les erreurs sont listées', async ({ page }) => {
     await openQuiz(page);
-    await chip(page, 'geoquiz-length', '5').click();
+    regle(page, 'length', '5');
     await startForm(page, 'Voisins');
     await page.locator('#geoquiz-play').waitFor({ state: 'visible' });
     await expect(page.locator('#geoquiz-ask')).toContainText('frontière terrestre');
@@ -513,10 +568,10 @@ test('voisins, plus ou moins, chefs d’État : la bonne réponse est celle des 
 
 test('duel à deux : les joueurs se relaient, chacun ses points et sa série, rien n’est enregistré', async ({ page }) => {
     await openQuiz(page);
-    await chip(page, 'geoquiz-length', '5').click();
+    await launchGeoGame(page, 'geoquiz.mix', [['length', '5'], ['players', 'À deux']], { jouer: false });
     await page.locator('#geoquiz-duel-p1').fill('Ana');
     await page.locator('#geoquiz-duel-p2').fill('Ben');
-    await startForm(page, 'Duel');
+    await page.locator('#geolaunch-play').click();
     await page.locator('#geoquiz-play').waitFor({ state: 'visible' });
     expect(await page.evaluate(() => geoQuizQuestions.length)).toBe(10);
     await expect(page.locator('#geoquiz-progress')).toContainText('Au tour de Ana');
@@ -539,8 +594,8 @@ test('« Mes scores » : les statistiques par forme, après une partie', async (
     await page.locator('#geoquiz-menu .btn', { hasText: 'Mes scores' }).click();
     await expect(page.locator('#geoquiz-stats-none')).toBeVisible();
     await page.locator('#geoquiz-scores .btn').click();
-    await chip(page, 'geoquiz-length', '5').click();
-    await page.locator('#geoquiz-menu .btn', { hasText: 'QCM' }).click();
+    regle(page, 'length', '5');
+    await play(page, 'QCM');
     await page.locator('#geoquiz-play').waitFor({ state: 'visible' });
     for (let i = 0; i < 4; i++) await playQuestion(page, true);
     await playQuestion(page, false);
@@ -554,9 +609,9 @@ test('« Mes scores » : les statistiques par forme, après une partie', async (
 
 test('« Mes scores » : la progression se dessine après deux parties ; les pays classés apparaissent', async ({ page }) => {
     await openQuiz(page);
-    await chip(page, 'geoquiz-length', '5').click();
+    regle(page, 'length', '5');
     for (const right of [true, false]) {
-        await page.locator('#geoquiz-menu .btn', { hasText: 'QCM' }).click();
+        await play(page, 'QCM');
         await page.locator('#geoquiz-play').waitFor({ state: 'visible' });
         for (let i = 0; i < 5; i++) await playQuestion(page, right);
         await page.locator('#geoquiz-end .btn', { hasText: 'Changer de réglage' }).click();
@@ -575,8 +630,8 @@ test('classer par superficie ou par population : 3, 4 ou 5 pays selon la difficu
         ['Classer par population', 'Classer par population', 'du plus peuplé au moins peuplé', 'habitants', 'du plus peuplé au moins peuplé']
     ]) {
         for (const [level, size] of [['Facile', 3], ['Moyen', 4], ['Difficile', 5]]) {
-            await chip(page, 'geoquiz-level', level).click();
-            await page.locator('#geoquiz-menu > .btn', { hasText: bouton }).click();
+            regle(page, 'level', level);
+            await play(page, bouton);
             expect(await visibleScreen(page)).toBe('screen-rankorder');
             await expect(page.locator('#ro-title')).toHaveText(titre);
             await expect(page.locator('#ro-ask')).toHaveText('Classez ces ' + size + ' pays, ' + ask + '.');

@@ -1,7 +1,7 @@
 // La boîte à outils (js/app/tools.js) : le parcours depuis l'écran des catégories et depuis le Chemin. Les calculs sont
 // testés dans tests/toolsCore.test.js.
 
-const { test, expect, visibleScreen } = require('./fixtures');
+const { test, expect, visibleScreen, launchGeoGame } = require('./fixtures');
 
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
@@ -706,11 +706,13 @@ test('quiz des écritures : le bouton de la fiche ouvre le menu ; texte → nom,
     await page.locator('#tool-writing-select').selectOption('arabe');
     await page.locator('#tool-writing-fiche .tool-writing-play').click();
     expect(await visibleScreen(page)).toBe('screen-writingquiz');
-    await expect(page.locator('#wq-menu .btn')).toHaveText(['Quelle est cette écriture ?', 'Où est née cette écriture ?', 'Classer par ancienneté']);
-    await expect(page.locator('#wq-scope .geoquiz-chip')).toHaveText(['Toutes', 'Actuelles', 'Historiques']);
+    await expect(page.locator('#geolaunch-writingquiz .gl-card strong')).toHaveText(['Le berceau des écritures', 'Les écritures', 'Classer par ancienneté']);
+    await launchGeoGame(page, 'writingquiz.name', [], { jouer: false });
+    await expect(page.locator('#geolaunch-sheet [data-row="wqscope"] .geoquiz-chip')).toHaveText(['Toutes', 'Actuelles', 'Historiques']);
+    await expect(page.locator('#geolaunch-sheet [data-row="level"]')).toHaveCount(0);   // pas de niveau pour les écritures
 
     // 1. un texte, quatre noms ; la correction dit le nom, le type et le berceau
-    await page.locator('#wq-menu .btn').nth(0).click();
+    await page.locator('#geolaunch-play').click();
     await expect(page.locator('#wq-ask')).toHaveText('De quelle écriture est ce texte ?');
     await expect(page.locator('#wq-sample')).toBeVisible();
     await expect(page.locator('#wq-options .quiz-option')).toHaveCount(4);
@@ -724,7 +726,7 @@ test('quiz des écritures : le bouton de la fiche ouvre le menu ; texte → nom,
     await expect(page.locator('#wq-menu')).toBeVisible();
 
     // 2. la carte muette : un clic donne les points selon la distance, et dévoile le berceau
-    await page.locator('#wq-menu .btn').nth(1).click();
+    await launchGeoGame(page, 'writingquiz.map');
     await page.waitForFunction(() => wqMapReady === true);
     await expect(page.locator('#wq-map-wrap')).toBeVisible();
     await page.evaluate(() => wqTap(0, 0));
@@ -733,7 +735,7 @@ test('quiz des écritures : le bouton de la fiche ouvre le menu ; texte → nom,
     await page.locator('#screen-writingquiz .back-btn').click();
 
     // 3. classer quatre écritures : les quatre choix, puis la correction avec les dates
-    await page.locator('#wq-menu .btn').nth(2).click();
+    await launchGeoGame(page, 'writingquiz.order');
     await expect(page.locator('#wq-options .quiz-option')).toHaveCount(4);
     for (let i = 0; i < 4; i++) await page.locator('#wq-options .quiz-option:not(:disabled)').first().click();
     await expect(page.locator('#wq-feedback')).toContainText('bien placée(s)');
