@@ -169,6 +169,23 @@
       "image": "assets/portraits/pan_fr_dreyfus.jpg",
       "imageLegende": "Alfred Dreyfus en uniforme d’officier",
       "publie": "2026-11-14"
+    },
+    {
+      "id": "espagne-1492",
+      "fichier": "assets/recits/espagne-1492.json",
+      "titre": "L’expulsion des Juifs d’Espagne",
+      "sousTitre": "La fin de Sefarad (1391-1492)",
+      "resume": "Au début d’août 1492, des dizaines de milliers de juifs quittent l’Espagne, où leurs ancêtres vivaient depuis plus de mille ans. Isabelle et Ferdinand leur ont laissé quatre mois pour choisir entre le baptême et l’exil. Des massacres de 1391 à l’Inquisition, d’un grand rabbin baptisé à un financier qui choisit de partir, récit de la fin de Sefarad et de la naissance du monde séfarade.",
+      "periode": "Temps modernes",
+      "categorie": "Pouvoir et politique",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "image": "assets/portraits/pan_es_isabelle1.jpg",
+      "imageLegende": "Isabelle la Catholique, portrait de Luis de Madrazo (vers 1848)",
+      "publie": "2026-11-29"
     }
   ]
 }

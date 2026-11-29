@@ -16,8 +16,8 @@ const recitsFiles = {};
 let recitsOpenFilter = null;
 let recitsFilterCategorie = null;
 let recitsFilterPeriode = null;
-// Les 3 récits sur le judaïsme, seuls dupliqués dans TorahAxe : voir recitTorahaxePromo().
-const RECIT_IDS_TORAHAXE = ['affaire-dreyfus', 'israel-1948', 'bar-kokhba'];
+// Les 4 récits sur le judaïsme, seuls dupliqués dans TorahAxe : voir recitTorahaxePromo().
+const RECIT_IDS_TORAHAXE = ['affaire-dreyfus', 'israel-1948', 'bar-kokhba', 'espagne-1492'];
 let recitCurrent = null;       // le récit ouvert (objet complet)
 let recitCurrentEntry = null;  // son entrée du catalogue
 let recitChapter = 0;

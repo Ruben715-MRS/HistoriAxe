@@ -59,9 +59,9 @@ test('fin du récit : le quiz porte sur les événements du récit et « Retour 
 test('onglet Histoire : « Lire et explorer » mène à la liste des récits', async ({ page }) => {
     await openHistoryCard(page, 'Récits');
     await expect(page.locator('#screen-recits')).toBeVisible();
-    await expect(page.locator('#recits-list .recit-card')).toHaveCount(10);
+    await expect(page.locator('#recits-list .recit-card')).toHaveCount(11);
     // Le plus récent en premier.
-    await expect(page.locator('#recits-list .recit-card').first()).toContainText('affaire Dreyfus');
+    await expect(page.locator('#recits-list .recit-card').first()).toContainText('Juifs d’Espagne');
     await page.locator('#screen-recits .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-categories');
 });
