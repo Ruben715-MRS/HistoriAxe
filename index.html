@@ -983,6 +983,11 @@
         <h2 class="header-title" data-i18n="geohub.passport_title">Passeport</h2>
         <p class="modes-header-subtitle" id="geopassport-sub" data-i18n-ignore="rempli par js/app/geo-hub.js"></p>
         <div class="geohub">
+            <section class="geopassport-gift hidden" id="geopassport-gift" aria-labelledby="geopassport-gift-title">
+                <h3 id="geopassport-gift-title" data-i18n-ignore="rempli par js/app/geo-hub.js"></h3>
+                <p class="tool-small" data-i18n="geohub.gift_hint">Un tampon, un costume : choisissez celui que Clio portera, même d'un monde du Chemin pas encore atteint.</p>
+                <div class="geopassport-costumes" id="geopassport-costumes"></div>
+            </section>
             <ul class="geopassport-stamps" id="geopassport-stamps"></ul>
             <p class="tool-small" data-i18n="geohub.passport_how">Un tampon s'obtient quand 80 % d'un territoire est maîtrisé : au moins trois réponses, 80 % de justes et la dernière juste, pour chaque pays, département, région ou zone.</p>
         </div>
@@ -2105,7 +2110,7 @@
     <!-- ÉCRAN : RÉGIONS DU MONDE (États américains, Länder, provinces canadiennes, régions d'Italie, provinces de Chine — voir js/modes/admin.js) -->
     <div id="screen-admin" class="list-screen hidden">
         <button class="back-btn" onclick="adminQuit()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="admin.title">Régions du monde</h2>
+        <h2 class="header-title" id="ad-title" data-i18n="admin.title">Régions du monde</h2>
         <p class="tool-msg" id="ad-status" role="status"></p>
         <div id="ad-menu" class="geoquiz-menu">
             <p class="modes-header-subtitle" data-i18n="admin.menu_intro">Quatre jeux sur les États, les Länder, les provinces et les régions de cinq pays, et sur les pays des cinq continents.</p>

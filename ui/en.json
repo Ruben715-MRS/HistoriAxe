@@ -3091,7 +3091,26 @@
     "credit_am": "Americas: 35 states, from North and Central America, the Caribbean and South America. Dependent territories (Greenland, Puerto Rico, Bermuda, Cayman Islands, Aruba, Curaçao, Falkland Islands) and French Guiana are in grey: they are not asked. The small Caribbean states are dots: zoom in to see their outline.",
     "credit_af": "Africa: 54 states. Western Sahara (disputed status) is in grey: it is not asked. The Comoros, Mauritius, São Tomé and Príncipe and Seychelles are dots: zoom in to see their outline. South Africa has three capitals: Pretoria is the expected one.",
     "credit_as": "Asia: 47 states. Turkey, Cyprus, Georgia, Armenia and Azerbaijan count in Asia, Russia in Europe. Taiwan and Palestine (disputed status), Hong Kong and Macao (territories of China) are in grey: they are not asked. Bahrain, the Maldives and Singapore are dots: zoom in to see their outline.",
-    "credit_oc": "Oceania: 14 states. Territories (New Caledonia, French Polynesia, Guam…) are in grey: they are not asked. The map crosses the date line: Fiji, Kiribati, Tonga and Samoa are on the right. Kiribati, Micronesia, Nauru, Palau, Tonga, Tuvalu and the Marshall Islands are dots: zoom in to see their outline."
+    "credit_oc": "Oceania: 14 states. Territories (New Caledonia, French Polynesia, Guam…) are in grey: they are not asked. The map crosses the date line: Fiji, Kiribati, Tonga and Samoa are on the right. Kiribati, Micronesia, Nauru, Palau, Tonga, Tuvalu and the Marshall Islands are dots: zoom in to see their outline.",
+    "country_fr": "France · departments",
+    "units_fr": "the departments of mainland France",
+    "ask_locate_fr": "Tap this department on the map.",
+    "ask_shape_fr": "Which department is this?",
+    "ask_r2c_fr": "What is this department's prefecture?",
+    "ask_c2r_fr": "Which department is this town the prefecture of?",
+    "sub_fr": "Department: {name}",
+    "credit_fr": "France: the 96 departments of mainland France (overseas departments are too far to fit on the same map). Paris, Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne and Territoire de Belfort are also dots: zoom in to see their outline.",
+    "country_frreg": "France · regions",
+    "units_frreg": "the regions of mainland France",
+    "ask_locate_frreg": "Tap this region on the map.",
+    "ask_shape_frreg": "Which region is this?",
+    "ask_r2c_frreg": "What is this region's capital?",
+    "ask_c2r_frreg": "Which region is this town the capital of?",
+    "sub_frreg": "Region: {name}",
+    "credit_frreg": "France: the 13 regions of mainland France, as drawn in 2016.",
+    "country_wd": "World",
+    "units_wd": "the states of the world",
+    "credit_wd": "The world: 194 states, the 193 UN members and the Vatican, with the same choices as the continents: Kosovo, Taiwan, Palestine, Western Sahara and dependent territories are grey and never asked. The smallest states are dots: zoom in to see their outline."
   },
   "france": {
     "card_title": "French regions and departments",
@@ -3934,7 +3953,11 @@
     "stamp_it": "Regions",
     "stamp_cn": "Provinces",
     "stamp_earned": "Earned",
-    "stamp_progress": "{m} of {n} mastered"
+    "stamp_progress": "{m} of {n} mastered",
+    "gift_title": "A costume to choose for Clio ({n})",
+    "gift_none": "Clio already has every costume from the Path: well done!",
+    "gift_hint": "One stamp, one costume: pick the one Clio will wear, even from a Path world you haven't reached yet.",
+    "gift_done": "Clio is now wearing: {name}."
   },
   "history": {
     "group_play": "Play",

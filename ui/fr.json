@@ -3253,7 +3253,26 @@
     "credit_am": "Amérique : 35 États, de l'Amérique du Nord, centrale, des Caraïbes et du Sud. Les territoires dépendants (Groenland, Porto Rico, Bermudes, îles Caïmans, Aruba, Curaçao, îles Malouines) et la Guyane française sont en gris : ils ne sont pas demandés. Les petits États des Caraïbes sont des points : zoomez pour voir leur contour.",
     "credit_af": "Afrique : 54 États. Le Sahara occidental (statut contesté) est en gris : il n'est pas demandé. Les Comores, Maurice, Sao Tomé-et-Principe et les Seychelles sont des points : zoomez pour voir leur contour. L'Afrique du Sud a trois capitales : Pretoria est celle qu'on attend.",
     "credit_as": "Asie : 47 États. La Turquie, Chypre, la Géorgie, l'Arménie et l'Azerbaïdjan comptent en Asie, la Russie en Europe. Taïwan et la Palestine (statuts contestés), Hong Kong et Macao (territoires de la Chine) sont en gris : ils ne sont pas demandés. Bahreïn, les Maldives et Singapour sont des points : zoomez pour voir leur contour.",
-    "credit_oc": "Océanie : 14 États. Les territoires (Nouvelle-Calédonie, Polynésie française, Guam…) sont en gris : ils ne sont pas demandés. La carte traverse la ligne de changement de date : Fidji, Kiribati, Tonga et Samoa sont à droite. Kiribati, Micronésie, Nauru, Palaos, Tonga, Tuvalu et les îles Marshall sont des points : zoomez pour voir leur contour."
+    "credit_oc": "Océanie : 14 États. Les territoires (Nouvelle-Calédonie, Polynésie française, Guam…) sont en gris : ils ne sont pas demandés. La carte traverse la ligne de changement de date : Fidji, Kiribati, Tonga et Samoa sont à droite. Kiribati, Micronésie, Nauru, Palaos, Tonga, Tuvalu et les îles Marshall sont des points : zoomez pour voir leur contour.",
+    "country_fr": "France · départements",
+    "units_fr": "les départements de métropole",
+    "ask_locate_fr": "Touchez ce département sur la carte.",
+    "ask_shape_fr": "Quel est ce département ?",
+    "ask_r2c_fr": "Quelle est la préfecture de ce département ?",
+    "ask_c2r_fr": "De quel département cette ville est-elle la préfecture ?",
+    "sub_fr": "Département : {name}",
+    "credit_fr": "France : les 96 départements de métropole (l'outre-mer est trop loin pour tenir sur la même carte). Paris, les Hauts-de-Seine, la Seine-Saint-Denis, le Val-de-Marne et le Territoire de Belfort sont aussi des points : zoomez pour voir leur contour.",
+    "country_frreg": "France · régions",
+    "units_frreg": "les régions de métropole",
+    "ask_locate_frreg": "Touchez cette région sur la carte.",
+    "ask_shape_frreg": "Quelle est cette région ?",
+    "ask_r2c_frreg": "Quel est le chef-lieu de cette région ?",
+    "ask_c2r_frreg": "De quelle région cette ville est-elle le chef-lieu ?",
+    "sub_frreg": "Région : {name}",
+    "credit_frreg": "France : les 13 régions de métropole, découpage de 2016.",
+    "country_wd": "Monde",
+    "units_wd": "les États du monde",
+    "credit_wd": "Le monde : 194 États, les 193 membres de l'ONU et le Vatican, avec les mêmes choix que les continents : le Kosovo, Taïwan, la Palestine, le Sahara occidental et les territoires dépendants sont en gris, ils ne sont pas demandés. Les plus petits États sont des points : zoomez pour voir leur contour."
   },
   "france": {
     "card_title": "Régions et départements",
@@ -4073,7 +4092,11 @@
     "stamp_it": "Régions",
     "stamp_cn": "Provinces",
     "stamp_earned": "Obtenu",
-    "stamp_progress": "{m} sur {n} maîtrisés"
+    "stamp_progress": "{m} sur {n} maîtrisés",
+    "gift_title": "Un costume à choisir pour Clio ({n})",
+    "gift_none": "Clio a déjà tous les costumes du Chemin : bravo !",
+    "gift_hint": "Un tampon, un costume : choisissez celui que Clio portera, même d'un monde du Chemin pas encore atteint.",
+    "gift_done": "Clio porte maintenant : {name}."
   },
   "history": {
     "group_play": "Jouer",

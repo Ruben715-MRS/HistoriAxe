@@ -261,3 +261,69 @@ test('un tampon : 80 % des Länder maîtrisés ; la carte de l\'Allemagne se col
     await page.locator('#geopassport-stamps [data-stamp="de"]').click();
     await expect(page.locator('#geoarea-title')).toHaveText('Allemagne');
 });
+
+// --- « Remplir la carte » de la France et du monde entier (assets/geo/admin1-fr|frreg|wd.json) --------------------------------------
+
+for (const [page_, subject, cc, count, ask] of [
+    ['france', 'Les départements', 'fr', 96, 'Touchez ce département sur la carte.'],
+    ['france', 'Les régions', 'frreg', 13, 'Touchez cette région sur la carte.'],
+    ['world', 'Pays et frontières', 'wd', 194, 'Touchez ce pays sur la carte.']
+]) {
+    test('Remplir la carte : ' + cc + ', ' + count + ' zones, depuis la page ' + page_ + ' ; une zone trouvée du premier coup compte pour la maîtrise', async ({ page }) => {
+        await page.evaluate(p => { localStorage.removeItem('historiaxe_geomastery_v1'); localStorage.removeItem('historiaxe_geoquiz_v1'); openGeoHub(); openGeoArea(p); }, page_);
+        await page.locator('.geoarea-subject', { hasText: subject }).locator('[data-game="admin.fill"]').click();
+        await expect(page.locator('#geolaunch-sheet [data-row="area"]')).toHaveCount(0);   // le territoire est déjà choisi
+        await page.locator('#geolaunch-play').click();
+        const started = await page.waitForFunction(() => adFill && adFill.active && adMapReady, null, { timeout: 20_000 }).then(() => true, () => false);
+        test.skip(!started, 'la carte (WebGL) n\'est pas disponible dans ce navigateur');
+        expect(await page.evaluate(() => adCountry)).toBe(cc);
+        await expect(page.locator('#ad-progress')).toHaveText('Trouvées : 0 sur ' + count);
+        await expect(page.locator('#ad-ask')).toHaveText(ask);
+        // La zone demandée, touchée en son point (ou son centre) : trouvée.
+        const target = await page.evaluate(() => {
+            const it = adItem(adFill.target);
+            const spot = it.dot || it.c;
+            adFillTap(spot[0], spot[1]);
+            return it.id;
+        });
+        await expect(page.locator('#ad-progress')).toHaveText('Trouvées : 1 sur ' + count);
+        const mastery = await page.evaluate(id => {
+            const geo = JSON.parse(localStorage.getItem('historiaxe_geomastery_v1') || '{}');
+            const quiz = JSON.parse(localStorage.getItem('historiaxe_geoquiz_v1') || '{}');
+            return { geo: geo.layers || {}, quiz: (quiz.countries || {})[id] };
+        }, target);
+        if (cc === 'wd') expect(mastery.quiz.run).toBe('1');
+        else expect(mastery.geo[cc === 'fr' ? 'fr-dep' : 'fr-reg'][target].run).toBe('1');
+        // « Abandonner », puis « Autres modes » ramène à la page du territoire.
+        await page.locator('#ad-fill-actions .btn', { hasText: 'Abandonner' }).click();
+        await page.locator('#ad-fill-end .btn', { hasText: 'Autres modes' }).click();
+        expect(await visibleScreen(page)).toBe('screen-geo-area');
+    });
+}
+
+test('un tampon, un costume de Clio au choix : on le choisit, Clio le porte, le tampon ne l\'offre qu\'une fois', async ({ page }) => {
+    await page.evaluate(() => adLoad('de').then(() => {
+        const layer = {};
+        adIndexes.de.items.slice(0, 13).forEach(it => { layer[it.id] = { n: 3, ok: 3, last: 1, run: '111' }; });
+        localStorage.setItem('historiaxe_geomastery_v1', JSON.stringify({ v: 1, layers: { de: layer } }));
+    }));
+    await page.evaluate(() => openGeoHub());
+    await expect(page.locator('#geohub-passport-btn')).toHaveText('Mon passeport · 🎁 1');
+    await page.locator('#geohub-passport-btn').click();
+    const gift = page.locator('#geopassport-gift');
+    await expect(gift).toBeVisible();
+    await expect(page.locator('#geopassport-gift-title')).toHaveText('Un costume à choisir pour Clio (1)');
+    // Tous les costumes du Chemin, même d'un monde pas encore atteint ; pas ceux des fêtes.
+    const count = await page.evaluate(() => RewardsCore.costumes().length);
+    await expect(page.locator('#geopassport-costumes .geopassport-costume')).toHaveCount(count);
+    await expect(page.locator('#geopassport-costumes [data-costume="costume-noel"]')).toHaveCount(0);
+    await page.locator('#geopassport-costumes [data-costume="costume-revolution"]').click();
+    await expect(gift).toBeHidden();
+    const after = await page.evaluate(() => ({ owned: rewardsState().owned, worn: rewardsState().equipped.costume, gifts: JSON.parse(localStorage.getItem('historiaxe_geomastery_v1')).gifts }));
+    expect(after.owned).toContain('costume-revolution');
+    expect(after.worn).toBe('costume-revolution');
+    expect(after.gifts).toEqual(['de']);
+    // Revenir ne propose plus rien.
+    await page.evaluate(() => { showScreen('screen-geo'); openGeoPassport(); });
+    await expect(gift).toBeHidden();
+});

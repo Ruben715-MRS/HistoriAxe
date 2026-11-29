@@ -160,6 +160,13 @@ function openGeoHub() {
 function geoHubRender() {
     geoHubEnsureDefs();
     geoHubRenderDaily();
+    // « Mon passeport » signale un costume à choisir (un tampon obtenu pas encore récompensé).
+    const passportBtn = geoHubEl('geohub-passport-btn');
+    if (passportBtn) {
+        const due = GeoMasteryCore.giftsDue(geoMasteryLoad(), geoPassportStamps().filter(st => st.earned).map(st => st.entry.id)).length;
+        passportBtn.textContent = t('geohub.passport_btn') + (due ? ' · 🎁 ' + due : '');
+        passportBtn.classList.toggle('has-gift', due > 0);
+    }
     ['world', 'detail', 'theme'].forEach(group => {
         const box = geoHubEl('geohub-' + group);
         if (!box) return;
@@ -297,7 +304,7 @@ function geoAreaPill(it, ctx) {
     label.textContent = it.label ? t('geohub.pill_' + it.label) : t('geolaunch.verb_' + verb);
     btn.appendChild(label);
     if (it.open === 'physical') btn.onclick = () => openPhysicalGame('screen-geo-area');
-    else btn.onclick = () => geoLaunchOpen(it.game, btn, ctx);
+    else btn.onclick = () => geoLaunchOpen(it.game, btn, Object.assign({}, ctx, it.ctx || {}));
     return btn;
 }
 
@@ -334,6 +341,7 @@ function geoPassportRender() {
     if (!list) return;
     const stamps = geoPassportStamps();
     geoHubEl('geopassport-sub').textContent = t('geohub.passport_count', { n: stamps.filter(s => s.earned).length, total: stamps.length });
+    geoPassportRenderGift(stamps);
     list.replaceChildren(...stamps.map((s, i) => {
         const li = document.createElement('li');
         const btn = document.createElement('button');
@@ -353,4 +361,43 @@ function geoPassportRender() {
         li.appendChild(btn);
         return li;
     }));
+}
+
+// --- Un tampon, un costume de Clio ---------------------------------------------------------------------------
+// Chaque tampon obtenu offre un costume, au choix du joueur parmi ceux du Chemin qu'il n'a pas encore (même d'un monde pas encore atteint) ;
+// les costumes de fête restent ceux de leur fête. Le tampon récompensé est noté (GeoMasteryCore.markGift) : il n'offre qu'un costume.
+function geoPassportRenderGift(stamps) {
+    const box = geoHubEl('geopassport-gift');
+    if (!box || typeof RewardsCore === 'undefined') return;
+    const due = GeoMasteryCore.giftsDue(geoMasteryLoad(), stamps.filter(s => s.earned).map(s => s.entry.id));
+    box.classList.toggle('hidden', due.length === 0);
+    if (!due.length) return;
+    const state = rewardsState();
+    const free = RewardsCore.costumes().filter(item => !state.owned.includes(item.id));
+    geoHubEl('geopassport-gift-title').textContent = free.length ? t('geohub.gift_title', { n: due.length }) : t('geohub.gift_none');
+    geoHubEl('geopassport-costumes').replaceChildren(...free.map(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'geopassport-costume';
+        btn.dataset.costume = item.id;
+        const art = document.createElement('span');
+        art.className = 'geopassport-costume-art';
+        art.setAttribute('aria-hidden', 'true');
+        if (typeof ClioArt !== 'undefined' && ClioArt.hasCostume(item.world)) art.innerHTML = ClioArt.front('repos', { costume: item.world });
+        else art.textContent = item.emoji;
+        const name = document.createElement('span');
+        name.textContent = rewardsCostumeName(item);
+        btn.append(art, name);
+        btn.onclick = () => geoPassportChooseCostume(due[0], item);
+        return btn;
+    }));
+}
+
+function geoPassportChooseCostume(stampId, item) {
+    const res = RewardsCore.grant(rewardsState(), item.id);
+    if (!res.ok) return;
+    rewardsCommit(res.state);
+    geoMasterySave(GeoMasteryCore.markGift(geoMasteryLoad(), stampId));
+    if (typeof showToast === 'function') showToast(t('geohub.gift_done', { name: rewardsCostumeName(item) }));
+    geoPassportRender();
 }

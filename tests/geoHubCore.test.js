@@ -46,10 +46,13 @@ test('le territoire règle la zone et le pays d\'avance : des valeurs connues, e
     });
     assert.deepEqual(H.presetRows({ zone: 'europe', area: 'eu' }), ['zone', 'area']);
     assert.deepEqual(H.presetRows({}), []);
-    // Un continent propose « Remplir la carte » (Régions du monde) ; le monde entier non (aucune carte de tous les États).
+    // « Remplir la carte » partout : chaque continent, le monde entier (194 États), la France par départements et par régions.
     const games = id => H.page(id).subjects.flatMap(s => s.items.map(it => it.game));
-    assert.ok(games('africa').includes('admin.fill'));
-    assert.ok(!games('world').includes('admin.fill'));
+    ['world', 'europe', 'africa', 'asia', 'americas', 'oceania', 'france', 'us', 'ca', 'de', 'it', 'cn'].forEach(id => assert.ok(games(id).includes('admin.fill'), id));
+    assert.equal(H.page('world').ctx.area, 'wd');
+    const fills = H.page('france').subjects.flatMap(s => s.items.filter(it => it.game === 'admin.fill').map(it => it.ctx.area));
+    assert.deepEqual(fills, ['fr', 'frreg']);
+    fills.forEach(a => assert.ok(Admin.AREAS.includes(a)));
     // Les jeux d'un pays détaillé portent sur ses zones.
     ['us', 'ca', 'de', 'it', 'cn'].forEach(id => assert.deepEqual(games(id).sort(), ['admin.capital', 'admin.fill', 'admin.locate', 'admin.shape']));
 });

@@ -13,8 +13,11 @@
 // LE PASSEPORT : un tampon par territoire quand STAMP_SHARE (80 %) de sa couche est maîtrisée — les pays du monde et de chaque continent,
 // les départements, les régions, les zones de chaque pays détaillé. En dessous, la page montre où l'on en est.
 //
+// CHAQUE TAMPON OFFRE UN COSTUME DE CLIO, AU CHOIX DU JOUEUR (js/app/geo-hub.js) : `gifts` garde les tampons déjà récompensés, pour qu'un
+// tampon n'offre qu'un costume, même perdu puis regagné, et sur tous les appareils.
+//
 // État (localStorage historiaxe_geomastery_v1, synchronisé avec le compte : mergeGeoMastery dans js/storage.js) :
-//   { v: 1, layers: { 'fr-dep': { '29': { n, ok, last, run: '10111' } }, us: { … } } }
+//   { v: 1, layers: { 'fr-dep': { '29': { n, ok, last, run: '10111' } }, us: { … } }, gifts: ['de', 'europe'] }
 // Ce module ne touche ni au DOM ni au stockage : il se teste (tests/geoMasteryCore.test.js).
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -40,8 +43,19 @@
     }
 
     // L'état tel qu'on peut le lire dans le stockage (ou après une fusion) : jamais d'erreur, jamais de couche inconnue.
+    var GIFTS_MAX = 64;
+
+    function cleanGifts(list) {
+        var seen = {};
+        return (Array.isArray(list) ? list : []).filter(function (id) {
+            if (typeof id !== 'string' || !id || id.length > 32 || seen[id]) return false;
+            seen[id] = true;
+            return true;
+        }).slice(0, GIFTS_MAX);
+    }
+
     function normalizeState(raw) {
-        var out = { v: 1, layers: {} };
+        var out = { v: 1, layers: {}, gifts: cleanGifts(isObj(raw) ? raw.gifts : null) };
         var layers = isObj(raw) && isObj(raw.layers) ? raw.layers : {};
         LAYERS.forEach(function (layer) {
             if (!isObj(layers[layer])) return;
@@ -104,10 +118,24 @@
         return { earned: total > 0 && share >= STAMP_SHARE, share: share, mastered: mastered, total: total };
     }
 
-    // Deux appareils : pour chaque élément, le plus grand compte (jamais de double comptage), les dernières réponses de l'appareil le plus récent.
+    // Les tampons obtenus (`earned` : leurs identifiants) qui n'ont pas encore offert leur costume.
+    function giftsDue(state, earned) {
+        var given = normalizeState(state).gifts;
+        return (earned || []).filter(function (id) { return given.indexOf(id) === -1; });
+    }
+
+    // Un tampon a offert son costume.
+    function markGift(state, stampId) {
+        var s = normalizeState(state);
+        if (s.gifts.indexOf(stampId) === -1) s.gifts = cleanGifts(s.gifts.concat([stampId]));
+        return s;
+    }
+
+    // Deux appareils : pour chaque élément, le plus grand compte (jamais de double comptage), les dernières réponses de l'appareil le plus récent ;
+    // les tampons récompensés des deux.
     function merge(a, b) {
         var x = normalizeState(a), y = normalizeState(b);
-        var out = { v: 1, layers: {} };
+        var out = { v: 1, layers: {}, gifts: cleanGifts(x.gifts.concat(y.gifts)) };
         LAYERS.forEach(function (layer) {
             var ids = {};
             [x.layers[layer], y.layers[layer]].forEach(function (src) { if (src) Object.keys(src).forEach(function (id) { ids[id] = true; }); });
@@ -127,6 +155,7 @@
 
     return {
         LAYERS: LAYERS, TOTALS: TOTALS, RUN_MAX: RUN_MAX, STAMP_SHARE: STAMP_SHARE, LEVELS: LEVELS,
-        normalizeState: normalizeState, track: track, masteryOf: masteryOf, levelOf: levelOf, counts: counts, stampOf: stampOf, merge: merge
+        normalizeState: normalizeState, track: track, masteryOf: masteryOf, levelOf: levelOf, counts: counts, stampOf: stampOf, merge: merge,
+        giftsDue: giftsDue, markGift: markGift
     };
 });

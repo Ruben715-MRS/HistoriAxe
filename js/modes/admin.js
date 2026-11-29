@@ -58,7 +58,8 @@ function adIndex() { return adIndexes[adCountry]; }
 function adItem(id) { return adIndex().item(id); }
 function adFeature(id) { return adIndex().features.find(f => f.properties.id === id); }
 // Un continent (ses zones sont des États) a des textes communs, « ct » ; un pays a les siens.
-function adIsContinent(cc) { return AdminCore.CONTINENTS.includes(cc || adCountry); }
+// Un continent, ou le monde entier : ses zones sont des pays (textes « pays », vue fixe, pays voisins en gris).
+function adIsContinent(cc) { const c = cc || adCountry; return AdminCore.CONTINENTS.includes(c) || c === AdminCore.WORLD; }
 function adKind() { return adIsContinent() ? 'ct' : adCountry; }
 
 // --- Les données ------------------------------------------------------------------------------------
@@ -108,6 +109,9 @@ function adminSetCountry(cc) {
 
 function adShowPanel(which) {
     adStopTimer();
+    // En partie sur une carte de l'écran Géographie (la France, le monde), le titre la nomme ; le menu reste « Régions du monde ».
+    const title = adEl('title');
+    if (title) title.textContent = which !== 'menu' && AdminCore.FILL_AREAS.includes(adCountry) ? t('admin.country_' + adCountry) : t('admin.title');
     adEl('menu').classList.toggle('hidden', which !== 'menu');
     adEl('status').classList.toggle('hidden', which !== 'status');
     adEl('play').classList.toggle('hidden', which !== 'play');
@@ -286,7 +290,8 @@ function adTrack(id, ok) {
     if (adIsContinent()) {
         if (typeof geoQuizStateSave === 'function') geoQuizStateSave(GeoQuizSessionCore.trackAnswer(geoQuizStateLoad(), id, ok));
     } else if (typeof geoMasteryTrack === 'function') {
-        geoMasteryTrack(adCountry, id, ok);
+        // Les cartes de la France nourrissent la maîtrise des départements et des régions (la même que « Régions et départements »).
+        geoMasteryTrack(adCountry === 'fr' ? 'fr-dep' : adCountry === 'frreg' ? 'fr-reg' : adCountry, id, ok);
     }
 }
 

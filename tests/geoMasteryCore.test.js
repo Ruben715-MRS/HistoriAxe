@@ -77,3 +77,18 @@ test('les jeux enregistrent la maîtrise : Régions et départements, Régions d
     ['adPick', 'adTimeout', 'adTap', 'adFillTap', 'adminFillSkip'].forEach(fn => assert.match(admin.slice(admin.indexOf('function ' + fn + '(')), /^function \w+\([^)]*\) \{[\s\S]*?adTrack\(/, fn));
     assert.match(admin, /adIsContinent\(\)\) \{\s*if \(typeof geoQuizStateSave === 'function'\) geoQuizStateSave\(GeoQuizSessionCore\.trackAnswer/);
 });
+
+test('un tampon, un costume : les tampons obtenus non encore récompensés ; un don noté une fois ; fusion des dons de deux appareils', () => {
+    let s = M.normalizeState(null);
+    assert.deepEqual(M.giftsDue(s, ['de', 'europe']), ['de', 'europe']);
+    s = M.markGift(s, 'de');
+    s = M.markGift(s, 'de');
+    assert.deepEqual(s.gifts, ['de']);
+    assert.deepEqual(M.giftsDue(s, ['de', 'europe']), ['europe']);
+    // Un tampon perdu puis regagné n'offre pas un second costume.
+    assert.deepEqual(M.giftsDue(s, []), []);
+    assert.deepEqual(M.giftsDue(s, ['de']), []);
+    const m = M.merge({ gifts: ['de'] }, { gifts: ['europe', 'de'] });
+    assert.deepEqual(m.gifts.sort(), ['de', 'europe']);
+    assert.deepEqual(M.normalizeState({ gifts: ['x', 3, '', 'x'] }).gifts, ['x'], 'un stockage altéré est nettoyé');
+});

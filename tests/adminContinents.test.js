@@ -23,7 +23,8 @@ function seeded(seed) {
 
 test('les continents sont des zones de plus, à côté des cinq pays', () => {
     assert.deepEqual(A.CONTINENTS, ['eu', 'am', 'af', 'as', 'oc']);
-    assert.deepEqual(A.AREAS, A.COUNTRIES.concat(A.CONTINENTS));
+    assert.deepEqual(A.AREAS, A.COUNTRIES.concat(A.CONTINENTS, A.FILL_AREAS));
+    assert.deepEqual(A.FILL_AREAS, ['fr', 'frreg', 'wd']);
     A.CONTINENTS.forEach(cc => assert.ok(!A.COUNTRIES.includes(cc)));
 });
 

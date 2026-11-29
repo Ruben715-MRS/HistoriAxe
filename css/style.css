@@ -14840,6 +14840,17 @@ use.geohub-land.geohub-m-new { stroke: var(--gm-new); }
 .geopassport-tint-1.is-earned { transform: rotate(5deg); } .geopassport-tint-2.is-earned { transform: rotate(-2deg); }
 .geopassport-stamp:focus-visible { outline: 3px solid var(--gl-accent); outline-offset: 3px; }
 
+/* Un tampon, un costume : le choix du costume de Clio (js/app/geo-hub.js). */
+.geopassport-gift { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 2px solid var(--gl-accent); border-radius: 16px; background: var(--surface); }
+.geopassport-gift.hidden { display: none; }
+.geopassport-gift h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--text-dark); }
+.geopassport-gift .tool-small { margin: 0; }
+.geopassport-costumes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.geopassport-costume { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--bg-color); color: var(--text-dark); font: inherit; font-size: 12px; line-height: 1.25; text-align: center; cursor: pointer; }
+.geopassport-costume:focus-visible { outline: 3px solid var(--gl-accent); outline-offset: 2px; }
+.geopassport-costume-art { display: grid; place-items: center; width: 56px; height: 56px; font-size: 34px; }
+.geopassport-costume-art svg { width: 100%; height: 100%; }
+
 /* =====================================================================
    MOUVEMENT — apparitions et transitions partagées (js/app/motion.js)
    Un seul tempérament pour toute l'app : les choses ne « surgissent » pas,

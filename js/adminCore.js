@@ -36,7 +36,12 @@
     // `continent` (la vue est un cadre fixe : les États d'un continent s'étendent hors de la vue, comme la Russie), `context` (les pays voisins, dessinés en gris et jamais
     // demandés), `lonOffset` (l'Océanie traverse l'antiméridien : toutes ses longitudes sont décalées de −60°, voir le script), et pour chaque État `tol` (marge de clic, km), `dot` (point d'un micro-État).
     var CONTINENTS = ['eu', 'am', 'af', 'as', 'oc'];
-    var AREAS = COUNTRIES.concat(CONTINENTS);
+    // Trois cartes de plus, jouées depuis l'écran Géographie (« Remplir la carte », et les autres jeux s'ils sont ouverts) : les départements et les
+    // régions de métropole (`fr`, `frreg`) et les États du monde entier (`wd`, un continent de plus, toute la Terre), produites par
+    // scripts/geo/35_build_fill_maps.py. Elles ne sont pas proposées dans les puces de Régions du monde (la France a ses propres jeux).
+    var FILL_AREAS = ['fr', 'frreg', 'wd'];
+    var WORLD = 'wd';
+    var AREAS = COUNTRIES.concat(CONTINENTS, FILL_AREAS);
     var FORMS = ['locate', 'shape', 'capital'];
     var OPTIONS = 4;
 
@@ -202,7 +207,7 @@
     }
 
     return {
-        COUNTRIES: COUNTRIES, CONTINENTS: CONTINENTS, AREAS: AREAS, FORMS: FORMS, OPTIONS: OPTIONS, makeIndex: makeIndex, generate: generate,
+        COUNTRIES: COUNTRIES, CONTINENTS: CONTINENTS, FILL_AREAS: FILL_AREAS, WORLD: WORLD, AREAS: AREAS, FORMS: FORMS, OPTIONS: OPTIONS, makeIndex: makeIndex, generate: generate,
         FILL_MODES: FILL_MODES, FILL_SHARE: FILL_SHARE, FILL_MIN_BUDGET: FILL_MIN_BUDGET, FILL_HINT_AFTER: FILL_HINT_AFTER, FILL_PALETTE: FILL_PALETTE,
         fillBudget: fillBudget, fillTolerance: fillTolerance, dotAt: dotAt, fillQueue: fillQueue, boundsAll: boundsAll, judgeFillTap: judgeFillTap, colorIndexes: colorIndexes,
         // La géométrie est celle de FranceCore.

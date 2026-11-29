@@ -18,12 +18,17 @@
 
     // Un jeu d'un sujet : { game } (un jeu du catalogue de js/geoLaunchCore.js) ou { open, verb } (un écran à part : le jeu du relief) ;
     // `label` : un libellé court quand deux jeux d'un même sujet ont la même façon de jouer (geohub.pill_<label>).
-    function g(game, label) { return label ? { game: game, label: label } : { game: game }; }
+    // `ctx` : ce que ce jeu règle de plus que la page (la France joue « Remplir la carte » sur ses départements ou sur ses régions).
+    function g(game, label, ctx) {
+        var it = { game: game };
+        if (label) it.label = label;
+        if (ctx) it.ctx = ctx;
+        return it;
+    }
 
-    // Les sujets d'un continent ou du monde (`area` : le continent de Régions du monde, pour « Remplir la carte » et les capitales).
+    // Les sujets d'un continent ou du monde (`area` : le continent de Régions du monde, ou `wd` pour le monde entier, pour « Remplir la carte »).
     function worldSubjects(area) {
-        var countries = [g('geoquiz.map'), g('geoquiz.mapname', 'on_map'), g('geogames.name', 'silhouette')];
-        if (area) countries.push(g('admin.fill'));
+        var countries = [g('geoquiz.map'), g('geoquiz.mapname', 'on_map'), g('geogames.name', 'silhouette'), g('admin.fill')];
         countries.push(g('geoquiz.neighbor', 'neighbors'));
         return [
             { key: 'countries', items: countries },
@@ -48,7 +53,7 @@
     // `group` : world (le monde et ses continents), detail (les pays détaillés), theme (sans frontières).
     // `ctx` : ce que le territoire règle d'avance dans le panneau. `mix` : le jeu « Tout mélanger » du territoire.
     var PAGES = [
-        { id: 'world', group: 'world', ctx: { zone: 'world' }, subjects: worldSubjects(null), mix: 'geoquiz.mix' },
+        { id: 'world', group: 'world', ctx: { zone: 'world', area: 'wd' }, subjects: worldSubjects('wd'), mix: 'geoquiz.mix' },
         { id: 'europe', group: 'world', ctx: { zone: 'europe', area: 'eu' }, subjects: worldSubjects('eu'), mix: 'geoquiz.mix' },
         { id: 'africa', group: 'world', ctx: { zone: 'africa', area: 'af' }, subjects: worldSubjects('af'), mix: 'geoquiz.mix' },
         { id: 'asia', group: 'world', ctx: { zone: 'asia', area: 'as' }, subjects: worldSubjects('as'), mix: 'geoquiz.mix' },
@@ -56,9 +61,9 @@
         { id: 'oceania', group: 'world', ctx: { zone: 'oceania', area: 'oc' }, subjects: worldSubjects('oc'), mix: 'geoquiz.mix' },
         {
             id: 'france', group: 'detail', ctx: {}, subjects: [
-                { key: 'departments', items: [g('france.dep_locate'), g('france.dep_shape'), g('france.dep_code', 'numbers')] },
+                { key: 'departments', items: [g('france.dep_locate'), g('france.dep_shape'), g('france.dep_code', 'numbers'), g('admin.fill', null, { area: 'fr' })] },
                 { key: 'prefectures', items: [g('france.dep_pref')] },
-                { key: 'regions', items: [g('france.reg_locate'), g('france.reg_shape'), g('france.dep_region', 'dep_region')] }
+                { key: 'regions', items: [g('france.reg_locate'), g('france.reg_shape'), g('france.dep_region', 'dep_region'), g('admin.fill', null, { area: 'frreg' })] }
             ]
         },
         { id: 'us', group: 'detail', ctx: { area: 'us' }, subjects: detailSubjects() },
