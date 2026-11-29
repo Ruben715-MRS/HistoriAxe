@@ -14851,6 +14851,39 @@ use.geohub-land.geohub-m-new { stroke: var(--gm-new); }
 .geopassport-costume-art { display: grid; place-items: center; width: 56px; height: 56px; font-size: 34px; }
 .geopassport-costume-art svg { width: 100%; height: 100%; }
 
+/* Les aperçus par jeu (js/app/geo-previews.js) : mêmes couleurs que les autres aperçus. */
+.gl-pv-chip, .gl-pv-card { fill: var(--gl-chip); stroke: var(--gl-line); }
+.gl-pv-hl { fill: var(--gl-accent); }
+.gl-pv-empire { fill-opacity: 0.75; }
+.gl-pv-guess { fill: var(--gl-pin); fill-opacity: 0.7; }
+.gl-pv-faint { opacity: 0.55; }
+.gl-pv-zone { stroke-width: 2; }
+.gl-pv-solo { stroke: none; }
+.gl-pv-citydot { fill: var(--text-dark); stroke: var(--gl-chip); stroke-width: 1.5; }
+.gl-pv-rank { fill: var(--gl-accent); font-family: var(--font-main); }
+.gl-pv-hint { fill: var(--muted-text); font-family: var(--font-main); }
+.gl-pv-halo { paint-order: stroke; stroke: var(--gl-soft); stroke-width: 3px; stroke-linejoin: round; }
+.gl-pv-axis { stroke: var(--gl-line); stroke-width: 2; fill: none; }
+.gl-pv-axishead { fill: var(--gl-line); }
+.gl-pv-clock { fill: var(--gl-chip); stroke: var(--gl-line); stroke-width: 2; }
+.gl-pv-hands { stroke: var(--text-dark); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.gl-pv-arc-ok { stroke: var(--gl-accent); stroke-dasharray: none; stroke-width: 2.6; }
+.gl-pv-arrow { stroke-dasharray: none; stroke-width: 2.4; marker-end: none; }
+.gl-pv-river { fill: none; stroke: #2f7fd1; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.gl-pv-flagframe { fill: none; stroke: var(--gl-line); }
+.gl-pv-photo { fill: #bfe0f2; stroke: var(--gl-line); }
+.gl-pv-sun { fill: #ffd166; }
+.gl-pv-monument { fill: #5a6575; }
+.gl-pv-ground { fill: #9fc58a; }
+.gl-pv-check-in { animation: gl-check 4s ease infinite; }
+@media (prefers-reduced-motion: reduce) { .gl-pv-check-in { animation: none; } }
+
+/* Les classements : chaque carte est à sa place finale, l'animation part du désordre (au repos, l'ordre juste). */
+.gl-pv-o-down { animation: gl-o-down 4.5s ease-in-out infinite; }
+.gl-pv-o-up { animation: gl-o-up 4.5s ease-in-out infinite; }
+@keyframes gl-o-down { 0%, 30% { transform: translateY(37px); } 50%, 90% { transform: none; } 100% { transform: translateY(37px); } }
+@keyframes gl-o-up { 0%, 30% { transform: translateY(-74px); } 50%, 90% { transform: none; } 100% { transform: translateY(-74px); } }
+
 /* =====================================================================
    MOUVEMENT — apparitions et transitions partagées (js/app/motion.js)
    Un seul tempérament pour toute l'app : les choses ne « surgissent » pas,

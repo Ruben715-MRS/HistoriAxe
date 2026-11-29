@@ -327,3 +327,29 @@ test('un tampon, un costume de Clio au choix : on le choisit, Clio le porte, le 
     await page.evaluate(() => { showScreen('screen-geo'); openGeoPassport(); });
     await expect(gift).toBeHidden();
 });
+
+test('l\'aperçu montre le jeu sur son territoire : le Nigeria en Afrique, la capitale du Brésil dans le monde, le numéro du Finistère', async ({ page }) => {
+    await page.evaluate(() => { openGeoHub(); openGeoArea('africa'); });
+    await page.locator('#geoarea-subjects [data-game="geoquiz.map"]').click();
+    await expect(page.locator('#geolaunch-preview > svg')).toHaveAttribute('aria-label', 'Nigeria ?');
+    await page.keyboard.press('Escape');
+    await page.locator('#geoarea-subjects [data-game="geoquiz.flag"]').click();
+    await expect(page.locator('#geolaunch-preview > svg')).toHaveAttribute('aria-label', 'Nigeria');
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => openGeoArea('world'));
+    await page.locator('#geoarea-subjects [data-game="geoquiz.names"]').click();
+    await expect(page.locator('#geolaunch-preview')).toContainText('Brasília');
+    await page.keyboard.press('Escape');
+    // « Les pays sur la carte » et « Les silhouettes » ne se ressemblent plus : une carte, un pays seul.
+    await page.locator('#geoarea-subjects [data-game="geoquiz.mapname"]').click();
+    const onMap = await page.locator('#geolaunch-preview path').count();
+    await page.keyboard.press('Escape');
+    await page.locator('#geoarea-subjects [data-game="geogames.name"]').click();
+    expect(await page.locator('#geolaunch-preview path').count()).toBe(1);
+    expect(onMap).toBeGreaterThan(50);
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => openGeoArea('france'));
+    await page.locator('#geoarea-subjects .geoarea-pill', { hasText: 'Numéros' }).click();
+    await expect(page.locator('#geolaunch-preview')).toContainText('Finistère');
+    await expect(page.locator('#geolaunch-preview')).toContainText('29');
+});

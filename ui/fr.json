@@ -3973,7 +3973,19 @@
     "play": "Jouer",
     "close": "Fermer",
     "sheet_label": "Lancer une partie",
-    "menu_intro": "Choisissez un jeu : ses réglages s'ouvrent avant la partie."
+    "menu_intro": "Choisissez un jeu : ses réglages s'ouvrent avant la partie.",
+    "pv_neighbor": "Un voisin ?",
+    "pv_more_pop": "Le plus peuplé ?",
+    "pv_by_area": "du plus étendu au moins étendu",
+    "pv_by_pop": "du plus peuplé au moins peuplé",
+    "pv_oldest": "de la plus ancienne à la plus récente",
+    "pv_bastille": "Prise de la Bastille",
+    "pv_empire_rome": "Empire romain",
+    "pv_empire_mongol": "Empire mongol",
+    "pv_empire_inca": "Empire inca",
+    "pv_cuneiform": "Cunéiforme",
+    "pv_greek": "Grec",
+    "pv_cyrillic": "Cyrillique"
   },
   "geohub": {
     "card_title": "Géographie",

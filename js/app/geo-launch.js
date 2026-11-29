@@ -131,7 +131,7 @@ function geoLaunchOpen(id, opener, ctx) {
     eyebrow.classList.toggle('hidden', !glCtx.where && verbName === gameName);
     document.getElementById('geolaunch-title').textContent = gameName;
     document.getElementById('geolaunch-rule').textContent = t('geolaunch.game_' + glKey(game) + '_desc');
-    document.getElementById('geolaunch-preview').innerHTML = glPreview(game.verb);
+    document.getElementById('geolaunch-preview').innerHTML = geoPreview(game, glCtx);   // js/app/geo-previews.js : un aperçu par jeu, sur son territoire
     glRenderRows();
     glLoadForHints(game);
     // Un toucher à côté du panneau le ferme (le voile n'est pas un bouton : Échap et « × » font de même au clavier).
@@ -165,7 +165,8 @@ function glOnKey(e) {
 
 // Les données qui donnent leur nombre exact aux aides (pays de la zone, départements, zones du pays) : chargées à la demande.
 function glLoadForHints(game) {
-    const again = () => { if (glGameId === game.id) glRenderRows(); };
+    // Les données chargées : les aides se recomptent, et l'aperçu d'un pays détaillé montre ses zones.
+    const again = () => { if (glGameId === game.id) { glRenderRows(); document.getElementById('geolaunch-preview').innerHTML = geoPreview(game, glCtx); } };
     if (['geoquiz', 'cities', 'geogames'].includes(game.screen) && !countriesData) countriesLoad().then(ok => { if (ok) again(); });
     if (game.screen === 'france' && !frData.facts) frLoadOne('facts').then(ok => { if (ok) again(); });
     if (game.screen === 'admin' && !adIndexes[adCountry]) adLoad(adCountry).then(ok => { if (ok) again(); });
@@ -403,59 +404,6 @@ function geoLaunchHubBack(screen) {
     return true;
 }
 
-// --- Les aperçus animés (un par façon de jouer) -----------------------------------------------------------
-
-// Les 13 régions de la métropole (contours simplifiés, boîte de 100 de large) et l'Italie : de quoi dessiner une carte sans rien charger.
+// --- Les aperçus : js/app/geo-previews.js (un par jeu). Ici, les 13 régions de la métropole qu'ils dessinent (contours simplifiés,
+// boîte de 100 de large, la même que les départements de js/geoHubShapes.js).
 const GL_FR = {"11":"M52.6 20.3L56.5 20.1L59.2 24.8L58.2 27.1L55.7 27.4L54.2 29.6L51.8 29.6L51.4 27.8L48.5 28.1L44.9 20.7L46.6 18.8Z","24":"M54.6 35.6L55.8 42.4L50.5 46.4L43.4 47L39.8 41L37.3 41.4L35.5 39.1L36.7 34.8L39.3 34L40.8 31.5L40.3 27.8L41.7 25.8L40.6 24.3L44.1 23.4L45 21.7L48.5 28.1L50.9 27.7L52 29.7L55.6 29.6L56.3 31.2L54.4 33.3Z","27":"M59.7 43.2L58.5 44.2L55.6 42.7L54.4 33.6L56.3 31.2L55 29.3L55.7 27.4L58.8 27.3L61.5 31.5L67.5 30.8L70.6 35.1L73.6 34L76.6 30.7L82.7 33.6L83.3 35.8L81.6 37.2L82.9 37.4L78.6 41.4L74.9 47.9L72.1 48L70.3 45.6L68.5 45.5L67.4 48.8L66.6 47.6L62 48.8L62.1 46Z","28":"M27.6 17.6L34.5 18.2L37.4 16.8L35.6 16.1L36.4 14.2L44.5 10.6L47.2 13.7L47.2 18.7L45 20.5L44.4 23.1L40.6 24.3L41.7 25.8L40.3 29.1L37.2 26.2L34.8 27.2L33.7 25.4L30 26.6L25.1 26.1L24.4 18.8L22 14L26.6 14.3Z","32":"M62.5 17.1L59.8 18L60.5 19.6L58.5 22.7L56.3 20.1L46.9 19.3L47.2 13.7L44.5 10.6L46.5 9.5L45.8 2.7L52.3 0.6L54.1 4.3L56.4 3.6L60.2 8.3L63.6 8.6L63.8 13.7Z","44":"M63.7 11.7L68.1 9.8L67.9 13.3L72.1 16.2L77.4 16.1L80.7 19.5L85.4 19.3L90.7 21.3L87.9 25.1L85.7 36L83.6 36.4L82.5 33.5L76.6 30.7L73.6 34L70.6 35.1L67.5 30.8L61.5 31.5L58.3 27.4L59.2 24.8L58.1 23.5L60.5 19.6L59.8 18L62.4 17.6Z","52":"M18.5 36.3L25.2 32.5L26.7 33.1L28.2 31L28 25.9L30 26.6L33.7 25.4L34.8 27.2L37.2 26.2L41.3 29.5L39.3 34L36.7 34.8L34.8 39.8L29.1 41L31 44.5L30.8 47.4L27 47.9L22.9 45.7L20.7 42.5L21.8 40.5L20.1 39.4L20.4 38L18.1 37.9Z","53":"M10.4 24.5L11.3 22.8L14.2 22.4L16.9 26L19.5 24.3L22 25.6L22.4 24.1L25.5 26.4L27.9 25.9L28.2 31L26.7 33.1L21.1 34.3L20.6 35.9L16.2 36L16.5 34.5L14 36.1L13.8 33.5L13.4 34.4L8.2 31.9L5.7 32.9L3.3 30.3L6.2 29.9L4.4 29.3L4.4 27.6L6.6 28L2.9 27.7L3.2 25.5L8.2 23.8Z","75":"M44.7 47.1L47.3 46.1L51.9 47.8L52.2 56.6L51 56.4L49.5 60.5L44.7 60.3L41 68.9L33.6 71.2L33.3 74L35.3 76.6L33 81.6L31.3 82.1L26.5 78.8L25.4 79.5L25.8 77.5L23 76.3L25.3 73.9L27.1 63.7L28.3 63.8L27.3 62.6L26.6 64L27.3 55.8L28 54.9L31.1 60L29.7 55.9L26.8 53.4L27.5 47.5L31.5 46.8L29.1 41L35.3 39L37.3 41.4L39.8 41L41.3 44.7Z","76":"M47.2 84.2L39.9 81.4L39.7 83L37.1 83.2L33 81.5L35.3 76.6L33.3 74L33.6 71.2L41 68.9L41.8 64.8L45.5 59.9L49.1 60.6L50 64.1L51.9 63.8L53.6 61L55.3 63.9L56.4 61.3L59.8 61.6L62.5 67.1L66.9 68.1L67.9 70.3L66.4 73.2L56.6 78.4L55.6 83.2L56.6 85.5L48.8 86.3Z","84":"M67.4 48.8L68.5 45.5L70.3 45.6L72.1 48L76.3 46.5L75.4 49.3L77.5 48.4L77.7 47L80.6 46.5L82.7 51L81.1 53.3L83.7 56.4L83.4 57.8L79 59.8L77.2 59.3L78.1 61.8L75.5 62.1L71.8 66L73.5 68.7L70.1 67.1L62.5 67.1L61.1 62.6L58.6 62.2L57.8 60.7L55.3 63.9L53.6 61L51.9 63.8L49.8 63.9L49.1 60.6L51 56.4L52.2 56.6L51.3 52.2L52.8 50.8L50.6 46.1L53.5 43.2L58.5 44.2L59.7 43.2L62.1 46L61.4 48.5L64.1 49L66.6 47.6Z","93":"M82.1 63.8L82.5 67.9L87.1 68.5L87.3 69.5L85.6 72.6L80.6 76L79.9 78.4L74.5 79.5L71.2 77.9L71.1 76.5L63.7 75.5L67.9 70.3L66.6 66.9L73.5 68.7L71.8 66L75.5 62.1L78.1 61.8L77.4 59.1L79.8 59.2L82.5 61.9Z","94":"M98.7 91.2L97.4 96L95.2 94.7L92.9 86.4L94.7 83.9L98.1 83L98.4 79.9L99.7 87.1Z"};
-const GL_ITA = 'M2.6 9.6L7.2 9.7L11.1 5.3L11.3 7L13.5 8.4L14.3 10.4L16.4 4.9L17.8 6.5L20.3 6.1L21.2 7.1L21.3 4.1L23.3 4.5L23.5 2L26.7 2.6L28.3 1L33.9 0.2L35.3 3.3L43.2 4.8L41.3 6.9L42.8 7.5L42 9.1L44.3 12.2L43.4 12.4L42.8 10.9L40.3 10.9L34.5 13.5L34.3 15.2L36.1 17.5L34.4 19.5L35.3 23.6L42.4 28.9L45.1 36.1L48.4 39.8L52.2 42.4L58.2 42.6L56.6 45.8L69.1 52.8L72.2 56.4L71.5 59.7L69.9 58.7L68.6 55.9L65.8 55.4L64.4 54.1L62.9 54.4L60.4 60.2L64 63.3L64.4 66.4L61 68L60.6 71.2L57.6 75.1L55.1 74.3L56.8 69.1L58.5 68.4L58.5 66.9L55.4 58.3L50.9 56.2L49.8 52.7L47.1 53.3L47.9 52.2L45.3 51.6L43.4 48L39.5 48L36.7 46.1L30.7 39.4L27.4 38.4L27.8 37.4L25 34.1L23.8 33.9L22.2 26.6L21 25.2L13.2 22L8.5 26.4L5.4 27.3L6.3 24.1L4.4 24.3L1.8 22.6L2.4 18.6L0.2 16.6L2.9 15.2L3.4 14.1L1.2 11.1ZM23.1 34.8L23.3 36L21.5 35.7ZM54.7 72.8L51.8 79L53 82.3L51.8 85.3L48.1 84.4L46.7 82.4L36.8 78L35.6 76.1L37.3 73.1L38.4 74.3L40.8 73L43.8 74.8L54.2 72.2ZM18.5 51L19.5 54.1L18.5 56L18 65L15 64.4L14.4 66.7L12.5 67L11.1 64.7L11.9 59.5L11 58.9L11.4 55.8L9.7 52.9L9.9 50.7L12 51.2L16 47.9L18.4 49.9Z';
-
-function glFrance(transform, cls) {
-    return '<g transform="' + transform + '">' + Object.keys(GL_FR).map((code, i) =>
-        '<path d="' + GL_FR[code] + '" class="' + (typeof cls === 'function' ? cls(code, i) : cls) + '" style="--i:' + i + '"/>').join('') + '</g>';
-}
-
-function glPreview(verb) {
-    const svg = inner => '<svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">' + inner + '</svg>';
-    const T = 'class="gl-pv-text"';
-    if (verb === 'situer') {
-        return svg(glFrance('translate(118 8) scale(1.05)', code => code === '53' ? 'gl-pv-land gl-pv-target' : 'gl-pv-land')
-            + '<rect x="18" y="38" width="80" height="34" rx="17" class="gl-pv-bubble"/><text x="58" y="61" text-anchor="middle" ' + T + ' font-size="20" font-weight="800">?</text>'
-            + '<circle class="gl-pv-ring" cx="134" cy="40" r="7"/>'
-            + '<g class="gl-pv-pin"><path d="M134 40c-5-7-8-10-8-14a8 8 0 0 1 16 0c0 4-3 7-8 14z" class="gl-pv-pinbody"/><circle cx="134" cy="26" r="3" class="gl-pv-pindot"/></g>');
-    }
-    if (verb === 'reconnaitre') {
-        const opt = (y, ok) => '<g class="gl-pv-opt' + (ok ? ' gl-pv-ok' : '') + '"><rect x="138" y="' + y + '" width="86" height="22" rx="11"/><rect x="152" y="' + (y + 9) + '" width="' + (ok ? 46 : 38) + '" height="4" rx="2" class="gl-pv-line"/></g>';
-        return svg('<svg x="22" y="8" width="96" height="104" viewBox="0 0 73 86"><path d="' + GL_ITA + '" class="gl-pv-shape"/></svg>'
-            + opt(22, false) + opt(50, true) + opt(78, false));
-    }
-    if (verb === 'nommer') {
-        return svg('<text x="120" y="34" text-anchor="middle" ' + T + ' font-size="15" font-weight="800">Gironde</text>'
-            + '<rect x="50" y="48" width="140" height="30" rx="9" class="gl-pv-input"/>'
-            + '<svg x="62" y="48" width="120" height="30"><text x="0" y="20" ' + T + ' font-size="14" font-weight="600">Bordeaux</text>'
-            + '<g class="gl-pv-type"><rect x="0" y="4" width="120" height="22" class="gl-pv-cover"/><rect x="0" y="7" width="1.6" height="16" class="gl-pv-caret"/></g></svg>'
-            + '<g class="gl-pv-check"><circle cx="120" cy="98" r="10"/><path d="m115 98 3.5 3.5 6.5-6.5"/></g>');
-    }
-    if (verb === 'comparer') {
-        const bar = (cls, y, w, label) => '<g class="' + cls + '"><rect x="20" y="' + y + '" width="' + w + '" height="26" rx="8" class="gl-pv-bar"/><text x="30" y="' + (y + 17) + '" class="gl-pv-bartext" font-size="11" font-weight="700">' + label + '</text></g>';
-        return svg(bar('gl-pv-b1', 10, 110, '216 M') + bar('gl-pv-b2', 47, 200, '1 440 M') + bar('gl-pv-b3', 84, 118, '230 M'));
-    }
-    if (verb === 'enqueter') {
-        const clue = (n, y, w) => '<g class="gl-pv-clue gl-pv-c' + n + '"><rect x="16" y="' + y + '" width="140" height="24" rx="8" class="gl-pv-input"/><circle cx="30" cy="' + (y + 12) + '" r="5" class="gl-pv-dot"/><rect x="42" y="' + (y + 10) + '" width="' + w + '" height="4" rx="2" class="gl-pv-line"/></g>';
-        return svg(clue(1, 14, 90) + clue(2, 48, 70) + clue(3, 82, 100)
-            + '<g class="gl-pv-lens"><circle cx="190" cy="52" r="20" class="gl-pv-glass"/><path d="m204 66 14 14" class="gl-pv-handle"/></g>');
-    }
-    if (verb === 'estimer') {
-        return svg('<path class="gl-pv-arc" d="M62 34 Q 130 10 178 64"/>'
-            + '<circle cx="62" cy="34" r="5" class="gl-pv-pinbody"/><circle cx="178" cy="64" r="5" class="gl-pv-pinbody"/>'
-            + '<text x="48" y="24" ' + T + ' font-size="11" font-weight="700">Paris</text><text x="164" y="84" ' + T + ' font-size="11" font-weight="700">Rome</text>'
-            + '<rect x="40" y="100" width="140" height="5" rx="2.5" class="gl-pv-track"/><g class="gl-pv-thumb"><circle cx="60" cy="102.5" r="8"/></g>'
-            + '<text x="190" y="107" ' + T + ' font-size="11" font-weight="700">km</text>');
-    }
-    if (verb === 'remplir') {
-        return svg(glFrance('translate(68 8) scale(1.05)', 'gl-pv-land gl-pv-fill'));
-    }
-    // Tout mélanger : les façons de jouer défilent tour à tour.
-    const verbs = ['situer', 'reconnaitre', 'nommer', 'comparer'];
-    return svg(verbs.map((v, i) => '<g class="gl-pv-mix" style="--i:' + i + '" transform="translate(' + (40 + i * 44) + ' 48)"><rect x="-6" y="-6" width="36" height="36" rx="10"/>'
-        + '<svg width="24" height="24" viewBox="0 0 24 24" class="gl-pv-mixicon">' + GL_ICONS[v] + '</svg></g>').join(''));
-}

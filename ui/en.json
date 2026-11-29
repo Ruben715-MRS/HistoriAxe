@@ -3834,7 +3834,19 @@
     "play": "Play",
     "close": "Close",
     "sheet_label": "Start a game",
-    "menu_intro": "Pick a game: its settings open before you play."
+    "menu_intro": "Pick a game: its settings open before you play.",
+    "pv_neighbor": "A neighbour?",
+    "pv_more_pop": "More populous?",
+    "pv_by_area": "largest to smallest",
+    "pv_by_pop": "most to least populous",
+    "pv_oldest": "oldest to newest",
+    "pv_bastille": "Storming of the Bastille",
+    "pv_empire_rome": "Roman Empire",
+    "pv_empire_mongol": "Mongol Empire",
+    "pv_empire_inca": "Inca Empire",
+    "pv_cuneiform": "Cuneiform",
+    "pv_greek": "Greek",
+    "pv_cyrillic": "Cyrillic"
   },
   "geohub": {
     "card_title": "Geography",

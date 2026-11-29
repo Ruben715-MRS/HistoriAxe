@@ -117,3 +117,14 @@ test('chaque jeu, chaque façon de jouer et chaque réglage a ses textes en fran
         L.ROWS.forEach(r => assert.ok(ui['row_' + r], lang + ' : row_' + r));
     });
 });
+
+test('chaque jeu du catalogue a son propre aperçu (js/app/geo-previews.js), et chaque zone ses exemples', () => {
+    const src = read('js/app/geo-previews.js');
+    const cases = new Set([...src.matchAll(/case '([a-z]+\.[a-z_]+)'/g)].map(m => m[1]));
+    L.GAMES.forEach(g => assert.ok(cases.has(g.id), g.id + ' : pas d\'aperçu à lui'));
+    const zones = Session.ZONES.map(z => z.key);
+    zones.forEach(z => assert.match(src, new RegExp('\\n    ' + z + ': \\{\\n        c: \''), z + ' : exemples'));
+    // Chaque drapeau d'exemple est dessiné.
+    [...src.matchAll(/flag: '([a-z]+)'/g)].forEach(m => assert.match(src, new RegExp('\\n    ' + m[1] + ": '<"), 'drapeau ' + m[1]));
+    assert.ok(!/glPreview/.test(read('js/app/geo-launch.js')), 'l\'ancien aperçu par façon de jouer a disparu');
+});
