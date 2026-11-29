@@ -62,8 +62,9 @@ Format technique : en tête de `js/recitsCore.js`. Vérification automatique : `
 ## Publier un récit
 
 1. Écrire `assets/recits/<id>.json`, et ses cartes dans `assets/recits/<id>/`.
-2. L'ajouter à `assets/recits/index.json`, avec `minutes` = la fourchette que donne `RecitsCore.readingRange` et `publie`
-   = la date de mise en ligne.
+2. L'ajouter à `assets/recits/index.json`, avec `minutes` = la fourchette que donne `RecitsCore.readingRange`, `publie`
+   = la date de mise en ligne et `annee` = l'année de l'événement central (négative avant notre ère) : la liste des récits
+   est rangée dans l'ordre chronologique, du plus ancien au plus récent.
    Si le récit vient d'une proposition de la communauté : une fois le récit en ligne, sur `/admin-propositions.html`,
    **Publier** la proposition en donnant l'`id` du récit. Cela (1) prévient à l'ouverture de l'app chaque joueur qui l'a soutenue
    ou faite, avec un bouton « Lire le récit », et (2) ajoute **automatiquement** le badge « Proposé par la communauté » sur la

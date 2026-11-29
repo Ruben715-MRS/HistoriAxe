@@ -72,6 +72,12 @@ test('featured : reprendre, sinon le dernier paru non lu, sinon relire', () => {
     assert.equal(RecitsCore.featured(memeJour, {}).recit.id, 'z');
 });
 
+test('byChronology : du plus ancien au plus récent, à année égale l\'ordre du catalogue', () => {
+    const cat = [{ id: 'c', annee: 1948 }, { id: 'a', annee: -70 }, { id: 'b', annee: 1492 }, { id: 'd', annee: 1492 }];
+    assert.deepEqual(RecitsCore.byChronology(cat).map((r) => r.id), ['a', 'b', 'd', 'c']);
+    assert.deepEqual(cat.map((r) => r.id), ['c', 'a', 'b', 'd'], 'le catalogue n\'est pas modifié');
+});
+
 test('categoriesPresent et periodesPresent : seulement ce qui existe, dans l\'ordre canonique', () => {
     const cat = [
         { categorie: 'Sciences, techniques et économie', periode: 'Époque contemporaine' },
@@ -122,6 +128,7 @@ test('le catalogue : des entrées complètes, des identifiants uniques', () => {
             assert.ok(typeof e[k] === 'string' && e[k], `${e.id} : champ ${k}`);
         }
         assert.match(e.publie, /^\d{4}-\d{2}-\d{2}$/);
+        assert.ok(Number.isInteger(e.annee), `${e.id} : champ annee (année de l'événement central)`);
         assert.ok(e.communaute === undefined || e.communaute === true, `${e.id} : « communaute » vaut true ou est absent`);
         assert.ok(RecitsCore.NIVEAUX.includes(e.niveau));
         assert.ok(RecitsCore.PERIODES.includes(e.periode), `${e.id} : période inconnue ${e.periode}`);

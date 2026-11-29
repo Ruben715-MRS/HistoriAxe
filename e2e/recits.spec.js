@@ -60,8 +60,9 @@ test('onglet Histoire : « Lire et explorer » mène à la liste des récits', a
     await openHistoryCard(page, 'Récits');
     await expect(page.locator('#screen-recits')).toBeVisible();
     await expect(page.locator('#recits-list .recit-card')).toHaveCount(11);
-    // Le plus récent en premier.
-    await expect(page.locator('#recits-list .recit-card').first()).toContainText('Juifs d’Espagne');
+    // Dans l’ordre chronologique : le plus ancien en premier, le plus récent en dernier.
+    await expect(page.locator('#recits-list .recit-card').first()).toContainText('Bar Kokhba');
+    await expect(page.locator('#recits-list .recit-card').last()).toContainText('mur de Berlin');
     await page.locator('#screen-recits .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-categories');
 });

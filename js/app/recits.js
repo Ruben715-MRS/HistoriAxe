@@ -196,7 +196,7 @@ function renderRecitsList() {
             return;
         }
         const states = recitsAllStates();
-        RecitsCore.byNewest(filtered).forEach(entry => {
+        RecitsCore.byChronology(filtered).forEach(entry => {
             box.appendChild(recitCard(entry, states[entry.id] || {}));
         });
         // Les badges « communauté » à jour : on réaffiche une seule fois si le serveur en sait plus que l'appareil.

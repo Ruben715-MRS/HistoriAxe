@@ -215,6 +215,14 @@
             .map(function (x) { return x.r; });
     }
 
+    // Le catalogue dans l'ordre chronologique des faits racontés (champ `annee` : l'année de l'événement central, négative
+    // avant notre ère), du plus ancien au plus récent ; à année égale, l'ordre du catalogue. Sert à la liste des récits.
+    function byChronology(catalog) {
+        return catalog.map(function (r, i) { return { r: r, i: i }; })
+            .sort(function (a, b) { return (Number(a.r.annee) - Number(b.r.annee)) || a.i - b.i; })
+            .map(function (x) { return x.r; });
+    }
+
     // Le récit à mettre en avant sur l'accueil : celui qu'on a commencé le plus récemment sans le finir, sinon le plus récent
     // qu'on n'a pas lu, sinon le plus récent tout court. `catalog` : les entrées d'index.json (champ `publie`, AAAA-MM-JJ).
     function featured(catalog, states) {
@@ -233,7 +241,7 @@
         WORDS_PER_MINUTE: WORDS_PER_MINUTE, NIVEAUX: NIVEAUX, PERIODES: PERIODES, CATEGORIES: CATEGORIES,
         parseInline: parseInline, plainText: plainText, countWords: countWords,
         wordCount: wordCount, chapterWords: chapterWords, chapterPxEstimate: chapterPxEstimate, readingMinutes: readingMinutes, readingRange: readingRange,
-        links: links, validate: validate, progress: progress, featured: featured, byNewest: byNewest,
+        links: links, validate: validate, progress: progress, featured: featured, byNewest: byNewest, byChronology: byChronology,
         categoriesPresent: categoriesPresent, periodesPresent: periodesPresent
     };
 }));
