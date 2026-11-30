@@ -360,6 +360,7 @@ function adEnd() {
     adShowPanel('end');
     const max = adQuestions.length * 100;
     adEl('score').textContent = adSeconds ? t('admin.score_timed', { score: adScore }) : t('admin.score_end', { score: adScore, max: max });
+    if (typeof geoGameReward === 'function') geoGameReward(adScore, adEl('score'), 'Régions du monde');
     adEl('score').focus({ preventScroll: true });
 }
 
