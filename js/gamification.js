@@ -608,11 +608,42 @@ function renderProfileModal() {
     });
 }
 
+// XP d'une partie des jeux géographiques « libres » (Villes du monde, France, Défis de cartes et de repères,
+// Quiz des écritures) : un cinquième des points, 300 au plus — même barème que « Relief : où est… ? » et le Quiz des pays,
+// pour que la géographie pèse autant que l'histoire dans la barre de profil.
+function geoGameXp(score) {
+    return Math.min(300, Math.max(0, Math.round((Number(score) || 0) / 5)));
+}
+
+// Fin d'une partie de ces jeux : crédite l'XP (avec le multiplicateur de série), alimente le récap hebdo/mensuel,
+// compte la partie pour la série du jour et affiche « +N XP » sous le score (`scoreEl`). Renvoie l'XP crédité.
+function geoGameReward(score, scoreEl, reason) {
+    const xp = geoGameXp(score);
+    let awarded = 0;
+    if (xp > 0 && typeof awardXP === 'function') {
+        const info = awardXP(xp, reason || 'Jeu géographique');
+        awarded = info ? info.xpAwarded : 0;
+        if (awarded > 0 && typeof addRecapLogEntry === 'function') addRecapLogEntry(awarded, 0);
+    }
+    if (typeof streakOnGameFinished === 'function') streakOnGameFinished();
+    if (typeof syncPushProgress === 'function') syncPushProgress();
+    if (scoreEl && typeof document !== 'undefined') {
+        let line = scoreEl.parentNode.querySelector('.geo-game-xp');
+        if (!line) {
+            line = document.createElement('p');
+            line.className = 'geoquiz-record geo-game-xp';
+            scoreEl.insertAdjacentElement('afterend', line);
+        }
+        line.textContent = awarded > 0 && typeof t === 'function' ? t('geoquiz.reward_xp', { n: awarded }) : '';
+    }
+    return awarded;
+}
+
 // Export CommonJS pour les tests unitaires (node --test tests/), sur le
 // même principe que js/dailyEngine.js : ce bloc est un no-op dans le
 // navigateur, où ce fichier est chargé via <script> et `module` n'existe
 // pas. Seules les fonctions pures (sans dépendance DOM/localStorage) sont
 // exposées ici.
 if (typeof module === 'object' && typeof module.exports === 'object') {
-    module.exports = { RANKS, MAX_LEVEL, levelMinXP, BADGES_CONFIG, getRankInfo, STREAK_XP_MULTIPLIER_TIERS, getStreakXpMultiplier, getNextStreakXpTier };
+    module.exports = { RANKS, MAX_LEVEL, levelMinXP, BADGES_CONFIG, getRankInfo, STREAK_XP_MULTIPLIER_TIERS, getStreakXpMultiplier, getNextStreakXpTier, geoGameXp };
 }

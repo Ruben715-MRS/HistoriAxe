@@ -627,6 +627,7 @@ function ggEnd() {
     ggShowPanel('end');
     const max = ggQuestions.length * 100;
     ggEl('score').textContent = ggSeconds ? t('geogames.score_timed', { score: ggScore }) : t('geogames.score_end', { score: ggScore, max: max });
+    if (typeof geoGameReward === 'function') geoGameReward(ggScore, ggEl('score'), 'Défis de cartes');
     ggEl('score').focus({ preventScroll: true });
 }
 

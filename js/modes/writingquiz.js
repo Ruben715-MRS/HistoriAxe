@@ -305,6 +305,7 @@ function wqEnd() {
     document.getElementById('wq-score').textContent = wqSeconds
         ? t('writingquiz.score_timed', { score: wqScore })
         : t('writingquiz.score_end', { score: wqScore, max: max });
+    if (typeof geoGameReward === 'function') geoGameReward(wqScore, document.getElementById('wq-score'), 'Quiz des écritures');
     document.getElementById('wq-score').focus({ preventScroll: true });
 }
 

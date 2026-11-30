@@ -358,6 +358,7 @@ function frEnd() {
     frShowPanel('end');
     const max = frQuestions.length * 100;
     frEl('score').textContent = frSeconds ? t('france.score_timed', { score: frScore }) : t('france.score_end', { score: frScore, max: max });
+    if (typeof geoGameReward === 'function') geoGameReward(frScore, frEl('score'), 'France');
     frEl('score').focus({ preventScroll: true });
 }
 

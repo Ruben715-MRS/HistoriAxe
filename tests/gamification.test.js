@@ -99,3 +99,12 @@ test('le niveau 300 est le dernier : plus de palier suivant', () => {
     assert.equal(info.nextRank, null);
     assert.equal(info.progressPct, 100);
 });
+
+test('geoGameXp : un cinquième des points, plafonné à 300', () => {
+  const { geoGameXp } = require('../js/gamification.js');
+  assert.equal(geoGameXp(0), 0);
+  assert.equal(geoGameXp(500), 100);
+  assert.equal(geoGameXp(1000), 200);
+  assert.equal(geoGameXp(99999), 300);
+  assert.equal(geoGameXp(-5), 0);
+});

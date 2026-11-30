@@ -418,6 +418,7 @@ function cityGameEnd() {
     document.getElementById('cities-score').textContent = cityGameSeconds
         ? t('cities.score_timed', { score: cityGameScore })
         : t('cities.score_end', { score: cityGameScore, max: max });
+    if (typeof geoGameReward === 'function') geoGameReward(cityGameScore, document.getElementById('cities-score'), 'Villes du monde');
     document.getElementById('cities-score').focus({ preventScroll: true });
 }
 
