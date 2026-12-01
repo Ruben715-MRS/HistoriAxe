@@ -1242,6 +1242,7 @@
   },
   "path": {
     "title": "The Path of Time",
+    "top": "Back to top",
     "subtitle": "{stars} ★ out of {max}",
     "card_next": "Level {n} · {title}",
     "card_done": "The whole Path is done — replay for the 3 stars",

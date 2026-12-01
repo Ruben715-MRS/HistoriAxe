@@ -1265,6 +1265,7 @@
   },
   "path": {
     "title": "Le Chemin du Temps",
+    "top": "Haut de l'écran",
     "subtitle": "{stars} ★ sur {max}",
     "card_next": "Niveau {n} · {title}",
     "card_done": "Tout le Chemin est fait — rejouez pour les 3 étoiles",

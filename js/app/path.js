@@ -79,6 +79,29 @@ function openPath(islandId) {
     pathView = islandId || null;
     showScreen('screen-path', 'forward');
     renderPath();
+    pathScrollTop();
+    const screen = document.getElementById('screen-path');
+    if (screen && !screen.dataset.topBound) {
+        screen.addEventListener('scroll', pathUpdateTopButton, { passive: true });
+        screen.dataset.topBound = '1';
+    }
+}
+
+// L'écran s'ouvre tout en haut, là où sont le titre et les boutons. « Haut de l'écran » y ramène depuis la carte.
+function pathScrollTop(smooth) {
+    const screen = document.getElementById('screen-path');
+    if (!screen) return;
+    if (smooth) screen.scrollTo({ top: 0, behavior: 'smooth' });
+    else screen.scrollTop = 0;
+    pathUpdateTopButton();
+}
+
+// Le bouton « Haut de l'écran » n'apparaît qu'une fois la carte défilée.
+function pathUpdateTopButton() {
+    const screen = document.getElementById('screen-path');
+    const button = document.getElementById('path-top');
+    if (!screen || !button) return;
+    button.classList.toggle('hidden', screen.scrollTop < 200);
 }
 
 // La flèche de l'écran : de l'île vers la carte des mondes, de la carte vers les catégories.
@@ -86,6 +109,7 @@ function pathBack() {
     if (pathView) {
         pathView = null;
         renderPath();
+        pathScrollTop();
         return;
     }
     showScreen('screen-categories', 'back');
@@ -293,7 +317,6 @@ function renderPath() {
 
     const target = PathCore.nextTarget(progress);
     const currentId = target ? target.levelId : null;
-    let currentNode = null;
     if (typeof renderRewardsBar === 'function') renderRewardsBar(document.getElementById('path-rewards'), 'screen-path');
     const back = document.getElementById('path-back');
     if (back) back.setAttribute('aria-label', t(pathView ? 'path.island_back' : 'nav.back'));
@@ -308,7 +331,7 @@ function renderPath() {
         });
         const levels = PathCore.levelsOf(island);
         const first = levels.find(l => PathCore.isUnlocked(island, l.id, progress) && PathCore.starsOf(progress, l.id) === 0);
-        currentNode = pathRenderWorld(map, island, progress, first ? first.id : null, false);
+        pathRenderWorld(map, island, progress, first ? first.id : null, false);
     } else {
         document.getElementById('path-subtitle').innerText = t('path.subtitle', {
             stars: pathTotalStars(progress), max: pathTotalMaxStars()
@@ -325,20 +348,13 @@ function renderPath() {
         const firstClosed = mains.find(w => !PathCore.isWorldUnlocked(w, progress));
         mains.slice().reverse().forEach(world => {
             const open = PathCore.isWorldUnlocked(world, progress);
-            const node = pathRenderWorld(map, world, progress, currentId, !open && world !== firstClosed);
-            if (node) currentNode = node;
+            pathRenderWorld(map, world, progress, currentId, !open && world !== firstClosed);
         });
     }
 
     pathCloseSheet();
     if (typeof clioAfterPathRender === 'function') clioAfterPathRender(map);
-    // La carte s'ouvre sur le niveau à jouer, pas tout en haut.
-    if (currentNode && typeof currentNode.scrollIntoView === 'function') {
-        requestAnimationFrame(() => currentNode.scrollIntoView({ block: 'center' }));
-    } else {
-        const screen = document.getElementById('screen-path');
-        if (screen) screen.scrollTop = 0;
-    }
+    pathUpdateTopButton();
 }
 
 // Sous l'en-tête d'un monde : pourquoi il est fermé, ou la possibilité de le passer (Monde 0).
