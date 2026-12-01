@@ -7749,17 +7749,19 @@ input:not([type="range"]), label, select, summary, textarea {
     margin-top: 16px;
 }
 
+/* « Lire le récit » : même présentation que « Voir sur la carte » et « Situer sur la Grande Frise » (.modal-map-row : boutons
+   .btn.btn-secondary centrés, à leur largeur naturelle, sans surcharge de taille). Plusieurs récits : l'un sous l'autre. */
 .modal-recit-row {
-    margin-top: 16px;
+    margin-top: 14px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    align-items: center;
+    gap: 14px;
 }
 
+/* Seul écart : un titre de récit long (plusieurs récits) revient à la ligne au lieu de dépasser de la fiche. */
 .modal-recit-row .btn {
-    width: 100%;
-    padding: 10px 14px;
-    font-size: 14px;
+    max-width: 100%;
 }
 
 .modal-bio-row .btn {
