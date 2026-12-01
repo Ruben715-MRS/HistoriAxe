@@ -79,7 +79,6 @@ function openPath(islandId) {
     pathView = islandId || null;
     showScreen('screen-path', 'forward');
     renderPath();
-    pathScrollTop();
     const screen = document.getElementById('screen-path');
     if (screen && !screen.dataset.topBound) {
         screen.addEventListener('scroll', pathUpdateTopButton, { passive: true });
@@ -109,7 +108,6 @@ function pathBack() {
     if (pathView) {
         pathView = null;
         renderPath();
-        pathScrollTop();
         return;
     }
     showScreen('screen-categories', 'back');
@@ -317,6 +315,7 @@ function renderPath() {
 
     const target = PathCore.nextTarget(progress);
     const currentId = target ? target.levelId : null;
+    let currentNode = null;
     if (typeof renderRewardsBar === 'function') renderRewardsBar(document.getElementById('path-rewards'), 'screen-path');
     const back = document.getElementById('path-back');
     if (back) back.setAttribute('aria-label', t(pathView ? 'path.island_back' : 'nav.back'));
@@ -331,7 +330,7 @@ function renderPath() {
         });
         const levels = PathCore.levelsOf(island);
         const first = levels.find(l => PathCore.isUnlocked(island, l.id, progress) && PathCore.starsOf(progress, l.id) === 0);
-        pathRenderWorld(map, island, progress, first ? first.id : null, false);
+        currentNode = pathRenderWorld(map, island, progress, first ? first.id : null, false);
     } else {
         document.getElementById('path-subtitle').innerText = t('path.subtitle', {
             stars: pathTotalStars(progress), max: pathTotalMaxStars()
@@ -348,12 +347,20 @@ function renderPath() {
         const firstClosed = mains.find(w => !PathCore.isWorldUnlocked(w, progress));
         mains.slice().reverse().forEach(world => {
             const open = PathCore.isWorldUnlocked(world, progress);
-            pathRenderWorld(map, world, progress, currentId, !open && world !== firstClosed);
+            const node = pathRenderWorld(map, world, progress, currentId, !open && world !== firstClosed);
+            if (node) currentNode = node;
         });
     }
 
     pathCloseSheet();
     if (typeof clioAfterPathRender === 'function') clioAfterPathRender(map);
+    // La carte s'ouvre sur le niveau à jouer, pas tout en haut.
+    if (currentNode && typeof currentNode.scrollIntoView === 'function') {
+        requestAnimationFrame(() => currentNode.scrollIntoView({ block: 'center' }));
+    } else {
+        const screen = document.getElementById('screen-path');
+        if (screen) screen.scrollTop = 0;
+    }
     pathUpdateTopButton();
 }
 
