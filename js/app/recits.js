@@ -638,7 +638,9 @@ function renderModalRecitButtons(evt) {
         // La fiche a pu changer ou se fermer pendant le chargement du catalogue.
         if (!currentModal || currentModal.evt !== evt) return;
         const readerOpen = !document.getElementById('screen-recit').classList.contains('hidden');
-        const recits = RecitsCore.forEvent(list, evt.id).filter(r => !(readerOpen && recitCurrent && recitCurrent.id === r.id));
+        // Le même fait porte un autre identifiant dans chaque thème (« b52 », « 3e_15 »…) : on cherche sous tous.
+        const ids = (typeof LinkedEvents !== 'undefined' && typeof getLinkIndex === 'function') ? getLinkIndex().idsFor(evt) : [evt.id];
+        const recits = RecitsCore.forEvent(list, ids).filter(r => !(readerOpen && recitCurrent && recitCurrent.id === r.id));
         if (!recits.length) return;
         row.replaceChildren();
         recits.forEach(r => {

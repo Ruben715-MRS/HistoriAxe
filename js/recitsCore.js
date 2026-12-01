@@ -241,9 +241,13 @@
 
     // Les récits (entrées d'index.json) qui racontent un événement : ceux dont la liste `evenements` le contient. Sert au bouton
     // « Lire le récit » de la fiche d'un événement. Dans l'ordre chronologique des faits racontés.
-    function forEvent(catalog, eventId) {
-        if (!Array.isArray(catalog) || !eventId) return [];
-        return byChronology(catalog.filter(function (r) { return Array.isArray(r.evenements) && r.evenements.indexOf(eventId) !== -1; }));
+    // `eventIds` : un identifiant, ou la liste de ceux d'un même fait (un fait a un identifiant par thème : voir LinkedEvents.idsFor).
+    function forEvent(catalog, eventIds) {
+        var ids = [].concat(eventIds || []).filter(Boolean);
+        if (!Array.isArray(catalog) || !ids.length) return [];
+        return byChronology(catalog.filter(function (r) {
+            return Array.isArray(r.evenements) && ids.some(function (id) { return r.evenements.indexOf(id) !== -1; });
+        }));
     }
 
     return {

@@ -127,3 +127,13 @@ test('pack français : pas deux événements de même titre, année et axe dans 
         seen.set(key, e.event.id);
     });
 });
+
+test('idsFor : les identifiants d\'un même fait dans tous les thèmes, lui compris (bouton « Lire le récit »)', () => {
+    const url = 'https://fr.wikipedia.org/wiki/D%C3%A9barquement_de_Normandie';
+    const a = ev('b52', 'Débarquement allié en Normandie (Jour J)', 1944, url);
+    const b = ev('3e_15', 'Débarquement de Normandie', 1944, url);
+    const c = ev('x1', 'Autre fait', 1944, 'https://fr.wikipedia.org/wiki/Autre');
+    const idx = L.buildLinkIndex([entry('t1', a), entry('t2', b), entry('t3', c)]);
+    assert.deepEqual(idx.idsFor(b).sort(), ['3e_15', 'b52']);
+    assert.deepEqual(idx.idsFor(c), ['x1']);   // fait isolé : son seul identifiant
+});

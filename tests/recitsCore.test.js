@@ -130,6 +130,8 @@ test('forEvent : les récits qui racontent un événement, dans l\'ordre chronol
     assert.deepEqual(RecitsCore.forEvent(cat, 'x').map((r) => r.id), ['b']);
     assert.deepEqual(RecitsCore.forEvent(cat, 'zzz'), []);
     assert.deepEqual(RecitsCore.forEvent(null, 'x'), []);
+    assert.deepEqual(RecitsCore.forEvent(cat, ['zzz', 'x']).map((r) => r.id), ['b']);
+    assert.deepEqual(RecitsCore.forEvent(cat, []), []);
 });
 
 test('le catalogue : des entrées complètes, des identifiants uniques', () => {

@@ -69,6 +69,15 @@
             // Les mêmes faits, vus depuis d'AUTRES thèmes : une entrée par thème
             // (le premier événement rencontré), dans l'ordre de la base. Vide si
             // l'événement est inconnu de l'index — fiche hors base comprise.
+            // Les identifiants de tous les événements qui sont le même fait que `evt` (lui compris), tous thèmes confondus : les
+            // identifiants ne sont pas partagés d'un thème à l'autre (« b52 » et « 3e_15 » sont le même débarquement).
+            idsFor: function (evt) {
+                const key = factKey(evt);
+                const members = (key && groups.get(key)) || [];
+                const ids = members.map(function (m) { return m.event.id; });
+                if (evt && evt.id && ids.indexOf(evt.id) === -1) ids.push(evt.id);
+                return ids;
+            },
             linksFor: function (evt) {
                 const key = factKey(evt);
                 const members = key && groups.get(key);
