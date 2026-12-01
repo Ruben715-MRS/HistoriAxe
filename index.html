@@ -3709,6 +3709,8 @@
                 <div class="modal-linked-label" id="modal-linked-label" data-i18n="modal.linked_label">Vu aussi dans…</div>
                 <div class="modal-linked-list" id="modal-linked-list"></div>
             </div>
+            <!-- « Lire le récit » (premier des trois boutons : récit, carte, Grande Frise, du plus court au plus long) : un bouton par récit qui raconte cet événement (renderModalRecitButtons, js/app/recits.js). -->
+            <div id="modal-recit-row" class="modal-recit-row hidden"></div>
             <div id="modal-map-row" class="modal-map-row hidden">
                 <button type="button" class="btn btn-secondary" id="modal-map-btn"
                     data-i18n="atlas.see_on_map">📍 Voir sur la carte</button>
@@ -3717,8 +3719,6 @@
                 <button type="button" class="btn btn-secondary" id="modal-frise-btn"
                     data-i18n="grandefrise.see_on_frise">🌐 Situer sur la Grande Frise</button>
             </div>
-            <!-- « Lire le récit » : un bouton par récit qui raconte cet événement (renderModalRecitButtons, js/app/recits.js). -->
-            <div id="modal-recit-row" class="modal-recit-row hidden"></div>
             <div id="modal-bio-row" class="modal-bio-row hidden">
                 <button type="button" class="btn btn-secondary" id="modal-bio-btn"
                     data-i18n="modal.biography_btn">Voir sa biographie</button>
