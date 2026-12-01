@@ -1,0 +1,790 @@
+{
+  "id": "debarquement-normandie",
+  "titre": "Le débarquement en Normandie",
+  "sousTitre": "Le jour le plus long et la bataille de l’été (juin-août 1944)",
+  "auteur": "Rédaction HistoriAxe",
+  "niveau": "moyen",
+  "themes": [
+    "thm_bat",
+    "thm_fr",
+    "thm_usa",
+    "thm_ca",
+    "thm_20s",
+    "bio_eisenhower",
+    "bio_rommel"
+  ],
+  "evenements": [
+    "pan_gb_montgomery",
+    "pan_dach_rommel",
+    "fr190",
+    "us108",
+    "ca105",
+    "fdr_12",
+    "b52",
+    "xxs18",
+    "cdg_11",
+    "trt46",
+    "eisenhower_08",
+    "eisenhower_09",
+    "cdg_15"
+  ],
+  "chapitres": [
+    {
+      "titre": "Introduction",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Southwick House, près de Portsmouth, le lundi 5 juin 1944, quatre heures et quart du matin. Dehors, la pluie fouette les vitres et le vent couche les arbres du parc. Dans l’ancienne bibliothèque du manoir, une douzaine d’officiers en uniforme attendent, debout ou assis dans de vieux fauteuils de cuir. Au centre, un homme de cinquante-trois ans au sourire célèbre, qui ne sourit pas : le général [[Dwight D. Eisenhower|evt:pan_us_eisenhower]], commandant suprême des forces alliées en Europe."
+        },
+        {
+          "type": "p",
+          "texte": "Devant lui se tient un Écossais maigre et pâle, le capitaine de groupe [[James Stagg|fiche:stagg]], chef des météorologues. La veille, à cause de la tempête, Eisenhower a dû repousser de vingt-quatre heures la plus grande opération militaire jamais tentée. Des milliers de navires déjà partis ont fait demi-tour. Stagg apporte une nouvelle inattendue : derrière la tempête, une accalmie arrive. Elle devrait durer une trentaine d’heures, juste assez pour traverser la Manche et débarquer le 6 au matin."
+        },
+        {
+          "type": "p",
+          "texte": "Il ne s’agit que d’une fenêtre étroite, et la prévision peut se tromper. Si l’on attend encore, les marées et la lune ne seront de nouveau favorables qu’à la fin du mois. Il faudrait alors faire redescendre à terre cent cinquante mille hommes qui connaissent leur destination, et prier pour que le secret tienne. Eisenhower interroge ses adjoints un par un. Le général [[Montgomery|evt:pan_gb_montgomery]], qui commandera les troupes à terre, veut partir. L’aviateur Leigh-Mallory hésite. L’amiral Ramsay rappelle que ses navires doivent recevoir l’ordre dans l’heure."
+        },
+        {
+          "type": "p",
+          "texte": "Eisenhower réfléchit quelques instants, assis, puis prononce les mots qui lancent le débarquement. Les témoins ne s’accordent pas sur la formule exacte : « OK, let’s go », « OK, we’ll go »… Tous se souviennent en revanche que la salle se vide en moins d’une minute. La décision ne lui appartient plus."
+        },
+        {
+          "type": "p",
+          "texte": "Le soir même, il rend visite aux parachutistes de la 101e division aéroportée qui s’apprêtent à embarquer. Puis il rédige, sur un petit carnet, une note qu’il glisse dans son portefeuille. Elle ne servira que si l’opération échoue."
+        },
+        {
+          "type": "citation",
+          "texte": "Nos débarquements dans la région de Cherbourg-Le Havre n’ont pas réussi à prendre pied de façon satisfaisante et j’ai retiré les troupes. […] Si quelque blâme ou quelque faute s’attache à cette tentative, elle m’appartient à moi seul.",
+          "source": "Note manuscrite d’Eisenhower, 5 juin 1944, datée par erreur du « 5 juillet », retrouvée par son aide de camp Harry Butcher"
+        },
+        {
+          "type": "p",
+          "texte": "Quelques heures plus tard, le 6 juin 1944, près de cent soixante mille soldats américains, britanniques, canadiens, français, polonais et d’autres nations prennent pied sur les côtes de Normandie. C’est le « Jour J », le *D-Day* des Anglo-Saxons. Comment a-t-on pu préparer, dans le plus grand secret, une opération de cette taille ? Pourquoi les Allemands, qui l’attendaient depuis des mois, ont-ils été surpris ? Que s’est-il passé sur chacune des cinq plages ? Et pourquoi a-t-il fallu encore près de trois mois de combats acharnés pour libérer la Normandie ?"
+        },
+        {
+          "type": "p",
+          "texte": "Pour le comprendre, il faut remonter quatre ans en arrière, sur d’autres plages, celles de Dunkerque, où l’armée britannique a dû fuir le continent."
+        }
+      ]
+    },
+    {
+      "titre": "I – Le second front",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Chassés du continent"
+        },
+        {
+          "type": "p",
+          "texte": "Au début de juin 1940, plus de trois cent mille soldats britanniques et français sont évacués des plages de Dunkerque, sous les bombes, sur des navires de guerre et des bateaux de plaisance. Ils laissent derrière eux tout leur matériel. Quelques semaines plus tard, la France signe l’armistice. Le général [[de Gaulle|evt:pan_fr_degaulle]], réfugié à Londres, lance son [[appel du 18 juin|evt:fr190]], mais il n’a presque pas de soldats."
+        },
+        {
+          "type": "p",
+          "texte": "[[Hitler|evt:pan_dach_hitler]] domine alors l’Europe, de la Norvège aux Pyrénées. Seule la Grande-Bretagne de [[Winston Churchill|evt:pan_gb_churchill]] résiste encore. Elle gagne la bataille d’Angleterre dans le ciel, à l’automne 1940, et échappe à l’invasion. Mais elle n’a aucun moyen de revenir sur le continent. Pour longtemps, la Manche protège autant l’Allemagne que l’Angleterre."
+        },
+        {
+          "type": "p",
+          "texte": "Tout change en 1941. Le 22 juin, Hitler envahit l’Union soviétique. Le 7 décembre, l’attaque japonaise de [[Pearl Harbor|evt:us108]] fait entrer les États-Unis dans la guerre. La coalition qui finira par vaincre l’Allemagne est née : le Royaume-Uni, les États-Unis et l’URSS. Encore faut-il qu’elle s’entende sur la manière de combattre."
+        },
+        {
+          "type": "h",
+          "texte": "Le second front"
+        },
+        {
+          "type": "p",
+          "texte": "Dès l’été 1941, [[Staline|evt:pan_ru_staline]] réclame un « second front » à l’Ouest. Ses armées reculent devant la Wehrmacht et subissent des pertes effroyables. Il veut que les Anglo-Saxons débarquent en France pour attirer une partie des divisions allemandes loin de Moscou. Chaque mois de retard nourrit ses soupçons : ses alliés capitalistes ne laisseraient-ils pas l’Union soviétique se vider de son sang ?"
+        },
+        {
+          "type": "p",
+          "texte": "À Washington, le chef d’état-major de l’armée américaine, le général [[George Marshall|evt:pan_us_marshall]], partage cette impatience. Pour lui, le chemin le plus court vers Berlin passe par la France, et il faut y aller le plus vite possible. Les Britanniques sont beaucoup plus prudents. Churchill garde le souvenir des tranchées de 1914-1918 et du désastre des Dardanelles en 1915, dont il avait été l’un des responsables. Il ne veut pas lancer une attaque frontale avant d’être sûr de la gagner."
+        },
+        {
+          "type": "p",
+          "texte": "Un raid tragique lui donne raison. Le 19 août 1942, environ six mille hommes, dont près de cinq mille Canadiens, débarquent à [[Dieppe|evt:ca105]] pour tenir la ville quelques heures. C’est un massacre. Les chars s’enlisent dans les galets, les soldats sont fauchés au pied des falaises. En moins de dix heures, plus de la moitié des assaillants sont tués, blessés ou capturés."
+        },
+        {
+          "type": "p",
+          "texte": "Dieppe laisse une leçon essentielle : on ne prend pas un port fortifié de front. Le prochain débarquement devra se faire sur des plages ouvertes, avec un appui massif de l’aviation et de la marine. Et il faudra apporter avec soi de quoi décharger les navires."
+        },
+        {
+          "type": "h",
+          "texte": "Le détour par la Méditerranée"
+        },
+        {
+          "type": "p",
+          "texte": "En attendant, Churchill convainc Roosevelt de frapper ailleurs. En novembre 1942, les Alliés débarquent en Afrique du Nord française : c’est l’opération Torch, commandée par un général américain encore peu connu, Dwight Eisenhower. Au même moment, la 8e armée britannique de Montgomery bat [[Rommel|evt:pan_dach_rommel]] à El-Alamein, en Égypte. En mai 1943, les forces de l’Axe capitulent en Tunisie."
+        },
+        {
+          "type": "p",
+          "texte": "Churchill justifie ce détour par une image : la Méditerranée serait le « ventre mou » de l’Europe nazie, plus facile à frapper que ses côtes bétonnées de la Manche. L’Italie fasciste, alliée fragile de Hitler, pourrait s’effondrer. La Turquie, neutre, pourrait rejoindre les Alliés. Les Américains se laissent convaincre, sans enthousiasme."
+        },
+        {
+          "type": "p",
+          "texte": "Les Alliés débarquent ensuite en Sicile en juillet 1943, puis en Italie du Sud en septembre. Mussolini est renversé. Mais la campagne d’Italie s’enlise dans les montagnes. Les Américains s’impatientent : la Méditerranée devient, à leurs yeux, une impasse qui retarde l’essentiel."
+        },
+        {
+          "type": "p",
+          "texte": "En mai 1943, à Washington, ils obtiennent enfin une date. Le débarquement en France aura lieu au printemps 1944. Il porte un nom de code : *Overlord*, « suzerain ». Un petit état-major anglo-américain, le [[COSSAC|fiche:cossac]], est chargé de le préparer depuis Londres."
+        },
+        {
+          "type": "h",
+          "texte": "Normandie ou Pas-de-Calais ?"
+        },
+        {
+          "type": "p",
+          "texte": "La première question est la plus difficile : où débarquer ? Le Pas-de-Calais semble le choix évident. C’est le point où la Manche est la plus étroite, à trente-trois kilomètres de Douvres, et la route la plus directe vers l’Allemagne. Les chasseurs alliés, partis d’Angleterre, pourraient y rester longtemps au-dessus des plages. Mais les Allemands font exactement le même raisonnement, et c’est là qu’ils ont concentré leurs meilleures défenses."
+        },
+        {
+          "type": "p",
+          "texte": "Les planificateurs du COSSAC choisissent donc la Normandie, entre l’estuaire de l’Orne et la presqu’île du Cotentin. Les plages y sont larges et fermes. Elles sont moins bien défendues et protégées des vents d’ouest par le Cotentin. Surtout, le port de Cherbourg est assez proche pour être pris dans les semaines suivantes. Il faudra traverser cent cinquante kilomètres de mer au lieu de trente-trois, mais l’effet de surprise est à ce prix."
+        },
+        {
+          "type": "p",
+          "texte": "Fin novembre 1943, à la [[conférence de Téhéran|evt:fdr_12]], Roosevelt et Churchill rencontrent Staline pour la première fois. Ils lui promettent le débarquement pour mai 1944. Staline pose alors une question embarrassante : qui va le commander ? Personne n’a encore été désigné. Quelques jours plus tard, Roosevelt choisit Eisenhower. Marshall, qui rêvait du poste, reste à Washington, car le président « ne dormirait pas tranquille » sans lui."
+        },
+        {
+          "type": "p",
+          "texte": "Eisenhower a l’art de faire travailler ensemble des généraux qui se détestent. Montgomery, vainqueur d’El-Alamein, sera son commandant des forces terrestres. Dès janvier 1944, il juge le plan du COSSAC trop étroit : trois divisions en première vague, ce n’est pas assez. Il exige cinq plages, de part et d’autre de l’estuaire de la Vire, et des troupes aéroportées sur les deux flancs. Pour trouver assez de navires, on repousse l’opération d’un mois, à début juin."
+        },
+        {
+          "type": "p",
+          "texte": "Il reste cinq mois pour préparer la plus grande invasion par la mer de tous les temps."
+        }
+      ]
+    },
+    {
+      "titre": "II – Tromper Hitler",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Une île transformée en camp militaire"
+        },
+        {
+          "type": "p",
+          "texte": "Au printemps 1944, le sud de l’Angleterre ne ressemble plus à rien de connu. Les routes sont encombrées de camions, les champs couverts de tentes, de dépôts de munitions et de parcs de chars alignés à perte de vue. Près d’un million et demi de soldats américains vivent maintenant dans le pays. Avec les Britanniques, les Canadiens et les forces des pays occupés, plus de deux millions d’hommes attendent le grand départ."
+        },
+        {
+          "type": "p",
+          "texte": "La logistique donne le vertige. Il faut prévoir des milliers de navires de débarquement, des vivres, du carburant, des pansements, des cartes et des phrases-types en français pour chaque soldat."
+        },
+        {
+          "type": "p",
+          "texte": "L’erreur de Dieppe a servi : puisqu’on ne prendra pas de port tout de suite, on en apportera deux. Les ingénieurs britanniques ont conçu des [[ports artificiels|fiche:mulberry]], faits de caissons de béton géants, de jetées flottantes et de vieux navires que l’on coulera devant les plages. Les pièces, construites en secret dans les chantiers navals, seront remorquées à travers la Manche juste après le débarquement."
+        },
+        {
+          "type": "p",
+          "texte": "Pour franchir les obstacles des plages, le général britannique Percy Hobart invente une ménagerie de [[blindés spéciaux|fiche:funnies]]. Des chars équipés de fléaux font sauter les mines, d’autres déroulent des tapis sur le sable mou ou lancent des ponts. Les plus étonnants sont les chars amphibies DD, munis d’une jupe de toile qui leur permet de flotter. Les Américains, sceptiques, n’en adoptent qu’une partie. Ils le regretteront."
+        },
+        {
+          "type": "h",
+          "texte": "Tromper Hitler"
+        },
+        {
+          "type": "p",
+          "texte": "Il est impossible de cacher qu’un débarquement se prépare. Mais on peut tromper l’ennemi sur le lieu et la date. C’est la mission de l’[[opération Fortitude|fiche:fortitude]], l’une des plus grandes ruses de l’histoire militaire."
+        },
+        {
+          "type": "p",
+          "texte": "Dans le Kent et l’Essex, face au Pas-de-Calais, les Alliés font vivre une armée qui n’existe pas : le « premier groupe d’armées américain ». On y installe de faux chars gonflables, de fausses péniches en toile et des camps vides. Des opérateurs radio échangent jour et nuit des messages imaginaires, pour que les Allemands, qui les écoutent, croient à des dizaines de divisions. Pour la commander, on choisit un général que les Allemands redoutent : [[George Patton|evt:pan_us_patton]], alors en disgrâce."
+        },
+        {
+          "type": "p",
+          "texte": "Le cœur de la ruse est ailleurs. Depuis 1941, tous les espions allemands envoyés en Grande-Bretagne ont été arrêtés. Les services britanniques en ont retourné une partie, qui envoient à Berlin de fausses informations soigneusement dosées. Le plus brillant est un Catalan, Juan Pujol, nom de code [[Garbo|fiche:garbo]]. Il a inventé un réseau de vingt-sept agents fictifs, que les Allemands financent avec application."
+        },
+        {
+          "type": "p",
+          "texte": "Les Alliés ont un autre atout : ils lisent une partie des messages secrets allemands, chiffrés par la machine Enigma, que les mathématiciens de Bletchley Park ont appris à percer. Ils savent donc si leur ruse fonctionne. Au printemps 1944, elle fonctionne : Hitler est convaincu que l’attaque principale viendra dans le Pas-de-Calais, et qu’un débarquement ailleurs ne serait qu’une diversion."
+        },
+        {
+          "type": "encadre",
+          "titre": "Pourquoi le 6 juin ?",
+          "texte": "Le jour du débarquement ne pouvait pas être choisi au hasard. Les troupes devaient toucher terre peu après la marée basse, pour que les obstacles posés par les Allemands sur l’estran soient à découvert et puissent être détruits, mais avec une mer qui monte, pour que les péniches puissent repartir.\n\nIl fallait aussi un ciel assez dégagé pour l’aviation, une mer pas trop forte pour les petites embarcations, et une lune presque pleine pour les parachutistes, largués de nuit. Ces conditions ne sont réunies que quelques jours par mois. En juin 1944, ce sont les 5, 6 et 7, puis, sans la lune, les 18, 19 et 20.\n\nSi le 6 juin avait été manqué, le débarquement aurait été repoussé au 19. Or une violente tempête frappe la Manche du 19 au 22 juin. Eisenhower écrira plus tard qu’il remerciait les « dieux de la guerre » d’avoir lancé l’opération le 6."
+        },
+        {
+          "type": "h",
+          "texte": "Une répétition tragique"
+        },
+        {
+          "type": "p",
+          "texte": "Les soldats s’entraînent sans relâche, souvent sur des plages anglaises choisies parce qu’elles ressemblent à celles de Normandie. Dans la nuit du 28 avril 1944, au large de Slapton Sands, dans le Devon, l’exercice Tiger tourne au drame. Des vedettes lance-torpilles allemandes surprennent un convoi de navires de débarquement américains. Plus de sept cents soldats et marins sont tués."
+        },
+        {
+          "type": "p",
+          "texte": "Le désastre est gardé secret, et pas seulement pour le moral. Dix officiers disparus connaissent tout du plan *Overlord*. Tant qu’on n’a pas retrouvé leurs corps, on craint qu’ils n’aient été capturés. On finit par les repêcher tous. Le secret est sauf."
+        },
+        {
+          "type": "h",
+          "texte": "La France dans la bataille"
+        },
+        {
+          "type": "p",
+          "texte": "De l’autre côté de la Manche, la France occupée se prépare aussi. Les réseaux de la Résistance ont transmis à Londres des milliers de renseignements sur les défenses côtières : plans de bunkers, emplacements de batteries, mouvements de troupes. Ils ont reçu des plans d’action pour le jour venu : [[saboter les voies ferrées|fiche:plans-resistance]], couper les lignes téléphoniques, retarder les renforts allemands."
+        },
+        {
+          "type": "p",
+          "texte": "Le déclenchement de ces plans passe par la radio. Chaque soir, la BBC diffuse des « messages personnels » incompréhensibles pour qui n’en a pas la clé : « Les carottes sont cuites », « Il fait chaud à Suez »… Le 1er juin, elle diffuse le premier vers d’un poème de Verlaine, « Les sanglots longs des violons de l’automne ». Le 5 juin au soir, elle diffuse la suite : « … d’une langueur monotone ». Pour les réseaux concernés, cela signifie que le débarquement aura lieu dans les quarante-huit heures."
+        },
+        {
+          "type": "p",
+          "texte": "Ce soir-là, plus de deux cents messages de ce genre sont lus à l’antenne. Partout en France, des résistants sortent les explosifs de leurs cachettes. La France de l’intérieur va prendre part à la bataille, et le payer cher : les représailles allemandes, comme le massacre d’[[Oradour-sur-Glane|evt:c98]] le 10 juin, feront des centaines de victimes civiles."
+        },
+        {
+          "type": "p",
+          "texte": "Pour la Normandie, la préparation a eu un autre prix. Depuis avril, les bombardiers alliés pilonnent les gares, les ponts et les nœuds ferroviaires du nord de la France pour isoler le futur champ de bataille. Ces bombardements tuent des milliers de civils français. Churchill s’en inquiète ; Eisenhower maintient le plan, jugé indispensable. Les Normands ne savent pas encore que le pire est à venir."
+        },
+        {
+          "type": "p",
+          "texte": "Le 5 juin au soir, les navires appareillent enfin des ports du sud de l’Angleterre. Ils se rassemblent au sud de l’île de Wight, dans une zone que les marins ont surnommée « Piccadilly Circus », puis mettent le cap au sud. En face, l’ennemi dort."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/debarquement-normandie/manche.svg",
+          "legende": "Le plan et la ruse : les ports d’embarquement anglais, la route des convois vers la Normandie, et l’armée fantôme du Kent qui fait croire aux Allemands que l’attaque principale visera le Pas-de-Calais.",
+          "credit": "Carte HistoriAxe"
+        }
+      ]
+    },
+    {
+      "titre": "III – Le mur et le Renard",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Le mur de l’Atlantique"
+        },
+        {
+          "type": "p",
+          "texte": "Depuis 1942, Hitler fait fortifier toutes les côtes qu’il contrôle, de la Norvège à la frontière espagnole. C’est le [[mur de l’Atlantique|evt:litt66]]. La propagande nazie le présente comme une muraille infranchissable, longue de plusieurs milliers de kilomètres. Des centaines de milliers d’ouvriers y travaillent, dont beaucoup de travailleurs forcés, sous la direction de l’[[Organisation Todt|fiche:todt]]."
+        },
+        {
+          "type": "p",
+          "texte": "La réalité est moins impressionnante. Les fortifications se concentrent autour des grands ports et dans le Pas-de-Calais. Ailleurs, il y a des trous. En Normandie, au début de 1944, les défenses se résument souvent à quelques bunkers, des tranchées et des barbelés. Pour les compléter, Hitler confie en novembre 1943 une mission d’inspection à l’un des généraux les plus célèbres du Reich : Erwin Rommel, le « Renard du désert »."
+        },
+        {
+          "type": "p",
+          "texte": "Rommel est consterné par ce qu’il découvre. Il se met aussitôt au travail avec une énergie fébrile. Devenu le commandant du groupe d’armées B, qui défend les côtes de la Hollande à la Loire, il [[renforce le mur|evt:rommel_11]] à un rythme effréné. Il fait poser plusieurs millions de mines, et en réclame des dizaines de millions. Il fait planter sur les plages des milliers d’obstacles : pieux de bois surmontés de mines, « hérissons » d’acier, portes métalliques. Dans les prés de l’arrière-pays, des poteaux plantés contre les planeurs sont baptisés les [[asperges de Rommel|fiche:asperges]]."
+        },
+        {
+          "type": "h",
+          "texte": "Le jour le plus long"
+        },
+        {
+          "type": "p",
+          "texte": "Rommel a combattu en Afrique sous le ciel des Alliés. Il sait que l’aviation ennemie empêchera tout mouvement de troupes de jour. Sa conclusion est simple : il faut arrêter l’ennemi sur les plages, dans les premières heures, avant qu’il ait pu prendre pied. Ensuite, il sera trop tard."
+        },
+        {
+          "type": "citation",
+          "texte": "Les premières vingt-quatre heures de l’invasion seront décisives. […] Pour les Alliés comme pour l’Allemagne, ce sera le jour le plus long.",
+          "source": "Erwin Rommel à son aide de camp Hellmuth Lang, 22 avril 1944, selon le témoignage de Lang recueilli par Cornelius Ryan"
+        },
+        {
+          "type": "p",
+          "texte": "Pour cela, il veut placer les divisions blindées tout près des côtes. Son supérieur, le vieux maréchal Gerd von Rundstedt, commandant en chef à l’Ouest, et le général chargé des blindés, Geyr von Schweppenburg, pensent le contraire. Selon eux, il faut garder les chars en réserve à l’intérieur des terres, puis contre-attaquer en masse quand on saura où l’ennemi a vraiment débarqué."
+        },
+        {
+          "type": "p",
+          "texte": "Hitler tranche, comme souvent, par un compromis qui ne satisfait personne. Rommel reçoit trois divisions blindées, dont une seule, la [[21e Panzerdivision|fiche:21pz]], se trouve en Normandie, près de Caen. Les autres restent sous l’autorité directe du commandement suprême, c’est-à-dire de Hitler lui-même. Personne ne pourra les engager sans son accord."
+        },
+        {
+          "type": "h",
+          "texte": "Une armée de seconde zone"
+        },
+        {
+          "type": "p",
+          "texte": "Les soldats qui gardent la côte normande ne sont pas les meilleurs de la Wehrmacht. Les divisions d’élite se battent en Russie. Celles de Normandie sont souvent des divisions « statiques », sans véhicules, composées d’hommes âgés, de convalescents et de très jeunes recrues. On y trouve aussi des milliers d’*Osttruppen*, prisonniers soviétiques, polonais ou géorgiens enrôlés de force ou par désespoir, dont la combativité est faible."
+        },
+        {
+          "type": "p",
+          "texte": "Il y a une exception, que les Alliés ont repérée trop tard : la 352e division d’infanterie, une unité aguerrie, s’est installée au printemps derrière une plage dont les Américains pensaient qu’elle n’était tenue que par un régiment de second ordre. Cette plage s’appelle, dans les plans alliés, *Omaha*."
+        },
+        {
+          "type": "p",
+          "texte": "Le ciel n’est pas plus rassurant pour les Allemands. Au printemps 1944, la Luftwaffe a été saignée par les combats au-dessus de l’Allemagne, où les chasseurs américains escortent désormais les bombardiers jusqu’à Berlin. En France, elle ne dispose plus que de quelques centaines d’avions face à plus de dix mille appareils alliés. La marine allemande, elle, n’a dans la Manche que des vedettes, quelques destroyers et des sous-marins. Si le débarquement a lieu, les soldats de la côte se battront presque seuls."
+        },
+        {
+          "type": "h",
+          "texte": "Le 5 juin, les chefs sont absents"
+        },
+        {
+          "type": "p",
+          "texte": "Début juin, le temps est exécrable sur la Manche. Les météorologues allemands, qui n’ont pas accès aux stations de l’Atlantique Nord comme les Alliés, n’ont pas vu venir l’accalmie. Pour eux, aucun débarquement n’est possible avant plusieurs jours. La vigilance se relâche."
+        },
+        {
+          "type": "p",
+          "texte": "Le 5 juin au matin, Rommel quitte son quartier général du château de La Roche-Guyon, sur la Seine, et part en voiture pour l’Allemagne. Le 6 juin est l’anniversaire de sa femme Lucie ; il lui apporte une paire de chaussures achetée à Paris. Il compte ensuite rencontrer Hitler pour réclamer des renforts. Le commandant de la 7e armée, qui tient la Normandie, a convoqué ses généraux à Rennes pour un exercice sur carte. Plusieurs d’entre eux sont déjà partis."
+        },
+        {
+          "type": "p",
+          "texte": "Le 5 juin au soir, un service d’écoute allemand capte pourtant le second vers de Verlaine sur la BBC. La 15e armée, dans le Pas-de-Calais, est mise en alerte. Pas la 7e armée, en Normandie. Le message est transmis aux échelons supérieurs, qui ne réagissent pas. On a entendu tant de fausses alertes."
+        },
+        {
+          "type": "p",
+          "texte": "Peu après minuit, des rapports affolés commencent à arriver : des parachutistes tombent du ciel un peu partout dans le Calvados et la Manche. Beaucoup d’officiers allemands croient d’abord à un raid, ou à une diversion. La plus grande armada de l’histoire est pourtant déjà en mer, à quelques heures des côtes."
+        }
+      ]
+    },
+    {
+      "titre": "IV – Le jour le plus long",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "La nuit des parachutistes"
+        },
+        {
+          "type": "p",
+          "texte": "Il est seize minutes après minuit, le 6 juin, quand le premier planeur britannique se pose dans un fracas de bois brisé, à quelques dizaines de mètres d’un pont sur le canal de Caen à la mer, à Bénouville. Ses occupants, des hommes du major John Howard, surgissent des débris et chargent. En une dizaine de minutes, le pont, que les Britanniques rebaptiseront [[Pegasus Bridge|fiche:pegasus]], est pris intact, ainsi que celui de Ranville, sur l’Orne, quelques centaines de mètres plus loin."
+        },
+        {
+          "type": "p",
+          "texte": "Ces deux ponts sont vitaux : ils permettent de tenir le flanc est du débarquement. Toute la nuit, les parachutistes de la 6e division aéroportée britannique sautent au-dessus de la région. Ils doivent détruire les ponts de la Dives pour empêcher les renforts allemands d’arriver, et réduire au silence la batterie de Merville, dont les canons menacent la plage la plus à l’est. Beaucoup tombent loin de leur cible, certains dans les marais inondés par les Allemands, où ils se noient sous le poids de leur équipement."
+        },
+        {
+          "type": "p",
+          "texte": "À l’ouest, dans le Cotentin, plus de treize mille parachutistes américains des 82e et 101e divisions aéroportées sautent au-dessus des haies et des marais. Les nuages et les tirs de la défense antiaérienne dispersent les avions : des groupes entiers atterrissent à des kilomètres de leur zone. Les hommes se cherchent dans le noir en faisant claquer de petits criquets de métal, un « clic » pour la question, deux « clics » pour la réponse."
+        },
+        {
+          "type": "p",
+          "texte": "Cette dispersion produit un effet imprévu. Les Allemands, signalant des parachutistes partout à la fois, ne comprennent pas ce qui se passe. Vers quatre heures et demie du matin, des hommes de la 82e entrent dans [[Sainte-Mère-Église|fiche:sainte-mere]] et y hissent le drapeau américain. C’est l’une des premières communes de France libérées."
+        },
+        {
+          "type": "h",
+          "texte": "Heure H"
+        },
+        {
+          "type": "p",
+          "texte": "À l’aube, les guetteurs allemands des falaises découvrent un spectacle que nul n’a oublié : la mer couverte de navires jusqu’à l’horizon. Près de sept mille bâtiments ont traversé la Manche, dont plus de mille deux cents navires de guerre. Vers cinq heures cinquante, les cuirassés et les croiseurs ouvrent le feu sur les défenses côtières. Des centaines de bombardiers passent au-dessus des plages."
+        },
+        {
+          "type": "p",
+          "texte": "Dans les péniches de débarquement qui foncent vers la côte, les soldats sont trempés, frigorifiés, malades à force de tanguer. Chaque homme porte près de trente kilos d’équipement. À six heures et demie, la première vague touche les plages américaines. Les Britanniques et les Canadiens, plus à l’est, où la marée monte plus tard, débarquent une heure après."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/debarquement-normandie/plages.svg",
+          "legende": "Le 6 juin 1944 : les cinq plages du débarquement, les zones de largage des parachutistes et les principaux lieux de la journée.",
+          "credit": "Carte HistoriAxe"
+        },
+        {
+          "type": "h",
+          "texte": "Utah : la chance"
+        },
+        {
+          "type": "p",
+          "texte": "Sur [[Utah Beach|fiche:utah]], la plage la plus à l’ouest, le courant a fait dériver les péniches de près de deux kilomètres vers le sud. Par chance, le secteur où elles abordent est moins défendu que prévu. Le plus vieil officier de la première vague, le général de brigade Theodore Roosevelt Junior, fils de l’ancien président, cinquante-six ans et une canne à la main, examine la situation et prend sa décision : on commencera la guerre d’ici."
+        },
+        {
+          "type": "p",
+          "texte": "En fin de journée, plus de vingt mille hommes ont débarqué à Utah. Les pertes y sont d’environ deux cents hommes, bien moins que pendant la répétition de Slapton Sands. Les fantassins font la jonction avec une partie des parachutistes de la 101e. C’est la plage où tout s’est passé presque comme prévu."
+        },
+        {
+          "type": "p",
+          "texte": "Entre Utah et Omaha, à la [[pointe du Hoc|fiche:hoc]], deux cent vingt-cinq Rangers du lieutenant-colonel James Rudder escaladent une falaise de trente mètres avec des grappins et des échelles, sous les grenades allemandes. Ils doivent détruire six canons capables de tirer sur les deux plages américaines. En haut, ils ne trouvent que des emplacements vides : les canons ont été déplacés. Une patrouille les découvre camouflés dans un chemin creux, à un kilomètre de là, et les détruit. Les Rangers tiennent ensuite deux jours sous les contre-attaques. Quand on les relève, moins d’une centaine d’hommes sont encore en état de se battre."
+        },
+        {
+          "type": "h",
+          "texte": "Omaha : l’enfer"
+        },
+        {
+          "type": "p",
+          "texte": "Sur [[Omaha Beach|fiche:omaha]], tout va mal dès le début. Les bombardiers, gênés par les nuages et craignant de toucher leurs propres péniches, ont lâché leurs bombes trop loin, dans la campagne. Les défenses allemandes sont intactes. Les chars amphibies sont mis à l’eau beaucoup trop loin du rivage, dans une mer trop forte : sur les vingt-neuf lancés par l’un des bataillons, vingt-sept coulent, souvent avec leur équipage."
+        },
+        {
+          "type": "p",
+          "texte": "Quand les rampes des péniches s’abaissent, les mitrailleuses allemandes, installées sur les hauteurs qui dominent la plage, ouvrent le feu. Des hommes sont tués avant d’avoir posé le pied dans l’eau. D’autres, déposés trop loin, se noient sous leur charge. Ceux qui atteignent le sable se tassent derrière les obstacles ou derrière un petit talus de galets, incapables d’avancer."
+        },
+        {
+          "type": "p",
+          "texte": "Le photographe [[Robert Capa|evt:pan_europecentrale_capa]] débarque avec l’une des premières vagues. Les quelques images qu’il en rapporte, floues et tremblées, deviendront les plus célèbres de la journée. Au large, sur le croiseur *Augusta*, le général Omar Bradley, qui commande les troupes américaines, ne reçoit que des nouvelles alarmantes. Il envisage un moment d’arrêter les débarquements à Omaha et de détourner les renforts vers les autres plages."
+        },
+        {
+          "type": "p",
+          "texte": "C’est alors que la situation bascule, grâce à des hommes isolés. Des sous-officiers, des lieutenants, parfois de simples soldats, rassemblent de petits groupes et se lancent à l’assaut des pentes, en profitant des replis du terrain. Le colonel George Taylor parcourt la plage en criant à ses hommes qu’il n’y a que deux sortes de gens qui restent ici : ceux qui sont morts et ceux qui vont mourir. Des destroyers s’approchent à moins d’un kilomètre du rivage, au risque de s’échouer, et pilonnent les bunkers un par un."
+        },
+        {
+          "type": "p",
+          "texte": "En début d’après-midi, les Américains ont pris pied sur le plateau. Le soir, ils tiennent une bande de terre de deux kilomètres de profondeur à peine. Omaha leur a coûté environ deux mille quatre cents hommes tués, blessés ou disparus : de loin les pertes les plus lourdes de la journée."
+        },
+        {
+          "type": "encadre",
+          "titre": "Les photos de Capa",
+          "texte": "Robert Capa, le plus célèbre photographe de guerre de son temps, prend ce matin-là plusieurs dizaines de clichés sur Omaha. À Londres, un jeune laborantin pressé aurait fait sécher les pellicules trop vite, et la chaleur aurait fait fondre l’émulsion de presque toutes. Seules onze images auraient survécu, que le magazine *Life* publie le 19 juin. Leur flou, dit-on, viendrait de ce séchage raté.\n\nCette histoire, racontée par Capa et par l’équipe de *Life*, a été contestée au XXIe siècle par des spécialistes de la photographie. Selon eux, Capa n’aurait pris qu’une quinzaine d’images, en restant peu de temps sur la plage, et le flou viendrait de ses mains, de l’eau et du mouvement. Le débat n’est pas tranché. Il rappelle que même les témoignages les plus célèbres doivent être confrontés aux sources."
+        },
+        {
+          "type": "h",
+          "texte": "Gold, Juno, Sword"
+        },
+        {
+          "type": "p",
+          "texte": "À l’est, les plages britanniques et canadiennes sont attaquées plus tard, sur une mer qui monte vite et cache les obstacles. Sur Gold, la 50e division britannique se heurte à une forte résistance au Hamel, mais déborde les défenses sur les côtés. Dans l’après-midi, elle prend Arromanches, où doit être installé l’un des deux ports artificiels. Le sergent-major Stanley Hollis, qui a nettoyé à lui seul plusieurs positions allemandes, reçoit la Victoria Cross, la plus haute décoration britannique : c’est la seule attribuée pour le 6 juin."
+        },
+        {
+          "type": "p",
+          "texte": "Sur [[Juno|evt:ca106]], les Canadiens prennent leur revanche sur Dieppe. Les péniches, retardées par la mer, arrivent sur une côte hérissée d’obstacles et de récifs, et beaucoup sautent sur des mines. Les premières vagues souffrent terriblement à Courseulles et à Bernières. Mais, une fois les défenses littorales franchies, les Canadiens avancent plus loin qu’aucune autre troupe alliée ce jour-là. Une patrouille de chars atteint la voie ferrée de Caen à Bayeux, à une quinzaine de kilomètres de la mer."
+        },
+        {
+          "type": "p",
+          "texte": "Sur Sword, la plage la plus à l’est, la 3e division britannique débarque avec un petit groupe de soldats français : les cent soixante-dix-sept fusiliers marins du [[commandant Kieffer|fiche:kieffer]]. Ce sont les seuls Français à débarquer sur les plages le 6 juin. Ils s’emparent du casino fortifié de Ouistreham, au prix d’une dizaine de tués et de nombreux blessés, dont Kieffer lui-même."
+        },
+        {
+          "type": "p",
+          "texte": "Derrière eux, les commandos de lord Lovat avancent vers Pegasus Bridge au son de la cornemuse de leur sonneur, Bill Millin, et rejoignent les parachutistes dans l’après-midi. Mais la 3e division n’atteint pas Caen, son objectif du soir. En fin d’après-midi, la 21e Panzerdivision contre-attaque enfin. Quelques-uns de ses chars se glissent entre Juno et Sword et atteignent la mer à Luc-sur-Mer. Voyant passer au-dessus d’eux des centaines de planeurs de renfort, leurs chefs craignent d’être encerclés et font demi-tour. La seule contre-attaque allemande de la journée vient d’échouer."
+        },
+        {
+          "type": "h",
+          "texte": "Le bilan d’un jour"
+        },
+        {
+          "type": "p",
+          "texte": "Du côté allemand, Hitler, qui s’est couché tard, n’est réveillé qu’en fin de matinée. Il pense d’abord à une diversion, comme Fortitude l’a prévu. Les divisions blindées de réserve ne sont libérées qu’au début de l’après-midi, et elles mettront des jours à arriver, harcelées par l’aviation alliée, qui contrôle entièrement le ciel. Rommel, prévenu chez lui vers dix heures du matin, ne regagne La Roche-Guyon que le soir."
+        },
+        {
+          "type": "p",
+          "texte": "Le 6 juin au soir, environ cent cinquante-six mille soldats alliés ont débarqué par la mer et par les airs. Aucun des objectifs les plus ambitieux n’est atteint : Caen, Bayeux et Carentan restent aux mains des Allemands, et les cinq têtes de pont ne sont pas encore reliées. Mais les Alliés ont pris pied sur le continent, et les Allemands ne parviendront plus à les rejeter à la mer."
+        },
+        {
+          "type": "p",
+          "texte": "À la fin de l’après-midi, à Londres, le général de Gaulle parle à la radio. Il a eu la veille une violente dispute avec Churchill, car les Alliés ne l’ont prévenu qu’au dernier moment et ne reconnaissent pas encore son gouvernement provisoire. Sa voix n’en résonne pas moins dans toute la France occupée."
+        },
+        {
+          "type": "citation",
+          "texte": "La bataille suprême est engagée ! […] C’est la bataille de France et c’est la bataille de la France !",
+          "source": "Charles de Gaulle, discours à la BBC, 6 juin 1944"
+        },
+        {
+          "type": "encadre",
+          "titre": "Combien de morts le 6 juin ?",
+          "texte": "Pendant des décennies, on a cité le chiffre de dix mille morts alliés pour le Jour J. En réalité, ce chiffre désignait l’ensemble des pertes : tués, blessés, disparus et prisonniers. En recoupant les registres des unités et des cimetières, des chercheurs américains ont établi au début des années 2010 une liste nominative de 4 414 soldats alliés tués le 6 juin, dont environ 2 500 Américains.\n\nLes pertes allemandes sont beaucoup plus mal connues : entre quatre et neuf mille hommes tués, blessés ou capturés, selon les estimations. On oublie souvent les civils normands. Dans la nuit du 6 au 7 juin et dans les jours suivants, les bombardements alliés sur les villes de l’arrière-pays, comme Caen, Saint-Lô, Lisieux, Vire ou Condé-sur-Noireau, destinés à bloquer les renforts allemands, tuent environ trois mille personnes."
+        },
+        {
+          "type": "p",
+          "texte": "Le jour le plus long s’achève. Personne ne se doute encore que la bataille va durer près de trois mois."
+        }
+      ]
+    },
+    {
+      "titre": "V – Quatre-vingts jours en Normandie",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "L’enfer du bocage"
+        },
+        {
+          "type": "p",
+          "texte": "Dans les jours qui suivent, les Alliés relient leurs têtes de pont. Bayeux est libérée le 7 juin, presque sans combat : c’est la première ville importante de France rendue à la liberté. Le 14 juin, de Gaulle y débarque et prononce un discours devant une foule enthousiaste. Il y installe aussitôt un représentant de son gouvernement, mettant les Alliés devant le fait accompli : la France libérée sera administrée par des Français, pas par un gouvernement militaire étranger."
+        },
+        {
+          "type": "p",
+          "texte": "Mais la progression militaire ralentit brutalement. À l’intérieur des terres, les Américains découvrent le [[bocage|fiche:bocage]] normand : un labyrinthe de petits champs entourés de talus plantés de haies épaisses, coupés de chemins creux. Chaque champ devient une forteresse. Un tireur allemand caché dans une haie peut bloquer une compagnie entière. Les chars, qui doivent se cabrer pour franchir les talus, exposent leur ventre aux armes antichars."
+        },
+        {
+          "type": "p",
+          "texte": "On avance d’une haie à l’autre, au prix de pertes effroyables. Il faudra l’ingéniosité d’un sergent américain, Curtis Culin, pour trouver une parade : des lames d’acier soudées à l’avant des chars, qui leur permettent de percer les haies au lieu de les escalader."
+        },
+        {
+          "type": "h",
+          "texte": "La tempête et le port"
+        },
+        {
+          "type": "p",
+          "texte": "Le 19 juin, une violente tempête s’abat sur la Manche. Pendant trois jours, les vagues ravagent les plages. Le port artificiel américain installé devant Omaha est détruit. Celui des Britanniques, à Arromanches, mieux abrité, résiste et sera réparé. Pendant des mois, il verra passer des centaines de milliers d’hommes et de véhicules. Mais la tempête a retardé les débarquements de renforts et de munitions au moment crucial."
+        },
+        {
+          "type": "p",
+          "texte": "Le grand port de Cherbourg est enfin pris par les Américains le 26 juin. Les Allemands l’ont saboté avec méthode : les quais sont dynamités, les bassins encombrés d’épaves et de mines. Il faudra des semaines pour le rendre utilisable."
+        },
+        {
+          "type": "h",
+          "texte": "Caen, l’objectif du premier jour"
+        },
+        {
+          "type": "p",
+          "texte": "À l’est, Montgomery s’acharne sur Caen. Il devait la prendre le 6 juin. Il lance offensive sur offensive, toutes arrêtées par les divisions blindées allemandes, parmi lesquelles des Waffen-SS fanatiques de la division Hitlerjugend, dont les soldats ont souvent dix-sept ou dix-huit ans. Le 7 juillet au soir, des centaines de bombardiers lourds écrasent le nord de la ville pour ouvrir la voie. Ils tuent surtout des civils. La partie nord de Caen est libérée le 9 juillet, le reste le 19."
+        },
+        {
+          "type": "p",
+          "texte": "La ville est détruite à plus de soixante pour cent. Pendant plus d’un mois, des milliers de Caennais ont vécu réfugiés dans les caves, dans les carrières de pierre de la ville, ou à l’abbaye aux Hommes et au Bon-Sauveur, que l’on avait signalés aux aviateurs alliés par de grandes croix rouges. Près de deux mille civils caennais ont été tués."
+        },
+        {
+          "type": "p",
+          "texte": "Les Américains et une partie de la presse accusent Montgomery de lenteur et de prudence excessive. Lui affirme que tout se déroule selon son plan : en attirant la majorité des blindés allemands autour de Caen, il prépare la percée américaine à l’ouest. Les historiens discutent encore de la part de calcul et de la part de justification après coup dans ce discours. Le résultat, lui, est indiscutable : à la mi-juillet, la majorité des divisions blindées allemandes de Normandie font face aux Britanniques et aux Canadiens."
+        },
+        {
+          "type": "h",
+          "texte": "Rommel hors de combat"
+        },
+        {
+          "type": "p",
+          "texte": "Le 17 juillet, une voiture d’état-major roule sur une route de campagne près de Livarot. Un chasseur allié la mitraille. Le chauffeur est tué, la voiture se renverse, et son passager est projeté sur la route, le crâne fracturé. C’est Rommel. Par une ironie de l’histoire, l’accident a lieu près d’un village nommé Sainte-Foy-de-Montgommery. [[Grièvement blessé|evt:rommel_12]], il est évacué. Il ne reviendra jamais au front."
+        },
+        {
+          "type": "p",
+          "texte": "Trois jours plus tard, le 20 juillet, un officier allemand, le colonel von Stauffenberg, dépose une bombe dans le quartier général de Hitler en Prusse orientale. Hitler survit. La répression est terrible. Rommel, qui savait que des conjurés préparaient quelque chose sans doute sans y participer, est [[soupçonné|evt:rommel_09]]. En octobre, deux généraux envoyés par Hitler lui laissent le choix entre un procès, qui menacerait sa famille, et le poison. Il choisit le poison. Le régime lui offre des funérailles nationales et prétend qu’il est mort de ses blessures."
+        },
+        {
+          "type": "h",
+          "texte": "La percée"
+        },
+        {
+          "type": "p",
+          "texte": "À l’ouest, les Américains ont pris Saint-Lô le 19 juillet, au terme de combats acharnés. La ville n’est plus qu’un champ de ruines. L’écrivain irlandais Samuel Beckett, qui y travaille en 1945 dans un hôpital de la Croix-Rouge, l’appellera la « [[capitale des ruines|fiche:saint-lo]] »."
+        },
+        {
+          "type": "p",
+          "texte": "Le 25 juillet, Bradley lance l’opération Cobra. Près de deux mille avions écrasent un étroit rectangle de front, à l’ouest de Saint-Lô. Certaines bombes tombent trop court et tuent une centaine de soldats américains. Mais les défenses allemandes sont pulvérisées. Les blindés américains s’engouffrent dans la brèche. Le 31 juillet, ils atteignent Avranches, la porte de la Bretagne."
+        },
+        {
+          "type": "p",
+          "texte": "Le 1er août, Patton prend enfin un commandement réel, celui de la 3e armée américaine. Ce général flamboyant et brutal, qui avait servi d’appât pour l’armée fantôme du Kent, lance ses divisions dans toutes les directions : vers la Bretagne, puis vers la Loire, puis vers l’est, vers Le Mans et la Seine. La guerre de mouvement recommence."
+        },
+        {
+          "type": "p",
+          "texte": "Le même jour, une division française commence à débarquer sur Utah Beach : la 2e division blindée du général [[Leclerc|evt:pan_fr_leclerc]]. Ses hommes viennent d’Afrique, où beaucoup ont rejoint la France libre dès 1940. Ils libèrent Alençon le 12 août, se battent dans la forêt d’Écouves, puis prennent la route de Paris."
+        },
+        {
+          "type": "h",
+          "texte": "Le chaudron de Falaise"
+        },
+        {
+          "type": "p",
+          "texte": "Hitler refuse toute retraite. Au contraire, il ordonne une contre-attaque vers Avranches, pour couper la route des Américains. Lancée le 7 août près de Mortain, elle échoue en quelques jours face à la résistance d’un bataillon américain retranché sur une colline et aux attaques de l’aviation. En s’avançant vers l’ouest, les divisions allemandes se sont jetées dans un piège."
+        },
+        {
+          "type": "p",
+          "texte": "Au nord, les Canadiens et les Polonais descendent vers Falaise. Au sud, les Américains et les Français de Leclerc remontent vers Argentan. Entre les deux, près de cent mille soldats allemands sont pris dans une [[poche|fiche:falaise]] qui se resserre jour après jour. Les routes sont encombrées de colonnes que l’aviation et l’artillerie alliées massacrent sans relâche."
+        },
+        {
+          "type": "p",
+          "texte": "Le 19 août, la poche se referme à Chambois. Sur une colline voisine, le mont Ormel, les soldats de la 1re division blindée polonaise du général [[Maczek|evt:pan_pl_maczek]] sont encerclés par des Allemands qui tentent désespérément de s’enfuir. Ils tiennent deux jours, à court de munitions, avant d’être dégagés par les Canadiens. Les Polonais appellent cette colline « la Massue »."
+        },
+        {
+          "type": "p",
+          "texte": "Plusieurs dizaines de milliers d’Allemands parviennent à s’échapper, souvent sans leurs armes. Mais environ dix mille sont tués et près de cinquante mille capturés. Quelques jours plus tard, Eisenhower visite le champ de bataille."
+        },
+        {
+          "type": "citation",
+          "texte": "J’ai traversé à pied ce champ de bataille et j’y ai vu des scènes que seul Dante aurait pu décrire. On pouvait littéralement marcher des centaines de mètres de suite sans poser le pied ailleurs que sur des cadavres en décomposition.",
+          "source": "Dwight D. Eisenhower, *Croisade en Europe*, 1948"
+        },
+        {
+          "type": "p",
+          "texte": "La bataille de Normandie est gagnée. Le 25 août, la 2e DB de Leclerc entre dans [[Paris|evt:xxs77]] insurgé, et le commandant allemand de la ville capitule. Le lendemain, de Gaulle descend les Champs-Élysées au milieu d’une foule immense. Ce jour-là, peu de Parisiens pensent aux ruines de Caen, de Saint-Lô et de Falaise."
+        },
+        {
+          "type": "frise",
+          "items": [
+            {
+              "date": "6 juin 1944",
+              "texte": "Débarquement sur les cinq plages ; parachutistes dans le Cotentin et à l’est de l’Orne."
+            },
+            {
+              "date": "7 juin",
+              "texte": "Libération de Bayeux, première ville importante libérée."
+            },
+            {
+              "date": "14 juin",
+              "texte": "De Gaulle à Bayeux."
+            },
+            {
+              "date": "19-22 juin",
+              "texte": "Tempête : le port artificiel d’Omaha est détruit."
+            },
+            {
+              "date": "26 juin",
+              "texte": "Prise de Cherbourg."
+            },
+            {
+              "date": "9-19 juillet",
+              "texte": "Libération de Caen, en grande partie détruite."
+            },
+            {
+              "date": "17 juillet",
+              "texte": "Rommel grièvement blessé."
+            },
+            {
+              "date": "25-31 juillet",
+              "texte": "Opération Cobra : percée américaine jusqu’à Avranches."
+            },
+            {
+              "date": "7 août",
+              "texte": "Échec de la contre-attaque allemande de Mortain."
+            },
+            {
+              "date": "19-21 août",
+              "texte": "Fermeture de la poche de Falaise à Chambois."
+            },
+            {
+              "date": "25 août",
+              "texte": "Libération de Paris."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Épilogue – Et après ?",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Un tournant de la guerre"
+        },
+        {
+          "type": "p",
+          "texte": "Les combats de Normandie ont été parmi les plus meurtriers de la guerre à l’Ouest. En moins de trois mois, les Alliés ont perdu environ deux cent dix mille hommes tués, blessés ou disparus, dont près de trente-sept mille tués pour les seules forces terrestres, sans compter les aviateurs. Les pertes allemandes sont plus lourdes encore, sans doute plus de deux cent mille tués et blessés, et autant de prisonniers."
+        },
+        {
+          "type": "p",
+          "texte": "La population normande a payé un prix terrible. Selon les travaux de l’historien Jean Quellien, près de vingt mille civils ont été tués en Normandie en 1944, la plupart sous les bombes et les obus alliés. Des villes entières sont rasées : Caen, Saint-Lô, Le Havre, Lisieux, Vire, Falaise, Évreux. Des dizaines de milliers de Normands passent l’été sur les routes ou dans les caves. Longtemps, ces victimes sont restées dans l’ombre de la mémoire de la libération."
+        },
+        {
+          "type": "p",
+          "texte": "Le débarquement n’a pas, à lui seul, gagné la guerre. À l’Est, l’Armée rouge combat depuis trois ans la plus grande partie de la Wehrmacht. Le 22 juin 1944, elle lance l’[[opération Bagration|evt:jou_11]] en Biélorussie, qui détruit en quelques semaines un groupe d’armées allemand entier. Mais le second front, si longtemps réclamé, est enfin ouvert. L’Allemagne doit désormais se battre sur deux fronts à la fois. Staline lui-même salue dans une lettre à Churchill une entreprise que « l’histoire de la guerre » ne connaît pas d’égale."
+        },
+        {
+          "type": "p",
+          "texte": "La guerre durera encore onze mois. Il faudra franchir le Rhin, repousser l’ultime offensive allemande dans les Ardennes, à Noël 1944, avant la [[capitulation allemande|evt:xxs18]] des 7 et 8 mai 1945."
+        },
+        {
+          "type": "h",
+          "texte": "Le destin des protagonistes"
+        },
+        {
+          "type": "p",
+          "texte": "Eisenhower rentre aux États-Unis en héros. En 1951, il devient le [[premier commandant suprême de l’OTAN|evt:eisenhower_08]], l’alliance militaire créée en [[1949|evt:trt46]] pour défendre l’Europe occidentale face à l’URSS. En 1952, il est élu [[président des États-Unis|evt:eisenhower_09]]."
+        },
+        {
+          "type": "p",
+          "texte": "Philippe Kieffer, son commando entré dans la légende, termine la guerre avec ses hommes aux Pays-Bas. Son fils de dix-sept ans, résistant, est mort dans les combats de la Libération. Le général Maczek et beaucoup de ses soldats polonais ne rentreront jamais dans une Pologne devenue communiste : Maczek finit sa vie à Édimbourg, où il a longtemps travaillé comme barman pour vivre."
+        },
+        {
+          "type": "p",
+          "texte": "Quant à de Gaulle, il garde un souvenir amer du 6 juin. En 1946, il revient à Bayeux pour prononcer un [[grand discours|evt:cdg_11]] sur les institutions de la France. Mais, devenu président, il refuse en 1964 d’assister aux cérémonies du vingtième anniversaire du débarquement. Selon son ministre Alain Peyrefitte, il aurait expliqué en privé que le 6 juin avait été « l’affaire des Anglo-Saxons », dont la France avait été exclue."
+        },
+        {
+          "type": "h",
+          "texte": "Plages de mémoire"
+        },
+        {
+          "type": "p",
+          "texte": "Aujourd’hui, la côte normande est l’un des plus grands lieux de mémoire du monde. Au-dessus d’Omaha, le [[cimetière américain de Colleville-sur-Mer|fiche:colleville]] aligne 9 386 croix et étoiles de David de marbre blanc. À Bayeux, à Bény-sur-Mer ou à Ranville, les cimetières du Commonwealth rassemblent des milliers de tombes britanniques et canadiennes. Celui de La Cambe, plus discret, abrite plus de vingt et un mille soldats allemands."
+        },
+        {
+          "type": "p",
+          "texte": "La mémoire du débarquement s’est aussi forgée par les livres et les films. En 1959, le journaliste Cornelius Ryan publie *Le Jour le plus long*, fondé sur des centaines de témoignages. Le film qui en est tiré en 1962 fixe pour des décennies l’image héroïque du 6 juin. En 1998, *Il faut sauver le soldat Ryan*, de Steven Spielberg, montre au contraire la violence crue des premières minutes d’Omaha."
+        },
+        {
+          "type": "p",
+          "texte": "Les commémorations reflètent l’évolution du monde. En 1984, le président américain Ronald Reagan rend hommage aux Rangers de la pointe du Hoc ; le chancelier allemand Helmut Kohl n’est pas invité. Il faut attendre 2004 pour qu’un chancelier, Gerhard Schröder, participe aux cérémonies, signe de la réconciliation franco-allemande scellée depuis le [[traité de l’Élysée|evt:cdg_15]] en 1963. En 2014, la Normandie accueille même une rencontre entre les présidents russe et ukrainien, quelques mois après l’annexion de la Crimée."
+        },
+        {
+          "type": "h",
+          "texte": "Ce que disent les historiens"
+        },
+        {
+          "type": "p",
+          "texte": "Longtemps, le récit du débarquement a été celui des vainqueurs : une épopée de soldats courageux, de généraux géniaux et d’une organisation sans faille. Les historiens ont depuis nuancé ce tableau. Ils ont montré les erreurs du commandement, les rivalités entre alliés, les difficultés des soldats, parfois mal entraînés, à affronter une armée allemande qui se battait souvent mieux qu’eux, homme pour homme."
+        },
+        {
+          "type": "p",
+          "texte": "Ils ont rappelé aussi la part des « oubliés » : les civils normands, les résistants, les soldats canadiens, polonais, français, norvégiens, belges ou néerlandais, et les nombreux marins de la marine marchande. Le Mémorial de Caen, ouvert en 1988 dans une ville qui fut martyre, raconte ainsi la bataille du point de vue de tous ceux qui l’ont vécue."
+        },
+        {
+          "type": "encadre",
+          "titre": "Comment sait-on tout cela ?",
+          "texte": "Le débarquement est l’une des opérations les mieux documentées de l’histoire. Les archives militaires alliées conservent les plans, les ordres, les journaux de marche des unités, heure par heure. Les messages allemands interceptés et décryptés à Bletchley Park ont été rendus publics dans les années 1970.\n\nLes témoignages sont innombrables : dès l’été 1944, des historiens de l’armée américaine interrogent les soldats à peine sortis du combat. Les journalistes, comme Cornelius Ryan, puis les historiens recueillent ensuite des milliers de récits de vétérans et de civils.\n\nCette abondance a un revers : les souvenirs se déforment, les anecdotes se répètent de livre en livre sans être vérifiées. Les historiens d’aujourd’hui confrontent donc les témoignages aux archives, et découvrent parfois que des histoires célèbres sont embellies ou inventées."
+        },
+        {
+          "type": "p",
+          "texte": "Quatre-vingts ans après, les derniers vétérans ont presque tous disparu. Sur les plages, à marée basse, les enfants jouent au milieu de vestiges de béton rongés par la mer. Sous le sable d’Arromanches, les caissons du port artificiel émergent encore à chaque marée, comme pour rappeler qu’un matin de juin 1944, l’Europe a commencé là à retrouver sa liberté."
+        }
+      ]
+    }
+  ],
+  "fiches": {
+    "stagg": {
+      "titre": "James Stagg",
+      "texte": "Météorologue écossais (1900-1975), officier de la Royal Air Force, chef de l’équipe chargée des prévisions pour le débarquement. Il devait concilier les avis souvent contradictoires des services britanniques et américains. Le 4 juin 1944, il annonce à Eisenhower une accalmie entre deux dépressions, qui permet de lancer l’opération le 6. Les Allemands, privés des observations de l’Atlantique Nord, ne l’ont pas prévue. Sa prévision est restée la plus célèbre de l’histoire de la météorologie."
+    },
+    "cossac": {
+      "titre": "Le COSSAC",
+      "texte": "Abréviation de *Chief of Staff to the Supreme Allied Commander*, « chef d’état-major du commandant suprême allié ». Créé en 1943 sous les ordres du général britannique Frederick Morgan, cet état-major anglo-américain prépare le premier plan du débarquement avant même que le commandant suprême soit désigné. C’est lui qui choisit la Normandie. Son plan sera élargi par Montgomery et Eisenhower en janvier 1944."
+    },
+    "mulberry": {
+      "titre": "Les ports artificiels",
+      "texte": "Nommés *Mulberry* (« mûrier ») par les Alliés, ce sont deux ports préfabriqués en Angleterre et remorqués à travers la Manche après le 6 juin : l’un devant Omaha, l’autre devant Arromanches. Ils comprenaient des brise-lames faits de vieux navires coulés et de caissons de béton creux, et des quais flottants reliés à la plage par des routes métalliques. Le port d’Omaha est détruit par la tempête du 19 au 22 juin ; celui d’Arromanches fonctionne jusqu’à la fin de 1944."
+    },
+    "funnies": {
+      "titre": "Les blindés spéciaux",
+      "texte": "Surnommés *Funnies* (« les drôles »), ces chars modifiés sont mis au point par la 79e division blindée britannique du général Percy Hobart. Les *Crab* déminent en battant le sol avec des chaînes, les *Crocodile* lancent des flammes, d’autres posent des ponts ou déroulent des tapis sur le sable. Les chars DD (*Duplex Drive*) flottent grâce à une jupe de toile et avancent dans l’eau avec deux hélices. Ils ont joué un rôle important sur les plages britanniques et canadiennes."
+    },
+    "fortitude": {
+      "titre": "L’opération Fortitude",
+      "texte": "Ensemble de ruses destinées à faire croire aux Allemands que les Alliés débarqueraient en Norvège (*Fortitude Nord*) et surtout dans le Pas-de-Calais (*Fortitude Sud*). Elle combine fausses unités, faux matériel, trafic radio fictif et renseignements transmis par des agents doubles. Après le 6 juin, elle fait croire que la Normandie n’est qu’une diversion : la 15e armée allemande reste dans le Pas-de-Calais jusqu’à la fin de juillet, attendant un débarquement qui ne vient pas."
+    },
+    "garbo": {
+      "titre": "Garbo",
+      "texte": "Nom de code de Juan Pujol García (1912-1988), Catalan qui propose ses services aux Britanniques puis, pour gagner leur confiance, se fait d’abord recruter comme espion par les Allemands. Agent double, il fait croire à Berlin qu’il dirige un vaste réseau en Grande-Bretagne. Dans la nuit du 8 au 9 juin 1944, il affirme que le débarquement de Normandie n’est qu’une diversion. Il est décoré à la fois de la croix de fer allemande et de l’ordre de l’Empire britannique."
+    },
+    "plans-resistance": {
+      "titre": "Les plans de la Résistance",
+      "texte": "Pour le jour du débarquement, Londres a confié des missions précises aux réseaux de résistance : le plan Vert pour saboter les voies ferrées, le plan Violet pour couper les lignes téléphoniques, le plan Tortue pour retarder les convois routiers, le plan Bleu pour les lignes électriques. En juin 1944, des centaines de sabotages ralentissent les renforts allemands. La division SS Das Reich met ainsi plus de deux semaines à rejoindre la Normandie depuis Montauban."
+    },
+    "todt": {
+      "titre": "L’Organisation Todt",
+      "texte": "Organisation de génie civil et militaire du Troisième Reich, nommée d’après son premier chef, l’ingénieur Fritz Todt. Elle construit les autoroutes allemandes, puis les fortifications du Reich : la ligne Siegfried, les bases de sous-marins de l’Atlantique et le mur de l’Atlantique. Elle emploie des ouvriers allemands, des travailleurs étrangers volontaires ou réquisitionnés, et de nombreux travailleurs forcés et prisonniers, traités durement."
+    },
+    "asperges": {
+      "titre": "Les asperges de Rommel",
+      "texte": "Surnom donné aux poteaux de bois de trois à quatre mètres plantés par centaines de milliers, au printemps 1944, dans les champs et les prés de l’arrière-pays côtier. Souvent reliés entre eux par des fils et parfois piégés, ils devaient briser les planeurs alliés à l’atterrissage. Les paysans normands étaient réquisitionnés pour les planter. Beaucoup de planeurs se sont écrasés contre eux dans la nuit du 5 au 6 juin."
+    },
+    "21pz": {
+      "titre": "La 21e Panzerdivision",
+      "texte": "Division blindée allemande reconstituée en 1943 après sa destruction en Tunisie, en partie équipée de véhicules français récupérés en 1940. Stationnée autour de Caen, elle est la seule division blindée proche des plages le 6 juin. Son chef étant absent et les ordres contradictoires, elle n’attaque qu’en fin d’après-midi. Quelques chars atteignent la mer à Luc-sur-Mer avant de se replier. Elle défendra ensuite Caen pendant plus d’un mois."
+    },
+    "pegasus": {
+      "titre": "Pegasus Bridge",
+      "texte": "Pont basculant sur le canal de Caen à la mer, à Bénouville. Pris dans la nuit du 5 au 6 juin 1944 par les hommes du major John Howard, arrivés en planeurs, il est rebaptisé du nom de l’emblème des troupes aéroportées britanniques : Pégase, le cheval ailé. Le café Gondrée, tout proche, est souvent présenté comme la première maison libérée de France. Le pont d’origine, remplacé en 1994, est conservé dans le musée voisin."
+    },
+    "sainte-mere": {
+      "titre": "Sainte-Mère-Église",
+      "texte": "Bourg du Cotentin, sur la route de Cherbourg, pris aux premières heures du 6 juin par les parachutistes de la 82e division aéroportée américaine. Plusieurs parachutistes tombent dans le village en pleine nuit, alors que des habitants luttent contre l’incendie d’une maison, et sont tués. L’un d’eux, John Steele, reste accroché au clocher de l’église. Un mannequin rappelle aujourd’hui son aventure, rendue célèbre par le film *Le Jour le plus long*."
+    },
+    "utah": {
+      "titre": "Utah Beach",
+      "texte": "La plage la plus à l’ouest du débarquement, sur la côte est du Cotentin, attribuée à la 4e division d’infanterie américaine. Ajoutée au plan par Montgomery, elle devait permettre de marcher rapidement sur Cherbourg. Derrière la plage, les Allemands avaient inondé les marais, que l’on ne pouvait traverser que par quelques chaussées. Les parachutistes devaient en tenir les débouchés. C’est la plage la moins meurtrière du 6 juin."
+    },
+    "hoc": {
+      "titre": "La pointe du Hoc",
+      "texte": "Promontoire rocheux haut d’une trentaine de mètres, entre Utah et Omaha. Les Allemands y avaient installé une batterie de six canons de 155 mm, capables de tirer sur les deux plages américaines. Le site, labouré par les bombes et les obus, conserve aujourd’hui ses cratères et ses casemates éventrées. Il est géré par les États-Unis, comme le cimetière de Colleville."
+    },
+    "omaha": {
+      "titre": "Omaha Beach",
+      "texte": "Plage de huit kilomètres entre Vierville-sur-Mer et Colleville-sur-Mer, dominée par des hauteurs d’une cinquantaine de mètres. Elle est attribuée aux 1re et 29e divisions d’infanterie américaines. Les Allemands y avaient bâti une quinzaine de points d’appui, qui prenaient la plage sous des tirs croisés. On ne pouvait la quitter que par quelques vallons étroits, fermés par des obstacles. Surnommée « Omaha la sanglante », c’est la plage la plus meurtrière du 6 juin."
+    },
+    "kieffer": {
+      "titre": "Le commando Kieffer",
+      "texte": "Le 1er bataillon de fusiliers marins commandos, formé en Grande-Bretagne par le capitaine de corvette Philippe Kieffer (1899-1962), officier de la France libre. Ses hommes, entraînés à la dure en Écosse, sont intégrés au commando n° 4 britannique. Le 6 juin, ils débarquent sur Sword, à Colleville, aujourd’hui Colleville-Montgomery, et attaquent Ouistreham. Le dernier des « 177 », Léon Gautier, est mort en 2023."
+    },
+    "bocage": {
+      "titre": "Le bocage",
+      "texte": "Paysage de l’ouest de la France où les champs et les prés, souvent petits, sont entourés de haies vives plantées sur des talus de terre, et reliés par des chemins creux. En Normandie, ces haies épaisses de plusieurs mètres bloquent la vue et forment autant de remparts naturels. Les Alliés, qui s’étaient entraînés en terrain découvert, ont mal mesuré la difficulté de s’y battre."
+    },
+    "saint-lo": {
+      "titre": "La capitale des ruines",
+      "texte": "Saint-Lô, préfecture de la Manche, est détruite aux trois quarts au moins par les bombardements de la nuit du 6 au 7 juin puis par les combats de juillet 1944. Samuel Beckett, futur prix Nobel de littérature, y travaille en 1945-1946 pour l’hôpital installé par la Croix-Rouge irlandaise. Dans un texte écrit pour la radio irlandaise, il l’appelle la « capitale des ruines ». La ville est reconstruite dans les années 1950."
+    },
+    "falaise": {
+      "titre": "La poche de Falaise",
+      "texte": "Zone d’encerclement des armées allemandes entre Falaise, Argentan et Chambois, en août 1944. Les Alliés ont été critiqués pour avoir mis trop de temps à la refermer : les Américains reçoivent l’ordre de s’arrêter à Argentan, de peur de se heurter aux Canadiens. Des dizaines de milliers d’Allemands s’échappent, mais en laissant derrière eux presque tout leur matériel. Le mémorial de Montormel rappelle les combats des Polonais."
+    },
+    "colleville": {
+      "titre": "Le cimetière de Colleville",
+      "texte": "Le cimetière américain de Normandie, sur les hauteurs d’Omaha Beach, à Colleville-sur-Mer. Inauguré en 1956, il occupe un terrain concédé à perpétuité par la France aux États-Unis. Il rassemble 9 386 tombes de soldats tués pendant le débarquement et la bataille de Normandie, dont Theodore Roosevelt Junior, mort d’une crise cardiaque en juillet 1944. Un mur porte les noms de plus de mille cinq cents disparus."
+    }
+  },
+  "sources": [
+    "Olivier Wieviorka, Histoire du débarquement en Normandie. Des origines à la libération de Paris, 1941-1944, Seuil, 2007 (rééd. Points).",
+    "Antony Beevor, D-Day et la bataille de Normandie, Calmann-Lévy, 2009.",
+    "Cornelius Ryan, Le Jour le plus long, Robert Laffont, 1960.",
+    "Jean Quellien, La Normandie au cœur de la guerre, Ouest-France, 2010.",
+    "Dwight D. Eisenhower, Croisade en Europe. Mémoires sur la Deuxième Guerre mondiale (1948), trad. française, Robert Laffont, 1949."
+  ]
+}
