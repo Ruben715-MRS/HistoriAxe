@@ -17952,7 +17952,8 @@ body.has-tabbar .clio-intro {
     position: absolute;
     left: 24px;
     right: 24px;
-    top: 17px;
+    /* centre des pastilles : padding piste 2 + padding arrêt 2 + marge 4 + rayon 7 = 15px */
+    top: 13.5px;
     height: 3px;
     border-radius: 2px;
     background: var(--tab-active);
