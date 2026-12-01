@@ -10482,9 +10482,13 @@ body[data-view-profile="religieux"] .league-btn {
 .path-map {
     width: 100%;
     max-width: 420px;
-    /* De la place sous le dernier niveau pour que la fiche, posée en bas, ne le cache jamais. */
-    padding: 0 8px 240px;
+    padding: 0 8px 24px;
     box-sizing: border-box;
+}
+
+/* Fiche d'un niveau ouverte : de la place sous le dernier niveau pour que la fiche, posée en bas, ne le cache jamais. */
+#screen-path:has(.path-sheet:not(.hidden)) .path-map {
+    padding-bottom: 240px;
 }
 
 .path-world-head {
