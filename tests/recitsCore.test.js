@@ -120,6 +120,18 @@ function knownThemeIds() {
     return ids;
 }
 
+test('forEvent : les récits qui racontent un événement, dans l\'ordre chronologique', () => {
+    const cat = [
+        { id: 'b', annee: 1944, evenements: ['x', 'y'] },
+        { id: 'a', annee: 1453, evenements: ['y'] },
+        { id: 'c', annee: 1600 },
+    ];
+    assert.deepEqual(RecitsCore.forEvent(cat, 'y').map((r) => r.id), ['a', 'b']);
+    assert.deepEqual(RecitsCore.forEvent(cat, 'x').map((r) => r.id), ['b']);
+    assert.deepEqual(RecitsCore.forEvent(cat, 'zzz'), []);
+    assert.deepEqual(RecitsCore.forEvent(null, 'x'), []);
+});
+
 test('le catalogue : des entrées complètes, des identifiants uniques', () => {
     assert.ok(catalog.length >= 1);
     assert.equal(new Set(catalog.map((r) => r.id)).size, catalog.length);
@@ -134,6 +146,8 @@ test('le catalogue : des entrées complètes, des identifiants uniques', () => {
         assert.ok(RecitsCore.PERIODES.includes(e.periode), `${e.id} : période inconnue ${e.periode}`);
         assert.ok(RecitsCore.CATEGORIES.includes(e.categorie), `${e.id} : catégorie inconnue ${e.categorie}`);
         assert.ok(fs.existsSync(path.join(root, e.fichier)), `${e.fichier} introuvable`);
+        const file = JSON.parse(fs.readFileSync(path.join(root, e.fichier), 'utf8'));
+        assert.deepEqual(e.evenements, file.evenements, `${e.id} : « evenements » du catalogue = celui du récit (bouton « Lire le récit » des fiches)`);
         assert.ok(fs.existsSync(path.join(root, e.image)), `${e.image} introuvable`);
     }
 });

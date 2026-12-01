@@ -623,6 +623,39 @@ function recitFindTheme(themeId) {
     return item || null;
 }
 
+// --- « Lire le récit » dans la fiche d'un événement ----------------------------------------------------------------
+// Un bouton par récit qui raconte l'événement (catalogue : champ `evenements`). Pas de bouton pendant une partie (il la ferait quitter
+// d'un tap, comme « Voir sa biographie »), ni pour le récit déjà ouvert derrière la fiche (un lien evt: du récit).
+function renderModalRecitButtons(evt) {
+    const row = document.getElementById('modal-recit-row');
+    if (!row) return;
+    row.replaceChildren();
+    row.classList.add('hidden');
+    const gameScreen = document.getElementById('screen-game');
+    const gameRunning = !!gameScreen && !gameScreen.classList.contains('hidden') && currentMode !== 'discovery';
+    if (gameRunning || !evt || !evt.id) return;
+    recitsLoadCatalog().then(list => {
+        // La fiche a pu changer ou se fermer pendant le chargement du catalogue.
+        if (!currentModal || currentModal.evt !== evt) return;
+        const readerOpen = !document.getElementById('screen-recit').classList.contains('hidden');
+        const recits = RecitsCore.forEvent(list, evt.id).filter(r => !(readerOpen && recitCurrent && recitCurrent.id === r.id));
+        if (!recits.length) return;
+        row.replaceChildren();
+        recits.forEach(r => {
+            const btn = recitEl('button', 'btn btn-secondary', '📖 ' + (recits.length > 1 ? t('recits.read_named', { titre: r.titre }) : t('recits.read')));
+            btn.type = 'button';
+            btn.onclick = () => {
+                // « Retour » ramène à l'écran d'où l'on vient (depuis le lecteur d'un autre récit : à la liste des récits).
+                const from = readerOpen ? 'screen-recits' : (visibleScreenId() || 'screen-categories');
+                closeModal();
+                openRecit(r.id, from);
+            };
+            row.appendChild(btn);
+        });
+        row.classList.remove('hidden');
+    });
+}
+
 // --- Le quiz de fin ---------------------------------------------------------------------------------------------
 // Une session de révision sur les événements du récit : l'écran des modes, puis le jeu choisi ; « Retour » ramène au récit.
 function startRecitQuiz() {

@@ -6,6 +6,8 @@
 // <id>.json). La charte d'écriture est dans docs/recits-charte.md. Ce module n'a aucune dépendance au DOM : il est testé hors
 // navigateur (tests/recitsCore.test.js), et ce test vérifie aussi chaque récit publié.
 //
+// Une entrée du catalogue porte aussi `evenements` (la même liste que le récit : tests/recitsCore.test.js les compare) pour que la
+// fiche d'un événement sache, sans charger les récits, lesquels le racontent (RecitsCore.forEvent).
 // Un récit : { id, titre, sousTitre, auteur, niveau, chapitres: [{ titre, blocs: [...] }], fiches: { <id>: { titre, texte,
 //   image?, legende? } }, evenements: [<identifiants d'événements de data/fr.json, pour le quiz de fin>], themes: [<id de thème>],
 //   sources: [<texte>] }.
@@ -237,11 +239,18 @@
         return { recit: byDate[0], status: 'relire' };
     }
 
+    // Les récits (entrées d'index.json) qui racontent un événement : ceux dont la liste `evenements` le contient. Sert au bouton
+    // « Lire le récit » de la fiche d'un événement. Dans l'ordre chronologique des faits racontés.
+    function forEvent(catalog, eventId) {
+        if (!Array.isArray(catalog) || !eventId) return [];
+        return byChronology(catalog.filter(function (r) { return Array.isArray(r.evenements) && r.evenements.indexOf(eventId) !== -1; }));
+    }
+
     return {
         WORDS_PER_MINUTE: WORDS_PER_MINUTE, NIVEAUX: NIVEAUX, PERIODES: PERIODES, CATEGORIES: CATEGORIES,
         parseInline: parseInline, plainText: plainText, countWords: countWords,
         wordCount: wordCount, chapterWords: chapterWords, chapterPxEstimate: chapterPxEstimate, readingMinutes: readingMinutes, readingRange: readingRange,
         links: links, validate: validate, progress: progress, featured: featured, byNewest: byNewest, byChronology: byChronology,
-        categoriesPresent: categoriesPresent, periodesPresent: periodesPresent
+        categoriesPresent: categoriesPresent, periodesPresent: periodesPresent, forEvent: forEvent
     };
 }));

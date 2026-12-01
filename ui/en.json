@@ -3408,7 +3408,9 @@
     "zoom": "Enlarge the map",
     "zoom_hint": "Tap the map to enlarge it.",
     "torahaxe_promo": "Enjoyed this story? Find it, and many more on Jewish history, in TorahAxe: at torahaxe.vercel.app while we get ready for the App Store.",
-    "community_badge": "Suggested by the community"
+    "community_badge": "Suggested by the community",
+    "read": "Read the story",
+    "read_named": "Read the story: {titre}"
   },
   "suggestions": {
     "propose_btn": "Suggest a story",

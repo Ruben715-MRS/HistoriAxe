@@ -14,6 +14,27 @@
         25,
         35
       ],
+      "evenements": [
+        "tr4",
+        "byz53",
+        "byz63",
+        "orth_59",
+        "ott1",
+        "byz71",
+        "byz75",
+        "ott4",
+        "byz79",
+        "byz80",
+        "byz81",
+        "byz82",
+        "byz83",
+        "byz84",
+        "byz85",
+        "mon41",
+        "byz86",
+        "byz88",
+        "tr49"
+      ],
       "image": "assets/portraits/pan_tr_mehmed2.jpg",
       "imageLegende": "Mehmed II, par Gentile Bellini (1480)",
       "publie": "2026-11-11"
@@ -31,6 +52,25 @@
       "minutes": [
         25,
         35
+      ],
+      "evenements": [
+        "inca6",
+        "inca9",
+        "inca12",
+        "inca15",
+        "inca18",
+        "inca27",
+        "inca30",
+        "inca33",
+        "pe7",
+        "inca35",
+        "inca36",
+        "inca37",
+        "bo2",
+        "idp_22",
+        "inca39",
+        "inca40",
+        "inca41"
       ],
       "image": "assets/portraits/pan_hispam_atahualpa.jpg",
       "imageLegende": "Atahualpa, portrait du XIXe siècle",
@@ -50,6 +90,23 @@
         25,
         35
       ],
+      "evenements": [
+        "us115",
+        "trt46",
+        "kr30",
+        "cu12",
+        "cu13",
+        "cu14",
+        "esp1",
+        "cu15",
+        "ae168",
+        "cu16",
+        "us124",
+        "us126",
+        "trt49",
+        "us141",
+        "cu18"
+      ],
       "image": "assets/portraits/pan_us_kennedy.jpg",
       "imageLegende": "John F. Kennedy en 1963",
       "publie": "2026-11-12"
@@ -67,6 +124,23 @@
       "minutes": [
         25,
         35
+      ],
+      "evenements": [
+        "med39",
+        "feod76",
+        "feod32",
+        "b20",
+        "med60",
+        "fr85",
+        "feod80",
+        "littx60",
+        "feod36",
+        "med61",
+        "feod38",
+        "feod84",
+        "med88",
+        "med108",
+        "med198"
       ],
       "image": "assets/portraits/pan_it_boccace.jpg",
       "imageLegende": "Boccace",
@@ -86,6 +160,21 @@
         25,
         35
       ],
+      "evenements": [
+        "feod41",
+        "jda_01",
+        "b21",
+        "feod86",
+        "feod43",
+        "feod44",
+        "jda_12",
+        "feod45",
+        "feod46",
+        "feod47",
+        "feod89",
+        "feod90",
+        "feod91"
+      ],
       "image": "assets/portraits/pan_fr_jeannedarc.jpg",
       "imageLegende": "Jeanne d’Arc, enluminure du XVe siècle",
       "publie": "2026-11-12"
@@ -103,6 +192,25 @@
       "minutes": [
         25,
         35
+      ],
+      "evenements": [
+        "jv1",
+        "jv2",
+        "jv3",
+        "jv5",
+        "jv6",
+        "jv7",
+        "jv9",
+        "jv10",
+        "jv13",
+        "jv14",
+        "jv15",
+        "jv16",
+        "jv19",
+        "jv20",
+        "jv29",
+        "jv40",
+        "jv48"
       ],
       "image": "assets/portraits/pan_jp_yamauchi.jpg",
       "imageLegende": "Hiroshi Yamauchi",
@@ -122,6 +230,24 @@
         25,
         35
       ],
+      "evenements": [
+        "de37",
+        "de39",
+        "de40",
+        "de41",
+        "xxs26",
+        "xxs87",
+        "de42",
+        "xxs91",
+        "de43",
+        "xxs92",
+        "pl39",
+        "urss59",
+        "xxs105",
+        "de44",
+        "de45",
+        "urss63"
+      ],
       "image": "assets/portraits/pan_ru_gorbatchev.jpg",
       "imageLegende": "Mikhaïl Gorbatchev",
       "publie": "2026-11-12"
@@ -139,6 +265,22 @@
       "minutes": [
         25,
         35
+      ],
+      "evenements": [
+        "hjc_32",
+        "hjc_33",
+        "hjc_34",
+        "pan_es_hadrien",
+        "rrep90",
+        "rrep34",
+        "traj6",
+        "rrep35",
+        "rrep92",
+        "hjc_35",
+        "rrep93",
+        "hjc_36",
+        "hjc_37",
+        "pan_il_yadin"
       ],
       "image": "assets/portraits/pan_es_hadrien.jpg",
       "imageLegende": "Hadrien, tête colossale en marbre (IIe siècle)",
@@ -158,6 +300,23 @@
         25,
         35
       ],
+      "evenements": [
+        "hjc_59",
+        "pan_il_bengourion",
+        "hjc_60",
+        "isr12",
+        "isr13",
+        "hjc_61",
+        "isr15",
+        "jo7",
+        "isr16",
+        "isr18",
+        "hjc_62",
+        "hjc_63",
+        "isr23",
+        "isr24",
+        "jo10"
+      ],
       "image": "assets/portraits/pan_il_bengourion.jpg",
       "imageLegende": "David Ben Gourion",
       "publie": "2026-11-14"
@@ -175,6 +334,22 @@
       "minutes": [
         25,
         35
+      ],
+      "evenements": [
+        "pan_fr_zola",
+        "amfr102",
+        "pan_fr_dreyfus",
+        "f19_23",
+        "litty23",
+        "f19_85",
+        "f19_26",
+        "f19_27",
+        "hjc_60",
+        "f19_28",
+        "f19_87",
+        "f19_29",
+        "f19_30",
+        "f19_89"
       ],
       "image": "assets/portraits/pan_fr_dreyfus.jpg",
       "imageLegende": "Alfred Dreyfus en uniforme d’officier",
@@ -194,6 +369,25 @@
         25,
         35
       ],
+      "evenements": [
+        "rel_60",
+        "isl_67",
+        "isl_56",
+        "isl_70",
+        "hjc_40",
+        "hjc_49",
+        "hjc_50",
+        "isa_03",
+        "isa_06",
+        "isa_08",
+        "hjc_51",
+        "hjc_52",
+        "isa_16",
+        "chr105",
+        "hjc_41",
+        "rel_42",
+        "spinoza_04"
+      ],
       "image": "assets/portraits/pan_es_isabelle1.jpg",
       "imageLegende": "Isabelle la Catholique, portrait de Luis de Madrazo (vers 1848)",
       "publie": "2026-11-29"
@@ -211,6 +405,21 @@
       "minutes": [
         25,
         35
+      ],
+      "evenements": [
+        "pan_gb_montgomery",
+        "pan_dach_rommel",
+        "fr190",
+        "us108",
+        "ca105",
+        "fdr_12",
+        "b52",
+        "xxs18",
+        "cdg_11",
+        "trt46",
+        "eisenhower_08",
+        "eisenhower_09",
+        "cdg_15"
       ],
       "image": "assets/portraits/pan_us_eisenhower.jpg",
       "imageLegende": "Dwight D. Eisenhower, portrait officiel (1959)",

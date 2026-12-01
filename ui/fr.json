@@ -3570,7 +3570,9 @@
     "zoom": "Agrandir la carte",
     "zoom_hint": "Touchez la carte pour l’agrandir.",
     "torahaxe_promo": "Cette histoire vous a plu ? Retrouvez-la, avec bien d'autres sur le judaïsme, dans TorahAxe : sur torahaxe.vercel.app en attendant sa sortie sur l'App Store.",
-    "community_badge": "Proposé par la communauté"
+    "community_badge": "Proposé par la communauté",
+    "read": "Lire le récit",
+    "read_named": "Lire le récit : {titre}"
   },
   "suggestions": {
     "propose_btn": "Proposer un récit",
