@@ -1,4 +1,4 @@
-# Les deux cartes du récit « Le débarquement en Normandie » (assets/recits/debarquement-normandie/*.svg).
+# Les deux cartes du récit « Le débarquement de Normandie » (assets/recits/debarquement-normandie/*.svg).
 #  - manche.svg : le plan et la ruse. La Manche sur le fond de carte de l'app (assets/geo/countries.json, frontières
 #    actuelles NON tracées : seules les côtes comptent), les ports d'embarquement, la zone de rassemblement au sud de l'île
 #    de Wight (« Piccadilly Circus »), la route des convois, la zone du débarquement réel et l'armée fantôme du Kent ;
@@ -43,7 +43,7 @@ def carte_manche():
     feats = json.load(open(os.path.join(ROOT, 'assets', 'geo', 'countries.json')))['features']
     land = unary_union([shape(f['geometry']).buffer(0.02) for f in feats]).buffer(-0.02).intersection(frame)
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" font-family="{FONT}" role="img" '
-         f'aria-label="Carte : le plan du débarquement en Normandie et la ruse du Pas-de-Calais, juin 1944">',
+         f'aria-label="Carte : le plan du débarquement de Normandie et la ruse du Pas-de-Calais, juin 1944">',
          f'<rect width="{W:.0f}" height="{H:.0f}" fill="{SEA}"/>',
          f'<path d="{path_of(land, P)}" fill="{LAND}" stroke="{BORDER}" stroke-width="0.8"/>']
 
@@ -158,7 +158,7 @@ def carte_plages():
     P = Proj(lon0, lon1, lat0, lat1, 900)
     W, H = P.w, P.h
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" font-family="{FONT}" role="img" '
-         f'aria-label="Schéma des plages du débarquement en Normandie, 6 juin 1944">',
+         f'aria-label="Schéma des plages du débarquement de Normandie, 6 juin 1944">',
          f'<rect width="{W:.0f}" height="{H:.0f}" fill="{SEA}"/>']
     land = [(lon0, lat1)] + COAST + [(lon1, COAST[-1][1]), (lon1, lat0), (lon0, lat0)]
     s.append('<path d="M' + ' L'.join('%.1f %.1f' % P(*p) for p in land) + f'Z" fill="{LAND}" stroke="{BORDER}" stroke-width="1.2"/>')
