@@ -209,11 +209,11 @@ Les règles de rédaction, vérifiées par script et par test (voir plus bas) :
   de la fiche) doivent porter la *même* date. Les dates des soixante et une premières ont été
   comparées une à une à la phrase d'ouverture de l'article Wikipédia, celles des 72 figures
   ajoutées ensuite (voir « La France, de 68 à 140 figures ») au résumé de leur article.
-- **⭐ Incontournables** (`essentiel`) : 42 sur 170 pour la France, 39 sur 129 pour les États-Unis,
+- **⭐ Incontournables** (`essentiel`) : 42 sur 170 pour la France, 44 sur 143 pour les États-Unis,
   56 sur 149 pour l'Allemagne, l'Autriche et la Suisse, 51 sur 151 pour le Royaume-Uni, 36 sur 132 pour l'Espagne.
 
 Quantités visées : 68 personnages pour la France (portés à 170, voir plus bas), 52 pour l'Égypte, 129 pour les
-États-Unis (85 proposés, portés à 123 : « mieux vaut plus que moins », puis à 129 avec l'axe Économie et entreprise), 127 pour
+États-Unis (85 proposés, portés à 123 : « mieux vaut plus que moins », puis à 129 avec l'axe Économie et entreprise, puis à 143 avec Warren Buffett), 127 pour
 l'Italie (126 proposés, plus Enzo Ferrari), 80 à 100
 pour l'Amérique hispanique (dix-neuf pays, de 1 à 19 figures chacun), 58 pour le
 Maghreb (cinq pays, de 1 à 21), 149 pour l'Allemagne, l'Autriche et la Suisse (170 candidats,
@@ -881,10 +881,10 @@ un dessin de Khalil Gibran en 1917 pour Ibn al-Fârid…).
 
 ### Un pays à part : les États-Unis
 
-`pan_us`, « Grandes figures des États-Unis » : **142 personnages** (132 des États-Unis continentaux, plus les dix figures d'Hawaï, voir « Un bloc : la Nouvelle-Zélande et le Pacifique »), de Pocahontas
-(vers 1596) à Charlie Kirk (1993). Par axe : 26 Littérature et pensée, 24 Guerres et
-résistances, 24 Musique, spectacle et sport, 21 Chefs d'État et dirigeants, 16
-Sciences, techniques et innovation, 12 Beaux-arts, 9 Économie et entreprise ; 39 ⭐ et
+`pan_us`, « Grandes figures des États-Unis » : **143 personnages** (133 des États-Unis continentaux, plus les dix figures d'Hawaï, voir « Un bloc : la Nouvelle-Zélande et le Pacifique »), de Pocahontas
+(vers 1596) à Charlie Kirk (1993). Par axe : 27 Littérature et pensée, 24 Guerres et
+résistances, 26 Musique, spectacle et sport, 28 Chefs d'État et dirigeants, 16
+Sciences, techniques et innovation, 12 Beaux-arts, 10 Économie et entreprise ; 44 ⭐ et
 31 biographies liées.
 
 **Charlie Kirk** (1993-2025), militant conservateur fondateur de Turning Point USA, assassiné
@@ -950,7 +950,9 @@ Les choix qui ne vont pas de soi :
   rebaptisé la journée portant son nom. La fiche le dit en toutes lettres, comme
   une accusation ; sa présence est à rediscuter si elles sont confirmées.
 - **Pas de vivants**, ni entrepreneurs, ni religieux (Ford, Rockefeller, Gates, Joseph
-  Smith, Billy Graham : ils ont leur biographie). **Deux sportifs** passent la règle,
+  Smith, Billy Graham : ils ont leur biographie). Warren Buffett, mort le 1er décembre 2026 à
+  96 ans, n'y entre qu'après sa mort : il est rangé en « Économie et entreprise » comme
+  Ford ou Rockefeller, faute de biographie. **Deux sportifs** passent la règle,
   Owens et Ali ; Ruth reste aux Biographies.
 
 ### Ce que les images disent aux États-Unis
@@ -1284,7 +1286,7 @@ alternatifs), ce qui laissait dix-huit portraits sans crédit.
 ### La France, de 68 à 140 figures
 
 `pan_fr` était le plus mince des panthéons de pays, en comparaison de l'Italie (127),
-des États-Unis (129), de l'Espagne (132), de l'Allemagne-Autriche-Suisse (149) et du
+des États-Unis (143), de l'Espagne (132), de l'Allemagne-Autriche-Suisse (149) et du
 Royaume-Uni (151). Il passe de 68 à **170 personnages**, de Vercingétorix (vers 82 av. J.-C.) à
 Serge Gainsbourg (1928) : 72 figures ajoutées, plus 10 invités de Monaco (voir « Les micro-États »), Pétain, Rachi et 18
 figures d'outre-mer (voir plus bas).
