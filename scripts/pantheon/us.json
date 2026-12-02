@@ -2837,6 +2837,31 @@
         "licence": "CC BY-SA 3.0"
       },
       "etoiles": 2
+    },
+    {
+      "slug": "buffett",
+      "nom": "Warren Buffett",
+      "classement": "Buffett, Warren",
+      "titre": "Naissance de Warren Buffett",
+      "axe": "Économie et entreprise",
+      "naissance": 1930,
+      "description": "Warren Buffett (1930-2026) est un investisseur et philanthrope américain, né à Omaha, dans le Nebraska. Il prend en 1965 le contrôle de Berkshire Hathaway, une ancienne filature de textile qu'il transforme en un groupe diversifié, et en dirige l'entreprise jusqu'en 2025. Adepte de l'investissement de long terme dans des entreprises jugées sous-évaluées, il devient l'un des hommes les plus riches du monde, avant de confier une part considérable de sa fortune à des fondations, dont celle de Bill et Melinda Gates.",
+      "wikipedia": "Warren_Buffett",
+      "essentiel": true,
+      "portrait": {
+        "fichier": "Warren Buffett at the 2015 SelectUSA Investment Summit (cropped).jpg",
+        "legende": "Warren Buffett lors du SelectUSA Investment Summit de 2015, photographie",
+        "recadrage": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "largeur": 500,
+        "licence": "Domaine public",
+        "auteur": "USA International Trade Administration"
+      },
+      "etoiles": 3
     }
   ]
 }

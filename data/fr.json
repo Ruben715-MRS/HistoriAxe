@@ -3,7 +3,7 @@
   "lang": "fr",
   "name": "Français (Intégral)",
   "totalThemes": 858,
-  "totalEvents": 26081,
+  "totalEvents": 26082,
   "categories": [
     {
       "nom": "Culture générale",
@@ -133157,6 +133157,23 @@
                   }
                 },
                 {
+                  "id": "pan_us_buffett",
+                  "axe": "Économie et entreprise",
+                  "date": 1930,
+                  "titre": "Naissance de Warren Buffett",
+                  "description": "Warren Buffett (1930-2026) est un investisseur et philanthrope américain, né à Omaha, dans le Nebraska. Il prend en 1965 le contrôle de Berkshire Hathaway, une ancienne filature de textile qu'il transforme en un groupe diversifié, et en dirige l'entreprise jusqu'en 2025. Adepte de l'investissement de long terme dans des entreprises jugées sous-évaluées, il devient l'un des hommes les plus riches du monde, avant de confier une part considérable de sa fortune à des fondations, dont celle de Bill et Melinda Gates.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Warren_Buffett",
+                  "classement": "Buffett, Warren",
+                  "etoiles": 3,
+                  "image": {
+                    "src": "assets/portraits/pan_us_buffett.jpg",
+                    "legende": "Warren Buffett lors du SelectUSA Investment Summit de 2015, photographie",
+                    "auteur": "USA International Trade Administration",
+                    "licence": "Domaine public",
+                    "source": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_(cropped).jpg"
+                  }
+                },
+                {
                   "id": "pan_us_narmstrong",
                   "axe": "Sciences, techniques et innovation",
                   "date": 1930,
@@ -133431,6 +133448,7 @@
                 "pan_us_monroe",
                 "pan_us_warhol",
                 "pan_us_mlk",
+                "pan_us_buffett",
                 "pan_us_narmstrong",
                 "pan_us_morrison",
                 "pan_us_elvis",
