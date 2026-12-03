@@ -98,7 +98,7 @@ def carte_empire():
     lx, ly = W - 325, 130
     s.append(f'<rect x="{lx-10}" y="{ly-24}" width="330" height="128" rx="6" fill="#FBF7EF" stroke="#B9AD98" opacity="0.95"/>')
     for i, (col, dash, txt) in enumerate([(RED, '', 'lignes des Pereire (Saint-Germain, Midi)'),
-                                          (BLUE, '', 'le Nord, dirigé pour Rothschild (1846)'),
+                                          (BLUE, '', 'le Nord, créé avec Rothschild (1846)'),
                                           (GREY, '7 5', 'le PLM, aux mains de leurs rivaux')]):
         y = ly + i * 24
         d = f' stroke-dasharray="{dash}"' if dash else ''
@@ -151,7 +151,7 @@ def schema_credit():
     s.append(label(760, 505, 'le Crédit mobilier achète leurs actions', 13, RED, 'middle', 'normal', 'italic', halo=False))
     s.append(label(760, 521, 'et leurs obligations, et leur prête', 13, RED, 'middle', 'normal', 'italic', halo=False))
     # Le projet refusé.
-    s.append(boxed(340, 420, 220, 110, 'Obligations à long terme', ['le projet des Pereire', 'pour la petite épargne :', 'refusé par l’État en 1855'], GREY, '7 5'))
+    s.append(boxed(340, 420, 220, 110, 'Obligations à long terme', ['le projet des Pereire', 'pour la petite épargne :', 'bloqué par l’État en 1855'], GREY, '7 5'))
     s.append(f'<line x1="450" y1="420" x2="450" y2="334" stroke="{GREY}" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a3)"/>')
     s.append(boxed(30, 70, 220, 95, 'Banque de France', ['prête en cas de besoin,', 'à ses conditions'], INK_SOFT))
     s.append(f'<line x1="250" y1="130" x2="380" y2="196" stroke="{GREY}" stroke-width="2" marker-end="url(#a3)"/>')
