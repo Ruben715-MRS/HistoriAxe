@@ -372,6 +372,12 @@
           "texte": "Au début des années 1860, les Pereire sont au sommet. Ils possèdent des hôtels particuliers rue du Faubourg-Saint-Honoré, un château à Armainvilliers, à l’est de Paris, et une collection de tableaux de maîtres. En 1863, Émile est élu député de la Gironde, et Isaac des Pyrénées-Orientales, comme candidats du gouvernement. Les fils et les gendres prennent place dans les conseils d’administration. Les Pereire sont devenus une dynastie."
         },
         {
+          "type": "figure",
+          "src": "assets/recits/freres-pereire/portrait.jpg",
+          "legende": "Les frères Émile et Isaac Pereire au temps de leur splendeur, sous le Second Empire.",
+          "credit": "Gravure du XIXe siècle, domaine public"
+        },
+        {
           "type": "p",
           "texte": "En 1862, ils ouvrent à Paris, près du futur Opéra, un hôtel encore plus grand que celui du Louvre : le Grand Hôtel, que l’impératrice Eugénie vient inaugurer. La même année commencent à Arcachon les travaux de la [[Ville d’Hiver|evt:litt74]] : des villas aux styles variés, chalets suisses, manoirs anglais, palais mauresques, semées dans une forêt de pins, où l’on vient soigner la tuberculose en respirant l’air résineux. Un casino de style mauresque domine le tout."
         },
