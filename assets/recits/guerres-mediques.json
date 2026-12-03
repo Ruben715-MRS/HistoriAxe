@@ -1,0 +1,610 @@
+{
+  "id": "guerres-mediques",
+  "titre": "Les guerres médiques",
+  "sousTitre": "De Marathon à Salamine (490-480 av. J.-C.)",
+  "auteur": "Rédaction HistoriAxe",
+  "niveau": "moyen",
+  "themes": [
+    "thm_grccl",
+    "thm_gr",
+    "thm_bat",
+    "pan_gr",
+    "sec_t1"
+  ],
+  "evenements": [
+    "grcl53",
+    "grcl2",
+    "grcl55",
+    "grcl3",
+    "grc44",
+    "grcl4",
+    "grcl5",
+    "grcl7",
+    "grcl8",
+    "grcl9",
+    "grcl10",
+    "grcl58",
+    "grcl96",
+    "grcl34"
+  ],
+  "chapitres": [
+    {
+      "titre": "Introduction",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Un matin de septembre 480 avant notre ère, sur les pentes du mont Aigaléos, à l’ouest d’Athènes, des serviteurs installent un siège d’apparat face à la mer. Le roi des rois vient s’y asseoir. [[Xerxès|evt:pan_ir_xerxes]], maître d’un empire qui s’étend de l’Indus à la mer Égée, veut voir de ses yeux la victoire qu’il attend depuis des années. Autour de lui, des scribes se tiennent prêts à noter le nom des capitaines qui se distingueront."
+        },
+        {
+          "type": "p",
+          "texte": "Derrière lui, Athènes fume encore. Quelques jours plus tôt, ses soldats ont pris l’Acropole, massacré ses derniers défenseurs et incendié ses temples. La ville est vide : ses habitants ont fui sur les îles voisines. Devant lui, dans l’étroit bras de mer qui sépare le continent de l’île de Salamine, se cache la dernière flotte grecque. Elle compte un peu plus de trois cents navires. La sienne en aligne bien davantage."
+        },
+        {
+          "type": "p",
+          "texte": "La nuit précédente, un messager est venu au camp perse. Il se disait envoyé en secret par un chef athénien, Thémistocle, et annonçait que les Grecs, divisés, allaient s’enfuir au petit jour. Il suffisait de fermer les issues du détroit pour les prendre au piège. Xerxès l’a cru. Toute la nuit, ses rameurs ont tenu la mer. À l’aube, ses navires s’engagent dans le détroit."
+        },
+        {
+          "type": "p",
+          "texte": "Quelques heures plus tard, l’armada perse sera en pièces. Le roi des rois aura assisté, impuissant, à l’un des retournements les plus spectaculaires de l’histoire. Comment une poignée de cités grecques, minuscules et rivales, a-t-elle pu tenir tête au plus grand empire du monde ? Qui était ce Thémistocle, capable de tromper un roi ? Et pourquoi ces combats, qui ne furent pour la Perse qu’une guerre de frontière, sont-ils devenus pour les Grecs, puis pour l’Europe, un mythe fondateur ?"
+        },
+        {
+          "type": "p",
+          "texte": "Presque tout ce que nous savons de cette histoire vient d’un seul homme, Hérodote, qui l’a racontée une génération plus tard. Il faudra l’écouter, et parfois s’en méfier. Pour comprendre, il faut d’abord remonter vingt ans en arrière, de l’autre côté de la mer Égée, sur les côtes de l’Asie Mineure."
+        }
+      ]
+    },
+    {
+      "titre": "I – Un empire et des cités",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Le roi des rois"
+        },
+        {
+          "type": "p",
+          "texte": "Au milieu du VIe siècle avant notre ère, un prince perse, Cyrus, bâtit en une génération le plus vaste empire que le monde ait connu. Il soumet les Mèdes, ses voisins et anciens maîtres, puis le riche royaume de Lydie, en Asie Mineure, et enfin Babylone. Les Grecs appelleront longtemps les Perses « les Mèdes ». C’est pourquoi ils nommeront les guerres contre eux les guerres « médiques »."
+        },
+        {
+          "type": "p",
+          "texte": "En 522, un nouveau roi s’empare du trône : [[Darius|evt:pan_ir_darius]]. C’est un organisateur de génie. Il divise l’[[Empire achéménide|fiche:achemenides]] en grandes provinces, les [[satrapies|fiche:satrapie]], qui versent un tribut régulier. Il fait frapper une monnaie d’or, la darique, et relie sa capitale de Suse à Sardes, à l’ouest, par une route royale jalonnée de relais. Il fait bâtir le palais de Persépolis, où les peuples de l’empire viennent apporter leurs présents."
+        },
+        {
+          "type": "p",
+          "texte": "Cet empire n’est pas une tyrannie brutale. Les peuples soumis gardent leurs dieux, leurs langues, souvent leurs chefs, du moment qu’ils paient et obéissent. Mais le roi se veut le maître du monde, choisi par le dieu Ahura Mazda. Celui qui lui refuse « la terre et l’eau », les symboles de la soumission, est un rebelle."
+        },
+        {
+          "type": "p",
+          "texte": "Vers 513, Darius franchit pour la première fois le Bosphore à la tête d’une armée et pénètre en Europe. Il veut soumettre les Scythes, des nomades des steppes, au nord du Danube. L’expédition tourne court : les Scythes refusent le combat, brûlent les pâturages et épuisent l’armée royale. Mais au passage, la Thrace devient perse, et les Grecs comprennent que l’empire n’a plus de limites. Parmi les Grecs qui gardent alors le pont de bateaux sur le Danube se trouve un certain Miltiade, dont nous reparlerons."
+        },
+        {
+          "type": "h",
+          "texte": "Mille cités jalouses"
+        },
+        {
+          "type": "p",
+          "texte": "En face, le monde grec n’a rien d’un État. Il est fait de centaines de [[cités|fiche:polis]] indépendantes, dispersées du bord de la mer Noire à la Sicile. Chacune a ses lois, ses dieux protecteurs, son armée, sa monnaie. Elles parlent la même langue, honorent les mêmes dieux, se retrouvent aux jeux d’Olympie, mais elles se font la guerre sans cesse."
+        },
+        {
+          "type": "p",
+          "texte": "Les cités grecques d’Asie Mineure, en Ionie, sont parmi les plus riches et les plus brillantes. Milet, Éphèse, Samos ont vu naître les premiers philosophes. Depuis la victoire de Cyrus sur la Lydie, en 546, elles appartiennent à l’Empire perse, qui les gouverne par l’intermédiaire de tyrans, des chefs locaux à sa solde."
+        },
+        {
+          "type": "p",
+          "texte": "Sur le continent, deux cités dominent. Sparte, au sud du Péloponnèse, est une puissance militaire sans égale : ses citoyens consacrent leur vie à la guerre, tandis que des populations asservies, les hilotes, cultivent leurs terres. Athènes, en Attique, sort d’une révolution. En 510, son dernier tyran, [[Hippias|evt:grcl53]], en a été chassé. Il s’est réfugié auprès des Perses, dont il espère le secours pour revenir. Les Athéniens, eux, inventent un régime nouveau, où l’Assemblée des citoyens décide de tout : la démocratie."
+        },
+        {
+          "type": "h",
+          "texte": "La révolte de l’Ionie"
+        },
+        {
+          "type": "p",
+          "texte": "En 499, tout s’embrase. Le tyran de Milet, Aristagoras, a échoué dans une expédition menée pour le compte des Perses et craint d’être puni. Pour sauver sa tête, il change de camp : il renonce à son pouvoir et appelle les cités ioniennes à se libérer. Elles chassent leurs tyrans. C’est la [[révolte de l’Ionie|evt:grcl2]]."
+        },
+        {
+          "type": "p",
+          "texte": "Aristagoras traverse la mer pour chercher des alliés. À Sparte, selon Hérodote, il montre au roi Cléomène une carte du monde gravée sur une plaque de bronze, et lui fait miroiter les richesses de l’Asie. Mais quand le roi apprend que Suse est à trois mois de marche de la mer, il le congédie. Athènes, elle, accepte. Elle envoie vingt navires ; la petite cité d’Érétrie, en Eubée, en ajoute cinq."
+        },
+        {
+          "type": "p",
+          "texte": "En 498, les révoltés marchent sur Sardes, la capitale perse de la région. Ils prennent la ville basse, faite de maisons de roseaux, et un incendie la ravage, détruisant au passage un sanctuaire de la déesse Cybèle. L’[[incendie de Sardes|evt:grcl55]] est un coup d’éclat sans lendemain : les Grecs sont repoussés, et les Athéniens rentrent chez eux. Mais le Grand Roi n’oubliera pas."
+        },
+        {
+          "type": "citation",
+          "texte": "On dit que Darius, apprenant la nouvelle, demanda qui étaient les Athéniens, puis, prenant un arc, lança une flèche vers le ciel en s’écriant : « Ô Zeus, accorde-moi de me venger des Athéniens ! » Après quoi il ordonna à l’un de ses serviteurs de lui répéter trois fois, chaque fois qu’on lui servirait son repas : « Maître, souviens-toi des Athéniens. »",
+          "source": "D’après Hérodote, Histoires (ou Enquête), livre V, 105."
+        },
+        {
+          "type": "p",
+          "texte": "La reconquête prend cinq ans. En 494, la flotte ionienne est écrasée près de l’île de Ladè, en partie à cause de la défection de ses alliés de Samos. Puis l’armée perse donne l’assaut à Milet. La [[prise de Milet|evt:grcl3]] est terrible : les hommes sont tués, les femmes et les enfants réduits en esclavage, une partie des habitants déportée au fond de l’empire, près de l’embouchure du Tigre. La plus belle cité d’Ionie est rayée de la carte."
+        },
+        {
+          "type": "p",
+          "texte": "À Athènes, le choc est immense. Quand le poète Phrynichos fait jouer une tragédie intitulée *La Prise de Milet*, le public fond en larmes. La cité le condamne à une amende pour avoir rappelé un malheur si proche, et interdit qu’on rejoue la pièce. Les Athéniens savent désormais ce qui les attend s’ils tombent entre les mains du roi. Et ils savent que le roi ne les a pas oubliés."
+        },
+        {
+          "type": "encadre",
+          "titre": "Hérodote, le premier historien",
+          "texte": "Presque tout ce que l’on sait des guerres médiques vient des *Histoires* d’Hérodote, né à Halicarnasse, une cité grecque de l’Empire perse, vers 484, c’est-à-dire après Marathon. Il a voyagé en Égypte, à Babylone, au bord de la mer Noire, et interrogé des témoins et des fils de témoins. Il a achevé son œuvre vers 430. On l’appelle depuis l’Antiquité le « père de l’histoire ».\n\nHérodote veut comprendre les causes de la guerre, et rapporte souvent plusieurs versions d’un même fait en disant laquelle il préfère. Mais il aime aussi les belles anecdotes, les songes, les présages et les mots historiques, qu’il n’a pas pu vérifier. Ses chiffres, surtout pour l’armée perse, sont souvent impossibles.\n\nLes historiens le croisent avec d’autres sources : la tragédie *Les Perses* d’Eschyle, qui a combattu à Salamine, des inscriptions grecques, les tablettes administratives de Persépolis, et les fouilles archéologiques. Ils ne le croient jamais sur parole, mais ne peuvent se passer de lui."
+        }
+      ]
+    },
+    {
+      "titre": "II – Marathon",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "La terre et l’eau"
+        },
+        {
+          "type": "p",
+          "texte": "En 492, Darius confie à son gendre Mardonios une première expédition vers la Grèce. Son armée soumet la Thrace et la Macédoine, au nord de la mer Égée. Mais en doublant le cap du mont Athos, sa flotte est jetée sur les rochers par une tempête. Hérodote parle de trois cents navires et de vingt mille hommes perdus. Mardonios doit rebrousser chemin."
+        },
+        {
+          "type": "p",
+          "texte": "L’année suivante, le roi envoie des hérauts dans les cités grecques pour exiger la terre et l’eau. Beaucoup s’inclinent, comme l’île d’Égine, la grande rivale commerciale d’Athènes. Mais à Athènes et à Sparte, les envoyés du roi sont mis à mort, contre toutes les lois de la guerre : à Athènes, on les jette dans un gouffre ; à Sparte, dans un puits, où on leur dit de prendre eux-mêmes la terre et l’eau qu’ils réclament. Il n’y a plus de retour possible."
+        },
+        {
+          "type": "h",
+          "texte": "La flotte de Datis"
+        },
+        {
+          "type": "p",
+          "texte": "En 490, une flotte perse traverse la mer Égée d’île en île. Elle est commandée par un noble mède, Datis, et par Artapherne, neveu du roi. À bord, quelques dizaines de milliers d’hommes, dont des cavaliers et leurs chevaux, transportés sur des navires spéciaux. Et un vieil homme : Hippias, l’ancien tyran d’Athènes, qui espère retrouver son pouvoir dans les bagages de l’ennemi."
+        },
+        {
+          "type": "p",
+          "texte": "L’île de Naxos est ravagée. L’île sacrée de Délos, où est né le dieu Apollon, est épargnée : les Perses y font même brûler de l’encens. Puis la flotte aborde en Eubée et assiège Érétrie, la complice de l’incendie de Sardes. Au bout de six jours, deux citoyens ouvrent les portes. Les temples sont brûlés, les habitants emmenés en captivité. C’est au tour d’Athènes."
+        },
+        {
+          "type": "p",
+          "texte": "Sur les conseils d’Hippias, les Perses débarquent dans la plaine de Marathon, sur la côte est de l’Attique, à une quarantaine de kilomètres d’Athènes. Le terrain est plat, idéal pour la cavalerie. Hérodote raconte que le vieil homme, pris d’une quinte de toux en débarquant, y perdit une dent, qu’il ne put retrouver dans le sable. Il y vit un mauvais présage : c’était, dit-il, la seule part de sa patrie qui lui reviendrait."
+        },
+        {
+          "type": "h",
+          "texte": "Seuls contre tous"
+        },
+        {
+          "type": "p",
+          "texte": "À Athènes, l’Assemblée décide de marcher à la rencontre de l’ennemi. Environ neuf mille [[hoplites|fiche:hoplite]] s’installent sur les hauteurs qui dominent la plaine. Ils sont commandés par dix [[stratèges|fiche:strateges]], élus chaque année, et par un magistrat, le polémarque Callimaque. Parmi les stratèges se trouve [[Miltiade|evt:pan_gr_miltiade]], un aristocrate qui a longtemps vécu sur les rives de l’Hellespont, au service des Perses : il connaît leurs armes et leurs méthodes."
+        },
+        {
+          "type": "p",
+          "texte": "Un coureur, Philippidès, part demander l’aide de Sparte. Il parcourt, selon Hérodote, quelque deux cent quarante kilomètres en deux jours. Les Spartiates promettent de venir, mais pas tout de suite : ils célèbrent une fête religieuse et ne peuvent se mettre en route avant la pleine lune. Seule la petite cité de Platées, en Béotie, envoie tous ses hommes, environ un millier. Les Athéniens ne l’oublieront jamais."
+        },
+        {
+          "type": "p",
+          "texte": "Pendant plusieurs jours, les deux armées s’observent. Les stratèges sont divisés : faut-il attaquer une armée deux ou trois fois plus nombreuse, ou attendre les Spartiates ? Miltiade convainc Callimaque, dont la voix départage les votes. Il faut attaquer, et vite, avant que des traîtres ne livrent la ville."
+        },
+        {
+          "type": "h",
+          "texte": "La charge"
+        },
+        {
+          "type": "p",
+          "texte": "Un matin d’août ou de septembre 490, les hoplites athéniens se mettent en ligne. Miltiade a pris un risque calculé : pour ne pas être débordé, il étire sa ligne à la largeur de celle des Perses, en dégarnissant le centre, et renforce les deux ailes. Puis, selon Hérodote, les Grecs s’élancent au pas de course sur près d’un kilomètre et demi, pour franchir au plus vite la zone où tombent les flèches perses. Ce sont, écrit-il, les premiers Grecs à charger en courant."
+        },
+        {
+          "type": "p",
+          "texte": "Au centre, les Perses et les Saces, d’excellents guerriers venus d’Asie centrale, enfoncent la ligne grecque. Mais sur les ailes, les hoplites, protégés par leurs lourds boucliers de bronze, culbutent l’adversaire. Au lieu de poursuivre les fuyards, ils se rabattent vers le centre et prennent les vainqueurs en tenaille. La panique gagne l’armée perse, qui reflue vers ses navires, à travers un marais où beaucoup se noient."
+        },
+        {
+          "type": "p",
+          "texte": "Sur la plage, la mêlée est furieuse. Callimaque est tué. Un Athénien, Cynégire, frère du futur poète Eschyle, agrippe la poupe d’un navire perse et a la main tranchée d’un coup de hache. Les Grecs s’emparent de sept navires ; les autres prennent le large. Selon Hérodote, 6 400 Perses ont péri, contre seulement 192 Athéniens. Ce dernier chiffre est sans doute exact ; le premier, plus douteux."
+        },
+        {
+          "type": "h",
+          "texte": "La course vers Athènes"
+        },
+        {
+          "type": "p",
+          "texte": "La bataille n’est pas finie. La flotte perse contourne l’Attique par le cap Sounion pour surprendre Athènes, privée de son armée. On raconte qu’un bouclier poli, levé sur une montagne, lui a envoyé un signal : les traîtres attendaient. Les hoplites reviennent à marche forcée et, le soir même ou le lendemain, se déploient devant la ville. Quand les Perses arrivent au large du port de Phalère, ils trouvent les vainqueurs de Marathon qui les attendent. Ils renoncent et rentrent en Asie."
+        },
+        {
+          "type": "p",
+          "texte": "Les Spartiates arrivent le lendemain, deux mille hommes qui ont fait la route en trois jours. Ils ne peuvent que visiter le champ de bataille, contempler les cadavres perses et féliciter les Athéniens. Les 192 morts athéniens sont enterrés sur place, sous un grand tumulus que l’on voit encore aujourd’hui. La [[victoire de Marathon|evt:grcl4]] devient aussitôt une légende. Pour la jeune démocratie, c’est la preuve que des citoyens libres, combattant pour leur cité, peuvent vaincre les sujets du Grand Roi."
+        },
+        {
+          "type": "p",
+          "texte": "À Athènes, la victoire se lit aussi dans les pierres. Les Athéniens consacrent une partie du butin au sanctuaire de Delphes, où ils élèvent un petit édifice orné de sculptures, le trésor des Athéniens, que l’on peut encore visiter. Sur l’Acropole, on commence à bâtir un grand temple de marbre pour Athéna. Il ne sera jamais achevé : dix ans plus tard, les Perses le détruiront."
+        },
+        {
+          "type": "encadre",
+          "titre": "Le coureur de Marathon",
+          "texte": "Selon une tradition célèbre, un messager aurait couru d’une seule traite de Marathon à Athènes pour annoncer la victoire, avant de mourir d’épuisement en criant : « Nous avons vaincu ! » C’est en souvenir de cet exploit que fut créée la course du marathon, lors des premiers Jeux olympiques modernes, à Athènes, en 1896.\n\nPourtant, Hérodote, notre seule source proche des faits, ne raconte rien de tel. Il parle seulement de la course de Philippidès vers Sparte, avant la bataille. L’histoire du messager mourant apparaît plusieurs siècles plus tard, chez des auteurs comme Plutarque et Lucien, qui ne s’accordent même pas sur son nom.\n\nLe vrai « marathon » de 490, c’est peut-être celui de toute l’armée athénienne, revenue d’une traite pour défendre sa ville le soir de la bataille."
+        }
+      ]
+    },
+    {
+      "titre": "III – Dix ans pour se préparer",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Le fils de Darius"
+        },
+        {
+          "type": "p",
+          "texte": "Pour Darius, Marathon n’est qu’un revers. Il prépare aussitôt une expédition bien plus grande. Mais en 486, l’Égypte se révolte, et le vieux roi meurt avant d’avoir pu partir. Son fils Xerxès lui succède. Il doit d’abord mater l’Égypte, puis Babylone. Ce n’est qu’ensuite qu’il se tourne vers la Grèce. Il le fait avec des moyens dignes de son empire."
+        },
+        {
+          "type": "p",
+          "texte": "Pendant trois ans, des milliers d’ouvriers creusent un canal à travers l’isthme du mont Athos, pour que la flotte n’ait plus à doubler le cap fatal de 492. On a longtemps cru qu’Hérodote exagérait ; les archéologues en ont retrouvé le tracé. Sur l’Hellespont, le détroit qui sépare l’Asie de l’Europe, des ingénieurs préparent deux ponts de bateaux. Le long de la route, on accumule des vivres dans des dépôts."
+        },
+        {
+          "type": "p",
+          "texte": "Quand une tempête emporte les premiers ponts, Xerxès, furieux, aurait fait donner trois cents coups de fouet à la mer et jeter dans ses flots une paire d’entraves. Hérodote, qui le rapporte, veut montrer l’orgueil d’un roi qui prétend commander aux éléments. L’anecdote en dit peut-être plus sur la manière dont les Grecs voyaient le roi que sur le roi lui-même."
+        },
+        {
+          "type": "p",
+          "texte": "Xerxès, lui, prend son temps. À Sardes, il passe l’hiver 481-480 à rassembler ses troupes, venues des quatre coins de l’empire. Il envoie à nouveau des hérauts dans les cités grecques, sauf à Athènes et à Sparte, pour demander la terre et l’eau. Beaucoup cèdent, convaincues que personne ne peut résister à une telle puissance."
+        },
+        {
+          "type": "h",
+          "texte": "Athènes se déchire"
+        },
+        {
+          "type": "p",
+          "texte": "À Athènes, le héros de Marathon ne profite pas longtemps de sa gloire. En 489, Miltiade mène une expédition contre l’île de Paros, qui échoue. Blessé, accusé d’avoir trompé le peuple, il est condamné à une amende énorme et meurt peu après de sa blessure. La démocratie athénienne ne pardonne pas l’échec."
+        },
+        {
+          "type": "p",
+          "texte": "Dans les années qui suivent, les Athéniens utilisent pour la première fois une arme politique redoutable : l’[[ostracisme|fiche:ostracisme]]. Chaque année, ils peuvent écrire sur un tesson de poterie le nom d’un citoyen jugé dangereux pour la cité ; celui qui recueille le plus de votes doit partir en exil pour dix ans. Les amis de l’ancien tyran sont chassés les premiers. Puis vient le tour d’[[Aristide|fiche:aristide]], un homme intègre que l’on surnomme « le Juste »."
+        },
+        {
+          "type": "p",
+          "texte": "Plutarque raconte que, le jour du vote, un paysan qui ne savait pas écrire tendit son tesson à un inconnu en lui demandant d’y inscrire le nom d’Aristide. « Que t’a-t-il fait ? » demanda l’homme. « Rien, je ne le connais même pas, mais je suis las de l’entendre partout appeler le Juste. » L’inconnu, qui n’était autre qu’Aristide, écrivit son propre nom sans un mot. L’histoire est trop belle pour être sûre. Mais Aristide est bien ostracisé en 482."
+        },
+        {
+          "type": "h",
+          "texte": "L’argent du Laurion"
+        },
+        {
+          "type": "p",
+          "texte": "Celui qui a gagné cette bataille politique s’appelle [[Thémistocle|evt:pan_gr_themistocle]]. Il n’est pas, comme Miltiade ou Aristide, issu des grandes familles. Il est habile, ambitieux, éloquent, et il a une idée fixe : l’avenir d’Athènes est sur la mer. Dès 493, il a fait [[aménager le Pirée|evt:grc44]], une baie rocheuse aux trois bassins naturels, pour en faire le port de guerre de la cité."
+        },
+        {
+          "type": "p",
+          "texte": "Vers 483, une chance inespérée lui donne les moyens de son ambition. Dans les mines d’argent du [[Laurion|fiche:laurion]], au sud de l’Attique, on découvre un filon d’une richesse exceptionnelle. Comme souvent, les Athéniens s’apprêtent à se partager l’argent. Thémistocle les convainc de le consacrer à la construction d’une flotte de [[trières|fiche:triere]]. Hérodote parle de deux cents navires ; d’autres sources, d’une centaine. Officiellement, il s’agit de lutter contre Égine. En réalité, chacun sait qui est le véritable ennemi. C’est le [[décret naval|evt:grcl5]]."
+        },
+        {
+          "type": "p",
+          "texte": "Cette décision change tout. Pour faire avancer ces navires, il faut des milliers de rameurs : environ cent soixante-dix par trière. Ce ne sont pas des esclaves, mais des citoyens pauvres, les thètes, qui n’ont pas les moyens de s’offrir l’armure d’un hoplite. Ces hommes vont sauver Athènes. Et ils en tireront, plus tard, un poids politique nouveau dans la démocratie."
+        },
+        {
+          "type": "encadre",
+          "titre": "La trière, une arme de précision",
+          "texte": "La trière est le navire de guerre des Grecs au Ve siècle. Longue d’environ trente-cinq mètres pour à peine cinq de large, elle est mue par environ cent soixante-dix rameurs, répartis sur trois rangs superposés, d’où son nom. À l’avant, sous la ligne de flottaison, un éperon de bronze sert à éventrer les navires ennemis.\n\nC’est une arme fragile et exigeante. Légère et peu stable, elle ne peut pas affronter la haute mer par gros temps, et l’équipage doit débarquer chaque soir pour manger et dormir. Mais lancée à pleine vitesse par des rameurs entraînés, elle devient un projectile redoutable.\n\nOn connaît bien la trière grâce aux textes, aux images sur les vases et aux vestiges des hangars à navires du Pirée. Dans les années 1980, des chercheurs en ont construit une réplique, l’*Olympias*, qui a navigué avec des rameurs volontaires."
+        },
+        {
+          "type": "h",
+          "texte": "La muraille de bois"
+        },
+        {
+          "type": "p",
+          "texte": "À l’automne 481, des délégués de plusieurs dizaines de cités se réunissent à l’isthme de Corinthe. Ils forment une [[alliance des Grecs|fiche:ligue]] contre le Perse et confient le commandement à Sparte, sur terre comme sur mer. Ils font la paix entre eux, au moins pour un temps. Mais beaucoup de cités restent à l’écart. Argos, ennemie de Sparte, se tient neutre. Thèbes et la Thessalie se préparent à « [[médiser|fiche:medisme]] », c’est-à-dire à passer du côté perse."
+        },
+        {
+          "type": "p",
+          "texte": "Les Athéniens, eux, ont consulté l’[[oracle de Delphes|fiche:delphes]]. La première réponse de la Pythie est terrifiante : qu’ils fuient au bout de la terre, car leur ville sera détruite. Effondrés, les envoyés supplient le dieu de leur donner une réponse plus favorable. La seconde n’est guère plus claire."
+        },
+        {
+          "type": "citation",
+          "texte": "Zeus au vaste regard accorde à Tritogénie [Athéna] un rempart de bois, seul imprenable, qui te sauvera, toi et tes enfants. […] Ô divine Salamine, tu feras périr des enfants de femmes, quand on sème le blé ou quand on le moissonne.",
+          "source": "D’après Hérodote, Histoires (ou Enquête), livre VII, 141."
+        },
+        {
+          "type": "p",
+          "texte": "À Athènes, on se dispute sur le sens de ces vers. Pour certains vieillards, le « rempart de bois » désigne la palissade qui entourait autrefois l’Acropole : il faut s’y enfermer. Thémistocle soutient que la muraille de bois, ce sont les navires. Et si Salamine est « divine », c’est que la défaite sera pour l’ennemi. L’Assemblée le suit. Athènes jouera son sort sur la mer."
+        }
+      ]
+    },
+    {
+      "titre": "IV – Les Thermopyles",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "L’armée qui buvait les fleuves"
+        },
+        {
+          "type": "p",
+          "texte": "Au printemps 480, l’armée de Xerxès franchit l’Hellespont sur ses ponts de bateaux. Hérodote raconte que le passage dura sept jours et sept nuits sans interruption. Il énumère les peuples de l’empire, chacun avec son costume et ses armes : Perses en tunique à manches, Assyriens casqués de bronze, Indiens vêtus de coton, Éthiopiens peints de blanc et de rouge. Les rivières, écrit-il, étaient bues jusqu’à la dernière goutte sur son passage."
+        },
+        {
+          "type": "p",
+          "texte": "Selon lui, l’armée de terre comptait 1 700 000 hommes, et la flotte 1 207 trières. Avec les serviteurs, on dépasserait cinq millions de personnes. Ces chiffres sont impossibles : aucune route, aucun ravitaillement de l’Antiquité ne pouvait nourrir une telle foule. Les historiens d’aujourd’hui parlent plutôt d’une armée de cent mille à deux cent mille hommes, ce qui reste gigantesque. Elle est, en tout cas, de loin la plus grande que les Grecs aient jamais vue."
+        },
+        {
+          "type": "p",
+          "texte": "Les alliés grecs tentent d’abord de bloquer l’ennemi au nord, dans la vallée de Tempé, en Thessalie. Mais la position peut être contournée, et ils se retirent. La Thessalie passe aussitôt du côté perse. Il faut trouver un autre verrou, plus au sud, là où la montagne et la mer se rejoignent."
+        },
+        {
+          "type": "h",
+          "texte": "Les portes chaudes"
+        },
+        {
+          "type": "p",
+          "texte": "Ce verrou, ce sont les Thermopyles, les « portes chaudes », nommées ainsi à cause des sources d’eau chaude qui y jaillissent. À cet endroit, la route qui mène vers le sud se faufile entre des falaises abruptes et la mer, sur une bande de terre large, par endroits, d’un chariot seulement. Le rivage a beaucoup avancé depuis, et le site est aujourd’hui méconnaissable. Mais en 480, une poignée d’hommes pouvait y arrêter une armée."
+        },
+        {
+          "type": "p",
+          "texte": "Le roi de Sparte [[Léonidas|evt:pan_gr_leonidas]] y conduit environ sept mille hommes, dont trois cents Spartiates, tous choisis parmi ceux qui avaient un fils pour perpétuer leur famille. C’est une avant-garde : le gros de l’armée spartiate est retenu par une fête religieuse, et les autres cités par les Jeux olympiques, qui tombent cette année-là. En même temps, la flotte grecque prend position au large, au cap [[Artémision|fiche:artemision]], au nord de l’île d’Eubée, pour empêcher la flotte perse de contourner le défilé par la mer."
+        },
+        {
+          "type": "p",
+          "texte": "Xerxès envoie un cavalier en reconnaissance. Celui-ci rapporte un spectacle étrange : devant le mur qui barre le passage, des Spartiates font de la gymnastique, d’autres peignent leurs longs cheveux. Le roi ne comprend pas. Un exilé spartiate à son service lui explique que c’est ainsi que ces hommes se préparent à mourir. Xerxès attend quatre jours que les Grecs se dispersent d’eux-mêmes. Ils ne bougent pas."
+        },
+        {
+          "type": "citation",
+          "texte": "Un homme de Trachis lui disait que, lorsque les Barbares lanceraient leurs flèches, ils cacheraient le soleil, tant ils étaient nombreux. Diénécès, sans s’émouvoir, répondit : « Tant mieux, nous combattrons à l’ombre. »",
+          "source": "D’après Hérodote, Histoires (ou Enquête), livre VII, 226."
+        },
+        {
+          "type": "h",
+          "texte": "Le sentier"
+        },
+        {
+          "type": "p",
+          "texte": "Le cinquième jour, l’assaut commence. Dans le passage étroit, le nombre ne compte plus. Les Mèdes, puis les [[Immortels|fiche:immortels]], la garde d’élite du roi, se brisent contre le mur de boucliers grecs. Les Spartiates feignent de fuir, puis se retournent d’un coup et taillent en pièces leurs poursuivants. À trois reprises, dit Hérodote, Xerxès bondit de son siège, craignant pour son armée. Le lendemain, les combats reprennent, sans plus de succès."
+        },
+        {
+          "type": "p",
+          "texte": "C’est alors qu’un Grec de la région, Éphialtès, vient trouver le roi. Il connaît un sentier de montagne qui contourne le défilé, et propose de le montrer, contre récompense. À la nuit tombée, les Immortels se mettent en marche à travers les chênes. Au petit matin, ils surprennent les mille Phocidiens chargés de garder le sentier, qui se retirent sur une hauteur. La route est ouverte. Les Grecs sont pris à revers."
+        },
+        {
+          "type": "p",
+          "texte": "Prévenu par des guetteurs, Léonidas renvoie la plupart des alliés pour sauver leurs vies. Lui-même reste avec ses trois cents Spartiates, les sept cents hommes de Thespies, qui refusent de partir, et quatre cents Thébains, qu’Hérodote soupçonne d’être retenus comme otages. Ce dernier jour, les Grecs sortent du défilé et vont au-devant de l’ennemi. Léonidas tombe parmi les premiers. Ses compagnons se battent pour son corps, puis se replient sur une petite colline, où ils meurent jusqu’au dernier sous les flèches. Les Thébains, eux, se rendent."
+        },
+        {
+          "type": "p",
+          "texte": "Xerxès fait couper la tête de Léonidas et exposer son corps. Plus tard, sur la colline des Thermopyles, les Grecs élèveront un monument portant une épitaphe que l’on attribue au poète Simonide."
+        },
+        {
+          "type": "citation",
+          "texte": "Étranger, va dire à Lacédémone qu’ici nous gisons, obéissant à ses lois.",
+          "source": "Épitaphe des Spartiates tombés aux Thermopyles, citée par Hérodote, Histoires, livre VII, 228."
+        },
+        {
+          "type": "h",
+          "texte": "Repli général"
+        },
+        {
+          "type": "p",
+          "texte": "Pendant ce temps, à l’Artémision, la flotte grecque a tenu bon. Une violente tempête a détruit une partie des navires perses, et trois jours de combats indécis ont montré que les trières athéniennes pouvaient résister à la flotte du roi. Mais quand la nouvelle des Thermopyles arrive, il n’y a plus de raison de rester : la flotte se replie vers le sud, jusqu’à l’île de Salamine, face à l’Attique."
+        },
+        {
+          "type": "p",
+          "texte": "Les Thermopyles sont une défaite. Mais elles ont retardé l’ennemi de plusieurs jours, et elles donnent aux Grecs un exemple qu’ils n’oublieront jamais. Pour l’heure, pourtant, la route d’Athènes est ouverte. Et l’armée spartiate, au lieu de venir à son secours, construit un mur en travers de l’isthme de Corinthe, pour protéger le Péloponnèse."
+        },
+        {
+          "type": "encadre",
+          "titre": "Trois cents, vraiment ?",
+          "texte": "Le chiffre des « trois cents » est devenu un symbole, jusqu’au cinéma. Mais Léonidas n’était pas seul. Hérodote lui-même compte environ sept mille Grecs au début de la bataille, et plus d’un millier au dernier combat, avec les Thespiens et les Thébains. Il faut ajouter des hilotes, ces paysans asservis de Sparte, qui accompagnaient leurs maîtres et dont personne n’a retenu le nombre.\n\nLes historiens discutent aussi des raisons du sacrifice. Pour certains, Léonidas a voulu couvrir la retraite des alliés. Pour d’autres, il obéissait à la loi spartiate, qui interdisait de fuir devant l’ennemi. Hérodote rapporte enfin un oracle qui aurait annoncé que Sparte serait détruite, à moins qu’un de ses rois ne meure.\n\nCe qui est certain, c’est que la mémoire grecque a fait des Thermopyles l’image même de la liberté qui préfère la mort à la soumission. Une image construite, mais qui a traversé les siècles."
+        }
+      ]
+    },
+    {
+      "titre": "V – Salamine",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Athènes abandonnée"
+        },
+        {
+          "type": "p",
+          "texte": "À la fin de l’été 480, Athènes prend une décision sans exemple : abandonner sa ville. Sur proposition de Thémistocle, la population est évacuée. Les femmes, les enfants et les vieillards sont conduits à Trézène, dans le Péloponnèse, à Égine et à Salamine. Les hommes en âge de combattre montent sur les navires. On raconte que même le serpent sacré de l’Acropole avait disparu, signe que la déesse Athéna elle-même avait quitté la ville."
+        },
+        {
+          "type": "p",
+          "texte": "Quelques jours plus tard, l’armée perse entre dans Athènes déserte. Sur l’Acropole, une poignée d’hommes, trop pauvres pour partir ou trop confiants dans l’oracle, se sont retranchés derrière une palissade de bois. Ils résistent quelque temps. Puis les Perses escaladent la falaise par un passage escarpé et les massacrent. Les temples sont pillés et incendiés. Depuis Salamine, les Athéniens voient la fumée monter de leur citadelle."
+        },
+        {
+          "type": "p",
+          "texte": "La flotte du roi, elle, vient mouiller dans la baie de Phalère, l’ancien port d’Athènes, à quelques kilomètres seulement des navires grecs. Malgré la tempête de l’Artémision, elle reste nettement plus nombreuse. Pour Xerxès, la guerre est presque gagnée : il ne reste qu’à détruire cette flotte, et le Péloponnèse tombera de lui-même."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/guerres-mediques/egee.svg",
+          "legende": "Les guerres médiques : la révolte de l’Ionie (499-494), l’expédition de Datis vers Marathon (490) et la route de l’armée de Xerxès jusqu’à Athènes (480).",
+          "credit": "Carte HistoriAxe"
+        },
+        {
+          "type": "h",
+          "texte": "Le conseil de guerre"
+        },
+        {
+          "type": "p",
+          "texte": "À Salamine se sont rassemblés environ trois cent soixante-dix navires grecs, dont près de la moitié sont athéniens. Le commandant en chef est un Spartiate, [[Eurybiade|fiche:eurybiade]]. Au conseil des chefs, la plupart des Péloponnésiens veulent partir vers l’isthme de Corinthe, pour se battre près de l’armée de terre. Thémistocle s’y oppose de toutes ses forces : en haute mer, la flotte perse, plus nombreuse, l’emportera ; dans le détroit, elle ne pourra pas se déployer."
+        },
+        {
+          "type": "p",
+          "texte": "Le ton monte. Plutarque raconte qu’Eurybiade leva son bâton pour frapper Thémistocle, qui lui répondit : « Frappe, mais écoute. » Selon Hérodote, Thémistocle joue sa dernière carte : si la flotte quitte Salamine, les Athéniens embarqueront leurs familles et iront fonder une nouvelle cité en Italie. Sans les navires d’Athènes, il n’y a plus de flotte grecque. Eurybiade cède. Mais les autres chefs murmurent encore."
+        },
+        {
+          "type": "h",
+          "texte": "La ruse de Thémistocle"
+        },
+        {
+          "type": "p",
+          "texte": "Alors Thémistocle tente un coup audacieux. Il envoie en barque vers le camp perse un homme de confiance, Sikinnos, le précepteur de ses enfants. Celui-ci annonce au roi que Thémistocle est en secret de son côté, que les Grecs sont divisés et prêts à fuir, et qu’il suffit de leur couper la retraite pour les écraser tous."
+        },
+        {
+          "type": "p",
+          "texte": "Xerxès mord à l’hameçon. Pendant la nuit, ses navires prennent position pour fermer les deux sorties du détroit. Une escadre, égyptienne selon certaines sources, va bloquer le passage à l’ouest de l’île. Des soldats perses débarquent sur l’îlot de Psyttalie, à l’entrée du détroit, pour recueillir les naufragés. Les rameurs perses, eux, restent toute la nuit à leurs bancs."
+        },
+        {
+          "type": "p",
+          "texte": "Au milieu de la nuit, un homme aborde à Salamine. C’est Aristide, l’exilé, que le danger a ramené. Il apprend à Thémistocle, son vieil adversaire, que la flotte grecque est encerclée. Les deux hommes font la paix. Thémistocle n’a plus rien à craindre des Péloponnésiens : ils ne peuvent plus partir. Il faudra se battre là où il l’a voulu."
+        },
+        {
+          "type": "h",
+          "texte": "La bataille du détroit"
+        },
+        {
+          "type": "p",
+          "texte": "À l’aube, les navires perses s’engagent dans le détroit. Les Phéniciens, les meilleurs marins de l’empire, tiennent l’aile droite, face aux Athéniens. Les Ioniens, des Grecs d’Asie, tiennent l’aile gauche. Les Grecs reculent d’abord, comme s’ils hésitaient, puis, au signal, s’élancent à la rencontre de l’ennemi. Le [[poète Eschyle|evt:pan_gr_eschyle]], qui combat ce jour-là sur un navire athénien, se souviendra du chant de guerre qui monta alors de la flotte."
+        },
+        {
+          "type": "citation",
+          "texte": "Allez, enfants des Grecs, délivrez la patrie, délivrez vos enfants, vos femmes, les sanctuaires des dieux de vos pères et les tombeaux de vos aïeux : c’est pour tout cela qu’on se bat aujourd’hui.",
+          "source": "Eschyle, Les Perses, vers 402-405 (472 av. J.-C.), traduction adaptée."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/guerres-mediques/salamine.svg",
+          "legende": "La bataille de Salamine, en septembre 480 : la flotte perse, entrée de nuit dans le détroit, se heurte aux navires grecs embusqués le long de l’île. Schéma simplifié ; les positions exactes restent discutées.",
+          "credit": "Schéma HistoriAxe"
+        },
+        {
+          "type": "p",
+          "texte": "Dans le détroit, large de moins de deux kilomètres, la flotte perse s’entasse. Les premiers navires, éperonnés, reculent et heurtent ceux qui les suivent. Les trières grecques, plus lourdes et bien ordonnées, frappent dans cette masse désorganisée. Les rames se brisent, les coques s’éventrent. Les marins perses, qui pour la plupart ne savent pas nager, se noient par milliers. Parmi eux, Ariabignès, un frère du roi, qui commandait la flotte."
+        },
+        {
+          "type": "p",
+          "texte": "Sur son siège, Xerxès assiste au désastre. Il remarque un seul exploit : celui d’un navire qui, poursuivi par une trière athénienne, en éperonne un autre et le coule. Il croit qu’il s’agit d’un ennemi. C’est en fait le navire de la reine [[Artémise|evt:fem53]], qui commande l’escadre d’Halicarnasse, et qui vient de couler un navire allié pour s’échapper. Le roi, selon Hérodote, s’exclame : « Mes hommes sont devenus des femmes, et mes femmes des hommes ! »"
+        },
+        {
+          "type": "p",
+          "texte": "Le soir, la flotte perse a perdu peut-être deux cents navires ; les Grecs, une quarantaine. Aristide débarque avec des hoplites sur Psyttalie et massacre la garnison perse sous les yeux du roi. La [[victoire de Salamine|evt:grcl7]] est complète. Xerxès, craignant qu’on ne coupe ses ponts sur l’Hellespont, reprend la route de l’Asie avec une partie de son armée. Il laisse en Grèce son meilleur général, [[Mardonios|fiche:mardonios]], avec des troupes d’élite. La guerre n’est pas finie, mais elle a changé de sens."
+        },
+        {
+          "type": "p",
+          "texte": "Pour le roi, le coup est rude, mais pas mortel. Son armée de terre est intacte, et il tient toute la Grèce du Nord et du Centre. Mais l’hiver approche, sa flotte est brisée, et il ne peut plus ravitailler par la mer une armée aussi nombreuse. Hérodote raconte que, sur le chemin du retour, la faim et la maladie décimèrent les soldats. Quand il arrive à l’Hellespont, les ponts ont été emportés par la tempête : il doit traverser en bateau."
+        },
+        {
+          "type": "encadre",
+          "titre": "Que s’est-il vraiment passé à Salamine ?",
+          "texte": "Nous disposons de deux récits principaux : celui d’Eschyle, qui a combattu, mais qui écrit une tragédie, huit ans après, du point de vue de la cour perse ; et celui d’Hérodote, plus détaillé, mais rédigé cinquante ans plus tard, à partir de témoignages souvent partisans. Les deux ne concordent pas toujours.\n\nLes historiens discutent ainsi de la position exacte des flottes, du nombre des navires perses, de leur entrée dans le détroit, et même du message de Sikinnos. Certains pensent que Xerxès n’avait pas besoin d’être trompé pour attaquer : il avait toutes les raisons de vouloir en finir avant l’hiver. La ruse de Thémistocle a pu être embellie après coup par sa légende.\n\nEn 1959, on a découvert à Trézène une inscription qui reproduit un décret de Thémistocle organisant l’évacuation d’Athènes. Mais elle a été gravée deux siècles après les faits, et les historiens se demandent toujours si elle recopie un texte authentique ou une reconstitution tardive."
+        }
+      ]
+    },
+    {
+      "titre": "Épilogue – Et après ?",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Platées et Mycale"
+        },
+        {
+          "type": "p",
+          "texte": "Au printemps 479, Mardonios réoccupe Athènes, que ses habitants doivent abandonner une seconde fois. Cette fois, Sparte se met en marche. Au cours de l’été, sous le commandement du régent spartiate Pausanias, la plus grande armée que les Grecs aient jamais réunie affronte les Perses près de Platées, en Béotie. Après des jours de manœuvres, la [[bataille de Platées|evt:grcl8]] tourne au désastre pour les Perses. Mardonios est tué."
+        },
+        {
+          "type": "p",
+          "texte": "La bataille est longue et confuse. Pendant plusieurs jours, la cavalerie perse harcèle les Grecs, coupe leurs ravitaillements, empoisonne leur source. Une retraite de nuit tourne au désordre, et les Spartiates se retrouvent isolés face à l’élite de l’armée perse. Ils tiennent pourtant, et l’emportent. Le camp perse est pris et pillé. Le butin est immense : de l’or, de l’argent, des tentes brodées, dont celle de Xerxès lui-même. Les Grecs en consacrent une part aux dieux, à Delphes, avec la colonne des serpents qui porte les noms des cités victorieuses."
+        },
+        {
+          "type": "p",
+          "texte": "Le même jour, dit la tradition, la flotte grecque débarque à Mycale, sur la côte d’Asie Mineure, et détruit les derniers navires perses. Les cités ioniennes se soulèvent à nouveau. Cette fois, elles seront libres. Vingt ans après la révolte de Milet, la boucle est bouclée."
+        },
+        {
+          "type": "h",
+          "texte": "La revanche d’Athènes"
+        },
+        {
+          "type": "p",
+          "texte": "Les vrais vainqueurs de la guerre sont les Athéniens. En 478, ils prennent la tête d’une nouvelle alliance des cités de la mer Égée, dont le trésor est déposé sur l’île de Délos : c’est la [[ligue de Délos|evt:grcl9]]. Officiellement, elle doit continuer la guerre contre la Perse. En quelques décennies, elle devient l’instrument d’un empire athénien. Les rameurs de Salamine en sont les soldats ; leur poids dans l’Assemblée en sort renforcé. La démocratie athénienne doit beaucoup à la mer."
+        },
+        {
+          "type": "p",
+          "texte": "En 472, Eschyle fait jouer [[*Les Perses*|evt:grcl10]], une tragédie qui montre la défaite de Salamine vue de la cour de Suse. Le jeune homme qui finance le spectacle s’appelle Périclès. Les spectateurs athéniens, dont beaucoup ont ramé à Salamine, y voient la chute d’un roi puni pour son orgueil."
+        },
+        {
+          "type": "p",
+          "texte": "Thémistocle, lui, connaît le sort des grands hommes de la démocratie. Vers 471, il est [[frappé d’ostracisme|evt:grcl58]]. Accusé ensuite d’avoir négocié avec les Perses, il s’enfuit, traverse la mer et finit par se réfugier… à la cour du roi de Perse, le fils de Xerxès, qui lui confie le gouvernement de plusieurs cités d’Asie Mineure. Le vainqueur de Salamine meurt à Magnésie, sujet du Grand Roi."
+        },
+        {
+          "type": "p",
+          "texte": "La guerre contre la Perse se prolonge encore, au loin, pendant une trentaine d’années. Vers 449, selon des sources tardives, une paix aurait été conclue entre Athènes et le roi : c’est la [[paix de Callias|evt:grcl96]], dont l’existence même est discutée. Vers 430, Hérodote met la dernière main à son [[Enquête|evt:grcl34]], pour que, écrit-il, « les grands exploits accomplis tant par les Grecs que par les Barbares ne tombent pas dans l’oubli »."
+        },
+        {
+          "type": "h",
+          "texte": "Les Grecs et les « Barbares »"
+        },
+        {
+          "type": "p",
+          "texte": "Les guerres médiques ont durablement changé la manière dont les Grecs se voyaient. Avant, le mot « barbare » désignait simplement ceux qui ne parlaient pas grec. Après, il prend un sens nouveau : le barbare, c’est le sujet d’un roi tout-puissant, face au Grec, citoyen libre qui n’obéit qu’à la loi. Cette opposition, souvent injuste envers la Perse, traversera les siècles et nourrira, bien plus tard, l’idée d’un Occident face à l’Orient."
+        },
+        {
+          "type": "p",
+          "texte": "Les historiens d’aujourd’hui, comme Pierre Briant, rappellent que l’histoire a aussi un autre côté. Pour l’Empire perse, la Grèce n’était qu’une frontière lointaine, et ces défaites n’ont pas ébranlé sa puissance. Il dominera encore l’Asie pendant un siècle et demi, jusqu’à la conquête d’Alexandre. Les tablettes de Persépolis, qui détaillent la gestion de l’empire, ne parlent ni de Marathon ni de Salamine."
+        },
+        {
+          "type": "p",
+          "texte": "Mais pour les Grecs, ces dix années ont tout changé. Elles ont ouvert le Ve siècle, l’âge d’or d’Athènes, celui du Parthénon, bâti sur les ruines de l’Acropole incendiée par Xerxès. Elles ont donné naissance au théâtre historique avec Eschyle, et à l’histoire elle-même avec Hérodote. Aujourd’hui encore, le marathon des Jeux olympiques et les trois cents de Léonidas en portent le souvenir."
+        }
+      ]
+    }
+  ],
+  "fiches": {
+    "achemenides": {
+      "titre": "L’Empire achéménide",
+      "texte": "Le premier Empire perse, du nom d’Achéménès, l’ancêtre légendaire de ses rois. Fondé par Cyrus le Grand vers 550 avant notre ère, il s’étend à son apogée de l’Égypte et de la mer Égée jusqu’à l’Indus. Ses capitales sont Suse, Persépolis, Ecbatane et Babylone. Il dure plus de deux siècles, jusqu’à sa conquête par Alexandre le Grand, entre 334 et 330 avant notre ère."
+    },
+    "satrapie": {
+      "titre": "Les satrapies",
+      "texte": "Les grandes provinces de l’Empire perse, une vingtaine sous Darius. Chacune est gouvernée par un satrape, souvent un noble perse, parfois un parent du roi, qui lève l’impôt, rend la justice et commande les troupes. Des inspecteurs, appelés « les yeux et les oreilles du roi », surveillent les satrapes, qui pourraient être tentés de se rendre indépendants."
+    },
+    "polis": {
+      "titre": "La cité grecque",
+      "texte": "La *polis* est une communauté de citoyens qui se gouverne elle-même, avec une ville et le territoire agricole qui l’entoure. Elle a ses lois, ses dieux, son armée. La plupart sont minuscules : quelques milliers d’habitants. Athènes, avec peut-être 30 000 à 40 000 citoyens au Ve siècle, et Sparte, avec son vaste territoire, sont des exceptions."
+    },
+    "hoplite": {
+      "titre": "Les hoplites",
+      "texte": "Les fantassins lourds des cités grecques, nommés d’après leur grand bouclier rond, l’*hoplon*. Ils portent aussi un casque et une cuirasse de bronze, des jambières, une longue lance et une épée courte. Ils combattent en rangs serrés, la phalange, chaque homme protégeant de son bouclier le flanc de son voisin. Ce sont des citoyens assez aisés pour payer leur équipement."
+    },
+    "strateges": {
+      "titre": "Les stratèges",
+      "texte": "À Athènes, les dix chefs militaires élus chaque année par l’Assemblée, un pour chacune des dix tribus créées par les réformes de Clisthène. À Marathon, ils partagent le commandement avec le polémarque, un magistrat tiré au sort, puis leur rôle grandit. Au Ve siècle, la fonction de stratège devient la plus importante de la cité : Périclès l’exercera quinze années de suite."
+    },
+    "ostracisme": {
+      "titre": "L’ostracisme",
+      "texte": "Une procédure athénienne qui permet d’exiler pour dix ans un citoyen jugé trop puissant ou dangereux, sans procès et sans confiscation de ses biens. Chaque citoyen écrit un nom sur un tesson de poterie, l’*ostrakon*. Il faut au moins 6 000 votes. Les archéologues ont retrouvé des milliers de ces tessons, dont près de deux cents au nom de Thémistocle, écrits par quelques mains seulement : des bulletins préparés à l’avance."
+    },
+    "aristide": {
+      "titre": "Aristide le Juste",
+      "texte": "Un homme politique et stratège athénien (vers 540-vers 467 avant notre ère). Il combat à Marathon, puis s’oppose à la politique navale de Thémistocle et est ostracisé en 482. Rappelé en 480 avec les autres exilés, il se distingue à Salamine et à Platées. C’est lui qui fixe le montant du tribut des cités de la ligue de Délos. Il meurt pauvre, selon la tradition."
+    },
+    "laurion": {
+      "titre": "Les mines du Laurion",
+      "texte": "Des mines d’argent et de plomb situées au sud-est de l’Attique, exploitées dès l’âge du bronze. Au Ve siècle, des milliers d’esclaves y travaillent dans des galeries étroites, dans des conditions terribles. L’argent du Laurion finance la flotte d’Athènes, puis sa monnaie, les fameuses « chouettes », qui circulent dans toute la Méditerranée."
+    },
+    "triere": {
+      "titre": "Les trières",
+      "texte": "Des navires de guerre à trois rangs de rameurs, longs d’environ trente-cinq mètres, armés d’un éperon de bronze. Chaque trière athénienne est financée et commandée par un riche citoyen, le triérarque, pendant un an. L’équipage compte environ deux cents hommes : cent soixante-dix rameurs, des matelots, quelques archers et hoplites embarqués."
+    },
+    "ligue": {
+      "titre": "L’alliance des Grecs de 481",
+      "texte": "L’alliance formée à l’isthme de Corinthe, à l’automne 481 avant notre ère, par les cités décidées à résister à Xerxès, sous le commandement de Sparte. Après la guerre, les alliés font graver leurs noms sur une colonne de bronze en forme de serpents entrelacés, offerte au sanctuaire de Delphes : trente et une cités y figurent. Cette colonne se trouve aujourd’hui à Istanbul, sur l’ancien hippodrome."
+    },
+    "medisme": {
+      "titre": "Médiser",
+      "texte": "Pour les Grecs, « médiser », c’est prendre le parti des Mèdes, c’est-à-dire des Perses. Beaucoup de cités l’ont fait en 480, de gré ou de force : la Thessalie, la Béotie avec Thèbes, de nombreuses îles. Après la victoire, le médisme devient une accusation infamante, que l’on lance contre ses adversaires politiques, comme Pausanias ou Thémistocle."
+    },
+    "delphes": {
+      "titre": "L’oracle de Delphes",
+      "texte": "Le plus célèbre sanctuaire du monde grec, consacré à Apollon, au pied du mont Parnasse. Une prêtresse, la Pythie, y rend les réponses du dieu aux cités et aux particuliers qui viennent le consulter, sous une forme souvent obscure, que des prêtres mettent en vers. Pendant les guerres médiques, l’oracle se montre plutôt pessimiste, voire favorable aux Perses."
+    },
+    "artemision": {
+      "titre": "L’Artémision",
+      "texte": "Un cap au nord de l’île d’Eubée, nommé d’après un sanctuaire d’Artémis. En août 480, la flotte grecque y livre trois jours de combats à la flotte perse, en même temps que la bataille des Thermopyles. Dans les eaux du cap, des pêcheurs ont découvert en 1926-1928 une grande statue de bronze d’un dieu, Zeus ou Poséidon, aujourd’hui au musée d’Athènes."
+    },
+    "immortels": {
+      "titre": "Les Immortels",
+      "texte": "Le nom que donne Hérodote à la garde d’élite du roi de Perse : dix mille fantassins perses, dont le nombre était, selon lui, toujours maintenu au complet, chaque mort ou malade étant aussitôt remplacé. On les reconnaît peut-être sur les briques émaillées du palais de Suse, où défilent des archers en robe richement décorée."
+    },
+    "eurybiade": {
+      "titre": "Eurybiade",
+      "texte": "Un Spartiate, commandant en chef de la flotte grecque en 480 avant notre ère. Sparte, qui dirige l’alliance, n’a pourtant fourni qu’une petite part des navires : les autres cités refusaient d’obéir aux Athéniens. Hérodote le présente comme un chef hésitant, que Thémistocle doit sans cesse convaincre. Après la victoire, les Spartiates l’honorent d’une couronne d’olivier."
+    },
+    "mardonios": {
+      "titre": "Mardonios",
+      "texte": "Un noble perse, neveu et gendre de Darius, cousin de Xerxès. Il commande la première expédition de 492, brisée par la tempête du mont Athos, puis pousse Xerxès à envahir la Grèce. Laissé en Grèce après Salamine avec une armée d’élite, il tente de négocier avec Athènes, puis réoccupe la ville en 479. Il est tué à la bataille de Platées."
+    }
+  },
+  "sources": [
+    "Hérodote, L’Enquête, livres V à IX, traduction d’Andrée Barguet, Gallimard, coll. « Folio classique ».",
+    "Eschyle, Les Perses (472 av. J.-C.), disponible en édition de poche.",
+    "Plutarque, Vies parallèles : Thémistocle, Aristide.",
+    "Pierre Briant, Histoire de l’Empire perse, de Cyrus à Alexandre, Fayard, 1996.",
+    "Barry Strauss, The Battle of Salamis, Simon & Schuster, 2004 (en anglais)."
+  ]
+}

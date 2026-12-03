@@ -458,6 +458,40 @@
       "image": "assets/recits/freres-pereire/portrait.jpg",
       "imageLegende": "Isaac (assis) et Émile Pereire (debout), gravure colorisée du XIXe siècle",
       "publie": "2026-12-03"
+    },
+    {
+      "id": "guerres-mediques",
+      "fichier": "assets/recits/guerres-mediques.json",
+      "titre": "Les guerres médiques",
+      "sousTitre": "De Marathon à Salamine (490-480 av. J.-C.)",
+      "resume": "En 490 avant notre ère, une flotte perse débarque à Marathon pour punir Athènes. Dix ans plus tard, Xerxès revient avec la plus grande armée jamais vue. Entre la charge des hoplites, le sacrifice de Léonidas aux Thermopyles et le piège tendu par Thémistocle dans le détroit de Salamine, récit des guerres qui ont fait naître l’idée même de la Grèce.",
+      "periode": "Antiquité",
+      "annee": -480,
+      "categorie": "Guerres et conflits",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "evenements": [
+        "grcl53",
+        "grcl2",
+        "grcl55",
+        "grcl3",
+        "grc44",
+        "grcl4",
+        "grcl5",
+        "grcl7",
+        "grcl8",
+        "grcl9",
+        "grcl10",
+        "grcl58",
+        "grcl96",
+        "grcl34"
+      ],
+      "image": "assets/portraits/pan_gr_leonidas.jpg",
+      "imageLegende": "Statue d’hoplite dite « Léonidas », Ve siècle av. J.-C. (musée archéologique de Sparte)",
+      "publie": "2026-12-03"
     }
   ]
 }

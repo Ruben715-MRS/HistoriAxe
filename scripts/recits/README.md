@@ -14,3 +14,4 @@
 - `cartes_espagne_1492.py` : refait les deux cartes de « L’expulsion des Juifs d’Espagne ».
 - `cartes_normandie.py` : refait les deux cartes du « Débarquement de Normandie ».
 - `cartes_pereire.py` : refait la carte et le schéma des « Frères Pereire ».
+- `cartes_mediques.py` : refait la carte de l’Égée et le schéma de Salamine des « Guerres médiques ».
