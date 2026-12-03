@@ -1,0 +1,663 @@
+{
+  "id": "freres-pereire",
+  "titre": "Les frères Pereire",
+  "sousTitre": "Deux banquiers à la conquête du Second Empire (1822-1880)",
+  "auteur": "Rédaction HistoriAxe",
+  "niveau": "moyen",
+  "themes": [
+    "thm_19fr",
+    "pre_t2",
+    "thm_fr",
+    "thm_idees_economiques",
+    "thm_littor"
+  ],
+  "evenements": [
+    "f19_120",
+    "f19_31",
+    "f19_121",
+    "f19_14",
+    "f19_92",
+    "p2_4",
+    "f19_16",
+    "litt24",
+    "f19_17",
+    "litt74",
+    "f19_33",
+    "f19_122",
+    "f19_123",
+    "f19_20"
+  ],
+  "chapitres": [
+    {
+      "titre": "Introduction",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Paris, le 24 août 1837. Près de la place de l’Europe, au nord de la ville, une foule s’est massée autour d’une gare provisoire faite de planches. Sur les rails attendent des voitures pavoisées et deux locomotives venues d’Angleterre, qui crachent une fumée noire. La reine Marie-Amélie monte à bord avec plusieurs de ses enfants. Le roi Louis-Philippe, lui, est resté aux Tuileries : ses ministres ont jugé l’expérience trop dangereuse pour la personne du souverain."
+        },
+        {
+          "type": "p",
+          "texte": "Le convoi s’ébranle, s’engouffre dans un tunnel sous les Batignolles, franchit la Seine, puis file à travers la campagne jusqu’au Pecq, au pied de la terrasse de Saint-Germain-en-Laye. Une vingtaine de kilomètres en moins d’une demi-heure, quand la diligence met près de deux heures. Pour beaucoup de passagers, c’est la première fois qu’ils voyagent plus vite qu’un cheval au galop."
+        },
+        {
+          "type": "p",
+          "texte": "Sur le quai, deux hommes guettent chaque incident. Le premier, Émile, a trente-six ans. Le second, Isaac, en a trente. Ce sont deux frères, nés à Bordeaux dans une famille juive d’origine portugaise, orphelins de père, arrivés à Paris sans un sou une quinzaine d’années plus tôt. Ils ne sont ni ingénieurs ni grands banquiers. Ils ont pourtant obtenu la concession de cette ligne, convaincu le plus puissant financier d’Europe de la payer, et fait mentir tous ceux qui jugeaient le chemin de fer bon pour l’Angleterre, pas pour la France. Ils s’appellent Pereire."
+        },
+        {
+          "type": "p",
+          "texte": "Trente ans plus tard, leur nom sera partout. Sur des lignes de chemin de fer de Lille à Bayonne, de Madrid à Saint-Pétersbourg. Sur des paquebots qui relient Le Havre à New York. Sur des hôtels de luxe, des immeubles haussmanniens, une station balnéaire sortie des dunes. Sur une banque, surtout, d’un genre nouveau, qui promet de mettre l’épargne des Français au service de l’industrie : le Crédit mobilier. Puis tout s’effondrera, en quelques mois."
+        },
+        {
+          "type": "p",
+          "texte": "Pour leurs admirateurs, ce sont des visionnaires, qui ont fait entrer la France dans l’ère industrielle. Pour leurs ennemis, ce sont des aventuriers, des joueurs de Bourse qui ont ruiné des milliers d’épargnants. Les deux camps ont un peu raison."
+        },
+        {
+          "type": "p",
+          "texte": "Comment deux jeunes gens sans fortune sont-ils devenus les banquiers du Second Empire ? Pourquoi leur rivalité avec la maison Rothschild a-t-elle fasciné leurs contemporains, jusqu’à inspirer Zola ? Et pourquoi leur chute a-t-elle été aussi brutale que leur ascension ? Pour le comprendre, il faut remonter à Bordeaux, au début du XIXe siècle, et à une idée : celle que l’argent peut changer le monde."
+        }
+      ]
+    },
+    {
+      "titre": "I – De Bordeaux à Saint-Simon",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Les petits-fils d’un savant"
+        },
+        {
+          "type": "p",
+          "texte": "L’histoire des Pereire commence au Portugal, avec un grand-père hors du commun. [[Jacob Rodrigues Pereire|fiche:jacob]] est né en 1715 dans une famille de « nouveaux chrétiens », ces juifs convertis de force dont l’Inquisition surveille la foi. Comme beaucoup d’autres, sa famille fuit vers la France et s’installe dans le Sud-Ouest, où elle peut revenir ouvertement au judaïsme. Jacob devient célèbre pour une invention singulière : une méthode pour apprendre à parler aux sourds-muets, qu’il présente devant l’Académie des sciences en 1749."
+        },
+        {
+          "type": "p",
+          "texte": "Ses descendants appartiennent à la [[nation portugaise|fiche:nation]] de Bordeaux, une communauté de marchands séfarades, aisée et intégrée. En 1791, la Révolution [[émancipe les juifs de France|evt:hjc_54]] : ils deviennent des citoyens comme les autres. Mais la branche de la famille qui nous intéresse n’a rien de riche. Le père, Isaac Rodrigues Pereire, petit commerçant, meurt en 1806, quelques mois après la naissance de son second fils. Sa veuve, Rebecca, élève seule Jacob Émile, né en 1800, et Isaac, né en 1806, dans une gêne qui frôle la misère."
+        },
+        {
+          "type": "p",
+          "texte": "Les deux garçons apprennent vite et travaillent tôt. Émile, l’aîné, entre comme commis chez un courtier bordelais. Il y découvre les lettres de change, les cours, les comptes, tout ce qui fait circuler l’argent d’une ville marchande. Isaac, plus jeune, plus fougueux aussi, suit le même chemin. Mais Bordeaux est trop petite pour eux."
+        },
+        {
+          "type": "encadre",
+          "titre": "Des juifs portugais devenus français",
+          "texte": "Après l’expulsion des juifs d’Espagne en 1492, puis leur conversion forcée au Portugal en 1497, des milliers de familles restent dans la péninsule sous l’apparence de catholiques : on les appelle les « nouveaux chrétiens ». Beaucoup sont soupçonnés de pratiquer le judaïsme en secret, et l’Inquisition les poursuit pendant trois siècles.\n\nUne partie d’entre eux trouve refuge dans le Sud-Ouest de la France, à Bordeaux et à Bayonne, où les rois les tolèrent comme « marchands portugais ». Peu à peu, ils reviennent ouvertement à la religion de leurs ancêtres. Leur réussite dans le commerce maritime leur vaut une place à part dans la ville.\n\nLes Pereire sont les héritiers de cette histoire. Elle explique leur prénom biblique, leur réseau familial, de Bordeaux à Paris et à Londres, mais aussi l’hostilité qu’ils rencontreront plus tard."
+        },
+        {
+          "type": "h",
+          "texte": "Le cousin de Paris"
+        },
+        {
+          "type": "p",
+          "texte": "Au début des années 1820, Émile monte à Paris, bientôt rejoint par son frère. Il y retrouve un cousin, [[Olinde Rodrigues|fiche:olinde]], fils d’un banquier, mathématicien de talent, employé à la Caisse hypothécaire. Olinde lui trouve un emploi chez un agent de change. Émile apprend la Bourse de l’intérieur, avec ses rumeurs, ses coups de bluff, ses fortunes faites et défaites en une séance. Il est vif, sérieux, infatigable. En 1824, il épouse une cousine d’Olinde, Herminie Rodrigues."
+        },
+        {
+          "type": "p",
+          "texte": "Mais Olinde Rodrigues ne lui donne pas seulement un métier. Il lui ouvre la porte d’un appartement où un vieil homme ruiné, à moitié oublié, reçoit une poignée de jeunes gens enthousiastes. Cet homme se nomme [[Henri de Saint-Simon|fiche:saintsimon]]. Il a soixante-trois ans, a tenté de se suicider deux ans plus tôt, et Olinde, qui l’entretient de ses deniers, est devenu son disciple le plus fidèle."
+        },
+        {
+          "type": "h",
+          "texte": "Une parabole qui fait scandale"
+        },
+        {
+          "type": "p",
+          "texte": "Saint-Simon a une idée fixe. La société de son temps, dit-il, marche sur la tête. Elle honore les nobles, les courtisans, les militaires, les rentiers, qui ne produisent rien. Elle méprise ceux qui font vivre le pays : les savants, les ingénieurs, les manufacturiers, les banquiers, les ouvriers. Il appelle les premiers les « oisifs », les seconds les « industriels ». L’avenir appartient aux industriels."
+        },
+        {
+          "type": "citation",
+          "texte": "Nous supposons que la France perde subitement ses cinquante premiers physiciens, ses cinquante premiers chimistes, ses cinquante premiers physiologistes, ses cinquante premiers mathématiciens […], ses cinquante premiers banquiers, ses deux cents premiers négociants […]. Comme ces hommes sont les Français les plus essentiellement producteurs, […] la nation deviendrait un corps sans âme à l’instant où elle les perdrait.",
+          "source": "Henri de Saint-Simon, « Parabole », dans L’Organisateur, 1819 (extrait)."
+        },
+        {
+          "type": "p",
+          "texte": "Dans la suite de cette « Parabole », Saint-Simon imagine au contraire que la France perde en un jour le frère du roi, les princes, les ministres, les évêques et les grands propriétaires : le pays, écrit-il, n’en souffrirait guère. Le texte lui vaut un procès. Mais il marque toute une génération."
+        },
+        {
+          "type": "p",
+          "texte": "Pour ces jeunes gens, l’argent n’est pas une fin. C’est un outil. Bien dirigé, le crédit peut financer des canaux, des routes, des usines, et donc du travail. Il peut tirer les pauvres de la misère plus sûrement que la charité. Encore faut-il qu’il cesse de dormir dans les coffres des rentiers et qu’il circule. Les frères Pereire retiendront la leçon toute leur vie."
+        },
+        {
+          "type": "h",
+          "texte": "La secte et le schisme"
+        },
+        {
+          "type": "p",
+          "texte": "Saint-Simon meurt en mai 1825. Autour de son souvenir, ses disciples fondent un journal, *Le Producteur*, puis une véritable école, qui attire des polytechniciens, des ingénieurs, des écrivains. Les Pereire en sont. Isaac donne des conférences, Émile écrit sur la Banque de France, sur les impôts, sur les chemins de fer. On parle bientôt du [[mouvement saint-simonien|evt:f19_120]] dans toute l’Europe."
+        },
+        {
+          "type": "p",
+          "texte": "Isaac est le plus éloquent des deux. Dans les salles où l’école réunit le public, il expose devant des auditoires de plus en plus nombreux que la propriété doit être mise au service du travail, et que l’héritage des grandes fortunes oisives est une injustice. Émile, plus réservé, préfère les chiffres. Il calcule ce que coûtent les droits de douane, ce que rapporte un canal, ce que rapporterait une ligne de chemin de fer. Les deux frères se complètent déjà : l’un parle, l’autre compte."
+        },
+        {
+          "type": "p",
+          "texte": "Puis l’école se transforme. Sous l’autorité de [[Prosper Enfantin|fiche:enfantin]], qui se fait appeler le « Père », elle devient une sorte d’Église, avec ses costumes, ses cérémonies, ses idées audacieuses sur la liberté des femmes et des mœurs. Fin 1831, le mouvement se déchire. Olinde Rodrigues rompt avec Enfantin, et les Pereire s’éloignent avec lui. En 1832, quand Enfantin et ses fidèles se retirent à Ménilmontant, puis sont condamnés pour outrage aux bonnes mœurs, les deux frères n’y sont plus."
+        },
+        {
+          "type": "p",
+          "texte": "Ils gardent de ces années un carnet d’adresses, un style et une foi. Le carnet d’adresses : des polytechniciens qui deviendront des bâtisseurs, comme [[Michel Chevalier|fiche:chevalier]]. Le style : une capacité à présenter chaque affaire comme un pas vers le progrès de l’humanité. La foi : celle du chemin de fer. Car pendant que la secte se défaisait, Émile Pereire écrivait dans les journaux que les rails allaient changer le pays. Il lui reste à le prouver."
+        },
+        {
+          "type": "h",
+          "texte": "La plume avant les rails"
+        },
+        {
+          "type": "p",
+          "texte": "Après la révolution de juillet 1830, Émile Pereire devient journaliste économique. Il écrit dans *Le Globe*, puis dans *Le National*, le journal libéral d’Armand Carrel, et dans le *Journal des débats*, le grand quotidien de la bourgeoisie. Ses articles sont clairs, chiffrés, pleins d’assurance. Il y explique que l’Angleterre doit sa richesse à ses machines, à ses canaux et à son crédit, et que la France, faute de capitaux bien employés, prend du retard."
+        },
+        {
+          "type": "p",
+          "texte": "Ces articles ne sont pas seulement des idées. Ils sont une carte de visite. Ils font connaître le nom de Pereire aux députés, aux industriels, aux banquiers qui lisent les *Débats* chaque matin. Quand Émile viendra leur présenter un projet de chemin de fer, ils sauront déjà qui il est. Le saint-simonien est en train de devenir un homme d’affaires."
+        }
+      ]
+    },
+    {
+      "titre": "II – Le pari du rail",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Un joujou pour les Parisiens ?"
+        },
+        {
+          "type": "p",
+          "texte": "Au début des années 1830, la France a déjà des chemins de fer, mais ce ne sont guère que des voies pour le charbon, autour de Saint-Étienne et de Lyon. L’Angleterre, elle, vient d’ouvrir la ligne de Liverpool à Manchester, en 1830, et les voyageurs s’y pressent. Émile Pereire est convaincu qu’il faut une démonstration, à Paris, sous les yeux des députés, des journalistes et des capitalistes."
+        },
+        {
+          "type": "p",
+          "texte": "Il choisit une ligne courte et rentable : de Paris à Saint-Germain-en-Laye, la promenade du dimanche des Parisiens. Avec l’ingénieur [[Eugène Flachat|fiche:flachat]], un ancien saint-simonien lui aussi, il en dessine le tracé et, en juillet 1835, obtient de la Chambre la concession. Reste à trouver plusieurs millions de francs. Aucun banquier de la place ne veut risquer son argent dans une technique qui fait peur."
+        },
+        {
+          "type": "p",
+          "texte": "Aucun, sauf un. [[James de Rothschild|fiche:james]] est le plus jeune des cinq fils de [[Mayer Amschel Rothschild|evt:pan_dach_rothschild]], le fondateur de la dynastie de Francfort. Installé à Paris depuis 1811, il prête aux rois et aux gouvernements, et sa maison domine la [[haute banque|fiche:hautebanque]]. Il voit dans le rail une affaire d’avenir, et dans ces deux jeunes gens des hommes capables de la mener. Il apporte les fonds, avec quelques autres banquiers. Les Pereire apportent les idées et le travail."
+        },
+        {
+          "type": "p",
+          "texte": "On prête à Adolphe Thiers, alors ministre, un mot cruel sur le projet : il faudrait donner cela aux Parisiens « comme un joujou », mais cela ne transporterait jamais ni voyageurs ni marchandises. La phrase n’est sans doute pas authentique. Elle résume pourtant bien ce que pense une partie des élites. Le 24 août 1837, l’[[inauguration de la ligne|evt:f19_31]] leur donne tort. Dès les premiers jours, des milliers de voyageurs se pressent aux guichets."
+        },
+        {
+          "type": "h",
+          "texte": "La guerre de Versailles"
+        },
+        {
+          "type": "p",
+          "texte": "Le succès attire aussitôt les concurrents. Pour aller à Versailles, l’État accorde deux concessions à la fois : l’une sur la rive droite de la Seine, aux Pereire et à Rothschild, l’autre sur la rive gauche, à un groupe mené par le banquier Achille Fould, rival de Rothschild. Deux lignes parallèles pour la même ville : c’est absurde, et les deux compagnies perdent de l’argent."
+        },
+        {
+          "type": "p",
+          "texte": "Le 8 mai 1842, la ligne de la rive gauche connaît la [[catastrophe de Meudon|fiche:meudon]]. Un train bondé qui revient des grandes eaux de Versailles déraille et prend feu. Les voyageurs, enfermés à clé dans leurs voitures, comme c’est alors l’usage, ne peuvent pas sortir. Il y a plus de cinquante morts, dont l’explorateur Dumont d’Urville. L’émotion est immense. Certains jurent qu’on ne les reprendra plus dans un train."
+        },
+        {
+          "type": "p",
+          "texte": "Pourtant, la même année, les députés votent la grande loi du 11 juin 1842, qui organise le réseau national. L’État achètera les terrains et construira les ouvrages d’art ; des compagnies privées poseront les rails, fourniront le matériel et exploiteront les lignes. Six grandes lignes partiront de Paris en étoile. Pour les financiers, c’est le signal : la France entre dans l’âge du rail."
+        },
+        {
+          "type": "h",
+          "texte": "Le Nord, chef-d’œuvre d’Émile"
+        },
+        {
+          "type": "p",
+          "texte": "La plus convoitée de ces lignes est celle du Nord, qui doit relier Paris à Lille et à la frontière belge, à travers le bassin houiller. En 1845, Rothschild l’emporte, à la tête d’un groupe de banquiers. La Compagnie du chemin de fer du Nord est née. Pour diriger les travaux et l’exploitation, il compte sur Émile Pereire. C’est le sommet de leur collaboration."
+        },
+        {
+          "type": "p",
+          "texte": "Le 14 juin 1846, la [[ligne de Paris à Lille|evt:f19_121]] est inaugurée en grande pompe. Deux trains partent de Paris, chargés de ministres, de princes et d’invités. À Lille, un banquet géant les attend, et l’on y chante une cantate commandée pour l’occasion à Hector Berlioz, le *Chant des chemins de fer*. Moins d’un mois plus tard, un déraillement près de Fampoux, dans le Pas-de-Calais, fait plus d’une dizaine de morts. On accuse la compagnie d’avoir trop pressé les travaux. La ligne survit pourtant, et devient l’une des plus rentables de France."
+        },
+        {
+          "type": "p",
+          "texte": "Les Pereire ont maintenant une réputation, des revenus, un nom. Mais ils restent, aux yeux de tous, les hommes de Rothschild. Ils exécutent ; un autre décide. Or ils ont leurs propres idées sur la manière de financer le progrès, et elles ne sont pas celles de leur patron."
+        },
+        {
+          "type": "encadre",
+          "titre": "Rothschild contre Pereire : un duel romancé ?",
+          "texte": "La rivalité entre les Rothschild et les Pereire est devenue un mythe : l’ancien monde contre le nouveau, la prudence contre l’audace, la banque de famille contre la banque des actionnaires. Les romanciers et les journalistes du XIXe siècle l’ont racontée comme un duel personnel.\n\nLa réalité est plus nuancée. Pendant près de quinze ans, les deux maisons ont travaillé ensemble. Leur rupture, au début des années 1850, tient autant à des intérêts concrets, comme les concessions de chemins de fer en France et à l’étranger, qu’à des idées opposées sur le crédit. Et même au plus fort de la lutte, il leur est arrivé de s’associer.\n\nLes historiens, comme Jean Autin ou Niall Ferguson, insistent aussi sur un point : les deux camps étaient moins éloignés qu’on ne le dit. Les Rothschild ont su innover, et les Pereire ont souvent cherché la protection de l’État plus que la concurrence."
+        },
+        {
+          "type": "h",
+          "texte": "1848, l’année où tout vacille"
+        },
+        {
+          "type": "p",
+          "texte": "En février 1848, une révolution renverse Louis-Philippe. La République est proclamée. À la Bourse, c’est la panique : les actions de chemins de fer s’effondrent, les chantiers s’arrêtent, des banques ferment. Certains républicains veulent nationaliser les compagnies. Rothschild tient bon, mais il sort de la tourmente plus prudent que jamais."
+        },
+        {
+          "type": "p",
+          "texte": "Les Pereire, eux, en tirent la conclusion inverse. La crise a montré que la France manque de capitaux pour ses grands travaux, parce que l’épargne reste dispersée et craintive. Il faudrait une institution capable de la rassembler, de la rassurer et de l’orienter vers l’industrie. Isaac en rédige les plans. Il ne lui manque qu’un gouvernement pour l’autoriser. Le 2 décembre 1851, ce gouvernement s’impose par la force."
+        }
+      ]
+    },
+    {
+      "titre": "III – Une banque contre la Banque",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Le prince-président et les saint-simoniens"
+        },
+        {
+          "type": "p",
+          "texte": "Le [[coup d’État du 2 décembre 1851|evt:f19_14]] donne tous les pouvoirs au président de la République, Louis-Napoléon Bonaparte. Un an plus tard, il devient l’empereur [[Napoléon III|evt:pan_fr_napoleon3]]. Les républicains sont arrêtés ou exilés, la presse est muselée. Mais le nouveau maître de la France a une ambition économique : il veut un pays riche, couvert de voies ferrées, de ports et de villes modernes, où la prospérité fera oublier la liberté perdue."
+        },
+        {
+          "type": "p",
+          "texte": "Napoléon III a lu Saint-Simon. Dans sa prison du fort de Ham, il a même écrit un petit livre, *L’Extinction du paupérisme* (1844), où il propose de mettre les chômeurs au travail sur des terres à défricher. Le critique Sainte-Beuve l’aurait surnommé « Saint-Simon à cheval ». Autour de lui gravitent d’anciens disciples du maître, comme Michel Chevalier, devenu conseiller d’État. Le terrain est prêt pour les Pereire."
+        },
+        {
+          "type": "p",
+          "texte": "Ils trouvent un allié décisif dans la famille Fould. Achille Fould, l’ancien rival de Versailles, est devenu ministre et proche du prince ; son frère Benoît est banquier. Avec eux, et avec l’appui du duc de [[Morny|fiche:morny]], demi-frère de l’empereur, les Pereire déposent les statuts d’une société d’un genre nouveau. Le 18 novembre 1852, un décret l’autorise. Elle s’appelle la Société générale de [[Crédit mobilier|evt:f19_92]]."
+        },
+        {
+          "type": "h",
+          "texte": "L’épargne de tous pour les grands travaux"
+        },
+        {
+          "type": "p",
+          "texte": "Le principe tient en une phrase : rassembler les économies d’un grand nombre de Français pour financer des entreprises trop grandes pour un seul banquier. La haute banque traditionnelle prête l’argent de quelques familles très riches, avec prudence et discrétion. Le Crédit mobilier, lui, est une société anonyme, dont n’importe qui peut acheter les [[actions|fiche:action]]. Avec ce capital, il achète des actions et des obligations de compagnies de chemins de fer, de gaz, de mines, de navigation, et les aide à grandir."
+        },
+        {
+          "type": "p",
+          "texte": "Les Pereire voient plus loin. Ils veulent que le Crédit mobilier émette ses propres obligations, à long terme, pour attirer la petite épargne qui se méfie des actions. L’argent du notaire de province, de la veuve, du commerçant, au lieu de dormir dans une rente d’État, irrigue l’industrie. C’est, pensent-ils, le rêve saint-simonien enfin réalisé : le crédit au service du travail."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/freres-pereire/credit-mobilier.svg",
+          "legende": "Le mécanisme du Crédit mobilier, tel que les Pereire l’imaginaient : l’argent des épargnants rassemblé pour financer les grandes compagnies, qui le rémunèrent en retour. Le projet d’obligations à long terme ne sera jamais autorisé.",
+          "credit": "Schéma HistoriAxe"
+        },
+        {
+          "type": "p",
+          "texte": "Le public se rue sur les titres. L’action, émise à 500 francs, s’échange à plus du double dès les premiers jours. Les dividendes des premières années sont fabuleux. Dans les salons, on ne parle que du « Mobilier ». La même année, les Pereire participent aussi à la naissance du [[Crédit foncier|fiche:foncier]], qui prête aux propriétaires sur hypothèque. Ce n’est plus une banque qui naît, c’est un système."
+        },
+        {
+          "type": "h",
+          "texte": "La lettre de James"
+        },
+        {
+          "type": "p",
+          "texte": "Pour James de Rothschild, la création du Crédit mobilier est une déclaration de guerre. Ses anciens protégés ne se contentent plus de travailler pour lui : ils fondent une machine conçue pour le concurrencer, avec l’appui de son vieux rival Fould et la bénédiction de l’empereur. Selon les historiens de la famille Rothschild, il adresse à Napoléon III un mémoire où il prédit que cette société, trop puissante et trop risquée, finira par entraîner le pays dans une catastrophe."
+        },
+        {
+          "type": "p",
+          "texte": "L’empereur n’écoute pas. La rupture est consommée. Dès lors, les deux maisons s’affrontent partout : pour les concessions de chemins de fer en France, en Autriche, en Espagne, en Italie, pour les emprunts des États, pour la faveur des ministres. Quand les Pereire et les Fould prennent la grande compagnie des chemins de fer de l’État autrichien, en 1855, les Rothschild répliquent en fondant à Vienne leur propre banque d’affaires, la [[Creditanstalt|fiche:creditanstalt]]. On combat désormais à armes égales."
+        },
+        {
+          "type": "h",
+          "texte": "Le Midi, le royaume des Pereire"
+        },
+        {
+          "type": "p",
+          "texte": "En France, les Pereire obtiennent en 1852 la concession de la [[Compagnie des chemins de fer du Midi|fiche:midi]]. Elle doit relier Bordeaux, leur ville natale, à Sète sur la Méditerranée, par Toulouse, et à Bayonne, au pied des Pyrénées. Les lignes sont achevées au milieu des années 1850. Pour la première fois, les deux frères construisent leur propre réseau, sans Rothschild."
+        },
+        {
+          "type": "p",
+          "texte": "Ils ne se contentent pas de poser des rails. Ils veulent que leurs trains aient des voyageurs et des marchandises à transporter. Alors ils mettent en valeur les territoires traversés. Dans les [[Landes|fiche:landes]], ces marais sablonneux que l’on draine et que l’on plante de pins à la même époque, la voie ferrée permet d’expédier le bois et la résine. Ils prennent même à bail le canal du Midi, en 1858, ce qui leur vaut l’accusation d’avoir étouffé un concurrent."
+        },
+        {
+          "type": "p",
+          "texte": "Au bout d’une petite ligne qui part de Bordeaux, il y a un village de pêcheurs au bord d’un bassin, au milieu des pins. Les Pereire y voient une ville. La commune d’[[Arcachon|evt:litt24]] est créée le 2 mai 1857, l’année où leur chemin de fer y arrive. Quelques années plus tard, ils y feront bâtir toute une ville nouvelle pour les malades et les riches oisifs. Les anciens disciples de Saint-Simon, ennemis des oisifs, savent aussi les loger."
+        },
+        {
+          "type": "encadre",
+          "titre": "Le Crédit mobilier était-il vraiment nouveau ?",
+          "texte": "On présente souvent le Crédit mobilier comme la première banque d’affaires moderne. C’est en partie vrai : son ampleur, son appel au grand public et son ambition de financer toute l’économie n’avaient pas d’équivalent en France.\n\nMais l’idée n’était pas entièrement neuve. En Belgique, la Société générale, fondée en 1822, finançait déjà des mines et des usines. En France, le banquier Jacques Laffitte avait tenté en 1825, puis en 1837, de créer une grande société de commandite pour l’industrie.\n\nLa vraie nouveauté est ailleurs : le Crédit mobilier a été imité dans toute l’Europe. En Allemagne, en Autriche, en Espagne, en Italie, des « crédits mobiliers » se créent dans les années 1850, parfois avec l’argent des Pereire, parfois pour leur faire concurrence. L’historien américain Rondo Cameron y a vu l’un des grands moteurs de l’industrialisation du continent."
+        },
+        {
+          "type": "p",
+          "texte": "Il manque pourtant une pièce essentielle au système. En 1855, les Pereire demandent l’autorisation d’émettre ces fameuses obligations à long terme, pour des centaines de millions de francs. Le gouvernement refuse : il craint que le Crédit mobilier n’aspire toute l’épargne du pays, au détriment des emprunts de l’État. Sans ces ressources stables, la banque devra financer des projets de longue durée avec de l’argent qui peut partir du jour au lendemain. Le ver est dans le fruit."
+        }
+      ]
+    },
+    {
+      "titre": "IV – L’empire Pereire",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Paris en chantier"
+        },
+        {
+          "type": "p",
+          "texte": "En 1853, le baron [[Haussmann|evt:p2_4]] devient préfet de la Seine. Napoléon III lui demande de faire de Paris une capitale moderne : de larges avenues, des égouts, des parcs, des gares reliées entre elles. Il faut abattre des quartiers entiers, exproprier, reconstruire. Il faut surtout de l’argent, beaucoup d’argent. Les Pereire sont au rendez-vous."
+        },
+        {
+          "type": "p",
+          "texte": "En 1854, ils fondent une société pour bâtir le prolongement de la rue de Rivoli, face au Louvre. Elle deviendra la Compagnie immobilière, l’un des plus grands promoteurs de la ville. Son premier joyau est un palace : le [[Grand Hôtel du Louvre|fiche:hotels]], ouvert en 1855 pour accueillir les visiteurs de la [[première Exposition universelle de Paris|evt:f19_16]]. Au rez-de-chaussée s’installe un magasin de nouveautés, les Galeries du Louvre, qui deviendra l’un des premiers grands magasins de la capitale."
+        },
+        {
+          "type": "p",
+          "texte": "L’Exposition de 1855 est la vitrine du nouveau régime. Plus de cinq millions de visiteurs viennent admirer, au palais de l’Industrie, les machines, les tissus, les locomotives du monde entier. La reine Victoria elle-même fait le voyage, la première visite d’un souverain britannique à Paris depuis des siècles. Pour les Pereire, c’est une aubaine : leurs trains amènent les visiteurs, leur hôtel les loge, leur banque finance les exposants. Tout le Paris impérial semble passer par leurs mains."
+        },
+        {
+          "type": "p",
+          "texte": "Ils achètent ensuite des terrains au nord-ouest de Paris, dans la plaine Monceau, où ils tracent des rues et revendent les lots aux riches familles qui fuient le centre. Un boulevard y portera bientôt leur nom. Leur gare Saint-Lazare, agrandie, déverse chaque jour des milliers de voyageurs de banlieue. Paris, en partie, est en train de devenir une ville Pereire."
+        },
+        {
+          "type": "p",
+          "texte": "La ligne de Saint-Germain, leur première réussite, devient le cœur d’un petit réseau. En 1854, ils ouvrent la ligne d’Auteuil, qui contourne Paris par l’ouest à travers les nouveaux quartiers chics, et prolongent leurs trains jusqu’à Argenteuil et Saint-Cloud. Chaque nouvelle gare fait monter le prix des terrains alentour, et les Pereire possèdent souvent une partie de ces terrains. Le chemin de fer, l’immobilier et la banque se tiennent la main."
+        },
+        {
+          "type": "h",
+          "texte": "La mer et les paquebots"
+        },
+        {
+          "type": "p",
+          "texte": "Il reste à conquérir l’océan. En 1855, les Pereire fondent la Compagnie générale maritime, une flotte de navires de commerce. Elle végète, jusqu’à ce que l’État lui confie, en 1861, le transport du courrier vers l’Amérique. Rebaptisée Compagnie générale transatlantique, elle doit exploiter deux lignes : de Saint-Nazaire vers les Antilles et le Mexique, et du Havre vers New York."
+        },
+        {
+          "type": "p",
+          "texte": "Faute de chantiers français capables de construire de grands paquebots à vapeur, la compagnie en commande en Écosse, puis fonde son propre chantier à [[Saint-Nazaire|fiche:penhoet]], avec des ingénieurs écossais. En 1862, le premier navire part pour les Antilles. Le 15 juin 1864, le *Washington* quitte Le Havre pour [[New York|evt:f19_122]] : c’est le début d’une ligne régulière qui durera plus d’un siècle, jusqu’au paquebot *France*."
+        },
+        {
+          "type": "h",
+          "texte": "Le libre-échange et l’étranger"
+        },
+        {
+          "type": "p",
+          "texte": "En 1860, l’empereur signe avec le Royaume-Uni un [[traité de libre-échange|evt:f19_17]] qui abaisse les droits de douane entre les deux pays. Il a été négocié par Michel Chevalier, l’ancien saint-simonien, avec l’Anglais Richard Cobden. Les industriels protectionnistes protestent ; les Pereire applaudissent. Pour eux, l’échange, comme le crédit, doit circuler sans entraves."
+        },
+        {
+          "type": "p",
+          "texte": "Leur ambition, en effet, ne s’arrête pas aux frontières. En Espagne, ils fondent en 1858 la compagnie du Nord de l’Espagne, qui doit relier Madrid à la frontière française à Irun, à travers la sierra de Guadarrama. Les Rothschild, eux, tiennent la ligne de Madrid à Saragosse et Alicante. En Russie, les Pereire participent à la Grande Société des chemins de fer russes. En Autriche, en Suisse, dans l’Empire ottoman, on retrouve leurs capitaux ou leurs hommes."
+        },
+        {
+          "type": "p",
+          "texte": "Partout, la méthode est la même. Le Crédit mobilier prend une part du capital de la nouvelle compagnie, place ses actions et ses obligations auprès du public, installe ses hommes au conseil d’administration et lui fournit ingénieurs et entrepreneurs. Puis il revend une partie de ses titres avec un bénéfice, et recommence ailleurs. Tant que la Bourse monte, la machine tourne à merveille. Il suffirait qu’elle s’arrête pour que tout se grippe."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/freres-pereire/empire.svg",
+          "legende": "Les principales affaires des Pereire en France vers 1865 : les lignes de chemin de fer qu’ils ont construites ou dirigées, leurs ports et leurs grands chantiers. Le tracé des lignes est simplifié.",
+          "credit": "Carte HistoriAxe"
+        },
+        {
+          "type": "h",
+          "texte": "La Ville d’Hiver et le Grand Hôtel"
+        },
+        {
+          "type": "p",
+          "texte": "Au début des années 1860, les Pereire sont au sommet. Ils possèdent des hôtels particuliers rue du Faubourg-Saint-Honoré, un château à Armainvilliers, à l’est de Paris, et une collection de tableaux de maîtres. En 1863, Émile est élu député de la Gironde, et Isaac des Pyrénées-Orientales, comme candidats du gouvernement. Les fils et les gendres prennent place dans les conseils d’administration. Les Pereire sont devenus une dynastie."
+        },
+        {
+          "type": "p",
+          "texte": "En 1862, ils ouvrent à Paris, près du futur Opéra, un hôtel encore plus grand que celui du Louvre : le Grand Hôtel, que l’impératrice Eugénie vient inaugurer. La même année commencent à Arcachon les travaux de la [[Ville d’Hiver|evt:litt74]] : des villas aux styles variés, chalets suisses, manoirs anglais, palais mauresques, semées dans une forêt de pins, où l’on vient soigner la tuberculose en respirant l’air résineux. Un casino de style mauresque domine le tout."
+        },
+        {
+          "type": "p",
+          "texte": "La concurrence, pourtant, se fait plus rude. En 1863, Henri Germain fonde le [[Crédit lyonnais|evt:f19_33]] ; en 1864, d’autres banquiers créent la Société générale. Ces banques de dépôts vont chercher l’épargne dans des agences ouvertes dans toute la France. Elles sont plus prudentes que le Crédit mobilier, et elles grandissent vite. Les Pereire ne sont plus seuls. Et ils viennent de se lancer dans des affaires bien plus dangereuses que des hôtels."
+        },
+        {
+          "type": "encadre",
+          "titre": "Comment sait-on tout cela ?",
+          "texte": "Les archives de la famille Pereire ont été en partie conservées et étudiées, notamment par l’historien Jean Autin et, plus récemment, par Helen M. Davies, qui leur a consacré une biographie importante. Les rapports annuels du Crédit mobilier, publiés à chaque assemblée générale, permettent de suivre ses affaires et ses dividendes année après année.\n\nLes archives Rothschild, à Paris et à Londres, donnent le point de vue du camp adverse. Il faut ajouter les débats parlementaires, la presse financière, très abondante sous le Second Empire, et la grande enquête officielle sur la banque menée de 1865 à 1867, où les deux camps ont témoigné.\n\nCes sources sont souvent partisanes : chaque camp accusait l’autre de spéculer ou de bloquer le progrès. Les chiffres eux-mêmes, comme les cours de Bourse ou les dividendes, varient selon les auteurs."
+        }
+      ]
+    },
+    {
+      "titre": "V – La chute",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "La guerre des billets"
+        },
+        {
+          "type": "p",
+          "texte": "Le Crédit mobilier a un ennemi plus puissant encore que Rothschild : la [[Banque de France|fiche:bdf]]. Elle seule a le droit d’émettre des billets dans tout le pays. Elle fixe le taux auquel les banques peuvent se refinancer. Et parmi ses régents, qui la dirigent, siègent les grandes familles de la haute banque, dont les Rothschild. Pour les Pereire, c’est un monopole qui étrangle le crédit."
+        },
+        {
+          "type": "p",
+          "texte": "En 1860, la Savoie devient française. Elle apporte une curiosité : sa propre banque d’émission, la [[Banque de Savoie|fiche:savoie]], qui garde le droit d’imprimer des billets. Les Pereire en prennent le contrôle en 1863. Leur projet : s’en servir pour émettre des billets dans toute la France, et briser le monopole de la Banque de France. Le scandale est immense. Le gouvernement tranche contre eux : la Banque de France rachète le privilège de la Banque de Savoie. Les Pereire ont perdu leur pari."
+        },
+        {
+          "type": "p",
+          "texte": "Ils ne renoncent pas. Isaac mène dans la presse, puis devant la grande enquête sur la banque ouverte en 1865, une campagne contre la Banque de France et sa politique de taux élevés. James de Rothschild vient défendre l’institution. Les deux hommes se répondent par témoignages interposés. Mais les Pereire ont désormais contre eux le pouvoir le plus utile en cas de crise : celui de la banque des banques."
+        },
+        {
+          "type": "p",
+          "texte": "Leur argument n’est pas absurde. Selon eux, la Banque de France, en relevant ses taux à chaque alerte, assèche le crédit au moment où l’économie en a le plus besoin. De nombreux économistes leur donneront raison plus tard. Mais en pleine bataille, leurs adversaires n’y voient qu’une chose : deux banquiers endettés qui réclament de l’argent bon marché pour sauver leurs propres affaires."
+        },
+        {
+          "type": "h",
+          "texte": "Le mirage de Marseille"
+        },
+        {
+          "type": "p",
+          "texte": "La crise vient de là où on ne l’attendait pas : de Marseille. Au début des années 1860, la Compagnie immobilière des Pereire achète de vastes terrains pour percer une grande artère entre le Vieux-Port et les nouveaux bassins de la Joliette, la [[rue Impériale|fiche:imperiale]]. Elle y fait construire de grands immeubles de pierre, à la parisienne. On compte sur l’essor du port, que l’ouverture prochaine du canal de Suez doit rendre prodigieux."
+        },
+        {
+          "type": "p",
+          "texte": "Les Marseillais ne viennent pas. Les loyers sont trop chers, les immeubles trop hauts, le quartier trop loin des habitudes. Les appartements restent vides. La Compagnie immobilière, qui a emprunté pour construire, ne peut plus rembourser. Or son principal créancier, c’est le Crédit mobilier, qui lui prête des sommes de plus en plus folles pour éviter qu’elle ne s’effondre. Une affaire malade est en train de contaminer la maison mère."
+        },
+        {
+          "type": "p",
+          "texte": "En 1866, l’Europe connaît une crise financière. À Londres, la grande banque Overend, Gurney and Co. fait faillite. Les capitaux se raréfient, les cours chutent. L’action du Crédit mobilier, qui avait approché les 2 000 francs au milieu des années 1850, s’effondre. Les actionnaires, qui avaient tant gagné, commencent à vendre. Il faut de l’argent frais, vite."
+        },
+        {
+          "type": "h",
+          "texte": "La condition de la Banque"
+        },
+        {
+          "type": "p",
+          "texte": "En 1867, alors que Paris accueille une nouvelle [[Exposition universelle|evt:f19_72]] et que les souverains d’Europe se pressent au Champ-de-Mars, les Pereire frappent à la seule porte qui puisse les sauver : celle de la Banque de France. Elle accepte de prêter, mais à une condition. Les deux frères doivent quitter la direction du Crédit mobilier."
+        },
+        {
+          "type": "p",
+          "texte": "Ils n’ont pas le choix. À l’automne 1867, Émile et Isaac Pereire [[démissionnent|evt:f19_123]]. Ils engagent une grande partie de leur fortune personnelle pour rembourser des créanciers et limiter les pertes. L’action ne vaut plus qu’une fraction de son prix. Le Crédit mobilier n’échappe à la faillite que sous la tutelle de nouveaux dirigeants choisis par la Banque de France. Il survivra, mais il ne sera plus jamais la machine des Pereire."
+        },
+        {
+          "type": "p",
+          "texte": "Dans les salons, beaucoup triomphent. On raconte que James de Rothschild aurait accueilli la nouvelle avec satisfaction, même si aucun témoignage sûr ne rapporte ses mots. Il meurt l’année suivante, le 15 novembre 1868. Ses funérailles attirent une foule immense. Les deux rivaux ont quitté la scène presque en même temps."
+        },
+        {
+          "type": "encadre",
+          "titre": "Pourquoi le Crédit mobilier est-il tombé ?",
+          "texte": "Les historiens ne donnent pas tous la même réponse. Pour les uns, la faute revient aux Pereire eux-mêmes : ils ont trop prêté à leurs propres sociétés, comme la Compagnie immobilière, en mélangeant les rôles de banquier, d’actionnaire et d’entrepreneur. Le Crédit mobilier n’était plus assez indépendant pour dire non.\n\nPour d’autres, le système était fragile dès l’origine : privé des obligations à long terme refusées en 1855, il finançait des projets de vingt ans avec des ressources de quelques mois. La moindre crise devait le mettre en danger.\n\nD’autres enfin insistent sur le rôle de leurs adversaires : la Banque de France, dirigée en partie par la haute banque, a fait payer très cher son aide. Ces explications ne s’excluent pas : c’est sans doute leur combinaison qui a précipité la chute."
+        },
+        {
+          "type": "h",
+          "texte": "Ce qui reste debout"
+        },
+        {
+          "type": "p",
+          "texte": "La chute du Crédit mobilier n’est pas celle des Pereire. Ils gardent la Compagnie générale transatlantique, qui reste dans la famille pendant des décennies. Ils gardent le chemin de fer du Midi, leurs terres, une part de leur fortune. Ils ont perdu leur banque et leur influence auprès du pouvoir, pas leur énergie."
+        },
+        {
+          "type": "p",
+          "texte": "Le pouvoir, d’ailleurs, ne tarde pas à tomber à son tour. En juillet 1870, la France déclare la guerre à la Prusse. Le 2 septembre, l’empereur capitule à Sedan ; deux jours plus tard, la [[République est proclamée à Paris|evt:f19_20]]. Le Second Empire, qui avait porté les Pereire au sommet, disparaît."
+        },
+        {
+          "type": "frise",
+          "items": [
+            {
+              "date": "1825",
+              "texte": "Mort de Saint-Simon ; les Pereire rejoignent ses disciples"
+            },
+            {
+              "date": "1837",
+              "texte": "Ouverture de la ligne de Paris à Saint-Germain"
+            },
+            {
+              "date": "1846",
+              "texte": "Inauguration de la ligne de Paris à Lille (Compagnie du Nord)"
+            },
+            {
+              "date": "1852",
+              "texte": "Fondation du Crédit mobilier ; concession du Midi"
+            },
+            {
+              "date": "1855",
+              "texte": "Grand Hôtel du Louvre ; Compagnie générale maritime"
+            },
+            {
+              "date": "1857",
+              "texte": "Création d’Arcachon ; arrivée du chemin de fer"
+            },
+            {
+              "date": "1864",
+              "texte": "Premier paquebot de la Transatlantique vers New York"
+            },
+            {
+              "date": "1867",
+              "texte": "Démission des Pereire du Crédit mobilier"
+            },
+            {
+              "date": "1870",
+              "texte": "Chute du Second Empire"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Épilogue – Et après ?",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Les dernières années"
+        },
+        {
+          "type": "p",
+          "texte": "Émile Pereire meurt à Paris en janvier 1875, à soixante-quatorze ans. Isaac lui survit cinq ans. Dans ses dernières années, il revient à ses idées de jeunesse : il écrit sur la question sociale, sur la religion, sur la manière de combattre la misère, et propose une forte récompense pour le meilleur ouvrage sur l’extinction du paupérisme. Il meurt en juillet 1880, dans son château d’Armainvilliers. Sa famille garde longtemps la direction de la Compagnie générale transatlantique."
+        },
+        {
+          "type": "h",
+          "texte": "Saccard, ou les Pereire vus par Zola"
+        },
+        {
+          "type": "p",
+          "texte": "La chute des Pereire a nourri l’imagination de toute une génération. [[Émile Zola|evt:pan_fr_zola]], qui a vécu le Second Empire, en fait la matière de ses romans. Dans *La Curée* (1871), son personnage d’Aristide [[Saccard|fiche:saccard]] s’enrichit grâce aux expropriations des travaux d’Haussmann. Dans *L’Argent* (1891), Saccard fonde une grande banque, l’Universelle, qui affronte le banquier juif Gundermann, maître de la Bourse, avant de s’effondrer."
+        },
+        {
+          "type": "p",
+          "texte": "Gundermann ressemble beaucoup à James de Rothschild. Saccard, lui, emprunte des traits aux Pereire, mais aussi à d’autres financiers, comme Eugène Bontoux, dont la banque, l’Union générale, a fait faillite avec fracas en 1882. Zola ne copie pas l’histoire : il en fait un mythe, celui de l’argent qui bâtit et détruit à la fois."
+        },
+        {
+          "type": "h",
+          "texte": "« Rois de l’époque »"
+        },
+        {
+          "type": "p",
+          "texte": "Il y a une face plus sombre à cette légende. Dès 1845, l’écrivain Alphonse Toussenel publie *Les Juifs, rois de l’époque*, un pamphlet contre la « féodalité financière » qui vise d’abord Rothschild et les compagnies de chemins de fer. Après la chute de l’Union générale, en 1882, beaucoup accusent la « banque juive » d’avoir ruiné les épargnants catholiques. En 1886, Édouard Drumont, dans *La France juive*, met les Rothschild et les Pereire dans le même sac."
+        },
+        {
+          "type": "p",
+          "texte": "Ainsi, deux familles juives qui se sont combattues sans relâche sont confondues en une seule image, celle d’une finance cosmopolite qui dominerait la France. Cette caricature prépare le terrain de l’affaire Dreyfus. Elle ne dit rien des Pereire, enfants pauvres de Bordeaux devenus banquiers à force de travail, ni de leurs idées, nées dans le cercle d’un aristocrate ruiné qui rêvait d’abolir la misère."
+        },
+        {
+          "type": "h",
+          "texte": "Ce que les Pereire ont changé"
+        },
+        {
+          "type": "p",
+          "texte": "Les historiens ont longtemps jugé les Pereire avec sévérité : des spéculateurs brillants mais imprudents, qui ont confondu leur fortune avec l’intérêt général. Aujourd’hui, ils sont plus nuancés. Les deux frères ont aidé à faire entrer la France dans l’âge industriel. Ils ont montré que l’épargne de millions de petits porteurs pouvait financer des chemins de fer, des ports et des villes. Les grandes banques d’affaires du XXe siècle sont, d’une certaine façon, leurs héritières."
+        },
+        {
+          "type": "p",
+          "texte": "Le tournant date des années 1960. L’historien américain Rondo Cameron, dans une grande étude sur la France et le développement économique de l’Europe, montre que les capitaux et les ingénieurs français, souvent mobilisés par les Pereire, ont construit une bonne partie des chemins de fer du continent, de l’Espagne à la Russie. En France, Bertrand Gille et Jean Autin rendent aux deux frères leur place parmi les bâtisseurs du XIXe siècle."
+        },
+        {
+          "type": "p",
+          "texte": "Ils ont aussi montré les dangers du système : une banque trop liée aux entreprises qu’elle finance, trop proche du pouvoir, trop dépendante de la confiance du public. Ces leçons resteront d’actualité bien après eux, jusqu’aux crises financières de notre temps."
+        },
+        {
+          "type": "p",
+          "texte": "Leur nom, enfin, est resté dans le paysage. À Paris, le boulevard Pereire longe encore l’ancienne ligne d’Auteuil, et une station porte leur nom. À Arcachon, les villas de la Ville d’Hiver accueillent toujours les promeneurs sous les pins. Au Havre et à Saint-Nazaire, les paquebots de la Transatlantique ont laissé leur souvenir. Et la petite ligne de Saint-Germain, celle du 24 août 1837, transporte chaque jour des dizaines de milliers de voyageurs, sur les rails du RER A."
+        },
+        {
+          "type": "p",
+          "texte": "Les Pereire n’ont pas été des saints. Ils ont spéculé, profité de leurs relations avec le pouvoir, ruiné une partie de leurs actionnaires. Mais ils ont aussi cru, jusqu’au bout, que la richesse avait un devoir : celui de créer du travail et de diffuser le progrès. C’est sans doute pour cela que leur histoire continue de fasciner. Elle pose une question qui ne vieillit pas : à qui l’argent doit-il servir ?"
+        }
+      ]
+    }
+  ],
+  "fiches": {
+    "jacob": {
+      "titre": "Jacob Rodrigues Pereire",
+      "texte": "Le grand-père des frères Pereire (1715-1780). Né au Portugal dans une famille de nouveaux chrétiens, il s’installe en France, où il revient au judaïsme. Il met au point une méthode pour apprendre la parole et la lecture aux sourds-muets, qu’il présente à l’Académie des sciences en 1749, et devient interprète du roi. Il défend aussi les droits des juifs portugais auprès du gouvernement royal."
+    },
+    "nation": {
+      "titre": "La nation portugaise de Bordeaux",
+      "texte": "Le nom donné, sous l’Ancien Régime, à la communauté des juifs d’origine portugaise et espagnole installés à Bordeaux et à Bayonne. Arrivés aux XVIe et XVIIe siècles comme « nouveaux chrétiens », ils pratiquent peu à peu ouvertement le judaïsme. Riches négociants pour certains, ils obtiennent en janvier 1790 l’égalité civile, plus d’un an avant les autres juifs de France."
+    },
+    "olinde": {
+      "titre": "Olinde Rodrigues",
+      "texte": "Un mathématicien et banquier français (1795-1851), cousin des Pereire. Disciple et soutien financier de Saint-Simon, qu’il veille jusqu’à sa mort, il est l’un des fondateurs de l’école saint-simonienne, qu’il quitte en 1831 en désaccord avec Enfantin. Il a donné son nom à une formule de géométrie, la formule de Rodrigues, encore utilisée en mécanique et en infographie."
+    },
+    "saintsimon": {
+      "titre": "Henri de Saint-Simon",
+      "texte": "Un aristocrate et penseur français (1760-1825), parent éloigné du célèbre mémorialiste. Ruiné après avoir spéculé sur les biens nationaux pendant la Révolution, il consacre sa vie à imaginer une société dirigée par les « industriels », savants, ingénieurs, banquiers et travailleurs, plutôt que par les nobles et les militaires. Ses disciples transforment ses idées en une doctrine, le saint-simonisme."
+    },
+    "enfantin": {
+      "titre": "Prosper Enfantin",
+      "texte": "Un polytechnicien (1796-1864), chef de l’école saint-simonienne après la mort du maître, dont il fait une sorte d’Église. Condamné à un an de prison en 1832, il part ensuite en Égypte, où il défend un projet de canal entre la Méditerranée et la mer Rouge. Il finit administrateur de la compagnie du chemin de fer de Paris à Lyon et à la Méditerranée (PLM)."
+    },
+    "chevalier": {
+      "titre": "Michel Chevalier",
+      "texte": "Un polytechnicien et économiste français (1806-1879). Saint-simonien, emprisonné avec Enfantin en 1832, il devient ensuite professeur au Collège de France et conseiller de Napoléon III. Partisan des chemins de fer et du libre-échange, il négocie avec l’Anglais Richard Cobden le traité de commerce franco-britannique de 1860, souvent appelé traité Cobden-Chevalier."
+    },
+    "flachat": {
+      "titre": "Eugène Flachat",
+      "texte": "Un ingénieur français (1802-1873), ancien saint-simonien. Il conçoit avec Émile Pereire et son demi-frère Stéphane Mony la ligne de Paris à Saint-Germain, puis travaille pour plusieurs compagnies de chemins de fer. On lui doit notamment les grandes halles métalliques de la gare Saint-Lazare. Il est l’un des fondateurs de la Société des ingénieurs civils."
+    },
+    "james": {
+      "titre": "James de Rothschild",
+      "texte": "Un banquier (1792-1868), le plus jeune des cinq fils de Mayer Amschel Rothschild. Installé à Paris en 1811, il fonde la branche française de la maison, qui prête aux gouvernements successifs, de la Restauration au Second Empire. Il finance les chemins de fer, notamment la Compagnie du Nord. Considéré comme l’homme le plus riche de France, il est le grand rival des Pereire après 1852."
+    },
+    "hautebanque": {
+      "titre": "La haute banque",
+      "texte": "Le nom donné, au XIXe siècle, au cercle étroit des grandes maisons de banque privées de Paris, souvent protestantes ou juives : Rothschild, Hottinguer, Mallet, Fould, Mirabaud… Ces banques de familles prêtent aux États, financent le commerce international et siègent au conseil de la Banque de France. Elles agissent avec discrétion, sur leurs propres capitaux et ceux de leurs proches."
+    },
+    "meudon": {
+      "titre": "La catastrophe de Meudon",
+      "texte": "Le 8 mai 1842, un train de la ligne de Paris à Versailles par la rive gauche déraille près de Meudon après la rupture d’un essieu de la locomotive de tête. Les voitures prennent feu. Les voyageurs, enfermés à clé, ne peuvent pas s’échapper : on compte plus de cinquante morts, dont l’amiral Dumont d’Urville. Après le drame, l’usage d’enfermer les voyageurs est abandonné."
+    },
+    "morny": {
+      "titre": "Le duc de Morny",
+      "texte": "Charles de Morny (1811-1865), demi-frère de Napoléon III par leur mère, la reine Hortense. Organisateur du coup d’État de 1851, puis président du Corps législatif, il est aussi un homme d’affaires, mêlé à de nombreuses sociétés, du sucre aux chemins de fer. On lui doit la création de la station balnéaire de Deauville."
+    },
+    "action": {
+      "titre": "Actions et obligations",
+      "texte": "Deux manières de financer une entreprise. L’action est une part de son capital : celui qui la détient devient copropriétaire et touche un dividende si l’entreprise fait des bénéfices, mais il peut tout perdre. L’obligation est un prêt : l’entreprise s’engage à verser un intérêt fixe et à rembourser à une date donnée. Les épargnants prudents du XIXe siècle préfèrent les obligations."
+    },
+    "foncier": {
+      "titre": "Le Crédit foncier de France",
+      "texte": "Une banque fondée en 1852, sous la tutelle de l’État, pour prêter de l’argent aux propriétaires en échange d’une hypothèque sur leurs biens. Elle finance surtout l’immobilier, et notamment les grands travaux d’Haussmann à Paris. Les Pereire participent à ses débuts. Le Crédit foncier a existé jusqu’en 2019, date à laquelle il a été absorbé par une autre banque."
+    },
+    "creditanstalt": {
+      "titre": "La Creditanstalt",
+      "texte": "Une grande banque fondée à Vienne en 1855 par les Rothschild d’Autriche, sur le modèle du Crédit mobilier, pour contrer l’influence des Pereire dans l’Empire autrichien. Elle devient la première banque d’Europe centrale. Sa faillite, en mai 1931, déclenche une grave crise financière en Europe pendant la Grande Dépression."
+    },
+    "midi": {
+      "titre": "La Compagnie du Midi",
+      "texte": "La Compagnie des chemins de fer du Midi et du canal latéral à la Garonne, fondée en 1852 par les Pereire. Elle exploite les lignes de Bordeaux à Sète, par Toulouse, et de Bordeaux à Bayonne, puis un vaste réseau dans le Sud-Ouest et les Pyrénées. Elle fusionne avec la compagnie Paris-Orléans en 1934, avant d’être intégrée à la SNCF en 1938."
+    },
+    "landes": {
+      "titre": "La forêt des Landes",
+      "texte": "Au début du XIXe siècle, les Landes de Gascogne sont une immense plaine marécageuse et sablonneuse, où l’on élève des moutons. La loi du 19 juin 1857 impose aux communes de drainer leurs terres et de les planter de pins. En quelques décennies naît la plus grande forêt plantée d’Europe, exploitée pour le bois et la résine, que le chemin de fer permet d’expédier."
+    },
+    "hotels": {
+      "titre": "Le Grand Hôtel du Louvre et le Grand Hôtel",
+      "texte": "Deux palaces parisiens construits par la société des Pereire. Le Grand Hôtel du Louvre ouvre en 1855, rue de Rivoli, pour l’Exposition universelle : c’est l’un des premiers hôtels de luxe de cette taille en Europe. Le Grand Hôtel, près de l’Opéra, ouvre en 1862. Tous deux existent encore aujourd’hui, sous d’autres noms et d’autres propriétaires."
+    },
+    "penhoet": {
+      "titre": "Les chantiers de Saint-Nazaire",
+      "texte": "Pour construire ses paquebots, la Compagnie générale transatlantique fonde au début des années 1860 un chantier naval à Saint-Nazaire, au lieu-dit Penhoët, avec l’aide d’ingénieurs écossais. Ces chantiers deviennent l’un des plus grands sites de construction navale d’Europe. Ils ont construit le *Normandie*, le *France* et, aujourd’hui encore, les plus grands paquebots de croisière du monde."
+    },
+    "bdf": {
+      "titre": "La Banque de France",
+      "texte": "Une banque créée en 1800 par Bonaparte. Société privée, mais dirigée par un gouverneur nommé par l’État, elle a le monopole de l’émission des billets à Paris, puis, à partir de 1848, dans toute la France. Elle est administrée par un conseil de régents, élus par les plus gros actionnaires, où siègent les grandes familles de la haute banque. Elle est nationalisée en 1945."
+    },
+    "savoie": {
+      "titre": "La Banque de Savoie",
+      "texte": "Une banque d’émission fondée à Annecy et Chambéry en 1851, quand la Savoie appartenait au royaume de Piémont-Sardaigne. Après l’annexion de 1860, elle conserve le droit d’émettre des billets. Les Pereire en prennent le contrôle pour concurrencer la Banque de France. Le gouvernement s’y oppose, et la Banque de France rachète finalement son privilège d’émission en 1865."
+    },
+    "imperiale": {
+      "titre": "La rue Impériale de Marseille",
+      "texte": "Une grande rue percée dans les années 1860 entre le Vieux-Port et le nouveau port de la Joliette, en abattant une partie de la vieille ville. Ses immeubles haussmanniens, construits par la Compagnie immobilière des Pereire, restent longtemps en partie vides. Rebaptisée rue de la République en 1871, elle est aujourd’hui l’une des grandes artères du centre de Marseille."
+    },
+    "saccard": {
+      "titre": "Aristide Saccard",
+      "texte": "Un personnage de la série des *Rougon-Macquart* d’Émile Zola. Frère du ministre Eugène Rougon, il fait fortune dans la spéculation immobilière du Paris d’Haussmann (*La Curée*, 1871), puis fonde une grande banque, l’Universelle, dont l’effondrement ruine des milliers d’épargnants (*L’Argent*, 1891). Il incarne la fièvre de l’argent du Second Empire."
+    }
+  },
+  "sources": [
+    "Jean Autin, Les Frères Pereire. Le bonheur d’entreprendre, Librairie académique Perrin, 1984.",
+    "Helen M. Davies, Émile and Isaac Pereire. Bankers, Socialists and Sephardic Jews in Nineteenth-Century France, Manchester University Press, 2015.",
+    "Bertrand Gille, La Banque en France au XIXe siècle, Droz, 1970.",
+    "Niall Ferguson, The House of Rothschild, 2 vol., Viking, 1998-1999 (en anglais).",
+    "Émile Zola, La Curée (1871) et L’Argent (1891), disponibles en édition de poche."
+  ]
+}

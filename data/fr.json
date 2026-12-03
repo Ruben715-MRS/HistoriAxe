@@ -3,7 +3,7 @@
   "lang": "fr",
   "name": "Français (Intégral)",
   "totalThemes": 858,
-  "totalEvents": 26082,
+  "totalEvents": 26086,
   "categories": [
     {
       "nom": "Culture générale",
@@ -266646,6 +266646,14 @@
               "wikipedia": "https://fr.wikipedia.org/w/index.php?search=Affaire+Dreyfus"
             },
             {
+              "id": "f19_120",
+              "axe": "Industrialisation et mutations sociales",
+              "date": 1825,
+              "titre": "Naissance du mouvement saint-simonien",
+              "description": "Après la mort d’Henri de Saint-Simon, le 19 mai 1825, ses disciples, dont Olinde Rodrigues, Prosper Enfantin et les frères Pereire, fondent le journal Le Producteur et une école qui diffuse ses idées. Ils prônent une société dirigée par les « industriels », où le crédit, les chemins de fer et les grands travaux serviraient le progrès et l’amélioration du sort des plus pauvres. Le mouvement se divise en 1831, mais ses anciens membres joueront un grand rôle dans l’essor économique du Second Empire.",
+              "wikipedia": "https://fr.wikipedia.org/w/index.php?search=Saint-simonisme"
+            },
+            {
               "id": "f19_31",
               "axe": "Industrialisation et mutations sociales",
               "date": 1837,
@@ -266668,6 +266676,14 @@
               "titre": "Loi Legrand sur les chemins de fer",
               "description": "La loi du 11 juin 1842 organise le réseau ferroviaire en étoile autour de Paris. L’État construit les infrastructures, comme les terrassements et les ouvrages d’art, et confie aux compagnies privées la pose des voies et l’exploitation. Ce partage entre l’État et le capital privé définit le modèle français des chemins de fer, qui donne naissance à six grandes compagnies dans les années 1850.",
               "wikipedia": "https://fr.wikipedia.org/w/index.php?search=Loi+du+11+juin+1842"
+            },
+            {
+              "id": "f19_121",
+              "axe": "Industrialisation et mutations sociales",
+              "date": 1846,
+              "titre": "Ouverture de la ligne de chemin de fer de Paris à Lille",
+              "description": "Le 14 juin 1846, la Compagnie du chemin de fer du Nord, fondée en 1845 par un groupe de banquiers mené par James de Rothschild, inaugure la ligne de Paris à Lille, prolongée vers la Belgique. Émile Pereire en dirige la construction puis l’exploitation, et Berlioz compose pour l’inauguration un Chant des chemins de fer. Elle relie la capitale au bassin houiller du Nord et devient l’une des lignes les plus rentables du pays.",
+              "wikipedia": "https://fr.wikipedia.org/w/index.php?search=Compagnie+des+chemins+de+fer+du+Nord"
             },
             {
               "id": "f19_32",
@@ -266710,12 +266726,28 @@
               "wikipedia": "https://fr.wikipedia.org/wiki/Droit_de_gr%C3%A8ve_en_France"
             },
             {
+              "id": "f19_122",
+              "axe": "Industrialisation et mutations sociales",
+              "date": 1864,
+              "titre": "Premier paquebot de la Transatlantique vers New York",
+              "description": "Le 15 juin 1864, le paquebot Washington quitte Le Havre pour New York et ouvre la ligne régulière de la Compagnie générale transatlantique, fondée par les frères Pereire. La compagnie, qui assure aussi depuis 1862 une ligne de Saint-Nazaire vers les Antilles et le Mexique, transporte le courrier pour le compte de l’État. La ligne du Havre à New York est exploitée pendant plus d’un siècle, jusqu’au paquebot France.",
+              "wikipedia": "https://fr.wikipedia.org/w/index.php?search=Compagnie+générale+transatlantique"
+            },
+            {
               "id": "f19_94",
               "axe": "Industrialisation et mutations sociales",
               "date": 1867,
               "titre": "Loi sur les sociétés à responsabilité limitée",
               "description": "La loi du 24 juillet 1867 permet de créer des sociétés anonymes sans autorisation préalable de l’État, à condition de respecter des règles de publicité. Elle limite la responsabilité des actionnaires à leur apport, ce qui favorise la mobilisation des capitaux. Elle accompagne la croissance des grandes entreprises, comme les banques, les compagnies ferroviaires et les mines.",
               "wikipedia": "https://fr.wikipedia.org/w/index.php?search=Loi+du+24+juillet+1867+sur+les+soci%C3%A9t%C3%A9s"
+            },
+            {
+              "id": "f19_123",
+              "axe": "Industrialisation et mutations sociales",
+              "date": 1867,
+              "titre": "Les frères Pereire quittent le Crédit mobilier",
+              "description": "En 1867, le Crédit mobilier, affaibli par ses prêts à la Compagnie immobilière, qui a beaucoup perdu à Marseille, et par la crise financière de 1866, doit demander l’aide de la Banque de France. Celle-ci exige le départ de ses fondateurs : Émile et Isaac Pereire démissionnent à l’automne 1867 et engagent une partie de leur fortune pour limiter les pertes. La banque survit sous une nouvelle direction, mais elle ne retrouve jamais son rôle moteur.",
+              "wikipedia": "https://fr.wikipedia.org/w/index.php?search=Crédit+mobilier"
             },
             {
               "id": "f19_35",

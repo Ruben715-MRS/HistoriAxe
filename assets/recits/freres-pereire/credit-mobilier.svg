@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Georgia, 'Times New Roman', serif" role="img" aria-label="Schéma : le mécanisme du Crédit mobilier, des épargnants aux grandes compagnies">
+<rect width="900" height="600" fill="#F2EADB"/>
+<defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#B3362B"/></marker><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#A87A1E"/></marker><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#8C8279"/></marker></defs>
+<text x="450.0" y="36.0" font-size="20" fill="#2B2420" text-anchor="middle" font-weight="bold" font-style="normal">Le Crédit mobilier : l’épargne de tous pour les grands travaux</text>
+<rect x="30" y="200" width="220" height="130" rx="10" fill="#FBF7EF" stroke="#2B2420" stroke-width="2.5"/>
+<text x="140.0" y="228" font-size="18" font-weight="bold" fill="#2B2420" text-anchor="middle">Les épargnants</text>
+<text x="140.0" y="252" font-size="14" fill="#2B2420" text-anchor="middle">rentiers, commerçants,</text>
+<text x="140.0" y="271" font-size="14" fill="#2B2420" text-anchor="middle">notaires de province…</text>
+<text x="140.0" y="290" font-size="14" fill="#2B2420" text-anchor="middle">achètent des actions</text>
+<rect x="340" y="200" width="220" height="130" rx="10" fill="#FBF7EF" stroke="#B3362B" stroke-width="2.5"/>
+<text x="450.0" y="228" font-size="18" font-weight="bold" fill="#B3362B" text-anchor="middle">Crédit mobilier</text>
+<text x="450.0" y="252" font-size="14" fill="#2B2420" text-anchor="middle">fondé en 1852</text>
+<text x="450.0" y="271" font-size="14" fill="#2B2420" text-anchor="middle">par les Pereire</text>
+<text x="450.0" y="290" font-size="14" fill="#2B2420" text-anchor="middle">capital : 60 millions F</text>
+<rect x="650" y="80" width="220" height="80" rx="8" fill="#FBF7EF" stroke="#2F5D9A" stroke-width="2"/>
+<text x="760" y="112" font-size="16" font-weight="bold" fill="#2F5D9A" text-anchor="middle">Chemins de fer</text>
+<text x="760" y="135" font-size="13.5" fill="#6B5F55" font-style="italic" text-anchor="middle">Midi, Espagne, Autriche…</text>
+<line x1="560" y1="228" x2="646" y2="120" stroke="#B3362B" stroke-width="2.5" marker-end="url(#a1)"/>
+<rect x="650" y="185" width="220" height="80" rx="8" fill="#FBF7EF" stroke="#2F5D9A" stroke-width="2"/>
+<text x="760" y="217" font-size="16" font-weight="bold" fill="#2F5D9A" text-anchor="middle">Navigation</text>
+<text x="760" y="240" font-size="13.5" fill="#6B5F55" font-style="italic" text-anchor="middle">la Transatlantique</text>
+<line x1="560" y1="246" x2="646" y2="225" stroke="#B3362B" stroke-width="2.5" marker-end="url(#a1)"/>
+<rect x="650" y="290" width="220" height="80" rx="8" fill="#FBF7EF" stroke="#2F5D9A" stroke-width="2"/>
+<text x="760" y="322" font-size="16" font-weight="bold" fill="#2F5D9A" text-anchor="middle">Immobilier</text>
+<text x="760" y="345" font-size="13.5" fill="#6B5F55" font-style="italic" text-anchor="middle">Paris, Marseille</text>
+<line x1="560" y1="264" x2="646" y2="330" stroke="#B3362B" stroke-width="2.5" marker-end="url(#a1)"/>
+<rect x="650" y="395" width="220" height="80" rx="8" fill="#FBF7EF" stroke="#2F5D9A" stroke-width="2"/>
+<text x="760" y="427" font-size="16" font-weight="bold" fill="#2F5D9A" text-anchor="middle">Gaz, omnibus, mines</text>
+<text x="760" y="450" font-size="13.5" fill="#6B5F55" font-style="italic" text-anchor="middle">et bien d’autres</text>
+<line x1="560" y1="282" x2="646" y2="435" stroke="#B3362B" stroke-width="2.5" marker-end="url(#a1)"/>
+<line x1="250" y1="245" x2="336" y2="245" stroke="#B3362B" stroke-width="3" marker-end="url(#a1)"/>
+<text x="293.0" y="235.0" font-size="13" fill="#B3362B" text-anchor="middle" font-weight="normal" font-style="italic">capital</text>
+<path d="M 340 300 C 310 330, 280 330, 254 300" fill="none" stroke="#A87A1E" stroke-width="3" marker-end="url(#a2)"/>
+<text x="297.0" y="348.0" font-size="13" fill="#A87A1E" text-anchor="middle" font-weight="normal" font-style="italic">dividendes</text>
+<text x="760.0" y="505.0" font-size="13" fill="#B3362B" text-anchor="middle" font-weight="normal" font-style="italic">le Crédit mobilier achète leurs actions</text>
+<text x="760.0" y="521.0" font-size="13" fill="#B3362B" text-anchor="middle" font-weight="normal" font-style="italic">et leurs obligations, et leur prête</text>
+<rect x="340" y="420" width="220" height="110" rx="10" fill="#FBF7EF" stroke="#8C8279" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="450.0" y="448" font-size="18" font-weight="bold" fill="#8C8279" text-anchor="middle">Obligations à long terme</text>
+<text x="450.0" y="472" font-size="14" fill="#2B2420" text-anchor="middle">le projet des Pereire</text>
+<text x="450.0" y="491" font-size="14" fill="#2B2420" text-anchor="middle">pour la petite épargne :</text>
+<text x="450.0" y="510" font-size="14" fill="#2B2420" text-anchor="middle">refusé par l’État en 1855</text>
+<line x1="450" y1="420" x2="450" y2="334" stroke="#8C8279" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a3)"/>
+<rect x="30" y="70" width="220" height="95" rx="10" fill="#FBF7EF" stroke="#6B5F55" stroke-width="2.5"/>
+<text x="140.0" y="98" font-size="18" font-weight="bold" fill="#6B5F55" text-anchor="middle">Banque de France</text>
+<text x="140.0" y="122" font-size="14" fill="#2B2420" text-anchor="middle">prête en cas de besoin,</text>
+<text x="140.0" y="141" font-size="14" fill="#2B2420" text-anchor="middle">à ses conditions</text>
+<line x1="250" y1="130" x2="380" y2="196" stroke="#8C8279" stroke-width="2" marker-end="url(#a3)"/>
+<text x="880.0" y="586.0" font-size="12" fill="#6B5F55" text-anchor="end" font-weight="normal" font-style="italic">Schéma HistoriAxe</text>
+</svg>

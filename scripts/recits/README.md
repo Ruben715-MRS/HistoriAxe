@@ -13,3 +13,4 @@
 - `cartes_berlin.py` : refait les deux cartes de « La chute du mur de Berlin ».
 - `cartes_espagne_1492.py` : refait les deux cartes de « L’expulsion des Juifs d’Espagne ».
 - `cartes_normandie.py` : refait les deux cartes du « Débarquement de Normandie ».
+- `cartes_pereire.py` : refait la carte et le schéma des « Frères Pereire ».

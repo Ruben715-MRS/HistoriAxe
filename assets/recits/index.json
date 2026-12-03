@@ -424,6 +424,40 @@
       "image": "assets/portraits/pan_us_eisenhower.jpg",
       "imageLegende": "Dwight D. Eisenhower, portrait officiel (1959)",
       "publie": "2026-12-01"
+    },
+    {
+      "id": "freres-pereire",
+      "fichier": "assets/recits/freres-pereire.json",
+      "titre": "Les frères Pereire",
+      "sousTitre": "Deux banquiers à la conquête du Second Empire (1822-1880)",
+      "resume": "Deux frères nés pauvres à Bordeaux, petits-fils d’un juif portugais, disciples d’un philosophe qui voulait abolir la misère, deviennent les banquiers du Second Empire. Chemins de fer, paquebots, palaces, une ville sortie des pins : tout passe par leur Crédit mobilier, jusqu’à la chute de 1867. Récit d’une ascension fulgurante et d’un duel légendaire avec les Rothschild.",
+      "periode": "Époque contemporaine",
+      "annee": 1852,
+      "categorie": "Sciences, techniques et économie",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "evenements": [
+        "f19_120",
+        "f19_31",
+        "f19_121",
+        "f19_14",
+        "f19_92",
+        "p2_4",
+        "f19_16",
+        "litt24",
+        "f19_17",
+        "litt74",
+        "f19_33",
+        "f19_122",
+        "f19_123",
+        "f19_20"
+      ],
+      "image": "assets/portraits/pan_fr_napoleon3.jpg",
+      "imageLegende": "Napoléon III, l’empereur qui a soutenu le Crédit mobilier",
+      "publie": "2026-12-03"
     }
   ]
 }
