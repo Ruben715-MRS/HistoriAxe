@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" font-family="Georgia, 'Times New Roman', serif" role="img" aria-label="Schéma : la fusée Saturn V comparée à Notre-Dame de Paris et à la statue de la Liberté">
+<rect width="900" height="700" fill="#F2EADB"/>
+<line x1="40" y1="640.0" x2="880" y2="640.0" stroke="#DDD2BE" stroke-width="1"/>
+<text x="34.0" y="644.0" font-size="11" fill="#6B5F55" text-anchor="end" font-weight="normal" font-style="normal">0 m</text>
+<line x1="40" y1="590.0" x2="880" y2="590.0" stroke="#DDD2BE" stroke-width="1"/>
+<text x="34.0" y="594.0" font-size="11" fill="#6B5F55" text-anchor="end" font-weight="normal" font-style="normal">10 m</text>
+<line x1="40" y1="540.0" x2="880" y2="540.0" stroke="#DDD2BE" stroke-width="1"/>
+<text x="34.0" y="544.0" font-size="11" fill="#6B5F55" text-anchor="end" font-weight="normal" font-style="normal">20 m</text>
+<line x1="40" y1="490.0" x2="880" y2="490.0" stroke="#DDD2BE" stroke-width="1"/>
+<text x="34.0" y="494.0" font-size="11" fill="#6B5F55" text-anchor="end" font-weight="normal" font-style="normal">30 m</text>
+<line x1="40" y1="440.0" x2="880" y2="440.0" stroke="#DDD2BE" stroke-width="1"/>
+<text x="34.0" y="444.0" font-size="11" fill="#6B5F55" text-anchor="end" font-weight="normal" font-style="normal">40 m</text>
+<line x1="40" y1="390.0" x2="880" y2="390.0" stroke="#DDD2BE" stroke-width="1"/>
+<text x="34.0" y="394.0" font-size="11" fill="#6B5F55" text-anchor="end" font-weight="normal" font-style="normal">50 m</text>
+<line x1="40" y1="340.0" x2="880" y2="340.0" stroke="#DDD2BE" stroke-width="1"/>
+<text x="34.0" y="344.0" font-size="11" fill="#6B5F55" text-anchor="end" font-weight="normal" font-style="normal">60 m</text>
+<line x1="40" y1="290.0" x2="880" y2="290.0" stroke="#DDD2BE" stroke-width="1"/>
+<text x="34.0" y="294.0" font-size="11" fill="#6B5F55" text-anchor="end" font-weight="normal" font-style="normal">70 m</text>
+<line x1="40" y1="240.0" x2="880" y2="240.0" stroke="#DDD2BE" stroke-width="1"/>
+<text x="34.0" y="244.0" font-size="11" fill="#6B5F55" text-anchor="end" font-weight="normal" font-style="normal">80 m</text>
+<line x1="40" y1="190.0" x2="880" y2="190.0" stroke="#DDD2BE" stroke-width="1"/>
+<text x="34.0" y="194.0" font-size="11" fill="#6B5F55" text-anchor="end" font-weight="normal" font-style="normal">90 m</text>
+<line x1="40" y1="140.0" x2="880" y2="140.0" stroke="#DDD2BE" stroke-width="1"/>
+<text x="34.0" y="144.0" font-size="11" fill="#6B5F55" text-anchor="end" font-weight="normal" font-style="normal">100 m</text>
+<line x1="40" y1="90.0" x2="880" y2="90.0" stroke="#DDD2BE" stroke-width="1"/>
+<text x="34.0" y="94.0" font-size="11" fill="#6B5F55" text-anchor="end" font-weight="normal" font-style="normal">110 m</text>
+<line x1="40" y1="640" x2="880" y2="640" stroke="#2B2420" stroke-width="2"/>
+<path d="M124.8,640.0 L124.8,430.0 L175.2,430.0 L175.2,640.0Z" fill="#FFFFFF" stroke="#2B2420" stroke-width="1.2"/>
+<polyline points="181.2,535.0 220.0,535.0 234.0,526.0 242.0,526.0" fill="none" stroke="#6B5F55" stroke-width="1"/>
+<text x="246.0" y="530.0" font-size="13.5" fill="#2B2420" text-anchor="start" font-weight="bold" font-style="normal">1er étage (S-IC)</text>
+<text x="246.0" y="545.0" font-size="12" fill="#6B5F55" text-anchor="start" font-weight="normal" font-style="normal">42 m, 5 moteurs, 2 min 41 s de vol</text>
+<path d="M124.8,430.0 L124.8,306.0 L175.2,306.0 L175.2,430.0Z" fill="#FFFFFF" stroke="#2B2420" stroke-width="1.2"/>
+<polyline points="181.2,368.0 220.0,368.0 234.0,361.0 242.0,361.0" fill="none" stroke="#6B5F55" stroke-width="1"/>
+<text x="246.0" y="365.0" font-size="13.5" fill="#2B2420" text-anchor="start" font-weight="bold" font-style="normal">2e étage (S-II)</text>
+<text x="246.0" y="380.0" font-size="12" fill="#6B5F55" text-anchor="start" font-weight="normal" font-style="normal">25 m, 5 moteurs</text>
+<path d="M124.8,306.0 L133.5,290.0 L166.5,290.0 L175.2,306.0Z" fill="#FFFFFF" stroke="#2B2420" stroke-width="1.2"/>
+<path d="M133.5,290.0 L133.5,217.0 L166.5,217.0 L166.5,290.0Z" fill="#FFFFFF" stroke="#2B2420" stroke-width="1.2"/>
+<polyline points="172.5,253.5 220.0,253.5 234.0,251.0 242.0,251.0" fill="none" stroke="#6B5F55" stroke-width="1"/>
+<text x="246.0" y="255.0" font-size="13.5" fill="#2B2420" text-anchor="start" font-weight="bold" font-style="normal">3e étage (S-IVB)</text>
+<text x="246.0" y="270.0" font-size="12" fill="#6B5F55" text-anchor="start" font-weight="normal" font-style="normal">il lance le vaisseau vers la Lune</text>
+<path d="M133.5,217.0 L140.2,170.0 L159.8,170.0 L166.5,217.0Z" fill="#D7D2C8" stroke="#2B2420" stroke-width="1.2"/>
+<polyline points="172.5,193.5 220.0,193.5 234.0,196.0 242.0,196.0" fill="none" stroke="#6B5F55" stroke-width="1"/>
+<text x="246.0" y="200.0" font-size="13.5" fill="#2B2420" text-anchor="start" font-weight="bold" font-style="normal">Module lunaire Eagle</text>
+<text x="246.0" y="215.0" font-size="12" fill="#6B5F55" text-anchor="start" font-weight="normal" font-style="normal">rangé dans l’adaptateur</text>
+<path d="M140.2,170.0 L140.2,132.5 L159.8,132.5 L159.8,170.0Z" fill="#C9CCD1" stroke="#2B2420" stroke-width="1.2"/>
+<polyline points="165.8,151.2 220.0,151.2 234.0,156.0 242.0,156.0" fill="none" stroke="#6B5F55" stroke-width="1"/>
+<text x="246.0" y="160.0" font-size="13.5" fill="#2B2420" text-anchor="start" font-weight="bold" font-style="normal">Module de service</text>
+<text x="246.0" y="175.0" font-size="12" fill="#6B5F55" text-anchor="start" font-weight="normal" font-style="normal">moteur, carburant, énergie</text>
+<path d="M140.2,132.5 L148.0,116.0 L152.0,116.0 L159.8,132.5Z" fill="#9BA0A8" stroke="#2B2420" stroke-width="1.2"/>
+<polyline points="165.8,124.2 220.0,124.2 234.0,116.0 242.0,116.0" fill="none" stroke="#6B5F55" stroke-width="1"/>
+<text x="246.0" y="120.0" font-size="13.5" fill="#2B2420" text-anchor="start" font-weight="bold" font-style="normal">Module de commande Columbia</text>
+<text x="246.0" y="135.0" font-size="12" fill="#6B5F55" text-anchor="start" font-weight="normal" font-style="normal">les trois astronautes</text>
+<path d="M148.0,116.0 L149.0,87.0 L151.0,87.0 L152.0,116.0Z" fill="#B3362B" stroke="#2B2420" stroke-width="1.2"/>
+<polyline points="158.0,101.5 220.0,101.5 234.0,76.0 242.0,76.0" fill="none" stroke="#6B5F55" stroke-width="1"/>
+<text x="246.0" y="80.0" font-size="13.5" fill="#2B2420" text-anchor="start" font-weight="bold" font-style="normal">Tour de sauvetage</text>
+<text x="246.0" y="95.0" font-size="12" fill="#6B5F55" text-anchor="start" font-weight="normal" font-style="normal">éjectée après le décollage</text>
+<rect x="124.8" y="590.0" width="50.5" height="20.0" fill="#2B2420" opacity="0.85"/>
+<rect x="124.8" y="520.0" width="50.5" height="20.0" fill="#2B2420" opacity="0.85"/>
+<rect x="124.8" y="450.0" width="50.5" height="20.0" fill="#2B2420" opacity="0.85"/>
+<text x="150.0" y="75.0" font-size="15" fill="#2B2420" text-anchor="middle" font-weight="bold" font-style="normal">Saturn V : 110 m</text>
+<rect x="450.0" y="425.0" width="205.0" height="215.0" fill="#CDBB98" stroke="#2B2420" stroke-width="1"/>
+<rect x="450.0" y="295.0" width="65.0" height="345.0" fill="#CDBB98" stroke="#2B2420" stroke-width="1"/>
+<rect x="590.0" y="295.0" width="65.0" height="345.0" fill="#CDBB98" stroke="#2B2420" stroke-width="1"/>
+<circle cx="552.5" cy="490.0" r="24.0" fill="#B9A47E" stroke="#2B2420" stroke-width="1"/>
+<text x="552.5" y="269.0" font-size="13.5" fill="#2B2420" text-anchor="middle" font-weight="bold" font-style="normal">Notre-Dame</text>
+<text x="552.5" y="285.0" font-size="12" fill="#6B5F55" text-anchor="middle" font-weight="normal" font-style="normal">de Paris : 69 m</text>
+<path d="M745.0,640 L760.0,405.0 L820.0,405.0 L835.0,640Z" fill="#C9BFAE" stroke="#2B2420" stroke-width="1"/>
+<path d="M772.5,405.0 L780.0,240.0 L800.0,240.0 L807.5,405.0Z" fill="#7FA99B" stroke="#2B2420" stroke-width="1"/>
+<circle cx="790.0" cy="225.0" r="13.0" fill="#7FA99B" stroke="#2B2420" stroke-width="1"/>
+<line x1="797.5" y1="260.0" x2="805.0" y2="180.0" stroke="#7FA99B" stroke-width="8.0" stroke-linecap="round"/>
+<circle cx="805.0" cy="175.0" r="7.0" fill="#E0A43A"/>
+<text x="790.0" y="149.0" font-size="13.5" fill="#2B2420" text-anchor="middle" font-weight="bold" font-style="normal">Statue de la Liberté</text>
+<text x="790.0" y="165.0" font-size="12" fill="#6B5F55" text-anchor="middle" font-weight="normal" font-style="normal">avec son socle : 93 m</text>
+<text x="888.0" y="686.0" font-size="11.5" fill="#6B5F55" text-anchor="end" font-weight="normal" font-style="italic">Hauteurs à la même échelle, arrondies. Silhouettes simplifiées.</text>
+</svg>

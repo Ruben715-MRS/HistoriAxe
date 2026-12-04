@@ -492,6 +492,41 @@
       "image": "assets/portraits/pan_gr_leonidas.jpg",
       "imageLegende": "Statue d’hoplite dite « Léonidas », Ve siècle av. J.-C. (musée archéologique de Sparte)",
       "publie": "2026-12-03"
+    },
+    {
+      "id": "apollo-11",
+      "fichier": "assets/recits/apollo-11.json",
+      "titre": "Apollo 11",
+      "sousTitre": "Le premier pas sur la Lune (1957-1969)",
+      "resume": "Le 20 juillet 1969, deux hommes se posent sur la Lune avec quelques secondes de carburant de réserve, malgré des alarmes d’ordinateur que personne ne comprend à bord. Du choc de Spoutnik au défi de Kennedy, de l’incendie d’Apollo 1 au « petit pas » de Neil Armstrong, récit de la course qui a mené l’humanité sur un autre astre.",
+      "periode": "Époque contemporaine",
+      "annee": 1969,
+      "categorie": "Sciences, techniques et économie",
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "evenements": [
+        "esp54",
+        "esp58",
+        "esp1",
+        "esp2",
+        "esp68",
+        "esp3",
+        "esp78",
+        "esp5",
+        "esp91",
+        "esp95",
+        "esp6",
+        "esp7",
+        "esp8",
+        "esp112",
+        "esp149"
+      ],
+      "image": "assets/portraits/pan_us_narmstrong.jpg",
+      "imageLegende": "Neil Armstrong en combinaison spatiale, le 1er juillet 1969",
+      "publie": "2026-12-04"
     }
   ]
 }

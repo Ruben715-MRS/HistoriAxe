@@ -1,0 +1,594 @@
+{
+  "id": "apollo-11",
+  "titre": "Apollo 11",
+  "sousTitre": "Le premier pas sur la Lune (1957-1969)",
+  "auteur": "Rédaction HistoriAxe",
+  "niveau": "moyen",
+  "themes": [
+    "thm_espace",
+    "bio_neilarmstrong",
+    "hggsp_ter_t1",
+    "thm_usa",
+    "thm_20s"
+  ],
+  "evenements": [
+    "esp54",
+    "esp58",
+    "esp1",
+    "esp2",
+    "esp68",
+    "esp3",
+    "esp78",
+    "esp5",
+    "esp91",
+    "esp95",
+    "esp6",
+    "esp7",
+    "esp8",
+    "esp112",
+    "esp149"
+  ],
+  "chapitres": [
+    {
+      "titre": "Introduction",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Le 20 juillet 1969, à quelques kilomètres au-dessus de la Lune, un étrange engin doré et noir, hérissé d’antennes, descend vers une plaine grise. On l’appelle l’*Eagle*, l’Aigle. À bord, debout, sanglés dans leurs combinaisons, deux hommes regardent par de petits hublots triangulaires : Neil Armstrong et Buzz Aldrin. Il n’y a pas de siège dans le module lunaire. Il n’y a pas non plus de seconde chance."
+        },
+        {
+          "type": "p",
+          "texte": "Soudain, une lumière jaune s’allume sur le tableau de bord. L’ordinateur de bord affiche un code : 1202. Armstrong demande à Houston ce qu’il signifie. Personne, dans la cabine, ne s’en souvient. À 384 000 kilomètres de là, dans la salle de contrôle de la mission, au Texas, de jeunes ingénieurs ont quelques secondes pour décider s’il faut tout arrêter. Puis une deuxième alarme retentit. Puis une troisième."
+        },
+        {
+          "type": "p",
+          "texte": "Ce n’est pas tout. En regardant par le hublot, Armstrong découvre que l’ordinateur les conduit droit dans un cratère jonché de rochers grands comme des voitures. Il prend les commandes en manuel et survole la zone à la recherche d’un endroit plat. Le carburant baisse. Dans les écouteurs, une voix égrène le temps qui reste avant l’ordre d’abandon : « Soixante secondes. » Puis : « Trente secondes. »"
+        },
+        {
+          "type": "p",
+          "texte": "Pendant ce temps, sur toute la Terre, des centaines de millions de personnes attendent devant leur poste de radio ou de télévision. Personne ne sait encore si les deux hommes vont se poser, s’écraser ou repartir. Dans le module lunaire, Armstrong, lui, ne pense qu’à une chose : trouver, dans ce paysage inconnu, un endroit assez plat pour l’Aigle. Comment en est-on arrivé là, à jouer un exploit pareil à quelques secondes près ? Pourquoi les États-Unis ont-ils dépensé des sommes folles pour aller sur un astre sans air ni vie ? Et qu’ont-ils rapporté de ce voyage ?"
+        },
+        {
+          "type": "p",
+          "texte": "Pour comprendre, il faut remonter douze ans en arrière, à un soir d’octobre 1957, quand un petit bip venu du ciel a fait trembler l’Amérique."
+        }
+      ]
+    },
+    {
+      "titre": "I – La course",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Les fusées d’Hitler"
+        },
+        {
+          "type": "p",
+          "texte": "L’histoire de la conquête de la Lune commence dans un lieu sinistre : Peenemünde, sur la côte de la Baltique, pendant la Seconde Guerre mondiale. Là, une équipe d’ingénieurs allemands dirigée par un jeune homme brillant, [[Wernher von Braun|fiche:vonbraun]], met au point la première grande fusée de l’histoire. Le 3 octobre 1942, l’[[A4|evt:esp54]] s’élève à plus de quatre-vingts kilomètres d’altitude. Pour la première fois, un objet fabriqué par l’homme atteint les portes de l’espace."
+        },
+        {
+          "type": "p",
+          "texte": "Mais le régime nazi n’en veut pas pour aller dans les étoiles. Rebaptisée V2, la fusée devient une arme de terreur, lancée par milliers sur Londres, Anvers et d’autres villes. Elle est fabriquée dans des usines souterraines par des déportés, dont des milliers meurent d’épuisement et de mauvais traitements. La V2 a tué davantage d’hommes en la construisant qu’en tombant sur ses cibles."
+        },
+        {
+          "type": "p",
+          "texte": "En 1945, les vainqueurs se partagent ce savoir. Les Soviétiques prennent Peenemünde et des ingénieurs ; les Américains récupèrent des fusées en pièces détachées et, par l’[[opération Paperclip|evt:esp58]], font venir aux États-Unis von Braun et une centaine de ses collaborateurs, sans trop s’attarder sur leur passé. Les deux grandes puissances de la guerre froide ont désormais chacune leurs savants des fusées."
+        },
+        {
+          "type": "p",
+          "texte": "Ce n’est pas un hasard si les fusées de l’espace naissent des missiles. Pour lancer une bombe atomique d’un continent à l’autre, il faut une fusée capable de monter très haut et d’aller très vite ; pour placer un satellite en orbite, il en faut à peine davantage. Pendant toute la course à la Lune, la conquête spatiale restera ainsi la face pacifique et spectaculaire d’une rivalité militaire bien plus inquiétante, celle des armes nucléaires."
+        },
+        {
+          "type": "h",
+          "texte": "Bip, bip"
+        },
+        {
+          "type": "p",
+          "texte": "En URSS, le programme est confié à un homme dont le nom restera secret jusqu’à sa mort : [[Sergueï Korolev|fiche:korolev]]. Son but officiel est de construire un missile capable de porter une bombe atomique jusqu’aux États-Unis. Son rêve, c’est l’espace. Le 4 octobre 1957, sa fusée R-7 place en orbite une petite sphère d’aluminium de 58 centimètres, munie de quatre antennes : [[Spoutnik 1|evt:esp1]]."
+        },
+        {
+          "type": "p",
+          "texte": "Le premier satellite artificiel de l’histoire ne fait rien d’autre qu’émettre un signal, un « bip, bip » que les radioamateurs du monde entier peuvent capter. Mais aux États-Unis, c’est un choc. Si les Soviétiques peuvent mettre un objet en orbite, ils peuvent aussi envoyer une bombe sur New York. Et le pays qui se croyait le plus avancé du monde découvre qu’il a été devancé. Un mois plus tard, Spoutnik 2 emporte une chienne, Laïka."
+        },
+        {
+          "type": "p",
+          "texte": "Le dirigeant soviétique [[Nikita Khrouchtchev|fiche:khrouchtchev]] comprend vite l’intérêt de ces exploits. Au départ, il n’y prêtait guère attention ; devant l’écho mondial de Spoutnik, il réclame à Korolev de nouveaux records, de préférence pour les grands anniversaires du régime. L’espace devient une vitrine : chaque premier soviétique est présenté comme la preuve que le communisme mène le monde vers l’avenir. Aux États-Unis, on s’inquiète au contraire d’un retard dans l’enseignement des sciences, et le gouvernement finance massivement les écoles et les universités pour former des ingénieurs."
+        },
+        {
+          "type": "p",
+          "texte": "La riposte américaine est d’abord humiliante : en décembre 1957, la fusée Vanguard explose sur son pas de tir, devant les caméras. La presse parle de « Kaputnik ». Il faut attendre janvier 1958 pour qu’un premier satellite américain, Explorer 1, mis en orbite grâce à une fusée de von Braun, rejoigne Spoutnik. En juillet 1958, le Congrès crée une agence civile chargée de l’espace : la [[NASA|evt:esp2]]."
+        },
+        {
+          "type": "h",
+          "texte": "L’homme dans l’espace"
+        },
+        {
+          "type": "p",
+          "texte": "En avril 1959, la NASA présente à la presse ses premiers astronautes, les [[Mercury Seven|evt:esp68]], sept pilotes d’essai militaires. Ils deviennent aussitôt des héros nationaux. Le premier d’entre eux doit être le premier homme dans l’espace. Mais une fois encore, les Soviétiques sont plus rapides."
+        },
+        {
+          "type": "p",
+          "texte": "Le 12 avril 1961, un jeune lieutenant de vingt-sept ans, fils de paysans, décolle de Baïkonour, au Kazakhstan, à bord de la capsule Vostok 1. [[Youri Gagarine|evt:esp3]] fait le tour de la Terre en 108 minutes et revient vivant. Son sourire fait le tour du monde. Trois semaines plus tard, le 5 mai, l’Américain Alan Shepard effectue un saut de puce de quinze minutes, sans même atteindre l’orbite. L’écart paraît immense."
+        },
+        {
+          "type": "p",
+          "texte": "Le jeune président [[John F. Kennedy|fiche:kennedy]], élu quelques mois plus tôt, vient en outre de subir un échec cuisant : le débarquement manqué d’exilés cubains à la baie des Cochons, en avril. Il lui faut un projet capable de rendre confiance au pays et de montrer au monde la supériorité du modèle américain. Il demande à ses conseillers : où pouvons-nous battre les Soviétiques ? La réponse revient : sans doute pas en orbite autour de la Terre, où ils ont trop d’avance. Mais peut-être sur la Lune, où il faut tout inventer, pour les uns comme pour les autres."
+        },
+        {
+          "type": "citation",
+          "texte": "Je crois que cette nation devrait s’engager à atteindre l’objectif, avant la fin de cette décennie, de faire atterrir un homme sur la Lune et de le ramener sain et sauf sur la Terre.",
+          "source": "John F. Kennedy, discours devant le Congrès des États-Unis, 25 mai 1961 (traduction)."
+        },
+        {
+          "type": "p",
+          "texte": "Le 25 mai 1961, devant le Congrès, Kennedy fixe ce but. À ce moment-là, l’Amérique a passé en tout quinze minutes dans l’espace. Personne ne sait comment aller sur la Lune. Il reste un peu plus de huit ans et demi."
+        },
+        {
+          "type": "p",
+          "texte": "Un an plus tard, le 12 septembre 1962, Kennedy revient sur ce défi dans un stade de Houston, devant des dizaines de milliers d’étudiants. Il y prononce une phrase restée célèbre : « Nous choisissons d’aller sur la Lune au cours de cette décennie, et de faire les autres choses, non pas parce qu’elles sont faciles, mais parce qu’elles sont difficiles. » Le pari est désormais public. S’il échoue, ce sera aux yeux du monde entier."
+        },
+        {
+          "type": "encadre",
+          "titre": "Pourquoi la Lune ?",
+          "texte": "La science n’était pas la raison principale. Kennedy lui-même l’a reconnu en privé : dans un enregistrement de novembre 1962, on l’entend dire qu’il ne s’intéresse pas tant que cela à l’espace, et que l’enjeu est de battre les Soviétiques. Le programme Apollo est d’abord une bataille de la guerre froide, menée avec des ingénieurs au lieu de soldats.\n\nLe prix est énorme. Le programme coûte environ 25 milliards de dollars de l’époque, soit plusieurs centaines de milliards d’aujourd’hui. Au milieu des années 1960, la NASA absorbe plus de 4 % du budget fédéral américain, et le programme mobilise jusqu’à 400 000 personnes, dans l’agence et chez des milliers d’entreprises.\n\nCette dépense est contestée dès l’époque. Des militants des droits civiques, comme le pasteur Ralph Abernathy, viendront manifester près du pas de tir d’Apollo 11 pour dénoncer l’argent dépensé dans l’espace tandis que des Américains vivent dans la misère."
+        }
+      ]
+    },
+    {
+      "titre": "II – Apprendre à voler dans l’espace",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Une femme vérifie les calculs"
+        },
+        {
+          "type": "p",
+          "texte": "Le 20 février 1962, [[John Glenn|evt:esp78]] devient le premier Américain à faire le tour de la Terre, trois fois en un peu moins de cinq heures. Avant de partir, raconte-t-on, il a demandé qu’une mathématicienne de la NASA, [[Katherine Johnson|fiche:johnson]], vérifie à la main les trajectoires calculées par les nouveaux ordinateurs électroniques. Si elle dit que c’est bon, il est prêt à partir."
+        },
+        {
+          "type": "p",
+          "texte": "Ce détail en dit long. En 1962, personne ne sait vraiment comment aller sur la Lune. Il faut tout inventer : des fusées géantes, des vaisseaux capables de survivre au vide et à des températures extrêmes, des combinaisons, des ordinateurs assez petits pour tenir dans une cabine, des méthodes de navigation. Et il faut apprendre des gestes que personne n’a jamais faits."
+        },
+        {
+          "type": "h",
+          "texte": "Le choix décisif"
+        },
+        {
+          "type": "p",
+          "texte": "Une question domine les premières années : comment s’y prendre ? Fallait-il construire une fusée monstrueuse capable de se poser tout entière sur la Lune et de repartir ? Fallait-il assembler le vaisseau en orbite autour de la Terre ? Un ingénieur de la NASA, John Houbolt, défend une troisième solution, d’abord jugée folle : le [[rendez-vous en orbite lunaire|fiche:lor]]."
+        },
+        {
+          "type": "p",
+          "texte": "L’idée est d’envoyer vers la Lune un vaisseau en deux parties. Le vaisseau principal reste en orbite autour de la Lune, avec un astronaute. Un petit engin léger, le module lunaire, descend avec les deux autres, puis remonte pour rejoindre le vaisseau principal, avant d’être abandonné. Cela économise des tonnes de carburant. Mais cela suppose de réussir un rendez-vous entre deux vaisseaux, à 384 000 kilomètres de la Terre, sans aucune possibilité de secours. En 1962, la NASA finit par l’adopter."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/apollo-11/mission.svg",
+          "legende": "Le déroulement de la mission Apollo 11, du 16 au 24 juillet 1969 : le voyage aller, la descente du module lunaire, le rendez-vous en orbite autour de la Lune, puis le retour. Les distances ne sont pas à l’échelle.",
+          "credit": "Schéma HistoriAxe"
+        },
+        {
+          "type": "h",
+          "texte": "Gemini, l’école du ciel"
+        },
+        {
+          "type": "p",
+          "texte": "Pour apprendre ces gestes, la NASA lance un programme intermédiaire, Gemini, avec des capsules à deux places. Les Soviétiques ont encore un coup d’avance : le 18 mars 1965, [[Alexeï Leonov|evt:esp5]] sort de sa capsule et flotte dans le vide au bout d’un cordon. Sa combinaison gonfle tellement qu’il a le plus grand mal à rentrer : il doit en laisser échapper une partie de l’air, au risque de sa vie."
+        },
+        {
+          "type": "p",
+          "texte": "Mais de 1965 à 1966, les dix vols habités de Gemini permettent aux Américains de rattraper puis de dépasser leurs rivaux. Ils apprennent à rester deux semaines dans l’espace, à sortir de leur vaisseau, à manœuvrer pour en rejoindre un autre. En mars 1966, un pilote d’essai discret, Neil Armstrong, réussit avec David Scott le [[premier amarrage de deux engins|evt:esp91]] dans l’espace, à bord de Gemini 8."
+        },
+        {
+          "type": "p",
+          "texte": "Peu après, un propulseur se bloque et le vaisseau se met à tourner sur lui-même, de plus en plus vite, jusqu’à près d’un tour par seconde. Les deux hommes sont au bord de l’évanouissement. Armstrong garde son calme, coupe les propulseurs principaux et utilise ceux du retour pour stabiliser la capsule. La mission est écourtée, mais l’équipage est sauf. À la NASA, on retient le sang-froid du pilote."
+        },
+        {
+          "type": "p",
+          "texte": "Les sorties dans l’espace, elles, se révèlent bien plus difficiles que prévu. En apesanteur, le moindre geste fait tourner le corps dans l’autre sens ; serrer un boulon devient un exploit. Plusieurs astronautes rentrent épuisés, la visière couverte de buée, le cœur battant à toute allure. Il faut attendre Gemini 12, en novembre 1966, pour que Buzz Aldrin, grâce à des poignées, des cales pour les pieds et un entraînement sous l’eau, dans une piscine, montre qu’on peut travailler longtemps hors du vaisseau sans s’épuiser."
+        },
+        {
+          "type": "h",
+          "texte": "Le feu"
+        },
+        {
+          "type": "p",
+          "texte": "Le programme Apollo doit commencer en 1967. Le 27 janvier, trois astronautes, Gus Grissom, Ed White et Roger Chaffee, s’installent dans leur capsule, au sommet de la fusée, pour une répétition au sol. La cabine est remplie d’oxygène pur, sous pression. Une étincelle jaillit d’un fil électrique. En quelques secondes, tout s’embrase. La porte, qui s’ouvre vers l’intérieur, ne peut pas être poussée contre la pression. Les trois hommes meurent asphyxiés. C’est l’[[incendie d’Apollo 1|evt:esp95]]."
+        },
+        {
+          "type": "p",
+          "texte": "Le programme s’arrête pendant vingt mois. La capsule est entièrement revue : nouvelle porte, matériaux ininflammables, atmosphère moins dangereuse au sol. Beaucoup, à la NASA, diront plus tard que sans ce drame, d’autres équipages seraient morts dans l’espace. Mais le délai fixé par Kennedy, lui, n’a pas bougé. Kennedy est mort, assassiné à Dallas en novembre 1963. Sa promesse est devenue un devoir de mémoire."
+        },
+        {
+          "type": "h",
+          "texte": "Noël autour de la Lune"
+        },
+        {
+          "type": "p",
+          "texte": "En octobre 1968, Apollo 7 vole enfin, autour de la Terre. Puis la NASA prend un risque immense. Des rumeurs annoncent que les Soviétiques préparent un vol habité autour de la Lune. Le module lunaire n’est pas prêt. Alors on décide d’envoyer le vaisseau seul, avec trois hommes, faire le tour de la Lune."
+        },
+        {
+          "type": "p",
+          "texte": "Le 21 décembre 1968, Frank Borman, Jim Lovell et Bill Anders quittent la Terre à bord d’[[Apollo 8|evt:esp6]]. Ce sont les premiers hommes à échapper à l’attraction terrestre et à voir la face cachée de la Lune. Le 24 décembre, en tournant autour d’elle, ils voient la Terre se lever au-dessus de l’horizon lunaire, petite boule bleue et blanche dans le noir. Anders prend une photographie qui deviendra l’une des plus célèbres du siècle, [[Earthrise|fiche:earthrise]]. Le soir de Noël, les trois hommes lisent à la télévision les premiers versets de la Genèse."
+        },
+        {
+          "type": "p",
+          "texte": "Au printemps 1969, Apollo 9 teste le module lunaire autour de la Terre, et Apollo 10 répète toute la mission autour de la Lune, en descendant jusqu’à une quinzaine de kilomètres de la surface, sans se poser. Tout est prêt. Il ne reste plus qu’à y aller."
+        },
+        {
+          "type": "encadre",
+          "titre": "Et les Soviétiques ?",
+          "texte": "Pendant longtemps, l’URSS a nié avoir voulu envoyer des hommes sur la Lune. On sait aujourd’hui qu’elle avait deux programmes : l’un pour faire le tour de la Lune, l’autre pour s’y poser, avec une fusée géante, la N1.\n\nMais le programme soviétique souffre de rivalités entre bureaux d’études, de moyens dispersés, et d’une perte terrible : Sergueï Korolev meurt en janvier 1966, lors d’une opération chirurgicale. La N1, avec ses trente moteurs au premier étage, échoue à chacun de ses quatre lancements, entre 1969 et 1972. Le 3 juillet 1969, deux semaines avant Apollo 11, l’une d’elles explose sur son pas de tir, à Baïkonour, et le détruit.\n\nLe programme lunaire habité soviétique est abandonné dans les années 1970, dans le plus grand secret. L’URSS se tourne vers les stations spatiales en orbite autour de la Terre, un domaine où elle excellera."
+        }
+      ]
+    },
+    {
+      "titre": "III – Le départ",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Trois hommes"
+        },
+        {
+          "type": "p",
+          "texte": "L’équipage d’Apollo 11 n’a pas été choisi pour marcher sur la Lune. Il l’a été selon le tour de rôle des équipages, et c’est le succès des missions précédentes qui lui a donné la chance d’être le premier. Trois hommes, nés tous les trois en 1930, d’anciens pilotes militaires."
+        },
+        {
+          "type": "p",
+          "texte": "Le commandant, [[Neil Armstrong|evt:pan_us_narmstrong]], trente-huit ans, est un civil, ancien pilote de chasse de la marine pendant la guerre de Corée, puis pilote d’essai d’avions-fusées. Il est réservé, peu bavard, d’une maîtrise de soi légendaire. Le pilote du module lunaire, [[Buzz Aldrin|fiche:aldrin]], est un ancien pilote de chasse de l’armée de l’air, docteur du MIT, spécialiste justement des rendez-vous en orbite. Le pilote du module de commande, [[Michael Collins|fiche:collins]], restera en orbite autour de la Lune pendant que les deux autres descendront."
+        },
+        {
+          "type": "p",
+          "texte": "Qui sortira le premier ? Lors des sorties de Gemini, c’était généralement le pilote, et non le commandant, qui quittait la capsule. Aldrin s’attendait peut-être à être le premier. Mais dans le module lunaire, la porte s’ouvre du côté du commandant. Et la NASA tranche : ce sera Armstrong. Les raisons de ce choix restent discutées : la place dans la cabine, le rang du commandant, peut-être aussi la personnalité calme d’Armstrong."
+        },
+        {
+          "type": "p",
+          "texte": "Pendant les mois qui précèdent le départ, l’équipage s’entraîne parfois quatorze heures par jour. Les simulateurs reproduisent la cabine et le paysage lunaire à partir de maquettes filmées. Les contrôleurs de Houston, de leur côté, affrontent des pannes imaginées par les instructeurs, qui inventent sans cesse de nouvelles catastrophes. Lors d’une de ces répétitions, quelques semaines avant le vol, une fausse alarme d’ordinateur conduit l’équipe à interrompre une descente simulée sans nécessité. Cette erreur pousse les contrôleurs à étudier toutes les alarmes possibles : elle leur servira le jour venu."
+        },
+        {
+          "type": "p",
+          "texte": "La vie des familles est bouleversée. Les épouses des astronautes, très présentes dans les magazines, doivent sourire devant les photographes en cachant leur inquiétude. Chacune sait que la mission peut mal tourner. Les journalistes campent devant les maisons de Houston. Pour les enfants, le père est un héros national, mais aussi un homme souvent absent, accaparé par un entraînement sans fin."
+        },
+        {
+          "type": "h",
+          "texte": "La plus grande machine jamais construite"
+        },
+        {
+          "type": "p",
+          "texte": "Le 16 juillet 1969, au petit matin, les trois hommes montent dans un ascenseur jusqu’au sommet de la [[Saturn V|fiche:saturn]], la fusée conçue par l’équipe de von Braun. Elle mesure 110 mètres, plus haut que les tours de Notre-Dame de Paris, et pèse près de 3 000 tonnes au décollage, pour l’essentiel du carburant. Son premier étage, avec ses cinq moteurs, brûle en deux minutes et demie plus de deux mille tonnes de carburant."
+        },
+        {
+          "type": "figure",
+          "src": "assets/recits/apollo-11/saturn-v.svg",
+          "legende": "La fusée Saturn V et ses trois étages, surmontés du vaisseau Apollo. À la même échelle, les tours de Notre-Dame de Paris (69 mètres) et la statue de la Liberté avec son socle (93 mètres).",
+          "credit": "Schéma HistoriAxe"
+        },
+        {
+          "type": "p",
+          "texte": "Autour du centre spatial Kennedy, en Floride, près d’un million de personnes se sont installées sur les plages et le long des routes. Parmi les invités, des centaines de personnalités, l’ancien président Lyndon Johnson, et un vieil homme : l’aviateur Charles Lindbergh, qui avait traversé seul l’Atlantique quarante-deux ans plus tôt. À 9 h 32, heure de Floride, les moteurs s’allument. Pendant quelques secondes, la fusée semble ne pas bouger, retenue par des pinces. Puis elle s’élève, dans un grondement qui fait trembler le sol à des kilomètres."
+        },
+        {
+          "type": "p",
+          "texte": "Douze minutes plus tard, Apollo 11 est en orbite autour de la Terre. Après un tour et demi, le troisième étage se rallume et lance le vaisseau vers la Lune, à près de 40 000 kilomètres à l’heure. Les astronautes séparent alors leur vaisseau, le *Columbia*, du reste de la fusée, se retournent et vont chercher le module lunaire, l’*Eagle*, rangé sous eux, pour l’arrimer à leur nez. Le voyage commence."
+        },
+        {
+          "type": "p",
+          "texte": "Pour piloter le vaisseau, les astronautes disposent d’un ordinateur de bord et d’un sextant, comme les navigateurs d’autrefois : en visant des étoiles, ils vérifient la position calculée par l’ordinateur. Au sol, de grandes antennes réparties autour du globe, en Californie, en Espagne et en Australie, suivent le vaisseau sans interruption pendant que la Terre tourne. C’est ainsi que Houston peut calculer, au mètre près, les corrections de trajectoire."
+        },
+        {
+          "type": "h",
+          "texte": "Trois jours dans le vide"
+        },
+        {
+          "type": "p",
+          "texte": "Le trajet dure trois jours. Les astronautes vivent dans le module de commande, guère plus grand que l’intérieur d’une voiture. Ils mangent des aliments lyophilisés réhydratés avec un pistolet à eau, font tourner lentement le vaisseau pour que le soleil le chauffe de façon égale, et transmettent des images à la télévision. La Terre rapetisse dans les hublots."
+        },
+        {
+          "type": "p",
+          "texte": "Ils ne sont pas tout à fait seuls. Le 13 juillet, l’URSS a lancé vers la Lune une sonde automatique, [[Luna 15|fiche:luna15]], qui doit s’y poser, prélever un peu de sol et le ramener sur Terre, peut-être avant les Américains. Pour éviter tout risque de collision, les Soviétiques communiquent même, fait rarissime, la trajectoire de leur sonde à la NASA."
+        },
+        {
+          "type": "p",
+          "texte": "Le 19 juillet, Apollo 11 passe derrière la Lune. Pour la première fois, il est coupé de la Terre : la Lune bloque les ondes radio. C’est là, sans que Houston puisse rien voir ni rien faire, que le moteur doit s’allumer pour freiner le vaisseau et le placer en orbite. S’il ne s’allume pas, ou trop longtemps, la mission est perdue. Quand le vaisseau réapparaît, la voix d’Armstrong annonce que tout s’est bien passé. Le lendemain, deux hommes vont tenter de se poser."
+        },
+        {
+          "type": "encadre",
+          "titre": "Les vrais héros étaient-ils au sol ?",
+          "texte": "Trois astronautes, mais des centaines de milliers de personnes derrière eux. Le centre de contrôle de la mission, à Houston, rassemble des équipes de contrôleurs souvent très jeunes, en moyenne moins de trente ans, qui surveillent chaque système du vaisseau. Ils ne parlent aux astronautes que par la voix d’un seul d’entre eux, le CAPCOM, lui-même astronaute.\n\nLes ordinateurs de bord, d’une puissance dérisoire selon nos critères, ont été programmés au laboratoire d’instrumentation du MIT. L’équipe chargée du logiciel de vol est dirigée par une jeune mathématicienne, [[Margaret Hamilton|fiche:hamilton]], qui contribue à inventer l’expression de « génie logiciel ».\n\nDes milliers d’ouvrières ont aussi tissé à la main la mémoire des ordinateurs, en faisant passer des fils de cuivre à travers de minuscules anneaux magnétiques. D’autres ont cousu les combinaisons, couche par couche. Le succès d’Apollo est d’abord celui d’une immense organisation."
+        }
+      ]
+    },
+    {
+      "titre": "IV – « L’Aigle s’est posé »",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "La descente"
+        },
+        {
+          "type": "p",
+          "texte": "Le 20 juillet, Armstrong et Aldrin passent dans l’*Eagle*. Collins sépare les deux vaisseaux et observe le module lunaire qui s’éloigne, pattes dépliées. « L’Aigle a des ailes », annonce Armstrong. Derrière la Lune, le moteur de descente s’allume. L’engin entame une descente d’une douzaine de minutes vers la [[mer de la Tranquillité|fiche:tranquillite]], une vaste plaine choisie pour son terrain réputé lisse."
+        },
+        {
+          "type": "p",
+          "texte": "Très vite, Armstrong remarque que les repères au sol défilent un peu trop tôt : ils vont se poser plusieurs kilomètres plus loin que prévu. Puis viennent les alarmes. Code 1202, puis 1201. L’ordinateur signale qu’il est surchargé et qu’il doit abandonner certaines tâches. Faut-il interrompre la descente ?"
+        },
+        {
+          "type": "p",
+          "texte": "À Houston, le contrôleur chargé du guidage, Steve Bales, vingt-six ans, se tourne vers un ingénieur de son équipe, Jack Garman, qui a dressé une liste de toutes les alarmes possibles. Garman sait que celle-ci signifie que l’ordinateur, trop sollicité, se débarrasse des calculs secondaires pour garder les plus importants. Tant qu’elle ne revient pas sans cesse, on peut continuer. En quelques secondes, Bales lance : « On continue ! » Le message est transmis à l’équipage. La descente se poursuit."
+        },
+        {
+          "type": "p",
+          "texte": "Dans la cabine, Armstrong et Aldrin ignorent tout de ce débat. Ils savent seulement que Houston leur a dit de continuer, et ils font confiance au sol. Les alarmes reviennent encore à plusieurs reprises pendant la descente, et chaque fois, la réponse est la même. Plus tard, Steve Bales recevra, au nom de toute son équipe, une distinction des mains du président Nixon. Il dira toujours que le mérite revenait d’abord à ceux qui avaient étudié les alarmes avant le vol."
+        },
+        {
+          "type": "h",
+          "texte": "Trente secondes"
+        },
+        {
+          "type": "p",
+          "texte": "À quelques centaines de mètres du sol, Armstrong peut enfin regarder dehors. Ce qu’il voit ne lui plaît pas : l’ordinateur les conduit vers un grand cratère, entouré de blocs de roche. Se poser là, c’est risquer de basculer. Il prend les commandes en semi-manuel et fait voler l’*Eagle* à l’horizontale, comme un hélicoptère, au-dessus des rochers. À côté de lui, Aldrin lit à haute voix l’altitude et la vitesse."
+        },
+        {
+          "type": "p",
+          "texte": "À Houston, l’angoisse monte. Le module lunaire n’emporte qu’une réserve limitée de carburant. Quand elle sera presque épuisée, il faudra choisir entre se poser immédiatement et allumer le moteur de remontée pour fuir. La voix du [[CAPCOM|fiche:capcom]], l’astronaute Charlie Duke, annonce : « Soixante secondes. » Armstrong cherche toujours. Puis : « Trente secondes. » Dans la salle, plus personne ne parle."
+        },
+        {
+          "type": "p",
+          "texte": "Enfin, Armstrong trouve une zone dégagée. Le moteur soulève un nuage de poussière qui masque le sol. Aldrin annonce : « Voyant de contact. » Les longues sondes fixées sous les pieds de l’engin ont touché la surface. Le moteur s’arrête. Il est 20 h 17, temps universel, le 20 juillet 1969. Après un court silence, la voix calme d’Armstrong arrive à Houston :"
+        },
+        {
+          "type": "citation",
+          "texte": "Houston, ici la base de la Tranquillité. L’Aigle s’est posé.",
+          "source": "Neil Armstrong, transmission radio, 20 juillet 1969, 20 h 17 temps universel (« Houston, Tranquility Base here. The Eagle has landed. »)."
+        },
+        {
+          "type": "p",
+          "texte": "Charlie Duke, si ému qu’il bafouille le nom de la base, répond que toute la salle était en train de « devenir bleue » et respire à nouveau. On saura plus tard qu’il restait peut-être moins d’une minute de carburant utilisable. Les deux hommes, eux, n’ont pas le temps de se féliciter. Ils doivent d’abord vérifier que le module peut repartir en urgence, si besoin."
+        },
+        {
+          "type": "p",
+          "texte": "L’*Eagle* s’est posé à plusieurs kilomètres du point prévu, si bien que personne, ni à bord ni à Houston, ne sait exactement où il se trouve. Collins, en passant au-dessus de la zone, cherche le module à travers son télescope, sans jamais le trouver. Il faudra attendre l’analyse des données, et, quarante ans plus tard, les photographies d’une sonde en orbite, pour situer précisément le site d’alunissage, aujourd’hui appelé la base de la Tranquillité."
+        },
+        {
+          "type": "encadre",
+          "titre": "Les alarmes 1202 : que s’est-il passé ?",
+          "texte": "L’ordinateur de guidage d’Apollo, conçu au MIT, disposait d’une mémoire minuscule : l’équivalent de quelques dizaines de kilo-octets, des millions de fois moins qu’un téléphone d’aujourd’hui. Il devait pourtant calculer en temps réel la trajectoire de la descente.\n\nPendant la descente d’Apollo 11, une erreur de procédure lui a fait traiter en plus des données inutiles venues du radar de rendez-vous, qui ne servait qu’à la remontée. Surchargé, il a déclenché des alarmes. Mais ses programmeurs l’avaient conçu pour, dans ce cas, abandonner les tâches les moins urgentes et redémarrer en conservant les essentielles.\n\nC’est cette conception, due en partie à l’équipe de Margaret Hamilton, qui a sauvé l’alunissage. Les explications techniques détaillées de la surcharge varient cependant selon les ingénieurs qui les ont racontées."
+        },
+        {
+          "type": "h",
+          "texte": "Le pain et le vin"
+        },
+        {
+          "type": "p",
+          "texte": "Le programme prévoit une période de repos avant la sortie. Personne, évidemment, n’a envie de dormir. L’équipage demande à avancer la sortie de plusieurs heures. Pendant les préparatifs, Aldrin, presbytérien fervent, célèbre en privé une communion, avec un peu de pain et de vin apportés de sa paroisse. Il n’en dit rien à la radio : la NASA, poursuivie en justice après la lecture de la Genèse par Apollo 8, souhaite rester discrète sur la religion."
+        },
+        {
+          "type": "p",
+          "texte": "Enfiler les combinaisons, les sacs à dos de survie, les gants, les casques, dans une cabine aussi étroite, prend des heures. Il faut ensuite vider l’air de la cabine. Puis Armstrong ouvre l’écoutille, se met à genoux et recule à quatre pattes sur la petite plateforme, guidé par Aldrin. Il descend l’échelle. Sur l’un des montants, il tire une poignée qui déploie une caméra de télévision. Sur Terre, les écrans s’allument."
+        }
+      ]
+    },
+    {
+      "titre": "V – Un petit pas",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "La phrase"
+        },
+        {
+          "type": "p",
+          "texte": "L’image est floue, en noir et blanc, et d’abord à l’envers. On distingue une silhouette blanche qui descend lentement une échelle. Armstrong s’arrête sur le dernier barreau, saute sur le large pied du module, puis décrit le sol : une poudre très fine, presque comme du charbon de bois. Puis il pose le pied gauche sur la Lune. Il est 2 h 56, temps universel, le 21 juillet 1969 ; en Amérique, c’est encore le soir du 20, et en France, le milieu de la nuit."
+        },
+        {
+          "type": "citation",
+          "texte": "C’est un petit pas pour un homme, un bond de géant pour l’humanité.",
+          "source": "Neil Armstrong, 21 juillet 1969, 2 h 56 temps universel (« That’s one small step for [a] man, one giant leap for mankind. »)."
+        },
+        {
+          "type": "p",
+          "texte": "Armstrong a toujours affirmé qu’il avait dit « un homme » (*a man*), mais l’article n’est pas audible dans l’enregistrement. Sans lui, la phrase perd un peu de son sens : « l’homme » et « l’humanité » signifient presque la même chose en anglais. Les spécialistes du son en discutent encore. Armstrong, lui, disait avec humour qu’il espérait que l’histoire lui accorderait cet article."
+        },
+        {
+          "type": "p",
+          "texte": "Une vingtaine de minutes plus tard, Aldrin le rejoint. Il regarde autour de lui et trouve deux mots : « Magnifique désolation. » Le ciel est noir, même en plein jour. Le sol est gris, semé de petits cratères. Il n’y a aucun bruit, aucune odeur, aucune vie. La Terre brille au-dessus d’eux, à 384 000 kilomètres."
+        },
+        {
+          "type": "h",
+          "texte": "Deux heures et demie sur la Lune"
+        },
+        {
+          "type": "p",
+          "texte": "La sortie dure environ deux heures et demie. Les deux hommes apprennent à se déplacer dans une gravité six fois plus faible que sur Terre, en sautillant comme des kangourous. Ils plantent un drapeau américain, maintenu déplié par une tringle horizontale, car il n’y a pas de vent. Ils dévoilent une plaque fixée sur l’échelle, qui porte cette inscription : « Ici, des hommes de la planète Terre ont posé le pied pour la première fois sur la Lune, juillet 1969 après J.-C. Nous sommes venus en paix au nom de toute l’humanité. »"
+        },
+        {
+          "type": "p",
+          "texte": "Puis le président Richard Nixon leur parle depuis la Maison-Blanche, par téléphone, dans ce qu’il appelle « le plus historique coup de téléphone jamais passé ». Les astronautes déposent ensuite leurs instruments : un sismomètre pour écouter les tremblements de la Lune, une feuille d’aluminium pour piéger les particules du vent solaire, et un [[réflecteur laser|fiche:reflecteur]], qui sert encore aujourd’hui à mesurer la distance entre la Terre et la Lune."
+        },
+        {
+          "type": "p",
+          "texte": "Ils ramassent surtout des pierres : 21,5 kilogrammes de roches et de poussière lunaires, que les scientifiques attendent avec impatience. Ils prennent des photographies. Comme c’est Armstrong qui tient le plus souvent l’appareil, il existe très peu de photos de lui sur la Lune : la plupart des images célèbres de cette journée montrent Aldrin. Dans la visière de son casque, on aperçoit le reflet d’Armstrong, minuscule."
+        },
+        {
+          "type": "p",
+          "texte": "Le travail est épuisant. Les combinaisons, rigides, pèsent plus de quatre-vingts kilogrammes sur Terre ; sur la Lune, elles en pèsent six fois moins, mais chaque mouvement des mains demande un effort contre la pression des gants. La poussière, très fine et coupante, s’accroche partout. Ramenée dans la cabine, elle dégage une odeur que les deux hommes comparent à de la poudre à canon brûlée. Houston, qui surveille leur rythme cardiaque, presse les astronautes de respecter le programme."
+        },
+        {
+          "type": "p",
+          "texte": "Les deux hommes laissent aussi des objets : un disque de silicium portant des messages de dirigeants du monde entier, des médailles en hommage à Gagarine et à Komarov, deux cosmonautes soviétiques morts, et un insigne d’Apollo 1, en souvenir de Grissom, White et Chaffee. Puis ils remontent dans le module. Ils ont marché sur la Lune, mais il leur reste à en repartir."
+        },
+        {
+          "type": "h",
+          "texte": "L’homme le plus seul de l’univers"
+        },
+        {
+          "type": "p",
+          "texte": "Pendant ce temps, Michael Collins tourne autour de la Lune dans le *Columbia*, à une centaine de kilomètres d’altitude. Toutes les deux heures, il passe derrière elle, et pendant trois quarts d’heure, il est coupé de tout contact avec les autres humains. Il racontera plus tard qu’il ne s’est pas senti angoissé, mais plutôt heureux, conscient d’être seul comme aucun homme ne l’avait été. Sa grande crainte était de devoir rentrer sans ses deux compagnons."
+        },
+        {
+          "type": "p",
+          "texte": "Car tout dépend maintenant d’un seul moteur, celui de l’étage de remontée du module lunaire. Il n’a pas de secours. S’il ne s’allume pas, Armstrong et Aldrin mourront sur la Lune. La Maison-Blanche a même fait préparer un discours au cas où. Pour aggraver les choses, en se déplaçant dans la cabine, l’un des deux hommes a cassé un petit disjoncteur qui commande l’allumage du moteur. Aldrin le remplace en enfonçant dans le trou… un feutre."
+        },
+        {
+          "type": "citation",
+          "texte": "Le destin a voulu que les hommes partis sur la Lune pour l’explorer en paix restent sur la Lune pour y reposer en paix.",
+          "source": "William Safire, discours préparé pour le président Nixon en cas d’échec de la mission, 18 juillet 1969 (traduction). Il ne fut jamais prononcé."
+        },
+        {
+          "type": "p",
+          "texte": "Le 21 juillet, après une vingtaine d’heures passées sur la Lune, le moteur de remontée s’allume. L’étage supérieur de l’*Eagle* s’arrache du sol, laissant sur place le reste du module. Aldrin voit le drapeau tomber, renversé par le souffle. Quelques heures plus tard, les deux vaisseaux se retrouvent et s’arriment. Collins, soulagé, accueille ses compagnons. L’*Eagle* est abandonné en orbite. Le même jour, la sonde soviétique Luna 15 s’écrase sur la Lune, à quelques centaines de kilomètres de là."
+        },
+        {
+          "type": "h",
+          "texte": "Le retour"
+        },
+        {
+          "type": "p",
+          "texte": "Le 24 juillet, après deux jours et demi de voyage, le module de commande entre dans l’atmosphère à près de 40 000 kilomètres à l’heure. Son bouclier thermique chauffe à plusieurs milliers de degrés. Trois grands parachutes s’ouvrent, et la capsule tombe dans l’océan Pacifique, au sud-ouest d’Hawaï, non loin du porte-avions *Hornet*."
+        },
+        {
+          "type": "p",
+          "texte": "Personne ne sait alors avec certitude si la Lune abrite des microbes dangereux. Les astronautes enfilent donc des combinaisons d’isolement avant d’être hissés à bord, puis sont enfermés dans une caravane étanche, la [[quarantaine|fiche:quarantaine]], d’où ils saluent le président Nixon à travers une vitre. Ils ne retrouveront leurs familles qu’après trois semaines d’isolement. Le 24 juillet 1969, l’objectif de Kennedy est atteint, avec cinq mois d’avance."
+        },
+        {
+          "type": "p",
+          "texte": "Commence alors une tournée triomphale. Libérés de la quarantaine, les trois astronautes défilent à New York sous une pluie de confettis, puis entreprennent un voyage de quarante-cinq jours dans vingt-quatre pays. Ils passent par Paris en octobre 1969, où ils sont reçus par le président Georges Pompidou. Partout, des foules immenses les acclament. Pour beaucoup, ils ne sont pas seulement des Américains, mais les représentants de toute l’humanité, comme l’annonçait la plaque laissée sur la Lune."
+        },
+        {
+          "type": "encadre",
+          "titre": "Un spectacle planétaire",
+          "texte": "Le premier pas sur la Lune est l’un des premiers grands événements suivis en direct par toute la planète. Les images, captées par de grandes antennes en Australie et aux États-Unis, sont retransmises dans des dizaines de pays. On estime qu’environ six cents millions de personnes l’ont regardé à la télévision, soit à peu près un habitant de la Terre sur cinq. Le chiffre, souvent cité, est difficile à vérifier.\n\nEn France, l’ORTF organise une longue nuit de direct, et les familles qui ont un téléviseur veillent jusqu’au petit matin. Dans d’autres pays, la diffusion est limitée : en URSS, la télévision ne montre que de courts extraits, plus tard.\n\nLes enregistrements originaux de meilleure qualité, conservés sur des bandes magnétiques, ont été effacés et réutilisés par la NASA dans les années 1980. Les images que l’on voit aujourd’hui ont été restaurées à partir des copies des chaînes de télévision."
+        }
+      ]
+    },
+    {
+      "titre": "Épilogue – Et après ?",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Douze hommes"
+        },
+        {
+          "type": "p",
+          "texte": "Apollo 11 n’est que le début. En novembre 1969, Apollo 12 se pose avec une grande précision à côté d’une sonde américaine arrivée deux ans plus tôt. En avril 1970, l’explosion d’un réservoir d’oxygène à bord d’[[Apollo 13|evt:esp8]] transforme la mission en lutte pour la survie : l’équipage utilise le module lunaire comme canot de sauvetage et revient de justesse sur Terre. Puis viennent Apollo 14, 15, 16 et 17, de plus en plus longues et scientifiques, avec une voiture électrique, la jeep lunaire, pour parcourir des dizaines de kilomètres."
+        },
+        {
+          "type": "p",
+          "texte": "En décembre 1972, [[Apollo 17|evt:esp112]] emporte pour la première fois un scientifique, le géologue Harrison Schmitt. Le dernier homme à quitter la Lune est le commandant de la mission, Eugene Cernan. En tout, douze hommes, tous américains, ont marché sur la Lune entre 1969 et 1972. Depuis, personne n’y est retourné. Les dernières missions prévues ont été annulées : le public se lasse, la guerre du Vietnam coûte cher, et la course est gagnée."
+        },
+        {
+          "type": "p",
+          "texte": "La guerre froide elle-même s’apaise dans l’espace. En juillet 1975, un vaisseau Apollo et un vaisseau Soyouz soviétique [[s’arriment en orbite|evt:esp149]]. Les équipages se serrent la main à travers l’écoutille. Les rivaux deviennent partenaires, et ce partenariat mènera, vingt-cinq ans plus tard, à la Station spatiale internationale."
+        },
+        {
+          "type": "h",
+          "texte": "Trois destins"
+        },
+        {
+          "type": "p",
+          "texte": "Les trois hommes d’Apollo 11 ne retourneront jamais dans l’espace. Après une tournée mondiale triomphale, Armstrong fuit la célébrité. Il enseigne l’ingénierie aérospatiale à l’université de Cincinnati, vit dans une ferme de l’Ohio, refuse presque toutes les interviews et les autographes. Il meurt en 2012. Aldrin connaît des années difficiles, la dépression et l’alcool, avant de devenir un infatigable défenseur de l’exploration de Mars. Collins dirige le musée national de l’Air et de l’Espace, à Washington, et écrit l’un des plus beaux livres de souvenirs d’astronaute. Il meurt en 2021."
+        },
+        {
+          "type": "p",
+          "texte": "Le directeur de la NASA, Thomas Paine, avait affirmé en 1969 que l’homme marcherait sur Mars avant la fin du siècle. Il n’en a rien été. Dès 1970, le budget de l’agence diminue fortement. La navette spatiale, puis les stations en orbite terrestre, remplacent les grands voyages lointains. Les ingénieurs qui avaient construit la Saturn V partent à la retraite, et une partie de leur savoir-faire se perd : quand la NASA voudra retourner sur la Lune, il faudra presque tout réapprendre."
+        },
+        {
+          "type": "h",
+          "texte": "« On n’y est jamais allés » ?"
+        },
+        {
+          "type": "p",
+          "texte": "Depuis les années 1970, une partie du public croit que les missions Apollo ont été tournées en studio. Les « preuves » avancées, comme le drapeau qui « flotte » ou l’absence d’étoiles sur les photos, s’expliquent toutes très simplement : une tringle tient le drapeau, et les étoiles sont trop faibles pour apparaître sur des photos prises en plein soleil. Surtout, il existe des preuves que nul ne peut fabriquer : les 382 kilogrammes de roches rapportées par les six missions, étudiées par des laboratoires du monde entier, les réflecteurs laser toujours utilisés, et les photographies des sites d’alunissage prises depuis l’orbite lunaire par des sondes des années 2000. Les Soviétiques, qui suivaient les missions avec leurs propres antennes, n’ont jamais contesté le succès de leurs rivaux."
+        },
+        {
+          "type": "h",
+          "texte": "Ce qu’Apollo a changé"
+        },
+        {
+          "type": "p",
+          "texte": "Les roches lunaires ont permis de comprendre l’histoire de la Lune : elle serait née d’une collision géante entre la jeune Terre et un autre astre, il y a environ 4,5 milliards d’années. Le programme a accéléré le développement des circuits intégrés, de l’informatique embarquée et des méthodes de gestion de grands projets. Il a aussi, de façon inattendue, changé le regard des hommes sur leur propre planète : les photos de la Terre vue de l’espace, comme *Earthrise*, ont nourri dès les années 1970 la prise de conscience écologique."
+        },
+        {
+          "type": "p",
+          "texte": "On prête aussi au programme bien des inventions qui ne lui doivent rien : la poêle antiadhésive, le Velcro ou le Tang, une boisson en poudre, existaient avant Apollo. Les retombées réelles sont moins spectaculaires mais plus profondes : des milliers d’ingénieurs et de scientifiques formés, des progrès dans les matériaux, l’électronique, la médecine de l’espace ou la fiabilité des systèmes complexes. Surtout, Apollo a prouvé qu’une société pouvait, par un effort collectif organisé, accomplir en moins de dix ans ce qui semblait impossible."
+        },
+        {
+          "type": "p",
+          "texte": "Plus d’un demi-siècle plus tard, plusieurs pays, dont les États-Unis avec le programme Artemis et la Chine, préparent le retour de l’homme sur la Lune, pour y rester cette fois. Mais l’été 1969 garde quelque chose d’unique. Pendant quelques heures, malgré la guerre du Vietnam, la guerre froide et toutes les divisions du monde, une grande partie de l’humanité a regardé le même écran, et retenu son souffle en même temps."
+        }
+      ]
+    }
+  ],
+  "fiches": {
+    "vonbraun": {
+      "titre": "Wernher von Braun",
+      "texte": "Un ingénieur allemand (1912-1977), passionné de fusées depuis l’adolescence. Membre du parti nazi et officier SS, il dirige le développement de la V2, fabriquée par des déportés. Emmené aux États-Unis en 1945, il conçoit les fusées des premiers satellites américains, puis la Saturn V, et devient une vedette de la conquête spatiale. Son passé reste aujourd’hui très controversé."
+    },
+    "korolev": {
+      "titre": "Sergueï Korolev",
+      "texte": "Un ingénieur soviétique (1907-1966), le « constructeur en chef » du programme spatial de l’URSS. Arrêté lors des purges de Staline en 1938, il passe plusieurs années dans des camps et des bureaux d’études-prisons. Libéré, il conçoit la fusée R-7, qui lance Spoutnik et Gagarine. Son identité est tenue secrète jusqu’à sa mort, en janvier 1966, au cours d’une opération chirurgicale."
+    },
+    "johnson": {
+      "titre": "Katherine Johnson",
+      "texte": "Une mathématicienne américaine (1918-2020), employée au centre de recherche de Langley, en Virginie. Afro-américaine dans une Amérique encore ségréguée, elle calcule à la main les trajectoires des premiers vols habités, dont ceux de Shepard et de Glenn, puis participe aux calculs des missions Apollo. Son histoire a été popularisée par le film *Les Figures de l’ombre* (2016)."
+    },
+    "lor": {
+      "titre": "Le rendez-vous en orbite lunaire",
+      "texte": "La méthode choisie en 1962 par la NASA pour aller sur la Lune. Un vaisseau principal reste en orbite autour de la Lune, tandis qu’un petit module lunaire descend se poser, puis remonte le rejoindre. On évite ainsi d’emporter le carburant nécessaire pour faire décoller tout le vaisseau depuis la Lune. Le principe avait été imaginé dès les années 1910-1920 par des pionniers de l’astronautique."
+    },
+    "aldrin": {
+      "titre": "Buzz Aldrin",
+      "texte": "Edwin « Buzz » Aldrin, né en 1930 dans le New Jersey, pilote de chasse pendant la guerre de Corée, puis docteur du Massachusetts Institute of Technology (MIT), avec une thèse sur les rendez-vous orbitaux. Lors de Gemini 12, en 1966, il démontre qu’un astronaute peut travailler longtemps hors de son vaisseau. Second homme à marcher sur la Lune, il a ensuite fait officiellement de son surnom son prénom."
+    },
+    "collins": {
+      "titre": "Michael Collins",
+      "texte": "Un astronaute américain (1930-2021), né à Rome, où son père, officier, était en poste. Pilote d’essai, il vole sur Gemini 10 en 1966, avant d’être pilote du module de commande d’Apollo 11. Il dirige ensuite le musée national de l’Air et de l’Espace de la Smithsonian, à Washington, et publie en 1974 ses souvenirs, *Carrying the Fire*."
+    },
+    "saturn": {
+      "titre": "La fusée Saturn V",
+      "texte": "La fusée géante du programme Apollo, conçue sous la direction de Wernher von Braun. Haute de 110 mètres, elle compte trois étages ; le premier, avec ses cinq moteurs F-1, développe une poussée d’environ 3 400 tonnes. Elle a volé treize fois, de 1967 à 1973, sans jamais perdre de charge utile. Elle reste, avec quelques fusées récentes, l’une des plus puissantes jamais construites."
+    },
+    "hamilton": {
+      "titre": "Margaret Hamilton",
+      "texte": "Une informaticienne américaine, née en 1936, qui dirige au laboratoire d’instrumentation du MIT l’équipe chargée du logiciel de vol des vaisseaux Apollo. Elle contribue à faire reconnaître la programmation comme une véritable discipline d’ingénieur, le « génie logiciel ». Une photographie célèbre la montre à côté d’une pile de listings de programmes aussi haute qu’elle."
+    },
+    "tranquillite": {
+      "titre": "La mer de la Tranquillité",
+      "texte": "Une vaste plaine sombre de la face visible de la Lune, formée de laves solidifiées il y a plus de trois milliards d’années. Les astronomes du XVIIe siècle ont appelé « mers » ces zones sombres, qu’ils croyaient remplies d’eau. Elle a été choisie pour Apollo 11 parce qu’elle paraissait relativement plate et dégagée, après l’étude des photos des sondes automatiques."
+    },
+    "reflecteur": {
+      "titre": "Le réflecteur laser",
+      "texte": "Un panneau de petits prismes déposé sur la Lune par Apollo 11, puis par Apollo 14 et 15, et par deux engins soviétiques. Depuis la Terre, des observatoires, dont celui de la Côte d’Azur, à Grasse, y envoient des tirs de laser et mesurent le temps du retour. On connaît ainsi la distance de la Lune à quelques millimètres près, et l’on sait qu’elle s’éloigne de la Terre d’environ 3,8 centimètres par an."
+    },
+    "quarantaine": {
+      "titre": "La quarantaine",
+      "texte": "Par crainte de « germes lunaires », les équipages d’Apollo 11, 12 et 14 sont isolés à leur retour, d’abord dans une caravane étanche à bord du navire de récupération, puis dans un laboratoire de Houston, pendant environ trois semaines au total. Les échantillons de roches sont aussi testés sur des plantes et des animaux. Aucune trace de vie n’ayant été trouvée, la quarantaine est abandonnée à partir d’Apollo 15."
+    },
+    "khrouchtchev": {
+      "titre": "Nikita Khrouchtchev",
+      "texte": "Le dirigeant de l’Union soviétique de 1953 à 1964 (1894-1971). Successeur de Staline, il dénonce une partie de ses crimes en 1956. Il utilise les succès spatiaux pour la propagande du régime, mais provoque aussi la crise des missiles de Cuba, en 1962, qui met le monde au bord de la guerre nucléaire. Il est écarté du pouvoir en 1964 par ses camarades du Parti."
+    },
+    "kennedy": {
+      "titre": "John F. Kennedy",
+      "texte": "Le trente-cinquième président des États-Unis (1917-1963), élu en novembre 1960 à quarante-trois ans. Démocrate, il affronte l’URSS lors de la crise de Berlin et de la crise des missiles de Cuba. C’est lui qui lance en 1961 le défi de la Lune. Il est assassiné à Dallas le 22 novembre 1963 ; le centre spatial de Floride porte son nom depuis."
+    },
+    "luna15": {
+      "titre": "Luna 15",
+      "texte": "Une sonde automatique soviétique lancée le 13 juillet 1969, trois jours avant Apollo 11. Elle devait se poser sur la Lune, prélever un échantillon de sol et le rapporter sur Terre. Elle s’est écrasée le 21 juillet dans la mer des Crises. Une sonde du même type, Luna 16, réussira cette mission en septembre 1970."
+    },
+    "earthrise": {
+      "titre": "Earthrise",
+      "texte": "« Lever de Terre », la photographie prise par l’astronaute Bill Anders le 24 décembre 1968, depuis l’orbite lunaire, pendant la mission Apollo 8. On y voit la Terre, à demi éclairée, s’élever au-dessus de l’horizon gris de la Lune. Reproduite dans le monde entier, elle est souvent considérée comme l’une des images fondatrices du mouvement écologiste."
+    },
+    "capcom": {
+      "titre": "Le CAPCOM",
+      "texte": "Le « communicateur avec la capsule », seule personne du centre de contrôle de Houston qui parle directement aux astronautes. C’est toujours un astronaute, car il connaît le vaisseau et la façon de penser des équipages. Pendant la descente d’Apollo 11, ce rôle est tenu par Charlie Duke, qui marchera lui-même sur la Lune avec Apollo 16, en 1972."
+    }
+  },
+  "sources": [
+    "Neil Armstrong, Michael Collins, Edwin E. Aldrin, First on the Moon, Little, Brown, 1970 (en anglais).",
+    "Michael Collins, Carrying the Fire. An Astronaut’s Journeys, Farrar, Straus and Giroux, 1974 (en anglais).",
+    "James R. Hansen, First Man. La vie de Neil Armstrong, traduction française, 2018.",
+    "Andrew Chaikin, A Man on the Moon, Viking, 1994 (en anglais).",
+    "NASA, Apollo 11 Mission Report et transcriptions des communications, en ligne sur le site de la NASA (en anglais)."
+  ]
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Georgia, 'Times New Roman', serif" role="img" aria-label="Schéma : le déroulement de la mission Apollo 11">
+<rect width="900" height="560" fill="#1E2433"/>
+<defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#E0A43A"/></marker><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7FB2D9"/></marker><radialGradient id="terre" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#6FA8DC"/><stop offset="1" stop-color="#1F4E8C"/></radialGradient><radialGradient id="lune" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#E4E1DA"/><stop offset="1" stop-color="#8E8A83"/></radialGradient></defs>
+<circle cx="40" cy="40" r="1.2" fill="#C9CED8"/>
+<circle cx="130" cy="500" r="1.2" fill="#C9CED8"/>
+<circle cx="300" cy="60" r="1.2" fill="#C9CED8"/>
+<circle cx="470" cy="30" r="1.2" fill="#C9CED8"/>
+<circle cx="520" cy="520" r="1.2" fill="#C9CED8"/>
+<circle cx="610" cy="80" r="1.2" fill="#C9CED8"/>
+<circle cx="700" cy="500" r="1.2" fill="#C9CED8"/>
+<circle cx="860" cy="40" r="1.2" fill="#C9CED8"/>
+<circle cx="850" cy="520" r="1.2" fill="#C9CED8"/>
+<circle cx="250" cy="520" r="1.2" fill="#C9CED8"/>
+<circle cx="420" cy="300" r="1.2" fill="#C9CED8"/>
+<circle cx="560" cy="250" r="1.2" fill="#C9CED8"/>
+<circle cx="330" cy="210" r="1.2" fill="#C9CED8"/>
+<circle cx="150" cy="290" r="62" fill="url(#terre)"/>
+<circle cx="720" cy="290" r="46" fill="url(#lune)"/>
+<text x="150.0" y="390.0" font-size="15" fill="#F2EADB" text-anchor="middle" font-weight="bold" font-style="normal">TERRE</text>
+<text x="720.0" y="295.0" font-size="15" fill="#1E2433" text-anchor="middle" font-weight="bold" font-style="normal">LUNE</text>
+<circle cx="150" cy="290" r="78" fill="none" stroke="#E0A43A" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="720" cy="290" r="68" fill="none" stroke="#E0A43A" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M190,220 C 330,120 560,120 750,226" fill="none" stroke="#E0A43A" stroke-width="3" marker-end="url(#a1)"/>
+<path d="M750,354 C 560,460 330,460 200,372" fill="none" stroke="#7FB2D9" stroke-width="3" marker-end="url(#a2)"/>
+<path d="M668,246 Q 650,280 676,282" fill="none" stroke="#C9A227" stroke-width="2.5" stroke-dasharray="5 3"/>
+<circle cx="676" cy="282" r="5" fill="#C9A227" stroke="#1E2433" stroke-width="1.5"/>
+<circle cx="60" cy="155" r="11" fill="#F2EADB"/>
+<text x="60.0" y="160.0" font-size="13" fill="#1E2433" text-anchor="middle" font-weight="bold" font-style="normal">1</text>
+<text x="78.0" y="160.0" font-size="14" fill="#F2EADB" text-anchor="start" font-weight="bold" font-style="normal">16 juillet, 13 h 32</text>
+<text x="78.0" y="178.0" font-size="13" fill="#C9CED8" text-anchor="start" font-weight="normal" font-style="normal">Décollage de Floride</text>
+<circle cx="255" cy="175" r="11" fill="#F2EADB"/>
+<text x="255.0" y="180.0" font-size="13" fill="#1E2433" text-anchor="middle" font-weight="bold" font-style="normal">2</text>
+<text x="273.0" y="180.0" font-size="14" fill="#F2EADB" text-anchor="start" font-weight="bold" font-style="normal">Injection vers la Lune</text>
+<text x="273.0" y="198.0" font-size="13" fill="#C9CED8" text-anchor="start" font-weight="normal" font-style="normal">après 1 tour et demi de la Terre</text>
+<circle cx="470" cy="110" r="11" fill="#F2EADB"/>
+<text x="470.0" y="115.0" font-size="13" fill="#1E2433" text-anchor="middle" font-weight="bold" font-style="normal">3</text>
+<text x="488.0" y="115.0" font-size="14" fill="#F2EADB" text-anchor="start" font-weight="bold" font-style="normal">17-19 juillet</text>
+<text x="488.0" y="133.0" font-size="13" fill="#C9CED8" text-anchor="start" font-weight="normal" font-style="normal">Trois jours de voyage</text>
+<circle cx="860" cy="95" r="11" fill="#F2EADB"/>
+<text x="860.0" y="100.0" font-size="13" fill="#1E2433" text-anchor="middle" font-weight="bold" font-style="normal">4</text>
+<text x="842.0" y="100.0" font-size="14" fill="#F2EADB" text-anchor="end" font-weight="bold" font-style="normal">19 juillet</text>
+<text x="842.0" y="118.0" font-size="13" fill="#C9CED8" text-anchor="end" font-weight="normal" font-style="normal">Mise en orbite lunaire,</text>
+<text x="842.0" y="136.0" font-size="13" fill="#C9CED8" text-anchor="end" font-weight="normal" font-style="normal">derrière la Lune</text>
+<circle cx="630" cy="250" r="11" fill="#C9A227"/>
+<text x="630.0" y="255.0" font-size="13" fill="#1E2433" text-anchor="middle" font-weight="bold" font-style="normal">5</text>
+<text x="612.0" y="255.0" font-size="14" fill="#C9A227" text-anchor="end" font-weight="bold" font-style="normal">20 juillet, 20 h 17</text>
+<text x="612.0" y="273.0" font-size="13" fill="#C9CED8" text-anchor="end" font-weight="normal" font-style="normal">L’Eagle se pose</text>
+<text x="612.0" y="291.0" font-size="13" fill="#C9CED8" text-anchor="end" font-weight="normal" font-style="normal">21 juillet, 2 h 56 : premier pas</text>
+<circle cx="825" cy="395" r="11" fill="#F2EADB"/>
+<text x="825.0" y="400.0" font-size="13" fill="#1E2433" text-anchor="middle" font-weight="bold" font-style="normal">6</text>
+<text x="807.0" y="400.0" font-size="14" fill="#F2EADB" text-anchor="end" font-weight="bold" font-style="normal">21-22 juillet</text>
+<text x="807.0" y="418.0" font-size="13" fill="#C9CED8" text-anchor="end" font-weight="normal" font-style="normal">Rendez-vous puis</text>
+<text x="807.0" y="436.0" font-size="13" fill="#C9CED8" text-anchor="end" font-weight="normal" font-style="normal">départ vers la Terre</text>
+<circle cx="300" cy="470" r="11" fill="#7FB2D9"/>
+<text x="300.0" y="475.0" font-size="13" fill="#1E2433" text-anchor="middle" font-weight="bold" font-style="normal">7</text>
+<text x="318.0" y="475.0" font-size="14" fill="#7FB2D9" text-anchor="start" font-weight="bold" font-style="normal">24 juillet, 16 h 50</text>
+<text x="318.0" y="493.0" font-size="13" fill="#C9CED8" text-anchor="start" font-weight="normal" font-style="normal">Amerrissage dans le Pacifique</text>
+<text x="888.0" y="548.0" font-size="11.5" fill="#9AA2B2" text-anchor="end" font-weight="normal" font-style="italic">Heures en temps universel. Distances et tailles non respectées (Terre-Lune : 384 000 km).</text>
+</svg>
