@@ -347,7 +347,7 @@
         },
         {
           "type": "p",
-          "texte": "L’*Eagle* s’est posé à plusieurs kilomètres du point prévu, si bien que personne, ni à bord ni à Houston, ne sait exactement où il se trouve. Collins, en passant au-dessus de la zone, cherche le module à travers son télescope, sans jamais le trouver. Il faudra attendre l’analyse des données, et, quarante ans plus tard, les photographies d’une sonde en orbite, pour situer précisément le site d’alunissage, aujourd’hui appelé la base de la Tranquillité."
+          "texte": "L’*Eagle* s’est posé à plusieurs kilomètres du point prévu, si bien que personne, ni à bord ni à Houston, ne sait exactement où il se trouve. Collins, en passant au-dessus de la zone, cherche le module à travers son télescope, sans jamais le trouver. Il faudra attendre l’analyse des données de navigation pour situer précisément le site d’alunissage, aujourd’hui appelé la base de la Tranquillité. Quarante ans plus tard, en 2009, une sonde en orbite lunaire en a photographié les traces : on y distingue encore l’étage de descente de l’*Eagle* et le sillon des pas des deux hommes."
         },
         {
           "type": "encadre",
@@ -435,7 +435,7 @@
         },
         {
           "type": "p",
-          "texte": "Le 21 juillet, après une vingtaine d’heures passées sur la Lune, le moteur de remontée s’allume. L’étage supérieur de l’*Eagle* s’arrache du sol, laissant sur place le reste du module. Aldrin voit le drapeau tomber, renversé par le souffle. Quelques heures plus tard, les deux vaisseaux se retrouvent et s’arriment. Collins, soulagé, accueille ses compagnons. L’*Eagle* est abandonné en orbite. Le même jour, la sonde soviétique Luna 15 s’écrase sur la Lune, à quelques centaines de kilomètres de là."
+          "texte": "Le 21 juillet, après une vingtaine d’heures passées sur la Lune, le moteur de remontée s’allume. L’étage supérieur de l’*Eagle* s’arrache du sol, laissant sur place le reste du module. Aldrin voit le drapeau tomber, renversé par le souffle. Quelques heures plus tard, les deux vaisseaux se retrouvent et s’arriment. Collins, soulagé, accueille ses compagnons. L’*Eagle* est abandonné en orbite. Le même jour, la sonde soviétique Luna 15 s’écrase sur la Lune, dans la mer des Crises, à plusieurs centaines de kilomètres de là."
         },
         {
           "type": "h",
@@ -451,7 +451,7 @@
         },
         {
           "type": "p",
-          "texte": "Commence alors une tournée triomphale. Libérés de la quarantaine, les trois astronautes défilent à New York sous une pluie de confettis, puis entreprennent un voyage de quarante-cinq jours dans vingt-quatre pays. Ils passent par Paris en octobre 1969, où ils sont reçus par le président Georges Pompidou. Partout, des foules immenses les acclament. Pour beaucoup, ils ne sont pas seulement des Américains, mais les représentants de toute l’humanité, comme l’annonçait la plaque laissée sur la Lune."
+          "texte": "Commence alors une tournée triomphale. Libérés de la quarantaine, les trois astronautes défilent à New York sous une pluie de confettis, puis entreprennent une tournée d’une quarantaine de jours dans plus de vingt pays. Ils passent par Paris en octobre 1969, où ils sont reçus par le président Georges Pompidou. Partout, des foules immenses les acclament. Pour beaucoup, ils ne sont pas seulement des Américains, mais les représentants de toute l’humanité, comme l’annonçait la plaque laissée sur la Lune."
         },
         {
           "type": "encadre",
@@ -489,7 +489,7 @@
         },
         {
           "type": "p",
-          "texte": "Le directeur de la NASA, Thomas Paine, avait affirmé en 1969 que l’homme marcherait sur Mars avant la fin du siècle. Il n’en a rien été. Dès 1970, le budget de l’agence diminue fortement. La navette spatiale, puis les stations en orbite terrestre, remplacent les grands voyages lointains. Les ingénieurs qui avaient construit la Saturn V partent à la retraite, et une partie de leur savoir-faire se perd : quand la NASA voudra retourner sur la Lune, il faudra presque tout réapprendre."
+          "texte": "Le directeur de la NASA, Thomas Paine, envisageait en 1969 d’envoyer des hommes sur Mars dès les années 1980. Il n’en a rien été. Dès 1970, le budget de l’agence diminue fortement. La navette spatiale, puis les stations en orbite terrestre, remplacent les grands voyages lointains. Les ingénieurs qui avaient construit la Saturn V partent à la retraite, et une partie de leur savoir-faire se perd : quand la NASA voudra retourner sur la Lune, il faudra presque tout réapprendre."
         },
         {
           "type": "h",
