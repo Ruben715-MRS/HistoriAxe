@@ -3,7 +3,7 @@
 // =========================================================================
 // Un cercle découpé en douze parts (les douze mois d'un calendrier, écrits à plat sur la jante) et, dessous,
 // les fêtes de ce calendrier dans le désordre. On touche une fête, puis la part du mois où elle tombe ; on peut
-// faire tourner la roue (glisser horizontalement, flèches, clavier) pour lire les mois à l'endroit.
+// faire tourner la roue (tourner le doigt autour du centre, flèches, clavier) pour lire les mois à l'endroit.
 // Facultatif et à côté du niveau : il ne rapporte pas d'étoiles au Chemin et ne bloque rien. Données et règles :
 // js/calendarWheel.js (pur, testé) ; ici, seulement l'écran.
 
@@ -15,7 +15,6 @@ const WHEEL_R_RIM = 150;
 const WHEEL_R_OUT = 192;
 const WHEEL_R_MONTH = 171;
 const WHEEL_TOKEN_R = 12;
-const WHEEL_DRAG_DEG_PER_PX = 0.6;
 const WHEEL_DRAG_THRESHOLD_PX = 6;
 
 let wheelCalendarId = CalendarWheel.defaultCalendarId();
@@ -437,21 +436,33 @@ function wheelResetRotation() {
     wheelSpin(-15 + turns * 360 - game.rot);
 }
 
-// Glisser horizontalement fait tourner la roue ; le verticalement reste au défilement de la page (le CSS
-// laisse `pan-y` au navigateur). On n'utilise pas la capture du pointeur : elle détournerait le clic de la part.
+// Faire glisser le doigt sur la roue la fait tourner autour de son centre, comme une vraie roue : la roue suit l'angle du
+// doigt par rapport au moyeu. On n'utilise pas la capture du pointeur : elle détournerait le clic de la part.
+function wheelPointerAngle(e) {
+    const rect = document.getElementById('wheel-svg').getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    return Math.atan2(e.clientX - cx, -(e.clientY - cy)) * 180 / Math.PI; // 0° en haut, sens horaire
+}
+
 function wheelPointerDown(e) {
     if (e.button !== undefined && e.button !== 0) return;
     wheelStopSpin();
     wheelJustDragged = false;
-    wheelDrag = { x: e.clientX, rot: wheelGame().rot, moved: false };
+    wheelDrag = { x: e.clientX, y: e.clientY, angle: wheelPointerAngle(e), moved: false };
 }
 
 function wheelPointerMove(e) {
     if (!wheelDrag) return;
-    const dx = e.clientX - wheelDrag.x;
-    if (!wheelDrag.moved && Math.abs(dx) < WHEEL_DRAG_THRESHOLD_PX) return;
-    wheelDrag.moved = true;
-    wheelGame().rot = wheelDrag.rot + dx * WHEEL_DRAG_DEG_PER_PX;
+    if (!wheelDrag.moved && Math.hypot(e.clientX - wheelDrag.x, e.clientY - wheelDrag.y) < WHEEL_DRAG_THRESHOLD_PX) return;
+    const angle = wheelPointerAngle(e);
+    // Écart depuis le dernier point, ramené dans [-180, 180] pour passer sans saut de +180° à -180°.
+    let delta = angle - wheelDrag.angle;
+    if (delta > 180) delta -= 360;
+    else if (delta < -180) delta += 360;
+    wheelDrag.angle = angle;
+    if (!wheelDrag.moved) { wheelDrag.moved = true; return; } // le premier point sert de départ, sans saut
+    wheelGame().rot += delta;
     wheelApplyRotation();
 }
 

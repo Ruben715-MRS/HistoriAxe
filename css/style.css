@@ -11759,8 +11759,8 @@ body[data-view-profile="religieux"] .league-btn {
 .wheel-stage {
     flex: 0 0 auto;
     width: min(100%, 440px);
-    /* Le glissement horizontal tourne la roue ; le vertical reste à la page. */
-    touch-action: pan-y;
+    /* Le doigt qui glisse sur la roue la fait tourner autour de son centre : la page ne défile pas dessus, mais le pincement reste permis. */
+    touch-action: pinch-zoom;
     user-select: none;
     -webkit-user-select: none;
 }

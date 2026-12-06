@@ -104,11 +104,16 @@ test('tourner la roue : les boutons, le glissement, et les pastilles restent dro
     await expect.poll(angle).toBe(-15);
     await page.locator('#wheel-svg').scrollIntoViewIfNeeded();
     const box = await page.locator('#wheel-svg').boundingBox();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    // Un arc de cercle autour du centre : de la droite (3 h) vers le bas (6 h), soit un quart de tour horaire.
+    const cx = box.x + box.width / 2, cy = box.y + box.height / 2, r = box.width / 4;
+    await page.mouse.move(cx + r, cy);
     await page.mouse.down();
-    await page.mouse.move(box.x + box.width / 2 + 100, box.y + box.height / 2, { steps: 5 });
+    for (let i = 1; i <= 9; i++) {
+        const a = (i / 9) * Math.PI / 2;
+        await page.mouse.move(cx + r * Math.cos(a), cy + r * Math.sin(a));
+    }
     await page.mouse.up();
-    expect(await angle()).toBeGreaterThan(30);
+    expect(Math.abs((await angle()) - (-15 + 90))).toBeLessThan(15);
     // Un glissement n'est pas un tap sur la part qu'il survole.
     await expect(page.locator('#wheel-feedback')).toBeHidden();
     // Une pastille posée reste à l'endroit, quel que soit l'angle de la roue.
