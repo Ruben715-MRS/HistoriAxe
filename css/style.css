@@ -14831,14 +14831,7 @@ body:not(.has-tabbar) .tabs-notice { display: none; }
 /* L'onglet Histoire, sous les catégories : Jouer, Lire et explorer, puis les outils d'histoire repliés. */
 .history-more { width: 100%; max-width: 520px; margin: 26px auto 0; display: flex; flex-direction: column; align-items: stretch; }
 .history-more.hidden { display: none; }
-/* Dès la tablette, ces blocs prennent toute la largeur des catégories (marge gauche commune) et leurs cartes
-   suivent les mêmes colonnes que les tuiles du dessus (2, 3 puis 4), au lieu d'une colonne centrée étroite. */
-@media (min-width: 700px) {
-    .history-more { max-width: 1100px; margin: 32px auto 0; }
-    .history-more .tools-group,
-    .history-more .arcade-menu { max-width: none; }
-    .history-more .tools-group > .arcade-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .history-tools { max-width: none; }
+.history-tools { max-width: none; }
 }
 @media (min-width: 1280px) {
     .history-more .tools-group > .arcade-menu { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -14853,6 +14846,24 @@ body:not(.has-tabbar) .tabs-notice { display: none; }
 .history-tools[open] .history-tools-toggle { transform: rotate(45deg); }
 .history-tools-body { padding: 0 14px 6px; }
 .history-tools-body .tools-group { max-width: none; }
+
+/* Dès la tablette, tout tient sur une seule ligne, sur les mêmes colonnes que les tuiles des catégories (3, puis 4) :
+   « Jouer » (une carte), puis « Lire et explorer » (deux cartes). Les outils d'histoire restent dessous, sur toute la largeur. */
+@media (min-width: 700px) {
+    .history-more { max-width: 1100px; margin: 32px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 16px; align-items: start; }
+    .history-more > .tools-group { grid-column: span 1; max-width: none; margin-bottom: 22px; }
+    .history-more > .tools-group:nth-of-type(2) { grid-column: span 2; }
+    .history-more > .history-tools { grid-column: 1 / -1; max-width: none; }
+    .history-more .arcade-menu { max-width: none; gap: 16px; }
+    .history-more > .tools-group > .arcade-menu { grid-template-columns: repeat(var(--hm-cols, 1), minmax(0, 1fr)); }
+    .history-more > .tools-group:nth-of-type(2) > .arcade-menu { --hm-cols: 2; }
+    .history-more .history-tools-body .tools-group { max-width: none; }
+    .history-more .history-tools-body .arcade-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+    .history-more { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .history-more .history-tools-body .arcade-menu { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 /* La maîtrise sur les cartes (js/app/geo-hub.js) : quatre niveaux, les mêmes partout. */
 :root { --gm-mastered: #0b7a6e; --gm-learning: #5fbcae; --gm-weak: #e59a3a; --gm-new: #c9e6e0; }
