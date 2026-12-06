@@ -18,7 +18,7 @@ const I18N_DATA_CACHE = 'historiaxe-data-v1.0.230';
 // themeCount/eventCount reflètent data/<lang>.json: totalThemes/totalEvents —
 // à mettre à jour si le contenu d'une langue est enrichi (voir tests/data-schema.test.js).
 const AVAILABLE_LANGUAGES = [
-    { code: 'fr', name: 'Français', flag: '🇫🇷', version: '1.0.0', sizeVal: '18.8', sizeUnit: 'mb', isDemo: false, isDefault: true, themeCount: 858, eventCount: 26086 },
+    { code: 'fr', name: 'Français', flag: '🇫🇷', version: '1.0.0', sizeVal: '18.8', sizeUnit: 'mb', isDemo: false, isDefault: true, themeCount: 858, eventCount: 26087 },
     { code: 'en', name: 'English', flag: '🇬🇧', version: '1.0.0', sizeVal: '9.3', sizeUnit: 'kb', isDemo: true, isDefault: false, themeCount: 2, eventCount: 20 },
 ];
 
