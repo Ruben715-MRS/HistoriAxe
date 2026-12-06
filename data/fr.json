@@ -3,7 +3,7 @@
   "lang": "fr",
   "name": "Français (Intégral)",
   "totalThemes": 858,
-  "totalEvents": 26086,
+  "totalEvents": 26087,
   "categories": [
     {
       "nom": "Culture générale",
@@ -153390,6 +153390,24 @@
                     "auteur": "يوسف أشكناني",
                     "licence": "CC BY 2.0",
                     "source": "https://commons.wikimedia.org/wiki/File:Abdul_Aziz_Jassim.jpg"
+                  }
+                },
+                {
+                  "id": "pan_machrek_benladen",
+                  "axe": "Guerres et résistances",
+                  "date": 1957,
+                  "titre": "Naissance d'Oussama ben Laden",
+                  "description": "Oussama ben Laden (1957-2011) est le fondateur d'Al-Qaïda, né à Riyad dans une riche famille saoudienne du bâtiment. Parti combattre l'armée soviétique en Afghanistan dans les années 1980, il tourne le réseau qu'il y a bâti contre les États-Unis après l'installation de leurs troupes en Arabie saoudite en 1990, ce qui lui vaut d'être déchu de sa nationalité saoudienne en 1994. Il est tenu pour le commanditaire des attentats contre les ambassades américaines de Nairobi et de Dar es-Salaam en 1998 et de ceux du 11 septembre 2001, qui font près de 3 000 morts, puis il est tué le 2 mai 2011 à Abbottabad, au Pakistan, par un commando américain.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Oussama_ben_Laden",
+                  "pays": "SA",
+                  "classement": "Laden, Oussama ben",
+                  "etoiles": 3,
+                  "image": {
+                    "src": "assets/portraits/pan_machrek_benladen.jpg",
+                    "legende": "Oussama ben Laden, photographie prise par le journaliste Hamid Mir le 8 novembre 2001, quelques semaines après les attentats du 11 septembre",
+                    "auteur": "Hamid Mir",
+                    "licence": "CC BY-SA 3.0",
+                    "source": "https://commons.wikimedia.org/wiki/File:Osama_bin_Laden,_2001.jpg"
                   }
                 },
                 {

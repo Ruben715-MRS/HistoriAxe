@@ -545,10 +545,10 @@ Les choix qui ne vont pas de soi :
 ### Le cinquième bloc : le Machrek et la péninsule Arabique
 
 `pan_machrek`, « Grandes figures du Machrek et de la péninsule Arabique » (code `machrek`) :
-**109 personnages de douze pays** — Liban 25, Syrie 21, Irak 19, Palestine 15, Arabie saoudite 13,
+**110 personnages de douze pays** — Liban 25, Syrie 21, Irak 19, Palestine 15, Arabie saoudite 14,
 Jordanie, Yémen et Qatar 3 chacun, Émirats arabes unis, Koweït et Bahreïn 2 chacun, Oman 1 — de Assurbanipal
 (vers 685 av. J.-C.) à Shireen Abu Akleh (1971). Par axe : 51 Chefs d'État et dirigeants, 33
-Littérature et pensée, 12 Guerres et résistances, 6 Sciences, techniques et innovation, 5
+Littérature et pensée, 13 Guerres et résistances, 6 Sciences, techniques et innovation, 5
 Musique, spectacle et sport, 2 Beaux-arts ; 26 ⭐ et 3 biographies liées (Saladin, Ibn
 al-Haytham et Mahomet). Le Liban, le plus fourni, pèse 23 % du bloc, sous le seuil de 40 % du
 constructeur. Les mots-clés du thème portent les noms des pays, de Babylone à Bagdad, si bien
@@ -585,7 +585,7 @@ Les choix qui ne vont pas de soi :
   reproche, comme Castro ou Kadhafi : Saddam Hussein et Hafez el-Assad (la répression des
   Kurdes et des chiites, Hama), le mufti de Jérusalem Mohammed Amin al-Husseini (sa rencontre
   avec Hitler), Georges Habache et Abou Jihad, Yasser Arafat, Béchir Gemayel (Sabra et
-  Chatila ont suivi sa mort), Antoun Saadé, Moussa Sadr. Shireen Abu Akleh, tuée en 2022, est la
+  Chatila ont suivi sa mort), Antoun Saadé, Moussa Sadr, Oussama ben Laden (rangé en Arabie saoudite, où il est né et dont il a été déchu de la nationalité en 1994, non en Afghanistan, bloc où il n'a fait que séjourner ; fiche qui dit ce qu'on lui reproche, portrait de Hamid Mir de 2001, CC BY-SA ; ses ⭐ sont posées à la main, la collecte de notoriété n'ayant pas été lancée). Shireen Abu Akleh, tuée en 2022, est la
   plus récente.
 - **Pas de remplissage.** Les chefs d'État sont presque la moitié du bloc et les Beaux-arts n'ont
   que deux figures (Apollodore de Damas et la photographe Karimeh Abbud) : les peintres, sculpteurs
