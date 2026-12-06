@@ -549,7 +549,7 @@ Les choix qui ne vont pas de soi :
 Jordanie, Yémen et Qatar 3 chacun, Émirats arabes unis, Koweït et Bahreïn 2 chacun, Oman 1 — de Assurbanipal
 (vers 685 av. J.-C.) à Shireen Abu Akleh (1971). Par axe : 51 Chefs d'État et dirigeants, 33
 Littérature et pensée, 13 Guerres et résistances, 6 Sciences, techniques et innovation, 5
-Musique, spectacle et sport, 2 Beaux-arts ; 27 ⭐ et 3 biographies liées (Saladin, Ibn
+Musique, spectacle et sport, 2 Beaux-arts ; 26 ⭐ et 3 biographies liées (Saladin, Ibn
 al-Haytham et Mahomet). Le Liban, le plus fourni, pèse 23 % du bloc, sous le seuil de 40 % du
 constructeur. Les mots-clés du thème portent les noms des pays, de Babylone à Bagdad, si bien
 que « irak », « liban » ou « yémen » mènent au Machrek dans la recherche.
