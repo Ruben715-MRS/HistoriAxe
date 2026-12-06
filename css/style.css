@@ -14834,7 +14834,7 @@ body:not(.has-tabbar) .tabs-notice { display: none; }
 /* Dès la tablette, ces blocs prennent toute la largeur des catégories (marge gauche commune) et leurs cartes
    suivent les mêmes colonnes que les tuiles du dessus (2, 3 puis 4), au lieu d'une colonne centrée étroite. */
 @media (min-width: 700px) {
-    .history-more { max-width: none; margin: 32px 0 0; }
+    .history-more { max-width: 1100px; margin: 32px auto 0; }
     .history-more .tools-group,
     .history-more .arcade-menu { max-width: none; }
     .history-more .tools-group > .arcade-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
