@@ -14831,6 +14831,18 @@ body:not(.has-tabbar) .tabs-notice { display: none; }
 /* L'onglet Histoire, sous les catégories : Jouer, Lire et explorer, puis les outils d'histoire repliés. */
 .history-more { width: 100%; max-width: 520px; margin: 26px auto 0; display: flex; flex-direction: column; align-items: stretch; }
 .history-more.hidden { display: none; }
+/* Dès la tablette, ces blocs prennent toute la largeur des catégories (marge gauche commune) et leurs cartes
+   suivent les mêmes colonnes que les tuiles du dessus (2, 3 puis 4), au lieu d'une colonne centrée étroite. */
+@media (min-width: 700px) {
+    .history-more { max-width: none; margin: 32px 0 0; }
+    .history-more .tools-group,
+    .history-more .arcade-menu { max-width: none; }
+    .history-more .tools-group > .arcade-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .history-tools { max-width: none; }
+}
+@media (min-width: 1280px) {
+    .history-more .tools-group > .arcade-menu { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .history-tools { width: 100%; margin-bottom: 22px; scroll-margin-top: 96px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); }
 .history-tools-summary { display: flex; align-items: center; gap: 12px; padding: 14px 18px; cursor: pointer; list-style: none; color: var(--text-dark); }
 .history-tools-summary::-webkit-details-marker { display: none; }
