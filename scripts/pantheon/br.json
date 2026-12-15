@@ -1819,6 +1819,29 @@
         "licence": "Domaine public"
       },
       "etoiles": 1
+    },
+    {
+      "slug": "raoni",
+      "nom": "Raoni Metuktire",
+      "classement": "Raoni Metuktire",
+      "titre": "Naissance de Raoni Metuktire",
+      "axe": "Guerres et résistances",
+      "naissance": 1932,
+      "description": "Raoni Metuktire (vers 1932-2026) est un chef kayapo né dans le Mato Grosso, au village de Krajmopyjakare, dans la forêt amazonienne, où son peuple vit encore sans contact avec les Blancs. Il rencontre les frères Villas-Bôas en 1954 et se fait connaître dans le monde par le documentaire « Raoni » de Jean-Pierre Dutilleux en 1977, puis par la tournée qu'il mène en 1989 avec le chanteur Sting dans dix-sept pays. Reconnaissable à son labret, ce disque de bois porté sous la lèvre, il devient le porte-parole de la forêt et des peuples indigènes, contre les barrages et la déforestation, et meurt le 14 décembre 2026.",
+      "wikipedia": "Raoni_Metuktire",
+      "etoiles": 1,
+      "portrait": {
+        "fichier": "Raoni Metuktire na abertura da Confêrencia Nacional Indígena, Brasília, Brasil - 20060412.jpg",
+        "legende": "Raoni Metuktire lors d'une conférence à Brasília en avril 2006, photographie",
+        "recadrage": [
+          0.02,
+          0.13,
+          0.37,
+          0.79
+        ],
+        "licence": "CC BY 3.0 BR",
+        "auteur": "José Cruz/ABr"
+      }
     }
   ]
 }

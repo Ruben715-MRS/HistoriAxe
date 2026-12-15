@@ -1864,10 +1864,10 @@ Waitangi, Honolulu et Papeete.
 
 ### Un pays à part : le Brésil
 
-`pan_br`, « Grandes figures du Brésil » (code `br`, pays) : **96 personnages**, de Gregório de Matos (1636) à Marielle Franco
-(1979). Par axe : 25 Littérature et pensée, 21 Musique, spectacle et sport, 17 Guerres et résistances, 14 Chefs d'État et
+`pan_br`, « Grandes figures du Brésil » (code `br`, pays) : **97 personnages**, de Gregório de Matos (1636) à Marielle Franco
+(1979). Par axe : 25 Littérature et pensée, 21 Musique, spectacle et sport, 18 Guerres et résistances, 14 Chefs d'État et
 dirigeants, 10 Sciences, techniques et innovation, 9 Beaux-arts ; 19 ⭐ et 3 biographies liées (Pelé, Senna, Niemeyer).
-96 portraits (2,3 Mo) : 73 du domaine public, 1 CC0, 8 CC BY et 14 CC BY-SA. Les mots-clés du thème portent le pays et ses
+97 portraits (2,3 Mo) : 73 du domaine public, 1 CC0, 9 CC BY et 14 CC BY-SA. Les mots-clés du thème portent le pays et ses
 adjectifs, les villes (Rio de Janeiro, São Paulo, Brasília, Salvador de Bahia), les régions (Nordeste, Sertão, Amazonie, Minas Gerais,
 Pernambouc), les grandes pages de l'histoire (Empire du Brésil, Estado Novo, Canudos, Palmares, Inconfidência mineira) et les genres qui
 disent le pays (samba, bossa nova, Tropicália, Cinema Novo, modernisme brésilien).
@@ -1887,7 +1887,10 @@ disent le pays (samba, bossa nova, Tropicália, Cinema Novo, modernisme brésili
   Prestes, Marighella, Hélder Câmara, Paulo Freire et Marielle Franco comme ceux qui l'ont combattu, subi ou payé. Marighella est dit
   tel qu'il fut, guérillero urbain. La fiche de Marielle Franco ne dit de l'enquête que ce qu'établissait la justice à la date de
   rédaction : deux tueurs condamnés en 2024, des commanditaires issus du monde politique mis en cause.
-- **Un panthéon de culture, avec ses limites.** La littérature et la musique en font la moitié (25 + 21 sur 96) : le Brésil a une
+- **Raoni Metuktire (vers 1932-2026).** Chef kayapo, voix de la forêt et des peuples indigènes, rangé avec les Guerres et résistances aux côtés de
+  Chico Mendes. Il est mort le 14 décembre 2026 ; sa fiche dit « vers 1932 » comme l'article français, qui place sa naissance entre 1930 et 1934.
+  Portrait : photographie de José Cruz (Agência Brasil), 2006, CC BY 3.0 BR, recadrée sur lui.
+- **Un panthéon de culture, avec ses limites.** La littérature et la musique en font la moitié (25 + 21 sur 97) : le Brésil a une
   histoire où la chanson, le roman et le football ont fait autant que les gouvernements pour dire le pays. Les Beaux-arts n'ont que
   9 figures, faute d'images libres : Lúcio Costa, Hélio Oiticica, Lygia Clark et Di Cavalcanti, qui y auraient leur place, n'ont aucun portrait libre.
 - **Un septième axe ?** Non : « Économie et entreprise » exige six figures et une histoire propre (voir plus haut), et Mauá,
