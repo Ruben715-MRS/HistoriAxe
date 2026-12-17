@@ -1896,7 +1896,7 @@
     "next": "Calendrier suivant",
     "replay": "Rejouer cette roue",
     "desc": "Rangez les fêtes d'un calendrier religieux ou civil dans le bon mois.",
-    "torahaxe_promo": "Vous aimez le calendrier juif ? Découvrez TorahAxe, l'app dédiée à la vie juive au quotidien, sur torahaxe.vercel.app en attendant sa sortie sur l'App Store !"
+    "torahaxe_promo": "Vous aimez le calendrier juif ? Découvrez TorahAxe, l'app dédiée à la vie juive au quotidien, disponible sur l'App Store !"
   },
   "lesson": {
     "stage_title": "Leçon · {title}",
@@ -3569,7 +3569,7 @@
     "unavailable": "Cette fiche n’est pas disponible pour l’instant.",
     "zoom": "Agrandir la carte",
     "zoom_hint": "Touchez la carte pour l’agrandir.",
-    "torahaxe_promo": "Cette histoire vous a plu ? Retrouvez-la, avec bien d'autres sur le judaïsme, dans TorahAxe : sur torahaxe.vercel.app en attendant sa sortie sur l'App Store.",
+    "torahaxe_promo": "Cette histoire vous a plu ? Retrouvez-la, avec bien d'autres sur le judaïsme, dans TorahAxe, disponible sur l'App Store.",
     "community_badge": "Proposé par la communauté",
     "read": "Lire le récit",
     "read_named": "Lire le récit : {titre}"

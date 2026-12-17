@@ -1873,7 +1873,7 @@
     "next": "Next calendar",
     "replay": "Replay this wheel",
     "desc": "Sort the festivals of a religious or civil calendar into the right month.",
-    "torahaxe_promo": "Enjoying the Jewish calendar? Discover TorahAxe, the app for everyday Jewish life, at torahaxe.vercel.app while we get ready for the App Store!"
+    "torahaxe_promo": "Enjoying the Jewish calendar? Discover TorahAxe, the app for everyday Jewish life, now available on the App Store!"
   },
   "lesson": {
     "stage_title": "Lesson · {title}",
@@ -3407,7 +3407,7 @@
     "unavailable": "This note is not available right now.",
     "zoom": "Enlarge the map",
     "zoom_hint": "Tap the map to enlarge it.",
-    "torahaxe_promo": "Enjoyed this story? Find it, and many more on Jewish history, in TorahAxe: at torahaxe.vercel.app while we get ready for the App Store.",
+    "torahaxe_promo": "Enjoyed this story? Find it, and many more on Jewish history, in TorahAxe, now available on the App Store.",
     "community_badge": "Suggested by the community",
     "read": "Read the story",
     "read_named": "Read the story: {titre}"
