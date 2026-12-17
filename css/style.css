@@ -1245,7 +1245,7 @@ textarea.form-input {
 .daily-results-stat-val {
     font-size: 24px;
     font-weight: 800;
-    color: var(--primary-blue);
+    color: var(--text-dark);
     display: block;
 }
 
