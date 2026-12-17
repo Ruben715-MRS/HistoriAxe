@@ -545,7 +545,7 @@ function recitEnd(recit) {
 
 function recitTorahaxePromo() {
     const card = recitEl('a', 'torahaxe-promo-card');
-    card.href = 'https://torahaxe.vercel.app';
+    card.href = 'https://apps.apple.com/fr/app/torahaxe/id6840771622';
     card.target = '_blank';
     card.rel = 'noopener';
     const img = recitEl('img');
