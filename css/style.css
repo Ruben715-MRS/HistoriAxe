@@ -6063,6 +6063,12 @@ textarea.form-input {
 :root[data-theme="dark"] .selection-item-date,
 :root[data-theme="dark"] .leaderboard-score,
 :root[data-theme="dark"] .scoring-info-body h3,
+:root[data-theme="dark"] .league-week-hint strong,
+:root[data-theme="dark"] .modal-back-btn,
+:root[data-theme="dark"] .modal-linked-more,
+:root[data-theme="dark"] .geo-scope-chip,
+:root[data-theme="dark"] .ecart-pair-year,
+:root[data-theme="dark"] .team-versus-side.is-mine .team-versus-score,
 :root[data-theme="dark"] .end-title {
     color: var(--text-dark);
 }
