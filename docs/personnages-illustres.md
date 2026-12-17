@@ -1287,11 +1287,11 @@ alternatifs), ce qui laissait dix-huit portraits sans crédit.
 
 `pan_fr` était le plus mince des panthéons de pays, en comparaison de l'Italie (127),
 des États-Unis (143), de l'Espagne (132), de l'Allemagne-Autriche-Suisse (149) et du
-Royaume-Uni (151). Il passe de 68 à **170 personnages**, de Vercingétorix (vers 82 av. J.-C.) à
-Serge Gainsbourg (1928) : 72 figures ajoutées, plus 10 invités de Monaco (voir « Les micro-États »), Pétain, Rachi et 18
+Royaume-Uni (151). Il passe de 68 à **171 personnages**, de Vercingétorix (vers 82 av. J.-C.) à
+Serge Gainsbourg (1928) : 73 figures ajoutées, plus 10 invités de Monaco (voir « Les micro-États »), Pétain, Rachi et 18
 figures d'outre-mer (voir plus bas).
 Par axe : 37 Chefs d'État et dirigeants, 39 Littérature et pensée, 23 Sciences, techniques et
-innovation, 19 Beaux-arts, 20 Guerres et résistances, 20 Musique, spectacle et sport, 12
+innovation, 19 Beaux-arts, 20 Guerres et résistances, 21 Musique, spectacle et sport, 12
 Économie et entreprise ; 42 ⭐ et 29 biographies
 liées (Sartre, Gainsbourg et Alexandra David-Néel s'ajoutent aux 26 d'avant).
 
@@ -1301,7 +1301,7 @@ liées (Sartre, Gainsbourg et Alexandra David-Néel s'ajoutent aux 26 d'avant).
   Ronsard, Corneille, Madame de Sévigné, Racine, Montesquieu, Diderot, Beaumarchais, Chateaubriand,
   Stendhal, Balzac, Dumas, Flaubert, Rimbaud, Colette, Sartre ; Le Nôtre, Watteau, Ingres, Courbet,
   Manet, Degas, Renoir, Morisot, Gauguin, Toulouse-Lautrec ; Lully, Bizet, Méliès, Coubertin, Ravel,
-  Gabin, Brassens, Gainsbourg, Truffaut ; Paré, Champlain, Buffon, Laplace, Fourier, Ampère, Claude
+  Gabin, Brassens, Gainsbourg, Truffaut, Louis de Funès ; Paré, Champlain, Buffon, Laplace, Fourier, Ampère, Claude
   Bernard, Poincaré, Pierre Curie, Blériot, Alexandra David-Néel ; Hermès, Boucicaut, Peugeot,
   Monnet, Dassault.
 - **Sept axes, déjà là** : l'axe « Économie et entreprise » existait pour la France (douze figures

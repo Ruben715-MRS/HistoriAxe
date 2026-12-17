@@ -3115,6 +3115,23 @@
         "auteur": "Rayanibosslemahorais976"
       },
       "etoiles": 1
+    },
+    {
+      "slug": "defunes",
+      "nom": "Louis de Funès",
+      "classement": "Funès, Louis de",
+      "titre": "Naissance de Louis de Funès",
+      "axe": "Musique, spectacle et sport",
+      "naissance": 1914,
+      "description": "Louis de Funès (1914-1983) est un acteur né à Courbevoie, longtemps cantonné aux petits rôles avant de devenir l'un des plus grands comiques du cinéma français. Il triomphe avec Le Gendarme de Saint-Tropez (1964), Le Corniaud (1965), La Grande Vadrouille (1966), La Folie des grandeurs (1971) et L'Aile ou la Cuisse (1976), des films qui font de lui un monstre d'agitation, de grimaces et de colères feintes. Il reçoit un César d'honneur en 1980, puis meurt en 1983 à Nantes, après plusieurs infarctus.",
+      "wikipedia": "Louis_de_Funès",
+      "portrait": {
+        "fichier": "Louis de Funès 1970.jpg",
+        "legende": "Louis de Funès en 1970, photographie",
+        "licence": "Domaine public",
+        "auteur": "Marisa Rastellini (Mondadori Publisher)"
+      },
+      "etoiles": 2
     }
   ]
 }

@@ -107,8 +107,8 @@ test('la fiche d’un personnage montre son portrait, sa légende, son crédit e
     await expect(page.locator('#screen-game')).toBeVisible();
 
     // Cent soixante-dix repères, chacun avec sa pastille : « un portrait pour chaque événement ».
-    await expect(page.locator('#timeline .entry')).toHaveCount(170);
-    await expect(page.locator('#timeline .entry .entry-portrait')).toHaveCount(170);
+    await expect(page.locator('#timeline .entry')).toHaveCount(171);
+    await expect(page.locator('#timeline .entry .entry-portrait')).toHaveCount(171);
 
     await page.locator('#timeline .entry', { hasText: 'Naissance de Victor Hugo' }).click();
     await expect(page.locator('#modal-details')).toBeVisible();

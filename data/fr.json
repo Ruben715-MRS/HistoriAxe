@@ -3,7 +3,7 @@
   "lang": "fr",
   "name": "Français (Intégral)",
   "totalThemes": 858,
-  "totalEvents": 26088,
+  "totalEvents": 26089,
   "categories": [
     {
       "nom": "Culture générale",
@@ -139276,6 +139276,23 @@
                     "auteur": "Jean-Baptiste Devaux",
                     "licence": "CC BY-SA 4.0",
                     "source": "https://commons.wikimedia.org/wiki/File:Aime_Cesaire_2003.jpg"
+                  }
+                },
+                {
+                  "id": "pan_fr_defunes",
+                  "axe": "Musique, spectacle et sport",
+                  "date": 1914,
+                  "titre": "Naissance de Louis de Funès",
+                  "description": "Louis de Funès (1914-1983) est un acteur né à Courbevoie, longtemps cantonné aux petits rôles avant de devenir l'un des plus grands comiques du cinéma français. Il triomphe avec Le Gendarme de Saint-Tropez (1964), Le Corniaud (1965), La Grande Vadrouille (1966), La Folie des grandeurs (1971) et L'Aile ou la Cuisse (1976), des films qui font de lui un monstre d'agitation, de grimaces et de colères feintes. Il reçoit un César d'honneur en 1980, puis meurt en 1983 à Nantes, après plusieurs infarctus.",
+                  "wikipedia": "https://fr.wikipedia.org/wiki/Louis_de_Fun%C3%A8s",
+                  "classement": "Funès, Louis de",
+                  "etoiles": 2,
+                  "image": {
+                    "src": "assets/portraits/pan_fr_defunes.jpg",
+                    "legende": "Louis de Funès en 1970, photographie",
+                    "auteur": "Marisa Rastellini (Mondadori Publisher)",
+                    "licence": "Domaine public",
+                    "source": "https://commons.wikimedia.org/wiki/File:Louis_de_Fun%C3%A8s_1970.jpg"
                   }
                 },
                 {
