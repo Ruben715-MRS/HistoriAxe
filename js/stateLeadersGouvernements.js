@@ -252,7 +252,8 @@
                 [2009, 2021, "Benyamin Netanyahou", "Premier ministre", "premiers"],
                 [2021, 2022, "Naftali Bennett", "Premier ministre", "premiers"],
                 [2022, 2022, "Yaïr Lapid", "Premier ministre", "premiers"],
-                [2022, null, "Benyamin Netanyahou", "Premier ministre", "premiers"]
+                [2022, 2026, "Benyamin Netanyahou", "Premier ministre", "premiers"],
+                [2026, null, "Gadi Eisenkot", "Premier ministre", "premiers"]
             ]
         },
 
