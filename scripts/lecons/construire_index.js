@@ -45,6 +45,17 @@ const ORDRE = {
         'metropoles-monde', 'metropoles-mutation', 'france-metropolisation', 'production-monde', 'littoralisation-flux', 'france-systemes-productifs',
         'ruraux-monde', 'conflits-usages', 'france-ruraux', 'chine-developpement', 'chine-ressources', 'chine-recompositions',
         'cohesion-sociale', 'societe-inclusive', 'republique-nation', 'defense-numerique'
+    ],
+    'Tle': [
+        'crise-1929', 'reponses-crise', 'totalitarismes', 'marche-guerre', 'guerre-mondiale-1939-1945', 'genocides-nazis', 'france-guerre',
+        'nouvel-ordre-1945', 'monde-bipolaire', 'tiers-monde', 'france-decolonisation', 'debuts-cinquieme-republique',
+        'grands-equilibres', 'fin-urss', 'france-1974-1988',
+        'rapports-puissance', 'gouvernance-mondiale', 'europe-depuis-1992', 'republique-depuis-1990',
+        'mers-mondialisation', 'mers-rivalites', 'france-maritime',
+        'territoires-mondialisation', 'cooperations-tensions', 'france-rayonnement',
+        'ue-cohesion-competitivite', 'ue-ouverture', 'frontieres-france',
+        'france-lignes-force', 'france-recompositions',
+        'debat-democratique', 'participer', 'deliberer-institutions', 'decider-europe-monde'
     ]
 };
 const dir = path.resolve(__dirname, '../../assets/lecons');

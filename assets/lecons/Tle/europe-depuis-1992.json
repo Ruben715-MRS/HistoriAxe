@@ -1,0 +1,271 @@
+{
+ "id": "europe-depuis-1992",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "Le monde, l’Europe et la France depuis les années 1990, entre coopérations et conflits",
+ "titre": "L’Union européenne depuis 1992 : élargir, approfondir, douter",
+ "resume": "De douze à vingt-huit, puis vingt-sept. Une monnaie, un non, un départ, et toujours des candidats.",
+ "question": "L’Union peut-elle grandir et s’unir davantage en même temps ?",
+ "accroche": "**Sous la Manche, 1er décembre 1990.** Loin des deux rives, l’ouvrier français **Philippe Cozette** et le Britannique **Graham Fagg** percent la dernière paroi de craie. Ils se serrent la main par un trou de cinquante centimètres. Les deux galeries, creusées depuis deux pays, sont décalées de moins de quarante centimètres. Depuis la dernière glaciation, on n’était jamais passé à pied d’une rive à l’autre.",
+ "image": {
+  "src": "assets/portraits/pan_fr_mitterrand.jpg",
+  "alt": "Portrait de François Mitterrand"
+ },
+ "mots": {
+  "maastricht": {
+   "mot": "Traité de Maastricht",
+   "def": "Traité de 1992 qui crée l’Union européenne et prévoit une monnaie unique."
+  },
+  "citoyennete": {
+   "mot": "Citoyenneté européenne",
+   "def": "Droits communs aux habitants des pays membres : circuler, voter aux élections locales et européennes."
+  },
+  "approfond": {
+   "mot": "Approfondissement",
+   "def": "Renforcement des politiques et des pouvoirs communs."
+  },
+  "elargir": {
+   "mot": "Élargissement",
+   "def": "Entrée de nouveaux pays dans l’Union."
+  },
+  "copenhague": {
+   "mot": "Critères de Copenhague",
+   "def": "Conditions pour entrer dans l’Union : démocratie, économie de marché, respect des lois communes."
+  },
+  "eurosceptique": {
+   "mot": "Euroscepticisme",
+   "def": "Méfiance ou opposition envers l’Union européenne."
+  },
+  "brexit": {
+   "mot": "Brexit",
+   "def": "Sortie du Royaume-Uni de l’Union européenne."
+  }
+ },
+ "reperes": [
+  {
+   "date": "7 février 1992",
+   "texte": "Traité de Maastricht"
+  },
+  {
+   "date": "6 mai 1994",
+   "texte": "Inauguration du tunnel sous la Manche"
+  },
+  {
+   "date": "1er janvier 2002",
+   "texte": "Pièces et billets en euros"
+  },
+  {
+   "date": "1er mai 2004",
+   "texte": "Dix nouveaux membres"
+  },
+  {
+   "date": "29 mai 2005",
+   "texte": "Non français au traité constitutionnel"
+  },
+  {
+   "date": "13 décembre 2007",
+   "texte": "Traité de Lisbonne"
+  },
+  {
+   "date": "31 janvier 2020",
+   "texte": "Départ du Royaume-Uni"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une union plus étroite",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Quand l’Allemagne se réunifie, **Kohl** et **Mitterrand** veulent l’ancrer dans une Europe plus forte. Le [[traité de Maastricht|maastricht]] est signé le **7 février 1992**. Il crée l’Union européenne, la [[citoyenneté européenne|citoyennete]] et le projet d’une monnaie. En France, le référendum passe de justesse : **51 %** de oui."
+    },
+    {
+     "type": "p",
+     "texte": "Depuis **1995**, l’espace **Schengen** supprime des contrôles aux frontières. Le **1er janvier 2002**, 300 millions d’Européens changent de monnaie. ==Avec l’euro, des États renoncent pour la première fois à battre monnaie seuls.== La Banque centrale siège à Francfort. En **janvier 2026**, la Bulgarie est devenue le vingt et unième pays de la zone."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le chantier du siècle",
+     "texte": "Le **tunnel sous la Manche** compte 50 kilomètres, dont 38 sous la mer. Napoléon en rêvait déjà. En 1882, les Britanniques avaient arrêté des travaux, de peur d’une invasion. Cette fois, treize mille personnes creusent, entre 1987 et 1994. Le coût s’envole, les petits actionnaires sont ruinés. Mais le 6 mai 1994, la reine et le président Mitterrand se retrouvent à Calais, l’un et l’autre venus en train.",
+     "fiabilite": "Faits établis. L’ouvrage reste l’un des plus longs tunnels sous-marins du monde."
+    }
+   ]
+  },
+  {
+   "titre": "Vers l’est",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les pays sortis du communisme frappent à la porte. L’Union fixe en **1993** les [[critères de Copenhague|copenhague]]. Le **1er mai 2004**, dix pays entrent d’un coup, dont huit de l’ancien bloc de l’Est. ==L’[[élargissement|elargir]] de 2004 referme la coupure ouverte par le rideau de fer.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Les élargissements de l’Union européenne",
+     "src": "assets/lecons/3e/elargissements.svg",
+     "alt": "Carte. Les six pays fondateurs sont au centre de l’Europe de l’Ouest. L’Union s’étend au nord en 1973, au sud dans les années 1980, à l’Autriche, à la Suède et à la Finlande en 1995, puis à l’est à partir de 2004. Le Royaume-Uni est hachuré : il est parti en 2020.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Frontières d’aujourd’hui ; l’est de l’Allemagne rejoint la CEE en 1990.",
+     "cle": [
+      {
+       "couleur": "#113F70",
+       "texte": "1957 : les six fondateurs"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "1973 (hachures : Royaume-Uni, parti en 2020)"
+      },
+      {
+       "couleur": "#66A0D0",
+       "texte": "1981 et 1986"
+      },
+      {
+       "couleur": "#A9CBE8",
+       "texte": "1995"
+      },
+      {
+       "couleur": "#E0B04A",
+       "texte": "2004, 2007 et 2013"
+      }
+     ],
+     "questions": [
+      [
+       "Quel événement permet l’élargissement vers l’est ?",
+       "La chute des régimes communistes, à partir de 1989."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La Bulgarie et la Roumanie suivent en **2007**, la Croatie en **2013**. L’écart de richesse entre membres s’accroît. À vingt-sept, décider devient plus long. D’où un débat permanent : faut-il d’abord l’élargissement ou l’[[approfondissement|approfond]] ?"
+    },
+    {
+     "type": "cas",
+     "titre": "Le non de 2005",
+     "texte": "Un traité doit donner à l’Europe une « Constitution ». Le 29 mai 2005, les Français disent non à 54,7 %. Les Néerlandais les suivent trois jours plus tard. En 2007, le traité de Lisbonne reprend l’essentiel du texte. En France, il est ratifié par le Parlement, sans référendum.",
+     "question": "Pourquoi ce choix a-t-il laissé des traces ?",
+     "reponse": "Le Parlement est légitime : il représente la nation. Le nouveau traité était aussi différent dans sa forme. Mais beaucoup d’électeurs ont eu le sentiment que leur vote ne comptait pas. L’argument revient depuis dans la bouche de tous ceux qui critiquent l’Union."
+    }
+   ]
+  },
+  {
+   "titre": "Crises et réponses",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "À partir de **2010**, la dette de la **Grèce** menace l’euro. L’Union prête, mais impose une austérité très dure. En **2015**, plus d’un million de réfugiés, dont beaucoup de Syriens, divisent les États. L’[[euroscepticisme|eurosceptique]] progresse."
+    },
+    {
+     "type": "p",
+     "texte": "Le **23 juin 2016**, 51,9 % des Britanniques votent le [[Brexit|brexit]]. Le Royaume-Uni part le **31 janvier 2020**. ==Pour la première fois, l’Union européenne perd un membre.=="
+    },
+    {
+     "type": "barres",
+     "titre": "Référendums sur l’Europe : la part du oui",
+     "lignes": [
+      {
+       "nom": "France 1992 (Maastricht)",
+       "valeur": 51
+      },
+      {
+       "nom": "France 2005 (Constitution)",
+       "valeur": 45
+      },
+      {
+       "nom": "Pays-Bas 2005 (Constitution)",
+       "valeur": 38
+      },
+      {
+       "nom": "Royaume-Uni 2016 (rester)",
+       "valeur": 48
+      }
+     ],
+     "source": "Ministère de l’Intérieur ; Electoral Commission. Chiffres arrondis.",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "Les crises poussent aussi à l’union. Contre le **Covid-19**, les Vingt-Sept achètent leurs vaccins ensemble et empruntent en commun **750 milliards** d’euros. Après l’invasion de l’**Ukraine**, ils sanctionnent la Russie, livrent des armes et accueillent des millions de réfugiés. L’Ukraine et la Moldavie sont candidates depuis **2022**. Le **Monténégro**, le plus avancé, espère entrer en 2028."
+    },
+    {
+     "type": "idee",
+     "affirmation": "C’est « Bruxelles » qui décide.",
+     "verdict": "Ce sont surtout les États, avec les députés.",
+     "texte": "La Commission propose les textes. Mais ils sont votés par le Parlement européen, élu par les citoyens, et par le Conseil, où siègent les ministres des vingt-sept pays. Un ministre peut donc approuver une règle à Bruxelles et s’en plaindre en rentrant chez lui."
+    },
+    {
+     "type": "p",
+     "texte": "Entre fédération et simple marché, l’Union reste un objet à part. ==Depuis 1992, l’Union avance surtout pendant les crises, et souvent plus vite que l’adhésion de ses citoyens.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**7 février 1992**, **Maastricht** : Union européenne, citoyenneté, projet d’**euro**.",
+  "**2002** : pièces et billets. **2026** : 21 pays dans la zone euro.",
+  "**2004** : dix nouveaux membres ; l’Europe se réunit.",
+  "**2005** : **non** français. **2007** : traité de **Lisbonne**.",
+  "**2020** : départ du **Royaume-Uni**. L’Union compte **27** membres."
+ ],
+ "quiz": [
+  {
+   "question": "Que crée le traité de Maastricht ?",
+   "reponses": [
+    "L’Union européenne",
+    "La CECA",
+    "L’OTAN"
+   ],
+   "bonne": 0,
+   "explication": "Il prévoit aussi la monnaie unique."
+  },
+  {
+   "question": "Combien de pays entrent en 2004 ?",
+   "reponses": [
+    "Trois",
+    "Dix",
+    "Vingt et un"
+   ],
+   "bonne": 1,
+   "explication": "Huit viennent de l’ancien bloc de l’Est."
+  },
+  {
+   "question": "Que répondent les Français le 29 mai 2005 ?",
+   "reponses": [
+    "Oui à 51 %",
+    "Ils ne votent pas",
+    "Non à près de 55 %"
+   ],
+   "bonne": 2,
+   "explication": "Le texte était un projet de Constitution européenne."
+  },
+  {
+   "question": "Qui vote les lois européennes ?",
+   "reponses": [
+    "La Commission seule",
+    "Le Parlement européen et le Conseil",
+    "La Banque centrale"
+   ],
+   "bonne": 1,
+   "explication": "La Commission les propose."
+  }
+ ],
+ "ecrire": "Élargir ou approfondir ? Présente un argument pour chaque choix, avec un exemple daté, puis donne ton avis.",
+ "evenements": [
+  "t4_2",
+  "t4_3",
+  "t4_18",
+  "t4_6",
+  "t4_7",
+  "t4_8",
+  "t4_9",
+  "t4_12",
+  "t4_14"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Le monde, l’Europe et la France depuis les années 1990, entre coopérations et conflits », classe de terminale, voie générale.",
+  "Traité sur l’Union européenne, 7 février 1992.",
+  "Getlink, histoire du tunnel sous la Manche.",
+  "Banque de France, billet sur l’entrée de la Bulgarie dans la zone euro, décembre 2025.",
+  "Conclusions du Conseil de l’Union européenne sur l’élargissement, 15 décembre 2026.",
+  "Image d’ouverture : François Mitterrand."
+ ]
+}

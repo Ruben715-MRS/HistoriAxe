@@ -1,0 +1,282 @@
+{
+ "id": "tiers-monde",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "La multiplication des acteurs internationaux dans un monde bipolaire (de 1945 au début des années 1970)",
+ "titre": "Le tiers-monde : exister entre les deux Grands",
+ "resume": "En vingt-cinq ans, les empires s’effacent. Des dizaines d’États nouveaux cherchent leur place, et souvent leur unité.",
+ "question": "Les nouveaux États peuvent-ils échapper à la logique des blocs ?",
+ "accroche": "**Bandung, Indonésie, 18 avril 1955.** Le président **Sukarno** ouvre la conférence. Dans la salle, vingt-neuf délégations d’Asie et d’Afrique, venues de pays qui pèsent plus de la moitié de l’humanité. Il n’y a pas un seul Européen à la tribune. « C’est la première conférence intercontinentale des peuples de couleur dans l’histoire », dit-il. Dehors, la foule court après la voiture de **Nehru**.",
+ "image": {
+  "src": "assets/portraits/pan_indien_nehru.jpg",
+  "alt": "Portrait de Jawaharlal Nehru, Premier ministre de l’Inde"
+ },
+ "mots": {
+  "tiersmonde": {
+   "mot": "Tiers-monde",
+   "def": "Ensemble des pays qui n’appartiennent ni au bloc de l’Ouest, ni au bloc de l’Est. L’expression est créée en 1952."
+  },
+  "decolonisation": {
+   "mot": "Décolonisation",
+   "def": "Processus par lequel des colonies deviennent des États indépendants."
+  },
+  "nonalignement": {
+   "mot": "Non-alignement",
+   "def": "Refus de choisir entre les deux blocs."
+  },
+  "partition": {
+   "mot": "Partition",
+   "def": "Division d’un territoire en plusieurs États."
+  },
+  "bond": {
+   "mot": "Grand Bond en avant",
+   "def": "Campagne lancée par Mao en 1958 pour industrialiser les campagnes chinoises."
+  },
+  "revcult": {
+   "mot": "Révolution culturelle",
+   "def": "Mouvement lancé par Mao en 1966 pour reprendre le pouvoir en appelant la jeunesse à la révolte."
+  },
+  "territoires": {
+   "mot": "Territoires occupés",
+   "def": "Territoires pris par Israël en 1967, dont la Cisjordanie et la bande de Gaza."
+  }
+ },
+ "reperes": [
+  {
+   "date": "15 août 1947",
+   "texte": "Indépendance de l’Inde"
+  },
+  {
+   "date": "1er octobre 1949",
+   "texte": "République populaire de Chine"
+  },
+  {
+   "date": "7 mai 1954",
+   "texte": "Défaite française à Dien Bien Phu"
+  },
+  {
+   "date": "avril 1955",
+   "texte": "Conférence de Bandung"
+  },
+  {
+   "date": "1956",
+   "texte": "Crise de Suez"
+  },
+  {
+   "date": "1960",
+   "texte": "Dix-sept États africains indépendants"
+  },
+  {
+   "date": "juin 1967",
+   "texte": "Guerre des Six Jours"
+  },
+  {
+   "date": "octobre 1973",
+   "texte": "Guerre du Kippour"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des empires qui s’effondrent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La guerre a affaibli les métropoles et ouvre la voie à la [[décolonisation|decolonisation]]. Le Japon a battu les Européens en Asie : ils ne paraissent plus invincibles. Les États-Unis, l’URSS et l’ONU critiquent le colonialisme. ==Après 1945, la question n’est plus de savoir si les colonies seront libres, mais quand et comment.=="
+    },
+    {
+     "type": "p",
+     "texte": "L’**Inde** de **Gandhi** et de **Nehru** obtient son indépendance le **15 août 1947**. Mais la [[partition|partition]] entre Inde et Pakistan jette plus de douze millions de personnes sur les routes. Les massacres font plusieurs centaines de milliers de morts."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une frontière tracée en cinq semaines",
+     "texte": "Le juriste britannique **Cyril Radcliffe** n’a jamais mis les pieds en Inde. On lui confie pourtant la tâche de couper en deux le Bengale et le Pendjab. Il a cinq semaines, des cartes anciennes et une dysenterie. Son tracé n’est publié que le **17 août**, deux jours après l’indépendance : des villages fêtent la naissance du mauvais pays. Il brûle ses notes, refuse son salaire et ne reviendra jamais.",
+     "fiabilite": "Les faits sont bien établis. Le refus de son salaire est rapporté par ses proches."
+    },
+    {
+     "type": "figure",
+     "titre": "Les indépendances en Asie et en Afrique",
+     "src": "assets/lecons/3e/independances.svg",
+     "alt": "Carte. L’Asie du Sud et du Sud-Est devient indépendante surtout entre 1945 et 1954. Presque toute l’Afrique de l’Ouest suit entre 1956 et 1960. L’Algérie et l’Afrique de l’Est suivent dans les années 1960, l’Angola et le Mozambique en 1975.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Frontières d’aujourd’hui.",
+     "cle": [
+      {
+       "couleur": "#0B5344",
+       "texte": "De 1945 à 1954"
+      },
+      {
+       "couleur": "#2F8570",
+       "texte": "De 1955 à 1960"
+      },
+      {
+       "couleur": "#8CC9B5",
+       "texte": "De 1961 à 1969"
+      },
+      {
+       "couleur": "#D98A1F",
+       "texte": "À partir de 1970"
+      },
+      {
+       "couleur": "#D5D8DC",
+       "texte": "Autre situation"
+      }
+     ],
+     "questions": [
+      [
+       "Dans quelle région du monde les indépendances commencent-elles ?",
+       "En Asie : l’Inde et le Pakistan en 1947, l’Indonésie en 1949."
+      ],
+      [
+       "Quelles colonies sont libérées en dernier ?",
+       "Surtout celles du Portugal, comme l’Angola, en 1975."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En **Indochine**, la France choisit la force. La guerre commence en **1946** contre le Viêt-minh de **Hô Chi Minh**. Elle finit par la défaite de **Dien Bien Phu**, le **7 mai 1954**."
+    }
+   ]
+  },
+  {
+   "titre": "Une troisième voie ?",
+   "blocs": [
+    {
+     "type": "citation",
+     "texte": "Car enfin ce tiers monde ignoré, exploité, méprisé comme le tiers état, veut, lui aussi, être quelque chose.",
+     "source": "Alfred Sauvy, « Trois mondes, une planète », L’Observateur, 14 août 1952."
+    },
+    {
+     "type": "p",
+     "texte": "À **Bandung**, le [[tiers-monde|tiersmonde]] prend la parole. On y condamne le colonialisme et le racisme. En **1961**, à **Belgrade**, **Tito**, **Nasser** et Nehru fondent le mouvement du [[non-alignement|nonalignement]]."
+    },
+    {
+     "type": "p",
+     "texte": "En **1956**, Nasser nationalise le canal de **Suez**. La France, le Royaume-Uni et Israël attaquent l’Égypte. Washington et Moscou les obligent à reculer. ==La crise de Suez montre que les anciennes puissances coloniales ne décident plus seules.=="
+    },
+    {
+     "type": "p",
+     "texte": "L’unité reste fragile. Le Pakistan est allié des Américains, Cuba de l’URSS. L’Inde et la Chine se font la guerre en **1962**. En **1964**, 77 pays demandent un commerce plus juste. L’**indépendance économique** est plus lente que l’indépendance politique : beaucoup d’États vendent toujours les mêmes matières premières."
+    },
+    {
+     "type": "p",
+     "texte": "La **Chine** de **Mao**, communiste depuis **1949**, rompt avec Moscou vers 1960. Le [[Grand Bond en avant|bond]] provoque la pire famine du siècle : au moins 30 millions de morts entre 1959 et 1961. En **1966**, la [[Révolution culturelle|revcult]] lance des millions de jeunes contre les professeurs, les cadres et les temples. En **1971**, Pékin remplace Taïwan à l’ONU. ==La Chine de Mao devient un troisième pôle, au prix d’immenses violences contre son propre peuple.=="
+    }
+   ]
+  },
+  {
+   "titre": "Le Proche-Orient, un conflit qui dure",
+   "blocs": [
+    {
+     "type": "tableau",
+     "titre": "Les guerres israélo-arabes",
+     "colonnes": [
+      "Déclencheur",
+      "Résultat"
+     ],
+     "lignes": [
+      [
+       "1948-49",
+       "Naissance d’Israël",
+       "Israël s’agrandit ; exode palestinien"
+      ],
+      [
+       "1956",
+       "Nationalisation de Suez",
+       "Israël se retire sous la pression des Grands"
+      ],
+      [
+       "Juin 1967",
+       "Israël attaque, se disant menacé",
+       "Prise du Sinaï, de Gaza, de la Cisjordanie, du Golan, de Jérusalem-Est"
+      ],
+      [
+       "Oct. 1973",
+       "Attaque surprise de l’Égypte et de la Syrie",
+       "Pas de vainqueur net ; choc pétrolier"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La **guerre des Six Jours**, en **juin 1967**, change la carte. L’ONU demande, par la résolution **242**, le retrait des [[territoires occupés|territoires]] et le droit de chaque État à vivre en paix. Les Palestiniens s’organisent dans l’**OLP**, dirigée par **Yasser Arafat** à partir de 1969. Certains groupes choisissent le terrorisme, comme aux Jeux de Munich en 1972."
+    },
+    {
+     "type": "p",
+     "texte": "Les deux Grands s’en mêlent. Les Américains arment Israël, les Soviétiques l’Égypte et la Syrie. ==Au Proche-Orient, un conflit local pour une terre s’ajoute à la rivalité mondiale entre Washington et Moscou.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les pays non alignés étaient neutres.",
+     "verdict": "Ils n’étaient pas passifs.",
+     "texte": "La neutralité, c’est rester à l’écart. Le non-alignement, c’est juger au cas par cas et parler haut. Nasser a obtenu des armes de l’Est et du blé des États-Unis. Nehru a proposé sa médiation en Corée. Refuser de choisir un camp pouvait devenir une façon de se faire courtiser par les deux."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1947** : indépendance et **partition** de l’Inde. **1960** : dix-sept États africains.",
+  "**Avril 1955**, **Bandung** : le **tiers-monde** se fait entendre. **1961** : **non-alignement**.",
+  "**1956**, **Suez** : fin de la domination franco-britannique.",
+  "**Chine de Mao** : rupture avec l’URSS, **Grand Bond**, **Révolution culturelle**.",
+  "**1967** : Israël occupe Gaza et la Cisjordanie ; le conflit s’installe."
+ ],
+ "quiz": [
+  {
+   "question": "Qui invente l’expression « tiers-monde » ?",
+   "reponses": [
+    "Nehru",
+    "Alfred Sauvy",
+    "Nasser"
+   ],
+   "bonne": 1,
+   "explication": "Il la forme en 1952 sur le modèle du « tiers état »."
+  },
+  {
+   "question": "Combien de pays participent à Bandung ?",
+   "reponses": [
+    "Vingt-neuf",
+    "Soixante-dix-sept",
+    "Onze"
+   ],
+   "bonne": 0,
+   "explication": "Ils viennent d’Asie et d’Afrique."
+  },
+  {
+   "question": "Que cause le Grand Bond en avant ?",
+   "reponses": [
+    "Une victoire militaire",
+    "Un accord avec l’URSS",
+    "Une immense famine"
+   ],
+   "bonne": 2,
+   "explication": "Elle fait au moins 30 millions de morts."
+  },
+  {
+   "question": "Quels territoires Israël prend-il en 1967 ?",
+   "reponses": [
+    "Le Liban et la Jordanie entière",
+    "Le Sinaï, Gaza, la Cisjordanie et le Golan",
+    "Suez et Le Caire"
+   ],
+   "bonne": 1,
+   "explication": "Il prend aussi Jérusalem-Est."
+  }
+ ],
+ "ecrire": "« Le tiers-monde n’a jamais été uni. » Donne deux exemples qui confirment cette phrase et un exemple qui la nuance.",
+ "evenements": [
+  "t2_4",
+  "t2_8",
+  "t2_12",
+  "t2_2",
+  "t2_5",
+  "t2_16"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « La multiplication des acteurs internationaux dans un monde bipolaire », classe de terminale, voie générale.",
+  "Alfred Sauvy, « Trois mondes, une planète », L’Observateur, 14 août 1952.",
+  "Résolution 242 du Conseil de sécurité de l’ONU, 22 novembre 1967.",
+  "Image d’ouverture : Jawaharlal Nehru (domaine public)."
+ ]
+}

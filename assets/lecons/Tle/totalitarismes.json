@@ -1,0 +1,225 @@
+{
+ "id": "totalitarismes",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (1929-1945)",
+ "titre": "Les régimes totalitaires : URSS, Allemagne, Italie",
+ "resume": "Un parti, un chef, une vérité. Trois régimes veulent changer l’homme lui-même, par l’enthousiasme et par la peur.",
+ "question": "Qu’est-ce qui rapproche, et qu’est-ce qui sépare, les trois régimes totalitaires ?",
+ "accroche": "**Moscou, 30 juillet 1937.** Le chef de la police, **Nikolaï Iejov**, signe un ordre secret : le n° 00447. Il fixe, région par région, le nombre de personnes à arrêter. Première catégorie : fusillés. Deuxième catégorie : camp. Les chiffres sont ronds. Les noms viendront après. Certaines régions écrivent à Moscou pour demander un quota plus élevé.",
+ "image": {
+  "src": "assets/portraits/pan_ru_staline.jpg",
+  "alt": "Portrait de Joseph Staline"
+ },
+ "mots": {
+  "totalitarisme": {
+   "mot": "Totalitarisme",
+   "def": "Régime à parti unique qui veut contrôler toute la vie des individus, jusqu’à leurs pensées, par la propagande et la terreur."
+  },
+  "culte": {
+   "mot": "Culte de la personnalité",
+   "def": "Mise en scène d’un chef présenté comme génial et sans défaut."
+  },
+  "goulag": {
+   "mot": "Goulag",
+   "def": "Administration des camps de travail forcé en URSS."
+  },
+  "koulak": {
+   "mot": "Koulak",
+   "def": "Paysan jugé riche par le pouvoir soviétique. Le mot sert vite à désigner tout opposant."
+  },
+  "corporatisme": {
+   "mot": "Corporatisme",
+   "def": "Système fasciste où patrons et ouvriers sont réunis de force dans des organisations d’État."
+  },
+  "antisemitisme": {
+   "mot": "Antisémitisme",
+   "def": "Haine des Juifs."
+  },
+  "espace": {
+   "mot": "Espace vital",
+   "def": "Territoire que les nazis veulent conquérir à l’est pour y installer des Allemands."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1922",
+   "texte": "Mussolini au pouvoir en Italie"
+  },
+  {
+   "date": "1929",
+   "texte": "Staline seul maître de l’URSS"
+  },
+  {
+   "date": "30 janvier 1933",
+   "texte": "Hitler chancelier"
+  },
+  {
+   "date": "1935",
+   "texte": "Lois antisémites de Nuremberg"
+  },
+  {
+   "date": "août 1937 à novembre 1938",
+   "texte": "Grande Terreur"
+  },
+  {
+   "date": "9 et 10 novembre 1938",
+   "texte": "Nuit de Cristal"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des projets différents",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **fascisme** italien met l’**État** et la nation au-dessus de tout. **Mussolini**, au pouvoir depuis **1922**, rêve d’un nouvel Empire romain. Il organise le travail par le [[corporatisme|corporatisme]]. Le **nazisme** place la **race** au centre. **Hitler** croit à une race supérieure, qui aurait droit à un [[espace vital|espace]]. Son [[antisémitisme|antisemitisme]] n’est pas un détail : c’est le cœur de sa pensée."
+    },
+    {
+     "type": "p",
+     "texte": "En URSS, **Staline** dit construire une société sans **classes**. Le communisme parle d’égalité entre les peuples, à l’inverse du nazisme. ==Fascisme, nazisme et stalinisme n’ont pas le même but, mais chacun veut fabriquer un homme nouveau.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois régimes, trois idées",
+     "colonnes": [
+      "Ce qui compte d’abord",
+      "L’ennemi désigné"
+     ],
+     "lignes": [
+      [
+       "Italie",
+       "L’État et la nation",
+       "Les opposants, les Slaves, puis les Juifs en 1938"
+      ],
+      [
+       "Allemagne",
+       "La race",
+       "Les Juifs d’abord, les Tsiganes, les communistes"
+      ],
+      [
+       "URSS",
+       "La classe sociale",
+       "Les [[koulaks|koulak]], les « saboteurs », les « ennemis du peuple »"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "Hitler a pris le pouvoir par un coup d’État.",
+     "verdict": "Il a été nommé chancelier selon les règles.",
+     "texte": "Son parti est le premier du pays en 1932, avec 33 % des voix en novembre, sans majorité. Le président Hindenburg le nomme le 30 janvier 1933, poussé par des conservateurs qui croient pouvoir le contrôler. En quelques mois, les libertés sont suspendues, les partis interdits et les syndicats dissous. La démocratie est détruite de l’intérieur."
+    }
+   ]
+  },
+  {
+   "titre": "Encadrer et séduire",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Un seul parti, une seule presse, une seule jeunesse. Les enfants entrent aux **Balillas**, aux **Jeunesses hitlériennes** ou chez les **Pionniers**. Radio, cinéma, stades et défilés entretiennent la ferveur. Le [[culte de la personnalité|culte]] entoure le **Duce**, le **Führer** et le « petit père des peuples »."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Effacé de la photo",
+     "texte": "Sur un cliché de 1937, Staline marche le long d’un canal. À côté de lui, Iejov, le chef de la police. En 1938, Iejov est écarté, puis arrêté et fusillé en 1940. Quand la photo reparaît, il n’est plus là. À sa place : de l’eau. Les retoucheurs avaient l’habitude. L’homme qui avait fait disparaître des centaines de milliers de gens a disparu à son tour.",
+     "fiabilite": "Les deux versions de la photo existent et sont conservées."
+    },
+    {
+     "type": "p",
+     "texte": "Beaucoup adhèrent. Le chômage recule en Allemagne, grâce aux grands travaux et surtout au réarmement. En URSS, les plans quinquennaux construisent des villes entières. ==La propagande et les résultats visibles comptent autant que la peur dans la solidité de ces régimes.=="
+    }
+   ]
+  },
+  {
+   "titre": "Terroriser",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En URSS, la **collectivisation** des terres, dès 1929, déclenche des milliers de révoltes. L’État confisque les récoltes. La famine de **1932-1933** fait cinq à sept millions de morts, surtout en **Ukraine** et au **Kazakhstan**. Le [[Goulag|goulag]] se remplit."
+    },
+    {
+     "type": "p",
+     "texte": "D’**août 1937** à **novembre 1938**, la **Grande Terreur** frappe au hasard des quotas. Environ un million et demi de personnes sont arrêtées. Plus de **700 000** sont fusillées, souvent des inconnus : anciens koulaks, prêtres, Polonais ou Allemands d’URSS. ==La Grande Terreur montre une violence d’État planifiée comme une production d’usine.=="
+    },
+    {
+     "type": "p",
+     "texte": "En Allemagne, les premiers camps, comme **Dachau**, ouvrent en 1933 pour les opposants. En **1935**, les lois de **Nuremberg** privent les Juifs de leur citoyenneté. Dans la nuit du **9 au 10 novembre 1938**, les nazis brûlent des centaines de synagogues et saccagent 7 500 magasins. Environ 30 000 hommes juifs sont envoyés en camp. La **Nuit de Cristal** annonce une persécution sans limite."
+    },
+    {
+     "type": "cas",
+     "titre": "Un même mot pour trois régimes ?",
+     "texte": "La philosophe Hannah Arendt publie en 1951 *Les Origines du totalitarisme*. Elle rapproche nazisme et stalinisme. D’autres historiens préfèrent insister sur les différences. L’Italie fasciste, où le roi et le pape gardent un rôle, entre mal dans la définition.",
+     "question": "À quoi sert le mot « totalitarisme », et quel est son risque ?",
+     "reponse": "Il aide à voir ce qui est nouveau : parti unique, idéologie obligatoire, terreur, contrôle des esprits. Mais comparer n’est pas confondre. Le mot peut effacer ce qui est propre à chaque régime, en premier lieu le projet racial des nazis, qui mène au génocide."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[totalitarisme|totalitarisme]] n’étouffe pas toute résistance. Des poèmes passent de bouche à oreille, des tracts circulent, des familles se taisent sans croire. ==Un régime totalitaire veut tout contrôler, mais il n’y parvient jamais complètement.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Totalitarisme** : parti unique, chef, idéologie obligatoire, propagande et terreur.",
+  "**Italie** : l’État. **Allemagne** : la race. **URSS** : la classe.",
+  "**1937-1938** : la **Grande Terreur** fait plus de 700 000 fusillés en URSS.",
+  "**1935**, lois de **Nuremberg** ; **novembre 1938**, **Nuit de Cristal**.",
+  "Ces régimes tiennent par la peur, mais aussi par l’**adhésion**."
+ ],
+ "quiz": [
+  {
+   "question": "Comment Hitler arrive-t-il au pouvoir ?",
+   "reponses": [
+    "Il est nommé chancelier",
+    "Il prend Berlin par les armes",
+    "Il est élu président en 1933"
+   ],
+   "bonne": 0,
+   "explication": "Le président Hindenburg le nomme le 30 janvier 1933."
+  },
+  {
+   "question": "Que fixe l’ordre n° 00447 ?",
+   "reponses": [
+    "Le prix du blé",
+    "Des quotas de personnes à arrêter",
+    "Le tracé d’un canal"
+   ],
+   "bonne": 1,
+   "explication": "C’est le cœur de la Grande Terreur."
+  },
+  {
+   "question": "Que font les lois de Nuremberg ?",
+   "reponses": [
+    "Elles interdisent les syndicats",
+    "Elles créent les Jeunesses hitlériennes",
+    "Elles privent les Juifs de leur citoyenneté"
+   ],
+   "bonne": 2,
+   "explication": "Elles datent de 1935."
+  },
+  {
+   "question": "Qui a étudié « les origines du totalitarisme » ?",
+   "reponses": [
+    "Hannah Arendt",
+    "Frances Perkins",
+    "Rosa Luxemburg"
+   ],
+   "bonne": 0,
+   "explication": "Philosophe allemande réfugiée, elle publie son livre en 1951."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de comparaison : deux points communs et deux différences entre l’URSS de Staline et l’Allemagne d’Hitler. Donne une date pour chaque argument.",
+ "evenements": [
+  "t1_2",
+  "t1_20",
+  "t1_21"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale », classe de terminale, voie générale.",
+  "Nicolas Werth, L’Ivrogne et la Marchande de fleurs. Autopsie d’un meurtre de masse (1937-1938), 2009.",
+  "Hannah Arendt, Les Origines du totalitarisme, 1951.",
+  "Image d’ouverture : Joseph Staline (domaine public)."
+ ]
+}

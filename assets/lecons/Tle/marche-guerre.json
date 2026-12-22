@@ -1,0 +1,223 @@
+{
+ "id": "marche-guerre",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (1929-1945)",
+ "titre": "1931-1939 : l’ordre mondial se défait",
+ "resume": "Mandchourie, Éthiopie, Espagne, Autriche, Tchécoslovaquie. À chaque recul des démocraties, les dictateurs avancent d’un pas.",
+ "question": "Pourquoi n’a-t-on pas arrêté les dictateurs avant la guerre ?",
+ "accroche": "**Guernica, 26 avril 1937.** C’est jour de marché dans cette petite ville basque. Vers 16 h 30, les cloches sonnent l’alerte. Des avions allemands et italiens bombardent pendant plus de trois heures. Ils lâchent des bombes explosives, puis des bombes incendiaires. Le centre brûle toute la nuit. L’Europe découvre qu’on peut effacer une ville depuis le ciel.",
+ "image": {
+  "src": "assets/portraits/pan_es_picasso.jpg",
+  "alt": "Portrait du peintre Pablo Picasso"
+ },
+ "mots": {
+  "sdn": {
+   "mot": "SDN",
+   "def": "Société des Nations. Organisation créée en 1919 pour garder la paix. Elle n’a pas d’armée."
+  },
+  "brigades": {
+   "mot": "Brigades internationales",
+   "def": "Volontaires venus de nombreux pays pour défendre la République espagnole."
+  },
+  "nonintervention": {
+   "mot": "Non-intervention",
+   "def": "Engagement de ne pas aider les camps en guerre dans un pays."
+  },
+  "apaisement": {
+   "mot": "Apaisement",
+   "def": "Politique qui cède à certaines demandes d’un adversaire dans l’espoir d’éviter la guerre."
+  },
+  "anschluss": {
+   "mot": "Anschluss",
+   "def": "Rattachement de l’Autriche à l’Allemagne, en mars 1938."
+  },
+  "axe": {
+   "mot": "Axe",
+   "def": "Alliance de l’Allemagne et de l’Italie en 1936, rejointe par le Japon."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1931",
+   "texte": "Le Japon envahit la Mandchourie"
+  },
+  {
+   "date": "1935",
+   "texte": "L’Italie attaque l’Éthiopie"
+  },
+  {
+   "date": "juillet 1936",
+   "texte": "Début de la guerre d’Espagne"
+  },
+  {
+   "date": "mars 1938",
+   "texte": "Anschluss"
+  },
+  {
+   "date": "29 et 30 septembre 1938",
+   "texte": "Accords de Munich"
+  },
+  {
+   "date": "23 août 1939",
+   "texte": "Pacte germano-soviétique"
+  },
+  {
+   "date": "1er septembre 1939",
+   "texte": "L’Allemagne attaque la Pologne"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Les premiers coups de force",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1931**, le Japon s’empare de la **Mandchourie**, en Chine. La [[SDN|sdn]] proteste. Le Japon la quitte. En **1935**, Mussolini attaque l’**Éthiopie** et utilise des gaz. La SDN vote des sanctions, sans toucher au pétrole. ==Dès les années 1930, la sécurité collective échoue faute de volonté et de moyens.=="
+    },
+    {
+     "type": "p",
+     "texte": "Hitler comprend la leçon. Il rétablit le service militaire en **1935**. En **mars 1936**, il fait entrer ses troupes en **Rhénanie**, zone démilitarisée. Paris hésite et ne bouge pas. En **1937**, le Japon envahit la Chine. À **Nankin**, en décembre, ses soldats massacrent des dizaines de milliers de civils et de prisonniers."
+    }
+   ]
+  },
+  {
+   "titre": "L’Espagne, champ de bataille de l’Europe",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **février 1936**, le Front populaire espagnol gagne les élections. En **juillet**, une partie de l’armée se soulève. Le général **Franco** prend la tête des nationalistes. La guerre civile dure près de trois ans et fait environ un demi-million de morts."
+    },
+    {
+     "type": "tableau",
+     "titre": "Qui aide qui en Espagne ?",
+     "colonnes": [
+      "Camp aidé",
+      "Moyens"
+     ],
+     "lignes": [
+      [
+       "Allemagne",
+       "Franco",
+       "Légion Condor : avions et pilotes"
+      ],
+      [
+       "Italie",
+       "Franco",
+       "Plus de 70 000 hommes"
+      ],
+      [
+       "URSS",
+       "République",
+       "Armes, conseillers, police politique"
+      ],
+      [
+       "France et Royaume-Uni",
+       "Aucun, en principe",
+       "[[Non-intervention|nonintervention]] d’août 1936"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Blum voudrait aider la République. Les Britanniques et les radicaux s’y opposent. Il laisse passer quelques armes en secret. Des hommes et des femmes partent d’eux-mêmes : les [[Brigades internationales|brigades]] comptent 30 000 à 35 000 volontaires, venus de cinquante pays. ==En Espagne, les dictatures s’entraident ouvertement, tandis que les démocraties se paralysent.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "« Guernica » face aux nazis",
+     "texte": "La République commande à **Picasso** un grand tableau pour l’Exposition internationale de Paris. Après le bombardement, il a son sujet. Il peint en un mois une toile de près de huit mètres. En 1937, elle est accrochée au pavillon espagnol, à quelques pas des pavillons géants de l’Allemagne et de l’URSS, dressés face à face. On raconte qu’un officier allemand lui demanda plus tard : « C’est vous qui avez fait cela ? » Et qu’il répondit : « Non, c’est vous. »",
+     "fiabilite": "La commande et le tableau sont bien documentés. Le dialogue est rapporté sous plusieurs formes et peut être inventé."
+    },
+    {
+     "type": "p",
+     "texte": "Barcelone tombe en janvier **1939**. Près de 500 000 Espagnols passent les Pyrénées en plein hiver : c’est la **Retirada**. La France les enferme d’abord dans des camps de fortune, sur les plages du Roussillon."
+    }
+   ]
+  },
+  {
+   "titre": "De Vienne à Varsovie",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **12 mars 1938**, l’armée allemande entre en Autriche : c’est l’[[Anschluss|anschluss]]. Hitler réclame ensuite les **Sudètes**, région germanophone de la Tchécoslovaquie. La France a pourtant promis de défendre ce pays."
+    },
+    {
+     "type": "p",
+     "texte": "Les **29 et 30 septembre 1938**, à **Munich**, **Chamberlain** et **Daladier** acceptent. Les Tchécoslovaques attendent dans une pièce voisine. ==À Munich, les démocraties sacrifient un allié en échange d’une promesse d’Hitler.== C’est le sommet de l’[[apaisement|apaisement]]. Six mois plus tard, Hitler entre dans Prague."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les Munichois étaient des lâches ou des naïfs.",
+     "verdict": "Ils avaient aussi des raisons.",
+     "texte": "La Grande Guerre avait tué 1,4 million de Français vingt ans plus tôt. L’opinion voulait la paix, et Daladier, acclamé à son retour, le savait mieux que personne. Les armées n’étaient pas prêtes. Chamberlain gagnait du temps pour réarmer. Mais Hitler y a gagné davantage : l’industrie tchèque, et la certitude que personne ne se battrait."
+    },
+    {
+     "type": "p",
+     "texte": "L’[[Axe|axe]] est solide. Le **23 août 1939**, coup de tonnerre : l’Allemagne nazie et l’URSS signent un pacte. Une clause secrète partage la Pologne et les pays baltes. Hitler n’a plus à craindre deux fronts. Le **1er septembre 1939**, il attaque la Pologne. Le 3, la France et le Royaume-Uni lui déclarent la guerre. ==Le pacte germano-soviétique rend possible l’invasion de la Pologne.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La **SDN** ne peut arrêter ni le Japon (**1931**), ni l’Italie (**1935**).",
+  "**1936-1939**, **guerre d’Espagne** : l’Allemagne et l’Italie aident Franco, l’URSS aide la République.",
+  "**1938** : **Anschluss** en mars, accords de **Munich** en septembre.",
+  "**23 août 1939** : pacte **germano-soviétique**, avec une clause secrète.",
+  "**1er septembre 1939** : l’Allemagne envahit la **Pologne**."
+ ],
+ "quiz": [
+  {
+   "question": "Que décident la France et le Royaume-Uni en Espagne ?",
+   "reponses": [
+    "D’envoyer une armée",
+    "De ne pas intervenir",
+    "De soutenir Franco"
+   ],
+   "bonne": 1,
+   "explication": "L’accord date d’août 1936. L’Allemagne et l’Italie le signent, mais ne le respectent pas."
+  },
+  {
+   "question": "Qui est absent de la table à Munich ?",
+   "reponses": [
+    "La Tchécoslovaquie",
+    "L’Italie",
+    "Le Royaume-Uni"
+   ],
+   "bonne": 0,
+   "explication": "On décide de son territoire sans elle."
+  },
+  {
+   "question": "Que prévoit la clause secrète d’août 1939 ?",
+   "reponses": [
+    "Une aide à la Finlande",
+    "Le retour des Sudètes",
+    "Le partage de la Pologne"
+   ],
+   "bonne": 2,
+   "explication": "L’URSS envahit l’est du pays le 17 septembre."
+  },
+  {
+   "question": "Qu’est-ce que la Retirada ?",
+   "reponses": [
+    "Une bataille aérienne",
+    "L’exil des républicains espagnols",
+    "Un traité avec l’Italie"
+   ],
+   "bonne": 1,
+   "explication": "Près de 500 000 personnes passent en France au début de 1939."
+  }
+ ],
+ "ecrire": "Nous sommes le 1er octobre 1938. Écris deux courts articles sur Munich : l’un soulagé, l’autre indigné. Appuie chacun sur des faits précis.",
+ "evenements": [
+  "t1_19",
+  "t1_4",
+  "t1_5",
+  "t1_6"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale », classe de terminale, voie générale.",
+  "Accords de Munich, 30 septembre 1938.",
+  "Image d’ouverture : Pablo Picasso."
+ ]
+}

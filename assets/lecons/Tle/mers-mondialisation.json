@@ -1,0 +1,269 @@
+{
+ "id": "mers-mondialisation",
+ "classe": "Tle",
+ "matiere": "geographie",
+ "theme": "Mers et océans : au cœur de la mondialisation",
+ "titre": "Mers et océans, vecteurs de la mondialisation",
+ "resume": "Une boîte en acier, des câbles gros comme un poignet, des plateformes géantes : la mondialisation passe par l’eau.",
+ "question": "Pourquoi l’économie mondiale dépend-elle autant de la mer ?",
+ "accroche": "**Canal de Suez, 23 mars 2021, 7 h 40.** Un coup de vent, une mauvaise manœuvre. L’**Ever Given**, long de 400 mètres, se plante en travers du canal. Il porte environ 18 000 conteneurs. Derrière lui, la file s’allonge : plus de 400 navires. Pendant six jours, une pelleteuse minuscule gratte le sable au pied du géant. Le monde découvre qu’un seul bateau peut retarder ses baskets, ses meubles et son café.",
+ "mots": {
+  "maritimisation": {
+   "mot": "Maritimisation",
+   "def": "Rôle croissant de la mer dans l’économie et les échanges."
+  },
+  "conteneur": {
+   "mot": "Conteneur",
+   "def": "Boîte métallique de taille standard, qui passe du bateau au train et au camion."
+  },
+  "evp": {
+   "mot": "EVP",
+   "def": "« Équivalent vingt pieds ». Unité qui compte les conteneurs : une boîte d’environ six mètres vaut un EVP."
+  },
+  "hub": {
+   "mot": "Hub",
+   "def": "Port où l’on regroupe et redistribue les marchandises d’une grande région."
+  },
+  "offshore": {
+   "mot": "Offshore",
+   "def": "Se dit d’une exploitation située en mer."
+  },
+  "facade": {
+   "mot": "Façade maritime",
+   "def": "Littoral qui regroupe plusieurs grands ports reliés au monde et à l’intérieur des terres."
+  },
+  "bleu": {
+   "mot": "Économie bleue",
+   "def": "Ensemble des activités liées à la mer et aux littoraux."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1956",
+   "texte": "Premier voyage d’un navire porte-conteneurs, aux États-Unis"
+  },
+  {
+   "date": "12,3 milliards de tonnes",
+   "texte": "Commerce maritime en 2025"
+  },
+  {
+   "date": "Plus de 80 %",
+   "texte": "Part du commerce mondial de marchandises, en volume, qui passe par la mer"
+  },
+  {
+   "date": "1,5 million de km",
+   "texte": "Longueur totale des câbles sous-marins, environ"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des routes chargées",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Plus de **80 %** du volume des marchandises voyage par mer. En **2025**, les navires ont transporté **12,3 milliards de tonnes** : pétrole, gaz, minerais, céréales, produits finis. C’est plus d’une tonne par habitant de la planète. ==La [[maritimisation|maritimisation]] rend possible la division du travail entre continents, car transporter par mer ne coûte presque rien par objet.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "La boîte d’un routier",
+     "texte": "En 1937, un jeune camionneur américain, **Malcom McLean**, attend toute une journée que des dockers déchargent ses balles de coton, une par une. Il se dit qu’on ferait mieux de soulever toute la remorque. Le 26 avril **1956**, un vieux pétrolier transformé, l’*Ideal X*, quitte Newark avec 58 boîtes. Charger une tonne coûtait près de 6 dollars à la main. Avec la boîte : 16 cents.",
+     "fiabilite": "Le voyage et les coûts sont documentés. La scène de 1937 est racontée par McLean, longtemps après."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[conteneur|conteneur]] a tout changé. Les plus gros navires portent aujourd’hui 24 000 [[EVP|evp]]. Trois compagnies dominent : l’italo-suisse **MSC**, le danois **Maersk** et le français **CMA CGM**."
+    },
+    {
+     "type": "figure",
+     "titre": "Les grandes routes maritimes",
+     "src": "assets/lecons/4e/routes-maritimes.svg",
+     "alt": "Carte du monde. Une route principale relie Shanghai, Malacca, Bab el-Mandeb, Suez, Gibraltar et Rotterdam ; d’autres traversent l’Atlantique, le Pacifique et le canal de Panama. Une route de secours contourne l’Afrique.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Routes simplifiées.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "Route maritime principale"
+      },
+      {
+       "couleur": "#6A8CAF",
+       "texte": "Route de secours par le sud de l’Afrique (pointillés)"
+      },
+      {
+       "couleur": "#B4531A",
+       "texte": "Détroit ou canal stratégique"
+      },
+      {
+       "couleur": "#263746",
+       "texte": "Grand port"
+      }
+     ],
+     "questions": [
+      [
+       "Par quels passages un navire va-t-il de Shanghai à Rotterdam ?",
+       "Le détroit de Malacca, Bab el-Mandeb, le canal de Suez, puis Gibraltar."
+      ],
+      [
+       "Que se passe-t-il si la mer Rouge devient dangereuse ?",
+       "Les navires contournent l’Afrique. Le voyage dure environ dix jours de plus et coûte plus cher."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Des ports et des façades",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Les grands ports et les passages obligés",
+     "src": "assets/lecons/1re/ports-2025.svg",
+     "alt": "Planisphère des principaux ports à conteneurs. Les plus gros sont en Chine et à Singapour. Quatre passages stratégiques sont indiqués : Malacca, Suez, Panama et Gibraltar.",
+     "credit": "Taille des cercles proportionnelle au trafic de 2025. Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "Port à conteneurs"
+      },
+      {
+       "couleur": "#B0463B",
+       "texte": "Passage stratégique"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi Singapour a-t-elle un trafic aussi énorme ?",
+       "Elle se trouve au débouché du détroit de Malacca, entre l’océan Indien et l’Asie de l’Est. La plupart des conteneurs ne font que changer de navire : c’est le transbordement."
+      ],
+      [
+       "Que risque le commerce mondial si un passage se ferme ?",
+       "Des détours de milliers de kilomètres, des retards et des prix plus élevés. C’est arrivé en mer Rouge à partir de la fin de 2023, à cause d’attaques contre des navires."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Presque tous les dix premiers ports à conteneurs sont en Asie. **Shanghai** a traité 55 millions d’EVP en 2025. **Rotterdam**, premier port européen, en a traité 14 millions. ==Le centre de gravité du commerce maritime est désormais en Asie de l’Est.== Les ports s’assemblent en [[façades maritimes|facade]] : littoral chinois, **Northern Range** du Havre à Hambourg, nord-est des États-Unis."
+    },
+    {
+     "type": "p",
+     "texte": "**Singapour** n’a presque pas de territoire. Elle vit pourtant du passage : c’est un [[hub|hub]], où l’on change de navire. Un port performant a des eaux profondes, des grues automatiques, mais aussi des trains et des fleuves derrière lui. C’est son **arrière-pays**."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Internet passe par les satellites.",
+     "verdict": "Il passe presque entièrement sous la mer.",
+     "texte": "Entre 97 et 99 % des échanges de données entre continents empruntent des câbles posés au fond des océans, pas plus gros qu’un tuyau d’arrosage. Les satellites servent aux zones isolées. En 2024, Google, Meta, Microsoft et Amazon utilisaient à eux quatre plus des deux tiers de la capacité de ces câbles."
+    }
+   ]
+  },
+  {
+   "titre": "Un réservoir de ressources, fragile",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La mer nourrit, éclaire et chauffe. Environ **30 %** du pétrole et du gaz vient de gisements [[offshore|offshore]] : golfe du Mexique, mer du Nord, Brésil, golfe de Guinée. Le vent et les marées fournissent aussi de l’électricité. L’aquaculture produit désormais plus de poissons et de coquillages que la pêche."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois ressources, trois débats",
+     "colonnes": [
+      "Atout",
+      "Problème"
+     ],
+     "lignes": [
+      [
+       "Poisson",
+       "Nourrit plus de trois milliards de personnes",
+       "Plus d’un tiers des stocks sont surpêchés"
+      ],
+      [
+       "Pétrole",
+       "Énergie abondante",
+       "Marées noires, climat"
+      ],
+      [
+       "Métaux des grands fonds",
+       "Cobalt, nickel, manganèse",
+       "Milieux inconnus, dégâts durables"
+      ]
+     ],
+     "source": "FAO ; Agence internationale de l’énergie."
+    },
+    {
+     "type": "p",
+     "texte": "Le trafic pollue : il cause près de 3 % des gaz à effet de serre. Des compagnies essaient le gaz, le méthanol et même les voiles. Mais **80 %** de la pollution des océans vient de la terre : plastiques, engrais, eaux sales. ==La mer n’est pas une réserve infinie : elle reçoit tout ce que les sociétés rejettent.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Une chaîne plus fragile qu’elle n’en a l’air",
+     "texte": "Depuis la fin de 2023, des attaques en mer Rouge poussent des compagnies à contourner l’Afrique. En 2026, la guerre bloque presque le détroit d’Ormuz. L’ONU prévoit une croissance nulle du volume transporté cette année-là.",
+     "question": "Pourquoi les distances augmentent-elles alors que les volumes stagnent ?",
+     "reponse": "Les navires font des détours : dix à quinze jours de plus par le cap de Bonne-Espérance. On transporte autant, mais plus loin. Cela occupe davantage de bateaux, brûle plus de carburant et renchérit les produits. La mondialisation tient donc à quelques passages étroits."
+    },
+    {
+     "type": "p",
+     "texte": "Les emplois se concentrent sur les littoraux : ports, tourisme, chantiers. On parle d’[[économie bleue|bleu]]. ==La mer enrichit surtout les littoraux déjà bien reliés au monde.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Plus de **80 %** du commerce mondial, en volume, passe par la mer.",
+  "Le **conteneur** (1956) a fait chuter le coût du transport.",
+  "L’**Asie de l’Est** domine : **Shanghai**, 55 millions d’EVP en 2025.",
+  "**Câbles** sous-marins : la quasi-totalité d’Internet entre continents.",
+  "Ressources **offshore** et pêche : des richesses fragiles."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle part du commerce mondial, en volume, passe par la mer ?",
+   "reponses": [
+    "Un quart",
+    "La moitié",
+    "Plus de 80 %"
+   ],
+   "bonne": 2,
+   "explication": "C’est de loin le mode de transport le moins cher."
+  },
+  {
+   "question": "Qu’est-ce qu’un hub portuaire ?",
+   "reponses": [
+    "Un port de plaisance",
+    "Un port de redistribution",
+    "Un port militaire"
+   ],
+   "bonne": 1,
+   "explication": "Singapour en est l’exemple type."
+  },
+  {
+   "question": "Par où passe l’essentiel d’Internet entre les continents ?",
+   "reponses": [
+    "Par des câbles sous-marins",
+    "Par des satellites",
+    "Par des antennes relais"
+   ],
+   "bonne": 0,
+   "explication": "Il existe environ 1,5 million de kilomètres de câbles."
+  },
+  {
+   "question": "D’où vient l’essentiel de la pollution des océans ?",
+   "reponses": [
+    "Des pétroliers",
+    "De la terre",
+    "Des plateformes"
+   ],
+   "bonne": 1,
+   "explication": "Environ 80 %, surtout par les fleuves."
+  }
+ ],
+ "ecrire": "Prends un objet que tu portes aujourd’hui. Imagine son trajet, de l’usine au magasin, et nomme chaque lieu maritime traversé.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Mers et océans : au cœur de la mondialisation », géographie, classe de terminale.",
+  "CNUCED, Étude sur les transports maritimes 2026.",
+  "FAO, La Situation mondiale des pêches et de l’aquaculture.",
+  "Marc Levinson, The Box, 2006.",
+  "Commission européenne, rapport sur la sécurité des câbles sous-marins, octobre 2025."
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "id": "crise-1929",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (1929-1945)",
+ "titre": "1929 : une crise américaine devient mondiale",
+ "resume": "Des actions s’effondrent à New York. Trois ans plus tard, un docker de Santos et un ouvrier de Berlin n’ont plus de travail.",
+ "question": "Comment une panique boursière à New York déséquilibre-t-elle le monde entier ?",
+ "accroche": "**New York, jeudi 24 octobre 1929.** À Wall Street, tout le monde veut vendre. Personne n’achète. Près de **13 millions d’actions** changent de mains en un jour. Les appareils qui impriment les cours prennent des heures de retard : on est ruiné sans le savoir encore. Dans la rue, la foule attend, silencieuse. Le mardi suivant, c’est pire.",
+ "mots": {
+  "krach": {
+   "mot": "Krach",
+   "def": "Effondrement brutal des prix à la Bourse."
+  },
+  "speculation": {
+   "mot": "Spéculation",
+   "def": "Achat d’un bien dans l’espoir de le revendre vite et plus cher."
+  },
+  "credit": {
+   "mot": "Crédit",
+   "def": "Argent prêté, que l’on doit rembourser avec des intérêts."
+  },
+  "deflation": {
+   "mot": "Déflation",
+   "def": "Baisse générale et durable des prix. On nomme aussi ainsi la politique qui réduit les dépenses et les salaires."
+  },
+  "protectionnisme": {
+   "mot": "Protectionnisme",
+   "def": "Politique qui protège les producteurs d’un pays en taxant ou en limitant les importations."
+  },
+  "surproduction": {
+   "mot": "Surproduction",
+   "def": "Situation où l’on produit plus que ce que les clients peuvent acheter."
+  }
+ },
+ "reperes": [
+  {
+   "date": "24 octobre 1929",
+   "texte": "« Jeudi noir » à Wall Street"
+  },
+  {
+   "date": "juin 1930",
+   "texte": "Hausse des droits de douane aux États-Unis"
+  },
+  {
+   "date": "mai 1931",
+   "texte": "Faillite d’une grande banque à Vienne"
+  },
+  {
+   "date": "septembre 1931",
+   "texte": "La livre sterling abandonne l’or"
+  },
+  {
+   "date": "1932",
+   "texte": "Le chômage est au plus haut en Allemagne"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une prospérité fragile",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dans les années 1920, les États-Unis sont la première économie du monde. Autos, radios, réfrigérateurs : on achète à [[crédit|credit]]. On achète aussi des actions à crédit, en versant parfois 10 % du prix. La Bourse monte parce que chacun croit qu’elle montera. C’est la [[spéculation|speculation]]."
+    },
+    {
+     "type": "p",
+     "texte": "Pourtant, les signes inquiétants sont là. Les agriculteurs, qui vendent mal, s’endettent. La [[surproduction|surproduction]] touche déjà l’automobile. ==Avant le krach, la Bourse américaine monte bien plus vite que la richesse réelle du pays.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le [[krach|krach]] commence le **24 octobre 1929**. Le 29, seize millions d’actions sont vendues. Ceux qui ont emprunté ne peuvent plus rembourser. Les banques, à leur tour, manquent d’argent."
+    },
+    {
+     "type": "idee",
+     "affirmation": "En 1929, des dizaines de banquiers ruinés ont sauté par les fenêtres.",
+     "verdict": "C’est surtout une légende.",
+     "texte": "L’économiste John Kenneth Galbraith a consulté les statistiques de New York. Il n’y a pas eu de vague de suicides dans les semaines du krach. Les blagues des humoristes de l’époque, elles, ont traversé l’Atlantique. La vraie violence de la crise est plus lente : le chômage, les expulsions, la faim."
+    }
+   ]
+  },
+  {
+   "titre": "De la Bourse à l’usine, de New York au monde",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Comment la crise s’étend",
+     "src": "assets/lecons/Tle/crise-mecanisme.svg",
+     "alt": "Schéma en chaîne. Le krach provoque des faillites de banques, qui coupent le crédit. Les entreprises licencient, les ménages achètent moins, les prix baissent et les entreprises licencient encore. Vers l’extérieur, les capitaux rentrent aux États-Unis et les droits de douane montent.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Pourquoi parle-t-on d’un cercle vicieux ?",
+       "Parce que chaque licenciement réduit les achats, ce qui provoque de nouveaux licenciements."
+      ],
+      [
+       "Par quels chemins la crise sort-elle des États-Unis ?",
+       "Par l’argent, que les banques américaines rapatrient, et par le commerce, que les droits de douane étranglent."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La crise devient bancaire, puis industrielle, puis sociale. ==Quand les banques ne prêtent plus, les usines ferment, et chaque chômeur est un client de moins.== Aux États-Unis, la production industrielle recule de près de moitié entre 1929 et 1932."
+    },
+    {
+     "type": "p",
+     "texte": "L’Europe vit alors de prêts américains, surtout l’Allemagne, qui doit payer des réparations. Quand les capitaux rentrent aux États-Unis, tout craque. En **mai 1931**, la plus grande banque d’Autriche, le **Creditanstalt**, est en faillite. L’Allemagne suit en juillet."
+    },
+    {
+     "type": "barres",
+     "titre": "Le nombre de chômeurs au pire de la crise",
+     "lignes": [
+      {
+       "nom": "États-Unis (1933)",
+       "valeur": 13
+      },
+      {
+       "nom": "Allemagne (1932)",
+       "valeur": 6
+      },
+      {
+       "nom": "Royaume-Uni (1932)",
+       "valeur": 2.8
+      }
+     ],
+     "source": "Ordres de grandeur d’après la fiche Éduscol et les statistiques de l’époque, qui comptent mal les chômeurs.",
+     "unite": "millions de personnes"
+    },
+    {
+     "type": "p",
+     "texte": "Les pays qui vendent des matières premières sont touchés aussi. Le prix du blé perd les deux tiers. Le café du Brésil, le cuivre du Chili, le sucre de Cuba ne trouvent plus preneur. L’**URSS**, coupée des marchés, paraît épargnée. Sa propagande s’en vante, mais sa population connaît au même moment la famine."
+    }
+   ]
+  },
+  {
+   "titre": "Chacun pour soi",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les gouvernements appliquent les vieilles recettes. Ils réduisent les dépenses et les salaires : c’est la [[déflation|deflation]]. En Allemagne, le chancelier **Brüning** baisse le traitement des fonctionnaires. Le remède aggrave le mal, car les gens achètent encore moins."
+    },
+    {
+     "type": "p",
+     "texte": "Puis vient le [[protectionnisme|protectionnisme]]. En **juin 1930**, les États-Unis augmentent leurs droits de douane sur des milliers de produits. Les autres pays répliquent. ==Entre 1929 et 1932, le commerce mondial recule d’environ 60 % en valeur.== Le Royaume-Uni laisse tomber l’or et se replie sur son empire. La France fait de même avec ses colonies."
+    },
+    {
+     "type": "cas",
+     "titre": "Faut-il fermer les frontières ?",
+     "texte": "En 1930, plus de mille économistes américains écrivent au président Hoover. Ils lui demandent de refuser la hausse des droits de douane. Des industriels et des agriculteurs, eux, la réclament pour garder leurs emplois. Hoover signe la loi.",
+     "question": "Pourquoi chaque pays a-t-il intérêt à se protéger, alors que tous y perdent ?",
+     "reponse": "Pris seul, un pays protège ses producteurs. Mais ses voisins font pareil. Ses exportateurs perdent alors leurs clients. Ce qui paraît raisonnable pour un seul devient désastreux quand tous le font. Voilà pourquoi, après 1945, on cherchera des règles communes."
+    },
+    {
+     "type": "p",
+     "texte": "Les démocraties semblent impuissantes. On marche contre la faim à Londres, on fait la queue pour une soupe à Chicago. ==La crise économique devient une crise de confiance dans la démocratie libérale.== Des mouvements autoritaires promettent du travail, de l’ordre et des coupables. En Allemagne, le parti nazi passe de 12 députés en 1928 à 230 en juillet 1932."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**24 octobre 1929** : krach de Wall Street, après des années de **spéculation** à crédit.",
+  "La crise passe de la Bourse aux **banques**, aux **usines**, puis aux familles.",
+  "Elle devient **mondiale** par le retrait des capitaux et la chute du commerce : environ **−60 %**.",
+  "**Déflation** et **protectionnisme** aggravent la situation.",
+  "Le chômage de masse affaiblit les **démocraties**."
+ ],
+ "quiz": [
+  {
+   "question": "Que fait un spéculateur ?",
+   "reponses": [
+    "Il fabrique des actions",
+    "Il achète pour revendre plus cher",
+    "Il rembourse les dettes de l’État"
+   ],
+   "bonne": 1,
+   "explication": "Il parie sur la hausse des prix."
+  },
+  {
+   "question": "Quelle banque européenne fait faillite en mai 1931 ?",
+   "reponses": [
+    "Le Creditanstalt de Vienne",
+    "La Banque de France",
+    "La Banque d’Angleterre"
+   ],
+   "bonne": 0,
+   "explication": "Sa chute entraîne une panique en Allemagne."
+  },
+  {
+   "question": "De combien le commerce mondial recule-t-il de 1929 à 1932 ?",
+   "reponses": [
+    "D’environ 10 %",
+    "D’environ 30 %",
+    "D’environ 60 %"
+   ],
+   "bonne": 2,
+   "explication": "C’est la valeur des échanges : les prix ont aussi chuté."
+  },
+  {
+   "question": "Que cherche la politique de déflation ?",
+   "reponses": [
+    "À augmenter les salaires",
+    "À réduire les dépenses et les prix",
+    "À imprimer plus de billets"
+   ],
+   "bonne": 1,
+   "explication": "Elle réduit aussi la consommation, donc l’emploi."
+  }
+ ],
+ "ecrire": "Raconte la crise en suivant une chaîne : un petit épargnant de New York, une banque de Vienne, un planteur de café du Brésil. Explique chaque maillon.",
+ "evenements": [
+  "t1_1",
+  "t1_16",
+  "t1_2"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale », classe de terminale, voie générale.",
+  "John Kenneth Galbraith, La Crise économique de 1929, 1955.",
+  "Schéma : HistoriAxe."
+ ]
+}

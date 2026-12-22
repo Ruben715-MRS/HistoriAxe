@@ -1,0 +1,235 @@
+{
+ "id": "grands-equilibres",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "Les remises en cause économiques, politiques et sociales des années 1970 à 1991",
+ "titre": "1973-1985 : les grands équilibres se déplacent",
+ "resume": "Le pétrole flambe, l’État-providence est critiqué, des dictatures tombent, un ayatollah prend le pouvoir.",
+ "question": "Pourquoi les années 1970 ferment-elles le monde né en 1945 ?",
+ "accroche": "**Lisbonne, 25 avril 1974, à l’aube.** Des militaires renversent la plus vieille dictature d’Europe occidentale. Une serveuse, **Celeste Caeiro**, rentre chez elle avec des œillets : son restaurant fermé n’en a plus besoin. Un soldat lui demande une cigarette. Elle ne fume pas. Elle lui donne une fleur. Il la glisse dans son fusil. À midi, toute la ville a fait de même.",
+ "image": {
+  "src": "assets/portraits/pan_us_reagan.jpg",
+  "alt": "Portrait du président américain Ronald Reagan"
+ },
+ "mots": {
+  "choc": {
+   "mot": "Choc pétrolier",
+   "def": "Hausse brutale du prix du pétrole."
+  },
+  "opep": {
+   "mot": "OPEP",
+   "def": "Organisation des pays exportateurs de pétrole."
+  },
+  "stagflation": {
+   "mot": "Stagflation",
+   "def": "Situation où l’économie stagne alors que les prix augmentent."
+  },
+  "neolib": {
+   "mot": "Néolibéralisme",
+   "def": "Courant qui veut réduire le rôle de l’État et laisser plus de place au marché."
+  },
+  "zes": {
+   "mot": "Zone économique spéciale",
+   "def": "Territoire chinois ouvert aux entreprises étrangères, avec des impôts réduits."
+  },
+  "islamisme": {
+   "mot": "Islamisme",
+   "def": "Projet politique qui veut fonder l’État et la loi sur l’islam."
+  },
+  "transition": {
+   "mot": "Transition démocratique",
+   "def": "Passage d’une dictature à une démocratie."
+  }
+ },
+ "reperes": [
+  {
+   "date": "11 septembre 1973",
+   "texte": "Coup d’État de Pinochet au Chili"
+  },
+  {
+   "date": "octobre 1973",
+   "texte": "Premier choc pétrolier"
+  },
+  {
+   "date": "25 avril 1974",
+   "texte": "Révolution des œillets au Portugal"
+  },
+  {
+   "date": "1er août 1975",
+   "texte": "Accords d’Helsinki"
+  },
+  {
+   "date": "décembre 1978",
+   "texte": "Deng Xiaoping lance les réformes"
+  },
+  {
+   "date": "février 1979",
+   "texte": "Révolution iranienne"
+  },
+  {
+   "date": "novembre 1980",
+   "texte": "Élection de Reagan"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "La fin de l’énergie facile",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1971**, le président Nixon met fin à la conversion du dollar en or. Les monnaies flottent. En **octobre 1973**, pendant la guerre du Kippour, des pays arabes réduisent leurs livraisons. L’[[OPEP|opep]] relève ses prix : le baril passe d’environ 3 à 12 dollars en quelques mois. C’est le premier [[choc pétrolier|choc]]."
+    },
+    {
+     "type": "barres",
+     "titre": "Le prix du baril de pétrole",
+     "lignes": [
+      {
+       "nom": "1970",
+       "valeur": 2
+      },
+      {
+       "nom": "1974",
+       "valeur": 12
+      },
+      {
+       "nom": "1979",
+       "valeur": 32
+      },
+      {
+       "nom": "1980",
+       "valeur": 37
+      }
+     ],
+     "source": "Moyennes annuelles arrondies, pétrole d’Arabie saoudite ou équivalent.",
+     "unite": "dollars de l’époque"
+    },
+    {
+     "type": "p",
+     "texte": "On roule moins vite, on éteint les vitrines, on lance des centrales nucléaires. Mais le mal est plus profond : les vieilles industries sont dépassées par le Japon. La croissance ralentit, le chômage et les prix montent ensemble. ==Avec la [[stagflation|stagflation]], les remèdes de Keynes ne semblent plus fonctionner.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le choc pétrolier a causé la crise à lui tout seul.",
+     "verdict": "Il l’a révélée et aggravée.",
+     "texte": "Le système monétaire de Bretton Woods s’effondre dès 1971. La productivité ralentit avant 1973. La sidérurgie et le textile européens perdent déjà des emplois. Le pétrole cher frappe une économie fatiguée. Il transforme un essoufflement en crise."
+    }
+   ]
+  },
+  {
+   "titre": "Moins d’État, plus de marché",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Margaret Thatcher** gouverne le Royaume-Uni dès **1979**. **Ronald Reagan** entre à la Maison-Blanche en **janvier 1981**. Ils appliquent les idées du [[néolibéralisme|neolib]] : moins d’impôts, moins de règles, moins d’aides sociales. Ils affrontent les syndicats. Les prix se calment, les inégalités grandissent."
+    },
+    {
+     "type": "citation",
+     "texte": "Dans la crise actuelle, l’État n’est pas la solution à notre problème ; l’État est le problème.",
+     "source": "Ronald Reagan, discours d’investiture, 20 janvier 1981."
+    },
+    {
+     "type": "p",
+     "texte": "En Chine, **Deng Xiaoping** prend le pouvoir après la mort de Mao. En **décembre 1978**, il lance les « **quatre modernisations** ». Les paysans peuvent vendre une partie de leur récolte. En **1980**, quatre [[zones économiques spéciales|zes]] s’ouvrent aux étrangers, dont **Shenzhen**, alors une petite ville près de Hong Kong. ==La Chine de Deng ouvre son économie sans ouvrir son système politique.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Reagan et Deng, même combat ?",
+     "texte": "Au même moment, un président américain conservateur et un dirigeant communiste laissent plus de place au marché. L’un veut réduire l’État. L’autre veut sauver le pouvoir du Parti en rendant le pays plus riche.",
+     "question": "Leurs politiques se ressemblent-elles vraiment ?",
+     "reponse": "Les moyens se ressemblent : concurrence, entreprises privées, commerce avec le monde. Les buts diffèrent. Reagan parle de liberté individuelle. Deng garde le parti unique, le plan et la censure. Ensemble, ils préparent pourtant la mondialisation : les usines iront vers Shenzhen, les capitaux passeront par New York."
+    }
+   ]
+  },
+  {
+   "titre": "Des peuples renversent leur régime",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au sud de l’Europe, trois dictatures tombent. Le **Portugal** ouvre la voie en **avril 1974** et quitte ses colonies. La **Grèce** des colonels s’effondre en **juillet 1974**. En **Espagne**, Franco meurt en **novembre 1975**. Le roi **Juan Carlos** accompagne la [[transition démocratique|transition]]. ==Le Portugal, la Grèce et l’Espagne montrent qu’une dictature peut laisser place à une démocratie sans guerre civile.== Les trois pays rejoignent la CEE."
+    },
+    {
+     "type": "p",
+     "texte": "Ailleurs, le mouvement est inverse. Au **Chili**, l’armée renverse **Salvador Allende** le **11 septembre 1973**, avec la bienveillance de Washington. L’Argentine suit en 1976."
+    },
+    {
+     "type": "p",
+     "texte": "En **Iran**, le chah, allié des Américains, modernise le pays et torture ses opposants. En **1978**, des foules réunissent étudiants, ouvriers et religieux. Il s’enfuit en janvier **1979**. L’ayatollah **Khomeini** rentre d’exil, venu de France, et fonde une **République islamique**. Les femmes, nombreuses dans la révolution, doivent porter le voile. L’[[islamisme|islamisme]] devient une force mondiale."
+    },
+    {
+     "type": "anecdote",
+     "titre": "444 jours",
+     "texte": "Le 4 novembre 1979, des étudiants iraniens envahissent l’ambassade américaine à Téhéran. Ils gardent 52 otages pendant 444 jours. Une opération de secours échoue dans le désert. Six diplomates, cachés chez les Canadiens, s’échappent en se faisant passer pour une équipe de cinéma. Les autres sont libérés le 20 janvier 1981, quelques minutes après l’investiture de Reagan.",
+     "fiabilite": "Tout est confirmé, y compris le faux film, par des documents de la CIA rendus publics en 1997."
+    },
+    {
+     "type": "p",
+     "texte": "La révolution iranienne et la guerre avec l’**Irak** provoquent un second choc pétrolier. En décembre **1979**, l’URSS envahit l’**Afghanistan**. ==L’Iran de 1979 échappe aux deux blocs : ni américain, ni soviétique.== La **détente**, illustrée par les accords d’**Helsinki** en 1975, est finie."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1973** et **1979** : **chocs pétroliers**, ralentissement et chômage.",
+  "**Thatcher** (1979) et **Reagan** (1981) : le **néolibéralisme** au pouvoir.",
+  "**1978** : **Deng Xiaoping** ouvre l’économie chinoise, pas la politique.",
+  "**1974-1975** : fin des dictatures au **Portugal**, en **Grèce**, en **Espagne**.",
+  "**1979** : **révolution iranienne** et invasion de l’Afghanistan."
+ ],
+ "quiz": [
+  {
+   "question": "Que devient le prix du baril entre 1973 et 1974 ?",
+   "reponses": [
+    "Il est multiplié par quatre",
+    "Il baisse de moitié",
+    "Il ne change pas"
+   ],
+   "bonne": 0,
+   "explication": "Il passe d’environ 3 à 12 dollars."
+  },
+  {
+   "question": "Que veut Deng Xiaoping ?",
+   "reponses": [
+    "Des élections libres",
+    "Une économie ouverte sous le contrôle du Parti",
+    "Le retour de la Révolution culturelle"
+   ],
+   "bonne": 1,
+   "explication": "Le parti unique reste en place."
+  },
+  {
+   "question": "Quel régime naît en Iran en 1979 ?",
+   "reponses": [
+    "Une monarchie",
+    "Une démocratie populaire",
+    "Une République islamique"
+   ],
+   "bonne": 2,
+   "explication": "L’ayatollah Khomeini la dirige."
+  },
+  {
+   "question": "Que signifie « stagflation » ?",
+   "reponses": [
+    "Croissance forte et prix stables",
+    "Économie arrêtée et prix en hausse",
+    "Baisse générale des prix"
+   ],
+   "bonne": 1,
+   "explication": "C’est le mélange de « stagnation » et d’« inflation »."
+  }
+ ],
+ "ecrire": "Place sur une frise six événements de 1971 à 1981. Pour chacun, note s’il est économique, politique ou les deux. Que remarques-tu ?",
+ "evenements": [
+  "t3_1",
+  "t3_2",
+  "t3_3",
+  "t3_12",
+  "t3_4",
+  "t3_5"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Les remises en cause économiques, politiques et sociales des années 1970 à 1991 », classe de terminale, voie générale.",
+  "Ronald Reagan, discours d’investiture du 20 janvier 1981.",
+  "Image d’ouverture : Ronald Reagan (domaine public)."
+ ]
+}

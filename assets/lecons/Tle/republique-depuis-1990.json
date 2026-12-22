@@ -1,0 +1,259 @@
+{
+ "id": "republique-depuis-1990",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "Le monde, l’Europe et la France depuis les années 1990, entre coopérations et conflits",
+ "titre": "La République française depuis les années 1990",
+ "resume": "Quinquennat, parité, régions, laïcité, mariage pour tous. La République change ses règles pour suivre la société.",
+ "question": "Comment la République s’adapte-t-elle à une société plus ouverte et plus exigeante ?",
+ "accroche": "**Paris, 6 juin 1996.** *L’Express* publie un manifeste signé par dix femmes. Certaines sont de gauche, d’autres de droite. Toutes ont été ministres. **Simone Veil** et **Édith Cresson** en font partie. Leur constat tient en une phrase : la France a donné le droit de vote aux femmes en 1944, mais l’Assemblée compte encore **94 % d’hommes**. Elles demandent une loi.",
+ "mots": {
+  "parite": {
+   "mot": "Parité",
+   "def": "Égal accès des femmes et des hommes aux mandats et aux responsabilités."
+  },
+  "decentral": {
+   "mot": "Décentralisation",
+   "def": "Transfert de pouvoirs de l’État vers des collectivités élues : communes, départements, régions."
+  },
+  "quinquennat": {
+   "mot": "Quinquennat",
+   "def": "Mandat de cinq ans."
+  },
+  "laicite": {
+   "mot": "Laïcité",
+   "def": "Séparation de l’État et des religions. L’État est neutre, chacun est libre de croire ou non."
+  },
+  "pacs": {
+   "mot": "Pacs",
+   "def": "Pacte civil de solidarité. Contrat entre deux adultes qui vivent ensemble."
+  },
+  "intercom": {
+   "mot": "Intercommunalité",
+   "def": "Groupement de communes qui gèrent ensemble des services, comme l’eau ou les transports."
+  },
+  "qpc": {
+   "mot": "Question prioritaire de constitutionnalité",
+   "def": "Droit de contester, pendant un procès, une loi déjà en vigueur."
+  }
+ },
+ "reperes": [
+  {
+   "date": "6 juin 2000",
+   "texte": "Première loi sur la parité"
+  },
+  {
+   "date": "24 septembre 2000",
+   "texte": "Référendum sur le quinquennat"
+  },
+  {
+   "date": "21 avril 2002",
+   "texte": "L’extrême droite au second tour de la présidentielle"
+  },
+  {
+   "date": "28 mars 2003",
+   "texte": "La décentralisation dans la Constitution"
+  },
+  {
+   "date": "15 mars 2004",
+   "texte": "Loi sur les signes religieux à l’école"
+  },
+  {
+   "date": "17 mai 2013",
+   "texte": "Mariage pour tous"
+  },
+  {
+   "date": "8 mars 2024",
+   "texte": "L’IVG dans la Constitution"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une République plus proche ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[décentralisation|decentral]], lancée en **1982**, continue. Une loi de **1999** relance l’[[intercommunalité|intercom]]. En **2003**, la Constitution proclame que l’organisation de la République est « décentralisée ». Départements et régions reçoivent routes et lycées. En **2014-2015**, trois lois créent les métropoles et réduisent le nombre de régions de métropole de 22 à **13**."
+    },
+    {
+     "type": "tableau",
+     "titre": "Qui s’occupe de quoi ?",
+     "colonnes": [
+      "Quelques compétences"
+     ],
+     "lignes": [
+      [
+       "Commune",
+       "Écoles, état civil, permis de construire"
+      ],
+      [
+       "Intercommunalité",
+       "Eau, déchets, transports urbains"
+      ],
+      [
+       "Département",
+       "Collèges, aides sociales, routes"
+      ],
+      [
+       "Région",
+       "Lycées, trains régionaux, aide aux entreprises"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les régions veulent peser en Europe. Mais elles dépendent de l’argent de l’État. ==La décentralisation rapproche des décisions du terrain, sans donner aux élus locaux toute la maîtrise de leurs moyens.=="
+    },
+    {
+     "type": "p",
+     "texte": "Au sommet, l’exécutif se renforce. Le [[quinquennat|quinquennat]], adopté en **2000** avec 70 % d’abstention, aligne le mandat du président sur celui des députés. La réforme de **2008** crée la [[question prioritaire de constitutionnalité|qpc]], qui donne une arme nouvelle aux citoyens."
+    }
+   ]
+  },
+  {
+   "titre": "La parité : une loi pour bousculer",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le constat est ancien : en **1995**, les femmes sont 6 % des députés. L’idée de [[parité|parite]] fait débat, même chez les féministes. Peut-on compter les élus par sexe dans une République une et indivisible ? La Constitution est modifiée en **1999**. La loi du **6 juin 2000** oblige à des listes paritaires et pénalise les partis qui ne présentent pas assez de candidates aux législatives."
+    },
+    {
+     "type": "barres",
+     "titre": "La part des femmes à l’Assemblée nationale",
+     "lignes": [
+      {
+       "nom": "1997",
+       "valeur": 11
+      },
+      {
+       "nom": "2002",
+       "valeur": 12
+      },
+      {
+       "nom": "2007",
+       "valeur": 18
+      },
+      {
+       "nom": "2012",
+       "valeur": 27
+      },
+      {
+       "nom": "2017",
+       "valeur": 39
+      },
+      {
+       "nom": "2022",
+       "valeur": 37
+      },
+      {
+       "nom": "2024",
+       "valeur": 36
+      }
+     ],
+     "source": "Assemblée nationale, au lendemain de chaque élection. Chiffres arrondis.",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "Les conseils municipaux changent vite : 33 % de femmes dès **2001**, presque la moitié aujourd’hui. Pour les législatives, des partis préfèrent payer. ==La parité progresse là où la loi oblige, et stagne là où elle se contente d’inciter.== Après les municipales de **mars 2026**, seulement 23 % des maires sont des femmes."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un pantalon, une robe",
+     "texte": "Les symboles comptent aussi. Au début des années 1970, un huissier arrête à l’entrée de l’Assemblée une jeune conseillère, **Michèle Alliot-Marie**, parce qu’elle porte un pantalon. Elle aurait répondu : « Si c’est le pantalon qui vous gêne, je l’enlève. » En 2012, la ministre **Cécile Duflot** est sifflée par des députés pour une robe à fleurs.",
+     "fiabilite": "La première scène est rapportée avec des variantes (1972 ou 1974). La seconde a été filmée dans l’hémicycle."
+    }
+   ]
+  },
+  {
+   "titre": "Vivre ensemble",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les familles changent, la loi suit. Le [[Pacs|pacs]] est voté en **1999**, après des débats très durs. **Christiane Taubira** défend le mariage pour tous, adopté le **17 mai 2013** malgré des manifestations massives. Le **8 mars 2024**, la liberté de recourir à l’IVG entre dans la Constitution. Une loi du **18 août 2026** crée, sous conditions, un droit à l’aide à mourir."
+    },
+    {
+     "type": "p",
+     "texte": "La [[laïcité|laicite]] revient au premier plan. Depuis **1989**, des affaires de voile à l’école divisent. La loi du **15 mars 2004** interdit les signes religieux ostensibles aux élèves des écoles, collèges et lycées publics. Pour les uns, elle protège les élèves. Pour les autres, elle vise surtout des musulmanes. ==Le débat sur la laïcité ne porte plus sur le pouvoir de l’Église, mais sur la place des religions dans l’espace scolaire.=="
+    },
+    {
+     "type": "p",
+     "texte": "En **2015**, des terroristes jihadistes frappent *Charlie Hebdo*, un supermarché casher, puis le Bataclan et Paris : 130 morts le 13 novembre. En **2020**, **Samuel Paty**, professeur d’histoire-géographie, est assassiné pour avoir fait un cours sur la liberté d’expression."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les Français ne s’intéressent plus à la politique.",
+     "verdict": "Ils votent moins, mais ils agissent autrement.",
+     "texte": "L’abstention monte, c’est vrai : plus d’un électeur sur deux aux législatives de 2022. Mais les gilets jaunes de 2018, les marches pour le climat, les pétitions et 1,3 million d’associations montrent une société active. Aux législatives anticipées de 2024, les deux tiers des inscrits se sont déplacés. La défiance vise les élus plus que la démocratie."
+    },
+    {
+     "type": "p",
+     "texte": "Le **21 avril 2002**, l’extrême droite accède au second tour. C’est un choc. Elle y revient en 2017 et en 2022. Depuis **2024**, aucun camp n’a la majorité à l’Assemblée. ==La Ve République, conçue pour des majorités nettes, apprend à vivre sans elles.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1999-2003-2015** : la **décentralisation** s’approfondit ; treize régions en métropole.",
+  "**6 juin 2000** : loi sur la **parité**. En 2024, **36 %** de femmes à l’Assemblée.",
+  "**2000** : **quinquennat**. **2008** : réforme de la Constitution.",
+  "**15 mars 2004** : loi sur les signes religieux à l’école.",
+  "**1999**, **2013** : Pacs, puis **mariage pour tous**."
+ ],
+ "quiz": [
+  {
+   "question": "Que prévoit la loi du 6 juin 2000 ?",
+   "reponses": [
+    "Des listes avec autant de femmes que d’hommes",
+    "Le vote des femmes",
+    "Un quota de femmes maires"
+   ],
+   "bonne": 0,
+   "explication": "Les partis sont pénalisés s’ils présentent trop peu de candidates aux législatives."
+  },
+  {
+   "question": "Combien de régions compte la métropole depuis 2016 ?",
+   "reponses": [
+    "Vingt-deux",
+    "Treize",
+    "Cinq"
+   ],
+   "bonne": 1,
+   "explication": "Il faut y ajouter les cinq régions d’outre-mer."
+  },
+  {
+   "question": "À qui s’applique la loi de 2004 sur les signes religieux ?",
+   "reponses": [
+    "À tous les passants",
+    "Aux étudiants",
+    "Aux élèves des écoles, collèges et lycées publics"
+   ],
+   "bonne": 2,
+   "explication": "Les universités ne sont pas concernées."
+  },
+  {
+   "question": "Que permet la QPC ?",
+   "reponses": [
+    "De voter à 16 ans",
+    "De contester une loi pendant un procès",
+    "De dissoudre l’Assemblée"
+   ],
+   "bonne": 1,
+   "explication": "Elle existe depuis 2010."
+  }
+ ],
+ "ecrire": "Prends l’exemple de la parité. Montre comment une demande de la société devient une loi, puis évalue ses effets avec des chiffres.",
+ "evenements": [
+  "t4_15",
+  "t4_16",
+  "t4_8"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Le monde, l’Europe et la France depuis les années 1990, entre coopérations et conflits », classe de terminale, voie générale.",
+  "Assemblée nationale, statistiques sur les femmes députées.",
+  "DGCL, bulletin d’information statistique n° 217 sur les élus locaux, 2026.",
+  "Loi n° 2004-228 du 15 mars 2004 et loi n° 2026-794 du 18 août 2026, Légifrance.",
+  "« Manifeste des dix pour la parité », L’Express, 6 juin 1996."
+ ]
+}

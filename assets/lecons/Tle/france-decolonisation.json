@@ -1,0 +1,250 @@
+{
+ "id": "france-decolonisation",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "La multiplication des acteurs internationaux dans un monde bipolaire (de 1945 au début des années 1970)",
+ "titre": "La France perd un empire et choisit l’Europe",
+ "resume": "Une guerre qui ne dit pas son nom en Algérie, et, au même moment, une Europe qui se construit.",
+ "question": "Comment la France retrouve-t-elle une place dans le monde sans son empire ?",
+ "accroche": "**Alger, février 1960.** **Djamila Boupacha** a vingt-deux ans. Des soldats l’arrêtent chez ses parents. Pendant un mois, on la torture. Elle a le courage de porter plainte. Son avocate, **Gisèle Halimi**, obtient l’aide de **Simone de Beauvoir**, qui raconte tout dans *Le Monde*. Picasso dessine son portrait. Le journal est saisi à Alger. En France, on ne peut plus dire : « Je ne savais pas. »",
+ "image": {
+  "src": "assets/portraits/pan_fr_beauvoir.jpg",
+  "alt": "Portrait de Simone de Beauvoir"
+ },
+ "mots": {
+  "fln": {
+   "mot": "FLN",
+   "def": "Front de libération nationale. Il lance la guerre d’indépendance algérienne en 1954."
+  },
+  "piednoir": {
+   "mot": "Pied-noir",
+   "def": "Nom donné aux Européens d’Algérie."
+  },
+  "harki": {
+   "mot": "Harki",
+   "def": "Algérien engagé comme auxiliaire de l’armée française."
+  },
+  "contingent": {
+   "mot": "Contingent",
+   "def": "Ensemble des jeunes appelés au service militaire."
+  },
+  "oas": {
+   "mot": "OAS",
+   "def": "Organisation armée secrète. Groupe terroriste qui refuse l’indépendance de l’Algérie."
+  },
+  "supranational": {
+   "mot": "Supranational",
+   "def": "Se dit d’un pouvoir placé au-dessus des États."
+  },
+  "autodetermination": {
+   "mot": "Autodétermination",
+   "def": "Droit d’un peuple à choisir son avenir par un vote."
+  }
+ },
+ "reperes": [
+  {
+   "date": "8 mai 1945",
+   "texte": "Répression à Sétif et Guelma"
+  },
+  {
+   "date": "9 mai 1950",
+   "texte": "Déclaration Schuman"
+  },
+  {
+   "date": "1er novembre 1954",
+   "texte": "Début de la guerre d’Algérie"
+  },
+  {
+   "date": "25 mars 1957",
+   "texte": "Traité de Rome"
+  },
+  {
+   "date": "18 mars 1962",
+   "texte": "Accords d’Évian"
+  },
+  {
+   "date": "22 janvier 1963",
+   "texte": "Traité de l’Élysée"
+  },
+  {
+   "date": "1966",
+   "texte": "La France quitte le commandement de l’OTAN"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "La guerre d’Algérie (1954-1962)",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’Algérie n’est pas une colonie comme les autres. Elle forme des départements. Près d’un million d’Européens, les [[pieds-noirs|piednoir]], y vivent parmi neuf millions de musulmans qui n’ont pas les mêmes droits. Le **8 mai 1945**, la répression à **Sétif** et **Guelma** fait des milliers de morts."
+    },
+    {
+     "type": "p",
+     "texte": "Le **1er novembre 1954**, le [[FLN|fln]] lance des attentats. Paris parle d’« opérations de maintien de l’ordre ». En **1956**, le gouvernement de **Guy Mollet** obtient les pouvoirs spéciaux et envoie le [[contingent|contingent]]. ==Plus d’un million d’appelés français font en Algérie une guerre que l’État refuse de nommer.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le FLN pose des bombes, tue des civils et des Algériens rivaux. L’armée torture, exécute, déplace deux millions de villageois. En **1957**, pendant la « bataille d’Alger », le mathématicien **Maurice Audin** disparaît. Le conflit fait tomber la IVe République en **mai 1958**."
+    },
+    {
+     "type": "p",
+     "texte": "**De Gaulle**, revenu au pouvoir, évolue vers l’[[autodétermination|autodetermination]], qu’il propose en **1959**. Des généraux tentent un putsch en **avril 1961**. L’[[OAS|oas]] multiplie les attentats. À Paris, le **17 octobre 1961**, la police tue des dizaines d’Algériens qui manifestaient. Les **accords d’Évian** sont signés le **18 mars 1962**."
+    }
+   ]
+  },
+  {
+   "titre": "Des mémoires blessées",
+   "blocs": [
+    {
+     "type": "barres",
+     "titre": "Les morts de la guerre d’Algérie",
+     "lignes": [
+      {
+       "nom": "Algériens (estimation basse)",
+       "valeur": 300
+      },
+      {
+       "nom": "Algériens (estimation haute)",
+       "valeur": 400
+      },
+      {
+       "nom": "Militaires français",
+       "valeur": 25
+      },
+      {
+       "nom": "Civils européens",
+       "valeur": 4
+      }
+     ],
+     "source": "Ordres de grandeur retenus par les historiens. L’État algérien avance le chiffre de 1,5 million.",
+     "unite": "milliers de personnes"
+    },
+    {
+     "type": "p",
+     "texte": "Presque tous les pieds-noirs partent en quelques mois. Des milliers de [[harkis|harki]], abandonnés par la France, sont massacrés. D’autres vivent des années dans des camps en métropole. ==Appelés, pieds-noirs, harkis, immigrés algériens : chacun porte une mémoire différente de la même guerre.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Quand l’État reconnaît",
+     "colonnes": [
+      "Ce qui est reconnu"
+     ],
+     "lignes": [
+      [
+       "1999",
+       "Le mot « guerre d’Algérie » entre dans la loi"
+      ],
+      [
+       "2018",
+       "La responsabilité de l’État dans la mort de Maurice Audin"
+      ],
+      [
+       "2021",
+       "La dette envers les harkis ; le « crime » du 17 octobre 1961"
+      ],
+      [
+       "2024",
+       "L’assassinat du chef du FLN Larbi Ben M’hidi par des militaires"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’indépendance de l’Algérie a tout de suite apporté la paix.",
+     "verdict": "Les mois suivants ont été terribles.",
+     "texte": "Le cessez-le-feu date du 19 mars 1962. Après lui, l’OAS assassine, brûle la bibliothèque d’Alger, et l’armée tire sur des pieds-noirs rue d’Isly. À Oran, le 5 juillet, des centaines d’Européens sont tués. Puis des clans algériens s’affrontent pour le pouvoir. L’indépendance, elle, est massivement voulue : plus de 99 % de oui."
+    }
+   ]
+  },
+  {
+   "titre": "L’Europe et l’indépendance nationale",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dès le **9 mai 1950**, **Robert Schuman**, sur une idée de **Jean Monnet**, propose de mettre en commun le charbon et l’acier français et allemands. La **CECA** naît en **1951** : six pays confient une part de leur pouvoir à une autorité [[supranationale|supranational]]. Un projet d’armée européenne échoue en **1954**. Le **traité de Rome**, le **25 mars 1957**, crée un marché commun, la **CEE**."
+    },
+    {
+     "type": "p",
+     "texte": "De Gaulle, président depuis **1959**, veut une France libre de ses choix. Elle fait exploser sa première bombe atomique en **1960**. Il se réconcilie avec l’Allemagne d’**Adenauer** en **1963**. En **1964**, il reconnaît la Chine de Mao. En **1966**, il sort du commandement de l’OTAN, tout en restant dans l’alliance. ==De Gaulle échange l’empire contre trois leviers : la bombe, l’Europe et une voix indépendante.=="
+    },
+    {
+     "type": "cas",
+     "titre": "L’Europe, avec ou sans les Anglais ?",
+     "texte": "En 1963, puis en 1967, de Gaulle refuse l’entrée du Royaume-Uni dans la CEE. Il y voit le « cheval de Troie » des États-Unis. Ses partenaires sont furieux. Londres n’entre qu’en 1973, après son départ.",
+     "question": "Que montre ce refus sur sa vision de l’Europe ?",
+     "reponse": "De Gaulle veut une Europe des États, conduite par la France et l’Allemagne, et indépendante de Washington. Il se méfie d’un grand marché sans projet politique. D’autres rêvent au contraire d’une Europe plus fédérale. Ce débat n’est toujours pas clos."
+    },
+    {
+     "type": "p",
+     "texte": "L’empire laisse des traces. Dans l’Afrique devenue indépendante en **1960**, Paris garde une monnaie, des bases et des amis bien placés. ==La décolonisation politique n’efface pas d’un coup les liens économiques et militaires.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1954-1962** : **guerre d’Algérie**, terminée par les **accords d’Évian** (18 mars 1962).",
+  "Violences des deux côtés, **torture**, et des **mémoires** longtemps opposées.",
+  "**1951**, **CECA** ; **1957**, **traité de Rome**.",
+  "De Gaulle : **bombe** (1960), traité de l’**Élysée** (1963), sortie du commandement de l’**OTAN** (1966).",
+  "La France passe d’un empire à une puissance moyenne qui veut rester indépendante."
+ ],
+ "quiz": [
+  {
+   "question": "Comment Paris nomme-t-il officiellement la guerre d’Algérie jusqu’en 1999 ?",
+   "reponses": [
+    "Des opérations de maintien de l’ordre",
+    "Une croisade",
+    "Une guerre coloniale"
+   ],
+   "bonne": 0,
+   "explication": "La loi change le terme en octobre 1999."
+  },
+  {
+   "question": "Que signe-t-on le 18 mars 1962 ?",
+   "reponses": [
+    "Le traité de Rome",
+    "Le traité de l’Élysée",
+    "Les accords d’Évian"
+   ],
+   "bonne": 2,
+   "explication": "Ils prévoient un cessez-le-feu et un vote sur l’indépendance."
+  },
+  {
+   "question": "Que met en commun la CECA ?",
+   "reponses": [
+    "Les armées",
+    "Le charbon et l’acier",
+    "Les colonies"
+   ],
+   "bonne": 1,
+   "explication": "Six pays la créent en 1951."
+  },
+  {
+   "question": "Que fait de Gaulle en 1966 ?",
+   "reponses": [
+    "Il quitte le commandement intégré de l’OTAN",
+    "Il quitte la CEE",
+    "Il renonce à la bombe"
+   ],
+   "bonne": 0,
+   "explication": "La France reste membre de l’alliance."
+  }
+ ],
+ "ecrire": "Pourquoi parle-t-on « des » mémoires de la guerre d’Algérie ? Présente trois groupes et ce que chacun retient.",
+ "evenements": [
+  "t2_2",
+  "t2_11",
+  "t2_10",
+  "t2_14",
+  "t2_16"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « La multiplication des acteurs internationaux dans un monde bipolaire », classe de terminale, voie générale.",
+  "Benjamin Stora, Les Questions mémorielles portant sur la colonisation et la guerre d’Algérie, rapport, janvier 2021.",
+  "Simone de Beauvoir et Gisèle Halimi, Djamila Boupacha, 1962.",
+  "Loi du 18 octobre 1999 relative à la « guerre d’Algérie », Légifrance.",
+  "Image d’ouverture : Simone de Beauvoir."
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "id": "france-recompositions",
+ "classe": "Tle",
+ "matiere": "geographie",
+ "theme": "La France et ses régions dans l’Union européenne et dans la mondialisation : lignes de force et recompositions",
+ "titre": "La France : des territoires qui se recomposent",
+ "resume": "Régions fusionnées, métropoles, friches, zones à défendre : qui décide de la forme du territoire ?",
+ "question": "Comment les territoires français s’adaptent-ils, et qui choisit la direction ?",
+ "accroche": "**Loos-en-Gohelle, Pas-de-Calais.** Deux terrils, hauts comme des immeubles de quarante étages, dominent les corons. La dernière mine du bassin a fermé en **1990**. On aurait pu raser. La commune a préféré installer des panneaux solaires, un théâtre et un centre sur l’écologie. Depuis **2012**, le bassin minier est au patrimoine mondial de l’UNESCO. Sur les pentes noires, des visiteurs grimpent. À Haillicourt, tout près, on a même planté de la vigne.",
+ "mots": {
+  "recomposition": {
+   "mot": "Recomposition territoriale",
+   "def": "Changement des limites, des pouvoirs ou des activités d’un territoire."
+  },
+  "amenagement": {
+   "mot": "Aménagement",
+   "def": "Action volontaire pour organiser un territoire."
+  },
+  "friche": {
+   "mot": "Friche",
+   "def": "Terrain ou bâtiment abandonné après la fin d’une activité."
+  },
+  "metropole": {
+   "mot": "Métropole (statut)",
+   "def": "Intercommunalité dotée de pouvoirs étendus, créée par une loi de 2014."
+  },
+  "zan": {
+   "mot": "Zéro artificialisation nette",
+   "def": "Objectif : ne plus bétonner de nouvelles terres sans en rendre autant à la nature, d’ici 2050."
+  },
+  "zad": {
+   "mot": "ZAD",
+   "def": "« Zone à défendre ». Lieu occupé par des opposants à un projet."
+  },
+  "fracture": {
+   "mot": "Fracture territoriale",
+   "def": "Écart d’accès aux emplois et aux services entre territoires."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1963",
+   "texte": "Création de la DATAR, qui pilotait l’aménagement du pays"
+  },
+  {
+   "date": "1982",
+   "texte": "Lois de décentralisation"
+  },
+  {
+   "date": "2016",
+   "texte": "Treize régions en métropole"
+  },
+  {
+   "date": "2018",
+   "texte": "Abandon de l’aéroport de Notre-Dame-des-Landes"
+  },
+  {
+   "date": "2021",
+   "texte": "Loi qui fixe le « zéro artificialisation nette »"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "De nouvelles cartes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’État a longtemps décidé seul de l’[[aménagement|amenagement]]. Depuis **1982**, il partage avec les collectivités et l’Union européenne. En **2016**, il fusionne des régions pour leur donner du poids. **Auvergne-Rhône-Alpes** produit plus de richesse que la Grèce. ==La [[recomposition territoriale|recomposition]] cherche à créer des territoires assez grands pour compter en Europe.=="
+    },
+    {
+     "type": "p",
+     "texte": "Tous n’y ont pas trouvé leur place. Les Alsaciens ont gardé la nostalgie de leur région. En **2021**, les deux départements alsaciens ont fusionné en une **Collectivité européenne d’Alsace**. Les 21 [[métropoles|metropole]] ont reçu, elles, le logement, les transports et l’économie."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Comment appeler ma région ?",
+     "texte": "En 2016, il a fallu baptiser les régions nouvelles. **Hauts-de-France** a étonné : la région est plutôt plate. En Languedoc-Roussillon-Midi-Pyrénées, 200 000 personnes ont voté. **Occitanie** l’emporte largement. Mais des Catalans, qui ne se sentent pas occitans, manifestent à Perpignan. On ajoute alors un sous-titre : « Pyrénées-Méditerranée ». Un nom n’est jamais neutre.",
+     "fiabilite": "Consultation organisée par la région au printemps 2016."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les grandes régions ont permis des économies.",
+     "verdict": "La Cour des comptes en doute.",
+     "texte": "En 2019, elle constate que les fusions ont d’abord coûté : harmoniser les salaires, déplacer des services, multiplier les trajets. Les économies annoncées, en milliards, n’étaient pas au rendez-vous. Les régions ont gagné en visibilité à l’étranger et en capacité d’emprunt. Le bilan dépend donc de ce qu’on mesure."
+    }
+   ]
+  },
+  {
+   "titre": "Reconvertir et relier",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Des régions ouvrières se réinventent. Une [[friche|friche]] devient un musée, comme le **Louvre-Lens**, un pôle numérique, comme **EuraTechnologies** à Lille, ou une usine de batteries. À **Saint-Étienne**, l’ancienne manufacture d’armes accueille le design. ==Une reconversion réussit quand elle s’appuie sur les habitants et leurs savoir-faire, et pas seulement sur un bâtiment célèbre.=="
+    },
+    {
+     "type": "p",
+     "texte": "Les grands projets relient : **Grand Paris Express**, avec 200 kilomètres de métro, **Lyon-Turin**, canal **Seine-Nord Europe**. Ils coûtent cher et prennent du retard. Pendant ce temps, des petites lignes ferment. Certains habitants vivent à plus d’une demi-heure d’un service d’urgence. Cette [[fracture territoriale|fracture]] a nourri le mouvement des **gilets jaunes**, né en **novembre 2018** d’une taxe sur le carburant."
+    },
+    {
+     "type": "tableau",
+     "titre": "Qui agit, et comment ?",
+     "colonnes": [
+      "Levier",
+      "Exemple"
+     ],
+     "lignes": [
+      [
+       "Union européenne",
+       "Fonds régionaux",
+       "Tramways, fibre, formations"
+      ],
+      [
+       "État",
+       "Lois, grands projets",
+       "Lignes à grande vitesse, France Services"
+      ],
+      [
+       "Régions, métropoles",
+       "Transports, aides",
+       "Trains régionaux, technopôles"
+      ],
+      [
+       "Entreprises",
+       "Investissements",
+       "Usine de batteries près de Dunkerque"
+      ],
+      [
+       "Habitants",
+       "Associations, recours, vote",
+       "Opposition à un aéroport"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Choisir ensemble, sous la contrainte du climat",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Un aménagement crée des gagnants et des perdants. À **Notre-Dame-des-Landes**, près de Nantes, un projet d’aéroport a duré cinquante ans. Une [[ZAD|zad]] s’y est installée. En **2016**, un référendum local dit oui. En **janvier 2018**, le gouvernement dit non. ==Un projet légal n’est plus forcément un projet accepté.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Construire sans bétonner",
+     "texte": "Une loi de 2021 fixe un but : zéro artificialisation nette en 2050. En 2023, un maire rural refuse : « On nous interdit une maison, alors que la ville voisine a construit sans limite pendant trente ans. » Un agriculteur répond que chaque hectare perdu ne revient pas.",
+     "question": "Comment concilier logement, égalité et sols ?",
+     "reponse": "On peut réhabiliter des logements vides, bâtir en hauteur, réutiliser des friches. Mais c’est souvent plus cher, et la charge est inégale entre communes. Le Parlement a déjà assoupli la règle, la dernière fois en avril 2026. Le sujet oppose des échelles : l’intérêt national à long terme et les besoins locaux immédiats."
+    },
+    {
+     "type": "p",
+     "texte": "Le climat oblige à revoir la carte. Des plages reculent en **Gironde**, l’eau manque dans les **Pyrénées-Orientales**, des stations de ski de moyenne montagne ferment. L’objectif [[« zéro artificialisation nette »|zan]] protège les sols. ==Le changement climatique devient l’une des premières raisons de réaménager le territoire.=="
+    },
+    {
+     "type": "p",
+     "texte": "En outre-mer, les défis se cumulent. À **Mayotte**, dévastée par le cyclone **Chido** en décembre **2024**, il faut reconstruire dans le département le plus pauvre et le plus jeune du pays. ==Les recompositions ne réduisent les inégalités que si l’on aide davantage les territoires qui partent de plus loin.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**2016** : 13 régions en métropole ; 21 **métropoles** aux pouvoirs étendus.",
+  "**Reconversion** : friches, culture, nouvelles industries.",
+  "Des **acteurs** multiples : Union, État, collectivités, entreprises, habitants.",
+  "**Conflits** : Notre-Dame-des-Landes, gilets jaunes, sols.",
+  "Le **climat** redessine littoraux, montagnes et villes."
+ ],
+ "quiz": [
+  {
+   "question": "Que vise le « zéro artificialisation nette » ?",
+   "reponses": [
+    "À arrêter de bétonner de nouvelles terres sans compenser",
+    "À fermer les usines",
+    "À interdire les maisons"
+   ],
+   "bonne": 0,
+   "explication": "L’objectif est fixé pour 2050."
+  },
+  {
+   "question": "Que devient le projet d’aéroport de Notre-Dame-des-Landes ?",
+   "reponses": [
+    "Il ouvre en 2016",
+    "Il est déplacé à Lille",
+    "Il est abandonné en 2018"
+   ],
+   "bonne": 2,
+   "explication": "Malgré un référendum local favorable."
+  },
+  {
+   "question": "Combien de métropoles, au sens de la loi, compte la France ?",
+   "reponses": [
+    "Cinq",
+    "Vingt et une",
+    "Cent une"
+   ],
+   "bonne": 1,
+   "explication": "Paris et Aix-Marseille ont un statut à part. Lyon forme une collectivité spéciale."
+  },
+  {
+   "question": "Quel ancien espace minier est inscrit à l’UNESCO en 2012 ?",
+   "reponses": [
+    "Le bassin du Nord et du Pas-de-Calais",
+    "Le bassin de Carmaux",
+    "La mine de Decazeville"
+   ],
+   "bonne": 0,
+   "explication": "Les terrils et les corons font partie du site."
+  }
+ ],
+ "ecrire": "Étudie une friche ou un projet contesté de ta région. Dresse la liste des acteurs, de leurs intérêts, puis propose un compromis.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « La France et ses régions dans l’Union européenne et dans la mondialisation : lignes de force et recompositions », géographie, classe de terminale.",
+  "Cour des comptes, rapport sur les fusions de régions, 2019.",
+  "UNESCO, Bassin minier du Nord-Pas de Calais.",
+  "Loi du 22 août 2021 « climat et résilience », Légifrance.",
+  "Société des grands projets."
+ ]
+}

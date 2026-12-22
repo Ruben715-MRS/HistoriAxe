@@ -1,0 +1,219 @@
+{
+ "id": "gouvernance-mondiale",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "Le monde, l’Europe et la France depuis les années 1990, entre coopérations et conflits",
+ "titre": "Crimes de masse, justice et coopération depuis 1990",
+ "resume": "Au Rwanda et en Bosnie, l’ONU regarde. Puis des juges, des sommets et des traités tentent de faire mieux.",
+ "question": "Le monde peut-il se donner des règles communes et les faire respecter ?",
+ "accroche": "**Kigali, 11 janvier 1994.** Le général canadien **Roméo Dallaire**, chef des Casques bleus au Rwanda, envoie un message à New York. Un informateur l’a prévenu : on cache des armes, on dresse des listes de **Tutsi**. Il veut saisir les stocks. La réponse arrive dans la journée : non, ce n’est pas dans votre mandat. Trois mois plus tard, le massacre commence.",
+ "image": {
+  "src": "assets/portraits/pan_afriqueouest_annan.jpg",
+  "alt": "Portrait de Kofi Annan, secrétaire général de l’ONU"
+ },
+ "mots": {
+  "gouvernance": {
+   "mot": "Gouvernance mondiale",
+   "def": "Ensemble des règles et des organisations qui permettent de traiter ensemble les problèmes du monde."
+  },
+  "purification": {
+   "mot": "Nettoyage ethnique",
+   "def": "Expulsion par la terreur d’une population à cause de son origine ou de sa religion."
+  },
+  "genocide": {
+   "mot": "Génocide",
+   "def": "Destruction voulue et organisée d’un groupe national, ethnique, racial ou religieux."
+  },
+  "cpi": {
+   "mot": "CPI",
+   "def": "Cour pénale internationale. Elle juge des personnes accusées des crimes les plus graves."
+  },
+  "multilateral": {
+   "mot": "Multilatéralisme",
+   "def": "Fait de régler les problèmes à plusieurs États, selon des règles communes."
+  },
+  "gacaca": {
+   "mot": "Gacaca",
+   "def": "Tribunal de village au Rwanda, qui a jugé des auteurs du génocide."
+  },
+  "proteger": {
+   "mot": "Responsabilité de protéger",
+   "def": "Principe adopté par l’ONU en 2005 : si un État massacre sa population, les autres doivent agir."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1991 à 1995",
+   "texte": "Guerres de Croatie et de Bosnie"
+  },
+  {
+   "date": "7 avril à mi-juillet 1994",
+   "texte": "Génocide des Tutsi au Rwanda"
+  },
+  {
+   "date": "11 juillet 1995",
+   "texte": "Massacre de Srebrenica"
+  },
+  {
+   "date": "14 décembre 1995",
+   "texte": "Signature à Paris des accords de Dayton"
+  },
+  {
+   "date": "1er juillet 2002",
+   "texte": "La CPI commence à exister"
+  },
+  {
+   "date": "12 décembre 2015",
+   "texte": "Accord de Paris sur le climat"
+  },
+  {
+   "date": "mars 2020",
+   "texte": "Pandémie de Covid-19"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "L’ex-Yougoslavie : la guerre au cœur de l’Europe",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "L’ex-Yougoslavie, sept États",
+     "src": "assets/lecons/Tle/ex-yougoslavie.svg",
+     "alt": "Carte des Balkans. Slovénie, Croatie, Bosnie-Herzégovine, Serbie, Monténégro, Macédoine du Nord et Kosovo. Sarajevo et Srebrenica sont en Bosnie, Vukovar en Croatie.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Frontières d’aujourd’hui. Le Kosovo n’est pas reconnu par tous les États.",
+     "questions": [
+      [
+       "Où se trouve Srebrenica ?",
+       "Dans l’est de la Bosnie-Herzégovine, tout près de la Serbie."
+      ],
+      [
+       "Combien d’États sont nés de l’ancienne fédération ?",
+       "Sept, si l’on compte le Kosovo, indépendant depuis 2008 mais non reconnu par la Serbie."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La **Yougoslavie** réunit des peuples voisins par la langue, souvent différents par la religion. À partir de **1991**, des chefs nationalistes, comme le Serbe **Slobodan Milosevic**, l’entraînent dans la guerre. On pratique le [[nettoyage ethnique|purification]] : maisons brûlées, camps, viols. **Sarajevo** est assiégée pendant près de quatre ans."
+    },
+    {
+     "type": "p",
+     "texte": "Le **11 juillet 1995**, l’armée serbe de Bosnie prend **Srebrenica**, ville pourtant « protégée » par des Casques bleus. Elle assassine plus de 8 000 hommes et garçons musulmans. L’OTAN bombarde enfin. Les accords de **Dayton** partagent la Bosnie. ==À Srebrenica, l’ONU a promis une protection qu’elle n’avait pas les moyens d’assurer.=="
+    }
+   ]
+  },
+  {
+   "titre": "Le génocide des Tutsi",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au **Rwanda**, la colonisation belge a figé des groupes, **Hutu** et **Tutsi**, sur des cartes d’identité. Des extrémistes hutu préparent l’extermination. Une radio, **RTLM**, appelle au meurtre des « cafards ». Le **6 avril 1994**, l’avion du président est abattu. Les tueries commencent la nuit même."
+    },
+    {
+     "type": "p",
+     "texte": "Des militaires, des milices et des voisins tuent à la machette, aux barrages, dans les églises. En **cent jours**, le [[génocide|genocide]] fait de 800 000 à un million de morts, Tutsi pour la plupart, ainsi que des Hutu qui s’y opposaient. L’ONU, au lieu d’envoyer des renforts, retire l’essentiel de ses troupes. ==Le monde savait, et il n’a pas agi à temps.== Le **FPR** de **Paul Kagame** met fin au massacre en juillet."
+    },
+    {
+     "type": "cas",
+     "titre": "Quelle responsabilité pour la France ?",
+     "texte": "Paris soutenait le régime rwandais. En 2021, une commission d’historiens dirigée par Vincent Duclert lit les archives. Elle conclut à des « responsabilités lourdes et accablantes », mais écarte la complicité. En mai 2021, à Kigali, le président Macron reconnaît ces responsabilités.",
+     "question": "Quelle différence entre « responsabilité » et « complicité » ?",
+     "reponse": "La complicité suppose de vouloir aider le crime. La responsabilité, ici, est celle d’un aveuglement : les autorités françaises ont ignoré les alertes et continué d’appuyer un pouvoir raciste. La nuance compte pour le droit. Pour les rescapés, la reconnaissance compte tout autant."
+    }
+   ]
+  },
+  {
+   "titre": "Juger, prévenir, coopérer",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’ONU crée deux tribunaux : l’un pour l’ex-Yougoslavie (**1993**), l’autre pour le Rwanda (**1994**). Au Rwanda, douze mille tribunaux [[gacaca|gacaca]] jugent près de deux millions de dossiers. En **2002** naît la [[CPI|cpi]], permanente. En **2005**, l’ONU adopte la [[responsabilité de protéger|proteger]]."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La ministre et les barrages",
+     "texte": "**Pauline Nyiramasuhuko** était ministre… de la Famille et de la Promotion féminine. En 1994, elle s’est rendue à Butare, sa région natale, pour organiser les massacres et encourager les viols. En 2011, le tribunal d’Arusha la condamne à la prison à vie, une peine réduite ensuite à quarante-sept ans. C’est la première femme condamnée pour génocide par un tribunal international.",
+     "fiabilite": "Jugement du Tribunal pénal international pour le Rwanda, confirmé en appel en 2015."
+    },
+    {
+     "type": "p",
+     "texte": "La [[gouvernance mondiale|gouvernance]] s’étend au commerce (**OMC**, 1995), à la finance (**G20**, 2008) et au climat. Le **12 décembre 2015**, 195 pays adoptent l’**accord de Paris** : limiter le réchauffement bien en dessous de 2 °C. En **2020**, le **Covid-19** montre le meilleur et le pire : des vaccins en un an, mais des pays pauvres servis après les autres."
+    },
+    {
+     "type": "p",
+     "texte": "Aujourd’hui, le [[multilatéralisme|multilateral]] recule. Les États-Unis ont quitté l’accord de Paris une seconde fois. La **COP31** d’Antalya, en novembre 2026, s’est achevée sans accord politique. Le Mali, le Burkina Faso et le Niger ont annoncé leur départ de la CPI, dont ni Washington, ni Moscou, ni Pékin ne sont membres. ==Les règles communes existent, mais elles dépendent de la volonté des États les plus forts.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’ONU ne sert à rien.",
+     "verdict": "Elle échoue souvent là où on la voit le plus.",
+     "texte": "Le veto des grands bloque le Conseil de sécurité, sur l’Ukraine comme sur Gaza. Mais les agences de l’ONU nourrissent, vaccinent et soignent des dizaines de millions de personnes chaque année. La variole a disparu grâce à une campagne de l’OMS. La vraie question est donc : quelle ONU, et avec quels moyens ?"
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1995**, **Srebrenica** : plus de 8 000 morts sous les yeux de l’ONU.",
+  "**Avril-juillet 1994** : **génocide des Tutsi**, 800 000 à un million de morts en cent jours.",
+  "Tribunaux internationaux, puis **CPI** (2002).",
+  "**2015**, **accord de Paris** : le climat devient une affaire commune.",
+  "Le **multilatéralisme** dépend de la volonté des États, et il recule."
+ ],
+ "quiz": [
+  {
+   "question": "Que demande le général Dallaire en janvier 1994 ?",
+   "reponses": [
+    "À rentrer au Canada",
+    "À saisir des armes cachées",
+    "À arrêter le président"
+   ],
+   "bonne": 1,
+   "explication": "New York refuse."
+  },
+  {
+   "question": "Que juge la CPI ?",
+   "reponses": [
+    "Des personnes",
+    "Des entreprises",
+    "Des frontières"
+   ],
+   "bonne": 0,
+   "explication": "Elle peut poursuivre un chef d’État en exercice."
+  },
+  {
+   "question": "Que fixe l’accord de Paris ?",
+   "reponses": [
+    "Un droit de douane mondial",
+    "La fin du nucléaire",
+    "Une limite au réchauffement"
+   ],
+   "bonne": 2,
+   "explication": "Bien en dessous de 2 °C, si possible 1,5 °C."
+  },
+  {
+   "question": "Qui met fin au génocide au Rwanda ?",
+   "reponses": [
+    "Les Casques bleus",
+    "Le FPR",
+    "L’OTAN"
+   ],
+   "bonne": 1,
+   "explication": "Cette armée est composée surtout d’exilés tutsi."
+  }
+ ],
+ "ecrire": "« Plus jamais ça », disait-on en 1945. À partir du Rwanda et de Srebrenica, explique ce qui a échoué, puis ce qui a été créé pour mieux faire.",
+ "evenements": [
+  "t4_4",
+  "t4_11",
+  "t4_13"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Le monde, l’Europe et la France depuis les années 1990, entre coopérations et conflits », classe de terminale, voie générale.",
+  "ONU, télégramme du général Dallaire, 11 janvier 1994.",
+  "La France, le Rwanda et le génocide des Tutsi (1990-1994), rapport de la commission Duclert, mars 2021.",
+  "Carbon Brief et IISD, bilans de la COP31, novembre et décembre 2026.",
+  "Cour pénale internationale, communiqués de juin et juillet 2026.",
+  "Image d’ouverture : Kofi Annan."
+ ]
+}

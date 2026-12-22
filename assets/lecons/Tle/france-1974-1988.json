@@ -1,0 +1,241 @@
+{
+ "id": "france-1974-1988",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "Les remises en cause économiques, politiques et sociales des années 1970 à 1991",
+ "titre": "La France de 1974 à 1988 : un tournant social, politique et culturel",
+ "resume": "La majorité à 18 ans, l’IVG, l’alternance, l’abolition, le sida. Une société change plus vite que son économie.",
+ "question": "Comment la société française se transforme-t-elle pendant que la croissance s’arrête ?",
+ "accroche": "**Assemblée nationale, 26 novembre 1974.** **Simone Veil** monte à la tribune. Elle a quarante-sept ans, elle a survécu à Auschwitz. Face à elle, 481 hommes et 9 femmes. Pendant trois jours, elle entend tout : un député compare l’avortement aux fours crématoires. Elle reste droite. Dans la nuit du 29, à 3 h 40, le texte est voté.",
+ "image": {
+  "src": "assets/portraits/pan_fr_veil.jpg",
+  "alt": "Portrait de Simone Veil"
+ },
+ "mots": {
+  "ivg": {
+   "mot": "IVG",
+   "def": "Interruption volontaire de grossesse."
+  },
+  "alternance": {
+   "mot": "Alternance",
+   "def": "Passage du pouvoir d’un camp politique à l’autre par les élections."
+  },
+  "cohabitation": {
+   "mot": "Cohabitation",
+   "def": "Période où le président et le Premier ministre sont de camps opposés."
+  },
+  "rigueur": {
+   "mot": "Rigueur",
+   "def": "Politique qui freine les dépenses de l’État et les salaires."
+  },
+  "zep": {
+   "mot": "ZEP",
+   "def": "Zone d’éducation prioritaire. Elle reçoit plus de moyens parce que les élèves y ont plus de difficultés."
+  },
+  "regroupement": {
+   "mot": "Regroupement familial",
+   "def": "Droit d’un étranger installé en France de faire venir sa famille."
+  },
+  "sida": {
+   "mot": "Sida",
+   "def": "Maladie causée par le virus VIH, qui détruit les défenses du corps."
+  }
+ },
+ "reperes": [
+  {
+   "date": "5 juillet 1974",
+   "texte": "Majorité à 18 ans"
+  },
+  {
+   "date": "17 janvier 1975",
+   "texte": "Loi Veil sur l’IVG"
+  },
+  {
+   "date": "10 mai 1981",
+   "texte": "Élection de François Mitterrand"
+  },
+  {
+   "date": "9 octobre 1981",
+   "texte": "Abolition de la peine de mort"
+  },
+  {
+   "date": "21 mars 1983",
+   "texte": "Tournant de la rigueur"
+  },
+  {
+   "date": "3 décembre 1983",
+   "texte": "Arrivée de la Marche pour l’égalité"
+  },
+  {
+   "date": "1986 à 1988",
+   "texte": "Première cohabitation"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Giscard et la société « libérale avancée »",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Valéry Giscard d’Estaing** est élu en **mai 1974** avec 50,8 % des voix. Il abaisse la majorité de 21 à **18 ans**. Le divorce par consentement mutuel est autorisé en **1975**. La même année, la réforme **Haby** crée le collège unique."
+    },
+    {
+     "type": "p",
+     "texte": "Le combat le plus dur concerne l’[[IVG|ivg]]. Chaque année, des centaines de milliers de femmes avortent en secret, certaines en meurent. En **1971**, 343 femmes célèbres signent un manifeste. En **1972**, au procès de **Bobigny**, **Gisèle Halimi** défend une lycéenne de seize ans, enceinte après un viol. La loi **Veil** passe par 284 voix contre 189, grâce à la gauche."
+    },
+    {
+     "type": "citation",
+     "texte": "Aucune femme ne recourt de gaieté de cœur à l’avortement. Il suffit d’écouter les femmes.",
+     "source": "Simone Veil, Assemblée nationale, 26 novembre 1974."
+    },
+    {
+     "type": "p",
+     "texte": "==La loi Veil suit la société plus qu’elle ne la devance : elle met fin à une hypocrisie.== Mais la crise s’installe. Le chômage dépasse deux millions de personnes au début des années 1980. En **1974**, l’État suspend l’immigration de travail. Le [[regroupement familial|regroupement]], encadré en 1976, transforme une immigration d’hommes seuls en immigration de familles."
+    }
+   ]
+  },
+  {
+   "titre": "1981 : la gauche au pouvoir",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **10 mai 1981**, **François Mitterrand** est élu. C’est la première [[alternance|alternance]] de la Ve République. Les réformes s’enchaînent : 39 heures, cinquième semaine de congés, retraite à 60 ans, banques nationalisées, radios libres, **décentralisation** en 1982."
+    },
+    {
+     "type": "citation",
+     "texte": "Demain, grâce à vous, la justice française ne sera plus une justice qui tue.",
+     "source": "Robert Badinter, Assemblée nationale, 17 septembre 1981."
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’abolition de la peine de mort répondait à la demande des Français.",
+     "verdict": "L’opinion était contre.",
+     "texte": "En septembre 1981, un sondage du Figaro donnait 62 % de Français favorables à la peine de mort. Mitterrand avait annoncé avant l’élection qu’il l’abolirait. Le ministre Robert Badinter, qui avait vu guillotiner un homme qu’il défendait, obtient 363 voix contre 117. Des députés de droite votent pour, dont Jacques Chirac. La loi peut précéder l’opinion."
+    },
+    {
+     "type": "p",
+     "texte": "L’économie résiste mal. Les prix montent, le franc est dévalué trois fois. En **mars 1983**, Mitterrand choisit la [[rigueur|rigueur]] pour rester dans le système monétaire européen. ==En 1983, la gauche préfère l’Europe à une politique solitaire.== Les mines et la sidérurgie licencient. En **1986**, la droite gagne les législatives : Jacques Chirac devient Premier ministre, c’est la première [[cohabitation|cohabitation]]."
+    }
+   ]
+  },
+  {
+   "titre": "Une société qui bouge",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "À l’automne **1983**, des jeunes des Minguettes, à Vénissieux, partent de Marseille à pied. La **Marche pour l’égalité et contre le racisme** arrive à Paris le **3 décembre** avec 100 000 personnes. Au même moment, le **Front national** progresse. L’intégration devient un sujet central."
+    },
+    {
+     "type": "p",
+     "texte": "L’école s’ouvre à tous. Les [[ZEP|zep]] naissent en **1981**. En **1985**, on fixe un but : 80 % d’une génération au niveau du bac. La culture sort des musées : la **Fête de la musique** naît en 1982, le rap arrive à la télévision en 1984, la **pyramide du Louvre** fait scandale."
+    },
+    {
+     "type": "anecdote",
+     "titre": "« Le sida ne passera pas par moi »",
+     "texte": "En 1983, à l’Institut Pasteur, l’équipe de **Luc Montagnier**, avec **Françoise Barré-Sinoussi**, isole le virus. On meurt alors en quelques mois, et souvent seul. En 1984, le sociologue **Daniel Defert** vient de perdre son compagnon, le philosophe Michel Foucault. À l’hôpital, on lui a menti sur la maladie. Il fonde **Aides**, où les malades aident les malades. La publicité pour les préservatifs n’est autorisée qu’en 1987.",
+     "fiabilite": "Faits établis. Barré-Sinoussi et Montagnier ont reçu le prix Nobel de médecine en 2008."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[sida|sida]] tue surtout des hommes homosexuels, des usagers de drogue et des hémophiles contaminés par du sang transfusé. La peur nourrit le rejet. ==Face au sida, des malades deviennent des experts et obligent l’État à agir.== L’homosexualité a cessé d’être un délit particulier en **1982**."
+    },
+    {
+     "type": "tableau",
+     "titre": "Une société transformée",
+     "colonnes": [
+      "Vers 1974",
+      "Vers 1988"
+     ],
+     "lignes": [
+      [
+       "Femmes actives",
+       "Un peu plus d’une sur deux (25-54 ans)",
+       "Environ sept sur dix"
+      ],
+      [
+       "Bacheliers",
+       "Un jeune sur quatre",
+       "Plus d’un sur trois"
+      ],
+      [
+       "Télévision",
+       "Trois chaînes publiques",
+       "Six chaînes, dont des privées"
+      ],
+      [
+       "Chômage",
+       "Environ 3 %",
+       "Environ 9 %"
+      ]
+     ],
+     "source": "Ordres de grandeur d’après l’Insee et le ministère de l’Éducation nationale."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1974-1975** : majorité à **18 ans**, **loi Veil**, divorce par consentement.",
+  "**10 mai 1981** : première **alternance** ; **9 octobre 1981** : abolition de la **peine de mort**.",
+  "**1983** : tournant de la **rigueur**, au nom de l’Europe.",
+  "**1983** : **Marche pour l’égalité** ; **1984** : naissance d’**Aides**.",
+  "**1986** : première **cohabitation**."
+ ],
+ "quiz": [
+  {
+   "question": "Grâce à quels députés la loi Veil est-elle votée ?",
+   "reponses": [
+    "Ceux de la seule majorité",
+    "Ceux de la gauche, avec une partie de la droite",
+    "Les seules femmes députées"
+   ],
+   "bonne": 1,
+   "explication": "La majorité de droite était divisée."
+  },
+  {
+   "question": "Que décide Mitterrand en mars 1983 ?",
+   "reponses": [
+    "De rester dans le système monétaire européen",
+    "De quitter la CEE",
+    "De rétablir les 40 heures"
+   ],
+   "bonne": 0,
+   "explication": "Il accepte pour cela une politique de rigueur."
+  },
+  {
+   "question": "Qui porte la loi d’abolition ?",
+   "reponses": [
+    "Jack Lang",
+    "Jacques Chirac",
+    "Robert Badinter"
+   ],
+   "bonne": 2,
+   "explication": "Il est ministre de la Justice."
+  },
+  {
+   "question": "Qu’est-ce que la cohabitation ?",
+   "reponses": [
+    "Une alliance avec l’Allemagne",
+    "Un président et un Premier ministre de camps opposés",
+    "Le regroupement des familles"
+   ],
+   "bonne": 1,
+   "explication": "La première dure de 1986 à 1988."
+  }
+ ],
+ "ecrire": "La loi doit-elle suivre l’opinion ou la précéder ? Réponds en comparant la loi Veil et l’abolition de la peine de mort.",
+ "evenements": [
+  "t3_2",
+  "t3_14",
+  "t3_6",
+  "t3_15",
+  "t3_16",
+  "t3_8"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Les remises en cause économiques, politiques et sociales des années 1970 à 1991 », classe de terminale, voie générale.",
+  "Assemblée nationale, discours de Simone Veil (26 novembre 1974) et de Robert Badinter (17 septembre 1981).",
+  "Institut Pasteur, histoire de la découverte du VIH.",
+  "Image d’ouverture : Simone Veil."
+ ]
+}

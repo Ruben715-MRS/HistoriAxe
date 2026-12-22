@@ -1,0 +1,257 @@
+{
+ "id": "mers-rivalites",
+ "classe": "Tle",
+ "matiere": "geographie",
+ "theme": "Mers et océans : au cœur de la mondialisation",
+ "titre": "Mers et océans : appropriation, protection, liberté de circulation",
+ "resume": "La mer n’est à personne, mais chacun en veut un morceau. D’Ormuz à la mer de Chine, les détroits deviennent des armes.",
+ "question": "Comment partager un espace que tout le monde traverse et que chacun convoite ?",
+ "accroche": "**Détroit d’Ormuz, décembre 2026.** Il mesure moins de 40 kilomètres au plus étroit. Avant la guerre, un pétrole sur cinq dans le monde passait par là, une centaine de navires par jour. Depuis le 28 février, le trafic s’est effondré : mines, drones, blocus des ports iraniens. À la mi-décembre, on compte environ 80 % de passages en moins. À des milliers de kilomètres, le prix du plein grimpe.",
+ "image": {
+  "src": "assets/portraits/pan_benelux_grotius.jpg",
+  "alt": "Portrait du juriste Hugo Grotius"
+ },
+ "mots": {
+  "cnudm": {
+   "mot": "Convention de Montego Bay",
+   "def": "Convention des Nations unies sur le droit de la mer, signée en 1982. Elle partage les droits des États en mer."
+  },
+  "zee": {
+   "mot": "ZEE",
+   "def": "Zone économique exclusive. Jusqu’à 200 milles des côtes, l’État y contrôle seul les ressources."
+  },
+  "territoriale": {
+   "mot": "Mer territoriale",
+   "def": "Bande de 12 milles le long des côtes, où l’État est souverain."
+  },
+  "hautemer": {
+   "mot": "Haute mer",
+   "def": "Espace situé au-delà des ZEE. Aucun État n’en est propriétaire."
+  },
+  "detroit": {
+   "mot": "Point de passage stratégique",
+   "def": "Détroit ou canal très fréquenté, facile à bloquer."
+  },
+  "territorialisation": {
+   "mot": "Territorialisation",
+   "def": "Extension du contrôle des États sur la mer."
+  },
+  "amp": {
+   "mot": "Aire marine protégée",
+   "def": "Zone de mer où des activités sont limitées pour protéger la nature."
+  }
+ },
+ "reperes": [
+  {
+   "date": "12 milles (22 km)",
+   "texte": "Mer territoriale"
+  },
+  {
+   "date": "200 milles (370 km)",
+   "texte": "Zone économique exclusive"
+  },
+  {
+   "date": "1982",
+   "texte": "Convention de Montego Bay"
+  },
+  {
+   "date": "2016",
+   "texte": "La Haye donne tort à la Chine en mer de Chine méridionale"
+  },
+  {
+   "date": "17 janvier 2026",
+   "texte": "Entrée en vigueur du traité sur la haute mer"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un droit pour la mer",
+   "blocs": [
+    {
+     "type": "anecdote",
+     "titre": "Caché dans un coffre à livres",
+     "texte": "En 1609, le Hollandais **Hugo Grotius** publie *Mare liberum*, « la mer libre ». Son pays veut commercer en Asie, malgré les Portugais. Il affirme que l’océan, comme l’air, n’appartient à personne. Dix ans plus tard, il est emprisonné à vie pour ses idées politiques. En 1621, sa femme, **Maria van Reigersberch**, le fait sortir de la forteresse caché dans le grand coffre où on lui apportait des livres. Les gardes, fatigués, ne l’ouvraient plus.",
+     "fiabilite": "L’évasion est bien établie. Plusieurs musées néerlandais affirment posséder le vrai coffre."
+    },
+    {
+     "type": "figure",
+     "titre": "À qui est la mer ?",
+     "src": "assets/lecons/Tle/zones-mer.svg",
+     "alt": "Coupe d’un littoral. De la côte vers le large : mer territoriale jusqu’à 12 milles, zone économique exclusive jusqu’à 200 milles, puis haute mer. Sous l’eau, le plateau continental peut être étendu jusqu’à 350 milles.",
+     "credit": "Schéma : HistoriAxe, d’après la convention de Montego Bay. Distances non proportionnelles.",
+     "questions": [
+      [
+       "Un bateau étranger peut-il traverser une ZEE ?",
+       "Oui. L’État côtier y contrôle les ressources, pas la circulation."
+      ],
+      [
+       "Que se passe-t-il au-delà de 200 milles ?",
+       "C’est la haute mer, libre pour tous. Mais l’État peut parfois garder des droits sur le sol, jusqu’à 350 milles."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La [[convention de Montego Bay|cnudm]], signée en **1982**, fixe les règles. Dans la [[mer territoriale|territoriale]], l’État est chez lui, mais il doit laisser passer les navires pacifiques. Dans la [[ZEE|zee]], il est seul à pouvoir pêcher ou forer. ==Les zones économiques exclusives placent près de 40 % des océans sous le contrôle des États.== Cette [[territorialisation|territorialisation]] multiplie les litiges. Les États-Unis et la Turquie n’ont pas ratifié le texte."
+    }
+   ]
+  },
+  {
+   "titre": "Des passages sous tension",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Les verrous de la mondialisation",
+     "src": "assets/lecons/Tle/detroits.svg",
+     "alt": "Carte du monde. Passages stratégiques : Panama, Gibraltar, Bosphore, Suez, Bab el-Mandeb, Ormuz, Malacca, Béring et cap de Bonne-Espérance.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#B0463B",
+       "texte": "Passages perturbés en 2026"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "Autres passages stratégiques"
+      }
+     ],
+     "questions": [
+      [
+       "Quels passages faut-il franchir entre Shanghai et Rotterdam ?",
+       "Malacca, Bab el-Mandeb, Suez et Gibraltar."
+      ],
+      [
+       "Quelle route reste-t-il si Bab el-Mandeb est fermé ?",
+       "Le cap de Bonne-Espérance, au sud de l’Afrique."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Un [[point de passage stratégique|detroit]] est un trésor pour qui le tient. Dans le **golfe Arabo-Persique**, le pétrole n’a presque qu’une sortie : **Ormuz**. L’Iran menaçait de la fermer depuis des décennies. En 2026, il l’a fait. Les États-Unis répondent par un blocus des ports iraniens. ==Fermer un détroit permet à une puissance moyenne de peser sur toute l’économie mondiale.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le détroit de **Malacca** a vu passer plus de **102 000** navires en 2025, un record. La Chine en dépend pour son pétrole. Ses dirigeants parlent du « dilemme de Malacca ». Pékin construit donc des routes de rechange : oléoduc par la Birmanie, port de **Gwadar** au Pakistan, base militaire à **Djibouti**."
+    },
+    {
+     "type": "figure",
+     "titre": "La mer de Chine méridionale",
+     "src": "assets/lecons/Tle/mer-chine.svg",
+     "alt": "Carte. Une ligne en tirets, revendiquée par la Chine, enveloppe presque toute la mer, jusqu’aux côtes du Vietnam, de la Malaisie, de Brunei et des Philippines. Les îles Paracels sont au nord, les Spratleys au sud.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Tracé simplifié de la ligne revendiquée par la Chine.",
+     "cle": [
+      {
+       "couleur": "#B0463B",
+       "texte": "Ligne revendiquée par la Chine"
+      },
+      {
+       "couleur": "#59626B",
+       "texte": "Grande route maritime"
+      }
+     ],
+     "questions": [
+      [
+       "Quels États sont en désaccord avec la Chine ?",
+       "Le Vietnam, les Philippines, la Malaisie, Brunei et l’Indonésie."
+      ],
+      [
+       "Pourquoi cette mer est-elle si convoitée ?",
+       "Elle relie Malacca à l’Asie de l’Est, elle est riche en poissons et peut-être en gaz."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En **mer de Chine méridionale**, la Chine a transformé des récifs en îles artificielles, avec des pistes et des radars. En **2016**, un tribunal de La Haye donne raison aux **Philippines**. Pékin refuse le jugement. Des navires américains, britanniques et français y passent exprès, pour rappeler la liberté de navigation."
+    }
+   ]
+  },
+  {
+   "titre": "Protéger un bien commun",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[haute mer|hautemer]] couvre près de la moitié de la planète. Longtemps, on y a pêché sans grand contrôle. Le **17 janvier 2026**, un traité de l’ONU est entré en vigueur. Il permet d’y créer des [[aires marines protégées|amp]]. Plus de cent États l’ont ratifié à l’automne. ==Le traité sur la haute mer donne pour la première fois un cadre à la protection des eaux qui n’appartiennent à personne.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les pirates ont disparu.",
+     "verdict": "Ils se déplacent.",
+     "texte": "Au large de la Somalie, les patrouilles internationales ont presque arrêté les attaques entre 2012 et 2022. Elles ont repris ensuite, quand les marines se sont tournées vers la mer Rouge. En 2025, on a compté beaucoup plus de vols à bord dans le détroit de Singapour. La piraterie suit la pauvreté des côtes et la densité du trafic."
+    },
+    {
+     "type": "cas",
+     "titre": "Faut-il creuser les grands fonds ?",
+     "texte": "Entre Hawaï et le Mexique, le fond est couvert de boules riches en métaux utiles aux batteries. Des entreprises veulent les ramasser. Une quarantaine d’États, dont la France, demandent d’attendre. Les États-Unis, eux, ont décidé en 2025 d’accorder des permis sans l’autorité internationale.",
+     "question": "Quels arguments s’opposent ?",
+     "reponse": "Pour : ces métaux aident à sortir du pétrole et diversifient les fournisseurs. Contre : on connaît à peine cette vie très lente, et les dégâts pourraient durer des siècles. S’ajoute une question de droit : les grands fonds sont, selon la convention, le « patrimoine commun de l’humanité »."
+    },
+    {
+     "type": "p",
+     "texte": "Sur l’océan se rencontrent donc trois logiques : circuler, exploiter, protéger. ==La mer oblige des États rivaux à coopérer, car aucun ne peut la surveiller seul.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1982**, **Montego Bay** : mer territoriale (12 milles), **ZEE** (200 milles), haute mer.",
+  "**Ormuz**, **Bab el-Mandeb**, **Malacca** : des verrous de l’économie mondiale.",
+  "**Mer de Chine méridionale** : la Chine refuse le jugement de 2016.",
+  "**17 janvier 2026** : traité sur la **haute mer** en vigueur.",
+  "Trois logiques s’affrontent : **circuler, exploiter, protéger**."
+ ],
+ "quiz": [
+  {
+   "question": "Jusqu’où va une ZEE ?",
+   "reponses": [
+    "12 milles",
+    "200 milles",
+    "1 000 milles"
+   ],
+   "bonne": 1,
+   "explication": "Soit environ 370 kilomètres."
+  },
+  {
+   "question": "Que défendait Grotius ?",
+   "reponses": [
+    "Le partage de l’océan entre deux rois",
+    "La fermeture des détroits",
+    "La liberté des mers"
+   ],
+   "bonne": 2,
+   "explication": "Son livre de 1609 s’appelle Mare liberum."
+  },
+  {
+   "question": "Pourquoi la Chine s’inquiète-t-elle de Malacca ?",
+   "reponses": [
+    "Une grande partie de son pétrole y passe",
+    "Elle y a perdu une guerre",
+    "Le détroit s’ensable"
+   ],
+   "bonne": 0,
+   "explication": "C’est le « dilemme de Malacca »."
+  },
+  {
+   "question": "Que permet le traité entré en vigueur en 2026 ?",
+   "reponses": [
+    "De vendre la haute mer",
+    "De créer des aires protégées en haute mer",
+    "D’interdire la navigation"
+   ],
+   "bonne": 1,
+   "explication": "Il concerne la biodiversité au-delà des ZEE."
+  }
+ ],
+ "ecrire": "Étude de cas : Ormuz ou la mer de Chine méridionale. Présente les enjeux, les acteurs et leurs moyens d’action, puis dessine un croquis simple avec trois éléments de légende.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Mers et océans : au cœur de la mondialisation », géographie, classe de terminale.",
+  "Convention des Nations unies sur le droit de la mer, Montego Bay, 10 décembre 1982.",
+  "CNUCED, Étude sur les transports maritimes 2026 ; bulletins du JMIC, décembre 2026.",
+  "Nippon Maritime Center, trafic du détroit de Malacca en 2025.",
+  "Vie-publique.fr, « Entrée en vigueur du traité sur la haute mer ».",
+  "Image d’ouverture : Hugo Grotius (domaine public)."
+ ]
+}

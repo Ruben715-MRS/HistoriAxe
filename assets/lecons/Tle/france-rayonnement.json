@@ -1,0 +1,258 @@
+{
+ "id": "france-rayonnement",
+ "classe": "Tle",
+ "matiere": "geographie",
+ "theme": "Dynamiques territoriales, coopérations et tensions dans la mondialisation",
+ "titre": "La France : un rayonnement et une attractivité inégaux",
+ "resume": "Des ambassades partout, 102 millions de touristes, des usines étrangères. Mais pas dans toutes les régions.",
+ "question": "Pourquoi la France attire-t-elle le monde, et pourquoi pas partout ?",
+ "accroche": "**Abou Dhabi, 11 novembre 2017.** Un dôme de métal de 7 500 tonnes flotte sur l’eau, percé d’étoiles. Le soleil tombe en pluie sur les murs blancs. C’est le **Louvre Abu Dhabi**, dessiné par l’architecte français **Jean Nouvel**. Les Émirats ont payé 400 millions d’euros pour utiliser le nom « Louvre » pendant trente ans. Un musée peut donc être une marque, et une marque peut servir une diplomatie.",
+ "mots": {
+  "softpower": {
+   "mot": "Soft power",
+   "def": "« Puissance douce ». Capacité d’influencer par la culture, les idées et l’image, sans forcer."
+  },
+  "hard": {
+   "mot": "Hard power",
+   "def": "« Puissance dure ». Force militaire ou pression économique."
+  },
+  "attractivite": {
+   "mot": "Attractivité",
+   "def": "Capacité d’un territoire à faire venir des personnes, des entreprises ou de l’argent."
+  },
+  "francophonie": {
+   "mot": "Francophonie",
+   "def": "Ensemble des personnes qui parlent français, et l’organisation qui réunit leurs pays."
+  },
+  "ide": {
+   "mot": "IDE",
+   "def": "Investissement direct à l’étranger : argent placé par une entreprise pour créer ou contrôler une activité dans un autre pays."
+  },
+  "balance": {
+   "mot": "Balance commerciale",
+   "def": "Différence entre ce qu’un pays vend et ce qu’il achète à l’étranger."
+  }
+ },
+ "reperes": [
+  {
+   "date": "3e",
+   "texte": "Rang du réseau diplomatique français dans le monde"
+  },
+  {
+   "date": "396 millions",
+   "texte": "Francophones dans le monde, selon l’OIF en 2026"
+  },
+  {
+   "date": "102 millions",
+   "texte": "Visiteurs étrangers en 2025, un record"
+  },
+  {
+   "date": "7 années de suite",
+   "texte": "La France en tête des investissements étrangers en Europe (baromètre EY)"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une puissance qui rayonne",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Membre permanent du Conseil de sécurité, puissance nucléaire, la France garde un [[hard power|hard]]. Son réseau de plus de 160 ambassades est le troisième du monde, derrière ceux de la Chine et des États-Unis. Elle a aussi un fort [[soft power|softpower]] : cuisine, cinéma, luxe, sport, musées, langue."
+    },
+    {
+     "type": "figure",
+     "titre": "La France et l’Union dans le monde",
+     "src": "assets/lecons/3e/france-monde.svg",
+     "alt": "Carte du monde. L’Union européenne est en vert. Des territoires français sont situés aux Antilles, en Guyane, à La Réunion, en Nouvelle-Calédonie et en Polynésie. Deux bases militaires se trouvent à Djibouti et aux Émirats arabes unis. L’ONU siège à New York.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#8CC9B5",
+       "texte": "Autres pays de l’Union européenne"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "France et ses territoires"
+      },
+      {
+       "couleur": "#B4531A",
+       "texte": "Bases militaires dans un pays étranger"
+      }
+     ],
+     "questions": [
+      [
+       "Qu’apportent les territoires d’outre-mer à la France ?",
+       "Une présence dans plusieurs océans et un immense espace maritime."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La [[francophonie|francophonie]] compte environ **396 millions** de locuteurs. Les deux tiers vivent en Afrique. La hausse récente s’explique en partie par un nouveau mode de calcul, qui compte mieux les jeunes élèves. ==L’avenir de la langue française se joue désormais en Afrique plus qu’à Paris.=="
+    },
+    {
+     "type": "p",
+     "texte": "Ce rayonnement recule pourtant là où il semblait acquis. Entre **2022** et 2025, l’armée française a quitté le **Mali**, le **Burkina Faso**, le **Niger**, le **Tchad** et le **Sénégal**. Des juntes se tournent vers la Russie. ==Le rayonnement de la France est fort par la culture, plus fragile dans ses anciennes colonies.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un anniversaire en pleine guerre",
+     "texte": "Les **alliances françaises** apprennent le français à des centaines de milliers d’élèves, dans plus de 130 pays. La première est née à Paris en 1883, avec Louis Pasteur et Jules Verne parmi ses soutiens. En 1940, les nazis emportent ses archives à Berlin. Les comités de l’étranger, eux, continuent. En 1943, pour ses soixante ans, **de Gaulle** prononce un grand discours à **Alger**. Au milieu de la guerre, il prend le temps de parler de langue et de culture.",
+     "fiabilite": "L’histoire de l’Alliance est bien établie. Le président Hollande a rappelé ce discours en 2013."
+    }
+   ]
+  },
+  {
+   "titre": "Un territoire qui attire",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **2025**, 102 millions de visiteurs étrangers sont venus. Ils ont laissé 77,5 milliards d’euros, un record. L’Espagne, avec 97 millions, talonne la France et gagne plus par touriste. Beaucoup ne font que traverser le pays."
+    },
+    {
+     "type": "p",
+     "texte": "Côté entreprises, la France est depuis sept ans le premier pays d’Europe pour les projets d’[[IDE|ide]]. Mais leur nombre a baissé d’environ 17 % en 2025. Environ 440 000 étudiants étrangers y vivent. ==L’[[attractivité|attractivite]] de la France repose sur sa situation, ses infrastructures, sa recherche et son énergie peu carbonée.=="
+    },
+    {
+     "type": "barres",
+     "titre": "Projets d’investissement étranger en Europe en 2025",
+     "lignes": [
+      {
+       "nom": "France",
+       "valeur": 852
+      },
+      {
+       "nom": "Royaume-Uni",
+       "valeur": 730
+      },
+      {
+       "nom": "Allemagne",
+       "valeur": 548
+      }
+     ],
+     "source": "Baromètre EY de l’attractivité, mai 2026. D’autres décomptes donnent 825 pour la France.",
+     "unite": "projets annoncés"
+    },
+    {
+     "type": "idee",
+     "affirmation": "La France vend plus qu’elle n’achète.",
+     "verdict": "Sa balance commerciale est déficitaire depuis plus de vingt ans.",
+     "texte": "La balance commerciale des biens est dans le rouge chaque année depuis 2003. La France importe son pétrole, ses téléphones, beaucoup de ses vêtements et de ses voitures. Elle vend des avions, du vin, des parfums, des médicaments. Les services et le tourisme, eux, rapportent. L’image du pays est donc meilleure que celle de ses usines."
+    }
+   ]
+  },
+  {
+   "titre": "Des régions inégales",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Paris** écrase tout. L’Île-de-France produit près d’un tiers de la richesse nationale. Elle reçoit la plus grande part des investissements et des congrès. **Lyon**, **Toulouse**, **Nice**, **Lille** ou **Grenoble** forment un deuxième cercle, avec leurs spécialités."
+    },
+    {
+     "type": "tableau",
+     "titre": "Qu’est-ce qui attire, et où ?",
+     "colonnes": [
+      "Atout",
+      "Limite"
+     ],
+     "lignes": [
+      [
+       "Île-de-France",
+       "Sièges, recherche, musées, aéroports",
+       "Logement cher"
+      ],
+      [
+       "Littoral méditerranéen",
+       "Soleil, technopôle de Sophia Antipolis",
+       "Saison, eau rare"
+      ],
+      [
+       "Hauts-de-France",
+       "Proximité de Londres, Bruxelles et Amsterdam, usines de batteries",
+       "Chômage"
+      ],
+      [
+       "Creuse, Haute-Marne",
+       "Espace, prix bas",
+       "Peu de services et de liaisons"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le tourisme aussi se concentre. Paris, la Côte d’Azur, les Alpes et le Mont-Saint-Michel saturent, quand des vallées entières attendent. En outre-mer, il fait vivre les Antilles, bien moins la Guyane ou Mayotte. ==L’ouverture au monde renforce d’abord les territoires qui étaient déjà les mieux dotés.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Une usine géante près de Dunkerque",
+     "texte": "Depuis 2022, des usines de batteries s’installent autour de Dunkerque et de Douai, avec des capitaux français, chinois ou taïwanais. L’État verse des aides importantes. Des milliers d’emplois sont annoncés dans une région marquée par la désindustrialisation.",
+     "question": "Pourquoi cet endroit, et quels risques ?",
+     "reponse": "Un port, une centrale nucléaire toute proche, des autoroutes et des terrains : tout y est. L’État veut relancer l’industrie dans une région qui a souffert. Les risques sont réels : dépendre de technologies venues d’Asie, et d’un marché de la voiture électrique qui avance par à-coups. L’une des usines annoncées a déjà été repoussée à 2028."
+    },
+    {
+     "type": "p",
+     "texte": "Pour rayonner, la [[balance commerciale|balance]] ne suffit pas, ni les musées. ==Un pays compte dans le monde quand il associe une image, une économie et des alliances.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**3e réseau diplomatique** du monde, siège permanent à l’ONU, culture : un rayonnement réel.",
+  "**Francophonie** : 396 millions de locuteurs, dont deux tiers en Afrique.",
+  "**102 millions** de visiteurs étrangers en 2025.",
+  "**1re** en Europe pour les projets d’investissement, mais **commerce de biens déficitaire**.",
+  "**Paris** et quelques métropoles captent l’essentiel."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce que le soft power ?",
+   "reponses": [
+    "L’influence par la culture et l’image",
+    "La force de l’armée",
+    "Le prix du pétrole"
+   ],
+   "bonne": 0,
+   "explication": "L’expression est du politologue Joseph Nye."
+  },
+  {
+   "question": "Où vivent la plupart des francophones ?",
+   "reponses": [
+    "En Europe",
+    "En Amérique",
+    "En Afrique"
+   ],
+   "bonne": 2,
+   "explication": "Environ deux sur trois, selon l’OIF."
+  },
+  {
+   "question": "Que montre le baromètre EY de 2026 ?",
+   "reponses": [
+    "La France n’attire plus personne",
+    "La France reste première, avec moins de projets",
+    "L’Allemagne est en tête"
+   ],
+   "bonne": 1,
+   "explication": "Le nombre de projets a reculé d’environ 17 %."
+  },
+  {
+   "question": "Quelle région produit près d’un tiers de la richesse nationale ?",
+   "reponses": [
+    "L’Île-de-France",
+    "Auvergne-Rhône-Alpes",
+    "La Bretagne"
+   ],
+   "bonne": 0,
+   "explication": "Elle concentre aussi les sièges d’entreprises."
+  }
+ ],
+ "ecrire": "Rédige la fiche d’attractivité de ta région : deux atouts, deux faiblesses, un exemple d’entreprise ou de lieu connu à l’étranger.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « La France : un rayonnement international différencié et une attractivité inégale », géographie, classe de terminale.",
+  "OIF, La Langue française dans le monde, synthèse 2026.",
+  "Atout France, Bilan touristique de l’année 2025, février 2026.",
+  "EY, Baromètre de l’attractivité de la France 2026.",
+  "Ministère de l’Europe et des Affaires étrangères, moyens de la diplomatie, 2026."
+ ]
+}

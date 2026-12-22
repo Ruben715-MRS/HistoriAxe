@@ -1,0 +1,236 @@
+{
+ "id": "fin-urss",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "Les remises en cause économiques, politiques et sociales des années 1970 à 1991",
+ "titre": "1985-1991 : la fin du bloc soviétique",
+ "resume": "Un homme veut réformer l’URSS pour la sauver. Six ans plus tard, elle n’existe plus.",
+ "question": "Pourquoi le bloc de l’Est s’effondre-t-il si vite, et presque sans violence ?",
+ "accroche": "**Berlin-Est, 9 novembre 1989, 18 h 53.** Une conférence de presse ennuyeuse. Le porte-parole **Günter Schabowski** sort un papier de sa poche et annonce que les voyages à l’étranger seront autorisés. Un journaliste demande : à partir de quand ? Il fouille ses notes, hésite : « Autant que je sache… immédiatement, sans délai. » Il s’est trompé. C’était pour le lendemain, avec des formulaires. Le soir même, le Mur est ouvert.",
+ "image": {
+  "src": "assets/portraits/pan_ru_gorbatchev.jpg",
+  "alt": "Portrait de Mikhaïl Gorbatchev"
+ },
+ "mots": {
+  "perestroika": {
+   "mot": "Perestroïka",
+   "def": "« Restructuration ». Réformes économiques de Gorbatchev."
+  },
+  "glasnost": {
+   "mot": "Glasnost",
+   "def": "« Transparence ». Liberté nouvelle de parler et de publier en URSS."
+  },
+  "solidarnosc": {
+   "mot": "Solidarnosc",
+   "def": "« Solidarité ». Syndicat libre polonais né en 1980, dirigé par Lech Walesa."
+  },
+  "velours": {
+   "mot": "Révolution de velours",
+   "def": "Fin pacifique du régime communiste en Tchécoslovaquie, en novembre et décembre 1989."
+  },
+  "satellite": {
+   "mot": "État satellite",
+   "def": "Pays officiellement indépendant, mais contrôlé par un autre."
+  },
+  "cei": {
+   "mot": "CEI",
+   "def": "Communauté des États indépendants, qui réunit une partie des anciennes républiques soviétiques."
+  }
+ },
+ "reperes": [
+  {
+   "date": "11 mars 1985",
+   "texte": "Gorbatchev dirige l’URSS"
+  },
+  {
+   "date": "26 avril 1986",
+   "texte": "Catastrophe de Tchernobyl"
+  },
+  {
+   "date": "4 juin 1989",
+   "texte": "Élections en Pologne ; répression à Pékin"
+  },
+  {
+   "date": "9 novembre 1989",
+   "texte": "Ouverture du mur de Berlin"
+  },
+  {
+   "date": "3 octobre 1990",
+   "texte": "Réunification allemande"
+  },
+  {
+   "date": "août 1991",
+   "texte": "Putsch manqué à Moscou"
+  },
+  {
+   "date": "25 décembre 1991",
+   "texte": "Démission de Gorbatchev"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Réformer pour sauver",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au début des années 1980, l’URSS est un géant malade. Elle dépense peut-être 15 % de ses richesses pour son armée. Les magasins sont vides. La guerre d’**Afghanistan** s’enlise. **Reagan** relance la course aux armements. ==L’Union soviétique reste une superpuissance militaire, mais son économie ne suit plus.=="
+    },
+    {
+     "type": "p",
+     "texte": "**Mikhaïl Gorbatchev** a 54 ans quand il prend la tête du pays, en **mars 1985**. Il lance la [[perestroïka|perestroika]] et la [[glasnost|glasnost]]. L’explosion de **Tchernobyl**, cachée pendant deux jours, montre l’urgence de dire la vérité. On publie des livres interdits, on parle des crimes de Staline."
+    },
+    {
+     "type": "p",
+     "texte": "Il signe avec Reagan, en **1987**, un traité qui détruit des missiles. Il retire ses troupes d’Afghanistan en **1989**. Surtout, il fait savoir aux [[États satellites|satellite]] que l’Armée rouge n’interviendra plus."
+    }
+   ]
+  },
+  {
+   "titre": "1989, l’année où tout bascule",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "1989 : le bloc de l’Est se défait",
+     "src": "assets/lecons/Tle/revolutions-1989.svg",
+     "alt": "Carte de l’Europe centrale et orientale. Le mouvement part de Pologne en juin 1989, passe par la Hongrie, puis Berlin le 9 novembre, Prague et Sofia en novembre, Bucarest en décembre. Les trois pays baltes forment une chaîne humaine en août.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Frontières d’aujourd’hui.",
+     "questions": [
+      [
+       "Dans quel ordre les régimes tombent-ils ?",
+       "D’abord la Pologne et la Hongrie, puis la RDA, la Tchécoslovaquie et la Bulgarie, enfin la Roumanie."
+      ],
+      [
+       "Pourquoi l’effet est-il si rapide ?",
+       "Chaque réussite prouve aux voisins que Moscou ne bougera pas."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En **Pologne**, le syndicat [[Solidarnosc|solidarnosc]] gagne presque tous les sièges ouverts au vote, le **4 juin**. La **Hongrie** coupe ses barbelés : des Allemands de l’Est passent par là. À **Leipzig**, chaque lundi, la foule grossit et crie « Nous sommes le peuple ». Le **9 novembre**, le Mur s’ouvre."
+    },
+    {
+     "type": "p",
+     "texte": "À **Prague**, la [[révolution de velours|velours]] porte à la présidence un écrivain qui sortait de prison, **Vaclav Havel**. Seule la **Roumanie** connaît un bain de sang : plus de mille morts, et l’exécution du dictateur **Ceausescu** à Noël. ==En six mois, tous les régimes communistes d’Europe centrale tombent, parce que Moscou refuse de les défendre.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Le même 4 juin 1989",
+     "colonnes": [
+      "Ce qui se passe",
+      "Ce qui suit"
+     ],
+     "lignes": [
+      [
+       "Pologne",
+       "Premières élections en partie libres",
+       "Un gouvernement non communiste en août"
+      ],
+      [
+       "Pékin",
+       "L’armée tire sur les étudiants autour de la place **Tian’anmen**",
+       "Des centaines de morts au moins ; le Parti garde le pouvoir"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le mur de Berlin a été « abattu » le 9 novembre.",
+     "verdict": "Ce soir-là, il a été ouvert.",
+     "texte": "Des milliers de Berlinois se pressent aux passages. Vers 23 h 30, à Bornholmer Strasse, l’officier Harald Jäger, sans ordre clair, lève la barrière. On danse ensuite sur le Mur, on l’attaque au marteau. Sa démolition officielle commence en juin 1990. Et le Mur n’est pas tombé tout seul : des centaines de milliers de manifestants l’avaient fragilisé."
+    }
+   ]
+  },
+  {
+   "titre": "La fin de l’URSS",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le chancelier **Helmut Kohl** mène la réunification au pas de course. Il rassure ses voisins : l’Allemagne restera dans la CEE et l’OTAN. Le **3 octobre 1990**, il n’y a plus qu’une Allemagne."
+    },
+    {
+     "type": "p",
+     "texte": "Le mouvement gagne l’URSS elle-même. Le 23 août 1989, près de deux millions de **Baltes** forment une chaîne humaine de 600 kilomètres. Les républiques veulent leur indépendance. En **août 1991**, des communistes durs tentent un putsch. **Boris Eltsine**, président de la Russie, grimpe sur un char et appelle à résister. Le coup échoue en trois jours."
+    },
+    {
+     "type": "p",
+     "texte": "En **décembre 1991**, la Russie, l’Ukraine et la Biélorussie déclarent que l’URSS n’existe plus. Elles créent la [[CEI|cei]]. Le **25 décembre**, Gorbatchev démissionne à la télévision. ==Quinze États indépendants remplacent l’URSS, sans grande guerre, mais avec des conflits en attente.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le stylo du dernier jour",
+     "texte": "Le soir du 25 décembre 1991, Gorbatchev doit signer sa démission. Son stylo ne marche pas. Le président de la chaîne américaine CNN, **Tom Johnson**, venu filmer la scène, lui tend le sien. L’URSS prend fin avec un stylo américain. Une demi-heure plus tard, le drapeau rouge descend du Kremlin. Il n’y a presque personne pour regarder.",
+     "fiabilite": "Raconté par Tom Johnson et par des témoins présents dans la pièce."
+    },
+    {
+     "type": "p",
+     "texte": "L’Occident croit à la victoire définitive de la démocratie libérale. Pour beaucoup de Russes, c’est la chute du niveau de vie et l’humiliation. ==La fin de l’URSS est vécue comme une libération à Vilnius et comme une perte à Moscou.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1985** : **Gorbatchev**, **perestroïka** et **glasnost**.",
+  "**1989** : Pologne, Hongrie, puis **9 novembre**, ouverture du **mur de Berlin**.",
+  "Moscou n’intervient pas : c’est la clé de la rapidité.",
+  "**3 octobre 1990** : **réunification** allemande.",
+  "**25 décembre 1991** : fin de l’**URSS**, remplacée par quinze États."
+ ],
+ "quiz": [
+  {
+   "question": "Que signifie « glasnost » ?",
+   "reponses": [
+    "Restructuration",
+    "Transparence",
+    "Solidarité"
+   ],
+   "bonne": 1,
+   "explication": "C’est la liberté de parole voulue par Gorbatchev."
+  },
+  {
+   "question": "Où la chute du régime est-elle violente en 1989 ?",
+   "reponses": [
+    "En Roumanie",
+    "En Hongrie",
+    "En Tchécoslovaquie"
+   ],
+   "bonne": 0,
+   "explication": "Le couple Ceausescu est fusillé le 25 décembre."
+  },
+  {
+   "question": "Que se passe-t-il en août 1991 à Moscou ?",
+   "reponses": [
+    "Les Jeux olympiques",
+    "La réunification",
+    "Un putsch manqué"
+   ],
+   "bonne": 2,
+   "explication": "Boris Eltsine en sort renforcé."
+  },
+  {
+   "question": "Combien d’États succèdent à l’URSS ?",
+   "reponses": [
+    "Quinze",
+    "Six",
+    "Vingt-sept"
+   ],
+   "bonne": 0,
+   "explication": "La Russie est le plus grand."
+  }
+ ],
+ "ecrire": "Gorbatchev a reçu le prix Nobel de la paix en 1990. Beaucoup de Russes le jugent sévèrement. Explique les deux points de vue.",
+ "evenements": [
+  "t3_7",
+  "t3_13",
+  "t3_9",
+  "t3_10",
+  "t3_11",
+  "t4_1"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Les remises en cause économiques, politiques et sociales des années 1970 à 1991 », classe de terminale, voie générale.",
+  "Chronik der Mauer, Centre de recherches sur l’histoire contemporaine de Potsdam.",
+  "Image d’ouverture : Mikhaïl Gorbatchev."
+ ]
+}

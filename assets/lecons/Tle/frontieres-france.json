@@ -1,0 +1,247 @@
+{
+ "id": "frontieres-france",
+ "classe": "Tle",
+ "matiere": "geographie",
+ "theme": "L’Union européenne dans la mondialisation : des dynamiques complexes",
+ "titre": "La France : dynamiques des territoires transfrontaliers",
+ "resume": "Habiter Annemasse, travailler à Genève, faire ses courses en France. Vivre à cheval sur une ligne.",
+ "question": "Une frontière sépare-t-elle, ou crée-t-elle un territoire nouveau ?",
+ "accroche": "**Gare d’Annemasse, 6 h 12.** Le train **Léman Express** est déjà plein. Des infirmières, des cuisiniers, des ingénieurs. Dans vingt minutes, ils seront à **Genève**. Là-bas, un salaire minimum dépasse 4 000 euros par mois. Ici, le loyer grimpe parce que tout le monde fait le même calcul. Une frontière, c’est une ligne. C’est aussi une différence, et une différence peut rapporter.",
+ "mots": {
+  "transfrontalier": {
+   "mot": "Territoire transfrontalier",
+   "def": "Espace situé de part et d’autre d’une frontière, uni par des échanges quotidiens."
+  },
+  "frontalier": {
+   "mot": "Travailleur frontalier",
+   "def": "Personne qui habite un pays et travaille dans le pays voisin, avec un retour fréquent chez elle."
+  },
+  "differentiel": {
+   "mot": "Différentiel",
+   "def": "Écart de salaires, de prix ou de règles entre deux côtés d’une frontière."
+  },
+  "interreg": {
+   "mot": "Interreg",
+   "def": "Programme européen qui finance des projets entre régions de pays différents."
+  },
+  "eurodistrict": {
+   "mot": "Eurodistrict",
+   "def": "Structure de coopération entre collectivités de deux pays voisins."
+  },
+  "effet": {
+   "mot": "Effet-frontière",
+   "def": "Conséquences de la présence d’une frontière sur les activités et le paysage."
+  }
+ },
+ "reperes": [
+  {
+   "date": "Près de 3 000 km",
+   "texte": "Frontières terrestres de la France métropolitaine"
+  },
+  {
+   "date": "Environ 465 000",
+   "texte": "Habitants de la France métropolitaine qui travaillent dans un pays voisin (2021)"
+  },
+  {
+   "date": "Près de la moitié",
+   "texte": "Part de ces travailleurs qui va en Suisse"
+  },
+  {
+   "date": "1990",
+   "texte": "Lancement d’Interreg"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des travailleurs qui passent la ligne",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Où vont les travailleurs frontaliers ?",
+     "src": "assets/lecons/Tle/frontaliers.svg",
+     "alt": "Carte de la France métropolitaine. De grosses flèches vont vers la Suisse et le Luxembourg, des flèches plus fines vers l’Allemagne, la Belgique et Monaco. Les échanges avec l’Espagne et l’Italie sont faibles.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. D’après l’Insee, recensement de 2021. Épaisseur des flèches simplifiée.",
+     "questions": [
+      [
+       "Vers quels pays les flux sont-ils les plus forts ?",
+       "La Suisse, avec près de la moitié des travailleurs, puis le Luxembourg, avec près d’un quart."
+      ],
+      [
+       "Pourquoi si peu vers l’Espagne ?",
+       "L’écart de salaires est faible et les Pyrénées séparent."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Environ **465 000** habitants de la France métropolitaine travaillent dans un pays voisin. Les [[travailleurs frontaliers|frontalier]] vont surtout en **Suisse** (224 000 en 2021) et au **Luxembourg** (105 000). ==Les salaires attirent dans un seul sens : les frontaliers sortent de France bien plus qu’ils n’y entrent.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le moteur, c’est le [[différentiel|differentiel]]. On gagne plus d’un côté, on se loge moins cher de l’autre. On achète le tabac en Espagne ou au Luxembourg, la viande en France. C’est l’[[effet-frontière|effet]] : stations-service, supermarchés et parkings géants poussent juste avant ou juste après la ligne."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une maison, deux pays",
+     "texte": "À **La Cure**, dans le Jura, l’hôtel Arbez est coupé en deux par la frontière franco-suisse. En 1862, le propriétaire apprend qu’un traité va déplacer la ligne. Il se dépêche de bâtir avant la ratification : une épicerie côté suisse, un bar côté français. La salle à manger est à cheval, l’escalier aussi. Pendant l’Occupation, l’escalier, français en bas et suisse en haut, a permis à **Max Arbez** de faire passer des Juifs et des résistants.",
+     "fiabilite": "L’hôtel existe toujours. Max Arbez a été reconnu Juste parmi les nations après sa mort."
+    }
+   ]
+  },
+  {
+   "titre": "Coopérer",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Le Rhin supérieur : trois pays, une région",
+     "src": "assets/lecons/3e/rhin-superieur.svg",
+     "alt": "Carte. Le Rhin sépare la France et l’Allemagne, puis rejoint la Suisse à Bâle. Strasbourg et Kehl se font face. Des flèches montrent les travailleurs qui vont de France vers la Suisse et l’Allemagne.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Tracé du Rhin simplifié.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "Le Rhin"
+      },
+      {
+       "couleur": "#6B2A63",
+       "texte": "Flèches : travailleurs frontaliers venus de France"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi les flèches partent-elles surtout de la France ?",
+       "Les salaires sont plus élevés en Suisse, et l’industrie allemande embauche."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’Europe a effacé les barrières. **Schengen** a retiré les barrières de douane, l’euro a retiré les bureaux de change. Depuis **1990**, [[Interreg|interreg]] finance des lignes de bus, des pistes cyclables ou des parcs communs. À **Strasbourg**, un tramway franchit le Rhin jusqu’à **Kehl** depuis 2017. L’[[eurodistrict|eurodistrict]] rassemble les deux rives."
+    },
+    {
+     "type": "p",
+     "texte": "En **Cerdagne**, dans les Pyrénées, un même hôpital soigne Français et Catalans depuis **2014**. L’aéroport de **Bâle-Mulhouse** est géré par deux pays. ==Dans un [[territoire transfrontalier|transfrontalier]], des habitants de deux pays partagent des services, et pas seulement des routes.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Quatre frontières, quatre situations",
+     "colonnes": [
+      "Moteur",
+      "Limite"
+     ],
+     "lignes": [
+      [
+       "Suisse",
+       "Salaires, métropoles de Genève et Bâle",
+       "Loyers, bouchons"
+      ],
+      [
+       "Luxembourg",
+       "Banques, services",
+       "Villes françaises « dortoirs »"
+      ],
+      [
+       "Belgique",
+       "Agglomération Lille-Courtrai-Tournai",
+       "Flux dans les deux sens, réseaux séparés"
+      ],
+      [
+       "Espagne, Italie",
+       "Tourisme, camions",
+       "Montagnes, passages saturés"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Des frontières qui ne disparaissent pas",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’enrichissement a un prix. Près de Genève, un soignant français ne peut plus se loger. Les hôpitaux français perdent leurs infirmières. Les communes françaises construisent des écoles et des routes, alors que l’impôt des entreprises est payé de l’autre côté. Genève reverse une compensation. Le Luxembourg refuse."
+    },
+    {
+     "type": "cas",
+     "titre": "Qui doit payer l’école ?",
+     "texte": "Thionville et ses voisines comptent des milliers de salariés du Luxembourg. Les enfants vont à l’école en France. L’impôt sur le revenu des parents est payé au Luxembourg. Des maires français demandent une part de cet argent. Le Luxembourg propose plutôt de financer ensemble des trains et des parkings.",
+     "question": "Quelle solution te paraît la plus juste ?",
+     "reponse": "Partager l’impôt suivrait le modèle de Genève et aiderait directement les communes. Financer des projets communs laisse au Luxembourg le choix de ce qu’il paie. La question révèle un déséquilibre : la vie quotidienne est transfrontalière, mais l’impôt et le vote restent nationaux."
+    },
+    {
+     "type": "p",
+     "texte": "Et la frontière peut se refermer. En **mars 2020**, à cause du **Covid**, des couples se sont retrouvés de part et d’autre d’un grillage. Depuis **2015**, la France contrôle de nouveau à **Menton** et au Pays basque. Des migrants meurent dans la Roya ou la Bidassoa. ==La même frontière est ouverte pour un salarié et fermée pour un exilé.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les frontières françaises sont seulement en Europe.",
+     "verdict": "La plus longue est avec le Brésil.",
+     "texte": "La Guyane partage environ 730 kilomètres de frontière avec le Brésil. Un pont sur l’Oyapock, terminé en 2011, n’a ouvert qu’en 2017. Beaucoup d’habitants le contournent en pirogue, faute de visa. Sur l’île de Saint-Martin, au contraire, on passe de la France aux Pays-Bas sans même s’en apercevoir."
+    },
+    {
+     "type": "p",
+     "texte": "À l’outre-mer comme en Lorraine, la frontière est une ressource autant qu’un obstacle. ==Un territoire transfrontalier vit de la différence entre deux pays, et souffre quand elle devient trop grande.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Environ **465 000** frontaliers partent de France, surtout vers la **Suisse** et le **Luxembourg**.",
+  "Le moteur : le **différentiel** de salaires, de prix et de règles.",
+  "**Schengen**, l’euro et **Interreg** facilitent la coopération.",
+  "Effets négatifs : loyers, bouchons, services publics privés de moyens.",
+  "La frontière peut se **refermer** : Covid, contrôles migratoires."
+ ],
+ "quiz": [
+  {
+   "question": "Quel pays attire le plus de frontaliers venus de France ?",
+   "reponses": [
+    "La Suisse",
+    "L’Italie",
+    "L’Espagne"
+   ],
+   "bonne": 0,
+   "explication": "Près de la moitié d’entre eux."
+  },
+  {
+   "question": "Que finance Interreg ?",
+   "reponses": [
+    "Des douanes",
+    "Des projets entre régions voisines",
+    "Des armées"
+   ],
+   "bonne": 1,
+   "explication": "Le programme existe depuis 1990."
+  },
+  {
+   "question": "Quelle est la plus longue frontière terrestre de la France ?",
+   "reponses": [
+    "Avec la Belgique",
+    "Avec l’Allemagne",
+    "Avec le Brésil"
+   ],
+   "bonne": 2,
+   "explication": "Elle se trouve en Guyane."
+  },
+  {
+   "question": "Pourquoi des maires lorrains réclament-ils de l’argent au Luxembourg ?",
+   "reponses": [
+    "Pour racheter une banque",
+    "Parce qu’ils paient les services des frontaliers sans toucher l’impôt",
+    "Pour construire un mur"
+   ],
+   "bonne": 1,
+   "explication": "Les salaires sont imposés au Luxembourg."
+  }
+ ],
+ "ecrire": "Imagine la journée d’une famille transfrontalière. Montre en quoi la frontière l’aide et en quoi elle la complique.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « L’Union européenne dans la mondialisation : des dynamiques complexes », géographie, classe de terminale.",
+  "Insee, travailleurs frontaliers résidant en France, recensement de 2021.",
+  "Mission opérationnelle transfrontalière, carte des flux.",
+  "Commission européenne, programme Interreg.",
+  "Yad Vashem, dossier Max Arbez."
+ ]
+}

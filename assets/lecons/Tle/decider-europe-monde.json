@@ -1,0 +1,220 @@
+{
+ "id": "decider-europe-monde",
+ "classe": "Tle",
+ "matiere": "emc",
+ "theme": "La délibération dans les institutions",
+ "titre": "Décider à vingt-sept, décider à deux cents",
+ "resume": "Majorité qualifiée à Bruxelles, veto à New York, consensus aux COP. Trois façons de s’accorder.",
+ "question": "Comment des États souverains prennent-ils des décisions communes ?",
+ "accroche": "**Le Bourget, 12 décembre 2015, 19 h 26.** 195 délégations sont assises. **Laurent Fabius**, président de la **COP21**, lève les yeux, dit très vite qu’il n’entend pas d’objection, et frappe avec un petit marteau vert en forme de feuille. Personne n’a voté. L’accord de Paris est adopté. Un mot avait failli tout faire échouer : « *shall* » (doit) au lieu de « *should* » (devrait). On l’a corrigé comme une faute de frappe.",
+ "image": {
+  "src": "assets/portraits/pan_benelux_schuman.jpg",
+  "alt": "Portrait de Robert Schuman"
+ },
+ "mots": {
+  "qualifiee": {
+   "mot": "Majorité qualifiée",
+   "def": "À l’Union : 55 % des États représentant 65 % de la population."
+  },
+  "unanimite": {
+   "mot": "Unanimité",
+   "def": "Accord de tous. Un seul refus bloque."
+  },
+  "directive": {
+   "mot": "Directive",
+   "def": "Loi européenne qui fixe un but. Chaque État choisit comment l’atteindre."
+  },
+  "reglement": {
+   "mot": "Règlement",
+   "def": "Loi européenne qui s’applique directement partout."
+  },
+  "primaute": {
+   "mot": "Primauté",
+   "def": "Principe selon lequel le droit européen l’emporte sur une loi nationale contraire."
+  },
+  "veto": {
+   "mot": "Droit de veto",
+   "def": "Pouvoir de bloquer seul une décision."
+  },
+  "consensus": {
+   "mot": "Consensus",
+   "def": "Accord obtenu sans vote, quand personne ne s’oppose."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1945",
+   "texte": "Charte des Nations unies : cinq pays reçoivent un droit de veto"
+  },
+  {
+   "date": "1979",
+   "texte": "Première élection du Parlement européen au suffrage direct"
+  },
+  {
+   "date": "720",
+   "texte": "Députés européens depuis 2024, dont 81 élus en France"
+  },
+  {
+   "date": "193",
+   "texte": "États membres de l’ONU"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "L’Union : négocier sans cesse",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La **Commission** propose. Le **Parlement européen**, élu par les citoyens, et le **Conseil**, où siègent les ministres, discutent, amendent et votent. Le plus souvent, il faut une [[majorité qualifiée|qualifiee]] au Conseil. Quatre États représentant 35 % de la population peuvent bloquer. ==À la majorité qualifiée, un État peut perdre un vote et devoir quand même appliquer la décision.=="
+    },
+    {
+     "type": "p",
+     "texte": "Pour les impôts, la politique étrangère ou l’entrée d’un nouveau pays, il faut l’[[unanimité|unanimite]]. Un seul gouvernement peut alors tout arrêter, ou monnayer son accord. Certains veulent l’abandonner. D’autres y voient la dernière protection des petits pays."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois manières de s’accorder",
+     "colonnes": [
+      "Où ?",
+      "Risque"
+     ],
+     "lignes": [
+      [
+       "Majorité",
+       "Conseil de l’Union, souvent",
+       "Un perdant mécontent"
+      ],
+      [
+       "Unanimité",
+       "Union (impôts, diplomatie)",
+       "Le blocage"
+      ],
+      [
+       "Consensus",
+       "COP sur le climat",
+       "Un texte vague"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Un [[règlement|reglement]] s’applique tel quel. Une [[directive|directive]] fixe un but et un délai. En vertu de la [[primauté|primaute]], une loi française contraire est écartée par le juge."
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’Europe ne change rien à ma vie.",
+     "verdict": "Elle est dans ta poche.",
+     "texte": "Le même chargeur pour tous les téléphones, les appels sans surcoût à l’étranger, le bandeau sur les cookies, l’indemnité en cas d’avion très en retard, l’interdiction des pailles en plastique : tout cela vient, en tout ou en partie, de décisions européennes. La France y a participé, par ses ministres et par ses 81 députés européens."
+    }
+   ]
+  },
+  {
+   "titre": "L’ONU : égalité et veto",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "À l’**Assemblée générale**, chaque État a une voix : la Chine comme les îles Tuvalu. Mais ses résolutions n’obligent presque personne. Le **Conseil de sécurité** peut, lui, imposer des sanctions ou autoriser la force. Il compte quinze membres. Cinq sont permanents et ont un [[droit de veto|veto]] : **États-Unis, Russie, Chine, France, Royaume-Uni**."
+    },
+    {
+     "type": "anecdote",
+     "titre": "L’homme qui boudait",
+     "texte": "En janvier 1950, l’URSS quitte le Conseil de sécurité pour protester : elle veut que la Chine communiste y siège. Son délégué, **Iakov Malik**, laisse sa chaise vide pendant des mois. Mauvais calcul. En juin, la Corée du Nord envahit le Sud. Le Conseil vote une intervention militaire. L’URSS aurait pu l’empêcher d’une main levée. Elle n’est pas là. Malik revient dès le 1er août. Depuis, Moscou n’a plus pratiqué la chaise vide.",
+     "fiabilite": "Épisode bien établi par les procès-verbaux de l’ONU."
+    },
+    {
+     "type": "p",
+     "texte": "La Russie bloque sur l’**Ukraine**, les États-Unis sur **Gaza**. En **décembre 2026**, le choix du nouveau secrétaire général est lui-même resté bloqué. ==Le veto empêche les grandes puissances de se faire la guerre par vote interposé, mais il paralyse l’ONU quand elles sont en cause.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Supprimer le veto ?",
+     "texte": "Des dizaines d’États demandent une réforme : plus de sièges pour l’Afrique, l’Inde, le Brésil, et moins de veto. La France propose que les cinq y renoncent en cas de crimes de masse. Mais pour modifier la Charte, il faut l’accord… des cinq.",
+     "question": "Pourquoi la réforme est-elle si difficile ?",
+     "reponse": "Aucun des cinq ne veut perdre son privilège, et les autres ne s’accordent pas sur les nouveaux venus : le Pakistan refuse l’Inde, l’Argentine s’inquiète du Brésil. Sans veto, une grande puissance pourrait aussi quitter l’ONU, comme elles ont quitté la Société des Nations. Une institution injuste mais réunie vaut-elle mieux qu’une institution juste et vide ? Voilà le vrai débat."
+    }
+   ]
+  },
+  {
+   "titre": "Le consensus et ses limites",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Aux **COP** sur le climat, près de deux cents participants décident par [[consensus|consensus]]. L’accord de **Paris** montre que cela peut marcher : chacun fixe ses propres objectifs. Mais un petit groupe peut tout freiner. En **novembre 2026**, la **COP31** d’**Antalya** s’est achevée sans accord sur les énergies fossiles. ==Le consensus donne un texte accepté par tous, mais rarement un texte qui oblige.=="
+    },
+    {
+     "type": "p",
+     "texte": "D’autres acteurs s’invitent : ONG, villes, scientifiques du **GIEC**, entreprises, jeunes. Ils ne votent pas, mais ils informent, dénoncent et négocient dans les couloirs. Les juges s’en mêlent aussi. En **2025**, la Cour internationale de justice a déclaré que les États ont l’obligation de protéger le climat. L’idée venait d’**étudiants** du Pacifique."
+    },
+    {
+     "type": "citation",
+     "texte": "L’Europe ne se fera pas d’un coup, ni dans une construction d’ensemble : elle se fera par des réalisations concrètes créant d’abord une solidarité de fait.",
+     "source": "Robert Schuman, déclaration du 9 mai 1950."
+    },
+    {
+     "type": "p",
+     "texte": "À toutes les échelles, la question est la même : qui parle, qui décide, qui contrôle ? ==Plus on est nombreux à décider, plus il faut choisir entre la vitesse, la précision et l’accord de tous.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Union : la **Commission** propose, le **Parlement** et le **Conseil** votent.",
+  "**Majorité qualifiée** : 55 % des États et 65 % de la population. **Unanimité** : un seul refus bloque.",
+  "**Règlement**, **directive**, **primauté** du droit européen.",
+  "ONU : une voix par État à l’Assemblée, mais un **veto** pour cinq pays.",
+  "COP : le **consensus**, large mais fragile."
+ ],
+ "quiz": [
+  {
+   "question": "Qui a un droit de veto au Conseil de sécurité ?",
+   "reponses": [
+    "Les 193 États",
+    "Cinq membres permanents",
+    "Le secrétaire général"
+   ],
+   "bonne": 1,
+   "explication": "États-Unis, Russie, Chine, France, Royaume-Uni."
+  },
+  {
+   "question": "Que fixe une directive européenne ?",
+   "reponses": [
+    "Un but à atteindre",
+    "Un impôt direct",
+    "Une date d’élection"
+   ],
+   "bonne": 0,
+   "explication": "Chaque État choisit ensuite les moyens."
+  },
+  {
+   "question": "Comment décide-t-on dans une COP sur le climat ?",
+   "reponses": [
+    "À la majorité",
+    "Au tirage au sort",
+    "Par consensus"
+   ],
+   "bonne": 2,
+   "explication": "Une opposition ferme suffit à bloquer."
+  },
+  {
+   "question": "Pour quoi faut-il l’unanimité dans l’Union ?",
+   "reponses": [
+    "Pour l’entrée d’un nouveau pays",
+    "Pour toutes les lois",
+    "Pour élire les députés"
+   ],
+   "bonne": 0,
+   "explication": "La politique étrangère et les impôts aussi."
+  }
+ ],
+ "ecrire": "Simulation : dix pays, un lac pollué, trois règles possibles (majorité, unanimité, consensus). Laquelle choisis-tu, et qui sera mécontent ?",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique, classe de terminale (BO n° 24 du 13 juin 2024).",
+  "Livret d’accompagnement du programme d’EMC, terminale, Éduscol, 2026.",
+  "Traité sur l’Union européenne, article 16.",
+  "Charte des Nations unies, articles 18, 23, 27 et 108.",
+  "Cour internationale de justice, avis consultatif du 23 juillet 2025 sur les changements climatiques.",
+  "Le Club des juristes, « Achèvement de la COP31 », 2026.",
+  "Image d’ouverture : Robert Schuman."
+ ]
+}

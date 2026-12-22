@@ -1,0 +1,247 @@
+{
+ "id": "debuts-cinquieme-republique",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "La multiplication des acteurs internationaux dans un monde bipolaire (de 1945 au début des années 1970)",
+ "titre": "1958 : la naissance de la Ve République",
+ "resume": "Une crise à Alger, un général qui revient, une Constitution. Et un homme qui dit non : Pierre Mendès France.",
+ "question": "Pourquoi changer de République, et pour quel pouvoir ?",
+ "accroche": "**Paris, 29 mai 1968.** Dix ans après son retour au pouvoir, le général de Gaulle a disparu. Son Premier ministre, **Georges Pompidou**, ne sait pas où il est. Neuf millions de salariés sont en grève, l’essence manque, des ministres brûlent des papiers. En début d’après-midi, un hélicoptère se pose à **Baden-Baden**, en Allemagne, chez le général Massu. « Tout est foutu », dit de Gaulle. Le lendemain, il parle à la radio. Tout s’inverse.",
+ "image": {
+  "src": "assets/portraits/pan_fr_degaulle.jpg",
+  "alt": "Portrait de Charles de Gaulle"
+ },
+ "mots": {
+  "instabilite": {
+   "mot": "Instabilité ministérielle",
+   "def": "Chute répétée des gouvernements."
+  },
+  "motion": {
+   "mot": "Motion de censure",
+   "def": "Vote des députés pour renverser le gouvernement."
+  },
+  "referendum": {
+   "mot": "Référendum",
+   "def": "Vote où les citoyens répondent par oui ou par non à une question."
+  },
+  "dissolution": {
+   "mot": "Dissolution",
+   "def": "Décision du président de mettre fin à l’Assemblée et de provoquer des élections."
+  },
+  "rationalise": {
+   "mot": "Parlementarisme rationalisé",
+   "def": "Règles qui encadrent le Parlement pour que le gouvernement puisse durer et agir."
+  },
+  "quarante93": {
+   "mot": "Article 49.3",
+   "def": "Article qui permet au gouvernement de faire adopter un texte sans vote, sauf si une motion de censure est votée."
+  },
+  "universel": {
+   "mot": "Suffrage universel direct",
+   "def": "Vote où tous les citoyens choisissent eux-mêmes l’élu."
+  }
+ },
+ "reperes": [
+  {
+   "date": "13 mai 1958",
+   "texte": "Émeute à Alger"
+  },
+  {
+   "date": "1er juin 1958",
+   "texte": "De Gaulle chef du gouvernement"
+  },
+  {
+   "date": "28 septembre 1958",
+   "texte": "Oui massif au référendum"
+  },
+  {
+   "date": "4 octobre 1958",
+   "texte": "Constitution promulguée"
+  },
+  {
+   "date": "28 octobre 1962",
+   "texte": "Élection du président au suffrage universel approuvée"
+  },
+  {
+   "date": "décembre 1965",
+   "texte": "De Gaulle réélu au second tour"
+  },
+  {
+   "date": "avril 1969",
+   "texte": "Départ de de Gaulle"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "La IVe République meurt à Alger",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La IVe République a reconstruit le pays, créé la CEE et la Sécurité sociale. Mais elle use plus de vingt gouvernements en douze ans. Cette [[instabilité ministérielle|instabilite]] la rend impuissante en Algérie."
+    },
+    {
+     "type": "p",
+     "texte": "Le **13 mai 1958**, à Alger, des partisans de l’Algérie française prennent un bâtiment officiel. L’armée les soutient et menace Paris. On appelle de Gaulle. Le **1er juin**, l’Assemblée l’investit et lui confie la rédaction d’une nouvelle Constitution. ==De Gaulle revient par un vote légal, mais sous la menace d’un coup de force.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le texte est écrit pendant l’été, avec **Michel Debré**. Le **28 septembre**, près de 80 % des votants de métropole disent oui par [[référendum|referendum]]."
+    }
+   ]
+  },
+  {
+   "titre": "Un exécutif fort",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Qui fait quoi dans la Ve République ?",
+     "src": "assets/lecons/3e/institutions.svg",
+     "alt": "Schéma. Le peuple élit le président et l’Assemblée nationale. Le président nomme le Premier ministre et peut dissoudre l’Assemblée. L’Assemblée peut renverser le gouvernement. Le Conseil constitutionnel contrôle les lois.",
+     "credit": "Schéma : HistoriAxe.",
+     "legende": "Les sénateurs sont élus par des élus locaux surtout, pas directement par les citoyens.",
+     "questions": [
+      [
+       "Qui peut renverser le gouvernement ?",
+       "L’Assemblée nationale, par une motion de censure."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le président nomme le Premier ministre. Il peut prononcer la [[dissolution|dissolution]] et consulter le peuple. Le gouvernement reste responsable devant les députés, mais il est bien armé. ==La Constitution de 1958 garde un Parlement, mais elle organise le pouvoir autour de l’exécutif.== C’est le [[parlementarisme rationalisé|rationalise]]. L’[[article 49.3|quarante93]] en est l’outil le plus célèbre."
+    },
+    {
+     "type": "citation",
+     "texte": "C’est donc du chef de l’État, placé au-dessus des partis […] que doit procéder le pouvoir exécutif.",
+     "source": "Charles de Gaulle, discours de Bayeux, 16 juin 1946."
+    },
+    {
+     "type": "p",
+     "texte": "Le **22 août 1962**, au **Petit-Clamart**, un commando de l’OAS crible de balles la voiture du Général. Il en sort indemne. Il propose alors que le président soit élu au [[suffrage universel direct|universel]]. Les députés, furieux, votent une [[motion de censure|motion]]. De Gaulle dissout l’Assemblée et gagne : **62 %** de oui le **28 octobre 1962**."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Une motion de censure renverse souvent le gouvernement.",
+     "verdict": "C’est arrivé deux fois en près de soixante-dix ans.",
+     "texte": "La première contre Georges Pompidou, le 5 octobre 1962. La deuxième contre Michel Barnier, le 4 décembre 2024. François Bayrou, en septembre 2025, est tombé autrement : il avait lui-même demandé la confiance des députés, qui la lui ont refusée."
+    }
+   ]
+  },
+  {
+   "titre": "De Gaulle contre Mendès France",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Pierre Mendès France** a gouverné sept mois et demi, en **1954-1955**. Il a mis fin à la guerre d’Indochine et parlait chaque semaine aux Français à la radio. En 1958, il vote contre de Gaulle. Il ne se présentera jamais à l’élection présidentielle."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux idées de la République",
+     "colonnes": [
+      "De Gaulle",
+      "Mendès France"
+     ],
+     "lignes": [
+      [
+       "Qui dirige ?",
+       "Un président choisi par la nation",
+       "Un gouvernement contrôlé par l’Assemblée"
+      ],
+      [
+       "Les partis",
+       "Ils divisent",
+       "Ils sont nécessaires à la démocratie"
+      ],
+      [
+       "Le citoyen",
+       "Il tranche par référendum",
+       "Il participe tous les jours, partout"
+      ],
+      [
+       "Le danger",
+       "L’impuissance",
+       "Le pouvoir d’un seul homme"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "**François Mitterrand** partage la critique et parle de « coup d’État permanent » en **1964**. Il se présente pourtant en **1965** et met de Gaulle en ballottage. Élu en 1981, il gardera les institutions. ==Les opposants à la Ve République ont fini par en accepter les règles, puis par s’en servir.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Baden-Baden, 29 mai 1968",
+     "texte": "Que cherchait de Gaulle en Allemagne ? À vérifier la fidélité de l’armée ? À créer un choc ? Ou voulait-il vraiment partir ? Sa femme avait emporté des bijoux, sa famille voyageait aussi. Le général **Massu** a raconté l’avoir convaincu de rentrer. Le 30 mai, son discours de quatre minutes et demie annonce la dissolution. Des centaines de milliers de partisans remplissent les Champs-Élysées. Ses soutiens gagnent les élections de juin.",
+     "fiabilite": "Le voyage est certain. Les intentions restent discutées, car les témoins ne disent pas la même chose."
+    },
+    {
+     "type": "p",
+     "texte": "En **avril 1969**, il soumet à référendum une réforme du Sénat et des régions. Le non l’emporte avec 52 %. Il démissionne le soir même, en deux phrases. ==En quittant le pouvoir après un référendum perdu, de Gaulle applique jusqu’au bout sa propre idée du lien avec le peuple.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**13 mai 1958** : crise d’Alger. **1er juin** : retour de **de Gaulle**.",
+  "**4 octobre 1958** : Constitution de la **Ve République**, exécutif renforcé.",
+  "**1962** : le président sera élu au **suffrage universel direct**.",
+  "**Mendès France** défend une République du **Parlement** et du débat.",
+  "**Mai 1968** ébranle le pouvoir ; **avril 1969** : de Gaulle part."
+ ],
+ "quiz": [
+  {
+   "question": "Quel événement provoque le retour de de Gaulle ?",
+   "reponses": [
+    "L’attentat du Petit-Clamart",
+    "L’émeute du 13 mai 1958 à Alger",
+    "La signature du traité de Rome"
+   ],
+   "bonne": 1,
+   "explication": "L’armée soutient les manifestants."
+  },
+  {
+   "question": "Que change le référendum d’octobre 1962 ?",
+   "reponses": [
+    "Le mode d’élection du président",
+    "La durée du mandat",
+    "Le nombre de députés"
+   ],
+   "bonne": 0,
+   "explication": "Le président est désormais élu par tous les citoyens."
+  },
+  {
+   "question": "Que craint Mendès France ?",
+   "reponses": [
+    "Le retour du roi",
+    "La fin de la CEE",
+    "Le pouvoir d’un seul homme"
+   ],
+   "bonne": 2,
+   "explication": "Il défend le rôle du Parlement."
+  },
+  {
+   "question": "Combien de gouvernements une motion de censure a-t-elle renversés sous la Ve République ?",
+   "reponses": [
+    "Aucun",
+    "Deux",
+    "Douze"
+   ],
+   "bonne": 1,
+   "explication": "En 1962 et en décembre 2024."
+  }
+ ],
+ "ecrire": "De Gaulle ou Mendès France ? Présente leurs deux conceptions, puis dis laquelle te paraît la plus utile aujourd’hui, avec un exemple récent.",
+ "evenements": [
+  "t2_15",
+  "t2_21",
+  "t2_20"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « La multiplication des acteurs internationaux dans un monde bipolaire », classe de terminale, voie générale.",
+  "Constitution du 4 octobre 1958, Légifrance.",
+  "Charles de Gaulle, discours de Bayeux, 16 juin 1946.",
+  "Pierre Mendès France, La République moderne, 1962.",
+  "Image d’ouverture : Charles de Gaulle."
+ ]
+}

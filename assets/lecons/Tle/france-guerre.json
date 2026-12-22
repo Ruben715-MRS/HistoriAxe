@@ -1,0 +1,236 @@
+{
+ "id": "france-guerre",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (1929-1945)",
+ "titre": "La France dans la guerre : Vichy, occupation, Résistance",
+ "resume": "En juin 1940, un maréchal arrête le combat, un général refuse. Entre les deux, quarante millions de Français.",
+ "question": "Quels choix les Français font-ils entre 1940 et 1944 ?",
+ "accroche": "**Île de Sein, juin 1940.** Au large de la Bretagne, la TSF annonce qu’un général a parlé depuis Londres. Quand les Allemands approchent, les marins de l’île montent sur leurs bateaux de pêche. Entre le 24 et le 26 juin, **128 hommes** partent pour l’Angleterre. Le plus jeune a quatorze ans. Un peu plus tard, passant en revue ses premiers volontaires, **de Gaulle** demande d’où ils viennent. « De Sein ! » Il aurait soufflé : « Sein est donc le quart de la France ? »",
+ "image": {
+  "src": "assets/portraits/pan_fr_moulin.jpg",
+  "alt": "Portrait de Jean Moulin, avec son chapeau et son écharpe"
+ },
+ "mots": {
+  "armistice": {
+   "mot": "Armistice",
+   "def": "Accord qui arrête les combats. Le gouvernement en est responsable, pas seulement l’armée."
+  },
+  "etatfr": {
+   "mot": "État français",
+   "def": "Nom du régime de Pétain, installé à Vichy, de 1940 à 1944."
+  },
+  "collaboration": {
+   "mot": "Collaboration",
+   "def": "Politique d’entente avec l’occupant."
+  },
+  "revnat": {
+   "mot": "Révolution nationale",
+   "def": "Programme de Vichy : « Travail, Famille, Patrie », rejet de la démocratie et exclusion."
+  },
+  "francelibre": {
+   "mot": "France libre",
+   "def": "Mouvement fondé à Londres par de Gaulle pour continuer la guerre."
+  },
+  "maquis": {
+   "mot": "Maquis",
+   "def": "Groupes de résistants armés cachés dans les bois ou la montagne."
+  },
+  "sto": {
+   "mot": "STO",
+   "def": "Service du travail obligatoire : envoi forcé de jeunes Français dans les usines allemandes."
+  }
+ },
+ "reperes": [
+  {
+   "date": "17 juin 1940",
+   "texte": "Pétain annonce qu’il faut cesser le combat"
+  },
+  {
+   "date": "18 juin 1940",
+   "texte": "Appel de de Gaulle"
+  },
+  {
+   "date": "22 juin 1940",
+   "texte": "Armistice"
+  },
+  {
+   "date": "10 juillet 1940",
+   "texte": "Pleins pouvoirs à Pétain"
+  },
+  {
+   "date": "3 octobre 1940",
+   "texte": "Statut des Juifs"
+  },
+  {
+   "date": "27 mai 1943",
+   "texte": "Création du CNR"
+  },
+  {
+   "date": "25 août 1944",
+   "texte": "Libération de Paris"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Juin 1940 : arrêter ou continuer ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En six semaines, l’armée française perd environ 60 000 hommes. Près de huit millions de civils fuient sur les routes : c’est l’**exode**. Le gouvernement, replié à Bordeaux, se déchire. Le président du Conseil, **Paul Reynaud**, envisage de poursuivre la guerre depuis l’Afrique. Le maréchal **Pétain** veut un [[armistice|armistice]]. Il l’emporte le 16 juin."
+    },
+    {
+     "type": "citation",
+     "texte": "Quoi qu’il arrive, la flamme de la résistance française ne doit pas s’éteindre et ne s’éteindra pas.",
+     "source": "Charles de Gaulle, appel du 18 juin 1940, radio de Londres."
+    },
+    {
+     "type": "p",
+     "texte": "Peu de gens entendent l’appel. Mais il pose un principe : la guerre est mondiale, donc elle n’est pas finie. ==En juin 1940, l’armistice est un choix politique, pas une fatalité militaire.== L’armistice du **22 juin** coupe le pays en deux et livre 1,8 million de prisonniers."
+    },
+    {
+     "type": "figure",
+     "titre": "La France coupée en deux",
+     "src": "assets/lecons/3e/france-1940.svg",
+     "alt": "Carte. Le nord et la côte atlantique sont occupés par l’armée allemande. Le sud, avec Vichy, Lyon et Marseille, forme la zone dite libre. L’Alsace et la Moselle sont annexées.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Départements d’aujourd’hui, ligne simplifiée.",
+     "cle": [
+      {
+       "couleur": "#A86F6F",
+       "texte": "Zone occupée dès juin 1940"
+      },
+      {
+       "couleur": "#C9B3D9",
+       "texte": "Zone dite libre, occupée à partir de novembre 1942"
+      },
+      {
+       "couleur": "#5B3A3A",
+       "texte": "Alsace et Moselle, annexées par l’Allemagne"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi l’Allemagne garde-t-elle la côte atlantique ?",
+       "Pour ses ports et pour préparer la guerre contre le Royaume-Uni."
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "Tous les députés ont donné les pleins pouvoirs à Pétain.",
+     "verdict": "Quatre-vingts parlementaires ont voté non.",
+     "texte": "Le 10 juillet 1940, au casino de Vichy, 569 députés et sénateurs votent oui, 80 votent non, 20 s’abstiennent. Beaucoup manquent : des communistes sont exclus depuis 1939, et 27 élus sont partis vers le Maroc à bord du *Massilia* pour continuer la lutte. Léon Blum, hué, vote non."
+    }
+   ]
+  },
+  {
+   "titre": "Vichy et l’occupant",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’[[État français|etatfr]] supprime la République. Son programme, la [[Révolution nationale|revnat]], accuse les Juifs, les étrangers, les francs-maçons et les communistes. Dès le **3 octobre 1940**, sans demande allemande, Vichy exclut les Juifs de nombreux métiers."
+    },
+    {
+     "type": "p",
+     "texte": "Le **24 octobre 1940**, à **Montoire**, Pétain serre la main d’Hitler et annonce la [[collaboration|collaboration]]. ==Vichy espère une place dans l’Europe allemande et livre en échange des biens, des travailleurs et des personnes.== Sous **Pierre Laval**, la police française arrête des Juifs. À partir de **février 1943**, le [[STO|sto]] force environ 600 000 travailleurs à partir. La **Milice** pourchasse les résistants."
+    },
+    {
+     "type": "p",
+     "texte": "Pour la plupart des gens, le quotidien, c’est la faim, le froid et les files d’attente. En ville, un adulte n’a droit qu’à 1 200 à 1 800 calories par jour. On s’adapte, on attend, on aide parfois. Les opinions changent : l’admiration pour Pétain, forte en 1940, s’use dès 1942."
+    }
+   ]
+  },
+  {
+   "titre": "Résister, de Londres au maquis",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[France libre|francelibre]] commence avec presque rien. En **août 1940**, le gouverneur du **Tchad**, **Félix Éboué**, la rejoint, suivi par une grande partie de l’Afrique équatoriale. Elle a alors un territoire. Ses soldats, venus surtout de l’empire, se battent à **Bir Hakeim** en 1942."
+    },
+    {
+     "type": "p",
+     "texte": "En France, les premiers groupes impriment des tracts, cachent des aviateurs, renseignent Londres. Les résistants actifs sont peut-être 2 à 3 % des adultes. Parmi eux, beaucoup de femmes, comme **Germaine Tillion** ou **Lucie Aubrac**, et des étrangers, comme **Missak Manouchian**. Le refus du STO grossit les [[maquis|maquis]]."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un repas de fiançailles",
+     "texte": "**Lucie Aubrac**, professeure d’histoire à Lyon, apprend que son mari Raymond est aux mains de la Gestapo. Elle est enceinte. Elle obtient de voir le chef allemand, Klaus Barbie, sous un faux nom : elle serait une jeune fille séduite, que le prisonnier doit épouser avant de mourir. Le 21 octobre 1943, au retour d’une visite, son groupe attaque le camion et libère quatorze détenus.",
+     "fiabilite": "L’évasion est certaine. Des détails de ses récits, écrits longtemps après, ont été discutés par les historiens."
+    },
+    {
+     "type": "p",
+     "texte": "Envoyé par de Gaulle, **Jean Moulin** rassemble mouvements, syndicats et partis. Le **27 mai 1943**, à Paris, il préside la première réunion du **Conseil national de la Résistance**. Arrêté le 21 juin, torturé, il meurt sans parler. ==En unissant la Résistance, Jean Moulin donne à de Gaulle la légitimité que les Alliés lui contestaient.=="
+    },
+    {
+     "type": "p",
+     "texte": "Paris se soulève le 19 août 1944 et est libéré le **25**, avec la division **Leclerc**. L’épuration juge les collaborateurs : environ 10 000 sont exécutés, la plupart avant les procès. La République est rétablie. En **1995**, le président Chirac reconnaît la faute de l’État : le jour de la rafle du Vel d’Hiv, la France « accomplissait l’irréparable »."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Juin 1940** : Pétain signe l’**armistice**, de Gaulle appelle à continuer.",
+  "**10 juillet 1940** : pleins pouvoirs à Pétain. Fin de la République.",
+  "**Vichy** choisit la **collaboration** et l’antisémitisme d’État.",
+  "La **Résistance** est une minorité ; **Jean Moulin** l’unit dans le **CNR** en mai 1943.",
+  "**25 août 1944** : Paris est libéré."
+ ],
+ "quiz": [
+  {
+   "question": "Combien de parlementaires votent contre les pleins pouvoirs ?",
+   "reponses": [
+    "Aucun",
+    "80",
+    "569"
+   ],
+   "bonne": 1,
+   "explication": "569 votent pour."
+  },
+  {
+   "question": "Qui rallie le Tchad à la France libre ?",
+   "reponses": [
+    "Félix Éboué",
+    "Pierre Laval",
+    "Jean Moulin"
+   ],
+   "bonne": 0,
+   "explication": "Il est gouverneur du territoire en août 1940."
+  },
+  {
+   "question": "Que réunit Jean Moulin le 27 mai 1943 ?",
+   "reponses": [
+    "L’Assemblée nationale",
+    "L’armée d’Afrique",
+    "Le Conseil national de la Résistance"
+   ],
+   "bonne": 2,
+   "explication": "Il y rassemble mouvements, syndicats et partis."
+  },
+  {
+   "question": "Quand Vichy adopte-t-il le statut des Juifs ?",
+   "reponses": [
+    "En octobre 1940",
+    "En juillet 1942",
+    "En février 1943"
+   ],
+   "bonne": 0,
+   "explication": "Il le fait de sa propre initiative."
+  }
+ ],
+ "ecrire": "« En juin 1940, il n’y avait pas d’autre solution que l’armistice. » Discute cette phrase avec les arguments des deux camps.",
+ "evenements": [
+  "t1_22",
+  "t1_7",
+  "t1_8",
+  "t1_11",
+  "t2_17"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale », classe de terminale, voie générale.",
+  "Charles de Gaulle, appel du 18 juin 1940.",
+  "Musée de l’Ordre de la Libération, île de Sein.",
+  "Jacques Chirac, discours du 16 juillet 1995.",
+  "Image d’ouverture : Jean Moulin."
+ ]
+}

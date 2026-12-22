@@ -1,0 +1,263 @@
+{
+ "id": "rapports-puissance",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "Le monde, l’Europe et la France depuis les années 1990, entre coopérations et conflits",
+ "titre": "Nouveaux rapports de puissance depuis 1991",
+ "resume": "On annonçait la paix et le marché pour tous. Puis vinrent le 11 septembre, la Chine, l’Ukraine.",
+ "question": "Comment passe-t-on d’une seule superpuissance à un monde sans maître ?",
+ "accroche": "**Pretoria, 10 mai 1994.** **Nelson Mandela** prête serment comme président de l’Afrique du Sud. Il a passé vingt-sept ans en prison. Au premier rang, il a fait inviter l’un de ses anciens gardiens. Des avions de l’armée, qui pourchassaient naguère ses amis, passent au-dessus de lui en salut. Ce jour-là, l’optimisme des années 1990 a un visage.",
+ "image": {
+  "src": "assets/portraits/pan_za_mandela.jpg",
+  "alt": "Portrait de Nelson Mandela"
+ },
+ "mots": {
+  "apartheid": {
+   "mot": "Apartheid",
+   "def": "Système de séparation raciale imposé en Afrique du Sud de 1948 à 1991."
+  },
+  "hyper": {
+   "mot": "Hyperpuissance",
+   "def": "Puissance dominante dans tous les domaines à la fois. Mot d’Hubert Védrine pour les États-Unis."
+  },
+  "multipolaire": {
+   "mot": "Monde multipolaire",
+   "def": "Monde où plusieurs puissances comptent."
+  },
+  "unilateral": {
+   "mot": "Unilatéralisme",
+   "def": "Fait d’agir seul, sans l’accord de l’ONU ou de ses alliés."
+  },
+  "jihadisme": {
+   "mot": "Jihadisme",
+   "def": "Idéologie qui utilise l’islam pour justifier la violence et le terrorisme."
+  },
+  "emergent": {
+   "mot": "Pays émergent",
+   "def": "Pays dont l’économie croît vite et qui veut peser davantage."
+  },
+  "hybride": {
+   "mot": "Guerre hybride",
+   "def": "Mélange d’armées, de cyberattaques, de sabotages et de fausses informations."
+  }
+ },
+ "reperes": [
+  {
+   "date": "janvier et février 1991",
+   "texte": "Guerre du Golfe"
+  },
+  {
+   "date": "avril 1994",
+   "texte": "Premières élections libres en Afrique du Sud"
+  },
+  {
+   "date": "11 septembre 2001",
+   "texte": "Attentats aux États-Unis"
+  },
+  {
+   "date": "mars 2003",
+   "texte": "Invasion de l’Irak"
+  },
+  {
+   "date": "septembre 2008",
+   "texte": "Crise financière mondiale"
+  },
+  {
+   "date": "24 février 2022",
+   "texte": "La Russie envahit l’Ukraine"
+  },
+  {
+   "date": "7 octobre 2023",
+   "texte": "Attaque du Hamas contre Israël"
+  },
+  {
+   "date": "28 février 2026",
+   "texte": "Début de la guerre avec l’Iran"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "1991-2001 : l’heure américaine",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1991**, une coalition menée par les États-Unis, avec l’accord de l’ONU, chasse l’Irak du **Koweït**. L’URSS vote pour. On parle d’un « nouvel ordre mondial ». ==Dans les années 1990, les États-Unis n’ont plus de rival à leur taille.== Le ministre français Hubert Védrine invente un mot : [[hyperpuissance|hyper]]."
+    },
+    {
+     "type": "p",
+     "texte": "En **Afrique du Sud**, les sanctions, les grèves et la fin de la guerre froide isolent le régime. Le président **de Klerk** libère Mandela en **février 1990**. L’[[apartheid|apartheid]] est aboli en **1991**. En **avril 1994**, tous votent. Les files d’attente s’étirent sur des kilomètres. La **Commission vérité et réconciliation** écoute ensuite victimes et bourreaux."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le maillot numéro 6",
+     "texte": "En 1995, l’Afrique du Sud accueille la Coupe du monde de rugby. L’équipe, les **Springboks**, est adorée par les Blancs et détestée par les Noirs. Mandela apprend l’hymne aux joueurs. Le jour de la finale, il entre sur la pelouse avec la casquette et le maillot du capitaine, **François Pienaar**. Soixante mille spectateurs, presque tous blancs, scandent « Nelson ! Nelson ! ». L’équipe gagne.",
+     "fiabilite": "La scène a été filmée. Elle n’a pas effacé les inégalités, qui restent parmi les plus fortes du monde."
+    }
+   ]
+  },
+  {
+   "titre": "2001-2008 : la puissance blessée",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **11 septembre 2001**, dix-neuf terroristes d’**Al-Qaïda** détournent quatre avions. Les tours de New York s’effondrent. Il y a **2 977** morts. Pour la première fois depuis longtemps, les États-Unis sont frappés chez eux, par une organisation et non par un État. Le [[jihadisme|jihadisme]] devient la priorité."
+    },
+    {
+     "type": "p",
+     "texte": "L’OTAN intervient en **Afghanistan**, avec l’appui de l’ONU. En **mars 2003**, Washington envahit l’**Irak** sans mandat, en affirmant qu’il cache des armes de destruction massive. La France s’y oppose. On ne trouvera aucune arme. ==En Irak, l’[[unilatéralisme|unilateral]] américain gagne la guerre, puis perd la paix.== Le chaos nourrit **Daech**. En **août 2021**, les talibans reprennent Kaboul."
+    },
+    {
+     "type": "p",
+     "texte": "En **septembre 2008**, la banque **Lehman Brothers** fait faillite. La crise venue des États-Unis frappe le monde. Les [[pays émergents|emergent]], réunis dans les **BRICS**, demandent leur part de décision."
+    }
+   ]
+  },
+  {
+   "titre": "Un monde à plusieurs pôles, plus brutal",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La **Chine**, entrée à l’OMC en **2001**, devient la deuxième économie mondiale en **2010**. Elle prête, construit des ports et réclame la mer de Chine et **Taïwan**. La **Russie** de **Vladimir Poutine** annexe la **Crimée** en **2014**. Le **24 février 2022**, elle envahit l’**Ukraine**. La guerre fait des centaines de milliers de morts et de blessés. ==L’invasion de l’Ukraine ramène en Europe une guerre de conquête entre États.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Des conflits depuis 1989",
+     "src": "assets/lecons/3e/conflits-1989.svg",
+     "alt": "Carte du monde. Les attentats du 11 septembre ont frappé New York. Des conflits sont situés à Sarajevo, Kiev, Bagdad, Kaboul, Gaza, au Mali, au Soudan et à Kigali.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#B0463B",
+       "texte": "Quelques conflits majeurs depuis 1989"
+      },
+      {
+       "couleur": "#2F5FA8",
+       "texte": "Attentats du 11 septembre 2001"
+      }
+     ],
+     "questions": [
+      [
+       "Dans quelles régions ces conflits se concentrent-ils ?",
+       "Au Moyen-Orient, en Afrique, et sur les bords de l’Europe de l’Est."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Au **Proche-Orient**, les accords d’**Oslo** (1993) n’ont pas donné la paix. Le **7 octobre 2023**, le Hamas tue environ 1 200 personnes en Israël et enlève 251 otages. La riposte israélienne dévaste **Gaza** : plus de 70 000 morts, selon le ministère de la Santé du territoire, des chiffres que l’ONU juge fiables. Un cessez-le-feu fragile est signé en **octobre 2025**. Le **28 février 2026**, les États-Unis et Israël attaquent l’**Iran**, qui bloque en retour le détroit d’**Ormuz**."
+    },
+    {
+     "type": "p",
+     "texte": "La guerre change de forme. Des drones bon marché détruisent des chars. La [[guerre hybride|hybride]] vise les câbles, les hôpitaux et les esprits."
+    },
+    {
+     "type": "barres",
+     "titre": "Les dépenses militaires de six puissances en 2024",
+     "lignes": [
+      {
+       "nom": "États-Unis",
+       "valeur": 997
+      },
+      {
+       "nom": "Chine",
+       "valeur": 314
+      },
+      {
+       "nom": "Russie",
+       "valeur": 149
+      },
+      {
+       "nom": "Allemagne",
+       "valeur": 88
+      },
+      {
+       "nom": "Inde",
+       "valeur": 86
+      },
+      {
+       "nom": "France",
+       "valeur": 65
+      }
+     ],
+     "source": "SIPRI, avril 2025. Chine et Russie : estimations.",
+     "unite": "milliards de dollars"
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les États-Unis ne sont plus la première puissance.",
+     "verdict": "Ils le restent, mais ne décident plus seuls.",
+     "texte": "Leur armée, leur monnaie, leurs universités et leurs géants du numérique dominent toujours. Mais ils n’ont imposé leur volonté ni en Irak, ni en Afghanistan. La Chine les rattrape dans l’industrie. L’Inde, la Turquie ou le Brésil choisissent leurs alliés selon le sujet. C’est le propre d’un monde multipolaire."
+    },
+    {
+     "type": "p",
+     "texte": "Dans ce [[monde multipolaire|multipolaire]], chaque pays cherche des appuis. ==Depuis les années 2010, le monde compte plusieurs puissances, mais aucune règle acceptée par toutes.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1991** : les États-Unis, seule **superpuissance**. **1994** : fin de l’apartheid et élection de **Mandela**.",
+  "**11 septembre 2001** : le **terrorisme** frappe la première puissance.",
+  "**2003**, **Irak** : guerre sans mandat de l’ONU, long chaos.",
+  "Montée de la **Chine** et des émergents : un monde **multipolaire**.",
+  "**24 février 2022** : la Russie envahit l’**Ukraine**."
+ ],
+ "quiz": [
+  {
+   "question": "Qui mène les attentats du 11 septembre 2001 ?",
+   "reponses": [
+    "Al-Qaïda",
+    "L’Irak",
+    "Daech"
+   ],
+   "bonne": 0,
+   "explication": "L’organisation est alors dirigée par Oussama Ben Laden."
+  },
+  {
+   "question": "Que reproche-t-on à la guerre d’Irak de 2003 ?",
+   "reponses": [
+    "D’avoir été trop courte",
+    "D’avoir été menée sans mandat de l’ONU",
+    "D’avoir été décidée par l’URSS"
+   ],
+   "bonne": 1,
+   "explication": "La France, l’Allemagne et la Russie s’y étaient opposées."
+  },
+  {
+   "question": "Quand la Chine devient-elle la deuxième économie du monde ?",
+   "reponses": [
+    "En 1991",
+    "En 2001",
+    "En 2010"
+   ],
+   "bonne": 2,
+   "explication": "Elle dépasse alors le Japon."
+  },
+  {
+   "question": "Que se passe-t-il en Afrique du Sud en avril 1994 ?",
+   "reponses": [
+    "Les premières élections ouvertes à tous",
+    "La libération de Mandela",
+    "La Coupe du monde de rugby"
+   ],
+   "bonne": 0,
+   "explication": "L’ANC l’emporte largement."
+  }
+ ],
+ "ecrire": "Choisis trois dates entre 1991 et 2022 qui montrent le passage d’un monde dominé par les États-Unis à un monde multipolaire. Justifie chaque choix.",
+ "evenements": [
+  "t4_1",
+  "t4_17",
+  "t4_5",
+  "t4_10",
+  "t4_14"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Le monde, l’Europe et la France depuis les années 1990, entre coopérations et conflits », classe de terminale, voie générale.",
+  "Nelson Mandela, Un long chemin vers la liberté, 1994.",
+  "SIPRI, Trends in World Military Expenditure 2024, avril 2025.",
+  "OCHA et ministère de la Santé de Gaza, bilans cités par l’AFP, décembre 2026.",
+  "Image d’ouverture : Nelson Mandela."
+ ]
+}

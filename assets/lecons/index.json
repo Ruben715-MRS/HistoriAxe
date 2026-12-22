@@ -1708,6 +1708,460 @@
       "resume": "Un hôpital à l’arrêt sans un coup de feu. La défense passe aussi par nos écrans.",
       "minutes": 5,
       "evenements": []
+    },
+    {
+      "id": "crise-1929",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (1929-1945)",
+      "titre": "1929 : une crise américaine devient mondiale",
+      "resume": "Des actions s’effondrent à New York. Trois ans plus tard, un docker de Santos et un ouvrier de Berlin n’ont plus de travail.",
+      "minutes": 5,
+      "evenements": [
+        "t1_1",
+        "t1_16",
+        "t1_2"
+      ]
+    },
+    {
+      "id": "reponses-crise",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (1929-1945)",
+      "titre": "Répondre à la crise : New Deal, Front populaire, Amérique latine",
+      "resume": "Que doit faire l’État quand le marché ne repart pas ? Trois réponses, à Washington, à Paris et à Rio.",
+      "minutes": 5,
+      "evenements": [
+        "t1_17",
+        "t1_3",
+        "t1_16"
+      ]
+    },
+    {
+      "id": "totalitarismes",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (1929-1945)",
+      "titre": "Les régimes totalitaires : URSS, Allemagne, Italie",
+      "resume": "Un parti, un chef, une vérité. Trois régimes veulent changer l’homme lui-même, par l’enthousiasme et par la peur.",
+      "minutes": 5,
+      "evenements": [
+        "t1_2",
+        "t1_20",
+        "t1_21"
+      ]
+    },
+    {
+      "id": "marche-guerre",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (1929-1945)",
+      "titre": "1931-1939 : l’ordre mondial se défait",
+      "resume": "Mandchourie, Éthiopie, Espagne, Autriche, Tchécoslovaquie. À chaque recul des démocraties, les dictateurs avancent d’un pas.",
+      "minutes": 4,
+      "evenements": [
+        "t1_19",
+        "t1_4",
+        "t1_5",
+        "t1_6"
+      ]
+    },
+    {
+      "id": "guerre-mondiale-1939-1945",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (1929-1945)",
+      "titre": "La Seconde Guerre mondiale : un conflit planétaire",
+      "resume": "De Varsovie à Hiroshima, six ans de guerre totale. Soixante millions de morts, dont une majorité de civils.",
+      "minutes": 5,
+      "evenements": [
+        "t1_6",
+        "t1_9",
+        "t1_12",
+        "t1_23",
+        "t1_13",
+        "t1_14"
+      ]
+    },
+    {
+      "id": "genocides-nazis",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (1929-1945)",
+      "titre": "La Shoah et le génocide des Tsiganes",
+      "resume": "Des lois, des ghettos, des fusillades, des chambres à gaz. Comment un État moderne a organisé la mort de six millions de Juifs.",
+      "minutes": 5,
+      "evenements": [
+        "t1_10",
+        "t1_21",
+        "t1_9"
+      ]
+    },
+    {
+      "id": "france-guerre",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (1929-1945)",
+      "titre": "La France dans la guerre : Vichy, occupation, Résistance",
+      "resume": "En juin 1940, un maréchal arrête le combat, un général refuse. Entre les deux, quarante millions de Français.",
+      "minutes": 5,
+      "evenements": [
+        "t1_22",
+        "t1_7",
+        "t1_8",
+        "t1_11",
+        "t2_17"
+      ]
+    },
+    {
+      "id": "nouvel-ordre-1945",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "La multiplication des acteurs internationaux dans un monde bipolaire (de 1945 au début des années 1970)",
+      "titre": "1944-1949 : reconstruire, puis se diviser",
+      "resume": "On crée l’ONU et la Sécurité sociale. Trois ans plus tard, les vainqueurs ne se parlent presque plus.",
+      "minutes": 5,
+      "evenements": [
+        "t1_15",
+        "t2_1",
+        "t2_17",
+        "t2_3",
+        "t2_18",
+        "t2_5",
+        "t2_6",
+        "t2_7"
+      ]
+    },
+    {
+      "id": "monde-bipolaire",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "La multiplication des acteurs internationaux dans un monde bipolaire (de 1945 au début des années 1970)",
+      "titre": "La guerre froide : deux blocs face à face",
+      "resume": "Deux géants qui peuvent détruire la planète s’affrontent partout, sauf directement. Cuba, le Vietnam, 1968.",
+      "minutes": 5,
+      "evenements": [
+        "t2_3",
+        "t2_6",
+        "t2_7",
+        "t2_9",
+        "t2_13",
+        "t2_16",
+        "t2_19",
+        "t2_20"
+      ]
+    },
+    {
+      "id": "tiers-monde",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "La multiplication des acteurs internationaux dans un monde bipolaire (de 1945 au début des années 1970)",
+      "titre": "Le tiers-monde : exister entre les deux Grands",
+      "resume": "En vingt-cinq ans, les empires s’effacent. Des dizaines d’États nouveaux cherchent leur place, et souvent leur unité.",
+      "minutes": 5,
+      "evenements": [
+        "t2_4",
+        "t2_8",
+        "t2_12",
+        "t2_2",
+        "t2_5",
+        "t2_16"
+      ]
+    },
+    {
+      "id": "france-decolonisation",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "La multiplication des acteurs internationaux dans un monde bipolaire (de 1945 au début des années 1970)",
+      "titre": "La France perd un empire et choisit l’Europe",
+      "resume": "Une guerre qui ne dit pas son nom en Algérie, et, au même moment, une Europe qui se construit.",
+      "minutes": 5,
+      "evenements": [
+        "t2_2",
+        "t2_11",
+        "t2_10",
+        "t2_14",
+        "t2_16"
+      ]
+    },
+    {
+      "id": "debuts-cinquieme-republique",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "La multiplication des acteurs internationaux dans un monde bipolaire (de 1945 au début des années 1970)",
+      "titre": "1958 : la naissance de la Ve République",
+      "resume": "Une crise à Alger, un général qui revient, une Constitution. Et un homme qui dit non : Pierre Mendès France.",
+      "minutes": 5,
+      "evenements": [
+        "t2_15",
+        "t2_21",
+        "t2_20"
+      ]
+    },
+    {
+      "id": "grands-equilibres",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "Les remises en cause économiques, politiques et sociales des années 1970 à 1991",
+      "titre": "1973-1985 : les grands équilibres se déplacent",
+      "resume": "Le pétrole flambe, l’État-providence est critiqué, des dictatures tombent, un ayatollah prend le pouvoir.",
+      "minutes": 5,
+      "evenements": [
+        "t3_1",
+        "t3_2",
+        "t3_3",
+        "t3_12",
+        "t3_4",
+        "t3_5"
+      ]
+    },
+    {
+      "id": "fin-urss",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "Les remises en cause économiques, politiques et sociales des années 1970 à 1991",
+      "titre": "1985-1991 : la fin du bloc soviétique",
+      "resume": "Un homme veut réformer l’URSS pour la sauver. Six ans plus tard, elle n’existe plus.",
+      "minutes": 5,
+      "evenements": [
+        "t3_7",
+        "t3_13",
+        "t3_9",
+        "t3_10",
+        "t3_11",
+        "t4_1"
+      ]
+    },
+    {
+      "id": "france-1974-1988",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "Les remises en cause économiques, politiques et sociales des années 1970 à 1991",
+      "titre": "La France de 1974 à 1988 : un tournant social, politique et culturel",
+      "resume": "La majorité à 18 ans, l’IVG, l’alternance, l’abolition, le sida. Une société change plus vite que son économie.",
+      "minutes": 5,
+      "evenements": [
+        "t3_2",
+        "t3_14",
+        "t3_6",
+        "t3_15",
+        "t3_16",
+        "t3_8"
+      ]
+    },
+    {
+      "id": "rapports-puissance",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "Le monde, l’Europe et la France depuis les années 1990, entre coopérations et conflits",
+      "titre": "Nouveaux rapports de puissance depuis 1991",
+      "resume": "On annonçait la paix et le marché pour tous. Puis vinrent le 11 septembre, la Chine, l’Ukraine.",
+      "minutes": 5,
+      "evenements": [
+        "t4_1",
+        "t4_17",
+        "t4_5",
+        "t4_10",
+        "t4_14"
+      ]
+    },
+    {
+      "id": "gouvernance-mondiale",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "Le monde, l’Europe et la France depuis les années 1990, entre coopérations et conflits",
+      "titre": "Crimes de masse, justice et coopération depuis 1990",
+      "resume": "Au Rwanda et en Bosnie, l’ONU regarde. Puis des juges, des sommets et des traités tentent de faire mieux.",
+      "minutes": 5,
+      "evenements": [
+        "t4_4",
+        "t4_11",
+        "t4_13"
+      ]
+    },
+    {
+      "id": "europe-depuis-1992",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "Le monde, l’Europe et la France depuis les années 1990, entre coopérations et conflits",
+      "titre": "L’Union européenne depuis 1992 : élargir, approfondir, douter",
+      "resume": "De douze à vingt-huit, puis vingt-sept. Une monnaie, un non, un départ, et toujours des candidats.",
+      "minutes": 5,
+      "evenements": [
+        "t4_2",
+        "t4_3",
+        "t4_18",
+        "t4_6",
+        "t4_7",
+        "t4_8",
+        "t4_9",
+        "t4_12",
+        "t4_14"
+      ]
+    },
+    {
+      "id": "republique-depuis-1990",
+      "classe": "Tle",
+      "matiere": "histoire",
+      "theme": "Le monde, l’Europe et la France depuis les années 1990, entre coopérations et conflits",
+      "titre": "La République française depuis les années 1990",
+      "resume": "Quinquennat, parité, régions, laïcité, mariage pour tous. La République change ses règles pour suivre la société.",
+      "minutes": 5,
+      "evenements": [
+        "t4_15",
+        "t4_16",
+        "t4_8"
+      ]
+    },
+    {
+      "id": "mers-mondialisation",
+      "classe": "Tle",
+      "matiere": "geographie",
+      "theme": "Mers et océans : au cœur de la mondialisation",
+      "titre": "Mers et océans, vecteurs de la mondialisation",
+      "resume": "Une boîte en acier, des câbles gros comme un poignet, des plateformes géantes : la mondialisation passe par l’eau.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "mers-rivalites",
+      "classe": "Tle",
+      "matiere": "geographie",
+      "theme": "Mers et océans : au cœur de la mondialisation",
+      "titre": "Mers et océans : appropriation, protection, liberté de circulation",
+      "resume": "La mer n’est à personne, mais chacun en veut un morceau. D’Ormuz à la mer de Chine, les détroits deviennent des armes.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "france-maritime",
+      "classe": "Tle",
+      "matiere": "geographie",
+      "theme": "Mers et océans : au cœur de la mondialisation",
+      "titre": "La France : une puissance maritime ?",
+      "resume": "Deuxième domaine maritime du monde, mais un port loin derrière Rotterdam. Un géant qui s’ignore, ou un géant sur le papier ?",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "territoires-mondialisation",
+      "classe": "Tle",
+      "matiere": "geographie",
+      "theme": "Dynamiques territoriales, coopérations et tensions dans la mondialisation",
+      "titre": "Des territoires inégalement intégrés dans la mondialisation",
+      "resume": "Une même rue peut abriter une banque mondiale et un marchand sans compte bancaire. L’inégalité se lit à toutes les échelles.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "cooperations-tensions",
+      "classe": "Tle",
+      "matiere": "geographie",
+      "theme": "Dynamiques territoriales, coopérations et tensions dans la mondialisation",
+      "titre": "Coopérations, tensions, régulations aux échelles régionale et mondiale",
+      "resume": "On signe des accords entre voisins, on se fâche sur les droits de douane, et l’arbitre du commerce mondial ne siffle plus.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "france-rayonnement",
+      "classe": "Tle",
+      "matiere": "geographie",
+      "theme": "Dynamiques territoriales, coopérations et tensions dans la mondialisation",
+      "titre": "La France : un rayonnement et une attractivité inégaux",
+      "resume": "Des ambassades partout, 102 millions de touristes, des usines étrangères. Mais pas dans toutes les régions.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "ue-cohesion-competitivite",
+      "classe": "Tle",
+      "matiere": "geographie",
+      "theme": "L’Union européenne dans la mondialisation : des dynamiques complexes",
+      "titre": "L’Union européenne : entre compétitivité et cohésion des territoires",
+      "resume": "Aider les régions pauvres ou miser sur les plus fortes ? L’Union essaie de faire les deux.",
+      "minutes": 6,
+      "evenements": []
+    },
+    {
+      "id": "ue-ouverture",
+      "classe": "Tle",
+      "matiere": "geographie",
+      "theme": "L’Union européenne dans la mondialisation : des dynamiques complexes",
+      "titre": "L’Union européenne, un espace plus ou moins ouvert sur le monde",
+      "resume": "Un marché géant sans frontières à l’intérieur, des murs qui montent à l’extérieur.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "frontieres-france",
+      "classe": "Tle",
+      "matiere": "geographie",
+      "theme": "L’Union européenne dans la mondialisation : des dynamiques complexes",
+      "titre": "La France : dynamiques des territoires transfrontaliers",
+      "resume": "Habiter Annemasse, travailler à Genève, faire ses courses en France. Vivre à cheval sur une ligne.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "france-lignes-force",
+      "classe": "Tle",
+      "matiere": "geographie",
+      "theme": "La France et ses régions dans l’Union européenne et dans la mondialisation : lignes de force et recompositions",
+      "titre": "La France : lignes de force d’un territoire mondialisé",
+      "resume": "Une capitale géante, des axes, des littoraux, des villes qui décollent. Et une carte qui change lentement.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "france-recompositions",
+      "classe": "Tle",
+      "matiere": "geographie",
+      "theme": "La France et ses régions dans l’Union européenne et dans la mondialisation : lignes de force et recompositions",
+      "titre": "La France : des territoires qui se recomposent",
+      "resume": "Régions fusionnées, métropoles, friches, zones à défendre : qui décide de la forme du territoire ?",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "debat-democratique",
+      "classe": "Tle",
+      "matiere": "emc",
+      "theme": "Les principes et les espaces du débat démocratique",
+      "titre": "Débattre en démocratie : principes et espaces",
+      "resume": "Discuter sans se battre, distinguer un fait d’une opinion, repérer le clash. Débattre, ça s’apprend.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "participer",
+      "classe": "Tle",
+      "matiere": "emc",
+      "theme": "Les principes et les espaces du débat démocratique",
+      "titre": "Participer : partis, vote, conventions citoyennes",
+      "resume": "Voter, militer, être tiré au sort, signer une pétition. La démocratie a plusieurs portes d’entrée.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "deliberer-institutions",
+      "classe": "Tle",
+      "matiere": "emc",
+      "theme": "La délibération dans les institutions",
+      "titre": "Délibérer dans les institutions : comment naît une décision",
+      "resume": "La navette, les amendements, le 49.3, la censure. Suis un budget dans les couloirs du Parlement.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "decider-europe-monde",
+      "classe": "Tle",
+      "matiere": "emc",
+      "theme": "La délibération dans les institutions",
+      "titre": "Décider à vingt-sept, décider à deux cents",
+      "resume": "Majorité qualifiée à Bruxelles, veto à New York, consensus aux COP. Trois façons de s’accorder.",
+      "minutes": 5,
+      "evenements": []
     }
   ]
 }

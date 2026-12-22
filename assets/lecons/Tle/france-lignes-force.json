@@ -1,0 +1,254 @@
+{
+ "id": "france-lignes-force",
+ "classe": "Tle",
+ "matiere": "geographie",
+ "theme": "La France et ses régions dans l’Union européenne et dans la mondialisation : lignes de force et recompositions",
+ "titre": "La France : lignes de force d’un territoire mondialisé",
+ "resume": "Une capitale géante, des axes, des littoraux, des villes qui décollent. Et une carte qui change lentement.",
+ "question": "Comment l’ouverture à l’Europe et au monde organise-t-elle le territoire français ?",
+ "accroche": "**Plateau de Saclay, au sud de Paris.** Il y a trente ans, on y récoltait du blé. Aujourd’hui, la zone rassemble environ 15 % de la recherche française. Une future ligne de métro, la **18**, doit y passer. Son ouverture, plusieurs fois repoussée, est espérée pour le début de **2027**. Entre deux laboratoires, des agriculteurs cultivent encore. Ils ont obtenu une loi pour protéger leurs champs.",
+ "mots": {
+  "metropolisation": {
+   "mot": "Métropolisation",
+   "def": "Concentration des habitants, des richesses et des pouvoirs dans les plus grandes villes."
+  },
+  "axe": {
+   "mot": "Axe",
+   "def": "Ligne de transports autour de laquelle se concentrent les villes et les activités."
+  },
+  "interface": {
+   "mot": "Interface",
+   "def": "Zone de contact et d’échanges entre deux espaces."
+  },
+  "diagonale": {
+   "mot": "Espaces de faible densité",
+   "def": "Territoires de moins de 30 habitants au km² environ, des Ardennes au Massif central et aux Pyrénées."
+  },
+  "desserrement": {
+   "mot": "Desserrement",
+   "def": "Déplacement d’activités et d’habitants du centre vers la périphérie."
+  },
+  "heliotropisme": {
+   "mot": "Héliotropisme",
+   "def": "Attrait des régions ensoleillées."
+  },
+  "centralite": {
+   "mot": "Centralité",
+   "def": "Capacité d’une ville à attirer et à commander un territoire."
+  }
+ },
+ "reperes": [
+  {
+   "date": "69,1 millions",
+   "texte": "Habitants de la France au 1er janvier 2026"
+  },
+  {
+   "date": "Près de 31 %",
+   "texte": "Part de l’Île-de-France dans la richesse produite"
+  },
+  {
+   "date": "2025",
+   "texte": "Première année depuis 1945 avec plus de décès que de naissances"
+  },
+  {
+   "date": "18",
+   "texte": "Nombre de régions, dont cinq outre-mer"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Paris et les axes",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "L’organisation du territoire",
+     "src": "assets/lecons/Tle/france-axes.svg",
+     "alt": "Carte de la France métropolitaine. Paris domine. Un grand axe relie Lille, Paris, Lyon et Marseille. D’autres vont vers Le Havre, Strasbourg, Bordeaux et Toulouse. Des flèches signalent les ouvertures vers l’Europe du Nord, la Suisse, l’Italie et l’Espagne.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Schéma simplifié.",
+     "cle": [
+      {
+       "couleur": "#B0463B",
+       "texte": "Métropoles"
+      },
+      {
+       "couleur": "#59626B",
+       "texte": "Grands axes"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "Ouvertures sur l’Europe et la mer"
+      }
+     ],
+     "questions": [
+      [
+       "Quelle est la forme générale du réseau ?",
+       "Une étoile centrée sur Paris."
+      ],
+      [
+       "Quel est l’axe le plus important ?",
+       "Celui qui relie la mer du Nord à la Méditerranée par Paris et Lyon."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’Île-de-France rassemble 18 % des habitants et près de **31 %** de la richesse nationale. Aucune autre région ne dépasse 12 %. La [[métropolisation|metropolisation]] renforce aussi **Lyon**, **Toulouse**, **Bordeaux**, **Nantes**, **Rennes** ou **Montpellier**. ==La France reste organisée en étoile autour de Paris, malgré quarante ans de décentralisation.=="
+    },
+    {
+     "type": "p",
+     "texte": "Les flux suivent des [[axes|axe]]. Le principal va de **Lille** à **Marseille** par Paris et la vallée du Rhône. Il relie l’Europe du Nord à la Méditerranée. Une ligne à grande vitesse, une autoroute et un oléoduc y courent côte à côte."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Tout vient de Paris parce que les rois l’ont voulu.",
+     "verdict": "L’histoire compte, mais elle continue de s’écrire.",
+     "texte": "Le tracé en étoile des routes royales, puis du chemin de fer au XIXe siècle, a renforcé la capitale. Mais les choix récents jouent aussi : les premières lignes à grande vitesse partent toutes de Paris. Inversement, une vraie politique a fait de Toulouse la capitale de l’avion, à partir des années 1960. Un territoire hérite, puis il choisit."
+    }
+   ]
+  },
+  {
+   "titre": "Des littoraux et des frontières actifs",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les littoraux et les régions frontalières sont des [[interfaces|interface]]. **Le Havre** et **Marseille** ouvrent sur le monde. L’**Alsace** et la **Haute-Savoie** vivent avec leurs voisins. L’[[héliotropisme|heliotropisme]] pousse vers le sud et l’ouest : l’**Occitanie**, la **Nouvelle-Aquitaine**, la **Bretagne** et les **Pays de la Loire** gagnent des habitants."
+    },
+    {
+     "type": "anecdote",
+     "titre": "« Paris et le désert français »",
+     "texte": "En **1947**, un jeune géographe, **Jean-François Gravier**, publie un livre au titre choc. Paris, dit-il, dévore la province. Le livre inspire l’État pendant trente ans : on limite les usines en Île-de-France, on crée des « métropoles d’équilibre ». On oublie longtemps de dire que son auteur avait servi le régime de Vichy et détestait la grande ville par principe. Une formule peut survivre à ses raisons.",
+     "fiabilite": "Le livre et le parcours de l’auteur sont documentés par les historiens de l’aménagement."
+    },
+    {
+     "type": "p",
+     "texte": "En face, des territoires décrochent. Le nord-est a perdu ses mines et ses usines. Une bande de [[faible densité|diagonale]] va des Ardennes aux Pyrénées. ==La carte de la croissance ne coïncide plus avec celle des anciennes régions industrielles.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Quatre types de régions",
+     "colonnes": [
+      "Exemple",
+      "Ce qui s’y passe"
+     ],
+     "lignes": [
+      [
+       "Dominante",
+       "Île-de-France",
+       "Richesse, mais des habitants qui partent"
+      ],
+      [
+       "Dynamique",
+       "Occitanie, Pays de la Loire",
+       "Arrivées, emplois, logements chers"
+      ],
+      [
+       "En reconversion",
+       "Hauts-de-France, Grand Est",
+       "Chômage, nouvelles usines"
+      ],
+      [
+       "Outre-mer",
+       "La Réunion, Guyane, Mayotte",
+       "Pauvreté plus forte ; Guyane et Mayotte très jeunes"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Des villes qui commandent, des espaces qui cherchent leur place",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "À l’échelle d’une métropole, le [[desserrement|desserrement]] repousse les familles et les entrepôts. Le centre garde les sièges et les musées. À l’échelle du pays, des villes moyennes, comme **Vitré** ou **Cholet**, prospèrent grâce à des usines. D’autres perdent leur tribunal, leur maternité et leurs commerces : leur [[centralité|centralite]] faiblit."
+    },
+    {
+     "type": "cas",
+     "titre": "Télétravail : la revanche des petites villes ?",
+     "texte": "Après le Covid, les médias annoncent un exode vers les campagnes. Des Parisiens achètent en Normandie, dans le Perche ou à Angers. Des maires y voient une chance inespérée.",
+     "question": "Qu’en disent les données quelques années plus tard ?",
+     "reponse": "Il y a bien eu des départs, mais ils prolongent un mouvement ancien. Ils profitent surtout aux littoraux, aux villes à une ou deux heures de Paris et aux périphéries. Les campagnes éloignées en profitent peu. Et seuls certains métiers permettent le télétravail : pas ceux d’aide-soignant ou de cariste."
+    },
+    {
+     "type": "p",
+     "texte": "En **2025**, la France a compté plus de décès que de naissances, pour la première fois depuis la guerre. L’immigration maintient une légère hausse. ==Une population qui vieillit rend l’accès aux soins aussi décisif que l’emploi pour l’avenir d’un territoire.=="
+    },
+    {
+     "type": "barres",
+     "titre": "La part de la richesse et des habitants en Île-de-France",
+     "lignes": [
+      {
+       "nom": "Part du PIB national",
+       "valeur": 31
+      },
+      {
+       "nom": "Part de la population",
+       "valeur": 18
+      }
+     ],
+     "source": "Insee, ordres de grandeur pour les années 2020.",
+     "unite": "% du total national"
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Paris** domine : 18 % des habitants, près de **31 %** de la richesse.",
+  "Un grand **axe** : Lille, Paris, Lyon, Marseille.",
+  "**Littoraux** et **frontières** : des interfaces dynamiques.",
+  "Le sud et l’ouest gagnent des habitants ; des régions industrielles se **reconvertissent**.",
+  "**2025** : plus de décès que de naissances."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle part de la richesse nationale produit l’Île-de-France ?",
+   "reponses": [
+    "Environ 10 %",
+    "Près de 31 %",
+    "Plus de la moitié"
+   ],
+   "bonne": 1,
+   "explication": "Pour 18 % de la population."
+  },
+  {
+   "question": "Quel est l’axe principal du territoire ?",
+   "reponses": [
+    "Brest-Strasbourg",
+    "Nantes-Nice",
+    "Lille-Paris-Lyon-Marseille"
+   ],
+   "bonne": 2,
+   "explication": "Il relie l’Europe du Nord à la Méditerranée."
+  },
+  {
+   "question": "Qu’est-ce que l’héliotropisme ?",
+   "reponses": [
+    "L’attrait du soleil",
+    "La culture du tournesol",
+    "L’énergie solaire"
+   ],
+   "bonne": 0,
+   "explication": "Il explique une partie des arrivées dans le sud."
+  },
+  {
+   "question": "Que s’est-il passé en 2025 ?",
+   "reponses": [
+    "La population a baissé",
+    "Il y a eu plus de décès que de naissances",
+    "Paris a perdu la moitié de ses habitants"
+   ],
+   "bonne": 1,
+   "explication": "Le solde migratoire permet encore une légère hausse."
+  }
+ ],
+ "ecrire": "Réalise un croquis de synthèse : « Les dynamiques du territoire français dans la mondialisation ». Prépare une légende en trois parties, avec neuf éléments au plus.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « La France et ses régions dans l’Union européenne et dans la mondialisation : lignes de force et recompositions », géographie, classe de terminale.",
+  "Insee, Bilan démographique 2025, janvier 2026.",
+  "Insee, comptes régionaux.",
+  "Jean-François Gravier, Paris et le désert français, 1947.",
+  "Société des grands projets, ligne 18, décembre 2026."
+ ]
+}

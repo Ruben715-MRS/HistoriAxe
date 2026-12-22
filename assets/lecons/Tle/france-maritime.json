@@ -1,0 +1,228 @@
+{
+ "id": "france-maritime",
+ "classe": "Tle",
+ "matiere": "geographie",
+ "theme": "Mers et océans : au cœur de la mondialisation",
+ "titre": "La France : une puissance maritime ?",
+ "resume": "Deuxième domaine maritime du monde, mais un port loin derrière Rotterdam. Un géant qui s’ignore, ou un géant sur le papier ?",
+ "question": "La France sait-elle tirer parti de son immense domaine maritime ?",
+ "accroche": "**Îles Kerguelen, océan Austral.** Pas d’arbres, pas d’habitants permanents, du vent 300 jours par an. On les surnomme « îles de la Désolation ». Il faut dix jours de bateau depuis La Réunion. Et pourtant, un patrouilleur français y surveille chaque année des eaux aussi vastes que l’Hexagone. Un poisson y vaut de l’or : la **légine**, vendue si cher en Asie que des pirates viennent la voler.",
+ "mots": {
+  "zee": {
+   "mot": "ZEE",
+   "def": "Zone économique exclusive. Jusqu’à 200 milles des côtes, l’État y contrôle seul les ressources."
+  },
+  "ultramarin": {
+   "mot": "Ultramarin",
+   "def": "Qui concerne les territoires français d’outre-mer."
+  },
+  "projection": {
+   "mot": "Projection",
+   "def": "Capacité d’envoyer des forces loin de son territoire."
+  },
+  "interface": {
+   "mot": "Interface",
+   "def": "Zone de contact et d’échanges entre deux espaces."
+  },
+  "zip": {
+   "mot": "ZIP",
+   "def": "Zone industrialo-portuaire : usines installées au bord d’un port."
+  },
+  "indopacifique": {
+   "mot": "Indo-Pacifique",
+   "def": "Espace qui réunit l’océan Indien et l’océan Pacifique."
+  }
+ },
+ "reperes": [
+  {
+   "date": "11 millions de km²",
+   "texte": "Domaine maritime français, le 2e du monde"
+  },
+  {
+   "date": "96 %",
+   "texte": "Part de ce domaine située outre-mer"
+  },
+  {
+   "date": "374 600",
+   "texte": "Emplois de l’économie maritime en 2023"
+  },
+  {
+   "date": "3e",
+   "texte": "Rang mondial de CMA CGM dans le transport de conteneurs"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un domaine immense, surtout outre-mer",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Avec **11 millions de km²**, la France a la deuxième [[ZEE|zee]] du monde, juste derrière les États-Unis. Elle touche tous les océans. **96 %** de cet espace est [[ultramarin|ultramarin]] : la **Polynésie** en représente à elle seule près de la moitié. ==Sans ses outre-mer, la France ne serait qu’une puissance maritime moyenne.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Les territoires français dans le monde",
+     "src": "assets/lecons/3e/outre-mer.svg",
+     "alt": "Carte du monde. Départements d’outre-mer : Guadeloupe, Martinique, Guyane, La Réunion, Mayotte. Autres territoires : Saint-Pierre-et-Miquelon, Polynésie, Wallis-et-Futuna, Nouvelle-Calédonie.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Saint-Martin, Saint-Barthélemy et les terres australes ne sont pas placées.",
+     "cle": [
+      {
+       "couleur": "#B4531A",
+       "texte": "Départements et régions d’outre-mer"
+      },
+      {
+       "couleur": "#2F5FA8",
+       "texte": "Hexagone et autres territoires"
+      }
+     ],
+     "questions": [
+      [
+       "Dans quels océans la France est-elle présente ?",
+       "L’Atlantique, l’océan Indien et le Pacifique."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Ce domaine donne des droits : pêche, nickel et métaux du fond, énergie. Il donne une présence dans l’[[Indo-Pacifique|indopacifique]], où se joue la rivalité entre la Chine et les États-Unis. Mais il est contesté. Les **Comores** réclament **Mayotte**. Maurice veut l’îlot **Tromelin**, Madagascar les **îles Éparses**."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Quinze ans sur un banc de sable",
+     "texte": "En 1761, l’*Utile* fait naufrage sur l’îlot de **Tromelin**, un kilomètre carré battu par les cyclones. À bord : l’équipage français et 160 esclaves malgaches achetés en fraude. Les marins construisent un bateau et partent, en promettant de revenir. Personne ne vient. En **1776**, un navire récupère sept femmes et un bébé de huit mois. Elles avaient gardé un feu allumé pendant quinze ans et tissé des vêtements de plumes.",
+     "fiabilite": "Confirmé par des archives et par les fouilles menées sur l’île entre 2006 et 2013."
+    }
+   ]
+  },
+  {
+   "titre": "Des atouts réels",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**CMA CGM**, à Marseille, est le troisième transporteur mondial de conteneurs. Les chantiers de **Saint-Nazaire** construisent les plus grands paquebots du monde. L’**Ifremer** explore les abysses. L’économie maritime compte environ **374 600** emplois, dont presque la moitié dans le tourisme littoral."
+    },
+    {
+     "type": "p",
+     "texte": "La **Marine nationale** est une des rares à agir partout. Elle possède un porte-avions nucléaire, le *Charles-de-Gaulle*, et quatre sous-marins lanceurs de missiles, basés près de **Brest**. L’un d’eux au moins est toujours en mer, caché. ==La capacité de [[projection|projection]] et la dissuasion nucléaire donnent à la France un rang maritime que peu de pays atteignent.=="
+    },
+    {
+     "type": "p",
+     "texte": "Les littoraux de l’Hexagone attirent. Ils couvrent 4 % du territoire et rassemblent environ 40 % des lits touristiques. Ce sont des [[interfaces|interface]] actives, comme les [[ZIP|zip]] de **Fos** et de la **vallée de la Seine**."
+    }
+   ]
+  },
+  {
+   "titre": "Des faiblesses, et des choix",
+   "blocs": [
+    {
+     "type": "barres",
+     "titre": "Le trafic de conteneurs de quelques ports",
+     "lignes": [
+      {
+       "nom": "Shanghai",
+       "valeur": 55.1
+      },
+      {
+       "nom": "Singapour",
+       "valeur": 44.7
+      },
+      {
+       "nom": "Rotterdam",
+       "valeur": 14.2
+      },
+      {
+       "nom": "Haropa (Le Havre)",
+       "valeur": 3.2
+      }
+     ],
+     "source": "Autorités portuaires et presse maritime, année 2025. Chiffres arrondis.",
+     "unite": "millions d’EVP en 2025"
+    },
+    {
+     "type": "p",
+     "texte": "Les ports français décrochent. Plus de la moitié des conteneurs destinés à la France passent par **Anvers** ou **Rotterdam**. En cause : des liaisons ferrées et fluviales insuffisantes, et des grèves qui ont fait fuir des clients. Le Havre, Rouen et Paris se sont réunis en **Haropa** en 2021. Le canal **Seine-Nord Europe**, en chantier, peut les aider… ou aider Anvers."
+    },
+    {
+     "type": "p",
+     "texte": "Surveiller un tel espace coûte cher. Deux ou trois navires patrouillent dans des zones grandes comme l’Europe. En **Guyane**, des bateaux du Brésil et du Suriname pillent les eaux. ==La France possède plus de mer qu’elle n’a de moyens pour la surveiller et l’exploiter.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Avoir la deuxième ZEE du monde rend riche.",
+     "verdict": "Pas automatiquement.",
+     "texte": "Une ZEE donne des droits, pas des revenus. Une bonne part de la ZEE française est très profonde, loin de tout, pauvre en poissons ou protégée. La Norvège, avec un espace bien plus petit, tire de la mer une immense fortune grâce au pétrole, au gaz et au saumon. Ce qui compte, c’est ce qu’on y fait."
+    },
+    {
+     "type": "cas",
+     "titre": "Protéger ou exploiter ?",
+     "texte": "En juin 2025, à Nice, lors de la conférence de l’ONU sur l’océan, la Polynésie française annonce la plus grande aire marine protégée du monde. L’État vise 14,8 % de ses eaux sous protection forte. Des associations répondent que la pêche au chalut reste permise dans beaucoup d’aires dites protégées.",
+     "question": "Pourquoi le mot « protégé » ne suffit-il pas ?",
+     "reponse": "Il recouvre des règles très différentes. Dans une zone de protection forte, presque rien n’est permis. Dans d’autres aires, on continue de pêcher. Il faut donc regarder les activités autorisées, les contrôles et le lieu. Protéger loin, dans des eaux peu fréquentées, est plus facile que protéger la Manche."
+    },
+    {
+     "type": "p",
+     "texte": "La France est donc une puissance maritime incomplète. ==La France a l’espace, la marine et des champions, mais ses ports et sa conscience de la mer restent en retrait.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**2e ZEE** du monde : **11 millions de km²**, dont **96 %** outre-mer.",
+  "Atouts : **CMA CGM**, **Marine nationale**, chantiers, recherche.",
+  "Faiblesse : des **ports** loin derrière Rotterdam et Anvers.",
+  "Domaine **contesté** (Mayotte, Tromelin) et difficile à surveiller.",
+  "Enjeu : exploiter, protéger et défendre, avec des moyens limités."
+ ],
+ "quiz": [
+  {
+   "question": "Où se trouve l’essentiel de la ZEE française ?",
+   "reponses": [
+    "En Méditerranée",
+    "Outre-mer",
+    "En mer du Nord"
+   ],
+   "bonne": 1,
+   "explication": "La Polynésie en fournit presque la moitié."
+  },
+  {
+   "question": "Que fait CMA CGM ?",
+   "reponses": [
+    "Il transporte des conteneurs",
+    "Il construit des sous-marins",
+    "Il pêche la légine"
+   ],
+   "bonne": 0,
+   "explication": "C’est le troisième groupe mondial de son secteur."
+  },
+  {
+   "question": "Quel port voit passer beaucoup de marchandises destinées à la France ?",
+   "reponses": [
+    "Hambourg",
+    "Gênes",
+    "Anvers"
+   ],
+   "bonne": 2,
+   "explication": "Avec Rotterdam, il capte plus de la moitié des conteneurs."
+  },
+  {
+   "question": "Qui réclame Mayotte ?",
+   "reponses": [
+    "Les Comores",
+    "Le Brésil",
+    "L’Australie"
+   ],
+   "bonne": 0,
+   "explication": "Les habitants ont choisi plusieurs fois de rester français."
+  }
+ ],
+ "ecrire": "« La France, puissance maritime ? » Construis un plan en deux parties : ce qui le prouve, ce qui en fait douter. Donne deux exemples localisés par partie.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « La France : une puissance maritime ? », géographie, classe de terminale.",
+  "Insee, L’économie maritime en France, juillet 2026.",
+  "Conseil d’État, étude annuelle 2026 sur les politiques de la mer.",
+  "Ministère de la Transition écologique, bilan après la conférence de Nice, 2025.",
+  "Max Guérout, Tromelin, l’île aux esclaves oubliés, 2010."
+ ]
+}

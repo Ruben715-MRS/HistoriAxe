@@ -1,0 +1,259 @@
+{
+ "id": "monde-bipolaire",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "La multiplication des acteurs internationaux dans un monde bipolaire (de 1945 au début des années 1970)",
+ "titre": "La guerre froide : deux blocs face à face",
+ "resume": "Deux géants qui peuvent détruire la planète s’affrontent partout, sauf directement. Cuba, le Vietnam, 1968.",
+ "question": "Comment peut-on s’affronter pendant des décennies sans se faire la guerre ?",
+ "accroche": "**Mer des Caraïbes, 27 octobre 1962.** Il fait près de 50 °C dans le sous-marin soviétique **B-59**. Des navires américains lancent des grenades d’exercice pour le forcer à remonter. À bord, personne n’a de nouvelles de Moscou depuis des jours. La guerre a peut-être commencé. Le sous-marin porte une torpille **nucléaire**. Le commandant veut la préparer. Un officier, **Vassili Arkhipov**, dit non.",
+ "image": {
+  "src": "assets/portraits/pan_us_kennedy.jpg",
+  "alt": "Portrait du président américain John F. Kennedy"
+ },
+ "mots": {
+  "bipolaire": {
+   "mot": "Monde bipolaire",
+   "def": "Monde dominé par deux puissances rivales, les États-Unis et l’URSS."
+  },
+  "dissuasion": {
+   "mot": "Dissuasion nucléaire",
+   "def": "Stratégie qui empêche l’attaque : celui qui frappe serait détruit à son tour."
+  },
+  "peripherique": {
+   "mot": "Conflit périphérique",
+   "def": "Guerre locale où les deux Grands s’opposent par alliés interposés."
+  },
+  "maccarthysme": {
+   "mot": "Maccarthysme",
+   "def": "Chasse aux communistes, vrais ou supposés, dans les États-Unis des années 1950."
+  },
+  "detente": {
+   "mot": "Détente",
+   "def": "Période de dialogue entre les blocs, après 1962."
+  },
+  "telrouge": {
+   "mot": "Téléphone rouge",
+   "def": "Ligne directe entre Moscou et Washington, ouverte en 1963. C’était en fait un télescripteur."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1950 à 1953",
+   "texte": "Guerre de Corée"
+  },
+  {
+   "date": "14 mai 1955",
+   "texte": "Pacte de Varsovie"
+  },
+  {
+   "date": "13 août 1961",
+   "texte": "Construction du mur de Berlin"
+  },
+  {
+   "date": "octobre 1962",
+   "texte": "Crise de Cuba"
+  },
+  {
+   "date": "1965",
+   "texte": "Engagement massif des États-Unis au Vietnam"
+  },
+  {
+   "date": "20 et 21 août 1968",
+   "texte": "Écrasement du printemps de Prague"
+  },
+  {
+   "date": "1972",
+   "texte": "Accords SALT I sur les armes nucléaires"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Deux modèles, deux camps",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le [[monde bipolaire|bipolaire]] oppose deux visions. À l’ouest, élections libres et marché. À l’est, parti unique et économie d’État. Chacun a son alliance militaire : l’**OTAN** en 1949, le **pacte de Varsovie** en 1955. Chacun a sa propagande, ses athlètes, ses espions."
+    },
+    {
+     "type": "figure",
+     "titre": "L’Europe coupée en deux, en 1955",
+     "src": "assets/lecons/3e/blocs-1955.svg",
+     "alt": "Carte. À l’ouest, les membres de l’OTAN. À l’est, l’URSS et ses alliés du pacte de Varsovie. Une ligne noire, le rideau de fer, sépare les deux camps. Berlin se trouve en Allemagne de l’Est.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Frontières d’aujourd’hui.",
+     "cle": [
+      {
+       "couleur": "#5F91BC",
+       "texte": "Membres européens de l’OTAN"
+      },
+      {
+       "couleur": "#C06F65",
+       "texte": "URSS et pacte de Varsovie"
+      },
+      {
+       "couleur": "#1F2933",
+       "texte": "Ligne noire : le rideau de fer"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi Berlin est-elle une ville à part ?",
+       "Elle est à l’est du rideau de fer, mais sa moitié ouest appartient au camp américain."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’URSS a la bombe atomique en **1949**. Désormais, une guerre directe serait un suicide : c’est la [[dissuasion nucléaire|dissuasion]]. ==L’équilibre de la terreur empêche la guerre entre les deux Grands, mais pas les guerres chez les autres.== Aux États-Unis, le [[maccarthysme|maccarthysme]] traque des suspects jusque dans les studios d’Hollywood. À l’est, on condamne des opposants dans des procès truqués."
+    },
+    {
+     "type": "p",
+     "texte": "En **1950**, la **Corée** du Nord envahit celle du Sud. Les Américains interviennent au nom de l’ONU, les Chinois répliquent. Après deux à trois millions de morts, la frontière est presque revenue à son point de départ."
+    }
+   ]
+  },
+  {
+   "titre": "Cuba, treize jours au bord du gouffre",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Depuis **1959**, **Fidel Castro** dirige Cuba. En avril **1961**, un débarquement soutenu par la CIA échoue dans la baie des Cochons. Le 14 octobre **1962**, un avion espion photographie des rampes de missiles soviétiques, à 150 kilomètres de la Floride."
+    },
+    {
+     "type": "p",
+     "texte": "Le président **Kennedy** choisit un blocus naval plutôt qu’un bombardement. Pendant treize jours, le monde retient son souffle. **Khrouchtchev** accepte de retirer ses missiles. En échange, Washington promet de ne pas envahir Cuba et retire en secret ses propres missiles de **Turquie**."
+    },
+    {
+     "type": "anecdote",
+     "titre": "L’homme qui a dit non",
+     "texte": "Ce 27 octobre, à bord du B-59, trois officiers devaient être d’accord pour tirer la torpille. Deux semblaient prêts. **Arkhipov** convainc le commandant de faire surface. L’année d’avant, il avait survécu à un accident de réacteur sur un autre sous-marin : il savait ce que valent les radiations. Son histoire n’a été connue du public qu’en **2002**. Il était mort depuis quatre ans.",
+     "fiabilite": "L’épisode repose sur des récits d’anciens marins, qui divergent sur certains détails. La torpille nucléaire est confirmée."
+    },
+    {
+     "type": "p",
+     "texte": "Après la peur, les deux Grands se parlent. Le « [[téléphone rouge|telrouge]] » est installé en **1963**, puis viennent des traités sur les armes. ==La crise de Cuba ouvre la voie à la [[détente|detente]] : on reste ennemis, mais on fixe des règles.=="
+    }
+   ]
+  },
+  {
+   "titre": "Le Vietnam et 1968",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au **Vietnam**, coupé en deux en **1954**, le Nord communiste soutient une guérilla au Sud. C’est un [[conflit périphérique|peripherique]] typique. Les États-Unis bombardent le Nord dès **1965** et envoient jusqu’à 540 000 soldats. Ils utilisent le napalm et des défoliants. Rien n’y fait."
+    },
+    {
+     "type": "p",
+     "texte": "En **janvier 1968**, l’offensive du **Têt** surprend les Américains jusque dans leur ambassade. Elle échoue sur le terrain, mais la télévision montre une guerre sans fin. Les derniers soldats partent en **1973**. ==Au Vietnam, la première puissance du monde perd face à un petit pays et face à sa propre opinion.== Environ 58 000 Américains et plus de deux millions de Vietnamiens sont morts."
+    },
+    {
+     "type": "tableau",
+     "titre": "1968, une année mondiale",
+     "colonnes": [
+      "Ce qui se passe",
+      "Contre quoi"
+     ],
+     "lignes": [
+      [
+       "Prague",
+       "Un « socialisme à visage humain », écrasé en août par les chars",
+       "La domination soviétique"
+      ],
+      [
+       "Paris",
+       "Étudiants et ouvriers en grève en mai",
+       "L’autorité, les conditions de travail"
+      ],
+      [
+       "Mexico",
+       "L’armée tire sur les étudiants le 2 octobre",
+       "Un pouvoir autoritaire"
+      ],
+      [
+       "États-Unis",
+       "Martin Luther King assassiné en avril ; marches et émeutes",
+       "Le racisme, la guerre du Vietnam"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Aux Jeux de Mexico, deux sprinteurs noirs américains, **Tommie Smith** et **John Carlos**, lèvent un poing ganté sur le podium. Ils sont exclus de l’équipe. ==En 1968, une jeunesse conteste les deux blocs à la fois, au nom de la liberté.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "La guerre froide a été une paix.",
+     "verdict": "Pas pour tout le monde.",
+     "texte": "Les États-Unis et l’URSS ne se sont jamais affrontés directement. Mais en Corée, au Vietnam, en Angola, en Afghanistan, des millions de personnes sont mortes dans des guerres que les deux Grands ont armées. L’expression « guerre froide » est née à Washington, pas à Séoul."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Deux blocs : **OTAN** (1949) et **pacte de Varsovie** (1955).",
+  "La **dissuasion nucléaire** empêche l’affrontement direct.",
+  "**Octobre 1962**, **Cuba** : la crise la plus grave, puis la **détente**.",
+  "**Vietnam** : engagement américain massif de **1965** à **1973**, et échec.",
+  "**1968** : révoltes à Prague, Paris, Mexico, aux États-Unis."
+ ],
+ "quiz": [
+  {
+   "question": "Que promet Kennedy en secret pour finir la crise de Cuba ?",
+   "reponses": [
+    "De retirer des missiles de Turquie",
+    "De quitter Berlin",
+    "De reconnaître la Chine"
+   ],
+   "bonne": 0,
+   "explication": "L’accord n’a été confirmé que bien plus tard."
+  },
+  {
+   "question": "Qu’est-ce qu’un conflit périphérique ?",
+   "reponses": [
+    "Une guerre entre les deux Grands",
+    "Une guerre locale où chaque camp soutient ses alliés",
+    "Une guerre navale"
+   ],
+   "bonne": 1,
+   "explication": "La Corée et le Vietnam en sont des exemples."
+  },
+  {
+   "question": "Que se passe-t-il à Prague en août 1968 ?",
+   "reponses": [
+    "Des élections libres",
+    "La chute du mur",
+    "L’entrée des chars du pacte de Varsovie"
+   ],
+   "bonne": 2,
+   "explication": "Ils mettent fin au « printemps de Prague »."
+  },
+  {
+   "question": "Quel est l’effet de l’offensive du Têt ?",
+   "reponses": [
+    "Le Nord prend tout le Sud",
+    "L’opinion américaine doute",
+    "La Chine se retire"
+   ],
+   "bonne": 1,
+   "explication": "C’est un échec militaire, mais un choc politique."
+  }
+ ],
+ "ecrire": "Choisis Cuba ou le Vietnam. Montre en quoi cette crise illustre la formule de Raymond Aron : « Paix impossible, guerre improbable. »",
+ "evenements": [
+  "t2_3",
+  "t2_6",
+  "t2_7",
+  "t2_9",
+  "t2_13",
+  "t2_16",
+  "t2_19",
+  "t2_20"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « La multiplication des acteurs internationaux dans un monde bipolaire », classe de terminale, voie générale.",
+  "National Security Archive (Washington), dossiers sur la crise de Cuba, 2002 et 2012.",
+  "Raymond Aron, Le Grand Schisme, 1948.",
+  "Image d’ouverture : John F. Kennedy (domaine public)."
+ ]
+}

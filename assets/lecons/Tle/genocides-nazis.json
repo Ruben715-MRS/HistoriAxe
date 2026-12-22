@@ -1,0 +1,230 @@
+{
+ "id": "genocides-nazis",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (1929-1945)",
+ "titre": "La Shoah et le génocide des Tsiganes",
+ "resume": "Des lois, des ghettos, des fusillades, des chambres à gaz. Comment un État moderne a organisé la mort de six millions de Juifs.",
+ "question": "Comment les nazis passent-ils de la persécution à l’extermination ?",
+ "accroche": "**Ghetto de Varsovie, 1942.** L’historien **Emanuel Ringelblum** réunit en secret des amis chaque samedi. Ils collectent tout : journaux, tickets de rationnement, dessins d’enfants, papiers de bonbons. Quand les déportations commencent, ils enterrent ces archives dans des caisses et des **bidons de lait**. Un jeune homme de dix-neuf ans, David Graber, ajoute un mot : il veut que le monde lise et sache.",
+ "image": {
+  "src": "assets/portraits/pan_benelux_annefrank.jpg",
+  "alt": "Portrait d’Anne Frank, adolescente juive cachée à Amsterdam"
+ },
+ "mots": {
+  "shoah": {
+   "mot": "Shoah",
+   "def": "« Catastrophe » en hébreu. Extermination d’environ six millions de Juifs d’Europe par les nazis et leurs complices."
+  },
+  "genocide": {
+   "mot": "Génocide",
+   "def": "Destruction voulue et organisée d’un groupe national, ethnique, racial ou religieux."
+  },
+  "ghetto": {
+   "mot": "Ghetto",
+   "def": "Quartier fermé où les nazis enferment les Juifs, dans la faim et les maladies."
+  },
+  "einsatz": {
+   "mot": "Einsatzgruppen",
+   "def": "Unités mobiles de tuerie, derrière l’armée allemande à l’est."
+  },
+  "centre": {
+   "mot": "Centre de mise à mort",
+   "def": "Lieu où l’on assassine les déportés dès leur arrivée."
+  },
+  "samudaripen": {
+   "mot": "Samudaripen",
+   "def": "« Tuer tous » en romani. Un des noms du génocide des Tsiganes."
+  },
+  "juste": {
+   "mot": "Juste parmi les nations",
+   "def": "Titre donné par l’État d’Israël à des non-Juifs qui ont sauvé des Juifs."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1940",
+   "texte": "Création du ghetto de Varsovie"
+  },
+  {
+   "date": "été 1941",
+   "texte": "Début des fusillades de masse à l’est"
+  },
+  {
+   "date": "29 et 30 septembre 1941",
+   "texte": "Massacre de Babi Yar"
+  },
+  {
+   "date": "20 janvier 1942",
+   "texte": "Conférence de Wannsee"
+  },
+  {
+   "date": "16 et 17 juillet 1942",
+   "texte": "Rafle du Vel d’Hiv"
+  },
+  {
+   "date": "19 avril 1943",
+   "texte": "Révolte du ghetto de Varsovie"
+  },
+  {
+   "date": "27 janvier 1945",
+   "texte": "L’Armée rouge entre à Auschwitz"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Désigner, enfermer, affamer",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’historien **Raul Hilberg** a décrit un engrenage en quatre temps : définir qui est juif, prendre les biens, concentrer les personnes, puis les tuer. Chaque étape prépare la suivante. Elle demande des fonctionnaires, des policiers, des cheminots."
+    },
+    {
+     "type": "p",
+     "texte": "Dès **1939**, la Pologne occupée sert de laboratoire. Les Juifs sont entassés dans des [[ghettos|ghetto]]. À **Varsovie**, 400 000 personnes vivent sur 3 % de la surface de la ville. Des dizaines de milliers meurent de faim et du typhus. ==Avant même les chambres à gaz, l’enfermement dans les ghettos tue en masse.=="
+    },
+    {
+     "type": "p",
+     "texte": "Au même moment, en Allemagne, les nazis assassinent au moins 70 000 personnes **handicapées** ou malades mentales. C’est là qu’ils essaient les premières chambres à gaz."
+    }
+   ]
+  },
+  {
+   "titre": "Tuer par balles, tuer par gaz",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Avec l’invasion de l’URSS, en **juin 1941**, tout bascule. Les [[Einsatzgruppen|einsatz]], des policiers et des collaborateurs locaux fusillent les Juifs village après village : les hommes, puis les femmes et les enfants. À **Babi Yar**, près de Kiev, **33 771** Juifs sont tués en deux jours. Le chiffre vient des tueurs eux-mêmes. Au total, plus d’un million et demi de personnes meurent ainsi."
+    },
+    {
+     "type": "p",
+     "texte": "Le **20 janvier 1942**, à **Wannsee**, près de Berlin, quinze hauts responsables organisent la « solution finale » à l’échelle de l’Europe. La réunion dure moins de deux heures. ==La conférence de Wannsee n’invente pas le génocide : elle coordonne un crime déjà commencé.=="
+    },
+    {
+     "type": "figure",
+     "titre": "L’Europe sous domination nazie, fin 1942",
+     "src": "assets/lecons/3e/europe-1942.svg",
+     "alt": "Carte. L’Allemagne, ses alliés et les pays occupés couvrent presque toute l’Europe, de la France jusqu’à Stalingrad. Six centres de mise à mort sont situés en Pologne occupée.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Frontières d’aujourd’hui, front simplifié.",
+     "cle": [
+      {
+       "couleur": "#C08A86",
+       "texte": "Allemagne, pays alliés de l’Allemagne et pays occupés"
+      },
+      {
+       "couleur": "#1F2933",
+       "texte": "Villes ; petits points en Pologne : autres centres de mise à mort (Chelmno, Sobibor, Belzec, Majdanek)"
+      }
+     ],
+     "questions": [
+      [
+       "Où se trouvent les centres de mise à mort ?",
+       "En Pologne occupée, où vivaient beaucoup de Juifs."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Six [[centres de mise à mort|centre]] fonctionnent en Pologne occupée : Chelmno, Belzec, Sobibor, **Treblinka**, Majdanek et **Auschwitz-Birkenau**. Des trains y arrivent de tout le continent. À Auschwitz, environ 1,1 million de personnes sont tuées, dont un million de Juifs. La [[Shoah|shoah]] fait près de **six millions** de victimes, dont un million et demi d’enfants."
+    },
+    {
+     "type": "p",
+     "texte": "Les **Tsiganes** sont fusillés à l’est ou gazés à Auschwitz. Ce [[génocide|genocide]], parfois appelé [[Samudaripen|samudaripen]], fait entre 200 000 et 500 000 morts. ==Le génocide des Tsiganes a été longtemps oublié : l’Allemagne ne le reconnaît qu’en 1982.=="
+    }
+   ]
+  },
+  {
+   "titre": "Survivre, résister, savoir",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En France, la police de Vichy arrête près de 13 000 Juifs les **16 et 17 juillet 1942**, dont plus de 4 000 enfants. C’est la rafle du **Vel d’Hiv**. Environ 75 000 Juifs sont déportés de France. Moins de 4 % reviennent. Les trois quarts des Juifs de France survivent pourtant, grâce à leurs propres efforts, à des réseaux et à des voisins. Certains de ces sauveteurs ont reçu le titre de [[Juste|juste]]."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les Juifs se sont laissé conduire à la mort sans résister.",
+     "verdict": "C’est faux.",
+     "texte": "Le 19 avril 1943, quelques centaines de combattants du ghetto de Varsovie, presque sans armes, tiennent tête aux SS pendant près d’un mois. Des révoltes éclatent à Treblinka, à Sobibor et à Birkenau. Cacher un enfant, faire l’école en secret, écrire, enterrer des archives : c’était aussi résister. Et beaucoup ignoraient où allaient les trains."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Deux caches sur trois",
+     "texte": "Presque tout le groupe de Ringelblum est assassiné. Une survivante, Rachel Auerbach, insiste pour qu’on fouille les ruines. En 1946, on retrouve des caisses de métal. En 1950, des ouvriers tombent sur deux bidons de lait. La troisième cache n’a jamais été retrouvée. Près de 35 000 pages ont survécu. Elles racontent la vie du ghetto avec les mots de ceux qui y vivaient, et non avec ceux de leurs bourreaux.",
+     "fiabilite": "Les archives sont conservées à Varsovie et inscrites au registre « Mémoire du monde » de l’UNESCO."
+    },
+    {
+     "type": "citation",
+     "texte": "C’est arrivé, cela peut donc arriver de nouveau : tel est le noyau de ce que nous avons à dire.",
+     "source": "Primo Levi, rescapé d’Auschwitz, Les Naufragés et les Rescapés, 1986."
+    },
+    {
+     "type": "p",
+     "texte": "Le mot « génocide » est créé en **1944** par le juriste **Raphael Lemkin**. À **Nuremberg**, en 1945 et 1946, des chefs nazis sont jugés pour **crimes contre l’humanité**. ==Après 1945, le droit international doit nommer un crime que rien n’avait prévu.== Les témoins, comme **Simone Veil** ou **Primo Levi**, mettront des années à être écoutés."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Quatre étapes : **définir, dépouiller, concentrer, tuer** (Raul Hilberg).",
+  "**1941** : fusillades de masse à l’est, comme à **Babi Yar**.",
+  "**20 janvier 1942** : **Wannsee** coordonne la « solution finale ».",
+  "Près de **six millions** de Juifs et entre **200 000 et 500 000 Tsiganes** assassinés.",
+  "En France, **Vichy** livre des Juifs ; des habitants en sauvent."
+ ],
+ "quiz": [
+  {
+   "question": "Que décide la conférence de Wannsee ?",
+   "reponses": [
+    "L’invasion de l’URSS",
+    "La coordination du génocide en Europe",
+    "La création du ghetto de Varsovie"
+   ],
+   "bonne": 1,
+   "explication": "Les massacres ont déjà commencé à l’est."
+  },
+  {
+   "question": "Qui a caché des archives dans des bidons de lait ?",
+   "reponses": [
+    "Le groupe d’Emanuel Ringelblum",
+    "Raphael Lemkin",
+    "Des soldats soviétiques"
+   ],
+   "bonne": 0,
+   "explication": "Deux des trois caches ont été retrouvées."
+  },
+  {
+   "question": "Qui invente le mot « génocide » ?",
+   "reponses": [
+    "Primo Levi",
+    "Raul Hilberg",
+    "Raphael Lemkin"
+   ],
+   "bonne": 2,
+   "explication": "Il le propose dans un livre publié en 1944."
+  },
+  {
+   "question": "Qui arrête les Juifs lors de la rafle du Vel d’Hiv ?",
+   "reponses": [
+    "L’armée italienne",
+    "La police française",
+    "Les Einsatzgruppen"
+   ],
+   "bonne": 1,
+   "explication": "Elle agit à la demande des Allemands, sur ordre de Vichy."
+  }
+ ],
+ "ecrire": "Explique pourquoi les archives de Ringelblum sont précieuses pour un historien. Que nous apprennent-elles que les documents des nazis ne disent pas ?",
+ "evenements": [
+  "t1_10",
+  "t1_21",
+  "t1_9"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale », classe de terminale, voie générale.",
+  "Raul Hilberg, La Destruction des Juifs d’Europe, 1961.",
+  "Institut historique juif de Varsovie, archives Ringelblum.",
+  "Mémorial de la Shoah, Paris.",
+  "Image d’ouverture : Anne Frank (domaine public)."
+ ]
+}

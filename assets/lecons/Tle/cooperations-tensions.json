@@ -1,0 +1,237 @@
+{
+ "id": "cooperations-tensions",
+ "classe": "Tle",
+ "matiere": "geographie",
+ "theme": "Dynamiques territoriales, coopérations et tensions dans la mondialisation",
+ "titre": "Coopérations, tensions, régulations aux échelles régionale et mondiale",
+ "resume": "On signe des accords entre voisins, on se fâche sur les droits de douane, et l’arbitre du commerce mondial ne siffle plus.",
+ "question": "La mondialisation rapproche-t-elle les États, ou leur donne-t-elle de nouvelles raisons de s’opposer ?",
+ "accroche": "**Washington, 2 avril 2025.** Dans les jardins de la Maison-Blanche, **Donald Trump** brandit un grand tableau. Une ligne par pays, un pourcentage en face : le nouveau droit de douane. Dans la liste complète figurent les îles **Heard-et-MacDonald**, près de l’Antarctique. Personne n’y habite. Il n’y a que des phoques et des manchots. Ils devront payer 10 %. Dix mois plus tard, la **Cour suprême** annulera ces taxes.",
+ "image": {
+  "src": "assets/portraits/pan_malais_leekuanyew.jpg",
+  "alt": "Portrait de Lee Kuan Yew, fondateur de Singapour"
+ },
+ "mots": {
+  "integration": {
+   "mot": "Intégration régionale",
+   "def": "Rapprochement d’États voisins qui réduisent les obstacles entre eux et décident ensemble de certaines règles."
+  },
+  "libre": {
+   "mot": "Zone de libre-échange",
+   "def": "Groupe de pays qui suppriment les droits de douane entre eux."
+  },
+  "corridor": {
+   "mot": "Corridor",
+   "def": "Axe de transport aménagé (route, rail, port, tuyaux) qui relie de grandes régions."
+  },
+  "omc": {
+   "mot": "OMC",
+   "def": "Organisation mondiale du commerce. Elle fixe des règles communes et arbitre les disputes."
+  },
+  "friend": {
+   "mot": "Relocalisation entre amis",
+   "def": "Fait de produire de préférence chez des alliés politiques."
+  },
+  "sanction": {
+   "mot": "Sanction économique",
+   "def": "Mesure qui prive un pays d’échanges, d’argent ou de technologies pour le faire céder."
+  },
+  "regulation": {
+   "mot": "Régulation",
+   "def": "Ensemble des règles qui encadrent les échanges et corrigent leurs excès."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1967",
+   "texte": "Création de l’ASEAN"
+  },
+  {
+   "date": "1991",
+   "texte": "Création du Mercosur"
+  },
+  {
+   "date": "1995",
+   "texte": "Création de l’OMC"
+  },
+  {
+   "date": "2022",
+   "texte": "RCEP : le plus grand accord commercial du monde, en Asie-Pacifique"
+  },
+  {
+   "date": "26 octobre 2025",
+   "texte": "Le Timor oriental devient le 11e membre de l’ASEAN"
+  },
+  {
+   "date": "20 février 2026",
+   "texte": "La Cour suprême annule des droits de douane de Donald Trump"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "S’unir entre voisins",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Des organisations régionales",
+     "src": "assets/lecons/Tle/organisations.svg",
+     "alt": "Carte du monde. L’Accord Canada–États-Unis–Mexique couvre l’Amérique du Nord, le Mercosur une partie de l’Amérique du Sud, l’Union européenne l’Europe, la CEDEAO l’Afrique de l’Ouest et l’ASEAN l’Asie du Sud-Est.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Situation à la fin de 2026.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "ACEUM (Amérique du Nord)"
+      },
+      {
+       "couleur": "#D98A1F",
+       "texte": "Mercosur"
+      },
+      {
+       "couleur": "#1F7A5C",
+       "texte": "Union européenne"
+      },
+      {
+       "couleur": "#8D2F86",
+       "texte": "CEDEAO (Afrique de l’Ouest)"
+      },
+      {
+       "couleur": "#B0463B",
+       "texte": "ASEAN (Asie du Sud-Est)"
+      }
+     ],
+     "questions": [
+      [
+       "Quel continent a l’organisation la plus intégrée ?",
+       "L’Europe : l’Union a un Parlement, un budget et, pour 21 pays, une monnaie."
+      ],
+      [
+       "Quels pays ont quitté la CEDEAO en 2025 ?",
+       "Le Mali, le Burkina Faso et le Niger."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Presque tous les pays appartiennent à un accord régional. L’[[intégration régionale|integration]] va de la simple [[zone de libre-échange|libre]] à l’Union européenne. ==Les États se regroupent pour vendre à leurs voisins et pour peser face aux géants.=="
+    },
+    {
+     "type": "p",
+     "texte": "L’**ASEAN** est née en **1967** contre le communisme. Elle réunit **onze** pays et 680 millions d’habitants. Son secret : ne pas se mêler des affaires des autres. C’est aussi sa limite, face à la guerre civile en **Birmanie** ou aux îles chinoises. **Singapour**, bâtie par **Lee Kuan Yew**, en est la vitrine."
+    },
+    {
+     "type": "p",
+     "texte": "Le **Mercosur** rassemble le Brésil, l’Argentine, l’Uruguay, le Paraguay et la Bolivie. Son accord avec l’Union européenne s’applique à titre provisoire depuis le **1er mai 2026**. Les agriculteurs français le combattent. Le Parlement européen a demandé l’avis de la Cour de justice."
+    }
+   ]
+  },
+  {
+   "titre": "Relier : corridors et projets",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Sans routes, pas d’échanges. Les [[corridors|corridor]] traversent l’Amérique du Sud, de l’Atlantique au Pacifique, ou suivent le Mékong. Depuis **2013**, la Chine finance les « **nouvelles routes de la soie** » : ports, voies ferrées, câbles, dans plus de cent pays. Des États comme le **Sri Lanka** se sont lourdement endettés."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un pont pour dix-sept kilomètres d’attente",
+     "texte": "À **Kazungula**, sur le Zambèze, la Zambie et le Botswana se touchent sur 150 mètres à peine. Jusqu’en 2021, les camions y attendaient le bac pendant des jours, parfois deux semaines. Le nouveau pont fait une courbe étrange. Il devait être droit, mais le Zimbabwe voisin refusait qu’il passe chez lui. On l’a donc plié pour l’éviter. La traversée prend maintenant quelques heures, douane comprise.",
+     "fiabilite": "Ouvrage inauguré le 10 mai 2021. Les durées d’attente sont celles que citent les transporteurs."
+    },
+    {
+     "type": "p",
+     "texte": "La **Russie** montre l’envers du décor. Coupée de l’Europe par les [[sanctions économiques|sanction]] depuis **2022**, elle vend son pétrole à la Chine et à l’Inde. ==Les sanctions ne ferment pas la mondialisation : elles en détournent les flux.=="
+    }
+   ]
+  },
+  {
+   "titre": "S’opposer et réguler",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’[[OMC|omc]] devait arbitrer les disputes. Mais depuis **2019**, Washington bloque la nomination de ses juges d’appel. Entre **2018** et 2025, les États-Unis et la Chine se taxent par vagues. En **février 2026**, la Cour suprême américaine juge illégale une grande partie des taxes de Donald Trump. Il en crée aussitôt d’autres, sur une autre base."
+    },
+    {
+     "type": "cas",
+     "titre": "Qui paie un droit de douane ?",
+     "texte": "Un magasin américain importe un vélo de 200 dollars. L’État ajoute une taxe de 20 %. Le président dit que le pays exportateur paiera. Des économistes ont suivi les factures.",
+     "question": "Qui paie vraiment, et que cherche-t-on alors ?",
+     "reponse": "L’importateur paie la taxe à la douane américaine. Il la répercute ensuite sur le client, ou rogne sur sa marge. Selon les études, 90 % ou plus du coût est resté aux États-Unis. Mais la taxe peut aussi servir à négocier, à remplir les caisses ou à faire revenir une usine. Il faut donc distinguer le but affiché et le but réel."
+    },
+    {
+     "type": "p",
+     "texte": "La crise du Covid, puis les guerres ont montré le danger de dépendre d’un seul fournisseur. On parle de souveraineté et de [[relocalisation entre amis|friend]]. Les puces électroniques, fabriquées surtout à **Taïwan**, sont devenues une affaire de sécurité. ==Le commerce n’est plus seulement une question de prix, mais aussi de confiance et de puissance.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "La mondialisation est finie.",
+     "verdict": "Elle change de forme.",
+     "texte": "La valeur du commerce mondial de marchandises a atteint un record en 2025, environ 26 000 milliards de dollars. Les échanges de services et de données progressent encore plus vite. Ce qui recule, c’est l’idée d’un marché unique avec les mêmes règles pour tous. Les échanges se réorganisent autour de blocs et d’alliances."
+    },
+    {
+     "type": "p",
+     "texte": "La [[régulation|regulation]] vient aussi d’en bas. Des ONG dénoncent le travail des enfants, des villes signent des chartes pour le climat, des consommateurs boycottent. En **2021**, plus de 130 pays se sont entendus sur un impôt minimal de 15 % pour les très grandes firmes. ==Réguler la mondialisation demande des États, des entreprises et des citoyens, à plusieurs échelles.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**ASEAN** (11 membres), **Mercosur**, **ACEUM**, **UE** : l’intégration régionale va de l’accord douanier à l’union.",
+  "**Corridors** et **nouvelles routes de la soie** : relier, mais parfois endetter.",
+  "L’**OMC** est affaiblie ; les **droits de douane** reviennent.",
+  "**Sanctions** contre la Russie : les flux se détournent vers l’Asie.",
+  "La mondialisation se **réorganise** en blocs plutôt qu’elle ne s’arrête."
+ ],
+ "quiz": [
+  {
+   "question": "Combien de membres compte l’ASEAN depuis octobre 2025 ?",
+   "reponses": [
+    "Cinq",
+    "Onze",
+    "Vingt-sept"
+   ],
+   "bonne": 1,
+   "explication": "Le Timor oriental est le dernier arrivé."
+  },
+  {
+   "question": "Qui verse le droit de douane à l’État ?",
+   "reponses": [
+    "L’importateur",
+    "Le pays exportateur",
+    "L’OMC"
+   ],
+   "bonne": 0,
+   "explication": "Il le fait souvent payer ensuite au client."
+  },
+  {
+   "question": "Pourquoi l’OMC arbitre-t-elle mal depuis 2019 ?",
+   "reponses": [
+    "Elle a déménagé",
+    "La Chine l’a quittée",
+    "Les États-Unis bloquent la nomination de juges"
+   ],
+   "bonne": 2,
+   "explication": "L’organe d’appel ne peut plus fonctionner."
+  },
+  {
+   "question": "Qu’est-ce qu’un corridor ?",
+   "reponses": [
+    "Un axe de transport aménagé",
+    "Une zone sans impôt",
+    "Un traité de paix"
+   ],
+   "bonne": 0,
+   "explication": "Il associe routes, rails, ports ou tuyaux."
+  }
+ ],
+ "ecrire": "Compare deux organisations régionales, par exemple l’Union européenne et l’ASEAN : membres, buts, degré d’intégration, limites. Conclus en une phrase.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Dynamiques territoriales, coopérations et tensions dans la mondialisation », géographie, classe de terminale.",
+  "ASEAN, dossier de presse sur l’adhésion du Timor oriental, octobre 2025.",
+  "Vie-publique.fr, « Application de l’accord commercial UE-Mercosur dès le 1er mai 2026 ».",
+  "Institut Jacques Delors, note sur la décision de la Cour suprême, février 2026.",
+  "Banque africaine de développement, pont de Kazungula.",
+  "Image d’ouverture : Lee Kuan Yew."
+ ]
+}

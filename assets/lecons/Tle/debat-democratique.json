@@ -1,0 +1,215 @@
+{
+ "id": "debat-democratique",
+ "classe": "Tle",
+ "matiere": "emc",
+ "theme": "Les principes et les espaces du débat démocratique",
+ "titre": "Débattre en démocratie : principes et espaces",
+ "resume": "Discuter sans se battre, distinguer un fait d’une opinion, repérer le clash. Débattre, ça s’apprend.",
+ "question": "À quelles conditions un désaccord fait-il avancer une démocratie ?",
+ "accroche": "**Une famille, un dimanche, un repas.** Quelqu’un parle de la fin de vie. Une tante est infirmière, un cousin est croyant, une grand-mère est malade. Deux façons de continuer. On crie, on claque la porte, on se moque sur la messagerie familiale. Ou bien on demande : « Qu’est-ce que tu veux dire exactement ? » La démocratie commence là, avec cette deuxième phrase.",
+ "image": {
+  "src": "assets/portraits/pan_dach_arendt.jpg",
+  "alt": "Portrait de la philosophe Hannah Arendt"
+ },
+ "mots": {
+  "debat": {
+   "mot": "Débat",
+   "def": "Échange organisé d’arguments entre des personnes qui ne sont pas d’accord."
+  },
+  "pluralisme": {
+   "mot": "Pluralisme",
+   "def": "Existence reconnue de plusieurs opinions, partis et médias."
+  },
+  "opinion": {
+   "mot": "Opinion publique",
+   "def": "Ce que pense une population sur un sujet, tel qu’on le mesure ou qu’on le suppose."
+  },
+  "lobby": {
+   "mot": "Groupe d’intérêt",
+   "def": "Organisation qui cherche à influencer les décisions publiques. On dit aussi « lobby »."
+  },
+  "polarisation": {
+   "mot": "Polarisation",
+   "def": "Division d’une société en camps qui ne se parlent plus."
+  },
+  "discussion": {
+   "mot": "Éthique de la discussion",
+   "def": "Règles qui rendent un échange juste : écouter, dire ce qu’on croit vrai, respecter l’autre."
+  },
+  "desinfo": {
+   "mot": "Désinformation",
+   "def": "Diffusion volontaire de fausses informations."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1789",
+   "texte": "Article 11 de la Déclaration : libre communication des pensées et des opinions"
+  },
+  {
+   "date": "1881",
+   "texte": "Loi sur la liberté de la presse"
+  },
+  {
+   "date": "1901",
+   "texte": "Loi sur la liberté d’association"
+  },
+  {
+   "date": "1986",
+   "texte": "Loi sur la liberté de communication : le pluralisme à la télévision et à la radio"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Pourquoi débattre ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En démocratie, aucun groupe ne possède la vérité à lui seul. Le [[pluralisme|pluralisme]] est donc une richesse, et il est protégé. Le [[débat|debat]] permet de comparer des solutions avant de décider. ==Un débat démocratique ne sert pas à écraser l’adversaire, mais à prendre une meilleure décision.=="
+    },
+    {
+     "type": "citation",
+     "texte": "La libre communication des pensées et des opinions est un des droits les plus précieux de l’homme.",
+     "source": "Déclaration des droits de l’homme et du citoyen, article 11, 26 août 1789."
+    },
+    {
+     "type": "p",
+     "texte": "Le philosophe **Jürgen Habermas** a décrit une [[éthique de la discussion|discussion]]. Trois exigences : **vérité** (s’appuyer sur des faits), **justesse** (respecter chacun), **sincérité** (dire ce que l’on pense vraiment). Personne n’y arrive tout à fait. C’est un but, pas un constat."
+    },
+    {
+     "type": "tableau",
+     "titre": "Débat ou clash ?",
+     "colonnes": [
+      "Débat",
+      "Clash"
+     ],
+     "lignes": [
+      [
+       "But",
+       "Comprendre et décider",
+       "Gagner, faire du bruit"
+      ],
+      [
+       "Arguments",
+       "Faits, exemples, principes",
+       "Attaques, petites phrases"
+      ],
+      [
+       "Fin",
+       "On a changé un peu d’avis, ou on sait mieux pourquoi non",
+       "Chacun rentre dans son camp"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "Toutes les opinions se valent.",
+     "verdict": "Chacun a le droit d’avoir une opinion, mais un fait n’est pas une opinion.",
+     "texte": "« Il faut réduire la vitesse sur les routes » est une opinion : on peut en discuter. « La vitesse aggrave les accidents » est un fait mesuré. La philosophe Hannah Arendt écrivait que la liberté d’opinion est une farce si l’information sur les faits n’est pas garantie. La loi fixe aussi des limites : l’injure raciste ou l’appel à la haine sont des délits."
+    }
+   ]
+  },
+  {
+   "titre": "Où débat-on ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au **Parlement**, bien sûr. Mais aussi dans les médias, les **associations**, les **syndicats**, les conseils de quartier et au lycée, avec le **CVL**. Des [[groupes d’intérêt|lobby]] cherchent à convaincre les élus : industriels, agriculteurs, ONG. En France, ils doivent s’inscrire depuis **2017** sur un registre public."
+    },
+    {
+     "type": "p",
+     "texte": "L’[[opinion publique|opinion]] pèse aussi. On la mesure par des sondages. Il faut les lire avec soin : qui a payé, combien de personnes, quelle question exacte ? ==Un sondage photographie des réponses à une question, il ne dit pas ce que « le peuple » veut.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le bœuf de Plymouth",
+     "texte": "En 1906, à la foire de **Plymouth**, 800 personnes paient pour deviner le poids d’un bœuf. Le savant **Francis Galton** doute de la sagesse des foules. Il récupère les tickets pour les étudier. Résultat : la réponse du milieu tombe à moins de 1 % du vrai poids. Surpris, il publie sa découverte. Il l’intitule « Vox populi », la voix du peuple. Condition essentielle : chacun avait répondu seul, sans copier son voisin.",
+     "fiabilite": "Galton a publié ses chiffres dans la revue Nature en mars 1907."
+    }
+   ]
+  },
+  {
+   "titre": "Débattre à l’heure des écrans",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les réseaux sociaux donnent la parole à tous. C’est une chance : des victimes se font entendre, des causes oubliées émergent. Mais les **algorithmes** montrent d’abord ce qui fait réagir, donc souvent la colère. La [[désinformation|desinfo]] circule vite, et l’**intelligence artificielle** fabrique désormais de fausses vidéos crédibles. ==Sur un réseau social, ce qui est visible n’est pas forcément ce qui est majoritaire.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le risque est la [[polarisation|polarisation]]. Chacun reste avec ceux qui lui ressemblent et finit par voir un ennemi dans celui qui pense autrement. Des chercheurs discutent toutefois l’ampleur de ces « bulles » : beaucoup d’internautes croisent aussi des avis contraires."
+    },
+    {
+     "type": "cas",
+     "titre": "Une vidéo choc avant une élection",
+     "texte": "Deux jours avant le vote, une vidéo montre une candidate insultant les électeurs. Elle est partagée 300 000 fois. Sa voix semble réelle. Tu as un compte, et l’envie de partager.",
+     "question": "Que fais-tu avant de cliquer ?",
+     "reponse": "Tu cherches la source : qui a publié le premier, quand, où ? Tu regardes si des médias sérieux en parlent. Tu te demandes qui gagne à ce que tu la partages. En période électorale, un juge peut ordonner en 48 heures le retrait d’une fausse information. Mais 48 heures, c’est long. Le premier filtre, c’est toi."
+    },
+    {
+     "type": "p",
+     "texte": "Un bon débat a des règles : un sujet clair, un temps de parole égal, un animateur, le droit de changer d’avis. ==Accepter de perdre un vote, et garder le droit de contester la décision, voilà le cœur de la démocratie.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Le débat compare des solutions ; le **clash** cherche un vainqueur.",
+  "**Pluralisme** et liberté d’expression sont protégés depuis **1789** et **1881**.",
+  "Un **fait** se vérifie, une **opinion** se discute.",
+  "Espaces du débat : Parlement, médias, **associations**, syndicats, lycée, réseaux.",
+  "En ligne : vérifier la **source** avant de partager."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle phrase énonce un fait ?",
+   "reponses": [
+    "La France compte 577 députés",
+    "La France a trop de députés",
+    "Les députés sont inutiles"
+   ],
+   "bonne": 0,
+   "explication": "On peut la vérifier. Les autres se discutent."
+  },
+  {
+   "question": "Que garantit l’article 11 de la Déclaration de 1789 ?",
+   "reponses": [
+    "Le droit de vote",
+    "La libre communication des pensées",
+    "Le droit de grève"
+   ],
+   "bonne": 1,
+   "explication": "Avec une limite : répondre de ses abus."
+  },
+  {
+   "question": "Que faut-il regarder d’abord dans un sondage ?",
+   "reponses": [
+    "La couleur du graphique",
+    "Le nombre de partages",
+    "La question posée et l’échantillon"
+   ],
+   "bonne": 2,
+   "explication": "Changer un mot peut changer le résultat."
+  },
+  {
+   "question": "Que montrent d’abord les algorithmes des réseaux ?",
+   "reponses": [
+    "Ce qui fait réagir",
+    "Ce qui est vrai",
+    "Ce qui est majoritaire"
+   ],
+   "bonne": 0,
+   "explication": "La colère fait beaucoup réagir."
+  }
+ ],
+ "ecrire": "Choisis un sujet qui te divise. Écris l’argument le plus solide du camp opposé au tien, en deux phrases, sans ironie.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique, classe de terminale (BO n° 24 du 13 juin 2024).",
+  "Livret d’accompagnement du programme d’EMC, terminale, Éduscol, 2026.",
+  "Hannah Arendt, « Vérité et politique », 1967.",
+  "Francis Galton, « Vox Populi », Nature, 7 mars 1907.",
+  "Loi du 22 décembre 2018 relative à la lutte contre la manipulation de l’information, Légifrance.",
+  "Image d’ouverture : Hannah Arendt."
+ ]
+}

@@ -1,0 +1,227 @@
+{
+ "id": "ue-ouverture",
+ "classe": "Tle",
+ "matiere": "geographie",
+ "theme": "L’Union européenne dans la mondialisation : des dynamiques complexes",
+ "titre": "L’Union européenne, un espace plus ou moins ouvert sur le monde",
+ "resume": "Un marché géant sans frontières à l’intérieur, des murs qui montent à l’extérieur.",
+ "question": "L’Union est-elle un carrefour ou une forteresse ?",
+ "accroche": "**Port de Rotterdam, terminal Maasvlakte.** Des chariots sans conducteur glissent entre les piles de conteneurs. Vingt-quatre heures sur vingt-quatre, ils déchargent la Chine et chargent l’Allemagne. Au même moment, au large de la Libye, un bateau gonflable appelle à l’aide. La même Europe tend une grue à l’un et une patrouille à l’autre.",
+ "mots": {
+  "marche": {
+   "mot": "Marché unique",
+   "def": "Espace où les biens, les services, l’argent et les personnes circulent librement entre pays de l’Union."
+  },
+  "schengen": {
+   "mot": "Espace Schengen",
+   "def": "Zone de 29 pays sans contrôle permanent aux frontières intérieures."
+  },
+  "frontex": {
+   "mot": "Frontex",
+   "def": "Agence européenne de garde-frontières et de garde-côtes."
+  },
+  "voisinage": {
+   "mot": "Politique de voisinage",
+   "def": "Accords de l’Union avec les pays proches de ses frontières, à l’est et au sud."
+  },
+  "northern": {
+   "mot": "Northern Range",
+   "def": "Alignement de grands ports de la mer du Nord et de la Manche, du Havre à Hambourg."
+  },
+  "asile": {
+   "mot": "Droit d’asile",
+   "def": "Protection accordée à une personne menacée dans son pays."
+  },
+  "souverainete": {
+   "mot": "Autonomie stratégique",
+   "def": "Capacité à se défendre, à se soigner et à produire sans dépendre des autres."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1993",
+   "texte": "Marché unique"
+  },
+  {
+   "date": "1995",
+   "texte": "Entrée en vigueur de Schengen"
+  },
+  {
+   "date": "2004",
+   "texte": "Création de Frontex et politique de voisinage"
+  },
+  {
+   "date": "1er mai 2026",
+   "texte": "Application provisoire de l’accord avec le Mercosur"
+  },
+  {
+   "date": "juin 2026",
+   "texte": "Entrée en application du pacte sur la migration et l’asile"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un géant du commerce",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le [[marché unique|marche]] fait de l’Union une puissance commerciale, avec la Chine et les États-Unis. Pourtant, ses membres vendent d’abord à leurs voisins : environ 60 % des échanges restent à l’intérieur. ==L’Union est d’abord ouverte sur elle-même.=="
+    },
+    {
+     "type": "p",
+     "texte": "En **2025**, elle a exporté plus de biens qu’elle n’en a importé : **128 milliards** d’euros d’excédent. Les **États-Unis** sont son premier client, avec un cinquième des ventes. La **Chine** est son premier fournisseur. L’Allemagne exporte des machines et des voitures, l’Irlande des médicaments."
+    },
+    {
+     "type": "p",
+     "texte": "L’ouverture est inégale. Les ports de la [[Northern Range|northern]] et les grandes métropoles captent l’essentiel. La Grèce ou la Roumanie ont leurs portes, comme **Le Pirée**, contrôlé par une compagnie chinoise. Les campagnes de l’intérieur restent à l’écart."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le Pirée, port chinois d’Athènes",
+     "texte": "En pleine crise de la dette, la Grèce doit vendre. En **2016**, la compagnie d’État chinoise **Cosco** achète la majorité du port du **Pirée**. En dix ans, le trafic de conteneurs a été multiplié par plus de trois. C’est une réussite économique, et un casse-tête politique. En 2017, Athènes bloque une déclaration de l’Union qui critiquait la Chine sur les droits de l’homme. Depuis, Bruxelles surveille mieux les investissements étrangers.",
+     "fiabilite": "La vente et le vote grec sont établis. Le lien direct entre les deux est une interprétation, contestée par Athènes."
+    }
+   ]
+  },
+  {
+   "titre": "Circuler dedans, contrôler dehors",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Euro, Schengen : une Europe à la carte",
+     "src": "assets/lecons/Tle/euro-schengen.svg",
+     "alt": "Carte de l’Europe. Vingt et un pays de l’Union utilisent l’euro. La Suède, le Danemark, la Pologne, la Tchéquie, la Hongrie et la Roumanie sont dans l’Union et Schengen, sans l’euro. La Norvège, l’Islande et la Suisse sont dans Schengen, mais pas dans l’Union. L’Irlande et Chypre ont l’euro, mais ne sont pas dans Schengen.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Situation à la fin de 2026.",
+     "cle": [
+      {
+       "couleur": "#113F70",
+       "texte": "Union, euro et Schengen"
+      },
+      {
+       "couleur": "#66A0D0",
+       "texte": "Union et Schengen, sans l’euro"
+      },
+      {
+       "couleur": "#D98A1F",
+       "texte": "Schengen, hors de l’Union"
+      },
+      {
+       "couleur": "#8D2F86",
+       "texte": "Union et euro, hors de Schengen"
+      }
+     ],
+     "questions": [
+      [
+       "Quel pays est dans Schengen sans être dans l’Union ?",
+       "La Norvège, l’Islande, la Suisse et le Liechtenstein."
+      ],
+      [
+       "Pourquoi parle-t-on d’une Europe « à la carte » ?",
+       "Parce que tous les pays ne participent pas aux mêmes politiques."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’[[espace Schengen|schengen]] réunit **29 pays**. On passe de Lisbonne à Tallinn sans montrer ses papiers, en principe. Depuis 2015, plusieurs États, dont la France et l’Allemagne, ont rétabli des contrôles « temporaires » qui durent."
+    },
+    {
+     "type": "p",
+     "texte": "En échange, la frontière extérieure se durcit. L’agence [[Frontex|frontex]] recrute, les murs s’allongent en Hongrie, en Pologne, en Grèce. L’Union paie la Turquie, la Libye ou la Tunisie pour retenir les départs. Des dizaines de milliers de personnes sont mortes en Méditerranée depuis dix ans. ==Plus les frontières intérieures s’effacent, plus la frontière extérieure devient un sujet de tension.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Deux accueils",
+     "texte": "En 2015, plus d’un million de personnes, surtout syriennes, demandent refuge. Les États se renvoient la charge. En 2022, l’Union accueille en quelques semaines plus de quatre millions d’Ukrainiens, avec le droit de travailler tout de suite.",
+     "question": "Pourquoi cette différence ?",
+     "reponse": "L’Ukraine est voisine, sa guerre menace directement l’Union, et la plupart des réfugiés étaient des femmes et des enfants. Des opposants y ont vu aussi un tri selon l’origine ou la religion. Un point demeure : quand les États le veulent, l’accueil est possible. Le pacte sur l’asile, appliqué depuis juin 2026, cherche à mieux partager la charge."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[droit d’asile|asile]] est un engagement international. Il ne se confond pas avec l’immigration de travail, dont l’Europe vieillissante a aussi besoin."
+    }
+   ]
+  },
+  {
+   "titre": "Un modèle, des dépendances",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’Union influence le monde par ses règles. Une entreprise de Séoul ou de San Francisco adapte ses produits aux normes européennes sur les données, les produits chimiques ou les chargeurs de téléphone. Elle signe des accords avec le Canada, le Japon, le Vietnam, l’Inde. Celui avec le **Mercosur** s’applique provisoirement depuis **mai 2026** et inquiète les éleveurs."
+    },
+    {
+     "type": "p",
+     "texte": "Par la [[politique de voisinage|voisinage]], elle soutient les pays proches. Neuf États sont officiellement candidats, dont l’Ukraine, la Moldavie et le **Monténégro**. ==La guerre en Ukraine a transformé une politique de voisinage en politique de sécurité.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’Union est un nain politique.",
+     "verdict": "C’est exagéré, mais elle n’a pas d’armée.",
+     "texte": "Elle a gelé environ 200 milliards d’euros d’avoirs russes, financé des livraisons d’armes à l’Ukraine et réduit massivement ses achats de gaz russe. Mais chaque État garde sa diplomatie, et l’unanimité permet à un seul de tout bloquer. Pour sa défense, l’Europe dépend encore beaucoup des États-Unis, au moment où ceux-ci regardent ailleurs."
+    },
+    {
+     "type": "p",
+     "texte": "Covid, gaz russe, puces de Taïwan, terres rares de Chine : chaque crise a révélé une dépendance. D’où un mot nouveau, l’[[autonomie stratégique|souverainete]]. ==L’Union ne veut plus seulement être ouverte, elle veut choisir ses dépendances.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Marché unique** : environ 60 % des échanges se font entre membres.",
+  "**Schengen** : 29 pays ; frontière extérieure renforcée par **Frontex**.",
+  "Migrations : 2015 divise, **2022** rassemble autour des Ukrainiens.",
+  "Accords commerciaux, normes, **voisinage** : une influence par les règles.",
+  "Débat actuel : l’**autonomie stratégique**."
+ ],
+ "quiz": [
+  {
+   "question": "Combien de pays compte l’espace Schengen ?",
+   "reponses": [
+    "21",
+    "27",
+    "29"
+   ],
+   "bonne": 2,
+   "explication": "Quatre d’entre eux ne sont pas dans l’Union."
+  },
+  {
+   "question": "Avec qui les pays de l’Union commercent-ils le plus ?",
+   "reponses": [
+    "La Chine",
+    "Les autres pays de l’Union",
+    "Les États-Unis"
+   ],
+   "bonne": 1,
+   "explication": "C’est l’effet du marché unique."
+  },
+  {
+   "question": "Que fait Frontex ?",
+   "reponses": [
+    "Elle aide à surveiller les frontières extérieures",
+    "Elle gère l’euro",
+    "Elle finance l’agriculture"
+   ],
+   "bonne": 0,
+   "explication": "Son siège est à Varsovie."
+  },
+  {
+   "question": "Quel pays est dans Schengen sans être dans l’Union ?",
+   "reponses": [
+    "L’Irlande",
+    "La Pologne",
+    "La Suisse"
+   ],
+   "bonne": 2,
+   "explication": "La Norvège, l’Islande et le Liechtenstein aussi."
+  }
+ ],
+ "ecrire": "« Carrefour ou forteresse ? » Réponds en deux paragraphes, avec un exemple de flux de marchandises et un exemple de flux de personnes.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « L’Union européenne dans la mondialisation : des dynamiques complexes », géographie, classe de terminale.",
+  "Eurostat, commerce de biens de l’Union en 2025, mars 2026.",
+  "Commission européenne, pages sur l’espace Schengen et sur le pacte sur la migration et l’asile.",
+  "Vie-publique.fr, « Application de l’accord commercial UE-Mercosur dès le 1er mai 2026 »."
+ ]
+}

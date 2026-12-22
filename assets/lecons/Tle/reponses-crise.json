@@ -1,0 +1,243 @@
+{
+ "id": "reponses-crise",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (1929-1945)",
+ "titre": "Répondre à la crise : New Deal, Front populaire, Amérique latine",
+ "resume": "Que doit faire l’État quand le marché ne repart pas ? Trois réponses, à Washington, à Paris et à Rio.",
+ "question": "Comment la crise change-t-elle le rôle de l’État ?",
+ "accroche": "**Washington, 4 mars 1933.** Les banques sont fermées dans presque tout le pays. Un Américain actif sur quatre est sans emploi. Le nouveau président, **Franklin Roosevelt**, prête serment debout, soutenu par des attelles : la polio lui a paralysé les jambes. Il promet « de l’action, et de l’action tout de suite ». En cent jours, il fait voter une quinzaine de grandes lois.",
+ "image": {
+  "src": "assets/portraits/pan_us_fdroosevelt.jpg",
+  "alt": "Portrait du président américain Franklin Roosevelt"
+ },
+ "mots": {
+  "newdeal": {
+   "mot": "New Deal",
+   "def": "« Nouvelle donne ». Politique de Roosevelt contre la crise, à partir de 1933."
+  },
+  "etatprov": {
+   "mot": "État-providence",
+   "def": "État qui protège les habitants contre les grands risques : maladie, vieillesse, chômage."
+  },
+  "matignon": {
+   "mot": "Accords Matignon",
+   "def": "Accords signés en juin 1936 entre les patrons et la CGT, sous l’arbitrage du gouvernement."
+  },
+  "conventions": {
+   "mot": "Convention collective",
+   "def": "Accord entre patrons et salariés d’un métier sur les salaires et les conditions de travail."
+  },
+  "frontpop": {
+   "mot": "Front populaire",
+   "def": "Alliance des radicaux, des socialistes et des communistes, au pouvoir en 1936."
+  },
+  "populisme": {
+   "mot": "Populisme",
+   "def": "Ici, politique d’un chef qui dit parler au nom du peuple, par-dessus les partis."
+  },
+  "substitution": {
+   "mot": "Industrialisation par substitution",
+   "def": "Politique qui consiste à fabriquer dans le pays ce que l’on importait."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1930",
+   "texte": "Coups d’État en Argentine et au Brésil"
+  },
+  {
+   "date": "4 mars 1933",
+   "texte": "Roosevelt président"
+  },
+  {
+   "date": "3 mai 1936",
+   "texte": "Victoire du Front populaire"
+  },
+  {
+   "date": "7 et 8 juin 1936",
+   "texte": "Accords Matignon"
+  },
+  {
+   "date": "1937",
+   "texte": "Estado Novo au Brésil"
+  },
+  {
+   "date": "18 mars 1938",
+   "texte": "Le Mexique nationalise son pétrole"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Roosevelt : l’État entre en scène",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Avant 1933, le président **Hoover** pensait que l’économie repartirait seule. **Roosevelt** change de méthode avec le [[New Deal|newdeal]]. Il contrôle les banques. Il lance des grands travaux, comme les barrages de la vallée du **Tennessee**. Il embauche des jeunes chômeurs pour planter des arbres."
+    },
+    {
+     "type": "citation",
+     "texte": "La seule chose dont nous devons avoir peur est la peur elle-même.",
+     "source": "Franklin Roosevelt, discours d’investiture, 4 mars 1933."
+    },
+    {
+     "type": "p",
+     "texte": "En **1935**, une deuxième série de lois crée des retraites et une assurance chômage. La loi Wagner protège les syndicats. ==Avec le New Deal, l’État fédéral américain devient responsable de l’emploi et de la protection des plus fragiles.== C’est une première forme d’[[État-providence|etatprov]]."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une femme au gouvernement",
+     "texte": "**Frances Perkins** a vu, en 1911, des ouvrières se jeter des fenêtres d’un atelier de New York en flammes. Les portes étaient verrouillées. Elle consacre sa vie au droit du travail. Quand Roosevelt lui propose d’être ministre, elle arrive avec une liste : retraites, salaire minimum, fin du travail des enfants. « Voulez-vous vraiment de tout cela ? » demande-t-elle. Elle sera la première femme ministre des États-Unis et gardera son poste douze ans.",
+     "fiabilite": "L’incendie et sa carrière sont bien établis. Elle a raconté elle-même la conversation avec Roosevelt."
+    },
+    {
+     "type": "p",
+     "texte": "Le bilan est discuté. Le chômage baisse, puis remonte en **1937-1938**. Il ne disparaît qu’avec la guerre. Les Noirs du Sud, souvent journaliers ou domestiques, sont exclus de plusieurs lois. Mais Roosevelt a prouvé qu’une démocratie pouvait agir."
+    }
+   ]
+  },
+  {
+   "titre": "1936 : le Front populaire",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En France, la crise arrive plus tard, vers **1931**, et dure plus longtemps. Le **6 février 1934**, une manifestation des ligues d’extrême droite tourne à l’émeute. La gauche y voit un danger fasciste et s’unit. Le [[Front populaire|frontpop]] gagne les élections de **mai 1936**, avec un slogan : « Le pain, la paix, la liberté »."
+    },
+    {
+     "type": "p",
+     "texte": "Avant même que **Léon Blum** s’installe, près de deux millions de salariés occupent leurs usines. On y danse au son de l’accordéon. Les patrons, inquiets, acceptent de négocier. Les [[accords Matignon|matignon]] sont signés dans la nuit du **7 au 8 juin**."
+    },
+    {
+     "type": "tableau",
+     "titre": "Ce que change l’été 1936",
+     "colonnes": [
+      "Par quel moyen",
+      "Effet"
+     ],
+     "lignes": [
+      [
+       "Salaires",
+       "Accords Matignon",
+       "Hausse de 7 à 15 %"
+      ],
+      [
+       "Syndicats",
+       "Accords Matignon",
+       "Délégués élus dans les entreprises"
+      ],
+      [
+       "[[Conventions|conventions]]",
+       "Loi de juin",
+       "Règles communes à un métier"
+      ],
+      [
+       "Congés",
+       "Loi de juin",
+       "Quinze jours payés par an"
+      ],
+      [
+       "Semaine",
+       "Loi de juin",
+       "Quarante heures"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Blum nomme **trois femmes** sous-secrétaires d’État, alors que les Françaises ne votent pas. **Jean Zay** porte l’école obligatoire à 14 ans. ==Les congés payés de 1936 font entrer le temps libre dans les droits des travailleurs.== Mais les prix montent, les capitaux fuient, la guerre d’Espagne divise. Blum démissionne en **juin 1937**."
+    },
+    {
+     "type": "idee",
+     "affirmation": "En 1936, tous les ouvriers sont partis à la mer.",
+     "verdict": "La plupart sont restés près de chez eux.",
+     "texte": "Le billet de train à prix réduit, créé par Léo Lagrange, a été vendu à quelques centaines de milliers d’exemplaires cet été-là. Beaucoup de familles ont rendu visite à des parents, pêché ou simplement dormi. Les photos de tandems sur la plage sont vraies. Elles montrent une promesse plus qu’une moyenne."
+    }
+   ]
+  },
+  {
+   "titre": "L’Amérique latine : des États plus forts",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les pays d’Amérique latine vendent des matières premières. En trois ans, leurs exportations s’effondrent. Des militaires prennent le pouvoir : **Uriburu** en Argentine, en **septembre 1930**, avec l’appui des grands propriétaires. Au Brésil, **Getúlio Vargas** s’empare de la présidence en **novembre 1930**."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Des locomotives au café",
+     "texte": "Le Brésil a trop de café. Pour faire remonter les prix, l’État achète les récoltes et les détruit. On jette des sacs à la mer, on en brûle des montagnes. On essaie même d’en faire du combustible pour les locomotives. Entre 1931 et 1944, 78 millions de sacs disparaissent, soit plusieurs années de consommation mondiale.",
+     "fiabilite": "Fait bien documenté par les archives brésiliennes et par la presse de l’époque."
+    },
+    {
+     "type": "p",
+     "texte": "Vargas développe l’industrie nationale : c’est l’[[industrialisation par substitution|substitution]]. Il accorde des lois sociales aux ouvriers des villes. En **1937**, il installe une dictature, l’**Estado Novo**. Ce style de pouvoir relève du [[populisme|populisme]]. ==En Amérique latine, la crise renforce l’État, mais elle affaiblit souvent la démocratie.=="
+    },
+    {
+     "type": "p",
+     "texte": "Au Mexique, le président **Cárdenas** choisit une autre voie. Il distribue des terres aux paysans et, le **18 mars 1938**, nationalise le pétrole des compagnies étrangères. En 1936, l’économiste anglais **Keynes** donne une théorie à ces expériences : quand la demande manque, l’État doit dépenser."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1933**, **New Deal** : l’État américain intervient dans l’économie et protège les plus fragiles.",
+  "**Juin 1936** : **accords Matignon**, puis congés payés et semaine de 40 heures.",
+  "**Amérique latine** : coups d’État, industrie nationale, régimes autoritaires (**Vargas**).",
+  "Partout, le rôle de l’**État** grandit.",
+  "Une même crise peut mener à plus de droits ou à moins de liberté."
+ ],
+ "quiz": [
+  {
+   "question": "Quand Roosevelt devient-il président ?",
+   "reponses": [
+    "En 1929",
+    "En 1933",
+    "En 1936"
+   ],
+   "bonne": 1,
+   "explication": "Il prête serment le 4 mars 1933."
+  },
+  {
+   "question": "Que créent les accords Matignon ?",
+   "reponses": [
+    "Des délégués élus dans les entreprises",
+    "La Sécurité sociale",
+    "Le droit de vote des femmes"
+   ],
+   "bonne": 0,
+   "explication": "Ils augmentent aussi les salaires."
+  },
+  {
+   "question": "Que fait Cárdenas en 1938 ?",
+   "reponses": [
+    "Il brûle le café",
+    "Il déclare la guerre au Brésil",
+    "Il nationalise le pétrole du Mexique"
+   ],
+   "bonne": 2,
+   "explication": "Les compagnies étrangères sont expropriées."
+  },
+  {
+   "question": "Quand le chômage disparaît-il vraiment aux États-Unis ?",
+   "reponses": [
+    "Avec la guerre",
+    "Dès 1934",
+    "En 1937"
+   ],
+   "bonne": 0,
+   "explication": "L’industrie de guerre embauche en masse."
+  }
+ ],
+ "ecrire": "Compare Roosevelt, Blum et Vargas en trois points : comment ils arrivent au pouvoir, ce qu’ils changent, et ce que devient la démocratie.",
+ "evenements": [
+  "t1_17",
+  "t1_3",
+  "t1_16"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale », classe de terminale, voie générale.",
+  "Franklin Roosevelt, discours d’investiture du 4 mars 1933.",
+  "Frances Perkins, The Roosevelt I Knew, 1946.",
+  "Image d’ouverture : Franklin Roosevelt (domaine public)."
+ ]
+}

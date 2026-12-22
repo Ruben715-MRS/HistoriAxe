@@ -1,0 +1,262 @@
+{
+ "id": "guerre-mondiale-1939-1945",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (1929-1945)",
+ "titre": "La Seconde Guerre mondiale : un conflit planétaire",
+ "resume": "De Varsovie à Hiroshima, six ans de guerre totale. Soixante millions de morts, dont une majorité de civils.",
+ "question": "Pourquoi cette guerre est-elle plus mondiale et plus meurtrière que la précédente ?",
+ "accroche": "**Leningrad, hiver 1941.** La ville est encerclée. La ration tombe à **125 grammes** de pain par jour, moitié farine, moitié sciure. Tania Savitcheva, onze ans, note dans un carnet la mort de sa sœur, puis de sa grand-mère, de son frère, de ses oncles, de sa mère. Dernière page : « Il ne reste que Tania. » Le siège durera 872 jours.",
+ "image": {
+  "src": "assets/portraits/pan_gb_churchill.jpg",
+  "alt": "Portrait de Winston Churchill"
+ },
+ "mots": {
+  "eclair": {
+   "mot": "Guerre éclair",
+   "def": "Attaque très rapide de chars et d’avions pour percer le front adverse."
+  },
+  "aneantissement": {
+   "mot": "Guerre d’anéantissement",
+   "def": "Guerre qui veut détruire un peuple et son État, pas seulement battre une armée."
+  },
+  "totale": {
+   "mot": "Guerre totale",
+   "def": "Guerre qui mobilise toute la société : soldats, usines, savants, propagande."
+  },
+  "pretbail": {
+   "mot": "Prêt-bail",
+   "def": "Loi américaine de mars 1941 qui permet de fournir des armes aux Alliés."
+  },
+  "debarquement": {
+   "mot": "Débarquement",
+   "def": "Opération qui consiste à mettre une armée à terre depuis la mer."
+  },
+  "capitulation": {
+   "mot": "Capitulation",
+   "def": "Acte par lequel une armée ou un État se rend."
+  }
+ },
+ "reperes": [
+  {
+   "date": "juin 1940",
+   "texte": "Défaite de la France"
+  },
+  {
+   "date": "22 juin 1941",
+   "texte": "L’Allemagne attaque l’URSS"
+  },
+  {
+   "date": "7 décembre 1941",
+   "texte": "Pearl Harbor"
+  },
+  {
+   "date": "2 février 1943",
+   "texte": "Victoire soviétique à Stalingrad"
+  },
+  {
+   "date": "6 juin 1944",
+   "texte": "Débarquement en Normandie"
+  },
+  {
+   "date": "22 juin 1944",
+   "texte": "Opération Bagration"
+  },
+  {
+   "date": "8 mai 1945",
+   "texte": "Capitulation allemande"
+  },
+  {
+   "date": "6 et 9 août 1945",
+   "texte": "Bombes atomiques sur Hiroshima et Nagasaki"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "1939-1942 : l’Axe l’emporte partout",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[guerre éclair|eclair]] écrase la Pologne en un mois. En **mai 1940**, les blindés allemands percent dans les Ardennes. En six semaines, la France est battue. Le Royaume-Uni de **Churchill** reste seul. Il tient grâce à ses pilotes, à son empire et au [[prêt-bail|pretbail]] américain."
+    },
+    {
+     "type": "p",
+     "texte": "Le **22 juin 1941**, plus de trois millions de soldats de l’Axe entrent en URSS. C’est l’opération **Barbarossa**. Hitler veut une [[guerre d’anéantissement|aneantissement]] : détruire le communisme, tuer les Juifs, affamer les Slaves. ==Sur le front de l’Est, le meurtre des civils et des prisonniers fait partie du plan.== Environ trois millions de prisonniers soviétiques meurent, de faim surtout."
+    },
+    {
+     "type": "p",
+     "texte": "Le **7 décembre 1941**, le Japon détruit une partie de la flotte américaine à **Pearl Harbor**. Il conquiert ensuite l’Asie du Sud-Est. La guerre est désormais mondiale."
+    }
+   ]
+  },
+  {
+   "titre": "1942-1944 : le tournant",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Trois batailles arrêtent l’Axe : **Midway** dans le Pacifique (juin 1942), **El-Alamein** en Égypte (novembre), **Stalingrad** sur la Volga (février 1943). Chaque camp mène une [[guerre totale|totale]]. Les usines américaines sortent un cargo en quelques semaines. Les femmes remplacent les hommes aux machines. ==À partir de 1943, les Alliés produisent et mobilisent bien plus que l’Axe.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Été 1944 : l’étau",
+     "src": "assets/lecons/Tle/fronts-1944.svg",
+     "alt": "Carte de l’Europe. À l’ouest, les Alliés débarquent en Normandie le 6 juin puis en Provence le 15 août. Au sud, ils remontent l’Italie. À l’est, l’opération Bagration part de Smolensk et de Gomel vers Minsk puis Varsovie.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Tracés simplifiés, frontières d’aujourd’hui.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "Offensives anglo-américaines"
+      },
+      {
+       "couleur": "#B0463B",
+       "texte": "Offensive soviétique"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi l’Allemagne ne peut-elle pas déplacer ses troupes d’un front à l’autre ?",
+       "Elle est attaquée presque en même temps à l’ouest, au sud et à l’est."
+      ],
+      [
+       "Quelle offensive va le plus loin pendant l’été ?",
+       "Bagration : environ 600 kilomètres, jusqu’aux portes de Varsovie."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le **6 juin 1944**, 156 000 hommes prennent pied en **Normandie**. C’est le plus grand [[débarquement|debarquement]] de l’histoire. Le **22 juin**, trois ans jour pour jour après Barbarossa, l’Armée rouge lance l’opération **Bagration** en Biélorussie. En deux mois, l’armée allemande y perd environ 400 000 hommes, sa pire défaite."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Garbo, l’espion décoré par les deux camps",
+     "texte": "**Juan Pujol**, un Barcelonais, déteste le nazisme. Il se fait recruter par les Allemands, puis travaille pour Londres. Il invente un réseau de 27 agents imaginaires, que Berlin paie. En juin 1944, il persuade les Allemands que la Normandie est une ruse et que le vrai débarquement aura lieu dans le **Pas-de-Calais**. Des divisions entières attendent là-bas pour rien. Il reçoit la Croix de fer allemande et une décoration britannique.",
+     "fiabilite": "Les archives britanniques, ouvertes plus tard, confirment toute l’histoire."
+    },
+    {
+     "type": "idee",
+     "affirmation": "C’est le débarquement de Normandie qui a gagné la guerre.",
+     "verdict": "Il a été décisif, mais pas seul.",
+     "texte": "Environ les trois quarts des pertes militaires allemandes ont eu lieu face à l’URSS. Sans la Normandie, la guerre aurait duré plus longtemps, et l’Europe de l’Ouest aurait connu une autre libération. Les deux fronts se sont aidés. En 1945, les Français interrogés répondaient d’ailleurs que l’URSS avait le plus contribué à la victoire."
+    }
+   ]
+  },
+  {
+   "titre": "1945 : la fin, et des ruines",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Berlin tombe. Hitler se suicide le 30 avril. L’Allemagne signe sa [[capitulation|capitulation]] les **7 et 8 mai 1945**. Le Japon continue. Le **6 août**, une bombe atomique détruit **Hiroshima**. Le **9**, une autre frappe **Nagasaki**. À la fin de l’année, on compte environ 200 000 morts. Le Japon se rend le 15 août et signe le **2 septembre**."
+    },
+    {
+     "type": "cas",
+     "titre": "Fallait-il lancer la bombe ?",
+     "texte": "Le président Truman affirme avoir voulu éviter un débarquement au Japon, qui aurait coûté des centaines de milliers de vies. Des savants du projet avaient demandé une démonstration dans un lieu désert. L’URSS venait d’entrer en guerre contre le Japon, le 8 août.",
+     "question": "Quelles raisons peuvent expliquer la décision, et comment la juger ?",
+     "reponse": "Il y a la volonté de finir vite et de sauver des soldats américains. Il y a aussi l’envie d’impressionner l’URSS, et l’habitude prise de bombarder des villes. Les historiens en discutent encore. Un fait demeure : les victimes sont surtout des civils, et la seconde bombe est tombée trois jours après la première."
+    },
+    {
+     "type": "barres",
+     "titre": "Les morts de la guerre dans quelques pays",
+     "lignes": [
+      {
+       "nom": "URSS",
+       "valeur": 27
+      },
+      {
+       "nom": "Chine",
+       "valeur": 15
+      },
+      {
+       "nom": "Allemagne",
+       "valeur": 7
+      },
+      {
+       "nom": "Pologne",
+       "valeur": 6
+      },
+      {
+       "nom": "Japon",
+       "valeur": 3
+      },
+      {
+       "nom": "France",
+       "valeur": 0.6
+      }
+     ],
+     "source": "Ordres de grandeur retenus par les historiens. Celui de la Chine est très incertain.",
+     "unite": "millions de morts, civils et militaires"
+    },
+    {
+     "type": "p",
+     "texte": "Bilan : environ **60 millions de morts**. ==Pour la première fois dans une guerre moderne, les civils meurent plus que les soldats.== Bombardements, famines, massacres et génocide expliquent ce renversement. Des dizaines de millions de personnes ont perdu leur maison ou leur pays."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1939-1942** : l’Axe est victorieux en Europe et en Asie.",
+  "**22 juin 1941** : **Barbarossa** ouvre une **guerre d’anéantissement** à l’est.",
+  "**Juin 1944** : **Normandie** à l’ouest, **Bagration** à l’est.",
+  "**8 mai 1945** : fin de la guerre en Europe. **Août 1945** : **Hiroshima** et **Nagasaki**.",
+  "Environ **60 millions** de morts, surtout des **civils**."
+ ],
+ "quiz": [
+  {
+   "question": "Que se passe-t-il le 22 juin 1941 ?",
+   "reponses": [
+    "L’attaque de Pearl Harbor",
+    "L’invasion de l’URSS",
+    "La bataille de Midway"
+   ],
+   "bonne": 1,
+   "explication": "C’est l’opération Barbarossa."
+  },
+  {
+   "question": "Qu’est-ce que Bagration ?",
+   "reponses": [
+    "Une offensive soviétique",
+    "Un port de Normandie",
+    "Un avion japonais"
+   ],
+   "bonne": 0,
+   "explication": "Elle détruit un groupe d’armées allemand en Biélorussie."
+  },
+  {
+   "question": "Quel pays compte le plus de morts ?",
+   "reponses": [
+    "Les États-Unis",
+    "La France",
+    "L’URSS"
+   ],
+   "bonne": 2,
+   "explication": "Environ 27 millions, en majorité des civils."
+  },
+  {
+   "question": "Quand le Japon signe-t-il sa capitulation ?",
+   "reponses": [
+    "Le 8 mai 1945",
+    "Le 2 septembre 1945",
+    "Le 6 août 1945"
+   ],
+   "bonne": 1,
+   "explication": "La signature a lieu sur un cuirassé américain, dans la baie de Tokyo."
+  }
+ ],
+ "ecrire": "Explique en trois paragraphes pourquoi juin 1944 est un tournant, à l’ouest et à l’est. Termine par une phrase qui relie les deux fronts.",
+ "evenements": [
+  "t1_6",
+  "t1_9",
+  "t1_12",
+  "t1_23",
+  "t1_13",
+  "t1_14"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale », classe de terminale, voie générale.",
+  "Journal de Tania Savitcheva, musée d’État de l’Histoire de Saint-Pétersbourg.",
+  "Archives nationales britanniques, dossier « Garbo ».",
+  "Image d’ouverture : Winston Churchill (domaine public)."
+ ]
+}

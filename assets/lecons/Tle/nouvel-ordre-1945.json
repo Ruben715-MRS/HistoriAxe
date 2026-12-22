@@ -1,0 +1,239 @@
+{
+ "id": "nouvel-ordre-1945",
+ "classe": "Tle",
+ "matiere": "histoire",
+ "theme": "La multiplication des acteurs internationaux dans un monde bipolaire (de 1945 au début des années 1970)",
+ "titre": "1944-1949 : reconstruire, puis se diviser",
+ "resume": "On crée l’ONU et la Sécurité sociale. Trois ans plus tard, les vainqueurs ne se parlent presque plus.",
+ "question": "Comment passe-t-on, en trois ans, de l’espoir d’un monde uni à deux camps ?",
+ "accroche": "**San Francisco, 26 juin 1945.** Dans un théâtre, cinquante délégations signent un même texte. Il commence par « Nous, peuples des Nations unies ». Les Chinois signent les premiers, car ils ont été attaqués les premiers. La cérémonie dure huit heures. Pendant ce temps, dans le désert du Nouveau-Mexique, on prépare le premier essai d’une bombe atomique.",
+ "mots": {
+  "onu": {
+   "mot": "ONU",
+   "def": "Organisation des Nations unies, fondée en 1945 pour maintenir la paix."
+  },
+  "veto": {
+   "mot": "Droit de veto",
+   "def": "Pouvoir de bloquer une décision. Cinq pays l’ont au Conseil de sécurité."
+  },
+  "cnr": {
+   "mot": "CNR",
+   "def": "Conseil national de la Résistance, qui réunit mouvements, partis et syndicats."
+  },
+  "secu": {
+   "mot": "Sécurité sociale",
+   "def": "Système de solidarité qui protège contre la maladie, la vieillesse et les charges de famille."
+  },
+  "endiguement": {
+   "mot": "Endiguement",
+   "def": "Politique américaine qui veut empêcher l’extension du communisme."
+  },
+  "demopop": {
+   "mot": "Démocratie populaire",
+   "def": "Nom que se donnent les régimes communistes d’Europe de l’Est, alliés de l’URSS."
+  },
+  "nakba": {
+   "mot": "Nakba",
+   "def": "« Catastrophe » en arabe. Nom donné par les Palestiniens à leur exode de 1948."
+  }
+ },
+ "reperes": [
+  {
+   "date": "15 mars 1944",
+   "texte": "Programme du CNR"
+  },
+  {
+   "date": "26 juin 1945",
+   "texte": "Charte des Nations unies"
+  },
+  {
+   "date": "12 mars 1947",
+   "texte": "Doctrine Truman"
+  },
+  {
+   "date": "février 1948",
+   "texte": "Coup de Prague"
+  },
+  {
+   "date": "14 mai 1948",
+   "texte": "Naissance de l’État d’Israël"
+  },
+  {
+   "date": "juin 1948 à mai 1949",
+   "texte": "Blocus de Berlin"
+  },
+  {
+   "date": "4 avril 1949",
+   "texte": "Création de l’OTAN"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un monde à relever",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En 1945, l’Europe a faim. Des villes entières sont rasées. Entre dix et vingt millions de personnes déplacées cherchent un toit. L’Allemagne est coupée en quatre zones. À **Nuremberg**, 21 dirigeants nazis présents sont jugés."
+    },
+    {
+     "type": "p",
+     "texte": "Les vainqueurs veulent éviter les erreurs d’hier. À **Bretton Woods**, en juillet 1944, ils font du dollar la monnaie centrale et créent le FMI et la Banque mondiale. L’[[ONU|onu]] naît en 1945. Son Conseil de sécurité compte cinq membres permanents, dotés d’un [[droit de veto|veto]]. ==L’ONU repose sur une idée simple et fragile : l’entente entre les grands vainqueurs.=="
+    },
+    {
+     "type": "p",
+     "texte": "En France, le programme du [[CNR|cnr]], adopté le **15 mars 1944** en pleine clandestinité, s’appelle *Les Jours heureux*. Il promet la liberté de la presse, des nationalisations et un « plan complet de sécurité sociale »."
+    },
+    {
+     "type": "tableau",
+     "titre": "Du programme aux actes",
+     "colonnes": [
+      "Mesure",
+      "Idée"
+     ],
+     "lignes": [
+      [
+       "Avril 1944",
+       "Droit de vote des femmes",
+       "Citoyenneté pour toutes"
+      ],
+      [
+       "Fév. 1945",
+       "Comités d’entreprise",
+       "Informer les salariés"
+      ],
+      [
+       "Oct. 1945",
+       "[[Sécurité sociale|secu]]",
+       "Protéger de la naissance à la vieillesse"
+      ],
+      [
+       "1945-1946",
+       "Renault, banques, gaz, électricité",
+       "L’État dirige la reconstruction"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le droit de vote des femmes est dans le programme du CNR.",
+     "verdict": "Non, le texte n’en parle pas.",
+     "texte": "Le CNR en a discuté, mais n’a pas tranché. C’est un amendement du communiste Fernand Grenier, voté à Alger le 24 mars 1944, qui ouvre la voie à l’ordonnance du 21 avril. Les Françaises votent pour la première fois le 29 avril 1945, aux élections municipales."
+    }
+   ]
+  },
+  {
+   "titre": "La rupture entre alliés",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’URSS installe des gouvernements amis dans les pays que son armée a libérés. En **mars 1946**, Churchill parle d’un « rideau de fer » qui descend sur l’Europe. Le **12 mars 1947**, le président **Truman** promet d’aider les « peuples libres ». C’est l’[[endiguement|endiguement]]. En juin, le **plan Marshall** offre des dollars à l’Europe. Moscou interdit à ses alliés de les accepter."
+    },
+    {
+     "type": "p",
+     "texte": "Le coup le plus dur vient de **Prague**. La Tchécoslovaquie est une vraie démocratie, où les communistes ont obtenu 38 % des voix en 1946. En **février 1948**, ils occupent les ministères et font défiler des milices. Le président **Beneš** cède. ==Avec le coup de Prague, l’Europe occidentale se persuade que l’URSS veut s’étendre.== La Tchécoslovaquie devient une [[démocratie populaire|demopop]]."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une fenêtre ouverte à Prague",
+     "texte": "Le 10 mars 1948, on trouve **Jan Masaryk** mort en pyjama dans la cour de son ministère, sous la fenêtre de sa salle de bains. Il était ministre des Affaires étrangères, fils du fondateur du pays et seul grand ministre non communiste resté en poste. Suicide, dit la police. Meurtre, disent ses amis. L’enquête a été rouverte plusieurs fois. En 2021, le parquet tchèque a renoncé à trancher.",
+     "fiabilite": "Sa mort est certaine. Ses causes ne le sont toujours pas."
+    },
+    {
+     "type": "p",
+     "texte": "En **juin 1948**, Staline bloque les routes vers **Berlin-Ouest**. Pendant près d’un an, des avions américains et britanniques ravitaillent la ville, jusqu’à un atterrissage par minute. L’**OTAN** naît en **avril 1949**. Deux Allemagnes suivent."
+    }
+   ]
+  },
+  {
+   "titre": "1948 : la naissance d’Israël",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La **Palestine** est sous mandat britannique. Des Juifs s’y installent depuis la fin du XIXe siècle, portés par le projet **sioniste**. Les Arabes, majoritaires, refusent de perdre leur terre. Après la **Shoah**, des centaines de milliers de survivants cherchent un refuge. Londres, dépassé, confie le dossier à l’ONU."
+    },
+    {
+     "type": "p",
+     "texte": "Le **29 novembre 1947**, l’ONU vote un partage : un État juif sur environ 56 % du territoire, un État arabe, et Jérusalem sous contrôle international. Les dirigeants juifs acceptent, les dirigeants arabes refusent. La guerre civile commence. Le **14 mai 1948**, **David Ben Gourion** proclame l’État d’**Israël**. Cinq pays arabes l’attaquent le lendemain."
+    },
+    {
+     "type": "p",
+     "texte": "Israël gagne et contrôle 78 % du territoire en 1949. L’État arabe ne voit pas le jour. Plus de 700 000 Palestiniens ont fui ou ont été expulsés : c’est la [[Nakba|nakba]]. ==La même guerre est pour les uns une indépendance, pour les autres une catastrophe.== Dans les années suivantes, des centaines de milliers de Juifs quittent les pays arabes, eux aussi souvent sous la contrainte."
+    },
+    {
+     "type": "cas",
+     "titre": "Un vote pour un partage",
+     "texte": "La résolution 181 est adoptée par 33 voix contre 13, avec 10 abstentions. Les États-Unis et l’URSS votent tous deux pour. Le Royaume-Uni s’abstient. Tous les pays arabes votent contre.",
+     "question": "Que nous apprend ce vote sur le monde de 1947 ?",
+     "reponse": "Les deux Grands peuvent encore être d’accord : chacun espère affaiblir l’influence britannique. L’ONU dit le droit, mais n’envoie personne pour l’appliquer. Et beaucoup de peuples, encore colonisés, ne siègent pas dans la salle."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1944-1945** : **Bretton Woods**, **ONU**, procès de **Nuremberg**.",
+  "**Programme du CNR** (15 mars 1944) : nationalisations, **Sécurité sociale**.",
+  "**1947** : doctrine **Truman**, plan **Marshall**. **1948** : **coup de Prague**, blocus de Berlin.",
+  "**14 mai 1948** : naissance d’**Israël** ; guerre et exode palestinien.",
+  "L’alliance des vainqueurs n’a pas duré trois ans."
+ ],
+ "quiz": [
+  {
+   "question": "Que promet le programme du CNR ?",
+   "reponses": [
+    "Un plan complet de sécurité sociale",
+    "L’adhésion à l’OTAN",
+    "La fin de l’empire colonial"
+   ],
+   "bonne": 0,
+   "explication": "Il prévoit aussi des nationalisations."
+  },
+  {
+   "question": "Que se passe-t-il à Prague en février 1948 ?",
+   "reponses": [
+    "Une révolte contre l’URSS",
+    "La prise du pouvoir par les communistes",
+    "La signature du plan Marshall"
+   ],
+   "bonne": 1,
+   "explication": "Le pays entre dans le bloc de l’Est."
+  },
+  {
+   "question": "Que propose l’ONU pour la Palestine en 1947 ?",
+   "reponses": [
+    "Un seul État arabe",
+    "Le maintien des Britanniques",
+    "Un partage en deux États"
+   ],
+   "bonne": 2,
+   "explication": "La résolution 181 est votée le 29 novembre 1947."
+  },
+  {
+   "question": "Combien de pays ont un droit de veto au Conseil de sécurité ?",
+   "reponses": [
+    "Cinq",
+    "Dix",
+    "Quinze"
+   ],
+   "bonne": 0,
+   "explication": "États-Unis, Russie, Chine, France, Royaume-Uni."
+  }
+ ],
+ "ecrire": "Classe les événements de 1944 à 1949 en deux colonnes : « ce qui unit », « ce qui divise ». Puis explique à quel moment, selon toi, tout bascule.",
+ "evenements": [
+  "t1_15",
+  "t2_1",
+  "t2_17",
+  "t2_3",
+  "t2_18",
+  "t2_5",
+  "t2_6",
+  "t2_7"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « La multiplication des acteurs internationaux dans un monde bipolaire », classe de terminale, voie générale.",
+  "Programme d’action de la Résistance, 15 mars 1944.",
+  "Charte des Nations unies, 26 juin 1945.",
+  "Résolution 181 de l’Assemblée générale de l’ONU, 29 novembre 1947."
+ ]
+}

@@ -1,0 +1,252 @@
+{
+ "id": "territoires-mondialisation",
+ "classe": "Tle",
+ "matiere": "geographie",
+ "theme": "Dynamiques territoriales, coopérations et tensions dans la mondialisation",
+ "titre": "Des territoires inégalement intégrés dans la mondialisation",
+ "resume": "Une même rue peut abriter une banque mondiale et un marchand sans compte bancaire. L’inégalité se lit à toutes les échelles.",
+ "question": "Pourquoi la mondialisation relie-t-elle certains lieux et en contourne-t-elle d’autres ?",
+ "accroche": "**Port de Tanger Med, Maroc.** En **2004**, il n’y avait là qu’une plage et des collines. Vingt ans plus tard, c’est le premier port à conteneurs d’Afrique et de Méditerranée. Des voitures sortent d’une usine Renault et montent à bord. Quatorze kilomètres d’eau séparent ces quais de l’Espagne. Depuis les hauteurs, des jeunes regardent partir les cargos. Les marchandises passent. Eux, non.",
+ "mots": {
+  "ide": {
+   "mot": "IDE",
+   "def": "Investissement direct à l’étranger : argent placé par une entreprise pour créer ou contrôler une activité dans un autre pays."
+  },
+  "fmn": {
+   "mot": "Firme multinationale",
+   "def": "Entreprise présente dans plusieurs pays."
+  },
+  "archipel": {
+   "mot": "Archipel métropolitain mondial",
+   "def": "Ensemble des grandes métropoles, mieux reliées entre elles qu’avec leur arrière-pays."
+  },
+  "zonefranche": {
+   "mot": "Zone franche",
+   "def": "Espace où les entreprises paient peu ou pas de taxes."
+  },
+  "pma": {
+   "mot": "PMA",
+   "def": "Pays les moins avancés. Liste de l’ONU qui réunit 44 pays très pauvres."
+  },
+  "marge": {
+   "mot": "Marge",
+   "def": "Espace peu relié aux grands flux."
+  },
+  "paradis": {
+   "mot": "Paradis fiscal",
+   "def": "Territoire qui attire l’argent par des impôts très faibles et le secret."
+  }
+ },
+ "reperes": [
+  {
+   "date": "26 000 milliards de dollars",
+   "texte": "Valeur du commerce mondial de marchandises en 2025, environ"
+  },
+  {
+   "date": "1re : la Chine",
+   "texte": "Rang parmi les exportateurs de marchandises en 2025"
+  },
+  {
+   "date": "10 %",
+   "texte": "Part de l’humanité sous le seuil d’extrême pauvreté, environ"
+  },
+  {
+   "date": "117,8 millions",
+   "texte": "Personnes déplacées de force fin 2025"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "À l’échelle du monde : trois pôles et des vides",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’Asie de l’Est, l’Amérique du Nord et l’Europe concentrent l’essentiel des échanges, des brevets et des sièges de [[firmes multinationales|fmn]]. La **Chine** est le premier exportateur, devant les **États-Unis** et l’**Allemagne**. ==La mondialisation relie surtout les pays riches et les grands émergents entre eux.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Le développement humain dans le monde",
+     "src": "assets/lecons/5e/idh.svg",
+     "alt": "Carte du monde. L’IDH est très élevé en Amérique du Nord, en Europe de l’Ouest, au Japon et en Australie ; il est le plus faible en Afrique, au sud du Sahara.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Source : PNUD, dernières données disponibles.",
+     "cle": [
+      {
+       "couleur": "#DDF0E9",
+       "texte": "Moins de 0,55"
+      },
+      {
+       "couleur": "#A9D8C8",
+       "texte": "0,55 à 0,70"
+      },
+      {
+       "couleur": "#68B39B",
+       "texte": "0,70 à 0,80"
+      },
+      {
+       "couleur": "#2F8570",
+       "texte": "0,80 à 0,90"
+      },
+      {
+       "couleur": "#0B5344",
+       "texte": "0,90 et plus"
+      },
+      {
+       "couleur": "#D5D8DC",
+       "texte": "Pas de données"
+      }
+     ],
+     "questions": [
+      [
+       "Où se trouvent les pays à l’IDH le plus faible ?",
+       "Surtout en Afrique, au sud du Sahara."
+      ],
+      [
+       "Peut-on dire que « le Nord est riche et le Sud est pauvre » ?",
+       "C’est trop simple. L’Australie, le Chili ou le Golfe ont un IDH élevé, et les pays du Sud sont très différents entre eux."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les autres participent aussi, mais à d’autres places. Les pays du Golfe vendent du pétrole et rachètent des clubs de football. Le Bangladesh coud des vêtements. Les [[PMA|pma]], surtout africains, représentent plus d’un habitant de la planète sur huit, mais environ 1 % des exportations mondiales."
+    },
+    {
+     "type": "tableau",
+     "titre": "Quatre façons d’être intégré",
+     "colonnes": [
+      "Exemple",
+      "Rôle"
+     ],
+     "lignes": [
+      [
+       "Commander",
+       "New York, Londres, Tokyo",
+       "Finance, sièges, innovation"
+      ],
+      [
+       "Produire",
+       "Vietnam, Mexique, Maroc",
+       "Usines, sous-traitance"
+      ],
+      [
+       "Fournir",
+       "RD Congo, Chili",
+       "Cobalt, cuivre, produits agricoles"
+      ],
+      [
+       "Rester à l’écart",
+       "Centrafrique, Afghanistan",
+       "Aide, migrations, trafics"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les pays pauvres sont exclus de la mondialisation.",
+     "verdict": "Ils y sont, mais à une place défavorable.",
+     "texte": "La République démocratique du Congo fournit plus des deux tiers du cobalt mondial. Elle est donc au cœur de l’économie numérique. Pourtant, la plupart de ses habitants vivent dans l’extrême pauvreté. La valeur est créée ailleurs, dans le raffinage et la marque. Le problème n’est pas l’absence de liens, mais leur nature."
+    }
+   ]
+  },
+  {
+   "titre": "À l’échelle d’un pays : des portes d’entrée",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les métropoles et les littoraux captent les flux. Elles forment un [[archipel métropolitain mondial|archipel]] : Londres est plus proche de Singapour, en affaires, que de certaines villes du nord de l’Angleterre. En septembre **2026**, un classement des places financières met en tête **New York**, **Londres**, **Hong Kong** et **Singapour**."
+    },
+    {
+     "type": "p",
+     "texte": "Les États construisent des portes d’entrée : ports, aéroports, [[zones franches|zonefranche]]. Au **Mexique**, des usines s’alignent le long de la frontière des États-Unis. En **Inde**, Bangalore conçoit des logiciels à quelques heures de villages sans eau courante. ==L’intégration à la mondialisation creuse souvent l’écart entre les régions d’un même pays.=="
+    },
+    {
+     "type": "p",
+     "texte": "À l’intérieur des villes aussi, l’écart se voit. À Dubaï, 90 % des habitants sont étrangers. Certains vivent dans les tours. Ceux qui les ont construites dorment à plusieurs dans des chambres, à une heure de bus."
+    }
+   ]
+  },
+  {
+   "titre": "Des acteurs qui choisissent leurs lieux",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les firmes comparent les salaires, les impôts, les routes, la stabilité. Leurs [[IDE|ide]] vont d’abord vers les pays riches et l’Asie. Des [[paradis fiscaux|paradis]], comme les îles Caïmans, hébergent des sociétés sans bureaux. Les réseaux illégaux ont eux aussi leur géographie : drogue, déchets, êtres humains."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une adresse, des milliers d’entreprises",
+     "texte": "Aux îles Caïmans, dans la petite ville de George Town, **Ugland House** est un immeuble blanc de cinq étages. Près de 19 000 sociétés y avaient leur adresse officielle en 2008. Le président Obama en plaisanta : « Soit c’est le plus grand bâtiment du monde, soit c’est la plus grande arnaque fiscale. » Personne n’y travaille pour elles. On y trouve surtout un cabinet d’avocats et des boîtes aux lettres.",
+     "fiabilite": "Le chiffre vient d’un rapport officiel du Congrès des États-Unis, publié en 2008."
+    },
+    {
+     "type": "p",
+     "texte": "Les personnes circulent moins librement que les biens. On compte environ 300 millions de migrants internationaux, soit moins de 4 % de l’humanité. ==Le passeport reste l’une des plus fortes inégalités entre les habitants du monde.== Un Français entre sans visa dans plus de 180 pays, un Afghan dans une trentaine."
+    },
+    {
+     "type": "p",
+     "texte": "Rien n’est figé. Le **Vietnam**, ruiné en 1975, est devenu l’un des vingt premiers exportateurs. À l’inverse, une crise ou une guerre peut transformer un carrefour en [[marge|marge]], comme la **Syrie**. ==La place d’un territoire dans la mondialisation dépend de sa situation, mais aussi de choix politiques.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Trois pôles dominent : **Asie de l’Est**, **Amérique du Nord**, **Europe**.",
+  "Les pays pauvres sont intégrés, mais à une place **défavorable**.",
+  "Dans chaque pays, **métropoles** et **littoraux** captent les flux.",
+  "Les **firmes**, les États et les réseaux illégaux choisissent leurs lieux.",
+  "L’intégration **change** avec le temps : le Vietnam, la Syrie."
+ ],
+ "quiz": [
+  {
+   "question": "Quel pays exporte le plus de marchandises en 2025 ?",
+   "reponses": [
+    "Les États-Unis",
+    "La Chine",
+    "L’Allemagne"
+   ],
+   "bonne": 1,
+   "explication": "Elle représente environ 14 % du total mondial."
+  },
+  {
+   "question": "Qu’est-ce qu’un IDE ?",
+   "reponses": [
+    "Un impôt",
+    "Un droit de douane",
+    "Un investissement d’une entreprise à l’étranger"
+   ],
+   "bonne": 2,
+   "explication": "Il sert à créer ou à contrôler une activité."
+  },
+  {
+   "question": "Que fournit surtout la RD Congo à l’industrie mondiale ?",
+   "reponses": [
+    "Du cobalt",
+    "Du pétrole",
+    "Du blé"
+   ],
+   "bonne": 0,
+   "explication": "Il sert notamment aux batteries."
+  },
+  {
+   "question": "Que désigne l’« archipel métropolitain mondial » ?",
+   "reponses": [
+    "Les îles du Pacifique",
+    "Les grandes métropoles reliées entre elles",
+    "Les ports de pêche"
+   ],
+   "bonne": 1,
+   "explication": "Elles échangent plus entre elles qu’avec leur région."
+  }
+ ],
+ "ecrire": "Choisis un pays. Montre, à deux échelles (dans le monde, puis à l’intérieur du pays), quels territoires profitent de la mondialisation et lesquels en restent en marge.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « Dynamiques territoriales, coopérations et tensions dans la mondialisation », géographie, classe de terminale.",
+  "OMC, Perspectives du commerce mondial, 2026.",
+  "HCR, Tendances mondiales 2025, juin 2026.",
+  "Banque mondiale, mise à jour sur la pauvreté, septembre 2026.",
+  "GFCI 40, Z/Yen, septembre 2026.",
+  "GAO (Congrès des États-Unis), rapport GAO-08-778, 2008."
+ ]
+}

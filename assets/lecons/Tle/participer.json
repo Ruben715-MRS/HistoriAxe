@@ -1,0 +1,265 @@
+{
+ "id": "participer",
+ "classe": "Tle",
+ "matiere": "emc",
+ "theme": "Les principes et les espaces du débat démocratique",
+ "titre": "Participer : partis, vote, conventions citoyennes",
+ "resume": "Voter, militer, être tiré au sort, signer une pétition. La démocratie a plusieurs portes d’entrée.",
+ "question": "Comment un citoyen peut-il peser entre deux élections ?",
+ "accroche": "**Paris, décembre 2022.** Un retraité du Gard, une étudiante lilloise, un artisan. Ils n’ont rien demandé : on a tiré leur numéro de téléphone au hasard. Les voilà **184** dans une grande salle, pour vingt-sept jours de travail étalés sur quatre mois. La question : faut-il ouvrir une aide active à mourir ? Au premier jour, beaucoup n’ont pas d’avis. À la fin, les trois quarts disent oui, sous conditions.",
+ "image": {
+  "src": "assets/portraits/pan_us_parks.jpg",
+  "alt": "Portrait de Rosa Parks"
+ },
+ "mots": {
+  "parti": {
+   "mot": "Parti politique",
+   "def": "Association qui propose un programme et présente des candidats aux élections."
+  },
+  "abstention": {
+   "mot": "Abstention",
+   "def": "Fait de ne pas voter alors qu’on est inscrit."
+  },
+  "participative": {
+   "mot": "Démocratie participative",
+   "def": "Moyens donnés aux citoyens de prendre part aux décisions entre deux élections."
+  },
+  "deliberative": {
+   "mot": "Démocratie délibérative",
+   "def": "Idée qu’une décision est légitime si elle suit une discussion informée et égale."
+  },
+  "tirage": {
+   "mot": "Tirage au sort",
+   "def": "Choix au hasard, corrigé pour que le groupe ressemble à la population."
+  },
+  "rip": {
+   "mot": "Référendum d’initiative partagée",
+   "def": "Référendum demandé par un cinquième des parlementaires et un dixième des électeurs."
+  },
+  "societe": {
+   "mot": "Société civile",
+   "def": "Associations, syndicats, ONG et citoyens qui agissent hors de l’État et des partis."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1901",
+   "texte": "Loi sur les associations : la base juridique des partis"
+  },
+  {
+   "date": "1958",
+   "texte": "Article 4 de la Constitution : les partis « concourent à l’expression du suffrage »"
+  },
+  {
+   "date": "1989",
+   "texte": "Porto Alegre, au Brésil, invente le budget participatif"
+  },
+  {
+   "date": "2008",
+   "texte": "Création du référendum d’initiative partagée"
+  },
+  {
+   "date": "2019-2020",
+   "texte": "Convention citoyenne pour le climat"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Voter et militer",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le vote reste l’acte central : une personne, une voix. Les [[partis politiques|parti]] organisent le choix. Ils écrivent des programmes, forment des candidats, contrôlent le gouvernement quand ils sont dans l’opposition. L’article 4 de la Constitution garantit leur liberté. ==Sans partis, l’électeur devrait choisir entre des centaines de personnes sans savoir ce qu’elles défendent.=="
+    },
+    {
+     "type": "p",
+     "texte": "Mais ils attirent peu : 1 à 2 % des Français ont une carte. Et l’[[abstention|abstention]] a grandi pendant quarante ans, surtout chez les jeunes et les plus pauvres. Tous les abstentionnistes ne sont pas indifférents. Certains protestent, d’autres sont mal inscrits."
+    },
+    {
+     "type": "barres",
+     "titre": "La participation au premier tour des législatives",
+     "lignes": [
+      {
+       "nom": "1978",
+       "valeur": 83
+      },
+      {
+       "nom": "1988",
+       "valeur": 66
+      },
+      {
+       "nom": "1997",
+       "valeur": 68
+      },
+      {
+       "nom": "2007",
+       "valeur": 60
+      },
+      {
+       "nom": "2017",
+       "valeur": 49
+      },
+      {
+       "nom": "2022",
+       "valeur": 48
+      },
+      {
+       "nom": "2024",
+       "valeur": 67
+      }
+     ],
+     "source": "Ministère de l’Intérieur. Chiffres arrondis.",
+     "unite": "% des inscrits"
+    },
+    {
+     "type": "p",
+     "texte": "En **2024**, après une dissolution, la participation a bondi. ==Les électeurs reviennent quand ils sentent que le résultat est ouvert et que l’enjeu est clair.=="
+    }
+   ]
+  },
+  {
+   "titre": "Agir entre deux élections",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[société civile|societe]] ne s’arrête jamais. La France compte plus d’un million d’associations. On peut signer une pétition sur le site de l’Assemblée : à 500 000 signatures, elle peut être débattue. En **juillet 2025**, celle d’une étudiante de 23 ans contre une loi agricole en a réuni plus de deux millions."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La dame qui ne voulait pas se lever",
+     "texte": "Le 1er décembre 1955, à Montgomery, aux États-Unis, **Rosa Parks** refuse de céder sa place de bus à un Blanc. On en fait souvent une couturière fatiguée qui a craqué. C’est faux. Elle militait depuis douze ans dans une association, avait suivi un stage de désobéissance civile et connaissait un avocat. Le boycott des bus dure 381 jours. La Cour suprême donne raison aux Noirs. Derrière un geste, il y avait une organisation.",
+     "fiabilite": "Rosa Parks l’a écrit elle-même : « La seule fatigue que j’avais, c’était d’en avoir assez de céder. »"
+    },
+    {
+     "type": "p",
+     "texte": "La [[démocratie participative|participative]] va plus loin. Le **budget participatif**, né à **Porto Alegre** en 1989, laisse les habitants décider d’une partie des dépenses. Des centaines de communes françaises l’ont adopté."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[référendum d’initiative partagée|rip]] existe depuis 2008. Il faut 185 parlementaires, puis environ 4,9 millions de signatures. Aucun n’a jamais abouti. ==Le référendum d’initiative partagée est un droit réel, mais ses conditions le rendent presque inaccessible.=="
+    }
+   ]
+  },
+  {
+   "titre": "Délibérer sans être élu",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[démocratie délibérative|deliberative]] fait un pari : des citoyens ordinaires, bien informés, peuvent proposer des solutions sages. On les choisit par [[tirage au sort|tirage]]. Ils écoutent des experts opposés, discutent, puis votent un rapport."
+    },
+    {
+     "type": "cas",
+     "titre": "À quoi a servi la convention sur la fin de vie ?",
+     "texte": "En avril 2023, 184 citoyens rendent leur avis : 76 % sont favorables à une aide active à mourir, sous conditions. Le gouvernement écrit un projet. La dissolution de 2024 interrompt tout. Le texte revient, passe et repasse entre l’Assemblée et le Sénat, qui est contre. Il est adopté en juillet 2026, contrôlé par le Conseil constitutionnel en août.",
+     "question": "Les citoyens tirés au sort ont-ils fait la loi ?",
+     "reponse": "Non. Ils ont éclairé le débat, et leurs conditions se retrouvent en partie dans le texte. Mais ce sont les élus qui ont voté, amendé et tranché. C’est normal : personne n’a élu les 184, et personne ne peut les sanctionner. Une convention conseille. Le risque, c’est de l’écouter seulement quand elle arrange."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Tirer au sort, c’est antidémocratique.",
+     "verdict": "À Athènes, c’était le cœur de la démocratie.",
+     "texte": "Au Ve siècle avant J.-C., les Athéniens tiraient au sort la plupart de leurs magistrats et leurs jurés. Ils réservaient l’élection aux généraux. Pour Aristote, le sort était démocratique et l’élection plutôt aristocratique, car elle choisit « les meilleurs ». Aujourd’hui, les jurés d’assises sont encore tirés au sort. Mais un tirage au sort ne donne pas de mandat : on ne rend de comptes à personne."
+    },
+    {
+     "type": "tableau",
+     "titre": "Quelle porte choisir ?",
+     "colonnes": [
+      "Force",
+      "Limite"
+     ],
+     "lignes": [
+      [
+       "Vote",
+       "Tout le monde compte autant",
+       "Rare, et pour un programme entier"
+      ],
+      [
+       "Parti, syndicat",
+       "Agit dans la durée",
+       "Peu de membres"
+      ],
+      [
+       "Pétition",
+       "Rapide",
+       "Ne décide rien"
+      ],
+      [
+       "Convention",
+       "Avis réfléchi",
+       "Choisie et écoutée par le pouvoir"
+      ],
+      [
+       "Budget participatif",
+       "Résultat visible",
+       "Petites sommes, public d’habitués"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Ces moyens se complètent. ==La participation ne remplace pas l’élection : elle l’éclaire, la surveille et la prolonge.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les **partis** organisent le choix ; l’**article 4** protège leur liberté.",
+  "L’**abstention** a grandi, mais recule quand l’enjeu est fort (2024).",
+  "**Démocratie participative** : pétitions, budgets participatifs.",
+  "**Convention citoyenne** : tirage au sort, information, avis. Les élus décident.",
+  "**RIP** : possible depuis 2008, jamais abouti."
+ ],
+ "quiz": [
+  {
+   "question": "Que fait une convention citoyenne ?",
+   "reponses": [
+    "Elle vote la loi",
+    "Elle rend un avis après discussion",
+    "Elle élit le président"
+   ],
+   "bonne": 1,
+   "explication": "Le Parlement garde la décision."
+  },
+  {
+   "question": "Où est né le budget participatif ?",
+   "reponses": [
+    "À Porto Alegre",
+    "À Paris",
+    "À Athènes"
+   ],
+   "bonne": 0,
+   "explication": "En 1989, au Brésil."
+  },
+  {
+   "question": "Combien de référendums d’initiative partagée ont abouti ?",
+   "reponses": [
+    "Trois",
+    "Un",
+    "Aucun"
+   ],
+   "bonne": 2,
+   "explication": "Il faut près de cinq millions de signatures."
+  },
+  {
+   "question": "Que dit l’article 4 de la Constitution ?",
+   "reponses": [
+    "Le vote est obligatoire",
+    "Les partis se forment librement",
+    "Les députés sont tirés au sort"
+   ],
+   "bonne": 1,
+   "explication": "Ils doivent respecter la souveraineté nationale et la démocratie."
+  }
+ ],
+ "ecrire": "Ton lycée te confie 3 000 euros. Invente une procédure pour décider de leur usage : qui propose, qui discute, qui tranche ?",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique, classe de terminale (BO n° 24 du 13 juin 2024).",
+  "Livret d’accompagnement du programme d’EMC, terminale, Éduscol, 2026.",
+  "Convention citoyenne sur la fin de vie, rapport, avril 2023 (CESE).",
+  "Loi n° 2026-794 du 18 août 2026, Légifrance ; Conseil constitutionnel, décision n° 2026-910 DC.",
+  "Ministère de l’Intérieur, résultats des élections législatives.",
+  "Rosa Parks, Mon histoire, 1992.",
+  "Image d’ouverture : Rosa Parks."
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "id": "ue-cohesion-competitivite",
+ "classe": "Tle",
+ "matiere": "geographie",
+ "theme": "L’Union européenne dans la mondialisation : des dynamiques complexes",
+ "titre": "L’Union européenne : entre compétitivité et cohésion des territoires",
+ "resume": "Aider les régions pauvres ou miser sur les plus fortes ? L’Union essaie de faire les deux.",
+ "question": "Comment l’Union réduit-elle les écarts entre ses régions tout en restant dans la course mondiale ?",
+ "accroche": "**Bucarest, Roumanie.** En l’an 2000, un habitant de la capitale roumaine était bien plus pauvre qu’un Lillois. Aujourd’hui, sa région dépasse largement la moyenne européenne. Les bureaux de verre poussent, le métro s’étend avec de l’argent de Bruxelles. À trois heures de route, des villages se vident. Les parents travaillent en Italie, les grands-parents gardent les enfants. L’Europe a réussi. Pas pour tout le monde.",
+ "image": {
+  "src": "assets/portraits/pan_fr_monnet.jpg",
+  "alt": "Portrait de Jean Monnet"
+ },
+ "mots": {
+  "cohesion": {
+   "mot": "Politique de cohésion",
+   "def": "Politique qui aide les régions en retard à rattraper les autres."
+  },
+  "feder": {
+   "mot": "FEDER",
+   "def": "Fonds européen de développement régional. Il finance routes, réseaux, recherche ou rénovation."
+  },
+  "pac": {
+   "mot": "PAC",
+   "def": "Politique agricole commune. Elle soutient les revenus des agriculteurs et des pratiques agricoles."
+  },
+  "competitivite": {
+   "mot": "Compétitivité",
+   "def": "Capacité à vendre face à la concurrence, par le prix ou par la qualité."
+  },
+  "dorsale": {
+   "mot": "Dorsale européenne",
+   "def": "Axe très peuplé et très riche, de Londres à Milan."
+  },
+  "pacte": {
+   "mot": "Pacte vert",
+   "def": "Plan européen pour atteindre la neutralité carbone en 2050."
+  },
+  "concurrence": {
+   "mot": "Concurrence fiscale",
+   "def": "Situation où des États baissent leurs impôts pour attirer des entreprises."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1986",
+   "texte": "La cohésion entre dans les traités"
+  },
+  {
+   "date": "Environ 1 %",
+   "texte": "Part de la richesse de l’Union consacrée à son budget commun"
+  },
+  {
+   "date": "Environ deux tiers",
+   "texte": "Part du budget 2021-2027 consacrée à l’agriculture et à la cohésion"
+  },
+  {
+   "date": "68 à 239",
+   "texte": "PIB par habitant des pays en 2025, pour une moyenne de 100"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un espace riche, mais très inégal",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "La richesse dans l’Union en 2025",
+     "src": "assets/lecons/3e/richesse-ue.svg",
+     "alt": "Carte. Les pays les plus riches par habitant sont l’Irlande, le Luxembourg et les Pays-Bas, puis l’Allemagne, l’Autriche, la Suède et le Danemark. Les moins riches sont à l’est et au sud-est, comme la Bulgarie et la Grèce.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Données : Eurostat, via l’Insee.",
+     "legende": "PIB par habitant, en tenant compte des prix. Moyenne de l’Union = 100.",
+     "cle": [
+      {
+       "couleur": "#DDF0E9",
+       "texte": "Moins de 75"
+      },
+      {
+       "couleur": "#A9D8C8",
+       "texte": "De 75 à 90"
+      },
+      {
+       "couleur": "#68B39B",
+       "texte": "De 90 à 105 (France : 98)"
+      },
+      {
+       "couleur": "#2F8570",
+       "texte": "De 105 à 130"
+      },
+      {
+       "couleur": "#0B5344",
+       "texte": "Plus de 130"
+      }
+     ],
+     "questions": [
+      [
+       "Où se trouvent les pays les moins riches ?",
+       "Surtout à l’est et au sud-est de l’Union."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’Union compte 450 millions d’habitants et pèse environ un sixième de l’économie mondiale. Mais les écarts sont grands. En **2025**, pour une moyenne de 100, le **Luxembourg** atteint 239, la **Bulgarie** et la **Grèce** 68. ==Les écarts de richesse sont plus forts entre les régions qu’entre les pays.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le cœur suit la [[dorsale européenne|dorsale]], de la Randstad au nord de l’Italie par la vallée du Rhin. Les métropoles, comme **Paris**, **Munich** ou **Varsovie**, dépassent partout leur région. À l’est et au sud, dans les outre-mer français aussi, un quart des régions ou davantage reste sous 75 % de la moyenne. Ce sont les régions « moins développées »."
+    }
+   ]
+  },
+  {
+   "titre": "Aider : cohésion et agriculture",
+   "blocs": [
+    {
+     "type": "citation",
+     "texte": "L’Union vise à réduire l’écart entre les niveaux de développement des diverses régions et le retard des régions les moins favorisées.",
+     "source": "Traité sur le fonctionnement de l’Union européenne, article 174."
+    },
+    {
+     "type": "p",
+     "texte": "La [[politique de cohésion|cohesion]] prend environ un tiers du budget. Le [[FEDER|feder]] et d’autres fonds paient une part des projets : lignes de tramway, formations, réseaux d’eau. La Pologne en a reçu le plus. ==La politique de cohésion ne donne pas de l’argent aux habitants : elle finance des projets avec les États et les régions.=="
+    },
+    {
+     "type": "p",
+     "texte": "La [[PAC|pac]], créée en **1962**, prend un autre tiers. Elle devait nourrir l’Europe. Elle soutient maintenant les revenus et, de plus en plus, l’environnement. Mais les aides dépendent surtout de la surface. Les grandes fermes touchent donc bien plus que les petites."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une montagne de beurre et trois vaches",
+     "texte": "Dans les années 1980, la PAC garantit des prix élevés. Résultat : on produit trop. L’Europe stocke plus d’un million de tonnes de beurre dans des frigos géants, et un « lac » de vin. Elle paie le stockage, puis vend à prix cassé à l’URSS. En 1984, elle impose des quotas de lait. Les éleveurs, eux, savent se faire entendre : en février 1971, à Bruxelles, ils avaient fait monter trois vaches jusqu’à la salle de réunion des ministres.",
+     "fiabilite": "Les stocks, les quotas et la visite des vaches sont bien documentés, photos à l’appui."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La France donne à l’Europe et n’en reçoit rien.",
+     "verdict": "Elle verse plus qu’elle ne reçoit, mais elle reçoit beaucoup.",
+     "texte": "La France est un contributeur net : l’écart est de plusieurs milliards d’euros par an. Elle est aussi le premier bénéficiaire de la PAC, avec environ 9 milliards par an. Et le budget ne dit pas tout. Vendre sans droits de douane à 450 millions de voisins rapporte, selon les économistes, bien plus que la contribution ne coûte."
+    }
+   ]
+  },
+  {
+   "titre": "Innover et relier",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour rester dans la course, l’Union soutient la recherche avec **Horizon Europe**, doté de 95 milliards d’euros. **Airbus**, les satellites **Galileo** ou les vaccins contre le Covid montrent ce qu’on peut faire ensemble. Elle finance aussi des liaisons : le tunnel **Lyon-Turin**, le train **Rail Baltica** entre Varsovie et Tallinn."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[pacte vert|pacte]] veut une Europe neutre en carbone en **2050**. Mais en 2024, un rapport de l’Italien **Mario Draghi** sonne l’alarme : l’Europe prend du retard sur les États-Unis et la Chine, faute d’investir. Le mot d’ordre devient [[compétitivité|competitivite]]."
+    },
+    {
+     "type": "cas",
+     "titre": "À qui donner l’argent ?",
+     "texte": "Les pays négocient le budget de 2028 à 2034. La Commission propose de réunir l’agriculture et la cohésion dans une même enveloppe par pays, et de créer un grand fonds pour l’industrie. Des régions, des agriculteurs et des députés européens protestent.",
+     "question": "Quel est le vrai choix derrière cette dispute ?",
+     "reponse": "D’un côté, la solidarité : aider les territoires en retard, sinon ils décrochent et votent contre l’Europe. De l’autre, l’efficacité : concentrer l’argent là où se trouvent les laboratoires et les usines, au risque d’enrichir les plus riches. La défense et l’aide à l’Ukraine réclament aussi leur part. Le gâteau grossit moins vite que les demandes."
+    },
+    {
+     "type": "p",
+     "texte": "Les États ne jouent pas toujours collectif. L’Irlande a attiré Apple et Google par la [[concurrence fiscale|concurrence]]. ==L’Union est à la fois un espace de solidarité et un espace de concurrence entre ses propres membres.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux logiques, une même Union",
+     "colonnes": [
+      "Outils",
+      "Territoires qui en profitent d’abord"
+     ],
+     "lignes": [
+      [
+       "Cohésion",
+       "FEDER, Fonds social, PAC",
+       "Est, sud, campagnes, outre-mer"
+      ],
+      [
+       "Compétitivité",
+       "Horizon Europe, réseaux de transport",
+       "Métropoles, grandes universités, littoraux du nord-ouest"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le rattrapage existe : la Pologne était à moins de la moitié de la moyenne européenne en 2000, elle en atteint aujourd’hui environ 80 %. ==La cohésion rapproche les pays, tandis que les écarts entre métropoles et campagnes se maintiennent ou se creusent.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’Union est riche mais **inégale** : de 68 à 239 pour une moyenne de 100.",
+  "**Cohésion** et **PAC** : environ deux tiers du budget 2021-2027.",
+  "**Compétitivité** : recherche, transports, **pacte vert**.",
+  "Les États s’aident et se **concurrencent** à la fois.",
+  "Les pays de l’Est **rattrapent**, les écarts internes demeurent."
+ ],
+ "quiz": [
+  {
+   "question": "À quoi sert la politique de cohésion ?",
+   "reponses": [
+    "À payer l’armée",
+    "À aider les régions en retard",
+    "À fixer les impôts"
+   ],
+   "bonne": 1,
+   "explication": "Elle finance des projets avec les régions."
+  },
+  {
+   "question": "Quel programme finance la recherche ?",
+   "reponses": [
+    "Horizon Europe",
+    "Frontex",
+    "Erasmus"
+   ],
+   "bonne": 0,
+   "explication": "Il dispose d’environ 95 milliards d’euros pour 2021-2027."
+  },
+  {
+   "question": "Qu’est-ce que la dorsale européenne ?",
+   "reponses": [
+    "Une chaîne de montagnes",
+    "Un gazoduc",
+    "Un axe riche et peuplé"
+   ],
+   "bonne": 2,
+   "explication": "Elle va de Londres à Milan par la vallée du Rhin."
+  },
+  {
+   "question": "Quel pays est le premier bénéficiaire de la PAC ?",
+   "reponses": [
+    "La France",
+    "Le Luxembourg",
+    "La Suède"
+   ],
+   "bonne": 0,
+   "explication": "Elle a la plus grande surface agricole de l’Union."
+  }
+ ],
+ "ecrire": "Cherche un équipement près de chez toi financé par l’Union européenne. Explique s’il relève plutôt de la cohésion ou de la compétitivité.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de terminale générale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol « L’Union européenne dans la mondialisation : des dynamiques complexes », géographie, classe de terminale.",
+  "Eurostat, PIB par habitant en standards de pouvoir d’achat, 2025.",
+  "Traité sur le fonctionnement de l’Union européenne, article 174.",
+  "Mario Draghi, L’Avenir de la compétitivité européenne, septembre 2024.",
+  "Conseil de l’Union européenne, cadre de négociation du budget 2028-2034, 2026.",
+  "Image d’ouverture : Jean Monnet."
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "id": "deliberer-institutions",
+ "classe": "Tle",
+ "matiere": "emc",
+ "theme": "La délibération dans les institutions",
+ "titre": "Délibérer dans les institutions : comment naît une décision",
+ "resume": "La navette, les amendements, le 49.3, la censure. Suis un budget dans les couloirs du Parlement.",
+ "question": "Comment des élus en désaccord finissent-ils par décider ?",
+ "accroche": "**Assemblée nationale, 2 février 2026, en fin de journée.** Le budget de l’année devait être voté avant le 31 décembre. On est en février. Le Premier ministre avait promis de ne pas utiliser l’**article 49.3**. Il l’a fait. Deux motions de censure sont mises aux voix. Elles échouent. Le budget est adopté, sans que les députés l’aient approuvé par un vote. Est-ce encore une délibération ?",
+ "image": {
+  "src": "assets/portraits/pan_dach_weber.jpg",
+  "alt": "Portrait du sociologue Max Weber"
+ },
+ "mots": {
+  "deliberation": {
+   "mot": "Délibération",
+   "def": "Discussion organisée qui aboutit à une décision."
+  },
+  "amendement": {
+   "mot": "Amendement",
+   "def": "Modification proposée à un texte de loi."
+  },
+  "navette": {
+   "mot": "Navette",
+   "def": "Va-et-vient d’un texte entre l’Assemblée nationale et le Sénat."
+  },
+  "cmp": {
+   "mot": "Commission mixte paritaire",
+   "def": "Sept députés et sept sénateurs qui cherchent un texte commun."
+  },
+  "engagement": {
+   "mot": "Article 49.3",
+   "def": "Article de la Constitution : un texte est adopté sans vote, sauf si une motion de censure est votée."
+  },
+  "censure": {
+   "mot": "Motion de censure",
+   "def": "Vote par lequel les députés renversent le gouvernement."
+  },
+  "compromis": {
+   "mot": "Compromis",
+   "def": "Accord où chacun abandonne une partie de ce qu’il voulait."
+  }
+ },
+ "reperes": [
+  {
+   "date": "577",
+   "texte": "Députés. La majorité absolue est de 289 voix"
+  },
+  {
+   "date": "348",
+   "texte": "Sénateurs"
+  },
+  {
+   "date": "70 jours",
+   "texte": "Délai donné au Parlement pour voter le budget"
+  },
+  {
+   "date": "4 décembre 2024",
+   "texte": "Censure du gouvernement Barnier"
+  },
+  {
+   "date": "19 février 2026",
+   "texte": "Promulgation du budget 2026"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Du projet à la loi",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "De l’idée à la loi",
+     "src": "assets/lecons/3e/chemin-loi.svg",
+     "alt": "Schéma. Un projet du gouvernement ou une proposition d’un parlementaire est débattu à l’Assemblée nationale et au Sénat. Le texte fait la navette. Le Conseil constitutionnel peut le vérifier. Le président le promulgue, puis il paraît au Journal officiel.",
+     "credit": "Schéma : HistoriAxe.",
+     "legende": "En cas de désaccord, le gouvernement peut demander à l’Assemblée nationale de décider en dernier.",
+     "questions": [
+      [
+       "Quelle est la différence entre un projet et une proposition de loi ?",
+       "Le projet vient du gouvernement, la proposition vient d’un député ou d’un sénateur."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Un texte vient du gouvernement (**projet** de loi) ou d’un parlementaire (**proposition** de loi). Une commission l’étudie. Puis vient la séance publique. Chaque [[amendement|amendement]] est défendu, combattu, voté. La [[navette|navette]] recommence de l’autre côté, au **Sénat**. En cas de désaccord, une [[commission mixte paritaire|cmp]] tente un accord. À la fin, l’Assemblée peut avoir le dernier mot."
+    },
+    {
+     "type": "p",
+     "texte": "Cette [[délibération|deliberation]] paraît lente. C’est voulu. ==La lenteur de la loi protège contre la colère d’un jour.== Les débats sont publics et écrits mot à mot dans le **Journal officiel**. L’opposition a des droits : temps de parole, présidence de la commission des finances, saisine du **Conseil constitutionnel** à soixante députés ou sénateurs."
+    }
+   ]
+  },
+  {
+   "titre": "Compter les voix",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Quelle majorité pour quelle décision ?",
+     "src": "assets/lecons/Tle/majorites.svg",
+     "alt": "Schéma. Pour une loi ordinaire, la majorité des votes exprimés suffit. Pour une motion de censure, il faut 289 voix sur 577 députés. Pour réviser la Constitution au Congrès, il faut les trois cinquièmes des votes exprimés.",
+     "credit": "Schéma : HistoriAxe, d’après la Constitution de 1958.",
+     "questions": [
+      [
+       "Un député absent compte-t-il de la même façon dans les deux premiers cas ?",
+       "Non. Pour une loi, il ne change pas le calcul. Pour une censure, son absence aide le gouvernement, car il faut 289 voix quoi qu’il arrive."
+      ],
+      [
+       "Pourquoi demander trois cinquièmes pour la Constitution ?",
+       "Pour qu’une simple majorité du moment ne puisse pas changer seule les règles du jeu."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Depuis **2024**, aucun camp n’a 289 députés. Chaque texte demande une nouvelle addition. ==Sans majorité, gouverner oblige à négocier, ou à passer en force.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une montagne d’amendements",
+     "texte": "Quand l’opposition veut ralentir un texte, elle dépose des amendements par milliers. En **2006**, contre la privatisation de Gaz de France, on en compte plus de **137 000**, un record. Imprimés, ils forment des piles hautes comme un homme autour du président de l’Assemblée. En examiner un par minute, jour et nuit, aurait pris trois mois. La plupart ont fini par être retirés. L’obstruction gagne du temps, elle gagne rarement le vote.",
+     "fiabilite": "Le nombre d’amendements est officiel, et la scène a été photographiée."
+    }
+   ]
+  },
+  {
+   "titre": "Étude de cas : voter le budget",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La **loi de finances** autorise les impôts et les dépenses. Sans elle, l’État peut seulement lever l’impôt et payer l’essentiel. Le Parlement a **70 jours**. En octobre **2025**, le Premier ministre **Sébastien Lecornu** annonce qu’il renonce au 49.3. Les discussions durent. Les socialistes obtiennent des concessions. Mais aucun texte ne réunit une majorité."
+    },
+    {
+     "type": "p",
+     "texte": "En janvier **2026**, il utilise finalement l’[[article 49.3|engagement]]. Les députés peuvent répondre par une [[motion de censure|censure]]. Elles sont toutes rejetées. La même scène s’est rejouée en **décembre 2026** pour le budget 2027."
+    },
+    {
+     "type": "tableau",
+     "titre": "Le 49.3 en débat",
+     "colonnes": [
+      "Pour",
+      "Contre"
+     ],
+     "lignes": [
+      [
+       "Le texte",
+       "Il évite le blocage de l’État",
+       "Les députés ne votent pas dessus"
+      ],
+      [
+       "Le droit",
+       "Il figure dans la Constitution",
+       "Légal ne veut pas dire accepté"
+      ],
+      [
+       "Le contrôle",
+       "Les députés gardent la censure",
+       "Censurer est plus risqué que dire non"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "Avec le 49.3, le gouvernement peut faire ce qu’il veut.",
+     "verdict": "Il joue sa survie.",
+     "texte": "Si 289 députés votent la censure, le texte tombe et le gouvernement aussi. C’est arrivé à Michel Barnier le 4 décembre 2024, sur le budget de la Sécurité sociale. Depuis 2008, l’article ne peut servir que pour les budgets et pour un seul autre texte par session. C’est donc une arme puissante, mais limitée et dangereuse pour celui qui s’en sert."
+    },
+    {
+     "type": "cas",
+     "titre": "Faut-il parfois céder ?",
+     "texte": "Une députée a promis de ne jamais voter une hausse d’impôt. On lui propose un marché : si elle accepte une petite hausse, son groupe obtient 2 000 postes dans les écoles. Ses électeurs l’attendent au marché samedi.",
+     "question": "Trahit-elle sa promesse ?",
+     "reponse": "Max Weber distinguait deux attitudes. L’éthique de conviction : rester fidèle à ses principes, quoi qu’il en coûte. L’éthique de responsabilité : répondre des conséquences de ses choix. Un élu a besoin des deux. Un compromis n’est pas une trahison s’il est public, expliqué et si chacun y gagne quelque chose. Aux électeurs, ensuite, de juger."
+    },
+    {
+     "type": "p",
+     "texte": "L’Allemagne ou les Pays-Bas gouvernent en coalition depuis des décennies. Ils signent des contrats de plusieurs centaines de pages. La France a moins l’habitude du [[compromis|compromis]]. ==Un compromis n’est pas une faiblesse : c’est la façon dont une société divisée décide sans violence.=="
+    },
+    {
+     "type": "p",
+     "texte": "Reste le contrôle. Le **Conseil constitutionnel** peut annuler un article. Les citoyens peuvent contester devant le juge. ==En démocratie, une décision n’est jamais tout à fait la fin de la discussion.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La loi naît d’un **va-et-vient** entre Assemblée et Sénat, avec des **amendements**.",
+  "**289** voix : majorité absolue à l’Assemblée.",
+  "**49.3** : adoption sans vote, sauf **censure**.",
+  "Sans majorité depuis **2024**, il faut des **compromis**.",
+  "Le **Conseil constitutionnel** contrôle la loi."
+ ],
+ "quiz": [
+  {
+   "question": "Que se passe-t-il si une motion de censure est votée ?",
+   "reponses": [
+    "Le président démissionne",
+    "Le gouvernement est renversé",
+    "Le Sénat est dissous"
+   ],
+   "bonne": 1,
+   "explication": "C’est arrivé en 1962 et en 2024."
+  },
+  {
+   "question": "À quoi sert la commission mixte paritaire ?",
+   "reponses": [
+    "À trouver un texte commun",
+    "À élire les juges",
+    "À compter les votes"
+   ],
+   "bonne": 0,
+   "explication": "Elle réunit sept députés et sept sénateurs."
+  },
+  {
+   "question": "Combien de voix faut-il pour censurer ?",
+   "reponses": [
+    "La moitié des présents",
+    "577",
+    "289"
+   ],
+   "bonne": 2,
+   "explication": "Seuls les votes pour la censure sont comptés."
+  },
+  {
+   "question": "Que vote-t-on dans une loi de finances ?",
+   "reponses": [
+    "Les impôts et les dépenses de l’État",
+    "Les traités",
+    "Le salaire minimum"
+   ],
+   "bonne": 0,
+   "explication": "Le Parlement a 70 jours pour l’examiner."
+  }
+ ],
+ "ecrire": "En classe, simulez un budget : trois groupes, aucune majorité, 100 points à répartir entre école, santé, armée et climat. Note ce que chacun a cédé.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique, classe de terminale (BO n° 24 du 13 juin 2024).",
+  "Livret d’accompagnement du programme d’EMC, terminale, Éduscol, 2026.",
+  "Constitution du 4 octobre 1958, articles 39 à 49 et 89.",
+  "LCP, « Le budget 2026 définitivement adopté », février 2026.",
+  "Assemblée nationale, fiches de synthèse sur la procédure législative.",
+  "Max Weber, Le Savant et le Politique, 1919.",
+  "Image d’ouverture : Max Weber."
+ ]
+}
