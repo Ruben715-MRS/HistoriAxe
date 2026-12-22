@@ -1,0 +1,227 @@
+{
+ "id": "union-europeenne",
+ "classe": "3e",
+ "matiere": "geographie",
+ "theme": "La France et l’Union européenne",
+ "titre": "L’Union européenne, un nouveau territoire de référence",
+ "resume": "Vingt-sept pays forment un territoire commun, avec des différences de richesse et des frontières qu’on traverse chaque jour.",
+ "question": "En quoi l’Union européenne est-elle aussi notre territoire ?",
+ "accroche": "**Strasbourg, ligne D du tramway**. Une dame tient un panier de courses, un étudiant révise, un ouvrier regarde l’heure. Le tram s’engage sur un pont, passe au-dessus du Rhin. Deux minutes plus tard, les panneaux sont en allemand : on est à **Kehl**. Personne n’a montré de passeport. C’est le même ticket.",
+ "mots": {
+  "ue": {
+   "mot": "Union européenne",
+   "def": "Ensemble de 27 États qui ont des règles, un Parlement et un budget communs."
+  },
+  "schengen": {
+   "mot": "Espace Schengen",
+   "def": "Ensemble de pays entre lesquels on circule en principe sans contrôle aux frontières."
+  },
+  "pib": {
+   "mot": "PIB par habitant",
+   "def": "Richesse produite en un an dans un pays, divisée par son nombre d’habitants."
+  },
+  "cohesion": {
+   "mot": "Politique de cohésion",
+   "def": "Aides de l’Union européenne pour réduire les écarts entre régions."
+  },
+  "frontalier": {
+   "mot": "Travailleur frontalier",
+   "def": "Personne qui habite dans un pays et travaille dans le pays voisin."
+  },
+  "transfrontalier": {
+   "mot": "Transfrontalier",
+   "def": "Qui se trouve des deux côtés d’une frontière."
+  },
+  "dorsale": {
+   "mot": "Dorsale européenne",
+   "def": "Espace très peuplé et très riche, de Londres à Milan, en passant par la vallée du Rhin."
+  }
+ },
+ "reperes": [
+  {
+   "date": "27",
+   "texte": "États membres"
+  },
+  {
+   "date": "Environ 450 millions",
+   "texte": "d’habitants"
+  },
+  {
+   "date": "21",
+   "texte": "pays utilisent l’euro en 2026"
+  },
+  {
+   "date": "24",
+   "texte": "langues officielles"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un territoire commun",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’[[Union européenne|ue]] n’est pas un pays, mais elle est plus qu’une simple alliance. ==Un citoyen de l’Union peut voyager, étudier, travailler et vivre dans les 27 pays membres.== Dans l’[[espace Schengen|schengen]], il franchit en principe les frontières sans contrôle. Mais des pays, dont la France, ont rétabli des contrôles ces dernières années."
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’Union européenne, la zone euro et l’espace Schengen, c’est pareil.",
+     "verdict": "Faux.",
+     "texte": "Ce sont trois ensembles différents. Le Danemark est dans l’Union, mais garde sa couronne. L’Irlande a l’euro, mais n’est pas dans l’espace Schengen. La Suisse et la Norvège sont dans Schengen, mais pas dans l’Union."
+    },
+    {
+     "type": "p",
+     "texte": "Le territoire de l’Union change. Le Royaume-Uni est parti en 2020. Plusieurs pays veulent entrer : le **Monténégro** est le plus avancé, l’**Ukraine** et la **Moldavie** négocient."
+    }
+   ]
+  },
+  {
+   "titre": "Un territoire de contrastes",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "La richesse dans l’Union en 2025",
+     "src": "assets/lecons/3e/richesse-ue.svg",
+     "alt": "Carte. Les pays les plus riches par habitant sont l’Irlande, le Luxembourg et les Pays-Bas, puis l’Allemagne, l’Autriche, la Suède et le Danemark. Les moins riches sont à l’est et au sud-est, comme la Bulgarie et la Grèce.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Données : Eurostat, via l’Insee.",
+     "legende": "PIB par habitant, en tenant compte des prix. Moyenne de l’Union = 100.",
+     "cle": [
+      {
+       "couleur": "#DDF0E9",
+       "texte": "Moins de 75"
+      },
+      {
+       "couleur": "#A9D8C8",
+       "texte": "De 75 à 90"
+      },
+      {
+       "couleur": "#68B39B",
+       "texte": "De 90 à 105 (France : 98)"
+      },
+      {
+       "couleur": "#2F8570",
+       "texte": "De 105 à 130"
+      },
+      {
+       "couleur": "#0B5344",
+       "texte": "Plus de 130"
+      }
+     ],
+     "questions": [
+      [
+       "Où se trouvent les pays les moins riches ?",
+       "Surtout à l’est et au sud-est de l’Union."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le [[PIB par habitant|pib]] varie de 68 en Bulgarie et en Grèce à 239 au Luxembourg. L’Irlande et le Luxembourg sont des cas à part : de grandes entreprises étrangères y gonflent les chiffres. ==Les régions les plus riches de l’Union se trouvent surtout au centre et au nord-ouest, et dans les capitales.== La [[dorsale européenne|dorsale]] réunit de grands ports, comme Rotterdam, et des villes comme Francfort ou Milan."
+    },
+    {
+     "type": "p",
+     "texte": "L’Union aide les régions en retard avec sa [[politique de cohésion|cohesion]] : routes, universités, réseaux d’eau. La Pologne, par exemple, est passée de la moitié de la moyenne européenne vers 2004 à 81 en 2025."
+    }
+   ]
+  },
+  {
+   "titre": "Vivre et travailler à la frontière",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Le Rhin supérieur : trois pays, une région",
+     "src": "assets/lecons/3e/rhin-superieur.svg",
+     "alt": "Carte. Le Rhin sépare la France et l’Allemagne, puis rejoint la Suisse à Bâle. Strasbourg et Kehl se font face. Des flèches montrent les travailleurs qui vont de France vers la Suisse et l’Allemagne.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Tracé du Rhin simplifié.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "Le Rhin"
+      },
+      {
+       "couleur": "#6B2A63",
+       "texte": "Flèches : travailleurs frontaliers venus de France"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi les flèches partent-elles surtout de la France ?",
+       "Les salaires sont plus élevés en Suisse, et l’industrie allemande embauche."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Plusieurs centaines de milliers de personnes habitent en France et travaillent chez le voisin, surtout en Suisse et au Luxembourg. ==Une région transfrontalière partage des transports, des emplois et des projets de part et d’autre d’une frontière.== Le nombre de [[travailleurs frontaliers|frontalier]] a augmenté de plus d’un quart entre 2010 et 2021."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un pont, deux noms",
+     "texte": "Le pont du tram entre Strasbourg et Kehl, ouvert en 2017, porte le nom de Beatus Rhenanus. C’était un savant alsacien de la Renaissance, né à Sélestat, qui écrivait en latin à des amis de toute l’Europe. Un tram roulait déjà entre les deux villes au début du XXe siècle, avant que les guerres ne coupent la ligne.",
+     "fiabilite": "Attesté par la Ville et la Compagnie des transports strasbourgeois."
+    },
+    {
+     "type": "p",
+     "texte": "Ces espaces [[transfrontaliers|transfrontalier]] ont aussi des difficultés : routes embouteillées et logements chers, parce que les frontaliers gagnent plus que leurs voisins."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’**Union européenne** compte **27 États** et environ 450 millions d’habitants.",
+  "**Union**, **zone euro** et **espace Schengen** sont trois ensembles différents.",
+  "L’Union a de forts **contrastes** de richesse, qu’elle essaie de réduire par des aides.",
+  "Dans les **régions transfrontalières**, comme autour du Rhin, on passe la frontière chaque jour."
+ ],
+ "quiz": [
+  {
+   "question": "Combien d’États l’Union européenne compte-t-elle ?",
+   "reponses": [
+    "21",
+    "27",
+    "50"
+   ],
+   "bonne": 1,
+   "explication": "Depuis le départ du Royaume-Uni en 2020."
+  },
+  {
+   "question": "Quel pays est dans l’espace Schengen mais pas dans l’Union ?",
+   "reponses": [
+    "La Suisse",
+    "L’Irlande",
+    "La Pologne"
+   ],
+   "bonne": 0,
+   "explication": "La Norvège est dans le même cas."
+  },
+  {
+   "question": "À quoi sert la politique de cohésion ?",
+   "reponses": [
+    "À fermer les frontières",
+    "À choisir une langue commune",
+    "À aider les régions moins riches"
+   ],
+   "bonne": 2,
+   "explication": "Elle finance des routes, des écoles, des réseaux."
+  },
+  {
+   "question": "Qu’est-ce qu’un travailleur frontalier ?",
+   "reponses": [
+    "Un douanier",
+    "Une personne qui travaille dans le pays voisin",
+    "Un chauffeur routier"
+   ],
+   "bonne": 1,
+   "explication": "Beaucoup vont de France en Suisse ou au Luxembourg."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : montre que l’Union européenne est un territoire commun, mais plein de contrastes. Utilise la carte des richesses et l’exemple du Rhin supérieur.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « La France et l’Union européenne ».",
+  "Insee et Eurostat, PIB par habitant dans l’Union européenne en 2025 (données de juin 2026).",
+  "Géoconfluences, « Les élargissements de l’Union européenne ».",
+  "Ville de Strasbourg, extension de la ligne de tram D vers Kehl."
+ ]
+}

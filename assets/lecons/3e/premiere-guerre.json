@@ -1,0 +1,247 @@
+{
+ "id": "premiere-guerre",
+ "classe": "3e",
+ "matiere": "histoire",
+ "theme": "L’Europe, un théâtre majeur des guerres totales (1914-1945)",
+ "titre": "Civils et militaires dans la Première Guerre mondiale",
+ "resume": "De 1914 à 1918, la guerre mobilise tout : les soldats, les usines, les familles. Elle fait près de dix millions de morts au combat.",
+ "question": "Pourquoi dit-on que la Première Guerre mondiale est une guerre totale ?",
+ "accroche": "**Sarajevo, 28 juin 1914**. L’héritier de l’empire d’Autriche-Hongrie, **François-Ferdinand**, visite la ville en voiture. Son chauffeur se trompe de rue et s’arrête. Un étudiant de 19 ans, Gavrilo Princip, se trouve juste là. Il tire deux fois. Cinq semaines plus tard, presque toute l’Europe est en guerre.",
+ "image": {
+  "src": "assets/portraits/pan_fr_clemenceau.jpg",
+  "alt": "Photographie : Georges Clemenceau, crâne dégarni et grosse moustache blanche, en 1904"
+ },
+ "mots": {
+  "alliance": {
+   "mot": "Alliance",
+   "def": "Accord entre des États qui promettent de s’aider en cas de guerre."
+  },
+  "totale": {
+   "mot": "Guerre totale",
+   "def": "Guerre qui utilise toutes les forces d’un pays : ses soldats, son économie, sa science et le moral de sa population."
+  },
+  "tranchee": {
+   "mot": "Tranchée",
+   "def": "Fossé creusé dans la terre, où les soldats vivent et se protègent des tirs."
+  },
+  "front": {
+   "mot": "Front",
+   "def": "Ligne où les armées ennemies se font face."
+  },
+  "arriere": {
+   "mot": "L’arrière",
+   "def": "Les régions éloignées des combats, où vivent les civils."
+  },
+  "propagande": {
+   "mot": "Propagande",
+   "def": "Messages répétés pour faire adopter une idée à toute une population."
+  },
+  "genocide": {
+   "mot": "Génocide",
+   "def": "Extermination organisée d’un peuple ou d’un groupe humain, dans le but de le faire disparaître."
+  },
+  "armistice": {
+   "mot": "Armistice",
+   "def": "Accord qui arrête les combats. La paix, elle, est signée plus tard, par un traité."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1914",
+   "texte": "Début de la guerre ; bataille de la Marne en septembre"
+  },
+  {
+   "date": "1915",
+   "texte": "Génocide des Arméniens"
+  },
+  {
+   "date": "1916",
+   "texte": "Bataille de Verdun"
+  },
+  {
+   "date": "1917",
+   "texte": "Révolution russe ; entrée en guerre des États-Unis"
+  },
+  {
+   "date": "11 novembre 1918",
+   "texte": "Armistice"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une guerre qui ne finit pas",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En 1914, les grandes puissances forment deux camps. Le jeu des [[alliances|alliance]] entraîne les pays l’un après l’autre. ==En août 1914, un conflit entre l’Autriche-Hongrie et la Serbie devient une guerre européenne, puis mondiale.== Les empires coloniaux y envoient des soldats et des travailleurs venus d’Afrique et d’Asie."
+    },
+    {
+     "type": "figure",
+     "titre": "Les alliances en 1914",
+     "src": "assets/lecons/3e/alliances-1914.svg",
+     "alt": "Carte. La France, le Royaume-Uni et l’Empire russe entourent l’Allemagne et l’Autriche-Hongrie. L’Empire ottoman rejoint l’Allemagne à l’automne 1914.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Tracés simplifiés.",
+     "cle": [
+      {
+       "couleur": "#738DB7",
+       "texte": "France, Royaume-Uni, Russie (Triple-Entente)"
+      },
+      {
+       "couleur": "#E2A95C",
+       "texte": "Allemagne, Autriche-Hongrie et Empire ottoman"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi l’Allemagne craint-elle une guerre sur deux fronts ?",
+       "Elle a la France à l’ouest et la Russie à l’est, qui sont alliées."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’armée allemande traverse la Belgique et fonce vers Paris. Elle est arrêtée en septembre à la **bataille de la Marne**. Les armées s’enterrent alors dans des [[tranchées|tranchee]], de la mer du Nord à la Suisse. Le [[front|front]] de l’ouest ne bouge presque plus jusqu’en **1918**."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les taxis de la Marne ont sauvé Paris.",
+     "verdict": "Exagéré.",
+     "texte": "Des centaines de taxis parisiens ont bien transporté environ 4 000 soldats vers le front. Mais la bataille en a engagé près de deux millions. Les trains en ont amené beaucoup plus. L’épisode est surtout devenu un symbole : les civils aussi participent à la guerre."
+    }
+   ]
+  },
+  {
+   "titre": "Les soldats dans la violence, l’arrière au travail",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "À **Verdun**, de février à décembre **1916**, Français et Allemands se battent pour quelques kilomètres. L’artillerie, c’est-à-dire les canons, fait la plupart des victimes. ==En dix mois, la bataille de Verdun fait environ 300 000 morts, sans que le front change vraiment.== Les soldats français, les **poilus**, y passent à tour de rôle. Boue, froid, rats, peur : beaucoup en gardent des blessures au corps et à l’esprit."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Vaillant, le pigeon de Verdun",
+     "texte": "Le 4 juin 1916, le fort de Vaux est encerclé. Le commandant Raynal n’a plus de téléphone. Il lâche son dernier pigeon voyageur, Vaillant, avec un appel à l’aide. L’oiseau traverse les gaz et arrive à Verdun, à moitié mort. Le fort se rend trois jours plus tard, faute d’eau. Vaillant, lui, reçoit une citation, comme un soldat.",
+     "fiabilite": "Attesté par le journal du commandant Raynal et par les archives militaires."
+    },
+    {
+     "type": "p",
+     "texte": "À [[l’arrière|arriere]], les usines fabriquent des obus jour et nuit. Des centaines de milliers d’ouvrières, les **munitionnettes**, y travaillent. L’État emprunte de l’argent, contrôle les journaux et diffuse sa [[propagande|propagande]]. ==Dans une guerre totale, les civils sont mobilisés autant que l’économie et la science.== C’est pourquoi on parle de [[guerre totale|totale]]."
+    },
+    {
+     "type": "citation",
+     "texte": "Politique intérieure, je fais la guerre ; politique extérieure, je fais toujours la guerre.",
+     "source": "Georges Clemenceau, chef du gouvernement, à la Chambre des députés, 8 mars 1918"
+    }
+   ]
+  },
+  {
+   "titre": "Des civils exterminés, une Europe bouleversée",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les civils sont aussi des cibles. Dans l’Empire ottoman, le gouvernement accuse les **Arméniens**, un peuple chrétien, d’aider la Russie. À partir d’**avril 1915**, il fait exécuter les hommes. Il déporte les femmes et les enfants vers le désert, sans eau ni nourriture. ==En 1915 et 1916, le génocide des Arméniens fait plus d’un million de morts.== La France a reconnu ce [[génocide|genocide]] par une loi en 2001."
+    },
+    {
+     "type": "p",
+     "texte": "**1917** est un tournant. En Russie, une première révolution chasse le tsar. En octobre, les **bolcheviks** de **Lénine** prennent le pouvoir, puis quittent la guerre. Des soldats français se mutinent : ils refusent des attaques inutiles. En avril, les **États-Unis** entrent en guerre aux côtés de la France. Leurs soldats arrivent en masse en 1918 et l’Allemagne recule."
+    },
+    {
+     "type": "barres",
+     "titre": "Les soldats morts, par pays",
+     "lignes": [
+      {
+       "nom": "Allemagne",
+       "valeur": 2
+      },
+      {
+       "nom": "Russie",
+       "valeur": 1.8
+      },
+      {
+       "nom": "France",
+       "valeur": 1.4
+      },
+      {
+       "nom": "Autriche-Hongrie",
+       "valeur": 1.2
+      },
+      {
+       "nom": "Royaume-Uni et son empire",
+       "valeur": 0.9
+      }
+     ],
+     "source": "Estimations arrondies ; les chiffres varient selon les historiens.",
+     "unite": "En millions"
+    },
+    {
+     "type": "p",
+     "texte": "L’[[armistice|armistice]] est signé le **11 novembre 1918**. En France, presque chaque commune élève un monument aux morts. Quatre empires disparaissent : l’allemand, l’austro-hongrois, le russe et l’ottoman."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La guerre éclate en **août 1914** et oppose deux systèmes d’alliances. Elle s’arrête le **11 novembre 1918**.",
+  "**Verdun (1916)** est le symbole de la violence subie par les soldats dans les tranchées.",
+  "C’est une **guerre totale** : l’arrière, l’économie et les esprits sont mobilisés.",
+  "Le **génocide des Arméniens (1915)** montre que des civils sont exterminés."
+ ],
+ "quiz": [
+  {
+   "question": "Quel événement déclenche la crise de l’été 1914 ?",
+   "reponses": [
+    "La bataille de Verdun",
+    "L’attentat de Sarajevo",
+    "La révolution russe"
+   ],
+   "bonne": 1,
+   "explication": "François-Ferdinand est assassiné le 28 juin 1914."
+  },
+  {
+   "question": "Que s’est-il passé en 1915 dans l’Empire ottoman ?",
+   "reponses": [
+    "Le génocide des Arméniens",
+    "L’armistice",
+    "L’arrivée des Américains"
+   ],
+   "bonne": 0,
+   "explication": "Il fait plus d’un million de morts."
+  },
+  {
+   "question": "Qui sont les munitionnettes ?",
+   "reponses": [
+    "Des infirmières du front",
+    "Des espionnes",
+    "Des ouvrières des usines d’armement"
+   ],
+   "bonne": 2,
+   "explication": "Elles remplacent les hommes partis au combat."
+  },
+  {
+   "question": "Quels sont les deux grands événements de 1917 ?",
+   "reponses": [
+    "La Marne et Verdun",
+    "La révolution russe et l’entrée en guerre des États-Unis",
+    "L’armistice et le traité de paix"
+   ],
+   "bonne": 1,
+   "explication": "La Russie quitte la guerre, les États-Unis y entrent."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : montre que la Première Guerre mondiale est une guerre totale. Prends un exemple pour les soldats, un pour l’arrière et un pour les civils visés par la violence.",
+ "evenements": [
+  "3e_1",
+  "3e_2",
+  "3e_3",
+  "3e_4",
+  "3e_5",
+  "3e_6"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « L’Europe, un théâtre majeur des guerres totales (1914-1945) ».",
+  "Commandant Sylvain Raynal, Le Drame du fort de Vaux, 1919.",
+  "Loi du 29 janvier 2001 relative à la reconnaissance du génocide arménien (Légifrance).",
+  "Image d’ouverture : Georges Clemenceau, photographie de Paul Nadar, 1904 (domaine public)."
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "id": "defense-securite",
+ "classe": "4e",
+ "matiere": "emc",
+ "theme": "Défendre les droits et les libertés",
+ "titre": "La sécurité et la défense : protéger la démocratie",
+ "resume": "Police, armée, justice et services spécialisés nous protègent. Ils doivent respecter les libertés qu’ils défendent.",
+ "question": "Comment protéger les citoyens sans abîmer leurs libertés ?",
+ "accroche": "**2022**. Des internautes lisent un article du journal *Le Monde*. Même logo, mêmes couleurs, même mise en page. Mais l’adresse du site n’est pas la bonne, et l’article est inventé. De grands journaux européens ont été copiés ainsi pour répandre de fausses informations sur la guerre en Ukraine. En France, un service de l’État a remonté la piste, jusqu’à la **Russie**.",
+ "mots": {
+  "surete": {
+   "mot": "Sûreté",
+   "def": "Droit d’être protégé contre les violences, et aussi contre une arrestation injuste."
+  },
+  "force": {
+   "mot": "Force publique",
+   "def": "Ensemble des policiers, gendarmes et militaires chargés de protéger tous les citoyens."
+  },
+  "souverainete": {
+   "mot": "Souveraineté",
+   "def": "Capacité d’un État à décider librement, sans obéir à un autre."
+  },
+  "ingerence": {
+   "mot": "Ingérence étrangère",
+   "def": "Action cachée d’un autre État pour influencer la vie d’un pays, par exemple une élection."
+  },
+  "desinformation": {
+   "mot": "Désinformation",
+   "def": "Diffusion volontaire de fausses informations pour tromper."
+  },
+  "cybersecurite": {
+   "mot": "Cybersécurité",
+   "def": "Protection des ordinateurs, des données et des réseaux contre les attaques."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1789",
+   "texte": "La sûreté est un droit de l’homme"
+  },
+  {
+   "date": "1945",
+   "texte": "Création de l’ONU, pour maintenir la paix"
+  },
+  {
+   "date": "2020",
+   "texte": "Création de l’Office français de la biodiversité"
+  },
+  {
+   "date": "2021",
+   "texte": "Création de VIGINUM, contre les manipulations venues de l’étranger"
+  },
+  {
+   "date": "2026",
+   "texte": "Premiers volontaires du nouveau service national"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Être protégé, un droit",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La Déclaration de 1789 place la [[sûreté|surete]] parmi les droits de l’homme. Sans sécurité, on ne peut pas profiter de ses libertés : on n’ose plus sortir, parler ou voter. ==La sécurité n’est pas le contraire de la liberté : elle permet de l’exercer.== Mais une surveillance sans limites la détruirait."
+    },
+    {
+     "type": "citation",
+     "texte": "Cette force est donc instituée pour l’avantage de tous, et non pour l’utilité particulière de ceux auxquels elle est confiée.",
+     "source": "Déclaration des droits de l’homme et du citoyen, article 12, 1789"
+    },
+    {
+     "type": "p",
+     "texte": "La [[force publique|force]] agit donc dans un cadre strict. Un policier ne peut pas fouiller une maison ou arrêter quelqu’un comme il veut : la loi fixe les règles, et un magistrat contrôle. S’il commet une faute, il peut être jugé. Chacun peut aussi saisir le **Défenseur des droits**."
+    }
+   ]
+  },
+  {
+   "titre": "Qui nous protège ?",
+   "blocs": [
+    {
+     "type": "tableau",
+     "titre": "Des métiers au service de tous",
+     "colonnes": [
+      "Leur mission"
+     ],
+     "lignes": [
+      [
+       "Police et gendarmerie",
+       "Protéger les personnes et les biens, enquêter. La gendarmerie travaille surtout dans les campagnes et les petites villes"
+      ],
+      [
+       "Pompiers et sécurité civile",
+       "Secourir, éteindre les incendies, agir après une catastrophe"
+      ],
+      [
+       "Armées de Terre, de l’Air et de l’Espace, Marine",
+       "Défendre le territoire et les intérêts du pays, en France et à l’étranger"
+      ],
+      [
+       "Inspecteurs de l’environnement",
+       "Lutter contre la pollution, le braconnage et le trafic d’espèces"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "==Le président de la République est le chef des armées, sous le contrôle du Parlement.== Si une opération à l’étranger dure plus de quatre mois, le Parlement doit l’autoriser. La France agit aussi avec ses alliés de l’**Union européenne** et de l’**OTAN**, et participe à des missions de paix de l’**ONU**."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La défense, c’est seulement l’affaire des militaires.",
+     "verdict": "Faux.",
+     "texte": "Les hôpitaux, les ingénieurs, les diplomates et les citoyens y participent aussi. À 16 ans, chaque jeune Français doit se faire recenser. Depuis septembre 2026, des volontaires de 18 à 25 ans peuvent faire un service national militaire de dix mois, en France."
+    }
+   ]
+  },
+  {
+   "titre": "Des menaces nouvelles",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Aujourd’hui, on peut attaquer un pays sans envoyer un seul soldat. Des pirates bloquent les ordinateurs d’un hôpital : c’est l’affaire de la [[cybersécurité|cybersecurite]]. Des câbles sous-marins sont coupés. De fausses informations circulent par millions. ==L’ingérence étrangère menace la souveraineté d’un pays, c’est-à-dire sa liberté de décider lui-même.=="
+    },
+    {
+     "type": "p",
+     "texte": "Depuis **2021**, un service de l’État, **VIGINUM**, repère les campagnes de [[désinformation|desinformation]] menées depuis l’étranger. C’est lui qui a analysé les faux sites de journaux. Il surveille les comptes suspects, pas les opinions des citoyens. Protéger la [[souveraineté|souverainete]] ne doit pas servir à faire taire les critiques."
+    },
+    {
+     "type": "cas",
+     "titre": "Une vidéo juste avant l’élection",
+     "texte": "La veille d’un vote, une vidéo choquante sur un candidat devient virale. Des milliers de comptes, créés la même semaine, la partagent au même moment. Beaucoup ont été ouverts depuis l’étranger.",
+     "question": "Que faut-il vérifier, et que peux-tu faire ?",
+     "reponse": "Cela ressemble à une [[ingérence|ingerence]] : de faux comptes agissent ensemble pour tromper les électeurs. À ton niveau, regarde qui a publié la vidéo en premier, cherche si un média sérieux en parle, et vérifie l’adresse du site. Surtout, ne la partage pas dans le doute. L’État, lui, peut enquêter et prévenir le public."
+    },
+    {
+     "type": "p",
+     "texte": "Défendre la démocratie, c’est aussi l’affaire de chacun. ==Un citoyen qui vérifie avant de partager protège lui aussi la démocratie.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La **sûreté** est un droit : elle permet d’exercer ses libertés.",
+  "La **force publique** protège tout le monde, dans le respect de la loi et sous le contrôle des juges.",
+  "Le **président** est le chef des armées ; le **Parlement** autorise les opérations longues. La France agit avec l’UE, l’OTAN et l’ONU.",
+  "De nouvelles menaces existent : **cyberattaques**, **désinformation**, **ingérences**. **VIGINUM** les surveille ; chaque citoyen peut aider en vérifiant l’information."
+ ],
+ "quiz": [
+  {
+   "question": "Au service de qui est la force publique ?",
+   "reponses": [
+    "De tous les citoyens",
+    "Des plus riches",
+    "De ceux qui la commandent"
+   ],
+   "bonne": 0,
+   "explication": "C’est écrit dans la Déclaration de 1789."
+  },
+  {
+   "question": "Qui est le chef des armées en France ?",
+   "reponses": [
+    "Le Premier ministre",
+    "Le président de la République",
+    "Un général"
+   ],
+   "bonne": 1,
+   "explication": "Le Parlement contrôle son action."
+  },
+  {
+   "question": "Que fait VIGINUM ?",
+   "reponses": [
+    "Il éteint les incendies",
+    "Il censure les journaux français",
+    "Il repère les manipulations venues de l’étranger"
+   ],
+   "bonne": 2,
+   "explication": "Ce service a été créé en 2021."
+  },
+  {
+   "question": "Que faire devant une vidéo choquante et douteuse ?",
+   "reponses": [
+    "La partager vite",
+    "Vérifier la source avant de partager",
+    "La modifier"
+   ],
+   "bonne": 1,
+   "explication": "Le doute est un bon réflexe."
+  }
+ ],
+ "ecrire": "Un camarade veut partager un article incroyable trouvé sur un site qui ressemble à un grand journal. Écris-lui un message de dix lignes : ce qu’il faut vérifier, et pourquoi c’est important pour la démocratie.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique (BO n° 24 du 13 juin 2024) et livret Éduscol de 4e.",
+  "Déclaration des droits de l’homme et du citoyen, articles 2 et 12 ; Constitution de 1958, articles 15 et 35.",
+  "VIGINUM, rapport technique sur la campagne « RRN », 2023.",
+  "Service-public.gouv.fr, page « Service national », 2026."
+ ]
+}

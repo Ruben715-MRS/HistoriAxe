@@ -1,0 +1,261 @@
+{
+ "id": "regles-democratie",
+ "classe": "3e",
+ "matiere": "emc",
+ "theme": "Faire vivre la démocratie",
+ "titre": "Les règles du jeu démocratique",
+ "resume": "La Constitution fixe les règles : qui fait les lois, qui les contrôle, et quels droits personne ne peut nous retirer.",
+ "question": "Qui fait la loi, et qui vérifie qu’elle est juste ?",
+ "accroche": "**Versailles, 4 mars 2024**. Députés et sénateurs sont réunis en **Congrès**. On vote : 780 voix pour, 72 contre. La salle se lève et applaudit longtemps. La liberté de recourir à l’IVG entre dans la **Constitution**. En 1975, la loi Veil l’avait autorisée. Désormais, une simple loi ne pourra plus la supprimer.",
+ "mots": {
+  "constitution": {
+   "mot": "Constitution",
+   "def": "Texte le plus important d’un pays. Elle garantit les droits et organise les pouvoirs."
+  },
+  "norme": {
+   "mot": "Hiérarchie des normes",
+   "def": "Classement des règles : une règle doit toujours respecter celles qui sont au-dessus d’elle."
+  },
+  "pouvoirs": {
+   "mot": "Séparation des pouvoirs",
+   "def": "Principe selon lequel faire la loi, l’appliquer et juger ne doivent pas dépendre des mêmes personnes."
+  },
+  "navette": {
+   "mot": "Navette",
+   "def": "Va-et-vient d’un texte entre l’Assemblée nationale et le Sénat."
+  },
+  "promulguer": {
+   "mot": "Promulguer",
+   "def": "Pour le président, signer une loi pour qu’elle s’applique."
+  },
+  "qpc": {
+   "mot": "QPC",
+   "def": "Question prioritaire de constitutionnalité : lors d’un procès, une personne peut demander si une loi respecte la Constitution."
+  },
+  "laicite": {
+   "mot": "Laïcité",
+   "def": "Principe qui sépare l’État et les religions et garantit à chacun la liberté de croire ou de ne pas croire."
+  },
+  "etat": {
+   "mot": "État de droit",
+   "def": "Pays où tout le monde, même l’État, doit respecter le droit."
+  }
+ },
+ "reperes": [
+  {
+   "date": "4 octobre 1958",
+   "texte": "Constitution de la Ve République"
+  },
+  {
+   "date": "1971",
+   "texte": "Le Conseil constitutionnel protège aussi les libertés"
+  },
+  {
+   "date": "2005",
+   "texte": "La Charte de l’environnement entre dans le droit constitutionnel"
+  },
+  {
+   "date": "1er mars 2010",
+   "texte": "Les citoyens peuvent contester une loi grâce à la QPC"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Au sommet, la Constitution",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[Constitution|constitution]] est la règle des règles. ==Aucune loi ne peut être contraire à la Constitution.== Elle renvoie à d’autres grands textes : la **Déclaration des droits de l’homme et du citoyen** de 1789, le **Préambule** de 1946 et la **Charte de l’environnement**."
+    },
+    {
+     "type": "tableau",
+     "titre": "La hiérarchie des normes, du haut vers le bas",
+     "colonnes": [
+      "Qui l’écrit ?"
+     ],
+     "lignes": [
+      [
+       "Constitution",
+       "Le peuple ou ses représentants, avec une procédure spéciale"
+      ],
+      [
+       "Traités, dont le droit européen",
+       "Les États qui les signent"
+      ],
+      [
+       "Lois",
+       "Le Parlement"
+      ],
+      [
+       "Décrets",
+       "Le gouvernement"
+      ],
+      [
+       "Arrêtés",
+       "Un ministre, un préfet ou un maire"
+      ]
+     ],
+     "source": "Schéma simplifié."
+    },
+    {
+     "type": "p",
+     "texte": "Cette [[hiérarchie des normes|norme]] protège chacun : un maire ne peut pas interdire ce que la loi autorise sans une bonne raison. C’est la base d’un [[État de droit|etat]]."
+    },
+    {
+     "type": "citation",
+     "texte": "Toute Société dans laquelle la garantie des Droits n’est pas assurée, ni la séparation des Pouvoirs déterminée, n’a point de Constitution.",
+     "source": "Déclaration des droits de l’homme et du citoyen, 1789, article 16"
+    },
+    {
+     "type": "p",
+     "texte": "L’article premier dit que la France est une République « indivisible, laïque, démocratique et sociale ». La [[laïcité|laicite]] signifie que l’État ne suit aucune religion. Les religions peuvent s’exprimer, mais elles ne font pas la loi."
+    }
+   ]
+  },
+  {
+   "titre": "Le parcours d’une loi",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "De l’idée à la loi",
+     "src": "assets/lecons/3e/chemin-loi.svg",
+     "alt": "Schéma. Un projet du gouvernement ou une proposition d’un parlementaire est débattu à l’Assemblée nationale et au Sénat. Le texte fait la navette. Le Conseil constitutionnel peut le vérifier. Le président le promulgue, puis il paraît au Journal officiel.",
+     "credit": "Schéma : HistoriAxe.",
+     "legende": "En cas de désaccord, le gouvernement peut demander à l’Assemblée nationale de décider en dernier.",
+     "questions": [
+      [
+       "Quelle est la différence entre un projet et une proposition de loi ?",
+       "Le projet vient du gouvernement, la proposition vient d’un député ou d’un sénateur."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "==Le Parlement vote la loi, le gouvernement l’applique, et des juges indépendants la font respecter.== C’est la [[séparation des pouvoirs|pouvoirs]]. Pendant la [[navette|navette]], députés et sénateurs changent le texte par des amendements. Enfin, le président doit la [[promulguer|promulguer]]."
+    },
+    {
+     "type": "p",
+     "texte": "Le Parlement **contrôle** aussi le gouvernement. Il pose des questions, crée des commissions d’enquête et peut renverser le gouvernement par une motion de censure. C’est arrivé en 1962, puis en décembre 2024."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une question posée depuis un tribunal",
+     "texte": "En 2010, des personnes gardées à vue contestent leur arrestation : elles n’ont pas pu être aidées par un avocat pendant les interrogatoires. Elles posent une [[QPC|qpc]]. Le Conseil constitutionnel leur donne raison. La loi doit changer : depuis 2011, l’avocat peut assister aux interrogatoires. Quelques citoyens ont changé la règle pour tous.",
+     "fiabilite": "Attesté : décision du Conseil constitutionnel du 30 juillet 2010."
+    }
+   ]
+  },
+  {
+   "titre": "Des règles qui changent, et l’Europe",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La Constitution a été modifiée vingt-cinq fois depuis 1958. ==Les règles de la démocratie évoluent avec la société.== Élection directe du président en 1962, parité entre femmes et hommes en 1999, quinquennat en 2000, liberté de recourir à l’IVG en 2024. Mais on ne change pas la Constitution comme une loi. Il faut l’accord des deux assemblées, puis un référendum ou les trois cinquièmes du Congrès."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux Europes à ne pas confondre",
+     "colonnes": [
+      "Union européenne",
+      "Conseil de l’Europe"
+     ],
+     "lignes": [
+      [
+       "Membres",
+       "27 États",
+       "46 États"
+      ],
+      [
+       "But",
+       "Économie, lois et projets communs",
+       "Droits humains et démocratie"
+      ],
+      [
+       "Tribunal",
+       "Cour de justice de l’Union, à Luxembourg",
+       "Cour européenne des droits de l’homme, à Strasbourg"
+      ],
+      [
+       "Un citoyen peut",
+       "Voter pour le Parlement européen",
+       "Saisir la Cour après avoir tout tenté dans son pays"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "La majorité peut décider de tout.",
+     "verdict": "Faux.",
+     "texte": "En démocratie, la majorité gouverne, mais elle ne peut pas supprimer les droits d’une minorité. C’est pour cela qu’il y a une Constitution, des juges et des traités. Une loi votée par une grande majorité peut être censurée."
+    },
+    {
+     "type": "cas",
+     "titre": "Un arrêté sur la plage",
+     "texte": "Un maire interdit à tous les mineurs de sortir après 20 heures, toute l’année. Il dit que des habitants se plaignent du bruit. Une lycéenne pense que sa liberté n’est pas respectée.",
+     "question": "Que peut-elle faire ?",
+     "reponse": "Avec ses parents, elle peut écrire au maire, puis demander au tribunal administratif d’annuler l’arrêté. Le juge vérifiera si l’interdiction est vraiment nécessaire et limitée. Interdire à tous les mineurs, partout et toute l’année, paraît très excessif."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La **Constitution** est au sommet : toutes les autres règles doivent la respecter.",
+  "Une **loi** est débattue et votée par l’**Assemblée nationale** et le **Sénat**, puis promulguée par le président.",
+  "La **séparation des pouvoirs** et le **Conseil constitutionnel** protègent nos libertés.",
+  "La France est membre de l’**Union européenne** et du **Conseil de l’Europe**, qui garantissent aussi des droits."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle règle est au sommet de la hiérarchie ?",
+   "reponses": [
+    "La loi",
+    "L’arrêté du maire",
+    "La Constitution"
+   ],
+   "bonne": 2,
+   "explication": "Toutes les autres doivent la respecter."
+  },
+  {
+   "question": "Qui vote la loi ?",
+   "reponses": [
+    "Le Parlement",
+    "Le président",
+    "Le Conseil constitutionnel"
+   ],
+   "bonne": 0,
+   "explication": "L’Assemblée nationale et le Sénat forment le Parlement."
+  },
+  {
+   "question": "À quoi sert une QPC ?",
+   "reponses": [
+    "À élire un député",
+    "À contester une loi contraire à la Constitution",
+    "À demander un passeport"
+   ],
+   "bonne": 1,
+   "explication": "Elle se pose pendant un procès."
+  },
+  {
+   "question": "Où siège la Cour européenne des droits de l’homme ?",
+   "reponses": [
+    "À Paris",
+    "À Bruxelles",
+    "À Strasbourg"
+   ],
+   "bonne": 2,
+   "explication": "Elle dépend du Conseil de l’Europe."
+  }
+ ],
+ "ecrire": "Choisis une loi que tu connais, par exemple la loi Veil. En dix lignes, raconte son parcours, du problème de départ jusqu’à son application. Nomme les acteurs.",
+ "evenements": [
+  "3e_25"
+ ],
+ "sources": [
+  "Programme d’enseignement moral et civique (BO n° 24 du 13 juin 2024), classe de troisième : « Faire vivre la démocratie ».",
+  "Livret Éduscol d’enseignement moral et civique, classe de troisième.",
+  "Constitution du 4 octobre 1958 (Légifrance).",
+  "Conseil constitutionnel, décision du 30 juillet 2010 sur la garde à vue.",
+  "Loi constitutionnelle du 8 mars 2024.",
+  "Le cas de l’arrêté est inventé."
+ ]
+}

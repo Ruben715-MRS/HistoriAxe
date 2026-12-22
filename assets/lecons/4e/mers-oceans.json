@@ -1,0 +1,216 @@
+{
+ "id": "mers-oceans",
+ "classe": "4e",
+ "matiere": "geographie",
+ "theme": "Des espaces transformés par la mondialisation",
+ "titre": "Mers et océans : un monde maritimisé",
+ "resume": "Presque tout ce que nous achetons a voyagé en bateau. Les mers sont devenues des routes, des réserves et des lieux de rivalité.",
+ "question": "Pourquoi les mers et les océans sont-ils au cœur de la mondialisation ?",
+ "accroche": "**Janvier 1992**. En plein Pacifique, une tempête fait tomber des conteneurs à la mer. Dans l’un d’eux : près de **29 000 jouets de bain**, dont des canards jaunes. Ils flottent ! Pendant des années, on en retrouve en Alaska, puis bien plus loin. Des chercheurs s’en servent pour mieux comprendre les courants marins.",
+ "mots": {
+  "maritimisation": {
+   "mot": "Maritimisation",
+   "def": "Rôle de plus en plus grand de la mer dans les échanges et l’économie."
+  },
+  "conteneur": {
+   "mot": "Conteneur",
+   "def": "Grande boîte en métal, de taille standard, qui passe facilement du navire au train ou au camion."
+  },
+  "facade": {
+   "mot": "Façade maritime",
+   "def": "Littoral où se succèdent plusieurs grands ports, tournés vers le reste du monde."
+  },
+  "detroit": {
+   "mot": "Détroit",
+   "def": "Passage étroit entre deux terres, qui relie deux mers."
+  },
+  "zee": {
+   "mot": "Zone économique exclusive (ZEE)",
+   "def": "Espace de mer, jusqu’à 370 km des côtes, où un État est seul à pouvoir exploiter les ressources."
+  },
+  "hautemer": {
+   "mot": "Haute mer",
+   "def": "Partie des océans qui n’appartient à aucun État."
+  }
+ },
+ "reperes": [
+  {
+   "date": "12,3 milliards de tonnes",
+   "texte": "de marchandises transportées par mer en 2025"
+  },
+  {
+   "date": "80 %",
+   "texte": "du commerce mondial, en volume, passe par la mer"
+  },
+  {
+   "date": "1956",
+   "texte": "premier voyage d’un navire porte-conteneurs moderne"
+  },
+  {
+   "date": "99 %",
+   "texte": "environ des données entre continents passent par des câbles sous-marins"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Les autoroutes de la mer",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Un téléphone, un tee-shirt, une banane : presque tout voyage par la mer. ==Plus de 80 % des marchandises échangées dans le monde, en volume, sont transportées par bateau.== C’est lent, mais très bon marché. La mer relie les usines, les mines et les clients du monde entier : on parle de [[maritimisation|maritimisation]]."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[conteneur|conteneur]] a tout changé. En **1956**, l’Américain Malcom McLean charge 58 grandes boîtes sur un vieux pétrolier. Plus besoin de porter les sacs un par un ! Aujourd’hui, un seul navire de 400 mètres peut emporter plus de 20 000 conteneurs."
+    },
+    {
+     "type": "barres",
+     "titre": "Les trois premiers ports à conteneurs en 2025",
+     "lignes": [
+      {
+       "nom": "Shanghai (Chine)",
+       "valeur": 55.1
+      },
+      {
+       "nom": "Singapour",
+       "valeur": 44.7
+      },
+      {
+       "nom": "Ningbo-Zhoushan (Chine)",
+       "valeur": 43.9
+      }
+     ],
+     "source": "Autorités portuaires, 2025. Un conteneur standard mesure environ 6 mètres.",
+     "unite": "En millions de conteneurs standards"
+    },
+    {
+     "type": "p",
+     "texte": "Les grands ports s’alignent le long de quelques [[façades maritimes|facade]]. La plus active est l’Asie de l’Est, devant l’Europe du Nord, de Rotterdam à Hambourg, et l’Amérique du Nord."
+    }
+   ]
+  },
+  {
+   "titre": "Des passages très surveillés",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Les grandes routes maritimes",
+     "src": "assets/lecons/4e/routes-maritimes.svg",
+     "alt": "Carte du monde. Une route principale relie Shanghai, Malacca, Bab el-Mandeb, Suez, Gibraltar et Rotterdam ; d’autres traversent l’Atlantique, le Pacifique et le canal de Panama. Une route de secours contourne l’Afrique.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Routes simplifiées.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "Route maritime principale"
+      },
+      {
+       "couleur": "#6A8CAF",
+       "texte": "Route de secours par le sud de l’Afrique (pointillés)"
+      },
+      {
+       "couleur": "#B4531A",
+       "texte": "Détroit ou canal stratégique"
+      },
+      {
+       "couleur": "#263746",
+       "texte": "Grand port"
+      }
+     ],
+     "questions": [
+      [
+       "Par quels passages un navire va-t-il de Shanghai à Rotterdam ?",
+       "Le détroit de Malacca, Bab el-Mandeb, le canal de Suez, puis Gibraltar."
+      ],
+      [
+       "Que se passe-t-il si la mer Rouge devient dangereuse ?",
+       "Les navires contournent l’Afrique. Le voyage dure environ dix jours de plus et coûte plus cher."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les navires doivent passer par quelques [[détroits|detroit]] et canaux. ==Un détroit bloqué peut perturber l’économie du monde entier.== En **mars 2021**, un porte-conteneurs, l’*Ever Given*, se met en travers du **canal de Suez** : six jours de blocage, des centaines de navires à l’arrêt."
+    },
+    {
+     "type": "p",
+     "texte": "En 2025, environ un quart du pétrole transporté par mer passait par le détroit d’**Ormuz**, à la sortie du golfe Persique. Depuis mars **2026**, la guerre autour de l’Iran y perturbe fortement le trafic, et les prix de l’énergie ont bondi dans le monde. Ailleurs, des pirates attaquent des navires, par exemple dans le golfe de Guinée."
+    }
+   ]
+  },
+  {
+   "titre": "Des ressources à partager et à protéger",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La mer fournit du poisson, du pétrole, du gaz, du sable et de plus en plus d’électricité grâce au vent. Chaque État côtier contrôle sa [[ZEE|zee]]. ==Grâce à ses territoires d’outre-mer, la France possède la deuxième zone maritime du monde.== Les îles, même minuscules, attirent donc les convoitises, comme en mer de Chine méridionale."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Internet passe surtout par les satellites.",
+     "verdict": "Faux.",
+     "texte": "Environ 99 % des données échangées entre les continents passent par des câbles posés au fond des mers. Il y en a plus d’un million de kilomètres. Une ancre qui traîne ou un sabotage peuvent en couper un : les États les surveillent de plus en plus."
+    },
+    {
+     "type": "p",
+     "texte": "Les océans sont fragiles. On pêche trop, l’eau se réchauffe, et des millions de tonnes de plastique y arrivent chaque année. La [[haute mer|hautemer]] a longtemps été presque sans règles. ==Un traité international pour protéger la haute mer est entré en vigueur en janvier 2026.== Il permet d’y créer des zones protégées."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Plus de **80 %** du commerce mondial, en volume, passe par la mer. Le **conteneur** a rendu ce transport très bon marché.",
+  "Les grands ports se concentrent sur des **façades maritimes**, surtout en **Asie de l’Est**.",
+  "Les **détroits** et les **canaux** (Malacca, Ormuz, Suez, Panama) sont des passages stratégiques et fragiles.",
+  "Les océans sont riches en **ressources**, disputés par les États et menacés par la pollution et la surpêche."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle part du commerce mondial passe par la mer, en volume ?",
+   "reponses": [
+    "Environ 30 %",
+    "Plus de 80 %",
+    "La moitié"
+   ],
+   "bonne": 1,
+   "explication": "Le bateau est lent, mais très peu cher."
+  },
+  {
+   "question": "Quel est le premier port à conteneurs du monde ?",
+   "reponses": [
+    "Shanghai",
+    "Rotterdam",
+    "New York"
+   ],
+   "bonne": 0,
+   "explication": "Plus de 55 millions de conteneurs standards en 2025."
+  },
+  {
+   "question": "Qu’est-ce qu’une ZEE ?",
+   "reponses": [
+    "Un port géant",
+    "Une zone interdite aux bateaux",
+    "Une zone où un État exploite seul les ressources"
+   ],
+   "bonne": 2,
+   "explication": "Elle va jusqu’à 370 km des côtes."
+  },
+  {
+   "question": "Par où passe l’essentiel d’Internet entre les continents ?",
+   "reponses": [
+    "Par des câbles sous la mer",
+    "Par des satellites",
+    "Par des avions"
+   ],
+   "bonne": 0,
+   "explication": "Environ 99 % des données."
+  }
+ ],
+ "ecrire": "Raconte en dix lignes le voyage d’un tee-shirt fabriqué au Bangladesh et vendu en France. Nomme au moins trois passages ou ports de la carte.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Des espaces transformés par la mondialisation ».",
+  "CNUCED (UNCTAD), étude sur le transport maritime 2026 ; Agence internationale de l’énergie (Ormuz, 2025).",
+  "Autorités des ports de Shanghai, Singapour et Ningbo-Zhoushan, 2025. Situation à Ormuz : décembre 2026."
+ ]
+}

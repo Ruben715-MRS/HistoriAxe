@@ -1,0 +1,204 @@
+{
+ "id": "libertes",
+ "classe": "4e",
+ "matiere": "emc",
+ "theme": "Défendre les droits et les libertés",
+ "titre": "Les libertés et leurs limites",
+ "resume": "La loi garantit nos libertés. Elle peut aussi les limiter, mais seulement pour de bonnes raisons et avec mesure.",
+ "question": "Peut-on tout faire quand on est libre ?",
+ "accroche": "**14 août 2026**. Le Parlement vient de voter une loi qui interdit les réseaux sociaux aux moins de 15 ans. Mais le **Conseil constitutionnel** annule cette interdiction. Protéger les enfants est nécessaire, dit-il. Seulement, interdire tous les réseaux à tous les moins de 15 ans porte trop atteinte à leur **liberté d’expression**. Oui, toi aussi, tu as des libertés !",
+ "mots": {
+  "individuelle": {
+   "mot": "Liberté individuelle",
+   "def": "Liberté que l’on exerce seul : aller et venir, penser, croire, avoir une vie privée."
+  },
+  "collective": {
+   "mot": "Liberté collective",
+   "def": "Liberté que l’on exerce avec d’autres : se réunir, manifester, créer une association ou un syndicat."
+  },
+  "conscience": {
+   "mot": "Liberté de conscience",
+   "def": "Droit de croire, de ne pas croire ou de changer de religion."
+  },
+  "ordre": {
+   "mot": "Ordre public",
+   "def": "La sécurité, la tranquillité et la santé de tous, ainsi que le respect de la dignité humaine."
+  },
+  "dignite": {
+   "mot": "Dignité",
+   "def": "Valeur de chaque être humain, qui interdit de le traiter comme un objet."
+  },
+  "proportion": {
+   "mot": "Proportionné",
+   "def": "Adapté au but recherché, sans aller plus loin que nécessaire."
+  },
+  "emprise": {
+   "mot": "Emprise",
+   "def": "Domination exercée sur l’esprit d’une personne, qui n’arrive plus à décider librement."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1789",
+   "texte": "Déclaration des droits de l’homme et du citoyen"
+  },
+  {
+   "date": "1881",
+   "texte": "Loi sur la liberté de la presse"
+  },
+  {
+   "date": "1901",
+   "texte": "Loi sur la liberté d’association"
+  },
+  {
+   "date": "1989",
+   "texte": "Convention internationale des droits de l’enfant"
+  },
+  {
+   "date": "1995",
+   "texte": "Le Conseil d’État protège la dignité humaine"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des libertés garanties",
+   "blocs": [
+    {
+     "type": "citation",
+     "texte": "La liberté consiste à pouvoir faire tout ce qui ne nuit pas à autrui.",
+     "source": "Déclaration des droits de l’homme et du citoyen, article 4, 1789"
+    },
+    {
+     "type": "p",
+     "texte": "En France, les libertés sont écrites dans des textes très forts, comme la Déclaration de **1789** et la Constitution. ==La liberté est la règle, et la limitation de la liberté est l’exception.== On n’a donc pas besoin d’une autorisation pour penser, lire, voyager ou se marier."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux familles de libertés",
+     "colonnes": [
+      "Exemples"
+     ],
+     "lignes": [
+      [
+       "[[Libertés individuelles|individuelle]]",
+       "Aller et venir, vie privée, [[liberté de conscience|conscience]], choix de son métier"
+      ],
+      [
+       "[[Libertés collectives|collective]]",
+       "Réunion, manifestation, association, presse, grève"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les enfants aussi ont des droits. La **Convention internationale des droits de l’enfant** (1989) leur garantit la liberté d’expression, la liberté de penser et le droit à l’information. Elle dit aussi que l’intérêt supérieur de l’enfant doit passer en premier. Les adultes doivent donc l’écouter et le protéger."
+    }
+   ]
+  },
+  {
+   "titre": "Des limites, mais lesquelles ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Ta liberté s’arrête là où elle fait du mal à un autre. Insulter, menacer, appeler à la haine ou diffuser la photo de quelqu’un sans son accord, ce n’est pas de la liberté d’expression : c’est interdit par la loi. ==La loi limite les libertés pour protéger les droits des autres et l’ordre public.=="
+    },
+    {
+     "type": "p",
+     "texte": "L’[[ordre public|ordre]] permet par exemple d’interdire une fête bruyante la nuit, ou une manifestation vraiment dangereuse. Mais une interdiction doit être utile et [[proportionnée|proportion]]. Si une mesure plus douce suffit, il faut la choisir."
+    },
+    {
+     "type": "cas",
+     "titre": "Un spectacle peut-il être interdit si tout le monde est d’accord ?",
+     "texte": "En 1991, une discothèque de Morsang-sur-Orge organise un « spectacle » : des clients lancent le plus loin possible un homme de très petite taille, muni d’un équipement de protection. Le maire l’interdit. L’homme proteste : il est volontaire, et c’est son travail.",
+     "question": "Qui a raison, selon toi ?",
+     "reponse": "En 1995, le Conseil d’État donne raison au maire. Utiliser une personne handicapée comme un projectile porte atteinte à la dignité humaine. Or la [[dignité|dignite]] fait partie de l’ordre public, et on ne peut pas y renoncer, même si l’on est d’accord. Beaucoup de juristes discutent encore cette décision, car elle limite la liberté de travailler."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Sur Internet, on peut dire ce qu’on veut.",
+     "verdict": "Faux.",
+     "texte": "La loi est la même en ligne et dans la rue. Une insulte, une menace ou du harcèlement peuvent être punis, même derrière un pseudonyme : la justice peut demander à retrouver l’auteur."
+    }
+   ]
+  },
+  {
+   "titre": "Rester libre, un travail de chaque jour",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Revenons à la loi de 2026. Que dit le Conseil constitutionnel ? Le but est bon. Mais l’interdiction vise tous les réseaux, sans tenir compte de leurs dangers réels ni de la situation de chaque jeune. Elle oblige aussi à prouver son âge, sans bien protéger la vie privée. ==Même pour une bonne raison, la loi ne peut pas limiter une liberté plus que nécessaire.== Fin 2026, un nouveau texte est en préparation."
+    },
+    {
+     "type": "p",
+     "texte": "La liberté peut aussi être menacée par d’autres personnes. Dans une dérive sectaire, un groupe isole quelqu’un, lui prend son argent et pense à sa place. Cette [[emprise|emprise]] peut commencer par un message très gentil sur un réseau. Un service de l’État, la **Miviludes**, aide les victimes et leurs proches."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une affiche, une loi et un mur",
+     "texte": "« Défense d’afficher, loi du 29 juillet 1881 » : cette phrase est encore peinte sur de vieux murs. C’est la grande loi sur la liberté de la presse ! Elle autorise chacun à publier ce qu’il pense. Mais, en même temps, elle permet de protéger certains murs contre les affiches. Une liberté et sa limite, dans la même loi.",
+     "fiabilite": "Attesté : cette loi est toujours en vigueur."
+    },
+    {
+     "type": "p",
+     "texte": "Pour rester libre, il faut connaître ses droits, vérifier ses informations et oser demander de l’aide. Le **Défenseur des droits** peut être saisi gratuitement, même par un enfant, quand ses droits ne sont pas respectés."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les **libertés** sont garanties par la Déclaration de 1789, la Constitution et la Convention des droits de l’enfant.",
+  "Il y a des libertés **individuelles** (penser, circuler) et **collectives** (se réunir, manifester).",
+  "La loi peut les limiter pour protéger les autres et l’**ordre public**, mais de façon **proportionnée**.",
+  "La liberté est la **règle**, la limite est l’**exception**."
+ ],
+ "quiz": [
+  {
+   "question": "Que dit l’article 4 de la Déclaration de 1789 ?",
+   "reponses": [
+    "On est libre de tout faire",
+    "On est libre de faire ce qui ne nuit pas à autrui",
+    "Seul le roi est libre"
+   ],
+   "bonne": 1,
+   "explication": "La liberté de chacun s’arrête aux droits des autres."
+  },
+  {
+   "question": "Quelle liberté est collective ?",
+   "reponses": [
+    "La liberté de penser",
+    "Le droit à la vie privée",
+    "La liberté de manifester"
+   ],
+   "bonne": 2,
+   "explication": "On l’exerce avec d’autres."
+  },
+  {
+   "question": "Pourquoi l’interdiction des réseaux aux moins de 15 ans a-t-elle été annulée en août 2026 ?",
+   "reponses": [
+    "Elle limitait trop la liberté d’expression",
+    "Les réseaux sont sans danger",
+    "Le Parlement n’avait pas voté"
+   ],
+   "bonne": 0,
+   "explication": "Le but était bon, mais la mesure n’était pas proportionnée."
+  },
+  {
+   "question": "Qui peut saisir gratuitement le Défenseur des droits ?",
+   "reponses": [
+    "Seulement les adultes",
+    "Seulement les avocats",
+    "Tout le monde, même un enfant"
+   ],
+   "bonne": 2,
+   "explication": "Il aide à faire respecter les droits."
+  }
+ ],
+ "ecrire": "Ton collège veut interdire tous les téléphones, tous les sacs à dos et tous les rassemblements dans la cour. Choisis une de ces mesures : est-elle utile ? Est-elle proportionnée ? Réponds en dix lignes.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique (BO n° 24 du 13 juin 2024) et livret Éduscol de 4e.",
+  "Déclaration des droits de l’homme et du citoyen, 1789 ; Convention internationale des droits de l’enfant, 1989.",
+  "Conseil d’État, 27 octobre 1995, commune de Morsang-sur-Orge.",
+  "Conseil constitutionnel, décision n° 2026-911 DC du 14 août 2026, communiqué. Situation à jour en décembre 2026."
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "id": "monde-apres-1989",
+ "classe": "3e",
+ "matiere": "histoire",
+ "theme": "Le monde depuis 1945",
+ "titre": "Enjeux et conflits dans le monde après 1989",
+ "resume": "La fin de la guerre froide fait espérer la paix. Mais de nouveaux conflits éclatent, et de nouveaux défis apparaissent.",
+ "question": "Le monde est-il plus sûr depuis la fin de la guerre froide ?",
+ "accroche": "**Sarajevo, hiver 1993**. Pour aller chercher de l’eau, il faut traverser en courant un grand boulevard. Des tireurs cachés visent les passants. Les habitants l’appellent « **Sniper Alley** ». Neuf ans plus tôt, la ville accueillait les Jeux olympiques d’hiver. Le siège de la capitale bosniaque dure près de quatre ans : aucune capitale n’en avait connu d’aussi long au XXe siècle.",
+ "mots": {
+  "onu": {
+   "mot": "ONU",
+   "def": "Organisation des Nations unies, créée en 1945 pour maintenir la paix. 193 États en sont membres."
+  },
+  "casques": {
+   "mot": "Casques bleus",
+   "def": "Soldats prêtés à l’ONU par des États pour protéger la paix."
+  },
+  "nettoyage": {
+   "mot": "Nettoyage ethnique",
+   "def": "Fait de chasser ou de tuer une population pour qu’un seul groupe reste sur un territoire."
+  },
+  "terrorisme": {
+   "mot": "Terrorisme",
+   "def": "Emploi de la violence contre des civils pour répandre la peur, dans un but politique."
+  },
+  "jihadiste": {
+   "mot": "Jihadistes",
+   "def": "Groupes armés qui prétendent agir au nom de l’islam. L’immense majorité des musulmans les rejette."
+  },
+  "multipolaire": {
+   "mot": "Monde multipolaire",
+   "def": "Monde où plusieurs grandes puissances sont en concurrence."
+  },
+  "refugie": {
+   "mot": "Réfugié",
+   "def": "Personne qui a dû fuir son pays, à cause d’une guerre ou de persécutions."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1945",
+   "texte": "Création de l’ONU"
+  },
+  {
+   "date": "1991-1995",
+   "texte": "Guerres en ex-Yougoslavie"
+  },
+  {
+   "date": "1994",
+   "texte": "Génocide des Tutsi au Rwanda"
+  },
+  {
+   "date": "11 septembre 2001",
+   "texte": "Attentats aux États-Unis"
+  },
+  {
+   "date": "2015",
+   "texte": "Accord de Paris sur le climat"
+  },
+  {
+   "date": "24 février 2022",
+   "texte": "La Russie envahit l’Ukraine"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Le retour de la guerre en Europe",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En 1991, la guerre froide se termine. L’[[ONU|onu]] peut enfin agir sans être bloquée par la rivalité des deux Grands. ==Après 1989, beaucoup espèrent un monde en paix, mais des guerres éclatent à l’intérieur même des États.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Étude de cas : la Yougoslavie éclate",
+     "texte": "La Yougoslavie réunissait six républiques et plusieurs peuples : Serbes, Croates, Bosniaques et d’autres. En 1991, la Slovénie et la Croatie se déclarent indépendantes, puis la Bosnie-Herzégovine en 1992. Des dirigeants nationalistes serbes, puis croates, veulent des territoires où ne vit que leur peuple. En Bosnie, la guerre fait environ 100 000 morts. Les Casques bleus sont là, mais trop peu nombreux.",
+     "question": "Pourquoi parle-t-on de nettoyage ethnique et de génocide ?",
+     "reponse": "Des villages sont vidés de leurs habitants parce qu’ils sont bosniaques, croates ou serbes. En juillet 1995, à Srebrenica, l’armée serbe de Bosnie tue environ 8 000 hommes et garçons bosniaques. La justice internationale a jugé que c’était un génocide. L’OTAN intervient alors, et les accords de Dayton arrêtent la guerre."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un violoncelle au milieu des ruines",
+     "texte": "Le 27 mai 1992, à Sarajevo, un obus tue une vingtaine de personnes qui faisaient la queue pour du pain. Le musicien Vedran Smailović vient alors jouer du violoncelle dans la rue, en habit de concert, malgré les tireurs. Il joue aussi dans les ruines de la bibliothèque et dans les cimetières.",
+     "fiabilite": "Attesté par des photographies et des témoins ; le nombre exact de jours varie selon les récits."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[nettoyage ethnique|nettoyage]] n’est pas propre à l’Europe. Au **Rwanda**, en **1994**, un gouvernement extrémiste organise le **génocide des Tutsi** : environ 800 000 morts en cent jours. Les [[Casques bleus|casques]] présents ne l’arrêtent pas."
+    }
+   ]
+  },
+  {
+   "titre": "Le terrorisme et les nouvelles guerres",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **11 septembre 2001**, des terroristes du groupe Al-Qaida détournent quatre avions. Deux détruisent les tours du World Trade Center, à New York. ==Les attentats du 11 septembre 2001 font près de 3 000 morts et ouvrent la « guerre contre le terrorisme ».== Les États-Unis renversent le régime des talibans en **Afghanistan**, puis attaquent l’**Irak** en 2003, sans l’accord de l’ONU. Le [[terrorisme|terrorisme]] [[jihadiste|jihadiste]] frappe aussi la France, surtout en 2015."
+    },
+    {
+     "type": "figure",
+     "titre": "Des conflits depuis 1989",
+     "src": "assets/lecons/3e/conflits-1989.svg",
+     "alt": "Carte du monde. Les attentats du 11 septembre ont frappé New York. Des conflits sont situés à Sarajevo, Kiev, Bagdad, Kaboul, Gaza, au Mali, au Soudan et à Kigali.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#B0463B",
+       "texte": "Quelques conflits majeurs depuis 1989"
+      },
+      {
+       "couleur": "#2F5FA8",
+       "texte": "Attentats du 11 septembre 2001"
+      }
+     ],
+     "questions": [
+      [
+       "Dans quelles régions ces conflits se concentrent-ils ?",
+       "Au Moyen-Orient, en Afrique, et sur les bords de l’Europe de l’Est."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En **2014**, la Russie annexe la **Crimée**, une région d’Ukraine. Le **24 février 2022**, elle envahit le reste du pays. ==L’invasion de l’Ukraine est la plus grande guerre en Europe depuis 1945.== À la fin de 2026, aucune paix n’est signée. Au Proche-Orient, l’attaque du Hamas contre Israël, le 7 octobre 2023, est suivie d’une guerre qui ravage **Gaza**. Au **Soudan**, une guerre civile a chassé des millions d’habitants depuis 2023."
+    }
+   ]
+  },
+  {
+   "titre": "Des défis pour toute la planète",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les États-Unis ne dominent plus seuls : la Chine, l’Inde, la Russie ou l’Union européenne pèsent aussi. ==Le monde est devenu multipolaire : plusieurs puissances coopèrent et s’opposent.== Dans ce [[monde multipolaire|multipolaire]], les accords sont difficiles à trouver."
+    },
+    {
+     "type": "barres",
+     "titre": "Les personnes déplacées de force dans le monde",
+     "lignes": [
+      {
+       "nom": "Réfugiées à l’étranger",
+       "valeur": 41.6
+      },
+      {
+       "nom": "Déplacées dans leur pays",
+       "valeur": 68.6
+      }
+     ],
+     "source": "HCR, fin 2025. Le total est d’environ 118 millions, avec d’autres catégories.",
+     "unite": "En millions"
+    },
+    {
+     "type": "p",
+     "texte": "Certains problèmes dépassent les frontières. Chaque année, les États se retrouvent à une **COP** pour parler du climat. En **2015**, l’accord de Paris fixe un but : limiter le réchauffement bien en dessous de 2 °C. En 2026, la COP d’Antalya, en Turquie, s’est terminée sans grand accord. L’aide aux [[réfugiés|refugie]], les épidémies et l’espace numérique demandent aussi de coopérer."
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’ONU ne sert à rien.",
+     "verdict": "Trompeur.",
+     "texte": "Elle échoue souvent quand une grande puissance bloque ses décisions : cinq pays ont un droit de veto. Mais ses agences vaccinent des enfants, nourrissent des millions de personnes et aident les réfugiés. Ses tribunaux ont aussi jugé des criminels de guerre."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La fin de la guerre froide n’apporte pas la paix : guerres en **ex-Yougoslavie**, génocide des **Tutsi** au Rwanda.",
+  "Le **11 septembre 2001** ouvre une période de lutte contre le terrorisme.",
+  "La **Russie** envahit l’**Ukraine** en 2022 : la guerre est de retour en Europe.",
+  "Le monde est **multipolaire**. Le climat et les réfugiés demandent une coopération, souvent difficile."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle ville est assiégée pendant près de quatre ans ?",
+   "reponses": [
+    "New York",
+    "Berlin",
+    "Sarajevo"
+   ],
+   "bonne": 2,
+   "explication": "De 1992 à 1996, pendant la guerre de Bosnie."
+  },
+  {
+   "question": "Que se passe-t-il au Rwanda en 1994 ?",
+   "reponses": [
+    "Le génocide des Tutsi",
+    "Une conférence sur le climat",
+    "La création de l’ONU"
+   ],
+   "bonne": 0,
+   "explication": "Environ 800 000 personnes sont tuées en cent jours."
+  },
+  {
+   "question": "Quel groupe organise les attentats du 11 septembre 2001 ?",
+   "reponses": [
+    "L’OTAN",
+    "Al-Qaida",
+    "Le Hamas"
+   ],
+   "bonne": 1,
+   "explication": "Près de 3 000 personnes sont tuées."
+  },
+  {
+   "question": "Que veut dire « multipolaire » ?",
+   "reponses": [
+    "Dominé par un seul pays",
+    "Situé près des pôles",
+    "Dominé par plusieurs puissances"
+   ],
+   "bonne": 2,
+   "explication": "Après deux Grands, puis un seul, plusieurs puissances comptent."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : présente un conflit depuis 1989, en ex-Yougoslavie ou en Ukraine. Indique le lieu, les acteurs, les étapes et les conséquences.",
+ "evenements": [
+  "3e_18",
+  "3e_35"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Le monde depuis 1945 ».",
+  "Tribunal pénal international pour l’ex-Yougoslavie, jugement Krstić (Srebrenica), 2001 et 2004.",
+  "HCR, Tendances mondiales, juin 2026.",
+  "Faits vérifiés en décembre 2026 : guerre en Ukraine, COP31."
+ ]
+}

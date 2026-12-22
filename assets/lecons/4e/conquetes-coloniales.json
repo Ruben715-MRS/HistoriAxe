@@ -1,0 +1,239 @@
+{
+ "id": "conquetes-coloniales",
+ "classe": "4e",
+ "matiere": "histoire",
+ "theme": "L’Europe et le monde au XIXe siècle",
+ "titre": "Conquêtes et sociétés coloniales",
+ "resume": "Au XIXe siècle, quelques pays d’Europe se partagent une grande partie du monde et y imposent leur domination.",
+ "question": "Pourquoi et comment les Européens dominent-ils des millions d’hommes et de femmes ?",
+ "accroche": "**Nuit du 27 au 28 février 1897**, à Tananarive, capitale de Madagascar. Des soldats français viennent chercher la reine **Ranavalona III** dans son palais. Le général Gallieni a décidé qu’elle ne régnerait plus. Elle a 35 ans. Envoyée à La Réunion, puis à Alger, elle demandera souvent à revoir son pays. La France refusera toujours.",
+ "image": {
+  "src": "assets/portraits/pan_oceanindien_ranavalona3.jpg",
+  "alt": "Photographie : Ranavalona III, cheveux relevés et robe claire, pendant son exil à Alger"
+ },
+ "mots": {
+  "colonisation": {
+   "mot": "Colonisation",
+   "def": "Conquête et domination d’un territoire par un pays étranger, qui l’exploite et le gouverne."
+  },
+  "protectorat": {
+   "mot": "Protectorat",
+   "def": "Pays qui garde son souverain et son administration, mais que le pays colonisateur dirige en réalité."
+  },
+  "indigenat": {
+   "mot": "Indigénat",
+   "def": "Régime de punitions spéciales réservé aux colonisés, sans passer par un vrai juge."
+  },
+  "corvee": {
+   "mot": "Travail forcé",
+   "def": "Travail imposé aux colonisés pour construire des routes ou des voies ferrées, ou cultiver."
+  },
+  "metropole": {
+   "mot": "Métropole",
+   "def": "Le pays qui possède des colonies, par exemple la France."
+  },
+  "racisme": {
+   "mot": "Racisme",
+   "def": "Idée fausse selon laquelle il existerait des « races » humaines, supérieures ou inférieures."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1830",
+   "texte": "Prise d’Alger par la France"
+  },
+  {
+   "date": "1869",
+   "texte": "Ouverture du canal de Suez"
+  },
+  {
+   "date": "1881",
+   "texte": "Protectorat français sur la Tunisie"
+  },
+  {
+   "date": "1884-1885",
+   "texte": "Conférence de Berlin"
+  },
+  {
+   "date": "1898",
+   "texte": "Crise de Fachoda"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Pourquoi conquérir ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1830**, la France prend **Alger**. La conquête de l’Algérie est longue et très violente : villages brûlés, récoltes détruites, populations massacrées. À partir de **1880**, la course s’accélère. ==Les Européens cherchent des matières premières, des clients, des ports et du prestige.== La [[colonisation|colonisation]] devient une compétition entre grandes puissances."
+    },
+    {
+     "type": "p",
+     "texte": "Pour justifier la conquête, beaucoup prétendent apporter la « civilisation » à des peuples jugés inférieurs. Cette idée est raciste et fausse. ==Le racisme sert à justifier la domination coloniale.== Même à l’époque, le [[racisme|racisme]] est critiqué, comme le montre ce débat à la Chambre des députés."
+    },
+    {
+     "type": "cas",
+     "titre": "Ferry contre Clemenceau, juillet 1885",
+     "texte": "Jules Ferry déclare que « les races supérieures ont un droit vis-à-vis des races inférieures », celui de les « civiliser ». Deux jours plus tard, Georges Clemenceau lui répond : « Races supérieures ! Races inférieures ! C’est bientôt dit ! » Il dénonce la violence des conquêtes.",
+     "question": "Que nous apprend ce débat ?",
+     "reponse": "D’abord, que des républicains qui défendent l’école et les libertés en France peuvent soutenir une politique raciste ailleurs. Ensuite, que tout le monde ne pensait pas ainsi : dire « c’était l’époque » ne suffit pas à tout expliquer."
+    }
+   ]
+  },
+  {
+   "titre": "Se partager le monde",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1869**, le **canal de Suez** ouvre la route la plus courte vers l’Asie. En **1881**, la France impose son [[protectorat|protectorat]] à la **Tunisie**. En **1884-1885**, quatorze États se réunissent à **Berlin** pour fixer les règles du partage de l’Afrique. ==Aucun Africain n’est invité à la conférence de Berlin.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Les empires coloniaux européens en 1914",
+     "src": "assets/lecons/4e/colonies-1914.svg",
+     "alt": "Carte du monde. L’Empire britannique comprend le Canada, l’Inde, l’Australie et une grande part de l’Afrique de l’Est et du Sud. La France domine l’Afrique de l’Ouest et du Nord, Madagascar et l’Indochine.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Carte simplifiée, sur les frontières d’aujourd’hui.",
+     "cle": [
+      {
+       "couleur": "#1D4E9E",
+       "texte": "France et ses colonies"
+      },
+      {
+       "couleur": "#D98A1F",
+       "texte": "Royaume-Uni et son empire"
+      },
+      {
+       "couleur": "#A35C8F",
+       "texte": "Autres pays européens et leurs colonies"
+      }
+     ],
+     "questions": [
+      [
+       "Quel pays possède le plus grand empire ?",
+       "Le Royaume-Uni. Il domine l’Inde, l’Égypte, l’Australie, le Canada et une grande partie de l’Afrique."
+      ],
+      [
+       "Quels pays d’Afrique ne sont pas colorés ?",
+       "L’Éthiopie, qui a battu l’Italie à Adoua en 1896, et le Liberia."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les rivaux se heurtent. En **1898**, à **Fachoda**, sur le Nil, la petite troupe du capitaine Marchand se retrouve face à une armée britannique. On frôle la guerre. La France se retire. En 1914, les Européens dominent presque toute l’Afrique et une grande partie de l’Asie."
+    }
+   ]
+  },
+  {
+   "titre": "Vivre dans une colonie : Madagascar",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Madagascar est un royaume, avec une cour, des écoles et des ambassadeurs. La France l’attaque en **1895** et l’annexe en 1896. ==À Madagascar, une petite minorité de colons et de fonctionnaires français domine des millions de Malgaches.== Le gouverneur **Gallieni** s’appuie sur l’armée et sur certains chefs locaux."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux visages de la colonisation",
+     "colonnes": [
+      "Ce que la France montre",
+      "Ce que vivent les Malgaches"
+     ],
+     "lignes": [
+      [
+       "Les transports",
+       "Une voie ferrée vers la mer",
+       "Des milliers d’hommes soumis au [[travail forcé|corvee]]"
+      ],
+      [
+       "L’école",
+       "Des écoles en français",
+       "Peu d’élèves, formés pour des emplois de second rang"
+      ],
+      [
+       "La loi",
+       "La fin de l’esclavage, en 1896",
+       "L’[[indigénat|indigenat]] : des punitions sans vrai procès"
+      ],
+      [
+       "L’économie",
+       "Café, vanille, minerais",
+       "Des profits qui partent surtout vers la [[métropole|metropole]]"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les colonisés ne restent pas passifs. À Madagascar, les **Menalamba** se soulèvent dès 1895. En Algérie, l’émir **Abd el-Kader** combat pendant quinze ans. En Afrique de l’Ouest, **Samory Touré** et **Béhanzin** affrontent les Français. ==Partout, des peuples résistent à la conquête : par les armes, par la fuite, par le refus de l’impôt.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "L’ennemi décoré de la Légion d’honneur",
+     "texte": "Vaincu en 1847, Abd el-Kader est emprisonné en France, puis s’installe à Damas, en Syrie. En 1860, des émeutiers y attaquent les chrétiens. L’émir, musulman très pieux, ouvre sa maison et en sauve des milliers avec ses hommes. La France, son ancienne ennemie, lui remet la Légion d’honneur.",
+     "fiabilite": "Attesté par de nombreux témoins de l’époque."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "À partir de **1880**, les Européens accélèrent les conquêtes, pour les richesses, les ports et le **prestige**.",
+  "La « mission civilisatrice » et le **racisme** servent à justifier la domination ; ils sont critiqués dès cette époque.",
+  "La **conférence de Berlin** (1884-1885) fixe les règles du partage de l’Afrique, sans les Africains.",
+  "Dans les colonies, les habitants subissent l’**indigénat** et le **travail forcé**. Beaucoup **résistent**."
+ ],
+ "quiz": [
+  {
+   "question": "Quel pays a le plus grand empire colonial en 1914 ?",
+   "reponses": [
+    "L’Allemagne",
+    "La France",
+    "Le Royaume-Uni"
+   ],
+   "bonne": 2,
+   "explication": "La France vient en deuxième."
+  },
+  {
+   "question": "Qu’est-ce qu’un protectorat ?",
+   "reponses": [
+    "Un pays qui garde son souverain, mais que le colonisateur dirige",
+    "Une colonie sans habitants",
+    "Une alliance entre égaux"
+   ],
+   "bonne": 0,
+   "explication": "C’est le cas de la Tunisie à partir de 1881."
+  },
+  {
+   "question": "Qui représente les peuples africains à la conférence de Berlin ?",
+   "reponses": [
+    "Abd el-Kader",
+    "Personne",
+    "Ranavalona III"
+   ],
+   "bonne": 1,
+   "explication": "Les Européens décident entre eux."
+  },
+  {
+   "question": "Que se passe-t-il à Fachoda en 1898 ?",
+   "reponses": [
+    "Une victoire de Samory Touré",
+    "L’ouverture d’un canal",
+    "Une crise entre la France et le Royaume-Uni"
+   ],
+   "bonne": 2,
+   "explication": "La France finit par se retirer."
+  }
+ ],
+ "ecrire": "Avec le tableau sur Madagascar, explique en dix lignes pourquoi une société coloniale est une société inégale. Donne au moins trois exemples précis.",
+ "evenements": [
+  "4e_18",
+  "4e_22",
+  "4e_25",
+  "4e_26",
+  "4e_27"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « L’Europe et le monde au XIXe siècle ».",
+  "Débats de la Chambre des députés, 28 et 30 juillet 1885 (Journal officiel).",
+  "Image d’ouverture : Ranavalona III à Alger, photographie de Jean Geiser, vers 1900 (domaine public)."
+ ]
+}

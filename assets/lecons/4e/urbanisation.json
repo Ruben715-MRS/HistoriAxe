@@ -1,0 +1,253 @@
+{
+ "id": "urbanisation",
+ "classe": "4e",
+ "matiere": "geographie",
+ "theme": "L’urbanisation du monde",
+ "titre": "Des centres et des périphéries : à quoi ressemblent les villes du monde ?",
+ "resume": "Plus de la moitié des humains vivent en ville. Les villes s’étalent, montent en hauteur et séparent souvent riches et pauvres.",
+ "question": "Comment les villes grandissent-elles, et comment leurs habitants s’y partagent-ils l’espace ?",
+ "accroche": "**Mumbai**, en Inde. Une tour de 173 mètres domine la ville : *Antilia*, la maison d’une seule famille, l’une des plus riches du monde. Elle a des jardins suspendus et des étages de garages. À une dizaine de kilomètres, à **Dharavi**, des centaines de milliers de personnes vivent sur un peu plus de deux kilomètres carrés, souvent à cinq dans une seule pièce.",
+ "mots": {
+  "urbanisation": {
+   "mot": "Urbanisation",
+   "def": "Augmentation de la part des habitants qui vivent en ville."
+  },
+  "metropole": {
+   "mot": "Métropole",
+   "def": "Très grande ville qui concentre des habitants, des richesses et des pouvoirs, et influence une vaste région."
+  },
+  "megapole": {
+   "mot": "Mégapole",
+   "def": "Ville de plus de dix millions d’habitants."
+  },
+  "etalement": {
+   "mot": "Étalement urbain",
+   "def": "Extension de la ville sur les campagnes voisines."
+  },
+  "bidonville": {
+   "mot": "Bidonville",
+   "def": "Quartier pauvre où les logements sont construits par les habitants, souvent sans droit sur le terrain, et mal reliés à l’eau et aux égouts."
+  },
+  "cbd": {
+   "mot": "Quartier des affaires",
+   "def": "Quartier du centre où se concentrent les sièges d’entreprises, les banques et les tours de bureaux."
+  },
+  "segregation": {
+   "mot": "Ségrégation",
+   "def": "Séparation des groupes sociaux dans des quartiers différents."
+  }
+ },
+ "reperes": [
+  {
+   "date": "50 %",
+   "texte": "des humains vivent en ville depuis 2007"
+  },
+  {
+   "date": "58 %",
+   "texte": "de citadins dans le monde en 2025"
+  },
+  {
+   "date": "33",
+   "texte": "villes de plus de 10 millions d’habitants en 2025"
+  },
+  {
+   "date": "42 millions",
+   "texte": "d’habitants à Jakarta, la plus grande ville du monde selon l’ONU"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un monde de plus en plus urbain",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Vers 2007, un cap est franchi : ==pour la première fois de l’histoire, la majorité des humains vit en ville.== L’[[urbanisation|urbanisation]] se poursuit, surtout en Asie et en Afrique. Les villes grandissent parce que des ruraux s’y installent, et parce que beaucoup d’enfants y naissent."
+    },
+    {
+     "type": "barres",
+     "titre": "Part des citadins dans la population mondiale",
+     "lignes": [
+      {
+       "nom": "1950",
+       "valeur": 28.8
+      },
+      {
+       "nom": "1990",
+       "valeur": 42.8
+      },
+      {
+       "nom": "2025",
+       "valeur": 57.8
+      },
+      {
+       "nom": "2050",
+       "valeur": 67.3,
+       "prevision": true
+      }
+     ],
+     "source": "ONU, World Urbanization Prospects 2025.",
+     "unite": "%"
+    },
+    {
+     "type": "figure",
+     "titre": "Les citadins dans le monde en 2025",
+     "src": "assets/lecons/4e/urbain.svg",
+     "alt": "Carte du monde. La part des citadins dépasse 80 % en Amérique du Nord, dans une grande partie de l’Amérique du Sud et en Australie ; elle est plus faible en Inde et dans une partie de l’Afrique.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Source : ONU, 2025.",
+     "cle": [
+      {
+       "couleur": "#FBE8D3",
+       "texte": "Moins de 30 %"
+      },
+      {
+       "couleur": "#F5C28E",
+       "texte": "30 à 50 %"
+      },
+      {
+       "couleur": "#E3914A",
+       "texte": "50 à 65 %"
+      },
+      {
+       "couleur": "#B9611E",
+       "texte": "65 à 80 %"
+      },
+      {
+       "couleur": "#7A3A0B",
+       "texte": "80 % et plus"
+      },
+      {
+       "couleur": "#D5D8DC",
+       "texte": "Pas de données"
+      }
+     ],
+     "questions": [
+      [
+       "Les pays très urbanisés sont-ils tous riches ?",
+       "Non. Le Brésil ou l’Argentine sont très urbanisés sans être parmi les pays les plus riches."
+      ],
+      [
+       "Où les villes peuvent-elles encore beaucoup grandir ?",
+       "En Afrique et en Asie du Sud, où une grande part des habitants vit encore à la campagne."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les plus grandes villes sont des [[mégapoles|megapole]]. En 1975, on en comptait huit ; il y en a trente-trois en 2025, dont dix-neuf en Asie. Mais la plupart des citadins vivent dans des villes petites ou moyennes."
+    }
+   ]
+  },
+  {
+   "titre": "Une ville, plusieurs mondes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Beaucoup de grandes villes se ressemblent. Au centre se trouvent les tours du [[quartier des affaires|cbd]], les monuments, les grandes gares. Autour, la périphérie s’étend toujours plus loin. ==L’étalement urbain éloigne les habitants de leur travail et dévore des terres agricoles.== À cause de l’[[étalement|etalement]], des habitants passent plusieurs heures par jour dans les transports."
+    },
+    {
+     "type": "figure",
+     "titre": "Une grande ville d’un pays du Sud : modèle simplifié",
+     "src": "assets/lecons/4e/modele-ville.svg",
+     "alt": "Schéma. Au bord de la mer, un centre des affaires avec des tours et un port ; autour, des quartiers plus pauvres et des bidonvilles ; plus loin, des quartiers fermés et un aéroport reliés par des routes.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Les bidonvilles sont-ils tous loin du centre ?",
+       "Non. On en trouve près du centre et en périphérie, là où le terrain est libre, dangereux ou mal placé."
+      ],
+      [
+       "Où vivent les habitants aisés sur ce schéma ?",
+       "Au centre, et dans des quartiers fermés, souvent près d’une grande route."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les quartiers séparent les habitants selon leurs moyens. ==La ségrégation oppose des quartiers riches, parfois fermés par des murs, et des quartiers pauvres mal équipés.== La [[ségrégation|segregation]] existe partout, à Paris comme à São Paulo. Elle est très visible quand un [[bidonville|bidonville]] touche des immeubles de luxe."
+    }
+   ]
+  },
+  {
+   "titre": "Mumbai : une métropole à partager",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Mumbai** est la capitale économique de l’Inde. Cette [[métropole|metropole]] de plus de vingt millions d’habitants possède la Bourse, un grand port et les studios de Bollywood. Mais la ville, serrée sur une presqu’île, manque de place, et les loyers sont très chers. Au recensement de 2011, environ quatre habitants sur dix de la ville vivaient dans un bidonville."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Dans un bidonville, il n’y a que des chômeurs.",
+     "verdict": "Faux.",
+     "texte": "À Dharavi, on travaille partout : poterie, cuir, couture, recyclage du plastique. Des milliers de petits ateliers vendent dans toute l’Inde et à l’étranger. Beaucoup d’habitants ont un métier en ville, mais ils n’ont pas les moyens de se loger ailleurs."
+    },
+    {
+     "type": "cas",
+     "titre": "Faut-il raser Dharavi ?",
+     "texte": "Un énorme projet doit remplacer Dharavi par des immeubles modernes. En octobre 2026, la construction des 10 000 premiers logements a commencé. Les familles qui prouvent qu’elles étaient là avant l’an 2000 recevront un petit appartement gratuit. Les autres devront payer, ou partir plus loin.",
+     "question": "Qui gagne et qui perd dans ce projet ?",
+     "reponse": "Les familles relogées auront l’eau, des toilettes et un logement solide. L’entreprise et la ville gagnent des terrains très bien placés. Mais les habitants arrivés récemment et les ateliers risquent d’être envoyés en périphérie, loin de leur travail et de leurs clients. C’est pourquoi le projet est très discuté."
+    },
+    {
+     "type": "p",
+     "texte": "D’autres villes améliorent les quartiers sans les détruire : elles apportent l’eau, l’électricité, des écoles et des transports. ==Une ville durable cherche à loger tout le monde, à polluer moins et à rapprocher les habitants des services.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Plus de la moitié des humains (**58 %** en 2025) vivent en **ville**. La croissance est la plus rapide en Asie et en Afrique.",
+  "Les villes ont un **centre** (affaires, pouvoirs) et des **périphéries** qui s’étalent.",
+  "La **ségrégation** sépare les quartiers riches et les quartiers pauvres, parfois des **bidonvilles**.",
+  "À **Mumbai**, des tours de luxe et des bidonvilles comme Dharavi se côtoient. Rénover pose la question : pour qui ?"
+ ],
+ "quiz": [
+  {
+   "question": "Depuis quand la majorité des humains vit-elle en ville ?",
+   "reponses": [
+    "Depuis 1950",
+    "Depuis 2007 environ",
+    "Ce n’est pas encore le cas"
+   ],
+   "bonne": 1,
+   "explication": "En 2025, 58 % des humains sont citadins."
+  },
+  {
+   "question": "Qu’est-ce que l’étalement urbain ?",
+   "reponses": [
+    "L’extension de la ville sur les campagnes",
+    "La construction de tours au centre",
+    "Le départ des habitants vers un autre pays"
+   ],
+   "bonne": 0,
+   "explication": "Il allonge les trajets et prend des terres agricoles."
+  },
+  {
+   "question": "Que trouve-t-on surtout dans un quartier des affaires ?",
+   "reponses": [
+    "Des champs",
+    "Des bidonvilles",
+    "Des sièges d’entreprises et des banques"
+   ],
+   "bonne": 2,
+   "explication": "Il se repère souvent à ses tours."
+  },
+  {
+   "question": "Quelle phrase décrit le mieux Dharavi ?",
+   "reponses": [
+    "Un quartier pauvre et très actif",
+    "Un quartier vide",
+    "Un quartier fermé pour les riches"
+   ],
+   "bonne": 0,
+   "explication": "Des milliers d’ateliers y travaillent."
+  }
+ ],
+ "ecrire": "Reproduis le schéma de la grande ville en le simplifiant, avec une légende de cinq éléments. Puis explique en cinq lignes ce que veut dire « ségrégation ».",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « L’urbanisation du monde ».",
+  "ONU, World Urbanization Prospects 2025 (parts de citadins consultées sur Our World in Data).",
+  "Recensement de l’Inde, 2011 ; Business Today, octobre 2026 (projet de Dharavi)."
+ ]
+}

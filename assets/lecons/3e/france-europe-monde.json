@@ -1,0 +1,229 @@
+{
+ "id": "france-europe-monde",
+ "classe": "3e",
+ "matiere": "geographie",
+ "theme": "La France et l’Union européenne",
+ "titre": "La France et l’Europe dans le monde",
+ "resume": "La France n’est plus une superpuissance, mais elle garde une influence mondiale. L’Union européenne pèse surtout par son économie.",
+ "question": "Quelle place la France et l’Union européenne tiennent-elles dans le monde ?",
+ "accroche": "**Kinshasa, un jour d’école**. Dans une classe de la capitale congolaise, soixante élèves récitent une poésie en français. Ils n’ont jamais vu Paris. Pourtant, cette ville est l’une des plus grandes villes du monde où l’on parle français, bien plus peuplée que la capitale française. La langue de Molière vit surtout en Afrique.",
+ "mots": {
+  "puissance": {
+   "mot": "Puissance",
+   "def": "Capacité d’un État à influencer les autres."
+  },
+  "soft": {
+   "mot": "Influence culturelle",
+   "def": "Capacité de convaincre et de plaire par sa langue, ses films, sa cuisine ou ses idées. On dit aussi « soft power »."
+  },
+  "francophonie": {
+   "mot": "Francophonie",
+   "def": "Ensemble des personnes et des pays qui utilisent le français."
+  },
+  "securite": {
+   "mot": "Conseil de sécurité",
+   "def": "Organe de l’ONU qui décide pour la paix. Cinq pays, dont la France, y ont un siège permanent et un droit de veto."
+  },
+  "veto": {
+   "mot": "Droit de veto",
+   "def": "Droit de bloquer à soi seul une décision."
+  },
+  "diplomatie": {
+   "mot": "Diplomatie",
+   "def": "Art de négocier entre États."
+  },
+  "norme": {
+   "mot": "Norme",
+   "def": "Règle commune que des produits doivent respecter pour être vendus."
+  }
+ },
+ "reperes": [
+  {
+   "date": "5",
+   "texte": "membres permanents du Conseil de sécurité, dont la France"
+  },
+  {
+   "date": "396 millions",
+   "texte": "de francophones dans le monde (2026)"
+  },
+  {
+   "date": "2e",
+   "texte": "espace maritime du monde"
+  },
+  {
+   "date": "Environ 6 %",
+   "texte": "de la population mondiale vit dans l’Union européenne"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "La France, une puissance présente partout",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "La France et l’Union dans le monde",
+     "src": "assets/lecons/3e/france-monde.svg",
+     "alt": "Carte du monde. L’Union européenne est en vert. Des territoires français sont situés aux Antilles, en Guyane, à La Réunion, en Nouvelle-Calédonie et en Polynésie. Deux bases militaires se trouvent à Djibouti et aux Émirats arabes unis. L’ONU siège à New York.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#8CC9B5",
+       "texte": "Autres pays de l’Union européenne"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "France et ses territoires"
+      },
+      {
+       "couleur": "#B4531A",
+       "texte": "Bases militaires dans un pays étranger"
+      }
+     ],
+     "questions": [
+      [
+       "Qu’apportent les territoires d’outre-mer à la France ?",
+       "Une présence dans plusieurs océans et un immense espace maritime."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La France est membre permanent du [[Conseil de sécurité|securite]] de l’ONU, avec un [[droit de veto|veto]]. Elle a l’arme nucléaire et l’un des plus grands réseaux d’ambassades. ==Par sa diplomatie, son armée et ses territoires d’outre-mer, la France garde une influence sur tous les continents.== Sa [[diplomatie|diplomatie]] a obtenu en 2015 l’accord de Paris sur le climat."
+    },
+    {
+     "type": "p",
+     "texte": "Mais cette [[puissance|puissance]] a des limites. Depuis 2022, l’armée française a quitté le Mali, le Burkina Faso, le Niger, le Tchad et le Sénégal, à la demande de ces pays. Sa grande base en Afrique est désormais **Djibouti**."
+    }
+   ]
+  },
+  {
+   "titre": "Une influence par la culture",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "==La langue française est parlée par environ 396 millions de personnes, dont près des deux tiers en Afrique.== La [[francophonie|francophonie]] a son organisation, l’**OIF**, qui réunit des dizaines d’États. Lycées français, Alliances françaises, télévision : le réseau est mondial. La cuisine, la mode, le cinéma et le tourisme donnent aussi à la France une forte [[influence culturelle|soft]]."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Des mots français dans l’espace et dans les airs",
+     "texte": "En anglais, un pilote en danger lance trois fois « Mayday » à la radio. Le mot vient du français « m’aider » ! Un opérateur de l’aéroport de Croydon, près de Londres, l’a choisi vers 1923. Beaucoup d’avions volaient alors entre Londres et Paris, et le mot se comprenait des deux côtés.",
+     "fiabilite": "Attesté par les dictionnaires de langue anglaise."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le français est une langue en voie de disparition.",
+     "verdict": "Faux.",
+     "texte": "Le nombre de francophones augmente, surtout grâce à la jeunesse de l’Afrique. Mais l’anglais domine dans les affaires, les sciences et sur Internet. Et l’avenir du français dépendra des écoles africaines."
+    }
+   ]
+  },
+  {
+   "titre": "L’Union européenne, géant économique",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Avec les États-Unis et la Chine, l’Union est l’une des trois premières puissances économiques. ==Quand l’Union européenne fixe une règle pour ses 450 millions de consommateurs, les entreprises du monde entier doivent souvent la suivre.== Exemple : depuis la fin de 2024, tous les nouveaux téléphones vendus dans l’Union doivent avoir la même prise de recharge. Cette [[norme|norme]] a changé des appareils bien au-delà de l’Europe."
+    },
+    {
+     "type": "tableau",
+     "titre": "Forces et faiblesses de l’Union",
+     "colonnes": [
+      "Forces",
+      "Faiblesses"
+     ],
+     "lignes": [
+      [
+       "Économie",
+       "Grand marché, euro, entreprises connues",
+       "Énergie et numérique dépendants de l’étranger"
+      ],
+      [
+       "Politique",
+       "Première pour l’aide aux pays pauvres",
+       "Vingt-sept États pas toujours d’accord"
+      ],
+      [
+       "Défense",
+       "Budgets militaires en hausse",
+       "Pas d’armée commune, rôle central de l’OTAN"
+      ],
+      [
+       "Population",
+       "Bien formée, vie longue",
+       "Elle vieillit"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La guerre en Ukraine a montré ces deux visages. L’Union a pris des sanctions contre la Russie, accueilli des millions de réfugiés et payé des armes. Mais, pour sa sécurité, elle dépend encore beaucoup des États-Unis."
+    },
+    {
+     "type": "cas",
+     "titre": "Une seule voix ?",
+     "texte": "Une guerre éclate aux portes de l’Europe. Un pays de l’Union veut envoyer des armes. Un autre refuse, car il achète son gaz à l’agresseur. Pour les décisions de politique étrangère, il faut en général l’accord des 27.",
+     "question": "Faut-il garder la règle de l’accord de tous ?",
+     "reponse": "Pour : aucun pays n’est forcé, et une décision commune est plus forte. Contre : un seul pays peut tout bloquer. Certains proposent un vote à la majorité. D’autres répondent que la guerre et la paix doivent rester la décision de chaque pays."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La **France** a une influence mondiale : ONU, armée, diplomatie, outre-mer, langue.",
+  "La **francophonie** compte environ **396 millions** de personnes, surtout en Afrique.",
+  "L’**Union européenne** est une grande puissance **économique** et fixe des normes suivies dans le monde.",
+  "Elle reste une puissance **politique et militaire** incomplète : ses États ne sont pas toujours d’accord."
+ ],
+ "quiz": [
+  {
+   "question": "Quel droit la France a-t-elle au Conseil de sécurité de l’ONU ?",
+   "reponses": [
+    "Le droit de veto",
+    "Le droit de choisir le président",
+    "Aucun droit particulier"
+   ],
+   "bonne": 0,
+   "explication": "Avec les États-Unis, la Russie, la Chine et le Royaume-Uni."
+  },
+  {
+   "question": "Où vivent la plupart des francophones ?",
+   "reponses": [
+    "En Europe",
+    "En Amérique",
+    "En Afrique"
+   ],
+   "bonne": 2,
+   "explication": "Près des deux tiers d’entre eux."
+  },
+  {
+   "question": "Dans quel domaine l’Union européenne est-elle la plus puissante ?",
+   "reponses": [
+    "L’économie",
+    "L’armée",
+    "L’espace"
+   ],
+   "bonne": 0,
+   "explication": "Son marché compte 450 millions de consommateurs."
+  },
+  {
+   "question": "D’où vient le mot « Mayday » ?",
+   "reponses": [
+    "D’une fête du mois de mai",
+    "Du français « m’aider »",
+    "D’un nom d’avion"
+   ],
+   "bonne": 1,
+   "explication": "C’est un appel de détresse des pilotes."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : montre que la France est une puissance à l’influence mondiale, mais avec des limites. Donne des exemples politiques, militaires et culturels.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « La France et l’Union européenne ».",
+  "Organisation internationale de la francophonie, La langue française dans le monde, synthèse 2026.",
+  "Assemblée nationale, rapport sur les accords de défense en Afrique, 2025.",
+  "Union européenne, règles sur le chargeur universel (directive de 2022).",
+  "La scène d’ouverture est imaginée à partir de situations réelles."
+ ]
+}

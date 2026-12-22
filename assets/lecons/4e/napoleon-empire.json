@@ -1,0 +1,247 @@
+{
+ "id": "napoleon-empire",
+ "classe": "4e",
+ "matiere": "histoire",
+ "theme": "Le XVIIIe siècle. Expansions, Lumières et révolutions",
+ "titre": "Napoléon Bonaparte et l’Empire",
+ "resume": "Un général prend le pouvoir, garde une partie de la Révolution, en supprime une autre et domine l’Europe pendant dix ans.",
+ "question": "Napoléon continue-t-il la Révolution ou l’efface-t-il ?",
+ "accroche": "**2 décembre 1804**, cathédrale Notre-Dame de Paris. Le pape a fait le voyage depuis Rome. Mais au moment décisif, **Napoléon Bonaparte** prend la couronne et la pose lui-même sur sa tête, puis il couronne sa femme, Joséphine. Le geste était prévu avec le pape. Le message est clair : il ne doit son pouvoir qu’à lui-même.",
+ "image": {
+  "src": "assets/portraits/pan_fr_napoleon.jpg",
+  "alt": "Portrait peint : Napoléon debout dans son bureau, en uniforme, la main droite dans le gilet"
+ },
+ "mots": {
+  "coup": {
+   "mot": "Coup d’État",
+   "def": "Prise du pouvoir par la force, en violant les lois."
+  },
+  "consulat": {
+   "mot": "Consulat",
+   "def": "Régime de 1799 à 1804, dirigé par trois consuls. En réalité, le Premier consul, Bonaparte, décide."
+  },
+  "codecivil": {
+   "mot": "Code civil",
+   "def": "Recueil de lois, publié en 1804, qui règle la vie des personnes : mariage, propriété, héritage."
+  },
+  "prefet": {
+   "mot": "Préfet",
+   "def": "Représentant du gouvernement dans un département. Cette fonction date de 1800."
+  },
+  "blocus": {
+   "mot": "Blocus continental",
+   "def": "Interdiction faite par Napoléon aux pays d’Europe de commercer avec le Royaume-Uni."
+  },
+  "guerilla": {
+   "mot": "Guérilla",
+   "def": "« Petite guerre » en espagnol. Combat mené par de petits groupes, par surprise, contre une grande armée."
+  }
+ },
+ "reperes": [
+  {
+   "date": "9-10 novembre 1799",
+   "texte": "Coup d’État du 18 Brumaire"
+  },
+  {
+   "date": "1804",
+   "texte": "Code civil, puis sacre de Napoléon Ier"
+  },
+  {
+   "date": "2 décembre 1805",
+   "texte": "Victoire d’Austerlitz"
+  },
+  {
+   "date": "1812",
+   "texte": "Échec de la campagne de Russie"
+  },
+  {
+   "date": "18 juin 1815",
+   "texte": "Défaite de Waterloo"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Du général à l’empereur",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1799**, le Directoire est affaibli et la guerre dure depuis sept ans. Le général **Bonaparte**, 30 ans, est célèbre pour ses victoires en Italie. Le **18 Brumaire** an VIII, il prend le pouvoir par un [[coup d’État|coup]]. ==Le Consulat garde le nom de République, mais donne presque tous les pouvoirs à Bonaparte.== Sous le [[Consulat|consulat]], il remet de l’ordre et signe la paix."
+    },
+    {
+     "type": "p",
+     "texte": "Bonaparte devient consul à vie en 1802, puis empereur en **1804**, sous le nom de **Napoléon Ier**. À chaque étape, il demande aux Français d’approuver par un vote. Mais il n’y a pas de vrai débat : la presse est surveillée et les résultats sont arrangés."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Napoléon était très petit.",
+     "verdict": "Faux.",
+     "texte": "Il mesurait environ 1,68 mètre, un peu plus que la moyenne des Français de son époque. L’erreur vient des caricatures anglaises, et des anciennes mesures françaises, dont le pied était plus long que le pied anglais."
+    }
+   ]
+  },
+  {
+   "titre": "Trier dans la Révolution",
+   "blocs": [
+    {
+     "type": "tableau",
+     "titre": "Ce que Napoléon garde, ce qu’il supprime",
+     "colonnes": [
+      "Décision",
+      "Exemple"
+     ],
+     "lignes": [
+      [
+       "L’égalité devant la loi",
+       "Il garde",
+       "Les mêmes lois et les mêmes impôts pour tous"
+      ],
+      [
+       "La vente des biens de l’Église",
+       "Il garde",
+       "Les acheteurs restent propriétaires"
+      ],
+      [
+       "La liberté de la presse",
+       "Il supprime",
+       "Quatre journaux seulement à Paris en 1811"
+      ],
+      [
+       "Les élections libres",
+       "Il supprime",
+       "Des votes sans vrai choix"
+      ],
+      [
+       "L’abolition de l’esclavage",
+       "Il supprime",
+       "Rétablissement en 1802"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Napoléon crée des institutions que nous connaissons encore : les [[préfets|prefet]], les lycées, la Banque de France, la Légion d’honneur. Surtout, le [[Code civil|codecivil]] de **1804** donne les mêmes lois à tous les Français. ==Le Code civil confirme l’égalité des hommes devant la loi, mais place la femme mariée sous l’autorité de son mari.=="
+    },
+    {
+     "type": "citation",
+     "texte": "Le mari doit protection à sa femme, la femme obéissance à son mari.",
+     "source": "Code civil, article 213, 1804"
+    },
+    {
+     "type": "p",
+     "texte": "Dans les colonies, Bonaparte maintient ou rétablit l’esclavage en **1802**. À Saint-Domingue, **Toussaint Louverture** est capturé et meurt en prison dans le Jura. Mais les anciens esclaves battent l’armée française. Le **1er janvier 1804**, leur île devient un État indépendant : **Haïti**."
+    }
+   ]
+  },
+  {
+   "titre": "L’Europe conquise, puis perdue",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Napoléon bat les Autrichiens et les Russes à **Austerlitz** en 1805, puis les Prussiens. ==En 1812, l’Empire et ses alliés dominent presque toute l’Europe, de l’Espagne à la Pologne.== Les armées françaises y apportent le Code civil et la fin des privilèges, mais aussi les pillages, les impôts et la mort."
+    },
+    {
+     "type": "figure",
+     "titre": "L’Europe de Napoléon en 1812",
+     "src": "assets/lecons/4e/empire-1812.svg",
+     "alt": "Carte d’Europe. L’Empire français va de la Bretagne à Rome et à Hambourg. L’Espagne, l’Italie, l’ouest de l’Allemagne et le duché de Varsovie sont soumis ou alliés.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Limites simplifiées.",
+     "cle": [
+      {
+       "couleur": "#4A64A8",
+       "texte": "Empire français"
+      },
+      {
+       "couleur": "#8FB8E8",
+       "texte": "États soumis ou alliés"
+      },
+      {
+       "couleur": "#B4531A",
+       "texte": "Grande bataille"
+      }
+     ],
+     "questions": [
+      [
+       "Rome et Hambourg sont-elles françaises en 1812 ?",
+       "Oui. L’Empire compte alors 130 départements, bien au-delà de la France actuelle."
+      ],
+      [
+       "Quel grand ennemi n’est jamais conquis ?",
+       "Le Royaume-Uni, protégé par la mer. Sa flotte a battu celle de Napoléon à Trafalgar, en 1805."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Pour ruiner le Royaume-Uni, Napoléon organise un [[blocus continental|blocus]]. L’Espagne résiste par la [[guérilla|guerilla]]. En **1812**, plus de 600 000 soldats entrent en Russie ; quelques dizaines de milliers seulement en reviennent. ==Les peuples d’Europe se soulèvent contre l’occupation française, au nom de leur propre nation.== Napoléon abdique en 1814, revient cent jours et perd à **Waterloo**, le **18 juin 1815**. Il meurt à Sainte-Hélène en 1821."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La guerre invente la conserve",
+     "texte": "Comment nourrir une armée loin de chez elle ? Un confiseur, Nicolas Appert, enferme des légumes et de la viande dans des bouteilles de verre, puis les plonge dans l’eau bouillante. Les aliments se gardent des mois. En 1810, le gouvernement lui offre 12 000 francs, à condition de publier son secret. La conserve est née.",
+     "fiabilite": "Attesté : le livre d’Appert paraît en 1810."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1799** : Bonaparte prend le pouvoir par un **coup d’État**. **1804** : il devient empereur sous le nom de **Napoléon Ier**.",
+  "Il garde l’**égalité devant la loi** (Code civil, 1804), mais supprime la **liberté** politique et rétablit l’esclavage (1802).",
+  "En **1812**, il domine presque toute l’Europe.",
+  "La résistance des peuples et l’échec en **Russie** le conduisent à la défaite de **Waterloo**, en 1815."
+ ],
+ "quiz": [
+  {
+   "question": "Comment Bonaparte arrive-t-il au pouvoir en 1799 ?",
+   "reponses": [
+    "Par une élection",
+    "Par un coup d’État",
+    "Par héritage"
+   ],
+   "bonne": 1,
+   "explication": "C’est le 18 Brumaire an VIII, dans le calendrier révolutionnaire."
+  },
+  {
+   "question": "Que garde Napoléon de la Révolution ?",
+   "reponses": [
+    "L’égalité devant la loi",
+    "La liberté de la presse",
+    "Les élections libres"
+   ],
+   "bonne": 0,
+   "explication": "Elle est inscrite dans le Code civil."
+  },
+  {
+   "question": "Que se passe-t-il le 1er janvier 1804 ?",
+   "reponses": [
+    "Le sacre de Napoléon",
+    "La bataille d’Austerlitz",
+    "L’indépendance d’Haïti"
+   ],
+   "bonne": 2,
+   "explication": "Les anciens esclaves ont battu l’armée française."
+  },
+  {
+   "question": "Quelle campagne marque le début de la fin de l’Empire ?",
+   "reponses": [
+    "L’Italie en 1796",
+    "La Russie en 1812",
+    "L’Égypte en 1798"
+   ],
+   "bonne": 1,
+   "explication": "L’armée y est presque entièrement détruite."
+  }
+ ],
+ "ecrire": "Napoléon est-il un héritier de la Révolution ? Réponds en deux paragraphes : ce qu’il garde, puis ce qu’il supprime. Termine par ton avis.",
+ "evenements": [
+  "4e_12",
+  "4e_13",
+  "4e_14",
+  "4e_15"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Le XVIIIe siècle. Expansions, Lumières et révolutions ».",
+  "Code civil des Français, 21 mars 1804.",
+  "Image d’ouverture : Napoléon dans son cabinet de travail, Jacques-Louis David, 1812 (domaine public)."
+ ]
+}

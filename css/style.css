@@ -18840,6 +18840,7 @@ p.recit-community-badge { margin: 8px 0 0; }
 .lecon-tableau thead th, .lecon-tableau thead td { border-top: none; color: var(--lecon-encre); font-weight: 700; }
 .lecon-tableau tbody th { font-weight: 500; color: var(--lecon-doux); }
 .lecon-barres { display: flex; flex-direction: column; gap: 9px; margin: 0; padding: 0; list-style: none; font-size: 0.88em; }
+.lecon-doc .lecon-barres-unite { margin: -4px 0 10px; font-size: 0.85em; }
 .lecon-barres li { display: grid; grid-template-columns: minmax(64px, 27%) 1fr; gap: 10px; align-items: center; }
 .lecon-barre-nom { line-height: 1.25; overflow-wrap: anywhere; }
 .lecon-barre-piste { display: flex; align-items: center; gap: 8px; }

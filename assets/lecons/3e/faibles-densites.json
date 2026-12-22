@@ -1,0 +1,237 @@
+{
+ "id": "faibles-densites",
+ "classe": "3e",
+ "matiere": "geographie",
+ "theme": "Dynamiques territoriales de la France contemporaine",
+ "titre": "Les espaces de faible densité et leurs atouts",
+ "resume": "Montagnes, forêts, campagnes éloignées : peu d’habitants, mais pas sans avenir.",
+ "question": "Les espaces peu peuplés sont-ils des espaces oubliés ?",
+ "accroche": "**Nuit d’août, dans les Cévennes**. On éteint la lampe de poche. Pas un lampadaire à l’horizon. Au-dessus des têtes, des milliers d’étoiles et la Voie lactée. Ici, le manque d’habitants est devenu une richesse : des visiteurs viennent de loin pour voir la nuit.",
+ "mots": {
+  "densite": {
+   "mot": "Densité de population",
+   "def": "Nombre moyen d’habitants par kilomètre carré."
+  },
+  "rural": {
+   "mot": "Espace rural",
+   "def": "La campagne : villages, champs, forêts, bourgs."
+  },
+  "enclavement": {
+   "mot": "Enclavement",
+   "def": "Situation d’un lieu difficile à atteindre, loin des grands axes."
+  },
+  "exode": {
+   "mot": "Exode rural",
+   "def": "Départ massif des habitants des campagnes vers les villes, du XIXe siècle aux années 1970."
+  },
+  "desert": {
+   "mot": "Désert médical",
+   "def": "Territoire où il est difficile de trouver un médecin."
+  },
+  "neo": {
+   "mot": "Néo-ruraux",
+   "def": "Anciens citadins qui viennent s’installer à la campagne."
+  },
+  "parc": {
+   "mot": "Parc national",
+   "def": "Espace protégé par l’État pour sa nature et ses paysages."
+  }
+ },
+ "reperes": [
+  {
+   "date": "Environ 122",
+   "texte": "habitants par km² en moyenne dans l’Hexagone"
+  },
+  {
+   "date": "15",
+   "texte": "habitants par km² en Lozère"
+  },
+  {
+   "date": "30",
+   "texte": "Limite souvent retenue pour parler de faible densité"
+  },
+  {
+   "date": "11",
+   "texte": "parcs nationaux en France"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Où sont les espaces peu peuplés ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[densité|densite]] varie beaucoup d’un lieu à l’autre. ==En France, on parle de faible densité quand un territoire compte moins de 30 habitants par kilomètre carré environ.== C’est le cas de montagnes, de grandes forêts et de campagnes éloignées des métropoles. On ajoute la forêt de **Guyane**, avec moins de 4 habitants par kilomètre carré."
+    },
+    {
+     "type": "figure",
+     "titre": "La densité par département",
+     "src": "assets/lecons/3e/densites.svg",
+     "alt": "Carte. Les départements les plus denses sont ceux de Paris et sa région, le Nord, le Rhône et les Bouches-du-Rhône. Les moins denses forment une diagonale de la Meuse aux Landes et occupent aussi les Alpes du Sud.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Données : Insee, recensement 2023.",
+     "cle": [
+      {
+       "couleur": "#EDE3F4",
+       "texte": "Moins de 30 habitants par km²"
+      },
+      {
+       "couleur": "#CDB2DF",
+       "texte": "De 30 à 60"
+      },
+      {
+       "couleur": "#A67FC4",
+       "texte": "De 60 à 120"
+      },
+      {
+       "couleur": "#7D4FA3",
+       "texte": "De 120 à 300"
+      },
+      {
+       "couleur": "#512A73",
+       "texte": "Plus de 300"
+      }
+     ],
+     "questions": [
+      [
+       "Cite trois départements de faible densité.",
+       "Par exemple la Lozère, la Creuse et la Meuse."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Beaucoup de ces [[espaces ruraux|rural]] ont perdu des habitants avec l’[[exode rural|exode]]. La Creuse comptait plus de 280 000 habitants vers 1890, contre environ 115 000 aujourd’hui."
+    }
+   ]
+  },
+  {
+   "titre": "Des difficultés réelles",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Quand les habitants sont peu nombreux et âgés, les services ferment : école, poste, gare, maternité. ==Dans les espaces de faible densité, il faut souvent parcourir de longues distances pour se soigner, étudier ou travailler.== On parle de [[désert médical|desert]]. L’[[enclavement|enclavement]] et une mauvaise connexion Internet découragent les entreprises."
+    },
+    {
+     "type": "tableau",
+     "titre": "Une même journée, deux distances",
+     "colonnes": [
+      "Au centre d’une métropole",
+      "Dans un village isolé"
+     ],
+     "lignes": [
+      [
+       "Médecin",
+       "Quelques minutes à pied",
+       "Une demi-heure en voiture"
+      ],
+      [
+       "Lycée",
+       "En bus ou en tram",
+       "Souvent à l’internat"
+      ],
+      [
+       "Se déplacer",
+       "Transports, vélo, marche",
+       "Voiture presque obligatoire"
+      ],
+      [
+       "Se loger",
+       "Petit et cher",
+       "Grand et bon marché"
+      ]
+     ],
+     "source": "Exemple inventé pour comparer."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Il n’y a que des agriculteurs à la campagne.",
+     "verdict": "Faux.",
+     "texte": "Les agriculteurs y sont une petite minorité. On y trouve surtout des employés, des ouvriers, des retraités, des artisans, des soignants. Beaucoup d’usines sont aussi installées à la campagne."
+    }
+   ]
+  },
+  {
+   "titre": "Des atouts à faire vivre",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Ces espaces ont ce qui manque ailleurs : de la place, du calme, de l’eau, des paysages. ==Le tourisme, l’agriculture de qualité et le télétravail donnent une nouvelle chance à des campagnes peu peuplées.== Le roquefort ou la viande de l’Aubrac se vendent cher grâce à leur réputation. Des [[néo-ruraux|neo]] ouvrent des gîtes, des ateliers, des cafés."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La nuit protégée des Cévennes",
+     "texte": "En 2018, le [[parc national|parc]] des Cévennes est devenu une Réserve internationale de ciel étoilé, l’une des plus vastes d’Europe. Pour y arriver, des dizaines de communes ont changé des milliers de lampadaires. Résultat : moins d’électricité, moins d’insectes tués, et des touristes qui viennent voir les étoiles.",
+     "fiabilite": "Attesté par le Parc national des Cévennes."
+    },
+    {
+     "type": "p",
+     "texte": "L’État et les communes agissent. Les maisons **France services** réunissent en un lieu l’aide pour les impôts, la santé ou l’emploi. Des maisons de santé regroupent médecins et infirmiers. Des bus à la demande remplacent les lignes supprimées."
+    },
+    {
+     "type": "cas",
+     "titre": "Le loup, l’éleveuse et le randonneur",
+     "texte": "Dans une vallée des Alpes, le loup est revenu. Une éleveuse perd des brebis chaque été. Des randonneurs et des associations veulent protéger l’animal. Le maire, lui, espère attirer des touristes.",
+     "question": "Peut-on satisfaire tout le monde ?",
+     "reponse": "Pas entièrement, mais on peut chercher un équilibre. L’État paie une partie des clôtures et des chiens de protection, et rembourse les bêtes tuées. Un nombre limité de loups peut être abattu chaque année. Le même espace sert à produire, à protéger la nature et à se détendre : c’est un conflit d’usage."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les espaces de **faible densité** ont moins de **30 habitants par km²** environ : montagnes, forêts, campagnes éloignées.",
+  "Leurs habitants sont souvent **loin des services** et dépendent de la voiture.",
+  "Ils ont des **atouts** : nature, produits de qualité, tourisme, espace.",
+  "Ces usages peuvent entrer en **conflit** : élevage, protection de la nature, loisirs."
+ ],
+ "quiz": [
+  {
+   "question": "À partir de quelle limite parle-t-on de faible densité ?",
+   "reponses": [
+    "Moins de 300 habitants par km²",
+    "Moins de 30 habitants par km²",
+    "Moins de 3 habitants par km²"
+   ],
+   "bonne": 1,
+   "explication": "La moyenne de l’Hexagone est d’environ 122."
+  },
+  {
+   "question": "Qu’est-ce qu’un désert médical ?",
+   "reponses": [
+    "Un territoire où il manque des médecins",
+    "Un hôpital dans le désert",
+    "Une région sans eau"
+   ],
+   "bonne": 0,
+   "explication": "Il y en a à la campagne, mais aussi dans des banlieues."
+  },
+  {
+   "question": "Qu’a obtenu le parc des Cévennes en 2018 ?",
+   "reponses": [
+    "Une nouvelle gare TGV",
+    "Un aéroport",
+    "Un label de ciel étoilé"
+   ],
+   "bonne": 2,
+   "explication": "La nuit noire attire des visiteurs."
+  },
+  {
+   "question": "Qui sont les néo-ruraux ?",
+   "reponses": [
+    "Des agriculteurs âgés",
+    "D’anciens citadins installés à la campagne",
+    "Des touristes"
+   ],
+   "bonne": 1,
+   "explication": "Le télétravail facilite leur installation."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : montre que les espaces de faible densité ont des difficultés, mais aussi des atouts. Appuie-toi sur un exemple précis.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Dynamiques territoriales de la France contemporaine ».",
+  "Insee, populations de référence, recensement 2023. Densités calculées à partir du fond de carte.",
+  "Parc national des Cévennes, Réserve internationale de ciel étoilé.",
+  "France services, Agence nationale de la cohésion des territoires."
+ ]
+}

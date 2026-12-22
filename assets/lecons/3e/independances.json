@@ -1,0 +1,254 @@
+{
+ "id": "independances",
+ "classe": "3e",
+ "matiere": "histoire",
+ "theme": "Le monde depuis 1945",
+ "titre": "Indépendances et construction de nouveaux États",
+ "resume": "En une trentaine d’années, les empires coloniaux disparaissent. Des dizaines de pays naissent en Asie et en Afrique.",
+ "question": "Comment les peuples colonisés obtiennent-ils leur indépendance ?",
+ "accroche": "**Delhi, nuit du 14 au 15 août 1947**. Devant l’Assemblée, **Nehru** prend la parole un peu avant minuit : « Quand sonnera minuit, pendant que le monde dort, l’Inde s’éveillera à la vie et à la liberté. » À minuit, le plus grand pays de l’empire britannique devient indépendant.",
+ "image": {
+  "src": "assets/portraits/pan_indien_nehru.jpg",
+  "alt": "Photographie : Jawaharlal Nehru, calot blanc et veste boutonnée, en 1957"
+ },
+ "mots": {
+  "decolonisation": {
+   "mot": "Décolonisation",
+   "def": "Processus par lequel des peuples colonisés deviennent indépendants."
+  },
+  "nationaliste": {
+   "mot": "Nationalistes",
+   "def": "Ici : ceux qui réclament l’indépendance de leur peuple colonisé."
+  },
+  "partition": {
+   "mot": "Partition",
+   "def": "Partage d’un territoire en plusieurs États."
+  },
+  "fln": {
+   "mot": "FLN",
+   "def": "Front de libération nationale : il mène la lutte armée pour l’indépendance de l’Algérie."
+  },
+  "appele": {
+   "mot": "Appelés",
+   "def": "Jeunes hommes qui font leur service militaire obligatoire."
+  },
+  "harkis": {
+   "mot": "Harkis",
+   "def": "Algériens qui ont servi dans l’armée française pendant la guerre d’Algérie."
+  },
+  "tiers": {
+   "mot": "Tiers-monde",
+   "def": "Expression inventée en 1952 pour désigner les pays pauvres, souvent d’anciennes colonies, hors des deux grands blocs."
+  },
+  "nonaligne": {
+   "mot": "Non-alignés",
+   "def": "Pays qui refusent de choisir entre le camp américain et le camp soviétique."
+  }
+ },
+ "reperes": [
+  {
+   "date": "15 août 1947",
+   "texte": "Indépendance de l’Inde et du Pakistan"
+  },
+  {
+   "date": "1946-1954",
+   "texte": "Guerre d’Indochine"
+  },
+  {
+   "date": "1er novembre 1954",
+   "texte": "Début de la guerre d’Algérie"
+  },
+  {
+   "date": "Avril 1955",
+   "texte": "Conférence de Bandung"
+  },
+  {
+   "date": "1960",
+   "texte": "Dix-sept pays d’Afrique deviennent indépendants"
+  },
+  {
+   "date": "5 juillet 1962",
+   "texte": "Indépendance de l’Algérie"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Les empires s’effondrent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Après 1945, l’Europe est ruinée et ses défaites ont montré sa faiblesse. Des soldats colonisés ont combattu pour la liberté : ils la réclament pour eux. Les États-Unis, l’URSS et l’ONU critiquent les empires. ==Après la Deuxième Guerre mondiale, les mouvements nationalistes se renforcent partout dans les colonies.== Les [[nationalistes|nationaliste]] demandent des droits, puis l’indépendance. La [[décolonisation|decolonisation]] commence en Asie."
+    },
+    {
+     "type": "figure",
+     "titre": "Les indépendances en Asie et en Afrique",
+     "src": "assets/lecons/3e/independances.svg",
+     "alt": "Carte. L’Asie du Sud et du Sud-Est devient indépendante surtout entre 1945 et 1954. Presque toute l’Afrique de l’Ouest suit entre 1956 et 1960. L’Algérie et l’Afrique de l’Est suivent dans les années 1960, l’Angola et le Mozambique en 1975.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Frontières d’aujourd’hui.",
+     "cle": [
+      {
+       "couleur": "#0B5344",
+       "texte": "De 1945 à 1954"
+      },
+      {
+       "couleur": "#2F8570",
+       "texte": "De 1955 à 1960"
+      },
+      {
+       "couleur": "#8CC9B5",
+       "texte": "De 1961 à 1969"
+      },
+      {
+       "couleur": "#D98A1F",
+       "texte": "À partir de 1970"
+      },
+      {
+       "couleur": "#D5D8DC",
+       "texte": "Autre situation"
+      }
+     ],
+     "questions": [
+      [
+       "Dans quelle région du monde les indépendances commencent-elles ?",
+       "En Asie : l’Inde et le Pakistan en 1947, l’Indonésie en 1949."
+      ],
+      [
+       "Quelles colonies sont libérées en dernier ?",
+       "Surtout celles du Portugal, comme l’Angola, en 1975."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En Inde, **Gandhi** a mené pendant trente ans une lutte sans violence. Mais l’indépendance s’accompagne d’une [[partition|partition]] entre l’**Inde**, à majorité hindoue, et le **Pakistan**, musulman. Plus de douze millions de personnes fuient d’un pays à l’autre. Les massacres font des centaines de milliers de morts."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une frontière tracée en cinq semaines",
+     "texte": "Pour partager l’Inde, le Royaume-Uni envoie un avocat, Cyril Radcliffe. Il n’a jamais mis les pieds en Asie. Il reçoit des cartes, des statistiques, et cinq semaines. Sa frontière coupe des villages et des champs. Elle est rendue publique deux jours après l’indépendance ! Radcliffe repart aussitôt et brûle ses papiers.",
+     "fiabilite": "Attesté par les archives britanniques ; il a raconté lui-même avoir détruit ses notes."
+    }
+   ]
+  },
+  {
+   "titre": "Négocier ou combattre",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La France refuse d’abord de partir. En **Indochine**, elle combat les communistes de **Hô Chi Minh** pendant huit ans. Elle est battue à **Diên Biên Phu** en mai 1954. En Afrique noire, au contraire, elle négocie : ==En 1960, quatorze territoires français d’Afrique deviennent indépendants, presque tous par la négociation.== Le Cameroun, lui, connaît une guerre longtemps cachée. Le poète **Léopold Sédar Senghor** devient le premier président du Sénégal."
+    },
+    {
+     "type": "p",
+     "texte": "L’**Algérie** est un cas à part. Elle est divisée en départements français, et un million d’Européens y vivent. Mais la grande majorité des neuf millions d’Algériens n’a pas les mêmes droits. Le **1er novembre 1954**, le [[FLN|fln]] déclenche une série d’attentats. La France envoie plus d’un million d’[[appelés|appele]] au fil des années. ==La guerre d’Algérie dure près de huit ans et les deux camps commettent des violences contre des civils.== L’armée française pratique la torture ; le FLN tue aussi des Algériens qui ne le suivent pas."
+    },
+    {
+     "type": "p",
+     "texte": "Après les **accords d’Évian**, signés le 18 mars 1962, l’Algérie devient indépendante le **5 juillet 1962**. Plusieurs centaines de milliers d’Algériens sont morts, ainsi que plus de 25 000 soldats français. La plupart des Européens, les « pieds-noirs », partent en quelques mois. Des milliers de [[harkis|harkis]] sont tués ; d’autres sont mal accueillis en France, dans des camps."
+    }
+   ]
+  },
+  {
+   "titre": "Une place dans le monde",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **avril 1955**, vingt-neuf pays d’Asie et d’Afrique se réunissent à **Bandung**, en Indonésie. Ils condamnent le colonialisme. ==À Bandung, les pays nouvellement indépendants montrent qu’ils comptent dans le monde.== Le [[tiers-monde|tiers]] prend conscience de sa force. En 1961, des pays forment le mouvement des [[non-alignés|nonaligne]], avec Nehru, l’Égyptien Nasser et le Yougoslave Tito."
+    },
+    {
+     "type": "barres",
+     "titre": "Le nombre d’États membres de l’ONU",
+     "lignes": [
+      {
+       "nom": "1945",
+       "valeur": 51
+      },
+      {
+       "nom": "1960",
+       "valeur": 99
+      },
+      {
+       "nom": "1975",
+       "valeur": 144
+      },
+      {
+       "nom": "2011",
+       "valeur": 193
+      }
+     ],
+     "source": "ONU. Il y a toujours 193 membres en 2026.",
+     "unite": "En nombre d’États"
+    },
+    {
+     "type": "p",
+     "texte": "Construire un État est difficile. Il faut une administration, des écoles, une monnaie. Les frontières, dessinées par les colonisateurs, réunissent parfois des peuples différents. Beaucoup de pays vivent encore de la vente d’une ou deux matières premières. Certains connaissent des coups d’État ; d’autres, comme l’Inde, restent des démocraties."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La décolonisation a été offerte par les pays européens.",
+     "verdict": "Faux.",
+     "texte": "Elle a été réclamée et préparée par les peuples colonisés : grèves, partis, journaux, boycotts, parfois lutte armée. Même là où elle est négociée, elle vient d’années de mobilisation."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La décolonisation commence en **Asie** (Inde, 1947), puis gagne l’**Afrique** (1960 surtout).",
+  "Elle est tantôt **négociée**, tantôt obtenue par la **guerre**, comme en Indochine et en Algérie.",
+  "L’**Algérie** devient indépendante le **5 juillet 1962**, après près de huit ans de guerre.",
+  "À **Bandung (1955)**, les nouveaux États affirment leur place entre les deux grands blocs."
+ ],
+ "quiz": [
+  {
+   "question": "Quels pays naissent de la partition de 1947 ?",
+   "reponses": [
+    "L’Inde et le Pakistan",
+    "Le Sénégal et le Mali",
+    "Le Vietnam et le Laos"
+   ],
+   "bonne": 0,
+   "explication": "La partition provoque un immense déplacement de population."
+  },
+  {
+   "question": "Quand commence la guerre d’Algérie ?",
+   "reponses": [
+    "1945",
+    "1962",
+    "1954"
+   ],
+   "bonne": 2,
+   "explication": "Le FLN passe à l’action le 1er novembre 1954."
+  },
+  {
+   "question": "Que se passe-t-il à Bandung en 1955 ?",
+   "reponses": [
+    "Une bataille de la guerre d’Indochine",
+    "Une conférence de pays d’Asie et d’Afrique",
+    "La signature des accords d’Évian"
+   ],
+   "bonne": 1,
+   "explication": "Vingt-neuf pays y condamnent le colonialisme."
+  },
+  {
+   "question": "Pourquoi 1960 est-elle une grande année pour l’Afrique ?",
+   "reponses": [
+    "Dix-sept pays deviennent indépendants",
+    "L’Algérie est libérée",
+    "L’ONU est créée"
+   ],
+   "bonne": 0,
+   "explication": "Parmi eux, quatorze anciennes colonies françaises."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : raconte une décolonisation étudiée, l’Inde ou l’Algérie. Présente les acteurs, les étapes et les conséquences.",
+ "evenements": [
+  "3e_23",
+  "3e_43"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Le monde depuis 1945 ».",
+  "Discours de Jawaharlal Nehru, 14 août 1947 (traduit de l’anglais).",
+  "ONU, évolution du nombre d’États membres (un.org).",
+  "Image d’ouverture : Jawaharlal Nehru, photographie de Herbert Behrens pour Anefo, 1957 (CC BY-SA 3.0 NL)."
+ ]
+}

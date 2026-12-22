@@ -1,0 +1,251 @@
+{
+ "id": "engagement",
+ "classe": "3e",
+ "matiere": "emc",
+ "theme": "Faire vivre la démocratie",
+ "titre": "Voter, s’engager, agir ensemble",
+ "resume": "Voter, manifester, adhérer, aider, servir : la démocratie a besoin de citoyens actifs, même avant 18 ans.",
+ "question": "Comment peut-on agir dans une démocratie ?",
+ "accroche": "**Un dimanche de mars 2026**, à 18 heures. Dans la salle des fêtes, on ouvre l’urne sur une grande table. Des habitants déplient les bulletins un par un, à voix haute, sous les yeux de tous. Partout en France, le même geste se répète. Ce soir-là, environ quatre électeurs sur dix ne se sont pas déplacés pour choisir leur conseil municipal.",
+ "mots": {
+  "suffrage": {
+   "mot": "Suffrage",
+   "def": "Vote. Le suffrage est universel quand tous les citoyens majeurs peuvent voter."
+  },
+  "abstention": {
+   "mot": "Abstention",
+   "def": "Fait de ne pas aller voter alors qu’on en a le droit."
+  },
+  "campagne": {
+   "mot": "Campagne électorale",
+   "def": "Période où les candidats présentent leurs idées avant un vote."
+  },
+  "referendum": {
+   "mot": "Référendum",
+   "def": "Vote où les citoyens répondent par oui ou par non à une question."
+  },
+  "syndicat": {
+   "mot": "Syndicat",
+   "def": "Organisation qui défend les intérêts des salariés ou d’une profession."
+  },
+  "association": {
+   "mot": "Association",
+   "def": "Groupe de personnes réunies autour d’un projet, sans chercher à gagner d’argent."
+  },
+  "mandat": {
+   "mot": "Mandat",
+   "def": "Mission confiée à un élu pour une durée fixée."
+  },
+  "petition": {
+   "mot": "Pétition",
+   "def": "Texte signé par beaucoup de personnes pour demander quelque chose."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1848",
+   "texte": "Suffrage universel masculin"
+  },
+  {
+   "date": "1884",
+   "texte": "Loi qui autorise les syndicats"
+  },
+  {
+   "date": "1er juillet 1901",
+   "texte": "Loi sur les associations"
+  },
+  {
+   "date": "1944",
+   "texte": "Droit de vote des femmes"
+  },
+  {
+   "date": "1974",
+   "texte": "Droit de vote à 18 ans"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Voter, un droit et un choix",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le vote est secret, libre et égal : chaque voix compte autant. ==En France, voter n’est pas obligatoire, mais c’est un devoir civique.== On vote à partir de **18 ans**, si l’on est français et inscrit. Les citoyens de l’Union européenne votent aussi aux élections municipales et européennes."
+    },
+    {
+     "type": "tableau",
+     "titre": "Pour qui vote-t-on ?",
+     "colonnes": [
+      "Durée du mandat",
+      "Qui vote ?"
+     ],
+     "lignes": [
+      [
+       "Président",
+       "5 ans",
+       "Les citoyens"
+      ],
+      [
+       "Députés",
+       "5 ans",
+       "Les citoyens"
+      ],
+      [
+       "Sénateurs",
+       "6 ans",
+       "Surtout des élus locaux"
+      ],
+      [
+       "Conseil municipal",
+       "6 ans",
+       "Les citoyens"
+      ],
+      [
+       "Conseils départemental et régional",
+       "6 ans",
+       "Les citoyens"
+      ],
+      [
+       "Parlement européen",
+       "5 ans",
+       "Les citoyens"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Pendant une [[campagne électorale|campagne]], les candidats débattent et les citoyens comparent. Les dépenses sont limitées et le temps de parole est surveillé à la télévision. La prochaine élection présidentielle est prévue en avril et mai **2027**. Lors d’un [[référendum|referendum]], les citoyens décident directement."
+    },
+    {
+     "type": "barres",
+     "titre": "La participation au premier tour",
+     "lignes": [
+      {
+       "nom": "Présidentielle 2022",
+       "valeur": 73.7
+      },
+      {
+       "nom": "Législatives 2024",
+       "valeur": 66.7
+      },
+      {
+       "nom": "Municipales 2026",
+       "valeur": 57.1
+      },
+      {
+       "nom": "Européennes 2024",
+       "valeur": 51.5
+      }
+     ],
+     "source": "Ministère de l’Intérieur. Européennes : un seul tour.",
+     "unite": "%"
+    },
+    {
+     "type": "idee",
+     "affirmation": "Une voix ne change rien.",
+     "verdict": "Trompeur.",
+     "texte": "Il est rare qu’une élection se joue à une voix, mais cela arrive dans des communes. Et surtout, l’[[abstention|abstention]] n’est pas égale : les jeunes et les plus pauvres votent moins. Leurs problèmes risquent alors d’être moins écoutés."
+    }
+   ]
+  },
+  {
+   "titre": "S’engager toute l’année",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La démocratie ne s’arrête pas au jour du vote. ==On peut s’engager dans un parti, un syndicat, une association ou un mandat d’élu.== Un [[syndicat|syndicat]] négocie les salaires et les conditions de travail. Une [[association|association]] peut distribuer des repas, protéger des animaux ou organiser un club de sport. La France en compte plus d’un million."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un petit appel à la radio",
+     "texte": "Le 26 septembre 1985, l’humoriste Coluche lance à la radio : « J’ai une petite idée comme ça… » Il propose d’ouvrir des cantines gratuites pour l’hiver. Trois mois plus tard, les Restos du Cœur servent des millions de repas. Cela devait durer un hiver. L’association existe toujours, avec des dizaines de milliers de bénévoles.",
+     "fiabilite": "Attesté : l’enregistrement d’Europe 1 est conservé."
+    },
+    {
+     "type": "p",
+     "texte": "On peut aussi servir les autres par son métier : soldat, policier, pompier, juge, soignant, professeur. Ou donner quelques mois, avec le **service civique**, dès 16 ans."
+    }
+   ]
+  },
+  {
+   "titre": "Faire pression, sans violence",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Manifester est une liberté. ==Une manifestation doit être déclarée à l’avance, et elle ne peut être interdite que si elle menace vraiment l’ordre public.== Les citoyens peuvent aussi faire grève, écrire à leur député ou signer une [[pétition|petition]]. En 2025, une étudiante a lancé sur le site de l’Assemblée une pétition contre une loi sur les pesticides : plus de deux millions de signatures. Les députés en ont débattu en février 2026, mais sans voter."
+    },
+    {
+     "type": "cas",
+     "titre": "Agir au collège",
+     "texte": "La cantine jette chaque jour des kilos de nourriture. Avec trois amis, tu veux que cela change. Un élève propose de bloquer l’entrée du collège.",
+     "question": "Quelle stratégie choisis-tu ?",
+     "reponse": "Commencez par des faits : pesez les déchets pendant une semaine. Présentez les chiffres aux délégués, au CVC, puis au conseil d’administration, où des élèves siègent. Proposez des solutions : portions au choix, table de partage, compost. Bloquer l’entrée empêcherait les autres d’étudier et vous ferait perdre des soutiens."
+    },
+    {
+     "type": "p",
+     "texte": "À ton âge, tu peux déjà agir : être délégué, siéger au **CVC**, le conseil de la vie collégienne, participer à un conseil municipal des jeunes ou aider une association. Un [[mandat|mandat]] de délégué, c’est déjà parler au nom des autres. Et le [[suffrage|suffrage]] t’attend à 18 ans."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "On vote à **18 ans**. Le vote est **secret, libre et égal**. Il n’est pas obligatoire.",
+  "L’**abstention** est forte, surtout chez les jeunes : leurs idées pèsent moins.",
+  "On s’engage aussi dans un **parti**, un **syndicat**, une **association** ou une institution.",
+  "**Manifester**, faire grève, signer une pétition : on peut faire pression, mais sans violence."
+ ],
+ "quiz": [
+  {
+   "question": "Voter est-il obligatoire en France ?",
+   "reponses": [
+    "Oui, sous peine d’amende",
+    "Non, mais c’est un devoir civique",
+    "Seulement pour le président"
+   ],
+   "bonne": 1,
+   "explication": "Dans d’autres pays, comme la Belgique, c’est obligatoire."
+  },
+  {
+   "question": "Qui élit les sénateurs ?",
+   "reponses": [
+    "Tous les citoyens",
+    "Le président",
+    "Surtout des élus locaux"
+   ],
+   "bonne": 2,
+   "explication": "Principalement des délégués des conseils municipaux."
+  },
+  {
+   "question": "Quelle loi permet de créer des associations ?",
+   "reponses": [
+    "La loi de 1901",
+    "La loi de 1884",
+    "La loi de 1974"
+   ],
+   "bonne": 0,
+   "explication": "Celle de 1884 concerne les syndicats."
+  },
+  {
+   "question": "Que peux-tu faire avant 18 ans ?",
+   "reponses": [
+    "Voter aux municipales",
+    "Devenir député",
+    "Être élu au conseil de la vie collégienne"
+   ],
+   "bonne": 2,
+   "explication": "Et aussi aider une association ou être délégué."
+  }
+ ],
+ "ecrire": "Choisis une cause qui compte pour toi. En dix lignes, explique comment tu pourrais agir : avec qui, par quels moyens, et comment convaincre ceux qui ne sont pas d’accord.",
+ "evenements": [
+  "3e_16",
+  "3e_48"
+ ],
+ "sources": [
+  "Programme d’enseignement moral et civique (BO n° 24 du 13 juin 2024), classe de troisième : « Faire vivre la démocratie ».",
+  "Livret Éduscol d’enseignement moral et civique, classe de troisième.",
+  "Ministère de l’Intérieur, résultats des élections de 2022, 2024 et 2026.",
+  "Vie-publique.fr, pétition contre la loi Duplomb, 2026.",
+  "Archives d’Europe 1, 26 septembre 1985.",
+  "Le cas de la cantine est inventé."
+ ]
+}

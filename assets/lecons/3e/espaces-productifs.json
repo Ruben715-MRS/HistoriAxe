@@ -1,0 +1,210 @@
+{
+ "id": "espaces-productifs",
+ "classe": "3e",
+ "matiere": "geographie",
+ "theme": "Dynamiques territoriales de la France contemporaine",
+ "titre": "Les espaces productifs et leurs évolutions",
+ "resume": "Industrie, agriculture, tourisme, services : la France produit autrement, et pas partout.",
+ "question": "Où et comment la France produit-elle des richesses aujourd’hui ?",
+ "accroche": "**Bourbourg, près de Dunkerque, 11 décembre 2025**. On inaugure une usine longue de plusieurs centaines de mètres, posée là où s’étendaient des champs. Elle fabrique des **batteries** pour voitures électriques. Dans cette région qui a perdu tant d’usines, l’événement compte : on prévoit environ 1 200 emplois.",
+ "mots": {
+  "productif": {
+   "mot": "Espace productif",
+   "def": "Lieu aménagé pour produire des richesses : usine, champ, station de ski, quartier de bureaux."
+  },
+  "desindustrialisation": {
+   "mot": "Désindustrialisation",
+   "def": "Baisse du nombre d’usines et d’emplois industriels."
+  },
+  "zip": {
+   "mot": "ZIP",
+   "def": "Zone industrialo-portuaire : usines installées dans un port, au plus près des navires."
+  },
+  "technopole": {
+   "mot": "Technopôle",
+   "def": "Quartier qui réunit entreprises, laboratoires et universités pour innover."
+  },
+  "productiviste": {
+   "mot": "Agriculture productiviste",
+   "def": "Agriculture qui cherche à produire beaucoup, avec des machines et des produits chimiques."
+  },
+  "bio": {
+   "mot": "Agriculture biologique",
+   "def": "Agriculture sans engrais ni pesticides de synthèse."
+  },
+  "tertiaire": {
+   "mot": "Tertiaire",
+   "def": "Secteur des services : commerce, transport, santé, école, banque, tourisme."
+  },
+  "reconversion": {
+   "mot": "Reconversion",
+   "def": "Nouvelle activité donnée à un lieu qui a perdu la sienne."
+  }
+ },
+ "reperes": [
+  {
+   "date": "Environ 80 %",
+   "texte": "des emplois sont dans les services"
+  },
+  {
+   "date": "Environ 100 millions",
+   "texte": "de visiteurs étrangers par an"
+  },
+  {
+   "date": "1er",
+   "texte": "producteur agricole de l’Union européenne"
+  },
+  {
+   "date": "Moins de 400 000",
+   "texte": "exploitations agricoles"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des usines moins nombreuses, plus spécialisées",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Depuis les années 1970, la [[désindustrialisation|desindustrialisation]] a frappé le Nord et l’Est : mines de charbon, textile, acier. ==La France a perdu plus de deux millions d’emplois industriels en cinquante ans, à cause des machines et de la concurrence mondiale.== Des lieux ont trouvé une [[reconversion|reconversion]] : à Lens, un musée du Louvre est né sur une ancienne mine."
+    },
+    {
+     "type": "figure",
+     "titre": "Quelques espaces productifs",
+     "src": "assets/lecons/3e/espaces-productifs.svg",
+     "alt": "Carte. Industrie : Dunkerque, Le Havre, Fos-Marseille, Toulouse, Grenoble. Agriculture : Bretagne, Beauce, Champagne, Bordelais. Services : La Défense, Roissy, Lyon. Tourisme : Alpes du Nord et Côte d’Azur.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#1F62C4",
+       "texte": "Ronds : industrie et innovation"
+      },
+      {
+       "couleur": "#0F8040",
+       "texte": "Carrés : agriculture"
+      },
+      {
+       "couleur": "#C23B80",
+       "texte": "Losanges : affaires, commerce, transports"
+      },
+      {
+       "couleur": "#E88A1A",
+       "texte": "Triangles : tourisme"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi les grandes zones industrielles sont-elles souvent au bord de la mer ?",
+       "Pour recevoir les matières premières et expédier les produits par bateau."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les [[espaces productifs|productif]] industriels se concentrent dans les ports et près des grandes villes. **Dunkerque**, **Le Havre** et **Fos** sont des [[ZIP|zip]]. À **Toulouse**, Airbus assemble des avions avec des pièces venues de toute l’Europe : 793 appareils livrés en 2025. À **Grenoble**, un [[technopôle|technopole]] rapproche chercheurs et entreprises."
+    }
+   ]
+  },
+  {
+   "titre": "Une agriculture puissante et contestée",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La France est le premier producteur agricole de l’Union européenne. ==Les campagnes françaises sont très productives avec moins de 3 % des emplois du pays.== Chaque région s’est spécialisée : céréales en **Beauce**, élevage en **Bretagne**, vigne en **Champagne** et dans le **Bordelais**. Ces produits se vendent dans le monde entier."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le Beluga, l’avion qui transporte des avions",
+     "texte": "Pour assembler un Airbus à Toulouse, il faut y amener des ailes et des morceaux de fuselage fabriqués ailleurs en Europe. Trop gros pour un camion ordinaire ! Ils voyagent dans le Beluga, un avion-cargo au front bombé qui ressemble à une baleine blanche. Les plus grosses pièces de l’A380, elles, arrivaient de nuit, par la route, dans des villages entiers sortis pour regarder.",
+     "fiabilite": "Attesté par Airbus et par la presse locale."
+    },
+    {
+     "type": "p",
+     "texte": "Cette [[agriculture productiviste|productiviste]] a un coût : eau polluée, sols fatigués, dépendance aux engrais. Beaucoup d’agriculteurs gagnent peu et partent à la retraite sans successeur. D’autres modèles se développent : [[bio|bio]], vente directe, labels de qualité."
+    }
+   ]
+  },
+  {
+   "titre": "Le pays des services et du tourisme",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Huit emplois sur dix sont dans le [[tertiaire|tertiaire]]. ==Les services les plus qualifiés se concentrent dans les métropoles, surtout à Paris.== À **La Défense**, à l’ouest de la capitale, environ 180 000 personnes travaillent dans des tours. **Roissy** est à la fois un aéroport, un parc de bureaux et un immense entrepôt."
+    },
+    {
+     "type": "p",
+     "texte": "La France est le pays qui reçoit le plus de visiteurs étrangers au monde. Mais le tourisme se concentre : Paris, le littoral, les Alpes. Il fait vivre des régions, mais il pèse sur l’eau, les logements et les paysages. En montagne, la neige manque de plus en plus : des stations misent sur la randonnée et le vélo."
+    },
+    {
+     "type": "cas",
+     "titre": "Une usine géante dans ta commune ?",
+     "texte": "Une entreprise veut construire une usine de batteries sur 100 hectares de champs. Elle promet 1 000 emplois. Des agriculteurs perdraient leurs terres. L’usine aurait besoin de beaucoup d’eau et d’électricité.",
+     "question": "Quels arguments vas-tu peser avant de décider ?",
+     "reponse": "Pour : des emplois, des impôts pour la commune, des voitures moins polluantes, moins de dépendance envers la Chine. Contre : des sols perdus, de l’eau consommée, des risques industriels. On peut chercher un compromis : utiliser une friche, recycler l’eau, former les habitants. Tous ces acteurs ont leur mot à dire lors d’une enquête publique."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La France ne produit plus rien.",
+     "verdict": "Faux.",
+     "texte": "L’industrie emploie moins, mais elle produit encore beaucoup : avions, médicaments, parfums, trains, produits de luxe, énergie. Ce sont les usines qui demandaient beaucoup de main-d’œuvre qui sont parties les premières."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Un **espace productif** est un lieu aménagé pour produire des richesses.",
+  "L’**industrie** a perdu beaucoup d’emplois ; elle se concentre dans les **ZIP** et les métropoles.",
+  "L’**agriculture** française est la première de l’Union européenne, mais elle doit changer.",
+  "Les **services** occupent **huit emplois sur dix** ; le **tourisme** est une grande richesse."
+ ],
+ "quiz": [
+  {
+   "question": "Que fabrique la nouvelle usine de Bourbourg ?",
+   "reponses": [
+    "Des avions",
+    "Des batteries",
+    "Du champagne"
+   ],
+   "bonne": 1,
+   "explication": "Elle est située près du port de Dunkerque."
+  },
+  {
+   "question": "Qu’est-ce qu’une ZIP ?",
+   "reponses": [
+    "Un quartier de bureaux",
+    "Une station de ski",
+    "Une zone d’usines dans un port"
+   ],
+   "bonne": 2,
+   "explication": "Les navires apportent les matières premières."
+  },
+  {
+   "question": "Dans quel secteur travaillent la plupart des Français ?",
+   "reponses": [
+    "Les services",
+    "L’agriculture",
+    "L’industrie"
+   ],
+   "bonne": 0,
+   "explication": "Environ huit emplois sur dix."
+  },
+  {
+   "question": "Quel est le problème des stations de ski ?",
+   "reponses": [
+    "Elles ont trop de neige",
+    "La neige manque de plus en plus",
+    "Personne ne veut y travailler"
+   ],
+   "bonne": 1,
+   "explication": "Le climat se réchauffe : il faut inventer d’autres activités."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : choisis un espace productif français (industriel, agricole, touristique ou d’affaires). Localise-le, décris ses activités et explique ses transformations.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Dynamiques territoriales de la France contemporaine ».",
+  "Airbus, livraisons d’avions commerciaux en 2025 (airbus.com).",
+  "Insee, Tableau de l’économie française ; ministère de l’Agriculture, recensement agricole.",
+  "Faits vérifiés en décembre 2026 : usine Verkor de Bourbourg."
+ ]
+}

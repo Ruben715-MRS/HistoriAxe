@@ -1,0 +1,234 @@
+{
+ "id": "traites-negoces",
+ "classe": "4e",
+ "matiere": "histoire",
+ "theme": "Le XVIIIe siècle. Expansions, Lumières et révolutions",
+ "titre": "Bourgeoisies marchandes, négoces internationaux et traites négrières",
+ "resume": "Au XVIIIe siècle, les ports européens s’enrichissent grâce au commerce avec les colonies, fondé sur l’esclavage.",
+ "question": "Comment le grand commerce enrichit-il l’Europe, et qui en paie le prix ?",
+ "accroche": "Vers **1770**, un garçon d’environ treize ans joue avec d’autres enfants, dans l’actuel Ghana. Des hommes armés l’enlèvent, le conduisent à la côte et le vendent à des Européens. Il s’appelle **Ottobah Cugoano**. Déporté dans une île des Caraïbes, puis emmené en Angleterre, il y devient libre. En **1787**, il publie un livre pour raconter ce qu’il a vécu et demander la fin de l’esclavage.",
+ "mots": {
+  "negociant": {
+   "mot": "Négociant",
+   "def": "Très riche marchand qui organise le commerce entre plusieurs pays, souvent par mer."
+  },
+  "colonie": {
+   "mot": "Colonie",
+   "def": "Territoire dominé et exploité par un pays étranger."
+  },
+  "traite": {
+   "mot": "Traite négrière",
+   "def": "Achat, transport et vente de captifs africains réduits en esclavage."
+  },
+  "esclave": {
+   "mot": "Esclave",
+   "def": "Personne privée de liberté, considérée par la loi comme un bien que l’on peut acheter et vendre."
+  },
+  "plantation": {
+   "mot": "Plantation",
+   "def": "Grand domaine agricole d’une colonie, où l’on cultive un produit à vendre, comme le sucre ou le café."
+  },
+  "droiture": {
+   "mot": "Commerce en droiture",
+   "def": "Commerce direct, aller et retour, entre un port d’Europe et une colonie."
+  },
+  "abolition": {
+   "mot": "Abolition",
+   "def": "Suppression d’une loi ou d’une pratique, par exemple l’esclavage."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1685",
+   "texte": "Code noir, l’édit royal sur l’esclavage dans les colonies françaises"
+  },
+  {
+   "date": "1756-1763",
+   "texte": "Guerre de Sept Ans"
+  },
+  {
+   "date": "1787",
+   "texte": "Livre d’Ottobah Cugoano contre l’esclavage"
+  },
+  {
+   "date": "1788",
+   "texte": "Création de la Société des amis des Noirs, à Paris"
+  },
+  {
+   "date": "1791",
+   "texte": "Révolte des esclaves de Saint-Domingue"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des ports qui s’enrichissent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au XVIIIe siècle, les échanges entre l’Europe et le reste du monde augmentent fortement. Sucre, café, coton, indigo et tabac arrivent des [[colonies|colonie]] d’Amérique ; tissus, thé et porcelaines viennent d’Asie. ==Le grand commerce enrichit une bourgeoisie de négociants dans les ports de l’Atlantique.== **Bordeaux**, **Nantes** et **La Rochelle** en France, **Liverpool** en Angleterre se couvrent de beaux immeubles."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[négociant|negociant]] arme des navires, prête de l’argent, achète et revend. La plupart des bateaux font du [[commerce en droiture|droiture]] : un aller et retour entre l’Europe et les colonies. D’autres pratiquent la [[traite négrière|traite]]. Nantes organise à elle seule plus de quatre expéditions négrières françaises sur dix."
+    },
+    {
+     "type": "p",
+     "texte": "Les royaumes se battent pour ces richesses. La **guerre de Sept Ans** (1756-1763) se déroule en Europe, en Amérique et en Inde. La France perd le Canada et l’essentiel de ses positions en Inde. ==Le Royaume-Uni devient au XVIIIe siècle la première puissance maritime et coloniale.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un Canada contre du sucre",
+     "texte": "À la fin de la guerre de Sept Ans, la France doit choisir ce qu’elle veut garder. Elle abandonne le Canada, mais récupère la Guadeloupe et la Martinique, deux petites îles à sucre jugées bien plus rentables. Quelques années plus tôt, Voltaire s’était moqué d’une guerre menée pour « quelques arpents de neige ».",
+     "fiabilite": "Attesté : traité de Paris, 1763, et Candide, 1759."
+    }
+   ]
+  },
+  {
+   "titre": "La déportation de millions d’Africains",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La vente de captifs africains existe avant les Européens : des marchands les emmènent depuis des siècles vers le Maghreb, l’Égypte et l’océan Indien, et il y a des [[esclaves|esclave]] en Afrique même. Mais la traite à travers l’Atlantique prend une ampleur immense. ==Entre 1500 et 1866, environ 12,5 millions d’Africains sont embarqués de force vers l’Amérique.== Près de deux millions meurent pendant la traversée."
+    },
+    {
+     "type": "figure",
+     "titre": "Les routes de la traite au XVIIIe siècle",
+     "src": "assets/lecons/4e/traites.svg",
+     "alt": "Carte de l’Atlantique et de l’ouest de l’océan Indien. Des flèches vont des ports d’Europe vers l’Afrique, puis de l’Afrique vers Saint-Domingue, le Brésil et l’île Bourbon, enfin de Saint-Domingue vers l’Europe.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Routes simplifiées.",
+     "cle": [
+      {
+       "couleur": "#1D4E9E",
+       "texte": "Tissus, armes, alcool, métaux"
+      },
+      {
+       "couleur": "#B0463B",
+       "texte": "Captifs africains déportés"
+      },
+      {
+       "couleur": "#D98A1F",
+       "texte": "Sucre, café, coton, indigo"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi parle-t-on de commerce triangulaire ?",
+       "Le navire suit trois étapes : Europe, Afrique, Amérique, puis retour en Europe. Le trajet dessine un triangle."
+      ],
+      [
+       "Quelle route de la carte ne passe pas par l’Atlantique ?",
+       "Celle qui va de l’est de l’Afrique à l’île Bourbon, aujourd’hui La Réunion."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Sur la côte, des royaumes et des marchands africains vendent des prisonniers de guerre ou des personnes enlevées. À bord, les captifs sont enchaînés et entassés pendant un à trois mois. La faim, la soif et les maladies tuent. Des révoltes éclatent. À l’arrivée, on les vend aux enchères et les familles sont séparées."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les Européens échangeaient les captifs contre de la pacotille.",
+     "verdict": "Faux.",
+     "texte": "Les marchands africains étaient exigeants et comparaient les prix. Ils demandaient surtout de beaux tissus, souvent venus d’Inde, des armes à feu, des barres de métal, de l’alcool, et des coquillages qui servaient de monnaie : les cauris."
+    }
+   ]
+  },
+  {
+   "titre": "Des sociétés fondées sur l’esclavage",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dans les îles, les esclaves travaillent dans les [[plantations|plantation]] de canne à sucre ou de café, du lever au coucher du soleil. Le **Code noir** les traite comme des biens meubles et autorise des punitions cruelles. ==À Saint-Domingue, première productrice mondiale de sucre, près de neuf habitants sur dix sont des esclaves en 1789.=="
+    },
+    {
+     "type": "barres",
+     "titre": "Les habitants de Saint-Domingue vers 1789",
+     "lignes": [
+      {
+       "nom": "Esclaves",
+       "valeur": 500000
+      },
+      {
+       "nom": "Colons blancs",
+       "valeur": 31000
+      },
+      {
+       "nom": "Libres de couleur",
+       "valeur": 28000
+      }
+     ],
+     "source": "Ordres de grandeur, d’après les recensements de l’époque.",
+     "unite": "Nombre d’habitants"
+    },
+    {
+     "type": "p",
+     "texte": "Les esclaves résistent : ils ralentissent le travail, gardent leurs croyances, s’enfuient ou se révoltent. En Europe, des voix s’élèvent. Montesquieu, les quakers, puis la **Société des amis des Noirs** dénoncent la traite. En **1791**, les esclaves de Saint-Domingue se soulèvent. Leur combat ouvre la voie à l’[[abolition|abolition]]."
+    },
+    {
+     "type": "citation",
+     "texte": "C’est à ce prix que vous mangez du sucre en Europe.",
+     "source": "Paroles d’un esclave mutilé, imaginées par Voltaire dans Candide, 1759"
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Au XVIIIe siècle, le **grand commerce** enrichit les négociants de Bordeaux, Nantes, La Rochelle ou Liverpool.",
+  "Environ **12,5 millions** d’Africains sont embarqués de force vers l’Amérique entre 1500 et 1866 ; près de deux millions meurent en mer.",
+  "Les îles à sucre, comme **Saint-Domingue**, vivent du travail des **esclaves**.",
+  "Les esclaves résistent, et des Européens commencent à demander l’**abolition**. En **1791**, Saint-Domingue se révolte."
+ ],
+ "quiz": [
+  {
+   "question": "Que veut dire « commerce en droiture » ?",
+   "reponses": [
+    "Un commerce honnête",
+    "Un aller et retour direct entre l’Europe et une colonie",
+    "Un trajet entre l’Europe, l’Afrique et l’Amérique"
+   ],
+   "bonne": 1,
+   "explication": "La majorité des navires de commerce colonial font ce trajet direct."
+  },
+  {
+   "question": "Que perd la France à la fin de la guerre de Sept Ans ?",
+   "reponses": [
+    "Le Canada",
+    "La Martinique",
+    "Saint-Domingue"
+   ],
+   "bonne": 0,
+   "explication": "Elle garde ses îles à sucre, jugées plus rentables."
+  },
+  {
+   "question": "Que demandent surtout les marchands africains en échange des captifs ?",
+   "reponses": [
+    "Des objets sans valeur",
+    "Du sucre et du café",
+    "Des tissus, des armes et des métaux"
+   ],
+   "bonne": 2,
+   "explication": "Ils étaient exigeants sur la qualité."
+  },
+  {
+   "question": "Quelle part des habitants de Saint-Domingue est esclave en 1789 ?",
+   "reponses": [
+    "Environ un sur dix",
+    "Environ un sur deux",
+    "Près de neuf sur dix"
+   ],
+   "bonne": 2,
+   "explication": "Environ 500 000 esclaves pour moins de 60 000 personnes libres."
+  }
+ ],
+ "ecrire": "Explique en dix lignes le lien entre un bel immeuble de Nantes ou de Bordeaux au XVIIIe siècle et une plantation de Saint-Domingue. Utilise les mots « négociant », « traite » et « esclave ».",
+ "evenements": [
+  "4e_1",
+  "4e_3"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Le XVIIIe siècle. Expansions, Lumières et révolutions ».",
+  "Base de données SlaveVoyages (slavevoyages.org), estimations de la traite atlantique.",
+  "Ottobah Cugoano, Réflexions sur la traite et l’esclavage des nègres, 1787."
+ ]
+}

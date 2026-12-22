@@ -1,0 +1,218 @@
+{
+ "id": "villes-connectees",
+ "classe": "4e",
+ "matiere": "geographie",
+ "theme": "L’urbanisation du monde",
+ "titre": "Des villes inégalement connectées aux réseaux de la mondialisation",
+ "resume": "Certaines villes commandent l’économie mondiale. D’autres perdent leurs usines et leurs habitants. New York et Detroit en sont deux exemples.",
+ "question": "Pourquoi des villes s’enrichissent-elles grâce à la mondialisation, quand d’autres décrochent ?",
+ "accroche": "**2015**. Un nouveau câble traverse l’Atlantique entre **New York** et **Londres**. Il a coûté environ 300 millions de dollars. Son utilité ? Faire gagner à peu près **cinq millièmes de seconde** à chaque message. Pour les banques, qui achètent et vendent par ordinateur, être le premier de quelques millièmes de seconde rapporte une fortune.",
+ "mots": {
+  "mondialisation": {
+   "mot": "Mondialisation",
+   "def": "Multiplication des échanges entre les différentes parties du monde, qui les rend dépendantes les unes des autres."
+  },
+  "mondiale": {
+   "mot": "Ville mondiale",
+   "def": "Métropole dont les décisions et l’influence se font sentir dans le monde entier."
+  },
+  "reseau": {
+   "mot": "Réseau",
+   "def": "Ensemble de lieux reliés entre eux par des routes, des lignes aériennes, des câbles ou des échanges."
+  },
+  "hub": {
+   "mot": "Hub",
+   "def": "Grand aéroport ou port où se croisent de nombreuses lignes, et où l’on change de vol ou de navire."
+  },
+  "retrecissante": {
+   "mot": "Ville rétrécissante",
+   "def": "Ville qui perd beaucoup d’habitants et d’emplois. En anglais : shrinking city."
+  },
+  "siege": {
+   "mot": "Siège social",
+   "def": "Lieu où se trouve la direction d’une entreprise."
+  }
+ },
+ "reperes": [
+  {
+   "date": "8,5 millions",
+   "texte": "d’habitants environ dans la ville de New York"
+  },
+  {
+   "date": "1,85 million",
+   "texte": "d’habitants à Detroit en 1950"
+  },
+  {
+   "date": "649 000",
+   "texte": "habitants à Detroit en 2025"
+  },
+  {
+   "date": "2013",
+   "texte": "faillite de la ville de Detroit"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des villes au sommet du monde",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Une [[ville mondiale|mondiale]] n’est pas seulement une très grande ville. ==Une ville mondiale concentre des pouvoirs : sièges d’entreprises, Bourses, institutions, médias, universités.== New York, Londres, Paris et Tokyo tiennent ce rôle depuis longtemps. Singapour, Hong Kong, Shanghai, Pékin ou Dubaï les ont rejointes."
+    },
+    {
+     "type": "figure",
+     "titre": "Des villes inégalement connectées",
+     "src": "assets/lecons/4e/villes-mondiales.svg",
+     "alt": "Carte du monde. Villes très connectées : New York, Londres, Paris, Dubaï, Singapour, Hong Kong, Shanghai, Pékin, Tokyo. Autres grandes villes : Detroit, Lagos, Kinshasa, Dhaka.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#B4531A",
+       "texte": "Ville mondiale, très connectée"
+      },
+      {
+       "couleur": "#2F5FA8",
+       "texte": "Autre grande ville, moins influente dans le monde"
+      }
+     ],
+     "questions": [
+      [
+       "Où se trouvent les villes mondiales ?",
+       "Surtout en Amérique du Nord, en Europe de l’Ouest et en Asie de l’Est."
+      ],
+      [
+       "Une ville très peuplée est-elle toujours une ville mondiale ?",
+       "Non. Dhaka ou Kinshasa ont bien plus d’habitants que Paris, mais moins d’influence sur l’économie mondiale."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Ces villes sont reliées entre elles par des [[réseaux|reseau]] : avions, trains rapides, câbles, investissements. Leurs aéroports sont des [[hubs|hub]]. On va parfois plus vite de Paris à New York que de Paris à un village mal desservi. Les géographes parlent d’**archipel** : des îles très connectées, au milieu d’espaces plus à l’écart."
+    }
+   ]
+  },
+  {
+   "titre": "New York, une ville qui commande",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**New York** accueille la plus grande Bourse du monde, à **Wall Street**, et le siège de l’**ONU**. Des centaines d’entreprises y ont leur [[siège social|siege]]. Ses journaux, ses musées, ses universités et ses séries sont connus partout. Trois grands aéroports et un port la relient au reste du monde."
+    },
+    {
+     "type": "p",
+     "texte": "Cette réussite attire. Plus d’un habitant sur trois est né à l’étranger, et l’on y parle des centaines de langues. ==New York est une ville mondiale, mais ses richesses sont très mal partagées.== À Manhattan, des appartements se vendent des dizaines de millions de dollars. À quelques stations de métro, dans le Bronx, plus d’un habitant sur quatre est pauvre."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La mondialisation profite à tous les habitants d’une ville mondiale.",
+     "verdict": "Trompeur.",
+     "texte": "Les banquiers et les ingénieurs y gagnent très bien leur vie. Mais les serveurs, les livreurs et les agents de ménage, indispensables, ont du mal à se loger. Beaucoup vivent loin du centre et font de longs trajets."
+    }
+   ]
+  },
+  {
+   "titre": "Detroit, une ville qui décroche… et se relève ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Detroit** était la capitale mondiale de l’automobile : **Ford**, **General Motors** et **Chrysler** y faisaient vivre toute la région. À partir des années 1950, les usines s’installent ailleurs, puis à l’étranger. Des voitures japonaises font concurrence. Beaucoup de familles, surtout blanches et aisées, partent en banlieue. Detroit devient une [[ville rétrécissante|retrecissante]]."
+    },
+    {
+     "type": "barres",
+     "titre": "Les habitants de la ville de Detroit",
+     "lignes": [
+      {
+       "nom": "1950",
+       "valeur": 1850
+      },
+      {
+       "nom": "1980",
+       "valeur": 1203
+      },
+      {
+       "nom": "2010",
+       "valeur": 714
+      },
+      {
+       "nom": "2025",
+       "valeur": 649
+      }
+     ],
+     "source": "Bureau du recensement des États-Unis (chiffres arrondis).",
+     "unite": "En milliers d’habitants"
+    },
+    {
+     "type": "p",
+     "texte": "Moins d’habitants, c’est moins d’impôts, donc moins de bus, de police et d’éclairage. En **2013**, la ville se déclare en faillite. Des milliers de maisons vides sont démolies. ==La mondialisation peut affaiblir une ville quand elle dépend d’une seule industrie.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "La gare fantôme revient à la vie",
+     "texte": "Fermée en 1988, l’immense gare de Detroit est restée vide pendant trente ans, vitres brisées, couverte de graffitis. Des photographes venaient du monde entier. En 2018, Ford l’a achetée pour en faire un centre de recherche sur les transports du futur. Le 6 juin 2024, elle a rouvert, et des dizaines de milliers d’habitants sont venus la visiter.",
+     "fiabilite": "Attesté par la presse américaine."
+    },
+    {
+     "type": "p",
+     "texte": "La ville cherche un nouveau départ : jeunes entreprises, potagers sur des terrains vides, quartiers rénovés. Depuis peu, elle gagne de nouveau quelques habitants. Mais tous les quartiers n’en profitent pas. ==Dans la [[mondialisation|mondialisation]], la place d’une ville n’est jamais acquise pour toujours.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Une **ville mondiale** (New York, Londres, Paris, Tokyo…) concentre des pouvoirs et influence le monde entier.",
+  "Les villes mondiales sont reliées entre elles par des **réseaux** : avions, câbles, investissements.",
+  "**New York** est au sommet, mais avec de fortes inégalités entre ses habitants.",
+  "**Detroit** a perdu près des deux tiers de ses habitants depuis 1950 : c’est une ville **rétrécissante**, qui essaie de se transformer."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce qui fait une ville mondiale ?",
+   "reponses": [
+    "Son nombre d’habitants seulement",
+    "Son influence et ses pouvoirs",
+    "Son climat"
+   ],
+   "bonne": 1,
+   "explication": "Dhaka est très peuplée, mais pèse moins que Londres dans l’économie mondiale."
+  },
+  {
+   "question": "Quelle institution a son siège à New York ?",
+   "reponses": [
+    "L’ONU",
+    "L’Union européenne",
+    "La FIFA"
+   ],
+   "bonne": 0,
+   "explication": "L’Organisation des Nations unies y siège depuis les années 1950."
+  },
+  {
+   "question": "De quelle industrie Detroit dépendait-elle ?",
+   "reponses": [
+    "Le textile",
+    "Le cinéma",
+    "L’automobile"
+   ],
+   "bonne": 2,
+   "explication": "Ford, General Motors et Chrysler y avaient leurs usines."
+  },
+  {
+   "question": "Pourquoi dit-on que Detroit est une ville rétrécissante ?",
+   "reponses": [
+    "Elle perd des habitants et des emplois",
+    "Ses rues sont étroites",
+    "Elle est rachetée par New York"
+   ],
+   "bonne": 0,
+   "explication": "Elle est passée de 1,85 million d’habitants à environ 649 000."
+  }
+ ],
+ "ecrire": "Dans un tableau de deux colonnes, compare New York et Detroit : population, activités, liens avec le monde, problèmes. Puis écris trois lignes de conclusion.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « L’urbanisation du monde ».",
+  "Bureau du recensement des États-Unis, estimations 2025.",
+  "Ford et NBC News, juin 2024 (réouverture de la gare de Detroit)."
+ ]
+}
