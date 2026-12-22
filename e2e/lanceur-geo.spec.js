@@ -102,6 +102,8 @@ test('onglet Géographie : le monde, les pays détaillés (la France en tête), 
 });
 
 test('chaque façon de jouer de chaque territoire et de chaque thème ouvre son panneau, sans redemander le territoire', async ({ page }) => {
+    // Environ deux cents panneaux ouverts et refermés à la suite : une minute sur la machine de CI (0,3 s chacun).
+    test.setTimeout(180_000);
     await page.evaluate(() => openGeoHub('screen-arcade'));
     const ids = await page.evaluate(() => GeoHubCore.PAGES.map(p => p.id));
     for (const id of ids) {
