@@ -1,0 +1,252 @@
+{
+ "id": "reformes-religieuses",
+ "classe": "2de",
+ "matiere": "histoire",
+ "theme": "XVe-XVIe siècles : un nouveau rapport au monde, un temps de mutation intellectuelle",
+ "titre": "Le temps des réformes religieuses",
+ "resume": "Au XVIe siècle, l’unité chrétienne de l’Occident se brise. Les croyants, puis les États, s’affrontent.",
+ "question": "Comment une querelle de moine devient-elle une rupture européenne ?",
+ "accroche": "**Worms, 18 avril 1521.** Un moine se tient devant l’empereur, les princes et les évêques d’Allemagne. Ses livres sont empilés sur une table. On lui demande de les renier. **Martin Luther** répond qu’il est lié par les textes sacrés, et que sa conscience est captive de la parole de Dieu. Il ne se rétracte pas. Sur la route du retour, un prince ami le fait enlever pour lui sauver la vie.",
+ "image": {
+  "src": "assets/portraits/pan_dach_luther.jpg",
+  "alt": "Portrait de Martin Luther par Cranach : visage carré, coiffe et manteau noirs"
+ },
+ "mots": {
+  "indulgence": {
+   "mot": "Indulgence",
+   "def": "Pardon accordé par l’Église, qui réduit la peine à subir après la mort. Au XVIe siècle, on l’obtient souvent contre de l’argent."
+  },
+  "salut": {
+   "mot": "Salut",
+   "def": "Dans le christianisme, vie éternelle auprès de Dieu après la mort."
+  },
+  "protestant": {
+   "mot": "Protestant",
+   "def": "Chrétien qui suit les Églises nées de la Réforme et ne reconnaît pas l’autorité du pape."
+  },
+  "reforme": {
+   "mot": "Réforme",
+   "def": "Mouvement religieux du XVIe siècle qui veut revenir à la pureté du christianisme et qui crée de nouvelles Églises."
+  },
+  "reformecatholique": {
+   "mot": "Réforme catholique",
+   "def": "Rénovation de l’Église catholique, commencée avant Luther et précisée par le concile de Trente."
+  },
+  "excommunie": {
+   "mot": "Excommunié",
+   "def": "Exclu de l’Église."
+  },
+  "edit": {
+   "mot": "Édit de tolérance",
+   "def": "Loi royale qui autorise, dans certaines limites, une religion différente de celle du souverain."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1517",
+   "texte": "95 thèses de Luther"
+  },
+  {
+   "date": "1534",
+   "texte": "Acte de suprématie : Henri VIII chef de l’Église d’Angleterre"
+  },
+  {
+   "date": "1545 à 1563",
+   "texte": "Concile de Trente"
+  },
+  {
+   "date": "1555",
+   "texte": "Paix d’Augsbourg"
+  },
+  {
+   "date": "1572",
+   "texte": "Massacre de la Saint-Barthélemy"
+  },
+  {
+   "date": "1598",
+   "texte": "Édit de Nantes"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Luther ouvre le temps des réformes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "À la fin du Moyen Âge, les fidèles sont inquiets pour leur [[salut|salut]]. Beaucoup reprochent au clergé son ignorance et son goût de l’argent. L’envie de réformer l’Église est ancienne : au XVe siècle, **Jan Hus** est brûlé pour ses critiques. **Érasme** veut la rénover de l’intérieur, par l’étude et la douceur."
+    },
+    {
+     "type": "p",
+     "texte": "En **1517**, le pape fait prêcher des [[indulgences|indulgence]] pour financer la nouvelle basilique **Saint-Pierre**. **Martin Luther**, moine et professeur à **Wittenberg**, rédige 95 thèses contre ce commerce. ==Pour Luther, l’homme est sauvé par sa foi seule, et non par ses œuvres ou par l’argent.== L’imprimerie répand ses textes dans toute l’Allemagne en quelques semaines. Il est [[excommunié|excommunie]] en **1521**."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le marteau de Wittenberg",
+     "texte": "On montre souvent Luther clouant ses thèses, à coups de marteau, sur la porte de l’église du château. L’image est superbe. Mais Luther lui-même n’en a jamais parlé. Ce qui est certain, c’est qu’il les a envoyées à l’archevêque de Mayence le 31 octobre 1517. L’affichage n’est rapporté que plus tard, par ses proches.",
+     "fiabilite": "Débat ouvert : beaucoup d’historiens doutent de l’affichage, d’autres le jugent possible, car la porte servait de panneau à l’université."
+    }
+   ]
+  },
+  {
+   "titre": "Des Églises rivales",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Des princes allemands soutiennent Luther, par conviction, mais aussi pour échapper au pape et saisir les biens de l’Église. À **Genève**, le Français **Jean Calvin** organise une Église très stricte. En Angleterre, le roi **Henri VIII** rompt avec Rome, qui lui refuse l’annulation de son mariage. ==En une génération, la [[Réforme|reforme]] fait naître plusieurs Églises [[protestantes|protestant]] : luthérienne, calviniste, anglicane.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Catholiques et protestants : ce qui les sépare",
+     "colonnes": [
+      "Catholiques",
+      "Protestants (luthériens, calvinistes)"
+     ],
+     "lignes": [
+      [
+       "L’autorité",
+       "La Bible et la tradition de l’Église, avec le pape",
+       "La Bible seule"
+      ],
+      [
+       "Le salut",
+       "La foi et les œuvres",
+       "La foi seule, don de Dieu"
+      ],
+      [
+       "Les sacrements",
+       "Sept",
+       "Deux : baptême et cène"
+      ],
+      [
+       "Le clergé",
+       "Des prêtres célibataires",
+       "Des pasteurs, qui peuvent se marier"
+      ],
+      [
+       "La langue du culte",
+       "Le latin",
+       "La langue du peuple"
+      ]
+     ]
+    },
+    {
+     "type": "figure",
+     "titre": "Lieux de la Réforme en Europe",
+     "src": "assets/lecons/5e/reformes.svg",
+     "alt": "Carte. Wittenberg et Worms pour Luther, Genève pour Calvin, Londres pour l’anglicanisme, Trente et Rome pour les catholiques.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#B4531A",
+       "texte": "Luther"
+      },
+      {
+       "couleur": "#2F5FA8",
+       "texte": "Calvin"
+      },
+      {
+       "couleur": "#6B2A63",
+       "texte": "Église anglicane"
+      },
+      {
+       "couleur": "#8A6D00",
+       "texte": "Église catholique"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’Église catholique réagit. Le **concile de Trente**, de **1545** à **1563**, réaffirme les dogmes contestés et crée des **séminaires** pour mieux former les prêtres. Les **jésuites**, fondés par Ignace de Loyola en 1540, ouvrent des collèges. ==Les historiens parlent de [[réforme catholique|reformecatholique]] plutôt que de Contre-Réforme, car ce renouveau avait commencé avant Luther.== L’art baroque, spectaculaire, en est le visage."
+    }
+   ]
+  },
+  {
+   "titre": "Des guerres de Religion à la tolérance forcée",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour la plupart des hommes du XVIe siècle, deux religions dans un État sont un scandale et un danger. On se bat donc. En **1555**, la **paix d’Augsbourg** laisse chaque prince de l’Empire choisir entre catholicisme et luthéranisme : ses sujets doivent le suivre ou partir."
+    },
+    {
+     "type": "p",
+     "texte": "En France, huit guerres se succèdent entre **1562** et **1598**. Le **24 août 1572**, jour de la **Saint-Barthélemy**, l’exécution de chefs protestants tourne au massacre. On compte environ 3 000 morts à Paris et peut-être 10 000 dans le royaume. ==En 1598, l’édit de Nantes d’Henri IV autorise le culte protestant dans certains lieux, pour rétablir la paix.== Cet [[édit de tolérance|edit]] n’établit pas l’égalité des religions."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Tolérer, au XVIe siècle, c’est accepter que l’autre ait raison.",
+     "verdict": "Non.",
+     "texte": "Tolérer veut alors dire supporter un mal qu’on ne peut empêcher. L’édit de Nantes est une paix provisoire, imposée par le roi, en attendant le retour à une seule foi. L’idée que chacun a le droit de croire ce qu’il veut viendra plus tard, avec les Lumières et 1789."
+    },
+    {
+     "type": "p",
+     "texte": "Pendant ce temps, l’Europe catholique affronte les Ottomans. En **1571**, à **Lépante**, une flotte de l’Espagne, de Venise et du pape remporte une grande bataille navale. La France, elle, n’y est pas : ses rois sont alliés au sultan."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1517** : **Luther** attaque les **indulgences** ; la **foi seule** sauve.",
+  "Naissance des Églises **luthérienne**, **calviniste** et **anglicane**.",
+  "Le **concile de Trente** (1545-1563) fixe la **réforme catholique**.",
+  "Les conflits déchirent l’Europe : **Saint-Barthélemy**, **1572**.",
+  "L’**édit de Nantes** (**1598**) organise une coexistence, sans égalité."
+ ],
+ "quiz": [
+  {
+   "question": "Que reproche Luther aux indulgences ?",
+   "reponses": [
+    "De faire croire que le salut s’achète",
+    "De coûter trop peu",
+    "D’être écrites en allemand"
+   ],
+   "bonne": 0,
+   "explication": "Pour lui, seule la foi sauve."
+  },
+  {
+   "question": "Que décide la paix d’Augsbourg ?",
+   "reponses": [
+    "La liberté de conscience pour tous",
+    "Chaque prince choisit la religion de son État",
+    "Le retour au catholicisme"
+   ],
+   "bonne": 1,
+   "explication": "Les sujets qui refusent ont le droit de partir."
+  },
+  {
+   "question": "Que crée le concile de Trente pour former les prêtres ?",
+   "reponses": [
+    "Des universités laïques",
+    "Des monastères protestants",
+    "Des séminaires"
+   ],
+   "bonne": 2,
+   "explication": "Le clergé mal formé était une critique ancienne."
+  },
+  {
+   "question": "Qu’est-ce que l’édit de Nantes ?",
+   "reponses": [
+    "Une loi d’égalité complète",
+    "Un texte qui autorise le culte protestant sous conditions",
+    "Une déclaration de guerre"
+   ],
+   "bonne": 1,
+   "explication": "Le catholicisme reste la religion du roi et de l’État."
+  }
+ ],
+ "ecrire": "Explique en une dizaine de lignes pourquoi le protestantisme se répand si vite. Distingue les causes religieuses, politiques et techniques.",
+ "evenements": [
+  "s2_5",
+  "s2_8",
+  "s2_9",
+  "s2_10",
+  "s2_11",
+  "s2_12",
+  "s2_13"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « XVe-XVIe siècles : un nouveau rapport au monde, un temps de mutation intellectuelle », classe de 2de.",
+  "Actes de la diète de Worms, 1521 (résumé).",
+  "Image d’ouverture : Martin Luther, par Lucas Cranach l’Ancien, 1528 (domaine public)."
+ ]
+}

@@ -1,0 +1,227 @@
+{
+ "id": "rome-auguste-constantin",
+ "classe": "2de",
+ "matiere": "histoire",
+ "theme": "Le monde méditerranéen : empreintes de l’Antiquité et du Moyen Âge",
+ "titre": "Rome : d’Auguste à Constantin",
+ "resume": "Un empire naît sans dire son nom, puis change de religion et de capitale.",
+ "question": "Comment les empereurs font-ils accepter leur pouvoir sur un monde aussi vaste et aussi divers ?",
+ "accroche": "**Rome, 13 janvier 27 avant J.-C.** Le jeune **Octave** a vaincu tous ses rivaux. Il se présente au Sénat et annonce une nouvelle stupéfiante : il rend le pouvoir. Les sénateurs protestent, le supplient de rester. Trois jours plus tard, ils lui donnent un surnom presque divin : **Auguste**. La scène était sans doute préparée. En refusant d’être roi, Octave vient de devenir le premier empereur.",
+ "image": {
+  "src": "assets/portraits/pan_it_auguste.jpg",
+  "alt": "Statue de marbre d’Auguste en cuirasse, le bras droit levé comme pour parler à ses soldats"
+ },
+ "mots": {
+  "principat": {
+   "mot": "Principat",
+   "def": "Régime fondé par Auguste : les institutions de la République restent, mais un seul homme, le *princeps*, détient l’essentiel du pouvoir."
+  },
+  "imperium": {
+   "mot": "Imperium",
+   "def": "Pouvoir de commander les armées et d’imposer des décisions."
+  },
+  "culte": {
+   "mot": "Culte impérial",
+   "def": "Honneurs religieux rendus à l’empereur et à sa famille. C’est aussi une marque de fidélité politique."
+  },
+  "citoyennete": {
+   "mot": "Citoyenneté romaine",
+   "def": "Statut juridique qui donne des droits, dans tout l’Empire, à celui qui le possède."
+  },
+  "notables": {
+   "mot": "Notables",
+   "def": "Riches habitants qui dirigent les cités de l’Empire."
+  },
+  "tetrarchie": {
+   "mot": "Tétrarchie",
+   "def": "Gouvernement de l’Empire par quatre empereurs associés, créé par Dioclétien."
+  },
+  "concile": {
+   "mot": "Concile",
+   "def": "Assemblée d’évêques qui fixe la doctrine de l’Église."
+  },
+  "pax": {
+   "mot": "Pax romana",
+   "def": "Longue période de paix relative à l’intérieur de l’Empire, aux Ier et IIe siècles."
+  }
+ },
+ "reperes": [
+  {
+   "date": "27 av. J.-C.",
+   "texte": "Octave devient Auguste"
+  },
+  {
+   "date": "212",
+   "texte": "Édit de Caracalla : citoyenneté pour presque tous les hommes libres"
+  },
+  {
+   "date": "313",
+   "texte": "Édit de Milan"
+  },
+  {
+   "date": "330",
+   "texte": "Inauguration de Constantinople"
+  },
+  {
+   "date": "395",
+   "texte": "Partage définitif de l’Empire"
+  },
+  {
+   "date": "476",
+   "texte": "Fin de l’Empire en Occident"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Auguste, un maître qui ne se dit pas roi",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Depuis cent ans, la République se déchire en guerres civiles. Ses institutions, faites pour une cité, ne suffisent plus à gouverner la Méditerranée. En **31 avant J.-C.**, à **Actium**, Octave bat Antoine et Cléopâtre. Mais il se souvient de **César**, assassiné parce qu’on le soupçonnait de vouloir être roi."
+    },
+    {
+     "type": "p",
+     "texte": "==Auguste conserve les apparences de la République, mais concentre entre ses mains tous les vrais pouvoirs : c’est le [[principat|principat]].== Il a l’[[imperium|imperium]] sur les armées et la puissance des tribuns, qui lui permet de bloquer toute décision. Il est grand pontife. Il distribue du blé, bâtit, fait la fortune de ses fidèles."
+    },
+    {
+     "type": "citation",
+     "texte": "Je l’ai emporté sur tous en autorité, mais je n’ai pas eu plus de pouvoirs que mes collègues dans chaque magistrature.",
+     "source": "D’après les Res Gestae, bilan de son règne rédigé par Auguste et gravé après sa mort, en 14 apr. J.-C."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une statue qui parle",
+     "texte": "Regarde bien la statue d’ouverture. Sur la cuirasse, un Parthe rend à Rome les enseignes perdues à la guerre : une victoire obtenue en réalité par la négociation. À ses pieds, un petit Amour sur un dauphin rappelle que sa famille prétend descendre de Vénus. Il est pieds nus, comme les dieux et les héros. Auguste avait plus de quarante ans, il en paraît vingt-cinq.",
+     "fiabilite": "La statue, dite de Prima Porta, est une œuvre officielle. Les spécialistes discutent encore de certains détails."
+    }
+   ]
+  },
+  {
+   "titre": "Un empire de cités",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’Empire compte peut-être 60 millions d’habitants, pour une administration minuscule. Comment tient-il ? ==Rome gouverne en s’appuyant sur les cités et sur leurs [[notables|notables]], qu’elle récompense par la [[citoyenneté romaine|citoyennete]].== Ils perçoivent l’impôt, rendent la justice et financent des monuments. En **212**, l’empereur **Caracalla** donne la citoyenneté à presque tous les hommes libres de l’Empire."
+    },
+    {
+     "type": "p",
+     "texte": "Dans les provinces, on garde sa langue et ses dieux, à condition de célébrer aussi le [[culte impérial|culte]]. La [[pax romana|pax]] favorise le commerce et la circulation des croyances : on adore **Isis** l’Égyptienne en Gaule et **Mithra** sur le Rhin. L’Empire ne fait pas disparaître les cultures, il les brasse."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Rome imposait partout sa langue et sa culture.",
+     "verdict": "C’est trop simple.",
+     "texte": "À l’est, la langue courante des villes reste le grec. Les élites locales adoptent les thermes, la toge ou le latin parce qu’elles y gagnent du prestige. Les Romains empruntent aussi beaucoup, à commencer par l’art et la philosophie des Grecs. Et la conquête, elle, a été violente."
+    }
+   ]
+  },
+  {
+   "titre": "Constantin : un Dieu, une nouvelle Rome",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au IIIe siècle, les attaques sur le Rhin, le Danube et l’Euphrate se multiplient. Un seul homme ne peut plus être partout. **Dioclétien** crée la [[tétrarchie|tetrarchie]] en **293**. Il persécute aussi les chrétiens, qui refusent le culte impérial."
+    },
+    {
+     "type": "p",
+     "texte": "**Constantin** fait le choix inverse. En **312**, il attribue au Dieu des chrétiens sa victoire du pont Milvius, devant Rome. ==En 313, l’édit de Milan accorde la liberté de culte à tous, donc aux chrétiens.== Constantin réunit le [[concile|concile]] de **Nicée** en 325, mais garde le titre païen de grand pontife et n’est baptisé que sur son lit de mort, en 337. Le christianisme devient la religion de l’État plus tard, sous **Théodose**, entre 380 et 392."
+    },
+    {
+     "type": "figure",
+     "titre": "L’Empire romain partagé, en 395",
+     "src": "assets/lecons/2de/rome-395.svg",
+     "alt": "Carte. L’Empire romain entoure la Méditerranée. En 395, il est divisé en un Empire d’Occident, autour de Rome, Milan et Ravenne, et un Empire d’Orient, autour de Constantinople.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#B0463B",
+       "texte": "Empire romain d’Occident"
+      },
+      {
+       "couleur": "#8D2F86",
+       "texte": "Empire romain d’Orient"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi Constantin choisit-il le site de Byzance ?",
+       "La ville commande le détroit entre la mer Noire et la Méditerranée. Elle est proche des frontières menacées et des riches provinces d’Orient."
+      ],
+      [
+       "Quel empire disparaît en 476 ?",
+       "Celui d’Occident. Celui d’Orient dure encore près de mille ans."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En **330**, Constantin inaugure **Constantinople**, « nouvelle Rome » avec son sénat et son hippodrome. ==Constantin ne met pas fin à l’Empire romain : il l’adapte, en déplaçant son centre vers l’Orient.== Les historiens des Lumières ont vu dans ces siècles une décadence. Ceux d’aujourd’hui parlent plutôt d’**Antiquité tardive**, une époque de transformations."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Auguste** fonde le **principat** en **27 av. J.-C.** : un pouvoir personnel sous des formes républicaines.",
+  "L’Empire repose sur les **cités**, leurs **notables** et l’extension de la **citoyenneté** (212).",
+  "**Constantin** autorise le christianisme (**313**) et fonde **Constantinople** (**330**).",
+  "Le christianisme devient religion d’État sous **Théodose**.",
+  "L’Empire est partagé en **395** ; celui d’Occident tombe en **476**."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi Auguste ne se dit-il pas roi ?",
+   "reponses": [
+    "Il n’en a pas le droit religieux",
+    "Les Romains détestent l’idée de royauté",
+    "Il partage le trône avec Antoine"
+   ],
+   "bonne": 1,
+   "explication": "César a été tué parce qu’on le soupçonnait de vouloir être roi."
+  },
+  {
+   "question": "Que donne l’édit de Caracalla en 212 ?",
+   "reponses": [
+    "La liberté aux esclaves",
+    "La liberté de culte",
+    "La citoyenneté à presque tous les hommes libres"
+   ],
+   "bonne": 2,
+   "explication": "Il achève une évolution commencée bien avant."
+  },
+  {
+   "question": "Que dit l’édit de Milan ?",
+   "reponses": [
+    "Chacun peut pratiquer son culte",
+    "Seul le christianisme est permis",
+    "Les temples sont détruits"
+   ],
+   "bonne": 0,
+   "explication": "Le christianisme ne devient religion officielle qu’à la fin du siècle."
+  },
+  {
+   "question": "Quelle ville est la « nouvelle Rome » ?",
+   "reponses": [
+    "Ravenne",
+    "Alexandrie",
+    "Constantinople"
+   ],
+   "bonne": 2,
+   "explication": "Constantin l’inaugure en 330."
+  }
+ ],
+ "ecrire": "Compare Auguste et Constantin en une dizaine de lignes : comment chacun légitime-t-il son pouvoir ? Utilise les mots « principat », « culte impérial » et « christianisme ».",
+ "evenements": [
+  "s1_1",
+  "s1_6",
+  "s1_7",
+  "s1_8",
+  "s1_9",
+  "s1_10"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Le monde méditerranéen : empreintes de l’Antiquité et du Moyen Âge », classe de 2de.",
+  "Auguste, Res Gestae, 34 (texte adapté).",
+  "Image d’ouverture : Auguste de Prima Porta, musées du Vatican (photographie Wikimedia Commons, CC BY-SA 4.0)."
+ ]
+}

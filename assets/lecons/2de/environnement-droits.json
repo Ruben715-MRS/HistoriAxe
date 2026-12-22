@@ -1,0 +1,245 @@
+{
+ "id": "environnement-droits",
+ "classe": "2de",
+ "matiere": "emc",
+ "theme": "Droits, libertés et responsabilité",
+ "titre": "Un environnement protégé : droits et responsabilités",
+ "resume": "Vivre dans un environnement sain est un droit. Le protéger est un devoir. Pour qui ?",
+ "question": "Comment concilier nos libertés d’aujourd’hui et les droits de ceux qui viendront après nous ?",
+ "accroche": "**Juillet 2025.** Une étudiante de vingt-trois ans dépose une pétition sur le site de l’Assemblée nationale. Elle vise une loi agricole, dite **loi Duplomb**, qui veut réautoriser un pesticide interdit, l’**acétamipride**. En moins de trois semaines, plus de **deux millions** de personnes signent, un record. Des agriculteurs, eux, disent qu’ils n’ont pas d’autre moyen de sauver leurs récoltes. Le 7 août, le **Conseil constitutionnel** tranche, au nom d’un texte peu connu.",
+ "mots": {
+  "charte": {
+   "mot": "Charte de l’environnement",
+   "def": "Texte de 2004, entré dans la Constitution en 2005, qui fixe des droits et des devoirs envers l’environnement."
+  },
+  "precaution": {
+   "mot": "Principe de précaution",
+   "def": "Obligation pour les autorités d’agir face à un risque grave, même si la science n’a pas encore de certitude."
+  },
+  "pollueur": {
+   "mot": "Principe pollueur-payeur",
+   "def": "Celui qui pollue doit payer la prévention et la réparation."
+  },
+  "prejudice": {
+   "mot": "Préjudice écologique",
+   "def": "Dommage causé à la nature elle-même, que la justice peut faire réparer."
+  },
+  "lobby": {
+   "mot": "Représentant d’intérêts",
+   "def": "Personne ou groupe qui cherche à influencer une décision publique. On dit aussi lobby."
+  },
+  "participative": {
+   "mot": "Démocratie participative",
+   "def": "Moyens donnés aux citoyens de participer à une décision, entre deux élections."
+  },
+  "responsabilite": {
+   "mot": "Responsabilité",
+   "def": "Obligation de répondre de ses actes, devant sa conscience ou devant un juge."
+  },
+  "ecodelegue": {
+   "mot": "Écodélégué",
+   "def": "Élève élu ou volontaire qui mène des projets pour l’environnement dans son établissement."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1998",
+   "texte": "Convention d’Aarhus : informer et consulter le public"
+  },
+  {
+   "date": "2005",
+   "texte": "La Charte de l’environnement entre dans la Constitution"
+  },
+  {
+   "date": "2015",
+   "texte": "L’animal, « être vivant doué de sensibilité » dans le Code civil"
+  },
+  {
+   "date": "2021",
+   "texte": "L’État condamné dans l’Affaire du siècle"
+  },
+  {
+   "date": "7 août 2025",
+   "texte": "Première censure d’une loi fondée sur le droit à un environnement sain"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un droit de l’homme",
+   "blocs": [
+    {
+     "type": "citation",
+     "texte": "Chacun a le droit de vivre dans un environnement équilibré et respectueux de la santé.",
+     "source": "Charte de l’environnement, article 1er"
+    },
+    {
+     "type": "p",
+     "texte": "Depuis **2005**, la [[Charte|charte]] a la même valeur que la Déclaration de 1789. Elle donne des droits : être informé, participer aux décisions. Elle fixe aussi des devoirs. Son article 2 dit que toute personne doit prendre part à la préservation de l’environnement. ==La Charte de l’environnement fait de la nature une affaire de droits et de devoirs, et non plus seulement de bonne volonté.=="
+    },
+    {
+     "type": "p",
+     "texte": "Dans l’affaire de l’acétamipride, le Conseil a jugé que la loi autorisait le produit de façon trop large : sans limite de durée, sans le réserver à certaines cultures, et même en pulvérisation. Le reste de la loi a été validé. La pétition a pesé dans le débat public, mais c’est le droit qui a tranché."
+    }
+   ]
+  },
+  {
+   "titre": "Qui est responsable ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[responsabilité|responsabilite]] a plusieurs visages. Elle peut être **morale**, quand ma conscience me juge, ou **juridique**, quand un tribunal me condamne. Elle est **individuelle** ou **collective**. Le [[principe pollueur-payeur|pollueur]] et le [[principe de précaution|precaution]] la traduisent en règles."
+    },
+    {
+     "type": "tableau",
+     "titre": "Une même pollution, plusieurs responsables",
+     "colonnes": [
+      "Ce qu’il peut faire",
+      "Ce qui le retient"
+     ],
+     "lignes": [
+      [
+       "Le citoyen",
+       "Consommer moins, trier, voter, s’engager",
+       "Le prix, le temps, les habitudes"
+      ],
+      [
+       "L’entreprise",
+       "Changer ses procédés, réparer",
+       "Le coût, la concurrence"
+      ],
+      [
+       "L’État",
+       "Fixer des règles, taxer, contrôler",
+       "L’emploi, le mécontentement"
+      ],
+      [
+       "Les États du monde",
+       "Signer des accords",
+       "L’intérêt de chaque pays"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Après le naufrage de l’**Erika**, qui souille 400 km de côtes bretonnes en 1999, la justice reconnaît le [[préjudice écologique|prejudice]]. Il est dans le Code civil depuis **2016**. En **2021**, dans l’**Affaire du siècle**, le tribunal administratif de Paris juge que l’État n’a pas tenu ses propres engagements sur le climat. ==Un État peut être condamné par ses propres juges parce qu’il protège mal l’environnement.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "C’est à chacun de faire des efforts, un point c’est tout.",
+     "verdict": "Les gestes comptent, mais ne suffisent pas.",
+     "texte": "On ne prend pas un train qui n’existe pas. Selon les études, les gestes individuels ne peuvent faire qu’une partie du chemin. Le reste dépend de l’État, des entreprises et des équipements. Mais l’inverse est faux aussi : dire que tout dépend des autres est une façon commode de ne rien faire."
+    }
+   ]
+  },
+  {
+   "titre": "Décider ensemble",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La **convention d’Aarhus** oblige à informer et à consulter le public. En France, une grande ligne ferroviaire ou une usine passe par une **enquête publique**. En **2019**, 150 citoyens tirés au sort ont formé une **Convention citoyenne pour le climat**. Une partie seulement de leurs 149 propositions a été reprise. La [[démocratie participative|participative]] suscite donc de l’espoir, et de la frustration."
+    },
+    {
+     "type": "p",
+     "texte": "Les [[représentants d’intérêts|lobby]] tentent aussi d’influencer la loi : industriels, syndicats agricoles, associations écologistes. Ce n’est pas interdit. Depuis **2017**, beaucoup doivent s’inscrire sur un registre public. ==Dans une démocratie, le problème n’est pas que des groupes défendent leurs intérêts, mais qu’ils le fassent en cachette.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Du projet à la décision",
+     "src": "assets/lecons/2de/decision.svg",
+     "alt": "Schéma. Un projet passe par une étude des effets sur l’environnement, une enquête publique, puis la décision de l’autorité. Les opposants peuvent saisir le juge.",
+     "credit": "Schéma simplifié : HistoriAxe.",
+     "questions": [
+      [
+       "À quel moment un habitant peut-il intervenir ?",
+       "Pendant l’enquête publique, où son avis est noté. Après la décision, il peut saisir le tribunal administratif, seul ou avec une association."
+      ]
+     ]
+    },
+    {
+     "type": "cas",
+     "titre": "La retenue d’eau",
+     "texte": "Dans un village, des agriculteurs veulent creuser une grande réserve, remplie l’hiver, pour irriguer l’été. Des habitants craignent pour la nappe et la rivière. Certains parlent d’occuper le chantier.",
+     "question": "Quels droits s’opposent ? Quels moyens d’action sont légaux ?",
+     "reponse": "La liberté d’entreprendre et le besoin de nourrir s’opposent au droit à un environnement sain et au partage de l’eau. Manifester, signer une pétition, saisir le juge sont légaux. Occuper ou dégrader ne l’est pas : c’est de la désobéissance civile, dont on accepte d’assumer les conséquences devant la justice."
+    }
+   ]
+  },
+  {
+   "titre": "Élargir le cercle du droit",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **2015**, le Code civil a reconnu les animaux comme des « êtres vivants doués de sensibilité ». Ils restent pourtant soumis au régime des biens. Faut-il aller plus loin ? Certains voudraient donner des droits à des fleuves ou à des forêts. D’autres répondent que seuls les humains peuvent avoir des droits, car eux seuls ont des devoirs."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le fleuve qui est quelqu’un",
+     "texte": "En 2017, le Parlement de Nouvelle-Zélande a reconnu le fleuve Whanganui comme une personne juridique. Les Maoris de ses rives le demandaient depuis plus d’un siècle. Ils disent : « Je suis le fleuve, le fleuve est moi. » Deux gardiens parlent en son nom, l’un choisi par eux, l’autre par l’État. Si quelqu’un le pollue, le fleuve peut aller au tribunal.",
+     "fiabilite": "Attesté : loi Te Awa Tupua, mars 2017."
+    },
+    {
+     "type": "p",
+     "texte": "Et toi ? Les lycées ont des [[écodélégués|ecodelegue]], qui peuvent agir sur la cantine, l’énergie ou la cour. Les générations futures ne votent pas et ne signent pas de pétitions. ==Penser aux générations futures, c’est défendre les droits de personnes qui ne peuvent pas encore parler.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La **Charte de l’environnement** (2005) a une valeur **constitutionnelle**.",
+  "Elle donne des **droits** (vivre dans un environnement sain, participer) et des **devoirs**.",
+  "La responsabilité est **individuelle** et **collective**, **morale** et **juridique**.",
+  "La justice peut faire réparer le **préjudice écologique** et condamner l’**État**.",
+  "Enquête publique, pétition, convention citoyenne : on peut **participer** aux décisions."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle est la valeur de la Charte de l’environnement ?",
+   "reponses": [
+    "Celle d’un simple conseil",
+    "Celle d’un arrêté",
+    "Celle de la Constitution"
+   ],
+   "bonne": 2,
+   "explication": "Elle fait partie du bloc de constitutionnalité."
+  },
+  {
+   "question": "Que décide le Conseil constitutionnel le 7 août 2025 ?",
+   "reponses": [
+    "Il censure la réautorisation d’un pesticide",
+    "Il interdit l’agriculture",
+    "Il annule la pétition"
+   ],
+   "bonne": 0,
+   "explication": "Il s’appuie sur l’article 1er de la Charte."
+  },
+  {
+   "question": "Qu’est-ce que le principe de précaution ?",
+   "reponses": [
+    "Attendre une preuve certaine avant d’agir",
+    "Agir face à un risque grave, même sans certitude",
+    "Interdire toute nouveauté"
+   ],
+   "bonne": 1,
+   "explication": "La mesure doit être provisoire et proportionnée."
+  },
+  {
+   "question": "Que montre l’Affaire du siècle ?",
+   "reponses": [
+    "Un État peut être condamné par un tribunal",
+    "Le climat dépend des seuls citoyens",
+    "Les associations ne peuvent pas agir en justice"
+   ],
+   "bonne": 0,
+   "explication": "L’État n’avait pas respecté ses propres engagements."
+  }
+ ],
+ "ecrire": "Prépare un débat : « Faut-il donner des droits à la nature ? » Écris deux arguments pour, deux arguments contre et la question que tu poserais à l’autre camp.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique, classe de 2de (BO n° 24 du 13 juin 2024).",
+  "Éduscol, livret d’accompagnement d’EMC pour la classe de 2de.",
+  "Charte de l’environnement, articles 1, 2, 5 et 7.",
+  "Conseil constitutionnel, décision du 7 août 2025 sur la loi Duplomb.",
+  "Tribunal administratif de Paris, 3 février et 14 octobre 2021."
+ ]
+}

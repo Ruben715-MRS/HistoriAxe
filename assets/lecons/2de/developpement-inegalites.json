@@ -1,0 +1,270 @@
+{
+ "id": "developpement-inegalites",
+ "classe": "2de",
+ "matiere": "geographie",
+ "theme": "Territoires, populations et développement : quels défis ?",
+ "titre": "Développement et inégalités dans le monde",
+ "resume": "Le monde est plus riche et mieux soigné qu’hier. Il reste profondément inégal, à toutes les échelles.",
+ "question": "Peut-on encore parler d’un Nord riche et d’un Sud pauvre ?",
+ "accroche": "**São Paulo, Brésil.** Une photo a fait le tour des manuels du monde. À gauche, les toits serrés de la favela de **Paraisópolis**. À droite, une tour où chaque balcon a sa piscine. Entre les deux, un simple mur. Le photographe, **Tuca Vieira**, l’a prise en 2004 depuis un hélicoptère. Un même pays, un même quartier, une seule image : deux mondes.",
+ "mots": {
+  "developpement": {
+   "mot": "Développement",
+   "def": "Amélioration durable des conditions de vie d’une population : santé, éducation, revenus, libertés."
+  },
+  "idh": {
+   "mot": "IDH",
+   "def": "Indice de développement humain : de 0 à 1, il combine l’espérance de vie, l’éducation et le revenu."
+  },
+  "pib": {
+   "mot": "PIB par habitant",
+   "def": "Richesse produite en un an dans un pays, divisée par le nombre d’habitants."
+  },
+  "emergent": {
+   "mot": "Pays émergent",
+   "def": "Pays dont l’économie croît vite et pèse de plus en plus dans le monde, malgré de fortes inégalités."
+  },
+  "extreme": {
+   "mot": "Extrême pauvreté",
+   "def": "Fait de vivre avec moins de 3 dollars par jour, selon la Banque mondiale."
+  },
+  "bidonville": {
+   "mot": "Bidonville",
+   "def": "Quartier d’habitat précaire, construit par ses habitants. On dit favela au Brésil."
+  }
+ },
+ "reperes": [
+  {
+   "date": "0,70",
+   "texte": "IDH de l’Inde, passée en 2026 dans la catégorie « élevé »"
+  },
+  {
+   "date": "811 millions",
+   "texte": "Personnes en extrême pauvreté en 2026, soit une sur dix"
+  },
+  {
+   "date": "75 %",
+   "texte": "Part du patrimoine mondial des 10 % les plus riches"
+  },
+  {
+   "date": "2 %",
+   "texte": "Part de la moitié la plus pauvre"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Mesurer le développement",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La richesse ne dit pas tout. Un pays pétrolier peut avoir un [[PIB par habitant|pib]] élevé et peu de libertés. Depuis **1990**, l’ONU utilise donc l’[[IDH|idh]]. ==Le [[développement|developpement]] ne se réduit pas à la croissance économique : il se mesure à la vie concrète des gens.== L’indice a ses limites : c’est une moyenne, qui cache les écarts entre régions, entre riches et pauvres, entre femmes et hommes."
+    },
+    {
+     "type": "figure",
+     "titre": "L’indice de développement humain",
+     "src": "assets/lecons/5e/idh.svg",
+     "alt": "Carte du monde. L’IDH dépasse 0,9 en Europe occidentale, en Amérique du Nord, au Japon et en Australie. Il est inférieur à 0,55 dans une partie de l’Afrique.",
+     "credit": "Fond : Natural Earth. Données : PNUD.",
+     "cle": [
+      {
+       "couleur": "#DDF0E9",
+       "texte": "Moins de 0,55"
+      },
+      {
+       "couleur": "#A9D8C8",
+       "texte": "0,55 à 0,7"
+      },
+      {
+       "couleur": "#68B39B",
+       "texte": "0,7 à 0,8"
+      },
+      {
+       "couleur": "#2F8570",
+       "texte": "0,8 à 0,9"
+      },
+      {
+       "couleur": "#0B5344",
+       "texte": "0,9 et plus"
+      }
+     ],
+     "questions": [
+      [
+       "Où placer la « limite Nord-Sud » sur cette carte ?",
+       "On ne le peut plus. Le Chili, la Chine ou la Turquie dépassent 0,8, pendant que des pays voisins restent très loin."
+      ],
+      [
+       "Où se concentrent les IDH les plus faibles ?",
+       "Au Sahel et en Afrique centrale, souvent dans des pays en guerre."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les géographes parlent donc **des Suds**, au pluriel. Entre les pays très riches et les plus pauvres, un groupe nombreux et varié monte : les [[pays émergents|emergent]]."
+    }
+   ]
+  },
+  {
+   "titre": "Des progrès réels, mais inégaux",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En 1990, plus d’un humain sur trois vivait dans l’[[extrême pauvreté|extreme]]. C’est un sur dix aujourd’hui. La Chine explique une grande partie de cette baisse. Mais le progrès ralentit. ==Près des trois quarts des personnes en extrême pauvreté vivent désormais en Afrique subsaharienne.== Les guerres, les dettes et le climat y pèsent lourd."
+    },
+    {
+     "type": "barres",
+     "titre": "Des trajectoires différentes : l’IDH aujourd’hui",
+     "lignes": [
+      {
+       "nom": "France",
+       "valeur": 0.92
+      },
+      {
+       "nom": "Brésil",
+       "valeur": 0.8
+      },
+      {
+       "nom": "Afrique du Sud",
+       "valeur": 0.73
+      },
+      {
+       "nom": "Inde",
+       "valeur": 0.7
+      },
+      {
+       "nom": "Niger",
+       "valeur": 0.47
+      }
+     ],
+     "source": "Source : PNUD, rapport 2026. Valeurs arrondies."
+    },
+    {
+     "type": "p",
+     "texte": "Les inégalités de richesse, elles, sont immenses. ==Dans le monde, les 10 % les plus riches possèdent les trois quarts du patrimoine, et la moitié la plus pauvre n’en a que 2 %.== Le classement des pays compte moins qu’avant : les écarts à l’intérieur des pays se sont creusés presque partout."
+    }
+   ]
+  },
+  {
+   "titre": "Deux études de cas : le Brésil et l’Inde",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **Brésil** est l’une des dix premières économies du monde, et l’un des pays les plus inégaux. Le Sud-Est industriel est bien plus riche que le **Nordeste**. Dans les années 2000, un programme verse une aide aux familles pauvres, à condition que les enfants aillent à l’école et se fassent vacciner. La **Bolsa Família** a fait reculer la faim. Le [[bidonville|bidonville]] n’a pas disparu pour autant."
+    },
+    {
+     "type": "p",
+     "texte": "L’**Inde** forme chaque année des centaines de milliers d’ingénieurs. **Bangalore** vend des logiciels à toute la planète. Pourtant, plus de quatre travailleurs sur dix sont encore dans l’agriculture. Les discriminations de caste, interdites par la Constitution, continuent de peser. ==Au Brésil comme en Inde, la croissance a réduit la pauvreté sans supprimer les inégalités.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Brésil et Inde",
+     "colonnes": [
+      "Brésil",
+      "Inde"
+     ],
+     "lignes": [
+      [
+       "Population en 2026",
+       "214 millions",
+       "1,48 milliard"
+      ],
+      [
+       "IDH et rang mondial",
+       "0,798, 83e",
+       "0,700, 127e"
+      ],
+      [
+       "Citadins",
+       "Près de 9 sur 10",
+       "Un peu plus de 1 sur 3"
+      ],
+      [
+       "Contraste majeur",
+       "Sud-Est et Nordeste, quartiers fermés et favelas",
+       "Sud et Nord, métropoles et villages"
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le crédit à quelques dollars",
+     "texte": "En 1976, l’économiste Muhammad Yunus prête 27 dollars à 42 villageois du Bangladesh, surtout des femmes, que les usuriers étranglaient. Tous remboursent. Il fonde une banque pour les pauvres et reçoit le prix Nobel de la paix en 2006. Depuis, des études ont nuancé le miracle : le microcrédit aide certaines familles, mais il ne suffit pas à sortir un pays de la pauvreté. En 2024, Yunus a pris la tête du gouvernement provisoire du Bangladesh.",
+     "fiabilite": "Attesté. Le montant et le nombre de villageois viennent du récit de Yunus lui-même."
+    }
+   ]
+  },
+  {
+   "titre": "Vers un développement durable ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **2015**, les États de l’ONU ont fixé dix-sept **objectifs de développement durable** pour **2030** : fin de la faim, éducation, égalité entre femmes et hommes, climat. La plupart ne seront pas atteints à temps. ==Un développement durable doit répondre aux besoins d’aujourd’hui sans empêcher les générations futures de satisfaire les leurs.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Aider un pays pauvre, c’est lui envoyer de l’argent.",
+     "verdict": "C’est une partie de la réponse.",
+     "texte": "L’aide sauve des vies en cas de crise, et finance des vaccins. Mais beaucoup d’économistes insistent sur d’autres leviers : des échanges plus justes, l’annulation de dettes, l’argent envoyé par les migrants, et des États capables de lever l’impôt et de lutter contre la corruption."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Le **développement** se mesure avec l’**IDH** : santé, éducation, revenu.",
+  "La coupure **Nord/Sud** est dépassée : il y a **des Suds**, très différents.",
+  "L’**extrême pauvreté** a beaucoup reculé, et se concentre en Afrique subsaharienne.",
+  "Les **inégalités** existent à toutes les échelles : monde, pays, ville.",
+  "**Brésil** et **Inde** : deux émergents, puissants et inégaux."
+ ],
+ "quiz": [
+  {
+   "question": "Que combine l’IDH ?",
+   "reponses": [
+    "Le PIB et la population",
+    "Santé, éducation et revenu",
+    "Climat et agriculture"
+   ],
+   "bonne": 1,
+   "explication": "Il va de 0 à 1."
+  },
+  {
+   "question": "Où vit la majorité des personnes en extrême pauvreté ?",
+   "reponses": [
+    "En Afrique subsaharienne",
+    "En Amérique du Sud",
+    "En Asie de l’Est"
+   ],
+   "bonne": 0,
+   "explication": "Environ 71 % en 2026, selon la Banque mondiale."
+  },
+  {
+   "question": "Que possèdent les 10 % les plus riches du monde ?",
+   "reponses": [
+    "Un quart du patrimoine",
+    "La moitié",
+    "Les trois quarts"
+   ],
+   "bonne": 2,
+   "explication": "La moitié la plus pauvre n’en possède que 2 %."
+  },
+  {
+   "question": "Pourquoi dit-on « les Suds » ?",
+   "reponses": [
+    "Ils sont tous au sud de l’équateur",
+    "Leurs situations sont très différentes",
+    "Ils forment une alliance"
+   ],
+   "bonne": 1,
+   "explication": "La Chine et le Niger n’ont presque rien en commun de ce point de vue."
+  }
+ ],
+ "ecrire": "« Le monde n’est plus divisé entre un Nord riche et un Sud pauvre. » Discute cette phrase en deux paragraphes, avec la carte de l’IDH et l’exemple du Brésil ou de l’Inde.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Territoires, populations et développement : quels défis ? », classe de 2de.",
+  "PNUD, Rapport sur le développement humain 2026.",
+  "Banque mondiale, octobre 2026 (seuil de 3 dollars par jour).",
+  "World Inequality Lab, Rapport sur les inégalités mondiales 2026."
+ ]
+}

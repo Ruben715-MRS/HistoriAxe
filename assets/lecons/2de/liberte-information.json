@@ -1,0 +1,247 @@
+{
+ "id": "liberte-information",
+ "classe": "2de",
+ "matiere": "emc",
+ "theme": "Droits, libertés et responsabilité",
+ "titre": "La liberté d’expression et le droit à l’information",
+ "resume": "Dire ce que l’on pense, savoir ce qui est vrai : deux libertés que les écrans bousculent.",
+ "question": "Comment protéger à la fois la liberté de s’exprimer et la qualité de l’information ?",
+ "accroche": "**Paris, 13 janvier 1898.** Les crieurs hurlent un titre énorme : « **J’Accuse…!** ». Dans le journal *L’Aurore*, **Émile Zola** nomme un par un les officiers et les ministres qu’il juge coupables d’avoir condamné un innocent, le capitaine **Dreyfus**. En quelques heures, deux cent mille exemplaires et plus sont vendus. Zola écrit qu’il s’expose à un procès en diffamation, et qu’il le fait exprès. Il sera condamné. Dreyfus, lui, sera innocenté en **1906**.",
+ "mots": {
+  "expression": {
+   "mot": "Liberté d’expression",
+   "def": "Droit de dire, d’écrire et de publier ses opinions, dans les limites fixées par la loi."
+  },
+  "pluralisme": {
+   "mot": "Pluralisme",
+   "def": "Existence de plusieurs médias et de plusieurs opinions, entre lesquels chacun peut choisir."
+  },
+  "diffamation": {
+   "mot": "Diffamation",
+   "def": "Accusation d’un fait précis qui porte atteinte à l’honneur de quelqu’un, sans preuve suffisante."
+  },
+  "haine": {
+   "mot": "Provocation à la haine",
+   "def": "Appel à haïr ou à maltraiter des personnes en raison de leur origine, de leur religion, de leur sexe ou d’un autre critère fixé par la loi."
+  },
+  "sources": {
+   "mot": "Secret des sources",
+   "def": "Droit d’un journaliste de ne pas révéler qui l’a informé."
+  },
+  "algorithme": {
+   "mot": "Algorithme de recommandation",
+   "def": "Programme qui choisit ce qui s’affiche sur ton écran, d’après ce que tu as déjà regardé."
+  },
+  "hypertrucage": {
+   "mot": "Hypertrucage",
+   "def": "Image, voix ou vidéo truquée par une intelligence artificielle. On dit *deepfake* en anglais."
+  },
+  "arcom": {
+   "mot": "Arcom",
+   "def": "Autorité publique indépendante qui surveille en France l’audiovisuel et les plateformes numériques."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1789",
+   "texte": "Article 11 de la Déclaration des droits"
+  },
+  {
+   "date": "29 juillet 1881",
+   "texte": "Loi sur la liberté de la presse"
+  },
+  {
+   "date": "1972 et 1990",
+   "texte": "Lois contre le racisme, puis contre la négation de la Shoah"
+  },
+  {
+   "date": "2024",
+   "texte": "Le règlement européen sur les services numériques (DSA) s’applique"
+  },
+  {
+   "date": "25e sur 180",
+   "texte": "Rang de la France pour la liberté de la presse en 2026 (RSF)"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une liberté fondatrice",
+   "blocs": [
+    {
+     "type": "citation",
+     "texte": "La libre communication des pensées et des opinions est un des droits les plus précieux de l’Homme : tout Citoyen peut donc parler, écrire, imprimer librement, sauf à répondre de l’abus de cette liberté dans les cas déterminés par la Loi.",
+     "source": "Déclaration des droits de l’homme et du citoyen, 1789, article 11"
+    },
+    {
+     "type": "p",
+     "texte": "La loi du **29 juillet 1881** met ce principe en pratique. Plus besoin d’autorisation pour publier. ==La [[liberté d’expression|expression]] protège aussi les idées qui heurtent, choquent ou inquiètent : c’est ce qu’a jugé la Cour européenne des droits de l’homme en 1976.== On peut donc critiquer une religion, un parti, un gouvernement, et caricaturer."
+    },
+    {
+     "type": "p",
+     "texte": "Il n’y a pas de démocratie sans information. Le citoyen vote d’après ce qu’il sait. La presse révèle ce que des puissants voudraient cacher. Pour cela, elle a besoin du [[secret des sources|sources]] et du [[pluralisme|pluralisme]]. Or, en France, une grande partie des médias privés appartient à quelques milliardaires et industriels. C’est l’une des raisons du rang moyen du pays : 25e sur 180 en 2026."
+    }
+   ]
+  },
+  {
+   "titre": "Une liberté dont on répond",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En France, on n’interdit pas avant : on juge après. ==La liberté d’expression s’arrête là où la loi a défini un délit, et seul un juge peut le constater.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Ce que la loi punit",
+     "colonnes": [
+      "Exemple",
+      "Texte"
+     ],
+     "lignes": [
+      [
+       "La [[diffamation|diffamation]]",
+       "Accuser quelqu’un de vol sans preuve",
+       "Loi de 1881"
+      ],
+      [
+       "L’injure",
+       "Insulter quelqu’un, sans fait précis",
+       "Loi de 1881"
+      ],
+      [
+       "La [[provocation à la haine|haine]]",
+       "Appeler à s’en prendre à un groupe pour son origine ou sa religion",
+       "Loi Pleven, 1972"
+      ],
+      [
+       "La négation de la Shoah",
+       "Prétendre que les chambres à gaz n’ont pas existé",
+       "Loi Gayssot, 1990"
+      ],
+      [
+       "L’apologie du terrorisme",
+       "Présenter un attentat comme un acte juste",
+       "Code pénal, 2014"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "Sur les réseaux, c’est différent : je peux être anonyme.",
+     "verdict": "Non, la loi est la même.",
+     "texte": "Un pseudonyme n’arrête pas une enquête : un juge peut demander à la plateforme de t’identifier. Partager un contenu illégal peut aussi être puni. Et le blasphème, lui, n’est pas un délit en France : se moquer d’une croyance est permis, attaquer des croyants ne l’est pas."
+    }
+   ]
+  },
+  {
+   "titre": "L’information à l’heure des algorithmes",
+   "blocs": [
+    {
+     "type": "anecdote",
+     "titre": "Des hommes chauves-souris sur la Lune",
+     "texte": "En août 1835, le New York Sun raconte qu’un télescope géant a révélé sur la Lune des forêts, des castors sans queue et des hommes ailés. Toute la ville en parle, et les ventes s’envolent. Tout est inventé. Le journal ne s’est jamais vraiment excusé. L’envie de cliquer sur l’incroyable est plus vieille qu’Internet.",
+     "fiabilite": "Attesté : c’est le « Great Moon Hoax ». L’ampleur exacte des ventes est discutée."
+    },
+    {
+     "type": "p",
+     "texte": "En 2026, plus de quatre Français sur dix disent s’informer aussi par des influenceurs. Et six sur dix se méfient de ce que disent les médias sur l’actualité. L’[[algorithme|algorithme]] n’a pas pour but de t’informer, mais de te garder. ==Un algorithme de recommandation montre ce qui retient l’attention, et non ce qui est vrai ou important.== La colère retient bien l’attention."
+    },
+    {
+     "type": "p",
+     "texte": "L’intelligence artificielle ajoute l’[[hypertrucage|hypertrucage]]. Une vidéo ne prouve donc plus rien à elle seule. Mais le danger est double : croire un faux, ou ne plus croire à rien, même au vrai."
+    },
+    {
+     "type": "figure",
+     "titre": "Vérifier en quatre réflexes",
+     "src": "assets/lecons/2de/verifier.svg",
+     "alt": "Schéma. Quatre étapes : qui parle ? D’où vient l’image ? Qui d’autre le dit ? Qu’est-ce que cela me fait ressentir ?",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Pourquoi se méfier de sa propre émotion ?",
+       "La peur et l’indignation poussent à partager avant de réfléchir. Les fabricants de faux le savent très bien."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Qui régule, et jusqu’où ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’Union européenne impose des règles aux très grandes plateformes, avec le **DSA** : évaluer leurs risques, expliquer leurs algorithmes, retirer vite les contenus illégaux signalés. En décembre **2025**, elle a infligé sa première amende, 120 millions d’euros, au réseau **X**, qui la conteste en justice. En France, l’[[Arcom|arcom]] veille à son application. Un contenu illégal se signale sur **Pharos**, la plateforme de la police et de la gendarmerie."
+    },
+    {
+     "type": "p",
+     "texte": "Le risque inverse existe : à force de vouloir nettoyer, on peut censurer. Des plateformes privées décident alors, sans juge, de ce qui peut être dit. ==Réguler les plateformes sans censurer les opinions est l’un des grands défis des démocraties.=="
+    },
+    {
+     "type": "cas",
+     "titre": "La fausse vidéo du lycée",
+     "texte": "Une vidéo circule dans un groupe de classe. On y voit un professeur tenir des propos racistes. En fait, elle a été fabriquée avec une application. Tu la reçois à 22 heures.",
+     "question": "Que fais-tu, et qu’est-ce que chacun risque ?",
+     "reponse": "Tu ne la partages pas, tu gardes une preuve et tu préviens un adulte de l’établissement. Publier un montage de quelqu’un sans son accord, sans dire qu’il est faux, est un délit. Celui qui la relaie peut aussi être mis en cause. Le professeur peut porter plainte. Le 3018 conseille gratuitement les jeunes."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Article 11** de la Déclaration de 1789 et loi de **1881** : on publie librement, on répond des abus.",
+  "La loi punit la **diffamation**, l’**injure**, la **haine**, la négation de la Shoah, l’**apologie du terrorisme**.",
+  "La presse libre et **pluraliste** est une condition de la démocratie.",
+  "Les **algorithmes** et l’**IA** changent notre rapport au vrai.",
+  "L’**Arcom**, le **DSA** et **Pharos** encadrent le numérique."
+ ],
+ "quiz": [
+  {
+   "question": "Que change la loi de 1881 ?",
+   "reponses": [
+    "On peut publier sans autorisation",
+    "Les journaux appartiennent à l’État",
+    "La caricature est interdite"
+   ],
+   "bonne": 0,
+   "explication": "L’auteur répond ensuite de ses abus devant un juge."
+  },
+  {
+   "question": "Laquelle de ces publications est un délit ?",
+   "reponses": [
+    "Critiquer une religion",
+    "Caricaturer un ministre",
+    "Appeler à la violence contre les fidèles d’une religion"
+   ],
+   "bonne": 2,
+   "explication": "La loi protège les personnes, et non les idées ou les croyances."
+  },
+  {
+   "question": "Que cherche un algorithme de recommandation ?",
+   "reponses": [
+    "À vérifier les faits",
+    "À retenir ton attention",
+    "À équilibrer les opinions"
+   ],
+   "bonne": 1,
+   "explication": "Plus tu restes, plus la plateforme gagne d’argent."
+  },
+  {
+   "question": "Où signaler un contenu illégal en ligne ?",
+   "reponses": [
+    "Sur Pharos",
+    "À la mairie",
+    "Au Conseil constitutionnel"
+   ],
+   "bonne": 0,
+   "explication": "Policiers et gendarmes y traitent les signalements."
+  }
+ ],
+ "ecrire": "Choisis une information qui circule en ce moment. Applique-lui les quatre réflexes de vérification et note ce que tu trouves à chaque étape. Conclus : est-elle fiable ?",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique, classe de 2de (BO n° 24 du 13 juin 2024).",
+  "Éduscol, livret d’accompagnement d’EMC pour la classe de 2de.",
+  "Loi du 29 juillet 1881 sur la liberté de la presse.",
+  "Reporters sans frontières, classement mondial 2026.",
+  "Baromètre La Croix, Verian, La Poste, janvier 2026.",
+  "Commission européenne, décision du 5 décembre 2025 (DSA)."
+ ]
+}

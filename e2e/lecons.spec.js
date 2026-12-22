@@ -30,6 +30,29 @@ test('la carte « Classe de 5ᵉ » ouvre les trois matières, et le jeu de tout
     await expect(page.locator('#screen-themes')).toBeVisible();
 });
 
+test('« Classe de Seconde » : la carte des leçons s’ajoute aux thèmes, « Année entière » ramène à la classe', async ({ page }) => {
+    await page.waitForFunction(() => getAllThemesWithPath().some(x => x.theme.id === 'sec_t1'), null, { timeout: 45_000 });
+    await page.evaluate(() => {
+        const t = getAllThemesWithPath().find(x => x.theme.id === 'sec_t1');
+        selectedCategoryIndex = t.ci; selectedSubcategoryIndex = t.si; showScreen('screen-themes');
+    });
+    await page.locator('.classe-launcher button').click();
+    await expect(page.locator('#classe-title')).toHaveText('Classe de Seconde');
+    await expect(page.locator('.lecon-row')).toHaveCount(13);
+    await page.locator('.classe-play').click();
+    await page.locator('#screen-axes .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-classe');
+    await page.locator('#classe-tab-geographie').click();
+    await expect(page.locator('.lecon-row')).toHaveCount(10);
+    await page.locator('#classe-tab-emc').click();
+    await expect(page.locator('.lecon-row')).toHaveCount(3);
+    await page.locator('#screen-classe .back-btn').click();
+    expect(await visibleScreen(page)).toBe('screen-themes');
+    // La carte d'un thème ouvre toujours le jeu.
+    await page.evaluate(() => openThemeAt(selectedCategoryIndex, selectedSubcategoryIndex, 1));
+    expect(await visibleScreen(page)).not.toBe('screen-classe');
+});
+
 test('cahier : définition, carte agrandie, essentiel, quiz, leçon marquée comme lue', async ({ page }) => {
     await ouvrirLa5e(page);
     await page.locator('.lecon-row', { hasText: 'Byzance' }).getByRole('button', { name: /^Lire/ }).click();

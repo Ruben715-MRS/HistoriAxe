@@ -1,0 +1,261 @@
+{
+ "id": "afrique-australe",
+ "classe": "2de",
+ "matiere": "geographie",
+ "theme": "L’Afrique australe : un espace en profonde mutation",
+ "titre": "L’Afrique australe, un espace en profonde mutation",
+ "resume": "Des milieux fragiles, des mines, des villes qui poussent et l’héritage de l’apartheid.",
+ "question": "Comment l’Afrique australe transforme-t-elle ses richesses en développement ?",
+ "accroche": "**Johannesburg, Afrique du Sud.** Les tours de verre de **Sandton**, « le kilomètre carré le plus riche d’Afrique », dominent une autoroute. De l’autre côté, à trois kilomètres, le quartier d’**Alexandra** : des centaines de milliers d’habitants dans de petites maisons et des cabanes de tôle. **Nelson Mandela** y a loué sa première chambre en 1941. L’apartheid est aboli depuis plus de trente ans. La carte, elle, change plus lentement.",
+ "image": {
+  "src": "assets/portraits/pan_za_mandela.jpg",
+  "alt": "Photographie de Nelson Mandela en 1994, cheveux gris, en costume sombre"
+ },
+ "mots": {
+  "apartheid": {
+   "mot": "Apartheid",
+   "def": "Régime sud-africain (1948-1991) qui séparait les habitants selon la couleur de leur peau et réservait le pouvoir aux Blancs."
+  },
+  "township": {
+   "mot": "Township",
+   "def": "Quartier où l’apartheid obligeait les Noirs à vivre, loin des centres."
+  },
+  "sadc": {
+   "mot": "SADC",
+   "def": "Communauté de développement de l’Afrique australe : une organisation de seize États."
+  },
+  "stress": {
+   "mot": "Stress hydrique",
+   "def": "Situation où la demande en eau est proche des quantités disponibles, ou les dépasse."
+  },
+  "transfrontalier": {
+   "mot": "Parc transfrontalier",
+   "def": "Espace protégé partagé entre plusieurs pays."
+  },
+  "rente": {
+   "mot": "Économie de rente",
+   "def": "Économie qui vit surtout de la vente de matières premières."
+  },
+  "corridor": {
+   "mot": "Corridor",
+   "def": "Axe de transport qui relie des mines ou des villes à un port."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1994",
+   "texte": "Premières élections ouvertes à tous en Afrique du Sud"
+  },
+  {
+   "date": "16",
+   "texte": "États membres de la SADC"
+  },
+  {
+   "date": "63,5 millions",
+   "texte": "Habitants de l’Afrique du Sud en 2026"
+  },
+  {
+   "date": "33,7 %",
+   "texte": "Chômage en Afrique du Sud, fin 2026"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des milieux riches et fragiles",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Où commence l’Afrique australe ? L’ONU n’y compte que cinq pays. La [[SADC|sadc]] en réunit seize, jusqu’à la Tanzanie et à Madagascar. Le climat y va du désert du **Namib** aux plaines humides de **Zambie**. ==En Afrique australe, l’eau est au cœur du développement : elle manque à l’ouest et devient de plus en plus irrégulière partout.=="
+    },
+    {
+     "type": "figure",
+     "titre": "L’Afrique australe",
+     "src": "assets/lecons/2de/afrique-australe.svg",
+     "alt": "Carte. Johannesburg et Le Cap sont les grandes métropoles. L’arc des mines va de l’Angola et de la Zambie à l’Afrique du Sud. Le corridor de Lobito relie la ceinture du cuivre à l’Atlantique.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Localisations simplifiées.",
+     "cle": [
+      {
+       "couleur": "#D98A1F",
+       "texte": "Grandes régions minières"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "Corridors vers les ports"
+      },
+      {
+       "couleur": "#2F8570",
+       "texte": "Parc transfrontalier du Kavango-Zambèze"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi les corridors comptent-ils tant ?",
+       "Plusieurs pays n’ont pas de mer : Zambie, Zimbabwe, Botswana, Malawi, Lesotho, Eswatini. Leurs exportations dépendent des ports voisins."
+      ],
+      [
+       "Que remarques-tu sur les métropoles ?",
+       "Les plus reliées au monde sont en Afrique du Sud. Luanda, en Angola, grandit très vite."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En **2024**, une sécheresse historique a presque vidé le lac de **Kariba**, sur le Zambèze. En Zambie, qui tire de ses barrages l’essentiel de son électricité, les coupures ont duré douze heures par jour, puis davantage. En **2018**, **Le Cap** avait frôlé le « jour zéro », celui où l’on coupe les robinets. Le [[stress hydrique|stress]] menace villes, champs et usines."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le jour où l’on compta chaque goutte",
+     "texte": "Début 2018, les quatre millions d’habitants du Cap n’ont plus droit qu’à 50 litres par jour chacun. On se douche debout dans une bassine, pour rincer ensuite les toilettes. Les hôtels retirent les bouchons des baignoires. Un slogan circule sur les robinets : si c’est jaune, on ne tire pas la chasse. La ville divise sa consommation par plus de deux, et la pluie revient. Le jour zéro n’a pas eu lieu.",
+     "fiabilite": "Attesté par les chiffres de la ville. Dans les townships, beaucoup vivaient déjà avec moins de 50 litres."
+    },
+    {
+     "type": "p",
+     "texte": "Pour protéger la faune, des États ont créé un immense [[parc transfrontalier|transfrontalier]] autour du **Zambèze** et de l’**Okavango**. Grand presque comme la France, il est partagé entre cinq pays et abrite environ 220 000 éléphants. Les villageois, eux, voient leurs récoltes piétinées. Sans revenus pour eux, la protection reste sur le papier."
+    }
+   ]
+  },
+  {
+   "titre": "Une puissance dominante : l’Afrique du Sud",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’**Afrique du Sud** a l’économie la plus industrialisée du continent. Elle est membre du **G20** et des **BRICS**. Ses banques, ses supermarchés et ses universités rayonnent dans toute la région. ==L’Afrique du Sud est une puissance régionale, mais une puissance fragile, l’une des sociétés les plus inégales du monde.=="
+    },
+    {
+     "type": "p",
+     "texte": "L’[[apartheid|apartheid]] a pris fin avec la libération de **Nelson Mandela** en 1990, puis les élections de **1994**. Une politique de rattrapage, le **Black Economic Empowerment**, a fait naître une classe moyenne noire. Mais un actif sur trois est au chômage, et bien plus chez les jeunes. Les [[townships|township]] existent toujours."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Depuis 1994, les inégalités entre Noirs et Blancs ont disparu.",
+     "verdict": "Non, elles ont changé de forme.",
+     "texte": "Les lois racistes sont abolies, et une élite noire riche est apparue. Mais la terre, le patrimoine et les bons quartiers restent très inégalement répartis. Les inégalités de revenus ont même augmenté à l’intérieur de la population noire. On ne corrige pas trois siècles de domination en trente ans."
+    }
+   ]
+  },
+  {
+   "titre": "Des ressources convoitées, un développement inégal",
+   "blocs": [
+    {
+     "type": "tableau",
+     "titre": "Des situations très diverses",
+     "colonnes": [
+      "IDH",
+      "Un trait marquant"
+     ],
+     "lignes": [
+      [
+       "Botswana",
+       "0,73",
+       "Des diamants bien gérés depuis 1966, mais en crise depuis 2024"
+      ],
+      [
+       "Afrique du Sud",
+       "0,73",
+       "Or, platine, industrie, tourisme"
+      ],
+      [
+       "Angola",
+       "0,62",
+       "Pétrole, grandes inégalités, reconstruction après la guerre civile"
+      ],
+      [
+       "Zambie",
+       "0,60",
+       "Cuivre, électricité hydraulique"
+      ],
+      [
+       "Mozambique",
+       "0,50",
+       "Gaz, pauvreté, attaques djihadistes au nord et cyclones"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Or, platine, diamant, cuivre, cobalt : le sous-sol est l’un des plus riches du monde. ==L’[[économie de rente|rente]] minière rapporte beaucoup, mais elle crée peu d’emplois et dépend des prix mondiaux.== Le **Botswana** a longtemps été cité en modèle : l’argent des diamants y a payé des écoles et des routes. L’essor des diamants de synthèse l’oblige aujourd’hui à changer."
+    },
+    {
+     "type": "p",
+     "texte": "Les grandes puissances se disputent ces métaux, utiles aux batteries. La **Chine** est partout : mines, routes, barrages. L’Europe et les États-Unis soutiennent le [[corridor|corridor]] de **Lobito**, une voie ferrée rénovée entre la ceinture du cuivre et l’Atlantique. Son financement a été bouclé en juillet **2026**."
+    }
+   ]
+  },
+  {
+   "titre": "Une région qui bouge",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les villes grandissent vite, et les hommes circulent. Depuis plus d’un siècle, des mineurs du Lesotho, du Mozambique ou du Malawi partent travailler en Afrique du Sud. Des Zimbabwéens ont fui la crise de leur pays. Le **Gauteng**, la province de Johannesburg, les attire tous."
+    },
+    {
+     "type": "p",
+     "texte": "Avec le chômage, ils deviennent des boucs émissaires. En **2026**, des mouvements anti-immigrés ont fixé des ultimatums aux étrangers, et des dizaines de milliers de personnes ont quitté l’Afrique du Sud. ==L’intégration de l’Afrique australe avance par le commerce et les routes, mais recule quand les habitants se voient comme des concurrents.== Le président **Ramaphosa** a condamné ces violences."
+    },
+    {
+     "type": "p",
+     "texte": "Le tourisme est un autre moteur : safaris, chutes **Victoria**, vignobles du Cap. L’Afrique du Sud a reçu 10,5 millions de visiteurs en 2025, un record. Une grande part vient des pays voisins, pour faire des achats ou voir la famille."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’**Afrique australe** (SADC, 16 États) réunit des pays très différents.",
+  "L’**eau** y est une contrainte majeure : Le Cap en 2018, Kariba en 2024.",
+  "L’**Afrique du Sud** domine la région, avec de très fortes **inégalités** héritées de l’**apartheid**.",
+  "Les **mines** attirent les puissances étrangères et créent une économie de rente.",
+  "**Migrations** et **villes** transforment la région, non sans tensions."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce que la SADC ?",
+   "reponses": [
+    "Une compagnie minière",
+    "Une organisation de seize États",
+    "Un parc naturel"
+   ],
+   "bonne": 1,
+   "explication": "Elle favorise les échanges et la coopération dans la région."
+  },
+  {
+   "question": "Pourquoi la Zambie a-t-elle manqué d’électricité en 2024 ?",
+   "reponses": [
+    "Ses barrages manquaient d’eau",
+    "Ses mines de charbon ont fermé",
+    "Un cyclone a détruit le réseau"
+   ],
+   "bonne": 0,
+   "explication": "Elle dépend de l’hydroélectricité, notamment à Kariba."
+  },
+  {
+   "question": "Que relie le corridor de Lobito ?",
+   "reponses": [
+    "Le Cap à Johannesburg",
+    "Madagascar au Mozambique",
+    "La ceinture du cuivre à l’océan Atlantique"
+   ],
+   "bonne": 2,
+   "explication": "Lobito est un port d’Angola."
+  },
+  {
+   "question": "Quel est le premier problème social de l’Afrique du Sud ?",
+   "reponses": [
+    "Le manque de routes",
+    "Un chômage massif et des inégalités extrêmes",
+    "La baisse rapide de la population"
+   ],
+   "bonne": 1,
+   "explication": "Un actif sur trois est au chômage."
+  }
+ ],
+ "ecrire": "Réalise le croquis de l’Afrique australe : deux métropoles, l’arc des mines, un corridor, un espace protégé. Organise la légende en trois parties et donne un titre à ton croquis.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « L’Afrique australe : un espace en profonde mutation », classe de 2de.",
+  "Statistics South Africa, population 2026 et chômage au 3e trimestre 2026.",
+  "PNUD, Rapport sur le développement humain 2026.",
+  "WWF et secrétariat de KAZA, recensement des éléphants, 2022.",
+  "Image d’ouverture : Nelson Mandela en 1994, Wikimedia Commons (CC BY-SA 2.0)."
+ ]
+}

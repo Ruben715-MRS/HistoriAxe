@@ -242,6 +242,10 @@ function initThemes() {
         }
     }
 
+    // Une classe de lycée qui a des leçons les propose en tête (js/app/lecons.js).
+    const lyceeClasse = category.isCustomCategory ? null : lyceeClasseOf(node);
+    if (lyceeClasse) container.appendChild(buildClasseLauncher(lyceeClasse));
+
     // Mode Carte (voir js/geoMap.js), même logique qu'à l'écran des
     // sous-catégories : disponible dès que ce nœud — ici le dernier niveau
     // avant la liste de thèmes — contient assez d'événements géolocalisables.

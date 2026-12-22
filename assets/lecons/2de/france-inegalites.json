@@ -1,0 +1,253 @@
+{
+ "id": "france-inegalites",
+ "classe": "2de",
+ "matiere": "geographie",
+ "theme": "Territoires, populations et développement : quels défis ?",
+ "titre": "La France : population, inégalités et territoires",
+ "resume": "Un pays développé qui vieillit, où l’on ne vit ni la même durée ni de la même façon selon l’endroit.",
+ "question": "La France est-elle un territoire égalitaire ?",
+ "accroche": "**Région parisienne.** Deux départements se touchent. Dans les **Hauts-de-Seine**, 13,5 % des habitants sont pauvres. Dans la **Seine-Saint-Denis** voisine, 29,5 %. C’est le taux le plus élevé de l’Hexagone, au cœur de la région la plus riche du pays. Pour passer de l’un à l’autre, il suffit parfois de traverser la Seine. Les inégalités ne sont pas toujours loin de nous. Elles sont souvent en face.",
+ "mots": {
+  "naturel": {
+   "mot": "Solde naturel",
+   "def": "Naissances moins décès."
+  },
+  "pauvrete": {
+   "mot": "Taux de pauvreté",
+   "def": "Part des habitants qui vivent avec moins de 60 % du revenu médian, soit 1 337 euros par mois en 2024 pour une personne seule."
+  },
+  "median": {
+   "mot": "Revenu médian",
+   "def": "Revenu qui coupe la population en deux : une moitié gagne plus, l’autre moins."
+  },
+  "metropolisation": {
+   "mot": "Métropolisation",
+   "def": "Concentration des habitants, des emplois et des pouvoirs dans les grandes villes."
+  },
+  "perequation": {
+   "mot": "Péréquation",
+   "def": "Répartition d’argent public des territoires riches vers les plus pauvres."
+  },
+  "qpv": {
+   "mot": "Quartier prioritaire",
+   "def": "Quartier en difficulté qui reçoit des aides de la politique de la ville."
+  },
+  "desert": {
+   "mot": "Désert médical",
+   "def": "Territoire où il est difficile de trouver un médecin."
+  }
+ },
+ "reperes": [
+  {
+   "date": "69,1 millions",
+   "texte": "Habitants au 1er janvier 2026"
+  },
+  {
+   "date": "2025",
+   "texte": "Plus de décès que de naissances, première fois depuis 1945"
+  },
+  {
+   "date": "1,56",
+   "texte": "Enfant par femme en 2025"
+  },
+  {
+   "date": "15,4 %",
+   "texte": "Taux de pauvreté en 2024"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une population qui vieillit",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **2025**, la France a compté environ 645 000 naissances et 651 000 décès. ==En 2025, le [[solde naturel|naturel]] de la France devient négatif, pour la première fois depuis la fin de la Seconde Guerre mondiale.== La population augmente encore un peu, grâce aux migrations. Plus d’un habitant sur cinq a 65 ans ou plus. Les enfants nombreux du **baby-boom** arrivent aux âges élevés."
+    },
+    {
+     "type": "p",
+     "texte": "Cette moyenne cache des écarts. Le centre du pays, du Cantal à la Nièvre, vieillit et se vide. L’ouest, le sud et les métropoles gagnent des habitants. **Mayotte** et la **Guyane** sont très jeunes : à Mayotte, la moitié des habitants ont moins de dix-huit ans environ."
+    }
+   ]
+  },
+  {
+   "titre": "Des inégalités qui s’emboîtent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dans l’Hexagone et en Corse, 9,8 millions de personnes vivent sous le seuil de [[pauvreté|pauvrete]]. Une fois redistribués impôts et aides, la France reste pourtant l’un des pays riches les moins inégaux. ==La carte de la pauvreté dépend de l’échelle : une région aisée peut cacher un quartier très pauvre.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Le taux de pauvreté par département",
+     "src": "assets/lecons/2de/pauvrete.svg",
+     "alt": "Carte de France. La pauvreté est la plus forte en Seine-Saint-Denis, dans le Nord, sur la Méditerranée et en Corse. Elle est la plus faible en Vendée, en Bretagne et dans les Alpes du Nord.",
+     "credit": "Fond : HistoriAxe. Données : Insee, Filosofi 2023, Hexagone et Corse.",
+     "cle": [
+      {
+       "couleur": "#FBE8D3",
+       "texte": "Moins de 12,5 %"
+      },
+      {
+       "couleur": "#F5C28E",
+       "texte": "12,5 à 15 %"
+      },
+      {
+       "couleur": "#E3914A",
+       "texte": "15 à 17,5 %"
+      },
+      {
+       "couleur": "#B9611E",
+       "texte": "17,5 à 20 %"
+      },
+      {
+       "couleur": "#7A3A0B",
+       "texte": "20 % et plus"
+      }
+     ],
+     "questions": [
+      [
+       "Quels sont les deux extrêmes ?",
+       "La Seine-Saint-Denis, avec 29,5 %, et la Vendée, avec 9,2 %."
+      ],
+      [
+       "Que manque-t-il sur cette carte ?",
+       "Les outre-mer. La Réunion atteint 36,4 %, et Mayotte 77 % lors de la dernière enquête, en 2018."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Ces écarts se lisent jusque dans la durée de la vie. Chez les hommes, les 5 % les plus aisés vivent en moyenne treize ans de plus que les 5 % les plus pauvres. Travail, logement, tabac, accès aux soins : tout s’additionne."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La pauvreté, ce sont surtout les campagnes isolées.",
+     "verdict": "Pas en nombre.",
+     "texte": "La plupart des personnes pauvres vivent dans les grandes villes. C’est aussi là que vivent les plus riches : à Paris, les écarts sont les plus forts du pays. Dans les campagnes, la pauvreté est plus discrète et s’aggrave avec la distance : il faut une voiture pour tout."
+    }
+   ]
+  },
+  {
+   "titre": "Des territoires inégalement dotés",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "==La [[métropolisation|metropolisation]] concentre les emplois qualifiés, les universités et les gares à grande vitesse.== L’**Île-de-France** produit à elle seule environ 30 % de la richesse du pays, avec 18 % des habitants. Ailleurs, des bassins industriels du Nord et de l’Est cherchent un second souffle. Une partie du pays devient un [[désert médical|desert]]."
+    },
+    {
+     "type": "tableau",
+     "titre": "Quatre situations contrastées",
+     "colonnes": [
+      "Atouts",
+      "Difficultés"
+     ],
+     "lignes": [
+      [
+       "Seine-Saint-Denis",
+       "Jeunesse, emplois, transports, Jeux de 2024",
+       "Pauvreté, logement, services publics surchargés"
+      ],
+      [
+       "Vendée",
+       "Presque plein emploi, PME, tourisme",
+       "Manque de logements et de main-d’œuvre"
+      ],
+      [
+       "Creuse",
+       "Cadre de vie, prix bas",
+       "Vieillissement, médecins et services éloignés"
+      ],
+      [
+       "Mayotte",
+       "Jeunesse, lagon unique",
+       "Grande pauvreté, manque d’eau, reconstruction après Chido"
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Moins d’enfants avant tout le monde",
+     "texte": "Au XIXe siècle, la France était déjà un cas à part. Elle a fait moins d’enfants que ses voisins près d’un siècle avant eux, dès la fin du XVIIIe siècle. On en cherche encore la cause : partage égal des héritages, recul de la religion, ambition pour ses enfants ? En 1800, elle était pourtant encore le pays le plus peuplé d’Europe après la Russie.",
+     "fiabilite": "La précocité de la baisse est attestée. Ses causes sont débattues."
+    }
+   ]
+  },
+  {
+   "titre": "Réduire les écarts",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’État agit de deux façons. Il aide les personnes : école gratuite, sécurité sociale, allocations. Sans cette redistribution, le taux de pauvreté dépasserait 20 %. Il aide aussi les territoires : la [[péréquation|perequation]] fait circuler l’argent entre collectivités, et les [[quartiers prioritaires|qpv]] reçoivent des moyens supplémentaires. ==L’égalité des territoires ne consiste pas à donner la même chose partout, mais à donner plus à ceux qui ont moins.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Où ouvrir la maison de santé ?",
+     "texte": "Un département a de quoi financer une seule maison de santé. Il hésite entre un quartier populaire de 12 000 habitants, sans médecin, et un canton rural de 4 000 habitants, dont le plus proche cabinet est à quarante minutes.",
+     "question": "Quels critères utiliserais-tu pour choisir ?",
+     "reponse": "Le nombre d’habitants, le temps de trajet, l’âge et le revenu de la population, la possibilité de recruter des médecins. Il n’y a pas de bonne réponse unique, mais un choix qui doit être expliqué."
+    },
+    {
+     "type": "p",
+     "texte": "Les habitants comptent aussi. Associations, entreprises locales et élus inventent des solutions : bus médicaux, cafés associatifs, coopératives. Le [[revenu médian|median]] ne dit rien de cette richesse-là."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**69,1 millions** d’habitants ; **solde naturel négatif** depuis **2025**.",
+  "**15,4 %** de pauvreté en 2024, avec de forts écarts entre territoires.",
+  "Les **outre-mer** cumulent les difficultés : 36 % à La Réunion, 77 % à Mayotte (2018).",
+  "La **métropolisation** concentre richesses et inégalités.",
+  "L’État **redistribue** entre les personnes et entre les territoires."
+ ],
+ "quiz": [
+  {
+   "question": "Que se passe-t-il en France en 2025 ?",
+   "reponses": [
+    "La population diminue de moitié",
+    "Les décès dépassent les naissances",
+    "La fécondité atteint 3 enfants par femme"
+   ],
+   "bonne": 1,
+   "explication": "La population augmente encore un peu grâce aux migrations."
+  },
+  {
+   "question": "Quel département de l’Hexagone a le plus fort taux de pauvreté ?",
+   "reponses": [
+    "La Seine-Saint-Denis",
+    "La Creuse",
+    "La Vendée"
+   ],
+   "bonne": 0,
+   "explication": "29,5 % en 2023."
+  },
+  {
+   "question": "Où vivent la plupart des personnes pauvres ?",
+   "reponses": [
+    "En montagne",
+    "Dans les villages",
+    "Dans les grandes villes"
+   ],
+   "bonne": 2,
+   "explication": "C’est là que se concentrent les habitants, riches et pauvres."
+  },
+  {
+   "question": "Que fait la péréquation ?",
+   "reponses": [
+    "Elle ferme les petites communes",
+    "Elle partage des ressources entre territoires",
+    "Elle fixe le salaire minimum"
+   ],
+   "bonne": 1,
+   "explication": "Des collectivités riches contribuent pour de plus pauvres."
+  }
+ ],
+ "ecrire": "Décris la carte de la pauvreté en dix lignes : quelles régions s’opposent, quelles exceptions vois-tu, quelles explications proposes-tu ?",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Territoires, populations et développement : quels défis ? », classe de 2de.",
+  "Insee, bilan démographique 2025 ; taux de pauvreté 2024 ; Filosofi 2023.",
+  "Insee, espérance de vie par niveau de vie."
+ ]
+}

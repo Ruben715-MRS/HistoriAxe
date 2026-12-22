@@ -1,0 +1,240 @@
+{
+ "id": "louis-xiv",
+ "classe": "2de",
+ "matiere": "histoire",
+ "theme": "L’État à l’époque moderne : France et Angleterre",
+ "titre": "Louis XIV : l’absolutisme et ses limites",
+ "resume": "Le roi veut tout diriger, de l’économie aux consciences. Le royaume, lui, ne se laisse pas toujours faire.",
+ "question": "Louis XIV a-t-il été un roi tout-puissant ?",
+ "accroche": "**10 mars 1661, sept heures du matin.** Mazarin est mort la veille. Le jeune roi, vingt-deux ans, convoque ses ministres. Tous attendent le nom du nouveau maître. **Louis XIV** leur annonce qu’il gouvernera lui-même. Il interdit de signer ou de sceller quoi que ce soit sans son ordre, « pas même un passeport ». On sourit : cela passera. Cela durera cinquante-quatre ans.",
+ "image": {
+  "src": "assets/portraits/pan_fr_colbert.jpg",
+  "alt": "Portrait de Colbert par Philippe de Champaigne : vêtu de noir, il tient un papier plié"
+ },
+ "mots": {
+  "absolutisme": {
+   "mot": "Monarchie absolue",
+   "def": "Régime où le roi détient tous les pouvoirs de l’État et n’en rend compte qu’à Dieu."
+  },
+  "droitdivin": {
+   "mot": "Droit divin",
+   "def": "Idée que le roi tient son pouvoir directement de Dieu."
+  },
+  "mercantilisme": {
+   "mot": "Mercantilisme",
+   "def": "Idée que la richesse d’un État dépend de l’or qu’il attire, en vendant plus qu’il n’achète."
+  },
+  "manufacture": {
+   "mot": "Manufacture",
+   "def": "Grand atelier où le travail se fait surtout à la main."
+  },
+  "compagnie": {
+   "mot": "Compagnie de commerce",
+   "def": "Société qui reçoit du roi le droit exclusif de commercer avec une région du monde."
+  },
+  "etiquette": {
+   "mot": "Étiquette",
+   "def": "Règles qui fixent la place et les gestes de chacun à la cour."
+  },
+  "revocation": {
+   "mot": "Révocation",
+   "def": "Annulation d’une loi ou d’une décision."
+  },
+  "fondamentales": {
+   "mot": "Lois fondamentales",
+   "def": "Règles non écrites que même le roi doit respecter, comme l’ordre de succession."
+  },
+  "fronde": {
+   "mot": "Fronde",
+   "def": "Révoltes de magistrats, puis de grands nobles, pendant l’enfance de Louis XIV (1648-1653)."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1643",
+   "texte": "Louis XIV roi à quatre ans"
+  },
+  {
+   "date": "1648 à 1653",
+   "texte": "La Fronde"
+  },
+  {
+   "date": "1661",
+   "texte": "Début du règne personnel"
+  },
+  {
+   "date": "1664",
+   "texte": "Compagnie française des Indes orientales"
+  },
+  {
+   "date": "1682",
+   "texte": "La cour s’installe à Versailles"
+  },
+  {
+   "date": "1685",
+   "texte": "Révocation de l’édit de Nantes"
+  },
+  {
+   "date": "1715",
+   "texte": "Mort du roi"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un projet : tout ramener au roi",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Enfant, Louis a connu la peur. En janvier **1649**, pendant la [[Fronde|fronde]], sa famille fuit Paris en pleine nuit. Il en garde une conviction : l’ordre exige un seul maître. ==La [[monarchie absolue|absolutisme]] de [[droit divin|droitdivin]] est un projet : concentrer toute décision dans la personne du roi.== Il décide en conseil, avec des ministres qu’il choisit souvent dans la bourgeoisie ou la petite noblesse : ils lui doivent tout."
+    },
+    {
+     "type": "citation",
+     "texte": "Le trône royal n’est pas le trône d’un homme, mais le trône de Dieu même.",
+     "source": "Bossuet, évêque et précepteur du fils du roi, Politique tirée des propres paroles de l’Écriture sainte, publié en 1709"
+    },
+    {
+     "type": "idee",
+     "affirmation": "Louis XIV a dit : « L’État, c’est moi. »",
+     "verdict": "Aucune source ne le prouve.",
+     "texte": "La phrase lui est attribuée longtemps après. Un courtisan, Dangeau, rapporte en revanche des mots de ses derniers jours : « Je m’en vais, mais l’État demeurera toujours. » C’est presque le contraire : le roi meurt, l’État est plus grand que lui."
+    }
+   ]
+  },
+  {
+   "titre": "Enrichir et éblouir",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Colbert**, contrôleur général des finances, applique le [[mercantilisme|mercantilisme]]. Il taxe les produits étrangers et soutient des [[manufactures|manufacture]], comme les **Gobelins**. En **1664**, il crée les [[compagnies|compagnie]] des **Indes orientales** et occidentales, pour concurrencer Hollandais et Anglais. Les résultats sont mitigés, mais **Lorient** et **Pondichéry** en sont nés."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Les verriers volés à Venise",
+     "texte": "Les plus beaux miroirs du monde viennent alors de Murano, près de Venise. Le secret est si bien gardé qu’un verrier qui s’enfuit risque sa vie. Dans les années 1660, les agents de Colbert en attirent quelques-uns à Paris. Venise les menace, puis deux ouvriers meurent brusquement. Vingt ans plus tard, les 357 miroirs de la galerie des Glaces sont fabriqués en France.",
+     "fiabilite": "Le débauchage des verriers est attesté par la correspondance diplomatique. Leur empoisonnement a été soupçonné, jamais prouvé."
+    },
+    {
+     "type": "p",
+     "texte": "En **1682**, la cour et le gouvernement s’installent à **Versailles**. Des milliers de personnes y vivent selon l’[[étiquette|etiquette]]. Tendre sa chemise au roi devient un honneur. ==À Versailles, Louis XIV transforme les grands nobles, anciens rebelles, en courtisans qui attendent ses faveurs.== Les historiens nuancent pourtant : la plupart des nobles vivent en province, et la cour sert aussi leurs intérêts."
+    }
+   ]
+  },
+  {
+   "titre": "Une seule foi",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "« Un roi, une loi, une foi » : pour Louis XIV, deux religions affaiblissent l’État. Les droits des protestants sont grignotés. À partir de 1681, on loge chez eux des soldats brutaux, les **dragons**, pour les forcer à se convertir. En octobre **1685**, l’**édit de Fontainebleau** prononce la [[révocation|revocation]] de l’édit de Nantes."
+    },
+    {
+     "type": "p",
+     "texte": "==La révocation de l’édit de Nantes pousse à l’exil au moins 150 000 protestants, souvent instruits et qualifiés.== Berlin, Amsterdam et Londres les accueillent. **Vauban**, l’ingénieur des fortifications, ose écrire que c’est une faute. Dans les Cévennes, les **Camisards** prennent les armes de **1702** à 1704."
+    }
+   ]
+  },
+  {
+   "titre": "Des limites bien réelles",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Le royaume s’agrandit, 1643-1715",
+     "src": "assets/lecons/2de/france-1715.svg",
+     "alt": "Carte de France. Territoires gagnés : Artois et Roussillon en 1659, Flandre en 1668, Franche-Comté en 1678, Strasbourg en 1681.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Limites approchées, d’après les départements actuels.",
+     "cle": [
+      {
+       "couleur": "#D98A1F",
+       "texte": "Principales acquisitions"
+      }
+     ],
+     "questions": [
+      [
+       "Où le royaume s’étend-il ?",
+       "Au nord et à l’est, surtout. Vauban y bâtit une ceinture de forteresses, comme à Lille ou à Besançon."
+      ],
+      [
+       "Quel est le prix de ces conquêtes ?",
+       "Louis XIV est en guerre plus d’une année sur deux de son règne personnel. La dette et les impôts explosent."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le roi doit respecter les [[lois fondamentales|fondamentales]]. Il ne peut pas choisir son successeur, ni vendre le royaume. Les provinces gardent leurs privilèges. L’État manque d’agents : quelques centaines d’hommes entourent une trentaine d’intendants, pour plus de vingt millions d’habitants. Et il dépend des financiers qui lui prêtent de l’argent."
+    },
+    {
+     "type": "p",
+     "texte": "Les fins de règne sont sombres. La famine de **1693-1694** fait plus d’un million de morts. Celle de 1709 en tue encore des centaines de milliers. ==En 1715, Louis XIV laisse un État mieux obéi et plus vaste, mais écrasé de dettes et incapable de faire payer les privilégiés.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’**absolutisme** est un **projet** : un roi seul, de **droit divin**, à partir de **1661**.",
+  "**Colbert** soutient manufactures et compagnies de commerce (**1664**).",
+  "**Versailles** (**1682**) met la noblesse en scène et sous surveillance.",
+  "La **révocation** de l’édit de Nantes (**1685**) impose une seule foi.",
+  "Des **limites** : lois fondamentales, privilèges, manque d’argent et d’agents."
+ ],
+ "quiz": [
+  {
+   "question": "Que change Louis XIV en 1661 ?",
+   "reponses": [
+    "Il gouverne sans principal ministre",
+    "Il supprime les impôts",
+    "Il réunit les États généraux"
+   ],
+   "bonne": 0,
+   "explication": "Il garde des ministres, mais décide lui-même."
+  },
+  {
+   "question": "Que cherche Colbert en créant des manufactures ?",
+   "reponses": [
+    "À faire travailler les nobles",
+    "À produire en France ce que l’on achetait ailleurs",
+    "À imiter les usines à vapeur"
+   ],
+   "bonne": 1,
+   "explication": "L’or doit entrer dans le royaume, et non en sortir."
+  },
+  {
+   "question": "Quelle est une conséquence de l’acte de 1685 ?",
+   "reponses": [
+    "Les protestants dirigent l’État",
+    "La paix avec l’Angleterre",
+    "Le départ de nombreux protestants"
+   ],
+   "bonne": 2,
+   "explication": "Plusieurs pays rivaux profitent de leurs talents."
+  },
+  {
+   "question": "Qu’est-ce qui limite le pouvoir du roi ?",
+   "reponses": [
+    "Une constitution écrite",
+    "Les lois fondamentales et les privilèges",
+    "Le vote des sujets"
+   ],
+   "bonne": 1,
+   "explication": "Il n’y a ni constitution ni élection, mais des règles et des droits anciens."
+  }
+ ],
+ "ecrire": "Rédige un plan détaillé en deux parties pour répondre à la question : « Louis XIV, un roi absolu ? » Écris au moins deux exemples précis dans chaque partie.",
+ "evenements": [
+  "s3_4",
+  "s3_5",
+  "s3_7",
+  "s3_14",
+  "s3_15",
+  "s3_9",
+  "s3_12",
+  "s4_1",
+  "s4_3"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « L’État à l’époque moderne : France et Angleterre », classe de 2de.",
+  "Journal du marquis de Dangeau, 1715.",
+  "Emmanuel Le Roy Ladurie, Histoire humaine et comparée du climat, Fayard, 2004 (famines).",
+  "Image d’ouverture : Colbert, par Philippe de Champaigne, 1666 (domaine public)."
+ ]
+}

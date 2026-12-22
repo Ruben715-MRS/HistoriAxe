@@ -1,0 +1,259 @@
+{
+ "id": "modele-britannique",
+ "classe": "2de",
+ "matiere": "histoire",
+ "theme": "L’État à l’époque moderne : France et Angleterre",
+ "titre": "Le modèle britannique et son influence",
+ "resume": "En quarante ans, l’Angleterre juge un roi, en chasse un autre et fait passer la loi au-dessus du trône.",
+ "question": "Comment l’Angleterre est-elle passée d’un roi exécuté à un roi contrôlé par le Parlement ?",
+ "accroche": "**Londres, 30 janvier 1649.** Il gèle. **Charles Ier** demande une deuxième chemise : s’il tremble de froid, on croira qu’il a peur. À deux heures de l’après-midi, il monte sur un échafaud dressé devant son propre palais. Un roi, jugé par ses sujets pour avoir trahi son peuple, est décapité en public. L’Europe est horrifiée.",
+ "image": {
+  "src": "assets/portraits/pan_fr_voltaire.jpg",
+  "alt": "Portrait de Voltaire jeune, perruque grise et sourire léger"
+ },
+ "mots": {
+  "parlementaire": {
+   "mot": "Monarchie parlementaire",
+   "def": "Régime où un roi règne, mais où un Parlement vote les lois et contrôle le gouvernement."
+  },
+  "habeas": {
+   "mot": "Habeas corpus",
+   "def": "Loi de 1679 qui oblige à présenter rapidement à un juge toute personne arrêtée."
+  },
+  "bill": {
+   "mot": "Bill of Rights",
+   "def": "Déclaration des droits de 1689, qui limite le pouvoir du roi au profit du Parlement."
+  },
+  "lords": {
+   "mot": "Chambre des lords",
+   "def": "Chambre du Parlement où siègent les nobles et les évêques."
+  },
+  "communes": {
+   "mot": "Chambre des communes",
+   "def": "Chambre élue du Parlement anglais."
+  },
+  "contrat": {
+   "mot": "Contrat",
+   "def": "Chez Locke, accord par lequel les hommes confient le pouvoir à un gouvernement pour protéger leurs droits."
+  },
+  "suffrage": {
+   "mot": "Suffrage censitaire",
+   "def": "Droit de vote réservé à ceux qui possèdent assez de biens."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1215",
+   "texte": "Grande Charte"
+  },
+  {
+   "date": "1642 à 1651",
+   "texte": "Guerres civiles"
+  },
+  {
+   "date": "1649",
+   "texte": "Exécution de Charles Ier, puis république"
+  },
+  {
+   "date": "1679",
+   "texte": "Habeas corpus"
+  },
+  {
+   "date": "1688 à 1689",
+   "texte": "Glorieuse Révolution et Bill of Rights"
+  },
+  {
+   "date": "1734",
+   "texte": "Voltaire, *Lettres philosophiques*"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Le roi contre le Parlement",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Depuis la **Grande Charte** de 1215, le roi d’Angleterre ne peut pas lever d’impôt nouveau sans accord. Le Parlement comprend la [[Chambre des lords|lords]] et la [[Chambre des communes|communes]]. Au XVIIe siècle, les **Stuarts** veulent gouverner sans lui. **Charles Ier** s’en passe pendant onze ans. S’y ajoute une querelle religieuse : des protestants rigoureux, les **puritains**, le soupçonnent de sympathies catholiques."
+    },
+    {
+     "type": "p",
+     "texte": "En **1642**, la guerre civile éclate. L’armée du Parlement, menée par **Oliver Cromwell**, l’emporte. Le roi est exécuté et l’Angleterre devient une **république**. Elle tourne à la dictature militaire de Cromwell. En **1660**, on rappelle les Stuarts. ==La première révolution anglaise a prouvé qu’un roi pouvait être jugé, mais elle n’a pas su bâtir un régime stable.=="
+    }
+   ]
+  },
+  {
+   "titre": "Des droits écrits",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1679**, le Parlement vote l’[[habeas corpus|habeas]]. ==L’habeas corpus protège les sujets anglais contre l’arrestation arbitraire : un juge doit vérifier vite pourquoi une personne est détenue.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une loi votée grâce à un gros lord ?",
+     "texte": "Le vote de 1679 aurait été très serré. Lord Norris comptait les voix, l’air distrait. Lord Grey, voyant passer un pair très corpulent, le compta pour dix, pour plaisanter. Comme l’autre ne disait rien, il laissa le chiffre. Et la loi passa. L’histoire est savoureuse, et l’on a remarqué que le total des voix dépasse bien le nombre des présents.",
+     "fiabilite": "Rapportée par l’évêque Burnet, un contemporain. Les historiens la tiennent pour douteuse, mais les registres comportent bien une anomalie."
+    },
+    {
+     "type": "p",
+     "texte": "En **1685**, un roi catholique, **Jacques II**, monte sur le trône et gouverne en maître. En **1688**, des lords appellent à l’aide son gendre, le Hollandais **Guillaume d’Orange**, qui débarque avec une armée. Jacques s’enfuit en France. Le trône est offert à Guillaume et à sa femme **Marie**, à une condition : accepter le [[Bill of Rights|bill]]."
+    },
+    {
+     "type": "tableau",
+     "titre": "Le Bill of Rights de 1689",
+     "colonnes": [
+      "Ce que le roi ne peut plus faire",
+      "Qui y gagne ?"
+     ],
+     "lignes": [
+      [
+       "La loi",
+       "Suspendre une loi",
+       "Le Parlement"
+      ],
+      [
+       "L’impôt",
+       "Lever de l’argent sans accord",
+       "Le Parlement et les contribuables"
+      ],
+      [
+       "L’armée",
+       "Garder une armée en temps de paix sans accord",
+       "Le Parlement"
+      ],
+      [
+       "La parole",
+       "Poursuivre un député pour ses discours",
+       "Les députés"
+      ],
+      [
+       "La justice",
+       "Infliger des peines cruelles",
+       "Tous les sujets"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "La Glorieuse Révolution s’est faite sans verser de sang.",
+     "verdict": "En Angleterre, presque. Ailleurs, non.",
+     "texte": "En Irlande et en Écosse, elle a déclenché des guerres. En 1690, à la bataille de la Boyne, Guillaume bat Jacques II. Les catholiques irlandais perdent alors leurs terres et leurs droits pour plus d’un siècle."
+    }
+   ]
+  },
+  {
+   "titre": "Un régime nouveau, un État fort",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le philosophe **John Locke** donne un sens à ces événements. Les hommes naissent avec des droits : la vie, la liberté, la propriété. Le pouvoir naît d’un [[contrat|contrat]]. Si le gouvernement le viole, le peuple peut lui résister. ==La [[monarchie parlementaire|parlementaire]] anglaise repose sur un partage : le roi gouverne, mais le Parlement vote la loi, le budget et l’armée.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Deux monarchies vers 1700",
+     "src": "assets/lecons/2de/deux-monarchies.svg",
+     "alt": "Schéma comparant la France et l’Angleterre. En France, le roi fait la loi et décide de l’impôt. En Angleterre, le Parlement les vote et contrôle le roi.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Quel État est le plus fort ?",
+       "La question est un piège. Les Anglais paient plus d’impôts par habitant que les Français au XVIIIe siècle, justement parce que leurs représentants les ont votés."
+      ],
+      [
+       "Ce régime est-il démocratique ?",
+       "Non. Au suffrage censitaire, moins d’un habitant sur vingt vote. Les catholiques et les femmes sont exclus de la vie politique."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Un Parlement qui vote l’impôt rassure les prêteurs. La **Banque d’Angleterre** naît en **1694**. Avec de l’argent emprunté à bon compte, la Royal Navy domine les mers. Au [[suffrage censitaire|suffrage]], seuls les plus aisés profitent de cette liberté."
+    }
+   ]
+  },
+  {
+   "titre": "Voltaire, admirateur et stratège",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1726**, **Voltaire** se dispute avec un noble, qui le fait bâtonner par ses valets. C’est l’écrivain qu’on envoie à la **Bastille**, puis en exil à Londres. Il y découvre un pays où l’on enterre Newton comme un roi. Ses **Lettres philosophiques**, publiées en France en **1734**, sont condamnées et brûlées à Paris."
+    },
+    {
+     "type": "citation",
+     "texte": "Entrez dans la Bourse de Londres. Là, le juif, le mahométan et le chrétien traitent l’un avec l’autre comme s’ils étaient de la même religion, et ne donnent le nom d’infidèles qu’à ceux qui font banqueroute.",
+     "source": "Voltaire, Lettres philosophiques, sixième lettre, 1734 (orthographe modernisée)"
+    },
+    {
+     "type": "p",
+     "texte": "==Quand Voltaire vante l’Angleterre, il critique la France sans la nommer.== Son portrait est embelli : il parle peu des exclus. **Montesquieu** tire du même exemple sa théorie de la **séparation des pouvoirs**, en 1748. Ce modèle, rêvé autant que réel, inspire ensuite les Américains et les Français."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1649** : **Charles Ier** est exécuté ; la république de **Cromwell** ne dure pas.",
+  "**1679**, **habeas corpus** : pas de détention sans juge.",
+  "**1689**, **Bill of Rights** : le Parlement vote la loi, l’impôt et l’armée.",
+  "Ce régime est **libéral**, mais pas **démocratique**.",
+  "**Voltaire** et **Montesquieu** en font un modèle, pour critiquer la France."
+ ],
+ "quiz": [
+  {
+   "question": "Que garantit l’habeas corpus ?",
+   "reponses": [
+    "Le droit de vote",
+    "La présentation rapide à un juge",
+    "La liberté de la presse"
+   ],
+   "bonne": 1,
+   "explication": "C’est une garantie contre l’arbitraire."
+  },
+  {
+   "question": "Que ne peut plus faire le roi après 1689 ?",
+   "reponses": [
+    "Lever un impôt sans le Parlement",
+    "Nommer des ministres",
+    "Porter la couronne"
+   ],
+   "bonne": 0,
+   "explication": "Le Bill of Rights l’interdit clairement."
+  },
+  {
+   "question": "Que défend John Locke ?",
+   "reponses": [
+    "Le droit divin des rois",
+    "Le retour à la république de Cromwell",
+    "Le droit de résister à un pouvoir qui viole les droits naturels"
+   ],
+   "bonne": 2,
+   "explication": "Ses idées comptent beaucoup dans la Déclaration américaine de 1776."
+  },
+  {
+   "question": "Pourquoi Voltaire fait-il l’éloge de l’Angleterre ?",
+   "reponses": [
+    "Pour critiquer la monarchie française",
+    "Parce qu’il est anglais",
+    "À la demande de Louis XV"
+   ],
+   "bonne": 0,
+   "explication": "La comparaison est une arme."
+  }
+ ],
+ "ecrire": "Compare la France de Louis XIV et l’Angleterre après 1689 en trois points : la loi, l’impôt, la religion. Conclus par une phrase sur ce que les deux régimes ont en commun.",
+ "evenements": [
+  "s3_6",
+  "s3_8",
+  "s3_10",
+  "s3_11",
+  "s3_13",
+  "s4_10",
+  "s4_2"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « L’État à l’époque moderne : France et Angleterre », classe de 2de.",
+  "Bill of Rights, 1689 (résumé).",
+  "Voltaire, Lettres philosophiques, 1734.",
+  "Image d’ouverture : Voltaire, atelier de Nicolas de Largillière, vers 1720, musée Carnavalet (domaine public)."
+ ]
+}

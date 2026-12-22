@@ -1,0 +1,241 @@
+{
+ "id": "etat-de-droit",
+ "classe": "2de",
+ "matiere": "emc",
+ "theme": "Droits, libertés et responsabilité",
+ "titre": "L’État de droit : des pouvoirs soumis au droit",
+ "resume": "Même le Parlement, même le président doivent respecter des règles plus hautes qu’eux.",
+ "question": "Qui protège nos libertés quand c’est l’État qui les menace ?",
+ "accroche": "**Paris, 1971.** **Simone de Beauvoir** et ses amis veulent déclarer une association. Le préfet refuse, sur ordre du ministre. Un tribunal leur donne raison. Le gouvernement fait alors voter une loi pour contrôler les associations avant leur naissance. Le **16 juillet**, le **Conseil constitutionnel** l’annule : la liberté d’association est un principe que la loi elle-même ne peut pas briser. Neuf personnes viennent de dire non au Parlement.",
+ "mots": {
+  "etatdroit": {
+   "mot": "État de droit",
+   "def": "État où tous, y compris les gouvernants, sont soumis au droit, et où des juges indépendants y veillent."
+  },
+  "hierarchie": {
+   "mot": "Hiérarchie des normes",
+   "def": "Classement des règles : chacune doit respecter celles qui sont au-dessus d’elle."
+  },
+  "bloc": {
+   "mot": "Bloc de constitutionnalité",
+   "def": "Ensemble des textes de valeur constitutionnelle : la Constitution de 1958, la Déclaration de 1789, le Préambule de 1946 et la Charte de l’environnement."
+  },
+  "qpc": {
+   "mot": "Question prioritaire de constitutionnalité (QPC)",
+   "def": "Droit de contester, pendant un procès, une loi déjà appliquée, au nom de la Constitution."
+  },
+  "ordre": {
+   "mot": "Ordre public",
+   "def": "Sécurité, tranquillité, santé et dignité de tous. L’État peut limiter une liberté pour le protéger."
+  },
+  "proportion": {
+   "mot": "Proportionnalité",
+   "def": "Une limite à une liberté doit être nécessaire, adaptée et pas plus forte qu’il ne faut."
+  },
+  "laicite": {
+   "mot": "Laïcité",
+   "def": "Principe qui sépare les Églises et l’État, et garantit à chacun la liberté de croire ou de ne pas croire."
+  },
+  "arbitraire": {
+   "mot": "Arbitraire",
+   "def": "Décision prise selon le bon vouloir de quelqu’un, et non selon le droit."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1789",
+   "texte": "Déclaration des droits de l’homme et du citoyen"
+  },
+  {
+   "date": "1905",
+   "texte": "Loi de séparation des Églises et de l’État"
+  },
+  {
+   "date": "1958",
+   "texte": "Constitution de la Ve République"
+  },
+  {
+   "date": "1971",
+   "texte": "Le Conseil constitutionnel protège la liberté d’association"
+  },
+  {
+   "date": "2010",
+   "texte": "Première QPC"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Le contraire de l’arbitraire",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dans un régime [[arbitraire|arbitraire]], la règle est ce que décide le chef. ==Dans un [[État de droit|etatdroit]], la loi s’impose à tous, y compris à ceux qui la font et à ceux qui l’appliquent.== Quatre conditions sont nécessaires : des règles connues, une hiérarchie entre elles, un peuple souverain qui en est la source, et des juges indépendants."
+    },
+    {
+     "type": "figure",
+     "titre": "La hiérarchie des normes",
+     "src": "assets/lecons/2de/pyramide.svg",
+     "alt": "Schéma en pyramide. De haut en bas : bloc de constitutionnalité, traités internationaux, lois, décrets, arrêtés.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Un maire peut-il interdire par arrêté ce que la loi autorise expressément ?",
+       "Non. L’arrêté doit respecter la loi. S’il va trop loin, le juge administratif l’annule."
+      ],
+      [
+       "Pourquoi parle-t-on d’un « bloc » ?",
+       "Parce que plusieurs textes ont la même valeur que la Constitution. La Déclaration de 1789 s’applique donc encore devant les tribunaux."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Cette [[hiérarchie des normes|hierarchie]] a été pensée par un juriste autrichien, **Hans Kelsen**. Au sommet, en France, se trouve le [[bloc de constitutionnalité|bloc]]. Les traités signés par la France, comme la **Convention européenne des droits de l’homme**, passent avant les lois."
+    }
+   ]
+  },
+  {
+   "titre": "Des juges pour garder les gardiens",
+   "blocs": [
+    {
+     "type": "tableau",
+     "titre": "Qui contrôle quoi ?",
+     "colonnes": [
+      "Ce qu’elle contrôle",
+      "Qui peut la saisir ?"
+     ],
+     "lignes": [
+      [
+       "Conseil constitutionnel",
+       "La loi, par rapport à la Constitution",
+       "Le président, le Premier ministre, 60 députés ou 60 sénateurs, et tout citoyen en procès par la QPC"
+      ],
+      [
+       "Conseil d’État",
+       "Les décisions de l’administration",
+       "Toute personne concernée"
+      ],
+      [
+       "Cour de cassation",
+       "La bonne application du droit par les juges",
+       "Les parties d’un procès civil ou pénal"
+      ],
+      [
+       "Cour européenne des droits de l’homme",
+       "Le respect de la Convention par 46 États",
+       "Toute personne, après avoir épuisé les recours en France"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Depuis **2010**, la [[QPC|qpc]] permet à un simple justiciable de faire tomber une loi. ==Le juge ne remplace pas le Parlement : il vérifie que la majorité respecte les droits de tous.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le contrôle est bien vivant. Le 14 août **2026**, le Conseil a censuré l’interdiction générale des réseaux sociaux aux moins de quinze ans. Le but, protéger les enfants, n’était pas en cause : c’est la mesure votée qui ne respectait pas la Constitution. Le Parlement garde le droit d’écrire un autre texte."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Des juges non élus qui bloquent une loi votée, ce n’est pas démocratique.",
+     "verdict": "La question est sérieuse.",
+     "texte": "La démocratie, ce n’est pas seulement la majorité, qui peut opprimer une minorité. Le peuple s’est donné une Constitution, et le juge la fait respecter. Et le dernier mot reste au peuple : la Constitution peut être révisée, par référendum ou par le Congrès. Le débat sur l’étendue du pouvoir des juges reste légitime."
+    }
+   ]
+  },
+  {
+   "titre": "Limiter une liberté, oui, mais pas n’importe comment",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Aucune liberté n’est absolue. L’État peut en limiter une pour protéger l’[[ordre public|ordre]] ou les droits d’autrui. ==En France, la liberté est la règle et l’interdiction l’exception.== Le juge exige la [[proportionnalité|proportion]]. Une interdiction totale est presque toujours suspecte."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La conférence interdite de Nevers",
+     "texte": "En 1930, l’écrivain René Benjamin doit parler de théâtre à Nevers. Il s’est moqué des instituteurs, et leurs syndicats annoncent une manifestation. Le maire interdit la conférence. En 1933, le Conseil d’État annule la décision : il suffisait de faire venir des policiers. Trop tard pour la conférence, mais pas pour nous. L’arrêt Benjamin sert encore presque chaque jour devant les tribunaux.",
+     "fiabilite": "Attesté : Conseil d’État, 19 mai 1933, Benjamin."
+    }
+   ]
+  },
+  {
+   "titre": "La laïcité, une liberté garantie",
+   "blocs": [
+    {
+     "type": "citation",
+     "texte": "La République assure la liberté de conscience. Elle garantit le libre exercice des cultes sous les seules restrictions édictées ci-après dans l’intérêt de l’ordre public.",
+     "source": "Loi du 9 décembre 1905, article 1er"
+    },
+    {
+     "type": "p",
+     "texte": "L’article 2 ajoute que la République « ne reconnaît, ne salarie ni ne subventionne aucun culte ». L’Alsace et la Moselle, allemandes en 1905, gardent un droit local. ==La [[laïcité|laicite]] impose la neutralité à l’État et à ses agents, et non aux citoyens.== Le professeur ne montre pas sa religion. Le passant fait ce qu’il veut."
+    },
+    {
+     "type": "cas",
+     "titre": "Une croix, trois lieux",
+     "texte": "Inès porte une grande croix, bien visible. Elle la garde le matin dans le bus, l’après-midi au lycée public, et le soir à un cours de l’université où sa sœur l’emmène.",
+     "question": "Où cela pose-t-il problème, et pourquoi ?",
+     "reponse": "Au lycée seulement. La loi du 15 mars 2004 interdit aux élèves des écoles, collèges et lycées publics les signes qui manifestent ostensiblement une religion. Un signe discret est permis. Dans la rue, le bus et à l’université, les usagers sont libres, tant qu’ils ne troublent pas l’ordre public."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Dans un **État de droit**, les gouvernants aussi obéissent au droit.",
+  "Les normes sont **hiérarchisées** : Constitution, traités, lois, décrets, arrêtés.",
+  "Le **Conseil constitutionnel** contrôle les lois, le **Conseil d’État** l’administration.",
+  "Une liberté ne peut être limitée que de façon **nécessaire** et **proportionnée**.",
+  "La **laïcité** garantit la liberté de conscience et la neutralité de l’État."
+ ],
+ "quiz": [
+  {
+   "question": "Que décide le Conseil constitutionnel en 1971 ?",
+   "reponses": [
+    "Il protège la liberté d’association contre une loi",
+    "Il interdit les associations",
+    "Il crée les associations"
+   ],
+   "bonne": 0,
+   "explication": "Il utilise pour cela le Préambule de la Constitution."
+  },
+  {
+   "question": "Qu’est-ce qui est au-dessus d’une loi ?",
+   "reponses": [
+    "Un décret",
+    "Un arrêté municipal",
+    "Un traité international"
+   ],
+   "bonne": 2,
+   "explication": "Mais le traité doit lui-même respecter la Constitution."
+  },
+  {
+   "question": "Que permet la QPC ?",
+   "reponses": [
+    "De voter une loi",
+    "De contester une loi pendant un procès",
+    "De choisir son juge"
+   ],
+   "bonne": 1,
+   "explication": "Elle existe depuis 2010."
+  },
+  {
+   "question": "À qui la laïcité impose-t-elle d’abord la neutralité ?",
+   "reponses": [
+    "Aux passants",
+    "Aux journalistes",
+    "À l’État et à ses agents"
+   ],
+   "bonne": 2,
+   "explication": "Les citoyens restent libres de manifester leurs convictions, dans le respect de l’ordre public."
+  }
+ ],
+ "ecrire": "« Limiter une liberté, est-ce toujours la menacer ? » Réponds en deux paragraphes. Utilise l’arrêt Benjamin et un exemple actuel de ton choix.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique, classe de 2de (BO n° 24 du 13 juin 2024).",
+  "Éduscol, livret d’accompagnement d’EMC pour la classe de 2de.",
+  "Conseil constitutionnel, décision n° 71-44 DC du 16 juillet 1971 et décision n° 2026-911 DC du 14 août 2026.",
+  "Conseil d’État, 19 mai 1933, Benjamin.",
+  "Loi du 9 décembre 1905, articles 1 et 2."
+ ]
+}

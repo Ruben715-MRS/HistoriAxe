@@ -30,6 +30,14 @@ const ORDRE = {
         'refonder-republique', 'cinquieme-republique', 'societe-1950-1980',
         'aires-urbaines', 'espaces-productifs', 'faibles-densites', 'amenager', 'outre-mer', 'union-europeenne', 'france-europe-monde',
         'regles-democratie', 'opinion-information', 'engagement'
+    ],
+    '2de': [
+        'periodisation', 'athenes-pericles', 'rome-auguste-constantin', 'mediterranee-medievale',
+        'ouverture-atlantique', 'renaissance-humanisme', 'reformes-religieuses',
+        'affirmation-etat', 'louis-xiv', 'modele-britannique', 'etats-unis-naissance', 'sciences-lumieres', 'societe-ordres',
+        'risques-monde', 'ressources-pression', 'france-milieux', 'demographie-monde', 'developpement-inegalites', 'france-inegalites',
+        'migrations-monde', 'tourisme-monde', 'france-mobilites', 'afrique-australe',
+        'etat-de-droit', 'liberte-information', 'environnement-droits'
     ]
 };
 const dir = path.resolve(__dirname, '../../assets/lecons');

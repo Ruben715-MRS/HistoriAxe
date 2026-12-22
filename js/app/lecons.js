@@ -74,7 +74,32 @@ function classeBack() {
 }
 
 function classeThemeId(classe) {
-    return Object.keys(LeconsCore.CLASSES).find(id => LeconsCore.CLASSES[id] === classe) || null;
+    const all = Object.assign({}, LeconsCore.CLASSES, LeconsCore.CLASSES_LYCEE);
+    return Object.keys(all).find(id => all[id] === classe) || null;
+}
+
+// Au lycée : la classe (« 2de ») d'un dossier de thèmes, ou null.
+function lyceeClasseOf(node) {
+    const theme = (node.themes || []).find(th => LeconsCore.CLASSES_LYCEE[th.id]);
+    return theme ? LeconsCore.CLASSES_LYCEE[theme.id] : null;
+}
+
+// La carte « Les leçons de la classe », en tête des thèmes d'une classe de lycée.
+function buildClasseLauncher(classe) {
+    const wrap = recitEl('div', 'gallery-launcher classe-launcher');
+    const btn = recitEl('button', 'gallery-launcher-btn');
+    btn.type = 'button';
+    const icon = recitEl('span', 'gallery-launcher-icon', '📖');
+    icon.setAttribute('aria-hidden', 'true');
+    const txt = recitEl('span', 'gallery-launcher-text');
+    txt.appendChild(recitEl('span', 'gallery-launcher-title', t('lecons.launcher_title')));
+    txt.appendChild(recitEl('span', 'gallery-launcher-sub', t('lecons.launcher_sub')));
+    const chevron = recitEl('span', 'gallery-launcher-chevron', '›');
+    chevron.setAttribute('aria-hidden', 'true');
+    btn.append(icon, txt, chevron);
+    btn.onclick = () => openClasse(classe, 'screen-themes');
+    wrap.appendChild(btn);
+    return wrap;
 }
 
 function classeSetMatiere(m) {
@@ -85,7 +110,9 @@ function classeSetMatiere(m) {
 function renderClasse() {
     if (!classeCurrent || !leconsCatalog) return;
     const loc = recitFindTheme(classeThemeId(classeCurrent));
-    document.getElementById('classe-title').textContent = loc ? loc.theme.nom : classeCurrent;
+    // Au lycée, la classe est le dossier qui contient le thème : son jeu est « Année entière ».
+    const lycee = loc && LeconsCore.CLASSES_LYCEE[loc.theme.id] ? resolveSubcategory(bdd[loc.categoryIndex], loc.subcategoryIndex) : null;
+    document.getElementById('classe-title').textContent = lycee ? lycee.nom : loc ? loc.theme.nom : classeCurrent;
     LeconsCore.MATIERES.forEach(m => {
         const tab = document.getElementById('classe-tab-' + m);
         const on = m === classeMatiere;
@@ -104,13 +131,17 @@ function renderClasse() {
         play.type = 'button';
         const txt = recitEl('span', 'classe-play-text');
         txt.appendChild(recitEl('span', 'classe-play-title', t('lecons.play_class')));
-        txt.appendChild(recitEl('span', 'classe-play-sub', t('lecons.play_class_sub', { count: loc.theme.events.length })));
+        txt.appendChild(recitEl('span', 'classe-play-sub', t('lecons.play_class_sub', { count: (lycee ? buildYearTheme(lycee) : loc.theme).events.length })));
         play.appendChild(txt);
         const chevron = recitEl('span', 'gallery-launcher-chevron', '›');
         chevron.setAttribute('aria-hidden', 'true');
         play.appendChild(chevron);
         play.onclick = () => {
-            openThemeAt(loc.categoryIndex, loc.subcategoryIndex, loc.themeIndex);
+            if (lycee) {
+                selectedCategoryIndex = loc.categoryIndex;
+                selectedSubcategoryIndex = loc.subcategoryIndex;
+                openYearTheme(lycee);
+            } else openThemeAt(loc.categoryIndex, loc.subcategoryIndex, loc.themeIndex);
             classeReturnPending = true;
         };
         list.appendChild(play);

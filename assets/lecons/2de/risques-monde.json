@@ -1,0 +1,230 @@
+{
+ "id": "risques-monde",
+ "classe": "2de",
+ "matiere": "geographie",
+ "theme": "Sociétés et environnements : des équilibres fragiles",
+ "titre": "Les sociétés face aux risques",
+ "resume": "Un séisme n’est pas une catastrophe tant que personne n’est exposé. Ce sont les sociétés qui font le risque.",
+ "question": "Pourquoi un même aléa tue-t-il beaucoup ici et peu ailleurs ?",
+ "accroche": "**Mayotte, 14 décembre 2024.** Le cyclone **Chido** touche l’île avec des rafales de plus de 200 km/h. C’est le plus violent depuis près d’un siècle. En quelques heures, les quartiers de tôle qui couvrent les collines sont rasés. On retient 40 morts et 41 disparus. Le vent a soufflé sur toute l’île. Mais il n’a pas frappé tout le monde de la même façon.",
+ "mots": {
+  "alea": {
+   "mot": "Aléa",
+   "def": "Phénomène dangereux qui peut se produire : séisme, cyclone, accident d’usine."
+  },
+  "vulnerabilite": {
+   "mot": "Vulnérabilité",
+   "def": "Fragilité d’une population ou d’un lieu face à un aléa."
+  },
+  "risque": {
+   "mot": "Risque",
+   "def": "Danger possible, quand un aléa menace une population vulnérable."
+  },
+  "catastrophe": {
+   "mot": "Catastrophe",
+   "def": "Risque qui s’est réalisé, avec de lourds dégâts."
+  },
+  "resilience": {
+   "mot": "Résilience",
+   "def": "Capacité d’une société à se relever après une catastrophe, et à en tirer des leçons."
+  },
+  "prevention": {
+   "mot": "Prévention",
+   "def": "Ensemble des mesures prises avant, pour réduire les dégâts."
+  },
+  "culture": {
+   "mot": "Culture du risque",
+   "def": "Connaissance partagée des dangers et des bons gestes."
+  },
+  "informel": {
+   "mot": "Quartier informel",
+   "def": "Quartier construit sans autorisation, souvent sans réseau d’eau ni de routes solides."
+  }
+ },
+ "reperes": [
+  {
+   "date": "358",
+   "texte": "Catastrophes naturelles recensées en 2025"
+  },
+  {
+   "date": "16 607",
+   "texte": "Morts liées à ces catastrophes en 2025"
+  },
+  {
+   "date": "110 millions",
+   "texte": "Personnes touchées en 2025"
+  },
+  {
+   "date": "1,55 °C",
+   "texte": "Réchauffement en 2024, par rapport à 1850-1900"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Le risque, une rencontre",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Un séisme dans un désert est un [[aléa|alea]], et rien de plus. ==Le [[risque|risque]] naît quand un aléa rencontre une population vulnérable.== Si l’événement a lieu et fait de lourds dégâts, on parle de [[catastrophe|catastrophe]]. Un aléa peut être naturel, technologique ou sanitaire."
+    },
+    {
+     "type": "figure",
+     "titre": "Dix catastrophes meurtrières depuis 2000",
+     "src": "assets/lecons/2de/catastrophes.svg",
+     "alt": "Carte du monde. Les cercles sont proportionnels au nombre de morts. Les plus grands sont dans l’océan Indien en 2004 et en Haïti en 2010.",
+     "credit": "Fond : Natural Earth. Ordres de grandeur d’après EM-DAT ; le bilan d’Haïti est très discuté.",
+     "questions": [
+      [
+       "Quel point commun ont la plupart de ces lieux ?",
+       "Beaucoup sont des littoraux ou des régions très peuplées, dans des pays pauvres ou émergents."
+      ],
+      [
+       "La canicule de 2003 frappe pourtant l’Europe riche. Pourquoi ?",
+       "La vulnérabilité ne dépend pas que de la richesse. Des personnes âgées et isolées vivaient dans des logements trop chauds, et personne n’était préparé."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les risques se cumulent. En **2011**, au **Japon**, un séisme provoque un tsunami, qui provoque un accident nucléaire à **Fukushima**. Avec le changement climatique, les vagues de chaleur et les pluies extrêmes deviennent plus fréquentes. ==Le changement climatique aggrave les aléas, mais c’est l’urbanisation des zones dangereuses qui multiplie les personnes exposées.=="
+    }
+   ]
+  },
+  {
+   "titre": "Des vulnérabilités inégales",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Début 2010, deux séismes frappent à six semaines d’écart. En **Haïti**, d’une magnitude de 7, il fait plus de 200 000 morts selon les autorités. Au **Chili**, d’une magnitude de 8,8, il libère des centaines de fois plus d’énergie et fait environ 500 morts. Le Chili applique des normes de construction strictes. Port-au-Prince avait grandi sans règles."
+    },
+    {
+     "type": "tableau",
+     "titre": "Même danger, deux situations",
+     "colonnes": [
+      "Haïti, janvier 2010",
+      "Chili, février 2010"
+     ],
+     "lignes": [
+      [
+       "Magnitude",
+       "7,0",
+       "8,8"
+      ],
+      [
+       "Morts",
+       "Plus de 200 000 (chiffre discuté)",
+       "Environ 500"
+      ],
+      [
+       "Constructions",
+       "Béton de mauvaise qualité, peu de contrôle",
+       "Normes parasismiques appliquées"
+      ],
+      [
+       "Secours",
+       "État affaibli, aide surtout étrangère",
+       "Armée et services publics organisés"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "À l’intérieur d’un même pays, la [[vulnérabilité|vulnerabilite]] suit aussi les inégalités. À **Mayotte**, une grande partie des logements sont en tôle, dans des [[quartiers informels|informel]]. Certains habitants sans papiers n’ont pas osé rejoindre les abris, par peur des contrôles. ==Les plus pauvres vivent souvent sur les terrains les plus dangereux, car ce sont les moins chers.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Un pays riche ne craint pas les catastrophes.",
+     "verdict": "Non.",
+     "texte": "Les pays riches comptent en général moins de morts, mais des pertes matérielles énormes. Les dégâts mondiaux de 2025 approchent 170 milliards de dollars, et une grande part concerne des pays développés. Dans un pays pauvre, une perte plus faible peut ruiner des familles pour des années."
+    }
+   ]
+  },
+  {
+   "titre": "Prévoir, réagir, se relever",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[prévention|prevention]] passe par la surveillance, les normes de construction, les digues et surtout par l’éducation. Au Japon, chaque 1er septembre, écoles et entreprises répètent l’évacuation. C’est la [[culture du risque|culture]]."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La petite fille qui avait écouté en géographie",
+     "texte": "Le 26 décembre 2004, Tilly Smith, dix ans, est en vacances sur une plage de Thaïlande. Elle voit la mer mousser et se retirer. Deux semaines plus tôt, son professeur de géographie avait expliqué les tsunamis en classe. Elle insiste, ses parents alertent un garde, et la plage est évacuée. Une centaine de personnes sont sauvées.",
+     "fiabilite": "Attesté par de nombreux témoins. Tilly Smith a été reçue à l’ONU en 2005."
+    },
+    {
+     "type": "p",
+     "texte": "Le **Bangladesh**, pays pauvre et très plat, montre que l’on peut progresser. En **1970**, un cyclone y a tué au moins 300 000 personnes. Depuis, l’État a bâti des milliers d’abris et formé des dizaines de milliers de volontaires. ==Au Bangladesh, l’alerte et les abris ont divisé par cent ou plus le nombre de morts des grands cyclones.=="
+    },
+    {
+     "type": "p",
+     "texte": "Reste l’après. La [[résilience|resilience]] demande de l’argent et du temps. À Mayotte, la reconstruction avance lentement : deux ans après Chido, beaucoup vivent encore dans des abris de fortune. Reconstruire à l’identique, c’est préparer la catastrophe suivante."
+    },
+    {
+     "type": "cas",
+     "titre": "Faut-il reconstruire au même endroit ?",
+     "texte": "Un quartier pauvre a été rasé par un glissement de terrain. Les habitants veulent y revenir : leur travail et l’école sont tout près. La mairie propose un terrain sûr, à vingt kilomètres.",
+     "question": "Quels arguments chaque camp peut-il avancer ?",
+     "reponse": "La sécurité plaide pour le départ. Mais loin de tout, les familles perdent leurs revenus, et reviennent souvent. Les meilleures solutions associent les habitants : un terrain sûr, mais proche, avec des transports."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Risque** = **aléa** + **vulnérabilité**.",
+  "La vulnérabilité dépend de la richesse, mais aussi de l’organisation et de l’âge de la population.",
+  "Le **changement climatique** et l’**urbanisation** augmentent les risques.",
+  "**Prévention**, **alerte** et **culture du risque** sauvent des vies, même dans des pays pauvres.",
+  "La **résilience** consiste à se relever en réduisant sa vulnérabilité."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce qu’un aléa ?",
+   "reponses": [
+    "Une population fragile",
+    "Un phénomène dangereux possible",
+    "Un bilan de catastrophe"
+   ],
+   "bonne": 1,
+   "explication": "Il ne devient un risque que si des hommes sont exposés."
+  },
+  {
+   "question": "Pourquoi le séisme du Chili fait-il moins de morts que celui d’Haïti ?",
+   "reponses": [
+    "Il était plus faible",
+    "Le pays est inhabité",
+    "Les constructions y sont mieux conçues"
+   ],
+   "bonne": 2,
+   "explication": "Il était au contraire bien plus puissant."
+  },
+  {
+   "question": "Que montre le Bangladesh ?",
+   "reponses": [
+    "Un pays pauvre peut réduire fortement sa vulnérabilité",
+    "Les cyclones ont disparu",
+    "Seule la richesse protège"
+   ],
+   "bonne": 0,
+   "explication": "Abris, alerte et volontaires ont tout changé."
+  },
+  {
+   "question": "Qu’est-ce que la résilience ?",
+   "reponses": [
+    "La force d’un séisme",
+    "Le refus de reconstruire",
+    "La capacité à se relever après une catastrophe"
+   ],
+   "bonne": 2,
+   "explication": "Elle suppose de tirer des leçons."
+  }
+ ],
+ "ecrire": "Présente un risque qui concerne ta commune ou ta région. Distingue l’aléa, les personnes vulnérables et les mesures prises. Cherche l’information sur le site officiel Géorisques.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Sociétés et environnements : des équilibres fragiles », classe de 2de.",
+  "CRED, EM-DAT, rapport 2025 (catastrophes, morts, pertes).",
+  "Organisation météorologique mondiale, État du climat mondial 2024."
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "id": "france-mobilites",
+ "classe": "2de",
+ "matiere": "geographie",
+ "theme": "Des mobilités généralisées",
+ "titre": "La France : mobilités, transports et enjeux d’aménagement",
+ "resume": "Quatre cents kilomètres par semaine et par personne : comment relier les territoires sans réchauffer le climat ?",
+ "question": "Comment aménager les transports pour tous les territoires ?",
+ "accroche": "**Plateau de Saclay, sud de Paris.** Des étudiants et des chercheurs attendent depuis des années le métro automatique de la **ligne 18**. Le premier tronçon, entre Massy et Saclay, a été annoncé pour l’automne, puis pour décembre **2026**. Pendant ce temps, dans un village de la Creuse, une infirmière fait le plein. Elle roulera deux cents kilomètres aujourd’hui. Aucun métro ne viendra.",
+ "mots": {
+  "mobilite": {
+   "mot": "Mobilité",
+   "def": "Ensemble des déplacements, et capacité à se déplacer."
+  },
+  "pendulaire": {
+   "mot": "Mobilité pendulaire",
+   "def": "Aller et retour quotidien entre le domicile et le travail ou l’école."
+  },
+  "intermodalite": {
+   "mot": "Intermodalité",
+   "def": "Fait de combiner plusieurs moyens de transport dans un même trajet."
+  },
+  "desenclaver": {
+   "mot": "Désenclaver",
+   "def": "Relier un territoire isolé au reste du pays."
+  },
+  "continuite": {
+   "mot": "Continuité territoriale",
+   "def": "Principe qui oblige l’État à relier la Corse et les outre-mer à l’Hexagone, à un coût acceptable."
+  },
+  "zfe": {
+   "mot": "Zone à faibles émissions (ZFE)",
+   "def": "Zone urbaine où les véhicules les plus polluants ne peuvent pas circuler."
+  },
+  "lgv": {
+   "mot": "LGV",
+   "def": "Ligne à grande vitesse, réservée aux trains rapides."
+  }
+ },
+ "reperes": [
+  {
+   "date": "400 km",
+   "texte": "Distance parcourue par personne et par semaine, en moyenne"
+  },
+  {
+   "date": "74 %",
+   "texte": "Actifs qui vont travailler en voiture"
+  },
+  {
+   "date": "1981",
+   "texte": "Premier TGV, Paris-Lyon"
+  },
+  {
+   "date": "2050",
+   "texte": "Objectif de neutralité carbone"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un pays qui bouge beaucoup",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Un Français passe environ dix heures par semaine à se déplacer et parcourt 400 kilomètres. ==En deux siècles, le temps passé à se déplacer a peu changé, mais la distance a explosé : on habite plus loin, car on va plus vite.== Le travail n’explique qu’une partie des trajets. Les courses, les loisirs et les vacances comptent davantage."
+    },
+    {
+     "type": "p",
+     "texte": "La [[mobilité|mobilite]] est inégale. Les cadres des métropoles voyagent loin et souvent. Des millions de personnes renoncent à un emploi ou à un soin, faute de voiture, de permis ou d’argent. Pour aller travailler, trois actifs sur quatre prennent la voiture. Dans l’agglomération parisienne, les transports en commun font bien mieux."
+    },
+    {
+     "type": "barres",
+     "titre": "Aller travailler : quel moyen de transport ?",
+     "lignes": [
+      {
+       "nom": "Voiture, moto et autres",
+       "valeur": 76
+      },
+      {
+       "nom": "Transports en commun",
+       "valeur": 16
+      },
+      {
+       "nom": "Marche et vélo",
+       "valeur": 8
+      }
+     ],
+     "source": "Source : Insee, actifs en emploi, 2017.",
+     "unite": "En % des actifs"
+    }
+   ]
+  },
+  {
+   "titre": "Un réseau en étoile",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Les lignes à grande vitesse",
+     "src": "assets/lecons/2de/lgv.svg",
+     "alt": "Carte de France. Les lignes à grande vitesse partent de Paris vers Lille, Strasbourg, Lyon et Marseille, Rennes et Bordeaux. Deux projets : Bordeaux-Toulouse et Lyon-Turin.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Tracés simplifiés.",
+     "cle": [
+      {
+       "couleur": "#B0463B",
+       "texte": "Lignes à grande vitesse"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "Projets en chantier ou à l’étude"
+      }
+     ],
+     "questions": [
+      [
+       "Quelle forme a ce réseau ?",
+       "Une étoile centrée sur Paris. Aller de Bordeaux à Lyon en train direct est bien plus long que d’aller de Bordeaux à Paris."
+      ],
+      [
+       "Quels territoires restent à l’écart ?",
+       "Le Massif central, les Alpes du Sud, une partie de la Normandie."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’étoile est ancienne : routes royales, chemins de fer du XIXe siècle, autoroutes, puis [[LGV|lgv]] ont renforcé le même dessin. Bordeaux est à deux heures de Paris depuis **2017**. Les villes desservies en profitent, celles que le train traverse sans s’arrêter y perdent. ==Une infrastructure de transport ne crée pas la richesse à elle seule : elle renforce surtout les villes déjà dynamiques.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le tunnel **Lyon-Turin**, de 57 kilomètres, doit faire passer les marchandises du camion au train. Ses partisans parlent d’écologie. Ses adversaires aussi : ils dénoncent un chantier ruineux et l’assèchement de sources. En ville, le **Grand Paris Express** ajoute 200 kilomètres de métro pour relier les banlieues entre elles, sans passer par le centre."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La France à l’heure du train",
+     "texte": "Avant le chemin de fer, chaque ville vivait à l’heure de son clocher. Quand il était midi à Paris, il était midi vingt à Strasbourg et onze heures trente-trois à Brest. Impossible d’établir des horaires. Les gares affichèrent donc l’heure de Paris, et gardèrent même à l’intérieur cinq minutes de retard volontaire, pour les retardataires. L’heure unique fut imposée à tout le pays en 1891.",
+     "fiabilite": "Attesté. L’horloge extérieure donnait l’heure de Paris, celle des quais retardait de cinq minutes."
+    }
+   ]
+  },
+  {
+   "titre": "Relier les marges",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[continuité territoriale|continuite]] aide la **Corse** et les outre-mer : billets subventionnés, liaisons obligatoires. En Guyane, une partie des communes ne sont accessibles qu’en pirogue ou en avion. [[Désenclaver|desenclaver]] coûte cher, mais l’isolement aussi."
+    },
+    {
+     "type": "p",
+     "texte": "Dans les campagnes, la voiture reste indispensable. Une hausse du prix du carburant y pèse tout de suite. C’est l’une des causes du mouvement des **gilets jaunes**, à l’automne **2018**. ==Une politique de transport qui oublie les territoires peu denses est vite jugée injuste.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Des solutions selon les lieux",
+     "colonnes": [
+      "Solution",
+      "Limite"
+     ],
+     "lignes": [
+      [
+       "Grande métropole",
+       "Métro, tramway, pistes cyclables",
+       "Coût, travaux très longs"
+      ],
+      [
+       "Périphérie",
+       "RER, parkings relais, [[intermodalité|intermodalite]]",
+       "Fréquence insuffisante, tarifs"
+      ],
+      [
+       "Campagne",
+       "Covoiturage, bus à la demande, petites lignes",
+       "Peu de voyageurs, donc peu de rentabilité"
+      ],
+      [
+       "Outre-mer",
+       "Avion et bateau subventionnés",
+       "Prix encore élevés, pollution"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Des mobilités plus durables",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les transports sont le premier secteur émetteur de gaz à effet de serre du pays, avec environ un tiers des émissions. Plus de la moitié vient des voitures. On peut agir sur trois leviers : se déplacer moins, se déplacer autrement, polluer moins à chaque kilomètre."
+    },
+    {
+     "type": "p",
+     "texte": "Les [[ZFE|zfe]] illustrent la difficulté. Elles améliorent l’air des villes, mais frappent ceux qui ont les plus vieilles voitures. En **2026**, le Parlement a voté leur suppression. Le **Conseil constitutionnel** l’a annulée le 21 mai, pour une raison de procédure : la mesure n’avait pas de lien suffisant avec le texte de loi. Le débat reste donc ouvert. ==Rendre les [[mobilités pendulaires|pendulaire]] plus propres suppose de proposer une alternative avant d’interdire.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Avec le télétravail, on se déplace beaucoup moins.",
+     "verdict": "Pas autant qu’on le croit.",
+     "texte": "Il supprime des trajets, mais surtout pour les cadres. Et certains en profitent pour habiter plus loin, ou se déplacent autrement le jour gagné. Moins de trajets ne veut donc pas toujours dire moins de kilomètres."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Un Français parcourt environ **400 km par semaine** ; trois actifs sur quatre vont travailler en **voiture**.",
+  "Le réseau rapide dessine une **étoile** autour de Paris.",
+  "**Grands projets** : Grand Paris Express, Lyon-Turin, Bordeaux-Toulouse.",
+  "**Continuité territoriale** pour la Corse et les outre-mer.",
+  "Les transports sont le **premier émetteur** de gaz à effet de serre en France."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle est la forme du réseau à grande vitesse français ?",
+   "reponses": [
+    "Une étoile autour de Paris",
+    "Une grille régulière",
+    "Un cercle le long des côtes"
+   ],
+   "bonne": 0,
+   "explication": "Il prolonge un dessin très ancien."
+  },
+  {
+   "question": "À quoi sert la continuité territoriale ?",
+   "reponses": [
+    "À agrandir la France",
+    "À relier les territoires éloignés à un prix acceptable",
+    "À supprimer les avions"
+   ],
+   "bonne": 1,
+   "explication": "Elle concerne la Corse et les outre-mer."
+  },
+  {
+   "question": "Pourquoi la suppression des ZFE a-t-elle été censurée en 2026 ?",
+   "reponses": [
+    "Elle violait le droit de l’environnement",
+    "Le Sénat avait voté contre",
+    "Elle n’avait pas de lien suffisant avec la loi"
+   ],
+   "bonne": 2,
+   "explication": "On parle de cavalier législatif."
+  },
+  {
+   "question": "Quel est l’objectif du Grand Paris Express ?",
+   "reponses": [
+    "Relier les banlieues entre elles",
+    "Remplacer le TGV",
+    "Desservir la Normandie"
+   ],
+   "bonne": 0,
+   "explication": "Aujourd’hui, il faut souvent passer par le centre."
+  }
+ ],
+ "ecrire": "Note tous tes déplacements pendant trois jours : motif, durée, moyen de transport. Présente le résultat dans un tableau, puis écris cinq lignes : lequel de ces trajets pourrait changer, et à quelle condition ?",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Des mobilités généralisées », classe de 2de.",
+  "Insee et SDES, enquête Mobilité des personnes 2019.",
+  "Conseil constitutionnel, décision n° 2026-903 DC du 21 mai 2026.",
+  "Société des grands projets, calendrier du Grand Paris Express, 2026."
+ ]
+}

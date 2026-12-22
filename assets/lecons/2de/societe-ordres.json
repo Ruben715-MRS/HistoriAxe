@@ -1,0 +1,250 @@
+{
+ "id": "societe-ordres",
+ "classe": "2de",
+ "matiere": "histoire",
+ "theme": "Dynamiques et ruptures dans les sociétés des XVIIe et XVIIIe siècles",
+ "titre": "Tensions, mutations et crispations de la société d’ordres",
+ "resume": "Paysans révoltés, faubourgs pauvres, salons brillants, ports négriers : une société bouge sous des cadres anciens.",
+ "question": "La société française du XVIIIe siècle est-elle figée ou en plein changement ?",
+ "accroche": "**Avranches, Normandie, 16 juillet 1639.** Un officier du roi arrive en ville. Le bruit court : il vient établir la **gabelle**, l’impôt sur le sel. Des centaines de sauniers, qui vivent de ce sel, accourent des grèves du Mont-Saint-Michel. L’officier est tué sur place. Ce n’était pas le bon homme : il venait pour un simple procès. La révolte des **Va-nu-pieds** commence.",
+ "mots": {
+  "ordres": {
+   "mot": "Société d’ordres",
+   "def": "Société divisée en trois groupes juridiques inégaux : clergé, noblesse, tiers état."
+  },
+  "privilege": {
+   "mot": "Privilège",
+   "def": "Droit particulier accordé à un groupe, à une ville ou à une province. Mot à mot : loi privée."
+  },
+  "gabelle": {
+   "mot": "Gabelle",
+   "def": "Impôt sur le sel, très inégal selon les provinces."
+  },
+  "seigneuriaux": {
+   "mot": "Droits seigneuriaux",
+   "def": "Taxes et services que les paysans doivent au seigneur."
+  },
+  "dime": {
+   "mot": "Dîme",
+   "def": "Part des récoltes versée à l’Église."
+  },
+  "salon": {
+   "mot": "Salon",
+   "def": "Réunion régulière de lettrés et de gens du monde, chez une hôtesse."
+  },
+  "negociant": {
+   "mot": "Négociant",
+   "def": "Grand marchand qui fait du commerce à longue distance."
+  },
+  "exclusif": {
+   "mot": "Exclusif",
+   "def": "Règle qui réserve le commerce des colonies à la métropole."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1639",
+   "texte": "Révolte des Va-nu-pieds"
+  },
+  {
+   "date": "1716",
+   "texte": "Cinq ports autorisés à pratiquer la traite"
+  },
+  {
+   "date": "1720 à 1749",
+   "texte": "Salon de Mme de Tencin"
+  },
+  {
+   "date": "1750",
+   "texte": "Émeutes à Paris"
+  },
+  {
+   "date": "1789",
+   "texte": "Début de la Révolution"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des campagnes sous pression",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Plus de huit Français sur dix sont des paysans. Dans la [[société d’ordres|ordres]], ils portent l’essentiel des charges : les impôts du roi, les [[droits seigneuriaux|seigneuriaux]] et la [[dîme|dime]]. ==En 1639, la révolte des Va-nu-pieds ne vise pas le roi, mais les nouveaux impôts et ceux qui les perçoivent.== Les insurgés crient volontiers : « Vive le roi sans la gabelle ! »"
+    },
+    {
+     "type": "p",
+     "texte": "Ils se donnent un chef mystérieux, le « général Jean Nu-Pieds ». Des prêtres et de petits nobles les soutiennent. L’armée les écrase devant **Avranches** en novembre. Le chancelier **Séguier** vient punir la Normandie en personne. La [[gabelle|gabelle]], pourtant, n’est pas étendue au Cotentin."
+    },
+    {
+     "type": "p",
+     "texte": "Au XVIIIe siècle, la condition des paysans s’améliore un peu. Les grandes famines s’éloignent. La population passe d’environ 21 à 28 millions entre 1700 et 1789. Mais les écarts se creusent entre le **laboureur**, qui possède charrue et chevaux, et le **manouvrier**, qui loue ses bras."
+    }
+   ]
+  },
+  {
+   "titre": "Paris, capitale des contrastes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Vers 1750, **Paris** compte environ 600 000 habitants. Des milliers de provinciaux y arrivent chaque année. Dans le même immeuble, le marchand loge au premier étage, et l’ouvrière sous les toits. ==Dans le Paris du XVIIIe siècle, riches et pauvres vivent dans les mêmes rues, mais pas dans le même monde.== Un manœuvre dépense la moitié de son salaire en pain. Quand le prix double, il a faim."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La police qui enlevait les enfants",
+     "texte": "En mai 1750, Paris se soulève. La police ramasse les vagabonds, et des enfants d’artisans sont pris avec eux. Une rumeur effrayante se répand : on les vole pour qu’un prince malade se baigne dans leur sang. Un policier est tué par la foule. Trois émeutiers sont pendus. Louis XV, dit-on, évite ensuite de traverser Paris.",
+     "fiabilite": "Les enlèvements et l’émeute sont attestés par les archives de la police. Le bain de sang est une pure rumeur."
+    },
+    {
+     "type": "p",
+     "texte": "L’État répond par l’enfermement : mendiants, malades et orphelins sont placés à l’**Hôpital général**, créé en **1656**. On compte chaque année des milliers d’enfants abandonnés dans la capitale, plus de 7 000 en 1772. Beaucoup meurent avant leur premier anniversaire."
+    }
+   ]
+  },
+  {
+   "titre": "L’influence par les salons",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Claudine Guérin de Tencin** a été mise au couvent de force, à huit ans. Elle a réussi à en sortir. Rue Saint-Honoré, son [[salon|salon]] réunit **Fontenelle**, **Marivaux** et **Montesquieu**. On y lit des manuscrits et l’on y prépare des élections à l’Académie. ==Dans les salons, des femmes exclues du pouvoir officiel exercent une influence réelle sur les idées et les carrières.=="
+    },
+    {
+     "type": "p",
+     "texte": "En **1748**, elle fait acheter et distribuer une bonne partie de la première édition de *De l’esprit des lois*. Elle écrit aussi des romans à succès, sans les signer. En 1717, elle avait fait abandonner un nouveau-né sur les marches d’une chapelle : il deviendra **D’Alembert**, codirecteur de l’Encyclopédie."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les salons mélangeaient toute la société.",
+     "verdict": "Non.",
+     "texte": "On y croise des nobles, des écrivains et des financiers, unis par l’art de la conversation. Mais ni paysan ni ouvrier. L’opinion se forme aussi dans les cafés, les loges maçonniques et les cabinets de lecture, où l’on peut lire sans acheter."
+    }
+   ]
+  },
+  {
+   "titre": "Les ports, entre fortune et crime",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1716**, le roi autorise cinq ports, dont **Nantes** et **Bordeaux**, à pratiquer la traite. Protégés par l’[[Exclusif|exclusif]], les [[négociants|negociant]] vendent dans toute l’Europe le sucre et le café de **Saint-Domingue**. Cette île produit alors plus de sucre que toute autre colonie, avec près de 500 000 esclaves en 1789."
+    },
+    {
+     "type": "figure",
+     "titre": "Les grands ports négriers français",
+     "src": "assets/lecons/2de/ports-negriers.svg",
+     "alt": "Carte. Nantes, de loin la première avec environ 1 400 expéditions, puis La Rochelle, Bordeaux, Le Havre et Saint-Malo.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Chiffres arrondis, XVIIIe siècle, d’après le répertoire de Jean Mettas.",
+     "questions": [
+      [
+       "Quel port domine ?",
+       "Nantes, avec plus de quatre expéditions sur dix. Bordeaux s’enrichit surtout par le commerce direct du sucre et du vin."
+      ],
+      [
+       "Pourquoi ces ports sont-ils à l’ouest ?",
+       "Ils sont tournés vers l’Atlantique, l’Afrique et les Antilles."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les façades de Bordeaux et de Nantes gardent la trace de cette richesse. ==La prospérité des ports atlantiques repose en partie sur la déportation et le travail forcé des Africains.== Au total, les navires français ont embarqué environ 1,3 million de captifs."
+    }
+   ]
+  },
+  {
+   "titre": "Une société qui craque",
+   "blocs": [
+    {
+     "type": "tableau",
+     "titre": "Trois ordres vers 1789",
+     "colonnes": [
+      "Combien ?",
+      "Ce qui change au XVIIIe siècle"
+     ],
+     "lignes": [
+      [
+       "Clergé",
+       "Environ 0,5 % de la population",
+       "De riches évêques, tous nobles ou presque, et des curés pauvres"
+      ],
+      [
+       "Noblesse",
+       "1 à 1,5 %",
+       "Certains nobles investissent dans les mines et le commerce. D’autres défendent leur rang"
+      ],
+      [
+       "Tiers état",
+       "Environ 98 %",
+       "Une bourgeoisie riche et instruite, mais écartée des honneurs"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Un bourgeois enrichi peut encore acheter un titre, mais la noblesse protège ses places. En **1781**, un règlement réserve les grades d’officier aux familles nobles depuis quatre générations. ==La société d’ordres se crispe au moment où l’argent, le talent et les idées comptent de plus en plus.== En 1789, les cahiers de doléances demandent la fin des [[privilèges|privilege]]."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les paysans supportent le poids de l’**impôt** ; ils se révoltent, comme les **Va-nu-pieds** (**1639**).",
+  "**Paris** attire et concentre richesses et misère.",
+  "Dans les **salons**, des femmes comme **Mme de Tencin** influencent les idées.",
+  "Les **ports atlantiques** s’enrichissent par le commerce colonial et la **traite**.",
+  "La **bourgeoisie** monte, les **privilèges** se crispent : la tension éclate en 1789."
+ ],
+ "quiz": [
+  {
+   "question": "Que craignent les Va-nu-pieds ?",
+   "reponses": [
+    "La gabelle",
+    "Une invasion anglaise",
+    "La fermeture des églises"
+   ],
+   "bonne": 0,
+   "explication": "Le sel les faisait vivre."
+  },
+  {
+   "question": "Que faisait Mme de Tencin pour Montesquieu ?",
+   "reponses": [
+    "Elle le cachait à la police",
+    "Elle distribuait son livre",
+    "Elle écrivait à sa place"
+   ],
+   "bonne": 1,
+   "explication": "Elle achète une grande part de la première édition."
+  },
+  {
+   "question": "Quel est le premier port négrier français ?",
+   "reponses": [
+    "Marseille",
+    "Bordeaux",
+    "Nantes"
+   ],
+   "bonne": 2,
+   "explication": "Plus de quatre expéditions françaises sur dix en partent."
+  },
+  {
+   "question": "Que décide le règlement de 1781 ?",
+   "reponses": [
+    "Supprimer la dîme",
+    "Réserver les grades d’officier à la noblesse ancienne",
+    "Ouvrir l’armée aux bourgeois"
+   ],
+   "bonne": 1,
+   "explication": "C’est un bon exemple de crispation."
+  }
+ ],
+ "ecrire": "Choisis deux personnages : un manouvrier et un négociant de Nantes. Raconte en une dizaine de lignes ce que chacun pourrait écrire dans un cahier de doléances en 1789.",
+ "evenements": [
+  "s4_14",
+  "s4_15",
+  "s4_16",
+  "s4_17",
+  "s4_9"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Madeleine Foisil, La Révolte des Nu-Pieds et les révoltes normandes de 1639, PUF, 1970.",
+  "Arlette Farge et Jacques Revel, Logiques de la foule. L’affaire des enlèvements d’enfants, Paris 1750, Hachette, 1988.",
+  "Jean Mettas, Répertoire des expéditions négrières françaises au XVIIIe siècle."
+ ]
+}

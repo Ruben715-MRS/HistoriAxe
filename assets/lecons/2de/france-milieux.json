@@ -1,0 +1,235 @@
+{
+ "id": "france-milieux",
+ "classe": "2de",
+ "matiere": "geographie",
+ "theme": "Sociétés et environnements : des équilibres fragiles",
+ "titre": "La France : des milieux entre valorisation et protection",
+ "resume": "Littoraux, montagnes, forêts et outre-mer : habiter, exploiter et protéger ne vont pas toujours ensemble.",
+ "question": "Comment la France peut-elle utiliser ses milieux sans les détruire ?",
+ "accroche": "**Soulac-sur-Mer, Gironde, février 2023.** Une pelleteuse arrache le dernier balcon du **Signal**. En 1967, cet immeuble de quatre étages se dressait à deux cents mètres de l’océan. Ses acheteurs avaient rêvé de « la mer pour horizon ». Elle est venue à eux. En 2014, le vide n’était plus qu’à neuf mètres : on a évacué les soixante-dix-huit logements en quelques semaines.",
+ "mots": {
+  "milieu": {
+   "mot": "Milieu",
+   "def": "Espace où des éléments naturels et des sociétés agissent les uns sur les autres."
+  },
+  "trait": {
+   "mot": "Trait de côte",
+   "def": "Limite entre la terre et la mer. Il bouge sans cesse."
+  },
+  "artificialisation": {
+   "mot": "Artificialisation",
+   "def": "Transformation d’un sol naturel ou agricole en route, bâtiment ou parking."
+  },
+  "parcnational": {
+   "mot": "Parc national",
+   "def": "Territoire très protégé par l’État. Dans son cœur, presque tout aménagement est interdit."
+  },
+  "parcregional": {
+   "mot": "Parc naturel régional",
+   "def": "Territoire rural habité dont les communes s’engagent à protéger la nature en développant l’économie."
+  },
+  "biodiversite": {
+   "mot": "Biodiversité",
+   "def": "Diversité des espèces, des gènes et des milieux de vie."
+  },
+  "valorisation": {
+   "mot": "Valorisation",
+   "def": "Mise en valeur d’un milieu pour en tirer des revenus ou des usages."
+  },
+  "recul": {
+   "mot": "Recul stratégique",
+   "def": "Choix de déplacer des bâtiments menacés plutôt que de les défendre contre la mer."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1963",
+   "texte": "Premier parc national, la Vanoise"
+  },
+  {
+   "date": "1986",
+   "texte": "Loi Littoral"
+  },
+  {
+   "date": "33,5 %",
+   "texte": "Part du territoire en aires protégées (2025)"
+  },
+  {
+   "date": "1,6 %",
+   "texte": "Part de l’Hexagone sous protection forte (2026)"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une grande variété de milieux",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Plaines océaniques, Alpes, Méditerranée, forêt amazonienne, volcans, atolls : avec ses outre-mer, la France est présente sous presque tous les climats. Ils abritent environ 80 % de sa [[biodiversité|biodiversite]]. ==Aucun [[milieu|milieu]] français n’est vraiment naturel : tous ont été façonnés par des siècles d’activités humaines.== Le bocage, les alpages et même la forêt des Landes, plantée au XIXe siècle, sont des œuvres humaines."
+    },
+    {
+     "type": "p",
+     "texte": "Les milieux rapportent. La [[valorisation|valorisation]] passe par l’agriculture, le bois, la pêche, l’énergie et surtout le tourisme. Les Alpes comptent parmi les premiers domaines skiables du monde. Mais les usages se heurtent : le skieur, l’éleveur, le randonneur et le bouquetin ne demandent pas la même montagne."
+    }
+   ]
+  },
+  {
+   "titre": "Des milieux fragiles et exposés",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Environ 20 % du littoral de l’Hexagone recule. La mer reprend le sable, et l’homme a parfois aggravé les choses en bâtissant sur les dunes. ==Le recul du [[trait de côte|trait]] oblige à choisir : défendre avec des digues, laisser faire, ou déplacer les bâtiments.== Le [[recul stratégique|recul]] coûte cher et fait mal, comme à Soulac."
+    },
+    {
+     "type": "p",
+     "texte": "Environ un habitant sur quatre vit en zone inondable. En février **2010**, la tempête **Xynthia** tue 47 personnes, dont 29 à **La Faute-sur-Mer**. Un lotissement avait été construit derrière une digue, dans une cuvette que les anciens savaient dangereuse. L’[[artificialisation|artificialisation]] des sols aggrave encore le ruissellement."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Des noms qui prévenaient",
+     "texte": "Un lieu-dit garde la mémoire de l’eau. « La Palud » vient du latin palus, le marais. Une « noue » est une terre humide, une « grève » un rivage de sable. On a souvent bâti là des lotissements aux noms de fleurs. Avant d’acheter une maison, lis donc une vieille carte.",
+     "fiabilite": "L’origine de ces mots est bien établie. Un nom ne prouve pas le danger, mais il invite à vérifier."
+    }
+   ]
+  },
+  {
+   "titre": "Protéger : comment, et jusqu’où ?",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Les onze parcs nationaux",
+     "src": "assets/lecons/2de/parcs.svg",
+     "alt": "Carte des parcs nationaux. Huit sont dans l’Hexagone, surtout dans les montagnes du Sud et en Méditerranée. Trois sont outre-mer : Guadeloupe, Guyane, La Réunion.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Points placés au centre approximatif des parcs.",
+     "questions": [
+      [
+       "Où sont surtout les parcs de l’Hexagone ?",
+       "Dans les montagnes et au bord de la Méditerranée, là où la nature est remarquable et la population peu dense."
+      ],
+      [
+       "Que manque-t-il au nord ?",
+       "Les plaines du Nord et de l’Ouest n’ont aucun parc national. Le plus récent, en Champagne et Bourgogne, protège une forêt de plaine depuis 2019."
+      ]
+     ]
+    },
+    {
+     "type": "tableau",
+     "titre": "Plusieurs niveaux de protection",
+     "colonnes": [
+      "Qui décide ?",
+      "Ce qu’il permet"
+     ],
+     "lignes": [
+      [
+       "[[Parc national|parcnational]]",
+       "L’État",
+       "Protection très forte dans le cœur, plus souple autour"
+      ],
+      [
+       "[[Parc naturel régional|parcregional]]",
+       "Les régions et les communes",
+       "Concilier habitants, activités et nature. Pas d’interdiction de chasser"
+      ],
+      [
+       "Réserve naturelle",
+       "L’État ou la région",
+       "Protéger un site précis"
+      ],
+      [
+       "Conservatoire du littoral",
+       "Un établissement public créé en 1975",
+       "Acheter des terrains pour qu’on n’y construise jamais"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Au total, un tiers du territoire est en aire protégée. Le chiffre est flatteur. ==Il y a un écart immense entre les espaces classés, un tiers du territoire, et ceux de l’Hexagone sous protection forte, 1,6 %.== Près des trois quarts des zones de protection forte se trouvent dans les **Terres australes et antarctiques**, presque vides d’hommes."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Protéger un milieu, c’est en exclure les hommes.",
+     "verdict": "Pas forcément.",
+     "texte": "Certaines espèces disparaissent quand l’homme s’en va : sans troupeaux, les prairies de montagne se couvrent de forêt. Mais trop de visiteurs abîment aussi. Dans les Calanques, près de Marseille, il faut désormais réserver l’été pour descendre à la crique de Sugiton."
+    }
+   ]
+  },
+  {
+   "titre": "Aménager avec le milieu",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La **loi Littoral** de 1986 interdit de construire dans une bande de cent mètres le long du rivage, hors des villes. La loi de 2021 vise le « zéro artificialisation nette » en **2050** : bétonner ici obligerait à rendre un sol à la nature ailleurs. Maires et agriculteurs en débattent vivement."
+    },
+    {
+     "type": "p",
+     "texte": "En montagne, l’enneigement diminue. Des stations basses ferment leurs pistes et cherchent autre chose : vélo, randonnée, bien-être. ==S’adapter au changement climatique, c’est accepter que certains usages d’un milieu disparaissent.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Des canons à neige ?",
+     "texte": "Une station de moyenne montagne perd ses skieurs. Elle veut creuser une retenue d’eau pour fabriquer de la neige. Des habitants s’y opposent : l’eau manque en été.",
+     "question": "Quels sont les acteurs, et leurs arguments ?",
+     "reponse": "Les commerçants et la mairie défendent des centaines d’emplois. Les agriculteurs et les associations défendent l’eau et une zone humide. Le juge peut être saisi. À long terme, la question est de savoir si l’investissement servira encore dans vingt ans."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les **milieux** français sont variés, et façonnés par l’homme.",
+  "Ils sont exposés : **érosion**, **inondations**, réchauffement.",
+  "**11 parcs nationaux** et des parcs naturels régionaux : la protection a plusieurs degrés.",
+  "Un tiers du territoire est protégé, mais très peu l’est **fortement** dans l’Hexagone.",
+  "Aménager, c’est arbitrer entre **valorisation** et **protection**."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi le Signal a-t-il été évacué ?",
+   "reponses": [
+    "Un incendie",
+    "L’érosion de la côte",
+    "Une faillite"
+   ],
+   "bonne": 1,
+   "explication": "La mer s’était rapprochée de près de deux cents mètres."
+  },
+  {
+   "question": "Quel espace est protégé le plus strictement ?",
+   "reponses": [
+    "Le parc naturel régional",
+    "La station balnéaire",
+    "Le cœur d’un parc national"
+   ],
+   "bonne": 2,
+   "explication": "Presque tout aménagement y est interdit."
+  },
+  {
+   "question": "Où se trouvent surtout les zones de protection forte françaises ?",
+   "reponses": [
+    "Dans les Terres australes et antarctiques",
+    "En Île-de-France",
+    "En Bretagne"
+   ],
+   "bonne": 0,
+   "explication": "Cela relativise les bons chiffres nationaux."
+  },
+  {
+   "question": "À quoi sert le Conservatoire du littoral ?",
+   "reponses": [
+    "À construire des digues",
+    "À gérer les ports",
+    "À acheter des rivages pour les préserver"
+   ],
+   "bonne": 2,
+   "explication": "Ces terrains deviennent impossibles à revendre."
+  }
+ ],
+ "ecrire": "Choisis un milieu français que tu connais. Dessine un schéma simple avec sa légende : les usages, les menaces et les protections. Rédige ensuite trois phrases d’explication.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Sociétés et environnements : des équilibres fragiles », classe de 2de.",
+  "Service des données et études statistiques (SDES), protection forte au 1er janvier 2026.",
+  "Ministère de la Transition écologique, stratégie pour les aires protégées."
+ ]
+}

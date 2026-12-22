@@ -1,0 +1,256 @@
+{
+ "id": "etats-unis-naissance",
+ "classe": "2de",
+ "matiere": "histoire",
+ "theme": "L’État à l’époque moderne : France et Angleterre",
+ "titre": "La naissance des États-Unis",
+ "resume": "Treize colonies se révoltent au nom des libertés anglaises et inventent une république.",
+ "question": "En quoi les États-Unis inventent-ils un nouveau régime, et qui en est exclu ?",
+ "accroche": "**New York, 30 avril 1789.** Un homme très grand, en costume brun de drap américain, prête serment sur un balcon. **George Washington** est le premier président des États-Unis. Au Sénat, on se dispute sur la façon de s’adresser à lui. Le vice-président propose « Son Altesse ». On choisit finalement : « Monsieur le Président ». Cinq jours plus tard, à Versailles, Louis XVI ouvre les états généraux.",
+ "image": {
+  "src": "assets/portraits/pan_us_washington.jpg",
+  "alt": "Portrait de George Washington par Gilbert Stuart : cheveux blancs, habit noir et cravate de dentelle"
+ },
+ "mots": {
+  "colonie": {
+   "mot": "Colonie",
+   "def": "Territoire dirigé et exploité par un pays étranger."
+  },
+  "boycott": {
+   "mot": "Boycott",
+   "def": "Refus collectif d’acheter des produits pour faire pression."
+  },
+  "insurges": {
+   "mot": "Insurgents",
+   "def": "Nom donné aux colons révoltés contre le roi d’Angleterre."
+  },
+  "constitution": {
+   "mot": "Constitution",
+   "def": "Texte qui fixe l’organisation des pouvoirs d’un État."
+  },
+  "federal": {
+   "mot": "État fédéral",
+   "def": "État où le pouvoir est partagé entre un gouvernement central et des États qui gardent leurs lois."
+  },
+  "separation": {
+   "mot": "Séparation des pouvoirs",
+   "def": "Principe qui confie à des organes différents le soin de faire la loi, de l’appliquer et de juger."
+  },
+  "amendement": {
+   "mot": "Amendement",
+   "def": "Modification ajoutée à une constitution."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1763",
+   "texte": "Traité de Paris : la France perd le Canada"
+  },
+  {
+   "date": "1773",
+   "texte": "Boston Tea Party"
+  },
+  {
+   "date": "4 juillet 1776",
+   "texte": "Déclaration d’indépendance"
+  },
+  {
+   "date": "1778",
+   "texte": "Alliance avec la France"
+  },
+  {
+   "date": "1783",
+   "texte": "Indépendance reconnue"
+  },
+  {
+   "date": "1787",
+   "texte": "Constitution"
+  },
+  {
+   "date": "1789",
+   "texte": "Washington président"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des sujets anglais en colère",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1763**, le Royaume-Uni sort vainqueur de la guerre de **Sept Ans**, mais ruiné. Il demande aux treize [[colonies|colonie]] d’Amérique de payer une part de la note : taxes sur le papier timbré, puis sur le thé. Il leur interdit aussi de s’installer à l’ouest des Appalaches, sur les terres indiennes."
+    },
+    {
+     "type": "p",
+     "texte": "Les colons se réclament des libertés anglaises : aucun impôt sans l’accord de représentants. Or ils n’ont pas de députés à Londres. ==La révolte américaine naît d’un principe anglais : pas de taxation sans représentation.== Ils organisent un [[boycott|boycott]]. En décembre **1773**, à **Boston**, des hommes déguisés en Indiens jettent 342 caisses de thé à la mer."
+    },
+    {
+     "type": "figure",
+     "titre": "Les treize colonies en 1775",
+     "src": "assets/lecons/2de/treize-colonies.svg",
+     "alt": "Carte de l’est de l’Amérique du Nord. Les treize colonies longent l’Atlantique, de la région de Boston à la Géorgie. Villes et batailles : Boston, Saratoga, Philadelphie, Yorktown.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Limites approchées, d’après les États actuels.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "Les treize colonies"
+      },
+      {
+       "couleur": "#B4531A",
+       "texte": "Grandes batailles"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi Yorktown est-elle décisive ?",
+       "En 1781, l’armée anglaise y est encerclée, sur terre par Washington et Rochambeau, en mer par la flotte française. Elle se rend."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "L’indépendance, avec l’aide de la France",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les combats commencent en **1775**. Le **4 juillet 1776**, à **Philadelphie**, le Congrès adopte la **Déclaration d’indépendance**, rédigée surtout par **Thomas Jefferson**. Elle doit beaucoup à Locke."
+    },
+    {
+     "type": "citation",
+     "texte": "Tous les hommes sont créés égaux ; ils sont doués par leur Créateur de certains droits inaliénables ; parmi ces droits se trouvent la vie, la liberté et la recherche du bonheur.",
+     "source": "Déclaration d’indépendance, 4 juillet 1776"
+    },
+    {
+     "type": "p",
+     "texte": "Les [[Insurgents|insurges]] manquent de tout. Après leur victoire à **Saratoga**, la France, qui veut sa revanche sur 1763, s’allie à eux en **1778**. **La Fayette** s’est engagé dès 1777. L’aide française, en argent, en soldats et en navires, est décisive. En **1783**, Londres reconnaît l’indépendance. ==La France monarchique a aidé à naître une république, et s’y est ruinée : sa dette conduit à la crise de 1789.=="
+    }
+   ]
+  },
+  {
+   "titre": "Une république à inventer",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Comment unir treize États jaloux de leurs droits ? En **1787**, une [[Constitution|constitution]] crée un [[État fédéral|federal]] et applique la [[séparation des pouvoirs|separation]]. ==La Constitution américaine organise des pouvoirs qui se surveillent : aucun ne peut gouverner seul.== Dix [[amendements|amendement]], en **1791**, garantissent la liberté de religion, de parole et de la presse."
+    },
+    {
+     "type": "tableau",
+     "titre": "Des pouvoirs et des contre-pouvoirs",
+     "colonnes": [
+      "Son rôle",
+      "Comment les autres le freinent"
+     ],
+     "lignes": [
+      [
+       "Le président",
+       "Il applique les lois et commande l’armée. Élu pour quatre ans",
+       "Le Congrès peut le destituer et refuser son budget"
+      ],
+      [
+       "Le Congrès (Sénat et Chambre des représentants)",
+       "Il vote les lois, l’impôt et la guerre",
+       "Le président peut opposer son veto"
+      ],
+      [
+       "La Cour suprême",
+       "Elle juge en dernier recours",
+       "Ses juges sont nommés par le président, avec l’accord du Sénat"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "**Washington** est élu à l’unanimité des grands électeurs. Il pourrait garder le pouvoir. Il part en **1797**, après deux mandats. Un chef vainqueur qui rentre chez lui : l’Europe s’en étonne, et l’usage tiendra jusqu’en 1940."
+    }
+   ]
+  },
+  {
+   "titre": "« Tous les hommes » : vraiment ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En 1790, le pays compte 3,9 millions d’habitants, dont près de 700 000 **esclaves**. La Constitution n’écrit pas le mot, mais elle protège l’esclavage. Chaque esclave y compte pour trois cinquièmes d’un homme libre dans le calcul des sièges des États du Sud. Les **Indiens** ne sont pas citoyens. Le vote revient surtout à des hommes blancs propriétaires."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La femme qui échappa au président",
+     "texte": "Ona Judge était l’esclave de Martha Washington. En mai 1796, à Philadelphie, apprenant qu’on allait l’offrir en cadeau de mariage, elle s’enfuit pendant que la famille dînait. Le président la fit rechercher pendant des années, en vain. À plus de soixante-dix ans, pauvre, elle déclara à un journaliste qu’elle ne regrettait rien : elle était libre.",
+     "fiabilite": "Attesté : l’avis de recherche, des lettres de Washington et deux entretiens parus dans les années 1840."
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’abolition de l’esclavage était impensable à cette époque.",
+     "verdict": "Non.",
+     "texte": "Le Vermont l’interdit dès 1777, et plusieurs États du Nord suivent. Des Noirs américains envoient des pétitions qui citent la Déclaration d’indépendance. En 1776, Abigail Adams écrit à son mari, futur président, de ne pas oublier les femmes. Dès 1776, les exclus retournent la Déclaration contre ceux qui l’ont écrite."
+    },
+    {
+     "type": "p",
+     "texte": "==La révolution américaine proclame des droits universels, mais ne les accorde qu’à une partie des habitants.== Cette contradiction conduira à la guerre civile de 1861."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les colons refusent l’**impôt sans représentation**.",
+  "**4 juillet 1776** : **Déclaration d’indépendance**, inspirée de Locke.",
+  "L’alliance **française** (**1778**) est décisive ; elle ruine la monarchie.",
+  "**1787** : une **constitution**, un **État fédéral**, des **pouvoirs séparés**.",
+  "**Esclaves**, **Indiens** et **femmes** sont exclus de cette liberté."
+ ],
+ "quiz": [
+  {
+   "question": "Que reprochent les colons au Parlement de Londres ?",
+   "reponses": [
+    "De leur refuser le thé",
+    "De les taxer alors qu’ils n’y sont pas représentés",
+    "De vendre les colonies à la France"
+   ],
+   "bonne": 1,
+   "explication": "Ils s’appuient sur un vieux principe anglais."
+  },
+  {
+   "question": "Quel est l’intérêt de la France en 1778 ?",
+   "reponses": [
+    "Affaiblir l’Angleterre",
+    "Répandre la démocratie",
+    "Conquérir New York"
+   ],
+   "bonne": 0,
+   "explication": "Louis XVI veut effacer la défaite de 1763."
+  },
+  {
+   "question": "Qui peut opposer son veto à une loi ?",
+   "reponses": [
+    "La Cour suprême",
+    "Le Sénat",
+    "Le président"
+   ],
+   "bonne": 2,
+   "explication": "Le Congrès peut passer outre avec une majorité des deux tiers."
+  },
+  {
+   "question": "Combien d’esclaves compte le pays en 1790 ?",
+   "reponses": [
+    "Aucun",
+    "Près de 700 000",
+    "Plus de 5 millions"
+   ],
+   "bonne": 1,
+   "explication": "C’est presque un habitant sur cinq."
+  }
+ ],
+ "ecrire": "La naissance des États-Unis est-elle une révolution pour tous ? Écris un paragraphe argumenté qui utilise la Déclaration d’indépendance et l’histoire d’Ona Judge.",
+ "evenements": [
+  "s3_16",
+  "s4_6",
+  "s4_7",
+  "s4_8"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « L’État à l’époque moderne : France et Angleterre », classe de 2de.",
+  "Déclaration d’indépendance des États-Unis, 1776 (traduction).",
+  "Erica Armstrong Dunbar, Never Caught. The Washingtons’ Relentless Pursuit of Their Runaway Slave, Ona Judge, 2017.",
+  "Image d’ouverture : George Washington, par Gilbert Stuart, 1803 (domaine public)."
+ ]
+}

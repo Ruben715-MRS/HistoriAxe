@@ -1,0 +1,215 @@
+{
+ "id": "tourisme-monde",
+ "classe": "2de",
+ "matiere": "geographie",
+ "theme": "Des mobilités généralisées",
+ "titre": "Les mobilités touristiques internationales",
+ "resume": "1,5 milliard de voyages par an : une richesse, une pression et une activité très fragile.",
+ "question": "Le tourisme transforme-t-il les lieux qu’il fait vivre ?",
+ "accroche": "**Machu Picchu, Pérou.** Pour voir la cité inca au lever du soleil, il faut réserver des mois à l’avance, choisir un circuit, une heure, et ne pas revenir en arrière. Dans les années 1980, on s’y promenait librement. En **2020**, puis en **2023**, le site s’est retrouvé vide d’un coup : une pandémie, puis une crise politique. Des guides sans travail sont retournés cultiver la terre.",
+ "mots": {
+  "touriste": {
+   "mot": "Touriste",
+   "def": "Personne qui passe au moins une nuit hors de chez elle, pour moins d’un an, et pas pour y travailler."
+  },
+  "mise": {
+   "mot": "Mise en tourisme",
+   "def": "Transformation d’un lieu ordinaire en lieu touristique : accès, hôtels, image."
+  },
+  "hub": {
+   "mot": "Hub",
+   "def": "Grand aéroport de correspondance."
+  },
+  "surtourisme": {
+   "mot": "Surtourisme",
+   "def": "Situation où les visiteurs sont si nombreux que la vie des habitants ou le site en souffre."
+  },
+  "transition": {
+   "mot": "Transition touristique",
+   "def": "Passage d’un tourisme réservé à une élite à un tourisme de masse."
+  },
+  "recettes": {
+   "mot": "Recettes touristiques",
+   "def": "Argent dépensé par les visiteurs étrangers."
+  },
+  "senior": {
+   "mot": "Capacité de charge",
+   "def": "Nombre de visiteurs qu’un lieu peut recevoir sans se dégrader."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1,52 milliard",
+   "texte": "Arrivées internationales en 2025"
+  },
+  {
+   "date": "25 millions",
+   "texte": "Arrivées en 1950"
+  },
+  {
+   "date": "102 millions",
+   "texte": "Visiteurs étrangers en France en 2025"
+  },
+  {
+   "date": "19,6 millions",
+   "texte": "Visiteurs à Dubaï en 2025"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un phénomène de masse, mais pas pour tous",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le mot vient du « Grand Tour », le voyage des jeunes aristocrates anglais au XVIIIe siècle. Congés payés, voiture, avions bon marché et Internet ont tout changé. ==Le nombre d’arrivées de [[touristes|touriste]] internationaux a été multiplié par soixante depuis 1950.== Pourtant, une grande majorité des humains n’a jamais pris l’avion."
+    },
+    {
+     "type": "p",
+     "texte": "Les classes moyennes des pays émergents entrent à leur tour dans la [[transition touristique|transition]]. Les Chinois sont devenus de très gros voyageurs. Et l’on oublie souvent le tourisme **domestique**, dans son propre pays : il est bien plus massif que l’autre."
+    },
+    {
+     "type": "figure",
+     "titre": "Les sept premières destinations en 2025",
+     "src": "assets/lecons/2de/destinations.svg",
+     "alt": "Carte du monde. France 102 millions d’arrivées, Espagne 97, États-Unis 68, Turquie 62, Italie 61, Mexique 48, Japon 43.",
+     "credit": "Fond : Natural Earth. Données provisoires : ONU Tourisme et offices nationaux, 2025.",
+     "questions": [
+      [
+       "Quelle région domine ?",
+       "L’Europe reçoit environ la moitié des touristes du monde. Les distances y sont courtes, les frontières ouvertes et le patrimoine dense."
+      ],
+      [
+       "La France est première pour les arrivées. L’est-elle pour l’argent dépensé ?",
+       "Non. L’Espagne reçoit 105 milliards d’euros, la France 77,5. Beaucoup de visiteurs ne font que traverser la France."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Étude de cas : Dubaï, une destination inventée",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Il y a soixante ans, **Dubaï** était un port de pêcheurs de perles. Son pétrole est rare. L’émir mise donc sur les échanges et l’image. Tout est spectaculaire : la tour **Burj Khalifa** (828 m), des îles artificielles, une piste de ski dans un centre commercial. C’est une [[mise en tourisme|mise]] volontaire, menée par l’État. La compagnie **Emirates** en a fait un [[hub|hub]] entre l’Europe et l’Asie."
+    },
+    {
+     "type": "p",
+     "texte": "En **2025**, la ville accueille un record de 19,6 millions de visiteurs, cinq fois sa population. Tout repose sur le travail de migrants d’Asie du Sud, souvent mal payés et mal protégés, et sur une énorme dépense d’eau dessalée et d’électricité."
+    },
+    {
+     "type": "p",
+     "texte": "Puis la guerre arrive. À la fin de février **2026**, un conflit éclate avec l’**Iran**, et des attaques touchent le Golfe. Les vols sont déroutés, les hôtels se vident. Entre janvier et août, Dubaï reçoit près de 45 % de visiteurs en moins. ==Le tourisme est une richesse fragile : une guerre, une épidémie ou une rumeur peut la faire disparaître en quelques jours.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "L’île qui coule sur le papier",
+     "texte": "Au large de Dubaï, « The World » devait dessiner une carte du monde avec environ trois cents îles de sable. Chacun pourrait acheter « sa » France ou « son » Brésil. Le chantier commence en 2003, la crise de 2008 l’arrête. Vingt ans après, la plupart des îles sont toujours vides, et le sable bouge avec les courants. Vues d’avion, elles restent superbes.",
+     "fiabilite": "Attesté par les images satellites. L’entreprise a démenti que les îles s’enfoncent."
+    }
+   ]
+  },
+  {
+   "titre": "Des lieux transformés",
+   "blocs": [
+    {
+     "type": "tableau",
+     "titre": "Les deux faces du tourisme",
+     "colonnes": [
+      "Ce qu’il apporte",
+      "Ce qu’il coûte"
+     ],
+     "lignes": [
+      [
+       "Économie",
+       "Des emplois et des [[recettes|recettes]]",
+       "Des emplois saisonniers, une dépendance"
+      ],
+      [
+       "Société",
+       "Des rencontres, des traditions remises en valeur",
+       "Hausse des loyers, folklore pour touristes"
+      ],
+      [
+       "Environnement",
+       "De l’argent pour protéger des sites",
+       "Eau, déchets, et environ 8 % des émissions de gaz à effet de serre"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "À **Venise**, il reste moins de 50 000 habitants dans le centre historique, contre 175 000 en 1951. Certains jours, les visiteurs sont plus nombreux qu’eux. Depuis **2024**, la ville fait payer l’entrée à la journée, à certaines dates. ==Le [[surtourisme|surtourisme]] n’est pas seulement une question de nombre, mais de concentration : les mêmes lieux, les mêmes jours, les mêmes photos.=="
+    },
+    {
+     "type": "p",
+     "texte": "Les réponses sont connues : réservations, quotas selon la [[capacité de charge|senior]], taxes, limites aux locations de courte durée, trains plutôt qu’avions. Le **Bhoutan** a choisi d’accueillir peu de visiteurs, en leur demandant une taxe de cent dollars par jour. Ce choix protège le pays, et réserve le voyage aux plus aisés."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Voyager « durable », c’est partir dans un lieu sauvage.",
+     "verdict": "Souvent, c’est l’inverse.",
+     "texte": "Un vol lointain vers une réserve naturelle pollue plus qu’un séjour en ville en train. L’essentiel des émissions d’un voyage vient du transport. Partir moins loin, plus longtemps et hors saison change davantage que réutiliser sa serviette à l’hôtel."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1,52 milliard** d’arrivées en 2025 ; l’**Europe** en reçoit la moitié environ.",
+  "La **France** est première pour les arrivées, l’Espagne la devance pour les recettes.",
+  "**Dubaï** : une mise en tourisme voulue par l’État, avec un hub aérien.",
+  "Le tourisme est **fragile** : guerres, épidémies, crises politiques.",
+  "Le **surtourisme** pousse à limiter et à mieux répartir les visiteurs."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle condition fait d’un voyageur un touriste ?",
+   "reponses": [
+    "Prendre l’avion",
+    "Changer de continent",
+    "Passer au moins une nuit hors de chez lui"
+   ],
+   "bonne": 2,
+   "explication": "La distance ne compte pas."
+  },
+  {
+   "question": "Sur quoi Dubaï a-t-elle bâti son tourisme ?",
+   "reponses": [
+    "Une décision de l’État et un grand aéroport",
+    "Un vieux centre médiéval",
+    "Un climat frais"
+   ],
+   "bonne": 0,
+   "explication": "Le lieu a été presque entièrement créé pour cela."
+  },
+  {
+   "question": "Pourquoi l’Espagne gagne-t-elle plus que la France ?",
+   "reponses": [
+    "Elle reçoit plus de visiteurs",
+    "Ses visiteurs y restent et y dépensent davantage",
+    "Ses hôtels appartiennent à l’État"
+   ],
+   "bonne": 1,
+   "explication": "Beaucoup d’étrangers ne font que passer par la France."
+  },
+  {
+   "question": "Que fait Venise depuis 2024 ?",
+   "reponses": [
+    "Elle interdit les gondoles",
+    "Elle ferme en été",
+    "Elle fait payer l’entrée certains jours"
+   ],
+   "bonne": 2,
+   "explication": "La taxe vise les visiteurs à la journée."
+  }
+ ],
+ "ecrire": "Tu diriges l’office de tourisme d’un site saturé. Propose trois mesures, explique qui y gagne et qui y perd, et choisis celle que tu appliquerais en premier.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Des mobilités généralisées », classe de 2de.",
+  "ONU Tourisme, Baromètre 2026.",
+  "Atout France, bilan touristique 2025.",
+  "Dubai Department of Economy and Tourism, 2025 ; presse internationale pour l’année 2026."
+ ]
+}

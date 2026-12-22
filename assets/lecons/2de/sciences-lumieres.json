@@ -1,0 +1,240 @@
+{
+ "id": "sciences-lumieres",
+ "classe": "2de",
+ "matiere": "histoire",
+ "theme": "Dynamiques et ruptures dans les sociétés des XVIIe et XVIIIe siècles",
+ "titre": "Les Lumières et le développement des sciences",
+ "resume": "Observer, mesurer, expérimenter : une nouvelle façon de comprendre le monde, et bientôt de le critiquer.",
+ "question": "Comment l’esprit scientifique change-t-il l’Europe des XVIIe et XVIIIe siècles ?",
+ "accroche": "**Rome, 22 juin 1633.** Un savant de soixante-neuf ans s’agenouille devant les juges de l’Inquisition. **Galilée** lit le texte qu’on lui a préparé : il abjure, maudit et déteste l’erreur selon laquelle la Terre tourne. Son livre est interdit, et il finira sa vie enfermé chez lui. On raconte qu’il aurait murmuré : « Et pourtant, elle tourne. » Il ne l’a sans doute pas dit. Mais il l’avait déjà montré.",
+ "image": {
+  "src": "assets/portraits/pan_it_galilee.jpg",
+  "alt": "Portrait de Galilée âgé, longue barbe grise et col blanc, le regard tourné vers le haut"
+ },
+ "mots": {
+  "heliocentrisme": {
+   "mot": "Héliocentrisme",
+   "def": "Idée que les planètes, dont la Terre, tournent autour du Soleil."
+  },
+  "experimentale": {
+   "mot": "Méthode expérimentale",
+   "def": "Manière de prouver : on observe, on propose une explication, puis on la teste par une expérience que d’autres peuvent refaire."
+  },
+  "academie": {
+   "mot": "Académie",
+   "def": "Société de savants ou de lettrés, souvent protégée par un roi."
+  },
+  "encyclopedie": {
+   "mot": "Encyclopédie",
+   "def": "Ouvrage qui rassemble tous les savoirs d’une époque."
+  },
+  "physiocrates": {
+   "mot": "Physiocrates",
+   "def": "Penseurs français du XVIIIe siècle pour qui la richesse vient de la terre et qui veulent libérer le commerce des grains."
+  },
+  "lumieres": {
+   "mot": "Lumières",
+   "def": "Mouvement d’idées du XVIIIe siècle qui veut éclairer les hommes par la raison."
+  },
+  "vapeur": {
+   "mot": "Machine à vapeur",
+   "def": "Machine qui transforme la force de la vapeur d’eau en mouvement."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1609 à 1610",
+   "texte": "Galilée observe le ciel à la lunette"
+  },
+  {
+   "date": "1633",
+   "texte": "Condamnation de Galilée"
+  },
+  {
+   "date": "1666",
+   "texte": "Académie royale des sciences, à Paris"
+  },
+  {
+   "date": "1687",
+   "texte": "Newton : la gravitation universelle"
+  },
+  {
+   "date": "1712",
+   "texte": "Machine à vapeur de Newcomen"
+  },
+  {
+   "date": "1751",
+   "texte": "Premier volume de l’Encyclopédie"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une révolution dans la manière de prouver",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1609**, **Galilée** tourne vers le ciel une lunette qu’il a améliorée. Il voit des montagnes sur la Lune et quatre satellites autour de Jupiter. Tout ne tourne donc pas autour de la Terre. L’[[héliocentrisme|heliocentrisme]] de Copernic cesse d’être une simple hypothèse de calcul."
+    },
+    {
+     "type": "p",
+     "texte": "==Avec Galilée, l’observation et la mesure l’emportent sur l’autorité des anciens livres.== La nature, dit-il, est écrite en langage mathématique. Cette [[méthode expérimentale|experimentale]] triomphe avec **Isaac Newton**. En **1687**, une seule loi, la **gravitation**, explique la chute d’une pomme et la course de la Lune."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Galilée, c’est la science contre la religion.",
+     "verdict": "Le conflit est réel, mais plus compliqué.",
+     "texte": "Galilée est un catholique sincère, et le pape Urbain VIII l’a d’abord admiré. L’Église défend sa lecture de la Bible, mais aussi son autorité, en pleine lutte contre les protestants. Et Galilée manquait encore d’une preuve définitive. En 1992, le pape Jean-Paul II a reconnu les erreurs commises."
+    }
+   ]
+  },
+  {
+   "titre": "Des savants en réseau",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les rois comprennent que la science est utile. Londres a sa **Royal Society**, Paris son [[Académie|academie]] royale des sciences, fondée par Colbert en **1666**. Les savants publient des journaux, s’écrivent et répètent leurs expériences en public. ==Au XVIIIe siècle, la science devient une affaire collective, financée par les États et suivie par un public passionné.=="
+    },
+    {
+     "type": "p",
+     "texte": "**Émilie du Châtelet** (1706-1749) est l’une des meilleures physiciennes de son temps. Elle traduit et commente **Newton** en français, et vérifie ses calculs. Les académies et les collèges restent pourtant fermés aux femmes. Elle paie donc des mathématiciens pour ses leçons."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un concours en secret",
+     "texte": "En 1737, l’Académie des sciences met au concours la nature du feu. Voltaire, compagnon d’Émilie du Châtelet, y travaille chez elle, à Cirey. Elle n’est pas d’accord avec lui. Elle rédige donc son propre mémoire, la nuit, sans le lui dire. Aucun des deux ne gagne. Mais l’Académie imprime les deux textes. Le sien suppose que la lumière et la chaleur ont une même cause.",
+     "fiabilite": "Attesté par ses lettres à Maupertuis et par la publication de l’Académie."
+    },
+    {
+     "type": "p",
+     "texte": "Elle meurt en **1749**, à quarante-deux ans, quelques jours après un accouchement. Elle avait déposé son manuscrit à la Bibliothèque du roi. Sa traduction de Newton est encore celle que lisent les francophones."
+    }
+   ]
+  },
+  {
+   "titre": "Des savoirs aux machines",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "La machine de Newcomen",
+     "src": "assets/lecons/2de/newcomen.svg",
+     "alt": "Schéma. Une chaudière envoie de la vapeur dans un cylindre. De l’eau froide la condense, l’air pousse le piston vers le bas, et le balancier actionne la pompe au fond de la mine.",
+     "credit": "Schéma simplifié : HistoriAxe.",
+     "questions": [
+      [
+       "Qu’est-ce qui fait descendre le piston ?",
+       "La vapeur, refroidie, redevient de l’eau et laisse un vide. C’est la pression de l’air extérieur qui pousse alors le piston."
+      ],
+      [
+       "À quoi sert cette machine ?",
+       "À pomper l’eau qui inonde les mines de charbon. Elle consomme beaucoup, mais elle est installée là où le charbon ne coûte presque rien."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En **1712**, **Thomas Newcomen**, un marchand d’outils anglais, installe la première [[machine à vapeur|vapeur]] vraiment utile. Des centaines suivront. En **1769**, **James Watt** la rend bien plus économe. ==La machine de Newcomen naît d’un besoin pratique : les artisans font avancer la technique autant que les savants.=="
+    }
+   ]
+  },
+  {
+   "titre": "Éclairer les esprits",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Si la nature obéit à des lois que la raison découvre, pourquoi pas la société ? Voilà le pari des [[Lumières|lumieres]]. À partir de **1751**, **Diderot** et **D’Alembert** publient l’[[Encyclopédie|encyclopedie]] : dix-sept volumes de textes, onze de planches, plus de 70 000 articles. Elle décrit les métiers avec autant de soin que la philosophie. Le pouvoir l’interdit deux fois. Elle se vend dans toute l’Europe."
+    },
+    {
+     "type": "tableau",
+     "titre": "Penser l’économie et la politique",
+     "colonnes": [
+      "Son idée",
+      "Ce qu’elle remet en cause"
+     ],
+     "lignes": [
+      [
+       "Quesnay, chef des physiocrates, 1758",
+       "La terre seule produit de la richesse. Il faut laisser circuler les grains",
+       "Les douanes intérieures et le contrôle des prix"
+      ],
+      [
+       "Rousseau, Du contrat social, 1762",
+       "Le peuple est le seul souverain",
+       "La monarchie de droit divin"
+      ],
+      [
+       "Voltaire, 1763",
+       "Tolérer toutes les religions",
+       "L’intolérance de l’Église et des tribunaux"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les [[physiocrates|physiocrates]] inspirent le ministre **Turgot**, qui libère le commerce des grains en 1774. Le prix du pain monte et des émeutes éclatent. ==Les Lumières ne forment pas un parti uni : leurs penseurs s’opposent sur le peuple, sur Dieu et sur l’économie.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Galilée** (condamné en **1633**) et **Newton** (**1687**) fondent une science de l’observation et du calcul.",
+  "Les **académies** et les journaux relient les savants d’Europe.",
+  "**Émilie du Châtelet** traduit et commente Newton, malgré l’exclusion des femmes.",
+  "**1712** : la machine de **Newcomen** pompe l’eau des mines.",
+  "L’**Encyclopédie** (**1751**) diffuse les savoirs et l’esprit critique."
+ ],
+ "quiz": [
+  {
+   "question": "Que voit Galilée autour de Jupiter ?",
+   "reponses": [
+    "Des anneaux",
+    "Des satellites",
+    "Une comète"
+   ],
+   "bonne": 1,
+   "explication": "Tout ne tourne donc pas autour de la Terre."
+  },
+  {
+   "question": "Que fait Émilie du Châtelet ?",
+   "reponses": [
+    "Elle traduit et commente Newton",
+    "Elle dirige l’Académie des sciences",
+    "Elle invente la lunette"
+   ],
+   "bonne": 0,
+   "explication": "Sa traduction reste une référence."
+  },
+  {
+   "question": "Quel problème résout la machine de Newcomen ?",
+   "reponses": [
+    "Le transport des voyageurs",
+    "L’éclairage des villes",
+    "L’eau qui envahit les mines"
+   ],
+   "bonne": 2,
+   "explication": "Le chemin de fer ne vient qu’au XIXe siècle."
+  },
+  {
+   "question": "Que veulent les physiocrates ?",
+   "reponses": [
+    "Interdire l’agriculture",
+    "Fermer les frontières",
+    "Libérer le commerce des grains"
+   ],
+   "bonne": 2,
+   "explication": "Pour eux, toute richesse vient de la terre."
+  }
+ ],
+ "ecrire": "« La science a préparé les Lumières. » Explique cette phrase en une dizaine de lignes, avec Galilée ou Newton, Émilie du Châtelet et l’Encyclopédie.",
+ "evenements": [
+  "s4_11",
+  "s4_12",
+  "s4_13",
+  "s4_4",
+  "s4_5"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Élisabeth Badinter, Madame du Châtelet, Madame d’Épinay ou l’ambition féminine au XVIIIe siècle, Flammarion, 2006.",
+  "Image d’ouverture : Galilée, par Justus Sustermans, vers 1640 (domaine public)."
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "id": "affirmation-etat",
+ "classe": "2de",
+ "matiere": "histoire",
+ "theme": "L’État à l’époque moderne : France et Angleterre",
+ "titre": "L’affirmation de l’État dans le royaume de France",
+ "resume": "De François Ier à Richelieu, le roi impose sa loi, ses impôts et sa paix à un royaume très divers.",
+ "question": "Comment le roi de France impose-t-il peu à peu son autorité à tout le royaume ?",
+ "accroche": "**Villers-Cotterêts, août 1539.** Entre deux chasses, **François Ier** signe une ordonnance de 192 articles. Elle parle de procès, de notaires, de baptêmes. Rien de spectaculaire. Pourtant, deux de ses articles s’appliquent encore aujourd’hui : la justice doit être rendue **en français**. C’est le plus ancien texte de loi toujours en vigueur dans notre pays.",
+ "image": {
+  "src": "assets/portraits/pan_fr_francois1.jpg",
+  "alt": "Portrait de François Ier par Jean Clouet, en riche costume de soie rayé d’or et de noir"
+ },
+ "mots": {
+  "ordonnance": {
+   "mot": "Ordonnance royale",
+   "def": "Loi générale décidée par le roi."
+  },
+  "office": {
+   "mot": "Office",
+   "def": "Charge publique (juge, receveur d’impôts) vendue par le roi, que son titulaire peut transmettre."
+  },
+  "intendant": {
+   "mot": "Intendant",
+   "def": "Agent nommé par le roi dans une province. Le roi peut le renvoyer quand il veut."
+  },
+  "taille": {
+   "mot": "Taille",
+   "def": "Principal impôt direct du roi. Nobles et clergé en sont exemptés pour l’essentiel."
+  },
+  "parlement": {
+   "mot": "Parlement",
+   "def": "Sous l’Ancien Régime, haute cour de justice, qui enregistre aussi les lois du roi. Ce n’est pas une assemblée élue."
+  },
+  "raison": {
+   "mot": "Raison d’État",
+   "def": "Idée que l’intérêt de l’État passe avant les règles ordinaires, y compris morales."
+  },
+  "place": {
+   "mot": "Place de sûreté",
+   "def": "Ville fortifiée laissée aux protestants par l’édit de Nantes."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1539",
+   "texte": "Ordonnance de Villers-Cotterêts"
+  },
+  {
+   "date": "1562 à 1598",
+   "texte": "Guerres de Religion"
+  },
+  {
+   "date": "1589",
+   "texte": "Avènement d’Henri IV"
+  },
+  {
+   "date": "1598",
+   "texte": "Édit de Nantes"
+  },
+  {
+   "date": "1624 à 1642",
+   "texte": "Richelieu, principal ministre"
+  },
+  {
+   "date": "1629",
+   "texte": "Paix d’Alès"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Dire la loi, dans une seule langue",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au début du XVIe siècle, le royaume compte environ 18 millions d’habitants. C’est le plus peuplé d’Europe. On y parle français, occitan, breton, picard, basque. Chaque province a ses coutumes, ses mesures, ses privilèges. ==Le roi de France règne sur une mosaïque de territoires, qu’il cherche à soumettre aux mêmes règles.=="
+    },
+    {
+     "type": "p",
+     "texte": "L’[[ordonnance|ordonnance]] de **Villers-Cotterêts**, en **1539**, va dans ce sens. Les actes de justice doivent être écrits « en langage maternel françois ». La première cible est le **latin**, que les plaideurs ne comprennent pas. L’ordonnance oblige aussi les curés à tenir un registre des baptêmes, où figurent le jour et l’heure de la naissance."
+    },
+    {
+     "type": "idee",
+     "affirmation": "En 1539, tous les Français se mettent à parler français.",
+     "verdict": "Pas du tout.",
+     "texte": "L’ordonnance vise les actes écrits, pas les conversations. En 1794 encore, une enquête de l’abbé Grégoire estime que des millions de Français ne comprennent pas la langue nationale. C’est surtout l’école du XIXe siècle qui la diffuse."
+    },
+    {
+     "type": "p",
+     "texte": "Pour gouverner, il faut des hommes. Le roi crée et vend des [[offices|office]]. On compte 4 000 à 5 000 officiers vers 1515, et environ 46 000 en 1665. L’acheteur gagne une place dans la société, le roi gagne de l’argent. Mais il ne peut plus renvoyer facilement celui qui possède sa charge."
+    }
+   ]
+  },
+  {
+   "titre": "Rétablir la paix : Henri IV et l’édit de Nantes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "À partir de **1562**, les guerres de Religion font vaciller l’État. En **1589**, **Henri III** est assassiné. Son héritier, **Henri de Navarre**, est protestant. Une moitié du royaume le refuse. Il combat, puis se convertit au catholicisme en **1593** et entre dans Paris en **1594**."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Paris vaut bien une messe ?",
+     "texte": "La phrase est si bien trouvée que tout le monde la cite. Henri IV l’aurait lancée pour expliquer sa conversion. Aucun témoin de l’époque ne l’a entendue de lui. Elle apparaît dans un pamphlet satirique du XVIIe siècle, et dans une autre bouche que la sienne. Sa conversion, elle, fut bien publique : à Saint-Denis, le 25 juillet 1593, devant une grande foule.",
+     "fiabilite": "La conversion est attestée. La phrase est très probablement inventée."
+    },
+    {
+     "type": "p",
+     "texte": "En avril **1598**, l’**édit de Nantes** met fin à trente-six ans de guerres. ==Avec l’édit de Nantes, l’État royal se place au-dessus des partis religieux et s’impose comme arbitre de la paix.== Le texte est un compromis, que les [[parlements|parlement]] n’enregistrent qu’en grognant."
+    },
+    {
+     "type": "tableau",
+     "titre": "Ce que dit l’édit de Nantes",
+     "colonnes": [
+      "Ce que les protestants obtiennent",
+      "Ce qui limite ces droits"
+     ],
+     "lignes": [
+      [
+       "La foi",
+       "La liberté de conscience dans tout le royaume",
+       "Le catholicisme reste la religion du royaume"
+      ],
+      [
+       "Le culte",
+       "Des temples dans des lieux fixés",
+       "Interdit à Paris et à la cour"
+      ],
+      [
+       "La vie civile",
+       "L’accès aux emplois et aux écoles",
+       "L’obligation de payer la dîme à l’Église catholique"
+      ],
+      [
+       "La sécurité",
+       "Environ 150 places de refuge, dont une cinquantaine avec garnison",
+       "Accordées pour huit ans, puis renouvelées"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Obéir : Richelieu et la raison d’État",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Henri IV est assassiné par **Ravaillac** le **14 mai 1610**. Sous son fils **Louis XIII**, le cardinal de **Richelieu** devient principal ministre en **1624**. Il combat tout ce qui échappe au roi : les grands nobles qui complotent, et les [[places de sûreté|place]] protestantes. **La Rochelle** se rend en **1628**, après plus d’un an de siège. La famine y a tué la plupart des habitants."
+    },
+    {
+     "type": "p",
+     "texte": "En **1629**, la **paix d’Alès** laisse aux protestants leur culte, mais leur enlève leurs forteresses. ==Au nom de la [[raison d’État|raison]], Richelieu fait passer l’obéissance au roi avant la religion et avant le rang.== À l’étranger, ce cardinal catholique s’allie d’ailleurs à des princes protestants contre les Habsbourg."
+    },
+    {
+     "type": "figure",
+     "titre": "Un État plus fort, une autorité discutée",
+     "src": "assets/lecons/2de/etat-royal.svg",
+     "alt": "Schéma. Le roi s’appuie sur la loi, l’impôt, l’armée et ses agents. En face, des forces lui résistent : grands nobles, parlements, provinces, révoltes populaires.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Pourquoi l’intendant est-il plus docile que l’officier ?",
+       "L’officier possède sa charge, il l’a payée. L’intendant est nommé et peut être renvoyé du jour au lendemain."
+      ],
+      [
+       "Pourquoi la guerre renforce-t-elle l’État ?",
+       "Elle coûte cher. Pour lever plus d’impôts, il faut davantage d’agents, présents partout."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La guerre contre l’Espagne, déclarée en **1635**, change l’échelle de tout. La [[taille|taille]] et les autres impôts font plus que doubler en quelques années. Des [[intendants|intendant]] s’installent dans les provinces pour les faire rentrer. ==L’État moderne grandit surtout par la guerre et par l’impôt.== Des paysans se révoltent, comme les **Va-nu-pieds** de Normandie en **1639**."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1539**, **Villers-Cotterêts** : la justice en français, des registres de baptême.",
+  "Le roi gouverne avec des **officiers**, puis avec des **intendants** qu’il peut révoquer.",
+  "**1598**, **édit de Nantes** : le roi arbitre entre les religions.",
+  "**Richelieu** brise la puissance militaire protestante et les complots des grands.",
+  "La **guerre** et l’**impôt** font grandir l’État, et provoquent des révoltes."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle langue l’ordonnance de 1539 veut-elle d’abord écarter des tribunaux ?",
+   "reponses": [
+    "Le breton",
+    "Le latin",
+    "L’anglais"
+   ],
+   "bonne": 1,
+   "explication": "Les plaideurs ne comprenaient pas les actes en latin."
+  },
+  {
+   "question": "Pourquoi le roi vend-il des offices ?",
+   "reponses": [
+    "Pour gagner de l’argent et être représenté partout",
+    "Pour affaiblir les villes",
+    "Pour récompenser les paysans"
+   ],
+   "bonne": 0,
+   "explication": "Mais il perd une part de contrôle sur ces officiers."
+  },
+  {
+   "question": "Que perdent les protestants en 1629 ?",
+   "reponses": [
+    "Leur liberté de culte",
+    "Le droit de travailler",
+    "Leurs places fortes"
+   ],
+   "bonne": 2,
+   "explication": "La paix d’Alès conserve le culte, jusqu’en 1685."
+  },
+  {
+   "question": "Qui le roi peut-il renvoyer librement ?",
+   "reponses": [
+    "L’officier",
+    "L’intendant",
+    "Le parlementaire"
+   ],
+   "bonne": 1,
+   "explication": "L’intendant n’est pas propriétaire de sa fonction."
+  }
+ ],
+ "ecrire": "En quoi l’édit de Nantes est-il à la fois un acte de tolérance et un acte d’autorité ? Réponds en deux paragraphes, avec des exemples pris dans le tableau.",
+ "evenements": [
+  "s3_1",
+  "s3_2",
+  "s3_3"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « L’État à l’époque moderne : France et Angleterre », classe de 2de.",
+  "Ordonnance de Villers-Cotterêts, articles 50, 51, 110 et 111.",
+  "Image d’ouverture : François Ier, par Jean Clouet, vers 1530, musée du Louvre (domaine public)."
+ ]
+}

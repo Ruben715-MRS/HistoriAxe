@@ -1,0 +1,260 @@
+{
+ "id": "demographie-monde",
+ "classe": "2de",
+ "matiere": "geographie",
+ "theme": "Territoires, populations et développement : quels défis ?",
+ "titre": "Des trajectoires démographiques différenciées",
+ "resume": "L’Afrique double sa population, le Japon perd la sienne. Le monde vieillit, mais pas au même rythme.",
+ "question": "Pourquoi certains pays doivent-ils faire face au nombre, et d’autres au vieillissement ?",
+ "accroche": "**Nagoro, Japon.** Au bord de la route, un homme attend le bus. À l’école, une classe entière écoute le maître. Personne ne bouge. Ce sont des **poupées** grandeur nature. Une habitante, Tsukimi Ayano, les coud depuis une vingtaine d’années pour remplacer les voisins morts ou partis. Le village compte dix fois plus de poupées que d’habitants. Ses deux derniers écoliers sont partis en **2012**.",
+ "mots": {
+  "fecondite": {
+   "mot": "Fécondité",
+   "def": "Nombre moyen d’enfants par femme."
+  },
+  "transition": {
+   "mot": "Transition démographique",
+   "def": "Passage d’une natalité et d’une mortalité fortes à une natalité et une mortalité faibles."
+  },
+  "naturel": {
+   "mot": "Solde naturel",
+   "def": "Naissances moins décès."
+  },
+  "vieillissement": {
+   "mot": "Vieillissement",
+   "def": "Augmentation de la part des personnes âgées dans une population."
+  },
+  "renouvellement": {
+   "mot": "Seuil de renouvellement",
+   "def": "Environ 2,1 enfants par femme : la population se maintient sans immigration."
+  },
+  "dividende": {
+   "mot": "Dividende démographique",
+   "def": "Avantage d’un pays où les adultes en âge de travailler sont nombreux par rapport aux enfants et aux personnes âgées."
+  },
+  "migratoire": {
+   "mot": "Solde migratoire",
+   "def": "Arrivées moins départs."
+  }
+ },
+ "reperes": [
+  {
+   "date": "8,3 milliards",
+   "texte": "Population mondiale en 2026"
+  },
+  {
+   "date": "9,7 milliards",
+   "texte": "Prévision pour 2050"
+  },
+  {
+   "date": "2,5 milliards",
+   "texte": "Africains en 2050, contre 1,6 en 2026"
+  },
+  {
+   "date": "1,14",
+   "texte": "Enfant par femme au Japon en 2025"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une croissance qui ralentit, mais pas partout",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La population mondiale a doublé en cinquante ans. Elle augmente encore, mais de moins en moins vite. L’ONU prévoit un pic vers 10,3 milliards dans les années **2080**. ==Dans plus de la moitié des pays, la [[fécondité|fecondite]] est déjà inférieure au [[seuil de renouvellement|renouvellement]].=="
+    },
+    {
+     "type": "figure",
+     "titre": "Nombre d’enfants par femme",
+     "src": "assets/lecons/5e/fecondite.svg",
+     "alt": "Carte du monde. La fécondité dépasse 4,5 enfants par femme dans une partie de l’Afrique centrale et sahélienne. Elle est inférieure à 1,5 en Asie de l’Est et dans une grande partie de l’Europe.",
+     "credit": "Fond : Natural Earth. Données : ONU, 2024.",
+     "cle": [
+      {
+       "couleur": "#EDE3F4",
+       "texte": "Moins de 1,5"
+      },
+      {
+       "couleur": "#CDB2DF",
+       "texte": "1,5 à 2,1"
+      },
+      {
+       "couleur": "#A67FC4",
+       "texte": "2,1 à 3"
+      },
+      {
+       "couleur": "#7D4FA3",
+       "texte": "3 à 4,5"
+      },
+      {
+       "couleur": "#512A73",
+       "texte": "4,5 et plus"
+      }
+     ],
+     "questions": [
+      [
+       "Où la population augmentera-t-elle le plus d’ici 2050 ?",
+       "En Afrique subsaharienne : la fécondité y est élevée et les jeunes très nombreux."
+      ],
+      [
+       "Peut-on parler d’un « Sud » uniforme ?",
+       "Non. Le Brésil fait à peu près autant d’enfants que la France, et l’Inde est passée sous le seuil de 2,1."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La [[transition démographique|transition]] explique ces écarts. La mortalité baisse d’abord, grâce aux vaccins et à l’eau propre. Les naissances baissent plus tard, avec la scolarisation des filles, la ville et la contraception. Entre les deux, la population bondit. Les pays n’en sont pas au même moment. ==La transition démographique suit des rythmes et des chemins différents selon les pays.=="
+    }
+   ]
+  },
+  {
+   "titre": "Le défi du nombre",
+   "blocs": [
+    {
+     "type": "barres",
+     "titre": "Évolution de la population, 2026-2050",
+     "lignes": [
+      {
+       "nom": "Niger",
+       "valeur": 82
+      },
+      {
+       "nom": "Nigeria",
+       "valeur": 48
+      },
+      {
+       "nom": "Afrique (ensemble)",
+       "valeur": 56
+      },
+      {
+       "nom": "Inde",
+       "valeur": 14
+      },
+      {
+       "nom": "Brésil",
+       "valeur": 2
+      }
+     ],
+     "source": "Calcul à partir des projections moyennes de l’ONU, 2024.",
+     "unite": "Hausse prévue, en %"
+    },
+    {
+     "type": "p",
+     "texte": "Au **Niger**, la population pourrait passer de 29 à plus de 52 millions en vingt-quatre ans. Il faut ouvrir des écoles, former des enseignants, créer des emplois, dans l’un des pays les plus pauvres du monde. ==Une jeunesse nombreuse est une charge pour un État pauvre, mais une force si elle est éduquée et trouve du travail.== On parle de [[dividende démographique|dividende]] : l’Asie de l’Est en a profité."
+    },
+    {
+     "type": "p",
+     "texte": "L’**Inde** est le pays le plus peuplé depuis **2023**, avec près de 1,48 milliard d’habitants. Le Sud, plus instruit, comme le **Kerala**, vieillit déjà. Le Nord reste très jeune. Un même pays cumule donc les deux défis."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les familles pauvres font beaucoup d’enfants par ignorance.",
+     "verdict": "C’est faux, et un peu méprisant.",
+     "texte": "Quand il n’y a ni retraite ni soins sûrs, les enfants aident et protègent. Quand la mortalité des petits baisse, que les filles étudient et que les couples ont le choix, la fécondité recule partout, quelles que soient la culture ou la religion."
+    }
+   ]
+  },
+  {
+   "titre": "Le défi du vieillissement",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au **Japon**, près de trois habitants sur dix ont 65 ans ou plus. En 2025, il est né 671 000 bébés, presque quatre fois moins qu’en 1949. Le pays perd plus de 800 000 habitants par an. Des écoles ferment, et des métiers manquent de bras. ==Le [[vieillissement|vieillissement]] est d’abord une bonne nouvelle : on vit plus longtemps. Il devient un défi quand les actifs sont trop peu nombreux.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Des couches pour adultes",
+     "texte": "Au Japon, on vend depuis plus de dix ans davantage de couches pour adultes que pour bébés. En 2024, l’un des grands fabricants, Oji, a cessé d’en produire pour les nourrissons japonais et a converti ses lignes. Des prisons ont dû installer des rampes et former des surveillants aux soins : une partie des détenus a plus de 65 ans.",
+     "fiabilite": "Attesté par les annonces du fabricant et les rapports du ministère japonais de la Justice."
+    },
+    {
+     "type": "p",
+     "texte": "La **Russie** cumule une faible natalité, une forte mortalité des hommes, la guerre et des départs. La **Chine** paie la politique de l’enfant unique, abandonnée en **2015** : elle a perdu son premier rang mondial. L’**Allemagne** a longtemps compensé un [[solde naturel|naturel]] négatif par un [[solde migratoire|migratoire]] positif."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois réponses au vieillissement",
+     "colonnes": [
+      "Exemple",
+      "Limite"
+     ],
+     "lignes": [
+      [
+       "Encourager les naissances",
+       "Aides aux familles en Corée du Sud",
+       "Très coûteux, effets faibles"
+      ],
+      [
+       "Accueillir des immigrés",
+       "Allemagne, Canada",
+       "Débats politiques, besoin de former et d’intégrer"
+      ],
+      [
+       "Travailler autrement",
+       "Robots et emploi des seniors au Japon",
+       "Fatigue, métiers pénibles, pensions trop basses"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La population mondiale atteint **8,3 milliards** ; sa croissance **ralentit**.",
+  "La **transition démographique** suit des rythmes différents selon les pays.",
+  "L’**Afrique subsaharienne** affronte le défi du **nombre** et de la jeunesse.",
+  "Le **Japon** et une grande partie de l’Europe affrontent le **vieillissement**.",
+  "L’**éducation des filles** est un facteur décisif de la baisse de la fécondité."
+ ],
+ "quiz": [
+  {
+   "question": "Quel est le seuil de renouvellement ?",
+   "reponses": [
+    "1 enfant par femme",
+    "Environ 2,1",
+    "Environ 4"
+   ],
+   "bonne": 1,
+   "explication": "Un peu plus de deux, car certains enfants meurent avant l’âge adulte."
+  },
+  {
+   "question": "Quel pays est le plus peuplé du monde ?",
+   "reponses": [
+    "L’Inde",
+    "La Chine",
+    "Le Nigeria"
+   ],
+   "bonne": 0,
+   "explication": "Elle a dépassé la Chine en 2023."
+  },
+  {
+   "question": "Dans une transition démographique, qu’est-ce qui baisse en premier ?",
+   "reponses": [
+    "La natalité",
+    "L’espérance de vie",
+    "La mortalité"
+   ],
+   "bonne": 2,
+   "explication": "L’écart entre les deux fait bondir la population."
+  },
+  {
+   "question": "Comment l’Allemagne a-t-elle compensé son déficit de naissances ?",
+   "reponses": [
+    "Par l’immigration",
+    "Par une natalité record",
+    "Par l’annexion de territoires"
+   ],
+   "bonne": 0,
+   "explication": "Le solde migratoire y a longtemps dépassé le solde naturel."
+  }
+ ],
+ "ecrire": "Compare le Niger et le Japon en un tableau de quatre lignes (fécondité, âge de la population, défi principal, réponse possible), puis rédige une phrase de bilan.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Territoires, populations et développement : quels défis ? », classe de 2de.",
+  "ONU, World Population Prospects 2024, via Our World in Data.",
+  "Bureau des statistiques du Japon et ministère de la Santé, 2025 et 2026."
+ ]
+}

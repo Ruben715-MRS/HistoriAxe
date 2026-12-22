@@ -1,0 +1,210 @@
+{
+ "id": "renaissance-humanisme",
+ "classe": "2de",
+ "matiere": "histoire",
+ "theme": "XVe-XVIe siècles : un nouveau rapport au monde, un temps de mutation intellectuelle",
+ "titre": "Renaissance et humanisme : une nouvelle vision de l’homme",
+ "resume": "L’imprimerie, le retour aux textes antiques et les artistes changent la place de l’homme dans le monde.",
+ "question": "En quoi les hommes de la Renaissance ont-ils eu le sentiment de vivre un temps nouveau ?",
+ "accroche": "**Rome, printemps 1508.** Le pape **Jules II** convoque un sculpteur de trente-trois ans et lui commande… de la peinture. **Michel-Ange** proteste : ce n’est pas son métier. Il finit par accepter. Pendant quatre ans, il travaille debout sur un échafaudage, la tête renversée, à vingt mètres du sol. Sur la voûte de la **chapelle Sixtine**, plus de trois cents figures prennent vie.",
+ "image": {
+  "src": "assets/portraits/pan_benelux_erasme.jpg",
+  "alt": "Tableau de Holbein : Érasme de profil, coiffé d’un bonnet noir, écrit dans un livre"
+ },
+ "mots": {
+  "humanisme": {
+   "mot": "Humanisme",
+   "def": "Mouvement de lettrés qui étudient les textes antiques et font confiance à l’éducation pour rendre l’homme meilleur."
+  },
+  "mecene": {
+   "mot": "Mécène",
+   "def": "Personne riche et puissante qui finance des artistes ou des savants."
+  },
+  "philologie": {
+   "mot": "Philologie",
+   "def": "Étude critique des textes : on compare les manuscrits et les langues pour retrouver la version d’origine."
+  },
+  "republique": {
+   "mot": "République des Lettres",
+   "def": "Communauté de savants européens qui s’écrivent et se lisent par-dessus les frontières."
+  },
+  "perspective": {
+   "mot": "Perspective",
+   "def": "Technique qui donne sur une surface plate l’illusion de la profondeur."
+  },
+  "fresque": {
+   "mot": "Fresque",
+   "def": "Peinture faite sur un enduit encore humide : elle doit être exécutée vite, sans repentir."
+  },
+  "incunable": {
+   "mot": "Incunable",
+   "def": "Livre imprimé avant 1501."
+  }
+ },
+ "reperes": [
+  {
+   "date": "Vers 1455",
+   "texte": "Bible imprimée par Gutenberg à Mayence"
+  },
+  {
+   "date": "1508 à 1512",
+   "texte": "Michel-Ange peint la voûte de la chapelle Sixtine"
+  },
+  {
+   "date": "1511",
+   "texte": "Érasme publie l’*Éloge de la folie*"
+  },
+  {
+   "date": "1516",
+   "texte": "Érasme publie le Nouveau Testament en grec et en latin"
+  },
+  {
+   "date": "1543",
+   "texte": "Livres de Copernic et de Vésale"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "L’imprimerie, une révolution silencieuse",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Vers **1455**, à **Mayence**, **Gutenberg** imprime une Bible avec des caractères mobiles en métal. La Chine et la Corée connaissaient déjà l’impression. Mais en Europe, un alphabet de peu de lettres, le papier et un marché de lecteurs assurent un succès foudroyant. En 1500, plus de deux cents villes ont des presses, et l’on a déjà imprimé des millions d’[[incunables|incunable]]."
+    },
+    {
+     "type": "p",
+     "texte": "==L’imprimerie rend les livres moins chers, plus nombreux et identiques : partout en Europe, des savants peuvent discuter du même texte.== Elle ne touche d’abord qu’une minorité, car la plupart des gens ne savent pas lire. Les idées circulent aussi par les images, les sermons et la lecture à voix haute."
+    }
+   ]
+  },
+  {
+   "titre": "Érasme, prince des humanistes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les partisans de l’[[humanisme|humanisme]] ont un mot d’ordre : revenir aux sources. Des lettrés grecs, venus de Byzance avant et après 1453, leur apportent des manuscrits oubliés. Grâce à la [[philologie|philologie]], on corrige les textes. L’Italien **Lorenzo Valla** prouve ainsi qu’une donation de l’empereur Constantin au pape est un faux."
+    },
+    {
+     "type": "p",
+     "texte": "**Érasme de Rotterdam** applique cette méthode à la Bible. En **1516**, il publie le Nouveau Testament en grec, avec une nouvelle traduction latine qui corrige celle de l’Église. Il se moque des moines ignorants et des princes guerriers. ==Pour Érasme, on ne naît pas homme, on le devient, par l’éducation.=="
+    },
+    {
+     "type": "figure",
+     "titre": "L’Europe d’Érasme",
+     "src": "assets/lecons/2de/erasme.svg",
+     "alt": "Carte. Érasme a vécu ou séjourné à Rotterdam, Paris, Londres, Cambridge, Louvain, Turin, Venise, Rome, Bâle et Fribourg.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "questions": [
+      [
+       "Que montrent ces voyages ?",
+       "Les humanistes forment un réseau européen. Ils partagent une langue, le latin, et vont là où se trouvent les universités et les bons imprimeurs, comme Venise ou Bâle."
+      ],
+      [
+       "Pourquoi appelle-t-on ce réseau une « république » ?",
+       "On y compte pour ce que l’on sait, et non pour sa naissance ou son pays."
+      ]
+     ]
+    },
+    {
+     "type": "citation",
+     "texte": "Les hommes ne naissent pas hommes, ils le deviennent par un effort d’invention.",
+     "source": "D’après Érasme, De l’éducation des enfants, 1529 (traduction adaptée)"
+    },
+    {
+     "type": "p",
+     "texte": "Il reste plus de trois mille lettres échangées avec des rois, des papes et des savants : c’est la [[République des Lettres|republique]]. Son programme d’études a aujourd’hui un héritier de papier : le programme **Erasmus**, qui permet d’étudier dans un autre pays d’Europe."
+    }
+   ]
+  },
+  {
+   "titre": "L’art, la science et la place de l’homme",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les artistes regardent l’Antiquité et la nature. Ils maîtrisent la [[perspective|perspective]] et étudient l’anatomie, parfois en disséquant des cadavres. Ils signent leurs œuvres et deviennent célèbres. ==À la Renaissance, l’artiste cesse peu à peu d’être vu comme un simple artisan et devient un créateur.== Des [[mécènes|mecene]] se les disputent : les **Médicis** à Florence, les papes à Rome."
+    },
+    {
+     "type": "p",
+     "texte": "Sur la voûte de la **Sixtine**, Michel-Ange peint à [[fresque|fresque]] la Création. Dieu tend le doigt vers **Adam**, au corps d’athlète grec. L’homme est la plus belle des créatures, à l’image de Dieu. Le sujet est chrétien, les formes viennent de l’Antiquité. ==La Renaissance ne rejette pas la religion : elle cherche à unir la foi chrétienne et la beauté antique.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le peintre se plaint",
+     "texte": "Pendant le chantier, Michel-Ange envoie à un ami un poème comique, avec un petit dessin de lui au travail. Il y gémit : son ventre lui remonte au menton, sa barbe pointe vers le ciel, et le pinceau, en gouttant, fait de son visage un riche pavement. Il conclut : « Je ne suis pas peintre. »",
+     "fiabilite": "Le manuscrit, avec le dessin, est conservé à Florence. Michel-Ange peignait bien debout, et non couché."
+    },
+    {
+     "type": "p",
+     "texte": "Les savants observent à leur tour. En **1543**, **Vésale** publie un traité d’anatomie fondé sur la dissection, et **Copernic** place le Soleil au centre du monde. L’homme se croit grand, au moment même où sa planète cesse d’être au milieu."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le Moyen Âge ignorait l’Antiquité, la Renaissance l’a redécouverte.",
+     "verdict": "C’est ce que disaient les humanistes.",
+     "texte": "Le Moyen Âge lisait Aristote et Virgile, et a connu ses propres renaissances, au IXe et au XIIe siècle. La nouveauté est ailleurs : dans l’ampleur du mouvement et dans la conscience de vivre une rupture. Le mot « Renaissance », au sens de période, s’impose au XIXe siècle."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’**imprimerie** (vers **1455**) multiplie les livres et accélère le débat.",
+  "Les **humanistes** reviennent aux textes antiques et croient en l’**éducation**.",
+  "**Érasme** (mort en 1536) applique la critique des textes à la Bible.",
+  "**Michel-Ange** peint la voûte de la **Sixtine** (1508-1512) pour le pape Jules II.",
+  "La Renaissance place l’**homme** au centre, sans abandonner la foi."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce que la philologie ?",
+   "reponses": [
+    "L’étude critique des textes",
+    "L’amour des œuvres d’art",
+    "L’art de graver"
+   ],
+   "bonne": 0,
+   "explication": "Elle permet à Lorenzo Valla de démasquer un faux."
+  },
+  {
+   "question": "Que publie Érasme en 1516 ?",
+   "reponses": [
+    "Une carte du monde",
+    "Un traité d’anatomie",
+    "Le Nouveau Testament en grec et en latin"
+   ],
+   "bonne": 2,
+   "explication": "Luther s’en servira pour traduire la Bible en allemand."
+  },
+  {
+   "question": "Qui commande la voûte de la Sixtine ?",
+   "reponses": [
+    "Laurent de Médicis",
+    "Jules II",
+    "François Ier"
+   ],
+   "bonne": 1,
+   "explication": "Ce pape fait aussi reconstruire la basilique Saint-Pierre."
+  },
+  {
+   "question": "Que montre Copernic ?",
+   "reponses": [
+    "La Terre tourne autour du Soleil",
+    "Le corps humain a deux cœurs",
+    "L’Amérique est un continent"
+   ],
+   "bonne": 0,
+   "explication": "Son livre paraît en 1543."
+  }
+ ],
+ "ecrire": "Choisis une œuvre de la Renaissance que tu connais, ou La Création d’Adam. Décris-la en cinq lignes, puis explique ce qu’elle dit de la vision de l’homme à cette époque.",
+ "evenements": [
+  "s2_1",
+  "s2_17",
+  "s2_18"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « XVe-XVIe siècles : un nouveau rapport au monde, un temps de mutation intellectuelle », classe de 2de.",
+  "Michel-Ange, poème à Giovanni da Pistoia (vers 1509-1510), Casa Buonarroti, Florence.",
+  "Image d’ouverture : Érasme, par Hans Holbein le Jeune, 1523, Bâle (domaine public)."
+ ]
+}

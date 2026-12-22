@@ -995,6 +995,361 @@
         "3e_16",
         "3e_48"
       ]
+    },
+    {
+      "id": "periodisation",
+      "classe": "2de",
+      "matiere": "histoire",
+      "theme": "Introduction : la périodisation",
+      "titre": "Découper le temps : la périodisation",
+      "resume": "Antiquité, Moyen Âge, époque moderne, époque contemporaine : qui a découpé l’histoire ainsi, et pourquoi ?",
+      "minutes": 4,
+      "evenements": [
+        "sp_1",
+        "sp_2",
+        "sp_3",
+        "sp_4",
+        "sp_5",
+        "sp_6",
+        "sp_7",
+        "sp_8",
+        "sp_9",
+        "sp_10",
+        "sp_11",
+        "sp_12"
+      ]
+    },
+    {
+      "id": "athenes-pericles",
+      "classe": "2de",
+      "matiere": "histoire",
+      "theme": "Le monde méditerranéen : empreintes de l’Antiquité et du Moyen Âge",
+      "titre": "Athènes au temps de Périclès : démocratie et empire",
+      "resume": "Au Ve siècle avant J.-C., Athènes gouverne par le vote chez elle, et par la force chez les autres.",
+      "minutes": 5,
+      "evenements": [
+        "s1_2",
+        "s1_3",
+        "s1_4",
+        "s1_5",
+        "s1_17"
+      ]
+    },
+    {
+      "id": "rome-auguste-constantin",
+      "classe": "2de",
+      "matiere": "histoire",
+      "theme": "Le monde méditerranéen : empreintes de l’Antiquité et du Moyen Âge",
+      "titre": "Rome : d’Auguste à Constantin",
+      "resume": "Un empire naît sans dire son nom, puis change de religion et de capitale.",
+      "minutes": 5,
+      "evenements": [
+        "s1_1",
+        "s1_6",
+        "s1_7",
+        "s1_8",
+        "s1_9",
+        "s1_10"
+      ]
+    },
+    {
+      "id": "mediterranee-medievale",
+      "classe": "2de",
+      "matiere": "histoire",
+      "theme": "Le monde méditerranéen : empreintes de l’Antiquité et du Moyen Âge",
+      "titre": "La Méditerranée médiévale, entre échanges et conflits",
+      "resume": "Chrétiens d’Occident, Byzantins et musulmans se combattent, commercent et s’empruntent des savoirs.",
+      "minutes": 5,
+      "evenements": [
+        "s1_11",
+        "s1_12",
+        "s1_13",
+        "s1_14",
+        "s1_15",
+        "s1_16",
+        "s1_18",
+        "s1_19"
+      ]
+    },
+    {
+      "id": "ouverture-atlantique",
+      "classe": "2de",
+      "matiere": "histoire",
+      "theme": "XVe-XVIe siècles : un nouveau rapport au monde, un temps de mutation intellectuelle",
+      "titre": "L’ouverture atlantique et ses conséquences",
+      "resume": "Après 1492, le centre des échanges glisse vers l’Atlantique. Des mondes s’enrichissent, d’autres s’effondrent.",
+      "minutes": 5,
+      "evenements": [
+        "s2_2",
+        "s2_3",
+        "s2_4",
+        "s2_6",
+        "s2_7",
+        "s2_14",
+        "s2_15",
+        "s2_16"
+      ]
+    },
+    {
+      "id": "renaissance-humanisme",
+      "classe": "2de",
+      "matiere": "histoire",
+      "theme": "XVe-XVIe siècles : un nouveau rapport au monde, un temps de mutation intellectuelle",
+      "titre": "Renaissance et humanisme : une nouvelle vision de l’homme",
+      "resume": "L’imprimerie, le retour aux textes antiques et les artistes changent la place de l’homme dans le monde.",
+      "minutes": 5,
+      "evenements": [
+        "s2_1",
+        "s2_17",
+        "s2_18"
+      ]
+    },
+    {
+      "id": "reformes-religieuses",
+      "classe": "2de",
+      "matiere": "histoire",
+      "theme": "XVe-XVIe siècles : un nouveau rapport au monde, un temps de mutation intellectuelle",
+      "titre": "Le temps des réformes religieuses",
+      "resume": "Au XVIe siècle, l’unité chrétienne de l’Occident se brise. Les croyants, puis les États, s’affrontent.",
+      "minutes": 4,
+      "evenements": [
+        "s2_5",
+        "s2_8",
+        "s2_9",
+        "s2_10",
+        "s2_11",
+        "s2_12",
+        "s2_13"
+      ]
+    },
+    {
+      "id": "affirmation-etat",
+      "classe": "2de",
+      "matiere": "histoire",
+      "theme": "L’État à l’époque moderne : France et Angleterre",
+      "titre": "L’affirmation de l’État dans le royaume de France",
+      "resume": "De François Ier à Richelieu, le roi impose sa loi, ses impôts et sa paix à un royaume très divers.",
+      "minutes": 5,
+      "evenements": [
+        "s3_1",
+        "s3_2",
+        "s3_3"
+      ]
+    },
+    {
+      "id": "louis-xiv",
+      "classe": "2de",
+      "matiere": "histoire",
+      "theme": "L’État à l’époque moderne : France et Angleterre",
+      "titre": "Louis XIV : l’absolutisme et ses limites",
+      "resume": "Le roi veut tout diriger, de l’économie aux consciences. Le royaume, lui, ne se laisse pas toujours faire.",
+      "minutes": 5,
+      "evenements": [
+        "s3_4",
+        "s3_5",
+        "s3_7",
+        "s3_14",
+        "s3_15",
+        "s3_9",
+        "s3_12",
+        "s4_1",
+        "s4_3"
+      ]
+    },
+    {
+      "id": "modele-britannique",
+      "classe": "2de",
+      "matiere": "histoire",
+      "theme": "L’État à l’époque moderne : France et Angleterre",
+      "titre": "Le modèle britannique et son influence",
+      "resume": "En quarante ans, l’Angleterre juge un roi, en chasse un autre et fait passer la loi au-dessus du trône.",
+      "minutes": 5,
+      "evenements": [
+        "s3_6",
+        "s3_8",
+        "s3_10",
+        "s3_11",
+        "s3_13",
+        "s4_10",
+        "s4_2"
+      ]
+    },
+    {
+      "id": "etats-unis-naissance",
+      "classe": "2de",
+      "matiere": "histoire",
+      "theme": "L’État à l’époque moderne : France et Angleterre",
+      "titre": "La naissance des États-Unis",
+      "resume": "Treize colonies se révoltent au nom des libertés anglaises et inventent une république.",
+      "minutes": 5,
+      "evenements": [
+        "s3_16",
+        "s4_6",
+        "s4_7",
+        "s4_8"
+      ]
+    },
+    {
+      "id": "sciences-lumieres",
+      "classe": "2de",
+      "matiere": "histoire",
+      "theme": "Dynamiques et ruptures dans les sociétés des XVIIe et XVIIIe siècles",
+      "titre": "Les Lumières et le développement des sciences",
+      "resume": "Observer, mesurer, expérimenter : une nouvelle façon de comprendre le monde, et bientôt de le critiquer.",
+      "minutes": 5,
+      "evenements": [
+        "s4_11",
+        "s4_12",
+        "s4_13",
+        "s4_4",
+        "s4_5"
+      ]
+    },
+    {
+      "id": "societe-ordres",
+      "classe": "2de",
+      "matiere": "histoire",
+      "theme": "Dynamiques et ruptures dans les sociétés des XVIIe et XVIIIe siècles",
+      "titre": "Tensions, mutations et crispations de la société d’ordres",
+      "resume": "Paysans révoltés, faubourgs pauvres, salons brillants, ports négriers : une société bouge sous des cadres anciens.",
+      "minutes": 5,
+      "evenements": [
+        "s4_14",
+        "s4_15",
+        "s4_16",
+        "s4_17",
+        "s4_9"
+      ]
+    },
+    {
+      "id": "risques-monde",
+      "classe": "2de",
+      "matiere": "geographie",
+      "theme": "Sociétés et environnements : des équilibres fragiles",
+      "titre": "Les sociétés face aux risques",
+      "resume": "Un séisme n’est pas une catastrophe tant que personne n’est exposé. Ce sont les sociétés qui font le risque.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "ressources-pression",
+      "classe": "2de",
+      "matiere": "geographie",
+      "theme": "Sociétés et environnements : des équilibres fragiles",
+      "titre": "Des ressources majeures sous pression : l’eau et l’énergie",
+      "resume": "Nos besoins augmentent, les ressources sont limitées et mal réparties. L’Arctique concentre tous ces enjeux.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "france-milieux",
+      "classe": "2de",
+      "matiere": "geographie",
+      "theme": "Sociétés et environnements : des équilibres fragiles",
+      "titre": "La France : des milieux entre valorisation et protection",
+      "resume": "Littoraux, montagnes, forêts et outre-mer : habiter, exploiter et protéger ne vont pas toujours ensemble.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "demographie-monde",
+      "classe": "2de",
+      "matiere": "geographie",
+      "theme": "Territoires, populations et développement : quels défis ?",
+      "titre": "Des trajectoires démographiques différenciées",
+      "resume": "L’Afrique double sa population, le Japon perd la sienne. Le monde vieillit, mais pas au même rythme.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "developpement-inegalites",
+      "classe": "2de",
+      "matiere": "geographie",
+      "theme": "Territoires, populations et développement : quels défis ?",
+      "titre": "Développement et inégalités dans le monde",
+      "resume": "Le monde est plus riche et mieux soigné qu’hier. Il reste profondément inégal, à toutes les échelles.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "france-inegalites",
+      "classe": "2de",
+      "matiere": "geographie",
+      "theme": "Territoires, populations et développement : quels défis ?",
+      "titre": "La France : population, inégalités et territoires",
+      "resume": "Un pays développé qui vieillit, où l’on ne vit ni la même durée ni de la même façon selon l’endroit.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "migrations-monde",
+      "classe": "2de",
+      "matiere": "geographie",
+      "theme": "Des mobilités généralisées",
+      "titre": "Les migrations internationales",
+      "resume": "304 millions de personnes vivent hors du pays où elles sont nées. C’est beaucoup, et c’est peu.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "tourisme-monde",
+      "classe": "2de",
+      "matiere": "geographie",
+      "theme": "Des mobilités généralisées",
+      "titre": "Les mobilités touristiques internationales",
+      "resume": "1,5 milliard de voyages par an : une richesse, une pression et une activité très fragile.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "france-mobilites",
+      "classe": "2de",
+      "matiere": "geographie",
+      "theme": "Des mobilités généralisées",
+      "titre": "La France : mobilités, transports et enjeux d’aménagement",
+      "resume": "Quatre cents kilomètres par semaine et par personne : comment relier les territoires sans réchauffer le climat ?",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "afrique-australe",
+      "classe": "2de",
+      "matiere": "geographie",
+      "theme": "L’Afrique australe : un espace en profonde mutation",
+      "titre": "L’Afrique australe, un espace en profonde mutation",
+      "resume": "Des milieux fragiles, des mines, des villes qui poussent et l’héritage de l’apartheid.",
+      "minutes": 6,
+      "evenements": []
+    },
+    {
+      "id": "etat-de-droit",
+      "classe": "2de",
+      "matiere": "emc",
+      "theme": "Droits, libertés et responsabilité",
+      "titre": "L’État de droit : des pouvoirs soumis au droit",
+      "resume": "Même le Parlement, même le président doivent respecter des règles plus hautes qu’eux.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "liberte-information",
+      "classe": "2de",
+      "matiere": "emc",
+      "theme": "Droits, libertés et responsabilité",
+      "titre": "La liberté d’expression et le droit à l’information",
+      "resume": "Dire ce que l’on pense, savoir ce qui est vrai : deux libertés que les écrans bousculent.",
+      "minutes": 6,
+      "evenements": []
+    },
+    {
+      "id": "environnement-droits",
+      "classe": "2de",
+      "matiere": "emc",
+      "theme": "Droits, libertés et responsabilité",
+      "titre": "Un environnement protégé : droits et responsabilités",
+      "resume": "Vivre dans un environnement sain est un droit. Le protéger est un devoir. Pour qui ?",
+      "minutes": 6,
+      "evenements": []
     }
   ]
 }

@@ -3368,6 +3368,8 @@
     "finished": "End of the text"
   },
   "lecons": {
+    "launcher_title": "Lessons for this year",
+    "launcher_sub": "History, geography and civics: read, revise, play.",
     "tabs_aria": "Subjects",
     "matiere_histoire": "History",
     "matiere_geographie": "Geography",

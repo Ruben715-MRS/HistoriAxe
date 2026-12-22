@@ -1,0 +1,254 @@
+{
+ "id": "ouverture-atlantique",
+ "classe": "2de",
+ "matiere": "histoire",
+ "theme": "XVe-XVIe siècles : un nouveau rapport au monde, un temps de mutation intellectuelle",
+ "titre": "L’ouverture atlantique et ses conséquences",
+ "resume": "Après 1492, le centre des échanges glisse vers l’Atlantique. Des mondes s’enrichissent, d’autres s’effondrent.",
+ "question": "Quelles sont les conséquences de la « découverte » de l’Amérique, des deux côtés de l’océan ?",
+ "accroche": "**Valladolid, Espagne, été 1550.** L’empereur Charles Quint suspend les conquêtes et réunit des juges. Deux hommes doivent les convaincre. Le savant **Sepúlveda** soutient que les Indiens sont faits pour obéir. Le dominicain **Las Casas** lit pendant cinq jours un énorme manuscrit pour démontrer le contraire. Un empire s’arrête un instant et se demande s’il a le droit de conquérir. Nulle part la conquête ne s’arrête vraiment.",
+ "image": {
+  "src": "assets/portraits/pan_es_lascasas.jpg",
+  "alt": "Portrait peint de Bartolomé de Las Casas en habit de moine, en train d’écrire à la plume"
+ },
+ "mots": {
+  "nouveaumonde": {
+   "mot": "Nouveau Monde",
+   "def": "Nom donné à l’Amérique par les Européens. Elle n’était nouvelle que pour eux."
+  },
+  "conquistador": {
+   "mot": "Conquistador",
+   "def": "Conquérant espagnol de l’Amérique."
+  },
+  "encomienda": {
+   "mot": "Encomienda",
+   "def": "Système qui confie des Indiens à un colon : ils lui doivent un travail ou un tribut, il doit les convertir."
+  },
+  "choc": {
+   "mot": "Choc microbien",
+   "def": "Mort massive d’une population touchée par des maladies contre lesquelles elle n’a aucune défense."
+  },
+  "traite": {
+   "mot": "Traite atlantique",
+   "def": "Achat, déportation et vente d’Africains réduits en esclavage vers l’Amérique."
+  },
+  "plantation": {
+   "mot": "Plantation",
+   "def": "Grande exploitation qui produit pour l’exportation, ici avec des esclaves."
+  },
+  "mondialisation": {
+   "mot": "Mondialisation",
+   "def": "Mise en relation croissante des différentes parties du monde."
+  },
+  "metissage": {
+   "mot": "Métissage",
+   "def": "Mélange de populations et de cultures."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1492",
+   "texte": "Colomb atteint les Antilles"
+  },
+  {
+   "date": "1494",
+   "texte": "Traité de Tordesillas : Espagne et Portugal se partagent le monde"
+  },
+  {
+   "date": "1521",
+   "texte": "Prise de Mexico par Cortés et ses alliés"
+  },
+  {
+   "date": "1545",
+   "texte": "Découverte de l’argent de Potosí"
+  },
+  {
+   "date": "1550 à 1551",
+   "texte": "Controverse de Valladolid"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un basculement vers l’Atlantique",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1453**, les Ottomans prennent Constantinople. Ils ne ferment pas la route des épices, mais elle coûte cher. Les Portugais cherchent un passage par le sud : **Vasco de Gama** atteint l’Inde en **1498**. **Christophe Colomb** tente l’ouest pour le compte de l’Espagne et touche les Antilles en **1492**, persuadé d’être près de l’Asie. L’expédition de **Magellan** achève le premier tour du monde en 1522, sans lui."
+    },
+    {
+     "type": "figure",
+     "titre": "Un Atlantique au cœur des échanges",
+     "src": "assets/lecons/2de/atlantique.svg",
+     "alt": "Carte. L’argent va de Potosí et de Mexico vers Séville. Le sucre va du Brésil vers Lisbonne. Des captifs sont déportés d’Afrique vers le Brésil et les Antilles. Une route relie Acapulco à Manille.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Routes simplifiées, seconde moitié du XVIe siècle.",
+     "cle": [
+      {
+       "couleur": "#59626B",
+       "texte": "Argent et or"
+      },
+      {
+       "couleur": "#D98A1F",
+       "texte": "Sucre"
+      },
+      {
+       "couleur": "#B0463B",
+       "texte": "Captifs africains"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi peut-on parler d’une première mondialisation ?",
+       "Quatre continents sont reliés par des routes régulières. L’argent d’Amérique paie en Asie la soie et la porcelaine vendues en Europe."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "==À la fin du XVe siècle, le centre du commerce européen commence à glisser de la Méditerranée vers l’Atlantique.== Séville, Lisbonne puis Anvers s’enrichissent. Venise reste prospère encore longtemps : le basculement prend plus d’un siècle."
+    }
+   ]
+  },
+  {
+   "titre": "Conquérir et exploiter",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1519**, **Cortés** débarque au Mexique avec cinq cents hommes. Il l’emporte en **1521** parce que des dizaines de milliers d’Indiens, comme les Tlaxcaltèques, combattent à ses côtés contre les Aztèques. Au Pérou, **Pizarro** profite d’une guerre civile entre Incas. ==La victoire des [[conquistadors|conquistador]] s’explique moins par leurs armes que par leurs alliés indiens et par les épidémies.=="
+    },
+    {
+     "type": "p",
+     "texte": "La variole, la rougeole et la grippe provoquent un [[choc microbien|choc]]. Le travail forcé et la guerre l’aggravent. Le Mexique central aurait perdu plus des trois quarts de ses habitants en un siècle. Les chiffres exacts sont très discutés. L’ampleur de la catastrophe ne l’est pas."
+    },
+    {
+     "type": "p",
+     "texte": "En **1545**, on découvre à **Potosí**, à 4 000 mètres d’altitude, une montagne d’argent. Des villages entiers doivent y envoyer des hommes. Le roi d’Espagne prélève un cinquième du métal. Il paie ainsi ses guerres, mais les prix montent dans toute l’Europe."
+    },
+    {
+     "type": "barres",
+     "titre": "L’argent d’Amérique arrivé à Séville",
+     "lignes": [
+      {
+       "nom": "1531-1540",
+       "valeur": 86
+      },
+      {
+       "nom": "1551-1560",
+       "valeur": 303
+      },
+      {
+       "nom": "1571-1580",
+       "valeur": 1119
+      },
+      {
+       "nom": "1591-1600",
+       "valeur": 2708
+      }
+     ],
+     "source": "Arrivées officielles, d’après l’historien Earl J. Hamilton (1934). La contrebande s’y ajoute.",
+     "unite": "En tonnes, par décennie"
+    }
+   ]
+  },
+  {
+   "titre": "Le sucre et l’esclavage",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’esclavage existait avant 1492, en Méditerranée comme en Afrique. Les Portugais l’associent au sucre dans leurs îles : **Madère**, puis **São Tomé**. À partir des années 1550, ils transportent ce système au **Brésil**. ==La [[plantation|plantation]] sucrière et la [[traite atlantique|traite]] grandissent ensemble : pour produire plus de sucre, on déporte plus de captifs.== Au total, du XVIe au XIXe siècle, environ 12,5 millions d’Africains sont embarqués."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Las Casas a défendu les Indiens et proposé l’esclavage des Africains.",
+     "verdict": "Vrai, mais il l’a regretté.",
+     "texte": "Au début, il pense soulager les Indiens en faisant venir des esclaves africains. Plus tard, il écrit que leur captivité est tout aussi injuste, et il s’en repent. Son livre n’a été publié qu’au XIXe siècle : ce regret est resté longtemps inconnu."
+    }
+   ]
+  },
+  {
+   "titre": "Un nouveau regard sur l’homme ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "À Valladolid, la question n’est pas de savoir si les Indiens ont une âme : le pape l’a affirmé dès **1537**. On débat du droit de les soumettre par la force avant de les convertir. ==La controverse de Valladolid oppose Sepúlveda, qui justifie la conquête, à Las Casas, qui défend l’égale dignité des peuples.== Aucun verdict n’est publié. Les lois protégeant les Indiens, comme celles de 1542 contre l’[[encomienda|encomienda]], sont mal appliquées."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Trois Brésiliens jugent la France",
+     "texte": "En 1562, à Rouen, le jeune roi Charles IX reçoit trois Indiens du Brésil. On leur demande ce qui les étonne. Que des hommes grands et armés obéissent à un enfant, disent-ils. Et que des affamés, à la porte des riches, ne les prennent pas à la gorge. Montaigne, qui raconte la scène, conclut que chacun appelle barbarie ce qui n’est pas de son usage.",
+     "fiabilite": "Rapporté par Montaigne dans Les Essais, « Des cannibales ». L’entrée du roi à Rouen est attestée, et l’auteur arrange peut-être le dialogue."
+    },
+    {
+     "type": "p",
+     "texte": "Une société nouvelle naît en Amérique, faite de violence, de conversions et de [[métissages|metissage]]. En Europe arrivent la tomate, le maïs, la pomme de terre et le cacao. ==L’expression « [[Nouveau Monde|nouveaumonde]] » ne reflète que le point de vue des Européens.== Cette [[mondialisation|mondialisation]] enrichit les uns au prix de la vie des autres."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les échanges glissent de la **Méditerranée** vers l’**Atlantique**.",
+  "Les empires aztèque et inca s’effondrent : **alliances indiennes**, **épidémies**, violence.",
+  "L’**argent** de **Potosí** irrigue l’Europe et l’Asie.",
+  "Le **sucre** et l’**esclavage** passent de Madère au **Brésil**.",
+  "La **controverse de Valladolid** (1550-1551) interroge le droit de conquérir."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle est la première cause de l’effondrement des populations indiennes ?",
+   "reponses": [
+    "Les épidémies",
+    "Le départ vers l’Europe",
+    "La famine en Espagne"
+   ],
+   "bonne": 0,
+   "explication": "La guerre et le travail forcé aggravent leurs effets."
+  },
+  {
+   "question": "Où la plantation sucrière portugaise se développe-t-elle avant le Brésil ?",
+   "reponses": [
+    "Au Pérou",
+    "À Madère et São Tomé",
+    "Aux Philippines"
+   ],
+   "bonne": 1,
+   "explication": "Ces îles servent de laboratoire."
+  },
+  {
+   "question": "De quoi débat-on à Valladolid ?",
+   "reponses": [
+    "De l’existence de l’Amérique",
+    "Du prix de l’argent",
+    "Du droit de soumettre les Indiens par la force"
+   ],
+   "bonne": 2,
+   "explication": "Las Casas et Sepúlveda s’y opposent."
+  },
+  {
+   "question": "Pourquoi Cortés bat-il les Aztèques ?",
+   "reponses": [
+    "Il a une armée plus nombreuse d’Espagnols",
+    "Il a des alliés indiens très nombreux",
+    "Les Aztèques ne combattent pas"
+   ],
+   "bonne": 1,
+   "explication": "Les Tlaxcaltèques et d’autres peuples veulent se libérer des Aztèques."
+  }
+ ],
+ "ecrire": "Rédige l’introduction et le premier paragraphe d’une réponse à cette question : l’ouverture atlantique est-elle une rencontre ou une destruction ?",
+ "evenements": [
+  "s2_2",
+  "s2_3",
+  "s2_4",
+  "s2_6",
+  "s2_7",
+  "s2_14",
+  "s2_15",
+  "s2_16"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « XVe-XVIe siècles : un nouveau rapport au monde, un temps de mutation intellectuelle », classe de 2de.",
+  "Michel de Montaigne, Les Essais, I, « Des cannibales » (résumé).",
+  "Slave Voyages, base de données de la traite atlantique.",
+  "Image d’ouverture : Bartolomé de Las Casas, portrait anonyme du XVIe siècle (domaine public)."
+ ]
+}

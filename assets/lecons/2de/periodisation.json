@@ -1,0 +1,222 @@
+{
+ "id": "periodisation",
+ "classe": "2de",
+ "matiere": "histoire",
+ "theme": "Introduction : la périodisation",
+ "titre": "Découper le temps : la périodisation",
+ "resume": "Antiquité, Moyen Âge, époque moderne, époque contemporaine : qui a découpé l’histoire ainsi, et pourquoi ?",
+ "question": "Les grandes périodes de l’histoire existent-elles vraiment, ou les avons-nous inventées ?",
+ "accroche": "**Ravenne, septembre 476.** Un chef de guerre germain, **Odoacre**, dépose un empereur adolescent, **Romulus Augustule**. Il ne prend pas sa place : il renvoie les insignes impériaux à Constantinople. Peu de gens s’en émeuvent. Le lendemain, personne ne se réveille « au Moyen Âge ». Pourtant, tes manuels font finir ce jour-là toute l’**Antiquité**.",
+ "mots": {
+  "periodisation": {
+   "mot": "Périodisation",
+   "def": "Découpage du temps en périodes, fait par les historiens pour le rendre compréhensible."
+  },
+  "ere": {
+   "mot": "Ère",
+   "def": "Manière de compter les années à partir d’un événement choisi comme point de départ."
+  },
+  "rupture": {
+   "mot": "Rupture",
+   "def": "Changement profond, qui sépare un avant et un après."
+  },
+  "continuite": {
+   "mot": "Continuité",
+   "def": "Ce qui dure malgré les événements."
+  },
+  "eurocentre": {
+   "mot": "Eurocentré",
+   "def": "Qui regarde le monde entier depuis l’histoire et les intérêts de l’Europe."
+  },
+  "borne": {
+   "mot": "Borne chronologique",
+   "def": "Date choisie pour marquer le début ou la fin d’une période."
+  }
+ },
+ "reperes": [
+  {
+   "date": "476",
+   "texte": "Fin de l’Empire romain d’Occident"
+  },
+  {
+   "date": "1453 ou 1492",
+   "texte": "Débuts possibles de l’époque moderne"
+  },
+  {
+   "date": "1789",
+   "texte": "Début de la Révolution française"
+  },
+  {
+   "date": "1914 ou 1989",
+   "texte": "Autres bornes discutées pour l’époque contemporaine"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Compter les années : une affaire de culture",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour dater un fait, il faut un point de départ. Chaque civilisation a choisi le sien. ==Une [[ère|ere]] commence par un événement que toute une société juge fondateur.== Les chrétiens comptent à partir de la naissance supposée de **Jésus**. Ce calcul est dû au moine **Denys le Petit**, au VIe siècle. Il s’est sans doute trompé de quatre à six ans."
+    },
+    {
+     "type": "tableau",
+     "titre": "Un même instant, plusieurs années",
+     "colonnes": [
+      "Point de départ",
+      "L’année 2026 y correspond à"
+     ],
+     "lignes": [
+      [
+       "Chrétien, devenu le plus utilisé",
+       "Naissance de Jésus",
+       "2026"
+      ],
+      [
+       "Musulman",
+       "L’Hégire, 622",
+       "1447, puis 1448"
+      ],
+      [
+       "Hébraïque",
+       "La Création du monde, selon la Bible (3761 av. J.-C.)",
+       "5786, puis 5787"
+      ],
+      [
+       "Républicain français",
+       "La République, 22 septembre 1792",
+       "234, puis 235"
+      ]
+     ],
+     "source": "Les années ne commencent pas toutes en janvier : 2026 est donc à cheval sur deux années."
+    },
+    {
+     "type": "p",
+     "texte": "Changer de calendrier est un acte politique. En **1793**, les révolutionnaires français décident que l’an I a commencé avec la **République**. Ils veulent rompre avec la religion et avec les rois. **Napoléon** abandonne ce calendrier à la fin de 1805."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La nuit qui dura dix jours",
+     "texte": "En 1582, le pape Grégoire XIII corrige le calendrier, en retard sur le Soleil. Il supprime dix jours. En Espagne, on passe du jeudi 4 au vendredi 15 octobre. Thérèse d’Avila meurt cette nuit-là, et on l’enterre le lendemain : le 15 octobre. La Russie, elle, garde l’ancien calendrier. Voilà pourquoi sa « révolution d’Octobre » de 1917 a lieu en novembre.",
+     "fiabilite": "Attesté : la réforme et la date de la mort de Thérèse d’Avila sont bien connues."
+    }
+   ]
+  },
+  {
+   "titre": "Quatre périodes et leurs bornes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au XIVe siècle, le poète **Pétrarque** admire l’Antiquité et juge sombres les siècles qui l’ont suivie. L’expression « Moyen Âge », l’âge du milieu, naît de ce regard méprisant. À la fin du XVIIe siècle, un professeur allemand, **Christophe Cellarius**, impose le découpage en trois temps : ancien, moyen, nouveau. Au XIXe siècle, l’école française y ajoute l’époque contemporaine, ouverte par 1789."
+    },
+    {
+     "type": "figure",
+     "titre": "Quatre périodes très inégales",
+     "src": "assets/lecons/2de/frise.svg",
+     "alt": "Frise verticale. L’Antiquité va d’environ 3200 avant J.-C. à 476, le Moyen Âge de 476 à 1492, l’époque moderne de 1492 à 1789 et l’époque contemporaine de 1789 à nos jours.",
+     "credit": "Schéma à l’échelle : HistoriAxe.",
+     "questions": [
+      [
+       "Que remarques-tu sur la durée des périodes ?",
+       "Plus on s’approche de nous, plus elles sont courtes. L’Antiquité dure environ 3 700 ans, l’époque moderne moins de 300."
+      ],
+      [
+       "Est-ce que le temps accélère ?",
+       "Non. Nous avons davantage de sources récentes, et nous découpons plus finement ce qui nous est proche."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le choix d’une [[borne|borne]] dit ce que l’on veut montrer. ==Choisir 1453, c’est insister sur la fin de l’Empire byzantin ; choisir 1492, c’est insister sur l’ouverture de l’Europe à l’Atlantique.== On pourrait aussi retenir **1455**, avec la Bible imprimée par Gutenberg, ou **1517**, avec Luther."
+    }
+   ]
+  },
+  {
+   "titre": "Une période, c’est une question",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Une date isole une [[rupture|rupture]], mais la vie des gens change lentement. En 1500, la plupart des paysans travaillent comme leurs ancêtres de 1300. L’historien **Jacques Le Goff** proposait donc un « long Moyen Âge », jusqu’au XVIIIe siècle. ==Toute période mêle des ruptures et des [[continuités|continuite]].=="
+    },
+    {
+     "type": "p",
+     "texte": "Ce découpage est aussi [[eurocentré|eurocentre]]. L’année 476 ne change rien en Chine, ni chez les Mayas, alors en plein essor. Les historiens chinois ont longtemps compté par **dynasties**. La [[périodisation|periodisation]] reste utile, à condition de se rappeler qu’elle est un outil."
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’époque contemporaine commence en 1789 pour tout le monde.",
+     "verdict": "Non.",
+     "texte": "C’est surtout vrai en France. Pour les Britanniques, *modern history* va souvent jusqu’à nos jours. D’autres historiens placent la vraie coupure en 1914, quand la guerre bouleverse l’Europe, ou en 1989, à la chute du mur de Berlin."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La **périodisation** est un outil fabriqué par les historiens, et non un fait de la nature.",
+  "Quatre périodes : **Antiquité**, **Moyen Âge**, **époque moderne**, **époque contemporaine**.",
+  "Les bornes les plus courantes sont **476**, **1453 ou 1492**, et **1789**. Elles se discutent.",
+  "Ce découpage est né en **Europe** : il ne convient pas partout."
+ ],
+ "quiz": [
+  {
+   "question": "Que se passe-t-il en 476 ?",
+   "reponses": [
+    "Le baptême de Clovis",
+    "La déposition du dernier empereur romain d’Occident",
+    "La chute de Constantinople"
+   ],
+   "bonne": 1,
+   "explication": "Odoacre dépose Romulus Augustule."
+  },
+  {
+   "question": "Que veut souligner un historien qui choisit 1492 plutôt que 1453 ?",
+   "reponses": [
+    "L’ouverture atlantique",
+    "La fin de Byzance",
+    "L’invention de l’imprimerie"
+   ],
+   "bonne": 0,
+   "explication": "1492 est l’année où Christophe Colomb atteint l’Amérique."
+  },
+  {
+   "question": "D’où vient l’idée de « Moyen Âge » ?",
+   "reponses": [
+    "Des hommes du VIe siècle",
+    "D’un décret de Napoléon",
+    "De lettrés qui admiraient l’Antiquité"
+   ],
+   "bonne": 2,
+   "explication": "Ils voyaient ces siècles comme un simple entre-deux."
+  },
+  {
+   "question": "Quel est le point de départ du calendrier musulman ?",
+   "reponses": [
+    "La naissance de Mahomet",
+    "L’Hégire, en 622",
+    "La prise de La Mecque"
+   ],
+   "bonne": 1,
+   "explication": "L’Hégire est le départ de Mahomet de La Mecque vers Médine."
+  }
+ ],
+ "ecrire": "Quelle date choisirais-tu pour faire commencer l’époque moderne : 1453, 1455, 1492 ou 1517 ? Défends ton choix en une dizaine de lignes, avec deux arguments, puis donne une limite de ce choix.",
+ "evenements": [
+  "sp_1",
+  "sp_2",
+  "sp_3",
+  "sp_4",
+  "sp_5",
+  "sp_6",
+  "sp_7",
+  "sp_8",
+  "sp_9",
+  "sp_10",
+  "sp_11",
+  "sp_12"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Jacques Le Goff, Faut-il vraiment découper l’histoire en tranches ?, Seuil, 2014."
+ ]
+}

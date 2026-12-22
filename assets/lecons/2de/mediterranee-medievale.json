@@ -1,0 +1,272 @@
+{
+ "id": "mediterranee-medievale",
+ "classe": "2de",
+ "matiere": "histoire",
+ "theme": "Le monde méditerranéen : empreintes de l’Antiquité et du Moyen Âge",
+ "titre": "La Méditerranée médiévale, entre échanges et conflits",
+ "resume": "Chrétiens d’Occident, Byzantins et musulmans se combattent, commercent et s’empruntent des savoirs.",
+ "question": "Comment la Méditerranée médiévale peut-elle être à la fois un champ de bataille et un carrefour ?",
+ "accroche": "**Vézelay, 31 mars 1146.** La foule est trop nombreuse pour l’église : on parle en plein champ. Sur une estrade, un moine maigre et malade, **Bernard de Clairvaux**, lit l’appel du pape. À ses côtés, le roi **Louis VII** porte déjà la croix. On raconte que Bernard, à court de tissu, déchire ses propres vêtements pour en faire des croix. Deux ans plus tard, l’expédition est un désastre.",
+ "image": {
+  "src": "assets/portraits/pan_machrek_saladin.jpg",
+  "alt": "Gravure de 1584 : Saladin barbu, coiffé d’un haut turban, dans un riche vêtement"
+ },
+ "mots": {
+  "croisade": {
+   "mot": "Croisade",
+   "def": "Expédition militaire décidée par le pape, contre les ennemis de la foi catholique. Ceux qui partent obtiennent le pardon de leurs péchés."
+  },
+  "djihad": {
+   "mot": "Djihad",
+   "def": "En arabe, effort. Effort sur soi-même pour suivre la foi, et, dans certains cas, guerre contre ceux qui menacent l’islam."
+  },
+  "schisme": {
+   "mot": "Schisme",
+   "def": "Séparation à l’intérieur d’une Église."
+  },
+  "calife": {
+   "mot": "Calife",
+   "def": "Successeur de Mahomet à la tête des musulmans."
+  },
+  "etatslatins": {
+   "mot": "États latins d’Orient",
+   "def": "Quatre territoires fondés par les croisés autour de 1100, d’Édesse à Jérusalem."
+  },
+  "comptoir": {
+   "mot": "Comptoir",
+   "def": "Établissement de marchands installé dans un port étranger."
+  },
+  "doge": {
+   "mot": "Doge",
+   "def": "Chef élu de la république de Venise."
+  },
+  "chretiente": {
+   "mot": "Chrétienté latine",
+   "def": "Ensemble des pays d’Europe qui reconnaissent l’autorité du pape."
+  }
+ },
+ "reperes": [
+  {
+   "date": "622",
+   "texte": "L’Hégire, début de l’ère musulmane"
+  },
+  {
+   "date": "1054",
+   "texte": "Rupture entre Rome et Constantinople"
+  },
+  {
+   "date": "1095",
+   "texte": "Appel à la première croisade"
+  },
+  {
+   "date": "1147 à 1149",
+   "texte": "Deuxième croisade"
+  },
+  {
+   "date": "1204",
+   "texte": "Sac de Constantinople par les croisés"
+  },
+  {
+   "date": "1453",
+   "texte": "Prise de Constantinople par les Ottomans"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Trois civilisations autour d’une mer",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au VIIIe siècle, l’unité romaine n’est plus qu’un souvenir. ==Autour de la Méditerranée médiévale, trois grands ensembles se font face : la [[chrétienté latine|chretiente]], l’Empire byzantin et le monde musulman.== Les Juifs vivent dans chacun d’eux, avec un statut inférieur, tantôt protégés, tantôt persécutés."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois ensembles, aucun n’est uni",
+     "colonnes": [
+      "Qui commande ?",
+      "Ce qui le divise"
+     ],
+     "lignes": [
+      [
+       "Chrétienté latine",
+       "Le pape, et des rois. Charlemagne est sacré empereur en 800",
+       "Pape contre empereur, royaumes rivaux"
+      ],
+      [
+       "Empire byzantin",
+       "L’empereur, chef de l’État et protecteur de l’Église",
+       "Querelles religieuses, révoltes, perte de territoires"
+      ],
+      [
+       "Monde musulman",
+       "Le [[calife|calife]], mais il y en a jusqu’à trois au Xe siècle",
+       "Sunnites et chiites, dynasties rivales"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les chrétiens eux-mêmes se séparent. En **1054**, le légat du pape et le patriarche de Constantinople s’excommunient. Ce [[schisme|schisme]] éloigne peu à peu **catholiques** et **orthodoxes**. Il n’a pas frappé tous les esprits sur le moment : c’est la suite, surtout 1204, qui l’a rendu définitif."
+    }
+   ]
+  },
+  {
+   "titre": "Bernard de Clairvaux et la deuxième croisade",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1095**, le pape **Urbain II** appelle à délivrer Jérusalem. La ville est prise en 1099, dans un massacre. Les croisés fondent alors les [[États latins d’Orient|etatslatins]]. Mais en **1144**, l’émir **Zengi** reprend **Édesse**. Le pape demande une nouvelle [[croisade|croisade]], et la confie à la voix la plus écoutée d’Occident : celle de **Bernard**, abbé de Clairvaux."
+    },
+    {
+     "type": "figure",
+     "titre": "La deuxième croisade (1147-1149)",
+     "src": "assets/lecons/2de/croisade-2.svg",
+     "alt": "Carte. Louis VII part de Metz, descend la vallée du Danube, passe par Constantinople et Antioche, puis échoue devant Damas en 1148. Édesse est déjà perdue.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Trajet simplifié.",
+     "cle": [
+      {
+       "couleur": "#B4531A",
+       "texte": "Trajet de Louis VII"
+      },
+      {
+       "couleur": "#1F7A5C",
+       "texte": "Villes tenues par des princes musulmans"
+      }
+     ],
+     "questions": [
+      [
+       "Quel était le but de départ, et quelle ville est attaquée ?",
+       "Il s’agissait de venger Édesse. Les croisés attaquent finalement Damas, ville musulmane qui était pourtant l’ennemie de leurs ennemis."
+      ],
+      [
+       "Pourquoi passer par Constantinople ?",
+       "C’est la route de terre vers l’Asie. L’empereur byzantin se méfie de ces armées et se hâte de les faire traverser."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "==La deuxième croisade montre que l’Église peut mettre en marche des rois, mais ne suffit pas à les faire gagner.== Les armées de Louis VII et du roi allemand **Conrad III** sont décimées en Anatolie. Le siège de **Damas**, en juillet 1148, dure quatre jours. En face, l’idée de [[djihad|djihad]] reprend vigueur. En **1187**, **Saladin** reprend Jérusalem."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le moine qui arrêta un massacre",
+     "texte": "En 1146, un moine du nom de Raoul prêche la croisade en Rhénanie, à sa façon : il appelle à tuer les Juifs. Bernard de Clairvaux se rend sur place et le fait taire. Le rabbin Ephraïm de Bonn, enfant à l’époque, écrit que sans cet abbé, il ne serait resté aucun survivant.",
+     "fiabilite": "Attesté par les lettres de Bernard et par la chronique hébraïque d’Ephraïm de Bonn. Bernard protège les Juifs mais les juge coupables : il n’est pas tolérant au sens actuel."
+    }
+   ]
+  },
+  {
+   "titre": "Venise, la fortune par la mer",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pendant que les rois se battent, les marchands comptent. En **1082**, l’empereur byzantin accorde aux Vénitiens l’exemption des taxes dans ses ports, en échange de leur flotte. ==Venise bâtit un empire de [[comptoirs|comptoir]] et devient l’intermédiaire entre l’Orient et l’Europe du Nord.== Poivre, soie et coton arrivent d’Alexandrie. Draps, métaux et bois partent dans l’autre sens."
+    },
+    {
+     "type": "figure",
+     "titre": "Les routes de Venise",
+     "src": "assets/lecons/2de/venise.svg",
+     "alt": "Carte. De Venise, les navires gagnent la Crète, Constantinople, la mer Noire, Alexandrie et le Levant. Une autre route passe par Gibraltar jusqu’à Bruges et Londres.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Routes simplifiées, XIIIe-XVe siècles.",
+     "questions": [
+      [
+       "Quelles régions Venise relie-t-elle ?",
+       "L’Orient byzantin et musulman, d’où viennent les épices et la soie, et l’Europe du Nord, qui les achète."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En **1204**, la quatrième croisade, transportée par Venise et endettée auprès d’elle, est détournée vers **Constantinople**. Des chrétiens pillent la plus riche ville chrétienne. Le [[doge|doge]] **Dandolo**, aveugle et très âgé, est du voyage. Affaibli, l’Empire byzantin survit jusqu’à la conquête ottomane de **1453**."
+    },
+    {
+     "type": "citation",
+     "texte": "Les gens de guerre sont occupés à leur guerre, le peuple demeure en paix.",
+     "source": "D’après Ibn Jubayr, voyageur musulman d’al-Andalus, vers 1185, étonné de voir les caravanes circuler entre pays chrétiens et musulmans"
+    }
+   ]
+  },
+  {
+   "titre": "Des savoirs qui voyagent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "À **Palerme**, le roi chrétien **Roger II** fait dessiner une carte du monde par le géographe musulman **al-Idrisi**. À **Tolède**, des équipes de Juifs, de musulmans et de chrétiens traduisent en latin **Aristote**, **Avicenne** et des traités de médecine. ==Par la Sicile et l’Espagne, l’Occident reçoit des savoirs grecs et arabes qui nourrissent ses premières universités.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Au Moyen Âge, chrétiens et musulmans ne faisaient que se battre.",
+     "verdict": "Faux.",
+     "texte": "La guerre est réelle, et chacun juge la religion de l’autre fausse. Mais les alliances traversent souvent les religions : des princes chrétiens et musulmans s’unissent contre leurs propres voisins. Et le commerce continue, même quand le pape l’interdit."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Trois ensembles, tous divisés : **chrétienté latine**, **Empire byzantin**, **monde musulman**.",
+  "**Bernard de Clairvaux** prêche la **deuxième croisade** (1146), qui échoue devant **Damas** (1148).",
+  "**Venise** domine le commerce entre l’Orient et l’Europe grâce à ses **comptoirs**.",
+  "**1204** : des croisés latins pillent **Constantinople**.",
+  "Marchandises, hommes et **savoirs** circulent malgré les guerres."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi la deuxième croisade est-elle prêchée ?",
+   "reponses": [
+    "Jérusalem vient de tomber",
+    "Édesse a été reprise par Zengi",
+    "Venise le demande"
+   ],
+   "bonne": 1,
+   "explication": "Jérusalem n’est reprise par Saladin qu’en 1187."
+  },
+  {
+   "question": "Que pillent les croisés en 1204 ?",
+   "reponses": [
+    "Constantinople",
+    "Damas",
+    "Alexandrie"
+   ],
+   "bonne": 0,
+   "explication": "C’est une ville chrétienne, capitale de l’Empire byzantin."
+  },
+  {
+   "question": "Que gagne Venise en 1082 ?",
+   "reponses": [
+    "Le titre de roi",
+    "La ville de Jérusalem",
+    "Des exemptions de taxes dans l’Empire byzantin"
+   ],
+   "bonne": 2,
+   "explication": "C’est la base de sa puissance commerciale en Orient."
+  },
+  {
+   "question": "Où traduit-on des textes arabes en latin ?",
+   "reponses": [
+    "À Vézelay",
+    "À Tolède",
+    "À Bruges"
+   ],
+   "bonne": 1,
+   "explication": "Tolède est une ville chrétienne depuis 1085, où vivent aussi des Juifs et des musulmans."
+  }
+ ],
+ "ecrire": "« La Méditerranée médiévale est un espace de conflits. » Montre en deux paragraphes que cette phrase est vraie, puis qu’elle est incomplète. Cite Bernard de Clairvaux et Venise.",
+ "evenements": [
+  "s1_11",
+  "s1_12",
+  "s1_13",
+  "s1_14",
+  "s1_15",
+  "s1_16",
+  "s1_18",
+  "s1_19"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Le monde méditerranéen : empreintes de l’Antiquité et du Moyen Âge », classe de 2de.",
+  "Ibn Jubayr, Relation de voyages (texte adapté).",
+  "Image d’ouverture : Saladin, gravure imaginaire de 1584, British Museum (domaine public)."
+ ]
+}

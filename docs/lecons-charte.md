@@ -44,6 +44,7 @@ Format technique : en tête de `js/leconsCore.js`. Vérification automatique : `
 
 1. Écrire `assets/lecons/<classe>/<id>.json`.
 2. L'ajouter à sa place dans `ORDRE` (`scripts/lecons/construire_index.js`), puis lancer ce script.
-3. Pour une nouvelle classe : ajouter son thème à `CLASSES` dans `js/leconsCore.js`.
+3. Pour une nouvelle classe : ajouter son thème à `CLASSES` dans `js/leconsCore.js`. Au lycée, une classe est un dossier de thèmes : ajouter son
+   premier thème à `CLASSES_LYCEE`. La carte « Les leçons de la classe » apparaît alors en tête de ses thèmes, qui ouvrent toujours le jeu.
 4. `npm test`, puis `npm run test:e2e -- --trace off e2e/lecons.spec.js`.
 5. Augmenter `CACHE_VERSION` dans `sw.js` si le code change.

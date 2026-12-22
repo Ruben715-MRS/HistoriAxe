@@ -30,6 +30,9 @@
     var BLOCK_TYPES = ['p', 'figure', 'anecdote', 'idee', 'cas', 'citation', 'tableau', 'barres'];
     // Les classes qui ont des leçons : le thème de l'app dont la carte ouvre l'écran de la classe.
     var CLASSES = { col_6e: '6e', thm_5e: '5e', thm_4e: '4e', thm_3e: '3e' };
+    // Au lycée, une classe est un dossier de plusieurs thèmes : on la reconnaît à son premier thème. Ses thèmes ouvrent toujours le jeu,
+    // et une carte de plus, sur l'écran des thèmes, ouvre les leçons (js/app/lecons.js, buildClasseLauncher).
+    var CLASSES_LYCEE = { sec_t1: '2de' };
 
     // Les marques, de la plus englobante à la plus petite : un surlignage peut contenir du gras et des mots définis.
     var MARKS = [
@@ -228,7 +231,7 @@
     }
 
     return {
-        WORDS_PER_MINUTE: WORDS_PER_MINUTE, MATIERES: MATIERES, CLASSES: CLASSES,
+        WORDS_PER_MINUTE: WORDS_PER_MINUTE, MATIERES: MATIERES, CLASSES: CLASSES, CLASSES_LYCEE: CLASSES_LYCEE,
         parseInline: parseInline, plainText: plainText, countWords: countWords, highlights: highlights, wordCount: wordCount,
         readingMinutes: readingMinutes, wordsOfPart: wordsOfPart, cartes: cartes, validate: validate, entry: entry,
         byTheme: byTheme, forEvent: forEvent, next: next

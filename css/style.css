@@ -18683,6 +18683,14 @@ p.recit-community-badge { margin: 8px 0 0; }
 .classe-tabs { width: 100%; max-width: 760px; margin: 4px auto 18px; }
 .classe-tabs button { min-height: 44px; transition: none; }
 .classe-list { width: 100%; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+/* « Les leçons de la classe », en tête des thèmes d'une classe de lycée : toute la largeur de la grille. */
+.classe-launcher {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+    max-width: none;
+}
+
 .classe-play {
     display: flex;
     align-items: center;

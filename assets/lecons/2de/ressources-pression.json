@@ -1,0 +1,281 @@
+{
+ "id": "ressources-pression",
+ "classe": "2de",
+ "matiere": "geographie",
+ "theme": "Sociétés et environnements : des équilibres fragiles",
+ "titre": "Des ressources majeures sous pression : l’eau et l’énergie",
+ "resume": "Nos besoins augmentent, les ressources sont limitées et mal réparties. L’Arctique concentre tous ces enjeux.",
+ "question": "Comment satisfaire des besoins croissants sans épuiser la planète ?",
+ "accroche": "**Octobre 2025, au nord de la Sibérie.** Un porte-conteneurs parti de Chine rejoint l’Angleterre en une vingtaine de jours. Par le canal de Suez, il en faudrait bien plus. Il a pris un raccourci que ses capitaines n’osaient pas emprunter il y a trente ans : l’océan **Arctique**. La glace qui fond ouvre une route. Elle découvre aussi du gaz, du pétrole et des convoitises.",
+ "mots": {
+  "ressource": {
+   "mot": "Ressource",
+   "def": "Élément de la nature que l’homme sait utiliser et juge utile."
+  },
+  "stress": {
+   "mot": "Stress hydrique",
+   "def": "Situation où la demande en eau est proche des quantités disponibles, ou les dépasse."
+  },
+  "mix": {
+   "mot": "Mix énergétique",
+   "def": "Répartition des énergies utilisées dans un pays ou dans le monde."
+  },
+  "fossile": {
+   "mot": "Énergie fossile",
+   "def": "Charbon, pétrole et gaz, formés en des millions d’années et non renouvelables."
+  },
+  "transition": {
+   "mot": "Transition énergétique",
+   "def": "Passage à un système qui émet moins de gaz à effet de serre et consomme moins."
+  },
+  "conflit": {
+   "mot": "Conflit d’usage",
+   "def": "Opposition entre des acteurs qui veulent utiliser différemment un même lieu ou une même ressource."
+  },
+  "zee": {
+   "mot": "Zone économique exclusive (ZEE)",
+   "def": "Bande de mer, jusqu’à 370 km des côtes, où un État exploite seul les ressources."
+  },
+  "banquise": {
+   "mot": "Banquise",
+   "def": "Couche de glace formée par la mer gelée."
+  }
+ },
+ "reperes": [
+  {
+   "date": "2,1 milliards",
+   "texte": "Personnes sans eau potable gérée en toute sécurité (2024)"
+  },
+  {
+   "date": "81 %",
+   "texte": "Part des énergies fossiles dans le monde (2024)"
+  },
+  {
+   "date": "4,60 millions de km²",
+   "texte": "Banquise arctique au minimum de septembre 2026"
+  },
+  {
+   "date": "4 millions",
+   "texte": "Habitants de l’Arctique, environ"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "L’eau, vitale et inégale",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La planète ne manque pas d’eau, mais l’eau douce accessible est rare et mal répartie. L’agriculture en prélève environ 70 %, loin devant l’industrie et les villes. ==Le manque d’eau vient autant du climat que du manque d’équipements et de la pauvreté.== Un pays peut avoir de grands fleuves et des robinets vides, comme la République démocratique du Congo."
+    },
+    {
+     "type": "figure",
+     "titre": "Accès à une eau potable gérée en toute sécurité",
+     "src": "assets/lecons/2de/eau.svg",
+     "alt": "Carte du monde. L’accès dépasse 95 % en Europe et en Amérique du Nord. Il est souvent inférieur à 30 % en Afrique subsaharienne.",
+     "credit": "Fond : Natural Earth. Données : OMS et UNICEF, 2024 ou dernière année connue.",
+     "cle": [
+      {
+       "couleur": "#DEEBF7",
+       "texte": "Moins de 25 %"
+      },
+      {
+       "couleur": "#A9CBE8",
+       "texte": "25 à 50 %"
+      },
+      {
+       "couleur": "#66A0D0",
+       "texte": "50 à 75 %"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "75 à 95 %"
+      },
+      {
+       "couleur": "#113F70",
+       "texte": "95 % et plus"
+      },
+      {
+       "couleur": "#D5D8DC",
+       "texte": "Pas de données"
+      }
+     ],
+     "questions": [
+      [
+       "Que veut dire « gérée en toute sécurité » ?",
+       "L’eau est disponible à la maison, quand on en a besoin, et sans pollution. Un puits à vingt minutes de marche ne compte pas."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’eau peut opposer les États. En septembre **2025**, l’**Éthiopie** a inauguré sur le **Nil Bleu** le plus grand barrage d’Afrique, sans accord avec l’**Égypte**, qui dépend du fleuve. Elle oppose aussi des usages : irriguer, boire, produire de l’électricité, préserver une rivière. On parle de [[conflit d’usage|conflit]]."
+    }
+   ]
+  },
+  {
+   "titre": "L’énergie, une dépendance aux fossiles",
+   "blocs": [
+    {
+     "type": "barres",
+     "titre": "Le mix énergétique mondial en 2024",
+     "lignes": [
+      {
+       "nom": "Pétrole",
+       "valeur": 30
+      },
+      {
+       "nom": "Charbon",
+       "valeur": 28
+      },
+      {
+       "nom": "Gaz",
+       "valeur": 23
+      },
+      {
+       "nom": "Nucléaire, renouvelables et autres",
+       "valeur": 19
+      }
+     ],
+     "source": "Source : Agence internationale de l’énergie. La dernière ligne est le complément à 100.",
+     "unite": "En %"
+    },
+    {
+     "type": "p",
+     "texte": "La consommation mondiale bat chaque année des records. ==Les énergies renouvelables progressent très vite, mais elles s’ajoutent encore aux [[énergies fossiles|fossile]] plus qu’elles ne les remplacent.== En **2025**, le solaire et l’éolien ont produit plus d’électricité que les fossiles dans l’Union européenne. Dans le [[mix|mix]] mondial, le charbon reste la première source d’électricité."
+    },
+    {
+     "type": "p",
+     "texte": "Un habitant du Qatar émet plusieurs dizaines de fois plus de CO₂ qu’un Malien. En novembre **2026**, à **Antalya**, la conférence mondiale sur le climat, la COP31, s’est achevée sans texte commun sur la sortie des énergies fossiles. La [[transition|transition]] est donc aussi une affaire de justice : qui doit faire l’effort, et qui doit payer ?"
+    },
+    {
+     "type": "idee",
+     "affirmation": "Il suffit de passer aux énergies renouvelables.",
+     "verdict": "C’est nécessaire, mais pas suffisant.",
+     "texte": "Éoliennes, panneaux et batteries demandent du cuivre, du lithium et de la place. Une mine de lithium ou une ferme solaire provoque aussi des conflits d’usage. La première économie reste celle que l’on ne consomme pas."
+    }
+   ]
+  },
+  {
+   "titre": "Étude de cas : l’Arctique, fragile et convoité",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "L’Arctique, vu du pôle",
+     "src": "assets/lecons/2de/arctique.svg",
+     "alt": "Carte centrée sur le pôle Nord. Cinq États bordent l’océan : Russie, Canada, États-Unis avec l’Alaska, Danemark avec le Groenland, Norvège. La route du Nord-Est longe la Sibérie, celle du Nord-Ouest traverse l’archipel canadien.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Projection centrée sur le pôle, routes simplifiées.",
+     "cle": [
+      {
+       "couleur": "#B0463B",
+       "texte": "Route du Nord-Est"
+      },
+      {
+       "couleur": "#8D2F86",
+       "texte": "Passage du Nord-Ouest"
+      },
+      {
+       "couleur": "#D98A1F",
+       "texte": "Grands sites de gaz ou de pétrole"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi utiliser cette projection ?",
+       "Une carte classique étire le pôle et cache que ces cinq pays sont voisins. Vu d’en haut, l’Arctique est une mer entre des continents."
+      ],
+      [
+       "Qui a la plus longue côte ?",
+       "La Russie. Elle y possède des ports, des bases militaires et les gisements de gaz de Yamal."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’Arctique se réchauffe trois à quatre fois plus vite que le reste du monde. La [[banquise|banquise]] de septembre perd près de 12 % de sa surface par décennie. En 2026, elle est descendue à 4,60 millions de km². ==En fondant, la glace rend accessibles des [[ressources|ressource]] dont l’usage accélère le réchauffement.=="
+    },
+    {
+     "type": "p",
+     "texte": "La route du Nord-Est reste pourtant modeste : environ 37 millions de tonnes en **2025**, loin des objectifs russes, et surtout du gaz qui quitte la Sibérie. Le trafic de transit a toutefois presque doublé pendant la saison 2026. Glace, tempêtes et sanctions contre la Russie freinent les armateurs. L’essentiel du commerce passe ailleurs."
+    },
+    {
+     "type": "p",
+     "texte": "Chaque pays riverain contrôle sa [[ZEE|zee]] et réclame davantage de fonds marins. Le **Conseil de l’Arctique**, créé en 1996, associait les États et les peuples autochtones. La guerre en Ukraine l’a en grande partie paralysé. Le **Groenland**, riche en terres rares, attire les convoitises américaines."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le droit d’avoir froid",
+     "texte": "Sheila Watt-Cloutier, militante inuite du Canada, a grandi en se déplaçant en traîneau. Pour son peuple, la glace est une route, un garde-manger et une école. Quand elle s’amincit, des chasseurs se noient. En 2005, elle dépose avec 62 autres Inuits une plainte contre les États-Unis, au nom d’un droit nouveau : « le droit d’avoir froid ». La plainte est rejetée, mais l’idée a fait son chemin.",
+     "fiabilite": "Attesté : la plainte devant la Commission interaméricaine des droits de l’homme et son livre, Le Droit au froid."
+    }
+   ]
+  },
+  {
+   "titre": "Gérer autrement",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Réparer les fuites, réutiliser les eaux usées, irriguer au goutte-à-goutte, isoler les logements : ces gestes techniques comptent. ==La gestion durable d’une ressource suppose un accord entre tous ceux qui l’utilisent, y compris les générations futures.== En France, des **agences de l’eau** réunissent depuis 1964 des élus, des agriculteurs, des industriels et des associations autour d’un même bassin. En cas de [[stress hydrique|stress]], c’est là que l’on tranche."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Une **ressource** n’existe que si une société sait et veut l’utiliser.",
+  "L’accès à l’**eau** est très inégal ; l’agriculture en prélève environ **70 %**.",
+  "Les **fossiles** fournissent encore environ **80 %** de l’énergie mondiale.",
+  "L’**Arctique** est à la fois un milieu fragile, une réserve et une route convoitée.",
+  "Gérer une ressource, c’est arbitrer des **conflits d’usage**."
+ ],
+ "quiz": [
+  {
+   "question": "Quel secteur prélève le plus d’eau douce ?",
+   "reponses": [
+    "Les villes",
+    "L’industrie",
+    "L’agriculture"
+   ],
+   "bonne": 2,
+   "explication": "Environ 70 % des prélèvements mondiaux."
+  },
+  {
+   "question": "Quelle source produit le plus d’électricité dans le monde ?",
+   "reponses": [
+    "Le charbon",
+    "Le nucléaire",
+    "L’éolien"
+   ],
+   "bonne": 0,
+   "explication": "Les renouvelables progressent vite, mais le charbon reste en tête."
+  },
+  {
+   "question": "Qu’est-ce qui limite encore la route du Nord-Est ?",
+   "reponses": [
+    "L’absence d’eau libre toute l’année et les sanctions",
+    "La distance, plus longue que par Suez",
+    "L’interdiction de la Russie"
+   ],
+   "bonne": 0,
+   "explication": "La distance, elle, est plus courte entre la Chine et l’Europe du Nord."
+  },
+  {
+   "question": "Que réunit une agence de l’eau ?",
+   "reponses": [
+    "Des militaires",
+    "Les utilisateurs d’un même bassin",
+    "Les pays du Nil"
+   ],
+   "bonne": 1,
+   "explication": "Ils décident ensemble des priorités et des redevances."
+  }
+ ],
+ "ecrire": "L’Arctique doit-il être protégé ou exploité ? Présente en deux paragraphes les arguments d’un État riverain et ceux d’un peuple autochtone, puis donne ton avis.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Sociétés et environnements : des équilibres fragiles », classe de 2de.",
+  "OMS et UNICEF, rapport 2025 sur l’eau et l’assainissement.",
+  "Agence internationale de l’énergie, Global Energy Review 2025 et 2026.",
+  "NSIDC, minimum de la banquise arctique, septembre 2026.",
+  "Gecon et Centre for High North Logistics, trafic de la route maritime du Nord, 2025 et 2026."
+ ]
+}

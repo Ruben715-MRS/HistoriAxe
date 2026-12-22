@@ -1,0 +1,257 @@
+{
+ "id": "athenes-pericles",
+ "classe": "2de",
+ "matiere": "histoire",
+ "theme": "Le monde méditerranéen : empreintes de l’Antiquité et du Moyen Âge",
+ "titre": "Athènes au temps de Périclès : démocratie et empire",
+ "resume": "Au Ve siècle avant J.-C., Athènes gouverne par le vote chez elle, et par la force chez les autres.",
+ "question": "Comment Athènes peut-elle être à la fois une démocratie et un empire ?",
+ "accroche": "**Athènes, hiver 431 avant J.-C.** La guerre contre Sparte a commencé. On enterre les premiers morts. Un homme de plus de soixante ans monte à la tribune et parle moins des défunts que de la cité : « Notre régime a pour nom **démocratie**, parce qu’il sert les intérêts non d’une minorité, mais du plus grand nombre. » Cet homme est **Périclès**. À la même époque, des centaines de cités paient tribut à Athènes, et n’ont pas le choix.",
+ "image": {
+  "src": "assets/portraits/pan_gr_pericles.jpg",
+  "alt": "Photographie : buste en marbre de Périclès, barbu, un casque relevé sur la tête"
+ },
+ "mots": {
+  "democratie": {
+   "mot": "Démocratie",
+   "def": "Régime où le peuple exerce le pouvoir. À Athènes, elle est directe : les citoyens votent eux-mêmes les lois."
+  },
+  "ecclesia": {
+   "mot": "Ecclésia",
+   "def": "Assemblée des citoyens athéniens. Elle vote les lois, la paix et la guerre."
+  },
+  "misthos": {
+   "mot": "Misthos",
+   "def": "Indemnité versée au citoyen pour sa journée de service public : juger, siéger au conseil."
+  },
+  "isonomie": {
+   "mot": "Isonomie",
+   "def": "Égalité des citoyens devant la loi."
+  },
+  "ostracisme": {
+   "mot": "Ostracisme",
+   "def": "Vote qui exile un homme politique pour dix ans, sans procès."
+  },
+  "thalassocratie": {
+   "mot": "Thalassocratie",
+   "def": "Domination fondée sur la maîtrise de la mer."
+  },
+  "tribut": {
+   "mot": "Tribut",
+   "def": "Somme que les cités alliées versent à Athènes."
+  },
+  "stratege": {
+   "mot": "Stratège",
+   "def": "L’un des dix magistrats élus chaque année pour commander l’armée et la flotte."
+  },
+  "demagogue": {
+   "mot": "Démagogue",
+   "def": "Orateur accusé de flatter le peuple pour obtenir son soutien."
+  }
+ },
+ "reperes": [
+  {
+   "date": "508 av. J.-C.",
+   "texte": "Réformes de Clisthène"
+  },
+  {
+   "date": "490 et 480 av. J.-C.",
+   "texte": "Marathon et Salamine : victoires sur les Perses"
+  },
+  {
+   "date": "478 av. J.-C.",
+   "texte": "Création de la ligue de Délos"
+  },
+  {
+   "date": "443 à 429 av. J.-C.",
+   "texte": "Périclès, stratège presque sans interruption"
+  },
+  {
+   "date": "431 à 404 av. J.-C.",
+   "texte": "Guerre du Péloponnèse"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un régime où les citoyens décident",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Depuis les réformes de **Clisthène**, en 508, les citoyens sont répartis en dix tribus qui mêlent la ville, la côte et l’intérieur. ==La [[démocratie|democratie]] athénienne est directe : à l’[[Ecclésia|ecclesia]], les citoyens débattent et votent eux-mêmes les lois.== Un conseil de 500 hommes tirés au sort, la **Boulè**, prépare les séances. Six mille autres, tirés au sort eux aussi, forment les tribunaux."
+    },
+    {
+     "type": "p",
+     "texte": "**Périclès** veut que les pauvres puissent y prendre part. Il fait donc verser aux juges une indemnité, le [[misthos|misthos]]. L’[[isonomie|isonomie]] devient un peu moins théorique. Mais il restreint aussi la citoyenneté : depuis la loi de **451**, il faut un père et une mère athéniens. Les femmes, les étrangers et les esclaves restent exclus. Sur 300 000 habitants environ, 40 000 au plus votent."
+    },
+    {
+     "type": "tableau",
+     "titre": "Qui fait quoi ?",
+     "colonnes": [
+      "Qui ?",
+      "Rôle"
+     ],
+     "lignes": [
+      [
+       "Ecclésia",
+       "Tous les citoyens, 6 000 pour les grands votes",
+       "Voter les lois, la paix, la guerre"
+      ],
+      [
+       "Boulè",
+       "500 citoyens tirés au sort pour un an",
+       "Préparer les lois"
+      ],
+      [
+       "Héliée",
+       "6 000 citoyens tirés au sort pour un an",
+       "Juger"
+      ],
+      [
+       "Magistrats",
+       "Tirés au sort, sauf les dix stratèges, élus",
+       "Appliquer les décisions"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "Périclès dirigeait Athènes comme un roi.",
+     "verdict": "Non, mais la question se posait déjà.",
+     "texte": "[[Stratège|stratege]], il n’a qu’un mandat d’un an, qu’il doit faire renouveler, et des comptes à rendre. En 430, l’assemblée le condamne à une amende. Pourtant l’historien Thucydide, qui l’admire, écrit que ce régime était une démocratie « de nom », et en fait le pouvoir du premier citoyen."
+    }
+   ]
+  },
+  {
+   "titre": "Une cité maîtresse des mers",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Après les guerres contre les Perses, des cités de la mer Égée s’allient à Athènes : c’est la **ligue de Délos**, en **478**. Elles fournissent des navires, ou versent un [[tribut|tribut]]. Le danger perse s’éloigne, mais l’alliance demeure. ==Vers 454 avant J.-C., le trésor de la ligue passe de Délos à Athènes : l’alliance est devenue un empire.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Athènes et ses alliés, vers 450 av. J.-C.",
+     "src": "assets/lecons/2de/ligue-delos.svg",
+     "alt": "Carte de la mer Égée. Les cités alliées à Athènes occupent les îles et les côtes, au nord et à l’est. Sparte, au sud de la Grèce, est l’adversaire.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Quelques cités alliées seulement.",
+     "cle": [
+      {
+       "couleur": "#6B2A63",
+       "texte": "Athènes"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "Quelques cités de la ligue de Délos"
+      },
+      {
+       "couleur": "#B4531A",
+       "texte": "Sparte et ses alliés"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi parle-t-on de thalassocratie ?",
+       "Les cités alliées sont des îles et des ports. Qui tient la mer, avec ses navires de guerre, tient l’empire."
+      ],
+      [
+       "Où le trésor de la ligue était-il d’abord gardé ?",
+       "À Délos, une petite île sacrée au centre de l’Égée."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Cette [[thalassocratie|thalassocratie]] repose sur les **trières**, des navires propulsés par 170 rameurs. Or ces rameurs sont surtout les citoyens les plus pauvres. Ils défendent la cité, ils en réclament donc la direction. ==À Athènes, l’empire et la démocratie se renforcent : le tribut aide à payer la flotte, les fêtes et les chantiers de l’Acropole.== Les cités qui se révoltent, comme **Samos** en 440, sont écrasées."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le vote sur des tessons",
+     "texte": "Chaque année, l’assemblée peut décider d’exiler un homme jugé trop puissant : c’est l’[[ostracisme|ostracisme]]. Chacun grave un nom sur un tesson de poterie. Dans un puits près de l’Acropole, des archéologues ont trouvé 190 tessons au nom de Thémistocle, le vainqueur de Salamine. Ils étaient de la main de quatorze personnes seulement. Des adversaires les avaient préparés d’avance pour les distribuer.",
+     "fiabilite": "Attesté par les fouilles menées sur la pente nord de l’Acropole dans les années 1930."
+    }
+   ]
+  },
+  {
+   "titre": "Un modèle discuté depuis 2 500 ans",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les contemporains se disputent déjà. Pour les uns, le peuple suit ses [[démagogues|demagogue]]. **Platon** demande pourquoi l’on confierait la cité à des ignorants, alors qu’on ne confie pas un navire au premier venu. D’autres répondent que chacun est capable de juger ce qui touche à tous."
+    },
+    {
+     "type": "citation",
+     "texte": "Nous sommes les seuls à penser qu’un homme qui ne se mêle pas de politique mérite de passer, non pour un citoyen paisible, mais pour un citoyen inutile.",
+     "source": "D’après Thucydide, La Guerre du Péloponnèse, II, 40. Discours prêté à Périclès (traduction adaptée)."
+    },
+    {
+     "type": "p",
+     "texte": "Périclès meurt en **429**, de l’épidémie qui ravage la ville. Vaincue par Sparte en **404**, Athènes perd son empire, mais garde sa démocratie jusqu’en **322**. ==Athènes a légué à l’Europe des questions plus qu’un modèle : qui est le peuple, qui est compétent, comment contrôler les dirigeants ?== L’expression « siècle de Périclès », elle, date surtout des XVIIIe et XIXe siècles."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La démocratie athénienne est **directe** et fondée sur le vote et le **tirage au sort**.",
+  "Elle exclut les **femmes**, les **métèques** et les **esclaves** : une petite minorité vote.",
+  "**Périclès** instaure le **misthos** et dirige la cité comme stratège élu.",
+  "La **ligue de Délos** devient un **empire maritime**, qui finance la cité.",
+  "Athènes est devenue une **référence** politique, relue par chaque époque."
+ ],
+ "quiz": [
+  {
+   "question": "À quoi sert le misthos ?",
+   "reponses": [
+    "À payer les alliés",
+    "À permettre aux pauvres de participer",
+    "À acheter des esclaves"
+   ],
+   "bonne": 1,
+   "explication": "Sans indemnité, un artisan perdrait sa journée de travail."
+  },
+  {
+   "question": "Que change la loi de 451 av. J.-C. ?",
+   "reponses": [
+    "Il faut deux parents athéniens pour être citoyen",
+    "Les femmes votent",
+    "Les stratèges sont tirés au sort"
+   ],
+   "bonne": 0,
+   "explication": "Elle réduit le nombre des citoyens."
+  },
+  {
+   "question": "Que devient la ligue de Délos ?",
+   "reponses": [
+    "Une fête religieuse",
+    "Une alliance avec les Perses",
+    "Un empire dominé par Athènes"
+   ],
+   "bonne": 2,
+   "explication": "Le transfert du trésor, vers 454, en est le signe."
+  },
+  {
+   "question": "Pourquoi les rameurs comptent-ils en politique ?",
+   "reponses": [
+    "Ils sont riches",
+    "Ils sont étrangers",
+    "Citoyens pauvres, ils font la force de la cité"
+   ],
+   "bonne": 2,
+   "explication": "La flotte dépend d’eux, comme l’empire dépend de la flotte."
+  }
+ ],
+ "ecrire": "« La démocratie athénienne est un modèle. » Discute cette phrase en deux paragraphes : ce qu’elle apporte de neuf, puis ses limites. Appuie-toi sur des exemples précis.",
+ "evenements": [
+  "s1_2",
+  "s1_3",
+  "s1_4",
+  "s1_5",
+  "s1_17"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Le monde méditerranéen : empreintes de l’Antiquité et du Moyen Âge », classe de 2de.",
+  "Thucydide, La Guerre du Péloponnèse, livre II (texte adapté).",
+  "Vincent Azoulay, Périclès. La démocratie athénienne à l’épreuve du grand homme, Armand Colin, 2010.",
+  "Image d’ouverture : Périclès, copie romaine d’après Crésilas, musée Pio-Clementino (domaine public)."
+ ]
+}

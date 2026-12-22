@@ -3530,6 +3530,8 @@
     "finished": "Fin du texte"
   },
   "lecons": {
+    "launcher_title": "Les leçons de la classe",
+    "launcher_sub": "Histoire, géographie et EMC : lire, réviser, jouer.",
     "tabs_aria": "Matières",
     "matiere_histoire": "Histoire",
     "matiere_geographie": "Géographie",

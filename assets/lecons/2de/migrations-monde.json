@@ -1,0 +1,268 @@
+{
+ "id": "migrations-monde",
+ "classe": "2de",
+ "matiere": "geographie",
+ "theme": "Des mobilités généralisées",
+ "titre": "Les migrations internationales",
+ "resume": "304 millions de personnes vivent hors du pays où elles sont nées. C’est beaucoup, et c’est peu.",
+ "question": "Qui migre, vers où, et avec quelles conséquences ?",
+ "accroche": "**Lampedusa, Italie.** Cette île est plus proche de la Tunisie que de la Sicile. Au cimetière, des tombes portent un numéro et une date. Le 3 octobre **2013**, 368 personnes venues surtout d’Érythrée se sont noyées à moins d’un kilomètre de la plage. Au même moment, à Paris, New York ou Dubaï, des ingénieurs indiens ou des footballeurs sénégalais descendaient d’avion avec un visa. Tous sont des migrants.",
+ "mots": {
+  "migrant": {
+   "mot": "Migrant international",
+   "def": "Personne qui vit dans un autre pays que celui de sa naissance depuis au moins un an."
+  },
+  "refugie": {
+   "mot": "Réfugié",
+   "def": "Personne qui a fui la guerre ou la persécution, et que protège la convention de Genève de 1951."
+  },
+  "deplace": {
+   "mot": "Déplacé interne",
+   "def": "Personne chassée de chez elle, mais restée dans son pays."
+  },
+  "remise": {
+   "mot": "Remises",
+   "def": "Argent que les migrants envoient à leur famille."
+  },
+  "diaspora": {
+   "mot": "Diaspora",
+   "def": "Population dispersée dans le monde, qui garde des liens avec son pays d’origine."
+  },
+  "corridor": {
+   "mot": "Corridor migratoire",
+   "def": "Couple de pays entre lesquels passent de nombreux migrants, comme le Mexique et les États-Unis."
+  },
+  "fuite": {
+   "mot": "Fuite des cerveaux",
+   "def": "Départ des personnes les plus diplômées."
+  }
+ },
+ "reperes": [
+  {
+   "date": "304 millions",
+   "texte": "Migrants internationaux en 2024, soit 3,7 % des humains"
+  },
+  {
+   "date": "41,6 millions",
+   "texte": "Réfugiés fin 2025"
+  },
+  {
+   "date": "68,7 millions",
+   "texte": "Déplacés internes fin 2025"
+  },
+  {
+   "date": "7 900",
+   "texte": "Morts ou disparus sur les routes migratoires en 2025, au moins"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Peu de migrants, mais beaucoup de situations",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le nombre de [[migrants internationaux|migrant]] a doublé depuis 1990. Mais la population mondiale a augmenté elle aussi. ==Plus de 96 % des humains vivent dans leur pays de naissance : migrer reste une exception.== Près de la moitié des migrants sont des femmes."
+    },
+    {
+     "type": "tableau",
+     "titre": "Migrer, un mot, des réalités",
+     "colonnes": [
+      "Pourquoi partir ?",
+      "Exemple"
+     ],
+     "lignes": [
+      [
+       "Travail",
+       "Gagner sa vie, quel que soit le diplôme",
+       "Ouvriers népalais au Qatar, médecins libanais en France"
+      ],
+      [
+       "Études",
+       "Se former",
+       "Étudiants chinois au Royaume-Uni"
+      ],
+      [
+       "Famille",
+       "Rejoindre un proche",
+       "Première cause de séjour en France, avec les études"
+      ],
+      [
+       "Refuge",
+       "Sauver sa vie",
+       "Soudanais au Tchad, Ukrainiens en Pologne"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Fin 2025, 117,8 millions de personnes étaient déplacées de force. Le nombre baisse pour la première fois en dix ans, surtout grâce à des retours en Syrie et en Afghanistan, parfois contraints. Plus de la moitié sont des [[déplacés internes|deplace]]. ==Une grande majorité des [[réfugiés|refugie]] vivent dans un pays à revenu faible ou moyen, souvent voisin du leur.=="
+    }
+   ]
+  },
+  {
+   "titre": "Vers où ? Des flux dans tous les sens",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Part des migrants dans la population",
+     "src": "assets/lecons/4e/migrants.svg",
+     "alt": "Carte du monde. La part des migrants est très élevée dans le Golfe, forte en Australie, au Canada et en Europe de l’Ouest, faible en Chine, en Inde et au Brésil.",
+     "credit": "Fond : Natural Earth. Données : ONU, 2024.",
+     "cle": [
+      {
+       "couleur": "#DEEBF7",
+       "texte": "Moins de 2 %"
+      },
+      {
+       "couleur": "#A9CBE8",
+       "texte": "2 à 5 %"
+      },
+      {
+       "couleur": "#66A0D0",
+       "texte": "5 à 10 %"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "10 à 25 %"
+      },
+      {
+       "couleur": "#113F70",
+       "texte": "25 % et plus"
+      }
+     ],
+     "questions": [
+      [
+       "Où la part des migrants est-elle la plus forte ?",
+       "Dans les pays du Golfe : plus de 70 % aux Émirats et au Qatar. Ce sont surtout des travailleurs d’Asie du Sud."
+      ],
+      [
+       "L’Inde compte peu de migrants. Joue-t-elle un petit rôle ?",
+       "Au contraire : c’est le premier pays de départ, avec 18,5 millions de personnes nées en Inde et vivant ailleurs."
+      ]
+     ]
+    },
+    {
+     "type": "barres",
+     "titre": "Les trois premiers pays d’accueil en 2024",
+     "lignes": [
+      {
+       "nom": "États-Unis",
+       "valeur": 52.4
+      },
+      {
+       "nom": "Allemagne",
+       "valeur": 16.8
+      },
+      {
+       "nom": "Arabie saoudite",
+       "valeur": 13.7
+      }
+     ],
+     "source": "Source : ONU, 2024.",
+     "unite": "En millions de migrants"
+    },
+    {
+     "type": "p",
+     "texte": "L’image d’un Sud qui se vide vers le Nord est fausse. Les flux entre pays des Suds sont aussi nombreux que ceux qui vont vers les pays riches. ==La plupart des migrations se font à courte distance, entre pays voisins ou d’une même région.== Le [[corridor|corridor]] Mexique-États-Unis reste le premier du monde."
+    }
+   ]
+  },
+  {
+   "titre": "Des effets sur le départ comme sur l’arrivée",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les migrants envoient aux pays à revenu faible ou moyen plus de 650 milliards de dollars par an. ==L’argent envoyé par les migrants à leurs familles dépasse largement l’aide publique au développement.== Au **Tadjikistan** ou au **Népal**, les [[remises|remise]] représentent plus d’un quart de la richesse du pays. Elles paient l’école, la maison, le mariage. En revanche, la [[fuite des cerveaux|fuite]] prive des pays pauvres de leurs soignants."
+    },
+    {
+     "type": "p",
+     "texte": "Dans les pays d’accueil, les migrants occupent souvent les métiers dont personne ne veut, mais aussi des emplois très qualifiés. Ils travaillent, consomment et cotisent. Leur arrivée transforme les villes, et nourrit des débats sur le logement ou l’intégration. Une [[diaspora|diaspora]] relie les deux rives."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le village aux deux horloges",
+     "texte": "Dans la région de Kayes, au Mali, beaucoup de villages vivent au rythme de la France. Depuis les années 1960, des ouvriers de Renault ou des foyers de Montreuil y financent en commun des écoles, des puits et des dispensaires. En Seine-Saint-Denis, leurs associations portent le nom du village. On dit parfois que les décisions s’y prennent au téléphone, entre deux continents.",
+     "fiabilite": "Les associations de migrants de Kayes et leurs réalisations sont bien étudiées. La formule finale est une image."
+    }
+   ]
+  },
+  {
+   "titre": "Contrôler et accueillir",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les pays riches filtrent : ils attirent les diplômés et ferment la porte aux autres. Des dizaines de murs et de clôtures ont été construits depuis la chute de celui de Berlin. Ils arrêtent peu les départs, mais allongent les trajets et enrichissent les **passeurs**. ==En Méditerranée, au moins 2 185 personnes sont mortes ou disparues en 2025, et la liste réelle est plus longue.=="
+    },
+    {
+     "type": "p",
+     "texte": "Secourir en mer est une obligation du droit international. Depuis juin **2026**, l’Union européenne applique un nouveau **Pacte sur la migration et l’asile** : contrôles plus rapides aux frontières, et solidarité obligatoire entre États. Ses défenseurs y voient un équilibre, des associations un recul des droits."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le changement climatique va jeter des centaines de millions de réfugiés sur les routes d’Europe.",
+     "verdict": "Rien ne l’indique.",
+     "texte": "Les catastrophes déplacent déjà des dizaines de millions de personnes par an, mais presque toujours à l’intérieur de leur pays, et souvent pour peu de temps. Les plus pauvres n’ont pas les moyens de partir loin. Le droit, d’ailleurs, ne reconnaît pas de statut de réfugié climatique."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**304 millions** de migrants internationaux, soit **3,7 %** des humains.",
+  "On migre pour le **travail**, les **études**, la **famille** ou pour **fuir**.",
+  "Les flux entre **pays des Suds** comptent autant que les flux vers les pays riches.",
+  "Les **remises** dépassent largement l’aide au développement.",
+  "Les frontières **filtrent** : les routes deviennent plus longues et plus dangereuses."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle part des humains vit hors de son pays de naissance ?",
+   "reponses": [
+    "3,7 %",
+    "15 %",
+    "37 %"
+   ],
+   "bonne": 0,
+   "explication": "Soit environ 304 millions de personnes en 2024."
+  },
+  {
+   "question": "Où vivent la plupart des réfugiés ?",
+   "reponses": [
+    "Aux États-Unis",
+    "Dans l’Union européenne",
+    "Dans des pays voisins du leur, souvent modestes"
+   ],
+   "bonne": 2,
+   "explication": "Beaucoup n’ont ni les moyens ni l’envie d’aller plus loin."
+  },
+  {
+   "question": "Que sont les remises ?",
+   "reponses": [
+    "Des réductions sur les billets",
+    "L’argent envoyé par les migrants à leur famille",
+    "Des retours forcés"
+   ],
+   "bonne": 1,
+   "explication": "Plus de 650 milliards de dollars par an."
+  },
+  {
+   "question": "Quel est le premier pays d’origine des migrants ?",
+   "reponses": [
+    "Le Mexique",
+    "La Syrie",
+    "L’Inde"
+   ],
+   "bonne": 2,
+   "explication": "18,5 millions de personnes nées en Inde vivent ailleurs."
+  }
+ ],
+ "ecrire": "Rédige le récit d’une migration (réelle ou imaginée, mais réaliste) en quinze lignes : le départ, le trajet, l’arrivée, les liens gardés. Emploie trois mots de la leçon.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de seconde générale et technologique (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Des mobilités généralisées », classe de 2de.",
+  "ONU, International Migrant Stock 2024.",
+  "HCR, Tendances mondiales, 2025.",
+  "OIM, projet Missing Migrants, bilan 2025.",
+  "Banque mondiale, remises des migrants, 2024."
+ ]
+}
