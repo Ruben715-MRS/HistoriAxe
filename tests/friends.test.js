@@ -24,13 +24,13 @@ test('l\'identifiant est tiré au hasard : rien ne le relie à une adresse e-mai
     assert.equal(F.generateFriendCode.length, 0);
 });
 
+const { createMemPool } = require('./helpers/pgMemPool.js');
 let pgMem = null;
 try { pgMem = require('pg-mem'); } catch (e) { /* dépendance de développement */ }
 const maybe = pgMem ? test : test.skip;
 
 function loadHandlers() {
-    const db = pgMem.newDb();
-    const { Pool } = db.adapters.createPg();
+    const Pool = createMemPool(pgMem);
     const original = Module._load;
     Module._load = function (request, ...rest) { return request === 'pg' ? { Pool } : original.call(this, request, ...rest); };
     process.env.DATABASE_URL = 'postgres://test';
@@ -79,6 +79,7 @@ maybe('demande, acceptation, liste avec les niveaux, retrait', async () => {
     await player(ctx, dev(2), { pseudo: 'Hugo' });
     const codeHugo = (await call(ctx.friends, { action: 'list', deviceId: dev(2), level: 5 })).body.code;
     await call(ctx.friends, { action: 'list', deviceId: dev(1), level: 2 });
+    await ctx.query('update players set streak = 4, streak_date = $2 where device_id = $1', [dev(2), new Date().toISOString().slice(0, 10)]);
 
     assert.equal((await call(ctx.friends, { action: 'request', deviceId: dev(1), code: 'nimporte' })).code, 400);
     assert.equal((await call(ctx.friends, { action: 'request', deviceId: dev(1), code: 'ZZZZ-ZZZZ' })).code, 404);
@@ -99,6 +100,8 @@ maybe('demande, acceptation, liste avec les niveaux, retrait', async () => {
     l2 = (await call(ctx.friends, { action: 'list', deviceId: dev(2) })).body;
     assert.deepEqual(l1.friends.map((f) => [f.name, f.level]), [['Hugo', 5]]);
     assert.deepEqual(l2.friends.map((f) => [f.name, f.level]), [['Léa', 2]]);
+    // La fiche jointe à la ligne : ami du demandeur, et ce n'est pas lui ; la série (une date en base) arrive jusque-là.
+    assert.deepEqual(l1.friends.map((f) => [f.profile.isFriend, f.profile.isMe, f.profile.streak]), [[true, false, 4]]);
     assert.deepEqual([l1.outgoing, l2.incoming], [[], []]);
     assert.equal((await call(ctx.friends, { action: 'request', deviceId: dev(1), code: codeHugo })).code, 409, 'déjà amis');
     // Retirer un ami : des deux côtés.

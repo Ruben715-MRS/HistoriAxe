@@ -1,15 +1,20 @@
 // Récits (js/app/recits.js) : la carte de l'accueil, le lecteur, les fiches, le quiz de fin et le retour au récit.
 const { test, expect, visibleScreen, openHistoryCard } = require('./fixtures');
 
+// Le catalogue réel : chaque nouveau récit change le nombre de cartes et le « dernier paru », sans que le test soit à reprendre.
+const CATALOGUE = require('../assets/recits/index.json').recits;
+// Le plus récemment publié ; à date égale, le dernier du catalogue.
+const DERNIER = CATALOGUE.reduce((a, b) => (b.publie >= a.publie ? b : a));
+
 test('accueil : la carte « Récits » propose le dernier récit paru et l’ouvre', async ({ page }) => {
     await page.evaluate(() => openHomeTab('today'));
     const carte = page.locator('.recits-home-card');
     await expect(carte).toBeVisible();
     await expect(carte).toContainText('Nouveau récit');
-    await expect(carte).toContainText('L’affaire Dreyfus');
+    await expect(carte).toContainText(DERNIER.titre);
     await carte.click();
     await expect(page.locator('#screen-recit')).toBeVisible();
-    await expect(page.locator('#recit-article .recit-title')).toHaveText('L’affaire Dreyfus');
+    await expect(page.locator('#recit-article .recit-title')).toHaveText(DERNIER.titre);
 
     // « Retour » ramène à l'accueil, où la carte propose de reprendre la lecture.
     await page.locator('#screen-recit .recit-bar-btn').first().click();
@@ -51,7 +56,7 @@ test('fin du récit : le quiz porte sur les événements du récit et « Retour 
     await expect(page.locator('#recit-bar-title')).toHaveText(/Épilogue/);
     await page.locator('#recit-article .recit-end-btn', { hasText: 'Testez-vous' }).click();
     await expect(page.locator('#screen-modes')).toBeVisible();
-    await expect(page.locator('#modes-header-title')).toHaveText('Récit : L’affaire Dreyfus');
+    await expect(page.locator('#modes-header-title')).toHaveText(`Récit : ${DERNIER.titre}`);
     await page.locator('#screen-modes .back-btn').click();
     await expect(page.locator('#screen-recit')).toBeVisible();
 });
@@ -59,9 +64,9 @@ test('fin du récit : le quiz porte sur les événements du récit et « Retour 
 test('onglet Histoire : « Lire et explorer » mène à la liste des récits', async ({ page }) => {
     await openHistoryCard(page, 'Récits');
     await expect(page.locator('#screen-recits')).toBeVisible();
-    await expect(page.locator('#recits-list .recit-card')).toHaveCount(11);
+    await expect(page.locator('#recits-list .recit-card')).toHaveCount(CATALOGUE.length);
     // Dans l’ordre chronologique : le plus ancien en premier, le plus récent en dernier.
-    await expect(page.locator('#recits-list .recit-card').first()).toContainText('Bar Kokhba');
+    await expect(page.locator('#recits-list .recit-card').first()).toContainText('Les guerres médiques');
     await expect(page.locator('#recits-list .recit-card').last()).toContainText('mur de Berlin');
     await page.locator('#screen-recits .back-btn').click();
     expect(await visibleScreen(page)).toBe('screen-categories');

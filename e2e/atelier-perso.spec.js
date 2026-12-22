@@ -13,7 +13,9 @@ async function versListeDesThemesPerso(page) {
 
 test('créer un thème (sans difficulté), le remplir dans l\'atelier avec axes et description, puis y jouer', async ({ page }) => {
     await versListeDesThemesPerso(page);
-    await page.locator('.special-card').click();
+    // Deux cartes : créer un thème, et proposer le nom d'un thème à la communauté.
+    await expect(page.locator('.special-card')).toHaveCount(2);
+    await page.locator('.special-card', { hasText: 'Créer un nouveau thème' }).click();
     await expect(page.locator('#modal-add-theme')).toBeVisible();
     await expect(page.locator('#custom-theme-diff')).toHaveCount(0);
     await page.fill('#custom-theme-name', 'Histoire de ma vie');

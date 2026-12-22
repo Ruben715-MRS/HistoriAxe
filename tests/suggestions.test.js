@@ -30,13 +30,13 @@ test('nettoyage et forme de comparaison : espaces, accents, casse et ponctuation
     assert.notEqual(S.normalize('Napoléon III'), S.normalize('Napoléon'));
 });
 
+const { createMemPool } = require('./helpers/pgMemPool.js');
 let pgMem = null;
 try { pgMem = require('pg-mem'); } catch (e) { /* dépendance de développement */ }
 const maybe = pgMem ? test : test.skip;
 
 function loadHandlers() {
-    const db = pgMem.newDb();
-    const { Pool } = db.adapters.createPg();
+    const Pool = createMemPool(pgMem);
     const original = Module._load;
     Module._load = function (request, ...rest) { return request === 'pg' ? { Pool } : original.call(this, request, ...rest); };
     process.env.DATABASE_URL = 'postgres://test';
