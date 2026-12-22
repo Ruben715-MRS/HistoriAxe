@@ -1,0 +1,213 @@
+{
+ "id": "societe-1914",
+ "classe": "1re",
+ "matiere": "histoire",
+ "theme": "La Troisième République avant 1914 : un régime politique, un empire colonial",
+ "titre": "La société française jusqu’en 1914 : permanences et mutations",
+ "resume": "La tour Eiffel et le métro d’un côté, la charrue et la troupe face aux grévistes de l’autre.",
+ "question": "La France de 1914 est-elle déjà une société moderne ?",
+ "accroche": "**Fourmies, dans le Nord, 1er mai 1891.** On a prévu un bal, une pièce de théâtre et une demande : la journée de huit heures. Les ouvrières du textile défilent en riant. Vers 18 heures, devant l’église, la troupe tire. Son fusil est tout neuf. Neuf morts, presque tous âgés de moins de 22 ans. Parmi eux, **Maria Blondeau**, ouvrière aux cheveux roux, qui portait une branche d’aubépine.",
+ "image": {
+  "src": "assets/portraits/pan_fr_eiffel.jpg",
+  "alt": "Portrait de l’ingénieur Gustave Eiffel"
+ },
+ "mots": {
+  "paternalisme": {
+   "mot": "Paternalisme",
+   "def": "Attitude d’un patron qui loge, soigne et instruit ses ouvriers, et attend d’eux l’obéissance."
+  },
+  "classes": {
+   "mot": "Classes moyennes",
+   "def": "Groupes situés entre les ouvriers et la grande bourgeoisie : employés, instituteurs, commerçants."
+  },
+  "syndicat": {
+   "mot": "Syndicat",
+   "def": "Association qui défend les salariés d’un métier ou d’une entreprise."
+  },
+  "xenophobie": {
+   "mot": "Xénophobie",
+   "def": "Hostilité envers les étrangers."
+  },
+  "natalite": {
+   "mot": "Natalité",
+   "def": "Nombre de naissances rapporté à la population, sur un an."
+  },
+  "socialisme": {
+   "mot": "Socialisme",
+   "def": "Courant qui veut réduire les inégalités en partageant ou en contrôlant les richesses."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1889",
+   "texte": "Exposition universelle, tour Eiffel"
+  },
+  {
+   "date": "1er mai 1891",
+   "texte": "Fusillade de Fourmies"
+  },
+  {
+   "date": "1895",
+   "texte": "Naissance de la CGT"
+  },
+  {
+   "date": "1900",
+   "texte": "Exposition universelle, premier métro"
+  },
+  {
+   "date": "10 mars 1906",
+   "texte": "Catastrophe minière de Courrières"
+  },
+  {
+   "date": "13 juillet 1906",
+   "texte": "Loi sur le repos hebdomadaire"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une vitrine éblouissante",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour le centenaire de 1789, Paris organise l’**Exposition universelle de 1889**. Elle attire 32 millions de visiteurs. **Gustave Eiffel** et ses ingénieurs dressent une tour de fer de 300 mètres en deux ans. En **1900**, une nouvelle exposition accueille 50 millions d’entrées. On y découvre le palais de l’Électricité, le trottoir roulant et la première ligne de métro."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La tour devait disparaître",
+     "texte": "Dès 1887, des artistes célèbres, dont Maupassant, protestent contre cette « cheminée d’usine ». Eiffel n’a de toute façon qu’un contrat de vingt ans : la tour doit être démontée. Il cherche donc à la rendre utile. Il y installe un laboratoire météo, puis finance des essais de radio. L’armée y pose des antennes. En 1910, le contrat est renouvelé. La plus célèbre silhouette de Paris a été sauvée par la télégraphie sans fil.",
+     "fiabilite": "Fait établi. La lettre des artistes est parue dans Le Temps, le 14 février 1887."
+    },
+    {
+     "type": "p",
+     "texte": "Une seconde vague d’industrialisation repose sur l’électricité, l’acier, la chimie et le pétrole. En **1913**, la France est le premier producteur d’automobiles d’Europe, avec 45 000 voitures. **Renault**, **Peugeot** et **Michelin** grandissent. ==À la Belle Époque, la France invente et exporte, mais ces progrès ne touchent pas tout le monde.== L’expression « Belle Époque » viendra d’ailleurs plus tard, par nostalgie."
+    }
+   ]
+  },
+  {
+   "titre": "Une France qui reste paysanne",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1911**, 56 % des Français vivent à la campagne. L’agriculture occupe encore plus de quatre actifs sur dix. Les fermes sont petites. On utilise la faux et le cheval, mais aussi l’engrais et le journal. ==En 1914, le paysan propriétaire reste la figure la plus commune du pays.=="
+    },
+    {
+     "type": "barres",
+     "titre": "Les Français au travail en 1906",
+     "lignes": [
+      {
+       "nom": "Agriculture",
+       "valeur": 43
+      },
+      {
+       "nom": "Industrie",
+       "valeur": 30
+      },
+      {
+       "nom": "Services",
+       "valeur": 27
+      }
+     ],
+     "source": "Recensement de 1906, parts arrondies de la population active.",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "La France vieillit : la [[natalité|natalite]] baisse depuis un siècle. Le pays compte 39,6 millions d’habitants en 1911, contre 65 millions en Allemagne. Il manque de bras. On fait donc venir des étrangers, 1,16 million en **1911**. Les **Italiens** et les **Belges** sont les plus nombreux. Ils travaillent aux champs, dans les mines et sur les chantiers."
+    },
+    {
+     "type": "cas",
+     "titre": "Aigues-Mortes, août 1893",
+     "texte": "Dans les marais salants du Gard, des ouvriers français accusent des Italiens de voler leur travail et de casser les salaires. Des rixes éclatent. Le 17 août, une foule armée de pelles et de gourdins poursuit les Italiens. Au moins huit sont tués. En décembre, un jury acquitte tous les accusés.",
+     "question": "Pourquoi la justice et la République échouent-elles ici ?",
+     "reponse": "La [[xénophobie|xenophobie]] l’emporte sur la loi : le jury partage la colère locale. Le gouvernement veut surtout éviter une crise avec l’Italie. Pourtant, une loi de 1889 rend français les enfants d’étrangers nés et élevés en France. La République ouvre la nation d’un côté, et laisse impuni un massacre de l’autre."
+    }
+   ]
+  },
+  {
+   "titre": "Ouvriers, patrons et femmes au travail",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au **Creusot**, en Bourgogne, les **Schneider** possèdent tout : l’usine, les logements, les écoles, l’hôpital. La ville passe de 3 000 habitants vers 1836 à plus de 30 000 en 1900. ==Le [[paternalisme|paternalisme]] offre un toit et un salaire régulier, mais exige l’obéissance, jusque dans le vote.== En **1899**, une grande grève secoue la ville et réclame le droit de se syndiquer."
+    },
+    {
+     "type": "p",
+     "texte": "Les ouvriers s’organisent. La **CGT** réunit les [[syndicats|syndicat]] à partir de **1895**. **Jean Jaurès** unit les courants du [[socialisme|socialisme]] dans un seul parti, en **1905**. En **1906**, un coup de poussier tue 1 099 mineurs à **Courrières**. Les lois sociales avancent lentement : repos du dimanche en 1906, premières retraites ouvrières en 1910."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Avant 1914, les femmes restaient au foyer.",
+     "verdict": "Plus d’un tiers des actifs sont des femmes.",
+     "texte": "En 1906, on compte plus de 7 millions de travailleuses : paysannes, ouvrières du textile, domestiques, couturières à domicile. Elles gagnent environ moitié moins qu’un homme. Depuis 1907 seulement, une femme mariée peut disposer librement de son propre salaire. De nouveaux métiers s’ouvrent : institutrice, postière, dactylo."
+    },
+    {
+     "type": "p",
+     "texte": "Entre les ouvriers et les grandes familles, les [[classes moyennes|classes]] grandissent. Employés, instituteurs et boutiquiers mettent de l’argent de côté et croient à l’école. ==La République gagne ses plus fidèles soutiens parmi ceux qui espèrent monter dans la société.== Mais la montée reste rare : moins de 2 % des jeunes obtiennent le baccalauréat."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les expositions de **1889** et **1900** montrent au monde une France inventive.",
+  "En **1911**, **56 %** des Français sont encore des ruraux.",
+  "Au **Creusot**, les **Schneider** illustrent le paternalisme patronal.",
+  "**1891**, **Fourmies** ; **1895**, CGT ; **1906**, repos hebdomadaire : la question sociale est centrale.",
+  "La France compte **1,16 million d’étrangers** en 1911, parfois victimes de violences xénophobes."
+ ],
+ "quiz": [
+  {
+   "question": "Que réclament les ouvriers de Fourmies le 1er mai 1891 ?",
+   "reponses": [
+    "La journée de huit heures",
+    "Le vote des femmes",
+    "Le retour du roi"
+   ],
+   "bonne": 0,
+   "explication": "La troupe tire et tue neuf personnes."
+  },
+  {
+   "question": "Quelle part de la population est rurale en 1911 ?",
+   "reponses": [
+    "Environ 20 %",
+    "Un peu plus de la moitié",
+    "Environ 90 %"
+   ],
+   "bonne": 1,
+   "explication": "Le seuil des 50 % ne sera franchi que vers 1931."
+  },
+  {
+   "question": "Qu’est-ce qui sauve la tour Eiffel ?",
+   "reponses": [
+    "Son succès au cinéma",
+    "Une loi de 1905",
+    "Son utilité pour la radio"
+   ],
+   "bonne": 2,
+   "explication": "L’armée y installe des antennes."
+  },
+  {
+   "question": "Comment nomme-t-on le système des Schneider au Creusot ?",
+   "reponses": [
+    "Le socialisme",
+    "Le paternalisme",
+    "Le libre-échange"
+   ],
+   "bonne": 1,
+   "explication": "Le patron s’occupe de tout, et attend l’obéissance."
+  }
+ ],
+ "ecrire": "Un guide de l’Exposition de 1900 vante « le siècle du progrès ». Écris la réponse que pourrait lui faire une ouvrière de Fourmies, avec trois faits précis.",
+ "evenements": [
+  "p3_17",
+  "p3_6",
+  "p3_7",
+  "p3_9",
+  "p3_16"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Recensements de 1906 et 1911, Statistique générale de la France.",
+  "Gérard Noiriel, Le Massacre des Italiens. Aigues-Mortes, 17 août 1893, 2010.",
+  "Image d’ouverture : Gustave Eiffel (domaine public)."
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "id": "europe-1815-1848",
+ "classe": "1re",
+ "matiere": "histoire",
+ "theme": "L’Europe face aux révolutions",
+ "titre": "L’Europe entre restauration et révolution (1815-1848)",
+ "resume": "Les rois veulent effacer la Révolution. Les idées de liberté et de nation reviennent par les barricades.",
+ "question": "Pourquoi l’ordre voulu par les rois en 1815 ne résiste-t-il pas jusqu’à 1848 ?",
+ "accroche": "**Vienne, automne 1814.** Deux empereurs, quatre rois, des dizaines de princes : jamais on n’a vu tant de couronnes dans une seule ville. Le jour, on redessine l’Europe. La nuit, bals, concerts, parties de chasse. « Le congrès ne marche pas, il danse », se moque un vieux prince. Au centre de tout, un homme élégant et inquiet : **Metternich**, ministre autrichien. Il n’a qu’une peur, la révolution.",
+ "image": {
+  "src": "assets/portraits/pan_dach_metternich.jpg",
+  "alt": "Portrait du prince de Metternich, ministre de l’empereur d’Autriche"
+ },
+ "mots": {
+  "legitimite": {
+   "mot": "Légitimité",
+   "def": "Principe selon lequel seul un roi issu de la dynastie traditionnelle a le droit de régner."
+  },
+  "liberalisme": {
+   "mot": "Libéralisme politique",
+   "def": "Courant qui défend les libertés, une Constitution et un pouvoir limité."
+  },
+  "nationalite": {
+   "mot": "Principe des nationalités",
+   "def": "Idée que chaque peuple qui se reconnaît comme une nation doit avoir son propre État."
+  },
+  "charte": {
+   "mot": "Charte",
+   "def": "Texte constitutionnel. Celle de 1814 est « octroyée », c’est-à-dire accordée par le roi."
+  },
+  "ordonnance": {
+   "mot": "Ordonnance",
+   "def": "Ici, décision du roi prise seul, sans vote des chambres."
+  },
+  "printemps": {
+   "mot": "Printemps des peuples",
+   "def": "Vague de révolutions qui touche l’Europe au printemps 1848."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1814 et 1815",
+   "texte": "Congrès de Vienne"
+  },
+  {
+   "date": "1822",
+   "texte": "Massacre de Chios"
+  },
+  {
+   "date": "27 au 29 juillet 1830",
+   "texte": "Trois Glorieuses"
+  },
+  {
+   "date": "1830",
+   "texte": "Indépendance de la Grèce, révolution belge"
+  },
+  {
+   "date": "22 au 24 février 1848",
+   "texte": "Révolution à Paris"
+  },
+  {
+   "date": "13 mars 1848",
+   "texte": "Metternich fuit Vienne"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "1815 : l’Europe des rois",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **congrès de Vienne** s’achève le 9 juin 1815, quelques jours avant Waterloo. Les vainqueurs suivent deux règles. D’abord la [[légitimité|legitimite]] : on rend leurs trônes aux anciennes dynasties. Ensuite l’équilibre : aucun pays ne doit dominer les autres. ==Au congrès de Vienne, les frontières sont tracées entre princes, sans demander leur avis aux peuples.=="
+    },
+    {
+     "type": "p",
+     "texte": "Les Polonais restent partagés entre trois empires. L’Italie est divisée en sept États, presque tous sous influence autrichienne. L’Allemagne forme une confédération de 39 États. En septembre 1815, la Russie, l’Autriche et la Prusse signent la **Sainte-Alliance**. Elles s’aideront contre toute révolution."
+    },
+    {
+     "type": "idee",
+     "affirmation": "En 1815, tout redevient comme avant 1789.",
+     "verdict": "C’est impossible.",
+     "texte": "En France, Louis XVIII garde le Code civil, les préfets, l’égalité devant l’impôt et les ventes de biens d’Église. Il accorde une [[Charte|charte]] avec deux assemblées. En Allemagne, des centaines de petits États supprimés par Napoléon ne renaissent pas. On a restauré les rois, pas l’Ancien Régime."
+    }
+   ]
+  },
+  {
+   "titre": "Libéraux et patriotes contre l’ordre de Vienne",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Deux idées travaillent l’Europe. Le [[libéralisme|liberalisme]] réclame des Constitutions et des journaux libres. Le [[principe des nationalités|nationalite]] veut que chaque peuple ait son État. ==Entre 1815 et 1848, libéraux et patriotes partagent souvent les mêmes combats, les mêmes prisons et les mêmes exils.== **Giuseppe Mazzini**, réfugié à Marseille, y fonde en **1831** la *Jeune Italie*. Son but : une Italie « une, libre, indépendante, républicaine »."
+    },
+    {
+     "type": "p",
+     "texte": "Les **Grecs**, soumis au sultan ottoman, se soulèvent en **1821**. En avril **1822**, l’armée ottomane punit l’île de **Chios**. On compte environ 25 000 morts et des dizaines de milliers de personnes vendues comme esclaves. L’Europe est bouleversée. Des volontaires partent, comme le poète anglais **Byron**. Des peintres, des journaux et des comités soutiennent la cause grecque."
+    },
+    {
+     "type": "p",
+     "texte": "L’opinion pousse les États à agir. En **1827**, les flottes anglaise, française et russe détruisent celle du sultan à **Navarin**. La Grèce est indépendante en **1830**. ==La Grèce est le premier État né en Europe du principe des nationalités.== Des rois ont donc eux-mêmes ouvert une brèche dans l’ordre de 1815."
+    }
+   ]
+  },
+  {
+   "titre": "1830 : la France rallume l’incendie",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En France, **Charles X** veut renforcer son pouvoir. Le 26 juillet 1830, ses [[ordonnances|ordonnance]] suspendent la liberté de la presse et réduisent encore le nombre d’électeurs. Paris se couvre de barricades. Après trois jours, les **27, 28 et 29 juillet**, le roi s’enfuit. **Louis-Philippe** devient « roi **des Français** », et non plus « roi de France »."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux chartes, deux idées du roi",
+     "colonnes": [
+      "1814, Louis XVIII",
+      "1830, Louis-Philippe"
+     ],
+     "lignes": [
+      [
+       "L’origine",
+       "Accordée par le roi à ses sujets",
+       "Acceptée par le roi devant les députés"
+      ],
+      [
+       "Le drapeau",
+       "Blanc",
+       "Bleu, blanc, rouge"
+      ],
+      [
+       "La religion",
+       "Le catholicisme, religion de l’État",
+       "Religion « de la majorité des Français »"
+      ],
+      [
+       "La presse",
+       "Libre en principe, limitée ensuite",
+       "La censure « ne pourra jamais être rétablie »"
+      ],
+      [
+       "Les électeurs",
+       "Environ 100 000",
+       "Environ 170 000, puis 240 000"
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "La Liberté au grenier",
+     "texte": "Eugène Delacroix a peint *Les Massacres de Scio* en 1824. En 1830, il peint *La Liberté guidant le peuple*. L’État l’achète 3 000 francs, puis hésite. Une femme du peuple, sein nu, sur une barricade : et si le tableau donnait des idées ? On le montre à peine, puis on le range. Le peintre le confie à une tante, à la campagne. Le grand public ne le retrouvera que des années plus tard.",
+     "fiabilite": "Fait établi. Le tableau entre au Louvre en 1874."
+    },
+    {
+     "type": "p",
+     "texte": "L’incendie gagne. Les **Belges** se séparent des Pays-Bas. Les **Polonais** se soulèvent, mais le tsar les écrase en **1831**. ==Une révolution réussit là où les grandes puissances la tolèrent, elle échoue là où elles interviennent.=="
+    }
+   ]
+  },
+  {
+   "titre": "1848 : le Printemps des peuples",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Trente ans de révolutions en Europe",
+     "src": "assets/lecons/1re/revolutions-1815-1848.svg",
+     "alt": "Carte. Révolutions des années 1820 à Naples, Cadix et en Grèce ; de 1830 à Paris, Bruxelles et Varsovie ; de 1848 à Palerme, Paris, Vienne, Berlin, Milan, Venise, Budapest, Prague et Rome.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#1F7A5C",
+       "texte": "Vers 1820"
+      },
+      {
+       "couleur": "#D98A1F",
+       "texte": "1830"
+      },
+      {
+       "couleur": "#B0463B",
+       "texte": "1848 et 1849"
+      }
+     ],
+     "questions": [
+      [
+       "Quelles régions sont surtout touchées en 1848 ?",
+       "L’Italie, l’Allemagne et l’empire d’Autriche : des peuples divisés, ou soumis à un empereur étranger."
+      ],
+      [
+       "Quels grands pays n’ont pas de révolution ?",
+       "Le Royaume-Uni, qui a réformé son droit de vote en 1832, et la Russie, où la répression est très dure."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’hiver 1847 est dur : pain cher, chômage. À Paris, du **22 au 24 février 1848**, la foule chasse Louis-Philippe. La nouvelle court par le train et le télégraphe. Le 13 mars, Vienne se soulève et **Metternich** s’enfuit à Londres. Puis Berlin, Milan, Venise, Budapest. ==Au [[Printemps des peuples|printemps]], en quelques semaines, l’Europe de 1815 semble s’effondrer.=="
+    },
+    {
+     "type": "p",
+     "texte": "Dès l’été, les armées reprennent les villes une à une. En **1849**, tout paraît fini. Les patriotes ont manqué de soldats, et ils se sont divisés. Mais plus personne ne peut ignorer la question nationale. D’autres la régleront bientôt, sans barricades : par la diplomatie et par la guerre."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1815** : à **Vienne**, les rois redessinent l’Europe contre la Révolution.",
+  "Les **libéraux** veulent des libertés, les **patriotes** veulent un État pour leur nation.",
+  "**1822**, **Chios** : le massacre soulève l’opinion en faveur des Grecs, indépendants en **1830**.",
+  "**Juillet 1830** : les Trois Glorieuses font de Louis-Philippe le « roi des Français ».",
+  "**1848** : le Printemps des peuples échoue, mais ses idées restent."
+ ],
+ "quiz": [
+  {
+   "question": "Quels principes guident le congrès de Vienne ?",
+   "reponses": [
+    "La volonté des peuples",
+    "La légitimité et l’équilibre",
+    "La liberté et la république"
+   ],
+   "bonne": 1,
+   "explication": "Les peuples ne sont pas consultés."
+  },
+  {
+   "question": "Que déclenche le massacre de Chios ?",
+   "reponses": [
+    "Un élan de solidarité envers les Grecs",
+    "La chute de Metternich",
+    "La fin de la Sainte-Alliance"
+   ],
+   "bonne": 0,
+   "explication": "Artistes et journaux prennent parti pour les Grecs."
+  },
+  {
+   "question": "Quel titre prend Louis-Philippe en 1830 ?",
+   "reponses": [
+    "Roi de France",
+    "Empereur des Français",
+    "Roi des Français"
+   ],
+   "bonne": 2,
+   "explication": "Son pouvoir vient d’un contrat avec la nation."
+  },
+  {
+   "question": "Qui fonde la Jeune Italie ?",
+   "reponses": [
+    "Metternich",
+    "Mazzini",
+    "Byron"
+   ],
+   "bonne": 1,
+   "explication": "Il rêve d’une Italie unie et républicaine."
+  }
+ ],
+ "ecrire": "Un journaliste écrit en mars 1848 : « L’ordre de Vienne est mort. » Rédige la réponse d’un ministre autrichien, puis celle d’un patriote italien.",
+ "evenements": [
+  "p1_6",
+  "p1_12",
+  "p1_7",
+  "p1_8"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « L’Europe face aux révolutions », classe de 1re, voie générale.",
+  "Chartes constitutionnelles du 4 juin 1814 et du 14 août 1830, Conseil constitutionnel.",
+  "Musée du Louvre, notices de Scène des massacres de Scio et de La Liberté guidant le peuple.",
+  "Image d’ouverture : le prince de Metternich (domaine public)."
+ ]
+}

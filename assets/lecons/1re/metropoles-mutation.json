@@ -1,0 +1,193 @@
+{
+ "id": "metropoles-mutation",
+ "classe": "1re",
+ "matiere": "geographie",
+ "theme": "La métropolisation : un processus mondial différencié",
+ "titre": "Des métropoles inégales et en mutation",
+ "resume": "Nouveaux quartiers d’affaires, vieilles usines transformées, murs entre voisins : la ville mondiale se refait sans cesse.",
+ "question": "Comment la métropolisation change-t-elle l’intérieur des villes ?",
+ "accroche": "**Londres, île aux Chiens.** Dans les années 1970, les grues rouillent et les entrepôts sont vides. Les bateaux, devenus trop gros, ne remontent plus la Tamise. Vingt ans plus tard, les banquiers traversent les mêmes bassins sur des passerelles de verre. **Canary Wharf** est devenu l’un des grands quartiers financiers d’Europe. Son nom rappelle encore les fruits qui arrivaient ici des îles Canaries.",
+ "mots": {
+  "friche": {
+   "mot": "Friche",
+   "def": "Terrain ou bâtiment abandonné après la fin d’une activité."
+  },
+  "cbd": {
+   "mot": "Quartier d’affaires",
+   "def": "Quartier de bureaux où se concentrent banques, sièges et services aux entreprises."
+  },
+  "polycentrique": {
+   "mot": "Polycentrique",
+   "def": "Qui a plusieurs centres."
+  },
+  "gentrification": {
+   "mot": "Gentrification",
+   "def": "Arrivée d’habitants aisés dans un quartier populaire. Les prix montent et les anciens habitants partent."
+  },
+  "segregation": {
+   "mot": "Ségrégation socio-spatiale",
+   "def": "Séparation des groupes sociaux dans des quartiers différents."
+  },
+  "fermee": {
+   "mot": "Résidence fermée",
+   "def": "Ensemble de logements entouré de murs, avec gardiens et accès contrôlé."
+  },
+  "informel": {
+   "mot": "Quartier informel",
+   "def": "Quartier construit sans permis, souvent mal raccordé à l’eau et aux égouts."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1981",
+   "texte": "Début de la reconquête des docks de Londres"
+  },
+  {
+   "date": "1991",
+   "texte": "Première tour de Canary Wharf"
+  },
+  {
+   "date": "2012",
+   "texte": "Jeux olympiques à Stratford, dans l’est de Londres"
+  },
+  {
+   "date": "2022",
+   "texte": "Ouverture de la ligne Elizabeth à Londres"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un même air de famille",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Shanghai, Londres, Dubaï, São Paulo : les photos se ressemblent. On y voit des tours signées par des architectes célèbres, un musée géant, un front d’eau rénové. Ces villes sont en concurrence. Elles veulent séduire les investisseurs, les touristes et les diplômés. ==Pour exister dans le réseau mondial, chaque métropole met en scène sa modernité.=="
+    },
+    {
+     "type": "p",
+     "texte": "Autour, la ville s’étale et se complique. De nouveaux pôles naissent près des aéroports, des universités et des gares. La métropole devient [[polycentrique|polycentrique]]. On peut y vivre, travailler et sortir sans jamais passer par le centre historique."
+    },
+    {
+     "type": "figure",
+     "titre": "Une métropole à plusieurs centres",
+     "src": "assets/lecons/1re/metropole-modele.svg",
+     "alt": "Schéma d’une métropole : centre historique, quartier d’affaires, friche reconvertie, aéroport et zone d’activités, technopôle, banlieues aisées et populaires, quartiers informels en périphérie.",
+     "credit": "Schéma simplifié : HistoriAxe.",
+     "questions": [
+      [
+       "Pourquoi des bureaux s’installent-ils près de l’aéroport ?",
+       "Pour gagner du temps. Les cadres et les marchandises de valeur voyagent en avion, et les terrains y sont plus vastes qu’au centre."
+      ],
+      [
+       "Que manque-t-il à ce modèle pour ressembler à une vraie ville ?",
+       "Le relief, l’histoire, un fleuve, des habitants. Un modèle montre des règles générales, chaque ville les adapte."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Londres : reconquérir les friches",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Londres compte environ 9 millions d’habitants. Quatre sur dix sont nés à l’étranger. Dès **1981**, l’État transforme les docks en [[quartier d’affaires|cbd]], à l’est de la City. En **2012**, les Jeux olympiques servent à rénover **Stratford**, bâti sur d’anciennes [[friches|friche]] industrielles et ferroviaires. La ligne **Elizabeth** traverse la ville d’est en ouest depuis **2022**."
+    },
+    {
+     "type": "p",
+     "texte": "Le bilan est partagé. L’est a gagné des parcs, des transports et des emplois. Mais la [[gentrification|gentrification]] repousse beaucoup d’anciens habitants. ==Rénover un quartier ne suffit pas : il faut aussi se demander qui pourra y rester.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les quartiers pauvres sont toujours en périphérie.",
+     "verdict": "Cela dépend des villes.",
+     "texte": "À Londres ou à New York, des quartiers très pauvres touchent des quartiers très riches, près du centre. À Paris, la banlieue nord est populaire, la banlieue ouest très aisée. À São Paulo, les plus pauvres vivent surtout loin du centre. Il n’existe pas de carte unique de la pauvreté."
+    }
+   ]
+  },
+  {
+   "titre": "São Paulo et Mumbai : les contrastes de l’émergence",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**São Paulo**, au **Brésil**, compte environ 20 millions d’habitants avec sa banlieue. Son quartier d’affaires a déménagé deux fois : du vieux centre à l’avenue Paulista, puis vers les rives du fleuve Pinheiros. Les entreprises suivent les quartiers riches vers le sud-ouest. Les employés de ménage, eux, traversent la ville pendant deux heures."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Prendre l’hélicoptère pour éviter les bouchons",
+     "texte": "Le vendredi soir, les embouteillages de São Paulo peuvent dépasser plusieurs centaines de kilomètres. Alors les plus riches passent au-dessus. La ville possède l’une des plus grandes flottes d’hélicoptères privés du monde, et des centaines de plateformes sur les toits. En bas, les autres attendent le bus. Même ville, même trajet, deux mondes.",
+     "fiabilite": "Fait établi. Les chiffres exacts varient selon les années et les sources."
+    },
+    {
+     "type": "cas",
+     "titre": "Vivre derrière un mur",
+     "texte": "Près de São Paulo, Alphaville est une [[résidence fermée|fermee]] géante, lancée dans les années 1970. On y trouve des villas, des écoles, des bureaux, des gardiens armés. Les habitants disent y chercher la sécurité. Des urbanistes y voient une ville qui se coupe en morceaux.",
+     "question": "Un maire devrait-il autoriser ce type de quartier ?",
+     "reponse": "Pour : les habitants ont le droit de se protéger, et ils financent leurs équipements. Contre : les rues y deviennent privées, les riches ne paient plus pour les services communs, la [[ségrégation|segregation]] augmente. Le maire peut chercher un compromis : autoriser des logements, mais imposer des rues ouvertes et des logements sociaux."
+    },
+    {
+     "type": "p",
+     "texte": "À **Mumbai**, en Inde, la terre manque : la ville est une presqu’île. L’État a bâti une ville nouvelle, **Navi Mumbai**, sur l’autre rive de la baie, et un quartier financier sur d’anciens marais. Mais environ quatre habitants sur dix vivent dans un [[quartier informel|informel]]. ==Dans les pays émergents, la métropolisation fait voisiner la Bourse et le bidonville.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les métropoles se ressemblent : tours, grands projets, **reconquête des friches**.",
+  "Elles deviennent **polycentriques** : affaires, aéroport, universités, loisirs.",
+  "**Londres** : les docks et Stratford renaissent, mais la **gentrification** chasse des habitants.",
+  "**São Paulo**, **Mumbai** : des contrastes très forts entre richesse et pauvreté.",
+  "La **ségrégation** existe partout, avec des formes différentes."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce qu’une ville polycentrique ?",
+   "reponses": [
+    "Une ville avec plusieurs centres",
+    "Une ville sans banlieue",
+    "Une ville interdite aux voitures"
+   ],
+   "bonne": 0,
+   "explication": "Les fonctions se répartissent dans plusieurs pôles."
+  },
+  {
+   "question": "Qu’y avait-il à Canary Wharf avant les tours ?",
+   "reponses": [
+    "Une forêt",
+    "Des docks et des entrepôts",
+    "Un aéroport"
+   ],
+   "bonne": 1,
+   "explication": "Les marchandises arrivaient par la Tamise."
+  },
+  {
+   "question": "Que provoque la gentrification ?",
+   "reponses": [
+    "Une baisse des loyers",
+    "Le retour des usines",
+    "Le départ d’habitants modestes"
+   ],
+   "bonne": 2,
+   "explication": "Les prix montent avec l’arrivée de ménages aisés."
+  },
+  {
+   "question": "Pourquoi Navi Mumbai a-t-elle été créée ?",
+   "reponses": [
+    "Pour remplacer la capitale",
+    "Parce que la place manque sur la presqu’île",
+    "Pour accueillir les Jeux olympiques"
+   ],
+   "bonne": 1,
+   "explication": "La ville nouvelle se trouve sur l’autre rive de la baie."
+  }
+ ],
+ "ecrire": "Ta ville veut transformer une ancienne usine en quartier moderne. Rédige trois conseils au maire, en t’appuyant sur ce qui a réussi et sur ce qui a échoué à Londres.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « La métropolisation : un processus mondial différencié », classe de 1re.",
+  "Office for National Statistics, recensement de 2021, Londres.",
+  "ONU, World Urbanization Prospects 2025.",
+  "Teresa Caldeira, City of Walls, 2000 (sur São Paulo)."
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "id": "projet-republicain",
+ "classe": "1re",
+ "matiere": "histoire",
+ "theme": "La Troisième République avant 1914 : un régime politique, un empire colonial",
+ "titre": "La IIIe République : mettre en œuvre le projet républicain",
+ "resume": "Née d’une défaite, la République s’installe par des lois, des écoles et des fêtes. Elle vacille, mais tient.",
+ "question": "Comment une République fragile devient-elle le régime de presque tous les Français ?",
+ "accroche": "**Paris, 1er juin 1885.** Plus d’un million de personnes sont dans la rue. On a loué des fenêtres, dressé des échelles. Un mort traverse la ville : **Victor Hugo**. Il a demandé le **corbillard des pauvres**, tout simple, sans fleurs. Derrière lui marchent les ministres, les écoles, les syndicats. Il entre au Panthéon, rendu pour lui à la patrie. Ce jour-là, la République enterre un poète. Et elle se montre à elle-même.",
+ "image": {
+  "src": "assets/portraits/pan_fr_louisemichel.jpg",
+  "alt": "Portrait de Louise Michel, institutrice et combattante de la Commune"
+ },
+ "mots": {
+  "commune": {
+   "mot": "Commune de Paris",
+   "def": "Gouvernement révolutionnaire de Paris, du 18 mars au 28 mai 1871."
+  },
+  "opportuniste": {
+   "mot": "Républicains modérés",
+   "def": "Républicains qui avancent par étapes, avec prudence, comme Jules Ferry."
+  },
+  "parlementaire": {
+   "mot": "Régime parlementaire",
+   "def": "Régime où le gouvernement doit avoir la confiance des députés."
+  },
+  "laicite": {
+   "mot": "Laïcité",
+   "def": "Séparation de l’État et des religions. L’État est neutre, chacun est libre de croire ou non."
+  },
+  "antisemitisme": {
+   "mot": "Antisémitisme",
+   "def": "Haine des Juifs."
+  },
+  "nationalisme": {
+   "mot": "Nationalisme",
+   "def": "Ici, courant qui place la nation au-dessus de tout et rejette ceux qu’il juge étrangers."
+  },
+  "concordat": {
+   "mot": "Concordat",
+   "def": "Accord de 1801 avec le pape. L’État payait les prêtres et nommait les évêques."
+  }
+ },
+ "reperes": [
+  {
+   "date": "18 mars au 28 mai 1871",
+   "texte": "Commune de Paris"
+  },
+  {
+   "date": "1875",
+   "texte": "Lois constitutionnelles"
+  },
+  {
+   "date": "1881 et 1882",
+   "texte": "Lois scolaires de Jules Ferry"
+  },
+  {
+   "date": "1885",
+   "texte": "Funérailles de Victor Hugo"
+  },
+  {
+   "date": "1894 à 1906",
+   "texte": "Affaire Dreyfus"
+  },
+  {
+   "date": "9 décembre 1905",
+   "texte": "Séparation des Églises et de l’État"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "1870-1879 : une République sans républicains",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le 4 septembre 1870, la République est proclamée. Mais les élections de février 1871 donnent une majorité de **monarchistes**, partisans de la paix. À Paris, le peuple a tenu un siège terrible et refuse la défaite. Le **18 mars 1871**, il se soulève. C’est la [[Commune|commune]]. Elle rêve d’une république sociale, avec l’école laïque et des ateliers gérés par les ouvriers."
+    },
+    {
+     "type": "p",
+     "texte": "Le gouvernement de **Thiers**, réfugié à Versailles, envoie l’armée. Pendant la **Semaine sanglante**, du 21 au 28 mai, elle reprend la ville rue par rue. Les historiens discutent encore du nombre de morts, entre 7 000 et 20 000. ==L’écrasement de la Commune rassure les campagnes : la République peut donc maintenir l’ordre.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "« Si vous n’êtes pas des lâches, tuez-moi »",
+     "texte": "Institutrice à Montmartre, **Louise Michel** a soigné les blessés et combattu, fusil en main. Devant ses juges, en décembre 1871, elle réclame la mort. On l’envoie au bagne, en Nouvelle-Calédonie. Là-bas, elle apprend une langue kanak, recueille des légendes et fait la classe. En 1878, quand les Kanak se révoltent, elle prend leur parti, contre l’avis de la plupart des déportés. Amnistiée, elle rentre en 1880, acclamée par la foule.",
+     "fiabilite": "Les comptes rendus du procès et ses Mémoires le confirment."
+    },
+    {
+     "type": "p",
+     "texte": "Les monarchistes se divisent. En janvier **1875**, un amendement qui installe le mot « République » passe à **une seule voix** de majorité : 353 contre 352. Le régime est [[parlementaire|parlementaire]] : deux chambres, un président peu puissant. En **1879**, les républicains tiennent enfin tous les pouvoirs."
+    }
+   ]
+  },
+  {
+   "titre": "1879-1889 : faire des républicains",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "*La Marseillaise* devient l’hymne en **1879**, le **14 juillet** la fête nationale en **1880**. Chaque mairie reçoit sa Marianne. ==Les [[républicains modérés|opportuniste]] installent la République dans les lois, mais aussi dans les rues, les écoles et les cœurs.== Ils garantissent de grandes libertés, une par une."
+    },
+    {
+     "type": "tableau",
+     "titre": "Les lois qui installent la République",
+     "colonnes": [
+      "Loi",
+      "Ce qu’elle change"
+     ],
+     "lignes": [
+      [
+       "1881",
+       "Loi sur la presse",
+       "Chacun peut imprimer et publier sans autorisation"
+      ],
+      [
+       "1881",
+       "École gratuite",
+       "Plus rien à payer à l’école primaire publique"
+      ],
+      [
+       "1882",
+       "École obligatoire et laïque",
+       "De 6 à 13 ans, filles et garçons"
+      ],
+      [
+       "1884",
+       "Liberté syndicale",
+       "Les ouvriers peuvent s’organiser"
+      ],
+      [
+       "1901",
+       "Liberté d’association",
+       "On crée une association par simple déclaration"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’école est au centre du projet. L’instituteur enseigne à lire, à compter et à aimer la patrie. L’armée, le train et le journal font le reste. ==Avec l’école de Jules Ferry, la République veut former des citoyens libres, français et républicains.== Les filles aussi vont à l’école, mais on leur apprend la couture et le ménage plus que la politique."
+    }
+   ]
+  },
+  {
+   "titre": "1889-1914 : les crises qui la renforcent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Vers 1889, le général **Boulanger**, populaire et revanchard, fait trembler le régime, puis s’enfuit. En **1894**, le capitaine **Alfred Dreyfus**, juif et alsacien, est condamné pour trahison. Il est innocent. L’armée le sait dès 1896 et le cache. L’[[antisémitisme|antisemitisme]] se déchaîne dans les journaux."
+    },
+    {
+     "type": "citation",
+     "texte": "La vérité est en marche, et rien ne l’arrêtera.",
+     "source": "Émile Zola, « J’accuse… ! », L’Aurore, 13 janvier 1898."
+    },
+    {
+     "type": "p",
+     "texte": "Le pays se coupe en deux. Pour les uns, la justice passe avant tout. Pour les autres, portés par le [[nationalisme|nationalisme]], l’honneur de l’armée compte plus qu’un innocent. Dreyfus est réhabilité en **1906**. ==L’affaire Dreyfus montre que la République se défend par le droit, et qu’un seul innocent peut la mettre à l’épreuve.=="
+    },
+    {
+     "type": "p",
+     "texte": "La loi du **9 décembre 1905**, portée par **Aristide Briand**, met fin au [[Concordat|concordat]]. L’État « garantit le libre exercice des cultes », mais n’en paie plus aucun. En 1906, des catholiques se battent contre les inventaires des églises. Puis la [[laïcité|laicite]] entre dans les mœurs."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La loi de 1905 est une loi contre les religions.",
+     "verdict": "C’est une loi de compromis.",
+     "texte": "Certains députés voulaient surveiller ou affaiblir l’Église. Briand et Jaurès font voter un texte plus libéral. Les églises restent à la disposition des fidèles, gratuitement. L’État ne nomme plus les évêques, qui gagnent donc en liberté. Le pape condamne pourtant la loi en 1906."
+    },
+    {
+     "type": "p",
+     "texte": "Le projet a ses angles morts. **Hubertine Auclert** refuse de payer ses impôts en 1880 : pas de vote, pas d’argent. En vain. Des radicaux craignent que les femmes votent comme le curé. ==En 1914, la République n’a toujours pas donné le droit de vote à la moitié des Français.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1871** : la **Commune** est écrasée. **1875** : la République est fondée à une voix près.",
+  "**1881-1882** : école primaire gratuite, laïque et obligatoire.",
+  "Presse, réunions, syndicats, associations : la République garantit des **libertés**.",
+  "**Affaire Dreyfus** (1894-1906) : la justice l’emporte sur la raison d’État.",
+  "**1905** : **séparation** des Églises et de l’État. Les **femmes** restent sans vote."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle majorité est élue en février 1871 ?",
+   "reponses": [
+    "Des socialistes",
+    "Des monarchistes",
+    "Des bonapartistes"
+   ],
+   "bonne": 1,
+   "explication": "Les campagnes votent surtout pour la paix."
+  },
+  {
+   "question": "Que fait la loi de 1905 ?",
+   "reponses": [
+    "Elle interdit les religions",
+    "Elle rend le catéchisme obligatoire",
+    "Elle sépare les Églises et l’État"
+   ],
+   "bonne": 2,
+   "explication": "L’État est neutre et garantit la liberté de culte."
+  },
+  {
+   "question": "Pourquoi Dreyfus est-il condamné ?",
+   "reponses": [
+    "Pour une trahison qu’il n’a pas commise",
+    "Pour avoir insulté un ministre",
+    "Pour avoir déserté"
+   ],
+   "bonne": 0,
+   "explication": "Il est réhabilité en 1906."
+  },
+  {
+   "question": "Que devient le Panthéon en 1885 ?",
+   "reponses": [
+    "Une église",
+    "Un temple de la patrie",
+    "Un musée de peinture"
+   ],
+   "bonne": 1,
+   "explication": "Victor Hugo y entre après des funérailles nationales."
+  }
+ ],
+ "ecrire": "Choisis trois lois et une fête de la IIIe République. Montre comment chacune aide à « faire des républicains ». Termine par une limite du projet.",
+ "evenements": [
+  "p2_10",
+  "p3_1",
+  "p3_12",
+  "p3_2",
+  "p3_3",
+  "p3_4",
+  "p3_13",
+  "p3_8",
+  "p3_10"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Loi du 9 décembre 1905 concernant la séparation des Églises et de l’État, articles 1 et 2, Légifrance.",
+  "Émile Zola, « J’accuse… ! », L’Aurore, 13 janvier 1898, Gallica.",
+  "Image d’ouverture : Louise Michel (domaine public)."
+ ]
+}

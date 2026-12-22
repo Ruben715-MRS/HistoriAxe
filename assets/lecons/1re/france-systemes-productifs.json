@@ -1,0 +1,222 @@
+{
+ "id": "france-systemes-productifs",
+ "classe": "1re",
+ "matiere": "geographie",
+ "theme": "Une diversification des espaces et des acteurs de la production",
+ "titre": "La France : des systèmes productifs entre local, Europe et monde",
+ "resume": "Des vis de Haute-Savoie, des avions de Toulouse, des fusées de Guyane : tout commence quelque part.",
+ "question": "Comment les territoires français trouvent-ils leur place dans la production mondiale ?",
+ "accroche": "**Cluses, Haute-Savoie.** Derrière une façade sans charme, des machines tournent jour et nuit. Elles crachent des vis, des axes et des bagues, parfois plus petits qu’un grain de riz. Ici, on dit « **décolletage** ». Tout a commencé au XVIIIe siècle, quand des paysans fabriquaient l’hiver des pièces pour les horlogers de Genève. Aujourd’hui, leurs successeurs équipent des voitures, des avions et des prothèses. La montagne est restée, le client a changé.",
+ "mots": {
+  "systeme": {
+   "mot": "Système productif",
+   "def": "Ensemble des lieux, des acteurs et des liens qui permettent de produire un bien ou un service."
+  },
+  "district": {
+   "mot": "District industriel",
+   "def": "Territoire où de nombreuses petites entreprises se spécialisent dans la même activité."
+  },
+  "pole": {
+   "mot": "Pôle de compétitivité",
+   "def": "Regroupement d’entreprises, de laboratoires et d’universités aidé par l’État pour innover ensemble."
+  },
+  "tertiaire": {
+   "mot": "Tertiaire",
+   "def": "Secteur des services : commerce, santé, transport, banque, école."
+  },
+  "desindustrialisation": {
+   "mot": "Désindustrialisation",
+   "def": "Recul de l’industrie dans l’emploi et dans la richesse d’un pays."
+  },
+  "soustraitant": {
+   "mot": "Sous-traitant",
+   "def": "Entreprise qui fabrique une partie du produit pour une autre."
+  },
+  "competitivite": {
+   "mot": "Compétitivité",
+   "def": "Capacité à vendre face à ses concurrents, par le prix ou par la qualité."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1970",
+   "texte": "Naissance d’Airbus"
+  },
+  {
+   "date": "1974",
+   "texte": "Début d’une longue désindustrialisation"
+  },
+  {
+   "date": "2004",
+   "texte": "Création des pôles de compétitivité"
+  },
+  {
+   "date": "2020",
+   "texte": "La pandémie révèle des dépendances"
+  },
+  {
+   "date": "2025",
+   "texte": "103 ouvertures d’usines, 160 fermetures"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une économie de services qui garde des usines",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **2024**, plus de trois actifs sur quatre travaillent dans le [[tertiaire|tertiaire]]. L’industrie n’emploie plus qu’une personne sur huit, contre près d’une sur quatre au début des années 1970. La [[désindustrialisation|desindustrialisation]] a frappé surtout le Nord, la Lorraine et la Loire."
+    },
+    {
+     "type": "barres",
+     "titre": "Où travaillent les actifs en 2024 ?",
+     "lignes": [
+      {
+       "nom": "Tertiaire",
+       "valeur": 76.6
+      },
+      {
+       "nom": "Industrie",
+       "valeur": 12.6
+      },
+      {
+       "nom": "Construction",
+       "valeur": 6.6
+      },
+      {
+       "nom": "Agriculture",
+       "valeur": 2.3
+      }
+     ],
+     "source": "Insee, enquête Emploi 2024. Le reste n’est pas précisé.",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "La France reste pourtant forte dans l’aéronautique, le luxe, la pharmacie, l’énergie et l’agroalimentaire. Depuis **2020**, l’État veut réindustrialiser. Le bilan est fragile : en **2025**, on compte 103 ouvertures d’usines pour 160 fermetures, même si beaucoup de sites s’agrandissent. ==Réindustrialiser est un but politique, mais les entreprises comparent toujours les lieux, les coûts et les clients.=="
+    }
+   ]
+  },
+  {
+   "titre": "La force du local",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Un [[système productif|systeme]] relie des acteurs qui se connaissent. La **vallée de l’Arve**, autour de Cluses, regroupe des centaines de petites entreprises. C’est un [[district industriel|district]]. Elles se font concurrence, mais partagent un lycée technique, des fournisseurs et des secrets de fabrication. ==Un savoir-faire ancien, partagé dans un même lieu, peut devenir un avantage mondial.=="
+    },
+    {
+     "type": "p",
+     "texte": "L’État encourage ce modèle avec une cinquantaine de [[pôles de compétitivité|pole]]. Aerospace Valley réunit l’aéronautique entre Toulouse et Bordeaux, Cosmetic Valley les parfums autour de Chartres. Le plateau de **Saclay** rassemble environ 15 % de la recherche publique française. L’idée est toujours la même : faire se rencontrer ceux qui cherchent et ceux qui fabriquent."
+    },
+    {
+     "type": "cas",
+     "titre": "La vallée et la voiture électrique",
+     "texte": "Un moteur thermique contient des centaines de petites pièces métalliques. Un moteur électrique en demande beaucoup moins. Or l’automobile est le premier client de la vallée de l’Arve, et les voitures neuves devront émettre toujours moins de CO₂.",
+     "question": "Que peuvent faire les entreprises de décolletage, et avec qui ?",
+     "reponse": "Elles peuvent changer de clients : médical, aéronautique, électronique. Elles peuvent aussi fabriquer des pièces pour les batteries et les moteurs électriques. Seules, c’est difficile : il faut de nouvelles machines et des formations. La région, l’État, l’Union européenne, les lycées et les banques ont donc un rôle à jouer."
+    }
+   ]
+  },
+  {
+   "titre": "Des territoires branchés sur l’Europe et le monde",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Airbus** illustre ce changement d’échelle. L’avion est conçu et monté surtout à **Toulouse**, mais ses morceaux viennent de toute l’Europe. Le groupe a livré 793 avions en 2025, devant l’américain Boeing. Des milliers de [[sous-traitants|soustraitant]] travaillent pour lui."
+    },
+    {
+     "type": "figure",
+     "titre": "Un avion fabriqué à l’échelle de l’Europe",
+     "src": "assets/lecons/1re/airbus.svg",
+     "alt": "Carte d’Europe. Des flèches partent de Broughton, Hambourg, Brême, Stade, Nantes, Saint-Nazaire et Getafe vers Toulouse.",
+     "credit": "Principaux sites, liens simplifiés. Carte : HistoriAxe, fond Natural Earth.",
+     "questions": [
+      [
+       "Pourquoi l’assemblage n’est-il pas fait partout ?",
+       "Il demande d’immenses halls, un aéroport et des équipes rares. Airbus l’a pourtant ouvert aussi à Hambourg, puis en Chine et aux États-Unis, près de ses clients."
+      ],
+      [
+       "Que se passe-t-il si un seul fournisseur est en retard ?",
+       "Toute la chaîne ralentit. En 2025, Airbus a baissé son objectif de livraisons à cause de problèmes chez des fournisseurs."
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une base spatiale entre la forêt et les tortues",
+     "texte": "Pourquoi lancer des fusées depuis la **Guyane** ? Parce que Kourou se trouve à 5 degrés de l’équateur. La Terre y tourne plus vite sur elle-même : elle donne à la fusée un élan gratuit, d’environ 460 mètres par seconde. En plus, l’océan est à l’est, sans ville à survoler. Le centre spatial fait vivre une bonne part du territoire. À quelques kilomètres, les tortues luths viennent pondre sur les plages.",
+     "fiabilite": "Fait établi. Ariane 6 décolle de Kourou depuis juillet 2024."
+    },
+    {
+     "type": "p",
+     "texte": "L’ouverture a deux faces. Des groupes français, comme TotalEnergies ou LVMH, réalisent la plus grande part de leurs ventes à l’étranger. En retour, des entreprises étrangères emploient plus de deux millions de personnes en France. ==La [[compétitivité|competitivite]] d’un territoire dépend à la fois de ses atouts locaux et de décisions prises très loin.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Si une usine ferme, c’est que ses ouvriers travaillent mal.",
+     "verdict": "Presque jamais.",
+     "texte": "Une usine peut être efficace et fermer quand même. Le siège, parfois à l’étranger, compare tous ses sites. L’énergie coûte plus cher qu’ailleurs, le produit se vend moins, un concurrent est aidé par son État. Le savoir-faire des ouvriers est souvent le dernier atout du site, et le premier argument de ceux qui cherchent un repreneur."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Plus de **trois actifs sur quatre** travaillent dans les services, un sur huit dans l’industrie.",
+  "Un **système productif** relie entreprises, écoles, laboratoires et État dans un territoire.",
+  "**Vallée de l’Arve**, **Saclay**, **Toulouse** : trois modèles, un même besoin de proximité.",
+  "**Airbus** montre une production organisée à l’échelle européenne, vendue dans le monde.",
+  "L’**outre-mer** a aussi ses systèmes productifs, comme l’espace en **Guyane**."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce que le décolletage ?",
+   "reponses": [
+    "La fabrication de petites pièces métalliques",
+    "La couture de luxe",
+    "Le départ des avions"
+   ],
+   "bonne": 0,
+   "explication": "C’est la spécialité de la vallée de l’Arve."
+  },
+  {
+   "question": "Pourquoi Kourou est-il un bon site de lancement ?",
+   "reponses": [
+    "Il y fait froid",
+    "Il est proche de Toulouse",
+    "Il est proche de l’équateur"
+   ],
+   "bonne": 2,
+   "explication": "La rotation de la Terre aide la fusée."
+  },
+  {
+   "question": "Quelle part des actifs travaille dans l’industrie en 2024 ?",
+   "reponses": [
+    "Environ la moitié",
+    "Environ un sur huit",
+    "Environ un sur cent"
+   ],
+   "bonne": 1,
+   "explication": "C’était près d’un sur quatre vers 1970."
+  },
+  {
+   "question": "Que réunit un pôle de compétitivité ?",
+   "reponses": [
+    "Des entreprises, des laboratoires et des universités",
+    "Des clubs de sport",
+    "Des mairies rurales"
+   ],
+   "bonne": 0,
+   "explication": "L’État les aide à innover ensemble."
+  }
+ ],
+ "ecrire": "Cherche une entreprise industrielle de ta région. Présente son système productif : qui sont ses fournisseurs, ses clients, ses partenaires ? Classe chacun à l’échelle locale, européenne ou mondiale.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Une diversification des espaces et des acteurs de la production », classe de 1re.",
+  "Insee, enquête Emploi 2024.",
+  "Direction générale des entreprises, Baromètre industriel de l’État, bilan 2025.",
+  "Airbus, livraisons 2025, communiqué du 12 janvier 2026.",
+  "Centre national d’études spatiales, Centre spatial guyanais."
+ ]
+}

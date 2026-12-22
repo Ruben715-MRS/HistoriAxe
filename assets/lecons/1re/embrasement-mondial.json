@@ -1,0 +1,223 @@
+{
+ "id": "embrasement-mondial",
+ "classe": "1re",
+ "matiere": "histoire",
+ "theme": "La Première Guerre mondiale : le « suicide de l’Europe » et la fin des empires européens",
+ "titre": "1914-1918 : un embrasement mondial et ses grandes étapes",
+ "resume": "On l’attendait courte. Elle dure 52 mois, s’enterre, puis gagne le monde entier.",
+ "question": "Pourquoi une guerre européenne devient-elle mondiale, et comment finit-elle ?",
+ "accroche": "**La Somme, 1er juillet 1916, 7 h 30.** Les sifflets retentissent. Des dizaines de milliers de soldats britanniques sortent des tranchées. On leur a dit que sept jours de bombardement avaient tout détruit en face, qu’ils n’auraient qu’à marcher. Les mitrailleuses allemandes sont intactes. Au soir, l’armée britannique compte 57 000 hommes hors de combat, dont 19 000 morts. C’est le jour le plus meurtrier de son histoire. La bataille va durer cinq mois.",
+ "image": {
+  "src": "assets/portraits/pan_fr_foch.jpg",
+  "alt": "Portrait du maréchal Ferdinand Foch"
+ },
+ "mots": {
+  "alliances": {
+   "mot": "Système d’alliances",
+   "def": "Traités qui obligent des États à s’entraider en cas de guerre."
+  },
+  "mouvement": {
+   "mot": "Guerre de mouvement",
+   "def": "Phase où les armées se déplacent vite et cherchent la bataille décisive."
+  },
+  "position": {
+   "mot": "Guerre de position",
+   "def": "Phase où les armées, enterrées dans les tranchées, ne bougent presque plus."
+  },
+  "usure": {
+   "mot": "Guerre d’usure",
+   "def": "Stratégie qui cherche à épuiser l’ennemi en hommes et en matériel."
+  },
+  "front": {
+   "mot": "Front",
+   "def": "Zone où deux armées s’affrontent."
+  },
+  "armistice": {
+   "mot": "Armistice",
+   "def": "Accord qui arrête les combats, avant la signature d’une paix."
+  }
+ },
+ "reperes": [
+  {
+   "date": "28 juin 1914",
+   "texte": "Attentat de Sarajevo"
+  },
+  {
+   "date": "Août et septembre 1914",
+   "texte": "Tannenberg et la Marne"
+  },
+  {
+   "date": "Avril 1915",
+   "texte": "Débarquement aux Dardanelles"
+  },
+  {
+   "date": "1916",
+   "texte": "Verdun et la Somme"
+  },
+  {
+   "date": "1917",
+   "texte": "Révolution russe, entrée des États-Unis"
+  },
+  {
+   "date": "11 novembre 1918",
+   "texte": "Armistice de Rethondes"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "1914 : la guerre courte n’aura pas lieu",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **28 juin 1914**, un nationaliste serbe de Bosnie tue l’héritier d’Autriche-Hongrie à **Sarajevo**. Vienne veut écraser la Serbie. La Russie la soutient, l’Allemagne soutient Vienne. Le [[système d’alliances|alliances]] entraîne la France, puis le Royaume-Uni. ==En une semaine, début août 1914, un conflit local devient une guerre européenne.== Avec leurs empires, ces pays emmènent aussi l’Afrique, l’Inde et l’Océanie."
+    },
+    {
+     "type": "p",
+     "texte": "L’Allemagne veut battre la France en six semaines, puis se tourner vers la Russie. Cette [[guerre de mouvement|mouvement]] est terrible : le 22 août, environ 25 000 soldats français meurent en un seul jour. Début septembre, **Joffre** arrête l’ennemi sur la **Marne**. À l’est, les Allemands écrasent les Russes à **Tannenberg**, avec 92 000 prisonniers."
+    },
+    {
+     "type": "p",
+     "texte": "Chacun a gagné une bataille, personne n’a gagné la guerre. À la fin de 1914, 700 kilomètres de tranchées courent de la mer du Nord à la Suisse. ==La Marne sauve la France, mais elle condamne les soldats à la [[guerre de position|position]].=="
+    },
+    {
+     "type": "figure",
+     "titre": "Des fronts partout en Europe",
+     "src": "assets/lecons/1re/fronts-1914-1918.svg",
+     "alt": "Carte. Le front de l’Ouest va de la mer du Nord à la Suisse, le front de l’Est de la Baltique à la mer Noire. D’autres fronts sont en Italie, dans les Balkans, aux Dardanelles et dans le Caucase.",
+     "credit": "Tracés simplifiés, situation vers la fin de 1916. Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#B0463B",
+       "texte": "Front"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "Bataille"
+      }
+     ],
+     "questions": [
+      [
+       "Quel front est le plus long ?",
+       "Celui de l’Est, plus de 1 500 kilomètres à la fin de 1916. Les armées y sont plus espacées, et le front bouge davantage."
+      ],
+      [
+       "Où l’Allemagne est-elle attaquée ?",
+       "Presque jamais chez elle. Les combats détruisent surtout la Belgique, le nord de la France, la Pologne et la Serbie."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "1915-1916 : percer, user, élargir",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour contourner l’Ouest, les Alliés débarquent en avril **1915** aux **Dardanelles**, face à l’Empire ottoman, entré en guerre contre eux. C’est un échec sanglant. Un officier s’y illustre : **Mustafa Kemal**, futur fondateur de la Turquie. L’Italie rejoint les Alliés, la Bulgarie l’Allemagne. Le Japon prend les possessions allemandes d’Asie."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La Première Guerre mondiale, ce sont les tranchées de l’Est de la France.",
+     "verdict": "C’est un seul front parmi beaucoup d’autres.",
+     "texte": "On se bat aussi dans les plaines de Pologne, dans les Alpes, au Proche-Orient, en Afrique de l’Est et sur les océans. La France mobilise environ 600 000 soldats coloniaux. L’Inde britannique envoie plus d’un million d’hommes. Près de 140 000 travailleurs chinois viennent creuser et réparer derrière le front de l’Ouest."
+    },
+    {
+     "type": "p",
+     "texte": "En **1916**, la [[guerre d’usure|usure]] atteint son sommet. À **Verdun**, de février à décembre, plus de 300 000 soldats meurent des deux côtés. Sur la **Somme**, de juillet à novembre, Britanniques, Français et Allemands perdent plus d’un million d’hommes, tués, blessés ou disparus. Le char d’assaut y fait ses débuts. ==Verdun et la Somme montrent que l’industrie permet de tuer en masse, mais pas de percer.=="
+    }
+   ]
+  },
+  {
+   "titre": "1917-1918 : le tournant et la fin",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1917**, tout bascule. En **mars**, la révolution renverse le tsar. En **novembre**, **Lénine** prend le pouvoir. Il signe la paix de **Brest-Litovsk** en mars **1918**. L’Allemagne n’a plus qu’un [[front|front]] à l’ouest. Mais ses sous-marins ont coulé des navires neutres : le **6 avril 1917**, les **États-Unis** sont entrés en guerre."
+    },
+    {
+     "type": "p",
+     "texte": "L’Allemagne doit gagner avant l’arrivée des Américains. Le **21 mars 1918**, elle lance une énorme offensive, avec gaz, brouillard et troupes d’assaut. En quelques jours, elle avance de 60 kilomètres. Les Alliés s’unissent alors sous un seul chef, le général **Foch**. En juillet, ils repassent à l’attaque, avec des centaines de chars et d’avions."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un obus tombé de nulle part",
+     "texte": "Paris, 23 mars 1918, 7 h 20. Une explosion, puis une autre toutes les vingt minutes. On cherche en vain un avion. Les savants calculent la trajectoire : le canon se trouve à 120 kilomètres ! L’obus monte à 40 kilomètres d’altitude et met trois minutes à arriver. Le Vendredi saint, il fait 91 morts dans l’église Saint-Gervais. Les Parisiens l’appellent la « Grosse Bertha ». À tort : c’était le nom d’un autre canon, plus gros et bien moins puissant à distance.",
+     "fiabilite": "Fait établi. Le « canon de Paris » a tué environ 250 personnes."
+    },
+    {
+     "type": "p",
+     "texte": "Bulgares, Ottomans et Autrichiens cèdent l’un après l’autre. En Allemagne, les marins se mutinent, l’empereur s’enfuit le 9 novembre. L’[[armistice|armistice]] est signé à **Rethondes** le **11 novembre 1918**. ==La guerre a tué environ 10 millions de soldats et emporté quatre empires.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1914** : le jeu des alliances étend la guerre. La **Marne** et **Tannenberg** ne décident rien.",
+  "**1915** : échec allié aux **Dardanelles**. De nouveaux pays entrent en guerre.",
+  "**1916** : **Verdun** et la **Somme**, sommet de la guerre d’usure.",
+  "**1917** : la Russie sort peu à peu de la guerre, les **États-Unis** y entrent.",
+  "**1918** : offensive allemande en mars, contre-attaque alliée, **armistice le 11 novembre**."
+ ],
+ "quiz": [
+  {
+   "question": "Quel est l’effet de la bataille de la Marne ?",
+   "reponses": [
+    "L’Allemagne gagne la guerre",
+    "La Russie abandonne",
+    "L’offensive allemande est arrêtée"
+   ],
+   "bonne": 2,
+   "explication": "Le front se fixe ensuite pour plus de trois ans."
+  },
+  {
+   "question": "Où débarquent les Alliés en avril 1915 ?",
+   "reponses": [
+    "Aux Dardanelles",
+    "En Normandie",
+    "À Hambourg"
+   ],
+   "bonne": 0,
+   "explication": "Ils veulent atteindre Constantinople."
+  },
+  {
+   "question": "Pourquoi l’Allemagne attaque-t-elle en mars 1918 ?",
+   "reponses": [
+    "Pour aider la Russie",
+    "Pour gagner avant l’arrivée massive des Américains",
+    "Pour reprendre l’Alsace"
+   ],
+   "bonne": 1,
+   "explication": "Elle a libéré des troupes à l’est grâce à Brest-Litovsk."
+  },
+  {
+   "question": "Qui commande les armées alliées à la fin de la guerre ?",
+   "reponses": [
+    "Joffre",
+    "Kemal",
+    "Foch"
+   ],
+   "bonne": 2,
+   "explication": "Il est désigné au printemps 1918."
+  }
+ ],
+ "ecrire": "« 1917 est l’année décisive de la guerre. » Discute cette affirmation en un paragraphe pour, un paragraphe contre et une conclusion personnelle.",
+ "evenements": [
+  "p3_11",
+  "p4_1",
+  "p4_2",
+  "p4_9",
+  "p4_10",
+  "p4_3",
+  "p4_13",
+  "p4_4",
+  "p4_5",
+  "p4_15",
+  "p4_6"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Imperial War Museums, dossier « The Battle of the Somme ».",
+  "Mission du centenaire de la Première Guerre mondiale.",
+  "Image d’ouverture : Ferdinand Foch (domaine public)."
+ ]
+}

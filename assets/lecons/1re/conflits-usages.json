@@ -1,0 +1,201 @@
+{
+ "id": "conflits-usages",
+ "classe": "1re",
+ "matiere": "geographie",
+ "theme": "Les espaces ruraux : multifonctionnalité ou fragmentation ?",
+ "titre": "Affirmer ses fonctions, partager l’espace : les conflits à la campagne",
+ "resume": "Un coq trop matinal, un barrage, une mine, un parc : à la campagne aussi, l’espace est disputé.",
+ "question": "Comment partager un même espace entre des usages différents ?",
+ "accroche": "**Tribunal de Rochefort, été 2019.** L’accusé n’est pas venu. Il s’appelle **Maurice**, il a des plumes et il chante au lever du jour. Des voisins, propriétaires d’une maison de vacances sur l’île d’**Oléron**, veulent le faire taire. Des journalistes arrivent du monde entier. En septembre, le juge tranche : le coq peut chanter. L’affaire fait sourire. Elle pose pourtant une vraie question : à qui appartient la campagne ?",
+ "mots": {
+  "conflit": {
+   "mot": "Conflit d’usage",
+   "def": "Opposition entre des personnes qui veulent utiliser le même espace de manières différentes."
+  },
+  "nimby": {
+   "mot": "NIMBY",
+   "def": "« Not in my backyard », « pas dans mon jardin » : accepter un projet, mais pas près de chez soi."
+  },
+  "artificialisation": {
+   "mot": "Artificialisation",
+   "def": "Transformation d’un sol naturel ou agricole en routes, bâtiments ou parkings."
+  },
+  "accaparement": {
+   "mot": "Accaparement des terres",
+   "def": "Achat ou location de très grandes surfaces par des entreprises ou des États, souvent étrangers."
+  },
+  "reserve": {
+   "mot": "Réserve de substitution",
+   "def": "Grand bassin rempli l’hiver pour irriguer l’été. Ses opposants disent « mégabassine »."
+  },
+  "enquete": {
+   "mot": "Enquête publique",
+   "def": "Procédure qui permet aux habitants de donner leur avis avant un projet."
+  },
+  "autochtone": {
+   "mot": "Peuple autochtone",
+   "def": "Peuple présent sur un territoire avant la colonisation."
+  }
+ },
+ "reperes": [
+  {
+   "date": "2018",
+   "texte": "Abandon de l’aéroport de Notre-Dame-des-Landes"
+  },
+  {
+   "date": "2019",
+   "texte": "Le procès du coq Maurice"
+  },
+  {
+   "date": "2021",
+   "texte": "Loi sur le « patrimoine sensoriel des campagnes »"
+  },
+  {
+   "date": "2023",
+   "texte": "Affrontements à Sainte-Soline"
+  },
+  {
+   "date": "2024",
+   "texte": "La justice bloque quatre réserves d’eau"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des fonctions plus nombreuses, donc plus de voisins",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Produire de la nourriture reste la grande fonction des campagnes. Mais d’autres s’ajoutent : habiter, se détendre, produire de l’énergie, stocker des marchandises, protéger la nature. Chacune a ses acteurs. ==Quand plusieurs fonctions se croisent au même endroit, un [[conflit d’usage|conflit]] peut naître.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Un village, sept usages",
+     "src": "assets/lecons/1re/conflits-usages.svg",
+     "alt": "Schéma d’un espace rural : champs, lotissement, éoliennes, zone protégée, camping, entrepôt et réserve d’eau. Des éclairs rouges signalent les tensions entre eux.",
+     "credit": "Schéma imaginaire : HistoriAxe.",
+     "questions": [
+      [
+       "Quelles tensions vois-tu près du lotissement ?",
+       "Les nouveaux habitants peuvent se plaindre du bruit, des odeurs ou des traitements dans les champs. Les agriculteurs, eux, perdent des terres."
+      ],
+      [
+       "Quel usage peut en aider un autre ?",
+       "Un camping peut acheter des produits de la ferme. Une éolienne verse un loyer à l’exploitant. Une zone protégée attire des visiteurs. Un même espace crée des tensions et des solidarités."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les périurbains cherchent le calme, les touristes un paysage, les agriculteurs un outil de travail. Après l’affaire Maurice, une loi de **2021** protège le « patrimoine sensoriel » des campagnes : les bruits et les odeurs en font désormais partie."
+    }
+   ]
+  },
+  {
+   "titre": "Terres, eau, énergie : trois sujets qui fâchent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**La terre.** Chaque année, l’[[artificialisation|artificialisation]] fait disparaître des champs sous les entrepôts et les lotissements. Dans les pays pauvres, l’[[accaparement des terres|accaparement]] inquiète. Des groupes louent des dizaines de milliers d’hectares pour l’huile de palme ou le soja. En **2009**, à **Madagascar**, un projet du coréen Daewoo portait sur 1,3 million d’hectares. La colère qu’il provoque contribue à la chute du président."
+    },
+    {
+     "type": "p",
+     "texte": "**L’eau.** À **Sainte-Soline**, dans les Deux-Sèvres, des agriculteurs veulent une [[réserve de substitution|reserve]] pour irriguer pendant les étés secs. Les opposants y voient l’appropriation d’un bien commun. En mars **2023**, une manifestation interdite tourne à l’affrontement : des centaines de blessés selon les organisateurs, des dizaines de gendarmes touchés. En décembre **2024**, la cour administrative d’appel de Bordeaux bloque quatre réserves, dont celle-ci, pour protéger un oiseau menacé."
+    },
+    {
+     "type": "p",
+     "texte": "**L’énergie.** Éoliennes et panneaux solaires s’installent surtout à la campagne. Beaucoup de gens y sont favorables, mais ailleurs. C’est le syndrome [[NIMBY|nimby]]. ==Derrière un refus local, il peut y avoir de l’égoïsme, mais aussi une vraie question de justice : pourquoi ici, et pour qui ?=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Un conflit, c’est toujours un échec.",
+     "verdict": "Pas forcément.",
+     "texte": "Un conflit révèle un problème que personne ne voyait. Il oblige à négocier, à mesurer, à modifier un projet. L’aéroport de Notre-Dame-des-Landes a été abandonné en 2018, après des décennies de débats. La violence, en revanche, rend l’accord plus difficile et met des vies en danger."
+    }
+   ]
+  },
+  {
+   "titre": "Le Canada : à qui sont ces forêts ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **Canada** semble immense et vide. Les espaces ruraux et sauvages y couvrent presque tout le pays, mais ils sont convoités. L’ouest cultive le blé, le nord fournit du bois, du pétrole, de l’or et de l’électricité. ==Un espace peu peuplé n’est jamais un espace sans habitants.== Les [[peuples autochtones|autochtone]] y vivent depuis des milliers d’années."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un golf contre un cimetière",
+     "texte": "Oka, au Québec, 1990. Le maire veut agrandir un terrain de golf sur une pinède. Les Mohawks de Kanesatake y ont leurs ancêtres enterrés. Ils dressent une barricade. Un policier est tué lors d’un assaut, l’armée est envoyée, et le face-à-face dure 78 jours. Le golf ne sera jamais agrandi. Cette crise a obligé le pays à regarder en face la question des terres autochtones.",
+     "fiabilite": "Fait établi. L’auteur du tir mortel n’a jamais été identifié."
+    },
+    {
+     "type": "p",
+     "texte": "Depuis, les tribunaux canadiens imposent à l’État de consulter les peuples concernés avant un projet. Des accords partagent les revenus de mines ou de barrages. Les désaccords n’ont pas disparu, comme le montrent les luttes contre certains gazoducs."
+    },
+    {
+     "type": "cas",
+     "titre": "Le conseil municipal doit choisir",
+     "texte": "Une commune rurale de 900 habitants reçoit un projet de parc solaire sur 25 hectares de terres moyennes. L’exploitant agricole, proche de la retraite, est d’accord. Le parc rapporterait 80 000 euros par an à la commune. Des voisins craignent pour le paysage. Un jeune cherche des terres pour s’installer.",
+     "question": "Quelles solutions proposer avant de voter ?",
+     "reponse": "Chercher d’abord d’autres surfaces : toits, parkings, anciennes carrières. Réduire la taille du parc. Installer des panneaux assez hauts pour faire paître des moutons dessous. Réserver une partie des terres au jeune agriculteur. L’[[enquête publique|enquete]] permet à chacun de s’exprimer. Il n’y a pas de solution parfaite, mais certaines sont mieux partagées."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les campagnes ont de plus en plus de **fonctions** : produire, habiter, accueillir, protéger, fournir de l’énergie.",
+  "Un **conflit d’usage** oppose des acteurs qui veulent le même espace.",
+  "Terre, **eau** et énergie sont au centre des tensions.",
+  "Au **Canada**, les droits des **peuples autochtones** doivent être pris en compte.",
+  "Lois, enquêtes publiques, tribunaux et négociation servent à trouver un accord."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce qu’un conflit d’usage ?",
+   "reponses": [
+    "Une guerre entre deux pays",
+    "Une opposition sur l’utilisation d’un même espace",
+    "Une dispute entre deux magasins"
+   ],
+   "bonne": 1,
+   "explication": "Il peut concerner l’eau, le bruit, la terre ou le paysage."
+  },
+  {
+   "question": "Que veut dire « NIMBY » ?",
+   "reponses": [
+    "Accepter un projet, mais pas près de chez soi",
+    "Protéger les oiseaux",
+    "Construire à la campagne"
+   ],
+   "bonne": 0,
+   "explication": "« Pas dans mon jardin »."
+  },
+  {
+   "question": "Pourquoi la cour a-t-elle bloqué la réserve de Sainte-Soline en 2024 ?",
+   "reponses": [
+    "Elle coûtait trop cher",
+    "Elle était trop petite",
+    "Elle menaçait un oiseau protégé"
+   ],
+   "bonne": 2,
+   "explication": "Il s’agit de l’outarde canepetière."
+  },
+  {
+   "question": "Que défendaient les Mohawks à Oka ?",
+   "reponses": [
+    "Un terrain de golf",
+    "Une pinède et un cimetière",
+    "Une mine d’or"
+   ],
+   "bonne": 1,
+   "explication": "La crise a duré 78 jours en 1990."
+  }
+ ],
+ "ecrire": "Rejoue le conseil municipal de l’étude de cas. Rédige trois courtes prises de parole : l’exploitant, une voisine, le jeune agriculteur. Termine par ta décision, en une phrase.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Les espaces ruraux : multifonctionnalité ou fragmentation ? », classe de 1re.",
+  "Loi du 29 janvier 2021 sur le patrimoine sensoriel des campagnes françaises.",
+  "Cour administrative d’appel de Bordeaux, décision du 18 décembre 2024 sur les réserves des Deux-Sèvres.",
+  "L’Encyclopédie canadienne, « Crise d’Oka »."
+ ]
+}

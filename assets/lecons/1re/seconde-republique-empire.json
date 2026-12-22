@@ -1,0 +1,218 @@
+{
+ "id": "seconde-republique-empire",
+ "classe": "1re",
+ "matiere": "histoire",
+ "theme": "La France dans l’Europe des nationalités : politique et société (1848-1871)",
+ "titre": "La difficile entrée dans l’âge démocratique (1848-1870)",
+ "resume": "Tous les hommes votent. Et ils élisent celui qui va supprimer la République.",
+ "question": "Le suffrage universel suffit-il à faire une démocratie ?",
+ "accroche": "**Paris, 25 février 1848.** Le roi est parti la veille. Devant l’Hôtel de Ville, une foule armée exige le drapeau rouge. Un poète monte sur une chaise : **Alphonse de Lamartine**. Le drapeau rouge, dit-il, n’a fait que le tour du Champ-de-Mars, « traîné dans le sang du peuple ». Le drapeau tricolore, lui, « a fait le tour du monde ». La foule hésite, puis applaudit. La République gardera les trois couleurs.",
+ "image": {
+  "src": "assets/portraits/pan_fr_sand.jpg",
+  "alt": "Portrait de l’écrivaine George Sand"
+ },
+ "mots": {
+  "suffrage": {
+   "mot": "Suffrage universel masculin",
+   "def": "Droit de vote pour tous les hommes majeurs, sans condition de fortune."
+  },
+  "ateliers": {
+   "mot": "Ateliers nationaux",
+   "def": "Chantiers ouverts par l’État en 1848 pour donner du travail aux chômeurs."
+  },
+  "coup": {
+   "mot": "Coup d’État",
+   "def": "Prise du pouvoir par la force et contre la loi."
+  },
+  "plebiscite": {
+   "mot": "Plébiscite",
+   "def": "Vote par oui ou par non sur une question posée par le chef de l’État. Il sert souvent à approuver un homme."
+  },
+  "officielle": {
+   "mot": "Candidature officielle",
+   "def": "Candidat soutenu par les préfets, avec des affiches blanches payées par l’État."
+  },
+  "bonapartisme": {
+   "mot": "Bonapartisme",
+   "def": "Courant politique qui veut un chef fort, soutenu directement par le peuple."
+  }
+ },
+ "reperes": [
+  {
+   "date": "24 février 1848",
+   "texte": "Naissance de la IIe République"
+  },
+  {
+   "date": "23 au 26 juin 1848",
+   "texte": "Insurrection ouvrière à Paris"
+  },
+  {
+   "date": "10 décembre 1848",
+   "texte": "Louis-Napoléon élu président"
+  },
+  {
+   "date": "2 décembre 1851",
+   "texte": "Coup d’État"
+  },
+  {
+   "date": "2 décembre 1852",
+   "texte": "Début du Second Empire"
+  },
+  {
+   "date": "8 mai 1870",
+   "texte": "Dernier plébiscite"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "1848 : l’espoir d’une république fraternelle",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le gouvernement provisoire agit vite. En mars, il établit le [[suffrage universel masculin|suffrage]]. ==En quelques jours, la France passe d’environ 240 000 électeurs à plus de 9 millions.== Le 27 avril, l’**esclavage** est aboli dans les colonies, grâce à **Victor Schœlcher**. La peine de mort est supprimée en matière politique. La presse et les réunions sont libres."
+    },
+    {
+     "type": "anecdote",
+     "titre": "George Sand refuse d’être candidate",
+     "texte": "L’écrivaine la plus célèbre de France se jette dans la bataille. Elle rédige, sans les signer, plusieurs *Bulletins de la République*, affichés dans tout le pays. En avril 1848, un journal féministe propose son nom pour l’Assemblée. Elle refuse, assez sèchement. Selon elle, les femmes doivent d’abord obtenir l’égalité dans le mariage. Voter viendra ensuite.",
+     "fiabilite": "Fait établi : sa réponse est publiée dans la presse en avril 1848."
+    },
+    {
+     "type": "p",
+     "texte": "Mais les électeurs ruraux envoient à l’Assemblée une majorité de modérés. Ils craignent les ouvriers de Paris. Le 21 juin, on ferme les [[ateliers nationaux|ateliers]]. Du **23 au 26 juin**, les quartiers de l’est se soulèvent. Le général **Cavaignac** écrase la révolte : plusieurs milliers de morts, plus de 10 000 arrestations. ==Après juin 1848, la République des ouvriers et celle des propriétaires ne se parlent plus.=="
+    }
+   ]
+  },
+  {
+   "titre": "Un président contre la République",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La Constitution prévoit un président élu par le peuple, pour quatre ans, non rééligible. Le **10 décembre 1848**, **Louis-Napoléon Bonaparte**, neveu de l’Empereur, l’emporte dès le premier tour. Les paysans votent pour un nom. L’armée, les notables et beaucoup d’ouvriers votent contre Cavaignac."
+    },
+    {
+     "type": "barres",
+     "titre": "Élection présidentielle de décembre 1848",
+     "lignes": [
+      {
+       "nom": "Bonaparte",
+       "valeur": 74
+      },
+      {
+       "nom": "Cavaignac",
+       "valeur": 20
+      },
+      {
+       "nom": "Ledru-Rollin",
+       "valeur": 5
+      },
+      {
+       "nom": "Raspail et Lamartine",
+       "valeur": 1
+      }
+     ],
+     "source": "Résultats officiels, en pourcentage arrondi des suffrages exprimés.",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "En mai **1850**, l’Assemblée conservatrice retire le droit de vote à près de 3 millions d’hommes, en exigeant trois ans de domicile. Le président se pose alors en défenseur du peuple. Il veut rester au pouvoir, la Constitution l’interdit. Le **2 décembre 1851**, il choisit le [[coup d’État|coup]]. L’Assemblée est dissoute, ses chefs sont arrêtés au lit."
+    },
+    {
+     "type": "p",
+     "texte": "Paris résiste un peu, le Sud-Est davantage. Environ 27 000 personnes sont arrêtées, près de 10 000 condamnées à la déportation en Algérie. **Victor Hugo** part en exil pour dix-neuf ans. ==Le 2 décembre 1851, le premier président élu au suffrage universel détruit la République qui l’a élu.== Le même jour, il rétablit ce suffrage dans son intégralité."
+    }
+   ]
+  },
+  {
+   "titre": "Le Second Empire : voter sans choisir ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Un an plus tard, il devient **Napoléon III**. Le [[bonapartisme|bonapartisme]] repose sur un lien direct entre le chef et le peuple, par le [[plébiscite|plebiscite]]. Les hommes votent, mais le préfet soutient la [[candidature officielle|officielle]]. Les journaux sont avertis, puis suspendus. Les réunions sont surveillées. ==Sous l’Empire autoritaire, le vote sert à approuver le pouvoir, pas à le choisir.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Une élection au village, en 1857",
+     "texte": "Le candidat du préfet a des affiches blanches, collées par le garde champêtre. Son adversaire doit trouver un imprimeur qui accepte. Le maire, nommé par l’État, remet le « bon » bulletin aux électeurs et préside le bureau de vote. Chacun apporte son bulletin plié. Le papier du candidat officiel est plus blanc que l’autre.",
+     "question": "Cette élection est-elle libre ?",
+     "reponse": "Tous les hommes votent et le bulletin est secret sur le papier. Mais les moyens sont inégaux, la pression est forte et l’on devine le choix de chacun. Pour qu’un vote soit libre, il faut aussi une presse libre, une campagne égale, une enveloppe et un isoloir. Ces deux derniers n’arrivent en France qu’en 1913."
+    },
+    {
+     "type": "p",
+     "texte": "À partir de **1860**, l’Empire desserre l’étau. Les députés peuvent discuter la politique de l’Empereur. La grève n’est plus un délit en **1864**. La presse et les réunions sont plus libres en **1868**. L’opposition progresse dans les grandes villes : en 1869, elle obtient plus de 3 millions de voix, contre 4,4 millions pour le pouvoir."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Napoléon III n’était qu’un dictateur détesté.",
+     "verdict": "C’est plus compliqué.",
+     "texte": "Il a confisqué les libertés et fait des milliers de prisonniers. Mais il est resté populaire dans les campagnes, et le régime s’est ouvert. Le 8 mai 1870, plus de 7 millions d’électeurs approuvent encore ses réformes. Quatre mois plus tard, une défaite militaire balaie tout. L’Empire tombe par la guerre, pas par les urnes."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1848** : suffrage universel masculin, abolition de l’esclavage, libertés.",
+  "**Juin 1848** : la répression sépare les ouvriers de la République modérée.",
+  "**10 décembre 1848** : **Louis-Napoléon Bonaparte** est élu président.",
+  "**2 décembre 1851**, coup d’État ; **2 décembre 1852**, Second Empire.",
+  "Empire **autoritaire** dans les années 1850, plus **libéral** après **1860**."
+ ],
+ "quiz": [
+  {
+   "question": "Combien d’électeurs la France compte-t-elle après mars 1848 ?",
+   "reponses": [
+    "Environ 240 000",
+    "Plus de 9 millions",
+    "Environ 20 millions"
+   ],
+   "bonne": 1,
+   "explication": "Tous les hommes de 21 ans et plus peuvent voter."
+  },
+  {
+   "question": "Que défend Lamartine le 25 février 1848 ?",
+   "reponses": [
+    "Le drapeau rouge",
+    "Le drapeau blanc",
+    "Le drapeau tricolore"
+   ],
+   "bonne": 2,
+   "explication": "Il l’associe à la gloire et à la liberté de la patrie."
+  },
+  {
+   "question": "Pourquoi Louis-Napoléon fait-il un coup d’État ?",
+   "reponses": [
+    "La Constitution lui interdit d’être réélu",
+    "Il a perdu les élections",
+    "Le roi veut revenir"
+   ],
+   "bonne": 0,
+   "explication": "Son mandat devait finir en 1852."
+  },
+  {
+   "question": "Qu’est-ce qu’une candidature officielle ?",
+   "reponses": [
+    "Une candidature déposée à la mairie",
+    "Un candidat aidé par les préfets",
+    "Un candidat choisi par les députés"
+   ],
+   "bonne": 1,
+   "explication": "L’administration fait campagne pour lui."
+  }
+ ],
+ "ecrire": "« En 1848, le peuple a reçu le bulletin de vote avant d’avoir appris à s’en servir. » Que penses-tu de cette phrase ? Appuie-toi sur trois faits précis.",
+ "evenements": [
+  "p2_1",
+  "p2_11",
+  "p2_12",
+  "p2_13",
+  "p2_2",
+  "p2_3"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Constitution du 4 novembre 1848, Conseil constitutionnel.",
+  "Assemblée nationale, « Alphonse de Lamartine : le drapeau tricolore (25 février 1848) ».",
+  "Image d’ouverture : George Sand (domaine public)."
+ ]
+}

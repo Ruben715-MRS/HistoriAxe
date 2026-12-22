@@ -1,0 +1,291 @@
+{
+ "id": "sortir-guerre",
+ "classe": "1re",
+ "matiere": "histoire",
+ "theme": "La Première Guerre mondiale : le « suicide de l’Europe » et la fin des empires européens",
+ "titre": "Sortir de la guerre : un nouvel ordre pour l’Europe ?",
+ "resume": "Traités, frontières, Société des Nations : on veut une paix fondée sur le droit. Elle naît fragile.",
+ "question": "Pourquoi la paix de 1919 ne parvient-elle pas à apaiser l’Europe ?",
+ "accroche": "**Citadelle de Verdun, 10 novembre 1920.** Huit cercueils identiques, venus de huit secteurs du front. On n’a pu donner de nom à aucun de ces hommes. Un jeune soldat, **Auguste Thin**, reçoit un bouquet d’œillets blancs et rouges. Il doit en choisir un. Il pense à son régiment, le 132e : 1 + 3 + 2 font 6. Il fait un tour, puis pose les fleurs sur le sixième. Ce sera le **Soldat inconnu**.",
+ "image": {
+  "src": "assets/portraits/pan_scandinavie_nansen.jpg",
+  "alt": "Portrait de Fridtjof Nansen, explorateur et diplomate norvégien"
+ },
+ "mots": {
+  "autodetermination": {
+   "mot": "Droit des peuples à disposer d’eux-mêmes",
+   "def": "Droit pour un peuple de choisir son État et son gouvernement."
+  },
+  "reparations": {
+   "mot": "Réparations",
+   "def": "Sommes que l’Allemagne doit verser pour les dégâts de la guerre."
+  },
+  "diktat": {
+   "mot": "Diktat",
+   "def": "« Chose imposée » en allemand. Nom donné par les Allemands au traité de Versailles."
+  },
+  "sdn": {
+   "mot": "Société des Nations",
+   "def": "Organisation créée en 1920, à Genève, pour régler les conflits par la négociation."
+  },
+  "minorite": {
+   "mot": "Minorité nationale",
+   "def": "Population qui se sent d’une autre nation que la majorité du pays où elle vit."
+  },
+  "apatride": {
+   "mot": "Apatride",
+   "def": "Personne qui n’a plus aucune nationalité."
+  },
+  "bolcheviks": {
+   "mot": "Bolcheviks",
+   "def": "Communistes russes dirigés par Lénine."
+  }
+ },
+ "reperes": [
+  {
+   "date": "8 janvier 1918",
+   "texte": "Les quatorze points de Wilson"
+  },
+  {
+   "date": "28 juin 1919",
+   "texte": "Traité de Versailles"
+  },
+  {
+   "date": "10 janvier 1920",
+   "texte": "Naissance de la SDN"
+  },
+  {
+   "date": "11 novembre 1920",
+   "texte": "Le Soldat inconnu à l’Arc de triomphe"
+  },
+  {
+   "date": "5 juillet 1922",
+   "texte": "Passeport Nansen"
+  },
+  {
+   "date": "24 juillet 1923",
+   "texte": "Traité de Lausanne"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Pleurer et se souvenir",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Près de 10 millions de soldats sont morts, 20 millions sont blessés. La **grippe espagnole** tue encore des dizaines de millions de personnes dans le monde. En France, on compte 600 000 veuves et plus d’un million d’orphelins. Chaque commune, ou presque, élève un monument."
+    },
+    {
+     "type": "barres",
+     "titre": "Les soldats morts, en millions",
+     "lignes": [
+      {
+       "nom": "Allemagne",
+       "valeur": 2
+      },
+      {
+       "nom": "Russie",
+       "valeur": 1.8
+      },
+      {
+       "nom": "France",
+       "valeur": 1.4
+      },
+      {
+       "nom": "Autriche-Hongrie",
+       "valeur": 1.1
+      },
+      {
+       "nom": "Royaume-Uni et empire",
+       "valeur": 0.9
+      },
+      {
+       "nom": "Italie",
+       "valeur": 0.6
+      }
+     ],
+     "source": "Ordres de grandeur retenus par les historiens. Les chiffres russes sont très incertains."
+    },
+    {
+     "type": "p",
+     "texte": "Le **11 novembre 1920**, le Soldat inconnu est porté sous l’**Arc de triomphe**, à Paris. Une flamme y brûle depuis 1923. ==Le Soldat inconnu permet à chaque famille sans tombe d’imaginer que c’est le sien.== D’autres pays font de même. Les empereurs n’ont plus leur colonne : c’est un simple soldat que l’on honore."
+    }
+   ]
+  },
+  {
+   "titre": "Refaire la carte de l’Europe",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dès janvier **1918**, le président américain **Woodrow Wilson** propose quatorze points. Il veut des traités sans secret, la liberté des mers et le [[droit des peuples à disposer d’eux-mêmes|autodetermination]]. ==Wilson veut remplacer l’équilibre des puissances par un ordre fondé sur le droit et sur des nations démocratiques.== À Paris, en 1919, il doit composer avec **Clemenceau** et **Lloyd George**."
+    },
+    {
+     "type": "tableau",
+     "titre": "Cinq traités pour cinq vaincus",
+     "colonnes": [
+      "Vaincu",
+      "Conséquence principale"
+     ],
+     "lignes": [
+      [
+       "Versailles, 1919",
+       "Allemagne",
+       "Rend l’Alsace-Moselle, perd ses colonies, paie"
+      ],
+      [
+       "St-Germain, 1919",
+       "Autriche",
+       "Devient un petit État de 6 millions d’habitants"
+      ],
+      [
+       "Neuilly, 1919",
+       "Bulgarie",
+       "Perd son accès à la mer Égée"
+      ],
+      [
+       "Trianon, 1920",
+       "Hongrie",
+       "Perd les deux tiers de son territoire"
+      ],
+      [
+       "Sèvres, 1920",
+       "Empire ottoman",
+       "Démembré, puis renégocié à Lausanne"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le **traité de Versailles** est signé le **28 juin 1919**, dans la galerie des Glaces. L’article 231 déclare l’Allemagne et ses alliés responsables des dommages. Elle devra payer des [[réparations|reparations]]. Son armée est limitée à 100 000 hommes. Beaucoup d’Allemands y voient un [[diktat|diktat]] : ils n’ont pas pu négocier."
+    },
+    {
+     "type": "figure",
+     "titre": "Quatre empires disparaissent",
+     "src": "assets/lecons/1re/europe-apres-1918.svg",
+     "alt": "Carte. Les empires allemand, austro-hongrois, russe et ottoman de 1914. À leur place naissent ou renaissent la Finlande, l’Estonie, la Lettonie, la Lituanie, la Pologne, la Tchécoslovaquie, la Hongrie, l’Autriche, la Yougoslavie et la Turquie.",
+     "credit": "Limites de 1914 simplifiées. Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#59626B",
+       "texte": "Empire allemand"
+      },
+      {
+       "couleur": "#D98A1F",
+       "texte": "Autriche-Hongrie"
+      },
+      {
+       "couleur": "#1F7A5C",
+       "texte": "Empire russe"
+      },
+      {
+       "couleur": "#8D2F86",
+       "texte": "Empire ottoman"
+      }
+     ],
+     "questions": [
+      [
+       "Quels nouveaux États naissent de l’Autriche-Hongrie ?",
+       "La Tchécoslovaquie, l’Autriche et la Hongrie. D’autres morceaux vont à la Pologne, à la Roumanie, à l’Italie et à la future Yougoslavie."
+      ],
+      [
+       "Pourquoi est-il impossible de donner un État à chaque peuple ?",
+       "Les peuples vivent mêlés, parfois dans une même ville. Environ 25 à 30 millions de personnes deviennent une [[minorité nationale|minorite]] dans leur pays."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Une paix qui ne prend pas",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[Société des Nations|sdn]] se réunit à Genève à partir de **1920**. C’est la grande idée de Wilson. Mais le Sénat américain refuse d’y entrer. L’Allemagne et la Russie n’y sont pas invitées au départ. Elle n’a pas d’armée. ==La SDN invente la sécurité collective, sans avoir les moyens de l’imposer.=="
+    },
+    {
+     "type": "p",
+     "texte": "À l’est, la guerre continue. En Russie, les [[bolcheviks|bolcheviks]] affrontent les « Blancs », soutenus par des troupes étrangères. La guerre civile et la famine tuent des millions de personnes. Les bolcheviks l’emportent. Le **30 décembre 1922** naît l’**URSS**. Ils voulaient étendre la révolution au monde entier. Elle échoue en Allemagne et en Hongrie."
+    },
+    {
+     "type": "p",
+     "texte": "Le traité de **Sèvres** démantelait la Turquie. **Mustafa Kemal** le refuse, se bat et gagne. En **1923**, le traité de **Lausanne** impose un échange forcé : 1,2 million de Grecs orthodoxes et 400 000 musulmans doivent quitter leur pays. Les diplomates parlent de paix. Les familles, elles, partent avec une valise."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un passeport pour ceux qui n’ont plus de pays",
+     "texte": "Fridtjof **Nansen** a traversé le Groenland à skis et dérivé trois ans dans les glaces de l’Arctique. En 1921, la SDN lui confie un autre désert : plus d’un million de réfugiés russes, privés de nationalité par le nouveau régime. Sans papiers, ces [[apatrides|apatride]] ne peuvent ni voyager ni travailler. En 1922, il invente un certificat reconnu par des dizaines d’États. Environ 450 000 personnes en recevront un, comme le peintre Marc Chagall et le compositeur Igor Stravinsky.",
+     "fiabilite": "Fait établi. Nansen reçoit le prix Nobel de la paix en 1922."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le traité de Versailles a rendu la Seconde Guerre mondiale inévitable.",
+     "verdict": "C’est trop simple.",
+     "texte": "Le traité a nourri la colère allemande, et les nazis s’en sont servis. Mais dans les années 1920, l’Allemagne se relève et entre à la SDN, en 1926. C’est la crise de 1929 qui ouvre la voie à Hitler. Beaucoup d’historiens jugent aujourd’hui le traité trop dur pour réconcilier, et trop faible pour contraindre."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**28 juin 1919** : le **traité de Versailles** punit l’Allemagne, qui y voit un diktat.",
+  "Quatre **empires** disparaissent. De nouveaux États naissent, avec des **minorités**.",
+  "**1920** : la **SDN** veut garantir la paix par le droit, sans les États-Unis.",
+  "**1922** : naissance de l’**URSS** ; **passeport Nansen** pour les réfugiés apatrides.",
+  "**11 novembre 1920** : le **Soldat inconnu** devient le symbole de tous les morts."
+ ],
+ "quiz": [
+  {
+   "question": "Que propose Wilson en 1918 ?",
+   "reponses": [
+    "Une nouvelle alliance militaire",
+    "Quatorze points pour une paix fondée sur le droit",
+    "Le partage de l’Allemagne"
+   ],
+   "bonne": 1,
+   "explication": "Il défend le droit des peuples et une organisation mondiale."
+  },
+  {
+   "question": "Pourquoi la SDN est-elle affaiblie dès le départ ?",
+   "reponses": [
+    "Les États-Unis n’y entrent pas",
+    "Elle siège en Allemagne",
+    "Elle a une trop grande armée"
+   ],
+   "bonne": 0,
+   "explication": "Le Sénat américain refuse le traité."
+  },
+  {
+   "question": "À qui sert le passeport Nansen ?",
+   "reponses": [
+    "Aux soldats blessés",
+    "Aux touristes",
+    "Aux réfugiés sans nationalité"
+   ],
+   "bonne": 2,
+   "explication": "D’abord aux Russes, puis à d’autres, comme les Arméniens."
+  },
+  {
+   "question": "Que prévoit le traité de Lausanne en 1923 ?",
+   "reponses": [
+    "Le retour du sultan",
+    "Un échange forcé de populations entre Grèce et Turquie",
+    "La naissance de l’URSS"
+   ],
+   "bonne": 1,
+   "explication": "Environ 1,6 million de personnes doivent partir."
+  }
+ ],
+ "ecrire": "Un délégué arrive à Genève en 1920, plein d’espoir. Il y revient en 1923. Rédige deux extraits de son journal, avec au moins cinq faits précis.",
+ "evenements": [
+  "p4_7",
+  "p4_8",
+  "p4_16",
+  "p4_17"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Traité de Versailles du 28 juin 1919, article 231.",
+  "Ministère des Armées, Chemins de mémoire, « Le Soldat inconnu ».",
+  "Haut-Commissariat des Nations unies pour les réfugiés, dossier sur Fridtjof Nansen.",
+  "Image d’ouverture : Fridtjof Nansen (domaine public)."
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "id": "chine-developpement",
+ "classe": "1re",
+ "matiere": "geographie",
+ "theme": "La Chine : des recompositions spatiales multiples",
+ "titre": "La Chine : développement et inégalités",
+ "resume": "En quarante ans, un pays rural et pauvre est devenu l’atelier du monde. Mais tous les Chinois n’ont pas pris le même train.",
+ "question": "Quels territoires ont profité de l’ouverture de la Chine ?",
+ "accroche": "**Shenzhen, 1980.** Des bourgs, des rizières, des bateaux de pêche. De l’autre côté de la rivière brillent les lumières de **Hong Kong**, encore britannique. Le pouvoir communiste vient de prendre une décision surprenante : ici, les entreprises étrangères seront les bienvenues. Quarante-cinq ans plus tard, plus de 18 millions de personnes vivent dans une forêt de tours. Tencent et Huawei y ont leur siège. Peu de villes ont grandi aussi vite.",
+ "image": {
+  "src": "assets/portraits/pan_cn_deng.jpg",
+  "alt": "Portrait de Deng Xiaoping"
+ },
+ "mots": {
+  "zes": {
+   "mot": "Zone économique spéciale (ZES)",
+   "def": "Espace ouvert aux entreprises étrangères, avec des impôts réduits et des règles plus souples."
+  },
+  "marche": {
+   "mot": "Économie socialiste de marché",
+   "def": "Expression officielle chinoise : entreprises privées et concurrence, mais sous le contrôle du Parti communiste."
+  },
+  "hukou": {
+   "mot": "Hukou",
+   "def": "Livret d’enregistrement qui lie chaque Chinois à un lieu. Il donne droit à l’école, à la santé et au logement."
+  },
+  "mingong": {
+   "mot": "Mingong",
+   "def": "Travailleur venu de la campagne pour travailler en ville, souvent sans hukou urbain."
+  },
+  "emergent": {
+   "mot": "Pays émergent",
+   "def": "Pays en forte croissance, qui s’affirme dans l’économie mondiale, mais garde de grandes inégalités."
+  },
+  "gradient": {
+   "mot": "Gradient",
+   "def": "Baisse progressive d’une valeur d’un point à un autre."
+  },
+  "provinces": {
+   "mot": "Province",
+   "def": "Grande division administrative. Certaines sont plus peuplées que la France."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1978",
+   "texte": "Deng Xiaoping lance les réformes"
+  },
+  {
+   "date": "1980",
+   "texte": "Premières zones économiques spéciales, dont Shenzhen"
+  },
+  {
+   "date": "1999",
+   "texte": "Politique de développement de l’Ouest"
+  },
+  {
+   "date": "2001",
+   "texte": "Entrée à l’Organisation mondiale du commerce"
+  },
+  {
+   "date": "2025",
+   "texte": "Deuxième économie mondiale, 1,4 milliard d’habitants"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Le choix de l’ouverture",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1978**, la Chine est surtout rurale et très pauvre. **Deng Xiaoping**, le nouveau dirigeant, garde le parti unique mais change l’économie. Les paysans peuvent de nouveau vendre une partie de leurs récoltes. En **1980** naissent les premières [[ZES|zes]], sur la côte sud, face à Hong Kong et à Taïwan."
+    },
+    {
+     "type": "p",
+     "texte": "Les usines étrangères affluent, attirées par des ouvriers jeunes et mal payés. Puis des marques chinoises apparaissent. Le pays devient un géant [[émergent|emergent]], premier exportateur mondial. ==La Chine a ouvert son économie sans ouvrir son système politique.== Le régime parle d’[[économie socialiste de marché|marche]]."
+    },
+    {
+     "type": "p",
+     "texte": "Selon la Banque mondiale, près de 800 millions de Chinois sont sortis de l’extrême pauvreté en quarante ans. Aucun pays n’a connu un tel changement à cette échelle. L’espérance de vie atteint 79 ans."
+    }
+   ]
+  },
+  {
+   "titre": "Trois Chine ? Plutôt un dégradé",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les cartes montrent un [[gradient|gradient]] de l’est vers l’ouest. Le littoral, avec Shanghai, Pékin et Canton, est le plus riche. L’intérieur rattrape une partie de son retard, autour de Wuhan ou de Chongqing. L’Ouest est vaste, peu peuplé, et souvent plus pauvre."
+    },
+    {
+     "type": "figure",
+     "titre": "La richesse par habitant dans les provinces",
+     "src": "assets/lecons/1re/chine-richesse.svg",
+     "alt": "Carte de la Chine par province. Les plus riches sont Pékin, Shanghai, le Jiangsu et le littoral. Les plus pauvres sont le Gansu, le Heilongjiang, le Guangxi et le Guizhou.",
+     "credit": "PIB par habitant en 2025, bureaux de statistiques des provinces. Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#EDE3F4",
+       "texte": "Moins de 65 000 yuans"
+      },
+      {
+       "couleur": "#CDB2DF",
+       "texte": "65 000 à 80 000"
+      },
+      {
+       "couleur": "#A67FC4",
+       "texte": "80 000 à 100 000"
+      },
+      {
+       "couleur": "#7D4FA3",
+       "texte": "100 000 à 140 000"
+      },
+      {
+       "couleur": "#512A73",
+       "texte": "Plus de 140 000"
+      }
+     ],
+     "questions": [
+      [
+       "Quel écart y a-t-il entre Pékin et le Gansu ?",
+       "Plus de quatre fois. Un habitant de Pékin produit en moyenne près de 239 000 yuans par an, un habitant du Gansu environ 56 000."
+      ],
+      [
+       "Pourquoi la Mongolie-Intérieure est-elle bien classée ?",
+       "Elle a du charbon, des terres rares et peu d’habitants. Le PIB par habitant mesure la richesse produite, pas ce que chaque famille gagne."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’État a réagi. Depuis **1999**, il investit dans l’Ouest : routes, lignes à grande vitesse, barrages. Les usines quittent la côte, où les salaires ont monté, pour le Sichuan ou le Henan. ==Les écarts entre [[provinces|provinces]] se réduisent, mais ceux entre villes et campagnes restent très forts.== En **2025**, un citadin gagne en moyenne 2,3 fois plus qu’un rural."
+    },
+    {
+     "type": "barres",
+     "titre": "Revenu disponible par habitant en 2025",
+     "lignes": [
+      {
+       "nom": "Shanghai",
+       "valeur": 92
+      },
+      {
+       "nom": "Ensemble des villes",
+       "valeur": 56.5
+      },
+      {
+       "nom": "Ensemble du pays",
+       "valeur": 43.4
+      },
+      {
+       "nom": "Campagnes",
+       "valeur": 24.5
+      }
+     ],
+     "source": "Bureau national des statistiques de Chine.",
+     "unite": "En milliers de yuans par an"
+    }
+   ]
+  },
+  {
+   "titre": "Des citoyens de seconde zone en ville",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le [[hukou|hukou]] date de **1958**. Il attache chaque personne à son lieu d’origine. Les [[mingong|mingong]] ont construit les tours et fait tourner les usines. Pourtant, beaucoup n’ont pas accès aux mêmes écoles ni aux mêmes soins que les citadins. En **2025**, environ 358 millions de personnes vivent loin de leur lieu d’enregistrement."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le plus grand voyage du monde",
+     "texte": "Chaque hiver, au Nouvel An chinois, des centaines de millions de personnes rentrent au village. On appelle cela le *chunyun*. Gares noires de monde, valises pleines de cadeaux, billets vendus en quelques secondes : tout le pays se déplace. Certains parents ne voient leurs enfants que cette semaine-là. On parle des « enfants laissés en arrière », élevés par leurs grands-parents.",
+     "fiabilite": "Fait établi. Les autorités comptent plusieurs milliards de trajets, la plupart en voiture."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Tous les Chinois sont des ouvriers mal payés.",
+     "verdict": "Cette image a vieilli.",
+     "texte": "La Chine compte des centaines de millions de personnes aux revenus moyens, et des centaines de milliardaires. Un ingénieur de Shenzhen vit comme à Paris ou à Séoul. Mais des millions de retraités ruraux touchent une pension minuscule. Les salaires ont tant monté que certaines usines partent au Viêt Nam ou au Bangladesh."
+    },
+    {
+     "type": "p",
+     "texte": "Le rythme ralentit. La population baisse depuis **2022**, l’immobilier traverse une crise, beaucoup de jeunes diplômés cherchent du travail. ==La Chine doit apprendre à vieillir avant d’être devenue aussi riche que l’Europe ou le Japon.== Les statistiques officielles, elles, sont à lire avec prudence."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1978-1980** : réformes de **Deng Xiaoping** et zones économiques spéciales.",
+  "La Chine est la **deuxième économie** et le premier exportateur du monde.",
+  "La richesse diminue du **littoral** vers l’**Ouest**, mais l’intérieur progresse.",
+  "L’écart **ville-campagne** reste fort : 2,3 fois plus de revenu en ville.",
+  "Le **hukou** limite les droits des travailleurs migrants."
+ ],
+ "quiz": [
+  {
+   "question": "Que crée la Chine en 1980 ?",
+   "reponses": [
+    "Des zones économiques spéciales",
+    "Un parlement élu",
+    "Une frontière avec Shanghai"
+   ],
+   "bonne": 0,
+   "explication": "Shenzhen est la plus célèbre."
+  },
+  {
+   "question": "Où se trouvent les provinces les plus riches ?",
+   "reponses": [
+    "Au Tibet et au Gansu",
+    "Sur le littoral",
+    "Dans le Nord-Est uniquement"
+   ],
+   "bonne": 1,
+   "explication": "Pékin, Shanghai et le Jiangsu sont en tête."
+  },
+  {
+   "question": "Qu’est-ce que le hukou ?",
+   "reponses": [
+    "Un train rapide",
+    "Un impôt sur le riz",
+    "Un enregistrement lié au lieu d’origine"
+   ],
+   "bonne": 2,
+   "explication": "Il conditionne l’accès aux services publics."
+  },
+  {
+   "question": "Combien de fois plus un citadin gagne-t-il qu’un rural, en moyenne ?",
+   "reponses": [
+    "Dix fois",
+    "Deux à trois fois",
+    "Autant"
+   ],
+   "bonne": 1,
+   "explication": "Le rapport est de 2,3 en 2025."
+  }
+ ],
+ "ecrire": "Raconte la vie d’une ouvrière née dans le Gansu et partie travailler à Shenzhen. Utilise au moins quatre mots du lexique, et explique ce qu’elle gagne et ce qu’elle perd.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « La Chine, des recompositions spatiales multiples », classe de 1re.",
+  "Bureau national des statistiques de Chine, communiqué du 28 février 2026 et revenus des ménages 2025.",
+  "Banque mondiale, « Four Decades of Poverty Reduction in China », 2022.",
+  "Bureaux provinciaux de statistiques, PIB par habitant 2025."
+ ]
+}

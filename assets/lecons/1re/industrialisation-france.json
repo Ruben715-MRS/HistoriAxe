@@ -1,0 +1,235 @@
+{
+ "id": "industrialisation-france",
+ "classe": "1re",
+ "matiere": "histoire",
+ "theme": "La France dans l’Europe des nationalités : politique et société (1848-1871)",
+ "titre": "L’industrialisation de la France sous le Second Empire",
+ "resume": "Des rails, des banques, un Paris tout neuf. Et des ouvriers qui obtiennent, enfin, le droit de faire grève.",
+ "question": "Comment l’industrialisation transforme-t-elle la France, et pour qui ?",
+ "accroche": "**Paris, 24 août 1837.** Un petit train fumant quitte la capitale pour Le Pecq, près de Saint-Germain-en-Laye. Vingt-six minutes de trajet ! Deux frères ont convaincu les banquiers de payer ce « jouet » : **Émile** et **Isaac Pereire**. Leur idée est simple. L’argent qui dort chez les épargnants peut construire des chemins de fer. Quinze ans plus tard, ils vont l’appliquer à tout un pays.",
+ "image": {
+  "src": "assets/portraits/pan_fr_boucicaut.jpg",
+  "alt": "Portrait d’Aristide Boucicaut, fondateur du grand magasin Le Bon Marché"
+ },
+ "mots": {
+  "credit": {
+   "mot": "Banque d’affaires",
+   "def": "Banque qui réunit de grands capitaux pour financer des entreprises."
+  },
+  "action": {
+   "mot": "Action",
+   "def": "Part d’une entreprise, que l’on peut acheter et vendre en Bourse."
+  },
+  "libreechange": {
+   "mot": "Libre-échange",
+   "def": "Commerce entre pays avec peu ou pas de taxes aux frontières."
+  },
+  "haussmannisation": {
+   "mot": "Haussmannisation",
+   "def": "Grands travaux qui percent et reconstruisent Paris sous le préfet Haussmann."
+  },
+  "coalition": {
+   "mot": "Délit de coalition",
+   "def": "Interdiction faite aux ouvriers de s’entendre pour cesser le travail."
+  },
+  "exode": {
+   "mot": "Exode rural",
+   "def": "Départ de nombreux habitants des campagnes vers les villes."
+  },
+  "proletaire": {
+   "mot": "Prolétaire",
+   "def": "Ouvrier qui n’a que son travail pour vivre."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1852",
+   "texte": "Les Pereire fondent le Crédit mobilier"
+  },
+  {
+   "date": "1853 à 1870",
+   "texte": "Haussmann, préfet de la Seine"
+  },
+  {
+   "date": "23 janvier 1860",
+   "texte": "Traité de libre-échange avec le Royaume-Uni"
+  },
+  {
+   "date": "25 mai 1864",
+   "texte": "La grève n’est plus un délit"
+  },
+  {
+   "date": "1867",
+   "texte": "Exposition universelle de Paris"
+  },
+  {
+   "date": "16 juin 1869",
+   "texte": "Fusillade de La Ricamarie"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "L’État, la banque et le rail",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Napoléon III veut un pays riche et moderne. Il croit au progrès, au crédit et aux grands chantiers. En **1852**, les **frères Pereire** créent le **Crédit mobilier**, une [[banque d’affaires|credit]]. Elle vend des [[actions|action]] à des milliers d’épargnants, puis finance rails, navires et immeubles. ==Sous le Second Empire, l’alliance de l’État et des banques fait naître un réseau ferré national.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Le réseau en étoile autour de Paris",
+     "src": "assets/lecons/1re/rail-1870.svg",
+     "alt": "Carte. Vers 1870, les grandes lignes de chemin de fer partent de Paris vers Lille, Strasbourg, Marseille, Bordeaux, Nantes, Brest, Cherbourg et Le Havre. Une ligne relie Bordeaux à Sète par Toulouse.",
+     "credit": "Tracés simplifiés. Carte : HistoriAxe, fond Natural Earth.",
+     "questions": [
+      [
+       "Pourquoi parle-t-on d’une étoile ?",
+       "Presque toutes les lignes partent de Paris. Pour aller de Lyon à Bordeaux, il est souvent plus rapide de passer par la capitale."
+      ],
+      [
+       "Quelles régions sont encore mal reliées ?",
+       "Le Massif central et les Alpes. Le relief y rend les travaux longs et chers."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le réseau passe d’environ 3 500 kilomètres en **1851** à plus de 17 000 en **1870**. Le rail achète du fer, du charbon et du bois. Il vend du temps : Paris-Marseille prend 16 heures, contre plusieurs jours en diligence. En **1860**, un traité de [[libre-échange|libreechange]] avec le Royaume-Uni oblige les usines à se moderniser."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le train est trop dangereux pour le roi",
+     "texte": "Pour l’inauguration de 1837, la reine Amélie et ses enfants montent dans les wagons. Louis-Philippe, lui, reste à terre. Ses ministres ont délibéré : on ne risque pas la vie d’un roi dans une machine pareille ! On croit alors que les tunnels donnent des rhumes mortels. Cinq ans après, un accident près de Versailles tue des dizaines de voyageurs. Les ministres n’avaient pas tout à fait tort.",
+     "fiabilite": "Le voyage de la reine sans le roi est attesté par la presse. L’accident de Meudon date du 8 mai 1842."
+    }
+   ]
+  },
+  {
+   "titre": "Paris, vitrine et chantier",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1853**, l’Empereur confie Paris au préfet **Haussmann**. La ville étouffe : rues étroites, choléra, eau sale. L’[[haussmannisation|haussmannisation]] perce de larges boulevards, pose des égouts, plante des parcs. En **1860**, onze communes voisines sont annexées, entièrement ou en partie. Paris passe de 12 à 20 arrondissements."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Haussmann a percé de larges avenues pour tirer au canon sur les émeutiers.",
+     "verdict": "C’est vrai, mais ce n’est qu’une raison parmi d’autres.",
+     "texte": "Haussmann reconnaît que certaines percées gênent les barricades. Mais il parle surtout de circulation, d’air, d’eau et de lumière. Relier les gares, chasser les maladies, donner du travail et faire monter les prix des terrains comptaient au moins autant."
+    },
+    {
+     "type": "p",
+     "texte": "Les grands magasins ouvrent, comme **Le Bon Marché** d’**Aristide Boucicaut** : prix affichés, entrée libre, soldes. Pour les plus modestes, le tableau est différent. Les loyers montent au centre. ==Les travaux d’Haussmann embellissent Paris et repoussent les ouvriers vers l’est et les banlieues.== **Jules Ferry** dénonce les dettes de la ville dans un pamphlet au titre moqueur, *Les Comptes fantastiques d’Haussmann*."
+    }
+   ]
+  },
+  {
+   "titre": "Le monde ouvrier cherche sa place",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La France reste rurale : vers **1870**, plus de deux habitants sur trois vivent à la campagne. L’[[exode rural|exode]] commence à peine. Beaucoup d’ouvriers travaillent à domicile ou en petit atelier. Mais les grandes usines se multiplient dans le Nord, en Alsace, à Saint-Étienne, au Creusot."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[prolétaire|proletaire]] travaille souvent douze heures par jour, sans protection en cas d’accident ou de maladie. Un livret, visé par son patron, le suit partout. En **1864**, soixante ouvriers parisiens publient un manifeste. Ils demandent des candidats issus de leurs rangs : l’égalité dans la loi ne suffit pas sans l’égalité dans la vie."
+    },
+    {
+     "type": "tableau",
+     "titre": "La loi du 25 mai 1864 sur la grève",
+     "colonnes": [
+      "Avant 1864",
+      "Après 1864"
+     ],
+     "lignes": [
+      [
+       "Cesser le travail à plusieurs",
+       "Interdit : prison possible",
+       "Autorisé"
+      ],
+      [
+       "Menacer ceux qui travaillent",
+       "Interdit",
+       "Toujours interdit, sévèrement puni"
+      ],
+      [
+       "Se réunir",
+       "Interdit au-delà de vingt personnes",
+       "Toujours limité jusqu’en 1868"
+      ],
+      [
+       "Fonder un syndicat",
+       "Interdit",
+       "Toujours interdit, jusqu’en 1884"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La loi du **25 mai 1864** supprime le [[délit de coalition|coalition]]. ==En 1864, la grève cesse d’être un crime, mais les ouvriers n’ont pas encore le droit de s’organiser.== Les conflits se multiplient à la fin de l’Empire. Le **16 juin 1869**, à **La Ricamarie**, près de Saint-Étienne, la troupe tire sur des mineurs et leurs familles. Treize personnes meurent."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les banques, comme celle des **frères Pereire**, financent rail, usines et immeubles.",
+  "Le réseau ferré passe d’environ **3 500** à **17 000 km** entre 1851 et 1870.",
+  "**Haussmann** transforme Paris de **1853** à **1870** et repousse les plus pauvres.",
+  "**25 mai 1864** : la grève n’est plus un délit. Les syndicats attendront **1884**.",
+  "La France reste un pays **rural**, où l’industrie progresse par îlots."
+ ],
+ "quiz": [
+  {
+   "question": "Que font les frères Pereire ?",
+   "reponses": [
+    "Ils dirigent la police de Paris",
+    "Ils financent des entreprises grâce à l’épargne",
+    "Ils écrivent des romans"
+   ],
+   "bonne": 1,
+   "explication": "Leur banque s’appelle le Crédit mobilier."
+  },
+  {
+   "question": "Que change la loi du 25 mai 1864 ?",
+   "reponses": [
+    "Elle crée les syndicats",
+    "Elle limite la journée à huit heures",
+    "Elle supprime le délit de coalition"
+   ],
+   "bonne": 2,
+   "explication": "Faire grève n’envoie plus en prison, sauf en cas de violences."
+  },
+  {
+   "question": "Combien d’arrondissements Paris compte-t-il après 1860 ?",
+   "reponses": [
+    "Vingt",
+    "Douze",
+    "Seize"
+   ],
+   "bonne": 0,
+   "explication": "Des communes voisines ont été annexées."
+  },
+  {
+   "question": "Où vit la majorité des Français vers 1870 ?",
+   "reponses": [
+    "À Paris",
+    "À la campagne",
+    "Dans les villes industrielles"
+   ],
+   "bonne": 1,
+   "explication": "Plus de deux Français sur trois sont ruraux."
+  }
+ ],
+ "ecrire": "Un bourgeois parisien et une ouvrière chassée de son logement décrivent les travaux d’Haussmann dans une lettre. Rédige les deux, en utilisant au moins quatre faits de la leçon.",
+ "evenements": [
+  "p2_14",
+  "p2_4",
+  "p2_15"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Loi du 25 mai 1864 sur les coalitions, dite loi Ollivier.",
+  "Jules Ferry, Les Comptes fantastiques d’Haussmann, 1868, Gallica.",
+  "Image d’ouverture : Aristide Boucicaut (domaine public)."
+ ]
+}

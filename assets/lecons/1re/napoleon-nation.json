@@ -1,0 +1,241 @@
+{
+ "id": "napoleon-nation",
+ "classe": "1re",
+ "matiere": "histoire",
+ "theme": "L’Europe face aux révolutions",
+ "titre": "Napoléon Bonaparte : héritier ou fossoyeur de la Révolution ?",
+ "resume": "Un général garde l’égalité, supprime la liberté et exporte la Révolution. En face, d’autres nations se réveillent.",
+ "question": "Napoléon a-t-il prolongé la Révolution, ou y a-t-il mis fin ?",
+ "accroche": "**Saint-Cloud, 10 novembre 1799.** Le général **Bonaparte** entre dans la salle où siègent les députés. On crie : « À bas le dictateur ! » On le bouscule, il pâlit, il sort. Le coup d’État est en train de rater. C’est son frère Lucien, président de l’assemblée, qui le sauve : il fait croire aux soldats que des députés armés de poignards menacent leur général. Les grenadiers chargent. Les élus sautent par les fenêtres.",
+ "image": {
+  "src": "assets/portraits/pan_fr_napoleon.jpg",
+  "alt": "Portrait de Napoléon Bonaparte"
+ },
+ "mots": {
+  "consulat": {
+   "mot": "Consulat",
+   "def": "Régime de 1799 à 1804. Le Premier consul, Bonaparte, y a presque tous les pouvoirs."
+  },
+  "plebiscite": {
+   "mot": "Plébiscite",
+   "def": "Vote où le peuple répond par oui ou par non à une question posée par le pouvoir."
+  },
+  "code": {
+   "mot": "Code civil",
+   "def": "Recueil de lois sur les personnes, la famille, la propriété et les contrats."
+  },
+  "prefet": {
+   "mot": "Préfet",
+   "def": "Représentant du gouvernement dans un département, nommé par lui."
+  },
+  "concordat": {
+   "mot": "Concordat",
+   "def": "Accord entre un État et le pape sur l’organisation de l’Église catholique."
+  },
+  "blocus": {
+   "mot": "Blocus continental",
+   "def": "Interdiction faite à l’Europe de commercer avec l’Angleterre, à partir de 1806."
+  },
+  "notable": {
+   "mot": "Notable",
+   "def": "Homme influent par sa fortune, sa famille ou sa fonction."
+  }
+ },
+ "reperes": [
+  {
+   "date": "9 et 10 novembre 1799",
+   "texte": "Coup d’État du 18 brumaire"
+  },
+  {
+   "date": "21 mars 1804",
+   "texte": "Code civil"
+  },
+  {
+   "date": "2 décembre 1804",
+   "texte": "Sacre de Napoléon Ier"
+  },
+  {
+   "date": "1808",
+   "texte": "Soulèvement de l’Espagne"
+  },
+  {
+   "date": "1812",
+   "texte": "Campagne de Russie"
+  },
+  {
+   "date": "18 juin 1815",
+   "texte": "Waterloo"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Finir la Révolution",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **18 brumaire** an VIII (9 novembre 1799) et le lendemain, Bonaparte renverse le Directoire. Il promet l’ordre, la paix et le respect des conquêtes de 1789. Le [[Consulat|consulat]] garde le mot « République », mais un seul homme décide. ==Bonaparte conserve l’égalité civile de la Révolution, mais il supprime la liberté politique.== En **1804**, le Premier consul devient **Napoléon Ier**, empereur des Français."
+    },
+    {
+     "type": "p",
+     "texte": "Le peuple est consulté, par des [[plébiscites|plebiscite]]. On vote à registre ouvert, en signant. Les journaux sont censurés : ils sont soixante-dix à Paris en 1799, quatre en 1811. La police de **Fouché** surveille les opposants. En **1802**, Bonaparte rétablit aussi l’**esclavage** dans les colonies."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les Français ont voté en masse pour Bonaparte en 1800.",
+     "verdict": "Les chiffres sont truqués.",
+     "texte": "Le résultat officiel annonce 3 millions de oui et 1 562 non. En étudiant les registres, l’historien Claude Langlois a montré qu’il n’y avait eu qu’environ 1,5 million de oui. Lucien Bonaparte, ministre de l’Intérieur, a fait gonfler les résultats, en ajoutant par exemple des voix pour l’armée. La majorité des électeurs était restée chez elle."
+    }
+   ]
+  },
+  {
+   "titre": "Bâtir une société nouvelle",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Napoléon veut poser, dit-il, des « masses de granit » sur le sol de France. Des [[préfets|prefet]] dirigent les départements (**1800**). La **Banque de France** est créée la même année. Les **lycées** forment les cadres du pays (**1802**). La **Légion d’honneur** récompense les services rendus, pas la naissance. Le [[Concordat|concordat]] de **1801** réconcilie l’État avec le pape."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[Code civil|code]] est promulgué le **21 mars 1804**. Ses 2 281 articles remplacent des centaines de coutumes locales. ==Le Code civil fixe dans la loi l’égalité devant la justice, la propriété et la liberté de travailler.== Un même droit s’applique à Brest et à Marseille."
+    },
+    {
+     "type": "tableau",
+     "titre": "Le Code civil : ce qu’il garde, ce qu’il ferme",
+     "colonnes": [
+      "Un acquis de 1789",
+      "Une limite"
+     ],
+     "lignes": [
+      [
+       "La naissance",
+       "Plus de privilèges ni de droit d’aînesse",
+       "L’enfant né hors mariage hérite moins"
+      ],
+      [
+       "La famille",
+       "Mariage et divorce civils",
+       "La femme mariée doit obéissance à son mari"
+      ],
+      [
+       "Le travail",
+       "Chacun choisit son métier",
+       "En cas de litige, le patron est cru sur parole"
+      ],
+      [
+       "La propriété",
+       "Droit « inviolable et sacré »",
+       "Ceux qui n’ont rien n’ont pas de garantie"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le régime s’appuie sur les [[notables|notable]] : propriétaires, négociants, fonctionnaires. Ils ont acheté des terres d’Église pendant la Révolution, et ne veulent ni le retour des nobles, ni celui des sans-culottes. ==Le vrai socle de l’Empire est une société de propriétaires qui veut garder ses gains.=="
+    }
+   ]
+  },
+  {
+   "titre": "L’Europe conquise, les nations réveillées",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "De **1805** à **1809**, Napoléon bat l’Autriche, la Prusse et la Russie. En **1811**, l’Empire compte 130 départements et 44 millions d’habitants, de Rome à Hambourg. Dans les pays vaincus, il abolit souvent la féodalité et introduit le Code civil. Beaucoup de Polonais, d’Italiens et d’Allemands y voient d’abord une libération."
+    },
+    {
+     "type": "figure",
+     "titre": "L’Europe de Napoléon en 1812",
+     "src": "assets/lecons/4e/empire-1812.svg",
+     "alt": "Carte. L’Empire français et ses États vassaux couvrent une grande partie de l’Europe en 1812.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "questions": [
+      [
+       "Quels grands pays échappent à Napoléon en 1812 ?",
+       "Le Royaume-Uni, protégé par sa flotte, l’Empire russe et l’Empire ottoman. Le Portugal lui résiste aussi, avec l’aide anglaise."
+      ],
+      [
+       "Pourquoi une si grande emprise est-elle fragile ?",
+       "Elle repose sur des rois placés par lui, des impôts, des soldats fournis de force. Dès qu’il perd, tous se retournent."
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Beethoven déchire son titre",
+     "texte": "À Vienne, Beethoven admire Bonaparte. Il compose pour lui sa troisième symphonie. Au printemps 1804, un ami lui apprend que son héros se fait empereur. « Ce n’est donc qu’un homme ordinaire ! » se serait-il écrié, avant de déchirer la page de titre. L’œuvre s’appellera *Héroïque*, « pour célébrer le souvenir d’un grand homme ».",
+     "fiabilite": "La scène vient de son élève Ferdinand Ries. Sur une copie conservée à Vienne, le nom de Bonaparte est gratté si fort que le papier est troué."
+    },
+    {
+     "type": "p",
+     "texte": "Puis la domination pèse. Le [[blocus continental|blocus]] ruine les ports. Il faut fournir de l’argent et des soldats. En **mai 1808**, Madrid se soulève : c’est le début de la *guérilla*. À Berlin, le philosophe **Fichte** appelle la « nation allemande » à se réveiller. ==En voulant dominer l’Europe, Napoléon éveille contre lui le sentiment national des peuples.=="
+    },
+    {
+     "type": "p",
+     "texte": "En **1812**, environ 600 000 hommes entrent en Russie. Peu reviennent. En **octobre 1813**, il est battu à **Leipzig**, la « bataille des Nations ». Il abdique en **avril 1814**. **Louis XVIII** monte sur le trône. Napoléon revient pour les **Cent-Jours**, mais perd à **Waterloo**, le **18 juin 1815**."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**18 brumaire** (novembre **1799**) : Bonaparte prend le pouvoir par la force.",
+  "Le régime garde l’**égalité civile** et supprime la **liberté politique**.",
+  "**1804** : **Code civil** en mars, sacre de l’Empereur en décembre.",
+  "Napoléon diffuse des réformes en Europe, mais sa domination réveille les **nations**.",
+  "**1814-1815** : première Restauration, Cent-Jours, défaite de **Waterloo**."
+ ],
+ "quiz": [
+  {
+   "question": "Que garde Napoléon de la Révolution ?",
+   "reponses": [
+    "La liberté de la presse",
+    "L’égalité devant la loi",
+    "Le vote libre et secret"
+   ],
+   "bonne": 1,
+   "explication": "Les journaux sont censurés et le vote est contrôlé."
+  },
+  {
+   "question": "Que dit le Code civil de la femme mariée ?",
+   "reponses": [
+    "Elle est l’égale de son mari",
+    "Elle ne peut pas se marier civilement",
+    "Elle doit obéissance à son mari"
+   ],
+   "bonne": 2,
+   "explication": "Cette règle ne disparaît qu’en 1938."
+  },
+  {
+   "question": "Où commence en 1808 un grand soulèvement contre Napoléon ?",
+   "reponses": [
+    "En Espagne",
+    "En Pologne",
+    "En Suède"
+   ],
+   "bonne": 0,
+   "explication": "La guérilla use l’armée française pendant six ans."
+  },
+  {
+   "question": "Comment appelle-t-on la bataille de Leipzig en 1813 ?",
+   "reponses": [
+    "La bataille des Empereurs",
+    "La bataille des Nations",
+    "La bataille du Rhin"
+   ],
+   "bonne": 1,
+   "explication": "Russes, Prussiens, Autrichiens et Suédois y combattent Napoléon."
+  }
+ ],
+ "ecrire": "« Citoyens, la Révolution est fixée aux principes qui l’ont commencée, elle est finie », proclament les consuls en décembre 1799. Ont-ils raison ? Donne deux arguments pour et deux contre.",
+ "evenements": [
+  "p1_3",
+  "p1_11",
+  "p1_4",
+  "p1_5"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « L’Europe face aux révolutions », classe de 1re, voie générale.",
+  "Code civil des Français, 1804, articles 213 et 1781.",
+  "Claude Langlois, « Le plébiscite de l’an VIII ou le coup d’État du 18 pluviôse an VIII », Annales historiques de la Révolution française, 1972.",
+  "Image d’ouverture : Napoléon Bonaparte (domaine public)."
+ ]
+}

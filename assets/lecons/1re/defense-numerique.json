@@ -1,0 +1,210 @@
+{
+ "id": "defense-numerique",
+ "classe": "1re",
+ "matiere": "emc",
+ "theme": "Cohésion et diversité dans une société démocratique",
+ "titre": "Défense et sécurité nationale dans une société numérique",
+ "resume": "Un hôpital à l’arrêt sans un coup de feu. La défense passe aussi par nos écrans.",
+ "question": "Comment se défendre sans renoncer à nos libertés ?",
+ "accroche": "**Corbeil-Essonnes, 21 août 2022.** En pleine nuit, les écrans du Centre hospitalier Sud Francilien se figent. Des pirates ont verrouillé les données. Ils réclament **10 millions de dollars**. Les soignants reprennent le papier et le crayon, des patients sont envoyés ailleurs. L’hôpital ne paie pas. Un mois plus tard, des dossiers médicaux sont publiés sur internet. Personne n’a tiré, mais on a bien attaqué un service vital du pays.",
+ "mots": {
+  "rancongiciel": {
+   "mot": "Rançongiciel",
+   "def": "Logiciel qui bloque des données, puis exige de l’argent pour les rendre."
+  },
+  "cyberdefense": {
+   "mot": "Cyberdéfense",
+   "def": "Protection des réseaux et des données d’un pays contre les attaques informatiques."
+  },
+  "resilience": {
+   "mot": "Résilience",
+   "def": "Capacité d’une société à encaisser un choc et à continuer de fonctionner."
+  },
+  "hybride": {
+   "mot": "Menace hybride",
+   "def": "Mélange d’actions, parfois cachées, sous le seuil de la guerre : piratage, sabotage, fausses informations."
+  },
+  "ingerence": {
+   "mot": "Ingérence étrangère",
+   "def": "Tentative cachée d’un autre État pour peser sur la vie politique d’un pays."
+  },
+  "souverainete": {
+   "mot": "Souveraineté numérique",
+   "def": "Capacité d’un pays à maîtriser ses données, ses outils et ses règles en ligne."
+  },
+  "reserviste": {
+   "mot": "Réserviste",
+   "def": "Citoyen volontaire qui sert quelques jours par an dans l’armée, la gendarmerie ou la police."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1997",
+   "texte": "Suspension du service militaire obligatoire"
+  },
+  {
+   "date": "2009",
+   "texte": "Création de l’Anssi, agence de cybersécurité"
+  },
+  {
+   "date": "2018",
+   "texte": "Règlement européen sur les données personnelles"
+  },
+  {
+   "date": "2021",
+   "texte": "Création de Viginum contre les ingérences"
+  },
+  {
+   "date": "2026",
+   "texte": "Lancement d’un service national volontaire"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "De nouvelles menaces",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La défense nationale protège le territoire, la population et la démocratie. Les armées restent indispensables, comme le rappelle la guerre en Ukraine. Mais l’ennemi peut frapper sans uniforme. On parle de [[menace hybride|hybride]] : câbles coupés, réseaux piratés, fausses vidéos, drones au-dessus d’un aéroport."
+    },
+    {
+     "type": "p",
+     "texte": "En **2025**, l’Agence nationale de la sécurité des systèmes d’information (**Anssi**) a traité 1 366 incidents. L’éducation et la recherche sont le secteur le plus touché, avec un tiers des cas. Le [[rançongiciel|rancongiciel]] vise surtout l’argent. L’espionnage, lui, vient souvent d’États. ==Une cyberattaque peut paralyser un hôpital, une mairie ou un lycée sans qu’aucun soldat ne passe la frontière.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois types d’attaques",
+     "colonnes": [
+      "But",
+      "Exemple"
+     ],
+     "lignes": [
+      [
+       "Criminelle",
+       "Gagner de l’argent",
+       "Hôpital de Corbeil-Essonnes, 2022"
+      ],
+      [
+       "Espionnage",
+       "Voler des secrets",
+       "Ministères, laboratoires, entreprises"
+      ],
+      [
+       "Ingérence",
+       "Diviser, tromper",
+       "Faux sites imitant de grands journaux français"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’[[ingérence étrangère|ingerence]] cherche à dresser les citoyens les uns contre les autres. Elle n’invente pas toujours un sujet de colère, elle l’amplifie. Un service de l’État, **Viginum**, détecte ces campagnes depuis **2021**."
+    }
+   ]
+  },
+  {
+   "titre": "La défense, l’affaire de tous",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’État a voté en **2026** une hausse des crédits militaires : plus de 430 milliards d’euros pour les années 2024 à 2030. Il renforce la [[cyberdéfense|cyberdefense]], avec l’Union européenne et l’OTAN. Mais une société se défend aussi par sa [[résilience|resilience]] : des citoyens informés, des sauvegardes, des services qui savent travailler en panne."
+    },
+    {
+     "type": "p",
+     "texte": "Depuis septembre **2026**, des jeunes de 18 à 25 ans peuvent faire un service national volontaire de dix mois. Ils restent sur le territoire français. On peut aussi devenir [[réserviste|reserviste]], pompier volontaire ou secouriste. ==La défense nationale repose sur des professionnels, mais aussi sur l’engagement des citoyens.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le footing qui trahit",
+     "texte": "En 2018, un étudiant australien regarde une carte publiée par Strava, une application de sport. Elle montre les trajets de millions de joggeurs. En plein désert, il voit de petites boucles lumineuses. Ce sont des soldats qui font leur footing autour de bases secrètes. Aucun pirate, aucun code cassé : juste des montres connectées et un réglage oublié. Les armées ont aussitôt changé leurs règles.",
+     "fiabilite": "Fait établi : l’étudiant s’appelle Nathan Ruser. L’affaire date de janvier 2018."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Je n’intéresse pas les pirates, je n’ai rien à voler.",
+     "verdict": "C’est une erreur fréquente.",
+     "texte": "Ton compte peut servir à piéger tes contacts, ton ordinateur à attaquer un hôpital, tes photos à fabriquer une fausse vidéo. Les bons réflexes sont simples : mots de passe longs et différents, double vérification, mises à jour, méfiance devant un message pressant. En cas de problème, va sur 17cyber.gouv.fr."
+    }
+   ]
+  },
+  {
+   "titre": "Sécurité et liberté : un équilibre à surveiller",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour nous protéger, l’État voudrait savoir. Caméras, données de connexion, reconnaissance faciale : les outils existent. Mais une surveillance totale détruirait la liberté qu’elle prétend défendre. ==Dans un État de droit, une mesure de sécurité doit être prévue par la loi, nécessaire, proportionnée et contrôlée.== Des juges, le Parlement et la **Cnil** y veillent."
+    },
+    {
+     "type": "cas",
+     "titre": "Faut-il affaiblir le secret des messageries ?",
+     "texte": "Certaines messageries chiffrent les conversations : même l’entreprise ne peut pas les lire. Des trafiquants en profitent. Des policiers demandent un accès réservé. Des experts répondent qu’une porte ouverte pour la police le sera un jour pour les pirates.",
+     "question": "Qui a raison ?",
+     "reponse": "Les deux camps défendent un bien réel : la sécurité des victimes, et la vie privée de tous, y compris celle des journalistes et des soignants. On peut chercher des solutions ciblées : saisir un téléphone avec l’accord d’un juge, enquêter sur les métadonnées, infiltrer un réseau. Les députés ont écarté un tel accès en mars 2025, mais le débat est revenu en 2026."
+    },
+    {
+     "type": "p",
+     "texte": "Reste une dépendance. Nos courriels, nos cartes et nos nuages de données passent souvent par des entreprises américaines, et beaucoup de nos appareils viennent d’Asie. La [[souveraineté numérique|souverainete]] vise à garder le choix. L’Europe y répond par des règles, comme le **RGPD**, et tente de développer ses propres outils. ==Une démocratie qui ne maîtrise pas ses outils numériques peut perdre une partie de sa liberté de décider.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les menaces sont aussi **numériques** : rançongiciels, espionnage, ingérences.",
+  "L’**Anssi** protège les réseaux, **Viginum** repère les manipulations étrangères.",
+  "La **résilience** dépend de chacun : bons réflexes et engagement.",
+  "La sécurité doit rester **légale, nécessaire, proportionnée et contrôlée**.",
+  "La **souveraineté numérique** : pouvoir choisir et maîtriser ses outils."
+ ],
+ "quiz": [
+  {
+   "question": "Que fait un rançongiciel ?",
+   "reponses": [
+    "Il protège un ordinateur",
+    "Il bloque des données contre de l’argent",
+    "Il traduit des textes"
+   ],
+   "bonne": 1,
+   "explication": "L’hôpital de Corbeil-Essonnes en a été victime en 2022."
+  },
+  {
+   "question": "Quel service détecte les ingérences numériques étrangères ?",
+   "reponses": [
+    "Viginum",
+    "La Cnil",
+    "L’Insee"
+   ],
+   "bonne": 0,
+   "explication": "Il a été créé en 2021."
+  },
+  {
+   "question": "Quelle condition une mesure de sécurité doit-elle remplir ?",
+   "reponses": [
+    "Rester secrète pour les juges",
+    "Durer toujours",
+    "Être nécessaire et proportionnée"
+   ],
+   "bonne": 2,
+   "explication": "Elle doit aussi être prévue par la loi et contrôlée."
+  },
+  {
+   "question": "Qu’a révélé la carte de l’application Strava ?",
+   "reponses": [
+    "Des emplacements de bases militaires",
+    "Des records du monde",
+    "Des mots de passe"
+   ],
+   "bonne": 0,
+   "explication": "Des soldats couraient avec leur montre connectée."
+  }
+ ],
+ "ecrire": "Prépare une affiche pour ta classe : « Cinq gestes pour se défendre en ligne ». Pour chaque geste, explique en une phrase quel risque il évite, pour toi et pour les autres.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique, classe de première (BO du 13 juin 2024).",
+  "Livret d’accompagnement Éduscol de l’enseignement moral et civique, classe de première.",
+  "Anssi, Panorama de la cybermenace 2025.",
+  "Loi n° 2026-791 du 16 août 2026 actualisant la programmation militaire 2024-2030.",
+  "Ministère des Armées, service national volontaire, 2026.",
+  "Commission nationale de l’informatique et des libertés (Cnil)."
+ ]
+}

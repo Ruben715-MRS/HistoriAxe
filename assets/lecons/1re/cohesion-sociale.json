@@ -1,0 +1,226 @@
+{
+ "id": "cohesion-sociale",
+ "classe": "1re",
+ "matiere": "emc",
+ "theme": "Cohésion et diversité dans une société démocratique",
+ "titre": "La cohésion sociale à l’épreuve des inégalités",
+ "resume": "Qu’est-ce qui tient ensemble 69 millions de personnes qui ne se connaissent pas ?",
+ "question": "Comment la République lutte-t-elle contre ce qui divise la société ?",
+ "accroche": "**Guise, dans l’Aisne, 1859.** Jean-Baptiste **Godin**, ancien ouvrier devenu fabricant de poêles, pose la première pierre d’un « palais social ». Ses salariés y auront de la lumière, de l’eau à chaque étage, une école mixte, un théâtre, une piscine. Autour, d’autres patrons logent leurs ouvriers dans des taudis. Le **Familistère** sera géré par ses propres travailleurs de **1880** à **1968**. Godin posait déjà notre question : comment vivre ensemble quand on n’a pas les mêmes moyens ?",
+ "mots": {
+  "cohesion": {
+   "mot": "Cohésion sociale",
+   "def": "Ce qui unit les membres d’une société : solidarité, règles communes, confiance."
+  },
+  "seuil": {
+   "mot": "Seuil de pauvreté",
+   "def": "Niveau de vie égal à 60 % du niveau médian. En 2024 : 1 337 euros par mois pour une personne seule."
+  },
+  "redistribution": {
+   "mot": "Redistribution",
+   "def": "Prélever impôts et cotisations, puis verser aides et services, pour réduire les écarts."
+  },
+  "protection": {
+   "mot": "Protection sociale",
+   "def": "Ensemble des aides contre les risques de la vie : maladie, vieillesse, chômage, pauvreté."
+  },
+  "mixite": {
+   "mot": "Mixité sociale",
+   "def": "Présence de personnes de milieux différents dans un même quartier ou une même école."
+  },
+  "chances": {
+   "mot": "Égalité des chances",
+   "def": "Principe selon lequel l’origine d’une personne ne doit pas décider de son avenir."
+  },
+  "recours": {
+   "mot": "Non-recours",
+   "def": "Fait de ne pas demander une aide à laquelle on a droit."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1859",
+   "texte": "Début du Familistère de Guise"
+  },
+  {
+   "date": "1945",
+   "texte": "Création de la Sécurité sociale"
+  },
+  {
+   "date": "1988",
+   "texte": "Revenu minimum d’insertion, ancêtre du RSA"
+  },
+  {
+   "date": "2000",
+   "texte": "Loi SRU sur le logement social"
+  },
+  {
+   "date": "2024",
+   "texte": "15,4 % de la population sous le seuil de pauvreté"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Ce qui unit une société",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[cohésion sociale|cohesion]] n’est pas l’uniformité. On peut être différents, ne pas voter pareil, ne pas croire pareil, et former une société. Il faut des règles communes, une confiance minimale et l’idée qu’on ne laissera pas tomber son voisin. ==La cohésion sociale transforme une foule d’individus en une communauté de citoyens.=="
+    },
+    {
+     "type": "p",
+     "texte": "La devise de la République en donne les bases. La **liberté** permet à chacun d’être lui-même. L’**égalité** donne les mêmes droits. La **fraternité** oblige à la solidarité. La **laïcité** permet de vivre ensemble sans partager les mêmes convictions."
+    },
+    {
+     "type": "citation",
+     "texte": "La Nation assure à l’individu et à la famille les conditions nécessaires à leur développement.",
+     "source": "Préambule de la Constitution du 27 octobre 1946, alinéa 10"
+    }
+   ]
+  },
+  {
+   "titre": "Ce qui la fragilise",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **2024**, 15,4 % de la population de la France métropolitaine vit sous le [[seuil de pauvreté|seuil]]. C’est environ une personne sur six ou sept. Ce taux est au plus haut depuis 1996. Le chômage pèse lourd, mais un emploi à temps partiel ou un loyer élevé peuvent suffire."
+    },
+    {
+     "type": "barres",
+     "titre": "Qui est pauvre en 2024 ?",
+     "lignes": [
+      {
+       "nom": "Ensemble",
+       "valeur": 15.4
+      },
+      {
+       "nom": "Chômeurs",
+       "valeur": 36.1
+      }
+     ],
+     "source": "Insee, France métropolitaine.",
+     "unite": "En % de chaque groupe"
+    },
+    {
+     "type": "p",
+     "texte": "Les écarts ne concernent pas que l’argent. Un enfant d’ouvrier a bien moins de chances de devenir cadre qu’un enfant de cadre. Les cadres vivent en moyenne plusieurs années de plus que les ouvriers. Certains quartiers cumulent chômage, logements abîmés et services rares. ==Quand les inégalités se transmettent, l’[[égalité des chances|chances]] devient une promesse non tenue.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les pauvres préfèrent les aides au travail.",
+     "verdict": "Les études montrent autre chose.",
+     "texte": "Beaucoup de personnes n’obtiennent même pas ce à quoi elles ont droit. Pour le revenu de solidarité active (RSA), environ un tiers des foyers concernés ne le demandent pas. Les raisons : dossiers compliqués, manque d’information, honte. C’est le [[non-recours|recours]]. La fraude existe aussi, et elle est poursuivie, mais elle vient d’une minorité."
+    }
+   ]
+  },
+  {
+   "titre": "Qui agit, et comment ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’État joue le premier rôle, grâce à la [[redistribution|redistribution]]. Impôts et cotisations financent la [[protection sociale|protection]] : près d’un tiers de la richesse produite chaque année. Sans elle, le taux de pauvreté de **2024** aurait été de 21,7 %. ==La redistribution évite à environ quatre millions de personnes de tomber sous le seuil de pauvreté.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Qui fait quoi pour la cohésion ?",
+     "colonnes": [
+      "Exemples d’action"
+     ],
+     "lignes": [
+      [
+       "État",
+       "Sécurité sociale, éducation prioritaire, Agence nationale de la cohésion des territoires"
+      ],
+      [
+       "Département",
+       "RSA, aide aux personnes âgées et handicapées"
+      ],
+      [
+       "Commune",
+       "Logement social, cantine, action sociale"
+      ],
+      [
+       "Associations",
+       "Aide alimentaire, soutien scolaire, hébergement"
+      ],
+      [
+       "Citoyens",
+       "Bénévolat, dons, entraide entre voisins"
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Vivre dans un palais",
+     "texte": "Au Familistère, trois grands bâtiments entourent des cours couvertes d’une verrière. Les enfants y jouent à l’abri de la pluie, sous les yeux des voisins. L’école est mixte, ce qui choque à l’époque. Des visiteurs crient à la caserne, d’autres au paradis. En 1968, la coopérative disparaît et les logements sont vendus. Le site est aujourd’hui un musée, et des familles y habitent toujours.",
+     "fiabilite": "Fait établi. Le livret Éduscol propose d’étudier la rénovation de ses logements."
+    },
+    {
+     "type": "cas",
+     "titre": "Où construire les logements sociaux ?",
+     "texte": "La loi **SRU**, votée en 2000, demande à de nombreuses villes d’avoir 20 ou 25 % de logements sociaux. Le but est la [[mixité sociale|mixite]]. En décembre 2026, un bilan montre que plus des deux tiers des communes contrôlées n’ont pas atteint leurs objectifs des trois dernières années. Des maires disent manquer de terrains et d’argent. Des associations les accusent de mauvaise volonté.",
+     "question": "Faut-il punir plus fort les communes en retard ?",
+     "reponse": "Pour : la loi doit être la même pour tous, et des familles attendent un logement depuis des années. Contre : certaines villes manquent vraiment de terrains, et une amende ne construit rien. Des solutions existent entre les deux : tenir compte des efforts réels, aider les volontaires, laisser le préfet construire quand une commune refuse. Le débat est politique, à chacun d’argumenter."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La **cohésion sociale** : règles communes, solidarité, confiance.",
+  "En **2024**, 15,4 % de la population vit sous le **seuil de pauvreté**.",
+  "La **redistribution** réduit la pauvreté de près d’un tiers.",
+  "État, collectivités, **associations** et citoyens agissent ensemble.",
+  "Les inégalités de logement, d’école et de santé menacent l’**égalité des chances**."
+ ],
+ "quiz": [
+  {
+   "question": "Comment calcule-t-on le seuil de pauvreté ?",
+   "reponses": [
+    "60 % du niveau de vie médian",
+    "Le prix d’un panier de courses",
+    "Le salaire minimum"
+   ],
+   "bonne": 0,
+   "explication": "Il s’agit d’une pauvreté relative au niveau de vie du pays."
+  },
+  {
+   "question": "Quel serait le taux de pauvreté sans redistribution ?",
+   "reponses": [
+    "Environ 5 %",
+    "Environ 22 %",
+    "Environ 60 %"
+   ],
+   "bonne": 1,
+   "explication": "Contre 15,4 % avec les impôts et les aides."
+  },
+  {
+   "question": "Qu’est-ce que le non-recours ?",
+   "reponses": [
+    "Refuser de voter",
+    "Perdre un procès",
+    "Ne pas demander une aide à laquelle on a droit"
+   ],
+   "bonne": 2,
+   "explication": "Il concerne environ un tiers des foyers pour le RSA."
+  },
+  {
+   "question": "Que vise la loi SRU ?",
+   "reponses": [
+    "La mixité sociale par le logement",
+    "La gratuité des transports",
+    "La suppression des impôts"
+   ],
+   "bonne": 0,
+   "explication": "Elle fixe une part de logements sociaux dans de nombreuses communes."
+  }
+ ],
+ "ecrire": "Choisis une action de cohésion sociale près de chez toi (association, maison de quartier, aide de la mairie). Présente-la : qui agit, pour qui, avec quel argent, avec quel résultat ?",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique, classe de première (BO du 13 juin 2024).",
+  "Livret d’accompagnement Éduscol de l’enseignement moral et civique, classe de première.",
+  "Insee Première, niveau de vie et pauvreté en 2024.",
+  "Drees, effets de la redistribution sur la pauvreté en 2024 et comptes de la protection sociale.",
+  "Bilan triennal 2023-2025 de la loi SRU, Banque des territoires, décembre 2026."
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "id": "republique-nation",
+ "classe": "1re",
+ "matiere": "emc",
+ "theme": "Cohésion et diversité dans une société démocratique",
+ "titre": "La République et la Nation : unité et diversité",
+ "resume": "Une lettre dans un prénom, une langue à la mairie, une île qui veut l’autonomie : jusqu’où la République peut-elle varier ?",
+ "question": "Comment faire une nation avec des citoyens différents ?",
+ "accroche": "**Quimper, 2017.** Un bébé vient de naître. Ses parents l’appellent **Fañch**, un prénom breton. L’officier d’état civil bute sur la petite vague au-dessus du « n » : le tilde n’est pas dans la liste des signes autorisés. La justice est saisie. Un tribunal refuse, en craignant pour « l’unité du pays ». Une cour d’appel accepte en **2018**. Pour une vague de deux millimètres, on a parlé de la République tout entière.",
+ "mots": {
+  "nation": {
+   "mot": "Nation",
+   "def": "Communauté de personnes qui se reconnaissent une histoire, des valeurs et une volonté de vivre ensemble."
+  },
+  "nationalite": {
+   "mot": "Nationalité",
+   "def": "Lien juridique entre une personne et un État."
+  },
+  "citoyennete": {
+   "mot": "Citoyenneté",
+   "def": "Ensemble des droits et des devoirs qui permettent de participer à la vie politique."
+  },
+  "naturalisation": {
+   "mot": "Naturalisation",
+   "def": "Décision de l’État qui accorde la nationalité à un étranger qui la demande."
+  },
+  "indivisibilite": {
+   "mot": "Indivisibilité",
+   "def": "Principe selon lequel la loi est la même pour tous, sur tout le territoire."
+  },
+  "decentralisation": {
+   "mot": "Décentralisation",
+   "def": "Transfert de pouvoirs de l’État à des collectivités élues : communes, départements, régions."
+  },
+  "patriotisme": {
+   "mot": "Patriotisme constitutionnel",
+   "def": "Attachement à des principes communs, comme les droits de l’homme, plus qu’à une origine ou à une culture."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1790",
+   "texte": "Fête de la Fédération, le 14 juillet"
+  },
+  {
+   "date": "1889",
+   "texte": "Grande loi sur la nationalité et le droit du sol"
+  },
+  {
+   "date": "1958",
+   "texte": "La Constitution : une République « indivisible »"
+  },
+  {
+   "date": "1982",
+   "texte": "Premières grandes lois de décentralisation"
+  },
+  {
+   "date": "2008",
+   "texte": "Les langues régionales entrent dans la Constitution"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Être français : nationalité et citoyenneté",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les deux mots ne sont pas synonymes. La [[nationalité|nationalite]] est un lien avec un État. La [[citoyenneté|citoyennete]] donne le droit de participer à la vie politique. Un enfant français a la nationalité, mais il ne vote pas encore. ==En France, la citoyenneté politique repose sur la nationalité, avec une exception : les Européens votent aux élections municipales et européennes.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Comment devient-on français ?",
+     "colonnes": [
+      "Principe"
+     ],
+     "lignes": [
+      [
+       "Droit du sang",
+       "Avoir un parent français"
+      ],
+      [
+       "Double droit du sol",
+       "Être né en France d’un parent né en France"
+      ],
+      [
+       "Droit du sol",
+       "Être né en France de parents étrangers et y avoir vécu, le plus souvent à 18 ans"
+      ],
+      [
+       "Mariage",
+       "Déclaration possible après quatre ans, sous conditions"
+      ],
+      [
+       "Naturalisation",
+       "Décision de l’État, sur demande"
+      ]
+     ],
+     "source": "Code civil. Des règles plus strictes s’appliquent à Mayotte."
+    },
+    {
+     "type": "p",
+     "texte": "En **2025**, environ 98 000 personnes ont acquis la nationalité française, dont 42 000 par décret, c’est-à-dire surtout par [[naturalisation|naturalisation]]. Depuis le 1er janvier **2026**, il faut un niveau de français plus élevé et la réussite d’un examen civique."
+    }
+   ]
+  },
+  {
+   "titre": "Qu’est-ce qu’une nation ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Deux idées se sont longtemps opposées. Pour l’une, la [[nation|nation]] vient de la langue, des ancêtres et de la culture. Pour l’autre, elle vient d’un choix. En **1790**, à la fête de la Fédération, des délégués de toutes les provinces jurent de rester unis. La Révolution fait de la nation un ensemble de citoyens libres."
+    },
+    {
+     "type": "p",
+     "texte": "Après le nazisme, des philosophes allemands cherchent un patriotisme sans danger. Jürgen **Habermas** défend le [[patriotisme constitutionnel|patriotisme]] : on aime son pays pour ses principes, la liberté, le droit, la démocratie. Il pense aussi à l’Europe. ==Ses critiques répondent qu’on ne s’attache pas seulement à des principes, mais aussi à une histoire, à des lieux et à des souvenirs.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Avoir deux nationalités, c’est être à moitié français.",
+     "verdict": "En droit, c’est faux.",
+     "texte": "La France accepte la double nationalité. Une personne franco-marocaine ou franco-italienne a les mêmes droits et les mêmes devoirs que les autres Français. La question revient souvent dans le débat politique, notamment pour certains emplois sensibles. Mais la loi ne connaît pas de demi-citoyen."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le prénom qui a occupé les juges",
+     "texte": "Après des années de procédure, le petit Fañch a gardé son tilde. Mais la règle n’a pas été changée pour tout le monde. D’autres familles ont dû aller au tribunal. En février 2025, la cour d’appel d’Angers a encore donné raison à des parents. Début 2026, un nouveau procès était évoqué au Sénat. Le plus drôle ? Le tilde figure déjà dans de vieux textes officiels français, où il servait d’abréviation.",
+     "fiabilite": "Fait établi pour les décisions de justice. Une proposition de loi a été déposée en 2025 pour clarifier la règle."
+    }
+   ]
+  },
+  {
+   "titre": "Une et indivisible, mais décentralisée",
+   "blocs": [
+    {
+     "type": "citation",
+     "texte": "La France est une République indivisible, laïque, démocratique et sociale. […] Son organisation est décentralisée.",
+     "source": "Constitution du 4 octobre 1958, article 1er"
+    },
+    {
+     "type": "p",
+     "texte": "L’[[indivisibilité|indivisibilite]] protège l’égalité : on ne peut pas avoir moins de droits à Lille qu’à Nice. Mais la [[décentralisation|decentralisation]] donne du pouvoir aux élus locaux. L’Alsace-Moselle garde des règles particulières, héritées de l’histoire. La Nouvelle-Calédonie et la Polynésie ont des statuts à part. ==La République admet des différences, à condition qu’elles soient prévues par le droit.=="
+    },
+    {
+     "type": "p",
+     "texte": "**Les langues.** Le français est la langue de la République. Depuis **2008**, les langues régionales appartiennent au « patrimoine de la France ». La loi Molac de **2021** facilite leur enseignement, mais le Conseil constitutionnel a refusé l’enseignement par immersion à l’école publique. Un panneau bilingue est permis. Débattre en catalan au conseil municipal a été jugé contraire à la Constitution en 2023."
+    },
+    {
+     "type": "cas",
+     "titre": "La Corse doit-elle devenir autonome ?",
+     "texte": "Un projet voulait inscrire dans la Constitution un « statut d’autonomie » pour l’île. L’Assemblée nationale l’a adopté en juin 2026. Le Sénat l’a rejeté en octobre 2026. Or les deux chambres doivent voter le même texte pour réviser la Constitution.",
+     "question": "Quels arguments pour et contre ?",
+     "reponse": "Pour : une île a des besoins propres, sa langue et sa culture sont reconnues, d’autres îles d’Europe sont autonomes sans quitter leur pays. Contre : la loi risque de varier selon le lieu, d’autres régions pourraient réclamer la même chose, l’égalité s’affaiblirait. Tu peux défendre l’une ou l’autre position, si tu réponds aux arguments adverses."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Nationalité** : un lien avec l’État. **Citoyenneté** : participer à la vie politique.",
+  "On devient français par la naissance, le mariage, une déclaration ou la **naturalisation**.",
+  "La **nation** repose à la fois sur des principes et sur une histoire partagée.",
+  "La République est **indivisible** et **décentralisée** (article 1er).",
+  "Langues régionales, statuts particuliers : la diversité est reconnue dans le cadre du **droit**."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle est la différence entre nationalité et citoyenneté ?",
+   "reponses": [
+    "Aucune",
+    "La citoyenneté permet de participer à la vie politique",
+    "La nationalité s’obtient en votant"
+   ],
+   "bonne": 1,
+   "explication": "Un enfant français a la nationalité, mais ne vote pas."
+  },
+  {
+   "question": "Qui a popularisé le « patriotisme constitutionnel » ?",
+   "reponses": [
+    "Jürgen Habermas",
+    "Napoléon",
+    "Jules Ferry"
+   ],
+   "bonne": 0,
+   "explication": "Ce philosophe allemand réfléchissait à la nation après le nazisme."
+  },
+  {
+   "question": "Que dit la Constitution depuis 2008 ?",
+   "reponses": [
+    "Le breton est langue officielle",
+    "Les régions sont indépendantes",
+    "Les langues régionales font partie du patrimoine de la France"
+   ],
+   "bonne": 2,
+   "explication": "C’est l’article 75-1."
+  },
+  {
+   "question": "Que signifie l’indivisibilité ?",
+   "reponses": [
+    "La loi s’applique à tous sur tout le territoire",
+    "Il n’y a qu’un seul maire",
+    "On ne peut pas quitter le pays"
+   ],
+   "bonne": 0,
+   "explication": "Des adaptations existent, si le droit les prévoit."
+  }
+ ],
+ "ecrire": "Faut-il autoriser tous les signes des langues régionales dans les prénoms ? Rédige un paragraphe argumenté, avec au moins une notion du lexique, puis une phrase qui répond à l’argument opposé.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique, classe de première (BO du 13 juin 2024).",
+  "Livret d’accompagnement Éduscol de l’enseignement moral et civique, classe de première.",
+  "Constitution du 4 octobre 1958, articles 1er, 2 et 75-1.",
+  "Ministère de l’Intérieur, acquisitions de la nationalité française en 2025.",
+  "Cour d’appel de Rennes, 19 novembre 2018 ; Conseil constitutionnel, décision n° 2021-818 DC du 21 mai 2021.",
+  "Débats parlementaires sur la révision constitutionnelle relative à la Corse, juin et octobre 2026."
+ ]
+}

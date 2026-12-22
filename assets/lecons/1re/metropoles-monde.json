@@ -1,0 +1,248 @@
+{
+ "id": "metropoles-monde",
+ "classe": "1re",
+ "matiere": "geographie",
+ "theme": "La métropolisation : un processus mondial différencié",
+ "titre": "Les métropoles dans le monde : un poids grandissant, mais inégal",
+ "resume": "Toutes les grandes villes ne sont pas des métropoles puissantes. Quelques-unes commandent, beaucoup suivent.",
+ "question": "Pourquoi le pouvoir se concentre-t-il dans quelques villes ?",
+ "accroche": "**Une journée ordinaire sur le marché des monnaies.** Il est 9 heures à **Tokyo** : les écrans s’allument. Quand les bureaux japonais ferment, **Londres** prend le relais, puis **New York**. Le lendemain, tout recommence. Près de 9 600 milliards de dollars changent de mains chaque jour. L’essentiel passe par les bureaux de quelques quartiers, dans une poignée de villes. Le soleil tourne, l’argent aussi.",
+ "mots": {
+  "metropole": {
+   "mot": "Métropole",
+   "def": "Très grande ville qui concentre population, activités et fonctions de commandement, et rayonne au loin."
+  },
+  "metropolisation": {
+   "mot": "Métropolisation",
+   "def": "Concentration des hommes, des richesses et des pouvoirs dans les plus grandes villes."
+  },
+  "commandement": {
+   "mot": "Fonctions de commandement",
+   "def": "Activités qui décident pour d’autres lieux : sièges d’entreprises, Bourses, gouvernements, médias."
+  },
+  "megapole": {
+   "mot": "Mégapole",
+   "def": "Ville de plus de 10 millions d’habitants. Le mot parle de taille, pas de puissance."
+  },
+  "megalopole": {
+   "mot": "Mégalopole",
+   "def": "Vaste région urbaine formée de plusieurs métropoles reliées entre elles."
+  },
+  "agglomeration": {
+   "mot": "Économies d’agglomération",
+   "def": "Avantages que trouvent les entreprises à être proches les unes des autres."
+  },
+  "hub": {
+   "mot": "Hub",
+   "def": "Nœud de transport où l’on change de ligne, comme un grand aéroport."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1950",
+   "texte": "20 % des humains vivent dans une grande ville"
+  },
+  {
+   "date": "1961",
+   "texte": "Jean Gottmann décrit la « Megalopolis »"
+  },
+  {
+   "date": "1975",
+   "texte": "8 mégapoles dans le monde"
+  },
+  {
+   "date": "2025",
+   "texte": "45 % des humains dans une grande ville, 33 mégapoles"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Urbanisation et métropolisation : deux processus différents",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le monde devient urbain. En **2025**, l’ONU a changé sa façon de compter, pour comparer les pays avec la même règle. Résultat : 45 % des humains vivent dans une ville d’au moins 50 000 habitants, 36 % dans un bourg ou une petite ville, 19 % à la campagne. En **1950**, les grandes villes ne réunissaient que 20 % des habitants."
+    },
+    {
+     "type": "p",
+     "texte": "La [[métropolisation|metropolisation]] est autre chose. ==L’urbanisation fait grandir les villes, la métropolisation concentre le pouvoir dans quelques-unes.== Une [[métropole|metropole]] rassemble les [[fonctions de commandement|commandement]] : sièges de grandes entreprises, Bourses, universités, ministères, chaînes de télévision."
+    },
+    {
+     "type": "tableau",
+     "titre": "Taille et puissance : deux classements",
+     "colonnes": [
+      "Habitants en 2025, selon l’ONU",
+      "Influence mondiale"
+     ],
+     "lignes": [
+      [
+       "Jakarta",
+       "42 millions",
+       "Régionale, capitale économique de l’Indonésie"
+      ],
+      [
+       "Dacca",
+       "37 millions",
+       "Limitée, malgré une très forte croissance"
+      ],
+      [
+       "Tokyo",
+       "33 millions",
+       "Très forte : finance, industrie, sièges sociaux"
+      ],
+      [
+       "Londres",
+       "Environ 9 millions (Grand Londres)",
+       "Parmi les deux plus fortes, avec New York"
+      ]
+     ],
+     "source": "ONU, World Urbanization Prospects 2025 ; mairie de Londres. Les périmètres diffèrent."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Plus une ville est peuplée, plus elle est puissante.",
+     "verdict": "Non. La taille ne suffit pas.",
+     "texte": "Il y a aujourd’hui 33 [[mégapoles|megapole]], contre 8 en 1975. La plupart sont en Asie. Dacca compte quatre fois plus d’habitants que le Grand Londres, mais bien moins de sièges sociaux, de vols internationaux et de grandes banques. À l’inverse, Zurich ou Genève sont de petites villes très influentes."
+    }
+   ]
+  },
+  {
+   "titre": "Pourquoi les activités se regroupent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "On pourrait travailler partout, grâce au numérique. Pourtant, les entreprises se serrent dans les mêmes quartiers. Elles y trouvent des clients, des avocats, des ingénieurs, un aéroport. Les géographes parlent d’[[économies d’agglomération|agglomeration]]. ==Plus une activité demande de confiance et d’échanges, plus elle recherche la proximité.=="
+    },
+    {
+     "type": "p",
+     "texte": "Un classement de l’université de Loughborough compare les villes selon les réseaux de leurs grandes entreprises de services. En **2024**, **Londres** et **New York** sont seules en tête. Derrière viennent notamment Hong Kong, Pékin, Singapour, Shanghai, Paris, Dubaï et Tokyo. La hiérarchie change : Shanghai et Dubaï y étaient bien plus bas en 2000."
+    },
+    {
+     "type": "figure",
+     "titre": "Des villes inégalement connectées",
+     "src": "assets/lecons/4e/villes-mondiales.svg",
+     "alt": "Planisphère des principales villes mondiales, surtout en Amérique du Nord, en Europe et en Asie de l’Est.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#B4531A",
+       "texte": "Ville mondiale, très connectée"
+      },
+      {
+       "couleur": "#2F5FA8",
+       "texte": "Autre grande ville, moins influente"
+      }
+     ],
+     "questions": [
+      [
+       "Quels continents ont le moins de villes de premier rang ?",
+       "L’Afrique et l’Amérique du Sud. Le Caire, Lagos, Johannesburg ou São Paulo comptent surtout à l’échelle de leur région."
+      ],
+      [
+       "Ces villes sont-elles rivales ou complémentaires ?",
+       "Les deux. Elles se disputent les sièges et les touristes, mais elles travaillent ensemble chaque jour, sur les mêmes marchés."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le monde n’a donc pas un seul centre. Il forme un **archipel** de métropoles reliées par des avions, des câbles et des capitaux. Un [[hub|hub]] comme Dubaï relie plus de 200 destinations. ==Les grandes métropoles sont souvent mieux reliées entre elles qu’avec les campagnes voisines.=="
+    }
+   ]
+  },
+  {
+   "titre": "Étude de cas : la mégalopole du nord-est des États-Unis",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "De **Boston** à **Washington**, sur près de 700 kilomètres, les agglomérations se touchent presque. Plus de 53 millions de personnes y vivent, soit 15 % des Américains sur moins de 2 % du territoire. C’est une [[mégalopole|megalopole]]."
+    },
+    {
+     "type": "figure",
+     "titre": "De Boston à Washington",
+     "src": "assets/lecons/1re/megalopole.svg",
+     "alt": "Carte du nord-est des États-Unis. Un chapelet de villes, Boston, New York, Philadelphie, Baltimore et Washington, relié par un axe.",
+     "credit": "Population des agglomérations, ordres de grandeur. Carte : HistoriAxe, fond Natural Earth.",
+     "questions": [
+      [
+       "Qu’est-ce qui relie ces villes ?",
+       "Un axe d’autoroutes et de voies ferrées, le long de la côte, et des ports ouverts sur l’Atlantique."
+      ],
+      [
+       "Peut-on dire que New York commande tout ?",
+       "Non. Les fonctions sont partagées : New York a la finance et les médias, Washington la politique, Boston les universités et les biotechnologies."
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un mot grec pour une ville américaine",
+     "texte": "En 1941, un jeune géographe français d’origine juive, Jean Gottmann, fuit l’Europe nazie et arrive aux États-Unis. Il s’étonne de cette suite presque continue de villes entre Boston et Washington. Vingt ans plus tard, il donne un nom à cette région : *Megalopolis*. Il l’emprunte à une cité de la Grèce antique, fondée pour devenir immense, et restée petite.",
+     "fiabilite": "Fait établi : son livre Megalopolis paraît en 1961."
+    },
+    {
+     "type": "p",
+     "texte": "Cette région produit environ un cinquième de la richesse du pays. Elle abrite Wall Street, l’ONU, la Maison-Blanche, Harvard et le MIT. Mais les écarts y sont énormes. Le Bronx, l’un des comtés les plus pauvres du pays, est à vingt minutes de métro de la Cinquième Avenue. ==La métropolisation crée de la richesse, sans la répartir.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Urbanisation** : plus de citadins. **Métropolisation** : plus de pouvoir dans les grandes villes.",
+  "En **2025**, 45 % des humains vivent dans une grande ville, et 33 villes dépassent 10 millions d’habitants.",
+  "**Londres** et **New York** dominent, mais les métropoles d’Asie montent vite.",
+  "Les métropoles forment un **réseau** mondial, à la fois rivales et complémentaires.",
+  "La **mégalopole** américaine réunit 15 % de la population sur moins de 2 % du territoire."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce que la métropolisation ?",
+   "reponses": [
+    "La hausse du nombre de villages",
+    "La concentration des pouvoirs et des richesses dans les grandes villes",
+    "La construction du métro"
+   ],
+   "bonne": 1,
+   "explication": "À ne pas confondre avec l’urbanisation."
+  },
+  {
+   "question": "Quelles villes sont en tête du réseau mondial ?",
+   "reponses": [
+    "Jakarta et Dacca",
+    "Paris et Berlin",
+    "Londres et New York"
+   ],
+   "bonne": 2,
+   "explication": "La taille ne fait pas la puissance."
+  },
+  {
+   "question": "Pourquoi les entreprises se regroupent-elles ?",
+   "reponses": [
+    "Pour être proches de clients, de services et d’experts",
+    "Parce que la loi l’impose",
+    "Pour payer moins cher leurs bureaux"
+   ],
+   "bonne": 0,
+   "explication": "Les loyers y sont même plus élevés."
+  },
+  {
+   "question": "Qui a donné son nom à la Megalopolis américaine ?",
+   "reponses": [
+    "Un maire de New York",
+    "Un géographe français",
+    "Un architecte grec"
+   ],
+   "bonne": 1,
+   "explication": "Jean Gottmann, en 1961."
+  }
+ ],
+ "ecrire": "Choisis une très grande ville du Sud et une métropole mondiale. Compare-les sur trois points : taille, influence, accès au reste du monde. Conclus sur la phrase : « Une grande ville n’est pas toujours une métropole puissante. »",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « La métropolisation : un processus mondial différencié », classe de 1re.",
+  "ONU, World Urbanization Prospects 2025.",
+  "Banque des règlements internationaux, enquête triennale 2025 sur le marché des changes.",
+  "Globalization and World Cities Research Network (GaWC), université de Loughborough, 2024."
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "id": "production-monde",
+ "classe": "1re",
+ "matiere": "geographie",
+ "theme": "Une diversification des espaces et des acteurs de la production",
+ "titre": "Produire dans le monde : des espaces et des acteurs plus divers",
+ "resume": "Un téléphone, dix pays, des centaines d’entreprises. Où se crée la richesse, et qui la garde ?",
+ "question": "Comment la production se répartit-elle entre les pays et les entreprises ?",
+ "accroche": "**Dans ta poche.** Ton téléphone a sans doute été imaginé en Californie ou en Corée du Sud. Son processeur vient d’une usine de **Taïwan**, gravé par une machine néerlandaise. Le cobalt de sa batterie a été extrait au **Congo**. L’assemblage s’est fait en Chine, en Inde ou au Viêt Nam. Aucun de ces lieux ne pourrait le fabriquer seul. L’objet le plus banal de ta journée est une carte du monde.",
+ "mots": {
+  "ftn": {
+   "mot": "Firme transnationale (FTN)",
+   "def": "Entreprise qui produit et vend dans plusieurs pays."
+  },
+  "chaine": {
+   "mot": "Chaîne de valeur",
+   "def": "Suite des étapes d’un produit, de la conception à la vente. Chacune ajoute de la valeur."
+  },
+  "ide": {
+   "mot": "Investissement direct à l’étranger (IDE)",
+   "def": "Argent placé par une entreprise pour créer ou racheter une activité dans un autre pays."
+  },
+  "delocalisation": {
+   "mot": "Délocalisation",
+   "def": "Fermeture d’une activité dans un pays pour l’ouvrir dans un autre."
+  },
+  "technopole": {
+   "mot": "Technopôle",
+   "def": "Espace qui réunit entreprises de haute technologie, universités et laboratoires."
+  },
+  "informelle": {
+   "mot": "Économie informelle",
+   "def": "Activités non déclarées, qui échappent au contrôle de l’État."
+  },
+  "franche": {
+   "mot": "Zone franche",
+   "def": "Espace où les entreprises paient peu ou pas de taxes, pour attirer les investissements."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1971",
+   "texte": "L’expression « Silicon Valley » apparaît dans la presse"
+  },
+  {
+   "date": "1980",
+   "texte": "Premières zones économiques spéciales en Chine"
+  },
+  {
+   "date": "2001",
+   "texte": "La Chine entre à l’Organisation mondiale du commerce"
+  },
+  {
+   "date": "2010",
+   "texte": "La Chine devient la première puissance industrielle"
+  },
+  {
+   "date": "2025",
+   "texte": "1 600 milliards de dollars d’IDE dans le monde"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des espaces productifs plus nombreux",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pendant longtemps, l’Europe, l’Amérique du Nord et le Japon produisaient l’essentiel des biens industriels. Aujourd’hui, la **Chine** réalise à elle seule environ 28 % de la valeur produite par les usines du monde. C’est bien plus que les États-Unis, deuxièmes avec environ 17 %. L’Inde, le Mexique, la Turquie ou le Viêt Nam progressent aussi."
+    },
+    {
+     "type": "p",
+     "texte": "On distingue plusieurs types d’espaces : régions d’extraction, bassins industriels, [[zones franches|franche]], places financières, stations touristiques. ==Produire, ce n’est pas seulement fabriquer : les services, comme la banque, la publicité ou le tourisme, créent la plus grande part de la richesse mondiale.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Quelques espaces productifs",
+     "colonnes": [
+      "Ce qu’il produit",
+      "Son atout principal"
+     ],
+     "lignes": [
+      [
+       "Silicon Valley",
+       "Logiciels, puces, intelligence artificielle",
+       "Universités et capitaux"
+      ],
+      [
+       "Delta des Perles",
+       "Électronique, objets de toutes sortes",
+       "Usines, ports, main-d’œuvre"
+      ],
+      [
+       "Golfe Persique",
+       "Pétrole, gaz, transport aérien",
+       "Ressources du sous-sol"
+      ],
+      [
+       "Bengaluru, Inde",
+       "Services informatiques",
+       "Ingénieurs anglophones"
+      ],
+      [
+       "Cancún, Mexique",
+       "Tourisme",
+       "Soleil et proximité des États-Unis"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Il ne faut pas oublier [[l’économie informelle|informelle]]. Vendeurs de rue, couturières à domicile, réparateurs : environ deux milliards de personnes travaillent sans contrat ni protection. Dans beaucoup de pays d’Afrique et d’Asie du Sud, c’est la majorité des travailleurs."
+    }
+   ]
+  },
+  {
+   "titre": "La chaîne de valeur : qui gagne quoi ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les [[firmes transnationales|ftn]] découpent la production. Chaque étape va là où elle coûte le moins cher, ou là où se trouve le savoir-faire. C’est la [[chaîne de valeur|chaine]]. Une grande marque peut d’ailleurs ne posséder aucune usine. Elle conçoit, elle vend, et confie le reste à des sous-traitants."
+    },
+    {
+     "type": "figure",
+     "titre": "Où se crée la valeur ?",
+     "src": "assets/lecons/1re/chaine-valeur.svg",
+     "alt": "Courbe en forme de sourire. La conception et la marque, au début, puis la vente et les services, à la fin, rapportent beaucoup. L’assemblage, au milieu, rapporte peu.",
+     "credit": "Schéma simplifié d’après la « courbe du sourire » : HistoriAxe.",
+     "questions": [
+      [
+       "Quelle étape rapporte le moins ?",
+       "L’assemblage, au milieu. Il demande beaucoup de bras, mais il est facile à déplacer vers un autre pays."
+      ],
+      [
+       "Comment un pays peut-il gagner davantage ?",
+       "En montant vers les extrémités : former des ingénieurs, déposer des brevets, créer ses marques. C’est ce qu’ont fait la Corée du Sud, puis la Chine."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les entreprises choisissent aussi leurs lieux grâce aux [[IDE|ide]]. En **2025**, ces investissements atteignent 1 600 milliards de dollars. Vingt pays en reçoivent plus de 80 %. ==La mondialisation de la production ne touche pas tous les pays : elle choisit ses lieux, et elle en ignore beaucoup.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les délocalisations expliquent toutes les fermetures d’usines.",
+     "verdict": "Elles n’en expliquent qu’une partie.",
+     "texte": "La [[délocalisation|delocalisation]] est très visible, et brutale pour une ville. Mais les machines et les robots ont supprimé au moins autant d’emplois. La demande change aussi : on achète moins de charbon ou de papier. Enfin, certaines usines reviennent, pour réduire les transports ou les risques de rupture."
+    }
+   ]
+  },
+  {
+   "titre": "Des acteurs nouveaux : la Silicon Valley et la Chine en Afrique",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La **Silicon Valley**, au sud de San Francisco, est le modèle du [[technopôle|technopole]]. L’université **Stanford** forme des ingénieurs, l’armée a longtemps acheté leurs puces, des investisseurs financent leurs idées. Apple, Google et Nvidia y ont leur siège. ==Un technopôle réussit quand la recherche, l’argent et les entreprises se croisent chaque jour.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le garage de deux copains",
+     "texte": "Palo Alto, 1939. Deux anciens étudiants de Stanford, Bill Hewlett et Dave Packard, s’installent dans un garage avec 538 dollars. Leur premier gros client s’appelle Walt Disney : il leur achète huit appareils de mesure du son pour préparer son film *Fantasia*. Pour choisir l’ordre des noms de l’entreprise, HP, ils jouent à pile ou face. Le garage est aujourd’hui un monument classé, « lieu de naissance de la Silicon Valley ».",
+     "fiabilite": "Fait établi, raconté par les deux fondateurs. Le mythe du garage oublie pourtant le rôle de l’université et de l’État."
+    },
+    {
+     "type": "cas",
+     "titre": "Une usine chinoise en Éthiopie",
+     "texte": "Près d’Addis-Abeba, un parc industriel créé par des entreprises chinoises fabrique des chaussures et des textiles. Il crée des milliers d’emplois. La Chine est le premier partenaire commercial de l’Afrique : 348 milliards de dollars d’échanges en 2025. Mais elle y vend bien plus qu’elle n’achète.",
+     "question": "Cette présence est-elle une chance pour l’Éthiopie ?",
+     "reponse": "Oui, si elle forme des ouvriers et des cadres, si des fournisseurs locaux travaillent avec l’usine, si les impôts financent des écoles. Non, si les machines, les chefs et les bénéfices restent chinois, ou si la dette devient trop lourde. La réponse dépend beaucoup de ce que l’État éthiopien négocie."
+    },
+    {
+     "type": "p",
+     "texte": "Les États restent des acteurs majeurs. Ils construisent des ports, créent des zones franches, aident leurs champions, dressent des taxes. Depuis la pandémie de **2020** et les tensions entre Pékin et Washington, beaucoup veulent produire chez eux les biens jugés vitaux : puces, médicaments, batteries. ==L’heure n’est pas à la fin de la mondialisation, mais à une mondialisation plus surveillée par les États.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La **Chine** réalise environ **28 %** de la production industrielle mondiale.",
+  "Les **FTN** découpent la production en une **chaîne de valeur** entre plusieurs pays.",
+  "La conception et la vente rapportent plus que l’assemblage.",
+  "Les **IDE** (1 600 milliards de dollars en 2025) se concentrent dans une vingtaine de pays.",
+  "Nouveaux acteurs : géants du numérique, entreprises des pays émergents, **États** qui reviennent."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle étape d’un téléphone rapporte le moins ?",
+   "reponses": [
+    "La conception",
+    "L’assemblage",
+    "La vente"
+   ],
+   "bonne": 1,
+   "explication": "Elle est facile à déplacer d’un pays à l’autre."
+  },
+  {
+   "question": "Quelle part de la production industrielle mondiale la Chine réalise-t-elle ?",
+   "reponses": [
+    "Environ 5 %",
+    "Environ 60 %",
+    "Environ 28 %"
+   ],
+   "bonne": 2,
+   "explication": "Bien plus que les États-Unis, au deuxième rang."
+  },
+  {
+   "question": "Qu’est-ce qu’un IDE ?",
+   "reponses": [
+    "Un investissement d’une entreprise dans un autre pays",
+    "Un impôt sur les usines",
+    "Un accord entre deux universités"
+   ],
+   "bonne": 0,
+   "explication": "Il sert à créer ou à racheter une activité."
+  },
+  {
+   "question": "Qu’est-ce qui explique la réussite de la Silicon Valley ?",
+   "reponses": [
+    "Ses mines de silicium",
+    "Le lien entre université, capitaux et entreprises",
+    "Ses bas salaires"
+   ],
+   "bonne": 1,
+   "explication": "Le silicium est la matière des puces, pas une mine locale."
+  }
+ ],
+ "ecrire": "Choisis un objet de ta trousse ou de ton sac. Imagine sa chaîne de valeur en cinq étapes, avec un lieu probable pour chacune. Quelle étape rapporte le plus, selon toi ? Pourquoi ?",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Une diversification des espaces et des acteurs de la production », classe de 1re.",
+  "CNUCED, Rapport sur l’investissement dans le monde 2026.",
+  "CSIS, China Power, « Measuring China’s Manufacturing Might ».",
+  "Organisation internationale du travail, données sur l’économie informelle.",
+  "Administration des douanes chinoises, commerce avec l’Afrique en 2025."
+ ]
+}

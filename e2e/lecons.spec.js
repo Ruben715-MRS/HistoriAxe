@@ -53,6 +53,21 @@ test('« Classe de Seconde » : la carte des leçons s’ajoute aux thèmes, « 
     expect(await visibleScreen(page)).not.toBe('screen-classe');
 });
 
+test('« Classe de Première » : le tronc commun a ses leçons dans les trois matières', async ({ page }) => {
+    await page.waitForFunction(() => getAllThemesWithPath().some(x => x.theme.id === 'pre_t1'), null, { timeout: 45_000 });
+    await page.evaluate(() => {
+        const t = getAllThemesWithPath().find(x => x.theme.id === 'pre_t1');
+        selectedCategoryIndex = t.ci; selectedSubcategoryIndex = t.si; showScreen('screen-themes');
+    });
+    await page.locator('.classe-launcher button').click();
+    await expect(page.locator('#classe-title')).toHaveText('Classe de Première — Tronc commun');
+    await expect(page.locator('.lecon-row')).toHaveCount(12);
+    await page.locator('#classe-tab-geographie').click();
+    await expect(page.locator('.lecon-row')).toHaveCount(12);
+    await page.locator('#classe-tab-emc').click();
+    await expect(page.locator('.lecon-row')).toHaveCount(4);
+});
+
 test('cahier : définition, carte agrandie, essentiel, quiz, leçon marquée comme lue', async ({ page }) => {
     await ouvrirLa5e(page);
     await page.locator('.lecon-row', { hasText: 'Byzance' }).getByRole('button', { name: /^Lire/ }).click();

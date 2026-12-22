@@ -1,0 +1,241 @@
+{
+ "id": "chine-ressources",
+ "classe": "1re",
+ "matiere": "geographie",
+ "theme": "La Chine : des recompositions spatiales multiples",
+ "titre": "La Chine : des ressources et des environnements sous pression",
+ "resume": "Premier pollueur et champion du solaire, assoiffée au nord et inondée au sud : la Chine concentre tous les défis.",
+ "question": "La Chine peut-elle continuer à grandir sans épuiser son territoire ?",
+ "accroche": "**Printemps 1958.** Dans toute la Chine, on tape sur des casseroles. Les moineaux, affolés, volent jusqu’à tomber morts de fatigue. **Mao** les accuse de manger le grain. On en tue des centaines de millions. Mais les moineaux mangeaient aussi des insectes. Les récoltes sont dévorées, et l’erreur aggrave la terrible famine qui commence. En 1960, l’oiseau est retiré de la liste des nuisibles. La nature avait présenté la facture.",
+ "mots": {
+  "stress": {
+   "mot": "Stress hydrique",
+   "def": "Situation où la demande en eau est trop forte par rapport aux ressources."
+  },
+  "nappe": {
+   "mot": "Nappe phréatique",
+   "def": "Eau stockée dans le sous-sol."
+  },
+  "transfert": {
+   "mot": "Transfert d’eau",
+   "def": "Déplacement de grandes quantités d’eau d’une région à une autre par des canaux."
+  },
+  "mix": {
+   "mot": "Mix électrique",
+   "def": "Répartition des sources utilisées pour produire l’électricité."
+  },
+  "neutralite": {
+   "mot": "Neutralité carbone",
+   "def": "Équilibre entre le CO₂ rejeté et le CO₂ absorbé."
+  },
+  "terresrares": {
+   "mot": "Terres rares",
+   "def": "Groupe de métaux utiles aux aimants, aux batteries et aux écrans. La Chine en domine la production."
+  },
+  "desertification": {
+   "mot": "Désertification",
+   "def": "Dégradation des sols dans les régions sèches, à cause du climat et des activités humaines."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1978",
+   "texte": "Début de la « grande muraille verte »"
+  },
+  {
+   "date": "2006",
+   "texte": "La Chine devient le premier émetteur de CO₂"
+  },
+  {
+   "date": "2014",
+   "texte": "L’eau du Yangzi arrive à Pékin"
+  },
+  {
+   "date": "2020",
+   "texte": "Promesse de neutralité carbone avant 2060"
+  },
+  {
+   "date": "2025",
+   "texte": "Début du chantier d’un barrage géant au Tibet"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "L’eau : trop au sud, pas assez au nord",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le nord du pays rassemble près de la moitié des habitants, mais seulement 20 % de l’eau. Dans la plaine du Nord, on pompe les [[nappes|nappe]] pour le blé et les villes. Certaines ont baissé de dizaines de mètres. C’est une région en grave [[stress hydrique|stress]]."
+    },
+    {
+     "type": "figure",
+     "titre": "Déplacer l’eau du sud vers le nord",
+     "src": "assets/lecons/1re/chine-eau.svg",
+     "alt": "Carte de l’est de la Chine. Deux canaux partent du bassin du Yangzi et montent vers Tianjin et Pékin. Le nord est sec, le sud est humide.",
+     "credit": "Tracés simplifiés. Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "Fleuves"
+      },
+      {
+       "couleur": "#B0463B",
+       "texte": "Transferts d’eau"
+      }
+     ],
+     "questions": [
+      [
+       "Quel fleuve fournit l’eau transférée ?",
+       "Le Yangzi, le plus puissant du pays. La route centrale part d’un affluent, à Danjiangkou."
+      ],
+      [
+       "Quels problèmes un tel projet peut-il créer ?",
+       "Des centaines de milliers de personnes déplacées, un coût énorme, moins d’eau pour les régions du départ. Et il ne règle pas le gaspillage."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le [[transfert d’eau|transfert]] « Sud-Nord » est l’un des plus grands chantiers de l’histoire. Il a déjà livré plus de 90 milliards de mètres cubes. L’eau des villes de Pékin en vient pour près de 80 %. ==Plutôt que d’adapter les activités à l’eau disponible, la Chine a déplacé l’eau vers les activités.=="
+    }
+   ]
+  },
+  {
+   "titre": "L’énergie : le charbon et le soleil",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La croissance chinoise a été alimentée au **charbon**. Depuis **2006**, le pays est le premier émetteur de CO₂, avec environ un tiers du total mondial. Par habitant, un Chinois émet toutefois moins qu’un Américain. Une partie de cette pollution vient d’objets fabriqués pour nous."
+    },
+    {
+     "type": "barres",
+     "titre": "D’où vient l’électricité chinoise en 2025 ?",
+     "lignes": [
+      {
+       "nom": "Charbon et gaz",
+       "valeur": 58
+      },
+      {
+       "nom": "Solaire et éolien",
+       "valeur": 22
+      },
+      {
+       "nom": "Hydraulique, nucléaire et autres",
+       "valeur": 20
+      }
+     ],
+     "source": "Ember, 2026. Valeurs arrondies.",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "En même temps, la Chine installe plus de panneaux solaires que tout le reste du monde. En **2025**, elle en a ajouté 315 gigawatts en un an. Ses émissions ont cessé d’augmenter depuis 2024. ==La Chine est à la fois le plus grand pollueur et le plus grand constructeur d’énergies propres.== Elle vise la [[neutralité carbone|neutralite]] avant **2060**. Le [[mix électrique|mix]] change, mais de nouvelles centrales à charbon ouvrent encore."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Treize villes sous un lac",
+     "texte": "Les **Trois-Gorges**, sur le Yangzi, forment la plus grande centrale électrique du monde. Pour remplir le lac, il a fallu déplacer plus de 1,2 million de personnes et noyer treize villes. Des familles ont démonté leur maison brique par brique, pour en revendre les morceaux. D’autres ont emporté une poignée de terre. Un barrage encore plus puissant est en chantier au Tibet depuis juillet 2025. L’Inde, en aval, s’inquiète.",
+     "fiabilite": "Fait établi pour les déplacements. Leur nombre exact varie de 1,2 à 1,4 million selon les sources."
+    }
+   ]
+  },
+  {
+   "titre": "Un tournant écologique, sous contrôle",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Vers **2013**, l’air de Pékin est irrespirable. Les habitants portent des masques, les vols sont annulés, la colère monte. Le gouvernement déclare la « guerre à la pollution ». Des usines ferment ou déménagent, des chaudières à charbon sont remplacées."
+    },
+    {
+     "type": "barres",
+     "titre": "Les particules fines à Pékin",
+     "lignes": [
+      {
+       "nom": "2013",
+       "valeur": 89.5
+      },
+      {
+       "nom": "2025",
+       "valeur": 27
+      }
+     ],
+     "source": "Municipalité de Pékin. L’OMS recommande de ne pas dépasser 5.",
+     "unite": "Moyenne annuelle de PM2,5, en microgrammes par m³"
+    },
+    {
+     "type": "p",
+     "texte": "Au nord, la Chine plante des arbres depuis **1978** pour freiner la [[désertification|desertification]]. C’est la « grande muraille verte ». Des milliards d’arbres ont poussé, d’autres sont morts, faute d’eau. L’extraction des [[terres rares|terresrares]] pollue des sols et des rivières, notamment en Mongolie-Intérieure."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La Chine ne fait rien pour l’environnement.",
+     "verdict": "C’est faux, mais le bilan reste lourd.",
+     "texte": "Elle a planté, fermé des usines, électrifié ses voitures et ses bus. Ces progrès servent aussi son industrie et son indépendance énergétique. En revanche, il est risqué d’enquêter librement : des journalistes et des militants ont été censurés ou arrêtés."
+    },
+    {
+     "type": "p",
+     "texte": "Pour nourrir sa population, la Chine importe aussi du soja du Brésil, du pétrole du Golfe, du minerai d’Australie. ==La pression chinoise sur les ressources dépasse donc largement les frontières du pays.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Le **nord** manque d’eau : un immense **transfert** l’apporte du Yangzi.",
+  "La Chine rejette environ un **tiers** du CO₂ mondial, moins que les États-Unis par habitant.",
+  "Le **charbon** domine encore, mais le solaire et l’éolien explosent.",
+  "La pollution de l’air à Pékin a été divisée par trois entre **2013** et **2025**.",
+  "Les besoins chinois pèsent sur les ressources du monde entier."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle région de Chine manque le plus d’eau ?",
+   "reponses": [
+    "Le sud",
+    "Le nord",
+    "L’île de Hainan"
+   ],
+   "bonne": 1,
+   "explication": "Près de la moitié des habitants, un cinquième de l’eau."
+  },
+  {
+   "question": "Quelle énergie domine l’électricité chinoise en 2025 ?",
+   "reponses": [
+    "Les énergies fossiles, surtout le charbon",
+    "Le nucléaire",
+    "Le solaire"
+   ],
+   "bonne": 0,
+   "explication": "Elles fournissent 58 % de l’électricité."
+  },
+  {
+   "question": "Pourquoi la chasse aux moineaux fut-elle une erreur ?",
+   "reponses": [
+    "Ils donnaient du lait",
+    "Ils étaient sacrés",
+    "Ils mangeaient aussi des insectes nuisibles"
+   ],
+   "bonne": 2,
+   "explication": "Leur disparition a favorisé les ravageurs."
+  },
+  {
+   "question": "Quelle promesse la Chine a-t-elle faite en 2020 ?",
+   "reponses": [
+    "Arrêter toute industrie",
+    "Atteindre la neutralité carbone avant 2060",
+    "Fermer les Trois-Gorges"
+   ],
+   "bonne": 1,
+   "explication": "L’objectif est compatible avec encore des années de charbon."
+  }
+ ],
+ "ecrire": "« La Chine est à la fois le problème et une partie de la solution. » Explique cette phrase à propos du climat, avec deux arguments pour chaque côté.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « La Chine, des recompositions spatiales multiples », classe de 1re.",
+  "Ember, China Energy Transition Review 2026.",
+  "Carbon Brief, analyse des émissions chinoises de CO₂, 2025.",
+  "Municipalité de Pékin, qualité de l’air en 2025.",
+  "E. Frank et al., « Campaigning for Extinction », université de Chicago, 2025 (sur les moineaux et la famine)."
+ ]
+}

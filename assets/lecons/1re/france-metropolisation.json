@@ -1,0 +1,232 @@
+{
+ "id": "france-metropolisation",
+ "classe": "1re",
+ "matiere": "geographie",
+ "theme": "La métropolisation : un processus mondial différencié",
+ "titre": "La France : la métropolisation et ses effets",
+ "resume": "Paris domine, les métropoles régionales attirent, les villes moyennes cherchent leur place.",
+ "question": "La métropolisation profite-t-elle à toutes les villes françaises ?",
+ "accroche": "**Gare de Reims, 7 h 15.** Sur le quai, des ordinateurs dépassent des sacs. Le TGV met **46 minutes** pour rejoindre Paris, moins que certains trains de banlieue. En 2007, la ville rêvait de voir arriver des entreprises parisiennes. Certaines sont venues, pour les loyers. Mais des habitants font le chemin inverse chaque matin. La grande vitesse rapproche. Reste à savoir qui attire l’autre.",
+ "mots": {
+  "macrocephalie": {
+   "mot": "Macrocéphalie",
+   "def": "« Grosse tête » : situation d’un pays dont la première ville écrase toutes les autres."
+  },
+  "reseau": {
+   "mot": "Réseau urbain",
+   "def": "Ensemble des villes d’un pays et des liens entre elles."
+  },
+  "regionale": {
+   "mot": "Métropole régionale",
+   "def": "Grande ville qui rayonne sur sa région : université, hôpital de pointe, sièges, gare TGV."
+  },
+  "moyenne": {
+   "mot": "Ville moyenne",
+   "def": "Ville de 20 000 à 100 000 habitants environ."
+  },
+  "interface": {
+   "mot": "Interface",
+   "def": "Lieu de contact et d’échanges entre deux espaces."
+  },
+  "vacance": {
+   "mot": "Vacance",
+   "def": "Part des logements ou des commerces inoccupés."
+  },
+  "statut": {
+   "mot": "Métropole (statut)",
+   "def": "Groupement de communes créé par la loi, avec des pouvoirs élargis. La France en compte 22."
+  }
+ },
+ "reperes": [
+  {
+   "date": "2007",
+   "texte": "TGV Est, Reims à 46 minutes de Paris"
+  },
+  {
+   "date": "2014",
+   "texte": "Loi sur les métropoles"
+  },
+  {
+   "date": "2016",
+   "texte": "Naissance de la métropole du Grand Paris"
+  },
+  {
+   "date": "2018",
+   "texte": "Programme Action cœur de ville"
+  },
+  {
+   "date": "2024",
+   "texte": "L’Île-de-France produit près d’un tiers du PIB"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Paris, seule ville mondiale du pays",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’Île-de-France réunit environ 18 % des habitants sur 2 % du territoire. Elle produit près d’un tiers de la richesse nationale et emploie un tiers des cadres du pays. ==La France souffre d’une [[macrocéphalie|macrocephalie]] ancienne : Paris concentre la décision politique, économique et culturelle.== Aucune autre ville française ne figure au premier rang mondial."
+    },
+    {
+     "type": "p",
+     "texte": "Paris est une [[interface|interface]] entre le pays et le monde. **Roissy** est l’un des premiers aéroports d’Europe. **La Défense** est l’un des plus grands quartiers d’affaires du continent. Le plateau de **Saclay** rassemble des grandes écoles et des laboratoires. Le **Grand Paris Express**, un nouveau métro, doit relier ces pôles sans passer par le centre."
+    },
+    {
+     "type": "barres",
+     "titre": "Le poids de l’Île-de-France dans le pays",
+     "lignes": [
+      {
+       "nom": "Territoire",
+       "valeur": 2
+      },
+      {
+       "nom": "Population",
+       "valeur": 18
+      },
+      {
+       "nom": "Cadres",
+       "valeur": 34
+      },
+      {
+       "nom": "Richesse produite",
+       "valeur": 31
+      }
+     ],
+     "source": "Insee, ordres de grandeur, en pourcentage du total français.",
+     "unite": "%"
+    }
+   ]
+  },
+  {
+   "titre": "Des métropoles régionales dynamiques, mais différentes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Lyon, Marseille, Lille, Toulouse, Bordeaux, Nantes, Strasbourg, Rennes, Montpellier : ces [[métropoles régionales|regionale]] attirent étudiants, cadres et entreprises. Chacune a son profil. Toulouse construit des avions, Lyon des médicaments, Grenoble des puces électroniques, Strasbourg accueille le Parlement européen."
+    },
+    {
+     "type": "figure",
+     "titre": "Les 22 métropoles françaises",
+     "src": "assets/lecons/1re/france-metropoles.svg",
+     "alt": "Carte de France. Paris domine, puis Lyon, Marseille et Lille, puis dix-huit autres métropoles réparties sur le territoire.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#6B2A63",
+       "texte": "Paris"
+      },
+      {
+       "couleur": "#B0463B",
+       "texte": "Grandes métropoles"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "Autres métropoles"
+      }
+     ],
+     "questions": [
+      [
+       "Quels espaces n’ont aucune métropole ?",
+       "Une bande du nord-est au sud-ouest, la « diagonale des faibles densités », mais aussi la Corse et l’outre-mer. Clermont-Ferrand fait exception au centre."
+      ],
+      [
+       "Le statut de métropole suffit-il à faire une métropole au sens des géographes ?",
+       "Non. C’est une étiquette administrative. Brest ou Tours ont le statut, mais une influence bien plus limitée que Lyon."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le [[statut|statut]] a été créé par la loi, surtout en **2014**. Il donne des pouvoirs sur les transports, le logement ou l’économie. ==Le statut de métropole est une décision politique, la métropolisation est un processus économique et social.== Dans ces villes aussi, les loyers montent, la circulation sature et les écarts se creusent."
+    }
+   ]
+  },
+  {
+   "titre": "Les autres villes : déclin ou renaissance ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Entre les métropoles, le [[réseau urbain|reseau]] compte des centaines de [[villes moyennes|moyenne]] et petites. Elles rendent des services essentiels : lycée, hôpital, tribunal, marché. Beaucoup ont souffert : usines fermées, magasins partis en périphérie, casernes et maternités supprimées. Dans certains centres, une vitrine sur cinq est vide."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Loin des métropoles, toutes les villes meurent.",
+     "verdict": "C’est faux.",
+     "texte": "Des villes petites ou moyennes créent beaucoup d’emplois. Vitré, en Bretagne, ou Les Herbiers, en Vendée, ont des usines et un chômage très bas. D’autres vivent du tourisme, d’une frontière ou d’une université. L’avenir d’une ville dépend de son histoire, de ses entreprises et de ses liens avec les voisines, pas seulement de la distance à Lyon ou à Paris."
+    },
+    {
+     "type": "p",
+     "texte": "L’État a lancé en **2018** le programme **Action cœur de ville**. Plus de 200 villes moyennes reçoivent de l’argent pour rénover les logements, réduire la [[vacance|vacance]] des commerces et redonner vie au centre. L’État a annoncé qu’il continuerait après 2026. Le logement avance, mais le commerce reste fragile."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un Parisien sur le départ ?",
+     "texte": "Au printemps 2020, pendant le confinement, des dizaines de milliers de Franciliens s’installent à la campagne ou au bord de la mer. La presse annonce un « exode urbain ». Les chercheurs ont ensuite étudié les déménagements, un par un. Verdict : pas d’exode, mais une tendance ancienne qui s’accélère un peu. Les partants vont surtout dans la périphérie des grandes villes, sur le littoral et dans les petites villes bien reliées.",
+     "fiabilite": "Fait établi par une étude du Plan urbanisme construction architecture, publiée en 2022."
+    },
+    {
+     "type": "p",
+     "texte": "Paris et sa région perdent donc plus d’habitants qu’elles n’en gagnent avec le reste du pays, mais les naissances compensent. ==La métropolisation concentre les emplois qualifiés plus sûrement que les habitants.== Cadre de vie, prix du logement et télétravail comptent de plus en plus dans les choix."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Paris** concentre 18 % de la population et près d’un tiers de la richesse.",
+  "La France compte **22 métropoles** au sens de la loi, mais une seule ville de rang mondial.",
+  "Les **métropoles régionales** ont des profils variés et attirent les emplois qualifiés.",
+  "Les **villes moyennes** suivent des chemins différents : certaines déclinent, d’autres réussissent.",
+  "**Action cœur de ville** (2018) aide plus de 200 villes à revivre."
+ ],
+ "quiz": [
+  {
+   "question": "Que veut dire « macrocéphalie » ?",
+   "reponses": [
+    "La première ville écrase les autres",
+    "Toutes les villes ont la même taille",
+    "Les villes perdent des habitants"
+   ],
+   "bonne": 0,
+   "explication": "Paris pèse bien plus lourd que Lyon ou Marseille."
+  },
+  {
+   "question": "Combien de métropoles la loi reconnaît-elle ?",
+   "reponses": [
+    "7",
+    "22",
+    "101"
+   ],
+   "bonne": 1,
+   "explication": "Elles sont très différentes par la taille."
+  },
+  {
+   "question": "Que vise Action cœur de ville ?",
+   "reponses": [
+    "Construire des tours à La Défense",
+    "Créer des autoroutes",
+    "Redynamiser le centre des villes moyennes"
+   ],
+   "bonne": 2,
+   "explication": "Le programme existe depuis 2018."
+  },
+  {
+   "question": "Que montrent les études sur « l’exode urbain » de 2020 ?",
+   "reponses": [
+    "Un départ massif vers les villages isolés",
+    "Une tendance ancienne qui s’est accélérée un peu",
+    "Un retour en masse à Paris"
+   ],
+   "bonne": 1,
+   "explication": "Les villes bien reliées et le littoral en profitent le plus."
+  }
+ ],
+ "ecrire": "Prends la ville la plus proche de chez toi. Est-elle une métropole, une ville moyenne ou une petite ville ? Cite trois indices (emplois, services, transports) et dis si elle te semble gagner ou perdre avec la métropolisation.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « La métropolisation : un processus mondial différencié », classe de 1re.",
+  "Insee, comptes régionaux 2024 et recensement de la population.",
+  "Agence nationale de la cohésion des territoires, programme Action cœur de ville.",
+  "POPSU et Réseau rural français, « Exode urbain ? Petits flux, grands effets », 2022."
+ ]
+}

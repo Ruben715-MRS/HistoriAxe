@@ -38,6 +38,13 @@ const ORDRE = {
         'risques-monde', 'ressources-pression', 'france-milieux', 'demographie-monde', 'developpement-inegalites', 'france-inegalites',
         'migrations-monde', 'tourisme-monde', 'france-mobilites', 'afrique-australe',
         'etat-de-droit', 'liberte-information', 'environnement-droits'
+    ],
+    '1re': [
+        'revolution-nation', 'napoleon-nation', 'europe-1815-1848', 'seconde-republique-empire', 'industrialisation-france', 'france-nouveaux-etats',
+        'projet-republicain', 'societe-1914', 'metropole-colonies', 'embrasement-mondial', 'civils-guerre', 'sortir-guerre',
+        'metropoles-monde', 'metropoles-mutation', 'france-metropolisation', 'production-monde', 'littoralisation-flux', 'france-systemes-productifs',
+        'ruraux-monde', 'conflits-usages', 'france-ruraux', 'chine-developpement', 'chine-ressources', 'chine-recompositions',
+        'cohesion-sociale', 'societe-inclusive', 'republique-nation', 'defense-numerique'
     ]
 };
 const dir = path.resolve(__dirname, '../../assets/lecons');

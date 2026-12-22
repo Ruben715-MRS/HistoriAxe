@@ -1,0 +1,250 @@
+{
+ "id": "ruraux-monde",
+ "classe": "1re",
+ "matiere": "geographie",
+ "theme": "Les espaces ruraux : multifonctionnalité ou fragmentation ?",
+ "titre": "Les espaces ruraux dans le monde : fragmentés, mais reliés",
+ "resume": "Une ferme connectée du Middle West, un champ d’un hectare au Bihar, un village toscan plein de touristes : trois campagnes, un même monde.",
+ "question": "La campagne est-elle encore le pays des agriculteurs ?",
+ "accroche": "**Banlieue de Delhi, novembre 2020.** Des colonnes de tracteurs bloquent les autoroutes. Des paysans du **Pendjab** installent des cuisines, des tentes et même une bibliothèque. Ils refusent trois lois qui ouvrent davantage le marché agricole aux grandes entreprises. Ils passent là un hiver, un été, puis un autre automne. En **novembre 2021**, le Premier ministre Narendra Modi cède : les lois sont abrogées. Dans le monde, la campagne n’a pas disparu.",
+ "mots": {
+  "rural": {
+   "mot": "Espace rural",
+   "def": "Espace de campagne, aux densités souvent faibles, où dominent champs, forêts et villages."
+  },
+  "vivriere": {
+   "mot": "Agriculture vivrière",
+   "def": "Agriculture destinée d’abord à nourrir la famille ou le marché local."
+  },
+  "agrobusiness": {
+   "mot": "Agrobusiness",
+   "def": "Ensemble des activités liées à l’agriculture : semences, machines, banques, transformation, vente."
+  },
+  "multifonctionnalite": {
+   "mot": "Multifonctionnalité",
+   "def": "Fait, pour un espace, de remplir plusieurs fonctions : produire, habiter, accueillir, protéger."
+  },
+  "fragmentation": {
+   "mot": "Fragmentation",
+   "def": "Séparation d’un espace en morceaux qui évoluent différemment."
+  },
+  "desakota": {
+   "mot": "Desakota",
+   "def": "Mot formé de « village » et « ville » en indonésien : campagne très peuplée où se mêlent rizières, usines et maisons."
+  },
+  "periurbanisation": {
+   "mot": "Périurbanisation",
+   "def": "Extension de la ville dans la campagne proche."
+  },
+  "verte": {
+   "mot": "Révolution verte",
+   "def": "Hausse des rendements en Asie à partir des années 1960, grâce à de nouvelles semences, aux engrais et à l’irrigation."
+  }
+ },
+ "reperes": [
+  {
+   "date": "Années 1960",
+   "texte": "Début de la « révolution verte » en Inde"
+  },
+  {
+   "date": "1991",
+   "texte": "Terry McGee décrit les « desakotas »"
+  },
+  {
+   "date": "2020-2021",
+   "texte": "Grande révolte paysanne en Inde"
+  },
+  {
+   "date": "2025",
+   "texte": "Un cinquième environ des humains vit à la campagne au sens strict"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Rural ne veut pas dire agricole",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "On confond souvent les deux mots. Un [[espace rural|rural]] n’est pas seulement un lieu de culture. On y trouve des usines, des mines, des parcs éoliens, des hôtels, des lotissements. ==Agricole désigne une activité, rural désigne un type d’espace.== En France, les agriculteurs ne forment qu’environ 6 % des actifs ruraux."
+    },
+    {
+     "type": "p",
+     "texte": "Combien y a-t-il de ruraux ? Tout dépend du seuil. L’ONU compte environ 19 % de l’humanité dans la campagne au sens strict, et 36 % dans des bourgs et des petites villes. D’un pays à l’autre, le poids de l’agriculture varie énormément."
+    },
+    {
+     "type": "figure",
+     "titre": "La part des travailleurs employés dans l’agriculture",
+     "src": "assets/lecons/1re/agriculture-emploi.svg",
+     "alt": "Planisphère. La part dépasse 60 % dans plusieurs pays d’Afrique, elle est inférieure à 5 % en Amérique du Nord et en Europe de l’Ouest.",
+     "credit": "Données : Organisation internationale du travail et Banque mondiale, via Our World in Data, 2025. Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#DDF0E9",
+       "texte": "Moins de 5 %"
+      },
+      {
+       "couleur": "#A9D8C8",
+       "texte": "5 à 15 %"
+      },
+      {
+       "couleur": "#68B39B",
+       "texte": "15 à 30 %"
+      },
+      {
+       "couleur": "#2F8570",
+       "texte": "30 à 50 %"
+      },
+      {
+       "couleur": "#0B5344",
+       "texte": "50 % et plus"
+      },
+      {
+       "couleur": "#D5D8DC",
+       "texte": "Pas de donnée"
+      }
+     ],
+     "questions": [
+      [
+       "Compare le Burundi, l’Inde et la France.",
+       "Environ 85 % des travailleurs au Burundi, 42 % en Inde, 2 % en France. Plus un pays est riche, plus cette part est faible."
+      ],
+      [
+       "Moins d’agriculteurs, est-ce moins de nourriture ?",
+       "Non. Les États-Unis ont moins de 2 % d’agriculteurs, et ils comptent parmi les premiers exportateurs du monde. Les machines, les engrais et l’argent remplacent les bras."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "L’Inde : nourrir plus d’un milliard d’habitants",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au début des années 1960, l’Inde craint la famine. La [[révolution verte|verte]] change tout : semences plus productives, engrais, puits et tracteurs. Le pays devient un géant du riz et du blé. Le **Pendjab** en est le grenier. Mais les nappes d’eau y baissent, les sols s’épuisent et beaucoup d’exploitants sont endettés."
+    },
+    {
+     "type": "p",
+     "texte": "Une ferme indienne mesure en moyenne à peine plus d’**un hectare**. Une partie de la production relève encore de l’[[agriculture vivrière|vivriere]]. Autour des villes, les légumes et le lait se vendent bien. Dans le **Bihar**, l’un des États les plus pauvres, des millions d’hommes partent travailler à Delhi ou à Mumbai. ==Une même révolution agricole peut enrichir une région et en laisser une autre de côté.=="
+    },
+    {
+     "type": "p",
+     "texte": "Dans la vallée du **Gange**, la densité dépasse 1 000 habitants par kilomètre carré. À **Java** aussi, champs, ateliers et maisons s’entremêlent. Le géographe Terry McGee a nommé ces espaces des [[desakotas|desakota]]. Est-ce la ville, est-ce la campagne ? Un peu des deux."
+    }
+   ]
+  },
+  {
+   "titre": "La Toscane : vivre du paysage",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Collines, cyprès, vignes du **Chianti** : on croit voir un tableau de la Renaissance. Dans les années 1950, pourtant, les paysans fuyaient ces terres pauvres. Aujourd’hui, la région vend du vin, de l’huile et surtout une image. Elle compte plus d’un cinquième des 26 000 fermes d’accueil touristique d’Italie. ==La [[multifonctionnalité|multifonctionnalite]] permet à une campagne de vivre de plusieurs revenus à la fois.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Quatre campagnes du monde",
+     "colonnes": [
+      "Fonction dominante",
+      "Lien avec le monde"
+     ],
+     "lignes": [
+      [
+       "Middle West",
+       "Céréales et viande, [[agrobusiness|agrobusiness]]",
+       "Exportations, Bourse de Chicago"
+      ],
+      [
+       "Bihar",
+       "Culture vivrière, petites parcelles",
+       "Argent envoyé par les migrants"
+      ],
+      [
+       "Chianti",
+       "Vin, tourisme, résidences secondaires",
+       "Visiteurs et acheteurs étrangers"
+      ],
+      [
+       "Java",
+       "Riz, ateliers, lotissements",
+       "Usines qui exportent"
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le village acheté par des étrangers",
+     "texte": "Dans les années 1970, des Britanniques tombent amoureux des fermes abandonnées du Chianti. Ils les rachètent et les restaurent. Ils sont si nombreux que la presse anglaise invente un surnom : « Chiantishire », comme s’il s’agissait d’un comté d’Angleterre. Les maisons sont sauvées. Mais leur prix devient hors de portée pour les jeunes du pays.",
+     "fiabilite": "Fait établi : le surnom est courant dans la presse britannique depuis les années 1980."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La campagne est à l’écart de la mondialisation.",
+     "verdict": "Elle en est au cœur.",
+     "texte": "Un éleveur breton nourrit ses porcs avec du soja brésilien. Un cueilleur de roses du Kenya travaille pour la Saint-Valentin européenne. Le prix du blé d’un village se décide aussi à Chicago ou à Paris. Certaines campagnes en profitent, d’autres subissent."
+    },
+    {
+     "type": "p",
+     "texte": "Les espaces ruraux connaissent donc une [[fragmentation|fragmentation]] croissante. Près des villes, la [[périurbanisation|periurbanisation]] grignote les champs. Sur les littoraux, le tourisme fait monter les prix. Ailleurs, des villages se vident. ==La campagne ne disparaît pas, elle se divise en espaces gagnants et en espaces oubliés.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Rural** n’est pas synonyme d’**agricole**.",
+  "La part des agriculteurs va de **85 %** des travailleurs au Burundi à **2 %** en France.",
+  "En **Inde**, la révolution verte a évité la famine, avec un coût social et écologique.",
+  "La **multifonctionnalité** : produire, habiter, accueillir, protéger.",
+  "La **fragmentation** oppose des campagnes dynamiques et des campagnes en marge."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce qu’une desakota ?",
+   "reponses": [
+    "Une danse de Java",
+    "Un espace où se mêlent ville et campagne",
+    "Une ferme abandonnée"
+   ],
+   "bonne": 1,
+   "explication": "Le mot vient de l’indonésien."
+  },
+  {
+   "question": "Qu’a obtenu le mouvement des paysans indiens en 2021 ?",
+   "reponses": [
+    "L’abrogation de trois lois agricoles",
+    "L’indépendance du Pendjab",
+    "La fin des engrais"
+   ],
+   "bonne": 0,
+   "explication": "Après un an de campement près de Delhi."
+  },
+  {
+   "question": "Pourquoi dit-on que la campagne toscane est multifonctionnelle ?",
+   "reponses": [
+    "Elle ne produit que du vin",
+    "Elle est inhabitée",
+    "Elle mêle agriculture, tourisme et résidences"
+   ],
+   "bonne": 2,
+   "explication": "Elle a donc plusieurs sources de revenus."
+  },
+  {
+   "question": "Dans un pays riche, la part des agriculteurs est…",
+   "reponses": [
+    "faible",
+    "majoritaire",
+    "la même que partout"
+   ],
+   "bonne": 0,
+   "explication": "Moins de 5 % des travailleurs en général."
+  }
+ ],
+ "ecrire": "Choisis deux campagnes du tableau. Compare-les en un paragraphe : qui y vit, de quoi, et avec quels liens vers le reste du monde ?",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Les espaces ruraux : multifonctionnalité ou fragmentation ? », classe de 1re.",
+  "Organisation internationale du travail et Banque mondiale, via Our World in Data, emploi agricole en 2025.",
+  "ONU, World Urbanization Prospects 2025.",
+  "Istat, exploitations agritouristiques en Italie, année 2024."
+ ]
+}

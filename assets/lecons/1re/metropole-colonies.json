@@ -1,0 +1,242 @@
+{
+ "id": "metropole-colonies",
+ "classe": "1re",
+ "matiere": "histoire",
+ "theme": "La Troisième République avant 1914 : un régime politique, un empire colonial",
+ "titre": "Métropole et colonies avant 1914",
+ "resume": "La République des droits de l’homme gouverne par la force des millions de sujets sans droits.",
+ "question": "Comment la République justifie-t-elle un empire qui contredit ses principes ?",
+ "accroche": "**Fachoda, au bord du Nil, 19 septembre 1898.** Le capitaine **Marchand** est là depuis deux mois, avec une poignée d’officiers et environ 120 tirailleurs africains. Ils ont traversé le continent à pied et en pirogue, en portant un bateau à vapeur en morceaux. Arrive le général britannique **Kitchener**, avec cinq canonnières et 1 500 hommes. Les deux chefs se saluent, trinquent, et refusent poliment de partir. À Paris et à Londres, on parle de guerre.",
+ "image": {
+  "src": "assets/portraits/pan_afriqueouest_behanzin.jpg",
+  "alt": "Portrait de Béhanzin, roi du Dahomey, qui résista à la conquête française"
+ },
+ "mots": {
+  "colonie": {
+   "mot": "Colonie",
+   "def": "Territoire conquis et gouverné par un État étranger."
+  },
+  "protectorat": {
+   "mot": "Protectorat",
+   "def": "Pays qui garde son souverain, mais dont la France contrôle l’armée, la diplomatie et les finances."
+  },
+  "indigenat": {
+   "mot": "Régime de l’indigénat",
+   "def": "Ensemble de punitions spéciales, sans procès, réservées aux colonisés."
+  },
+  "sujet": {
+   "mot": "Sujet français",
+   "def": "Colonisé de nationalité française, mais sans les droits du citoyen."
+  },
+  "mission": {
+   "mot": "« Mission civilisatrice »",
+   "def": "Idée, très utilisée pour justifier la conquête, que les Européens devraient « civiliser » les autres peuples."
+  },
+  "partage": {
+   "mot": "Partage de l’Afrique",
+   "def": "Conquête rapide du continent par les Européens, entre 1880 et 1914."
+  }
+ },
+ "reperes": [
+  {
+   "date": "5 juin 1862",
+   "texte": "Traité de Saigon, la Cochinchine"
+  },
+  {
+   "date": "1870",
+   "texte": "Décret Crémieux en Algérie"
+  },
+  {
+   "date": "1884 et 1885",
+   "texte": "Conférence de Berlin"
+  },
+  {
+   "date": "1887",
+   "texte": "L’indigénat étendu aux colonies"
+  },
+  {
+   "date": "1898",
+   "texte": "Crise de Fachoda"
+  },
+  {
+   "date": "1912",
+   "texte": "Protectorat sur le Maroc"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Pourquoi conquérir ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’expansion commence avant la République. **Alger** est prise en **1830**. Sous Napoléon III, la marine s’empare de **Saigon** en 1859. Le traité du **5 juin 1862** livre à la France trois provinces de Cochinchine. Mais tout s’accélère après 1880, avec la Tunisie, le Tonkin, l’Afrique de l’Ouest et Madagascar."
+    },
+    {
+     "type": "p",
+     "texte": "Les raisons se mêlent. Il faut des débouchés, des matières premières, des ports pour la flotte. Il faut aussi effacer la défaite de 1870. **Jules Ferry** invoque la [[mission civilisatrice|mission]]. ==Pour ses partisans, la conquête coloniale doit rendre à la France son rang de grande puissance.== Officiers et négociants poussent souvent plus loin que ce que Paris demande."
+    },
+    {
+     "type": "p",
+     "texte": "En **1884-1885**, quatorze puissances se réunissent à **Berlin**. Elles fixent des règles pour le [[partage de l’Afrique|partage]]. Aucun Africain n’est invité. En **1898**, à **Fachoda**, l’axe français ouest-est croise l’axe britannique nord-sud. Paris cède en novembre. Contre l’Allemagne, la France a besoin de Londres."
+    },
+    {
+     "type": "figure",
+     "titre": "Fachoda : deux rêves qui se croisent",
+     "src": "assets/lecons/1re/fachoda.svg",
+     "alt": "Carte de l’Afrique. Un axe français va du Sénégal vers Djibouti, un axe britannique du Caire au Cap. Ils se croisent à Fachoda, sur le Nil.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "Projet français"
+      },
+      {
+       "couleur": "#B0463B",
+       "texte": "Projet britannique"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi Fachoda, un simple fort en ruine, vaut-il une guerre ?",
+       "Il se trouve au croisement des deux projets. Celui qui le tient coupe la route de l’autre, et contrôle le haut Nil."
+      ],
+      [
+       "Que devient l’axe français après 1898 ?",
+       "La France renonce au Nil. En 1904, l’Entente cordiale échange l’Égypte, laissée aux Britanniques, contre le Maroc, laissé aux Français."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Gouverner des sujets",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1914**, l’empire couvre environ 10 millions de kilomètres carrés et compte près de 50 millions d’habitants. Il y a des [[colonies|colonie]], comme le Sénégal, des [[protectorats|protectorat]], comme la Tunisie, et l’**Algérie**, découpée en départements. ==Dans presque tout l’empire, les colonisés sont des [[sujets|sujet]] français, pas des citoyens.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le [[régime de l’indigénat|indigenat]] est d’abord fixé en Algérie, en **1881**. En **1887**, il est étendu à d’autres colonies. L’administrateur punit seul, sans juge : amende, prison, saisie des biens. Manquer de respect ou tarder à payer l’impôt suffit. Il faut y ajouter les corvées et le travail forcé sur les routes et les voies ferrées."
+    },
+    {
+     "type": "tableau",
+     "titre": "L’Algérie : une terre, des statuts",
+     "colonnes": [
+      "Vers 1911",
+      "Statut"
+     ],
+     "lignes": [
+      [
+       "Européens",
+       "750 000",
+       "Citoyens, avec des députés à Paris"
+      ],
+      [
+       "Juifs d’Algérie",
+       "70 000",
+       "Citoyens depuis le décret Crémieux de 1870"
+      ],
+      [
+       "Musulmans",
+       "4,7 millions",
+       "Sujets, soumis à l’indigénat, presque sans vote"
+      ]
+     ],
+     "source": "Chiffres arrondis."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Il suffisait à un Algérien de demander la citoyenneté.",
+     "verdict": "En théorie. En pratique, presque personne ne l’a obtenue.",
+     "texte": "Depuis 1865, un musulman pouvait la demander, mais il devait renoncer à son statut personnel, c’est-à-dire aux règles musulmanes du mariage et de l’héritage. Beaucoup y voyaient une trahison. L’administration refusait aussi des dossiers. En un demi-siècle, il y a eu moins de 2 000 naturalisations."
+    }
+   ]
+  },
+  {
+   "titre": "Résister, débattre",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Partout, la conquête rencontre des résistances. En **1871**, la Kabylie se soulève : la répression confisque environ 450 000 hectares. **Samory Touré** lutte seize ans en Afrique de l’Ouest. Au Dahomey, le roi **Béhanzin** est déporté en Martinique. ==La « pacification » dont parlent les colonisateurs est en réalité une guerre, avec ses villages brûlés et ses exécutions.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le champagne de Fachoda",
+     "texte": "Kitchener offre à Marchand un whisky soda. Le Français racontera que boire cet « alcool enfumé » fut l’un de ses plus grands sacrifices pour la patrie. En retour, il sert du champagne tiède. Les Britanniques sont surpris par un détail : en plein marécage, les Français ont planté un potager, avec des fleurs. Kitchener leur prête ensuite les journaux de Paris. Les officiers y découvrent l’affaire Dreyfus. Une heure après, racontera Marchand, les officiers français « tremblaient et pleuraient ».",
+     "fiabilite": "Récit tiré des souvenirs des témoins, publiés plus tard. Le ton est peut-être arrangé."
+    },
+    {
+     "type": "p",
+     "texte": "À Paris, tout le monde n’applaudit pas. **Clemenceau** refuse l’idée de races supérieures. **Jaurès** critique de plus en plus les violences et les profits. Des nationalistes regrettent l’or et le sang perdus loin de l’Alsace. Mais vers **1900**, l’opposition faiblit. Manuels scolaires, cartes roses et « villages » d’indigènes dans les expositions habituent les Français à l’empire."
+    },
+    {
+     "type": "p",
+     "texte": "Sur place, une minorité profite d’écoles et d’hôpitaux. Certains colonisés instruits en français retournent contre la France ses propres mots : liberté, égalité. ==La République a emporté dans ses colonies des principes qu’elle refusait d’y appliquer, et que d’autres allaient lui réclamer.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La conquête s’accélère après **1880** : prestige, économie, rivalités entre Européens.",
+  "**1884-1885**, **Berlin** : l’Afrique est partagée sans les Africains.",
+  "**1887** : le régime de l’**indigénat** est étendu. Les colonisés sont **sujets**, pas citoyens.",
+  "**1898**, **Fachoda** : la France recule devant le Royaume-Uni.",
+  "La colonisation se heurte à des **résistances** et suscite des **débats** en métropole."
+ ],
+ "quiz": [
+  {
+   "question": "Que permet le régime de l’indigénat ?",
+   "reponses": [
+    "De voter aux élections locales",
+    "De punir sans procès",
+    "De choisir son juge"
+   ],
+   "bonne": 1,
+   "explication": "Il ne s’applique qu’aux colonisés."
+  },
+  {
+   "question": "Quels projets se croisent à Fachoda ?",
+   "reponses": [
+    "Français et britannique",
+    "Français et allemand",
+    "Belge et portugais"
+   ],
+   "bonne": 0,
+   "explication": "L’axe ouest-est contre l’axe Le Caire-Le Cap."
+  },
+  {
+   "question": "Que donne le décret Crémieux en 1870 ?",
+   "reponses": [
+    "L’indépendance à la Tunisie",
+    "Des terres aux Kabyles",
+    "La citoyenneté aux Juifs d’Algérie"
+   ],
+   "bonne": 2,
+   "explication": "Les musulmans en sont exclus."
+  },
+  {
+   "question": "Qui participe à la conférence de Berlin ?",
+   "reponses": [
+    "Des rois africains",
+    "Des puissances occidentales et ottomane",
+    "Les colons d’Algérie"
+   ],
+   "bonne": 1,
+   "explication": "Aucun représentant africain n’est invité."
+  }
+ ],
+ "ecrire": "Un instituteur de 1910 montre à ses élèves la carte de l’empire et leur dit : « La France apporte la liberté. » Rédige les questions que tu aurais pu lui poser, avec des faits à l’appui.",
+ "evenements": [
+  "p3_14",
+  "p3_5",
+  "p3_15",
+  "p3_18"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Traité de Saigon du 5 juin 1862.",
+  "Isabelle Merle et Adrian Muckle, L’Indigénat. Genèses dans l’Empire français, 2019.",
+  "Image d’ouverture : Béhanzin, roi du Dahomey (domaine public)."
+ ]
+}

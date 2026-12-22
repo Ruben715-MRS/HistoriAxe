@@ -1,0 +1,230 @@
+{
+ "id": "littoralisation-flux",
+ "classe": "1re",
+ "matiere": "geographie",
+ "theme": "Une diversification des espaces et des acteurs de la production",
+ "titre": "Métropoles, littoraux et flux : la production se concentre et se relie",
+ "resume": "Les usines glissent vers la mer, les bureaux vers les grandes villes. Entre eux, un flot continu de conteneurs et de données.",
+ "question": "Pourquoi la production se regroupe-t-elle dans les métropoles et sur les littoraux ?",
+ "accroche": "**Singapour, port de Tuas, 3 heures du matin.** Pas un cri, presque pas une silhouette. Des véhicules électriques sans chauffeur glissent entre les piles de conteneurs. Des grues sont pilotées à distance, depuis une salle climatisée. Le port, gagné sur la mer, a ouvert en 2022. Il doit devenir le plus grand terminal automatisé du monde vers 2040. En 2025, la cité-État a déplacé **44,7 millions** de conteneurs, pour 6 millions d’habitants.",
+ "mots": {
+  "littoralisation": {
+   "mot": "Littoralisation",
+   "def": "Concentration des hommes et des activités sur les littoraux."
+  },
+  "facade": {
+   "mot": "Façade maritime",
+   "def": "Ensemble de ports proches, qui relient une région au reste du monde."
+  },
+  "hinterland": {
+   "mot": "Arrière-pays",
+   "def": "Territoire qu’un port dessert à l’intérieur des terres."
+  },
+  "transbordement": {
+   "mot": "Transbordement",
+   "def": "Passage d’un conteneur d’un navire à un autre."
+  },
+  "evp": {
+   "mot": "EVP",
+   "def": "Équivalent vingt pieds : unité qui compte les conteneurs, d’environ six mètres de long."
+  },
+  "logistique": {
+   "mot": "Logistique",
+   "def": "Organisation du transport, du stockage et de la livraison."
+  },
+  "immateriel": {
+   "mot": "Flux immatériels",
+   "def": "Circulation d’informations, de données et d’argent."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1965",
+   "texte": "Indépendance de Singapour"
+  },
+  {
+   "date": "1988",
+   "texte": "Pose du premier câble transatlantique en fibre optique"
+  },
+  {
+   "date": "2010",
+   "texte": "Shanghai devient le premier port à conteneurs"
+  },
+  {
+   "date": "2022",
+   "texte": "Ouverture du port de Tuas"
+  },
+  {
+   "date": "2025",
+   "texte": "Plus d’un milliard de conteneurs manutentionnés dans le monde"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Vers la mer",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Environ 80 % des marchandises, en volume, voyagent par bateau. C’est lent, mais très bon marché. Les industries lourdes, comme l’acier ou le raffinage, se sont donc installées près des ports. ==La [[littoralisation|littoralisation]] rapproche les usines des matières premières importées et des clients lointains.=="
+    },
+    {
+     "type": "barres",
+     "titre": "Les cinq premiers ports à conteneurs en 2025",
+     "lignes": [
+      {
+       "nom": "Shanghai",
+       "valeur": 55.1
+      },
+      {
+       "nom": "Singapour",
+       "valeur": 44.7
+      },
+      {
+       "nom": "Ningbo-Zhoushan",
+       "valeur": 43.9
+      },
+      {
+       "nom": "Shenzhen",
+       "valeur": 35.4
+      },
+      {
+       "nom": "Qingdao",
+       "valeur": 32.9
+      }
+     ],
+     "source": "Autorités portuaires.",
+     "unite": "En millions d’EVP"
+    },
+    {
+     "type": "p",
+     "texte": "On compte les conteneurs en [[EVP|evp]]. Six des dix premiers ports sont chinois. Ils forment la première [[façade maritime|facade]] du monde. En Europe, la rangée nord, du Havre à Hambourg, joue ce rôle, avec Rotterdam en tête. Un port n’est rien sans son [[arrière-pays|hinterland]] : fleuves, voies ferrées, autoroutes."
+    },
+    {
+     "type": "figure",
+     "titre": "Les grands ports et les passages obligés",
+     "src": "assets/lecons/1re/ports-2025.svg",
+     "alt": "Planisphère des principaux ports à conteneurs. Les plus gros sont en Chine et à Singapour. Quatre passages stratégiques sont indiqués : Malacca, Suez, Panama et Gibraltar.",
+     "credit": "Taille des cercles proportionnelle au trafic de 2025. Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "Port à conteneurs"
+      },
+      {
+       "couleur": "#B0463B",
+       "texte": "Passage stratégique"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi Singapour a-t-elle un trafic aussi énorme ?",
+       "Elle se trouve au débouché du détroit de Malacca, entre l’océan Indien et l’Asie de l’Est. La plupart des conteneurs ne font que changer de navire : c’est le [[transbordement|transbordement]]."
+      ],
+      [
+       "Que risque le commerce mondial si un passage se ferme ?",
+       "Des détours de milliers de kilomètres, des retards et des prix plus élevés. C’est arrivé en mer Rouge à partir de la fin de 2023, à cause d’attaques contre des navires."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Vers les grandes villes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les bureaux, les laboratoires et les services rares s’installent dans les métropoles. On y trouve des diplômés, des clients et des transports rapides. ==La [[logistique|logistique]] cherche de l’espace, la décision cherche des cerveaux : l’une va en périphérie, l’autre au centre.=="
+    },
+    {
+     "type": "p",
+     "texte": "Les plus gagnants cumulent les deux atouts, la mer et la ville : Shanghai, Tokyo, New York, Hong Kong, Singapour. **Singapour** a commencé par assembler des radios dans les années 1960. Elle raffine ensuite du pétrole, puis devient une place financière et un centre de recherche. À chaque étape, l’État a formé la population et attiré les firmes."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Avec Internet, l’endroit où l’on produit n’a plus d’importance.",
+     "verdict": "Au contraire, il compte toujours autant.",
+     "texte": "Un message fait le tour du monde en un instant, mais il passe par des lieux bien réels. Plus de 95 % des échanges numériques entre continents empruntent des câbles posés au fond des mers. Les centres de données cherchent de l’électricité, du froid et un bon réseau. Ils se groupent en Virginie, près de Francfort ou autour de Paris."
+    }
+   ]
+  },
+  {
+   "titre": "Des flux qui relient tout, et qui fragilisent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Trois sortes de flux font tenir l’ensemble : les marchandises, les capitaux, et les [[flux immatériels|immateriel]]. Une pièce de voiture peut passer trois fois la même frontière avant d’être montée. ==Plus la production est découpée, plus elle dépend des transports.=="
+    },
+    {
+     "type": "p",
+     "texte": "Cette organisation est efficace, mais fragile. En 2021, la pénurie de puces a arrêté des usines d’automobiles dans le monde entier. Les ports polluent, les littoraux se couvrent de béton, les dockers sont remplacés par des automates. Le niveau de la mer, lui, monte."
+    },
+    {
+     "type": "cas",
+     "titre": "Faut-il agrandir le port ?",
+     "texte": "Une ville portuaire veut gagner 200 hectares sur la mer pour accueillir des navires géants. Elle promet 3 000 emplois. Des pêcheurs craignent pour leurs zones de pêche. Une association veut protéger une vasière, où des milliers d’oiseaux se nourrissent.",
+     "question": "Quels acteurs doivent être entendus, et quelles questions leur poser ?",
+     "reponse": "L’autorité portuaire et les armateurs : y aura-t-il assez de trafic ? Les pêcheurs : quelles pertes, quelle compensation ? Les habitants : quels emplois, quel bruit, quels camions ? Les scientifiques : quels effets sur les courants et les oiseaux ? L’État tranche, après une enquête publique. On peut réduire le projet, ou recréer une zone humide ailleurs."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "80 % des marchandises passent par la mer : la production se **littoralise**.",
+  "**Shanghai** (55 millions d’EVP) et **Singapour** (45 millions) dominent en 2025.",
+  "Les services de haut niveau se concentrent dans les **métropoles**.",
+  "Les données passent par des **câbles sous-marins** : le numérique a aussi sa géographie.",
+  "Une production découpée est efficace, mais **dépendante** des flux."
+ ],
+ "quiz": [
+  {
+   "question": "Quel est le premier port à conteneurs du monde en 2025 ?",
+   "reponses": [
+    "Rotterdam",
+    "Shanghai",
+    "New York"
+   ],
+   "bonne": 1,
+   "explication": "Il traite 55 millions d’EVP."
+  },
+  {
+   "question": "Qu’est-ce que le transbordement ?",
+   "reponses": [
+    "Le changement de navire d’un conteneur",
+    "La vidange d’un pétrolier",
+    "La construction d’un port"
+   ],
+   "bonne": 0,
+   "explication": "C’est la spécialité de Singapour."
+  },
+  {
+   "question": "Par où passent la plupart des données entre continents ?",
+   "reponses": [
+    "Par les satellites",
+    "Par les avions",
+    "Par des câbles sous la mer"
+   ],
+   "bonne": 2,
+   "explication": "Plus de 95 % des échanges."
+  },
+  {
+   "question": "Que recherche surtout un centre de décision ?",
+   "reponses": [
+    "Un grand terrain bon marché",
+    "Des diplômés et des services rares",
+    "Une mine à proximité"
+   ],
+   "bonne": 1,
+   "explication": "Il s’installe donc dans une métropole."
+  }
+ ],
+ "ecrire": "« Le monde de la production est un archipel. » Explique cette image avec trois exemples : un port, une métropole et un flux.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Une diversification des espaces et des acteurs de la production », classe de 1re.",
+  "Maritime and Port Authority of Singapore, bilan 2025.",
+  "Shanghai International Port Group et autorités portuaires, trafics 2025.",
+  "CNUCED, Étude sur les transports maritimes.",
+  "Department of Statistics Singapore, population en juin 2026."
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "id": "chine-recompositions",
+ "classe": "1re",
+ "matiere": "geographie",
+ "theme": "La Chine : des recompositions spatiales multiples",
+ "titre": "La Chine : urbanisation, littoralisation, mutations des campagnes",
+ "resume": "Des villes surgies en vingt ans, des trains à 350 km/h, des villages qui vendent en ligne : la carte de la Chine se redessine.",
+ "question": "Comment la Chine réorganise-t-elle ses espaces ?",
+ "accroche": "**Thames Town, près de Shanghai.** Cabines téléphoniques rouges, église de pierre, statue de Churchill : on se croirait en Angleterre. Pourtant, le centre de Shanghai n’est qu’à une trentaine de kilomètres. Ce quartier, achevé en **2006** dans la ville nouvelle de **Songjiang**, devait loger 10 000 habitants. Longtemps presque vide, il a trouvé un autre métier. Chaque jour, des dizaines de couples viennent y faire leurs photos de mariage.",
+ "mots": {
+  "urbain": {
+   "mot": "Taux d’urbanisation",
+   "def": "Part de la population qui vit en ville."
+  },
+  "municipalite": {
+   "mot": "Municipalité",
+   "def": "En Chine, grande unité administrative autour d’une ville. Elle comprend aussi des campagnes."
+  },
+  "nouvelle": {
+   "mot": "Ville nouvelle",
+   "def": "Ville créée par décision politique, pour soulager une métropole."
+  },
+  "grappe": {
+   "mot": "Grappe de villes",
+   "def": "Grande région urbaine formée de plusieurs métropoles reliées, que l’État veut développer ensemble."
+  },
+  "fantome": {
+   "mot": "Ville fantôme",
+   "def": "Quartier neuf resté vide, faute d’habitants ou d’acheteurs."
+  },
+  "routes": {
+   "mot": "Nouvelles routes de la soie",
+   "def": "Programme chinois de ports, voies ferrées et routes à travers le monde, lancé en 2013."
+  },
+  "ecommerce": {
+   "mot": "Village Taobao",
+   "def": "Village où une grande partie des habitants vend ses produits en ligne."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1990",
+   "texte": "Début de la construction de Pudong, à Shanghai"
+  },
+  {
+   "date": "2008",
+   "texte": "Première ligne à 350 km/h, Pékin-Tianjin"
+  },
+  {
+   "date": "2011",
+   "texte": "La population urbaine dépasse la population rurale"
+  },
+  {
+   "date": "2013",
+   "texte": "Lancement des « nouvelles routes de la soie »"
+  },
+  {
+   "date": "2025",
+   "texte": "68 % de citadins, 50 400 km de lignes à grande vitesse"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Le plus grand chantier urbain de l’histoire",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1978**, le [[taux d’urbanisation|urbain]] est de 18 %. En **2025**, il atteint 68 %. Cela représente environ 780 millions de citadins de plus. ==Aucun pays n’a jamais construit autant de villes en si peu de temps.== Métros, tours et périphériques poussent partout, dessinés par l’État et les autorités locales."
+    },
+    {
+     "type": "p",
+     "texte": "Pour desserrer **Shanghai**, on bâtit des [[villes nouvelles|nouvelle]] autour du centre, comme Songjiang ou Lingang. Au sud de Pékin, **Xiong’an** doit accueillir des universités et des sièges d’entreprises publiques. Elle compte environ 1,4 million d’habitants fin 2025. Tout n’est pas un succès : certaines [[villes fantômes|fantome]] sont restées vides des années."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Chongqing est la ville la plus peuplée du monde.",
+     "verdict": "C’est un piège de vocabulaire.",
+     "texte": "On lit souvent « 32 millions d’habitants ». Mais la [[municipalité|municipalite]] de Chongqing est presque aussi grande que l’Autriche. Elle comprend des montagnes, des villages et des rizières. La ville elle-même compte environ dix millions d’habitants. Avant de comparer deux villes, vérifie toujours leurs limites."
+    }
+   ]
+  },
+  {
+   "titre": "Du littoral vers l’intérieur",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La côte reste la vitrine du pays. Les plus grands ports à conteneurs du monde s’y suivent. Trois [[grappes de villes|grappe]] dominent : autour de Pékin et Tianjin, autour de Shanghai, et dans le delta des Perles, de Canton à Hong Kong. Cette dernière réunit plus de 85 millions d’habitants."
+    },
+    {
+     "type": "figure",
+     "titre": "L’organisation du territoire chinois",
+     "src": "assets/lecons/1re/chine-organisation.svg",
+     "alt": "Carte de la Chine. Trois grandes régions urbaines sur le littoral, un axe le long du Yangzi jusqu’à Chongqing, des axes ferroviaires vers l’ouest et l’Asie centrale.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#B0463B",
+       "texte": "Grandes régions urbaines"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "Axe du Yangzi"
+      },
+      {
+       "couleur": "#8D2F86",
+       "texte": "Routes de la soie"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi le Yangzi est-il un axe majeur ?",
+       "De grands navires le remontent sur plus de 2 000 kilomètres. Il relie Shanghai, Nankin, Wuhan et Chongqing : la mer pénètre ainsi l’intérieur du pays."
+      ],
+      [
+       "Où sont les vides ?",
+       "À l’ouest : Tibet, Xinjiang, déserts et hautes montagnes. Ces régions couvrent la moitié du pays, mais abritent très peu d’habitants."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Depuis **2008**, le pays a posé 50 400 kilomètres de lignes à grande vitesse, plus que tout le reste du monde. Elles rapprochent la côte et l’intérieur. Vers l’ouest, les [[nouvelles routes de la soie|routes]] envoient des trains jusqu’en Allemagne. ==La Chine utilise les transports pour tenir ensemble un territoire grand comme l’Europe.== Au **Xinjiang**, ce contrôle est aussi policier : l’ONU a dénoncé en 2022 de graves violations des droits des Ouïghours."
+    }
+   ]
+  },
+  {
+   "titre": "Des campagnes bouleversées",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Près d’un tiers des Chinois restent ruraux, soit plus de 450 millions de personnes. Les jeunes partent, les parcelles se regroupent, les serres remplacent les rizières près des villes. Les citadins mangent plus de viande, de lait et de fruits. Les campagnes s’adaptent à leurs assiettes."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le village des costumes",
+     "texte": "Daiji, dans le Shandong, était l’un des villages pauvres du comté de Cao. Vers 2010, un couple y vend en ligne quelques costumes pour photographes. Les voisins imitent. Quelques années plus tard, la région fournit une bonne part des costumes de scène du pays, puis des robes traditionnelles. Des machines à coudre tournent dans les cuisines. On compte des milliers de ces [[villages Taobao|ecommerce]], du nom d’un site de vente.",
+     "fiabilite": "Fait établi, étudié par la Banque mondiale. Le succès dépend aussi de bonnes routes et d’aides publiques."
+    },
+    {
+     "type": "p",
+     "texte": "D’autres villages misent sur le tourisme. Des rizières en terrasses du Yunnan attirent les photographes, des maisons anciennes deviennent des hôtels. Mais beaucoup de hameaux de montagne sont abandonnés ou déplacés par l’État. ==Les campagnes chinoises connaissent les mêmes divisions que celles de l’Europe, mais dix fois plus vite.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Partir ou rester ?",
+     "texte": "Li Na a 22 ans. Elle vient d’un village du Henan. Une usine de téléphones s’est installée à Zhengzhou, à deux heures de bus. Shanghai paie mieux, mais elle n’y aurait pas de hukou. Au village, sa cousine vend des champignons en ligne.",
+     "question": "Que gagne-t-elle et que perd-elle dans chaque cas ?",
+     "reponse": "À Shanghai : un salaire élevé, mais des loyers énormes et moins de droits. À Zhengzhou : un bon compromis, proche de sa famille, dans une ville de l’intérieur en plein essor. Au village : peu de dépenses et de l’autonomie, mais un revenu incertain. Son choix résume les recompositions du pays : littoral, intérieur, campagne."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "De **18 %** de citadins en 1978 à **68 %** en 2025 : une urbanisation éclair.",
+  "Trois grandes **régions urbaines** : Pékin, Shanghai, delta des Perles.",
+  "La production se **littoralise**, puis gagne l’intérieur par le **Yangzi** et le rail.",
+  "Les **campagnes** se vident, se modernisent ou se tournent vers le tourisme et la vente en ligne.",
+  "Attention aux chiffres : une **municipalité** chinoise n’est pas une ville."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi Chongqing n’est-elle pas la ville la plus peuplée du monde ?",
+   "reponses": [
+    "Elle est abandonnée",
+    "Ses limites englobent de vastes campagnes",
+    "Elle n’est pas en Chine"
+   ],
+   "bonne": 1,
+   "explication": "La municipalité est presque aussi grande que l’Autriche."
+  },
+  {
+   "question": "Quelle part des Chinois vit en ville en 2025 ?",
+   "reponses": [
+    "18 %",
+    "68 %",
+    "95 %"
+   ],
+   "bonne": 1,
+   "explication": "Le seuil de 50 % a été franchi en 2011."
+  },
+  {
+   "question": "Que devait faire la ville nouvelle de Songjiang ?",
+   "reponses": [
+    "Remplacer Pékin",
+    "Accueillir des touristes anglais",
+    "Soulager le centre de Shanghai"
+   ],
+   "bonne": 2,
+   "explication": "Thames Town en est un quartier."
+  },
+  {
+   "question": "Qu’est-ce qu’un village Taobao ?",
+   "reponses": [
+    "Un village tourné vers la vente en ligne",
+    "Un village interdit aux voitures",
+    "Un village englouti par un barrage"
+   ],
+   "bonne": 0,
+   "explication": "Taobao est un grand site chinois de vente."
+  }
+ ],
+ "ecrire": "Bilan de l’année : choisis deux notions parmi métropolisation, littoralisation, système productif, multifonctionnalité. Montre avec des exemples précis qu’on les retrouve à la fois en Chine et en France.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « La Chine, des recompositions spatiales multiples », classe de 1re.",
+  "Bureau national des statistiques de Chine, communiqué du 28 février 2026.",
+  "China State Railway, bilan de l’année 2025.",
+  "Haut-Commissariat des Nations unies aux droits de l’homme, évaluation sur le Xinjiang, 31 août 2022.",
+  "Banque mondiale et Alibaba, « E-commerce Development: Experience from China », 2019."
+ ]
+}

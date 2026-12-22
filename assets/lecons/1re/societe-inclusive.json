@@ -1,0 +1,200 @@
+{
+ "id": "societe-inclusive",
+ "classe": "1re",
+ "matiere": "emc",
+ "theme": "Cohésion et diversité dans une société démocratique",
+ "titre": "Lutter contre les discriminations, construire une société inclusive",
+ "resume": "Tous égaux devant la loi, oui. Mais devant un recruteur, un propriétaire ou une marche d’escalier ?",
+ "question": "Comment passer de l’égalité des droits à l’égalité réelle ?",
+ "accroche": "**Paris, 1939.** Des étudiants antillais apprennent qu’un établissement refuse les clients noirs. Comment le prouver ? D’après le livret du ministère, ils envoient d’abord des étudiants noirs, puis des blancs, et comparent l’accueil. Soixante ans plus tard, des associations reprendront cette méthode sous un nom anglais : le **testing**. Le droit finira par l’admettre comme preuve. Pour combattre une injustice, il faut d’abord la rendre visible.",
+ "mots": {
+  "discrimination": {
+   "mot": "Discrimination",
+   "def": "Traitement moins favorable d’une personne, à cause d’un critère interdit par la loi, comme l’origine, le sexe ou le handicap."
+  },
+  "testing": {
+   "mot": "Testing",
+   "def": "Envoi de candidatures semblables sauf sur un point, pour repérer une différence de traitement."
+  },
+  "indirecte": {
+   "mot": "Discrimination indirecte",
+   "def": "Règle qui semble neutre mais désavantage en fait un groupe."
+  },
+  "inclusion": {
+   "mot": "Inclusion",
+   "def": "Transformer la société pour que chacun y ait sa place, tel qu’il est."
+  },
+  "accessibilite": {
+   "mot": "Accessibilité",
+   "def": "Possibilité pour tous d’utiliser un lieu, un service ou un site internet."
+  },
+  "defenseur": {
+   "mot": "Défenseur des droits",
+   "def": "Autorité indépendante que chacun peut saisir gratuitement."
+  },
+  "stereotype": {
+   "mot": "Stéréotype",
+   "def": "Idée toute faite sur un groupe de personnes."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1972",
+   "texte": "Loi Pleven contre le racisme"
+  },
+  {
+   "date": "1987",
+   "texte": "6 % d’emplois pour les personnes handicapées"
+  },
+  {
+   "date": "2004",
+   "texte": "Loi sur les signes religieux à l’école publique"
+  },
+  {
+   "date": "2005",
+   "texte": "Loi pour l’égalité des droits des personnes handicapées"
+  },
+  {
+   "date": "2011",
+   "texte": "Création du Défenseur des droits"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Ce que dit la loi",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Tout traitement différent n’est pas une [[discrimination|discrimination]]. Refuser un candidat qui n’a pas le diplôme demandé est légal. Pour qu’il y ait discrimination, il faut trois éléments : un traitement moins favorable, un critère interdit, un domaine prévu par la loi, comme l’emploi, le logement ou l’école. ==La loi française reconnaît plus de vingt critères de discrimination, dont l’origine, le sexe, le handicap, l’âge et l’orientation sexuelle.=="
+    },
+    {
+     "type": "p",
+     "texte": "Elle peut aussi être [[indirecte|indirecte]]. Une entreprise supprime une prime aux salariés à temps partiel. La règle semble la même pour tous. Mais la plupart des temps partiels sont des femmes : ce sont elles qui perdent. La peine peut atteindre trois ans de prison et 45 000 euros d’amende."
+    },
+    {
+     "type": "cas",
+     "titre": "Discrimination ou pas ?",
+     "texte": "Trois situations. A : un propriétaire refuse un locataire à cause de son nom. B : un club de basket choisit les joueurs les plus adroits. C : un restaurant refuse une cliente avec son chien guide.",
+     "question": "Laquelle ou lesquelles sont interdites ?",
+     "reponse": "A et C. En A, l’origine supposée est un critère interdit. En C, la loi impose d’accueillir les chiens guides, car le refus vise une personne handicapée. En B, le choix repose sur la compétence sportive : c’est une sélection légale."
+    }
+   ]
+  },
+  {
+   "titre": "Mesurer pour agir",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **2019-2020**, 18 % des personnes de 18 à 49 ans déclarent avoir subi des discriminations au cours des cinq dernières années. C’était 14 % dix ans plus tôt. Cette hausse peut avoir deux causes : plus de faits, ou une parole plus libre. Le [[testing|testing]] mesure autrement, en comparant des réponses réelles."
+    },
+    {
+     "type": "barres",
+     "titre": "Les réclamations pour discrimination en 2025",
+     "lignes": [
+      {
+       "nom": "Handicap",
+       "valeur": 27
+      },
+      {
+       "nom": "Origine",
+       "valeur": 18
+      }
+     ],
+     "source": "Défenseur des droits, rapport annuel 2025. Deux premiers motifs.",
+     "unite": "En % des réclamations"
+    },
+    {
+     "type": "p",
+     "texte": "Le [[Défenseur des droits|defenseur]] a reçu 6 362 réclamations de ce type en **2025**, en hausse de 12 %. Plus de la moitié concernent l’emploi. Il peut enquêter, chercher un accord, ou appuyer la victime devant un juge. ==Une victime de discrimination peut saisir gratuitement le Défenseur des droits, même si elle est mineure.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les stéréotypes, on n’y peut rien.",
+     "verdict": "On peut les affaiblir.",
+     "texte": "Un [[stéréotype|stereotype]] s’installe tôt, par les images et les blagues. Mais il recule quand on le nomme, quand on rencontre vraiment les gens et quand on change les règles. Des orchestres ont fait passer des auditions derrière un rideau : le jury n’entendait que la musique. L’effet exact est discuté, mais l’idée a fait son chemin."
+    }
+   ]
+  },
+  {
+   "titre": "De l’intégration à l’inclusion",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Longtemps, on a demandé aux personnes différentes de s’adapter. L’[[inclusion|inclusion]] renverse la question : que doit changer la société ? Une rampe à la place d’une marche aide la personne en fauteuil, mais aussi la poussette et le livreur. ==Dans une société inclusive, on ne demande pas à la personne d’entrer dans le moule, on change le moule.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le trottoir de Berkeley",
+     "texte": "Au début des années 1970, en Californie, des étudiants en fauteuil roulant réclament des trottoirs abaissés aux carrefours. On raconte que certains militants en ont cassé la nuit, à coups de masse, pour y couler leurs propres rampes. La ville finit par accepter. Aujourd’hui, ces bordures servent aux valises, aux vélos et aux enfants. Des chercheurs parlent d’« effet trottoir » : une mesure prise pour quelques-uns profite à tous.",
+     "fiabilite": "Les rampes et la lutte des étudiants sont établies. L’épisode des coups de masse est sans doute exagéré, selon un témoin de l’époque."
+    },
+    {
+     "type": "p",
+     "texte": "En France, la loi impose **6 %** de travailleurs handicapés dans les entreprises d’au moins 20 salariés. En **2024**, un tiers environ y parvient directement. Les autres paient une contribution. Depuis **2005**, l’école doit accueillir les élèves handicapés. Leur nombre a environ triplé, mais les accompagnants manquent, et l’[[accessibilité|accessibilite]] des bâtiments a pris du retard."
+    },
+    {
+     "type": "p",
+     "texte": "**Et la laïcité ?** Elle est aussi un outil d’inclusion. L’État ne favorise aucune religion, il protège la liberté de croire ou de ne pas croire. À l’école publique, la loi de **2004** interdit aux élèves les signes religieux ostensibles. Dans la rue, la règle est la liberté. ==La laïcité ne demande pas d’effacer ses convictions, elle fixe un cadre commun à toutes.== Ses limites sont régulièrement débattues, et tranchées par le juge."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Discrimination = **traitement défavorable** + **critère interdit** + **domaine prévu par la loi**.",
+  "Elle peut être directe ou **indirecte**.",
+  "Le **testing** et les enquêtes servent à la mesurer et à la prouver.",
+  "Le **Défenseur des droits** peut être saisi gratuitement par tous.",
+  "L’**inclusion** change la société, et pas seulement la personne."
+ ],
+ "quiz": [
+  {
+   "question": "Laquelle de ces situations est une discrimination ?",
+   "reponses": [
+    "Refuser un logement à cause du nom",
+    "Refuser un candidat sans permis pour un poste de chauffeur",
+    "Sélectionner les plus rapides à la course"
+   ],
+   "bonne": 0,
+   "explication": "L’origine supposée est un critère interdit."
+  },
+  {
+   "question": "Qu’est-ce que le testing ?",
+   "reponses": [
+    "Un contrôle de mathématiques",
+    "Un essai de médicament",
+    "La comparaison de l’accueil fait à des candidats semblables"
+   ],
+   "bonne": 2,
+   "explication": "Un seul point diffère entre les candidats."
+  },
+  {
+   "question": "Quel est le premier motif de réclamation en 2025 ?",
+   "reponses": [
+    "L’âge",
+    "Le handicap",
+    "La religion"
+   ],
+   "bonne": 1,
+   "explication": "Il représente 27 % des réclamations pour discrimination."
+  },
+  {
+   "question": "Quelle phrase résume l’inclusion ?",
+   "reponses": [
+    "La société s’adapte à la diversité des personnes",
+    "Chacun doit ressembler aux autres",
+    "Les différences doivent rester à la maison"
+   ],
+   "bonne": 0,
+   "explication": "C’est ce qui la distingue de l’intégration."
+  }
+ ],
+ "ecrire": "Observe ton lycée avec les yeux d’une personne en fauteuil, malvoyante ou qui parle mal français. Note deux obstacles et propose, pour chacun, une solution réaliste.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique, classe de première (BO du 13 juin 2024).",
+  "Livret d’accompagnement Éduscol de l’enseignement moral et civique, classe de première. L’épisode de 1939 en est tiré.",
+  "Code pénal, articles 225-1 à 225-4.",
+  "Insee et Ined, enquête Trajectoires et Origines 2 (2019-2020).",
+  "Défenseur des droits, rapport annuel d’activité 2025."
+ ]
+}

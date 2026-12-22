@@ -1350,6 +1350,364 @@
       "resume": "Vivre dans un environnement sain est un droit. Le protéger est un devoir. Pour qui ?",
       "minutes": 6,
       "evenements": []
+    },
+    {
+      "id": "revolution-nation",
+      "classe": "1re",
+      "matiere": "histoire",
+      "theme": "L’Europe face aux révolutions",
+      "titre": "La Révolution française : la nation prend le pouvoir",
+      "resume": "En dix ans, des sujets deviennent des citoyens, et la souveraineté passe du roi à la nation. Au prix de conflits violents.",
+      "minutes": 6,
+      "evenements": [
+        "p1_1",
+        "p1_14",
+        "p1_15",
+        "p1_2",
+        "p1_10",
+        "p1_9",
+        "p1_13"
+      ]
+    },
+    {
+      "id": "napoleon-nation",
+      "classe": "1re",
+      "matiere": "histoire",
+      "theme": "L’Europe face aux révolutions",
+      "titre": "Napoléon Bonaparte : héritier ou fossoyeur de la Révolution ?",
+      "resume": "Un général garde l’égalité, supprime la liberté et exporte la Révolution. En face, d’autres nations se réveillent.",
+      "minutes": 5,
+      "evenements": [
+        "p1_3",
+        "p1_11",
+        "p1_4",
+        "p1_5"
+      ]
+    },
+    {
+      "id": "europe-1815-1848",
+      "classe": "1re",
+      "matiere": "histoire",
+      "theme": "L’Europe face aux révolutions",
+      "titre": "L’Europe entre restauration et révolution (1815-1848)",
+      "resume": "Les rois veulent effacer la Révolution. Les idées de liberté et de nation reviennent par les barricades.",
+      "minutes": 5,
+      "evenements": [
+        "p1_6",
+        "p1_12",
+        "p1_7",
+        "p1_8"
+      ]
+    },
+    {
+      "id": "seconde-republique-empire",
+      "classe": "1re",
+      "matiere": "histoire",
+      "theme": "La France dans l’Europe des nationalités : politique et société (1848-1871)",
+      "titre": "La difficile entrée dans l’âge démocratique (1848-1870)",
+      "resume": "Tous les hommes votent. Et ils élisent celui qui va supprimer la République.",
+      "minutes": 5,
+      "evenements": [
+        "p2_1",
+        "p2_11",
+        "p2_12",
+        "p2_13",
+        "p2_2",
+        "p2_3"
+      ]
+    },
+    {
+      "id": "industrialisation-france",
+      "classe": "1re",
+      "matiere": "histoire",
+      "theme": "La France dans l’Europe des nationalités : politique et société (1848-1871)",
+      "titre": "L’industrialisation de la France sous le Second Empire",
+      "resume": "Des rails, des banques, un Paris tout neuf. Et des ouvriers qui obtiennent, enfin, le droit de faire grève.",
+      "minutes": 5,
+      "evenements": [
+        "p2_14",
+        "p2_4",
+        "p2_15"
+      ]
+    },
+    {
+      "id": "france-nouveaux-etats",
+      "classe": "1re",
+      "matiere": "histoire",
+      "theme": "La France dans l’Europe des nationalités : politique et société (1848-1871)",
+      "titre": "La France et la naissance de l’Italie et de l’Allemagne",
+      "resume": "Napoléon III aide l’Italie à s’unir et gagne deux provinces. L’Allemagne s’unit contre lui, et il perd tout.",
+      "minutes": 5,
+      "evenements": [
+        "p2_5",
+        "p2_16",
+        "p2_6",
+        "p2_7",
+        "p2_8",
+        "p2_9"
+      ]
+    },
+    {
+      "id": "projet-republicain",
+      "classe": "1re",
+      "matiere": "histoire",
+      "theme": "La Troisième République avant 1914 : un régime politique, un empire colonial",
+      "titre": "La IIIe République : mettre en œuvre le projet républicain",
+      "resume": "Née d’une défaite, la République s’installe par des lois, des écoles et des fêtes. Elle vacille, mais tient.",
+      "minutes": 5,
+      "evenements": [
+        "p2_10",
+        "p3_1",
+        "p3_12",
+        "p3_2",
+        "p3_3",
+        "p3_4",
+        "p3_13",
+        "p3_8",
+        "p3_10"
+      ]
+    },
+    {
+      "id": "societe-1914",
+      "classe": "1re",
+      "matiere": "histoire",
+      "theme": "La Troisième République avant 1914 : un régime politique, un empire colonial",
+      "titre": "La société française jusqu’en 1914 : permanences et mutations",
+      "resume": "La tour Eiffel et le métro d’un côté, la charrue et la troupe face aux grévistes de l’autre.",
+      "minutes": 5,
+      "evenements": [
+        "p3_17",
+        "p3_6",
+        "p3_7",
+        "p3_9",
+        "p3_16"
+      ]
+    },
+    {
+      "id": "metropole-colonies",
+      "classe": "1re",
+      "matiere": "histoire",
+      "theme": "La Troisième République avant 1914 : un régime politique, un empire colonial",
+      "titre": "Métropole et colonies avant 1914",
+      "resume": "La République des droits de l’homme gouverne par la force des millions de sujets sans droits.",
+      "minutes": 5,
+      "evenements": [
+        "p3_14",
+        "p3_5",
+        "p3_15",
+        "p3_18"
+      ]
+    },
+    {
+      "id": "embrasement-mondial",
+      "classe": "1re",
+      "matiere": "histoire",
+      "theme": "La Première Guerre mondiale : le « suicide de l’Europe » et la fin des empires européens",
+      "titre": "1914-1918 : un embrasement mondial et ses grandes étapes",
+      "resume": "On l’attendait courte. Elle dure 52 mois, s’enterre, puis gagne le monde entier.",
+      "minutes": 5,
+      "evenements": [
+        "p3_11",
+        "p4_1",
+        "p4_2",
+        "p4_9",
+        "p4_10",
+        "p4_3",
+        "p4_13",
+        "p4_4",
+        "p4_5",
+        "p4_15",
+        "p4_6"
+      ]
+    },
+    {
+      "id": "civils-guerre",
+      "classe": "1re",
+      "matiere": "histoire",
+      "theme": "La Première Guerre mondiale : le « suicide de l’Europe » et la fin des empires européens",
+      "titre": "Les civils dans la guerre : acteurs et victimes",
+      "resume": "On fabrique des obus, on soigne, on fait grève. Et, dans l’Empire ottoman, un peuple est exterminé.",
+      "minutes": 6,
+      "evenements": [
+        "p4_11",
+        "p4_12",
+        "p4_14"
+      ]
+    },
+    {
+      "id": "sortir-guerre",
+      "classe": "1re",
+      "matiere": "histoire",
+      "theme": "La Première Guerre mondiale : le « suicide de l’Europe » et la fin des empires européens",
+      "titre": "Sortir de la guerre : un nouvel ordre pour l’Europe ?",
+      "resume": "Traités, frontières, Société des Nations : on veut une paix fondée sur le droit. Elle naît fragile.",
+      "minutes": 5,
+      "evenements": [
+        "p4_7",
+        "p4_8",
+        "p4_16",
+        "p4_17"
+      ]
+    },
+    {
+      "id": "metropoles-monde",
+      "classe": "1re",
+      "matiere": "geographie",
+      "theme": "La métropolisation : un processus mondial différencié",
+      "titre": "Les métropoles dans le monde : un poids grandissant, mais inégal",
+      "resume": "Toutes les grandes villes ne sont pas des métropoles puissantes. Quelques-unes commandent, beaucoup suivent.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "metropoles-mutation",
+      "classe": "1re",
+      "matiere": "geographie",
+      "theme": "La métropolisation : un processus mondial différencié",
+      "titre": "Des métropoles inégales et en mutation",
+      "resume": "Nouveaux quartiers d’affaires, vieilles usines transformées, murs entre voisins : la ville mondiale se refait sans cesse.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "france-metropolisation",
+      "classe": "1re",
+      "matiere": "geographie",
+      "theme": "La métropolisation : un processus mondial différencié",
+      "titre": "La France : la métropolisation et ses effets",
+      "resume": "Paris domine, les métropoles régionales attirent, les villes moyennes cherchent leur place.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "production-monde",
+      "classe": "1re",
+      "matiere": "geographie",
+      "theme": "Une diversification des espaces et des acteurs de la production",
+      "titre": "Produire dans le monde : des espaces et des acteurs plus divers",
+      "resume": "Un téléphone, dix pays, des centaines d’entreprises. Où se crée la richesse, et qui la garde ?",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "littoralisation-flux",
+      "classe": "1re",
+      "matiere": "geographie",
+      "theme": "Une diversification des espaces et des acteurs de la production",
+      "titre": "Métropoles, littoraux et flux : la production se concentre et se relie",
+      "resume": "Les usines glissent vers la mer, les bureaux vers les grandes villes. Entre eux, un flot continu de conteneurs et de données.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "france-systemes-productifs",
+      "classe": "1re",
+      "matiere": "geographie",
+      "theme": "Une diversification des espaces et des acteurs de la production",
+      "titre": "La France : des systèmes productifs entre local, Europe et monde",
+      "resume": "Des vis de Haute-Savoie, des avions de Toulouse, des fusées de Guyane : tout commence quelque part.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "ruraux-monde",
+      "classe": "1re",
+      "matiere": "geographie",
+      "theme": "Les espaces ruraux : multifonctionnalité ou fragmentation ?",
+      "titre": "Les espaces ruraux dans le monde : fragmentés, mais reliés",
+      "resume": "Une ferme connectée du Middle West, un champ d’un hectare au Bihar, un village toscan plein de touristes : trois campagnes, un même monde.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "conflits-usages",
+      "classe": "1re",
+      "matiere": "geographie",
+      "theme": "Les espaces ruraux : multifonctionnalité ou fragmentation ?",
+      "titre": "Affirmer ses fonctions, partager l’espace : les conflits à la campagne",
+      "resume": "Un coq trop matinal, un barrage, une mine, un parc : à la campagne aussi, l’espace est disputé.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "france-ruraux",
+      "classe": "1re",
+      "matiere": "geographie",
+      "theme": "Les espaces ruraux : multifonctionnalité ou fragmentation ?",
+      "titre": "La France : des espaces ruraux multifonctionnels",
+      "resume": "Un tiers des Français vit à la campagne. Mais il n’y a pas une France rurale, il y en a plusieurs.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "chine-developpement",
+      "classe": "1re",
+      "matiere": "geographie",
+      "theme": "La Chine : des recompositions spatiales multiples",
+      "titre": "La Chine : développement et inégalités",
+      "resume": "En quarante ans, un pays rural et pauvre est devenu l’atelier du monde. Mais tous les Chinois n’ont pas pris le même train.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "chine-ressources",
+      "classe": "1re",
+      "matiere": "geographie",
+      "theme": "La Chine : des recompositions spatiales multiples",
+      "titre": "La Chine : des ressources et des environnements sous pression",
+      "resume": "Premier pollueur et champion du solaire, assoiffée au nord et inondée au sud : la Chine concentre tous les défis.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "chine-recompositions",
+      "classe": "1re",
+      "matiere": "geographie",
+      "theme": "La Chine : des recompositions spatiales multiples",
+      "titre": "La Chine : urbanisation, littoralisation, mutations des campagnes",
+      "resume": "Des villes surgies en vingt ans, des trains à 350 km/h, des villages qui vendent en ligne : la carte de la Chine se redessine.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "cohesion-sociale",
+      "classe": "1re",
+      "matiere": "emc",
+      "theme": "Cohésion et diversité dans une société démocratique",
+      "titre": "La cohésion sociale à l’épreuve des inégalités",
+      "resume": "Qu’est-ce qui tient ensemble 69 millions de personnes qui ne se connaissent pas ?",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "societe-inclusive",
+      "classe": "1re",
+      "matiere": "emc",
+      "theme": "Cohésion et diversité dans une société démocratique",
+      "titre": "Lutter contre les discriminations, construire une société inclusive",
+      "resume": "Tous égaux devant la loi, oui. Mais devant un recruteur, un propriétaire ou une marche d’escalier ?",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "republique-nation",
+      "classe": "1re",
+      "matiere": "emc",
+      "theme": "Cohésion et diversité dans une société démocratique",
+      "titre": "La République et la Nation : unité et diversité",
+      "resume": "Une lettre dans un prénom, une langue à la mairie, une île qui veut l’autonomie : jusqu’où la République peut-elle varier ?",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "defense-numerique",
+      "classe": "1re",
+      "matiere": "emc",
+      "theme": "Cohésion et diversité dans une société démocratique",
+      "titre": "Défense et sécurité nationale dans une société numérique",
+      "resume": "Un hôpital à l’arrêt sans un coup de feu. La défense passe aussi par nos écrans.",
+      "minutes": 5,
+      "evenements": []
     }
   ]
 }

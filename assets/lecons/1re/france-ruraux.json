@@ -1,0 +1,266 @@
+{
+ "id": "france-ruraux",
+ "classe": "1re",
+ "matiere": "geographie",
+ "theme": "Les espaces ruraux : multifonctionnalité ou fragmentation ?",
+ "titre": "La France : des espaces ruraux multifonctionnels",
+ "resume": "Un tiers des Français vit à la campagne. Mais il n’y a pas une France rurale, il y en a plusieurs.",
+ "question": "Les campagnes françaises sont-elles en déclin ou en renouveau ?",
+ "accroche": "**Laguiole, Aveyron, 1987.** Le célèbre couteau du village ne se fabrique presque plus ici, mais à Thiers, ou plus loin encore. Une poignée d’habitants ouvre alors une manufacture. Le designer Philippe Starck plante sur le toit une lame géante, dressée vers le ciel. Aujourd’hui, ce bourg de 1 200 habitants compte plusieurs couteliers, une fromagerie, un restaurant réputé et des milliers de visiteurs. À 1 000 mètres d’altitude, loin de tout, il exporte dans le monde.",
+ "mots": {
+  "rurale": {
+   "mot": "Commune rurale",
+   "def": "Pour l’Insee, commune peu dense ou très peu dense."
+  },
+  "pac": {
+   "mot": "PAC",
+   "def": "Politique agricole commune : politique de l’Union européenne qui soutient les agriculteurs depuis 1962."
+  },
+  "exode": {
+   "mot": "Exode rural",
+   "def": "Départ massif des habitants des campagnes vers les villes."
+  },
+  "residentiel": {
+   "mot": "Économie résidentielle",
+   "def": "Emplois créés par la présence d’habitants, de retraités ou de touristes : commerces, bâtiment, soins."
+  },
+  "enclavement": {
+   "mot": "Enclavement",
+   "def": "Situation d’un territoire mal relié aux autres."
+  },
+  "desert": {
+   "mot": "Désert médical",
+   "def": "Zone où il est difficile de trouver un médecin."
+  },
+  "aop": {
+   "mot": "AOP",
+   "def": "Appellation d’origine protégée : signe européen qui garantit l’origine et la recette d’un produit."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1962",
+   "texte": "Début de la politique agricole commune"
+  },
+  {
+   "date": "1967",
+   "texte": "Création des parcs naturels régionaux"
+  },
+  {
+   "date": "Vers 1975",
+   "texte": "Fin de l’exode rural dans l’ensemble du pays"
+  },
+  {
+   "date": "2023",
+   "texte": "349 600 exploitations agricoles"
+  },
+  {
+   "date": "2028",
+   "texte": "Début prévu d’une nouvelle PAC"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des campagnes qui ne se vident plus",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Avec la définition de l’Insee, 88 % des communes sont des [[communes rurales|rurale]]. Elles réunissent un tiers des habitants. L’[[exode rural|exode]] a duré plus d’un siècle, puis il s’est arrêté dans les années **1970**. Depuis, la population rurale augmente dans son ensemble, surtout près des villes et sur les littoraux."
+    },
+    {
+     "type": "figure",
+     "titre": "Où vivent les habitants ?",
+     "src": "assets/lecons/3e/densites.svg",
+     "alt": "Carte de France des densités par département. Les plus faibles forment une bande des Ardennes aux Landes, avec les Alpes du Sud et la Corse.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Données : Insee, recensement 2023.",
+     "cle": [
+      {
+       "couleur": "#EDE3F4",
+       "texte": "Moins de 30 habitants par km²"
+      },
+      {
+       "couleur": "#CDB2DF",
+       "texte": "De 30 à 60"
+      },
+      {
+       "couleur": "#A67FC4",
+       "texte": "De 60 à 120"
+      },
+      {
+       "couleur": "#7D4FA3",
+       "texte": "De 120 à 300"
+      },
+      {
+       "couleur": "#512A73",
+       "texte": "Plus de 300"
+      }
+     ],
+     "questions": [
+      [
+       "Où se trouvent les campagnes les moins peuplées ?",
+       "Dans une bande qui va du nord-est au sud-ouest, dans les Alpes du Sud et en Corse."
+      ],
+      [
+       "Une carte par département montre-t-elle tout ?",
+       "Non. Elle cache les écarts à l’intérieur d’un même département : un bourg prospère peut voisiner avec des villages presque vides."
+      ]
+     ]
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois grands types de campagnes",
+     "colonnes": [
+      "Ce qui les fait vivre",
+      "Leurs difficultés"
+     ],
+     "lignes": [
+      [
+       "Périurbaines",
+       "Les actifs qui travaillent en ville",
+       "Voiture obligatoire, terres bâties"
+      ],
+      [
+       "Touristiques",
+       "Visiteurs, retraités, résidences secondaires",
+       "Logement trop cher, emplois saisonniers"
+      ],
+      [
+       "Peu denses",
+       "Agriculture, services publics, petites usines",
+       "Vieillissement, services éloignés"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "==La France n’a pas une seule campagne, mais des campagnes aux destins opposés.== Un village des Yvelines, un bourg breton et un hameau de la Creuse n’ont ni les mêmes habitants, ni les mêmes problèmes."
+    }
+   ]
+  },
+  {
+   "titre": "Une agriculture puissante, avec peu d’agriculteurs",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La France est l’un des premiers producteurs agricoles de l’Union européenne. Elle exporte du blé, du vin, du lait, du sucre. Mais le nombre d’exploitations fond : 349 600 en **2023**, contre plus d’un million vers 1990. Les fermes s’agrandissent. Beaucoup d’exploitants partiront bientôt à la retraite, et il manque des repreneurs."
+    },
+    {
+     "type": "barres",
+     "titre": "De moins en moins d’exploitations agricoles",
+     "lignes": [
+      {
+       "nom": "1988",
+       "valeur": 1017
+      },
+      {
+       "nom": "2000",
+       "valeur": 664
+      },
+      {
+       "nom": "2010",
+       "valeur": 490
+      },
+      {
+       "nom": "2023",
+       "valeur": 350
+      }
+     ],
+     "source": "Ministère de l’Agriculture, recensements agricoles et enquête 2023. Les règles de comptage ont un peu changé.",
+     "unite": "En milliers d’exploitations"
+    },
+    {
+     "type": "p",
+     "texte": "La [[PAC|pac]] verse plus de 9 milliards d’euros par an à la France, premier pays bénéficiaire. Sans elle, beaucoup d’éleveurs n’auraient presque aucun revenu. ==La politique agricole européenne décide en partie du visage des campagnes françaises.== Son budget pour les années 2028 à 2034 est en pleine négociation."
+    },
+    {
+     "type": "p",
+     "texte": "D’autres chemins existent : bio, vente à la ferme, produits protégés par une [[AOP|aop]], accueil de touristes. Ils ne remplacent pas la grande culture, mais ils font vivre des territoires où elle est impossible."
+    }
+   ]
+  },
+  {
+   "titre": "Habiter, travailler, accueillir",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "À la campagne, la plupart des actifs sont ouvriers, employés, artisans ou soignants. Beaucoup d’usines sont rurales : l’agroalimentaire breton, le meuble vendéen, la mécanique du Jura. Ailleurs, l’[[économie résidentielle|residentiel]] domine. Le pays compte près de 3,8 millions de résidences secondaires, très nombreuses à la mer, à la montagne et dans le Sud."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Les nouveaux habitants de Saint-Pierre-de-Frugie",
+     "texte": "En Dordogne, ce village de moins de 400 habitants se mourait : un seul commerce, une école fermée. À partir de 2008, le maire interdit les pesticides, restaure les sentiers, ouvre une épicerie et crée des jardins partagés. Des familles arrivent. Une école Montessori ouvre. La recette n’est pas magique. Elle demande une équipe, du temps, et des logements disponibles.",
+     "fiabilite": "Fait établi, raconté par plusieurs reportages. Les effets à long terme restent à mesurer."
+    },
+    {
+     "type": "idee",
+     "affirmation": "À la campagne, tout le monde est pauvre et loin de tout.",
+     "verdict": "C’est bien plus varié.",
+     "texte": "En 2023, 9 % des habitants des campagnes proches des villes étaient pauvres, contre 19 % dans les communes les plus denses. Mais des poches de grande pauvreté existent, par exemple dans l’Aude ou la Creuse. Et l’éloignement coûte cher : sans voiture, tout devient compliqué."
+    },
+    {
+     "type": "p",
+     "texte": "Les difficultés sont réelles. L’[[enclavement|enclavement]], le [[désert médical|desert]] et la fermeture de classes ou de gares nourrissent un sentiment d’abandon. L’État, les départements et les communes répondent par des maisons de santé, la fibre ou les espaces France services. ==La question n’est plus de sauver la campagne, mais d’y garantir les mêmes droits qu’ailleurs.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**88 %** des communes sont rurales : elles réunissent **un tiers** des habitants.",
+  "Les campagnes sont **multifonctionnelles** : agriculture, industrie, logement, tourisme, nature.",
+  "Il reste environ **350 000** exploitations, plus grandes qu’avant, aidées par la **PAC**.",
+  "Campagnes périurbaines, touristiques et peu denses ont des destins différents.",
+  "L’accès aux **services** est l’enjeu principal des espaces isolés."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle part des habitants vit dans une commune rurale ?",
+   "reponses": [
+    "Un tiers",
+    "Un dixième",
+    "Les trois quarts"
+   ],
+   "bonne": 0,
+   "explication": "Selon la grille de densité de l’Insee."
+  },
+  {
+   "question": "Que fait la PAC ?",
+   "reponses": [
+    "Elle construit des villages",
+    "Elle fixe le prix du pain",
+    "Elle soutient les agriculteurs européens"
+   ],
+   "bonne": 2,
+   "explication": "La France en est la première bénéficiaire."
+  },
+  {
+   "question": "Comment évolue le nombre d’exploitations agricoles ?",
+   "reponses": [
+    "Il augmente",
+    "Il baisse fortement",
+    "Il ne change pas"
+   ],
+   "bonne": 1,
+   "explication": "Plus d’un million vers 1990, environ 350 000 en 2023."
+  },
+  {
+   "question": "Qu’est-ce que l’économie résidentielle ?",
+   "reponses": [
+    "La construction de gratte-ciel",
+    "Les emplois créés par les habitants et les visiteurs",
+    "La vente de machines agricoles"
+   ],
+   "bonne": 1,
+   "explication": "Commerces, bâtiment, soins, services."
+  }
+ ],
+ "ecrire": "Décris une campagne que tu connais, par toi-même ou par un film. À quel type du tableau ressemble-t-elle ? Donne deux atouts et deux difficultés, puis une idée pour l’améliorer.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « Les espaces ruraux : multifonctionnalité ou fragmentation ? », classe de 1re.",
+  "Insee, « La France et ses territoires », édition 2021 (grille de densité).",
+  "Ministère de l’Agriculture, Agreste, recensements agricoles et enquête de structure 2023.",
+  "Commission européenne, politique agricole commune.",
+  "Insee, parc de logements au 1er janvier 2026 ; pauvreté selon la densité des communes, 2023."
+ ]
+}

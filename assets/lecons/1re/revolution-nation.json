@@ -1,0 +1,229 @@
+{
+ "id": "revolution-nation",
+ "classe": "1re",
+ "matiere": "histoire",
+ "theme": "L’Europe face aux révolutions",
+ "titre": "La Révolution française : la nation prend le pouvoir",
+ "resume": "En dix ans, des sujets deviennent des citoyens, et la souveraineté passe du roi à la nation. Au prix de conflits violents.",
+ "question": "Comment la Révolution fait-elle de la nation la source de tout pouvoir ?",
+ "accroche": "**Versailles, 17 juin 1789.** Depuis six semaines, les députés du tiers état attendent. On ne veut pas voter par tête, on ne veut pas les écouter. Ce jour-là, par 491 voix contre 89, ils changent de nom. Ils ne sont plus les élus d’un ordre : ils sont l’**Assemblée nationale**. Deux mots suffisent. La France n’appartient plus au roi. Elle appartient à la nation.",
+ "image": {
+  "src": "assets/portraits/pan_fr_louis16.jpg",
+  "alt": "Portrait du roi Louis XVI"
+ },
+ "mots": {
+  "nation": {
+   "mot": "Nation",
+   "def": "En 1789, ensemble des citoyens égaux devant la loi, qui détiennent la souveraineté."
+  },
+  "souverainete": {
+   "mot": "Souveraineté",
+   "def": "Pouvoir suprême de décider pour un pays. Il ne dépend d’aucun autre."
+  },
+  "constituante": {
+   "mot": "Assemblée constituante",
+   "def": "Assemblée chargée d’écrire une Constitution."
+  },
+  "censitaire": {
+   "mot": "Suffrage censitaire",
+   "def": "Droit de vote réservé à ceux qui paient un certain niveau d’impôt."
+  },
+  "girondins": {
+   "mot": "Girondins et Montagnards",
+   "def": "Deux groupes de députés républicains de la Convention. Les Montagnards veulent un pouvoir plus fort et s’appuient sur le peuple parisien."
+  },
+  "terreur": {
+   "mot": "Terreur",
+   "def": "Gouvernement d’exception, en 1793 et 1794 : libertés suspendues, justice expéditive."
+  },
+  "sansculotte": {
+   "mot": "Sans-culotte",
+   "def": "Militant révolutionnaire des quartiers populaires, artisan ou petit commerçant le plus souvent."
+  }
+ },
+ "reperes": [
+  {
+   "date": "17 juin 1789",
+   "texte": "Naissance de l’Assemblée nationale"
+  },
+  {
+   "date": "26 août 1789",
+   "texte": "Déclaration des droits de l’homme et du citoyen"
+  },
+  {
+   "date": "21 juin 1791",
+   "texte": "Le roi arrêté à Varennes"
+  },
+  {
+   "date": "22 septembre 1792",
+   "texte": "An I de la République"
+  },
+  {
+   "date": "21 janvier 1793",
+   "texte": "Exécution de Louis XVI"
+  },
+  {
+   "date": "28 juillet 1794",
+   "texte": "Exécution de Robespierre"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "1789 : des sujets deviennent des citoyens",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En mai 1789, Louis XVI réunit les **états généraux**, car l’État est ruiné. Il attend de l’argent. Il reçoit une révolution. Le 17 juin, les députés du tiers se proclament [[Assemblée nationale|constituante]]. Le **14 juillet**, Paris prend la Bastille. Dans la nuit du **4 août**, les privilèges sont abolis."
+    },
+    {
+     "type": "p",
+     "texte": "Le **26 août 1789**, la **Déclaration des droits de l’homme et du citoyen** met par écrit ce nouveau monde. ==La Déclaration de 1789 transfère la [[souveraineté|souverainete]] du roi à la [[nation|nation]].== Le roi n’est plus le propriétaire du pouvoir. Il devient le premier serviteur de la loi."
+    },
+    {
+     "type": "citation",
+     "texte": "Le principe de toute Souveraineté réside essentiellement dans la Nation.",
+     "source": "Déclaration des droits de l’homme et du citoyen, article 3, 26 août 1789."
+    },
+    {
+     "type": "p",
+     "texte": "Le **14 juillet 1790**, la fête de la **Fédération** rassemble des délégués de tout le royaume au Champ-de-Mars. On découpe le pays en 83 départements, on choisit trois couleurs. Mais tout le monde n’est pas citoyen au même degré. La Constitution de **1791** établit un [[suffrage censitaire|censitaire]] : environ 4 millions d’hommes votent. Les femmes, les domestiques et les plus pauvres sont exclus."
+    }
+   ]
+  },
+  {
+   "titre": "1791-1793 : la rupture avec le roi",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dans la nuit du 20 au 21 juin 1791, la famille royale s’enfuit, déguisée. Elle est arrêtée à **Varennes**, en Lorraine. Le roi a laissé une lettre où il condamne la Révolution. ==Après Varennes, une partie des Français ne croit plus à un roi fidèle à la nation.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Reconnu grâce à une pièce de monnaie ?",
+     "texte": "À Sainte-Menehould, le maître de poste Drouet regarde passer une grosse berline. Il croit reconnaître le roi, saute à cheval et donne l’alerte à Varennes. La tradition ajoute un détail : il aurait comparé le voyageur au portrait imprimé sur un billet, un assignat de 50 livres. Le roi trahi par son propre argent : l’histoire est belle.",
+     "fiabilite": "Drouet et sa course sont attestés. Il parle lui-même de l’assignat, mais il a embelli son récit au fil des ans."
+    },
+    {
+     "type": "p",
+     "texte": "En avril **1792**, la France déclare la guerre à l’Autriche. Les défaites font crier à la trahison. Le **10 août 1792**, les [[sans-culottes|sansculotte]] parisiens et des volontaires de province prennent les Tuileries. Le **20 septembre**, l’armée arrête les Prussiens à **Valmy**, au cri de « Vive la nation ! ». Dès le lendemain, la royauté est abolie. La **Première République** commence."
+    },
+    {
+     "type": "p",
+     "texte": "Que faire du roi ? La Convention, nouvelle assemblée, le juge pour trahison. Sur 721 députés qui votent, 387 choisissent la mort. Le **21 janvier 1793**, Louis XVI est guillotiné sur la place de la Révolution, l’actuelle Concorde. ==En jugeant Louis XVI comme un citoyen coupable, la Convention rend impossible tout retour en arrière.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Juger un roi ?",
+     "texte": "La Constitution de 1791 déclare le roi « inviolable » : on ne peut pas le poursuivre. Saint-Just réplique : « On ne peut point régner innocemment. » Condorcet, lui, le croit coupable, mais refuse la peine de mort par principe.",
+     "question": "Quels sont les trois arguments en présence, et que valent-ils ?",
+     "reponse": "Le premier est juridique : la loi protège le roi. Le deuxième est politique : un roi est par nature l’ennemi de la République, le procès est presque inutile. Le troisième est moral : on peut condamner sans tuer. Les députés doivent choisir entre le droit, le salut public et leur conscience, à voix haute, devant les tribunes."
+    }
+   ]
+  },
+  {
+   "titre": "1793-1799 : sauver la République, à quel prix ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au printemps **1793**, la République est encerclée. L’Europe des rois lui fait la guerre. La **Vendée** se soulève. À Paris, les [[Girondins et les Montagnards|girondins]] se déchirent. En juin, les Montagnards l’emportent. En août, la **levée en masse** met tous les Français au service de la patrie. ==L’armée n’est plus celle d’un roi : elle devient celle de la nation.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le Comité de salut public, où siège **Robespierre**, organise la [[Terreur|terreur]]. Les tribunaux envoient environ 17 000 personnes à la guillotine. Avec les exécutions sans jugement et les morts en prison, on arrive à 35 000 ou 40 000 victimes. La guerre de Vendée en fait bien davantage, peut-être 200 000 des deux côtés."
+    },
+    {
+     "type": "anecdote",
+     "titre": "« Ô Liberté… »",
+     "texte": "Manon Roland tient à Paris un salon où se retrouvent les Girondins. Elle écrit les lettres de son mari, le ministre de l’Intérieur, et pèse sur ses choix. Ses ennemis ne le lui pardonnent pas : une femme ferait de la politique ! Emprisonnée cinq mois, elle rédige ses *Mémoires*. Le 8 novembre 1793, au pied de l’échafaud, elle se serait tournée vers la statue de la Liberté : « Ô Liberté, que de crimes on commet en ton nom ! »",
+     "fiabilite": "Son procès et ses Mémoires sont bien connus. La phrase a été rapportée après sa mort, avec des variantes."
+    },
+    {
+     "type": "figure",
+     "titre": "Vingt-six ans, cinq régimes",
+     "src": "assets/lecons/1re/regimes-1789-1815.svg",
+     "alt": "Frise verticale. Monarchie constitutionnelle de 1789 à 1792, Convention de 1792 à 1795, Directoire de 1795 à 1799, Consulat de 1799 à 1804, Empire de 1804 à 1815.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Quel régime dure le plus longtemps sur cette frise ?",
+       "L’Empire, avec dix ans. Aucun régime de la Révolution n’atteint cinq ans."
+      ],
+      [
+       "Pourquoi tant de changements ?",
+       "Tous disent parler au nom de la nation, mais personne n’est d’accord sur la façon de la représenter."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le **27 juillet 1794** (9 thermidor an II), la Convention arrête Robespierre. Il est exécuté le lendemain. Le **Directoire** cherche le calme à partir de **1795**. Il revient au vote des plus riches et s’appuie de plus en plus sur l’armée. ==En 1799, la République existe encore, mais elle dépend de ses généraux.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1789** : la souveraineté passe du **roi** à la **nation**. Les Français deviennent égaux devant la loi.",
+  "**1791**, **Varennes** : la confiance entre le roi et une partie du pays est rompue.",
+  "**1792**, **Première République** ; **21 janvier 1793**, exécution de Louis XVI.",
+  "**1793-1794**, **Terreur** : la République sauve la nation en suspendant les libertés.",
+  "Les **femmes**, comme Madame Roland, participent à la Révolution mais restent sans droits politiques."
+ ],
+ "quiz": [
+  {
+   "question": "Que dit l’article 3 de la Déclaration de 1789 ?",
+   "reponses": [
+    "La souveraineté vient de Dieu",
+    "La souveraineté réside dans la nation",
+    "La souveraineté appartient à l’armée"
+   ],
+   "bonne": 1,
+   "explication": "C’est le contraire de la monarchie de droit divin."
+  },
+  {
+   "question": "Que se passe-t-il le 20 septembre 1792 ?",
+   "reponses": [
+    "La victoire de Valmy",
+    "La prise de la Bastille",
+    "La mort de Robespierre"
+   ],
+   "bonne": 0,
+   "explication": "La monarchie est abolie dès le lendemain."
+  },
+  {
+   "question": "Qui était Madame Roland ?",
+   "reponses": [
+    "La sœur du roi",
+    "Une sans-culotte de Lyon",
+    "Une figure proche des Girondins"
+   ],
+   "bonne": 2,
+   "explication": "Elle est guillotinée en novembre 1793."
+  },
+  {
+   "question": "Qui peut voter selon la Constitution de 1791 ?",
+   "reponses": [
+    "Tous les hommes et toutes les femmes",
+    "Les hommes qui paient assez d’impôt",
+    "Tous les hommes adultes"
+   ],
+   "bonne": 1,
+   "explication": "C’est le suffrage censitaire."
+  }
+ ],
+ "ecrire": "Le mot « nation » n’a pas le même sens en juin 1789, à Valmy et sous la Terreur. Explique ce qu’il veut dire à chacun de ces trois moments.",
+ "evenements": [
+  "p1_1",
+  "p1_14",
+  "p1_15",
+  "p1_2",
+  "p1_10",
+  "p1_9",
+  "p1_13"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Fiche Éduscol « L’Europe face aux révolutions », classe de 1re, voie générale.",
+  "Déclaration des droits de l’homme et du citoyen du 26 août 1789, Légifrance.",
+  "Image d’ouverture : portrait de Louis XVI (domaine public)."
+ ]
+}

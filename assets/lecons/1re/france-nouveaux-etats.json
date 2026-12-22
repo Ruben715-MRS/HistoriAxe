@@ -1,0 +1,221 @@
+{
+ "id": "france-nouveaux-etats",
+ "classe": "1re",
+ "matiere": "histoire",
+ "theme": "La France dans l’Europe des nationalités : politique et société (1848-1871)",
+ "titre": "La France et la naissance de l’Italie et de l’Allemagne",
+ "resume": "Napoléon III aide l’Italie à s’unir et gagne deux provinces. L’Allemagne s’unit contre lui, et il perd tout.",
+ "question": "Quel rôle la France joue-t-elle dans les unités italienne et allemande ?",
+ "accroche": "**Plombières, dans les Vosges, 21 juillet 1858.** L’Empereur prend les eaux. Un voyageur discret, muni d’un faux nom, vient le voir : **Cavour**, le chef du gouvernement piémontais. Ils parlent quatre heures dans un cabinet, puis trois heures en voiture, Napoléon III tenant lui-même les rênes. En une journée, ils préparent une guerre contre l’Autriche, un royaume en Italie et un mariage. Ses propres ministres n’en savent rien.",
+ "image": {
+  "src": "assets/portraits/pan_dach_bismarck.jpg",
+  "alt": "Portrait d’Otto von Bismarck, chancelier de Prusse puis de l’Empire allemand"
+ },
+ "mots": {
+  "nationalites": {
+   "mot": "Politique des nationalités",
+   "def": "Politique de Napoléon III, qui veut aider les peuples à former leur État."
+  },
+  "annexion": {
+   "mot": "Annexion",
+   "def": "Rattachement d’un territoire à un autre État."
+  },
+  "realpolitik": {
+   "mot": "Realpolitik",
+   "def": "Politique qui vise l’efficacité et l’intérêt de l’État, sans s’arrêter aux grands principes."
+  },
+  "reich": {
+   "mot": "Reich",
+   "def": "« Empire » en allemand. Le IIe Reich est proclamé en 1871."
+  },
+  "optant": {
+   "mot": "Optant",
+   "def": "Alsacien ou Lorrain qui choisit de rester français après 1871, et doit partir."
+  },
+  "provocation": {
+   "mot": "Dépêche",
+   "def": "Message envoyé par télégraphe, souvent à un gouvernement ou à un journal."
+  }
+ },
+ "reperes": [
+  {
+   "date": "24 juin 1859",
+   "texte": "Bataille de Solferino"
+  },
+  {
+   "date": "24 mars 1860",
+   "texte": "Nice et la Savoie cédées à la France"
+  },
+  {
+   "date": "17 mars 1861",
+   "texte": "Royaume d’Italie"
+  },
+  {
+   "date": "3 juillet 1866",
+   "texte": "Victoire prussienne à Sadowa"
+  },
+  {
+   "date": "2 septembre 1870",
+   "texte": "Napoléon III prisonnier à Sedan"
+  },
+  {
+   "date": "18 janvier 1871",
+   "texte": "Empire allemand proclamé à Versailles"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "L’Italie : faire un royaume, gagner deux provinces",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Napoléon III déteste l’ordre de 1815, dressé contre la France. Sa [[politique des nationalités|nationalites]] doit défaire cette Europe. En **1859**, il entre en guerre aux côtés du Piémont. Les Autrichiens sont battus à **Magenta** et à **Solferino**. Mais 40 000 hommes sont tués ou blessés en une journée. L’Empereur, bouleversé, signe la paix sans prévenir Cavour."
+    },
+    {
+     "type": "p",
+     "texte": "En **mai 1860**, **Garibaldi** et ses **Mille** volontaires conquièrent la Sicile, puis Naples. Le **17 mars 1861**, **Victor-Emmanuel II** devient roi d’Italie. Il manque encore Venise, obtenue en 1866, et Rome, gardée par des soldats français. ==La France a aidé à créer l’Italie, puis elle a freiné son achèvement en protégeant le pape.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Ce que la France gagne, ce qu’elle perd",
+     "src": "assets/lecons/1re/france-1860-1871.svg",
+     "alt": "Carte. En 1860, la France gagne la Savoie et Nice. En 1871, elle perd l’Alsace et une partie de la Lorraine.",
+     "credit": "Limites tracées à partir des départements actuels. Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "Gagné en 1860"
+      },
+      {
+       "couleur": "#B0463B",
+       "texte": "Perdu en 1871"
+      }
+     ],
+     "questions": [
+      [
+       "Quelle ville forte reste française en 1871 ?",
+       "Belfort. Le colonel Denfert-Rochereau y a résisté 103 jours. Le futur Territoire de Belfort est tout ce que la France garde du Haut-Rhin."
+      ],
+      [
+       "Pourquoi Bismarck prend-il aussi Metz, où l’on parle français ?",
+       "Pour l’armée : la place forte protège l’Allemagne d’une revanche. Le critère de la langue ne suffit donc pas à expliquer la frontière."
+      ]
+     ]
+    },
+    {
+     "type": "cas",
+     "titre": "Peut-on voter pour changer de pays ?",
+     "texte": "En avril 1860, les Savoyards et les Niçois votent. En Savoie, le résultat officiel donne 130 533 oui et 235 non. En 1871, au contraire, personne ne demande leur avis aux Alsaciens et aux Mosellans. Leurs députés protestent devant l’Assemblée.",
+     "question": "Le vote de 1860 est-il pour autant un modèle de démocratie ?",
+     "reponse": "Il y a eu un vote, c’est déjà beaucoup. Mais le traité était signé avant, les bulletins « non » manquaient dans bien des bureaux, et les autorités faisaient campagne pour le oui. Beaucoup de Savoyards étaient sans doute favorables. Un résultat de 99,8 % doit pourtant éveiller la méfiance."
+    }
+   ]
+  },
+  {
+   "titre": "La Prusse : l’unité « par le fer et le sang »",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En Allemagne, **Otto von Bismarck** gouverne la Prusse depuis **1862**. Les grandes questions, dit-il, se règlent « par le fer et le sang », pas par des discours. C’est la [[realpolitik|realpolitik]]. En **1866**, son armée bat l’Autriche à **Sadowa** en quelques heures. Fusils à tir rapide, trains, télégraphe : l’Europe découvre une puissance nouvelle."
+    },
+    {
+     "type": "p",
+     "texte": "Napoléon III est resté neutre. Il réclame ensuite des compensations, le Luxembourg par exemple. Il n’obtient rien. ==Après Sadowa, la France comprend trop tard qu’une grande Allemagne se forme à sa frontière.== Bismarck unit l’Allemagne du Nord. Pour rallier les États du Sud, il lui faut un ennemi commun."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une dépêche bien raccourcie",
+     "texte": "En juillet 1870, un prince prussien pourrait devenir roi d’Espagne. Paris s’alarme. À Ems, une ville d’eaux, le roi de Prusse refuse poliment de promettre davantage à l’ambassadeur français. Il en informe Bismarck par une [[dépêche|provocation]]. Celui-ci n’invente rien : il coupe. Le refus poli devient une gifle, publiée le 13 juillet dans les journaux. « Un chiffon rouge pour le taureau gaulois », commente-t-il. Paris fonce.",
+     "fiabilite": "Fait établi : on possède les deux versions du texte. Bismarck s’en vante dans ses Mémoires."
+    }
+   ]
+  },
+  {
+   "titre": "1870-1871 : une défaite qui change l’Europe",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La France déclare la guerre le **19 juillet 1870**. Mal préparée, sans alliés, elle est vite débordée. Le **2 septembre**, Napoléon III capitule à **Sedan** avec environ 100 000 hommes. Le **4 septembre**, Paris proclame la **République**. **Gambetta** organise de nouvelles armées. Assiégé et affamé, Paris tient jusqu’au 28 janvier 1871."
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’Allemagne a attaqué la France en 1870.",
+     "verdict": "C’est la France qui a déclaré la guerre.",
+     "texte": "Bismarck a tendu le piège, et il l’a reconnu. Mais le gouvernement français, la presse et une partie des Parisiens l’ont voulu aussi. Aux yeux de l’Europe, la France passe pour l’agresseur. Elle combat donc seule, et tous les États allemands s’unissent contre elle."
+    },
+    {
+     "type": "p",
+     "texte": "Le **18 janvier 1871**, dans la **galerie des Glaces** de Versailles, les princes allemands acclament le roi de Prusse comme empereur. Le [[Reich|reich]] est né. ==L’Empire allemand est proclamé en France, sur une victoire, par des princes et des généraux.== On est loin du Parlement élu dont rêvaient les patriotes de 1848."
+    },
+    {
+     "type": "p",
+     "texte": "Le **traité de Francfort**, le 10 mai 1871, enlève à la France l’Alsace et une partie de la Lorraine. Elle doit payer 5 milliards de francs-or. Plus de 100 000 habitants, les [[optants|optant]], quittent leur région pour rester français. ==L’[[annexion|annexion]] de l’Alsace-Moselle empoisonne les relations franco-allemandes pour près d’un demi-siècle.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1859** : la France aide le Piémont contre l’Autriche. **1860** : elle reçoit **Nice et la Savoie**.",
+  "**1861** : royaume d’Italie, complété par Venise (1866) et Rome (1870).",
+  "**1866**, **Sadowa** : la Prusse de **Bismarck** écarte l’Autriche.",
+  "**1870** : défaite de **Sedan**, chute de l’Empire, **République** le 4 septembre.",
+  "**18 janvier 1871** : Empire allemand à Versailles. La France perd l’**Alsace-Moselle**."
+ ],
+ "quiz": [
+  {
+   "question": "Que reçoit la France en 1860 ?",
+   "reponses": [
+    "La Corse",
+    "La Lombardie",
+    "Nice et la Savoie"
+   ],
+   "bonne": 2,
+   "explication": "C’est le prix de son aide au Piémont."
+  },
+  {
+   "question": "Qui est battu à Sadowa en 1866 ?",
+   "reponses": [
+    "L’Autriche",
+    "La France",
+    "L’Italie"
+   ],
+   "bonne": 0,
+   "explication": "La Prusse domine désormais l’Allemagne."
+  },
+  {
+   "question": "Où est proclamé l’Empire allemand ?",
+   "reponses": [
+    "À Berlin",
+    "À Versailles",
+    "À Francfort"
+   ],
+   "bonne": 1,
+   "explication": "Dans la galerie des Glaces, le 18 janvier 1871."
+  },
+  {
+   "question": "Qu’est-ce que la dépêche d’Ems ?",
+   "reponses": [
+    "Un traité de paix",
+    "Un message raccourci par Bismarck",
+    "Une lettre de Garibaldi"
+   ],
+   "bonne": 1,
+   "explication": "Sa version courte humilie les deux pays à la fois."
+  }
+ ],
+ "ecrire": "Compare la naissance de l’Italie et celle de l’Allemagne : acteurs, méthodes, rôle de la France. Présente d’abord un tableau, puis une conclusion de cinq lignes.",
+ "evenements": [
+  "p2_5",
+  "p2_16",
+  "p2_6",
+  "p2_7",
+  "p2_8",
+  "p2_9"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Traité de Turin du 24 mars 1860 et traité de Francfort du 10 mai 1871.",
+  "Lettre de Cavour à Victor-Emmanuel II sur l’entrevue de Plombières, 24 juillet 1858.",
+  "Image d’ouverture : Otto von Bismarck (domaine public)."
+ ]
+}

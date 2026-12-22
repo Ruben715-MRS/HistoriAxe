@@ -1,0 +1,245 @@
+{
+ "id": "civils-guerre",
+ "classe": "1re",
+ "matiere": "histoire",
+ "theme": "La Première Guerre mondiale : le « suicide de l’Europe » et la fin des empires européens",
+ "titre": "Les civils dans la guerre : acteurs et victimes",
+ "resume": "On fabrique des obus, on soigne, on fait grève. Et, dans l’Empire ottoman, un peuple est exterminé.",
+ "question": "Comment la guerre totale entraîne-t-elle les civils, jusqu’au crime de masse ?",
+ "accroche": "**Près du front, automne 1914.** Une camionnette Renault grise cahote vers un hôpital de campagne. À bord, une dynamo, un appareil à rayons X et une femme de 46 ans. **Marie Curie** a passé son permis exprès. Elle sait changer une roue et nettoyer un carburateur. Sur l’écran, le chirurgien voit enfin l’éclat d’obus. Les soldats donneront un nom à ces voitures : les « **petites Curies** ».",
+ "image": {
+  "src": "assets/portraits/pan_fr_curie.jpg",
+  "alt": "Portrait de Marie Curie"
+ },
+ "mots": {
+  "totale": {
+   "mot": "Guerre totale",
+   "def": "Guerre qui mobilise toutes les forces d’un pays : soldats, usines, argent, esprits."
+  },
+  "arriere": {
+   "mot": "L’arrière",
+   "def": "Les régions et les habitants qui ne sont pas au front."
+  },
+  "propagande": {
+   "mot": "Propagande",
+   "def": "Messages qui cherchent à imposer une opinion, en cachant une partie des faits."
+  },
+  "munitionnette": {
+   "mot": "Munitionnette",
+   "def": "Ouvrière d’une usine d’obus et de munitions."
+  },
+  "genocide": {
+   "mot": "Génocide",
+   "def": "Destruction organisée d’un peuple, en totalité ou en partie. Le mot est créé en 1944."
+  },
+  "deportation": {
+   "mot": "Déportation",
+   "def": "Transfert forcé d’une population loin de chez elle."
+  },
+  "unionsacree": {
+   "mot": "Union sacrée",
+   "def": "Accord de tous les partis français, en août 1914, pour soutenir la guerre."
+  }
+ },
+ "reperes": [
+  {
+   "date": "Août 1914",
+   "texte": "Union sacrée en France"
+  },
+  {
+   "date": "24 avril 1915",
+   "texte": "Arrestations d’Arméniens à Constantinople"
+  },
+  {
+   "date": "24 mai 1915",
+   "texte": "Déclaration des Alliés sur les massacres"
+  },
+  {
+   "date": "1915 et 1916",
+   "texte": "Génocide des Arméniens"
+  },
+  {
+   "date": "1917",
+   "texte": "Grèves et mutineries"
+  },
+  {
+   "date": "1918",
+   "texte": "Début de la « grippe espagnole »"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Mobiliser l’arrière",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Avec la [[guerre totale|totale]], [[l’arrière|arriere]] compte autant que le front. En France, l’[[Union sacrée|unionsacree]] réunit tous les partis. L’État dirige les usines, emprunte aux citoyens, fixe des prix. **Renault** fabrique des chars, **Citroën** des obus. ==Une armée industrielle a besoin, chaque jour, d’une société entière au travail.=="
+    },
+    {
+     "type": "p",
+     "texte": "Les hommes sont au front, les femmes prennent leur place aux champs, à l’école, au volant des tramways. Environ 400 000 [[munitionnettes|munitionnette]] tournent des obus, dix heures par jour ou plus. Des ouvriers coloniaux et étrangers viennent aussi. À la fin de la guerre, beaucoup de femmes sont renvoyées. Le Royaume-Uni et l’Allemagne leur donnent le droit de vote, la France non."
+    },
+    {
+     "type": "p",
+     "texte": "**Marie Curie** équipe une vingtaine de voitures et 200 postes fixes. Avec sa fille **Irène**, 17 ans, elle forme environ 150 manipulatrices. Plus d’un million d’examens sont réalisés. ==Les savants aussi sont mobilisés, pour sauver des vies comme pour en prendre : la chimie fournit les gaz de combat.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Les ciseaux d’Anastasie",
+     "texte": "Dans les journaux de 1914-1918, on trouve parfois un grand carré blanc au milieu d’une page. L’article a sauté au dernier moment. Les Français ont donné un prénom à la censure : Anastasie, une vieille dame laide, armée d’énormes ciseaux. Pour se moquer d’elle et du « bourrage de crâne », deux journalistes fondent un petit journal en 1915. Il existe toujours : *Le Canard enchaîné*.",
+     "fiabilite": "Fait établi. Les pages blanches se voient dans les journaux numérisés sur Gallica."
+    }
+   ]
+  },
+  {
+   "titre": "Souffrir, tenir, protester",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dans le nord de la France et en Belgique, les Allemands exécutent environ 6 000 civils dès l’été 1914. Puis viennent l’occupation, les réquisitions, le travail forcé. À Pâques **1916**, environ 20 000 habitants de la région de **Lille**, dont beaucoup de jeunes femmes, sont emmenés aux champs. En Allemagne, le blocus allié affame la population. Plusieurs centaines de milliers de civils en meurent."
+    },
+    {
+     "type": "p",
+     "texte": "La [[propagande|propagande]] appelle à tenir. Mais les prix montent, les deuils s’accumulent. En **1917**, les grèves éclatent partout en Europe. À Paris, en mai, les couturières défilent en chantant, vite rejointes par les ouvrières des usines d’armement. La France compte près de 300 000 grévistes cette année-là, contre 40 000 en 1916."
+    },
+    {
+     "type": "tableau",
+     "titre": "1917 : l’année de la lassitude",
+     "colonnes": [
+      "Ce qui se passe",
+      "Ce que l’on réclame"
+     ],
+     "lignes": [
+      [
+       "Pétrograd",
+       "Grève des ouvrières le 8 mars",
+       "Du pain, puis la chute du tsar"
+      ],
+      [
+       "Berlin",
+       "Grèves en avril",
+       "Du pain et la paix"
+      ],
+      [
+       "Paris",
+       "Grèves en mai et juin",
+       "Des salaires, la semaine anglaise"
+      ],
+      [
+       "Front français",
+       "Refus de monter à l’assaut",
+       "La fin des attaques inutiles"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En France, les grévistes demandent surtout des salaires et du repos. En Russie, la grève emporte le régime. ==En 1917, la capacité des civils à tenir devient une arme aussi décisive que les canons.== Celui qui cède le premier à l’arrière perd la guerre."
+    }
+   ]
+  },
+  {
+   "titre": "1915 : le génocide des Arméniens",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les **Arméniens** sont un peuple chrétien de l’Empire ottoman, environ 2 millions de personnes. Des massacres les ont déjà frappés en 1894-1896 et en 1909. En **1914**, le pays est dirigé par les **Jeunes-Turcs**, nationalistes. Après une défaite face aux Russes, ils accusent les Arméniens de trahison."
+    },
+    {
+     "type": "p",
+     "texte": "Le **24 avril 1915**, des intellectuels et des notables sont arrêtés à Constantinople. Les soldats arméniens sont désarmés puis tués. Dans chaque province, on abat les hommes. Femmes, enfants et vieillards partent à pied vers le désert de Syrie. La [[déportation|deportation]] est une condamnation à mort : faim, soif, attaques, puis massacres dans les camps en **1916**."
+    },
+    {
+     "type": "figure",
+     "titre": "La déportation des Arméniens",
+     "src": "assets/lecons/1re/genocide-armeniens.svg",
+     "alt": "Carte de l’Anatolie. Des convois partent des villes de l’est et de l’ouest de l’Empire ottoman vers Alep, puis vers Deir ez-Zor, dans le désert de Syrie.",
+     "credit": "Trajets simplifiés. Carte : HistoriAxe, fond Natural Earth.",
+     "questions": [
+      [
+       "Vers où convergent les convois ?",
+       "Vers Alep, puis vers le désert de Syrie, autour de Deir ez-Zor. Rien n’y est prévu pour faire vivre des centaines de milliers de personnes."
+      ],
+      [
+       "En quoi cette carte contredit-elle l’idée d’un simple « déplacement » de sécurité ?",
+       "On déporte aussi des habitants de l’ouest, très loin du front russe. Le but n’est donc pas militaire."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Entre 1,2 et 1,5 million d’Arméniens meurent, ainsi que des centaines de milliers d’Assyriens et de Grecs. ==Le génocide des Arméniens est organisé par un gouvernement, contre une partie de sa propre population.== L’État turc refuse encore ce mot. La France a reconnu le génocide par une loi en **2001**."
+    },
+    {
+     "type": "cas",
+     "titre": "Nommer un crime sans nom",
+     "texte": "Le 24 mai 1915, la France, le Royaume-Uni et la Russie dénoncent des « crimes contre l’humanité et la civilisation ». Ils promettent de punir les ministres ottomans. En 1919-1920, des procès ont lieu à Constantinople, mais les principaux chefs ont fui.",
+     "question": "Cette déclaration a-t-elle servi à quelque chose ?",
+     "reponse": "Sur le moment, presque à rien : les massacres continuent et le grand procès international n’a pas lieu. Mais une idée est née, un État peut être jugé pour ce qu’il fait à son propre peuple. Le juriste Raphael Lemkin, marqué par ce crime, crée le mot [[génocide|genocide]] en 1944. L’expression « crimes contre l’humanité » sert à juger les nazis à Nuremberg."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La **guerre totale** mobilise l’économie, les femmes, les savants et les esprits.",
+  "**Marie Curie** crée les voitures radiologiques, les « petites Curies ».",
+  "Occupation, blocus, travail forcé : les **civils** sont aussi des victimes.",
+  "**1917** : grèves dans toute l’Europe, révolution en Russie.",
+  "**1915-1916** : **génocide des Arméniens**, 1,2 à 1,5 million de morts."
+ ],
+ "quiz": [
+  {
+   "question": "À quoi servent les « petites Curies » ?",
+   "reponses": [
+    "À transporter des obus",
+    "À faire des radiographies près du front",
+    "À distribuer le courrier"
+   ],
+   "bonne": 1,
+   "explication": "Elles aident les chirurgiens à localiser les éclats."
+  },
+  {
+   "question": "Que se passe-t-il le 24 avril 1915 ?",
+   "reponses": [
+    "L’armistice est signé",
+    "Les États-Unis entrent en guerre",
+    "Des notables arméniens sont arrêtés à Constantinople"
+   ],
+   "bonne": 2,
+   "explication": "Cette date est devenue celle de la commémoration du génocide."
+  },
+  {
+   "question": "Que dénonce la déclaration du 24 mai 1915 ?",
+   "reponses": [
+    "Des crimes contre l’humanité et la civilisation",
+    "L’usage des gaz",
+    "Les grèves"
+   ],
+   "bonne": 0,
+   "explication": "Le mot « génocide » n’existe pas encore."
+  },
+  {
+   "question": "Que réclament surtout les grévistes français de 1917 ?",
+   "reponses": [
+    "Le retour de l’Empereur",
+    "De meilleurs salaires et du repos",
+    "La fin du vote des hommes"
+   ],
+   "bonne": 1,
+   "explication": "Les prix ont beaucoup augmenté depuis 1914."
+  }
+ ],
+ "ecrire": "Montre, à partir de trois exemples précis, que les civils sont à la fois acteurs et victimes de la Première Guerre mondiale. Un exemple doit concerner les femmes.",
+ "evenements": [
+  "p4_11",
+  "p4_12",
+  "p4_14"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie de première générale (BO spécial n° 1 du 22 janvier 2019).",
+  "Loi du 29 janvier 2001 relative à la reconnaissance du génocide arménien de 1915, Légifrance.",
+  "Raymond Kévorkian, Le Génocide des Arméniens, 2006.",
+  "Institut Curie et Musée Curie, dossier « Marie Curie et la Grande Guerre ».",
+  "Image d’ouverture : Marie Curie (domaine public)."
+ ]
+}
