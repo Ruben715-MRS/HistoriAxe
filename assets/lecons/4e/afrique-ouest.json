@@ -1,0 +1,245 @@
+{
+ "id": "afrique-ouest",
+ "classe": "4e",
+ "matiere": "geographie",
+ "theme": "Des espaces transformés par la mondialisation",
+ "titre": "L’Afrique de l’Ouest, une région en mouvement",
+ "resume": "Très jeune et très dynamique, l’Afrique de l’Ouest s’ouvre au monde, surtout par ses côtes et ses grandes villes.",
+ "question": "Comment l’Afrique de l’Ouest s’insère-t-elle dans la mondialisation ?",
+ "accroche": "**Lagos**, au Nigeria. Des camions et des dragues versent du sable dans l’océan, année après année. Sur ce terrain gagné sur la mer, on construit un quartier neuf de tours et d’avenues : **Eko Atlantic**. Une digue de plus de huit kilomètres le protège des vagues. À quelques kilomètres de là, à Makoko, des dizaines de milliers de personnes vivent dans des maisons sur pilotis, parfois détruites pour faire place à d’autres projets.",
+ "mots": {
+  "sahel": {
+   "mot": "Sahel",
+   "def": "Région semi-aride, au sud du Sahara, qui traverse l’Afrique d’ouest en est."
+  },
+  "enclave": {
+   "mot": "Pays enclavé",
+   "def": "Pays sans accès à la mer."
+  },
+  "matprem": {
+   "mot": "Matière première",
+   "def": "Produit de la terre ou du sous-sol qui n’est pas encore transformé : pétrole, or, cacao, coton."
+  },
+  "corridor": {
+   "mot": "Corridor",
+   "def": "Axe de transport où se concentrent des villes, des routes et des échanges."
+  },
+  "informel": {
+   "mot": "Travail informel",
+   "def": "Travail non déclaré, sans contrat ni protection, comme la vente de rue."
+  },
+  "diaspora": {
+   "mot": "Diaspora",
+   "def": "Personnes d’une même origine qui vivent dans d’autres pays et gardent des liens avec leur région."
+  },
+  "ide": {
+   "mot": "Investissement étranger",
+   "def": "Argent placé dans un pays par une entreprise ou un État étranger, par exemple pour construire un port."
+  }
+ },
+ "reperes": [
+  {
+   "date": "237 millions",
+   "texte": "d’habitants au Nigeria en 2025, premier pays d’Afrique"
+  },
+  {
+   "date": "1 028 km",
+   "texte": "entre Abidjan et Lagos, par la côte"
+  },
+  {
+   "date": "1975",
+   "texte": "création de la CEDEAO, qui réunit des États de la région"
+  },
+  {
+   "date": "2025",
+   "texte": "le Mali, le Burkina Faso et le Niger quittent la CEDEAO"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une région jeune et urbaine",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’Afrique de l’Ouest va du Sahara au golfe de Guinée. Sa population augmente vite, et la moitié des habitants environ a moins de vingt ans. ==La jeunesse de l’Afrique de l’Ouest est une chance, à condition de créer assez d’écoles et d’emplois.== Les villes grandissent très vite. **Lagos**, **Abidjan**, **Accra** et **Dakar** sont de grandes métropoles."
+    },
+    {
+     "type": "barres",
+     "titre": "La population de quatre pays, aujourd’hui et demain",
+     "lignes": [
+      {
+       "nom": "Nigeria, 2025",
+       "valeur": 237.5
+      },
+      {
+       "nom": "Nigeria, 2050",
+       "valeur": 359,
+       "prevision": true
+      },
+      {
+       "nom": "Côte d’Ivoire, 2025",
+       "valeur": 32.7
+      },
+      {
+       "nom": "Côte d’Ivoire, 2050",
+       "valeur": 55.7,
+       "prevision": true
+      },
+      {
+       "nom": "Sénégal, 2025",
+       "valeur": 18.9
+      },
+      {
+       "nom": "Sénégal, 2050",
+       "valeur": 30.4,
+       "prevision": true
+      },
+      {
+       "nom": "Niger, 2025",
+       "valeur": 27.9
+      },
+      {
+       "nom": "Niger, 2050",
+       "valeur": 52.5,
+       "prevision": true
+      }
+     ],
+     "source": "ONU, World Population Prospects 2024.",
+     "unite": "En millions d’habitants"
+    },
+    {
+     "type": "p",
+     "texte": "Beaucoup de citadins vivent du [[travail informel|informel]] : vente de rue, réparation, taxi-moto. Presque tout le monde a un téléphone portable, qui sert aussi à payer et à envoyer de l’argent sans compte en banque."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Nollywood, l’autre empire du cinéma",
+     "texte": "Le Nigeria tourne environ 2 500 films par an, bien plus que Hollywood. Ils sont réalisés vite, avec peu d’argent, parfois en moins de deux semaines. On les regarde dans toute l’Afrique et dans la diaspora, et désormais sur les grandes plateformes de vidéo. Avec la musique afrobeats, c’est une façon de rayonner dans le monde entier.",
+     "fiabilite": "Ordre de grandeur souvent cité par l’Unesco."
+    }
+   ]
+  },
+  {
+   "titre": "Le littoral et l’intérieur",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Littoral dynamique, intérieur enclavé",
+     "src": "assets/lecons/4e/afrique-ouest.svg",
+     "alt": "Carte. Pays côtiers, du Sénégal au Nigeria, avec Dakar, Abidjan, Accra et Lagos ; pays sans accès à la mer : Mali, Burkina Faso et Niger. Un axe relie Abidjan à Lagos le long de la côte.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#90C9B3",
+       "texte": "Pays ouvert sur la mer"
+      },
+      {
+       "couleur": "#E6BB88",
+       "texte": "Pays enclavé"
+      },
+      {
+       "couleur": "#B4531A",
+       "texte": "Corridor Abidjan-Lagos"
+      }
+     ],
+     "questions": [
+      [
+       "Quels pays n’ont pas accès à la mer ?",
+       "Le Mali, le Burkina Faso et le Niger. Leurs marchandises passent par les ports des pays voisins."
+      ],
+      [
+       "Que relie le corridor de la côte ?",
+       "Cinq pays et leurs grandes villes : Abidjan, Accra, Lomé, Cotonou et Lagos."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les côtes concentrent les ports, les usines et les grandes villes. ==Le littoral de l’Afrique de l’Ouest est beaucoup mieux relié au monde que l’intérieur.== Un projet d’autoroute doit moderniser le [[corridor|corridor]] **Abidjan-Lagos**, où vivent des dizaines de millions de personnes."
+    },
+    {
+     "type": "p",
+     "texte": "À l’intérieur, le [[Sahel|sahel]] manque d’eau et de routes. Les pays [[enclavés|enclave]] dépendent des ports de leurs voisins. Depuis 2012, des groupes armés y attaquent les villages, et des millions d’habitants ont dû fuir. Beaucoup de jeunes partent vers la côte ou vers l’étranger."
+    }
+   ]
+  },
+  {
+   "titre": "Une place à gagner dans le monde",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La région exporte surtout des [[matières premières|matprem]] : pétrole du Nigeria, or du Mali et du Ghana, cacao de Côte d’Ivoire, premier producteur mondial. ==Vendre des matières premières rapporte peu : la richesse vient surtout de la transformation.== C’est pourquoi le Nigeria a ouvert en 2024 une raffinerie géante, près de Lagos : il produit désormais une grande partie de son essence."
+    },
+    {
+     "type": "cas",
+     "titre": "Qui gagne avec une tablette de chocolat ?",
+     "texte": "La Côte d’Ivoire produit environ 40 % du cacao mondial. Pourtant, on fabrique surtout le chocolat en Europe et en Amérique du Nord. Le planteur ne reçoit qu’une petite part du prix payé au magasin.",
+     "question": "Que peut faire le pays pour gagner davantage ?",
+     "reponse": "Il peut transformer le cacao sur place, ce qui crée des emplois : de grandes usines de broyage fonctionnent déjà à Abidjan. Il peut aussi s’entendre avec le Ghana, l’autre grand producteur, pour obtenir un meilleur prix. Les consommateurs peuvent choisir un chocolat qui rémunère mieux les planteurs."
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’Afrique reste à l’écart de la mondialisation.",
+     "verdict": "Faux.",
+     "texte": "Des [[investissements étrangers|ide]] venus de Chine, d’Europe, de Turquie ou du Golfe construisent des ports et des routes. Les [[diasporas|diaspora]] envoient de l’argent et créent des entreprises. Mais la région est reliée au monde de façon inégale : plus sur la côte que dans l’intérieur, plus pour les riches que pour les pauvres."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’**Afrique de l’Ouest** est une région très **jeune**, dont la population et les villes grandissent vite.",
+  "Le **littoral**, avec Lagos, Abidjan, Accra et Dakar, est bien mieux relié au monde que l’**intérieur** enclavé.",
+  "La région exporte surtout des **matières premières** : pétrole, or, cacao. Elle cherche à les transformer sur place.",
+  "Les **investissements étrangers**, les **diasporas** et la culture la relient au monde, malgré les conflits au Sahel."
+ ],
+ "quiz": [
+  {
+   "question": "Quel est le pays le plus peuplé d’Afrique ?",
+   "reponses": [
+    "Le Sénégal",
+    "Le Nigeria",
+    "Le Mali"
+   ],
+   "bonne": 1,
+   "explication": "Environ 237 millions d’habitants en 2025."
+  },
+  {
+   "question": "Quels pays sont enclavés ?",
+   "reponses": [
+    "Le Mali, le Burkina Faso et le Niger",
+    "Le Ghana et le Togo",
+    "Le Sénégal et la Côte d’Ivoire"
+   ],
+   "bonne": 0,
+   "explication": "Ils n’ont pas d’accès à la mer."
+  },
+  {
+   "question": "Pourquoi transformer le cacao sur place ?",
+   "reponses": [
+    "Pour vendre moins de chocolat",
+    "Pour nourrir le bétail",
+    "Pour créer des emplois et gagner plus"
+   ],
+   "bonne": 2,
+   "explication": "La transformation rapporte plus que la vente du produit brut."
+  },
+  {
+   "question": "Que relie le corridor de la côte ?",
+   "reponses": [
+    "Dakar et Paris",
+    "Bamako et Niamey",
+    "Abidjan et Lagos"
+   ],
+   "bonne": 2,
+   "explication": "Environ 1 028 km, à travers cinq pays."
+  }
+ ],
+ "ecrire": "Réponds en dix lignes : pourquoi le littoral de l’Afrique de l’Ouest attire-t-il plus d’habitants et d’entreprises que l’intérieur ? Utilise la carte et les mots « enclavé », « corridor » et « métropole ».",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Des espaces transformés par la mondialisation ».",
+  "ONU, World Population Prospects 2024 ; CEDEAO, 2026 (corridor Abidjan-Lagos).",
+  "Unesco, rapport sur le cinéma africain, 2021."
+ ]
+}

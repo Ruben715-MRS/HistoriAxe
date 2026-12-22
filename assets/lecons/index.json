@@ -218,6 +218,258 @@
       "resume": "Impôts, Sécurité sociale, associations : comment une société prend soin de tous.",
       "minutes": 5,
       "evenements": []
+    },
+    {
+      "id": "traites-negoces",
+      "classe": "4e",
+      "matiere": "histoire",
+      "theme": "Le XVIIIe siècle. Expansions, Lumières et révolutions",
+      "titre": "Bourgeoisies marchandes, négoces internationaux et traites négrières",
+      "resume": "Au XVIIIe siècle, les ports européens s’enrichissent grâce au commerce avec les colonies, fondé sur l’esclavage.",
+      "minutes": 4,
+      "evenements": [
+        "4e_1",
+        "4e_3"
+      ]
+    },
+    {
+      "id": "lumieres",
+      "classe": "4e",
+      "matiere": "histoire",
+      "theme": "Le XVIIIe siècle. Expansions, Lumières et révolutions",
+      "titre": "L’Europe des Lumières",
+      "resume": "Des écrivains et des savants veulent tout examiner avec la raison, et remettent en cause le pouvoir des rois et de l’Église.",
+      "minutes": 4,
+      "evenements": [
+        "4e_2",
+        "4e_4",
+        "4e_5"
+      ]
+    },
+    {
+      "id": "revolution-francaise",
+      "classe": "4e",
+      "matiere": "histoire",
+      "theme": "Le XVIIIe siècle. Expansions, Lumières et révolutions",
+      "titre": "La Révolution française",
+      "resume": "En quelques années, les Français renversent l’Ancien Régime et inventent une nouvelle façon de vivre ensemble.",
+      "minutes": 5,
+      "evenements": [
+        "4e_6",
+        "4e_7",
+        "4e_8",
+        "4e_9",
+        "4e_10",
+        "4e_11"
+      ]
+    },
+    {
+      "id": "napoleon-empire",
+      "classe": "4e",
+      "matiere": "histoire",
+      "theme": "Le XVIIIe siècle. Expansions, Lumières et révolutions",
+      "titre": "Napoléon Bonaparte et l’Empire",
+      "resume": "Un général prend le pouvoir, garde une partie de la Révolution, en supprime une autre et domine l’Europe pendant dix ans.",
+      "minutes": 4,
+      "evenements": [
+        "4e_12",
+        "4e_13",
+        "4e_14",
+        "4e_15"
+      ]
+    },
+    {
+      "id": "revolution-industrielle",
+      "classe": "4e",
+      "matiere": "histoire",
+      "theme": "L’Europe et le monde au XIXe siècle",
+      "titre": "L’Europe de la révolution industrielle",
+      "resume": "La machine à vapeur, l’usine et le chemin de fer transforment le travail, les villes et les idées.",
+      "minutes": 4,
+      "evenements": [
+        "4e_17",
+        "4e_28",
+        "4e_37"
+      ]
+    },
+    {
+      "id": "europe-nations",
+      "classe": "4e",
+      "matiere": "histoire",
+      "theme": "L’Europe et le monde au XIXe siècle",
+      "titre": "1848 et l’Europe des nations",
+      "resume": "Au XIXe siècle, des peuples réclament la liberté et un État à eux. L’Italie et l’Allemagne naissent de ce mouvement.",
+      "minutes": 5,
+      "evenements": [
+        "4e_16",
+        "4e_19",
+        "4e_20",
+        "4e_21",
+        "4e_23",
+        "4e_24"
+      ]
+    },
+    {
+      "id": "conquetes-coloniales",
+      "classe": "4e",
+      "matiere": "histoire",
+      "theme": "L’Europe et le monde au XIXe siècle",
+      "titre": "Conquêtes et sociétés coloniales",
+      "resume": "Au XIXe siècle, quelques pays d’Europe se partagent une grande partie du monde et y imposent leur domination.",
+      "minutes": 4,
+      "evenements": [
+        "4e_18",
+        "4e_22",
+        "4e_25",
+        "4e_26",
+        "4e_27"
+      ]
+    },
+    {
+      "id": "voter-1815-1870",
+      "classe": "4e",
+      "matiere": "histoire",
+      "theme": "Société, culture et politique dans la France du XIXe siècle",
+      "titre": "Une difficile conquête : voter de 1815 à 1870",
+      "resume": "En cinquante ans, on passe de 100 000 électeurs riches à neuf millions d’hommes. Mais voter ne veut pas toujours dire choisir.",
+      "minutes": 4,
+      "evenements": [
+        "4e_29",
+        "4e_30",
+        "4e_31",
+        "4e_32",
+        "4e_33"
+      ]
+    },
+    {
+      "id": "troisieme-republique",
+      "classe": "4e",
+      "matiere": "histoire",
+      "theme": "Société, culture et politique dans la France du XIXe siècle",
+      "titre": "La Troisième République",
+      "resume": "Née d’une défaite, la République s’installe, crée l’école laïque et les grandes libertés, puis traverse l’affaire Dreyfus.",
+      "minutes": 5,
+      "evenements": [
+        "4e_34",
+        "4e_35",
+        "4e_36",
+        "4e_38",
+        "4e_39",
+        "4e_40"
+      ]
+    },
+    {
+      "id": "conditions-feminines",
+      "classe": "4e",
+      "matiere": "histoire",
+      "theme": "Société, culture et politique dans la France du XIXe siècle",
+      "titre": "Conditions féminines dans une société en mutation",
+      "resume": "Au XIXe siècle, la loi place les femmes sous l’autorité des hommes. Elles travaillent, étudient et réclament leurs droits.",
+      "minutes": 4,
+      "evenements": [
+        "4e_30",
+        "4e_36"
+      ]
+    },
+    {
+      "id": "urbanisation",
+      "classe": "4e",
+      "matiere": "geographie",
+      "theme": "L’urbanisation du monde",
+      "titre": "Des centres et des périphéries : à quoi ressemblent les villes du monde ?",
+      "resume": "Plus de la moitié des humains vivent en ville. Les villes s’étalent, montent en hauteur et séparent souvent riches et pauvres.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "villes-connectees",
+      "classe": "4e",
+      "matiere": "geographie",
+      "theme": "L’urbanisation du monde",
+      "titre": "Des villes inégalement connectées aux réseaux de la mondialisation",
+      "resume": "Certaines villes commandent l’économie mondiale. D’autres perdent leurs usines et leurs habitants. New York et Detroit en sont deux exemples.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "migrations",
+      "classe": "4e",
+      "matiere": "geographie",
+      "theme": "Les mobilités humaines transnationales",
+      "titre": "Un monde de migrants",
+      "resume": "Environ 304 millions de personnes vivent dans un pays où elles ne sont pas nées. Leurs parcours sont très différents.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "tourisme",
+      "classe": "4e",
+      "matiere": "geographie",
+      "theme": "Les mobilités humaines transnationales",
+      "titre": "Le tourisme et ses espaces",
+      "resume": "Chaque année, un milliard et demi de voyages à l’étranger transforment des villes, des côtes et des montagnes.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "mers-oceans",
+      "classe": "4e",
+      "matiere": "geographie",
+      "theme": "Des espaces transformés par la mondialisation",
+      "titre": "Mers et océans : un monde maritimisé",
+      "resume": "Presque tout ce que nous achetons a voyagé en bateau. Les mers sont devenues des routes, des réserves et des lieux de rivalité.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "etats-unis",
+      "classe": "4e",
+      "matiere": "geographie",
+      "theme": "Des espaces transformés par la mondialisation",
+      "titre": "Les États-Unis dans la mondialisation",
+      "resume": "La première puissance économique du monde ne cesse de se réorganiser : des régions gagnent, d’autres se reconvertissent.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "afrique-ouest",
+      "classe": "4e",
+      "matiere": "geographie",
+      "theme": "Des espaces transformés par la mondialisation",
+      "titre": "L’Afrique de l’Ouest, une région en mouvement",
+      "resume": "Très jeune et très dynamique, l’Afrique de l’Ouest s’ouvre au monde, surtout par ses côtes et ses grandes villes.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "libertes",
+      "classe": "4e",
+      "matiere": "emc",
+      "theme": "Défendre les droits et les libertés",
+      "titre": "Les libertés et leurs limites",
+      "resume": "La loi garantit nos libertés. Elle peut aussi les limiter, mais seulement pour de bonnes raisons et avec mesure.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "justice",
+      "classe": "4e",
+      "matiere": "emc",
+      "theme": "Défendre les droits et les libertés",
+      "titre": "L’État de droit et la justice",
+      "resume": "Dans un État de droit, tout le monde obéit à la loi, même l’État. Les juges protègent les libertés.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "defense-securite",
+      "classe": "4e",
+      "matiere": "emc",
+      "theme": "Défendre les droits et les libertés",
+      "titre": "La sécurité et la défense : protéger la démocratie",
+      "resume": "Police, armée, justice et services spécialisés nous protègent. Ils doivent respecter les libertés qu’ils défendent.",
+      "minutes": 4,
+      "evenements": []
     }
   ]
 }

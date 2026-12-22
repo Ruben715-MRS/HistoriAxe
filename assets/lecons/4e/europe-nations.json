@@ -1,0 +1,220 @@
+{
+ "id": "europe-nations",
+ "classe": "4e",
+ "matiere": "histoire",
+ "theme": "L’Europe et le monde au XIXe siècle",
+ "titre": "1848 et l’Europe des nations",
+ "resume": "Au XIXe siècle, des peuples réclament la liberté et un État à eux. L’Italie et l’Allemagne naissent de ce mouvement.",
+ "question": "Comment l’idée de nation change-t-elle la carte de l’Europe ?",
+ "accroche": "**Mai 1860**. Près de Gênes, un millier de volontaires en chemise rouge embarquent de nuit sur deux vieux bateaux. À leur tête, un aventurier de 52 ans, **Giuseppe Garibaldi**. Leur projet paraît fou : conquérir le sud de l’Italie. Quatre mois plus tard, ils entrent dans Naples. Les Italiens l’appellent l’expédition des **Mille**.",
+ "image": {
+  "src": "assets/portraits/pan_it_garibaldi.jpg",
+  "alt": "Photographie : Giuseppe Garibaldi, barbe longue et chemise de laine, à Naples en 1861"
+ },
+ "mots": {
+  "nation": {
+   "mot": "Nation",
+   "def": "Peuple qui se sent uni par une histoire, une langue ou la volonté de vivre ensemble."
+  },
+  "liberal": {
+   "mot": "Libéral",
+   "def": "En politique, au XIXe siècle : partisan des libertés et d’une Constitution qui limite le pouvoir du roi."
+  },
+  "nationalisme": {
+   "mot": "Nationalisme",
+   "def": "Au XIXe siècle, volonté de donner un État à sa nation. Plus tard, aussi : idée que sa nation est supérieure aux autres."
+  },
+  "restauration": {
+   "mot": "Restauration",
+   "def": "Retour au pouvoir des rois chassés par la Révolution et par Napoléon."
+  },
+  "reich": {
+   "mot": "Reich",
+   "def": "« Empire » en allemand."
+  },
+  "annexer": {
+   "mot": "Annexer",
+   "def": "Prendre un territoire et le rattacher à son propre pays."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1815",
+   "texte": "Congrès de Vienne"
+  },
+  {
+   "date": "1848",
+   "texte": "Printemps des peuples"
+  },
+  {
+   "date": "1853-1856",
+   "texte": "Guerre de Crimée"
+  },
+  {
+   "date": "17 mars 1861",
+   "texte": "Proclamation du royaume d’Italie"
+  },
+  {
+   "date": "18 janvier 1871",
+   "texte": "Proclamation de l’Empire allemand"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des rois contre les peuples",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1815**, les vainqueurs de Napoléon se réunissent au **congrès de Vienne**. Ils redessinent l’Europe comme un puzzle, sans demander leur avis aux habitants. ==En 1815, le congrès de Vienne rétablit les rois et cherche l’équilibre entre les grandes puissances.== Cette [[restauration|restauration]] déçoit deux groupes, souvent mêlés : les [[libéraux|liberal]] et les défenseurs des [[nations|nation]]."
+    },
+    {
+     "type": "p",
+     "texte": "Les Polonais sont partagés entre trois empires. Les Italiens et les Allemands sont divisés entre de nombreux États. Dans l’empire d’Autriche vivent une dizaine de peuples. Partout, des écrivains, des étudiants et des musiciens célèbrent la langue, les contes et l’histoire de leur nation."
+    },
+    {
+     "type": "p",
+     "texte": "En **février 1848**, une révolution renverse le roi des Français. La nouvelle court de ville en ville : Vienne, Berlin, Milan, Venise, Budapest se soulèvent. ==Le Printemps des peuples de 1848 réclame des libertés politiques et le droit pour chaque nation d’avoir son État.== Mais les révoltés sont divisés, et les armées des rois reprennent le contrôle dès 1849."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le Printemps des peuples n’a servi à rien.",
+     "verdict": "Trompeur.",
+     "texte": "Les révolutions sont écrasées, mais pas les idées. Le servage disparaît dans l’empire d’Autriche. Le royaume de Piémont garde sa Constitution. En France, tous les hommes ont désormais le droit de vote."
+    }
+   ]
+  },
+  {
+   "titre": "Deux pays naissent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Une guerre change d’abord les alliances. De **1853** à **1856**, en **Crimée**, l’Empire ottoman, la France et le Royaume-Uni battent la Russie. Le petit royaume de **Piémont-Sardaigne** participe à leurs côtés. Son ministre **Cavour** gagne ainsi un allié : l’empereur Napoléon III."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une tempête invente la météo",
+     "texte": "Le 14 novembre 1854, un ouragan coule des dizaines de navires alliés devant la Crimée. À Paris, l’astronome Le Verrier enquête. Il découvre que la tempête avait traversé toute l’Europe : avec le télégraphe, on aurait pu prévenir la flotte ! Napoléon III accepte de créer un réseau d’observation. C’est l’ancêtre de nos bulletins météo.",
+     "fiabilite": "Attesté par le rapport de Le Verrier."
+    },
+    {
+     "type": "p",
+     "texte": "En Italie, l’unité vient d’en haut et d’en bas. Cavour et la France battent l’Autriche en **1859** ; Garibaldi soulève le Sud en **1860**. ==Le 17 mars 1861, Victor-Emmanuel II devient le premier roi d’Italie.== Venise rejoint le royaume en 1866, Rome en 1870. En échange de son aide, la France obtient Nice et la Savoie."
+    },
+    {
+     "type": "p",
+     "texte": "En Allemagne, l’unité se fait par la guerre, autour de la **Prusse**. Son ministre **Bismarck** bat le Danemark, puis l’Autriche en 1866, puis la France. À **Sedan**, le 2 septembre **1870**, Napoléon III est fait prisonnier. ==Le 18 janvier 1871, l’Empire allemand est proclamé à Versailles, dans le château des rois de France.== Ce [[Reich|reich]] [[annexe|annexer]] l’Alsace et une partie de la Lorraine."
+    }
+   ]
+  },
+  {
+   "titre": "Une Europe nouvelle, et dangereuse",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "L’Italie et l’Allemagne unifiées",
+     "src": "assets/lecons/4e/unites.svg",
+     "alt": "Carte. Le royaume de Prusse, en 1866, occupe tout le nord de l’Allemagne. L’Empire allemand de 1871 y ajoute le sud et l’Alsace-Lorraine. L’Italie est unie des Alpes à la Sicile.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Italie : frontières d’aujourd’hui.",
+     "cle": [
+      {
+       "couleur": "#A9822E",
+       "texte": "Prusse en 1866"
+      },
+      {
+       "couleur": "#E3C586",
+       "texte": "Territoires réunis dans l’Empire allemand en 1871"
+      },
+      {
+       "couleur": "#74A890",
+       "texte": "Italie"
+      }
+     ],
+     "questions": [
+      [
+       "Quel État domine l’Empire allemand ?",
+       "La Prusse. Elle occupe plus de la moitié du territoire, et son roi devient empereur."
+      ],
+      [
+       "Pourquoi l’Italie naît-elle à Turin et non à Rome ?",
+       "Turin est la capitale du Piémont, qui mène l’unité. Rome appartient au pape jusqu’en 1870."
+      ]
+     ]
+    },
+    {
+     "type": "cas",
+     "titre": "Une nation, c’est quoi ?",
+     "texte": "Vers 1870, des savants allemands disent : les Alsaciens parlent un dialecte allemand, ils font donc partie de la nation allemande. En 1882, le Français Ernest Renan répond qu’une nation est « un plébiscite de tous les jours » : elle repose sur la volonté de vivre ensemble.",
+     "question": "Quelle différence vois-tu entre ces deux idées ?",
+     "reponse": "Pour les uns, on appartient à une nation par la langue et les origines, sans le choisir. Pour Renan, on y appartient parce qu’on le veut. En 1871, on n’a pas demandé leur avis aux Alsaciens, et beaucoup préfèrent quitter leur région pour rester français."
+    },
+    {
+     "type": "p",
+     "texte": "Tous les peuples n’ont pas gagné. Les Polonais, les Tchèques ou les Irlandais n’ont toujours pas d’État. Les Alsaciens-Lorrains n’ont pas choisi le leur. ==À la fin du XIXe siècle, le nationalisme oppose de plus en plus les États d’Europe entre eux.== Ce [[nationalisme|nationalisme]] prépare de futures guerres."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1815** : le congrès de Vienne redessine l’Europe des rois, sans écouter les peuples.",
+  "**1848** : le **Printemps des peuples** réclame la liberté et l’unité des nations. Il échoue, mais ses idées restent.",
+  "**1861** : naissance du royaume d’**Italie**. **1871** : naissance de l’**Empire allemand**, après la défaite de la France.",
+  "Une **nation** est un peuple qui se sent uni. Le **nationalisme** crée des États, mais aussi des rivalités."
+ ],
+ "quiz": [
+  {
+   "question": "Que fait le congrès de Vienne en 1815 ?",
+   "reponses": [
+    "Il donne un État à chaque nation",
+    "Il rétablit les rois et l’équilibre entre puissances",
+    "Il crée l’Empire allemand"
+   ],
+   "bonne": 1,
+   "explication": "Les peuples ne sont pas consultés."
+  },
+  {
+   "question": "Qui conduit l’expédition des Mille ?",
+   "reponses": [
+    "Garibaldi",
+    "Cavour",
+    "Bismarck"
+   ],
+   "bonne": 0,
+   "explication": "Partis de Gênes, ses volontaires conquièrent le sud de l’Italie."
+  },
+  {
+   "question": "Où l’Empire allemand est-il proclamé ?",
+   "reponses": [
+    "À Berlin",
+    "À Francfort",
+    "À Versailles"
+   ],
+   "bonne": 2,
+   "explication": "C’est une humiliation pour les Français."
+  },
+  {
+   "question": "Quel territoire l’Allemagne annexe-t-elle en 1871 ?",
+   "reponses": [
+    "La Savoie",
+    "L’Alsace et une partie de la Lorraine",
+    "La Belgique"
+   ],
+   "bonne": 1,
+   "explication": "Cette perte pèse longtemps sur les relations entre les deux pays."
+  }
+ ],
+ "ecrire": "Compare en dix lignes l’unité italienne et l’unité allemande : qui les dirige, par quels moyens, à quelle date ? Termine par une ressemblance et une différence.",
+ "evenements": [
+  "4e_16",
+  "4e_19",
+  "4e_20",
+  "4e_21",
+  "4e_23",
+  "4e_24"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « L’Europe et le monde au XIXe siècle ».",
+  "Ernest Renan, Qu’est-ce qu’une nation ?, conférence du 11 mars 1882.",
+  "Image d’ouverture : Garibaldi à Naples, photographie, 1861 (domaine public)."
+ ]
+}

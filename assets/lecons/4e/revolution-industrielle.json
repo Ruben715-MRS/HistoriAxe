@@ -1,0 +1,224 @@
+{
+ "id": "revolution-industrielle",
+ "classe": "4e",
+ "matiere": "histoire",
+ "theme": "L’Europe et le monde au XIXe siècle",
+ "titre": "L’Europe de la révolution industrielle",
+ "resume": "La machine à vapeur, l’usine et le chemin de fer transforment le travail, les villes et les idées.",
+ "question": "Comment l’industrie change-t-elle l’Europe et la vie des Européens ?",
+ "accroche": "**15 septembre 1830**, en Angleterre. On inaugure la ligne de chemin de fer **Liverpool-Manchester**. Au milieu du trajet, le député William Huskisson descend sur la voie pour serrer la main du Premier ministre. Il ne voit pas arriver la *Rocket*, la locomotive de **Stephenson**. Il meurt le soir même. Le monde découvre à la fois le train et ses dangers.",
+ "image": {
+  "src": "assets/portraits/pan_gb_stephenson.jpg",
+  "alt": "Gravure : l’ingénieur George Stephenson, cheveux blancs et manteau sombre"
+ },
+ "mots": {
+  "industrialisation": {
+   "mot": "Industrialisation",
+   "def": "Développement de la production en usine, avec des machines, qui transforme l’économie et la société."
+  },
+  "proletaire": {
+   "mot": "Prolétaire",
+   "def": "Ouvrier qui ne possède que sa force de travail et vit de son salaire."
+  },
+  "liberalisme": {
+   "mot": "Libéralisme",
+   "def": "Idée selon laquelle l’État doit laisser libres les personnes, les entreprises et les échanges."
+  },
+  "socialisme": {
+   "mot": "Socialisme",
+   "def": "Idée selon laquelle il faut une société plus égale, en partageant les richesses ou les usines."
+  },
+  "greve": {
+   "mot": "Grève",
+   "def": "Arrêt du travail décidé ensemble par des salariés, pour obtenir quelque chose."
+  },
+  "syndicat": {
+   "mot": "Syndicat",
+   "def": "Association qui défend les intérêts d’un métier ou des salariés."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1830",
+   "texte": "Ligne Liverpool-Manchester"
+  },
+  {
+   "date": "1841",
+   "texte": "Première loi française qui limite le travail des enfants"
+  },
+  {
+   "date": "1848",
+   "texte": "*Manifeste du parti communiste* de Marx et Engels"
+  },
+  {
+   "date": "1884",
+   "texte": "Loi qui autorise les syndicats en France"
+  },
+  {
+   "date": "1900",
+   "texte": "Exposition universelle de Paris"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "La vapeur, l’usine et le train",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au XVIIIe siècle, l’Écossais **James Watt** améliore la machine à vapeur. Elle brûle du charbon et fait tourner des métiers à tisser, des pompes, puis des locomotives. ==L’industrialisation commence en Angleterre à la fin du XVIIIe siècle, puis gagne l’Europe au XIXe siècle.== On travaille de moins en moins chez soi, de plus en plus à l’usine."
+    },
+    {
+     "type": "p",
+     "texte": "L’[[industrialisation|industrialisation]] ne se fait pas partout au même rythme. La Belgique, la France, puis l’Allemagne suivent l’Angleterre. D’autres régions, comme le sud de l’Italie, restent très rurales. Le chemin de fer abaisse le prix des transports et ouvre de grands marchés."
+    },
+    {
+     "type": "barres",
+     "titre": "Longueur des voies ferrées en 1850",
+     "lignes": [
+      {
+       "nom": "Royaume-Uni",
+       "valeur": 9800
+      },
+      {
+       "nom": "Allemagne",
+       "valeur": 5900
+      },
+      {
+       "nom": "France",
+       "valeur": 2900
+      }
+     ],
+     "source": "B. R. Mitchell, statistiques historiques de l’Europe (chiffres arrondis).",
+     "unite": "En kilomètres"
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une heure pour tout un pays",
+     "texte": "Avant le train, chaque ville réglait ses horloges sur le soleil : midi à Brest tombait près d’une demi-heure après midi à Paris. Impossible d’écrire un horaire de train ! En 1891, une loi impose l’heure de Paris à toute la France. Mais les horloges intérieures des gares avaient cinq minutes de retard, exprès, pour aider les voyageurs pressés.",
+     "fiabilite": "Attesté : loi du 14 mars 1891."
+    }
+   ]
+  },
+  {
+   "titre": "Des villes et des vies nouvelles",
+   "blocs": [
+    {
+     "type": "tableau",
+     "titre": "Deux vagues d’industrie",
+     "colonnes": [
+      "Vers 1780-1870",
+      "Vers 1870-1914"
+     ],
+     "lignes": [
+      [
+       "Énergie",
+       "Charbon, vapeur",
+       "Électricité, pétrole"
+      ],
+      [
+       "Industries",
+       "Textile, fer",
+       "Acier, chimie, automobile"
+      ],
+      [
+       "Pays en tête",
+       "Royaume-Uni",
+       "États-Unis, Allemagne"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En **1851**, le Royaume-Uni est le premier grand pays où les citadins sont plus nombreux que les ruraux. La France reste longtemps rurale. Mais des villes y poussent autour d’une usine. Au **Creusot**, les **Schneider** installent des forges en 1836. Le bourg de moins de 3 000 habitants dépasse 30 000 en 1900. L’usine y loge, soigne et instruit ses ouvriers, mais elle les surveille aussi."
+    },
+    {
+     "type": "p",
+     "texte": "Deux groupes grandissent. La bourgeoisie possède les usines, les banques et les magasins. Les ouvriers, les [[prolétaires|proletaire]], travaillent douze heures ou plus par jour, pour un salaire faible. ==La question sociale naît du contraste entre la richesse produite par l’industrie et la misère des ouvriers.== Des enfants travaillent dès huit ans dans les filatures et les mines."
+    }
+   ]
+  },
+  {
+   "titre": "Débattre et protester",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Comment répondre à la misère ? Pour les partisans du [[libéralisme|liberalisme]], la liberté d’entreprendre finira par enrichir tout le monde. Pour les partisans du [[socialisme|socialisme]], il faut changer la société. **Karl Marx** appelle les ouvriers à s’unir pour faire la révolution. L’Église, elle, demande aux patrons plus de justice."
+    },
+    {
+     "type": "p",
+     "texte": "Les ouvriers s’organisent. En France, la [[grève|greve]] est tolérée à partir de **1864**. La loi de **1884**, défendue par le ministre **Waldeck-Rousseau**, autorise les [[syndicats|syndicat]]. ==Grèves, syndicats et lois améliorent peu à peu la vie des ouvriers.== Les progrès restent lents : le repos du dimanche devient obligatoire en 1906."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La révolution industrielle a tout changé en quelques années.",
+     "verdict": "Trompeur.",
+     "texte": "Le mot « révolution » convient surtout à l’Angleterre. Ailleurs, le changement est long et inégal. En France, en 1900, la majorité des habitants vit encore à la campagne, et l’atelier et la ferme restent souvent plus fréquents que la grande usine."
+    },
+    {
+     "type": "p",
+     "texte": "En **1900**, l’**Exposition universelle** de Paris attire environ 50 millions de visites. On y admire l’électricité, le cinéma sur écran géant et un trottoir roulant. Le métro ouvre la même année. L’Europe est fière de ses machines, et sûre que le progrès ne s’arrêtera pas."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’**industrialisation** commence en Angleterre à la fin du XVIIIe siècle, avec le **charbon** et la **machine à vapeur**, puis gagne l’Europe.",
+  "Le **chemin de fer** relie les villes et ouvre de grands marchés. Les villes industrielles grandissent très vite.",
+  "La **bourgeoisie** s’enrichit ; les **ouvriers** vivent souvent dans la misère : c’est la question sociale.",
+  "**Libéralisme** et **socialisme** proposent des réponses différentes. En France, les **syndicats** sont autorisés en 1884."
+ ],
+ "quiz": [
+  {
+   "question": "Où l’industrialisation commence-t-elle ?",
+   "reponses": [
+    "En France",
+    "En Allemagne",
+    "En Angleterre"
+   ],
+   "bonne": 2,
+   "explication": "Dès la fin du XVIIIe siècle, avec le textile, le charbon et le fer."
+  },
+  {
+   "question": "Quelle énergie domine jusque vers 1870 ?",
+   "reponses": [
+    "Le charbon",
+    "Le pétrole",
+    "L’électricité"
+   ],
+   "bonne": 0,
+   "explication": "Il fait fonctionner les machines à vapeur."
+  },
+  {
+   "question": "Que permet la loi de 1884 en France ?",
+   "reponses": [
+    "Le travail des enfants",
+    "Les syndicats",
+    "Les congés payés"
+   ],
+   "bonne": 1,
+   "explication": "Elle est défendue par Waldeck-Rousseau."
+  },
+  {
+   "question": "Que veulent les socialistes ?",
+   "reponses": [
+    "Laisser les patrons décider de tout",
+    "Revenir au travail à la main",
+    "Une société plus égale"
+   ],
+   "bonne": 2,
+   "explication": "Ils ne sont pas tous d’accord sur les moyens."
+  }
+ ],
+ "ecrire": "Nous sommes en 1880. Un paysan arrive au Creusot pour travailler à l’usine. Écris la lettre de dix lignes qu’il envoie à sa famille : ce qui l’étonne, ce qui est dur, ce qu’il espère.",
+ "evenements": [
+  "4e_17",
+  "4e_28",
+  "4e_37"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « L’Europe et le monde au XIXe siècle ».",
+  "B. R. Mitchell, International Historical Statistics: Europe.",
+  "Image d’ouverture : George Stephenson, gravure de 1858 (domaine public)."
+ ]
+}

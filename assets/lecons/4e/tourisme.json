@@ -1,0 +1,217 @@
+{
+ "id": "tourisme",
+ "classe": "4e",
+ "matiere": "geographie",
+ "theme": "Les mobilités humaines transnationales",
+ "titre": "Le tourisme et ses espaces",
+ "resume": "Chaque année, un milliard et demi de voyages à l’étranger transforment des villes, des côtes et des montagnes.",
+ "question": "Le tourisme est-il une chance ou une menace pour les lieux visités ?",
+ "accroche": "À **Venise**, dans la vitrine d’une pharmacie proche du pont du Rialto, un compteur lumineux affiche un nombre rouge. Ce n’est ni l’heure ni la température : c’est le nombre d’habitants du centre historique. Ils étaient environ **175 000** en 1951. En décembre 2026, ils sont un peu moins de **47 000**.",
+ "mots": {
+  "touriste": {
+   "mot": "Touriste",
+   "def": "Personne qui passe au moins une nuit hors de chez elle, pour ses loisirs, sa famille ou son travail, pendant moins d’un an."
+  },
+  "arrivee": {
+   "mot": "Arrivée touristique",
+   "def": "Entrée d’un touriste étranger dans un pays. Une même personne peut compter plusieurs fois."
+  },
+  "station": {
+   "mot": "Station touristique",
+   "def": "Lieu créé ou transformé pour accueillir des touristes, à la mer ou à la montagne."
+  },
+  "surtourisme": {
+   "mot": "Surtourisme",
+   "def": "Situation où les touristes sont si nombreux qu’ils abîment un lieu et gênent la vie des habitants."
+  },
+  "conflit": {
+   "mot": "Conflit d’usage",
+   "def": "Désaccord entre des personnes qui veulent utiliser un même lieu de façon différente."
+  },
+  "durable": {
+   "mot": "Tourisme durable",
+   "def": "Tourisme qui respecte l’environnement et profite aux habitants, aujourd’hui et demain."
+  }
+ },
+ "reperes": [
+  {
+   "date": "25 millions",
+   "texte": "d’arrivées touristiques en 1950"
+  },
+  {
+   "date": "1,52 milliard",
+   "texte": "d’arrivées touristiques en 2025"
+  },
+  {
+   "date": "102 millions",
+   "texte": "de touristes étrangers en France en 2025"
+  },
+  {
+   "date": "47 000",
+   "texte": "habitants à peine dans le centre de Venise"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une activité mondiale",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En 1950, seuls quelques privilégiés voyagent à l’étranger. Aujourd’hui, on compte plus d’un milliard et demi d’[[arrivées|arrivee]] par an. ==Les congés payés, l’avion bon marché et Internet ont fait du tourisme une activité de masse.== Un [[touriste|touriste]] sur deux environ arrive en Europe, mais l’Asie et le Moyen-Orient progressent vite."
+    },
+    {
+     "type": "barres",
+     "titre": "Touristes étrangers reçus en 2024",
+     "lignes": [
+      {
+       "nom": "France",
+       "valeur": 100
+      },
+      {
+       "nom": "Espagne",
+       "valeur": 93.8
+      },
+      {
+       "nom": "États-Unis",
+       "valeur": 72.4
+      },
+      {
+       "nom": "Italie",
+       "valeur": 57.7
+      },
+      {
+       "nom": "Mexique",
+       "valeur": 45
+      }
+     ],
+     "source": "ONU Tourisme et ministère français chargé du tourisme.",
+     "unite": "En millions"
+    },
+    {
+     "type": "p",
+     "texte": "Les touristes ne vont pas partout. Ils se concentrent sur les côtes, dans les grandes villes, à la montagne et autour de sites célèbres. La plupart viennent de pays riches ou de pays émergents comme la Chine et l’Inde. ==Beaucoup d’humains ne partent jamais en vacances : le tourisme est une mobilité très inégale.=="
+    }
+   ]
+  },
+  {
+   "titre": "Des lieux transformés",
+   "blocs": [
+    {
+     "type": "tableau",
+     "titre": "Trois espaces touristiques",
+     "colonnes": [
+      "Ce qui attire",
+      "Ce qui a changé"
+     ],
+     "lignes": [
+      [
+       "La Costa Blanca (Espagne)",
+       "Le soleil et la plage",
+       "Un village de pêcheurs, Benidorm, est devenu une ville de tours"
+      ],
+      [
+       "Les Alpes",
+       "La neige et les paysages",
+       "Des [[stations|station]] créées en altitude, avec routes et remontées"
+      ],
+      [
+       "Dubaï (Émirats)",
+       "Le luxe et les loisirs",
+       "Des îles artificielles, un immense aéroport, une piste de ski couverte"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le tourisme crée des emplois : hôtels, restaurants, transports, spectacles. Il finance la restauration des monuments. ==Le tourisme transforme les lieux : il construit des routes, des hôtels et des aéroports, mais il peut aussi chasser les habitants.== Il peut faire monter les loyers et rendre une région trop dépendante, comme on l’a vu en 2020, quand la pandémie a arrêté les voyages."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Des pistolets à eau contre les touristes",
+     "texte": "En juillet 2024, à Barcelone, des habitants manifestent contre le tourisme de masse. Certains arrosent les clients des terrasses avec des pistolets à eau ! Le geste fait rire ou choque, mais la colère est réelle : dans cette ville, les loyers ont beaucoup augmenté, et des milliers de logements sont loués à des vacanciers.",
+     "fiabilite": "Attesté par la presse du monde entier."
+    }
+   ]
+  },
+  {
+   "titre": "Venise, une ville à sauver du succès",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Venise reçoit des millions de visiteurs par an, dont beaucoup ne restent que quelques heures. Il y a désormais plus de lits pour les touristes que d’habitants dans le centre. ==À Venise, le surtourisme remplace peu à peu les habitants par des visiteurs.== Le [[surtourisme|surtourisme]] fait fermer des écoles et des boulangeries, au profit de boutiques de souvenirs."
+    },
+    {
+     "type": "p",
+     "texte": "La ville réagit. Depuis 2021, les plus grands paquebots n’ont plus le droit de passer devant la place Saint-Marc. Depuis 2024, certains jours, les visiteurs qui ne dorment pas sur place paient un **droit d’entrée** : 5 ou 10 euros en 2026."
+    },
+    {
+     "type": "cas",
+     "titre": "Un ticket pour entrer dans une ville ?",
+     "texte": "Un groupe discute à Venise. Marco, gondolier : « Les touristes me font vivre. » Giulia, étudiante : « Je ne trouve pas de logement. » Un visiteur : « Payer pour marcher dans une rue, ce n’est pas normal. »",
+     "question": "Que penses-tu du droit d’entrée ?",
+     "reponse": "C’est un vrai [[conflit d’usage|conflit]] : chacun a un intérêt légitime. Le ticket fait rentrer de l’argent et montre que la ville est fragile. Mais beaucoup estiment qu’il est trop faible pour réduire la foule. D’autres solutions existent : limiter les locations touristiques, fixer un nombre maximal de visiteurs, aider les habitants à se loger."
+    },
+    {
+     "type": "p",
+     "texte": "Partout, on cherche un [[tourisme durable|durable]] : partir moins loin ou plus longtemps, prendre le train, voyager hors saison, dormir chez l’habitant. ==Un tourisme durable doit profiter aux habitants sans abîmer les lieux ni le climat.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Le **tourisme** est devenu une activité de masse : **1,52 milliard** d’arrivées en 2025. La France est le premier pays visité.",
+  "Il se concentre sur les **littoraux**, les **grandes villes** et la montagne.",
+  "Il crée des **emplois** et des équipements, mais provoque pollution, hausse des loyers et **conflits d’usage**.",
+  "À **Venise**, le **surtourisme** chasse les habitants ; la ville tente de le limiter."
+ ],
+ "quiz": [
+  {
+   "question": "Quel pays reçoit le plus de touristes étrangers ?",
+   "reponses": [
+    "La France",
+    "Les États-Unis",
+    "L’Italie"
+   ],
+   "bonne": 0,
+   "explication": "102 millions en 2025, devant l’Espagne."
+  },
+  {
+   "question": "Qu’est-ce que le surtourisme ?",
+   "reponses": [
+    "Le tourisme de luxe",
+    "Le tourisme dans l’espace",
+    "Trop de touristes au même endroit"
+   ],
+   "bonne": 2,
+   "explication": "Il gêne la vie des habitants et abîme les lieux."
+  },
+  {
+   "question": "Pourquoi le tourisme est-il une mobilité inégale ?",
+   "reponses": [
+    "Parce que tous les pays sont visités de la même façon",
+    "Parce que beaucoup d’humains n’ont pas les moyens de voyager",
+    "Parce que les avions sont interdits"
+   ],
+   "bonne": 1,
+   "explication": "La plupart des touristes viennent de pays riches ou émergents."
+  },
+  {
+   "question": "Quelle mesure Venise a-t-elle prise ?",
+   "reponses": [
+    "Un droit d’entrée certains jours",
+    "La fermeture de tous les hôtels",
+    "L’interdiction des gondoles"
+   ],
+   "bonne": 0,
+   "explication": "Il concerne les visiteurs qui ne dorment pas sur place."
+  }
+ ],
+ "ecrire": "Tu es maire d’une petite ville de bord de mer. Une entreprise veut construire un grand hôtel sur la plage. Écris ta décision en dix lignes, avec deux arguments pour et deux arguments contre.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Les mobilités humaines transnationales ».",
+  "ONU Tourisme, 2025 et 2026 ; Direction générale des entreprises, bilan touristique 2025.",
+  "Il Post, décembre 2026 (habitants de Venise) ; ville de Venise, droit d’entrée 2026."
+ ]
+}

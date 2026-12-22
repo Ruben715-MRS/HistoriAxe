@@ -13,7 +13,8 @@
 // Un bloc : { type: 'p', texte } | { type: 'figure', titre, src, alt, credit, legende?, cle?: [{ couleur, texte }], questions?: [[q, r]] }
 //   | { type: 'anecdote', titre, texte, fiabilite } | { type: 'idee', affirmation, verdict, texte }
 //   | { type: 'cas', titre, texte, question, reponse } | { type: 'citation', texte, source }
-//   | { type: 'tableau', titre, colonnes, lignes, source? } | { type: 'barres', titre, lignes: [{ nom, valeur, prevision? }], source, unite? }.
+//   | { type: 'tableau', titre, colonnes, lignes, source? } | { type: 'barres', titre, lignes: [{ nom, valeur, prevision? }], source, unite? }
+//     (unite : « % », écrit après chaque valeur, ou une phrase courte comme « En millions », écrite sous le titre).
 // Dans les textes : **gras** (noms, dates), ==surligné== (une phrase entière à retenir), *italique* (titres d'œuvres, mots
 // étrangers) et [[mot affiché|<id du mot>]] (sa définition).
 
@@ -28,7 +29,7 @@
     var MATIERES = ['histoire', 'geographie', 'emc'];
     var BLOCK_TYPES = ['p', 'figure', 'anecdote', 'idee', 'cas', 'citation', 'tableau', 'barres'];
     // Les classes qui ont des leçons : le thème de l'app dont la carte ouvre l'écran de la classe.
-    var CLASSES = { thm_5e: '5e' };
+    var CLASSES = { thm_5e: '5e', thm_4e: '4e' };
 
     // Les marques, de la plus englobante à la plus petite : un surlignage peut contenir du gras et des mots définis.
     var MARKS = [

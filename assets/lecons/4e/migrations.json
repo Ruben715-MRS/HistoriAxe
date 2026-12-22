@@ -1,0 +1,260 @@
+{
+ "id": "migrations",
+ "classe": "4e",
+ "matiere": "geographie",
+ "theme": "Les mobilités humaines transnationales",
+ "titre": "Un monde de migrants",
+ "resume": "Environ 304 millions de personnes vivent dans un pays où elles ne sont pas nées. Leurs parcours sont très différents.",
+ "question": "Qui sont les migrants, où vont-ils, et que changent leurs déplacements ?",
+ "accroche": "Le **Kerala**, au sud de l’Inde, est plus petit que la Suisse. Pourtant, il possède **quatre** aéroports internationaux. Pourquoi ? Parce que plus d’un million de ses habitants travaillent à Dubaï, à Doha ou à Riyad. Chaque semaine, des avions pleins d’ouvriers, d’infirmières et d’ingénieurs font l’aller et retour au-dessus de la mer d’Arabie.",
+ "mots": {
+  "migrant": {
+   "mot": "Migrant international",
+   "def": "Personne qui s’installe dans un autre pays que celui où elle est née, pour au moins un an selon la définition la plus courante."
+  },
+  "refugie": {
+   "mot": "Réfugié",
+   "def": "Personne qui a fui son pays parce qu’elle y est en danger, et qui a obtenu une protection."
+  },
+  "asile": {
+   "mot": "Droit d’asile",
+   "def": "Droit de demander la protection d’un autre pays quand on est persécuté dans le sien."
+  },
+  "envoi": {
+   "mot": "Envois d’argent",
+   "def": "Sommes que les migrants envoient à leur famille restée au pays."
+  },
+  "diaspora": {
+   "mot": "Diaspora",
+   "def": "Ensemble des personnes d’une même origine qui vivent dispersées dans plusieurs pays et gardent des liens entre elles."
+  },
+  "clandestin": {
+   "mot": "Irrégulier",
+   "def": "Sans l’autorisation d’entrer ou de rester dans un pays."
+  }
+ },
+ "reperes": [
+  {
+   "date": "304 millions",
+   "texte": "de migrants internationaux en 2024"
+  },
+  {
+   "date": "3,7 %",
+   "texte": "de la population mondiale"
+  },
+  {
+   "date": "41,6 millions",
+   "texte": "de réfugiés dans le monde fin 2025"
+  },
+  {
+   "date": "729 milliards de dollars",
+   "texte": "envoyés vers les pays pauvres et intermédiaires en 2025"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Peu nombreux, mais partout",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Un [[migrant|migrant]] change de pays pour y vivre. Un touriste n’est donc pas un migrant. ==Environ 304 millions de personnes sont des migrants internationaux : moins de quatre humains sur cent.== Leur nombre a doublé depuis 1990, mais la population mondiale a augmenté elle aussi."
+    },
+    {
+     "type": "barres",
+     "titre": "Où vivent les migrants internationaux ? (2024)",
+     "lignes": [
+      {
+       "nom": "États-Unis",
+       "valeur": 52.4
+      },
+      {
+       "nom": "Allemagne",
+       "valeur": 16.8
+      },
+      {
+       "nom": "Arabie saoudite",
+       "valeur": 13.7
+      },
+      {
+       "nom": "Royaume-Uni",
+       "valeur": 11.8
+      },
+      {
+       "nom": "France",
+       "valeur": 9.2
+      }
+     ],
+     "source": "ONU, 2024.",
+     "unite": "En millions de personnes"
+    },
+    {
+     "type": "figure",
+     "titre": "La part des migrants dans la population",
+     "src": "assets/lecons/4e/migrants.svg",
+     "alt": "Carte du monde. La part des migrants dépasse 25 % dans les pays du Golfe et en Australie ; elle est élevée en Amérique du Nord et en Europe de l’Ouest, très faible en Inde, en Chine et au Brésil.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Source : ONU, 2024.",
+     "cle": [
+      {
+       "couleur": "#DEEBF7",
+       "texte": "Moins de 2 %"
+      },
+      {
+       "couleur": "#A9CBE8",
+       "texte": "2 à 5 %"
+      },
+      {
+       "couleur": "#66A0D0",
+       "texte": "5 à 10 %"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "10 à 25 %"
+      },
+      {
+       "couleur": "#113F70",
+       "texte": "25 % et plus"
+      },
+      {
+       "couleur": "#D5D8DC",
+       "texte": "Pas de données"
+      }
+     ],
+     "questions": [
+      [
+       "Dans quelle région la part des migrants est-elle la plus forte ?",
+       "Dans les pays du Golfe. Aux Émirats arabes unis, environ trois habitants sur quatre sont nés ailleurs."
+      ],
+      [
+       "Et en France ?",
+       "Près de 14 % des habitants sont nés à l’étranger, un peu moins qu’en Allemagne."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Beaucoup de migrations vont des pays du Sud vers les pays du Nord, par exemple du Mexique vers les États-Unis. Mais presque autant vont d’un pays du Sud à un autre : du Népal vers le Qatar, du Burkina Faso vers la Côte d’Ivoire."
+    }
+   ]
+  },
+  {
+   "titre": "Partir : par choix ou par nécessité",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La plupart des migrants partent pour travailler, étudier ou rejoindre leur famille. D’autres fuient une guerre ou des menaces : ils cherchent refuge ailleurs. ==Un réfugié est protégé par une convention internationale de 1951 : on ne peut pas le renvoyer là où il est en danger.== Pour obtenir ce statut de [[réfugié|refugie]], il faut demander l’[[asile|asile]]."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La plupart des réfugiés viennent dans les pays riches.",
+     "verdict": "Faux.",
+     "texte": "Environ deux réfugiés sur trois vivent dans un pays voisin du leur. L’Ouganda en accueille 1,9 million et le Tchad 1,5 million, bien plus que la France (0,8 million). L’Allemagne fait exception parmi les pays riches, avec 2,7 millions."
+    },
+    {
+     "type": "p",
+     "texte": "Beaucoup d’États renforcent leurs frontières : murs, barbelés, patrouilles. Ceux qui n’obtiennent pas de visa prennent parfois des routes [[irrégulières|clandestin]] et paient des passeurs. ==En 2025, près de 8 000 personnes sont mortes ou ont disparu sur les routes migratoires.== Beaucoup se sont noyées en Méditerranée ou dans l’Atlantique."
+    }
+   ]
+  },
+  {
+   "titre": "Ce que les migrations changent",
+   "blocs": [
+    {
+     "type": "tableau",
+     "titre": "Des effets au départ et à l’arrivée",
+     "colonnes": [
+      "Des avantages",
+      "Des difficultés"
+     ],
+     "lignes": [
+      [
+       "Pays de départ",
+       "De l’argent, des idées, des projets",
+       "Des jeunes et des diplômés qui partent"
+      ],
+      [
+       "Pays d’arrivée",
+       "Des travailleurs, des cultures nouvelles",
+       "Du logement et des écoles à prévoir"
+      ],
+      [
+       "Migrants",
+       "Un salaire, la sécurité, des études",
+       "La séparation, parfois le racisme"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les [[envois d’argent|envoi]] font vivre des villages entiers : ils paient l’école, une maison, des soins. En 2025, environ 729 milliards de dollars ont été envoyés vers les pays pauvres et intermédiaires. ==L’argent envoyé par les migrants dépasse largement l’aide donnée par les pays riches.=="
+    },
+    {
+     "type": "p",
+     "texte": "Les migrants relient aussi les pays entre eux. Une [[diaspora|diaspora]] fait voyager des recettes, de la musique, des langues et des entreprises. Quartiers chinois, restaurants libanais, fêtes portugaises : beaucoup de villes portent la trace de ces parcours."
+    },
+    {
+     "type": "cas",
+     "titre": "Trois voyageurs",
+     "texte": "Awa, infirmière sénégalaise, a signé un contrat avec un hôpital de Montréal. Omar a quitté le Soudan en guerre et vit dans un camp au Tchad. Lucas passe trois semaines de vacances au Vietnam.",
+     "question": "Qui est migrant ? Qui est réfugié ?",
+     "reponse": "Awa est une migrante : elle s’installe dans un autre pays pour travailler. Omar a fui la guerre : il peut être reconnu réfugié. Il est aussi un migrant au sens large, mais avec une protection particulière. Lucas est un touriste : il rentre chez lui."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**304 millions** de personnes, soit **3,7 %** de l’humanité, vivent dans un autre pays que celui de leur naissance.",
+  "Les migrations vont du **Sud vers le Nord**, mais aussi du **Sud vers le Sud**, par exemple vers les pays du Golfe.",
+  "Un **réfugié** a fui un danger. La plupart des réfugiés vivent dans un pays voisin du leur.",
+  "Les migrations relient les pays : **envois d’argent**, diasporas, échanges culturels."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle part de l’humanité est migrante ?",
+   "reponses": [
+    "Moins de 4 %",
+    "Environ 15 %",
+    "Près de 30 %"
+   ],
+   "bonne": 0,
+   "explication": "Environ 304 millions de personnes sur plus de 8 milliards."
+  },
+  {
+   "question": "Où vivent la plupart des réfugiés ?",
+   "reponses": [
+    "Aux États-Unis",
+    "En France",
+    "Dans un pays voisin du leur"
+   ],
+   "bonne": 2,
+   "explication": "Par exemple des Soudanais au Tchad."
+  },
+  {
+   "question": "Quel pays accueille le plus de migrants ?",
+   "reponses": [
+    "L’Arabie saoudite",
+    "Les États-Unis",
+    "L’Allemagne"
+   ],
+   "bonne": 1,
+   "explication": "Plus de 52 millions en 2024."
+  },
+  {
+   "question": "À quoi servent les envois d’argent ?",
+   "reponses": [
+    "À payer des vacances aux touristes",
+    "À faire vivre la famille restée au pays",
+    "À construire des murs aux frontières"
+   ],
+   "bonne": 1,
+   "explication": "Ils paient l’école, les soins ou une maison."
+  }
+ ],
+ "ecrire": "Invente le parcours d’un migrant ou d’une migrante en dix lignes : pays de départ, raisons, trajet, vie sur place, liens gardés avec sa famille. Utilise trois mots de la leçon.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Les mobilités humaines transnationales ».",
+  "ONU, migrants internationaux 2024 (parts consultées sur Our World in Data) ; HCR, juin 2026.",
+  "OIM, avril 2026 (morts et disparus) ; FIDA, Sending Money Home, 2026 (envois d’argent)."
+ ]
+}

@@ -279,6 +279,9 @@ function leconQuestion(q, r) {
     return d;
 }
 
+// 1850000 -> « 1 850 000 », 52.4 -> « 52,4 » : l'écriture française, comme le reste de la leçon.
+const leconNombre = n => String(n).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+
 function leconBloc(b) {
     if (b.type === 'p') return leconText('p', 'lecon-p', b.texte);
     if (b.type === 'figure') {
@@ -364,6 +367,9 @@ function leconBloc(b) {
     if (b.type === 'barres') {
         const fig = recitEl('figure', 'lecon-doc');
         fig.appendChild(recitEl('h4', 'lecon-doc-title', b.titre));
+        // « % » suit chaque valeur ; une unité plus longue se lit une seule fois, sous le titre.
+        const percent = b.unite === '%';
+        if (b.unite && !percent) fig.appendChild(recitEl('p', 'lecon-barres-unite', b.unite));
         const max = Math.max(...b.lignes.map(l => l.valeur));
         const list = recitEl('ul', 'lecon-barres');
         b.lignes.forEach(l => {
@@ -373,7 +379,7 @@ function leconBloc(b) {
             const bar = recitEl('span', 'lecon-barre' + (l.prevision ? ' is-prevision' : ''));
             // La valeur, écrite au bout de la barre, garde sa place (5em), et les barres restent proportionnelles entre elles.
             bar.style.width = `calc((100% - 5em) * ${Math.max(0.01, l.valeur / max).toFixed(4)})`;
-            track.append(bar, recitEl('span', 'lecon-barre-valeur', String(l.valeur).replace('.', ',') + (b.unite ? '\u00a0' + b.unite : '')));
+            track.append(bar, recitEl('span', 'lecon-barre-valeur', leconNombre(l.valeur) + (percent ? '\u00a0%' : '')));
             li.appendChild(track);
             list.appendChild(li);
         });

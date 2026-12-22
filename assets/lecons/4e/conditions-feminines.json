@@ -1,0 +1,202 @@
+{
+ "id": "conditions-feminines",
+ "classe": "4e",
+ "matiere": "histoire",
+ "theme": "Société, culture et politique dans la France du XIXe siècle",
+ "titre": "Conditions féminines dans une société en mutation",
+ "resume": "Au XIXe siècle, la loi place les femmes sous l’autorité des hommes. Elles travaillent, étudient et réclament leurs droits.",
+ "question": "Quelle place la société laisse-t-elle aux femmes, et comment la font-elles changer ?",
+ "accroche": "**Août 1861**, à Lyon. Une institutrice de 37 ans, **Julie-Victoire Daubié**, se présente au baccalauréat. Aucun texte ne l’interdit aux femmes : personne n’avait pensé que l’une d’elles essaierait ! Elle réussit. C’est la première bachelière de France. Le ministre, gêné, tarde des mois avant de lui envoyer son diplôme.",
+ "image": {
+  "src": "assets/portraits/pan_fr_curie.jpg",
+  "alt": "Photographie : Marie Curie, cheveux gris relevés et robe noire, le regard droit"
+ },
+ "mots": {
+  "mineure": {
+   "mot": "Mineur",
+   "def": "Au sens de la loi : personne qui n’a pas le droit de décider seule pour elle-même, comme un enfant."
+  },
+  "tutelle": {
+   "mot": "Tutelle",
+   "def": "Autorité exercée sur une personne qui ne peut pas décider seule."
+  },
+  "domestique": {
+   "mot": "Domestique",
+   "def": "Personne employée au service d’une famille, souvent logée chez elle."
+  },
+  "feministe": {
+   "mot": "Féministe",
+   "def": "Personne qui défend l’égalité entre les femmes et les hommes."
+  },
+  "suffragette": {
+   "mot": "Suffragette",
+   "def": "Au Royaume-Uni, femme qui milite pour le droit de vote par des actions spectaculaires."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1804",
+   "texte": "Le Code civil place la femme mariée sous l’autorité de son mari"
+  },
+  {
+   "date": "1861",
+   "texte": "Julie-Victoire Daubié, première bachelière"
+  },
+  {
+   "date": "1880",
+   "texte": "Loi qui crée les lycées de jeunes filles"
+  },
+  {
+   "date": "1907",
+   "texte": "Les femmes mariées disposent librement de leur salaire"
+  },
+  {
+   "date": "1911",
+   "texte": "Second prix Nobel de Marie Curie"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "La loi des hommes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le Code civil traite la femme mariée comme une [[mineure|mineure]]. ==Au XIXe siècle, une femme mariée a besoin de l’accord de son mari pour travailler, vendre un bien ou aller en justice.== Elle passe de la [[tutelle|tutelle]] de son père à celle de son époux. Le divorce, interdit en 1816, n’est rétabli qu’en **1884**."
+    },
+    {
+     "type": "p",
+     "texte": "La société a une image toute faite de la femme : épouse et mère, elle s’occupe de la maison, pendant que l’homme s’occupe des affaires et de la politique. Dans la bourgeoisie, on apprend aux filles le piano, la couture et les bonnes manières. Cette image est loin de la vie réelle de la plupart des femmes."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Il faut un permis pour porter un pantalon",
+     "texte": "En 1800, le préfet de police de Paris interdit aux femmes de s’habiller en homme sans autorisation. La peintre Rosa Bonheur obtient ce permis dans les années 1850, pour travailler au milieu des marchés aux bestiaux. L’écrivaine George Sand, elle, s’en passait. Le texte n’a été déclaré officiellement sans effet qu’en 2013 !",
+     "fiabilite": "Attesté : le permis de Rosa Bonheur existe encore."
+    }
+   ]
+  },
+  {
+   "titre": "Des femmes au travail",
+   "blocs": [
+    {
+     "type": "idee",
+     "affirmation": "Au XIXe siècle, les femmes ne travaillaient pas.",
+     "verdict": "Faux.",
+     "texte": "En 1866, 6,2 millions de femmes ont un métier : environ un tiers des travailleurs. Et ce chiffre oublie beaucoup de femmes de paysans, d’artisans ou de commerçants, qui travaillent chaque jour sans être comptées."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois vies de travail",
+     "colonnes": [
+      "Son travail",
+      "Ses difficultés"
+     ],
+     "lignes": [
+      [
+       "Paysanne",
+       "Champs, bêtes, repas, enfants",
+       "Des journées sans fin et un travail peu reconnu"
+      ],
+      [
+       "Ouvrière",
+       "Filature, couture à domicile",
+       "Un salaire souvent deux fois plus faible que celui d’un homme"
+      ],
+      [
+       "[[Domestique|domestique]]",
+       "Ménage, cuisine, courses",
+       "Une chambre sous les toits, peu de repos, une forte dépendance"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "À la fin du siècle, de nouveaux métiers s’ouvrent : vendeuse de grand magasin, institutrice, postière, téléphoniste, infirmière. L’industrie emploie aussi beaucoup de femmes. ==Les femmes gagnent moins que les hommes, car on considère leur salaire comme un simple complément.== Les lois avancent lentement : le travail de nuit des femmes dans l’industrie est interdit en 1892, un congé de maternité non payé est créé en **1909**."
+    }
+   ]
+  },
+  {
+   "titre": "Des femmes qui changent les règles",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’école ouvre des portes. La loi de **1880** crée des lycées pour jeunes filles, mais leur programme est différent : pas de latin, donc pas de préparation au baccalauréat. ==Des pionnières entrent une par une dans les métiers réservés aux hommes.== **Madeleine Brès** devient médecin en 1875, **Jeanne Chauvin** avocate en 1900."
+    },
+    {
+     "type": "cas",
+     "titre": "Deux prix Nobel, mais pas de fauteuil",
+     "texte": "Marie Curie reçoit le prix Nobel de physique en 1903, puis celui de chimie en 1911. Cette même année, elle se présente à l’Académie des sciences. Les académiciens lui préfèrent un homme, de très peu de voix.",
+     "question": "Que montre cet échec ?",
+     "reponse": "Le talent ne suffisait pas : beaucoup d’hommes refusaient par principe la présence d’une femme. Marie Curie est pourtant la première personne à avoir reçu deux prix Nobel. Aucune femme ne deviendra membre à part entière de cette académie avant 1979."
+    },
+    {
+     "type": "p",
+     "texte": "D’autres luttent pour l’égalité. Pendant la Commune, **Louise Michel** combat et soigne. En 1880, la [[féministe|feministe]] **Hubertine Auclert** refuse de payer ses impôts : puisqu’elle ne vote pas, elle ne paiera pas ! Au Royaume-Uni, les [[suffragettes|suffragette]] manifestent, brisent des vitrines et font la grève de la faim."
+    },
+    {
+     "type": "p",
+     "texte": "Le vote reste interdit aux Françaises, alors que les Finlandaises l’obtiennent en **1906** et les Norvégiennes en 1913. ==Avant 1914, les femmes ont gagné des droits au travail et à l’école, mais toujours pas de droits politiques en France.== Elles attendront **1944**."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Le **Code civil** place la femme mariée sous l’autorité de son mari.",
+  "Beaucoup de femmes **travaillent** : paysannes, ouvrières, domestiques, puis vendeuses ou institutrices. Elles sont **moins payées** que les hommes.",
+  "L’accès à l’**école** progresse : première bachelière en 1861, lycées de jeunes filles en 1880.",
+  "Des **féministes** comme Hubertine Auclert réclament le droit de vote. Les Françaises ne l’obtiennent qu’en **1944**."
+ ],
+ "quiz": [
+  {
+   "question": "Qui est Julie-Victoire Daubié ?",
+   "reponses": [
+    "La première avocate",
+    "La première bachelière française",
+    "La première femme députée"
+   ],
+   "bonne": 1,
+   "explication": "Elle obtient son diplôme en 1861."
+  },
+  {
+   "question": "Quelle part des travailleurs sont des femmes en 1866 ?",
+   "reponses": [
+    "Environ un tiers",
+    "Presque aucune",
+    "La moitié"
+   ],
+   "bonne": 0,
+   "explication": "Et beaucoup d’autres travaillent sans être comptées."
+  },
+  {
+   "question": "Pourquoi Hubertine Auclert refuse-t-elle de payer ses impôts ?",
+   "reponses": [
+    "Elle est ruinée",
+    "Elle veut quitter la France",
+    "Elle n’a pas le droit de voter"
+   ],
+   "bonne": 2,
+   "explication": "Pas de vote, pas d’impôt : c’est son argument."
+  },
+  {
+   "question": "Que peuvent faire les femmes mariées à partir de 1907 ?",
+   "reponses": [
+    "Voter",
+    "Disposer librement de leur salaire",
+    "Devenir députées"
+   ],
+   "bonne": 1,
+   "explication": "Avant, le mari pouvait le toucher à leur place."
+  }
+ ],
+ "ecrire": "Écris un discours de dix lignes qu’une féministe pourrait prononcer en 1910 pour demander le droit de vote. Utilise au moins trois exemples de la leçon.",
+ "evenements": [
+  "4e_30",
+  "4e_36"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Société, culture et politique dans la France du XIXe siècle ».",
+  "Code civil des Français, 1804, articles 213 à 217.",
+  "Image d’ouverture : Marie Curie, photographie d’Henri Manuel, vers 1920 (domaine public)."
+ ]
+}

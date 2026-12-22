@@ -1,15 +1,16 @@
 // Leçons (js/app/lecons.js) : l'écran de la classe, le cahier, les cartes, le jeu et les retours.
 const { test, expect, visibleScreen } = require('./fixtures');
 
-async function ouvrirLa5e(page) {
-    await page.waitForFunction(() => getAllThemesWithPath().some(x => x.theme.id === 'thm_5e'), null, { timeout: 45_000 });
-    await page.evaluate(() => {
-        const t = getAllThemesWithPath().find(x => x.theme.id === 'thm_5e');
+async function ouvrirClasse(page, id, nom) {
+    await page.waitForFunction(t => getAllThemesWithPath().some(x => x.theme.id === t), id, { timeout: 45_000 });
+    await page.evaluate(id => {
+        const t = getAllThemesWithPath().find(x => x.theme.id === id);
         selectedCategoryIndex = t.ci; selectedSubcategoryIndex = t.si; showScreen('screen-themes');
-    });
-    await page.locator('#themes-container').getByText('Classe de 5ᵉ').first().click();
+    }, id);
+    await page.locator('#themes-container').getByText(nom).first().click();
     await expect(page.locator('#screen-classe')).toBeVisible();
 }
+const ouvrirLa5e = page => ouvrirClasse(page, 'thm_5e', 'Classe de 5ᵉ');
 
 test('la carte « Classe de 5ᵉ » ouvre les trois matières, et le jeu de toute la classe y ramène', async ({ page }) => {
     await ouvrirLa5e(page);
@@ -89,4 +90,17 @@ test('la fiche d’un événement propose sa leçon, et « Retour » ramène à 
     await expect(page.locator('#lecon-cahier h1')).toHaveText('Byzance et l’Europe carolingienne');
     await page.locator('#screen-lecon .lecon-bar-btn').first().click();
     await expect(page.locator('#screen-categories')).toBeVisible();
+});
+
+test('la classe de 4e a ses leçons : elles s\'ouvrent avec leurs cartes, et le retour ramène à la bonne classe', async ({ page }) => {
+    await ouvrirClasse(page, 'thm_4e', 'Classe de 4ᵉ');
+    await expect(page.locator('.lecon-row')).toHaveCount(10);
+    await page.locator('#classe-tab-geographie').click();
+    await expect(page.locator('.lecon-row')).toHaveCount(7);
+    await page.locator('.lecon-row').first().getByRole('button', { name: /^Lire/ }).click();
+    await expect(page.locator('#screen-lecon')).toBeVisible();
+    await expect(page.locator('#screen-lecon img[src*="lecons/4e/"]').first()).toBeVisible();
+    await page.locator('#screen-lecon .lecon-bar-btn').first().click();
+    await expect(page.locator('#screen-classe')).toBeVisible();
+    await expect(page.locator('#screen-classe')).toContainText('4ᵉ');
 });

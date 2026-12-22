@@ -1,0 +1,222 @@
+{
+ "id": "revolution-francaise",
+ "classe": "4e",
+ "matiere": "histoire",
+ "theme": "Le XVIIIe siècle. Expansions, Lumières et révolutions",
+ "titre": "La Révolution française",
+ "resume": "En quelques années, les Français renversent l’Ancien Régime et inventent une nouvelle façon de vivre ensemble.",
+ "question": "Que change la Révolution, en France et au-delà ?",
+ "accroche": "**20 juin 1789**, Versailles. Les députés du tiers état trouvent leur salle fermée. Ils cherchent un abri et entrent dans une salle de sport voisine, celle du **jeu de paume**, l’ancêtre du tennis. Debout, les bras levés, ils font un serment : ne pas se séparer avant d’avoir donné une Constitution au royaume.",
+ "image": {
+  "src": "assets/portraits/pan_fr_robespierre.jpg",
+  "alt": "Portrait peint : Maximilien de Robespierre, perruque poudrée et veste rayée"
+ },
+ "mots": {
+  "ancien": {
+   "mot": "Ancien Régime",
+   "def": "Nom donné à la société et au régime politique de la France avant 1789 : un roi absolu et des ordres inégaux."
+  },
+  "tiers": {
+   "mot": "Tiers état",
+   "def": "Tous ceux qui ne sont ni du clergé ni de la noblesse, soit environ 98 % des Français."
+  },
+  "privilege": {
+   "mot": "Privilège",
+   "def": "Avantage réservé à un groupe, par exemple ne pas payer certains impôts."
+  },
+  "constitution": {
+   "mot": "Constitution",
+   "def": "Texte qui fixe l’organisation des pouvoirs et les droits des citoyens."
+  },
+  "souverainete": {
+   "mot": "Souveraineté nationale",
+   "def": "Principe selon lequel le pouvoir appartient à la nation, et non au roi."
+  },
+  "terreur": {
+   "mot": "Terreur",
+   "def": "Période de 1793-1794 où le gouvernement révolutionnaire arrête et exécute ceux qu’il soupçonne d’être des ennemis."
+  }
+ },
+ "reperes": [
+  {
+   "date": "14 juillet 1789",
+   "texte": "Prise de la Bastille"
+  },
+  {
+   "date": "26 août 1789",
+   "texte": "Déclaration des droits de l’homme et du citoyen"
+  },
+  {
+   "date": "21-22 septembre 1792",
+   "texte": "Fin de la royauté, début de la République"
+  },
+  {
+   "date": "21 janvier 1793",
+   "texte": "Exécution de Louis XVI"
+  },
+  {
+   "date": "4 février 1794",
+   "texte": "Première abolition de l’esclavage"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "1789 : un monde s’effondre",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le royaume est ruiné et le prix du pain s’envole. Louis XVI réunit les **États généraux** pour créer de nouveaux impôts. Mais le [[tiers état|tiers]], qui paie presque tout, veut l’égalité. Le **17 juin**, ses députés se proclament **Assemblée nationale**. ==En juin 1789, le pouvoir passe du roi à la nation : c’est la souveraineté nationale.== La [[souveraineté nationale|souverainete]] est l’idée centrale de la Révolution."
+    },
+    {
+     "type": "p",
+     "texte": "Le peuple entre en scène. Le **14 juillet**, des Parisiens cherchent de la poudre et prennent la **Bastille**. Dans les campagnes, des paysans attaquent les châteaux. Dans la nuit du **4 août**, l’Assemblée supprime les [[privilèges|privilege]]. L’[[Ancien Régime|ancien]] s’écroule en un été."
+    },
+    {
+     "type": "citation",
+     "texte": "Les hommes naissent et demeurent libres et égaux en droits.",
+     "source": "Déclaration des droits de l’homme et du citoyen, article premier, 26 août 1789"
+    },
+    {
+     "type": "anecdote",
+     "titre": "Sept prisonniers à la Bastille",
+     "texte": "La Bastille faisait peur : le roi pouvait y enfermer quelqu’un sans procès. Le 14 juillet, la foule n’y trouve que sept prisonniers. La forteresse est vite démolie. Un entrepreneur malin, Palloy, fait sculpter de petites Bastille dans ses pierres et les envoie dans tous les départements.",
+     "fiabilite": "Attesté : plusieurs modèles sont conservés dans des musées."
+    }
+   ]
+  },
+  {
+   "titre": "De la monarchie à la République",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1791**, une [[Constitution|constitution]] limite les pouvoirs du roi. Mais Louis XVI tente de fuir et il est arrêté à **Varennes**. En avril **1792**, la France entre en guerre contre l’Autriche. Le **10 août**, le peuple de Paris prend le palais des Tuileries. ==En septembre 1792, la Convention abolit la royauté et la France devient une république.== Jugé pour trahison, Louis XVI est guillotiné le **21 janvier 1793**."
+    },
+    {
+     "type": "p",
+     "texte": "La République est attaquée de toutes parts : par les rois d’Europe et par des révoltes intérieures, surtout en **Vendée**. Un petit groupe, où **Robespierre** joue un grand rôle, dirige alors le pays par la [[Terreur|terreur]]. Environ 17 000 personnes sont condamnées à mort. ==La Terreur suspend les libertés de 1789 au nom de la défense de la République.== Robespierre est exécuté à son tour en juillet **1794**. Un régime plus modéré, le Directoire, s’installe en 1795."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Louis XVI n’a rien compris : le 14 juillet, il écrit « Rien » dans son journal.",
+     "verdict": "Trompeur.",
+     "texte": "Ce carnet n’est pas un journal intime. Le roi y note surtout ses chasses. « Rien » veut dire qu’il n’a pas chassé ce jour-là. Le soir même et le lendemain, il est informé de la gravité des événements."
+    }
+   ]
+  },
+  {
+   "titre": "Une nouvelle France",
+   "blocs": [
+    {
+     "type": "tableau",
+     "titre": "Avant et après",
+     "colonnes": [
+      "Avant 1789",
+      "Après 1789"
+     ],
+     "lignes": [
+      [
+       "Les Français",
+       "Des **sujets** du roi",
+       "Des **citoyens**"
+      ],
+      [
+       "La société",
+       "Trois ordres inégaux",
+       "L’égalité devant la loi et l’impôt"
+      ],
+      [
+       "La religion",
+       "Le catholicisme, religion officielle",
+       "La liberté de croyance"
+      ],
+      [
+       "Le territoire",
+       "Des provinces aux règles différentes",
+       "83 **départements** aux mêmes lois"
+      ],
+      [
+       "Les mesures",
+       "Des centaines",
+       "Le **mètre**, le même pour tous"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La vie quotidienne change : on se marie à la mairie, on peut divorcer, les paysans ne doivent plus de taxes au seigneur. Des clubs, des journaux et des fêtes font entrer la politique dans la rue. ==La Révolution crée des principes durables : liberté, égalité, souveraineté de la nation.== Ils inspirent d’autres peuples d’Europe et d’Amérique."
+    },
+    {
+     "type": "cas",
+     "titre": "Tous les hommes… et les femmes ?",
+     "texte": "En 1791, Olympe de Gouges publie une *Déclaration des droits de la femme et de la citoyenne*. Elle écrit : « La femme naît libre et demeure égale à l’homme en droits. » Dans les colonies, l’esclavage continue.",
+     "question": "La Révolution a-t-elle tenu sa promesse d’égalité ?",
+     "reponse": "En partie. Les femmes participent aux grandes journées, mais n’obtiennent pas le droit de vote, et leurs clubs sont interdits en 1793. Les esclaves de Saint-Domingue arrachent leur liberté par la révolte : la Convention étend l’abolition aux colonies le 4 février 1794. Même les hommes les plus pauvres ne votent pas toujours."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1789** : le pouvoir passe du roi à la nation, les privilèges sont supprimés, la **Déclaration des droits de l’homme et du citoyen** est proclamée (26 août).",
+  "**1792** : la France devient une **république**. Louis XVI est exécuté le 21 janvier 1793.",
+  "La guerre et les révoltes conduisent à la **Terreur** (1793-1794), qui suspend les libertés.",
+  "La Révolution laisse des principes durables : **liberté**, **égalité** devant la loi, **souveraineté nationale**. Les femmes en restent largement exclues."
+ ],
+ "quiz": [
+  {
+   "question": "Que jurent les députés le 20 juin 1789 ?",
+   "reponses": [
+    "De ne pas se séparer avant d’avoir écrit une Constitution",
+    "De tuer le roi",
+    "De prendre la Bastille"
+   ],
+   "bonne": 0,
+   "explication": "C’est le serment du Jeu de paume."
+  },
+  {
+   "question": "Que fait l’Assemblée dans la nuit du 4 août 1789 ?",
+   "reponses": [
+    "Elle proclame la République",
+    "Elle supprime les privilèges",
+    "Elle déclare la guerre"
+   ],
+   "bonne": 1,
+   "explication": "C’est la fin de la société d’ordres."
+  },
+  {
+   "question": "Pourquoi la Terreur est-elle mise en place ?",
+   "reponses": [
+    "Pour rétablir le roi",
+    "Pour abolir l’esclavage",
+    "Pour lutter contre les ennemis de la République"
+   ],
+   "bonne": 2,
+   "explication": "Mais elle frappe aussi des innocents et supprime des libertés."
+  },
+  {
+   "question": "Quand l’esclavage est-il aboli une première fois dans les colonies françaises ?",
+   "reponses": [
+    "En 1789",
+    "En 1794",
+    "En 1815"
+   ],
+   "bonne": 1,
+   "explication": "Après la révolte des esclaves de Saint-Domingue."
+  }
+ ],
+ "ecrire": "Choisis une date de la leçon et raconte-la en dix lignes. Explique ensuite, en trois lignes, ce qu’elle change pour les Français.",
+ "evenements": [
+  "4e_6",
+  "4e_7",
+  "4e_8",
+  "4e_9",
+  "4e_10",
+  "4e_11"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Le XVIIIe siècle. Expansions, Lumières et révolutions ».",
+  "Déclaration des droits de l’homme et du citoyen, 26 août 1789 (Légifrance).",
+  "Olympe de Gouges, Déclaration des droits de la femme et de la citoyenne, 1791.",
+  "Image d’ouverture : Robespierre, portrait anonyme, vers 1790 (domaine public)."
+ ]
+}

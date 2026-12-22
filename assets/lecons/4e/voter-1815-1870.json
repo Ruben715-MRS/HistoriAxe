@@ -1,0 +1,214 @@
+{
+ "id": "voter-1815-1870",
+ "classe": "4e",
+ "matiere": "histoire",
+ "theme": "Société, culture et politique dans la France du XIXe siècle",
+ "titre": "Une difficile conquête : voter de 1815 à 1870",
+ "resume": "En cinquante ans, on passe de 100 000 électeurs riches à neuf millions d’hommes. Mais voter ne veut pas toujours dire choisir.",
+ "question": "Qui peut voter en France entre 1815 et 1870, et ce vote est-il libre ?",
+ "accroche": "**23 avril 1848**, dimanche de Pâques, dans un village de Normandie. Après la messe, tous les hommes se mettent en rang, par ordre alphabétique. Ils marchent ensemble jusqu’au bourg voisin pour voter. C’est la première fois pour presque tous. Un candidat du pays, l’écrivain **Alexis de Tocqueville**, marche avec eux et raconte la scène dans ses *Souvenirs*.",
+ "image": {
+  "src": "assets/portraits/pan_fr_napoleon3.jpg",
+  "alt": "Portrait peint : Napoléon III debout, en uniforme, la main posée sur une table"
+ },
+ "mots": {
+  "censitaire": {
+   "mot": "Suffrage censitaire",
+   "def": "Droit de vote réservé à ceux qui paient assez d’impôts, donc aux plus riches."
+  },
+  "universel": {
+   "mot": "Suffrage universel",
+   "def": "Droit de vote pour tous les citoyens. En 1848, il ne concerne que les hommes."
+  },
+  "charte": {
+   "mot": "Charte",
+   "def": "Texte de 1814, modifié en 1830, qui organise le pouvoir du roi, du gouvernement et des Chambres."
+  },
+  "plebiscite": {
+   "mot": "Plébiscite",
+   "def": "Vote où l’on répond seulement par oui ou par non à une question posée par le chef de l’État."
+  },
+  "officielle": {
+   "mot": "Candidature officielle",
+   "def": "Sous le Second Empire, candidat choisi et aidé par le gouvernement."
+  },
+  "banquet": {
+   "mot": "Banquet républicain",
+   "def": "Repas politique où l’on fait des discours, quand les réunions sont interdites."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1815-1830",
+   "texte": "Restauration : environ 100 000 électeurs"
+  },
+  {
+   "date": "Juillet 1830",
+   "texte": "Révolution des Trois Glorieuses"
+  },
+  {
+   "date": "1848",
+   "texte": "Suffrage universel masculin et abolition de l’esclavage"
+  },
+  {
+   "date": "2 décembre 1851",
+   "texte": "Coup d’État de Louis-Napoléon Bonaparte"
+  },
+  {
+   "date": "1852",
+   "texte": "Proclamation du Second Empire"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Le vote des riches (1815-1848)",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Après Waterloo, la France a de nouveau un roi. Mais on ne revient pas tout à fait en arrière : la [[Charte|charte]] garde l’égalité devant la loi et une Chambre des députés élue. ==De 1815 à 1848, seuls les hommes les plus riches votent : c’est le suffrage censitaire.== Sous le [[suffrage censitaire|censitaire]], il faut payer 300 francs d’impôts directs, une somme énorme, soit environ un homme adulte sur cent."
+    },
+    {
+     "type": "p",
+     "texte": "En **juillet 1830**, le roi Charles X veut limiter la presse et le vote. Paris se soulève en trois jours, les **Trois Glorieuses**. **Louis-Philippe** devient roi des Français. Le nombre d’électeurs double, mais reste très faible. Dans les communes, en revanche, près de trois millions d’hommes élisent leur conseil municipal : c’est un apprentissage."
+    },
+    {
+     "type": "figure",
+     "titre": "Qui vote en France de 1815 à 1914 ?",
+     "src": "assets/lecons/4e/regimes.svg",
+     "alt": "Frise verticale. Restauration (1815-1830) et monarchie de Juillet (1830-1848) : vote censitaire. Deuxième République (1848-1852), Second Empire (1852-1870), Troisième République : tous les hommes.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Quel est le régime le plus court ?",
+       "La Deuxième République : moins de cinq ans, de février 1848 à décembre 1852."
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Faire de la politique à table",
+     "texte": "En 1847, les réunions politiques sont interdites. Mais rien n’interdit de manger ensemble ! Les opposants organisent environ soixante-dix banquets dans toute la France. On y porte des toasts à la réforme du droit de vote. Le gouvernement finit par interdire le banquet prévu à Paris en février 1848. Résultat : une révolution.",
+     "fiabilite": "Attesté : c’est la « campagne des banquets »."
+    }
+   ]
+  },
+  {
+   "titre": "1848 : tous les hommes votent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **24 février 1848**, le roi s’enfuit et la **Deuxième République** est proclamée. Le 5 mars, le gouvernement provisoire crée le [[suffrage universel|universel]] masculin. ==En 1848, le nombre d’électeurs passe d’environ 240 000 à plus de neuf millions.== Le 27 avril, sous l’impulsion de **Victor Schœlcher**, la République abolit l’esclavage : environ 250 000 personnes deviennent libres."
+    },
+    {
+     "type": "barres",
+     "titre": "Le nombre d’électeurs aux élections des députés",
+     "lignes": [
+      {
+       "nom": "Vers 1820",
+       "valeur": 0.1
+      },
+      {
+       "nom": "Vers 1846",
+       "valeur": 0.24
+      },
+      {
+       "nom": "Avril 1848",
+       "valeur": 9.4
+      }
+     ],
+     "source": "Ordres de grandeur, d’après la fiche Éduscol et les résultats de 1848.",
+     "unite": "En millions"
+    },
+    {
+     "type": "p",
+     "texte": "Les femmes restent exclues. En **1849**, **Jeanne Deroin** se présente quand même aux élections. On juge sa candidature contraire à la Constitution. Le droit de vote recule aussi pour les pauvres : la loi du **31 mai 1850** exige trois ans de domicile au même endroit. Près d’un électeur sur trois est écarté."
+    }
+   ]
+  },
+  {
+   "titre": "Voter sous l’Empire",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En décembre 1848, **Louis-Napoléon Bonaparte**, neveu de l’empereur, est élu président avec 74 % des voix. La Constitution lui interdit de se représenter. Le **2 décembre 1851**, il fait un coup d’État, arrête des députés et réprime les révoltes. Un an plus tard, il devient empereur : **Napoléon III**."
+    },
+    {
+     "type": "p",
+     "texte": "Le suffrage universel est rétabli, mais surveillé. Le [[plébiscite|plebiscite]] permet seulement de répondre oui ou non. ==Sous le Second Empire, tous les hommes votent, mais le gouvernement cherche à diriger leur choix.== Le préfet soutient une [[candidature officielle|officielle]] : le candidat a droit à une affiche blanche, réservée à l’État. Il n’y a pas d’isoloir, et le maire voit souvent ce que chacun dépose."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le suffrage universel de 1848 est vraiment universel.",
+     "verdict": "Faux.",
+     "texte": "Il oublie la moitié de la population. Les femmes devront attendre 1944 pour obtenir le droit de vote. C’est pourquoi on dit « suffrage universel masculin »."
+    },
+    {
+     "type": "p",
+     "texte": "Pourtant, l’habitude de voter s’installe. On participe aussi autrement : pétitions, journaux, chansons, [[banquets|banquet]], barricades. Dans les années 1860, l’opposition gagne les grandes villes et l’empereur doit accorder des libertés. ==Au XIXe siècle, les Français apprennent la démocratie en votant, même quand le vote n’est pas vraiment libre.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1815-1848** : suffrage **censitaire**. Seuls les plus riches votent, 100 000 puis 240 000 hommes.",
+  "**1848** : la Deuxième République crée le suffrage universel **masculin** et abolit l’**esclavage**.",
+  "**1851-1852** : coup d’État de Louis-Napoléon Bonaparte, puis **Second Empire**. Tous les hommes votent, sous le contrôle du gouvernement.",
+  "Les **femmes** n’ont pas le droit de vote pendant tout le siècle."
+ ],
+ "quiz": [
+  {
+   "question": "Que faut-il pour voter en 1820 ?",
+   "reponses": [
+    "Savoir lire",
+    "Payer beaucoup d’impôts",
+    "Avoir fait la guerre"
+   ],
+   "bonne": 1,
+   "explication": "C’est le suffrage censitaire."
+  },
+  {
+   "question": "Combien d’hommes peuvent voter en avril 1848 ?",
+   "reponses": [
+    "Plus de neuf millions",
+    "Environ 240 000",
+    "Un million"
+   ],
+   "bonne": 0,
+   "explication": "Presque quarante fois plus que deux ans avant."
+  },
+  {
+   "question": "Que se passe-t-il le 2 décembre 1851 ?",
+   "reponses": [
+    "La naissance de la République",
+    "Une élection libre",
+    "Un coup d’État"
+   ],
+   "bonne": 2,
+   "explication": "Louis-Napoléon Bonaparte veut garder le pouvoir."
+  },
+  {
+   "question": "Qu’est-ce qu’une candidature officielle ?",
+   "reponses": [
+    "Un candidat aidé par le gouvernement",
+    "Un candidat tiré au sort",
+    "Un candidat de l’opposition"
+   ],
+   "bonne": 0,
+   "explication": "Le préfet et le maire poussent les électeurs à voter pour lui."
+  }
+ ],
+ "ecrire": "Tu es un paysan qui vote pour la première fois en avril 1848. Raconte cette journée en dix lignes : le trajet, l’ambiance, ce que tu ressens, et qui n’a pas le droit de voter.",
+ "evenements": [
+  "4e_29",
+  "4e_30",
+  "4e_31",
+  "4e_32",
+  "4e_33"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Société, culture et politique dans la France du XIXe siècle ».",
+  "Alexis de Tocqueville, Souvenirs, écrits en 1850-1851.",
+  "Image d’ouverture : Napoléon III, d’après Hippolyte Flandrin (domaine public)."
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "id": "etats-unis",
+ "classe": "4e",
+ "matiere": "geographie",
+ "theme": "Des espaces transformés par la mondialisation",
+ "titre": "Les États-Unis dans la mondialisation",
+ "resume": "La première puissance économique du monde ne cesse de se réorganiser : des régions gagnent, d’autres se reconvertissent.",
+ "question": "Comment la mondialisation change-t-elle le territoire des États-Unis ?",
+ "accroche": "**Memphis**, dans le Tennessee, deux heures du matin. La ville dort, mais son aéroport est en pleine activité : des dizaines d’avions-cargos se posent, on trie plus d’un million de colis, et tout repart avant l’aube. C’est la base de **FedEx**. La première nuit, en 1973, l’entreprise avait transporté… 186 paquets.",
+ "mots": {
+  "puissance": {
+   "mot": "Puissance",
+   "def": "Capacité d’un État à agir sur les autres, par son économie, son armée, sa culture ou sa diplomatie."
+  },
+  "megalopole": {
+   "mot": "Mégalopole",
+   "def": "Immense région urbaine formée de plusieurs métropoles proches et très reliées."
+  },
+  "sunbelt": {
+   "mot": "Sun Belt",
+   "def": "« Ceinture du soleil » : les États du sud et de l’ouest, attractifs et dynamiques."
+  },
+  "rustbelt": {
+   "mot": "Rust Belt",
+   "def": "« Ceinture de la rouille » : ancienne région industrielle du Nord-Est et des Grands Lacs, en reconversion."
+  },
+  "reconversion": {
+   "mot": "Reconversion",
+   "def": "Remplacement d’activités anciennes par de nouvelles."
+  },
+  "interface": {
+   "mot": "Interface",
+   "def": "Zone de contact et d’échanges entre deux espaces, comme un littoral ou une frontière."
+  },
+  "technopole": {
+   "mot": "Technopole",
+   "def": "Lieu qui réunit des entreprises de haute technologie, des universités et des laboratoires."
+  }
+ },
+ "reperes": [
+  {
+   "date": "342 millions",
+   "texte": "d’habitants en 2025"
+  },
+  {
+   "date": "9,5 millions de km²",
+   "texte": "environ dix-sept fois la France métropolitaine"
+  },
+  {
+   "date": "1er rang",
+   "texte": "mondial pour la richesse produite (PIB)"
+  },
+  {
+   "date": "3 100 km",
+   "texte": "de frontière avec le Mexique"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un territoire immense et bien relié",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les États-Unis sont la première [[puissance|puissance]] économique du monde. Leur territoire offre de vastes plaines agricoles, du pétrole, du gaz, et deux océans. ==Un réseau très dense de routes, de voies ferrées, d’aéroports et de câbles relie les régions entre elles et au monde.== Une marchandise débarquée à Los Angeles atteint Chicago en quelques jours."
+    },
+    {
+     "type": "p",
+     "texte": "Les entreprises américaines vendent partout : informatique, avions, cinéma, céréales. Mais le pays importe aussi énormément, surtout d’Asie et de ses voisins, le Mexique et le Canada. Depuis 2025, le gouvernement augmente les taxes sur les produits importés. Il veut faire revenir des usines, mais des prix ont augmenté."
+    }
+   ]
+  },
+  {
+   "titre": "Des régions qui bougent",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Les grandes régions des États-Unis",
+     "src": "assets/lecons/4e/etats-unis.svg",
+     "alt": "Carte des États-Unis sans l’Alaska ni Hawaï. Le Nord-Est et les Grands Lacs, avec New York, Chicago et Detroit ; la Sun Belt, de la Californie à la Floride ; le centre et le nord-ouest, moins peuplés.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#5E94C3",
+       "texte": "Nord-Est et Grands Lacs : centre ancien, en reconversion"
+      },
+      {
+       "couleur": "#E8A76B",
+       "texte": "Sun Belt : régions attractives"
+      },
+      {
+       "couleur": "#E8DDB9",
+       "texte": "Plaines, Rocheuses et Nord-Ouest : agriculture, ressources, grands espaces"
+      }
+     ],
+     "questions": [
+      [
+       "Où se trouvent la plupart des grandes villes de la carte ?",
+       "Près des côtes, des Grands Lacs ou du golfe du Mexique : ce sont des interfaces."
+      ],
+      [
+       "Pourquoi dit-on que la population glisse vers le sud ?",
+       "Les États de la Sun Belt, comme le Texas et la Floride, gagnent beaucoup plus d’habitants que ceux des Grands Lacs."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le **Nord-Est** reste le cœur du pouvoir. De Boston à Washington, une [[mégalopole|megalopole]] de plus de cinquante millions d’habitants réunit la finance, le gouvernement et de grandes universités. Autour des Grands Lacs, la [[Rust Belt|rustbelt]] a perdu beaucoup d’usines. Pittsburgh, ancienne ville de l’acier, a réussi sa [[reconversion|reconversion]] dans la santé et la robotique."
+    },
+    {
+     "type": "p",
+     "texte": "Depuis les années 1950, la [[Sun Belt|sunbelt]] attire habitants et entreprises. ==La Sun Belt séduit par son climat, ses emplois, ses terrains moins chers et ses liens avec l’Asie et l’Amérique latine.== La **Silicon Valley**, près de San Francisco, est la [[technopole|technopole]] la plus célèbre du monde. Houston vit du pétrole, Miami est tournée vers l’Amérique latine."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux États, deux histoires",
+     "colonnes": [
+      "1950",
+      "2025"
+     ],
+     "lignes": [
+      [
+       "Michigan (Rust Belt)",
+       "6,4 millions d’habitants",
+       "Environ 10 millions"
+      ],
+      [
+       "Texas (Sun Belt)",
+       "7,7 millions d’habitants",
+       "31,7 millions"
+      ]
+     ],
+     "source": "Bureau du recensement des États-Unis."
+    }
+   ]
+  },
+  {
+   "titre": "Des interfaces et des limites",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les littoraux sont ouverts sur le monde. Los Angeles et Long Beach reçoivent les conteneurs d’Asie ; New York et le Sud échangent avec l’Europe et l’Amérique latine. ==Les façades maritimes et la frontière mexicaine sont les principales interfaces des États-Unis.== Une [[interface|interface]] profite des échanges, mais elle subit aussi leurs crises."
+    },
+    {
+     "type": "p",
+     "texte": "Le long de la frontière mexicaine, des usines installées au Mexique fabriquent pour le marché américain. Des camions passent chaque jour par milliers. Mais la frontière est aussi barrée, sur une partie de sa longueur, par un mur. ==La frontière avec le Mexique laisse passer les marchandises plus facilement que les personnes.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Aux États-Unis, tout le monde profite de la mondialisation.",
+     "verdict": "Faux.",
+     "texte": "Les régions et les habitants sont très inégaux. Des quartiers et des campagnes entières ont perdu leurs emplois. Et dans la Sun Belt, le succès a un prix : l’eau manque. Le fleuve Colorado, qui alimente quarante millions de personnes, s’épuise."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les **États-Unis** sont la première puissance économique mondiale, avec un territoire vaste et très bien relié.",
+  "Le **Nord-Est** garde les pouvoirs ; la **Rust Belt** se reconvertit après la perte de ses usines.",
+  "La **Sun Belt** attire habitants et entreprises de haute technologie, comme dans la **Silicon Valley**.",
+  "Les **littoraux** et la **frontière mexicaine** sont des **interfaces** avec le monde. Les inégalités restent fortes."
+ ],
+ "quiz": [
+  {
+   "question": "Que veut dire « Sun Belt » ?",
+   "reponses": [
+    "Une chaîne de montagnes",
+    "Une ligne de train",
+    "La « ceinture du soleil », au sud et à l’ouest"
+   ],
+   "bonne": 2,
+   "explication": "De la Californie à la Floride."
+  },
+  {
+   "question": "Quelle région a perdu beaucoup d’usines ?",
+   "reponses": [
+    "La Rust Belt",
+    "La Silicon Valley",
+    "La Floride"
+   ],
+   "bonne": 0,
+   "explication": "« Rust » veut dire « rouille »."
+  },
+  {
+   "question": "Qu’est-ce qu’une interface ?",
+   "reponses": [
+    "Un désert",
+    "Une zone de contact et d’échanges",
+    "Un quartier fermé"
+   ],
+   "bonne": 1,
+   "explication": "Par exemple la façade du Pacifique."
+  },
+  {
+   "question": "Quel problème menace la Sun Belt ?",
+   "reponses": [
+    "Le manque d’habitants",
+    "Le froid",
+    "Le manque d’eau"
+   ],
+   "bonne": 2,
+   "explication": "Le fleuve Colorado ne suffit plus à tous les besoins."
+  }
+ ],
+ "ecrire": "Dessine un croquis très simple des États-Unis avec trois couleurs : Nord-Est et Grands Lacs, Sun Belt, autres régions. Ajoute quatre villes et deux flèches d’échanges, puis une légende.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Des espaces transformés par la mondialisation ».",
+  "Bureau du recensement des États-Unis, estimations 2025.",
+  "FedEx, histoire de l’entreprise (nuit du 17 avril 1973)."
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "id": "troisieme-republique",
+ "classe": "4e",
+ "matiere": "histoire",
+ "theme": "Société, culture et politique dans la France du XIXe siècle",
+ "titre": "La Troisième République",
+ "resume": "Née d’une défaite, la République s’installe, crée l’école laïque et les grandes libertés, puis traverse l’affaire Dreyfus.",
+ "question": "Comment les Français deviennent-ils des républicains ?",
+ "accroche": "**7 octobre 1870**. Paris est encerclé par l’armée prussienne. Sur la butte Montmartre, un homme monte dans la nacelle d’un ballon à gaz : c’est **Léon Gambetta**, ministre de la jeune République. Il survole les lignes ennemies, on lui tire dessus, et il atterrit dans un arbre, en Picardie. Il va organiser la résistance depuis Tours.",
+ "image": {
+  "src": "assets/portraits/pan_fr_gambetta.jpg",
+  "alt": "Photographie : Léon Gambetta, barbu, les bras croisés"
+ },
+ "mots": {
+  "commune": {
+   "mot": "Commune de Paris",
+   "def": "Gouvernement révolutionnaire de Paris, de mars à mai 1871."
+  },
+  "monarchiste": {
+   "mot": "Monarchiste",
+   "def": "Partisan du retour d’un roi."
+  },
+  "laique": {
+   "mot": "Laïque",
+   "def": "Indépendant de toutes les religions."
+  },
+  "antisemitisme": {
+   "mot": "Antisémitisme",
+   "def": "Haine des Juifs."
+  },
+  "raison": {
+   "mot": "Raison d’État",
+   "def": "Idée selon laquelle l’intérêt de l’État passe avant la justice ou les droits d’une personne."
+  },
+  "laicite": {
+   "mot": "Laïcité",
+   "def": "Principe selon lequel l’État est neutre envers les religions et garantit à chacun la liberté de croire ou non."
+  }
+ },
+ "reperes": [
+  {
+   "date": "4 septembre 1870",
+   "texte": "Proclamation de la République"
+  },
+  {
+   "date": "18 mars - 28 mai 1871",
+   "texte": "Commune de Paris"
+  },
+  {
+   "date": "1881-1882",
+   "texte": "Lois de Jules Ferry sur l’école"
+  },
+  {
+   "date": "1894-1906",
+   "texte": "Affaire Dreyfus"
+  },
+  {
+   "date": "9 décembre 1905",
+   "texte": "Loi de séparation des Églises et de l’État"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une République fragile",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **4 septembre 1870**, deux jours après la défaite de Sedan, la foule envahit la Chambre des députés. Gambetta et d’autres républicains proclament la **République** à l’Hôtel de Ville. Mais la guerre est perdue. En février **1871**, les campagnes, qui veulent la paix, élisent une majorité de [[monarchistes|monarchiste]]."
+    },
+    {
+     "type": "p",
+     "texte": "Paris refuse la défaite et ce gouvernement. Le **18 mars**, la ville se soulève et crée la [[Commune de Paris|commune]], un pouvoir ouvrier et républicain. ==En mai 1871, l’armée du gouvernement écrase la Commune et tue des milliers de Parisiens.== C’est la **Semaine sanglante**. Les historiens discutent encore du nombre de morts : entre 6 000 et 20 000 environ."
+    },
+    {
+     "type": "p",
+     "texte": "Les monarchistes, eux, n’arrivent pas à s’entendre sur un roi. En **1875**, le mot « République » entre dans les lois constitutionnelles à une voix près : 353 contre 352. Les républicains gagnent ensuite les élections, et dirigent tout à partir de **1879**."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un drapeau contre une couronne",
+     "texte": "En 1871 et en 1873, le comte de Chambord est presque roi : les députés l’attendent. Mais il refuse le drapeau bleu, blanc, rouge, né de la Révolution. Il exige le drapeau blanc de ses ancêtres. Impossible pour l’armée et pour beaucoup de Français ! Les monarchistes renoncent, et la République reste.",
+     "fiabilite": "Attesté par ses lettres publiées dans la presse."
+    }
+   ]
+  },
+  {
+   "titre": "La République entre dans la vie de tous",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les républicains veulent convaincre les Français. Ils choisissent des symboles : la **Marseillaise** devient l’hymne en 1879, le **14 juillet** la fête nationale en 1880. Chaque commune a sa mairie, avec un buste de **Marianne**. Le service militaire et les journaux bon marché rapprochent aussi les régions."
+    },
+    {
+     "type": "tableau",
+     "titre": "Les grandes lois de la République",
+     "colonnes": [
+      "Ce que dit la loi"
+     ],
+     "lignes": [
+      [
+       "1881",
+       "Liberté de la presse et de réunion"
+      ],
+      [
+       "1881-1882",
+       "École primaire gratuite, puis obligatoire et [[laïque|laique]], de 6 à 13 ans"
+      ],
+      [
+       "1884",
+       "Liberté des syndicats ; maires élus"
+      ],
+      [
+       "1901",
+       "Liberté de créer une association"
+      ],
+      [
+       "1905",
+       "Séparation des Églises et de l’État"
+      ],
+      [
+       "1913",
+       "Isoloir obligatoire : le vote devient secret"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’école est au cœur du projet. ==Les lois de Jules Ferry rendent l’école primaire publique gratuite, laïque, et l’instruction obligatoire pour les filles et les garçons.== Les instituteurs enseignent le français, le calcul, la morale et l’amour de la patrie."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Avant Jules Ferry, les enfants n’allaient pas à l’école.",
+     "verdict": "Faux.",
+     "texte": "Vers 1880, la plupart des enfants y vont déjà, au moins l’hiver, quand il n’y a pas de travaux aux champs. Les lois Ferry font venir les derniers, surtout les plus pauvres, et rendent l’école indépendante de l’Église."
+    }
+   ]
+  },
+  {
+   "titre": "La République à l’épreuve",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1894**, le capitaine **Alfred Dreyfus** est condamné au bagne pour espionnage au profit de l’Allemagne. Il est innocent. Mais il est juif, et l’[[antisémitisme|antisemitisme]] est répandu. Quand on découvre le vrai coupable, l’armée refuse d’avouer son erreur. En **1898**, l’écrivain **Émile Zola** publie « J’accuse… ! ». ==L’affaire Dreyfus coupe la France en deux : la justice et la vérité, ou l’honneur de l’armée et la raison d’État.=="
+    },
+    {
+     "type": "p",
+     "texte": "Dreyfus est enfin innocenté en **1906**. La [[raison d’État|raison]] n’a pas gagné. L’Affaire a montré le poids de la presse, le rôle des intellectuels et la solidité du régime. Elle pousse aussi les républicains à réduire l’influence de l’Église catholique, dont une partie était contre Dreyfus."
+    },
+    {
+     "type": "citation",
+     "texte": "La République assure la liberté de conscience. Elle garantit le libre exercice des cultes.",
+     "source": "Loi du 9 décembre 1905, début de l’article premier"
+    },
+    {
+     "type": "p",
+     "texte": "==La loi de 1905 sépare les Églises et l’État : l’État ne paie plus les prêtres, et chacun peut croire ou ne pas croire.== C’est le fondement de la [[laïcité|laicite]] française. Au début, le pape la condamne et des catholiques protestent. Peu à peu, elle est acceptée. Avant 1914, la République est solidement installée, même si les femmes et les colonisés n’y ont pas les mêmes droits."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La **République** est proclamée le **4 septembre 1870**. La **Commune** est écrasée en mai 1871. Les républicains gouvernent vraiment à partir de 1879.",
+  "De grandes lois créent les **libertés** (presse, syndicats, associations) et l’**école** gratuite, laïque et obligatoire (1881-1882).",
+  "L’**affaire Dreyfus** (1894-1906) divise la France ; la justice finit par l’emporter.",
+  "**1905** : la séparation des Églises et de l’État fonde la **laïcité**."
+ ],
+ "quiz": [
+  {
+   "question": "Quand la Troisième République est-elle proclamée ?",
+   "reponses": [
+    "Le 4 septembre 1870",
+    "Le 14 juillet 1880",
+    "Le 9 décembre 1905"
+   ],
+   "bonne": 0,
+   "explication": "Après la défaite de Sedan."
+  },
+  {
+   "question": "Que disent les lois Ferry de 1881-1882 ?",
+   "reponses": [
+    "L’école est réservée aux garçons",
+    "L’école est payante mais obligatoire",
+    "L’école primaire publique est gratuite et laïque"
+   ],
+   "bonne": 2,
+   "explication": "Et l’instruction est obligatoire de 6 à 13 ans."
+  },
+  {
+   "question": "Pourquoi le capitaine Dreyfus est-il condamné en 1894 ?",
+   "reponses": [
+    "Il a trahi son pays",
+    "Il est accusé à tort, dans un climat antisémite",
+    "Il a participé à la Commune"
+   ],
+   "bonne": 1,
+   "explication": "Il est innocenté en 1906."
+  },
+  {
+   "question": "Que change la loi de 1905 ?",
+   "reponses": [
+    "L’État ne finance plus les religions",
+    "Les religions sont interdites",
+    "Le catholicisme devient obligatoire"
+   ],
+   "bonne": 0,
+   "explication": "Chacun reste libre de croire ou de ne pas croire."
+  }
+ ],
+ "ecrire": "« Marianne entre au village. » Explique en dix lignes comment un enfant de 1890 rencontre la République dans sa vie de tous les jours : à l’école, sur la place, un jour de fête.",
+ "evenements": [
+  "4e_34",
+  "4e_35",
+  "4e_36",
+  "4e_38",
+  "4e_39",
+  "4e_40"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Société, culture et politique dans la France du XIXe siècle ».",
+  "Loi du 9 décembre 1905 concernant la séparation des Églises et de l’État (Légifrance).",
+  "Image d’ouverture : Léon Gambetta, photographie d’Étienne Carjat (domaine public)."
+ ]
+}

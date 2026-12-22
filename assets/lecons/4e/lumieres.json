@@ -1,0 +1,238 @@
+{
+ "id": "lumieres",
+ "classe": "4e",
+ "matiere": "histoire",
+ "theme": "Le XVIIIe siècle. Expansions, Lumières et révolutions",
+ "titre": "L’Europe des Lumières",
+ "resume": "Des écrivains et des savants veulent tout examiner avec la raison, et remettent en cause le pouvoir des rois et de l’Église.",
+ "question": "Comment les idées des Lumières circulent-elles et que changent-elles ?",
+ "accroche": "**1752**. Un dictionnaire géant vient d’être interdit par le roi : l’*Encyclopédie*. La police doit saisir les papiers de son directeur, **Diderot**. Mais le chef de la censure, Malesherbes, admire ce travail. Il prévient Diderot de la perquisition et propose de cacher les manuscrits… chez lui ! Là, personne n’ira les chercher.",
+ "image": {
+  "src": "assets/portraits/pan_fr_diderot.jpg",
+  "alt": "Portrait peint : Denis Diderot assis à sa table, en robe d’intérieur, une plume à la main"
+ },
+ "mots": {
+  "raison": {
+   "mot": "Raison",
+   "def": "Capacité de réfléchir, de vérifier et de juger par soi-même."
+  },
+  "philosophe": {
+   "mot": "Philosophe",
+   "def": "Au XVIIIe siècle, écrivain ou savant qui examine toutes les questions avec la raison : politique, religion, sciences."
+  },
+  "censure": {
+   "mot": "Censure",
+   "def": "Contrôle des livres et des journaux par le pouvoir, qui peut les interdire."
+  },
+  "tolerance": {
+   "mot": "Tolérance",
+   "def": "Fait d’accepter que d’autres aient des croyances ou des idées différentes."
+  },
+  "absolue": {
+   "mot": "Monarchie absolue",
+   "def": "Régime où le roi détient tous les pouvoirs."
+  },
+  "salon": {
+   "mot": "Salon",
+   "def": "Réunion régulière d’écrivains, de savants et d’artistes chez un particulier, souvent une femme."
+  },
+  "despote": {
+   "mot": "Despote éclairé",
+   "def": "Souverain qui garde tous les pouvoirs, mais s’inspire des Lumières pour réformer son royaume."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1748",
+   "texte": "Montesquieu publie *De l’esprit des lois*"
+  },
+  {
+   "date": "1751-1772",
+   "texte": "Publication de l’*Encyclopédie*"
+  },
+  {
+   "date": "1762",
+   "texte": "Rousseau publie *Du contrat social*"
+  },
+  {
+   "date": "1766-1769",
+   "texte": "Voyage de Bougainville autour du monde"
+  },
+  {
+   "date": "4 juillet 1776",
+   "texte": "Déclaration d’indépendance des États-Unis"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Oser penser par soi-même",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les [[philosophes|philosophe]] des Lumières veulent éclairer les esprits, comme on éclaire une pièce sombre. ==Les philosophes des Lumières veulent tout examiner avec la raison, au lieu d’obéir aux traditions.== La [[raison|raison]] sert à comprendre la nature et à rendre la société plus juste."
+    },
+    {
+     "type": "citation",
+     "texte": "Aie le courage de te servir de ton propre entendement !",
+     "source": "Emmanuel Kant, Qu’est-ce que les Lumières ?, 1784 (entendement : intelligence)"
+    },
+    {
+     "type": "tableau",
+     "titre": "Quatre auteurs, quatre combats",
+     "colonnes": [
+      "Ce qu’il défend"
+     ],
+     "lignes": [
+      [
+       "Montesquieu (1748)",
+       "Séparer les pouvoirs : celui qui fait la loi ne doit pas aussi l’appliquer et juger."
+      ],
+      [
+       "Voltaire (1763)",
+       "La [[tolérance|tolerance]] entre les religions et une justice plus sûre."
+      ],
+      [
+       "Rousseau (1762)",
+       "Un peuple souverain, qui fait lui-même ses lois."
+      ],
+      [
+       "Beccaria (1764)",
+       "La fin de la torture et de la peine de mort."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Ces idées critiquent la [[monarchie absolue|absolue]], l’intolérance religieuse et les privilèges. Mais les philosophes ne sont pas d’accord sur tout. Voltaire préfère un roi bien conseillé ; Rousseau fait confiance au peuple. Peu d’entre eux pensent aux droits des femmes."
+    }
+   ]
+  },
+  {
+   "titre": "Des idées qui voyagent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Diderot** et **d’Alembert** dirigent l’**Encyclopédie** : dix-sept volumes de textes et onze de dessins, écrits par plus de cent auteurs. ==L’Encyclopédie veut rassembler toutes les connaissances de son temps et changer la façon commune de penser.== Elle décrit les sciences, mais aussi les métiers et les machines. La [[censure|censure]] l’interdit deux fois, sans pouvoir l’arrêter."
+    },
+    {
+     "type": "figure",
+     "titre": "Quelques foyers des Lumières",
+     "src": "assets/lecons/4e/lumieres.svg",
+     "alt": "Carte d’Europe. Paris, Londres, Édimbourg, Amsterdam, Genève, Milan, Königsberg, et deux capitales de souverains réformateurs : Berlin et Saint-Pétersbourg.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#B4531A",
+       "texte": "Paris, la ville de l’Encyclopédie"
+      },
+      {
+       "couleur": "#1F7A5C",
+       "texte": "Capitale d’un despote éclairé"
+      },
+      {
+       "couleur": "#263746",
+       "texte": "Autre ville importante des Lumières"
+      }
+     ],
+     "questions": [
+      [
+       "Les Lumières sont-elles seulement françaises ?",
+       "Non. On trouve des foyers dans toute l’Europe : Kant vit à Königsberg, Beccaria à Milan."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les idées circulent dans les livres, les journaux et les lettres. On en parle dans les académies, les cafés, les loges maçonniques et les [[salons|salon]], comme celui de Madame Geoffrin, à Paris. Le français sert de langue commune aux élites. Mais beaucoup de paysans ne savent pas lire : les Lumières touchent surtout les villes, la noblesse et la bourgeoisie."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une femme déguisée en matelot",
+     "texte": "En 1766, Bougainville part autour du monde avec des savants. Le botaniste Commerson a un valet solide et discret, Jean. En réalité, c’est Jeanne Baret, sa compagne : les femmes sont interdites à bord. Démasquée en route, elle finit le voyage par ses propres moyens. C’est la première femme connue à avoir fait le tour du monde.",
+     "fiabilite": "Raconté par Bougainville dans son journal."
+    }
+   ]
+  },
+  {
+   "titre": "Des Lumières en politique",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Des rois et des reines correspondent avec les philosophes. **Frédéric II** de Prusse invite Voltaire et supprime la torture. **Catherine II** de Russie achète la bibliothèque de Diderot et le reçoit. ==Un [[despote éclairé|despote]] réforme son royaume, mais ne partage pas son pouvoir.== Dans la Russie de Catherine II, le servage s’aggrave même."
+    },
+    {
+     "type": "p",
+     "texte": "En Amérique, treize colonies se révoltent contre le roi d’Angleterre. Le **4 juillet 1776**, elles proclament leur indépendance. Leur texte, écrit surtout par **Thomas Jefferson**, affirme que « tous les hommes sont créés égaux » et qu’ils ont droit à la vie, à la liberté et à la recherche du bonheur. ==La naissance des États-Unis met pour la première fois les idées des Lumières au cœur d’un nouvel État.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Des hommes égaux, vraiment ?",
+     "texte": "Thomas Jefferson écrit en 1776 que tous les hommes sont créés égaux. Au cours de sa vie, il possède plus de six cents esclaves.",
+     "question": "Comment expliquer cette contradiction ?",
+     "reponse": "Dans les faits, les droits proclamés en 1776 profitent surtout aux hommes blancs. Beaucoup de fondateurs vivent du travail des esclaves et n’osent pas y renoncer. Mais la phrase est écrite : plus tard, les adversaires de l’esclavage et du racisme s’en serviront pour demander l’égalité pour tous."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les **Lumières** : au XVIIIe siècle, des philosophes examinent tout avec la **raison** et critiquent la monarchie absolue et l’intolérance.",
+  "L’**Encyclopédie** de Diderot et d’Alembert (1751-1772) diffuse les savoirs et l’esprit critique.",
+  "Les idées circulent dans toute l’Europe par les livres, les **salons**, les académies et les loges.",
+  "Les **despotes éclairés** s’en inspirent sans partager le pouvoir. Les **États-Unis** (1776) en font la base d’un nouvel État."
+ ],
+ "quiz": [
+  {
+   "question": "Qui dirige l’Encyclopédie ?",
+   "reponses": [
+    "Voltaire et Rousseau",
+    "Montesquieu et Kant",
+    "Diderot et d’Alembert"
+   ],
+   "bonne": 2,
+   "explication": "Plus de cent auteurs y participent."
+  },
+  {
+   "question": "Que propose Montesquieu ?",
+   "reponses": [
+    "Séparer les pouvoirs",
+    "Supprimer toutes les lois",
+    "Donner tous les pouvoirs au roi"
+   ],
+   "bonne": 0,
+   "explication": "Pour éviter qu’une seule personne puisse tout décider."
+  },
+  {
+   "question": "Que fait un despote éclairé ?",
+   "reponses": [
+    "Il laisse le peuple gouverner",
+    "Il réforme, mais garde tous les pouvoirs",
+    "Il interdit les livres des philosophes"
+   ],
+   "bonne": 1,
+   "explication": "C’est le cas de Frédéric II de Prusse."
+  },
+  {
+   "question": "Que proclame le texte du 4 juillet 1776 ?",
+   "reponses": [
+    "L’abolition de l’esclavage",
+    "L’indépendance des États-Unis",
+    "La République française"
+   ],
+   "bonne": 1,
+   "explication": "Treize colonies se séparent du roi d’Angleterre."
+  }
+ ],
+ "ecrire": "Tu tiens un salon à Paris en 1765. Écris une lettre de dix lignes pour inviter un philosophe étranger. Présente deux idées dont on parlera, et explique pourquoi certaines gênent le roi.",
+ "evenements": [
+  "4e_2",
+  "4e_4",
+  "4e_5"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Le XVIIIe siècle. Expansions, Lumières et révolutions ».",
+  "Souvenirs de Madame de Vandeul, fille de Diderot, sur les manuscrits cachés.",
+  "Emmanuel Kant, Qu’est-ce que les Lumières ?, 1784.",
+  "Image d’ouverture : Diderot par Louis-Michel van Loo, 1767 (domaine public)."
+ ]
+}

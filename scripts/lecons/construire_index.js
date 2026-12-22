@@ -10,6 +10,12 @@ const ORDRE = {
         'charles-quint-soliman', 'humanisme-reformes', 'roi-absolu',
         'croissance-demographique', 'richesse-pauvrete', 'energie-eau', 'alimentation', 'changement-climatique', 'risques',
         'egalite-femmes-hommes', 'discriminations-harcelement', 'solidarite'
+    ],
+    '4e': [
+        'traites-negoces', 'lumieres', 'revolution-francaise', 'napoleon-empire', 'revolution-industrielle', 'europe-nations',
+        'conquetes-coloniales', 'voter-1815-1870', 'troisieme-republique', 'conditions-feminines',
+        'urbanisation', 'villes-connectees', 'migrations', 'tourisme', 'mers-oceans', 'etats-unis', 'afrique-ouest',
+        'libertes', 'justice', 'defense-securite'
     ]
 };
 const dir = path.resolve(__dirname, '../../assets/lecons');

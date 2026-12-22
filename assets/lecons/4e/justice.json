@@ -1,0 +1,221 @@
+{
+ "id": "justice",
+ "classe": "4e",
+ "matiere": "emc",
+ "theme": "Défendre les droits et les libertés",
+ "titre": "L’État de droit et la justice",
+ "resume": "Dans un État de droit, tout le monde obéit à la loi, même l’État. Les juges protègent les libertés.",
+ "question": "Comment la justice protège-t-elle nos droits ?",
+ "accroche": "**1764**, à Milan. Un jeune homme de 26 ans publie un livre sans y mettre son nom, car il a peur. Il y écrit que la torture est inutile et cruelle : elle fait condamner les innocents fragiles et libère les coupables robustes ! Il demande aussi la fin de la peine de mort. **Cesare Beccaria** vient de changer l’histoire de la justice.",
+ "image": {
+  "src": "assets/portraits/pan_it_beccaria.jpg",
+  "alt": "Portrait : Cesare Beccaria, auteur du livre Des délits et des peines"
+ },
+ "mots": {
+  "etatdedroit": {
+   "mot": "État de droit",
+   "def": "Pays où l’État lui-même doit respecter la loi, sous le contrôle de juges indépendants."
+  },
+  "hierarchie": {
+   "mot": "Hiérarchie des normes",
+   "def": "Classement des règles : chacune doit respecter celles qui sont au-dessus d’elle."
+  },
+  "innocence": {
+   "mot": "Présomption d’innocence",
+   "def": "Principe selon lequel une personne est considérée comme innocente tant qu’elle n’a pas été jugée coupable."
+  },
+  "contradictoire": {
+   "mot": "Débat contradictoire",
+   "def": "Débat où chaque camp connaît les arguments de l’autre et peut y répondre."
+  },
+  "appel": {
+   "mot": "Appel",
+   "def": "Demande de faire juger une affaire une deuxième fois, par d’autres juges."
+  },
+  "cassation": {
+   "mot": "Cassation",
+   "def": "Dernier recours : on ne rejuge pas les faits, on vérifie que le droit a été bien appliqué."
+  },
+  "jure": {
+   "mot": "Juré",
+   "def": "Citoyen tiré au sort pour juger un crime avec des magistrats."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1789",
+   "texte": "La présomption d’innocence est écrite dans la Déclaration des droits de l’homme"
+  },
+  {
+   "date": "1945",
+   "texte": "Création des juges des enfants"
+  },
+  {
+   "date": "1958",
+   "texte": "Création du Conseil constitutionnel"
+  },
+  {
+   "date": "1959",
+   "texte": "Création de la Cour européenne des droits de l’homme"
+  },
+  {
+   "date": "1981",
+   "texte": "Abolition de la peine de mort en France"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un État qui obéit à la loi",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Sous la monarchie absolue, le roi pouvait faire enfermer quelqu’un par une simple lettre. ==Dans un État de droit, personne n’est au-dessus de la loi, pas même le président ou la police.== L’[[État de droit|etatdedroit]] repose sur des juges indépendants : le gouvernement ne peut pas leur dicter leurs décisions."
+    },
+    {
+     "type": "p",
+     "texte": "Toutes les règles ne se valent pas. On parle de [[hiérarchie des normes|hierarchie]]. Tout en haut, il y a la **Constitution**. En dessous viennent les traités signés par la France, puis les lois votées par le Parlement, enfin les décisions du gouvernement ou d’un maire."
+    },
+    {
+     "type": "tableau",
+     "titre": "Qui vérifie que les règles sont respectées ?",
+     "colonnes": [
+      "Son rôle"
+     ],
+     "lignes": [
+      [
+       "Le Conseil constitutionnel",
+       "Il annule une loi contraire à la Constitution"
+      ],
+      [
+       "Le Conseil d’État",
+       "Il peut annuler une décision du gouvernement"
+      ],
+      [
+       "La Cour européenne des droits de l’homme",
+       "Elle juge les États d’Europe qui ne respectent pas les droits, à Strasbourg"
+      ]
+     ]
+    },
+    {
+     "type": "cas",
+     "titre": "Peut-on attaquer l’État en justice ?",
+     "texte": "En 2019, quatre associations accusent l’État français de ne pas assez agir contre le changement climatique. Plus de deux millions de personnes signent leur pétition. Elles saisissent le tribunal administratif de Paris.",
+     "question": "Que peut faire le tribunal ?",
+     "reponse": "Il peut condamner l’État ! En 2021, le tribunal reconnaît que l’État n’a pas tenu ses propres engagements et lui ordonne de réparer. C’est cela, l’État de droit : un simple citoyen ou une association peut demander des comptes à l’État."
+    }
+   ]
+  },
+  {
+   "titre": "Deux grandes familles de tribunaux",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "L’organisation de la justice en France",
+     "src": "assets/lecons/4e/justice.svg",
+     "alt": "Schéma. À gauche, la justice judiciaire : premier jugement, cour d’appel, Cour de cassation. À droite, la justice administrative : tribunal administratif, cour administrative d’appel, Conseil d’État.",
+     "credit": "Schéma : HistoriAxe, simplifié.",
+     "questions": [
+      [
+       "Ta famille n’est pas d’accord avec un permis de construire donné par la mairie. Quel tribunal saisir ?",
+       "Le tribunal administratif, car la décision vient d’une mairie."
+      ],
+      [
+       "Qui rejuge une affaire après un appel ?",
+       "Une cour d’appel, avec d’autres juges."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La **justice judiciaire** règle les conflits entre personnes, comme un divorce ou un loyer impayé, et punit ceux qui enfreignent la loi : contraventions, délits et crimes. La **justice administrative** s’occupe des conflits avec l’État ou une mairie."
+    },
+    {
+     "type": "p",
+     "texte": "Les crimes les plus graves sont jugés par une cour d’assises, où siègent des [[jurés|jure]]. ==Si l’on n’est pas d’accord avec un jugement, on peut faire appel : l’affaire est rejugée par d’autres juges.== Après l’[[appel|appel]], la Cour de [[cassation|cassation]] vérifie seulement que le droit a été respecté."
+    }
+   ]
+  },
+  {
+   "titre": "Des droits pour être bien jugé",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Être accusé ne veut pas dire être coupable. ==Toute personne est présumée innocente tant qu’un tribunal ne l’a pas déclarée coupable.== La [[présomption d’innocence|innocence]] s’accompagne d’autres garanties : un avocat, même si l’on est pauvre, un [[débat contradictoire|contradictoire]] et un jugement en public."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Un mineur ne peut pas être puni par la justice.",
+     "verdict": "Faux.",
+     "texte": "Un mineur capable de comprendre ses actes peut être jugé, par un juge ou un tribunal pour enfants. À partir de 13 ans, il peut même recevoir une vraie peine. Mais l’éducation passe d’abord : on cherche à protéger, à faire réparer et à éviter que cela recommence."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un juré peut être n’importe qui",
+     "texte": "Boulangère, étudiant, chauffeur de bus : en France, un citoyen peut être tiré au sort sur les listes électorales pour devenir juré, à partir de 23 ans. Il est obligé de venir, sauf raison sérieuse. Et il doit garder toute sa vie le secret sur ce qui s’est dit pendant la délibération !",
+     "fiabilite": "Prévu par le code de procédure pénale."
+    },
+    {
+     "type": "p",
+     "texte": "La justice n’est pas parfaite. Elle est souvent lente, et des erreurs existent. C’est pour cela qu’on peut faire appel, être défendu et demander qu’une affaire soit revue, comme pour le capitaine Dreyfus en 1906."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Dans un **État de droit**, l’État doit lui aussi respecter la loi, sous le contrôle de juges **indépendants**.",
+  "La **Constitution** est au sommet de la hiérarchie des règles ; le Conseil constitutionnel la fait respecter.",
+  "La **justice judiciaire** juge les personnes ; la **justice administrative** juge les conflits avec l’État.",
+  "Chacun a droit à la **présomption d’innocence**, à un **avocat** et à un **appel**."
+ ],
+ "quiz": [
+  {
+   "question": "Que veut dire « État de droit » ?",
+   "reponses": [
+    "L’État décide de tout",
+    "Les juges font les lois",
+    "L’État doit respecter la loi"
+   ],
+   "bonne": 2,
+   "explication": "Personne n’est au-dessus de la loi."
+  },
+  {
+   "question": "Quel texte est au sommet des règles françaises ?",
+   "reponses": [
+    "La Constitution",
+    "Un arrêté du maire",
+    "Le règlement du collège"
+   ],
+   "bonne": 0,
+   "explication": "Toutes les autres règles doivent la respecter."
+  },
+  {
+   "question": "À quoi sert l’appel ?",
+   "reponses": [
+    "À téléphoner au juge",
+    "À faire rejuger l’affaire",
+    "À éviter le procès"
+   ],
+   "bonne": 1,
+   "explication": "D’autres juges examinent de nouveau l’affaire."
+  },
+  {
+   "question": "Quand une personne est-elle considérée comme coupable ?",
+   "reponses": [
+    "Dès que la police l’arrête",
+    "Quand les médias en parlent",
+    "Quand un tribunal l’a jugée coupable"
+   ],
+   "bonne": 2,
+   "explication": "Avant, elle est présumée innocente."
+  }
+ ],
+ "ecrire": "Un ami te dit : « Il a été arrêté, donc il est coupable. » Réponds-lui en dix lignes, avec au moins trois mots de la leçon.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique (BO n° 24 du 13 juin 2024) et livret Éduscol de 4e.",
+  "Ministère de la Justice, organisation de la justice en France.",
+  "Tribunal administratif de Paris, « L’Affaire du siècle », 3 février et 14 octobre 2021.",
+  "Code de la justice pénale des mineurs, en vigueur depuis 2021.",
+  "Image d’ouverture : Cesare Beccaria, portrait d’Eliseo Sala (domaine public)."
+ ]
+}
