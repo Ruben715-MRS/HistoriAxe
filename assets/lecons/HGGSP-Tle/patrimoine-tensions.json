@@ -1,0 +1,254 @@
+{
+ "id": "patrimoine-tensions",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "Identifier, protéger et valoriser le patrimoine : enjeux géopolitiques",
+ "titre": "Paris, Tombouctou, Venise : le patrimoine sous tension",
+ "resume": "Une ville qui doit vivre, des mausolées à rebâtir, une cité qui étouffe sous les visiteurs.",
+ "question": "Peut-on protéger un patrimoine sans figer la vie des habitants ?",
+ "accroche": "**Tombouctou, Mali, 2012.** La nuit, des hommes chargent des malles de fer sur des charrettes, puis sur des pirogues. Dedans, des manuscrits vieux de plusieurs siècles. Les djihadistes tiennent la ville et brûleraient tout. **Abdel Kader Haïdara**, bibliothécaire, a organisé la fuite avec des dizaines de familles. Des centaines de milliers de pages arrivent à Bamako, à 1 000 km de là.",
+ "mots": {
+  "haussmann": {
+   "mot": "Haussmannien",
+   "def": "Style des grands travaux du préfet Haussmann, à Paris, sous le Second Empire."
+  },
+  "sauvegarde": {
+   "mot": "Secteur sauvegardé",
+   "def": "Quartier ancien protégé dans son ensemble, depuis la loi Malraux de 1962."
+  },
+  "facade": {
+   "mot": "Façadisme",
+   "def": "Fait de garder la façade d’un immeuble et de reconstruire tout le reste."
+  },
+  "mausolee": {
+   "mot": "Mausolée",
+   "def": "Bâtiment qui abrite la tombe d’une personne importante."
+  },
+  "surtourisme": {
+   "mot": "Surtourisme",
+   "def": "Présence de trop de visiteurs, qui dégrade un lieu et la vie des habitants."
+  },
+  "mose": {
+   "mot": "MOSE",
+   "def": "Système de digues mobiles qui protège Venise des hautes eaux."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1889",
+   "texte": "Inauguration de la tour Eiffel"
+  },
+  {
+   "date": "1962",
+   "texte": "Loi Malraux sur les quartiers anciens"
+  },
+  {
+   "date": "1971-1973",
+   "texte": "Les Halles de Baltard sont démolies"
+  },
+  {
+   "date": "1987",
+   "texte": "Venise au patrimoine mondial"
+  },
+  {
+   "date": "2012",
+   "texte": "Destructions à Tombouctou"
+  },
+  {
+   "date": "27 septembre 2016",
+   "texte": "Condamnation d’Ahmad al-Mahdi"
+  },
+  {
+   "date": "15 avril 2019",
+   "texte": "Incendie de Notre-Dame"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Paris : protéger ou construire ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Sous Napoléon III, le préfet **Haussmann** éventre le vieux Paris. On proteste. Un siècle plus tard, ce Paris [[haussmannien|haussmann]] est devenu un patrimoine. En **1887**, des artistes traitent la tour Eiffel de « gigantesque cheminée d’usine ». Elle devait durer vingt ans. ==Ce qui choque une génération peut devenir le patrimoine de la suivante.=="
+    },
+    {
+     "type": "p",
+     "texte": "Dans les années **1960**, on veut moderniser. On rase les pavillons des **Halles**, malgré les manifestations. On construit la tour Montparnasse. Le choc est tel que l’on protège davantage. Le **Marais**, délabré, devient un [[secteur sauvegardé|sauvegarde]]. La gare d’Orsay, promise à la démolition, devient un musée en 1986."
+    },
+    {
+     "type": "p",
+     "texte": "Protéger a un prix. Les loyers grimpent, les artisans partent. Le [[façadisme|facade]] garde un décor vide. En face, la ville a besoin de logements et d’isoler ses toits de zinc, brûlants l’été. Or l’art des couvreurs-zingueurs est inscrit à l’Unesco depuis 2024."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le coq de la flèche",
+     "texte": "Le 15 avril 2019, la flèche de Notre-Dame s’effondre en flammes. Le lendemain, dans les gravats, un entrepreneur du bâtiment retrouve le coq de cuivre qui la surmontait, cabossé mais entier. La cathédrale rouvre en décembre 2024. Un nouveau coq, doré, a pris la place de l’ancien.",
+     "fiabilite": "Bien attesté : la photo du coq retrouvé, dans les bras de Jacques Chanut, a fait le tour du monde."
+    }
+   ]
+  },
+  {
+   "titre": "Mali : détruire, juger, rebâtir",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Tombouctou**, au bord du désert, fut une capitale du savoir. On y vénère 333 saints. En **2012**, des groupes djihadistes prennent le nord du **Mali**. Ils abattent à la pioche quatorze [[mausolées|mausolee]]. Pour eux, prier sur une tombe est interdit. Pour les habitants, c’est leur islam que l’on frappe."
+    },
+    {
+     "type": "p",
+     "texte": "L’armée française reprend la ville en janvier **2013**. L’Unesco aide des maçons locaux, qui rebâtissent en terre, selon les techniques anciennes. Les mausolées sont rouverts en **2015**."
+    },
+    {
+     "type": "p",
+     "texte": "En **2016**, la Cour pénale internationale condamne **Ahmad al-Mahdi**, l’un des responsables, à neuf ans de prison. ==Pour la première fois, la justice internationale juge la destruction du patrimoine comme un crime de guerre à elle seule.== Il plaide coupable et demande pardon."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Pendant une guerre, s’occuper de vieilles pierres est indécent.",
+     "verdict": "Les habitants pensent souvent l’inverse.",
+     "texte": "Un lieu détruit prive une communauté de ses repères, de ses fêtes, de ses revenus. Des Maliens ont risqué leur vie pour des manuscrits. Sauver des personnes passe avant, bien sûr. Mais reconstruire des lieux aide aussi des personnes à se reconstruire."
+    },
+    {
+     "type": "p",
+     "texte": "Le succès reste fragile. La mission de l’ONU a quitté le pays fin 2023, et les djihadistes contrôlent de nouveau des campagnes entières."
+    }
+   ]
+  },
+  {
+   "titre": "Venise : aimée jusqu’à l’étouffement",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Venise** est inscrite avec sa lagune en **1987**. Plus de vingt millions de personnes la visitent chaque année. Le centre comptait 175 000 habitants en 1951. Il en reste moins de **48 000**. Les locations de vacances remplacent les voisins."
+    },
+    {
+     "type": "barres",
+     "titre": "Les habitants du centre de Venise",
+     "lignes": [
+      {
+       "nom": "1951",
+       "valeur": 175
+      },
+      {
+       "nom": "1981",
+       "valeur": 95
+      },
+      {
+       "nom": "2025",
+       "valeur": 48
+      }
+     ],
+     "source": "Ville de Venise, valeurs arrondies.",
+     "unite": "milliers"
+    },
+    {
+     "type": "p",
+     "texte": "L’eau menace aussi. En novembre **2019**, elle monte à 1,87 m. Depuis **2020**, les digues mobiles [[MOSE|mose]] protègent la ville. Mais fermer souvent la lagune l’asphyxie, et la mer monte."
+    },
+    {
+     "type": "p",
+     "texte": "Contre le [[surtourisme|surtourisme]], les plus gros paquebots sont exclus du centre depuis 2021. Depuis **2024**, les visiteurs d’un jour paient un droit d’entrée certains jours : de 5 à 10 euros, sur 60 dates en 2026. Les foules n’ont guère diminué. L’Unesco a menacé d’inscrire la ville « en péril »."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois villes, trois tensions",
+     "colonnes": [
+      "Tension",
+      "Réponse"
+     ],
+     "lignes": [
+      [
+       "Paris",
+       "Protéger ou se transformer",
+       "Secteurs sauvegardés, reconversions"
+      ],
+      [
+       "Tombouctou",
+       "Détruire une identité",
+       "Reconstruction, justice"
+      ],
+      [
+       "Venise",
+       "Vivre du tourisme ou en mourir",
+       "Digues, taxe, quotas discutés"
+      ]
+     ]
+    },
+    {
+     "type": "cas",
+     "titre": "Maire de Venise pour un jour",
+     "texte": "Un hôtelier veut plus de touristes. Une mère de famille ne trouve plus d’école ni de boulangerie. Un écologue demande de réduire les bateaux. Le budget de la ville dépend des visiteurs.",
+     "question": "Que décides-tu ?",
+     "reponse": "Une taxe seule rapporte de l’argent sans changer grand-chose. Limiter les locations de courte durée aiderait les habitants, mais fâcherait des propriétaires. On peut réserver des logements, imposer des quotas, attirer d’autres métiers. L’essentiel est de partir d’un but clair : une ville habitée, et non un musée."
+    },
+    {
+     "type": "p",
+     "texte": "==Un patrimoine ne survit que s’il reste vivant : utile à ses habitants autant qu’admiré par ses visiteurs.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Paris** : démolitions des années 1960-1970, puis protection ; risque de **ville-musée**.",
+  "**Tombouctou, 2012** : mausolées détruits, rebâtis en **2015**.",
+  "**2016** : la CPI juge cette destruction comme **crime de guerre**.",
+  "**Venise** : moins de 48 000 habitants au centre, plus de vingt millions de visiteurs.",
+  "Protéger, c’est arbitrer entre **mémoire, économie et habitants**."
+ ],
+ "quiz": [
+  {
+   "question": "Que montre l’histoire de la tour Eiffel ?",
+   "reponses": [
+    "Les goûts en matière de patrimoine changent",
+    "Elle fut aimée dès le début",
+    "Elle a été reconstruite"
+   ],
+   "bonne": 0,
+   "explication": "Des artistes demandaient sa suppression en 1887."
+  },
+  {
+   "question": "Pourquoi le procès al-Mahdi est-il important ?",
+   "reponses": [
+    "Il dure vingt ans",
+    "Il juge la destruction de patrimoine comme crime de guerre",
+    "Il se tient à Bamako"
+   ],
+   "bonne": 1,
+   "explication": "Il a lieu devant la CPI, à La Haye."
+  },
+  {
+   "question": "Qu’est-ce que le surtourisme ?",
+   "reponses": [
+    "Des voyages trop chers",
+    "Un manque de visiteurs",
+    "Un excès de visiteurs qui dégrade un lieu"
+   ],
+   "bonne": 2,
+   "explication": "À Venise, il fait aussi fuir les habitants."
+  },
+  {
+   "question": "À quoi sert le système MOSE ?",
+   "reponses": [
+    "À compter les touristes",
+    "À protéger Venise des hautes eaux",
+    "À éclairer les canaux"
+   ],
+   "bonne": 1,
+   "explication": "Ce sont des digues mobiles, à l’entrée de la lagune."
+  }
+ ],
+ "ecrire": "Sujet : « Conserver le patrimoine, est-ce figer un territoire ? » Utilise les trois villes dans une réponse organisée de vingt lignes.",
+ "evenements": [
+  "hgt4_8",
+  "hgt4_10",
+  "hgt4_15",
+  "hgt4_16"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol sur le patrimoine, spécialité HGGSP, classe terminale, novembre 2025.",
+  "Cour pénale internationale, Le Procureur c. Ahmad Al Faqi Al Mahdi, 27 septembre 2016.",
+  "Ville de Venise, droit d’accès 2026.",
+  "Unesco, reconstruction des mausolées de Tombouctou, 2015."
+ ]
+}

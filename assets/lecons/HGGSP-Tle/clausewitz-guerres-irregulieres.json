@@ -1,0 +1,267 @@
+{
+ "id": "clausewitz-guerres-irregulieres",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "Faire la guerre, faire la paix : formes de conflits et modes de résolution",
+ "titre": "De Clausewitz à Daech : la guerre est-elle politique ?",
+ "resume": "Un officier vaincu par Napoléon a écrit le livre de guerre le plus célèbre. Marche-t-il encore ?",
+ "question": "Le modèle de Clausewitz aide-t-il à comprendre le terrorisme d’aujourd’hui ?",
+ "accroche": "**Iéna, 14 octobre 1806.** En une journée, Napoléon écrase l’armée prussienne, que l’on croyait la meilleure d’Europe. Un officier de vingt-six ans, **Carl von Clausewitz**, est fait prisonnier. Une question ne le quittera plus : comment a-t-on pu perdre ainsi ? Il passera le reste de sa vie à y répondre. Il mourra du choléra avant d’avoir fini. Sa femme publiera le livre.",
+ "image": {
+  "src": "assets/portraits/pan_fr_napoleon.jpg",
+  "alt": "Portrait de Napoléon Bonaparte."
+ },
+ "mots": {
+  "politique": {
+   "mot": "But politique",
+   "def": "Ce que l’on veut obtenir par la guerre : un territoire, un régime, la survie."
+  },
+  "absolue": {
+   "mot": "Guerre absolue",
+   "def": "Chez Clausewitz, idée théorique d’une violence poussée à l’extrême, sans aucun frein."
+  },
+  "friction": {
+   "mot": "Friction",
+   "def": "Tout ce qui, à la guerre, ne se passe pas comme prévu."
+  },
+  "nation": {
+   "mot": "Levée en masse",
+   "def": "Mobilisation de toute la population pour la guerre, en France en 1793."
+  },
+  "irreguliere": {
+   "mot": "Guerre irrégulière",
+   "def": "Guerre menée par des combattants qui ne sont pas une armée d’État."
+  },
+  "terrorisme": {
+   "mot": "Terrorisme",
+   "def": "Usage de la violence contre des civils pour répandre la peur dans un but politique."
+  },
+  "djihadisme": {
+   "mot": "Djihadisme",
+   "def": "Idéologie qui veut imposer par la violence sa lecture extrémiste de l’islam."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1756-1763",
+   "texte": "Guerre de Sept Ans"
+  },
+  {
+   "date": "1793",
+   "texte": "Levée en masse"
+  },
+  {
+   "date": "1806",
+   "texte": "Iéna"
+  },
+  {
+   "date": "1815",
+   "texte": "Waterloo"
+  },
+  {
+   "date": "1832",
+   "texte": "Publication de De la guerre"
+  },
+  {
+   "date": "11 septembre 2001",
+   "texte": "Attentats d’Al-Qaïda"
+  },
+  {
+   "date": "29 juin 2014",
+   "texte": "Daech proclame un « califat »"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une idée simple et puissante",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "*De la guerre* paraît en **1832**. Son idée la plus connue tient en une phrase."
+    },
+    {
+     "type": "citation",
+     "texte": "La guerre n’est que la simple continuation de la politique par d’autres moyens.",
+     "source": "Carl von Clausewitz, De la guerre, livre I, 1832"
+    },
+    {
+     "type": "p",
+     "texte": "Autrement dit, on ne se bat pas pour se battre. On a un [[but politique|politique]]. S’il est limité, la guerre l’est aussi. ==Pour Clausewitz, la guerre est un instrument : la politique fixe le but, l’armée fournit le moyen.=="
+    },
+    {
+     "type": "p",
+     "texte": "Il imagine aussi une [[guerre absolue|absolue]], sans frein. C’est un modèle, pas un conseil. Dans la réalité, tout la retient : la fatigue, la météo, la peur, le hasard. Il appelle cela la [[friction|friction]]. Trois forces jouent toujours : la **passion** du peuple, le **hasard** du combat et la **raison** du gouvernement."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Clausewitz fait l’éloge de la guerre totale.",
+     "verdict": "C’est un contresens.",
+     "texte": "Il analyse, il ne recommande pas. Il insiste au contraire sur le contrôle du politique sur le militaire. L’expression « guerre totale » n’est pas de lui : elle est popularisée par le général allemand Ludendorff en 1935, qui voulait justement inverser son idée."
+    }
+   ]
+  },
+  {
+   "titre": "De la guerre des rois à la guerre des peuples",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La **guerre de Sept Ans** (1756-1763) oppose surtout la France et l’Autriche au Royaume-Uni et à la Prusse. On se bat en Europe, en Amérique, en Inde. Les armées sont petites, chères, faites de professionnels. Les rois veulent une province ou une colonie. Puis on négocie. La France y perd le Canada."
+    },
+    {
+     "type": "p",
+     "texte": "La Révolution change l’échelle. En **1793**, la [[levée en masse|nation]] fait du citoyen un soldat. Napoléon en profite. À **Leipzig**, en 1813, un demi-million d’hommes s’affrontent. Il veut détruire l’armée ennemie, puis dicter sa paix."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux façons de faire la guerre",
+     "colonnes": [
+      "Guerre de Sept Ans",
+      "Guerres napoléoniennes"
+     ],
+     "lignes": [
+      [
+       "Soldats",
+       "Professionnels",
+       "Citoyens conscrits"
+      ],
+      [
+       "But",
+       "Une province, une colonie",
+       "Dominer l’Europe"
+      ],
+      [
+       "Bataille",
+       "Évitée si possible",
+       "Recherchée et décisive"
+      ],
+      [
+       "Peuple",
+       "Subit",
+       "Participe et résiste"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "==Entre 1756 et 1815, la guerre devient l’affaire de la nation entière, ce qui la rend plus vaste et plus difficile à arrêter.== En Espagne, à partir de **1808**, des paysans harcèlent les Français. Le mot *guérilla*, « petite guerre », vient de là. Clausewitz l’avait donc vue naître."
+    }
+   ]
+  },
+  {
+   "titre": "Al-Qaïda, Daech : Clausewitz à l’épreuve",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Al-Qaïda** naît en 1988, à la fin de la guerre soviétique en Afghanistan. **Oussama Ben Laden** veut chasser les Américains du monde musulman. Le **11 septembre 2001**, dix-neuf hommes tuent près de 3 000 personnes. Pas de territoire, pas d’uniforme, pas de déclaration : c’est une [[guerre irrégulière|irreguliere]]."
+    },
+    {
+     "type": "p",
+     "texte": "**Daech** choisit une autre voie. En juin **2014**, l’organisation prend Mossoul et proclame un « califat », entre Syrie et Irak. Elle lève des impôts, juge, réduit des femmes yézidies en esclavage. Elle frappe aussi au loin, comme à Paris le **13 novembre 2015** : 130 morts. Son territoire tombe en 2019. Ses réseaux survivent, surtout en Afrique."
+    },
+    {
+     "type": "tableau",
+     "titre": "Que reste-t-il de Clausewitz ?",
+     "colonnes": [
+      "Ce qui tient",
+      "Ce qui coince"
+     ],
+     "lignes": [
+      [
+       "But politique",
+       "Le terrorisme en a un",
+       "Il se mêle à une mission dite divine"
+      ],
+      [
+       "État contre État",
+       "Daech a imité un État",
+       "Al-Qaïda est un réseau"
+      ],
+      [
+       "Bataille décisive",
+       "Mossoul est reprise en 2017",
+       "La peur, elle, continue"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le [[terrorisme|terrorisme]] vise moins les morts que les vivants. Il cherche à diviser et à provoquer une réaction excessive. ==Le [[djihadisme|djihadisme]] a un but politique : c’est pourquoi Clausewitz aide encore à l’analyser, même sans armée ni frontière.== La « guerre contre le terrorisme » lancée en 2001 a pourtant oublié sa leçon. Quel but précis ? Quand s’arrête-t-elle ? En **2021**, les talibans ont repris Kaboul."
+    },
+    {
+     "type": "cas",
+     "titre": "Faut-il dire « guerre » ?",
+     "texte": "Après un attentat, un président déclare : « Nous sommes en guerre. » Un juriste répond que ce sont des criminels, qui relèvent de la police et des tribunaux.",
+     "question": "Le choix du mot change-t-il quelque chose ?",
+     "reponse": "Oui. Dire « guerre » mobilise et permet d’employer l’armée, mais donne à l’ennemi le statut qu’il réclame : celui de combattant. Dire « crime » le ramène à ses actes et garde le droit ordinaire, mais peut sembler faible quand il tient un territoire. Les démocraties ont souvent utilisé les deux registres."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Clausewitz** (1832) : la guerre continue la **politique** par d’autres moyens.",
+  "Trois forces : **passion, hasard, raison**.",
+  "De **1756 à 1815**, on passe des armées de rois aux armées de **citoyens**.",
+  "**Al-Qaïda** est un réseau ; **Daech** a voulu être un État (**2014-2019**).",
+  "Les guerres irrégulières ont un but politique, mais **pas de bataille décisive**."
+ ],
+ "quiz": [
+  {
+   "question": "Que veut dire la formule de Clausewitz ?",
+   "reponses": [
+    "La politique commence après la guerre",
+    "La guerre sert un but politique",
+    "Les généraux doivent gouverner"
+   ],
+   "bonne": 1,
+   "explication": "Le politique fixe le but et doit garder le contrôle."
+  },
+  {
+   "question": "Qu’apporte la levée en masse de 1793 ?",
+   "reponses": [
+    "Des armées de citoyens",
+    "La fin des batailles",
+    "Des mercenaires suisses"
+   ],
+   "bonne": 0,
+   "explication": "La nation entière participe à la guerre."
+  },
+  {
+   "question": "Quelle différence entre Al-Qaïda et Daech en 2014 ?",
+   "reponses": [
+    "Al-Qaïda n’a pas de but politique",
+    "Daech refuse la violence",
+    "Daech contrôle et administre un territoire"
+   ],
+   "bonne": 2,
+   "explication": "Il prétend même être un État."
+  },
+  {
+   "question": "D’où vient le mot « guérilla » ?",
+   "reponses": [
+    "De la guerre du Vietnam",
+    "De la résistance espagnole à Napoléon",
+    "De la guerre de Sept Ans"
+   ],
+   "bonne": 1,
+   "explication": "Il signifie « petite guerre » en espagnol."
+  }
+ ],
+ "ecrire": "Sujet : « Clausewitz est-il dépassé ? » Rédige une réponse en trois paragraphes : ce qu’il dit, ce qui résiste, ce qui lui échappe.",
+ "evenements": [
+  "hgt2_1",
+  "hgt2_2",
+  "hgt2_3",
+  "hgt2_4",
+  "hgt2_5",
+  "hgt2_6",
+  "hgt2_7",
+  "hgt2_8"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Éduscol et ministère des Armées, pistes pour le thème 2 de la spécialité HGGSP, classe terminale.",
+  "Carl von Clausewitz, De la guerre, 1832.",
+  "Raymond Aron, Penser la guerre, Clausewitz, 1976.",
+  "Jean-Pierre Filiu, Les Neuf Vies d’Al-Qaida, 2009."
+ ]
+}

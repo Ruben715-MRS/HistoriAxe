@@ -1,0 +1,257 @@
+{
+ "id": "conflits-typologie",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "Faire la guerre, faire la paix : formes de conflits et modes de résolution",
+ "titre": "Les guerres d’aujourd’hui : s’y retrouver",
+ "resume": "Jamais autant de conflits depuis 1946. Encore faut-il savoir de quoi l’on parle.",
+ "question": "Comment classer les conflits et les façons d’en sortir ?",
+ "accroche": "**El-Fasher, Soudan, octobre 2025.** Après dix-huit mois de siège, la ville tombe aux mains d’une milice. Des satellites repèrent, depuis l’espace, des taches sur le sable et des corps. Des milliers de civils sont tués. Dans les journaux européens, l’événement passe vite. Cette guerre est pourtant l’une des plus meurtrières du siècle. Toutes les guerres ne sont pas regardées de la même façon.",
+ "mots": {
+  "guerre": {
+   "mot": "Guerre",
+   "def": "Affrontement armé organisé entre des groupes politiques, qui fait de nombreux morts."
+  },
+  "interetatique": {
+   "mot": "Guerre interétatique",
+   "def": "Guerre entre deux États ou plus."
+  },
+  "civile": {
+   "mot": "Guerre civile",
+   "def": "Guerre entre des groupes d’un même pays."
+  },
+  "asymetrique": {
+   "mot": "Conflit asymétrique",
+   "def": "Conflit entre une armée puissante et un adversaire plus faible, qui évite la bataille."
+  },
+  "hybride": {
+   "mot": "Guerre hybride",
+   "def": "Mélange d’armée, de cyberattaques, de sabotage et de propagande."
+  },
+  "armistice": {
+   "mot": "Armistice",
+   "def": "Accord qui arrête les combats, sans régler le conflit."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1648",
+   "texte": "Traités de Westphalie"
+  },
+  {
+   "date": "1864",
+   "texte": "Première convention de Genève"
+  },
+  {
+   "date": "1945",
+   "texte": "Charte de l’ONU"
+  },
+  {
+   "date": "2001",
+   "texte": "Attentats du 11 septembre"
+  },
+  {
+   "date": "24 février 2022",
+   "texte": "Invasion de l’Ukraine"
+  },
+  {
+   "date": "avril 2023",
+   "texte": "Début de la guerre au Soudan"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un monde plus violent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Qu’est-ce qu’une [[guerre|guerre]] ? L’université suédoise d’**Uppsala** compte les conflits depuis 1946. Elle parle de conflit armé à partir de 25 morts au combat par an, de guerre à partir de 1 000."
+    },
+    {
+     "type": "barres",
+     "titre": "Les conflits impliquant un État en 2025",
+     "lignes": [
+      {
+       "nom": "Conflits armés",
+       "valeur": 65
+      },
+      {
+       "nom": "Dont guerres",
+       "valeur": 13
+      },
+      {
+       "nom": "Dont entre États",
+       "valeur": 8
+      }
+     ],
+     "source": "Programme d’Uppsala sur les conflits, juin 2026.",
+     "unite": "nombre"
+    },
+    {
+     "type": "p",
+     "texte": "En **2025**, elle en a recensé **65** : un record. Environ 244 600 personnes ont été tuées par la violence organisée. L’Ukraine concentre plus de 60 % des morts au combat. Au Soudan, ce sont surtout des civils que l’on tue."
+    },
+    {
+     "type": "p",
+     "texte": "==La plupart des conflits actuels se déroulent à l’intérieur d’un État, mais les guerres entre États sont de retour.== On les croyait presque disparues. Il y en avait huit en 2025. En 2026, l’attaque américaine et israélienne contre l’Iran s’y est ajoutée."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Il n’y a plus de guerre en Europe depuis 1945.",
+     "verdict": "C’est faux.",
+     "texte": "La Grèce a connu une guerre civile jusqu’en 1949. L’ex-Yougoslavie a fait environ 130 000 morts entre 1991 et 2001. Il y a eu Chypre en 1974, puis la Géorgie et l’Ukraine. La paix a surtout régné entre les membres de l’Union européenne."
+    }
+   ]
+  },
+  {
+   "titre": "Classer sans enfermer",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Trois formes de conflits",
+     "src": "assets/lecons/HGGSP-Tle/types-conflits.svg",
+     "alt": "Schéma en trois blocs : guerre entre États, comme la Russie contre l’Ukraine ; guerre civile, comme au Soudan ; conflit asymétrique, comme une armée contre un groupe djihadiste au Sahel. Une bande indique que des puissances étrangères interviennent souvent dans les trois.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Qui se bat dans chaque cas ?",
+       "Deux armées d’État ; deux camps d’un même pays ; une armée et un groupe clandestin."
+      ],
+      [
+       "Pourquoi une bande relie-t-elle les trois blocs ?",
+       "Parce que des États étrangers fournissent souvent armes, argent ou soldats."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "On regarde **qui** se bat, **où** et **pourquoi**. La [[guerre interétatique|interetatique]] oppose des armées. La [[guerre civile|civile]] déchire un pays. Dans un [[conflit asymétrique|asymetrique]], le plus faible évite la bataille, frappe et disparaît."
+    },
+    {
+     "type": "p",
+     "texte": "Dans la réalité, tout se mélange. La Syrie, à partir de **2011**, était à la fois une révolte, une guerre civile, un conflit contre des djihadistes et un affrontement entre puissances. ==Un même conflit peut appartenir à plusieurs catégories et changer de nature avec le temps.== La [[guerre hybride|hybride]] brouille même la limite entre guerre et paix."
+    },
+    {
+     "type": "p",
+     "texte": "Et les causes ? Territoire, pouvoir, ressources, religion, identité. Aucune n’agit seule. Méfie-toi des explications en un mot."
+    }
+   ]
+  },
+  {
+   "titre": "Comment finit une guerre ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Une guerre peut finir par une **victoire**, un **traité**, un [[armistice|armistice]] ou l’épuisement. La paix est plus qu’une absence de tirs. Le chercheur norvégien **Johan Galtung** distingue la paix « négative », où l’on ne se bat plus, et la paix « positive », où l’on a réglé les injustices."
+    },
+    {
+     "type": "tableau",
+     "titre": "Quatre façons d’arrêter une guerre",
+     "colonnes": [
+      "Exemple",
+      "Limite"
+     ],
+     "lignes": [
+      [
+       "Victoire",
+       "Allemagne, 1945",
+       "Coûte très cher en vies"
+      ],
+      [
+       "Traité",
+       "Camp David, 1978",
+       "Suppose la confiance"
+      ],
+      [
+       "Armistice",
+       "Corée, 1953",
+       "Le conflit reste gelé"
+      ],
+      [
+       "Justice et réconciliation",
+       "Afrique du Sud, 1995",
+       "Demande des décennies"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le droit tente d’humaniser la guerre. Les **conventions de Genève** protègent blessés, prisonniers et civils. La Charte de l’ONU n’autorise la force que dans deux cas : se défendre, ou agir avec l’accord du Conseil de sécurité. ==Le droit n’empêche pas les guerres, mais il permet de nommer les crimes et parfois de les juger.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Geler ou continuer ?",
+     "texte": "Un pays envahi a perdu un cinquième de son territoire. Le front ne bouge plus. L’agresseur propose un arrêt des combats sur la ligne actuelle, sans rien rendre.",
+     "question": "Faut-il accepter ?",
+     "reponse": "Accepter sauve des vies tout de suite. Mais cela récompense l’agression, laisse des habitants sous occupation et peut préparer une nouvelle attaque. Refuser prolonge les morts. On regarde alors les garanties : qui interviendrait si la guerre reprenait ? Une paix sans garantie est souvent une pause."
+    },
+    {
+     "type": "p",
+     "texte": "Pour aller plus loin, il faut un outil de pensée. Un officier prussien, **Clausewitz**, te le donnera dans la leçon suivante."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**2025** : 65 conflits impliquant un État, un record depuis 1946.",
+  "Trois grands types : **interétatique, civil, asymétrique** ; souvent mêlés.",
+  "La plupart des conflits sont **internes**, avec des ingérences étrangères.",
+  "Sortir de la guerre : **victoire, traité, armistice, réconciliation**.",
+  "La paix **positive** règle les causes, pas seulement les combats."
+ ],
+ "quiz": [
+  {
+   "question": "Combien de morts au combat par an pour parler de guerre, selon Uppsala ?",
+   "reponses": [
+    "25",
+    "1 000",
+    "100 000"
+   ],
+   "bonne": 1,
+   "explication": "Le seuil de 25 morts définit un conflit armé."
+  },
+  {
+   "question": "Qu’est-ce qu’un conflit asymétrique ?",
+   "reponses": [
+    "Un conflit entre forces très inégales",
+    "Un conflit sans morts",
+    "Un conflit en mer"
+   ],
+   "bonne": 0,
+   "explication": "Le plus faible évite la bataille ouverte."
+  },
+  {
+   "question": "Quelle est la limite d’un armistice ?",
+   "reponses": [
+    "Il est toujours illégal",
+    "Il oblige à désarmer",
+    "Il ne règle pas le conflit"
+   ],
+   "bonne": 2,
+   "explication": "En Corée, il dure depuis 1953."
+  },
+  {
+   "question": "Quand la Charte de l’ONU autorise-t-elle la force ?",
+   "reponses": [
+    "Jamais",
+    "En légitime défense ou avec l’accord du Conseil",
+    "Dès qu’un État se sent menacé"
+   ],
+   "bonne": 1,
+   "explication": "Une guerre « préventive » n’y entre pas."
+  }
+ ],
+ "ecrire": "Choisis un conflit actuel. Fais sa fiche : acteurs, lieu, causes, type, tentatives de paix. Termine par une difficulté que tu as eue pour le classer.",
+ "evenements": [
+  "hgt2_6",
+  "hgt2_8",
+  "hgt2_12"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Éduscol et ministère des Armées, pistes pour le thème 2 de la spécialité HGGSP, classe terminale.",
+  "Programme d’Uppsala sur les données de conflits (UCDP), communiqué du 9 juin 2026.",
+  "Comité international de la Croix-Rouge, conventions de Genève.",
+  "Schéma : HistoriAxe."
+ ]
+}

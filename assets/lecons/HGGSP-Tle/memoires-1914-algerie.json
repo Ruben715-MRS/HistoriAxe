@@ -1,0 +1,298 @@
+{
+ "id": "memoires-1914-algerie",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "Histoire et mémoires",
+ "titre": "1914, Algérie : quand les mémoires se disputent l’histoire",
+ "resume": "Qui a voulu la guerre de 1914 ? Pourquoi n’a-t-on pas dit « guerre » pour l’Algérie avant 1999 ?",
+ "question": "Comment les mémoires d’un conflit évoluent-elles avec le temps ?",
+ "accroche": "**Berlin-Ouest, octobre 1964.** Dans un congrès d’historiens suivi par la télévision, on se déchire sur une guerre commencée cinquante ans plus tôt. L’historien **Fritz Fischer** a trouvé un document de septembre 1914 : l’Allemagne y prévoyait déjà d’annexer une partie de l’Europe. Le gouvernement refuse de payer sa tournée de conférences aux États-Unis. On l’accuse de salir son pays. Une archive peut donc faire scandale un demi-siècle après.",
+ "mots": {
+  "responsabilite": {
+   "mot": "Article 231",
+   "def": "Article du traité de Versailles qui rend l’Allemagne et ses alliés responsables de la guerre."
+  },
+  "engrenage": {
+   "mot": "Engrenage des alliances",
+   "def": "Enchaînement par lequel une crise locale entraîne tous les alliés."
+  },
+  "historiographie": {
+   "mot": "Historiographie",
+   "def": "Histoire de la façon dont les historiens ont écrit l’histoire."
+  },
+  "appele": {
+   "mot": "Appelé du contingent",
+   "def": "Jeune homme qui fait son service militaire."
+  },
+  "harki": {
+   "mot": "Harki",
+   "def": "Algérien musulman engagé comme supplétif dans l’armée française."
+  },
+  "pied": {
+   "mot": "Pied-noir",
+   "def": "Européen d’Algérie, ou Français rapatrié d’Algérie en 1962."
+  },
+  "amnistie": {
+   "mot": "Amnistie",
+   "def": "Loi qui efface les condamnations et interdit de poursuivre certains faits."
+  }
+ },
+ "reperes": [
+  {
+   "date": "28 juin 1914",
+   "texte": "Attentat de Sarajevo"
+  },
+  {
+   "date": "28 juin 1919",
+   "texte": "Traité de Versailles"
+  },
+  {
+   "date": "1961",
+   "texte": "Fritz Fischer publie son livre"
+  },
+  {
+   "date": "1er novembre 1954",
+   "texte": "Début de la guerre d’Algérie"
+  },
+  {
+   "date": "5 juillet 1962",
+   "texte": "Indépendance de l’Algérie"
+  },
+  {
+   "date": "18 octobre 1999",
+   "texte": "La France reconnaît la « guerre d’Algérie »"
+  },
+  {
+   "date": "20 janvier 2021",
+   "texte": "Rapport Stora"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "1914 : chercher un coupable, chercher des causes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1919**, l’[[article 231|responsabilite]] du traité de Versailles désigne l’Allemagne. Beaucoup d’Allemands le vivent comme une humiliation. Hitler s’en servira. ==En 1919, la question des causes de la guerre est d’abord politique : le coupable doit payer les réparations.=="
+    },
+    {
+     "type": "p",
+     "texte": "Dans les années 1920-1930, d’autres historiens parlent d’un [[engrenage|engrenage]]. Personne n’aurait vraiment voulu la guerre. Cette idée arrange tout le monde après 1945, quand la France et l’Allemagne se rapprochent."
+    },
+    {
+     "type": "p",
+     "texte": "En **1961**, Fischer relance tout : les dirigeants allemands auraient accepté, voire voulu, le conflit. En **2012**, l’Australien **Christopher Clark** parle de « somnambules » : partout, des responsables avancent sans voir le gouffre."
+    },
+    {
+     "type": "tableau",
+     "titre": "Un siècle de débat",
+     "colonnes": [
+      "Thèse",
+      "Contexte"
+     ],
+     "lignes": [
+      [
+       "1919",
+       "L’Allemagne est coupable",
+       "Faire payer le vaincu"
+      ],
+      [
+       "Entre-deux-guerres",
+       "Responsabilités partagées",
+       "Pacifisme"
+      ],
+      [
+       "1961",
+       "L’Allemagne a voulu la guerre",
+       "Regard critique sur le passé allemand"
+      ],
+      [
+       "2012",
+       "Des « somnambules »",
+       "Europe unie, monde incertain"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les historiens changent d’avis, donc on ne sait rien.",
+     "verdict": "Au contraire.",
+     "texte": "Les faits sont solides : dates, télégrammes, décisions. Ce qui change, ce sont les archives ouvertes et les questions posées. Presque tous jugent aujourd’hui que Vienne et Berlin ont pris un risque énorme, et que d’autres capitales n’ont pas freiné. L’historiographie avance en discutant."
+    },
+    {
+     "type": "p",
+     "texte": "On appelle [[historiographie|historiographie]] cette histoire de l’histoire. C’est un excellent moyen de montrer ta maîtrise dans une copie."
+    }
+   ]
+  },
+  {
+   "titre": "Algérie : une guerre sans nom",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Du **1er novembre 1954** au **19 mars 1962**, la France se bat en Algérie. Officiellement, il n’y a pas de guerre, seulement des « opérations de maintien de l’ordre ». Près d’un million et demi d’[[appelés|appele]] y partent. L’armée torture ; le **FLN** commet des attentats et des massacres."
+    },
+    {
+     "type": "p",
+     "texte": "Le bilan est lourd : environ 25 000 soldats français morts, et au moins 250 000 à 300 000 Algériens tués, selon les historiens. Alger avance le chiffre d’un million et demi. Des lois d’[[amnistie|amnistie]] effacent les crimes dès **1962**."
+    },
+    {
+     "type": "tableau",
+     "titre": "Des mémoires qui ne se parlent pas",
+     "colonnes": [
+      "Ce qui a été vécu",
+      "Ce qui est attendu"
+     ],
+     "lignes": [
+      [
+       "Anciens appelés",
+       "La peur, le silence au retour",
+       "Être reconnus"
+      ],
+      [
+       "Pieds-noirs",
+       "L’exil en 1962",
+       "Ne pas être oubliés"
+      ],
+      [
+       "Harkis",
+       "L’abandon, les camps en France",
+       "Une réparation"
+      ],
+      [
+       "Immigrés algériens",
+       "Le 17 octobre 1961 à Paris",
+       "La vérité sur la répression"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les [[pieds-noirs|pied]] perdent leur pays natal. Des milliers de [[harkis|harki]], abandonnés, sont tués après l’indépendance. En Algérie, le FLN fait de la guerre le récit fondateur du régime et tait ses divisions. ==Pendant quarante ans, la guerre d’Algérie est présente dans les familles et presque absente du discours officiel.=="
+    }
+   ]
+  },
+  {
+   "titre": "Reconnaître, pas à pas",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les historiens ouvrent la voie. **Benjamin Stora** étudie la « gangrène et l’oubli ». **Raphaëlle Branche** prouve en 2001 que la torture fut un système. Les archives s’ouvrent peu à peu."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une lettre à la une",
+     "texte": "Le 20 juin 2000, *Le Monde* publie le récit de Louisette Ighilahriz, ancienne combattante du FLN, torturée en 1957 à Alger. Elle cherche le médecin français qui l’a sauvée. Quelques jours plus tard, le général Massu, chef des parachutistes à l’époque, dit regretter la torture. Le pays recommence à parler.",
+     "fiabilite": "Bien attesté : les articles sont de la journaliste Florence Beaugé. Le médecin, le docteur Richaud, était mort peu avant."
+    },
+    {
+     "type": "tableau",
+     "titre": "Les gestes de l’État",
+     "colonnes": [
+      "Geste",
+      "Portée"
+     ],
+     "lignes": [
+      [
+       "1999",
+       "Le Parlement dit « guerre d’Algérie »",
+       "Fin du déni"
+      ],
+      [
+       "2018",
+       "L’État reconnaît la mort de Maurice Audin",
+       "Torturé par l’armée en 1957"
+      ],
+      [
+       "2021",
+       "Rapport Stora ; pardon demandé aux harkis",
+       "Des gestes, pas d’excuses générales"
+      ],
+      [
+       "2022",
+       "Loi de réparation pour les harkis",
+       "Indemnités"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Rien n’est réglé. En 2024 et 2025, Paris et Alger se brouillent de nouveau. Fin **2025**, le Parlement algérien vote une loi qui qualifie la colonisation de crime d’État. ==La mémoire de la guerre d’Algérie est aussi un outil diplomatique, que les deux États utilisent selon leurs intérêts.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Quelle date commémorer ?",
+     "texte": "Le 19 mars 1962, le cessez-le-feu entre en vigueur. Pour des anciens appelés, c’est la fin de la guerre. Pour des pieds-noirs et des harkis, c’est le début des pires violences. La France a choisi cette date en 2012, à côté du 5 décembre et du 25 septembre.",
+     "question": "Pourquoi ne pas en garder une seule ?",
+     "reponse": "Parce qu’aucune ne convient à tous. Une date commune unirait la nation, mais imposerait un silence à certains. Plusieurs dates respectent les groupes, mais entretiennent la séparation. L’enseignement de l’histoire offre une autre voie : raconter ensemble toutes ces expériences."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1914** : coupable unique (1919), engrenage, **Fischer (1961)**, « somnambules » (2012).",
+  "L’**historiographie** montre que chaque époque pose ses questions.",
+  "**1954-1962** : une guerre longtemps niée ; le mot est adopté en **1999**.",
+  "Des mémoires séparées : **appelés, pieds-noirs, harkis, immigrés**, et l’Algérie.",
+  "**2021** : rapport **Stora** ; la mémoire reste un enjeu entre Paris et Alger."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi Fischer fait-il scandale ?",
+   "reponses": [
+    "Il accuse la France",
+    "Il montre des buts de guerre allemands dès 1914",
+    "Il nie la guerre"
+   ],
+   "bonne": 1,
+   "explication": "Il s’appuie sur un document de septembre 1914."
+  },
+  {
+   "question": "Que se passe-t-il en 1999 ?",
+   "reponses": [
+    "Le Parlement français adopte l’expression « guerre d’Algérie »",
+    "L’Algérie devient indépendante",
+    "Les archives brûlent"
+   ],
+   "bonne": 0,
+   "explication": "Avant, on parlait d’« opérations »."
+  },
+  {
+   "question": "Qui sont les harkis ?",
+   "reponses": [
+    "Des soldats du FLN",
+    "Des Européens d’Algérie",
+    "Des Algériens engagés avec l’armée française"
+   ],
+   "bonne": 2,
+   "explication": "Beaucoup ont été abandonnés en 1962."
+  },
+  {
+   "question": "Qu’est-ce que l’historiographie ?",
+   "reponses": [
+    "L’histoire des cartes",
+    "L’histoire de l’écriture de l’histoire",
+    "Une biographie"
+   ],
+   "bonne": 1,
+   "explication": "Elle étudie les débats entre historiens."
+  }
+ ],
+ "ecrire": "Interroge si possible un proche ou un voisin sur une mémoire de guerre. Sinon, trouve un témoignage publié. Puis indique ce qu’un historien devrait vérifier.",
+ "evenements": [
+  "hgt3_1",
+  "hgt3_2",
+  "hgt3_3",
+  "hgt3_4",
+  "hgt3_5",
+  "hgt3_6",
+  "hgt3_7"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Éduscol et ministère des Armées, pistes pour le thème 3 de la spécialité HGGSP, classe terminale.",
+  "Fritz Fischer, Griff nach der Weltmacht, 1961.",
+  "Benjamin Stora, Les questions mémorielles portant sur la colonisation et la guerre d’Algérie, rapport, 2021.",
+  "Raphaëlle Branche, La Torture et l’armée pendant la guerre d’Algérie, 2001."
+ ]
+}

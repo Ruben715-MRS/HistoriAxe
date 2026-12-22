@@ -1129,3 +1129,42 @@ map('inde-partition', [60.5, 98, 5.5, 37.5], [zone(['IND'], '#F0C98A', 1), zone(
     const L = [['Delhi', [77.2, 28.6], 'start', 11, 14], ['Karachi', [67, 24.86], 'start', 11, 10], ['Lahore', [74.3, 31.55], 'end', -10, -6], ['Ayodhya', [82.2, 26.8], 'middle', 12, 30], ['Dacca', [90.4, 23.8], 'start', 11, 10], ['Bombay', [72.85, 19.1], 'start', 11, 6]];
     return s + dots(v, L) + L.map(([n, q, a, dx, dy]) => { const [x, y] = v.P(q); return label(x + dx, y + dy, n, a, 22); }).join('') + [['INDE', [79, 21.5]], ['PAKISTAN', [66.6, 29.4]], ['Cachemire', [77, 35]], ['Pakistan', [93, 27.6]], ['oriental', [93, 26.2]]].map(([t, q], i) => label(...v.P(q), t, 'middle', i < 2 ? 26 : 22, 700)).join('');
 }, 0.6);
+
+// =========================================================================
+// Spécialité HGGSP, classe terminale
+// =========================================================================
+classe = 'HGGSP-Tle';
+save('altitudes', doc(640, 640, '<defs><linearGradient id="ciel" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#CFE4F4"/><stop offset=".24" stop-color="#5C8FC2"/><stop offset="1" stop-color="#0E1B33"/></linearGradient></defs><rect width="640" height="640" fill="url(#ciel)"/><ellipse cx="320" cy="668" rx="520" ry="86" fill="#7FAE73"/>'
+    + [['Lune', '384 000 km', '#E3E6EA'], ['Orbite géostationnaire', 'vers 36 000 km : télévision, météo', '#EBC24B'], ['Satellites de navigation', 'vers 20 000 km : GPS, Galileo', '#8CC9B5'], ['Station internationale', 'vers 400 km', '#F0A48F'], ['Ligne de Kármán', '100 km : l’espace commence', '#FFFFFF']]
+        .map(([t, d, c], i) => { const y = 66 + i * 112; return `<path d="M30 ${y + 40}H610" stroke="${c}" stroke-width="3" stroke-dasharray="10 9"/><circle cx="62" cy="${y}" r="${i ? 13 : 24}" fill="${c}"/><text x="102" y="${y - 4}" font-size="27" font-weight="700" fill="#fff">${t}</text><text x="102" y="${y + 25}" font-size="22" fill="#fff">${d}</text>`; }).join('')
+    + label(320, 622, 'La Terre', 'middle', 26, 700)));
+save('types-conflits', doc(640, 500, '<rect width="640" height="500" fill="#fff"/>'
+    + [['Guerre entre États', 'Deux armées', 'Russie contre Ukraine', '#2F70AB'], ['Guerre civile', 'Deux camps d’un même pays', 'Soudan depuis 2023', '#D98A1F'], ['Conflit asymétrique', 'Une armée, un groupe clandestin', 'Djihadistes au Sahel', '#B0463B']]
+        .map(([t, a, b, c], i) => boite(20, 16 + i * 128, 600, 112, c, [t, a, b], 24)).join('') + boite(20, 404, 600, 80, '#59626B', ['Souvent : des puissances étrangères', 'donnent armes, argent ou soldats'], 23)));
+save('histoire-memoire-justice', doc(640, 420, '<rect width="640" height="420" fill="#fff"/>'
+    + [['La mémoire', 'se souvient', '#B0463B', ['Témoins', 'Émotion', 'Fidélité']], ['L’histoire', 'explique', '#2F70AB', ['Sources', 'Critique', 'Vérité']], ['La justice', 'juge', '#7A4513', ['Preuves', 'Loi', 'Verdict']]]
+        .map(([t, v, c, l], i) => { const x = 14 + i * 208; return boite(x, 16, 196, 96, c, [t, v], 25) + l.map((e, k) => fleche(x + 98, 112 + k * 98, x + 98, 142 + k * 98) + boite(x, 142 + k * 98, 196, 66, c, [e], 24)).join(''); }).join('')));
+save('cyber-couches', doc(640, 420, '<rect width="640" height="420" fill="#fff"/>'
+    + [['Couche informationnelle', 'Messages, images, données', 'Menace : faux contenus, vols', '#B0463B'], ['Couche logicielle', 'Programmes, protocoles', 'Menace : virus, rançongiciels', '#D98A1F'], ['Couche matérielle', 'Câbles, serveurs, satellites', 'Menace : coupure, sabotage', '#2F70AB']]
+        .map(([t, a, b, c], i) => boite(20, 16 + i * 134, 600, 118, c, [t, a, b], 25)).join('')));
+map('westphalie-1648', [-2, 25, 43, 60.5], [{ rings: rings('saint-empire', 1648), color: '#C9B3D6', opacity: 1 }],
+    [['Münster', [7.63, 51.96], 'end', -10, 10, '#B0463B'], ['Osnabrück', [8.05, 52.28], 'start', 10, -4, '#B0463B'], ['Paris', [2.35, 48.86], 'middle', 0, -13], ['Vienne', [16.37, 48.21], 'middle', 6, -14], ['Prague', [14.42, 50.08], 'middle', 0, -13], ['Stockholm', [18.07, 59.33], 'middle', 0, 30], ['Strasbourg', [7.75, 48.58], 'middle', 0, 30], ['Amsterdam', [4.9, 52.37], 'middle', -10, -14]],
+    (v) => label(...v.P([11.5, 51]), 'SAINT-EMPIRE', 'middle', 25, 700));
+map('guerres-golfe', [33.5, 60, 21.5, 39.5], [zone(['IRQ'], '#EBC24B', 1), zone(['KWT'], '#B0463B', 1), zone(['IRN'], '#D5DCD2', 1)], [], (v) => {
+    const s = borders(v, ['IRQ', 'KWT', 'IRN', 'SAU', 'SYR', 'JOR', 'TUR', 'ISR', 'ARE', 'QAT'], '#A79E88', 2) + arrow(v, [46.6, 26.2], [47.7, 28.9], '#2F70AB', -14, 9) + arrow(v, [47, 29.9], [44.8, 32.9], '#B0463B', -22, 9);
+    const L = [['Bagdad', [44.4, 33.3], 'end', -11, 0], ['Mossoul', [43.13, 36.34], 'end', -11, 6], ['Koweït', [47.98, 29.37], 'start', 12, 10], ['Riyad', [46.72, 24.69], 'end', -11, 6], ['Téhéran', [51.4, 35.7], 'middle', 0, -14], ['Damas', [36.3, 33.5], 'middle', 6, -13], ['Jérusalem', [35.2, 31.8], 'start', 10, 14]];
+    return s + dots(v, L) + L.map(([n, q, a, dx, dy]) => { const [x, y] = v.P(q); return label(x + dx, y + dy, n, a, 22); }).join('') + [['IRAK', [42.2, 31.9]], ['IRAN', [55, 33]], ['ARABIE SAOUDITE', [41.2, 27.4]], ['2003', [48.3, 31.6]], ['1991', [45.3, 28.1]]].map(([t, q], i) => label(...v.P(q), t, 'middle', i < 3 ? 25 : 23, 700)).join('');
+});
+map('patrimoine-menace', [-12, 112, 2, 54], [], [], (v) => {
+    const V = '#1F7A5C', O = '#D98A1F', R = '#B0463B';
+    const L = [['Venise', [12.33, 45.44], 'middle', 0, -15, O], ['Odessa', [30.73, 46.48], 'start', 13, -4, O], ['Palmyre', [38.27, 34.55], 'start', 13, 4, R], ['Abou Simbel', [31.63, 22.34], 'start', 13, 8, V], ['Tombouctou', [-3, 16.77], 'start', 13, 8, R], ['Bâmiyân', [67.83, 34.83], 'start', 13, 8, R], ['Angkor', [103.87, 13.41], 'end', -13, 4, V]];
+    return L.map(([, q, , , , c]) => { const [x, y] = v.P(q); return bulle(x, y, 9, c); }).join('') + L.map(([n, q, a, dx, dy]) => { const [x, y] = v.P(q); return label(x + dx, y + dy, n, a, 22, 700); }).join('');
+}, 0.8);
+map('etats-unis-environnement', [-126, -66, 23.5, 50], [zone(['USA'], '#E9D8B4', 1)], [], (v) => {
+    const V = '#1F7A5C', R = '#B0463B';
+    const L = [['Yellowstone', [-110.5, 44.6], 'middle', 0, -15, V], ['Yosemite', [-119.5, 37.8], 'middle', 22, -15, V], ['Grand Canyon', [-112.1, 36.1], 'middle', 4, 33, V], ['Everglades', [-80.9, 25.6], 'end', -13, 6, V], ['Bassin permien', [-102.5, 31.8], 'middle', 0, 33, R], ['Dust Bowl', [-101, 37], 'start', 13, 7, R], ['Flint', [-83.7, 43], 'end', -13, 8, R], ['Love Canal', [-78.9, 43.1], 'middle', 14, 33, R]];
+    return L.map(([, q, , , , c]) => { const [x, y] = v.P(q); return bulle(x, y, 9, c); }).join('') + L.map(([n, q, a, dx, dy]) => { const [x, y] = v.P(q); return label(x + dx, y + dy, n, a, 22, 700); }).join('');
+}, 0.8);
+map('inde-savoir', [66, 98, 6, 37], [zone(['IND'], '#F0C98A', 1)],
+    [['Delhi', [77.2, 28.6], 'start', 11, 6], ['Bombay', [72.85, 19.1], 'end', -10, -4], ['Pune', [73.86, 18.5], 'start', 11, 10], ['Hyderabad', [78.47, 17.4], 'start', 11, -2], ['Bangalore', [77.6, 12.97], 'end', -10, 4], ['Chennai', [80.27, 13.08], 'start', 11, 14], ['Sriharikota', [80.23, 13.73], 'start', 11, -8, '#B0463B'], ['Kharagpur', [87.3, 22.33], 'middle', -30, -14]],
+    (v) => label(...v.P([79, 23.3]), 'INDE', 'middle', 26, 700));

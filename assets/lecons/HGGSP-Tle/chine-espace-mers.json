@@ -1,0 +1,271 @@
+{
+ "id": "chine-espace-mers",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "De nouveaux espaces de conquête",
+ "titre": "La Chine, à la conquête de l’espace et des mers",
+ "resume": "Une station, une flotte, des ports, des îles artificielles : un même projet de puissance.",
+ "question": "Que cherche la Chine en se tournant vers le ciel et vers la mer ?",
+ "accroche": "**3 janvier 2019, face cachée de la Lune.** Depuis la Terre, on ne la voit jamais. Aucun appareil ne s’y était posé en douceur. Ce jour-là, la sonde chinoise **Chang’e 4** y réussit. À bord, une petite boîte contient des graines. Une pousse de coton germe : la première plante à lever sur la Lune. Elle meurt de froid en quelques jours. Mais la photo a fait le tour du monde.",
+ "image": {
+  "src": "assets/portraits/pan_cn_mao.jpg",
+  "alt": "Portrait de Mao Zedong."
+ },
+ "mots": {
+  "reve": {
+   "mot": "Rêve chinois",
+   "def": "Slogan de Xi Jinping : la renaissance de la nation chinoise et le retour au premier rang."
+  },
+  "taiko": {
+   "mot": "Taïkonaute",
+   "def": "Astronaute chinois, dans l’usage occidental."
+  },
+  "neuf": {
+   "mot": "Ligne en neuf traits",
+   "def": "Tracé par lequel la Chine revendique la plus grande part de la mer de Chine méridionale."
+  },
+  "polder": {
+   "mot": "Poldérisation",
+   "def": "Création de terre à partir de la mer."
+  },
+  "denideacces": {
+   "mot": "Déni d’accès",
+   "def": "Stratégie qui rend trop risquée l’arrivée d’une force adverse dans une zone."
+  },
+  "dual": {
+   "mot": "Usage dual",
+   "def": "Usage à la fois civil et militaire."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1405-1433",
+   "texte": "Expéditions de l’amiral Zheng He"
+  },
+  {
+   "date": "1970",
+   "texte": "Premier satellite chinois"
+  },
+  {
+   "date": "15 octobre 2003",
+   "texte": "Premier vol habité"
+  },
+  {
+   "date": "2013",
+   "texte": "Lancement des nouvelles routes de la soie"
+  },
+  {
+   "date": "3 janvier 2019",
+   "texte": "Chang’e 4 sur la face cachée"
+  },
+  {
+   "date": "2022",
+   "texte": "La station Tiangong est achevée"
+  },
+  {
+   "date": "2025",
+   "texte": "Troisième porte-avions, le Fujian"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une volonté politique",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pendant longtemps, la Chine a regardé vers la terre. Au XVe siècle, pourtant, l’amiral **Zheng He** conduit d’immenses flottes jusqu’en Afrique. Puis l’Empire arrête tout. Au XIXe siècle, les canonnières européennes arrivent par la mer. Pékin parle encore du « siècle d’humiliation »."
+    },
+    {
+     "type": "p",
+     "texte": "**Mao** disait que la Chine ne pouvait même pas envoyer une pomme de terre dans l’espace. En **1970**, elle lance un satellite qui diffuse un chant à sa gloire. Depuis **2012**, **Xi Jinping** promet le [[rêve chinois|reve]] et une « grande puissance maritime ». ==Pour le pouvoir chinois, l’espace et la mer servent à effacer l’humiliation passée et à montrer la réussite du Parti.=="
+    },
+    {
+     "type": "p",
+     "texte": "Tout est planifié, avec des dates. Le Parti contrôle l’armée, les entreprises et la recherche. Un satellite peut donc avoir un [[usage dual|dual]] : aider les agriculteurs et guider un missile."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La Chine ne fait que copier.",
+     "verdict": "C’est dépassé.",
+     "texte": "Elle a acheté, imité et parfois espionné. Mais elle a aussi été la première à se poser sur la face cachée de la Lune et à en rapporter des roches, en juin 2024. Elle forme plus d’ingénieurs que tout autre pays. Sous-estimer un rival est une erreur d’analyse."
+    }
+   ]
+  },
+  {
+   "titre": "Dans l’espace : seule, puis en tête ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **2003**, **Yang Liwei** devient le premier [[taïkonaute|taiko]]. Exclue de l’ISS, la Chine construit sa station, **Tiangong**, le « palais céleste », achevée en **2022**. Elle y invite des étrangers, à ses conditions. Le premier devrait être un Pakistanais."
+    },
+    {
+     "type": "p",
+     "texte": "==En restant hors de l’ISS, la Chine a dû tout construire seule, et elle est devenue une puissance spatiale complète.== Elle possède son GPS, **Beidou**. Elle veut poser des humains sur la Lune avant **2030**, puis bâtir une base avec la Russie. Tout n’est pas facile : la sonde **Chang’e 7**, prévue en août 2026 pour chercher de l’eau au pôle Sud, a manqué sa fenêtre de tir."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux programmes lunaires",
+     "colonnes": [
+      "États-Unis",
+      "Chine"
+     ],
+     "lignes": [
+      [
+       "Dernière étape",
+       "Vol habité autour de la Lune, 2026",
+       "Roches de la face cachée, 2024"
+      ],
+      [
+       "But",
+       "Un équipage au sol vers 2028",
+       "Un équipage au sol avant 2030"
+      ],
+      [
+       "Méthode",
+       "Alliés et entreprises",
+       "État, avec la Russie"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Sur les mers : la première flotte du monde",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "La mer de Chine méridionale",
+     "src": "assets/lecons/Tle/mer-chine.svg",
+     "alt": "Carte. Une ligne en tirets, revendiquée par la Chine, enveloppe presque toute la mer, jusqu’aux côtes du Vietnam, de la Malaisie, de Brunei et des Philippines. Les îles Paracels sont au nord, les Spratleys au sud.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Tracé simplifié de la ligne revendiquée par la Chine.",
+     "cle": [
+      {
+       "couleur": "#B0463B",
+       "texte": "Ligne revendiquée par la Chine"
+      },
+      {
+       "couleur": "#59626B",
+       "texte": "Grande route maritime"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi cette mer est-elle si importante ?",
+       "Une grande part du commerce mondial et du pétrole destiné à la Chine y passe."
+      ],
+      [
+       "Qui conteste la Chine ?",
+       "Le Vietnam, les Philippines, la Malaisie, Brunei et Taïwan."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La Chine revendique la mer de Chine méridionale par une [[ligne en neuf traits|neuf]]. Depuis **2013**, elle transforme des récifs en bases par [[poldérisation|polder]]. En **2016**, un tribunal lui a donné tort. Elle n’en tient pas compte."
+    },
+    {
+     "type": "p",
+     "texte": "Sa marine compte plus de **370** navires de combat, selon le Pentagone. C’est la première du monde en nombre, pas en tonnage ni en expérience. Trois porte-avions, des missiles à longue portée : le but est le [[déni d’accès|denideacces]]. Les Américains devraient hésiter avant de venir défendre **Taïwan**."
+    },
+    {
+     "type": "figure",
+     "titre": "Les nouvelles routes de la soie",
+     "src": "assets/lecons/HGGSP-1re/routes-soie-2013.svg",
+     "alt": "Carte de l’Europe, de l’Asie et de l’Afrique. Une route terrestre relie Xi’an à Duisbourg par le Kazakhstan et Moscou. Une route maritime relie Shanghai au Pirée par Singapour, Hambantota, Gwadar, Djibouti et Suez.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "legende": "Tracés simplifiés. En rouge, la route terrestre ; en bleu, la route maritime.",
+     "questions": [
+      [
+       "Quel est le lien entre ces routes et la marine chinoise ?",
+       "Les ports servent au commerce, mais peuvent aussi ravitailler des navires de guerre."
+      ],
+      [
+       "Où se trouve la base militaire chinoise ouverte en 2017 ?",
+       "À Djibouti, près d’une base américaine et d’une base française."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La Chine construit plus de la moitié des navires de commerce du monde. Six des dix premiers ports à conteneurs sont chinois. ==Pour la Chine, la mer est d’abord vitale : ses usines dépendent des routes par lesquelles arrivent l’énergie et partent les marchandises.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Un voisin à convaincre",
+     "texte": "Tu conseilles le président des Philippines. La Chine est ton premier partenaire commercial. Ses garde-côtes chassent tes pêcheurs au canon à eau. Les États-Unis, liés à toi par un traité, demandent des bases.",
+     "question": "Que lui recommandes-tu ?",
+     "reponse": "Il n’y a pas de bonne réponse unique. S’aligner sur Washington protège, mais peut coûter des marchés et attirer un conflit. Céder à Pékin encourage la suite. Beaucoup d’États d’Asie choisissent l’équilibre : commerce avec l’une, sécurité avec l’autre. Bien analyser, c’est montrer le coût de chaque choix."
+    },
+    {
+     "type": "p",
+     "texte": "==La montée de la Chine oblige les autres puissances à choisir entre rivalité, équilibre et coopération.== L’Inde accélère son programme spatial. Le Japon réarme. L’Europe surveille ses ports."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Le **rêve chinois** lie puissance, fierté nationale et rôle du Parti.",
+  "Espace : **2003** vol habité, **2019** face cachée, **2022** station **Tiangong**.",
+  "Mer : première flotte **en nombre**, trois porte-avions, îlots artificiels.",
+  "**2016** : la Cour d’arbitrage lui donne tort ; elle refuse la décision.",
+  "Enjeux : **routes, énergie, Taïwan**, et l’équilibre avec les États-Unis."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi la Chine a-t-elle construit sa propre station ?",
+   "reponses": [
+    "Elle était exclue de l’ISS",
+    "L’ONU le demandait",
+    "L’ISS était détruite"
+   ],
+   "bonne": 0,
+   "explication": "Une loi américaine bloque la coopération depuis 2011."
+  },
+  {
+   "question": "Qu’est-ce que la ligne en neuf traits ?",
+   "reponses": [
+    "Une route de satellites",
+    "Une revendication en mer de Chine méridionale",
+    "Une voie ferrée"
+   ],
+   "bonne": 1,
+   "explication": "Un tribunal l’a jugée sans fondement juridique en 2016."
+  },
+  {
+   "question": "En quoi la marine chinoise est-elle la première ?",
+   "reponses": [
+    "Par son expérience",
+    "Par son tonnage",
+    "Par le nombre de navires"
+   ],
+   "bonne": 2,
+   "explication": "Les États-Unis gardent plus de tonnage et de porte-avions."
+  },
+  {
+   "question": "Que signifie « usage dual » ?",
+   "reponses": [
+    "Civil et militaire à la fois",
+    "Terrestre et maritime",
+    "Chinois et russe"
+   ],
+   "bonne": 0,
+   "explication": "Un satellite d’observation peut servir aux deux."
+  }
+ ],
+ "ecrire": "Sujet de dissertation : « La Chine à la conquête de l’espace, des mers et des océans : une affirmation de puissance. » Rédige l’introduction et un plan détaillé.",
+ "evenements": [
+  "hgt1_14",
+  "hgt1_15",
+  "hgt1_16",
+  "hgt1_17",
+  "hgt1_18",
+  "hgt1_5"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Ressource Éduscol « De nouveaux espaces de conquête », spécialité HGGSP, classe terminale, août 2020.",
+  "Cour permanente d’arbitrage, sentence du 12 juillet 2016.",
+  "Département de la Défense des États-Unis, rapport sur la puissance militaire chinoise.",
+  "Carte : HistoriAxe, fond Natural Earth."
+ ]
+}

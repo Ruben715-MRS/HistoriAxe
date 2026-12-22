@@ -1,0 +1,267 @@
+{
+ "id": "etats-unis-environnement",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "L’environnement, entre exploitation et protection : un enjeu planétaire",
+ "titre": "Les États-Unis et l’environnement : le grand écart",
+ "resume": "Ils ont inventé le parc national et brûlé plus de pétrole que tous les autres.",
+ "question": "Pourquoi les États-Unis sont-ils à la fois pionniers de la protection et champions de l’exploitation ?",
+ "accroche": "**Yosemite, Californie, mai 1903.** Le président **Theodore Roosevelt** échappe à ses gardes et part camper avec un vieil homme barbu, **John Muir**. Ils dorment sous les séquoias. Au matin, ils sont couverts de neige. Le président est ravi. Muir le supplie de protéger ces lieux de toute exploitation. Roosevelt va protéger près d’un million de kilomètres carrés. Mais pas toujours comme Muir l’espérait.",
+ "image": {
+  "src": "assets/portraits/pan_us_troosevelt.jpg",
+  "alt": "Portrait de Theodore Roosevelt."
+ },
+ "mots": {
+  "wilderness": {
+   "mot": "Wilderness",
+   "def": "Nature sauvage, idéalisée comme intacte ; une idée centrale de la culture américaine."
+  },
+  "frontier": {
+   "mot": "Frontier",
+   "def": "Limite mobile du peuplement européen vers l’Ouest."
+  },
+  "federal": {
+   "mot": "État fédéral",
+   "def": "Gouvernement de Washington, distinct de celui des cinquante États."
+  },
+  "epa": {
+   "mot": "EPA",
+   "def": "Agence fédérale de protection de l’environnement, créée en 1970."
+  },
+  "schiste": {
+   "mot": "Pétrole et gaz de schiste",
+   "def": "Hydrocarbures enfermés dans la roche, que l’on extrait en la fracturant."
+  },
+  "justice": {
+   "mot": "Justice environnementale",
+   "def": "Idée que pollutions et risques ne doivent pas retomber surtout sur les plus pauvres ou les minorités."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1er mars 1872",
+   "texte": "Parc national de Yellowstone"
+  },
+  {
+   "date": "1905",
+   "texte": "Création du Service des forêts"
+  },
+  {
+   "date": "1930-1936",
+   "texte": "Dust Bowl dans les Grandes Plaines"
+  },
+  {
+   "date": "2 décembre 1970",
+   "texte": "Création de l’EPA"
+  },
+  {
+   "date": "2001",
+   "texte": "Bush refuse le protocole de Kyoto"
+  },
+  {
+   "date": "2017",
+   "texte": "Trump annonce le retrait de l’accord de Paris"
+  },
+  {
+   "date": "2021",
+   "texte": "Biden y revient"
+  },
+  {
+   "date": "27 janvier 2026",
+   "texte": "Les États-Unis en sortent de nouveau"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un pays bâti sur l’abondance",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour les colons, la nature semblait sans fin. À mesure que la [[frontier|frontier]] avance, on coupe, on laboure, on creuse. En 1800, il y avait trente millions de bisons ou davantage. En **1890**, moins de mille. Les Amérindiens, qui en vivaient, sont enfermés dans des réserves."
+    },
+    {
+     "type": "figure",
+     "titre": "Exploiter et protéger",
+     "src": "assets/lecons/HGGSP-Tle/etats-unis-environnement.svg",
+     "alt": "Carte des États-Unis. Des points verts marquent des parcs nationaux : Yellowstone, Yosemite, Grand Canyon, Everglades. Des points rouges marquent des lieux d’exploitation ou de pollution : le bassin permien au Texas, Love Canal près des chutes du Niagara, Flint, et l’Oklahoma du Dust Bowl.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "legende": "En vert, des parcs nationaux ; en rouge, des lieux marqués par l’exploitation ou la pollution.",
+     "questions": [
+      [
+       "Où se trouvent surtout les grands parcs ?",
+       "À l’ouest, moins peuplé, où l’État fédéral possède de vastes terres."
+      ],
+      [
+       "Que produit le bassin permien ?",
+       "Du pétrole et du gaz, en grande partie de schiste."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Dans les années **1930**, la terre se venge. Les Grandes Plaines, trop labourées, s’envolent. C’est le **Dust Bowl**. Des tempêtes noires atteignent New York. Des centaines de milliers de personnes partent vers la Californie. Steinbeck en fera *Les Raisins de la colère*."
+    },
+    {
+     "type": "p",
+     "texte": "Aujourd’hui, grâce aux [[pétroles et gaz de schiste|schiste]], les États-Unis sont le premier producteur mondial de pétrole et de gaz. ==La puissance américaine s’est construite sur des ressources abondantes et une énergie bon marché.== Un Américain émet environ trois fois plus de CO₂ qu’un Français."
+    }
+   ]
+  },
+  {
+   "titre": "Les inventeurs de la protection",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1872**, le Congrès crée **Yellowstone**, premier parc national du monde. Il s’agit de garder des merveilles, et la [[wilderness|wilderness]]. On oublie de dire que des peuples y vivaient : on les chasse."
+    },
+    {
+     "type": "p",
+     "texte": "Deux camps apparaissent. **John Muir** veut préserver. **Gifford Pinchot**, chef du **Service des forêts** en **1905**, veut conserver, « pour le plus grand bien du plus grand nombre ». Ils s’affrontent sur un barrage dans une vallée de Yosemite. Muir perd, en 1913."
+    },
+    {
+     "type": "p",
+     "texte": "Le grand moment est **1970**. Rivière en feu à Cleveland, marée noire en Californie. **Richard Nixon**, républicain, crée l’[[EPA|epa]]. Des lois sur l’air, l’eau et les espèces sont votées presque à l’unanimité. ==Dans les années 1970, la protection de l’environnement réunissait aux États-Unis les deux grands partis.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les républicains ont toujours été contre l’écologie.",
+     "verdict": "Non.",
+     "texte": "Theodore Roosevelt et Nixon étaient républicains. La rupture date des années 1980, avec Reagan. Des entreprises financent alors des campagnes contre les règles et contre les savants. Aujourd’hui, le climat est l’un des sujets qui séparent le plus les deux électorats."
+    },
+    {
+     "type": "p",
+     "texte": "La protection n’a pas profité à tous. En **1978**, à **Love Canal**, on découvre un quartier bâti sur des déchets toxiques. À **Flint**, en 2014, une ville pauvre et surtout noire reçoit une eau chargée de plomb. D’où l’exigence d’une [[justice environnementale|justice]]."
+    }
+   ]
+  },
+  {
+   "titre": "Washington, les États et le monde",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Aux États-Unis, l’[[État fédéral|federal]] ne décide pas de tout : chaque État agit de son côté. La Californie impose des normes sévères aux voitures. Le Texas produit du pétrole, mais aussi plus d’électricité éolienne que tout autre État. Pour lui, c’est rentable. Villes et entreprises prennent aussi des engagements."
+    },
+    {
+     "type": "tableau",
+     "titre": "L’État fédéral et le climat",
+     "colonnes": [
+      "Président",
+      "Décision"
+     ],
+     "lignes": [
+      [
+       "2001",
+       "George W. Bush",
+       "Rejette Kyoto"
+      ],
+      [
+       "2015",
+       "Barack Obama",
+       "S’engage à Paris"
+      ],
+      [
+       "2017",
+       "Donald Trump",
+       "Annonce le retrait"
+      ],
+      [
+       "2021",
+       "Joe Biden",
+       "Réintègre l’accord"
+      ],
+      [
+       "2025-2026",
+       "Donald Trump",
+       "Quitte Paris, puis la convention de 1992"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le **27 janvier 2026**, le nouveau retrait de l’accord de Paris prend effet. En février, l’EPA supprime le texte de 2009 qui l’obligeait à limiter les gaz à effet de serre des voitures. Des États et des associations vont en justice. ==Comme les États-Unis changent de politique à chaque élection, les autres pays hésitent à compter sur eux.=="
+    },
+    {
+     "type": "p",
+     "texte": "Les acteurs privés pèsent partout. Des compagnies pétrolières savaient, dès les années **1970**, que leurs produits réchauffaient la planète : leurs propres chercheurs l’avaient calculé. De l’autre côté, des ONG comme le **Sierra Club**, fondé par Muir, comptent des millions de soutiens."
+    },
+    {
+     "type": "cas",
+     "titre": "L’oléoduc et la réserve",
+     "texte": "En 2016, dans le Dakota du Nord, un oléoduc doit passer près de la réserve sioux de Standing Rock, sous le fleuve qui donne l’eau potable. Le tracé d’origine, plus proche de la ville de Bismarck, avait été abandonné par crainte pour son eau.",
+     "question": "Pourquoi ce cas dépasse-t-il la question du pétrole ?",
+     "reponse": "Il montre une inégalité : le risque refusé par une ville est déplacé vers une réserve. Il réunit traités anciens, emplois, énergie et eau. Des milliers de manifestants sont venus. L’oléoduc a tout de même été construit, en 2017. Un même projet peut donc être légal, rentable et injuste aux yeux de ceux qui le subissent."
+    },
+    {
+     "type": "p",
+     "texte": "==Aux États-Unis, l’environnement est un champ de bataille politique où s’affrontent l’État fédéral, les États, les entreprises et les citoyens.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1872** : Yellowstone. **Muir** préserve, **Pinchot** conserve.",
+  "**Dust Bowl** (années 1930) et pétrole : une exploitation intense.",
+  "**1970** : création de l’**EPA**, avec l’accord des deux partis.",
+  "Climat : Kyoto refusé, **Paris** signé, quitté, rejoint, quitté (**janvier 2026**).",
+  "États fédérés, entreprises, ONG et juges **agissent aussi**."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle différence entre Muir et Pinchot ?",
+   "reponses": [
+    "Muir préserve, Pinchot exploite avec mesure",
+    "Muir est pétrolier",
+    "Ils pensent la même chose"
+   ],
+   "bonne": 0,
+   "explication": "Leur conflit éclate autour d’un barrage à Yosemite."
+  },
+  {
+   "question": "Quel président crée l’EPA ?",
+   "reponses": [
+    "Barack Obama",
+    "Richard Nixon",
+    "Ronald Reagan"
+   ],
+   "bonne": 1,
+   "explication": "Il est républicain : la question ne divisait pas encore les partis."
+  },
+  {
+   "question": "Qu’est-ce que le Dust Bowl ?",
+   "reponses": [
+    "Une compétition sportive",
+    "Un parc national",
+    "Des tempêtes de poussière dues aux sols épuisés"
+   ],
+   "bonne": 2,
+   "explication": "Il jette des familles sur les routes dans les années 1930."
+  },
+  {
+   "question": "Que se passe-t-il le 27 janvier 2026 ?",
+   "reponses": [
+    "Le retrait de l’accord de Paris prend effet",
+    "Yellowstone est vendu",
+    "Kyoto est signé"
+   ],
+   "bonne": 0,
+   "explication": "C’est la deuxième sortie des États-Unis."
+  }
+ ],
+ "ecrire": "Sujet : « L’environnement aux États-Unis : entre protection et exploitation. » Rédige une problématique et un plan qui montre plusieurs échelles.",
+ "evenements": [
+  "hgt5_13",
+  "hgt5_14",
+  "hgt5_15",
+  "hgt5_16",
+  "hgt5_17",
+  "hgt5_18"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Éduscol et ministère des Armées, pistes pour le thème 5 de la spécialité HGGSP, classe terminale.",
+  "William Cronon, « The Trouble with Wilderness », 1995.",
+  "Carbon Brief et World Resources Institute, abrogation de l’« endangerment finding », février 2026.",
+  "Geoffrey Supran et coll., Science, 2023, sur les prévisions climatiques d’ExxonMobil.",
+  "Carte : HistoriAxe, fond Natural Earth."
+ ]
+}

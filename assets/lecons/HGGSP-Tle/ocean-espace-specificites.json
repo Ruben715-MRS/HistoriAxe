@@ -1,0 +1,228 @@
+{
+ "id": "ocean-espace-specificites",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "De nouveaux espaces de conquête",
+ "titre": "Océan et espace : les dernières frontières ?",
+ "resume": "Deux milieux hostiles, immenses, presque sans habitants. Et pourtant très disputés.",
+ "question": "En quoi l’océan et l’espace sont-ils des territoires à part ?",
+ "accroche": "**23 janvier 1960, océan Pacifique.** Dans une boule d’acier, **Jacques Piccard** et **Don Walsh** descendent vers le point le plus profond du globe. À 9 000 mètres, une vitre se fissure. Ils continuent. À près de 11 000 mètres, ils touchent le fond. Neuf ans plus tard, deux hommes marchent sur la Lune. Il faudra attendre 2012 pour revoir quelqu’un au fond de la fosse des Mariannes.",
+ "mots": {
+  "karman": {
+   "mot": "Ligne de Kármán",
+   "def": "Limite, fixée par convention à 100 km d’altitude, entre l’atmosphère et l’espace."
+  },
+  "orbite": {
+   "mot": "Orbite",
+   "def": "Trajectoire courbe d’un objet qui tourne autour d’un astre."
+  },
+  "bien": {
+   "mot": "Bien commun",
+   "def": "Ressource que tous peuvent utiliser et que nul ne devrait s’approprier."
+  },
+  "front": {
+   "mot": "Front pionnier",
+   "def": "Limite mouvante d’un espace que des hommes explorent et mettent en valeur."
+  },
+  "nodule": {
+   "mot": "Nodule polymétallique",
+   "def": "Boule minérale du fond des mers, riche en métaux."
+  },
+  "sanctuariser": {
+   "mot": "Sanctuariser",
+   "def": "Mettre un espace à l’abri de l’exploitation ou de la guerre."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1957",
+   "texte": "Premier satellite artificiel, Spoutnik"
+  },
+  {
+   "date": "1959",
+   "texte": "Traité sur l’Antarctique"
+  },
+  {
+   "date": "1960",
+   "texte": "Piccard et Walsh au fond des Mariannes"
+  },
+  {
+   "date": "1967",
+   "texte": "Traité de l’espace"
+  },
+  {
+   "date": "1982",
+   "texte": "Convention de Montego Bay"
+  },
+  {
+   "date": "2026",
+   "texte": "Quatre astronautes survolent la Lune"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des milieux où l’on ne vit pas",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’océan couvre **71 %** de la planète. L’espace, lui, n’a pas de bord. L’être humain n’y survit qu’enfermé dans une machine. ==L’océan et l’espace se conquièrent par la technique : celui qui n’a ni navire ni fusée n’y existe pas.=="
+    },
+    {
+     "type": "figure",
+     "titre": "L’espace proche, étage par étage",
+     "src": "assets/lecons/HGGSP-Tle/altitudes.svg",
+     "alt": "Schéma vertical des altitudes : ligne de Kármán à 100 kilomètres, station spatiale internationale vers 400 kilomètres, satellites de navigation vers 20 000 kilomètres, orbite géostationnaire vers 36 000 kilomètres, Lune à 384 000 kilomètres.",
+     "credit": "Schéma : HistoriAxe. Distances non proportionnelles.",
+     "questions": [
+      [
+       "Quel étage est le plus fréquenté ?",
+       "L’orbite basse, sous 2 000 kilomètres : stations, satellites d’observation et d’Internet."
+      ],
+      [
+       "À quoi sert l’orbite géostationnaire ?",
+       "Le satellite y reste au-dessus du même point : idéal pour la télévision et la météo."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Où commence l’espace ? Personne n’a signé de frontière. On retient souvent la [[ligne de Kármán|karman]]. En dessous, l’État est souverain. Au-dessus, plus personne. Un satellite en [[orbite|orbite]] survole donc librement tous les pays."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les fonds marins sont mieux connus que la Lune.",
+     "verdict": "C’est l’inverse.",
+     "texte": "La surface de la Lune est cartographiée à quelques mètres près. Moins de 30 % du fond des océans l’est avec une bonne précision, car l’eau arrête la lumière et les ondes radio. Il faut y envoyer des navires équipés de sonars, très lentement."
+    }
+   ]
+  },
+  {
+   "titre": "Connaître pour maîtriser",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La science avance avec la puissance. En **1872**, le navire britannique *Challenger* part mesurer les océans pendant trois ans et demi. Au XXe siècle, le sonar naît pour chasser les sous-marins, les fusées pour lancer des bombes. ==Dans l’océan comme dans l’espace, la recherche scientifique et les besoins militaires avancent presque toujours ensemble.=="
+    },
+    {
+     "type": "p",
+     "texte": "À quoi cela sert-il aujourd’hui ? Aux paiements, à la météo, aux secours, à Internet. Environ **80 %** des marchandises voyagent par mer. Plus de 95 % des données entre continents passent par des câbles sous-marins. Ton téléphone te situe grâce à des satellites."
+    },
+    {
+     "type": "tableau",
+     "titre": "Ce que l’on vient y chercher",
+     "colonnes": [
+      "Aujourd’hui",
+      "Peut-être demain"
+     ],
+     "lignes": [
+      [
+       "Océan",
+       "Pêche, pétrole, gaz, éoliennes, routes",
+       "Métaux des grands fonds, molécules"
+      ],
+      [
+       "Espace",
+       "Images, positionnement, communications",
+       "Eau et métaux de la Lune, tourisme"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Au fond du Pacifique, des [[nodules polymétalliques|nodule]] contiennent nickel et cobalt. Les extraire détruirait des milieux que l’on connaît à peine. Une quarantaine d’États, dont la France, demandent d’attendre ou d’interdire."
+    }
+   ]
+  },
+  {
+   "titre": "La dernière frontière ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1960**, John Kennedy promet aux Américains une « nouvelle frontière ». Le mot vient de l’Ouest. Il désigne un [[front pionnier|front]], pas une ligne de douane. L’image séduit, mais elle cache une chose : l’Ouest n’était pas vide."
+    },
+    {
+     "type": "p",
+     "texte": "Le droit a tenté de freiner la course. En **1959**, le traité sur l’**Antarctique** gèle les revendications et interdit les armes. Il sert de modèle. En **1967**, le **traité de l’espace** interdit de s’approprier la Lune et de placer des armes nucléaires en orbite. ==Le droit international traite l’espace et la haute mer comme des lieux ouverts à tous et possédés par personne.=="
+    },
+    {
+     "type": "p",
+     "texte": "On parle parfois de [[bien commun|bien]]. Certains voudraient [[sanctuariser|sanctuariser]] des zones entières. D’autres veulent exploiter. Depuis **2015**, une loi américaine autorise ses entreprises à posséder ce qu’elles extrairaient d’un astéroïde."
+    },
+    {
+     "type": "cas",
+     "titre": "À qui serait la glace de la Lune ?",
+     "texte": "Une entreprise extrait de la glace au pôle Sud de la Lune et veut la vendre. Le traité de 1967 interdit à un État de s’approprier la Lune. Il ne dit rien de précis sur les ressources ni sur les entreprises.",
+     "question": "Est-ce légal ?",
+     "reponse": "Les juristes se divisent. Pour les États-Unis et le Luxembourg, prendre de la glace n’est pas posséder le sol, comme un pêcheur n’est pas propriétaire de l’océan. Pour d’autres, c’est une appropriation déguisée. Le droit a été écrit avant que la question se pose : c’est fréquent dans ces nouveaux espaces."
+    },
+    {
+     "type": "p",
+     "texte": "==L’océan et l’espace ne sont pas des vides : ce sont des espaces de rivalité, de règles et d’intérêts économiques.== Les leçons suivantes montrent d’abord la course, puis la coopération. La Chine réunira enfin les deux."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Océan et espace : milieux **hostiles**, accessibles par la **technique**.",
+  "**Ligne de Kármán** : 100 km. L’État n’est plus souverain au-dessus.",
+  "Ils sont devenus **indispensables** : transports, câbles, satellites.",
+  "**1959** Antarctique, **1967** espace, **1982** mer : des traités limitent l’appropriation.",
+  "Science, économie et armée y sont **mêlées**."
+ ],
+ "quiz": [
+  {
+   "question": "Que dit le traité de l’espace de 1967 ?",
+   "reponses": [
+    "La Lune appartient aux États-Unis",
+    "Aucun État ne peut s’approprier la Lune",
+    "Les satellites sont interdits"
+   ],
+   "bonne": 1,
+   "explication": "Il interdit aussi de placer des armes nucléaires en orbite."
+  },
+  {
+   "question": "Pourquoi le fond des mers est-il mal connu ?",
+   "reponses": [
+    "Les ondes et la lumière traversent mal l’eau",
+    "Il est interdit d’y aller",
+    "Il change chaque jour"
+   ],
+   "bonne": 0,
+   "explication": "On le mesure lentement, avec des sonars."
+  },
+  {
+   "question": "Quelle part des données entre continents passe par des câbles ?",
+   "reponses": [
+    "Environ 10 %",
+    "Environ la moitié",
+    "Plus de 95 %"
+   ],
+   "bonne": 2,
+   "explication": "Les satellites n’en transportent qu’une petite partie."
+  },
+  {
+   "question": "Quel traité a servi de modèle à celui de l’espace ?",
+   "reponses": [
+    "Le traité de Versailles",
+    "Le traité sur l’Antarctique",
+    "Le traité de Rome"
+   ],
+   "bonne": 1,
+   "explication": "Il gèle les revendications et réserve le continent à la paix et à la science."
+  }
+ ],
+ "ecrire": "« L’espace appartient-il à tous ou à personne ? » Réponds en quinze lignes, avec le traité de 1967 et un exemple actuel.",
+ "evenements": [
+  "hgt1_1",
+  "hgt1_8",
+  "hgt1_9",
+  "hgt1_10"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Ressource Éduscol « De nouveaux espaces de conquête », spécialité HGGSP, classe terminale, août 2020.",
+  "Traité de l’espace, 27 janvier 1967.",
+  "Convention des Nations unies sur le droit de la mer, 1982.",
+  "Schéma : HistoriAxe."
+ ]
+}

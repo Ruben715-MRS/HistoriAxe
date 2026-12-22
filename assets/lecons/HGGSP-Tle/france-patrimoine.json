@@ -1,0 +1,233 @@
+{
+ "id": "france-patrimoine",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "Identifier, protéger et valoriser le patrimoine : enjeux géopolitiques",
+ "titre": "La France et son patrimoine",
+ "resume": "Un écrivain en colère, un ministre, des mineurs et un repas : comment naît une politique.",
+ "question": "Comment la France fait-elle de son patrimoine un atout, à l’intérieur et dans le monde ?",
+ "accroche": "**1834. Une diligence cahote vers le Midi.** À bord, **Prosper Mérimée**, trente ans, inspecteur des Monuments historiques. Il note, il s’indigne, il se plaint des auberges. À Avignon, le palais des Papes sert de caserne, et des soldats découpent les fresques pour les vendre. Il écrira aussi *Carmen*. Mais des centaines d’églises lui doivent d’être encore debout.",
+ "image": {
+  "src": "assets/portraits/pan_fr_hugo.jpg",
+  "alt": "Portrait de Victor Hugo."
+ },
+ "mots": {
+  "monument": {
+   "mot": "Classé monument historique",
+   "def": "Protégé par l’État au plus haut niveau : rien ne peut être changé sans autorisation."
+  },
+  "inventaire": {
+   "mot": "Inventaire général",
+   "def": "Recensement du patrimoine français, lancé en 1964."
+  },
+  "mecenat": {
+   "mot": "Mécénat",
+   "def": "Aide financière d’une personne ou d’une entreprise à une cause d’intérêt général."
+  },
+  "terril": {
+   "mot": "Terril",
+   "def": "Colline formée par les déchets d’une mine."
+  },
+  "paysage": {
+   "mot": "Paysage culturel",
+   "def": "Paysage façonné par le travail humain et reconnu comme patrimoine."
+  },
+  "rayonnement": {
+   "mot": "Rayonnement",
+   "def": "Capacité d’un pays à être connu, admiré et écouté."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1830",
+   "texte": "Création du poste d’inspecteur des Monuments historiques"
+  },
+  {
+   "date": "1832",
+   "texte": "Hugo : « Guerre aux démolisseurs »"
+  },
+  {
+   "date": "31 décembre 1913",
+   "texte": "Grande loi sur les monuments historiques"
+  },
+  {
+   "date": "1959",
+   "texte": "André Malraux, ministre des Affaires culturelles"
+  },
+  {
+   "date": "1984",
+   "texte": "Premières journées du patrimoine"
+  },
+  {
+   "date": "2010",
+   "texte": "Le repas gastronomique des Français à l’Unesco"
+  },
+  {
+   "date": "2012",
+   "texte": "Le bassin minier à l’Unesco"
+  },
+  {
+   "date": "2026",
+   "texte": "Les plages du Débarquement à l’Unesco"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "L’État protecteur",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En 1832, **Victor Hugo** publie « Guerre aux démolisseurs ». Il distingue deux choses dans un édifice : « son usage et sa beauté. Son usage appartient au propriétaire, sa beauté à tout le monde. » ==L’idée française du patrimoine tient dans cette phrase : un bien privé peut intéresser toute la nation.=="
+    },
+    {
+     "type": "p",
+     "texte": "Les lois suivent. Celle de **1913** permet de [[classer|monument]] un monument même sans l’accord du propriétaire. **André Malraux**, ministre en **1959**, sauve des quartiers et lance l’[[inventaire général|inventaire]]. En **1984**, **Jack Lang** ouvre les monuments : les journées du patrimoine attirent des millions de curieux et inspirent toute l’Europe."
+    },
+    {
+     "type": "p",
+     "texte": "Près de 45 000 monuments sont protégés. La moitié appartient à des communes, souvent petites. L’argent manque. On fait appel au [[mécénat|mecenat]] et, depuis **2018**, au **loto du patrimoine**, porté par **Stéphane Bern**. Pour Notre-Dame, 340 000 donateurs ont offert 846 millions d’euros."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le patrimoine coûte cher et ne rapporte rien.",
+     "verdict": "C’est incomplet.",
+     "texte": "Il coûte, mais il fait vivre des couvreurs, des tailleurs de pierre, des guides, des hôtels. La France est le pays le plus visité du monde. Attention toutefois : cet argent va surtout à quelques sites célèbres. Une église de village ne sera jamais « rentable ». On la garde pour d’autres raisons."
+    }
+   ]
+  },
+  {
+   "titre": "Le bassin minier : la fierté retrouvée",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dans le **Nord-Pas-de-Calais**, on a extrait du charbon pendant près de trois siècles. La dernière mine ferme en **1990**. Chômage, honte, envie d’oublier. On commence à détruire les chevalements, ces tours de fer au-dessus des puits."
+    },
+    {
+     "type": "p",
+     "texte": "Des habitants s’y opposent. Ils veulent transmettre l’histoire de leurs grands-parents, polonais, italiens, marocains. En **2012**, l’Unesco inscrit 353 éléments : fosses, cités ouvrières, [[terrils|terril]]. C’est un [[paysage culturel|paysage]] « évolutif et vivant ». ==Avec le bassin minier, le monde ouvrier entre dans le patrimoine au même titre que les rois et les cathédrales.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Que devient une mine ?",
+     "colonnes": [
+      "Avant",
+      "Maintenant"
+     ],
+     "lignes": [
+      [
+       "Lewarde",
+       "Fosse Delloye",
+       "Centre historique minier"
+      ],
+      [
+       "Loos-en-Gohelle",
+       "Fosse 11/19 et ses terrils jumeaux",
+       "Culture, développement durable"
+      ],
+      [
+       "Lens",
+       "Ancienne fosse 9",
+       "Le Louvre-Lens, ouvert en 2012"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le classement n’a pas effacé la pauvreté. Mais il a changé le regard. Sur les terrils, on court, on observe des plantes venues du Sud, on cultive même de la vigne."
+    }
+   ]
+  },
+  {
+   "titre": "Le repas gastronomique et l’influence",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **2010**, l’Unesco inscrit le « repas gastronomique des Français ». Attention au mot. Ce n’est ni la cuisine des grands chefs, ni une recette. C’est un **rituel** : se réunir pour une occasion, accorder plats et vins, dresser la table, parler de ce que l’on mange. Entrée, plat, fromage, dessert."
+    },
+    {
+     "type": "p",
+     "texte": "Depuis, la baguette (**2022**) et les zingueurs parisiens (**2024**) ont suivi. Est-ce encore du patrimoine ou déjà de la publicité ? Les deux. ==Le patrimoine sert le [[rayonnement|rayonnement]] de la France : il attire des touristes, vend des produits et soutient sa diplomatie.=="
+    },
+    {
+     "type": "p",
+     "texte": "La France exporte aussi son savoir. Le **Louvre Abu Dhabi**, ouvert en 2017, porte son nom contre une somme importante. Des archéologues français travaillent à Angkor, en Égypte, en Arabie saoudite, à **Al-Ula**. Certains s’inquiètent : jusqu’où prêter sa marque à un régime autoritaire ?"
+    },
+    {
+     "type": "cas",
+     "titre": "Faut-il inscrire le couscous, la pizza, la pétanque ?",
+     "texte": "Le couscous est inscrit depuis 2020, à la demande commune de l’Algérie, du Maroc, de la Tunisie et de la Mauritanie. Ces pays sont pourtant souvent brouillés.",
+     "question": "Que t’apprend ce dossier ?",
+     "reponse": "Que le patrimoine immatériel peut rapprocher : ils ont dû écrire un texte ensemble. Mais il crée aussi des rivalités, quand chacun veut être reconnu comme l’inventeur. L’inscription ne donne aucune propriété ; elle engage à transmettre. C’est souvent ce que les titres de presse oublient."
+    },
+    {
+     "type": "p",
+     "texte": "Le **26 juillet 2026**, les plages du Débarquement et les forteresses royales du Languedoc ont porté à **56** le nombre de biens français. ==La politique du patrimoine en France repose sur trois acteurs : l’État, les collectivités locales et les citoyens.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Hugo, Mérimée** : l’État protège les monuments dès les années **1830**.",
+  "**1913** : loi sur les monuments historiques. **1959** : Malraux.",
+  "**Bassin minier (2012)** : le patrimoine **ouvrier** et industriel est reconnu.",
+  "**Repas gastronomique (2010)** : un rituel social, pas une recette.",
+  "Le patrimoine sert l’**économie**, l’**identité** et le **rayonnement**."
+ ],
+ "quiz": [
+  {
+   "question": "Que permet la loi de 1913 ?",
+   "reponses": [
+    "Vendre les églises",
+    "Protéger un monument même sans l’accord du propriétaire",
+    "Interdire les musées privés"
+   ],
+   "bonne": 1,
+   "explication": "L’intérêt général passe avant la propriété."
+  },
+  {
+   "question": "Que reconnaît l’inscription du bassin minier ?",
+   "reponses": [
+    "Une histoire ouvrière et industrielle",
+    "Un château royal",
+    "Une réserve naturelle"
+   ],
+   "bonne": 0,
+   "explication": "353 éléments sont inscrits, dont des terrils."
+  },
+  {
+   "question": "Qu’a inscrit l’Unesco en 2010 ?",
+   "reponses": [
+    "La recette du pot-au-feu",
+    "Le guide Michelin",
+    "Un rituel de repas partagé"
+   ],
+   "bonne": 2,
+   "explication": "Il s’agit d’une pratique sociale."
+  },
+  {
+   "question": "Qui possède environ la moitié des monuments protégés ?",
+   "reponses": [
+    "L’Unesco",
+    "Les communes",
+    "Des entreprises étrangères"
+   ],
+   "bonne": 1,
+   "explication": "Beaucoup sont petites et manquent d’argent."
+  }
+ ],
+ "ecrire": "Sujet : « La France et le patrimoine, des actions majeures de valorisation et de protection. » Rédige le plan détaillé, avec un exemple proche de chez toi.",
+ "evenements": [
+  "hgt4_11",
+  "hgt4_12",
+  "hgt4_13",
+  "hgt4_14",
+  "hgt4_15"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol sur le patrimoine, spécialité HGGSP, classe terminale, novembre 2025.",
+  "Victor Hugo, « Guerre aux démolisseurs », 1832.",
+  "Ministère de la Culture, biens français du patrimoine mondial, juillet 2026.",
+  "Mission Bassin minier Nord-Pas-de-Calais."
+ ]
+}

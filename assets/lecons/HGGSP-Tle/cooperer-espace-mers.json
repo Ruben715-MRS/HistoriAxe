@@ -1,0 +1,249 @@
+{
+ "id": "cooperer-espace-mers",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "De nouveaux espaces de conquête",
+ "titre": "Coopérer là-haut et en mer",
+ "resume": "Des ennemis partagent une station. Des voisins partagent un océan. Jusqu’à quand ?",
+ "question": "Comment des États rivaux parviennent-ils à coopérer dans l’espace et sur les mers ?",
+ "accroche": "**17 juillet 1975, à plus de 200 km d’altitude.** Une écoutille s’ouvre. **Alexeï Leonov**, soviétique, serre la main de **Thomas Stafford**, américain. Chacun parle la langue de l’autre. Ils partagent un repas ; Leonov a collé des étiquettes de vodka sur des tubes de soupe. En bas, des missiles sont pointés sur Moscou et sur New York.",
+ "mots": {
+  "iss": {
+   "mot": "ISS",
+   "def": "Station spatiale internationale, habitée sans interruption depuis novembre 2000."
+  },
+  "micropesanteur": {
+   "mot": "Micropesanteur",
+   "def": "Situation où les objets flottent, car ils tombent en permanence autour de la Terre."
+  },
+  "zee": {
+   "mot": "ZEE",
+   "def": "Zone économique exclusive, jusqu’à 200 milles des côtes."
+  },
+  "hautemer": {
+   "mot": "Haute mer",
+   "def": "Partie de l’océan qui n’appartient à aucun État."
+  },
+  "bbnj": {
+   "mot": "Traité BBNJ",
+   "def": "Traité de 2023 qui protège la biodiversité de la haute mer."
+  },
+  "aire": {
+   "mot": "Aire marine protégée",
+   "def": "Zone où certaines activités sont limitées ou interdites pour protéger la nature."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1975",
+   "texte": "Poignée de main Apollo-Soyouz"
+  },
+  {
+   "date": "1982",
+   "texte": "Convention de Montego Bay"
+  },
+  {
+   "date": "1994",
+   "texte": "La convention entre en vigueur"
+  },
+  {
+   "date": "20 novembre 1998",
+   "texte": "Premier module de l’ISS"
+  },
+  {
+   "date": "2 novembre 2000",
+   "texte": "Premier équipage permanent"
+  },
+  {
+   "date": "19 juin 2023",
+   "texte": "Adoption du traité sur la haute mer"
+  },
+  {
+   "date": "17 janvier 2026",
+   "texte": "Ce traité entre en vigueur"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "L’ISS : un laboratoire et un symbole",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Après la chute de l’URSS, Washington a peur que les ingénieurs russes, mal payés, partent travailler pour l’Iran ou la Corée du Nord. L’inviter à construire l’[[ISS|iss]] est aussi une façon de les occuper. ==La Station spatiale internationale est née d’un intérêt politique autant que d’un projet scientifique.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Qui fait quoi ?",
+     "colonnes": [
+      "Apport",
+      "Remarque"
+     ],
+     "lignes": [
+      [
+       "États-Unis",
+       "La plus grande part du budget",
+       "Dirigent l’ensemble"
+      ],
+      [
+       "Russie",
+       "Modules, capsules Soyouz",
+       "Relève régulièrement l’orbite"
+      ],
+      [
+       "Europe",
+       "Laboratoire Columbus",
+       "Onze pays participent"
+      ],
+      [
+       "Japon et Canada",
+       "Laboratoire Kibo ; bras robotisé",
+       "Payés en temps d’utilisation"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La station mesure 109 mètres. Elle fait seize tours de la Terre par jour. En [[micropesanteur|micropesanteur]], on étudie les muscles, les flammes, des médicaments. Plus de 280 personnes l’ont visitée. **Thomas Pesquet** y a passé près de 400 jours. **Sophie Adenot** y est arrivée en février 2026."
+    },
+    {
+     "type": "p",
+     "texte": "En **2022**, la Russie envahit l’Ukraine. L’ISS continue. Chaque partie dépend de l’autre : l’énergie vient surtout du côté américain, la poussée du côté russe. ==La coopération dans l’ISS survit à la guerre, parce que les deux moitiés de la station ne peuvent pas fonctionner l’une sans l’autre.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "La station est ouverte à tous les pays.",
+     "verdict": "Non.",
+     "texte": "Depuis 2011, une loi américaine interdit presque toute coopération entre la NASA et la Chine. Exclue, celle-ci a bâti sa propre station. La NASA prévoit de détruire l’ISS vers 2030, en la faisant tomber dans le Pacifique. Des élus voudraient la prolonger jusqu’en 2032."
+    }
+   ]
+  },
+  {
+   "titre": "Partager la mer : la règle de 1982",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Jusqu’aux années 1950, on pêchait presque partout. Puis chacun a voulu protéger ses eaux. De **1958** à **1976**, l’Islande et le Royaume-Uni s’affrontent dans les « guerres de la morue ». Des navires se percutent, on coupe des filets. L’Islande gagne."
+    },
+    {
+     "type": "figure",
+     "titre": "À qui est la mer ?",
+     "src": "assets/lecons/Tle/zones-mer.svg",
+     "alt": "Coupe d’un littoral. De la côte vers le large : mer territoriale jusqu’à 12 milles, zone économique exclusive jusqu’à 200 milles, puis haute mer. Sous l’eau, le plateau continental peut être étendu jusqu’à 350 milles.",
+     "credit": "Schéma : HistoriAxe, d’après la convention de Montego Bay. Distances non proportionnelles.",
+     "questions": [
+      [
+       "Pourquoi la ZEE est-elle un compromis ?",
+       "L’État côtier obtient les ressources ; les autres gardent la liberté de naviguer."
+      ],
+      [
+       "Que se passe-t-il au-delà de 200 milles ?",
+       "C’est la haute mer : tous peuvent y circuler et y pêcher, avec des règles."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La convention de **Montego Bay** (1982) crée la [[ZEE|zee]]. ==La convention de Montego Bay donne aux États les ressources proches de leurs côtes, sans fermer la mer aux autres.== Un bon tiers des océans devient ainsi zone exclusive. Un tribunal est installé à Hambourg. Près de 170 parties l’ont ratifiée. Les États-Unis, non."
+    },
+    {
+     "type": "p",
+     "texte": "Les désaccords demeurent. En **Méditerranée**, la Turquie conteste les zones de la Grèce et de Chypre, où l’on a trouvé du gaz. En mer de **Chine** méridionale, Pékin réclame presque tout. Le droit donne un cadre, pas une police."
+    }
+   ]
+  },
+  {
+   "titre": "La haute mer : enfin une protection ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[haute mer|hautemer]] couvre près des deux tiers de l’océan. Jusqu’ici, environ 1 % était vraiment protégé. On y pêche, on y prélève des gènes de bactéries pour faire des médicaments. À qui vont les profits ?"
+    },
+    {
+     "type": "p",
+     "texte": "Après presque vingt ans de discussions, le [[traité BBNJ|bbnj]] est adopté en **2023**. Il permet de créer des [[aires marines protégées|aire]], impose d’étudier l’impact des projets et partage une partie des bénéfices. Il s’applique depuis le **17 janvier 2026**. En septembre 2026, cent parties l’avaient ratifié. ==Le traité sur la haute mer crée pour la première fois des règles communes pour la nature qui n’appartient à aucun État.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "« Le navire a atteint le rivage »",
+     "texte": "Le 4 mars 2023, à New York, les délégués négocient depuis plus de trente-cinq heures d’affilée. La présidente, Rena Lee, de Singapour, revient enfin dans la salle. Elle dit, émue : « Le navire a atteint le rivage. » La salle se lève et applaudit longuement.",
+     "fiabilite": "Bien attesté : la séance était filmée par l’ONU."
+    },
+    {
+     "type": "cas",
+     "titre": "Pêcher au bord de la réserve",
+     "texte": "Une zone protégée est créée en haute mer. Des bateaux de pays qui n’ont pas signé viennent y pêcher. Le pays le plus proche est à 2 000 km. Aucune marine mondiale n’existe.",
+     "question": "Le traité est-il inutile ?",
+     "reponse": "Pas inutile, mais fragile. Un traité n’oblige que ceux qui l’ont ratifié. On peut toutefois surveiller par satellite, refuser les poissons dans les ports, publier les noms. La pression économique remplace alors la police. C’est ainsi que beaucoup de règles internationales fonctionnent."
+    },
+    {
+     "type": "p",
+     "texte": "==La coopération n’efface pas la rivalité : elle l’encadre, quand chacun y trouve son intérêt.== Observe toujours qui signe, qui paie et qui reste dehors."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**ISS** : depuis **1998**, quinze pays ; habitée depuis **2000**.",
+  "Elle survit à la guerre en Ukraine par **dépendance mutuelle**.",
+  "**Montego Bay (1982)** : la **ZEE** donne des droits, pas la pleine souveraineté.",
+  "**BBNJ** : adopté en **2023**, en vigueur en **janvier 2026**, pour la haute mer.",
+  "Le droit **encadre** les rivalités, sans police mondiale."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi inviter la Russie dans l’ISS dans les années 1990 ?",
+   "reponses": [
+    "Pour occuper ses ingénieurs et profiter de son savoir",
+    "Parce que l’ONU l’exigeait",
+    "Pour remplacer la NASA"
+   ],
+   "bonne": 0,
+   "explication": "Washington craignait la fuite de spécialistes des missiles."
+  },
+  {
+   "question": "Quel grand pays est exclu de l’ISS ?",
+   "reponses": [
+    "Le Japon",
+    "Le Canada",
+    "La Chine"
+   ],
+   "bonne": 2,
+   "explication": "Une loi américaine de 2011 bloque la coopération."
+  },
+  {
+   "question": "Que donne la ZEE à un État ?",
+   "reponses": [
+    "Le droit de fermer le passage",
+    "Les ressources de l’eau et du fond",
+    "La propriété du ciel"
+   ],
+   "bonne": 1,
+   "explication": "La navigation des autres y reste libre."
+  },
+  {
+   "question": "Que permet le traité BBNJ ?",
+   "reponses": [
+    "De vendre la haute mer",
+    "D’interdire toute pêche",
+    "De créer des zones protégées en haute mer"
+   ],
+   "bonne": 2,
+   "explication": "Il impose aussi des études d’impact."
+  }
+ ],
+ "ecrire": "Sujet : « Pourquoi coopérer avec un rival ? » Rédige deux paragraphes, l’un sur l’ISS, l’autre sur la haute mer.",
+ "evenements": [
+  "hgt1_7",
+  "hgt1_10",
+  "hgt1_11",
+  "hgt1_12",
+  "hgt1_13"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Ressource Éduscol « De nouveaux espaces de conquête », spécialité HGGSP, classe terminale, août 2020.",
+  "Accord BBNJ, Nations unies, 19 juin 2023 ; UICN, centième ratification, septembre 2026.",
+  "GAO, rapport sur le remplacement de l’ISS, 2026.",
+  "Schéma : HistoriAxe."
+ ]
+}

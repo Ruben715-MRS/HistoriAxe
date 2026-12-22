@@ -100,6 +100,9 @@ test('« HGGSP » : la spécialité a ses leçons, sans onglets de matière, et 
     await page.locator('.lecon-row').first().getByRole('button', { name: /^Lire/ }).click();
     await expect(page.locator('.lecon-hero-theme')).toContainText('HGGSP · 1re · ');
     await page.locator('#screen-lecon .lecon-bar-btn').first().click();
+    await ouvrir('hggsp_ter_t1');
+    await expect(page.locator('#classe-title')).toHaveText('Classe de Terminale — HGGSP');
+    await expect(page.locator('.lecon-row')).toHaveCount(24);
     await ouvrir('ter_t1');
     await expect(page.locator('.classe-tabs')).toBeVisible();
     await expect(page.locator('.lecon-row')).toHaveCount(19);

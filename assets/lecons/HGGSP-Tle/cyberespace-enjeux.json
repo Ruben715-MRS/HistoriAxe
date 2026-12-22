@@ -1,0 +1,278 @@
+{
+ "id": "cyberespace-enjeux",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "L’enjeu de la connaissance",
+ "titre": "Le cyberespace : conflictualité et coopération",
+ "resume": "Un virus casse des centrifugeuses, un hôpital est bloqué : la guerre sans uniforme.",
+ "question": "Le cyberespace est-il un nouveau champ de bataille ?",
+ "accroche": "**Corbeil-Essonnes, 21 août 2022, vers une heure du matin.** Les écrans de l’hôpital s’éteignent un à un. Plus de dossiers, plus de radios, plus d’agenda. On ressort les stylos. Des patients sont envoyés ailleurs. Les pirates réclament dix millions de dollars. La France ne paie pas. Quelques semaines après, les données de santé sont publiées en ligne.",
+ "mots": {
+  "cyber": {
+   "mot": "Cyberespace",
+   "def": "Espace formé par les réseaux, les machines, les logiciels et les données, et par ceux qui les utilisent."
+  },
+  "rancon": {
+   "mot": "Rançongiciel",
+   "def": "Programme qui bloque des données et exige de l’argent."
+  },
+  "attribution": {
+   "mot": "Attribution",
+   "def": "Fait d’établir qui est l’auteur d’une cyberattaque."
+  },
+  "souverainete": {
+   "mot": "Souveraineté numérique",
+   "def": "Capacité d’un État à maîtriser ses réseaux, ses données et ses outils."
+  },
+  "anssi": {
+   "mot": "ANSSI",
+   "def": "Agence française qui protège l’État et les services essentiels contre les cyberattaques."
+  },
+  "comcyber": {
+   "mot": "COMCYBER",
+   "def": "Commandement français de la cyberdéfense, créé en 2017."
+  },
+  "nis": {
+   "mot": "Directive NIS 2",
+   "def": "Texte européen qui oblige des milliers d’organisations à mieux se protéger."
+  }
+ },
+ "reperes": [
+  {
+   "date": "29 octobre 1969",
+   "texte": "Premier message sur ARPANET"
+  },
+  {
+   "date": "2007",
+   "texte": "L’Estonie est paralysée par une cyberattaque"
+  },
+  {
+   "date": "2009",
+   "texte": "Les États-Unis créent un commandement cyber ; la France crée l’ANSSI"
+  },
+  {
+   "date": "2010",
+   "texte": "Découverte de Stuxnet"
+  },
+  {
+   "date": "2013",
+   "texte": "Révélations d’Edward Snowden"
+  },
+  {
+   "date": "2017",
+   "texte": "Création du COMCYBER"
+  },
+  {
+   "date": "décembre 2026",
+   "texte": "Le Parlement français adopte la loi sur la cybersécurité"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un espace, trois couches",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Les trois couches du cyberespace",
+     "src": "assets/lecons/HGGSP-Tle/cyber-couches.svg",
+     "alt": "Schéma en trois étages : la couche informationnelle, avec les messages, images et données ; la couche logicielle, avec les programmes et protocoles ; la couche matérielle, avec les câbles, serveurs, satellites et téléphones. À chaque étage est associée une menace.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Quelle couche a une géographie visible ?",
+       "La couche matérielle : câbles, centres de données et antennes sont situés dans des pays."
+      ],
+      [
+       "Une fausse vidéo touche quelle couche ?",
+       "La couche informationnelle : elle vise ce que les gens croient."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le [[cyberespace|cyber]] paraît flotter dans un « nuage ». C’est faux. Il repose sur des câbles, des usines électriques, des lois. ==Le cyberespace a une géographie : ses câbles, ses serveurs et ses entreprises se trouvent quelque part, sous l’autorité d’un État.=="
+    },
+    {
+     "type": "p",
+     "texte": "Les États-Unis y dominent. **Snowden** a montré, en **2013**, que leur agence, la NSA, profitait de cette position pour écouter le monde, alliés compris. La Chine a dressé une « grande muraille numérique ». La Russie prépare un réseau qu’elle pourrait couper du reste. Chacun cherche une [[souveraineté numérique|souverainete]]."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Internet n’a pas de maître.",
+     "verdict": "Pas de maître unique, mais des puissants.",
+     "texte": "Les adresses sont gérées par une organisation californienne, l’ICANN. Quelques entreprises hébergent la majorité des services. Des États peuvent couper le réseau chez eux, comme l’Iran l’a fait plusieurs fois. La liberté du début reste un idéal, pas une description."
+    }
+   ]
+  },
+  {
+   "titre": "Attaquer sans tirer",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **2010**, on découvre **Stuxnet**. Ce virus, attribué aux États-Unis et à Israël, a pénétré une usine iranienne coupée d’Internet, sans doute par une clé USB. Il a fait tourner trop vite des centrifugeuses, en affichant que tout allait bien. ==Avec Stuxnet, un programme informatique détruit pour la première fois des machines dans le monde réel.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Quatre sortes d’attaques",
+     "colonnes": [
+      "Exemple",
+      "Auteur présumé"
+     ],
+     "lignes": [
+      [
+       "Saboter",
+       "Stuxnet, Iran, 2010",
+       "États-Unis, Israël"
+      ],
+      [
+       "Influencer",
+       "Élection américaine, 2016",
+       "Russie"
+      ],
+      [
+       "Voler",
+       "Pillage de données d’entreprises",
+       "Chine et d’autres"
+      ],
+      [
+       "Extorquer",
+       "Hôpital de Corbeil, 2022",
+       "Criminels"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le grand problème est l’[[attribution|attribution]]. Un pirate se cache derrière d’autres machines. L’accuser est donc un acte politique autant que technique. En avril **2025**, Paris a accusé officiellement le renseignement militaire russe de plusieurs attaques, dont celle de la campagne présidentielle de 2017."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[rançongiciel|rancon]] est le plus rentable. Les cibles sont souvent faibles : mairies, écoles, hôpitaux. Des groupes criminels sont tolérés par Moscou, tant qu’ils n’attaquent pas de Russes. Crime et politique se mêlent."
+    },
+    {
+     "type": "cas",
+     "titre": "Riposter ?",
+     "texte": "Un virus coupe l’électricité d’une région en plein hiver. Trois personnes meurent. Tes experts accusent un État, avec « une forte probabilité ». Il nie. L’opinion réclame une réponse.",
+     "question": "Que décide le gouvernement ?",
+     "reponse": "Le droit international s’applique aussi au cyberespace : une attaque très grave peut justifier la légitime défense. Mais une erreur d’attribution provoquerait une guerre injuste. La plupart des États avancent par degrés : protéger, publier les preuves, expulser des diplomates, sanctionner, et parfois attaquer en secret à leur tour."
+    }
+   ]
+  },
+  {
+   "titre": "La France se défend, l’Europe s’organise",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En France, on sépare les rôles. L’[[ANSSI|anssi]], créée en **2009**, protège et conseille. Elle n’attaque pas. Les armées ont le [[COMCYBER|comcyber]], depuis **2017** : plus de 4 000 cybercombattants. En **2019**, la France a reconnu qu’elle pouvait aussi mener des attaques."
+    },
+    {
+     "type": "p",
+     "texte": "Aucun pays ne peut se défendre seul. La [[directive NIS 2|nis]] impose des règles à des milliers d’organisations : hôpitaux, transports, grandes entreprises. La France a pris du retard : son Parlement n’a adopté la loi que le **15 décembre 2026**. ==Dans le cyberespace, la sécurité de tous dépend du maillon le plus faible, donc de la coopération.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Coopérer, à plusieurs échelles",
+     "colonnes": [
+      "Outil",
+      "Limite"
+     ],
+     "lignes": [
+      [
+       "France",
+       "ANSSI, COMCYBER",
+       "Manque de spécialistes"
+      ],
+      [
+       "Europe",
+       "NIS 2, agence Enisa",
+       "Dépendance aux géants américains"
+      ],
+      [
+       "Monde",
+       "Convention de l’ONU signée à Hanoï en 2025",
+       "Craintes pour les libertés"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La convention de l’ONU contre la cybercriminalité fait débat. Des associations redoutent que des régimes autoritaires s’en servent contre des opposants. Pour elles, protéger un réseau ne doit pas servir à surveiller un peuple."
+    },
+    {
+     "type": "p",
+     "texte": "Et toi ? Une bonne défense commence par des gestes simples : des mots de passe longs et différents, des mises à jour, une double vérification, un doute devant un message pressant. La plupart des attaques entrent par une personne, pas par une faille savante."
+    },
+    {
+     "type": "p",
+     "texte": "==Le cyberespace réunit tout ce thème : un savoir partagé par des chercheurs, devenu un bien commun, un marché et une arme.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Trois couches : **matérielle, logicielle, informationnelle**.",
+  "**Stuxnet (2010)** : première cyberattaque à causer des destructions matérielles connues.",
+  "Le problème central : l’**attribution**.",
+  "**ANSSI (2009)** protège, **COMCYBER (2017)** combat.",
+  "**NIS 2** et convention de Hanoï : une coopération nécessaire et discutée."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle est la particularité de Stuxnet ?",
+   "reponses": [
+    "Il vole de l’argent",
+    "Il détruit des machines réelles",
+    "Il diffuse des vidéos"
+   ],
+   "bonne": 1,
+   "explication": "Il visait des centrifugeuses iraniennes."
+  },
+  {
+   "question": "Qu’est-ce que l’attribution ?",
+   "reponses": [
+    "Établir l’auteur d’une attaque",
+    "Donner une adresse à un site",
+    "Partager un fichier"
+   ],
+   "bonne": 0,
+   "explication": "Elle est techniquement difficile et politiquement délicate."
+  },
+  {
+   "question": "Quelle différence entre l’ANSSI et le COMCYBER ?",
+   "reponses": [
+    "L’ANSSI est privée",
+    "Aucune",
+    "L’ANSSI protège, le COMCYBER relève des armées"
+   ],
+   "bonne": 2,
+   "explication": "Le COMCYBER peut mener des opérations offensives."
+  },
+  {
+   "question": "Pourquoi dire que le cyberespace a une géographie ?",
+   "reponses": [
+    "Il a un drapeau",
+    "Ses câbles et serveurs sont situés dans des pays",
+    "Il a des montagnes"
+   ],
+   "bonne": 1,
+   "explication": "Ils dépendent donc de lois nationales."
+  }
+ ],
+ "ecrire": "Sujet : « Le cyberespace, entre conflictualité et coopération. » Rédige l’introduction, le plan détaillé et une ouverture sur l’intelligence artificielle.",
+ "evenements": [
+  "hgt6_13",
+  "hgt6_14",
+  "hgt6_15",
+  "hgt6_16",
+  "hgt6_17",
+  "hgt6_18"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Éduscol et ministère des Armées, pistes pour le thème 6 de la spécialité HGGSP, classe terminale.",
+  "ANSSI, Panorama de la cybermenace 2025, mars 2026.",
+  "Frédérick Douzet, « La géopolitique pour comprendre le cyberespace », Hérodote, 2014.",
+  "Banque des Territoires, adoption du projet de loi cybersécurité, décembre 2026.",
+  "Schéma : HistoriAxe."
+ ]
+}

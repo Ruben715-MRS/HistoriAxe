@@ -1,0 +1,265 @@
+{
+ "id": "moyen-orient-conflits",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "Faire la guerre, faire la paix : formes de conflits et modes de résolution",
+ "titre": "Le Moyen-Orient : conflits et tentatives de paix",
+ "resume": "Une poignée de main à Washington, deux guerres en Irak, et une paix qui recule toujours.",
+ "question": "Pourquoi la paix échoue-t-elle si souvent au Moyen-Orient ?",
+ "accroche": "**Tel-Aviv, 4 novembre 1995, au soir.** Sur une place, 100 000 Israéliens chantent pour la paix. **Yitzhak Rabin**, ancien général, a glissé les paroles dans sa poche. En regagnant sa voiture, il reçoit deux balles dans le dos. Le tireur est un étudiant israélien, hostile à tout compromis avec les Palestiniens. On retrouvera la feuille, tachée de sang.",
+ "image": {
+  "src": "assets/portraits/pan_il_rabin.jpg",
+  "alt": "Portrait d’Yitzhak Rabin."
+ },
+ "mots": {
+  "sionisme": {
+   "mot": "Sionisme",
+   "def": "Mouvement né au XIXe siècle pour créer un foyer national juif en Palestine."
+  },
+  "nakba": {
+   "mot": "Nakba",
+   "def": "« Catastrophe » en arabe : l’exode d’environ 700 000 Palestiniens en 1948."
+  },
+  "colonie": {
+   "mot": "Colonie",
+   "def": "Ici, implantation israélienne dans un territoire occupé depuis 1967."
+  },
+  "intifada": {
+   "mot": "Intifada",
+   "def": "Soulèvement palestinien contre l’occupation israélienne."
+  },
+  "olp": {
+   "mot": "OLP",
+   "def": "Organisation de libération de la Palestine, fondée en 1964."
+  },
+  "coalition": {
+   "mot": "Coalition",
+   "def": "Alliance de plusieurs États pour une guerre précise."
+  },
+  "milice": {
+   "mot": "Milice",
+   "def": "Groupe armé qui n’est pas une armée régulière."
+  }
+ },
+ "reperes": [
+  {
+   "date": "29 novembre 1947",
+   "texte": "L’ONU vote le partage de la Palestine"
+  },
+  {
+   "date": "14 mai 1948",
+   "texte": "Naissance d’Israël"
+  },
+  {
+   "date": "juin 1967",
+   "texte": "Guerre des Six Jours"
+  },
+  {
+   "date": "1978",
+   "texte": "Accords de Camp David"
+  },
+  {
+   "date": "1991",
+   "texte": "Première guerre du Golfe"
+  },
+  {
+   "date": "13 septembre 1993",
+   "texte": "Accords d’Oslo"
+  },
+  {
+   "date": "2003",
+   "texte": "Invasion de l’Irak"
+  },
+  {
+   "date": "7 octobre 2023",
+   "texte": "Attaque du Hamas"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Du conflit israélo-arabe…",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Le plan de partage de 1947",
+     "src": "assets/recits/israel-1948/partage.svg",
+     "alt": "Carte du plan de partage de la Palestine voté par l’ONU en 1947 : un État juif, un État arabe et une zone internationale autour de Jérusalem.",
+     "credit": "Carte : HistoriAxe."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[sionisme|sionisme]] naît des persécutions en Europe. Après le génocide des Juifs, l’ONU vote en **1947** un partage. Les Arabes le refusent. **Israël** est proclamé le **14 mai 1948**. Ses voisins attaquent et perdent. C’est une naissance pour les uns, la [[Nakba|nakba]] pour les autres."
+    },
+    {
+     "type": "p",
+     "texte": "En **juin 1967**, en six jours, Israël conquiert le Sinaï, le Golan, Gaza, la Cisjordanie et Jérusalem-Est. La résolution **242** de l’ONU demande un retrait en échange de la paix. ==L’idée « des territoires contre la paix » guide toutes les négociations depuis 1967.=="
+    },
+    {
+     "type": "p",
+     "texte": "Elle réussit une fois. **Sadate**, président égyptien, se rend à Jérusalem en 1977. En **1978**, à **Camp David**, Carter le fait négocier treize jours avec **Begin**. L’Égypte récupère le Sinaï et reconnaît Israël. Sadate est assassiné en 1981 par des extrémistes de son pays."
+    }
+   ]
+  },
+  {
+   "titre": "… au conflit israélo-palestinien",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les Palestiniens parlent désormais pour eux-mêmes, avec l’[[OLP|olp]] de **Yasser Arafat**. En 1987 éclate la première [[Intifada|intifada]]. En **1993**, après des discussions secrètes en Norvège, Rabin et Arafat se serrent la main à Washington. **Oslo** crée une Autorité palestinienne. Les sujets difficiles sont remis à plus tard : Jérusalem, réfugiés, frontières, [[colonies|colonie]]."
+    },
+    {
+     "type": "p",
+     "texte": "Ce délai tue l’accord. Attentats du Hamas, assassinat de Rabin, colonies qui s’étendent, seconde Intifada en 2000. ==La paix d’Oslo a échoué parce que chaque camp comptait des adversaires du compromis, prêts à tuer pour l’empêcher.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le **7 octobre 2023**, le Hamas massacre environ 1 200 personnes en Israël et prend 251 otages. L’offensive israélienne à Gaza fait plus de 74 000 morts, selon les autorités sanitaires locales. La Cour pénale internationale a émis des mandats d’arrêt contre Benyamin Netanyahou et un chef du Hamas. Un cessez-le-feu existe depuis **octobre 2025**, mais il est souvent violé. En décembre 2026, un nouveau gouvernement israélien dit vouloir appliquer le plan de paix américain. Le désarmement du Hamas bloque toujours."
+    },
+    {
+     "type": "idee",
+     "affirmation": "C’est un conflit religieux vieux de 2 000 ans.",
+     "verdict": "Non.",
+     "texte": "Il naît à la fin du XIXe siècle, quand deux mouvements nationaux revendiquent la même terre. La religion s’y mêle, surtout à Jérusalem, et son poids a grandi depuis les années 1980. Mais les questions centrales sont politiques : un territoire, un État, une sécurité, un retour."
+    }
+   ]
+  },
+  {
+   "titre": "Les deux guerres du Golfe",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Le Golfe, 1991 et 2003",
+     "src": "assets/lecons/HGGSP-Tle/guerres-golfe.svg",
+     "alt": "Carte du Moyen-Orient. L’Irak et le Koweït sont coloriés. En 1991, une flèche part d’Arabie saoudite vers le Koweït. En 2003, une flèche part du Koweït vers Bagdad. Téhéran, Bagdad, Mossoul, Koweït, Riyad, Damas et Jérusalem sont placées.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "legende": "En bleu, l’offensive de 1991 ; en rouge, celle de 2003.",
+     "questions": [
+      [
+       "Jusqu’où va la coalition en 1991 ?",
+       "Elle libère le Koweït et entre en Irak, mais s’arrête avant Bagdad."
+      ],
+      [
+       "Qu’est-ce qui change en 2003 ?",
+       "Le but est de renverser le régime : la capitale est prise."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En août **1990**, l’Irak de **Saddam Hussein** envahit le Koweït et son pétrole. L’ONU autorise la force. Une [[coalition|coalition]] d’environ 35 pays, dont des États arabes, le libère en février **1991**. C’est une guerre entre États, courte, avec un but limité."
+    },
+    {
+     "type": "p",
+     "texte": "En **2003**, George W. Bush affirme que l’Irak cache des armes de destruction massive. L’ONU n’autorise rien. Bagdad tombe en trois semaines. Les armes n’existaient pas. Washington dissout l’armée et l’administration. ==En 2003, la victoire militaire fut rapide, mais l’absence de plan politique a transformé une guerre entre États en conflit asymétrique.=="
+    },
+    {
+     "type": "p",
+     "texte": "Des [[milices|milice]] chiites et des djihadistes s’affrontent. Daech en sort. Et l’Iran y gagne de l’influence. En 2024, le régime syrien, son allié, tombe. En **2026**, les États-Unis et Israël attaquent l’Iran directement. Le désordre se déplace, il ne s’éteint pas."
+    },
+    {
+     "type": "tableau",
+     "titre": "Qui agit dans la région ?",
+     "colonnes": [
+      "Exemples",
+      "Rôle"
+     ],
+     "lignes": [
+      [
+       "États",
+       "Israël, Iran, Arabie saoudite, Turquie",
+       "Rivaux, parfois alliés"
+      ],
+      [
+       "Non étatiques",
+       "Hamas, Hezbollah, Daech, Kurdes",
+       "Combattent, parfois gouvernent"
+      ],
+      [
+       "Extérieurs",
+       "États-Unis, Russie, ONU",
+       "Arment, négocient, financent"
+      ]
+     ]
+    },
+    {
+     "type": "cas",
+     "titre": "Négocier avec qui ?",
+     "texte": "Tu es médiateur de l’ONU. Un mouvement armé, classé terroriste, tient un territoire et des otages. L’État voisin refuse de lui parler. Des civils meurent chaque jour.",
+     "question": "Discutes-tu avec lui ?",
+     "reponse": "Dans les faits, on le fait presque toujours, souvent par un intermédiaire comme le Qatar ou l’Égypte. Cela sauve des vies, mais lui donne une importance. Refuser garde une position morale, mais laisse la force décider. L’OLP, elle aussi, fut longtemps jugée infréquentable avant Oslo."
+    },
+    {
+     "type": "p",
+     "texte": "==Au Moyen-Orient, une paix durable suppose de réunir des acteurs locaux, des groupes armés et des puissances étrangères qui n’ont pas les mêmes intérêts.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1948** Israël et Nakba ; **1967** occupation ; **242** : territoires contre paix.",
+  "**1978** Camp David réussit ; **1993** Oslo échoue.",
+  "**7 octobre 2023**, guerre de Gaza, cessez-le-feu fragile depuis **octobre 2025**.",
+  "**1991** : guerre limitée, avec l’ONU. **2003** : sans elle, puis conflit asymétrique.",
+  "Acteurs **étatiques, non étatiques et extérieurs** se mêlent."
+ ],
+ "quiz": [
+  {
+   "question": "Que propose la résolution 242 ?",
+   "reponses": [
+    "Un État unique",
+    "Le retrait de territoires en échange de la paix",
+    "L’exil des dirigeants"
+   ],
+   "bonne": 1,
+   "explication": "Elle est votée en novembre 1967."
+  },
+  {
+   "question": "Pourquoi Oslo est-il fragile ?",
+   "reponses": [
+    "Il repousse les questions les plus difficiles",
+    "Il n’est signé par personne",
+    "Il annule Camp David"
+   ],
+   "bonne": 0,
+   "explication": "Jérusalem, réfugiés, frontières et colonies restent en suspens."
+  },
+  {
+   "question": "Quelle différence entre 1991 et 2003 ?",
+   "reponses": [
+    "L’Irak gagne en 2003",
+    "La France participe en 2003",
+    "L’accord de l’ONU et un but limité en 1991"
+   ],
+   "bonne": 2,
+   "explication": "En 2003, on veut changer le régime, sans mandat."
+  },
+  {
+   "question": "Qu’est-ce que la Nakba ?",
+   "reponses": [
+    "Une organisation armée",
+    "L’exode palestinien de 1948",
+    "Un traité de paix"
+   ],
+   "bonne": 1,
+   "explication": "Environ 700 000 personnes partent ou sont chassées."
+  }
+ ],
+ "ecrire": "Sujet : « Le Moyen-Orient depuis 1945 : des paix impossibles ? » Rédige un plan détaillé en trois parties, avec au moins une paix réussie.",
+ "evenements": [
+  "hgt2_16",
+  "hgt2_17",
+  "hgt2_18",
+  "hgt2_19",
+  "hgt2_20",
+  "hgt2_21",
+  "hgt2_22"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Éduscol et ministère des Armées, pistes pour le thème 2 de la spécialité HGGSP, classe terminale.",
+  "Henry Laurens, La Question de Palestine, 1999-2015.",
+  "Pierre-Jean Luizard, La Formation de l’Irak contemporain, 2002.",
+  "ONU, résolution 242 du 22 novembre 1967.",
+  "Carte : HistoriAxe, fond Natural Earth."
+ ]
+}

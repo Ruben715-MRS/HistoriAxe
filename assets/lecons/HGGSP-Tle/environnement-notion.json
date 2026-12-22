@@ -1,0 +1,248 @@
+{
+ "id": "environnement-notion",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "L’environnement, entre exploitation et protection : un enjeu planétaire",
+ "titre": "L’environnement, une idée qui a une histoire",
+ "resume": "Nature sauvage ? Décor ? Réserve de ressources ? Chaque époque a sa réponse.",
+ "question": "Qu’appelle-t-on « environnement », et depuis quand s’en soucie-t-on ?",
+ "accroche": "**24 décembre 1968, en orbite autour de la Lune.** L’astronaute **William Anders** cherche un appareil photo couleur. « Oh, mon Dieu, regardez ça ! » Au-dessus d’un sol gris se lève une petite boule bleue. Le cliché, *Lever de Terre*, devient l’un des plus célèbres du monde. « Nous étions partis explorer la Lune, dira-t-il, et nous avons découvert la Terre. »",
+ "image": {
+  "src": "assets/portraits/pan_us_carson.jpg",
+  "alt": "Portrait de Rachel Carson."
+ },
+ "mots": {
+  "environnement": {
+   "mot": "Environnement",
+   "def": "Ensemble de ce qui entoure les êtres humains, naturel ou transformé, et de leurs relations avec ce milieu."
+  },
+  "milieu": {
+   "mot": "Milieu",
+   "def": "Espace où vit un groupe humain ou une espèce, avec son climat, ses sols et ses êtres vivants."
+  },
+  "anthropocene": {
+   "mot": "Anthropocène",
+   "def": "Nom proposé pour l’époque où l’humanité transforme la planète entière."
+  },
+  "exploiter": {
+   "mot": "Exploitation",
+   "def": "Usage des ressources naturelles pour produire et vendre."
+  },
+  "preserver": {
+   "mot": "Préservation",
+   "def": "Protection de la nature pour elle-même, en limitant toute présence humaine."
+  },
+  "conserver": {
+   "mot": "Conservation",
+   "def": "Usage raisonné de la nature, pour que la ressource dure."
+  },
+  "pnue": {
+   "mot": "PNUE",
+   "def": "Programme des Nations unies pour l’environnement, créé en 1972."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1866",
+   "texte": "Le savant allemand Haeckel crée le mot « écologie »"
+  },
+  {
+   "date": "1872",
+   "texte": "Parc national de Yellowstone"
+  },
+  {
+   "date": "1962",
+   "texte": "Rachel Carson publie Printemps silencieux"
+  },
+  {
+   "date": "22 avril 1970",
+   "texte": "Premier Jour de la Terre"
+  },
+  {
+   "date": "1971",
+   "texte": "Premier ministère français de l’Environnement"
+  },
+  {
+   "date": "1972",
+   "texte": "Conférence de Stockholm"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un mot, plusieurs regards",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le mot « environnement » change de sens vers **1970**. Avant, il désigne simplement ce qui entoure. L’[[environnement|environnement]], aujourd’hui, comprend l’air d’une ville autant qu’une forêt. ==L’environnement n’est pas la nature sans les humains : c’est la relation entre les sociétés et leur milieu.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le géographe étudie un [[milieu|milieu]] habité. L’écologue, des êtres vivants. L’économiste, une ressource. Un peuple d’Amazonie peut y voir des ancêtres. Aucune de ces visions n’est fausse, mais elles mènent à des décisions différentes."
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’Amazonie est une forêt vierge.",
+     "verdict": "Non.",
+     "texte": "Des millions de personnes y vivaient avant 1500. Elles ont enrichi les sols, planté des arbres utiles, bâti des villages reliés par des chemins. Après la conquête, les maladies les ont décimées et la forêt a recouvert les traces. Beaucoup de paysages « sauvages » sont en fait des jardins oubliés."
+    },
+    {
+     "type": "p",
+     "texte": "Des savants parlent d’[[anthropocène|anthropocene]]. En **2024**, les géologues ont refusé d’en faire une époque officielle. Le mot reste utile, à une condition : ne pas oublier que tous les humains n’ont pas la même responsabilité."
+    }
+   ]
+  },
+  {
+   "titre": "Exploiter, conserver, préserver",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Trois attitudes traversent l’histoire. L’[[exploitation|exploiter]] tire profit du milieu. La [[conservation|conserver]] veut couper des arbres, mais pas trop. La [[préservation|preserver]] veut ne rien couper du tout."
+    },
+    {
+     "type": "tableau",
+     "titre": "Une même forêt, trois projets",
+     "colonnes": [
+      "Que fait-on ?",
+      "Qui la défend ?"
+     ],
+     "lignes": [
+      [
+       "Exploiter",
+       "On coupe pour vendre",
+       "L’entreprise forestière"
+      ],
+      [
+       "Conserver",
+       "On coupe et on replante",
+       "Le service des forêts"
+      ],
+      [
+       "Préserver",
+       "On interdit la coupe",
+       "L’association naturaliste"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Ces choix créent des conflits. En Afrique, des parcs ont été vidés de leurs habitants au nom de la nature. L’historien **Guillaume Blanc** parle de « colonialisme vert ». ==Protéger la nature est toujours une décision politique, qui avantage certains groupes et en gêne d’autres.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Le barrage et le poisson",
+     "texte": "En 1973, dans le Tennessee, on découvre un petit poisson de sept centimètres, le dard-perche. Un grand barrage, presque terminé, le ferait disparaître. En 1978, la Cour suprême arrête le chantier. Le Congrès finit par l’autoriser l’année suivante. Le poisson est déplacé et survit.",
+     "question": "Un poisson vaut-il un barrage ?",
+     "reponse": "La loi américaine disait oui : aucune espèce ne devait disparaître, « quel qu’en soit le coût ». Les élus locaux répondaient : emplois, électricité. En fait, une étude a montré que le barrage rapportait peu. L’affaire enseigne deux choses : la loi peut protéger le plus faible, et il faut vérifier les chiffres de chaque camp."
+    }
+   ]
+  },
+  {
+   "titre": "Naissance d’une cause mondiale",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1962**, la biologiste américaine **Rachel Carson** publie *Printemps silencieux*. Elle montre que le DDT, un insecticide, empoisonne les oiseaux. L’industrie la traite d’hystérique. Elle est malade d’un cancer, et n’en parle pas. Le DDT est interdit aux États-Unis en 1972."
+    },
+    {
+     "type": "p",
+     "texte": "Les catastrophes réveillent l’opinion. En **1967**, le pétrolier *Torrey Canyon* souille les côtes anglaises et bretonnes. En **1970**, vingt millions d’Américains manifestent pour le Jour de la Terre. En **1972**, le rapport *Halte à la croissance ?* pose une question simple : peut-on croître sans fin sur une planète finie ?"
+    },
+    {
+     "type": "p",
+     "texte": "La même année, l’ONU réunit 113 pays à **Stockholm**. On y crée le [[PNUE|pnue]]. L’Indienne **Indira Gandhi** y rappelle que la pauvreté pollue aussi. ==Dès 1972, la question de l’environnement oppose les pays riches, qui veulent protéger, et les pays pauvres, qui veulent d’abord se développer.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "L’environnement devient politique",
+     "colonnes": [
+      "Fait",
+      "Portée"
+     ],
+     "lignes": [
+      [
+       "1971",
+       "Ministère en France ; naissance de Greenpeace",
+       "L’État et les militants"
+      ],
+      [
+       "1974",
+       "René Dumont, premier candidat écologiste en France",
+       "Il boit un verre d’eau à la télévision"
+      ],
+      [
+       "1987",
+       "Protocole de Montréal",
+       "L’ozone est sauvé par un accord mondial"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’histoire de l’**ozone** mérite qu’on s’y arrête. Des savants alertent, les États signent, les industriels trouvent des produits de remplacement. La couche d’ozone se répare. Donc c’est possible. Pour le climat, tu verras que c’est bien plus difficile."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’**environnement** : la relation entre les sociétés et leur milieu.",
+  "**Exploiter, conserver, préserver** : trois choix politiques.",
+  "**1962** : Rachel Carson. **1972** : Stockholm et le rapport du Club de Rome",
+  "Dès 1972, un débat oppose **protection** et **développement**.",
+  "**1987**, l’ozone : un accord mondial peut réussir."
+ ],
+ "quiz": [
+  {
+   "question": "Que signifie « conserver » une forêt ?",
+   "reponses": [
+    "L’exploiter raisonnablement",
+    "L’interdire à tous",
+    "La brûler"
+   ],
+   "bonne": 0,
+   "explication": "Préserver, au contraire, limite toute présence humaine."
+  },
+  {
+   "question": "Que dénonce Rachel Carson ?",
+   "reponses": [
+    "Les barrages",
+    "Les effets du DDT",
+    "Le nucléaire"
+   ],
+   "bonne": 1,
+   "explication": "Son livre paraît en 1962."
+  },
+  {
+   "question": "Que rappelle Indira Gandhi à Stockholm ?",
+   "reponses": [
+    "Que l’Inde n’a pas de forêts",
+    "Que la pollution n’existe pas",
+    "Que la pauvreté doit aussi être combattue"
+   ],
+   "bonne": 2,
+   "explication": "Le débat entre protection et développement est lancé."
+  },
+  {
+   "question": "Pourquoi cite-t-on le protocole de Montréal ?",
+   "reponses": [
+    "C’est un succès mondial",
+    "Il a échoué",
+    "Il concerne les forêts"
+   ],
+   "bonne": 0,
+   "explication": "La couche d’ozone se reconstitue."
+  }
+ ],
+ "ecrire": "Choisis un lieu naturel près de chez toi. Décris-le avec trois regards : celui d’un promoteur, celui d’une forestière, celui d’un naturaliste.",
+ "evenements": [
+  "hgt5_6",
+  "hgt5_8",
+  "hgt5_13"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Éduscol et ministère des Armées, pistes pour le thème 5 de la spécialité HGGSP, classe terminale.",
+  "Rachel Carson, Printemps silencieux, 1962.",
+  "Guillaume Blanc, L’Invention du colonialisme vert, 2020.",
+  "NASA, photographie Earthrise, 24 décembre 1968."
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "id": "produire-diffuser-savoirs",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "L’enjeu de la connaissance",
+ "titre": "Apprendre à lire, percer l’atome",
+ "resume": "Une institutrice, une étudiante polonaise, un laboratoire sans chauffage : le savoir change de mains.",
+ "question": "Comment les connaissances se diffusent-elles, et qui en profite ?",
+ "accroche": "**Paris, un hangar de la rue Lhomond, hiver 1898.** Le toit fuit. Il fait six degrés. **Marie Curie** remue une masse bouillante avec une barre de fer presque aussi grande qu’elle. Elle traite des tonnes de minerai pour quelques grains de matière. La nuit, elle revient avec Pierre regarder leurs flacons, qui luisent dans le noir. « Ces lueurs semblaient suspendues dans l’obscurité », écrira-t-elle.",
+ "image": {
+  "src": "assets/portraits/pan_fr_curie.jpg",
+  "alt": "Portrait de Marie Curie."
+ },
+ "mots": {
+  "alphabetisation": {
+   "mot": "Alphabétisation",
+   "def": "Apprentissage de la lecture et de l’écriture."
+  },
+  "taux": {
+   "mot": "Taux d’alphabétisation",
+   "def": "Part des adultes qui savent lire et écrire un texte simple."
+  },
+  "fecondite": {
+   "mot": "Fécondité",
+   "def": "Nombre moyen d’enfants par femme."
+  },
+  "radioactivite": {
+   "mot": "Radioactivité",
+   "def": "Émission naturelle de rayonnements par certains atomes."
+  },
+  "fission": {
+   "mot": "Fission",
+   "def": "Cassure d’un noyau d’atome, qui libère une énorme énergie."
+  },
+  "manhattan": {
+   "mot": "Projet Manhattan",
+   "def": "Programme américain secret qui a fabriqué la bombe atomique, de 1942 à 1945."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1880",
+   "texte": "Loi Camille Sée : lycées de jeunes filles"
+  },
+  {
+   "date": "1881-1882",
+   "texte": "Lois Ferry"
+  },
+  {
+   "date": "1896",
+   "texte": "Becquerel découvre un rayonnement de l’uranium"
+  },
+  {
+   "date": "1898",
+   "texte": "Les Curie découvrent le polonium et le radium"
+  },
+  {
+   "date": "1903 et 1911",
+   "texte": "Prix Nobel de Marie Curie"
+  },
+  {
+   "date": "décembre 1938",
+   "texte": "Découverte de la fission"
+  },
+  {
+   "date": "août 1945",
+   "texte": "Hiroshima et Nagasaki"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Alphabétiser les femmes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1882**, l’école devient obligatoire en France, pour les filles comme pour les garçons. Les programmes diffèrent : couture pour les unes, exercices militaires pour les autres. Mais toutes lisent. Vers 1900, presque toutes les jeunes mariées signent leur acte de mariage."
+    },
+    {
+     "type": "p",
+     "texte": "Pourquoi est-ce si décisif ? Une femme qui lit suit une ordonnance, connaît ses droits, gagne mieux sa vie. Ses enfants meurent moins. La [[fécondité|fecondite]] baisse. ==L’[[alphabétisation|alphabetisation]] des femmes transforme à la fois la santé, l’économie, la famille et la politique.=="
+    },
+    {
+     "type": "barres",
+     "titre": "Les adultes qui savent lire et écrire",
+     "lignes": [
+      {
+       "nom": "Monde",
+       "valeur": 88
+      },
+      {
+       "nom": "Afrique subsaharienne",
+       "valeur": 69
+      }
+     ],
+     "source": "Institut de statistique de l’Unesco, 2024, valeurs arrondies.",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "Le [[taux d’alphabétisation|taux]] progresse partout, mais lentement. Au **Kérala**, en Inde, l’école des filles a commencé tôt : on y vit plus longtemps que dans la plupart des autres États indiens. À l’inverse, en **Afghanistan**, les talibans interdisent l’école aux filles après douze ans depuis **2021**. C’est le seul pays du monde à le faire."
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’école des filles s’améliore toute seule, avec la richesse.",
+     "verdict": "Non.",
+     "texte": "Il faut des choix politiques : des écoles proches, des toilettes, des enseignantes, une loi contre le mariage des enfants. Des pays riches en pétrole ont longtemps eu un grand retard. Des pays pauvres, comme le Rwanda ou le Bangladesh, scolarisent aujourd’hui presque autant de filles que de garçons."
+    }
+   ]
+  },
+  {
+   "titre": "La radioactivité : une découverte à plusieurs",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1896**, **Henri Becquerel** range une plaque photo avec de l’uranium dans un tiroir. Elle s’impressionne toute seule. **Marie Skłodowska**, venue de Pologne parce que l’université de Varsovie refusait les femmes, choisit ce sujet de thèse. Avec **Pierre**, elle découvre en **1898** le polonium et le radium. Elle invente le mot [[radioactivité|radioactivite]]."
+    },
+    {
+     "type": "tableau",
+     "titre": "Une chaîne internationale",
+     "colonnes": [
+      "Savant",
+      "Apport"
+     ],
+     "lignes": [
+      [
+       "1896",
+       "Becquerel, Paris",
+       "Des rayons sortent de l’uranium"
+      ],
+      [
+       "1898",
+       "Marie et Pierre Curie, Paris",
+       "Polonium et radium"
+      ],
+      [
+       "1911",
+       "Rutherford, Manchester",
+       "Le noyau de l’atome"
+      ],
+      [
+       "1934",
+       "Irène et Frédéric Joliot-Curie",
+       "La radioactivité artificielle"
+      ],
+      [
+       "1938",
+       "Hahn, Strassmann, Meitner",
+       "La fission"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les lettres circulent, les étudiants voyagent. En **1903**, le comité Nobel voulait oublier Marie. Un savant suédois prévient Pierre, qui proteste. Elle est récompensée, puis l’est de nouveau en **1911**. L’Académie des sciences française, elle, la refuse. ==La découverte de la radioactivité est l’œuvre d’une communauté scientifique, et non d’un génie isolé.=="
+    },
+    {
+     "type": "p",
+     "texte": "Les Curie ne déposent aucun brevet sur le radium. On l’utilise contre le cancer. On en met aussi dans des crèmes de beauté ! Des ouvrières américaines qui peignent des cadrans lumineux en meurent. Marie Curie elle-même succombe à une maladie du sang, en 1934. Ses carnets sont encore radioactifs."
+    }
+   ]
+  },
+  {
+   "titre": "Du partage au secret",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Fin **1938**, à Berlin, **Otto Hahn** obtient un résultat étrange. Il écrit à **Lise Meitner**, sa collègue autrichienne, juive, réfugiée en Suède. Au cours d’une promenade dans la neige, elle comprend : le noyau s’est cassé. C’est la [[fission|fission]]. Hahn aura le Nobel. Pas elle."
+    },
+    {
+     "type": "p",
+     "texte": "Tout de suite, des physiciens s’inquiètent. Une bombe est possible. En **1939**, Einstein signe une lettre au président Roosevelt. En 1942 commence le [[projet Manhattan|manhattan]]. Des savants qui publiaient tout ne publient plus rien. Le **6 août 1945**, une bombe rase Hiroshima."
+    },
+    {
+     "type": "p",
+     "texte": "==En quelques années, la physique de l’atome passe d’un savoir partagé par des savants à un secret gardé par des États.== L’espion **Klaus Fuchs** livre des plans à Moscou. L’URSS a sa bombe en **1949**. Le secret retarde un rival, il ne l’arrête pas."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Nés dans une boîte postale",
+     "texte": "Des ingénieurs du laboratoire de Los Alamos donnaient pour adresse une simple boîte postale : « P.O. Box 1663, Santa Fe ». Sur les actes de naissance de leurs bébés figurait ce même lieu. Officiellement, des dizaines d’enfants étaient donc nés dans une boîte aux lettres.",
+     "fiabilite": "Bien attesté par le musée de Los Alamos : l’adresse servait à cacher l’existence du site."
+    },
+    {
+     "type": "cas",
+     "titre": "Continuer ou s’arrêter ?",
+     "texte": "Fin 1944, les Alliés apprennent que l’Allemagne n’aura pas de bombe. Le physicien Joseph Rotblat travaillait à Los Alamos par peur d’Hitler. La raison a disparu.",
+     "question": "Que ferais-tu à sa place ?",
+     "reponse": "Rotblat est parti. Il fut presque le seul. Il a consacré sa vie au désarmement et reçu le Nobel de la paix en 1995. D’autres sont restés : curiosité, loyauté, espoir de finir la guerre plus vite. Aucun ne pensait mal faire. Se demander régulièrement « pourquoi est-ce que je fais cela ? » est une bonne habitude de scientifique et de citoyen."
+    },
+    {
+     "type": "p",
+     "texte": "==Produire un savoir ne suffit pas : il faut encore décider qui l’apprend, qui l’utilise et dans quel but.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1881-1882** : lois Ferry ; lire change la **santé, l’emploi, la fécondité, les droits**.",
+  "L’alphabétisation des femmes dépend de **choix politiques**.",
+  "**Becquerel (1896), Curie (1898), Rutherford, Meitner** : une science internationale.",
+  "**1903 et 1911** : deux prix Nobel pour Marie Curie.",
+  "**1942-1945** : la guerre transforme un savoir ouvert en **secret d’État**."
+ ],
+ "quiz": [
+  {
+   "question": "Quel effet l’alphabétisation des femmes a-t-elle souvent ?",
+   "reponses": [
+    "La mortalité des enfants baisse",
+    "Les villes se vident",
+    "Les impôts disparaissent"
+   ],
+   "bonne": 0,
+   "explication": "Elle améliore aussi l’emploi et la participation politique."
+  },
+  {
+   "question": "Que comprend Lise Meitner fin 1938 ?",
+   "reponses": [
+    "Le radium guérit",
+    "Le noyau d’uranium s’est cassé",
+    "L’atome n’existe pas"
+   ],
+   "bonne": 1,
+   "explication": "Elle nomme et explique la fission avec son neveu Otto Frisch."
+  },
+  {
+   "question": "Pourquoi parle-t-on de communauté scientifique ?",
+   "reponses": [
+    "Les savants vivent ensemble",
+    "Ils sont du même pays",
+    "Ils échangent et se critiquent"
+   ],
+   "bonne": 2,
+   "explication": "La radioactivité a été étudiée dans plusieurs pays à la fois."
+  },
+  {
+   "question": "Que change le projet Manhattan ?",
+   "reponses": [
+    "Il ouvre les laboratoires au public",
+    "Il impose le secret aux savants",
+    "Il interdit la physique"
+   ],
+   "bonne": 1,
+   "explication": "Les résultats ne sont plus publiés."
+  }
+ ],
+ "ecrire": "Présente une femme scientifique peu connue (Meitner, Franklin, Barré-Sinoussi…). Explique sa découverte, les obstacles rencontrés et la reconnaissance obtenue.",
+ "evenements": [
+  "hgt6_1",
+  "hgt6_2",
+  "hgt6_3",
+  "hgt6_4",
+  "hgt6_5",
+  "hgt6_6"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Éduscol et ministère des Armées, pistes pour le thème 6 de la spécialité HGGSP, classe terminale.",
+  "Marie Curie, Pierre Curie, 1923.",
+  "Institut de statistique de l’Unesco, données 2024.",
+  "Natalie Pigeard-Micault, Les Femmes du laboratoire de Marie Curie, 2013."
+ ]
+}

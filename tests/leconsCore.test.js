@@ -119,6 +119,7 @@ test('byTheme, forEvent et next suivent l\'ordre du programme', () => {
     assert.deepEqual(['histoire', 'geographie', 'emc'].map((m) => LeconsCore.byTheme(cat, '1re', m).reduce((n, g) => n + g.lecons.length, 0)), [12, 12, 4]);
     assert.deepEqual(['histoire', 'geographie', 'emc'].map((m) => LeconsCore.byTheme(cat, 'Tle', m).reduce((n, g) => n + g.lecons.length, 0)), [19, 11, 4]);
     assert.deepEqual(LeconsCore.byTheme(cat, 'HGGSP-1re', 'hggsp').map((g) => g.lecons.length), [4, 4, 4, 4, 4]);
+    assert.deepEqual(LeconsCore.byTheme(cat, 'HGGSP-Tle', 'hggsp').map((g) => g.lecons.length), [4, 4, 4, 4, 4, 4]);
     assert.equal(LeconsCore.next(cat, 'byzance-carolingiens').id, 'islam-bagdad');
     assert.equal(LeconsCore.next(cat, 'roi-absolu'), null, 'la leçon suivante reste dans la même matière');
     assert.deepEqual(LeconsCore.forEvent(cat, ['5e_7']).map((l) => l.id), ['byzance-carolingiens']);
@@ -135,7 +136,7 @@ test('tous les événements de 6e, de 5e, de 4e, de 3e, de 2de, de 1re et de Ter
 
 test('tous les événements de la spécialité HGGSP sont dans au moins une de ses leçons', () => {
     const cat = construire().lecons.filter((l) => l.matiere === 'hggsp');
-    Object.entries({ hgp1: 18, hgp2: 20, hgp3: 20, hgp4: 17, hgp5: 15 }).forEach(([p, n]) => { for (let i = 1; i <= n; i++) assert.ok(LeconsCore.forEvent(cat, [p + '_' + i]).length, p + '_' + i); });
+    Object.entries({ hgp1: 18, hgp2: 20, hgp3: 20, hgp4: 17, hgp5: 15, hgt1: 18, hgt2: 22, hgt3: 21, hgt4: 16, hgt5: 18, hgt6: 18 }).forEach(([p, n]) => { for (let i = 1; i <= n; i++) assert.ok(LeconsCore.forEvent(cat, [p + '_' + i]).length, p + '_' + i); });
 });
 
 test('la progression des leçons est synchronisée, et effacée avec le reste', () => {

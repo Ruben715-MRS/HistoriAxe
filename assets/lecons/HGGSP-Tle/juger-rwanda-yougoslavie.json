@@ -1,0 +1,253 @@
+{
+ "id": "juger-rwanda-yougoslavie",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "Histoire et mémoires",
+ "titre": "Juger pour reconstruire : Rwanda, ex-Yougoslavie",
+ "resume": "Sur l’herbe d’un village ou dans un tribunal de La Haye : comment juger des crimes immenses ?",
+ "question": "La justice peut-elle aider une société à revivre après un génocide ?",
+ "accroche": "**Rwanda, un matin de 2006.** Il n’y a pas de salle. Le tribunal, c’est l’herbe, à l’ombre d’un arbre. Des juges en écharpe, élus par leurs voisins, sont assis sur un banc. Une femme se lève. L’homme en face a tué son mari. Il habite à deux cents mètres. Elle demande seulement : « Où sont les corps ? »",
+ "mots": {
+  "tutsi": {
+   "mot": "Tutsi et Hutu",
+   "def": "Deux groupes de la société rwandaise, de même langue, que la colonisation belge a figés en catégories d’identité."
+  },
+  "gacaca": {
+   "mot": "Gacaca",
+   "def": "Tribunaux de village au Rwanda ; le mot désigne l’herbe."
+  },
+  "tpir": {
+   "mot": "TPIR",
+   "def": "Tribunal pénal international pour le Rwanda, à Arusha, en Tanzanie."
+  },
+  "tpiy": {
+   "mot": "TPIY",
+   "def": "Tribunal pénal international pour l’ex-Yougoslavie, à La Haye."
+  },
+  "ethnique": {
+   "mot": "Nettoyage ethnique",
+   "def": "Expulsion par la terreur d’une population pour rendre un territoire homogène."
+  },
+  "cpi": {
+   "mot": "CPI",
+   "def": "Cour pénale internationale, permanente, qui siège à La Haye depuis 2002."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1991",
+   "texte": "Début des guerres de Yougoslavie"
+  },
+  {
+   "date": "25 mai 1993",
+   "texte": "Création du TPIY"
+  },
+  {
+   "date": "7 avril-juillet 1994",
+   "texte": "Génocide des Tutsi"
+  },
+  {
+   "date": "8 novembre 1994",
+   "texte": "Création du TPIR"
+  },
+  {
+   "date": "juillet 1995",
+   "texte": "Massacre de Srebrenica"
+  },
+  {
+   "date": "1998",
+   "texte": "Statut de Rome"
+  },
+  {
+   "date": "2005-2012",
+   "texte": "Les gacaca jugent dans tout le Rwanda"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Rwanda, 1994 : cent jours",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au Rwanda, [[Tutsi et Hutu|tutsi]] parlent la même langue et partagent la même religion. En **1931**, les Belges inscrivent l’ethnie sur les papiers. Après l’indépendance, des Tutsi sont tués et chassés. Une radio les appelle « cafards »."
+    },
+    {
+     "type": "p",
+     "texte": "Le **6 avril 1994**, l’avion du président est abattu. Dès le lendemain, un plan se met en marche. En cent jours, entre **800 000 et un million** de personnes, presque toutes tutsi, sont assassinées, souvent par des voisins, à la machette. Le monde regarde. L’ONU réduit ses troupes."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Ce fut une guerre tribale, une colère spontanée.",
+     "verdict": "C’est faux.",
+     "texte": "Le génocide a été préparé : listes, milices, machettes importées, propagande. L’État l’a organisé, avec ses préfets et ses écoles. Parler de « haines ancestrales » efface les responsables. En 2021, le rapport de l’historien Vincent Duclert a conclu à des « responsabilités lourdes et accablantes » de la France, sans complicité dans l’intention."
+    },
+    {
+     "type": "p",
+     "texte": "==Le génocide des Tutsi fut un crime d’État, exécuté par une partie de la population.== D’où le problème : comment juger autant de coupables ?"
+    }
+   ]
+  },
+  {
+   "titre": "Deux échelles de justice",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "À **Arusha**, le [[TPIR|tpir]] vise les chefs. En **1998**, il condamne **Jean-Paul Akayesu**, un maire. C’est la première condamnation pour génocide par un tribunal international. Il juge aussi que le viol peut être un acte de génocide. Mais il est loin, lent : une soixantaine de condamnés en vingt ans."
+    },
+    {
+     "type": "p",
+     "texte": "Au pays, 120 000 suspects s’entassent en prison. Il faudrait plus d’un siècle. Le gouvernement s’inspire d’une coutume, la [[gacaca|gacaca]]. De **2005** à **2012**, environ 12 000 tribunaux examinent près de **deux millions** de dossiers."
+    },
+    {
+     "type": "tableau",
+     "titre": "Du sommet au village",
+     "colonnes": [
+      "TPIR",
+      "Gacaca"
+     ],
+     "lignes": [
+      [
+       "Qui juge ?",
+       "Des magistrats du monde entier",
+       "Des habitants élus, formés en quelques jours"
+      ],
+      [
+       "Qui est jugé ?",
+       "Les organisateurs",
+       "Les exécutants"
+      ],
+      [
+       "Force",
+       "Droit solide, portée mondiale",
+       "Vérité locale, corps retrouvés"
+      ],
+      [
+       "Limite",
+       "Lointain et coûteux",
+       "Peu de droits pour la défense, pressions"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Avouer réduisait la peine. ==Les gacaca ont permis de juger en masse et de faire vivre côte à côte victimes et bourreaux, au prix de garanties insuffisantes.== Elles n’ont pas examiné les crimes commis par l’armée du nouveau pouvoir, celle de **Paul Kagame**. Beaucoup le leur reprochent."
+    }
+   ]
+  },
+  {
+   "titre": "Ex-Yougoslavie : le tribunal de La Haye",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "L’ex-Yougoslavie, sept États",
+     "src": "assets/lecons/Tle/ex-yougoslavie.svg",
+     "alt": "Carte des Balkans. Slovénie, Croatie, Bosnie-Herzégovine, Serbie, Monténégro, Macédoine du Nord et Kosovo. Sarajevo et Srebrenica sont en Bosnie, Vukovar en Croatie.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Frontières d’aujourd’hui. Le Kosovo n’est pas reconnu par tous les États.",
+     "questions": [
+      [
+       "Où se trouve Srebrenica ?",
+       "Dans l’est de la Bosnie-Herzégovine, tout près de la Serbie."
+      ],
+      [
+       "Combien d’États sont nés de l’ancienne fédération ?",
+       "Sept, si l’on compte le Kosovo, indépendant depuis 2008 mais non reconnu par la Serbie."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En Yougoslavie, des dirigeants nationalistes veulent des territoires homogènes. C’est le [[nettoyage ethnique|ethnique]]. En juillet **1995**, à **Srebrenica**, zone « protégée » par l’ONU, des forces serbes de Bosnie tuent plus de 8 000 hommes et garçons musulmans."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[TPIY|tpiy]] est créé dès **1993**, en pleine guerre. Il inculpe 161 personnes. **Slobodan Milošević** devient le premier chef d’État jugé par une telle cour ; il meurt en prison en 2006. **Radovan Karadžić** et **Ratko Mladić** sont condamnés à perpétuité, pour génocide."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le guérisseur à la longue barbe",
+     "texte": "Pendant treize ans, Karadžić échappe à la police. En juillet 2008, on arrête à Belgrade, dans un autobus, un certain « docteur Dabić ». Barbe blanche, chignon, il soignait par les énergies et écrivait dans un magazine de santé. C’était lui.",
+     "fiabilite": "Bien attesté : photos, articles et conférences du faux docteur ont été publiés après son arrestation."
+    },
+    {
+     "type": "p",
+     "texte": "A-t-il réconcilié ? Peu. En Serbie, beaucoup y voient un tribunal contre les Serbes. Des rues portent le nom de condamnés. ==Le TPIY a établi les faits et créé du droit, mais un jugement ne suffit pas à changer les mémoires.=="
+    },
+    {
+     "type": "p",
+     "texte": "Son héritage est mondial. La [[CPI|cpi]] naît du statut de Rome, en **1998**. Elle compte 125 États. Ni les États-Unis, ni la Russie, ni la Chine n’en sont membres. Les États-Unis ont même sanctionné ses juges en 2025."
+    },
+    {
+     "type": "cas",
+     "titre": "La vérité ou la peine ?",
+     "texte": "Un homme propose d’indiquer une fosse où reposent quarante personnes. En échange, il veut une peine réduite. Sans lui, on ne la trouvera jamais.",
+     "question": "Que faut-il accepter ?",
+     "reponse": "Au Rwanda, on a souvent dit oui : pour les familles, enterrer les leurs comptait davantage que des années de prison. D’autres refusent que l’on achète la vérité. Les deux positions sont dignes. Une justice d’après-guerre cherche plusieurs choses à la fois : punir, savoir, réparer, empêcher que cela recommence."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1994** : génocide des Tutsi, **800 000 à un million** de morts en cent jours, organisé par l’État.",
+  "**TPIR** : les chefs. **Gacaca (2005-2012)** : près de deux millions de dossiers.",
+  "**Srebrenica, juillet 1995** : plus de 8 000 morts, reconnu comme génocide.",
+  "**TPIY (1993-2017)** : 161 inculpés ; il établit les faits sans réconcilier.",
+  "**CPI** : permanente, 125 États, mais sans les plus grandes puissances."
+ ],
+ "quiz": [
+  {
+   "question": "Qui juge dans une gacaca ?",
+   "reponses": [
+    "Des juges de l’ONU",
+    "Des habitants élus",
+    "Des officiers"
+   ],
+   "bonne": 1,
+   "explication": "Le mot désigne l’herbe où l’on se réunit."
+  },
+  {
+   "question": "Pourquoi parle-t-on d’un crime d’État au Rwanda ?",
+   "reponses": [
+    "Il a été planifié et encadré par les autorités",
+    "Il a eu lieu dans la capitale",
+    "Il visait le président"
+   ],
+   "bonne": 0,
+   "explication": "Listes, milices et radio le préparaient."
+  },
+  {
+   "question": "Quelle première obtient le TPIR en 1998 ?",
+   "reponses": [
+    "Le premier procès télévisé",
+    "La première peine de mort",
+    "La première condamnation internationale pour génocide"
+   ],
+   "bonne": 2,
+   "explication": "Il s’agit de Jean-Paul Akayesu."
+  },
+  {
+   "question": "Quelle est la limite principale du TPIY ?",
+   "reponses": [
+    "Il n’a jugé personne",
+    "Il n’a pas réconcilié les mémoires",
+    "Il siégeait au Rwanda"
+   ],
+   "bonne": 1,
+   "explication": "Des condamnés sont encore célébrés comme des héros."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe argumenté : « Les gacaca étaient-elles une bonne justice ? » Donne deux arguments pour, deux contre, et une conclusion nuancée.",
+ "evenements": [
+  "hgt3_11",
+  "hgt3_12",
+  "hgt3_13",
+  "hgt3_14"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Éduscol et ministère des Armées, pistes pour le thème 3 de la spécialité HGGSP, classe terminale.",
+  "Hélène Dumas, Le Génocide au village, 2014.",
+  "Commission Duclert, La France, le Rwanda et le génocide des Tutsi, 2021.",
+  "Tribunal pénal international pour l’ex-Yougoslavie, bilan, 2017.",
+  "Carte : HistoriAxe, fond Natural Earth."
+ ]
+}

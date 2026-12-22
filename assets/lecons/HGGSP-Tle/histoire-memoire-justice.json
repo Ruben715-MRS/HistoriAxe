@@ -1,0 +1,256 @@
+{
+ "id": "histoire-memoire-justice",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "Histoire et mémoires",
+ "titre": "Histoire, mémoire, justice",
+ "resume": "Se souvenir, comprendre, juger : trois gestes proches, à ne jamais confondre.",
+ "question": "Quelle différence entre se souvenir du passé et l’étudier ?",
+ "accroche": "**Bordeaux, 31 octobre 1997.** L’historien américain **Robert Paxton** est appelé à la barre. On juge **Maurice Papon**, ancien haut fonctionnaire de Vichy, qui a fait déporter des Juifs. Paxton explique le régime, pendant des heures. Un autre historien, **Henry Rousso**, a refusé de venir. Pour lui, un savant n’a pas sa place dans un tribunal. Qui a raison ?",
+ "image": {
+  "src": "assets/portraits/pan_fr_veil.jpg",
+  "alt": "Portrait de Simone Veil."
+ },
+ "mots": {
+  "memoire": {
+   "mot": "Mémoire",
+   "def": "Souvenir vivant du passé, porté par une personne ou un groupe, avec ses émotions et ses oublis."
+  },
+  "histoire": {
+   "mot": "Histoire",
+   "def": "Étude critique du passé, à partir de sources, avec une méthode."
+  },
+  "humanite": {
+   "mot": "Crime contre l’humanité",
+   "def": "Attaque généralisée ou systématique contre une population civile : meurtre, déportation, esclavage…"
+  },
+  "genocide": {
+   "mot": "Génocide",
+   "def": "Crime commis dans l’intention de détruire tout ou partie d’un groupe national, ethnique, racial ou religieux."
+  },
+  "memorielle": {
+   "mot": "Loi mémorielle",
+   "def": "Loi par laquelle l’État dit officiellement comment nommer un fait passé."
+  },
+  "imprescriptible": {
+   "mot": "Imprescriptible",
+   "def": "Qui peut être jugé sans limite de temps."
+  }
+ },
+ "reperes": [
+  {
+   "date": "8 août 1945",
+   "texte": "Le crime contre l’humanité entre dans le droit"
+  },
+  {
+   "date": "9 décembre 1948",
+   "texte": "Convention sur le génocide"
+  },
+  {
+   "date": "1964",
+   "texte": "En France, ces crimes deviennent imprescriptibles"
+  },
+  {
+   "date": "13 juillet 1990",
+   "texte": "Loi Gayssot"
+  },
+  {
+   "date": "16 juillet 1995",
+   "texte": "Discours de Jacques Chirac au Vél’ d’Hiv"
+  },
+  {
+   "date": "1997-1998",
+   "texte": "Procès Papon"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Deux façons de parler du passé",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Un grand-père raconte sa guerre. C’est de la [[mémoire|memoire]] : elle est sincère, partielle, changeante. Un chercheur croise son récit avec des archives. C’est de l’[[histoire|histoire]]. ==La mémoire cherche la fidélité, l’histoire cherche la vérité.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Trois regards sur un même passé",
+     "src": "assets/lecons/HGGSP-Tle/histoire-memoire-justice.svg",
+     "alt": "Schéma en trois colonnes : la mémoire se souvient, avec ses émotions ; l’histoire explique, à partir de sources ; la justice juge des personnes, selon la loi.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Laquelle peut condamner quelqu’un ?",
+       "Seulement la justice. L’histoire explique, elle ne punit pas."
+      ],
+      [
+       "En quoi la mémoire est-elle utile à l’historien ?",
+       "Les témoignages sont des sources, à croiser avec d’autres."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "**Maurice Halbwachs**, sociologue mort à Buchenwald en 1945, a montré que notre mémoire est aussi collective. Une famille, un régiment, un pays choisissent ce qu’ils retiennent. **Pierre Nora** a étudié ces « lieux de mémoire » : un monument, une fête, un livre d’école."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Un témoin a forcément raison : il y était.",
+     "verdict": "Pas toujours.",
+     "texte": "Il a vu une partie des choses, de sa place, et il reconstruit ses souvenirs. Cela ne veut pas dire qu’il ment. L’historien écoute, compare, date. Sans témoins, il manquerait la chair des événements. Sans critique, il n’y aurait pas d’histoire."
+    }
+   ]
+  },
+  {
+   "titre": "Nommer les crimes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les mots ont une date de naissance. Le [[crime contre l’humanité|humanite]] entre dans le droit en **août 1945**, pour juger les nazis à **Nuremberg**. Il vise une attaque massive contre des civils."
+    },
+    {
+     "type": "p",
+     "texte": "Le mot [[génocide|genocide]] est inventé en **1944** par le juriste polonais **Raphael Lemkin**. Quarante-neuf membres de sa famille ont été assassinés. Il harcèle les diplomates jusqu’à l’adoption de la convention du **9 décembre 1948**. ==Un génocide se définit par une intention : détruire un groupe pour ce qu’il est, et non pour ce qu’il fait.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux crimes à distinguer",
+     "colonnes": [
+      "Crime contre l’humanité",
+      "Génocide"
+     ],
+     "lignes": [
+      [
+       "Victimes",
+       "Des civils",
+       "Un groupe visé comme tel"
+      ],
+      [
+       "À prouver",
+       "Une attaque massive ou organisée",
+       "L’intention de détruire"
+      ],
+      [
+       "Exemple jugé",
+       "La persécution des civils en Bosnie",
+       "Les Tutsi au Rwanda ; Srebrenica"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En France, ces crimes sont [[imprescriptibles|imprescriptible]] depuis **1964**. C’est ce qui a permis de juger **Klaus Barbie** en 1987, quarante ans après."
+    }
+   ]
+  },
+  {
+   "titre": "L’État et le passé",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Longtemps, la France a préféré le silence sur Vichy. Le **16 juillet 1995**, **Jacques Chirac** reconnaît : « La France, ce jour-là, accomplissait l’irréparable. » La mémoire devient une affaire publique."
+    },
+    {
+     "type": "tableau",
+     "titre": "Des lois sur le passé",
+     "colonnes": [
+      "Loi",
+      "Objet"
+     ],
+     "lignes": [
+      [
+       "1990",
+       "Loi Gayssot",
+       "Punit la contestation des crimes nazis jugés à Nuremberg"
+      ],
+      [
+       "2001",
+       "Loi sur les Arméniens",
+       "Reconnaît le génocide de 1915"
+      ],
+      [
+       "2001",
+       "Loi Taubira",
+       "Reconnaît la traite et l’esclavage comme crimes contre l’humanité"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Ces [[lois mémorielles|memorielle]] divisent. En **2005**, un texte demande aux programmes de souligner le « rôle positif » de la colonisation. Des historiens protestent : ce n’est pas au Parlement d’écrire l’histoire. La phrase est supprimée en 2006."
+    },
+    {
+     "type": "cas",
+     "titre": "L’historien au tribunal",
+     "texte": "Un juge te demande, à toi historienne, si l’accusé de quatre-vingt-sept ans « savait » en 1942. Tu connais très bien l’époque, mais tu n’as aucun document sur ses pensées.",
+     "question": "Que réponds-tu ?",
+     "reponse": "Tu peux expliquer ce que savaient en général les fonctionnaires de son rang. Tu ne peux pas dire ce qu’il savait, lui. Le juge doit trancher par oui ou par non ; l’historienne garde le droit de dire « on l’ignore ». Paxton et Rousso défendaient chacun une idée juste : éclairer, sans se substituer au juge."
+    },
+    {
+     "type": "p",
+     "texte": "==L’histoire aide la mémoire et la justice, mais elle perd sa valeur si l’une ou l’autre lui dicte ses conclusions.== Ce principe va te servir pour 1914, pour l’Algérie, pour le Rwanda et pour la Shoah."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Mémoire** : vivante, partielle, affective. **Histoire** : critique, fondée sur des sources.",
+  "**Crime contre l’humanité** : 1945. **Génocide** : mot de 1944, convention de **1948**.",
+  "Ce qui définit le génocide : **l’intention** de détruire un groupe.",
+  "**1995** : Jacques Chirac reconnaît la responsabilité de la France.",
+  "Les **lois mémorielles** protègent ou reconnaissent, mais font débat."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce qui distingue l’histoire de la mémoire ?",
+   "reponses": [
+    "L’histoire est plus ancienne",
+    "L’histoire critique et croise ses sources",
+    "La mémoire est toujours fausse"
+   ],
+   "bonne": 1,
+   "explication": "Elles se nourrissent l’une l’autre, sans se confondre."
+  },
+  {
+   "question": "Qui invente le mot « génocide » ?",
+   "reponses": [
+    "Raphael Lemkin",
+    "Robert Paxton",
+    "Pierre Nora"
+   ],
+   "bonne": 0,
+   "explication": "Ce juriste publie le mot en 1944."
+  },
+  {
+   "question": "Que signifie « imprescriptible » ?",
+   "reponses": [
+    "Impossible à prouver",
+    "Pardonné",
+    "Jugeable sans limite de temps"
+   ],
+   "bonne": 2,
+   "explication": "Klaus Barbie a pu être jugé en 1987."
+  },
+  {
+   "question": "Pourquoi des historiens contestent-ils la loi de 2005 ?",
+   "reponses": [
+    "Elle dicte une vision du passé",
+    "Elle coûte trop cher",
+    "Elle supprime l’histoire"
+   ],
+   "bonne": 0,
+   "explication": "Ils défendent la liberté de la recherche."
+  }
+ ],
+ "ecrire": "« L’historien doit-il témoigner dans un procès ? » Défends les deux points de vue, puis donne le tien en trois phrases.",
+ "evenements": [
+  "hgt3_8",
+  "hgt3_9"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Éduscol et ministère des Armées, pistes pour le thème 3 de la spécialité HGGSP, classe terminale.",
+  "Convention pour la prévention et la répression du crime de génocide, 9 décembre 1948.",
+  "Henry Rousso, La Hantise du passé, 1998.",
+  "Schéma : HistoriAxe."
+ ]
+}

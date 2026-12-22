@@ -1,0 +1,249 @@
+{
+ "id": "patrimoine-notion",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "Identifier, protéger et valoriser le patrimoine : enjeux géopolitiques",
+ "titre": "Le patrimoine : de l’héritage familial au bien de tous",
+ "resume": "Une cathédrale, un plat, une forêt, une langue : tout peut-il devenir patrimoine ?",
+ "question": "Qui décide de ce qui mérite d’être transmis ?",
+ "accroche": "**Haute-Égypte, 1964-1968.** Des ouvriers scient le visage du pharaon **Ramsès II**. Chaque bloc pèse jusqu’à trente tonnes. On numérote, on hisse, on remonte le tout 65 mètres plus haut. Sans cela, le temple d’**Abou Simbel** disparaîtrait sous le lac du barrage d’Assouan. Cinquante pays paient. Pour la première fois, un temple égyptien appartient un peu à toute l’humanité.",
+ "mots": {
+  "patrimoine": {
+   "mot": "Patrimoine",
+   "def": "Ensemble des biens, matériels ou non, reçus du passé et jugés dignes d’être transmis."
+  },
+  "patrimonialisation": {
+   "mot": "Patrimonialisation",
+   "def": "Processus par lequel un bien devient du patrimoine."
+  },
+  "immateriel": {
+   "mot": "Patrimoine immatériel",
+   "def": "Savoir-faire, fêtes, musiques, traditions vivantes."
+  },
+  "vue": {
+   "mot": "Valeur universelle exceptionnelle",
+   "def": "Critère de l’Unesco : importance qui dépasse les frontières et les générations."
+  },
+  "peril": {
+   "mot": "Patrimoine en péril",
+   "def": "Bien inscrit que menacent la guerre, l’abandon ou les aménagements."
+  },
+  "vandalisme": {
+   "mot": "Vandalisme",
+   "def": "Destruction volontaire de biens ; le mot est inventé par l’abbé Grégoire en 1794."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1794",
+   "texte": "L’abbé Grégoire dénonce le « vandalisme »"
+  },
+  {
+   "date": "31 décembre 1913",
+   "texte": "Loi sur les monuments historiques"
+  },
+  {
+   "date": "1960",
+   "texte": "Appel de l’Unesco pour les temples de Nubie"
+  },
+  {
+   "date": "1972",
+   "texte": "Convention du patrimoine mondial"
+  },
+  {
+   "date": "2001",
+   "texte": "Destruction des bouddhas de Bâmiyân"
+  },
+  {
+   "date": "2003",
+   "texte": "Convention sur le patrimoine immatériel"
+  },
+  {
+   "date": "2026",
+   "texte": "1 273 biens inscrits"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un mot qui s’élargit",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le [[patrimoine|patrimoine]] désigne d’abord ce que l’on hérite de ses parents. La Révolution le rend collectif. On pille les églises, on abat des statues. L’**abbé Grégoire** invente alors le mot [[vandalisme|vandalisme]] : « Je créai le mot pour tuer la chose. » Les biens du roi et du clergé deviennent ceux de la nation."
+    },
+    {
+     "type": "p",
+     "texte": "Depuis, tout s’ajoute. Les châteaux, puis les usines, les jardins, les langues, les recettes. ==Rien n’est patrimoine par nature : un bien le devient parce qu’une société choisit de le transmettre.== Ce choix s’appelle la [[patrimonialisation|patrimonialisation]]."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois sortes de patrimoine",
+     "colonnes": [
+      "Exemple français",
+      "Exemple mondial"
+     ],
+     "lignes": [
+      [
+       "Culturel",
+       "Le Mont-Saint-Michel",
+       "La Grande Muraille"
+      ],
+      [
+       "Naturel",
+       "La Réunion, ses pitons et cirques",
+       "Les Galápagos"
+      ],
+      [
+       "Immatériel",
+       "Le compagnonnage",
+       "Le reggae de Jamaïque"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le patrimoine, c’est ce qui est beau et ancien.",
+     "verdict": "Pas seulement.",
+     "texte": "**Auschwitz** est inscrit depuis 1979 et les plages du Débarquement depuis 2026. On transmet aussi des lieux de souffrance ou de travail. Le centre du Havre, rebâti après 1945, l’est aussi. Ce qui compte est le sens qu’une société donne au bien."
+    }
+   ]
+  },
+  {
+   "titre": "L’Unesco : une idée universelle",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le sauvetage d’Abou Simbel inspire une règle. En **1972**, la **convention du patrimoine mondial** crée une liste. Un bien doit avoir une [[valeur universelle exceptionnelle|vue]]. Le pays s’engage à le protéger. En **2003**, une autre convention ajoute le [[patrimoine immatériel|immateriel]]."
+    },
+    {
+     "type": "barres",
+     "titre": "Le patrimoine mondial en 2026",
+     "lignes": [
+      {
+       "nom": "Biens culturels",
+       "valeur": 991
+      },
+      {
+       "nom": "Biens naturels",
+       "valeur": 240
+      },
+      {
+       "nom": "Biens mixtes",
+       "valeur": 42
+      }
+     ],
+     "source": "Liste du patrimoine mondial après la session de Busan, juillet 2026.",
+     "unite": "biens"
+    },
+    {
+     "type": "p",
+     "texte": "Fin juillet **2026**, la liste compte **1 273** biens dans 173 pays. L’Italie et la Chine sont en tête. La France en a **56**. L’Europe et l’Amérique du Nord en réunissent près de la moitié. L’Afrique subsaharienne, moins d’un dixième. ==La liste du patrimoine mondial se dit universelle, mais elle reflète longtemps le regard et les moyens des pays riches.=="
+    },
+    {
+     "type": "p",
+     "texte": "Un classement attire des touristes, de l’argent, du prestige. Les États font donc campagne. C’est une forme de *soft power*. Les États-Unis ont quitté l’Unesco, y sont revenus, puis en sortent de nouveau fin **2026**."
+    }
+   ]
+  },
+  {
+   "titre": "Des biens menacés",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Quelques lieux sauvés, abîmés ou détruits",
+     "src": "assets/lecons/HGGSP-Tle/patrimoine-menace.svg",
+     "alt": "Carte de l’Europe, de l’Afrique et de l’Asie avec sept lieux : Venise, Abou Simbel, Tombouctou, Palmyre, Bâmiyân, Angkor et Odessa. Abou Simbel et Angkor sont en vert, sauvés ; les autres en rouge ou en orange, détruits ou menacés.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "legende": "En vert, des lieux sauvés ; en orange, des lieux menacés ; en rouge, des lieux en partie détruits.",
+     "questions": [
+      [
+       "Quelle est la cause principale des destructions en rouge ?",
+       "La guerre et l’extrémisme : talibans à Bâmiyân, Daech à Palmyre, djihadistes à Tombouctou."
+      ],
+      [
+       "Quel autre danger pèse sur Venise ?",
+       "La montée des eaux et l’excès de touristes."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En mars **2001**, les talibans dynamitent deux bouddhas géants à **Bâmiyân**. En 2015, Daech fait sauter les temples de **Palmyre** et assassine l’archéologue **Khaled al-Assaad**, qui refusait de dire où il avait caché des œuvres. ==Détruire le patrimoine d’un peuple, c’est attaquer son identité et chercher à se faire voir du monde entier.=="
+    },
+    {
+     "type": "p",
+     "texte": "La guerre n’est pas seule en cause. Le climat, les promoteurs, le tourisme abîment aussi. L’Unesco classe alors le bien « [[en péril|peril]] ». C’est une alerte, pas une police. En 2021, elle a même retiré **Liverpool** de la liste, à cause de tours modernes sur ses anciens docks."
+    },
+    {
+     "type": "cas",
+     "titre": "Reconstruire à l’identique ?",
+     "texte": "Les niches des bouddhas de Bâmiyân sont vides. Des experts proposent de rebâtir une statue avec les morceaux retrouvés. D’autres veulent garder le vide.",
+     "question": "Quel choix ferais-tu ?",
+     "reponse": "Reconstruire rend un repère aux habitants et refuse la victoire des destructeurs. Mais une copie efface le crime et n’est plus l’œuvre d’origine. Garder le vide témoigne. Le vieux centre de Varsovie, rasé en 1944 puis rebâti, est pourtant inscrit à l’Unesco : la volonté de reconstruire peut devenir elle-même un patrimoine."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Le **patrimoine** résulte d’un **choix** de transmettre : la patrimonialisation.",
+  "**1972** : patrimoine mondial. **2003** : patrimoine immatériel.",
+  "**2026** : 1 273 biens dans 173 pays, répartis de façon inégale.",
+  "Menaces : **guerres, climat, urbanisme, surtourisme**.",
+  "Inscrire un bien, c’est aussi gagner en **influence**."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi déplace-t-on Abou Simbel ?",
+   "reponses": [
+    "Pour l’exposer à Paris",
+    "Pour le sauver des eaux d’un barrage",
+    "À cause d’une guerre"
+   ],
+   "bonne": 1,
+   "explication": "L’opération est financée par une cinquantaine de pays."
+  },
+  {
+   "question": "Qu’est-ce que la patrimonialisation ?",
+   "reponses": [
+    "Le processus qui fait d’un bien un patrimoine",
+    "La vente d’un monument",
+    "La copie d’une œuvre"
+   ],
+   "bonne": 0,
+   "explication": "Elle dépend toujours de choix sociaux et politiques."
+  },
+  {
+   "question": "Que protège la convention de 2003 ?",
+   "reponses": [
+    "Les parcs naturels",
+    "Les châteaux",
+    "Les traditions vivantes"
+   ],
+   "bonne": 2,
+   "explication": "Danses, savoir-faire et fêtes en font partie."
+  },
+  {
+   "question": "Que signifie l’inscription « en péril » ?",
+   "reponses": [
+    "Le bien est vendu",
+    "Le bien est menacé et l’Unesco alerte",
+    "Le bien est interdit au public"
+   ],
+   "bonne": 1,
+   "explication": "Elle attire l’attention et parfois des financements."
+  }
+ ],
+ "ecrire": "Choisis un bien de ta commune qui n’est pas protégé. Écris la lettre qui propose de le faire reconnaître comme patrimoine : valeur, menaces, public visé.",
+ "evenements": [
+  "hgt4_6",
+  "hgt4_7",
+  "hgt4_9"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol sur le patrimoine, spécialité HGGSP, classe terminale, novembre 2025.",
+  "Unesco, Liste du patrimoine mondial, 48e session, Busan, juillet 2026.",
+  "Françoise Choay, L’Allégorie du patrimoine, 1992.",
+  "Carte : HistoriAxe, fond Natural Earth."
+ ]
+}

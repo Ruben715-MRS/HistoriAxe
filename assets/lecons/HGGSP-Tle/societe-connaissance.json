@@ -1,0 +1,216 @@
+{
+ "id": "societe-connaissance",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "L’enjeu de la connaissance",
+ "titre": "La société de la connaissance",
+ "resume": "Une idée peut valoir plus qu’une usine. Mais qui produit les idées, et qui y a accès ?",
+ "question": "Pourquoi la connaissance est-elle devenue un enjeu de puissance ?",
+ "accroche": "**Alexandrie, IIIe siècle avant notre ère.** Quand un navire entre au port, des soldats montent à bord. Ils ne cherchent ni or ni armes. Ils cherchent des **livres**. On les emporte à la Bibliothèque, on les copie. Souvent, on rend la copie et on garde l’original. Les rois d’Égypte l’avaient compris : posséder le savoir du monde, c’est déjà régner un peu sur lui.",
+ "mots": {
+  "connaissance": {
+   "mot": "Connaissance",
+   "def": "Savoir compris, organisé et utilisable, à la différence d’une simple donnée."
+  },
+  "societe": {
+   "mot": "Société de la connaissance",
+   "def": "Société où le savoir est la première source de richesse."
+  },
+  "scientifique": {
+   "mot": "Communauté scientifique",
+   "def": "Ensemble des savants qui échangent, critiquent et valident leurs résultats."
+  },
+  "brevet": {
+   "mot": "Brevet",
+   "def": "Titre qui donne à un inventeur l’exclusivité de son invention, vingt ans en général."
+  },
+  "pairs": {
+   "mot": "Évaluation par les pairs",
+   "def": "Relecture critique d’une recherche par d’autres spécialistes avant publication."
+  },
+  "rd": {
+   "mot": "R&D",
+   "def": "Recherche et développement : ce que l’on dépense pour découvrir et innover."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1660",
+   "texte": "Fondation de la Royal Society à Londres"
+  },
+  {
+   "date": "1751-1772",
+   "texte": "L’Encyclopédie de Diderot et d’Alembert"
+  },
+  {
+   "date": "1881-1882",
+   "texte": "Lois de Jules Ferry sur l’école"
+  },
+  {
+   "date": "1945",
+   "texte": "L’arme atomique montre le pouvoir de la science"
+  },
+  {
+   "date": "1969",
+   "texte": "Peter Drucker parle de « société de la connaissance »"
+  },
+  {
+   "date": "2001",
+   "texte": "Naissance de Wikipédia"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une idée de 1969",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1969**, l’Américain **Peter Drucker**, spécialiste de l’entreprise, annonce une « [[société de la connaissance|societe]] ». Selon lui, le travailleur décisif n’est plus l’ouvrier ni le paysan, mais celui qui sait. ==Pour Peter Drucker, la connaissance devient la ressource principale de l’économie, avant la terre, le travail et le capital.=="
+    },
+    {
+     "type": "p",
+     "texte": "Il faut distinguer trois mots. Une **donnée** : 39,2. Une **information** : ce patient a 39,2 de fièvre. Une [[connaissance|connaissance]] : savoir ce que cela signifie et quoi faire. Une machine stocke des données. Comprendre est autre chose."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Avec Internet et l’intelligence artificielle, plus besoin d’apprendre.",
+     "verdict": "C’est plutôt l’inverse.",
+     "texte": "Pour poser une bonne question, repérer une erreur, relier deux idées, il faut déjà savoir. Une IA produit une réponse vraisemblable, pas forcément vraie. Celui qui n’y connaît rien ne le verra pas. Plus l’information est abondante, plus la culture personnelle est utile."
+    }
+   ]
+  },
+  {
+   "titre": "Produire et partager",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La science avance par une [[communauté scientifique|scientifique]]. Au XVIIe siècle, les savants s’écrivent d’un pays à l’autre, même en guerre. La Royal Society prend pour devise : « Ne crois personne sur parole. » L’[[évaluation par les pairs|pairs]] vient de là."
+    },
+    {
+     "type": "p",
+     "texte": "Mais savoir rapporte aussi. Un [[brevet|brevet]] récompense l’inventeur, et empêche les autres de l’utiliser. Pendant le Covid-19, l’Inde et l’Afrique du Sud ont demandé de suspendre ceux des vaccins. Des pays riches ont refusé longtemps. ==La connaissance est un bien particulier : la partager ne la fait pas perdre, mais la garder pour soi donne du pouvoir.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Ouvrir ou fermer ?",
+     "colonnes": [
+      "Avantage",
+      "Risque"
+     ],
+     "lignes": [
+      [
+       "Publier",
+       "Le savoir progresse plus vite",
+       "Un rival peut s’en servir"
+      ],
+      [
+       "Breveter",
+       "L’inventeur est payé",
+       "Les plus pauvres attendent"
+      ],
+      [
+       "Garder secret",
+       "Avance militaire ou commerciale",
+       "Les erreurs restent cachées"
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le vaccin sans brevet",
+     "texte": "En 1955, un journaliste demande à Jonas Salk, inventeur d’un vaccin contre la polio, à qui appartient le brevet. « Au peuple, je dirais. Il n’y a pas de brevet. Pourrait-on breveter le Soleil ? » La réponse est restée célèbre.",
+     "fiabilite": "La phrase est filmée. Des juristes avaient toutefois étudié la question et jugé qu’un brevet serait sans doute refusé."
+    }
+   ]
+  },
+  {
+   "titre": "Des acteurs et des inégalités",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Qui produit le savoir ? Des universités, des États, des entreprises, des associations, et aussi des paysans ou des guérisseurs. Les États-Unis et la Chine dépensent, de loin, le plus en [[R&D|rd]]. La Chine publie même plus d’articles que tout autre pays."
+    },
+    {
+     "type": "p",
+     "texte": "L’accès reste inégal. En **2024**, environ **739 millions** de jeunes et d’adultes ne savaient ni lire ni écrire. Près de deux tiers étaient des femmes. Dans les pays riches, plus de la moitié des jeunes vont dans le supérieur ; en Afrique subsaharienne, moins d’un sur dix. ==La société de la connaissance ne supprime pas les inégalités : elle avantage ceux qui savent déjà.=="
+    },
+    {
+     "type": "p",
+     "texte": "Les États se disputent les talents. En **2025**, les États-Unis ont coupé des budgets et limité des visas. L’Europe a lancé un programme pour accueillir leurs chercheurs, sous le slogan « Choose Europe ». Dans les années 1930, l’histoire allait dans l’autre sens : **Einstein** fuyait Berlin."
+    },
+    {
+     "type": "cas",
+     "titre": "La chercheuse et le virus",
+     "texte": "Une biologiste découvre comment un virus de la grippe deviendrait très contagieux. Publier aiderait à préparer un vaccin. Cela donnerait aussi une recette à un groupe malveillant.",
+     "question": "Doit-elle publier ?",
+     "reponse": "Le cas s’est vraiment posé en 2011. Après des mois de débat, les articles ont paru, presque en entier. Une solution intermédiaire consiste à publier le résultat, mais pas le détail de la méthode. Tu vois que la connaissance n’est jamais neutre dans ses effets : celui qui la produit porte une part de responsabilité."
+    },
+    {
+     "type": "p",
+     "texte": "Ce thème suit trois pistes : donner accès au savoir, le garder secret ou l’échanger, puis se battre dans le cyberespace, qui le contient désormais presque tout entier."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Peter Drucker, 1969** : la connaissance, première ressource économique.",
+  "**Donnée, information, connaissance** : trois niveaux différents.",
+  "La science repose sur la **critique** et l’échange entre savants.",
+  "**Brevets** et **secret** limitent le partage, pour l’argent ou la puissance.",
+  "**739 millions** de personnes ne savent pas lire, dont deux tiers de femmes."
+ ],
+ "quiz": [
+  {
+   "question": "Que dit Peter Drucker en 1969 ?",
+   "reponses": [
+    "Les usines vont disparaître",
+    "La connaissance devient la ressource principale",
+    "Internet va naître"
+   ],
+   "bonne": 1,
+   "explication": "Il annonce une « société de la connaissance »."
+  },
+  {
+   "question": "Qu’est-ce qu’une connaissance ?",
+   "reponses": [
+    "Un savoir compris et utilisable",
+    "Un chiffre isolé",
+    "Un fichier stocké"
+   ],
+   "bonne": 0,
+   "explication": "Une donnée seule ne dit rien sans explication."
+  },
+  {
+   "question": "À quoi sert l’évaluation par les pairs ?",
+   "reponses": [
+    "À vendre une découverte",
+    "À noter les élèves",
+    "À vérifier une recherche avant publication"
+   ],
+   "bonne": 2,
+   "explication": "D’autres spécialistes cherchent les erreurs."
+  },
+  {
+   "question": "Quel est l’effet d’un brevet ?",
+   "reponses": [
+    "Il rend l’invention gratuite",
+    "Il réserve l’invention pour un temps",
+    "Il interdit de publier"
+   ],
+   "bonne": 1,
+   "explication": "En général, pour vingt ans."
+  }
+ ],
+ "ecrire": "« Faut-il partager toutes les connaissances ? » Rédige une réponse en deux paragraphes, avec un exemple médical et un exemple militaire.",
+ "evenements": [
+  "hgt6_1",
+  "hgt6_6"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Éduscol et ministère des Armées, pistes pour le thème 6 de la spécialité HGGSP, classe terminale.",
+  "Peter Drucker, The Age of Discontinuity, 1969.",
+  "Unesco, Journée internationale de l’alphabétisation, septembre 2026.",
+  "Christian Jacob (dir.), Lieux de savoir, 2007-2011."
+ ]
+}

@@ -1,0 +1,243 @@
+{
+ "id": "course-espace-puissance-mer",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "De nouveaux espaces de conquête",
+ "titre": "Conquérir l’espace, dominer les mers",
+ "resume": "Des fusées pour impressionner, des sous-marins pour ne jamais être vus.",
+ "question": "Comment l’espace et la mer servent-ils à affirmer sa puissance ?",
+ "accroche": "**12 avril 1961, 9 h 07.** « *Poyekhali !* » (« C’est parti ! »), lance **Youri Gagarine**. Il a vingt-sept ans. Il fait le tour de la Terre en 108 minutes. Pour atterrir, il doit sauter en parachute. Les Soviétiques le cachent d’abord : selon le règlement, un record n’est valable que si le pilote reste dans son appareil. La gloire compte autant que l’exploit.",
+ "image": {
+  "src": "assets/portraits/pan_ru_gagarine.jpg",
+  "alt": "Portrait de Youri Gagarine."
+ },
+ "mots": {
+  "missile": {
+   "mot": "Missile balistique",
+   "def": "Engin lancé très haut par une fusée, qui retombe ensuite sur sa cible."
+  },
+  "dissuasion": {
+   "mot": "Dissuasion nucléaire",
+   "def": "Stratégie qui empêche une attaque par la menace de représailles insupportables."
+  },
+  "snle": {
+   "mot": "SNLE",
+   "def": "Sous-marin nucléaire lanceur d’engins : il porte des missiles atomiques."
+  },
+  "newspace": {
+   "mot": "New Space",
+   "def": "Arrivée massive d’entreprises privées dans l’activité spatiale."
+  },
+  "antisat": {
+   "mot": "Arme antisatellite",
+   "def": "Arme capable de détruire ou d’aveugler un satellite."
+  },
+  "projection": {
+   "mot": "Projection",
+   "def": "Envoi de forces armées loin de chez soi."
+  }
+ },
+ "reperes": [
+  {
+   "date": "4 octobre 1957",
+   "texte": "Spoutnik 1"
+  },
+  {
+   "date": "12 avril 1961",
+   "texte": "Gagarine dans l’espace"
+  },
+  {
+   "date": "21 juillet 1969",
+   "texte": "Premiers pas sur la Lune"
+  },
+  {
+   "date": "24 décembre 1979",
+   "texte": "Première Ariane"
+  },
+  {
+   "date": "2003",
+   "texte": "Premier vol habité chinois"
+  },
+  {
+   "date": "2020",
+   "texte": "SpaceX emmène des astronautes"
+  },
+  {
+   "date": "avril 2026",
+   "texte": "Artemis II fait le tour de la Lune"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "La Lune, champ de bataille de la guerre froide",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **4 octobre 1957**, une boule de métal de 83 kg émet des « bip-bip » : c’est **Spoutnik**. Aux États-Unis, c’est la panique. Une fusée qui porte un satellite peut porter une bombe. Un [[missile balistique|missile]] soviétique peut donc atteindre New York."
+    },
+    {
+     "type": "p",
+     "texte": "En **1958**, Washington crée la **NASA**. En **1961**, Kennedy promet un Américain sur la Lune avant dix ans. Le programme **Apollo** mobilise 400 000 personnes et jusqu’à 4 % du budget de l’État."
+    },
+    {
+     "type": "figure",
+     "titre": "Le voyage d’Apollo 11",
+     "src": "assets/recits/apollo-11/mission.svg",
+     "alt": "Schéma du voyage d’Apollo 11 : départ de la Terre, trajet vers la Lune, mise en orbite, descente du module lunaire, remontée et retour.",
+     "credit": "Schéma : HistoriAxe."
+    },
+    {
+     "type": "p",
+     "texte": "Le **21 juillet 1969**, heure de Paris, **Neil Armstrong** pose le pied sur la Lune. Plus de 500 millions de personnes regardent. ==La course à la Lune fut une guerre sans combat : chaque camp voulait prouver la supériorité de son système.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le discours que personne n’a lu",
+     "texte": "Au cas où Armstrong et Aldrin resteraient bloqués sur la Lune, un conseiller avait préparé un texte pour le président Nixon : « Le destin a voulu que les hommes partis explorer la Lune en paix y reposent en paix. » Le papier est resté dans un dossier.",
+     "fiabilite": "Bien attesté : le document, daté du 18 juillet 1969, est conservé aux Archives nationales américaines."
+    }
+   ]
+  },
+  {
+   "titre": "Plus d’acteurs, plus d’argent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Après 1969, on se lasse. L’Europe entre en scène avec **Ariane**, en 1979. Elle veut lancer ses satellites sans demander à Washington. Puis viennent la Chine, qui envoie un homme en **2003**, et l’Inde, qui se pose près du pôle Sud lunaire en **2023**, pour un prix très bas."
+    },
+    {
+     "type": "p",
+     "texte": "Les entreprises changent tout. **SpaceX** réutilise ses fusées et transporte des astronautes depuis **2020**. On parle de [[New Space|newspace]]. Son réseau **Starlink** compte des milliers de satellites. L’armée ukrainienne en dépend. Un milliardaire peut donc peser sur une guerre."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le New Space, c’est la fin des États dans l’espace.",
+     "verdict": "Non.",
+     "texte": "Le premier client de SpaceX est l’État américain, avec la NASA et l’armée. Les contrats publics l’ont sauvé de la faillite en 2008. Le privé innove et prend des risques, mais l’argent public ouvre la route."
+    },
+    {
+     "type": "p",
+     "texte": "L’espace est aussi militaire. Quatre pays ont déjà détruit un de leurs satellites avec une [[arme antisatellite|antisat]] : États-Unis, Russie, Chine, Inde. La France a créé un commandement de l’espace en **2019**. ==L’espace est redevenu un lieu de rivalité, mais avec plus d’États, des entreprises et moins de règles.=="
+    },
+    {
+     "type": "p",
+     "texte": "Et la Lune ? En **avril 2026**, quatre astronautes de la mission **Artemis II** en ont fait le tour. C’était le premier voyage habité vers elle depuis **1972**. Washington veut y revenir vers 2028. Pékin vise 2030."
+    }
+   ]
+  },
+  {
+   "titre": "Sur et sous la mer",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Une marine sert à trois choses : protéger, menacer, montrer. Le plus discret est le plus redoutable. Un [[SNLE|snle]] reste caché environ dix semaines. Son équipage ne sait pas toujours où il est. Même si le pays est détruit, il pourrait répondre. C’est la base de la [[dissuasion nucléaire|dissuasion]]."
+    },
+    {
+     "type": "p",
+     "texte": "La France possède quatre de ces sous-marins, basés près de **Brest**. L’un d’eux au moins est toujours en mer, depuis 1972. ==La dissuasion repose sur un paradoxe : on construit une arme terrible pour ne jamais avoir à s’en servir.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux outils de puissance navale",
+     "colonnes": [
+      "Force",
+      "Limite"
+     ],
+     "lignes": [
+      [
+       "SNLE",
+       "Invisible, garantit la riposte",
+       "Inutile dans une petite crise"
+      ],
+      [
+       "Porte-avions",
+       "Une base aérienne mobile et visible",
+       "Très cher, vulnérable aux missiles"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le porte-avions sert à la [[projection|projection]]. Les États-Unis en ont **onze**, à propulsion nucléaire. La France en a un, le *Charles de Gaulle*. La Chine en a trois depuis novembre **2025**. Le choix du lieu est un message : envoyer un groupe naval près de Taïwan ou de l’Iran, c’est parler sans mots."
+    },
+    {
+     "type": "cas",
+     "titre": "Un drone contre un navire",
+     "texte": "En mer Noire, l’Ukraine n’a presque plus de marine. Avec des drones navals bon marché et des missiles, elle a pourtant coulé ou chassé une partie de la flotte russe, dont le croiseur amiral *Moskva*, en 2022.",
+     "question": "Les grands navires sont-ils dépassés ?",
+     "reponse": "Pas forcément. Près des côtes, ils deviennent très vulnérables. Au large, aucun drone ne remplace encore un porte-avions. L’exemple montre surtout qu’un pays faible peut interdire la mer à un plus fort, sans la dominer lui-même."
+    },
+    {
+     "type": "p",
+     "texte": "==Dominer la mer ou l’espace, c’est pouvoir y circuler, y agir et décider qui d’autre peut le faire.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1957-1969** : Spoutnik, Gagarine, Apollo : une rivalité de guerre froide.",
+  "Nouveaux acteurs : **Europe, Chine, Inde, entreprises** du New Space.",
+  "L’espace est **militarisé** : renseignement, armes antisatellites.",
+  "**SNLE** : dissuasion. **Porte-avions** : projection.",
+  "**2026** : retour d’un équipage autour de la Lune."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi Spoutnik effraie-t-il les Américains ?",
+   "reponses": [
+    "Il espionne leurs villes",
+    "Sa fusée pourrait porter une bombe",
+    "Il brouille la radio"
+   ],
+   "bonne": 1,
+   "explication": "Un lanceur de satellite est aussi un missile à longue portée."
+  },
+  {
+   "question": "À quoi sert un SNLE ?",
+   "reponses": [
+    "À garantir une riposte nucléaire",
+    "À transporter des troupes",
+    "À poser des câbles"
+   ],
+   "bonne": 0,
+   "explication": "Caché en mer, il échappe à une première attaque."
+  },
+  {
+   "question": "Qui est le premier client de SpaceX ?",
+   "reponses": [
+    "Des touristes",
+    "L’Union européenne",
+    "L’État américain"
+   ],
+   "bonne": 2,
+   "explication": "NASA et armée lui confient des missions."
+  },
+  {
+   "question": "Quand un équipage a-t-il de nouveau contourné la Lune ?",
+   "reponses": [
+    "En 1989",
+    "En avril 2026",
+    "En 2003"
+   ],
+   "bonne": 1,
+   "explication": "La mission Artemis II ne s’est pas posée."
+  }
+ ],
+ "ecrire": "Compare la course à l’espace des années 1960 et celle d’aujourd’hui : acteurs, buts, moyens. Termine par ce qui n’a pas changé.",
+ "evenements": [
+  "hgt1_1",
+  "hgt1_2",
+  "hgt1_3",
+  "hgt1_4",
+  "hgt1_5",
+  "hgt1_6",
+  "hgt1_7"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Ressource Éduscol « De nouveaux espaces de conquête », spécialité HGGSP, classe terminale, août 2020.",
+  "NASA, histoire du programme Apollo ; mission Artemis II, avril 2026.",
+  "Xavier Pasco, Le Nouvel Âge spatial, 2017.",
+  "Schéma : HistoriAxe."
+ ]
+}

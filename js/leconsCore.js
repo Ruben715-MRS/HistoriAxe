@@ -33,7 +33,7 @@
     var CLASSES = { col_6e: '6e', thm_5e: '5e', thm_4e: '4e', thm_3e: '3e' };
     // Au lycée, une classe est un dossier de plusieurs thèmes : on la reconnaît à son premier thème. Ses thèmes ouvrent toujours le jeu,
     // et une carte de plus, sur l'écran des thèmes, ouvre les leçons (js/app/lecons.js, buildClasseLauncher).
-    var CLASSES_LYCEE = { sec_t1: '2de', pre_t1: '1re', ter_t1: 'Tle', hggsp_pre_t1: 'HGGSP-1re' };
+    var CLASSES_LYCEE = { sec_t1: '2de', pre_t1: '1re', ter_t1: 'Tle', hggsp_pre_t1: 'HGGSP-1re', hggsp_ter_t1: 'HGGSP-Tle' };
 
     // Les marques, de la plus englobante à la plus petite : un surlignage peut contenir du gras et des mots définis.
     var MARKS = [

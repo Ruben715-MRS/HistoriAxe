@@ -1,0 +1,251 @@
+{
+ "id": "construire-la-paix",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "Faire la guerre, faire la paix : formes de conflits et modes de résolution",
+ "titre": "Faire la paix : Westphalie et l’ONU",
+ "resume": "En 1648, on invente l’équilibre entre États. Avec Kofi Annan, on veut protéger les peuples.",
+ "question": "Comment construit-on une paix durable ?",
+ "accroche": "**Münster, 1644.** Les ambassadeurs arrivent. Les négociations peuvent commencer. Enfin, presque : pendant des mois, on discute de l’ordre d’entrée, des titres, de la forme des sièges. Les Français et les Suédois refusent d’être placés l’un derrière l’autre. On négocie donc dans **deux villes**, Münster et Osnabrück. Pendant ce temps, on se bat encore. Il faudra plus de quatre ans.",
+ "image": {
+  "src": "assets/portraits/pan_afriqueouest_annan.jpg",
+  "alt": "Portrait de Kofi Annan."
+ },
+ "mots": {
+  "trente": {
+   "mot": "Guerre de Trente Ans",
+   "def": "Guerre qui ravage le Saint-Empire de 1618 à 1648."
+  },
+  "souverainete": {
+   "mot": "Souveraineté",
+   "def": "Pouvoir suprême d’un État chez lui, que personne ne peut lui dicter."
+  },
+  "equilibre": {
+   "mot": "Équilibre des puissances",
+   "def": "Situation où aucun État n’est assez fort pour dominer les autres."
+  },
+  "collective": {
+   "mot": "Sécurité collective",
+   "def": "Principe selon lequel l’agression contre un État concerne tous les autres."
+  },
+  "casques": {
+   "mot": "Casques bleus",
+   "def": "Soldats prêtés à l’ONU par des États pour maintenir la paix."
+  },
+  "proteger": {
+   "mot": "Responsabilité de protéger",
+   "def": "Principe de 2005 : si un État massacre sa population, la communauté internationale doit agir."
+  }
+ },
+ "reperes": [
+  {
+   "date": "23 mai 1618",
+   "texte": "Défenestration de Prague"
+  },
+  {
+   "date": "24 octobre 1648",
+   "texte": "Traités de Westphalie"
+  },
+  {
+   "date": "1815",
+   "texte": "Congrès de Vienne"
+  },
+  {
+   "date": "1919",
+   "texte": "Création de la SDN"
+  },
+  {
+   "date": "1945",
+   "texte": "Création de l’ONU"
+  },
+  {
+   "date": "1997-2006",
+   "texte": "Kofi Annan, secrétaire général"
+  },
+  {
+   "date": "2001",
+   "texte": "L’ONU et Kofi Annan, prix Nobel de la paix"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "1648 : la paix par les traités",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[guerre de Trente Ans|trente]] commence par une querelle entre catholiques et protestants. Elle devient européenne. La France catholique aide les protestants, par peur des Habsbourg. Des régions allemandes perdent plus d’un tiers de leurs habitants, tués surtout par la faim et les maladies."
+    },
+    {
+     "type": "figure",
+     "titre": "Le Saint-Empire en 1648",
+     "src": "assets/lecons/HGGSP-Tle/westphalie-1648.svg",
+     "alt": "Carte de l’Europe centrale en 1648. Le Saint-Empire est colorié. Münster et Osnabrück, villes des négociations, sont en rouge. Paris, Vienne, Prague, Stockholm, Strasbourg et Amsterdam sont placées.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "questions": [
+      [
+       "Pourquoi négocier dans deux villes voisines ?",
+       "Catholiques à Münster, protestants surtout à Osnabrück : on évitait ainsi les querelles de rang."
+      ],
+      [
+       "Qui ressort affaibli ?",
+       "L’empereur, car les princes allemands gagnent en autonomie."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les traités sont signés le **24 octobre 1648**. La France gagne des droits en Alsace. Les Provinces-Unies et la Suisse sont reconnues indépendantes. Dans l’Empire, trois confessions sont admises. ==Les traités de Westphalie règlent une guerre religieuse par un compromis politique entre États.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "La souveraineté des États est née en 1648.",
+     "verdict": "C’est un mythe utile.",
+     "texte": "Les traités ne contiennent pas cette théorie. La souveraineté existait déjà, chez Jean Bodin par exemple, en 1576. Ce sont surtout des juristes et politistes du XXe siècle qui ont fait de Westphalie une date de naissance. On garde l’expression « ordre westphalien » comme un modèle, pas comme une description."
+    },
+    {
+     "type": "p",
+     "texte": "Retiens tout de même deux idées qui s’installent ensuite : la [[souveraineté|souverainete]] et l’[[équilibre des puissances|equilibre]]. Le congrès de **Vienne**, en 1815, les reprend. Westphalie n’apporte pas la paix partout : la France et l’Espagne se battent jusqu’en 1659."
+    }
+   ]
+  },
+  {
+   "titre": "De la SDN à l’ONU : la sécurité collective",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1919**, on change de méthode. La **Société des Nations** repose sur la [[sécurité collective|collective]]. Elle échoue : ni armée, ni États-Unis. ==La sécurité collective remplace l’équilibre des puissances par une promesse : l’agression contre un État devient l’affaire de tous.== En **1945**, l’**ONU** corrige. Le Conseil de sécurité peut autoriser la force. Mais cinq pays ont un droit de veto."
+    },
+    {
+     "type": "p",
+     "texte": "En **1948**, l’ONU envoie ses premiers observateurs, au Proche-Orient. Les [[Casques bleus|casques]] arrivent en 1956. Ils s’interposent, avec l’accord des parties. Après la guerre froide, **Boutros Boutros-Ghali** propose d’aller plus loin dans son *Agenda pour la paix*, en **1992**."
+    },
+    {
+     "type": "p",
+     "texte": "Le réveil est terrible. Au **Rwanda**, en 1994, puis à **Srebrenica**, en 1995, des Casques bleus sont présents et ne peuvent empêcher les massacres. Le chef des opérations de paix s’appelle alors **Kofi Annan**. Il dira en porter le regret."
+    }
+   ]
+  },
+  {
+   "titre": "Kofi Annan : protéger les peuples",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Ce diplomate ghanéen dirige l’ONU de **1997** à **2006**. Il fait publier des rapports sévères sur les fautes de l’organisation. ==Pour Kofi Annan, la souveraineté d’un État ne peut pas servir à massacrer sa propre population.== En **2005**, l’ONU adopte la [[responsabilité de protéger|proteger]]."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois dossiers de Kofi Annan",
+     "colonnes": [
+      "Action",
+      "Bilan"
+     ],
+     "lignes": [
+      [
+       "1999",
+       "L’ONU administre le Timor-Oriental",
+       "Indépendance en 2002"
+      ],
+      [
+       "2000",
+       "Objectifs du millénaire",
+       "L’extrême pauvreté recule de moitié"
+      ],
+      [
+       "2003",
+       "S’oppose à la guerre en Irak",
+       "Impuissance ; attentat contre l’ONU à Bagdad"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Il élargit la paix à la santé, à la pauvreté, au sida. Le prix Nobel **2001** le récompense. Mais en 2003, les États-Unis attaquent l’Irak sans l’accord du Conseil. ==L’ONU ne peut faire respecter la paix que si ses membres les plus puissants l’acceptent.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "SG, comme « bouc émissaire »",
+     "texte": "On demandait souvent à Kofi Annan ce que signifiait SG, « secrétaire général ». Il répondait avec humour : *scapegoat*, « bouc émissaire ». Quand une mission réussit, disait-il, les États s’en félicitent. Quand elle échoue, on accuse l’ONU.",
+     "fiabilite": "Le jeu de mots est rapporté par ses collaborateurs et par la presse ; il l’a repris plusieurs fois."
+    },
+    {
+     "type": "cas",
+     "titre": "Agir en Libye ?",
+     "texte": "Mars 2011 : le dirigeant libyen menace la ville de Benghazi. Le Conseil de sécurité autorise à protéger les civils. La Russie et la Chine s’abstiennent. Des avions, français d’abord, interviennent. Sept mois plus tard, le régime est tombé et le pays sombre dans le chaos.",
+     "question": "La responsabilité de protéger a-t-elle fonctionné ?",
+     "reponse": "À court terme, un massacre probable a été évité. Mais Moscou et Pékin estiment avoir été trompés : l’opération a renversé un régime. Depuis, ils bloquent les textes sur la Syrie. Un principe juste, appliqué au-delà de son mandat, peut donc perdre sa crédibilité."
+    },
+    {
+     "type": "p",
+     "texte": "Et aujourd’hui ? Fin 2025, il ne restait que 78 600 personnes environ dans les opérations de paix du monde, le chiffre le plus bas en vingt-cinq ans. L’argent manque et les vetos se multiplient. ==Construire la paix demande du temps, des moyens et un compromis que chaque camp puisse défendre chez lui.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**24 octobre 1648** : traités de Westphalie, compromis entre États et confessions.",
+  "L’« ordre westphalien » : **souveraineté** et **équilibre** ; un modèle construit après coup.",
+  "**1919** SDN, **1945** ONU : la **sécurité collective**.",
+  "**Kofi Annan (1997-2006)** : protéger les populations, lutter contre la pauvreté.",
+  "L’ONU dépend de la **volonté des grandes puissances**."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi la France catholique aide-t-elle des protestants ?",
+   "reponses": [
+    "Par erreur",
+    "Pour affaiblir les Habsbourg",
+    "Sur ordre du pape"
+   ],
+   "bonne": 1,
+   "explication": "La raison d’État passe avant la religion."
+  },
+  {
+   "question": "Qu’est-ce que la sécurité collective ?",
+   "reponses": [
+    "Une agression contre un État concerne tous les autres",
+    "Chaque État se défend seul",
+    "Une armée mondiale permanente"
+   ],
+   "bonne": 0,
+   "explication": "La SDN puis l’ONU reposent sur ce principe."
+  },
+  {
+   "question": "Que dit la responsabilité de protéger ?",
+   "reponses": [
+    "L’ONU peut renverser tout régime",
+    "Un État peut tout faire chez lui",
+    "La communauté internationale doit agir contre les massacres"
+   ],
+   "bonne": 2,
+   "explication": "Elle est adoptée en 2005."
+  },
+  {
+   "question": "Quelle est la principale limite de l’ONU ?",
+   "reponses": [
+    "Son siège est à New York",
+    "Le veto et la volonté des grandes puissances",
+    "Le nombre de langues"
+   ],
+   "bonne": 1,
+   "explication": "La guerre d’Irak de 2003 l’a montré."
+  }
+ ],
+ "ecrire": "Compare la paix de 1648 et l’action de l’ONU sous Kofi Annan : qui négocie, qui est protégé, qui garantit ? Présente ta réponse en un tableau, puis en cinq lignes.",
+ "evenements": [
+  "hgt2_9",
+  "hgt2_10",
+  "hgt2_11",
+  "hgt2_12",
+  "hgt2_13",
+  "hgt2_14",
+  "hgt2_15"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Éduscol et ministère des Armées, pistes pour le thème 2 de la spécialité HGGSP, classe terminale.",
+  "Claire Gantet, La Paix de Westphalie (1648), 2001.",
+  "Kofi Annan, Interventions. Une vie dans la guerre et dans la paix, 2013.",
+  "SIPRI, opérations de paix en 2025, mai 2026.",
+  "Carte : HistoriAxe, fond Natural Earth."
+ ]
+}

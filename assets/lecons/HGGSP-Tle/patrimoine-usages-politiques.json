@@ -1,0 +1,261 @@
+{
+ "id": "patrimoine-usages-politiques",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "Identifier, protéger et valoriser le patrimoine : enjeux géopolitiques",
+ "titre": "Versailles, Parthénon : le patrimoine au service du pouvoir",
+ "resume": "Un palais qui change de sens à chaque régime. Des statues que deux pays réclament.",
+ "question": "Pourquoi les États se servent-ils du patrimoine, et pourquoi se le disputent-ils ?",
+ "accroche": "**Londres, British Museum.** Dans une longue salle grise, des cavaliers de marbre galopent sur 75 mètres. À **Athènes**, un musée moderne expose la suite de la même frise. À côté des originaux, des moulages blancs signalent les absents. La salle est tournée vers le Parthénon. L’emplacement est prêt. Il attend.",
+ "image": {
+  "src": "assets/portraits/pan_gr_mercouri.jpg",
+  "alt": "Portrait de Melina Mercouri."
+ },
+ "mots": {
+  "usage": {
+   "mot": "Usage politique",
+   "def": "Emploi d’un bien ou d’un passé pour servir un pouvoir."
+  },
+  "frise": {
+   "mot": "Frise",
+   "def": "Bande sculptée qui court tout autour d’un bâtiment."
+  },
+  "firman": {
+   "mot": "Firman",
+   "def": "Autorisation écrite délivrée par le pouvoir ottoman."
+  },
+  "restitution": {
+   "mot": "Restitution",
+   "def": "Retour d’un bien à son pays ou à son propriétaire d’origine."
+  },
+  "inalienable": {
+   "mot": "Inaliénable",
+   "def": "Qui ne peut être ni vendu ni donné."
+  },
+  "universel": {
+   "mot": "Musée universel",
+   "def": "Musée qui veut réunir des œuvres de toutes les civilisations."
+  }
+ },
+ "reperes": [
+  {
+   "date": "6 mai 1682",
+   "texte": "Louis XIV installe la cour à Versailles"
+  },
+  {
+   "date": "1801-1805",
+   "texte": "Lord Elgin fait enlever des sculptures"
+  },
+  {
+   "date": "1816",
+   "texte": "Le British Museum les acquiert"
+  },
+  {
+   "date": "1837",
+   "texte": "Versailles devient un musée de l’histoire de France"
+  },
+  {
+   "date": "18 janvier 1871",
+   "texte": "L’Empire allemand y est proclamé"
+  },
+  {
+   "date": "28 juin 1919",
+   "texte": "Traité de Versailles"
+  },
+  {
+   "date": "1983",
+   "texte": "La Grèce réclame les frises"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Versailles : un décor pour tous les régimes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1682**, Louis XIV fait de **Versailles** le centre du royaume. En **1789**, le peuple en ramène le roi à Paris. Le mobilier est vendu. On songe à démolir. Que faire du palais de la monarchie ?"
+    },
+    {
+     "type": "p",
+     "texte": "En **1837**, **Louis-Philippe** a une idée : un musée « à toutes les gloires de la France ». Dans la galerie des Batailles, Clovis, Jeanne d’Arc et Napoléon se côtoient. Royalistes et révolutionnaires sont réconciliés sur les murs. ==En transformant Versailles en musée, Louis-Philippe se sert du passé pour légitimer son propre pouvoir.== C’est un [[usage politique|usage]] du patrimoine."
+    },
+    {
+     "type": "tableau",
+     "titre": "Un palais, des usages",
+     "colonnes": [
+      "Événement",
+      "Message"
+     ],
+     "lignes": [
+      [
+       "1871",
+       "L’Empire allemand est proclamé dans la galerie des Glaces",
+       "Humilier la France"
+      ],
+      [
+       "1919",
+       "Le traité de paix y est signé",
+       "La revanche"
+      ],
+      [
+       "1961",
+       "De Gaulle y reçoit John F. Kennedy",
+       "La grandeur retrouvée"
+      ],
+      [
+       "2017",
+       "Macron y reçoit Poutine",
+       "Diplomatie et prestige"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le Parlement s’y réunit pour réviser la Constitution. En mars **2024**, il y a inscrit la liberté de recourir à l’avortement. Un symbole monarchique sert donc la République. Plus de huit millions de visiteurs viennent chaque année."
+    },
+    {
+     "type": "anecdote",
+     "titre": "L’Américain qui sauva le toit",
+     "texte": "En 1923, John D. Rockefeller Jr. visite Versailles : il pleut dans les salles. Il écrit au président du Conseil et offre des millions de francs pour réparer les toitures, puis recommence en 1927. Il finance aussi Fontainebleau et la cathédrale de Reims.",
+     "fiabilite": "Bien attesté : une avenue de Versailles porte encore son nom."
+    }
+   ]
+  },
+  {
+   "titre": "Les frises du Parthénon : à qui sont-elles ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **Parthénon** est bâti sous **Périclès**, au Ve siècle avant notre ère. Il devient église, puis mosquée. En **1687**, un obus vénitien fait exploser la poudre qu’y stockaient les Ottomans. En **1801**, la Grèce est toujours ottomane. L’ambassadeur britannique, **lord Elgin**, fait scier et emporter environ la moitié de la [[frise|frise]] qui subsiste."
+    },
+    {
+     "type": "p",
+     "texte": "Avait-il le droit ? Il invoque un [[firman|firman]]. On n’en possède qu’une traduction italienne, au sens discuté. Ruiné, il vend tout à l’État britannique en **1816**. Déjà à l’époque, le poète **Byron** crie au pillage."
+    },
+    {
+     "type": "tableau",
+     "titre": "Les arguments",
+     "colonnes": [
+      "British Museum",
+      "Grèce"
+     ],
+     "lignes": [
+      [
+       "Droit",
+       "Achat légal, loi de 1963",
+       "L’occupant ne pouvait pas donner"
+      ],
+      [
+       "Conservation",
+       "Les marbres ont été sauvés",
+       "Un musée moderne existe depuis 2009"
+      ],
+      [
+       "Public",
+       "Un musée universel, gratuit",
+       "L’œuvre doit être réunie"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En **1982**, l’actrice **Melina Mercouri**, devenue ministre, relance le combat. En **2021**, l’Unesco demande à Londres de négocier. On évoque un « prêt ». Mais la Grèce refuse d’emprunter ce qu’elle estime à elle. En août **2026**, le Premier ministre britannique a encore repoussé l’idée d’un retour. ==Les frises du Parthénon ne sont pas seulement des œuvres : elles incarnent pour la Grèce son indépendance et son identité.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Si on rend une œuvre, tous les musées se videront.",
+     "verdict": "C’est exagéré.",
+     "texte": "Les demandes visent surtout des objets pris dans des conditions précises : guerre, conquête, vol. La plupart des collections ont été achetées, données ou trouvées légalement. Chaque cas se juge sur dossier, et de nombreuses restitutions n’ont fermé aucun musée."
+    }
+   ]
+  },
+  {
+   "titre": "Rendre ou garder : un débat mondial",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les [[musées universels|universel]] veulent montrer le monde entier au monde entier. Leurs critiques répondent : c’est toujours à Londres, Paris ou Berlin. En **2018**, le rapport de **Felwine Sarr** et **Bénédicte Savoy** estime que près de 90 % du patrimoine africain ancien est hors d’Afrique."
+    },
+    {
+     "type": "p",
+     "texte": "En France, une collection publique est [[inaliénable|inalienable]]. Il faut donc une loi pour rendre. En **2021**, vingt-six trésors royaux d’Abomey sont retournés au **Bénin**. Une foule les a attendus. L’Allemagne a rendu au Nigeria des bronzes pris en 1897 dans un autre royaume, celui de Benin City. ==La [[restitution|restitution]] répare une injustice, mais elle est aussi un geste diplomatique.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Le collier et le musée",
+     "texte": "Un musée français possède un collier pris par un officier en 1892, pendant une guerre coloniale. Le pays d’origine le réclame. Son musée national manque de climatisation. Des descendants de l’officier assurent que c’était un cadeau.",
+     "question": "Comment décider ?",
+     "reponse": "On cherche d’abord les preuves : lettres, inventaires, récits des deux côtés. Si le collier a été pris par la force, le rendre paraît juste. L’état du musée d’accueil est une question à résoudre ensemble, pas un prétexte. Une exposition commune ou une formation peuvent accompagner le retour."
+    },
+    {
+     "type": "p",
+     "texte": "==Le patrimoine donne au pouvoir une histoire, un décor et une légitimité : c’est pourquoi on le met en scène et on se le dispute.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Versailles** : palais (1682), musée national (**1837**), lieu diplomatique (1871, 1919).",
+  "**Louis-Philippe** l’utilise pour réconcilier et se légitimer.",
+  "**Frises du Parthénon** : enlevées à partir de **1801**, à Londres depuis **1816**.",
+  "La Grèce les réclame ; l’Unesco appelle à négocier (**2021**).",
+  "**Restituer** est un choix juridique, moral et diplomatique."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi Louis-Philippe crée-t-il un musée à Versailles ?",
+   "reponses": [
+    "Pour loger sa famille",
+    "Pour réunir les Français autour d’un passé commun",
+    "Pour rembourser une dette"
+   ],
+   "bonne": 1,
+   "explication": "Il veut aussi légitimer son règne."
+  },
+  {
+   "question": "Sur quoi lord Elgin s’appuie-t-il ?",
+   "reponses": [
+    "Une autorisation ottomane au sens discuté",
+    "Un vote des Athéniens",
+    "Une loi de l’Unesco"
+   ],
+   "bonne": 0,
+   "explication": "La Grèce n’était pas indépendante en 1801."
+  },
+  {
+   "question": "Pourquoi faut-il une loi en France pour restituer ?",
+   "reponses": [
+    "Les œuvres sont trop lourdes",
+    "L’Unesco l’impose",
+    "Les collections publiques sont inaliénables"
+   ],
+   "bonne": 2,
+   "explication": "Elles ne peuvent être ni vendues ni données."
+  },
+  {
+   "question": "Pourquoi l’Allemagne choisit-elle Versailles en 1871 ?",
+   "reponses": [
+    "Pour sa taille",
+    "Pour humilier la France vaincue",
+    "À la demande de Paris"
+   ],
+   "bonne": 1,
+   "explication": "La France y répond en 1919."
+  }
+ ],
+ "ecrire": "Prépare un débat : « Faut-il rendre les frises du Parthénon ? » Rédige deux arguments pour chaque camp, puis une proposition de compromis.",
+ "evenements": [
+  "hgt4_1",
+  "hgt4_2",
+  "hgt4_3",
+  "hgt4_4",
+  "hgt4_5"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Fiche Éduscol sur le patrimoine, spécialité HGGSP, classe terminale, novembre 2025.",
+  "Thomas W. Gaehtgens, Versailles. De la résidence royale au musée historique, 1984.",
+  "Felwine Sarr et Bénédicte Savoy, Restituer le patrimoine africain, 2018.",
+  "The Art Newspaper, 31 août 2026."
+ ]
+}

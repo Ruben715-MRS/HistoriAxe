@@ -1,0 +1,268 @@
+{
+ "id": "climat-histoire-accords",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "L’environnement, entre exploitation et protection : un enjeu planétaire",
+ "titre": "Le climat : variations d’hier, négociations d’aujourd’hui",
+ "resume": "Des vendanges en août, un été sans soleil, et trente conférences pour s’entendre.",
+ "question": "Que nous apprend l’histoire du climat, et pourquoi est-il si difficile d’agir ensemble ?",
+ "accroche": "**Bords du lac Léman, juin 1816.** Il pleut, il fait froid, on n’ose pas sortir. Une bande d’écrivains anglais s’ennuie dans une villa. Ils décident d’inventer des histoires de fantômes. **Mary Shelley**, dix-huit ans, imagine un savant qui fabrique un monstre. *Frankenstein* est né. Personne ne sait pourquoi l’été a disparu. La cause est à 12 000 km : un volcan, le **Tambora**, a explosé l’année d’avant.",
+ "mots": {
+  "optimum": {
+   "mot": "Optimum climatique médiéval",
+   "def": "Période plutôt chaude en Europe, vers 950-1250."
+  },
+  "pag": {
+   "mot": "Petit âge glaciaire",
+   "def": "Période plus froide en Europe, du XIVe au milieu du XIXe siècle."
+  },
+  "proxy": {
+   "mot": "Indice indirect",
+   "def": "Trace naturelle ou écrite qui renseigne sur le climat passé : cernes d’arbres, glaces, dates de vendanges."
+  },
+  "giec": {
+   "mot": "GIEC",
+   "def": "Groupe de scientifiques qui résume, pour les États, ce que l’on sait sur le climat."
+  },
+  "cop": {
+   "mot": "COP",
+   "def": "Réunion annuelle des pays qui ont signé la convention sur le climat."
+  },
+  "attenuation": {
+   "mot": "Atténuation",
+   "def": "Actions pour réduire les émissions de gaz à effet de serre."
+  },
+  "adaptation": {
+   "mot": "Adaptation",
+   "def": "Actions pour mieux supporter les effets du changement climatique."
+  },
+  "responsabilites": {
+   "mot": "Responsabilités communes mais différenciées",
+   "def": "Principe de 1992 : tous doivent agir, mais ceux qui ont le plus émis doivent faire davantage."
+  }
+ },
+ "reperes": [
+  {
+   "date": "vers 1303",
+   "texte": "Début du petit âge glaciaire en Europe"
+  },
+  {
+   "date": "1709",
+   "texte": "Le « grand hiver » en France"
+  },
+  {
+   "date": "avril 1815",
+   "texte": "Éruption du Tambora"
+  },
+  {
+   "date": "1988",
+   "texte": "Création du GIEC"
+  },
+  {
+   "date": "1992",
+   "texte": "Sommet de la Terre à Rio"
+  },
+  {
+   "date": "1997",
+   "texte": "Protocole de Kyoto"
+  },
+  {
+   "date": "12 décembre 2015",
+   "texte": "Accord de Paris"
+  },
+  {
+   "date": "2026",
+   "texte": "COP31 à Antalya, sans accord majeur"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Lire le climat du passé",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Il n’y a pas de thermomètre au Moyen Âge. **Emmanuel Le Roy Ladurie** a eu une idée, dans les années 1960 : consulter les dates de vendanges. Plus l’été est chaud, plus on récolte tôt. C’est un [[indice indirect|proxy]]. On y ajoute les cernes des arbres, les glaces, les récits."
+    },
+    {
+     "type": "p",
+     "texte": "Entre 950 et 1250 environ, l’Europe connaît un [[optimum climatique médiéval|optimum]]. On cultive plus haut en montagne. Des Vikings s’installent au Groenland. Puis vient le [[petit âge glaciaire|pag]]. Les glaciers descendent. En **1709**, la Seine gèle ; la faim et les maladies tuent environ 600 000 Français."
+    },
+    {
+     "type": "p",
+     "texte": "En **1815**, le Tambora projette des cendres dans toute l’atmosphère. L’année suivante, il neige en juin aux États-Unis. Les récoltes pourrissent en Europe. ==Le climat ne décide pas seul de l’histoire : une même saison froide tue ou non selon les réserves, les prix et l’action de l’État.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le climat a toujours changé, donc ce n’est pas grave.",
+     "verdict": "Le raisonnement est faux.",
+     "texte": "Au petit âge glaciaire, l’écart était de quelques dixièmes de degré au niveau mondial, sur des siècles, et surtout régional. Depuis 1850, la planète entière a gagné environ 1,4 °C, dont l’essentiel en cinquante ans. Et cette fois, la cause est connue : nos émissions de gaz à effet de serre."
+    }
+   ]
+  },
+  {
+   "titre": "Savoir, puis négocier",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1896**, le Suédois **Svante Arrhenius** calcule déjà que le CO₂ réchauffe la Terre. En **1988**, l’ONU crée le [[GIEC|giec]]. Il ne fait pas de recherche : il lit des milliers d’études et les résume. ==Le GIEC éclaire les gouvernements, mais il ne décide rien et n’impose rien.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Trente ans de négociations",
+     "colonnes": [
+      "Texte",
+      "Ce qu’il change"
+     ],
+     "lignes": [
+      [
+       "1992, Rio",
+       "Convention sur le climat",
+       "Le principe : agir ensemble"
+      ],
+      [
+       "1997, Kyoto",
+       "Objectifs pour les pays riches",
+       "Les États-Unis ne ratifient pas"
+      ],
+      [
+       "2015, Paris",
+       "Tous s’engagent, chacun fixe son but",
+       "Rester bien en dessous de 2 °C"
+      ],
+      [
+       "2023, Dubaï",
+       "Sortir peu à peu des énergies fossiles",
+       "Première mention de ce but"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le principe des [[responsabilités communes mais différenciées|responsabilites]] crée des disputes. L’Europe et les États-Unis ont émis le plus depuis 1850. La Chine émet le plus aujourd’hui. L’Inde demande le droit de se développer. Les petites îles, elles, disparaissent sans avoir pollué."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un marteau en forme de feuille",
+     "texte": "Le 12 décembre 2015, au Bourget, la salle attend depuis des heures. Un mot du texte anglais pose problème : *shall* (« doit ») au lieu de *should* (« devrait »). Les Américains n’auraient pas pu signer. On corrige à la dernière minute, comme une faute de frappe. Laurent Fabius abat alors son petit marteau vert. L’accord est adopté.",
+     "fiabilite": "Bien attesté par les négociateurs. Ce mot aurait obligé le président américain à passer par le Sénat."
+    }
+   ]
+  },
+  {
+   "titre": "Pourquoi est-ce si lent ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le climat est un piège pour la politique. Les efforts se font ici et maintenant ; les bénéfices viendront ailleurs et plus tard. ==Chaque État a intérêt à ce que les autres agissent, et à agir lui-même le moins possible.== Aucun juge mondial ne punit."
+    },
+    {
+     "type": "p",
+     "texte": "En **2025**, la température moyenne dépassait d’environ 1,44 °C celle de 1850-1900. La moyenne des trois dernières années a franchi 1,5 °C. En novembre **2026**, la [[COP|cop]] d’Antalya, trente et unième du nom, s’est achevée sans grand accord. Les États-Unis n’y étaient plus."
+    },
+    {
+     "type": "p",
+     "texte": "Tout n’est pas noir. Avant l’accord de Paris, on allait vers +4 °C en 2100. On irait maintenant vers 2,5 à 3 °C. Le prix du solaire a été divisé par dix en quinze ans. Des tribunaux s’en mêlent : en juillet **2025**, la Cour internationale de justice a estimé que les États ont l’obligation d’agir."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux familles d’actions",
+     "colonnes": [
+      "But",
+      "Exemple"
+     ],
+     "lignes": [
+      [
+       "Atténuation",
+       "Émettre moins",
+       "Isoler, prendre le train"
+      ],
+      [
+       "Adaptation",
+       "Subir moins",
+       "Digues, arbres en ville"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "On distingue ainsi l’[[atténuation|attenuation]] et l’[[adaptation|adaptation]]. Il faut les deux."
+    },
+    {
+     "type": "cas",
+     "titre": "Qui paie la digue ?",
+     "texte": "Une île du Pacifique, 11 000 habitants, demande 100 millions d’euros pour se protéger de la mer. Un pays riche répond qu’il aide déjà. Une grande économie émergente dit qu’elle est encore « en développement ». Une compagnie pétrolière rappelle qu’elle a respecté la loi.",
+     "question": "Qui devrait payer, et selon quel critère ?",
+     "reponse": "On peut choisir le critère du passé (qui a émis ?), du présent (qui émet ?), de la richesse (qui peut payer ?). Chacun désigne d’autres pays. Le fonds « pertes et dommages », créé en 2022, évite de trancher : chacun donne ce qu’il veut. C’est mieux que rien, et très insuffisant."
+    },
+    {
+     "type": "p",
+     "texte": "==L’histoire du climat montre des sociétés vulnérables ; les négociations montrent des États qui savent, mais qui peinent à partager l’effort.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Optimum médiéval** (950-1250), puis **petit âge glaciaire** (XIVe-XIXe) : variations surtout régionales.",
+  "**1815-1816** : le Tambora provoque une « année sans été ».",
+  "**GIEC (1988)**, **Rio (1992)**, **Kyoto (1997)**, **Paris (2015)**.",
+  "**Responsabilités communes mais différenciées** : au cœur des désaccords.",
+  "**2025** : environ **+1,44 °C** par rapport à 1850-1900."
+ ],
+ "quiz": [
+  {
+   "question": "Comment Le Roy Ladurie étudie-t-il le climat ancien ?",
+   "reponses": [
+    "Avec des satellites",
+    "Avec les dates de vendanges",
+    "Avec des romans"
+   ],
+   "bonne": 1,
+   "explication": "Une vendange précoce indique un été chaud."
+  },
+  {
+   "question": "Que fait le GIEC ?",
+   "reponses": [
+    "Il punit les pollueurs",
+    "Il fixe les prix de l’énergie",
+    "Il résume les connaissances scientifiques"
+   ],
+   "bonne": 2,
+   "explication": "Il informe les gouvernements sans rien leur imposer."
+  },
+  {
+   "question": "Quelle est la nouveauté de l’accord de Paris ?",
+   "reponses": [
+    "Tous les pays s’engagent, chacun fixant son but",
+    "Seuls les pays riches agissent",
+    "Il crée un tribunal du climat"
+   ],
+   "bonne": 0,
+   "explication": "Kyoto ne contraignait que les pays industrialisés."
+  },
+  {
+   "question": "Pourquoi 1816 est-elle « l’année sans été » ?",
+   "reponses": [
+    "Une guerre a brûlé les champs",
+    "Un volcan a voilé le Soleil",
+    "Une comète a frappé la Terre"
+   ],
+   "bonne": 1,
+   "explication": "Le Tambora, en Indonésie, a explosé en avril 1815."
+  }
+ ],
+ "ecrire": "Joue une négociation à quatre : États-Unis, Inde, Union européenne, Tuvalu. Écris la première intervention de chacun (trois phrases), puis un compromis possible.",
+ "evenements": [
+  "hgt5_7",
+  "hgt5_9",
+  "hgt5_10",
+  "hgt5_11",
+  "hgt5_12"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Éduscol et ministère des Armées, pistes pour le thème 5 de la spécialité HGGSP, classe terminale.",
+  "Emmanuel Le Roy Ladurie, Histoire humaine et comparée du climat, 2004-2009.",
+  "Organisation météorologique mondiale, bilan de l’année 2025, janvier 2026.",
+  "Accord de Paris, 12 décembre 2015."
+ ]
+}

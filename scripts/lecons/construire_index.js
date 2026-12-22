@@ -63,6 +63,14 @@ const ORDRE = {
         'frontieres-monde', 'tracer-frontieres', 'frontieres-debat', 'frontieres-ue',
         's-informer-aujourdhui', 'revolutions-information', 'information-liberte-controle', 'information-internet',
         'etats-religions', 'pouvoir-religion-empires', 'secularisations-turquie-etats-unis', 'inde-etat-religions'
+    ],
+    'HGGSP-Tle': [
+        'ocean-espace-specificites', 'course-espace-puissance-mer', 'cooperer-espace-mers', 'chine-espace-mers',
+        'conflits-typologie', 'clausewitz-guerres-irregulieres', 'construire-la-paix', 'moyen-orient-conflits',
+        'histoire-memoire-justice', 'memoires-1914-algerie', 'juger-rwanda-yougoslavie', 'memoires-genocide-juifs-tsiganes',
+        'patrimoine-notion', 'patrimoine-usages-politiques', 'patrimoine-tensions', 'france-patrimoine',
+        'environnement-notion', 'exploiter-proteger-milieux', 'climat-histoire-accords', 'etats-unis-environnement',
+        'societe-connaissance', 'produire-diffuser-savoirs', 'connaissance-secret-puissance', 'cyberespace-enjeux'
     ]
 };
 const dir = path.resolve(__dirname, '../../assets/lecons');

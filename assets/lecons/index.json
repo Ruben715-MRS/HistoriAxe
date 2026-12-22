@@ -2481,6 +2481,395 @@
         "hgp5_14",
         "hgp5_15"
       ]
+    },
+    {
+      "id": "ocean-espace-specificites",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "De nouveaux espaces de conquête",
+      "titre": "Océan et espace : les dernières frontières ?",
+      "resume": "Deux milieux hostiles, immenses, presque sans habitants. Et pourtant très disputés.",
+      "minutes": 4,
+      "evenements": [
+        "hgt1_1",
+        "hgt1_8",
+        "hgt1_9",
+        "hgt1_10"
+      ]
+    },
+    {
+      "id": "course-espace-puissance-mer",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "De nouveaux espaces de conquête",
+      "titre": "Conquérir l’espace, dominer les mers",
+      "resume": "Des fusées pour impressionner, des sous-marins pour ne jamais être vus.",
+      "minutes": 5,
+      "evenements": [
+        "hgt1_1",
+        "hgt1_2",
+        "hgt1_3",
+        "hgt1_4",
+        "hgt1_5",
+        "hgt1_6",
+        "hgt1_7"
+      ]
+    },
+    {
+      "id": "cooperer-espace-mers",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "De nouveaux espaces de conquête",
+      "titre": "Coopérer là-haut et en mer",
+      "resume": "Des ennemis partagent une station. Des voisins partagent un océan. Jusqu’à quand ?",
+      "minutes": 5,
+      "evenements": [
+        "hgt1_7",
+        "hgt1_10",
+        "hgt1_11",
+        "hgt1_12",
+        "hgt1_13"
+      ]
+    },
+    {
+      "id": "chine-espace-mers",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "De nouveaux espaces de conquête",
+      "titre": "La Chine, à la conquête de l’espace et des mers",
+      "resume": "Une station, une flotte, des ports, des îles artificielles : un même projet de puissance.",
+      "minutes": 5,
+      "evenements": [
+        "hgt1_14",
+        "hgt1_15",
+        "hgt1_16",
+        "hgt1_17",
+        "hgt1_18",
+        "hgt1_5"
+      ]
+    },
+    {
+      "id": "conflits-typologie",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "Faire la guerre, faire la paix : formes de conflits et modes de résolution",
+      "titre": "Les guerres d’aujourd’hui : s’y retrouver",
+      "resume": "Jamais autant de conflits depuis 1946. Encore faut-il savoir de quoi l’on parle.",
+      "minutes": 4,
+      "evenements": [
+        "hgt2_6",
+        "hgt2_8",
+        "hgt2_12"
+      ]
+    },
+    {
+      "id": "clausewitz-guerres-irregulieres",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "Faire la guerre, faire la paix : formes de conflits et modes de résolution",
+      "titre": "De Clausewitz à Daech : la guerre est-elle politique ?",
+      "resume": "Un officier vaincu par Napoléon a écrit le livre de guerre le plus célèbre. Marche-t-il encore ?",
+      "minutes": 5,
+      "evenements": [
+        "hgt2_1",
+        "hgt2_2",
+        "hgt2_3",
+        "hgt2_4",
+        "hgt2_5",
+        "hgt2_6",
+        "hgt2_7",
+        "hgt2_8"
+      ]
+    },
+    {
+      "id": "construire-la-paix",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "Faire la guerre, faire la paix : formes de conflits et modes de résolution",
+      "titre": "Faire la paix : Westphalie et l’ONU",
+      "resume": "En 1648, on invente l’équilibre entre États. Avec Kofi Annan, on veut protéger les peuples.",
+      "minutes": 5,
+      "evenements": [
+        "hgt2_9",
+        "hgt2_10",
+        "hgt2_11",
+        "hgt2_12",
+        "hgt2_13",
+        "hgt2_14",
+        "hgt2_15"
+      ]
+    },
+    {
+      "id": "moyen-orient-conflits",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "Faire la guerre, faire la paix : formes de conflits et modes de résolution",
+      "titre": "Le Moyen-Orient : conflits et tentatives de paix",
+      "resume": "Une poignée de main à Washington, deux guerres en Irak, et une paix qui recule toujours.",
+      "minutes": 5,
+      "evenements": [
+        "hgt2_16",
+        "hgt2_17",
+        "hgt2_18",
+        "hgt2_19",
+        "hgt2_20",
+        "hgt2_21",
+        "hgt2_22"
+      ]
+    },
+    {
+      "id": "histoire-memoire-justice",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "Histoire et mémoires",
+      "titre": "Histoire, mémoire, justice",
+      "resume": "Se souvenir, comprendre, juger : trois gestes proches, à ne jamais confondre.",
+      "minutes": 4,
+      "evenements": [
+        "hgt3_8",
+        "hgt3_9"
+      ]
+    },
+    {
+      "id": "memoires-1914-algerie",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "Histoire et mémoires",
+      "titre": "1914, Algérie : quand les mémoires se disputent l’histoire",
+      "resume": "Qui a voulu la guerre de 1914 ? Pourquoi n’a-t-on pas dit « guerre » pour l’Algérie avant 1999 ?",
+      "minutes": 5,
+      "evenements": [
+        "hgt3_1",
+        "hgt3_2",
+        "hgt3_3",
+        "hgt3_4",
+        "hgt3_5",
+        "hgt3_6",
+        "hgt3_7"
+      ]
+    },
+    {
+      "id": "juger-rwanda-yougoslavie",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "Histoire et mémoires",
+      "titre": "Juger pour reconstruire : Rwanda, ex-Yougoslavie",
+      "resume": "Sur l’herbe d’un village ou dans un tribunal de La Haye : comment juger des crimes immenses ?",
+      "minutes": 5,
+      "evenements": [
+        "hgt3_11",
+        "hgt3_12",
+        "hgt3_13",
+        "hgt3_14"
+      ]
+    },
+    {
+      "id": "memoires-genocide-juifs-tsiganes",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "Histoire et mémoires",
+      "titre": "Le génocide des Juifs et des Tsiganes : lieux, procès, œuvres",
+      "resume": "Quand les derniers témoins disparaissent, que reste-t-il pour savoir et pour transmettre ?",
+      "minutes": 5,
+      "evenements": [
+        "hgt3_8",
+        "hgt3_10",
+        "hgt3_15",
+        "hgt3_16",
+        "hgt3_17",
+        "hgt3_18",
+        "hgt3_19",
+        "hgt3_20",
+        "hgt3_21"
+      ]
+    },
+    {
+      "id": "patrimoine-notion",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "Identifier, protéger et valoriser le patrimoine : enjeux géopolitiques",
+      "titre": "Le patrimoine : de l’héritage familial au bien de tous",
+      "resume": "Une cathédrale, un plat, une forêt, une langue : tout peut-il devenir patrimoine ?",
+      "minutes": 4,
+      "evenements": [
+        "hgt4_6",
+        "hgt4_7",
+        "hgt4_9"
+      ]
+    },
+    {
+      "id": "patrimoine-usages-politiques",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "Identifier, protéger et valoriser le patrimoine : enjeux géopolitiques",
+      "titre": "Versailles, Parthénon : le patrimoine au service du pouvoir",
+      "resume": "Un palais qui change de sens à chaque régime. Des statues que deux pays réclament.",
+      "minutes": 5,
+      "evenements": [
+        "hgt4_1",
+        "hgt4_2",
+        "hgt4_3",
+        "hgt4_4",
+        "hgt4_5"
+      ]
+    },
+    {
+      "id": "patrimoine-tensions",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "Identifier, protéger et valoriser le patrimoine : enjeux géopolitiques",
+      "titre": "Paris, Tombouctou, Venise : le patrimoine sous tension",
+      "resume": "Une ville qui doit vivre, des mausolées à rebâtir, une cité qui étouffe sous les visiteurs.",
+      "minutes": 5,
+      "evenements": [
+        "hgt4_8",
+        "hgt4_10",
+        "hgt4_15",
+        "hgt4_16"
+      ]
+    },
+    {
+      "id": "france-patrimoine",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "Identifier, protéger et valoriser le patrimoine : enjeux géopolitiques",
+      "titre": "La France et son patrimoine",
+      "resume": "Un écrivain en colère, un ministre, des mineurs et un repas : comment naît une politique.",
+      "minutes": 5,
+      "evenements": [
+        "hgt4_11",
+        "hgt4_12",
+        "hgt4_13",
+        "hgt4_14",
+        "hgt4_15"
+      ]
+    },
+    {
+      "id": "environnement-notion",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "L’environnement, entre exploitation et protection : un enjeu planétaire",
+      "titre": "L’environnement, une idée qui a une histoire",
+      "resume": "Nature sauvage ? Décor ? Réserve de ressources ? Chaque époque a sa réponse.",
+      "minutes": 4,
+      "evenements": [
+        "hgt5_6",
+        "hgt5_8",
+        "hgt5_13"
+      ]
+    },
+    {
+      "id": "exploiter-proteger-milieux",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "L’environnement, entre exploitation et protection : un enjeu planétaire",
+      "titre": "De la forêt de Colbert aux révolutions du charbon",
+      "resume": "Des chênes pour des navires, des champs contre la forêt, du charbon pour tout.",
+      "minutes": 5,
+      "evenements": [
+        "hgt5_1",
+        "hgt5_2",
+        "hgt5_3",
+        "hgt5_4",
+        "hgt5_5"
+      ]
+    },
+    {
+      "id": "climat-histoire-accords",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "L’environnement, entre exploitation et protection : un enjeu planétaire",
+      "titre": "Le climat : variations d’hier, négociations d’aujourd’hui",
+      "resume": "Des vendanges en août, un été sans soleil, et trente conférences pour s’entendre.",
+      "minutes": 5,
+      "evenements": [
+        "hgt5_7",
+        "hgt5_9",
+        "hgt5_10",
+        "hgt5_11",
+        "hgt5_12"
+      ]
+    },
+    {
+      "id": "etats-unis-environnement",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "L’environnement, entre exploitation et protection : un enjeu planétaire",
+      "titre": "Les États-Unis et l’environnement : le grand écart",
+      "resume": "Ils ont inventé le parc national et brûlé plus de pétrole que tous les autres.",
+      "minutes": 5,
+      "evenements": [
+        "hgt5_13",
+        "hgt5_14",
+        "hgt5_15",
+        "hgt5_16",
+        "hgt5_17",
+        "hgt5_18"
+      ]
+    },
+    {
+      "id": "societe-connaissance",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "L’enjeu de la connaissance",
+      "titre": "La société de la connaissance",
+      "resume": "Une idée peut valoir plus qu’une usine. Mais qui produit les idées, et qui y a accès ?",
+      "minutes": 5,
+      "evenements": [
+        "hgt6_1",
+        "hgt6_6"
+      ]
+    },
+    {
+      "id": "produire-diffuser-savoirs",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "L’enjeu de la connaissance",
+      "titre": "Apprendre à lire, percer l’atome",
+      "resume": "Une institutrice, une étudiante polonaise, un laboratoire sans chauffage : le savoir change de mains.",
+      "minutes": 5,
+      "evenements": [
+        "hgt6_1",
+        "hgt6_2",
+        "hgt6_3",
+        "hgt6_4",
+        "hgt6_5",
+        "hgt6_6"
+      ]
+    },
+    {
+      "id": "connaissance-secret-puissance",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "L’enjeu de la connaissance",
+      "titre": "Secrets d’espions, ingénieurs indiens",
+      "resume": "Voler le savoir de l’autre, ou l’apprendre et le rapporter chez soi : deux chemins vers la puissance.",
+      "minutes": 5,
+      "evenements": [
+        "hgt6_7",
+        "hgt6_8",
+        "hgt6_9",
+        "hgt6_10",
+        "hgt6_11",
+        "hgt6_12"
+      ]
+    },
+    {
+      "id": "cyberespace-enjeux",
+      "classe": "HGGSP-Tle",
+      "matiere": "hggsp",
+      "theme": "L’enjeu de la connaissance",
+      "titre": "Le cyberespace : conflictualité et coopération",
+      "resume": "Un virus casse des centrifugeuses, un hôpital est bloqué : la guerre sans uniforme.",
+      "minutes": 5,
+      "evenements": [
+        "hgt6_13",
+        "hgt6_14",
+        "hgt6_15",
+        "hgt6_16",
+        "hgt6_17",
+        "hgt6_18"
+      ]
     }
   ]
 }

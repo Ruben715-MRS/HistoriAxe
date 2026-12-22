@@ -1,0 +1,288 @@
+{
+ "id": "memoires-genocide-juifs-tsiganes",
+ "classe": "HGGSP-Tle",
+ "matiere": "hggsp",
+ "theme": "Histoire et mémoires",
+ "titre": "Le génocide des Juifs et des Tsiganes : lieux, procès, œuvres",
+ "resume": "Quand les derniers témoins disparaissent, que reste-t-il pour savoir et pour transmettre ?",
+ "question": "Comment l’histoire et les mémoires du génocide se sont-elles construites ?",
+ "accroche": "**Turin, 1947.** Un jeune chimiste, **Primo Levi**, revenu d’Auschwitz, a écrit un livre. Un grand éditeur le refuse. Un petit éditeur en imprime 2 500 exemplaires. Beaucoup restent en cave. On n’a pas envie d’entendre. Ce livre, *Si c’est un homme*, est aujourd’hui lu dans le monde entier. Il a fallu plus de dix ans pour que l’on écoute.",
+ "image": {
+  "src": "assets/portraits/pan_it_levi.jpg",
+  "alt": "Portrait de Primo Levi."
+ },
+ "mots": {
+  "shoah": {
+   "mot": "Shoah",
+   "def": "« Catastrophe » en hébreu : le génocide des Juifs par les nazis et leurs complices."
+  },
+  "tsiganes": {
+   "mot": "Tsiganes",
+   "def": "Terme général pour les Roms, les Sinti et d’autres groupes ; les nazis en ont tué au moins 200 000."
+  },
+  "extermination": {
+   "mot": "Centre de mise à mort",
+   "def": "Lieu construit pour assassiner dès l’arrivée, comme Treblinka."
+  },
+  "concentration": {
+   "mot": "Camp de concentration",
+   "def": "Lieu de détention, de travail forcé et de mort lente."
+  },
+  "negationnisme": {
+   "mot": "Négationnisme",
+   "def": "Mensonge qui nie ou minimise le génocide."
+  },
+  "justes": {
+   "mot": "Juste parmi les nations",
+   "def": "Titre donné par Israël à une personne non juive qui a sauvé des Juifs."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1933",
+   "texte": "Ouverture de Dachau"
+  },
+  {
+   "date": "15 septembre 1935",
+   "texte": "Lois de Nuremberg"
+  },
+  {
+   "date": "20 janvier 1942",
+   "texte": "Conférence de Wannsee"
+  },
+  {
+   "date": "19 avril 1943",
+   "texte": "Insurrection du ghetto de Varsovie"
+  },
+  {
+   "date": "27 janvier 1945",
+   "texte": "Libération d’Auschwitz"
+  },
+  {
+   "date": "1945-1946",
+   "texte": "Procès de Nuremberg"
+  },
+  {
+   "date": "1961",
+   "texte": "Procès Eichmann"
+  },
+  {
+   "date": "1985",
+   "texte": "Shoah, de Claude Lanzmann"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Les lieux : voir pour comprendre",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "L’Europe sous domination nazie, fin 1942",
+     "src": "assets/lecons/3e/europe-1942.svg",
+     "alt": "Carte. L’Allemagne, ses alliés et les pays occupés couvrent presque toute l’Europe, de la France jusqu’à Stalingrad. Six centres de mise à mort sont situés en Pologne occupée.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Frontières d’aujourd’hui, front simplifié.",
+     "cle": [
+      {
+       "couleur": "#C08A86",
+       "texte": "Allemagne, pays alliés de l’Allemagne et pays occupés"
+      },
+      {
+       "couleur": "#1F2933",
+       "texte": "Villes ; petits points en Pologne : autres centres de mise à mort (Chelmno, Sobibor, Belzec, Majdanek)"
+      }
+     ],
+     "questions": [
+      [
+       "Où se trouvent les centres de mise à mort ?",
+       "En Pologne occupée, où vivaient beaucoup de Juifs."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Près de **six millions** de Juifs sont assassinés, soit deux tiers des Juifs d’Europe. Au moins 200 000 [[Tsiganes|tsiganes]] le sont aussi. Les nazis isolent, dépouillent, enferment dans des ghettos, fusillent, puis gazent. À **Wannsee**, en 1942, ils coordonnent un crime déjà commencé."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Tous les camps nazis étaient des camps d’extermination.",
+     "verdict": "Non.",
+     "texte": "**Dachau** ou **Buchenwald** sont des camps de concentration : on y meurt de travail et de faim. **Treblinka**, **Sobibor** ou **Belzec** sont des centres de mise à mort : on y tue en quelques heures. **Auschwitz** est les deux à la fois. À l’est, près de deux millions de Juifs ont aussi été tués par balles."
+    },
+    {
+     "type": "p",
+     "texte": "Il faut donc distinguer le [[camp de concentration|concentration]] du [[centre de mise à mort|extermination]]. À Treblinka, les nazis ont tout rasé. ==Les lieux du génocide les plus meurtriers sont ceux où il reste le moins à voir, car presque personne n’en est revenu.=="
+    },
+    {
+     "type": "p",
+     "texte": "Auschwitz devient un musée dès **1947**. La Pologne communiste y honore les « victimes du fascisme » sans dire que neuf sur dix étaient juives. Aujourd’hui, plus de 1,8 million de visiteurs s’y rendent chaque année. En France, le **Mémorial de la Shoah** et le camp des **Milles** transmettent. Au camp de **Montreuil-Bellay**, l’État n’a reconnu l’internement des Tsiganes qu’en **2016**."
+    }
+   ]
+  },
+  {
+   "titre": "Juger : de Nuremberg à aujourd’hui",
+   "blocs": [
+    {
+     "type": "tableau",
+     "titre": "Trois moments de justice",
+     "colonnes": [
+      "Qui ?",
+      "Ce qui change"
+     ],
+     "lignes": [
+      [
+       "Nuremberg, 1945-1946",
+       "22 hauts dirigeants",
+       "Le crime contre l’humanité est jugé"
+      ],
+      [
+       "Eichmann, 1961",
+       "Un organisateur des déportations",
+       "La parole des victimes"
+      ],
+      [
+       "Barbie, 1987",
+       "Un chef de la Gestapo",
+       "Premier procès de ce type en France"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "À **Nuremberg**, on juge surtout sur des documents. La [[Shoah|shoah]] n’est pas au centre. En **1961**, à Jérusalem, plus de cent survivants racontent, devant la télévision. ==Avec le procès Eichmann, le survivant devient un témoin écouté par le monde.=="
+    },
+    {
+     "type": "p",
+     "texte": "La philosophe **Hannah Arendt** y assiste. Elle voit un homme ordinaire, qui parle de règlements. Elle écrit : « banalité du mal ». Des historiens ont montré depuis qu’Eichmann était un antisémite convaincu, qui jouait un rôle. L’expression reste utile pour réfléchir à l’obéissance."
+    },
+    {
+     "type": "p",
+     "texte": "La traque ne s’est jamais arrêtée. **Beate et Serge Klarsfeld** ont retrouvé Barbie en Bolivie. En **2022**, une ancienne secrétaire de camp, âgée de quatre-vingt-dix-sept ans, était encore condamnée en Allemagne. Les crimes contre les Tsiganes ont été reconnus bien plus tard : l’Allemagne parle de génocide depuis **1982**."
+    }
+   ]
+  },
+  {
+   "titre": "Écrire, filmer, transmettre",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Comment montrer sans trahir ? **Primo Levi** choisit la précision. **Elie Wiesel**, le cri. **Art Spiegelman**, la bande dessinée : dans *Maus*, les Juifs sont des souris. Au cinéma, *Nuit et Brouillard* (1956) émeut, mais prononce à peine le mot « juif »."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois films, trois choix",
+     "colonnes": [
+      "Choix",
+      "Débat"
+     ],
+     "lignes": [
+      [
+       "Nuit et Brouillard, 1956",
+       "Images d’archives, texte poétique",
+       "Les victimes juives peu nommées"
+      ],
+      [
+       "Shoah, 1985",
+       "Neuf heures de témoignages, aucune archive",
+       "Peut-on tout dire sans image ?"
+      ],
+      [
+       "La Liste de Schindler, 1993",
+       "Fiction, acteurs, musique",
+       "L’émotion suffit-elle ?"
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le film qu’il a fallu couper en deux",
+     "texte": "Pour *Shoah*, Claude Lanzmann tourne pendant des années et accumule plus de deux cents heures d’images. Il filme en caméra cachée d’anciens nazis, grâce à un appareil glissé dans un sac. Un jour, il est découvert et frappé. Son film dure plus de neuf heures. Il ne montre aucun cadavre.",
+     "fiabilite": "Bien attesté : les rushes sont conservés au musée de l’Holocauste de Washington."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[négationnisme|negationnisme]] existe toujours, et l’intelligence artificielle fabrique de fausses photos de camps. Contre lui, il y a les registres, les ruines, les aveux, les procès. L’État d’Israël honore aussi les [[Justes parmi les nations|justes]] : plus de 28 000, dont environ 4 300 Français."
+    },
+    {
+     "type": "cas",
+     "titre": "Un selfie à Auschwitz",
+     "texte": "Pendant un voyage scolaire, un élève se photographie en souriant devant les rails. Une camarade est choquée. Il répond qu’il voulait garder un souvenir et montrer qu’il était venu.",
+     "question": "Que lui dire ?",
+     "reponse": "On peut partir de son intention : il veut témoigner de sa visite. Mais ce lieu est aussi un cimetière sans tombes, pour plus d’un million de personnes. Une photo du lieu, avec une phrase sur ce qu’il a appris, transmettrait davantage. L’interdiction seule n’apprend rien ; la question « pour qui, pour quoi ? » aide à trouver l’attitude juste."
+    },
+    {
+     "type": "p",
+     "texte": "==Quand les derniers témoins disparaissent, la mémoire du génocide repose sur l’histoire, les archives, les lieux et les œuvres.== C’est désormais notre tâche, la tienne aussi."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Près de **six millions de Juifs** et au moins **200 000 Tsiganes** assassinés.",
+  "**Camp de concentration** et **centre de mise à mort** : ne pas confondre.",
+  "**Nuremberg (1945-1946)**, **Eichmann (1961)**, **Barbie (1987)** : la justice fait naître l’ère du témoin.",
+  "La mémoire des **Tsiganes** a été reconnue très tard : 2016 en France.",
+  "**Levi, Lanzmann, Spiegelman** : l’art transmet, l’histoire vérifie."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle différence entre Dachau et Treblinka ?",
+   "reponses": [
+    "Dachau est en Pologne",
+    "Treblinka est un centre de mise à mort",
+    "Il n’y en a pas"
+   ],
+   "bonne": 1,
+   "explication": "On y assassinait presque tous les arrivants en quelques heures."
+  },
+  {
+   "question": "Qu’apporte le procès Eichmann ?",
+   "reponses": [
+    "La parole des survivants",
+    "La création de l’ONU",
+    "L’abolition de la peine de mort"
+   ],
+   "bonne": 0,
+   "explication": "Il est suivi à la télévision dans de nombreux pays."
+  },
+  {
+   "question": "Quel choix fait Claude Lanzmann dans Shoah ?",
+   "reponses": [
+    "Des acteurs célèbres",
+    "Un dessin animé",
+    "Des témoignages, sans images d’archives"
+   ],
+   "bonne": 2,
+   "explication": "Le film dure plus de neuf heures."
+  },
+  {
+   "question": "Quand l’État français reconnaît-il l’internement des Tsiganes ?",
+   "reponses": [
+    "En 1945",
+    "En 2016",
+    "En 1961"
+   ],
+   "bonne": 1,
+   "explication": "Le discours a lieu à Montreuil-Bellay."
+  }
+ ],
+ "ecrire": "Choisis une œuvre (livre, film, bande dessinée) sur le génocide. Présente-la, puis explique ce qu’elle apporte et ce que seul un livre d’histoire peut apporter.",
+ "evenements": [
+  "hgt3_8",
+  "hgt3_10",
+  "hgt3_15",
+  "hgt3_16",
+  "hgt3_17",
+  "hgt3_18",
+  "hgt3_19",
+  "hgt3_20",
+  "hgt3_21"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe terminale (BO spécial n° 8 du 25 juillet 2019).",
+  "Éduscol et ministère des Armées, pistes pour le thème 3 de la spécialité HGGSP, classe terminale.",
+  "Annette Wieviorka, L’Ère du témoin, 1998.",
+  "Raul Hilberg, La Destruction des Juifs d’Europe, 1961.",
+  "Emmanuel Filhol et Marie-Christine Hubert, Les Tsiganes en France, 2009.",
+  "Carte : HistoriAxe, fond Natural Earth."
+ ]
+}
