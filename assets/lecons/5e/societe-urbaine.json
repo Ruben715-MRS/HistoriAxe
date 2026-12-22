@@ -1,0 +1,215 @@
+{
+ "id": "societe-urbaine",
+ "classe": "5e",
+ "matiere": "histoire",
+ "theme": "Société, Église et pouvoir politique dans l’Occident féodal (XIe-XVe siècle)",
+ "titre": "Une nouvelle société urbaine",
+ "resume": "À partir du XIIe siècle, les villes grandissent. On y commerce, on y étudie, on y gagne des libertés.",
+ "question": "Qu’est-ce qui change quand on vit en ville au Moyen Âge ?",
+ "accroche": "Paris, vers **1185**. Le jeune roi Philippe Auguste se met à la fenêtre de son palais. Des chariots passent, remuent la boue, et l’odeur est si forte qu’il doit reculer. Il ordonne alors de paver les grandes rues. Paris est devenue trop grande pour vivre dans la boue.",
+ "image": {
+  "src": "assets/portraits/pan_fr_philippeauguste.jpg",
+  "alt": "Sceau de Philippe Auguste : le roi assis, couronné"
+ },
+ "mots": {
+  "bourgeois": {
+   "mot": "Bourgeois",
+   "def": "Habitant d’un bourg, d’une ville, qui y a des droits. Ensuite, le mot désigne surtout les marchands et artisans aisés."
+  },
+  "commune": {
+   "mot": "Commune",
+   "def": "Association des habitants d’une ville, qui jurent de s’entraider et obtiennent du seigneur le droit de s’administrer."
+  },
+  "metier": {
+   "mot": "Métier",
+   "def": "Association des artisans d’une même activité. Elle fixe les règles : qualité, prix, horaires, apprentissage."
+  },
+  "foire": {
+   "mot": "Foire",
+   "def": "Grand marché qui dure plusieurs semaines et attire des marchands de très loin."
+  },
+  "universite": {
+   "mot": "Université",
+   "def": "Association de maîtres et d’étudiants, reconnue par le pape ou le roi, qui organise les cours et les examens."
+  },
+  "beffroi": {
+   "mot": "Beffroi",
+   "def": "Tour de la ville, avec ses cloches. Elle montre que la ville est fière de son indépendance."
+  }
+ },
+ "reperes": [
+  {
+   "date": "XIIe siècle",
+   "texte": "Les villes d’Occident grandissent vite"
+  },
+  {
+   "date": "1128",
+   "texte": "Des communes obtiennent des libertés"
+  },
+  {
+   "date": "1257",
+   "texte": "Robert de Sorbon fonde un collège à Paris, la Sorbonne"
+  },
+  {
+   "date": "1347-1352",
+   "texte": "La peste noire ravage l’Europe"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des villes qui grandissent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les campagnes produisent plus, la population augmente : une partie des habitants part vers les villes. ==Du XIe au XIIIe siècle, les villes grandissent, et de nouveaux quartiers naissent hors des murs.== Vers 1300, Paris est sans doute la plus grande ville d’Occident, avec peut-être 200 000 habitants. Pourtant, à la fin du Moyen Âge, à peine deux personnes sur dix vivent en ville."
+    },
+    {
+     "type": "p",
+     "texte": "Deux régions sont en avance : l’**Italie du Nord**, avec Venise, Gênes et Florence, et la **Flandre**, avec Bruges et Gand. ==Les villes les plus riches vivent du grand commerce : épices et soie en Italie, draps de laine en Flandre.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Des villes et des marchands vers 1250",
+     "src": "assets/lecons/5e/villes-moyen-age.svg",
+     "alt": "Carte de l’Europe de l’Ouest. Grandes villes de Flandre (Bruges, Gand), du Rhin (Cologne), d’Italie du Nord (Venise, Gênes, Milan, Florence) ; entre les deux, les foires de Troyes et de Provins.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#1F2933",
+       "texte": "Grande ville"
+      },
+      {
+       "couleur": "#B4531A",
+       "texte": "Ville de foire en Champagne"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi les foires de Champagne sont-elles bien placées ?",
+       "Elles se trouvent entre les deux régions les plus riches, l’Italie du Nord et la Flandre. Les marchands s’y rencontrent à mi-chemin."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Aux [[foires|foire]] de Champagne, à Troyes ou à Provins, les Italiens vendent des épices et achètent des draps flamands. Pour éviter de transporter des sacs de pièces, ils inventent des moyens de payer par écrit : c’est le début de la banque."
+    }
+   ]
+  },
+  {
+   "titre": "Travailler et s’unir",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En ville, on trouve des marchands, des artisans, des serviteurs, des religieux et beaucoup de pauvres. ==Les [[bourgeois|bourgeois]] les plus riches, marchands et banquiers, dominent la ville.=="
+    },
+    {
+     "type": "p",
+     "texte": "Les artisans d’une même activité forment un [[métier|metier]], avec des règles strictes. À Paris, vers 1268, un livre en décrit une centaine. On y entre comme **apprenti**, on devient **compagnon**, puis, si l’on en a les moyens, **maître**. Des femmes travaillent aussi : certains métiers, comme le filage de la soie, sont tenus par elles."
+    },
+    {
+     "type": "p",
+     "texte": "Les bourgeois supportent mal les taxes et la justice du seigneur. Ils s’associent et réclament des libertés, le plus souvent en payant, parfois en se révoltant. ==La ville qui obtient une charte de [[commune|commune]] élit ses propres magistrats, lève ses impôts et organise sa défense.== Elle le montre avec un hôtel de ville et un [[beffroi|beffroi]]."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Au Moyen Âge, personne ne se lavait.",
+     "verdict": "Faux.",
+     "texte": "Paris compte plus de vingt bains publics, les étuves, à la fin du XIIIe siècle. On s’y lave et on s’y retrouve. En revanche, les rues sont sales, l’eau est souvent polluée et les maladies se transmettent vite."
+    }
+   ]
+  },
+  {
+   "titre": "Apprendre et croire",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les écoles des cathédrales ne suffisent plus. Au début du XIIIe siècle, maîtres et étudiants de Paris s’associent. ==Les [[universités|universite]] sont une invention du Moyen Âge : on y étudie les arts, le droit, la médecine et la théologie.== En **1257**, Robert de Sorbon ouvre un collège pour loger des étudiants pauvres : son nom est resté, la **Sorbonne**."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Pourquoi le « Quartier latin » ?",
+     "texte": "Les étudiants de Paris viennent de toute l’Europe : Normands, Picards, Anglais, Allemands. Comment se comprendre ? Tous les cours, et une bonne partie des conversations, se font en latin. Le quartier des étudiants, sur la rive gauche de la Seine, en a gardé son nom : le Quartier latin.",
+     "fiabilite": "Une explication acceptée par les historiens."
+    },
+    {
+     "type": "p",
+     "texte": "La ville est aussi le lieu des **cathédrales** : Paris, Chartres, Reims, Amiens. Dans leur chantier, l’évêque montre sa puissance et les habitants leur foi et leur fierté."
+    }
+   ]
+  },
+  {
+   "titre": "Une vie fragile",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les maisons sont en bois et serrées : l’incendie est la grande peur. Quand le blé manque, les prix montent et les pauvres ont faim. Les minorités sont surveillées. Les **juifs**, souvent accusés à tort en temps de crise, sont expulsés du royaume de France en 1306."
+    },
+    {
+     "type": "p",
+     "texte": "À partir de **1347**, la **peste** arrive par les bateaux. ==La peste noire tue au moins un tiers des habitants de l’Europe en cinq ans, et les villes sont très touchées.== Elles mettent longtemps à s’en remettre, mais leur rôle ne disparaît pas : elles restent les centres du commerce, du savoir et du pouvoir."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "À partir du XIIe siècle, les **villes** grandissent grâce au **commerce** et à l’**artisanat**.",
+  "L’**Italie du Nord** et la **Flandre** sont les régions les plus urbaines ; leurs marchands se retrouvent aux **foires de Champagne**.",
+  "Des villes obtiennent des **chartes** et s’administrent elles-mêmes : ce sont les **communes**.",
+  "La ville est un lieu de savoir, avec les **universités**, mais elle reste fragile : incendies, famines, **peste**."
+ ],
+ "quiz": [
+  {
+   "question": "Où se rencontrent les marchands italiens et flamands ?",
+   "reponses": [
+    "À Londres",
+    "Aux foires de Champagne",
+    "À Aix-la-Chapelle"
+   ],
+   "bonne": 1,
+   "explication": "Troyes et Provins sont à mi-chemin entre les deux régions."
+  },
+  {
+   "question": "Que montre un beffroi ?",
+   "reponses": [
+    "La richesse d’un monastère",
+    "Le pouvoir du roi",
+    "L’indépendance de la ville"
+   ],
+   "bonne": 2,
+   "explication": "Ses cloches appellent les habitants, sans passer par celles de l’église."
+  },
+  {
+   "question": "Dans un métier, qui dirige l’atelier ?",
+   "reponses": [
+    "Le maître",
+    "L’apprenti",
+    "Le compagnon"
+   ],
+   "bonne": 0,
+   "explication": "On commence apprenti, on devient compagnon, puis parfois maître."
+  },
+  {
+   "question": "Quelle langue parlent les étudiants de Paris en cours ?",
+   "reponses": [
+    "Le français",
+    "Le latin",
+    "Le grec"
+   ],
+   "bonne": 1,
+   "explication": "C’est la langue commune des savants d’Occident."
+  }
+ ],
+ "ecrire": "Un jeune paysan quitte son village pour devenir apprenti en ville vers 1250. Écris en dix lignes la première lettre qu’il fait envoyer à ses parents.",
+ "evenements": [
+  "5e_16",
+  "5e_19",
+  "5e_21"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Société, Église et pouvoir politique dans l’Occident féodal (XIe-XVe siècle) ».",
+  "Rigord, Gesta Philippi Augusti (pour les rues de Paris) ; Étienne Boileau, Livre des métiers (vers 1268).",
+  "Image d’ouverture : sceau de Philippe Auguste, Archives nationales (domaine public)."
+ ]
+}

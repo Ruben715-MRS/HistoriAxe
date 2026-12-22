@@ -1,0 +1,26 @@
+// Produit assets/lecons/index.json à partir des leçons écrites (assets/lecons/<classe>/<id>.json).
+// L'ordre des leçons d'une classe est celui du programme officiel : il est fixé ici. Usage : node scripts/lecons/construire_index.js
+const fs = require('node:fs');
+const path = require('node:path');
+const LeconsCore = require('../../js/leconsCore.js');
+
+const ORDRE = {
+    '5e': [
+        'byzance-carolingiens', 'islam-bagdad', 'ordre-seigneurial', 'societe-urbaine', 'etat-monarchique',
+        'charles-quint-soliman', 'humanisme-reformes', 'roi-absolu',
+        'croissance-demographique', 'richesse-pauvrete', 'energie-eau', 'alimentation', 'changement-climatique', 'risques',
+        'egalite-femmes-hommes', 'discriminations-harcelement', 'solidarite'
+    ]
+};
+const dir = path.resolve(__dirname, '../../assets/lecons');
+
+function construire() {
+    return { lecons: Object.keys(ORDRE).flatMap((classe) => ORDRE[classe].map((id) => LeconsCore.entry(JSON.parse(fs.readFileSync(path.join(dir, classe, id + '.json'), 'utf8'))))) };
+}
+
+module.exports = { ORDRE, construire };
+if (require.main === module) {
+    const index = construire();
+    fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(index, null, 2) + '\n');
+    console.log(index.lecons.map((l) => l.minutes + ' min  ' + l.id).join('\n'));
+}

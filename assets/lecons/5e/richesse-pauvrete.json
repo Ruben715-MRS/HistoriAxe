@@ -1,0 +1,260 @@
+{
+ "id": "richesse-pauvrete",
+ "classe": "5e",
+ "matiere": "geographie",
+ "theme": "La question démographique et l’inégal développement",
+ "titre": "Richesse et pauvreté dans le monde",
+ "resume": "Mesurer les inégalités, des continents jusqu’aux quartiers d’une même ville.",
+ "question": "Où sont les riches, où sont les pauvres, et est-ce si simple ?",
+ "accroche": "À **Johannesburg**, en Afrique du Sud, le quartier de Sandton aligne tours de bureaux et centres commerciaux de luxe. À quelques kilomètres, de l’autre côté d’une autoroute, commence Alexandra, un quartier très pauvre où des familles vivent dans des maisons de tôle. Même ville, même pays, même continent. Alors, l’Afrique du Sud est-elle riche ou pauvre ?",
+ "mots": {
+  "pib": {
+   "mot": "PIB par habitant",
+   "def": "Richesse produite en un an dans un pays, divisée par le nombre d’habitants."
+  },
+  "idh": {
+   "mot": "IDH",
+   "def": "Indice de développement humain. Entre 0 et 1, il tient compte de la richesse, de la santé et de l’éducation."
+  },
+  "emergent": {
+   "mot": "Pays émergent",
+   "def": "Pays dont la richesse a beaucoup augmenté en quelques dizaines d’années, mais où les inégalités restent fortes."
+  },
+  "extreme": {
+   "mot": "Extrême pauvreté",
+   "def": "Situation d’une personne qui vit avec moins de 3 dollars par jour et ne peut pas satisfaire ses besoins essentiels."
+  },
+  "odd": {
+   "mot": "Objectifs de développement durable",
+   "def": "Dix-sept objectifs fixés par l’ONU en 2015, à atteindre en 2030 : supprimer la faim, scolariser tous les enfants…"
+  },
+  "developpement": {
+   "mot": "Développement",
+   "def": "Amélioration des conditions de vie d’une population : revenus, santé, éducation, logement."
+  }
+ },
+ "reperes": [
+  {
+   "date": "43 %",
+   "texte": "de l’humanité dans l’extrême pauvreté en 1990"
+  },
+  {
+   "date": "10 %",
+   "texte": "environ en 2025"
+  },
+  {
+   "date": "0,975",
+   "texte": "IDH de l’Islande, le plus élevé du monde"
+  },
+  {
+   "date": "0,410",
+   "texte": "IDH du Soudan du Sud, le plus faible"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Mesurer la richesse et le développement",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour comparer les pays, on calcule souvent le [[PIB par habitant|pib]]. Mais c’est une moyenne : elle ne dit pas comment la richesse est partagée, ni si les habitants vivent bien. ==L’[[IDH|idh]] mesure mieux le [[développement|developpement]], car il tient compte de la richesse, mais aussi de la santé et de l’éducation.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois pays comparés",
+     "colonnes": [
+      "France",
+      "Inde",
+      "Niger"
+     ],
+     "lignes": [
+      [
+       "IDH",
+       "0,924",
+       "0,700",
+       "0,466"
+      ],
+      [
+       "PIB par habitant (en dollars, 2025)",
+       "55 100",
+       "10 000",
+       "1 900"
+      ],
+      [
+       "Espérance de vie",
+       "83 ans",
+       "72 ans",
+       "61 ans"
+      ]
+     ],
+     "source": "Sources : PNUD, Banque mondiale, ONU. Le PIB tient compte du coût de la vie dans chaque pays."
+    },
+    {
+     "type": "figure",
+     "titre": "Le développement humain dans le monde",
+     "src": "assets/lecons/5e/idh.svg",
+     "alt": "Carte du monde. L’IDH est très élevé en Amérique du Nord, en Europe de l’Ouest, au Japon et en Australie ; il est le plus faible en Afrique, au sud du Sahara.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Source : PNUD, dernières données disponibles.",
+     "cle": [
+      {
+       "couleur": "#DDF0E9",
+       "texte": "Moins de 0,55"
+      },
+      {
+       "couleur": "#A9D8C8",
+       "texte": "0,55 à 0,70"
+      },
+      {
+       "couleur": "#68B39B",
+       "texte": "0,70 à 0,80"
+      },
+      {
+       "couleur": "#2F8570",
+       "texte": "0,80 à 0,90"
+      },
+      {
+       "couleur": "#0B5344",
+       "texte": "0,90 et plus"
+      },
+      {
+       "couleur": "#D5D8DC",
+       "texte": "Pas de données"
+      }
+     ],
+     "questions": [
+      [
+       "Où se trouvent les pays à l’IDH le plus faible ?",
+       "Surtout en Afrique, au sud du Sahara."
+      ],
+      [
+       "Peut-on dire que « le Nord est riche et le Sud est pauvre » ?",
+       "C’est trop simple. L’Australie, le Chili ou le Golfe ont un IDH élevé, et les pays du Sud sont très différents entre eux."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Un monde moins pauvre, mais toujours inégal",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "C’est l’une des grandes nouvelles de notre époque, et on en parle peu. ==La part de l’humanité qui vit dans l’[[extrême pauvreté|extreme]] a été divisée par quatre environ depuis 1990.== La Chine a joué un rôle immense : plus de huit Chinois sur dix étaient très pauvres en 1990, presque aucun aujourd’hui."
+    },
+    {
+     "type": "barres",
+     "titre": "Part de l’humanité dans l’extrême pauvreté",
+     "lignes": [
+      {
+       "nom": "1990",
+       "valeur": 43
+      },
+      {
+       "nom": "2000",
+       "valeur": 36
+      },
+      {
+       "nom": "2025",
+       "valeur": 10
+      }
+     ],
+     "source": "Source : Banque mondiale, seuil de 3 dollars par jour.",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "Les [[pays émergents|emergent]], comme la Chine, l’Inde ou le Brésil, ont vu apparaître une classe moyenne nombreuse. ==Aujourd’hui, l’extrême pauvreté se concentre en Afrique, au sud du Sahara, où elle touche plus de quatre personnes sur dix.== Les guerres, les dettes, les catastrophes et la corruption y freinent le développement."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les pays pauvres le resteront toujours.",
+     "verdict": "Faux.",
+     "texte": "En 1960, la Corée du Sud était l’un des pays les plus pauvres du monde. Elle a misé sur l’école et l’industrie : elle est aujourd’hui plus développée que beaucoup de pays d’Europe."
+    }
+   ]
+  },
+  {
+   "titre": "Des inégalités à toutes les échelles",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "==Les inégalités existent entre les pays, mais aussi à l’intérieur de chaque pays, entre les régions et entre les quartiers d’une même ville.== Au Brésil, les favelas touchent parfois les immeubles les plus chers de Rio. En Inde, des villes très modernes côtoient des campagnes sans eau courante."
+    },
+    {
+     "type": "p",
+     "texte": "En France, pays riche, environ 15 % des habitants vivent sous le seuil de pauvreté. Ce n’est pas la même pauvreté qu’au Niger : ici, on est pauvre par rapport aux autres habitants du pays. Mais elle prive aussi de vacances, de chauffage ou de soins."
+    },
+    {
+     "type": "anecdote",
+     "titre": "L’école contre un repas",
+     "texte": "Dans beaucoup de pays pauvres, la cantine change tout : quand un repas est servi à l’école, plus d’enfants viennent, surtout les filles, et ils apprennent mieux. Le Programme alimentaire mondial de l’ONU a reçu le prix Nobel de la paix en 2020 pour sa lutte contre la faim.",
+     "fiabilite": "Constaté par de nombreuses études."
+    }
+   ]
+  },
+  {
+   "titre": "Réduire les inégalités",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **2015**, tous les pays de l’ONU ont adopté dix-sept [[objectifs|odd]] pour 2030. États, organisations internationales, associations et habitants peuvent agir. ==Scolariser les filles, soigner les enfants, donner accès à l’eau : ces choix font progresser tout un pays.== Les progrès sont réels, mais plusieurs de ces objectifs ne seront pas atteints à temps."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Le **PIB par habitant** mesure la richesse ; l’**IDH** mesure le développement (richesse, santé, éducation).",
+  "L’**extrême pauvreté** a beaucoup reculé depuis 1990. Elle se concentre aujourd’hui en **Afrique subsaharienne**.",
+  "Les inégalités existent à **toutes les échelles** : monde, pays, régions, quartiers.",
+  "L’ONU a fixé **17 objectifs de développement durable** pour 2030."
+ ],
+ "quiz": [
+  {
+   "question": "De quoi l’IDH tient-il compte ?",
+   "reponses": [
+    "De la richesse seulement",
+    "De la richesse, de la santé et de l’éducation",
+    "Du nombre d’habitants"
+   ],
+   "bonne": 1,
+   "explication": "C’est pourquoi il décrit mieux les conditions de vie que le PIB."
+  },
+  {
+   "question": "Depuis 1990, l’extrême pauvreté dans le monde…",
+   "reponses": [
+    "a augmenté",
+    "n’a pas changé",
+    "a beaucoup diminué"
+   ],
+   "bonne": 2,
+   "explication": "Elle est passée de 43 % à environ 10 % de l’humanité."
+  },
+  {
+   "question": "Où l’extrême pauvreté se concentre-t-elle aujourd’hui ?",
+   "reponses": [
+    "En Afrique subsaharienne",
+    "En Chine",
+    "En Amérique du Sud"
+   ],
+   "bonne": 0,
+   "explication": "Elle y touche plus de quatre personnes sur dix."
+  },
+  {
+   "question": "Quel exemple montre des inégalités dans une même ville ?",
+   "reponses": [
+    "La France et le Niger",
+    "Sandton et Alexandra",
+    "Le Nord et le Sud"
+   ],
+   "bonne": 1,
+   "explication": "Ce sont deux quartiers voisins de Johannesburg."
+  }
+ ],
+ "ecrire": "Un camarade affirme : « L’Afrique, c’est pauvre. » Réponds-lui en dix lignes, avec au moins deux arguments et un chiffre.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « La question démographique et l’inégal développement ».",
+  "PNUD (IDH) ; Banque mondiale (PIB, extrême pauvreté) ; ONU (espérance de vie). Chiffres consultés sur Our World in Data en décembre 2026. Insee (pauvreté en France)."
+ ]
+}

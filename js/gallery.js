@@ -587,7 +587,9 @@ function markGalleryLaunch() {
 
 // Où retourner après une partie : la galerie si c'est d'elle qu'on est parti.
 function galleryReturnTarget(fallback) {
-    return galleryReturnPending ? 'screen-gallery' : fallback;
+    if (galleryReturnPending) return 'screen-gallery';
+    // Une partie sur toute la classe, lancée depuis l'écran de la classe (js/app/lecons.js), y ramène.
+    return classeReturnPending ? 'screen-classe' : fallback;
 }
 
 // Bannière en tête de galerie : compteur et barre en mode collection, sinon un accès pour l'activer.

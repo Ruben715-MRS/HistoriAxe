@@ -18668,3 +18668,331 @@ p.recit-community-badge { margin: 8px 0 0; }
     font-weight: 600;
     color: var(--text-dark);
 }
+
+/* =========================================================================
+   LEÇONS (js/app/lecons.js) : l'écran d'une classe, le cahier, les cartes
+   ========================================================================= */
+/* Une couleur par matière : --lecon-fond (aplats, texte blanc dessus) et --lecon-encre (titres et mots posés sur le fond de page). */
+.lecon-histoire { --lecon-fond: #001a4b; --lecon-encre: #001a4b; --lecon-teinte: #E6ECF8; }
+.lecon-geographie { --lecon-fond: #0b5d4a; --lecon-encre: #0b5d4a; --lecon-teinte: #E0F1EC; }
+.lecon-emc { --lecon-fond: #6b2a63; --lecon-encre: #6b2a63; --lecon-teinte: #F5E8F3; }
+:root[data-theme="dark"] .lecon-histoire { --lecon-fond: #1c3568; --lecon-encre: #A9C4FF; --lecon-teinte: #1D2A45; }
+:root[data-theme="dark"] .lecon-geographie { --lecon-fond: #12463a; --lecon-encre: #7FD6BD; --lecon-teinte: #173029; }
+:root[data-theme="dark"] .lecon-emc { --lecon-fond: #4f2149; --lecon-encre: #EBAEE2; --lecon-teinte: #33203A; }
+
+.classe-tabs { width: 100%; max-width: 760px; margin: 4px auto 18px; }
+.classe-tabs button { min-height: 44px; transition: none; }
+.classe-list { width: 100%; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+.classe-play {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text-dark);
+    text-align: left;
+    cursor: pointer;
+}
+.classe-play-text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.classe-play-title { font-size: 16px; font-weight: 700; }
+.classe-play-sub { font-size: 14px; color: var(--muted-text); }
+.classe-theme { display: flex; flex-direction: column; gap: 10px; }
+.classe-theme-title { margin: 0 2px; font-size: 16px; line-height: 1.35; font-weight: 700; color: var(--lecon-encre); }
+.lecon-row {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 18px;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+}
+.lecon-row-body { min-width: 0; }
+.lecon-row-title { margin: 0; font-size: 18px; line-height: 1.25; font-weight: 700; }
+.lecon-row-resume { margin: 5px 0 0; font-size: 15px; line-height: 1.45; }
+.lecon-row-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: 13px; color: var(--muted-text); }
+.lecon-row-done { font-weight: 700; color: var(--success-text); }
+.lecon-row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lecon-row-btn {
+    flex: 1 1 88px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--lecon-encre);
+    border-radius: 22px;
+    background: transparent;
+    color: var(--lecon-encre);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.lecon-row-btn.is-main { background: var(--lecon-fond); border-color: var(--lecon-fond); color: #fff; }
+
+/* --- La leçon : la barre --- */
+.list-screen.lecon-screen {
+    padding: 0;
+    display: block;
+    background: var(--surface);
+    color: var(--text-dark);
+    --lecon-doux: #56606B;
+    --lecon-surligneur: #FFE88A;
+    --lecon-gris: #F3F5F8;
+    --lecon-mot: #1B5EA8;
+    --lecon-trait: #DFE3E9;
+    font-size: 17px;
+}
+:root[data-theme="dark"] .list-screen.lecon-screen {
+    --lecon-doux: #A5B0BD;
+    --lecon-surligneur: #5E4E12;
+    --lecon-gris: #242C38;
+    --lecon-mot: #8FC1FF;
+    --lecon-trait: #343D4B;
+}
+.list-screen.lecon-screen.hidden { display: none; }
+.list-screen.lecon-screen.lecon-size-s { font-size: 15px; }
+.list-screen.lecon-screen.lecon-size-l { font-size: 19px; }
+.list-screen.lecon-screen.lecon-size-xl { font-size: 22px; }
+.lecon-bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--lecon-trait);
+}
+.lecon-bar-btn {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--lecon-trait);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-dark);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+.lecon-size-btn { font-family: var(--font-recit); font-size: 17px; }
+.lecon-vues { display: flex; gap: 4px; padding: 3px; border-radius: 24px; background: var(--lecon-gris); }
+.lecon-vues button {
+    min-height: 40px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text-dark);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.lecon-vues button.active { background: var(--lecon-fond); color: #fff; }
+
+/* --- Le texte, commun aux deux vues --- */
+.lecon-screen mark {
+    padding: 0.08em 0.12em;
+    border-radius: 3px;
+    background: var(--lecon-surligneur);
+    color: inherit;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+.lecon-screen p { margin: 0; }
+.lecon-mot { color: var(--lecon-mot); font-weight: 600; text-decoration: underline dotted 2px; text-underline-offset: 4px; }
+.lecon-p, .lecon-accroche { line-height: 1.65; }
+.lecon-box { padding: 16px 18px; border-radius: 14px; background: var(--lecon-gris); line-height: 1.55; font-size: 0.95em; }
+.lecon-box-label { font-size: 0.85em; font-weight: 700; color: var(--lecon-encre); }
+.lecon-box-title { margin: 3px 0 8px; font-family: var(--font-recit); font-size: 1.18em; line-height: 1.25; }
+.lecon-screen .lecon-box-note { margin-top: 10px; font-size: 0.82em; color: var(--lecon-doux); }
+.lecon-box.is-anecdote { background: #FDF1E3; }
+.lecon-box.is-anecdote .lecon-box-label { color: #8A4B08; }
+.lecon-box.is-anecdote .lecon-box-note { color: #6B5136; }
+.lecon-box.is-idee { background: #FCEAEA; }
+.lecon-box.is-idee .lecon-box-label { color: #9B2323; }
+.lecon-box.is-cas { background: var(--lecon-teinte); }
+:root[data-theme="dark"] .lecon-box.is-anecdote { background: #33281B; }
+:root[data-theme="dark"] .lecon-box.is-anecdote .lecon-box-label { color: #F0B878; }
+:root[data-theme="dark"] .lecon-box.is-anecdote .lecon-box-note { color: #C9B59E; }
+:root[data-theme="dark"] .lecon-box.is-idee { background: #381F22; }
+:root[data-theme="dark"] .lecon-box.is-idee .lecon-box-label { color: #FF9D9D; }
+.lecon-doc { margin: 0; }
+.lecon-doc-title { display: block; margin: 0 0 10px; font-size: 0.95em; line-height: 1.35; font-weight: 700; text-align: left; }
+.lecon-doc img { display: block; width: 100%; border-radius: 10px; }
+.lecon-figure.is-photo img { width: auto; max-width: 100%; max-height: 380px; }
+.lecon-zoom { display: block; width: 100%; padding: 0; border: none; background: none; cursor: zoom-in; }
+.lecon-cle { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 9px 0 0; padding: 0; list-style: none; font-size: 0.82em; }
+.lecon-cle li { display: flex; align-items: center; gap: 7px; }
+.lecon-cle-dot { flex: none; width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, 0.25); }
+.lecon-doc figcaption { margin-top: 8px; font-size: 0.84em; line-height: 1.45; color: var(--lecon-doux); }
+.lecon-credit { display: block; margin-top: 3px; font-size: 0.94em; }
+.lecon-question { margin-top: 10px; padding: 10px 0 0; border-top: 1px solid var(--lecon-trait); }
+.lecon-question summary { min-height: 30px; font-size: 0.95em; line-height: 1.45; font-weight: 600; cursor: pointer; }
+.lecon-question p { padding-top: 6px; font-size: 0.95em; line-height: 1.55; }
+.lecon-citation { margin: 0; padding-left: 18px; border-left: 4px solid var(--lecon-encre); }
+.lecon-citation p { font-family: var(--font-recit); font-size: 1.2em; font-style: italic; line-height: 1.45; }
+.lecon-citation cite { display: block; margin-top: 8px; font-size: 0.84em; font-style: normal; color: var(--lecon-doux); }
+.lecon-tableau { width: 100%; border-collapse: collapse; font-size: 0.9em; line-height: 1.4; }
+.lecon-tableau th, .lecon-tableau td { padding: 9px 8px 9px 0; border-top: 1px solid var(--lecon-trait); text-align: left; vertical-align: top; }
+.lecon-tableau thead th, .lecon-tableau thead td { border-top: none; color: var(--lecon-encre); font-weight: 700; }
+.lecon-tableau tbody th { font-weight: 500; color: var(--lecon-doux); }
+.lecon-barres { display: flex; flex-direction: column; gap: 9px; margin: 0; padding: 0; list-style: none; font-size: 0.88em; }
+.lecon-barres li { display: grid; grid-template-columns: minmax(64px, 27%) 1fr; gap: 10px; align-items: center; }
+.lecon-barre-nom { line-height: 1.25; overflow-wrap: anywhere; }
+.lecon-barre-piste { display: flex; align-items: center; gap: 8px; }
+.lecon-barre { height: 22px; flex: none; border-radius: 0 4px 4px 0; background: var(--lecon-encre); }
+.lecon-barre.is-prevision { background: repeating-linear-gradient(135deg, var(--lecon-encre) 0 5px, var(--lecon-teinte) 5px 9px); }
+.lecon-barre-valeur { font-weight: 700; white-space: nowrap; }
+.lecon-reperes { margin: 0; }
+.lecon-reperes div { display: grid; grid-template-columns: 7.2em 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--lecon-trait); font-size: 0.93em; line-height: 1.45; }
+.lecon-reperes div:first-child { border-top: none; }
+.lecon-reperes dt { font-weight: 700; color: var(--lecon-encre); }
+.lecon-reperes dd { margin: 0; }
+.lecon-retenir { padding: 18px 20px; border-radius: 16px; background: var(--lecon-teinte); }
+.lecon-retenir h3 { margin: 0; font-family: var(--font-recit); font-size: 1.3em; color: var(--lecon-encre); }
+.lecon-retenir ul { margin: 10px 0 0; padding-left: 20px; }
+.lecon-retenir li { margin: 8px 0; line-height: 1.55; }
+.lecon-quiz-question { font-weight: 700; line-height: 1.45; }
+.lecon-quiz-btn {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 9px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--lecon-trait);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text-dark);
+    font-size: 0.95em;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+}
+.lecon-quiz-btn[aria-disabled="true"] { cursor: default; }
+.lecon-quiz-btn.is-right { border-color: var(--success-text); box-shadow: inset 0 0 0 1px var(--success-text); font-weight: 700; }
+.lecon-quiz-btn.is-right::before { content: "✓ "; color: var(--success-text); }
+.lecon-quiz-btn.is-wrong { border-color: var(--danger-red-text); }
+.lecon-quiz-btn.is-wrong::before { content: "✗ "; color: var(--danger-red-text); }
+.lecon-screen .lecon-quiz-result:not(:empty) { margin-top: 12px; font-size: 0.93em; line-height: 1.5; }
+.lecon-actions { display: flex; flex-direction: column; gap: 10px; }
+.lecon-actions .btn { width: 100%; max-width: none; margin: 0; font-size: 16px; }
+
+/* --- Le cahier --- */
+.lecon-hero { background: var(--lecon-fond); color: #fff; }
+.lecon-hero-img { display: block; width: 100%; height: 200px; object-fit: cover; object-position: 50% 25%; }
+.lecon-hero-text { padding: 26px 20px 28px; }
+.lecon-hero-theme { font-size: 0.82em; line-height: 1.4; opacity: 0.92; }
+.lecon-hero-title { margin: 10px 0 14px; font-family: var(--font-recit); font-size: 1.85em; line-height: 1.15; color: #fff; text-align: left; }
+.lecon-hero-question { font-size: 1.08em; line-height: 1.45; }
+.lecon-screen .lecon-hero-meta { margin-top: 14px; font-size: 0.82em; }
+.lecon-corps { display: flex; flex-direction: column; gap: 24px; max-width: 700px; margin: 0 auto; padding: 22px 18px calc(48px + env(safe-area-inset-bottom)); }
+.lecon-essentiel-btn {
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--lecon-trait);
+    border-radius: 22px;
+    background: transparent;
+    color: var(--text-dark);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.lecon-essentiel-btn[aria-pressed="true"] { background: var(--lecon-surligneur); }
+.lecon-accroche { font-size: 1.06em; }
+.lecon-reperes-box h3, .lecon-sources h3 { margin: 0 0 6px; font-size: 1em; }
+.lecon-partie-texte { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.lecon-partie-titre { margin: 12px 0 0; font-family: var(--font-recit); font-size: 1.5em; line-height: 1.2; color: var(--lecon-encre); text-align: left; }
+.lecon-marge { display: none; }
+.lecon-exercices { display: flex; flex-direction: column; gap: 26px; }
+.lecon-sources { font-size: 0.82em; line-height: 1.5; color: var(--lecon-doux); }
+.lecon-sources ul { margin: 0; padding-left: 18px; }
+/* « L'essentiel » : seuls restent les titres, les phrases surlignées et ce qu'il faut retenir. */
+.lecon-corps.is-essentiel .lecon-hors-essentiel,
+.lecon-corps.is-essentiel .lecon-accroche,
+.lecon-corps.is-essentiel .lecon-marge,
+.lecon-corps.is-essentiel .lecon-p:not(:has(mark)) { display: none; }
+.lecon-corps.is-essentiel .lecon-p { font-size: 0; }
+.lecon-corps.is-essentiel .lecon-p mark { display: block; margin: 0 0 8px; padding: 6px 10px; font-size: 17px; }
+.lecon-size-s .lecon-corps.is-essentiel .lecon-p mark { font-size: 15px; }
+.lecon-size-l .lecon-corps.is-essentiel .lecon-p mark { font-size: 19px; }
+.lecon-size-xl .lecon-corps.is-essentiel .lecon-p mark { font-size: 22px; }
+@media (min-width: 960px) {
+    .lecon-hero.has-image { display: grid; grid-template-columns: 1fr 34%; }
+    .lecon-hero.has-image .lecon-hero-img { order: 2; height: 100%; max-height: 360px; }
+    .lecon-hero-text { align-self: center; max-width: 1000px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 44px 40px; }
+    .lecon-hero-title { font-size: 2.5em; }
+    .lecon-corps { max-width: 1000px; padding: 32px 40px 60px; }
+    .lecon-corps > :not(.lecon-partie) { max-width: 660px; width: 100%; box-sizing: border-box; }
+    .lecon-corps > .lecon-essentiel-btn { width: auto; }
+    .lecon-partie { display: grid; grid-template-columns: minmax(0, 660px) minmax(0, 1fr); gap: 44px; }
+    .lecon-marge { display: flex; flex-direction: column; gap: 18px; padding: 68px 0 0 20px; border-left: 1px solid var(--lecon-trait); font-size: 0.86em; line-height: 1.5; }
+    .lecon-marge strong { color: var(--lecon-mot); }
+    .lecon-corps.is-essentiel .lecon-partie { display: block; }
+}
+
+/* --- Les cartes --- */
+.lecon-cartes { display: flex; flex-direction: column; max-width: 640px; min-height: calc(100% - 62px); margin: 0 auto; padding: 14px 18px calc(16px + env(safe-area-inset-bottom)); box-sizing: border-box; }
+.lecon-cartes.hidden { display: none; }
+.lecon-progres { height: 6px; border-radius: 3px; background: var(--lecon-trait); overflow: hidden; }
+.lecon-progres span { display: block; height: 100%; border-radius: 3px; background: var(--lecon-encre); }
+.lecon-carte { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 20px 0; outline: none; }
+.lecon-carte-in { display: flex; flex-direction: column; gap: 16px; }
+.lecon-carte-label { font-size: 0.92em; line-height: 1.4; font-weight: 700; color: var(--lecon-encre); }
+.lecon-carte-titre { margin: 0; font-family: var(--font-recit); font-size: 1.85em; line-height: 1.15; text-align: left; }
+.lecon-carte-question { font-size: 1.1em; line-height: 1.5; }
+.lecon-carte-img { display: block; width: 100%; height: 230px; object-fit: cover; object-position: 50% 25%; border-radius: 12px; }
+.lecon-carte.is-couverture .lecon-carte-in { padding: 24px 22px 28px; border-radius: 22px; background: var(--lecon-fond); color: #fff; }
+.lecon-carte.is-couverture .lecon-carte-label, .lecon-carte.is-couverture .lecon-carte-titre { color: #fff; }
+.lecon-carte-phrases { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.lecon-carte-phrases li { padding: 16px 18px; border-radius: 14px; background: var(--lecon-gris); font-size: 1.06em; line-height: 1.55; }
+.lecon-flip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    min-height: 260px;
+    padding: 26px 22px;
+    border: 2px solid var(--lecon-encre);
+    border-radius: 22px;
+    background: var(--surface);
+    color: var(--text-dark);
+    text-align: center;
+    cursor: pointer;
+}
+.lecon-flip-recto { font-family: var(--font-recit); font-size: 1.7em; line-height: 1.2; font-weight: 700; color: var(--lecon-encre); }
+.lecon-flip-verso { font-size: 0.92em; line-height: 1.55; color: var(--lecon-doux); }
+.lecon-flip[aria-expanded="true"] { background: var(--lecon-teinte); }
+.lecon-flip[aria-expanded="true"] .lecon-flip-verso { font-size: 1.06em; color: var(--text-dark); }
+.lecon-carte-score { font-family: var(--font-recit); font-size: 3em; font-weight: 700; line-height: 1.1; color: var(--lecon-encre); }
+.lecon-carte-nav { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; background: var(--surface); }
+.lecon-carte-nav .btn { width: auto; margin: 0; min-height: 48px; font-size: 16px; }
+.lecon-carte-nav #lecon-carte-prev { min-width: 56px; }
+.lecon-carte-nav #lecon-carte-next { flex: 1; max-width: 260px; background: var(--lecon-fond); color: #fff; }
+.lecon-carte-n { font-size: 14px; color: var(--lecon-doux); white-space: nowrap; }
+.lecon-screen h1, .lecon-screen h2, .lecon-screen h3, .lecon-screen h4 { font-weight: 700; }
+.lecon-tableau caption { display: table-caption; }
+.lecon-retenir ul, .lecon-sources ul { list-style: disc; }
+/* Une phrase surlignée peut suivre deux-points dans le texte : sortie de là, elle prend sa majuscule. */
+.lecon-carte-phrases li::first-letter, .lecon-corps.is-essentiel .lecon-p mark::first-letter { text-transform: uppercase; }
+.lecon-screen .btn-secondary { background: var(--lecon-gris); color: var(--text-dark); border: 1px solid var(--lecon-trait); }
+.lecon-corps.is-essentiel .lecon-partie-texte { max-width: 660px; }
+/* Petit écran et très grand texte : les tableaux et les barres se resserrent, un mot trop long se coupe plutôt que de déborder. */
+.lecon-screen p, .lecon-screen li, .lecon-screen dd, .lecon-screen h1, .lecon-screen h2, .lecon-screen h4 { overflow-wrap: break-word; }
+.lecon-reperes div { grid-template-columns: minmax(0, 7.2em) minmax(0, 1fr); }
+.lecon-reperes dd { min-width: 0; }
+.lecon-barres li { grid-template-columns: minmax(0, 7.4em) minmax(0, 1fr); }
+.lecon-barre-nom { overflow-wrap: break-word; hyphens: auto; }
+.lecon-barre-piste { min-width: 0; }
+@media (max-width: 480px) {
+    .lecon-tableau { font-size: min(0.9em, 15px); }
+    .lecon-barres { font-size: min(0.88em, 15px); }
+}
+@media (max-width: 340px) {
+    .lecon-tableau { font-size: 14px; }
+}

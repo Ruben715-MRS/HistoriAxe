@@ -1,0 +1,203 @@
+{
+ "id": "discriminations-harcelement",
+ "classe": "5e",
+ "matiere": "emc",
+ "theme": "Égalité, fraternité et solidarité",
+ "titre": "Refuser les discriminations et le harcèlement",
+ "resume": "Reconnaître une discrimination ou un harcèlement, savoir ce que dit la loi et à qui parler.",
+ "question": "Comment réagir quand quelqu’un est rejeté pour ce qu’il est ?",
+ "accroche": "Tous les matins, Sami entend la même « blague » sur son nom en entrant en classe. Au début, il a souri. Maintenant, il a mal au ventre avant de venir. Ses camarades disent : « Ça va, c’est pour rire ! » À partir de quand une blague n’en est-elle plus une ?",
+ "mots": {
+  "prejuge": {
+   "mot": "Préjugé",
+   "def": "Jugement sur une personne avant même de la connaître, à cause du groupe auquel on la rattache."
+  },
+  "discrimination": {
+   "mot": "Discrimination",
+   "def": "Traiter une personne moins bien qu’une autre, dans une situation comparable, pour une raison interdite par la loi."
+  },
+  "racisme": {
+   "mot": "Racisme",
+   "def": "Idéologie qui prétend que des groupes humains sont supérieurs à d’autres, et haine qui en découle."
+  },
+  "antisemitisme": {
+   "mot": "Antisémitisme",
+   "def": "Haine des juifs."
+  },
+  "harcelement": {
+   "mot": "Harcèlement",
+   "def": "Violences répétées, en paroles ou en actes, contre une même personne, qui dégradent sa vie."
+  },
+  "cyber": {
+   "mot": "Cyberharcèlement",
+   "def": "Harcèlement par messages, photos ou commentaires en ligne. Il peut continuer jour et nuit."
+  },
+  "defenseur": {
+   "mot": "Défenseur des droits",
+   "def": "Institution indépendante et gratuite, qui aide les personnes victimes de discrimination. Un enfant peut la contacter lui-même."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1972",
+   "texte": "Première grande loi contre le racisme"
+  },
+  {
+   "date": "2005",
+   "texte": "Loi pour l’égalité des droits des personnes handicapées"
+  },
+  {
+   "date": "2022",
+   "texte": "Le harcèlement scolaire devient un délit"
+  },
+  {
+   "date": "3018",
+   "texte": "Numéro gratuit contre le harcèlement, à l’école ou en ligne"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Du préjugé à la discrimination",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Tout commence souvent par une idée toute faite, un stéréotype. Puis vient le [[préjugé|prejuge]] : « Il vient de ce quartier, donc il ne travaille pas. » Puis le rejet. ==Une [[discrimination|discrimination]], c’est traiter une personne moins bien qu’une autre, dans la même situation, pour une raison interdite par la loi.=="
+    },
+    {
+     "type": "p",
+     "texte": "La loi donne une liste de raisons interdites : l’origine, le sexe, le handicap, la religion, l’apparence physique, l’orientation sexuelle, le lieu de résidence… Elle s’applique à l’école, au travail, pour louer un logement ou entrer dans un magasin. ==La discrimination n’est pas une opinion : c’est un délit, puni par la loi.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Est-ce une discrimination ?",
+     "colonnes": [
+      "Réponse",
+      "Pourquoi ?"
+     ],
+     "lignes": [
+      [
+       "Refuser un logement à cause d’un nom",
+       "Oui",
+       "L’origine est une raison interdite"
+      ],
+      [
+       "Refuser un élève handicapé à une sortie",
+       "Oui",
+       "L’école doit adapter la sortie"
+      ],
+      [
+       "Choisir le meilleur nageur pour l’équipe",
+       "Non",
+       "On juge le résultat, pas la personne"
+      ],
+      [
+       "Réserver un manège aux plus de 1,20 m",
+       "Non",
+       "C’est une règle de sécurité"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Des haines que la loi punit",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le [[racisme|racisme]], l’[[antisémitisme|antisemitisme]], la haine des Roms ou des personnes homosexuelles blessent et tuent. L’histoire le montre : pendant la Seconde Guerre mondiale, l’antisémitisme des nazis a conduit au génocide des juifs d’Europe. ==Les insultes racistes, antisémites, sexistes ou homophobes sont interdites, y compris sur Internet.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "On a le droit de tout dire, c’est la liberté d’expression.",
+     "verdict": "Non.",
+     "texte": "La liberté d’expression est un droit essentiel. On peut critiquer une idée, une religion ou un gouvernement. Mais la loi interdit d’insulter ou de menacer des personnes, et d’appeler à la haine contre elles."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Même CV, autre nom",
+     "texte": "Des chercheurs envoient deux CV identiques à la même entreprise : même diplôme, même expérience. Seul le nom change. Quand le nom semble maghrébin, il reçoit moins souvent une réponse positive. Cette méthode, le « testing », est aussi acceptée par les tribunaux comme preuve.",
+     "fiabilite": "Résultat retrouvé par plusieurs études en France."
+    }
+   ]
+  },
+  {
+   "titre": "Le harcèlement : en parler pour l’arrêter",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Une dispute, c’est un désaccord entre deux personnes. ==Le [[harcèlement|harcelement]], ce sont des moqueries, des insultes, des coups ou une mise à l’écart qui se répètent contre une même personne.== Le [[cyberharcèlement|cyber]] suit la victime jusque dans sa chambre. En 2022, environ un collégien sur cinq disait avoir subi au moins une insulte, une moquerie ou une humiliation en ligne ou par téléphone."
+    },
+    {
+     "type": "p",
+     "texte": "Depuis la loi du **2 mars 2022**, le harcèlement scolaire est un délit. Partager une vidéo humiliante, c’est y participer. ==Face au harcèlement, les témoins ont un grand pouvoir : ne pas rire, ne pas partager, soutenir la victime et prévenir un adulte.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Que peut faire Inès ?",
+     "texte": "Dans le groupe de discussion de la classe, une photo de Tom, prise dans les vestiaires, circule avec des commentaires moqueurs. Inès n’a rien écrit, mais elle a tout vu.",
+     "question": "Que lui conseilles-tu ?",
+     "reponse": "Ne pas partager la photo, garder une capture d’écran comme preuve, écrire à Tom pour lui dire qu’il n’est pas seul, et prévenir un adulte : parent, professeur, CPE, infirmière. Le 3018 peut aussi faire supprimer la photo très vite."
+    },
+    {
+     "type": "p",
+     "texte": "Si cela t’arrive, ce n’est **jamais ta faute**. Parle à un adulte de confiance, ou appelle le **3018** : c’est gratuit et confidentiel. Pour une discrimination, on peut saisir le [[Défenseur des droits|defenseur]]. En cas de danger immédiat, on appelle le **17**."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Une **discrimination** est un traitement moins favorable pour une raison interdite par la loi : c’est un **délit**.",
+  "Le **racisme**, l’**antisémitisme**, le **sexisme** et l’**homophobie** sont punis, même en ligne.",
+  "Le **harcèlement**, ce sont des violences **répétées**. Depuis **2022**, c’est un délit à l’école.",
+  "Victime ou témoin : on en parle à un adulte ou au **3018**."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle situation est une discrimination ?",
+   "reponses": [
+    "Un élève a une mauvaise note car il n’a pas révisé",
+    "Un propriétaire refuse un locataire à cause de son origine",
+    "Un entraîneur choisit la joueuse la plus rapide"
+   ],
+   "bonne": 1,
+   "explication": "L’origine est une raison interdite par la loi."
+  },
+  {
+   "question": "Qu’est-ce qui distingue le harcèlement d’une dispute ?",
+   "reponses": [
+    "La répétition contre une même personne",
+    "Le nombre d’amis",
+    "Le lieu"
+   ],
+   "bonne": 0,
+   "explication": "Les violences reviennent encore et encore, et la victime est isolée."
+  },
+  {
+   "question": "Quel numéro appeler contre le harcèlement et le cyberharcèlement ?",
+   "reponses": [
+    "Le 15",
+    "Le 18",
+    "Le 3018"
+   ],
+   "bonne": 2,
+   "explication": "Il est gratuit et confidentiel. Il existe aussi une application."
+  },
+  {
+   "question": "Partager une vidéo humiliante d’un camarade…",
+   "reponses": [
+    "n’a pas de conséquence",
+    "est autorisé si c’est drôle",
+    "c’est participer au harcèlement"
+   ],
+   "bonne": 2,
+   "explication": "Celui qui partage est responsable lui aussi."
+  }
+ ],
+ "ecrire": "Imagine une affiche pour ton collège : un titre, trois conseils aux témoins de harcèlement et le numéro à appeler.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique (BO n° 24 du 13 juin 2024) et livret Éduscol de 5e.",
+  "Code pénal, articles 225-1 et 225-2 ; loi n° 2022-299 du 2 mars 2022 visant à combattre le harcèlement scolaire.",
+  "Depp, note d’information 23.07 (enquête auprès des collégiens, 2022) ; Défenseur des droits."
+ ]
+}

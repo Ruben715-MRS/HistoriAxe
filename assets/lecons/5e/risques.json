@@ -1,0 +1,229 @@
+{
+ "id": "risques",
+ "classe": "5e",
+ "matiere": "geographie",
+ "theme": "L’environnement, du local au planétaire",
+ "titre": "Prévenir les risques et s’y adapter",
+ "resume": "Pourquoi une même catastrophe peut faire quelques victimes ici et des milliers ailleurs.",
+ "question": "Peut-on empêcher une catastrophe ?",
+ "accroche": "**11 mars 2011**, à Kamaishi, au Japon. La terre tremble. Sans attendre d’ordre, des collégiens courent vers les hauteurs. En chemin, ils prennent par la main les enfants de l’école primaire. Le tsunami arrive et engloutit leurs écoles. Eux sont vivants. Depuis des années, ils s’entraînaient.",
+ "mots": {
+  "alea": {
+   "mot": "Aléa",
+   "def": "Événement qui peut être dangereux : séisme, crue, cyclone, explosion d’une usine."
+  },
+  "enjeux": {
+   "mot": "Enjeux",
+   "def": "Ce que l’on peut perdre : des vies humaines, des bâtiments, des routes, des espaces naturels."
+  },
+  "vulnerabilite": {
+   "mot": "Vulnérabilité",
+   "def": "Fragilité d’une population ou d’un territoire face à un aléa."
+  },
+  "risque": {
+   "mot": "Risque",
+   "def": "Possibilité qu’un aléa touche une population ou des biens fragiles."
+  },
+  "catastrophe": {
+   "mot": "Catastrophe",
+   "def": "Un risque qui s’est réalisé, avec de lourds dégâts."
+  },
+  "prevention": {
+   "mot": "Prévention",
+   "def": "Ce que l’on fait avant, pour éviter ou limiter les dégâts : règles de construction, digues, exercices."
+  },
+  "resilience": {
+   "mot": "Résilience",
+   "def": "Capacité à se relever après une catastrophe et à mieux se préparer à la suivante."
+  }
+ },
+ "reperes": [
+  {
+   "date": "2001",
+   "texte": "Explosion de l’usine AZF, à Toulouse"
+  },
+  {
+   "date": "2004",
+   "texte": "Loi de modernisation de la sécurité civile"
+  },
+  {
+   "date": "2010",
+   "texte": "Séisme en Haïti : plus de 200 000 morts"
+  },
+  {
+   "date": "2024",
+   "texte": "Cyclone Chido à Mayotte"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Du danger au risque",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Un séisme au milieu du désert n’est pas une catastrophe : il n’y a personne. ==Il y a un [[risque|risque]] quand un [[aléa|alea]] peut toucher des [[enjeux|enjeux]], c’est-à-dire des habitants ou des biens.== Si l’aléa se produit et fait de lourds dégâts, on parle de [[catastrophe|catastrophe]]."
+    },
+    {
+     "type": "figure",
+     "titre": "Qu’est-ce qu’un risque ?",
+     "src": "assets/lecons/5e/schema-risque.svg",
+     "alt": "Schéma : deux cercles se croisent. L’un représente l’aléa (cyclone, crue, séisme), l’autre les enjeux (habitants, bâtiments). Là où ils se croisent, il y a un risque.",
+     "credit": "Schéma : HistoriAxe."
+    },
+    {
+     "type": "p",
+     "texte": "Certains risques sont **naturels** (séismes, inondations, cyclones), d’autres **technologiques** (explosion d’une usine, accident nucléaire). Les deux se mélangent parfois : à **Fukushima**, au Japon, c’est le tsunami de 2011 qui a provoqué l’accident de la centrale."
+    }
+   ]
+  },
+  {
+   "titre": "Des sociétés inégalement fragiles",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Compare deux séismes de la même année. Celui du Chili a été beaucoup plus puissant, et pourtant il a fait infiniment moins de victimes que celui d’Haïti."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux séismes en 2010",
+     "colonnes": [
+      "Haïti",
+      "Chili"
+     ],
+     "lignes": [
+      [
+       "Date",
+       "12 janvier",
+       "27 février"
+      ],
+      [
+       "Magnitude",
+       "7,0",
+       "8,8"
+      ],
+      [
+       "Morts",
+       "Plus de 200 000",
+       "Environ 500"
+      ],
+      [
+       "Constructions",
+       "Béton de mauvaise qualité",
+       "Normes parasismiques"
+      ],
+      [
+       "Moyens",
+       "Pays très pauvre",
+       "Pays plus riche, bien préparé"
+      ]
+     ],
+     "source": "Le bilan d’Haïti est une estimation, encore discutée."
+    },
+    {
+     "type": "p",
+     "texte": "==Les dégâts d’une catastrophe dépendent moins de sa puissance que de la [[vulnérabilité|vulnerabilite]] des habitants.== La pauvreté, les logements fragiles et le manque de secours aggravent tout."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les catastrophes naturelles, on n’y peut rien.",
+     "verdict": "Faux.",
+     "texte": "On ne peut pas arrêter un séisme ou un cyclone. Mais on peut choisir où l’on construit, comment on construit, et apprendre les bons gestes. C’est ce qui sauve le plus de vies."
+    }
+   ]
+  },
+  {
+   "titre": "En France aussi",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **14 décembre 2024**, le cyclone **Chido** ravage **Mayotte**, département français de l’océan Indien. Les vents dépassent 200 kilomètres par heure. Les quartiers de cabanes en tôle, où vit une grande partie de la population, sont détruits. Le bilan officiel est d’une quarantaine de morts. ==À Mayotte, la pauvreté des logements a transformé le cyclone en catastrophe.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le **21 septembre 2001**, à **Toulouse**, l’usine chimique **AZF** explose : une trentaine de morts, des milliers de blessés. La ville s’était étendue tout autour de l’usine. Depuis 2003, une loi limite les constructions près des sites industriels les plus dangereux."
+    },
+    {
+     "type": "cas",
+     "titre": "Construire ou pas ?",
+     "texte": "Un maire reçoit une demande : bâtir un lotissement de 80 maisons au bord d’une rivière. Le terrain est beau et peu cher. Il a été inondé en 1982.",
+     "question": "Que doit-il décider ?",
+     "reponse": "Il doit consulter le plan de prévention des risques. En zone très inondable, construire est interdit. Ailleurs, on peut parfois l’autoriser, avec des règles : pas de sous-sol, étage refuge, prises électriques en hauteur."
+    }
+   ]
+  },
+  {
+   "titre": "Prévenir et se relever",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "==La [[prévention|prevention]] combine quatre actions : surveiller, informer, aménager et s’entraîner.== Météo-France lance des alertes, les plans de prévention disent où l’on peut construire, les téléphones reçoivent un message **FR-Alert**. Au collège, les exercices d’évacuation et de confinement servent à cela."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La sirène du premier mercredi",
+     "texte": "Tu l’as peut-être entendue : à midi, le premier mercredi du mois, les sirènes sonnent dans beaucoup de villes de France. Ce n’est qu’un essai. Si elles sonnent un autre jour, le signal dure plus longtemps, avec un son qui monte et qui descend : il faut entrer dans un bâtiment, fermer les fenêtres et écouter la radio. On ne va pas chercher ses enfants à l’école : ils y sont en sécurité.",
+     "fiabilite": "Consignes du ministère de l’Intérieur."
+    },
+    {
+     "type": "p",
+     "texte": "Après la catastrophe, il faut soigner, reloger, reconstruire, et mieux qu’avant. ==Une société résiliente apprend de chaque catastrophe pour mieux affronter la suivante.== Cette [[résilience|resilience]] dépend de l’argent disponible, mais aussi de l’entraide entre habitants. Avec le changement climatique, certains aléas seront plus forts : se préparer devient encore plus utile."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Risque = aléa + enjeux** : sans habitants ni biens exposés, il n’y a pas de risque.",
+  "Les dégâts dépendent surtout de la **vulnérabilité** : les plus pauvres sont les plus touchés.",
+  "Les risques sont **naturels** ou **technologiques**, et la **France** est concernée.",
+  "On peut agir : **surveiller, informer, aménager, s’entraîner**, puis reconstruire mieux (**résilience**)."
+ ],
+ "quiz": [
+  {
+   "question": "Un séisme dans un désert sans habitants, c’est…",
+   "reponses": [
+    "un aléa",
+    "une catastrophe",
+    "un enjeu"
+   ],
+   "bonne": 0,
+   "explication": "Sans habitants ni biens exposés, il n’y a ni risque ni catastrophe."
+  },
+  {
+   "question": "Pourquoi le séisme d’Haïti a-t-il fait tant de morts ?",
+   "reponses": [
+    "Il a été plus puissant que celui du Chili",
+    "Il a eu lieu en mer",
+    "Les bâtiments étaient fragiles et le pays très pauvre"
+   ],
+   "bonne": 2,
+   "explication": "La vulnérabilité compte plus que la magnitude."
+  },
+  {
+   "question": "L’explosion d’AZF à Toulouse est un risque…",
+   "reponses": [
+    "naturel",
+    "technologique",
+    "climatique"
+   ],
+   "bonne": 1,
+   "explication": "Elle s’est produite dans une usine chimique."
+  },
+  {
+   "question": "Que faire si la sirène d’alerte sonne un jeudi ?",
+   "reponses": [
+    "Se mettre à l’abri et écouter la radio",
+    "Courir chercher ses frères et sœurs",
+    "Ne rien faire"
+   ],
+   "bonne": 0,
+   "explication": "À l’école, les élèves sont pris en charge par les adultes."
+  }
+ ],
+ "ecrire": "Quels risques existent dans ta commune ? Cherche sur le site officiel Géorisques, puis explique en dix lignes ce qui est prévu pour protéger les habitants.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « L’environnement, du local au planétaire ».",
+  "Ministère de l’Intérieur (alerte et consignes) ; Géorisques ; Vie publique (cyclone Chido, 2025)."
+ ]
+}

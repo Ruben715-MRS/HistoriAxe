@@ -1,0 +1,234 @@
+{
+ "id": "alimentation",
+ "classe": "5e",
+ "matiere": "geographie",
+ "theme": "Des ressources limitées, à gérer et à renouveler",
+ "titre": "L’alimentation : nourrir l’humanité",
+ "resume": "La Terre produit assez pour tous, et pourtant des centaines de millions de personnes ont faim.",
+ "question": "Comment nourrir plus de 8 milliards d’humains sans abîmer la planète ?",
+ "accroche": "Chaque jour, dans le monde, on jette l’équivalent de **plus d’un milliard de repas**. Le même jour, **645 millions** de personnes n’ont pas assez à manger. Le problème n’est donc pas seulement de produire. Mais alors, d’où vient la faim ?",
+ "mots": {
+  "sous": {
+   "mot": "Sous-alimentation",
+   "def": "Situation d’une personne qui ne mange pas assez pour couvrir ses besoins."
+  },
+  "mal": {
+   "mot": "Malnutrition",
+   "def": "Mauvaise alimentation : pas assez, trop, ou mal équilibrée (manque de vitamines, trop de sucre)."
+  },
+  "securite": {
+   "mot": "Sécurité alimentaire",
+   "def": "Situation où tous les habitants ont, en permanence, assez de nourriture saine pour vivre."
+  },
+  "verte": {
+   "mot": "Révolution verte",
+   "def": "Modernisation de l’agriculture à partir des années 1960 : nouvelles semences, irrigation, engrais et pesticides."
+  },
+  "nappe": {
+   "mot": "Nappe phréatique",
+   "def": "Réserve d’eau souterraine, dans laquelle on puise avec des puits."
+  },
+  "agro": {
+   "mot": "Agroécologie",
+   "def": "Agriculture qui s’appuie sur la nature : mélange de cultures, sols vivants, moins de produits chimiques."
+  }
+ },
+ "reperes": [
+  {
+   "date": "645 millions",
+   "texte": "de personnes sous-alimentées en 2025"
+  },
+  {
+   "date": "7,8 %",
+   "texte": "de l’humanité, contre 12 % en 2005"
+  },
+  {
+   "date": "2,7 milliards",
+   "texte": "de personnes ne peuvent pas se payer une alimentation saine"
+  },
+  {
+   "date": "19 %",
+   "texte": "de la nourriture disponible est gaspillée"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "La faim recule, mais ne disparaît pas",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Être mal nourri, ce n’est pas toujours avoir faim. La [[sous-alimentation|sous]], c’est ne pas manger assez. La [[malnutrition|mal]] est plus large : on peut manger assez et manquer de vitamines, ou manger trop. L’obésité progresse dans le monde entier, y compris dans les pays pauvres."
+    },
+    {
+     "type": "p",
+     "texte": "==La faim touche encore une personne sur treize dans le monde, surtout en Afrique et en Asie du Sud.== En Somalie ou en Haïti, plus d’un habitant sur deux ne mange pas à sa faim. En Inde, la part est passée de 21 % à 10 % en vingt ans."
+    },
+    {
+     "type": "figure",
+     "titre": "La sous-alimentation dans le monde",
+     "src": "assets/lecons/5e/faim.svg",
+     "alt": "Carte du monde. La sous-alimentation est la plus forte en Afrique centrale et de l’Est, à Madagascar et en Haïti ; elle est très faible en Europe et en Amérique du Nord.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Source : FAO, 2024. Part des habitants sous-alimentés.",
+     "cle": [
+      {
+       "couleur": "#FBE8D3",
+       "texte": "Moins de 5 %"
+      },
+      {
+       "couleur": "#F5C28E",
+       "texte": "5 à 10 %"
+      },
+      {
+       "couleur": "#E3914A",
+       "texte": "10 à 20 %"
+      },
+      {
+       "couleur": "#B9611E",
+       "texte": "20 à 30 %"
+      },
+      {
+       "couleur": "#7A3A0B",
+       "texte": "30 % et plus"
+      },
+      {
+       "couleur": "#D5D8DC",
+       "texte": "Pas de données"
+      }
+     ],
+     "questions": [
+      [
+       "Quel continent est le plus touché ?",
+       "L’Afrique, surtout au centre et à l’est."
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "S’il y a des famines, c’est qu’il n’y a pas assez de nourriture sur Terre.",
+     "verdict": "Faux.",
+     "texte": "Le monde produit assez pour tous. Mais la nourriture va à ceux qui peuvent la payer. Beaucoup de personnes qui ont faim sont elles-mêmes des paysans, dont la terre est trop petite ou la récolte perdue."
+    },
+    {
+     "type": "p",
+     "texte": "==La faim vient surtout de la pauvreté, des guerres et des sécheresses, qui empêchent d’acheter ou de produire de quoi manger.=="
+    }
+   ]
+  },
+  {
+   "titre": "Étude de cas : l’Inde et la révolution verte",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dans les années 1960, l’**Inde** craint la famine et achète du blé à l’étranger. Elle se lance alors dans la [[révolution verte|verte]], surtout au **Pendjab**, une région du nord-ouest. ==Grâce à la révolution verte, l’Inde produit assez de blé et de riz pour nourrir sa population.=="
+    },
+    {
+     "type": "p",
+     "texte": "Mais le prix à payer est lourd. Au Pendjab, on a creusé plus d’un million de puits pour arroser les champs, et la [[nappe phréatique|nappe]] baisse d’année en année. Les engrais polluent les sols et l’eau. Les petits paysans, qui ne pouvaient pas acheter machines et semences, en ont moins profité que les grands."
+    },
+    {
+     "type": "tableau",
+     "titre": "La révolution verte en Inde : le pour et le contre",
+     "colonnes": [
+      "Points positifs",
+      "Points négatifs"
+     ],
+     "lignes": [
+      [
+       "Pour les habitants",
+       "Plus de blé et de riz",
+       "Des paysans endettés"
+      ],
+      [
+       "Pour l’environnement",
+       "Moins de terres à défricher",
+       "Eau et sols épuisés"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Produire autrement",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Nous serons près de 10 milliards en 2050. ==Le défi est de produire assez, mais en protégeant les sols, l’eau et le climat.== L’[[agroécologie|agro]] mélange les cultures, plante des arbres dans les champs et utilise moins de produits chimiques. L’arrosage goutte à goutte apporte l’eau au pied de chaque plante."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le mur devenu mosaïque",
+     "texte": "Au Sahel, onze pays ont lancé en 2007 la Grande Muraille verte : un ruban d’arbres long de 8 000 kilomètres contre l’avancée du désert. Beaucoup d’arbres plantés en ligne sont morts. Le projet a changé : on aide surtout les paysans à protéger les arbres qui repoussent seuls dans leurs champs. Au Niger, cette méthode simple a reverdi des millions d’hectares.",
+     "fiabilite": "Les résultats varient beaucoup d’un pays à l’autre."
+    }
+   ]
+  },
+  {
+   "titre": "Manger mieux, gaspiller moins",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "==Près d’un cinquième de la nourriture disponible dans les magasins, les restaurants et les maisons est gaspillé.== Plus de la moitié de ce gaspillage a lieu chez nous, à la maison. Dans les pays pauvres, les pertes ont plutôt lieu avant la vente, faute de routes et de réfrigérateurs."
+    },
+    {
+     "type": "p",
+     "texte": "Chaque échelle compte pour la [[sécurité alimentaire|securite]] : l’ONU envoie de l’aide d’urgence, les États soutiennent les paysans, les villes créent des cantines, et chacun peut choisir des produits de saison et finir les restes."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "En 2025, **645 millions** de personnes sont **sous-alimentées**, surtout en Afrique et en Asie du Sud.",
+  "La Terre produit assez : la faim vient surtout de la **pauvreté**, des **guerres** et du **climat**.",
+  "La **révolution verte** a nourri l’Inde, mais elle a épuisé l’eau et les sols.",
+  "Pour nourrir le monde durablement : une **agriculture plus respectueuse** et **moins de gaspillage**."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle est la cause principale de la faim ?",
+   "reponses": [
+    "La Terre ne produit pas assez",
+    "La pauvreté et les guerres",
+    "Il y a trop d’agriculteurs"
+   ],
+   "bonne": 1,
+   "explication": "Beaucoup de gens ont faim à côté de marchés bien remplis : ils n’ont pas de quoi payer."
+  },
+  {
+   "question": "Qu’est-ce que la malnutrition ?",
+   "reponses": [
+    "Une alimentation insuffisante, excessive ou déséquilibrée",
+    "Le seul manque de nourriture",
+    "Le gaspillage"
+   ],
+   "bonne": 0,
+   "explication": "Elle peut toucher aussi des personnes qui mangent beaucoup."
+  },
+  {
+   "question": "Quel est un inconvénient de la révolution verte au Pendjab ?",
+   "reponses": [
+    "Le blé a disparu",
+    "La région a perdu ses habitants",
+    "L’eau souterraine s’épuise"
+   ],
+   "bonne": 2,
+   "explication": "Plus d’un million de puits puisent dans la nappe."
+  },
+  {
+   "question": "Où gaspille-t-on le plus de nourriture ?",
+   "reponses": [
+    "Dans les maisons",
+    "Dans les restaurants",
+    "Dans les magasins"
+   ],
+   "bonne": 0,
+   "explication": "Les ménages sont responsables de plus de la moitié du gaspillage."
+  }
+ ],
+ "ecrire": "Pendant une journée, note ce qui est jeté à la cantine ou chez toi. Propose ensuite, en dix lignes, trois idées pour réduire ce gaspillage.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Des ressources limitées, à gérer et à renouveler ».",
+  "FAO, État de la sécurité alimentaire et de la nutrition dans le monde 2026 ; PNUE, indice du gaspillage alimentaire 2024."
+ ]
+}

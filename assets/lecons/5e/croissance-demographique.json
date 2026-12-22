@@ -1,0 +1,276 @@
+{
+ "id": "croissance-demographique",
+ "classe": "5e",
+ "matiere": "geographie",
+ "theme": "La question démographique et l’inégal développement",
+ "titre": "La croissance démographique et ses effets",
+ "resume": "Nous sommes plus de 8 milliards. Étude de cas au Nigeria et en Inde.",
+ "question": "Être de plus en plus nombreux empêche-t-il de mieux vivre ?",
+ "accroche": "En 1960, **Lagos**, au Nigeria, compte moins d’un million d’habitants. Aujourd’hui, elle en a plus de dix millions : c’est l’une des plus grandes villes d’Afrique. Chaque année, il faut plus de logements, plus d’écoles, plus d’eau potable. Une ville peut-elle grandir aussi vite que ses besoins ?",
+ "mots": {
+  "croissance": {
+   "mot": "Croissance démographique",
+   "def": "Augmentation du nombre d’habitants d’un territoire."
+  },
+  "naturel": {
+   "mot": "Accroissement naturel",
+   "def": "Différence entre le nombre de naissances et le nombre de décès."
+  },
+  "fecondite": {
+   "mot": "Fécondité",
+   "def": "Nombre moyen d’enfants par femme."
+  },
+  "median": {
+   "mot": "Âge médian",
+   "def": "Âge qui partage la population en deux : une moitié est plus jeune, l’autre plus âgée."
+  },
+  "durable": {
+   "mot": "Développement durable",
+   "def": "Développement qui répond aux besoins d’aujourd’hui sans empêcher les générations futures de répondre aux leurs."
+  },
+  "vieillissement": {
+   "mot": "Vieillissement",
+   "def": "Augmentation de la part des personnes âgées dans une population."
+  }
+ },
+ "reperes": [
+  {
+   "date": "2,5 milliards",
+   "texte": "d’humains en 1950"
+  },
+  {
+   "date": "8,3 milliards",
+   "texte": "d’humains en 2026"
+  },
+  {
+   "date": "10,3 milliards",
+   "texte": "d’humains prévus vers 2084, avant une légère baisse"
+  },
+  {
+   "date": "2,3 enfants",
+   "texte": "par femme en moyenne dans le monde en 2023, contre 4,9 en 1950"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une humanité de plus en plus nombreuse",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La population mondiale a plus que triplé depuis 1950. Cette [[croissance démographique|croissance]] a une cause heureuse : ==la population a augmenté parce que la médecine, l’hygiène et une meilleure alimentation font reculer la mort.== En 1950, un enfant sur quatre mourait avant 5 ans ; aujourd’hui, moins d’un sur vingt-cinq. Quand les naissances dépassent les décès, l’[[accroissement naturel|naturel]] est positif."
+    },
+    {
+     "type": "barres",
+     "titre": "La population mondiale, en milliards d’habitants",
+     "lignes": [
+      {
+       "nom": "1950",
+       "valeur": 2.5
+      },
+      {
+       "nom": "1987",
+       "valeur": 5
+      },
+      {
+       "nom": "2000",
+       "valeur": 6.2
+      },
+      {
+       "nom": "2026",
+       "valeur": 8.3
+      },
+      {
+       "nom": "2050",
+       "valeur": 9.7,
+       "prevision": true
+      }
+     ],
+     "source": "Source : ONU, World Population Prospects 2024."
+    },
+    {
+     "type": "p",
+     "texte": "Puis les familles font moins d’enfants, car elles savent que les leurs vivront, et parce que les filles vont plus longtemps à l’école. La [[fécondité|fecondite]] baisse presque partout. ==La population mondiale augmente encore, mais de moins en moins vite.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "La population mondiale explose.",
+     "verdict": "Plus vraiment.",
+     "texte": "Elle augmentait de plus de 2 % par an dans les années 1960, et de moins de 1 % aujourd’hui. Dans certains pays, comme la Chine ou le Japon, elle diminue déjà."
+    },
+    {
+     "type": "figure",
+     "titre": "Le nombre d’enfants par femme en 2023",
+     "src": "assets/lecons/5e/fecondite.svg",
+     "alt": "Carte du monde. La fécondité est la plus forte en Afrique, au sud du Sahara ; elle est très faible en Europe, en Chine et en Amérique du Nord.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Source : ONU, WPP 2024.",
+     "cle": [
+      {
+       "couleur": "#EDE3F4",
+       "texte": "Moins de 1,5"
+      },
+      {
+       "couleur": "#CDB2DF",
+       "texte": "1,5 à 2,1"
+      },
+      {
+       "couleur": "#A67FC4",
+       "texte": "2,1 à 3"
+      },
+      {
+       "couleur": "#7D4FA3",
+       "texte": "3 à 4,5"
+      },
+      {
+       "couleur": "#512A73",
+       "texte": "4,5 et plus"
+      },
+      {
+       "couleur": "#D5D8DC",
+       "texte": "Pas de données"
+      }
+     ],
+     "questions": [
+      [
+       "Où la fécondité est-elle la plus forte ?",
+       "En Afrique, au sud du Sahara : souvent plus de 4,5 enfants par femme."
+      ],
+      [
+       "À partir de 2,1 enfants par femme, les générations se remplacent. Que se passe-t-il en dessous ?",
+       "Si cela dure, la population vieillit, puis diminue, sauf si des habitants arrivent d’autres pays."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Étude de cas : le Nigeria, un pays très jeune",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **Nigeria** est le pays le plus peuplé d’Afrique : **242 millions** d’habitants en 2026, contre 45 millions en 1960. Il pourrait en avoir **359 millions** en 2050. ==Au Nigeria, la moitié des habitants a moins de 18 ans.=="
+    },
+    {
+     "type": "p",
+     "texte": "Cette jeunesse est une force : ce sont les travailleurs et les inventeurs de demain. Lagos est une capitale mondiale du cinéma et de la musique. C’est aussi un défi : il faut construire vite des écoles, des hôpitaux et des logements. À Lagos, une grande partie des habitants vit dans des quartiers précaires, et dans tout le pays, seuls trois habitants sur dix ont une eau potable sûre chez eux."
+    }
+   ]
+  },
+  {
+   "titre": "Étude de cas : l’Inde, le pays le plus peuplé du monde",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En 2023, l’**Inde** a dépassé la Chine. Elle compte **1,48 milliard** d’habitants en 2026. Pourtant, une Indienne a en moyenne **2 enfants**, contre près de 6 en 1950. ==En Inde, la population augmente encore parce que les jeunes adultes sont très nombreux, même si les familles sont devenues petites.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le pays a développé l’école, la santé et l’industrie, et la pauvreté a beaucoup reculé. Mais la pression est forte sur l’eau, les terres et l’air des grandes villes, comme New Delhi."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois pays, trois situations (2023)",
+     "colonnes": [
+      "Nigeria",
+      "Inde",
+      "France"
+     ],
+     "lignes": [
+      [
+       "Enfants par femme",
+       "4,5",
+       "2,0",
+       "1,6"
+      ],
+      [
+       "[[Âge médian|median]]",
+       "18 ans",
+       "28 ans",
+       "42 ans"
+      ],
+      [
+       "Espérance de vie",
+       "54 ans",
+       "72 ans",
+       "83 ans"
+      ]
+     ],
+     "source": "Source : ONU, World Population Prospects 2024."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le huit-milliardième humain",
+     "texte": "L’ONU a fixé au 15 novembre 2022 le jour des 8 milliards. Personne ne sait compter l’humanité à l’unité près : la date est un symbole, calculé à partir d’estimations. À Manille, aux Philippines, une petite fille née cette nuit-là, Vinice, a été célébrée comme le bébé des 8 milliards.",
+     "fiabilite": "Une date choisie par l’ONU."
+    }
+   ]
+  },
+  {
+   "titre": "Et ailleurs ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En Europe, au Japon ou en Chine, le défi est inverse : c’est le [[vieillissement|vieillissement]]. Au Japon, la moitié des habitants a plus de 49 ans. Qui paiera les retraites, qui soignera les personnes âgées ? Les États-Unis, eux, continuent de grandir, en grande partie grâce à l’immigration."
+    },
+    {
+     "type": "p",
+     "texte": "==La croissance démographique complique le développement, mais elle ne l’empêche pas : tout dépend des choix et des moyens de chaque pays.== Une population très jeune devient un atout si elle va à l’école et trouve du travail. C’est l’un des enjeux du [[développement durable|durable]]."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La population mondiale dépasse **8 milliards** d’habitants, mais sa croissance **ralentit**.",
+  "La situation varie beaucoup : l’Afrique est **jeune**, l’Europe et une partie de l’Asie **vieillissent**.",
+  "Une population qui augmente vite a de grands besoins : **école, santé, logement, eau**.",
+  "La croissance démographique est un **défi**, pas un obstacle impossible à franchir."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi la population mondiale a-t-elle autant augmenté ?",
+   "reponses": [
+    "On fait plus d’enfants qu’avant",
+    "On meurt moins jeune",
+    "Les gens voyagent davantage"
+   ],
+   "bonne": 1,
+   "explication": "La mortalité a baissé avant la fécondité : c’est cet écart qui fait grandir la population."
+  },
+  {
+   "question": "Aujourd’hui, la croissance de la population mondiale…",
+   "reponses": [
+    "ralentit",
+    "accélère",
+    "s’est arrêtée"
+   ],
+   "bonne": 0,
+   "explication": "Elle est passée de plus de 2 % par an dans les années 1960 à moins de 1 %."
+  },
+  {
+   "question": "Quel est le pays le plus peuplé du monde ?",
+   "reponses": [
+    "La Chine",
+    "Les États-Unis",
+    "L’Inde"
+   ],
+   "bonne": 2,
+   "explication": "L’Inde a dépassé la Chine en 2023."
+  },
+  {
+   "question": "Quel est le grand défi démographique du Japon ?",
+   "reponses": [
+    "Le vieillissement",
+    "Le manque de logements pour les jeunes",
+    "La hausse des naissances"
+   ],
+   "bonne": 0,
+   "explication": "La moitié des Japonais a plus de 49 ans."
+  }
+ ],
+ "ecrire": "À l’aide du tableau, explique en dix lignes pourquoi le Nigeria et la France n’ont pas les mêmes besoins.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « La question démographique et l’inégal développement ».",
+  "ONU, World Population Prospects 2024 ; OMS et UNICEF (eau potable, 2024). Chiffres consultés sur Our World in Data en décembre 2026."
+ ]
+}

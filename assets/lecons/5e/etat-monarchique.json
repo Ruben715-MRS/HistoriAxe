@@ -1,0 +1,222 @@
+{
+ "id": "etat-monarchique",
+ "classe": "5e",
+ "matiere": "histoire",
+ "theme": "Société, Église et pouvoir politique dans l’Occident féodal (XIe-XVe siècle)",
+ "titre": "L’affirmation de l’État monarchique",
+ "resume": "Comment les Capétiens puis les Valois, d’abord peu puissants, deviennent les vrais maîtres du royaume.",
+ "question": "Comment le roi de France impose-t-il son autorité à de puissants seigneurs ?",
+ "accroche": "**27 juillet 1214**, un dimanche, près de **Bouvines**. Philippe Auguste est attaqué par l’empereur et le comte de Flandre, alliés du roi d’Angleterre. En pleine bataille, des soldats ennemis le font tomber de cheval avec leurs crochets. Ses chevaliers le dégagent de justesse. Le soir, il a gagné. Sur la route de Paris, les cloches sonnent et les paysans l’acclament.",
+ "image": {
+  "src": "assets/portraits/pan_fr_louis9.jpg",
+  "alt": "Miniature : Saint Louis sur son trône, avec la couronne et le sceptre"
+ },
+ "mots": {
+  "domaine": {
+   "mot": "Domaine royal",
+   "def": "Territoires où le roi est lui-même le seigneur : il y perçoit les taxes et y rend la justice directement."
+  },
+  "vassal": {
+   "mot": "Vassal",
+   "def": "Homme qui jure fidélité à un seigneur plus puissant, et lui doit aide et conseil. En échange, il reçoit un fief, en général une terre."
+  },
+  "sacre": {
+   "mot": "Sacre",
+   "def": "Cérémonie religieuse, à Reims, où le roi reçoit une huile sainte. Elle fait de lui l’élu de Dieu."
+  },
+  "bailli": {
+   "mot": "Bailli",
+   "def": "Agent du roi, payé par lui, qui rend la justice et collecte l’argent en son nom. Dans le Sud, on l’appelle sénéchal."
+  },
+  "etats": {
+   "mot": "États généraux",
+   "def": "Assemblée de représentants du clergé, de la noblesse et des villes, réunie par le roi pour obtenir un soutien ou des impôts."
+  },
+  "dynastie": {
+   "mot": "Dynastie",
+   "def": "Suite de souverains d’une même famille."
+  }
+ },
+ "reperes": [
+  {
+   "date": "987",
+   "texte": "Hugues Capet devient roi"
+  },
+  {
+   "date": "1214",
+   "texte": "Victoire de Philippe Auguste à Bouvines"
+  },
+  {
+   "date": "1226-1270",
+   "texte": "Règne de Louis IX (Saint Louis)"
+  },
+  {
+   "date": "1337-1453",
+   "texte": "Guerre de Cent Ans"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un roi d’abord bien faible",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **987**, les grands du royaume choisissent **Hugues Capet** comme roi. Il fonde une [[dynastie|dynastie]], les **Capétiens**. ==Les premiers Capétiens ne commandent vraiment que dans leur [[domaine royal|domaine]], un petit territoire autour de Paris et d’Orléans.== Ailleurs, ducs et comtes font à peu près ce qu’ils veulent."
+    },
+    {
+     "type": "p",
+     "texte": "Le duc de Normandie est même devenu roi d’Angleterre, en **1066**. Il est le [[vassal|vassal]] du roi de France, mais il est plus riche que lui."
+    },
+    {
+     "type": "p",
+     "texte": "Le roi a pourtant deux atouts. Il est au sommet de la pyramide des seigneurs : tous, en principe, lui doivent fidélité. Et il est [[sacré|sacre]] à Reims. ==Le sacre place le roi au-dessus des autres seigneurs : il est choisi par Dieu.== On croit même qu’il peut guérir certains malades en les touchant."
+    }
+   ]
+  },
+  {
+   "titre": "Les Capétiens agrandissent leur pouvoir",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Philippe Auguste** (1180-1223) prend la Normandie et l’Anjou au roi d’Angleterre. ==Philippe Auguste agrandit beaucoup le domaine royal et confirme sa puissance à **Bouvines**, en **1214**.== Pour administrer ces terres, il envoie des [[baillis|bailli]]. Il ne les choisit pas parmi les grands seigneurs, et il peut les renvoyer."
+    },
+    {
+     "type": "p",
+     "texte": "Son petit-fils **Louis IX** (1226-1270) veut être un roi juste. ==Avec **Saint Louis**, tout habitant peut faire appel à la justice du roi contre celle de son seigneur.== Il impose aussi sa monnaie dans tout le royaume. Très pieux, il part deux fois en croisade ; l’Église en fait un saint en **1297**. Il a aussi persécuté les juifs : il fait brûler leurs livres à Paris."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La justice sous un chêne",
+     "texte": "L’été, après la messe, Louis IX va s’asseoir au pied d’un chêne dans le bois de Vincennes. Ceux qui ont une affaire à régler viennent lui parler, sans garde ni huissier. Cette image du bon juge a traversé les siècles. Mais la plupart des procès, eux, étaient traités par des juges de métier.",
+     "fiabilite": "Raconté par Joinville, un ami du roi, qui l’admirait beaucoup."
+    },
+    {
+     "type": "p",
+     "texte": "**Philippe IV le Bel** (1285-1314) s’entoure de spécialistes du droit, les **légistes**. ==À partir de Philippe le Bel, le roi gouverne avec des institutions fixées à Paris : le Parlement pour la justice, la Chambre des comptes pour l’argent.== En **1302**, en conflit avec le pape, il réunit pour la première fois des [[états généraux|etats]]."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois rois, trois façons de renforcer l’État",
+     "colonnes": [
+      "Ce qu’il fait",
+      "Ce qui en reste"
+     ],
+     "lignes": [
+      [
+       "Philippe Auguste",
+       "Il conquiert et nomme des baillis",
+       "Un domaine royal agrandi"
+      ],
+      [
+       "Louis IX",
+       "Il rend la justice et impose sa monnaie",
+       "Le modèle du roi juste"
+      ],
+      [
+       "Philippe le Bel",
+       "Il s’entoure de légistes",
+       "Des institutions à Paris"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "L’épreuve de la guerre de Cent Ans",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1328**, le dernier fils de Philippe le Bel meurt sans héritier. Un cousin, **Philippe VI de Valois**, devient roi. Mais le roi d’Angleterre, petit-fils de Philippe le Bel par sa mère, réclame lui aussi la couronne. La guerre commence en **1337**."
+    },
+    {
+     "type": "p",
+     "texte": "Les Anglais gagnent les grandes batailles, comme Crécy (1346) et Azincourt (1415). En **1420**, un traité promet même la France à leur roi. S’ajoutent la peste et les pillages des soldats. En **1429**, **Jeanne d’Arc**, une jeune paysanne, délivre Orléans et conduit **Charles VII** se faire sacrer à Reims. Capturée, elle est brûlée à Rouen en 1431."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Jeanne d’Arc a chassé les Anglais de France.",
+     "verdict": "Pas toute seule.",
+     "texte": "Elle redonne confiance à l’armée et fait sacrer le roi, ce qui change tout. Mais elle meurt en 1431, et la guerre dure encore vingt-deux ans. C’est l’armée de Charles VII, bien payée et équipée de canons, qui l’emporte en 1453."
+    },
+    {
+     "type": "p",
+     "texte": "Paradoxe : cette longue guerre renforce le roi. ==Pour payer la guerre de Cent Ans, le roi lève des impôts réguliers et crée une armée permanente.== En **1453**, les Anglais ne gardent que Calais. Le roi de France est désormais bien plus puissant que tous les seigneurs du royaume."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "En **987**, **Hugues Capet** fonde la dynastie des Capétiens ; son pouvoir réel se limite au **domaine royal**.",
+  "Le **sacre** à Reims fait du roi l’élu de Dieu.",
+  "**Philippe Auguste**, **Louis IX** et **Philippe le Bel** agrandissent le domaine et créent une administration : baillis, Parlement, états généraux.",
+  "La **guerre de Cent Ans** (1337-1453) aboutit à un État plus fort, avec des **impôts** et une **armée** permanents."
+ ],
+ "quiz": [
+  {
+   "question": "Qui devient roi en 987 ?",
+   "reponses": [
+    "Philippe Auguste",
+    "Charlemagne",
+    "Hugues Capet"
+   ],
+   "bonne": 2,
+   "explication": "Ses descendants directs règnent jusqu’en 1328."
+  },
+  {
+   "question": "À quoi sert un bailli ?",
+   "reponses": [
+    "Il représente le roi dans une région",
+    "Il commande un monastère",
+    "Il élit le roi"
+   ],
+   "bonne": 0,
+   "explication": "Payé par le roi, il rend la justice et collecte l’argent en son nom."
+  },
+  {
+   "question": "Où les rois de France sont-ils sacrés ?",
+   "reponses": [
+    "À Paris",
+    "À Reims",
+    "À Orléans"
+   ],
+   "bonne": 1,
+   "explication": "Selon la tradition, en souvenir du baptême de Clovis."
+  },
+  {
+   "question": "Pourquoi Philippe le Bel réunit-il des états généraux en 1302 ?",
+   "reponses": [
+    "Pour partir en croisade",
+    "Pour élire son successeur",
+    "Pour avoir des soutiens contre le pape"
+   ],
+   "bonne": 2,
+   "explication": "Il veut montrer que le royaume est derrière lui."
+  },
+  {
+   "question": "Qu’est-ce qui renforce le roi pendant la guerre de Cent Ans ?",
+   "reponses": [
+    "Des impôts réguliers et une armée permanente",
+    "La victoire d’Azincourt",
+    "L’aide du roi d’Angleterre"
+   ],
+   "bonne": 0,
+   "explication": "Azincourt, en 1415, est au contraire une lourde défaite française."
+  }
+ ],
+ "ecrire": "Explique en dix lignes comment les rois de France ont renforcé leur pouvoir entre 1180 et 1453. Donne au moins trois exemples précis, avec leur date.",
+ "evenements": [
+  "5e_13",
+  "5e_14",
+  "5e_17",
+  "5e_18",
+  "5e_20",
+  "5e_22",
+  "5e_23"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Société, Église et pouvoir politique dans l’Occident féodal (XIe-XVe siècle) ».",
+  "Jean de Joinville, Vie de Saint Louis (1309) ; Guillaume le Breton, chronique de Bouvines.",
+  "Image d’ouverture : Saint Louis, miniature de la Bible moralisée de Tolède, XIIIe siècle (domaine public)."
+ ]
+}

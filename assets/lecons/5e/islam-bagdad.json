@@ -1,0 +1,263 @@
+{
+ "id": "islam-bagdad",
+ "classe": "5e",
+ "matiere": "histoire",
+ "theme": "Chrétientés et islam (VIe-XIIIe siècle), des mondes en contact",
+ "titre": "De la naissance de l’islam à la prise de Bagdad",
+ "resume": "Une religion, un immense empire puis plusieurs : pouvoirs, sociétés et cultures du monde musulman.",
+ "question": "Comment un même monde, celui de l’islam, peut-il être à la fois uni et divisé ?",
+ "accroche": "**807**. Des envoyés du calife de Bagdad offrent à Charlemagne une horloge. À chaque heure, des billes de bronze tombent et font sonner une cymbale ; à midi, douze petits cavaliers sortent par douze fenêtres. À la cour franque, personne n’a jamais rien vu de pareil. D’où vient ce savoir ?",
+ "image": {
+  "src": "assets/portraits/pan_asiecentrale_avicenne.jpg",
+  "alt": "Miniature : Avicenne assis, écrivant un livre"
+ },
+ "mots": {
+  "islam": {
+   "mot": "Islam",
+   "def": "Avec une minuscule : la religion des musulmans. Avec une majuscule, l’Islam désigne le monde et la civilisation nés autour d’elle."
+  },
+  "coran": {
+   "mot": "Coran",
+   "def": "Livre sacré des musulmans. Pour eux, il contient la parole de Dieu transmise à Muhammad."
+  },
+  "hegire": {
+   "mot": "Hégire",
+   "def": "Départ de Muhammad de La Mecque pour Médine, en 622. C’est l’an 1 du calendrier musulman."
+  },
+  "calife": {
+   "mot": "Calife",
+   "def": "« Successeur » de Muhammad. Il dirige la communauté des musulmans et gouverne l’empire."
+  },
+  "chiites": {
+   "mot": "Sunnites et chiites",
+   "def": "Deux grandes branches de l’islam. Les chiites pensent que le pouvoir devait revenir à Ali, gendre de Muhammad, et à ses descendants. Les sunnites reconnaissent les califes qui ont régné."
+  },
+  "dhimmi": {
+   "mot": "Dhimmi",
+   "def": "« Protégé » : juif ou chrétien vivant sous un pouvoir musulman. Il garde sa religion, mais paie un impôt spécial et n’a pas les mêmes droits que les musulmans."
+  }
+ },
+ "reperes": [
+  {
+   "date": "622",
+   "texte": "Hégire : début du calendrier musulman"
+  },
+  {
+   "date": "661-750",
+   "texte": "Califes omeyyades, à Damas"
+  },
+  {
+   "date": "762",
+   "texte": "Fondation de Bagdad par les Abbassides"
+  },
+  {
+   "date": "1258",
+   "texte": "Prise de Bagdad par les Mongols"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une religion et un empire",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Vers **610**, selon la tradition musulmane, un marchand de La Mecque, **Muhammad** (Mahomet), reçoit un message de Dieu. Il appelle à croire en un dieu unique : ==l’[[islam|islam]] est un monothéisme, comme le judaïsme et le christianisme.== Ce message est mis par écrit dans le [[Coran|coran]]."
+    },
+    {
+     "type": "p",
+     "texte": "Mal accueilli à La Mecque, il part pour Médine en **622** : c’est l’[[Hégire|hegire]]. Il y devient chef religieux, mais aussi chef politique et militaire. À sa mort, en **632**, il domine une grande partie de l’Arabie."
+    },
+    {
+     "type": "p",
+     "texte": "Ses successeurs, les [[califes|calife]], partent à la conquête du monde. ==En un siècle, les armées arabes conquièrent un empire qui va de l’Espagne à l’Asie centrale.== Elles profitent de l’épuisement des Byzantins et des Perses, qui sortent d’une longue guerre."
+    },
+    {
+     "type": "figure",
+     "titre": "L’expansion de l’islam jusqu’en 750",
+     "src": "assets/lecons/5e/islam-750.svg",
+     "alt": "Carte. En 661, le califat couvre l’Arabie, l’Égypte, la Syrie, l’Irak et la Perse. En 750, il va de l’Espagne à Samarcande.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#368768",
+       "texte": "Le califat en 661"
+      },
+      {
+       "couleur": "#93C9B2",
+       "texte": "Territoires conquis de 661 à 750"
+      }
+     ],
+     "questions": [
+      [
+       "Quels continents l’empire touche-t-il en 750 ?",
+       "Trois : l’Asie (l’Arabie, la Syrie, la Perse), l’Afrique (l’Égypte, le Maghreb) et l’Europe (l’Espagne)."
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "En 732, à Poitiers, Charles Martel a sauvé l’Europe d’une invasion.",
+     "verdict": "Exagéré.",
+     "texte": "La bataille a bien eu lieu et Charles Martel l’a gagnée. Mais l’armée venue d’Espagne menait sans doute une expédition de pillage, pas une conquête. À l’époque, peu de gens y voient un tournant : la bataille est devenue célèbre bien plus tard."
+    }
+   ]
+  },
+  {
+   "titre": "Des pouvoirs rivaux",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Qui doit succéder à Muhammad ? La question divise très tôt les croyants. ==Le désaccord sur la succession de Muhammad est à l’origine de la séparation entre [[sunnites et chiites|chiites]].=="
+    },
+    {
+     "type": "p",
+     "texte": "La famille des **Omeyyades** règne depuis **Damas** de 661 à 750. Elle est renversée par les **Abbassides**, qui fondent une nouvelle capitale, **Bagdad**, en **762**. Un prince omeyyade échappe au massacre de sa famille et prend le pouvoir à **Cordoue**, en Espagne."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Tous les musulmans sont arabes.",
+     "verdict": "Faux.",
+     "texte": "Les Perses, les Berbères puis les Turcs deviennent musulmans sans devenir arabes. À l’inverse, des Arabes sont chrétiens ou juifs. Aujourd’hui encore, les pays qui comptent le plus de musulmans, comme l’Indonésie et le Pakistan, ne sont pas des pays arabes."
+    },
+    {
+     "type": "p",
+     "texte": "==À partir du Xe siècle, il existe trois califes rivaux, à Bagdad, au Caire et à Cordoue.== L’unité politique est perdue. L’unité de religion et de culture demeure : du Maroc à l’Iran, on prie dans la même langue, l’arabe."
+    },
+    {
+     "type": "p",
+     "texte": "En **1258**, les **Mongols** prennent Bagdad, pillent la ville et tuent le calife. Le califat abbasside de Bagdad disparaît, mais pas l’islam : beaucoup de Mongols installés dans la région se convertissent quelques dizaines d’années plus tard."
+    }
+   ]
+  },
+  {
+   "titre": "Des villes, des savants et des marchands",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Bagdad est l’une des plus grandes villes du monde vers l’an 900. On y trouve des mosquées, des marchés (les souks), des bains publics et des bibliothèques. La population est mêlée : musulmans, juifs et chrétiens s’y côtoient. ==Dans l’empire, juifs et chrétiens peuvent garder leur religion, mais avec un statut inférieur, celui de [[dhimmi|dhimmi]].== Des esclaves travaillent aussi dans les maisons et les champs."
+    },
+    {
+     "type": "p",
+     "texte": "==Les savants du monde musulman traduisent les livres grecs, persans et indiens, puis vont plus loin.== **Al-Khwarizmi** écrit un traité d’algèbre au IXe siècle. **Avicenne** rédige vers l’an mille une encyclopédie de médecine, qui servira encore dans les universités d’Europe cinq siècles plus tard."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Tu parles arabe sans le savoir",
+     "texte": "Algèbre, chiffre, zéro, sucre, coton, sirop, magasin, jupe : tous ces mots français viennent de l’arabe, souvent en passant par l’italien ou l’espagnol. Nos chiffres « arabes », eux, ont été inventés en Inde. Les savants de Bagdad les ont adoptés, puis l’Europe les a appris d’eux.",
+     "fiabilite": "Vérifiable dans un dictionnaire qui donne l’origine des mots."
+    }
+   ]
+  },
+  {
+   "titre": "Des contacts, entre guerre et échanges",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Entre chrétiens et musulmans, il y a des guerres. En **1095**, le pape appelle à la **croisade** pour prendre Jérusalem ; les croisés s’en emparent en **1099** et massacrent une grande partie de ses habitants. **Saladin** reprend la ville en 1187."
+    },
+    {
+     "type": "p",
+     "texte": "Il y a aussi des échanges, même pendant les croisades. ==Les marchands de Venise et de Gênes achètent épices et soieries à Alexandrie, et les savants d’Occident redécouvrent les Grecs grâce aux livres arabes traduits en Espagne et en Sicile.== À **Tolède**, reprise par les chrétiens en 1085, des traducteurs juifs, chrétiens et musulmans travaillent sur les mêmes livres."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois façons d’être en contact",
+     "colonnes": [
+      "Exemple",
+      "Lieu"
+     ],
+     "lignes": [
+      [
+       "La guerre",
+       "Les croisades (1095-1291)",
+       "Jérusalem"
+      ],
+      [
+       "Le commerce",
+       "Épices, soie, sucre",
+       "Alexandrie, Venise"
+      ],
+      [
+       "Le savoir",
+       "Traduction de livres",
+       "Tolède, Palerme"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’**islam** est un monothéisme né en Arabie au VIIe siècle. **622**, l’Hégire, marque le début du calendrier musulman.",
+  "En un siècle, les califes conquièrent un empire immense. Les capitales sont **Damas**, puis **Bagdad**.",
+  "Le monde musulman se divise : **sunnites et chiites**, puis trois califats rivaux. Bagdad tombe en **1258**.",
+  "Entre chrétiens et musulmans, les contacts sont **guerriers** (croisades), mais aussi **commerciaux et savants**."
+ ],
+ "quiz": [
+  {
+   "question": "Que marque l’année 622 ?",
+   "reponses": [
+    "La naissance de Muhammad",
+    "La fondation de Bagdad",
+    "L’Hégire, le départ pour Médine"
+   ],
+   "bonne": 2,
+   "explication": "C’est l’an 1 du calendrier musulman."
+  },
+  {
+   "question": "Quelle est la capitale des califes abbassides ?",
+   "reponses": [
+    "Bagdad",
+    "Damas",
+    "La Mecque"
+   ],
+   "bonne": 0,
+   "explication": "Ils la fondent en 762. Damas était celle des Omeyyades."
+  },
+  {
+   "question": "Quel est le statut des juifs et des chrétiens dans l’empire ?",
+   "reponses": [
+    "Ils sont obligés de se convertir",
+    "Ils sont protégés, mais avec moins de droits",
+    "Ils ont les mêmes droits que les musulmans"
+   ],
+   "bonne": 1,
+   "explication": "Ce sont des dhimmis : ils gardent leur religion et paient un impôt spécial."
+  },
+  {
+   "question": "Que se passe-t-il à Tolède au XIIe siècle ?",
+   "reponses": [
+    "On y traduit des livres arabes en latin",
+    "On y élit le calife",
+    "Les Mongols la détruisent"
+   ],
+   "bonne": 0,
+   "explication": "Ces traductions font connaître à l’Occident des œuvres grecques et arabes."
+  },
+  {
+   "question": "Qui prend Bagdad en 1258 ?",
+   "reponses": [
+    "Les croisés",
+    "Les Byzantins",
+    "Les Mongols"
+   ],
+   "bonne": 2,
+   "explication": "La chute de la ville met fin au califat abbasside de Bagdad."
+  }
+ ],
+ "ecrire": "Tu es marchand vénitien et tu arrives à Alexandrie au XIIe siècle. Raconte en dix lignes ce que tu achètes, qui tu rencontres et ce qui te surprend.",
+ "evenements": [
+  "5e_3",
+  "5e_4",
+  "5e_5",
+  "5e_6",
+  "5e_10",
+  "5e_11"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Chrétientés et islam (VIe-XIIIe siècle), des mondes en contact ».",
+  "Annales royales des Francs, année 807.",
+  "Image d’ouverture : Avicenne, portrait imaginaire en médaillon persan (domaine public)."
+ ]
+}

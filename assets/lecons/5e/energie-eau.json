@@ -1,0 +1,266 @@
+{
+ "id": "energie-eau",
+ "classe": "5e",
+ "matiere": "geographie",
+ "theme": "Des ressources limitées, à gérer et à renouveler",
+ "titre": "L’énergie et l’eau : des ressources à ménager",
+ "resume": "Le Nil partagé entre plusieurs pays, et un monde qui dépend encore du pétrole.",
+ "question": "Comment partager l’eau et l’énergie sans les épuiser ?",
+ "accroche": "**9 septembre 2025**. L’Éthiopie inaugure sur le Nil Bleu le plus grand barrage hydroélectrique d’Afrique : le **barrage de la Renaissance**. Il a fallu quatorze ans de travaux. Des millions d’Éthiopiens espèrent enfin l’électricité. Mais à 2 000 kilomètres de là, l’Égypte s’inquiète : presque toute son eau vient du Nil.",
+ "mots": {
+  "ressource": {
+   "mot": "Ressource",
+   "def": "Élément utile aux sociétés, comme l’eau, le pétrole ou la terre cultivable."
+  },
+  "usages": {
+   "mot": "Conflit d’usages",
+   "def": "Désaccord entre des personnes ou des pays qui veulent utiliser la même ressource pour des besoins différents."
+  },
+  "potable": {
+   "mot": "Eau potable",
+   "def": "Eau que l’on peut boire sans danger pour la santé."
+  },
+  "stress": {
+   "mot": "Stress hydrique",
+   "def": "Situation d’un territoire où la demande en eau dépasse l’eau disponible."
+  },
+  "fossiles": {
+   "mot": "Énergies fossiles",
+   "def": "Pétrole, charbon et gaz. Formées en des millions d’années, elles ne se renouvellent pas et rejettent du CO2 quand on les brûle."
+  },
+  "renouvelables": {
+   "mot": "Énergies renouvelables",
+   "def": "Énergies que la nature renouvelle sans cesse : soleil, vent, eau, chaleur de la Terre, bois bien géré."
+  },
+  "transition": {
+   "mot": "Transition énergétique",
+   "def": "Passage des énergies fossiles à des énergies qui polluent moins, avec une consommation plus sobre."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1 sur 4",
+   "texte": "personnes dans le monde n’ont pas d’eau potable sûre chez elles"
+  },
+  {
+   "date": "97 %",
+   "texte": "de l’eau de l’Égypte vient du Nil"
+  },
+  {
+   "date": "87 %",
+   "texte": "de l’énergie du monde vient du pétrole, du charbon et du gaz"
+  },
+  {
+   "date": "34 %",
+   "texte": "de l’électricité mondiale est renouvelable"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Étude de cas : le Nil, un fleuve pour plusieurs pays",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **Nil** traverse le désert et fait vivre l’Égypte depuis l’Antiquité. ==L’Égypte dépend presque entièrement du Nil pour boire, cultiver et produire de l’électricité.== Depuis 1970, le **haut barrage d’Assouan** régule ses crues."
+    },
+    {
+     "type": "figure",
+     "titre": "Le Nil et ses grands barrages",
+     "src": "assets/lecons/5e/nil.svg",
+     "alt": "Carte. Le Nil coule du sud vers le nord. Le Nil Bleu vient d’Éthiopie, où se trouve le barrage de la Renaissance, et rejoint le Nil à Khartoum, au Soudan. Le fleuve traverse ensuite l’Égypte, avec le barrage d’Assouan, jusqu’au Caire.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Tracé simplifié.",
+     "cle": [
+      {
+       "couleur": "#B4531A",
+       "texte": "Grand barrage"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "Le Nil et le Nil Bleu"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi l’Égypte s’inquiète-t-elle du barrage éthiopien ?",
+       "L’Éthiopie est en amont : l’eau passe d’abord chez elle. Si elle en retient beaucoup, il en arrive moins en Égypte."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Mais l’eau vient de plus loin. L’**Éthiopie** veut elle aussi se développer, et elle a construit le barrage de la Renaissance. ==Autour du Nil, il y a un [[conflit d’usages|usages]] : l’Éthiopie veut produire de l’électricité, l’Égypte veut garder l’eau de ses champs.== Les pays négocient depuis des années, sans accord complet pour l’instant."
+    }
+   ]
+  },
+  {
+   "titre": "L’eau, abondante mais mal partagée",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Il y a assez d’eau douce sur Terre, mais elle est très mal répartie. L’agriculture en utilise bien plus que l’industrie et les maisons. Avec la croissance de la population et le changement climatique, le [[stress hydrique|stress]] s’étend."
+    },
+    {
+     "type": "p",
+     "texte": "==Une personne sur quatre dans le monde n’a pas d’[[eau potable|potable]] sûre chez elle.== Souvent, l’eau existe, mais il manque des puits, des tuyaux et des stations d’épuration : c’est surtout une question d’argent."
+    },
+    {
+     "type": "barres",
+     "titre": "Part des habitants qui ont une eau potable sûre",
+     "lignes": [
+      {
+       "nom": "France",
+       "valeur": 99.7
+      },
+      {
+       "nom": "Égypte",
+       "valeur": 79
+      },
+      {
+       "nom": "Inde",
+       "valeur": 76
+      },
+      {
+       "nom": "Monde",
+       "valeur": 74
+      },
+      {
+       "nom": "Nigeria",
+       "valeur": 30
+      },
+      {
+       "nom": "Éthiopie",
+       "valeur": 14
+      },
+      {
+       "nom": "Tchad",
+       "valeur": 6
+      }
+     ],
+     "source": "Source : OMS et UNICEF, 2024.",
+     "unite": "%"
+    },
+    {
+     "type": "anecdote",
+     "titre": "Boire de l’eau usée ?",
+     "texte": "À Windhoek, capitale de la Namibie, l’un des pays les plus secs d’Afrique, on recycle depuis 1968 les eaux usées de la ville pour en refaire de l’eau potable. Filtrée et contrôlée plusieurs fois, elle repart au robinet. D’autres villes sèches s’en inspirent aujourd’hui.",
+     "fiabilite": "La station fonctionne toujours et se visite."
+    }
+   ]
+  },
+  {
+   "titre": "Un monde qui a soif d’énergie",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Se chauffer, se déplacer, produire, regarder son téléphone : tout demande de l’énergie. Les besoins sont très inégaux : un Américain consomme en moyenne plus de trente fois plus d’énergie qu’un Nigérian. ==Les [[énergies fossiles|fossiles]] fournissent encore près de neuf dixièmes de l’énergie du monde.=="
+    },
+    {
+     "type": "barres",
+     "titre": "D’où vient l’énergie du monde en 2025 ?",
+     "lignes": [
+      {
+       "nom": "Pétrole",
+       "valeur": 34
+      },
+      {
+       "nom": "Charbon",
+       "valeur": 28
+      },
+      {
+       "nom": "Gaz",
+       "valeur": 25
+      },
+      {
+       "nom": "Énergies renouvelables",
+       "valeur": 8
+      },
+      {
+       "nom": "Nucléaire",
+       "valeur": 5
+      }
+     ],
+     "source": "Source : Energy Institute, via Our World in Data.",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "Ces énergies posent deux problèmes : leurs réserves sont limitées, et elles réchauffent le climat. Pour les remplacer, beaucoup de pays développent les [[énergies renouvelables|renouvelables]]. Le solaire ne comptait presque pas en 2000 ; il produit aujourd’hui plus que l’éolien."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Il suffit de remplacer le pétrole par des éoliennes.",
+     "verdict": "Pas si simple.",
+     "texte": "Le vent et le soleil ne sont pas toujours là, et il faut des métaux pour fabriquer éoliennes et panneaux. La solution combine plusieurs énergies, un meilleur stockage et une consommation plus faible."
+    }
+   ]
+  },
+  {
+   "titre": "Mieux gérer, à toutes les échelles",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "==La [[transition énergétique|transition]] consiste à consommer moins d’énergie et à remplacer peu à peu les énergies fossiles.== Isoler les maisons, prendre le train, produire localement : l’État, les villes, les entreprises et chacun de nous y ont leur part."
+    },
+    {
+     "type": "p",
+     "texte": "Pour l’eau, on peut réparer les fuites, arroser goutte à goutte, recycler les eaux usées. Ces [[ressources|ressource]] sont communes : les ménager, c’est aussi éviter des conflits."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’eau douce est **mal répartie**. Une personne sur quatre n’a pas d’**eau potable** sûre chez elle.",
+  "Une même ressource peut créer des **conflits d’usages**, comme le **Nil** entre l’Éthiopie et l’Égypte.",
+  "Les **énergies fossiles** (pétrole, charbon, gaz) dominent encore : elles sont limitées et réchauffent le climat.",
+  "La **transition énergétique** demande de consommer moins et de développer les énergies **renouvelables**."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi l’Égypte s’inquiète-t-elle du barrage éthiopien ?",
+   "reponses": [
+    "Il est trop petit",
+    "Elle craint de recevoir moins d’eau",
+    "Il pollue la Méditerranée"
+   ],
+   "bonne": 1,
+   "explication": "L’Éthiopie est située en amont, là où naît le Nil Bleu."
+  },
+  {
+   "question": "Quelle énergie est la plus utilisée dans le monde ?",
+   "reponses": [
+    "Le pétrole",
+    "Le nucléaire",
+    "L’éolien"
+   ],
+   "bonne": 0,
+   "explication": "Il fournit environ un tiers de l’énergie mondiale."
+  },
+  {
+   "question": "Laquelle est une énergie renouvelable ?",
+   "reponses": [
+    "Le gaz",
+    "Le charbon",
+    "Le solaire"
+   ],
+   "bonne": 2,
+   "explication": "Le soleil brille sans que l’on puisse l’épuiser."
+  },
+  {
+   "question": "Quel secteur utilise le plus d’eau dans le monde ?",
+   "reponses": [
+    "Les maisons",
+    "L’agriculture",
+    "L’industrie"
+   ],
+   "bonne": 1,
+   "explication": "L’irrigation des champs demande de très grandes quantités d’eau."
+  }
+ ],
+ "ecrire": "Organise un débat entre un ministre éthiopien et un ministre égyptien à propos du barrage. Écris deux arguments pour chacun, puis propose une solution.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Des ressources limitées, à gérer et à renouveler ».",
+  "OMS et UNICEF, eau potable (2024 et 2025) ; Energy Institute et Ember, énergie (2025). Chiffres consultés sur Our World in Data en décembre 2026."
+ ]
+}

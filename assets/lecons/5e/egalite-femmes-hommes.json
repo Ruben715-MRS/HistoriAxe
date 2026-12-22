@@ -1,0 +1,186 @@
+{
+ "id": "egalite-femmes-hommes",
+ "classe": "5e",
+ "matiere": "emc",
+ "theme": "Égalité, fraternité et solidarité",
+ "titre": "Agir pour l’égalité entre les femmes et les hommes",
+ "resume": "Des droits gagnés un par un, et des inégalités qui demeurent.",
+ "question": "L’égalité est écrite dans la loi : est-ce que cela suffit ?",
+ "accroche": "**29 avril 1945**. Dans toute la France, des femmes font la queue devant les bureaux de vote. Certaines ont 21 ans, d’autres plus de 80. Toutes ont un point commun : c’est la première fois de leur vie qu’elles votent.",
+ "mots": {
+  "parite": {
+   "mot": "Parité",
+   "def": "Présence à égalité des femmes et des hommes, par exemple sur les listes de candidats à une élection."
+  },
+  "sexisme": {
+   "mot": "Sexisme",
+   "def": "Attitude ou parole qui rabaisse une personne à cause de son sexe."
+  },
+  "stereotype": {
+   "mot": "Stéréotype",
+   "def": "Idée toute faite sur un groupe de personnes, comme « les garçons sont meilleurs en maths »."
+  },
+  "constitution": {
+   "mot": "Constitution",
+   "def": "Texte le plus important d’un pays : il fixe les droits des citoyens et l’organisation des pouvoirs."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1944",
+   "texte": "Les femmes obtiennent le droit de vote"
+  },
+  {
+   "date": "1965",
+   "texte": "Une femme mariée peut travailler et ouvrir un compte sans l’accord de son mari"
+  },
+  {
+   "date": "1972",
+   "texte": "La loi impose un salaire égal pour un travail égal"
+  },
+  {
+   "date": "1975",
+   "texte": "Loi autorisant l’interruption volontaire de grossesse (IVG)"
+  },
+  {
+   "date": "2000",
+   "texte": "Loi sur la parité en politique"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des droits gagnés un par un",
+   "blocs": [
+    {
+     "type": "citation",
+     "texte": "La loi garantit à la femme, dans tous les domaines, des droits égaux à ceux de l’homme.",
+     "source": "Préambule de la Constitution de 1946, toujours en vigueur"
+    },
+    {
+     "type": "p",
+     "texte": "Cette phrase fait partie de notre [[Constitution|constitution]], mais elle n’a pas tout changé d’un coup. ==L’égalité des droits entre les femmes et les hommes est le résultat de combats, menés loi après loi.== En 1791, **Olympe de Gouges** écrit déjà une Déclaration des droits de la femme. Il faut pourtant attendre **1944** pour le droit de vote."
+    },
+    {
+     "type": "p",
+     "texte": "Depuis **2000**, la loi sur la [[parité|parite]] oblige les partis à présenter autant de candidates que de candidats à la plupart des élections. Le résultat se voit, sans être parfait : à l’Assemblée nationale élue en 2024, un peu plus d’un député sur trois est une femme."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Interdit de pantalon",
+     "texte": "En 1800, une ordonnance oblige les Parisiennes à demander une autorisation à la police pour « s’habiller en homme », donc pour porter un pantalon. On a vite cessé de l’appliquer, mais il a fallu attendre 2013 pour que le gouvernement confirme officiellement qu’elle n’avait plus aucune valeur.",
+     "fiabilite": "Une vraie règle, confirmée abandonnée en 2013."
+    }
+   ]
+  },
+  {
+   "titre": "De la loi à la réalité",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "==En France, dans les entreprises, les femmes gagnent encore moins que les hommes, même quand elles travaillent autant d’heures.== Pour bien comprendre l’écart, il faut regarder ce que l’on compare."
+    },
+    {
+     "type": "barres",
+     "titre": "De combien les femmes gagnent-elles moins que les hommes ?",
+     "lignes": [
+      {
+       "nom": "Tous les salaires",
+       "valeur": 21.8
+      },
+      {
+       "nom": "À temps de travail égal",
+       "valeur": 14
+      },
+      {
+       "nom": "Même métier, même entreprise",
+       "valeur": 3.6
+      }
+     ],
+     "source": "Source : Insee, 2026. Secteur privé, année 2024.",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "Les femmes sont plus souvent à temps partiel, et moins nombreuses dans les métiers les mieux payés. Les [[stéréotypes|stereotype]] pèsent dès l’enfance : jouets, publicités, conseils d’orientation. ==Les stéréotypes limitent la liberté de tous : ils découragent des filles de devenir ingénieures, et des garçons de devenir infirmiers.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les filles sont moins bonnes en sciences.",
+     "verdict": "Faux.",
+     "texte": "Aucune différence naturelle ne l’explique. À l’entrée au CP, filles et garçons ont des résultats en maths presque identiques. L’écart se creuse ensuite, à l’école : c’est le signe que le regard des autres et la confiance en soi jouent un grand rôle."
+    }
+   ]
+  },
+  {
+   "titre": "Agir, chacun à son niveau",
+   "blocs": [
+    {
+     "type": "cas",
+     "titre": "À toi de juger",
+     "texte": "Lina a un diplôme de mécanicienne. Un garage refuse de l’embaucher : « C’est un métier d’homme. »",
+     "question": "Le garage a-t-il le droit ?",
+     "reponse": "Non. C’est une discrimination fondée sur le sexe, un délit puni par le Code pénal (articles 225-1 et 225-2). Lina peut porter plainte ou saisir gratuitement le Défenseur des droits."
+    },
+    {
+     "type": "p",
+     "texte": "==Pour faire progresser l’égalité, l’État vote des lois, les associations aident et informent, et chacun peut refuser une moquerie [[sexiste|sexisme]].== Au collège, cela commence par des choses simples : partager la cour, laisser parler tout le monde, choisir son orientation selon ses goûts."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’égalité entre les femmes et les hommes est un **principe de la République**, garanti par la **Constitution**.",
+  "Les droits ont été gagnés peu à peu : vote en **1944**, travail en **1965**, parité en **2000**.",
+  "Des **inégalités** demeurent, par exemple pour les salaires ou les métiers.",
+  "Chacun peut agir contre les **stéréotypes** et le **sexisme**."
+ ],
+ "quiz": [
+  {
+   "question": "Quand les femmes votent-elles pour la première fois en France ?",
+   "reponses": [
+    "En 1848",
+    "En 1945",
+    "En 1965"
+   ],
+   "bonne": 1,
+   "explication": "Elles obtiennent le droit de vote en 1944 et l’exercent le 29 avril 1945, aux élections municipales."
+  },
+  {
+   "question": "La parité, c’est…",
+   "reponses": [
+    "le même salaire pour tous",
+    "le droit de vote",
+    "autant de femmes que d’hommes"
+   ],
+   "bonne": 2,
+   "explication": "En politique, la loi de 2000 impose autant de candidates que de candidats à la plupart des élections."
+  },
+  {
+   "question": "« Les garçons ne pleurent pas », c’est…",
+   "reponses": [
+    "un stéréotype",
+    "une loi",
+    "un fait scientifique"
+   ],
+   "bonne": 0,
+   "explication": "C’est une idée toute faite, qui enferme les garçons dans un rôle."
+  },
+  {
+   "question": "Un employeur refuse une candidate parce que c’est une femme. C’est…",
+   "reponses": [
+    "son droit",
+    "un délit",
+    "une simple impolitesse"
+   ],
+   "bonne": 1,
+   "explication": "La loi punit cette discrimination."
+  }
+ ],
+ "ecrire": "Trouve un stéréotype entendu au collège ou vu dans une publicité, et explique en quelques lignes pourquoi il pose problème.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique (BO n° 24 du 13 juin 2024) et livret Éduscol de 5e.",
+  "Préambule de la Constitution du 27 octobre 1946 ; Code pénal, articles 225-1 et 225-2.",
+  "Insee, Écart de salaire entre femmes et hommes (2026)."
+ ]
+}

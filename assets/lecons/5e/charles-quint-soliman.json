@@ -1,0 +1,238 @@
+{
+ "id": "charles-quint-soliman",
+ "classe": "5e",
+ "matiere": "histoire",
+ "theme": "Transformations de l’Europe et ouverture sur le monde aux XVIe et XVIIe siècles",
+ "titre": "Le monde au temps de Charles Quint et Soliman",
+ "resume": "Deux empires se partagent la Méditerranée pendant que les Européens s’élancent sur les océans.",
+ "question": "Pourquoi parle-t-on d’une première mondialisation au XVIe siècle ?",
+ "accroche": "**6 septembre 1522**. Un navire abîmé entre dans un port d’Espagne. À bord, dix-huit hommes épuisés et des tonnes de clous de girofle. Trois ans plus tôt, ils étaient plus de deux cents, partis avec **Magellan** sur cinq navires. Ils viennent de faire le tour du monde : personne ne l’avait fait avant eux.",
+ "image": {
+  "src": "assets/portraits/pan_tr_soliman.jpg",
+  "alt": "Miniature : Soliman assis sur son trône, coiffé d’un haut turban blanc"
+ },
+ "mots": {
+  "sultan": {
+   "mot": "Sultan",
+   "def": "Titre du souverain de l’Empire ottoman. Il gouverne, commande l’armée et protège l’islam."
+  },
+  "ottoman": {
+   "mot": "Empire ottoman",
+   "def": "Empire musulman fondé par des Turcs vers 1300. Sa capitale est Constantinople, aujourd’hui Istanbul, à partir de 1453."
+  },
+  "mondialisation": {
+   "mot": "Mondialisation",
+   "def": "Mise en relation des différentes parties du monde, par les échanges d’hommes, de marchandises et d’idées."
+  },
+  "conquistador": {
+   "mot": "Conquistador",
+   "def": "« Conquérant » en espagnol. Chef d’une petite troupe qui s’empare de terres en Amérique au nom du roi d’Espagne."
+  },
+  "colonie": {
+   "mot": "Colonie",
+   "def": "Territoire conquis et dominé par un pays étranger, qui l’exploite à son profit."
+  },
+  "traite": {
+   "mot": "Traite",
+   "def": "Commerce d’êtres humains réduits en esclavage."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1453",
+   "texte": "Les Ottomans prennent Constantinople"
+  },
+  {
+   "date": "1492",
+   "texte": "Christophe Colomb atteint l’Amérique"
+  },
+  {
+   "date": "1519-1556",
+   "texte": "Charles Quint est empereur"
+  },
+  {
+   "date": "1520-1566",
+   "texte": "Règne de Soliman le Magnifique"
+  },
+  {
+   "date": "1522",
+   "texte": "Fin du premier tour du monde"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Deux empires face à face",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "À 19 ans, **Charles Quint** a déjà hérité de l’Espagne, des Pays-Bas, de l’Autriche et du sud de l’Italie. En **1519**, il est élu empereur. ==Charles Quint gouverne des terres dispersées en Europe et en Amérique, et se voit comme le défenseur de la chrétienté.== Mais il doit parcourir sans cesse ses royaumes, chacun avec sa langue et ses lois."
+    },
+    {
+     "type": "p",
+     "texte": "En face, **Soliman**, que les Européens appellent le Magnifique, devient [[sultan|sultan]] en **1520**. L’[[Empire ottoman|ottoman]] a pris Constantinople en **1453** et mis fin à l’Empire byzantin. ==Soliman règne sur un empire d’un seul bloc, des Balkans à l’Égypte, où vivent des musulmans, des chrétiens et des juifs.== Il réorganise les lois et fait construire de grandes mosquées."
+    },
+    {
+     "type": "figure",
+     "titre": "Les empires de Charles Quint et de Soliman, vers 1520",
+     "src": "assets/lecons/5e/empires-1520.svg",
+     "alt": "Carte. Les terres de Charles Quint sont dispersées : Espagne, Pays-Bas, Autriche, sud de l’Italie. L’Empire ottoman est d’un seul bloc, des Balkans à l’Égypte.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#CE9042",
+       "texte": "Terres de Charles Quint en Europe"
+      },
+      {
+       "couleur": "#4A9176",
+       "texte": "Empire ottoman"
+      }
+     ],
+     "questions": [
+      [
+       "Quelle grande différence vois-tu entre les deux empires ?",
+       "Celui de Charles Quint est dispersé en morceaux. Celui de Soliman est d’un seul tenant, autour de l’est de la Méditerranée."
+      ],
+      [
+       "Pourquoi le roi de France se sent-il en danger ?",
+       "Il est entouré par les terres de Charles Quint : l’Espagne au sud, les Pays-Bas au nord, l’Empire à l’est."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les deux empires s’affrontent. En **1529**, Soliman assiège **Vienne**, sans la prendre. Sur mer, une flotte chrétienne bat les Ottomans à **Lépante** en **1571**, après la mort des deux souverains. Mais on commerce aussi, et les alliances ne suivent pas toujours la religion."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Des soldats ottomans passent l’hiver à Toulon",
+     "texte": "Le roi de France François Ier est catholique. Pourtant, contre Charles Quint, il s’allie avec Soliman ! Pendant l’hiver 1543-1544, la flotte ottomane s’installe à Toulon. Une grande partie des habitants doit quitter la ville pour laisser la place, et la cathédrale sert de mosquée. Dans toute l’Europe, on crie au scandale.",
+     "fiabilite": "Attesté par des documents de l’époque."
+    }
+   ]
+  },
+  {
+   "titre": "Les Européens sur les océans",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les épices d’Asie valent très cher en Europe, car elles passent par beaucoup d’intermédiaires. ==Portugais et Espagnols cherchent une route directe vers l’Asie, pour le commerce et pour répandre le christianisme.== De nouveaux outils les aident : la caravelle, la boussole, l’astrolabe."
+    },
+    {
+     "type": "p",
+     "texte": "En **1492**, **Christophe Colomb** veut rejoindre l’Asie par l’ouest. Il arrive aux Caraïbes sans comprendre qu’il s’agit d’un continent inconnu des Européens. En **1498**, le Portugais **Vasco de Gama** atteint l’Inde en contournant l’Afrique. En **1494**, l’Espagne et le Portugal se sont déjà partagé le monde à conquérir, par le traité de **Tordesillas**."
+    },
+    {
+     "type": "figure",
+     "titre": "Trois grands voyages",
+     "src": "assets/lecons/5e/voyages.svg",
+     "alt": "Carte du monde. Colomb traverse l’Atlantique ; Vasco de Gama contourne l’Afrique jusqu’en Inde ; l’expédition de Magellan passe au sud de l’Amérique, traverse le Pacifique et revient par le sud de l’Afrique.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Routes simplifiées.",
+     "cle": [
+      {
+       "couleur": "#B4531A",
+       "texte": "Colomb, 1492"
+      },
+      {
+       "couleur": "#1F7A5C",
+       "texte": "Vasco de Gama, 1497-1498 (pointillés)"
+      },
+      {
+       "couleur": "#2F5FA8",
+       "texte": "Magellan puis Elcano, 1519-1522 (tirets)"
+      }
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "Colomb voulait prouver que la Terre est ronde.",
+     "verdict": "Faux.",
+     "texte": "Les savants le savent depuis les Grecs de l’Antiquité, et l’Église ne dit pas le contraire. Le désaccord portait sur la taille de la Terre : Colomb la croyait beaucoup plus petite qu’elle ne l’est. Ses adversaires avaient raison !"
+    }
+   ]
+  },
+  {
+   "titre": "Un monde relié, un monde dominé",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les [[conquistadors|conquistador]] détruisent en quelques années l’Empire aztèque (1521), puis l’Empire inca (à partir de 1532). Ils ont des chevaux, des armes en acier, et surtout des alliés parmi les peuples soumis à ces empires. ==Des millions d’Amérindiens meurent, tués par la guerre, le travail forcé et surtout des maladies venues d’Europe, comme la variole.=="
+    },
+    {
+     "type": "p",
+     "texte": "L’Amérique devient une [[colonie|colonie]]. On y exploite l’or, l’argent et le sucre. Pour remplacer les Amérindiens, les Européens y déportent des Africains réduits en esclavage : c’est le début de la [[traite|traite]] à travers l’Atlantique."
+    },
+    {
+     "type": "p",
+     "texte": "Des plantes voyagent aussi : le maïs, la tomate, la pomme de terre et le cacao arrivent en Europe ; le blé et le cheval partent en Amérique. ==Au XVIe siècle, l’Europe, l’Afrique, l’Asie et l’Amérique sont pour la première fois reliées par des échanges réguliers : c’est une première [[mondialisation|mondialisation]].== Mais elle est très inégale : les uns s’enrichissent, les autres sont conquis."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une carte ottomane de l’Amérique",
+     "texte": "En 1513, à peine vingt ans après Colomb, l’amiral ottoman Piri Reis dessine une carte de l’Atlantique, avec les côtes du Brésil. Il explique dans ses notes qu’il a utilisé une carte de Colomb. Les Ottomans aussi suivaient de près les grandes découvertes.",
+     "fiabilite": "La carte, incomplète, est conservée à Istanbul."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Charles Quint** et **Soliman** dirigent les deux grandes puissances de la Méditerranée ; ils s’affrontent, mais échangent aussi.",
+  "**1492** : Colomb atteint l’Amérique. **1522** : fin du premier tour du monde.",
+  "La conquête de l’Amérique détruit des empires et provoque la mort de millions d’**Amérindiens**. La **traite** des Africains commence.",
+  "Les continents sont reliés par des échanges réguliers : c’est une **première mondialisation**, dominée par les Européens."
+ ],
+ "quiz": [
+  {
+   "question": "Quel empire a sa capitale à Constantinople au XVIe siècle ?",
+   "reponses": [
+    "L’Empire ottoman",
+    "L’Empire byzantin",
+    "L’empire de Charles Quint"
+   ],
+   "bonne": 0,
+   "explication": "Les Ottomans ont pris la ville en 1453."
+  },
+  {
+   "question": "Que cherche Christophe Colomb en 1492 ?",
+   "reponses": [
+    "Un nouveau continent",
+    "La preuve que la Terre est ronde",
+    "Une route vers l’Asie par l’ouest"
+   ],
+   "bonne": 2,
+   "explication": "Il meurt sans savoir qu’il a atteint un continent inconnu des Européens."
+  },
+  {
+   "question": "Quelle est la première cause de mort des Amérindiens après la conquête ?",
+   "reponses": [
+    "La famine en Espagne",
+    "Les maladies venues d’Europe",
+    "Les naufrages"
+   ],
+   "bonne": 1,
+   "explication": "Leurs corps n’avaient jamais rencontré la variole ou la rougeole."
+  },
+  {
+   "question": "Avec qui François Ier s’allie-t-il contre Charles Quint ?",
+   "reponses": [
+    "Soliman",
+    "Magellan",
+    "Le pape"
+   ],
+   "bonne": 0,
+   "explication": "L’intérêt politique passe avant la religion."
+  }
+ ],
+ "ecrire": "Tu es l’un des dix-huit marins revenus en 1522. Raconte en dix lignes ton voyage à ta famille : la route, les dangers, ce que tu as vu.",
+ "evenements": [
+  "5e_23",
+  "5e_24",
+  "5e_26",
+  "5e_28"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Transformations de l’Europe et ouverture sur le monde aux XVIe et XVIIe siècles ».",
+  "Antonio Pigafetta, récit du premier voyage autour du monde.",
+  "Image d’ouverture : Soliman, miniature du Süleymanname, 1558 (domaine public)."
+ ]
+}

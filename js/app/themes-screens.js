@@ -97,6 +97,7 @@ function clearThemeSearch() {
 // depuis la liste de thèmes normale que depuis les favoris ou la fiche de
 // découverte, qui ont besoin de retrouver un thème hors de son contexte courant).
 function openThemeAt(ci, si, ti) {
+    classeReturnPending = false;
     selectedCategoryIndex = ci;
     selectedSubcategoryIndex = si;
     selectedThemeIndex = ti;
@@ -271,7 +272,10 @@ function initThemes() {
         const open = category.isCustomCategory
             ? () => openCustomWorkshopAt(index)
             : () => openThemeAt(selectedCategoryIndex, selectedSubcategoryIndex, index);
-        const card = createThemeCard(theme, open, opts);
+        // Une classe qui a des leçons ouvre d'abord son écran : Histoire, Géographie, EMC (js/app/lecons.js).
+        const classe = LeconsCore.CLASSES[theme.id];
+        const openCard = classe ? () => openClasse(classe, 'screen-themes', open) : open;
+        const card = createThemeCard(theme, openCard, opts);
         container.appendChild(card);
     });
     applyStagger(container);

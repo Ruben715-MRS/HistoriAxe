@@ -38,6 +38,7 @@ const TAB_SCREENS = {
     'screen-themes': 'explore',
     'screen-gallery': 'explore',
     'screen-recits': '',
+    'screen-classe': 'explore',
     'screen-path': 'path',
     'screen-shop': '',
     'screen-album': '',

@@ -165,6 +165,7 @@ function showScreen(screenId, direction) {
     // l'arbre des catégories l'efface, pour qu'une partie lancée de là n'y revienne pas.
     if (['screen-home', 'screen-categories', 'screen-subcategories', 'screen-themes', 'screen-revision-hub'].includes(screenId)) {
         galleryReturnPending = false;
+        classeReturnPending = false;
     }
     // Le portrait du jour n'existe que sur son écran : le quitter par n'importe quelle porte
     // (fiche, galerie, accueil) l'oublie, pour qu'une partie ordinaire n'en hérite pas.
@@ -172,6 +173,7 @@ function showScreen(screenId, direction) {
     if (screenId === 'screen-categories') initCategories();
     if (screenId === 'screen-subcategories') initSubcategories();
     if (screenId === 'screen-themes') initThemes();
+    if (screenId === 'screen-classe') { classeReturnPending = false; renderClasse(); }
     if (screenId === 'screen-axes') initAxes();
     if (screenId === 'screen-custom-theme') renderCustomWorkshop();
     if (screenId === 'screen-revision-hub') initRevisionHub();
@@ -198,6 +200,9 @@ function showScreen(screenId, direction) {
         if (revisionMode && revisionKind === 'recit' && recitCurrent) {
             titleEl.innerText = t('recits.quiz_title', { titre: recitCurrent.titre });
             subtitle = t('recits.quiz_subtitle', { count: revisionEvents.length });
+        } else if (revisionMode && revisionKind === 'lecon') {
+            titleEl.innerText = leconQuizTitle;
+            subtitle = t('lecons.quiz_subtitle', { count: revisionEvents.length });
         } else if (revisionMode && revisionKind === 'periode') {
             titleEl.innerText = t('grandefrise.quiz_title', { titre: gfQuizTitle });
             subtitle = t('grandefrise.quiz_subtitle', { count: revisionEvents.length });
@@ -253,6 +258,10 @@ function screenAfterGame() {
     } else if (revisionMode && revisionKind === 'recit') {
         // Le quiz de fin d'un récit (js/app/recits.js) ramène au récit.
         target = 'screen-recit';
+        revisionKind = 'weak';
+    } else if (revisionMode && revisionKind === 'lecon') {
+        // Le jeu d'une leçon (js/app/lecons.js) ramène à la leçon, ou à l'écran de la classe.
+        target = leconQuizReturn;
         revisionKind = 'weak';
     } else if (revisionMode && revisionKind === 'periode') {
         // La partie d'une période de la Grande Frise (js/app/frise-monde.js) ramène à la frise.
@@ -457,6 +466,8 @@ function replayCurrentGame() {
         if (revisionKind === 'recit') {
             // Le quiz d'un récit se rejoue sur les mêmes événements.
             revisionEvents = shuffleArray(recitQuizEvents.slice());
+        } else if (revisionKind === 'lecon') {
+            revisionEvents = shuffleArray(leconQuizEvents.slice());
         } else if (revisionKind === 'periode') {
             // Une partie sur une période se rejoue sur les mêmes événements.
             revisionEvents = shuffleArray(gfQuizEvents.slice());

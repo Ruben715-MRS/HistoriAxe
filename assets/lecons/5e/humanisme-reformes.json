@@ -1,0 +1,247 @@
+{
+ "id": "humanisme-reformes",
+ "classe": "5e",
+ "matiere": "histoire",
+ "theme": "Transformations de l’Europe et ouverture sur le monde aux XVIe et XVIIe siècles",
+ "titre": "Humanisme, réformes et conflits religieux",
+ "resume": "De nouvelles idées circulent grâce à l’imprimerie. Les chrétiens d’Occident se divisent.",
+ "question": "Comment de nouvelles idées ont-elles pu diviser l’Europe chrétienne ?",
+ "accroche": "**Avril 1521**, à Worms, en Allemagne. Un moine de 37 ans se tient devant l’empereur Charles Quint et les princes. Sur une table, ses livres. On lui demande une seule chose : dire qu’il s’est trompé. **Martin Luther** réclame un jour de réflexion. Le lendemain, il répond : non.",
+ "image": {
+  "src": "assets/portraits/pan_dach_luther.jpg",
+  "alt": "Portrait peint de Martin Luther, coiffé d’un béret noir"
+ },
+ "mots": {
+  "humanisme": {
+   "mot": "Humanisme",
+   "def": "Mouvement de savants qui placent l’être humain au centre de leur réflexion et retournent aux textes de l’Antiquité."
+  },
+  "imprimerie": {
+   "mot": "Imprimerie",
+   "def": "Technique qui permet de reproduire un texte en grand nombre, grâce à des lettres mobiles en métal et à une presse."
+  },
+  "indulgence": {
+   "mot": "Indulgence",
+   "def": "Pardon accordé par l’Église pour réduire la peine due aux péchés. Au XVIe siècle, on peut l’obtenir en donnant de l’argent."
+  },
+  "protestant": {
+   "mot": "Protestant",
+   "def": "Chrétien qui suit les idées de Luther, de Calvin ou d’autres réformateurs, et ne reconnaît plus l’autorité du pape."
+  },
+  "reforme": {
+   "mot": "Réforme",
+   "def": "Mouvement religieux du XVIe siècle qui veut revenir à la Bible et qui donne naissance aux Églises protestantes."
+  },
+  "concile": {
+   "mot": "Concile",
+   "def": "Assemblée d’évêques qui décide des règles et des croyances de l’Église."
+  },
+  "edit": {
+   "mot": "Édit",
+   "def": "Loi du roi sur un sujet précis."
+  }
+ },
+ "reperes": [
+  {
+   "date": "Vers 1454",
+   "texte": "Gutenberg imprime la Bible à Mayence"
+  },
+  {
+   "date": "1517",
+   "texte": "Luther critique les indulgences"
+  },
+  {
+   "date": "1545-1563",
+   "texte": "Concile de Trente"
+  },
+  {
+   "date": "1562-1598",
+   "texte": "Guerres de Religion en France"
+  },
+  {
+   "date": "1598",
+   "texte": "Édit de Nantes"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une nouvelle façon de penser",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au XVe siècle, en Italie puis dans toute l’Europe, des savants redécouvrent les textes grecs et latins. ==Les partisans de l’[[humanisme|humanisme]] pensent que l’être humain peut progresser grâce à l’éducation.== **Érasme**, né aux Pays-Bas, voyage, enseigne et écrit à toute l’Europe. **Léonard de Vinci** est peintre, mais aussi ingénieur et passionné d’anatomie."
+    },
+    {
+     "type": "p",
+     "texte": "Leurs idées circulent vite grâce à une invention. Vers **1454**, à Mayence, **Gutenberg** imprime une Bible. ==Avec l’[[imprimerie|imprimerie]], les livres deviennent plus nombreux et moins chers, et les idées voyagent plus vite.== Avant 1500, des millions de livres sortent déjà des presses."
+    },
+    {
+     "type": "p",
+     "texte": "Observer et vérifier devient une méthode. En 1543, **Copernic** affirme que la Terre tourne autour du Soleil. **Galilée** le confirme avec sa lunette, mais l’Église le condamne en **1633**."
+    }
+   ]
+  },
+  {
+   "titre": "L’unité des chrétiens se brise",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Beaucoup de chrétiens ont peur de l’enfer. L’Église propose des [[indulgences|indulgence]], et l’argent récolté sert à construire la basilique Saint-Pierre de Rome. En **1517**, **Luther** proteste dans **95 thèses**. ==Pour Luther, seule la foi sauve le croyant, et seule la Bible dit la vérité : ni le pape ni l’argent n’y changent rien.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "L’affaire de la porte",
+     "texte": "On raconte que Luther cloua ses 95 thèses sur la porte de l’église de Wittenberg, le 31 octobre 1517. La scène est célèbre, mais Luther n’en parle jamais lui-même. Ce qui est sûr, c’est qu’il les envoya à son évêque et qu’elles furent imprimées, traduites et lues dans toute l’Allemagne en quelques semaines.",
+     "fiabilite": "Les historiens ne sont pas d’accord sur la porte."
+    },
+    {
+     "type": "p",
+     "texte": "Le pape l’exclut de l’Église, mais des princes allemands le soutiennent. En français, **Jean Calvin** poursuit cette [[Réforme|reforme]] à Genève. En Angleterre, en **1534**, le roi **Henri VIII** rompt avec le pape, qui refuse d’annuler son mariage. ==Vers 1550, l’Europe de l’Ouest est divisée entre catholiques et [[protestants|protestant]].=="
+    },
+    {
+     "type": "figure",
+     "titre": "Les lieux de la rupture",
+     "src": "assets/lecons/5e/reformes.svg",
+     "alt": "Carte. Wittenberg et Worms, lieux de Luther ; Genève, ville de Calvin ; Londres, où règne Henri VIII ; Rome et Trente, pour la réponse catholique ; Mayence, ville de Gutenberg.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#B4531A",
+       "texte": "Luther"
+      },
+      {
+       "couleur": "#2F5FA8",
+       "texte": "Calvin"
+      },
+      {
+       "couleur": "#6B2A63",
+       "texte": "Henri VIII"
+      },
+      {
+       "couleur": "#8A6D00",
+       "texte": "Église catholique"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’Église catholique réagit. Au [[concile|concile]] de **Trente**, de 1545 à 1563, elle réaffirme ses croyances, corrige certains abus et décide de mieux former les prêtres."
+    },
+    {
+     "type": "tableau",
+     "titre": "Catholiques et protestants",
+     "colonnes": [
+      "Catholiques",
+      "Protestants"
+     ],
+     "lignes": [
+      [
+       "Qui fait autorité ?",
+       "La Bible, l’Église et le pape",
+       "La Bible seule"
+      ],
+      [
+       "Langue du culte",
+       "Latin",
+       "Langue du pays"
+      ],
+      [
+       "Qui dirige la prière ?",
+       "Un prêtre, non marié",
+       "Un pasteur, qui peut se marier"
+      ],
+      [
+       "La Vierge et les saints",
+       "On les prie",
+       "On ne les prie pas"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "La France déchirée",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En France, une minorité devient protestante : on les appelle les **huguenots**. De **1562** à **1598**, huit guerres opposent catholiques et protestants. ==Les guerres de Religion ne sont pas seulement religieuses : de grandes familles nobles se disputent aussi le pouvoir.== Dans la nuit du **24 août 1572**, à Paris, la **Saint-Barthélemy**, des milliers de protestants sont massacrés."
+    },
+    {
+     "type": "p",
+     "texte": "**Henri IV**, chef des protestants, devient roi en 1589. Pour être accepté, il se fait catholique. En **1598**, il signe l’[[édit|edit]] de Nantes. ==L’édit de Nantes permet aux protestants de pratiquer leur religion dans certains lieux et leur donne les mêmes droits qu’aux catholiques.== Ce n’est pas encore l’égalité des religions, mais c’est la paix."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Grâce à l’édit de Nantes, la tolérance l’a emporté.",
+     "verdict": "Pour un temps seulement.",
+     "texte": "En **1685**, Louis XIV révoque l’édit, c’est-à-dire qu’il l’annule. Le culte protestant est interdit. Malgré l’interdiction de partir, plus de cent mille protestants fuient vers l’Angleterre, la Hollande ou la Prusse."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’**humanisme** place l’être humain au centre ; l’**imprimerie** diffuse les idées nouvelles.",
+  "En **1517**, **Luther** critique l’Église. La **Réforme** donne naissance aux Églises protestantes.",
+  "L’Église catholique répond au **concile de Trente**.",
+  "En France, les **guerres de Religion** durent de 1562 à 1598. L’**édit de Nantes** ramène la paix ; Louis XIV l’annule en **1685**."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce qui aide les idées de Luther à se répandre ?",
+   "reponses": [
+    "La boussole",
+    "L’imprimerie",
+    "Le concile de Trente"
+   ],
+   "bonne": 1,
+   "explication": "Ses textes sont imprimés, traduits et lus dans toute l’Allemagne en quelques semaines."
+  },
+  {
+   "question": "Que critique Luther en 1517 ?",
+   "reponses": [
+    "Les indulgences",
+    "La traduction de la Bible",
+    "L’imprimerie"
+   ],
+   "bonne": 0,
+   "explication": "Pour lui, le pardon de Dieu ne s’achète pas."
+  },
+  {
+   "question": "Qui dirige la réforme à Genève ?",
+   "reponses": [
+    "Érasme",
+    "Henri VIII",
+    "Jean Calvin"
+   ],
+   "bonne": 2,
+   "explication": "Il est français et a dû quitter la France."
+  },
+  {
+   "question": "Que permet l’édit de Nantes ?",
+   "reponses": [
+    "Il interdit le protestantisme",
+    "Il autorise le culte protestant dans certains lieux",
+    "Il oblige le roi à devenir protestant"
+   ],
+   "bonne": 1,
+   "explication": "Signé par Henri IV en 1598, il met fin aux guerres de Religion."
+  }
+ ],
+ "ecrire": "Tu es imprimeur à Mayence en 1517. On te propose d’imprimer les thèses de Luther. Explique en dix lignes ce que tu décides, et les risques que tu prends.",
+ "evenements": [
+  "5e_25",
+  "5e_27",
+  "5e_29",
+  "5e_30",
+  "5e_31",
+  "5e_32",
+  "5e_33",
+  "5e_35"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Transformations de l’Europe et ouverture sur le monde aux XVIe et XVIIe siècles ».",
+  "Martin Luther, Les 95 thèses (1517) ; édit de Nantes (1598).",
+  "Image d’ouverture : Martin Luther, par Lucas Cranach l’Ancien, 1528 (domaine public)."
+ ]
+}

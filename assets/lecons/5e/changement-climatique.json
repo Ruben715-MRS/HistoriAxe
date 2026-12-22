@@ -1,0 +1,286 @@
+{
+ "id": "changement-climatique",
+ "classe": "5e",
+ "matiere": "geographie",
+ "theme": "L’environnement, du local au planétaire",
+ "titre": "Le changement climatique et ses effets",
+ "resume": "La planète se réchauffe à cause des activités humaines, et les plus pauvres sont souvent les plus touchés.",
+ "question": "Qui réchauffe la planète, et qui en subit les effets ?",
+ "accroche": "À **Soulac-sur-Mer**, en Gironde, un immeuble a été construit en 1967 à 200 mètres de l’océan. Les habitants l’avaient appelé **Le Signal**. En 2014, il a fallu l’évacuer : l’eau n’était plus qu’à une vingtaine de mètres. En 2023, on l’a démoli. Ce rivage-là reculait déjà. Mais que se passera-t-il quand la mer montera plus vite ?",
+ "mots": {
+  "climat": {
+   "mot": "Climat",
+   "def": "Ensemble des températures, des pluies et des vents d’une région, observés sur au moins trente ans."
+  },
+  "serre": {
+   "mot": "Effet de serre",
+   "def": "Phénomène naturel : des gaz de l’atmosphère retiennent la chaleur du Soleil. Quand ils augmentent, la Terre se réchauffe."
+  },
+  "ges": {
+   "mot": "Gaz à effet de serre",
+   "def": "Gaz qui retiennent la chaleur, comme le CO2 (dioxyde de carbone) ou le méthane."
+  },
+  "giec": {
+   "mot": "Giec",
+   "def": "Groupe de scientifiques du monde entier, créé par l’ONU en 1988, qui résume ce que l’on sait sur le climat."
+  },
+  "refugie": {
+   "mot": "Déplacé climatique",
+   "def": "Personne obligée de quitter son lieu de vie à cause d’une sécheresse, d’une tempête ou de la montée des eaux."
+  },
+  "attenuation": {
+   "mot": "Atténuation",
+   "def": "Actions pour réduire les gaz à effet de serre, donc limiter le réchauffement."
+  },
+  "adaptation": {
+   "mot": "Adaptation",
+   "def": "Actions pour vivre avec les effets du changement climatique : digues, arbres en ville, nouvelles cultures."
+  }
+ },
+ "reperes": [
+  {
+   "date": "+1,4 °C",
+   "texte": "température moyenne de la Terre en 2025, par rapport à la fin du XIXe siècle"
+  },
+  {
+   "date": "39 milliards",
+   "texte": "de tonnes de CO2 rejetées en 2025"
+  },
+  {
+   "date": "1988",
+   "texte": "Création du Giec"
+  },
+  {
+   "date": "2015",
+   "texte": "Accord de Paris sur le climat"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une planète qui se réchauffe",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Il fait froid cette semaine ? Cela ne dit rien du [[climat|climat]] : la météo change chaque jour, le climat s’observe sur des dizaines d’années. ==La température moyenne de la Terre a augmenté d’environ 1,4 °C depuis la fin du XIXe siècle.== L’année 2024 a été la plus chaude jamais mesurée, avec 1,5 °C de plus."
+    },
+    {
+     "type": "p",
+     "texte": "L’[[effet de serre|serre]] est naturel, et utile : sans lui, il ferait −18 °C en moyenne sur Terre. Mais en brûlant du charbon, du pétrole et du gaz, et en abattant des forêts, nous ajoutons des [[gaz à effet de serre|ges]]. ==Les scientifiques du [[Giec|giec]] sont formels : ce sont les activités humaines qui réchauffent la planète.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le climat a toujours changé, ce n’est donc pas nous.",
+     "verdict": "Faux.",
+     "texte": "Le climat a bien changé dans le passé, mais en général sur des milliers d’années. Cette fois, tout va beaucoup plus vite, et les savants savent mesurer la part du Soleil, des volcans et des humains : la nôtre explique presque tout."
+    }
+   ]
+  },
+  {
+   "titre": "Des responsabilités inégales",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Tous les pays ne rejettent pas autant de CO2. ==La Chine rejette le plus de CO2 au total, mais un Américain en rejette bien plus qu’un Chinois, et cent fois plus qu’un Tchadien.== Il faut aussi penser au passé : l’Europe et les États-Unis en rejettent depuis le XIXe siècle."
+    },
+    {
+     "type": "barres",
+     "titre": "Le CO2 rejeté par habitant en 2025, en tonnes",
+     "lignes": [
+      {
+       "nom": "Qatar",
+       "valeur": 31.5
+      },
+      {
+       "nom": "États-Unis",
+       "valeur": 14.5
+      },
+      {
+       "nom": "Chine",
+       "valeur": 8.8
+      },
+      {
+       "nom": "Allemagne",
+       "valeur": 6.8
+      },
+      {
+       "nom": "Monde",
+       "valeur": 4.7
+      },
+      {
+       "nom": "France",
+       "valeur": 3.8
+      },
+      {
+       "nom": "Inde",
+       "valeur": 2.2
+      },
+      {
+       "nom": "Nigeria",
+       "valeur": 0.6
+      },
+      {
+       "nom": "Tchad",
+       "valeur": 0.1
+      }
+     ],
+     "source": "Source : Global Carbon Budget."
+    },
+    {
+     "type": "figure",
+     "titre": "Le CO2 rejeté par habitant dans le monde",
+     "src": "assets/lecons/5e/co2.svg",
+     "alt": "Carte du monde. Les rejets par habitant sont les plus élevés en Amérique du Nord, en Russie, en Australie et dans les pays du Golfe ; ils sont très faibles en Afrique.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Source : Global Carbon Budget, 2025. En tonnes par habitant et par an.",
+     "cle": [
+      {
+       "couleur": "#F9E1DC",
+       "texte": "Moins de 1"
+      },
+      {
+       "couleur": "#EFB3A8",
+       "texte": "1 à 3"
+      },
+      {
+       "couleur": "#D97B6C",
+       "texte": "3 à 6"
+      },
+      {
+       "couleur": "#B0463B",
+       "texte": "6 à 12"
+      },
+      {
+       "couleur": "#731F1B",
+       "texte": "12 et plus"
+      },
+      {
+       "couleur": "#D5D8DC",
+       "texte": "Pas de données"
+      }
+     ],
+     "questions": [
+      [
+       "Quel continent rejette le moins de CO2 par habitant ?",
+       "L’Afrique, alors qu’elle est très touchée par les sécheresses."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Des effets déjà visibles",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les glaciers fondent, les canicules et les pluies violentes sont plus fréquentes, le niveau des mers monte d’environ 4 millimètres par an. ==Le changement climatique touche toute la planète, mais les habitants les plus pauvres ont moins de moyens pour s’en protéger.== Des familles doivent partir : on parle de [[déplacés climatiques|refugie]]."
+    },
+    {
+     "type": "p",
+     "texte": "Dans l’océan Pacifique, l’archipel de **Tuvalu** dépasse à peine la mer de quelques mètres. Ses habitants cherchent à protéger leurs îles, mais l’**Australie** a accepté d’en accueillir chaque année quelques centaines."
+    },
+    {
+     "type": "p",
+     "texte": "La France n’est pas à l’abri : canicules, incendies de forêt, sécheresses, neige plus rare dans les Alpes et côtes qui reculent."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un village français qui déménage",
+     "texte": "À Saint-Pierre-et-Miquelon, archipel français près du Canada, le village de Miquelon est posé au ras de l’eau, entre deux baies. Ses quelque 600 habitants ont choisi de le reconstruire un peu plus loin, sur une hauteur. Les premières maisons ont été habitées à l’automne 2026. C’est le premier village de France déplacé pour cette raison.",
+     "fiabilite": "Projet autorisé en juillet 2025."
+    }
+   ]
+  },
+  {
+   "titre": "Agir : limiter et s’adapter",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **2015**, presque tous les pays du monde ont adopté l’**accord de Paris** : rester bien en dessous de 2 °C de réchauffement, et si possible à 1,5 °C. ==Pour agir, il faut à la fois réduire les gaz à effet de serre, c’est l’[[atténuation|attenuation]], et se préparer aux effets, c’est l’[[adaptation|adaptation]].=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux façons d’agir",
+     "colonnes": [
+      "Atténuation",
+      "Adaptation"
+     ],
+     "lignes": [
+      [
+       "Un pays",
+       "Fermer les centrales à charbon",
+       "Prévoir des plans canicule"
+      ],
+      [
+       "Une ville",
+       "Créer des pistes cyclables",
+       "Planter des arbres pour l’ombre"
+      ],
+      [
+       "Une famille",
+       "Isoler sa maison",
+       "Récupérer l’eau de pluie"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Chaque dixième de degré compte. Il n’est pas « trop tard » : moins on réchauffe, plus les effets seront limités."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La Terre s’est réchauffée d’environ **1,4 °C** à cause des **activités humaines**.",
+  "Les rejets de **CO2** sont très inégaux : les pays riches et la Chine en sont les premiers responsables.",
+  "Les effets sont mondiaux (canicules, montée des mers, sécheresses), mais les **plus pauvres** sont les plus fragiles.",
+  "On agit de deux façons : **atténuation** (moins de gaz) et **adaptation** (se préparer)."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle est la différence entre météo et climat ?",
+   "reponses": [
+    "Aucune",
+    "Le climat s’observe sur au moins trente ans",
+    "La météo concerne seulement la mer"
+   ],
+   "bonne": 1,
+   "explication": "Un hiver froid ne contredit donc pas le réchauffement."
+  },
+  {
+   "question": "Qu’est-ce qui réchauffe la planète aujourd’hui ?",
+   "reponses": [
+    "Les activités humaines",
+    "Les volcans",
+    "Le Soleil"
+   ],
+   "bonne": 0,
+   "explication": "Nous brûlons des énergies fossiles et abattons des forêts."
+  },
+  {
+   "question": "Planter des arbres en ville pour avoir de l’ombre, c’est surtout…",
+   "reponses": [
+    "du gaspillage",
+    "de la prévision météo",
+    "de l’adaptation"
+   ],
+   "bonne": 2,
+   "explication": "On se prépare à vivre avec des étés plus chauds."
+  },
+  {
+   "question": "Que prévoit l’accord de Paris, en 2015 ?",
+   "reponses": [
+    "Interdire les voitures",
+    "Rester bien en dessous de 2 °C de réchauffement",
+    "Déplacer les villages du littoral"
+   ],
+   "bonne": 1,
+   "explication": "Presque tous les pays du monde l’ont adopté."
+  }
+ ],
+ "ecrire": "Rédige en dix lignes une lettre au maire de ta commune : propose une action d’atténuation et une action d’adaptation, et explique pourquoi elles sont utiles.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « L’environnement, du local au planétaire ».",
+  "Copernicus (températures) ; Global Carbon Budget 2025 (CO2) ; Giec, 6e rapport d’évaluation."
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "id": "solidarite",
+ "classe": "5e",
+ "matiere": "emc",
+ "theme": "Égalité, fraternité et solidarité",
+ "titre": "La solidarité, du collège au monde",
+ "resume": "Impôts, Sécurité sociale, associations : comment une société prend soin de tous.",
+ "question": "Pourquoi, et comment, s’entraider quand on ne se connaît pas ?",
+ "accroche": "Hugo s’est cassé le bras au sport. Radio, plâtre, contrôle : la facture est de plusieurs centaines d’euros. Ses parents n’en paient qu’une petite partie. Qui paie le reste ? Des millions de personnes qui n’ont jamais entendu parler de lui.",
+ "mots": {
+  "solidarite": {
+   "mot": "Solidarité",
+   "def": "Aide organisée entre les membres d’une société. Chacun donne selon ses moyens et reçoit selon ses besoins."
+  },
+  "fraternite": {
+   "mot": "Fraternité",
+   "def": "Lien qui pousse à se sentir responsable les uns des autres. C’est le troisième mot de la devise de la République."
+  },
+  "impot": {
+   "mot": "Impôt",
+   "def": "Somme versée par les habitants et les entreprises pour payer les services utiles à tous : écoles, hôpitaux, police, routes."
+  },
+  "cotisation": {
+   "mot": "Cotisation sociale",
+   "def": "Part du salaire versée à la Sécurité sociale pour couvrir la maladie, la retraite ou la naissance d’un enfant."
+  },
+  "equite": {
+   "mot": "Équité",
+   "def": "Donner plus à ceux qui ont moins, pour que tous aient les mêmes chances."
+  },
+  "association": {
+   "mot": "Association",
+   "def": "Groupe de personnes qui s’unissent pour un but commun, sans chercher à gagner de l’argent."
+  },
+  "ong": {
+   "mot": "ONG",
+   "def": "Organisation non gouvernementale : association qui agit souvent dans plusieurs pays, sans dépendre d’un État."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1945",
+   "texte": "Création de la Sécurité sociale"
+  },
+  {
+   "date": "1985",
+   "texte": "Coluche lance les Restos du cœur"
+  },
+  {
+   "date": "2004",
+   "texte": "Loi de modernisation de la sécurité civile"
+  },
+  {
+   "date": "2005",
+   "texte": "Loi pour l’égalité des droits des personnes handicapées"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "La solidarité, un principe de la République",
+   "blocs": [
+    {
+     "type": "citation",
+     "texte": "La France est une République indivisible, laïque, démocratique et sociale.",
+     "source": "Constitution de 1958, article 1er"
+    },
+    {
+     "type": "p",
+     "texte": "« Sociale » : ce mot veut dire que l’État doit veiller à ce que chacun puisse vivre dignement. ==La [[solidarité|solidarite]] met en pratique la [[fraternité|fraternite]], le troisième mot de notre devise.== Ce n’est pas la même chose que la charité : la charité est un geste libre ; la solidarité est organisée, et elle donne des droits."
+    },
+    {
+     "type": "p",
+     "texte": "Aider tout le monde de la même façon ne suffit pas toujours. Un élève malvoyant a besoin de textes agrandis, un autre non. ==L’[[équité|equite]], c’est donner plus à ceux qui en ont besoin, pour arriver à une vraie égalité.== C’est l’esprit de la loi de **2005** sur le handicap, ou des bourses du collège."
+    }
+   ]
+  },
+  {
+   "titre": "Tous ensemble : l’impôt et la Sécurité sociale",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Ton collège, ses professeurs, les livres, la cantine : tout cela coûte cher, et tes parents n’en paient qu’une petite partie. ==L’[[impôt|impot]] permet de payer ensemble les services dont tout le monde a besoin.== Ceux qui gagnent plus paient en général davantage."
+    },
+    {
+     "type": "tableau",
+     "titre": "Qui s’occupe de quoi ?",
+     "colonnes": [
+      "Exemples"
+     ],
+     "lignes": [
+      [
+       "La commune",
+       "Écoles, cantines, aide aux habitants en difficulté"
+      ],
+      [
+       "Le département",
+       "Collèges, aide aux personnes âgées et handicapées"
+      ],
+      [
+       "La région",
+       "Lycées, trains régionaux"
+      ],
+      [
+       "L’État",
+       "Professeurs, police, justice, hôpitaux"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En **1945**, juste après la guerre, la France crée la **Sécurité sociale**. Chacun verse des [[cotisations|cotisation]] sur son salaire. ==Avec la Sécurité sociale, les bien-portants paient pour les malades, et ceux qui travaillent paient pour les retraités.== C’est elle qui a remboursé le plâtre d’Hugo. En 5e, c’est aussi grâce à elle que la vaccination contre les papillomavirus (HPV) est proposée gratuitement au collège."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Je ne suis jamais malade, donc je paie pour rien.",
+     "verdict": "Faux.",
+     "texte": "Personne ne sait à l’avance qui aura un accident ou une maladie grave. Chacun cotise quand il le peut, et chacun sera aidé quand il en aura besoin. C’est le principe de l’assurance, appliqué à tout un pays."
+    }
+   ]
+  },
+  {
+   "titre": "S’engager soi-même",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’État ne fait pas tout. Des millions de bénévoles agissent dans des [[associations|association]] : aide aux devoirs, repas, visites aux malades, protection de la nature."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une phrase à la radio",
+     "texte": "Le 26 septembre 1985, l’humoriste **Coluche** lance à la radio une « petite idée » : ouvrir un restaurant gratuit pour ceux qui ont faim. L’hiver suivant, les Restos du cœur servent déjà des millions de repas. Coluche pensait que cela ne durerait pas. Quarante ans plus tard, ils existent toujours, parce que la pauvreté existe toujours.",
+     "fiabilite": "L’enregistrement de l’émission a été conservé."
+    },
+    {
+     "type": "p",
+     "texte": "Donner son sang est possible à partir de 18 ans. Mais à ton âge, on peut déjà apprendre les gestes qui sauvent, aider un camarade, participer à une collecte ou devenir délégué. ==En cas d’accident ou de catastrophe, chaque citoyen a un rôle : se protéger, alerter les secours et aider sans se mettre en danger.== La loi de **2004** sur la sécurité civile le rappelle."
+    },
+    {
+     "type": "cas",
+     "titre": "Une collecte pour Mayotte",
+     "texte": "Après le cyclone Chido, en décembre 2024, une classe de 5e veut aider les élèves de Mayotte. Certains proposent d’envoyer des vêtements, d’autres de récolter de l’argent.",
+     "question": "Quelle est la meilleure idée ?",
+     "reponse": "Les associations demandent en général de l’argent : il arrive vite et sert à acheter sur place ce qui manque vraiment. Des cartons de vêtements coûtent cher à transporter et ne correspondent pas toujours aux besoins. Le mieux est de demander d’abord à une association reconnue."
+    }
+   ]
+  },
+  {
+   "titre": "Une solidarité sans frontières",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La solidarité dépasse les frontières. L’**Union européenne** aide ses régions les plus pauvres et envoie des secours après les catastrophes. L’**ONU** nourrit des réfugiés et vaccine des enfants. Des [[ONG|ong]], comme la Croix-Rouge ou Médecins sans frontières, interviennent dans les pays en guerre. ==La solidarité existe à toutes les échelles : la classe, la commune, le pays, l’Europe et le monde.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La **solidarité** est une aide **organisée**, qui donne des droits. Elle met en pratique la **fraternité**.",
+  "L’**impôt** et la **Sécurité sociale** (créée en **1945**) permettent de partager les dépenses et les risques.",
+  "Les **associations** et les citoyens agissent aussi, par le bénévolat et les dons.",
+  "La solidarité existe à **toutes les échelles**, du collège au monde entier."
+ ],
+ "quiz": [
+  {
+   "question": "À quoi sert l’impôt ?",
+   "reponses": [
+    "À payer les services utiles à tous",
+    "À enrichir les ministres",
+    "À payer seulement l’armée"
+   ],
+   "bonne": 0,
+   "explication": "Écoles, hôpitaux, routes, police : tout le monde en profite."
+  },
+  {
+   "question": "Quand la Sécurité sociale est-elle créée ?",
+   "reponses": [
+    "En 1789",
+    "En 2004",
+    "En 1945"
+   ],
+   "bonne": 2,
+   "explication": "Juste après la Seconde Guerre mondiale."
+  },
+  {
+   "question": "Qu’est-ce que l’équité ?",
+   "reponses": [
+    "Donner exactement la même chose à tous",
+    "Donner plus à ceux qui en ont besoin",
+    "Donner seulement à ses amis"
+   ],
+   "bonne": 1,
+   "explication": "Par exemple, des textes agrandis pour un élève malvoyant."
+  },
+  {
+   "question": "Quelle collectivité s’occupe des collèges ?",
+   "reponses": [
+    "Le département",
+    "La commune",
+    "La région"
+   ],
+   "bonne": 0,
+   "explication": "La commune gère les écoles, la région les lycées."
+  }
+ ],
+ "ecrire": "Présente en dix lignes une association de ta commune : son but, ses actions, et une façon pour un collégien de l’aider.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique (BO n° 24 du 13 juin 2024) et livret Éduscol de 5e.",
+  "Constitution du 4 octobre 1958, article 1er ; ordonnances d’octobre 1945 sur la Sécurité sociale ; loi du 13 août 2004 de modernisation de la sécurité civile.",
+  "Ministère de la Santé (vaccination contre les HPV au collège)."
+ ]
+}

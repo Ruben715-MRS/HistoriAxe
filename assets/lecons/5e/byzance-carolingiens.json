@@ -1,0 +1,265 @@
+{
+ "id": "byzance-carolingiens",
+ "classe": "5e",
+ "matiere": "histoire",
+ "theme": "Chrétientés et islam (VIe-XIIIe siècle), des mondes en contact",
+ "titre": "Byzance et l’Europe carolingienne",
+ "resume": "Deux empires chrétiens se disent héritiers de Rome, puis s’éloignent l’un de l’autre.",
+ "question": "Comment deux empires chrétiens peuvent-ils se dire, tous les deux, héritiers de Rome ?",
+ "accroche": "Rome, **25 décembre 800**. Dans la basilique Saint-Pierre, le pape Léon III pose une couronne sur la tête de Charlemagne, le roi des Francs. La foule l’acclame comme empereur. Il y a pourtant un problème : l’Empire romain a déjà une souveraine, l’impératrice Irène. Elle règne à **Constantinople**, à plus de 1 300 kilomètres de là.",
+ "image": {
+  "src": "assets/lecons/5e/justinien.jpg",
+  "alt": "Mosaïque : l’empereur Justinien couronné, la tête entourée d’une auréole"
+ },
+ "mots": {
+  "byzantin": {
+   "mot": "Empire byzantin",
+   "def": "Nom donné plus tard par les historiens à l’Empire romain d’Orient, qui dure jusqu’en 1453. Il vient de Byzance, l’ancien nom de Constantinople."
+  },
+  "basileus": {
+   "mot": "Basileus",
+   "def": "Titre de l’empereur byzantin (« roi » en grec). Il commande l’armée, fait les lois et protège l’Église."
+  },
+  "patriarche": {
+   "mot": "Patriarche",
+   "def": "Chef de l’Église de Constantinople. Il est choisi avec l’accord du basileus."
+  },
+  "comte": {
+   "mot": "Comte",
+   "def": "Homme de confiance de l’empereur, chargé de gouverner un territoire, le comté : il rend la justice, lève les impôts et réunit les soldats."
+  },
+  "missi": {
+   "mot": "Missi dominici",
+   "def": "« Envoyés du maître » en latin. Ils vont souvent par deux, un comte et un évêque, pour surveiller les comtes."
+  },
+  "schisme": {
+   "mot": "Schisme",
+   "def": "Séparation entre deux groupes d’une même religion."
+  }
+ },
+ "reperes": [
+  {
+   "date": "527-565",
+   "texte": "Justinien règne à Constantinople"
+  },
+  {
+   "date": "800",
+   "texte": "Charlemagne est couronné empereur à Rome"
+  },
+  {
+   "date": "843",
+   "texte": "Traité de Verdun : l’empire de Charlemagne est partagé en trois"
+  },
+  {
+   "date": "1054",
+   "texte": "Schisme entre les Églises de Rome et de Constantinople"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Byzance, l’Empire romain qui n’est pas tombé",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **476**, le dernier empereur romain d’Occident est renversé. À l’est, ==l’Empire romain continue pendant près de mille ans : nous l’appelons l’[[Empire byzantin|byzantin]].== Ses habitants, eux, se disent « Romains », même s’ils parlent surtout grec."
+    },
+    {
+     "type": "p",
+     "texte": "Son souverain porte le titre de [[basileus|basileus]]. ==Le basileus est à la fois chef de l’armée, juge suprême et protecteur de l’Église : on le considère comme le représentant de Dieu sur Terre.== Il a aussi son mot à dire sur le choix du [[patriarche|patriarche]]."
+    },
+    {
+     "type": "p",
+     "texte": "**Justinien** veut rendre à l’Empire sa grandeur. Ses armées reprennent l’Afrique du Nord et l’Italie. Il fait rassembler les lois romaines dans un code et construire l’immense église **Sainte-Sophie**. Mais ==au VIIe siècle, les conquêtes arabes enlèvent à Byzance la Syrie et l’Égypte.=="
+    },
+    {
+     "type": "figure",
+     "titre": "L’empire de Justinien à sa mort, en 565",
+     "src": "assets/lecons/5e/byzance-565.svg",
+     "alt": "Carte de la Méditerranée. Les territoires hérités vont des Balkans à l’Égypte ; les territoires reconquis sont l’Italie, l’Afrique du Nord et le sud de l’Espagne.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#A15597",
+       "texte": "Territoires hérités"
+      },
+      {
+       "couleur": "#DE9ED3",
+       "texte": "Territoires reconquis"
+      }
+     ]
+    },
+    {
+     "type": "figure",
+     "titre": "Un empereur en mosaïque",
+     "src": "assets/lecons/5e/justinien.jpg",
+     "alt": "Mosaïque : Justinien porte une couronne de perles et un manteau pourpre fermé par une grande broche ; une auréole entoure sa tête.",
+     "credit": "Domaine public.",
+     "legende": "Justinien, détail d’une mosaïque de l’église Saint-Vital de Ravenne (Italie), vers 547.",
+     "questions": [
+      [
+       "Quels objets montrent que Justinien est empereur ?",
+       "Sa couronne ornée de perles, son manteau pourpre (la couleur des empereurs) et la grande broche qui le ferme."
+      ],
+      [
+       "Que signifie le cercle autour de sa tête ?",
+       "C’est une auréole, comme pour les saints : son pouvoir est présenté comme sacré, voulu par Dieu."
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une émeute au stade",
+     "texte": "En 532, à Constantinople, les supporters des courses de chars, les Bleus et les Verts, se révoltent ensemble au cri de « Nika ! » (« Sois vainqueur ! »). Une partie de la ville brûle. Justinien pense à fuir. Selon Procope, l’impératrice **Théodora** refuse : mieux vaut mourir en impératrice que vivre en fugitive. Justinien reste, et la révolte est écrasée dans le sang.",
+     "fiabilite": "Raconté par Procope, un auteur de l’époque. Les mots exacts de Théodora ne sont pas sûrs."
+    }
+   ]
+  },
+  {
+   "titre": "Charlemagne, un empereur en Occident",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Charlemagne** devient roi des Francs en **768**. En trente ans de guerres, il soumet les Lombards d’Italie, les Saxons et les Bavarois. ==Charlemagne domine une grande partie de l’Europe occidentale et impose le christianisme aux peuples vaincus.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le jour de Noël **800**, le pape le couronne empereur. Le titre, disparu en Occident depuis 476, renaît. ==Le couronnement de 800 profite aux deux : le pape obtient un protecteur puissant, Charlemagne un pouvoir béni par Dieu.=="
+    },
+    {
+     "type": "figure",
+     "titre": "L’empire de Charlemagne à sa mort, en 814",
+     "src": "assets/lecons/5e/carolingien-814.svg",
+     "alt": "Carte de l’Europe. L’empire va du nord de l’Espagne à l’Allemagne et jusqu’à Rome ; Aix-la-Chapelle est au centre, Constantinople loin à l’est.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "cle": [
+      {
+       "couleur": "#7E97BD",
+       "texte": "Empire carolingien"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Comment diriger un territoire aussi vaste ? Depuis son palais d’**Aix-la-Chapelle**, l’empereur envoie ses ordres écrits aux [[comtes|comte]]. Les [[missi dominici|missi]] vérifient sur place qu’ils obéissent."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Charlemagne a inventé l’école.",
+     "verdict": "Faux.",
+     "texte": "Il y avait déjà des écoles dans l’Antiquité. Mais en 789, Charlemagne demande aux évêques et aux monastères d’en ouvrir, surtout pour former des prêtres qui savent bien lire le latin. La légende vient de là."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un éléphant à Aix-la-Chapelle",
+     "texte": "En 802, un drôle de voyageur arrive à la cour : **Abul-Abbas**, un éléphant offert par le calife de Bagdad, **Haroun al-Rachid**. Le cadeau est aussi un message : le calife et l’empereur ont les mêmes rivaux, et des souverains musulman et chrétien peuvent être en bons termes.",
+     "fiabilite": "Attesté par les Annales royales des Francs."
+    }
+   ]
+  },
+  {
+   "titre": "Deux mondes chrétiens qui s’éloignent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’empire de Charlemagne ne lui survit pas longtemps. En **843**, à **Verdun**, ses trois petits-fils se le partagent. ==Le partage de Verdun fait naître à l’ouest un royaume qui deviendra la France, et à l’est un royaume qui deviendra l’Allemagne.== Byzance, elle, reste debout."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux empereurs chrétiens",
+     "colonnes": [
+      "Basileus",
+      "Empereur carolingien"
+     ],
+     "lignes": [
+      [
+       "Capitale",
+       "Constantinople",
+       "Aix-la-Chapelle"
+      ],
+      [
+       "Langue de l’Église",
+       "Grec",
+       "Latin"
+      ],
+      [
+       "Chef religieux",
+       "Patriarche",
+       "Pape, à Rome"
+      ],
+      [
+       "Durée de l’empire",
+       "Jusqu’en 1453",
+       "Partagé dès 843"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les chrétiens d’Orient et d’Occident ne parlent pas la même langue et n’ont plus tout à fait les mêmes pratiques. En **1054**, le représentant du pape et le patriarche s’excluent l’un l’autre de l’Église : c’est le [[schisme|schisme]]. ==La rupture entre catholiques et orthodoxes est lente : elle ne devient profonde qu’en 1204, quand des croisés venus d’Occident pillent Constantinople.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Après 476, l’Empire romain continue en Orient : c’est l’**Empire byzantin**, dirigé par le **basileus**.",
+  "En **800**, **Charlemagne** devient empereur en Occident avec l’appui du pape. Son empire est partagé en **843**.",
+  "Dans les deux empires, le pouvoir s’appuie sur la **religion chrétienne**.",
+  "Les deux chrétientés s’éloignent : catholiques et orthodoxes se séparent à partir de **1054**."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle est la capitale de l’Empire byzantin ?",
+   "reponses": [
+    "Rome",
+    "Constantinople",
+    "Aix-la-Chapelle"
+   ],
+   "bonne": 1,
+   "explication": "Fondée par l’empereur Constantin en 330, elle s’appelle aujourd’hui Istanbul."
+  },
+  {
+   "question": "Qui couronne Charlemagne en 800 ?",
+   "reponses": [
+    "Le pape Léon III",
+    "Le basileus",
+    "Le patriarche"
+   ],
+   "bonne": 0,
+   "explication": "Le pape gagne un protecteur, Charlemagne un titre béni par Dieu."
+  },
+  {
+   "question": "À quoi servent les missi dominici ?",
+   "reponses": [
+    "À convertir les Saxons",
+    "À élire l’empereur",
+    "À surveiller les comtes"
+   ],
+   "bonne": 2,
+   "explication": "Ces « envoyés du maître » vérifient que les ordres de l’empereur sont appliqués."
+  },
+  {
+   "question": "Que se passe-t-il en 843 ?",
+   "reponses": [
+    "Le schisme entre les Églises",
+    "Le partage de l’empire de Charlemagne",
+    "La mort de Justinien"
+   ],
+   "bonne": 1,
+   "explication": "Ses trois petits-fils se partagent l’empire à Verdun."
+  }
+ ],
+ "ecrire": "Raconte en dix lignes le couronnement de Charlemagne, du point de vue d’un envoyé byzantin présent dans l’église. Est-il content ? Pourquoi ?",
+ "evenements": [
+  "5e_1",
+  "5e_2",
+  "5e_7",
+  "5e_8",
+  "5e_9",
+  "5e_12"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Chrétientés et islam (VIe-XIIIe siècle), des mondes en contact ».",
+  "Annales royales des Francs, année 802 ; Procope, Histoire des guerres."
+ ]
+}

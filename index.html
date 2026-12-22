@@ -2046,6 +2046,37 @@
         </div>
         <article id="recit-article" class="recit-article" lang="fr"></article>
     </div>
+    <!-- ÉCRANS : LEÇONS (voir js/app/lecons.js) : la classe et ses trois matières, puis la leçon (cahier ou cartes) -->
+    <div id="screen-classe" class="list-screen hidden">
+        <button class="back-btn" onclick="classeBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" id="classe-title" data-i18n-ignore="rempli par js/app/lecons.js : le nom de la classe">Classe</h2>
+        <div class="segmented classe-tabs" role="tablist" aria-label="Matières" data-i18n-attr="aria-label:lecons.tabs_aria" onkeydown="classeTabsKey(event)">
+            <button type="button" role="tab" id="classe-tab-histoire" aria-controls="classe-list" onclick="classeSetMatiere('histoire')" data-i18n="lecons.matiere_histoire">Histoire</button>
+            <button type="button" role="tab" id="classe-tab-geographie" aria-controls="classe-list" onclick="classeSetMatiere('geographie')" data-i18n="lecons.matiere_geographie">Géographie</button>
+            <button type="button" role="tab" id="classe-tab-emc" aria-controls="classe-list" onclick="classeSetMatiere('emc')" data-i18n="lecons.matiere_emc">EMC</button>
+        </div>
+        <div id="classe-list" class="classe-list" role="tabpanel"></div>
+    </div>
+    <div id="screen-lecon" class="list-screen lecon-screen hidden" onscroll="leconOnScroll()">
+        <div class="lecon-bar">
+            <button type="button" class="lecon-bar-btn" onclick="leconBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+            <div class="lecon-vues" role="group" aria-label="Affichage de la leçon" data-i18n-attr="aria-label:lecons.views_aria">
+                <button type="button" id="lecon-vue-cahier" onclick="leconSetVue('cahier')" data-i18n="lecons.view_notebook">Cahier</button>
+                <button type="button" id="lecon-vue-cartes" onclick="leconSetVue('cartes')" data-i18n="lecons.view_cards">Cartes</button>
+            </div>
+            <button type="button" class="lecon-bar-btn lecon-size-btn" onclick="leconCycleSize()" aria-label="Taille du texte" data-i18n-attr="aria-label:recits.text_size" title="Taille du texte" data-i18n-ignore="symbole typographique">Aa</button>
+        </div>
+        <article id="lecon-cahier" class="lecon-cahier" lang="fr"></article>
+        <div id="lecon-cartes" class="lecon-cartes hidden">
+            <div class="lecon-progres" aria-hidden="true"><span id="lecon-progres-fill"></span></div>
+            <div id="lecon-carte" class="lecon-carte" tabindex="-1" lang="fr"></div>
+            <div class="lecon-carte-nav">
+                <button type="button" id="lecon-carte-prev" class="btn btn-secondary" onclick="leconGoCarte(-1)" aria-label="Carte précédente" data-i18n-attr="aria-label:lecons.prev_card">‹</button>
+                <span id="lecon-carte-n" class="lecon-carte-n" role="status"></span>
+                <button type="button" id="lecon-carte-next" class="btn" onclick="leconGoCarte(1)" data-i18n="lecons.next_card">Suivant ›</button>
+            </div>
+        </div>
+    </div>
     <div id="recit-fiche" class="recit-fiche hidden" role="dialog" aria-modal="true" aria-labelledby="recit-fiche-title">
         <div class="recit-fiche-backdrop"></div>
         <div class="recit-fiche-sheet">
@@ -3711,6 +3742,8 @@
             </div>
             <!-- « Lire le récit » (premier des trois boutons : récit, carte, Grande Frise, du plus court au plus long) : un bouton par récit qui raconte cet événement (renderModalRecitButtons, js/app/recits.js). -->
             <div id="modal-recit-row" class="modal-recit-row hidden"></div>
+            <!-- « Lire la leçon » : un bouton par leçon de classe qui raconte cet événement (renderModalLeconButtons, js/app/lecons.js) -->
+            <div id="modal-lecon-row" class="modal-recit-row hidden"></div>
             <div id="modal-map-row" class="modal-map-row hidden">
                 <button type="button" class="btn btn-secondary" id="modal-map-btn"
                     data-i18n="atlas.see_on_map">📍 Voir sur la carte</button>
@@ -4743,6 +4776,8 @@
     <script src="js/autoNextCore.js"></script>
     <script src="js/app/autoscroll.js"></script>
     <script src="js/app/recits.js"></script>
+    <script src="js/leconsCore.js"></script>
+    <script src="js/app/lecons.js"></script>
     <script src="js/suggestionsCore.js"></script>
     <script src="js/app/suggestions.js"></script>
     <script src="js/app/game-start.js"></script>

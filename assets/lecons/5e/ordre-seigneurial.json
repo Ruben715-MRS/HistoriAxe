@@ -1,0 +1,213 @@
+{
+ "id": "ordre-seigneurial",
+ "classe": "5e",
+ "matiere": "histoire",
+ "theme": "Société, Église et pouvoir politique dans l’Occident féodal (XIe-XVe siècle)",
+ "titre": "L’ordre seigneurial : dominer les campagnes",
+ "resume": "Au Moyen Âge, neuf personnes sur dix vivent de la terre, sous l’autorité d’un seigneur et de l’Église.",
+ "question": "Comment les seigneurs et l’Église dominent-ils les paysans ?",
+ "accroche": "**1158**, à Prisches, un village du nord de la France. Le seigneur fait écrire un texte. Il y fixe ce que chaque famille lui doit et promet de ne pas demander davantage. Pour les villageois, c’est une victoire : jusque-là, le seigneur pouvait réclamer ce qu’il voulait. Pourquoi avait-il tant de pouvoir, et pourquoi accepte-t-il d’en lâcher un peu ?",
+ "mots": {
+  "seigneurie": {
+   "mot": "Seigneurie",
+   "def": "Terres et habitants sur lesquels un seigneur exerce son pouvoir : il y perçoit des taxes et y rend la justice."
+  },
+  "tenure": {
+   "mot": "Tenure",
+   "def": "Parcelle confiée par le seigneur à une famille de paysans, en échange de taxes et de travail."
+  },
+  "corvee": {
+   "mot": "Corvée",
+   "def": "Travail gratuit que les paysans doivent au seigneur : labourer ses terres, réparer un chemin, rentrer les foins."
+  },
+  "ban": {
+   "mot": "Banalités",
+   "def": "Taxes payées pour utiliser le moulin, le four ou le pressoir du seigneur, qui sont obligatoires."
+  },
+  "serf": {
+   "mot": "Serf",
+   "def": "Paysan non libre. Il est attaché à un seigneur et doit payer des taxes humiliantes, par exemple pour se marier hors de la seigneurie."
+  },
+  "dime": {
+   "mot": "Dîme",
+   "def": "Part des récoltes, environ un dixième, versée à l’Église."
+  },
+  "charte": {
+   "mot": "Charte de franchises",
+   "def": "Texte par lequel un seigneur accorde des droits aux habitants et fixe leurs taxes par écrit."
+  }
+ },
+ "reperes": [
+  {
+   "date": "XIe-XIIIe siècle",
+   "texte": "Grands défrichements : la population double environ"
+  },
+  {
+   "date": "1075",
+   "texte": "Le pape Grégoire VII réforme l’Église"
+  },
+  {
+   "date": "1158",
+   "texte": "Charte de franchises de Prisches"
+  },
+  {
+   "date": "1358",
+   "texte": "Grande Jacquerie, révolte paysanne au nord de Paris"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Le seigneur, maître de la terre",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Vers l’an mille, le roi est loin et peu obéi. Le vrai pouvoir est au village, dans le **château**. ==La [[seigneurie|seigneurie]] donne au seigneur la terre, les taxes et le droit de juger les habitants.=="
+    },
+    {
+     "type": "p",
+     "texte": "Elle se divise en deux. La **réserve** est la partie que le seigneur garde pour lui. Le reste est découpé en [[tenures|tenure]], confiées aux familles paysannes. ==En échange de leur tenure, les paysans donnent une part de la récolte ou de l’argent, et font des [[corvées|corvee]].=="
+    },
+    {
+     "type": "figure",
+     "titre": "Le plan d’une seigneurie",
+     "src": "assets/lecons/5e/seigneurie.svg",
+     "alt": "Schéma : un château sur une butte, la réserve du seigneur, les tenures en bandes étroites, un village autour de son église, un moulin au bord de la rivière et une forêt.",
+     "credit": "Schéma : HistoriAxe. C’est un modèle, chaque seigneurie est différente.",
+     "questions": [
+      [
+       "Pourquoi le moulin rapporte-t-il de l’argent au seigneur ?",
+       "Les paysans sont obligés d’y moudre leur grain et paient une taxe à chaque fois : ce sont les banalités."
+      ],
+      [
+       "Quels lieux montrent le pouvoir ? Lesquels servent à produire ?",
+       "Le château et l’église montrent le pouvoir. Les champs, le moulin et la forêt servent à produire."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Pour moudre leur blé ou cuire leur pain, ils doivent utiliser le moulin et le four du seigneur, et payer : ce sont les [[banalités|ban]]. S’ils ont un procès, c’est lui le juge. Il les protège aussi : en cas d’attaque, on se réfugie derrière ses murs."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Au Moyen Âge, tous les paysans étaient des serfs.",
+     "verdict": "Faux.",
+     "texte": "La plupart des paysans sont libres : ils peuvent partir et transmettre leurs biens. Les [[serfs|serf]] sont une minorité, et leur nombre diminue après l’an mille. Mais libres ou serfs, presque tous dépendent d’un seigneur."
+    }
+   ]
+  },
+  {
+   "titre": "L’Église, présente partout",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Baptême, mariage, enterrement : le curé accompagne chaque moment de la vie. Les cloches rythment la journée, les fêtes des saints rythment l’année. ==La paroisse, avec son église et son cimetière, est le cœur du village.=="
+    },
+    {
+     "type": "p",
+     "texte": "==L’Église est aussi un très grand seigneur : les évêques et les monastères possèdent des terres et perçoivent des taxes.== Tous les paysans lui versent la [[dîme|dime]]. En retour, elle prie pour le salut des âmes, aide les pauvres et tient des écoles."
+    },
+    {
+     "type": "p",
+     "texte": "Au XIe siècle, le pape **Grégoire VII** veut une Église plus indépendante des rois et des seigneurs, avec des prêtres mieux formés et non mariés : c’est la **réforme grégorienne**. Les nobles eux-mêmes sont priés de ne pas se battre certains jours et d’épargner les pauvres."
+    }
+   ]
+  },
+  {
+   "titre": "Des campagnes qui changent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Entre le XIe et le XIIIe siècle, la population double environ. Il faut la nourrir : on abat des forêts, on assèche des marais. ==Les grands défrichements agrandissent les champs et font naître des villages nouveaux.== Leurs noms sont encore sur nos cartes : Villeneuve, Neuville, Les Essarts (« terres défrichées »)."
+    },
+    {
+     "type": "p",
+     "texte": "Les outils progressent aussi : la **charrue** retourne mieux les terres lourdes, le moulin à eau se répand. Vers 1086, une enquête du roi d’Angleterre en compte déjà environ 6 000 dans son royaume."
+    },
+    {
+     "type": "p",
+     "texte": "Pour attirer ou garder des habitants, des seigneurs acceptent de limiter leurs exigences. ==Les [[chartes de franchises|charte]] fixent les taxes par écrit et protègent les villageois contre les demandes imprévues.== Les villageois ont su s’unir pour les obtenir."
+    },
+    {
+     "type": "anecdote",
+     "titre": "D’où vient ton nom ?",
+     "texte": "Avant l’an mille, un paysan ne porte qu’un prénom. Mais dans un village plus peuplé, il y a vite cinq Jean ! À partir du XIIe siècle, on ajoute un surnom, qui passe aux enfants : le métier (Lefèvre, le forgeron), le lieu (Dupont, Dubois), l’allure (Leroux, Petit) ou le prénom du père (Martin).",
+     "fiabilite": "Les historiens suivent ce changement dans les chartes et les listes d’impôts."
+    },
+    {
+     "type": "p",
+     "texte": "Au XIVe siècle, les malheurs s’accumulent : famine en 1315, **peste** à partir de 1347, guerre. En **1358**, au nord de Paris, des paysans révoltés attaquent les châteaux. Cette **Jacquerie** est écrasée en deux semaines. Les révoltes restent pourtant rares : le plus souvent, on négocie."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Environ neuf personnes sur dix sont des **paysans** et vivent dans une **seigneurie**.",
+  "Le seigneur a la terre, perçoit des **taxes**, exige des **corvées** et rend la **justice**.",
+  "L’**Église** encadre la vie des habitants et possède elle aussi de grandes seigneuries.",
+  "Du XIe au XIIIe siècle, les **défrichements** nourrissent une population plus nombreuse, et des **chartes** limitent le pouvoir des seigneurs."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce qu’une tenure ?",
+   "reponses": [
+    "Le vêtement du seigneur",
+    "Une terre confiée à une famille de paysans",
+    "Une taxe sur le moulin"
+   ],
+   "bonne": 1,
+   "explication": "La famille la cultive en échange de taxes et de corvées."
+  },
+  {
+   "question": "Les banalités, ce sont…",
+   "reponses": [
+    "des taxes pour utiliser le four ou le moulin",
+    "des fêtes de village",
+    "des prières obligatoires"
+   ],
+   "bonne": 0,
+   "explication": "Le moulin, le four et le pressoir du seigneur sont obligatoires et payants."
+  },
+  {
+   "question": "À qui les paysans versent-ils la dîme ?",
+   "reponses": [
+    "Au roi",
+    "Au seigneur",
+    "À l’Église"
+   ],
+   "bonne": 2,
+   "explication": "Elle représente environ un dixième de la récolte."
+  },
+  {
+   "question": "Que veut dire « Les Essarts » ?",
+   "reponses": [
+    "Un village fortifié",
+    "Des terres défrichées",
+    "Un marché"
+   ],
+   "bonne": 1,
+   "explication": "Le nom garde la trace des grands défrichements."
+  },
+  {
+   "question": "Pourquoi un seigneur accorde-t-il une charte ?",
+   "reponses": [
+    "Pour attirer et garder des habitants",
+    "Parce que le pape l’y oblige",
+    "Pour agrandir son château"
+   ],
+   "bonne": 0,
+   "explication": "Des paysans plus nombreux et plus satisfaits rapportent davantage."
+  }
+ ],
+ "ecrire": "Rédige en dix lignes la demande que des villageois adressent à leur seigneur pour obtenir une charte. Utilise les mots tenure, corvée et banalités.",
+ "evenements": [
+  "5e_13",
+  "5e_15",
+  "5e_21"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Société, Église et pouvoir politique dans l’Occident féodal (XIe-XVe siècle) ».",
+  "Charte de Prisches (1158) ; Domesday Book (1086)."
+ ]
+}

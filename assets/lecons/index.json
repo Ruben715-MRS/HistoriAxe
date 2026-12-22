@@ -1,0 +1,223 @@
+{
+  "lecons": [
+    {
+      "id": "byzance-carolingiens",
+      "classe": "5e",
+      "matiere": "histoire",
+      "theme": "Chrétientés et islam (VIe-XIIIe siècle), des mondes en contact",
+      "titre": "Byzance et l’Europe carolingienne",
+      "resume": "Deux empires chrétiens se disent héritiers de Rome, puis s’éloignent l’un de l’autre.",
+      "minutes": 5,
+      "evenements": [
+        "5e_1",
+        "5e_2",
+        "5e_7",
+        "5e_8",
+        "5e_9",
+        "5e_12"
+      ]
+    },
+    {
+      "id": "islam-bagdad",
+      "classe": "5e",
+      "matiere": "histoire",
+      "theme": "Chrétientés et islam (VIe-XIIIe siècle), des mondes en contact",
+      "titre": "De la naissance de l’islam à la prise de Bagdad",
+      "resume": "Une religion, un immense empire puis plusieurs : pouvoirs, sociétés et cultures du monde musulman.",
+      "minutes": 5,
+      "evenements": [
+        "5e_3",
+        "5e_4",
+        "5e_5",
+        "5e_6",
+        "5e_10",
+        "5e_11"
+      ]
+    },
+    {
+      "id": "ordre-seigneurial",
+      "classe": "5e",
+      "matiere": "histoire",
+      "theme": "Société, Église et pouvoir politique dans l’Occident féodal (XIe-XVe siècle)",
+      "titre": "L’ordre seigneurial : dominer les campagnes",
+      "resume": "Au Moyen Âge, neuf personnes sur dix vivent de la terre, sous l’autorité d’un seigneur et de l’Église.",
+      "minutes": 4,
+      "evenements": [
+        "5e_13",
+        "5e_15",
+        "5e_21"
+      ]
+    },
+    {
+      "id": "societe-urbaine",
+      "classe": "5e",
+      "matiere": "histoire",
+      "theme": "Société, Église et pouvoir politique dans l’Occident féodal (XIe-XVe siècle)",
+      "titre": "Une nouvelle société urbaine",
+      "resume": "À partir du XIIe siècle, les villes grandissent. On y commerce, on y étudie, on y gagne des libertés.",
+      "minutes": 5,
+      "evenements": [
+        "5e_16",
+        "5e_19",
+        "5e_21"
+      ]
+    },
+    {
+      "id": "etat-monarchique",
+      "classe": "5e",
+      "matiere": "histoire",
+      "theme": "Société, Église et pouvoir politique dans l’Occident féodal (XIe-XVe siècle)",
+      "titre": "L’affirmation de l’État monarchique",
+      "resume": "Comment les Capétiens puis les Valois, d’abord peu puissants, deviennent les vrais maîtres du royaume.",
+      "minutes": 5,
+      "evenements": [
+        "5e_13",
+        "5e_14",
+        "5e_17",
+        "5e_18",
+        "5e_20",
+        "5e_22",
+        "5e_23"
+      ]
+    },
+    {
+      "id": "charles-quint-soliman",
+      "classe": "5e",
+      "matiere": "histoire",
+      "theme": "Transformations de l’Europe et ouverture sur le monde aux XVIe et XVIIe siècles",
+      "titre": "Le monde au temps de Charles Quint et Soliman",
+      "resume": "Deux empires se partagent la Méditerranée pendant que les Européens s’élancent sur les océans.",
+      "minutes": 5,
+      "evenements": [
+        "5e_23",
+        "5e_24",
+        "5e_26",
+        "5e_28"
+      ]
+    },
+    {
+      "id": "humanisme-reformes",
+      "classe": "5e",
+      "matiere": "histoire",
+      "theme": "Transformations de l’Europe et ouverture sur le monde aux XVIe et XVIIe siècles",
+      "titre": "Humanisme, réformes et conflits religieux",
+      "resume": "De nouvelles idées circulent grâce à l’imprimerie. Les chrétiens d’Occident se divisent.",
+      "minutes": 4,
+      "evenements": [
+        "5e_25",
+        "5e_27",
+        "5e_29",
+        "5e_30",
+        "5e_31",
+        "5e_32",
+        "5e_33",
+        "5e_35"
+      ]
+    },
+    {
+      "id": "roi-absolu",
+      "classe": "5e",
+      "matiere": "histoire",
+      "theme": "Transformations de l’Europe et ouverture sur le monde aux XVIe et XVIIe siècles",
+      "titre": "Du prince de la Renaissance au roi absolu",
+      "resume": "François Ier, Henri IV, Louis XIV : trois rois, trois façons d’imposer leur autorité.",
+      "minutes": 4,
+      "evenements": [
+        "5e_32",
+        "5e_34",
+        "5e_35",
+        "5e_36"
+      ]
+    },
+    {
+      "id": "croissance-demographique",
+      "classe": "5e",
+      "matiere": "geographie",
+      "theme": "La question démographique et l’inégal développement",
+      "titre": "La croissance démographique et ses effets",
+      "resume": "Nous sommes plus de 8 milliards. Étude de cas au Nigeria et en Inde.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "richesse-pauvrete",
+      "classe": "5e",
+      "matiere": "geographie",
+      "theme": "La question démographique et l’inégal développement",
+      "titre": "Richesse et pauvreté dans le monde",
+      "resume": "Mesurer les inégalités, des continents jusqu’aux quartiers d’une même ville.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "energie-eau",
+      "classe": "5e",
+      "matiere": "geographie",
+      "theme": "Des ressources limitées, à gérer et à renouveler",
+      "titre": "L’énergie et l’eau : des ressources à ménager",
+      "resume": "Le Nil partagé entre plusieurs pays, et un monde qui dépend encore du pétrole.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "alimentation",
+      "classe": "5e",
+      "matiere": "geographie",
+      "theme": "Des ressources limitées, à gérer et à renouveler",
+      "titre": "L’alimentation : nourrir l’humanité",
+      "resume": "La Terre produit assez pour tous, et pourtant des centaines de millions de personnes ont faim.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "changement-climatique",
+      "classe": "5e",
+      "matiere": "geographie",
+      "theme": "L’environnement, du local au planétaire",
+      "titre": "Le changement climatique et ses effets",
+      "resume": "La planète se réchauffe à cause des activités humaines, et les plus pauvres sont souvent les plus touchés.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "risques",
+      "classe": "5e",
+      "matiere": "geographie",
+      "theme": "L’environnement, du local au planétaire",
+      "titre": "Prévenir les risques et s’y adapter",
+      "resume": "Pourquoi une même catastrophe peut faire quelques victimes ici et des milliers ailleurs.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "egalite-femmes-hommes",
+      "classe": "5e",
+      "matiere": "emc",
+      "theme": "Égalité, fraternité et solidarité",
+      "titre": "Agir pour l’égalité entre les femmes et les hommes",
+      "resume": "Des droits gagnés un par un, et des inégalités qui demeurent.",
+      "minutes": 3,
+      "evenements": []
+    },
+    {
+      "id": "discriminations-harcelement",
+      "classe": "5e",
+      "matiere": "emc",
+      "theme": "Égalité, fraternité et solidarité",
+      "titre": "Refuser les discriminations et le harcèlement",
+      "resume": "Reconnaître une discrimination ou un harcèlement, savoir ce que dit la loi et à qui parler.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "solidarite",
+      "classe": "5e",
+      "matiere": "emc",
+      "theme": "Égalité, fraternité et solidarité",
+      "titre": "La solidarité, du collège au monde",
+      "resume": "Impôts, Sécurité sociale, associations : comment une société prend soin de tous.",
+      "minutes": 5,
+      "evenements": []
+    }
+  ]
+}

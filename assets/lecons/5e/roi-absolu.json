@@ -1,0 +1,215 @@
+{
+ "id": "roi-absolu",
+ "classe": "5e",
+ "matiere": "histoire",
+ "theme": "Transformations de l’Europe et ouverture sur le monde aux XVIe et XVIIe siècles",
+ "titre": "Du prince de la Renaissance au roi absolu",
+ "resume": "François Ier, Henri IV, Louis XIV : trois rois, trois façons d’imposer leur autorité.",
+ "question": "Comment le pouvoir du roi de France devient-il « absolu », et l’est-il vraiment ?",
+ "accroche": "**17 août 1661**. Nicolas Fouquet, ministre des Finances, reçoit le jeune **Louis XIV** dans son château neuf de Vaux-le-Vicomte. Jets d’eau, comédie de Molière, feu d’artifice : la fête est trop belle. Un ministre plus brillant que son roi ? Moins de trois semaines plus tard, Fouquet est arrêté par un certain **d’Artagnan**. Il ne sortira jamais de prison.",
+ "image": {
+  "src": "assets/portraits/pan_fr_louis14.jpg",
+  "alt": "Portrait de Louis XIV debout, en grand manteau bleu et blanc"
+ },
+ "mots": {
+  "renaissance": {
+   "mot": "Renaissance",
+   "def": "Période des XVe et XVIe siècles où les artistes et les savants s’inspirent de l’Antiquité. Elle commence en Italie."
+  },
+  "mecene": {
+   "mot": "Mécène",
+   "def": "Personne riche et puissante qui aide les artistes en leur passant des commandes."
+  },
+  "absolue": {
+   "mot": "Monarchie absolue",
+   "def": "Régime dans lequel le roi détient tous les pouvoirs : il fait les lois, dirige la justice et l’armée. Il dit tenir son pouvoir de Dieu seul."
+  },
+  "fronde": {
+   "mot": "Fronde",
+   "def": "Révolte de juges, de nobles et d’une partie des Parisiens contre le pouvoir royal, de 1648 à 1653."
+  },
+  "intendant": {
+   "mot": "Intendant",
+   "def": "Envoyé du roi dans une province. Il surveille la justice, la police et les finances, et peut être renvoyé à tout moment."
+  },
+  "courtisan": {
+   "mot": "Courtisan",
+   "def": "Noble qui vit près du roi, à la cour, et cherche à lui plaire."
+  },
+  "privilege": {
+   "mot": "Privilège",
+   "def": "Droit particulier réservé à une personne, un groupe, une ville ou une province."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1515-1547",
+   "texte": "Règne de François Ier"
+  },
+  {
+   "date": "1589-1610",
+   "texte": "Règne d’Henri IV"
+  },
+  {
+   "date": "1648-1653",
+   "texte": "La Fronde"
+  },
+  {
+   "date": "1661-1715",
+   "texte": "Règne personnel de Louis XIV"
+  },
+  {
+   "date": "1682",
+   "texte": "La cour s’installe à Versailles"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "François Ier, un roi de la Renaissance",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**François Ier** devient roi en **1515**, à 20 ans. Il rapporte de ses guerres en Italie le goût de la [[Renaissance|renaissance]]. ==François Ier est un [[mécène|mecene]] : il invite Léonard de Vinci en France et fait bâtir Chambord pour montrer sa puissance.== Sa cour, plusieurs milliers de personnes, voyage avec lui de château en château."
+    },
+    {
+     "type": "p",
+     "texte": "Il renforce aussi l’État. En **1539**, l’ordonnance de **Villers-Cotterêts** impose le français, et non plus le latin, dans les actes officiels. ==François Ier gouverne au milieu des nobles : il se présente comme le premier d’entre eux.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Un roi puissant peut faire tout ce qu’il veut.",
+     "verdict": "Non, même François Ier.",
+     "texte": "Il doit respecter les lois du royaume, discuter avec les parlements et trouver de l’argent. En 1525, il est même battu et capturé à Pavie par l’armée de Charles Quint, et passe un an en prison à Madrid."
+    }
+   ]
+  },
+  {
+   "titre": "Henri IV, le roi de la réconciliation",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En 1589, **Henri IV** hérite d’un royaume ruiné par les guerres de Religion. ==Henri IV rétablit la paix avec l’édit de Nantes, en **1598**, puis remet en ordre les finances avec son ministre **Sully**.== Il préfère convaincre et négocier, mais sait aussi se faire obéir."
+    },
+    {
+     "type": "p",
+     "texte": "Le **14 mai 1610**, il est assassiné à Paris par Ravaillac, un catholique qui le juge trop favorable aux protestants. Sous son fils **Louis XIII**, le cardinal de **Richelieu** combat les nobles qui désobéissent et envoie des [[intendants|intendant]] dans les provinces."
+    }
+   ]
+  },
+  {
+   "titre": "Louis XIV, le Roi-Soleil",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Louis XIV** devient roi à 4 ans. Enfant, il doit fuir Paris pendant la [[Fronde|fronde]] : il ne l’oubliera pas. En **1661**, à 22 ans, il annonce qu’il gouvernera sans Premier ministre. ==Dans la [[monarchie absolue|absolue]], le roi décide seul : il fait les lois, dirige la justice et l’armée, et dit tenir son pouvoir de Dieu.=="
+    },
+    {
+     "type": "p",
+     "texte": "Il a de bons serviteurs, comme **Colbert** pour l’économie et **Vauban** pour les fortifications. En **1682**, la cour s’installe à **Versailles**. ==À Versailles, les grands nobles deviennent des [[courtisans|courtisan]] : occupés à plaire au roi, ils ne se révoltent plus.== Lever, repas, coucher : la vie du roi est un spectacle réglé à la minute."
+    },
+    {
+     "type": "figure",
+     "titre": "Un portrait pour impressionner",
+     "src": "assets/portraits/pan_fr_louis14.jpg",
+     "alt": "Louis XIV debout, en manteau de sacre bleu à fleurs de lys, doublé de fourrure blanche. Il tient un sceptre appuyé comme une canne et porte une épée ; sa couronne est posée près de lui.",
+     "credit": "Domaine public.",
+     "legende": "Louis XIV en costume de sacre, par Hyacinthe Rigaud, 1701.",
+     "questions": [
+      [
+       "Quels objets du pouvoir reconnais-tu ?",
+       "La couronne, le sceptre, l’épée et le grand manteau de sacre bleu semé de fleurs de lys, l’emblème des rois de France."
+      ],
+      [
+       "Le roi a 63 ans sur ce tableau. Que veut montrer le peintre ?",
+       "Un roi en pleine force : debout, jambes en avant, plus haut que nous. Le portrait montre moins l’homme que sa puissance."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Peintres, écrivains et musiciens célèbrent sa gloire. **Molière** joue devant lui, **Lully** compose pour lui. Son emblème est le soleil, autour duquel tout tourne."
+    }
+   ]
+  },
+  {
+   "titre": "Un pouvoir absolu, mais pas sans limites",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dans la réalité, le royaume est vaste et les lettres voyagent à cheval. Provinces, villes, nobles et clergé tiennent à leurs [[privilèges|privilege]]. ==Même absolu, le roi doit négocier avec les provinces et les nobles, et respecter les coutumes du royaume.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Louis XIV a dit : « L’État, c’est moi. »",
+     "verdict": "Sans doute jamais.",
+     "texte": "Aucun témoin de l’époque ne rapporte cette phrase. On cite au contraire ces mots, prononcés peu avant sa mort : « Je m’en vais, mais l’État demeurera toujours. » La nuance est grande : l’État est plus durable que le roi."
+    },
+    {
+     "type": "p",
+     "texte": "Cette gloire coûte cher. Les guerres se succèdent et les impôts augmentent. En **1685**, la révocation de l’édit de Nantes chasse des milliers de protestants. L’hiver glacial de **1709** provoque une terrible famine. Quand Louis XIV meurt en **1715**, après 72 ans de règne, le royaume est puissant, mais endetté et fatigué."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**François Ier** est un roi de la **Renaissance** : mécène, bâtisseur, entouré de nobles.",
+  "**Henri IV** ramène la paix après les guerres de Religion.",
+  "À partir de **1661**, **Louis XIV** gouverne seul : c’est la **monarchie absolue**. **Versailles** met en scène sa puissance et surveille les nobles.",
+  "En réalité, le pouvoir du roi a des **limites** : privilèges, coutumes, distances, manque d’argent."
+ ],
+ "quiz": [
+  {
+   "question": "Que décide l’ordonnance de Villers-Cotterêts, en 1539 ?",
+   "reponses": [
+    "Le français remplace le latin dans les actes officiels",
+    "La cour s’installe à Versailles",
+    "Le protestantisme est interdit"
+   ],
+   "bonne": 0,
+   "explication": "C’est une étape importante de l’histoire de notre langue."
+  },
+  {
+   "question": "Que fait Louis XIV en 1661 ?",
+   "reponses": [
+    "Il signe l’édit de Nantes",
+    "Il fuit Paris",
+    "Il décide de gouverner sans Premier ministre"
+   ],
+   "bonne": 2,
+   "explication": "Son ministre Mazarin vient de mourir."
+  },
+  {
+   "question": "Pourquoi le roi attire-t-il les nobles à Versailles ?",
+   "reponses": [
+    "Pour leur donner le pouvoir",
+    "Pour les surveiller et les occuper",
+    "Pour les protéger de la peste"
+   ],
+   "bonne": 1,
+   "explication": "Le souvenir de la Fronde l’a rendu méfiant."
+  },
+  {
+   "question": "Qu’est-ce qui limite le pouvoir du roi ?",
+   "reponses": [
+    "Les privilèges et les coutumes du royaume",
+    "Une Constitution",
+    "Le vote des Français"
+   ],
+   "bonne": 0,
+   "explication": "Il n’y a ni Constitution ni élections nationales à l’époque."
+  }
+ ],
+ "ecrire": "Compare en dix lignes la façon dont François Ier et Louis XIV montrent leur puissance. Trouve une ressemblance et une différence.",
+ "evenements": [
+  "5e_32",
+  "5e_34",
+  "5e_35",
+  "5e_36"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Transformations de l’Europe et ouverture sur le monde aux XVIe et XVIIe siècles ».",
+  "Marquis de Dangeau, Journal (août 1715), pour les derniers mots du roi.",
+  "Image d’ouverture et document : Louis XIV, par Hyacinthe Rigaud, 1701 (domaine public)."
+ ]
+}

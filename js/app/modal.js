@@ -339,6 +339,7 @@ function openModal(evt, context = null, keepHistory = false) {
     const fromGallery = !!(context && context.fromGallery);
     renderModalBiographyButton(evt, fromGallery);
     if (typeof renderModalRecitButtons === 'function') renderModalRecitButtons(evt);
+    if (typeof renderModalLeconButtons === 'function') renderModalLeconButtons(evt);
     // La galerie réunit ses deux boutons sous un même filet (voir CSS
     // .modal-content.from-gallery).
     const modalContent = document.querySelector('#modal-details .modal-content');

@@ -96,6 +96,19 @@ async function parcourirLesEcrans(page, surChaqueEcran) {
     await page.evaluate(() => { appSettings.portraitCollection = 'color'; settingsSave(appSettings); });
     await page.evaluate(() => { const ci = bdd.findIndex(c => (c.themes || []).length); selectedCategoryIndex = ci; selectedSubcategoryIndex = null; showScreen('screen-themes'); }); await surChaqueEcran('thèmes');
 
+    // Leçons : la classe de 5e, une leçon en cahier avec un quiz corrigé, « L'essentiel », puis les principales sortes de cartes.
+    await page.evaluate(() => openClasse('5e', 'screen-themes')); await page.waitForSelector('#classe-list .lecon-row');
+    for (const m of ['histoire', 'emc']) { await page.evaluate(x => classeSetMatiere(x), m); await surChaqueEcran('classe de 5e : ' + m); }
+    await page.evaluate(() => openLecon('changement-climatique', 'screen-classe', 'cahier'));
+    await page.waitForSelector('#lecon-cahier .lecon-quiz-btn');
+    await page.evaluate(() => document.querySelectorAll('#lecon-cahier .lecon-quiz-btn:last-of-type').forEach(b => b.click())); await surChaqueEcran('leçon : cahier, quiz corrigé');
+    await page.locator('.lecon-essentiel-btn').click(); await surChaqueEcran('leçon : l’essentiel');
+    await page.evaluate(() => leconSetVue('cartes'));
+    for (const type of ['couverture', 'essentiel', 'mot', 'fin']) {
+        await page.evaluate(x => { leconCarte = LeconsCore.cartes(leconCurrent).findIndex(c => c.type === x); renderLeconCarte(); const f = document.querySelector('.lecon-flip'); if (f) f.click(); }, type);
+        await surChaqueEcran('leçon : carte ' + type);
+    }
+
     await openThemeCard(page, 'thm_aut'); await surChaqueEcran('axes');
     await page.locator('#axes-continue-btn').click(); await surChaqueEcran('modes');
     await page.evaluate(() => openSelectionMode()); await surChaqueEcran('sélection');

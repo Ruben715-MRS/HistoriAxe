@@ -12,7 +12,7 @@
 // 'install' recharge tout depuis le réseau. Un pack de langue ou un texte
 // d'UI modifié qui ne s'affiche pas malgré un déploiement réussi est
 // généralement le signe que l'un de ces deux numéros n'a pas été incrémenté.
-const CACHE_VERSION = '1.4.667';
+const CACHE_VERSION = '1.4.668';
 const APP_SHELL_CACHE = `historiaxe-shell-v${CACHE_VERSION}`;
 const DATA_CACHE = 'historiaxe-data-v1.0.230';
 
@@ -32,6 +32,8 @@ const PORTRAIT_CACHE = 'historiaxe-portraits-v2';
 // aux mises à jour comme celui des portraits : un récit ouvert une fois reste lisible hors ligne. Contrairement aux
 // portraits, un récit peut être corrigé sous le même nom : on va donc au RÉSEAU d'abord, et le cache ne sert qu'hors ligne.
 const RECITS_CACHE = 'historiaxe-recits-v1';
+// Leçons (assets/lecons/) : même stratégie que les récits, dans leur propre cache.
+const LECONS_CACHE = 'historiaxe-lecons-v1';
 
 // Tailwind (css/tailwind.generated.css) et les polices Inter / Material
 // Symbols (css/fonts.css + assets/fonts/*) sont désormais compilées et
@@ -163,6 +165,8 @@ const APP_SHELL_FILES = [
     './js/autoNextCore.js',
     './js/app/autoscroll.js',
     './js/app/recits.js',
+    './js/leconsCore.js',
+    './js/app/lecons.js',
     './js/suggestionsCore.js',
     './js/app/suggestions.js',
     './js/app/game-start.js',
@@ -346,7 +350,7 @@ self.addEventListener('activate', (event) => {
         caches.keys().then((keys) => {
             return Promise.all(
                 keys.map((key) => {
-                    if (key !== APP_SHELL_CACHE && key !== DATA_CACHE && key !== PORTRAIT_CACHE && key !== RECITS_CACHE) {
+                    if (key !== APP_SHELL_CACHE && key !== DATA_CACHE && key !== PORTRAIT_CACHE && key !== RECITS_CACHE && key !== LECONS_CACHE) {
                         console.log('[SW] Removing old cache:', key);
                         return caches.delete(key);
                     }
@@ -388,10 +392,10 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Récits : réseau d'abord (une correction arrive tout de suite), le cache dédié en secours hors ligne.
-    if (url.pathname.includes('/assets/recits/')) {
+    // Récits et leçons : réseau d'abord (une correction arrive tout de suite), le cache dédié en secours hors ligne.
+    if (url.pathname.includes('/assets/recits/') || url.pathname.includes('/assets/lecons/')) {
         event.respondWith(
-            caches.open(RECITS_CACHE).then((cache) =>
+            caches.open(url.pathname.includes('/assets/lecons/') ? LECONS_CACHE : RECITS_CACHE).then((cache) =>
                 fetch(event.request).then((networkResponse) => {
                     if (networkResponse && networkResponse.status === 200) {
                         cache.put(event.request, networkResponse.clone());

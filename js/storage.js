@@ -89,6 +89,9 @@ const CHINESENEWYEAR_KEY = 'historiaxe_chinesenewyear_v1';
 const RECITS_KEY = 'historiaxe_recits_v1';
 // Taille du texte des récits : propre à l'appareil, hors de SYNC_KEYS.
 const RECITS_PREFS_KEY = 'historiaxe_recits_prefs_v1';
+// Leçons (js/app/lecons.js) : { lues: { <id>: date }, quiz: { <id>: { best, total } } }. Synchronisé : la fusion générique garde
+// l'union des leçons lues et le meilleur score de chaque quiz.
+const LECONS_KEY = 'historiaxe_lecons_v1';
 const GEOQUIZ_HISTORY_MAX = 50;
 // Ce que Clio sait du joueur ({ greetedDate, introSeen, last: { <événement>: <dernière phrase> } }) : propre à l'appareil,
 // hors de SYNC_KEYS — une salutation par jour et par appareil, pas par compte.
@@ -97,7 +100,7 @@ const CLIO_KEY = 'historiaxe_clio_v1';
 // Clés dont le contenu est envoyé/reçu par la synchronisation cloud
 // (api/_lib/sync.js) — progression de jeu uniquement, jamais les préférences
 // d'affichage (SETTINGS_KEY), qui restent propres à chaque appareil.
-const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, STREAK_REST_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, PHYSICAL_KEY, GEOMASTERY_KEY, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY, RECITS_KEY, DAILY_FIRST_ATTEMPT_KEY];
+const SYNC_KEYS = [SRS_KEY, PROGRESS_KEY, FAVORITES_KEY, CUSTOM_THEMES_KEY, CUSTOM_EVENTS_KEY, STREAK_KEY, STREAK_REST_KEY, GAMIFICATION_KEY, WEEKLY_CHALLENGE_STREAK_KEY, PATH_PROGRESS_KEY, REWARDS_KEY, TEAM_KEY, GEOQUIZ_KEY, PHYSICAL_KEY, GEOMASTERY_KEY, LEXICON_KEY, GEMARA_KEY, DICTGAME_KEY, ADVENT_KEY, HALLOWEEN_KEY, APRILFOOL_KEY, CHINESENEWYEAR_KEY, RECITS_KEY, LECONS_KEY, DAILY_FIRST_ATTEMPT_KEY];
 
 const DEFAULT_SETTINGS = {
     orientation: 'auto',
@@ -1234,6 +1237,7 @@ function resetAllGameData() {
     try { localStorage.removeItem(APRILFOOL_KEY); } catch (e) {}
     try { localStorage.removeItem(CHINESENEWYEAR_KEY); } catch (e) {}
     try { localStorage.removeItem(RECITS_KEY); } catch (e) {}
+    try { localStorage.removeItem(LECONS_KEY); } catch (e) {}
     try { localStorage.removeItem(DAILY_FIRST_ATTEMPT_KEY); } catch (e) {}
     try { localStorage.removeItem(RECITS_PREFS_KEY); } catch (e) {}
     try { localStorage.removeItem(GAMIFICATION_KEY); } catch (e) {}
