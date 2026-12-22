@@ -2,6 +2,7 @@
 // par façon de jouer, et chacun s'ouvre sur le même panneau (aperçu, règle, réglages du jeu, « Jouer »).
 
 const { test, expect, visibleScreen, launchGeoGame, reglageChip, openSalleDeJeux } = require('./fixtures');
+const GeoHubCore = require('../js/geoHubCore.js');
 
 test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {
@@ -101,10 +102,13 @@ test('onglet Géographie : le monde, les pays détaillés (la France en tête), 
     await expect(page.locator('#tab-geo')).toHaveAttribute('aria-current', 'page');
 });
 
-test('chaque façon de jouer de chaque territoire et de chaque thème ouvre son panneau, sans redemander le territoire', async ({ page }) => {
-    await page.evaluate(() => openGeoHub('screen-arcade'));
-    const ids = await page.evaluate(() => GeoHubCore.PAGES.map(p => p.id));
-    for (const id of ids) {
+// Un test par territoire ou thème : tous à la suite, ils dépassaient la minute accordée à un test sur les machines de GitHub.
+test('les pages vérifiées une à une ci-dessous sont bien toutes celles de l\'app', async ({ page }) => {
+    expect(await page.evaluate(() => GeoHubCore.PAGES.map(p => p.id))).toEqual(GeoHubCore.PAGES.map(p => p.id));
+});
+for (const { id } of GeoHubCore.PAGES) {
+    test(`chaque façon de jouer ouvre son panneau, sans redemander le territoire : ${id}`, async ({ page }) => {
+        await page.evaluate(() => openGeoHub('screen-arcade'));
         await page.evaluate(i => openGeoArea(i), id);
         const pills = page.locator('#geoarea-subjects .geoarea-pill[data-game]');
         const count = await pills.count();
@@ -117,8 +121,8 @@ test('chaque façon de jouer de chaque territoire et de chaque thème ouvre son 
             await page.keyboard.press('Escape');
             await expect(page.locator('#geolaunch-sheet')).toBeHidden();
         }
-    }
-});
+    });
+}
 
 test('un continent règle la zone : drapeaux d\'Afrique, puis « Retour » ramène à l\'Afrique', async ({ page }) => {
     await page.evaluate(() => openGeoHub('screen-arcade'));
