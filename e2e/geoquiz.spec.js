@@ -356,6 +356,10 @@ test('pays mystère : distance et direction à chaque proposition, nom inconnu o
     await expect(page.locator('#geoquiz-mystery')).toBeVisible();
     await expect(page.locator('#geoquiz-timer')).toBeHidden();
     await expect(page.locator('#geoquiz-mystery-tries')).toHaveText('Essai 1 sur 6');
+    // Tout nom proposé par la liste de suggestions est reconnu, y compris « Birmanie (Myanmar) » ; chaque moitié l'est aussi.
+    expect(await page.evaluate(() => [...document.querySelectorAll('#geoquiz-names option')].map(o => o.value)
+        .filter(n => (geoQuizCountryNamed(n) || {}).n !== n))).toEqual([]);
+    expect(await page.evaluate(() => ['Birmanie', 'Myanmar'].map(n => geoQuizCountryNamed(n).n))).toEqual(['Birmanie (Myanmar)', 'Birmanie (Myanmar)']);
     const names = await page.evaluate(() => {
         const q = geoQuizQuestions[geoQuizIndex];
         const others = geoQuizEveryCountry().filter(c => c.id !== q.target).slice(0, 8).map(c => c.n);

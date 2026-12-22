@@ -607,11 +607,12 @@ function geoQuizTypedSettle(ok, given) {
 
 // --- Pays mystère -------------------------------------------------------------------------------
 
-// Le pays qu'un nom désigne (le nom de l'Atlas ou celui entre parenthèses : « Myanmar »), sans accents ni tirets.
+// Le pays qu'un nom désigne, sans accents ni tirets : « Birmanie », « Myanmar », ou le nom complet que propose la liste de
+// suggestions, « Birmanie (Myanmar) ».
 function geoQuizCountryNamed(text) {
     if (!geoQuizNameIndex) {
         geoQuizNameIndex = new Map();
-        geoQuizEveryCountry().forEach(c => GeoQuizCore.acceptedAnswers(c.n, 'name').forEach(name => geoQuizNameIndex.set(GeoQuizCore.compact(name), c)));
+        geoQuizEveryCountry().forEach(c => [c.n].concat(GeoQuizCore.acceptedAnswers(c.n, 'name')).forEach(name => geoQuizNameIndex.set(GeoQuizCore.compact(name), c)));
     }
     return geoQuizNameIndex.get(GeoQuizCore.compact(text)) || null;
 }
