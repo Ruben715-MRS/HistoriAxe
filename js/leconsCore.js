@@ -7,7 +7,7 @@
 // Charte d'écriture : docs/lecons-charte.md. Aucune dépendance au DOM : testé par tests/leconsCore.test.js, qui vérifie aussi
 // chaque leçon publiée.
 //
-// Une leçon : { id, classe, matiere, theme, titre, resume, question, accroche, image?: { src, alt }, mots: { <id>: { mot, def } },
+// Une leçon : { id, classe, matiere, theme, titre, resume, question, accroche, image?: { src, alt, position? (cadrage, par exemple « 50% 0% ») }, mots: { <id>: { mot, def } },
 //   reperes: [{ date, texte }], parties: [{ titre, blocs: [...] }], retenir: [<texte>], quiz: [{ question, reponses, bonne,
 //   explication }], ecrire, evenements?: [<id d'événement de data/fr.json>], sources: [<texte>] }.
 // Un bloc : { type: 'p', texte } | { type: 'figure', titre, src, alt, credit, legende?, cle?: [{ couleur, texte }], questions?: [[q, r]] }
@@ -29,7 +29,7 @@
     var MATIERES = ['histoire', 'geographie', 'emc'];
     var BLOCK_TYPES = ['p', 'figure', 'anecdote', 'idee', 'cas', 'citation', 'tableau', 'barres'];
     // Les classes qui ont des leçons : le thème de l'app dont la carte ouvre l'écran de la classe.
-    var CLASSES = { thm_5e: '5e', thm_4e: '4e', thm_3e: '3e' };
+    var CLASSES = { col_6e: '6e', thm_5e: '5e', thm_4e: '4e', thm_3e: '3e' };
 
     // Les marques, de la plus englobante à la plus petite : un surlignage peut contenir du gras et des mots définis.
     var MARKS = [

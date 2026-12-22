@@ -1,0 +1,229 @@
+{
+ "id": "revolution-neolithique",
+ "classe": "6e",
+ "matiere": "histoire",
+ "theme": "La longue histoire de l’humanité et des migrations",
+ "titre": "La « révolution » néolithique",
+ "resume": "Il y a plus de 10 000 ans, des humains commencent à cultiver des plantes et à élever des animaux.",
+ "question": "Comment l’agriculture et l’élevage changent-ils la vie des humains ?",
+ "accroche": "**Çatalhöyük, dans la Turquie actuelle, il y a 9 000 ans**. Ici, pas de rues ! Les maisons sont collées les unes aux autres. Pour rentrer chez soi, on marche sur les toits, puis on descend par une échelle. Les murs sont en brique de terre. Plusieurs milliers de personnes vivent là toute l’année. Pour l’époque, c’est gigantesque.",
+ "mots": {
+  "neolithique": {
+   "mot": "Néolithique",
+   "def": "Dernière période de la préhistoire. Les humains y deviennent agriculteurs et éleveurs."
+  },
+  "sedentaire": {
+   "mot": "Sédentaire",
+   "def": "Personne qui vit toute l’année au même endroit."
+  },
+  "domestiquer": {
+   "mot": "Domestiquer",
+   "def": "Élever un animal sauvage ou cultiver une plante sauvage, génération après génération, jusqu’à les transformer."
+  },
+  "croissant": {
+   "mot": "Croissant fertile",
+   "def": "Région du Proche-Orient, en forme de croissant de lune, où l’agriculture commence très tôt."
+  },
+  "megalithe": {
+   "mot": "Mégalithe",
+   "def": "Monument fait de très grosses pierres : menhir, dolmen…"
+  },
+  "cereale": {
+   "mot": "Céréale",
+   "def": "Plante dont on mange les grains : blé, orge, riz, maïs…"
+  },
+  "artisan": {
+   "mot": "Artisan",
+   "def": "Personne qui fabrique des objets de ses mains : un potier, un tisserand…"
+  }
+ },
+ "reperes": [
+  {
+   "date": "Vers 9500 av. J.-C.",
+   "texte": "Début de l’agriculture au Proche-Orient"
+  },
+  {
+   "date": "Vers 7000 av. J.-C.",
+   "texte": "Çatalhöyük ; premiers paysans en Grèce"
+  },
+  {
+   "date": "Vers 5500 av. J.-C.",
+   "texte": "Les paysans atteignent le centre de l’Europe et la France"
+  },
+  {
+   "date": "Vers 4500 av. J.-C.",
+   "texte": "Grands menhirs de Carnac"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Cultiver et élever",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Il y a environ 12 000 ans, la dernière période très froide se termine. Le climat devient plus doux. Au **Proche-Orient**, deux [[céréales|cereale]], le blé et l’orge, poussent à l’état sauvage. Des groupes en ramassent beaucoup, puis se mettent à les semer. ==Vers 9500 avant J.-C., l’agriculture commence dans le Croissant fertile, au Proche-Orient.=="
+    },
+    {
+     "type": "p",
+     "texte": "Dans ce [[Croissant fertile|croissant]], on apprend aussi à [[domestiquer|domestiquer]] les animaux : la chèvre, le mouton, le bœuf et le cochon. Le chien, lui, vivait déjà avec les chasseurs. Les humains ne prennent plus seulement ce que la nature leur donne. Ils **produisent** leur nourriture. C’est le début du [[Néolithique|neolithique]]."
+    },
+    {
+     "type": "figure",
+     "titre": "L’agriculture arrive en Europe",
+     "src": "assets/lecons/6e/croissant-fertile.svg",
+     "alt": "Carte. L’agriculture part du Croissant fertile, au Proche-Orient. Elle avance vers la Grèce, puis vers la France par la Méditerranée et vers l’Europe centrale par le Danube.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Dates approximatives, trajets simplifiés.",
+     "cle": [
+      {
+       "couleur": "#D9A441",
+       "texte": "Le Croissant fertile"
+      },
+      {
+       "couleur": "#2F8570",
+       "texte": "L’avancée des paysans vers l’Europe"
+      }
+     ],
+     "questions": [
+      [
+       "Combien de temps faut-il pour aller du Proche-Orient à la France ?",
+       "Environ 4 000 ans : de 9500 à 5500 avant J.-C."
+      ]
+     ]
+    },
+    {
+     "type": "tableau",
+     "titre": "L’agriculture est inventée plusieurs fois",
+     "colonnes": [
+      "Plantes",
+      "Animaux"
+     ],
+     "lignes": [
+      [
+       "Proche-Orient",
+       "Blé, orge, lentille",
+       "Mouton, chèvre, bœuf, cochon"
+      ],
+      [
+       "Chine",
+       "Riz, millet",
+       "Cochon"
+      ],
+      [
+       "Amérique",
+       "Maïs, haricot, courge, pomme de terre",
+       "Lama, dinde"
+      ],
+      [
+       "Afrique",
+       "Mil, sorgho",
+       "Bœuf, pintade"
+      ]
+     ],
+     "source": "D’autres foyers existent, par exemple en Nouvelle-Guinée."
+    }
+   ]
+  },
+  {
+   "titre": "La vie au village",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour surveiller les champs et garder les récoltes, il faut rester sur place. ==Au Néolithique, beaucoup de groupes deviennent sédentaires et fondent les premiers villages.== Les [[sédentaires|sedentaire]] construisent des maisons solides. Comme il y a plus à manger, les enfants sont plus nombreux et la population augmente."
+    },
+    {
+     "type": "p",
+     "texte": "De nouveaux objets apparaissent. La **poterie** sert à garder les grains et à cuire la soupe. La hache de pierre **polie** coupe mieux les arbres. On tisse le lin et la laine. Des [[artisans|artisan]] se spécialisent, et l’on échange des outils sur de longues distances."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un chat dans la tombe",
+     "texte": "Sur l’île de Chypre, des archéologues ont fouillé une tombe vieille de 9 500 ans. À 40 centimètres du squelette humain, il y avait celui d’un jeune chat, tourné dans la même direction. Il n’y avait pas de chats sauvages sur l’île : quelqu’un l’avait apporté en bateau. Les réserves de grains attiraient les souris, et les souris attiraient les chats…",
+     "fiabilite": "Tombe de Shillourokambos, étude publiée dans la revue Science en 2004."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Grâce à l’agriculture, tout le monde vit mieux.",
+     "verdict": "Pas si simple.",
+     "texte": "L’agriculture nourrit plus de monde. Mais les squelettes montrent aussi plus de caries, plus de maladies et un dos abîmé par le travail. En vivant près des bêtes, les humains attrapent de nouveaux microbes. Et une mauvaise récolte peut affamer tout un village."
+    }
+   ]
+  },
+  {
+   "titre": "Une révolution très lente",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "On parle de « révolution », car tout change : la nourriture, les maisons, les paysages. Pourtant, personne ne s’est réveillé paysan un beau matin. ==La « révolution » néolithique dure des milliers d’années et n’arrive pas partout en même temps.== Des chasseurs et des paysans vivent parfois côte à côte et font des échanges."
+    },
+    {
+     "type": "p",
+     "texte": "Les humains transforment alors la nature. Ils coupent des forêts pour ouvrir des champs. La terre devient précieuse : on la défend, on se bat pour elle. Certaines tombes sont très riches, d’autres très pauvres. Des chefs apparaissent."
+    },
+    {
+     "type": "p",
+     "texte": "En Bretagne, des paysans dressent de grands [[mégalithes|megalithe]]. À **Carnac**, près de 3 000 menhirs sont alignés sur quatre kilomètres. Pour lever de telles pierres, il a fallu travailler à plusieurs dizaines ou centaines. Mais leur rôle reste un mystère."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’**agriculture** et l’**élevage** commencent au **Proche-Orient** vers **9500 av. J.-C.**",
+  "Les humains deviennent **sédentaires** et vivent dans des **villages**.",
+  "La population augmente et de nouveaux objets apparaissent : **poterie**, **pierre polie**, tissus.",
+  "Cette « révolution » est **lente** : elle met environ 4 000 ans à atteindre la France."
+ ],
+ "quiz": [
+  {
+   "question": "Où commence l’agriculture vers 9500 av. J.-C. ?",
+   "reponses": [
+    "Au Proche-Orient",
+    "En Bretagne",
+    "En Australie"
+   ],
+   "bonne": 0,
+   "explication": "Dans le Croissant fertile, où le blé pousse à l’état sauvage."
+  },
+  {
+   "question": "Que veut dire « sédentaire » ?",
+   "reponses": [
+    "Qui se déplace toute l’année",
+    "Qui vit de la chasse",
+    "Qui vit toujours au même endroit"
+   ],
+   "bonne": 2,
+   "explication": "Le contraire est « nomade »."
+  },
+  {
+   "question": "À quoi sert la poterie ?",
+   "reponses": [
+    "À chasser",
+    "À garder et à cuire la nourriture",
+    "À polir les haches"
+   ],
+   "bonne": 1,
+   "explication": "Les grains y sont à l’abri des souris et de l’humidité."
+  },
+  {
+   "question": "Pourquoi met-on « révolution » entre guillemets ?",
+   "reponses": [
+    "Parce qu’il n’y a eu aucun changement",
+    "Parce que le changement a duré des milliers d’années",
+    "Parce que c’est une légende"
+   ],
+   "bonne": 1,
+   "explication": "Le changement est immense, mais très lent."
+  }
+ ],
+ "ecrire": "Compare en cinq à dix lignes la vie d’un groupe du Paléolithique et celle d’un village du Néolithique : la nourriture, l’habitat, les objets. Utilise « nomade » et « sédentaire ».",
+ "evenements": [
+  "6e_8",
+  "6e_9",
+  "6e_10"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « La longue histoire de l’humanité et des migrations », classe de 6e.",
+  "Jean-Denis Vigne et autres, « Early taming of the cat in Cyprus », revue Science, 2004.",
+  "Çatalhöyük : site inscrit au patrimoine mondial de l’Unesco en 2012."
+ ]
+}

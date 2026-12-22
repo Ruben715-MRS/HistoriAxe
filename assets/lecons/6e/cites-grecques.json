@@ -1,0 +1,207 @@
+{
+ "id": "cites-grecques",
+ "classe": "6e",
+ "matiere": "histoire",
+ "theme": "Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J.-C.",
+ "titre": "Le monde des cités grecques",
+ "resume": "Les Grecs vivent dans des centaines de cités rivales. Mais ils ont la même langue, les mêmes dieux et les mêmes récits.",
+ "question": "Qu’est-ce qui unit les Grecs, alors que leurs cités se font la guerre ?",
+ "accroche": "**Olympie, un jour d’été, au Ve siècle avant J.-C.** Il fait très chaud. Des dizaines de milliers de Grecs sont venus de Sicile, d’Asie ou de la mer Noire. Sur la piste, les coureurs attendent, **nus** et couverts d’huile. Un départ, un grand cri : il faut parcourir 192 mètres. Le vainqueur ne gagne qu’une **couronne d’olivier**. Mais dans sa cité, il sera un héros.",
+ "mots": {
+  "cite": {
+   "mot": "Cité",
+   "def": "Petit État indépendant : une ville et la campagne autour, avec ses lois, son armée et son dieu protecteur."
+  },
+  "mythe": {
+   "mot": "Mythe",
+   "def": "Récit avec des dieux et des héros, qui explique le monde ou l’origine d’un peuple."
+  },
+  "polytheiste": {
+   "mot": "Polythéiste",
+   "def": "Qui croit en plusieurs dieux."
+  },
+  "sanctuaire": {
+   "mot": "Sanctuaire",
+   "def": "Lieu réservé à un dieu, avec un temple et un autel."
+  },
+  "panhellenique": {
+   "mot": "Panhellénique",
+   "def": "Qui réunit tous les Grecs. Les Grecs s’appelaient les Hellènes."
+  },
+  "colonie": {
+   "mot": "Colonie grecque",
+   "def": "Cité nouvelle, fondée loin de la Grèce par des Grecs partis de chez eux."
+  },
+  "aede": {
+   "mot": "Aède",
+   "def": "Poète qui récite de longues histoires en s’accompagnant d’un instrument."
+  },
+  "epopee": {
+   "mot": "Épopée",
+   "def": "Long poème qui raconte les exploits de héros."
+  }
+ },
+ "reperes": [
+  {
+   "date": "VIIIe siècle av. J.-C.",
+   "texte": "*L’Iliade* et *L’Odyssée*, attribuées à Homère"
+  },
+  {
+   "date": "776 av. J.-C.",
+   "texte": "Date traditionnelle des premiers Jeux olympiques"
+  },
+  {
+   "date": "Vers 600 av. J.-C.",
+   "texte": "Des Grecs fondent Massalia, aujourd’hui Marseille"
+  },
+  {
+   "date": "Ve siècle av. J.-C.",
+   "texte": "Puissance d’Athènes et de Sparte"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des centaines de cités",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La Grèce antique n’est pas un pays. ==Le monde grec est divisé en centaines de cités indépendantes, souvent en guerre entre elles.== Chaque [[cité|cite]] a ses lois, sa monnaie et son armée. **Sparte** est connue pour ses soldats, **Athènes** pour sa flotte, **Corinthe** pour son commerce."
+    },
+    {
+     "type": "figure",
+     "titre": "Le monde grec au Ve siècle av. J.-C.",
+     "src": "assets/lecons/6e/monde-grec.svg",
+     "alt": "Carte. Des cités grecques bordent la mer Égée, mais aussi le sud de l’Italie, la Sicile, la mer Noire, la Libye et le sud de la France. Carthage et Tyr sont des cités phéniciennes.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Seules quelques cités sont indiquées.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "Cités grecques"
+      },
+      {
+       "couleur": "#B4531A",
+       "texte": "Grands sanctuaires grecs"
+      },
+      {
+       "couleur": "#7D4FA3",
+       "texte": "Cités phéniciennes"
+      }
+     ],
+     "questions": [
+      [
+       "Où sont installées les cités grecques ?",
+       "Presque toutes au bord de la mer, tout autour de la Méditerranée et de la mer Noire."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "À partir du **VIIIe siècle avant J.-C.**, des Grecs quittent leur cité, par manque de terres ou à cause de disputes. Ils fondent des [[colonies|colonie]] : Syracuse, Byzance ou **Massalia**, l’actuelle Marseille. Ils ne sont pas les seuls. Les **Phéniciens**, partis du Liban actuel, fondent **Carthage**."
+    }
+   ]
+  },
+  {
+   "titre": "Les mêmes dieux, les mêmes héros",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les Grecs sont [[polythéistes|polytheiste]]. **Zeus** est le roi des dieux, **Athéna** la déesse de la sagesse, **Poséidon** le dieu de la mer. Ces dieux ressemblent aux humains : ils aiment, se fâchent et se jalousent. Mais ils sont immortels. On leur offre des animaux et des prières pour avoir leur aide."
+    },
+    {
+     "type": "p",
+     "texte": "Tous les Grecs connaissent les histoires d’**Homère**. *L’Iliade* raconte la colère d’**Achille** pendant la guerre de Troie. *L’Odyssée* raconte le long retour d’**Ulysse**. ==Ces deux épopées apprennent aux Grecs ce qu’est un héros : courageux, rusé et fidèle aux siens.== Avant d’être écrites, les [[épopées|epopee]] étaient chantées par des [[aèdes|aede]]."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un cyclope très mal élevé",
+     "texte": "Dans *L’Odyssée*, le cyclope Polyphème vit seul dans une grotte. Il ne cultive rien, ne respecte aucune loi et mange ses invités. Homère dit ainsi, en creux, ce qu’est un vrai Grec : il a une maison, cultive le blé, boit du vin et accueille l’étranger. Le monstre est un Grec à l’envers !",
+     "fiabilite": "Homère, L’Odyssée, chant IX : c’est une fiction, étudiée par les historiens."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La guerre de Troie a eu lieu comme Homère la raconte.",
+     "verdict": "On ne sait pas.",
+     "texte": "Les archéologues ont bien trouvé une ville puissante, dans la Turquie actuelle. Elle a été détruite plusieurs fois. Mais rien ne prouve qu’Achille, Hélène ou le cheval de bois ont existé. C’est un [[mythe|mythe]] : un récit qui dit ce que les Grecs admiraient."
+    }
+   ]
+  },
+  {
+   "titre": "Se retrouver dans les sanctuaires",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Quelques [[sanctuaires|sanctuaire]] sont communs à tous les Grecs. On les dit [[panhelléniques|panhellenique]]. À **Delphes**, on interroge le dieu Apollon par la voix d’une prêtresse, la **Pythie**. Avant une guerre ou un voyage, les cités lui demandent conseil. Ses réponses sont souvent très difficiles à comprendre."
+    },
+    {
+     "type": "p",
+     "texte": "À **Olympie**, on honore Zeus tous les quatre ans par de grands jeux. ==Les Jeux olympiques réunissent les Grecs de toutes les cités autour d’un même dieu.== Une trêve protège les voyageurs qui s’y rendent. On y court, on y lutte, on y lance le disque. Les femmes mariées n’ont pas le droit d’y assister."
+    },
+    {
+     "type": "citation",
+     "texte": "Les Grecs ont le même sang et la même langue, des sanctuaires et des sacrifices communs, des mœurs semblables.",
+     "source": "D’après Hérodote, historien grec, Ve siècle av. J.-C."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Le monde grec est partagé en **cités** indépendantes et rivales.",
+  "Les Grecs ont la même **langue**, les mêmes **dieux** et les mêmes **récits** (*L’Iliade* et *L’Odyssée*).",
+  "Ils se retrouvent dans des **sanctuaires** communs : **Olympie** et **Delphes**.",
+  "Ils fondent des **colonies** autour de la Méditerranée, comme **Massalia** (Marseille)."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce qu’une cité grecque ?",
+   "reponses": [
+    "Un petit État indépendant",
+    "Un quartier d’Athènes",
+    "Un temple"
+   ],
+   "bonne": 0,
+   "explication": "Elle comprend une ville et la campagne autour."
+  },
+  {
+   "question": "Que raconte L’Odyssée ?",
+   "reponses": [
+    "La fondation de Rome",
+    "Les Jeux olympiques",
+    "Le retour d’Ulysse"
+   ],
+   "bonne": 2,
+   "explication": "Il met dix ans à rentrer à Ithaque."
+  },
+  {
+   "question": "En l’honneur de quel dieu a-t-on les Jeux d’Olympie ?",
+   "reponses": [
+    "Poséidon",
+    "Zeus",
+    "Apollon"
+   ],
+   "bonne": 1,
+   "explication": "Apollon, lui, est honoré à Delphes."
+  },
+  {
+   "question": "Quelle ville de France a été fondée par des Grecs ?",
+   "reponses": [
+    "Paris",
+    "Marseille",
+    "Lille"
+   ],
+   "bonne": 1,
+   "explication": "Son nom grec était Massalia."
+  }
+ ],
+ "ecrire": "Explique en cinq à dix lignes ce que les Grecs ont en commun, alors que leurs cités se font la guerre. Donne au moins trois exemples et utilise le mot « cité ».",
+ "evenements": [
+  "6e_14",
+  "6e_15",
+  "6e_16"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique », classe de 6e.",
+  "Homère, L’Odyssée, chant IX.",
+  "Hérodote, Enquête, VIII, 144 (texte adapté)."
+ ]
+}

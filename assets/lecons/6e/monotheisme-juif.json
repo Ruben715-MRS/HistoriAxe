@@ -1,0 +1,213 @@
+{
+ "id": "monotheisme-juif",
+ "classe": "6e",
+ "matiere": "histoire",
+ "theme": "Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J.-C.",
+ "titre": "La naissance du monothéisme juif",
+ "resume": "Au Ier millénaire avant J.-C., les Hébreux deviennent le peuple d’un seul Dieu et écrivent la Bible.",
+ "question": "Comment naît la croyance en un seul Dieu, dans un monde où l’on en adore beaucoup ?",
+ "accroche": "**Jérusalem, 587 avant J.-C.** Depuis des mois, l’armée de Babylone entoure la ville. Il n’y a plus de pain. Les murs cèdent. Le roi **Nabuchodonosor** fait brûler le **Temple**, le lieu le plus saint des Hébreux. Des milliers de personnes sont emmenées à pied, à plus de mille kilomètres. Leur dieu a-t-il perdu ? Leur réponse va marquer l’histoire du monde.",
+ "mots": {
+  "monotheisme": {
+   "mot": "Monothéisme",
+   "def": "Croyance en un seul Dieu."
+  },
+  "polytheisme": {
+   "mot": "Polythéisme",
+   "def": "Croyance en plusieurs dieux."
+  },
+  "hebreux": {
+   "mot": "Hébreux",
+   "def": "Peuple ancien du Proche-Orient. Ses descendants sont appelés les Juifs."
+  },
+  "bible": {
+   "mot": "Bible hébraïque",
+   "def": "Livre saint des Juifs. Sa première partie s’appelle la Torah."
+  },
+  "torah": {
+   "mot": "Torah",
+   "def": "Les cinq premiers livres de la Bible hébraïque. Ils contiennent les lois et les récits des origines."
+  },
+  "exil": {
+   "mot": "Exil",
+   "def": "Fait de vivre loin de son pays, souvent parce qu’on y est obligé."
+  },
+  "alliance": {
+   "mot": "Alliance",
+   "def": "Dans la Bible, accord entre Dieu et son peuple."
+  },
+  "diaspora": {
+   "mot": "Diaspora",
+   "def": "Dispersion d’un peuple dans plusieurs pays."
+  },
+  "synagogue": {
+   "mot": "Synagogue",
+   "def": "Lieu où les Juifs se réunissent pour lire la Bible, étudier et prier."
+  }
+ },
+ "reperes": [
+  {
+   "date": "IXe et VIIIe siècles av. J.-C.",
+   "texte": "Deux royaumes : Israël et Juda"
+  },
+  {
+   "date": "587 av. J.-C.",
+   "texte": "Destruction du Temple ; exil à Babylone"
+  },
+  {
+   "date": "538 av. J.-C.",
+   "texte": "Retour d’une partie des exilés"
+  },
+  {
+   "date": "70 apr. J.-C.",
+   "texte": "Destruction du second Temple par les Romains"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Ce que racontent les textes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[Bible hébraïque|bible]] raconte l’histoire des Hébreux. **Abraham** quitte la Mésopotamie, car Dieu lui promet une terre. Plus tard, **Moïse** fait sortir son peuple d’Égypte et reçoit dix commandements. Puis **David** devient roi, et son fils **Salomon** bâtit un temple à Jérusalem."
+    },
+    {
+     "type": "p",
+     "texte": "Pour les croyants, ces récits disent la relation entre Dieu et les humains. Pour l’historien, ce sont des textes à étudier. ==Les historiens n’ont pas trouvé de preuve qu’Abraham et Moïse ont existé.== Pour David, on a un indice : une pierre gravée du IXe siècle avant J.-C. parle de la « maison de David »."
+    },
+    {
+     "type": "citation",
+     "texte": "Je suis le Seigneur ton Dieu, qui t’ai fait sortir du pays d’Égypte. Tu n’auras pas d’autres dieux que moi.",
+     "source": "Bible, livre de l’Exode, chapitre 20 (début des dix commandements)"
+    },
+    {
+     "type": "idee",
+     "affirmation": "La Bible a été écrite d’un coup, par une seule personne.",
+     "verdict": "Faux.",
+     "texte": "C’est une bibliothèque de plusieurs livres, écrits par beaucoup d’auteurs, pendant des siècles. On y trouve des récits, des lois, des poèmes et des proverbes. Certains ressemblent à des textes plus anciens de Mésopotamie, comme le récit du déluge."
+    }
+   ]
+  },
+  {
+   "titre": "Ce que montrent les historiens",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au VIIIe siècle avant J.-C., les [[Hébreux|hebreux]] ont deux petits royaumes : **Israël** au nord et **Juda** au sud, autour de Jérusalem. Autour d’eux, tous les peuples pratiquent le [[polythéisme|polytheisme]]. Les Hébreux honorent surtout un dieu, **Yahvé**, mais beaucoup pensent que d’autres dieux existent aussi."
+    },
+    {
+     "type": "figure",
+     "titre": "Les Hébreux entre les grands empires",
+     "src": "assets/lecons/6e/exil.svg",
+     "alt": "Carte. Les petits royaumes d’Israël et de Juda sont entre l’Égypte et la Mésopotamie. Une flèche montre l’exil de Jérusalem à Babylone, une autre le retour.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Limites approximatives.",
+     "cle": [
+      {
+       "couleur": "#C9A9D6",
+       "texte": "L’empire de Babylone, vers 580 av. J.-C."
+      },
+      {
+       "couleur": "#B4531A",
+       "texte": "L’exil, après 587 av. J.-C."
+      },
+      {
+       "couleur": "#2F8570",
+       "texte": "Le retour, à partir de 538 av. J.-C."
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi ces petits royaumes sont-ils souvent envahis ?",
+       "Ils sont sur la route entre deux régions puissantes : l’Égypte et la Mésopotamie."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Israël est détruit par les **Assyriens** en 722. Juda tombe à son tour en **587**, devant les Babyloniens. Une partie du peuple part en [[exil|exil]]. Loin de leur Temple, des prêtres et des savants rassemblent les récits anciens et en écrivent d’autres. ==C’est surtout pendant l’exil à Babylone que naît le monothéisme juif : un seul Dieu, créateur du monde entier.== Il n’a pas perdu contre les dieux de Babylone, disent-ils, car il n’y a pas d’autre dieu."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La tour de Babel et la grande tour de Babylone",
+     "texte": "Dans la Bible, les hommes construisent à Babel une tour qui doit toucher le ciel. Dieu mélange alors leurs langues et ils ne se comprennent plus. Or, à Babylone, il y avait vraiment une tour à étages, haute de plusieurs dizaines de mètres : la ziggourat du dieu Mardouk. Les exilés l’ont vue. Elle a sans doute inspiré le récit.",
+     "fiabilite": "La ziggourat est attestée par les fouilles. Le lien avec le récit est une hypothèse admise par beaucoup d’historiens."
+    }
+   ]
+  },
+  {
+   "titre": "Un peuple, un livre, une foi",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **538 avant J.-C.**, le roi perse **Cyrus** bat Babylone et laisse les exilés rentrer. Ils reconstruisent le Temple. Beaucoup restent pourtant à Babylone, ou partent s’installer en Égypte et ailleurs. C’est le début de la [[diaspora|diaspora]]."
+    },
+    {
+     "type": "p",
+     "texte": "Les Juifs partagent des croyances et des règles. Ils croient en l’[[alliance|alliance]] entre Dieu et leur peuple. Ils suivent la [[Torah|torah]]. Ils se reposent le septième jour, le **shabbat**, et ne mangent pas de porc. ==Le judaïsme est la religion du peuple juif : elle repose sur la croyance en un seul Dieu et sur la Torah.=="
+    },
+    {
+     "type": "p",
+     "texte": "En **70 après J.-C.**, les Romains détruisent le second Temple. Les Juifs se réunissent alors surtout dans des [[synagogues|synagogue]] pour lire et étudier. Leur [[monothéisme|monotheisme]] inspirera plus tard deux autres religions : le **christianisme** et l’**islam**."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les **Hébreux** vivent dans deux royaumes, **Israël** et **Juda**, entourés de peuples polythéistes.",
+  "En **587 av. J.-C.**, Jérusalem est prise ; une partie du peuple part en **exil à Babylone**.",
+  "Le **monothéisme**, croyance en un seul Dieu, s’affirme pendant cet exil.",
+  "La **Bible hébraïque** est écrite par de nombreux auteurs, pendant plusieurs siècles."
+ ],
+ "quiz": [
+  {
+   "question": "Que veut dire « monothéisme » ?",
+   "reponses": [
+    "Croire en un seul Dieu",
+    "Croire en plusieurs dieux",
+    "Ne croire en aucun dieu"
+   ],
+   "bonne": 0,
+   "explication": "Monos veut dire « seul » en grec."
+  },
+  {
+   "question": "Que se passe-t-il en 587 av. J.-C. ?",
+   "reponses": [
+    "David devient roi",
+    "Rome est fondée",
+    "Le Temple de Jérusalem est détruit"
+   ],
+   "bonne": 2,
+   "explication": "Le roi de Babylone, Nabuchodonosor, a pris la ville."
+  },
+  {
+   "question": "Qu’est-ce que la Torah ?",
+   "reponses": [
+    "Un temple",
+    "Les cinq premiers livres de la Bible hébraïque",
+    "Une fête"
+   ],
+   "bonne": 1,
+   "explication": "Elle contient des récits et des lois."
+  },
+  {
+   "question": "Que font les historiens avec la Bible ?",
+   "reponses": [
+    "Ils la comparent avec les fouilles et d’autres textes",
+    "Ils disent que tout est vrai",
+    "Ils ne s’en servent jamais"
+   ],
+   "bonne": 0,
+   "explication": "Une source doit toujours être confrontée à d’autres."
+  }
+ ],
+ "ecrire": "Explique en cinq à dix lignes ce qui arrive aux habitants de Jérusalem en 587 avant J.-C. et pourquoi cet exil est important. Utilise les mots « exil » et « monothéisme ».",
+ "evenements": [
+  "6e_17"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique », classe de 6e.",
+  "Stèle de Tel Dan, IXe siècle av. J.-C., musée d’Israël, Jérusalem.",
+  "Israel Finkelstein et Neil Asher Silberman, La Bible dévoilée, 2002."
+ ]
+}

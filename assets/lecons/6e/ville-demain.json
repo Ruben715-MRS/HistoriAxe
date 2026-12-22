@@ -1,0 +1,217 @@
+{
+ "id": "ville-demain",
+ "classe": "6e",
+ "matiere": "geographie",
+ "theme": "Habiter une métropole",
+ "titre": "La ville de demain",
+ "resume": "Trop de voitures, trop de béton, trop chaud : il faut imaginer d’autres façons de vivre en ville.",
+ "question": "À quoi pourrait ressembler une ville où il fait bon vivre dans trente ans ?",
+ "accroche": "**Quartier Vauban, à Fribourg, en Allemagne**. Une petite fille traverse la rue en trottinette, sans regarder. Pas de klaxon : ici, presque aucune voiture. Les rails du tramway passent dans l’herbe. Les toits portent des panneaux solaires. Il y a trente ans, c’était une caserne militaire. Ce sont les futurs habitants qui ont aidé à dessiner le quartier.",
+ "mots": {
+  "durable": {
+   "mot": "Développement durable",
+   "def": "Façon de vivre qui répond à nos besoins sans empêcher les générations futures de répondre aux leurs."
+  },
+  "etalement": {
+   "mot": "Étalement urbain",
+   "def": "Fait qu’une ville grandit en surface et recouvre les campagnes autour."
+  },
+  "ecoquartier": {
+   "mot": "Écoquartier",
+   "def": "Quartier construit pour économiser l’énergie et l’eau, et pour limiter la voiture."
+  },
+  "ilot": {
+   "mot": "Îlot de chaleur",
+   "def": "Partie de la ville où il fait plus chaud qu’à la campagne, à cause du béton et du manque d’arbres."
+  },
+  "mixite": {
+   "mot": "Mixité",
+   "def": "Fait que des personnes différentes, riches ou moins riches, jeunes ou âgées, vivent dans le même quartier."
+  },
+  "compacte": {
+   "mot": "Ville compacte",
+   "def": "Ville qui se construit sur elle-même, avec des logements proches des commerces et des transports."
+  },
+  "amenager": {
+   "mot": "Aménager",
+   "def": "Transformer un lieu pour qu’il réponde aux besoins des habitants."
+  }
+ },
+ "reperes": [
+  {
+   "date": "45 %",
+   "texte": "Part de l’humanité vivant en ville en 2025 ; 20 % en 1950"
+  },
+  {
+   "date": "Vers 1995",
+   "texte": "Naissance du quartier Vauban, à Fribourg"
+  },
+  {
+   "date": "2011",
+   "texte": "Escaliers mécaniques de Medellín"
+  },
+  {
+   "date": "2050",
+   "texte": "La Terre comptera environ 9,7 milliards d’habitants"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Les problèmes d’aujourd’hui",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les villes grandissent. Beaucoup s’étendent de plus en plus loin : c’est l’[[étalement urbain|etalement]]. Les champs disparaissent et les trajets s’allongent. ==Plus une ville s’étale, plus ses habitants ont besoin de la voiture, qui pollue et prend de la place.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le béton et le goudron gardent la chaleur du soleil. L’été, une ville peut avoir plusieurs degrés de plus que la campagne voisine. C’est un [[îlot de chaleur|ilot]]. Avec le changement climatique, les canicules sont plus fréquentes et plus fortes."
+    },
+    {
+     "type": "p",
+     "texte": "Il y a aussi des problèmes entre les habitants. Les logements bien placés coûtent cher. Les plus pauvres vivent souvent loin de tout, dans des quartiers mal équipés."
+    }
+   ]
+  },
+  {
+   "titre": "Des idées qui existent déjà",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Une ville de demain, cela commence maintenant. ==Une ville durable cherche à moins polluer, à mieux loger tout le monde et à laisser de la place à la nature.== C’est le [[développement durable|durable]]. Voici quelques idées."
+    },
+    {
+     "type": "figure",
+     "titre": "Un quartier de demain",
+     "src": "assets/lecons/6e/quartier-durable.svg",
+     "alt": "Dessin d’un quartier durable. On y voit des immeubles avec des toits végétaux et des panneaux solaires, un tramway, une piste cyclable, un parc avec un bassin, une école et un jardin partagé.",
+     "credit": "Schéma : HistoriAxe. Ce n’est pas un lieu réel.",
+     "questions": [
+      [
+       "Quels éléments servent à moins polluer ?",
+       "Le tramway, la piste cyclable, les panneaux solaires."
+      ],
+      [
+       "Quels éléments servent à avoir moins chaud ?",
+       "Les arbres, le bassin et les toits couverts de plantes."
+      ]
+     ]
+    },
+    {
+     "type": "tableau",
+     "titre": "Quatre villes qui changent",
+     "colonnes": [
+      "Ce qu’elles ont fait"
+     ],
+     "lignes": [
+      [
+       "Fribourg (Allemagne)",
+       "Un écoquartier : tramway, maisons très bien isolées, peu de voitures"
+      ],
+      [
+       "Medellín (Colombie)",
+       "Un téléphérique et des escaliers mécaniques pour relier les quartiers pauvres des collines au centre"
+      ],
+      [
+       "Singapour",
+       "Des jardins sur les toits et les façades, et l’eau de pluie récupérée"
+      ],
+      [
+       "Paris",
+       "Des pistes cyclables, des rues sans voitures devant des écoles"
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Des escaliers mécaniques dans la rue",
+     "texte": "À Medellín, les habitants du quartier pauvre de la Comuna 13 devaient monter l’équivalent d’un immeuble de 28 étages pour rentrer chez eux. En 2011, la ville a installé des escaliers mécaniques en plein air. Le trajet est passé de 35 minutes à 6 environ. Les murs se sont couverts de fresques, et les touristes sont venus.",
+     "fiabilite": "Chiffres donnés par la ville de Medellín."
+    }
+   ]
+  },
+  {
+   "titre": "Choisir ensemble",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Faut-il construire des tours pour garder les champs ? C’est l’idée de la [[ville compacte|compacte]]. Mais tout le monde n’a pas envie de vivre en hauteur, et beaucoup rêvent d’un jardin. Chaque choix a des avantages et des défauts."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La ville de demain sera une ville pleine de robots et de gratte-ciel géants.",
+     "verdict": "Pas forcément.",
+     "texte": "En Arabie saoudite, le projet *The Line* promettait une ville tout en longueur, avec des murs hauts de 500 mètres. Mais il coûte très cher, et les travaux ont été arrêtés en 2025. Planter des arbres, réparer les immeubles et mieux placer les bus change souvent davantage la vie des gens."
+    },
+    {
+     "type": "p",
+     "texte": "Un [[écoquartier|ecoquartier]] peut aussi devenir trop cher pour les familles modestes. ==La ville de demain doit être pensée pour tous : c’est aux habitants et à leurs élus d’en discuter.== On appelle [[mixité|mixite]] le fait de vivre ensemble, même quand on est différents."
+    },
+    {
+     "type": "cas",
+     "titre": "À toi de jouer : la place du parking",
+     "texte": "La mairie veut remplacer un grand parking par un parc avec des arbres et des jeux. Les commerçants ont peur de perdre des clients. Les parents d’élèves sont ravis. Une dame qui marche mal se demande où se garer. (Situation inventée.)",
+     "question": "Que proposerais-tu au conseil municipal ?",
+     "reponse": "Il n’y a pas une seule bonne réponse. On peut chercher un compromis : garder quelques places pour les personnes handicapées et les livraisons, ajouter un arrêt de bus, planter des arbres. [[Aménager|amenager]], c’est écouter tout le monde, puis choisir."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les villes ont des problèmes : **étalement**, pollution, chaleur, logements chers.",
+  "Une **ville durable** pollue moins, laisse de la place à la **nature** et loge tout le monde.",
+  "Des solutions existent : **transports en commun**, vélo, arbres, bâtiments économes.",
+  "Les **habitants** et leurs élus choisissent ensemble comment aménager la ville."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce que l’étalement urbain ?",
+   "reponses": [
+    "Une ville qui perd ses habitants",
+    "Une ville qui grandit en surface",
+    "Une ville sans voitures"
+   ],
+   "bonne": 1,
+   "explication": "Elle recouvre peu à peu les champs autour."
+  },
+  {
+   "question": "Que peut-on faire contre les îlots de chaleur ?",
+   "reponses": [
+    "Planter des arbres",
+    "Mettre plus de goudron",
+    "Construire des parkings"
+   ],
+   "bonne": 0,
+   "explication": "Leur ombre et leur eau rafraîchissent l’air."
+  },
+  {
+   "question": "Que trouve-t-on dans un écoquartier ?",
+   "reponses": [
+    "Une autoroute",
+    "Une usine à charbon",
+    "Des bâtiments qui consomment peu d’énergie"
+   ],
+   "bonne": 2,
+   "explication": "On y limite aussi la place de la voiture."
+  },
+  {
+   "question": "Qui décide de l’aménagement d’une ville ?",
+   "reponses": [
+    "Les élus, en écoutant les habitants",
+    "Seulement les architectes",
+    "Personne"
+   ],
+   "bonne": 0,
+   "explication": "Des réunions et des enquêtes permettent de donner son avis."
+  }
+ ],
+ "ecrire": "Dessine ta ville de demain, puis décris-la en cinq à dix lignes. Explique comment on s’y loge, comment on s’y déplace et où est la nature.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Habiter une métropole », classe de 6e.",
+  "Organisation des Nations unies, World Urbanization Prospects 2025.",
+  "Ville de Fribourg-en-Brisgau, panneaux d’information du quartier Vauban.",
+  "The Line : AGBI, juillet 2026 (travaux arrêtés depuis septembre 2025)."
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "id": "representer",
+ "classe": "6e",
+ "matiere": "emc",
+ "theme": "Apprendre à vivre dans une société démocratique",
+ "titre": "Représenter les autres et servir l’intérêt général",
+ "resume": "Du délégué de classe au président de la République, des personnes parlent et agissent au nom des autres.",
+ "question": "Que veut dire représenter les autres, et pour quoi faire ?",
+ "accroche": "**Une salle de 6e, un jour d’octobre**. Une boîte en carton est posée sur le bureau. Lina plie son bulletin en quatre et le glisse dans la fente. Personne n’a vu ce qu’elle a écrit. Au tableau, on compte les voix, un trait après l’autre. Noé gagne avec deux voix d’avance. Il est content, puis il se demande : « Et maintenant, je dois faire quoi ? » (Classe inventée.)",
+ "mots": {
+  "delegue": {
+   "mot": "Délégué de classe",
+   "def": "Élève élu par sa classe pour la représenter."
+  },
+  "representer": {
+   "mot": "Représenter",
+   "def": "Parler et agir au nom d’autres personnes."
+  },
+  "interet": {
+   "mot": "Intérêt général",
+   "def": "Ce qui est bon pour tous, et pas seulement pour soi ou pour ses amis."
+  },
+  "mandat": {
+   "mot": "Mandat",
+   "def": "Mission confiée par un vote, pour une durée limitée."
+  },
+  "elu": {
+   "mot": "Élu",
+   "def": "Personne choisie par un vote : délégué, maire, député…"
+  },
+  "suffrage": {
+   "mot": "Suffrage universel",
+   "def": "Droit de vote pour tous les citoyens majeurs."
+  },
+  "secret": {
+   "mot": "Vote secret",
+   "def": "Vote où personne ne peut savoir ce que tu as choisi."
+  },
+  "engagement": {
+   "mot": "Engagement",
+   "def": "Fait de donner de son temps pour une cause ou pour les autres."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1848",
+   "texte": "Droit de vote pour tous les hommes"
+  },
+  {
+   "date": "1944",
+   "texte": "Droit de vote pour les femmes"
+  },
+  {
+   "date": "1974",
+   "texte": "Majorité et droit de vote à 18 ans"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Bien choisir son délégué",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Chaque classe élit deux [[délégués|delegue]] et leurs suppléants, au début de l’année. Tous les élèves peuvent être candidats. ==Élire un délégué, c’est choisir une personne capable de parler au nom de toute la classe.== On ne vote donc pas pour son meilleur ami, ni pour l’élève le plus drôle."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[vote est secret|secret]]. Ainsi, tu choisis librement, sans avoir peur de vexer quelqu’un. Pour être élu au premier tour, il faut plus de la moitié des voix. Sinon, on vote une deuxième fois et celui qui a le plus de voix gagne."
+    },
+    {
+     "type": "cas",
+     "titre": "Une promesse de campagne",
+     "texte": "Un candidat annonce : « Si je suis élu, il n’y aura plus de devoirs ! » Toute la classe applaudit. Une autre candidate dit : « Je vous demanderai votre avis avant chaque conseil de classe. » Elle est moins applaudie. (Situation inventée.)",
+     "question": "Pour qui voterais-tu ? Pourquoi ?",
+     "reponse": "Un délégué n’a pas le pouvoir de supprimer les devoirs : la première promesse est impossible. La seconde candidate a compris son rôle : écouter, puis parler au nom des autres. C’est à toi de choisir, mais mieux vaut se demander si une promesse peut être tenue."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le délégué doit dénoncer les élèves qui font des bêtises.",
+     "verdict": "Faux.",
+     "texte": "Il n’est ni un surveillant, ni un avocat qui a toujours raison. Il porte la parole de la classe et transmet les informations. Mais s’il apprend qu’un élève est en danger ou harcelé, il doit en parler à un adulte. Comme tout le monde !"
+    }
+   ]
+  },
+  {
+   "titre": "Que fait un représentant ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "[[Représenter|representer]], c’est d’abord **écouter** tout le monde, même ceux qui ne parlent jamais et ceux qui ont voté pour un autre. C’est ensuite **parler** en leur nom, par exemple au conseil de classe. C’est enfin **raconter** ce qui a été dit et décidé."
+    },
+    {
+     "type": "p",
+     "texte": "Le délégué a un [[mandat|mandat]] d’un an. Il ne dit pas « moi, je veux », mais « la classe pense que… ». ==Un représentant défend l’intérêt général, même quand cela ne l’arrange pas.== L’[[intérêt général|interet]], c’est ce qui est bon pour tous."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Voter avec des haricots",
+     "texte": "Dans l’Athènes antique, certains responsables étaient tirés au sort avec des fèves : on piochait une fève blanche ou une fève noire. Pour les Athéniens, le tirage au sort était plus juste que l’élection, car n’importe quel citoyen pouvait être choisi. Aujourd’hui encore, en France, on tire au sort les jurés de certains procès.",
+     "fiabilite": "Attesté par Aristote, dans la Constitution d’Athènes."
+    }
+   ]
+  },
+  {
+   "titre": "De la classe au pays",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dans ton collège, des élèves élus siègent aussi au **conseil de la vie collégienne** et au conseil d’administration. En dehors du collège, les adultes élisent à leur tour des représentants."
+    },
+    {
+     "type": "figure",
+     "titre": "Qui représente qui ?",
+     "src": "assets/lecons/6e/echelles-representation.svg",
+     "alt": "Schéma en escalier. Dans la classe : les délégués. Au collège : les élus du conseil d’administration et de la vie collégienne. Dans la commune : le conseil municipal et le maire. Dans le pays : les députés et le président de la République.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Quel est le point commun entre ces personnes ?",
+       "Elles ont été élues pour représenter les autres, pendant une durée limitée."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En France, le [[suffrage est universel|suffrage]] : à partir de 18 ans, chaque citoyen a une voix. Une personne riche n’a pas plus de voix qu’une personne pauvre. ==Dans une démocratie, les citoyens confient le pouvoir à des élus, pour une durée limitée.== Si un [[élu|elu]] travaille mal, on peut en choisir un autre la fois suivante."
+    },
+    {
+     "type": "p",
+     "texte": "Il n’y a pas besoin d’être élu pour servir les autres. Donner de son temps dans une association, ramasser des déchets, aider un camarade : c’est aussi un [[engagement|engagement]]. Les pompiers volontaires, par exemple, ont un autre métier et risquent leur vie pour tous."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Représenter**, c’est parler et agir au nom des autres : écouter, parler, rendre compte.",
+  "On choisit un délégué par un **vote secret**, pour ses qualités.",
+  "Un représentant sert l’**intérêt général**, pas son intérêt à lui.",
+  "À chaque échelle, il y a des **élus** : classe, collège, commune, pays."
+ ],
+ "quiz": [
+  {
+   "question": "Que doit d’abord faire un délégué ?",
+   "reponses": [
+    "Écouter toute la classe",
+    "Surveiller les élèves",
+    "Supprimer les devoirs"
+   ],
+   "bonne": 0,
+   "explication": "Il ne peut parler au nom des autres que s’il les écoute."
+  },
+  {
+   "question": "Pourquoi le vote est-il secret ?",
+   "reponses": [
+    "Pour gagner du temps",
+    "Pour que chacun choisisse librement",
+    "Pour tricher"
+   ],
+   "bonne": 1,
+   "explication": "Personne ne peut te reprocher ton choix."
+  },
+  {
+   "question": "Qu’est-ce que l’intérêt général ?",
+   "reponses": [
+    "Ce qui rapporte de l’argent",
+    "Ce qui plaît au délégué",
+    "Ce qui est bon pour tous"
+   ],
+   "bonne": 2,
+   "explication": "Il passe avant l’intérêt d’une seule personne."
+  },
+  {
+   "question": "À quel âge peut-on voter en France ?",
+   "reponses": [
+    "À 16 ans",
+    "À 18 ans",
+    "À 21 ans"
+   ],
+   "bonne": 1,
+   "explication": "C’est l’âge de la majorité depuis 1974."
+  }
+ ],
+ "ecrire": "Tu es candidat ou candidate à l’élection des délégués. Écris ton discours en cinq à dix lignes : tes qualités, tes idées possibles à réaliser, ta façon d’écouter les autres.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique (BO n° 24 du 13 juin 2024).",
+  "Livret Éduscol d’accompagnement du programme d’EMC, classe de 6e.",
+  "Code de l’éducation, articles R. 421-14 et suivants, R. 421-42 et R. 421-45-1 (les élèves élus au collège).",
+  "Aristote, Constitution d’Athènes."
+ ]
+}

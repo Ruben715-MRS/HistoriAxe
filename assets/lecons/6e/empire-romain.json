@@ -1,0 +1,233 @@
+{
+ "id": "empire-romain",
+ "classe": "6e",
+ "matiere": "histoire",
+ "theme": "L’empire romain dans le monde antique",
+ "titre": "Conquêtes, paix romaine et romanisation",
+ "resume": "Rome conquiert toute la Méditerranée. Pendant deux siècles, son empire vit surtout en paix.",
+ "question": "Comment Rome réussit-elle à unir des peuples si différents ?",
+ "accroche": "**Nord de l’Angleterre, vers l’an 100**. Il pleut sur le petit fort de Vindolanda. Un soldat romain reçoit un paquet et une lettre écrite sur une fine planche de bois. On lui annonce : des **chaussettes**, deux paires de sandales et deux caleçons ! Ce soldat vient sans doute du nord de la Gaule. Il parle latin et garde la frontière d’un empire immense.",
+ "image": {
+  "src": "assets/portraits/pan_it_auguste.jpg",
+  "alt": "Photographie : statue en marbre de l’empereur Auguste, en cuirasse, le bras droit levé"
+ },
+ "mots": {
+  "empire": {
+   "mot": "Empire",
+   "def": "Très grand territoire où un seul pouvoir commande à plusieurs peuples."
+  },
+  "empereur": {
+   "mot": "Empereur",
+   "def": "À Rome, chef unique : il commande l’armée, fait les lois et dirige la religion."
+  },
+  "legion": {
+   "mot": "Légion",
+   "def": "Unité de l’armée romaine, d’environ 5 000 soldats."
+  },
+  "province": {
+   "mot": "Province",
+   "def": "Territoire conquis, dirigé par un gouverneur envoyé par Rome."
+  },
+  "pax": {
+   "mot": "Paix romaine",
+   "def": "Longue période assez calme dans l’Empire, aux Ier et IIe siècles. En latin, *pax romana*."
+  },
+  "romanisation": {
+   "mot": "Romanisation",
+   "def": "Adoption, par les peuples conquis, de la langue et du mode de vie des Romains."
+  },
+  "thermes": {
+   "mot": "Thermes",
+   "def": "Bains publics chauffés."
+  },
+  "culte": {
+   "mot": "Culte impérial",
+   "def": "Cérémonies en l’honneur de l’empereur et de la déesse Rome."
+  },
+  "aqueduc": {
+   "mot": "Aqueduc",
+   "def": "Canal, parfois porté par un pont, qui amène l’eau en ville."
+  }
+ },
+ "reperes": [
+  {
+   "date": "146 av. J.-C.",
+   "texte": "Rome détruit Carthage"
+  },
+  {
+   "date": "52 av. J.-C.",
+   "texte": "César bat Vercingétorix à Alésia"
+  },
+  {
+   "date": "27 av. J.-C.",
+   "texte": "Auguste, premier empereur"
+  },
+  {
+   "date": "117",
+   "texte": "L’Empire est le plus grand, à la mort de Trajan"
+  },
+  {
+   "date": "212",
+   "texte": "Citoyenneté pour presque tous les habitants libres"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des conquêtes à l’Empire",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Rome conquiert d’abord l’Italie. Puis elle affronte **Carthage**, sa grande rivale d’Afrique du Nord. Le général **Hannibal** passe les Alpes avec des éléphants et menace Rome. Mais Rome gagne et rase Carthage en **146 avant J.-C.** Plus tard, **Jules César** conquiert la Gaule. Il bat le chef gaulois **Vercingétorix** à **Alésia**, en **52 avant J.-C.**"
+    },
+    {
+     "type": "p",
+     "texte": "Ces victoires donnent trop de pouvoir aux généraux, qui se font la guerre. Le dernier vainqueur, Octave, reçoit le nom d’**Auguste** en **27 avant J.-C.** ==Auguste est le premier empereur romain : la République laisse la place à l’Empire.== L’[[empereur|empereur]] commande l’armée et décide de tout, même si le Sénat existe encore."
+    },
+    {
+     "type": "figure",
+     "titre": "L’Empire romain",
+     "src": "assets/lecons/6e/empire-romain.svg",
+     "alt": "Carte. En 14, l’Empire entoure déjà presque toute la Méditerranée. En 117, il s’étend de la Bretagne à la Mésopotamie.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Limites approximatives.",
+     "cle": [
+      {
+       "couleur": "#B0463B",
+       "texte": "L’Empire à la mort d’Auguste, en 14"
+      },
+      {
+       "couleur": "#E0A59B",
+       "texte": "Les conquêtes jusqu’à la mort de Trajan, en 117"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi les Romains appellent-ils la Méditerranée « notre mer » ?",
+       "L’Empire en fait tout le tour."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "La paix romaine",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Aux Ier et IIe siècles, l’[[Empire|empire]] compte environ 60 millions d’habitants. ==La paix romaine dure environ deux siècles : l’armée garde les frontières et les échanges se développent.== Des routes solides relient les [[provinces|province]]. Les bateaux apportent à Rome le blé d’Égypte et l’huile d’Espagne. C’est la [[paix romaine|pax]]."
+    },
+    {
+     "type": "p",
+     "texte": "Mais cette paix est imposée par les [[légions|legion]]. Ceux qui se révoltent sont écrasés, comme les Juifs en 70. Et partout, des esclaves travaillent dans les champs, les mines et les maisons."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Au cirque et à l’amphithéâtre, les gladiateurs mouraient à chaque combat.",
+     "verdict": "Faux.",
+     "texte": "Un gladiateur coûtait très cher à former et à nourrir. Beaucoup de combats s’arrêtaient quand l’un des deux était blessé ou épuisé. Certains étaient de vraies vedettes. Mais le danger restait énorme, et la plupart étaient des esclaves ou des prisonniers."
+    }
+   ]
+  },
+  {
+   "titre": "Vivre comme un Romain",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dans tout l’Empire, on bâtit des villes sur le même modèle : une place centrale, le **forum**, des temples, des [[thermes|thermes]], un théâtre. Des [[aqueducs|aqueduc]] apportent l’eau, comme le **pont du Gard**. Les riches des provinces parlent latin et portent la toge. ==La romanisation est l’adoption du mode de vie romain par les peuples de l’Empire.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Une ville romaine",
+     "src": "assets/lecons/6e/ville-romaine.svg",
+     "alt": "Dessin d’une ville romaine vue du dessus. Les rues se croisent à angle droit. Au centre se trouve le forum avec un temple. Autour, il y a les thermes, le théâtre, l’amphithéâtre et un aqueduc.",
+     "credit": "Schéma : HistoriAxe. Ce n’est pas une ville réelle.",
+     "questions": [
+      [
+       "Comment sont tracées les rues ?",
+       "Elles sont droites et se croisent à angle droit, comme sur un quadrillage."
+      ],
+      [
+       "Où se trouve le forum ?",
+       "Au centre, au croisement des deux grandes rues."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Cette [[romanisation|romanisation]] n’efface pas tout. Chaque peuple garde des dieux et des habitudes. En Orient, on continue à parler grec. Pour montrer leur fidélité, tous doivent participer au [[culte impérial|culte]]."
+    },
+    {
+     "type": "p",
+     "texte": "Les habitants peuvent aussi devenir citoyens romains, par exemple après 25 ans de service dans l’armée. ==En 212, l’empereur Caracalla donne la citoyenneté romaine à presque tous les hommes et les femmes libres de l’Empire.== Trajan, né en Espagne, était déjà devenu empereur."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Des graffitis sur les murs",
+     "texte": "À Pompéi, ville recouverte par le Vésuve en 79, on lit encore des milliers de messages sur les murs. On y trouve des affiches électorales, des mots d’amour et des comptes. Quelqu’un a même écrit : « Je m’étonne, ô mur, que tu ne te sois pas écroulé sous le poids de tant de bêtises ! »",
+     "fiabilite": "Attesté : inscription relevée plusieurs fois à Pompéi."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Rome conquiert le tour de la **Méditerranée**, puis la **Gaule** (Alésia, **52 av. J.-C.**).",
+  "En **27 av. J.-C.**, **Auguste** devient le premier **empereur**.",
+  "La **paix romaine** (Ier et IIe siècles) favorise les échanges.",
+  "La **romanisation** unit l’Empire : villes, latin, culte impérial et **citoyenneté** (212)."
+ ],
+ "quiz": [
+  {
+   "question": "Qui est le premier empereur romain ?",
+   "reponses": [
+    "Jules César",
+    "Auguste",
+    "Trajan"
+   ],
+   "bonne": 1,
+   "explication": "Il reçoit ce nom en 27 av. J.-C. César, lui, n’a jamais été empereur."
+  },
+  {
+   "question": "Où César bat-il Vercingétorix ?",
+   "reponses": [
+    "À Alésia",
+    "À Carthage",
+    "À Marathon"
+   ],
+   "bonne": 0,
+   "explication": "En 52 av. J.-C., après un long siège."
+  },
+  {
+   "question": "Qu’est-ce que la romanisation ?",
+   "reponses": [
+    "La fondation de Rome",
+    "Une guerre contre les Gaulois",
+    "L’adoption du mode de vie romain"
+   ],
+   "bonne": 2,
+   "explication": "La langue, les villes, les vêtements, les loisirs…"
+  },
+  {
+   "question": "Que décide Caracalla en 212 ?",
+   "reponses": [
+    "De détruire Carthage",
+    "De donner la citoyenneté aux habitants libres",
+    "D’interdire le latin"
+   ],
+   "bonne": 1,
+   "explication": "Cela renforce l’unité de l’Empire."
+  }
+ ],
+ "ecrire": "Tu visites une ville romaine de Gaule au IIe siècle. Décris-la en cinq à dix lignes : ses rues, ses monuments, ses habitants. Utilise les mots « forum » et « thermes ».",
+ "evenements": [
+  "6e_23",
+  "6e_24",
+  "6e_25",
+  "6e_27",
+  "6e_28"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « L’empire romain dans le monde antique », classe de 6e.",
+  "Tablette de Vindolanda n° 346, British Museum.",
+  "Image d’ouverture : Auguste de Prima Porta, musées du Vatican (photographie, CC BY-SA 4.0)."
+ ]
+}

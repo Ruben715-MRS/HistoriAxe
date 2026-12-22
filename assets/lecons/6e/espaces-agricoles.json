@@ -1,0 +1,236 @@
+{
+ "id": "espaces-agricoles",
+ "classe": "6e",
+ "matiere": "geographie",
+ "theme": "Habiter un espace de faible densité",
+ "titre": "Habiter un espace agricole peu peuplé",
+ "resume": "Des champs à perte de vue au Canada, de petites parcelles dans les Andes : deux façons de vivre de la terre.",
+ "question": "Comment vit-on dans les campagnes agricoles où il y a peu d’habitants ?",
+ "accroche": "**Saskatchewan, au Canada, fin août**. L’horizon est tout plat. Au milieu d’un océan de blé, trois énormes machines avancent en ligne. Un satellite guide la première. Dans la cabine, l’agriculteur regarde sur son téléphone le prix du blé à la Bourse de Chicago. Son plus proche voisin habite à cinq kilomètres.",
+ "mots": {
+  "productive": {
+   "mot": "Agriculture productive",
+   "def": "Agriculture qui produit beaucoup, avec des machines, des engrais et peu de travailleurs."
+  },
+  "vivriere": {
+   "mot": "Agriculture vivrière",
+   "def": "Agriculture qui sert d’abord à nourrir la famille et le village."
+  },
+  "exploitation": {
+   "mot": "Exploitation agricole",
+   "def": "Ferme : les terres, les bâtiments, les machines et les bêtes d’un agriculteur."
+  },
+  "hectare": {
+   "mot": "Hectare",
+   "def": "Surface de 10 000 m², un peu plus grande qu’un terrain de football."
+  },
+  "exode": {
+   "mot": "Exode rural",
+   "def": "Départ des habitants des campagnes vers les villes."
+  },
+  "altiplano": {
+   "mot": "Altiplano",
+   "def": "Haut plateau des Andes, vers 4 000 mètres d’altitude."
+  },
+  "exporter": {
+   "mot": "Exporter",
+   "def": "Vendre à l’étranger."
+  },
+  "etagement": {
+   "mot": "Étagement",
+   "def": "Fait que les cultures changent selon l’altitude, parce qu’il fait plus froid en montant."
+  }
+ },
+ "reperes": [
+  {
+   "date": "715 hectares",
+   "texte": "Taille moyenne d’une ferme de Saskatchewan, en 2021"
+  },
+  {
+   "date": "69 hectares",
+   "texte": "Taille moyenne d’une ferme en France métropolitaine, en 2020"
+  },
+  {
+   "date": "Vers 4 000 mètres",
+   "texte": "Altitude de l’Altiplano"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Dans la Prairie canadienne : peu d’hommes, beaucoup de blé",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La **Saskatchewan** est une province plus grande que la France, avec environ 1,2 million d’habitants. Les étés sont courts et les hivers glacés, mais le sol est très fertile. On y cultive du blé, du **canola**, une sorte de colza, et des lentilles."
+    },
+    {
+     "type": "barres",
+     "titre": "La taille moyenne d’une ferme",
+     "lignes": [
+      {
+       "nom": "Saskatchewan (Canada)",
+       "valeur": 715
+      },
+      {
+       "nom": "France métropolitaine",
+       "valeur": 69
+      }
+     ],
+     "source": "Sources : Statistique Canada, 2021 ; recensement agricole français, 2020.",
+     "unite": "En hectares"
+    },
+    {
+     "type": "p",
+     "texte": "Les [[exploitations|exploitation]] sont immenses et utilisent des machines très chères. ==Dans la Prairie canadienne, une agriculture productive nourrit le monde avec très peu de travailleurs.== Une grande partie des récoltes part par le train vers les ports, puis vers l’Asie ou l’Europe. Ces fermiers [[exportent|exporter]] : ils dépendent des prix mondiaux."
+    },
+    {
+     "type": "p",
+     "texte": "Cette [[agriculture productive|productive]] a aussi des défauts. Les engrais et les pesticides polluent l’eau. Comme les fermes grossissent, il y a moins de familles. Des villages perdent leur école, leur épicerie, leur équipe de hockey."
+    }
+   ]
+  },
+  {
+   "titre": "Dans l’Altiplano, cultiver à 4 000 mètres",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **Bolivie** et au **Pérou**, l’[[Altiplano|altiplano]] est un haut plateau entouré de sommets. En montant, les cultures changent : c’est l’[[étagement|etagement]]. L’air y manque d’oxygène, et il gèle presque chaque nuit en hiver. Pourtant, des communautés **aymaras** et **quechuas** y vivent depuis des milliers d’années."
+    },
+    {
+     "type": "figure",
+     "titre": "Dans les Andes, chaque altitude a ses cultures",
+     "src": "assets/lecons/6e/etagement-andes.svg",
+     "alt": "Schéma d’une montagne des Andes. En bas, sous 1 500 mètres, des fruits tropicaux et du cacao. Vers 2 500 mètres, du maïs. Vers 3 800 mètres, des pommes de terre et du quinoa. Au-dessus de 4 200 mètres, des lamas. Tout en haut, des glaciers.",
+     "credit": "Schéma : HistoriAxe. Altitudes approximatives.",
+     "questions": [
+      [
+       "Pourquoi ne cultive-t-on pas la même chose partout ?",
+       "Plus on monte, plus il fait froid. Chaque plante a besoin d’une certaine température."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les familles ont de petites parcelles, souvent loin les unes des autres. Elles y font pousser des pommes de terre et du **quinoa**, et élèvent des lamas. ==Dans l’Altiplano, beaucoup de familles pratiquent une agriculture vivrière : elles mangent une grande partie de ce qu’elles produisent.== Cette [[agriculture vivrière|vivriere]] demande beaucoup de travail à la main."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Des pommes de terre qui durent dix ans",
+     "texte": "Comment garder des pommes de terre sans frigo ? Les habitants des Andes les laissent geler la nuit, puis les écrasent avec les pieds pour faire sortir l’eau, et les sèchent au soleil. Au bout de quelques jours, elles deviennent légères et dures comme de la craie. C’est le *chuño*. On peut le garder des années. C’est l’ancêtre des aliments lyophilisés !",
+     "fiabilite": "Attesté : cette technique était déjà utilisée avant les Incas, et elle l’est toujours."
+    }
+   ]
+  },
+  {
+   "titre": "Des campagnes reliées au monde",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Vers 2010, le monde entier a voulu manger du quinoa. Les prix ont grimpé, et des habitants partis en ville sont revenus cultiver. Mais on a trop semé : les sols se sont abîmés, puis les prix ont chuté."
+    },
+    {
+     "type": "p",
+     "texte": "Beaucoup de jeunes partent donc vers les villes, comme **El Alto** ou La Paz : c’est l’[[exode rural|exode]]. ==Même loin des villes, les campagnes dépendent des villes et du reste du monde.== Un prix qui change à Chicago ou à Paris peut bouleverser la vie d’un village."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Peu d’habitants, cela veut dire que la région est pauvre.",
+     "verdict": "Faux.",
+     "texte": "La Saskatchewan est peu peuplée parce que les machines font presque tout le travail, et elle est riche. L’Altiplano est peu peuplé à cause de l’altitude et des départs, et beaucoup d’habitants y sont pauvres. Une même densité peut cacher des vies très différentes."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux campagnes peu peuplées",
+     "colonnes": [
+      "Prairie canadienne",
+      "Altiplano"
+     ],
+     "lignes": [
+      [
+       "Contraintes",
+       "Hiver très froid, peu de pluie",
+       "Altitude, gel, sécheresse"
+      ],
+      [
+       "Taille des fermes",
+       "Des centaines d’[[hectares|hectare]]",
+       "Quelques parcelles"
+      ],
+      [
+       "Outils",
+       "Machines, satellites",
+       "Outils à main, parfois un tracteur"
+      ],
+      [
+       "Pour qui ?",
+       "Le marché mondial",
+       "La famille, le marché du village"
+      ],
+      [
+       "Difficultés",
+       "Pollution, villages qui se vident",
+       "Pauvreté, départ des jeunes"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Un espace agricole peut être **peu peuplé** pour des raisons très différentes.",
+  "Dans la **Prairie canadienne** : immenses fermes, machines, vente au monde entier.",
+  "Dans l’**Altiplano** : petites parcelles, **agriculture vivrière**, altitude.",
+  "Ces campagnes sont **reliées** aux villes et au monde, et beaucoup de jeunes les quittent."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce qu’une agriculture vivrière ?",
+   "reponses": [
+    "Elle nourrit d’abord la famille",
+    "Elle est vendue au monde entier",
+    "Elle ne produit que des fleurs"
+   ],
+   "bonne": 0,
+   "explication": "L’agriculture productive, elle, est tournée vers la vente."
+  },
+  {
+   "question": "Pourquoi faut-il peu de travailleurs en Saskatchewan ?",
+   "reponses": [
+    "On n’y cultive rien",
+    "Les machines font presque tout",
+    "Les fermes sont minuscules"
+   ],
+   "bonne": 1,
+   "explication": "Une ferme y mesure en moyenne 715 hectares."
+  },
+  {
+   "question": "Que cultive-t-on vers 4 000 mètres dans les Andes ?",
+   "reponses": [
+    "Des bananes",
+    "Du cacao",
+    "Des pommes de terre et du quinoa"
+   ],
+   "bonne": 2,
+   "explication": "Ces plantes supportent le froid."
+  },
+  {
+   "question": "Comment appelle-t-on le départ vers les villes ?",
+   "reponses": [
+    "L’étagement",
+    "L’exode rural",
+    "L’exportation"
+   ],
+   "bonne": 1,
+   "explication": "Il vide certains villages."
+  }
+ ],
+ "ecrire": "Compare en cinq à dix lignes la vie d’un agriculteur de la Prairie canadienne et celle d’une famille de l’Altiplano. Parle de la terre, des outils et de ceux qui mangent les récoltes.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Habiter un espace de faible densité », classe de 6e.",
+  "Statistique Canada, Recensement de l’agriculture de 2021.",
+  "Agreste, Recensement agricole 2020.",
+  "Mongabay, mai 2026 (les sols après le boom du quinoa)."
+ ]
+}

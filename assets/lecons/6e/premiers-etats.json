@@ -1,0 +1,202 @@
+{
+ "id": "premiers-etats",
+ "classe": "6e",
+ "matiere": "histoire",
+ "theme": "La longue histoire de l’humanité et des migrations",
+ "titre": "Premiers États, premières écritures",
+ "resume": "En Mésopotamie et en Égypte naissent les premières villes, les premiers royaumes et l’écriture.",
+ "question": "Pourquoi les humains inventent-ils l’écriture et l’État ?",
+ "accroche": "**Uruk, en Mésopotamie, vers 3300 avant J.-C.** Dans la cour du temple, un homme compte des sacs d’orge. Il y en a trop pour sa mémoire. Il prend un morceau d’argile molle, un roseau taillé, et trace de petits signes : tant de sacs, pour telle personne. Il ne raconte pas une histoire de héros. Il fait des comptes. Et il est en train d’inventer **l’écriture**.",
+ "image": {
+  "src": "assets/portraits/pan_eg_ramses2.jpg",
+  "alt": "Photographie : buste géant de Ramsès II en granit, coiffé du némès et portant une fausse barbe"
+ },
+ "mots": {
+  "etat": {
+   "mot": "État",
+   "def": "Pouvoir qui dirige un territoire et ses habitants : il fait des lois, lève des impôts et a une armée."
+  },
+  "citeetat": {
+   "mot": "Cité-État",
+   "def": "Ville indépendante, avec ses champs et ses villages, qui a son propre roi et ses propres lois."
+  },
+  "cuneiforme": {
+   "mot": "Écriture cunéiforme",
+   "def": "Écriture de Mésopotamie, faite de signes en forme de clous ou de coins."
+  },
+  "hieroglyphe": {
+   "mot": "Hiéroglyphe",
+   "def": "Signe de l’écriture des Égyptiens. Il représente un son, un mot ou une idée."
+  },
+  "scribe": {
+   "mot": "Scribe",
+   "def": "Personne dont le métier est d’écrire et de compter."
+  },
+  "pharaon": {
+   "mot": "Pharaon",
+   "def": "Roi de l’Égypte ancienne."
+  },
+  "irrigation": {
+   "mot": "Irrigation",
+   "def": "Arrosage des champs grâce à des canaux."
+  },
+  "mesopotamie": {
+   "mot": "Mésopotamie",
+   "def": "Région située entre deux fleuves, le Tigre et l’Euphrate, surtout dans l’Irak actuel."
+  }
+ },
+ "reperes": [
+  {
+   "date": "Vers 3300 av. J.-C.",
+   "texte": "Invention de l’écriture en Mésopotamie"
+  },
+  {
+   "date": "Vers 3000 av. J.-C.",
+   "texte": "Un seul royaume en Égypte"
+  },
+  {
+   "date": "Vers 2560 av. J.-C.",
+   "texte": "Grande pyramide de Khéops"
+  },
+  {
+   "date": "Vers 1750 av. J.-C.",
+   "texte": "Lois du roi Hammurabi"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des villes au bord des fleuves",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En [[Mésopotamie|mesopotamie]], il pleut très peu. Mais deux fleuves apportent de l’eau : le **Tigre** et l’**Euphrate**. En Égypte, le **Nil** déborde chaque été et laisse une boue très fertile. Les paysans creusent des canaux. Grâce à cette [[irrigation|irrigation]], les récoltes sont énormes."
+    },
+    {
+     "type": "figure",
+     "titre": "Les premiers États",
+     "src": "assets/lecons/6e/orient-ancien.svg",
+     "alt": "Carte. Les premières villes et les premiers royaumes se trouvent le long du Nil, en Égypte, et le long du Tigre et de l’Euphrate, en Mésopotamie.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Côtes d’aujourd’hui.",
+     "questions": [
+      [
+       "Quel est le point commun des villes de la carte ?",
+       "Elles sont presque toutes au bord d’un grand fleuve, qui permet de cultiver et de se déplacer."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Avec ces récoltes, tout le monde n’a plus besoin de cultiver. Il y a des potiers, des soldats, des prêtres, des marchands. ==Les premières villes naissent en Mésopotamie, il y a plus de 5 000 ans.== **Uruk** compte alors des dizaines de milliers d’habitants, un grand temple et des murailles. Chaque [[cité-État|citeetat]] a son roi et son dieu protecteur."
+    }
+   ]
+  },
+  {
+   "titre": "Écrire pour compter, puis pour tout dire",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour gérer les réserves, les impôts et les échanges, il faut garder des traces. ==Vers 3300 avant J.-C., les Mésopotamiens inventent l’écriture, d’abord pour faire des comptes.== Au début, un signe est un petit dessin. Puis il devient un groupe de traits en forme de clous : c’est l’[[écriture cunéiforme|cuneiforme]]. À la même époque, les Égyptiens créent les [[hiéroglyphes|hieroglyphe]]."
+    },
+    {
+     "type": "p",
+     "texte": "Très peu de gens savent lire. Les [[scribes|scribe]] apprennent pendant des années des centaines de signes. L’école est dure, mais le métier est respecté. Avec le temps, on écrit aussi des lois, des lettres, des prières et des histoires, comme celle du roi **Gilgamesh**."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La plus vieille réclamation du monde",
+     "texte": "Vers 1750 avant J.-C., à Ur, un client nommé Nanni est furieux. Le marchand Ea-nasir lui a livré du mauvais cuivre et a mal reçu son messager. Nanni lui écrit donc une lettre de reproches, sur une tablette d’argile. Près de 4 000 ans plus tard, on peut encore la lire dans un musée de Londres !",
+     "fiabilite": "Attesté : tablette conservée au British Museum."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Avant l’écriture, les humains n’avaient pas d’histoire.",
+     "verdict": "Faux.",
+     "texte": "Ils ont vécu, inventé, voyagé et créé pendant des millions d’années. Mais ils n’ont pas laissé de textes. On étudie donc leur vie grâce aux objets, aux os et aux peintures. Et beaucoup de peuples ont transmis leur histoire par la parole."
+    }
+   ]
+  },
+  {
+   "titre": "Des rois et des dieux",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Un [[État|etat]] commande un territoire. Vers **3000 avant J.-C.**, un roi réunit la Haute et la Basse-Égypte. Selon la tradition, c’est **Narmer**. ==L’Égypte devient un seul royaume, dirigé par le pharaon, que l’on croit lié aux dieux.== Le [[pharaon|pharaon]] commande l’armée, rend la justice et fait bâtir des temples. Des milliers de scribes l’aident à lever les impôts."
+    },
+    {
+     "type": "p",
+     "texte": "Il fait aussi construire son tombeau. La grande **pyramide de Khéops** mesurait près de 147 mètres. Elle est restée la plus haute construction du monde pendant plus de 3 800 ans. Plus tard, **Ramsès II** règne 66 ans et couvre l’Égypte de statues à son image."
+    },
+    {
+     "type": "p",
+     "texte": "En Mésopotamie, le roi **Hammurabi** de Babylone fait graver près de 300 règles sur une grande pierre noire. ==Les lois de Hammurabi montrent qu’un roi veut faire régner le même ordre dans tout son royaume.== Mais la justice n’est pas la même pour tous. La peine change selon que la victime est un homme libre ou un esclave."
+    },
+    {
+     "type": "citation",
+     "texte": "Si un homme a crevé l’œil d’un homme libre, on lui crèvera l’œil.",
+     "source": "Lois de Hammurabi, vers 1750 av. J.-C. (traduction simplifiée)"
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les premières **villes** et les premiers **États** naissent en **Mésopotamie** et en **Égypte**, près des grands fleuves.",
+  "L’**écriture** est inventée vers **3300 av. J.-C.**, d’abord pour **compter**.",
+  "Les **scribes** écrivent en cunéiforme ou en hiéroglyphes.",
+  "L’Égypte est dirigée par un **pharaon**, chef et personnage sacré."
+ ],
+ "quiz": [
+  {
+   "question": "À quoi sert d’abord l’écriture ?",
+   "reponses": [
+    "À raconter des légendes",
+    "À faire des comptes",
+    "À écrire des lettres d’amour"
+   ],
+   "bonne": 1,
+   "explication": "Les plus vieilles tablettes parlent d’orge, de bêtes et de travailleurs."
+  },
+  {
+   "question": "Quels fleuves traversent la Mésopotamie ?",
+   "reponses": [
+    "Le Nil et le Congo",
+    "Le Rhin et le Danube",
+    "Le Tigre et l’Euphrate"
+   ],
+   "bonne": 2,
+   "explication": "Le Nil, lui, traverse l’Égypte."
+  },
+  {
+   "question": "Comment appelle-t-on le roi d’Égypte ?",
+   "reponses": [
+    "Le pharaon",
+    "Le scribe",
+    "Le consul"
+   ],
+   "bonne": 0,
+   "explication": "On le croit lié aux dieux."
+  },
+  {
+   "question": "Que fait graver Hammurabi ?",
+   "reponses": [
+    "Une carte",
+    "Des lois",
+    "Un poème"
+   ],
+   "bonne": 1,
+   "explication": "La pierre est aujourd’hui au musée du Louvre."
+  }
+ ],
+ "ecrire": "Tu es scribe à Uruk ou en Égypte. Raconte ta journée en cinq à dix lignes : ce que tu écris, sur quoi, avec quoi et pour qui. Utilise les mots « écriture » et « État ».",
+ "evenements": [
+  "6e_11",
+  "6e_12",
+  "6e_13"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « La longue histoire de l’humanité et des migrations », classe de 6e.",
+  "Tablette de Nanni à Ea-nasir, British Museum, Londres.",
+  "Stèle des lois de Hammurabi, musée du Louvre.",
+  "Image d’ouverture : Ramsès II, buste du Ramesséum, British Museum (photographie Szilas, CC BY-SA 4.0)."
+ ]
+}

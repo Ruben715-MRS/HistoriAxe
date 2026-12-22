@@ -109,13 +109,15 @@ test('byTheme, forEvent et next suivent l\'ordre du programme', () => {
     assert.equal(LeconsCore.byTheme(cat, '5e', 'geographie').length, 3);
     assert.deepEqual(['histoire', 'geographie', 'emc'].map((m) => LeconsCore.byTheme(cat, '4e', m).reduce((n, g) => n + g.lecons.length, 0)), [10, 7, 3]);
     assert.deepEqual(['histoire', 'geographie', 'emc'].map((m) => LeconsCore.byTheme(cat, '3e', m).reduce((n, g) => n + g.lecons.length, 0)), [11, 7, 3]);
+    assert.deepEqual(['histoire', 'geographie', 'emc'].map((m) => LeconsCore.byTheme(cat, '6e', m).reduce((n, g) => n + g.lecons.length, 0)), [10, 8, 3]);
     assert.equal(LeconsCore.next(cat, 'byzance-carolingiens').id, 'islam-bagdad');
     assert.equal(LeconsCore.next(cat, 'roi-absolu'), null, 'la leçon suivante reste dans la même matière');
     assert.deepEqual(LeconsCore.forEvent(cat, ['5e_7']).map((l) => l.id), ['byzance-carolingiens']);
 });
 
-test('tous les événements de 5e, de 4e et de 3e sont dans au moins une leçon d\'histoire', () => {
+test('tous les événements de 6e, de 5e, de 4e et de 3e sont dans au moins une leçon d\'histoire', () => {
     const cat = construire().lecons;
+    for (let i = 1; i <= 30; i++) assert.ok(LeconsCore.forEvent(cat, ['6e_' + i]).length, '6e_' + i);
     for (let i = 1; i <= 36; i++) assert.ok(LeconsCore.forEvent(cat, ['5e_' + i]).length, '5e_' + i);
     for (let i = 1; i <= 40; i++) assert.ok(LeconsCore.forEvent(cat, ['4e_' + i]).length, '4e_' + i);
     for (let i = 1; i <= 49; i++) if (i !== 26) assert.ok(LeconsCore.forEvent(cat, ['3e_' + i]).length, '3e_' + i); // 3e_26 n'existe pas

@@ -1,0 +1,226 @@
+{
+ "id": "vie-privee",
+ "classe": "6e",
+ "matiere": "emc",
+ "theme": "Apprendre à vivre dans une société démocratique",
+ "titre": "Le droit à la vie privée",
+ "resume": "Ton journal, tes photos, tes messages : ta vie privée t’appartient. Celle des autres aussi.",
+ "question": "Comment protéger sa vie privée et respecter celle des autres, surtout en ligne ?",
+ "accroche": "**Dans le car, au retour d’une sortie**. Inès s’est endormie, la bouche ouverte. Clic ! Quelqu’un la prend en photo. Dix secondes plus tard, l’image est dans le groupe de la classe. Vingt-huit personnes l’ont vue. Des rires, des cœurs, un commentaire méchant. Inès se réveille et ne comprend pas pourquoi tout le monde la regarde. (Histoire inventée.)",
+ "mots": {
+  "privee": {
+   "mot": "Vie privée",
+   "def": "Tout ce qui ne regarde que toi : ta santé, ta famille, tes amours, tes messages, ton image…"
+  },
+  "intime": {
+   "mot": "Intimité",
+   "def": "Ce que l’on garde pour soi ou pour quelques personnes de confiance : son corps, ses sentiments, ses secrets."
+  },
+  "image": {
+   "mot": "Droit à l’image",
+   "def": "Droit de décider si une photo ou une vidéo de soi peut être montrée."
+  },
+  "donnees": {
+   "mot": "Données personnelles",
+   "def": "Informations qui permettent de te reconnaître : nom, adresse, photo, voix…"
+  },
+  "traces": {
+   "mot": "Traces numériques",
+   "def": "Ce que tu laisses en utilisant Internet : messages, photos, recherches, lieux."
+  },
+  "cyber": {
+   "mot": "Cyberharcèlement",
+   "def": "Violences répétées par téléphone ou sur Internet : insultes, moqueries, photos humiliantes."
+  },
+  "consentement": {
+   "mot": "Consentement",
+   "def": "Accord donné librement. On peut toujours dire non ou changer d’avis."
+  },
+  "cide": {
+   "mot": "Convention internationale des droits de l’enfant",
+   "def": "Texte de 1989 qui dit les droits de tous les enfants du monde."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1970",
+   "texte": "Le droit au respect de la vie privée entre dans le Code civil"
+  },
+  {
+   "date": "1978",
+   "texte": "Loi « informatique et libertés » et création de la CNIL"
+  },
+  {
+   "date": "1989",
+   "texte": "Convention internationale des droits de l’enfant"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un droit, même pour les enfants",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Il y a des choses que l’on raconte à tout le monde, et d’autres que l’on garde pour soi. C’est normal, et c’est un droit. ==Chaque personne, même un enfant, a droit au respect de sa vie privée.== Il est écrit dans le **Code civil** et dans la [[Convention internationale des droits de l’enfant|cide]]."
+    },
+    {
+     "type": "citation",
+     "texte": "Nul enfant ne fera l’objet d’immixtions arbitraires ou illégales dans sa vie privée, sa famille, son domicile ou sa correspondance.",
+     "source": "Convention internationale des droits de l’enfant, article 16 (extrait). « Immixtions » : le fait de se mêler de ce qui ne nous regarde pas."
+    },
+    {
+     "type": "p",
+     "texte": "Ta [[vie privée|privee]], c’est ta famille, ta santé, tes sentiments, tes messages, ton corps. Les parents doivent te protéger, donc ils peuvent fixer des règles, surtout quand tu es jeune. Mais en grandissant, tu as besoin de plus d’[[intimité|intime]]. Le mieux est d’en parler ensemble."
+    },
+    {
+     "type": "figure",
+     "titre": "Mes cercles de confiance",
+     "src": "assets/lecons/6e/cercles-vie-privee.svg",
+     "alt": "Schéma de quatre cercles, du plus petit au plus grand : moi, mes proches de confiance, mes camarades, tout le monde. Pour chaque cercle, un exemple de ce que l’on peut partager.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Dans quel cercle mettrais-tu ton adresse ? Ta chanson préférée ?",
+       "L’adresse, seulement pour les proches. La chanson préférée peut aller dans le grand cercle, si tu en as envie."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Mon image et mes traces",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Ton visage t’appartient. ==Avant de publier la photo de quelqu’un, il faut lui demander son accord : c’est le [[droit à l’image|image]].== Pour un enfant, il faut aussi celui de ses parents. Ce [[consentement|consentement]] doit être libre. Et avoir dit oui pour une photo ne veut pas dire oui pour toutes les autres."
+    },
+    {
+     "type": "p",
+     "texte": "En ligne, tu laisses des [[traces|traces]] : ce que tu écris, ce que tu regardes, l’endroit où tu es. Des entreprises utilisent ces [[données personnelles|donnees]] pour te montrer de la publicité. En France, la **CNIL** veille à la protection de ces informations."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Si je supprime ma photo, elle disparaît.",
+     "verdict": "Pas toujours.",
+     "texte": "Quelqu’un a pu l’enregistrer, en faire une capture d’écran ou l’envoyer ailleurs. Avant de publier, pose-toi trois questions. Est-ce que je la montrerais à toute ma famille ? La personne est-elle d’accord ? Et dans cinq ans, serai-je encore content ?"
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le premier procès d’une photo volée",
+     "texte": "En 1858, la grande actrice **Rachel** vient de mourir. Sa sœur fait prendre une photo, pour la famille seulement. Mais un dessin tiré de cette photo est mis en vente. La famille va au tribunal, et gagne : personne ne peut montrer le visage d’un mort sans l’accord de ses proches. C’était bien avant les téléphones !",
+     "fiabilite": "Attesté : jugement du tribunal civil de la Seine, 16 juin 1858."
+    }
+   ]
+  },
+  {
+   "titre": "Quand la limite est dépassée",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Lire le journal intime de sa sœur, fouiller dans un téléphone, répéter un secret : tout cela fait du mal. En ligne, c’est pire, car des centaines de personnes peuvent voir et se moquer, jour et nuit. ==Des moqueries ou des humiliations répétées en ligne sont du cyberharcèlement : la loi l’interdit et le punit.=="
+    },
+    {
+     "type": "p",
+     "texte": "Partager une photo humiliante, même sans l’avoir prise, c’est participer au [[cyberharcèlement|cyber]]. Un simple « j’aime » peut blesser. À l’inverse, un seul message de soutien peut tout changer."
+    },
+    {
+     "type": "tableau",
+     "titre": "Que faire si cela arrive ?",
+     "colonnes": [
+      "Le bon réflexe"
+     ],
+     "lignes": [
+      [
+       "1",
+       "Ne pas répondre et ne pas rester seul"
+      ],
+      [
+       "2",
+       "Garder des preuves : captures d’écran, dates"
+      ],
+      [
+       "3",
+       "En parler à un adulte : parent, professeur, CPE, infirmière"
+      ],
+      [
+       "4",
+       "Bloquer et signaler les comptes"
+      ],
+      [
+       "5",
+       "Appeler le **3018**, gratuit et confidentiel"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La plupart des réseaux sociaux n’acceptent pas les enfants de moins de 13 ans. Ce n’est pas une punition : ces outils n’ont pas été pensés pour eux. Au collège, l’usage du téléphone est interdit, ce qui protège aussi l’intimité de chacun."
+    },
+    {
+     "type": "cas",
+     "titre": "La photo du car",
+     "texte": "Reprends l’histoire d’Inès, au début de la leçon. Tu fais partie du groupe et tu viens de recevoir la photo.",
+     "question": "Que fais-tu ?",
+     "reponse": "Tu ne la partages pas et tu ne ris pas avec les autres. Tu peux écrire : « Supprime ça, elle n’est pas d’accord. » Tu vas voir Inès pour la soutenir. Et si la photo reste en ligne ou si les moqueries continuent, tu préviens un adulte. Ce n’est pas « balancer » : c’est aider."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Toute personne, même un **enfant**, a droit au respect de sa **vie privée**.",
+  "Avant de publier une photo, il faut l’**accord** de la personne : c’est le **droit à l’image**.",
+  "Sur Internet, on laisse des **traces**, souvent difficiles à effacer.",
+  "Le **cyberharcèlement** est interdit par la loi. On en parle à un adulte ou au **3018**."
+ ],
+ "quiz": [
+  {
+   "question": "Que faut-il faire avant de publier la photo d’un camarade ?",
+   "reponses": [
+    "Lui demander son accord",
+    "La rendre plus drôle",
+    "Rien, si on est amis"
+   ],
+   "bonne": 0,
+   "explication": "C’est le droit à l’image."
+  },
+  {
+   "question": "Quel numéro appeler en cas de cyberharcèlement ?",
+   "reponses": [
+    "Le 3018",
+    "Le 15",
+    "Le 112"
+   ],
+   "bonne": 0,
+   "explication": "Il est gratuit, anonyme et confidentiel."
+  },
+  {
+   "question": "Une photo supprimée a-t-elle toujours disparu ?",
+   "reponses": [
+    "Oui, toujours",
+    "Oui, après une heure",
+    "Non, quelqu’un a pu la garder"
+   ],
+   "bonne": 2,
+   "explication": "Une capture d’écran suffit."
+  },
+  {
+   "question": "Qui protège les données personnelles en France ?",
+   "reponses": [
+    "L’Unesco",
+    "La CNIL",
+    "La Bourse"
+   ],
+   "bonne": 1,
+   "explication": "La CNIL a été créée en 1978."
+  }
+ ],
+ "ecrire": "Rédige une charte de cinq règles pour le groupe de messages de ta classe. Explique chaque règle en une phrase. Utilise les mots « accord » et « vie privée ».",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique (BO n° 24 du 13 juin 2024).",
+  "Livret Éduscol d’accompagnement du programme d’EMC, classe de 6e.",
+  "Convention internationale des droits de l’enfant, article 16.",
+  "Code civil, article 9 ; Code pénal, articles 222-33-2-2 et 222-33-2-3.",
+  "CNIL, ressources pour les 10-14 ans ; numéro national 3018 (association e-Enfance)."
+ ]
+}

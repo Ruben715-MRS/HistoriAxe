@@ -1,0 +1,224 @@
+{
+ "id": "laicite-ecole",
+ "classe": "6e",
+ "matiere": "emc",
+ "theme": "Apprendre à vivre dans une société démocratique",
+ "titre": "La laïcité à l’École",
+ "resume": "Croire, ne pas croire, changer d’avis : la laïcité protège la liberté de chacun.",
+ "question": "Comment la laïcité permet-elle d’apprendre et de vivre ensemble, avec nos différences ?",
+ "accroche": "**À la cantine, un midi**. Autour de la table, il y a Adam, Sarah, Jules et Mei. L’un va à la mosquée, l’autre à la synagogue, le troisième dit qu’il ne croit en rien, la quatrième n’en sait rien encore. Ils parlent surtout du match de samedi. Personne n’a demandé à l’autre de prouver sa religion. Cela te paraît normal ? Il a fallu beaucoup de temps pour y arriver. (Personnages inventés.)",
+ "mots": {
+  "laicite": {
+   "mot": "Laïcité",
+   "def": "Principe qui garantit la liberté de croire ou de ne pas croire. L’État ne favorise aucune religion et traite tout le monde de la même façon."
+  },
+  "conscience": {
+   "mot": "Liberté de conscience",
+   "def": "Droit de penser et de croire ce que l’on veut, ou de ne pas croire."
+  },
+  "neutre": {
+   "mot": "Neutralité",
+   "def": "Fait de ne montrer aucune préférence, par exemple entre les religions."
+  },
+  "athee": {
+   "mot": "Athée",
+   "def": "Personne qui pense que Dieu n’existe pas."
+  },
+  "agnostique": {
+   "mot": "Agnostique",
+   "def": "Personne qui dit qu’on ne peut pas savoir si Dieu existe."
+  },
+  "ostensible": {
+   "mot": "Signe ostensible",
+   "def": "Signe ou tenue qui montre tout de suite la religion de quelqu’un."
+  },
+  "proselytisme": {
+   "mot": "Prosélytisme",
+   "def": "Fait de chercher à convaincre quelqu’un de changer de religion."
+  },
+  "charte": {
+   "mot": "Charte de la laïcité",
+   "def": "Texte de quinze articles, affiché dans les écoles depuis 2013."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1881-1882",
+   "texte": "L’école publique devient gratuite, laïque et obligatoire"
+  },
+  {
+   "date": "1905",
+   "texte": "Loi de séparation des Églises et de l’État"
+  },
+  {
+   "date": "2004",
+   "texte": "Loi sur les signes religieux à l’école"
+  },
+  {
+   "date": "2013",
+   "texte": "Charte de la laïcité à l’École"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une liberté pour chacun",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En France, il y a des chrétiens, des musulmans, des juifs, des bouddhistes. Il y a aussi des [[athées|athee]], des [[agnostiques|agnostique]] et des gens que la question n’intéresse pas. ==La laïcité protège la liberté de croire, de ne pas croire et de changer d’avis.== C’est la [[liberté de conscience|conscience]]."
+    },
+    {
+     "type": "citation",
+     "texte": "La République assure la liberté de conscience. Elle garantit le libre exercice des cultes.",
+     "source": "Loi du 9 décembre 1905, article 1 (début)"
+    },
+    {
+     "type": "p",
+     "texte": "Depuis **1905**, l’État et les religions sont séparés. L’État ne commande pas les religions, et les religions ne commandent pas l’État. Il doit aussi être [[neutre|neutre]] : il traite tous les citoyens de la même façon."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Être laïque, c’est être contre les religions.",
+     "verdict": "Faux.",
+     "texte": "La [[laïcité|laicite]] n’est pas une opinion sur Dieu. On peut être croyant et laïque, athée et laïque. Elle ne dit pas ce qu’il faut penser. Elle permet justement à chacun de penser librement."
+    }
+   ]
+  },
+  {
+   "titre": "À l’École publique",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’École accueille tous les enfants. ==À l’École publique, les professeurs et tout le personnel sont neutres : ils ne montrent pas leur religion.== Ainsi, aucun élève ne se sent mis à part. Cette neutralité protège les élèves : personne n’essaie de les influencer."
+    },
+    {
+     "type": "p",
+     "texte": "Depuis la loi de **2004**, les élèves des écoles, collèges et lycées publics ne portent pas de [[signe ostensible|ostensible]] : grande croix, kippa, voile… Un petit bijou discret reste permis. Le [[prosélytisme|proselytisme]] est interdit."
+    },
+    {
+     "type": "p",
+     "texte": "Mais on a le droit de parler des religions ! En histoire, tu étudies le judaïsme, le christianisme et l’islam. On apprend ce que les gens croient et ont cru, sans dire ce qu’il faut croire. Personne ne peut refuser une leçon au nom de sa religion."
+    },
+    {
+     "type": "tableau",
+     "titre": "Permis ou interdit au collège public ?",
+     "colonnes": [
+      "Réponse",
+      "Pourquoi ?"
+     ],
+     "lignes": [
+      [
+       "Étudier la Bible en histoire",
+       "Permis",
+       "C’est un savoir, pas une prière"
+      ],
+      [
+       "Porter une petite médaille discrète",
+       "Permis",
+       "Le signe est discret"
+      ],
+      [
+       "Un professeur qui porte un signe religieux",
+       "Interdit",
+       "Il doit rester neutre"
+      ],
+      [
+       "Se moquer de la religion d’un camarade",
+       "Interdit",
+       "C’est un manque de respect, parfois une discrimination"
+      ],
+      [
+       "Refuser le cours de SVT pour sa religion",
+       "Interdit",
+       "Le programme est le même pour tous"
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Une charte au mur",
+     "texte": "Regarde bien dans le hall de ton collège : une affiche bleu, blanc, rouge s’y trouve sûrement. C’est la [[Charte de la laïcité|charte]]. Elle a quinze articles très courts. L’article 3 dit que la laïcité garantit la liberté de conscience à tous. Essaie de la trouver, puis choisis l’article que tu préfères !",
+     "fiabilite": "La Charte a été publiée le 9 septembre 2013 ; elle doit être affichée dans les écoles et établissements publics."
+    }
+   ]
+  },
+  {
+   "titre": "Vivre ensemble au quotidien",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La laïcité n’efface pas les différences. Dans la rue, on peut porter un signe religieux, si l’on ne cache pas son visage. On peut aller dans une église, une mosquée, une synagogue ou un temple. Les règles de l’École sont particulières, parce que les élèves sont jeunes et apprennent ensemble."
+    },
+    {
+     "type": "p",
+     "texte": "Le respect vaut pour les personnes. ==On peut discuter d’une idée ou d’une croyance, mais on n’a jamais le droit d’insulter quelqu’un à cause de sa religion.== La loi punit les insultes et les violences contre les croyants comme contre les non-croyants."
+    },
+    {
+     "type": "cas",
+     "titre": "Le menu de la cantine",
+     "texte": "Dans un collège, un élève se moque d’un camarade qui ne prend pas de porc. « Tu ne sais pas ce que tu rates, mange comme tout le monde ! » L’autre baisse les yeux. (Situation inventée.)",
+     "question": "Que peux-tu dire ou faire ?",
+     "reponse": "On mange ou non d’un plat pour beaucoup de raisons : religion, santé, goût. Cela ne regarde personne. Tu peux soutenir ton camarade, dire calmement que la moquerie n’est pas drôle, et prévenir un adulte si elle recommence."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La **laïcité** garantit la **liberté** de croire, de ne pas croire et de changer d’avis.",
+  "L’État est **neutre** : il ne favorise aucune religion (loi de **1905**).",
+  "À l’École publique, le personnel est neutre et les élèves ne portent pas de **signe ostensible** (loi de **2004**).",
+  "On étudie les **faits religieux** en classe, sans dire ce qu’il faut croire."
+ ],
+ "quiz": [
+  {
+   "question": "Que protège la laïcité ?",
+   "reponses": [
+    "Une seule religion",
+    "La liberté de conscience de chacun",
+    "Les athées seulement"
+   ],
+   "bonne": 1,
+   "explication": "Croyants et non-croyants ont les mêmes droits."
+  },
+  {
+   "question": "Quelle loi sépare les Églises et l’État ?",
+   "reponses": [
+    "La loi de 1905",
+    "La loi de 2004",
+    "La loi de 1789"
+   ],
+   "bonne": 0,
+   "explication": "Elle date du 9 décembre 1905."
+  },
+  {
+   "question": "Pourquoi les professeurs ne montrent-ils pas leur religion ?",
+   "reponses": [
+    "Ils n’en ont pas",
+    "C’est un secret",
+    "Ils doivent être neutres"
+   ],
+   "bonne": 2,
+   "explication": "Ils accueillent tous les élèves de la même façon."
+  },
+  {
+   "question": "Peut-on étudier les religions en histoire ?",
+   "reponses": [
+    "Oui, comme un savoir",
+    "Non, jamais",
+    "Seulement si on est croyant"
+   ],
+   "bonne": 0,
+   "explication": "Connaître n’est pas croire."
+  }
+ ],
+ "ecrire": "Un ami étranger te demande : « La laïcité, c’est quoi ? » Réponds-lui en cinq à dix lignes, avec un exemple pris dans ton collège.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique (BO n° 24 du 13 juin 2024).",
+  "Livret Éduscol d’accompagnement du programme d’EMC, classe de 6e.",
+  "Loi du 9 décembre 1905 concernant la séparation des Églises et de l’État.",
+  "Loi n° 2004-228 du 15 mars 2004 (Code de l’éducation, article L. 141-5-1).",
+  "Charte de la laïcité à l’École, 9 septembre 2013.",
+  "Convention internationale des droits de l’enfant, article 14."
+ ]
+}

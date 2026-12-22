@@ -1,0 +1,210 @@
+{
+ "id": "occuper-espace",
+ "classe": "6e",
+ "matiere": "geographie",
+ "theme": "Le monde habité",
+ "titre": "Mille façons d’occuper l’espace",
+ "resume": "Village serré, fermes isolées, tours, maisons sur l’eau : les humains ne s’installent pas partout pareil.",
+ "question": "Comment les humains s’installent-ils sur la Terre, et pourquoi de façons si différentes ?",
+ "accroche": "**Ganvié, au Bénin**. Le matin, Afi prend sa pirogue pour aller à l’école. Son village est posé **sur un lac**. Les maisons, l’église et la pharmacie sont montées sur de hauts pieux. Au marché, les vendeuses rapprochent leurs barques. Environ 30 000 personnes vivent ici. (Afi est un personnage inventé. Ganvié, lui, existe bien.)",
+ "mots": {
+  "groupe": {
+   "mot": "Habitat groupé",
+   "def": "Maisons serrées les unes contre les autres, dans un village ou une ville."
+  },
+  "disperse": {
+   "mot": "Habitat dispersé",
+   "def": "Maisons isolées, séparées par des champs ou des bois."
+  },
+  "lineaire": {
+   "mot": "Habitat linéaire",
+   "def": "Maisons alignées le long d’une route, d’une rivière ou d’une côte."
+  },
+  "oasis": {
+   "mot": "Oasis",
+   "def": "Lieu où l’on peut cultiver dans un désert, grâce à l’eau."
+  },
+  "nomade": {
+   "mot": "Nomade",
+   "def": "Personne qui se déplace avec son habitation, au cours de l’année."
+  },
+  "vertical": {
+   "mot": "Habitat vertical",
+   "def": "Logements empilés dans des immeubles ou des tours."
+  },
+  "accessible": {
+   "mot": "Accessible",
+   "def": "Facile à atteindre, bien relié aux autres lieux."
+  },
+  "paysage": {
+   "mot": "Paysage",
+   "def": "Ce que l’on voit d’un lieu, d’un seul regard."
+  }
+ },
+ "reperes": [
+  {
+   "date": "Environ 20 000",
+   "texte": "Habitants au km² à Paris"
+  },
+  {
+   "date": "Environ 120",
+   "texte": "Habitants au km² en France métropolitaine"
+  },
+  {
+   "date": "2",
+   "texte": "Habitants au km² en Mongolie"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Serrés, dispersés ou alignés",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Regarde un village de haut. Les maisons sont-elles serrées, isolées ou en ligne ? ==Les humains occupent l’espace de trois grandes façons : l’habitat groupé, l’habitat dispersé et l’habitat linéaire.=="
+    },
+    {
+     "type": "figure",
+     "titre": "Trois formes d’habitat",
+     "src": "assets/lecons/6e/formes-habitat.svg",
+     "alt": "Trois dessins vus du ciel. À gauche, des maisons serrées autour d’une place : habitat groupé. Au milieu, des fermes isolées au milieu des champs : habitat dispersé. À droite, des maisons alignées le long d’une rivière : habitat linéaire.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Quelle forme reconnais-tu près de chez toi ?",
+       "Cela dépend de ta région : bourg serré, fermes isolées ou village-rue le long d’une route."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’[[habitat groupé|groupe]] permet de s’entraider, de se protéger et de partager l’eau. L’[[habitat dispersé|disperse]] permet de vivre au milieu de ses champs, comme dans une partie de la Bretagne. L’[[habitat linéaire|lineaire]] suit une route ou un fleuve : chacun veut un accès au chemin ou à l’eau."
+    }
+   ]
+  },
+  {
+   "titre": "S’installer malgré tout",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dans le Sahara, on ne peut pas vivre partout. Les habitants se regroupent dans des [[oasis|oasis]]. À l’ombre des palmiers, ils cultivent des légumes et des fruits. L’eau vient de puits ou de canaux. Autour, il n’y a presque personne pendant des centaines de kilomètres."
+    },
+    {
+     "type": "p",
+     "texte": "Dans la steppe de **Mongolie**, des éleveurs sont [[nomades|nomade]]. Plusieurs fois par an, ils démontent leur tente ronde, la **yourte**, et suivent leurs chevaux et leurs moutons. ==Vivre dans un lieu difficile ne veut pas dire vivre mal : chaque société invente ses solutions.== Aujourd’hui, beaucoup de yourtes ont un panneau solaire et une antenne."
+    },
+    {
+     "type": "p",
+     "texte": "Aux **Pays-Bas**, on a gagné des terres sur la mer. En **Bolivie**, El Alto est une ville de près d’un million d’habitants à 4 000 mètres d’altitude."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un village sur l’eau pour échapper aux chasseurs d’esclaves",
+     "texte": "Pourquoi construire une ville sur un lac ? D’après la tradition, les Tofinu ont fondé Ganvié vers le XVIIe ou le XVIIIe siècle pour échapper aux guerriers du royaume du Dahomey, qui capturaient des gens pour les vendre comme esclaves. Une croyance interdisait à ces guerriers de combattre sur l’eau. Le nom Ganvié voudrait dire « nous sommes sauvés ».",
+     "fiabilite": "Tradition orale des habitants, reprise par les historiens ; la date exacte est discutée."
+    }
+   ]
+  },
+  {
+   "titre": "Vivre serrés en ville",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Quand la place manque, on construit en hauteur : c’est l’[[habitat vertical|vertical]]. À **Hong Kong**, des tours de 50 étages se touchent presque. Dans les villes des États-Unis, c’est l’inverse : les banlieues de maisons avec jardin s’étendent à perte de vue."
+    },
+    {
+     "type": "tableau",
+     "titre": "Densité : du vide à la foule",
+     "colonnes": [
+      "Habitants par km²"
+     ],
+     "lignes": [
+      [
+       "Mongolie",
+       "2"
+      ],
+      [
+       "France métropolitaine",
+       "environ 120"
+      ],
+      [
+       "Paris",
+       "environ 20 000"
+      ],
+      [
+       "Île de Malé (Maldives)",
+       "plus de 60 000"
+      ]
+     ],
+     "source": "Ordres de grandeur, arrondis."
+    },
+    {
+     "type": "p",
+     "texte": "La place, le prix du sol, la richesse, les habitudes et la loi expliquent ces différences. Être [[accessible|accessible]] compte aussi : on préfère souvent vivre près d’une gare, d’une route ou d’un port. ==Le paysage raconte comment une société vit : ses maisons, ses champs, ses routes et ses choix.== Apprends à lire un [[paysage|paysage]], et tu feras déjà de la géographie."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les nomades se déplacent au hasard.",
+     "verdict": "Faux.",
+     "texte": "Les éleveurs nomades connaissent parfaitement leur territoire. Ils suivent des trajets précis, selon les saisons, l’herbe et l’eau. Ils retrouvent souvent les mêmes lieux d’une année à l’autre."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’habitat peut être **groupé**, **dispersé** ou **linéaire**.",
+  "Les sociétés s’adaptent : **oasis**, **yourtes**, maisons sur **pieux**, terres gagnées sur la mer.",
+  "En ville, l’habitat peut être **vertical** (tours) ou **étalé** (maisons avec jardin).",
+  "La nature, l’**histoire**, l’argent et les **choix** des habitants expliquent ces différences."
+ ],
+ "quiz": [
+  {
+   "question": "Comment appelle-t-on des maisons alignées le long d’une route ?",
+   "reponses": [
+    "Un habitat linéaire",
+    "Un habitat dispersé",
+    "Une oasis"
+   ],
+   "bonne": 0,
+   "explication": "On parle aussi de village-rue."
+  },
+  {
+   "question": "Où trouve-t-on des yourtes ?",
+   "reponses": [
+    "À Hong Kong",
+    "Au Bénin",
+    "En Mongolie"
+   ],
+   "bonne": 2,
+   "explication": "Les éleveurs nomades les démontent plusieurs fois par an."
+  },
+  {
+   "question": "Sur quoi est construit Ganvié ?",
+   "reponses": [
+    "Sur une montagne",
+    "Sur un lac",
+    "Dans un désert"
+   ],
+   "bonne": 1,
+   "explication": "Les maisons sont posées sur de hauts pieux."
+  },
+  {
+   "question": "Pourquoi construit-on des tours à Hong Kong ?",
+   "reponses": [
+    "Parce qu’il y a peu de place",
+    "Parce qu’il fait froid",
+    "Pour voir les bateaux"
+   ],
+   "bonne": 0,
+   "explication": "Le terrain plat y est rare et très cher."
+  }
+ ],
+ "ecrire": "Décris le paysage que tu vois depuis chez toi ou depuis ton collège en cinq à dix lignes. L’habitat est-il groupé, dispersé, linéaire, vertical ? Pourquoi, à ton avis ?",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Le monde habité », classe de 6e.",
+  "Ganvié : liste indicative du patrimoine mondial de l’Unesco.",
+  "Insee, densités de population."
+ ]
+}

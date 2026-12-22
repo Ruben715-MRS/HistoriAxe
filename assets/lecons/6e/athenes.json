@@ -1,0 +1,237 @@
+{
+ "id": "athenes",
+ "classe": "6e",
+ "matiere": "histoire",
+ "theme": "Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J.-C.",
+ "titre": "Athènes : des citoyens et des dieux",
+ "resume": "À Athènes, les citoyens décident ensemble. Ils honorent aussi ensemble leur déesse, Athéna.",
+ "question": "Que veut dire être citoyen à Athènes, il y a 2 500 ans ?",
+ "accroche": "**Athènes, un matin d’été, vers 440 avant J.-C.** Le soleil se lève et toute la ville est déjà dans la rue. Des cavaliers, des musiciens, des vieillards portant des rameaux d’olivier montent vers l’Acropole. Au milieu du cortège, on apporte un grand vêtement brodé. Il a fallu neuf mois pour le tisser. C’est le cadeau de la cité à sa déesse : **Athéna**.",
+ "image": {
+  "src": "assets/portraits/pan_gr_pericles.jpg",
+  "alt": "Photographie : buste en marbre de Périclès, barbu, un casque relevé sur la tête"
+ },
+ "mots": {
+  "citoyen": {
+   "mot": "Citoyen",
+   "def": "À Athènes, homme libre, né de parents athéniens, qui a le droit de participer aux décisions de la cité."
+  },
+  "democratie": {
+   "mot": "Démocratie",
+   "def": "Régime où le peuple a le pouvoir. En grec, *dêmos* veut dire peuple et *kratos* pouvoir."
+  },
+  "ecclesia": {
+   "mot": "Ecclésia",
+   "def": "Assemblée de tous les citoyens d’Athènes. Elle vote les lois, la guerre et la paix."
+  },
+  "meteque": {
+   "mot": "Métèque",
+   "def": "À Athènes, étranger libre qui habite la cité."
+  },
+  "panathenees": {
+   "mot": "Panathénées",
+   "def": "Grande fête d’Athènes en l’honneur de la déesse Athéna."
+  },
+  "acropole": {
+   "mot": "Acropole",
+   "def": "Colline qui domine une cité grecque et où se trouvent ses temples."
+  },
+  "hoplite": {
+   "mot": "Hoplite",
+   "def": "Soldat grec à pied, avec un casque, un bouclier rond et une lance."
+  },
+  "stratege": {
+   "mot": "Stratège",
+   "def": "Chef élu pour un an, qui commande l’armée et la flotte."
+  }
+ },
+ "reperes": [
+  {
+   "date": "508 av. J.-C.",
+   "texte": "Réformes de Clisthène"
+  },
+  {
+   "date": "490 av. J.-C.",
+   "texte": "Victoire de Marathon contre les Perses"
+  },
+  {
+   "date": "Vers 443 à 429 av. J.-C.",
+   "texte": "Périclès dirige Athènes"
+  },
+  {
+   "date": "336 à 323 av. J.-C.",
+   "texte": "Règne d’Alexandre le Grand"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des citoyens qui décident",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **508 avant J.-C.**, **Clisthène** change l’organisation d’Athènes. Peu à peu, le pouvoir n’appartient plus à quelques familles riches. ==Athènes invente la [[démocratie|democratie]] : les citoyens se réunissent, discutent et votent eux-mêmes les lois.== Cette assemblée s’appelle l’[[Ecclésia|ecclesia]]. On y vote en levant la main. Beaucoup de responsables sont tirés au sort. **Périclès**, lui, est élu [[stratège|stratege]] presque chaque année."
+    },
+    {
+     "type": "p",
+     "texte": "Mais « le peuple » ne veut pas dire tout le monde. ==À Athènes, les femmes, les étrangers et les esclaves ne sont pas citoyens.== Un [[citoyen|citoyen]] est un homme, majeur, né d’un père et d’une mère athéniens. Les [[métèques|meteque]] paient un impôt et combattent, mais ne votent pas."
+    },
+    {
+     "type": "barres",
+     "titre": "Qui vit à Athènes et autour, vers 440 av. J.-C. ?",
+     "lignes": [
+      {
+       "nom": "Femmes et enfants de citoyens",
+       "valeur": 150
+      },
+      {
+       "nom": "Esclaves",
+       "valeur": 110
+      },
+      {
+       "nom": "Citoyens",
+       "valeur": 40
+      },
+      {
+       "nom": "Métèques et leur famille",
+       "valeur": 30
+      }
+     ],
+     "source": "Estimations d’historiens, arrondies et très discutées.",
+     "unite": "En milliers de personnes"
+    },
+    {
+     "type": "idee",
+     "affirmation": "La démocratie d’Athènes ressemble à la nôtre.",
+     "verdict": "Pas vraiment.",
+     "texte": "Le mot est le même, et l’idée aussi : le pouvoir vient des citoyens. Mais à Athènes, les citoyens votent les lois directement, sans élire de députés. Surtout, la plupart des habitants sont exclus et la cité vit du travail des esclaves."
+    }
+   ]
+  },
+  {
+   "titre": "Des citoyens qui se battent et qui prient",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Être citoyen, c’est aussi défendre sa cité. En **490 avant J.-C.**, les Perses débarquent à **Marathon**. Les [[hoplites|hoplite]] athéniens les repoussent, alors qu’ils sont moins nombreux. Les plus pauvres rament sur les navires de guerre. Tous deviennent fiers de leur cité."
+    },
+    {
+     "type": "p",
+     "texte": "Être citoyen, enfin, c’est honorer les dieux ensemble. Chaque été, Athènes fête les [[Panathénées|panathenees]]. Une immense procession traverse la ville jusqu’à l’[[Acropole|acropole]]. On sacrifie des bœufs, puis on partage la viande. ==La fête des Panathénées réunit toute la cité autour d’Athéna, sa déesse protectrice.== Les femmes et les métèques y participent aussi."
+    },
+    {
+     "type": "figure",
+     "titre": "Athènes et le chemin de la procession",
+     "src": "assets/lecons/6e/panathenees.svg",
+     "alt": "Plan simplifié. La procession part d’une porte, au nord-ouest de la ville, traverse l’Agora et monte sur l’Acropole. L’assemblée des citoyens se réunit sur la colline de la Pnyx.",
+     "credit": "Plan simplifié : HistoriAxe.",
+     "questions": [
+      [
+       "Où les citoyens votent-ils les lois ?",
+       "Sur la colline de la Pnyx, en plein air."
+      ],
+      [
+       "Quelle place traverse la procession ?",
+       "L’Agora, la place du marché et des discussions."
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un vote pour chasser quelqu’un",
+     "texte": "Une fois par an, les Athéniens peuvent exiler un homme politique jugé dangereux. Chacun grave un nom sur un morceau de poterie, un *ostrakon*. Un jour, raconte-t-on, un paysan qui ne savait pas écrire demande à son voisin d’inscrire « Aristide ». Le voisin, c’était Aristide ! Il écrit son propre nom, sans rien dire. Notre mot « ostracisme » vient de là.",
+     "fiabilite": "Les tessons sont attestés par les fouilles. La scène avec Aristide est racontée par Plutarque, cinq siècles plus tard : elle est peut-être inventée."
+    }
+   ]
+  },
+  {
+   "titre": "Le monde grec s’agrandit",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au Ve siècle avant J.-C., Athènes est riche et puissante. Elle construit le **Parthénon**, le temple d’Athéna. On y joue des pièces de théâtre, et des philosophes comme **Socrate** posent des questions gênantes. Mais Athènes domine durement les autres cités. La guerre contre Sparte l’affaiblit."
+    },
+    {
+     "type": "p",
+     "texte": "Au siècle suivant, un royaume du nord, la **Macédoine**, soumet les cités. Son jeune roi, **Alexandre le Grand**, attaque l’Empire perse en **334 avant J.-C.** En dix ans, il conquiert l’Égypte et va jusqu’à l’Inde."
+    },
+    {
+     "type": "figure",
+     "titre": "L’empire d’Alexandre en 323 av. J.-C.",
+     "src": "assets/lecons/6e/alexandre.svg",
+     "alt": "Carte. L’empire d’Alexandre va de la Grèce et de l’Égypte jusqu’aux portes de l’Inde. Plusieurs villes s’appellent Alexandrie.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Limites approximatives.",
+     "questions": [
+      [
+       "Pourquoi plusieurs villes s’appellent-elles Alexandrie ?",
+       "Alexandre donne son nom à beaucoup de cités qu’il fonde."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Alexandre meurt à 32 ans et ses généraux se partagent son empire. ==Après les conquêtes d’Alexandre, la langue et la culture grecques se répandent jusqu’en Asie.== À **Alexandrie**, en Égypte, une grande bibliothèque rassemble les livres du monde grec."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Athènes** invente la **démocratie** : les citoyens votent les lois à l’assemblée, l’**Ecclésia**.",
+  "Les **femmes**, les **métèques** et les **esclaves** ne sont pas citoyens.",
+  "Le citoyen vote, défend la cité et honore les dieux. La fête des **Panathénées** réunit la cité.",
+  "**Alexandre le Grand** diffuse la culture grecque jusqu’en Asie."
+ ],
+ "quiz": [
+  {
+   "question": "Qui est citoyen à Athènes ?",
+   "reponses": [
+    "Tous les habitants",
+    "Les hommes nés de parents athéniens",
+    "Les plus riches seulement"
+   ],
+   "bonne": 1,
+   "explication": "Les femmes, les métèques et les esclaves ne le sont pas."
+  },
+  {
+   "question": "Que fait l’Ecclésia ?",
+   "reponses": [
+    "Elle vote les lois",
+    "Elle organise le marché",
+    "Elle juge les Perses"
+   ],
+   "bonne": 0,
+   "explication": "Tous les citoyens peuvent y venir."
+  },
+  {
+   "question": "Quelle déesse fête-t-on aux Panathénées ?",
+   "reponses": [
+    "Aphrodite",
+    "Héra",
+    "Athéna"
+   ],
+   "bonne": 2,
+   "explication": "Elle protège la ville, qui porte son nom."
+  },
+  {
+   "question": "Qui conquiert l’Empire perse ?",
+   "reponses": [
+    "Périclès",
+    "Alexandre le Grand",
+    "Clisthène"
+   ],
+   "bonne": 1,
+   "explication": "Il commence sa conquête en 334 av. J.-C."
+  }
+ ],
+ "ecrire": "Tu es un jeune Athénien ou une jeune Athénienne. Raconte la fête des Panathénées en cinq à dix lignes : qui défile, où va-t-on, pourquoi ? Utilise les mots « Acropole » et « citoyen ».",
+ "evenements": [
+  "6e_18",
+  "6e_19",
+  "6e_20"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique », classe de 6e.",
+  "Plutarque, Vie d’Aristide, 7.",
+  "Image d’ouverture : Périclès, copie romaine d’après Crésilas, musée Pio-Clementino (domaine public)."
+ ]
+}

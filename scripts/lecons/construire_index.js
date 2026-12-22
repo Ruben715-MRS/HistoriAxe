@@ -5,6 +5,13 @@ const path = require('node:path');
 const LeconsCore = require('../../js/leconsCore.js');
 
 const ORDRE = {
+    '6e': [
+        'debuts-humanite', 'revolution-neolithique', 'premiers-etats',
+        'cites-grecques', 'athenes', 'rome-mythe', 'monotheisme-juif', 'empire-romain', 'chretiens-empire', 'route-soie-han',
+        'metropoles-habitants', 'ville-demain', 'fortes-contraintes', 'espaces-agricoles', 'littoral-portuaire', 'littoral-touristique',
+        'population-mondiale', 'occuper-espace',
+        'representer', 'laicite-ecole', 'vie-privee'
+    ],
     '5e': [
         'byzance-carolingiens', 'islam-bagdad', 'ordre-seigneurial', 'societe-urbaine', 'etat-monarchique',
         'charles-quint-soliman', 'humanisme-reformes', 'roi-absolu',

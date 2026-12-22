@@ -1,0 +1,219 @@
+{
+ "id": "chretiens-empire",
+ "classe": "6e",
+ "matiere": "histoire",
+ "theme": "L’empire romain dans le monde antique",
+ "titre": "Des chrétiens dans l’Empire",
+ "resume": "Une nouvelle religion naît parmi les Juifs de Judée. En quatre siècles, elle devient celle de l’Empire romain.",
+ "question": "Comment le christianisme passe-t-il de petit groupe à religion officielle de l’Empire ?",
+ "accroche": "**Carthage, 7 mars 203**. Dans l’amphithéâtre, la foule hurle. **Perpétue** a 22 ans, une famille riche et un bébé. Il lui suffisait d’offrir un peu d’encens à l’empereur pour être libre. Elle a refusé : elle est chrétienne. En prison, elle a écrit son journal. C’est l’un des plus anciens textes de femme chrétienne que nous ayons.",
+ "image": {
+  "src": "assets/portraits/pan_balkans_constantin.jpg",
+  "alt": "Photographie : tête géante en marbre de l’empereur Constantin, aux grands yeux levés"
+ },
+ "mots": {
+  "christianisme": {
+   "mot": "Christianisme",
+   "def": "Religion de ceux qui croient en un seul Dieu et en Jésus, qu’ils appellent le Christ."
+  },
+  "messie": {
+   "mot": "Messie",
+   "def": "Pour les Juifs, envoyé de Dieu qui doit apporter la paix. En grec, on dit *Christ*."
+  },
+  "evangile": {
+   "mot": "Évangiles",
+   "def": "Quatre textes qui racontent la vie et les paroles de Jésus. Le mot veut dire « bonne nouvelle »."
+  },
+  "apotre": {
+   "mot": "Apôtre",
+   "def": "Compagnon de Jésus, envoyé pour faire connaître son message."
+  },
+  "persecution": {
+   "mot": "Persécution",
+   "def": "Violences contre des personnes à cause de leur religion ou de leurs idées."
+  },
+  "eveque": {
+   "mot": "Évêque",
+   "def": "Chef des chrétiens d’une ville et de sa région."
+  },
+  "concile": {
+   "mot": "Concile",
+   "def": "Grande réunion d’évêques, qui décide de ce que les chrétiens doivent croire."
+  },
+  "martyr": {
+   "mot": "Martyr",
+   "def": "Personne qui accepte de mourir plutôt que d’abandonner sa foi."
+  }
+ },
+ "reperes": [
+  {
+   "date": "Vers 30",
+   "texte": "Mort de Jésus à Jérusalem"
+  },
+  {
+   "date": "64",
+   "texte": "Persécution sous l’empereur Néron"
+  },
+  {
+   "date": "313",
+   "texte": "Constantin autorise le christianisme"
+  },
+  {
+   "date": "325",
+   "texte": "Concile de Nicée"
+  },
+  {
+   "date": "380",
+   "texte": "Le christianisme devient religion officielle"
+  },
+  {
+   "date": "476",
+   "texte": "Fin de l’Empire romain d’Occident"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Jésus et ses disciples",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Jésus** est un Juif de Galilée, une région dominée par Rome. Vers l’an 28, il parcourt le pays et parle aux foules. Il annonce le royaume de Dieu, le pardon et l’amour du prochain. Certains voient en lui le [[Messie|messie]]. Vers **30**, le préfet romain **Ponce Pilate** le fait mourir sur une croix."
+    },
+    {
+     "type": "p",
+     "texte": "Que sait-on de lui ? ==Les historiens pensent que Jésus a existé : des auteurs juifs et romains en parlent, en plus des textes chrétiens.== Ses disciples, eux, affirment qu’il est **ressuscité**, c’est-à-dire revenu à la vie. Cela, c’est une croyance. L’histoire ne peut ni la prouver, ni la nier. Les [[Évangiles|evangile]] ont été écrits entre 35 et 70 ans après sa mort."
+    },
+    {
+     "type": "p",
+     "texte": "Les premiers chrétiens sont juifs. Puis les [[apôtres|apotre]] et surtout **Paul de Tarse** parlent à tous, dans les grandes villes. Paul est citoyen romain. Il voyage sur les routes et les bateaux de l’Empire et écrit des lettres en grec. Peu à peu, le [[christianisme|christianisme]] se sépare du judaïsme."
+    },
+    {
+     "type": "figure",
+     "titre": "Les premières communautés chrétiennes",
+     "src": "assets/lecons/6e/chretiens.svg",
+     "alt": "Carte. Des communautés chrétiennes apparaissent d’abord à Jérusalem et à Antioche, puis à Éphèse, Corinthe, Rome, Alexandrie, Carthage et Lyon.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Quelques communautés connues entre le Ier et le IIe siècle ; Nicée et Milan : IVe siècle.",
+     "cle": [
+      {
+       "couleur": "#B4531A",
+       "texte": "Communautés connues aux Ier et IIe siècles"
+      },
+      {
+       "couleur": "#2F5FA8",
+       "texte": "Lieux de décisions au IVe siècle"
+      }
+     ],
+     "questions": [
+      [
+       "Où sont situées ces communautés ?",
+       "Surtout dans de grandes villes, près de la mer, sur les routes du commerce."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Méfiance et persécutions",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les Romains acceptent beaucoup de dieux. Mais les chrétiens refusent d’honorer l’empereur comme un dieu. On les soupçonne d’être de mauvais citoyens. ==Les chrétiens sont persécutés à certains moments, mais pas sans arrêt.== En **64**, après l’incendie de Rome, **Néron** les accuse. La plus grande [[persécution|persecution]] a lieu sous **Dioclétien**, à partir de 303."
+    },
+    {
+     "type": "p",
+     "texte": "Ceux qui meurent pour leur foi sont appelés [[martyrs|martyr]]. À Lyon, en 177, l’esclave **Blandine** est tuée dans l’amphithéâtre. Leur courage impressionne. Au début du IVe siècle, les chrétiens sont peut-être un habitant sur dix."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les chrétiens vivaient cachés dans les catacombes.",
+     "verdict": "Faux.",
+     "texte": "Les catacombes sont des cimetières creusés sous terre, autour de Rome. Tout le monde savait où ils étaient, et des Juifs et des païens en avaient aussi. Les chrétiens y enterraient leurs morts et y priaient parfois. Ils se réunissaient surtout dans des maisons."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un poisson comme signe",
+     "texte": "Pourquoi les premiers chrétiens dessinent-ils des poissons ? En grec, poisson se dit *ichthus*. Avec les premières lettres de « Jésus-Christ, Fils de Dieu, Sauveur », on obtient… *ichthus* ! C’était un signe discret, facile à graver.",
+     "fiabilite": "Attesté : on en trouve sur des tombes et dans des textes à partir du IIe siècle."
+    }
+   ]
+  },
+  {
+   "titre": "Un empire chrétien",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Tout change avec **Constantin**. ==En 313, l’empereur Constantin autorise le christianisme : c’est l’édit de Milan.== On rend aux chrétiens leurs biens, et l’empereur fait construire de grandes églises, les **basiliques**. Lui-même se fait baptiser juste avant de mourir."
+    },
+    {
+     "type": "p",
+     "texte": "Les communautés sont dirigées par des [[évêques|eveque]]. Mais ils ne sont pas d’accord sur tout. En **325**, Constantin les réunit au [[concile|concile]] de **Nicée**. On y écrit le texte qui résume la foi chrétienne. En **380**, l’empereur **Théodose** va plus loin. ==En 380, le christianisme devient la religion officielle de l’Empire romain.== Bientôt, les anciens cultes sont interdits. Les persécutés d’hier deviennent les plus forts."
+    },
+    {
+     "type": "p",
+     "texte": "En **395**, l’Empire est partagé en deux. À l’ouest, le dernier empereur est chassé en **476**. À l’est, l’Empire romain, chrétien, dure encore mille ans : tu le retrouveras en 5e sous le nom d’Empire **byzantin**."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Jésus** est un Juif mort vers **30**. Ses disciples croient qu’il est ressuscité.",
+  "Le **christianisme** se répand dans les villes de l’Empire, grâce à **Paul** et aux apôtres.",
+  "Les chrétiens sont parfois **persécutés**, car ils refusent le culte de l’empereur.",
+  "**313** : Constantin autorise le christianisme. **380** : il devient la religion **officielle**."
+ ],
+ "quiz": [
+  {
+   "question": "Dans quelle religion est né Jésus ?",
+   "reponses": [
+    "Le judaïsme",
+    "Le polythéisme romain",
+    "L’islam"
+   ],
+   "bonne": 0,
+   "explication": "Jésus et ses premiers disciples sont juifs."
+  },
+  {
+   "question": "Pourquoi des chrétiens sont-ils persécutés ?",
+   "reponses": [
+    "Ils parlent grec",
+    "Ils habitent à la campagne",
+    "Ils refusent d’honorer l’empereur comme un dieu"
+   ],
+   "bonne": 2,
+   "explication": "Les Romains y voient un manque de fidélité."
+  },
+  {
+   "question": "Que fait Constantin en 313 ?",
+   "reponses": [
+    "Il interdit le christianisme",
+    "Il autorise le christianisme",
+    "Il fait brûler Rome"
+   ],
+   "bonne": 1,
+   "explication": "C’est l’édit de Milan."
+  },
+  {
+   "question": "Que se passe-t-il en 380 ?",
+   "reponses": [
+    "Le christianisme devient religion officielle",
+    "Jésus meurt",
+    "Rome est fondée"
+   ],
+   "bonne": 0,
+   "explication": "L’empereur Théodose le décide."
+  }
+ ],
+ "ecrire": "Raconte en cinq à dix lignes comment la situation des chrétiens change entre 64 et 380. Cite Néron, Constantin et Théodose.",
+ "evenements": [
+  "6e_26",
+  "6e_29",
+  "6e_30"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « L’empire romain dans le monde antique », classe de 6e.",
+  "Passion de Perpétue et Félicité, IIIe siècle.",
+  "Tacite, Annales, XV, 44 (la persécution sous Néron).",
+  "Image d’ouverture : tête colossale de Constantin, musées du Capitole (photographie Jean-Christophe Benoist, CC BY 2.5)."
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "id": "rome-mythe",
+ "classe": "6e",
+ "matiere": "histoire",
+ "theme": "Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J.-C.",
+ "titre": "Rome, du mythe à l’histoire",
+ "resume": "Les Romains racontent que leur ville a été fondée par Romulus. Les archéologues, eux, creusent.",
+ "question": "Comment Rome est-elle née : que dit la légende, et que disent les fouilles ?",
+ "accroche": "**Au bord du Tibre, dit la légende**, deux bébés flottent dans un panier. Un roi méchant a voulu les noyer. Le panier s’arrête dans la boue. Une **louve** entend les pleurs, s’approche… et les nourrit. Ces jumeaux s’appellent **Romulus et Rémus**. Ils sont fils du dieu Mars. Un jour, l’un d’eux fondera Rome.",
+ "image": {
+  "src": "assets/portraits/pan_it_virgile.jpg",
+  "alt": "Mosaïque romaine : le poète Virgile, assis en toge, entre deux muses debout"
+ },
+ "mots": {
+  "mythe": {
+   "mot": "Mythe fondateur",
+   "def": "Récit, souvent imaginaire, qui raconte la naissance d’un peuple ou d’une ville et qui le rend fier."
+  },
+  "legende": {
+   "mot": "Légende",
+   "def": "Récit qui mêle du vrai et de l’imaginaire."
+  },
+  "republique": {
+   "mot": "République",
+   "def": "Régime sans roi, où le pouvoir est confié à des responsables choisis. En latin, *res publica* veut dire « la chose de tous »."
+  },
+  "consul": {
+   "mot": "Consul",
+   "def": "L’un des deux chefs de la République romaine, élus pour un an."
+  },
+  "senat": {
+   "mot": "Sénat",
+   "def": "Assemblée d’hommes riches et puissants qui conseille et dirige Rome."
+  },
+  "etrusques": {
+   "mot": "Étrusques",
+   "def": "Peuple qui vivait au nord de Rome avant les Romains."
+  },
+  "latin": {
+   "mot": "Latin",
+   "def": "Langue des Romains. Le français en vient."
+  }
+ },
+ "reperes": [
+  {
+   "date": "753 av. J.-C.",
+   "texte": "Fondation de Rome selon la légende"
+  },
+  {
+   "date": "VIIIe siècle av. J.-C.",
+   "texte": "Villages et rempart sur le Palatin, selon les fouilles"
+  },
+  {
+   "date": "509 av. J.-C.",
+   "texte": "Début de la République"
+  },
+  {
+   "date": "19 av. J.-C.",
+   "texte": "Mort de Virgile, l’auteur de *L’Énéide*"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Ce que racontent les Romains",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’histoire commence à **Troie**, la ville vaincue par les Grecs. Le prince **Énée** s’enfuit en portant son père sur son dos. Il est le fils de la déesse Vénus. Après un long voyage, il arrive en Italie. Le poète **Virgile** raconte cela dans *L’Énéide*."
+    },
+    {
+     "type": "figure",
+     "titre": "Le voyage d’Énée, selon la légende",
+     "src": "assets/lecons/6e/enee.svg",
+     "alt": "Carte. Selon la légende, Énée part de Troie, passe par la Grèce, la Sicile et Carthage, puis arrive près de Rome.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Ce trajet est imaginaire : c’est celui du poème de Virgile.",
+     "questions": [
+      [
+       "Pourquoi les Romains veulent-ils descendre d’un Troyen ?",
+       "Cela relie leur ville aux héros d’Homère, admirés dans tout le monde antique."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Bien plus tard naissent **Romulus** et **Rémus**, ses descendants. Devenus grands, ils veulent fonder une ville, mais se disputent. Romulus trace un sillon sacré autour du mont **Palatin** : personne ne doit le franchir. Rémus saute par-dessus pour se moquer. Romulus le tue. ==Selon la [[légende|legende]], Romulus fonde Rome le 21 avril 753 avant J.-C.=="
+    },
+    {
+     "type": "citation",
+     "texte": "Ces récits tiennent plus de la fable des poètes que de l’histoire sûre : je ne veux ni les affirmer, ni les réfuter.",
+     "source": "D’après Tite-Live, historien romain, Ier siècle av. J.-C."
+    }
+   ]
+  },
+  {
+   "titre": "Ce que trouvent les archéologues",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Sur le mont Palatin, on a trouvé des trous de poteaux : ce sont les traces de **cabanes** en bois et en terre. Des gens habitaient là dès le Xe siècle avant J.-C. On a aussi retrouvé un morceau de **rempart** du VIIIe siècle. ==Les fouilles montrent que Rome est née lentement, par la réunion de plusieurs villages.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "La légende et les fouilles",
+     "colonnes": [
+      "Ce que dit la légende",
+      "Ce que disent les fouilles"
+     ],
+     "lignes": [
+      [
+       "Quand ?",
+       "Un seul jour, en 753 av. J.-C.",
+       "Peu à peu, du Xe au VIIe siècle av. J.-C."
+      ],
+      [
+       "Qui ?",
+       "Romulus, fils du dieu Mars",
+       "Des bergers et des paysans latins"
+      ],
+      [
+       "Comment ?",
+       "Un sillon tracé avec une charrue",
+       "Des villages qui se réunissent, un rempart"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Au VIIe siècle, Rome devient une vraie ville. Des rois [[étrusques|etrusques]] y font bâtir des temples, un égout et une grande place : le **Forum**. On y parle [[latin|latin]]."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Un mythe, c’est un mensonge.",
+     "verdict": "Non.",
+     "texte": "Un [[mythe fondateur|mythe]] n’est pas fait pour tromper. Il dit comment un peuple se voit. Fils de Mars, le dieu de la guerre, les Romains se croient faits pour vaincre. L’historien ne se demande pas seulement « est-ce vrai ? », mais aussi « pourquoi raconte-t-on cela ? »."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Des oies qui sauvent la ville",
+     "texte": "Vers 390 avant J.-C., des Gaulois attaquent Rome. La nuit, ils grimpent en silence vers la colline du Capitole. Les chiens dorment. Mais les oies sacrées de la déesse Junon se mettent à crier ! Réveillés, les Romains repoussent les Gaulois. Ensuite, chaque année, les Romains auraient promené une oie en triomphe.",
+     "fiabilite": "L’attaque des Gaulois est historique. L’épisode des oies est une légende racontée par Tite-Live."
+    }
+   ]
+  },
+  {
+   "titre": "Des rois à la République",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les Romains racontent qu’ils ont eu sept rois. Le dernier, **Tarquin le Superbe**, est cruel. On le chasse. ==En 509 avant J.-C., les Romains remplacent le roi par une République.== Dans cette [[République|republique]], deux [[consuls|consul]] sont élus chaque année. Ainsi, personne ne garde le pouvoir trop longtemps."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[Sénat|senat]], formé d’hommes riches et puissants, garde le vrai pouvoir. Les citoyens votent, mais les voix des riches comptent plus que celles des pauvres. Les femmes et les esclaves ne votent pas. Avec son armée de citoyens, Rome commence alors à conquérir l’Italie."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Selon la **légende**, Romulus fonde Rome en **753 av. J.-C.**",
+  "Les **archéologues** montrent que Rome naît peu à peu, à partir de **villages**.",
+  "Un **mythe fondateur** rend un peuple fier de ses origines.",
+  "En **509 av. J.-C.**, Rome devient une **République**, dirigée par deux consuls et le Sénat."
+ ],
+ "quiz": [
+  {
+   "question": "Quel animal nourrit Romulus et Rémus ?",
+   "reponses": [
+    "Une ourse",
+    "Une louve",
+    "Une chèvre"
+   ],
+   "bonne": 1,
+   "explication": "La louve est encore aujourd’hui le symbole de Rome."
+  },
+  {
+   "question": "Que prouvent les fouilles du Palatin ?",
+   "reponses": [
+    "Que Romulus a existé",
+    "Que Rome est née en un jour",
+    "Que des villages existaient très tôt"
+   ],
+   "bonne": 2,
+   "explication": "On y a trouvé des traces de cabanes."
+  },
+  {
+   "question": "Qui a écrit L’Énéide ?",
+   "reponses": [
+    "Virgile",
+    "Homère",
+    "Tite-Live"
+   ],
+   "bonne": 0,
+   "explication": "Ce poème raconte le voyage d’Énée."
+  },
+  {
+   "question": "Que se passe-t-il en 509 av. J.-C. ?",
+   "reponses": [
+    "Rome est détruite",
+    "La République commence",
+    "Énée arrive en Italie"
+   ],
+   "bonne": 1,
+   "explication": "Les Romains chassent leur dernier roi."
+  }
+ ],
+ "ecrire": "Raconte en cinq à dix lignes la fondation de Rome selon la légende. Puis explique en deux ou trois phrases ce que les archéologues ont trouvé.",
+ "evenements": [
+  "6e_21",
+  "6e_22"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique », classe de 6e.",
+  "Tite-Live, Histoire romaine, préface et livres I et V (texte adapté).",
+  "Image d’ouverture : Virgile, mosaïque d’Hadrumète, IIIe siècle, musée du Bardo (domaine public)."
+ ]
+}

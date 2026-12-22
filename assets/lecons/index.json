@@ -1,6 +1,255 @@
 {
   "lecons": [
     {
+      "id": "debuts-humanite",
+      "classe": "6e",
+      "matiere": "histoire",
+      "theme": "La longue histoire de l’humanité et des migrations",
+      "titre": "Les débuts de l’humanité",
+      "resume": "Les premiers humains apparaissent en Afrique. Leurs descendants peuplent peu à peu toute la Terre.",
+      "minutes": 5,
+      "evenements": [
+        "6e_1",
+        "6e_2",
+        "6e_3",
+        "6e_4",
+        "6e_5",
+        "6e_6",
+        "6e_7"
+      ]
+    },
+    {
+      "id": "revolution-neolithique",
+      "classe": "6e",
+      "matiere": "histoire",
+      "theme": "La longue histoire de l’humanité et des migrations",
+      "titre": "La « révolution » néolithique",
+      "resume": "Il y a plus de 10 000 ans, des humains commencent à cultiver des plantes et à élever des animaux.",
+      "minutes": 4,
+      "evenements": [
+        "6e_8",
+        "6e_9",
+        "6e_10"
+      ]
+    },
+    {
+      "id": "premiers-etats",
+      "classe": "6e",
+      "matiere": "histoire",
+      "theme": "La longue histoire de l’humanité et des migrations",
+      "titre": "Premiers États, premières écritures",
+      "resume": "En Mésopotamie et en Égypte naissent les premières villes, les premiers royaumes et l’écriture.",
+      "minutes": 4,
+      "evenements": [
+        "6e_11",
+        "6e_12",
+        "6e_13"
+      ]
+    },
+    {
+      "id": "cites-grecques",
+      "classe": "6e",
+      "matiere": "histoire",
+      "theme": "Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J.-C.",
+      "titre": "Le monde des cités grecques",
+      "resume": "Les Grecs vivent dans des centaines de cités rivales. Mais ils ont la même langue, les mêmes dieux et les mêmes récits.",
+      "minutes": 4,
+      "evenements": [
+        "6e_14",
+        "6e_15",
+        "6e_16"
+      ]
+    },
+    {
+      "id": "athenes",
+      "classe": "6e",
+      "matiere": "histoire",
+      "theme": "Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J.-C.",
+      "titre": "Athènes : des citoyens et des dieux",
+      "resume": "À Athènes, les citoyens décident ensemble. Ils honorent aussi ensemble leur déesse, Athéna.",
+      "minutes": 4,
+      "evenements": [
+        "6e_18",
+        "6e_19",
+        "6e_20"
+      ]
+    },
+    {
+      "id": "rome-mythe",
+      "classe": "6e",
+      "matiere": "histoire",
+      "theme": "Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J.-C.",
+      "titre": "Rome, du mythe à l’histoire",
+      "resume": "Les Romains racontent que leur ville a été fondée par Romulus. Les archéologues, eux, creusent.",
+      "minutes": 4,
+      "evenements": [
+        "6e_21",
+        "6e_22"
+      ]
+    },
+    {
+      "id": "monotheisme-juif",
+      "classe": "6e",
+      "matiere": "histoire",
+      "theme": "Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J.-C.",
+      "titre": "La naissance du monothéisme juif",
+      "resume": "Au Ier millénaire avant J.-C., les Hébreux deviennent le peuple d’un seul Dieu et écrivent la Bible.",
+      "minutes": 4,
+      "evenements": [
+        "6e_17"
+      ]
+    },
+    {
+      "id": "empire-romain",
+      "classe": "6e",
+      "matiere": "histoire",
+      "theme": "L’empire romain dans le monde antique",
+      "titre": "Conquêtes, paix romaine et romanisation",
+      "resume": "Rome conquiert toute la Méditerranée. Pendant deux siècles, son empire vit surtout en paix.",
+      "minutes": 4,
+      "evenements": [
+        "6e_23",
+        "6e_24",
+        "6e_25",
+        "6e_27",
+        "6e_28"
+      ]
+    },
+    {
+      "id": "chretiens-empire",
+      "classe": "6e",
+      "matiere": "histoire",
+      "theme": "L’empire romain dans le monde antique",
+      "titre": "Des chrétiens dans l’Empire",
+      "resume": "Une nouvelle religion naît parmi les Juifs de Judée. En quatre siècles, elle devient celle de l’Empire romain.",
+      "minutes": 4,
+      "evenements": [
+        "6e_26",
+        "6e_29",
+        "6e_30"
+      ]
+    },
+    {
+      "id": "route-soie-han",
+      "classe": "6e",
+      "matiere": "histoire",
+      "theme": "L’empire romain dans le monde antique",
+      "titre": "La route de la soie et la Chine des Han",
+      "resume": "À l’autre bout du monde, il y a un autre grand empire : la Chine des Han. La soie relie les deux.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "metropoles-habitants",
+      "classe": "6e",
+      "matiere": "geographie",
+      "theme": "Habiter une métropole",
+      "titre": "Les métropoles et leurs habitants",
+      "resume": "Des millions de personnes vivent, travaillent et se croisent dans les plus grandes villes du monde.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "ville-demain",
+      "classe": "6e",
+      "matiere": "geographie",
+      "theme": "Habiter une métropole",
+      "titre": "La ville de demain",
+      "resume": "Trop de voitures, trop de béton, trop chaud : il faut imaginer d’autres façons de vivre en ville.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "fortes-contraintes",
+      "classe": "6e",
+      "matiere": "geographie",
+      "theme": "Habiter un espace de faible densité",
+      "titre": "Habiter un espace à fortes contraintes",
+      "resume": "Grand froid, désert, forêt dense, haute montagne : des humains vivent aussi dans ces lieux difficiles.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "espaces-agricoles",
+      "classe": "6e",
+      "matiere": "geographie",
+      "theme": "Habiter un espace de faible densité",
+      "titre": "Habiter un espace agricole peu peuplé",
+      "resume": "Des champs à perte de vue au Canada, de petites parcelles dans les Andes : deux façons de vivre de la terre.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "littoral-portuaire",
+      "classe": "6e",
+      "matiere": "geographie",
+      "theme": "Habiter les littoraux",
+      "titre": "Habiter un littoral industriel et portuaire",
+      "resume": "À Rotterdam, la mer est une autoroute. Tout y arrive, tout en repart.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "littoral-touristique",
+      "classe": "6e",
+      "matiere": "geographie",
+      "theme": "Habiter les littoraux",
+      "titre": "Habiter un littoral touristique",
+      "resume": "À Cancún, au Mexique, une ville entière a été construite pour les vacances.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "population-mondiale",
+      "classe": "6e",
+      "matiere": "geographie",
+      "theme": "Le monde habité",
+      "titre": "La répartition de la population mondiale",
+      "resume": "Nous sommes plus de 8 milliards sur Terre, mais très mal répartis.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "occuper-espace",
+      "classe": "6e",
+      "matiere": "geographie",
+      "theme": "Le monde habité",
+      "titre": "Mille façons d’occuper l’espace",
+      "resume": "Village serré, fermes isolées, tours, maisons sur l’eau : les humains ne s’installent pas partout pareil.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "representer",
+      "classe": "6e",
+      "matiere": "emc",
+      "theme": "Apprendre à vivre dans une société démocratique",
+      "titre": "Représenter les autres et servir l’intérêt général",
+      "resume": "Du délégué de classe au président de la République, des personnes parlent et agissent au nom des autres.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "laicite-ecole",
+      "classe": "6e",
+      "matiere": "emc",
+      "theme": "Apprendre à vivre dans une société démocratique",
+      "titre": "La laïcité à l’École",
+      "resume": "Croire, ne pas croire, changer d’avis : la laïcité protège la liberté de chacun.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "vie-privee",
+      "classe": "6e",
+      "matiere": "emc",
+      "theme": "Apprendre à vivre dans une société démocratique",
+      "titre": "Le droit à la vie privée",
+      "resume": "Ton journal, tes photos, tes messages : ta vie privée t’appartient. Celle des autres aussi.",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
       "id": "byzance-carolingiens",
       "classe": "5e",
       "matiere": "histoire",

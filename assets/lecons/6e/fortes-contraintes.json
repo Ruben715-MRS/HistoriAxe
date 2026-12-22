@@ -1,0 +1,206 @@
+{
+ "id": "fortes-contraintes",
+ "classe": "6e",
+ "matiere": "geographie",
+ "theme": "Habiter un espace de faible densité",
+ "titre": "Habiter un espace à fortes contraintes",
+ "resume": "Grand froid, désert, forêt dense, haute montagne : des humains vivent aussi dans ces lieux difficiles.",
+ "question": "Comment vit-on là où la nature rend la vie difficile ?",
+ "accroche": "**Iqaluit, dans le Grand Nord canadien, en janvier**. Il est 9 heures et il fait encore nuit. Dehors, − 28 °C. Aucune route ne relie la ville au reste du pays : tout arrive par avion ou, l’été, par bateau. Au supermarché, un simple melon coûte une petite fortune. Pourtant, des enfants rient en allant à l’école. Ici, c’est chez eux.",
+ "mots": {
+  "contrainte": {
+   "mot": "Contrainte naturelle",
+   "def": "Élément de la nature qui rend la vie ou les activités plus difficiles : froid, sécheresse, pente, altitude…"
+  },
+  "densite": {
+   "mot": "Densité",
+   "def": "Nombre d’habitants par kilomètre carré (km²)."
+  },
+  "biodiversite": {
+   "mot": "Biodiversité",
+   "def": "Variété des animaux, des plantes et des milieux naturels."
+  },
+  "adapter": {
+   "mot": "S’adapter",
+   "def": "Changer sa façon de vivre pour tenir compte d’un milieu."
+  },
+  "inuit": {
+   "mot": "Inuits",
+   "def": "Peuple qui vit depuis des milliers d’années dans l’Arctique."
+  },
+  "autochtone": {
+   "mot": "Peuple autochtone",
+   "def": "Peuple installé dans une région avant l’arrivée de colons venus d’ailleurs."
+  },
+  "deforestation": {
+   "mot": "Déforestation",
+   "def": "Destruction d’une forêt pour utiliser le bois ou le sol."
+  },
+  "isole": {
+   "mot": "Enclavé",
+   "def": "Mal relié aux autres régions, difficile à atteindre."
+  }
+ },
+ "reperes": [
+  {
+   "date": "0,02 habitant par km²",
+   "texte": "Densité du Nunavut, au nord du Canada"
+  },
+  {
+   "date": "Environ 8 850 mètres",
+   "texte": "Altitude de l’Everest, dans l’Himalaya"
+  },
+  {
+   "date": "Environ 6 millions de km²",
+   "texte": "Surface de la forêt amazonienne"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des espaces presque vides ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Certaines régions du monde ont très peu d’habitants. Leur [[densité|densite]] est très faible. Souvent, une [[contrainte naturelle|contrainte]] y est forte : le froid, le manque d’eau, la pente, l’altitude ou une forêt très épaisse."
+    },
+    {
+     "type": "figure",
+     "titre": "Les espaces à fortes contraintes",
+     "src": "assets/lecons/6e/contraintes.svg",
+     "alt": "Carte du monde. Le grand froid est autour du pôle Nord, les déserts se trouvent surtout en Afrique du Nord, en Asie et en Australie. Les hautes montagnes sont les Andes, les Rocheuses et l’Himalaya. Les forêts denses sont en Amazonie, au Congo et en Indonésie.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Limites simplifiées.",
+     "cle": [
+      {
+       "couleur": "#7FB2E5",
+       "texte": "Grand froid"
+      },
+      {
+       "couleur": "#E9B93C",
+       "texte": "Déserts chauds ou froids"
+      },
+      {
+       "couleur": "#8A4B2A",
+       "texte": "Hautes montagnes"
+      },
+      {
+       "couleur": "#1E7A4A",
+       "texte": "Forêts tropicales denses"
+      }
+     ],
+     "questions": [
+      [
+       "Quelle contrainte trouve-t-on dans le nord de l’Afrique ?",
+       "La sécheresse : c’est le désert du Sahara."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Mais la nature ne décide pas de tout. ==Une même contrainte ne pèse pas partout pareil : cela dépend de la richesse, des techniques et du choix des sociétés.== Dans le désert, **Las Vegas** et **Dubaï** ont des millions d’habitants, grâce à beaucoup d’argent et à de l’eau amenée ou fabriquée."
+    }
+   ]
+  },
+  {
+   "titre": "Au Nunavut, vivre avec le froid",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **Nunavut** est un territoire du Canada, presque quatre fois plus grand que la France métropolitaine. Il n’a qu’environ 42 000 habitants. La plupart sont des [[Inuits|inuit]]. Autrefois, ils étaient nomades et suivaient le phoque et le caribou. Aujourd’hui, ils vivent dans des villages, avec une école et Internet."
+    },
+    {
+     "type": "p",
+     "texte": "Comment [[s’adapter|adapter]] ? Les maisons sont posées sur des pieux, car le sol gelé peut fondre et bouger. On se déplace en motoneige. On chasse encore, pour se nourrir et pour garder ses traditions. ==Au Nunavut, les habitants mêlent des savoirs anciens et des techniques modernes pour vivre dans le froid.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le territoire est [[enclavé|isole]], donc la nourriture coûte très cher. Des mines d’or et de fer attirent des travailleurs qui viennent en avion pour quelques semaines. Et le climat se réchauffe très vite dans l’Arctique : la banquise devient plus mince et dangereuse."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un mot pour chaque glace",
+     "texte": "Les Inuits ont beaucoup de mots pour décrire la glace et la neige : celle qui porte un homme, celle qui casse, celle qui sert à construire. Ce n’est pas un jeu : savoir lire la glace peut sauver la vie. Des chercheurs et des chasseurs notent aujourd’hui ces mots pour ne pas les perdre.",
+     "fiabilite": "Le nombre exact de mots est souvent exagéré. Les travaux des linguistes confirment la richesse de ce vocabulaire."
+    }
+   ]
+  },
+  {
+   "titre": "En Amazonie, vivre dans la forêt",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’**Amazonie** est la plus grande forêt tropicale du monde. Elle s’étend surtout au Brésil. Il y fait chaud et humide toute l’année. ==La forêt amazonienne abrite une biodiversité exceptionnelle : environ une espèce connue sur dix y vit.== Cette [[biodiversité|biodiversite]] est précieuse pour toute la planète."
+    },
+    {
+     "type": "p",
+     "texte": "La forêt n’est pas vide. Des [[peuples autochtones|autochtone]] y vivent de la pêche, de la chasse et de petits jardins. Il y a aussi des villes, comme **Manaus**, avec plus de deux millions d’habitants."
+    },
+    {
+     "type": "p",
+     "texte": "Les intérêts s’opposent. Des éleveurs, des planteurs de soja et des chercheurs d’or veulent ouvrir la forêt. Les peuples autochtones et des écologistes veulent la protéger. La [[déforestation|deforestation]] a beaucoup ralenti : au Brésil, 3 335 km² détruits en un an en 2025-2026, le chiffre le plus bas depuis 1988. Mais c’est encore plus de trente fois la surface de Paris."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les peuples de la forêt vivent comme à la préhistoire.",
+     "verdict": "Faux.",
+     "texte": "Beaucoup ont un téléphone, vont à l’école et votent. Certains utilisent des drones et des images satellites pour surveiller leur forêt. Quelques groupes choisissent de vivre sans contact avec l’extérieur : c’est leur choix, et la loi brésilienne les protège."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les espaces de **faible densité** ont souvent une forte **contrainte naturelle**.",
+  "Quatre grandes contraintes : le **froid**, la **sécheresse**, l’**altitude** et la **forêt dense**.",
+  "Les sociétés **s’adaptent**, selon leurs moyens et leurs traditions.",
+  "Ces espaces sont reliés au monde et convoités : il faut aussi protéger leur **biodiversité**."
+ ],
+ "quiz": [
+  {
+   "question": "Que mesure la densité ?",
+   "reponses": [
+    "La température",
+    "Le nombre d’habitants par km²",
+    "La hauteur des montagnes"
+   ],
+   "bonne": 1,
+   "explication": "Au Nunavut, elle est presque nulle."
+  },
+  {
+   "question": "Pourquoi des maisons d’Iqaluit sont-elles sur des pieux ?",
+   "reponses": [
+    "Pour voir plus loin",
+    "Pour garer les motoneiges",
+    "Parce que le sol gelé peut bouger"
+   ],
+   "bonne": 2,
+   "explication": "S’il fond, une maison posée au sol s’abîme."
+  },
+  {
+   "question": "Où se trouve la plus grande partie de l’Amazonie ?",
+   "reponses": [
+    "Au Brésil",
+    "Au Canada",
+    "En Inde"
+   ],
+   "bonne": 0,
+   "explication": "Elle s’étend aussi sur huit autres territoires, dont la Guyane."
+  },
+  {
+   "question": "Pourquoi vit-on bien à Dubaï, en plein désert ?",
+   "reponses": [
+    "Il y pleut beaucoup",
+    "La ville a de l’argent et des techniques pour avoir de l’eau",
+    "Il y fait froid"
+   ],
+   "bonne": 1,
+   "explication": "La contrainte dépend aussi des moyens d’une société."
+  }
+ ],
+ "ecrire": "Tu passes une semaine à Iqaluit ou en Amazonie. Écris une carte postale de cinq à dix lignes : décris la contrainte naturelle et explique comment les habitants s’adaptent.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Habiter un espace de faible densité », classe de 6e.",
+  "Statistique Canada, population du Nunavut, 2026.",
+  "INPE (Brésil), estimation PRODES, 16 octobre 2026."
+ ]
+}

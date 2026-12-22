@@ -1,0 +1,257 @@
+{
+ "id": "metropoles-habitants",
+ "classe": "6e",
+ "matiere": "geographie",
+ "theme": "Habiter une métropole",
+ "titre": "Les métropoles et leurs habitants",
+ "resume": "Des millions de personnes vivent, travaillent et se croisent dans les plus grandes villes du monde.",
+ "question": "Comment habite-t-on une métropole, à Tokyo ou à Mumbai ?",
+ "accroche": "**Mumbai, en Inde, 9 heures du matin**. Sur un quai de gare, des hommes en calot blanc trient des centaines de gamelles rondes. Ce sont les **dabbawalas**. Ils portent à des employés de bureau le repas préparé à la maison, parfois à 40 kilomètres de là. Pas d’ordinateur : juste des couleurs et des chiffres peints sur le couvercle. Presque aucune gamelle ne se perd.",
+ "mots": {
+  "metropole": {
+   "mot": "Métropole",
+   "def": "Très grande ville qui concentre des habitants, des emplois et des pouvoirs, et qui attire toute une région, voire le monde."
+  },
+  "habiter": {
+   "mot": "Habiter",
+   "def": "En géographie, c’est vivre dans un lieu : y loger, y travailler, s’y déplacer, s’y amuser."
+  },
+  "cbd": {
+   "mot": "Quartier des affaires",
+   "def": "Quartier de bureaux et de gratte-ciel, où de grandes entreprises ont leur siège."
+  },
+  "bidonville": {
+   "mot": "Bidonville",
+   "def": "Quartier pauvre, construit par ses habitants, où manquent souvent l’eau, les égouts ou l’électricité."
+  },
+  "banlieue": {
+   "mot": "Banlieue",
+   "def": "Ensemble des villes et des quartiers qui entourent la ville-centre."
+  },
+  "pendulaire": {
+   "mot": "Déplacement pendulaire",
+   "def": "Trajet que l’on fait chaque jour entre son logement et son travail."
+  },
+  "emergent": {
+   "mot": "Pays émergent",
+   "def": "Pays encore marqué par la pauvreté, mais dont l’économie grandit vite."
+  },
+  "segregation": {
+   "mot": "Ségrégation",
+   "def": "Séparation des habitants selon leur richesse ou leur origine, dans des quartiers différents."
+  }
+ },
+ "reperes": [
+  {
+   "date": "45 %",
+   "texte": "Part de l’humanité qui vit dans des villes, en 2025"
+  },
+  {
+   "date": "33",
+   "texte": "Nombre d’agglomérations de plus de 10 millions d’habitants"
+  },
+  {
+   "date": "41,9 millions",
+   "texte": "Habitants de Jakarta, première ville du monde"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des villes géantes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Une [[métropole|metropole]] n’est pas seulement une ville très peuplée. Elle a aussi du pouvoir. ==Une métropole concentre des habitants, des emplois, des sièges d’entreprises, des universités et des lieux de culture.== On y prend des décisions qui comptent pour toute une région, un pays ou le monde entier."
+    },
+    {
+     "type": "figure",
+     "titre": "Les dix villes les plus peuplées du monde",
+     "src": "assets/lecons/6e/grandes-villes.svg",
+     "alt": "Carte de l’Asie et du nord-est de l’Afrique. Neuf des dix villes les plus peuplées sont en Asie : Jakarta, Dhaka, Tokyo, New Delhi, Shanghai, Guangzhou, Manille, Kolkata et Séoul. La dixième est Le Caire, en Afrique.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Données : ONU, 2025.",
+     "cle": [
+      {
+       "couleur": "#B4531A",
+       "texte": "Les dix agglomérations les plus peuplées en 2025"
+      },
+      {
+       "couleur": "#2F5FA8",
+       "texte": "Mumbai, étudiée dans cette leçon"
+      }
+     ],
+     "questions": [
+      [
+       "Sur quel continent sont presque toutes ces villes ?",
+       "En Asie : neuf sur dix. La seule autre est Le Caire, en Égypte."
+      ]
+     ]
+    },
+    {
+     "type": "barres",
+     "titre": "Les cinq plus grandes villes en 2025",
+     "lignes": [
+      {
+       "nom": "Jakarta (Indonésie)",
+       "valeur": 41.9
+      },
+      {
+       "nom": "Dhaka (Bangladesh)",
+       "valeur": 36.6
+      },
+      {
+       "nom": "Tokyo (Japon)",
+       "valeur": 33.4
+      },
+      {
+       "nom": "New Delhi (Inde)",
+       "valeur": 30.2
+      },
+      {
+       "nom": "Shanghai (Chine)",
+       "valeur": 29.6
+      }
+     ],
+     "source": "Source : ONU, World Urbanization Prospects 2025.",
+     "unite": "En millions d’habitants"
+    },
+    {
+     "type": "idee",
+     "affirmation": "Tokyo est la plus grande ville du monde.",
+     "verdict": "Plus maintenant.",
+     "texte": "Pendant longtemps, l’ONU plaçait Tokyo en tête. En 2025, elle a changé sa façon de compter : elle regarde sur les images satellites où s’arrête vraiment la ville. Jakarta et Dhaka passent alors devant. Un chiffre dépend toujours de la manière de compter !"
+    }
+   ]
+  },
+  {
+   "titre": "Vivre à Tokyo",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Tokyo est la capitale du **Japon**, un pays riche. Au centre, il y a l’empereur, le gouvernement et de grandes entreprises. Le quartier de **Shinjuku** est un [[quartier des affaires|cbd]] hérissé de gratte-ciel. Autour, la [[banlieue|banlieue]] s’étend sur des dizaines de kilomètres, avec beaucoup de petites maisons."
+    },
+    {
+     "type": "p",
+     "texte": "Les logements du centre sont petits et chers. Beaucoup d’habitants vivent donc loin et prennent le train. ==À Tokyo, des millions de personnes font chaque jour un long trajet en train entre leur logement et leur travail.== Ces [[déplacements pendulaires|pendulaire]] durent souvent plus d’une heure. La gare de Shinjuku est la plus fréquentée du monde."
+    },
+    {
+     "type": "p",
+     "texte": "Tokyo doit aussi se préparer aux séismes. Et sa population commence à baisser, car le Japon a peu de naissances."
+    }
+   ]
+  },
+  {
+   "titre": "Vivre à Mumbai",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Mumbai est la plus riche ville de l’**Inde**, un [[pays émergent|emergent]]. On y trouve la Bourse, un très grand port et les studios de cinéma de **Bollywood**. Chaque année, des gens arrivent des campagnes pour y chercher du travail."
+    },
+    {
+     "type": "p",
+     "texte": "Les inégalités y sont immenses. Des tours de luxe dominent des [[bidonvilles|bidonville]]. ==À Mumbai, une très grande partie des habitants vit dans des quartiers pauvres, où l’eau et les égouts manquent souvent.== Cette séparation entre riches et pauvres s’appelle la [[ségrégation|segregation]]. Elle existe aussi dans les villes des pays riches."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Dharavi, le bidonville qui travaille",
+     "texte": "À Dharavi, au cœur de Mumbai, des centaines de milliers de personnes vivent sur deux kilomètres carrés. Mais ce n’est pas seulement un lieu de misère. On y trouve des milliers de petits ateliers : poterie, cuir, couture, recyclage du plastique. Un projet veut tout reconstruire. Beaucoup d’habitants craignent de devoir partir.",
+     "fiabilite": "Le nombre d’habitants n’est pas connu avec précision : les estimations vont de 500 000 à un million."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux métropoles, deux façons d’habiter",
+     "colonnes": [
+      "Tokyo",
+      "Mumbai"
+     ],
+     "lignes": [
+      [
+       "Pays",
+       "Japon, pays développé",
+       "Inde, pays émergent"
+      ],
+      [
+       "Pouvoirs",
+       "Capitale politique et économique",
+       "Capitale économique, port, cinéma"
+      ],
+      [
+       "Logement",
+       "Petits appartements, maisons de banlieue",
+       "Tours de luxe, immeubles, bidonvilles"
+      ],
+      [
+       "Transports",
+       "Métro et trains très ponctuels",
+       "Trains bondés, taxis, embouteillages"
+      ],
+      [
+       "Problèmes",
+       "Séismes, population âgée",
+       "Pauvreté, inondations, pollution"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Une métropole n’appartient pas qu’à ceux qui y dorment. Des touristes, des étudiants, des livreurs et des travailleurs du matin la traversent. [[Habiter|habiter]], c’est tout cela : se loger, travailler, se déplacer et rencontrer les autres."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Une **métropole** est une très grande ville qui a du **pouvoir** et qui **attire**.",
+  "Neuf des dix plus grandes villes du monde sont en **Asie**.",
+  "On y trouve des **quartiers différents** : affaires, centre ancien, banlieue, parfois bidonvilles.",
+  "Les habitants n’y vivent pas tous de la même façon : les **inégalités** sont fortes."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle est la ville la plus peuplée du monde selon l’ONU, en 2025 ?",
+   "reponses": [
+    "Paris",
+    "New York",
+    "Jakarta"
+   ],
+   "bonne": 2,
+   "explication": "Avec environ 42 millions d’habitants."
+  },
+  {
+   "question": "Qu’est-ce qu’un déplacement pendulaire ?",
+   "reponses": [
+    "Le trajet entre la maison et le travail",
+    "Un voyage de vacances",
+    "Un déménagement"
+   ],
+   "bonne": 0,
+   "explication": "Il se répète chaque jour, comme le balancier d’une pendule."
+  },
+  {
+   "question": "Dans quel pays se trouve Mumbai ?",
+   "reponses": [
+    "Au Japon",
+    "En Inde",
+    "En Égypte"
+   ],
+   "bonne": 1,
+   "explication": "C’est sa plus riche ville, mais la capitale est New Delhi."
+  },
+  {
+   "question": "Qu’est-ce qui fait une métropole ?",
+   "reponses": [
+    "Seulement son nombre d’habitants",
+    "Seulement son âge",
+    "Sa population, ses emplois et ses pouvoirs"
+   ],
+   "bonne": 2,
+   "explication": "Elle attire et elle commande."
+  }
+ ],
+ "ecrire": "Choisis Tokyo ou Mumbai. Raconte la journée d’un habitant en cinq à dix lignes : son logement, son trajet, son travail, ses loisirs. Utilise le mot « métropole ».",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Habiter une métropole », classe de 6e.",
+  "Organisation des Nations unies, World Urbanization Prospects 2025.",
+  "Mumbai Tiffin Box Suppliers Association, citée par la presse indienne en 2026 (les dabbawalas)."
+ ]
+}

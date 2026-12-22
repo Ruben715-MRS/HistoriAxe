@@ -1,0 +1,209 @@
+{
+ "id": "debuts-humanite",
+ "classe": "6e",
+ "matiere": "histoire",
+ "theme": "La longue histoire de l’humanité et des migrations",
+ "titre": "Les débuts de l’humanité",
+ "resume": "Les premiers humains apparaissent en Afrique. Leurs descendants peuplent peu à peu toute la Terre.",
+ "question": "D’où venons-nous, et comment les humains ont-ils peuplé la Terre ?",
+ "accroche": "**Éthiopie, 24 novembre 1974**. Deux chercheurs marchent sous un soleil brûlant. L’un d’eux aperçoit un petit os de coude qui dépasse du sol. Puis un autre, et encore un autre. C’est un squelette vieux de **3,2 millions d’années** ! Le soir, au camp, une chanson des Beatles passe en boucle : *Lucy in the Sky with Diamonds*. Le squelette a trouvé son nom : **Lucy**.",
+ "mots": {
+  "prehistoire": {
+   "mot": "Préhistoire",
+   "def": "Très longue période qui va des premiers outils à l’invention de l’écriture."
+  },
+  "paleolithique": {
+   "mot": "Paléolithique",
+   "def": "Première période de la préhistoire, « l’âge de la pierre taillée ». Les humains y vivent de chasse, de pêche et de cueillette."
+  },
+  "nomade": {
+   "mot": "Nomade",
+   "def": "Personne qui n’a pas de maison fixe et qui se déplace au cours de l’année."
+  },
+  "fossile": {
+   "mot": "Fossile",
+   "def": "Reste d’un être vivant, conservé très longtemps dans le sol ou dans la roche."
+  },
+  "archeologue": {
+   "mot": "Archéologue",
+   "def": "Scientifique qui fouille le sol pour étudier les traces laissées par les humains du passé."
+  },
+  "parietal": {
+   "mot": "Art pariétal",
+   "def": "Peintures et gravures faites sur les parois des grottes."
+  },
+  "espece": {
+   "mot": "Espèce",
+   "def": "Groupe d’êtres vivants qui se ressemblent et peuvent avoir des petits ensemble."
+  }
+ },
+ "reperes": [
+  {
+   "date": "Il y a 3,3 millions d’années",
+   "texte": "Plus anciens outils de pierre connus"
+  },
+  {
+   "date": "Il y a 400 000 ans",
+   "texte": "Les humains savent se servir du feu"
+  },
+  {
+   "date": "Il y a 300 000 ans",
+   "texte": "Plus anciens *Homo sapiens* connus"
+  },
+  {
+   "date": "Il y a 36 000 ans",
+   "texte": "Peintures de la grotte Chauvet"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "L’Afrique, berceau de l’humanité",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les plus vieilles traces des humains se trouvent toutes en **Afrique**. Les [[archéologues|archeologue]] y ont trouvé des [[fossiles|fossile]] et des outils. ==L’Afrique est le berceau de l’humanité : c’est là qu’apparaissent les premiers humains.== Lucy, elle, n’est pas encore une humaine. C’est une **australopithèque**. Elle marche debout, mais grimpe encore très bien aux arbres."
+    },
+    {
+     "type": "p",
+     "texte": "Au Kenya, des pierres ont été taillées il y a **3,3 millions d’années**. C’est le début de la [[préhistoire|prehistoire]]. Le premier humain, du genre *Homo*, apparaît il y a plus de 2,5 millions d’années. Plusieurs [[espèces|espece]] humaines vivent ensuite sur la Terre, parfois en même temps. La nôtre s’appelle **Homo sapiens**. Ses plus vieux restes, trouvés au Maroc, ont environ **300 000 ans**."
+    },
+    {
+     "type": "figure",
+     "titre": "La préhistoire à l’échelle",
+     "src": "assets/lecons/6e/frise-prehistoire.svg",
+     "alt": "Deux frises. Sur la première, longue de 3,3 millions d’années, Homo sapiens n’occupe qu’un petit bout, à droite. La seconde agrandit les 40 000 dernières années : Chauvet, Lascaux, l’agriculture, puis l’écriture.",
+     "credit": "Frise : HistoriAxe. Dates arrondies.",
+     "questions": [
+      [
+       "Que remarques-tu ?",
+       "Sur la première frise, l’agriculture et l’écriture seraient trop petites pour être vues ! Pendant presque toute leur histoire, les humains ont vécu sans elles."
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’homme descend du singe.",
+     "verdict": "Mal dit.",
+     "texte": "Nous ne descendons pas des chimpanzés d’aujourd’hui. Les chimpanzés et nous avons un ancêtre commun, qui vivait en Afrique il y a plus de six millions d’années. Ce sont nos cousins, pas nos grands-parents."
+    }
+   ]
+  },
+  {
+   "titre": "Vivre au Paléolithique",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pendant le [[Paléolithique|paleolithique]], les humains sont [[nomades|nomade]]. Ils suivent les troupeaux et les saisons. ==Au Paléolithique, les humains vivent de la chasse, de la pêche et de la cueillette.== Ils dorment sous des tentes de peaux, des huttes ou à l’entrée des grottes. Ils taillent des outils dans le silex, l’os et le bois de renne."
+    },
+    {
+     "type": "p",
+     "texte": "Il y a environ **400 000 ans**, ils savent se servir du **feu**. Le feu éclaire, réchauffe, éloigne les bêtes et cuit la viande. Le soir, on se réunit autour. On parle, on apprend, on se raconte des histoires."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Deux petites pierres qui font des étincelles",
+     "texte": "En Angleterre, à Barnham, des chercheurs ont trouvé un foyer vieux de 400 000 ans. À côté, il y avait deux morceaux de pyrite. Cette pierre fait des étincelles quand on la frappe avec du silex, mais elle est très rare dans la région. Quelqu’un l’avait donc apportée exprès. Ces humains ne ramassaient pas seulement le feu de la foudre : ils savaient l’allumer.",
+     "fiabilite": "Étude publiée dans la revue Nature en décembre 2025."
+    },
+    {
+     "type": "p",
+     "texte": "Les humains sont aussi des artistes. Dans la grotte **Chauvet**, en Ardèche, ils peignent des lions et des rhinocéros il y a 36 000 ans. À **Lascaux**, en Dordogne, les taureaux ont environ 20 000 ans. ==L’art pariétal montre que les humains de la préhistoire pensent, imaginent et partagent des croyances.== Mais personne ne sait vraiment pourquoi ils peignaient. Cet [[art pariétal|parietal]] existe aussi en Asie : en Indonésie, une main dessinée au pochoir a au moins 67 800 ans."
+    }
+   ]
+  },
+  {
+   "titre": "Sapiens peuple toute la Terre",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Il y a environ 1,8 million d’années, **Homo erectus** sort d’Afrique et s’installe en Asie. Bien plus tard, *Homo sapiens* part à son tour. ==À partir de 70 000 ans avant nous environ, *Homo sapiens* quitte l’Afrique et peuple tous les continents.== Il ne voyage pas d’un coup. Chaque groupe avance un peu, sur des milliers d’années."
+    },
+    {
+     "type": "figure",
+     "titre": "Homo sapiens peuple la Terre",
+     "src": "assets/lecons/6e/migrations-sapiens.svg",
+     "alt": "Carte du monde. Des flèches partent d’Afrique vers le Proche-Orient, puis vers l’Europe, l’Asie, l’Australie et enfin l’Amérique, par le nord.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Trajets simplifiés, dates approximatives et discutées.",
+     "questions": [
+      [
+       "Quel continent est peuplé en dernier ?",
+       "L’Amérique. On y entre par le nord, depuis l’Asie."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le climat est alors très froid. Beaucoup d’eau est prise dans les glaces et la mer est plus basse. On peut passer à pied de l’Asie à l’Amérique. Pour l’Australie, en revanche, il faut des bateaux."
+    },
+    {
+     "type": "p",
+     "texte": "En Europe, Sapiens rencontre une autre espèce : **Néandertal**. Les deux groupes ont eu des enfants ensemble. Néandertal a ensuite disparu, il y a environ 40 000 ans, et nous ne savons pas bien pourquoi. Beaucoup d’entre nous portent encore un peu de lui dans leur corps : environ 2 % de nos gènes."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les premiers humains apparaissent en **Afrique** : c’est le berceau de l’humanité.",
+  "Au **Paléolithique**, les humains sont **nomades** : ils chassent, pêchent et cueillent.",
+  "Ils maîtrisent le **feu** (il y a 400 000 ans environ) et créent des œuvres d’**art** (Chauvet, Lascaux).",
+  "**Homo sapiens**, notre espèce, quitte l’Afrique et peuple **toute la Terre**."
+ ],
+ "quiz": [
+  {
+   "question": "Sur quel continent apparaissent les premiers humains ?",
+   "reponses": [
+    "En Europe",
+    "En Asie",
+    "En Afrique"
+   ],
+   "bonne": 2,
+   "explication": "Les plus anciens fossiles humains y ont été trouvés."
+  },
+  {
+   "question": "De quoi vivent les humains du Paléolithique ?",
+   "reponses": [
+    "De la chasse, de la pêche et de la cueillette",
+    "De l’agriculture",
+    "Du commerce"
+   ],
+   "bonne": 0,
+   "explication": "Ils sont nomades et se déplacent pour trouver leur nourriture."
+  },
+  {
+   "question": "Quelle est notre espèce ?",
+   "reponses": [
+    "Homo erectus",
+    "Homo sapiens",
+    "Néandertal"
+   ],
+   "bonne": 1,
+   "explication": "Ses plus vieux restes connus ont environ 300 000 ans."
+  },
+  {
+   "question": "Que voit-on dans la grotte Chauvet ?",
+   "reponses": [
+    "Des textes",
+    "Des maisons",
+    "Des peintures d’animaux"
+   ],
+   "bonne": 2,
+   "explication": "Des lions, des rhinocéros et des chevaux, peints il y a 36 000 ans."
+  }
+ ],
+ "ecrire": "Raconte en cinq à dix lignes une journée d’un enfant du Paléolithique. Parle de sa nourriture, de son abri, du feu et d’un outil. Utilise le mot « nomade ».",
+ "evenements": [
+  "6e_1",
+  "6e_2",
+  "6e_3",
+  "6e_4",
+  "6e_5",
+  "6e_6",
+  "6e_7"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « La longue histoire de l’humanité et des migrations », classe de 6e.",
+  "Musée d’Histoire naturelle de Londres, « Earliest fire-making », décembre 2025.",
+  "Main de Liang Metanduno (Indonésie) : étude publiée dans la revue Nature, janvier 2026."
+ ]
+}

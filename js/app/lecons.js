@@ -467,6 +467,7 @@ function renderLeconCahier() {
         const img = recitEl('img', 'lecon-hero-img');
         img.src = l.image.src;
         img.alt = l.image.alt;
+        if (l.image.position) img.style.objectPosition = l.image.position;
         hero.appendChild(img);
     }
     const head = recitEl('div', 'lecon-hero-text');
@@ -572,6 +573,7 @@ function leconCarteEl(l, c) {
             const img = recitEl('img', 'lecon-carte-img');
             img.src = l.image.src;
             img.alt = l.image.alt;
+            if (l.image.position) img.style.objectPosition = l.image.position;
             box.appendChild(img);
         }
         box.appendChild(recitEl('p', 'lecon-carte-label', t('lecons.matiere_' + l.matiere) + ' · ' + l.classe));

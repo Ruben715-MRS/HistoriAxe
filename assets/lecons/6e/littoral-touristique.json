@@ -1,0 +1,192 @@
+{
+ "id": "littoral-touristique",
+ "classe": "6e",
+ "matiere": "geographie",
+ "theme": "Habiter les littoraux",
+ "titre": "Habiter un littoral touristique",
+ "resume": "À Cancún, au Mexique, une ville entière a été construite pour les vacances.",
+ "question": "Que devient un littoral quand des millions de touristes y viennent ?",
+ "accroche": "**Cancún, au Mexique, janvier 1970**. Une longue bande de sable blanc, une eau turquoise, des crocodiles dans une lagune. Il n’y a que **trois habitants** : ils gardent une plantation de cocotiers. Mais au gouvernement, on a étudié les cartes, le soleil, les ouragans et les plages. On a choisi : ici, il y aura une ville. Aujourd’hui, près d’un million de personnes y vivent.",
+ "mots": {
+  "tourisme": {
+   "mot": "Tourisme",
+   "def": "Voyage hors de chez soi pour le plaisir, pendant au moins une nuit."
+  },
+  "balneaire": {
+   "mot": "Station balnéaire",
+   "def": "Ville de bord de mer construite pour les vacances."
+  },
+  "artificialiser": {
+   "mot": "Artificialiser",
+   "def": "Couvrir un sol naturel de béton, de routes ou de bâtiments."
+  },
+  "mangrove": {
+   "mot": "Mangrove",
+   "def": "Forêt qui pousse les pieds dans l’eau salée, sur les côtes chaudes."
+  },
+  "recif": {
+   "mot": "Récif corallien",
+   "def": "Construction faite par de minuscules animaux marins, les coraux, où vivent des milliers d’espèces."
+  },
+  "conflit": {
+   "mot": "Conflit d’usage",
+   "def": "Désaccord entre des personnes qui veulent utiliser un même lieu de façons différentes."
+  },
+  "saisonnier": {
+   "mot": "Travailleur saisonnier",
+   "def": "Personne employée quelques mois par an."
+  },
+  "lagune": {
+   "mot": "Lagune",
+   "def": "Étendue d’eau peu profonde, séparée de la mer par une bande de sable."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1970",
+   "texte": "Début des travaux à Cancún"
+  },
+  {
+   "date": "29 millions",
+   "texte": "Passagers de l’aéroport de Cancún en 2025"
+  },
+  {
+   "date": "1975",
+   "texte": "Création du Conservatoire du littoral, en France"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une ville inventée pour les vacances",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le Mexique voulait gagner de l’argent grâce au [[tourisme|tourisme]]. Il a créé **Cancún** entre la mer des Caraïbes et une [[lagune|lagune]], à deux heures d’avion des États-Unis. ==À Cancún, l’État a d’abord construit un aéroport, des routes et des hôtels, et la ville a grandi autour.== C’est une [[station balnéaire|balneaire]] géante."
+    },
+    {
+     "type": "figure",
+     "titre": "Cancún, deux villes en une",
+     "src": "assets/lecons/6e/cancun.svg",
+     "alt": "Schéma. Les hôtels sont alignés sur une longue bande de sable, entre la mer des Caraïbes et une lagune. La ville où vivent les travailleurs est de l’autre côté, sur la terre ferme. L’aéroport est au sud.",
+     "credit": "Schéma simplifié : HistoriAxe.",
+     "questions": [
+      [
+       "Où sont les hôtels ? Où habitent les travailleurs ?",
+       "Les hôtels sont sur la bande de sable, au bord de la plage. Les travailleurs vivent surtout dans la ville, plus loin de la mer."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les touristes arrivent surtout des États-Unis et du Canada, mais aussi d’Europe. En 2025, l’aéroport a compté 29 millions de passagers. Ils viennent pour le soleil, la plage, les fêtes et les ruines des villes **mayas**."
+    }
+   ]
+  },
+  {
+   "titre": "Ceux qui viennent, ceux qui travaillent",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour les touristes, Cancún, c’est l’hôtel, la piscine et la plage. Pour les habitants, c’est un lieu de travail. ==Un littoral touristique est habité de deux façons : par des touristes de passage et par des travailleurs qui y vivent toute l’année.=="
+    },
+    {
+     "type": "p",
+     "texte": "Femmes de chambre, cuisiniers, guides, chauffeurs : beaucoup sont venus de régions pauvres du Mexique. Leurs salaires sont bas, et leur trajet en bus est long. Quand les touristes sont moins nombreux, les [[saisonniers|saisonnier]] n’ont plus de travail."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le tourisme enrichit tous les habitants.",
+     "verdict": "Pas toujours.",
+     "texte": "Le tourisme crée beaucoup d’emplois. Mais une grande partie de l’argent va aux grandes chaînes d’hôtels et aux compagnies aériennes, souvent étrangères. Et là où viennent les touristes, les logements coûtent plus cher."
+    }
+   ]
+  },
+  {
+   "titre": "Un littoral fragile",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour bâtir, on a coupé la [[mangrove|mangrove]] et [[artificialisé|artificialiser]] la côte. Or, la mangrove protège des vagues et abrite les jeunes poissons. Le [[récif corallien|recif]] souffre de la pollution et de la mer trop chaude. Des plages perdent leur sable. ==Trop de tourisme peut abîmer ce que les touristes viennent chercher : la plage, la mer et la nature.=="
+    },
+    {
+     "type": "p",
+     "texte": "Chaque année, des algues brunes, les **sargasses**, recouvrent aussi les plages. Elles sentent très mauvais en pourrissant. Des équipes les ramassent chaque matin, par milliers de tonnes."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un musée sous la mer",
+     "texte": "Près de Cancún, il existe un musée où il faut un masque et des palmes. Plus de 500 statues y sont posées au fond de l’eau : des hommes, des femmes, une voiture… Elles attirent les plongeurs loin du vrai récif, qui peut se reposer. Avec le temps, des coraux et des algues poussent sur les visages.",
+     "fiabilite": "Attesté : le MUSA, musée subaquatique d’art, a été créé en 2009."
+    },
+    {
+     "type": "p",
+     "texte": "Comment protéger les côtes ? En France, depuis 1986, la **loi Littoral** interdit en général de construire à moins de 100 mètres de la mer. Le **Conservatoire du littoral** achète des terrains pour qu’ils restent naturels. Ailleurs, on crée des parcs marins."
+    },
+    {
+     "type": "cas",
+     "titre": "La plage du village",
+     "texte": "Une entreprise veut construire un hôtel de 300 chambres sur la dernière plage sauvage d’un village. Le maire pense aux emplois. Les pêcheurs ont peur pour le poisson. Des jeunes espèrent trouver du travail. Une association veut protéger les tortues qui pondent là. (Situation inventée.)",
+     "question": "Pourquoi parle-t-on ici de conflit d’usage ?",
+     "reponse": "Chacun veut utiliser la même plage d’une façon différente : c’est un [[conflit d’usage|conflit]]. Pour le régler, il faut écouter tout le monde et respecter la loi. On peut par exemple construire plus petit et plus loin, et protéger la zone de ponte."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Cancún** est une station balnéaire créée à partir de 1970 par l’État mexicain.",
+  "Les **touristes** et les **travailleurs** n’habitent pas le littoral de la même façon.",
+  "Le tourisme donne des **emplois**, mais il **abîme** la nature : mangrove, récifs, plages.",
+  "On peut **protéger** les côtes : loi Littoral, parcs marins, constructions limitées."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi Cancún a-t-elle été construite ?",
+   "reponses": [
+    "Pour le tourisme",
+    "Pour l’industrie",
+    "Pour la pêche"
+   ],
+   "bonne": 0,
+   "explication": "L’État mexicain a choisi l’endroit et construit l’aéroport."
+  },
+  {
+   "question": "Qu’est-ce qu’une mangrove ?",
+   "reponses": [
+    "Un hôtel",
+    "Une forêt au bord de l’eau salée",
+    "Un bateau"
+   ],
+   "bonne": 1,
+   "explication": "Elle protège la côte et abrite des poissons."
+  },
+  {
+   "question": "Qu’est-ce qu’un conflit d’usage ?",
+   "reponses": [
+    "Une guerre entre deux pays",
+    "Une tempête",
+    "Un désaccord sur l’utilisation d’un lieu"
+   ],
+   "bonne": 2,
+   "explication": "Par exemple entre des pêcheurs et un hôtel."
+  },
+  {
+   "question": "Que fait la loi Littoral en France ?",
+   "reponses": [
+    "Elle interdit de se baigner",
+    "Elle limite les constructions près de la mer",
+    "Elle rend les plages payantes"
+   ],
+   "bonne": 1,
+   "explication": "En général, on ne construit pas à moins de 100 mètres du rivage."
+  }
+ ],
+ "ecrire": "Une femme de chambre et un touriste racontent chacun leur journée à Cancún. Écris cinq lignes pour chacun. Montre qu’ils n’habitent pas ce lieu de la même façon.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Habiter les littoraux », classe de 6e.",
+  "Mexico News Daily, « The history of Cancún: How Mexico built a paradise from scratch ».",
+  "ASUR, trafic de l’aéroport de Cancún en 2025 (29,3 millions de passagers).",
+  "Loi n° 86-2 du 3 janvier 1986, dite loi Littoral."
+ ]
+}

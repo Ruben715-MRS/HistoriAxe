@@ -1,0 +1,238 @@
+{
+ "id": "population-mondiale",
+ "classe": "6e",
+ "matiere": "geographie",
+ "theme": "Le monde habité",
+ "titre": "La répartition de la population mondiale",
+ "resume": "Nous sommes plus de 8 milliards sur Terre, mais très mal répartis.",
+ "question": "Où vivent les humains, et pourquoi là plutôt qu’ailleurs ?",
+ "accroche": "**Imagine que le monde entier soit un village de 100 personnes**. Dans ce village, 59 habitants viennent d’Asie et 19 d’Afrique. Il y a 9 Européens, 8 habitants d’Amérique latine et 5 d’Amérique du Nord. L’Océanie ? Même pas une personne entière ! Et presque la moitié du village vit serrée dans deux petits quartiers, pendant que d’immenses jardins restent vides.",
+ "mots": {
+  "peuplement": {
+   "mot": "Peuplement",
+   "def": "Façon dont les humains occupent un territoire."
+  },
+  "foyer": {
+   "mot": "Foyer de peuplement",
+   "def": "Grande région où vivent énormément de personnes."
+  },
+  "densite": {
+   "mot": "Densité de population",
+   "def": "Nombre d’habitants par kilomètre carré (km²)."
+  },
+  "desert": {
+   "mot": "Désert humain",
+   "def": "Grande région presque vide d’habitants."
+  },
+  "littoralisation": {
+   "mot": "Littoralisation",
+   "def": "Fait que la population et les activités se concentrent près de la mer."
+  },
+  "migration": {
+   "mot": "Migration",
+   "def": "Départ de personnes qui vont vivre ailleurs."
+  },
+  "urbanisation": {
+   "mot": "Urbanisation",
+   "def": "Augmentation de la part de la population qui vit en ville."
+  }
+ },
+ "reperes": [
+  {
+   "date": "8,3 milliards",
+   "texte": "Population mondiale en 2026"
+  },
+  {
+   "date": "1,48 milliard",
+   "texte": "Habitants de l’Inde, pays le plus peuplé"
+  },
+  {
+   "date": "Environ 9,7 milliards",
+   "texte": "Population prévue en 2050"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des foules et des vides",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **2026**, la Terre compte environ **8,3 milliards** d’habitants. Pour savoir si une région est très peuplée, on calcule sa [[densité|densite]]. En moyenne, il y a environ 60 habitants par km². Mais la moyenne cache tout : elle dépasse 1 300 au Bangladesh et n’est que de 2 en Mongolie."
+    },
+    {
+     "type": "figure",
+     "titre": "Où vivent les humains ?",
+     "src": "assets/lecons/6e/densite-monde.svg",
+     "alt": "Carte du monde. Les pays les plus denses sont en foncé : l’Inde, le Bangladesh, le Japon, une partie de l’Europe et le Nigeria. Trois grands foyers sont entourés : l’Asie de l’Est, l’Asie du Sud et l’Europe.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Densité moyenne par pays : ONU et FAO, 2026. Foyers entourés : HistoriAxe.",
+     "cle": [
+      {
+       "couleur": "#DEEBF7",
+       "texte": "Moins de 10 habitants par km²"
+      },
+      {
+       "couleur": "#A9CBE8",
+       "texte": "De 10 à 50"
+      },
+      {
+       "couleur": "#66A0D0",
+       "texte": "De 50 à 150"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "De 150 à 400"
+      },
+      {
+       "couleur": "#113F70",
+       "texte": "Plus de 400"
+      }
+     ],
+     "questions": [
+      [
+       "Quels sont les trois principaux foyers ?",
+       "L’Asie de l’Est, l’Asie du Sud et l’Europe."
+      ],
+      [
+       "Pourquoi la Chine n’est-elle pas toute foncée ?",
+       "La carte donne une moyenne. L’est de la Chine est très peuplé, l’ouest presque vide."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "==Plus de la moitié de l’humanité vit dans trois grands foyers : l’Asie de l’Est, l’Asie du Sud et l’Europe.== Il y a aussi des [[foyers|foyer]] plus petits, comme le golfe de Guinée, en Afrique, ou le nord-est des États-Unis. À l’inverse, le Sahara, l’Arctique ou l’Amazonie sont des [[déserts humains|desert]], même s’ils ne sont jamais tout à fait vides."
+    },
+    {
+     "type": "barres",
+     "titre": "La population par continent en 2026",
+     "lignes": [
+      {
+       "nom": "Asie",
+       "valeur": 4860
+      },
+      {
+       "nom": "Afrique",
+       "valeur": 1585
+      },
+      {
+       "nom": "Europe",
+       "valeur": 743
+      },
+      {
+       "nom": "Amérique latine et Caraïbes",
+       "valeur": 672
+      },
+      {
+       "nom": "Amérique du Nord",
+       "valeur": 390
+      },
+      {
+       "nom": "Océanie",
+       "valeur": 47
+      }
+     ],
+     "source": "Source : ONU, World Population Prospects 2024.",
+     "unite": "En millions d’habitants"
+    }
+   ]
+  },
+  {
+   "titre": "Pourquoi ici et pas ailleurs ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La nature compte. On s’installe plus facilement dans les plaines, près de l’eau, là où le climat permet de cultiver. Mais elle n’explique pas tout. Des régions difficiles sont très peuplées, et des régions agréables le sont peu."
+    },
+    {
+     "type": "p",
+     "texte": "C’est surtout l’**histoire** qui explique le [[peuplement|peuplement]]. ==Les grands foyers de population sont très anciens : beaucoup sont nés avec l’agriculture, il y a des milliers d’années.== Dans ces régions, les récoltes ont nourri de plus en plus de monde. Les gens sont restés, siècle après siècle."
+    },
+    {
+     "type": "p",
+     "texte": "Les [[migrations|migration]] ont aussi changé la carte. Aux XIXe et XXe siècles, plus de 50 millions d’Européens sont partis, surtout vers l’Amérique. Avant eux, plus de 12 millions d’Africains y avaient été déportés comme esclaves."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Il y a trop de monde sur la Terre, on n’a plus de place.",
+     "verdict": "Faux.",
+     "texte": "Si toute l’humanité vivait aussi serrée qu’à Paris, elle tiendrait dans un pays plus petit que la France ! Le vrai problème n’est pas la place, mais le partage des richesses et la façon dont nous utilisons l’eau, l’énergie et les sols."
+    }
+   ]
+  },
+  {
+   "titre": "Une carte qui bouge",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La population n’augmente pas partout. En Europe, au Japon et en Chine, elle baisse déjà ou va baisser, car il y a peu de naissances. En **Afrique**, elle grandit vite : elle pourrait passer de 1,6 à 2,5 milliards d’habitants d’ici 2050."
+    },
+    {
+     "type": "p",
+     "texte": "Les humains se rapprochent aussi des villes et de la mer. ==Partout dans le monde, la population se concentre de plus en plus dans les villes et sur les littoraux.== On parle d’[[urbanisation|urbanisation]] et de [[littoralisation|littoralisation]]."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un cercle qui contient la moitié du monde",
+     "texte": "En 2013, un professeur a dessiné un cercle sur une carte de l’Asie. Il contient la Chine, l’Inde, l’Indonésie, le Japon et leurs voisins. Il y a dedans beaucoup de mers, de montagnes et même un désert. Et pourtant, à l’intérieur, il y a plus de gens que sur tout le reste de la planète !",
+     "fiabilite": "Cercle imaginé par Ken Myers en 2013, et vérifié depuis par des géographes."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La Terre compte environ **8,3 milliards** d’habitants, très **mal répartis**.",
+  "Trois grands **foyers** : l’**Asie de l’Est**, l’**Asie du Sud** et l’**Europe**.",
+  "La **nature** compte, mais c’est surtout l’**histoire** qui explique le peuplement.",
+  "La population se concentre dans les **villes** et sur les **littoraux**. Elle augmente vite en **Afrique**."
+ ],
+ "quiz": [
+  {
+   "question": "Combien d’humains y a-t-il sur Terre en 2026 ?",
+   "reponses": [
+    "Environ 1 milliard",
+    "Environ 8 milliards",
+    "Environ 80 milliards"
+   ],
+   "bonne": 1,
+   "explication": "Environ 8,3 milliards."
+  },
+  {
+   "question": "Quel est le pays le plus peuplé ?",
+   "reponses": [
+    "L’Inde",
+    "La Chine",
+    "Les États-Unis"
+   ],
+   "bonne": 0,
+   "explication": "Elle a dépassé la Chine en 2023."
+  },
+  {
+   "question": "Quel lieu est un désert humain ?",
+   "reponses": [
+    "Le Japon",
+    "La vallée du Nil",
+    "Le Sahara"
+   ],
+   "bonne": 2,
+   "explication": "Mais des nomades et des villes d’oasis y vivent."
+  },
+  {
+   "question": "Sur quel continent la population augmente-t-elle le plus vite ?",
+   "reponses": [
+    "En Europe",
+    "En Afrique",
+    "En Asie"
+   ],
+   "bonne": 1,
+   "explication": "Elle pourrait atteindre 2,5 milliards en 2050."
+  }
+ ],
+ "ecrire": "Observe la carte. En cinq à dix lignes, explique où vivent la plupart des humains et donne deux raisons. Utilise les mots « densité » et « foyer de peuplement ».",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Le monde habité », classe de 6e.",
+  "Organisation des Nations unies, World Population Prospects 2024.",
+  "Densités : Our World in Data, d’après l’ONU et la FAO, 2026."
+ ]
+}

@@ -1,0 +1,248 @@
+{
+ "id": "route-soie-han",
+ "classe": "6e",
+ "matiere": "histoire",
+ "theme": "L’empire romain dans le monde antique",
+ "titre": "La route de la soie et la Chine des Han",
+ "resume": "À l’autre bout du monde, il y a un autre grand empire : la Chine des Han. La soie relie les deux.",
+ "question": "Que savent l’une de l’autre Rome et la Chine, et qu’échangent-elles ?",
+ "accroche": "**Asie centrale, 128 avant J.-C.** Un voyageur épuisé arrive enfin au bout de sa route. **Zhang Qian** est parti de Chine dix ans plus tôt, avec une centaine d’hommes. Des cavaliers nomades l’ont capturé et gardé presque tout ce temps. Il s’est évadé. Il découvre des marchés, des chevaux superbes, des royaumes inconnus. Quand il rentre raconter cela à l’empereur, il n’a plus qu’**un seul compagnon**.",
+ "image": {
+  "src": "assets/portraits/pan_cn_hanwudi.jpg",
+  "alt": "Dessin chinois ancien : l’empereur Wudi debout, en longue robe, avec une barbe et une petite coiffe",
+  "position": "50% 6%"
+ },
+ "mots": {
+  "soie": {
+   "mot": "Soie",
+   "def": "Tissu très fin, fait avec le fil du ver à soie."
+  },
+  "route": {
+   "mot": "Route de la soie",
+   "def": "Ensemble de chemins et de voies maritimes qui relient la Chine à la Méditerranée."
+  },
+  "han": {
+   "mot": "Han",
+   "def": "Famille d’empereurs qui dirige la Chine de 202 av. J.-C. à 220 apr. J.-C."
+  },
+  "dynastie": {
+   "mot": "Dynastie",
+   "def": "Suite de souverains d’une même famille."
+  },
+  "mandarin": {
+   "mot": "Mandarin",
+   "def": "Fonctionnaire instruit qui sert l’empereur de Chine."
+  },
+  "caravane": {
+   "mot": "Caravane",
+   "def": "Groupe de marchands qui voyagent ensemble, avec des chameaux ou des chevaux."
+  },
+  "intermediaire": {
+   "mot": "Intermédiaire",
+   "def": "Personne qui achète à l’un pour revendre à l’autre."
+  },
+  "confucius": {
+   "mot": "Confucianisme",
+   "def": "Pensée de Confucius : respecter sa famille, étudier et bien se conduire."
+  }
+ },
+ "reperes": [
+  {
+   "date": "221 av. J.-C.",
+   "texte": "Premier empereur de Chine, Qin Shi Huang"
+  },
+  {
+   "date": "202 av. J.-C.",
+   "texte": "Début de la dynastie des Han"
+  },
+  {
+   "date": "141 à 87 av. J.-C.",
+   "texte": "Règne de l’empereur Wudi"
+  },
+  {
+   "date": "166",
+   "texte": "Des envoyés venus de Rome arrivent en Chine"
+  },
+  {
+   "date": "220",
+   "texte": "Fin des Han"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Un autre grand empire",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Quand Rome domine la Méditerranée, la Chine est elle aussi un immense empire. La [[dynastie|dynastie]] des [[Han|han]] le dirige pendant quatre siècles. ==Au Ier siècle, l’empire des Han compte près de 60 millions d’habitants, autant que l’Empire romain.== Sa capitale, **Chang’an**, est l’une des plus grandes villes du monde."
+    },
+    {
+     "type": "p",
+     "texte": "L’empereur **Wudi** règne 54 ans, au temps de la République romaine. On l’appelle le « Fils du Ciel ». Il agrandit l’empire et repousse les nomades **Xiongnu**. Pour gouverner, il choisit des [[mandarins|mandarin]] instruits, formés à la pensée de Confucius, le [[confucianisme|confucius]]."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux empires au Ier siècle",
+     "colonnes": [
+      "Empire romain",
+      "Empire des Han"
+     ],
+     "lignes": [
+      [
+       "Capitale",
+       "Rome",
+       "Chang’an, puis Luoyang"
+      ],
+      [
+       "Le souverain",
+       "L’empereur, honoré comme un dieu",
+       "L’empereur, « Fils du Ciel »"
+      ],
+      [
+       "Ceux qui gouvernent",
+       "Des sénateurs et des gouverneurs",
+       "Des mandarins instruits"
+      ],
+      [
+       "La défense",
+       "Des légions et des forts",
+       "Une armée et de longues murailles"
+      ],
+      [
+       "Des inventions",
+       "Béton, voûtes, aqueducs",
+       "Papier, brouette, boussole"
+      ]
+     ],
+     "source": "La boussole des Han sert à la divination, pas encore à naviguer."
+    }
+   ]
+  },
+  {
+   "titre": "Sur la route de la soie",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les Chinois sont alors les seuls à savoir fabriquer la [[soie|soie]]. Après le voyage de **Zhang Qian**, les échanges avec l’ouest se développent. ==La route de la soie n’est pas une seule route : c’est un ensemble de chemins et de voies maritimes entre la Chine et la Méditerranée.=="
+    },
+    {
+     "type": "figure",
+     "titre": "De Rome à Chang’an",
+     "src": "assets/lecons/6e/route-soie.svg",
+     "alt": "Carte. L’Empire romain est à l’ouest, l’empire des Parthes au centre et l’empire des Han à l’est. Des routes de terre et de mer les relient, sur plus de 7 000 kilomètres.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Limites et trajets approximatifs, vers l’an 100.",
+     "cle": [
+      {
+       "couleur": "#B0463B",
+       "texte": "Empire romain"
+      },
+      {
+       "couleur": "#D9B52E",
+       "texte": "Empire des Parthes"
+      },
+      {
+       "couleur": "#2F8570",
+       "texte": "Empire des Han"
+      }
+     ],
+     "questions": [
+      [
+       "Quel empire se trouve entre Rome et la Chine ?",
+       "Celui des Parthes. Ses marchands gagnent beaucoup d’argent en revendant la soie."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Les [[caravanes|caravane]] traversent des déserts et des montagnes, d’oasis en oasis. Un marchand ne fait presque jamais tout le trajet. La marchandise passe de main en main. À chaque étape, un [[intermédiaire|intermediaire]] augmente le prix. À Rome, la soie est donc un grand luxe."
+    },
+    {
+     "type": "p",
+     "texte": "Vers l’ouest partent la soie, les laques et les épices de l’Inde. Vers l’est partent le verre, les tissus de laine, l’or et l’argent. Les idées voyagent aussi : le **bouddhisme**, né en Inde, arrive en Chine par cette [[route de la soie|route]]."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La soie pousse-t-elle sur les arbres ?",
+     "texte": "Les Romains se demandaient d’où venait la soie. Le savant Pline explique, au Ier siècle, qu’elle est un duvet blanc peigné sur les feuilles des arbres. Il n’a jamais entendu parler du ver à soie ! Les Chinois, eux, ont longtemps gardé leur secret de fabrication.",
+     "fiabilite": "Pline l’Ancien, Histoire naturelle, VI, 54."
+    }
+   ]
+  },
+  {
+   "titre": "Deux mondes qui se connaissent mal",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Rome et la Chine savent que l’autre existe, mais très mal. Les Romains parlent des **Sères**, le « peuple de la soie ». Les Chinois appellent l’Empire romain **Daqin**, « la Grande Chine » : ils imaginent un pays riche et bien gouverné, un peu comme le leur."
+    },
+    {
+     "type": "p",
+     "texte": "En 97, un envoyé chinois, **Gan Ying**, part pour Rome. Arrivé au bord de la mer, on lui dit que la traversée peut durer deux ans. Il fait demi-tour. Les Parthes voulaient peut-être garder leur place entre les deux. En **166**, des hommes qui se disent envoyés par l’empereur romain arrivent en Chine. ==Rome et la Chine font du commerce, mais leurs habitants ne se rencontrent presque jamais.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Avant l’avion, les pays éloignés n’avaient aucun lien.",
+     "verdict": "Faux.",
+     "texte": "Il y a 2 000 ans, une riche Romaine pouvait porter un tissu fabriqué en Chine. Des pièces et des médailles romaines en or ont été retrouvées en Inde et jusque dans le sud du Vietnam. Les échanges étaient lents et rares, mais ils existaient."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Au temps de Rome, la **Chine des Han** est un empire aussi grand et aussi peuplé.",
+  "L’empereur **Wudi** renforce l’empire et gouverne avec des **mandarins**.",
+  "La **route de la soie** relie les deux mondes par la terre et par la mer.",
+  "Les marchandises passent par des **intermédiaires**, comme les **Parthes**. Les idées voyagent aussi."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle dynastie dirige la Chine au temps de Rome ?",
+   "reponses": [
+    "Les Parthes",
+    "Les Han",
+    "Les Xiongnu"
+   ],
+   "bonne": 1,
+   "explication": "De 202 av. J.-C. à 220 apr. J.-C."
+  },
+  {
+   "question": "Pourquoi la soie coûte-t-elle si cher à Rome ?",
+   "reponses": [
+    "Elle est très lourde",
+    "Elle est interdite",
+    "Elle passe par beaucoup d’intermédiaires"
+   ],
+   "bonne": 2,
+   "explication": "Chacun prend un bénéfice."
+  },
+  {
+   "question": "Quelle religion arrive en Chine par ces routes ?",
+   "reponses": [
+    "Le bouddhisme",
+    "Le judaïsme",
+    "Le culte de Zeus"
+   ],
+   "bonne": 0,
+   "explication": "Il est né en Inde."
+  },
+  {
+   "question": "Qui est Zhang Qian ?",
+   "reponses": [
+    "Un empereur",
+    "Un envoyé chinois qui explore l’ouest",
+    "Un marchand romain"
+   ],
+   "bonne": 1,
+   "explication": "L’empereur Wudi l’a envoyé chercher des alliés."
+  }
+ ],
+ "ecrire": "Un rouleau de soie part de Chang’an et arrive à Rome. Raconte son voyage en cinq à dix lignes : les paysages, les marchands, les dangers, le prix.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « L’empire romain dans le monde antique », classe de 6e.",
+  "Sima Qian, Mémoires historiques, chapitre 123 (le voyage de Zhang Qian).",
+  "Pline l’Ancien, Histoire naturelle, livre VI.",
+  "Image d’ouverture : l’empereur Wudi, portrait imaginaire bien plus tardif (domaine public)."
+ ]
+}

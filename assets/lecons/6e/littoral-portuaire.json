@@ -1,0 +1,208 @@
+{
+ "id": "littoral-portuaire",
+ "classe": "6e",
+ "matiere": "geographie",
+ "theme": "Habiter les littoraux",
+ "titre": "Habiter un littoral industriel et portuaire",
+ "resume": "À Rotterdam, la mer est une autoroute. Tout y arrive, tout en repart.",
+ "question": "Comment un grand port transforme-t-il le littoral et la vie de ses habitants ?",
+ "accroche": "**Port de Rotterdam, 5 heures du matin**. Un géant de 400 mètres arrive du large. C’est un porte-conteneurs venu de Chine. À bord, des milliers de boîtes : des baskets, des téléphones, des jouets. À quai, des véhicules sans conducteur attendent déjà en file. Dans trois jours, une de ces paires de baskets sera peut-être dans un magasin près de chez toi.",
+ "mots": {
+  "littoral": {
+   "mot": "Littoral",
+   "def": "Espace où la terre et la mer se rencontrent."
+  },
+  "zip": {
+   "mot": "Zone industrialo-portuaire",
+   "def": "Grand espace au bord de la mer, où un port et des usines sont installés côte à côte."
+  },
+  "conteneur": {
+   "mot": "Conteneur",
+   "def": "Grande boîte en métal, de taille standard, qui passe du bateau au train ou au camion sans être ouverte."
+  },
+  "terminal": {
+   "mot": "Terminal",
+   "def": "Partie d’un port réservée à un type de marchandises."
+  },
+  "raffinerie": {
+   "mot": "Raffinerie",
+   "def": "Usine qui transforme le pétrole en essence, en gazole ou en plastique."
+  },
+  "arriere": {
+   "mot": "Arrière-pays",
+   "def": "Région intérieure qui envoie et reçoit des marchandises par un port."
+  },
+  "polder": {
+   "mot": "Polder",
+   "def": "Terre gagnée sur la mer, plus basse que le niveau de l’eau et protégée par des digues."
+  },
+  "docker": {
+   "mot": "Docker",
+   "def": "Ouvrier qui charge et décharge les navires."
+  }
+ },
+ "reperes": [
+  {
+   "date": "428 millions de tonnes",
+   "texte": "Marchandises passées par Rotterdam en 2025"
+  },
+  {
+   "date": "14,2 millions",
+   "texte": "Conteneurs standards passés par Rotterdam en 2025"
+  },
+  {
+   "date": "Plus de 40 kilomètres",
+   "texte": "Longueur du port, de la ville à la mer"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Le plus grand port d’Europe",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Rotterdam** est aux Pays-Bas, là où le **Rhin** se jette dans la mer du Nord. Ce fleuve traverse des régions riches et très peuplées. ==Rotterdam est le premier port d’Europe, car il relie la mer du Nord au cœur du continent.== La région qui utilise ce port s’appelle son [[arrière-pays|arriere]]. Il va jusqu’en Suisse."
+    },
+    {
+     "type": "figure",
+     "titre": "De la ville à la mer",
+     "src": "assets/lecons/6e/port-rotterdam.svg",
+     "alt": "Schéma. Le port ancien est près du centre-ville, sur le fleuve. En allant vers la mer, on trouve des raffineries, puis des terminaux à conteneurs construits sur des terres gagnées sur l’eau. Des trains, des péniches et des camions partent vers l’intérieur.",
+     "credit": "Schéma : HistoriAxe, inspiré de Rotterdam, simplifié.",
+     "questions": [
+      [
+       "Pourquoi le port s’est-il éloigné de la ville ?",
+       "Les navires sont de plus en plus grands. Il leur faut de la place et de l’eau profonde, vers la mer."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Autrefois, les bateaux accostaient au centre-ville. Mais ils sont devenus énormes. Le port s’est donc étendu vers la mer, sur plus de 40 kilomètres. On a même créé des terres nouvelles en pompant du sable : la **Maasvlakte**. Ce [[littoral|littoral]] est presque entièrement fabriqué par les humains."
+    }
+   ]
+  },
+  {
+   "titre": "Travailler au port",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Un grand port ne fait pas que décharger. Des usines s’installent juste à côté pour transformer ce qui arrive. ==Une zone industrialo-portuaire réunit un port et des usines, comme des raffineries ou des usines chimiques.== À Rotterdam, cette [[zone|zip]] est l’une des plus grandes du monde. Le pétrole y devient de l’essence dans des [[raffineries|raffinerie]]."
+    },
+    {
+     "type": "p",
+     "texte": "Chaque marchandise a son [[terminal|terminal]] : le pétrole, le charbon, les céréales, les conteneurs. Le [[conteneur|conteneur]] a tout changé. Avant, il fallait des dizaines de [[dockers|docker]] et plusieurs jours pour vider un navire. Aujourd’hui, des grues géantes, souvent guidées à distance, font le travail en quelques heures."
+    },
+    {
+     "type": "barres",
+     "titre": "Les plus grands ports d’Europe",
+     "lignes": [
+      {
+       "nom": "Rotterdam (Pays-Bas)",
+       "valeur": 428
+      },
+      {
+       "nom": "Anvers-Bruges (Belgique)",
+       "valeur": 267
+      },
+      {
+       "nom": "Hambourg (Allemagne)",
+       "valeur": 115
+      },
+      {
+       "nom": "Marseille-Fos (France)",
+       "valeur": 74
+      }
+     ],
+     "source": "Sources : bilans des ports pour 2025, arrondis.",
+     "unite": "En millions de tonnes"
+    },
+    {
+     "type": "anecdote",
+     "titre": "Des canards en plastique dans l’océan",
+     "texte": "En 1992, un cargo parti de Hong Kong perd des conteneurs dans une tempête. L’un d’eux s’ouvre : près de 29 000 jouets de bain, dont des canards jaunes, partent à la dérive. Pendant plus de quinze ans, on en retrouve sur des plages d’Alaska, d’Amérique et peut-être d’Europe. Les savants s’en sont servis pour étudier les courants marins !",
+     "fiabilite": "Attesté : ces jouets ont été suivis par l’océanographe Curtis Ebbesmeyer."
+    }
+   ]
+  },
+  {
+   "titre": "Vivre près du port",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le port donne du travail à beaucoup de gens, sur les quais, dans les usines, les bureaux ou les camions. Des habitants viennent de plus de 150 pays. Dans le centre, les vieux entrepôts sont devenus des logements, des musées et des cafés."
+    },
+    {
+     "type": "p",
+     "texte": "Mais vivre là a un prix. ==Un grand port apporte des emplois, mais aussi du bruit, de la pollution et des risques d’accident.== Des habitants se plaignent de l’air et des odeurs. La nature a perdu des vasières et des dunes. Pour compenser, on a créé des zones protégées pour les oiseaux et les poissons."
+    },
+    {
+     "type": "p",
+     "texte": "Et la mer monte. Une grande partie des Pays-Bas est faite de [[polders|polder]], plus bas que la mer. À l’entrée du port, une barrière géante se ferme en cas de tempête. Chacune de ses deux portes mesure 210 mètres de long."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Tout ce que nous achetons vient par avion.",
+     "verdict": "Faux.",
+     "texte": "Plus des trois quarts des marchandises du monde voyagent par bateau. L’avion ne sert que pour ce qui est léger, cher ou pressé, comme des médicaments. Le bateau est lent, mais il coûte très peu : quelques centimes pour un tee-shirt."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Rotterdam** est le premier port d’**Europe**, à l’embouchure du Rhin.",
+  "Une **zone industrialo-portuaire** réunit un port et des usines.",
+  "Les ports **s’étendent vers la mer**, car les navires sont de plus en plus grands.",
+  "Le port donne des **emplois**, mais il **pollue** et prend la place de la nature."
+ ],
+ "quiz": [
+  {
+   "question": "Dans quel pays se trouve Rotterdam ?",
+   "reponses": [
+    "En Allemagne",
+    "En France",
+    "Aux Pays-Bas"
+   ],
+   "bonne": 2,
+   "explication": "Là où le Rhin rejoint la mer du Nord."
+  },
+  {
+   "question": "À quoi sert un conteneur ?",
+   "reponses": [
+    "À transporter des marchandises sans les déballer",
+    "À loger les marins",
+    "À peser les navires"
+   ],
+   "bonne": 0,
+   "explication": "Il passe du bateau au train ou au camion."
+  },
+  {
+   "question": "Pourquoi le port s’est-il éloigné du centre-ville ?",
+   "reponses": [
+    "Pour être au calme",
+    "Parce que les navires sont devenus très grands",
+    "À cause du froid"
+   ],
+   "bonne": 1,
+   "explication": "Il leur faut de l’eau profonde et de la place."
+  },
+  {
+   "question": "Que fait une raffinerie ?",
+   "reponses": [
+    "Elle répare les bateaux",
+    "Elle vend du poisson",
+    "Elle transforme le pétrole"
+   ],
+   "bonne": 2,
+   "explication": "Elle fabrique de l’essence et d’autres produits."
+  }
+ ],
+ "ecrire": "Choisis un personnage : docker, capitaine, habitante ou défenseur des oiseaux. Raconte ce qu’il pense du port de Rotterdam en cinq à dix lignes.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 3 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Habiter les littoraux », classe de 6e.",
+  "Autorité du port de Rotterdam, résultats 2025.",
+  "Curtis Ebbesmeyer et Eric Scigliano, Flotsametrics and the Floating World, 2009."
+ ]
+}
