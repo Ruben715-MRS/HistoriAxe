@@ -1,0 +1,222 @@
+{
+ "id": "outre-mer",
+ "classe": "3e",
+ "matiere": "geographie",
+ "theme": "Pourquoi et comment aménager le territoire ?",
+ "titre": "Les territoires ultramarins français",
+ "resume": "Cinq départements et d’autres territoires, sur trois océans et en Amérique du Sud. Des atouts immenses, des difficultés particulières.",
+ "question": "Comment aménager des territoires lointains, tous différents ?",
+ "accroche": "**Mayotte, 14 décembre 2024**. Le cyclone **Chido** traverse l’île avec des vents de plus de 200 km/h. En quelques heures, des quartiers entiers de tôle disparaissent. Écoles, hôpital, réseau d’eau : tout est touché. Deux ans plus tard, la reconstruction n’est pas finie. Mayotte est pourtant un département français, comme le Rhône ou la Creuse.",
+ "mots": {
+  "drom": {
+   "mot": "DROM",
+   "def": "Départements et régions d’outre-mer : Guadeloupe, Martinique, Guyane, La Réunion et Mayotte."
+  },
+  "com": {
+   "mot": "Autres territoires d’outre-mer",
+   "def": "Territoires aux règles particulières, comme la Polynésie française ou Saint-Pierre-et-Miquelon."
+  },
+  "zee": {
+   "mot": "ZEE",
+   "def": "Zone économique exclusive : jusqu’à 370 km des côtes, l’État y exploite seul la mer."
+  },
+  "insularite": {
+   "mot": "Insularité",
+   "def": "Fait d’être une île, avec ses avantages et ses contraintes."
+  },
+  "metropole": {
+   "mot": "Hexagone",
+   "def": "La partie de la France située en Europe, avec la forme d’un hexagone. On dit aussi « métropole »."
+  },
+  "continuite": {
+   "mot": "Continuité territoriale",
+   "def": "Aides de l’État pour que les habitants éloignés puissent voyager à un prix plus bas."
+  },
+  "alea": {
+   "mot": "Aléa",
+   "def": "Phénomène naturel dangereux : cyclone, séisme, éruption."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1946",
+   "texte": "Quatre colonies deviennent des départements"
+  },
+  {
+   "date": "31 mars 2011",
+   "texte": "Mayotte devient le 101e département"
+  },
+  {
+   "date": "2,8 millions",
+   "texte": "d’habitants environ dans l’ensemble des outre-mer"
+  },
+  {
+   "date": "97 %",
+   "texte": "de l’espace maritime français est outre-mer"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des territoires dispersés et divers",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Les territoires français dans le monde",
+     "src": "assets/lecons/3e/outre-mer.svg",
+     "alt": "Carte du monde. Départements d’outre-mer : Guadeloupe, Martinique, Guyane, La Réunion, Mayotte. Autres territoires : Saint-Pierre-et-Miquelon, Polynésie, Wallis-et-Futuna, Nouvelle-Calédonie.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Saint-Martin, Saint-Barthélemy et les terres australes ne sont pas placées.",
+     "cle": [
+      {
+       "couleur": "#B4531A",
+       "texte": "Départements et régions d’outre-mer"
+      },
+      {
+       "couleur": "#2F5FA8",
+       "texte": "Hexagone et autres territoires"
+      }
+     ],
+     "questions": [
+      [
+       "Dans quels océans la France est-elle présente ?",
+       "L’Atlantique, l’océan Indien et le Pacifique."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "==Les cinq départements d’outre-mer sont la Guadeloupe, la Martinique, la Guyane, La Réunion et Mayotte.== Les [[DROM|drom]] appliquent les lois françaises et font partie de l’Union européenne. Les [[autres territoires|com]] ont plus d’autonomie. En **Nouvelle-Calédonie**, l’avenir politique est encore en discussion à la fin de 2026."
+    },
+    {
+     "type": "barres",
+     "titre": "La population des départements d’outre-mer",
+     "lignes": [
+      {
+       "nom": "La Réunion",
+       "valeur": 890
+      },
+      {
+       "nom": "Guadeloupe",
+       "valeur": 384
+      },
+      {
+       "nom": "Martinique",
+       "valeur": 361
+      },
+      {
+       "nom": "Mayotte",
+       "valeur": 323
+      },
+      {
+       "nom": "Guyane",
+       "valeur": 294
+      }
+     ],
+     "source": "Insee, recensement 2023 ; Mayotte : 1er janvier 2026.",
+     "unite": "En milliers d’habitants"
+    },
+    {
+     "type": "anecdote",
+     "titre": "La plus longue frontière de France",
+     "texte": "Avec quel pays la France partage-t-elle sa plus longue frontière terrestre ? Pas l’Espagne, pas la Belgique : le Brésil ! Elle court sur 730 kilomètres entre la Guyane et l’Amazonie. Un pont relie les deux pays au-dessus du fleuve Oyapock.",
+     "fiabilite": "Attesté : la frontière avec l’Espagne mesure environ 620 km."
+    }
+   ]
+  },
+  {
+   "titre": "Des difficultés particulières",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’éloignement et l’[[insularité|insularite]] coûtent cher. Presque tout arrive par bateau ou par avion. Les produits de tous les jours sont bien plus chers que dans l’[[Hexagone|metropole]], ce qui provoque des colères, comme en Martinique en 2024. ==Dans les départements d’outre-mer, le chômage et la pauvreté sont plus élevés que dans l’Hexagone.== En Guyane, près d’un habitant sur deux a moins de 25 ans : il faut construire des écoles sans arrêt."
+    },
+    {
+     "type": "p",
+     "texte": "Les [[aléas|alea]] sont fréquents : cyclones, séismes, volcans. À Mayotte et en Guadeloupe, l’eau du robinet est souvent coupée. Le relief limite aussi la place : à La Réunion, presque toutes les villes sont sur le littoral."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les outre-mer, ce sont surtout des plages de vacances.",
+     "verdict": "Faux.",
+     "texte": "La Guyane est une immense forêt, aussi vaste que la Nouvelle-Aquitaine. À Kourou, on y lance les fusées européennes. La Réunion a une université, des entreprises numériques, un volcan de 2 632 mètres. Et la plupart des habitants ne vivent pas du tourisme."
+    }
+   ]
+  },
+  {
+   "titre": "Des atouts et des choix d’aménagement",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Grâce à ses outre-mer, la France possède le deuxième espace maritime du monde, avec plus de 10 millions de kilomètres carrés de [[ZEE|zee]]. ==Les outre-mer donnent à la France une présence dans tous les océans et une biodiversité exceptionnelle.== La forêt guyanaise et les récifs de corail de Nouvelle-Calédonie abritent des milliers d’espèces rares."
+    },
+    {
+     "type": "cas",
+     "titre": "Une route sur la mer à La Réunion",
+     "texte": "Entre Saint-Denis et Le Port, la route passe sous une falaise d’où tombent des rochers. On construit donc une nouvelle route au-dessus de la mer. Un viaduc de 5,4 kilomètres est ouvert depuis 2022. La suite doit commencer en 2027 et finir en 2030, pour plus de 800 millions d’euros.",
+     "question": "Quels sont les arguments pour et contre ?",
+     "reponse": "Pour : la sécurité, des trajets plus sûrs pour des dizaines de milliers de voitures par jour, des emplois. Contre : un prix énorme, des fonds marins abîmés, des carrières de roches refusées par des habitants. Certains auraient préféré un train."
+    },
+    {
+     "type": "p",
+     "texte": "L’État et l’Union européenne aident ces régions. La [[continuité territoriale|continuite]] réduit le prix de certains billets d’avion. Les habitants demandent aussi de produire davantage sur place : fruits, légumes, énergie solaire. Et de commercer plus avec leurs voisins : le Brésil, Madagascar, les îles des Caraïbes."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La France compte **5 DROM** : Guadeloupe, Martinique, Guyane, La Réunion, Mayotte. D’autres territoires ont un statut particulier.",
+  "L’**éloignement** et l’**insularité** rendent la vie chère. Le chômage y est plus élevé.",
+  "Ces territoires ont des **atouts** : jeunesse, mer, biodiversité, position dans le monde.",
+  "Les aménager demande des **réponses adaptées** à chacun, face aux risques naturels surtout."
+ ],
+ "quiz": [
+  {
+   "question": "Quel est le dernier département d’outre-mer créé ?",
+   "reponses": [
+    "La Guyane",
+    "La Martinique",
+    "Mayotte"
+   ],
+   "bonne": 2,
+   "explication": "Il est devenu le 101e département en 2011."
+  },
+  {
+   "question": "Avec quel pays la France a-t-elle sa plus longue frontière terrestre ?",
+   "reponses": [
+    "Le Brésil",
+    "L’Espagne",
+    "L’Allemagne"
+   ],
+   "bonne": 0,
+   "explication": "Elle passe en Guyane."
+  },
+  {
+   "question": "Pourquoi la vie est-elle chère outre-mer ?",
+   "reponses": [
+    "Les salaires y sont doublés",
+    "Presque tout est importé de loin",
+    "On n’y trouve pas de magasins"
+   ],
+   "bonne": 1,
+   "explication": "L’éloignement augmente les prix."
+  },
+  {
+   "question": "Que lance-t-on depuis Kourou ?",
+   "reponses": [
+    "Des fusées",
+    "Des sous-marins",
+    "Des satellites d’occasion"
+   ],
+   "bonne": 0,
+   "explication": "La base est proche de l’équateur, ce qui aide les lancements."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : montre que les territoires ultramarins ont des atouts et des contraintes particulières. Cite au moins deux territoires.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Pourquoi et comment aménager le territoire ? ».",
+  "Insee, populations de référence, recensement 2023 ; recensement de Mayotte, 2026.",
+  "Ministère de la Transition écologique, Chiffres clés de la mer et du littoral.",
+  "Faits vérifiés en décembre 2026 : Mayotte, Nouvelle-Calédonie, nouvelle route du littoral."
+ ]
+}

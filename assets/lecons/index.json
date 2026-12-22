@@ -470,6 +470,282 @@
       "resume": "Police, armée, justice et services spécialisés nous protègent. Ils doivent respecter les libertés qu’ils défendent.",
       "minutes": 4,
       "evenements": []
+    },
+    {
+      "id": "premiere-guerre",
+      "classe": "3e",
+      "matiere": "histoire",
+      "theme": "L’Europe, un théâtre majeur des guerres totales (1914-1945)",
+      "titre": "Civils et militaires dans la Première Guerre mondiale",
+      "resume": "De 1914 à 1918, la guerre mobilise tout : les soldats, les usines, les familles. Elle fait près de dix millions de morts au combat.",
+      "minutes": 4,
+      "evenements": [
+        "3e_1",
+        "3e_2",
+        "3e_3",
+        "3e_4",
+        "3e_5",
+        "3e_6"
+      ]
+    },
+    {
+      "id": "entre-deux-guerres",
+      "classe": "3e",
+      "matiere": "histoire",
+      "theme": "L’Europe, un théâtre majeur des guerres totales (1914-1945)",
+      "titre": "Démocraties fragilisées et régimes totalitaires",
+      "resume": "Après 1918, l’Europe rêve de paix. Vingt ans plus tard, des dictatures la mènent vers une nouvelle guerre.",
+      "minutes": 4,
+      "evenements": [
+        "3e_4",
+        "3e_7",
+        "3e_8",
+        "3e_9",
+        "3e_10",
+        "3e_11",
+        "3e_39"
+      ]
+    },
+    {
+      "id": "seconde-guerre",
+      "classe": "3e",
+      "matiere": "histoire",
+      "theme": "L’Europe, un théâtre majeur des guerres totales (1914-1945)",
+      "titre": "La Deuxième Guerre mondiale, une guerre d’anéantissement",
+      "resume": "De 1939 à 1945, la guerre s’étend au monde entier. Les nazis exterminent les Juifs et les Tsiganes d’Europe.",
+      "minutes": 4,
+      "evenements": [
+        "3e_12",
+        "3e_14",
+        "3e_15",
+        "3e_17",
+        "3e_19",
+        "3e_40"
+      ]
+    },
+    {
+      "id": "france-occupee",
+      "classe": "3e",
+      "matiere": "histoire",
+      "theme": "L’Europe, un théâtre majeur des guerres totales (1914-1945)",
+      "titre": "La France défaite et occupée : Vichy, collaboration, Résistance",
+      "resume": "En 1940, la France est battue. Pétain choisit la collaboration ; d’autres continuent le combat.",
+      "minutes": 4,
+      "evenements": [
+        "3e_13",
+        "3e_15"
+      ]
+    },
+    {
+      "id": "independances",
+      "classe": "3e",
+      "matiere": "histoire",
+      "theme": "Le monde depuis 1945",
+      "titre": "Indépendances et construction de nouveaux États",
+      "resume": "En une trentaine d’années, les empires coloniaux disparaissent. Des dizaines de pays naissent en Asie et en Afrique.",
+      "minutes": 4,
+      "evenements": [
+        "3e_23",
+        "3e_43"
+      ]
+    },
+    {
+      "id": "guerre-froide",
+      "classe": "3e",
+      "matiere": "histoire",
+      "theme": "Le monde depuis 1945",
+      "titre": "Un monde bipolaire au temps de la guerre froide",
+      "resume": "Pendant plus de quarante ans, les États-Unis et l’URSS s’opposent partout dans le monde, sans se battre directement.",
+      "minutes": 4,
+      "evenements": [
+        "3e_20",
+        "3e_21",
+        "3e_31",
+        "3e_32",
+        "3e_42",
+        "3e_44",
+        "3e_47"
+      ]
+    },
+    {
+      "id": "projet-europeen",
+      "classe": "3e",
+      "matiere": "histoire",
+      "theme": "Le monde depuis 1945",
+      "titre": "Affirmation et mise en œuvre du projet européen",
+      "resume": "Cinq ans après la guerre, des ennemis d’hier décident de travailler ensemble. Six pays deviennent vingt-sept.",
+      "minutes": 4,
+      "evenements": [
+        "3e_22",
+        "3e_24",
+        "3e_33",
+        "3e_36",
+        "3e_37",
+        "3e_38"
+      ]
+    },
+    {
+      "id": "monde-apres-1989",
+      "classe": "3e",
+      "matiere": "histoire",
+      "theme": "Le monde depuis 1945",
+      "titre": "Enjeux et conflits dans le monde après 1989",
+      "resume": "La fin de la guerre froide fait espérer la paix. Mais de nouveaux conflits éclatent, et de nouveaux défis apparaissent.",
+      "minutes": 5,
+      "evenements": [
+        "3e_18",
+        "3e_35"
+      ]
+    },
+    {
+      "id": "refonder-republique",
+      "classe": "3e",
+      "matiere": "histoire",
+      "theme": "Françaises et Français dans une République repensée",
+      "titre": "1944-1947 : refonder la République",
+      "resume": "La France libérée doit se reconstruire. Elle change ses institutions et invente de nouveaux droits.",
+      "minutes": 4,
+      "evenements": [
+        "3e_16",
+        "3e_41"
+      ]
+    },
+    {
+      "id": "cinquieme-republique",
+      "classe": "3e",
+      "matiere": "histoire",
+      "theme": "Françaises et Français dans une République repensée",
+      "titre": "La Ve République, de la République gaullienne à l’alternance et à la cohabitation",
+      "resume": "En 1958, une crise amène de Gaulle au pouvoir. Il fait adopter une nouvelle Constitution, toujours en vigueur.",
+      "minutes": 4,
+      "evenements": [
+        "3e_25",
+        "3e_27",
+        "3e_30",
+        "3e_34",
+        "3e_45",
+        "3e_46",
+        "3e_48",
+        "3e_49"
+      ]
+    },
+    {
+      "id": "societe-1950-1980",
+      "classe": "3e",
+      "matiere": "histoire",
+      "theme": "Françaises et Français dans une République repensée",
+      "titre": "Femmes et hommes dans la société des années 1950 aux années 1980",
+      "resume": "En trente ans, la société française change à toute vitesse : travail des femmes, jeunesse, immigration, chômage.",
+      "minutes": 4,
+      "evenements": [
+        "3e_28",
+        "3e_29"
+      ]
+    },
+    {
+      "id": "aires-urbaines",
+      "classe": "3e",
+      "matiere": "geographie",
+      "theme": "Dynamiques territoriales de la France contemporaine",
+      "titre": "Les aires urbaines, une nouvelle géographie d’une France mondialisée",
+      "resume": "Plus de neuf habitants sur dix vivent en ville ou sous l’influence d’une ville. Cela change les paysages et la vie de chacun.",
+      "minutes": 3,
+      "evenements": []
+    },
+    {
+      "id": "espaces-productifs",
+      "classe": "3e",
+      "matiere": "geographie",
+      "theme": "Dynamiques territoriales de la France contemporaine",
+      "titre": "Les espaces productifs et leurs évolutions",
+      "resume": "Industrie, agriculture, tourisme, services : la France produit autrement, et pas partout.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "faibles-densites",
+      "classe": "3e",
+      "matiere": "geographie",
+      "theme": "Dynamiques territoriales de la France contemporaine",
+      "titre": "Les espaces de faible densité et leurs atouts",
+      "resume": "Montagnes, forêts, campagnes éloignées : peu d’habitants, mais pas sans avenir.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "amenager",
+      "classe": "3e",
+      "matiere": "geographie",
+      "theme": "Pourquoi et comment aménager le territoire ?",
+      "titre": "Aménager pour répondre aux inégalités entre territoires",
+      "resume": "Une ligne de train, un hôpital, un parc : aménager, c’est choisir. Et chacun n’a pas le même avis.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "outre-mer",
+      "classe": "3e",
+      "matiere": "geographie",
+      "theme": "Pourquoi et comment aménager le territoire ?",
+      "titre": "Les territoires ultramarins français",
+      "resume": "Cinq départements et d’autres territoires, sur trois océans et en Amérique du Sud. Des atouts immenses, des difficultés particulières.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "union-europeenne",
+      "classe": "3e",
+      "matiere": "geographie",
+      "theme": "La France et l’Union européenne",
+      "titre": "L’Union européenne, un nouveau territoire de référence",
+      "resume": "Vingt-sept pays forment un territoire commun, avec des différences de richesse et des frontières qu’on traverse chaque jour.",
+      "minutes": 3,
+      "evenements": []
+    },
+    {
+      "id": "france-europe-monde",
+      "classe": "3e",
+      "matiere": "geographie",
+      "theme": "La France et l’Union européenne",
+      "titre": "La France et l’Europe dans le monde",
+      "resume": "La France n’est plus une superpuissance, mais elle garde une influence mondiale. L’Union européenne pèse surtout par son économie.",
+      "minutes": 4,
+      "evenements": []
+    },
+    {
+      "id": "regles-democratie",
+      "classe": "3e",
+      "matiere": "emc",
+      "theme": "Faire vivre la démocratie",
+      "titre": "Les règles du jeu démocratique",
+      "resume": "La Constitution fixe les règles : qui fait les lois, qui les contrôle, et quels droits personne ne peut nous retirer.",
+      "minutes": 5,
+      "evenements": [
+        "3e_25"
+      ]
+    },
+    {
+      "id": "opinion-information",
+      "classe": "3e",
+      "matiere": "emc",
+      "theme": "Faire vivre la démocratie",
+      "titre": "L’opinion et l’information",
+      "resume": "Sondages, journaux, réseaux, intelligence artificielle : comment se faire une opinion sans se laisser tromper ?",
+      "minutes": 5,
+      "evenements": []
+    },
+    {
+      "id": "engagement",
+      "classe": "3e",
+      "matiere": "emc",
+      "theme": "Faire vivre la démocratie",
+      "titre": "Voter, s’engager, agir ensemble",
+      "resume": "Voter, manifester, adhérer, aider, servir : la démocratie a besoin de citoyens actifs, même avant 18 ans.",
+      "minutes": 4,
+      "evenements": [
+        "3e_16",
+        "3e_48"
+      ]
     }
   ]
 }

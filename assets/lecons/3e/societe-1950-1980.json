@@ -1,0 +1,216 @@
+{
+ "id": "societe-1950-1980",
+ "classe": "3e",
+ "matiere": "histoire",
+ "theme": "Françaises et Français dans une République repensée",
+ "titre": "Femmes et hommes dans la société des années 1950 aux années 1980",
+ "resume": "En trente ans, la société française change à toute vitesse : travail des femmes, jeunesse, immigration, chômage.",
+ "question": "Comment la société change-t-elle, et comment la politique y répond-elle ?",
+ "accroche": "**Paris, 26 novembre 1974**. La ministre de la Santé, **Simone Veil**, monte à la tribune de l’Assemblée. En face d’elle, 481 hommes et 9 femmes. Elle défend une loi qui autorise l’avortement. Les débats durent trois jours. Elle reçoit des insultes et des lettres de menace. La loi est votée dans la nuit du 29 novembre.",
+ "image": {
+  "src": "assets/portraits/pan_fr_veil.jpg",
+  "alt": "Photographie : Simone Veil, cheveux relevés en chignon, en 1984"
+ },
+ "mots": {
+  "trente": {
+   "mot": "Trente Glorieuses",
+   "def": "Nom donné aux années de forte croissance économique, de 1945 à 1973 environ."
+  },
+  "babyboom": {
+   "mot": "Baby-boom",
+   "def": "Forte hausse des naissances après la guerre, jusqu’au milieu des années 1960."
+  },
+  "contraception": {
+   "mot": "Contraception",
+   "def": "Moyens d’éviter une grossesse."
+  },
+  "ivg": {
+   "mot": "IVG",
+   "def": "Interruption volontaire de grossesse, ou avortement."
+  },
+  "immigration": {
+   "mot": "Immigration",
+   "def": "Arrivée dans un pays de personnes nées à l’étranger, qui viennent y vivre."
+  },
+  "regroupement": {
+   "mot": "Regroupement familial",
+   "def": "Droit d’un travailleur immigré de faire venir sa femme, ou son mari, et ses enfants."
+  },
+  "massification": {
+   "mot": "Massification scolaire",
+   "def": "Forte hausse du nombre d’élèves au collège, au lycée et à l’université."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1965",
+   "texte": "Les femmes mariées peuvent travailler sans l’accord de leur mari"
+  },
+  {
+   "date": "1967",
+   "texte": "Loi Neuwirth sur la contraception"
+  },
+  {
+   "date": "Mai 1968",
+   "texte": "Révolte étudiante et grève générale"
+  },
+  {
+   "date": "1974",
+   "texte": "Majorité à 18 ans ; arrêt de l’immigration de travail"
+  },
+  {
+   "date": "17 janvier 1975",
+   "texte": "Loi Veil"
+  },
+  {
+   "date": "1983",
+   "texte": "Marche pour l’égalité ; loi Roudy"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une société qui s’enrichit et rajeunit",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pendant les [[Trente Glorieuses|trente]], les salaires montent et presque tout le monde a un emploi. Des grands ensembles sortent de terre. Le réfrigérateur, la voiture et la télévision entrent dans les foyers. ==Entre 1950 et 1973, la France passe d’une société encore rurale à une société urbaine de consommation.=="
+    },
+    {
+     "type": "barres",
+     "titre": "Les foyers qui ont un téléviseur",
+     "lignes": [
+      {
+       "nom": "1954",
+       "valeur": 1
+      },
+      {
+       "nom": "1960",
+       "valeur": 13
+      },
+      {
+       "nom": "1970",
+       "valeur": 70
+      },
+      {
+       "nom": "1980",
+       "valeur": 90
+      }
+     ],
+     "source": "Insee, enquêtes sur l’équipement des ménages (chiffres arrondis).",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "Les enfants du [[baby-boom|babyboom]] deviennent adolescents. Ils ont leur musique, leurs vêtements, leurs idoles. La [[massification scolaire|massification]] change leur vie : l’école est obligatoire jusqu’à 16 ans pour ceux qui sont nés à partir de 1953."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un concert gratuit qui déborde",
+     "texte": "Le 22 juin 1963, l’émission de radio Salut les copains invite ses auditeurs place de la Nation, à Paris. On attend quelques dizaines de milliers de jeunes. Il en vient plus de 150 000 ! Ils grimpent aux arbres et sur les toits pour voir Johnny Hallyday et Sylvie Vartan. Les adultes découvrent, surpris, qu’il existe une « jeunesse ».",
+     "fiabilite": "Attesté par la presse ; le nombre exact est estimé."
+    }
+   ]
+  },
+  {
+   "titre": "La révolte et l’émancipation",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **mai 1968**, des étudiants occupent la Sorbonne et dressent des barricades. Les ouvriers les rejoignent : plusieurs millions de salariés font grève. ==Mai 68 conteste l’autorité à l’université, à l’usine et dans la famille.== Les salaires augmentent, puis de Gaulle dissout l’Assemblée et gagne les élections. Mais les idées, elles, continuent leur chemin."
+    },
+    {
+     "type": "p",
+     "texte": "Les femmes demandent l’égalité. Jusqu’en **1965**, un mari peut s’opposer au travail de son épouse. En **1967**, la **loi Neuwirth** autorise la [[contraception|contraception]]. En **1970** naît le **Mouvement de libération des femmes**, le MLF. ==La loi Veil du 17 janvier 1975 autorise l’interruption volontaire de grossesse.== Depuis le 8 mars 2024, la liberté de recourir à l’[[IVG|ivg]] est inscrite dans la Constitution."
+    },
+    {
+     "type": "citation",
+     "texte": "Aucune femme ne recourt de gaieté de cœur à l’avortement. Il suffit d’écouter les femmes.",
+     "source": "Simone Veil, discours à l’Assemblée nationale, 26 novembre 1974"
+    },
+    {
+     "type": "idee",
+     "affirmation": "Avant les années 1960, les femmes ne travaillaient pas.",
+     "verdict": "Faux.",
+     "texte": "Elles ont toujours travaillé : à la ferme, à l’usine, au bureau. Ce qui change, c’est qu’elles sont de plus en plus souvent salariées, avec un métier et un salaire à elles. Mais elles restent moins payées que les hommes, malgré la loi Roudy de 1983."
+    }
+   ]
+  },
+  {
+   "titre": "Immigration, crise et réponses politiques",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La France en croissance manque de bras. Elle fait venir des Italiens, des Espagnols, des Portugais, des Algériens, des Marocains. Ils construisent des routes, des voitures, des logements. Beaucoup vivent dans des **bidonvilles**, comme à **Nanterre**. ==Dans les années 1960, l’immigration de travail aide la France à se construire, mais ces travailleurs sont mal logés.== L’État arrête cette [[immigration|immigration]] en **1974**, mais permet le [[regroupement familial|regroupement]]."
+    },
+    {
+     "type": "p",
+     "texte": "À partir de **1973**, le prix du pétrole flambe, la croissance ralentit. Des mines et des usines ferment. ==Le chômage de masse s’installe : un million de personnes en 1975, plus de deux millions au début des années 1980.== L’État crée des aides, puis en 1988 un revenu minimum, le **RMI**."
+    },
+    {
+     "type": "p",
+     "texte": "En **1983**, des jeunes, souvent enfants d’immigrés, traversent la France à pied contre le racisme. Partis de Marseille à une trentaine, ils sont environ 100 000 à l’arrivée à Paris. C’est la **Marche pour l’égalité**."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les **Trente Glorieuses** apportent la croissance, la consommation et une jeunesse nombreuse.",
+  "**Mai 68** conteste l’autorité dans toute la société.",
+  "Les femmes gagnent des droits : travail (**1965**), contraception (**1967**), IVG avec la **loi Veil (1975)**.",
+  "L’**immigration** aide la croissance. À partir des années 1970, le **chômage** devient un problème durable."
+ ],
+ "quiz": [
+  {
+   "question": "Que permet la loi de 1965 aux femmes mariées ?",
+   "reponses": [
+    "De voter",
+    "De travailler sans l’accord de leur mari",
+    "De devenir ministres"
+   ],
+   "bonne": 1,
+   "explication": "Elles peuvent aussi ouvrir un compte en banque seules."
+  },
+  {
+   "question": "Quelle loi Simone Veil défend-elle en 1974 ?",
+   "reponses": [
+    "La loi sur la majorité à 18 ans",
+    "La loi sur la contraception",
+    "La loi sur l’avortement"
+   ],
+   "bonne": 2,
+   "explication": "Elle est publiée le 17 janvier 1975."
+  },
+  {
+   "question": "Qui fait grève en mai et juin 1968 ?",
+   "reponses": [
+    "Des étudiants et des millions de salariés",
+    "Seulement des étudiants",
+    "Seulement des agriculteurs"
+   ],
+   "bonne": 0,
+   "explication": "C’est la plus grande grève de l’histoire de France."
+  },
+  {
+   "question": "Qu’est-ce que la Marche de 1983 ?",
+   "reponses": [
+    "Une fête de la musique",
+    "Une marche contre le racisme et pour l’égalité",
+    "Une course à pied"
+   ],
+   "bonne": 1,
+   "explication": "Elle relie Marseille à Paris."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : montre que la place des femmes change dans la société française des années 1950 aux années 1980. Cite au moins trois lois.",
+ "evenements": [
+  "3e_28",
+  "3e_29"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Françaises et Français dans une République repensée ».",
+  "Discours de Simone Veil, 26 novembre 1974 (Assemblée nationale).",
+  "Loi constitutionnelle du 8 mars 2024 relative à la liberté de recourir à l’IVG (Légifrance).",
+  "Image d’ouverture : Simone Veil, photographie de Rob Croes pour Anefo, 1984 (CC0)."
+ ]
+}

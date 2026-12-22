@@ -18,13 +18,13 @@ const polys = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates);
 const doc = (w, h, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="Inter, Arial, sans-serif">${body}</svg>\n`;
 const save = (name, svg) => { fs.writeFileSync(path.join(R, 'assets/lecons', classe, name + '.svg'), svg); console.log(name, Math.round(svg.length / 1024) + ' Ko'); };
 
-function view([x0, x1, y0, y1]) {
+function view([x0, x1, y0, y1], step = 0) { // step : écart minimal entre deux points, pour alléger une carte très découpée
     const c = Math.cos((y0 + y1) / 2 * Math.PI / 180), k = W / ((x1 - x0) * c), h = Math.round((y1 - y0) * k);
     const P = ([x, y]) => [(x - x0) * c * k, (y1 - y) * k];
     const clamp = ([x, y]) => [Math.max(x0 - 3, Math.min(x1 + 3, x)), Math.max(y0 - 3, Math.min(y1 + 3, y))];
     const ring = (r) => {
         const out = []; let last = null;
-        for (const q of r) { const p = P(clamp(q)).map((v) => Math.round(v * 2) / 2); if (!last || p[0] !== last[0] || p[1] !== last[1]) out.push(p.join(' ')); last = p; }
+        for (const q of r) { const p = P(clamp(q)).map((v) => Math.round(v * 2) / 2); if (step && last && Math.hypot(p[0] - last[0], p[1] - last[1]) < step) continue; if (!last || p[0] !== last[0] || p[1] !== last[1]) out.push(p.join(' ')); last = p; }
         return out.length > 2 ? 'M' + out.join('L') + 'Z' : '';
     };
     let land = '';
@@ -41,8 +41,8 @@ function label(x, y, text, anchor = 'start', size = 21, weight = 600) {
 }
 
 // Une carte à zones et à lieux. places : [nom, [lon, lat], ancre, décalage x, décalage y, couleur du point].
-function map(name, box, zones, places, extra) {
-    const v = view(box);
+function map(name, box, zones, places, extra, step) {
+    const v = view(box, step);
     let s = `<rect width="${W}" height="${v.h}" fill="${SEA}"/><clipPath id="t"><path d="${v.land}"/></clipPath><path d="${v.land}" fill="${LAND}"/><g clip-path="url(#t)">`;
     for (const z of zones) for (const r of z.rings) s += `<path d="${v.ring(r)}" fill="${z.color}" fill-opacity="${z.opacity || 0.8}"/>`;
     s += '</g>' + (extra ? extra(v) : '');
@@ -278,4 +278,175 @@ map('afrique-ouest', [-18.5, 17, 2.5, 25.5], [zone(['MLI', 'BFA', 'NER'], '#E3B2
     s += up(165, 356, 290) + up(477, 356, 290) + box(16, 356, 300, 238, A, ['Premier jugement', 'Tribunal judiciaire', 'Juge des enfants', 'Tribunal correctionnel', 'Cour criminelle', 'Cour d’assises']) + box(330, 356, 294, 78, B, ['Premier jugement', 'Tribunal administratif']);
     s += label(477, 480, 'Un litige avec l’État,', 'middle', 21, 500) + label(477, 508, 'une mairie, un préfet…', 'middle', 21, 500);
     save('justice', doc(640, 610, s));
+}());
+
+// =========================================================================
+// 3e
+// =========================================================================
+classe = '3e';
+const dots = (v, list) => list.map(([, q, , , , color]) => { const [x, y] = v.P(q).map(Math.round); return `<circle cx="${x}" cy="${y}" r="7" fill="${color || INK}" stroke="#fff" stroke-width="2.5"/>`; }).join('')
+    + list.map(([n, q, a, dx, dy]) => { const [x, y] = v.P(q); return label(x + (dx ?? 11), y + (dy ?? 7), n, a || 'start'); }).join('');
+const borders = (v, ids, color = '#fff', width = 1.4) => ids.map((id) => `<path d="${country(id).map(v.ring).join('')}" fill="none" stroke="${color}" stroke-width="${width}"/>`).join('');
+
+// --- Histoire ---
+map('alliances-1914', [-11, 46, 35, 61], [zone(['FRA', 'GBR'], '#1D4E9E', 0.6), { rings: rings('russe', 1895), color: '#1D4E9E', opacity: 0.6 }, { rings: rings('allemand', 1914, (z) => z.name === 'Reich allemand'), color: '#D98A1F', opacity: 0.9 }, { rings: rings('austro-hongrois', 1914), color: '#D98A1F', opacity: 0.65 }, { rings: rings('ottoman', 1914), color: '#D98A1F', opacity: 0.45 }],
+    [['Paris', [2.35, 48.86], 'end', -10, 12], ['Londres', [-0.12, 51.5], 'end', -9, 2], ['Berlin', [13.4, 52.52], 'middle', 0, -13], ['Vienne', [16.37, 48.21], 'middle', 0, 28], ['Saint-Pétersbourg', [30.3, 59.93], 'middle', 10, 27], ['Verdun', [5.38, 49.16], 'start', 9, 8, '#B0463B'], ['Sarajevo', [18.41, 43.86], 'middle', 0, 28, '#B0463B'], ['Constantinople', [28.98, 41.01], 'middle', 8, -13]]);
+// L'Europe sous domination nazie à la fin de 1942 : pays d'aujourd'hui, et la partie de la Russie à l'ouest du front.
+map('europe-1942', [-10, 47, 35.5, 61.5], [
+    { rings: [[[27.5, 59.4], [30.2, 59.6], [31.5, 58.5], [32.5, 56.5], [34.5, 54.5], [37, 52.5], [39.3, 51.5], [40.5, 49.8], [44, 48.8], [44.6, 47.5], [44.5, 43.5], [38, 44.4], [33, 44], [28, 45], [20, 48], [20, 56]]], color: '#C08A86', opacity: 1 },
+    zone(['POL', 'EST', 'LVA', 'LTU', 'FRA', 'BEL', 'NLD', 'LUX', 'DEU', 'AUT', 'CZE', 'DNK', 'NOR', 'GRC', 'ALB', 'MKD', 'SRB', 'KOS', 'MNE', 'BIH', 'HRV', 'SVN', 'ITA', 'HUN', 'ROU', 'BGR', 'SVK', 'FIN'], '#C08A86', 1)],
+    [['Paris', [2.35, 48.86], 'end', -10, 7], ['Londres', [-0.12, 51.5], 'end', -9, 2], ['Berlin', [13.4, 52.52], 'middle', 0, -13], ['Stalingrad', [44.5, 48.7], 'end', 6, -13], ['Moscou', [37.6, 55.75], 'middle', 0, -13], ['Auschwitz', [19.2, 50.03], 'middle', 0, 28, INK], ['Treblinka', [22.05, 52.63], 'start', 9, -4, INK], ['Leningrad', [30.3, 59.93], 'middle', 0, 28], ['Rome', [12.5, 41.9], 'end', -10, 7]],
+    (v) => [[23.8, 51.45], [23.46, 50.37], [18.72, 52.15], [22.6, 51.22]].map((q) => { const [x, y] = v.P(q).map(Math.round); return `<circle cx="${x}" cy="${y}" r="5.5" fill="${INK}" stroke="#fff" stroke-width="2"/>`; }).join(''));
+// La France coupée en deux, de juin 1940 à novembre 1942 (ligne de démarcation simplifiée).
+const FR_BOX = [-5.6, 9.9, 41.2, 51.4];
+const deps = read('assets/geo/france-departements.json').features;
+(function () {
+    const v = view(FR_BOX), fr = deps.filter((f) => f.properties.id.length < 3 || /^2[AB]$/.test(f.properties.id));
+    const path = (f) => polys(f.geometry).map((p) => v.ring(p[0])).join('');
+    const line = [[6.1, 46.25], [5.8, 46.6], [5.5, 47.05], [4.85, 46.78], [4.1, 46.45], [3.33, 46.6], [2.7, 46.85], [2.07, 47.2], [1.3, 47.3], [0.95, 47.2], [0.75, 46.6], [0.55, 46.1], [0.35, 45.65], [0.1, 45.1], [0, 44.8], [-0.25, 44.5], [-0.45, 43.9], [-0.75, 43.5], [-1.15, 43.2], [-1.3, 43.05]];
+    let s = `<rect width="${W}" height="${v.h}" fill="${SEA}"/><path d="${v.land}" fill="${LAND}"/><clipPath id="f"><path d="${fr.map(path).join('')}"/></clipPath>`;
+    s += `<g clip-path="url(#f)"><rect width="${W}" height="${v.h}" fill="#C9B3D9"/><path d="${v.ring([...line, [-3, 43], [-8, 44], [-8, 53], [10, 53], [10, 46.25]])}" fill="#A86F6F"/></g>`;
+    s += fr.filter((f) => ['67', '68', '57'].includes(f.properties.id)).map((f) => `<path d="${path(f)}" fill="#5B3A3A"/>`).join('') + trace(v, line, '#fff', '', 6) + trace(v, line, INK, '10 7', 3);
+    s += dots(v, [['Paris', [2.35, 48.86], 'end', -10, 9], ['Vichy', [3.43, 46.13], 'start', 11, 9, '#B4531A'], ['Lyon', [4.84, 45.76], 'start', 11, 9], ['Drancy', [2.45, 48.93], 'start', 9, -10], ['Bordeaux', [-0.58, 44.84], 'end', -10, 7], ['Strasbourg', [7.75, 48.58], 'end', 0, -12], ['Montoire', [0.87, 47.75], 'middle', 0, -13], ['Marseille', [5.37, 43.3], 'middle', 0, -13]]);
+    save('france-1940', doc(W, v.h, s));
+}());
+// Les années d'indépendance en Afrique et en Asie depuis 1945.
+const INDEP = {
+    '#0B5344': 'IND PAK LKA MMR IDN PHL LAO KHM VNM LBY JOR SYR LBN ISR KOR PRK',
+    '#2F8570': 'TUN MAR SDN SDS GHA MYS GIN CMR SEN TGO MDG COD SOM BEN NER BFA CIV TCD CAF COG GAB MLI NGA MRT CYP',
+    '#8CC9B5': 'SLE KWT TZA BDI RWA DZA UGA KEN MWI ZMB GMB MDV SGP BWA LSO GUY JAM TTO MUS SWZ GNQ YEM',
+    '#D98A1F': 'GNB AGO MOZ CPV COM STP PNG SUR SYC DJI ZWE BRN VUT NAM ERI TLS BGD QAT BHR ARE'
+};
+map('independances', [-19, 131, -36, 46], [], [], (v) => {
+    let s = '';
+    for (const f of geo.features) { const c = Object.keys(INDEP).find((k) => INDEP[k].split(' ').includes(f.properties.id)); const d = country(f.properties.id).map((r) => { const xs = r.map((q) => q[0]); return Math.max(...xs) < -19 || Math.min(...xs) > 131 ? '' : v.ring(r); }).join(''); if (d) s += `<path d="${d}" fill="${c || NODATA}" stroke="#fff" stroke-width="0.8"/>`; }
+    return s + [['INDE', [79, 21]], ['ALGÉRIE', [2.6, 27]], ['INDONÉSIE', [115, -9.5]], ['ANGOLA', [17.5, -13]], ['SÉNÉGAL', [-1.5, 12.2]], ['VIETNAM', [113, 14.5]]].map(([n, q]) => label(...v.P(q), n, 'middle', 21, 700)).join('');
+}, 2.5);
+// Les blocs en 1955. L'Allemagne de l'Est : les Länder d'aujourd'hui, à peu près ses frontières.
+(function () {
+    const v = view([-11, 41, 35, 61.5]), land = read('assets/geo/admin1-de.json').geo.features.filter((f) => ['BB', 'BE', 'MV', 'SN', 'ST', 'TH'].includes(f.properties.id));
+    const W1 = '#2F70AB', E1 = '#B0463B', fill = (ids, c) => ids.map((id) => `<path d="${country(id).map(v.ring).join('')}" fill="${c}" fill-opacity="0.75"/>`).join('');
+    let s = `<rect width="${W}" height="${v.h}" fill="${SEA}"/><path d="${v.land}" fill="${LAND}"/>` + fill(['GBR', 'FRA', 'BEL', 'NLD', 'LUX', 'DNK', 'NOR', 'PRT', 'ITA', 'GRC', 'TUR', 'ISL', 'DEU'], W1) + fill(['RUS', 'UKR', 'BLR', 'MDA', 'EST', 'LVA', 'LTU', 'POL', 'CZE', 'SVK', 'HUN', 'ROU', 'BGR', 'ALB', 'GEO'], E1);
+    s += land.map((f) => `<path d="${polys(f.geometry).map((p) => v.ring(p[0])).join('')}" fill="#C4766D" stroke="#C4766D"/>`).join('');
+    s += trace(v, [[10.9, 54.1], [10.8, 53.4], [11.5, 53], [10.7, 52.5], [10.6, 51.5], [10, 50.8], [10.5, 50.3], [12, 50.3], [12.6, 49.5], [13.8, 48.75], [16, 48.75], [17, 48], [16.2, 47], [16.5, 46.5], [18.8, 45.9], [20.3, 46.1], [21.4, 44.9], [22.6, 44.3], [22.9, 42.5], [23, 41.35], [26.3, 41.75], [28, 42]], INK, '', 5);
+    s += dots(v, [['Berlin', [13.4, 52.52], 'start', 10, -3], ['Moscou', [37.6, 55.75], 'middle', -8, -13], ['Washington ←', [-8, 45.5], 'middle', 34, 0, SEA], ['Prague', [14.42, 50.09], 'start', 10, 7], ['Budapest', [19.04, 47.5], 'start', 10, 7], ['Varsovie', [21, 52.2], 'start', 10, 7], ['Bonn', [7.1, 50.7], 'end', -8, 6], ['Paris', [2.35, 48.86], 'end', -10, 7]].filter(([n]) => n !== 'Washington ←'));
+    save('blocs-1955', doc(W, v.h, s));
+}());
+// L'Union européenne, élargissement après élargissement.
+const UE = { 1957: 'FRA DEU ITA BEL NLD LUX', 1973: 'IRL DNK', 1986: 'GRC ESP PRT', 1995: 'AUT SWE FIN', 2013: 'EST LVA LTU POL CZE SVK HUN SVN MLT CYP ROU BGR HRV' };
+const UE_COLORS = { 1957: '#113F70', 1973: '#2F70AB', 1986: '#66A0D0', 1995: '#A9CBE8', 2013: '#E0B04A' };
+const UE_IDS = Object.values(UE).join(' ').split(' ');
+(function () {
+    const v = view([-11, 35, 34.5, 66]);
+    let s = `<rect width="${W}" height="${v.h}" fill="${SEA}"/><path d="${v.land}" fill="${LAND}"/><pattern id="h" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="${LAND}"/><rect width="5" height="11" fill="#2F70AB"/></pattern>`;
+    for (const y of Object.keys(UE)) for (const id of UE[y].split(' ')) s += `<path d="${country(id).map(v.ring).join('')}" fill="${UE_COLORS[y]}" stroke="#fff" stroke-width="1.2"/>`;
+    s += `<path d="${country('GBR').map(v.ring).join('')}" fill="url(#h)" stroke="#fff" stroke-width="1.2"/>`;
+    save('elargissements', doc(W, v.h, s + dots(v, [['Bruxelles', [4.35, 50.85], 'end', -4, -12, '#B4531A'], ['Strasbourg', [7.75, 48.58], 'start', 9, 14, '#B4531A'], ['Rome', [12.5, 41.9], 'end', -10, 7, '#B4531A'], ['Maastricht', [5.69, 50.85], 'start', 9, 14, '#B4531A']])));
+}());
+save('conflits-1989', worldBase(() => '#DDE3E8', (P) => {
+    const pts = [['New York', [-74, 40.7], 'end', -9, 6, 1], ['Sarajevo', [18.4, 43.86], 'end', -9, 14, 0], ['Kiev', [30.5, 50.45], 'middle', 0, -13, 0], ['Bagdad', [44.4, 33.3], 'start', 6, 24, 0], ['Kaboul', [69.2, 34.5], 'middle', 14, -13, 0], ['Kigali', [30.06, -1.95], 'start', 9, 12, 0], ['Soudan', [30, 14], 'start', 9, 8, 0], ['Mali', [-3, 17], 'end', -9, 6, 0], ['Gaza', [34.4, 31.5], 'end', -9, 14, 0]];
+    return pts.map(([, q, , , , m]) => { const [x, y] = P(q); return `<circle cx="${x}" cy="${y}" r="7" fill="${m ? '#2F5FA8' : '#B0463B'}" stroke="#fff" stroke-width="2.5"/>`; }).join('') + pts.map(([n, q, a, dx, dy]) => { const [x, y] = P(q); return label(x + dx, y + dy, n, a); }).join('');
+}));
+// Les présidents de la Ve République : une frise verticale à l'échelle, avec les trois cohabitations.
+(function () {
+    const Y = (y) => 14 + (y - 1959) * 11, H1 = Y(2027.4) + 14, D = '#2F70AB', G = '#C4766D', C = '#8B95A1';
+    const list = [[1959, 1969.3, 'Charles de Gaulle', D], [1969.45, 1974.25, 'Georges Pompidou', D], [1974.4, 1981.4, 'Valéry Giscard d’Estaing', '#8CA6D1'], [1981.4, 1995.4, 'François Mitterrand', G], [1995.4, 2007.4, 'Jacques Chirac', D], [2007.4, 2012.4, 'Nicolas Sarkozy', D], [2012.4, 2017.4, 'François Hollande', G], [2017.4, 2027.4, 'Emmanuel Macron', '#8CA6D1']];
+    let s = `<rect width="${W}" height="${Math.round(H1)}" fill="#F6F4EE"/>`;
+    for (const [a, b, n, c] of list) s += `<rect x="86" y="${Math.round(Y(a))}" width="70" height="${Math.round(Y(b) - Y(a) - 3)}" fill="${c}"/>` + label(204, (Y(a) + Y(b)) / 2 + 7, n, 'start', 24, 700) + label(76, Y(a) + 14, Math.floor(a), 'end', 21, 700);
+    for (const [a, b, n] of [[1986.2, 1988.4, 'Cohabitation 1986-1988'], [1993.2, 1995.4, 'Cohabitation 1993-1995'], [1997.4, 2002.4, 'Cohabitation 1997-2002']]) s += `<rect x="162" y="${Math.round(Y(a))}" width="16" height="${Math.round(Y(b) - Y(a))}" fill="${INK}"/>` + label(626, (Y(a) + Y(b)) / 2 + (a < 1990 ? 0 : a < 1995 ? 5 : 20), n.replace('Cohabitation ', ''), 'end', 21, 500);
+    save('presidents', doc(W, Math.round(H1), s));
+}());
+
+// --- Géographie ---
+// Une carte de France : un fond, des départements colorés si besoin, puis ce que `extra` ajoute.
+function france(name, fillOf, extra) {
+    const v = view(FR_BOX);
+    let s = `<rect width="${W}" height="${v.h}" fill="${SEA}"/><path d="${v.land}" fill="#E9EDF0"/>`;
+    for (const f of deps) if (f.properties.id.length < 3) s += `<path d="${polys(f.geometry).map((p) => v.ring(p[0])).join('')}" fill="${fillOf(f)}" stroke="${fillOf(f) === LAND ? LAND : '#fff'}" stroke-width="0.8"/>`;
+    save(name, doc(W, v.h, s + extra(v)));
+}
+const plain = () => LAND;
+const FR_CITIES = { Paris: [2.35, 48.86], Lyon: [4.84, 45.76], Marseille: [5.37, 43.3], Lille: [3.06, 50.63], Toulouse: [1.44, 43.6], Bordeaux: [-0.58, 44.84], Nantes: [-1.55, 47.22], Strasbourg: [7.75, 48.58], Montpellier: [3.88, 43.61], Rennes: [-1.68, 48.11], Grenoble: [5.72, 45.19], Nice: [7.27, 43.7] };
+france('aires-attraction', plain, (v) => {
+    const r = { Paris: 40, Lyon: 21, Marseille: 21, Lille: 21, Toulouse: 21, Bordeaux: 21, Nantes: 21 };
+    const lab = { Lille: ['start', 24, 4], Paris: ['middle', 0, -48], Rennes: ['middle', 0, -20], Nantes: ['end', -25, 8], Strasbourg: ['end', -16, 6], Grenoble: ['start', 16, 12], Nice: ['middle', -2, -16], Montpellier: ['middle', -4, -20], Marseille: ['middle', 6, 44], Lyon: ['start', 25, 0], Toulouse: ['end', -25, 8], Bordeaux: ['start', 25, 6] };
+    return Object.entries(FR_CITIES).map(([n, q]) => { const [x, y] = v.P(q).map(Math.round); return `<circle cx="${x}" cy="${y}" r="${r[n] || 13}" fill="${n === 'Paris' ? '#7A3A0B' : r[n] ? '#B9611E' : '#E3914A'}" fill-opacity="0.85" stroke="#fff" stroke-width="2"/>`; }).join('') + Object.entries(FR_CITIES).map(([n, q]) => { const [x, y] = v.P(q), [a, dx, dy] = lab[n]; return label(x + dx, y + dy, n, a); }).join('');
+});
+// Une aire d'attraction : un modèle, pas un plan.
+(function () {
+    const house = (x, y) => `<rect x="${x}" y="${y}" width="16" height="12" fill="#fff" stroke="#7A5A34" stroke-width="1.5"/><path d="M${x - 3} ${y}l11 -9l11 9z" fill="#A85B32"/>`;
+    let s = '<rect width="640" height="520" fill="#DCE7C3"/><ellipse cx="320" cy="262" rx="290" ry="232" fill="#F5DDB4"/><ellipse cx="320" cy="262" rx="158" ry="132" fill="#E9AE6C"/><ellipse cx="320" cy="262" rx="72" ry="62" fill="#B9611E"/>';
+    s += '<path d="M0 470L250 300M640 60L385 225M320 520V322" stroke="#8B95A1" stroke-width="8"/><path d="M0 470L250 300M640 60L385 225M320 520V322" stroke="#fff" stroke-width="2" stroke-dasharray="12 9"/>';
+    s += [[292, 58], [312, 78], [334, 50]].map(([x, h]) => `<rect x="${x}" y="${258 - h}" width="15" height="${h}" fill="#263746"/>`).join('');
+    s += [[86, 210], [120, 180], [70, 290], [520, 300], [552, 270], [500, 380], [214, 432], [250, 446], [410, 440], [150, 372], [440, 78], [250, 60]].map(([x, y]) => house(x, y)).join('') + '<rect x="180" y="204" width="38" height="26" fill="#6B2A63"/><rect x="398" y="296" width="42" height="26" fill="#6B2A63"/>';
+    s += label(320, 288, 'Ville-centre', 'middle', 23, 700) + label(320, 164, 'Banlieue', 'middle', 23, 700) + label(320, 32 + 82, 'Couronne périurbaine', 'middle', 23, 700) + label(150, 254, 'Zone d’activité', 'middle', 21, 500) + label(88, 40, 'Hors de l’aire', 'middle', 21, 500);
+    save('aire-modele', doc(640, 520, s));
+}());
+france('espaces-productifs', plain, (v) => {
+    const B = '#1F62C4', V = '#0F8040', O = '#E88A1A', M = '#C23B80';
+    // Une forme par activité, pour ne pas compter sur la seule couleur.
+    const SHAPES = { [B]: '<circle r="7"', [V]: '<rect x="-6.5" y="-6.5" width="13" height="13"', [M]: '<path d="M0 -9L9 0L0 9L-9 0Z"', [O]: '<path d="M0 -9L9 7H-9Z"' };
+    const places = [['Dunkerque', [2.38, 51.03], 'start', 10, 8, B], ['Le Havre', [0.11, 49.49], 'end', -9, 4, B], ['La Défense', [2.24, 48.89], 'end', -9, 8, M], ['Roissy', [2.55, 49.01], 'middle', 14, -13, M], ['Champagne', [4.03, 49.0], 'start', 10, 10, V], ['Beauce', [1.6, 48.1], 'start', 10, 10, V], ['Bretagne', [-3, 48.2], 'middle', 0, -13, V], ['Bordelais', [-0.4, 44.9], 'start', 10, 7, V], ['Toulouse', [1.44, 43.6], 'middle', 0, -13, B], ['Fos-Marseille', [4.95, 43.42], 'middle', -10, 30, B], ['Grenoble', [5.72, 45.19], 'end', -9, 8, B], ['Alpes du Nord', [6.6, 45.5], 'middle', 18, -13, O], ['Côte d’Azur', [7.1, 43.6], 'middle', 0, -13, O], ['Lyon', [4.84, 45.76], 'end', -9, 2, M]];
+    return places.map(([, q, , , , c]) => { const [x, y] = v.P(q).map(Math.round); return `${SHAPES[c]} transform="translate(${x} ${y})" fill="${c}" stroke="#fff" stroke-width="2"/>`; }).join('') + places.map(([n, q, a, dx, dy]) => { const [x, y] = v.P(q); return label(x + dx, y + dy, n, a); }).join('');
+});
+// La densité par département : population de l'Insee et surface calculée sur le fond de carte.
+const area = (f) => Math.abs(polys(f.geometry).reduce((sum, p) => sum + p[0].reduce((a, [x, y], i, r) => { const [x2, y2] = r[(i + 1) % r.length], k = Math.PI / 180; return a + (x2 - x) * k * (Math.sin(y * k) + Math.sin(y2 * k)) / 2; }, 0) * 6371 * 6371, 0));
+const density = (f) => data.population_departements[f.properties.id] / area(f);
+france('densites', (f) => RAMPS.violet[[30, 60, 120, 300].filter((l) => density(f) >= l).length], (v) => dots(v, [['Paris', FR_CITIES.Paris, 'start', 12, 5], ['Lozère', [3.5, 44.52], 'middle', 0, -13], ['Creuse', [2.05, 46.08], 'middle', 0, -13], ['Meuse', [5.38, 49], 'middle', 0, -13], ['Lyon', FR_CITIES.Lyon, 'start', 10, 7], ['Landes', [-0.77, 43.95], 'middle', 0, -13]]));
+france('amenagement', plain, (v) => {
+    const P1 = FR_CITIES, L = '#2F70AB';
+    let s = [[P1.Paris, [2.9, 49.9], P1.Lille, [1.85, 50.95]], [P1.Paris, [3.3, 47.8], [4.3, 46.6], P1.Lyon, [4.89, 44.95], [4.8, 43.95], P1.Marseille], [[4.8, 43.95], [4.36, 43.83], P1.Montpellier], [P1.Paris, [0.2, 48], P1.Rennes], [P1.Paris, [0.7, 47.4], [0.34, 46.58], P1.Bordeaux], [P1.Paris, [4.03, 49.2], [6.17, 48.95], P1.Strasbourg], [[5.3, 47.22], [6.02, 47.32], [6.85, 47.6]]].map((l) => trace(v, l, L, '', 5)).join('');
+    s += trace(v, [P1.Bordeaux, [0.6, 44.2], P1.Toulouse], '#B4531A', '9 8', 5) + trace(v, [P1.Lyon, [5.9, 45.57], [6.7, 45.2], [7.68, 45.07]], '#B4531A', '9 8', 5);
+    return s + dots(v, [['Paris', P1.Paris, 'end', -10, -4], ['Lille', P1.Lille, 'start', 10, 4], ['Lyon', P1.Lyon, 'start', 8, -12], ['Marseille', P1.Marseille, 'start', 10, 18], ['Bordeaux', P1.Bordeaux, 'end', -10, 7], ['Toulouse', P1.Toulouse, 'end', -10, 10], ['Rennes', P1.Rennes, 'middle', 0, -13], ['Strasbourg', P1.Strasbourg, 'end', -8, 26], ['Turin', [7.68, 45.07], 'middle', 14, 28], ['Nantes', P1.Nantes, 'middle', 0, 28], ['Clermont-Ferrand', [3.08, 45.78], 'middle', -36, 30], ['Montpellier', P1.Montpellier, 'middle', -4, 30]]);
+});
+save('outre-mer', worldBase((id) => (['FRA', 'GUF', 'NCL'].includes(id) ? '#2F70AB' : '#DDE3E8'), (P) => {
+    const pts = [['Hexagone', [2.35, 47], 'start', 9, -8, 1], ['Guadeloupe', [-61.5, 16.2], 'end', -9, -2, 0], ['Martinique', [-61, 14.6], 'end', -9, 20, 0], ['Guyane', [-53, 4], 'start', 11, 8, 0], ['La Réunion', [55.5, -21.1], 'end', -9, 16, 0], ['Mayotte', [45.2, -12.8], 'start', 9, 0, 0], ['Polynésie', [-149.5, -17.6], 'middle', 14, 28, 1], ['Nouvelle-Calédonie', [165.5, -21.3], 'end', 30, 30, 1], ['St-Pierre-et-Miquelon', [-56.3, 46.8], 'end', -2, 30, 1], ['Wallis', [-176.2 + 360 - 360, -13.3], 'start', 8, -8, 1]];
+    return pts.map(([, q, , , , m]) => { const [x, y] = P(q); return `<circle cx="${x}" cy="${y}" r="6.5" fill="${m ? '#2F5FA8' : '#B4531A'}" stroke="#fff" stroke-width="2.5"/>`; }).join('') + pts.map(([n, q, a, dx, dy]) => { const [x, y] = P(q); return label(x + dx, y + dy, n, a); }).join('');
+}));
+(function () {
+    const v = view([-11, 35, 34.5, 66]);
+    let s = `<rect width="${W}" height="${v.h}" fill="${SEA}"/><path d="${v.land}" fill="#E9EDF0"/>`;
+    for (const id of UE_IDS) s += `<path d="${country(id).map(v.ring).join('')}" fill="${RAMPS.vert[[75, 90, 105, 130].filter((l) => data.pib_ue[id] >= l).length]}" stroke="#fff" stroke-width="1.2"/>`;
+    save('richesse-ue', doc(W, v.h, s + [['France', [2.5, 46.6]], ['Bulgarie', [25.2, 42.6]], ['Pologne', [19.3, 52]], ['Espagne', [-3.7, 40]], ['Irlande', [-8, 53.2]], ['Suède', [15.2, 61.5]]].map(([n, q]) => label(...v.P(q), n, 'middle')).join('')));
+}());
+// La France et l'Union européenne dans le monde : l'Union, les territoires français, deux bases militaires à l'étranger.
+save('france-monde', worldBase((id) => (id === 'FRA' || id === 'GUF' || id === 'NCL' ? '#2F70AB' : UE_IDS.includes(id) ? '#8CC9B5' : '#DDE3E8'), (P) => {
+    const pts = [['Antilles', [-61.2, 15.4], 'end', -9, 4, '#2F5FA8'], ['Guyane', [-53, 4], 'start', 11, 8, '#2F5FA8'], ['La Réunion', [55.5, -21.1], 'end', -9, 16, '#2F5FA8'], ['Nouvelle-Calédonie', [165.5, -21.3], 'end', 30, 30, '#2F5FA8'], ['Polynésie', [-149.5, -17.6], 'middle', 14, 28, '#2F5FA8'], ['Djibouti', [43.1, 11.6], 'end', -10, 14, '#B4531A'], ['Émirats', [54.4, 24.4], 'start', 9, 6, '#B4531A'], ['New York (ONU)', [-74, 40.7], 'end', -9, 6, INK], ['Bruxelles', [4.35, 50.85], 'end', -9, -6, INK]];
+    return pts.map(([, q, , , , c]) => { const [x, y] = P(q); return `<circle cx="${x}" cy="${y}" r="6.5" fill="${c}" stroke="#fff" stroke-width="2.5"/>`; }).join('') + pts.map(([n, q, a, dx, dy]) => { const [x, y] = P(q); return label(x + dx, y + dy, n, a); }).join('');
+}));
+// Le Rhin supérieur : trois pays, une région où l'on passe la frontière chaque jour.
+(function () {
+    const v = view([6.55, 9.25, 47.25, 49.2]);
+    let s = `<rect width="${W}" height="${v.h}" fill="${SEA}"/>`;
+    s += [['FRA', '#CFE0F1'], ['DEU', '#F6E3BF'], ['CHE', '#F0D0CB']].map(([id, c]) => `<path d="${country(id).map(v.ring).join('')}" fill="${c}" stroke="#fff" stroke-width="3"/>`).join('');
+    const rhin = [[8.2, 47.6], [7.85, 47.57], [7.59, 47.57], [7.54, 47.7], [7.56, 48.05], [7.75, 48.35], [7.8, 48.58], [8.1, 48.82], [8.25, 48.98], [8.38, 49.2]];
+    s += trace(v, rhin, '#2F70AB', '', 9);
+    s += arrow(v, [7.25, 47.72], [7.5, 47.53], '#6B2A63', 14, 6) + arrow(v, [7.45, 48.42], [7.95, 48.38], '#6B2A63', 16, 6) + arrow(v, [7.95, 48.92], [8.33, 48.93], '#6B2A63', -14, 6);
+    save('rhin-superieur', doc(W, v.h, s + dots(v, [['Strasbourg', [7.75, 48.58], 'end', -10, 7], ['Kehl', [7.83, 48.57], 'start', 12, 8], ['Mulhouse', [7.34, 47.75], 'end', -10, 7], ['Bâle', [7.59, 47.55], 'start', 8, 26], ['Karlsruhe', [8.4, 49.01], 'start', 10, 7], ['Fribourg', [7.85, 48], 'start', 10, 7], ['Colmar', [7.36, 48.08], 'end', -10, 7]]) + label(76, 42, 'FRANCE', 'middle', 25, 700) + label(...v.P([8.75, 48.25]), 'ALLEMAGNE', 'middle', 25, 700) + label(...v.P([8.35, 47.36]), 'SUISSE', 'middle', 25, 700)));
+}());
+
+// --- EMC ---
+// Le chemin d'une loi, de l'idée au Journal officiel.
+(function () {
+    const box = (x, y, w, h, c, lines) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="3"/>` + lines.map((l, i) => label(x + w / 2, y + h / 2 + 8 + (i - (lines.length - 1) / 2) * 27, l, 'middle', i ? 21 : 23, i ? 500 : 700)).join('');
+    const down = (x, y1, y2) => `<path d="M${x} ${y1}V${y2 - 12}" stroke="#59626B" stroke-width="5"/><path d="M${x - 11} ${y2 - 15}h22l-11 15z" fill="#59626B"/>`;
+    const A = '#2F70AB', B = '#6B2A63', C = '#2F8570';
+    let s = '<rect width="640" height="640" fill="#F6F4EE"/>';
+    s += box(16, 14, 294, 92, A, ['Projet de loi', 'écrit par le', 'gouvernement']) + box(330, 14, 294, 92, B, ['Proposition de loi', 'écrite par un député', 'ou un sénateur']) + down(163, 108, 158) + down(477, 108, 158);
+    s += box(16, 160, 270, 108, B, ['Assemblée nationale', 'débat, modifie,', 'vote']) + box(354, 160, 270, 108, B, ['Sénat', 'débat, modifie,', 'vote']);
+    s += '<path d="M302 200H338M338 230H302" stroke="#59626B" stroke-width="5"/><path d="M334 189v22l15 -11zM306 219v22l-15 -11z" fill="#59626B"/>' + label(320, 302, 'La navette : le texte va et vient', 'middle', 21, 500);
+    s += down(320, 314, 354) + box(100, 356, 440, 78, C, ['Conseil constitutionnel', 'vérifie la loi, si on le saisit']) + down(320, 436, 480) + box(100, 482, 440, 62, A, ['Le président promulgue la loi']) + down(320, 546, 584);
+    save('chemin-loi', doc(640, 640, s + label(320, 614, 'Journal officiel : elle s’applique à tous', 'middle', 23, 700)));
+}());
+(function () {
+    const box = (x, y, w, h, c, lines) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="3"/>` + lines.map((l, i) => label(x + w / 2, y + h / 2 + 8 + (i - (lines.length - 1) / 2) * 27, l, 'middle', i ? 21 : 23, i ? 500 : 700)).join('');
+    const go = (d, x, y, a) => `<path d="${d}" stroke="#59626B" stroke-width="5" fill="none"/><path d="M0 0l-16 -11v22z" fill="#59626B" transform="translate(${x} ${y}) rotate(${a})"/>`;
+    const A = '#2F70AB', B = '#6B2A63', C = '#2F8570', D = '#B4531A';
+    let s = '<rect width="640" height="590" fill="#F6F4EE"/>' + box(16, 14, 608, 66, D, ['Le peuple : tous les citoyens, dès 18 ans']) + go('M44 82V142', 44, 158, 90) + label(56, 112, 'élit', 'start') + go('M596 82V142', 596, 158, 90) + label(584, 112, 'élit', 'end');
+    s += label(196, 144, 'Pouvoir exécutif', 'middle', 23, 700) + label(452, 144, 'Pouvoir législatif', 'middle', 23, 700);
+    s += box(16, 160, 284, 78, A, ['Président', 'élu pour 5 ans']) + box(16, 336, 284, 98, A, ['Premier ministre', 'et gouvernement', 'mènent la politique']);
+    s += box(382, 160, 242, 104, B, ['Assemblée', '577 députés', 'élus pour 5 ans']) + box(382, 336, 242, 98, B, ['Sénat', '348 sénateurs', 'élus pour 6 ans']);
+    s += go('M100 240V318', 100, 334, 90) + label(112, 294, 'nomme', 'start') + go('M302 196H364', 380, 196, 0) + label(341, 182, 'dissout', 'middle') + go('M380 248L312 334', 303, 346, 128) + label(334, 300, 'renverse', 'middle');
+    s += box(16, 494, 608, 78, C, ['Conseil constitutionnel', 'vérifie que les lois respectent la Constitution']);
+    save('institutions', doc(640, 590, s));
 }());

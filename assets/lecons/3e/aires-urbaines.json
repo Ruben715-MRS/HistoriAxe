@@ -1,0 +1,258 @@
+{
+ "id": "aires-urbaines",
+ "classe": "3e",
+ "matiere": "geographie",
+ "theme": "Dynamiques territoriales de la France contemporaine",
+ "titre": "Les aires urbaines, une nouvelle géographie d’une France mondialisée",
+ "resume": "Plus de neuf habitants sur dix vivent en ville ou sous l’influence d’une ville. Cela change les paysages et la vie de chacun.",
+ "question": "Comment les villes organisent-elles le territoire français ?",
+ "accroche": "**6 h 40**, un matin de semaine, au nord de Toulouse. Léa ferme la porte de sa maison, dans un village de 900 habitants. Il lui faut 50 minutes pour rejoindre son bureau. Le soir, elle fait ses courses dans une zone commerciale, au bord de la rocade. Habite-t-elle à la campagne ou en ville ? Un peu les deux.",
+ "mots": {
+  "aire": {
+   "mot": "Aire d’attraction d’une ville",
+   "def": "Une ville et toutes les communes d’où beaucoup d’habitants viennent y travailler. Autrefois, on parlait d’aire urbaine."
+  },
+  "pole": {
+   "mot": "Pôle urbain",
+   "def": "Ville et banlieue où se concentrent les emplois."
+  },
+  "periurbain": {
+   "mot": "Périurbain",
+   "def": "Ce qui entoure la ville : villages et lotissements dont beaucoup d’habitants vont travailler en ville."
+  },
+  "etalement": {
+   "mot": "Étalement urbain",
+   "def": "Progression des villes sur la campagne qui les entoure."
+  },
+  "metropolisation": {
+   "mot": "Métropolisation",
+   "def": "Concentration des habitants, des emplois et des pouvoirs dans les très grandes villes."
+  },
+  "migration": {
+   "mot": "Migrations pendulaires",
+   "def": "Trajets quotidiens entre le domicile et le travail."
+  },
+  "artificialisation": {
+   "mot": "Artificialisation",
+   "def": "Transformation d’un sol naturel ou agricole en routes, parkings ou bâtiments."
+  },
+  "gentrification": {
+   "mot": "Gentrification",
+   "def": "Arrivée d’habitants plus riches dans un quartier populaire, ce qui fait monter les prix."
+  }
+ },
+ "reperes": [
+  {
+   "date": "699",
+   "texte": "aires d’attraction des villes en France"
+  },
+  {
+   "date": "13,3 millions",
+   "texte": "d’habitants dans l’aire de Paris"
+  },
+  {
+   "date": "Environ 20 %",
+   "texte": "de la population dans la seule aire de Paris"
+  },
+  {
+   "date": "2050",
+   "texte": "But fixé : ne plus artificialiser de sols sans compenser"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une France de villes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour comprendre l’influence d’une ville, l’Insee regarde où travaillent les gens. ==Une aire d’attraction réunit une ville et les communes dont au moins 15 % des actifs y travaillent.== Plus de 93 % des habitants de France vivent dans une [[aire d’attraction|aire]]."
+    },
+    {
+     "type": "figure",
+     "titre": "Une aire d’attraction, de l’intérieur",
+     "src": "assets/lecons/3e/aire-modele.svg",
+     "alt": "Schéma. Au centre, la ville-centre, puis la banlieue avec ses zones d’activité, puis la couronne périurbaine avec des villages et des lotissements. Des routes relient le tout.",
+     "credit": "Schéma : HistoriAxe. Ce n’est pas un plan réel.",
+     "cle": [
+      {
+       "couleur": "#B9611E",
+       "texte": "Ville-centre : bâtiments serrés, commerces, monuments"
+      },
+      {
+       "couleur": "#E9AE6C",
+       "texte": "Banlieue : immeubles, pavillons, zones d’activité"
+      },
+      {
+       "couleur": "#F5DDB4",
+       "texte": "Couronne périurbaine : villages et lotissements"
+      },
+      {
+       "couleur": "#DCE7C3",
+       "texte": "Hors de l’aire"
+      }
+     ],
+     "questions": [
+      [
+       "Où habite Léa ?",
+       "Dans la couronne périurbaine de Toulouse."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le [[pôle urbain|pole]] rassemble la ville-centre et sa banlieue. Autour s’étend l’espace [[périurbain|periurbain]]. On y cherche une maison, un jardin et des prix plus bas. C’est là que la population augmente souvent le plus vite."
+    }
+   ]
+  },
+  {
+   "titre": "Le poids des métropoles",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Les plus grandes aires d’attraction",
+     "src": "assets/lecons/3e/aires-attraction.svg",
+     "alt": "Carte. L’aire de Paris est de loin la plus grande. Viennent ensuite Lyon, Marseille, Lille, Toulouse, Bordeaux et Nantes, puis Strasbourg, Rennes, Grenoble, Montpellier et Nice.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Données : Insee.",
+     "cle": [
+      {
+       "couleur": "#7A3A0B",
+       "texte": "Paris : 13,3 millions d’habitants"
+      },
+      {
+       "couleur": "#B9611E",
+       "texte": "Plus d’un million d’habitants"
+      },
+      {
+       "couleur": "#E3914A",
+       "texte": "De 600 000 à un million environ"
+      }
+     ],
+     "questions": [
+      [
+       "Où se trouvent la plupart des grandes villes, à part Paris ?",
+       "Sur les côtes, le long des fleuves et près des frontières."
+      ]
+     ]
+    },
+    {
+     "type": "barres",
+     "titre": "Les plus grandes aires en France",
+     "lignes": [
+      {
+       "nom": "Paris",
+       "valeur": 13.3
+      },
+      {
+       "nom": "Lyon",
+       "valeur": 2.3
+      },
+      {
+       "nom": "Marseille-Aix",
+       "valeur": 1.9
+      },
+      {
+       "nom": "Lille",
+       "valeur": 1.5
+      },
+      {
+       "nom": "Toulouse",
+       "valeur": 1.5
+      },
+      {
+       "nom": "Bordeaux",
+       "valeur": 1.4
+      }
+     ],
+     "source": "Insee, recensement de la population, chiffres arrondis (partie française).",
+     "unite": "En millions d’habitants"
+    },
+    {
+     "type": "p",
+     "texte": "La [[métropolisation|metropolisation]] profite surtout à quelques villes. ==Les métropoles attirent les sièges d’entreprises, les universités, les hôpitaux de pointe et les gares TGV.== Elles relient la France au reste du monde. À l’inverse, des villes moyennes perdent des habitants, des commerces ou des services."
+    }
+   ]
+  },
+  {
+   "titre": "Vivre dans une ville qui s’étale",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Avec l’[[étalement urbain|etalement]], on habite de plus en plus loin de son travail. ==Les migrations pendulaires allongent les journées, coûtent cher et polluent, car elles se font surtout en voiture.== Ces [[migrations pendulaires|migration]] expliquent en partie la colère des **Gilets jaunes**, en 2018, contre une hausse de la taxe sur les carburants."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Des champs sous le parking",
+     "texte": "Les géographes suivent l’avancée des villes par photographie aérienne. Tu peux le faire aussi : le site Remonter le temps, de l’IGN, montre le même lieu en 1950 et aujourd’hui. On y voit des vergers devenus centres commerciaux, et des chemins de ferme devenus ronds-points.",
+     "fiabilite": "Attesté : essaie avec ta propre commune."
+    },
+    {
+     "type": "p",
+     "texte": "Chaque année, des milliers d’hectares sont touchés par l’[[artificialisation|artificialisation]]. La loi demande donc de construire plutôt dans la ville : rénover, monter d’un étage, réutiliser d’anciennes usines. Mais, dans certains quartiers du centre, les prix montent et les plus modestes doivent partir. C’est la [[gentrification|gentrification]]."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les riches vivent au centre et les pauvres en banlieue.",
+     "verdict": "Trompeur.",
+     "texte": "Il y a des banlieues très riches, comme Neuilly-sur-Seine, et des centres-villes pauvres, comme à Perpignan. Dans une même aire, les inégalités changent d’un quartier à l’autre, parfois d’une rue à l’autre."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Plus de **neuf habitants sur dix** vivent dans l’**aire d’attraction** d’une ville.",
+  "Une aire comprend un **pôle** (ville-centre et banlieue) et une **couronne périurbaine**.",
+  "La **métropolisation** renforce Paris et une dizaine de grandes villes.",
+  "L’**étalement urbain** allonge les trajets et **artificialise** les sols."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce qu’une migration pendulaire ?",
+   "reponses": [
+    "Un départ en vacances",
+    "Un déménagement à l’étranger",
+    "Un trajet quotidien entre domicile et travail"
+   ],
+   "bonne": 2,
+   "explication": "Comme un pendule, on va et on revient."
+  },
+  {
+   "question": "Combien d’habitants compte l’aire de Paris ?",
+   "reponses": [
+    "Environ 2 millions",
+    "Environ 13 millions",
+    "Environ 30 millions"
+   ],
+   "bonne": 1,
+   "explication": "La commune de Paris seule en compte environ 2,1 millions."
+  },
+  {
+   "question": "Où s’installent les familles qui veulent une maison moins chère ?",
+   "reponses": [
+    "Dans la couronne périurbaine",
+    "Dans l’hypercentre",
+    "Dans les quartiers d’affaires"
+   ],
+   "bonne": 0,
+   "explication": "Mais elles doivent souvent prendre la voiture."
+  },
+  {
+   "question": "Que veut dire « artificialiser un sol » ?",
+   "reponses": [
+    "Le cultiver",
+    "Le transformer en route, parking ou bâtiment",
+    "Y planter une forêt"
+   ],
+   "bonne": 1,
+   "explication": "Le sol n’absorbe plus l’eau et n’abrite plus de vie."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : décris l’organisation d’une aire urbaine et ses transformations. Utilise les mots « ville-centre », « banlieue », « périurbain » et « étalement urbain ».",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Dynamiques territoriales de la France contemporaine ».",
+  "Insee, population selon la taille des aires d’attraction des villes, recensement 2023.",
+  "Insee Première, « En France, neuf personnes sur dix vivent dans l’aire d’attraction d’une ville », 2020.",
+  "Loi Climat et résilience du 22 août 2021 (artificialisation des sols)."
+ ]
+}

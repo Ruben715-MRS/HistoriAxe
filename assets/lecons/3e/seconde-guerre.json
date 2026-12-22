@@ -1,0 +1,251 @@
+{
+ "id": "seconde-guerre",
+ "classe": "3e",
+ "matiere": "histoire",
+ "theme": "L’Europe, un théâtre majeur des guerres totales (1914-1945)",
+ "titre": "La Deuxième Guerre mondiale, une guerre d’anéantissement",
+ "resume": "De 1939 à 1945, la guerre s’étend au monde entier. Les nazis exterminent les Juifs et les Tsiganes d’Europe.",
+ "question": "En quoi cette guerre est-elle encore plus destructrice que la première ?",
+ "accroche": "**Amsterdam, 12 juin 1942**. Pour ses 13 ans, **Anne Frank** reçoit un carnet à carreaux. Elle y écrit tout : l’école, ses amies, l’étoile jaune que les Juifs doivent porter. Trois semaines plus tard, sa famille se cache derrière une bibliothèque, dans des pièces secrètes. Elle y tient deux ans. Arrêtée en août 1944, Anne meurt au camp de Bergen-Belsen au début de 1945.",
+ "image": {
+  "src": "assets/portraits/pan_benelux_annefrank.jpg",
+  "alt": "Photographie : Anne Frank souriante, assise à son bureau d’école, en 1940"
+ },
+ "mots": {
+  "axe": {
+   "mot": "L’Axe",
+   "def": "Camp de l’Allemagne nazie, de l’Italie fasciste et du Japon."
+  },
+  "allies": {
+   "mot": "Les Alliés",
+   "def": "Camp qui combat l’Axe : surtout le Royaume-Uni, l’URSS, les États-Unis, la Chine et la France libre."
+  },
+  "aneantissement": {
+   "mot": "Guerre d’anéantissement",
+   "def": "Guerre qui veut détruire entièrement l’ennemi, y compris sa population civile."
+  },
+  "ghetto": {
+   "mot": "Ghetto",
+   "def": "Quartier fermé où les nazis enferment les Juifs, dans la faim et la maladie."
+  },
+  "einsatz": {
+   "mot": "Einsatzgruppen",
+   "def": "Unités mobiles allemandes qui fusillent les Juifs à l’Est, derrière l’armée."
+  },
+  "mise": {
+   "mot": "Centre de mise à mort",
+   "def": "Lieu construit par les nazis pour tuer dès l’arrivée, le plus souvent dans des chambres à gaz."
+  },
+  "shoah": {
+   "mot": "Shoah",
+   "def": "« Catastrophe » en hébreu. Nom donné au génocide des Juifs d’Europe."
+  },
+  "capituler": {
+   "mot": "Capituler",
+   "def": "Se rendre et cesser le combat."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1er septembre 1939",
+   "texte": "L’Allemagne envahit la Pologne"
+  },
+  {
+   "date": "1941",
+   "texte": "Attaque de l’URSS ; Pearl Harbor"
+  },
+  {
+   "date": "20 janvier 1942",
+   "texte": "Conférence de Wannsee"
+  },
+  {
+   "date": "6 juin 1944",
+   "texte": "Débarquement de Normandie"
+  },
+  {
+   "date": "8 mai 1945",
+   "texte": "Capitulation allemande"
+  },
+  {
+   "date": "6 et 9 août 1945",
+   "texte": "Bombes atomiques sur Hiroshima et Nagasaki"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une guerre mondiale",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **1er septembre 1939**, l’Allemagne attaque la Pologne. Le Royaume-Uni et la France lui déclarent la guerre. De 1939 à 1942, l’[[Axe|axe]] gagne presque partout : la France est battue en six semaines, en juin 1940. ==En 1941, la guerre devient vraiment mondiale : l’Allemagne envahit l’URSS en juin et le Japon attaque les États-Unis à Pearl Harbor en décembre.=="
+    },
+    {
+     "type": "figure",
+     "titre": "L’Europe sous domination nazie, fin 1942",
+     "src": "assets/lecons/3e/europe-1942.svg",
+     "alt": "Carte. L’Allemagne, ses alliés et les pays occupés couvrent presque toute l’Europe, de la France jusqu’à Stalingrad. Six centres de mise à mort sont situés en Pologne occupée.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Frontières d’aujourd’hui, front simplifié.",
+     "cle": [
+      {
+       "couleur": "#C08A86",
+       "texte": "Allemagne, pays alliés de l’Allemagne et pays occupés"
+      },
+      {
+       "couleur": "#1F2933",
+       "texte": "Villes ; petits points en Pologne : autres centres de mise à mort (Chelmno, Sobibor, Belzec, Majdanek)"
+      }
+     ],
+     "questions": [
+      [
+       "Où se trouvent les centres de mise à mort ?",
+       "En Pologne occupée, où vivaient beaucoup de Juifs."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Puis les [[Alliés|allies]] reprennent l’avantage. À **Stalingrad**, l’armée soviétique encercle les Allemands, qui se rendent en février **1943**. Le **6 juin 1944**, plus de 150 000 soldats débarquent en **Normandie**. L’Allemagne, prise entre deux fronts, [[capitule|capituler]] le **8 mai 1945**."
+    }
+   ]
+  },
+  {
+   "titre": "Une guerre d’anéantissement",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "À l’Est, Hitler veut conquérir un « espace vital » et réduire les Slaves en esclavage. ==Contre l’URSS, l’Allemagne mène une guerre d’anéantissement : elle affame, déporte et massacre les civils.== À **Leningrad**, encerclée près de 900 jours, au moins 800 000 habitants meurent, surtout de faim. Plus de trois millions de prisonniers soviétiques meurent dans les camps allemands. C’est le sens de l’expression [[guerre d’anéantissement|aneantissement]]."
+    },
+    {
+     "type": "p",
+     "texte": "Toutes les armées bombardent des villes. L’économie entière travaille pour la guerre : les États-Unis fabriquent près de 300 000 avions. Des savants y mettent au point l’arme atomique. Les **6 et 9 août 1945**, deux bombes détruisent **Hiroshima** et **Nagasaki**. ==À la fin de 1945, les deux bombes atomiques ont tué environ 200 000 personnes.== Le Japon capitule : la guerre est finie le 2 septembre."
+    },
+    {
+     "type": "barres",
+     "titre": "Les morts de la guerre, militaires et civils",
+     "lignes": [
+      {
+       "nom": "URSS",
+       "valeur": 26
+      },
+      {
+       "nom": "Chine",
+       "valeur": 15
+      },
+      {
+       "nom": "Allemagne",
+       "valeur": 7
+      },
+      {
+       "nom": "Pologne",
+       "valeur": 5.8
+      },
+      {
+       "nom": "Japon",
+       "valeur": 3
+      },
+      {
+       "nom": "France",
+       "valeur": 0.6
+      }
+     ],
+     "source": "Estimations arrondies ; elles varient beaucoup selon les historiens, surtout pour la Chine.",
+     "unite": "En millions"
+    }
+   ]
+  },
+  {
+   "titre": "Le génocide des Juifs et des Tsiganes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dès 1939, les nazis enferment les Juifs de Pologne dans des [[ghettos|ghetto]]. En 1941, les [[Einsatzgruppen|einsatz]] suivent l’armée en URSS et fusillent des villages entiers. À Babi Yar, près de Kiev, ils tuent plus de 33 000 Juifs en deux jours. En janvier 1942, la **conférence de Wannsee** organise la déportation de tous les Juifs d’Europe."
+    },
+    {
+     "type": "p",
+     "texte": "Les trains mènent à des [[centres de mise à mort|mise]], comme **Treblinka** ou **Auschwitz-Birkenau**. ==La Shoah est l’assassinat de près de six millions de Juifs, dont environ un million et demi d’enfants.== La [[Shoah|shoah]] est un génocide. Les nazis exterminent aussi des **Tsiganes** : au moins 200 000 morts. Ils tuent des personnes handicapées et persécutent des opposants, des homosexuels et des Témoins de Jéhovah."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Des archives dans des bidons de lait",
+     "texte": "Dans le ghetto de Varsovie, l’historien Emanuel Ringelblum réunit en secret une équipe. Elle collecte tout : journaux intimes, affiches, dessins d’enfants, tickets de rationnement. Les papiers sont enterrés dans des caisses de métal et deux bidons de lait. Ringelblum est tué en 1944. Mais on retrouve une partie des archives en 1946, puis en 1950. Elles permettent aux victimes de raconter leur histoire elles-mêmes.",
+     "fiabilite": "Attesté : ces archives sont conservées à Varsovie et inscrites au registre Mémoire du monde de l’Unesco."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les Juifs se sont laissé conduire à la mort sans résister.",
+     "verdict": "Faux.",
+     "texte": "Les nazis cachent leur but et enferment des familles affamées. Malgré cela, des Juifs résistent : révolte du ghetto de Varsovie en avril 1943, révoltes à Treblinka et à Sobibor. Beaucoup se cachent, témoignent ou rejoignent des groupes armés."
+    },
+    {
+     "type": "p",
+     "texte": "En 1945, le monde découvre les camps. À **Nuremberg**, des chefs nazis sont jugés pour « crime contre l’humanité »."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La guerre commence le **1er septembre 1939**. L’Allemagne capitule le **8 mai 1945**, le Japon après **Hiroshima** et **Nagasaki**.",
+  "C’est une **guerre d’anéantissement** : environ 60 millions de morts, en majorité des civils.",
+  "Les nazis commettent le **génocide des Juifs**, près de six millions de morts, et celui des **Tsiganes**.",
+  "Ils tuent d’abord par la faim et les fusillades, puis aussi dans des **centres de mise à mort** comme Auschwitz-Birkenau."
+ ],
+ "quiz": [
+  {
+   "question": "Quel événement fait entrer les États-Unis dans la guerre ?",
+   "reponses": [
+    "Le débarquement de Normandie",
+    "L’attaque de Pearl Harbor",
+    "La bataille de Stalingrad"
+   ],
+   "bonne": 1,
+   "explication": "Le Japon attaque la flotte américaine le 7 décembre 1941."
+  },
+  {
+   "question": "Que signifie « guerre d’anéantissement » ?",
+   "reponses": [
+    "On veut détruire entièrement l’ennemi",
+    "On se bat sans armes",
+    "La guerre est très courte"
+   ],
+   "bonne": 0,
+   "explication": "Les civils sont visés autant que les soldats."
+  },
+  {
+   "question": "Qui sont les Einsatzgruppen ?",
+   "reponses": [
+    "Des résistants polonais",
+    "Des aviateurs américains",
+    "Des unités qui fusillent les Juifs à l’Est"
+   ],
+   "bonne": 2,
+   "explication": "Elles agissent dès l’invasion de l’URSS, en 1941."
+  },
+  {
+   "question": "Combien de Juifs sont assassinés pendant la Shoah ?",
+   "reponses": [
+    "Environ 600 000",
+    "Près de six millions",
+    "Environ un million"
+   ],
+   "bonne": 1,
+   "explication": "Soit environ deux Juifs d’Europe sur trois."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : montre que la Deuxième Guerre mondiale est une guerre d’anéantissement. Appuie-toi sur le front de l’Est, les bombardements et les génocides.",
+ "evenements": [
+  "3e_12",
+  "3e_14",
+  "3e_15",
+  "3e_17",
+  "3e_19",
+  "3e_40"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « L’Europe, un théâtre majeur des guerres totales (1914-1945) ».",
+  "Mémorial de la Shoah, dossiers pédagogiques (memorialdelashoah.org).",
+  "Institut historique juif de Varsovie, archives Ringelblum.",
+  "Maison Anne Frank, Amsterdam (annefrank.org).",
+  "Image d’ouverture : Anne Frank en 1940 (domaine public)."
+ ]
+}

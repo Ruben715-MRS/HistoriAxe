@@ -16,6 +16,13 @@ const ORDRE = {
         'conquetes-coloniales', 'voter-1815-1870', 'troisieme-republique', 'conditions-feminines',
         'urbanisation', 'villes-connectees', 'migrations', 'tourisme', 'mers-oceans', 'etats-unis', 'afrique-ouest',
         'libertes', 'justice', 'defense-securite'
+    ],
+    '3e': [
+        'premiere-guerre', 'entre-deux-guerres', 'seconde-guerre', 'france-occupee',
+        'independances', 'guerre-froide', 'projet-europeen', 'monde-apres-1989',
+        'refonder-republique', 'cinquieme-republique', 'societe-1950-1980',
+        'aires-urbaines', 'espaces-productifs', 'faibles-densites', 'amenager', 'outre-mer', 'union-europeenne', 'france-europe-monde',
+        'regles-democratie', 'opinion-information', 'engagement'
     ]
 };
 const dir = path.resolve(__dirname, '../../assets/lecons');

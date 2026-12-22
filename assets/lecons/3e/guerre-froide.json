@@ -1,0 +1,262 @@
+{
+ "id": "guerre-froide",
+ "classe": "3e",
+ "matiere": "histoire",
+ "theme": "Le monde depuis 1945",
+ "titre": "Un monde bipolaire au temps de la guerre froide",
+ "resume": "Pendant plus de quarante ans, les États-Unis et l’URSS s’opposent partout dans le monde, sans se battre directement.",
+ "question": "Comment deux pays ont-ils pu couper le monde en deux ?",
+ "accroche": "**22 octobre 1962**. Le président américain **John F. Kennedy** apparaît à la télévision, le visage grave. L’URSS installe des missiles nucléaires à **Cuba**, à 150 kilomètres des côtes américaines. Des familles stockent des conserves, des écoliers s’entraînent à se cacher sous leur table. Pendant treize jours, le monde retient son souffle.",
+ "image": {
+  "src": "assets/portraits/pan_us_kennedy.jpg",
+  "alt": "Photographie : John F. Kennedy en costume, dans le Bureau ovale, en 1963"
+ },
+ "mots": {
+  "froide": {
+   "mot": "Guerre froide",
+   "def": "Conflit entre les États-Unis et l’URSS de 1947 à 1991, sans combat direct entre eux."
+  },
+  "bloc": {
+   "mot": "Bloc",
+   "def": "Groupe de pays réunis autour d’une grande puissance."
+  },
+  "bipolaire": {
+   "mot": "Monde bipolaire",
+   "def": "Monde dominé par deux grandes puissances rivales."
+  },
+  "rideau": {
+   "mot": "Rideau de fer",
+   "def": "Frontière fermée et surveillée qui sépare l’Europe de l’Ouest et l’Europe de l’Est."
+  },
+  "otan": {
+   "mot": "OTAN",
+   "def": "Alliance militaire créée en 1949 autour des États-Unis."
+  },
+  "varsovie": {
+   "mot": "Pacte de Varsovie",
+   "def": "Alliance militaire créée en 1955 autour de l’URSS."
+  },
+  "dissuasion": {
+   "mot": "Dissuasion nucléaire",
+   "def": "Empêcher l’autre d’attaquer en le menaçant de le détruire en retour."
+  },
+  "detente": {
+   "mot": "Détente",
+   "def": "Période où les deux Grands négocient et limitent leurs armes, entre 1963 et 1975 environ."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1947",
+   "texte": "Début de la guerre froide"
+  },
+  {
+   "date": "1948-1949",
+   "texte": "Blocus de Berlin"
+  },
+  {
+   "date": "1950-1953",
+   "texte": "Guerre de Corée"
+  },
+  {
+   "date": "13 août 1961",
+   "texte": "Construction du mur de Berlin"
+  },
+  {
+   "date": "Octobre 1962",
+   "texte": "Crise de Cuba"
+  },
+  {
+   "date": "9 novembre 1989",
+   "texte": "Chute du mur de Berlin"
+  },
+  {
+   "date": "Décembre 1991",
+   "texte": "Fin de l’URSS"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Deux camps, deux modèles",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Alliés contre Hitler, les États-Unis et l’URSS se méfient l’un de l’autre dès 1945. À l’Est, Staline impose des gouvernements communistes. En **1947**, le président américain **Truman** promet d’aider les pays menacés par le communisme : c’est aussi le but du **plan Marshall**, une aide de plusieurs milliards de dollars. ==En 1947, l’Europe se divise en deux camps : la guerre froide commence.== Cette [[guerre froide|froide]] oppose deux idéologies."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux modèles qui s’opposent",
+     "colonnes": [
+      "Bloc de l’Ouest",
+      "Bloc de l’Est"
+     ],
+     "lignes": [
+      [
+       "Chef de file",
+       "États-Unis",
+       "URSS"
+      ],
+      [
+       "Politique",
+       "Élections entre plusieurs partis",
+       "Parti communiste unique"
+      ],
+      [
+       "Économie",
+       "Libre entreprise, marché",
+       "Usines et terres à l’État"
+      ],
+      [
+       "Alliance",
+       "OTAN (1949)",
+       "Pacte de Varsovie (1955)"
+      ],
+      [
+       "Ce qu’il promet",
+       "La liberté",
+       "L’égalité"
+      ]
+     ]
+    },
+    {
+     "type": "figure",
+     "titre": "L’Europe coupée en deux, en 1955",
+     "src": "assets/lecons/3e/blocs-1955.svg",
+     "alt": "Carte. À l’ouest, les membres de l’OTAN. À l’est, l’URSS et ses alliés du pacte de Varsovie. Une ligne noire, le rideau de fer, sépare les deux camps. Berlin se trouve en Allemagne de l’Est.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Frontières d’aujourd’hui.",
+     "cle": [
+      {
+       "couleur": "#5F91BC",
+       "texte": "Membres européens de l’OTAN"
+      },
+      {
+       "couleur": "#C06F65",
+       "texte": "URSS et pacte de Varsovie"
+      },
+      {
+       "couleur": "#1F2933",
+       "texte": "Ligne noire : le rideau de fer"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi Berlin est-elle une ville à part ?",
+       "Elle est à l’est du rideau de fer, mais sa moitié ouest appartient au camp américain."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Dans ce [[monde bipolaire|bipolaire]], chaque [[bloc|bloc]] a son alliance : l’[[OTAN|otan]] et le [[pacte de Varsovie|varsovie]]."
+    }
+   ]
+  },
+  {
+   "titre": "Des crises dans le monde entier",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**Berlin** est le point chaud de l’Europe. En **juin 1948**, Staline bloque les routes vers Berlin-Ouest. Pendant près d’un an, des avions alliés y apportent nourriture et charbon. En **1961**, l’Allemagne de l’Est construit un **mur** pour empêcher ses habitants de fuir. ==Le mur de Berlin devient le symbole du rideau de fer.== Des dizaines de familles sont séparées en une nuit par ce [[rideau de fer|rideau]]."
+    },
+    {
+     "type": "p",
+     "texte": "Les deux Grands s’affrontent aussi par pays interposés. En **Corée**, de 1950 à 1953, puis au **Vietnam**, les guerres font des millions de morts. À **Cuba**, en octobre 1962, on frôle la guerre nucléaire. Kennedy et le Soviétique **Khrouchtchev** trouvent un accord : l’URSS retire ses missiles. ==La peur de se détruire mutuellement empêche les deux Grands de se faire directement la guerre.== C’est la [[dissuasion nucléaire|dissuasion]]. Après Cuba vient la [[Détente|detente]]."
+    },
+    {
+     "type": "p",
+     "texte": "La rivalité passe aussi par le sport, le cinéma et l’espace. Le Soviétique **Gagarine** est le premier homme dans l’espace, en 1961. L’Américain **Neil Armstrong** marche sur la Lune en juillet 1969."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le « téléphone rouge » reliait les présidents américain et soviétique.",
+     "verdict": "Trompeur.",
+     "texte": "La ligne directe existe bien depuis 1963, après la crise de Cuba. Mais ce n’était ni un téléphone, ni rouge : c’était une machine qui imprimait des messages écrits. On évitait ainsi les malentendus de traduction."
+    }
+   ]
+  },
+  {
+   "titre": "La fin du bloc de l’Est",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dans les années 1980, l’économie soviétique s’essouffle. **Mikhaïl Gorbatchev**, au pouvoir en 1985, veut réformer son pays et donner plus de libertés. Il refuse d’envoyer l’armée contre les peuples de l’Est qui manifestent. ==En 1989, les régimes communistes d’Europe de l’Est tombent les uns après les autres.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le mur ouvert par erreur",
+     "texte": "Le 9 novembre 1989, à Berlin-Est, le porte-parole Günter Schabowski annonce que les habitants pourront voyager à l’Ouest. « À partir de quand ? » demande un journaliste. Il fouille ses papiers, hésite : « Immédiatement, sans délai. » C’était prévu pour le lendemain ! La foule court vers le mur. Débordés, les gardes finissent par ouvrir les barrières.",
+     "fiabilite": "Attesté : la conférence de presse a été filmée."
+    },
+    {
+     "type": "p",
+     "texte": "L’Allemagne est réunifiée le 3 octobre 1990. Les républiques soviétiques deviennent indépendantes les unes après les autres. Le **25 décembre 1991**, Gorbatchev démissionne et l’URSS cesse d’exister. Les États-Unis restent la seule superpuissance."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "De **1947** à **1991**, les **États-Unis** et l’**URSS** dominent un monde bipolaire.",
+  "Ils s’opposent par des alliances, la propagande, l’espace et des **guerres** dans d’autres pays, comme la Corée.",
+  "**Berlin** (blocus, puis mur) et **Cuba** (1962) sont les grandes crises.",
+  "La **chute du mur** (9 novembre 1989) et la fin de l’**URSS** (décembre 1991) ferment cette période."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle alliance réunit les pays autour des États-Unis ?",
+   "reponses": [
+    "Le pacte de Varsovie",
+    "L’ONU",
+    "L’OTAN"
+   ],
+   "bonne": 2,
+   "explication": "Elle est créée en 1949."
+  },
+  {
+   "question": "Pourquoi construit-on le mur de Berlin ?",
+   "reponses": [
+    "Pour empêcher les habitants de l’Est de fuir",
+    "Pour arrêter l’armée américaine",
+    "Pour protéger un monument"
+   ],
+   "bonne": 0,
+   "explication": "Près de trois millions d’Allemands de l’Est étaient déjà partis."
+  },
+  {
+   "question": "Que découvrent les Américains à Cuba en 1962 ?",
+   "reponses": [
+    "Des camps de travail",
+    "Des missiles soviétiques",
+    "Un mur"
+   ],
+   "bonne": 1,
+   "explication": "La crise dure treize jours."
+  },
+  {
+   "question": "Quand l’URSS disparaît-elle ?",
+   "reponses": [
+    "En 1945",
+    "En 1989",
+    "En 1991"
+   ],
+   "bonne": 2,
+   "explication": "Quinze États indépendants la remplacent."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : explique pourquoi Berlin est un symbole de la guerre froide. Utilise les dates 1948, 1961 et 1989.",
+ "evenements": [
+  "3e_20",
+  "3e_21",
+  "3e_31",
+  "3e_32",
+  "3e_42",
+  "3e_44",
+  "3e_47"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Le monde depuis 1945 ».",
+  "Discours télévisé de John F. Kennedy, 22 octobre 1962 (JFK Library).",
+  "Conférence de presse de Günter Schabowski, 9 novembre 1989 (archives filmées).",
+  "Image d’ouverture : John F. Kennedy, photographie de Cecil Stoughton, 1963 (domaine public)."
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "id": "projet-europeen",
+ "classe": "3e",
+ "matiere": "histoire",
+ "theme": "Le monde depuis 1945",
+ "titre": "Affirmation et mise en œuvre du projet européen",
+ "resume": "Cinq ans après la guerre, des ennemis d’hier décident de travailler ensemble. Six pays deviennent vingt-sept.",
+ "question": "Pourquoi et comment des pays d’Europe se sont-ils unis ?",
+ "accroche": "**Paris, 9 mai 1950, 18 heures**. Dans un salon du ministère, **Robert Schuman** lit une déclaration d’une voix hésitante. Il propose de mettre en commun le charbon et l’acier de la France et de l’Allemagne. Ce sont les matières qui servent à fabriquer les canons. La guerre est finie en Europe depuis cinq ans et un jour.",
+ "image": {
+  "src": "assets/portraits/pan_benelux_schuman.jpg",
+  "alt": "Photographie : Robert Schuman, crâne dégarni et costume sombre, en 1958"
+ },
+ "mots": {
+  "ceca": {
+   "mot": "CECA",
+   "def": "Communauté européenne du charbon et de l’acier, créée par six pays en 1951."
+  },
+  "cee": {
+   "mot": "CEE",
+   "def": "Communauté économique européenne, créée en 1957 pour faire circuler librement les marchandises."
+  },
+  "marche": {
+   "mot": "Marché commun",
+   "def": "Espace où les marchandises passent d’un pays à l’autre sans payer de taxes de douane."
+  },
+  "souverainete": {
+   "mot": "Souveraineté",
+   "def": "Pouvoir d’un État de décider seul sur son territoire."
+  },
+  "schengen": {
+   "mot": "Espace Schengen",
+   "def": "Ensemble de pays entre lesquels on circule en principe sans contrôle aux frontières."
+  },
+  "referendum": {
+   "mot": "Référendum",
+   "def": "Vote où les citoyens répondent par oui ou par non à une question."
+  },
+  "brexit": {
+   "mot": "Brexit",
+   "def": "Sortie du Royaume-Uni de l’Union européenne, en 2020."
+  }
+ },
+ "reperes": [
+  {
+   "date": "9 mai 1950",
+   "texte": "Déclaration Schuman"
+  },
+  {
+   "date": "1951",
+   "texte": "Création de la CECA"
+  },
+  {
+   "date": "25 mars 1957",
+   "texte": "Traité de Rome"
+  },
+  {
+   "date": "7 février 1992",
+   "texte": "Traité de Maastricht"
+  },
+  {
+   "date": "1er janvier 2002",
+   "texte": "Pièces et billets en euros"
+  },
+  {
+   "date": "2004",
+   "texte": "Dix pays entrent dans l’Union"
+  },
+  {
+   "date": "31 janvier 2020",
+   "texte": "Départ du Royaume-Uni"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "La paix par l’économie",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’Europe sort de la guerre ruinée et coupée en deux. À l’Ouest, des hommes comme **Jean Monnet**, Robert Schuman et l’Allemand **Konrad Adenauer** veulent rendre une nouvelle guerre impossible. Les États-Unis les encouragent : une Europe unie résistera mieux à l’URSS."
+    },
+    {
+     "type": "citation",
+     "texte": "L’Europe ne se fera pas d’un coup, ni dans une construction d’ensemble : elle se fera par des réalisations concrètes créant d’abord une solidarité de fait.",
+     "source": "Robert Schuman, déclaration du 9 mai 1950"
+    },
+    {
+     "type": "p",
+     "texte": "En **1951**, six pays créent la [[CECA|ceca]] : France, Allemagne de l’Ouest, Italie, Belgique, Pays-Bas et Luxembourg. ==Le 25 mars 1957, le traité de Rome crée la Communauté économique européenne.== La [[CEE|cee]] met en place un [[marché commun|marche]]. En 1962, une politique agricole commune aide les agriculteurs à nourrir le continent."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un traité signé sur des pages blanches",
+     "texte": "Le 25 mars 1957, à Rome, les ministres signent devant les caméras un épais document. Mais les traducteurs et les imprimeurs n’ont pas fini à temps. Entre la première page et celle des signatures, les feuilles seraient restées blanches ! Le vrai texte n’a été ajouté qu’ensuite.",
+     "fiabilite": "Raconté par plusieurs participants à la cérémonie."
+    }
+   ]
+  },
+  {
+   "titre": "De six à vingt-sept pays",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Les élargissements de l’Union européenne",
+     "src": "assets/lecons/3e/elargissements.svg",
+     "alt": "Carte. Les six pays fondateurs sont au centre de l’Europe de l’Ouest. L’Union s’étend au nord en 1973, au sud dans les années 1980, à l’Autriche, à la Suède et à la Finlande en 1995, puis à l’est à partir de 2004. Le Royaume-Uni est hachuré : il est parti en 2020.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Frontières d’aujourd’hui ; l’est de l’Allemagne rejoint la CEE en 1990.",
+     "cle": [
+      {
+       "couleur": "#113F70",
+       "texte": "1957 : les six fondateurs"
+      },
+      {
+       "couleur": "#2F70AB",
+       "texte": "1973 (hachures : Royaume-Uni, parti en 2020)"
+      },
+      {
+       "couleur": "#66A0D0",
+       "texte": "1981 et 1986"
+      },
+      {
+       "couleur": "#A9CBE8",
+       "texte": "1995"
+      },
+      {
+       "couleur": "#E0B04A",
+       "texte": "2004, 2007 et 2013"
+      }
+     ],
+     "questions": [
+      [
+       "Quel événement permet l’élargissement vers l’est ?",
+       "La chute des régimes communistes, à partir de 1989."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La Grèce, l’Espagne et le Portugal entrent dans les années 1980, après la fin de leurs dictatures. ==Pour entrer dans l’Union européenne, un pays doit être une démocratie et respecter les droits humains.== Après la guerre froide, les pays de l’Est frappent à la porte : dix pays entrent en **2004**, puis trois autres jusqu’en 2013."
+    },
+    {
+     "type": "p",
+     "texte": "Depuis **1979**, les citoyens élisent leurs députés au **Parlement européen**. Sa première présidente élue est la Française **Simone Veil**, rescapée d’Auschwitz."
+    }
+   ]
+  },
+  {
+   "titre": "Une union plus forte, et discutée",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1992**, le **traité de Maastricht** transforme la CEE en **Union européenne**. Il crée une citoyenneté européenne et prépare une monnaie. ==Le 1er janvier 2002, les pièces et les billets en euros arrivent dans les poches de 300 millions d’Européens.== En 2026, vingt et un pays utilisent l’euro. Dans l’[[espace Schengen|schengen]], on franchit la plupart des frontières sans contrôle."
+    },
+    {
+     "type": "p",
+     "texte": "Mais l’Union divise. Certains craignent que leur pays perde sa [[souveraineté|souverainete]]. D’autres la jugent trop loin des citoyens ou trop peu sociale. En **2005**, les Français disent non, par [[référendum|referendum]], à un projet de Constitution européenne. Le **traité de Lisbonne**, signé en 2007, en reprend une grande partie. En **2016**, les Britanniques votent pour le [[Brexit|brexit]]."
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’Union européenne impose ses lois à la France.",
+     "verdict": "Trompeur.",
+     "texte": "Les règles européennes s’appliquent bien en France. Mais la France participe à leur écriture : ses ministres les négocient, et ses 81 députés européens, élus par les citoyens, les votent. Et beaucoup de domaines, comme l’école ou les retraites, restent décidés par chaque pays."
+    },
+    {
+     "type": "p",
+     "texte": "La guerre en Ukraine, depuis 2022, donne un nouvel élan au projet : l’Ukraine et la Moldavie négocient leur entrée."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Le projet européen naît d’une idée simple : **rendre la guerre impossible** entre la France et l’Allemagne.",
+  "**1951** : CECA. **1957** : traité de Rome et CEE. **1992** : traité de Maastricht et Union européenne.",
+  "L’Union s’est élargie de **6 à 28 pays**, puis est passée à **27** après le Brexit.",
+  "L’**euro** et l’**espace Schengen** changent la vie quotidienne, mais l’Union reste discutée."
+ ],
+ "quiz": [
+  {
+   "question": "Que propose Robert Schuman en 1950 ?",
+   "reponses": [
+    "Une armée européenne",
+    "De partager la production de charbon et d’acier",
+    "Une monnaie unique"
+   ],
+   "bonne": 1,
+   "explication": "La CECA naît de cette proposition."
+  },
+  {
+   "question": "Quel traité crée l’Union européenne ?",
+   "reponses": [
+    "Le traité de Versailles",
+    "Le traité de Rome",
+    "Le traité de Maastricht"
+   ],
+   "bonne": 2,
+   "explication": "Il est signé en 1992."
+  },
+  {
+   "question": "Quels pays entrent surtout dans l’Union en 2004 ?",
+   "reponses": [
+    "Des pays de l’Est",
+    "Des pays nordiques",
+    "Des pays d’Afrique du Nord"
+   ],
+   "bonne": 0,
+   "explication": "Huit des dix nouveaux membres avaient eu un régime communiste."
+  },
+  {
+   "question": "Que répondent les Français au référendum de 2005 ?",
+   "reponses": [
+    "Oui",
+    "Non",
+    "Le référendum est annulé"
+   ],
+   "bonne": 1,
+   "explication": "Le non l’emporte avec près de 55 % des voix."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : raconte les grandes étapes de la construction européenne de 1950 à aujourd’hui. Explique aussi pourquoi elle est discutée.",
+ "evenements": [
+  "3e_22",
+  "3e_24",
+  "3e_33",
+  "3e_36",
+  "3e_37",
+  "3e_38"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Le monde depuis 1945 ».",
+  "Déclaration du 9 mai 1950 (site de l’Union européenne, european-union.europa.eu).",
+  "Géoconfluences, « Les élargissements de l’Union européenne ».",
+  "Image d’ouverture : Robert Schuman en 1958, European Commission (CC BY 4.0)."
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "id": "opinion-information",
+ "classe": "3e",
+ "matiere": "emc",
+ "theme": "Faire vivre la démocratie",
+ "titre": "L’opinion et l’information",
+ "resume": "Sondages, journaux, réseaux, intelligence artificielle : comment se faire une opinion sans se laisser tromper ?",
+ "question": "Comment bien s’informer pour participer au débat ?",
+ "accroche": "**Brest, 2007**. La médecin **Irène Frachon** remarque que plusieurs patients au cœur malade ont pris le même médicament : le **Mediator**. Elle fouille les dossiers le soir, compte, compare, alerte. On ne l’écoute guère. Deux ans plus tard, le médicament est enfin retiré. Selon les experts, il a causé au moins des centaines de morts. Le laboratoire a été condamné par la justice.",
+ "mots": {
+  "opinion": {
+   "mot": "Opinion",
+   "def": "Avis personnel sur une question. On peut en changer et en discuter."
+  },
+  "publique": {
+   "mot": "Opinion publique",
+   "def": "Ce que pense une grande partie de la population sur un sujet, à un moment donné."
+  },
+  "sondage": {
+   "mot": "Sondage",
+   "def": "Questions posées à un petit groupe choisi pour ressembler à toute la population."
+  },
+  "echantillon": {
+   "mot": "Échantillon",
+   "def": "Le groupe de personnes interrogées dans un sondage."
+  },
+  "desinformation": {
+   "mot": "Désinformation",
+   "def": "Diffusion volontaire de fausses informations pour tromper."
+  },
+  "complotisme": {
+   "mot": "Complotisme",
+   "def": "Fait d’expliquer un événement par un complot secret, sans preuve, en refusant les faits qui disent l’inverse."
+  },
+  "lanceur": {
+   "mot": "Lanceur d’alerte",
+   "def": "Personne qui signale de bonne foi un danger ou un délit, pour protéger les autres."
+  },
+  "algorithme": {
+   "mot": "Algorithme",
+   "def": "Suite d’instructions. Sur les réseaux, il choisit les messages qui te sont montrés."
+  }
+ },
+ "reperes": [
+  {
+   "date": "29 juillet 1881",
+   "texte": "Loi sur la liberté de la presse"
+  },
+  {
+   "date": "19 juillet 1977",
+   "texte": "Loi sur les sondages d’opinion"
+  },
+  {
+   "date": "22 décembre 2018",
+   "texte": "Loi contre la manipulation de l’information en période électorale"
+  },
+  {
+   "date": "21 mars 2022",
+   "texte": "Loi qui protège mieux les lanceurs d’alerte"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Mesurer l’opinion",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En démocratie, chacun peut dire son [[opinion|opinion]]. ==Une opinion se discute, un fait se vérifie.== « Ce film est ennuyeux » est une opinion. « Ce film dure deux heures » est un fait. Quand beaucoup de gens partagent un avis, on parle d’[[opinion publique|publique]]."
+    },
+    {
+     "type": "p",
+     "texte": "Pour la connaître, on utilise le [[sondage|sondage]]. On interroge souvent environ mille personnes. L’[[échantillon|echantillon]] doit ressembler au pays : âge, sexe, métier, région. ==Un sondage donne une estimation à un moment donné, pas une prédiction.== La loi oblige à publier la marge d’erreur. Les sondages électoraux sont interdits la veille et le jour du vote."
+    },
+    {
+     "type": "tableau",
+     "titre": "La question change la réponse",
+     "colonnes": [
+      "Pourquoi c’est important"
+     ],
+     "lignes": [
+      [
+       "Qui a payé le sondage ?",
+       "Il peut avoir intérêt à un résultat"
+      ],
+      [
+       "Combien de personnes ?",
+       "Avec cent réponses, l’erreur est grande"
+      ],
+      [
+       "Quels mots dans la question ?",
+       "« Aider » et « dépenser » ne font pas le même effet"
+      ],
+      [
+       "Quand ?",
+       "Juste après un drame, les réponses changent"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "Un vote en ligne avec 50 000 réponses vaut mieux qu’un sondage de 1 000 personnes.",
+     "verdict": "Faux.",
+     "texte": "Dans un vote en ligne, seuls ceux qui veulent répondent, parfois plusieurs fois. Ils ne ressemblent pas au pays. Mille personnes bien choisies donnent un résultat beaucoup plus fiable."
+    }
+   ]
+  },
+  {
+   "titre": "S’informer à l’ère du numérique",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les journalistes vérifient, recoupent et signent leurs articles. Sur les réseaux sociaux, tout le monde publie, et un [[algorithme|algorithme]] choisit ce que tu vois. ==Un algorithme montre surtout ce qui fait réagir, pas ce qui est vrai.== On finit parfois par ne voir que des gens qui pensent comme soi."
+    },
+    {
+     "type": "p",
+     "texte": "La [[désinformation|desinformation]] n’est pas une simple erreur : elle cherche à tromper. Avec l’intelligence artificielle, on fabrique en quelques secondes une fausse photo ou une fausse voix. Des pays étrangers s’en servent pour semer le doute avant une élection. En France, un service de l’État, **Viginum**, les surveille. Depuis la loi de **2018**, un juge peut faire retirer très vite une fausse information pendant une campagne."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le faux qui a tué pour de vrai",
+     "texte": "Au début du XXe siècle, un texte circule : les Protocoles des Sages de Sion. Il prétend révéler un plan des Juifs pour dominer le monde. C’est un faux, fabriqué en Russie. En 1921, un journaliste du Times prouve qu’il a été recopié en partie sur un vieux livre qui ne parlait même pas des Juifs. Pourtant, les nazis l’ont utilisé pour leur propagande. On le trouve encore sur Internet.",
+     "fiabilite": "Attesté par l’enquête du Times de Londres, en août 1921."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[complotisme|complotisme]] nourrit souvent le racisme et l’antisémitisme. ==Douter est utile quand on cherche des preuves ; le complotisme, lui, refuse les preuves.=="
+    },
+    {
+     "type": "cas",
+     "titre": "La vidéo choc",
+     "texte": "La veille des élections des délégués, une vidéo tourne dans le groupe de classe. On y voit une candidate insulter un professeur. L’image est un peu floue et la voix étrange. Déjà vingt partages.",
+     "question": "Que fais-tu ?",
+     "reponse": "Tu ne partages pas. Tu cherches la source : qui l’a publiée, quand, d’où vient-elle ? La vidéo peut avoir été fabriquée ou coupée. Tu préviens un adulte et tu soutiens la candidate visée. Diffuser un montage de quelqu’un sans son accord est puni par la loi."
+    }
+   ]
+  },
+  {
+   "titre": "Alerter",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Parfois, une personne découvre un danger que d’autres cachent. Un [[lanceur d’alerte|lanceur]] prend des risques : perdre son emploi, être attaqué en justice. ==La loi du 21 mars 2022 protège les lanceurs d’alerte contre les représailles.== Ils peuvent s’adresser à leur entreprise, à une autorité comme le **Défenseur des droits**, puis, dans certains cas, à la presse."
+    },
+    {
+     "type": "p",
+     "texte": "Les réseaux sociaux peuvent aussi porter une alerte. En **2017**, avec le mot-clé **#MeToo**, des millions de femmes racontent des violences sexuelles. Le sujet entre dans le débat, et des lois changent. Mais un réseau n’est pas un tribunal : c’est à la justice de juger, avec des preuves."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Une **opinion** se discute ; un **fait** se vérifie.",
+  "Un **sondage** est une estimation. Il faut regarder l’échantillon, la question et celui qui paie.",
+  "La **désinformation** cherche à tromper ; l’IA la rend plus facile. Vérifie la **source** avant de partager.",
+  "Les **lanceurs d’alerte**, comme Irène Frachon, sont protégés par la loi de 2022."
+ ],
+ "quiz": [
+  {
+   "question": "Laquelle de ces phrases est un fait ?",
+   "reponses": [
+    "Paris est la plus belle ville",
+    "La tour Eiffel a été inaugurée en 1889",
+    "Les musées sont ennuyeux"
+   ],
+   "bonne": 1,
+   "explication": "On peut le vérifier. Les autres sont des opinions."
+  },
+  {
+   "question": "Que faut-il pour qu’un sondage soit fiable ?",
+   "reponses": [
+    "Un échantillon qui ressemble à la population",
+    "Le plus de réponses possible",
+    "Des questions drôles"
+   ],
+   "bonne": 0,
+   "explication": "Mille personnes bien choisies suffisent souvent."
+  },
+  {
+   "question": "Qui est Irène Frachon ?",
+   "reponses": [
+    "Une journaliste du Times",
+    "Une ministre",
+    "Une médecin lanceuse d’alerte"
+   ],
+   "bonne": 2,
+   "explication": "Elle a révélé les dangers du Mediator."
+  },
+  {
+   "question": "Que faire devant une image choquante sans source ?",
+   "reponses": [
+    "La partager vite",
+    "Chercher d’où elle vient avant tout",
+    "L’envoyer seulement à ses amis"
+   ],
+   "bonne": 1,
+   "explication": "Partager, même à peu de gens, propage le faux."
+  }
+ ],
+ "ecrire": "Choisis une information vue cette semaine. En dix lignes, explique qui la publie, quelles preuves sont données, et si tu la trouves fiable. Sépare bien les faits et ton opinion.",
+ "evenements": [],
+ "sources": [
+  "Programme d’enseignement moral et civique (BO n° 24 du 13 juin 2024), classe de troisième : « Faire vivre la démocratie ».",
+  "Livret Éduscol d’enseignement moral et civique, classe de troisième.",
+  "Lois du 19 juillet 1977, du 22 décembre 2018 et du 21 mars 2022 (Légifrance).",
+  "Tribunal judiciaire de Paris, 29 mars 2021, et cour d’appel de Paris, 20 décembre 2023 (affaire du Mediator).",
+  "Viginum, service de vigilance contre les ingérences numériques étrangères.",
+  "Le cas de la vidéo est inventé."
+ ]
+}

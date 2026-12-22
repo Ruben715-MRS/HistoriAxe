@@ -1,0 +1,228 @@
+{
+ "id": "amenager",
+ "classe": "3e",
+ "matiere": "geographie",
+ "theme": "Pourquoi et comment aménager le territoire ?",
+ "titre": "Aménager pour répondre aux inégalités entre territoires",
+ "resume": "Une ligne de train, un hôpital, un parc : aménager, c’est choisir. Et chacun n’a pas le même avis.",
+ "question": "Comment réduire les inégalités entre les territoires ?",
+ "accroche": "**Sud-Ouest, un jour de réunion publique**. Sur l’estrade, une carte montre le tracé d’une ligne à grande vitesse : Toulouse à un peu plus de trois heures de Paris. Dans la salle, une étudiante applaudit. Un viticulteur se lève : la ligne traversera ses vignes. Une élue demande qui va payer les 14 milliards d’euros. Qui a raison ?",
+ "mots": {
+  "amenager": {
+   "mot": "Aménager",
+   "def": "Transformer un territoire pour répondre aux besoins de ceux qui y vivent."
+  },
+  "collectivite": {
+   "mot": "Collectivités territoriales",
+   "def": "Communes, départements et régions, dirigés par des élus."
+  },
+  "inegalite": {
+   "mot": "Inégalités territoriales",
+   "def": "Différences de richesse, d’emploi ou de services entre des lieux."
+  },
+  "decentralisation": {
+   "mot": "Décentralisation",
+   "def": "Transfert de pouvoirs de l’État aux communes, départements et régions, depuis 1982."
+  },
+  "lgv": {
+   "mot": "LGV",
+   "def": "Ligne à grande vitesse, où les trains roulent à environ 300 km/h."
+  },
+  "feder": {
+   "mot": "FEDER",
+   "def": "Fonds de l’Union européenne qui aide les régions, surtout les moins riches."
+  },
+  "concertation": {
+   "mot": "Concertation",
+   "def": "Échange organisé avec les habitants avant de décider."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1963",
+   "texte": "L’État crée une agence de l’aménagement du territoire"
+  },
+  {
+   "date": "1981",
+   "texte": "Première ligne à grande vitesse, entre Paris et Lyon"
+  },
+  {
+   "date": "1982",
+   "texte": "Lois de décentralisation"
+  },
+  {
+   "date": "2016",
+   "texte": "Passage de 22 à 13 régions en métropole"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Pourquoi aménager ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les territoires n’ont pas tous les mêmes chances. En Seine-Saint-Denis, plus d’un habitant sur quatre vit sous le seuil de pauvreté. Dans la Meuse, on manque de médecins. Outre-mer, le chômage est plus élevé. ==Aménager le territoire sert à réduire les inégalités, mais aussi à rendre le pays plus compétitif.== Ces deux buts s’opposent parfois : faut-il aider les plus fragiles, ou renforcer les plus dynamiques ? [[Aménager|amenager]], c’est donc un choix politique."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Paris a toujours dominé le reste du pays.",
+     "verdict": "Exagéré.",
+     "texte": "Paris concentre beaucoup de pouvoirs depuis les rois. Mais en 1947, un livre célèbre du géographe Jean-François Gravier, Paris et le désert français, en a fait un problème national. Depuis, l’État a aidé d’autres grandes villes, créé des villes nouvelles et déplacé des administrations."
+    },
+    {
+     "type": "p",
+     "texte": "Les [[inégalités territoriales|inegalite]] existent à toutes les échelles : entre les régions, entre une ville et sa banlieue, entre deux quartiers."
+    }
+   ]
+  },
+  {
+   "titre": "Qui décide, qui paie ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Longtemps, l’État a presque tout décidé. Depuis la [[décentralisation|decentralisation]] de **1982**, les [[collectivités territoriales|collectivite]] ont de vrais pouvoirs. ==Aujourd’hui, un grand aménagement réunit l’État, les régions, les communes, l’Union européenne et des entreprises.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Qui s’occupe de quoi ?",
+     "colonnes": [
+      "Quelques exemples"
+     ],
+     "lignes": [
+      [
+       "Commune",
+       "Écoles, permis de construire, équipements sportifs"
+      ],
+      [
+       "Département",
+       "Collèges, aide sociale, routes départementales"
+      ],
+      [
+       "Région",
+       "Lycées, trains régionaux, aide aux entreprises"
+      ],
+      [
+       "État",
+       "Universités, grands axes, sécurité"
+      ],
+      [
+       "Union européenne",
+       "Aides aux régions, comme le FEDER"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La France compte **18 régions** : 13 dans l’Hexagone, avec la Corse, et 5 outre-mer. En 2016, on a fusionné plusieurs régions pour les rendre plus fortes en Europe. Le [[FEDER|feder]] complète leur budget."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Cinq noms pour une région",
+     "texte": "En 2016, il faut baptiser les nouvelles régions. Dans le Nord, des lycéens choisissent « Hauts-de-France ». Sur Internet, on se moque : le point le plus haut n’y dépasse pas 300 mètres ! Dans le Sud, plus de 200 000 personnes votent, et « Occitanie » arrive en tête devant quatre autres noms.",
+     "fiabilite": "Attesté par les conseils régionaux."
+    }
+   ]
+  },
+  {
+   "titre": "Relier, partager, débattre",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Des lignes à grande vitesse en étoile",
+     "src": "assets/lecons/3e/amenagement.svg",
+     "alt": "Carte. Les lignes à grande vitesse partent de Paris vers Lille, Strasbourg, Lyon, Marseille, Rennes et Bordeaux. Bordeaux-Toulouse et Lyon-Turin sont en projet ou en travaux. Clermont-Ferrand n’est pas reliée.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Tracés simplifiés.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "Lignes à grande vitesse en service"
+      },
+      {
+       "couleur": "#B4531A",
+       "texte": "Pointillés : en projet ou en travaux"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi parle-t-on d’un réseau en étoile ?",
+       "Presque toutes les lignes partent de Paris. Il est parfois plus rapide de passer par la capitale."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "La [[LGV|lgv]] rapproche les métropoles. ==Un train rapide avantage les villes où il s’arrête, mais peut isoler davantage celles qu’il évite.== C’est pourquoi on aménage aussi les petites lignes. En Île-de-France, le **Grand Paris Express** relie les banlieues entre elles, sans passer par le centre : environ 200 kilomètres de métro et 68 gares."
+    },
+    {
+     "type": "cas",
+     "titre": "À toi de décider : la friche",
+     "texte": "Une usine a fermé au bord de la rivière. Le terrain est à la mairie. Une entreprise propose un entrepôt et 80 emplois. Des habitants veulent un parc. Le bailleur social veut 60 logements. Le sol est pollué et une partie est inondable.",
+     "question": "Comment choisir un projet juste et durable ?",
+     "reponse": "On commence par la concertation et par une étude des risques. On ne construit pas de logements en zone inondable : un parc y a sa place. Le reste, une fois dépollué, peut accueillir des logements et des activités. L’important est de peser les besoins, le coût, l’environnement, et de dire pourquoi on a choisi."
+    },
+    {
+     "type": "p",
+     "texte": "La [[concertation|concertation]] n’efface pas les conflits, mais elle permet à chacun de se faire entendre. C’est aussi le rôle de l’enquête publique, ouverte à tous."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Aménager**, c’est transformer un territoire pour mieux y vivre et réduire les **inégalités**.",
+  "L’**État**, les **collectivités**, l’**Union européenne** et des entreprises décident et paient ensemble.",
+  "La France a **18 régions** : 13 dans l’Hexagone et 5 outre-mer.",
+  "Un aménagement peut créer des **conflits** : il faut débattre et chercher un compromis."
+ ],
+ "quiz": [
+  {
+   "question": "Quand commence la décentralisation ?",
+   "reponses": [
+    "En 1789",
+    "En 1982",
+    "En 2016"
+   ],
+   "bonne": 1,
+   "explication": "Des pouvoirs passent de l’État aux élus locaux."
+  },
+  {
+   "question": "Qui s’occupe des lycées ?",
+   "reponses": [
+    "La région",
+    "La commune",
+    "L’Union européenne"
+   ],
+   "bonne": 0,
+   "explication": "Les collèges dépendent du département."
+  },
+  {
+   "question": "Quel est l’inconvénient possible d’une LGV ?",
+   "reponses": [
+    "Elle est trop lente",
+    "Elle ne transporte personne",
+    "Elle isole les villes où elle ne s’arrête pas"
+   ],
+   "bonne": 2,
+   "explication": "Une ville proche peut paraître plus loin qu’une métropole éloignée."
+  },
+  {
+   "question": "Combien de régions compte la France ?",
+   "reponses": [
+    "13",
+    "18",
+    "101"
+   ],
+   "bonne": 1,
+   "explication": "101, c’est le nombre de départements."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : présente un aménagement étudié. Dis où il se trouve, à quoi il sert, qui le décide et le paie, et quels conflits il provoque.",
+ "evenements": [],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Pourquoi et comment aménager le territoire ? ».",
+  "Insee, taux de pauvreté par département.",
+  "Société des grands projets, Grand Paris Express.",
+  "SNCF Réseau, Grand projet ferroviaire du Sud-Ouest.",
+  "La scène d’ouverture et le cas de la friche sont inventés à partir de situations réelles."
+ ]
+}

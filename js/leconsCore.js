@@ -29,7 +29,7 @@
     var MATIERES = ['histoire', 'geographie', 'emc'];
     var BLOCK_TYPES = ['p', 'figure', 'anecdote', 'idee', 'cas', 'citation', 'tableau', 'barres'];
     // Les classes qui ont des leçons : le thème de l'app dont la carte ouvre l'écran de la classe.
-    var CLASSES = { thm_5e: '5e', thm_4e: '4e' };
+    var CLASSES = { thm_5e: '5e', thm_4e: '4e', thm_3e: '3e' };
 
     // Les marques, de la plus englobante à la plus petite : un surlignage peut contenir du gras et des mots définis.
     var MARKS = [

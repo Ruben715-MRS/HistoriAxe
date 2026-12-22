@@ -104,3 +104,16 @@ test('la classe de 4e a ses leçons : elles s\'ouvrent avec leurs cartes, et le 
     await expect(page.locator('#screen-classe')).toBeVisible();
     await expect(page.locator('#screen-classe')).toContainText('4ᵉ');
 });
+
+test('la classe de 3e a ses leçons : elles s\'ouvrent avec leurs cartes, et le retour ramène à la bonne classe', async ({ page }) => {
+    await ouvrirClasse(page, 'thm_3e', 'Classe de 3ᵉ');
+    await expect(page.locator('.lecon-row')).toHaveCount(11);
+    await page.locator('#classe-tab-geographie').click();
+    await expect(page.locator('.lecon-row')).toHaveCount(7);
+    await page.locator('.lecon-row').first().getByRole('button', { name: /^Lire/ }).click();
+    await expect(page.locator('#screen-lecon')).toBeVisible();
+    await expect(page.locator('#screen-lecon img[src*="lecons/3e/"]').first()).toBeVisible();
+    await page.locator('#screen-lecon .lecon-bar-btn').first().click();
+    await expect(page.locator('#screen-classe')).toBeVisible();
+    await expect(page.locator('#screen-classe')).toContainText('3ᵉ');
+});

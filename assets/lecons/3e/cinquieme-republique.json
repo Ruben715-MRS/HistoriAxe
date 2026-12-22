@@ -1,0 +1,234 @@
+{
+ "id": "cinquieme-republique",
+ "classe": "3e",
+ "matiere": "histoire",
+ "theme": "Françaises et Français dans une République repensée",
+ "titre": "La Ve République, de la République gaullienne à l’alternance et à la cohabitation",
+ "resume": "En 1958, une crise amène de Gaulle au pouvoir. Il fait adopter une nouvelle Constitution, toujours en vigueur.",
+ "question": "Comment la Ve République a-t-elle résisté au temps et aux changements de majorité ?",
+ "accroche": "**Alger, 13 mai 1958**. Une foule de partisans de l’Algérie française envahit le bâtiment du gouvernement. Des généraux prennent la tête du mouvement. À Paris, on craint un coup d’État. La IVe République a déjà usé plus de vingt gouvernements en douze ans. Beaucoup se tournent vers un homme retiré dans son village : **Charles de Gaulle**, 67 ans.",
+ "image": {
+  "src": "assets/portraits/pan_fr_degaulle.jpg",
+  "alt": "Photographie : Charles de Gaulle en uniforme et képi, vers 1942"
+ },
+ "mots": {
+  "instabilite": {
+   "mot": "Instabilité",
+   "def": "Fait de changer sans cesse : ici, des gouvernements renversés tous les six mois environ."
+  },
+  "suffrage": {
+   "mot": "Suffrage universel direct",
+   "def": "Vote où tous les citoyens adultes choisissent eux-mêmes leur élu."
+  },
+  "alternance": {
+   "mot": "Alternance",
+   "def": "Arrivée au pouvoir d’un camp politique qui était dans l’opposition."
+  },
+  "cohabitation": {
+   "mot": "Cohabitation",
+   "def": "Situation où le président et le Premier ministre viennent de camps opposés."
+  },
+  "dissoudre": {
+   "mot": "Dissoudre",
+   "def": "Mettre fin au mandat de l’Assemblée, ce qui provoque de nouvelles élections."
+  },
+  "quinquennat": {
+   "mot": "Quinquennat",
+   "def": "Mandat de cinq ans. Le septennat, lui, durait sept ans."
+  },
+  "decentralisation": {
+   "mot": "Décentralisation",
+   "def": "Transfert de pouvoirs de l’État aux communes, aux départements et aux régions."
+  }
+ },
+ "reperes": [
+  {
+   "date": "4 octobre 1958",
+   "texte": "Constitution de la Ve République"
+  },
+  {
+   "date": "1962",
+   "texte": "Élection du président au suffrage universel direct"
+  },
+  {
+   "date": "1969",
+   "texte": "Démission de de Gaulle ; élection de Pompidou"
+  },
+  {
+   "date": "1974",
+   "texte": "Giscard d’Estaing élu ; majorité à 18 ans"
+  },
+  {
+   "date": "10 mai 1981",
+   "texte": "Élection de François Mitterrand"
+  },
+  {
+   "date": "1986",
+   "texte": "Première cohabitation"
+  },
+  {
+   "date": "1995",
+   "texte": "Élection de Jacques Chirac"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "La République du général de Gaulle",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Rappelé au pouvoir, de Gaulle veut en finir avec l’[[instabilité|instabilite]]. ==La Constitution de 1958 renforce le pouvoir du président de la République.== Huit votants sur dix l’approuvent par référendum. Le président nomme le Premier ministre, peut [[dissoudre|dissoudre]] l’Assemblée et consulter le peuple."
+    },
+    {
+     "type": "p",
+     "texte": "En **1962**, de Gaulle échappe de peu à un attentat. Il propose alors que le président soit élu au [[suffrage universel direct|suffrage]]. Les Français acceptent. ==Depuis 1962, le président tire sa force du vote direct des citoyens.== De Gaulle mène une politique d’indépendance : arme nucléaire française, distance avec les États-Unis, réconciliation avec l’Allemagne."
+    },
+    {
+     "type": "figure",
+     "titre": "Qui fait quoi dans la Ve République ?",
+     "src": "assets/lecons/3e/institutions.svg",
+     "alt": "Schéma. Le peuple élit le président et l’Assemblée nationale. Le président nomme le Premier ministre et peut dissoudre l’Assemblée. L’Assemblée peut renverser le gouvernement. Le Conseil constitutionnel contrôle les lois.",
+     "credit": "Schéma : HistoriAxe.",
+     "legende": "Les sénateurs sont élus par des élus locaux surtout, pas directement par les citoyens.",
+     "questions": [
+      [
+       "Qui peut renverser le gouvernement ?",
+       "L’Assemblée nationale, par une motion de censure."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Des présidents, des réformes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Affaibli par la crise de **mai 1968**, de Gaulle perd un référendum en avril **1969** et démissionne le lendemain. **Georges Pompidou** lui succède et continue de moderniser le pays. En **1974**, **Valéry Giscard d’Estaing** est élu à 48 ans. ==En 1974, la majorité passe de 21 à 18 ans : plus de deux millions de jeunes peuvent voter.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le monopole du cœur",
+     "texte": "Le 10 mai 1974, plus de vingt millions de Français regardent un débat à la télévision : le premier entre deux finalistes d’une présidentielle. Mitterrand parle de justice sociale. Giscard répond : « Vous n’avez pas, monsieur Mitterrand, le monopole du cœur. » Il gagne neuf jours plus tard, avec 50,8 % des voix. Beaucoup pensent que cette phrase a compté.",
+     "fiabilite": "Attesté : le débat a été filmé. Son effet sur le vote ne se mesure pas."
+    },
+    {
+     "type": "figure",
+     "titre": "Les présidents de la Ve République",
+     "src": "assets/lecons/3e/presidents.svg",
+     "alt": "Frise verticale. Huit présidents se succèdent depuis 1959 : de Gaulle, Pompidou, Giscard d’Estaing, Mitterrand, Chirac, Sarkozy, Hollande, Macron. Trois cohabitations : 1986-1988, 1993-1995 et 1997-2002.",
+     "credit": "Frise : HistoriAxe.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "Droite"
+      },
+      {
+       "couleur": "#8CA6D1",
+       "texte": "Centre"
+      },
+      {
+       "couleur": "#C4766D",
+       "texte": "Gauche"
+      },
+      {
+       "couleur": "#1F2933",
+       "texte": "Barre noire : cohabitation (dates à droite)"
+      }
+     ],
+     "questions": [
+      [
+       "Quel président a exercé le plus longtemps ?",
+       "François Mitterrand : quatorze ans, soit deux septennats."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "L’alternance et la cohabitation",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **10 mai 1981**, le socialiste **François Mitterrand** est élu. ==En 1981, la gauche arrive au pouvoir pour la première fois sous la Ve République : c’est l’alternance.== Cette [[alternance|alternance]] apporte de grandes réformes : abolition de la peine de mort, défendue par le ministre **Robert Badinter**, retraite à 60 ans, cinquième semaine de congés payés, [[décentralisation|decentralisation]]."
+    },
+    {
+     "type": "p",
+     "texte": "En **1986**, la droite gagne les élections législatives. Mitterrand nomme donc son adversaire **Jacques Chirac** Premier ministre. ==Pendant une cohabitation, le Premier ministre dirige la politique du pays, et le président garde surtout la défense et la diplomatie.== La [[cohabitation|cohabitation]] se reproduit deux fois. En **1995**, Chirac devient à son tour président. En 2000, les Français choisissent le [[quinquennat|quinquennat]]."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le président français peut tout décider.",
+     "verdict": "Faux.",
+     "texte": "Il ne vote pas les lois : c’est le Parlement. Sans majorité à l’Assemblée, son pouvoir est très réduit. Les cohabitations l’ont montré, et aussi les Assemblées sans majorité élues depuis 2022."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La **Ve République** naît en **1958**, en pleine guerre d’Algérie. Elle donne un rôle fort au président.",
+  "Depuis la réforme de **1962**, le président est élu au **suffrage universel direct**.",
+  "En **1981**, François Mitterrand permet la première **alternance** à gauche.",
+  "Il y a **cohabitation** quand le président et le Premier ministre sont de camps opposés : 1986, 1993, 1997."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle crise provoque la naissance de la Ve République ?",
+   "reponses": [
+    "La guerre d’Algérie",
+    "Mai 68",
+    "La crise de 1929"
+   ],
+   "bonne": 0,
+   "explication": "Le 13 mai 1958, une émeute éclate à Alger."
+  },
+  {
+   "question": "Que change le référendum de 1962 ?",
+   "reponses": [
+    "L’âge de la majorité",
+    "L’élection du président au suffrage direct",
+    "La durée du mandat"
+   ],
+   "bonne": 1,
+   "explication": "La première élection de ce type a lieu en 1965."
+  },
+  {
+   "question": "Qui est élu président le 10 mai 1981 ?",
+   "reponses": [
+    "Jacques Chirac",
+    "Georges Pompidou",
+    "François Mitterrand"
+   ],
+   "bonne": 2,
+   "explication": "C’est la première victoire de la gauche sous la Ve République."
+  },
+  {
+   "question": "Qu’est-ce qu’une cohabitation ?",
+   "reponses": [
+    "Deux présidents en même temps",
+    "Un président et un Premier ministre de camps opposés",
+    "Une alliance entre deux pays"
+   ],
+   "bonne": 1,
+   "explication": "La première a lieu de 1986 à 1988."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : montre comment la Ve République a évolué entre 1958 et 1995. Emploie les mots « suffrage universel direct », « alternance » et « cohabitation ».",
+ "evenements": [
+  "3e_25",
+  "3e_27",
+  "3e_30",
+  "3e_34",
+  "3e_45",
+  "3e_46",
+  "3e_48",
+  "3e_49"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Françaises et Français dans une République repensée ».",
+  "Constitution du 4 octobre 1958 (Légifrance).",
+  "Débat télévisé du 10 mai 1974 (INA).",
+  "Image d’ouverture : Charles de Gaulle vers 1942, Office of War Information (domaine public)."
+ ]
+}

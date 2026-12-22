@@ -1,0 +1,254 @@
+{
+ "id": "entre-deux-guerres",
+ "classe": "3e",
+ "matiere": "histoire",
+ "theme": "L’Europe, un théâtre majeur des guerres totales (1914-1945)",
+ "titre": "Démocraties fragilisées et régimes totalitaires",
+ "resume": "Après 1918, l’Europe rêve de paix. Vingt ans plus tard, des dictatures la mènent vers une nouvelle guerre.",
+ "question": "Pourquoi la démocratie recule-t-elle en Europe entre les deux guerres ?",
+ "accroche": "**Berlin, 30 janvier 1933**. À la nuit tombée, des milliers d’hommes en uniforme défilent avec des torches sous les fenêtres du nouveau chancelier. **Adolf Hitler** n’a pas pris le pouvoir par les armes : le président vient de le nommer, selon les règles. En moins de six mois, il n’y aura plus en Allemagne ni partis, ni syndicats, ni presse libre.",
+ "image": {
+  "src": "assets/portraits/pan_fr_blum.jpg",
+  "alt": "Photographie : Léon Blum, chapeau noir à large bord, lunettes rondes et moustache, dans les années 1930"
+ },
+ "mots": {
+  "sdn": {
+   "mot": "Société des Nations",
+   "def": "Organisation créée en 1920 pour régler les conflits entre États sans faire la guerre. On dit aussi SDN."
+  },
+  "totalitaire": {
+   "mot": "Régime totalitaire",
+   "def": "Dictature à parti unique qui veut contrôler toute la société, jusqu’à la vie privée et aux idées de chacun."
+  },
+  "communisme": {
+   "mot": "Communisme",
+   "def": "Projet d’une société sans classes sociales, où les usines et les terres appartiennent à tous."
+  },
+  "collectivisation": {
+   "mot": "Collectivisation",
+   "def": "Mise en commun forcée des terres, des bêtes et des outils, sous le contrôle de l’État."
+  },
+  "goulag": {
+   "mot": "Goulag",
+   "def": "Système de camps de travail forcé en Union soviétique."
+  },
+  "nazisme": {
+   "mot": "Nazisme",
+   "def": "Idéologie de Hitler. Elle affirme à tort qu’il existe des « races » supérieures et veut exclure, puis éliminer, les autres."
+  },
+  "antisemitisme": {
+   "mot": "Antisémitisme",
+   "def": "Haine des Juifs."
+  },
+  "krach": {
+   "mot": "Krach",
+   "def": "Effondrement brutal des prix à la Bourse."
+  },
+  "fascisme": {
+   "mot": "Fascisme",
+   "def": "Régime de Mussolini en Italie : un chef, un parti, l’obéissance et la violence contre les opposants."
+  }
+ },
+ "reperes": [
+  {
+   "date": "28 juin 1919",
+   "texte": "Traité de Versailles"
+  },
+  {
+   "date": "1924",
+   "texte": "Mort de Lénine ; Staline commence à s’imposer"
+  },
+  {
+   "date": "Octobre 1929",
+   "texte": "Krach de Wall Street, à New York"
+  },
+  {
+   "date": "30 janvier 1933",
+   "texte": "Hitler devient chancelier"
+  },
+  {
+   "date": "1936",
+   "texte": "Victoire du Front populaire"
+  },
+  {
+   "date": "Septembre 1938",
+   "texte": "Accords de Munich"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "La paix, puis la crise",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **traité de Versailles** punit l’Allemagne. Elle perd des territoires, doit payer de lourdes réparations et réduire son armée. Beaucoup d’Allemands le vivent comme une humiliation. ==La Société des Nations est créée en 1920 pour empêcher une nouvelle guerre, mais elle n’a pas d’armée.== Dans les années 1920, les ministres **Aristide Briand** et **Gustav Stresemann** rapprochent la France et l’Allemagne. Leur travail, soutenu par la [[SDN|sdn]], leur vaut le prix Nobel de la paix."
+    },
+    {
+     "type": "p",
+     "texte": "En **octobre 1929**, le [[krach|krach]] de la Bourse de New York ouvre une crise mondiale. Des banques ferment, des usines s’arrêtent. En Allemagne, le chômage explose, et les partis qui promettent un chef fort gagnent des voix."
+    },
+    {
+     "type": "barres",
+     "titre": "Le nombre de chômeurs en Allemagne",
+     "lignes": [
+      {
+       "nom": "1928",
+       "valeur": 1.4
+      },
+      {
+       "nom": "1930",
+       "valeur": 3.1
+      },
+      {
+       "nom": "1932",
+       "valeur": 5.6
+      },
+      {
+       "nom": "1936",
+       "valeur": 1.6
+      }
+     ],
+     "source": "Statistiques allemandes, moyennes annuelles arrondies. Le recul après 1933 vient en partie du réarmement.",
+     "unite": "En millions"
+    }
+   ]
+  },
+  {
+   "titre": "Deux régimes totalitaires",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En Russie, devenue l’**URSS** en 1922, **Staline** s’impose après la mort de Lénine en 1924. Au nom du [[communisme|communisme]], il lance la [[collectivisation|collectivisation]] des terres. Ceux qui résistent sont déportés. En 1932 et 1933, une famine provoquée par cette politique tue des millions de personnes, surtout en Ukraine. ==Sous Staline, le Parti communiste contrôle l’économie, l’information et la vie de chacun par la terreur.== En 1937 et 1938, environ 750 000 personnes sont exécutées. Des millions d’autres passent par le [[goulag|goulag]]."
+    },
+    {
+     "type": "p",
+     "texte": "En Allemagne, Hitler installe le [[nazisme|nazisme]]. Les opposants sont enfermés dans des camps de concentration dès 1933. La jeunesse est enrôlée. ==Le régime nazi repose sur le racisme et sur l’antisémitisme.== En **1935**, les **lois de Nuremberg** retirent aux Juifs leur citoyenneté. Dans la nuit du 9 au 10 novembre 1938, des synagogues et des magasins juifs sont détruits dans tout le pays. Cet [[antisémitisme|antisemitisme]] d’État prépare le pire."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux régimes, des méthodes proches",
+     "colonnes": [
+      "URSS de Staline",
+      "Allemagne de Hitler"
+     ],
+     "lignes": [
+      [
+       "But annoncé",
+       "Une société sans classes",
+       "Une « race » dominante"
+      ],
+      [
+       "Parti unique",
+       "Parti communiste",
+       "Parti nazi"
+      ],
+      [
+       "Police politique",
+       "NKVD",
+       "Gestapo et SS"
+      ],
+      [
+       "Économie",
+       "Dirigée par l’État",
+       "Privée, tournée vers la guerre"
+      ],
+      [
+       "Principales victimes",
+       "Paysans, opposants, minorités, membres du Parti",
+       "Juifs, Tsiganes, handicapés, opposants"
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "L’homme qui disparaît de la photo",
+     "texte": "Vers 1937, Staline pose au bord d’un canal avec Nikolaï Iejov, le chef de sa police. En 1940, Iejov est exécuté à son tour. On publie alors la même photo sans lui : à sa place, il n’y a plus que de l’eau. Un [[régime totalitaire|totalitaire]] veut aussi contrôler le passé.",
+     "fiabilite": "Attesté : les deux versions de la photographie existent."
+    }
+   ]
+  },
+  {
+   "titre": "La France du Front populaire, l’Europe vers la guerre",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’Italie vit sous le [[fascisme|fascisme]] de **Mussolini** depuis 1922. En France, la crise nourrit aussi la violence : le **6 février 1934**, une manifestation contre les députés fait une quinzaine de morts à Paris. Les partis de gauche s’unissent alors pour défendre la République. ==En 1936, le Front populaire de Léon Blum gagne les élections et crée les congés payés.== Les salariés obtiennent deux semaines de vacances et la semaine de 40 heures. Trois femmes entrent au gouvernement, alors que les Françaises ne votent pas encore."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Hitler a été élu président par les Allemands.",
+     "verdict": "Faux.",
+     "texte": "Il s’est présenté en 1932 et a été battu. Son parti est le premier du pays, mais n’a jamais eu la majorité lors d’élections libres. C’est le président Hindenburg qui le nomme chancelier, poussé par des hommes politiques qui croyaient pouvoir le contrôler."
+    },
+    {
+     "type": "p",
+     "texte": "Hitler réarme, annexe l’Autriche en mars 1938, puis réclame une partie de la Tchécoslovaquie. À **Munich**, en septembre, la France et le Royaume-Uni cèdent pour éviter la guerre. ==Les accords de Munich n’arrêtent pas Hitler : il occupe Prague six mois plus tard.== Le **23 août 1939**, il signe un pacte avec Staline. La voie est libre pour attaquer la Pologne."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Le **traité de Versailles (1919)** et la **crise de 1929** fragilisent les démocraties.",
+  "L’**URSS de Staline** et l’**Allemagne nazie** sont des régimes totalitaires : parti unique, propagande, terreur.",
+  "Le nazisme est **raciste et antisémite** : lois de Nuremberg en 1935.",
+  "En France, le **Front populaire (1936)** défend la République et crée les congés payés."
+ ],
+ "quiz": [
+  {
+   "question": "Quand Hitler devient-il chancelier ?",
+   "reponses": [
+    "1919",
+    "1933",
+    "1939"
+   ],
+   "bonne": 1,
+   "explication": "Il est nommé le 30 janvier 1933."
+  },
+  {
+   "question": "Qu’est-ce que la collectivisation ?",
+   "reponses": [
+    "Une collecte pour les pauvres",
+    "Une loi sur les congés",
+    "La mise en commun forcée des terres"
+   ],
+   "bonne": 2,
+   "explication": "Staline l’impose aux paysans soviétiques."
+  },
+  {
+   "question": "Que crée le Front populaire en 1936 ?",
+   "reponses": [
+    "Deux semaines de congés payés",
+    "Le droit de vote des femmes",
+    "La Société des Nations"
+   ],
+   "bonne": 0,
+   "explication": "Avec la semaine de 40 heures."
+  },
+  {
+   "question": "Que se passe-t-il à Munich en 1938 ?",
+   "reponses": [
+    "Hitler perd les élections",
+    "La France et le Royaume-Uni cèdent à Hitler",
+    "Staline et Hitler signent un pacte"
+   ],
+   "bonne": 1,
+   "explication": "Ils acceptent le démembrement de la Tchécoslovaquie."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : montre que l’Allemagne nazie ou l’URSS de Staline est un régime totalitaire. Parle du chef, du parti unique, de la propagande et de la terreur.",
+ "evenements": [
+  "3e_4",
+  "3e_7",
+  "3e_8",
+  "3e_9",
+  "3e_10",
+  "3e_11",
+  "3e_39"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « L’Europe, un théâtre majeur des guerres totales (1914-1945) ».",
+  "David King, Le Commissaire disparaît, 2005 (les photographies retouchées sous Staline).",
+  "Image d’ouverture : Léon Blum, photographie de presse Keystone (domaine public)."
+ ]
+}

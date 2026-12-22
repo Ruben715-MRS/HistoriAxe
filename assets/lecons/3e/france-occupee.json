@@ -1,0 +1,220 @@
+{
+ "id": "france-occupee",
+ "classe": "3e",
+ "matiere": "histoire",
+ "theme": "L’Europe, un théâtre majeur des guerres totales (1914-1945)",
+ "titre": "La France défaite et occupée : Vichy, collaboration, Résistance",
+ "resume": "En 1940, la France est battue. Pétain choisit la collaboration ; d’autres continuent le combat.",
+ "question": "Quels choix font les Français face à la défaite et à l’occupation ?",
+ "accroche": "**16 juin 1944**, près de Lyon. Des soldats allemands font descendre des prisonniers d’un camion, dans un pré, et les fusillent. Parmi eux, un homme de 57 ans, en lunettes : **Marc Bloch**, l’un des plus grands historiens de son temps. Il était juif, et Vichy l’avait chassé de son poste avant de l’y rappeler par exception. Il était entré dans la Résistance. Depuis le **23 juin 2026**, il repose au Panthéon.",
+ "image": {
+  "src": "assets/portraits/pan_fr_marcbloch.jpg",
+  "alt": "Photographie : Marc Bloch, lunettes rondes et petite moustache, en costume"
+ },
+ "mots": {
+  "exode": {
+   "mot": "Exode",
+   "def": "Fuite de millions de civils sur les routes, en mai et juin 1940, devant l’armée allemande."
+  },
+  "demarcation": {
+   "mot": "Ligne de démarcation",
+   "def": "Limite entre la zone occupée et la zone dite libre. Il faut un laissez-passer pour la franchir."
+  },
+  "vichy": {
+   "mot": "Régime de Vichy",
+   "def": "Régime autoritaire dirigé par le maréchal Pétain, de 1940 à 1944, installé dans la ville de Vichy."
+  },
+  "collaboration": {
+   "mot": "Collaboration",
+   "def": "Politique d’entente et d’aide à l’occupant allemand."
+  },
+  "rafle": {
+   "mot": "Rafle",
+   "def": "Arrestation massive et par surprise de personnes, faite par la police."
+  },
+  "resistance": {
+   "mot": "Résistance",
+   "def": "Ensemble de ceux qui luttent contre l’occupant et contre Vichy, en France ou à l’étranger."
+  },
+  "maquis": {
+   "mot": "Maquis",
+   "def": "Lieu isolé, forêt ou montagne, où se cachent des résistants armés."
+  },
+  "sto": {
+   "mot": "STO",
+   "def": "Service du travail obligatoire : à partir de 1943, de jeunes Français sont envoyés de force travailler en Allemagne."
+  }
+ },
+ "reperes": [
+  {
+   "date": "18 juin 1940",
+   "texte": "Appel du général de Gaulle"
+  },
+  {
+   "date": "22 juin 1940",
+   "texte": "Armistice avec l’Allemagne"
+  },
+  {
+   "date": "10 juillet 1940",
+   "texte": "Pétain reçoit les pleins pouvoirs"
+  },
+  {
+   "date": "16 et 17 juillet 1942",
+   "texte": "Rafle du Vél’ d’Hiv"
+  },
+  {
+   "date": "27 mai 1943",
+   "texte": "Première réunion du Conseil national de la Résistance"
+  },
+  {
+   "date": "25 août 1944",
+   "texte": "Libération de Paris"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Le choc de la défaite",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **mai 1940**, l’armée allemande perce le front dans les Ardennes. Des millions de civils fuient : c’est l’[[exode|exode]]. Le **17 juin**, le maréchal **Pétain**, héros de Verdun âgé de 84 ans, annonce qu’il faut « cesser le combat ». Le lendemain, à la radio de Londres, le général **de Gaulle** dit l’inverse. ==Le 18 juin 1940, de Gaulle appelle les Français à continuer la guerre.=="
+    },
+    {
+     "type": "citation",
+     "texte": "Quoi qu’il arrive, la flamme de la résistance française ne doit pas s’éteindre et ne s’éteindra pas.",
+     "source": "Charles de Gaulle, appel du 18 juin 1940, BBC"
+    },
+    {
+     "type": "figure",
+     "titre": "La France coupée en deux",
+     "src": "assets/lecons/3e/france-1940.svg",
+     "alt": "Carte. Le nord et la côte atlantique sont occupés par l’armée allemande. Le sud, avec Vichy, Lyon et Marseille, forme la zone dite libre. L’Alsace et la Moselle sont annexées.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Départements d’aujourd’hui, ligne simplifiée.",
+     "cle": [
+      {
+       "couleur": "#A86F6F",
+       "texte": "Zone occupée dès juin 1940"
+      },
+      {
+       "couleur": "#C9B3D9",
+       "texte": "Zone dite libre, occupée à partir de novembre 1942"
+      },
+      {
+       "couleur": "#5B3A3A",
+       "texte": "Alsace et Moselle, annexées par l’Allemagne"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi l’Allemagne garde-t-elle la côte atlantique ?",
+       "Pour ses ports et pour préparer la guerre contre le Royaume-Uni."
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un appel que presque personne n’a entendu",
+     "texte": "Le soir du 18 juin, les Français sont sur les routes ou n’écoutent pas la BBC. Et la radio anglaise n’a pas gardé l’enregistrement ! La voix que l’on entend souvent dans les films est celle d’un autre discours, prononcé le 22 juin. L’appel s’est fait connaître par les journaux, puis par des affiches.",
+     "fiabilite": "Attesté : aucun enregistrement du 18 juin n’a été retrouvé."
+    }
+   ]
+  },
+  {
+   "titre": "Vichy : la fin de la République",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **10 juillet 1940**, députés et sénateurs donnent tous les pouvoirs à Pétain. Quatre-vingts seulement votent contre. ==Le régime de Vichy supprime la République : plus d’élections, plus de partis, plus de libertés.== La devise devient « Travail, Famille, Patrie ». Le [[régime de Vichy|vichy]] appelle cela la « Révolution nationale »."
+    },
+    {
+     "type": "p",
+     "texte": "Vichy est aussi antisémite. Dès **octobre 1940**, sans ordre allemand, il exclut les Juifs de nombreux métiers. Le même mois, Pétain serre la main de Hitler à **Montoire** et annonce la [[collaboration|collaboration]]. ==Les 16 et 17 juillet 1942, la police française arrête près de 13 000 Juifs à Paris, dont plus de 4 000 enfants.== C’est la [[rafle|rafle]] du Vél’ d’Hiv. En tout, environ 75 000 Juifs sont déportés de France ; moins de 4 000 reviennent."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Vichy a sacrifié les Juifs étrangers pour protéger les Juifs français.",
+     "verdict": "Faux.",
+     "texte": "Vichy a écrit ses propres lois contre tous les Juifs, français ou étrangers. Sa police a arrêté des enfants nés en France. Si les trois quarts des Juifs de France ont survécu, c’est surtout grâce à leurs propres efforts et à l’aide d’habitants, d’associations et de religieux. En 1995, le président Jacques Chirac a reconnu la responsabilité de l’État français."
+    }
+   ]
+  },
+  {
+   "titre": "Résister",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Résister prend mille formes : imprimer un journal, cacher une famille, aider à franchir la [[ligne de démarcation|demarcation]], saboter un train. La [[Résistance|resistance]] reste une minorité, venue de tous les milieux. Des femmes comme **Lucie Aubrac** et des étrangers comme **Missak Manouchian** y jouent un grand rôle. En 1943, le [[STO|sto]] pousse des milliers de jeunes vers les [[maquis|maquis]]."
+    },
+    {
+     "type": "p",
+     "texte": "De Londres, de Gaulle dirige la **France libre**. Il charge **Jean Moulin** d’unir les mouvements. ==Le 27 mai 1943, Jean Moulin réunit à Paris le Conseil national de la Résistance.== Arrêté en juin, il est torturé et meurt sans parler. Ce Conseil, le **CNR**, prépare un programme pour la France d’après."
+    },
+    {
+     "type": "p",
+     "texte": "En 1944, la Résistance aide les Alliés débarqués en Normandie, puis en Provence. Paris est libéré le **25 août 1944**. La République est rétablie."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "En **juin 1940**, Pétain demande l’armistice ; **de Gaulle** appelle à continuer le combat.",
+  "Le **régime de Vichy** met fin à la République, persécute les Juifs et **collabore** avec l’Allemagne nazie.",
+  "La police française participe à l’arrestation des Juifs, comme lors de la **rafle du Vél’ d’Hiv** en juillet 1942.",
+  "**Jean Moulin** unit la **Résistance** : le CNR se réunit le 27 mai 1943."
+ ],
+ "quiz": [
+  {
+   "question": "Que se passe-t-il le 10 juillet 1940 ?",
+   "reponses": [
+    "De Gaulle lance son appel",
+    "Paris est libéré",
+    "Le Parlement donne les pleins pouvoirs à Pétain"
+   ],
+   "bonne": 2,
+   "explication": "La République laisse place au régime de Vichy."
+  },
+  {
+   "question": "Qui réunit le Conseil national de la Résistance ?",
+   "reponses": [
+    "Jean Moulin",
+    "Marc Bloch",
+    "Léon Blum"
+   ],
+   "bonne": 0,
+   "explication": "Il agit au nom du général de Gaulle."
+  },
+  {
+   "question": "Qui arrête les Juifs lors de la rafle du Vél’ d’Hiv ?",
+   "reponses": [
+    "L’armée italienne",
+    "La police française",
+    "Des résistants"
+   ],
+   "bonne": 1,
+   "explication": "Elle agit sur ordre de Vichy, à la demande des Allemands."
+  },
+  {
+   "question": "Qu’est-ce que le STO ?",
+   "reponses": [
+    "Un journal clandestin",
+    "Une zone occupée",
+    "Un travail obligatoire en Allemagne"
+   ],
+   "bonne": 2,
+   "explication": "Pour y échapper, des jeunes rejoignent le maquis."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : comment des Français ont-ils résisté entre 1940 et 1944 ? Parle des actions, des personnes et de l’unité de la Résistance.",
+ "evenements": [
+  "3e_13",
+  "3e_15"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « L’Europe, un théâtre majeur des guerres totales (1914-1945) ».",
+  "Présidence de la République, cérémonie d’entrée au Panthéon de Marc Bloch, 23 juin 2026 (elysee.fr).",
+  "Mémorial de la Shoah, chiffres de la déportation des Juifs de France.",
+  "Fondation de la France libre, dossier sur l’appel du 18 juin.",
+  "Image d’ouverture : Marc Bloch, photographie d’auteur inconnu (domaine public)."
+ ]
+}

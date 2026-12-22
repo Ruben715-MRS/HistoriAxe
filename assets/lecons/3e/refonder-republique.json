@@ -1,0 +1,213 @@
+{
+ "id": "refonder-republique",
+ "classe": "3e",
+ "matiere": "histoire",
+ "theme": "Françaises et Français dans une République repensée",
+ "titre": "1944-1947 : refonder la République",
+ "resume": "La France libérée doit se reconstruire. Elle change ses institutions et invente de nouveaux droits.",
+ "question": "Comment la France libérée rend-elle la démocratie plus forte et plus juste ?",
+ "accroche": "**29 avril 1945**. Dans toute la France, des femmes font la queue devant les mairies. Certaines ont mis leur robe du dimanche, d’autres tiennent un enfant par la main. Pour la première fois de leur vie, elles glissent un bulletin dans l’urne. La guerre n’est même pas finie : des maris, des frères, des filles sont encore prisonniers ou déportés.",
+ "mots": {
+  "gprf": {
+   "mot": "Gouvernement provisoire",
+   "def": "Gouvernement dirigé par de Gaulle de 1944 à janvier 1946, puis par d’autres, avant la nouvelle Constitution."
+  },
+  "epuration": {
+   "mot": "Épuration",
+   "def": "Punition de ceux qui ont collaboré avec l’Allemagne nazie."
+  },
+  "ordonnance": {
+   "mot": "Ordonnance",
+   "def": "Texte qui a la force d’une loi, mais qui est pris par le gouvernement."
+  },
+  "secu": {
+   "mot": "Sécurité sociale",
+   "def": "Système où chacun verse une part de ses revenus, pour que tous soient aidés en cas de maladie, de vieillesse ou de naissance."
+  },
+  "nationaliser": {
+   "mot": "Nationaliser",
+   "def": "Faire passer une entreprise privée à l’État."
+  },
+  "constituante": {
+   "mot": "Assemblée constituante",
+   "def": "Assemblée élue pour écrire une Constitution."
+  },
+  "preambule": {
+   "mot": "Préambule",
+   "def": "Texte placé au début d’une Constitution, qui affirme de grands principes."
+  }
+ },
+ "reperes": [
+  {
+   "date": "15 mars 1944",
+   "texte": "Programme du Conseil national de la Résistance"
+  },
+  {
+   "date": "21 avril 1944",
+   "texte": "Les femmes obtiennent le droit de vote"
+  },
+  {
+   "date": "29 avril 1945",
+   "texte": "Les femmes votent pour la première fois"
+  },
+  {
+   "date": "4 octobre 1945",
+   "texte": "Création de la Sécurité sociale"
+  },
+  {
+   "date": "27 octobre 1946",
+   "texte": "Constitution de la IVe République"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Rétablir la République",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **août 1944**, le [[gouvernement provisoire|gprf]] du général **de Gaulle** s’installe à Paris. Le pays est épuisé : ponts détruits, villes en ruine, rationnement. Il faut aussi juger les collaborateurs. Les premières semaines, des groupes se vengent sans procès. Puis les tribunaux prennent le relais de cette [[épuration|epuration]]. ==En 1944, une ordonnance déclare nuls les textes de Vichy : la République n’a jamais cessé d’exister en droit.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Moins de pain qu’à la guerre",
+     "texte": "La Libération ne remplit pas les assiettes. En 1947, après un hiver glacial, la récolte est très mauvaise. La ration de pain tombe à 200 grammes par jour pour un adulte. C’est moins que pendant l’Occupation ! Les tickets de pain ne disparaissent qu’en 1949.",
+     "fiabilite": "Attesté par les décisions du ministère du Ravitaillement."
+    },
+    {
+     "type": "p",
+     "texte": "Les Résistants ont préparé l’avenir. Le programme du CNR, daté du **15 mars 1944**, veut une démocratie politique, mais aussi économique et sociale. Il est écrit en secret par des gens de tous bords : communistes, socialistes, démocrates-chrétiens, gaullistes."
+    }
+   ]
+  },
+  {
+   "titre": "De nouveaux droits pour tous",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les Françaises se sont battues longtemps pour voter. ==Le 21 avril 1944, une ordonnance donne aux femmes le droit de voter et d’être élues.== Prise à Alger, cette [[ordonnance|ordonnance]] s’applique dès avril 1945. En octobre, trente-trois femmes entrent à l’Assemblée, sur près de 600 députés."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le général de Gaulle a donné le droit de vote aux femmes.",
+     "verdict": "Trompeur.",
+     "texte": "Il a signé l’ordonnance. Mais la mesure a été votée à Alger par une assemblée de résistants, sur proposition du communiste Fernand Grenier. Et elle répond à près d’un siècle de luttes de femmes. Avant la guerre, le Sénat avait bloqué la réforme plusieurs fois."
+    },
+    {
+     "type": "p",
+     "texte": "En **octobre 1945**, la [[Sécurité sociale|secu]] est créée. Le haut fonctionnaire **Pierre Laroque** l’organise et le ministre communiste **Ambroise Croizat** la met en place. ==La Sécurité sociale protège contre la maladie, la vieillesse et les accidents du travail : chacun paie selon ses moyens.== Elle ne couvre d’abord que les salariés et leur famille, puis presque tout le monde."
+    },
+    {
+     "type": "tableau",
+     "titre": "Des réformes de 1944 à 1946",
+     "colonnes": [
+      "But"
+     ],
+     "lignes": [
+      [
+       "Vote des femmes",
+       "L’égalité politique"
+      ],
+      [
+       "Sécurité sociale",
+       "Protéger chacun contre les risques de la vie"
+      ],
+      [
+       "Comités d’entreprise",
+       "Donner une voix aux salariés"
+      ],
+      [
+       "Nationalisations",
+       "Relancer le pays : charbon, électricité, Renault, grandes banques"
+      ],
+      [
+       "Départements d’outre-mer",
+       "Mettre fin au statut de colonie de quatre territoires"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Une nouvelle Constitution",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’État prend en main la reconstruction. Il [[nationalise|nationaliser]] l’énergie, crée EDF et confie à **Jean Monnet** un plan pour moderniser l’économie. En **mars 1946**, la Guadeloupe, la Martinique, la Guyane et La Réunion deviennent des départements français."
+    },
+    {
+     "type": "p",
+     "texte": "Une [[Assemblée constituante|constituante]] écrit la nouvelle Constitution. De Gaulle veut un président fort ; les partis préfèrent une Assemblée forte. Il démissionne en **janvier 1946**. ==La IVe République naît en octobre 1946 et donne le pouvoir principal à l’Assemblée nationale.== Son [[préambule|preambule]] ajoute des droits sociaux : travail, santé, instruction, grève."
+    },
+    {
+     "type": "citation",
+     "texte": "La loi garantit à la femme, dans tous les domaines, des droits égaux à ceux de l’homme.",
+     "source": "Préambule de la Constitution du 27 octobre 1946"
+    },
+    {
+     "type": "p",
+     "texte": "Ce texte a toujours une valeur aujourd’hui : la Constitution de 1958 y renvoie. Mais, en 1946, l’égalité reste surtout sur le papier. Une femme mariée ne peut pas encore travailler sans que son mari puisse s’y opposer."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "De **1944 à 1946**, le Gouvernement provisoire rétablit la République et applique une partie du programme du **CNR**.",
+  "Les femmes obtiennent le droit de vote le **21 avril 1944** et votent en **avril 1945**.",
+  "La **Sécurité sociale** est créée en **octobre 1945**.",
+  "La Constitution de la **IVe République (1946)** affirme de nouveaux droits économiques et sociaux."
+ ],
+ "quiz": [
+  {
+   "question": "Quand les Françaises votent-elles pour la première fois ?",
+   "reponses": [
+    "En avril 1945",
+    "En juin 1936",
+    "En octobre 1958"
+   ],
+   "bonne": 0,
+   "explication": "Lors des élections municipales."
+  },
+  {
+   "question": "À quoi sert la Sécurité sociale ?",
+   "reponses": [
+    "À surveiller les frontières",
+    "À protéger contre la maladie et la vieillesse",
+    "À loger les soldats"
+   ],
+   "bonne": 1,
+   "explication": "Chacun cotise selon ses moyens."
+  },
+  {
+   "question": "Pourquoi de Gaulle démissionne-t-il en 1946 ?",
+   "reponses": [
+    "Il est battu aux élections",
+    "Il est malade",
+    "Il refuse le pouvoir laissé aux partis"
+   ],
+   "bonne": 2,
+   "explication": "Il voulait un président plus fort."
+  },
+  {
+   "question": "Que devient La Réunion en 1946 ?",
+   "reponses": [
+    "Un pays indépendant",
+    "Un département français",
+    "Une colonie anglaise"
+   ],
+   "bonne": 1,
+   "explication": "Avec la Guadeloupe, la Martinique et la Guyane."
+  }
+ ],
+ "ecrire": "Rédige un paragraphe de quinze lignes environ : montre que la République change entre 1944 et 1947. Parle du vote des femmes, de la Sécurité sociale et de la nouvelle Constitution.",
+ "evenements": [
+  "3e_16",
+  "3e_41"
+ ],
+ "sources": [
+  "Programme d’histoire-géographie du cycle 4 (BO n° 31 du 30 juillet 2020).",
+  "Fiche Éduscol « Françaises et Français dans une République repensée ».",
+  "Les Jours heureux, programme du Conseil national de la Résistance, 15 mars 1944.",
+  "Ordonnances du 21 avril 1944 et du 4 octobre 1945.",
+  "Préambule de la Constitution du 27 octobre 1946 (Conseil constitutionnel)."
+ ]
+}
