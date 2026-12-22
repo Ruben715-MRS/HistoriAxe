@@ -1,0 +1,254 @@
+{
+ "id": "frontieres-ue",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Étudier les divisions politiques du monde : les frontières",
+ "titre": "Les frontières de l’Union européenne",
+ "resume": "Effacées à l’intérieur, durcies à l’extérieur : l’Europe a déplacé ses frontières.",
+ "question": "L’Union européenne a-t-elle supprimé les frontières ?",
+ "accroche": "**Schengen, Luxembourg, 14 juin 1985.** Cinq secrétaires d’État signent un accord sur un bateau de promenade, le *Princesse Marie-Astrid*. Le lieu est bien choisi : la France, l’Allemagne et le Luxembourg s’y touchent au milieu de la Moselle. Peu de journalistes sont venus. Quarante ans plus tard, 29 pays et plus de 450 millions d’habitants vivent avec ce texte.",
+ "mots": {
+  "schengen": {
+   "mot": "Espace Schengen",
+   "def": "Ensemble de pays qui ont supprimé les contrôles réguliers à leurs frontières communes."
+  },
+  "frontex": {
+   "mot": "Frontex",
+   "def": "Agence européenne qui aide à surveiller les frontières extérieures."
+  },
+  "asile": {
+   "mot": "Droit d’asile",
+   "def": "Protection accordée à une personne persécutée ou en danger dans son pays."
+  },
+  "externalisation": {
+   "mot": "Externalisation",
+   "def": "Fait de confier le contrôle des migrants à un pays voisin, contre une aide."
+  },
+  "eurodistrict": {
+   "mot": "Eurodistrict",
+   "def": "Coopération organisée entre des villes de part et d’autre d’une frontière."
+  },
+  "refoulement": {
+   "mot": "Refoulement",
+   "def": "Renvoi d’une personne à la frontière sans examiner sa demande."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1985",
+   "texte": "Accord de Schengen"
+  },
+  {
+   "date": "1995",
+   "texte": "Les contrôles sont supprimés entre sept pays"
+  },
+  {
+   "date": "2004",
+   "texte": "Dix nouveaux membres ; création de Frontex"
+  },
+  {
+   "date": "2015",
+   "texte": "Crise de l’accueil des réfugiés"
+  },
+  {
+   "date": "31 janvier 2020",
+   "texte": "Le Royaume-Uni quitte l’Union"
+  },
+  {
+   "date": "10 avril 2026",
+   "texte": "Le système d’entrée et de sortie fonctionne partout"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Venir en Europe, passer la frontière",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Euro, Schengen : une Europe à la carte",
+     "src": "assets/lecons/Tle/euro-schengen.svg",
+     "alt": "Carte de l’Europe. Vingt et un pays de l’Union utilisent l’euro. La Suède, le Danemark, la Pologne, la Tchéquie, la Hongrie et la Roumanie sont dans l’Union et Schengen, sans l’euro. La Norvège, l’Islande et la Suisse sont dans Schengen, mais pas dans l’Union. L’Irlande et Chypre ont l’euro, mais ne sont pas dans Schengen.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Situation à la fin de 2026.",
+     "cle": [
+      {
+       "couleur": "#113F70",
+       "texte": "Union, euro et Schengen"
+      },
+      {
+       "couleur": "#66A0D0",
+       "texte": "Union et Schengen, sans l’euro"
+      },
+      {
+       "couleur": "#D98A1F",
+       "texte": "Schengen, hors de l’Union"
+      },
+      {
+       "couleur": "#8D2F86",
+       "texte": "Union et euro, hors de Schengen"
+      }
+     ],
+     "questions": [
+      [
+       "Quel pays de l’Union n’est pas dans Schengen, par choix ?",
+       "L’Irlande, qui garde la libre circulation avec le Royaume-Uni. Chypre veut y entrer."
+      ],
+      [
+       "Quels pays sont dans Schengen sans être dans l’Union ?",
+       "La Norvège, l’Islande, la Suisse et le Liechtenstein."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Dans l’[[espace Schengen|schengen]], on passe d’un pays à l’autre comme d’une région à la suivante. En échange, on contrôle ensemble les bords. ==L’espace Schengen a reporté les contrôles des frontières internes vers une frontière extérieure commune.== Depuis le **10 avril 2026**, un fichier européen enregistre le visage et les empreintes des voyageurs non européens."
+    },
+    {
+     "type": "p",
+     "texte": "L’agence [[Frontex|frontex]], créée en **2004**, aide les États. En 2025, elle a compté près de **178 000** passages irréguliers, soit 26 % de moins qu’en 2024. L’Union paie aussi la Turquie, la Tunisie ou la Libye pour retenir les départs : c’est l’[[externalisation|externalisation]]."
+    },
+    {
+     "type": "p",
+     "texte": "En **2015**, plus d’un million de personnes arrivent, surtout de Syrie. L’Allemagne ouvre ses portes, la Hongrie construit une clôture. Un pacte européen, appliqué depuis juin **2026**, organise un tri plus rapide et une solidarité entre États."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La plupart des étrangers en situation irrégulière sont arrivés en bateau.",
+     "verdict": "Non.",
+     "texte": "Beaucoup sont entrés légalement, avec un visa, puis sont restés après son expiration. Les bateaux marquent les esprits, parce qu’ils sont visibles et souvent tragiques : plus de 30 000 personnes sont mortes ou disparues en Méditerranée depuis 2014, selon l’ONU."
+    }
+   ]
+  },
+  {
+   "titre": "À la limite : la Pologne",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La Pologne entre dans l’Union en **2004** et dans Schengen en 2007. À l’ouest, la frontière avec l’Allemagne s’ouvre. À l’est, elle devient la porte de toute l’Europe. ==Un même État adhérent peut avoir une frontière effacée avec un voisin et une frontière fortifiée avec un autre.=="
+    },
+    {
+     "type": "p",
+     "texte": "En **2021**, la Biélorussie fait venir des migrants du Moyen-Orient et les pousse vers la Pologne. L’Union parle d’« attaque hybride ». Varsovie construit un mur d’acier de 186 km. En 2022, à l’inverse, elle accueille en quelques semaines des millions d’Ukrainiens."
+    },
+    {
+     "type": "cas",
+     "titre": "Dans la forêt de Białowieża",
+     "texte": "Une famille franchit la clôture et demande l’asile. Le garde polonais sait que des passages sont organisés par la Biélorussie pour déstabiliser le pays. Une loi de 2025 permet de suspendre les demandes à cette frontière. Il fait moins dix degrés.",
+     "question": "Que devrait faire l’État ?",
+     "reponse": "Le droit international interdit de renvoyer quelqu’un vers un danger sans examiner sa situation. La Pologne invoque sa sécurité. Des juges et des associations répondent qu’une manœuvre politique ne supprime pas les droits des personnes. Les deux exigences sont réelles ; c’est leur équilibre qui se discute."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[droit d’asile|asile]] vient de la Convention de Genève de 1951, née du souvenir des réfugiés juifs rejetés avant guerre. Le [[refoulement|refoulement]] sans examen lui est contraire."
+    }
+   ]
+  },
+  {
+   "titre": "Vivre à cheval sur la ligne",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Près de deux millions d’Européens traversent chaque jour une frontière pour travailler. Vers le Luxembourg, ils sont plus de 230 000. On cherche des salaires, mais aussi un logement moins cher de l’autre côté."
+    },
+    {
+     "type": "figure",
+     "titre": "Le Rhin supérieur : trois pays, une région",
+     "src": "assets/lecons/3e/rhin-superieur.svg",
+     "alt": "Carte. Le Rhin sépare la France et l’Allemagne, puis rejoint la Suisse à Bâle. Strasbourg et Kehl se font face. Des flèches montrent les travailleurs qui vont de France vers la Suisse et l’Allemagne.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth. Tracé du Rhin simplifié.",
+     "cle": [
+      {
+       "couleur": "#2F70AB",
+       "texte": "Le Rhin"
+      },
+      {
+       "couleur": "#6B2A63",
+       "texte": "Flèches : travailleurs frontaliers venus de France"
+      }
+     ],
+     "questions": [
+      [
+       "Pourquoi les flèches partent-elles surtout de la France ?",
+       "Les salaires sont plus élevés en Suisse, et l’industrie allemande embauche."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Strasbourg et Kehl forment un [[eurodistrict|eurodistrict]]. Depuis **2017**, un tramway franchit le Rhin. À **Francfort-sur-l’Oder** et **Słubice**, une université et un réseau de chauffage sont partagés. ==Les espaces transfrontaliers montrent qu’une frontière peut devenir une ressource pour ceux qui l’habitent.=="
+    },
+    {
+     "type": "p",
+     "texte": "Rien n’est garanti. Pendant l’épidémie de 2020, des barrières ont coupé des rues en deux. L’Allemagne contrôle toutes ses frontières terrestres depuis septembre **2024**, la France les siennes depuis 2015. Ces contrôles devaient être temporaires."
+    },
+    {
+     "type": "p",
+     "texte": "Le **Brexit** a posé la question à l’envers. Comment recréer une frontière sans barrière en Irlande, où elle rappelle la guerre civile ? La solution fut de placer les contrôles en mer, entre la Grande-Bretagne et l’Irlande du Nord."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Schengen** : 1985, appliqué en **1995** ; 29 pays aujourd’hui.",
+  "Les contrôles se déplacent vers la **frontière extérieure**, avec **Frontex**.",
+  "La **Pologne** : ouverte à l’ouest, fortifiée face à la Biélorussie.",
+  "Les **espaces transfrontaliers** vivent des différences entre pays.",
+  "Les contrôles internes **reviennent** en cas de crise."
+ ],
+ "quiz": [
+  {
+   "question": "Quel est le principe de Schengen ?",
+   "reponses": [
+    "Une armée commune",
+    "Une monnaie commune",
+    "Moins de contrôles dedans, plus de contrôles aux bords"
+   ],
+   "bonne": 2,
+   "explication": "L’euro et Schengen ne réunissent pas les mêmes pays."
+  },
+  {
+   "question": "Qu’est-ce que l’externalisation ?",
+   "reponses": [
+    "Confier le contrôle à des pays voisins",
+    "Supprimer les visas",
+    "Agrandir l’Union"
+   ],
+   "bonne": 0,
+   "explication": "L’Union verse en échange des aides, ce qui fait débat."
+  },
+  {
+   "question": "Que construit la Pologne en 2022 ?",
+   "reponses": [
+    "Un pont vers l’Ukraine",
+    "Un mur face à la Biélorussie",
+    "Un canal vers la mer"
+   ],
+   "bonne": 1,
+   "explication": "Il mesure 186 kilomètres."
+  },
+  {
+   "question": "Que relie le tramway ouvert en 2017 sur le Rhin ?",
+   "reponses": [
+    "Strasbourg et Kehl",
+    "Paris et Francfort",
+    "Bâle et Genève"
+   ],
+   "bonne": 0,
+   "explication": "C’est un symbole de la coopération transfrontalière."
+  }
+ ],
+ "ecrire": "Imagine la journée d’une infirmière qui vit d’un côté d’une frontière et travaille de l’autre. Glisse dans ton récit trois effets concrets de Schengen, dont un contrôle rétabli.",
+ "evenements": [
+  "hgp3_15",
+  "hgp3_16",
+  "hgp3_17",
+  "hgp3_18",
+  "hgp3_19"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Étudier les divisions politiques du monde : les frontières », spécialité HGGSP, classe de première, octobre 2019.",
+  "Frontex, bilan 2025, janvier 2026.",
+  "Commission européenne, système d’entrée et de sortie (EES), 10 avril 2026.",
+  "Carte : HistoriAxe, fond Natural Earth."
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "id": "frontieres-monde",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Étudier les divisions politiques du monde : les frontières",
+ "titre": "Un monde sans frontières ?",
+ "resume": "On les disait dépassées. Jamais il n’y en a eu autant, ni autant de murs.",
+ "question": "Pourquoi les frontières se multiplient-elles dans un monde ouvert ?",
+ "accroche": "**Derby Line, dans le Vermont.** Dans la bibliothèque Haskell, une ligne noire traverse le parquet. D’un côté, les États-Unis. De l’autre, le Canada. Pendant plus d’un siècle, les lecteurs canadiens sont entrés par la porte américaine, sans contrôle. En **2025**, Washington a restreint, puis fermé cet accès. Il a fallu ouvrir une autre entrée, au nord. Une ligne peinte peut dormir longtemps, puis se réveiller.",
+ "mots": {
+  "frontiere": {
+   "mot": "Frontière",
+   "def": "Limite du territoire où s’exerce la souveraineté d’un État."
+  },
+  "frontierisation": {
+   "mot": "Frontiérisation",
+   "def": "Multiplication des frontières dans le monde."
+  },
+  "filtre": {
+   "mot": "Frontière filtre",
+   "def": "Frontière qui laisse passer certains et arrête les autres."
+  },
+  "interface": {
+   "mot": "Interface",
+   "def": "Zone de contact et d’échanges entre deux espaces différents."
+  },
+  "transfrontalier": {
+   "mot": "Espace transfrontalier",
+   "def": "Région dont la vie s’organise des deux côtés d’une frontière."
+  },
+  "differentiel": {
+   "mot": "Différentiel",
+   "def": "Écart de prix, de salaires ou de lois entre deux territoires voisins."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1945",
+   "texte": "51 États fondent l’ONU"
+  },
+  {
+   "date": "1960",
+   "texte": "17 pays africains deviennent indépendants"
+  },
+  {
+   "date": "1975",
+   "texte": "Accords d’Helsinki : les frontières d’Europe sont inviolables"
+  },
+  {
+   "date": "1991",
+   "texte": "L’URSS se divise en quinze États"
+  },
+  {
+   "date": "1993",
+   "texte": "La Tchécoslovaquie se sépare en paix"
+  },
+  {
+   "date": "2011",
+   "texte": "Naissance du Soudan du Sud"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une ligne qui dit : ici, c’est chez moi",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Une [[frontière|frontiere]] marque la limite d’une souveraineté. D’un côté, une loi, une monnaie, une police. De l’autre, une autre loi. Aucune n’est « naturelle » : le Rhin sépare ici, il relie là. ==Toutes les frontières sont des constructions politiques, même quand elles suivent un fleuve ou une montagne.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le géographe **Michel Foucher** compte plus de 250 000 km de frontières terrestres. En **1945**, 51 États fondent l’ONU. Elle en réunit aujourd’hui **193**. Cette [[frontiérisation|frontierisation]] a trois causes : la décolonisation, la fin de l’URSS et de la Yougoslavie, et les nationalismes."
+    },
+    {
+     "type": "barres",
+     "titre": "Le nombre d’États membres de l’ONU",
+     "lignes": [
+      {
+       "nom": "1945",
+       "valeur": 51
+      },
+      {
+       "nom": "1960",
+       "valeur": 99
+      },
+      {
+       "nom": "1990",
+       "valeur": 159
+      },
+      {
+       "nom": "2000",
+       "valeur": 189
+      },
+      {
+       "nom": "2011",
+       "valeur": 193
+      }
+     ],
+     "source": "Nations unies.",
+     "unite": "États"
+    },
+    {
+     "type": "p",
+     "texte": "Une séparation n’est pas toujours violente. Le **1er janvier 1993**, Tchèques et Slovaques se quittent par une simple loi. On parle du « divorce de velours ». Au Soudan du Sud, l’indépendance de 2011 fut au contraire suivie d’une guerre civile."
+    }
+   ]
+  },
+  {
+   "titre": "Ouvertes aux marchandises, fermées aux personnes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La mondialisation n’efface pas les frontières. Elle les trie. ==Dans la mondialisation, les capitaux et les marchandises franchissent les frontières plus facilement que les personnes.== On parle de [[frontière filtre|filtre]]. Un passeport japonais ouvre près de 190 pays. Un passeport afghan, moins de 30."
+    },
+    {
+     "type": "p",
+     "texte": "Les murs reviennent. On en comptait une douzaine à la fin de la guerre froide. Il y en a plus de 70 aujourd’hui. États-Unis et Mexique, Inde et Bangladesh, Hongrie et Serbie : les motifs diffèrent, le béton se ressemble."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Un mur arrête les migrations.",
+     "verdict": "Il les déplace surtout.",
+     "texte": "Les passages deviennent plus longs, plus chers, plus dangereux. Les passeurs s’enrichissent. Un mur a aussi un autre public : les électeurs, à qui il montre que l’État agit. Son effet se mesure donc sur la frontière, mais aussi dans les discours."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois frontières, trois fonctions",
+     "colonnes": [
+      "Fonction",
+      "Signe visible"
+     ],
+     "lignes": [
+      [
+       "Deux Corées",
+       "Barrière",
+       "Barbelés, mines, soldats"
+      ],
+      [
+       "États-Unis et Mexique",
+       "Filtre",
+       "Mur, mais aussi millions de camions"
+      ],
+      [
+       "France et Luxembourg",
+       "Charnière",
+       "Trains bondés de travailleurs"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Vivre avec la frontière",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Une frontière crée des occasions. On passe la ligne pour un salaire plus élevé, une essence moins chère, une école bilingue. Ce [[différentiel|differentiel]] fait naître une [[interface|interface]]. Au Mexique, des usines, les **maquiladoras**, assemblent juste au sud pour vendre juste au nord."
+    },
+    {
+     "type": "p",
+     "texte": "Quand les relations sont paisibles, un [[espace transfrontalier|transfrontalier]] se forme. ==Une frontière sépare deux souverainetés, mais elle peut aussi rapprocher deux populations qui profitent de leurs différences.== Entre la Guyane et le Brésil, un pont franchit l’Oyapock depuis 2011. Il n’a ouvert à la circulation qu’en 2017, faute d’accord sur les contrôles."
+    },
+    {
+     "type": "cas",
+     "titre": "Baarle, la commune puzzle",
+     "texte": "À Baarle, Belgique et Pays-Bas se mêlent en une trentaine de morceaux. La ligne traverse des maisons et des cafés. Une règle s’est imposée : on habite le pays où se trouve sa porte d’entrée. En 2020, pendant l’épidémie, un magasin a dû fermer sa moitié belge.",
+     "question": "Que nous apprend ce cas étrange sur les frontières ?",
+     "reponse": "Il montre qu’une frontière est une convention, héritée ici de partages féodaux. Elle ne se voit presque pas tant que les lois se ressemblent. Dès que les règles divergent, même un peu, elle redevient bien réelle pour les habitants."
+    },
+    {
+     "type": "p",
+     "texte": "Retiens trois verbes pour la suite : **protéger, partager, séparer**. Ce sont les raisons de tracer. Viennent ensuite les façons de reconnaître ou de dépasser une ligne. L’Union européenne te servira enfin de laboratoire."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Une **frontière** limite la souveraineté d’un État ; aucune n’est naturelle.",
+  "ONU : **51 États en 1945, 193 aujourd’hui**.",
+  "Les frontières **filtrent** : faciles pour les biens, dures pour beaucoup de personnes.",
+  "Plus de **70 murs** dans le monde, contre une douzaine vers 1989.",
+  "Une frontière peut être une **barrière**, un **filtre** ou une **charnière**."
+ ],
+ "quiz": [
+  {
+   "question": "Combien d’États sont membres de l’ONU ?",
+   "reponses": [
+    "51",
+    "159",
+    "193"
+   ],
+   "bonne": 2,
+   "explication": "Le Soudan du Sud est le dernier entré, en 2011."
+  },
+  {
+   "question": "Qu’est-ce qu’une frontière filtre ?",
+   "reponses": [
+    "Elle trie ceux qui passent",
+    "Elle arrête tout le monde",
+    "Elle n’existe que sur les cartes"
+   ],
+   "bonne": 0,
+   "explication": "Papiers, visas et contrôles décident qui peut entrer."
+  },
+  {
+   "question": "Comment la Tchécoslovaquie se divise-t-elle ?",
+   "reponses": [
+    "Par une guerre",
+    "Par une décision pacifique",
+    "Par une invasion"
+   ],
+   "bonne": 1,
+   "explication": "C’est le « divorce de velours » de 1993."
+  },
+  {
+   "question": "Qu’est-ce qu’un différentiel ?",
+   "reponses": [
+    "Une carte ancienne",
+    "Un garde-frontière",
+    "Un écart entre deux pays voisins"
+   ],
+   "bonne": 2,
+   "explication": "Il explique bien des déplacements quotidiens."
+  }
+ ],
+ "ecrire": "Choisis une frontière dans l’actualité. Présente-la en dix lignes : son histoire, sa fonction (barrière, filtre, charnière) et ceux qui la vivent chaque jour.",
+ "evenements": [
+  "hgp3_8",
+  "hgp3_20"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Étudier les divisions politiques du monde : les frontières », spécialité HGGSP, classe de première, octobre 2019.",
+  "Michel Foucher, Le Retour des frontières, 2016.",
+  "Élisabeth Vallet, travaux sur les murs frontaliers, université du Québec à Montréal.",
+  "Nations unies, liste des États membres."
+ ]
+}

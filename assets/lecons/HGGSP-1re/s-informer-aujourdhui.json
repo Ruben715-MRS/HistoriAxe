@@ -1,0 +1,246 @@
+{
+ "id": "s-informer-aujourdhui",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "S’informer : un regard critique sur les sources et modes de communication",
+ "titre": "Comment s’informe-t-on aujourd’hui ?",
+ "resume": "Jamais autant d’informations, jamais aussi peu de confiance.",
+ "question": "Avoir accès à tout suffit-il pour être bien informé ?",
+ "accroche": "**Asmara, capitale de l’Érythrée.** Il n’existe plus un seul journal indépendant depuis 2001. Le journaliste **Dawit Isaak** a été arrêté cette année-là, sans procès. Personne ne sait s’il est vivant. Toi, tu as sans doute déjà vu dix titres ce matin, avant même le petit déjeuner. Même siècle, même planète, deux mondes de l’information.",
+ "mots": {
+  "information": {
+   "mot": "Information",
+   "def": "Fait d’intérêt public, vérifié et porté à la connaissance de tous."
+  },
+  "media": {
+   "mot": "Média",
+   "def": "Moyen de diffuser des messages à un large public."
+  },
+  "algorithme": {
+   "mot": "Algorithme",
+   "def": "Suite de règles qui choisit, ici, les contenus que tu vois."
+  },
+  "bulle": {
+   "mot": "Bulle de filtres",
+   "def": "Univers d’informations qui se ressemblent et confirment tes idées."
+  },
+  "fracture": {
+   "mot": "Fracture numérique",
+   "def": "Inégalité d’accès ou d’usage d’Internet."
+  },
+  "pluralisme": {
+   "mot": "Pluralisme",
+   "def": "Présence de médias et d’opinions variés."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1631",
+   "texte": "La Gazette de Renaudot"
+  },
+  {
+   "date": "29 juillet 1881",
+   "texte": "Loi française sur la liberté de la presse"
+  },
+  {
+   "date": "1920",
+   "texte": "Premières émissions régulières de radio"
+  },
+  {
+   "date": "1991",
+   "texte": "Naissance du Web"
+  },
+  {
+   "date": "2004",
+   "texte": "Fondation de Facebook"
+  },
+  {
+   "date": "2026",
+   "texte": "Les plateformes passent devant les sites des médias"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "L’abondance",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Un journal, une radio, une chaîne, un compte, une vidéo : les [[médias|media]] n’ont jamais été si nombreux. L’information arrive en continu, souvent gratuite, sur un même écran. Elle se mêle à la publicité, aux blagues, aux messages d’amis."
+    },
+    {
+     "type": "p",
+     "texte": "En **2026**, une enquête menée dans 48 pays montre un basculement. ==Pour la première fois, les réseaux sociaux et les plateformes vidéo devancent les sites des médias comme source d’information en ligne.== Et une personne sur dix demande déjà à une intelligence artificielle de lui résumer l’actualité."
+    },
+    {
+     "type": "barres",
+     "titre": "S’informer en ligne dans le monde en 2026",
+     "lignes": [
+      {
+       "nom": "Réseaux sociaux et vidéo",
+       "valeur": 54
+      },
+      {
+       "nom": "Sites et applications des médias",
+       "valeur": 51
+      },
+      {
+       "nom": "Outils d’intelligence artificielle",
+       "valeur": 10
+      }
+     ],
+     "source": "Reuters Institute, Digital News Report 2026. Plusieurs réponses possibles.",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "Toute parole diffusée n’est pas une [[information|information]]. Un fait vérifié, une opinion, une publicité et une rumeur peuvent avoir exactement la même allure sur ton téléphone. **C’est à toi de les distinguer.**"
+    }
+   ]
+  },
+  {
+   "titre": "Des pratiques très inégales",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Tout le monde ne s’informe pas de la même façon. L’âge compte : les plus de 65 ans regardent le journal télévisé, les moins de 25 ans passent d’abord par les réseaux. Le diplôme, le revenu et le lieu de vie comptent aussi. Un étudiant lyonnais et un agriculteur retraité n’ont pas la même « une »."
+    },
+    {
+     "type": "p",
+     "texte": "Dans le monde, environ un humain sur quatre n’utilise toujours pas Internet. Cette [[fracture numérique|fracture]] touche surtout l’Afrique et les campagnes. Elle existe aussi en France : savoir publier une vidéo ne signifie pas savoir remplir un dossier en ligne."
+    },
+    {
+     "type": "p",
+     "texte": "La politique pèse encore plus. ==L’accès à une information libre dépend d’abord du régime politique, bien avant la technique.== La Chine compte plus d’un milliard d’internautes et l’une des censures les plus efficaces du monde."
+    },
+    {
+     "type": "tableau",
+     "titre": "Le classement 2026 de la liberté de la presse",
+     "colonnes": [
+      "Pays",
+      "Situation"
+     ],
+     "lignes": [
+      [
+       "1er",
+       "Norvège",
+       "Bonne"
+      ],
+      [
+       "25e",
+       "France",
+       "Plutôt bonne"
+      ],
+      [
+       "177e",
+       "Iran",
+       "Très grave"
+      ],
+      [
+       "180e",
+       "Érythrée",
+       "Très grave"
+      ]
+     ],
+     "source": "Reporters sans frontières, 30 avril 2026."
+    },
+    {
+     "type": "p",
+     "texte": "Selon cette association, plus de la moitié des pays sont en situation « difficile » ou « très grave ». C’est une première en vingt-cinq ans."
+    }
+   ]
+  },
+  {
+   "titre": "Trop d’informations, et la confiance s’use",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Ton fil d’actualité est trié par un [[algorithme|algorithme]]. Son but n’est pas de t’instruire, mais de te retenir. Ce qui choque retient mieux. On craint alors une [[bulle de filtres|bulle]]."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les réseaux nous enferment tous dans une bulle.",
+     "verdict": "Les chercheurs sont prudents.",
+     "texte": "Beaucoup d’études montrent que l’on croise en ligne des avis variés, parfois plus qu’à table. L’enfermement touche surtout des groupes déjà très engagés. L’algorithme compte, mais nos choix et nos amis comptent aussi."
+    },
+    {
+     "type": "p",
+     "texte": "En France, **29 %** seulement des personnes interrogées en 2026 font confiance aux médias la plupart du temps. La moyenne est de 37 %. On leur reproche d’être trop proches du pouvoir, trop rapides ou possédés par des milliardaires. Le [[pluralisme|pluralisme]] reste pourtant réel."
+    },
+    {
+     "type": "cas",
+     "titre": "Deux façons de douter",
+     "texte": "Lina ne croit plus « aucun média » : elle se fie aux témoignages filmés. Sacha lit deux journaux d’opinions différentes, cherche la source et la date, et accepte de dire « je ne sais pas encore ».",
+     "question": "Qui est le plus critique ?",
+     "reponse": "Lina rejette tout, sauf ce qui l’arrange : une vidéo peut être ancienne, coupée ou fabriquée. Sacha pèse chaque information. ==L’esprit critique ne consiste pas à tout refuser, mais à demander à chacun ses preuves.=="
+    },
+    {
+     "type": "p",
+     "texte": "==Une information est fabriquée par des personnes, avec des moyens et des contraintes : le savoir aide à la lire, pas à la rejeter.== Ce thème va te donner trois outils : l’histoire des techniques, celle des pouvoirs qui contrôlent, puis l’analyse d’Internet."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’information est devenue **abondante, instantanée et mêlée** à d’autres contenus.",
+  "En **2026**, les plateformes dépassent les sites des médias dans le monde.",
+  "L’accès dépend de l’âge, du milieu, du territoire, et surtout du **régime politique**.",
+  "Les **algorithmes** trient pour retenir l’attention.",
+  "Être critique, c’est **vérifier**, pas tout rejeter."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce qu’une information ?",
+   "reponses": [
+    "Un fait vérifié d’intérêt public",
+    "Tout message partagé en ligne",
+    "L’avis d’un expert"
+   ],
+   "bonne": 0,
+   "explication": "La vérification fait la différence avec la rumeur."
+  },
+  {
+   "question": "Quel est le but premier d’un algorithme de réseau social ?",
+   "reponses": [
+    "Instruire",
+    "Censurer",
+    "Retenir l’attention"
+   ],
+   "bonne": 2,
+   "explication": "Le temps passé se transforme en revenus publicitaires."
+  },
+  {
+   "question": "De quoi dépend surtout la liberté de s’informer ?",
+   "reponses": [
+    "Du nombre d’écrans",
+    "Du régime politique",
+    "Du climat"
+   ],
+   "bonne": 1,
+   "explication": "Un pays très connecté peut être très censuré."
+  },
+  {
+   "question": "Quelle attitude est la plus critique ?",
+   "reponses": [
+    "Comparer les sources et demander des preuves",
+    "Refuser tous les médias",
+    "Croire les vidéos"
+   ],
+   "bonne": 0,
+   "explication": "Douter de tout revient souvent à croire n’importe quoi."
+  }
+ ],
+ "ecrire": "Tiens pendant une journée le journal de ce que tu apprends : quoi, par quel canal, quelle source d’origine. Conclus par deux phrases sur tes habitudes.",
+ "evenements": [
+  "hgp4_2",
+  "hgp4_8",
+  "hgp4_13",
+  "hgp4_14"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « S’informer : un regard critique sur les sources et modes de communication », spécialité HGGSP, classe de première, juin 2020.",
+  "Reuters Institute, Digital News Report 2026.",
+  "Reporters sans frontières, Classement mondial de la liberté de la presse 2026.",
+  "Union internationale des télécommunications, estimations 2025."
+ ]
+}

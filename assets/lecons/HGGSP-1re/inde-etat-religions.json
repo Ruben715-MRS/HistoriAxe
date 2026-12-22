@@ -1,0 +1,249 @@
+{
+ "id": "inde-etat-religions",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Analyser les relations entre États et religions",
+ "titre": "L’Inde : un État, mille croyances",
+ "resume": "Le pays de Gandhi se dit « séculier ». Le nationalisme hindou veut en changer le sens.",
+ "question": "L’État indien peut-il rester à égale distance de toutes les religions ?",
+ "accroche": "**Ayodhya, 22 janvier 2024.** Devant les caméras, le Premier ministre **Narendra Modi** accomplit les rites d’ouverture d’un temple géant dédié au dieu **Rama**. Des hélicoptères lâchent des pétales. Au même endroit s’élevait une mosquée du XVIe siècle. Une foule l’avait détruite à mains nues, le 6 décembre 1992. L’Inde reste, selon sa Constitution, une « république séculière ».",
+ "image": {
+  "src": "assets/portraits/pan_indien_nehru.jpg",
+  "alt": "Portrait de Jawaharlal Nehru."
+ },
+ "mots": {
+  "secularisme": {
+   "mot": "Sécularisme indien",
+   "def": "Principe selon lequel l’État respecte et traite également toutes les religions, sans les ignorer."
+  },
+  "partition": {
+   "mot": "Partition",
+   "def": "Division de l’Inde britannique en deux États, en 1947."
+  },
+  "hindutva": {
+   "mot": "Hindutva",
+   "def": "Idéologie qui définit la nation indienne par la culture hindoue."
+  },
+  "personnel": {
+   "mot": "Droit personnel",
+   "def": "Règles de mariage et d’héritage propres à chaque religion."
+  },
+  "pogrom": {
+   "mot": "Pogrom",
+   "def": "Attaque violente et collective contre une minorité."
+  },
+  "loc": {
+   "mot": "Ligne de contrôle",
+   "def": "Ligne de cessez-le-feu qui coupe le Cachemire en deux."
+  }
+ },
+ "reperes": [
+  {
+   "date": "14-15 août 1947",
+   "texte": "Indépendance et partition"
+  },
+  {
+   "date": "30 janvier 1948",
+   "texte": "Assassinat de Gandhi"
+  },
+  {
+   "date": "26 janvier 1950",
+   "texte": "La Constitution entre en vigueur"
+  },
+  {
+   "date": "31 octobre 1984",
+   "texte": "Assassinat d’Indira Gandhi"
+  },
+  {
+   "date": "6 décembre 1992",
+   "texte": "Destruction de la mosquée d’Ayodhya"
+  },
+  {
+   "date": "5 août 2019",
+   "texte": "Le Cachemire perd son autonomie"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Le sécularisme : égale distance, égal respect",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’Inde est le pays le plus peuplé du monde. Pour **Nehru**, seul un État neutre peut la faire tenir ensemble. La Constitution de **1950** garantit la liberté religieuse et abolit l’« intouchabilité ». Le mot « séculier » y est ajouté en 1976."
+    },
+    {
+     "type": "p",
+     "texte": "Ce [[sécularisme|secularisme]] n’est pas la laïcité française. L’État finance des écoles religieuses, organise des pèlerinages, réforme certains usages. ==Le sécularisme indien ne sépare pas l’État des religions : il promet de les traiter toutes avec le même respect.=="
+    },
+    {
+     "type": "p",
+     "texte": "Chaque communauté garde aussi son [[droit personnel|personnel]]. Un musulman et une hindoue n’héritent pas selon les mêmes règles. Les uns y voient une protection, les autres une inégalité, surtout pour les femmes."
+    },
+    {
+     "type": "barres",
+     "titre": "Les religions en Inde en 2011",
+     "lignes": [
+      {
+       "nom": "Hindous",
+       "valeur": 79.8
+      },
+      {
+       "nom": "Musulmans",
+       "valeur": 14.2
+      },
+      {
+       "nom": "Chrétiens",
+       "valeur": 2.3
+      },
+      {
+       "nom": "Sikhs",
+       "valeur": 1.7
+      },
+      {
+       "nom": "Bouddhistes et jaïns",
+       "valeur": 1.1
+      }
+     ],
+     "source": "Recensement de 2011, le dernier publié à cette échelle.",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "14 % semblent peu. Mais cela fait environ 200 millions de personnes : l’Inde est l’un des trois premiers pays musulmans du monde, en nombre."
+    }
+   ]
+  },
+  {
+   "titre": "Le nationalisme hindou et les minorités",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Dès les années 1920, un courant affirme que l’Inde appartient aux hindous. C’est l’[[Hindutva|hindutva]]. L’assassin de **Gandhi**, en 1948, en venait. Son parti, le **BJP**, grandit dans les années 1980 autour d’une revendication : un temple à Ayodhya."
+    },
+    {
+     "type": "p",
+     "texte": "La destruction de la mosquée, en **1992**, déclenche des émeutes : environ 2 000 morts, surtout des musulmans. En **2014**, Narendra Modi arrive au pouvoir. Une loi de **2019** facilite la nationalité pour des réfugiés de pays voisins, sauf s’ils sont musulmans. ==Pour ses adversaires, le BJP transforme un État neutre en État de la majorité hindoue.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Tous les hindous soutiennent le nationalisme hindou.",
+     "verdict": "Faux.",
+     "texte": "En 2024, le BJP a recueilli environ 37 % des voix et perdu sa majorité absolue. Il a même été battu dans la circonscription d’Ayodhya, quelques mois après l’inauguration du temple. Les électeurs pensaient aussi à l’emploi, aux prix et à leur caste."
+    },
+    {
+     "type": "p",
+     "texte": "Les **Sikhs** ont connu une tragédie en **1984**. L’armée attaque leur Temple d’Or, où des séparatistes armés se retranchent. **Indira Gandhi** est tuée par deux de ses gardes sikhs. Un [[pogrom|pogrom]] fait environ 3 000 morts à Delhi et ailleurs. Vingt ans plus tard, un Sikh, **Manmohan Singh**, devient Premier ministre."
+    }
+   ]
+  },
+  {
+   "titre": "Inde et Pakistan : la frontière de la foi",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "La partition de 1947",
+     "src": "assets/lecons/HGGSP-1re/inde-partition.svg",
+     "alt": "Carte de l’Asie du Sud. L’Inde est au centre, le Pakistan à l’ouest et l’ancien Pakistan oriental, devenu le Bangladesh, à l’est. Le Cachemire est au nord. Des flèches montrent les déplacements de population au Pendjab et au Bengale. Ayodhya, Delhi, Lahore, Amritsar et Karachi sont placées.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "questions": [
+      [
+       "Pourquoi le Pakistan de 1947 était-il fragile ?",
+       "Il était en deux morceaux, séparés par 1 600 kilomètres de territoire indien."
+      ],
+      [
+       "Où sont les plus grands déplacements ?",
+       "Au Pendjab et au Bengale, deux provinces coupées en deux."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En **1947**, les Britanniques partent. **Jinnah** voulait un État pour les musulmans. Le juge **Cyril Radcliffe**, qui n’était jamais venu en Inde, trace la limite en cinq semaines. La [[partition|partition]] jette plus de douze millions de personnes sur les routes. Des centaines de milliers sont tuées."
+    },
+    {
+     "type": "p",
+     "texte": "Le **Cachemire**, à majorité musulmane, avait un prince hindou. Il choisit l’Inde. Première guerre, puis d’autres en 1965, 1971 et 1999. Une [[ligne de contrôle|loc]] le coupe toujours. Depuis **1998**, les deux États testent ouvertement l’arme nucléaire."
+    },
+    {
+     "type": "p",
+     "texte": "En **2019**, Delhi supprime l’autonomie du Cachemire indien. En avril **2025**, des hommes armés tuent 26 personnes, surtout des touristes hindous. L’Inde bombarde le Pakistan en mai. Quatre jours de combats, puis un cessez-le-feu. L’Inde a aussi suspendu le traité qui partage les eaux de l’**Indus**, malgré une décision d’arbitrage rendue à La Haye en août 2026."
+    },
+    {
+     "type": "cas",
+     "titre": "Une guerre de religion ?",
+     "texte": "Le Pakistan est une république islamique. L’Inde est dirigée par des nationalistes hindous. Mais le Cachemire contient aussi des sources d’eau, des cols stratégiques et des habitants qui, parfois, ne veulent ni l’un ni l’autre.",
+     "question": "La religion explique-t-elle le conflit ?",
+     "reponse": "Elle compte : elle a servi à tracer la frontière et elle sert à mobiliser. Mais elle ne suffit pas. En 1971, le Bangladesh, musulman, s’est séparé du Pakistan, musulman lui aussi, pour des raisons de langue et d’injustice. ==La religion est souvent l’étendard d’un conflit, rarement sa seule cause.=="
+    },
+    {
+     "type": "p",
+     "texte": "==Entre l’Inde et le Pakistan, la religion a servi à fonder deux nations et sert encore à entretenir leur rivalité.== À l’intérieur, chaque crise fragilise les minorités : musulmans en Inde, hindous et chrétiens au Pakistan."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1950** : l’Inde adopte un **sécularisme** d’égal respect, différent de la laïcité française.",
+  "Environ **80 % d’hindous** et **14 % de musulmans**.",
+  "L’**Hindutva** et le **BJP** défendent une nation hindoue : **Ayodhya, 1992 et 2024**.",
+  "**1947** : partition, douze millions de déplacés.",
+  "**Cachemire** : guerres, autonomie supprimée en **2019**, combats en **2025**."
+ ],
+ "quiz": [
+  {
+   "question": "Que promet le sécularisme indien ?",
+   "reponses": [
+    "L’interdiction des religions",
+    "Une religion d’État",
+    "Un respect égal de toutes les religions"
+   ],
+   "bonne": 2,
+   "explication": "L’État peut aider les cultes, à condition de les traiter également."
+  },
+  {
+   "question": "Que se passe-t-il à Ayodhya en 1992 ?",
+   "reponses": [
+    "Une mosquée est détruite",
+    "Un traité est signé",
+    "Gandhi est assassiné"
+   ],
+   "bonne": 0,
+   "explication": "Des émeutes suivent dans tout le pays."
+  },
+  {
+   "question": "Qui trace la frontière de 1947 ?",
+   "reponses": [
+    "Nehru",
+    "Cyril Radcliffe",
+    "Jinnah"
+   ],
+   "bonne": 1,
+   "explication": "Ce juge britannique dispose de cinq semaines."
+  },
+  {
+   "question": "Que montre la naissance du Bangladesh ?",
+   "reponses": [
+    "Qu’une religion commune ne suffit pas à unir un pays",
+    "Que l’Inde a annexé le Bengale",
+    "Que la partition était inutile"
+   ],
+   "bonne": 0,
+   "explication": "La langue et les inégalités ont pesé davantage."
+  }
+ ],
+ "ecrire": "Sujet : « Religion et politique en Inde depuis 1947. » Rédige l’introduction complète, puis le titre et l’idée principale de chacune de tes parties.",
+ "evenements": [
+  "hgp5_11",
+  "hgp5_12",
+  "hgp5_13",
+  "hgp5_14",
+  "hgp5_15"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Analyser les relations entre États et religions », spécialité HGGSP, classe de première, juin 2020.",
+  "Christophe Jaffrelot, L’Inde de Modi, 2019.",
+  "Office of the Registrar General of India, recensement de 2011.",
+  "Carte : HistoriAxe, fond Natural Earth."
+ ]
+}

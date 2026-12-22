@@ -118,6 +118,7 @@ test('byTheme, forEvent et next suivent l\'ordre du programme', () => {
     assert.deepEqual(['histoire', 'geographie', 'emc'].map((m) => LeconsCore.byTheme(cat, '2de', m).reduce((n, g) => n + g.lecons.length, 0)), [13, 10, 3]);
     assert.deepEqual(['histoire', 'geographie', 'emc'].map((m) => LeconsCore.byTheme(cat, '1re', m).reduce((n, g) => n + g.lecons.length, 0)), [12, 12, 4]);
     assert.deepEqual(['histoire', 'geographie', 'emc'].map((m) => LeconsCore.byTheme(cat, 'Tle', m).reduce((n, g) => n + g.lecons.length, 0)), [19, 11, 4]);
+    assert.deepEqual(LeconsCore.byTheme(cat, 'HGGSP-1re', 'hggsp').map((g) => g.lecons.length), [4, 4, 4, 4, 4]);
     assert.equal(LeconsCore.next(cat, 'byzance-carolingiens').id, 'islam-bagdad');
     assert.equal(LeconsCore.next(cat, 'roi-absolu'), null, 'la leçon suivante reste dans la même matière');
     assert.deepEqual(LeconsCore.forEvent(cat, ['5e_7']).map((l) => l.id), ['byzance-carolingiens']);
@@ -130,6 +131,11 @@ test('tous les événements de 6e, de 5e, de 4e, de 3e, de 2de, de 1re et de Ter
     for (let i = 1; i <= 40; i++) assert.ok(LeconsCore.forEvent(cat, ['4e_' + i]).length, '4e_' + i);
     for (let i = 1; i <= 49; i++) if (i !== 26) assert.ok(LeconsCore.forEvent(cat, ['3e_' + i]).length, '3e_' + i); // 3e_26 n'existe pas
     Object.entries({ sp: 12, s1: 19, s2: 18, s3: 16, s4: 17, p1: 15, p2: 16, p3: 18, p4: 17, t1: 23, t2: 21, t3: 16, t4: 18 }).forEach(([p, n]) => { for (let i = 1; i <= n; i++) if (p + i !== 't118') assert.ok(LeconsCore.forEvent(cat, [p + '_' + i]).length, p + '_' + i); });
+});
+
+test('tous les événements de la spécialité HGGSP sont dans au moins une de ses leçons', () => {
+    const cat = construire().lecons.filter((l) => l.matiere === 'hggsp');
+    Object.entries({ hgp1: 18, hgp2: 20, hgp3: 20, hgp4: 17, hgp5: 15 }).forEach(([p, n]) => { for (let i = 1; i <= n; i++) assert.ok(LeconsCore.forEvent(cat, [p + '_' + i]).length, p + '_' + i); });
 });
 
 test('la progression des leçons est synchronisée, et effacée avec le reste', () => {

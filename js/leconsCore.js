@@ -26,13 +26,14 @@
 
     // Un élève de collège lit un cours moins vite qu'un adulte lit un récit (RecitsCore : 230).
     var WORDS_PER_MINUTE = 170;
-    var MATIERES = ['histoire', 'geographie', 'emc'];
+    // La spécialité HGGSP mêle les disciplines : ses classes n'ont qu'une matière, donc pas d'onglets.
+    var MATIERES = ['histoire', 'geographie', 'emc', 'hggsp'];
     var BLOCK_TYPES = ['p', 'figure', 'anecdote', 'idee', 'cas', 'citation', 'tableau', 'barres'];
     // Les classes qui ont des leçons : le thème de l'app dont la carte ouvre l'écran de la classe.
     var CLASSES = { col_6e: '6e', thm_5e: '5e', thm_4e: '4e', thm_3e: '3e' };
     // Au lycée, une classe est un dossier de plusieurs thèmes : on la reconnaît à son premier thème. Ses thèmes ouvrent toujours le jeu,
     // et une carte de plus, sur l'écran des thèmes, ouvre les leçons (js/app/lecons.js, buildClasseLauncher).
-    var CLASSES_LYCEE = { sec_t1: '2de', pre_t1: '1re', ter_t1: 'Tle' };
+    var CLASSES_LYCEE = { sec_t1: '2de', pre_t1: '1re', ter_t1: 'Tle', hggsp_pre_t1: 'HGGSP-1re' };
 
     // Les marques, de la plus englobante à la plus petite : un surlignage peut contenir du gras et des mots définis.
     var MARKS = [

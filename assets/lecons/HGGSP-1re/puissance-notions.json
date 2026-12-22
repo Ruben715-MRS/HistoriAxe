@@ -1,0 +1,254 @@
+{
+ "id": "puissance-notions",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Analyser les dynamiques des puissances internationales",
+ "titre": "Qu’est-ce qu’une puissance ?",
+ "resume": "Des chars, des films, une monnaie, un siège à l’ONU : la puissance a plusieurs visages.",
+ "question": "Qu’est-ce qui permet à un État de peser sur les autres ?",
+ "accroche": "**1935, dit-on.** Un ministre français conseille à Staline de ménager les catholiques, pour plaire à Rome. « Le pape ? Combien de divisions ? » aurait répondu Staline. La phrase est peut-être arrangée, mais la question est bonne. La puissance se compte-t-elle en soldats ? L’URSS a disparu en 1991. La papauté est toujours là.",
+ "mots": {
+  "puissance": {
+   "mot": "Puissance",
+   "def": "Capacité d’un État à faire, à faire faire, à empêcher de faire et à refuser de faire."
+  },
+  "hard": {
+   "mot": "Hard power",
+   "def": "Puissance dure : contraindre par la force ou par l’argent."
+  },
+  "soft": {
+   "mot": "Soft power",
+   "def": "Puissance douce : attirer et convaincre sans contraindre."
+  },
+  "smart": {
+   "mot": "Smart power",
+   "def": "Combinaison réfléchie de la contrainte et de l’attraction."
+  },
+  "projection": {
+   "mot": "Capacité de projection",
+   "def": "Aptitude à envoyer et à soutenir des troupes loin de son territoire."
+  },
+  "multipolaire": {
+   "mot": "Monde multipolaire",
+   "def": "Monde où plusieurs puissances comptent, sans maître unique."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1945",
+   "texte": "Cinq États obtiennent le droit de veto à l’ONU"
+  },
+  {
+   "date": "1962",
+   "texte": "Raymond Aron publie Paix et guerre entre les nations"
+  },
+  {
+   "date": "1990",
+   "texte": "Joseph Nye popularise le soft power"
+  },
+  {
+   "date": "1991",
+   "texte": "Dissolution de l’URSS"
+  },
+  {
+   "date": "2001",
+   "texte": "Attentats du 11 septembre"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Définir un mot trop simple",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au quotidien, on dit d’un pays qu’il est « puissant » sans préciser. **Raymond Aron** propose en 1962 une définition : la capacité d’imposer sa volonté aux autres. La [[puissance|puissance]] n’est donc pas un objet que l’on possède. ==La puissance est une relation : un État n’est puissant que par rapport à d’autres États.=="
+    },
+    {
+     "type": "p",
+     "texte": "Le politiste américain **Joseph Nye** distingue deux manières d’agir. Le [[hard power|hard]] contraint : armée, sanctions, chantage économique. Le [[soft power|soft]] séduit : langue, cinéma, universités, valeurs. Quand un État combine les deux avec habileté, Nye parle de [[smart power|smart]]."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois façons d’obtenir quelque chose",
+     "colonnes": [
+      "Comment",
+      "Exemple"
+     ],
+     "lignes": [
+      [
+       "Hard",
+       "Je t’oblige",
+       "La Russie envahit l’Ukraine en 2022"
+      ],
+      [
+       "Soft",
+       "Tu en as envie",
+       "La série coréenne qui donne envie d’apprendre le coréen"
+      ],
+      [
+       "Smart",
+       "Je mêle les deux",
+       "Le plan Marshall : de l’aide, du commerce et des alliances"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le soft power est gentil, le hard power est méchant.",
+     "verdict": "Non.",
+     "texte": "Ce sont des outils. Un État autoritaire peut financer des médias et des bourses pour embellir son image. Une armée peut protéger des civils. Il faut toujours demander : dans quel but, et au profit de qui ?"
+    }
+   ]
+  },
+  {
+   "titre": "Les fondements : dresser le tableau",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour comparer des États, on observe quatre domaines. Aucun ne suffit seul. Le **territoire** et la population donnent des ressources, pas toujours des moyens. L’**économie** finance tout le reste. L’**armée** protège et menace. La **diplomatie** et la **culture** font accepter ses idées."
+    },
+    {
+     "type": "tableau",
+     "titre": "Des indicateurs à croiser",
+     "colonnes": [
+      "Indicateur",
+      "En tête"
+     ],
+     "lignes": [
+      [
+       "Territoire",
+       "Superficie",
+       "Russie"
+      ],
+      [
+       "Population",
+       "Habitants",
+       "Inde, puis Chine"
+      ],
+      [
+       "Économie",
+       "PIB en dollars",
+       "États-Unis, puis Chine"
+      ],
+      [
+       "Armée",
+       "Dépenses",
+       "États-Unis, puis Chine"
+      ],
+      [
+       "Diplomatie",
+       "Veto à l’ONU",
+       "États-Unis, Russie, Chine, France, Royaume-Uni"
+      ]
+     ]
+    },
+    {
+     "type": "barres",
+     "titre": "Les dépenses militaires en 2025",
+     "lignes": [
+      {
+       "nom": "Monde",
+       "valeur": 2887
+      },
+      {
+       "nom": "États-Unis",
+       "valeur": 954
+      }
+     ],
+     "source": "SIPRI, avril 2026.",
+     "unite": "milliards de dollars"
+    },
+    {
+     "type": "p",
+     "texte": "Un pays dépense donc à lui seul un tiers du total. ==Les États-Unis restent la seule puissance capable d’agir partout et dans tous les domaines à la fois.== Leur [[capacité de projection|projection]] repose sur onze porte-avions géants et des centaines de bases. Neuf États possèdent l’arme nucléaire. Cinq seulement sont reconnus par le traité de 1968."
+    }
+   ]
+  },
+  {
+   "titre": "Une hiérarchie qui bouge",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Après 1991, certains parlent d’« hyperpuissance » américaine. Le 11 septembre 2001 montre qu’elle est vulnérable. Puis la Chine devient la deuxième économie du monde, en 2010. On décrit aujourd’hui un [[monde multipolaire|multipolaire]]."
+    },
+    {
+     "type": "p",
+     "texte": "D’autres États pèsent dans leur région : l’Inde, le Brésil, la Turquie, l’Arabie saoudite. Le groupe des **BRICS**, élargi en 2024 et en 2025, réclame plus de place dans les institutions créées en 1945. Il est uni par cette demande, bien plus que par une politique commune."
+    },
+    {
+     "type": "cas",
+     "titre": "Riche, mais puissant ?",
+     "texte": "Le Qatar compte environ trois millions d’habitants, dont peu de citoyens. Son sous-sol regorge de gaz. Il a organisé la Coupe du monde de football en 2022, possède la chaîne Al Jazeera, héberge une grande base américaine et sert de médiateur dans plusieurs guerres.",
+     "question": "Le Qatar est-il une puissance internationale ?",
+     "reponse": "Il a de l’influence, grâce à l’argent, aux médias et à la diplomatie. Mais il dépend des États-Unis pour sa sécurité, et il a été bombardé malgré cela. On parle plutôt d’un État influent. Cela te montre qu’un seul domaine ne fait pas une grande puissance."
+    },
+    {
+     "type": "p",
+     "texte": "==Aucune puissance n’est acquise : elle se construit, se transforme et peut s’effondrer.== C’est l’objet des leçons suivantes. Tu verras d’abord un empire qui décline et un État qui veut revenir. Puis des formes discrètes de domination. Enfin, le cas des États-Unis."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La **puissance** est une relation : imposer, influencer, ou résister.",
+  "**Hard power** : contraindre. **Soft power** : séduire. **Smart power** : combiner.",
+  "On croise **territoire, population, économie, armée, diplomatie, culture**.",
+  "Les **États-Unis** sont les seuls en tête dans presque tous les domaines.",
+  "Le monde devient **multipolaire** : les hiérarchies changent."
+ ],
+ "quiz": [
+  {
+   "question": "Qui a popularisé la notion de soft power ?",
+   "reponses": [
+    "Raymond Aron",
+    "Joseph Nye",
+    "Staline"
+   ],
+   "bonne": 1,
+   "explication": "Politiste américain, il l’emploie à partir de 1990."
+  },
+  {
+   "question": "Lequel de ces exemples relève du hard power ?",
+   "reponses": [
+    "Un institut de langue",
+    "Un festival de cinéma",
+    "Des sanctions économiques"
+   ],
+   "bonne": 2,
+   "explication": "Elles contraignent, même sans soldats."
+  },
+  {
+   "question": "Quelle part des dépenses militaires mondiales les États-Unis représentent-ils ?",
+   "reponses": [
+    "Environ un tiers",
+    "Environ un dixième",
+    "Plus de la moitié"
+   ],
+   "bonne": 0,
+   "explication": "954 milliards sur 2 887 en 2025."
+  },
+  {
+   "question": "Pourquoi dit-on que la puissance est une relation ?",
+   "reponses": [
+    "Parce qu’elle suppose des alliances",
+    "Parce qu’elle se mesure par rapport aux autres",
+    "Parce qu’elle est secrète"
+   ],
+   "bonne": 1,
+   "explication": "Un même pays peut dominer son voisin et subir un plus fort."
+  }
+ ],
+ "ecrire": "Choisis un État (Inde, Turquie, Brésil, Japon, France). Fais son portrait de puissance en quatre domaines, puis donne ses deux principales faiblesses.",
+ "evenements": [
+  "hgp2_5",
+  "hgp2_15",
+  "hgp2_18"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Analyser les dynamiques des puissances internationales », spécialité HGGSP, classe de première, septembre 2019.",
+  "Joseph Nye, Bound to Lead, 1990.",
+  "Raymond Aron, Paix et guerre entre les nations, 1962.",
+  "SIPRI, Trends in World Military Expenditure 2025, avril 2026."
+ ]
+}

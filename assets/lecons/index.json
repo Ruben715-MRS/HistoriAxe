@@ -2162,6 +2162,325 @@
       "resume": "Majorité qualifiée à Bruxelles, veto à New York, consensus aux COP. Trois façons de s’accorder.",
       "minutes": 5,
       "evenements": []
+    },
+    {
+      "id": "democratie-regimes",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Comprendre un régime politique : la démocratie",
+      "titre": "La démocratie, les démocraties",
+      "resume": "La Corée du Nord se dit « démocratique ». Comment savoir si un régime l’est vraiment ?",
+      "minutes": 4,
+      "evenements": [
+        "hgp1_1",
+        "hgp1_4",
+        "hgp1_5",
+        "hgp1_8",
+        "hgp1_9",
+        "hgp1_10"
+      ]
+    },
+    {
+      "id": "democratie-directe-representative",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Comprendre un régime politique : la démocratie",
+      "titre": "Participer ou être représenté ?",
+      "resume": "À Athènes, on votait les lois sur une colline. Nous élisons des députés. Avons-nous perdu quelque chose ?",
+      "minutes": 5,
+      "evenements": [
+        "hgp1_1",
+        "hgp1_2",
+        "hgp1_3",
+        "hgp1_6"
+      ]
+    },
+    {
+      "id": "democraties-avancees-reculs",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Comprendre un régime politique : la démocratie",
+      "titre": "Démocraties : mourir, renaître",
+      "resume": "Santiago, 1973 : une démocratie s’effondre. Lisbonne, 1974 : une autre commence, avec des fleurs.",
+      "minutes": 5,
+      "evenements": [
+        "hgp1_7",
+        "hgp1_11",
+        "hgp1_12",
+        "hgp1_13"
+      ]
+    },
+    {
+      "id": "ue-democratie",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Comprendre un régime politique : la démocratie",
+      "titre": "L’Union européenne est-elle démocratique ?",
+      "resume": "Tu votes pour des députés européens, mais qui décide vraiment à Bruxelles ?",
+      "minutes": 4,
+      "evenements": [
+        "hgp1_14",
+        "hgp1_15",
+        "hgp1_16",
+        "hgp1_17",
+        "hgp1_18"
+      ]
+    },
+    {
+      "id": "puissance-notions",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Analyser les dynamiques des puissances internationales",
+      "titre": "Qu’est-ce qu’une puissance ?",
+      "resume": "Des chars, des films, une monnaie, un siège à l’ONU : la puissance a plusieurs visages.",
+      "minutes": 4,
+      "evenements": [
+        "hgp2_5",
+        "hgp2_15",
+        "hgp2_18"
+      ]
+    },
+    {
+      "id": "puissances-essor-declin",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Analyser les dynamiques des puissances internationales",
+      "titre": "Empire ottoman, Russie : monter, tomber, revenir",
+      "resume": "Un empire de six siècles s’éteint en 1922. Un autre éclate en 1991 et cherche sa revanche.",
+      "minutes": 4,
+      "evenements": [
+        "hgp2_1",
+        "hgp2_2",
+        "hgp2_3",
+        "hgp2_4",
+        "hgp2_5",
+        "hgp2_6",
+        "hgp2_7"
+      ]
+    },
+    {
+      "id": "puissance-formes-indirectes",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Analyser les dynamiques des puissances internationales",
+      "titre": "Langue, numérique, routes : la puissance discrète",
+      "resume": "Dominer sans envahir : une langue, un logiciel, un port peuvent suffire.",
+      "minutes": 5,
+      "evenements": [
+        "hgp2_8",
+        "hgp2_9",
+        "hgp2_10",
+        "hgp2_11",
+        "hgp2_12",
+        "hgp2_13"
+      ]
+    },
+    {
+      "id": "puissance-etats-unis",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Analyser les dynamiques des puissances internationales",
+      "titre": "Les États-Unis, une puissance sans égale ?",
+      "resume": "Premiers presque partout, contestés souvent, et désormais tentés de quitter la table.",
+      "minutes": 5,
+      "evenements": [
+        "hgp2_14",
+        "hgp2_15",
+        "hgp2_16",
+        "hgp2_17",
+        "hgp2_18",
+        "hgp2_19",
+        "hgp2_20"
+      ]
+    },
+    {
+      "id": "frontieres-monde",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Étudier les divisions politiques du monde : les frontières",
+      "titre": "Un monde sans frontières ?",
+      "resume": "On les disait dépassées. Jamais il n’y en a eu autant, ni autant de murs.",
+      "minutes": 4,
+      "evenements": [
+        "hgp3_8",
+        "hgp3_20"
+      ]
+    },
+    {
+      "id": "tracer-frontieres",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Étudier les divisions politiques du monde : les frontières",
+      "titre": "Tracer pour se protéger, partager, séparer",
+      "resume": "Un mur romain, une conférence à Berlin, une ligne au crayon en Corée : trois raisons de tracer.",
+      "minutes": 5,
+      "evenements": [
+        "hgp3_1",
+        "hgp3_2",
+        "hgp3_3",
+        "hgp3_4",
+        "hgp3_5",
+        "hgp3_6",
+        "hgp3_7"
+      ]
+    },
+    {
+      "id": "frontieres-debat",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Étudier les divisions politiques du monde : les frontières",
+      "titre": "Des frontières en débat",
+      "resume": "Une ligne le long d’un fleuve a mis 45 ans à être acceptée. En mer, on a inventé autre chose.",
+      "minutes": 5,
+      "evenements": [
+        "hgp3_9",
+        "hgp3_10",
+        "hgp3_11",
+        "hgp3_12",
+        "hgp3_13",
+        "hgp3_14",
+        "hgp3_20"
+      ]
+    },
+    {
+      "id": "frontieres-ue",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Étudier les divisions politiques du monde : les frontières",
+      "titre": "Les frontières de l’Union européenne",
+      "resume": "Effacées à l’intérieur, durcies à l’extérieur : l’Europe a déplacé ses frontières.",
+      "minutes": 5,
+      "evenements": [
+        "hgp3_15",
+        "hgp3_16",
+        "hgp3_17",
+        "hgp3_18",
+        "hgp3_19"
+      ]
+    },
+    {
+      "id": "s-informer-aujourdhui",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "S’informer : un regard critique sur les sources et modes de communication",
+      "titre": "Comment s’informe-t-on aujourd’hui ?",
+      "resume": "Jamais autant d’informations, jamais aussi peu de confiance.",
+      "minutes": 4,
+      "evenements": [
+        "hgp4_2",
+        "hgp4_8",
+        "hgp4_13",
+        "hgp4_14"
+      ]
+    },
+    {
+      "id": "revolutions-information",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "S’informer : un regard critique sur les sources et modes de communication",
+      "titre": "De Gutenberg à Internet",
+      "resume": "Le papier, le son, l’image, le réseau : quatre fois, l’information a changé de vitesse et de public.",
+      "minutes": 4,
+      "evenements": [
+        "hgp4_1",
+        "hgp4_2",
+        "hgp4_3",
+        "hgp4_4",
+        "hgp4_5",
+        "hgp4_6",
+        "hgp4_13"
+      ]
+    },
+    {
+      "id": "information-liberte-controle",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "S’informer : un regard critique sur les sources et modes de communication",
+      "titre": "Libre ou contrôlée ? L’information et le pouvoir",
+      "resume": "Un capitaine innocent, une agence de presse, une guerre à la télévision : trois combats pour la vérité.",
+      "minutes": 5,
+      "evenements": [
+        "hgp4_7",
+        "hgp4_8",
+        "hgp4_9",
+        "hgp4_10",
+        "hgp4_11",
+        "hgp4_12"
+      ]
+    },
+    {
+      "id": "information-internet",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "S’informer : un regard critique sur les sources et modes de communication",
+      "titre": "L’information à l’heure d’Internet",
+      "resume": "Un témoin filme, une employée alerte, un inconnu accuse : comment savoir qui croire ?",
+      "minutes": 5,
+      "evenements": [
+        "hgp4_14",
+        "hgp4_15",
+        "hgp4_16",
+        "hgp4_17"
+      ]
+    },
+    {
+      "id": "etats-religions",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Analyser les relations entre États et religions",
+      "titre": "États et religions aujourd’hui",
+      "resume": "Un roi chef d’Église, un président qui jure sur la Bible, un guide suprême religieux : qui décide ?",
+      "minutes": 4,
+      "evenements": [
+        "hgp5_1",
+        "hgp5_6",
+        "hgp5_7",
+        "hgp5_8",
+        "hgp5_10"
+      ]
+    },
+    {
+      "id": "pouvoir-religion-empires",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Analyser les relations entre États et religions",
+      "titre": "Couronne, tiare et turban : pouvoir et religion vers l’an 800",
+      "resume": "Rome, Constantinople, Bagdad : trois empires, un Dieu unique, et une même question : qui commande ?",
+      "minutes": 5,
+      "evenements": [
+        "hgp5_2",
+        "hgp5_3",
+        "hgp5_4",
+        "hgp5_5"
+      ]
+    },
+    {
+      "id": "secularisations-turquie-etats-unis",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Analyser les relations entre États et religions",
+      "titre": "Turquie, États-Unis : deux laïcités",
+      "resume": "L’une fut imposée d’en haut, l’autre protège toutes les Églises. Les deux sont disputées.",
+      "minutes": 5,
+      "evenements": [
+        "hgp5_9"
+      ]
+    },
+    {
+      "id": "inde-etat-religions",
+      "classe": "HGGSP-1re",
+      "matiere": "hggsp",
+      "theme": "Analyser les relations entre États et religions",
+      "titre": "L’Inde : un État, mille croyances",
+      "resume": "Le pays de Gandhi se dit « séculier ». Le nationalisme hindou veut en changer le sens.",
+      "minutes": 5,
+      "evenements": [
+        "hgp5_11",
+        "hgp5_12",
+        "hgp5_13",
+        "hgp5_14",
+        "hgp5_15"
+      ]
     }
   ]
 }

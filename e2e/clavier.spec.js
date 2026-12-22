@@ -421,7 +421,8 @@ test('le détecteur détecte : un clic sans clavier est bien signalé', async ({
 
 test('aucun écran de l’app n’a de zone cliquable hors d’atteinte du clavier', async ({ page }) => {
     const trouvailles = new Map();
-    // Le parcours est partagé avec les contrastes (voir e2e/ecrans.js).
+    // Le parcours est partagé avec les contrastes (voir e2e/ecrans.js) : il visite tous les écrans et dépasse la limite commune sur une machine lente.
+    test.setTimeout(240_000);
     await parcourirLesEcrans(page, async etape => {
         (await page.evaluate(INVENTAIRE)).forEach(l => { if (!trouvailles.has(l)) trouvailles.set(l, etape); });
     });

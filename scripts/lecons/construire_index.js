@@ -56,6 +56,13 @@ const ORDRE = {
         'ue-cohesion-competitivite', 'ue-ouverture', 'frontieres-france',
         'france-lignes-force', 'france-recompositions',
         'debat-democratique', 'participer', 'deliberer-institutions', 'decider-europe-monde'
+    ],
+    'HGGSP-1re': [
+        'democratie-regimes', 'democratie-directe-representative', 'democraties-avancees-reculs', 'ue-democratie',
+        'puissance-notions', 'puissances-essor-declin', 'puissance-formes-indirectes', 'puissance-etats-unis',
+        'frontieres-monde', 'tracer-frontieres', 'frontieres-debat', 'frontieres-ue',
+        's-informer-aujourdhui', 'revolutions-information', 'information-liberte-controle', 'information-internet',
+        'etats-religions', 'pouvoir-religion-empires', 'secularisations-turquie-etats-unis', 'inde-etat-religions'
     ]
 };
 const dir = path.resolve(__dirname, '../../assets/lecons');

@@ -1,0 +1,212 @@
+{
+ "id": "puissance-formes-indirectes",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Analyser les dynamiques des puissances internationales",
+ "titre": "Langue, numérique, routes : la puissance discrète",
+ "resume": "Dominer sans envahir : une langue, un logiciel, un port peuvent suffire.",
+ "question": "Comment les États s’affirment-ils sans employer la force ?",
+ "accroche": "**Le Pirée, près d’Athènes, 2016.** La Grèce, écrasée de dettes, vend la majorité de son grand port. L’acheteur s’appelle **Cosco**, une entreprise publique chinoise. Aucun soldat n’a débarqué. En quelques années, Le Pirée devient l’un des premiers ports de Méditerranée. Et la Chine gagne une porte d’entrée en Europe.",
+ "mots": {
+  "lingua": {
+   "mot": "Langue véhiculaire",
+   "def": "Langue commune à des personnes de langues maternelles différentes."
+  },
+  "francophonie": {
+   "mot": "Francophonie",
+   "def": "Ensemble des locuteurs du français. Avec une majuscule, organisation d’États et de gouvernements."
+  },
+  "gafam": {
+   "mot": "GAFAM",
+   "def": "Google, Apple, Facebook (Meta), Amazon et Microsoft."
+  },
+  "batx": {
+   "mot": "BATX",
+   "def": "Baidu, Alibaba, Tencent et Xiaomi, géants chinois du numérique."
+  },
+  "extraterritorialite": {
+   "mot": "Extraterritorialité",
+   "def": "Application des lois d’un État hors de son territoire."
+  },
+  "bri": {
+   "mot": "Nouvelles routes de la soie",
+   "def": "Projet chinois de routes, de rails, de ports et de câbles vers le reste du monde."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1970",
+   "texte": "Création de l’ACCT, ancêtre de l’OIF"
+  },
+  {
+   "date": "1998",
+   "texte": "Fondation de Google"
+  },
+  {
+   "date": "2004",
+   "texte": "Premier institut Confucius, à Séoul"
+  },
+  {
+   "date": "2013",
+   "texte": "Lancement des nouvelles routes de la soie"
+  },
+  {
+   "date": "2018",
+   "texte": "Scandale Cambridge Analytica"
+  },
+  {
+   "date": "2024",
+   "texte": "Le règlement européen sur les marchés numériques s’applique"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Imposer ses mots",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En 1919, le traité de Versailles est rédigé en français et en anglais. C’était une première : le français perdait son monopole diplomatique. Aujourd’hui, l’**anglais** est la grande [[langue véhiculaire|lingua]] du monde, en science, en finance, sur les réseaux."
+    },
+    {
+     "type": "p",
+     "texte": "Pourquoi est-ce un enjeu de puissance ? Parce qu’une langue transporte des idées, des normes, des produits. ==Un pays dont la langue sert à négocier possède un avantage : il pense, écrit et plaide dans ses propres mots.== À l’ONU, il y a six langues officielles, mais seulement deux langues de travail au Secrétariat : l’anglais et le français."
+    },
+    {
+     "type": "p",
+     "texte": "La [[francophonie|francophonie]] compte environ **396 millions** de locuteurs, selon l’OIF en 2026. La majorité vit en Afrique. Mais le Mali, le Burkina Faso et le Niger ont annoncé en 2025 qu’ils quittaient l’organisation. La Chine, elle, ouvre des **instituts Confucius** depuis 2004. Plusieurs pays, dont les États-Unis, en ont fermé, par crainte de la censure et de la surveillance."
+    },
+    {
+     "type": "idee",
+     "affirmation": "On parle anglais partout parce que c’est une langue facile.",
+     "verdict": "Non.",
+     "texte": "Aucune langue ne s’impose par sa grammaire. L’anglais a suivi l’Empire britannique, puis la puissance économique et culturelle américaine. Le latin, l’arabe, l’espagnol et le français se sont répandus de la même manière : avec des marchands, des soldats, des écoles et des livres."
+    }
+   ]
+  },
+  {
+   "titre": "Les géants du numérique, au-dessus des États ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Les [[GAFAM|gafam]] valent en Bourse plus que le PIB de la plupart des États. Leurs services sont devenus indispensables. Ils fixent des règles que des milliards de personnes acceptent d’un clic. En Chine, un marché fermé a fait grandir les [[BATX|batx]]."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le quiz qui aspirait tout",
+     "texte": "Un test de personnalité circule sur Facebook. 270 000 personnes y répondent. L’application récupère aussi les données de leurs amis : jusqu’à 87 millions de profils. L’entreprise Cambridge Analytica s’en sert pour cibler des électeurs. L’affaire éclate en mars 2018, grâce à un ancien employé, Christopher Wylie.",
+     "fiabilite": "Bien attesté : Facebook a reconnu les faits et payé des amendes. L’effet réel sur les votes reste discuté."
+    },
+    {
+     "type": "p",
+     "texte": "Les États sont-ils impuissants ? Pas tout à fait. L’Union européenne protège les données depuis **2018** et impose des règles aux plateformes. En 2020, le Royaume-Uni écarte le chinois **Huawei** de son réseau 5G, sous la pression de Washington. ==Les géants du numérique dépassent les frontières, mais ils restent liés à un État qui les protège, les surveille ou les utilise.=="
+    },
+    {
+     "type": "p",
+     "texte": "Washington dispose d’une arme de plus : l’[[extraterritorialité|extraterritorialite]]. Une entreprise étrangère qui utilise des dollars ou des composants américains peut être punie par la justice des États-Unis."
+    }
+   ]
+  },
+  {
+   "titre": "Tenir les routes",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Les nouvelles routes de la soie",
+     "src": "assets/lecons/HGGSP-1re/routes-soie-2013.svg",
+     "alt": "Carte de l’Europe, de l’Asie et de l’Afrique. Une route terrestre relie Xi’an à Duisbourg par le Kazakhstan et Moscou. Une route maritime relie Shanghai au Pirée par Singapour, Hambantota, Gwadar, Djibouti et Suez.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "legende": "Tracés simplifiés. En rouge, la route terrestre ; en bleu, la route maritime.",
+     "questions": [
+      [
+       "Quels détroits la route terrestre permet-elle d’éviter ?",
+       "Malacca, Bab el-Mandeb et le canal de Suez, que d’autres pourraient bloquer."
+      ],
+      [
+       "Pourquoi Djibouti compte-t-il autant ?",
+       "Il surveille l’entrée de la mer Rouge. La Chine y a ouvert une base militaire en 2017."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En **2013**, **Xi Jinping** lance les [[nouvelles routes de la soie|bri]]. Environ 150 pays y adhèrent. La Chine prête, construit, équipe. Elle écoule ainsi ses productions, assure son approvisionnement et gagne des amis à l’ONU."
+    },
+    {
+     "type": "cas",
+     "titre": "Le port de Hambantota",
+     "texte": "Le Sri Lanka emprunte à la Chine pour construire un port. Il attire peu de navires. En 2017, le pays, endetté, cède l’exploitation pour 99 ans à une entreprise chinoise. Des responsables américains parlent de « piège de la dette ».",
+     "question": "La Chine a-t-elle tendu un piège ?",
+     "reponse": "Les chercheurs sont partagés. Le projet venait aussi du gouvernement sri-lankais, et la majorité de sa dette était due à d’autres prêteurs. Mais le résultat est là : la Chine tient un port bien placé. L’influence n’exige pas forcément un plan secret."
+    },
+    {
+     "type": "p",
+     "texte": "==Les nouvelles routes de la soie montrent qu’un prêt, un port ou un câble peuvent créer une dépendance aussi solide qu’une alliance.== Des pays s’en méfient : l’Italie est sortie du projet fin 2023, le Panama en 2025. L’Union européenne a lancé un programme concurrent, *Global Gateway*."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Une **langue** porte des idées, des normes et des marchés.",
+  "**OIF** : 396 millions de francophones en 2026, surtout en Afrique.",
+  "**GAFAM** et **BATX** rivalisent avec les États, qui reprennent la main par la loi.",
+  "**2013** : la Chine lance les **nouvelles routes de la soie**.",
+  "La puissance indirecte crée des **dépendances** plutôt que des conquêtes."
+ ],
+ "quiz": [
+  {
+   "question": "Quelles sont les langues de travail du Secrétariat de l’ONU ?",
+   "reponses": [
+    "Les six langues officielles",
+    "L’anglais seulement",
+    "L’anglais et le français"
+   ],
+   "bonne": 2,
+   "explication": "Les six langues officielles servent dans les débats et les documents."
+  },
+  {
+   "question": "Combien de profils Facebook sont touchés par l’affaire Cambridge Analytica ?",
+   "reponses": [
+    "Jusqu’à 87 millions",
+    "270 000",
+    "Un milliard"
+   ],
+   "bonne": 0,
+   "explication": "270 000 personnes ont répondu, mais leurs amis ont été aspirés aussi."
+  },
+  {
+   "question": "Où la Chine ouvre-t-elle une base militaire en 2017 ?",
+   "reponses": [
+    "Au Pirée",
+    "À Djibouti",
+    "À Hambantota"
+   ],
+   "bonne": 1,
+   "explication": "Les deux autres sont des ports commerciaux."
+  },
+  {
+   "question": "Qu’est-ce que l’extraterritorialité du droit américain ?",
+   "reponses": [
+    "L’interdiction de voyager",
+    "La vente d’ambassades",
+    "L’application de lois américaines hors des États-Unis"
+   ],
+   "bonne": 2,
+   "explication": "Le dollar et les composants américains servent de point d’appui."
+  }
+ ],
+ "ecrire": "« Un câble sous-marin est-il une arme ? » Réponds en quinze lignes, avec un exemple tiré du numérique et un exemple tiré des routes commerciales.",
+ "evenements": [
+  "hgp2_8",
+  "hgp2_9",
+  "hgp2_10",
+  "hgp2_11",
+  "hgp2_12",
+  "hgp2_13"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Analyser les dynamiques des puissances internationales », spécialité HGGSP, classe de première, septembre 2019.",
+  "Organisation internationale de la Francophonie, La langue française dans le monde, 2026.",
+  "Carte : HistoriAxe, fond Natural Earth."
+ ]
+}

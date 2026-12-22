@@ -18676,9 +18676,11 @@ p.recit-community-badge { margin: 8px 0 0; }
 .lecon-histoire { --lecon-fond: #001a4b; --lecon-encre: #001a4b; --lecon-teinte: #E6ECF8; }
 .lecon-geographie { --lecon-fond: #0b5d4a; --lecon-encre: #0b5d4a; --lecon-teinte: #E0F1EC; }
 .lecon-emc { --lecon-fond: #6b2a63; --lecon-encre: #6b2a63; --lecon-teinte: #F5E8F3; }
+.lecon-hggsp { --lecon-fond: #7a4513; --lecon-encre: #7a4513; --lecon-teinte: #F8EDE1; }
 :root[data-theme="dark"] .lecon-histoire { --lecon-fond: #1c3568; --lecon-encre: #A9C4FF; --lecon-teinte: #1D2A45; }
 :root[data-theme="dark"] .lecon-geographie { --lecon-fond: #12463a; --lecon-encre: #7FD6BD; --lecon-teinte: #173029; }
 :root[data-theme="dark"] .lecon-emc { --lecon-fond: #4f2149; --lecon-encre: #EBAEE2; --lecon-teinte: #33203A; }
+:root[data-theme="dark"] .lecon-hggsp { --lecon-fond: #5a3410; --lecon-encre: #F0BE8C; --lecon-teinte: #33261A; }
 
 .classe-tabs { width: 100%; max-width: 760px; margin: 4px auto 18px; }
 .classe-tabs button { min-height: 44px; transition: none; }

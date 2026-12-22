@@ -1,0 +1,253 @@
+{
+ "id": "pouvoir-religion-empires",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Analyser les relations entre États et religions",
+ "titre": "Couronne, tiare et turban : pouvoir et religion vers l’an 800",
+ "resume": "Rome, Constantinople, Bagdad : trois empires, un Dieu unique, et une même question : qui commande ?",
+ "question": "Comment le pouvoir politique et le pouvoir religieux se renforcent-ils et se disputent-ils ?",
+ "accroche": "**Rome, 25 décembre 800, basilique Saint-Pierre.** Charles, roi des Francs, se relève de sa prière. Le pape **Léon III** pose une couronne sur sa tête. La foule crie : « À Charles, très pieux Auguste, couronné par Dieu ! » Selon son biographe **Éginhard**, Charlemagne aurait dit que, s’il avait su, il ne serait pas entré ce jour-là. Pourquoi serait-il fâché d’être empereur ?",
+ "image": {
+  "src": "assets/portraits/pan_fr_charlemagne.jpg",
+  "alt": "Portrait imaginaire de Charlemagne, couronné, avec une longue barbe."
+ },
+ "mots": {
+  "temporel": {
+   "mot": "Pouvoir temporel",
+   "def": "Pouvoir de gouverner les hommes et les territoires."
+  },
+  "spirituel": {
+   "mot": "Pouvoir spirituel",
+   "def": "Autorité en matière de foi."
+  },
+  "basileus": {
+   "mot": "Basileus",
+   "def": "Titre de l’empereur byzantin."
+  },
+  "patriarche": {
+   "mot": "Patriarche",
+   "def": "Chef d’une grande Église d’Orient, comme celle de Constantinople."
+  },
+  "calife": {
+   "mot": "Calife",
+   "def": "Successeur du prophète Muhammad à la tête de la communauté musulmane."
+  },
+  "oulema": {
+   "mot": "Oulémas",
+   "def": "Savants musulmans, spécialistes du Coran et du droit."
+  },
+  "onction": {
+   "mot": "Sacre",
+   "def": "Cérémonie où l’huile sainte donne au souverain une protection divine."
+  }
+ },
+ "reperes": [
+  {
+   "date": "622",
+   "texte": "L’Hégire : Muhammad quitte La Mecque pour Médine"
+  },
+  {
+   "date": "751-754",
+   "texte": "Pépin devient roi, puis est sacré par le pape"
+  },
+  {
+   "date": "799",
+   "texte": "Léon III est agressé à Rome"
+  },
+  {
+   "date": "25 décembre 800",
+   "texte": "Couronnement de Charlemagne"
+  },
+  {
+   "date": "833-848",
+   "texte": "Le calife impose, puis abandonne une doctrine"
+  },
+  {
+   "date": "1054",
+   "texte": "Rupture entre Rome et Constantinople"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Le pape et l’empereur : un échange de services",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Trois empires vers 800",
+     "src": "assets/lecons/HGGSP-1re/empires-800.svg",
+     "alt": "Carte de l’Europe et du Proche-Orient vers 800. L’empire de Charlemagne couvre la France, l’Allemagne et l’Italie du Nord. L’Empire byzantin tient l’Anatolie et la Grèce. Le califat abbasside s’étend de l’Afrique du Nord à la Perse.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "legende": "Limites simplifiées, d’après les atlas historiques.",
+     "questions": [
+      [
+       "Quel empire est le plus vaste ?",
+       "Le califat de Bagdad."
+      ],
+      [
+       "Quelle ville se trouve entre les Francs et les Byzantins ?",
+       "Rome, où le pape cherche un protecteur."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En **751**, **Pépin** prend le trône des Francs. Il n’est pas de la bonne famille. Le pape l’approuve, puis le [[sacre|onction]]. En échange, Pépin bat les Lombards et donne des terres au pape. Le [[pouvoir temporel|temporel]] protège le [[pouvoir spirituel|spirituel]], qui le légitime."
+    },
+    {
+     "type": "p",
+     "texte": "En **799**, des ennemis attaquent **Léon III** en pleine rue, à Rome. Il s’enfuit chez Charlemagne, qui le rétablit. Un an plus tard vient le couronnement. ==En 800, le pape et l’empereur ont besoin l’un de l’autre : l’un cherche un protecteur, l’autre une légitimité.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "En 800, le pape et l’empereur sont tout-puissants.",
+     "verdict": "Pas du tout.",
+     "texte": "Le pape vient d’échapper à la mort et dépend des armes franques. Charlemagne tient un empire immense par des fidélités personnelles, sans vraie administration. Il se dispute entre ses petits-fils dès 843."
+    },
+    {
+     "type": "p",
+     "texte": "Le geste compte. Si le pape donne la couronne, il paraît supérieur. En **813**, Charlemagne couronne lui-même son fils Louis, à Aix, sans le pape. La question de la préséance va agiter tout le Moyen Âge."
+    }
+   ]
+  },
+  {
+   "titre": "Le basileus : l’empereur au plus près de Dieu",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "À Constantinople, le [[basileus|basileus]] se voit comme le seul empereur romain. Il est le lieutenant de Dieu sur terre. Il réunit les conciles et choisit le [[patriarche|patriarche]]. Il ne célèbre pourtant pas la messe et ne peut pas décider seul de la foi."
+    },
+    {
+     "type": "p",
+     "texte": "Les empereurs du VIIIe siècle l’ont appris. Ils interdisent les images saintes, les icônes. Des moines résistent. En **843**, les images reviennent. ==Le basileus domine l’Église byzantine, mais il ne peut pas lui imposer durablement une croyance.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Quatre mariages et un patriarche",
+     "texte": "L’empereur Léon VI veut un fils. Ses trois premières épouses meurent. L’Église interdit un quatrième mariage. En 906, il épouse pourtant Zoé, qui lui a donné un héritier. À Noël, le patriarche Nicolas lui ferme la porte de Sainte-Sophie. Léon VI le remplace et demande l’accord du pape de Rome.",
+     "fiabilite": "Bien attesté par les sources byzantines : c’est l’« affaire de la tétragamie »."
+    }
+   ]
+  },
+  {
+   "titre": "Le calife : succéder sans être prophète",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le mot [[calife|calife]] veut dire successeur. Muhammad fut à la fois prophète et chef d’une communauté. Le calife hérite du commandement, pas de la révélation. Les **Abbassides**, à Bagdad depuis 762, se disent parents du Prophète."
+    },
+    {
+     "type": "p",
+     "texte": "Qui explique le Coran ? Le calife **al-Mamun** estime que c’est lui. En **833**, il impose une doctrine et fait interroger les juges. Le savant **Ibn Hanbal** refuse, est fouetté, devient un héros. Vers 848, un autre calife abandonne. ==À Bagdad, les [[oulémas|oulema]] obtiennent l’autorité sur la foi, et le calife garde le devoir de la protéger.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Calife et basileus au IXe siècle",
+     "colonnes": [
+      "Calife",
+      "Basileus"
+     ],
+     "lignes": [
+      [
+       "Titre",
+       "Successeur du Prophète",
+       "Lieutenant de Dieu"
+      ],
+      [
+       "Choix du clergé",
+       "Pas de clergé comparable",
+       "Nomme le patriarche"
+      ],
+      [
+       "Limite",
+       "Les savants religieux",
+       "Les conciles et les moines"
+      ],
+      [
+       "Arme",
+       "Le jihad et le pèlerinage",
+       "La mission chez les Slaves"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Au Xe siècle, le calife perd ses provinces. En **945**, des chefs militaires iraniens s’installent à Bagdad. Ils gouvernent ; il garde son titre et la prière en son nom. Le religieux et le politique se séparent donc aussi, dans les faits, en terre d’islam."
+    },
+    {
+     "type": "cas",
+     "titre": "Pourquoi tolérer les autres ?",
+     "texte": "Les trois empires affirment servir le vrai Dieu. Pourtant, juifs et chrétiens vivent à Bagdad contre un impôt, des juifs commercent à la cour de Charlemagne, une mosquée existe à Constantinople.",
+     "question": "Est-ce de la tolérance comme nous l’entendons ?",
+     "reponse": "Non. Personne ne pense que toutes les religions se valent. Mais un empire réunit des peuples variés : les laisser vivre évite des révoltes, rapporte des impôts et des compétences. C’est une inégalité acceptée, pas une liberté reconnue."
+    },
+    {
+     "type": "p",
+     "texte": "==Aucun de ces trois empires ne confond totalement pouvoir politique et autorité religieuse.== Ils s’appuient l’un sur l’autre, se surveillent, se disputent. Garde cette nuance : elle évite bien des caricatures sur aujourd’hui."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**25 décembre 800** : Léon III couronne Charlemagne, dans un échange de services.",
+  "Le **basileus** nomme le patriarche, mais ne dicte pas la foi.",
+  "Le **calife** dirige la communauté ; les **oulémas** interprètent les textes.",
+  "**833-848** : le calife échoue à imposer sa doctrine.",
+  "Pouvoirs **temporel** et **spirituel** sont liés, jamais totalement confondus."
+ ],
+ "quiz": [
+  {
+   "question": "Que cherche Léon III auprès de Charlemagne ?",
+   "reponses": [
+    "Un protecteur",
+    "Un héritier",
+    "Un traducteur"
+   ],
+   "bonne": 0,
+   "explication": "Il vient d’être agressé par des ennemis romains."
+  },
+  {
+   "question": "Que peut faire le basileus ?",
+   "reponses": [
+    "Célébrer la messe",
+    "Changer seul la doctrine",
+    "Choisir le patriarche"
+   ],
+   "bonne": 2,
+   "explication": "La crise des images a montré les limites de son pouvoir."
+  },
+  {
+   "question": "Qui a le dernier mot sur la foi à Bagdad après 848 ?",
+   "reponses": [
+    "Le calife",
+    "Les oulémas",
+    "Le pape"
+   ],
+   "bonne": 1,
+   "explication": "Le calife renonce à imposer sa doctrine."
+  },
+  {
+   "question": "Pourquoi Charlemagne couronne-t-il lui-même son fils en 813 ?",
+   "reponses": [
+    "Le pape est mort",
+    "Pour montrer que la couronne ne dépend pas du pape",
+    "Par manque de temps"
+   ],
+   "bonne": 1,
+   "explication": "Celui qui donne la couronne paraît supérieur."
+  }
+ ],
+ "ecrire": "Imagine le dialogue, le soir du 25 décembre 800, entre un conseiller de Charlemagne et un envoyé du pape. Chacun explique qui a rendu service à l’autre.",
+ "evenements": [
+  "hgp5_2",
+  "hgp5_3",
+  "hgp5_4",
+  "hgp5_5"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Analyser les relations entre États et religions », spécialité HGGSP, classe de première, juin 2020.",
+  "Éginhard, Vie de Charlemagne, vers 830.",
+  "Jane Burbank et Frederick Cooper, Empires, 2011.",
+  "Carte : HistoriAxe, fond Natural Earth."
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "id": "ue-democratie",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Comprendre un régime politique : la démocratie",
+ "titre": "L’Union européenne est-elle démocratique ?",
+ "resume": "Tu votes pour des députés européens, mais qui décide vraiment à Bruxelles ?",
+ "question": "Comment 27 démocraties peuvent-elles former une union démocratique ?",
+ "accroche": "**Paris, 29 mai 2005, 22 heures.** Sur les écrans, un chiffre : **54,7 %** de « Non ». Les Français viennent de rejeter la Constitution européenne. Trois jours plus tard, les Néerlandais font de même. Deux ans après, l’essentiel du texte revient, sous un autre nom, et il est ratifié par le Parlement. Pour certains, l’Europe a survécu. Pour d’autres, elle n’a pas écouté.",
+ "mots": {
+  "deleguee": {
+   "mot": "Démocratie déléguée",
+   "def": "Système où des élus nationaux confient des décisions à une institution commune."
+  },
+  "codecision": {
+   "mot": "Codécision",
+   "def": "Procédure où le Parlement européen et le Conseil doivent adopter la même loi."
+  },
+  "deficit": {
+   "mot": "Déficit démocratique",
+   "def": "Idée que les citoyens n’ont pas assez de prise sur les décisions européennes."
+  },
+  "supranational": {
+   "mot": "Supranational",
+   "def": "Placé au-dessus des États."
+  },
+  "euroscepticisme": {
+   "mot": "Euroscepticisme",
+   "def": "Méfiance ou opposition envers l’intégration européenne."
+  },
+  "subsidiarite": {
+   "mot": "Subsidiarité",
+   "def": "Principe selon lequel l’Union n’agit que si elle est plus efficace que les États."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1957",
+   "texte": "Traité de Rome"
+  },
+  {
+   "date": "1979",
+   "texte": "Première élection du Parlement au suffrage direct"
+  },
+  {
+   "date": "1992",
+   "texte": "Traité de Maastricht"
+  },
+  {
+   "date": "2005",
+   "texte": "« Non » français et néerlandais"
+  },
+  {
+   "date": "2007",
+   "texte": "Traité de Lisbonne"
+  },
+  {
+   "date": "23 juin 2016",
+   "texte": "Vote du Brexit"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Représentée et déléguée",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’Union n’est ni un État, ni une simple alliance. Son pouvoir vient de deux sources. Les citoyens élisent le **Parlement européen**. Et chaque gouvernement, issu d’élections nationales, siège au **Conseil**. C’est la [[démocratie déléguée|deleguee]]."
+    },
+    {
+     "type": "tableau",
+     "titre": "Qui représente qui ?",
+     "colonnes": [
+      "Représente",
+      "Rôle"
+     ],
+     "lignes": [
+      [
+       "Parlement",
+       "Les citoyens, 720 élus",
+       "Vote les lois et le budget"
+      ],
+      [
+       "Conseil de l’UE",
+       "Les ministres des États",
+       "Vote les lois et le budget"
+      ],
+      [
+       "Conseil européen",
+       "Les chefs d’État et de gouvernement",
+       "Fixe les grandes orientations"
+      ],
+      [
+       "Commission",
+       "L’intérêt général de l’Union",
+       "Propose et fait appliquer"
+      ],
+      [
+       "Cour de justice",
+       "Le droit",
+       "Tranche les conflits"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Pour la plupart des lois, Parlement et Conseil doivent tomber d’accord : c’est la [[codécision|codecision]]. ==Depuis 1979, le Parlement européen est la seule institution de l’Union élue directement par les citoyens.== Il élit aussi le président de la Commission et peut renverser celle-ci."
+    },
+    {
+     "type": "p",
+     "texte": "D’autres organes, comme la Banque centrale européenne, sont volontairement indépendants. Aucun électeur ne choisit son président. Ce pouvoir [[supranational|supranational]] rassure les uns et irrite les autres."
+    }
+   ]
+  },
+  {
+   "titre": "Depuis 1992, les remises en question",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Jusque-là, l’Europe avançait avec le consentement silencieux des peuples. **Maastricht** change tout. Le traité crée la citoyenneté européenne et prépare l’euro. On demande leur avis aux citoyens. Les Danois disent non, puis oui après des concessions. Les Français disent oui de justesse, à **51 %**."
+    },
+    {
+     "type": "barres",
+     "titre": "La participation aux élections européennes",
+     "lignes": [
+      {
+       "nom": "1979",
+       "valeur": 62
+      },
+      {
+       "nom": "1999",
+       "valeur": 49.5
+      },
+      {
+       "nom": "2014",
+       "valeur": 42.6
+      },
+      {
+       "nom": "2019",
+       "valeur": 50.7
+      },
+      {
+       "nom": "2024",
+       "valeur": 50.7
+      }
+     ],
+     "source": "Parlement européen. Moyenne de l’Union.",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "Que lis-tu ? Trente-cinq ans de baisse, puis un réveil en 2019. ==Un Européen sur deux environ ne vote pas aux élections européennes, ce qui nourrit l’idée d’un [[déficit démocratique|deficit]].=="
+    },
+    {
+     "type": "p",
+     "texte": "Le [[principe de subsidiarité|subsidiarite]] devait rassurer : l’Union n’agit que si c’est utile. L’[[euroscepticisme|euroscepticisme]] progresse pourtant. Certains veulent moins d’Europe. D’autres la voudraient plus sociale. Le **23 juin 2016**, **51,9 %** des Britanniques votent pour quitter l’Union. La sortie est effective le 31 janvier 2020."
+    },
+    {
+     "type": "idee",
+     "affirmation": "C’est « Bruxelles » qui impose ses lois à la France.",
+     "verdict": "C’est très exagéré.",
+     "texte": "Aucune loi européenne ne passe sans les ministres des États et, le plus souvent, sans les députés élus. Mais un pays peut être mis en minorité. Et les gouvernements accusent volontiers « Bruxelles » de décisions qu’ils ont eux-mêmes votées."
+    }
+   ]
+  },
+  {
+   "titre": "Quand la démocratie d’un État pose problème",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour entrer dans l’Union, il faut être une démocratie : ce sont les **critères de Copenhague**, fixés en 1993. Mais que faire si un membre s’en éloigne ? L’**article 7** du traité permet de lui retirer son droit de vote. Il exige l’unanimité des autres. Il n’a jamais été appliqué jusqu’au bout."
+    },
+    {
+     "type": "p",
+     "texte": "L’Union a trouvé un autre levier : l’argent. ==Depuis 2021, l’Union européenne peut suspendre des fonds destinés à un État membre qui ne respecte pas l’État de droit.== La Hongrie a ainsi vu des milliards d’euros bloqués à partir de 2022."
+    },
+    {
+     "type": "cas",
+     "titre": "Un seul contre tous",
+     "texte": "En politique étrangère, l’unanimité est la règle. Un seul État sur 27 peut bloquer une sanction ou une aide. Des gouvernements proposent de voter à la majorité qualifiée : 55 % des États et 65 % de la population.",
+     "question": "Faut-il supprimer l’unanimité ?",
+     "reponse": "Pour : un petit nombre ne pourrait plus paralyser l’ensemble. Contre : un pays pourrait se voir imposer une décision grave, refusée par ses électeurs. Le débat oppose ici deux idées de la démocratie : celle des citoyens de l’Union, et celle de chaque peuple."
+    },
+    {
+     "type": "p",
+     "texte": "Des outils nouveaux existent. Un million de citoyens d’au moins sept pays peuvent demander à la Commission d’agir : c’est l’**initiative citoyenne européenne**. Elle ne l’oblige pas à légiférer. ==L’Union européenne reste une construction démocratique inachevée, sans modèle ailleurs dans le monde.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’Union mêle **démocratie représentative** (Parlement) et **démocratie déléguée** (États).",
+  "**1979** : premier Parlement élu au suffrage direct.",
+  "Depuis **Maastricht (1992)**, l’intégration est ouvertement contestée.",
+  "**2005** : « Non » français. **2016** : vote du **Brexit**.",
+  "L’Union peut suspendre des fonds si l’**État de droit** recule."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle institution les citoyens élisent-ils directement ?",
+   "reponses": [
+    "La Commission",
+    "Le Conseil européen",
+    "Le Parlement européen"
+   ],
+   "bonne": 2,
+   "explication": "Depuis 1979, tous les cinq ans."
+  },
+  {
+   "question": "Qui vote les lois européennes ?",
+   "reponses": [
+    "Le Parlement et le Conseil",
+    "La Commission seule",
+    "La Cour de justice"
+   ],
+   "bonne": 0,
+   "explication": "C’est la codécision. La Commission, elle, propose."
+  },
+  {
+   "question": "Que se passe-t-il en France en mai 2005 ?",
+   "reponses": [
+    "Le traité de Maastricht est approuvé",
+    "La Constitution européenne est rejetée",
+    "Le pays quitte l’euro"
+   ],
+   "bonne": 1,
+   "explication": "Le « Non » atteint 54,7 %."
+  },
+  {
+   "question": "Que désigne le « déficit démocratique » ?",
+   "reponses": [
+    "Une dette de l’Union",
+    "Le trop faible contrôle des citoyens",
+    "Le manque de fonctionnaires"
+   ],
+   "bonne": 1,
+   "explication": "C’est une critique, que d’autres discutent en rappelant le rôle des élus."
+  }
+ ],
+ "ecrire": "Rédige une introduction de dissertation sur le sujet « L’Union européenne et la démocratie » : une accroche, la définition des mots, une problématique, l’annonce du plan.",
+ "evenements": [
+  "hgp1_14",
+  "hgp1_15",
+  "hgp1_16",
+  "hgp1_17",
+  "hgp1_18"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Comprendre un régime politique : la démocratie », spécialité HGGSP, classe de première, septembre 2019.",
+  "Parlement européen, taux de participation aux élections de 1979 à 2024.",
+  "Règlement (UE) 2020/2092 relatif à un régime général de conditionnalité pour la protection du budget de l’Union."
+ ]
+}

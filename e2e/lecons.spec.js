@@ -83,6 +83,28 @@ test('« Classe de Terminale » : le tronc commun a ses leçons dans les trois m
     await expect(page.locator('.lecon-row')).toHaveCount(4);
 });
 
+test('« HGGSP » : la spécialité a ses leçons, sans onglets de matière, et rend les onglets à la classe suivante', async ({ page }) => {
+    await page.waitForFunction(() => getAllThemesWithPath().some(x => x.theme.id === 'hggsp_pre_t1'), null, { timeout: 45_000 });
+    const ouvrir = async (id) => {
+        await page.evaluate((themeId) => {
+            const t = getAllThemesWithPath().find(x => x.theme.id === themeId);
+            selectedCategoryIndex = t.ci; selectedSubcategoryIndex = t.si; showScreen('screen-themes');
+        }, id);
+        await page.locator('.classe-launcher button').click();
+    };
+    await ouvrir('hggsp_pre_t1');
+    await expect(page.locator('#classe-title')).toHaveText('Classe de Première — HGGSP');
+    await expect(page.locator('.classe-tabs')).toBeHidden();
+    await expect(page.locator('.lecon-row')).toHaveCount(20);
+    await expect(page.locator('.classe-play')).toBeVisible();
+    await page.locator('.lecon-row').first().getByRole('button', { name: /^Lire/ }).click();
+    await expect(page.locator('.lecon-hero-theme')).toContainText('HGGSP · 1re · ');
+    await page.locator('#screen-lecon .lecon-bar-btn').first().click();
+    await ouvrir('ter_t1');
+    await expect(page.locator('.classe-tabs')).toBeVisible();
+    await expect(page.locator('.lecon-row')).toHaveCount(19);
+});
+
 test('cahier : définition, carte agrandie, essentiel, quiz, leçon marquée comme lue', async ({ page }) => {
     await ouvrirLa5e(page);
     await page.locator('.lecon-row', { hasText: 'Byzance' }).getByRole('button', { name: /^Lire/ }).click();

@@ -1,0 +1,213 @@
+{
+ "id": "etats-religions",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Analyser les relations entre États et religions",
+ "titre": "États et religions aujourd’hui",
+ "resume": "Un roi chef d’Église, un président qui jure sur la Bible, un guide suprême religieux : qui décide ?",
+ "question": "Comment les États organisent-ils leurs relations avec les religions ?",
+ "accroche": "**Londres, 6 mai 2023, abbaye de Westminster.** L’archevêque de Canterbury verse de l’huile sainte sur le roi **Charles III**. Un écran brodé cache la scène, jugée trop sacrée pour la télévision. Le roi est aussi le chef de l’Église d’Angleterre. Pourtant, le Royaume-Uni est une démocratie où chacun croit ce qu’il veut. Voilà qui oblige à réfléchir.",
+ "mots": {
+  "officielle": {
+   "mot": "Religion officielle",
+   "def": "Religion reconnue par la loi comme celle de l’État."
+  },
+  "theocratie": {
+   "mot": "Théocratie",
+   "def": "Régime où le pouvoir politique est exercé au nom de Dieu, par des religieux."
+  },
+  "laicite": {
+   "mot": "Laïcité",
+   "def": "Principe qui sépare l’État des religions, le rend neutre et garantit la liberté de conscience."
+  },
+  "secularisation": {
+   "mot": "Sécularisation",
+   "def": "Recul du rôle de la religion dans la société et les institutions."
+  },
+  "conscience": {
+   "mot": "Liberté de conscience",
+   "def": "Droit de croire, de ne pas croire ou de changer de conviction."
+  },
+  "concordat": {
+   "mot": "Concordat",
+   "def": "Accord entre un État et le pape sur l’Église catholique."
+  }
+ },
+ "reperes": [
+  {
+   "date": "313",
+   "texte": "Édit de Milan : le christianisme est autorisé"
+  },
+  {
+   "date": "1598",
+   "texte": "Édit de Nantes"
+  },
+  {
+   "date": "1685",
+   "texte": "Louis XIV révoque l’édit de Nantes"
+  },
+  {
+   "date": "1905",
+   "texte": "Loi française de séparation"
+  },
+  {
+   "date": "1948",
+   "texte": "Déclaration universelle des droits de l’homme"
+  },
+  {
+   "date": "1979",
+   "texte": "Révolution iranienne"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Du plus proche au plus séparé",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pose toujours la même question : **que dit la loi, et que se passe-t-il vraiment ?** Une quarantaine d’États ont une [[religion officielle|officielle]]. D’autres se disent neutres. Quelques-uns combattent les cultes."
+    },
+    {
+     "type": "figure",
+     "titre": "Une échelle de situations",
+     "src": "assets/lecons/HGGSP-1re/etats-religions.svg",
+     "alt": "Schéma en cinq étages, du plus uni au plus séparé : théocratie comme l’Iran, religion officielle comme au Danemark, coopération comme en Allemagne, séparation comme en France et aux États-Unis, et contrôle hostile comme en Corée du Nord.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Une religion officielle empêche-t-elle la liberté ?",
+       "Pas toujours. Au Danemark, chacun est libre. En Arabie saoudite, non."
+      ],
+      [
+       "Pourquoi la Corée du Nord est-elle à part ?",
+       "Elle ne sépare pas : elle interdit et punit presque toute pratique."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Dans une [[théocratie|theocratie]] comme l’**Iran**, un religieux est le chef suprême. La loi vient de Dieu, donc la critiquer devient un péché. ==Une religion officielle et une théocratie sont deux choses différentes : dans la première, les élus gouvernent ; dans la seconde, les religieux décident.=="
+    },
+    {
+     "type": "p",
+     "texte": "L’Allemagne choisit la coopération. L’État prélève pour les Églises un impôt payé par leurs membres. En France, la loi de **1905** sépare. En Alsace et en Moselle, pourtant, le [[concordat|concordat]] de 1801 s’applique toujours, car la région était allemande en 1905."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La France est le seul pays laïque du monde.",
+     "verdict": "Non.",
+     "texte": "Le Mexique sépare l’Église et l’État dès le XIXe siècle. La Turquie, l’Inde, les États-Unis ou l’Uruguay ont aussi une forme de séparation. Mais chaque pays lui donne un sens différent. C’est pour cela que la laïcité se traduit si mal."
+    }
+   ]
+  },
+  {
+   "titre": "Libertés : des degrés très variables",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La Déclaration universelle de **1948** protège la [[liberté de conscience|conscience]] : croire, ne pas croire, changer. Ce dernier point avait fait débat ; l’Arabie saoudite s’est abstenue. Dans une dizaine de pays, quitter l’islam peut encore, en théorie, être puni de mort."
+    },
+    {
+     "type": "p",
+     "texte": "La [[laïcité|laicite]] française protège deux fois. L’État est neutre, donc ses agents ne montrent pas leur religion. Les citoyens, eux, sont libres, dans le respect de l’ordre public. ==La neutralité s’impose à l’État et à ses agents, pas à l’ensemble des citoyens.== À l’école publique, une loi de 2004 interdit en plus aux élèves les signes religieux très visibles."
+    },
+    {
+     "type": "cas",
+     "titre": "Trois juges, un voile",
+     "texte": "Une étudiante veut porter un foulard à l’université, une enseignante dans sa classe, une cliente dans une boulangerie. Nous sommes en France.",
+     "question": "La règle est-elle la même pour les trois ?",
+     "reponse": "Non. L’étudiante, adulte et usagère, est libre. L’enseignante du public représente l’État : elle est tenue à la neutralité. La cliente aussi est libre, et la refuser serait une discrimination. Au Royaume-Uni, l’enseignante pourrait souvent porter le foulard."
+    },
+    {
+     "type": "p",
+     "texte": "Des minorités sont persécutées. Au Myanmar, les **Rohingyas** musulmans ont fui par centaines de milliers en 2017. En Chine, plus d’un million de **Ouïghours** ont été internés, selon des estimations citées à l’ONU. Des chrétiens sont menacés au Nigeria ou au Pakistan."
+    }
+   ]
+  },
+  {
+   "titre": "Le monde se sécularise-t-il ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En Europe, la [[sécularisation|secularisation]] est nette. Moins de messes, plus de mariages civils. Longtemps, on a cru que le monde entier suivrait. ==La sécularisation est un mouvement inégal : forte en Europe, elle est faible ou contestée dans d’autres régions.=="
+    },
+    {
+     "type": "p",
+     "texte": "En **1979**, la révolution iranienne surprend tout le monde. Depuis, des partis religieux ont gagné des élections en Turquie, en Inde, en Israël. La religion sert aussi de drapeau. Elle marque une identité, mobilise des électeurs, justifie une guerre."
+    },
+    {
+     "type": "p",
+     "texte": "Ne confonds donc pas trois choses : ce que les gens croient, ce que l’État autorise et ce que les dirigeants en font. ==En HGGSP, on étudie les religions dans leurs rapports avec le pouvoir, sans juger les croyances.=="
+    },
+    {
+     "type": "p",
+     "texte": "Pour comprendre ces situations, il faut remonter le temps. Des empereurs ont eu besoin des religieux, et l’inverse. Puis certains États ont coupé le lien, chacun à sa façon."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Les liens vont de la **théocratie** à la **séparation**, en passant par la **religion officielle**.",
+  "Une religion officielle peut exister dans une **démocratie**.",
+  "**Laïcité** française : État neutre, citoyens libres ; loi de **1905**.",
+  "La **liberté de conscience** comprend le droit de ne pas croire et de changer.",
+  "La **sécularisation** est inégale selon les régions."
+ ],
+ "quiz": [
+  {
+   "question": "Qu’est-ce qu’une théocratie ?",
+   "reponses": [
+    "Un État sans religion",
+    "Un régime dirigé au nom de Dieu par des religieux",
+    "Un royaume chrétien"
+   ],
+   "bonne": 1,
+   "explication": "L’Iran, depuis 1979, en est l’exemple le plus cité."
+  },
+  {
+   "question": "Qui doit être neutre en France ?",
+   "reponses": [
+    "Tous les passants",
+    "Les étudiants",
+    "Les agents de l’État"
+   ],
+   "bonne": 2,
+   "explication": "Les citoyens gardent leur liberté."
+  },
+  {
+   "question": "Pourquoi le concordat survit-il en Alsace-Moselle ?",
+   "reponses": [
+    "La région était allemande en 1905",
+    "Ses habitants sont plus croyants",
+    "Le pape l’a exigé"
+   ],
+   "bonne": 0,
+   "explication": "La loi de séparation ne s’y est pas appliquée."
+  },
+  {
+   "question": "Que dit la Déclaration de 1948 ?",
+   "reponses": [
+    "Elle impose la laïcité",
+    "Elle protège le droit de changer de religion",
+    "Elle interdit les religions officielles"
+   ],
+   "bonne": 1,
+   "explication": "Elle garantit la liberté, pas un modèle d’État."
+  }
+ ],
+ "ecrire": "Compare deux États de ton choix : que dit leur loi sur la religion, et quelle liberté réelle ont les habitants ? Donne un fait pour chaque pays.",
+ "evenements": [
+  "hgp5_1",
+  "hgp5_6",
+  "hgp5_7",
+  "hgp5_8",
+  "hgp5_10"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Analyser les relations entre États et religions », spécialité HGGSP, classe de première, juin 2020.",
+  "Loi du 9 décembre 1905 concernant la séparation des Églises et de l’État.",
+  "Valentine Zuber, La Laïcité en France et dans le monde, La Documentation photographique, 2017.",
+  "Schéma : HistoriAxe."
+ ]
+}

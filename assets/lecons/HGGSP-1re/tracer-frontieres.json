@@ -1,0 +1,224 @@
+{
+ "id": "tracer-frontieres",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Étudier les divisions politiques du monde : les frontières",
+ "titre": "Tracer pour se protéger, partager, séparer",
+ "resume": "Un mur romain, une conférence à Berlin, une ligne au crayon en Corée : trois raisons de tracer.",
+ "question": "Pourquoi et comment les puissances tracent-elles des frontières ?",
+ "accroche": "**Washington, nuit du 10 au 11 août 1945.** Le Japon va capituler. Deux jeunes officiers américains, **Dean Rusk** et **Charles Bonesteel**, ont une demi-heure pour décider où s’arrêtera l’armée soviétique en Corée. Ils ont une carte du *National Geographic*. Ils choisissent le **38e parallèle**. Aucun Coréen n’est consulté. La ligne existe toujours, ou presque.",
+ "mots": {
+  "limes": {
+   "mot": "Limes",
+   "def": "Zone frontière de l’Empire romain, avec routes, camps et parfois un mur."
+  },
+  "barbare": {
+   "mot": "Barbare",
+   "def": "Pour les Romains, celui qui vit hors de leur monde."
+  },
+  "occupation": {
+   "mot": "Occupation effective",
+   "def": "Règle de 1885 : une puissance doit être présente sur la côte qu’elle revendique."
+  },
+  "uti": {
+   "mot": "Intangibilité des frontières",
+   "def": "Principe qui conserve les frontières héritées au moment de l’indépendance."
+  },
+  "dmz": {
+   "mot": "Zone démilitarisée",
+   "def": "Bande de terrain où les armées n’ont pas le droit d’entrer."
+  }
+ },
+ "reperes": [
+  {
+   "date": "83-85",
+   "texte": "Domitien fait avancer la frontière au-delà du Rhin"
+  },
+  {
+   "date": "vers 260",
+   "texte": "Le limes de Germanie est abandonné"
+  },
+  {
+   "date": "1884-1885",
+   "texte": "Conférence de Berlin"
+  },
+  {
+   "date": "1945",
+   "texte": "La Corée divisée au 38e parallèle"
+  },
+  {
+   "date": "25 juin 1950",
+   "texte": "Début de la guerre de Corée"
+  },
+  {
+   "date": "27 juillet 1953",
+   "texte": "Armistice de Panmunjom"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Se protéger : le limes rhénan",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Le limes de Germanie",
+     "src": "assets/lecons/HGGSP-1re/limes-rhenan.svg",
+     "alt": "Carte du Rhin et du Danube au IIe siècle. Le limes relie les deux fleuves sur environ 550 kilomètres, de la région de Coblence à celle de Ratisbonne. Mayence, Cologne, Strasbourg, Augsbourg et la Saalburg sont placées.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "questions": [
+      [
+       "Que relie le limes ?",
+       "Il relie le Rhin au Danube, et raccourcit ainsi la frontière de l’Empire."
+      ],
+      [
+       "Pourquoi les fleuves ne suffisaient-ils pas ?",
+       "Leurs cours supérieurs forment un angle qui enfonce une pointe ennemie dans l’Empire."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "À partir de **83**, l’empereur **Domitien** pousse la frontière au-delà du Rhin. Peu à peu, on dresse des tours, des camps, une palissade, puis un mur par endroits. C’est le [[limes|limes]] : environ **550 km** entre Rhin et Danube."
+    },
+    {
+     "type": "p",
+     "texte": "Une palissade de bois n’arrête pas une armée. Elle surveille, ralentit, oblige à passer par les portes. Des [[barbares|barbare]] entrent pour vendre du bétail ou s’engager comme soldats. ==Le limes n’était pas un rideau fermé, mais une zone de contrôle, de commerce et de rencontre.== Vers **260**, attaqué et privé de troupes, il est abandonné."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un trésor dans un puits",
+     "texte": "Au fort de la Saalburg, près de Francfort, les archéologues ont fouillé près d’une centaine de puits. Ils y ont trouvé des chaussures en cuir par dizaines, des outils, des roues. Certaines chaussures sont celles de femmes et d’enfants. Le limes n’était pas peuplé que de soldats : des familles y vivaient.",
+     "fiabilite": "Bien attesté : ces objets sont exposés au musée de la Saalburg, reconstruit vers 1900."
+    }
+   ]
+  },
+  {
+   "titre": "Partager : la conférence de Berlin",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**15 novembre 1884.** Le chancelier **Bismarck** reçoit quatorze puissances. Aucun Africain n’est invité. On discute du commerce sur le Congo et le Niger, et des règles pour prendre des côtes : il faudra une [[occupation effective|occupation]] et prévenir les autres."
+    },
+    {
+     "type": "idee",
+     "affirmation": "À Berlin, en 1885, on a découpé l’Afrique sur une carte.",
+     "verdict": "C’est un raccourci.",
+     "texte": "L’acte final ne trace presque aucune frontière intérieure. Il fixe des règles, et accélère la course. Les frontières africaines naissent surtout d’accords entre Européens, dans les vingt-cinq années qui suivent. Des chefs africains ont aussi négocié, signé ou combattu."
+    },
+    {
+     "type": "p",
+     "texte": "En **1880**, les Européens tiennent surtout des côtes. En **1914**, seuls l’Éthiopie et le Liberia sont indépendants. ==En trente-cinq ans, presque toute l’Afrique passe sous domination européenne, dans des frontières tracées sans elle.== Des peuples sont coupés en deux, d’autres réunis malgré eux. Près d’un tiers des tracés suivent des lignes droites."
+    },
+    {
+     "type": "p",
+     "texte": "Pourquoi les avoir gardés ? En **1964**, au Caire, les États africains choisissent l’[[intangibilité des frontières|uti]]. Tout rouvrir aurait provoqué des guerres sans fin. L’Érythrée, en 1993, et le Soudan du Sud, en 2011, sont des exceptions."
+    }
+   ]
+  },
+  {
+   "titre": "Séparer : les deux Corées",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Une péninsule, deux systèmes",
+     "src": "assets/lecons/HGGSP-1re/coree-dmz.svg",
+     "alt": "Carte de la péninsule coréenne. La Corée du Nord et la Corée du Sud sont coloriées. La ligne de démarcation coupe la péninsule près du 38e parallèle. Pyongyang, Séoul, Panmunjom, Kaesong et Busan sont placées.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "questions": [
+      [
+       "La frontière suit-elle exactement le 38e parallèle ?",
+       "Non. Elle suit la ligne de front de 1953 : au sud du parallèle à l’ouest, au nord à l’est."
+      ],
+      [
+       "Pourquoi Séoul est-elle vulnérable ?",
+       "Elle n’est qu’à une cinquantaine de kilomètres de la frontière."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Au nord du 38e parallèle, les Soviétiques installent un État communiste. Au sud, les Américains soutiennent un régime rival. Le **25 juin 1950**, le Nord envahit le Sud. La guerre fait plus de deux millions de morts. Le front revient presque à son point de départ."
+    },
+    {
+     "type": "p",
+     "texte": "L’armistice du **27 juillet 1953** crée une [[zone démilitarisée|dmz]] de 4 km de large et d’environ 250 km de long. Aucun traité de paix n’a suivi. ==En Corée, la frontière sépare un même peuple entre deux systèmes politiques, sans traité de paix depuis 1953.=="
+    },
+    {
+     "type": "p",
+     "texte": "La ligne s’est parfois entrouverte. De 2004 à 2016, des usines du Sud ont employé des ouvriers du Nord à **Kaesong**. En **2018**, les deux dirigeants ont franchi la ligne main dans la main. Depuis, Pyongyang a renoncé à la réunification. En octobre **2024**, le Nord a fait sauter les routes qui menaient au Sud."
+    },
+    {
+     "type": "p",
+     "texte": "Sans humains, la zone est devenue un refuge pour les grues du Japon et des centaines d’espèces rares. Une frontière de guerre abrite ainsi l’une des plus belles réserves naturelles d’Asie. Elle est aussi truffée de mines."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Limes** : protéger et contrôler ; 550 km, abandonné vers **260**.",
+  "**Berlin, 1884-1885** : des règles pour le partage, sans Africains autour de la table.",
+  "**1964** : les États africains gardent les frontières coloniales.",
+  "**Corée** : 38e parallèle en 1945, armistice en **1953**, pas de paix.",
+  "Une frontière traduit toujours un **rapport de force**."
+ ],
+ "quiz": [
+  {
+   "question": "À quoi servait surtout le limes ?",
+   "reponses": [
+    "À arrêter toute circulation",
+    "À contrôler les passages",
+    "À marquer la fin du monde connu"
+   ],
+   "bonne": 1,
+   "explication": "On y commerçait et on y recrutait aussi."
+  },
+  {
+   "question": "Que décide la conférence de Berlin ?",
+   "reponses": [
+    "Des règles pour l’occupation des côtes",
+    "Le tracé de toutes les frontières africaines",
+    "L’indépendance du Congo"
+   ],
+   "bonne": 0,
+   "explication": "Le découpage détaillé vient ensuite, traité après traité."
+  },
+  {
+   "question": "Quel document met fin aux combats en Corée ?",
+   "reponses": [
+    "Un traité de paix",
+    "Une annexion",
+    "Un armistice"
+   ],
+   "bonne": 2,
+   "explication": "Techniquement, la guerre n’est donc pas terminée."
+  },
+  {
+   "question": "Pourquoi les États africains gardent-ils leurs frontières en 1964 ?",
+   "reponses": [
+    "Pour éviter des guerres sans fin",
+    "Parce que l’ONU l’impose",
+    "Parce qu’elles sont naturelles"
+   ],
+   "bonne": 0,
+   "explication": "Le principe est adopté par l’Organisation de l’unité africaine."
+  }
+ ],
+ "ecrire": "Compare le limes et la frontière coréenne : une ressemblance, trois différences. Explique ensuite pourquoi il faut comparer avec prudence.",
+ "evenements": [
+  "hgp3_1",
+  "hgp3_2",
+  "hgp3_3",
+  "hgp3_4",
+  "hgp3_5",
+  "hgp3_6",
+  "hgp3_7"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Étudier les divisions politiques du monde : les frontières », spécialité HGGSP, classe de première, octobre 2019.",
+  "UNESCO, « Frontières de l’Empire romain », inscription en 1987 et 2005.",
+  "Acte général de la conférence de Berlin, 26 février 1885.",
+  "Dean Rusk, As I Saw It, 1990.",
+  "Carte : HistoriAxe, fond Natural Earth."
+ ]
+}

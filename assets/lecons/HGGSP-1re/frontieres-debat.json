@@ -1,0 +1,263 @@
+{
+ "id": "frontieres-debat",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Étudier les divisions politiques du monde : les frontières",
+ "titre": "Des frontières en débat",
+ "resume": "Une ligne le long d’un fleuve a mis 45 ans à être acceptée. En mer, on a inventé autre chose.",
+ "question": "Comment une frontière contestée devient-elle une frontière reconnue ?",
+ "accroche": "**Varsovie, 7 décembre 1970.** Le chancelier ouest-allemand **Willy Brandt** dépose une gerbe devant le monument du ghetto. Il ajuste le ruban. Puis il tombe à genoux, sur la pierre mouillée, et reste là, silencieux. Personne n’avait été prévenu. Le même jour, il signe un traité qui reconnaît la frontière avec la Pologne. Un geste, une ligne : les deux vont ensemble.",
+ "image": {
+  "src": "assets/portraits/pan_dach_brandt.jpg",
+  "alt": "Portrait de Willy Brandt."
+ },
+ "mots": {
+  "corridor": {
+   "mot": "Corridor de Dantzig",
+   "def": "Bande de terre donnée à la Pologne en 1919 pour accéder à la mer."
+  },
+  "oder": {
+   "mot": "Ligne Oder-Neisse",
+   "def": "Frontière entre l’Allemagne et la Pologne depuis 1945, le long de deux rivières."
+  },
+  "expulsion": {
+   "mot": "Expulsion",
+   "def": "Départ forcé d’une population, sous la contrainte."
+  },
+  "ostpolitik": {
+   "mot": "Ostpolitik",
+   "def": "Politique de rapprochement de l’Allemagne de l’Ouest avec l’Est communiste."
+  },
+  "zee": {
+   "mot": "ZEE",
+   "def": "Zone économique exclusive : jusqu’à 200 milles de la côte, l’État y exploite seul les ressources."
+  },
+  "inoffensif": {
+   "mot": "Passage inoffensif",
+   "def": "Droit de traverser les eaux d’un État sans menacer sa sécurité."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1919",
+   "texte": "Traité de Versailles et corridor de Dantzig"
+  },
+  {
+   "date": "1er septembre 1939",
+   "texte": "Invasion de la Pologne"
+  },
+  {
+   "date": "août 1945",
+   "texte": "Conférence de Potsdam"
+  },
+  {
+   "date": "1970",
+   "texte": "Traité de Varsovie"
+  },
+  {
+   "date": "1982",
+   "texte": "Convention de Montego Bay"
+  },
+  {
+   "date": "14 novembre 1990",
+   "texte": "Traité frontalier germano-polonais"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une frontière déplacée par la guerre",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La Pologne avait disparu en 1795. Elle renaît en **1918**. À Versailles, on lui donne un accès à la mer : le [[corridor de Dantzig|corridor]]. La Prusse-Orientale se retrouve coupée du reste de l’Allemagne. Beaucoup d’Allemands n’acceptent pas. Hitler en fait un prétexte."
+    },
+    {
+     "type": "p",
+     "texte": "Le **1er septembre 1939**, il envahit la Pologne. Avec Staline, il la raye de la carte. L’ouest est annexé, le reste devient un réservoir d’esclaves et le lieu principal du génocide des Juifs. Près de six millions de Polonais meurent, dont la moitié étaient juifs."
+    },
+    {
+     "type": "figure",
+     "titre": "La Pologne glisse vers l’ouest",
+     "src": "assets/lecons/HGGSP-1re/oder-neisse.svg",
+     "alt": "Carte de l’Allemagne et de la Pologne. Les territoires allemands de 1937 passés à la Pologne en 1945 sont à l’ouest de Varsovie. Les territoires polonais de 1938 pris par l’URSS sont à l’est. La ligne Oder-Neisse marque la nouvelle frontière occidentale.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "legende": "Tracés simplifiés. En jaune, les territoires gagnés sur l’Allemagne ; en rose, les territoires perdus au profit de l’URSS.",
+     "questions": [
+      [
+       "Dans quelle direction la Pologne se déplace-t-elle ?",
+       "Vers l’ouest, d’environ 200 kilomètres."
+      ],
+      [
+       "Qui gagne à l’est ?",
+       "L’Union soviétique, qui garde les terres prises en 1939."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "En **1945**, à **Potsdam**, les vainqueurs placent provisoirement la limite sur la [[ligne Oder-Neisse|oder]]. ==En 1945, des millions d’Allemands et de Polonais sont chassés de chez eux pour que la population corresponde aux nouvelles frontières.== L’[[expulsion|expulsion]] vide Breslau de ses Allemands. La ville devient Wrocław, repeuplée en partie de Polonais venus de l’est."
+    }
+   ]
+  },
+  {
+   "titre": "Quarante-cinq ans pour l’accepter",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’Allemagne de l’Est reconnaît la ligne dès **1950**, sous pression soviétique. L’Allemagne de l’Ouest refuse. Les expulsés y forment un groupe puissant. Dans les écoles, on montre encore des cartes de l’Allemagne « dans ses frontières de 1937 »."
+    },
+    {
+     "type": "p",
+     "texte": "**Willy Brandt** change de méthode. Son [[Ostpolitik|ostpolitik]] part d’une idée : pour améliorer la vie des gens, il faut d’abord accepter la réalité. Le traité de **1970** déclare la frontière inviolable. En 1975, à Helsinki, toute l’Europe reprend le principe."
+    },
+    {
+     "type": "tableau",
+     "titre": "Reconnaître, étape par étape",
+     "colonnes": [
+      "Acte",
+      "Portée"
+     ],
+     "lignes": [
+      [
+       "1950",
+       "Traité de Görlitz",
+       "La RDA accepte"
+      ],
+      [
+       "1970",
+       "Traité de Varsovie",
+       "La RFA renonce à la force"
+      ],
+      [
+       "12 sept. 1990",
+       "Traité « 2 + 4 »",
+       "Condition de l’unité allemande"
+      ],
+      [
+       "14 nov. 1990",
+       "Traité frontalier",
+       "Frontière définitive"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "En s’agenouillant, Brandt a mis tous les Allemands d’accord.",
+     "verdict": "Pas du tout.",
+     "texte": "Un sondage de l’époque indique que près de la moitié des Allemands de l’Ouest trouvaient le geste exagéré. La Pologne communiste, gênée, a peu diffusé l’image. Brandt, lui, avait résisté au nazisme en exil. Il a reçu le prix Nobel de la paix en 1971."
+    },
+    {
+     "type": "p",
+     "texte": "En **1990**, l’unité allemande n’est acceptée qu’à cette condition. ==La reconnaissance de la ligne Oder-Neisse a rendu possible la réconciliation entre l’Allemagne et la Pologne.== Depuis 2007, on la franchit sans arrêt obligatoire, même si des contrôles ont été rétablis récemment."
+    }
+   ]
+  },
+  {
+   "titre": "En mer, des droits plutôt que des murs",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Et sur l’océan ? En 1609, le Hollandais **Grotius** défend la mer libre. En 1945, les États-Unis réclament les ressources de leur plateau continental. Les autres suivent. Pour éviter le chaos, il faut des règles. Elles sont signées à **Montego Bay**, en Jamaïque, en **1982**."
+    },
+    {
+     "type": "figure",
+     "titre": "À qui est la mer ?",
+     "src": "assets/lecons/Tle/zones-mer.svg",
+     "alt": "Coupe d’un littoral. De la côte vers le large : mer territoriale jusqu’à 12 milles, zone économique exclusive jusqu’à 200 milles, puis haute mer. Sous l’eau, le plateau continental peut être étendu jusqu’à 350 milles.",
+     "credit": "Schéma : HistoriAxe, d’après la convention de Montego Bay. Distances non proportionnelles.",
+     "questions": [
+      [
+       "Dans quelle zone un État est-il presque aussi souverain que sur terre ?",
+       "Dans la mer territoriale, jusqu’à 12 milles nautiques, soit 22 kilomètres."
+      ],
+      [
+       "Un navire étranger peut-il traverser une ZEE ?",
+       "Oui, librement. L’État côtier n’y possède que des droits sur les ressources."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Plus on s’éloigne, plus la souveraineté s’efface. Même dans la mer territoriale, l’étranger garde un [[passage inoffensif|inoffensif]]. Dans la [[ZEE|zee]], l’État pêche et fore seul, mais ne peut barrer la route. ==Le droit de la mer partage des droits et des ressources, sans découper l’océan en territoires fermés.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Un rocher peut-il valoir un trésor ?",
+     "texte": "Le Japon dépense des centaines de millions pour bétonner Okinotori, deux rochers du Pacifique grands comme des lits, et les empêcher de disparaître. Il réclame autour d’eux une ZEE immense. La Chine et la Corée du Sud refusent.",
+     "question": "Qui a raison selon le droit de la mer ?",
+     "reponse": "La convention dit qu’un rocher où l’on ne peut pas vivre donne une mer territoriale, mais pas de ZEE. En 2016, un tribunal international l’a rappelé à la Chine pour des îlots de mer de Chine méridionale. Pékin a rejeté la décision. Le droit existe ; le faire appliquer est une autre affaire."
+    },
+    {
+     "type": "p",
+     "texte": "Tous ne jouent pas le jeu. Les États-Unis appliquent la plupart de ces règles, mais n’ont jamais ratifié la convention. La France, avec ses outre-mer, possède la deuxième ZEE du monde."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**1945** : la Pologne glisse vers l’ouest, sur la **ligne Oder-Neisse**.",
+  "Des millions de personnes sont **expulsées**.",
+  "**1970** : Brandt et l’**Ostpolitik**. **1990** : reconnaissance définitive.",
+  "**Montego Bay, 1982** : 12 milles de mer territoriale, 200 milles de **ZEE**, puis la haute mer.",
+  "En mer, on partage des **droits**, pas un territoire."
+ ],
+ "quiz": [
+  {
+   "question": "Quand la frontière Oder-Neisse devient-elle définitive ?",
+   "reponses": [
+    "En 1945",
+    "En 1970",
+    "En 1990"
+   ],
+   "bonne": 2,
+   "explication": "Le traité frontalier suit l’unité allemande."
+  },
+  {
+   "question": "Qu’est-ce que l’Ostpolitik ?",
+   "reponses": [
+    "Un rapprochement avec l’Est",
+    "Une invasion de la Pologne",
+    "Une politique agricole"
+   ],
+   "bonne": 0,
+   "explication": "Brandt accepte la réalité pour améliorer les relations."
+  },
+  {
+   "question": "Quels droits un État a-t-il dans sa ZEE ?",
+   "reponses": [
+    "Aucun",
+    "Exploiter les ressources",
+    "Interdire tout passage"
+   ],
+   "bonne": 1,
+   "explication": "La navigation y reste libre."
+  },
+  {
+   "question": "Quelle règle limite les prétentions sur un rocher inhabitable ?",
+   "reponses": [
+    "Il ne donne pas de ZEE",
+    "Il appartient à l’ONU",
+    "Il doit être détruit"
+   ],
+   "bonne": 0,
+   "explication": "Il donne seulement une mer territoriale."
+  }
+ ],
+ "ecrire": "Explique en quinze lignes comment un geste, un traité et du temps ont été nécessaires pour faire accepter la frontière germano-polonaise.",
+ "evenements": [
+  "hgp3_9",
+  "hgp3_10",
+  "hgp3_11",
+  "hgp3_12",
+  "hgp3_13",
+  "hgp3_14",
+  "hgp3_20"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Étudier les divisions politiques du monde : les frontières », spécialité HGGSP, classe de première, octobre 2019.",
+  "Convention des Nations unies sur le droit de la mer, 1982.",
+  "Traité entre l’Allemagne et la Pologne confirmant leur frontière, 14 novembre 1990.",
+  "Carte : HistoriAxe, fond Natural Earth."
+ ]
+}

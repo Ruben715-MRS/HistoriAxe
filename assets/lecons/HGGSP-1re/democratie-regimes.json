@@ -1,0 +1,242 @@
+{
+ "id": "democratie-regimes",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Comprendre un régime politique : la démocratie",
+ "titre": "La démocratie, les démocraties",
+ "resume": "La Corée du Nord se dit « démocratique ». Comment savoir si un régime l’est vraiment ?",
+ "question": "À quoi reconnaît-on une démocratie aujourd’hui ?",
+ "accroche": "**Pyongyang, 15 mars 2026.** Les Nord-Coréens votent. Un seul candidat par circonscription, désigné d’avance. Résultat annoncé : 99,93 % de « oui ». Ce pays s’appelle pourtant « République populaire **démocratique** de Corée ». Le mot est donc partout, même là où la chose n’existe pas. Il va falloir être plus exigeant que les étiquettes.",
+ "mots": {
+  "regime": {
+   "mot": "Régime politique",
+   "def": "Manière dont le pouvoir est organisé et exercé dans un État."
+  },
+  "souverainete": {
+   "mot": "Souveraineté",
+   "def": "Pouvoir suprême de décider, dont tous les autres pouvoirs dépendent."
+  },
+  "autoritaire": {
+   "mot": "Régime autoritaire",
+   "def": "Régime où un groupe ou une personne garde le pouvoir et limite fortement les libertés."
+  },
+  "alternance": {
+   "mot": "Alternance",
+   "def": "Arrivée au pouvoir de l’opposition après une élection."
+  },
+  "illiberal": {
+   "mot": "Démocratie illibérale",
+   "def": "Régime où l’on vote, mais où le pouvoir affaiblit les juges, les médias et l’opposition."
+  },
+  "etatdroit": {
+   "mot": "État de droit",
+   "def": "État où la loi s’impose à tous, y compris aux gouvernants."
+  }
+ },
+ "reperes": [
+  {
+   "date": "508-507 av. J.-C.",
+   "texte": "Réformes de Clisthène à Athènes"
+  },
+  {
+   "date": "1689",
+   "texte": "Bill of Rights en Angleterre"
+  },
+  {
+   "date": "1787",
+   "texte": "Constitution des États-Unis"
+  },
+  {
+   "date": "1848",
+   "texte": "Suffrage universel masculin en France"
+  },
+  {
+   "date": "1944",
+   "texte": "Droit de vote des Françaises"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Ce que les démocraties ont en commun",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Pour analyser un [[régime politique|regime]], pose deux questions simples. **Qui détient le pouvoir ? Qui gouverne ?** En démocratie, la [[souveraineté|souverainete]] appartient à l’ensemble des citoyens. Les gouvernants l’exercent en leur nom, pour un temps."
+    },
+    {
+     "type": "p",
+     "texte": "Encore faut-il que ce principe devienne réel. ==Une démocratie suppose des élections libres, régulières et disputées par plusieurs forces politiques.== Le signe le plus parlant est l’[[alternance|alternance]] : le perdant s’en va, et il pourra revenir."
+    },
+    {
+     "type": "p",
+     "texte": "Le vote ne suffit pas. Pour choisir, il faut pouvoir s’informer, se réunir, critiquer. Les **libertés publiques** font donc partie de la définition. Des juges indépendants les protègent : c’est l’[[État de droit|etatdroit]]."
+    },
+    {
+     "type": "tableau",
+     "titre": "Ce que disent les constitutions",
+     "colonnes": [
+      "Ce qui est écrit",
+      "Ce qu’on observe"
+     ],
+     "lignes": [
+      [
+       "France",
+       "« République indivisible, laïque, démocratique et sociale »",
+       "Alternances, contre-pouvoirs"
+      ],
+      [
+       "Espagne",
+       "« Monarchie parlementaire »",
+       "Le roi ne gouverne pas ; les élus décident"
+      ],
+      [
+       "Chine",
+       "« dictature démocratique populaire »",
+       "Un parti dirige l’État et la société"
+      ],
+      [
+       "Russie",
+       "« État démocratique, fédéral, État de droit »",
+       "Opposants exilés, emprisonnés ou tués"
+      ]
+     ],
+     "source": "Textes constitutionnels cités par la ressource Éduscol."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Une monarchie ne peut pas être une démocratie.",
+     "verdict": "Faux.",
+     "texte": "L’Espagne, la Suède et le Japon ont un roi ou un empereur, mais il ne gouverne pas. À l’inverse, bien des républiques sont des dictatures. « République » dit comment on désigne le chef de l’État. « Démocratie » dit à qui appartient le pouvoir."
+    }
+   ]
+  },
+  {
+   "titre": "Entre démocratie et dictature, une échelle",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Un [[régime autoritaire|autoritaire]] confisque le pouvoir. Aujourd’hui, il supprime rarement les élections. Il les vide de leur sens : candidats écartés, médias aux ordres, résultats connus d’avance. Le vote sert alors à montrer une unité et à surveiller la population."
+    },
+    {
+     "type": "p",
+     "texte": "Entre les deux, on trouve des cas mixtes. En **2014**, le Hongrois **Viktor Orbán** revendique un « État illibéral ». ==Dans une [[démocratie illibérale|illiberal]], les citoyens votent encore, mais les contre-pouvoirs sont affaiblis un à un.== En avril 2026, les électeurs hongrois ont toutefois mis fin à seize ans de pouvoir d’Orbán. Le vote peut donc encore surprendre."
+    },
+    {
+     "type": "barres",
+     "titre": "Dans quel régime vivent les humains ?",
+     "lignes": [
+      {
+       "nom": "Démocraties pleines (26 pays)",
+       "valeur": 6.6
+      },
+      {
+       "nom": "Démocraties imparfaites (48)",
+       "valeur": 38.4
+      },
+      {
+       "nom": "Régimes hybrides (32)",
+       "valeur": 15.7
+      },
+      {
+       "nom": "Régimes autoritaires (61)",
+       "valeur": 39.2
+      }
+     ],
+     "source": "Economist Intelligence Unit, Democracy Index 2025, publié en avril 2026.",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "Lis ces barres avec prudence. L’indice vient d’une entreprise britannique, qui note soixante critères. Un autre institut, avec d’autres critères, trouve d’autres chiffres. **Un classement est un outil, pas un verdict.**"
+    }
+   ]
+  },
+  {
+   "titre": "Une histoire sans ligne droite",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La démocratie n’est pas apparue un beau matin. Elle s’est construite par morceaux : l’assemblée d’Athènes, la limitation du roi en Angleterre, la séparation des pouvoirs aux États-Unis. En France, le suffrage devient « universel » en **1848**, mais il oublie la moitié du pays. Les femmes attendront **1944**."
+    },
+    {
+     "type": "p",
+     "texte": "Elle recule aussi. En **1933**, Hitler est nommé chancelier en respectant les formes légales. Quelques mois plus tard, il n’y a plus qu’un parti. ==Une démocratie peut être détruite de l’intérieur, par des dirigeants arrivés au pouvoir légalement.=="
+    },
+    {
+     "type": "cas",
+     "titre": "Suspendre une élection ?",
+     "texte": "Un pays est envahi. Une partie du territoire est occupée, des millions d’habitants ont fui, des soldats sont au front. La loi interdit de voter pendant la loi martiale. Le mandat du président arrive à son terme.",
+     "question": "Reporter le vote est-il contraire à la démocratie ?",
+     "reponse": "C’est la situation de l’Ukraine depuis 2024. Un vote sans sécurité, sans les réfugiés ni les soldats ne serait pas vraiment libre. Mais un report sans fin serait dangereux. On regarde donc si la règle existait avant la crise, si le Parlement contrôle la décision et si l’opposition peut parler."
+    },
+    {
+     "type": "p",
+     "texte": "Tu tiens là le fil du thème. D’abord, comment les citoyens peuvent-ils exercer le pouvoir : directement ou par des représentants ? Ensuite, pourquoi des démocraties meurent-elles, et comment renaissent-elles ? Enfin, une union de 27 États peut-elle être démocratique ?"
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "En démocratie, la **souveraineté** appartient aux citoyens.",
+  "Trois piliers : **élections libres**, **libertés publiques**, **État de droit**.",
+  "Les régimes autoritaires organisent souvent des élections, mais sans choix réel.",
+  "La **démocratie illibérale** garde le vote et affaiblit les contre-pouvoirs.",
+  "La démocratie avance et recule : elle n’est jamais acquise."
+ ],
+ "quiz": [
+  {
+   "question": "Quel critère distingue le mieux une démocratie ?",
+   "reponses": [
+    "Le mot « démocratique » dans la Constitution",
+    "Des élections libres et disputées",
+    "L’absence de roi"
+   ],
+   "bonne": 1,
+   "explication": "Le mot ne prouve rien, et des monarchies peuvent être démocratiques."
+  },
+  {
+   "question": "Qu’est-ce que l’alternance ?",
+   "reponses": [
+    "L’arrivée de l’opposition au pouvoir après un vote",
+    "Le partage du pouvoir entre deux chefs",
+    "Le changement de constitution"
+   ],
+   "bonne": 0,
+   "explication": "C’est la preuve que le vote décide vraiment."
+  },
+  {
+   "question": "Que fait un régime illibéral ?",
+   "reponses": [
+    "Il supprime toujours les élections",
+    "Il baisse les impôts",
+    "Il affaiblit les juges, les médias et l’opposition"
+   ],
+   "bonne": 2,
+   "explication": "Les élections restent, mais la compétition devient inégale."
+  },
+  {
+   "question": "Comment Hitler devient-il chancelier en 1933 ?",
+   "reponses": [
+    "Par un coup d’État militaire",
+    "Par une nomination légale",
+    "Par un référendum"
+   ],
+   "bonne": 1,
+   "explication": "Il détruit ensuite la démocratie de l’intérieur."
+  }
+ ],
+ "ecrire": "Choisis un État dont tu connais l’actualité. En dix lignes, dis de quel type de régime il s’agit, avec trois critères précis et un fait pour chacun.",
+ "evenements": [
+  "hgp1_1",
+  "hgp1_4",
+  "hgp1_5",
+  "hgp1_8",
+  "hgp1_9",
+  "hgp1_10"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Comprendre un régime politique : la démocratie », spécialité HGGSP, classe de première, septembre 2019.",
+  "Economist Intelligence Unit, Democracy Index 2025, communiqué du 7 avril 2026."
+ ]
+}

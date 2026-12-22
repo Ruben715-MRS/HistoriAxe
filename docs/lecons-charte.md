@@ -4,6 +4,9 @@ Les leçons sont dans « Programmes scolaires ». Elles s'adressent à l'élève
 et en EMC. Chacune est écrite **une seule fois** et s'affiche de deux façons : le **cahier**, pour apprendre, et les
 **cartes**, pour réviser.
 
+La spécialité HGGSP a aussi les siennes, dans les dossiers `HGGSP-1re` et `HGGSP-Tle`, avec la matière `hggsp`. Quatre leçons
+par thème : l'introduction, l'axe 1, l'axe 2 et l'objet de travail conclusif. L'écran de la classe n'a alors pas d'onglets.
+
 Format technique : en tête de `js/leconsCore.js`. Vérification automatique : `tests/leconsCore.test.js` (`npm test`).
 
 ## Le contenu

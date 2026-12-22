@@ -1,0 +1,232 @@
+{
+ "id": "democraties-avancees-reculs",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Comprendre un régime politique : la démocratie",
+ "titre": "Démocraties : mourir, renaître",
+ "resume": "Santiago, 1973 : une démocratie s’effondre. Lisbonne, 1974 : une autre commence, avec des fleurs.",
+ "question": "Pourquoi des démocraties disparaissent-elles, et comment peut-on en construire une ?",
+ "accroche": "**Lisbonne, 25 avril 1974, minuit vingt.** Une radio diffuse *Grândola, Vila Morena*, une chanson que le régime n’aime guère. C’est un signal. Dans les casernes, de jeunes capitaines font démarrer les blindés. Au matin, une employée de restaurant distribue des œillets aux soldats. Ils les glissent dans leurs fusils. La plus vieille dictature d’Europe de l’Ouest va tomber en une journée.",
+ "image": {
+  "src": "assets/portraits/pan_pt_soares.jpg",
+  "alt": "Portrait de Mário Soares, dirigeant socialiste portugais."
+ },
+ "mots": {
+  "tyrannie": {
+   "mot": "Tyrannie de la majorité",
+   "def": "Situation où la majorité impose tout et étouffe les opinions minoritaires."
+  },
+  "despotisme": {
+   "mot": "Despotisme",
+   "def": "Pouvoir sans limites, exercé par un maître."
+  },
+  "nationalisation": {
+   "mot": "Nationalisation",
+   "def": "Passage d’une entreprise privée dans les mains de l’État."
+  },
+  "coup": {
+   "mot": "Coup d’État",
+   "def": "Prise du pouvoir par la force ou par la ruse, contre la loi."
+  },
+  "junte": {
+   "mot": "Junte",
+   "def": "Groupe de militaires qui gouverne après une prise de pouvoir."
+  },
+  "transition": {
+   "mot": "Transition démocratique",
+   "def": "Passage d’un régime autoritaire à une démocratie."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1835-1840",
+   "texte": "Tocqueville publie De la démocratie en Amérique"
+  },
+  {
+   "date": "4 septembre 1970",
+   "texte": "Allende arrive en tête au Chili"
+  },
+  {
+   "date": "11 septembre 1973",
+   "texte": "Coup d’État de Pinochet"
+  },
+  {
+   "date": "25 avril 1974",
+   "texte": "Révolution des Œillets au Portugal"
+  },
+  {
+   "date": "6 décembre 1978",
+   "texte": "Les Espagnols approuvent leur Constitution"
+  },
+  {
+   "date": "1982",
+   "texte": "Alternance en Espagne"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "L’inquiétude de Tocqueville",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1831**, un jeune noble normand, **Alexis de Tocqueville**, part étudier les prisons américaines. Il en rapporte un livre sur la démocratie. Pour lui, le mot désigne d’abord une société où les conditions deviennent égales. Ce mouvement lui paraît irrésistible. Il l’admire et il s’en méfie."
+    },
+    {
+     "type": "p",
+     "texte": "Son premier souci est la [[tyrannie de la majorité|tyrannie]]. Le second est plus surprenant. Des individus égaux, isolés, occupés de leur confort, laissent un État bienveillant décider de tout. ==Tocqueville craint un [[despotisme|despotisme]] doux, où les citoyens échangent leur liberté contre leur tranquillité.=="
+    },
+    {
+     "type": "citation",
+     "texte": "Au-dessus de ceux-là s’élève un pouvoir immense et tutélaire, qui se charge seul d’assurer leur jouissance et de veiller sur leur sort. Il est absolu, détaillé, régulier, prévoyant et doux.",
+     "source": "Alexis de Tocqueville, De la démocratie en Amérique, tome II, 1840."
+    },
+    {
+     "type": "p",
+     "texte": "Ses remèdes ? Les associations, la presse libre, la vie des communes, des juges indépendants. Bref, tout ce qui apprend aux citoyens à agir ensemble. Sa question reste la nôtre : **une démocratie peut-elle s’endormir ?**"
+    }
+   ]
+  },
+  {
+   "titre": "Le Chili : trois ans pour se briser",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le Chili de 1970 a des élections régulières et une armée réputée neutre. Le **4 septembre**, le socialiste **Salvador Allende** arrive en tête, avec **36,6 %** des voix. Selon l’usage, le Congrès le confirme. Il promet une « voie chilienne vers le socialisme », sans violence."
+    },
+    {
+     "type": "p",
+     "texte": "La [[nationalisation|nationalisation]] du cuivre est votée à l’unanimité en 1971. Mais la réforme agraire s’accélère, des usines sont occupées, les prix s’envolent. Le Congrès, où Allende est minoritaire, bloque. En 1972, les camionneurs paralysent le pays. Washington aide l’opposition en secret et coupe des crédits."
+    },
+    {
+     "type": "p",
+     "texte": "Le **11 septembre 1973**, l’aviation bombarde le palais de La Moneda. Allende se suicide. Le général **Pinochet** dirige la [[junte|junte]]. Le [[coup d’État|coup]] ouvre une dictature de presque dix-sept ans : plus de 3 000 morts et disparus, des dizaines de milliers de torturés."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Le coup d’État chilien a été décidé à Washington.",
+     "verdict": "C’est trop simple.",
+     "texte": "Le président Nixon voulait faire échouer Allende, et la CIA a financé grévistes et journaux : les archives le montrent. Mais le coup est préparé par des militaires chiliens, dans une société coupée en deux. ==Au Chili, la démocratie meurt de l’addition d’une crise économique, d’une polarisation extrême et d’ingérences étrangères.=="
+    },
+    {
+     "type": "p",
+     "texte": "==Au Chili, les adversaires politiques ont cessé de se voir comme des rivaux légitimes pour se traiter en ennemis.== En 1988, Pinochet organise un plébiscite, sûr de le gagner. Le « Non » l’emporte avec 56 %. En 2025, les Chiliens ont élu José Antonio Kast, qui a défendu le bilan du régime militaire : la mémoire du coup divise toujours."
+    }
+   ]
+  },
+  {
+   "titre": "Portugal, Espagne : deux chemins vers la liberté",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au Portugal, tout part d’une **rupture**. Les capitaines sont épuisés par les guerres coloniales en Afrique. Leur mouvement renverse le régime en un jour. Suivent dix-huit mois agités, entre révolution sociale et risque de guerre civile. Le socialiste **Mário Soares** défend les élections. La Constitution est votée en **1976**. En 1982, l’armée perd son dernier rôle politique."
+    },
+    {
+     "type": "p",
+     "texte": "En Espagne, c’est une **négociation**. Franco meurt le **20 novembre 1975**. Son successeur désigné, le roi **Juan Carlos**, choisit pourtant la réforme. Son Premier ministre **Adolfo Suárez** légalise les partis, même communiste. La Constitution de **1978** est approuvée par près de 88 % des votants."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux transitions comparées",
+     "colonnes": [
+      "Portugal",
+      "Espagne"
+     ],
+     "lignes": [
+      [
+       "Déclencheur",
+       "Militaires, 1974",
+       "Mort de Franco, 1975"
+      ],
+      [
+       "Méthode",
+       "Rupture",
+       "Négociation"
+      ],
+      [
+       "Nouveau régime",
+       "République, 1976",
+       "Monarchie, 1978"
+      ],
+      [
+       "Danger",
+       "Crise de 1975",
+       "Putsch raté, 1981"
+      ]
+     ]
+    },
+    {
+     "type": "anecdote",
+     "titre": "Des trous au plafond",
+     "texte": "Le 23 février 1981, le lieutenant-colonel Tejero entre au Parlement espagnol, pistolet au poing, avec des gardes civils. Ils tirent en l’air. Suárez reste assis sur son banc. Dans la nuit, le roi condamne le putsch à la télévision. Les impacts de balles sont toujours visibles au plafond de la salle.",
+     "fiabilite": "Bien attesté : la scène a été filmée par la télévision espagnole."
+    },
+    {
+     "type": "p",
+     "texte": "La victoire des socialistes en **octobre 1982** clôt la période : l’alternance se fait sans violence. ==Une [[transition démocratique|transition]] réussit quand les perdants acceptent les nouvelles règles.== Le prix espagnol fut le silence : une loi d’amnistie, en 1977, a empêché de juger les crimes du franquisme. Le débat s’est rouvert dans les années 2000."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Tocqueville** redoute la **tyrannie de la majorité** et un **despotisme doux**.",
+  "**Chili, 1970-1973** : crise économique, polarisation, pressions américaines, puis coup d’État le **11 septembre 1973**.",
+  "**Portugal, 1974** : rupture menée par des militaires.",
+  "**Espagne, 1975-1982** : réforme négociée, Constitution de **1978**.",
+  "L’**alternance** acceptée montre que la démocratie est installée."
+ ],
+ "quiz": [
+  {
+   "question": "Que redoute Tocqueville ?",
+   "reponses": [
+    "Des citoyens isolés qui laissent l’État tout décider",
+    "Le retour des Romains",
+    "La disparition des villes"
+   ],
+   "bonne": 0,
+   "explication": "Il parle d’un pouvoir « prévoyant et doux »."
+  },
+  {
+   "question": "Quel score obtient Allende en 1970 ?",
+   "reponses": [
+    "Environ 56 %",
+    "Environ 80 %",
+    "Environ 37 %"
+   ],
+   "bonne": 2,
+   "explication": "Il est en tête, mais loin de la majorité absolue."
+  },
+  {
+   "question": "Qu’est-ce qui déclenche la révolution portugaise ?",
+   "reponses": [
+    "La mort du dictateur",
+    "La lassitude de militaires face aux guerres coloniales",
+    "Une invasion étrangère"
+   ],
+   "bonne": 1,
+   "explication": "Salazar était mort dès 1970 : le régime lui avait survécu."
+  },
+  {
+   "question": "Comment l’Espagne devient-elle démocratique ?",
+   "reponses": [
+    "Par une guerre",
+    "Par une négociation entre réformateurs et opposants",
+    "Par une décision de l’Europe"
+   ],
+   "bonne": 1,
+   "explication": "Suárez légalise les partis et organise des élections libres en 1977."
+  }
+ ],
+ "ecrire": "Sujet de dissertation : « Avancées et reculs de la démocratie. » Propose un plan en deux ou trois parties. Pour chacune, note un exemple de cette leçon et ce qu’il prouve.",
+ "evenements": [
+  "hgp1_7",
+  "hgp1_11",
+  "hgp1_12",
+  "hgp1_13"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Comprendre un régime politique : la démocratie », spécialité HGGSP, classe de première, septembre 2019.",
+  "Alexis de Tocqueville, De la démocratie en Amérique, 1835-1840.",
+  "Rapports chiliens Rettig (1991) et Valech (2004, 2011) sur les victimes de la dictature."
+ ]
+}

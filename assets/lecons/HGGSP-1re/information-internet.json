@@ -1,0 +1,264 @@
+{
+ "id": "information-internet",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "S’informer : un regard critique sur les sources et modes de communication",
+ "titre": "L’information à l’heure d’Internet",
+ "resume": "Un témoin filme, une employée alerte, un inconnu accuse : comment savoir qui croire ?",
+ "question": "Internet libère-t-il l’information ou la fragilise-t-il ?",
+ "accroche": "**Hong Kong, juin 2013, hôtel Mira.** Dans une chambre, un homme de vingt-neuf ans met des oreillers sous la porte et cache sa tête sous une couverture pour taper son mot de passe. **Edward Snowden** a travaillé pour les services secrets américains. Devant trois journalistes, il ouvre des milliers de documents. Le monde découvre qu’il est écouté.",
+ "mots": {
+  "horizontal": {
+   "mot": "Information horizontale",
+   "def": "Information qui circule entre utilisateurs, sans passer par une rédaction."
+  },
+  "alerte": {
+   "mot": "Lanceur d’alerte",
+   "def": "Personne qui signale, de bonne foi et sans être payée pour cela, un danger ou un acte illégal."
+  },
+  "desinformation": {
+   "mot": "Désinformation",
+   "def": "Fausse information diffusée exprès pour tromper."
+  },
+  "mesinformation": {
+   "mot": "Mésinformation",
+   "def": "Fausse information partagée sans intention de tromper."
+  },
+  "complot": {
+   "mot": "Théorie du complot",
+   "def": "Récit qui explique un événement par l’action secrète d’un groupe malveillant, contre les preuves."
+  },
+  "confirmation": {
+   "mot": "Biais de confirmation",
+   "def": "Tendance à retenir ce qui confirme nos idées."
+  }
+ },
+ "reperes": [
+  {
+   "date": "2004",
+   "texte": "Fondation de Facebook"
+  },
+  {
+   "date": "2006",
+   "texte": "Lancement de Twitter"
+  },
+  {
+   "date": "2010",
+   "texte": "Révélations de WikiLeaks"
+  },
+  {
+   "date": "juin 2013",
+   "texte": "Révélations d’Edward Snowden"
+  },
+  {
+   "date": "2016",
+   "texte": "Première protection des lanceurs d’alerte en France"
+  },
+  {
+   "date": "2024",
+   "texte": "Le règlement européen sur les services numériques s’applique à tous"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Une information fragmentée et horizontale",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Autrefois, une rédaction choisissait, vérifiait, puis publiait. Aujourd’hui, une passante filme et des millions de gens regardent. L’[[information horizontale|horizontal]] a des vertus. En **2020**, c’est une adolescente, Darnella Frazier, qui filme la mort de **George Floyd**. Sans elle, le premier communiqué de la police aurait peut-être suffi."
+    },
+    {
+     "type": "figure",
+     "titre": "Deux circuits de l’information",
+     "src": "assets/lecons/HGGSP-1re/circuits-information.svg",
+     "alt": "Schéma comparant deux circuits. Vertical : un fait passe par un journaliste, une vérification, puis le public. Horizontal : un fait est publié par un témoin, trié par un algorithme et partagé par des utilisateurs, avant une éventuelle vérification.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Où se place la vérification dans chaque circuit ?",
+       "Avant la publication dans le premier. Après, ou jamais, dans le second."
+      ],
+      [
+       "Quel acteur nouveau apparaît ?",
+       "L’algorithme de la plateforme, qui décide de ce qui sera vu."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Mais l’information arrive en miettes, sans contexte. ==Sur les réseaux, une information est souvent publiée d’abord et vérifiée ensuite, si elle l’est un jour.== L’intelligence artificielle ajoute des images et des voix inventées."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois mots à ne pas confondre",
+     "colonnes": [
+      "Fausse ?",
+      "Volontaire ?"
+     ],
+     "lignes": [
+      [
+       "Mésinformation",
+       "Oui",
+       "Non"
+      ],
+      [
+       "Désinformation",
+       "Oui",
+       "Oui"
+      ],
+      [
+       "Parodie",
+       "Oui",
+       "Pour faire rire, pas pour tromper"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Ta grand-mère qui partage un faux remède fait de la [[mésinformation|mesinformation]]. Celui qui l’a fabriqué fait de la [[désinformation|desinformation]]."
+    }
+   ]
+  },
+  {
+   "titre": "Témoins et lanceurs d’alerte",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En France, un [[lanceur d’alerte|alerte]] est défini par la loi : une personne qui signale, sans contrepartie financière et de bonne foi, un crime, un délit ou une menace pour l’intérêt général. La médecin **Irène Frachon** a ainsi révélé le danger du **Mediator**, un médicament responsable de centaines de morts au moins."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois alertes",
+     "colonnes": [
+      "Quoi",
+      "Suite"
+     ],
+     "lignes": [
+      [
+       "Irène Frachon, 2010",
+       "Un médicament mortel",
+       "Retrait, procès, condamnation du laboratoire"
+      ],
+      [
+       "Chelsea Manning, 2010",
+       "Des documents militaires, via WikiLeaks",
+       "Prison, peine réduite en 2017"
+      ],
+      [
+       "Edward Snowden, 2013",
+       "Une surveillance mondiale",
+       "Exil en Russie, réformes partielles"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Ce sont des héros pour les uns, des traîtres pour les autres. **Julian Assange**, fondateur de WikiLeaks, a passé des années enfermé avant d’être libéré en juin 2024, après un accord. Il avait publié des documents sans toujours protéger les personnes citées."
+    },
+    {
+     "type": "p",
+     "texte": "Les lois de **2016** et de **2022** protègent mieux les lanceurs d’alerte français contre le licenciement. ==Un lanceur d’alerte ne remplace pas le journaliste : il apporte des faits, que le journaliste vérifie, trie et explique.=="
+    }
+   ]
+  },
+  {
+   "titre": "Les théories du complot : pourquoi ça marche ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Une [[théorie du complot|complot]] promet une explication simple à un événement qui fait peur. Rien n’arrive par hasard, tout est lié, « on » nous cache tout. Elle n’est pas née avec Internet. Dès 1797, l’abbé **Barruel** explique la Révolution française par une conspiration secrète."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le faux le plus meurtrier",
+     "texte": "*Les Protocoles des Sages de Sion* paraissent en Russie en 1903. Ce prétendu plan juif de domination est un faux. En 1921, un journaliste du *Times* le démontre : des pages entières sont copiées sur un pamphlet français de 1864, qui visait Napoléon III et ne parlait pas des Juifs. Hitler l’utilisera pourtant.",
+     "fiabilite": "Bien attesté : les deux textes, mis côte à côte, se ressemblent phrase par phrase."
+    },
+    {
+     "type": "p",
+     "texte": "Internet leur offre une nouvelle jeunesse. Les plus convaincus se trouvent, s’encouragent, produisent des vidéos. Notre [[biais de confirmation|confirmation]] fait le reste. ==Une théorie du complot est construite pour ne jamais pouvoir être réfutée : l’absence de preuve y devient une preuve de plus.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Les vrais complots prouvent que les complotistes ont raison.",
+     "verdict": "Non.",
+     "texte": "Des complots existent : le Watergate, ou l’espionnage révélé par Snowden. Mais ils ont été établis par des documents, des témoins et des juges. Une enquête accepte de se tromper. Le complotisme part de la conclusion et cherche des indices."
+    },
+    {
+     "type": "cas",
+     "titre": "Répondre à un ami",
+     "texte": "Un ami t’envoie une vidéo : les images de la Lune auraient été tournées en studio. Il est sincère. Tu sais que des roches lunaires ont été étudiées dans le monde entier et que l’URSS, rivale, suivait la mission sans rien contester.",
+     "question": "Comment lui répondre ?",
+     "reponse": "Te moquer le braquerait. Demande plutôt : d’où vient la vidéo ? Quel fait pourrait te faire changer d’avis ? Donne une ou deux preuves solides, pas vingt. Le but n’est pas de gagner, mais de laisser une porte ouverte."
+    },
+    {
+     "type": "p",
+     "texte": "Les États réagissent. Le règlement européen sur les services numériques oblige les grandes plateformes à limiter les risques. Mais qui décide du vrai ? ==Dans une démocratie, la meilleure protection contre la désinformation reste un public formé et des médias libres.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "L’information devient **horizontale** : chacun publie, l’algorithme trie.",
+  "**Mésinformation** : sans intention. **Désinformation** : pour tromper.",
+  "Un **lanceur d’alerte** signale de bonne foi un danger : Frachon, Snowden.",
+  "Les **théories du complot** sont anciennes ; Internet les accélère.",
+  "Réflexes : **source, date, contexte, recoupement**."
+ ],
+ "quiz": [
+  {
+   "question": "Partager une fausse nouvelle en y croyant, c’est de la…",
+   "reponses": [
+    "Désinformation",
+    "Mésinformation",
+    "Censure"
+   ],
+   "bonne": 1,
+   "explication": "Il manque l’intention de tromper."
+  },
+  {
+   "question": "Qu’est-ce qui définit un lanceur d’alerte dans la loi française ?",
+   "reponses": [
+    "Sa bonne foi et l’absence de contrepartie financière",
+    "Son métier de journaliste",
+    "Son anonymat"
+   ],
+   "bonne": 0,
+   "explication": "Il peut être salarié, médecin ou simple citoyen."
+  },
+  {
+   "question": "Que sont Les Protocoles des Sages de Sion ?",
+   "reponses": [
+    "Un traité religieux",
+    "Un compte rendu de réunion",
+    "Un faux antisémite"
+   ],
+   "bonne": 2,
+   "explication": "La fraude est démontrée dès 1921."
+  },
+  {
+   "question": "Quelle différence entre enquête et complotisme ?",
+   "reponses": [
+    "L’enquête peut admettre qu’elle s’est trompée",
+    "L’enquête est toujours officielle",
+    "Le complotisme a plus de preuves"
+   ],
+   "bonne": 0,
+   "explication": "Le complotisme transforme tout démenti en confirmation."
+  }
+ ],
+ "ecrire": "Choisis une image ou une vidéo vue en ligne. Vérifie-la en quatre étapes (source, date, contexte, recoupement) et raconte ton enquête en quinze lignes.",
+ "evenements": [
+  "hgp4_14",
+  "hgp4_15",
+  "hgp4_16",
+  "hgp4_17"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « S’informer : un regard critique sur les sources et modes de communication », spécialité HGGSP, classe de première, juin 2020.",
+  "Loi n° 2022-401 du 21 mars 2022 visant à améliorer la protection des lanceurs d’alerte.",
+  "Pierre-André Taguieff, travaux sur les Protocoles des Sages de Sion.",
+  "Schéma : HistoriAxe."
+ ]
+}

@@ -1,0 +1,281 @@
+{
+ "id": "democratie-directe-representative",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Comprendre un régime politique : la démocratie",
+ "titre": "Participer ou être représenté ?",
+ "resume": "À Athènes, on votait les lois sur une colline. Nous élisons des députés. Avons-nous perdu quelque chose ?",
+ "question": "Quels sont les enjeux du débat entre démocratie directe et démocratie représentative ?",
+ "accroche": "**Athènes, à l’aube, vers 425 av. J.-C.** Des esclaves publics tendent une corde enduite de peinture rouge et poussent les bavards de l’agora vers la colline de la **Pnyx**. L’assemblée va commencer. Un manteau taché, c’est la honte, et peut-être une amende. L’auteur comique **Aristophane** en rit dans une pièce. Même dans la plus célèbre des démocraties, il fallait donc pousser un peu les citoyens.",
+ "image": {
+  "src": "assets/portraits/pan_gr_pericles.jpg",
+  "alt": "Buste en marbre de Périclès, coiffé d’un casque relevé."
+ },
+ "mots": {
+  "directe": {
+   "mot": "Démocratie directe",
+   "def": "Régime où les citoyens exercent eux-mêmes le pouvoir, sans intermédiaire."
+  },
+  "representative": {
+   "mot": "Démocratie représentative",
+   "def": "Régime où les citoyens élisent des représentants qui décident en leur nom."
+  },
+  "isonomie": {
+   "mot": "Isonomie",
+   "def": "Égalité des citoyens devant la loi."
+  },
+  "isegorie": {
+   "mot": "Iségorie",
+   "def": "Droit égal pour chaque citoyen de prendre la parole à l’assemblée."
+  },
+  "misthos": {
+   "mot": "Misthos",
+   "def": "Indemnité versée aux citoyens pauvres pour qu’ils puissent participer."
+  },
+  "referendum": {
+   "mot": "Référendum",
+   "def": "Vote par lequel les citoyens répondent directement à une question."
+  }
+ },
+ "reperes": [
+  {
+   "date": "508-507 av. J.-C.",
+   "texte": "Réformes de Clisthène"
+  },
+  {
+   "date": "462-461 av. J.-C.",
+   "texte": "Éphialte affaiblit l’Aréopage"
+  },
+  {
+   "date": "vers 450 av. J.-C.",
+   "texte": "Périclès fait indemniser les juges"
+  },
+  {
+   "date": "1215",
+   "texte": "La Magna Carta limite le roi d’Angleterre"
+  },
+  {
+   "date": "1793-1794",
+   "texte": "La Terreur, dont Constant tire les leçons"
+  },
+  {
+   "date": "1819",
+   "texte": "Conférence de Benjamin Constant à Paris"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Être citoyen à Athènes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au Ve siècle avant notre ère, Athènes invente le mot *demokratia* : le pouvoir du peuple. Tous les citoyens peuvent siéger à l’**Ecclésia**, l’assemblée. Elle se réunit une quarantaine de fois par an, au siècle suivant. On y vote la guerre, les impôts, les lois, à main levée."
+    },
+    {
+     "type": "p",
+     "texte": "Deux principes la portent. L’[[isonomie|isonomie]] donne la même loi à tous. L’[[iségorie|isegorie]] donne à chacun le droit de parler. « Qui veut prendre la parole ? » demande le héraut. Un potier peut répondre à un aristocrate."
+    },
+    {
+     "type": "p",
+     "texte": "Le plus étonnant pour nous est le **tirage au sort**. Les 500 membres du Conseil, la **Boulè**, et les 6 000 juges sont tirés au sort chaque année. ==Pour un Athénien, l’élection est un procédé aristocratique, car elle choisit les meilleurs, tandis que le sort traite tous les citoyens à égalité.== On n’élit que ceux dont il faut le savoir-faire, comme les stratèges."
+    },
+    {
+     "type": "tableau",
+     "titre": "Qui fait quoi à Athènes ?",
+     "colonnes": [
+      "Rôle",
+      "Désignation"
+     ],
+     "lignes": [
+      [
+       "Ecclésia",
+       "Vote les lois et la guerre",
+       "Tous les citoyens présents"
+      ],
+      [
+       "Boulè",
+       "Prépare les projets",
+       "Tirage au sort, 500 membres"
+      ],
+      [
+       "Héliée",
+       "Juge",
+       "Tirage au sort, 6 000 juges"
+      ],
+      [
+       "Stratèges",
+       "Commandent",
+       "Élection, 10 par an"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Une démocratie directe, mais limitée",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Femmes, esclaves et étrangers résidents, les métèques, sont exclus. ==À Athènes, les citoyens ne forment qu’une minorité des habitants, sans doute entre 10 et 20 %.== Et tous ne viennent pas : le paysan de Marathon habite à une journée de marche. Pour aider les plus pauvres, Périclès crée le [[misthos|misthos]]."
+    },
+    {
+     "type": "p",
+     "texte": "Des historiens ont renouvelé ce tableau. **Paulin Ismard** a étudié les **esclaves publics**. Ils vérifient les monnaies, gardent les archives, maintiennent l’ordre. La cité confiait donc une partie de son administration à des hommes privés de liberté."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Un outil contre la triche",
+     "texte": "Pour tirer les juges au sort, les Athéniens utilisent une machine de pierre, le klérotérion. Chacun glisse sa plaque de bronze dans une fente. Des boules noires et blanches tombent d’un tube et désignent les rangées. Personne ne peut choisir ses juges, ni les acheter à l’avance.",
+     "fiabilite": "Source : Aristote, Constitution des Athéniens. Des morceaux de la machine sont au musée de l’Agora d’Athènes."
+    }
+   ]
+  },
+  {
+   "titre": "Constant : la liberté a changé de sens",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Paris, **1819**. **Benjamin Constant** donne une conférence restée célèbre. Il a vu la Terreur. Des révolutionnaires, au nom de la vertu antique, ont exigé des citoyens un dévouement total. Pour lui, ils se sont trompés d’époque."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux libertés selon Constant",
+     "colonnes": [
+      "Anciens",
+      "Modernes"
+     ],
+     "lignes": [
+      [
+       "But",
+       "Partager le pouvoir",
+       "Vivre en paix ses choix"
+      ],
+      [
+       "Moyen",
+       "Participer en personne",
+       "Élire des représentants"
+      ],
+      [
+       "Taille",
+       "Petite cité",
+       "Grand État"
+      ],
+      [
+       "Risque",
+       "L’individu écrasé",
+       "Le citoyen indifférent"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le citoyen moderne travaille, commerce, élève ses enfants. Il n’a plus le temps de siéger. Il délègue. L’idée vient de loin : en 1215, la **Magna Carta** obligeait déjà le roi d’Angleterre à consulter ses barons avant de lever certains impôts. ==Pour Benjamin Constant, la [[démocratie représentative|representative]] convient aux grands États modernes, parce qu’elle protège la vie privée des individus.=="
+    },
+    {
+     "type": "citation",
+     "texte": "Le danger de la liberté moderne, c’est qu’absorbés dans la jouissance de notre indépendance privée, et dans la poursuite de nos intérêts particuliers, nous ne renoncions trop facilement à notre droit de partage dans le pouvoir politique.",
+     "source": "Benjamin Constant, *De la liberté des Anciens comparée à celle des Modernes*, 1819."
+    },
+    {
+     "type": "idee",
+     "affirmation": "Constant préfère la liberté des Modernes et oublie celle des Anciens.",
+     "verdict": "C’est incomplet.",
+     "texte": "Sa conclusion demande de « combiner » les deux. Un peuple qui ne surveille plus ses élus perdra aussi ses libertés privées. L’historien Moses Finley a ajouté en 1973 que les Modernes avaient encore à apprendre d’Athènes."
+    }
+   ]
+  },
+  {
+   "titre": "Un débat qui revient",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "La [[démocratie directe|directe]] n’a pas disparu. En **Suisse**, on vote plusieurs fois par an. Ailleurs, le [[référendum|referendum]] complète le travail des élus. En France, une convention citoyenne de 150 personnes **tirées au sort** a travaillé sur le climat en 2019-2020. Une autre, sur la fin de vie, en 2022-2023."
+    },
+    {
+     "type": "figure",
+     "titre": "Deux chemins vers la décision",
+     "src": "assets/lecons/HGGSP-1re/direct-representatif.svg",
+     "alt": "Schéma comparant deux chemins. En démocratie directe, les citoyens débattent puis votent la loi. En démocratie représentative, les citoyens élisent des représentants, qui débattent et votent la loi, et que les citoyens peuvent remplacer à l’élection suivante.",
+     "credit": "Schéma : HistoriAxe.",
+     "questions": [
+      [
+       "Quelle étape s’ajoute en démocratie représentative ?",
+       "L’élection de représentants. Ils débattent et votent à la place des citoyens."
+      ],
+      [
+       "Comment les citoyens gardent-ils un contrôle ?",
+       "Par l’élection suivante, mais aussi par la presse, les manifestations et les associations."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Chaque formule a sa faiblesse. Le référendum réduit parfois une question complexe à oui ou non. La représentation peut éloigner les élus du peuple. ==Beaucoup de démocraties actuelles cherchent à compléter le vote par des formes de participation directe.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "Athènes : **démocratie directe**, égalité des citoyens, **tirage au sort**, mais une minorité de citoyens.",
+  "**Isonomie** : même loi. **Iségorie** : même droit à la parole.",
+  "**1819** : Constant oppose la liberté des **Anciens** (participer) à celle des **Modernes** (être protégé).",
+  "Il souhaite pourtant **combiner** les deux.",
+  "Référendums et conventions citoyennes relancent aujourd’hui ce débat."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi les Athéniens tirent-ils au sort ?",
+   "reponses": [
+    "Parce qu’ils ne savent pas écrire",
+    "Parce que les dieux l’ordonnent",
+    "Parce que le sort traite les citoyens à égalité"
+   ],
+   "bonne": 2,
+   "explication": "L’élection leur semble favoriser les plus riches et les plus connus."
+  },
+  {
+   "question": "Qu’est-ce que l’iségorie ?",
+   "reponses": [
+    "L’égalité de parole",
+    "L’égalité des fortunes",
+    "Le paiement des juges"
+   ],
+   "bonne": 0,
+   "explication": "Chaque citoyen peut s’adresser à l’assemblée."
+  },
+  {
+   "question": "Que craint Constant pour les Modernes ?",
+   "reponses": [
+    "Qu’ils fassent trop de politique",
+    "Qu’ils se désintéressent du pouvoir",
+    "Qu’ils manquent de commerce"
+   ],
+   "bonne": 1,
+   "explication": "Des citoyens indifférents laissent le champ libre aux abus."
+  },
+  {
+   "question": "Quel événement inspire la réflexion de Constant ?",
+   "reponses": [
+    "La Terreur",
+    "La guerre de Troie",
+    "La révolution de 1848"
+   ],
+   "bonne": 0,
+   "explication": "Il écrit en 1819 : 1848 n’a pas encore eu lieu."
+  }
+ ],
+ "ecrire": "« Faut-il tirer au sort une partie des députés ? » Prépare trois minutes d’oral : un argument pour, un argument contre, et un exemple tiré d’Athènes ou d’aujourd’hui.",
+ "evenements": [
+  "hgp1_1",
+  "hgp1_2",
+  "hgp1_3",
+  "hgp1_6"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Comprendre un régime politique : la démocratie », spécialité HGGSP, classe de première, septembre 2019.",
+  "Benjamin Constant, De la liberté des Anciens comparée à celle des Modernes, 1819.",
+  "Paulin Ismard, La Démocratie contre les experts, 2015.",
+  "Schéma : HistoriAxe."
+ ]
+}

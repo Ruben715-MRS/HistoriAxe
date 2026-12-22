@@ -1,0 +1,277 @@
+{
+ "id": "secularisations-turquie-etats-unis",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Analyser les relations entre États et religions",
+ "titre": "Turquie, États-Unis : deux laïcités",
+ "resume": "L’une fut imposée d’en haut, l’autre protège toutes les Églises. Les deux sont disputées.",
+ "question": "Séparer l’État et la religion veut-il dire la même chose partout ?",
+ "accroche": "**Istanbul, nuit du 3 au 4 mars 1924.** Au palais de Dolmabahçe, des policiers réveillent **Abdülmecid II**. Il lit le Coran. On lui annonce qu’il n’est plus calife et qu’il doit partir avant l’aube. Une voiture, un train, un passeport. Il finira ses jours en France, à peindre. Une institution de treize siècles s’éteint avec un billet de l’Orient-Express.",
+ "image": {
+  "src": "assets/portraits/pan_tr_ataturk.jpg",
+  "alt": "Portrait de Mustafa Kemal Atatürk."
+ },
+ "mots": {
+  "califat": {
+   "mot": "Califat",
+   "def": "Fonction du calife, chef de la communauté des musulmans."
+  },
+  "kemalisme": {
+   "mot": "Kémalisme",
+   "def": "Idées de Mustafa Kemal : nation, République, laïcité, modernisation."
+  },
+  "diyanet": {
+   "mot": "Diyanet",
+   "def": "Administration turque qui contrôle les mosquées et paie les imams."
+  },
+  "amendement": {
+   "mot": "Premier amendement",
+   "def": "Texte de 1791 qui interdit aux États-Unis d’avoir une religion officielle et garantit la liberté de culte."
+  },
+  "civile": {
+   "mot": "Religion civile",
+   "def": "Ensemble de rites et de symboles, à tonalité religieuse, qui unissent une nation."
+  },
+  "evangelique": {
+   "mot": "Évangéliques",
+   "def": "Protestants qui insistent sur la conversion personnelle et la lecture de la Bible."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1791",
+   "texte": "Premier amendement à la Constitution américaine"
+  },
+  {
+   "date": "3 mars 1924",
+   "texte": "Abolition du califat"
+  },
+  {
+   "date": "1937",
+   "texte": "La laïcité entre dans la Constitution turque"
+  },
+  {
+   "date": "1962",
+   "texte": "La Cour suprême interdit la prière officielle à l’école"
+  },
+  {
+   "date": "1973 et 2022",
+   "texte": "L’avortement, droit reconnu puis retiré"
+  },
+  {
+   "date": "2020",
+   "texte": "Sainte-Sophie redevient une mosquée"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Turquie : la laïcité par le haut",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "L’idée ne tombe pas du ciel. Au XIXe siècle, l’Empire ottoman a déjà créé des tribunaux et des écoles d’État. Après la défaite de 1918, le général **Mustafa Kemal** chasse les armées étrangères. Il abolit le sultanat en **1922** et proclame la République en **1923**."
+    },
+    {
+     "type": "p",
+     "texte": "Reste le [[califat|califat]]. Kemal y voit un rival et un obstacle. Le **3 mars 1924**, l’Assemblée le supprime. Le même jour, elle ferme les ministères religieux et unifie l’école. ==L’abolition du califat affirme que le pouvoir vient désormais de la nation, et non de Dieu.=="
+    },
+    {
+     "type": "tableau",
+     "titre": "Le rythme des réformes",
+     "colonnes": [
+      "Réforme",
+      "Domaine"
+     ],
+     "lignes": [
+      [
+       "1925",
+       "Confréries interdites, fez prohibé",
+       "Vie quotidienne"
+      ],
+      [
+       "1926",
+       "Code civil inspiré de la Suisse",
+       "Famille"
+      ],
+      [
+       "1928",
+       "L’islam n’est plus religion d’État ; alphabet latin",
+       "État et culture"
+      ],
+      [
+       "1934",
+       "Les femmes votent aux législatives",
+       "Politique"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Mais séparer n’est pas le bon mot. Le jour même, on crée la [[Diyanet|diyanet]]. L’État nomme et paie les imams, rédige des sermons. ==En Turquie, la laïcité ne sépare pas l’État et l’islam : elle place l’islam sous le contrôle de l’État.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Atatürk a imposé la laïcité sans résistance.",
+     "verdict": "Non.",
+     "texte": "En 1925, une révolte kurde et religieuse éclate à l’est. Elle est écrasée. En 1930, un officier est décapité par des révoltés à Menemen. Dans les campagnes, on continue de prier comme avant. Une loi se vote en un jour, une société change en plusieurs générations."
+    },
+    {
+     "type": "p",
+     "texte": "Le [[kémalisme|kemalisme]] recule dès **1950**. L’armée, elle, s’en dit gardienne et renverse des gouvernements. L’**AKP** de **Recep Tayyip Erdoğan** gagne en **2002**. Le foulard revient à l’université. En **2020**, **Sainte-Sophie**, musée depuis 1934, redevient une mosquée. La laïcité reste écrite, mais son sens a changé."
+    }
+   ]
+  },
+  {
+   "titre": "États-Unis : un mur, et des portes",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Des protestants de toutes sortes ont fondé les colonies. Aucune Église ne pouvait dominer. Le [[Premier amendement|amendement]], en **1791**, interdit une religion d’État. **Jefferson** parle en 1802 d’un « mur de séparation ». ==Aux États-Unis, la séparation a d’abord pour but de protéger les religions contre l’État.=="
+    },
+    {
+     "type": "p",
+     "texte": "Pourtant, Dieu est partout. Sur les billets : *In God We Trust*, devise officielle depuis **1956**. En pleine guerre froide, on se distingue ainsi des communistes athées. Les sociologues parlent de [[religion civile|civile]] : une foi vague, qui unit la nation."
+    },
+    {
+     "type": "p",
+     "texte": "La Cour suprême tranche les conflits. En **1962**, elle interdit la prière organisée à l’école publique. En **1973**, elle reconnaît le droit à l’avortement. Des chrétiens conservateurs, souvent [[évangéliques|evangelique]], se mobilisent. Ils aident Reagan, puis Trump à gagner."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le candidat qui devait s’excuser d’être catholique",
+     "texte": "En septembre 1960, John F. Kennedy parle devant des pasteurs méfiants, à Houston. Beaucoup craignent qu’il obéisse au pape. « Je ne suis pas le candidat catholique à la présidence. Je suis le candidat du parti démocrate, qui se trouve être catholique », répond-il. Il gagne de très peu.",
+     "fiabilite": "Bien attesté : le discours est filmé et conservé par la bibliothèque Kennedy."
+    },
+    {
+     "type": "p",
+     "texte": "La religion a aussi porté des combats d’égalité. **Martin Luther King** était pasteur, et le mouvement des droits civiques se réunissait dans les églises noires. On ne peut donc pas ranger la religion d’un seul côté."
+    }
+   ]
+  },
+  {
+   "titre": "Où en est-on ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **2022**, la Cour suprême, devenue très conservatrice, retire la protection fédérale de l’avortement. La même année, elle donne raison à un entraîneur de football qui priait sur le terrain. Le mur devient plus poreux."
+    },
+    {
+     "type": "barres",
+     "titre": "La religion des Américains",
+     "lignes": [
+      {
+       "nom": "Chrétiens",
+       "valeur": 62
+      },
+      {
+       "nom": "Sans religion",
+       "valeur": 29
+      },
+      {
+       "nom": "Autres religions",
+       "valeur": 7
+      }
+     ],
+     "source": "Pew Research Center, enquête 2023-2024. Le reste n’a pas répondu.",
+     "unite": "%"
+    },
+    {
+     "type": "p",
+     "texte": "En 2007, 78 % se disaient chrétiens. ==La société américaine se sécularise au moment même où la religion pèse davantage dans la vie politique.== Le paradoxe n’est qu’apparent : un groupe qui se sent menacé se mobilise plus."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois séparations",
+     "colonnes": [
+      "Contre quoi ?",
+      "Résultat"
+     ],
+     "lignes": [
+      [
+       "France",
+       "Une Église dominante",
+       "État neutre, religion hors des institutions"
+      ],
+      [
+       "Turquie",
+       "Un pouvoir religieux rival",
+       "État qui contrôle l’islam"
+      ],
+      [
+       "États-Unis",
+       "Le risque d’une Église d’État",
+       "Religions libres et très visibles"
+      ]
+     ]
+    },
+    {
+     "type": "cas",
+     "titre": "Jurer sur quoi ?",
+     "texte": "Un président américain prête souvent serment sur une Bible. Rien ne l’y oblige. En 2007, un élu musulman, Keith Ellison, a prêté serment sur un Coran qui avait appartenu à Thomas Jefferson.",
+     "question": "Ce geste est-il contraire à la séparation ?",
+     "reponse": "Non, aux États-Unis : l’élu choisit librement, et l’État n’impose aucun livre. En France, un tel serment choquerait, car la fonction doit rester neutre. La même idée, la séparation, produit donc des gestes opposés."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**3 mars 1924** : la Turquie abolit le **califat**.",
+  "La laïcité turque **contrôle** l’islam par la **Diyanet** ; elle est disputée depuis 1950.",
+  "**1791** : le Premier amendement interdit une Église d’État.",
+  "Aux États-Unis, une **religion civile** et de puissants groupes religieux coexistent avec la séparation.",
+  "La **sécularisation** n’est ni uniforme, ni irréversible."
+ ],
+ "quiz": [
+  {
+   "question": "Que fait la Diyanet ?",
+   "reponses": [
+    "Elle interdit l’islam",
+    "Elle contrôle les mosquées et paie les imams",
+    "Elle dirige l’armée"
+   ],
+   "bonne": 1,
+   "explication": "C’est une administration de l’État turc."
+  },
+  {
+   "question": "Quel est le but premier du Premier amendement ?",
+   "reponses": [
+    "Protéger la liberté des cultes face à l’État",
+    "Interdire les Églises",
+    "Créer une religion nationale"
+   ],
+   "bonne": 0,
+   "explication": "C’est une grande différence avec l’histoire française."
+  },
+  {
+   "question": "Pourquoi adopter « In God We Trust » en 1956 ?",
+   "reponses": [
+    "Pour plaire au pape",
+    "Pour fêter l’indépendance",
+    "Pour se distinguer du communisme athée"
+   ],
+   "bonne": 2,
+   "explication": "Le contexte est celui de la guerre froide."
+  },
+  {
+   "question": "Que devient Sainte-Sophie en 2020 ?",
+   "reponses": [
+    "Une église",
+    "Une mosquée",
+    "Un parlement"
+   ],
+   "bonne": 1,
+   "explication": "Elle était un musée depuis 1934."
+  }
+ ],
+ "ecrire": "Sujet : « La laïcité turque et la séparation américaine. » Rédige un paragraphe sur leur origine, un autre sur leurs limites. Utilise trois dates.",
+ "evenements": [
+  "hgp5_9"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Analyser les relations entre États et religions », spécialité HGGSP, classe de première, juin 2020.",
+  "Pew Research Center, Religious Landscape Study 2023-2024.",
+  "Hamit Bozarslan, « La laïcité en Turquie », Matériaux pour l’histoire de notre temps, 2005.",
+  "Bibliothèque présidentielle John F. Kennedy, discours de Houston, 12 septembre 1960."
+ ]
+}

@@ -3536,6 +3536,7 @@
     "matiere_histoire": "Histoire",
     "matiere_geographie": "Géographie",
     "matiere_emc": "EMC",
+    "matiere_hggsp": "HGGSP",
     "play_class": "Jouer toute la classe",
     "play_class_sub": "{count} événements, dans tous les modes de jeu",
     "theme_n": "Thème {n}",

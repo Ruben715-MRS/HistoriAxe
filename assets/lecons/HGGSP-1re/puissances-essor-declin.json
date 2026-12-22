@@ -1,0 +1,247 @@
+{
+ "id": "puissances-essor-declin",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Analyser les dynamiques des puissances internationales",
+ "titre": "Empire ottoman, Russie : monter, tomber, revenir",
+ "resume": "Un empire de six siècles s’éteint en 1922. Un autre éclate en 1991 et cherche sa revanche.",
+ "question": "Pourquoi des puissances montent-elles, déclinent-elles, et se reconstruisent-elles ?",
+ "accroche": "**Constantinople, avril 1453.** Des bœufs et des hommes tirent des navires sur la terre ferme, par-dessus une colline. Le sultan **Mehmed II**, vingt et un ans, contourne ainsi la chaîne qui barre la Corne d’Or. Le 29 mai, la ville tombe. Un petit État de frontière est devenu un empire. Il durera encore près de cinq siècles.",
+ "image": {
+  "src": "assets/portraits/pan_tr_soliman.jpg",
+  "alt": "Portrait de profil de Soliman le Magnifique, coiffé d’un grand turban blanc."
+ },
+ "mots": {
+  "sultan": {
+   "mot": "Sultan",
+   "def": "Titre du souverain ottoman."
+  },
+  "janissaire": {
+   "mot": "Janissaire",
+   "def": "Soldat d’élite du sultan, recruté longtemps parmi des enfants chrétiens convertis."
+  },
+  "capitulations": {
+   "mot": "Capitulations",
+   "def": "Accords qui donnent des privilèges commerciaux et judiciaires à des étrangers dans l’Empire ottoman."
+  },
+  "tanzimat": {
+   "mot": "Tanzimat",
+   "def": "Grandes réformes de l’Empire ottoman, entre 1839 et 1876."
+  },
+  "etranger": {
+   "mot": "Étranger proche",
+   "def": "Expression russe pour les pays issus de l’URSS, que Moscou veut garder sous influence."
+  },
+  "hybride": {
+   "mot": "Guerre hybride",
+   "def": "Mélange de moyens militaires, de désinformation, de cyberattaques et de pressions."
+  }
+ },
+ "reperes": [
+  {
+   "date": "vers 1299",
+   "texte": "Naissance de l’État ottoman"
+  },
+  {
+   "date": "1453",
+   "texte": "Prise de Constantinople"
+  },
+  {
+   "date": "1571",
+   "texte": "Défaite de Lépante"
+  },
+  {
+   "date": "1683",
+   "texte": "Échec devant Vienne"
+  },
+  {
+   "date": "1922",
+   "texte": "Fin du sultanat"
+  },
+  {
+   "date": "1991",
+   "texte": "Dissolution de l’URSS"
+  },
+  {
+   "date": "24 février 2022",
+   "texte": "Invasion de l’Ukraine"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Les Ottomans : la mécanique d’un essor",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "L’Empire ottoman à son apogée",
+     "src": "assets/lecons/HGGSP-1re/ottoman-1683.svg",
+     "alt": "Carte de l’Empire ottoman en 1520 et de ses conquêtes jusqu’en 1683, autour de la Méditerranée orientale et de la mer Noire. Constantinople, Le Caire, La Mecque, Bagdad, Alger, Vienne et Lépante sont placées.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "questions": [
+      [
+       "Sur combien de continents l’Empire s’étend-il ?",
+       "Trois : l’Europe, l’Asie et l’Afrique."
+      ],
+      [
+       "Quels lieux donnent au sultan un prestige religieux ?",
+       "La Mecque et Médine, passées sous son autorité en 1517."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Quatre forces expliquent cette montée. Une armée disciplinée, avec ses [[janissaires|janissaire]] et ses canons. Une administration efficace. Une position au croisement des routes. Et une certaine souplesse : chrétiens et juifs gardent leur culte et leurs juges, en échange d’un impôt et d’un statut inférieur."
+    },
+    {
+     "type": "p",
+     "texte": "Au XVIe siècle, le [[sultan|sultan]] **Soliman** assiège Vienne, contrôle La Mecque et s’allie au roi de France. ==À son apogée, l’Empire ottoman est une puissance européenne à part entière, que l’on craint, que l’on admire et avec laquelle on négocie.=="
+    }
+   ]
+  },
+  {
+   "titre": "Le long déclin, et ses limites",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1571**, une flotte chrétienne écrase les Ottomans à **Lépante**. L’Europe chante victoire. Deux ans plus tard pourtant, Venise doit céder Chypre. Le vrai tournant militaire est l’échec devant **Vienne**, en 1683, suivi de grosses pertes."
+    },
+    {
+     "type": "anecdote",
+     "titre": "La barbe et le bras",
+     "texte": "Après Lépante, le grand vizir aurait dit à l’envoyé de Venise : « En prenant Chypre, nous vous avons coupé un bras. En détruisant notre flotte, vous nous avez rasé la barbe. Un bras ne repousse pas ; la barbe repousse plus fournie. » En un hiver, les Ottomans reconstruisent environ 150 galères.",
+     "fiabilite": "La phrase est rapportée par des chroniqueurs, peut-être embellie. La reconstruction de la flotte est certaine."
+    },
+    {
+     "type": "p",
+     "texte": "Au XIXe siècle, l’Europe s’industrialise. L’Empire s’endette et ses marchés s’ouvrent par les [[capitulations|capitulations]]. Grecs, Serbes, Bulgares obtiennent leur État. Les [[Tanzimat|tanzimat]] modernisent l’armée, l’école et le droit, sans arrêter les pertes. En 1914, l’Empire entre en guerre aux côtés de l’Allemagne. En 1915, son gouvernement commet le **génocide des Arméniens**. Vaincu en **1918**, il est dépecé. Le sultanat est aboli en 1922."
+    },
+    {
+     "type": "idee",
+     "affirmation": "L’Empire ottoman a décliné sans arrêt dès la mort de Soliman.",
+     "verdict": "C’est un vieux récit.",
+     "texte": "L’image de l’« homme malade de l’Europe » vient surtout de ses rivaux au XIXe siècle. Les historiens voient plutôt des crises, des réformes et des rebonds. ==Un déclin est souvent relatif : l’Empire ottoman change, mais ses rivaux industriels avancent plus vite que lui.=="
+    },
+    {
+     "type": "p",
+     "texte": "==Un empire décline quand le coût de sa défense dépasse ses ressources et quand ses peuples veulent leur propre État.== Garde cette idée en tête. Elle éclaire aussi la suite."
+    }
+   ]
+  },
+  {
+   "titre": "La Russie depuis 1991 : la reconstruction",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le **25 décembre 1991**, le drapeau rouge descend du Kremlin. L’URSS laisse place à quinze États. La Russie hérite du siège à l’ONU et des armes nucléaires. Mais son PIB chute d’environ 40 % en dix ans. Des oligarques s’emparent des usines. L’OTAN s’élargit vers l’est."
+    },
+    {
+     "type": "p",
+     "texte": "En **2000**, **Vladimir Poutine** devient président. Le prix du pétrole monte. L’État reprend le contrôle du gaz, des médias, des provinces. Moscou veut garder la main sur son « [[étranger proche|etranger]] »."
+    },
+    {
+     "type": "tableau",
+     "titre": "Le retour par la force",
+     "colonnes": [
+      "Action",
+      "Effet"
+     ],
+     "lignes": [
+      [
+       "2008",
+       "Guerre en Géorgie",
+       "Deux régions échappent à Tbilissi"
+      ],
+      [
+       "2014",
+       "Annexion de la Crimée",
+       "Sanctions occidentales"
+      ],
+      [
+       "2015",
+       "Intervention en Syrie",
+       "Bases consolidées, puis allié perdu fin 2024"
+      ],
+      [
+       "2022",
+       "Invasion de l’Ukraine",
+       "Guerre longue, OTAN élargie à la Finlande et à la Suède"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Moscou pratique aussi la [[guerre hybride|hybride]] : cyberattaques, fausses informations, sabotages. Elle exporte armes et blé, et séduit des gouvernements africains. Mais sa population diminue et son économie dépend des hydrocarbures et, de plus en plus, de la Chine."
+    },
+    {
+     "type": "p",
+     "texte": "==Depuis 1991, la Russie a retrouvé une capacité de nuire et de peser, sans redevenir une superpuissance complète.== Les deux trajectoires ne se superposent pas : les époques sont trop différentes. Elles montrent toutes deux que la puissance se gagne et se perd à l’intérieur autant que sur les champs de bataille."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Essor ottoman** : armée, administration, position, tolérance inégale. **1453** : Constantinople.",
+  "**Déclin** : dettes, nationalismes, retard industriel. Fin en **1922**.",
+  "**1991** : la Russie perd l’empire soviétique, garde le veto et l’arme nucléaire.",
+  "Depuis **2000**, Poutine reconstruit la puissance : **Géorgie, Crimée, Syrie, Ukraine**.",
+  "Une puissance repose sur ses bases **intérieures** autant que sur son armée."
+ ],
+ "quiz": [
+  {
+   "question": "Que montre l’après-Lépante ?",
+   "reponses": [
+    "La flotte ottomane ne revient jamais",
+    "Les Ottomans reconstruisent vite leur flotte",
+    "Venise prend Constantinople"
+   ],
+   "bonne": 1,
+   "explication": "Une défaite spectaculaire n’est pas toujours un tournant."
+  },
+  {
+   "question": "Que sont les Tanzimat ?",
+   "reponses": [
+    "Des réformes de modernisation",
+    "Des soldats d’élite",
+    "Des impôts sur les chrétiens"
+   ],
+   "bonne": 0,
+   "explication": "Elles transforment l’armée, l’école et le droit entre 1839 et 1876."
+  },
+  {
+   "question": "Que garde la Russie en 1991 ?",
+   "reponses": [
+    "Les quinze républiques",
+    "Sa population de 1989",
+    "Le siège permanent à l’ONU"
+   ],
+   "bonne": 2,
+   "explication": "Avec l’arme nucléaire, c’est un attribut majeur de puissance."
+  },
+  {
+   "question": "Que désigne l’« étranger proche » ?",
+   "reponses": [
+    "L’Union européenne",
+    "Les pays issus de l’URSS",
+    "La Chine"
+   ],
+   "bonne": 1,
+   "explication": "L’expression traduit une volonté d’influence."
+  }
+ ],
+ "ecrire": "Compare en un tableau les causes internes et les causes externes du déclin ottoman. Puis rédige une phrase qui explique comment elles se renforcent.",
+ "evenements": [
+  "hgp2_1",
+  "hgp2_2",
+  "hgp2_3",
+  "hgp2_4",
+  "hgp2_5",
+  "hgp2_6",
+  "hgp2_7"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Analyser les dynamiques des puissances internationales », spécialité HGGSP, classe de première, septembre 2019.",
+  "Olivier Bouquet, Pourquoi l’Empire ottoman ?, 2022.",
+  "Carte : HistoriAxe, fond Natural Earth."
+ ]
+}

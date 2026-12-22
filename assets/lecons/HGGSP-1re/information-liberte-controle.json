@@ -1,0 +1,247 @@
+{
+ "id": "information-liberte-controle",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "S’informer : un regard critique sur les sources et modes de communication",
+ "titre": "Libre ou contrôlée ? L’information et le pouvoir",
+ "resume": "Un capitaine innocent, une agence de presse, une guerre à la télévision : trois combats pour la vérité.",
+ "question": "Qui fait pression sur l’information, et comment peut-elle rester libre ?",
+ "accroche": "**Paris, 13 janvier 1898, au petit matin.** Des centaines de crieurs courent dans les rues. Ils vendent *L’Aurore*, un journal modeste. Ce jour-là, il est tiré à environ 300 000 exemplaires, dix fois plus que d’habitude. En première page, sur six colonnes, une lettre au président de la République. **Émile Zola** l’a écrite. **Georges Clemenceau** a proposé le titre : « J’Accuse…! ».",
+ "image": {
+  "src": "assets/portraits/pan_fr_dreyfus.jpg",
+  "alt": "Portrait photographique du capitaine Alfred Dreyfus en uniforme."
+ },
+ "mots": {
+  "opinion": {
+   "mot": "Opinion publique",
+   "def": "Ce que pense, ou semble penser, l’ensemble d’une population."
+  },
+  "antisemitisme": {
+   "mot": "Antisémitisme",
+   "def": "Haine des Juifs."
+  },
+  "agence": {
+   "mot": "Agence de presse",
+   "def": "Entreprise qui vend des informations aux médias."
+  },
+  "propagande": {
+   "mot": "Propagande",
+   "def": "Action organisée pour imposer des idées et des émotions à une population."
+  },
+  "source": {
+   "mot": "Protection des sources",
+   "def": "Droit du journaliste de ne pas révéler qui l’a informé."
+  },
+  "diffamation": {
+   "mot": "Diffamation",
+   "def": "Affirmation publique d’un fait qui porte atteinte à l’honneur d’une personne."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1835",
+   "texte": "Fondation de l’agence Havas"
+  },
+  {
+   "date": "29 juillet 1881",
+   "texte": "Loi sur la liberté de la presse"
+  },
+  {
+   "date": "1894",
+   "texte": "Condamnation de Dreyfus"
+  },
+  {
+   "date": "1906",
+   "texte": "Dreyfus est réhabilité"
+  },
+  {
+   "date": "1944",
+   "texte": "Naissance de l’AFP"
+  },
+  {
+   "date": "1968",
+   "texte": "Offensive du Têt au Vietnam"
+  },
+  {
+   "date": "1971",
+   "texte": "Pentagon Papers"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "L’affaire Dreyfus : la presse fait-elle l’opinion ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1894**, le capitaine **Alfred Dreyfus**, juif et alsacien, est accusé d’avoir livré des secrets à l’Allemagne. *La Libre Parole*, journal antisémite, révèle son nom et réclame sa tête. Presque toute la presse suit. Il est condamné sur un dossier truqué et envoyé au bagne."
+    },
+    {
+     "type": "p",
+     "texte": "La loi de **1881** a rendu la presse très libre. Les journaux coûtent un sou. Ils sont des milliers. Ils informent, mais ils accusent aussi, et ils inventent. Les gros tirages, comme *Le Petit Journal*, restent hostiles à Dreyfus : leurs lecteurs le sont, pensent-ils."
+    },
+    {
+     "type": "figure",
+     "titre": "Quatre pièces pour une affaire",
+     "src": "assets/recits/affaire-dreyfus/pieces.svg",
+     "alt": "Schéma des quatre pièces de l’affaire Dreyfus : le bordereau et le dossier secret, qui accusent Dreyfus en 1894, le petit bleu, qui met sur la piste de la vérité, et le faux Henry, fabriqué en 1896.",
+     "credit": "Schéma : HistoriAxe."
+    },
+    {
+     "type": "p",
+     "texte": "Zola est poursuivi pour [[diffamation|diffamation]]. C’est ce qu’il voulait : un procès public. Condamné, il s’exile à Londres. Mais le débat est lancé. En **1899**, Dreyfus est gracié, puis réhabilité en **1906**."
+    },
+    {
+     "type": "idee",
+     "affirmation": "« J’Accuse…! » a retourné la France en un jour.",
+     "verdict": "Non.",
+     "texte": "Dans les semaines qui suivent, des émeutes antisémites éclatent dans des dizaines de villes. La majorité des journaux reste contre Dreyfus. L’article a surtout transformé une erreur judiciaire en grande question politique : la justice passe-t-elle avant l’armée ?"
+    },
+    {
+     "type": "p",
+     "texte": "==Dans l’affaire Dreyfus, la presse a nourri la haine, puis elle a permis à la vérité d’éclater.== Elle fabrique l’[[opinion|opinion]] autant qu’elle la suit. Et l’[[antisémitisme|antisemitisme]] se vendait bien."
+    }
+   ]
+  },
+  {
+   "titre": "Havas, AFP : entre l’argent et l’État",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Un journal ne peut pas envoyer des reporters partout. Il achète des dépêches à une [[agence|agence]]. **Charles Havas** ouvre la première à Paris en **1835**. Il traduit la presse étrangère, puis utilise des pigeons voyageurs et le télégraphe."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux dépendances",
+     "colonnes": [
+      "Pression de l’argent",
+      "Pression de l’État"
+     ],
+     "lignes": [
+      [
+       "Havas",
+       "Vend aussi la publicité",
+       "Reçoit des subventions secrètes"
+      ],
+      [
+       "1940-1944",
+       "Presque aucune",
+       "Vichy la transforme en office de propagande"
+      ],
+      [
+       "AFP",
+       "Vend à des clients",
+       "L’État est un gros abonné"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Havas a un défaut : elle vend à la fois des nouvelles et de la publicité. Un client peut faire taire une information. En août **1944**, des journalistes résistants occupent ses locaux. L’**Agence France-Presse** naît le mois suivant."
+    },
+    {
+     "type": "p",
+     "texte": "Une loi de **1957** garantit son indépendance. Elle interdit toute influence qui compromettrait l’exactitude des informations. ==L’AFP a un statut unique : elle n’appartient ni à l’État ni à des actionnaires.== Elle reste l’une des trois grandes agences mondiales, avec Reuters et Associated Press."
+    }
+   ]
+  },
+  {
+   "titre": "Le Vietnam : une guerre sans censure ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Au Vietnam, l’armée américaine laisse circuler les journalistes. Chaque soir, à Saïgon, elle donne des chiffres rassurants. Les reporters appellent cela « les folies de cinq heures ». La [[propagande|propagande]] se heurte à ce qu’ils voient."
+    },
+    {
+     "type": "p",
+     "texte": "Fin janvier **1968**, pendant la fête du **Têt**, les communistes attaquent plus de cent villes. Militairement, ils échouent. Mais les images montrent des combats jusque dans l’ambassade américaine. Le présentateur **Walter Cronkite**, très respecté, juge la guerre sans issue."
+    },
+    {
+     "type": "p",
+     "texte": "En **1971**, **Daniel Ellsberg** remet au *New York Times* 7 000 pages secrètes, les **Pentagon Papers**. Elles prouvent que les présidents ont menti. Le gouvernement veut interdire leur publication. La Cour suprême refuse. La [[protection des sources|source]] et la presse l’emportent."
+    },
+    {
+     "type": "idee",
+     "affirmation": "La télévision a fait perdre la guerre du Vietnam.",
+     "verdict": "Les historiens nuancent.",
+     "texte": "Jusqu’en 1967, la télévision soutient plutôt l’armée. L’opinion change surtout avec le nombre de morts. ==Au Vietnam, les médias ont accompagné le doute des Américains plus qu’ils ne l’ont créé.== L’armée, elle, en a tiré une leçon : en 1991, dans le Golfe, elle encadre étroitement les journalistes."
+    },
+    {
+     "type": "cas",
+     "titre": "Montrer cette photo ?",
+     "texte": "Le 8 juin 1972, une fillette brûlée au napalm court nue sur une route. L’agence hésite : elle ne publie jamais de nudité. Un responsable décide de diffuser l’image. Elle fait le tour du monde. En 2025, une enquête a mis en doute le nom de son auteur, attribué jusque-là à Nick Ut.",
+     "question": "Fallait-il publier ?",
+     "reponse": "L’image respecte mal l’intimité de l’enfant, Kim Phuc. Mais elle montre ce que les communiqués cachent. Les rédactions pèsent encore ce choix : dignité de la personne contre intérêt du public. Et le doute sur l’auteur rappelle qu’une photo célèbre doit aussi être vérifiée."
+    },
+    {
+     "type": "p",
+     "texte": "==Une information libre suppose une loi protectrice, des ressources variées et des journalistes prêts à résister.== Ces trois conditions se perdent plus vite qu’elles ne se gagnent."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**Loi de 1881** : presse très libre, pour le meilleur et le pire.",
+  "**1898** : « J’Accuse…! » fait de l’affaire Dreyfus un débat national.",
+  "**Havas (1835)** dépend de la publicité et de l’État ; l’**AFP (1944)** reçoit un statut indépendant en **1957**.",
+  "**Vietnam** : le Têt (1968) et les **Pentagon Papers (1971)** révèlent l’écart entre discours et réalité.",
+  "Les pressions viennent de l’**État**, de l’**argent** et de l’**opinion**."
+ ],
+ "quiz": [
+  {
+   "question": "Pourquoi Zola provoque-t-il un procès ?",
+   "reponses": [
+    "Pour vendre ses romans",
+    "Pour rouvrir publiquement l’affaire",
+    "Pour quitter la France"
+   ],
+   "bonne": 1,
+   "explication": "Au tribunal, les preuves doivent être discutées devant tous."
+  },
+  {
+   "question": "Quel est le point faible de l’agence Havas ?",
+   "reponses": [
+    "Elle vend nouvelles et publicité",
+    "Elle n’a pas de clients",
+    "Elle refuse le télégraphe"
+   ],
+   "bonne": 0,
+   "explication": "Un annonceur peut peser sur l’information."
+  },
+  {
+   "question": "Que révèlent les Pentagon Papers ?",
+   "reponses": [
+    "Un plan d’invasion de Cuba",
+    "Le nom d’espions chinois",
+    "Les mensonges du pouvoir sur la guerre"
+   ],
+   "bonne": 2,
+   "explication": "La Cour suprême autorise leur publication en juin 1971."
+  },
+  {
+   "question": "Que montre l’offensive du Têt ?",
+   "reponses": [
+    "La victoire militaire du Nord",
+    "L’écart entre les discours et le terrain",
+    "La fin immédiate de la guerre"
+   ],
+   "bonne": 1,
+   "explication": "C’est un échec militaire, mais un choc dans l’opinion."
+  }
+ ],
+ "ecrire": "Étude de document : trouve la première page de « J’Accuse…! » sur le site Gallica. Présente-la (auteur, date, contexte), puis explique deux procédés qui frappent le lecteur.",
+ "evenements": [
+  "hgp4_7",
+  "hgp4_8",
+  "hgp4_9",
+  "hgp4_10",
+  "hgp4_11",
+  "hgp4_12"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « S’informer : un regard critique sur les sources et modes de communication », spécialité HGGSP, classe de première, juin 2020.",
+  "Loi n° 57-32 du 10 janvier 1957 portant statut de l’Agence France-Presse.",
+  "Daniel Hallin, The « Uncensored War », 1986.",
+  "Vincent Duclert, L’Affaire Dreyfus, 2006."
+ ]
+}

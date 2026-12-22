@@ -1,0 +1,270 @@
+{
+ "id": "puissance-etats-unis",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "Analyser les dynamiques des puissances internationales",
+ "titre": "Les États-Unis, une puissance sans égale ?",
+ "resume": "Premiers presque partout, contestés souvent, et désormais tentés de quitter la table.",
+ "question": "Sur quoi repose la puissance américaine, et comment s’exerce-t-elle ?",
+ "accroche": "**New York, au bord de l’East River.** Sur sept hectares, le sol n’est plus tout à fait américain. C’est le siège de l’**ONU**. Le terrain a été offert par un milliardaire, **John D. Rockefeller Jr.**, en 1946. Le pays le plus puissant du monde héberge ainsi l’organisation chargée de le limiter. Toute l’ambiguïté américaine est là.",
+ "image": {
+  "src": "assets/portraits/pan_us_fdroosevelt.jpg",
+  "alt": "Portrait de Franklin Delano Roosevelt."
+ },
+ "mots": {
+  "multilateralisme": {
+   "mot": "Multilatéralisme",
+   "def": "Manière d’agir à plusieurs, avec des règles et des institutions communes."
+  },
+  "unilateralisme": {
+   "mot": "Unilatéralisme",
+   "def": "Manière d’agir seul, sans chercher l’accord des autres."
+  },
+  "isolationnisme": {
+   "mot": "Isolationnisme",
+   "def": "Refus de s’engager dans les affaires du monde."
+  },
+  "braindrain": {
+   "mot": "Fuite des cerveaux",
+   "def": "Départ de personnes très diplômées vers un pays qui leur offre mieux."
+  },
+  "pivot": {
+   "mot": "Pivot vers l’Asie",
+   "def": "Déplacement des priorités américaines vers l’Asie, face à la Chine."
+  },
+  "veto": {
+   "mot": "Veto",
+   "def": "Droit de bloquer une décision, que possèdent cinq États à l’ONU."
+  }
+ },
+ "reperes": [
+  {
+   "date": "1944",
+   "texte": "Accords de Bretton Woods"
+  },
+  {
+   "date": "1945",
+   "texte": "Fondation de l’ONU"
+  },
+  {
+   "date": "1949",
+   "texte": "Création de l’OTAN"
+  },
+  {
+   "date": "1991",
+   "texte": "Guerre du Golfe, avec l’accord de l’ONU"
+  },
+  {
+   "date": "2003",
+   "texte": "Invasion de l’Irak, sans cet accord"
+  },
+  {
+   "date": "7 janvier 2026",
+   "texte": "Retrait annoncé de 66 organisations"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Des lieux qui font la puissance",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "On peut lire la puissance américaine sur une carte. À **Washington**, la politique et l’armée : Maison-Blanche, Pentagone, mais aussi FMI et Banque mondiale. À **New York**, la finance avec Wall Street, et la diplomatie avec l’ONU."
+    },
+    {
+     "type": "tableau",
+     "titre": "Trois lieux, trois formes de puissance",
+     "colonnes": [
+      "Forme",
+      "Effet"
+     ],
+     "lignes": [
+      [
+       "Siège de l’ONU",
+       "Diplomatique",
+       "Le monde vient négocier à New York"
+      ],
+      [
+       "Hollywood",
+       "Culturelle",
+       "Un mode de vie devient familier"
+      ],
+      [
+       "MIT",
+       "Scientifique",
+       "Les talents du monde s’y installent"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le **Massachusetts Institute of Technology**, près de Boston, vit de contrats publics, souvent militaires, et de dons privés. Ses anciens élèves ont créé des milliers d’entreprises. La [[fuite des cerveaux|braindrain]] profite aux États-Unis. ==La force des États-Unis vient de l’alliance entre l’État, les universités et les entreprises.=="
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le général et le cinéma",
+     "texte": "Pour le film *Top Gun*, en 1986, la marine américaine loue ses avions et un porte-avions à la production, et relit le scénario. Des bureaux de recrutement s’installent près de certains cinémas. Le Pentagone possède depuis longtemps un service chargé d’aider Hollywood, à condition que l’image de l’armée soit bonne.",
+     "fiabilite": "Bien attesté pour l’aide et la relecture. L’effet exact sur le recrutement est difficile à mesurer."
+    }
+   ]
+  },
+  {
+   "titre": "Seuls ou avec les autres ?",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En 1920, le Sénat refuse d’entrer dans la Société des Nations : c’est l’[[isolationnisme|isolationnisme]]. En **1944-1945**, **Roosevelt** fait le choix inverse. Le [[multilatéralisme|multilateralisme]] américain bâtit Bretton Woods et l’ONU. Des règles pour tous, mais écrites par Washington, avec un droit de [[veto|veto]]."
+    },
+    {
+     "type": "tableau",
+     "titre": "Deux guerres en Irak",
+     "colonnes": [
+      "1991",
+      "2003"
+     ],
+     "lignes": [
+      [
+       "Motif",
+       "Libérer le Koweït envahi",
+       "Des armes de destruction massive, jamais trouvées"
+      ],
+      [
+       "ONU",
+       "Autorisation",
+       "Pas d’autorisation"
+      ],
+      [
+       "Alliés",
+       "Environ 35 pays",
+       "Coalition réduite ; France et Allemagne contre"
+      ],
+      [
+       "Attitude",
+       "Multilatérale",
+       "Unilatérale"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "Le débat traverse tous les mandats. Obama signe l’accord de Paris sur le climat. Trump en sort, Biden y revient, Trump en ressort. Le **7 janvier 2026**, il ordonne le retrait de **66 organisations** internationales, dont la moitié liées à l’ONU. ==L’[[unilatéralisme|unilateralisme]] américain n’est pas un repli : Washington continue d’agir partout, mais en refusant les règles communes.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Donald Trump a inventé l’« Amérique d’abord ».",
+     "verdict": "Non.",
+     "texte": "Le slogan *America First* existait déjà en 1916. En 1940, un comité de ce nom rassemblait des centaines de milliers d’Américains hostiles à l’entrée en guerre contre Hitler. L’hésitation entre le monde et le repli est aussi ancienne que le pays."
+    }
+   ]
+  },
+  {
+   "titre": "Des points d’appui sur toute la planète",
+   "blocs": [
+    {
+     "type": "figure",
+     "titre": "Les États-Unis dans le monde",
+     "src": "assets/lecons/HGGSP-1re/etats-unis-appuis.svg",
+     "alt": "Carte du monde. Les États-Unis et leurs alliés par traité sont coloriés : pays de l’OTAN, Japon, Corée du Sud, Philippines, Australie. Des points marquent quelques grandes bases : Ramstein, Naples, Bahreïn, Djibouti, Diego Garcia, Guam, Okinawa.",
+     "credit": "Carte : HistoriAxe, fond Natural Earth.",
+     "legende": "En bleu foncé, les États-Unis ; en bleu clair, leurs alliés liés par un traité de défense ; en rouge, quelques grandes bases.",
+     "questions": [
+      [
+       "Où se concentrent les alliés ?",
+       "En Europe, avec l’OTAN, et sur la façade asiatique du Pacifique."
+      ],
+      [
+       "Quelles régions n’ont presque pas d’alliés par traité ?",
+       "L’Afrique, l’Amérique du Sud et l’Asie centrale."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "L’**OTAN**, créée en 1949, réunit 32 pays. En Asie, Washington protège le Japon, la Corée du Sud, les Philippines. Des chercheurs comptent plusieurs centaines de sites militaires, dans environ 80 pays. ==Les alliances et les bases permettent aux États-Unis d’agir vite, loin de chez eux.=="
+    },
+    {
+     "type": "p",
+     "texte": "Depuis 2011, Washington annonce un [[pivot vers l’Asie|pivot]]. La Chine est désignée comme le rival principal. Mais les crises rappellent toujours l’armée ailleurs. Fin février 2026, les États-Unis et Israël ont attaqué l’**Iran**, et le détroit d’Ormuz est devenu un champ de bataille."
+    },
+    {
+     "type": "cas",
+     "titre": "Un allié peut-il douter ?",
+     "texte": "Le président américain répète que les Européens doivent payer pour leur défense. Il réclame le Groenland, territoire du Danemark, membre de l’OTAN. Les alliés s’engagent en 2025 à porter leurs dépenses de défense et de sécurité à 5 % du PIB d’ici 2035.",
+     "question": "La puissance américaine en sort-elle renforcée ou affaiblie ?",
+     "reponse": "Renforcée à court terme : les alliés dépensent plus et achètent des armes américaines. Affaiblie à long terme, peut-être : une alliance repose sur la confiance. Si les Européens apprennent à se passer de Washington, son influence diminue."
+    },
+    {
+     "type": "p",
+     "texte": "Déclin ou non ? La dette est énorme, la société divisée, la Chine proche. Mais le dollar domine encore, comme les géants du numérique et l’armée. ==Les États-Unis restent la première puissance mondiale, dans un monde qui accepte moins facilement leur domination.=="
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "La puissance américaine est **complète** : militaire, économique, scientifique, culturelle.",
+  "Des lieux la symbolisent : **ONU, Wall Street, Hollywood, MIT, Pentagone**.",
+  "**1944-1945** : choix du **multilatéralisme**, avec des règles favorables.",
+  "**1991** avec l’ONU, **2003** sans elle ; **2026** : retrait de 66 organisations.",
+  "**OTAN**, alliés d’Asie et bases forment un réseau mondial de points d’appui."
+ ],
+ "quiz": [
+  {
+   "question": "Quelle différence majeure entre 1991 et 2003 ?",
+   "reponses": [
+    "Le pays attaqué",
+    "L’accord de l’ONU",
+    "La présence d’Américains"
+   ],
+   "bonne": 1,
+   "explication": "En 2003, le Conseil de sécurité n’a pas autorisé la guerre."
+  },
+  {
+   "question": "Que symbolise le MIT ?",
+   "reponses": [
+    "La puissance scientifique",
+    "La puissance religieuse",
+    "La puissance agricole"
+   ],
+   "bonne": 0,
+   "explication": "Il attire des chercheurs du monde entier et travaille avec l’État."
+  },
+  {
+   "question": "Qu’est-ce que l’unilatéralisme ?",
+   "reponses": [
+    "Refuser toute guerre",
+    "N’avoir qu’un allié",
+    "Agir seul, sans règles communes"
+   ],
+   "bonne": 2,
+   "explication": "Ce n’est pas la même chose que l’isolationnisme."
+  },
+  {
+   "question": "Combien de membres l’OTAN compte-t-elle ?",
+   "reponses": [
+    "12",
+    "32",
+    "80"
+   ],
+   "bonne": 1,
+   "explication": "Elle en comptait 12 en 1949. La Suède est la dernière entrée, en 2024."
+  }
+ ],
+ "ecrire": "Sujet : « Les États-Unis sont-ils encore une hyperpuissance ? » Rédige une problématique et un plan détaillé, avec un exemple daté par sous-partie.",
+ "evenements": [
+  "hgp2_14",
+  "hgp2_15",
+  "hgp2_16",
+  "hgp2_17",
+  "hgp2_18",
+  "hgp2_19",
+  "hgp2_20"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « Analyser les dynamiques des puissances internationales », spécialité HGGSP, classe de première, septembre 2019.",
+  "Maison-Blanche, mémorandum du 7 janvier 2026 sur le retrait de 66 organisations internationales.",
+  "SIPRI, avril 2026.",
+  "David Vine, Base Nation, 2015.",
+  "Carte : HistoriAxe, fond Natural Earth."
+ ]
+}

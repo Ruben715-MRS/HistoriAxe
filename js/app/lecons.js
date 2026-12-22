@@ -64,6 +64,8 @@ function leconMarkRead() {
 function openClasse(classe, from, fallback) {
     leconsLoadCatalog().then(() => {
         classeCurrent = classe;
+        if (classe.startsWith('HGGSP')) classeMatiere = 'hggsp';
+        else if (classeMatiere === 'hggsp') classeMatiere = 'histoire';
         classeReturn = from || 'screen-themes';
         showScreen('screen-classe', 'forward');
     }).catch(() => (fallback ? fallback() : showToast(t('lecons.offline'))));
@@ -102,6 +104,16 @@ function buildClasseLauncher(classe) {
     return wrap;
 }
 
+// Les matières qui ont un onglet.
+function classeOnglets() {
+    return LeconsCore.MATIERES.filter(m => m !== 'hggsp');
+}
+
+// « HGGSP-1re » est un dossier : à l'écran, la matière dit déjà « HGGSP ».
+function classeNom(classe) {
+    return classe.replace('HGGSP-', '');
+}
+
 function classeSetMatiere(m) {
     classeMatiere = m;
     renderClasse();
@@ -113,7 +125,10 @@ function renderClasse() {
     // Au lycée, la classe est le dossier qui contient le thème : son jeu est « Année entière ».
     const lycee = loc && LeconsCore.CLASSES_LYCEE[loc.theme.id] ? resolveSubcategory(bdd[loc.categoryIndex], loc.subcategoryIndex) : null;
     document.getElementById('classe-title').textContent = lycee ? lycee.nom : loc ? loc.theme.nom : classeCurrent;
-    LeconsCore.MATIERES.forEach(m => {
+    // La spécialité HGGSP n'a qu'une matière : pas d'onglets, et la liste prend le nom du dossier.
+    const seule = classeMatiere === 'hggsp';
+    document.querySelector('.classe-tabs').classList.toggle('hidden', seule);
+    classeOnglets().forEach(m => {
         const tab = document.getElementById('classe-tab-' + m);
         const on = m === classeMatiere;
         tab.classList.toggle('active', on);
@@ -122,11 +137,12 @@ function renderClasse() {
     });
     const list = document.getElementById('classe-list');
     list.className = 'classe-list lecon-' + classeMatiere;
-    list.setAttribute('aria-labelledby', 'classe-tab-' + classeMatiere);
+    list.setAttribute('role', seule ? 'region' : 'tabpanel');
+    list.setAttribute('aria-labelledby', seule ? 'classe-title' : 'classe-tab-' + classeMatiere);
     list.replaceChildren();
 
-    // L'histoire garde le jeu de la classe entière, avec ses axes et tous ses modes.
-    if (classeMatiere === 'histoire' && loc) {
+    // L'histoire (et la spécialité) garde le jeu de la classe entière, avec ses axes et tous ses modes.
+    if ((classeMatiere === 'histoire' || seule) && loc) {
         const play = recitEl('button', 'classe-play');
         play.type = 'button';
         const txt = recitEl('span', 'classe-play-text');
@@ -194,7 +210,7 @@ function classeTabsKey(e) {
     const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
     if (!step) return;
     e.preventDefault();
-    const list = LeconsCore.MATIERES;
+    const list = classeOnglets();
     classeSetMatiere(list[(list.indexOf(classeMatiere) + step + list.length) % list.length]);
     document.getElementById('classe-tab-' + classeMatiere).focus();
 }
@@ -502,7 +518,7 @@ function renderLeconCahier() {
         hero.appendChild(img);
     }
     const head = recitEl('div', 'lecon-hero-text');
-    head.appendChild(recitEl('p', 'lecon-hero-theme', t('lecons.matiere_' + l.matiere) + ' · ' + l.classe + ' · ' + l.theme));
+    head.appendChild(recitEl('p', 'lecon-hero-theme', t('lecons.matiere_' + l.matiere) + ' · ' + classeNom(l.classe) + ' · ' + l.theme));
     head.appendChild(recitEl('h1', 'lecon-hero-title', l.titre));
     head.appendChild(recitEl('p', 'lecon-hero-question', l.question));
     head.appendChild(recitEl('p', 'lecon-hero-meta', t('lecons.minutes', { min: LeconsCore.readingMinutes(l) })));
@@ -607,7 +623,7 @@ function leconCarteEl(l, c) {
             if (l.image.position) img.style.objectPosition = l.image.position;
             box.appendChild(img);
         }
-        box.appendChild(recitEl('p', 'lecon-carte-label', t('lecons.matiere_' + l.matiere) + ' · ' + l.classe));
+        box.appendChild(recitEl('p', 'lecon-carte-label', t('lecons.matiere_' + l.matiere) + ' · ' + classeNom(l.classe)));
         box.appendChild(recitEl('h1', 'lecon-carte-titre', l.titre));
         box.appendChild(recitEl('p', 'lecon-carte-question', l.question));
     } else if (c.type === 'essentiel') {
@@ -704,7 +720,7 @@ function renderModalLeconButtons(evt) {
         if (!lecons.length) return;
         row.replaceChildren();
         lecons.forEach(l => {
-            const btn = recitEl('button', 'btn btn-secondary', '📓 ' + t('lecons.read_named', { classe: l.classe, titre: l.titre }));
+            const btn = recitEl('button', 'btn btn-secondary', '📓 ' + t('lecons.read_named', { classe: l.matiere === 'hggsp' ? t('lecons.matiere_hggsp') + ' ' + classeNom(l.classe) : l.classe, titre: l.titre }));
             btn.type = 'button';
             btn.onclick = () => {
                 const from = visibleScreenId() || 'screen-categories';

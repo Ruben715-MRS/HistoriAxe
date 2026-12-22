@@ -1,0 +1,237 @@
+{
+ "id": "revolutions-information",
+ "classe": "HGGSP-1re",
+ "matiere": "hggsp",
+ "theme": "S’informer : un regard critique sur les sources et modes de communication",
+ "titre": "De Gutenberg à Internet",
+ "resume": "Le papier, le son, l’image, le réseau : quatre fois, l’information a changé de vitesse et de public.",
+ "question": "Comment les techniques transforment-elles l’information et ceux qui la reçoivent ?",
+ "accroche": "**Los Angeles, 29 octobre 1969, 22 h 30.** L’étudiant **Charley Kline** veut envoyer le mot « LOGIN » à un ordinateur situé à 500 km. Il tape L. « Tu l’as ? » demande-t-il au téléphone. Oui. Il tape O. Oui. Il tape G. Le système plante. Le premier message d’**ARPANET**, l’ancêtre d’Internet, est donc « LO ».",
+ "image": {
+  "src": "assets/portraits/pan_dach_gutenberg.jpg",
+  "alt": "Portrait gravé de Gutenberg, barbu, coiffé d’un bonnet de fourrure."
+ },
+ "mots": {
+  "occasionnel": {
+   "mot": "Occasionnel",
+   "def": "Feuille imprimée pour raconter un événement, sans parution régulière."
+  },
+  "periodique": {
+   "mot": "Périodique",
+   "def": "Publication qui paraît à intervalles réguliers."
+  },
+  "rotative": {
+   "mot": "Rotative",
+   "def": "Presse à cylindres qui imprime en continu, très vite."
+  },
+  "monopole": {
+   "mot": "Monopole d’État",
+   "def": "Situation où l’État est seul autorisé à exercer une activité."
+  },
+  "paquets": {
+   "mot": "Commutation de paquets",
+   "def": "Technique qui découpe un message en morceaux envoyés séparément, puis réassemblés."
+  },
+  "web": {
+   "mot": "Web",
+   "def": "Ensemble de pages reliées par des liens, que l’on consulte grâce à Internet."
+  }
+ },
+ "reperes": [
+  {
+   "date": "vers 1454",
+   "texte": "Bible de Gutenberg"
+  },
+  {
+   "date": "1631",
+   "texte": "La Gazette de Renaudot"
+  },
+  {
+   "date": "1836",
+   "texte": "La Presse de Girardin, à moitié prix"
+  },
+  {
+   "date": "1920",
+   "texte": "KDKA émet à Pittsburgh"
+  },
+  {
+   "date": "1931",
+   "texte": "Premiers essais de télévision en France"
+  },
+  {
+   "date": "1969",
+   "texte": "ARPANET"
+  },
+  {
+   "date": "1991",
+   "texte": "Le Web devient public"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Le papier : de la rareté au million",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Vers **1454**, à Mayence, **Gutenberg** imprime une Bible avec des caractères mobiles. Très vite, on imprime aussi des nouvelles. Les [[occasionnels|occasionnel]] racontent batailles et comètes. Les « canards » préfèrent les crimes et les monstres. On les vend à la criée."
+    },
+    {
+     "type": "p",
+     "texte": "Au XVIIe siècle naît le [[périodique|periodique]]. En **1631**, **Théophraste Renaudot** lance *La Gazette*, avec l’appui de Richelieu. Le roi y écrit parfois lui-même. L’information est régulière, mais surveillée."
+    },
+    {
+     "type": "p",
+     "texte": "Au XIXe siècle, tout s’accélère. En **1836**, **Émile de Girardin** divise par deux le prix de son journal, *La Presse*. La publicité paie la différence. ==La presse à grand tirage naît de la rencontre entre la publicité, la vapeur, le chemin de fer et l’école.== Avec la [[rotative|rotative]], *Le Petit Journal* atteint un million d’exemplaires en 1886."
+    },
+    {
+     "type": "anecdote",
+     "titre": "Le crime fait vendre",
+     "texte": "En septembre 1869, on découvre près de Paris les corps d’une famille entière. *Le Petit Journal* suit l’« affaire Troppmann » chaque jour. Son tirage passe d’environ 350 000 à près de 600 000 exemplaires. Le fait divers en feuilleton est né.",
+     "fiabilite": "Bien attesté par les tirages de l’époque, étudiés par les historiens de la presse."
+    }
+   ]
+  },
+  {
+   "titre": "Le son et l’image : entrer dans les maisons",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "En **1920**, la station **KDKA** diffuse aux États-Unis les résultats de l’élection présidentielle. Plus besoin de savoir lire, ni d’attendre le lendemain. Dans les années 1930, Roosevelt parle aux Américains « au coin du feu ». Hitler fait vendre des postes bon marché. ==La radio donne aux dirigeants une voix dans chaque foyer, pour convaincre ou pour embrigader.=="
+    },
+    {
+     "type": "p",
+     "texte": "En France, la télévision fait ses premiers essais en **1931**. Elle s’installe dans les années 1960. L’État garde le [[monopole|monopole]]. Le ministre de l’Information relit le journal du soir. Les radios libres sont autorisées en 1981, les chaînes privées peu après."
+    },
+    {
+     "type": "tableau",
+     "titre": "Quatre supports comparés",
+     "colonnes": [
+      "Vitesse",
+      "Public"
+     ],
+     "lignes": [
+      [
+       "Presse",
+       "Le lendemain",
+       "Ceux qui savent lire"
+      ],
+      [
+       "Radio",
+       "Le direct",
+       "Tout le foyer"
+      ],
+      [
+       "Télévision",
+       "Le direct en images",
+       "Des millions en même temps"
+      ],
+      [
+       "Internet",
+       "Instantané",
+       "Chacun, séparément"
+      ]
+     ]
+    },
+    {
+     "type": "idee",
+     "affirmation": "En 1938, une émission de radio sur les Martiens a paniqué toute l’Amérique.",
+     "verdict": "C’est très exagéré.",
+     "texte": "Orson Welles a bien adapté *La Guerre des mondes*. Mais peu de gens écoutaient, et la plupart avaient compris. Les journaux ont gonflé quelques incidents. Ils avaient une raison : montrer que la radio, leur concurrente, était dangereuse. Un média peut donc désinformer sur un autre média."
+    }
+   ]
+  },
+  {
+   "titre": "Le réseau : le monde pour chacun",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "**ARPANET** relie en 1969 quatre universités, avec l’argent de l’armée américaine. Le Français **Louis Pouzin** perfectionne une idée décisive, la [[commutation de paquets|paquets]]. Le message se découpe, voyage par plusieurs chemins, puis se recompose."
+    },
+    {
+     "type": "p",
+     "texte": "En **1991**, au CERN près de Genève, **Tim Berners-Lee** ouvre au public le [[Web|web]]. En 1993, le laboratoire y renonce à tout droit d’auteur. C’est gratuit. ==Avec le Web, l’information devient mondiale par sa diffusion et individuelle par son usage.=="
+    },
+    {
+     "type": "idee",
+     "affirmation": "Internet et le Web, c’est pareil.",
+     "verdict": "Non.",
+     "texte": "Internet est le réseau : des câbles, des machines, des règles d’échange. Le Web est un de ses services, comme le courriel ou la visioconférence. Le premier date des années 1970, le second de 1991."
+    },
+    {
+     "type": "p",
+     "texte": "Ensuite viennent Google, Facebook, YouTube, le téléphone connecté en 2007. Le lecteur devient auteur. Le journal perd la publicité, donc ses revenus. Beaucoup de titres ferment."
+    },
+    {
+     "type": "p",
+     "texte": "Regarde l’ensemble. ==Un nouveau média ne supprime pas les anciens, mais il les oblige à changer.== La radio n’a pas tué le journal, la télévision n’a pas tué la radio. Et chaque fois, on a craint la fin de la vérité. La technique ouvre des possibles ; les sociétés décident de leur usage."
+    }
+   ]
+  }
+ ],
+ "retenir": [
+  "**XVe-XVIIe siècle** : imprimerie, occasionnels, puis périodiques comme **La Gazette (1631)**.",
+  "**XIXe siècle** : publicité, rotative, rail et école créent la **presse de masse**.",
+  "**XXe siècle** : **radio** puis **télévision**, en direct, longtemps contrôlées par l’État en France.",
+  "**1969** : ARPANET. **1991** : le **Web**.",
+  "Un média nouveau **transforme** les anciens sans les effacer."
+ ],
+ "quiz": [
+  {
+   "question": "Comment Girardin baisse-t-il le prix de La Presse ?",
+   "reponses": [
+    "Grâce à une aide du roi",
+    "Grâce à la publicité",
+    "En supprimant les images"
+   ],
+   "bonne": 1,
+   "explication": "Ce modèle a dominé la presse pendant plus d’un siècle."
+  },
+  {
+   "question": "Quelle différence entre Internet et le Web ?",
+   "reponses": [
+    "Aucune",
+    "Le Web est plus ancien",
+    "Le Web est un service d’Internet"
+   ],
+   "bonne": 2,
+   "explication": "Internet est le réseau qui transporte aussi le courriel ou la vidéo."
+  },
+  {
+   "question": "Que montre l’histoire de La Guerre des mondes ?",
+   "reponses": [
+    "Que des journaux ont exagéré la panique",
+    "Que tous les auditeurs ont fui",
+    "Que l’émission était interdite"
+   ],
+   "bonne": 0,
+   "explication": "Ils critiquaient un concurrent."
+  },
+  {
+   "question": "Qui contrôle la télévision française dans les années 1960 ?",
+   "reponses": [
+    "Des entreprises privées",
+    "L’Église",
+    "L’État"
+   ],
+   "bonne": 2,
+   "explication": "Le monopole public dure jusqu’aux années 1980."
+  }
+ ],
+ "ecrire": "« Les progrès techniques améliorent-ils toujours l’information ? » Construis un plan en deux parties avec un exemple du XIXe siècle et un du XXIe.",
+ "evenements": [
+  "hgp4_1",
+  "hgp4_2",
+  "hgp4_3",
+  "hgp4_4",
+  "hgp4_5",
+  "hgp4_6",
+  "hgp4_13"
+ ],
+ "sources": [
+  "Programme de spécialité d’histoire-géographie, géopolitique et sciences politiques, classe de première (BO spécial n° 1 du 22 janvier 2019).",
+  "Ressource Éduscol « S’informer : un regard critique sur les sources et modes de communication », spécialité HGGSP, classe de première, juin 2020.",
+  "Christophe Charle, Le Siècle de la presse (1830-1939), 2004.",
+  "CERN, histoire du Web.",
+  "Jefferson Pooley et Michael Socolow, travaux sur l’émission La Guerre des mondes."
+ ]
+}
