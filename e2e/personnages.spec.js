@@ -2700,13 +2700,15 @@ test('« Découvrir » › « Personnage » ouvre la fiche d’une figure de la 
 
 test('« Découvrir » › « Personnage » : la biographie mène au jeu, quand le personnage en a une', async ({ page }) => {
     await quitterLAccueil(page);
-    // On tire jusqu'à une figure qui a sa biographie (202 sur 2400).
+    // Le tirage se fait parmi les figures qui ont leur biographie (une sur dix-sept) : tirer jusqu'à en voir une échouait
+    // par malchance, et de plus en plus souvent à mesure que la galerie grandit.
+    await page.evaluate(() => {
+        const figures = getDiscoverablePortraits().filter(evt => evt.biographie);
+        getDiscoverablePortraits = () => figures;
+    });
     await page.evaluate(() => openHomeTab('explore'));
     await page.locator('#btn-discover').click();
     await page.locator('#btn-discover-person').click();
-    for (let i = 0; i < 40 && !(await page.locator('#modal-bio-btn').isVisible()); i++) {
-        await page.locator('#modal-redraw-btn').click();
-    }
     await expect(page.locator('#modal-bio-btn')).toBeVisible();
     await expect(page.locator('#modal-bio-btn')).toHaveText('Voir sa biographie');
     await page.locator('#modal-bio-btn').click();
