@@ -209,11 +209,11 @@ Les règles de rédaction, vérifiées par script et par test (voir plus bas) :
   de la fiche) doivent porter la *même* date. Les dates des soixante et une premières ont été
   comparées une à une à la phrase d'ouverture de l'article Wikipédia, celles des 72 figures
   ajoutées ensuite (voir « La France, de 68 à 140 figures ») au résumé de leur article.
-- **⭐ Incontournables** (`essentiel`) : 42 sur 170 pour la France, 44 sur 143 pour les États-Unis,
+- **⭐ Incontournables** (`essentiel`) : 42 sur 170 pour la France, 45 sur 144 pour les États-Unis,
   56 sur 149 pour l'Allemagne, l'Autriche et la Suisse, 51 sur 151 pour le Royaume-Uni, 36 sur 132 pour l'Espagne.
 
 Quantités visées : 68 personnages pour la France (portés à 170, voir plus bas), 52 pour l'Égypte, 129 pour les
-États-Unis (85 proposés, portés à 123 : « mieux vaut plus que moins », puis à 129 avec l'axe Économie et entreprise, puis à 143 avec Warren Buffett), 127 pour
+États-Unis (85 proposés, portés à 123 : « mieux vaut plus que moins », puis à 129 avec l'axe Économie et entreprise, puis à 143 avec Warren Buffett, et à 144 avec Clint Eastwood), 127 pour
 l'Italie (126 proposés, plus Enzo Ferrari), 80 à 100
 pour l'Amérique hispanique (dix-neuf pays, de 1 à 19 figures chacun), 58 pour le
 Maghreb (cinq pays, de 1 à 21), 149 pour l'Allemagne, l'Autriche et la Suisse (170 candidats,
@@ -881,10 +881,10 @@ un dessin de Khalil Gibran en 1917 pour Ibn al-Fârid…).
 
 ### Un pays à part : les États-Unis
 
-`pan_us`, « Grandes figures des États-Unis » : **143 personnages** (133 des États-Unis continentaux, plus les dix figures d'Hawaï, voir « Un bloc : la Nouvelle-Zélande et le Pacifique »), de Pocahontas
+`pan_us`, « Grandes figures des États-Unis » : **144 personnages** (134 des États-Unis continentaux, plus les dix figures d'Hawaï, voir « Un bloc : la Nouvelle-Zélande et le Pacifique »), de Pocahontas
 (vers 1596) à Charlie Kirk (1993). Par axe : 27 Littérature et pensée, 24 Guerres et
-résistances, 26 Musique, spectacle et sport, 28 Chefs d'État et dirigeants, 16
-Sciences, techniques et innovation, 12 Beaux-arts, 10 Économie et entreprise ; 44 ⭐ et
+résistances, 27 Musique, spectacle et sport, 28 Chefs d'État et dirigeants, 16
+Sciences, techniques et innovation, 12 Beaux-arts, 10 Économie et entreprise ; 45 ⭐ et
 31 biographies liées.
 
 **Charlie Kirk** (1993-2025), militant conservateur fondateur de Turning Point USA, assassiné

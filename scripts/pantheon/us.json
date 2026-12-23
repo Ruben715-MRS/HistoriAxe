@@ -2862,6 +2862,25 @@
         "auteur": "USA International Trade Administration"
       },
       "etoiles": 3
+    },
+    {
+      "slug": "eastwood",
+      "nom": "Clint Eastwood",
+      "classement": "Eastwood, Clint",
+      "titre": "Naissance de Clint Eastwood",
+      "axe": "Musique, spectacle et sport",
+      "naissance": 1930,
+      "description": "Clint Eastwood (1930-2026) est un acteur, réalisateur et producteur américain, né à San Francisco, révélé à la télévision par la série western Rawhide à partir de 1959. Devenu une vedette mondiale avec la « trilogie du dollar » de Sergio Leone, dont Le Bon, la Brute et le Truand, puis avec L'Inspecteur Harry en 1971, il mène parallèlement une longue carrière de réalisateur et remporte à deux reprises les Oscars du meilleur film et de la meilleure réalisation, pour Impitoyable et pour Million Dollar Baby. Maire de Carmel, en Californie, de 1986 à 1988, il tourne jusqu'à plus de 90 ans et meurt à Carmel le 22 décembre 2026, à 96 ans.",
+      "wikipedia": "Clint_Eastwood",
+      "essentiel": true,
+      "portrait": {
+        "fichier": "ClintEastwoodCannesMay08.jpg",
+        "legende": "Clint Eastwood au Festival de Cannes, photographie (20 mai 2008)",
+        "largeur": 500,
+        "licence": "CC BY-SA 1.0",
+        "auteur": "Fanny Bouton at https://www.flickr.com/photos/73783695@N00/"
+      },
+      "etoiles": 3
     }
   ]
 }
