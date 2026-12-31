@@ -10,7 +10,7 @@ import leaderboard from '../api/leaderboard.js';
 import league from '../api/league.js';
 import scores from '../api/scores.js';
 import team from '../api/team.js';
-import vercel from '../vercel.json' with { type: 'json' };
+import rewrites from './rewrites.js';
 
 const HANDLERS = { account, classroom, duels, friends, leaderboard, league, scores, team };
 const current = new AsyncLocalStorage();   // { pool, connectionString } de la requête en cours
@@ -24,7 +24,7 @@ db.setPoolProvider(() => {
 // La route et l'adresse vue par le gestionnaire : { name, url } ; name inconnu → 404.
 export function resolveRoute(requestUrl) {
     const url = new URL(requestUrl);
-    const rewrite = vercel.rewrites.find(r => r.source === url.pathname);
+    const rewrite = rewrites.find(r => r.source === url.pathname);
     let name = url.pathname.replace(/^\/api\//, '').replace(/\/$/, '');
     if (rewrite) {
         const target = new URL(rewrite.destination, url);
