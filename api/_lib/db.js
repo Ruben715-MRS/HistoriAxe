@@ -10,9 +10,18 @@ const { Pool } = require('pg');
 let pool = null;
 let schemaReady = null;
 
+// Cloudflare n'autorise pas une connexion ouverte par une requête à servir une autre : cloudflare/router.mjs fournit alors le
+// pool de la requête en cours. Sur Vercel, aucun fournisseur : un seul pool par instance, comme avant.
+let poolProvider = null;
+function setPoolProvider(provider) { poolProvider = provider; }
+
 function getPool() {
-    if (pool) return pool;
-    const connectionString = process.env.DATABASE_URL;
+    if (poolProvider) return poolProvider();
+    if (!pool) pool = createPool(process.env.DATABASE_URL);
+    return pool;
+}
+
+function createPool(connectionString) {
     if (!connectionString) {
         const err = new Error(
             "DATABASE_URL n'est pas configuré. Ajoutez cette variable d'environnement " +
@@ -28,13 +37,12 @@ function getPool() {
     // (chiffrement actif, on ne valide juste pas la CA — acceptable ici, la
     // chaîne de connexion elle-même est un secret gardé côté serveur).
     const needsSsl = /sslmode=require|neon\.tech|supabase\.co|vercel-storage\.com/i.test(connectionString);
-    pool = new Pool({
+    return new Pool({
         connectionString,
         ssl: needsSsl ? { rejectUnauthorized: false } : undefined,
         max: 3,
         idleTimeoutMillis: 10000,
     });
-    return pool;
 }
 
 async function query(text, params) {
@@ -46,9 +54,12 @@ async function query(text, params) {
 // encore. Exécutée une seule fois par instance de fonction "chaude" (le
 // résultat de la promesse est mis en cache), pour éviter de refaire ces
 // `create table if not exists` à chaque requête.
+// Avec un fournisseur (Cloudflare), la promesse d'une requête ne peut pas être attendue par une autre : seul le succès est retenu.
+let schemaDone = false;
 async function ensureSchema() {
-    if (schemaReady) return schemaReady;
-    schemaReady = (async () => {
+    if (schemaDone) return;
+    if (schemaReady && !poolProvider) return schemaReady;
+    const migration = (async () => {
         await query(`
             create table if not exists players (
                 id            uuid primary key,
@@ -398,13 +409,14 @@ async function ensureSchema() {
                 primary key (suggestion_id, player_id)
             );
         `);
-    })().catch((err) => {
+    })().then(() => { schemaDone = true; }).catch((err) => {
         // En cas d'échec (permissions restreintes, base non joignable...),
         // on ne met pas le résultat en cache : la prochaine requête réessaiera.
         schemaReady = null;
         throw err;
     });
-    return schemaReady;
+    schemaReady = migration;
+    return migration;
 }
 
-module.exports = { getPool, query, ensureSchema };
+module.exports = { getPool, query, ensureSchema, createPool, setPoolProvider };

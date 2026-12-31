@@ -24,3 +24,7 @@ scripts/geo/work/
 # Python
 __pycache__/
 *.pyc
+
+# Cloudflare (essais locaux)
+.wrangler/
+.dev.vars
