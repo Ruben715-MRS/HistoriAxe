@@ -3,3 +3,8 @@ name = "histori-axe"
 pages_build_output_dir = "www"
 compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
+
+# Relais vers la base Supabase (sans cache). L’identifiant n’est pas un secret.
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "ce4437d699c74cbaa73f5561d06ce913"
