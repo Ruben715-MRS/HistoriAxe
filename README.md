@@ -70,24 +70,24 @@ dans `js/auth.js` et `api/_lib/auth.js`.
 Variable Vercel **secrète** pour l'outil d'administration des propositions de
 la communauté : `SUGGESTIONS_ADMIN_KEY` (une longue phrase de passe au choix).
 Sans elle, l'outil est désactivé. Une fois la variable ajoutée (et le projet
-redéployé), ouvrir `https://histori-axe.vercel.app/admin-propositions.html`,
+redéployé), ouvrir `https://historiaxe.pages.dev/admin-propositions.html`,
 saisir la clé : on y publie (le récit est paru), masque, remet en vote ou
 supprime les propositions des joueurs.
 
 Côté Supabase : Authentication → URL Configuration → Site URL
-`https://histori-axe.vercel.app`, Redirect URLs `https://histori-axe.vercel.app/**`.
+`https://historiaxe.pages.dev`, Redirect URLs `https://historiaxe.pages.dev/**`.
 
 ### 3. App native iOS (Capacitor)
 
 La PWA web fonctionne sans réglage supplémentaire (elle appelle `/api/...`
 sur son propre domaine). L'app iOS/Android, elle, charge ses pages depuis un
 bundle local (`capacitor://localhost` / `https://localhost`) : il faut donc
-indiquer explicitement l'URL de votre déploiement Vercel au moment de builder
+indiquer explicitement l'URL de votre déploiement au moment de builder
 l'app native, par une variable d'environnement (injectée dans la copie `www/`
 de `js/apiClient.js`, jamais écrite dans le dépôt) :
 
 ```sh
-HISTORIAXE_API_BASE_URL=https://votre-projet.vercel.app npm run cap:build:ios
+HISTORIAXE_API_BASE_URL=https://historiaxe.pages.dev npm run cap:build:ios
 ```
 
 Sans cette variable, les scripts `cap:*` refusent de construire : l'app native

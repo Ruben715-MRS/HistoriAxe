@@ -591,7 +591,7 @@ function classApplyState(state) {
 
 // --- Lien et QR code (enseignant) ------------------------------------------------
 // Le lien pointe vers le site web, y compris depuis l'app native (dont l'adresse n'est pas http).
-const CLASS_WEB_ORIGIN = 'https://histori-axe.vercel.app';
+const CLASS_WEB_ORIGIN = 'https://historiaxe.pages.dev';
 
 function classRenderShare(code) {
     const block = document.getElementById('class-share-block');

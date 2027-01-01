@@ -14,9 +14,9 @@ var HistoriAxeAPI = (function () {
     // App native (Capacitor) : la page est chargée depuis un bundle local
     // (scheme capacitor://localhost ou https://localhost selon la
     // plateforme), donc location.origin ne pointe PAS vers ce backend.
-    // Renseignez ci-dessous l'URL de votre déploiement Vercel avant de
+    // Renseignez ci-dessous l'URL de votre déploiement avant de
     // builder l'app native (voir README.md, section "Backend").
-    var NATIVE_APP_API_BASE_URL = ''; // ex : 'https://histori-axe.vercel.app'
+    var NATIVE_APP_API_BASE_URL = ''; // ex : 'https://historiaxe.pages.dev'
 
     function detectApiBase() {
         try {

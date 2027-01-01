@@ -9,7 +9,7 @@ const config: CapacitorConfig = {
   server: {
     androidScheme: 'https',
     // Domaines que la WebView peut ouvrir en plus de son bundle local.
-    allowNavigation: ['histori-axe.vercel.app'],
+    allowNavigation: ['historiaxe.pages.dev'],
   },
   ios: {
     // Les marges de sécurité sont gérées par le CSS (body, env(safe-area-inset-*)) :

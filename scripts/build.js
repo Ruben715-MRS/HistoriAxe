@@ -102,7 +102,7 @@ if (apiBase) {
     fs.writeFileSync(clientPath, source.replace(marker, "var NATIVE_APP_API_BASE_URL = '" + apiBase + "';"));
     console.log('✓ API native : ' + apiBase);
 } else if (isNativeBuild) {
-    console.error('Build natif : définissez HISTORIAXE_API_BASE_URL (adresse https de votre déploiement Vercel).');
+    console.error('Build natif : définissez HISTORIAXE_API_BASE_URL (adresse https de votre déploiement, ici historiaxe.pages.dev).');
     process.exit(1);
 }
 
