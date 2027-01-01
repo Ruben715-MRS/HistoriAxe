@@ -4,7 +4,7 @@ Même code serveur que sur Vercel (`api/`) ; `router.mjs` l'adapte à Cloudflare
 
 ## Réglages du projet Pages
 
-- Nom `histori-axe`, branche `main`, commande `npm run build && node cloudflare/build.js`, sortie `www` (voir `wrangler.toml`).
+- Nom `historiaxe`, branche `main`, commande `npm run build && node cloudflare/build.js`, sortie `www` (voir `wrangler.toml`).
 - Base : créer un Hyperdrive vers Supabase **sans cache** (`--caching-disabled`, sinon les classements seraient périmés), puis dans
   `wrangler.toml` :
 
