@@ -203,6 +203,7 @@ const allPool = Q.playablePool(facts, { includeSpecial: true }).filter(c => c.id
 test('réponses acceptées : chaque capitale citée, sans les précisions entre parenthèses', () => {
     assert.deepEqual(Q.acceptedAnswers('Pretoria (exécutive) ; Le Cap (législative) ; Bloemfontein (judiciaire)', 'cap'), ['Pretoria', 'Le Cap', 'Bloemfontein']);
     assert.deepEqual(Q.acceptedAnswers('Washington (D.C.)', 'cap'), ['Washington']);
+    assert.deepEqual(Q.acceptedAnswers('Jérusalem (statut contesté ; la plupart des ambassades sont à Tel-Aviv)', 'cap'), ['Jérusalem'], 'un « ; » entre parenthèses ne coupe pas la réponse');
     assert.deepEqual(Q.acceptedAnswers('Côte d\'Ivoire', 'name'), ['Côte d\'Ivoire']);
     assert.deepEqual(Q.acceptedAnswers('Birmanie (Myanmar)', 'name'), ['Birmanie', 'Myanmar'], 'le nom entre parenthèses est un autre nom du pays');
     assert.deepEqual(Q.acceptedAnswers('Yamoussoukro (capitale économique : Abidjan)', 'cap'), ['Yamoussoukro'], 'une note n\'est pas une capitale');

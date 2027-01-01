@@ -354,7 +354,8 @@
     // sans les précisions entre parenthèses ; et pour un nom de pays, le nom entre parenthèses (« Birmanie (Myanmar) » → Myanmar).
     function acceptedAnswers(text, ask) {
         var out = [];
-        String(text == null ? '' : text).split(';').forEach(function (part) {
+        // Un « ; » entre parenthèses appartient à la précision (« Jérusalem (statut contesté ; …) ») : il ne sépare pas deux réponses.
+        String(text == null ? '' : text).split(/;(?![^()]*\))/).forEach(function (part) {
             var m = part.match(/^\s*([^()]*?)\s*(?:\((.*)\))?\s*$/);
             var base = (m ? m[1] : part).trim();
             if (base) out.push(base);
